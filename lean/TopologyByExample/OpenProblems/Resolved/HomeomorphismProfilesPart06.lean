@@ -246,13 +246,13 @@ private def initState (H : BiHyperData) : H.State :=
   { dom := {1}
     val := fun x ↦ if x = 1 then {0} else {1}
     one_mem := Finset.mem_singleton_self 1
-    val_one := by simp
+    val_one := by simp only [↓reduceIte, Fin.isValue]
     val_outside := fun x hx ↦ by
       have hne : x ≠ 1 := by simpa using hx
-      simp [hne]
+      simp only [hne, ↓reduceIte, Fin.isValue]
     val_reserved := fun x hx ↦ by
       have hne : x ≠ 1 := fun h ↦ H.one_not_mem_reserved (h ▸ hx)
-      simp [hne]
+      simp only [hne, ↓reduceIte, Fin.isValue]
     legal := fun x ↦ by split_ifs; exacts [legal_sing0, legal_sing1]
     compat := fun p q r _ _ hq _ ↦ by
       change (2 : Fin 4) ∈ (if q = 1 then ({0} : Finset (Fin 4)) else {1}) at hq
@@ -288,11 +288,11 @@ private theorem extend_isolated (H : BiHyperData) (st : H.State)
       one_mem := Finset.mem_union_left P st.one_mem
       val_one := by
         have h1P : (1 : H.G) ∉ P := fun h ↦ hdisj 1 h st.one_mem
-        simp [f, h1P, st.val_one]
+        simp only [h1P, ↓reduceIte, st.val_one, Fin.isValue, f]
       val_outside := hf_outside
       val_reserved := fun x hx ↦ by
         have hxP : x ∉ P := fun h ↦ hres x h hx
-        simp [f, hxP, st.val_reserved x hx]
+        simp only [hxP, ↓reduceIte, st.val_reserved x hx, Fin.isValue, f]
       legal := fun x ↦ by
         dsimp only [f]
         split_ifs with hx
@@ -381,14 +381,17 @@ private theorem step_sep (H : BiHyperData) (st : H.State) {x y z : H.G}
         simp only [Finset.mem_insert, Finset.mem_singleton] at hr
         dsimp only [newVal] at h3
         rcases hr with rfl | rfl | rfl
-        · simp at h3
-        · simp [hne_xy.symm] at h3
+        · simp only [↓reduceIte, Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at h3
+        · simp only [hne_xy.symm, ↓reduceIte, Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at h3
         · rfl
       subst hp'; subst hq'; subst hr'
       exact hno ((H.touch_left w x y z).mp ht))
-  have hmx : w * x ∈ P := by rw [hPeq]; simp
-  have hmy : w * y ∈ P := by rw [hPeq]; simp
-  have hmz : w * z ∈ P := by rw [hPeq]; simp
+  have hmx : w * x ∈ P := by rw [hPeq]; simp only [Finset.mem_insert, mul_right_inj,
+      Finset.mem_singleton, true_or]
+  have hmy : w * y ∈ P := by rw [hPeq]; simp only [Finset.mem_insert, mul_right_inj,
+      Finset.mem_singleton, true_or, or_true]
+  have hmz : w * z ∈ P := by rw [hPeq]; simp only [Finset.mem_insert, mul_right_inj,
+      Finset.mem_singleton, or_true]
   have hsubP : P ⊆ st'.dom := hdomP.symm ▸ Finset.subset_union_right
   refine ⟨st', w, hext, hsubP hmx, hsubP hmy, hsubP hmz, ?_, ?_, ?_⟩
   · simpa [newVal] using hval _ hmx
@@ -420,8 +423,10 @@ private theorem step_t2 (H : BiHyperData) (st : H.State) {x y : H.G} (hxy : x �
       exact h12 t ht d₁ hd₁ d₂ hd₂)
     (fun u _ ↦ by dsimp only [newVal]; split_ifs; exacts [legal_sing0, legal_sing2])
     (fun _ _ _ _ _ _ _ _ _ h3 _ ↦ by dsimp only [newVal] at h3; split_ifs at h3 <;> simp at h3)
-  have hmx : w * x ∈ P := by rw [hPeq]; simp
-  have hmy : w * y ∈ P := by rw [hPeq]; simp
+  have hmx : w * x ∈ P := by rw [hPeq]; simp only [Finset.mem_insert, Finset.mem_singleton,
+      mul_right_inj, true_or]
+  have hmy : w * y ∈ P := by rw [hPeq]; simp only [Finset.mem_insert, mul_right_inj,
+      Finset.mem_singleton, or_true]
   have hsubP : P ⊆ st'.dom := hdomP.symm ▸ Finset.subset_union_right
   refine ⟨st', w, hext, hsubP hmx, hsubP hmy, ?_, ?_⟩
   · simpa [newVal] using hval _ hmx
@@ -648,8 +653,8 @@ private theorem step_conv (H : BiHyperData) (st : H.State) (T : Finset H.G) {g :
             rw [three_mem_pick1_iff] at h3
             exact st0.compat u₁ u₂ u₃ ((H.touch_right a u₁ u₂ u₃).mp ht)
               (by simp [h0]) (by simp [h2]) (by simp [h3]) (Or.inl (Or.inl h0))
-          · simp at h3
-        · simp at h2
+          · simp only [Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at h3
+        · simp only [Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at h2
       · simp at h0)
   have hsubP : P ⊆ st1.dom := hdomP.symm ▸ Finset.subset_union_right
   refine ⟨st1, a, State.extends_trans hext0 hext1, fun t ht ↦ ?_,
@@ -724,8 +729,8 @@ private theorem step_discont (H : BiHyperData) (st : H.State) (D : Finset H.G) :
         · split_ifs at h3 with h3D
           · simp only [if_true_of h1D, if_true_of h2D, if_true_of h3D] at hsing
             exact st1.compat u₁ u₂ u₃ ((H.touch_right b u₁ u₂ u₃).mp ht) h0 h2 h3 hsing
-          · simp at h3
-        · simp at h2
+          · simp only [Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at h3
+        · simp only [Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at h2
       · simp at h0)
   have hsubPB : PB ⊆ st2.dom := hdomPB.symm ▸ Finset.subset_union_right
   refine ⟨st2, a, b, State.extends_trans hext0 (State.extends_trans hext1 hext2),
@@ -858,7 +863,7 @@ private theorem exists_enumG_zero (H : BiHyperData) :
   obtain ⟨e0⟩ := nonempty_equiv_of_countable (α := ℕ) (β := H.G)
   let k := e0.symm 1
   refine ⟨(Equiv.swap 0 k).trans e0, ?_⟩
-  simp [k]
+  simp only [Equiv.trans_apply, Equiv.swap_apply_left, Equiv.apply_symm_apply, k]
 
 open scoped Classical in
 private def paintAdvance (H : BiHyperData) (enumG : ℕ ≃ H.G) (st : H.State) (tk : Task H) :
@@ -923,7 +928,7 @@ private theorem exists_paint (H : BiHyperData) : Nonempty (H.Paint) := by
   have hcover : ∀ x : H.G, ∃ n : ℕ, x ∈ (seq n).dom := by
     intro x
     let n := sched.symm (.ensure x, 0)
-    have hsn : (sched n).1 = .ensure x := by simp [n]
+    have hsn : (sched n).1 = .ensure x := by simp only [Equiv.apply_symm_apply, n]
     refine ⟨n + 1, ?_⟩
     change x ∈ (advance (seq n) (sched n).1).val.dom
     rw [hsn]
@@ -950,7 +955,7 @@ private theorem exists_paint (H : BiHyperData) : Nonempty (H.Paint) := by
       ∃ t : H.G, c (t * x) = {0} ∧ c (t * y) = {2} ∧ c (t * z) = {3} := by
     intro x y z hxy hxz hyz hno
     let n := sched.symm (.sep x y z, 0)
-    have hsn : (sched n).1 = .sep x y z := by simp [n]
+    have hsn : (sched n).1 = .sep x y z := by simp only [Equiv.apply_symm_apply, n]
     have hcond : x ≠ y ∧ x ≠ z ∧ y ≠ z ∧ ¬H.Touch x y z := ⟨hxy, hxz, hyz, hno⟩
     let ex := H.step_sep (seq n) hxy hxz hyz hno
     have hseq1 : seq (n + 1) = ex.choose := by
@@ -962,7 +967,7 @@ private theorem exists_paint (H : BiHyperData) : Nonempty (H.Paint) := by
   have ht2 : ∀ x y : H.G, x ≠ y → ∃ t : H.G, c (t * x) = {0} ∧ c (t * y) = {2} := by
     intro x y hxy
     let n := sched.symm (.t2 x y, 0)
-    have hsn : (sched n).1 = .t2 x y := by simp [n]
+    have hsn : (sched n).1 = .t2 x y := by simp only [Equiv.apply_symm_apply, n]
     let ex := H.step_t2 (seq n) hxy
     have hseq1 : seq (n + 1) = ex.choose := by
       change (advance (seq n) (sched n).1).val = ex.choose
@@ -974,7 +979,7 @@ private theorem exists_paint (H : BiHyperData) : Nonempty (H.Paint) := by
       ∃ z : H.G, ∀ t ∈ T, c (t * z) = meet3 (c (t * x)) (c (t * y)) (c (t * v)) := by
     intro x y v ht T
     let n := sched.symm (.meet x y v T, 0)
-    have hsn : (sched n).1 = .meet x y v T := by simp [n]
+    have hsn : (sched n).1 = .meet x y v T := by simp only [Equiv.apply_symm_apply, n]
     let ex := H.step_meet (seq n) ht T
     have hseq1 : seq (n + 1) = ex.choose := by
       change (advance (seq n) (sched n).1).val = ex.choose
@@ -1009,7 +1014,7 @@ private theorem exists_paint (H : BiHyperData) : Nonempty (H.Paint) := by
     obtain ⟨k, hk⟩ := hinf
     let n := sched.symm (.close z x S T, k)
     have hMn : M ≤ n := hk
-    have hsn : (sched n).1 = .close z x S T := by simp [n]
+    have hsn : (sched n).1 = .close z x S T := by simp only [Equiv.apply_symm_apply, n]
     have hmatchn : MatchDominates (seq n).val z x T := by
       intro u hu
       have huz : u * z ∈ (seq n).dom :=
@@ -1037,7 +1042,7 @@ private theorem exists_paint (H : BiHyperData) : Nonempty (H.Paint) := by
       c (enumG (m + 1) * a) = {1} := by
     intro m
     let n := sched.symm (.conv m, 0)
-    have hsn : (sched n).1 = .conv m := by simp [n]
+    have hsn : (sched n).1 = .conv m := by simp only [Equiv.apply_symm_apply, n]
     let T : Finset H.G := (Finset.range (m + 1)).image enumG
     have hnot : enumG (m + 1) ∉ T := by
       intro hm
@@ -1061,7 +1066,7 @@ private theorem exists_paint (H : BiHyperData) : Nonempty (H.Paint) := by
       c (a * b) = {1} := by
     intro D
     let n := sched.symm (.discont D, 0)
-    have hsn : (sched n).1 = .discont D := by simp [n]
+    have hsn : (sched n).1 = .discont D := by simp only [Equiv.apply_symm_apply, n]
     let ex := H.step_discont (seq n) D
     have hseq1 : seq (n + 1) = ex.choose := by
       change (advance (seq n) (sched n).1).val = ex.choose
@@ -1078,7 +1083,7 @@ private theorem exists_paint (H : BiHyperData) : Nonempty (H.Paint) := by
       (∀ f : H.G ≃ H.G, H.Kills i f → c (f w) = {1}) := by
     intro i T
     let n := sched.symm (.kill i T, 0)
-    have hsn : (sched n).1 = .kill i T := by simp [n]
+    have hsn : (sched n).1 = .kill i T := by simp only [Equiv.apply_symm_apply, n]
     let ex := H.step_kill (seq n) i T
     have hseq1 : seq (n + 1) = ex.choose := by
       change (advance (seq n) (sched n).1).val = ex.choose
@@ -1792,8 +1797,10 @@ private theorem zTouch_pair_iff (x y : ℤ) :
   simp only [zTouch, toAdd_ofAdd]
   constructor
   · rintro ⟨z, hxy, _, _, k, heq⟩
-    have hx : x ∈ ({k, k + 1, k + 3} : Finset ℤ) := heq ▸ by simp
-    have hy : y ∈ ({k, k + 1, k + 3} : Finset ℤ) := heq ▸ by simp
+    have hx : x ∈ ({k, k + 1, k + 3} : Finset ℤ) := heq ▸ by simp only [Finset.mem_insert,
+        Finset.mem_singleton, true_or]
+    have hy : y ∈ ({k, k + 1, k + 3} : Finset ℤ) := heq ▸ by simp only [Finset.mem_insert,
+        Finset.mem_singleton, true_or, or_true]
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
     refine ⟨hxy, abs_le.mpr ?_⟩
     rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;> omega
@@ -1804,7 +1811,7 @@ private theorem zTouch_pair_iff (x y : ℤ) :
     rcases hcases with h | h | h | h | h | h
     · refine ⟨x + 3, hxy, by omega, by omega, x, ?_⟩
       have hy : y = x + 1 := by omega
-      subst hy; ext w; simp
+      subst hy; ext w; simp only [Finset.mem_insert, Finset.mem_singleton]
     · refine ⟨x - 1, hxy, by omega, by omega, x - 1, ?_⟩
       have hy : y = x + 2 := by omega
       subst hy; ext w; simp only [Finset.mem_insert, Finset.mem_singleton]; omega
@@ -1894,7 +1901,7 @@ private theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
   let g : ℤ ≃ ℤ :=
     { toFun := fun n ↦ Multiplicative.toAdd (f (Multiplicative.ofAdd n))
       invFun := fun n ↦ Multiplicative.toAdd (f.symm (Multiplicative.ofAdd n))
-      left_inv := fun n ↦ by simp
+      left_inv := fun n ↦ by simp only [ofAdd_toAdd, Equiv.symm_apply_apply, toAdd_ofAdd]
       right_inv := fun n ↦ by simp }
   have hg0 : g 0 = 0 := by simpa [g] using congrArg Multiplicative.toAdd hf1
   have hg_touch : ∀ x y z : ℤ,
@@ -2007,11 +2014,11 @@ private def ZData : BiHyperData where
   touch_symm12 a b c h := by
     obtain ⟨h1, h2, h3, k, heq⟩ := h
     refine ⟨h1.symm, h3, h2, k, ?_⟩
-    rw [← heq]; ext w; simp [or_left_comm]
+    rw [← heq]; ext w; simp only [Finset.mem_insert, Finset.mem_singleton, or_left_comm]
   touch_symm23 a b c h := by
     obtain ⟨h1, h2, h3, k, heq⟩ := h
     refine ⟨h2, h1, h3.symm, k, ?_⟩
-    rw [← heq]; ext w; simp [or_comm]
+    rw [← heq]; ext w; simp only [Finset.mem_insert, Finset.mem_singleton, or_comm]
   touch_left g a b c := by
     simp only [zTouch, toAdd_mul, ne_eq, add_right_inj]
     constructor
@@ -2178,11 +2185,12 @@ private theorem b2_eq_e2_of_card_one {v : B2} (h : v.support.card = 1) : ∃ n, 
   ext k
   by_cases hkn : k = n
   · subst hkn
-    have hmem : k ∈ v.support := by rw [hn]; simp
-    simp [e2, zmod2_eq_one (Finsupp.mem_support_iff.mp hmem)]
-  · have hnot : k ∉ v.support := by rw [hn]; simp [hkn]
+    have hmem : k ∈ v.support := by rw [hn]; simp only [Finset.mem_singleton]
+    simp only [zmod2_eq_one (Finsupp.mem_support_iff.mp hmem), e2, Finsupp.single_eq_same]
+  · have hnot : k ∉ v.support := by rw [hn]; simp only [Finset.mem_singleton, hkn,
+      not_false_eq_true]
     simp only [Finsupp.mem_support_iff, not_not] at hnot
-    simp [e2, Ne.symm hkn, hnot]
+    simp only [hnot, e2, ne_eq, Ne.symm hkn, not_false_eq_true, Finsupp.single_eq_of_ne']
 
 private def b2Edge (u v w : B2) : Prop :=
   ∃ (g : B2) (n j : ℕ), j < n + 3 ∧
@@ -2242,32 +2250,40 @@ private theorem b2_pair_cases {g u v w : B2} {n j : ℕ}
   set B := g + e2 n
   set C := g + e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1)
   have hlt := lt_two_mul_kIdx n j
-  have hAB : A + B = e2 n := by simp [A, B, ← add_assoc, b2_add_self]
+  have hAB : A + B = e2 n := by simp only [← add_assoc, b2_add_self, zero_add, A, B]
   have hAC : A + C = e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1) := by
-    simp [A, C, ← add_assoc, b2_add_self]
+    simp only [← add_assoc, b2_add_self, zero_add, A, C]
   have hBC : B + C = e2 n + e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1) := by
     have : (g + e2 n) + (g + e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1)) =
         (g + g) + e2 n + e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1) := by abel
     rw [this, b2_add_self, zero_add]
-  have hu : u ∈ ({A, B, C} : Finset B2) := heq ▸ by simp
-  have hv : v ∈ ({A, B, C} : Finset B2) := heq ▸ by simp
-  have hw : w ∈ ({A, B, C} : Finset B2) := heq ▸ by simp
-  have hA : A ∈ ({u, v, w} : Finset B2) := heq.symm ▸ by simp
-  have hB : B ∈ ({u, v, w} : Finset B2) := heq.symm ▸ by simp
-  have hC : C ∈ ({u, v, w} : Finset B2) := heq.symm ▸ by simp
+  have hu : u ∈ ({A, B, C} : Finset B2) := heq ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, true_or]
+  have hv : v ∈ ({A, B, C} : Finset B2) := heq ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, true_or, or_true]
+  have hw : w ∈ ({A, B, C} : Finset B2) := heq ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, or_true]
+  have hA : A ∈ ({u, v, w} : Finset B2) := heq.symm ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, true_or]
+  have hB : B ∈ ({u, v, w} : Finset B2) := heq.symm ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, true_or, or_true]
+  have hC : C ∈ ({u, v, w} : Finset B2) := heq.symm ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, or_true]
   simp only [Finset.mem_insert, Finset.mem_singleton] at hu hv hw hA hB hC
   have hneAB : A ≠ B := fun h ↦ by
     have := congrArg (fun x ↦ A + x) h; rw [b2_add_self, hAB] at this
     have hc := congrArg (fun x : B2 ↦ x.support.card) this
-    simp [(@b2_triple_cards n j).1] at hc
+    simp only [Finsupp.support_zero, Finset.card_empty, (@b2_triple_cards n j).1, zero_ne_one] at hc
   have hneAC : A ≠ C := fun h ↦ by
     have := congrArg (fun x ↦ A + x) h; rw [b2_add_self, hAC] at this
     have hc := congrArg (fun x : B2 ↦ x.support.card) this
-    simp [(@b2_triple_cards n j).2.1] at hc
+    simp only [Finsupp.support_zero, Finset.card_empty, (@b2_triple_cards n j).2.1,
+        OfNat.zero_ne_ofNat] at hc
   have hneBC : B ≠ C := fun h ↦ by
     have := congrArg (fun x ↦ B + x) h; rw [b2_add_self, hBC] at this
     have hc := congrArg (fun x : B2 ↦ x.support.card) this
-    simp [(@b2_triple_cards n j).2.2] at hc
+    simp only [Finsupp.support_zero, Finset.card_empty, (@b2_triple_cards n j).2.2,
+        OfNat.zero_ne_ofNat] at hc
   rcases hu with rfl | rfl | rfl <;> rcases hv with rfl | rfl | rfl
   · exact (hne rfl).elim
   · left; refine ⟨hAB, rfl, ?_⟩
@@ -2313,7 +2329,8 @@ private theorem b2_deg_en (n : ℕ) :
   set S₂ := (Finset.range (n + 3)).image fun j ↦ e2 n + e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1)
   have hne : (0 : B2) ≠ e2 n := fun h ↦ by
     have := congrArg (fun x : B2 ↦ x.support.card) h
-    simp [(@b2_triple_cards n 0).1] at this
+    simp only [Finsupp.support_zero, Finset.card_empty, (@b2_triple_cards n 0).1,
+        zero_ne_one] at this
   constructor
   · intro w
     constructor
@@ -2365,7 +2382,8 @@ private theorem b2_deg_en (n : ℕ) :
       have hsupp := congrArg (fun y : B2 ↦ y.support) heq
       rw [(@b2_triple_supp n j₁).2.1, (@b2_triple_supp n j₂).2.1] at hsupp
       have hmem : 2 * kIdx n j₁ ∈ ({2 * kIdx n j₂, 2 * kIdx n j₂ + 1} : Finset ℕ) :=
-        hsupp ▸ by simp
+        hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+            one_ne_zero, or_false]
       simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
       have hk : kIdx n j₁ = kIdx n j₂ := by omega
       exact (kIdx_inj (Finset.mem_range.mp hj₁) (Finset.mem_range.mp hj₂) hk).2
@@ -2377,7 +2395,8 @@ private theorem b2_deg_en (n : ℕ) :
       have hlt₁ := lt_two_mul_kIdx n j₁
       have hlt₂ := lt_two_mul_kIdx n j₂
       have hmem : 2 * kIdx n j₁ ∈ ({n, 2 * kIdx n j₂, 2 * kIdx n j₂ + 1} : Finset ℕ) :=
-        hsupp ▸ by simp
+        hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+            one_ne_zero, or_false, or_true]
       simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
       have hk : kIdx n j₁ = kIdx n j₂ := by omega
       exact (kIdx_inj (Finset.mem_range.mp hj₁) (Finset.mem_range.mp hj₂) hk).2
@@ -2401,7 +2420,8 @@ private theorem b2_deg_other {v : B2} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
             {2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} := by
           rw [← (@b2_triple_supp n j).2.1, ← (@b2_triple_supp n₀ j₀).2.1, ← hsum, hsum₀]
         have hmem : 2 * kIdx n j ∈ ({2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} : Finset ℕ) :=
-          hsupp ▸ by simp
+          hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+              one_ne_zero, or_false]
         simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
         have hk : kIdx n j = kIdx n₀ j₀ := by omega
         obtain ⟨rfl, rfl⟩ := kIdx_inj hj hj₀ hk
@@ -2430,26 +2450,27 @@ private theorem b2_deg_other {v : B2} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
         have hlt := lt_two_mul_kIdx n j
         have hlt₀ := lt_two_mul_kIdx n₀ j₀
         have hmin1 : n ∈ ({n₀, 2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} : Finset ℕ) :=
-          hsupp ▸ by simp
+          hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, true_or]
         have hmin2 : n₀ ∈ ({n, 2 * kIdx n j, 2 * kIdx n j + 1} : Finset ℕ) :=
-          hsupp.symm ▸ by simp
+          hsupp.symm ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, true_or]
         simp only [Finset.mem_insert, Finset.mem_singleton] at hmin1 hmin2
         have hn : n = n₀ := by omega
         subst hn
         have hkmem : 2 * kIdx n j ∈ ({n, 2 * kIdx n j₀, 2 * kIdx n j₀ + 1} : Finset ℕ) :=
-          hsupp ▸ by simp
+          hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+              one_ne_zero, or_false, or_true]
         simp only [Finset.mem_insert, Finset.mem_singleton] at hkmem
         have hk : kIdx n j = kIdx n j₀ := by omega
         obtain ⟨_, rfl⟩ := kIdx_inj hj hj₀ hk
         have h0mem : (0 : B2) ∈
             ({g + e2 n, g + e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1)} : Finset B2) :=
-          hpair ▸ by simp
+          hpair ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, true_or]
         simp only [Finset.mem_insert, Finset.mem_singleton] at h0mem
         rcases h0mem with h | h
         · have hg : g = e2 n := by
             have := congrArg (fun x ↦ x + e2 n) h
             simpa [add_assoc, b2_add_self] using this.symm
-          simp [hw, hg]
+          simp only [hw, hg, Finset.mem_insert, Finset.mem_singleton, true_or]
         · have hg : g = e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1) := by
             have := congrArg (fun x ↦ x + (e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1))) h
             have hlhs : g + e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1) +
@@ -2457,7 +2478,7 @@ private theorem b2_deg_other {v : B2} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
               rw [add_assoc g, add_assoc g, b2_add_self, add_zero]
             rw [hlhs, zero_add] at this
             exact this.symm
-          simp [hw, hg]
+          simp only [hw, hg, Finset.mem_insert, Finset.mem_singleton, or_true]
   · refine ⟨∅, fun w hw ↦ (hex ⟨w, hw⟩).elim, by simp⟩
 
 private theorem b2Edge_ne {u v w : B2} (h : b2Edge u v w) : u ≠ v ∧ u ≠ w ∧ v ≠ w := by
@@ -2466,7 +2487,8 @@ private theorem b2Edge_ne {u v w : B2} (h : b2Edge u v w) : u ≠ v ∧ u ≠ w 
     have := congrArg (fun z ↦ a + z) he
     rw [b2_add_self, ← add_assoc, b2_add_self, zero_add] at this
     have := congrArg (fun z : B2 ↦ z.support.card) this
-    simp [(@b2_triple_cards n j).1] at this
+    simp only [Finsupp.support_zero, Finset.card_empty, (@b2_triple_cards n j).1,
+        zero_ne_one] at this
   have hne2 : a ≠ a + e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1) := fun he ↦ by
     have := congrArg (fun z ↦ a + z) he
     have hlhs : a + (a + e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1)) =
@@ -2474,7 +2496,8 @@ private theorem b2Edge_ne {u v w : B2} (h : b2Edge u v w) : u ≠ v ∧ u ≠ w 
       rw [← add_assoc, ← add_assoc, b2_add_self, zero_add]
     rw [b2_add_self, hlhs] at this
     have := congrArg (fun z : B2 ↦ z.support.card) this
-    simp [(@b2_triple_cards n j).2.1] at this
+    simp only [Finsupp.support_zero, Finset.card_empty, (@b2_triple_cards n j).2.1,
+        OfNat.zero_ne_ofNat] at this
   have hne3 : a + e2 n ≠ a + e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1) := fun he ↦ by
     have := congrArg (fun z ↦ (a + e2 n) + z) he
     have hlhs : (a + e2 n) + (a + e2 (2 * kIdx n j) + e2 (2 * kIdx n j + 1)) =
@@ -2484,7 +2507,8 @@ private theorem b2Edge_ne {u v w : B2} (h : b2Edge u v w) : u ≠ v ∧ u ≠ w 
       rw [this, b2_add_self, zero_add]
     rw [b2_add_self, hlhs] at this
     have := congrArg (fun z : B2 ↦ z.support.card) this
-    simp [(@b2_triple_cards n j).2.2] at this
+    simp only [Finsupp.support_zero, Finset.card_empty, (@b2_triple_cards n j).2.2,
+        OfNat.zero_ne_ofNat] at this
   have h3 : ({u, v, w} : Finset B2).card = 3 := by
     rw [heq, Finset.card_insert_of_notMem (by simp [hne1, hne2]), Finset.card_pair hne3]
   refine ⟨fun he ↦ ?_, fun he ↦ ?_, fun he ↦ ?_⟩
@@ -2492,11 +2516,13 @@ private theorem b2Edge_ne {u v w : B2} (h : b2Edge u v w) : u ≠ v ∧ u ≠ w 
       rw [Finset.insert_eq_of_mem (by simp)]; exact Finset.card_le_two
     omega
   · subst he; have : ({u, v, u} : Finset B2).card ≤ 2 := by
-      have he' : ({u, v, u} : Finset B2) = {v, u} := by ext z; simp [or_comm]
+      have he' : ({u, v, u} : Finset B2) = {v, u} := by ext z; simp only [Finset.mem_insert,
+          Finset.mem_singleton, or_comm, true_or, Finset.insert_eq_of_mem]
       rw [he']; exact Finset.card_le_two
     omega
   · subst he; have : ({u, v, v} : Finset B2).card ≤ 2 := by
-      have he' : ({u, v, v} : Finset B2) = {u, v} := by ext z; simp
+      have he' : ({u, v, v} : Finset B2) = {u, v} := by ext z; simp only [Finset.mem_singleton,
+          Finset.insert_eq_of_mem, Finset.mem_insert]
       rw [he']; exact Finset.card_le_two
     omega
 
@@ -2506,7 +2532,7 @@ private theorem b2Touch_rigid (f : Multiplicative B2 ≃ Multiplicative B2)
   let g : B2 ≃ B2 :=
     { toFun := fun x ↦ Multiplicative.toAdd (f (Multiplicative.ofAdd x))
       invFun := fun x ↦ Multiplicative.toAdd (f.symm (Multiplicative.ofAdd x))
-      left_inv := fun x ↦ by simp
+      left_inv := fun x ↦ by simp only [ofAdd_toAdd, Equiv.symm_apply_apply, toAdd_ofAdd]
       right_inv := fun x ↦ by simp }
   have hg0 : g 0 = 0 := by simpa [g] using congrArg Multiplicative.toAdd hf1
   have hEdge_trans : ∀ d u v w : B2, b2Edge (d + u) (d + v) (d + w) ↔ b2Edge u v w := by
@@ -2537,13 +2563,15 @@ private theorem b2Touch_rigid (f : Multiplicative B2 ≃ Multiplicative B2)
     have hφ_edge : ∀ a b c, b2Edge (φ a) (φ b) (φ c) ↔ b2Edge a b c := fun a b c ↦ by
       change b2Edge (g x + g (x + a)) (g x + g (x + b)) (g x + g (x + c)) ↔ b2Edge a b c
       rw [hEdge_trans, hg_edge, hEdge_trans]
-    have hφ0 : φ 0 = 0 := by simp [φ, b2_add_self]
+    have hφ0 : φ 0 = 0 := by simp only [Equiv.trans_apply, Equiv.coe_addLeft, add_zero,
+        b2_add_self, φ]
     set v := φ (e2 n)
     have hv0 : v ≠ 0 := by
       rw [← hφ0]
       exact φ.injective.ne fun h ↦ by
         have := congrArg (fun z : B2 ↦ z.support.card) h
-        simp [(@b2_triple_cards n 0).1] at this
+        simp only [(@b2_triple_cards n 0).1, Finsupp.support_zero, Finset.card_empty,
+            one_ne_zero] at this
     have hv1 : v.support.card = 1 := by
       by_contra hne1
       obtain ⟨T, hT, hTle⟩ := b2_deg_other hv0 hne1
@@ -2641,7 +2669,8 @@ private def BoolSumData : BiHyperData where
         have := congrArg (fun z ↦ x + z) h
         rw [b2_add_self, ← add_assoc, b2_add_self, zero_add] at this
         have := congrArg (fun z : B2 ↦ z.support.card) this
-        simp [(@b2_triple_cards n 0).1] at this
+        simp only [Finsupp.support_zero, Finset.card_empty, (@b2_triple_cards n 0).1,
+            zero_ne_one] at this
       have hne2 : x ≠ x + e2 (2 * kIdx n 0) + e2 (2 * kIdx n 0 + 1) := fun h ↦ by
         have := congrArg (fun z ↦ x + z) h
         have hlhs : x + (x + e2 (2 * kIdx n 0) + e2 (2 * kIdx n 0 + 1)) =
@@ -2649,7 +2678,8 @@ private def BoolSumData : BiHyperData where
           rw [← add_assoc, ← add_assoc, b2_add_self, zero_add]
         rw [b2_add_self, hlhs] at this
         have := congrArg (fun z : B2 ↦ z.support.card) this
-        simp [(@b2_triple_cards n 0).2.1] at this
+        simp only [Finsupp.support_zero, Finset.card_empty, (@b2_triple_cards n 0).2.1,
+            OfNat.zero_ne_ofNat] at this
       have hne3 : x + e2 n ≠ x + e2 (2 * kIdx n 0) + e2 (2 * kIdx n 0 + 1) := fun h ↦ by
         have := congrArg (fun z ↦ (x + e2 n) + z) h
         have hlhs : (x + e2 n) + (x + e2 (2 * kIdx n 0) + e2 (2 * kIdx n 0 + 1)) =
@@ -2659,7 +2689,8 @@ private def BoolSumData : BiHyperData where
           rw [this, b2_add_self, zero_add]
         rw [b2_add_self, hlhs] at this
         have := congrArg (fun z : B2 ↦ z.support.card) this
-        simp [(@b2_triple_cards n 0).2.2] at this
+        simp only [Finsupp.support_zero, Finset.card_empty, (@b2_triple_cards n 0).2.2,
+            OfNat.zero_ne_ofNat] at this
       exact ⟨fun h ↦ hne1 (congrArg Multiplicative.toAdd h),
         fun h ↦ hne2 (congrArg Multiplicative.toAdd h),
         fun h ↦ hne3 (congrArg Multiplicative.toAdd h),
@@ -2758,20 +2789,22 @@ private theorem b3_eq_single_of_card_one {v : B3} (h : v.support.card = 1) :
     ∃ n, v = e3 n ∨ v = -e3 n := by
   obtain ⟨n, hn⟩ := Finset.card_eq_one.mp h
   refine ⟨n, ?_⟩
-  have hmem : n ∈ v.support := by rw [hn]; simp
+  have hmem : n ∈ v.support := by rw [hn]; simp only [Finset.mem_singleton]
   rcases zmod3_cases (Finsupp.mem_support_iff.mp hmem) with h1 | h2
   · left; ext k
     by_cases hkn : k = n
-    · subst hkn; simp [e3, h1]
-    · have hnot : k ∉ v.support := by rw [hn]; simp [hkn]
+    · subst hkn; simp only [h1, e3, Finsupp.single_eq_same]
+    · have hnot : k ∉ v.support := by rw [hn]; simp only [Finset.mem_singleton, hkn,
+        not_false_eq_true]
       simp only [Finsupp.mem_support_iff, not_not] at hnot
-      simp [e3, Ne.symm hkn, hnot]
+      simp only [hnot, e3, ne_eq, Ne.symm hkn, not_false_eq_true, Finsupp.single_eq_of_ne']
   · right; ext k
     by_cases hkn : k = n
     · subst hkn
       simp only [Finsupp.coe_neg, Pi.neg_apply, e3, Finsupp.single_eq_same, h2]
       decide
-    · have hnot : k ∉ v.support := by rw [hn]; simp [hkn]
+    · have hnot : k ∉ v.support := by rw [hn]; simp only [Finset.mem_singleton, hkn,
+        not_false_eq_true]
       simp only [Finsupp.mem_support_iff, not_not] at hnot
       simp [e3, Ne.symm hkn, hnot]
 
@@ -2794,7 +2827,7 @@ private theorem b3_triple_supp {n j : ℕ} :
       {n, 2 * kIdx n j, 2 * kIdx n j + 1} := by
   have hlt := lt_two_mul_kIdx n j
   have h1 : (e3 n).support = {n} := Finsupp.support_single n (by decide)
-  have h1' : (-e3 n).support = {n} := by simp [h1]
+  have h1' : (-e3 n).support = {n} := by simp only [Finsupp.support_neg, h1]
   have h2 : (e3 (2 * kIdx n j) + e3 (2 * kIdx n j + 1)).support =
       {2 * kIdx n j, 2 * kIdx n j + 1} := by
     ext m
@@ -2838,11 +2871,12 @@ private theorem b3_triple_ne {a : B3} {n j : ℕ} :
   · have := congrArg (fun x ↦ x - a) h
     rw [sub_self, add_sub_cancel_left] at this
     have hc := congrArg (fun x : B3 ↦ x.support.card) this
-    simp [(@b3_triple_cards n j).1] at hc
+    simp only [Finsupp.support_zero, Finset.card_empty, (@b3_triple_cards n j).1, zero_ne_one] at hc
   · have := congrArg (fun x ↦ x - a) h
     rw [sub_self, add_assoc, add_sub_cancel_left] at this
     have hc := congrArg (fun x : B3 ↦ x.support.card) this
-    simp [(@b3_triple_cards n j).2.2.1] at hc
+    simp only [Finsupp.support_zero, Finset.card_empty, (@b3_triple_cards n j).2.2.1,
+        OfNat.zero_ne_ofNat] at hc
   · have := congrArg (fun x ↦ x - (a + e3 n)) h
     have hrhs : a + e3 (2 * kIdx n j) + e3 (2 * kIdx n j + 1) - (a + e3 n) =
         e3 (2 * kIdx n j) + e3 (2 * kIdx n j + 1) - e3 n := by abel
@@ -2869,11 +2903,16 @@ private theorem b3_pair_cases {g u v w : B3} {n j : ℕ} (hne : u ≠ v)
   set B := g + e3 n
   set C := g + e3 (2 * kIdx n j) + e3 (2 * kIdx n j + 1)
   obtain ⟨hneAB, hneAC, hneBC⟩ := @b3_triple_ne g n j
-  have hu : u ∈ ({A, B, C} : Finset B3) := heq ▸ by simp
-  have hv : v ∈ ({A, B, C} : Finset B3) := heq ▸ by simp
-  have hA : A ∈ ({u, v, w} : Finset B3) := heq.symm ▸ by simp
-  have hB : B ∈ ({u, v, w} : Finset B3) := heq.symm ▸ by simp
-  have hC : C ∈ ({u, v, w} : Finset B3) := heq.symm ▸ by simp
+  have hu : u ∈ ({A, B, C} : Finset B3) := heq ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, true_or]
+  have hv : v ∈ ({A, B, C} : Finset B3) := heq ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, true_or, or_true]
+  have hA : A ∈ ({u, v, w} : Finset B3) := heq.symm ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, true_or]
+  have hB : B ∈ ({u, v, w} : Finset B3) := heq.symm ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, true_or, or_true]
+  have hC : C ∈ ({u, v, w} : Finset B3) := heq.symm ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, or_true]
   simp only [Finset.mem_insert, Finset.mem_singleton] at hu hv hA hB hC
   rcases hu with rfl | rfl | rfl <;> rcases hv with rfl | rfl | rfl
   · exact (hne rfl).elim
@@ -2923,7 +2962,8 @@ private theorem b3_deg_en (n : ℕ) :
   intro S
   have hne : (0 : B3) ≠ e3 n := fun h ↦ by
     have := congrArg (fun x : B3 ↦ x.support.card) h
-    simp [(@b3_triple_cards n 0).1] at this
+    simp only [Finsupp.support_zero, Finset.card_empty, (@b3_triple_cards n 0).1,
+        zero_ne_one] at this
   constructor
   · intro w
     constructor
@@ -2962,7 +3002,8 @@ private theorem b3_deg_en (n : ℕ) :
     have hsupp := congrArg (fun y : B3 ↦ y.support) heq
     rw [(@b3_triple_supp n j₁).2.2.1, (@b3_triple_supp n j₂).2.2.1] at hsupp
     have hmem : 2 * kIdx n j₁ ∈ ({2 * kIdx n j₂, 2 * kIdx n j₂ + 1} : Finset ℕ) :=
-      hsupp ▸ by simp
+      hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add, one_ne_zero,
+          or_false]
     simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
     have hk : kIdx n j₁ = kIdx n j₂ := by omega
     exact (kIdx_inj (Finset.mem_range.mp hj₁) (Finset.mem_range.mp hj₂) hk).2
@@ -3021,7 +3062,8 @@ private theorem b3_deg_neg_en (n : ℕ) :
     have hlt₁ := lt_two_mul_kIdx n j₁
     have hlt₂ := lt_two_mul_kIdx n j₂
     have hmem : 2 * kIdx n j₁ ∈ ({n, 2 * kIdx n j₂, 2 * kIdx n j₂ + 1} : Finset ℕ) :=
-      hsupp ▸ by simp
+      hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add, one_ne_zero,
+          or_false, or_true]
     simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
     have hk : kIdx n j₁ = kIdx n j₂ := by omega
     exact (kIdx_inj (Finset.mem_range.mp hj₁) (Finset.mem_range.mp hj₂) hk).2
@@ -3047,21 +3089,23 @@ private theorem b3_deg_other {v : B3} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
             {2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} := by
           rw [← (@b3_triple_supp n j).2.2.1, ← (@b3_triple_supp n₀ j₀).2.2.1, ← hdiff, hdiff₀]
         have hmem : 2 * kIdx n j ∈ ({2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} : Finset ℕ) :=
-          hsupp ▸ by simp
+          hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+              one_ne_zero, or_false]
         simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
         have hk : kIdx n j = kIdx n₀ j₀ := by omega
         obtain ⟨rfl, rfl⟩ := kIdx_inj hj hj₀ hk
-        simp [← hg]
+        simp only [← hg, zero_add, Finset.mem_insert, Finset.mem_singleton, right_eq_add, true_or]
       · rw [sub_zero] at hdiff hdiff₀
         have hsupp : ({2 * kIdx n j, 2 * kIdx n j + 1} : Finset ℕ) =
             {2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} := by
           rw [← (@b3_triple_supp n j).2.2.2.1, ← (@b3_triple_supp n₀ j₀).2.2.1, ← hdiff, hdiff₀]
         have hmem : 2 * kIdx n j ∈ ({2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} : Finset ℕ) :=
-          hsupp ▸ by simp
+          hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+              one_ne_zero, or_false]
         simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
         have hk : kIdx n j = kIdx n₀ j₀ := by omega
         obtain ⟨rfl, rfl⟩ := kIdx_inj hj hj₀ hk
-        simp [← hg]
+        simp only [← hg, Finset.mem_insert, add_eq_right, Finset.mem_singleton, or_true]
       · exfalso; rw [sub_zero] at hdiff hdiff₀
         have := congrArg (fun x : B3 ↦ x.support.card) (hdiff₀.symm.trans hdiff)
         rw [(@b3_triple_cards n₀ j₀).2.2.1, (@b3_triple_cards n j).2.2.2.2.1] at this; omega
@@ -3079,21 +3123,23 @@ private theorem b3_deg_other {v : B3} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
             {2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} := by
           rw [← (@b3_triple_supp n j).2.2.1, ← (@b3_triple_supp n₀ j₀).2.2.2.1, ← hdiff, hdiff₀]
         have hmem : 2 * kIdx n j ∈ ({2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} : Finset ℕ) :=
-          hsupp ▸ by simp
+          hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+              one_ne_zero, or_false]
         simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
         have hk : kIdx n j = kIdx n₀ j₀ := by omega
         obtain ⟨rfl, rfl⟩ := kIdx_inj hj hj₀ hk
-        simp [← hg]
+        simp only [← hg, zero_add, Finset.mem_insert, Finset.mem_singleton, right_eq_add, true_or]
       · rw [sub_zero] at hdiff hdiff₀
         have hsupp : ({2 * kIdx n j, 2 * kIdx n j + 1} : Finset ℕ) =
             {2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} := by
           rw [← (@b3_triple_supp n j).2.2.2.1, ← (@b3_triple_supp n₀ j₀).2.2.2.1, ← hdiff, hdiff₀]
         have hmem : 2 * kIdx n j ∈ ({2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} : Finset ℕ) :=
-          hsupp ▸ by simp
+          hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+              one_ne_zero, or_false]
         simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
         have hk : kIdx n j = kIdx n₀ j₀ := by omega
         obtain ⟨rfl, rfl⟩ := kIdx_inj hj hj₀ hk
-        simp [← hg]
+        simp only [← hg, Finset.mem_insert, add_eq_right, Finset.mem_singleton, or_true]
       · exfalso; rw [sub_zero] at hdiff hdiff₀
         have := congrArg (fun x : B3 ↦ x.support.card) (hdiff₀.symm.trans hdiff)
         rw [(@b3_triple_cards n₀ j₀).2.2.2.1, (@b3_triple_cards n j).2.2.2.2.1] at this; omega
@@ -3124,13 +3170,14 @@ private theorem b3_deg_other {v : B3} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
         have hn : n = n₀ := by omega
         subst hn
         have hkmem : 2 * kIdx n j ∈ ({n, 2 * kIdx n j₀, 2 * kIdx n j₀ + 1} : Finset ℕ) :=
-          hsupp ▸ by simp
+          hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+              one_ne_zero, or_false, or_true]
         simp only [Finset.mem_insert, Finset.mem_singleton] at hkmem
         obtain ⟨_, rfl⟩ := kIdx_inj hj hj₀ (by omega)
         have hg : g = -e3 n := by
           have := congrArg (fun x ↦ x - e3 n) hu.symm
           simpa using this
-        simp [hw, hg]
+        simp only [neg_add_rev, hw, hg, Finset.mem_insert, Finset.mem_singleton, true_or]
       · rw [sub_zero] at hdiff hdiff₀
         have hsupp : ({n, 2 * kIdx n j, 2 * kIdx n j + 1} : Finset ℕ) =
             {n₀, 2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} := by
@@ -3143,7 +3190,8 @@ private theorem b3_deg_other {v : B3} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
         have hn : n = n₀ := by omega
         subst hn
         have hkmem : 2 * kIdx n j ∈ ({n, 2 * kIdx n j₀, 2 * kIdx n j₀ + 1} : Finset ℕ) :=
-          hsupp ▸ by simp
+          hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+              one_ne_zero, or_false, or_true]
         simp only [Finset.mem_insert, Finset.mem_singleton] at hkmem
         obtain ⟨_, rfl⟩ := kIdx_inj hj hj₀ (by omega)
         have hg : g = -(e3 (2 * kIdx n j) + e3 (2 * kIdx n j + 1)) := by
@@ -3152,7 +3200,7 @@ private theorem b3_deg_other {v : B3} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
               (e3 (2 * kIdx n j) + e3 (2 * kIdx n j + 1)) = g := by abel
           rw [hlhs, zero_sub] at this
           exact this
-        simp [hw, hg]
+        simp only [neg_add_rev, hw, hg, Finset.mem_insert, Finset.mem_singleton, or_true]
     · refine ⟨{-e3 n₀, -(e3 (2 * kIdx n₀ j₀) + e3 (2 * kIdx n₀ j₀ + 1))}, ?_, Finset.card_le_two⟩
       intro w ⟨g, n, j, hj, heq⟩
       rcases b3_pair_cases hv0.symm heq with ⟨hdiff, _, _, _⟩ | ⟨hdiff, _, _, _⟩ |
@@ -3177,13 +3225,14 @@ private theorem b3_deg_other {v : B3} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
         have hn : n = n₀ := by omega
         subst hn
         have hkmem : 2 * kIdx n j ∈ ({n, 2 * kIdx n j₀, 2 * kIdx n j₀ + 1} : Finset ℕ) :=
-          hsupp ▸ by simp
+          hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+              one_ne_zero, or_false, or_true]
         simp only [Finset.mem_insert, Finset.mem_singleton] at hkmem
         obtain ⟨_, rfl⟩ := kIdx_inj hj hj₀ (by omega)
         have hg : g = -e3 n := by
           have := congrArg (fun x ↦ x - e3 n) hu.symm
           simpa using this
-        simp [hw, hg]
+        simp only [neg_add_rev, hw, hg, Finset.mem_insert, Finset.mem_singleton, true_or]
       · rw [sub_zero] at hdiff hdiff₀
         have hsupp : ({n, 2 * kIdx n j, 2 * kIdx n j + 1} : Finset ℕ) =
             {n₀, 2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} := by
@@ -3196,7 +3245,8 @@ private theorem b3_deg_other {v : B3} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
         have hn : n = n₀ := by omega
         subst hn
         have hkmem : 2 * kIdx n j ∈ ({n, 2 * kIdx n j₀, 2 * kIdx n j₀ + 1} : Finset ℕ) :=
-          hsupp ▸ by simp
+          hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+              one_ne_zero, or_false, or_true]
         simp only [Finset.mem_insert, Finset.mem_singleton] at hkmem
         obtain ⟨_, rfl⟩ := kIdx_inj hj hj₀ (by omega)
         have hg : g = -(e3 (2 * kIdx n j) + e3 (2 * kIdx n j + 1)) := by
@@ -3205,7 +3255,7 @@ private theorem b3_deg_other {v : B3} (hv0 : v ≠ 0) (hv1 : v.support.card ≠ 
               (e3 (2 * kIdx n j) + e3 (2 * kIdx n j + 1)) = g := by abel
           rw [hlhs, zero_sub] at this
           exact this
-        simp [hw, hg]
+        simp only [neg_add_rev, hw, hg, Finset.mem_insert, Finset.mem_singleton, or_true]
   · refine ⟨∅, fun w hw ↦ (hex ⟨w, hw⟩).elim, by simp⟩
 
 private theorem b3Edge_ne {u v w : B3} (h : b3Edge u v w) : u ≠ v ∧ u ≠ w ∧ v ≠ w := by
@@ -3218,11 +3268,13 @@ private theorem b3Edge_ne {u v w : B3} (h : b3Edge u v w) : u ≠ v ∧ u ≠ w 
       rw [Finset.insert_eq_of_mem (by simp)]; exact Finset.card_le_two
     omega
   · subst he; have : ({u, v, u} : Finset B3).card ≤ 2 := by
-      have he : ({u, v, u} : Finset B3) = {v, u} := by ext z; simp [or_comm]
+      have he : ({u, v, u} : Finset B3) = {v, u} := by ext z; simp only [Finset.mem_insert,
+          Finset.mem_singleton, or_comm, true_or, Finset.insert_eq_of_mem]
       rw [he]; exact Finset.card_le_two
     omega
   · subst he; have : ({u, v, v} : Finset B3).card ≤ 2 := by
-      have he : ({u, v, v} : Finset B3) = {u, v} := by ext z; simp
+      have he : ({u, v, v} : Finset B3) = {u, v} := by ext z; simp only [Finset.mem_singleton,
+          Finset.insert_eq_of_mem, Finset.mem_insert]
       rw [he]; exact Finset.card_le_two
     omega
 
@@ -3232,7 +3284,7 @@ private theorem b3Touch_rigid (f : Multiplicative B3 ≃ Multiplicative B3)
   let g : B3 ≃ B3 :=
     { toFun := fun x ↦ Multiplicative.toAdd (f (Multiplicative.ofAdd x))
       invFun := fun x ↦ Multiplicative.toAdd (f.symm (Multiplicative.ofAdd x))
-      left_inv := fun x ↦ by simp
+      left_inv := fun x ↦ by simp only [ofAdd_toAdd, Equiv.symm_apply_apply, toAdd_ofAdd]
       right_inv := fun x ↦ by simp }
   have hg0 : g 0 = 0 := by simpa [g] using congrArg Multiplicative.toAdd hf1
   have hEdge_trans : ∀ d u v w : B3, b3Edge (d + u) (d + v) (d + w) ↔ b3Edge u v w := by
@@ -3313,13 +3365,15 @@ private theorem b3Touch_rigid (f : Multiplicative B3 ≃ Multiplicative B3)
     have hφ_edge : ∀ a b c, b3Edge (φ a) (φ b) (φ c) ↔ b3Edge a b c := fun a b c ↦ by
       change b3Edge (-g x + g (x + a)) (-g x + g (x + b)) (-g x + g (x + c)) ↔ b3Edge a b c
       rw [hEdge_trans, hg_edge, hEdge_trans]
-    have hφ0 : φ 0 = 0 := by simp [φ]
+    have hφ0 : φ 0 = 0 := by simp only [Equiv.trans_apply, Equiv.coe_addLeft, add_zero,
+        neg_add_cancel, φ]
     set v := φ (e3 n)
     have hv0 : v ≠ 0 := by
       rw [← hφ0]
       exact φ.injective.ne fun h ↦ by
         have := congrArg (fun z : B3 ↦ z.support.card) h
-        simp [(@b3_triple_cards n 0).1] at this
+        simp only [(@b3_triple_cards n 0).1, Finsupp.support_zero, Finset.card_empty,
+            one_ne_zero] at this
     have hv1 : v.support.card = 1 := by
       by_contra hne1
       obtain ⟨T, hT, hTle⟩ := b3_deg_other hv0 hne1
@@ -3732,16 +3786,20 @@ private theorem s3zTouch_right (g a b c : S3Z) :
 private theorem s3zTouch_z_diff {a b c : S3Z} (h : s3zTouch a b c) :
     |Multiplicative.toAdd b.2 - Multiplicative.toAdd a.2| ≤ 400 := by
   rcases h.2.2.2 with ⟨_, _, k, d, hd, heq⟩ | ⟨π, σ, k, m, hm, _, heq⟩
-  · have ha : Multiplicative.toAdd a.2 ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp
-    have hb : Multiplicative.toAdd b.2 ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp
+  · have ha : Multiplicative.toAdd a.2 ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp only [
+      Finset.mem_insert, EmbeddingLike.apply_eq_iff_eq, Finset.mem_singleton, true_or]
+    have hb : Multiplicative.toAdd b.2 ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp only [
+        Finset.mem_insert, EmbeddingLike.apply_eq_iff_eq, Finset.mem_singleton, true_or, or_true]
     simp only [Finset.mem_insert, Finset.mem_singleton] at hd ha hb
     rw [abs_le]
     rcases hd with rfl | rfl | rfl | rfl <;>
       rcases ha with h1 | h1 | h1 <;> rcases hb with h2 | h2 | h2 <;> omega
   · have ha : a ∈ ({(π, Multiplicative.ofAdd k), (π * σ, Multiplicative.ofAdd k),
-        (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp
+        (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp only [Finset.mem_insert,
+            Finset.mem_singleton, true_or]
     have hb : b ∈ ({(π, Multiplicative.ofAdd k), (π * σ, Multiplicative.ofAdd k),
-        (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp
+        (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp only [Finset.mem_insert,
+            Finset.mem_singleton, true_or, or_true]
     simp only [Finset.mem_insert, Finset.mem_singleton] at hm ha hb
     rw [abs_le]
     rcases hm with rfl | rfl | rfl <;>
@@ -3773,13 +3831,15 @@ private theorem s3z_deg_step1 (s : ℤ) (hs : s = 1 ∨ s = -1) :
                   simp at this),
               Or.inl ⟨rfl, rfl, if s = 1 then 0 else -1, d, by simp [hd], ?_⟩⟩
       rcases hs with rfl | rfl
-      · simp
+      · simp only [ofAdd_zero, toAdd_one, toAdd_ofAdd, ↓reduceIte, zero_add]
       · simp only [toAdd_ofAdd, show (-1 : ℤ) ≠ 1 by decide, ite_false]
         ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; omega
     · rintro ⟨_, hne2, hne3, hsf | hcr⟩
       · obtain ⟨_, hw1, k, d, hd, heq⟩ := hsf
-        have h0 : (0 : ℤ) ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp
-        have h1 : s ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp
+        have h0 : (0 : ℤ) ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp only [ofAdd_zero,
+            toAdd_one, toAdd_ofAdd, Finset.mem_insert, Finset.mem_singleton, true_or]
+        have h1 : s ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp only [ofAdd_zero, toAdd_one,
+            toAdd_ofAdd, Finset.mem_insert, Finset.mem_singleton, true_or, or_true]
         have hwz : Multiplicative.toAdd w.2 ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp
         have hkd : k + d ∈ ({(0 : ℤ), s, Multiplicative.toAdd w.2} : Finset ℤ) := heq.symm ▸ by simp
         simp only [Finset.mem_insert, Finset.mem_singleton] at hd h0 h1 hwz hkd
@@ -3799,7 +3859,8 @@ private theorem s3z_deg_step1 (s : ℤ) (hs : s = 1 ∨ s = -1) :
         obtain ⟨π, σ, k, m, hm, _, heq⟩ := hcr
         have h0 : ((1 : S3), Multiplicative.ofAdd (0 : ℤ)) ∈
             ({(π, Multiplicative.ofAdd k), (π * σ, Multiplicative.ofAdd k),
-              (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp
+              (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp only [ofAdd_zero,
+                  Finset.mem_insert, Prod.mk.injEq, true_and, Finset.mem_singleton, true_or]
         have h1 : ((1 : S3), Multiplicative.ofAdd s) ∈
             ({(π, Multiplicative.ofAdd k), (π * σ, Multiplicative.ofAdd k),
               (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp
@@ -3844,10 +3905,13 @@ private theorem s3z_deg_transp {σ : S3} (hσ : IsTransp σ) :
       · obtain ⟨π, σ', k, m, hm, htr', heq⟩ := hcr
         have h0 : ((1 : S3), Multiplicative.ofAdd (0 : ℤ)) ∈
             ({(π, Multiplicative.ofAdd k), (π * σ', Multiplicative.ofAdd k),
-              (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp
+              (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp only [ofAdd_zero,
+                  Finset.mem_insert, Prod.mk.injEq, and_true, Finset.mem_singleton, true_or]
         have h1 : (σ, Multiplicative.ofAdd (0 : ℤ)) ∈
             ({(π, Multiplicative.ofAdd k), (π * σ', Multiplicative.ofAdd k),
-              (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp
+              (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp only [ofAdd_zero,
+                  Finset.mem_insert, Prod.mk.injEq, and_true, Finset.mem_singleton, true_or,
+                  or_true]
         have h3 : (π, Multiplicative.ofAdd (k + m)) ∈
             ({((1 : S3), Multiplicative.ofAdd (0 : ℤ)), (σ, Multiplicative.ofAdd 0), w} :
               Finset S3Z) := heq.symm ▸ by simp
@@ -3913,7 +3977,8 @@ private theorem s3z_cross_mem_100 {v w : S3Z} (hv_fst : v.1 = 1)
   have hv_mk : v = (v.1, v.2) := Prod.ext rfl rfl
   have h0 : ((1 : S3), Multiplicative.ofAdd (0 : ℤ)) ∈
       ({(π, Multiplicative.ofAdd k), (π * σ, Multiplicative.ofAdd k),
-        (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp
+        (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp only [ofAdd_zero,
+            Finset.mem_insert, Finset.mem_singleton, true_or]
   have hv' : (v.1, v.2) ∈ ({(π, Multiplicative.ofAdd k), (π * σ, Multiplicative.ofAdd k),
         (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := hv_mk ▸ (heq ▸ by simp)
   simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at hm h0 hv' ⊢
@@ -3952,7 +4017,8 @@ private theorem s3z_deg_other {v : S3Z}
       · rintro w ⟨_, _, _, hsf | hcr⟩
         · exfalso
           obtain ⟨_, _, k, d, hd, heq⟩ := hsf
-          have h0 : (0 : ℤ) ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp
+          have h0 : (0 : ℤ) ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp only [ofAdd_zero,
+              toAdd_one, Finset.mem_insert, Finset.mem_singleton, true_or]
           have hvn : n ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp [n]
           simp only [Finset.mem_insert, Finset.mem_singleton] at hd h0 hvn hcr_case
           rcases hcr_case with h | h | h | h | h | h <;>
@@ -3962,7 +4028,8 @@ private theorem s3z_deg_other {v : S3Z}
           have hv_mk : v = (v.1, v.2) := Prod.ext rfl rfl
           have h0 : ((1 : S3), Multiplicative.ofAdd (0 : ℤ)) ∈
               ({(π, Multiplicative.ofAdd k), (π * σ, Multiplicative.ofAdd k),
-                (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp
+                (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp only [ofAdd_zero,
+                    Finset.mem_insert, Finset.mem_singleton, true_or]
           have hv' : (v.1, v.2) ∈ ({(π, Multiplicative.ofAdd k), (π * σ, Multiplicative.ofAdd k),
                 (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := hv_mk ▸ (heq ▸ by simp)
           have hB : (π * σ, Multiplicative.ofAdd k) ∈
@@ -3981,7 +4048,7 @@ private theorem s3z_deg_other {v : S3Z}
             · refine ⟨hp0.symm, ?_⟩
               have hnm : n = m := by change Multiplicative.toAdd v.2 = m; omega
               have hpos : 0 < n := by rcases hm with rfl | rfl | rfl <;> omega
-              simp [hpos, hz0'.symm]
+              simp only [hz0'.symm, hpos, ↓reduceIte]
             · exact absurd
                 (by rw [hv_fst] at hp1; rw [← hp1] at hp0; simpa using hp0.symm : σ = 1) htr.1
             · omega
@@ -4039,7 +4106,7 @@ private theorem s3z_deg_other {v : S3Z}
               simpa [n] using heq.trans heq₀.symm
             have hmem : Multiplicative.toAdd w.2 ∈
                 ({(0 : ℤ), n, Multiplicative.toAdd w₀.2} : Finset ℤ) :=
-              heq_w ▸ by simp
+              heq_w ▸ by simp only [Finset.mem_insert, toAdd_eq_zero, Finset.mem_singleton, or_true]
             simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
             have hwne0 : Multiplicative.toAdd w.2 ≠ 0 := fun h ↦
               hne2 (Prod.ext hw1 (Multiplicative.toAdd.injective (by simpa using h.symm)))
@@ -4059,7 +4126,8 @@ private theorem s3z_deg_other {v : S3Z}
       have hv_mk : v = (v.1, v.2) := Prod.ext rfl rfl
       have h0 : ((1 : S3), Multiplicative.ofAdd (0 : ℤ)) ∈
           ({(π, Multiplicative.ofAdd k), (π * σ, Multiplicative.ofAdd k),
-            (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp
+            (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := heq ▸ by simp only [ofAdd_zero,
+                Finset.mem_insert, Finset.mem_singleton, true_or]
       have hv' : (v.1, v.2) ∈ ({(π, Multiplicative.ofAdd k), (π * σ, Multiplicative.ofAdd k),
             (π, Multiplicative.ofAdd (k + m))} : Finset S3Z) := hv_mk ▸ (heq ▸ by simp)
       have hA : (π, Multiplicative.ofAdd k) ∈
@@ -4096,7 +4164,7 @@ private theorem s3z_deg_other {v : S3Z}
               rw [← hk]; exact (congrArg Multiplicative.toAdd h2).symm.trans (by simp)
             omega
           · rw [← h3, hπ, hk]
-        simp [hwa]
+        simp only [ofAdd_zero, hwa, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, true_or]
       · exact absurd (hp1.trans hp0.symm) hv_fst
       · have hπ : π = 1 := hp0.symm
         have hk : Multiplicative.ofAdd k = v.2 := hz1.symm
@@ -4106,7 +4174,7 @@ private theorem s3z_deg_other {v : S3Z}
             omega
           · exact absurd (h1.symm.trans hπ) hv_fst
           · rw [← h3, hπ, hk]
-        simp [hwa]
+        simp only [ofAdd_zero, hwa, Finset.mem_insert, Prod.mk.injEq, Finset.mem_singleton, or_true]
       · exact absurd (hp1.trans hp0.symm) hv_fst
 
 private theorem int_inj_step_lin {ψ : ℤ → ℤ} (hψ0 : ψ 0 = 0)
@@ -4174,7 +4242,7 @@ private theorem s3zTouch_step1 (f : S3Z ≃ S3Z)
     change s3zTouch ((f x)⁻¹ * f (x * a)) ((f x)⁻¹ * f (x * b)) ((f x)⁻¹ * f (x * c)) ↔ _
     rw [s3zTouch_left, hf, s3zTouch_left]
   have hφ1 : φ (1, Multiplicative.ofAdd 0) = (1, Multiplicative.ofAdd 0) := by
-    change (f x)⁻¹ * f (x * 1) = 1; simp
+    change (f x)⁻¹ * f (x * 1) = 1; simp only [mul_one, inv_mul_cancel]
   set v := φ (1, Multiplicative.ofAdd s)
   have hv0 : v ≠ (1, Multiplicative.ofAdd 0) := by
     rw [← hφ1]; exact φ.injective.ne fun h ↦ by
@@ -4234,7 +4302,7 @@ private theorem s3zTouch_fiber_map (f : S3Z ≃ S3Z)
       change s3zTouch ((f x)⁻¹ * f (x * a)) ((f x)⁻¹ * f (x * b)) ((f x)⁻¹ * f (x * c)) ↔ _
       rw [s3zTouch_left, hf, s3zTouch_left]
     have hφ1 : φ (1, Multiplicative.ofAdd 0) = (1, Multiplicative.ofAdd 0) := by
-      change (f x)⁻¹ * f (x * 1) = 1; simp
+      change (f x)⁻¹ * f (x * 1) = 1; simp only [mul_one, inv_mul_cancel]
     set v := φ (σ, Multiplicative.ofAdd 0)
     have hv0 : v ≠ (1, Multiplicative.ofAdd 0) := by
       rw [← hφ1]; exact φ.injective.ne fun h ↦ hσ.1 (congrArg Prod.fst h)
@@ -4276,7 +4344,7 @@ private theorem s3zTouch_fiber_map (f : S3Z ≃ S3Z)
       have hmul : (π, Multiplicative.ofAdd (-(k : ℤ))) * (1, Multiplicative.ofAdd (-1)) =
           (π, Multiplicative.ofAdd (-(k : ℤ) - 1)) := by
         ext
-        · simp
+        · simp only [ofAdd_neg, Int.reduceNeg, Prod.mk_mul_mk, mul_one]
         · apply Multiplicative.toAdd.injective; simp [sub_eq_add_neg]
       rw [hmul] at h
       exact h.trans ih
@@ -4292,8 +4360,9 @@ private theorem s3zTouch_fiber_map (f : S3Z ≃ S3Z)
       have hmul : (π, Multiplicative.ofAdd m) * (1, Multiplicative.ofAdd 1) =
           (π, Multiplicative.ofAdd (m + 1)) := by
         ext
-        · simp
-        · apply Multiplicative.toAdd.injective; simp
+        · simp only [Prod.mk_mul_mk, mul_one]
+        · apply Multiplicative.toAdd.injective; simp only [Prod.mk_mul_mk, mul_one, toAdd_mul,
+            toAdd_ofAdd, ofAdd_add]
       rwa [hmul] at h
     have hinj : Function.Injective
         (fun n : ℤ ↦ Multiplicative.toAdd (f (π, Multiplicative.ofAdd n)).2) := by
@@ -4304,7 +4373,7 @@ private theorem s3zTouch_fiber_map (f : S3Z ≃ S3Z)
       have := congrArg (fun p : S3Z ↦ Multiplicative.toAdd p.2) (f.injective hpair)
       simpa using this
     let ψ : ℤ → ℤ := fun n ↦ Multiplicative.toAdd (f (π, Multiplicative.ofAdd n)).2 - c0
-    have hψ0 : ψ 0 = 0 := by simp [ψ, c0]
+    have hψ0 : ψ 0 = 0 := by simp only [ofAdd_zero, sub_self, ψ, c0]
     have hψ_step : ∀ m : ℤ, |ψ (m + 1) - ψ m| = 1 := fun m ↦ by
       simp only [ψ, sub_sub_sub_cancel_right]; exact hstep_adj m
     have hψ_inj : Function.Injective ψ := fun m₁ m₂ h ↦
@@ -4329,7 +4398,8 @@ private theorem s3zTouch_fiber_map (f : S3Z ≃ S3Z)
         have := hneg 3; dsimp [ψ] at this; omega
       rcases himg.2.2.2 with ⟨_, _, k, d, hd, heq⟩ | ⟨π', σ', k, m, hm, _, heq⟩
       · rw [h0', h1', h3'] at heq
-        have ha : c0 ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp
+        have ha : c0 ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp only [Finset.mem_insert,
+            Finset.mem_singleton, true_or]
         have hb : c0 - 1 ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp
         have hc : c0 - 3 ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp
         simp only [Finset.mem_insert, Finset.mem_singleton] at hd ha hb hc
@@ -4618,8 +4688,8 @@ private theorem s3Supp_single {n : ℕ} {σ : S3} (hσ : σ ≠ 1) : s3Supp (s3S
   ext k
   simp only [mem_s3Supp, s3Single_apply, Finset.mem_singleton]
   split_ifs with hk
-  · simp [hk, hσ]
-  · simp [hk]
+  · simp only [ne_eq, hσ, not_false_eq_true, hk]
+  · simp only [ne_eq, not_true_eq_false, hk]
 
 private theorem s3Supp_one : s3Supp 1 = ∅ := by
   ext k; simp [mem_s3Supp]; rfl
@@ -4683,7 +4753,7 @@ private theorem s3s_triple_supp {n j : ℕ} {σ τ ρ : S3}
       · rw [hm1]; simp [show 2 * kIdx n j ≠ n by omega, hτ.1]
       · by_cases hm2 : m = 2 * kIdx n j + 1
         · rw [hm2]; simp [show 2 * kIdx n j + 1 ≠ n by omega, hρ.1]
-        · simp [hm0, hm1, hm2]
+        · simp only [hm0, ↓reduceIte, hm1, mul_one, hm2, ne_eq, not_true_eq_false, or_self]
   exact ⟨h1, h2, h3⟩
 
 private theorem s3s_triple_cards {n j : ℕ} {σ τ ρ : S3}
@@ -4752,11 +4822,11 @@ private theorem s3s_pair_cases {g u v w : S3Sum} {n j : ℕ} {σ τ ρ : S3}
   set B := g * s3Single n σ
   set C := g * s3Single (2 * kIdx n j) τ * s3Single (2 * kIdx n j + 1) ρ
   obtain ⟨hneAB, hneAC, hneBC⟩ := s3s_triple_ne (g := g) (n := n) (j := j) hσ hτ hρ
-  have hAB : A⁻¹ * B = s3Single n σ := by simp [A, B]
+  have hAB : A⁻¹ * B = s3Single n σ := by simp only [inv_mul_cancel_left, A, B]
   have hBA : B⁻¹ * A = s3Single n σ := by
-    simp [A, B, mul_inv_rev, hinv_s n σ hσ, mul_assoc]
+    simp only [mul_inv_rev, hinv_s n σ hσ, mul_assoc, inv_mul_cancel, mul_one, B, A]
   have hAC : A⁻¹ * C = s3Single (2 * kIdx n j) τ * s3Single (2 * kIdx n j + 1) ρ := by
-    simp [A, C, mul_assoc]
+    simp only [mul_assoc, inv_mul_cancel_left, A, C]
   have hCA : C⁻¹ * A = s3Single (2 * kIdx n j) τ * s3Single (2 * kIdx n j + 1) ρ := by
     dsimp [A, C]
     have heq1 : (g * s3Single (2 * kIdx n j) τ * s3Single (2 * kIdx n j + 1) ρ)⁻¹ * g =
@@ -4779,11 +4849,16 @@ private theorem s3s_pair_cases {g u v w : S3Sum} {n j : ℕ} {σ τ ρ : S3}
       mul_assoc (s3Single n σ),
       s3Single_comm (show 2 * kIdx n j + 1 ≠ 2 * kIdx n j by omega),
       ← mul_assoc]
-  have hu : u ∈ ({A, B, C} : Finset S3Sum) := heq ▸ by simp
-  have hv : v ∈ ({A, B, C} : Finset S3Sum) := heq ▸ by simp
-  have hA : A ∈ ({u, v, w} : Finset S3Sum) := heq.symm ▸ by simp
-  have hB : B ∈ ({u, v, w} : Finset S3Sum) := heq.symm ▸ by simp
-  have hC : C ∈ ({u, v, w} : Finset S3Sum) := heq.symm ▸ by simp
+  have hu : u ∈ ({A, B, C} : Finset S3Sum) := heq ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, true_or]
+  have hv : v ∈ ({A, B, C} : Finset S3Sum) := heq ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, true_or, or_true]
+  have hA : A ∈ ({u, v, w} : Finset S3Sum) := heq.symm ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, true_or]
+  have hB : B ∈ ({u, v, w} : Finset S3Sum) := heq.symm ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, true_or, or_true]
+  have hC : C ∈ ({u, v, w} : Finset S3Sum) := heq.symm ▸ by simp only [Finset.mem_insert,
+      Finset.mem_singleton, or_true]
   simp only [Finset.mem_insert, Finset.mem_singleton] at hu hv hA hB hC
   rcases hu with rfl | rfl | rfl <;> rcases hv with rfl | rfl | rfl
   · exact (hne rfl).elim
@@ -4903,7 +4978,8 @@ private theorem s3s_deg_single (n : ℕ) {σ : S3} (hσ : IsTransp σ) :
       rw [(s3s_triple_supp (n := n) (j := j₁) hσ hq1.2.1 hq1.2.2).2.1,
         (s3s_triple_supp (n := n) (j := j₂) hσ hq2.2.1 hq2.2.2).2.1] at hsupp
       have hmem : 2 * kIdx n j₁ ∈ ({2 * kIdx n j₂, 2 * kIdx n j₂ + 1} : Finset ℕ) :=
-        hsupp ▸ by simp
+        hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+            one_ne_zero, or_false]
       simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
       have hj : j₁ = j₂ := (kIdx_inj hq1.1 hq2.1 (by omega)).2
       subst hj
@@ -4933,7 +5009,8 @@ private theorem s3s_deg_single (n : ℕ) {σ : S3} (hσ : IsTransp σ) :
       rw [(s3s_triple_supp (n := n) (j := j₁) hσ hq1.2.1 hq1.2.2).2.2,
         (s3s_triple_supp (n := n) (j := j₂) hσ hq2.2.1 hq2.2.2).2.2] at hsupp
       have hmem : 2 * kIdx n j₁ ∈ ({n, 2 * kIdx n j₂, 2 * kIdx n j₂ + 1} : Finset ℕ) :=
-        hsupp ▸ by simp
+        hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+            one_ne_zero, or_false, or_true]
       simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
       have hj : j₁ = j₂ := (kIdx_inj hq1.1 hq2.1 (by omega)).2
       subst hj
@@ -4984,7 +5061,8 @@ private theorem s3s_deg_other {v : S3Sum} (hv1 : v ≠ 1)
             rw [← (s3s_triple_supp (n := n) (j := j) hσ hτ hρ).2.1,
               ← (s3s_triple_supp (n := n₀) (j := j₀) hσ₀ hτ₀ hρ₀).2.1, ← hrat, hrat₀]
           have hmem : 2 * kIdx n j ∈ ({2 * kIdx n₀ j₀, 2 * kIdx n₀ j₀ + 1} : Finset ℕ) :=
-            hsupp ▸ by simp
+            hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+                one_ne_zero, or_false]
           simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
           obtain ⟨rfl, rfl⟩ := kIdx_inj hj hj₀ (by omega)
           have hg : g = 1 ∨ g = v := by
@@ -5002,7 +5080,7 @@ private theorem s3s_deg_other {v : S3Sum} (hv1 : v ≠ 1)
       · calc T.card ≤ (Tr.image fun σ ↦ s3Single n₀ σ).card +
               (Tr.image fun σ ↦ v * s3Single n₀ σ).card := Finset.card_union_le _ _
           _ ≤ Tr.card + Tr.card := Nat.add_le_add Finset.card_image_le Finset.card_image_le
-          _ = 6 := by simp [Tr, isTransp_card]
+          _ = 6 := by simp only [isTransp_card, Nat.reduceAdd, Tr]
     · refine ⟨{s3Single n₀ σ₀, s3Single (2 * kIdx n₀ j₀) τ₀ * s3Single (2 * kIdx n₀ j₀ + 1) ρ₀},
         ?_, le_trans Finset.card_le_two (by decide)⟩
       intro w ⟨g, n, j, σ, τ, ρ, hj, hσ, hτ, hρ, heq⟩
@@ -5026,7 +5104,8 @@ private theorem s3s_deg_other {v : S3Sum} (hv1 : v ≠ 1)
         have hn : n = n₀ := by omega
         subst hn
         have hkmem : 2 * kIdx n j ∈ ({n, 2 * kIdx n j₀, 2 * kIdx n j₀ + 1} : Finset ℕ) :=
-          hsupp ▸ by simp
+          hsupp ▸ by simp only [Finset.mem_insert, Finset.mem_singleton, Nat.left_eq_add,
+              one_ne_zero, or_false, or_true]
         simp only [Finset.mem_insert, Finset.mem_singleton] at hkmem
         obtain ⟨_, rfl⟩ := kIdx_inj hj hj₀ (by omega)
         have hveq : s3Single n σ * s3Single (2 * kIdx n j) τ * s3Single (2 * kIdx n j + 1) ρ =
@@ -5062,14 +5141,15 @@ private theorem s3s_deg_other {v : S3Sum} (hv1 : v ≠ 1)
         subst hσeq; subst hτeq; subst hρeq
         have h1mem : (1 : S3Sum) ∈
             ({g * s3Single n σ, g * s3Single (2 * kIdx n j) τ * s3Single (2 * kIdx n j + 1) ρ} :
-              Finset S3Sum) := hpair ▸ by simp
+              Finset S3Sum) := hpair ▸ by simp only [Finset.mem_insert, Finset.mem_singleton,
+                  true_or]
         simp only [Finset.mem_insert, Finset.mem_singleton] at h1mem
         rcases h1mem with h | h
         · have hg : g = s3Single n σ := by
             have := congrArg (fun x ↦ x * s3Single n σ) h
             rw [one_mul, mul_assoc, s3Single_mul_same, hσ.2, s3Single_one, mul_one] at this
             exact this.symm
-          simp [hw, hg]
+          simp only [hw, hg, Finset.mem_insert, Finset.mem_singleton, true_or]
         · have hg : g = s3Single (2 * kIdx n j) τ * s3Single (2 * kIdx n j + 1) ρ := by
             have := congrArg
               (fun x ↦ x * (s3Single (2 * kIdx n j + 1) ρ * s3Single (2 * kIdx n j) τ)) h
@@ -5080,7 +5160,7 @@ private theorem s3s_deg_other {v : S3Sum} (hv1 : v ≠ 1)
                 s3Single_one, one_mul, mul_assoc g, s3Single_mul_same, hτ.2, s3Single_one, mul_one]
             rw [one_mul, hmul, s3Single_comm (by omega)] at this
             exact this.symm
-          simp [hw, hg]
+          simp only [hw, hg, Finset.mem_insert, Finset.mem_singleton, or_true]
   · exact ⟨∅, fun w hw ↦ (hex ⟨w, hw⟩).elim, by simp⟩
 
 private theorem s3sTouch_left (h a b c : S3Sum) :
@@ -5181,11 +5261,13 @@ private theorem s3sEdge_ne {u v w : S3Sum} (h : s3sEdge u v w) : u ≠ v ∧ u �
       rw [Finset.insert_eq_of_mem (by simp)]; exact Finset.card_le_two
     omega
   · subst he; have : ({u, v, u} : Finset S3Sum).card ≤ 2 := by
-      have he : ({u, v, u} : Finset S3Sum) = {v, u} := by ext z; simp [or_comm]
+      have he : ({u, v, u} : Finset S3Sum) = {v, u} := by ext z; simp only [Finset.mem_insert,
+          Finset.mem_singleton, or_comm, true_or, Finset.insert_eq_of_mem]
       rw [he]; exact Finset.card_le_two
     omega
   · subst he; have : ({u, v, v} : Finset S3Sum).card ≤ 2 := by
-      have he : ({u, v, v} : Finset S3Sum) = {u, v} := by ext z; simp
+      have he : ({u, v, v} : Finset S3Sum) = {u, v} := by ext z; simp only [Finset.mem_singleton,
+          Finset.insert_eq_of_mem, Finset.mem_insert]
       rw [he]; exact Finset.card_le_two
     omega
 
@@ -5215,7 +5297,7 @@ private theorem s3Sum_ind {P : S3Sum → Prop} (h1 : P 1)
       · subst hka
         exfalso; apply hky
         change x.val k * (if k = k then (x.val k)⁻¹ else 1) = 1
-        simp
+        simp only [ne_eq, ↓reduceIte, mul_inv_cancel]
       · have hkx : k ∈ s3Supp x := mem_s3Supp.mpr fun h1 ↦ hky (by
           change x.val k * (if k = a then (x.val a)⁻¹ else 1) = 1; simp [h1, hka])
         exact (Finset.mem_insert.mp (hx hkx)).resolve_left hka
@@ -5252,7 +5334,7 @@ private theorem s3sTouch_coordwise (f : S3Sum ≃ S3Sum)
           exact ((s3sTouch_left h u v w).mpr ⟨h1, h2, h3, he⟩).2.2.2
       change s3sEdge ((f x)⁻¹ * f (x * a)) ((f x)⁻¹ * f (x * b)) ((f x)⁻¹ * f (x * c)) ↔ _
       rw [hL, hf_edge, hL]
-    have hφ1 : φ 1 = 1 := by change (f x)⁻¹ * f (x * 1) = 1; simp
+    have hφ1 : φ 1 = 1 := by change (f x)⁻¹ * f (x * 1) = 1; simp only [mul_one, inv_mul_cancel]
     set v := φ (s3Single n σ)
     have hv1 : v ≠ 1 := by
       rw [← hφ1]; exact φ.injective.ne fun h ↦ by
@@ -5281,16 +5363,16 @@ private theorem s3sTouch_coordwise (f : S3Sum ≃ S3Sum)
       (f (x * s3Single n γ)).val k = (f x).val k := by
     intro x n γ k hkn
     rcases s3_gen_transp γ with rfl | htr | ⟨τ₁, τ₂, h1, h2, rfl⟩
-    · simp [s3Single_one]
+    · simp only [ne_eq, s3Single_one, mul_one]
     · obtain ⟨σ', _, heq⟩ := hstep_tr x n γ htr
       rw [heq]; change (f x).val k * (if k = n then σ' else 1) = (f x).val k
-      simp [hkn]
+      simp only [ne_eq, hkn, ↓reduceIte, mul_one]
     · rw [← s3Single_mul_same, ← mul_assoc]
       obtain ⟨σ₂, _, heq2⟩ := hstep_tr (x * s3Single n τ₁) n τ₂ h2
       obtain ⟨σ₁, _, heq1⟩ := hstep_tr x n τ₁ h1
       rw [heq2, heq1]
       change (f x).val k * (if k = n then σ₁ else 1) * (if k = n then σ₂ else 1) = (f x).val k
-      simp [hkn]
+      simp only [ne_eq, hkn, ↓reduceIte, mul_one]
   have hcoord_eq : ∀ (x y : S3Sum) (k : ℕ), x.val k = y.val k → (f x).val k = (f y).val k := by
     intro x y k hxy
     have hd : (x⁻¹ * y).val k = 1 := by
@@ -5306,7 +5388,7 @@ private theorem s3sTouch_coordwise (f : S3Sum ≃ S3Sum)
         intro z hz _
         have hz1 : z = 1 := Subtype.ext (funext fun m ↦ by
           by_contra hne; exact Finset.notMem_empty m (hz (mem_s3Supp.mpr hne)))
-        simp [hz1]
+        simp only [ne_eq, hz1, mul_one]
       | insert a s ha ih =>
         intro z hz hk
         have hka : k ≠ a := fun h ↦ hk (h ▸ Finset.mem_insert_self a s)
@@ -5317,7 +5399,8 @@ private theorem s3sTouch_coordwise (f : S3Sum ≃ S3Sum)
           have hmz' : z'.val m ≠ 1 := mem_s3Supp.mp hm
           by_cases hma : m = a
           · subst hma; exfalso; apply hmz'
-            change z.val m * (if m = m then (z.val m)⁻¹ else 1) = 1; simp
+            change z.val m * (if m = m then (z.val m)⁻¹ else 1) = 1; simp only [ne_eq, ↓reduceIte,
+                mul_inv_cancel]
           · have hmz : m ∈ s3Supp z := mem_s3Supp.mpr fun h1 ↦ hmz' (by
               change z.val m * (if m = a then (z.val a)⁻¹ else 1) = 1; simp [h1, hma])
             exact (Finset.mem_insert.mp (hz hmz)).resolve_left hma
@@ -5442,12 +5525,8 @@ private theorem s3Sum_kill_step (idx : ℕ × {g : S3 // g ≠ 1}) (D T : Finset
       obtain ⟨h1, h2, h3, g', n', j', σ, τ, ρ, hj, hσ, hτ, hρ, heq⟩ := htouch
       refine ⟨h2, h1, h3.symm, g', n', j', σ, τ, ρ, hj, hσ, hτ, hρ, ?_⟩
       rw [← heq]; congr 1; exact Finset.pair_comm _ _
-    have := hdiff_le3 _ _ _ hswap
-    have := hcard4 t₁ ht₁ d hd
-    omega
-  · have := hdiff_le3 _ _ _ htouch
-    have := hcard4 t ht d₁ hd₁
-    omega
+    have := hdiff_le3 _ _ _ hswap; have := hcard4 t₁ ht₁ d hd; omega
+  · have := hdiff_le3 _ _ _ htouch; have := hcard4 t ht d₁ hd₁; omega
   · obtain ⟨⟨a0, b0, b1, b2, b3⟩, hq, rfl⟩ := Finset.mem_image.mp hv
     simp only [Q, A, B, Finset.mem_product, Finset.mem_filter, Finset.mem_univ, true_and] at hq
     have hMmem : M ∈ s3Supp (s3Single n a0 * s3Single M b0 * s3Single (M + 1) b1 *
@@ -5511,7 +5590,8 @@ private theorem s3Sum_kill_step (idx : ℕ × {g : S3 // g ≠ 1}) (D T : Finset
             · rw [h3]; simp [show M + 2 ≠ n by omega, s0, isTransp_swap01.1]
             · by_cases h4 : k = M + 3
               · rw [h4]; simp [show M + 3 ≠ n by omega, s0, isTransp_swap01.1]
-              · simp [h0, h1, h2, h3, h4]
+              · simp only [h0, ↓reduceIte, h1, mul_one, h2, h3, h4, ne_eq, not_true_eq_false,
+                  or_self]
     have hfw_supp : s3Supp (f w) = {n, M, M + 1, M + 2, M + 3} := (hsupp w).trans hw_supp
     have hwn : w.val n = g.val := by
       change (if n = n then g.val else 1) * (if n = M then s0 else 1) *
@@ -5547,7 +5627,8 @@ private theorem s3Sum_kill_step (idx : ℕ × {g : S3 // g ≠ 1}) (D T : Finset
                 by_contra hne
                 have hk := mem_s3Supp.mpr (Ne.symm hne)
                 rw [hfw_supp] at hk
-                simp [h0, h1, h2, h3, h4] at hk
+                simp only [Finset.mem_insert, h0, h1, h2, h3, Finset.mem_singleton, h4,
+                    or_self] at hk
 
 private def S3SumData : BiHyperData where
   G := S3Sum
@@ -5590,7 +5671,8 @@ private def S3SumData : BiHyperData where
     have h0 : ∀ x : S3Sum, P x ↔ P 1 := s3Sum_ind Iff.rfl hstep_iff
     exact (h0 a).trans (h0 b).symm
   Reserved := {x : S3Sum | (s3Supp x).card = 1}
-  one_not_mem_reserved h := by simp [s3Supp_one] at h
+  one_not_mem_reserved h := by simp only [mem_ofPred_eq, s3Supp_one, Finset.card_empty,
+      zero_ne_one] at h
   avoid_comm D T := by
     let M : ℕ := D.sup (fun x ↦ (s3Supp x).sup id + 1) +
       T.sup (fun x ↦ (s3Supp x).sup id + 1) + 1
@@ -5662,10 +5744,10 @@ private def S3SumData : BiHyperData where
       fun t₁ ht₁ t₂ _ d hd htouch ↦ ?_, fun t ht d₁ hd₁ _ _ htouch ↦ ?_⟩
     · change t.val k * w.val k = w.val k * t.val k
       by_cases htk : t.val k = 1
-      · simp [htk]
+      · simp only [ne_eq, htk, one_mul, mul_one]
       · have hlt := ht_lt t ht k (mem_s3Supp.mpr htk)
         have hnot : k ∉ ({M, M + 1, M + 2, M + 3} : Finset ℕ) := by simp; omega
-        rw [hw_val k, if_false_of hnot]; simp
+        rw [hw_val k, if_false_of hnot]; simp only [ne_eq, mul_one, one_mul]
     · have hswap : s3sTouch (t₁ * w) d (t₂ * w) := by
         obtain ⟨h1, h2, h3, g, n, j, σ, τ, ρ, hj, hσ, hτ, hρ, heq⟩ := htouch
         refine ⟨h2, h1, h3.symm, g, n, j, σ, τ, ρ, hj, hσ, hτ, hρ, ?_⟩
@@ -5723,7 +5805,7 @@ private theorem realizes_torsion_iff {H : BiHyperData} {P : H.Paint} {τ : Topol
       (fun y : H.G ↦ a * y)^[n] x = a ^ n * x := by
     intro a n
     induction n with
-    | zero => intro x; simp
+    | zero => intro x; simp only [iterate_zero, id_eq, pow_zero, one_mul]
     | succ n ih => intro x; rw [Function.iterate_succ_apply', ih, pow_succ', mul_assoc]
   constructor
   · intro htor a
@@ -5760,7 +5842,7 @@ private theorem realizes_bihomogeneous_iff {H : BiHyperData} {P : H.Paint}
       rw [hlhs, hsq a, hsq b, one_mul, mul_one, mul_one] at h1
       exact h1.symm
     refine ⟨fun x y ↦ ⟨P.realizesMulLeft hR (y * x⁻¹), ?_, ?_⟩⟩
-    · change y * x⁻¹ * x = y; simp
+    · change y * x⁻¹ * x = y; simp only [inv_mul_cancel_right]
     · change y * x⁻¹ * y = x
       have hxinv : x⁻¹ = x := by
         have := congrArg (fun z ↦ x⁻¹ * z) (hsq x)
@@ -6068,7 +6150,7 @@ private theorem not_homeo_of_tor {X Y : Type*} [TopologicalSpace X] [Topological
     obtain ⟨n, hn, hiter⟩ := @TorsionHomeomorphismGroup.out Y _ hY (e.symm.trans (f.trans e))
     refine ⟨n, hn, funext fun x ↦ ?_⟩
     have hsemi : Function.Semiconj (e : X → Y) (f : X → X) (e.symm.trans (f.trans e)) :=
-      fun z ↦ by simp
+      fun z ↦ by simp only [Homeomorph.trans_apply, Homeomorph.symm_apply_apply]
     have hx := congrFun hiter (e x)
     rw [← hsemi.iterate_right n x] at hx
     exact e.injective hx⟩

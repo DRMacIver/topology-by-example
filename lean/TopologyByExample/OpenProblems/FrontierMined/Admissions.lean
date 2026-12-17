@@ -29,6 +29,7 @@ public import TopologyByExample.Spaces.TightNovak
 
 `tools/expand_open_problems.py` appends statements here. The other files in this directory
 group earlier questions by subject and named space.
+Some space and cardinal imports are consolidated through bundled modules.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

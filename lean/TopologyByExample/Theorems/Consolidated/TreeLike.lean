@@ -236,7 +236,7 @@ def shiftMap : C(ℕ → K, ℕ → K) where
 theorem itin_comp (g : Z → Z) (o : Z → K) (z : Z) :
     itin g o (g z) = shiftMap (itin g o z) := by
   funext t
-  simp [itin, Function.iterate_succ_apply]
+  simp only [itin, shiftMap_apply, Function.iterate_succ_apply]
 
 /-- The itinerary space: the closure of the set of all itineraries. -/
 def ItinSpace (g : Z → Z) (o : Z → K) : Set (ℕ → K) := closure (Set.range (itin g o))
@@ -315,7 +315,7 @@ theorem tendsto_seq_iff {ι : Type*} {l : Filter ι} {κs : ι → ℕ → K} {�
 theorem tendsto_seq_iff_eventually_eq [DiscreteTopology K] {ι : Type*} {l : Filter ι}
     {κs : ι → ℕ → K} {κ : ℕ → K} :
     Tendsto κs l (𝓝 κ) ↔ ∀ t, ∀ᶠ i in l, κs i t = κ t := by
-  simp [tendsto_pi_nhds, nhds_discrete, tendsto_pure]
+  simp only [tendsto_pi_nhds, nhds_discrete, tendsto_pure]
 
 instance [TotallyDisconnectedSpace K] (g : Z → Z) (o : Z → K) :
     TotallyDisconnectedSpace (ItinSpace g o) := inferInstance
@@ -323,7 +323,7 @@ instance [TotallyDisconnectedSpace K] (g : Z → Z) (o : Z → K) :
 /-- Convergence in `Bool` means eventual equality. -/
 theorem tendsto_bool_iff {ι : Type*} {l : Filter ι} {f : ι → Bool} {b : Bool} :
     Tendsto f l (𝓝 b) ↔ ∀ᶠ i in l, f i = b := by
-  simp [nhds_discrete, tendsto_pure]
+  simp only [nhds_discrete, tendsto_pure]
 
 /-- If sequences with values in `E × Bool` converge, then each `Bool` coordinate is eventually
 equal to that of the limit. -/
@@ -384,7 +384,7 @@ def windowSum (b : ℕ → Bool) (j L : ℕ) : ℕ :=
 
 /-- The empty window has no ones. -/
 @[simp] lemma windowSum_zero (b : ℕ → Bool) (j : ℕ) : windowSum b j 0 = 0 := by
-  simp [windowSum]
+  simp only [windowSum, Finset.range_zero, Finset.sum_empty]
 
 /-- Extending a window by one bit. -/
 lemma windowSum_succ (b : ℕ → Bool) (j L : ℕ) :
@@ -407,10 +407,10 @@ lemma windowSum_mul_of_periodic {b : ℕ → Bool} {k : ℕ} (hb : ∀ t, b (t +
   have hper : ∀ m t, b (m * k + t) = b t := by
     intro m
     induction m with
-    | zero => simp
+    | zero => simp only [zero_mul, zero_add, implies_true]
     | succ m ih => intro t; rw [show (m + 1) * k + t = (m * k + t) + k by ring, hb, ih]
   induction M with
-  | zero => simp
+  | zero => simp only [zero_mul, windowSum_zero]
   | succ M ih =>
     have : windowSum b (M * k) k = windowSum b 0 k :=
       Finset.sum_congr rfl fun t _ ↦ by rw [hper, zero_add]
@@ -478,7 +478,8 @@ lemma mech_toNat {x α : ℝ} (hα0 : 0 ≤ α) (hα1 : α ≤ 1) (t : ℕ) :
     rw [← Int.floor_add_one]; exact Int.floor_le_floor (by nlinarith)
   unfold mech
   by_cases h : ⌊x + ((t : ℝ) + 1) * α⌋ = ⌊x + (t : ℝ) * α⌋
-  · simp [h]
+  · simp only [h, ne_eq, not_true_eq_false, decide_false, Bool.toNat_false, CharP.cast_eq_zero,
+      sub_self]
   · simp only [ne_eq, h, not_false_eq_true, decide_true, Bool.toNat_true, Nat.cast_one]
     omega
 
@@ -487,7 +488,7 @@ theorem windowSum_mech {x α : ℝ} (hα0 : 0 ≤ α) (hα1 : α ≤ 1) (j L : �
     (windowSum (mech x α) j L : ℤ) =
       ⌊x + ((j + L : ℕ) : ℝ) * α⌋ - ⌊x + (j : ℝ) * α⌋ := by
   induction L with
-  | zero => simp
+  | zero => simp only [windowSum_zero, CharP.cast_eq_zero, add_zero, sub_self]
   | succ L ih =>
     rw [windowSum_succ, Nat.cast_add, ih, mech_toNat hα0 hα1]
     push_cast
@@ -507,7 +508,7 @@ lemma eventually_floor_eq {ι : Type*} {l : Filter ι} {a : ι → ℝ} {α : �
     (ha : Tendsto a l (𝓝 α)) (hα : Irrational α) (L : ℕ) :
     ∀ᶠ i in l, ⌊(L : ℝ) * a i⌋ = ⌊(L : ℝ) * α⌋ := by
   rcases Nat.eq_zero_or_pos L with rfl | hL
-  · simp
+  · simp only [CharP.cast_eq_zero, zero_mul, Int.floor_zero, eventually_true]
   have hirr : Irrational ((L : ℝ) * α) := hα.natCast_mul hL.ne'
   have hlo : (⌊(L : ℝ) * α⌋ : ℝ) < (L : ℝ) * α :=
     lt_of_le_of_ne (Int.floor_le _) (hirr.ne_int _).symm
@@ -549,13 +550,13 @@ theorem floor_jump_mod (a c φ₀ : ℤ) (hc : 0 < c) (t : ℕ) :
     exact_mod_cast Int.emod_add_mul_ediv m c
   have e1 : (φ₀ : ℝ) * a / c + ((t : ℝ) + 1) * (a / c) =
       ((((m % c : ℤ) : ℝ) + 1) * a / c) + (((m / c) * a : ℤ) : ℝ) := by
-    have : (m : ℝ) = φ₀ + t := by simp [m]
+    have : (m : ℝ) = φ₀ + t := by simp only [Int.cast_add, Int.cast_natCast, m]
     push_cast
     field_simp
     linear_combination (-(a : ℝ)) * hm - (a : ℝ) * this
   have e2 : (φ₀ : ℝ) * a / c + (t : ℝ) * (a / c) =
       ((((m % c : ℤ) : ℝ)) * a / c) + (((m / c) * a : ℤ) : ℝ) := by
-    have : (m : ℝ) = φ₀ + t := by simp [m]
+    have : (m : ℝ) = φ₀ + t := by simp only [Int.cast_add, Int.cast_natCast, m]
     push_cast
     field_simp
     linear_combination (-(a : ℝ)) * hm - (a : ℝ) * this
@@ -951,7 +952,7 @@ def Nrel (j d : ℕ) : ℕ := ∏ k ∈ Finset.range d, deg (j + k)
 
 theorem N_add (j d : ℕ) : N (j + d) = N j * Nrel j d := by
   induction d with
-  | zero => simp [Nrel]
+  | zero => simp only [add_zero, Nrel, Finset.range_zero, Finset.prod_empty, mul_one]
   | succ d ih =>
     rw [← add_assoc, N, ih, Nrel, Nrel, Finset.prod_range_succ, mul_assoc]
 
@@ -972,7 +973,7 @@ def gmap : C(Base, Base) :=
 theorem gmap_apply (x : Base) (i : ℕ) : (gmap x).val i = gfold 2 (x.val i) := rfl
 
 /-- The fold vanishes at `0`. -/
-theorem fold_zero : fold 0 = 0 := by simp [fold]
+theorem fold_zero : fold 0 = 0 := by simp only [fold, mul_zero, cos_zero, arccos_one, zero_div]
 
 /-- The constant thread `0`, the distinguished endpoint of the base. -/
 def e : Base :=
@@ -1119,7 +1120,7 @@ theorem isClosed_stair [T1Space T] {C : Set T} (hC : IsClosed C) (n : ℕ) :
       ((⋂ j, ⋂ (_ : j < k), {v : Fin (n + 1) → T | v j = c}) ∩
         ⋂ j, ⋂ (_ : k < j), {v : Fin (n + 1) → T | v j ∈ C}) := by
     ext v
-    simp [stair]
+    simp only [stair, mem_ofPred_eq, mem_iUnion, mem_inter_iff, mem_iInter]
   rw [this]
   refine isClosed_iUnion_of_finite fun k ↦ IsClosed.inter ?_ ?_
   · exact isClosed_iInter fun j ↦ isClosed_iInter fun _ ↦
@@ -1150,9 +1151,9 @@ def stairTopHomeomorph (n : ℕ) : stairTop c n ≃ₜ T where
     ext1
     funext j
     induction j using Fin.lastCases with
-    | last => simp
+    | last => simp only [Fin.snoc_last]
     | cast j => simpa using (v.property j).symm
-  right_inv t := by simp
+  right_inv t := by simp only [Fin.snoc_last]
   continuous_toFun := (continuous_apply _).comp continuous_subtypeVal
   continuous_invFun :=
     (Continuous.finSnoc (A := fun _ ↦ T) continuous_const continuous_id).subtype_mk _
@@ -1168,7 +1169,7 @@ def stairPieceHomeomorph (n : ℕ) (c' : T) : stairPiece c C n c' ≃ₜ stair c
     conv_rhs => rw [← Fin.snoc_init_self (v : Fin (n + 2) → T), v.property.2]
   right_inv w := by
     ext1
-    simp
+    simp only [Fin.init_snoc]
   continuous_toFun :=
     (Continuous.finInit (A := fun _ ↦ T) continuous_subtypeVal).subtype_mk _
   continuous_invFun :=
@@ -1215,7 +1216,7 @@ theorem exists_open_preimage_projection {n N : ℕ} (hnN : n ≤ N) {U : Set (X 
     refine ⟨f N ⁻¹' O, (f N).continuous.isOpen_preimage _ hO, ?_⟩
     rw [hEq]
     ext x
-    simp
+    simp only [mem_preimage, bonding_projection]
 
 /-- A finite cylinder of open sets is the preimage of an open set under one coordinate projection,
 for any coordinate beyond those used by the cylinder. -/
@@ -1233,7 +1234,7 @@ theorem exists_open_cylinder_eq (s : Finset ℕ) (U : ∀ n, Set (X n)) (hU : �
     refine ⟨P ∩ O, hP.inter hO, ?_⟩
     have h1 : cylinder f (insert a s) U = projection f a ⁻¹' U a ∩ cylinder f s U := by
       ext x
-      simp [mem_cylinder]
+      simp only [mem_cylinder, Finset.mem_insert, forall_eq_or_imp, mem_inter_iff, mem_preimage]
     rw [h1, hEq, hPEq, preimage_inter]
 
 /-- Every point of an open subset of the limit lies in a smaller set determined by an open condition
@@ -1421,7 +1422,7 @@ def segPoint (a b : V) (t : ℝ) : V → ℝ :=
 /-- The coordinates of `segPoint a b t`. -/
 theorem segPoint_apply (a b : V) (t : ℝ) (u : V) :
     segPoint a b t u = (1 - t) * (Pi.single a 1 : V → ℝ) u + t * (Pi.single b 1 : V → ℝ) u := by
-  simp [segPoint]
+  simp only [segPoint, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
 
 /-- The coordinate of `segPoint a b t` at `a` is `1 - t`. -/
 theorem segPoint_apply_left {a b : V} (hab : a ≠ b) (t : ℝ) : segPoint a b t a = 1 - t := by
@@ -1434,15 +1435,16 @@ theorem segPoint_apply_right {a b : V} (hab : a ≠ b) (t : ℝ) : segPoint a b 
 /-- The coordinates of `segPoint a b t` away from `a` and `b` vanish. -/
 theorem segPoint_apply_of_ne {a b u : V} (hua : u ≠ a) (hub : u ≠ b) (t : ℝ) :
     segPoint a b t u = 0 := by
-  simp [segPoint_apply, hua, hub]
+  simp only [segPoint_apply, ne_eq, hua, not_false_eq_true, Pi.single_eq_of_ne, mul_zero, hub,
+      add_zero]
 
 /-- The segment point at parameter `0` is the vertex point of `a`. -/
 theorem segPoint_zero (a b : V) : segPoint a b 0 = Pi.single a 1 := by
-  simp [segPoint]
+  simp only [segPoint, sub_zero, one_smul, zero_smul, add_zero]
 
 /-- The segment point at parameter `1` is the vertex point of `b`. -/
 theorem segPoint_one (a b : V) : segPoint a b 1 = Pi.single b 1 := by
-  simp [segPoint]
+  simp only [segPoint, sub_self, zero_smul, one_smul, zero_add]
 
 end SegPoint
 
@@ -1454,7 +1456,7 @@ variable [Fintype V] [DecidableEq V] {G : SimpleGraph V}
 theorem single_mem_realization (v : V) : (Pi.single v 1 : V → ℝ) ∈ realization G := by
   refine ⟨fun u ↦ ?_, Fintype.sum_pi_single' v (1 : ℝ), v, v, Or.inl rfl, fun u hu _ ↦ ?_⟩
   · rw [Pi.single_apply]; split_ifs <;> norm_num
-  · simp [hu]
+  · simp only [ne_eq, hu, not_false_eq_true, Pi.single_eq_of_ne]
 
 /-- A point of a closed edge segment lies in the realization. -/
 theorem segPoint_mem_realization {a b : V} (hab : G.Adj a b) {t : ℝ} (ht0 : 0 ≤ t)
@@ -1507,8 +1509,8 @@ theorem eq_single_of_support {x : V → ℝ} (hx : x ∈ realization G) {a : V}
     rw [← sum_eq_one_of_mem_realization hx, Fintype.sum_eq_single a hsupp]
   funext u
   by_cases hua : u = a
-  · subst hua; simp [hxa]
-  · simp [hua, hsupp u hua]
+  · subst hua; simp only [hxa, Pi.single_eq_same]
+  · simp only [hsupp u hua, ne_eq, hua, not_false_eq_true, Pi.single_eq_of_ne]
 
 /-- Every point of the realization is a vertex point or lies on a closed edge segment. -/
 theorem eq_single_or_segPoint {x : V → ℝ} (hx : x ∈ realization G) :
@@ -1600,20 +1602,20 @@ theorem pushforward_apply (φ : V → W) (x : V → ℝ) (w : W) :
 theorem pushforward_add (φ : V → W) (x y : V → ℝ) :
     pushforward φ (x + y) = pushforward φ x + pushforward φ y := by
   funext w
-  simp [pushforward_apply, Finset.sum_add_distrib]
+  simp only [pushforward_apply, Pi.add_apply, sum_add_distrib]
 
 /-- The pushforward is homogeneous. -/
 theorem pushforward_smul (φ : V → W) (c : ℝ) (x : V → ℝ) :
     pushforward φ (c • x) = c • pushforward φ x := by
   funext w
-  simp [pushforward_apply, Finset.mul_sum]
+  simp only [pushforward_apply, Pi.smul_apply, smul_eq_mul, mul_sum]
 
 /-- The pushforward of a vertex point is the vertex point of the image. -/
 theorem pushforward_single [DecidableEq V] (φ : V → W) (v : V) :
     pushforward φ (Pi.single v 1) = Pi.single (φ v) 1 := by
   funext w
   rw [pushforward_apply, Finset.sum_pi_single', Pi.single_apply]
-  simp [eq_comm]
+  simp only [eq_comm, mem_filter, Finset.mem_univ, true_and]
 
 /-- The pushforward of a segment point is the segment point of the images. -/
 theorem pushforward_segPoint [DecidableEq V] (φ : V → W) (a b : V) (t : ℝ) :
@@ -1816,7 +1818,7 @@ variable {K}
 
 /-- The first node of a subdivided edge is its smaller endpoint. -/
 theorem node_zero (e : OEdge G) : node K e 0 = .inl e.src := by
-  simp [node]
+  simp only [node, ↓reduceDIte]
 
 /-- The interior nodes of a subdivided edge are its pieces. -/
 theorem node_succ (e : OEdge G) (i : Fin K) : node K e (i + 1) = .inr (e, i) := by
@@ -1857,11 +1859,12 @@ theorem nerve_adj {z w : CoverIndex G K} : (nerve K).Adj z w ↔ z ≠ w ∧
 theorem node_ne_succ (hK : 1 ≤ K) (e : OEdge G) {m : ℕ} (hm : m ≤ K) :
     node K e m ≠ node K e (m + 1) := by
   rcases node_index_cases (by omega : m ≤ K + 1) with rfl | ⟨i, rfl⟩ | rfl
-  · rw [node_zero, node_succ' e hK]; simp
+  · rw [node_zero, node_succ' e hK]; simp only [ne_eq, reduceCtorEq, not_false_eq_true]
   · rw [node_succ]
     by_cases hi : (i : ℕ) + 1 < K
     · rw [node_succ' e hi]; simp [Fin.ext_iff]
-    · rw [show (i : ℕ) + 1 + 1 = K + 1 by omega, node_last]; simp
+    · rw [show (i : ℕ) + 1 + 1 = K + 1 by omega, node_last]; simp only [ne_eq, reduceCtorEq,
+        not_false_eq_true]
   · omega
 
 /-- Consecutive nodes of a subdivided edge are adjacent in the nerve. -/
@@ -1924,19 +1927,20 @@ theorem edgeCode_comm (z w : CoverIndex G K) : edgeCode K z w = edgeCode K w z :
   · rfl
   · rfl
   · by_cases h : e = f
-    · subst h; simp [edgeCode, min_comm]
-    · simp [edgeCode, h, Ne.symm h]
+    · subst h; simp only [edgeCode, ↓reduceIte, min_comm]
+    · simp only [edgeCode, h, ↓reduceIte, Ne.symm h]
 
 /-- The edge code recovers a subdivided edge and a position on it. -/
 theorem edgeCode_node (hK : 1 ≤ K) (e : OEdge G) {m : ℕ} (hm : m ≤ K) :
     edgeCode K (node K e m) (node K e (m + 1)) = some (e, m) := by
   rcases node_index_cases (by omega : m ≤ K + 1) with rfl | ⟨i, rfl⟩ | rfl
-  · rw [node_zero, node_succ' e hK]; simp [edgeCode]
+  · rw [node_zero, node_succ' e hK]; simp only [edgeCode, ↓reduceIte]
   · rw [node_succ]
     by_cases hi : (i : ℕ) + 1 < K
-    · rw [node_succ' e hi]; simp [edgeCode]
+    · rw [node_succ' e hi]; simp only [edgeCode, ↓reduceIte, le_add_iff_nonneg_right, zero_le,
+        inf_of_le_left]
     · rw [show (i : ℕ) + 1 + 1 = K + 1 by omega, node_last]
-      simp [edgeCode, e.lt.ne', show (i : ℕ) + 1 = K by omega]
+      simp only [edgeCode, e.lt.ne', ↓reduceIte, show (i : ℕ) + 1 = K by omega]
   · omega
 
 /-- The edges of the nerve, indexed by a subdivided edge and a position on it. -/
@@ -2005,7 +2009,7 @@ theorem single_mem_coverSet_iff (v : V) (z : CoverIndex G K) :
   rcases z with w | ⟨e, i⟩
   · change (K : ℝ) < (K + 1) * (Pi.single v 1 : V → ℝ) w ↔ _
     by_cases h : w = v
-    · subst h; simp
+    · subst h; simp only [Pi.single_eq_same, mul_one, lt_add_iff_pos_right, zero_lt_one]
     · rw [Pi.single_eq_of_ne h, mul_zero]
       simp only [Sum.inl.injEq, h, iff_false, not_lt]
       exact Nat.cast_nonneg K
@@ -2133,7 +2137,7 @@ theorem nonempty_cover (hK : 1 ≤ K) (z : CoverIndex G K) : (cover K z).Nonempt
     refine (segPoint_div_mem_coverSet_iff hK e hs0 hi _).mpr ⟨i + 1, by omega,
       (node_succ e i).symm, ?_⟩
     push_cast
-    simp
+    simp only [sub_self, abs_zero, zero_lt_one]
 
 /-- The subdivision cover covers the realization. -/
 theorem iUnion_cover (hK : 1 ≤ K) : ⋃ z, cover (G := G) K z = univ := by
@@ -2617,7 +2621,7 @@ theorem exists_fold_two_mul_lapPoint_right {n : ℕ} (hn : 0 < n) (m : ℕ) :
 /-- The total degrees are positive. -/
 theorem N_pos_arcs (i : ℕ) : 0 < N i := by
   induction i with
-  | zero => simp [N]
+  | zero => simp only [N, Order.lt_one_iff]
   | succ i ih => exact Nat.mul_pos ih (primorial_pos _)
 
 /-- The bond degrees are even. -/
@@ -2731,7 +2735,8 @@ theorem arc_coord_zero (s : unitInterval) (a : A) : ((arc s a).val 0 : ℝ) = s 
   have h := lapIdx_lt a.property 0
   simp only [N, Nat.lt_one_iff] at h
   rw [h, lapPoint]
-  simp [N]
+  simp only [CharP.cast_eq_zero, one_div, zero_add, pow_zero, one_mul, add_sub_cancel, N,
+      Nat.cast_one, div_one]
 
 /-- The arc map depends only on the real value of the parameter. -/
 theorem arc_congr {s s' : unitInterval} (h : (s : ℝ) = s') (a : A) : arc s a = arc s' a := by
@@ -2902,7 +2907,7 @@ theorem a0Base_coord (i : ℕ) : (a0Base.val i : ℝ) = 1 / (2 * N i) := rfl
 /-- The thread `a0Base` lies in `A`. -/
 theorem a0Base_mem_A : a0Base ∈ A := by
   change (1 / (2 * N 0) : ℝ) = 1 / 2
-  simp [N]
+  simp only [N, Nat.cast_one, mul_one, one_div]
 
 /-- The distinguished thread of `A`, whose arc ends at `e`. -/
 def a0 : A := ⟨a0Base, a0Base_mem_A⟩
@@ -3008,7 +3013,7 @@ private theorem arcs_eq_e_of_gmap {x : Base} (h : gmap x = e) : x = e := by
   simp only [bond, coe_gfold] at hx
   rw [← hx]
   rcases h01 (i + 1) with h' | h' <;> rw [h']
-  · simp [fold_zero]
+  · simp only [mul_zero, fold_zero]
   · rw [mul_one]
     exact fold_natCast_of_two_dvd (two_dvd_deg i)
 
@@ -3018,7 +3023,7 @@ theorem gmap_e : gmap e = e := by
   funext i
   apply Subtype.ext
   change fold (((2 : ℕ) : ℝ) * 0) = 0
-  simp [fold_zero]
+  simp only [Nat.cast_ofNat, mul_zero, fold_zero]
 
 /-- The coordinate `0` of `dEnd a` is `1`. -/
 theorem dEnd_coord_zero (a : A) : ((dEnd a).val 0 : ℝ) = 1 := by
@@ -3055,7 +3060,7 @@ private theorem coord_eq_zero_of_succ (x : Base) (i : ℕ)
     (h : (x.val (i + 1) : ℝ) = 0 ∨ (x.val (i + 1) : ℝ) = 1) : (x.val i : ℝ) = 0 := by
   rw [coord_eq_fold_succ]
   rcases h with h | h <;> rw [h]
-  · simp [fold_zero]
+  · simp only [mul_zero, fold_zero]
   · rw [mul_one]
     exact fold_natCast_of_two_dvd (two_dvd_deg i)
 
@@ -3407,7 +3412,7 @@ theorem fold_intCast_mul_two (k : ℤ) : fold (2 * k) = 0 := by
 theorem fold_two_mul_add_one (k : ℤ) : fold (2 * k + 1) = 1 := by
   have : cos (π * (2 * k + 1)) = cos (π * 1) := by
     rw [show π * (2 * k + 1) = π + (k : ℝ) * (2 * π) by ring, cos_add_int_mul_two_pi]
-    simp
+    simp only [cos_pi, mul_one]
   rw [fold_eq_of_cos_eq this, fold_of_mem ⟨zero_le_one, le_rfl⟩]
 
 /-- The level sets of the fold: for `s` in the unit interval, `fold y = s` iff `y` is congruent
@@ -3442,7 +3447,7 @@ theorem fold_eq_iff {y s : ℝ} (hs : s ∈ unitInterval) :
 /-- The fold vanishes exactly at the even integers. -/
 theorem fold_eq_zero_iff {y : ℝ} : fold y = 0 ↔ ∃ k : ℤ, y = 2 * k := by
   rw [fold_eq_iff ⟨le_rfl, zero_le_one⟩]
-  simp
+  simp only [add_zero, sub_zero, or_self]
 
 /-- `fold (n * m) = 0` for an even natural number `n` and an integer `m`. -/
 theorem fold_natCast_mul_intCast_of_even {n : ℕ} (hn : Even n) (m : ℤ) :
@@ -3485,7 +3490,7 @@ theorem deg_dvd_deg {i j : ℕ} (h : i ≤ j) : deg i ∣ deg j :=
 /-- The total degrees are positive. -/
 theorem N_pos (i : ℕ) : 0 < N i := by
   induction i with
-  | zero => simp [N]
+  | zero => simp only [N, Order.lt_one_iff]
   | succ i ih => exact Nat.mul_pos ih (deg_pos i)
 
 /-- The relative degrees are positive. -/
@@ -3535,7 +3540,7 @@ theorem gmap_eq_e_iff (x : Base) : gmap x = e ↔ x = e := by
     apply Subtype.ext
     funext i
     apply Subtype.ext
-    simp [gmap_apply, e, fold_zero]
+    simp only [e, gmap_apply, coe_gfold, Nat.cast_ofNat, Icc.coe_zero, mul_zero, fold_zero]
 
 /-! ### Periodic points of the base map -/
 
@@ -3560,12 +3565,13 @@ theorem dvd_pow_self_of_prime_dvd {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0)
     · have h1 : 1 ≤ b.factorization p := hp.factorization_pos_of_dvd hb (h p hp hpa)
       have h2 : a.factorization p < a := Nat.factorization_lt p ha
       nlinarith
-    · simp [Nat.factorization_eq_zero_of_not_dvd hpa]
-  · simp [Nat.factorization_eq_zero_of_not_prime a hp]
+    · simp only [Nat.factorization_eq_zero_of_not_dvd hpa, zero_le]
+  · simp only [Nat.factorization_eq_zero_of_not_prime a hp, zero_le]
 
 /-- A power of a bonding degree divides the relative degree over as many levels. -/
 theorem deg_pow_dvd_Nrel (j d : ℕ) : deg j ^ d ∣ Nrel j d := by
-  have : deg j ^ d = ∏ _l ∈ Finset.range d, deg j := by simp
+  have : deg j ^ d = ∏ _l ∈ Finset.range d, deg j := by simp only [Finset.prod_const,
+      Finset.card_range]
   rw [this, Nrel]
   exact Finset.prod_dvd_prod_of_dvd _ _ fun l _ ↦ deg_dvd_deg (Nat.le_add_right j l)
 
@@ -3789,7 +3795,8 @@ theorem exists_simplicialMap_eq_iff (hφ : ∀ a b, G.Adj a b → φ a = φ b �
       rw [pushforward_single, pushforward_single] at h
       have h' := congrFun h (φ v)
       by_contra hv
-      simp [hv] at h'
+      simp only [Pi.single_eq_same, ne_eq, hv, not_false_eq_true, Pi.single_eq_of_ne,
+          one_ne_zero] at h'
     · set t := x b
       clear_value t
       subst hxe
@@ -3849,7 +3856,7 @@ theorem pushforward_id {U : Type*} [Fintype U] [DecidableEq U] (x : U → ℝ) :
     pushforward id x = x := by
   funext w
   rw [pushforward_apply]
-  simp [Finset.filter_eq']
+  simp only [id_eq, Finset.filter_eq', Finset.mem_univ, ↓reduceIte, Finset.sum_singleton]
 
 /-- The composites of the simplicial maps induced by a sequence of vertex maps are the simplicial
 maps induced by the composite vertex maps. -/
@@ -3970,15 +3977,15 @@ def mergeFam (U : ι → Set X) (hab : a ≠ b) (k : {i // i ≠ b}) : Set X :=
 
 /-- `mergeMap` fixes every index other than `b`. -/
 theorem mergeMap_of_ne (hab : a ≠ b) {i : ι} (h : i ≠ b) : mergeMap hab i = ⟨i, h⟩ := by
-  simp [mergeMap, h]
+  simp only [ne_eq, mergeMap, h, ↓reduceDIte]
 
 /-- `mergeMap` sends `b` to `a`. -/
 theorem mergeMap_right (hab : a ≠ b) : mergeMap hab b = ⟨a, hab⟩ := by
-  simp [mergeMap]
+  simp only [ne_eq, mergeMap, ↓reduceDIte]
 
 /-- `mergeMap` restricts to the identity on the indices other than `b`. -/
 theorem mergeMap_val (hab : a ≠ b) (k : {i // i ≠ b}) : mergeMap hab k.val = k := by
-  simp [mergeMap, k.property]
+  simp only [ne_eq, mergeMap, k.property, ↓reduceDIte, Subtype.coe_eta]
 
 /-- Each old member lies in the new member at its image index. -/
 theorem subset_mergeFam (U : ι → Set X) (hab : a ≠ b) (i : ι) :
@@ -4114,8 +4121,8 @@ theorem isTree_nerveGraph_sumElim [Finite ι] [Finite κ] {U : ι → Set X} {V 
     · rcases x with x | x <;> rcases y with y | y
       · have h' := SimpleGraph.sum_adj_inl.mp h
         exact ⟨fun he ↦ h'.1 (Sum.inl_injective he), h'.2⟩
-      · simp at h
-      · simp at h
+      · simp only [SimpleGraph.sum_adj] at h
+      · simp only [SimpleGraph.sum_adj] at h
       · have h' := SimpleGraph.sum_adj_inr.mp h
         exact ⟨fun he ↦ h'.1 (Sum.inr_injective he), h'.2⟩
     · rw [SimpleGraph.edge_adj] at h

@@ -199,7 +199,8 @@ private theorem from_single [DecidableEq ι] (N : Subgroup ((i : ι) → A i))
       funext j
       by_cases hji : j = i
       · subst j
-        simp [hi]
+        simp only [Finset.mem_insert, hi, or_false, ↓reduceIte, Pi.mul_apply, Pi.mulSingle_eq_same,
+            mul_one]
       · simp [hji]
   refine ⟨_, hJU ?_, hmem J⟩
   intro i hi
@@ -220,8 +221,9 @@ private theorem lift_each (H : (i : ι) → Subgroup (A i)) (hl : ∀ i, Lifts (
     funext j
     by_cases h : j = i
     · subst j
-      simp
-    · simp [Pi.mulSingle_eq_of_ne h]
+      simp only [Pi.mulSingle_eq_same, Pi.mul_apply, Pi.inv_apply]
+    · simp only [Pi.mulSingle_eq_of_ne h, Pi.mul_apply, one_mul, Pi.inv_apply, inv_one, mul_one,
+        mul_inv_cancel]
   exact aux
 
 /-- The lifting condition is preserved under arbitrary products. -/
@@ -317,7 +319,8 @@ private theorem extension_total (hl : Lifts H) : IsTotallyMinimalGroup (extensio
         apply from_single N hc
         intro i
         by_cases hi : i ∈ J
-        · simp [y, hi]
+        · simp only [Pi.mul_apply, hi, ↓reduceIte, Pi.inv_apply, mul_inv_cancel, Pi.mulSingle_one,
+            one_mem, y]
         · simpa [y, hi] using hz' i
       simpa using N.mul_mem hy' hx
   refine total_of_dense M.subtype IsEmbedding.subtypeVal ?_ aux
@@ -459,7 +462,7 @@ private theorem rot_sq (x : A) : rot (rot x) = rot x * x⁻¹ := by
   apply Prod.ext
   · exact mul_inv_rev x.1 x.2
   · change x.2⁻¹ * (x.1 * x.2) = x.1 * x.2 * x.2⁻¹
-    simp [mul_comm]
+    simp only [mul_comm, mul_inv_cancel_right]
 
 private theorem finite_rot : IsOfFinOrder rot := by
   refine isOfFinOrder_iff_pow_eq_one.mpr ⟨6, by decide, ?_⟩
@@ -589,7 +592,7 @@ private theorem mem_M (x : ℝ → W) : x ∈ M ↔ {i | (x i).left ≠ 1}.Count
     · intro hl
       exact ⟨(x i).right, SemidirectProduct.ext hl.symm rfl⟩
   change (∃ y : PUnit, {i | x i * (f y)⁻¹ ∉ inr.range}.Countable) ↔ _
-  simp [f, h]
+  simp only [f, MonoidHom.one_apply, inv_one, mul_one, h, exists_const, ne_eq]
 
 
 private def q : M →* (ℝ → B) := MonoidHom.pi fun i =>
@@ -727,7 +730,7 @@ private def seed : L → K := by
   exact Sum.elim path (fun p ↦ Pi.mulSingle p.1 p.2)
 
 private theorem small_seed : #L ≤ 𝔠 := by
-  have hI : #I = 𝔠 := by simp [I, mk_set]
+  have hI : #I = 𝔠 := by simp only [I, mk_set, mk_eq_aleph0, two_power_aleph0]
   have hc : #Circle ≤ 𝔠 := (mk_le_of_surjective Circle.exp_surjective).trans_eq mk_real
   have hb : #B ≤ 𝔠 := mk_le_aleph0.trans aleph0_le_continuum
   have ha : #A ≤ 𝔠 := by
@@ -761,8 +764,9 @@ private theorem minimal (G : Subgroup K) (hg : ∀ l, seed l ∈ G)
     funext j
     by_cases e : j = i
     · subst j
-      simp [a]
-    · simp [a, Pi.mulSingle_eq_of_ne e]
+      simp only [Pi.mul_apply, Pi.mulSingle_eq_same, Pi.inv_apply, a]
+    · simp only [Pi.mul_apply, Pi.mulSingle_eq_of_ne e, one_mul, Pi.inv_apply, inv_one, mul_one,
+        mul_inv_cancel, a]
   have hone : a * x * a⁻¹ * x⁻¹ = 1 := by
     by_contra hh
     exact h ⟨_, N.mul_mem (hn.conj_mem x hx a) (N.inv_mem hx), by rw [he]; exact hs i _, hh⟩
@@ -775,7 +779,7 @@ private theorem central_left (z : K) (hz : z ∈ Subgroup.center K) (i : I) :
   have h (y : W) : y * z i * y⁻¹ * (z i)⁻¹ ∈ (⊥ : Subgroup W) := by
     have he : y * z i = z i * y := by
       simpa using congrFun (Subgroup.mem_center_iff.mp hz (Pi.mulSingle i y)) i
-    simp [he]
+    simp only [he, mul_inv_cancel_right, mul_inv_cancel, one_mem]
   obtain ⟨w, ⟨b, rfl⟩, hw⟩ := lifts ⊥ inferInstance (by simp) (z i) h
   rw [← mul_inv_eq_one.mp (Subgroup.mem_bot.mp hw)]
   rfl
@@ -967,7 +971,7 @@ variable [IsTopologicalGroup G]
 /-- Pointwise set powers of compact sets in a topological group are compact. -/
 theorem compact_set_pow {U : Set G} (h : IsCompact U) (n : ℕ) : IsCompact (U ^ n) := by
   induction n with
-  | zero => simp
+  | zero => simp only [pow_zero, finite_one, Finite.isCompact]
   | succ n ih => rw [pow_succ]; exact ih.mul h
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0322
@@ -1073,7 +1077,7 @@ def splice (t : List ℕ) (f : ℕ → ℕ) : ℕ → ℕ :=
 
 theorem extends_splice (t : List ℕ) (f : ℕ → ℕ) : Extends (splice t f) t := by
   intro i h
-  simp [splice, h]
+  simp only [splice, h, ↓reduceDIte]
 
 theorem le_splice {t : List ℕ} {f : ℕ → ℕ} (ht : ∀ i (h : i < t.length), f i ≤ t[i]) (i : ℕ) :
     f i ≤ splice t f i := by
@@ -1153,7 +1157,7 @@ theorem not_hasPDiagonal_of_bigFamily [CompactSpace X] [T2Space X] (𝔅 : Set (
       intro z hz V hV hVW f hf hzV
       exact hcon ⟨z, hz, V, hV, hVW, f, hf, hzV⟩
     set n := Encodable.encode t
-    have htn : tt n = t := by simp [tt, n]
+    have htn : tt n = t := by simp only [Denumerable.ofNat_encode, tt, n]
     have hZn : Bad (tt n) (Z (n + 1)) :=
       hZbad n ⟨W, hW, hWY.trans (iInter_subset _ n), htn ▸ hbad⟩
     rw [htn] at hZn
@@ -1183,7 +1187,7 @@ theorem not_hasPDiagonal_of_bigFamily [CompactSpace X] [T2Space X] (𝔅 : Set (
       have hlen : i < t.length := by simp [t]; omega
       have := hg i hlen
       simp only [t, List.getElem_ofFn] at this
-      simp [this]
+      simp only [Pi.sup_apply, this, max_self]
   let s₀ : X × Set X × (ℕ → ℕ) := (y₀, Y₁, f₀)
   have hs₀ : Good s₀ := ⟨hY₁, (hY₁sub.trans inter_subset_left).trans hY₀Y, le_rfl,
     fun w hw ↦ (hY₁sub hw).2⟩
@@ -1445,14 +1449,16 @@ private theorem separate_one {g : FreeGroup X} (hg : g ≠ 1) :
       unfold readWord
       rw [toWord_of, of, toWord_mk_mul_eq, hw, ite_eq_left (by rfl), List.tail_cons]
       cases w with
-      | nil => simp [firstLabel]
+      | nil => simp only [firstLabel, ↓reduceIte, ne_eq, reduceCtorEq, not_false_eq_true]
       | cons b w =>
         rcases b with ⟨y, _ | _⟩
-        · simp [firstLabel]
+        · simp only [firstLabel, ↓reduceIte, Bool.false_eq_true, ne_eq, reduceCtorEq,
+            not_false_eq_true]
         · have hxy : x ≠ y := fun h => Bool.false_ne_true ((List.isChain_cons_cons.mp hr).1 h)
-          simp [firstLabel, hxy]
+          simp only [firstLabel, ↓reduceIte, ne_eq, Sum.inl.injEq, hxy, not_false_eq_true]
     · refine ⟨1, ?_⟩
-      simp [readWord, hw, firstLabel]
+      simp only [readWord, firstLabel, toWord_one, one_mul, hw, ↓reduceIte, ne_eq, reduceCtorEq,
+          not_false_eq_true]
 
 /-- All left translates of the observable together distinguish group elements. -/
 private theorem reads_injective :
@@ -1538,7 +1544,8 @@ public theorem exists_open_presentation [Nonempty X] [T2Space X] (h : IsHomogene
         change ρ (a * b) o = o
         rw [map_mul, Homeomorph.mul_apply, show ρ b o = o from hb]
         exact ha
-      one_mem' := by simp [q]
+      one_mem' := by simp only [Set.mem_preimage, map_one, Homeomorph.one_apply,
+          Set.mem_singleton_iff, q]
       inv_mem' := by
         intro a ha
         change ρ a⁻¹ o = o
@@ -1667,13 +1674,13 @@ private theorem kernelSubgroup_eq_pair :
       calc
         (constOne ^ (m + m)) x = ((constOne ^ (2 : ℤ)) ^ m) x := by
           rw [← zpow_mul, two_mul]
-        _ = 1 := by simp [h2]
+        _ = 1 := by simp only [h2, Pi.pow_apply, Pi.one_apply, one_zpow]
     · right
       ext x
       calc
         (constOne ^ (2 * m + 1)) x = (((constOne ^ (2 : ℤ)) ^ m) * constOne) x := by
           rw [← zpow_mul, zpow_add_one]
-        _ = constOne x := by simp [h2]
+        _ = constOne x := by simp only [h2, one_zpow, Pi.mul_apply, Pi.one_apply, one_mul]
   · rintro (rfl | rfl)
     · exact ⟨0, zpow_zero _⟩
     · exact ⟨1, zpow_one _⟩
@@ -1689,7 +1696,7 @@ private theorem t2Space_quotient : T2Space (Ambient ⧸ kernelSubgroup) := by
     have hpre : ((QuotientGroup.mk : Ambient → Ambient ⧸ kernelSubgroup) ⁻¹' {1}) =
         (kernelSubgroup : Set Ambient) := by
       ext x
-      simp [QuotientGroup.eq_one_iff]
+      simp only [mem_preimage, mem_singleton_iff, QuotientGroup.eq_one_iff, SetLike.mem_coe]
     rw [hpre]
     exact isClosed_kernelSubgroup
   have _ : T1Space (Ambient ⧸ kernelSubgroup) := by
@@ -1697,7 +1704,7 @@ private theorem t2Space_quotient : T2Space (Ambient ⧸ kernelSubgroup) := by
     have heq : ({y} : Set (Ambient ⧸ kernelSubgroup)) =
         (fun z ↦ y⁻¹ * z) ⁻¹' {1} := by
       ext z
-      simp [eq_comm]
+      simp only [mem_singleton_iff, eq_comm, preimage_mul_left_singleton, inv_inv, mul_one]
     rw [heq]
     exact hclosed1.preimage (continuous_const.mul continuous_id)
   exact inferInstance
@@ -1757,7 +1764,7 @@ theorem not_isTotallyMinimalGroup_sigmaSubgroup : ¬IsTotallyMinimalGroup sigmaS
   have hg_pre : g ∈ q ⁻¹' W := by
     apply hIu_sub
     intro x hxI
-    have hgx : g x = constOne x := by simp [g, Finset.mem_coe.mp hxI]
+    have hgx : g x = constOne x := by simp only [Finset.mem_coe.mp hxI, true_or, ↓reduceIte, g]
     rw [hgx]
     exact (hcu x hxI).2
   have hg_im : φ ⟨g, hg_mem⟩ ∈ φ '' U := by
@@ -1768,7 +1775,7 @@ theorem not_isTotallyMinimalGroup_sigmaSubgroup : ¬IsTotallyMinimalGroup sigmaS
   have hg0 : g 0 = 1 := by
     rw [show g 0 = (⟨g, hg_mem⟩ : sigmaSubgroup).val 0 from rfl, hga]
     exact haU
-  have hg0' : g 0 = constOne 0 := by simp [g]
+  have hg0' : g 0 = constOne 0 := by simp only [or_true, ↓reduceIte, g]
   exact constOne_apply_ne_one 0 (hg0'.symm.trans hg0)
 
 /-- Disproof of `TBE-OP-3585`: not every countably compact Hausdorff topological group is a
@@ -2000,7 +2007,7 @@ theorem proved : NonDiscreteMinimalFieldAffineGroupIsMinimal := by
   have ia x y : i (x + y) = i x * i y := by
     apply e.injective
     apply Prod.ext
-    · simp [law, ei]
+    · simp only [ne_eq, ei, law, one_mul]
     · exact Subtype.ext (by simp [law, ei])
   have i0 : i 0 = 1 := by simpa using (ia 0 0).symm
   have iNeg x : i (-x) = (i x)⁻¹ := by
@@ -2010,13 +2017,13 @@ theorem proved : NonDiscreteMinimalFieldAffineGroupIsMinimal := by
     apply (mul_inv_eq_iff_eq_mul).mpr
     apply e.injective
     apply Prod.ext
-    · simp [law, ei, add_comm]
+    · simp only [ne_eq, law, ei, one_mul, add_comm]
     · exact Subtype.ext (by simp [law, ei])
   have splitcoord (g : G) : g * (d (e g).2)⁻¹ = i (e g).1 := by
     apply (mul_inv_eq_iff_eq_mul).mpr
     apply e.injective
     apply Prod.ext
-    · simp [law, ei, ed]
+    · simp only [ne_eq, law, ei, ed, mul_zero, add_zero]
     · exact Subtype.ext (by simp [law, ei, ed])
   let E := e.toEquiv
   have hinv : Continuous E.symm := e.symm.continuous
@@ -2135,10 +2142,11 @@ private theorem move_infty (c : κ) (a : OnePoint κ) :
     change perm n (slice c ∞ (n + 1)) = slice c (a : OnePoint κ) n
     rcases lt_trichotomy n 0 with hn | rfl | hn
     · have hle : ¬ 0 < n + 1 := by omega
-      simp [perm, slice, hn.ne, hn.not_gt, hle]
-    · simp [perm, slice, relabel_apply]
+      simp only [hn.ne, ↓reduceIte, slice, hle, ite_self, Homeomorph.refl_apply, id_eq, hn.not_gt,
+          perm]
+    · simp only [↓reduceIte, slice, zero_add, one_ne_zero, zero_lt_one, relabel_apply, perm]
     · have hpos : 0 < n + 1 := by omega
-      simp [perm, slice, hn, hpos, hpos.ne', hn.ne']
+      simp only [hn.ne', ↓reduceIte, slice, hpos.ne', hpos, Homeomorph.refl_apply, id_eq, hn, perm]
 
 /-- A discrete set of size strictly above the continuum has a one-point compactification
 embedded as a closed subspace of a countably tight compactum in a single ambient orbit. -/
@@ -2436,7 +2444,7 @@ theorem countable_of_isCountableCyclicDirectSum {m : ℕ} (hm : 0 < m) {G : Type
     refine ⟨⟨N + 1, fun i => ⟨f i, hpow i⟩⟩, ?_⟩
     funext i
     by_cases hi : i < N + 1
-    · simp [F, hi]
+    · simp only [hi, ↓reduceDIte, F]
     · simp only [F, hi, dite_false]
       by_contra hne
       exact hi (Nat.lt_succ_of_le (hN (Ne.symm hne)))
@@ -2544,7 +2552,7 @@ theorem wordNorm_inv (hs : ∀ x, c x⁻¹ = c x) (x : G) :
     rintro l rfl
     rw [List.prod_inv_reverse]
     apply (wordNorm_le_list h _).trans
-    simp [List.map_reverse, List.map_map, comp_def, hs]
+    simp only [List.map_reverse, List.map_map, comp_def, hs, List.sum_reverse, Std.le_refl]
   exact le_antisymm (hi x) (by simpa using hi x⁻¹)
 
 /-- Concatenation gives subadditivity. -/
@@ -2629,7 +2637,7 @@ variable (L u)
 def dual : Submodule ℂ (Coordinates L u) where
   carrier := { F | ∀ p q r : Path L u, (∀ᶠ i in u, r.val i = p.val i * q.val i) →
     read r F = read p F + read q F }
-  zero_mem' := by simp
+  zero_mem' := by simp only [mem_ofPred_eq, map_zero, add_zero, implies_true]
   add_mem' := by
     intro F F' h k p q r e
     rw [map_add, h p q r e, k p q r e, map_add, map_add, add_add_add_comm]
@@ -2786,7 +2794,7 @@ theorem pieces_subset_words (V : Set G) : pieces V ⊆ (words V : Set G) :=
 private theorem prod_mem_power {S : Set G} {l : List G} (hl : ∀ x ∈ l, x ∈ S) :
     l.prod ∈ S ^ l.length := by
   induction l with
-  | nil => simp
+  | nil => simp only [List.length_nil, pow_zero, List.prod_nil, Set.mem_one]
   | cons x l ih =>
     rw [List.length_cons, List.prod_cons, pow_succ']
     exact mul_mem_mul (hl x (by simp)) (ih (fun y hy => hl y (List.mem_cons_of_mem _ hy)))
@@ -2824,7 +2832,7 @@ theorem finite_trapping (hw : Weighted G) {U : Set G} (hc : IsCompact U)
   intro V hv n hn hsmall
   let c (x : G) : ℝ := if x ∈ pieces V then (n : ℝ)⁻¹ else k + 1
   have hp (x : G) : 0 < c x := by unfold c; split <;> positivity
-  have he (x : G) (hx : x ∈ pieces V) : c x = (n : ℝ)⁻¹ := by simp [c, hx]
+  have he (x : G) (hx : x ∈ pieces V) : c x = (n : ℝ)⁻¹ := by simp only [hx, ↓reduceIte, c]
   have hsym (x : G) : c x⁻¹ = c x := by simp only [c, inv_mem_pieces]
   have hshort (l : List G) (hl : (l.map c).sum < 1) : l.prod ∈ U := by
     have hmem (x : G) (hx : x ∈ l) : x ∈ pieces V := by
@@ -3059,7 +3067,7 @@ theorem exists_forall_mem_of_mem_bigC {h : ℕ → ℕ} (y : ℕ → X × X) (hy
   obtain ⟨f, hf, hyf⟩ := mem_iUnion₂.1 hyn
   rw [extends_pre_iff] at hf
   refine ⟨f ⊔ g, le_sup_right, fun i hi ↦ ?_, hmono f _ (fun i ↦ le_sup_left) hyf⟩
-  simp [hf i (Nat.lt_succ_of_le hi)]
+  simp only [Pi.sup_apply, hf i (Nat.lt_succ_of_le hi), max_self]
 
 /-- In a countably tight space, the closure of `bigC A h` misses the diagonal. -/
 theorem disjoint_closure_bigC [CountablyTightSpace X] (h : ℕ → ℕ) :
@@ -3071,7 +3079,7 @@ theorem disjoint_closure_bigC [CountablyTightSpace X] (h : ℕ → ℕ) :
   subst hxx
   obtain ⟨D, hDC, hDc, hxD⟩ := CountablyTightSpace.out _ _ hcl
   rcases D.eq_empty_or_nonempty with rfl | hDne
-  · simp at hxD
+  · simp only [finite_empty, Finite.isClosed, IsClosed.closure_eq, mem_empty_iff_false] at hxD
   obtain ⟨y, rfl⟩ := hDc.exists_eq_range hDne
   obtain ⟨g, hg⟩ := exists_forall_mem_of_mem_bigC hmono y fun n ↦ hDC (mem_range_self n)
   have hsub : closure (range y) ⊆ A g :=
@@ -3234,7 +3242,7 @@ theorem bigAbove_cyl {D : Set OmegaOne} (hD : D.Countable) (r : OmegaOne → Boo
   refine ⟨δ, fun s v hs ↦ ⟨fun α ↦ if α ∈ D then r α else v α, fun α hα ↦ by simp [hα], ?_⟩⟩
   intro α hα
   have : α ∉ D := fun h ↦ absurd (hs α hα) (not_le.2 (hδ α h))
-  simp [this]
+  simp only [this, ↓reduceIte]
 
 /-- A point outside a closed set has a basic neighbourhood missing the set. -/
 theorem exists_disjoint_box {K : Set (OmegaOne → Bool)} (hK : IsClosed K) {x : OmegaOne → Bool}
@@ -3334,7 +3342,7 @@ theorem tailImage_eq_univ (hφ : Continuous φ) {δ : OmegaOne} {Z : Set X} (hZ 
     by_cases h : δ ≤ α
     · simp only [z, h, ite_true]
       exact hyx α (Finset.mem_filter.2 ⟨hα, h⟩)
-    · simp [z, h]
+    · simp only [h, ↓reduceIte, z]
   refine ⟨z, ?_, y, hy, fun γ hγ ↦ by simp [z, hγ]⟩
   by_contra hzo
   exact Set.disjoint_left.1 hI hz hzo
@@ -3375,7 +3383,7 @@ theorem exists_split_step (hφ : Continuous φ) {δ : OmegaOne} {Z : Set X} (hZ 
       by_cases hδ : δ ≤ α
       · simp only [z', hδ, ite_true]
         exact hz α (Finset.mem_union_right _ (Finset.mem_filter.2 ⟨hα, hδ⟩))
-      · simp [z', hδ]
+      · simp only [hδ, ↓reduceIte, z']
     exact Set.disjoint_left.1 hI hz'I (tailImage_of_tail_eq h fun γ hγ ↦ by simp [z', hγ])
   · exact h
 
@@ -3957,17 +3965,17 @@ private def switch (F : Finset ℝ) : group := by
     · exact vertex.one_mem
     · exact Or.inr rfl
   change {i | _}.Countable
-  simp [h]
+  simp only [h, not_true_eq_false, ofPred_false, countable_empty]
 
 private def word {H : Type*} [Group H] (k x : H) : H := (k * x * k⁻¹ * x⁻¹)⁻¹ * x
 
 private theorem word_map {G H : Type*} [Group G] [Group H] (f : G →* H) (k x : G) :
-    word (f k) (f x) = f (word k x) := by simp [word]
+    word (f k) (f x) = f (word k x) := by simp only [word, mul_inv_rev, inv_inv, map_mul, map_inv]
 
 private theorem cut_inside (F : Finset ℝ) (x : group) {i : ℝ} (hi : i ∈ F) :
     (word (switch F) x).val i = x.val i := by
   change word (if i ∈ F then 1 else t) (x.val i) = x.val i
-  simp [hi, word]
+  simp only [word, hi, ↓reduceIte, one_mul, inv_one, mul_one, mul_inv_cancel]
 
 private theorem cut_outside (F : Finset ℝ) (x : group) {i : ℝ} (hi : i ∉ F) :
     (word (switch F) x).val i ∈ vertex := by
@@ -4006,9 +4014,9 @@ private theorem open_tail {H : Type} [Group H] [TopologicalSpace H] [IsTopologic
       let z := x * (word (switch F) x)⁻¹
       have hz : z ∈ tail F := mem_tail.mpr fun i hi ↦ by
         change x.val i * ((word (switch F) x).val i)⁻¹ = 1
-        simp [cut_inside _ _ hi]
+        simp only [cut_inside _ _ hi, mul_inv_cancel]
       refine ⟨z * c, (tail F).mul_mem hz hc.2, ?_⟩
-      simp [z, he]
+      simp only [map_mul, map_inv, he, inv_mul_cancel_right, z]
   have := Subgroup.FiniteIndex.map_of_surjective (tail F) hs
   apply Subgroup.isOpen_of_isClosed_of_finiteIndex
   rw [eqn]
@@ -4124,7 +4132,7 @@ theorem group_not_compactSpace : ¬ CompactSpace group := by
   have hlim : Tendsto trunc atTop (𝓝 f) := by
     refine tendsto_pi_nhds.mpr fun i ↦ tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_ge_atTop {i}] with F hF
-    simp [trunc, Finset.singleton_subset_iff.mp hF]
+    simp only [Finset.singleton_subset_iff.mp hF, ↓reduceIte, trunc]
   have hf : f ∈ group := hcl.mem_of_tendsto hlim (Eventually.of_forall hmem)
   have hu : {i : ℝ | f i ∉ vertex} = univ := eq_univ_of_forall fun i h ↦ by
     change r 1 = 1 ∨ r 1 = t at h

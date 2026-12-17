@@ -130,7 +130,7 @@ private theorem cross3_eq_zero_iff {u v : Vec3} (hu : u ≠ 0) :
       exact hu (vec3_ext h'.1 h'.2.1 h'.2.2)
     rcases hne with hu0 | hu1 | hu2
     · refine ⟨v 0 / u 0, vec3_ext ?_ ?_ ?_⟩
-      · simp [Pi.smul_apply, smul_eq_mul, div_mul_cancel₀ _ hu0]
+      · simp only [Fin.isValue, Pi.smul_apply, smul_eq_mul, div_mul_cancel₀ _ hu0]
       · simp only [Pi.smul_apply, smul_eq_mul]
         field_simp [hu0]; linarith
       · simp only [Pi.smul_apply, smul_eq_mul]
@@ -138,7 +138,7 @@ private theorem cross3_eq_zero_iff {u v : Vec3} (hu : u ≠ 0) :
     · refine ⟨v 1 / u 1, vec3_ext ?_ ?_ ?_⟩
       · simp only [Pi.smul_apply, smul_eq_mul]
         field_simp [hu1]; linarith
-      · simp [Pi.smul_apply, smul_eq_mul, div_mul_cancel₀ _ hu1]
+      · simp only [Fin.isValue, Pi.smul_apply, smul_eq_mul, div_mul_cancel₀ _ hu1]
       · simp only [Pi.smul_apply, smul_eq_mul]
         field_simp [hu1]; linarith
     · refine ⟨v 2 / u 2, vec3_ext ?_ ?_ ?_⟩
@@ -146,7 +146,7 @@ private theorem cross3_eq_zero_iff {u v : Vec3} (hu : u ≠ 0) :
         field_simp [hu2]; linarith
       · simp only [Pi.smul_apply, smul_eq_mul]
         field_simp [hu2]; linarith
-      · simp [Pi.smul_apply, smul_eq_mul, div_mul_cancel₀ _ hu2]
+      · simp only [Fin.isValue, Pi.smul_apply, smul_eq_mul, div_mul_cancel₀ _ hu2]
   · rintro ⟨c, rfl⟩
     refine vec3_ext ?_ ?_ ?_ <;>
       simp only [cross3, Pi.zero_apply, Pi.smul_apply, smul_eq_mul,
@@ -291,7 +291,7 @@ theorem lineSet_infinite {a : Vec3} (ha : a ≠ 0) : (lineSet a).Infinite := by
       · subst ht; simp only [zero_smul, add_zero] at h0; exact (hu h0).elim
       · have h1 : t • v = -u := eq_neg_of_add_eq_zero_right h0
         have h2 := congrArg (fun w : Vec3 ↦ t⁻¹ • w) h1
-        simp [smul_smul, inv_mul_cancel₀ ht] at h2
+        simp only [smul_smul, inv_mul_cancel₀ ht, one_smul, smul_neg] at h2
         simpa [neg_smul] using h2
     exact hcr ((cross3_eq_zero_iff hu).2 ⟨-t⁻¹, this⟩)
   let f : ℝ → RP2 := fun t ↦ mkPt (u + t • v) (huv t)
@@ -584,7 +584,8 @@ theorem isLine_iff_topological {C : Set RP2} :
             exfalso
             obtain ⟨x, hx⟩ := hCirr.nonempty
             have := hsub hx
-            simp at this
+            simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty,
+                mem_empty_iff_false] at this
           | @insert M T' hMnot ih =>
             intro hTc hsub
             have hsub' : C ⊆ M ∪ ⋃ L ∈ T', L := by
@@ -906,7 +907,8 @@ private theorem homeo_fix_Linf_of_fix_aff (g : RP2 ≃ₜ RP2)
     have hm1 : mkPt ![1, a, 0] (vec_ne_zero_inf a) ∈ Ma := by
       change dot3 ![a, -1, 0] ![1, a, 0] = 0; simp [dot3]
     have hm2 : mkPt ![1, a, 0] (vec_ne_zero_inf a) ∈ Linf := by
-      change dot3 ![0, 0, 1] ![1, a, 0] = 0; simp [dot3]
+      change dot3 ![0, 0, 1] ![1, a, 0] = 0; simp only [dot3, Fin.isValue, cons_val_zero, mul_one,
+          cons_val_one, zero_mul, add_zero, cons_val, mul_zero]
     have h1 : mkPt ![1, a, 0] (vec_ne_zero_inf a) ∈ ({q} : Set RP2) := hq ▸ ⟨hm1, hm2⟩
     have h2M : g (mkPt ![1, a, 0] (vec_ne_zero_inf a)) ∈ Ma := hMa_fix ▸ ⟨_, hm1, rfl⟩
     have h2I : g (mkPt ![1, a, 0] (vec_ne_zero_inf a)) ∈ lineSet ![0, 0, 1] :=
@@ -925,7 +927,8 @@ private theorem homeo_eq_refl_of_fix_frame (g : RP2 ≃ₜ RP2)
   let Linf : Set RP2 := lineSet ![0, 0, 1]
   have he0_ne_e1 : e0 ≠ e1 := fun h ↦ by
     obtain ⟨c, _, hc⟩ := mkPt_eq_iff.1 h
-    have := congrFun hc 0; simp at this
+    have := congrFun hc 0; simp only [Fin.isValue, cons_val_zero, Pi.smul_apply, smul_eq_mul,
+        mul_zero, one_ne_zero] at this
   have hLinf_line : IsLine Linf := ⟨![0, 0, 1], vec_ne_zero_2, rfl⟩
   have hLinf_fix : g '' Linf = Linf :=
     (exists_unique_line_of_ne he0_ne_e1).unique
@@ -937,11 +940,13 @@ private theorem homeo_eq_refl_of_fix_frame (g : RP2 ≃ₜ RP2)
   have haff_of_not_Linf : ∀ p, p ∉ Linf → ∃ x y : ℝ, p = aff x y := fun p hp ↦ by
     obtain ⟨v, hv, rfl⟩ := exists_rep p
     have hv2 : v 2 ≠ 0 := by
-      intro h0; apply hp; change dot3 ![0, 0, 1] v = 0; simp [dot3, h0]
+      intro h0; apply hp; change dot3 ![0, 0, 1] v = 0; simp only [dot3, Fin.isValue,
+          cons_val_zero, zero_mul, cons_val_one, add_zero, cons_val, h0, mul_zero]
     refine ⟨v 0 / v 2, v 1 / v 2, mkPt_eq_iff.2 ⟨v 2, hv2, vec3_ext ?_ ?_ ?_⟩⟩
-    · simp [Pi.smul_apply, mul_div_cancel₀ _ hv2]
-    · simp [Pi.smul_apply, mul_div_cancel₀ _ hv2]
-    · simp [Pi.smul_apply]
+    · simp only [Fin.isValue, Pi.smul_apply, cons_val_zero, smul_eq_mul, mul_div_cancel₀ _ hv2]
+    · simp only [Fin.isValue, Pi.smul_apply, cons_val_one, cons_val_zero, smul_eq_mul,
+        mul_div_cancel₀ _ hv2]
+    · simp only [Fin.isValue, Pi.smul_apply, cons_val, smul_eq_mul, mul_one]
   have haff_not_Linf : ∀ x y : ℝ, aff x y ∉ Linf := fun x y h ↦ by
     have : dot3 ![0, 0, 1] ![x, y, 1] = 0 := h
     simp [dot3] at this
@@ -1026,7 +1031,8 @@ private theorem homeo_eq_refl_of_fix_frame (g : RP2 ≃ₜ RP2)
   let dInf : RP2 := mkPt ![1, 1, 0] (vec_ne_zero_inf 1)
   have hdInf_fix : g dInf = dInf := by
     have hmemD : dInf ∈ Diag := by change dot3 ![1, -1, 0] ![1, 1, 0] = 0; simp [dot3]
-    have hmemI : dInf ∈ Linf := by change dot3 ![0, 0, 1] ![1, 1, 0] = 0; simp [dot3]
+    have hmemI : dInf ∈ Linf := by change dot3 ![0, 0, 1] ![1, 1, 0] = 0; simp only [dot3,
+        Fin.isValue, cons_val_zero, mul_one, cons_val_one, add_zero, cons_val, mul_zero]
     have hne : Diag ≠ Linf := fun h ↦ by
       have : aff 0 0 ∈ Linf := h ▸ (by change dot3 ![1, -1, 0] ![0, 0, 1] = 0; simp [dot3])
       exact haff_not_Linf 0 0 this
@@ -1139,7 +1145,8 @@ theorem homeo_eq_projHomeo (h : RP2 ≃ₜ RP2) :
           (q := if mkPt a ha = e0 then e1 else e0) (by
             split_ifs with h'
             · rw [h']; intro he; obtain ⟨t', _, ht'⟩ := mkPt_eq_iff.1 he
-              have := congrFun ht' 0; simp at this
+              have := congrFun ht' 0; simp only [Fin.isValue, cons_val_zero, Pi.smul_apply,
+                  smul_eq_mul, mul_zero, one_ne_zero] at this
             · exact h')
         exact hnc L hL haL (heq ▸ haL) (hac ▸ haL)
     have hcr : cross3 a b ≠ 0 := fun h0 ↦ by
@@ -1476,7 +1483,7 @@ theorem totallyPathDisconnectedSpace_of_iUnion_compact {X : Type*} [TopologicalS
     let J : Set I := {s : I | |(s : ℝ) - (t₀ : ℝ)| < δ}
     have hJopen : IsOpen J := by
       have heq : J = Metric.ball t₀ δ := by
-        ext s; simp [J, Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
+        ext s; simp only [mem_ofPred_eq, Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, J]
       rw [heq]; exact Metric.isOpen_ball
     have hJB : ∀ s : I, |(s : ℝ) - (t₀ : ℝ)| < δ → s ∈ B → γ s ∈ C k := fun s hsJ hsB ↦ by
       have hsW : s ∈ W := hδball (by simpa [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
@@ -1512,7 +1519,8 @@ theorem totallyPathDisconnectedSpace_of_iUnion_compact {X : Type*} [TopologicalS
       let p : Path (⟨γ t₀, hJall t₀ (by simp [J, hδpos])⟩ : C k) (⟨γ s, hJall s hsJ⟩ : C k) :=
         { toFun := seg
           continuous_toFun := hseg_cont
-          source' := by apply Subtype.ext; simp [seg]
+          source' := by apply Subtype.ext; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul,
+              add_zero, Subtype.coe_eta, seg]
           target' := by apply Subtype.ext; simp [seg] }
       have heq := (hCtpd k).eq_of_joined _ _ ⟨p⟩
       exact (congrArg Subtype.val heq).symm
@@ -1602,10 +1610,10 @@ def scaledDist (x y : A) (u v : PArc) : ℝ :=
   (dist x y / pArcBaseDist) * dist u v
 
 theorem scaledDist_self (x y : A) (u : PArc) : scaledDist x y u u = 0 := by
-  simp [scaledDist]
+  simp only [scaledDist, dist_self, mul_zero]
 
 theorem scaledDist_comm (x y : A) (u v : PArc) : scaledDist x y u v = scaledDist x y v u := by
-  simp [scaledDist, dist_comm]
+  simp only [scaledDist, dist_comm]
 
 theorem scaledDist_nonneg (x y : A) (u v : PArc) : 0 ≤ scaledDist x y u v :=
   mul_nonneg (div_nonneg dist_nonneg pArcBaseDist_pos.le) dist_nonneg
@@ -1762,7 +1770,7 @@ theorem dist_embedArc {x y : A} (hxy : x ≠ y) (u v : PArc) :
   · subst hu0
     simp only [↓reduceDIte]
     by_cases hv0 : v = pArcEnd0
-    · subst hv0; simp [glueDist, scaledDist_self]
+    · subst hv0; simp only [glueDist, ↓reduceDIte, dist_self, scaledDist_self]
     · by_cases hv1 : v = pArcEnd1
       · subst hv1
         have hne : pArcEnd1 ≠ pArcEnd0 := pArcEnd0_ne_pArcEnd1.symm
@@ -1780,7 +1788,7 @@ theorem dist_embedArc {x y : A} (hxy : x ≠ y) (u v : PArc) :
         simp only [↓reduceDIte, glueDist, dist_comm y x]
         rw [scaledDist_comm, scaledDist_ends]
       · by_cases hv1 : v = pArcEnd1
-        · subst hv1; simp [hu0, glueDist, scaledDist_self]
+        · subst hv1; simp only [glueDist, hu0, ↓reduceDIte, dist_self, scaledDist_self]
         · simp only [hv0, hv1, ↓reduceDIte, glueDist, dist_self, zero_add]
           apply min_eq_right
           have htri := scaledDist_triangle x y pArcEnd1 pArcEnd0 v
@@ -2032,7 +2040,7 @@ def attachList (S : CompactArcFree) :
             change dist (Glue.embedArc (prev.emb x) (prev.emb y) u) (Glue.base (prev.emb x)) ≤
               pArcScaleBound * dist x y
             have hx0 : Glue.base (prev.emb x) = Glue.embedArc (prev.emb x) (prev.emb y) pArcEnd0 :=
-              by simp [Glue.embedArc]
+              by simp only [Glue.embedArc, ↓reduceDIte]
             rw [hx0, Glue.dist_embedArc hne u pArcEnd0]
             unfold Glue.scaledDist
             have hdist : dist (prev.emb x) (prev.emb y) = dist x y :=
@@ -2193,7 +2201,7 @@ def trans {m n : ℕ} (h : m ≤ n) : (stage m).space.Carrier → (stage n).spac
   Nat.leRec id (fun k _ f x ↦ stepEmb k (f x)) h
 
 theorem trans_refl (m : ℕ) (x : (stage m).space.Carrier) : trans (le_refl m) x = x := by
-  simp [trans]
+  simp only [trans, Nat.leRec_self, id_eq]
 
 theorem trans_succ {m n : ℕ} (h : m ≤ n) (x : (stage m).space.Carrier) :
     trans (Nat.le_succ_of_le h) x = stepEmb n (trans h x) := by
@@ -2487,7 +2495,8 @@ private theorem exists_connected_tail {m₀ N : ℕ} (hmN : m₀ ≤ N)
     intro n
     induction n with
     | zero =>
-      have heq : (⋃ k ≤ 0, M k) = M 0 := by ext z; simp
+      have heq : (⋃ k ≤ 0, M k) = M 0 := by ext z; simp only [nonpos_iff_eq_zero,
+          iUnion_iUnion_eq_left]
       rw [heq]; exact hMconn 0
     | succ n ih =>
       have heq : (⋃ k ≤ n + 1, M k) = (⋃ k ≤ n, M k) ∪ M (n + 1) := by
@@ -2877,7 +2886,7 @@ private def fCGood : Set (Code d) :=
 private lemma isOpen_fSliceU (c : Code d) (i : Fin d) : IsOpen (fSliceU d c i) := by
   have heq : fSliceU d c i =
       ⋃ (k : ℕ) (_ : c (i, k, false) = true), (fun x : Cube d ↦ (x, c, s₀)) ⁻¹' fBasisW d k := by
-    ext x; simp [fSliceU]
+    ext x; simp only [fSliceU, mem_ofPred_eq, mem_iUnion, mem_preimage, exists_prop]
   rw [heq]
   exact isOpen_iUnion fun k ↦ isOpen_iUnion fun _ ↦
     (isOpen_fBasisW d k).preimage (continuous_id.prodMk (continuous_const.prodMk continuous_const))
@@ -2885,7 +2894,7 @@ private lemma isOpen_fSliceU (c : Code d) (i : Fin d) : IsOpen (fSliceU d c i) :
 private lemma isOpen_fSliceV (c : Code d) (i : Fin d) : IsOpen (fSliceV d c i) := by
   have heq : fSliceV d c i =
       ⋃ (k : ℕ) (_ : c (i, k, true) = true), (fun x : Cube d ↦ (x, c, s₀)) ⁻¹' fBasisW d k := by
-    ext x; simp [fSliceV]
+    ext x; simp only [fSliceV, mem_ofPred_eq, mem_iUnion, mem_preimage, exists_prop]
   rw [heq]
   exact isOpen_iUnion fun k ↦ isOpen_iUnion fun _ ↦
     (isOpen_fBasisW d k).preimage (continuous_id.prodMk (continuous_const.prodMk continuous_const))
@@ -2943,7 +2952,8 @@ private lemma isClosed_fXSet : IsClosed (fXSet d) := by
       ⋂ i : Fin d, ({p : Cube d × Code d | p.1 ∈ fSliceU d p.2 i} ∪
         {p : Cube d × Code d | p.1 ∈ fSliceV d p.2 i})ᶜ := by
     ext ⟨x, c⟩
-    simp [fXSet, fSliceL]
+    simp only [fXSet, fSliceL, compl_sup, mem_iInter, mem_inter_iff, mem_compl_iff, mem_ofPred_eq,
+        mem_preimage]
   rw [heq]
   have hbit : ∀ a, IsOpen {p : Cube d × Code d | p.2 a = true} := fun a ↦ by
     change IsOpen ((fun p : Cube d × Code d ↦ p.2 a) ⁻¹' {true})
@@ -2955,13 +2965,13 @@ private lemma isClosed_fXSet : IsClosed (fXSet d) := by
   · have hU : {p : Cube d × Code d | p.1 ∈ fSliceU d p.2 i} =
         ⋃ k : ℕ, ({p : Cube d × Code d | p.2 (i, k, false) = true} ∩
           {p : Cube d × Code d | (p.1, p.2, s₀) ∈ fBasisW d k}) := by
-      ext p; simp [fSliceU]
+      ext p; simp only [fSliceU, mem_ofPred_eq, mem_iUnion, mem_inter_iff]
     rw [hU]
     exact isOpen_iUnion fun k ↦ (hbit (i, k, false)).inter (hbasis k)
   · have hV : {p : Cube d × Code d | p.1 ∈ fSliceV d p.2 i} =
         ⋃ k : ℕ, ({p : Cube d × Code d | p.2 (i, k, true) = true} ∩
           {p : Cube d × Code d | (p.1, p.2, s₀) ∈ fBasisW d k}) := by
-      ext p; simp [fSliceV]
+      ext p; simp only [fSliceV, mem_ofPred_eq, mem_iUnion, mem_inter_iff]
     rw [hV]
     exact isOpen_iUnion fun k ↦ (hbit (i, k, true)).inter (hbasis k)
 
@@ -3064,7 +3074,7 @@ private def fXYSet : Set (Amb d) :=
 
 private lemma isClosed_fXYSet : IsClosed (fXYSet d) := by
   have heq : fXYSet d = {z : Amb d | z.2.2 = s₀} ∩ (fun z : Amb d ↦ (z.1, z.2.1)) ⁻¹' fXSet d := by
-    ext z; simp [fXYSet]
+    ext z; simp only [fXYSet, mem_ofPred_eq, mem_inter_iff, mem_preimage]
   rw [heq]
   exact (isClosed_eq (continuous_snd.comp continuous_snd) continuous_const).inter
     ((isClosed_fXSet d).preimage (continuous_fst.prodMk (continuous_fst.comp continuous_snd)))
@@ -3089,7 +3099,7 @@ private lemma isClosed_fBadLexSet (i : Fin d) (m : ℕ) : IsClosed (fBadLexSet d
         ∀ j : {j : Fin d // j < i}, p.1 j.val = p.2.1 j.val} := by
       have heq : {p : Cube d × Amb d | ∀ j : {j : Fin d // j < i}, p.1 j.val = p.2.1 j.val} =
           ⋂ j : {j : Fin d // j < i}, {p : Cube d × Amb d | p.1 j.val = p.2.1 j.val} := by
-        ext p; simp
+        ext p; simp only [Subtype.forall, mem_ofPred_eq, mem_iInter]
       rw [heq]
       exact isClosed_iInter fun j ↦ isClosed_eq
         ((continuous_apply j.val).comp continuous_fst)
@@ -3180,8 +3190,8 @@ private lemma fSeed_hits_open_face {i : Fin d} {b : Bool} {p : Cube d × Code d}
   have hp_clamp : fClampCoord d i b p = p := by
     refine Prod.ext (funext fun k ↦ ?_) rfl
     by_cases h : k = i
-    · subst h; simp [fClampCoord, hp]
-    · simp [fClampCoord, h]
+    · subst h; simp only [fClampCoord, update_self, hp]
+    · simp only [fClampCoord, ne_eq, h, not_false_eq_true, update_of_ne]
   have hpre_o : IsOpen (fClampCoord d i b ⁻¹' W₁) := hW₁o.preimage (continuous_fClampCoord d i b)
   obtain ⟨k, hk⟩ := (denseRange_fDenseAll d).exists_mem_open hpre_o
     ⟨p, by simpa [hp_clamp] using hpW₁⟩
@@ -3198,14 +3208,15 @@ private lemma fSeed_hits_open_face {i : Fin d} {b : Bool} {p : Cube d × Code d}
     have hlt : tag / 2 < d := hdiv ▸ i.isLt
     have hmod : (tag % 2 == 0) = b := by
       cases b
-      · change ((2 * i.val + 1) % 2 == 0) = false; simp
-      · change ((2 * i.val) % 2 == 0) = true; simp
+      · change ((2 * i.val + 1) % 2 == 0) = false; simp only [Nat.mul_add_mod_self_left,
+          Nat.mod_succ, Nat.reduceBEq]
+      · change ((2 * i.val) % 2 == 0) = true; simp only [Nat.mul_mod_right, BEq.rfl]
     simp only [fSeed, j, a, Nat.unpair_pair, hlt, ↓reduceDIte, hmod]
     have hfin : (⟨tag / 2, hlt⟩ : Fin d) = i := Fin.ext hdiv
     rw [hfin]
   refine ⟨j, ?_, ?_⟩
   · rw [hseed]; exact hWsub (Set.mk_mem_prod hk (hR j hjR))
-  · rw [hseed]; simp [fClampCoord]
+  · rw [hseed]; simp only [fClampCoord, update_self]
 
 private def fDIso : Set (Amb d) :=
   range fun j : ℕ ↦ ((fSeed d j).1, (fSeed d j).2, sIso j)

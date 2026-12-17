@@ -84,22 +84,22 @@ def llen (l : List α) : ℕ := l.rec 0 fun _ _ ih ↦ ih + 1
 @[simp] theorem lmap_eq (f : α → β) (l : List α) : lmap f l = l.map f := by
   induction l with
   | nil => rfl
-  | cons a l ih => simp [lmap, ← ih]
+  | cons a l ih => simp only [lmap, List.map_cons, ← ih]
 
 @[simp] theorem lapp_eq (l₁ l₂ : List α) : lapp l₁ l₂ = l₁ ++ l₂ := by
   induction l₁ with
   | nil => rfl
-  | cons a l ih => simp [lapp, ← ih]
+  | cons a l ih => simp only [lapp, List.cons_append, ← ih]
 
 @[simp] theorem lbind_eq (f : α → List β) (l : List α) : lbind f l = l.flatMap f := by
   induction l with
   | nil => rfl
-  | cons a l ih => simp [lbind, ← ih]
+  | cons a l ih => simp only [lbind, lapp_eq, List.flatMap_cons, ← ih]
 
 @[simp] theorem lall_eq (p : α → Bool) (l : List α) : lall p l = l.all p := by
   induction l with
   | nil => rfl
-  | cons a l ih => simp [lall, ← ih]
+  | cons a l ih => simp only [lall, List.all_cons, ← ih]
 
 @[simp] theorem lfilter_eq (p : α → Bool) (l : List α) : lfilter p l = l.filter p := by
   induction l with
@@ -133,8 +133,8 @@ def isz : ℤ → Bool
 
 @[simp] theorem isz_iff (v : ℤ) : isz v = true ↔ v = 0 := by
   cases v with
-  | ofNat n => simp [isz]
-  | negSucc n => simp [isz]
+  | ofNat n => simp only [isz, Nat.beq_eq, Int.ofNat_eq_natCast, Int.natCast_eq_zero]
+  | negSucc n => simp only [isz, Bool.false_eq_true, Int.negSucc_ne_zero]
 
 /-! ### Tuples -/
 
@@ -1035,22 +1035,22 @@ theorem tmask_cons (a : ℕ) (l : List ℕ) : tmask (a :: l) = 2 ^ a ||| tmask l
 
 @[simp] theorem testBit_tmask (l : List ℕ) (j : ℕ) : (tmask l).testBit j = decide (j ∈ l) := by
   induction l with
-  | nil => simp [tmask_nil]
+  | nil => simp only [tmask_nil, Nat.zero_testBit, List.not_mem_nil, decide_false]
   | cons a l ih =>
     rw [tmask_cons, Nat.testBit_or, ih, Nat.testBit_two_pow]
     by_cases h : j = a
     · subst h
-      simp
-    · simp [h, Ne.symm h]
+      simp only [decide_true, Bool.true_or, List.mem_cons, true_or]
+    · simp only [Ne.symm h, decide_false, Bool.false_or, List.mem_cons, h, false_or]
 
 theorem tmask_eq_of_mem_iff {l l' : List ℕ} (h : ∀ j, j ∈ l ↔ j ∈ l') : tmask l = tmask l' :=
-  Nat.eq_of_testBit_eq fun j ↦ by simp [h]
+  Nat.eq_of_testBit_eq fun j ↦ by simp only [testBit_tmask, h]
 
 theorem faces_nil : faces [] = [] := rfl
 
 theorem faces_cons (a : ℕ) (l : List ℕ) :
     faces (a :: l) = (tmask l, sgn l.length) :: (faces l).map fun p ↦ (p.1 ||| 2 ^ a, p.2) := by
-  simp [faces, llen_eq, lmap_eq]
+  simp only [faces, llen_eq, lmap_eq]
 
 /-! ### Good tuples -/
 
@@ -1197,12 +1197,12 @@ theorem mem_allTuples {c : Code} {l : List ℕ} (hl : Good c l) (hlt : ∀ x ∈
   rw [allTuples, chainBlocks_eq]
   refine mem_tuplesAux c c.rows 0 [[]] (by simp) (fun l _ h ↦ ?_) l hl (by simpa [Code.n] using hlt)
   cases l with
-  | nil => simp
+  | nil => simp only [List.mem_cons, List.not_mem_nil, or_false]
   | cons a t => exact absurd (h a (by simp)) (Nat.not_lt_zero _)
 
 theorem mem_levelTuples {c : Code} {l : List ℕ} {L : ℕ} :
     l ∈ levelTuples c L ↔ l ∈ allTuples c ∧ l.length = L := by
-  simp [levelTuples, lfilter_eq, llen_eq]
+  simp only [levelTuples, llen_eq, lfilter_eq, List.mem_filter, Nat.beq_eq]
 
 /-! ### Faces -/
 
@@ -1240,7 +1240,7 @@ theorem sum_faces {M : Type*} [AddCommGroup M] (G : ℕ → M) (l : List ℕ)
 theorem exists_of_mem_faces {l : List ℕ} (hl : l.Nodup) {q : ℕ × ℤ} (hq : q ∈ faces l) :
     ∃ x ∈ l, q.1 = tmask (l.erase x) := by
   induction l generalizing q with
-  | nil => simp [faces_nil] at hq
+  | nil => simp only [faces_nil, List.not_mem_nil] at hq
   | cons a t ih =>
     obtain ⟨hnot, ht⟩ := List.nodup_cons.mp hl
     rw [faces_cons] at hq
@@ -1264,7 +1264,7 @@ def treeVal (t : Tree ℤ) : M := t.sum fun k v ↦ v • G k
 theorem treeVal_insertWith (m : ℕ) (a : ℤ) (t : Tree ℤ) :
     treeVal G (t.insertWith (· + ·) m (scr m) a) = treeVal G t + a • G m := by
   induction t with
-  | leaf => simp [treeVal, Tree.insertWith, Tree.sum]
+  | leaf => simp only [treeVal, Tree.insertWith, Tree.sum, zero_add, add_zero]
   | node l k sk v r ihl ihr =>
     simp only [treeVal] at ihl ihr ⊢
     by_cases hmk : m = k
@@ -1283,7 +1283,7 @@ theorem treeVal_insertWith (m : ℕ) (a : ℤ) (t : Tree ℤ) :
 theorem treeVal_addInto (s : List (ℕ × ℤ)) (t : Tree ℤ) :
     treeVal G (addInto s t) = treeVal G t + (s.map fun p ↦ p.2 • G p.1).sum := by
   induction s generalizing t with
-  | nil => simp [addInto]
+  | nil => simp only [addInto, List.map_nil, List.sum_nil, add_zero]
   | cons p s ih =>
     change treeVal G (addInto s (t.insertWith (· + ·) p.1 (scr p.1) p.2)) = _
     rw [ih, treeVal_insertWith, List.map_cons, List.sum_cons, add_assoc]
@@ -1295,7 +1295,7 @@ theorem treeVal_eq_zero_of_all (t : Tree ℤ) (h : t.all isz = true) : treeVal G
     simp only [Tree.all, Bool.and_eq_true, isz_iff] at h
     simp only [treeVal] at ihl ihr ⊢
     rw [Tree.sum, ihl h.1.1, ihr h.2, h.1.2]
-    simp
+    simp only [zero_smul, add_zero]
 
 /-- A formal sum accepted by `isZero` vanishes, wherever its masks are sent. -/
 theorem sum_eq_zero_of_isZero {s : List (ℕ × ℤ)} (h : isZero s = true) :
@@ -1396,7 +1396,7 @@ open Classical in
 theorem boundary_single {k : ℕ} (s : Chain α (k + 1)) :
     boundary R α k (Finsupp.single s 1) =
       ∑ x ∈ s.carrier, sign R s.carrier x • vec R k (s.carrier.erase x) := by
-  simp [boundary]
+  simp only [boundary, Finsupp.linearCombination_single, one_smul]
 
 open Classical in
 theorem boundary_vec {k : ℕ} {t : Finset α}
@@ -1420,7 +1420,7 @@ theorem sign_erase {s : Finset α} {x y : α} (hx : x ∈ s) :
     rw [Finset.card_erase_of_mem hmem]
     obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_lt (Finset.card_pos.mpr ⟨x, hmem⟩)
     rw [hm]
-    simp [pow_succ]
+    simp only [zero_add, add_tsub_cancel_right, pow_succ, mul_neg, mul_one, neg_neg]
   · rw [Finset.erase_eq_of_notMem (s := s.filter (· < y)) (a := x)
       (fun h' ↦ h (Finset.mem_filter.mp h').2)]
 
@@ -1447,7 +1447,7 @@ theorem boundary_boundary_single {k : ℕ} (s : Chain α (k + 2)) :
     simp only [G]
     by_cases hxy : y = x
     · subst hxy
-      simp
+      simp only [↓reduceIte, neg_zero]
     rw [ite_eq_right hxy, ite_eq_right (Ne.symm hxy), sign_erase R hx, sign_erase R hy,
       Finset.erase_right_comm]
     rcases s.isChain.total hx hy with h | h
@@ -1512,7 +1512,7 @@ def augmentation : (ι →₀ R) →ₗ[R] R := Finsupp.linearCombination R fun 
 
 theorem augmentation_single {ι : Type*} (i : ι) (r : R) :
     augmentation R ι (Finsupp.single i r) = r := by
-  simp [augmentation]
+  simp only [augmentation, Finsupp.linearCombination_single, smul_eq_mul, mul_one]
 
 theorem boundary_zero_single (s : Chain α 1) :
     boundary R α 0 (Finsupp.single s 1) = Finsupp.single default 1 := by
@@ -1555,7 +1555,7 @@ theorem sign_map (f : α ↪o β) (s : Finset α) (x : α) :
   rw [Finset.filter_map, Finset.card_map]
   congr 1
   ext y
-  simp [f.lt_iff_lt]
+  simp only [RelEmbedding.coe_toEmbedding, Function.comp_apply, f.lt_iff_lt, Finset.mem_filter]
 
 /-- The map of chain modules induced by an order embedding. -/
 def mapChainSpace (f : α ↪o β) (k : ℕ) : ChainSpace R α k →ₗ[R] ChainSpace R β k :=
@@ -1836,12 +1836,12 @@ theorem val_injective : Function.Injective (Space.val (c := c)) := by
   rfl
 
 theorem mem_maskSet_tmask {l : List ℕ} {x : c.Space} : x ∈ c.maskSet (tmask l) ↔ x.val ∈ l := by
-  simp
+  simp only [mem_maskSet, testBit_tmask, decide_eq_true_eq]
 
 theorem pairwise_or {r : ℕ → ℕ → Prop} {l : List ℕ} (hl : l.Pairwise r) {a b : ℕ} (ha : a ∈ l)
     (hb : b ∈ l) (hab : a ≠ b) : r a b ∨ r b a := by
   induction l with
-  | nil => simp at ha
+  | nil => simp only [List.not_mem_nil] at ha
   | cons x t ih =>
     obtain ⟨hx, ht⟩ := List.pairwise_cons.mp hl
     rcases List.mem_cons.mp ha with rfl | ha' <;> rcases List.mem_cons.mp hb with rfl | hb'
@@ -1888,7 +1888,7 @@ noncomputable def cm (s : Finset c.Space) : ℕ := tmask (s.image Space.val).toL
 
 theorem testBit_cm (s : Finset c.Space) (j : ℕ) :
     (cm s).testBit j = decide (∃ x ∈ s, x.val = j) := by
-  simp [cm]
+  simp only [cm, testBit_tmask, Finset.mem_toList, Finset.mem_image]
 
 theorem cm_maskSet {m : ℕ} (hm : ∀ j, m.testBit j = true → j < c.n) : cm (c.maskSet m) = m := by
   refine Nat.eq_of_testBit_eq fun j ↦ ?_
@@ -1911,7 +1911,8 @@ theorem exists_tuple {L : ℕ} (σ : Chain c.Space L) :
     ∃ t : List ℕ, Good c t ∧ (∀ x ∈ t, x < c.n) ∧ t.length = L ∧
       c.maskSet (tmask t) = σ.carrier := by
   let t := (σ.carrier.image Space.val).sort (· ≥ ·)
-  have hmem : ∀ j, j ∈ t ↔ ∃ x ∈ σ.carrier, x.val = j := by simp [t]
+  have hmem : ∀ j, j ∈ t ↔ ∃ x ∈ σ.carrier, x.val = j := by simp only [ge_iff_le, Finset.mem_sort,
+      Finset.mem_image, implies_true, t]
   have hlt : ∀ x ∈ t, x < c.n := fun j hj ↦ by
     obtain ⟨x, -, rfl⟩ := (hmem j).mp hj
     exact x.lt
@@ -1958,23 +1959,23 @@ variable {M : Type*} [AddCommGroup M] (G : ℕ → M)
 @[simp] theorem fsum_nil : fsum G [] = 0 := rfl
 
 @[simp] theorem fsum_cons (p : ℕ × ℤ) (s : List (ℕ × ℤ)) :
-    fsum G (p :: s) = p.2 • G p.1 + fsum G s := by simp [fsum]
+    fsum G (p :: s) = p.2 • G p.1 + fsum G s := by simp only [fsum, List.map_cons, List.sum_cons]
 
 @[simp] theorem fsum_append (s s' : List (ℕ × ℤ)) : fsum G (s ++ s') = fsum G s + fsum G s' := by
-  simp [fsum]
+  simp only [fsum, List.map_append, List.sum_append]
 
 theorem fsum_scale (v : ℤ) (s : List (ℕ × ℤ)) : fsum G (scale v s) = v • fsum G s := by
   induction s with
-  | nil => simp [scale]
+  | nil => simp only [scale, lmap_eq, List.map_nil, fsum_nil, smul_zero]
   | cons p s ih =>
     simp only [scale, lmap_eq] at ih ⊢
-    simp [ih, mul_smul, smul_add]
+    simp only [List.map_cons, fsum_cons, mul_smul, ih, smul_add]
 
 theorem fsum_flatMap {α : Type*} (f : α → List (ℕ × ℤ)) (l : List α) :
     fsum G (l.flatMap f) = (l.map fun a ↦ fsum G (f a)).sum := by
   induction l with
   | nil => rfl
-  | cons a l ih => simp [ih]
+  | cons a l ih => simp only [List.flatMap_cons, fsum_append, ih, List.map_cons, List.sum_cons]
 
 theorem fsum_congr {G' : ℕ → M} {s : List (ℕ × ℤ)} (h : ∀ p ∈ s, G p.1 = G' p.1) :
     fsum G s = fsum G' s := by
@@ -1987,20 +1988,20 @@ theorem fsum_congr {G' : ℕ → M} {s : List (ℕ × ℤ)} (h : ∀ p ∈ s, G 
 theorem map_fsum {N : Type*} [AddCommGroup N] (f : M →+ N) (s : List (ℕ × ℤ)) :
     f (fsum G s) = fsum (fun m ↦ f (G m)) s := by
   induction s with
-  | nil => simp
-  | cons p s ih => simp [ih]
+  | nil => simp only [fsum_nil, map_zero]
+  | cons p s ih => simp only [fsum_cons, map_add, map_zsmul, ih]
 
 theorem map_fsum_linear {S : Type*} [Semiring S] {M' N : Type*} [AddCommGroup M'] [Module S M']
     [AddCommGroup N] [Module S N] (f : M' →ₗ[S] N) (G : ℕ → M') (s : List (ℕ × ℤ)) :
     f (fsum G s) = fsum (fun m ↦ f (G m)) s := by
   induction s with
-  | nil => simp
-  | cons p s ih => simp [ih]
+  | nil => simp only [fsum_nil, map_zero]
+  | cons p s ih => simp only [fsum_cons, map_add, LinearMap.map_smul_of_tower, ih]
 
 theorem sum_map_neg' {α : Type*} (l : List α) (F : α → M) :
     (l.map fun q ↦ -F q).sum = -(l.map F).sum := by
   induction l with
-  | nil => simp
+  | nil => simp only [List.map_nil, List.sum_nil, neg_zero]
   | cons a l ih => rw [List.map_cons, List.sum_cons, ih, List.map_cons, List.sum_cons, neg_add]
 
 /-- The expansion of the formal sum checked by `rowOK`. -/
@@ -2159,7 +2160,7 @@ theorem den_bdTerms {L : ℕ} {s : List (List ℕ × ℤ)} (hs : validSum c (L +
     den R c L (bdTerms s) = boundary R c.Space L (den R c (L + 1) (masks s)) := by
   replace hs := Tup.of_validSum hs
   induction s with
-  | nil => simp [den, bdTerms, masks, lbind, lmap]
+  | nil => simp only [den, bdTerms, lbind, fsum_nil, masks, lmap, map_zero]
   | cons p s ih =>
     have ih := ih fun q hq ↦ hs q (List.mem_cons_of_mem _ hq)
     simp only [den, bdTerms, masks, lbind_eq, lmap_eq] at ih ⊢
@@ -2233,21 +2234,21 @@ theorem cochain_boundary_vecM (φ : ℕ → ℤ) {k : ℕ} {t : List ℕ} (ht : 
   rw [boundary_vecM ht, map_fsum_linear]
   rw [fsum_faces_congr (G' := fun m ↦ (φ m : R)) ht fun x hx ↦ cochain_vecM φ (ht.erase hx)]
   induction faces t with
-  | nil => simp [pairing]
+  | nil => simp only [fsum_nil, pairing, Int.cast_zero]
   | cons p s ih =>
     simp only [fsum_cons, ih]
-    simp [pairing]
+    simp only [zsmul_eq_mul, pairing, Int.cast_add, Int.cast_mul]
 
 theorem cochain_cycle (φ : ℕ → ℤ) {L : ℕ} {z : List (List ℕ × ℤ)} (hz : validSum c L z) :
     cochain R φ L (cycle (c := c) R L z) = (pairing φ (masks z) : R) := by
   replace hz := Tup.of_validSum hz
   rw [cycle, den, map_fsum_linear, masks, lmap_eq]
   induction z with
-  | nil => simp [pairing]
+  | nil => simp only [List.map_nil, fsum_nil, pairing, Int.cast_zero]
   | cons p z ih =>
     simp only [List.map_cons, fsum_cons]
     rw [cochain_vecM φ (hz p (by simp)), ih fun q hq ↦ hz q (List.mem_cons_of_mem _ hq)]
-    simp [pairing]
+    simp only [zsmul_eq_mul, pairing, Int.cast_add, Int.cast_mul]
 
 /-! ### The identity -/
 
@@ -2277,8 +2278,8 @@ theorem cellTerm_single (L : ℕ) (a : Cell) {t : List ℕ} (ht : Tup c L t) (σ
 theorem list_sum_apply {L L' : ℕ} (l : List (ChainSpace R c.Space L →ₗ[R] ChainSpace R c.Space L'))
     (x : ChainSpace R c.Space L) : l.sum x = (l.map fun f ↦ f x).sum := by
   induction l with
-  | nil => simp
-  | cons f l ih => simp [ih]
+  | nil => simp only [List.sum_nil, LinearMap.zero_apply, List.map_nil]
+  | cons f l ih => simp only [List.sum_cons, LinearMap.add_apply, ih, List.map_cons]
 
 theorem cells_single (C : Cert) {L : ℕ} {t : List ℕ} (ht : Tup c L t) (σ : Chain c.Space L)
     (hσ : c.maskSet (tmask t) = σ.carrier) :
@@ -2399,7 +2400,7 @@ theorem lget_eq (d : α) (l : List α) (i : ℕ) : lget d l i = l.getD i d := by
 
 theorem allBelow_iff {n : ℕ} {p : ℕ → Bool} : allBelow n p = true ↔ ∀ i < n, p i = true := by
   induction n with
-  | zero => simp [allBelow]
+  | zero => simp only [allBelow, Nat.rec_zero, not_lt_zero, IsEmpty.forall_iff, implies_true]
   | succ n ih =>
     change (p n && allBelow n p) = true ↔ _
     rw [Bool.and_eq_true, ih]
@@ -2420,7 +2421,7 @@ theorem allBelow_succ {n : ℕ} {p : ℕ → Bool} (h : p n = true) (h' : allBel
 theorem lallIdx_iff {p : ℕ → α → Bool} {l : List α} {s : ℕ} :
     lallIdx p l s = true ↔ ∀ (i : ℕ) (h : i < l.length), p (s + i) l[i] = true := by
   induction l generalizing s with
-  | nil => simp [lallIdx]
+  | nil => simp only [lallIdx, List.length_nil, not_lt_zero, IsEmpty.forall_iff, implies_true]
   | cons a l ih =>
     change (p s a && lallIdx p l (s + 1)) = true ↔ _
     rw [Bool.and_eq_true, ih]
@@ -2441,13 +2442,13 @@ theorem lallIdx_iff {p : ℕ → α → Bool} {l : List α} {s : ℕ} :
 @[simp] theorem isum_eq (l : List ℤ) : isum l = l.sum := by
   induction l with
   | nil => rfl
-  | cons a l ih => simp [isum, ← ih]
+  | cons a l ih => simp only [isum, Int.add_def, List.sum_cons, ← ih]
 
 theorem sfold_eq (f : ℕ → ℤ) (s : List (ℕ × ℤ)) :
     sfold f s = (s.map fun p ↦ p.2 * f p.1).sum := by
   induction s with
   | nil => rfl
-  | cons p s ih => simp [sfold, ← ih]
+  | cons p s ih => simp only [sfold, Int.mul_def, Int.add_def, List.map_cons, List.sum_cons, ← ih]
 
 theorem l1_eq (s : List (ℕ × ℤ)) : l1 s = (s.map fun p ↦ p.2.natAbs).sum := by
   induction s with
@@ -2459,7 +2460,7 @@ theorem eqTerms_eq {s t : List (ℕ × ℤ)} (h : eqTerms s t = true) : s = t :=
   | nil => cases t <;> simp_all [eqTerms]
   | cons p s ih =>
     cases t with
-    | nil => simp [eqTerms] at h
+    | nil => simp only [eqTerms, Bool.false_eq_true] at h
     | cons q t =>
       change (Nat.beq p.1 q.1 && isz (Int.sub p.2 q.2) && eqTerms s t) = true at h
       simp only [Bool.and_eq_true, Nat.beq_eq, isz_iff] at h
@@ -2478,7 +2479,7 @@ theorem length_alt (l : List ℕ) (s : ℤ) : (alt l s).length = l.length := by
 
 theorem natAbs_alt (l : List ℕ) {s : ℤ} (hs : s.natAbs = 1) : ∀ q ∈ alt l s, q.2.natAbs = 1 := by
   induction l generalizing s with
-  | nil => simp [alt]
+  | nil => simp only [alt, List.not_mem_nil, IsEmpty.forall_iff, implies_true]
   | cons a l ih =>
     intro q hq
     rcases List.mem_cons.mp hq with rfl | hq
@@ -2521,7 +2522,8 @@ def coefOf (s : List (ℕ × ℤ)) (j : ℕ) : ℤ := ((s.filter fun p ↦ p.1 =
 theorem abs_coefOf_le (s : List (ℕ × ℤ)) (j : ℕ) : |coefOf s j| ≤ (l1 s : ℤ) := by
   rw [l1_eq, coefOf]
   induction s with
-  | nil => simp
+  | nil => simp only [List.filter_nil, List.map_nil, List.sum_nil, abs_zero, CharP.cast_eq_zero,
+      Std.le_refl]
   | cons p s ih =>
     simp only [List.filter_cons, List.map_cons, List.sum_cons, Nat.cast_add]
     split_ifs
@@ -2539,7 +2541,8 @@ theorem sum_coefOf {M : Type*} [AddCommGroup M] (G : ℕ → M) (s : List (ℕ �
     (hJ : ∀ p ∈ s, p.1 < J) :
     (s.map fun p ↦ p.2 • G p.1).sum = ∑ j ∈ Finset.range J, coefOf s j • G j := by
   induction s with
-  | nil => simp [coefOf]
+  | nil => simp only [List.map_nil, List.sum_nil, coefOf, List.filter_nil, zero_smul,
+      Finset.sum_const_zero]
   | cons p s ih =>
     rw [List.map_cons, List.sum_cons, ih fun q hq ↦ hJ q (List.mem_cons_of_mem _ hq)]
     simp only [coefOf_cons, add_smul, Finset.sum_add_distrib, ite_smul, zero_smul]
@@ -2602,19 +2605,19 @@ theorem l1_bdIdx (lv : FLevel) (L j : ℕ) : l1 (bdIdx lv L j) = L := by
   rw [l1_of_natAbs_one natAbs_bdIdx, length_bdIdx]
 
 theorem FCell.φ_of_not_tb {C : FCell} {f : ℕ} (h : tb C.supp f = false) : C.φ f = 0 := by
-  simp [FCell.φ, h]
+  simp only [φ, h, cond_eq_ite, Bool.false_eq_true, ↓reduceIte]
 
 theorem tb_suppUnion {l : List FCell} {C : FCell} (hC : C ∈ l) {j : ℕ} (h : tb C.supp j = true) :
     tb (suppUnion l) j = true := by
   induction l with
-  | nil => simp at hC
+  | nil => simp only [List.not_mem_nil] at hC
   | cons D l ih =>
     change tb (Nat.lor D.supp (suppUnion l)) j = true
     rw [tb_eq] at h ⊢
     rw [show Nat.lor D.supp (suppUnion l) = D.supp ||| suppUnion l from rfl, Nat.testBit_or]
     rcases List.mem_cons.mp hC with rfl | hC
-    · simp [h]
-    · simp [← tb_eq, ih hC]
+    · simp only [h, Bool.true_or]
+    · simp only [← tb_eq, ih hC, Bool.or_true]
 
 /-! ### Sums of indices -/
 
@@ -2624,7 +2627,7 @@ variable {M : Type*} [AddCommGroup M] (G : ℕ → M)
 
 theorem sfold_eq_fsum (f : ℕ → ℤ) (s : List (ℕ × ℤ)) : sfold f s = fsum f s := by
   rw [sfold_eq, fsum]
-  simp
+  simp only [Int.zsmul_eq_mul]
 
 theorem ev_eq_fsum (W : ℕ) (s : List (ℕ × ℤ)) : ev W s = fsum (unitv W) s :=
   sfold_eq_fsum _ _
@@ -2636,7 +2639,7 @@ theorem fsum_map_mul (a : ℤ) (s : List (ℕ × ℤ)) :
 
 theorem fsum_map_fst (f : ℕ → ℕ) (s : List (ℕ × ℤ)) :
     fsum G (s.map fun p ↦ (f p.1, p.2)) = fsum (fun j ↦ G (f j)) s := by
-  simp [fsum, Function.comp_def]
+  simp only [fsum, List.map_map, Function.comp_def]
 
 theorem fsum_bdIdxTerms (lv : FLevel) (L : ℕ) (s : List (ℕ × ℤ)) :
     fsum G (bdIdxTerms lv L s) = fsum (fun j ↦ fsum G (bdIdx lv (L + 1) j)) s := by
@@ -2677,7 +2680,7 @@ theorem l1_append (s s' : List (ℕ × ℤ)) : l1 (s ++ s') = l1 s + l1 s' := by
 
 theorem l1_map_mul (a : ℤ) (s : List (ℕ × ℤ)) :
     l1 (s.map fun q ↦ (q.1, a * q.2)) = a.natAbs * l1 s := by
-  simp [l1_eq, Int.natAbs_mul, List.sum_map_mul_left, Function.comp_def]
+  simp only [l1_eq, List.map_map, Function.comp_def, Int.natAbs_mul, List.sum_map_mul_left]
 
 theorem l1_scale (a : ℤ) (s : List (ℕ × ℤ)) : l1 (scale a s) = a.natAbs * l1 s := by
   simpa [scale] using l1_map_mul a s
@@ -2923,7 +2926,7 @@ theorem Tables.idxOf_maskAt {i : ℕ} (hi : i < (F.lvl L).nl) :
   rw [idxOf, List.findIdx_eq (hT.lt_length hi)]
   refine ⟨?_, fun j hj ↦ ?_⟩
   · rw [← tupAt_eq (hT.lt_length hi), hT.mask i hi]
-    simp
+    simp only [BEq.rfl]
   · rw [← tupAt_eq (hT.lt_length (by omega)), hT.mask j (by omega)]
     simpa using (hT.lt j i hj hi).ne
 
@@ -2934,7 +2937,7 @@ theorem Tables.fsum_masks {s : List (ℕ × ℤ)} (hs : ∀ p ∈ s, p.1 < (F.lv
       fsum (fun j ↦ G (F.maskAt c.n L j)) s := by
   have : masks (s.map fun p ↦ (tupAt c L p.1, p.2)) =
       s.map fun p ↦ (tmask (tupAt c L p.1), p.2) := by
-    simp [masks, Function.comp_def]
+    simp only [masks, lmap_eq, List.map_map, Function.comp_def]
   rw [this, fsum_map_fst G fun j ↦ tmask (tupAt c L j)]
   exact fsum_congr _ fun p hp ↦ by rw [hT.mask _ (hs p hp)]
 
@@ -2971,11 +2974,12 @@ theorem sfold_eq_zero {f : ℕ → ℤ} {s : List (ℕ × ℤ)} (h : ∀ q ∈ s
 theorem hits_eq (u : ℕ) (fs : List (ℕ × ℤ)) : hits u fs = fs.any fun q ↦ tb u q.1 := by
   induction fs with
   | nil => rfl
-  | cons q fs ih => simp [hits, ← ih]
+  | cons q fs ih => simp only [hits, List.any_cons, ← ih]
 
 theorem mem_cells {lv : FLevel} {C : FCell} :
     C ∈ lv.cells ↔ C ∈ lv.bcells ∨ C ∈ lv.frees ∨ ∃ v, (v, C) ∈ lv.pairs := by
-  simp [FLevel.cells]
+  simp only [FLevel.cells, lmap_eq, lapp_eq, List.mem_append, List.mem_map, Prod.exists,
+      exists_eq_right]
 
 theorem beq_false_of_ne {M L : ℕ} (h : M ≠ L) : Nat.beq M L = false :=
   Bool.eq_false_iff.mpr fun e ↦ h (Nat.eq_of_beq_eq_true e)
@@ -2984,24 +2988,27 @@ theorem Block.cellsAt_free (M L : ℕ) (a : Cell) :
     (Block.free M a).cellsAt L = if M = L then [a] else [] := by
   by_cases h : M = L
   · subst h
-    simp [Block.cellsAt, Nat.beq_refl]
-  · simp [Block.cellsAt, beq_false_of_ne h, h]
+    simp only [cellsAt, Nat.beq_refl, cond_eq_ite, ↓reduceIte]
+  · simp only [cellsAt, beq_false_of_ne h, cond_eq_ite, Bool.false_eq_true, ↓reduceIte, h]
 
 theorem Block.cellsAt_pair (M L : ℕ) (v : ℤ) (a b : Cell) :
     (Block.pair M v a b).cellsAt L = if M = L then [a] else if M + 1 = L then [b] else [] := by
   by_cases h : M = L
   · subst h
-    simp [Block.cellsAt, Nat.beq_refl]
+    simp only [cellsAt, Nat.beq_refl, cond_eq_ite, Nat.beq_eq, Nat.add_eq_left, one_ne_zero,
+        ↓reduceIte]
   · by_cases h' : M + 1 = L
     · subst h'
       simp [Block.cellsAt, beq_false_of_ne h, Nat.beq_refl]
-    · simp [Block.cellsAt, beq_false_of_ne h, beq_false_of_ne h', h, h']
+    · simp only [cellsAt, beq_false_of_ne h, beq_false_of_ne h', cond_eq_ite, Bool.false_eq_true,
+        ↓reduceIte, h, h']
 
 theorem flatMap_range {α : Type} (g : ℕ → List α) (L : ℕ) (hg : ∀ M, M ≠ L → M + 1 ≠ L → g M = [])
     (T : ℕ) : (List.range T).flatMap g =
       (if 0 < L ∧ L - 1 < T then g (L - 1) else []) ++ (if L < T then g L else []) := by
   induction T with
-  | zero => simp
+  | zero => simp only [List.range_zero, List.flatMap_nil, not_lt_zero, and_false, ↓reduceIte,
+      List.append_nil]
   | succ T ih =>
     rw [List.range_succ, List.flatMap_append, ih, List.flatMap_singleton]
     by_cases h₁ : T = L
@@ -3031,7 +3038,7 @@ theorem FCert.lt_of_mem_bcells {L : ℕ} {C : FCell} (hC : C ∈ (F.lvl L).bcell
     L < F.levels.length := by
   by_contra h
   rw [F.lvl_of_le (by omega)] at hC
-  simp [FLevel.empty] at hC
+  simp only [FLevel.empty, List.not_mem_nil] at hC
 
 omit hF in
 theorem flatMap_single {α β : Type} (f : α → β) (l : List α) :
@@ -3040,17 +3047,17 @@ theorem flatMap_single {α β : Type} (f : α → β) (l : List α) :
 
 omit hF in
 theorem flatMap_nil {α β : Type} (l : List α) : l.flatMap (fun _ ↦ ([] : List β)) = [] := by
-  simp
+  simp only [List.flatMap_eq_nil_iff, implies_true]
 
 omit hF in
 theorem ite_of_pos {α : Type} {p : Prop} [Decidable p] {a b : α} (h : p) :
     (if p then a else b) = a := by
-  simp [h]
+  simp only [h, ↓reduceIte]
 
 omit hF in
 theorem ite_of_neg {α : Type} {p : Prop} [Decidable p] {a b : α} (h : ¬p) :
     (if p then a else b) = b := by
-  simp [h]
+  simp only [h, ↓reduceIte]
 
 omit hF in
 theorem FCert.flatMap_cellsAt (M L : ℕ) :
@@ -3063,10 +3070,10 @@ theorem FCert.flatMap_cellsAt (M L : ℕ) :
   simp only [FCert.blocksAt, List.flatMap_append, List.flatMap_map, Block.cellsAt_free,
     Block.cellsAt_pair]
   by_cases h : M = L
-  · simp [h, flatMap_single]
+  · simp only [h, ↓reduceIte, flatMap_single]
   · by_cases h' : M + 1 = L
-    · simp [h, h', flatMap_single, flatMap_nil]
-    · simp [h, h', flatMap_nil]
+    · simp only [h, ↓reduceIte, flatMap_nil, h', flatMap_single, List.nil_append]
+    · simp only [h, ↓reduceIte, flatMap_nil, h', List.append_nil]
 
 /-- The cells of the certificate of `F` at a level are those listed by `F`. -/
 theorem FCert.cls_toCert {L : ℕ} (hL : L < F.levels.length) :
@@ -3122,7 +3129,7 @@ theorem FCert.fsum_rowTerms_toCert {L i : ℕ} (hL : L < F.levels.length)
       have h := length_bdIdx (F.lvl 0) 0 i
       rw [List.length_eq_zero_iff] at h
       rw [h] at hq
-      simp at hq
+      simp only [List.not_mem_nil] at hq
     obtain ⟨K, rfl⟩ : ∃ K, L = K + 1 := ⟨L - 1, by omega⟩
     simp only [Nat.add_sub_cancel]
     have hq' : q.1 < (F.lvl K).nl := by
@@ -3381,7 +3388,8 @@ theorem coneHom_homotopy_zero (a : α) : boundary R α 0 ∘ₗ coneHom R a 0 = 
   refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
   simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, LinearMap.id_apply]
   have hs : s.carrier = ∅ := Finset.card_eq_zero.mp s.card_eq
-  have h1 : sign R (∅ : Finset α) a = 1 := by simp [sign]
+  have h1 : sign R (∅ : Finset α) a = 1 := by simp only [sign, Finset.filter_empty,
+      Finset.card_empty, pow_zero]
   have h2 : sign R ({a} : Finset α) a = 1 := by rw [← Finset.insert_empty, sign_insert_self, h1]
   rw [coneHom_single, hs, ite_eq_right (Finset.notMem_empty a), Finset.insert_empty, map_smul,
     boundary_vec R (by simp) (by simp), Finset.sum_singleton, Finset.erase_singleton, h1, h2,
@@ -3462,7 +3470,7 @@ theorem quasiIsoAt_zero_of_surjective_mod_range {K L : ChainComplex (ModuleCat.{
   have hp (M : ChainComplex (ModuleCat.{u} R) ℕ) (x : M.X 0) :
       M.pOpcycles 0 x = 0 ↔ x ∈ LinearMap.range (M.d 1 0).hom := by
     have h := (M.sc 0).moduleCat_pOpcycles_eq_zero_iff x
-    have hprev : (ComplexShape.down ℕ).prev 0 = 1 := by simp
+    have hprev : (ComplexShape.down ℕ).prev 0 = 1 := by simp only [ChainComplex.prev, zero_add]
     change _ ↔ x ∈ LinearMap.range (M.d ((ComplexShape.down ℕ).prev 0) 0).hom at h
     rwa [hprev] at h
   have hcomm (x : K.X 0) : HomologicalComplex.opcyclesMap φ 0 (K.pOpcycles 0 x) =

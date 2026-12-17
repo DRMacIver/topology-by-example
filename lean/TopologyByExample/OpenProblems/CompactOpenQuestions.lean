@@ -89,6 +89,8 @@ public import TopologyByExample.Spaces.WheelWithoutHub
 Each proposition asks whether composition and inversion are both continuous for
 the compact-open topology on the homeomorphisms of the specified space.
 
+The space imports are consolidated through bundled modules where applicable.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
