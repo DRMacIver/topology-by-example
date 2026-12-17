@@ -67,9 +67,9 @@ MERGE_SEED_EXACT = frozenset({
 })
 
 DEFAULT_TIMINGS_PATH = Path(__file__).resolve().with_name("lean_ci_timings.json")
-EFF_CORES_PER_RUNNER = 3.2
+EFF_CORES_PER_RUNNER = 2.95
 WAVE0_BUDGET_S = 36.0
-SYNC_OVERHEAD_S = 9.0
+SYNC_OVERHEAD_S = 14.0
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
 SILO_PREFIXES = ("HilbertSmith.", "HSFormal.", "TauCeti.")
@@ -376,6 +376,22 @@ def _pick_silo_worker(
     return min(worker_ids, key=lambda w: (speed_by_w[w], w))
 
 
+def _ordered_targets(
+    nodes: set[str],
+    deps: dict[str, set[str]],
+    rdeps: dict[str, set[str]],
+    cpu: dict[str, float],
+) -> list[str]:
+    """Order sink targets longest-in-shard-CP first so Lake starts heavy chains at t=0."""
+    order = _topo_order(nodes, deps)
+    fcp: dict[str, float] = {}
+    for u in order:
+        fcp[u] = cpu[u] + max((fcp[v] for v in deps[u] if v in fcp), default=0.0)
+    sinks = [u for u in nodes if not (rdeps[u] & nodes)]
+    sinks.sort(key=lambda u: (-fcp[u], -cpu[u], u))
+    return sinks
+
+
 def _make_silo_record(
     silo_worker: str,
     silo_mods: set[str],
@@ -385,7 +401,7 @@ def _make_silo_record(
     cpu: dict[str, float],
 ) -> dict:
     """Build the shard record for a barrier-free silo worker."""
-    targets = sorted(u for u in silo_mods if not (rdeps[u] & silo_mods))
+    targets = _ordered_targets(silo_mods, deps, rdeps, cpu)
     tot, mcp, wall = _sim_4cpu(silo_mods, deps, cpu)
     ups = sorted(silo_mods)
     return {
@@ -497,6 +513,11 @@ def _pack_wave_cp_first(
                 ncpu = wcpu[i] + cpu[u]
                 nw = max(ncp, ncpu / eff_cores) * speeds[i]
                 if nw <= budget:
+                    # Near budget cap, verify exact 4-CPU schedule to prevent chain-shape stragglers.
+                    if nw > budget * 0.78 and len(wnodes[i]) >= 4:
+                        _, _, sim_w = _sim_4cpu(wnodes[i] | {u}, deps, cpu)
+                        if sim_w * speeds[i] > budget:
+                            continue
                     chosen = (i, uf, ncp, ncpu)
                     break
 
@@ -587,7 +608,7 @@ def _make_wave_records(
         if not nodes:
             continue
         wid = worker_ids[i]
-        targets = sorted(u for u in nodes if not (rdeps[u] & nodes))
+        targets = _ordered_targets(nodes, deps, rdeps, cpu)
         tot, mcp, wall = _sim_4cpu(nodes, deps, cpu)
         eff_wall = wall * speeds[i]
         records.append({
@@ -636,9 +657,9 @@ def _plan_remaining_waves(
         leftover = rem0 - wd
         return [(wn, wd)], leftover, {"mode": "single_tail", "budget_s": 0.0, "md1": 45.0, "md": 45.0}
 
-    # Compact, fast 6-combo auto-tune grid (~1.2s total on 2,350 modules).
+    # Compact, fast 6-combo auto-tune grid (~1.5s total on 2,350 modules).
     best: tuple | None = None
-    for b_base in (52.0, 58.0, 64.0):
+    for b_base in (56.0, 62.0, 68.0):
         budget = round(b_base * avg_s, 1)
         for md1, md in ((25.0, 38.0), (35.0, 50.0)):
             rem = set(rem0)
@@ -1608,6 +1629,9 @@ def wait_wave(
         arts, min_rem = _list_run_artifacts(repo, run_id, token, etag_cache=etag_cache)
         found = {name: arts[name] for name in expected if name in arts}
         if len(found) == len(expected):
+            if polls > 1:
+                # Brief settle pause so actions/download-artifact@v4's backend listing catches up.
+                time.sleep(1.2)
             break
         now = time.monotonic()
         if now >= deadline:
@@ -1684,29 +1708,68 @@ def unpack_wave(
             found_files.setdefault(sid, p)
 
     missing = [sid for sid in needed_sids if sid not in found_files]
+    fallback_bytes = 0
     if missing:
-        raise FileNotFoundError(
-            f"Missing {len(missing)} downloaded archive(s) for {label} in {archive_dir}: "
-            f"{missing[:5]}"
-        )
+        token = os.environ.get("GH_TOKEN", "")
+        repo = os.environ.get("GITHUB_REPOSITORY", "")
+        run_id = os.environ.get("GITHUB_RUN_ID", "")
+        if token and repo and run_id:
+            print(
+                f"::warning::actions/download-artifact@v4 missed {len(missing)} archive(s) for "
+                f"{label} ({missing[:5]}); fetching missing via REST fallback...",
+                flush=True,
+            )
+            arts: dict[str, int] = {}
+            for attempt in range(3):
+                arts, _ = _list_run_artifacts(repo, run_id, token)
+                if all(f"lean-out-{sid}" in arts for sid in missing):
+                    break
+                time.sleep(1.5 * (attempt + 1))
+            still_missing = [sid for sid in missing if f"lean-out-{sid}" not in arts]
+            if still_missing:
+                raise FileNotFoundError(
+                    f"Missing {len(still_missing)} archive(s) for {label} even via REST: "
+                    f"{still_missing[:5]}"
+                )
+            with ThreadPoolExecutor(max_workers=min(max_workers, len(missing))) as pool:
+                futs = [
+                    pool.submit(
+                        _download_and_unpack_artifact,
+                        repo,
+                        arts[f"lean-out-{sid}"],
+                        f"lean-out-{sid}",
+                        token,
+                        build_dir,
+                    )
+                    for sid in missing
+                ]
+                for fut in as_completed(futs):
+                    fallback_bytes += fut.result()
+            needed_sids = [sid for sid in needed_sids if sid in found_files]
+        else:
+            raise FileNotFoundError(
+                f"Missing {len(missing)} downloaded archive(s) for {label} in {archive_dir}: "
+                f"{missing[:5]}"
+            )
 
     t0 = time.monotonic()
-    total_bytes = 0
-    with ThreadPoolExecutor(max_workers=max_workers) as pool:
-        futs = [
-            pool.submit(_unpack_tar_zst_file, found_files[sid], build_dir)
-            for sid in needed_sids
-        ]
-        for fut in as_completed(futs):
-            total_bytes += fut.result()
+    total_bytes = fallback_bytes
+    if needed_sids:
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            futs = [
+                pool.submit(_unpack_tar_zst_file, found_files[sid], build_dir)
+                for sid in needed_sids
+            ]
+            for fut in as_completed(futs):
+                total_bytes += fut.result()
 
     if cleanup and archive_dir.is_dir():
         shutil.rmtree(archive_dir, ignore_errors=True)
 
     unpack_s = time.monotonic() - t0
     print(
-        f"Unpacked {label}: {len(needed_sids)}/{len(expected)} archives "
-        f"({total_bytes / (1024 * 1024):.1f} MiB) in {unpack_s:.1f}s",
+        f"Unpacked {label}: {len(needed_sids) + len(missing)}/{len(expected)} archives "
+        f"({total_bytes / (1024 * 1024):.1f} MiB, fallback={len(missing)}) in {unpack_s:.1f}s",
         flush=True,
     )
     return unpack_s
@@ -1802,6 +1865,9 @@ def sync_wave(
         arts, min_rem = _list_run_artifacts(repo, run_id, token, etag_cache=etag_cache)
         found = {name: arts[name] for name in expected if name in arts}
         if len(found) == len(expected):
+            if polls > 1:
+                # Brief settle pause so actions/download-artifact@v4's backend listing catches up.
+                time.sleep(1.2)
             break
         now = time.monotonic()
         if now >= deadline:

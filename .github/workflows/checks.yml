@@ -362,6 +362,8 @@ jobs:
 
       - name: Unpack wave 0 & rebalance (after w0)
         id: r0
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -471,6 +473,8 @@ jobs:
       - name: Wave 2 unpack, rebalance, build & pack
         id: w2
         if: steps.r0.outputs.is_silo != 'true' && steps.w1.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -539,6 +543,8 @@ jobs:
       - name: Wave 3 unpack, rebalance, build & pack
         id: w3
         if: steps.r0.outputs.is_silo != 'true' && steps.w2.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -599,6 +605,8 @@ jobs:
       - name: Wave 4 unpack, build & pack
         id: w4
         if: steps.r0.outputs.is_silo != 'true' && steps.w3.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -653,6 +661,8 @@ jobs:
       - name: Wave 5 unpack, build & pack
         id: w5
         if: steps.r0.outputs.is_silo != 'true' && steps.w4.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -707,6 +717,8 @@ jobs:
       - name: Wave 6 unpack, build & pack
         id: w6
         if: steps.r0.outputs.is_silo != 'true' && steps.w5.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -761,6 +773,8 @@ jobs:
       - name: Wave 7 unpack, build & pack
         id: w7
         if: steps.r0.outputs.is_silo != 'true' && steps.w6.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -815,6 +829,8 @@ jobs:
       - name: Wave 8 unpack, build & pack
         id: w8
         if: steps.r0.outputs.is_silo != 'true' && steps.w7.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -1033,6 +1049,8 @@ jobs:
       - name: Unpack & rebalance & lint wave 0
         id: m_w0
         if: env.COLD == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -1081,6 +1099,8 @@ jobs:
       - name: Unpack & rebalance & lint wave 1
         id: m_w1
         if: env.COLD == 'true' && steps.m_w0.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -1124,6 +1144,8 @@ jobs:
       - name: Unpack & rebalance & lint wave 2
         id: m_w2
         if: env.COLD == 'true' && steps.m_w1.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -1167,6 +1189,8 @@ jobs:
       - name: Unpack & lint wave 3
         id: m_w3
         if: env.COLD == 'true' && steps.m_w2.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -1202,6 +1226,8 @@ jobs:
       - name: Unpack & lint wave 4
         id: m_w4
         if: env.COLD == 'true' && steps.m_w3.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -1237,6 +1263,8 @@ jobs:
       - name: Unpack & lint wave 5
         id: m_w5
         if: env.COLD == 'true' && steps.m_w4.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -1272,6 +1300,8 @@ jobs:
       - name: Unpack & lint wave 6
         id: m_w6
         if: env.COLD == 'true' && steps.m_w5.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -1307,6 +1337,8 @@ jobs:
       - name: Unpack & lint wave 7
         id: m_w7
         if: env.COLD == 'true' && steps.m_w6.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -1342,6 +1374,8 @@ jobs:
       - name: Unpack & lint wave 8
         id: m_w8
         if: env.COLD == 'true' && steps.m_w7.outputs.has_next == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
