@@ -1,0 +1,71 @@
+id: TBE-J-00005
+slug: metrizable-dimension-gap
+title: "Metrizable Spaces with ind(X) = 0 and Arbitrary Finite dim(X) = Ind(X) = n"
+short_title: "Metrizable spaces with arbitrary dimension gap"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Dimension Theory"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Lucas Wiman"
+contributors:
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Contributed the Lean 4 solution"
+open_problems:
+  - TBE-OP-0030
+  - TBE-OP-0084
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.DimensionGap.exists_gap
+  - TopologyByExample.OpenProblems.DimensionGap.proved_0030
+  - TopologyByExample.OpenProblems.DimensionGap.proved_0084
+  - TopologyByExample.OpenProblems.DimensionGap.exists_alphabet_embedding
+  - TopologyByExample.OpenProblems.DimensionGap.coveringDimLe_of_sections
+abstract: >-
+  For every positive integer $n$, we construct in $\mathsf{ZFC}$ a metrizable
+  space $X_n$ with small inductive dimension $\operatorname{ind}(X_n) = 0$ and
+  covering and large inductive dimensions $\dim(X_n) = \operatorname{Ind}(X_n) = n$.
+  Starting from the unit $n$-cube $[0,1]^n$, we lift along $2n$ separated
+  sequences of open supports—two per coordinate—whose relatively clopen cuts
+  separate points of $[0,1]^n$ and within each sequence satisfy
+  $\partial U_i \cap \overline{U_j} = \emptyset$ for $i < j$. Each lifting step
+  adjoins countably many labels from a metrizable zero-dimensional sequence
+  space $C = W^{\mathbb{N}}$ together with $\ell^1(C)$-valued recording vectors
+  whose norms vanish precisely outside the corresponding open support, making
+  individual label sheets clopen over each support. A diagonal subset
+  $B \subseteq C$ constructed in $\mathsf{ZFC}$ avoids every base-indexed family
+  of closed relations in $C \times C^{\mathbb{N}}$; combined with the separation
+  of frontiers from later closures, this yields a continuous ambient section
+  avoiding any closed obstacle disjoint from the lifted space, preserving the
+  lower bound $\dim(X_n) \ge \dim([0,1]^n) = n$. Simultaneously, the lift
+  preserves a cover of $[0,1]^n$ by $n + 1$ subspaces embeddable in countable
+  powers of discrete spaces, giving the matching upper bound
+  $\dim(X_n) \le \operatorname{Ind}(X_n) \le n$. In particular, $X_2$ provides a
+  $\mathsf{ZFC}$ metrizable space with $\dim(X) - \operatorname{ind}(X) > 1$,
+  settling the longstanding dimension-gap problems of Roy, Pol, and Kulesza.
+novelty_note: >-
+  This resolves in $\mathsf{ZFC}$ the classic dimension-gap problems for
+  metrizable spaces: whether there exists a metrizable space with
+  $\dim(X) - \operatorname{ind}(X) > 1$ (TBE-OP-0030; *Open Problems in
+  Topology*, 1990, Ch. 18, Question 1, p. 281; *Open Problems in Topology II*,
+  2007, Ch. 67, Question 1, p. 727) and whether for every integer $n \ge 2$
+  there exists a metrizable space with $\operatorname{ind}(X) = 0$ and
+  $\operatorname{Ind}(X) = n$ (TBE-OP-0084; *Open Problems in Topology*, 1990,
+  Ch. 18, Question 1.1, p. 282). Roy (1962, 1968) and Kulesza (1990) constructed
+  $\mathsf{ZFC}$ metrizable spaces with $\operatorname{ind}(X) = 0$ and
+  $\dim(X) = 1$, while higher gaps were previously obtained by Mrówka (1997) and
+  Kulesza (2001) only under additional set-theoretic assumptions such as
+  $S(\mathfrak{c})$. The two-topology label and ambient-section framework builds
+  on Kulesza's 2001 *RIMS Kôkyûroku* paper, replacing the set-theoretic
+  assumption with a $\mathsf{ZFC}$ diagonal-avoidance alphabet and separated
+  support sequences. The Lean 4 proof was contributed by Lucas Wiman (using
+  GPT-6). No prior $\mathsf{ZFC}$ construction of a metrizable space with
+  $\dim(X) - \operatorname{ind}(X) > 1$ was located in our literature checks; as
+  always, no priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00005-v1.0.0.pdf"

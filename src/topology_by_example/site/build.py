@@ -3164,12 +3164,30 @@ class Site:
     def journal_papers_newest_first(self) -> list[JournalPaper]:
         return sorted(self.journal_papers, key=lambda p: (p.date, int(p.number)), reverse=True)
 
+    def _link_open_problems(self, rendered: Markup, root: str) -> Markup:
+        if self.catalogue is None or "TBE-OP-" not in rendered:
+            return rendered
+        parts = re.split(r"(<a\b[^>]*>.*?</a>|<[^>]+>)", str(rendered), flags=re.DOTALL | re.IGNORECASE)
+        for i in range(0, len(parts), 2):
+            if "TBE-OP-" in parts[i]:
+                parts[i] = re.sub(
+                    r"\bTBE-OP-\d{4}\b",
+                    lambda m: (
+                        f'<a href="{escape(root + pe.page_path)}">{m.group(0)}</a>'
+                        if (pe := self.journal_problem_entry(m.group(0))) is not None
+                        else m.group(0)
+                    ),
+                    parts[i],
+                )
+        return Markup("".join(parts))
+
     def journal_article_body(self, paper: JournalPaper, root: str) -> Markup:
         text = paper.article_md.read_text(encoding="utf-8")
-        return self.body(text, paper.article_md, root)
+        return self._link_open_problems(self.body(text, paper.article_md, root), root)
 
-    def journal_inline(self, text: str, ctx: str = "journal") -> Markup:
-        return self.renderer.inline(text, ctx)
+    def journal_inline(self, text: str, ctx: str = "journal", root: str | None = None) -> Markup:
+        rendered = self.renderer.inline(text, ctx)
+        return self._link_open_problems(rendered, root) if root is not None else rendered
 
     def journal_source_url(self, paper: JournalPaper) -> str | None:
         if not self.config.source_base_url:

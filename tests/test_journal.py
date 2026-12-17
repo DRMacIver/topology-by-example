@@ -237,5 +237,28 @@ def test_site_builds_journal_pages_and_archives_old_pdfs(tmp_path: Path):
 def test_repo_journal_manifests_and_pdfs_valid():
     repo_root = Path(__file__).resolve().parents[1]
     papers = discover_journal_papers(repo_root / "journal", require_pdfs=True)
-    assert len(papers) >= 3
+    assert len(papers) >= 10
     assert [p.id for p in papers[:3]] == ["TBE-J-00001", "TBE-J-00002", "TBE-J-00003"]
+
+
+def test_journal_auto_links_open_problem_mentions(tmp_path):
+    """Mentions of TBE-OP-XXXX in journal articles and novelty notes link to the problem page."""
+    from types import SimpleNamespace
+    from markupsafe import Markup
+    from topology_by_example.site.build import Site
+
+    fake_site = SimpleNamespace(
+        catalogue=SimpleNamespace(
+            by_id={"TBE-OP-0021": SimpleNamespace(page_path="problems/tbe-op-0021.html")}
+        )
+    )
+    fake_site.journal_problem_entry = lambda pid: fake_site.catalogue.by_id.get(pid)
+
+    out = Site._link_open_problems(
+        fake_site,
+        Markup('<p>Settles TBE-OP-0021 and keeps <a href="x">TBE-OP-0021</a> and TBE-OP-9999.</p>'),
+        "../../",
+    )
+    assert '<a href="../../problems/tbe-op-0021.html">TBE-OP-0021</a>' in out
+    assert '<a href="x">TBE-OP-0021</a>' in out
+    assert "TBE-OP-9999." in out

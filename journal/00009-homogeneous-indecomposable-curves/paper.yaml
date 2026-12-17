@@ -1,0 +1,74 @@
+id: TBE-J-00009
+slug: homogeneous-indecomposable-curves
+title: "Homogeneous Indecomposable Curves Without Circle-Likeness or Solenoid Decompositions"
+short_title: "Homogeneous indecomposable curves without circle-likeness"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Continua & Dimension Theory"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, directed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the solution and formalisation"
+open_problems:
+  - TBE-OP-0172
+  - TBE-OP-0339
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.exists_towers
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.CoverTower.homogeneous
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.CoverTower.indecomp
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.CoverTower.dim_one
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.CoverTower.not_circleLike
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.CoverTower.exists_independent
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved0339
+abstract: >-
+  We construct a one-dimensional, homogeneous, indecomposable metric continuum
+  $X$ that is not circle-like, is not homeomorphic to any solenoid, admits an
+  essential continuous map onto the circle $S^1$, and admits no continuous
+  decomposition into tree-like continua whose quotient is a solenoid. This
+  resolves in the negative both a question of W. Lewis and J. T. Rogers, Jr.
+  asking whether every nondegenerate homogeneous indecomposable metric
+  continuum is circle-like, and a question of J. T. Rogers, Jr. asking whether
+  every non-solenoid homogeneous indecomposable metric curve admitting an
+  essential map onto $S^1$ has a continuous decomposition into tree-like
+  homogeneous curves over a solenoid. The space $X$ is obtained as the
+  adjacency quotient of the inverse limit of a pointed-cofinal tower of finite
+  connected graph covers over a generic projective Fraïssé sequence of finite
+  connected graphs and connected epimorphisms. Homogeneity follows from
+  pointed back-and-forth interleaving after contracting a marked adjacency
+  class together with an approximate lifting argument; indecomposability is
+  enforced by dominating two-sheeted covers whose sheet switches are confined
+  above a single vertex. Projecting onto a finite test graph consisting of two
+  disjoint eight-cycles joined by a path of length two obstructs circle-likeness
+  via a first-gap argument and produces two continuous circle maps that are
+  $\mathbb{Z}$-linearly independent modulo exponentials of continuous real
+  functions, whereas any continuous open and closed surjection onto a solenoid
+  with tree-like fibers would force every pair of circle maps to be dependent.
+novelty_note: >-
+  This paper resolves Lewis and Rogers's question on circle-likeness of
+  homogeneous indecomposable metric continua (TBE-OP-0172; *Open Problems in
+  Topology II*, Ch. 34, Question 10, p. 305) and Rogers's question on solenoid
+  decompositions of homogeneous indecomposable curves with nontrivial first
+  Čech cohomology (TBE-OP-0339; *Open Problems in Topology*, Ch. 20,
+  Question 22, p. 309). The original construction and Lean 4 formalisation
+  were produced by GPT-6.3 Astra and reviewed by Claude Opus 5.5 under the
+  direction of Deklan Webster, building on the projective Fraïssé framework
+  for finite connected graphs of Panagiotopoulos and Solecki (2022,
+  arXiv:1803.02516) and Irwin and Solecki (2006). Literature searches through
+  2026 across published continuum-theory literature and arXiv preprints
+  (including classical work of Bing, Burgess, Case, Hagopian, Rogers, and
+  Lewis) located no prior construction of a homogeneous indecomposable metric
+  curve failing to be circle-like or lacking a solenoid decomposition into
+  tree-like curves. As always, no priority claim is made beyond the checked
+  references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00009-v1.0.0.pdf"

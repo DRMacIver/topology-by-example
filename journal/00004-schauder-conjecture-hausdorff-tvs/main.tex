@@ -1,0 +1,879 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\lab}{\operatorname{lab}}
+\newcommand{\Sim}{\operatorname{Sim}}
+\newcommand{\Face}{\operatorname{Face}}
+\newcommand{\head}{\operatorname{head}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\pull}{\operatorname{pull}}
+\newcommand{\patch}{\operatorname{patch}}
+\newcommand{\Sq}{\mathcal{S}}
+
+\title[Schauder's Conjecture for Hausdorff Topological Vector Spaces]{Schauder's Conjecture for General Hausdorff Topological Vector Spaces}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove Schauder's fixed-point conjecture for arbitrary Hausdorff real topological vector spaces: every continuous self-map of a nonempty compact convex subset $C$ of a Hausdorff real topological vector space $E$, with no local convexity or metrizability assumption on $E$, has a fixed point. Following the controlled chain-map and Lefschetz-trace strategy of R.\ Cauty's theory of algebraic absolute neighbourhood retracts, we work directly on $C$ with singular chains over the two-element field $\F$ and bypass Cauty's algebraic retract theorem. Using the symmetric midpoint operation $m(x,y) = \tfrac{1}{2}(x+y)$, we reduce local high-degree mod-two homology vanishing on $C$ to a degree bound for continuous symmetric maps on finite unions of squares. That degree bound is established by a bounded external-square splitting theorem for mod-two pair cochains with the transposition differential, combined with an explicit mod-two higher diagonal on ordered simplices that detects bounded cocycles. Together with local contractibility of $C$ along straight segments, this yields local finite total rank on singular homology, hence controlled finite-rank chain approximations for every open neighbourhood of the diagonal, from which a finite-rank trace argument forces a fixed point.
+\end{abstract}
+\JournalMasthead{TBE-J-00004}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra and Claude Opus 5.5, directed by Deklan Webster. Settles \TbeOp{0049}. Article page: \url{https://topologybyexample.com/journal/00004/}. CC BY 4.0.}
+
+\section{Introduction}
+
+In August 1935, Juliusz Schauder inscribed Problem~54 in the \emph{Scottish Book}~\cite{Mauldin}: does every continuous self-map of a nonempty compact convex subset of a complete metric linear space have a fixed point? Schauder himself had proved the theorem for Banach spaces~\cite{Schauder1930}, and A.\ Tychonoff~\cite{Tychonoff1935} extended it to arbitrary locally convex Hausdorff topological vector spaces. The general form of Schauder's conjecture drops both local convexity and metrizability~\cite[Section~h-9, p.~388]{EGT}.
+
+Without local convexity, the standard approximation methods break down: finite-dimensional Schauder projections onto convex hulls require convex neighbourhoods of zero, and J.\ W.\ Roberts~\cite{Roberts1977} constructed a compact convex subset of a complete metric linear space with no extreme points at all. In 2001, R.\ Cauty~\cite{Cauty2001} published a proposed proof of the conjecture, which T.\ Dobrowolski~\cite{Dobrowolski2003} analysed in detail. Subsequently, in~\cite[\S1]{Cauty2010}, Cauty reported an error in Lemma~3 of~\cite{Cauty2001} and outlined a different approach using his theory of algebraic absolute neighbourhood retracts~\cite{Cauty2005}. A later claimed proof by M.\ Ennassik and M.\ A.\ Taoudi~\cite{EnnassikTaoudi2021} has also drawn scrutiny over gaps in intermediate lemmas.
+
+In this paper we give a complete, self-contained proof of Schauder's conjecture for arbitrary Hausdorff real topological vector spaces.
+
+\begin{theorem}[Schauder's conjecture]\label{thm:schauder}
+Let $E$ be a Hausdorff real topological vector space, and let $C \subseteq E$ be a nonempty compact convex subset. Then every continuous map $f : C \to C$ has a fixed point.
+\end{theorem}
+
+Our proof follows the broad strategy of~\cite{Cauty2005}: replacing continuous finite-dimensional approximations by controlled finite-rank endomorphisms of the singular chain complex $C_*(C; \F)$ and applying a Lefschetz-style trace argument. However, we work directly on the compact convex set $C$ without invoking Cauty's algebraic retract theorem. Instead, we obtain the required local high-degree vanishing of mod-two singular homology directly from the symmetric midpoint operation $m(x,y) = \tfrac{1}{2}(x+y)$, via a bounded external-square splitting theorem for mod-two pair cochains with the transposition differential (\cref{thm:exists-splits}) and an explicit mod-two higher diagonal on ordered simplices (\cref{sec:higher-diag}).
+
+\begin{remark}[Literature status]
+The strategy of controlled singular chain approximations and a finite-rank trace follows Cauty~\cite{Cauty2005}. Our derivation of the local mod-two degree bound directly on $C$ via bounded pair-cochain splitting and the explicit higher diagonal avoids the algebraic retract theorem of~\cite{Cauty2005} and the flawed lemma of~\cite{Cauty2001}. No priority is claimed beyond the checked references.
+\end{remark}
+
+\section{Controlled finite-rank chain maps and fixed points}\label{sec:trace}
+
+Throughout this section, let $R$ be a commutative ring and let $X$ be a topological space. For each $n \in \N$, let $\Delta^n = \{u \in \R^{n+1} : u_i \ge 0,\; \sum_{i=0}^n u_i = 1\}$ be the standard $n$-simplex, let $\Sim_n(X) = C(\Delta^n, X)$ be the set of singular $n$-simplices in $X$, and let $C_n(X; R) = R^{(\Sim_n(X))}$ be the free $R$-module on $\Sim_n(X)$ with standard boundary operator $\partial_n : C_{n+1}(X; R) \to C_n(X; R)$ given on generators by
+\[
+  \partial_n(\sigma) \;=\; \sum_{i=0}^{n+1} (-1)^i (\sigma \circ d_i),
+\]
+where $d_i : \Delta^n \to \Delta^{n+1}$ is the $i$-th face inclusion. For a continuous map $f : X \to Y$, we write $f_n : C_n(X; R) \to C_n(Y; R)$ for the induced map $f_n(\sigma) = f \circ \sigma$. For $x \in X$ and $n \in \N$, let $p_x^n \in \Sim_n(X)$ denote the constant $n$-simplex at $x$, and let $c_x : X \to X$ be the constant map $y \mapsto x$.
+
+\subsection{Finite-output maps and trace}
+
+For any sets $I, J$, let $R^{(I)}$ denote the free $R$-module of finitely supported functions $I \to R$, with standard basis $\{e_i : i \in I\}$. An $R$-linear map $A : R^{(I)} \to R^{(J)}$ has \emph{finite output} if there exists a finite subset $S \subseteq J$ such that $\supp(Ax) \subseteq S$ for every $x \in R^{(I)}$.
+
+\begin{lemma}\label{lem:finite-output-ops}
+Let $A : R^{(I)} \to R^{(J)}$ have finite output.
+\begin{enumerate}
+  \item For any $R$-linear map $B : R^{(J)} \to R^{(K)}$, the composite $B \circ A$ has finite output.
+  \item For any $R$-linear map $B : R^{(K)} \to R^{(I)}$, the composite $A \circ B$ has finite output.
+  \item If $A' : R^{(I)} \to R^{(J)}$ also has finite output, then $A + A'$ has finite output.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $S \subseteq J$ be finite with $\supp(Ax) \subseteq S$ for all $x$. For~(1), the finite set $T = \bigcup_{j \in S} \supp(B e_j) \subseteq K$ contains $\supp(B(Ax))$ for all $x$, since $B(Ax) = \sum_{j \in S} (Ax)_j B e_j$. Part~(2) holds with the same set $S$. For~(3), if $\supp(A'x) \subseteq S'$, then $\supp((A+A')x) \subseteq S \cup S'$.
+\end{proof}
+
+When $I = J$ and $A : R^{(I)} \to R^{(I)}$ has finite output, the set $\{i \in I : (A e_i)_i \neq 0\}$ is contained in a finite supporting set $S$, so the \emph{trace}
+\[
+  \tr(A) \;=\; \sum_{i \in I} (A e_i)_i \;\in\; R
+\]
+is a well-defined finite sum.
+
+\begin{lemma}\label{lem:trace-props}
+Let $A, A' : R^{(I)} \to R^{(I)}$ have finite output. Then $\tr(A + A') = \tr(A) + \tr(A')$. Moreover, if $A : R^{(I)} \to R^{(J)}$ has finite output and $B : R^{(J)} \to R^{(I)}$ is any $R$-linear map, then
+\[
+  \tr(B \circ A) \;=\; \tr(A \circ B).
+\]
+\end{lemma}
+
+\begin{proof}
+Additivity is immediate from finite support. For cyclicity, choose a finite set $S \subseteq J$ with $\supp(Ax) \subseteq S$ for all $x$, and put $T = \bigcup_{j \in S} \supp(B e_j) \subseteq I$. Then $\supp(B(Ax)) \subseteq T$ for all $x$ and $\supp(A(By)) \subseteq S$ for all $y$, so
+\[
+  \tr(B \circ A)
+  \;=\; \sum_{i \in T} \sum_{j \in S} (A e_i)_j (B e_j)_i
+  \;=\; \sum_{j \in S} \sum_{i \in T} (B e_j)_i (A e_i)_j
+  \;=\; \tr(A \circ B). \qedhere
+\]
+\end{proof}
+
+\subsection{Finite-rank chain maps and the fixed-point criterion}
+
+\begin{definition}[Finite-rank chain map]
+A \emph{finite-rank chain map} on $C_*(X; R)$ is a family $B = (B_n)_{n \ge 0}$ of $R$-linear endomorphisms $B_n : C_n(X; R) \to C_n(X; R)$ such that:
+\begin{enumerate}
+  \item $\partial_n \circ B_{n+1} = B_n \circ \partial_n$ for all $n \ge 0$;
+  \item each $B_n$ has finite output;
+  \item there exists $N \in \N$ such that $B_n = 0$ for all $n \ge N$;
+  \item $(c_x)_0 \circ B_0 = (c_x)_0$ for every $x \in X$ (augmentation preservation).
+\end{enumerate}
+Given a subset $W \subseteq X \times X$, we say that $B$ is \emph{$W$-controlled} if for every $n \ge 0$ and all $\sigma, \tau \in \Sim_n(X)$ such that $(B_n(\sigma))_\tau \neq 0$, there exists $u \in \Delta^n$ with $(\sigma(u), \tau(u)) \in W$.
+\end{definition}
+
+\begin{lemma}\label{lem:nonzero-diag}
+Suppose $R$ is nontrivial, $B$ is a finite-rank chain map on $C_*(X; R)$, and $f : X \to X$ is a nullhomotopic continuous map. Then there exist $n \in \N$ and $\sigma \in \Sim_n(X)$ such that $(f_n(B_n(\sigma)))_\sigma \neq 0$.
+\end{lemma}
+
+\begin{proof}
+Since $f$ is nullhomotopic, there exist $x \in X$ and a homotopy $f \simeq c_x$, which induces a singular chain homotopy $H_n : C_n(X; R) \to C_{n+1}(X; R)$ satisfying
+\begin{align*}
+  f_0 &\;=\; \partial_0 \circ H_0 + (c_x)_0, \\
+  f_{n+1} &\;=\; H_n \circ \partial_n + \partial_{n+1} \circ H_{n+1} + (c_x)_{n+1} \qquad (n \ge 0).
+\end{align*}
+Suppose for contradiction that $(f_n(B_n(\sigma)))_\sigma = 0$ for all $n \ge 0$ and all $\sigma \in \Sim_n(X)$; then $\tr(f_n \circ B_n) = 0$ for every $n \ge 0$. Set $K_n = H_n \circ B_n$, $A_n = (c_x)_n \circ B_n$, and $t_n = \tr(\partial_n \circ K_n)$. By \cref{lem:finite-output-ops}, $K_n$, $A_n$, $\partial_n \circ K_n$, and $K_n \circ \partial_n$ all have finite output.
+
+For every $n \ge 0$ and every chain $c \in C_n(X; R)$, $(c_x)_n(c)$ is an $R$-multiple of the constant simplex $p_x^n$. Consequently, $\tr(A_n) = (A_n(p_x^n))_{p_x^n}$. In degree $0$, augmentation preservation gives $A_0(p_x^0) = (c_x)_0(p_x^0) = p_x^0$, so $\tr(A_0) = 1$. Composing the degree-$0$ homotopy identity with $B_0$ and taking traces yields
+\begin{equation}\label{eq:t0}
+  t_0 + 1 \;=\; \tr(\partial_0 \circ K_0) + \tr(A_0) \;=\; \tr(f_0 \circ B_0) \;=\; 0.
+\end{equation}
+In degree $n + 1$, composing with $B_{n+1}$ and using $B_n \circ \partial_n = \partial_n \circ B_{n+1}$ gives
+\[
+  f_{n+1} \circ B_{n+1} \;=\; K_n \circ \partial_n + \partial_{n+1} \circ K_{n+1} + A_{n+1}.
+\]
+By \cref{lem:trace-props}, $\tr(K_n \circ \partial_n) = \tr(\partial_n \circ K_n) = t_n$, and therefore
+\begin{equation}\label{eq:tsucc}
+  t_n + t_{n+1} + \tr(A_{n+1}) \;=\; \tr(f_{n+1} \circ B_{n+1}) \;=\; 0 \qquad (n \ge 0).
+\end{equation}
+Now observe that for every $m \ge 0$, the alternating sum $\sum_{i=0}^{2m+2} (-1)^i = 1$, so $\partial_{2m+1}(p_x^{2m+2}) = p_x^{2m+1}$. Since $A$ is a chain map, evaluating $\partial_{2m+1} \circ A_{2m+2} = A_{2m+1} \circ \partial_{2m+1}$ at $p_x^{2m+2}$ gives
+\begin{align*}
+  \tr(A_{2m+2}) \, p_x^{2m+1}
+  &\;=\; \partial_{2m+1}\bigl(\tr(A_{2m+2}) \, p_x^{2m+2}\bigr)
+  \;=\; \partial_{2m+1}\bigl(A_{2m+2}(p_x^{2m+2})\bigr) \\
+  &\;=\; A_{2m+1}(p_x^{2m+1})
+  \;=\; \tr(A_{2m+1}) \, p_x^{2m+1},
+\end{align*}
+whence $\tr(A_{2m+2}) = \tr(A_{2m+1})$. Comparing~\eqref{eq:tsucc} for $n = 2m$ and $n = 2m + 1$ yields $t_{2m+2} = t_{2m}$ for all $m \ge 0$, and hence $t_{2m} = t_0$ by induction. Choosing $N$ so that $B_n = 0$ for all $n \ge N$, we have $K_{2N} = 0$, so $t_0 = t_{2N} = 0$. Substituting into~\eqref{eq:t0} gives $1 = 0$ in $R$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:fp-from-approx}
+Let $X$ be a contractible Hausdorff space and let $R$ be a nontrivial commutative ring. Suppose that for every open neighbourhood $W \subseteq X \times X$ of the diagonal $\Delta_X = \{(x,x) : x \in X\}$, there exists a $W$-controlled finite-rank chain map on $C_*(X; R)$. Then every continuous map $f : X \to X$ has a fixed point.
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that $f : X \to X$ is continuous and fixed-point-free. Since $X$ is Hausdorff, the set $W = \{(x, y) \in X \times X : f(y) \neq x\}$ is open in $X \times X$, and $\Delta_X \subseteq W$ because $f(x) \neq x$ for all $x \in X$. Let $B$ be a $W$-controlled finite-rank chain map on $C_*(X; R)$. Because $X$ is contractible, $f$ is nullhomotopic. By \cref{lem:nonzero-diag}, there exist $n \in \N$ and $\sigma \in \Sim_n(X)$ with $(f_n(B_n(\sigma)))_\sigma \neq 0$. Expanding $B_n(\sigma) = \sum_\tau (B_n(\sigma))_\tau \tau$, we obtain
+\[
+  0 \;\neq\; (f_n(B_n(\sigma)))_\sigma \;=\; \sum_{\tau : f \circ \tau = \sigma} (B_n(\sigma))_\tau,
+\]
+so there exists $\tau \in \Sim_n(X)$ with $f \circ \tau = \sigma$ and $(B_n(f \circ \tau))_\tau = (B_n(\sigma))_\tau \neq 0$. By $W$-control of $B$, there exists $u \in \Delta^n$ with $((f \circ \tau)(u), \tau(u)) \in W$, i.e., $f(\tau(u)) \neq f(\tau(u))$, a contradiction.
+\end{proof}
+
+\section{From local finite total rank to global controlled chain maps}\label{sec:local-to-global}
+
+In this section, let $R$ be a field and $X$ a topological space. We say that a chain $c \in C_n(X; R)$ is \emph{supported in $U \subseteq X$} if $\im(\sigma) \subseteq U$ for every $\sigma \in \supp(c)$. A chain $c \in C_n(X; R)$ is a \emph{cycle} if either $n = 0$ or $n = m + 1$ and $\partial_m(c) = 0$.
+
+For any degree-$+1$ linear family $H = (H_n : C_n(X; R) \to C_{n+1}(X; R))_{n \ge 0}$, define the \emph{homotopy-corrected} chain map $\widetilde{H} = (\widetilde{H}_n)_{n \ge 0}$ by
+\[
+  \widetilde{H}_0 \;=\; \id + \partial_0 \circ H_0,
+  \qquad
+  \widetilde{H}_{n+1} \;=\; \id + \partial_{n+1} \circ H_{n+1} + H_n \circ \partial_n.
+\]
+Clearly $\partial_n \circ \widetilde{H}_{n+1} = \widetilde{H}_n \circ \partial_n$ for all $n \ge 0$, and $(c_x)_0 \circ \widetilde{H}_0 = (c_x)_0$ for all $x \in X$ since $(c_x)_0 \circ \partial_0 = 0$.
+
+\begin{definition}[Local finite total rank and local chain compression]
+We say that $X$ has \emph{local finite total rank} over $R$ if for all open $U, V \subseteq X$ with $\cl{U} \subseteq V$, there exists a finite set $S \subseteq \bigsqcup_{n \ge 0} \Sim_n(X)$ such that for every $n \in \N$ and every $n$-cycle $c \in C_n(X; R)$ supported in $U$, there exists $b \in C_{n+1}(X; R)$ supported in $V$ such that every $\sigma \in \supp(c + \partial_n b)$ satisfies $(n, \sigma) \in S$.
+
+We say that $X$ has \emph{local chain compression} over $R$ if for all open $U, V \subseteq X$ with $\cl{U} \subseteq V$, there exist a degree-$+1$ family $H = (H_n)_{n \ge 0}$ and a finite set $S \subseteq \bigsqcup_{n \ge 0} \Sim_n(X)$ such that for every $n \in \N$ and every chain $c \in C_n(X; R)$ supported in $U$, the chain $H_n(c)$ is supported in $V$ and every $\sigma \in \supp(\widetilde{H}_n(c))$ satisfies $(n, \sigma) \in S$.
+\end{definition}
+
+\begin{lemma}[Linear selection]\label{lem:linear-selection}
+Let $E, F$ be vector spaces over a field $R$, and let $L \subseteq E \times F$ be a linear subspace. Then there exists an $R$-linear map $a : E \to F$ such that $(x, a(x)) \in L$ whenever there exists $y \in F$ with $(x, y) \in L$.
+\end{lemma}
+
+\begin{proof}
+Let $\pi_1 : L \to \pi_1(L) \subseteq E$ be the surjective projection onto the first coordinate. Since $R$ is a field, $\pi_1(L)$ is a free $R$-module, so $\pi_1$ has a linear right inverse $g : \pi_1(L) \to L$. Extending $\pi_2 \circ g : \pi_1(L) \to F$ linearly to $E$ (by choosing a complement of $\pi_1(L)$ in $E$) yields the required map $a$.
+\end{proof}
+
+\begin{proposition}\label{prop:compression-from-rank}
+If $X$ has local finite total rank over a field $R$, then $X$ has local chain compression over $R$.
+\end{proposition}
+
+\begin{proof}
+Let $U, V \subseteq X$ be open with $\cl{U} \subseteq V$, and let $S \subseteq \bigsqcup_{n \ge 0} \Sim_n(X)$ be a finite set witnessing local finite total rank for $(U, V)$.
+
+First, for each $n \ge 0$, let $C_{n+1}^U \subseteq C_{n+1}(X; R)$ be the subspace of chains supported in $U$. Applying \cref{lem:linear-selection} to the subspace $\{(x, y) \in C_n(X; R) \times C_{n+1}^U : \partial_n(y) = x\}$ and negating the resulting map yields a linear map $Q_n : C_n(X; R) \to C_{n+1}(X; R)$ whose outputs are always supported in $U$ and which satisfies $\partial_n(Q_n(\partial_n c)) = -\partial_n c$ for every $c \in C_{n+1}^U$. For any $c \in C_n(X; R)$ supported in $U$, the chain $\widetilde{Q}_n(c)$ is supported in $U$ (as boundaries preserve support) and is a cycle: for $n = 0$ this is automatic, and for $n = m + 1$,
+\[
+  \partial_m(\widetilde{Q}_{m+1}(c))
+  \;=\; \partial_m(c) + \partial_m(\partial_{m+1} Q_{m+1}(c)) + \partial_m(Q_m(\partial_m c))
+  \;=\; \partial_m(c) + 0 - \partial_m(c) \;=\; 0.
+\]
+
+Second, for each $n \ge 0$, apply \cref{lem:linear-selection} to the subspace of pairs $(c, b) \in C_n(X; R) \times C_{n+1}(X; R)$ such that $b$ is supported in $V$ and $\supp(c + \partial_n b) \subseteq S_n$, where $S_n = \{\sigma : (n, \sigma) \in S\}$. This gives a linear map $H_n : C_n(X; R) \to C_{n+1}(X; R)$ such that for every $n$-cycle $z$ supported in $U$, $H_n(z)$ is supported in $V$ and $\supp(z + \partial_n H_n(z)) \subseteq S_n$.
+
+Define $K_n = Q_n + H_n \circ \widetilde{Q}_n$. For any $c \in C_n(X; R)$ supported in $U$, we have that $\widetilde{Q}_n(c)$ is a cycle supported in $U$, so $Q_n(c)$ is supported in $U \subseteq V$ and $H_n(\widetilde{Q}_n(c))$ is supported in $V$, whence $K_n(c)$ is supported in $V$. Moreover, in degree $n = m + 1$, $\widetilde{Q}_m(\partial_m c) = \partial_m(\widetilde{Q}_{m+1}(c)) = 0$, so
+\begin{align*}
+  \widetilde{K}_{m+1}(c)
+  &\;=\; c + \partial_{m+1}\bigl(Q_{m+1}(c) + H_{m+1}(\widetilde{Q}_{m+1}(c))\bigr)
+       + Q_m(\partial_m c) + H_m(\widetilde{Q}_m(\partial_m c)) \\
+  &\;=\; \widetilde{Q}_{m+1}(c) + \partial_{m+1}\bigl(H_{m+1}(\widetilde{Q}_{m+1}(c))\bigr),
+\end{align*}
+and the same formula holds in degree $0$. Thus $\supp(\widetilde{K}_n(c)) \subseteq S_n$, establishing local chain compression.
+\end{proof}
+
+To pass from local chain compressions to global controlled finite-rank chain maps on a compact Hausdorff space, we patch local homotopies by induction on the number of cover elements met by a simplex, and then apply iterated barycentric subdivision.
+
+Let $\sd_n : C_n(X; R) \to C_n(X; R)$ denote the standard barycentric subdivision chain map (with $\sd_0 = \id$), and let $T^{(k)}_n : C_n(X; R) \to C_{n+1}(X; R)$ be the standard chain homotopy satisfying $\id - \sd_n^k = \partial_n T^{(k)}_n + T^{(k)}_{n-1} \partial_{n-1}$ for $n \ge 1$ (and $T^{(k)}_0 = 0$, since $\sd_0 = \id$). Recall the two classical properties of barycentric subdivision:
+\begin{enumerate}
+  \item For every subset $A \subseteq X$, $\sd_n^k$ and $T^{(k)}_n$ preserve the subspace of chains supported in $A$.
+  \item For any two open sets $A, B \subseteq X$ with $A \cup B = X$ and any chain $c \in C_n(X; R)$, there exists $k_0 \in \N$ such that for all $k \ge k_0$, every simplex $\tau \in \supp(\sd_n^k(c))$ is \emph{$(A, B)$-small}, meaning $\im(\tau) \subseteq A$ or $\im(\tau) \subseteq B$.
+\end{enumerate}
+
+\begin{proposition}\label{prop:approx-from-compression}
+Let $X$ be a compact Hausdorff space with local chain compression over a field $R$. Then for every open neighbourhood $D \subseteq X \times X$ of $\Delta_X$, there exists a $D$-controlled finite-rank chain map on $C_*(X; R)$.
+\end{proposition}
+
+\begin{proof}
+Since $X$ is compact Hausdorff (hence normal), for each $x \in X$ we can choose open neighbourhoods $U_x, V_x, W_x$ of $x$ with $\cl{U_x} \subseteq V_x$, $\cl{V_x} \subseteq W_x$, and $W_x \times W_x \subseteq D$. Compactness yields a finite subcover $(U_i)_{i \in I}$ of $X$, with corresponding open families $(V_i)_{i \in I}$ and $(W_i)_{i \in I}$ satisfying $\cl{U_i} \subseteq V_i$, $\cl{V_i} \subseteq W_i$, and $W_i \times W_i \subseteq D$.
+
+For any $J \subseteq I$ and any family $(Y_i)_{i \in I}$ of subsets of $X$, write $Z(Y, J) = \bigcup_{i \in J} Y_i$. For any singular simplex $\sigma \in \Sim_n(X)$, define its \emph{label set}
+\[
+  \lab(\sigma) \;=\; \{i \in I : \im(\sigma) \cap U_i \neq \emptyset\} \;\subseteq\; I.
+\]
+Clearly $\lab(\sigma)$ is nonempty (since $(U_i)$ covers $X$), and every face satisfies $\lab(\sigma \circ d_j) \subseteq \lab(\sigma)$.
+
+Call an augmentation-preserving chain endomorphism $A = (A_n)_{n \ge 0}$ of $C_*(X; R)$ \emph{$(k, S)$-good} for an open family $(Y_i)_{i \in I}$ (where $S \subseteq \bigsqcup_{n \ge 0} \Sim_n(X)$ is finite) if for every $n \in \N$, every $\sigma \in \Sim_n(X)$, and every $\tau \in \supp(A_n(\sigma))$,
+\[
+  \im(\tau) \subseteq Z(Y, \lab(\sigma)),
+  \qquad\text{and}\qquad
+  |\lab(\sigma)| \le k \implies (n, \tau) \in S.
+\]
+We claim by induction on $k \in \N$ that for every open family $(Y_i)_{i \in I}$ with $\cl{U_i} \subseteq Y_i$ for all $i \in I$, there exist a finite set $S$ and an augmentation-preserving chain map $A$ that is $(k, S)$-good for $(Y_i)$.
+
+For $k = 0$, take $A = \id$ and $S = \emptyset$. For any $\sigma \in \Sim_n(X)$ and $u \in \Delta^n$, there exists $i \in I$ with $\sigma(u) \in U_i$, so $i \in \lab(\sigma)$ and $\sigma(u) \in U_i \subseteq Y_i$, whence $\im(\sigma) \subseteq Z(Y, \lab(\sigma))$; the condition $|\lab(\sigma)| \le 0$ is vacuous since $|\lab(\sigma)| \ge 1$.
+
+For the inductive step $k \to k+1$, given open sets $(Y_i)_{i \in I}$ with $\cl{U_i} \subseteq Y_i$, use normality of $X$ to choose open sets $(Y'_i)_{i \in I}$ with $\cl{U_i} \subseteq Y'_i$ and $\cl{Y'_i} \subseteq Y_i$. By the induction hypothesis, there exist a finite set $S$ and an augmentation-preserving chain map $A$ that is $(k, S)$-good for $(Y'_i)$. For each subset $J \subseteq I$, finiteness of $J$ gives $\cl{Z(Y', J)} = \bigcup_{i \in J} \cl{Y'_i} \subseteq Z(Y, J)$; by local chain compression, choose a degree-$+1$ family $H^J$ and a finite set $F^J \subseteq \bigsqcup_{n \ge 0} \Sim_n(X)$ compressing $Z(Y', J)$ into $Z(Y, J)$. Define a patched degree-$+1$ linear map $P = (P_n)_{n \ge 0}$ on generators by
+\[
+  P_n(\sigma) \;=\; H^{\lab(\sigma)}_n(A_n(\sigma)),
+\]
+and set $A'_n = A_n + (\widetilde{P}_n - \id)$. Since $\widetilde{P} - \id = \partial P + P \partial$ (with $P_{-1} = 0$), $A'$ is an augmentation-preserving chain map. Put
+\[
+  S' \;=\; \Bigl(\bigcup_{J \subseteq I} F^J\Bigr) \cup \bigcup_{J \subseteq I} \bigcup_{(m, \rho) \in S} \bigl\{(m+1, \tau) : \tau \in \supp(H^J_m(\rho))\bigr\},
+\]
+which is finite. Let us verify that $A'$ is $(k+1, S')$-good for $(Y_i)$.
+
+For $n = 0$ and $\sigma \in \Sim_0(X)$, $A'_0(\sigma) = \widetilde{H}^{\lab(\sigma)}_0(A_0(\sigma))$. For $n = m + 1$ and $\sigma \in \Sim_{m+1}(X)$, using $A_m \partial_m = \partial_m A_{m+1}$ we expand
+\begin{equation}\label{eq:patch-succ}
+  A'_{m+1}(\sigma)
+  \;=\; \widetilde{H}^{\lab(\sigma)}_{m+1}(A_{m+1}(\sigma))
+  + \sum_{j=0}^{m+1} (-1)^j \bigl(H^{\lab(\sigma \circ d_j)}_m - H^{\lab(\sigma)}_m\bigr)\bigl(A_m(\sigma \circ d_j)\bigr).
+\end{equation}
+In both cases, since $A_n(\sigma)$ is supported in $Z(Y', \lab(\sigma))$, the main term $\widetilde{H}^{\lab(\sigma)}_n(A_n(\sigma))$ is supported in $Z(Y, \lab(\sigma))$ and in $F^{\lab(\sigma)} \subseteq S'$. For each face $\sigma_j = \sigma \circ d_j$ in~\eqref{eq:patch-succ}, let $J = \lab(\sigma_j) \subseteq L = \lab(\sigma)$. If $J = L$, the corresponding summand vanishes identically. If $J \subsetneq L$, then $A_m(\sigma_j)$ is supported in $Z(Y', J) \subseteq Z(Y', L)$, so both $H^J_m(A_m(\sigma_j))$ and $H^L_m(A_m(\sigma_j))$ are supported in $Z(Y, L)$. Moreover, if $|L| \le k+1$, then $|J| \le k$, so $A_m(\sigma_j)$ is supported on $S$, and therefore both $H^J_m(A_m(\sigma_j))$ and $H^L_m(A_m(\sigma_j))$ are supported on $S'$. This completes the induction.
+
+Applying the claim with $k = |I|$ and $(Y_i) = (V_i)$ gives a finite set $S$ and an augmentation-preserving chain map $B$ that is $(|I|, S)$-good for $(V_i)$. Because $|\lab(\sigma)| \le |I|$ for every simplex $\sigma$, we have $\supp(B_n(c)) \subseteq S_n$ for every $n \in \N$ and every $c \in C_n(X; R)$. Since $S$ is finite, each $S_n$ is finite and $S_n = \emptyset$ for all $n \ge N$ (where $N = 1 + \max\{m : \exists \tau,\; (m, \tau) \in S\}$, or $N = 0$ if $S = \emptyset$). Thus $B$ is a finite-rank chain map with $B_n(\sigma)$ supported in $Z(V, \lab(\sigma))$ for all $\sigma$.
+
+Finally, for each $i \in I$, the open sets $W_i$ and $X \setminus \cl{V_i}$ cover $X$ (as $\cl{V_i} \subseteq W_i$). Since $B$ vanishes in degrees $n \ge N$ and each $B_n$ has outputs supported in the finite set $S_n$, there exists a single integer $k \ge 0$ such that for every $i \in I$, every $n < N$, and every $\rho \in S_n$, the chain $\sd_n^k(\rho)$ is $(W_i, X \setminus \cl{V_i})$-small. Consider the finite-rank chain map $B^{(k)}_n = \sd_n^k \circ B_n$. Let $\sigma \in \Sim_n(X)$ and $\tau \in \supp(B^{(k)}_n(\sigma))$. Since $\sd_n^k$ preserves support, $\im(\tau) \subseteq Z(V, \lab(\sigma))$. Picking any vertex $u_0 \in \Delta^n$, there exists $i \in \lab(\sigma)$ with $\tau(u_0) \in V_i$. Because $\tau$ is $(W_i, X \setminus \cl{V_i})$-small and $\tau(u_0) \in V_i \subseteq \cl{V_i}$, we must have $\im(\tau) \subseteq W_i$. On the other hand, $i \in \lab(\sigma)$ supplies $v \in \Delta^n$ with $\sigma(v) \in U_i \subseteq W_i$. Hence $(\sigma(v), \tau(v)) \in W_i \times W_i \subseteq D$, showing that $B^{(k)}$ is $D$-controlled.
+\end{proof}
+
+\section{Degreewise finiteness from local contractions}\label{sec:degrees}
+
+In this section, let $R$ be a finite field (we will take $R = \F$). We say that a topological space $X$ has \emph{local contractions} if for every open set $V \subseteq X$ and every $x \in V$, there exists an open neighbourhood $U$ of $x$ with $U \subseteq V$ such that the inclusion $U \hookrightarrow V$ is nullhomotopic.
+
+\begin{lemma}\label{lem:convex-local-contractions}
+Every convex subset $C$ of a real topological vector space $E$ has local contractions.
+\end{lemma}
+
+\begin{proof}
+Let $V \subseteq C$ be open and $x \in V$. Define $F : [0,1] \times C \to C$ by $F(t, y) = (1 - t) y + t x$. By convexity of $C$ and continuity of vector addition and scalar multiplication on $E$, $F$ is well-defined and continuous, with $F(0, y) = y$, $F(1, y) = x$, and $F(t, x) = x$ for all $t \in [0,1]$. Thus $[0,1] \times \{x\} \subseteq F^{-1}(V)$. Since $[0,1]$ is compact and $F^{-1}(V)$ is open, the tube lemma yields an open neighbourhood $U \subseteq C$ of $x$ such that $[0,1] \times U \subseteq F^{-1}(V)$. Then $U \subseteq V$ (taking $t = 0$), and $F|_{[0,1] \times U}$ is a homotopy in $V$ from the inclusion $U \hookrightarrow V$ to the constant map at $x$.
+\end{proof}
+
+For subsets $U, V \subseteq X$ and $n \in \N$, we say that $(U, V)$ has \emph{finite $n$-classes} over $R$ if there exists a finite set $\mathcal{S} \subseteq C_n(X; R)$ such that for every $n$-cycle $c \in C_n(X; R)$ supported in $U$, there exists $b \in C_{n+1}(X; R)$ supported in $V$ with $c + \partial_n b \in \mathcal{S}$.
+
+\begin{lemma}\label{lem:finite-classes-nullhom}
+Let $R$ be a finite field and $U \subseteq V \subseteq X$. If the inclusion $\iota : U \hookrightarrow V$ is nullhomotopic, then $(U, V)$ has finite $n$-classes over $R$ for every $n \in \N$.
+\end{lemma}
+
+\begin{proof}
+Let $\iota \simeq c_p$ in $V$ for some $p \in V$, inducing a chain homotopy $H_k : C_k(U; R) \to C_{k+1}(V; R)$. Let $j_U : U \hookrightarrow X$ and $j_V : V \hookrightarrow X$ be the inclusions. Any $n$-cycle $c \in C_n(X; R)$ supported in $U$ lifts uniquely to an $n$-cycle $a \in C_n(U; R)$ with $(j_U)_n(a) = c$. From the homotopy identity and $\partial_{n-1}(a) = 0$ (when $n > 0$), we obtain
+\[
+  \iota_n(a) \;=\; \partial_n(H_n(a)) + (c_p)_n(a).
+\]
+Setting $b = -(j_V)_{n+1}(H_n(a))$, which is supported in $V$, we get
+\[
+  c + \partial_n b \;=\; (j_V)_n((c_p)_n(a)) \;\in\; \{r \cdot p_p^n : r \in R\}.
+\]
+Since $R$ is finite, $\{r \cdot p_p^n : r \in R\}$ is a finite set of $n$-chains.
+\end{proof}
+
+\begin{lemma}\label{lem:split-cycle}
+Let $U, A, B \subseteq X$ with $A, B$ open and $\cl{U} \subseteq A \cup B$. Then for every $n$-cycle $c \in C_n(X; R)$ supported in $U$, there exist chains $a, b \in C_n(X; R)$ and $y \in C_{n+1}(X; R)$ supported in $A$, $B$, and $U$ respectively, such that $a + b = c + \partial_n y$.
+\end{lemma}
+
+\begin{proof}
+The open sets $A' = A \cup (X \setminus \cl{U})$ and $B' = B \cup (X \setminus \cl{U})$ cover $X$. Choose $k$ so that $d = \sd_n^k(c)$ is $(A', B')$-small. Since $c$ is supported in $U$, so is $d$, whence every simplex in $\supp(d)$ lies in $U \subseteq \cl{U}$ and is therefore $(A, B)$-small. Partitioning $\supp(d)$ into simplices with image in $A$ and the remaining simplices (which have image in $B$) writes $d = a + b$ with $a$ supported in $A$ and $b$ supported in $B$. Putting $y = -T^{(k)}_n(c)$ (supported in $U$), the subdivision homotopy identity on the cycle $c$ yields $a + b = d = c + \partial_n y$.
+\end{proof}
+
+\begin{lemma}\label{lem:finite-with-bd}
+Suppose $(U, V)$ has finite $(n+1)$-classes over $R$, and let $\mathcal{S} \subseteq C_n(X; R)$ be a finite set of $n$-chains. Then there exists a finite set $\mathcal{T} \subseteq C_{n+1}(X; R)$ such that for every $c \in C_{n+1}(X; R)$ supported in $U$ with $\partial_n c \in \mathcal{S}$, there exists $b \in C_{n+2}(X; R)$ supported in $V$ with $c + \partial_{n+1} b \in \mathcal{T}$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{A} \subseteq C_{n+1}(X; R)$ be a finite set witnessing finite $(n+1)$-classes for $(U, V)$. For each $p \in \mathcal{S}$ that arises as $\partial_n r_p$ for some $r_p \in C_{n+1}(X; R)$ supported in $U$, fix one such chain $r_p$; otherwise set $r_p = 0$. Let $\mathcal{T} = \{z + r_p : z \in \mathcal{A},\; p \in \mathcal{S}\}$, which is finite. Given $c$ supported in $U$ with $p = \partial_n c \in \mathcal{S}$, the difference $c - r_p$ is an $(n+1)$-cycle supported in $U$, so there exists $b$ supported in $V$ with $(c - r_p) + \partial_{n+1} b \in \mathcal{A}$, whence $c + \partial_{n+1} b \in \mathcal{T}$.
+\end{proof}
+
+\begin{proposition}\label{prop:finite-classes}
+Let $X$ be a compact Hausdorff space with local contractions and let $R$ be a finite field. Then for every $n \in \N$ and all subsets $U, V \subseteq X$ with $V$ open and $\cl{U} \subseteq V$, the pair $(U, V)$ has finite $n$-classes over $R$.
+\end{proposition}
+
+\begin{proof}
+We proceed by strong induction on $n$. Fix $n \in \N$ and assume the result for all $m < n$. Let $V$ be open and $\cl{U} \subseteq V$. By local contractions, for each $x \in V$ choose an open neighbourhood $W_x \subseteq V$ of $x$ whose inclusion $W_x \hookrightarrow V$ is nullhomotopic. Since $\cl{U}$ is compact, finitely many sets $W_1, \dots, W_r \subseteq V$ cover $\cl{U}$, and each $(W_j, V)$ has finite $n$-classes by \cref{lem:finite-classes-nullhom}.
+
+We prove by induction on $r$ that if $\cl{U} \subseteq \bigcup_{j=1}^r W_j$ where each $W_j \subseteq V$ is open and $(W_j, V)$ has finite $n$-classes, then $(U, V)$ has finite $n$-classes. For $r = 0$, $U = \emptyset$, so $0$ is the only chain supported in $U$ and $\mathcal{S} = \{0\}$ works. For the inductive step from $r - 1$ to $r$, set $T = \bigcup_{j=1}^{r-1} W_j$. Then $\cl{U} \setminus T \subseteq W_r$ is closed. Using normality of $X$ twice, pick open sets $A, P$ with
+\[
+  \cl{U} \setminus T \;\subseteq\; A, \qquad \cl{A} \;\subseteq\; P, \qquad \cl{P} \;\subseteq\; W_r.
+\]
+Then $\cl{U} \setminus A \subseteq T$ is closed; applying normality twice more gives open sets $B, Q$ with
+\[
+  \cl{U} \setminus A \;\subseteq\; B, \qquad \cl{B} \;\subseteq\; Q, \qquad \cl{Q} \;\subseteq\; T.
+\]
+Thus $\cl{U} \subseteq A \cup B$, $U \subseteq V$, $A \subseteq P \subseteq W_r$, $B \subseteq Q \subseteq T$, and $\cl{A \cap B} \subseteq \cl{A} \cap \cl{B} \subseteq P \cap Q$. Since $P \subseteq W_r$, $(P, V)$ has finite $n$-classes; by the inner induction hypothesis on $r - 1$, $(Q, V)$ also has finite $n$-classes.
+
+If $n = 0$, let $\mathcal{S}_P, \mathcal{S}_Q$ witness finite $0$-classes for $(P, V)$ and $(Q, V)$. Given a $0$-chain $c$ supported in $U$, \cref{lem:split-cycle} gives $a, b, y$ supported in $A, B, U$ with $a + b = c + \partial_0 y$; choosing $u, v$ supported in $V$ with $a + \partial_0 u \in \mathcal{S}_P$ and $b + \partial_0 v \in \mathcal{S}_Q$ gives $c + \partial_0(y + u + v) \in \mathcal{S}_P + \mathcal{S}_Q$.
+
+If $n = m + 1$, the outer induction hypothesis on $m < n$ applies to $\cl{A \cap B} \subseteq P \cap Q$ and yields a finite set $\mathcal{F} \subseteq C_m(X; R)$ witnessing finite $m$-classes for $(A \cap B, P \cap Q)$. By \cref{lem:finite-with-bd}, there exist finite sets $\mathcal{S}, \mathcal{T} \subseteq C_{m+1}(X; R)$ for $(P, V)$ with boundary set $\mathcal{F}$ and for $(Q, V)$ with boundary set $-\mathcal{F}$, respectively. Given an $(m+1)$-cycle $c$ supported in $U$, \cref{lem:split-cycle} gives $a, b, y$ supported in $A, B, U$ with $a + b = c + \partial_{m+1} y$. Then $\partial_m a + \partial_m b = \partial_m c + \partial_m \partial_{m+1} y = 0$, so $\partial_m a = -\partial_m b$ is an $m$-cycle supported in $A \cap B$. Pick $w \in C_{m+1}(X; R)$ supported in $P \cap Q$ with $\partial_m(a + w) = \partial_m a + \partial_m w \in \mathcal{F}$. Then $a + w$ is supported in $P$ with boundary in $\mathcal{F}$, and $b - w$ is supported in $Q$ with boundary $-\partial_m(a+w) \in -\mathcal{F}$. Choosing $u, v$ supported in $V$ with $(a + w) + \partial_{m+1} u \in \mathcal{S}$ and $(b - w) + \partial_{m+1} v \in \mathcal{T}$, we obtain
+\[
+  c + \partial_{m+1}(y + u + v) \;=\; \bigl((a + w) + \partial_{m+1} u\bigr) + \bigl((b - w) + \partial_{m+1} v\bigr) \;\in\; \mathcal{S} + \mathcal{T},
+\]
+with $y + u + v$ supported in $V$. Thus $(U, V)$ has finite $(m+1)$-classes.
+\end{proof}
+
+We say that $X$ has \emph{local high-degree vanishing} over $R$ if for all open $U, V \subseteq X$ with $\cl{U} \subseteq V$, there exists $N \in \N$ such that for every $n \ge N$ and every $n$-cycle $c \in C_n(X; R)$ supported in $U$, there exists $b \in C_{n+1}(X; R)$ supported in $V$ with $\partial_n b = c$.
+
+\begin{corollary}\label{cor:rank-from-vanishing}
+Let $X$ be a compact Hausdorff space with local contractions and let $R$ be a finite field. If $X$ has local high-degree vanishing over $R$, then $X$ has local finite total rank over $R$.
+\end{corollary}
+
+\begin{proof}
+Let $U, V \subseteq X$ be open with $\cl{U} \subseteq V$. Choose $N \in \N$ witnessing local high-degree vanishing for $(U, V)$, and for each $n < N$ let $\mathcal{S}_n \subseteq C_n(X; R)$ be a finite set witnessing finite $n$-classes for $(U, V)$ (\cref{prop:finite-classes}). Set
+\[
+  S \;=\; \bigcup_{n=0}^{N-1} \bigcup_{z \in \mathcal{S}_n} \{(n, \sigma) : \sigma \in \supp(z)\},
+\]
+which is finite. Given an $n$-cycle $c$ supported in $U$: if $n < N$, there exists $b$ supported in $V$ with $c + \partial_n b \in \mathcal{S}_n$, whose support lies in $S$; if $n \ge N$, there exists $b$ supported in $V$ with $\partial_n b = c$, so $c + \partial_n(-b) = 0$ is trivially supported in $S$.
+\end{proof}
+
+\section{Reduction to symmetric maps on finite unions of squares}\label{sec:squares}
+
+For a family $(A_i)_{i \in \iota}$ of subsets of a topological space $P$, define its \emph{union of squares}
+\[
+  \Sq(A) \;=\; \bigcup_{i \in \iota} (A_i \times A_i) \;\subseteq\; P \times P.
+\]
+A chain $c \in C_n(P; \F)$ is \emph{$A$-small} if every simplex $\sigma \in \supp(c)$ satisfies $\im(\sigma) \subseteq A_i$ for some $i \in \iota$.
+
+\begin{lemma}\label{lem:small-cycle}
+Let $(A_i)_{i \in \iota}$ be a finite open cover of a space $P$ equipped with closed subsets $(K_i)_{i \in \iota}$ such that $K_i \subseteq A_i$ for all $i \in \iota$ and $\bigcup_{i \in \iota} K_i = P$. Then for every $n$-cycle $c \in C_n(P; \F)$, there exist an $A$-small $n$-cycle $d \in C_n(P; \F)$ and a chain $e \in C_{n+1}(P; \F)$ such that $c = d + \partial_n e$.
+\end{lemma}
+
+\begin{proof}
+For each $i \in \iota$, $A_i$ and $P \setminus K_i$ are open and cover $P$. Since $\iota$ is finite, there exists a single $k \in \N$ such that $d = \sd_n^k(c)$ is $(A_i, P \setminus K_i)$-small for every $i \in \iota$. Clearly $d$ is a cycle, and $c = d + \partial_n(T^{(k)}_n(c))$ by the subdivision homotopy identity. For any $\tau \in \supp(d)$ and any vertex $u_0 \in \Delta^n$, choose $i \in \iota$ with $\tau(u_0) \in K_i$; since $\tau$ is $(A_i, P \setminus K_i)$-small and meets $K_i$, we must have $\im(\tau) \subseteq A_i$.
+\end{proof}
+
+A \emph{continuous mean} on a space $X$ is a continuous map $m : X \times X \to X$ that is idempotent ($m(x,x) = x$) and symmetric ($m(x,y) = m(y,x)$). Every convex subset $C$ of a real topological vector space carries the midpoint mean $m(x,y) = \tfrac{1}{2}x + \tfrac{1}{2}y$.
+
+\begin{proposition}\label{prop:local-vanishing-from-squares}
+Suppose that the following \emph{Square Vanishing Property} holds: for every compact Hausdorff space $P$, every topological space $Y$, every finite open cover $(A_i)_{i \in \iota}$ of $P$, and every continuous symmetric map $m : \Sq(A) \to Y$ with diagonal $g(x) = m(x, x)$, there exists $N \in \N$ such that for every $n \ge N$ and every $A$-small $n$-cycle $c \in C_n(P; \F)$, the pushforward $g_n(c)$ is a boundary in $C_*(Y; \F)$.
+
+Then every compact Hausdorff space $X$ admitting a continuous mean has local high-degree vanishing over $\F$.
+\end{proposition}
+
+\begin{proof}
+Let $m : X \times X \to X$ be a continuous mean, and let $U, V \subseteq X$ be open with $\cl{U} \subseteq V$. Set $P = \cl{U}$, which is compact Hausdorff. For each $x \in P$, $m(x, x) = x \in V$; by continuity of $m$ and normality of $P$, there exist open neighbourhoods $B_x, A_x \subseteq P$ of $x$ with $\cl{B_x} \subseteq A_x$ and $m(A_x \times A_x) \subseteq V$. Compactness of $P$ yields a finite set $\iota \subseteq P$ such that $(B_i)_{i \in \iota}$ covers $P$. Putting $K_i = \cl{B_i}$, we have $K_i \subseteq A_i$, $\bigcup_{i \in \iota} K_i = P$, and $m(\Sq(A)) \subseteq V$.
+
+Let $M : \Sq(A) \to V$ be the restriction of $m$, and let $g : P \hookrightarrow V$ be the inclusion, so $M(x, x) = g(x)$ and $M(x, y) = M(y, x)$. Applying the Square Vanishing Property to $(P, V, (A_i), M, g)$ gives $N \in \N$. Now let $n \ge N$ and let $c \in C_n(X; \F)$ be an $n$-cycle supported in $U$. Lift $c$ to an $n$-cycle $c_P \in C_n(P; \F)$. By \cref{lem:small-cycle}, write $c_P = a + \partial_n e$ with $a \in C_n(P; \F)$ an $A$-small cycle and $e \in C_{n+1}(P; \F)$. By choice of $N$, there exists $b \in C_{n+1}(V; \F)$ with $\partial_n b = g_n(a)$. Pushing $b + g_{n+1}(e)$ into $X$ along $j_V : V \hookrightarrow X$ yields a chain supported in $V$ whose boundary is
+\[
+  (j_V)_n(\partial_n b + \partial_n g_{n+1}(e))
+  \;=\; (j_V)_n(g_n(a) + g_n(\partial_n e))
+  \;=\; (j_V \circ g)_n(c_P) \;=\; c. \qedhere
+\]
+\end{proof}
+
+\section{Bounded external-square splitting for mod-two pair cochains}\label{sec:tate}
+
+We now develop the algebraic machinery needed to prove the Square Vanishing Property. Throughout this section we work over $\F$, so $x + x = 0$ and $x^2 = x$ for all $x \in \F$.
+
+\subsection{Graded complexes and the transposition differential}
+
+A \emph{graded $\F$-complex} $C = (I, \deg, \partial)$ consists of a set of generators $I$, a degree function $\deg : I \to \N$, and a map $\partial : I \to \F^{(I)}$ such that:
+\begin{enumerate}
+  \item whenever $(\partial i)_j \neq 0$, we have $\deg(j) + 1 = \deg(i)$;
+  \item extending $\partial$ linearly to $\F^{(I)} \to \F^{(I)}$, we have $\partial(\partial i) = 0$ for all $i \in I$.
+\end{enumerate}
+A subset $s \subseteq I$ is \emph{closed} (a \emph{patch}) if $i \in s$ and $(\partial i)_j \neq 0$ imply $j \in s$.
+
+For a cochain $f : I \to \F$ and a chain $x \in \F^{(I)}$, write $\langle f, x \rangle = \sum_i x_i f(i) \in \F$. The ordinary coboundary is $(df)(i) = \langle f, \partial i \rangle$, which satisfies $d^2 = 0$. On \emph{pair cochains} $K : I \times I \to \F$, write $(d_1 K)(i, j) = d(K(-, j))(i)$ and $(d_2 K)(i, j) = d(K(i, -))(j)$, and define the ordinary tensor coboundary and the \emph{transposition coboundary} by
+\begin{align*}
+  (\delta_{\mathrm{ord}} K)(i, j) &\;=\; (d_1 K)(i, j) + (d_2 K)(i, j), \\
+  (\delta K)(i, j) &\;=\; (\delta_{\mathrm{ord}} K)(i, j) + K(i, j) + K(j, i).
+\end{align*}
+
+\begin{lemma}\label{lem:tate-basic}
+For all $f, g, t : I \to \F$ and $K : I \times I \to \F$, writing $(f \otimes g)(i, j) = f(i) g(j)$:
+\begin{enumerate}
+  \item $\delta(\delta K) = 0$;
+  \item $\delta(f \otimes g)(i, j) = (df)(i) g(j) + f(i) (dg)(j) + f(i) g(j) + f(j) g(i)$;
+  \item $\delta(t \otimes t + dt \otimes t) = dt \otimes dt$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $d$ commutes between the two variables ($d_1 d_2 K = d_2 d_1 K$ by interchanging finite sums) and $d^2 = 0$, we have $\delta_{\mathrm{ord}}^2 = 0$; moreover, writing $\tau K(i,j) = K(j,i)$, we have $\delta_{\mathrm{ord}}(\tau K) = \tau(\delta_{\mathrm{ord}} K)$ and $(1 + \tau)^2 = 1 + \tau + \tau + 1 = 0$ over $\F$. Thus $\delta^2 = (\delta_{\mathrm{ord}} + 1 + \tau)^2 = 0$, proving~(1). Part~(2) is direct from linearity of $\langle -, \partial i \rangle$. For~(3), applying~(2) to $t \otimes t$ and $dt \otimes t$ and using $d^2 = 0$ gives
+\begin{align*}
+  \delta(t \otimes t + dt \otimes t)(i, j)
+  &\;=\; (dt)(i)t(j) + t(i)(dt)(j) + t(i)t(j) + t(j)t(i) \\
+  &\qquad + 0 + (dt)(i)(dt)(j) + (dt)(i)t(j) + (dt)(j)t(i) \\
+  &\;=\; (dt)(i)(dt)(j). \qedhere
+\end{align*}
+\end{proof}
+
+\begin{definition}[Representations, splitting, and detection]
+Let $\mathcal{Q}$ be a finite set of patches of $C$.
+\begin{itemize}
+  \item Given $r \in \N$, $\Phi : I \times I \to \F$, $f : I \to \F$, and $K : I \times I \to \F$, we say $(f, K)$ \emph{$r$-fits} $\Phi$ on $\mathcal{Q}$ if:
+  \begin{enumerate}
+    \item $f(i) = 0$ whenever $2 \deg(i) > r$;
+    \item $K(i, j) = 0$ whenever $\deg(i) + \deg(j) > r$;
+    \item $(df)(i) = 0$ for all $s \in \mathcal{Q}$ and $i \in s$;
+    \item $\Phi(i, j) = f(i) f(j) + (\delta K)(i, j)$ for all $s \in \mathcal{Q}$ and $i, j \in s$.
+  \end{enumerate}
+  \item We say that $C$ \emph{splits $\mathcal{Q}$ with allowance $b \in \N$}, written $\mathrm{Splits}(\mathcal{Q}, b)$, if for every $q \in \N$ and every $\Phi : I \times I \to \F$ such that $\Phi(i, j) = 0$ whenever $\deg(i) + \deg(j) > q$ and $(\delta \Phi)(i, j) = 0$ for all $s \in \mathcal{Q}$ and $i, j \in s$, there exist $f, K$ that $(q + b)$-fit $\Phi$ on $\mathcal{Q}$.
+  \item Given a family $\mathcal{G}$ of closed patches of $C$, we say that $C$ \emph{detects $\mathcal{G}$}, written $\mathrm{Detects}(\mathcal{G})$, if for every finite subfamily $\mathcal{Q} \subseteq \mathcal{G}$, every $q \in \N$, every $f : I \to \F$ with $f(i) = 0$ for $\deg(i) > q$, and every $K : I \times I \to \F$, if $(df)(i) = 0$ and $f(i) f(j) = (\delta K)(i, j)$ for all $s \in \mathcal{Q}$ and $i, j \in s$, then there exists $t : I \to \F$ such that $f(i) = (dt)(i)$ for all $s \in \mathcal{Q}$ and $i \in s$.
+\end{itemize}
+\end{definition}
+
+\subsection{Single-patch splitting with zero allowance}
+
+Fix a closed patch $s \subseteq I$.
+
+\begin{lemma}[Homogeneous boundary lift]\label{lem:lift}
+There exists a map $h : I \to \F^{(I)}$ such that:
+\begin{enumerate}
+  \item whenever $(h(i))_j \neq 0$, we have $j \in s$ and $\deg(j) = \deg(i) + 1$;
+  \item extending $h$ linearly to $\F^{(I)} \to \F^{(I)}$, $\partial(h(\partial i)) = \partial i$ for all $i \in s$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $D : \F^{(I)} \to \F^{(I)}$ be the linear map defined on generators by $D(e_i) = \partial i$ if $i \in s$ and $D(e_i) = 0$ otherwise. Since $\F$ is a field, $D$ admits a linear right inverse on its image, which extends to a linear map $H : \F^{(I)} \to \F^{(I)}$ satisfying $D(H(D x)) = D x$ for all $x$. Put $a(i) = H(e_i)$, so $D(a(\partial i)) = \partial i$ for all $i \in s$. Define $h(i)$ by filtering $a(i)$ to retain only those generators $j$ with $j \in s$ and $\deg(j) = \deg(i) + 1$. Then~(1) holds by definition. For~(2), fix $i \in s$ and $j \in I$. If $\deg(j) + 1 \neq \deg(i)$, then both $(\partial i)_j = 0$ and $(\partial(h(\partial i)))_j = 0$ by degree counting. If $\deg(j) + 1 = \deg(i)$, then every $l \in \supp(\partial i)$ has $\deg(l) = \deg(j)$, and every $k \in \supp(a(l))$ with $(\partial k)_j \neq 0$ has $\deg(k) = \deg(j) + 1 = \deg(l) + 1$; since $D(e_k) = \partial k$ for $k \in s$ and $0$ otherwise, the coefficient of $j$ in $\partial(h(\partial i))$ equals that in $D(a(\partial i))$, which is $(\partial i)_j$.
+\end{proof}
+
+Fix a lift $h$ for $s$ as in \cref{lem:lift}, and define operators on cochains $f : I \to \F$ by
+\begin{align*}
+  (u f)(i) &\;=\; \langle f, h(i) \rangle, \qquad
+  (r f)(i) \;=\; f(i) + (u(df))(i), \\
+  (p f)(i) &\;=\; f(i) + (d(uf))(i) + (u(df))(i).
+\end{align*}
+On pair cochains $K : I \times I \to \F$, apply $u, r, p$ in the first or second argument (denoted $u_1, u_2, r_1, r_2, p_1, p_2$) and define
+\[
+  rr(K) \;=\; r_1 r_2 K,
+  \qquad
+  pp(K) \;=\; p_1 p_2 K,
+  \qquad
+  ht(K) \;=\; u_1 K + p_1 u_2 K.
+\]
+All of these operators are defined by evaluating against fixed finitely supported chains, so operators in the first variable commute with operators in the second variable (e.g., $r_1 r_2 = r_2 r_1$, $p_1 p_2 = p_2 p_1$, $p_1 d_2 = d_2 p_1$, $u_1 d_2 = d_2 u_1$).
+
+\begin{lemma}\label{lem:lift-identities}
+Let $f : I \to \F$ and $K : I \times I \to \F$, and let $i, j \in s$.
+\begin{enumerate}
+  \item $d(u(df))(i) = (df)(i)$, $(d(rf))(i) = 0$, $(d(pf))(i) = 0$, and $(p(df))(i) = 0$. If $df = 0$ on $s$, then $rf = f$ everywhere.
+  \item Each of $rf(i)$ and $pf(i)$ depends only on values of $f$ at generators $k \in s$ with $\deg(k) = \deg(i)$. Similarly, $ht(K)(i, j)$ depends only on values of $K$ at pairs $(x, y) \in s \times s$ with $\deg(x) + \deg(y) = \deg(i) + \deg(j) + 1$.
+  \item $rr(pp(K)) = pp(K)$ and $\delta(rr(K))(i, j) = rr(K)(i, j) + rr(K)(j, i)$.
+  \item If $\delta K = 0$ on $s \times s$, then $pp(K)(i, j) = pp(K)(j, i)$.
+  \item $\delta_{\mathrm{ord}}(ht(K))(i, j) + ht(\delta_{\mathrm{ord}} K)(i, j) = K(i, j) + pp(K)(i, j)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Dualizing $\partial(h(\partial i)) = \partial i$ gives $d(u(df))(i) = \langle f, \partial(h(\partial i)) \rangle = (df)(i)$. Hence $d(rf)(i) = df(i) + d(u(df))(i) = 0$, $d(pf)(i) = df(i) + 0 + df(i) = 0$, and $p(df)(i) = df(i) + d(u(df))(i) + u(0)(i) = 0$. If $df = 0$ on $s$, then $u(df) = 0$ since $h$ is supported in $s$, so $rf = f$.
+
+(2) We have $(rf)(i) = \langle f, e_i + \partial(h(i)) \rangle$ and $(pf)(i) = \langle f, e_i + h(\partial i) + \partial(h(i)) \rangle$. Since $s$ is closed and $h$ raises degree by $1$ inside $s$ while $\partial$ lowers degree by $1$ inside $s$, every generator in $e_i + h(\partial i) + \partial(h(i))$ lies in $s$ and has degree $\deg(i)$. Likewise, $u_1 K(i, j)$ uses $x \in s$ with $\deg(x) = \deg(i) + 1$ and $y = j$, while $p_1 u_2 K(i, j)$ uses $x \in s$ with $\deg(x) = \deg(i)$ and $y \in s$ with $\deg(y) = \deg(j) + 1$.
+
+(3) Since $d_1(pp(K)) = 0$ and $d_2(pp(K)) = 0$ on $s \times s$ by~(1), $r_1$ and $r_2$ fix $pp(K)$, so $rr(pp(K)) = pp(K)$. Similarly, $d_1(rr(K))(i, j) = d_2(rr(K))(i, j) = 0$, leaving $\delta(rr(K))(i, j) = rr(K)(i, j) + rr(K)(j, i)$.
+
+(4) Applying $pp$ to $\delta K = d_1 K + d_2 K + K + \tau K$, which vanishes on $s \times s$, kills $d_1 K$ and $d_2 K$ (since $p_1 d_1 = 0$ and $p_2 d_2 = 0$ on $s$), and $pp(\tau K)(i, j) = pp(K)(j, i)$ by $p_1 p_2 = p_2 p_1$. Hence $pp(K)(i, j) + pp(K)(j, i) = 0$, so $pp(K)(i, j) = pp(K)(j, i)$.
+
+(5) Using $d_1 p_1 = 0$, $p_1 d_1 = 0$, and commutativity of operators in different variables, we compute at $(i, j)$:
+\begin{align*}
+  \delta_{\mathrm{ord}}(ht(K))
+  &\;=\; d_1 u_1 K + d_1 p_1 u_2 K + d_2 u_1 K + d_2 p_1 u_2 K
+  \;=\; d_1 u_1 K + u_1 d_2 K + p_1 d_2 u_2 K, \\
+  ht(\delta_{\mathrm{ord}} K)
+  &\;=\; u_1 d_1 K + u_1 d_2 K + p_1 u_2 d_1 K + p_1 u_2 d_2 K
+  \;=\; u_1 d_1 K + u_1 d_2 K + 0 + p_1 u_2 d_2 K.
+\end{align*}
+Adding these two lines cancels $u_1 d_2 K$ and yields
+\[
+  (d_1 u_1 + u_1 d_1) K + p_1 (d_2 u_2 + u_2 d_2) K
+  \;=\; (K + p_1 K) + p_1 (K + p_2 K)
+  \;=\; K + pp(K). \qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:splits-singleton}
+For every closed patch $s \subseteq I$, $\mathrm{Splits}(\{s\}, 0)$ holds.
+\end{proposition}
+
+\begin{proof}
+Fix a lift $h$ for $s$. First, let $\Phi : I \times I \to \F$ satisfy $\Phi(i, j) = 0$ for $\deg(i) + \deg(j) > q$ and $\delta \Phi = 0$ on $s \times s$. We claim there exist $f, K$ such that $f(i) = 0$ for $2 \deg(i) > q$, $K(i, j) = 0$ for $\deg(i) + \deg(j) > q$, $df = 0$ on $s$, and $pp(\Phi)(i, j) = f(i) f(j) + (\delta K)(i, j)$ for all $i, j \in s$.
+
+Indeed, by \cref{lem:lift-identities}(4), $A = pp(\Phi)$ is symmetric on $s \times s$. Fix a well-ordering $\prec$ on $I$, and define
+\[
+  K_0(i, j) \;=\; \begin{cases} A(i, j) + A(i, i) A(j, j) & \text{if } i \prec j, \\ 0 & \text{otherwise.} \end{cases}
+\]
+Since $x^2 = x$ in $\F$ and $A$ is symmetric on $s \times s$, we have $A(i, j) = A(i, i) A(j, j) + K_0(i, j) + K_0(j, i)$ for all $i, j \in s$ (checking the three cases $i \prec j$, $i = j$, $j \prec i$). Put $f_0(x) = A(x, x)$, let $f = \mathbf{1}_s \cdot r(f_0)$, and let $K = \mathbf{1}_{s \times s} \cdot rr(K_0)$. By \cref{lem:lift-identities}(2), $A(x, y) = 0$ on $s \times s$ whenever $\deg(x) + \deg(y) > q$; hence $f(i) = 0$ for $2 \deg(i) > q$ and $K(i, j) = 0$ for $\deg(i) + \deg(j) > q$ (as $K_0(x, y) = 0$ whenever $A(x, y) = 0$ and $A(x, x) A(y, y) = 0$). By \cref{lem:lift-identities}(1), $df = d(r f_0) = 0$ on $s$. Finally, applying $rr$ to $A = f_0 \otimes f_0 + K_0 + \tau K_0$ on $s \times s$ and using \cref{lem:lift-identities}(3) together with $rr(f_0 \otimes f_0) = r(f_0) \otimes r(f_0)$ gives
+\[
+  pp(\Phi)(i, j) \;=\; rr(A)(i, j) \;=\; f(i) f(j) + rr(K_0)(i, j) + rr(K_0)(j, i) \;=\; f(i) f(j) + (\delta K)(i, j)
+\]
+for all $i, j \in s$, proving the claim.
+
+We now prove by induction on $n \in \N$ that if $\Psi : I \times I \to \F$ satisfies $\delta \Psi = 0$ on $s \times s$, $\Psi(i, j) = 0$ for $\deg(i) + \deg(j) > q$, and $\Psi(i, j) = 0$ for $\deg(i) + \deg(j) \ge n$, then there exist $a, M$ that $q$-fit $\Psi$ on $\{s\}$. For $n = 0$, $\Psi = 0$ and $(0, 0)$ works.
+
+For $n \to n + 1$, suppose $\Psi$ vanishes in total degree $\ge n + 1$ and in total degree $> q$. By the claim above, choose $f, K$ with $f(i) = 0$ for $2 \deg(i) > q$, $K(i, j) = 0$ for $\deg(i) + \deg(j) > q$, $df = 0$ on $s$, and $pp(\Psi) = f \otimes f + \delta K$ on $s \times s$. Put $T = \mathbf{1}_{s \times s} \cdot ht(\Psi)$, $M_1 = K + T$, and
+\[
+  \Gamma(i, j) \;=\; \mathbf{1}_{s \times s}(i, j) \cdot \bigl(\Psi(i, j) + f(i) f(j) + (\delta M_1)(i, j)\bigr).
+\]
+By \cref{lem:tate-basic}, $\delta \Gamma = 0$ on $s \times s$ (as $\delta(f \otimes f) = 0$ on $s \times s$ since $df = 0$ on $s$). By \cref{lem:lift-identities}(2), $T(i, j) = 0$ whenever $\deg(i) + \deg(j) > q$, so $M_1(i, j) = 0$ for $\deg(i) + \deg(j) > q$. Moreover, for any $i, j \in s$ such that $\Psi$ vanishes in all total degrees strictly greater than $\deg(i) + \deg(j)$ (which holds whenever $\deg(i) + \deg(j) \ge n$ or $\deg(i) + \deg(j) > q$), \cref{lem:lift-identities}(2) gives $ht(\Psi)(i, j) = ht(\Psi)(j, i) = 0$ and $ht(\delta_{\mathrm{ord}} \Psi)(i, j) = 0$ (since on $s \times s$ in total degree $> \deg(i) + \deg(j)$ we have $\delta_{\mathrm{ord}} \Psi(x, y) = \Psi(x, y) + \Psi(y, x) = 0$). Hence \cref{lem:lift-identities}(5) gives
+\[
+  (\delta T)(i, j) \;=\; \delta_{\mathrm{ord}}(ht(\Psi))(i, j) \;=\; \Psi(i, j) + pp(\Psi)(i, j),
+\]
+so $\Gamma(i, j) = \Psi(i, j) + f(i) f(j) + (\delta K)(i, j) + \Psi(i, j) + pp(\Psi)(i, j) = 0$.
+
+Thus $\Gamma$ vanishes in total degree $\ge n$ and in total degree $> q$. By the induction hypothesis, there exist $g, L$ that $q$-fit $\Gamma$ on $\{s\}$. Setting $a = f + g$ and $M = M_1 + L + f \otimes g$, we check that $(a, M)$ $q$-fits $\Psi$ on $\{s\}$: $a(i) = 0$ for $2 \deg(i) > q$; $M(i, j) = 0$ for $\deg(i) + \deg(j) > q$ (since if $\deg(i) + \deg(j) > q$ then either $2 \deg(i) > q$ or $2 \deg(j) > q$, killing $f(i) g(j)$); $da = df + dg = 0$ on $s$; and on $s \times s$, using \cref{lem:tate-basic}(2) and $df = dg = 0$,
+\[
+  a(i) a(j) + (\delta M)(i, j)
+  \;=\; f(i) f(j) + g(i) g(j) + (\delta M_1)(i, j) + (\delta L)(i, j)
+  \;=\; \Psi(i, j).
+\]
+Applying this induction with $n = q + 1$ yields $\mathrm{Splits}(\{s\}, 0)$.
+\end{proof}
+
+\subsection{Gluing across a finite family of patches}
+
+We next show how to modify representatives by coboundaries and glue them over overlaps.
+
+\begin{lemma}\label{lem:fits-adjust}
+Suppose $(f, K)$ $r$-fits $\Phi$ on $\mathcal{Q}$.
+\begin{enumerate}
+  \item For any $t : I \to \F$ such that $t(i) = 0$ whenever $2(\deg(i) + 1) > r$, the pair $(f + dt, K')$, where
+  \[
+    K'(i, j) \;=\; K(i, j) + t(i) t(j) + (dt)(i) t(j) + f(i) (dt)(j),
+  \]
+  also $r$-fits $\Phi$ on $\mathcal{Q}$.
+  \item For any $L : I \times I \to \F$ such that $L(i, j) = 0$ whenever $\deg(i) + \deg(j) + 1 > r$, the pair $(f, K + \delta L)$ also $r$-fits $\Phi$ on $\mathcal{Q}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $2 \deg(i) > r$, then every $j \in \supp(\partial i)$ has $2(\deg(j) + 1) = 2 \deg(i) > r$, so $t(j) = 0$, whence $(dt)(i) = 0$ and $(f + dt)(i) = 0$. If $\deg(i) + \deg(j) > r$, then either $2 \deg(i) > r$ (so $f(i) = (dt)(i) = t(i) = 0$) or $2 \deg(j) > r$ (so $t(j) = (dt)(j) = 0$); in either case $K'(i, j) = 0$. Clearly $d(f + dt) = df = 0$ on $\mathcal{Q}$. On each $s \in \mathcal{Q}$ and $i, j \in s$, \cref{lem:tate-basic}(2)--(3) and $df = 0$, $d^2 = 0$ give
+\[
+  (\delta K')(i, j) \;=\; (\delta K)(i, j) + (dt)(i)(dt)(j) + f(i)(dt)(j) + f(j)(dt)(i),
+\]
+so $(f + dt)(i)(f + dt)(j) + (\delta K')(i, j) = f(i) f(j) + (\delta K)(i, j) = \Phi(i, j)$.
+
+(2) If $\deg(i) + \deg(j) > r$, then every $x \in \supp(\partial i)$ has $\deg(x) + \deg(j) + 1 = \deg(i) + \deg(j) > r$, so $L(x, j) = 0$; similarly $L(i, y) = 0$ for $y \in \supp(\partial j)$, and $L(i, j) = L(j, i) = 0$, whence $(\delta L)(i, j) = 0$. Finally $\delta(K + \delta L) = \delta K$ by \cref{lem:tate-basic}(1).
+\end{proof}
+
+\begin{theorem}[Bounded external-square splitting]\label{thm:exists-splits}
+Let $C = (I, \deg, \partial)$ be a graded $\F$-complex, and let $\mathcal{G}$ be a family of closed patches of $C$ closed under finite intersection such that $\mathrm{Detects}(\mathcal{G})$ holds. Then for every finite set $\mathcal{Q} \subseteq \mathcal{G}$, there exists $b \in \N$ such that $\mathrm{Splits}(\mathcal{Q}, b)$ holds.
+\end{theorem}
+
+\begin{proof}
+We induct on $|\mathcal{Q}|$. For $\mathcal{Q} = \emptyset$, $\mathrm{Splits}(\emptyset, 0)$ holds trivially with $f = 0$, $K = 0$. Now suppose $\mathcal{Q} = \mathcal{A} \cup \{s\}$ with $s \notin \mathcal{A}$, and let $\mathcal{P} = \{t \cap s : t \in \mathcal{A}\}$. Since $|\mathcal{A}| < |\mathcal{Q}|$, $|\mathcal{P}| \le |\mathcal{A}| < |\mathcal{Q}|$, and every member of $\mathcal{P}$ lies in $\mathcal{G}$, the induction hypothesis supplies $r, u \in \N$ such that $\mathrm{Splits}(\mathcal{A}, r)$ and $\mathrm{Splits}(\mathcal{P}, u)$ hold, while \cref{prop:splits-singleton} gives $\mathrm{Splits}(\{s\}, 0)$. We show that $\mathrm{Splits}(\mathcal{Q}, r + u + 2)$ holds.
+
+Let $\Phi : I \times I \to \F$ satisfy $\Phi(i, j) = 0$ for $\deg(i) + \deg(j) > q$ and $\delta \Phi = 0$ on each patch in $\mathcal{Q}$. Applying $\mathrm{Splits}(\mathcal{A}, r)$ and $\mathrm{Splits}(\{s\}, 0)$ yields pairs $(f, K)$ that $(q + r)$-fit $\Phi$ on $\mathcal{A}$ and $(g, L)$ that $q$-fit (hence $(q + r)$-fit) $\Phi$ on $\{s\}$.
+
+\emph{Step 1 (Matching the cocycles on $\mathcal{P}$).} Put $M = K + L + f \otimes g$. For every $p = t \cap s \in \mathcal{P}$ and all $i, j \in p$, we have $d(f + g)(i) = 0$ and, by \cref{lem:tate-basic}(2),
+\[
+  (f + g)(i)(f + g)(j) \;=\; f(i) f(j) + g(i) g(j) + f(i) g(j) + f(j) g(i) \;=\; (\delta M)(i, j).
+\]
+Moreover, $(f + g)(i) = 0$ whenever $\deg(i) > q + r$ (as $2 \deg(i) > q + r$). By $\mathrm{Detects}(\mathcal{G})$, there exists $t_0 : I \to \F$ such that $(f + g)(i) = (dt_0)(i)$ on every $p \in \mathcal{P}$. Truncate $t_0$ to $t'(i) = t_0(i)$ if $2(\deg(i) + 1) \le q + r$ and $t'(i) = 0$ otherwise. By \cref{lem:fits-adjust}(1), adjusting $(f, K)$ by $t'$ produces $(f', K')$ that $(q + r)$-fits $\Phi$ on $\mathcal{A}$. For any $p \in \mathcal{P}$ and $i \in p$: if $2 \deg(i) > q + r$, then $f'(i) = 0 = g(i)$; if $2 \deg(i) \le q + r$, then every $j \in \supp(\partial i)$ satisfies $2(\deg(j) + 1) = 2 \deg(i) \le q + r$, so $(dt')(i) = (dt_0)(i) = f(i) + g(i)$ and hence $f'(i) = g(i)$.
+
+\emph{Step 2 (Matching the primitives on $\mathcal{P}$).} On every $p = t \cap s \in \mathcal{P}$ and all $i, j \in p$, since $f' = g$ on $p$ and both $(f', K')$ and $(g, L)$ represent $\Phi$, we have $\delta(K' + L)(i, j) = 0$. Moreover, $(K' + L)(i, j) = 0$ whenever $\deg(i) + \deg(j) > q + r$. Applying $\mathrm{Splits}(\mathcal{P}, u)$ to $K' + L$ yields $(t_1, M_1)$ that $(q + r + u)$-fits $K' + L$ on $\mathcal{P}$. In particular, $t_1(i) = 0$ for $2(\deg(i) + 1) > q + r + u + 2$ and $M_1(i, j) = 0$ for $\deg(i) + \deg(j) + 1 > q + r + u + 2$. Viewing $(f', K')$ as $(q + r + u + 2)$-fitting $\Phi$ on $\mathcal{A}$, apply \cref{lem:fits-adjust}(1) with $t_1$ and then \cref{lem:fits-adjust}(2) with $M_1$ to obtain $(f'', K'')$ that $(q + r + u + 2)$-fits $\Phi$ on $\mathcal{A}$. On every $p \in \mathcal{P}$, since $dt_1 = 0$ on $p$, we have $f'' = f' + dt_1 = f' = g$ on $p$, and for $i, j \in p$,
+\[
+  K''(i, j) \;=\; K'(i, j) + t_1(i) t_1(j) + (\delta M_1)(i, j) \;=\; K'(i, j) + (K'(i, j) + L(i, j)) \;=\; L(i, j).
+\]
+
+\emph{Step 3 (Joining).} Define $F(i) = g(i)$ if $i \in s$ and $F(i) = f''(i)$ otherwise, and define $N(i, j) = L(i, j)$ if $i, j \in s$ and $N(i, j) = K''(i, j)$ otherwise. Because every patch in $\mathcal{Q}$ is closed and $(f'', K'')$ agrees with $(g, L)$ on every overlap $t \cap s$ ($t \in \mathcal{A}$), $(F, N)$ agrees with $(g, L)$ on $s$ and with $(f'', K'')$ on every $t \in \mathcal{A}$. Therefore $(F, N)$ $(q + r + u + 2)$-fits $\Phi$ on $\mathcal{Q}$.
+\end{proof}
+
+\section{The mod-two higher diagonal and the Square Vanishing Theorem}\label{sec:higher-diag}
+
+We now construct the mod-two higher diagonal on ordered simplices, prove that the ungraded singular chain complex detects singular patches, and deduce the Square Vanishing Property.
+
+\subsection{The higher diagonal on ordered tuples}
+
+For any set $\alpha$, let $\Face(\alpha)$ be the set of nonempty finite ordered tuples of elements of $\alpha$, generated inductively by vertices $[v]$ ($v \in \alpha$, of dimension $0$) and cones $v \star s$ ($v \in \alpha$, $s \in \Face(\alpha)$, of dimension $\dim(v \star s) = \dim(s) + 1$). Let $\head([v]) = v$ and $\head(v \star s) = v$. For any set $J$, write $C(J) = \F^{(J)}$.
+
+On $C(\Face(\alpha))$, define linear operators:
+\begin{itemize}
+  \item \emph{coning}: $v \star c$ extends $s \mapsto v \star s$;
+  \item \emph{apex projection}: $\mathrm{apex}_v([w]) = [v]$ and $\mathrm{apex}_v(w \star s) = 0$;
+  \item \emph{boundary}: $\partial([v]) = 0$ and $\partial(v \star s) = s + v \star \partial s + \mathrm{apex}_v(s)$.
+\end{itemize}
+One checks immediately by induction on $\dim(s)$ that for any tuple $s = (v_0, \dots, v_{n+1})$, $\partial s = \sum_{i=0}^{n+1} (v_0, \dots, \widehat{v_i}, \dots, v_{n+1})$ over $\F$, that $\partial(v \star c) = c + v \star \partial c + \mathrm{apex}_v(c)$, that $\mathrm{apex}_v(\partial s) = 0$, and that $\partial^2 = 0$.
+
+On $C(\Face(\alpha) \times \Face(\alpha))$, define the transposition boundary $\delta$, the coning step $\mathrm{step}_v$, and the left/right projections $\pi_L, \pi_R : C(\Face(\alpha) \times \Face(\alpha)) \to C(\Face(\alpha))$ on generators by
+\begin{align*}
+  \delta(a, b) &\;=\; (\partial a, b) + (a, \partial b) + (a, b) + (b, a), \\
+  \mathrm{step}_v(a, b) &\;=\; (v \star a, b) + (v \star b, v \star a), \\
+  \pi_R(a, b) &\;=\; \begin{cases} b & \text{if } \dim(a) = 0, \\ 0 & \text{otherwise,} \end{cases}
+  \qquad
+  \pi_L(a, b) \;=\; \begin{cases} a & \text{if } \dim(b) = 0, \\ 0 & \text{otherwise.} \end{cases}
+\end{align*}
+Define the \emph{mod-two higher diagonal} $\Delta : C(\Face(\alpha)) \to C(\Face(\alpha) \times \Face(\alpha))$ recursively on generators by
+\[
+  \Delta([v]) \;=\; ([v], [v]),
+  \qquad
+  \Delta(v \star s) \;=\; ([v], v \star s) + \mathrm{step}_v(\Delta(s)).
+\]
+
+\begin{lemma}\label{lem:higher-diag}
+For every $s \in \Face(\alpha)$ and every function $\varphi : \alpha \to \beta$:
+\begin{enumerate}
+  \item $\pi_R(\Delta(s)) = s$ and $\pi_L(\Delta(s)) = s$;
+  \item $\delta(\Delta(s)) = \Delta(\partial s)$;
+  \item $\Delta(s) = (s, s) + d$, where every pair $(a, b) \in \supp(d)$ consists of ordered subfaces $a, b$ of $s$ satisfying $\dim(a) + \dim(b) \ge \dim(s)$ and $\min(\dim(a), \dim(b)) < \dim(s)$;
+  \item $(\varphi_\# \times \varphi_\#)(\Delta(s)) = \Delta(\varphi_\#(s))$, where $\varphi_\#$ applies $\varphi$ to each vertex.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Directly from the definitions, $\pi_R(\mathrm{step}_v(c)) = 0$ and $\pi_L(\mathrm{step}_v(c)) = v \star \pi_L(c)$. Thus $\pi_R(\Delta([v])) = [v]$ and $\pi_R(\Delta(v \star s)) = \pi_R([v], v \star s) + 0 = v \star s$; similarly, $\pi_L(\Delta([v])) = [v]$ and by induction $\pi_L(\Delta(v \star s)) = 0 + v \star \pi_L(\Delta(s)) = v \star s$.
+
+(2) We first verify on every generator $(a, b)$ that
+\begin{equation}\label{eq:delta-step}
+  \delta(\mathrm{step}_v(a, b)) + \mathrm{step}_v(\delta(a, b))
+  \;=\; (a, b) + ([v], \pi_R(a, b)) + ([v], v \star \pi_L(a, b)) + (v \star \pi_R(a, b), [v]).
+\end{equation}
+Expanding the left-hand side using $\partial(v \star x) = x + v \star \partial x + \mathrm{apex}_v(x)$ gives
+\begin{align*}
+  \delta(\mathrm{step}_v(a, b))
+  &\;=\; (a + v \star \partial a + \mathrm{apex}_v(a),\, b) + (v \star a, \partial b) + (v \star a, b) + (b, v \star a) \\
+  &\quad + (b + v \star \partial b + \mathrm{apex}_v(b),\, v \star a) + (v \star b,\, a + v \star \partial a + \mathrm{apex}_v(a)) \\
+  &\quad + (v \star b, v \star a) + (v \star a, v \star b), \\
+  \mathrm{step}_v(\delta(a, b))
+  &\;=\; (v \star \partial a, b) + (v \star b, v \star \partial a) + (v \star a, \partial b) + (v \star \partial b, v \star a) \\
+  &\quad + (v \star a, b) + (v \star b, v \star a) + (v \star b, a) + (v \star a, v \star b).
+\end{align*}
+Adding the two lines over $\F$, all terms cancel except $(a, b) + (\mathrm{apex}_v(a), b) + (\mathrm{apex}_v(b), v \star a) + (v \star b, \mathrm{apex}_v(a))$. Checking the four cases of whether $a, b$ are vertices or cones shows that this equals the right-hand side of~\eqref{eq:delta-step} (noting $(b, v \star a)$ also cancels with $(b, v \star a)$).
+
+Now induct on $s$. For $s = [v]$, $\delta([v], [v]) = ([v], [v]) + ([v], [v]) = 0 = \Delta(\partial[v])$. For $v \star s$, applying~\eqref{eq:delta-step} to $c = \Delta(s)$ and using the induction hypothesis $\delta(\Delta(s)) = \Delta(\partial s)$ together with~(1) yields
+\[
+  \delta(\mathrm{step}_v(\Delta(s))) \;=\; \mathrm{step}_v(\Delta(\partial s)) + \Delta(s) + ([v], s) + ([v], v \star s) + (v \star s, [v]).
+\]
+Meanwhile, $\delta([v], v \star s) = ([v], s + v \star \partial s + \mathrm{apex}_v(s)) + ([v], v \star s) + (v \star s, [v])$. Adding these two identities cancels $([v], s)$, $([v], v \star s)$, and $(v \star s, [v])$, leaving
+\[
+  \delta(\Delta(v \star s))
+  \;=\; \Delta(s) + \bigl(([v], v \star \partial s) + \mathrm{step}_v(\Delta(\partial s))\bigr) + ([v], \mathrm{apex}_v(s))
+  \;=\; \Delta(\partial(v \star s)),
+\]
+since $\Delta(v \star c) = ([v], v \star c) + \mathrm{step}_v(\Delta(c))$ and $\Delta(\mathrm{apex}_v(s)) = ([v], \mathrm{apex}_v(s))$.
+
+(3) Induct on $s$. For $s = [v]$, $d = 0$. If $\Delta(s) = (s, s) + d$ with $d$ satisfying the property for $s$, then
+\[
+  \Delta(v \star s) \;=\; (v \star s, v \star s) + ([v], v \star s) + (v \star s, s) + \mathrm{step}_v(d).
+\]
+Each term $([v], v \star s)$, $(v \star s, s)$, and $(v \star a, b)$ or $(v \star b, v \star a)$ for $(a, b) \in \supp(d)$ consists of subfaces of $v \star s$ with dimension sum at least $\dim(s) + 1 = \dim(v \star s)$ and at least one factor of dimension strictly less than $\dim(v \star s)$.
+
+(4) Immediate by induction on $s$, as $(\varphi_\# \times \varphi_\#) \circ \mathrm{step}_v = \mathrm{step}_{\varphi(v)} \circ (\varphi_\# \times \varphi_\#)$.
+\end{proof}
+
+\subsection{Ungraded singular complex and detection}
+
+For a topological space $X$, let $\mathrm{Sx}(X) = \bigsqcup_{n \ge 0} \Sim_n(X)$ with $\deg(n, \sigma) = n$. For any tuple $s = (v_0, \dots, v_m) \in \Face(\{0, \dots, n\})$ and $\sigma \in \Sim_n(X)$, let $\mathrm{ev}_\sigma(s) = (m, \sigma \circ \alpha_s) \in \mathrm{Sx}(X)$, where $\alpha_s : \Delta^m \to \Delta^n$ is the affine map sending the $k$-th vertex to $v_k$. Let $\mathrm{top}_n = (0, 1, \dots, n) \in \Face(\{0, \dots, n\})$. Then $\partial(n, \sigma) = (\mathrm{ev}_\sigma)_\#(\partial \mathrm{top}_n)$ agrees with the mod-two singular boundary (and is $0$ for $n = 0$), making $\mathrm{Sing}(X) = (\mathrm{Sx}(X), \deg, \partial)$ a graded $\F$-complex.
+
+For any subset $U \subseteq X$, the \emph{singular patch} $\patch(U) = \{(n, \sigma) \in \mathrm{Sx}(X) : \im(\sigma) \subseteq U\}$ is closed in $\mathrm{Sing}(X)$, and $\patch(U) \cap \patch(V) = \patch(U \cap V)$. Let $\mathcal{G}_X = \{\patch(U) : U \subseteq X\}$.
+
+Define the singular higher diagonal $D : \mathrm{Sx}(X) \to C(\mathrm{Sx}(X) \times \mathrm{Sx}(X))$ by $D(n, \sigma) = (\mathrm{ev}_\sigma \times \mathrm{ev}_\sigma)_\#(\Delta(\mathrm{top}_n))$, and for any pair cochain $K : \mathrm{Sx}(X) \times \mathrm{Sx}(X) \to \F$, define its pullback $\pull(K) : \mathrm{Sx}(X) \to \F$ by
+\[
+  \pull(K)(i) \;=\; \langle K, D(i) \rangle.
+\]
+
+\begin{lemma}\label{lem:pull-props}
+For every $K : \mathrm{Sx}(X) \times \mathrm{Sx}(X) \to \F$, $f : \mathrm{Sx}(X) \to \F$, and $i = (n, \sigma) \in \patch(U)$:
+\begin{enumerate}
+  \item $\pull(\delta K)(i) = d(\pull(K))(i)$;
+  \item $\pull(K)(i)$ depends only on the values of $K$ on $\patch(U) \times \patch(U)$;
+  \item if $f(j) = 0$ for all $j \in \patch(U)$ with $\deg(j) < n$, then $\pull(f \otimes f)(i) = f(i)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows from \cref{lem:higher-diag}(2) and naturality \cref{lem:higher-diag}(4) (which gives $\partial(\mathrm{ev}_\sigma(s)) = (\mathrm{ev}_\sigma)_\#(\partial s)$ and $D(\mathrm{ev}_\sigma(s)) = (\mathrm{ev}_\sigma \times \mathrm{ev}_\sigma)_\#(\Delta(s))$). Part~(2) holds because $\mathrm{ev}_\sigma(s) \in \patch(U)$ for every $s \in \Face(\{0,\dots,n\})$. For~(3), by \cref{lem:higher-diag}(3), $D(i) = (i, i) + (\mathrm{ev}_\sigma \times \mathrm{ev}_\sigma)_\#(d)$ where every pair in $d$ has a factor of dimension $< n$, so $(f \otimes f)$ vanishes on $(\mathrm{ev}_\sigma \times \mathrm{ev}_\sigma)_\#(d)$ and $\pull(f \otimes f)(i) = f(i)^2 = f(i)$.
+\end{proof}
+
+\begin{proposition}[Detection for singular patches]\label{prop:detects}
+Let $\mathcal{Q} \subseteq \mathcal{G}_X$ be a finite family of singular patches, let $f, L : \mathrm{Sx}(X) \to \F$ satisfy $df = 0$ on every $s \in \mathcal{Q}$, and let $n \in \N$.
+\begin{enumerate}
+  \item If $\pull(f \otimes f)(i) = (dL)(i)$ for all $s \in \mathcal{Q}$ and all $i \in s$ with $\deg(i) < n$, then there exists $t : \mathrm{Sx}(X) \to \F$ such that $f(i) = (dt)(i)$ for all $s \in \mathcal{Q}$ and all $i \in s$ with $\deg(i) < n$.
+  \item If moreover $f(i) = 0$ for all $i$ with $\deg(i) \ge n$, then there exists $t' : \mathrm{Sx}(X) \to \F$ such that $f(i) = (dt')(i)$ for all $s \in \mathcal{Q}$ and all $i \in s$.
+\end{enumerate}
+In particular, $\mathrm{Sing}(X)$ satisfies $\mathrm{Detects}(\mathcal{G}_X)$, and hence every finite family $\mathcal{Q} \subseteq \mathcal{G}_X$ satisfies $\mathrm{Splits}(\mathcal{Q}, b)$ for some $b \in \N$.
+\end{proposition}
+
+\begin{proof}
+(1) Induct on $n$. For $n = 0$ the statement is vacuous ($t = 0$). For $n \to n + 1$, the induction hypothesis gives $t$ such that $f' = f + dt$ vanishes on every $s \in \mathcal{Q}$ in all degrees $< n$. Let $\mathrm{corr}(f, t) = t \otimes t + dt \otimes t + f \otimes dt$, so by \cref{lem:tate-basic}(2)--(3), $f' \otimes f' = f \otimes f + \delta(\mathrm{corr}(f, t))$ on each $s \times s$ ($s \in \mathcal{Q}$). Put $t_{\mathrm{new}} = t + L + \pull(\mathrm{corr}(f, t))$. For any $s \in \mathcal{Q}$ and $i \in s$ with $\deg(i) \le n$, \cref{lem:pull-props}(3) gives $\pull(f' \otimes f')(i) = f'(i)$, while \cref{lem:pull-props}(1)--(2) give
+\[
+  f'(i) \;=\; \pull(f \otimes f)(i) + d(\pull(\mathrm{corr}(f, t)))(i) \;=\; d(L + \pull(\mathrm{corr}(f, t)))(i).
+\]
+Adding $(dt)(i)$ to both sides gives $f(i) = (dt_{\mathrm{new}})(i)$.
+
+(2) Take $t$ from~(1) and truncate: $t'(i) = t(i)$ if $\deg(i) + 1 < n$, and $t'(i) = 0$ otherwise. For $i \in s$ with $\deg(i) < n$, every $j \in \supp(\partial i)$ has $\deg(j) + 1 = \deg(i) < n$, so $(dt')(i) = (dt)(i) = f(i)$; for $\deg(i) \ge n$, every $j \in \supp(\partial i)$ has $\deg(j) + 1 \ge n$, so $(dt')(i) = 0 = f(i)$.
+
+Finally, if $f$ vanishes above degree $q$ and $f \otimes f = \delta K$ on $\mathcal{Q}$, then $\pull(f \otimes f) = d(\pull(K))$ on $\mathcal{Q}$ by \cref{lem:pull-props}(1)--(2), so~(2) with $n = q + 1$ yields $\mathrm{Detects}(\mathcal{G}_X)$. \cref{thm:exists-splits} then supplies $b \in \N$ with $\mathrm{Splits}(\mathcal{Q}, b)$.
+\end{proof}
+
+\subsection{Symmetric product chains and the diagonal homotopy}
+
+For sets $\alpha, \beta$, consider the tensor boundary $\partial_\otimes(s, t) = (\partial s, t) + (s, \partial t)$ on $\Face(\alpha) \times \Face(\beta)$, which lowers $\dim(s) + \dim(t)$ by $1$ and satisfies $\partial_\otimes^2 = 0$. Define the \emph{product chain} $\pr : \Face(\alpha) \times \Face(\beta) \to C(\Face(\alpha \times \beta))$ recursively on $\dim(s) + \dim(t)$ by
+\[
+  \pr(s, t) \;=\; \begin{cases}
+    [(\head(s), \head(t))] & \text{if } \dim(s) + \dim(t) = 0, \\
+    (\head(s), \head(t)) \star \pr(\partial_\otimes(s, t)) & \text{if } \dim(s) + \dim(t) > 0,
+  \end{cases}
+\]
+extending $\pr$ linearly to $C(\Face(\alpha) \times \Face(\beta))$.
+
+\begin{lemma}\label{lem:product}
+For all $s \in \Face(\alpha)$, $t \in \Face(\beta)$, and maps $\varphi : \alpha \to \gamma$, $\psi : \beta \to \delta$:
+\begin{enumerate}
+  \item $\pr(s, t)$ is homogeneous of dimension $\dim(s) + \dim(t)$;
+  \item $(\varphi \times \psi)_\#(\pr(s, t)) = \pr(\varphi_\#(s), \psi_\#(t))$ and $\mathrm{swap}_\#(\pr(s, t)) = \pr(t, s)$;
+  \item $\partial(\pr(s, t)) = \pr(\partial_\otimes(s, t))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts~(1) and~(2) follow immediately by induction on $\dim(s) + \dim(t)$ from the naturality and symmetry of $\partial_\otimes$ and coning. For~(3), if $\dim(s) + \dim(t) = 0$ then both sides are $0$. If $\dim(s) + \dim(t) > 0$, let $v = (\head(s), \head(t))$; by the induction hypothesis, $\partial(\pr(\partial_\otimes(s, t))) = \pr(\partial_\otimes^2(s, t)) = 0$, and also $\mathrm{apex}_v(\pr(\partial_\otimes(s, t))) = 0$ (since $\mathrm{apex}_v(\pr(a, b))$ is $[v]$ when $\dim(a) + \dim(b) = 0$ and $0$ otherwise, and the vertex sum of $\partial_\otimes(s, t)$ vanishes over $\F$). Thus $\partial(\pr(s, t)) = \partial(v \star \pr(\partial_\otimes(s, t))) = \pr(\partial_\otimes(s, t))$.
+\end{proof}
+
+Now set $\beta = \alpha$, and call a linear functional $w : C(\Face(\alpha \times \alpha)) \to \F$ \emph{swap-invariant} if $w(\mathrm{swap}_\#(c)) = w(c)$ for all $c$. Note that if $w$ is swap-invariant, then $w \circ (v, v) \star (-)$ is also swap-invariant for every $v \in \alpha$, and for every pair $(s, t)$ we have $w(\pr(t, s)) = w(\mathrm{swap}_\#(\pr(s, t))) = w(\pr(s, t))$, whence
+\begin{equation}\label{eq:eval-pr-delta}
+  w(\partial(\pr(c))) \;=\; w(\pr(\partial_\otimes c)) \;=\; w(\pr(\delta c))
+\end{equation}
+for all $c \in C(\Face(\alpha) \times \Face(\alpha))$ (as the extra $(s, t) + (t, s)$ terms cancel under $w \circ \pr$).
+
+Let $\mathrm{diag}_\alpha : \alpha \to \alpha \times \alpha$ be $v \mapsto (v, v)$. Define the discrepancy chain $\mathrm{diff}(s) = \pr(\Delta(s)) + (\mathrm{diag}_\alpha)_\#(s)$ and define the \emph{diagonal homotopy} $\mathrm{ht} : \Face(\alpha) \to C(\Face(\alpha \times \alpha))$ recursively on $\dim(s)$ by
+\[
+  \mathrm{ht}(s) \;=\; (\head(s), \head(s)) \star \bigl(\mathrm{diff}(s) + \mathrm{ht}(\partial s)\bigr).
+\]
+
+\begin{lemma}\label{lem:diag-homotopy}
+For every $s \in \Face(\alpha)$, every $\varphi : \alpha \to \beta$, and every swap-invariant $w : C(\Face(\alpha \times \alpha)) \to \F$:
+\begin{enumerate}
+  \item $(\varphi \times \varphi)_\#(\mathrm{ht}(s)) = \mathrm{ht}(\varphi_\#(s))$;
+  \item $w(\partial(\mathrm{ht}(s))) = w(\mathrm{diff}(s) + \mathrm{ht}(\partial s))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Immediate by induction on $\dim(s)$ from \cref{lem:higher-diag}(4) and \cref{lem:product}(2).
+
+(2) First observe that for every $s \in \Face(\alpha)$ and $v \in \alpha \times \alpha$, $\mathrm{apex}_v(\mathrm{diff}(s)) = 0$ (for $s = [a]$, $\mathrm{diff}([a]) = [(a, a)] + [(a, a)] = 0$; for $\dim(s) > 0$, every term in $\Delta(s)$ has dimension sum $\ge \dim(s) > 0$ by \cref{lem:higher-diag}(3), so $\pr(\Delta(s))$ and $(\mathrm{diag}_\alpha)_\#(s)$ have no $0$-dimensional terms) and $\mathrm{apex}_v(\mathrm{ht}(s)) = 0$ (since $\mathrm{ht}(s)$ is a cone). Moreover, by~\eqref{eq:eval-pr-delta} and \cref{lem:higher-diag}(2),
+\begin{align*}
+  w(\partial(\mathrm{diff}(s)))
+  &\;=\; w(\pr(\delta(\Delta(s)))) + w(\partial((\mathrm{diag}_\alpha)_\#(s))) \\
+  &\;=\; w(\pr(\Delta(\partial s))) + w((\mathrm{diag}_\alpha)_\#(\partial s))
+  \;=\; w(\mathrm{diff}(\partial s)).
+\end{align*}
+Now prove~(2) by induction on $\dim(s)$ for all swap-invariant $w$ simultaneously. Let $v = (\head(s), \head(s))$ and $w'(c) = w(v \star c)$, which is swap-invariant. Since $\mathrm{apex}_v(\mathrm{diff}(s) + \mathrm{ht}(\partial s)) = 0$, we have
+\[
+  w(\partial(\mathrm{ht}(s)))
+  \;=\; w(\mathrm{diff}(s) + \mathrm{ht}(\partial s)) + w'(\partial(\mathrm{diff}(s)) + \partial(\mathrm{ht}(\partial s))).
+\]
+By the induction hypothesis applied to $w'$ on each face in $\partial s$ and $\partial^2 = 0$,
+\[
+  w'(\partial(\mathrm{ht}(\partial s))) \;=\; w'(\mathrm{diff}(\partial s) + \mathrm{ht}(\partial^2 s)) \;=\; w'(\mathrm{diff}(\partial s)) \;=\; w'(\partial(\mathrm{diff}(s))).
+\]
+Hence the second term vanishes over $\F$, yielding $w(\partial(\mathrm{ht}(s))) = w(\mathrm{diff}(s) + \mathrm{ht}(\partial s))$.
+\end{proof}
+
+\subsection{Proof of the Square Vanishing Theorem}
+
+\begin{theorem}[Square Vanishing Theorem]\label{thm:square-vanishing}
+Let $P$ and $Y$ be topological spaces, let $(A_r)_{r \in \iota}$ be a finite family of subsets of $P$, and let $m : \Sq(A) \to Y$ be a continuous symmetric map with diagonal $g(x) = m(x, x)$ (defined on $\bigcup_{r \in \iota} A_r$; for any $A$-small chain $c \in C_n(P; \F)$, the pushforward $g_n(c) = \sum_{\sigma \in \supp(c)} g \circ \sigma$ is well-defined). Then there exists $N \in \N$ such that for every $n \ge N$ and every $A$-small $n$-cycle $c \in C_n(P; \F)$, $g_n(c)$ is a boundary in $C_*(Y; \F)$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{Q} = \{\patch(A_r) : r \in \iota\} \subseteq \mathcal{G}_P$. By \cref{prop:detects}, there exists $b \in \N$ such that $\mathrm{Sing}(P)$ satisfies $\mathrm{Splits}(\mathcal{Q}, b)$. We show that $N = b + 1$ works.
+
+Call a pair $(i, j) \in \mathrm{Sx}(P) \times \mathrm{Sx}(P)$ \emph{legal} if $\im(i) \times \im(j) \subseteq \Sq(A)$; in particular, every pair in $\patch(A_r) \times \patch(A_r)$ is legal. For a legal pair $(i, j)$ with $i = (p, \sigma)$ and $j = (q, \tau)$, let $\mu_{i,j} : \Delta^{\{0,\dots,p\} \times \{0,\dots,q\}} \to Y$ (on the standard simplex with vertex set $\{0,\dots,p\} \times \{0,\dots,q\}$) be the continuous map given by
+\[
+  \mu_{i,j}(x) \;=\; m\bigl(\sigma(\pi_1(x)),\, \tau(\pi_2(x))\bigr),
+\]
+where $\pi_1, \pi_2$ are the affine projections onto $\Delta^p$ and $\Delta^q$. For any singular cochain $a : \mathrm{Sx}(Y) \to \F$, evaluating $a$ on tuples via $\mu_{i,j}$ defines a linear functional $w_{i,j} : C(\Face(\{0,\dots,p\} \times \{0,\dots,q\})) \to \F$. Define $\Phi_m(a) : \mathrm{Sx}(P) \times \mathrm{Sx}(P) \to \F$ and $\gamma_m(a) : \mathrm{Sx}(P) \to \F$ by
+\begin{align*}
+  \Phi_m(a)(i, j) &\;=\; \begin{cases} w_{i,j}(\pr(\mathrm{top}_p, \mathrm{top}_q)) & \text{if } (i, j) \text{ is legal,} \\ 0 & \text{otherwise,} \end{cases} \\
+  \gamma_m(a)(i) &\;=\; \begin{cases} w_{i,i}(\mathrm{ht}(\mathrm{top}_p)) & \text{if } (i, i) \text{ is legal,} \\ 0 & \text{otherwise.} \end{cases}
+\end{align*}
+Suppose now that $da = 0$ on $\mathrm{Sx}(Y)$ and $a$ vanishes in all degrees $\neq n$, where $n \ge b + 1$. We establish three properties of $\Phi = \Phi_m(a)$:
+\begin{enumerate}
+  \item \emph{Degree bound:} If $\deg(i) + \deg(j) > n$, then by \cref{lem:product}(1), $\pr(\mathrm{top}_p, \mathrm{top}_q)$ is homogeneous of dimension $p + q > n$, so $a$ vanishes on it and hence $\Phi(i, j) = 0$.
+  \item \emph{Cocycle condition:} For every legal pair $(i, j)$, symmetry of $m$ and \cref{lem:product}(2) give $\Phi(j, i) = \Phi(i, j)$. By naturality of $\pr$ (\cref{lem:product}(2)) and $\partial \pr = \pr \partial_\otimes$ (\cref{lem:product}(3)),
+  \begin{align*}
+    (\delta \Phi)(i, j)
+    &\;=\; d_1 \Phi(i, j) + d_2 \Phi(i, j)
+    \;=\; w_{i,j}(\pr(\partial_\otimes(\mathrm{top}_p, \mathrm{top}_q))) \\
+    &\;=\; w_{i,j}(\partial(\pr(\mathrm{top}_p, \mathrm{top}_q))) \;=\; 0,
+  \end{align*}
+  since $da = 0$ implies $w_{i,j} \circ \partial = 0$.
+  \item \emph{Diagonal pullback comparison:} For every legal $(i, i)$ with $i = (p, \sigma)$, symmetry of $m$ makes $w_{i,i}$ swap-invariant. By \cref{lem:diag-homotopy}(2) and $w_{i,i} \circ \partial = 0$,
+  \[
+    0 \;=\; w_{i,i}(\partial(\mathrm{ht}(\mathrm{top}_p))) \;=\; w_{i,i}(\pr(\Delta(\mathrm{top}_p))) + w_{i,i}((\mathrm{diag})_\#(\mathrm{top}_p)) + w_{i,i}(\mathrm{ht}(\partial \mathrm{top}_p)).
+  \]
+  By naturality (\cref{lem:product}(2) and \cref{lem:diag-homotopy}(1)) and $m(x, x) = g(x)$, the three terms on the right are $\pull(\Phi)(i)$, $a(p, g \circ \sigma)$, and $d(\gamma_m(a))(i)$ respectively. Hence
+  \begin{equation}\label{eq:pull-phi}
+    \pull(\Phi)(i) \;=\; a(p, g \circ \sigma) + d(\gamma_m(a))(i).
+  \end{equation}
+\end{enumerate}
+
+Now apply $\mathrm{Splits}(\mathcal{Q}, b)$ to $\Phi$ with degree bound $n$: there exist $f : \mathrm{Sx}(P) \to \F$ and $K : \mathrm{Sx}(P) \times \mathrm{Sx}(P) \to \F$ such that $f(i) = 0$ whenever $2 \deg(i) > n + b$, $df = 0$ on every $s \in \mathcal{Q}$, and $\Phi = f \otimes f + \delta K$ on every $s \times s$ ($s \in \mathcal{Q}$). Putting $L = \gamma_m(a) + \pull(K)$, \cref{lem:pull-props}(1)--(2) and~\eqref{eq:pull-phi} yield, for every $r \in \iota$ and every $i = (p, \sigma) \in \patch(A_r)$,
+\begin{equation}\label{eq:pull-sq}
+  \pull(f \otimes f)(i) \;=\; a(p, g \circ \sigma) + (dL)(i).
+\end{equation}
+Since $n > b$, we have $2 \deg(i) > n + b$ whenever $\deg(i) \ge n$, so $f(i) = 0$ for all $\deg(i) \ge n$. On the other hand, $a$ vanishes in all degrees $< n$, so~\eqref{eq:pull-sq} gives $\pull(f \otimes f)(i) = (dL)(i)$ on every $s \in \mathcal{Q}$ in all degrees $< n$. By \cref{prop:detects}(2), there exists $t : \mathrm{Sx}(P) \to \F$ such that $f(i) = (dt)(i)$ for all $s \in \mathcal{Q}$ and $i \in s$. Setting $u = \pull(t \otimes t + dt \otimes t)$, \cref{lem:tate-basic}(3) and \cref{lem:pull-props}(1)--(2) give $\pull(f \otimes f)(i) = (du)(i)$ for all $s \in \mathcal{Q}$ and $i \in s$ (in all degrees, including $n$). Combining this with~\eqref{eq:pull-sq} shows that for every $r \in \iota$ and every $i = (p, \sigma) \in \patch(A_r)$,
+\begin{equation}\label{eq:exact-pullback}
+  a(p, g \circ \sigma) \;=\; d(u + L)(i).
+\end{equation}
+
+Finally, let $c \in C_n(P; \F)$ be an $A$-small $n$-cycle, and suppose for contradiction that $g_n(c) \notin \im(\partial_n)$. Since $\F$ is a field, there exists a linear functional $\ell : C_n(Y; \F) \to \F$ vanishing on $\im(\partial_n)$ with $\ell(g_n(c)) \neq 0$. Extend $\ell$ by zero in all degrees $\neq n$ to obtain a cochain $a : \mathrm{Sx}(Y) \to \F$ with $da = 0$ (since $\ell \circ \partial_n = 0$ in degree $n + 1$, and $a$ vanishes in all other degrees). Applying~\eqref{eq:exact-pullback} to every simplex $\sigma \in \supp(c)$ (each of which lies in $\patch(A_r)$ for some $r \in \iota$) gives
+\[
+  \ell(g_n(c)) \;=\; \sum_{\sigma \in \supp(c)} a(n, g \circ \sigma) \;=\; \langle d(u + L), c \rangle \;=\; \langle u + L, \partial c \rangle \;=\; 0,
+\]
+contradicting $\ell(g_n(c)) \neq 0$. Therefore $g_n(c) \in \im(\partial_n)$.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof-main}
+
+\begin{proof}[Proof of \cref{thm:schauder}]
+Let $E$ be a Hausdorff real topological vector space and let $C \subseteq E$ be a nonempty compact convex subset. Then $C$ is a compact Hausdorff space. Fixing any $x_0 \in C$, the straight-line homotopy $(t, x) \mapsto (1 - t) x + t x_0$ shows that $C$ is contractible. By \cref{lem:convex-local-contractions}, $C$ has local contractions. Moreover, the midpoint map $m : C \times C \to C$, $m(x, y) = \tfrac{1}{2} x + \tfrac{1}{2} y$, is a continuous mean on $C$.
+
+By the Square Vanishing Theorem (\cref{thm:square-vanishing}) and \cref{prop:local-vanishing-from-squares}, $C$ has local high-degree vanishing over $\F$. Combining this with \cref{cor:rank-from-vanishing} shows that $C$ has local finite total rank over $\F$. By \cref{prop:compression-from-rank} and \cref{prop:approx-from-compression}, for every open neighbourhood $W \subseteq C \times C$ of $\Delta_C$ there exists a $W$-controlled finite-rank chain map on $C_*(C; \F)$. Applying \cref{prop:fp-from-approx} with $R = \F$ concludes that every continuous map $f : C \to C$ has a fixed point.
+\end{proof}
+
+\begin{thebibliography}{10}
+\bibitem{Cauty2001}
+R.\ Cauty, \emph{Solution du probl\`eme de point fixe de Schauder}, Fund.\ Math.\ \textbf{170} (2001), no.~3, 231--246.
+
+\bibitem{Cauty2005}
+R.\ Cauty, \emph{R\'etractes absolus de voisinage alg\'ebriques}, Serdica Math.\ J.\ \textbf{31} (2005), no.~4, 309--354.
+
+\bibitem{Cauty2010}
+R.\ Cauty, \emph{Points fixes des applications compactes dans les espaces ULC}, preprint, arXiv:1010.2401 (2010).
+
+\bibitem{Dobrowolski2003}
+T.\ Dobrowolski, \emph{Revisiting Cauty's proof of the Schauder conjecture}, Abstr.\ Appl.\ Anal.\ \textbf{2003}, no.~7, 407--433.
+
+\bibitem{EnnassikTaoudi2021}
+M.\ Ennassik and M.\ A.\ Taoudi, \emph{On the conjecture of Schauder}, J.\ Fixed Point Theory Appl.\ \textbf{23} (2021), Art.~52.
+
+\bibitem{EGT}
+K.\ P.\ Hart, J.-i.\ Nagata, and J.\ E.\ Vaughan (eds.), \emph{Encyclopedia of General Topology}, Elsevier, Amsterdam, 2004.
+
+\bibitem{Mauldin}
+R.\ D.\ Mauldin (ed.), \emph{The Scottish Book: Mathematics from the Scottish Caf\'e}, Birkh\"auser, Boston, 1981 (2nd ed., 2015).
+
+\bibitem{Roberts1977}
+J.\ W.\ Roberts, \emph{A compact convex set with no extreme points}, Studia Math.\ \textbf{60} (1977), no.~3, 255--266.
+
+\bibitem{Schauder1930}
+J.\ Schauder, \emph{Der Fixpunktsatz in Funktionalr\"aumen}, Studia Math.\ \textbf{2} (1930), 171--180.
+
+\bibitem{Tychonoff1935}
+A.\ Tychonoff, \emph{Ein Fixpunktsatz}, Math.\ Ann.\ \textbf{111} (1935), 767--776.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,547 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Band}{\operatorname{Band}}
+\newcommand{\first}{\operatorname{first}}
+\newcommand{\body}{\operatorname{body}}
+\newcommand{\hits}{\operatorname{hits}}
+\newcommand{\St}{\operatorname{St}}
+
+\title[Knaster's $\varepsilon$-Retraction Problem for Dendroids]{Knaster's $\varepsilon$-Retraction Problem for Dendroids}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We give a complete, self-contained proof in $\ZFC$ of Knaster's $\varepsilon$-retraction problem for dendroids and its principal structural consequences, following the internal tree-approximation method of Robert Cauty (2007). For every metric dendroid $(X, d)$, every finite subset $A \subseteq X$, and every $\varepsilon > 0$, there exist a finite tree $T \subseteq X$ containing $A$ and a continuous retraction $r : X \to T$ whose fibres all have diameter strictly less than $\varepsilon$ (and hence moving every point by strictly less than $\varepsilon$). The proof proceeds in three stages: constructing an arbitrarily fine finite closed cover of order at most two whose interiors cover $X$ via compact induction and periodic interval selections; constructing a locally constant, color- and adjacency-preserving finite retraction of the compact zero-dimensional component contact graph to obtain a fine finite closed cover with compatible connected cores; and extending the identity on a finite rooted arc hull to a constrained retraction using hereditary unicoherence and Tietze extension. As consequences, we prove that every metric dendroid admits $\varepsilon$-retractions onto nondegenerate finite trees with local real charts away from finitely many vertices, that every metric dendroid is an approximative absolute retract, and that every dendroid is homeomorphic to the inverse limit of a sequence of nested finite trees with continuous retractions as bonding maps.
+\end{abstract}
+\JournalMasthead{TBE-J-00011}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0058}, \TbeOpNum{0718}, \TbeOpNum{1652}, \TbeOpNum{2020}, and \TbeOpNum{2071}. Article page: \url{https://topologybyexample.com/journal/00011/}. CC BY 4.0.}
+
+\section{Introduction}
+
+A \emph{continuum} is a nonempty compact connected Hausdorff space, and a \emph{metric continuum} is a metrizable continuum (possibly a singleton). A continuum $X$ is \emph{hereditarily unicoherent} if the intersection of any two subcontinua of $X$ is connected or empty (i.e., preconnected). A \emph{dendroid} is a nondegenerate, arcwise connected, hereditarily unicoherent metric continuum. A \emph{dendrite} is a locally connected metric continuum containing no simple closed curve, and a \emph{finite tree} is a dendrite with only finitely many endpoints (where a point $p$ of a dendroid $T$ is an \emph{endpoint} if for every topological embedding $\alpha : \I \to T$ with $p = \alpha(t)$, we have $t \in \{0, 1\}$).
+
+Bronis{\l}aw Knaster introduced dendroids in his Wroc{\l}aw lectures in the early 1960s and asked whether every metric dendroid admits, for every $\varepsilon > 0$, a continuous $\varepsilon$-retraction onto a finite subtree. J.\ B.\ Fugate~\cite{Fugate1971} answered the question affirmatively for fans and smooth dendroids, while the general case remained open for decades and was collected together with several structural consequences in major problem compendia~\cite{Charatonik2003,Prajs2003,Oversteegen2004,MM2007}:
+\begin{itemize}
+  \item \emph{Small-fibre $\varepsilon$-retractions} (\TbeOp{0058},~\cite[Ch.~35, Problem~1, p.~319]{MM2007}): For every metric dendroid $(X, d)$ and every $\varepsilon > 0$, do there exist a finite tree $T \subseteq X$ and a continuous retraction $r : X \to T$ whose point-preimages all have diameter strictly less than $\varepsilon$?
+  \item \emph{Displacement $\varepsilon$-retractions} (\TbeOp{0718},~\cite[p.~185]{Prajs2003},~\cite[p.~195]{Charatonik2003}; and \TbeOp{2020},~\cite[Section~f-1, Problem~8, p.~289]{Oversteegen2004}): For every metric dendroid $(X, d)$ and every $\varepsilon > 0$, do there exist a finite tree $T \subseteq X$ (including under the local-chart convention: a nondegenerate locally connected metric continuum containing no simple closed curve and locally homeomorphic to $\R$ away from a finite set) and a continuous retraction $r : X \to T$ such that $d(x, r(x)) < \varepsilon$ for all $x \in X$?
+  \item \emph{Approximative absolute retracts} (\TbeOp{1652},~\cite[p.~195]{Charatonik2003}): Is every metric dendroid an \emph{approximative absolute retract} (AAR) in the sense of Noguchi~\cite{Noguchi1953} and Clapp~\cite{Clapp1971}---that is, a nonempty compact metric space $(X, d)$ such that for every metric space $Y$, every topological embedding $e : X \to Y$, and every $\varepsilon > 0$, there exists a continuous map $g : Y \to X$ with $d(x, g(e(x))) < \varepsilon$ for all $x \in X$?
+  \item \emph{Inverse limits of nested trees} (\TbeOp{2071},~\cite[p.~195]{Charatonik2003}): Is every dendroid homeomorphic to the inverse limit of a sequence of nested finite trees $T_0 \subseteq T_1 \subseteq \dotsb$ with continuous retractions $r_n : T_{n+1} \to T_n$ as bonding maps?
+\end{itemize}
+
+In this paper we give a complete, self-contained proof in $\ZFC$ of a strengthened prescribed-set approximation theorem that settles all five questions simultaneously.
+
+\begin{theorem}[Prescribed-set $\varepsilon$-retraction theorem]\label{thm:main}
+Let $(X, d)$ be a metric dendroid, let $A \subseteq X$ be a finite subset, and let $\varepsilon > 0$. Then there exist a finite tree $T \subseteq X$ with $A \subseteq T$---expressible as a finite union of arcs (or constant paths) in $X$ emanating from a common root---and a continuous retraction $r : X \to T$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $d(x, r(x)) < \varepsilon / 2$ for every $x \in X$; and
+  \item $d(x_1, x_2) < \varepsilon$ whenever $r(x_1) = r(x_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:knaster}
+For every metric dendroid $(X, d)$ and every $\varepsilon > 0$, there exist a finite tree $T \subseteq X$ and a continuous retraction $r : X \to T$ whose fibres all have diameter strictly less than $\varepsilon$ and which moves every point by strictly less than $\varepsilon$. In particular, \TbeOp{0058} and \TbeOp{0718} hold in $\ZFC$.
+\end{corollary}
+
+\begin{corollary}\label{cor:charts}
+For every metric dendroid $(X, d)$ and every $\varepsilon > 0$, there exist a nondegenerate finite tree $T \subseteq X$---which is locally connected, contains no simple closed curve, and admits an open neighbourhood homeomorphic to $\R$ around every point outside a finite subset $F \subseteq T$---and a continuous retraction $r : X \to T$ with $d(x, r(x)) < \varepsilon$ for all $x \in X$. In particular, \TbeOp{2020} holds in $\ZFC$.
+\end{corollary}
+
+\begin{corollary}\label{cor:aar}
+Every metric dendroid is an approximative absolute retract. In particular, \TbeOp{1652} holds in $\ZFC$.
+\end{corollary}
+
+\begin{corollary}\label{cor:invlim}
+Every dendroid is homeomorphic to the inverse limit of a sequence of nested finite trees with continuous retractions as bonding maps. In particular, \TbeOp{2071} holds in $\ZFC$.
+\end{corollary}
+
+\begin{remark}[Literature status]
+The proof method---regrouping components of a fine order-two closed cover via a finite graph retraction on the compact zero-dimensional contact graph, and extending the identity on a finite tree by constrained extension---follows Robert Cauty's unpublished 2007 preprint \emph{Sur l'approximation interne des dendro\"ides par des arbres}~\cite[Theorem~1 and \S2, Lemma~1]{Cauty2007}. The nested inverse-limit representation was also announced by R.\ Cauty, W.\ J.\ Charatonik, and J.\ Smith~\cite{CCS2008}. Literature searches through 2026 located no peer-reviewed journal publication of Cauty's 2007 preprint. Our aim here is to provide a fully self-contained, gap-free exposition of the proof and its consequences. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Fine closed covers of order at most two}
+
+Throughout this section, $(X, d)$ is a metric dendroid. We begin with a basic consequence of hereditary unicoherence: every subcontinuum of $X$ contains every arc joining two of its points.
+
+\begin{lemma}\label{lem:arc-subset}
+Let $D \subseteq X$ be a subcontinuum and let $\alpha : \I \to X$ be a topological embedding with $\alpha(0), \alpha(1) \in D$. Then $\alpha(\I) \subseteq D$.
+\end{lemma}
+
+\begin{proof}
+Since $D$ and $\alpha(\I)$ are subcontinua of $X$, hereditary unicoherence implies that $D \cap \alpha(\I)$ is preconnected. Because $\alpha$ is a topological embedding, $\alpha^{-1}(D)$ is a connected subset of $\I$ containing $0$ and $1$, and hence $\alpha^{-1}(D) = \I$.
+\end{proof}
+
+A nondegenerate continuum $K$ is \emph{indecomposable} if it cannot be written as the union of two proper subcontinua.
+
+\begin{lemma}\label{lem:no-indecomp}
+Every nondegenerate subcontinuum $K$ of a dendroid $X$ is decomposable.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:arc-subset}, any two points of $K$ are joined by an arc inside $K$, so $K$ is path-connected. Suppose towards a contradiction that $K$ is indecomposable.
+
+First, every proper subcontinuum $A \subsetneq K$ has empty interior in $K$: if $\Int_K(A) \neq \emptyset$, choose a nonempty open set $U \subseteq K$ with $\cl{U} \subseteq \Int_K(A)$. Then $K \setminus U$ is closed and proper in $K$. If $K \setminus U$ is connected, then $K = A \cup (K \setminus U)$ contradicts indecomposability. Otherwise $K \setminus U = P \cup Q$ for nonempty disjoint closed sets $P, Q \subseteq K$. We claim $A \cup P$ is connected: if $A \cup P = R \cup S$ with $R, S$ disjoint closed sets and $A \subseteq R$, then $S \subseteq P$ is disjoint from $Q$ and from $A \supseteq \cl{U}$, so $S$ is both open and closed in $K$; connectedness of $K$ forces $S = \emptyset$. Similarly $A \cup Q$ is connected, and $K = (A \cup P) \cup (A \cup Q)$ is a decomposition into two proper subcontinua, a contradiction.
+
+Second, no continuous map $p : \I \to K$ can be surjective: if $p$ were surjective, then $K$ would be a quotient of the compact locally connected space $\I$ and hence locally connected; picking distinct points $a, b \in K$ and a connected open neighbourhood $U$ of $a$ with $b \notin \cl{U}$ would give a proper subcontinuum $\cl{U}$ with nonempty interior in $K$, impossible.
+
+Now fix $x \in K$ and a countable basis $\{B_n : n \in \N\}$ of nonempty open subsets of $K$. For each $n$, let $K_n$ be the connected component of $x$ in $K \setminus B_n$ (empty if $x \in B_n$). Each $K_n$ is closed in $K$ and proper (as $K_n \cap B_n = \emptyset$), so $\Int_K(K_n) = \emptyset$. On the other hand, for every $y \in K$ there is a continuous path $p : \I \to K$ from $x$ to $y$. Since $p(\I)$ is compact and not all of $K$, it misses some basic open set $B_n$, whence $p(\I) \subseteq K \setminus B_n$ and therefore $y \in K_n$. Thus $K = \bigcup_{n \in \N} K_n$, contradicting the Baire category theorem in the compact metric space $K$.
+\end{proof}
+
+\begin{proposition}[Compact induction on dendroids]\label{prop:compact-ind}
+Let $D \subseteq X$ be closed and let $\mathcal{P}$ be a property of subsets of $D$ satisfying:
+\begin{enumerate}[label=(\roman*)]
+  \item every subset of $D$ with at most one point satisfies $\mathcal{P}$;
+  \item whenever $A, B \subseteq D$ are closed, $A \cap B$ is preconnected, and $\mathcal{P}(A), \mathcal{P}(B)$ hold, $\mathcal{P}(A \cup B)$ holds;
+  \item whenever $K \subseteq D$ satisfies $\mathcal{P}$, there is an open set $U \subseteq X$ with $K \subseteq U$ such that every subset $A \subseteq U \cap D$ satisfies $\mathcal{P}$.
+\end{enumerate}
+Then $\mathcal{P}(D)$ holds.
+\end{proposition}
+
+\begin{proof}
+Suppose $\neg \mathcal{P}(D)$, and let $\mathcal{S} = \{K \subseteq D : K \text{ is closed and } \neg \mathcal{P}(K)\}$. We show that every nonempty chain $\mathcal{C} \subseteq \mathcal{S}$ ordered by inclusion has its intersection $L = \bigcap \mathcal{C}$ in $\mathcal{S}$. Clearly $L \subseteq D$ is closed. If $\mathcal{P}(L)$ held, then by~(iii) there would be an open set $U \supseteq L$ such that every $A \subseteq U \cap D$ satisfies $\mathcal{P}$. Since each $K \in \mathcal{C}$ fails $\mathcal{P}$, the compact sets $K \setminus U$ ($K \in \mathcal{C}$) are nonempty and form a downward-directed family; hence $\bigcap_{K \in \mathcal{C}} (K \setminus U) = L \setminus U$ is nonempty, contradicting $L \subseteq U$.
+
+By Zorn's lemma, $\mathcal{S}$ has a minimal element $K$. By~(i), $K$ has at least two points. If $K$ is disconnected, write $K = A \cup B$ with $A, B$ nonempty disjoint proper closed subsets of $K$ (so $A \cap B = \emptyset$ is preconnected). If $K$ is connected, \cref{lem:no-indecomp} yields proper subcontinua $A, B \subsetneq K$ with $K = A \cup B$, and $A \cap B$ is preconnected by hereditary unicoherence. In either case, minimality of $K$ gives $\mathcal{P}(A)$ and $\mathcal{P}(B)$, whence~(ii) gives $\mathcal{P}(K)$, a contradiction.
+\end{proof}
+
+We apply compact induction to select real-valued functions taking values in periodic open intervals. For $a, b \in \R$, define
+\[
+  \Band(a, b) \;=\; \bigcup_{n \in \Z} (a + 30n,\, b + 30n) \;\subseteq\; \R.
+\]
+
+\begin{proposition}[Periodic interval selection]\label{prop:periodic-sel}
+Let $D \subseteq X$ be closed and let $R \subseteq X \times \R$ satisfy:
+\begin{enumerate}[label=(\roman*)]
+  \item for every continuous $f : X \to \R$, the set $\{x \in X : (x, f(x)) \in R\}$ is open in $X$;
+  \item for every $x \in D$, there exist $a < b$ with $b - a < 15$ such that $\{t \in \R : (x, t) \in R\} = \Band(a, b)$.
+\end{enumerate}
+Then there exists a continuous function $f : X \to \R$ such that $(x, f(x)) \in R$ for all $x \in D$.
+\end{proposition}
+
+\begin{proof}
+Define $\mathcal{P}(K)$ to mean that there exists a continuous $f : X \to \R$ with $(x, f(x)) \in R$ for all $x \in K$. We verify the three hypotheses of \cref{prop:compact-ind}.
+
+For~(i), if $K = \emptyset$ take $f \equiv 0$; if $K = \{x\}$ choose $a < b$ from~(ii) and take $f \equiv (a + b)/2$. Hypothesis~(iii) is immediate from~(i) of the proposition, taking $U = \{x \in X : (x, f(x)) \in R\}$.
+
+For~(ii), let $A, B \subseteq D$ be closed with $E = A \cap B$ preconnected, and let $f, g : X \to \R$ witness $\mathcal{P}(A)$ and $\mathcal{P}(B)$. Observe first that for any $s, t \in \R$, there is at most one $k \in \Z$ with $|s - (t + 30k)| < 15$ (if $k < l$, then $30(l - k) \ge 30$, contradicting the triangle inequality). For each $x \in E$, both $f(x)$ and $g(x)$ lie in $\Band(a, b)$ for some $a < b$ with $b - a < 15$, so there exist $m, n \in \Z$ with $f(x) \in (a + 30m, b + 30m)$ and $g(x) \in (a + 30n, b + 30n)$; putting $k = m - n$ gives $|f(x) - (g(x) + 30k)| < b - a < 15$. Thus the pairwise disjoint open sets $U_k = \{y \in X : |f(y) - (g(y) + 30k)| < 15\}$ ($k \in \Z$) cover the preconnected set $E$. Hence a single $k \in \Z$ satisfies $E \subseteq U_k$.
+
+Set $w(x) = g(x) + 30k$. Since $\Band(a, b)$ is $30$-periodic, $(x, w(x)) \in R$ for all $x \in B$. Define the open set
+\[
+  U \;=\; \{x \in X : (x, f(x)) \in R\} \;\cap\; \{x \in X : (x, w(x)) \in R\} \;\cap\; \{x \in X : |f(x) - w(x)| < 15\}.
+\]
+Since $E = A \cap B \subseteq U$, the closed sets $A \setminus U$ and $B \setminus U$ are disjoint. By Urysohn's lemma, there is a continuous function $u : X \to \I$ with $u \equiv 0$ on $A \setminus U$ and $u \equiv 1$ on $B \setminus U$. Set $h(x) = (1 - u(x)) f(x) + u(x) w(x)$. On $A \setminus U$ we have $h(x) = f(x)$; on $B \setminus U$ we have $h(x) = w(x)$; and for $x \in (A \cup B) \cap U$, taking $a < b$ with $b - a < 15$ for $x$, both $f(x)$ and $w(x)$ lie in $\Band(a, b)$ with $|f(x) - w(x)| < 15$, which forces them to lie in the same translate $(a + 30m, b + 30m)$ (by uniqueness of the shift $k = 0$), so their convex combination $h(x)$ also lies in $(a + 30m, b + 30m) \subseteq \Band(a, b)$. Thus $(x, h(x)) \in R$ for all $x \in A \cup B$.
+\end{proof}
+
+\begin{lemma}[Triple shrinking]\label{lem:shrink-triple}
+Let $U, V, W \subseteq X$ be open sets and $Z \subseteq X$ a closed set with $Z \subseteq U \cup V \cup W$. Then there exist open sets $A \subseteq U$, $B \subseteq V$, and $C \subseteq W$ such that $Z \subseteq A \cup B \cup C$ and $A \cap B \cap C = \emptyset$.
+\end{lemma}
+
+\begin{proof}
+Define $R \subseteq X \times \R$ by declaring $(x, t) \in R$ if at least one of the following six conditions holds:
+\begin{align*}
+  &x \in U \text{ and } t \in \Band(-1, 1), &
+  &x \in U \cap V \text{ and } t \in \Band(-1, 11), \\
+  &x \in V \text{ and } t \in \Band(9, 11), &
+  &x \in V \cap W \text{ and } t \in \Band(9, 21), \\
+  &x \in W \text{ and } t \in \Band(19, 21), &
+  &x \in W \cap U \text{ and } t \in \Band(19, 31).
+\end{align*}
+Since $U, V, W$ and every $\Band(a, b)$ are open, $R$ satisfies~(i) of \cref{prop:periodic-sel}. Set $D = Z \setminus (U \cap V \cap W)$, which is closed in $X$. Every $x \in D$ belongs to either one or two of $U, V, W$, and in all six cases $\{t \in \R : (x, t) \in R\}$ equals one of the six bands above (noting that $\Band(-1, 1) = \Band(29, 31) \subseteq \Band(19, 31)$), each of width $2$ or $12 < 15$. Thus \cref{prop:periodic-sel} yields a continuous $f : X \to \R$ with $(x, f(x)) \in R$ for all $x \in D$.
+
+Now define the open sets
+\[
+  A = U \cap f^{-1}(\Band(-6, 6)), \quad
+  B = V \cap f^{-1}(\Band(4, 16)), \quad
+  C = W \cap f^{-1}(\Band(14, 26)).
+\]
+Clearly $A \subseteq U$, $B \subseteq V$, and $C \subseteq W$. The three bands $\Band(-6, 6)$, $\Band(4, 16)$, and $\Band(14, 26)$ cover $\R$ (for any $t \in \R$, let $n = \lfloor (t + 5)/30 \rfloor$, so $t - 30n \in [-5, 25)$) and have empty triple intersection (if $t \in (-6 + 30i, 6 + 30i) \cap (4 + 30j, 16 + 30j)$, then $|30(i - j)| < 22$, so $i = j$ and $t \in (4 + 30i, 6 + 30i)$, which is disjoint from $(14 + 30k, 26 + 30k)$ for all $k \in \Z$). Thus $A \cap B \cap C = \emptyset$. Finally, let $x \in Z$. If $x \in U \cap V \cap W$, then $f(x)$ lies in one of the three bands, so $x \in A \cup B \cup C$. If $x \in D$, then $(x, f(x)) \in R$; checking the six clauses directly (for example, if $x \in U \cap V$ and $f(x) \in (-1 + 30n, 11 + 30n)$, then $f(x) < 6 + 30n$ gives $x \in A$ while $f(x) \ge 6 + 30n$ gives $x \in B$) shows $x \in A \cup B \cup C$.
+\end{proof}
+
+\begin{theorem}[Fine order-two closed covers]\label{thm:order-two}
+For every metric dendroid $(X, d)$ and every $\delta > 0$, there exists a finite family $\{F_i\}_{i \in I}$ of closed subsets of $X$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $X = \bigcup_{i \in I} \Int(F_i)$;
+  \item $d(x, y) < \delta$ for every $i \in I$ and all $x, y \in F_i$; and
+  \item no point of $X$ belongs to three distinct sets $F_i$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Cover the compact space $X$ by finitely many open balls $U_i = B(x_i, \delta / 3)$ ($i \in I$). Enumerate all unordered triples $\{a, b, c\}$ of distinct indices in $I$. Given a finite open cover $\{V_i\}_{i \in I}$ with $V_i \subseteq U_i$ and a distinct triple $\{a, b, c\}$, set $Z = X \setminus \bigcup_{i \notin \{a, b, c\}} V_i$, which is closed and contained in $V_a \cup V_b \cup V_c$. Applying \cref{lem:shrink-triple} gives open sets $A \subseteq V_a$, $B \subseteq V_b$, $C \subseteq V_c$ with $Z \subseteq A \cup B \cup C$ and $A \cap B \cap C = \emptyset$. Replacing $V_a, V_b, V_c$ by $A, B, C$ preserves the covering property, shrinks each set, and eliminates the triple intersection $\{a, b, c\}$ without reintroducing any previously eliminated triple intersection. Iterating over all triples yields an open cover $\{V_i\}_{i \in I}$ with $V_i \subseteq U_i$ and no triple intersections.
+
+Since $X$ is compact Hausdorff (hence normal), the finite open cover $\{V_i\}_{i \in I}$ admits an open shrinking $\{W_i\}_{i \in I}$ with $X = \bigcup_{i \in I} W_i$ and $\cl{W_i} \subseteq V_i$ for each $i \in I$. Setting $F_i = \cl{W_i}$ gives $W_i \subseteq \Int(F_i)$ (hence~(i)), $F_i \subseteq U_i = B(x_i, \delta / 3)$ (hence $d(x, y) < 2\delta / 3 < \delta$ for $x, y \in F_i$, giving~(ii)), and~(iii) from $F_i \subseteq V_i$.
+\end{proof}
+
+\section{Finite retractions of compact rooted tree graphs}
+
+This section establishes Cauty's combinatorial-topological retraction theorem~\cite[\S2, Lemma~1]{Cauty2007} for compact zero-dimensional rooted tree graphs.
+
+\begin{definition}\label{def:rooted-graph}
+A \emph{compact rooted graph} is a quadruple $G = (V, o, E, \preceq)$, where $V$ is a compact, Hausdorff, second-countable, zero-dimensional (hence totally separated) topological space, $o \in V$ is a distinguished \emph{root}, $E \subseteq V \times V$ is a closed adjacency relation (we write $x \sim y$ for $(x, y) \in E$), and $\preceq$ is a binary relation on $V$ (the \emph{ancestor} relation) such that $x \preceq o \implies x = o$.
+
+A \emph{walk} of length $n \in \N$ from $x$ to $y$ is a sequence $p_0, p_1, \dots, p_n \in V$ with $p_0 = x$, $p_n = y$, and $p_i \sim p_{i+1}$ for all $0 \le i < n$. A subset $K \subseteq V$ is \emph{downward-closed} (a \emph{rooted subtree}) if $x \in K$ and $y \preceq x$ imply $y \in K$.
+\end{definition}
+
+We impose three axioms on a compact rooted graph $G = (V, o, E, \preceq)$:
+\begin{enumerate}[label=(T\arabic*)]
+  \item \emph{Intrinsic tree paths:} Every $x \in V$ is reachable from $o$ by a walk; $y \preceq x$ holds if and only if $y$ appears on every walk from $o$ to $x$; and whenever $x \sim y$, either $x \preceq y$ or $y \preceq x$.
+  \item \emph{Clopen cuts:} Whenever $A, B \subseteq V$ are closed, $W \subseteq V$ is clopen, $A \cap W = B \cap W = \emptyset$, and every walk from a point of $A$ to a point of $B$ visits $W$, there exists a clopen set $U \subseteq V$ with $A \subseteq U$, $B \cap U = \emptyset$, and $(x \in U \iff y \in U)$ for all $x, y \notin W$ with $x \sim y$.
+  \item \emph{No infinite rays:} The strict ancestor relation ($x \prec y$, meaning $x \preceq y$ and $y \not\preceq x$) has no infinite ascending chain $x_0 \prec x_1 \prec x_2 \prec \dotsb$ (equivalently, the converse relation is well-founded).
+\end{enumerate}
+
+\begin{lemma}[Basic consequences of~(T1)]\label{lem:paths-basic}
+Assume $G = (V, o, E, \preceq)$ satisfies~(T1). For each $x \in V$, let $h(x) \in \N$ be the minimum length of a walk from $o$ to $x$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $\preceq$ is a partial order on $V$; if $x \prec y$ then $h(x) < h(y)$; for every $x \in V$, $\{y \in V : y \preceq x\}$ is finite and totally ordered by $\preceq$.
+  \item Along any shortest walk $p_0, \dots, p_n$ from $o$ to $x$ ($n = h(x)$), we have $h(p_i) = i$ for all $i \le n$ and $p_i \preceq p_j$ for all $i \le j \le n$.
+  \item If $K \subseteq V$ is downward-closed with $o \in K$ and $f : V \to V$ fixes $o$ and preserves $E$ on $K$, then $f(K)$ is downward-closed.
+  \item For every finite downward-closed $S \subseteq V$ with $o \in S$ and every $x \notin S$, there is a unique vertex $\first_S(x) \notin S$ of minimum height among $\{y \notin S : y \preceq x\}$. It satisfies $\first_S(x) \preceq y$ for every $y \notin S$ with $y \preceq x$, and is uniquely characterized as the vertex $y \notin S$ such that $y \preceq x$ and $s \sim y$ for some $s \in S$. Moreover, if $x, y \notin S$ and $x \sim y$, then $\first_S(x) = \first_S(y)$.
+  \item There is a countable closed cover $V = \bigcup_{k \in \N} C_k$ such that for each $k$, $h$ is constant on $C_k$ (so no two distinct points of $C_k$ are $\preceq$-comparable) and $\{(y, x) \in V \times V : x \in C_k \text{ and } y \preceq x\}$ is closed in $V \times V$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Reflexivity and transitivity follow directly from the walk characterization in~(T1) (truncating a walk to its first visit to $y$). If $x \preceq y$ and $x \neq y$, then $x$ appears at some index $i < h(y)$ on a shortest walk from $o$ to $y$, giving $h(x) \le i < h(y)$; antisymmetry follows immediately. Every ancestor of $x$ appears on a shortest walk from $o$ to $x$, so $\{y : y \preceq x\}$ is finite.
+
+(ii) If $x \sim y$, appending $y$ to a shortest walk to $x$ gives $h(y) \le h(x) + 1$. Along a shortest walk $p_0, \dots, p_n$ ($n = h(x)$), backwards induction from $i = n$ gives $h(p_i) = i$. For each $j < n$, $p_j \sim p_{j+1}$ implies $p_j \preceq p_{j+1}$ or $p_{j+1} \preceq p_j$ by~(T1); since $h(p_j) < h(p_{j+1})$, we must have $p_j \preceq p_{j+1}$. Transitivity gives $p_i \preceq p_j$ for $i \le j \le n$, which also shows that $\{y : y \preceq x\}$ is a chain.
+
+(iii) Let $z = f(x) \in f(K)$ and $y \preceq z$. Let $p_0, \dots, p_n$ be a shortest walk from $o$ to $x$. By~(ii) and downward closure of $K$, every $p_i \in K$. Then $f(p_0), \dots, f(p_n)$ is a walk from $o$ to $z$, so $y = f(p_i) \in f(K)$ for some $i$ by~(T1).
+
+(iv) Since $\{y \notin S : y \preceq x\}$ is finite and nonempty (it contains $x$), it has an element $y_0 = \first_S(x)$ of minimum height, which is the least element in the chain $\{y \notin S : y \preceq x\}$. On a shortest walk $p_0, \dots, p_m$ from $o$ to $y_0$, we have $m \ge 1$ (since $o \in S$), $p_{m-1} \in S$ (by minimality of $h(y_0)$), and $p_{m-1} \sim y_0$. Conversely, if $y \notin S$, $y \preceq x$, and $s \sim y$ for some $s \in S$, then appending $y$ to a shortest walk from $o$ to $s$ yields a walk from $o$ to $y$ whose other vertices all lie in $S$ (by~(ii) and downward closure of $S$); since $\first_S(x) \preceq y$ and $\first_S(x) \notin S$, it must appear as the last vertex $y$, so $\first_S(x) = y$. If $x, y \notin S$ and $x \sim y$, say $x \preceq y$ by~(T1), then $z = \first_S(x)$ satisfies $z \preceq y$, $z \notin S$, and $s \sim z$ for some $s \in S$, hence $\first_S(y) = z$.
+
+(v) For each $n \in \N$, the set $W_n$ of walks of length $n$ from $o$ is a closed subset of the compact product $V^{n+1}$ (since $E$ is closed). Hence $\{x : h(x) \le n\} = \bigcup_{i=0}^n \pi_i(W_i)$ is closed in $V$. Consequently, the level $\{x : h(x) = n\} = \{x : h(x) \le n\} \cap \{x : h(x) \le n - 1\}^c$ (with $\{h \le -1\} = \emptyset$ when $n = 0$) is a closed subset of an open subset of the compact second-countable space $V$, hence $\sigma$-compact. Writing each level as a countable union of compact (hence closed) sets gives a countable closed cover $V = \bigcup_{k \in \N} C_k$ on each piece of which $h$ takes a constant value $n_k$. For each $k$, the set $\{(y, x) : x \in C_k,\ y \preceq x\}$ equals $\bigcup_{i=0}^{n_k} (\pi_i \times \pi_{n_k})(W_{n_k} \cap \pi_{n_k}^{-1}(C_k))$, which is a finite union of continuous images of compact sets, hence closed.
+\end{proof}
+
+A subset $M \subseteq V$ is a \emph{clopen leaf patch} of a subtree $K \subseteq V$ if $M$ is clopen in $V$, $K \cap M \neq \emptyset$, and every $x \in K \cap M$ is maximal in $(K, \preceq)$ (i.e., $x \preceq y \in K \implies y = x$).
+
+\begin{lemma}[Baire clopen refinement]\label{lem:baire-clopen}
+Let $K \subseteq V$ be closed, $U \subseteq V$ open with $K \cap U \neq \emptyset$, and $\{C_i\}_{i \in \N}$ a countable family of closed subsets of $V$ covering $K \cap U$. Then there exist a clopen set $M \subseteq U$ and $i \in \N$ such that $K \cap M \neq \emptyset$ and $K \cap M \subseteq C_i$.
+\end{lemma}
+
+\begin{proof}
+Pick $x \in K \cap U$ and a clopen neighbourhood $A$ of $x$ with $A \subseteq U$ (by zero-dimensionality). The compact Hausdorff space $L = K \cap A$ is covered by the closed sets $L \cap C_i$, so by the Baire category theorem some $L \cap C_i$ has nonempty interior in $L$. Choose an open set $B \subseteq V$ and $y \in L \cap B$ with $L \cap B \subseteq C_i$. By zero-dimensionality, pick a clopen neighbourhood $M$ of $y$ with $M \subseteq A \cap B$. Then $M \subseteq U$, $y \in K \cap M$, and $K \cap M \subseteq L \cap B \subseteq C_i$.
+\end{proof}
+
+\begin{lemma}[Leaves and continuous first exit]\label{lem:leaves-refine}
+Assume $G = (V, o, E, \preceq)$ satisfies~(T1)--(T3).
+\begin{enumerate}[label=(\roman*)]
+  \item For every clopen $W \subseteq V$, the set $H(W) = \{x \in V : \exists y \in W,\ y \preceq x\}$ is open in $V$.
+  \item For every infinite closed downward-closed $K \subseteq V$ and every finite $F \subseteq V$, there exists a clopen leaf patch $M$ of $K$ disjoint from $F$.
+  \item For every closed downward-closed $K \subseteq V$, finite downward-closed $S \subseteq K$ with $o \in S$, and clopen leaf patch $M$ of $K$ disjoint from $S$, there exists a clopen leaf patch $N \subseteq M$ of $K$ such that $\first_S$ is continuous on $K \cap N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $x \in H(W)$, witnessed by $y \in W$ with $y \preceq x$. If $o \in W$ then $H(W) = V$; if $x \in W$ then $W \subseteq H(W)$ is an open neighbourhood of $x$. Otherwise $o, x \notin W$, and every walk from $o$ to $x$ visits $y \in W$. By~(T2) applied to $A = \{o\}$, $B = \{x\}$, and $W$, there is a clopen $U \subseteq V$ with $o \in U$, $x \notin U$, and no edges crossing $U$ outside $W$. Then $V \setminus U$ is an open neighbourhood of $x$: any $z \in V \setminus U$ must have a shortest walk from $o$ to $z$ that visits $W$ (otherwise membership in $U$ would propagate from $o$ to $z$), and every vertex on a shortest walk to $z$ is an ancestor of $z$, so $z \in H(W)$.
+
+(ii) Suppose towards a contradiction that no clopen leaf patch of $K$ is disjoint from $F$. Let $V = \bigcup_{k \in \N} C_k$ be the closed cover of \cref{lem:paths-basic}(v), and let $E_F = \bigcup_{x \in F} \{y : y \preceq x\}$, which is finite and downward-closed. Since $K$ is infinite, $K \setminus E_F \neq \emptyset$. Applying \cref{lem:baire-clopen} to $K$ and the open set $V \setminus E_F$ yields a clopen $M_0 \subseteq V \setminus E_F$ with $K \cap M_0 \neq \emptyset$ and $K \cap M_0 \subseteq C_{k_0}$ for some $k_0$.
+
+Inductively, given a clopen $M_n \subseteq V \setminus E_F$ with $K \cap M_n \neq \emptyset$ and $K \cap M_n \subseteq C_{k_n}$, since $M_n$ is disjoint from $F$ it cannot be a leaf patch of $K$; hence there exist $u \in K \cap M_n$ and $v \in K$ with $u \prec v$. Since $K \cap M_n \subseteq C_{k_n}$ is an antichain, $v \notin M_n$. Thus $v \in K \cap (H(M_n) \setminus M_n)$, where $H(M_n) \setminus M_n$ is open by~(i). By \cref{lem:baire-clopen}, there exist a clopen $M_{n+1} \subseteq H(M_n) \setminus M_n$ and $k_{n+1} \in \N$ with $K \cap M_{n+1} \neq \emptyset$ and $K \cap M_{n+1} \subseteq C_{k_{n+1}}$. Note that $M_{n+1} \cap M_n = \emptyset$, $M_{n+1} \subseteq V \setminus E_F$ (as $E_F$ is downward-closed and disjoint from $M_n$), and every $y \in K \cap M_{n+1}$ has an ancestor $z \in K \cap M_n$ (using downward closure of $K$).
+
+Set $L_n = K \cap M_n$ and $R_n = \{(z, y) \in L_n \times L_{n+1} : z \preceq y\}$. Since $L_{n+1} \subseteq C_{k_{n+1}}$, each $R_n$ is closed in $V \times V$ by \cref{lem:paths-basic}(v). For each $n$, the set $T_n = \{a \in V^\N : \forall j < n,\ (a_j, a_{j+1}) \in R_j\}$ is closed in the compact space $V^\N$ and nonempty (start from any point of $L_n$ and step backwards to $L_0$). Thus $\bigcap_{n \in \N} T_n$ contains a sequence $(a_n)_{n \in \N}$ with $a_n \in L_n$ and $a_n \preceq a_{n+1}$ for all $n$. Since $M_n \cap M_{n+1} = \emptyset$, we have $a_n \neq a_{n+1}$, so $a_0 \prec a_1 \prec \dotsb$, contradicting~(T3).
+
+(iii) Let $V = \bigcup_{k \in \N} C_k$ be as in \cref{lem:paths-basic}(v). Applying \cref{lem:baire-clopen} to $K$ and $M$ gives a clopen $A \subseteq M$ and $n \in \N$ with $K \cap A \neq \emptyset$ and $K \cap A \subseteq C_n$. Since $S$ is finite, $V \setminus S$ is open in compact second-countable $V$, hence $\sigma$-compact: write $V \setminus S = \bigcup_{i \in \N} D_i$ with each $D_i$ compact. Also $B = \bigcup_{s \in S} \{y \in V : s \sim y\}$ is closed. For each $i \in \N$, the set
+\[
+  R_i \;=\; \{(y, x) \in V \times V : x \in C_n,\ y \preceq x,\ y \in D_i \cap B\}
+\]
+is compact. By \cref{lem:paths-basic}(iv), for every $x \in K \cap A$ we have $x \notin S$, so $(\first_S(x), x) \in R_i$ for some $i$. Thus the closed sets $\pi_2(R_i)$ cover $K \cap A$. By \cref{lem:baire-clopen}, there exist a clopen $N \subseteq A$ and $i \in \N$ with $K \cap N \neq \emptyset$ and $K \cap N \subseteq \pi_2(R_i)$. Clearly $N$ is a clopen leaf patch of $K$. Moreover, by the uniqueness in \cref{lem:paths-basic}(iv), whenever $(y, x) \in R_i$ with $x \in K \cap N$, we must have $y = \first_S(x)$. Therefore, for every closed set $T \subseteq V$,
+\[
+  \{x \in K \cap N : \first_S(x) \in T\} \;=\; (K \cap N) \cap \pi_2\bigl(R_i \cap (T \times V)\bigr),
+\]
+which is closed in $K \cap N$ since $R_i \cap (T \times V)$ is compact. Hence $\first_S$ is continuous on $K \cap N$.
+\end{proof}
+
+We now prove the main graph-retraction theorem.
+
+\begin{theorem}[Finite retractions of compact rooted tree graphs]\label{thm:graph-retraction}
+Let $G = (V, o, E, \preceq)$ be a compact rooted graph satisfying~(T1)--(T3), let $c : V \to I$ be a locally constant function, and let $S \subseteq V$ be a finite downward-closed subset with $o \in S$. Then there exists a locally constant idempotent map $f : V \to V$ (hence with finite image) such that $f$ fixes $S$ pointwise, $c(f(x)) = c(x)$ for all $x \in V$, and $f(x) \sim f(y)$ whenever $x \sim y$.
+\end{theorem}
+
+\begin{proof}
+For any locally constant $d : V \to J$, finite downward-closed $T \subseteq V$ with $o \in T$, and subset $K \subseteq V$, call a map $f : V \to V$ \emph{$(d, T, K)$-good} if $f$ is locally constant, $f(K) \subseteq K$, $f|_T = \mathrm{id}_T$, $d(f(x)) = d(x)$ for all $x \in K$, and $f(x) \sim f(y)$ for all $x, y \in K$ with $x \sim y$. Note that any locally constant map on compact $V$ has finite image; if $f$ is $(d, T, K)$-good, then its iterates $f^n$ ($n \ge 1$) are also $(d, T, K)$-good, and since the restriction of $f$ to its finite image $f(V)$ has a periodic tail (if $f^a|_{f(V)} = f^b|_{f(V)}$ with $a < b$, then $n = (b - a)(a + 1) \ge 1$ gives $f^n \circ f^n = f^n$), there exists an idempotent $(d, T, K)$-good map.
+
+Call a closed downward-closed subset $K \subseteq V$ with $T \subseteq K$ \emph{$(d, T)$-bad} if no $(d, T, K)$-good map exists. Every $(d, T)$-bad set $K$ is infinite: if $K$ were finite, then by total separatedness of $V$ there would be a locally constant map $g : V \to V$ fixing $K$ pointwise, which would be $(d, T, K)$-good.
+
+\emph{Step 1: Minimal bad subtrees.}
+Every $(d, T)$-bad set $K$ contains an inclusion-minimal $(d, T)$-bad set $L \subseteq K$. By Zorn's lemma, it suffices to show that the intersection $L = \bigcap \mathcal{C}$ of a nonempty chain $\mathcal{C}$ of $(d, T)$-bad sets is $(d, T)$-bad. Clearly $L$ is closed, downward-closed, and contains $T$. Suppose $f$ is $(d, T, L)$-good. Consider the open subsets of $V$ and $V \times V$:
+\[
+  U = \{x \in V : f(x) \in L \text{ and } d(f(x)) = d(x)\}, \quad
+  W = (V \times V \setminus E) \cup \{(x, y) : f(x) \sim f(y)\}.
+\]
+(Here $U$ is open because $f$ and $d$ are locally constant, and $W$ is open because $E$ is closed and $(x, y) \mapsto (f(x), f(y))$ is locally constant.) Then $L \times L \subseteq (U \times V) \cap W$. By compactness of $V \times V$, the downward-directed family of compact sets $(A \times A) \setminus ((U \times V) \cap W)$ ($A \in \mathcal{C}$) has empty intersection, so $A \times A \subseteq (U \times V) \cap W$ for some $A \in \mathcal{C}$. Since $L \subseteq A$, this implies $f$ is $(d, T, A)$-good, contradicting that $A$ is $(d, T)$-bad.
+
+\emph{Step 2: Concentration of leaf patches.}
+Call a clopen leaf patch $M$ of $K$ a \emph{$(K, T)$-patch} if $M \cap T = \emptyset$ and $\first_T$ is continuous on $K \cap M$. We claim that if $K$ is a minimal $(d, T)$-bad subtree, $A$ and $B$ are $(K, T)$-patches, $x \in K \cap A$, and $y \in K \cap B$, then $\first_T(x) = \first_T(y)$.
+
+Suppose towards a contradiction that $\first_T(x) \neq \first_T(y)$. By total separatedness, choose a clopen set $U \subseteq V$ with $\first_T(x) \in U$ and $\first_T(y) \notin U$. By continuity of $\first_T$ on $K \cap A$ and zero-dimensionality, choose a clopen $L \subseteq A$ with $x \in K \cap L$ and $\first_T(K \cap L) \subseteq U$; similarly choose a clopen $R \subseteq B$ with $y \in K \cap R$ and $\first_T(K \cap R) \subseteq V \setminus U$. Deleting a clopen leaf patch from $K$ yields a proper closed downward-closed subset containing $T$; by minimality of $K$, there exist a $(d, T, K \setminus R)$-good map $f$ and a $(d, T, K \setminus L)$-good map $h$.
+
+Let $W = \{v \in V : f(v) = h(v)\} \setminus (L \cup R)$, which is clopen and contains $T$ (since $f$ and $h$ fix $T$ and $T$ is disjoint from $L \cup R$). Now $K \cap L$ and $K \cap R$ are closed, disjoint from $W$, and have disjoint images under $\first_T$. Since $\first_T$ is constant along edges outside $T$ (\cref{lem:paths-basic}(iv)) and $T \subseteq W$, every walk from $K \cap L$ to $K \cap R$ must visit $W$. By~(T2), there exists a clopen set $Z \subseteq V$ containing $K \cap L$, disjoint from $K \cap R$, and with $(u \in Z \iff v \in Z)$ for all $u, v \notin W$ with $u \sim v$. Define $g : V \to V$ by $g = f$ on $Z$ and $g = h$ on $V \setminus Z$. Then $g$ is locally constant, maps $K \cap Z \subseteq K \setminus R$ into $K$ and $K \setminus Z \subseteq K \setminus L$ into $K$, fixes $T$, and preserves $d$ on $K$. For any $u, v \in K$ with $u \sim v$: if both $u, v \in Z \cup W$, then $u, v \in K \setminus R$ and $g(u) = f(u) \sim f(v) = g(v)$ (as $f = h$ on $W$); otherwise, by the cut property of $Z$, neither $u$ nor $v$ can lie in $Z \setminus W$, so both lie in $(V \setminus Z) \cup W$, hence in $K \setminus L$, giving $g(u) = h(u) \sim h(v) = g(v)$. Thus $g$ is $(d, T, K)$-good, contradicting that $K$ is $(d, T)$-bad.
+
+\emph{Step 3: Forced vertices and well-foundedness.}
+Call a vertex $p \in V$ \emph{forced} if there exist a locally constant coloring $d : V \to J$, a finite downward-closed $T \subseteq V$ with $o \in T$, a minimal $(d, T)$-bad subtree $L$, a $(L, T)$-patch $A$, and $u \in L \cap A$ such that $p = \first_T(u)$ and $d$ records membership in $A$ (i.e., $d(x) = d(y)$ and $y \in A \implies x \in A$).
+
+First, observe that for any locally constant $d$, finite downward-closed $T \ni o$, minimal $(d, T)$-bad $K$, and $(K, T)$-patch $M$, there exists $u \in K \cap M$ such that $\first_T(u)$ is forced: refine $d$ to $d'(x) = (d(x), \mathbf{1}_M(x))$, note that $K$ is $(d', T)$-bad, and let $L \subseteq K$ be a minimal $(d', T)$-bad subtree (Step~1). Then $L \cap M \neq \emptyset$: otherwise $L \subsetneq K$, so by minimality of $K$ there is a $(d, T, L)$-good map $f$, which automatically preserves $\mathbf{1}_M$ on $L$ (as both $x$ and $f(x)$ lie in $L \subseteq V \setminus M$), making $f$ $(d', T, L)$-good, impossible. Picking $u \in L \cap M$ witnesses that $\first_T(u)$ is forced.
+
+Second, we claim that every forced vertex $p$ has a strict descendant $q$ ($p \prec q$) that is also forced. Let $(d, T, L, A, u)$ witness that $p = \first_T(u)$ is forced. Since $L$ is infinite, \cref{lem:leaves-refine}(ii)--(iii) yield an $(L, T)$-patch $B$ disjoint from $T \cup \{u\}$. Deleting $B$ from $L$ and using minimality of $L$ gives a $(d, T, L \setminus B)$-good idempotent map $f$. Set $H = f(L \setminus B)$. Then $H$ is finite, $T \subseteq H \subseteq L \setminus B$, $f|_H = \mathrm{id}_H$, and $H$ is downward-closed by \cref{lem:paths-basic}(iii). Since $u \in L \setminus B$ and $d(f(u)) = d(u)$, the marking property of $d$ gives $f(u) \in L \cap A$. By Step~2, $\first_T(f(u)) = \first_T(u) = p$. Since $f(u) \in H$ and $H$ is downward-closed, it follows that $p \in H$.
+
+Now $L$ is $(d, H)$-bad (any $(d, H, L)$-good map is $(d, T, L)$-good). By Step~1, pick a minimal $(d, H)$-bad subtree $K' \subseteq L$. Then $K' \cap B \neq \emptyset$: otherwise $K' \subseteq L \setminus B$, and $f$ would be $(d, H, K')$-good (as $f(K') \subseteq H \subseteq K'$ and $f|_H = \mathrm{id}_H$). Since $H \subseteq L \setminus B$ is disjoint from $B$, \cref{lem:leaves-refine}(iii) refines $B$ to a $(K', H)$-patch $N \subseteq B$. By the marking observation above, there exists $v \in K' \cap N$ such that $q = \first_H(v)$ is forced. Since $v \in L \cap B$, Step~2 applied to $A$ and $B$ on $(L, T)$ gives $\first_T(v) = \first_T(u) = p$. Moreover, $q \preceq v$ and $q \notin H$ (hence $q \notin T$), so by \cref{lem:paths-basic}(iv) we have $p = \first_T(v) \preceq q$. Since $p \in H$ while $q \notin H$, $q \neq p$ and therefore $p \prec q$.
+
+By~(T3), no vertex of $V$ can be forced. Suppose towards a contradiction that $V$ is $(c, S)$-bad. By Step~1, $V$ contains a minimal $(c, S)$-bad subtree $L$; by \cref{lem:leaves-refine}(ii)--(iii), $L$ has an $(L, S)$-patch $A$; and by the marking observation, $\first_S(u)$ is forced for some $u \in L \cap A$, a contradiction. Thus $V$ admits a $(c, S, V)$-good map, and hence a $(c, S, V)$-good idempotent map.
+\end{proof}
+
+\section{The component contact graph and covers with connected cores}
+
+Let $(X, d)$ be a metric dendroid and let $\{F_i\}_{i \in I}$ be a finite closed cover of $X$ satisfying \cref{thm:order-two}(i)--(iii) at scale $\delta > 0$. Form the disjoint union $\Sigma = \bigsqcup_{i \in I} F_i$ (a compact metric space) with projection $\pi : \Sigma \to X$, and let $V = \pi_0(\Sigma)$ be its space of connected components with quotient map $q : \Sigma \to V$. Then $V$ is compact, Hausdorff, second-countable, and zero-dimensional (hence totally separated). The cover index $(i, x) \mapsto i$ is constant on connected components and hence descends to a locally constant coloring $c : V \to I$.
+
+For each $v \in V$, set $D_v = \pi(q^{-1}(\{v\})) \subseteq X$. Each $D_v$ is a subcontinuum of $X$ contained in $F_{c(v)}$, and the incidence set $\{(v, x) \in V \times X : x \in D_v\} = (q \times \pi)(\Sigma)$ is compact and hence closed in $V \times X$. For any $A \subseteq V$ and $K \subseteq X$, write
+\[
+  \body(A) \;=\; \bigcup_{v \in A} D_v, \qquad
+  \hits(A, K) \;=\; \{v \in A : D_v \cap K \neq \emptyset\}.
+\]
+By compactness of $V$ and closedness of incidence, $\body(A)$ is compact whenever $A \subseteq V$ is closed, and $\hits(A, K)$ is closed in $V$ whenever $A \subseteq V$ and $K \subseteq X$ are closed. Moreover, if $K \subseteq \body(A)$ is connected, then $\body(\hits(A, K))$ is connected (every $D_v$ for $v \in \hits(A, K)$ is connected and meets $K$).
+
+\begin{lemma}[Multiplicity and path covers]\label{lem:family-basic}
+The family $\{D_v\}_{v \in V}$ satisfies:
+\begin{enumerate}[label=(\roman*)]
+  \item no point of $X$ belongs to three distinct sets $D_v$;
+  \item for every continuous path $p : \I \to X$, there exists a finite set $A \subseteq V$ with $p(\I) \subseteq \body(A)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Distinct components of the same $F_i$ are disjoint, so if $x \in D_v \cap D_w \cap D_u$ with $v, w, u$ distinct, then $c(v), c(w), c(u)$ are pairwise distinct and $x \in F_{c(v)} \cap F_{c(w)} \cap F_{c(u)}$, contradicting \cref{thm:order-two}(iii).
+
+(ii) For each $t \in \I$, choose $i \in I$ with $p(t) \in \Int(F_i)$ (\cref{thm:order-two}(i)), and pick a connected open interval $U_t \subseteq \I$ around $t$ with $p(U_t) \subseteq \Int(F_i)$. Then $s \mapsto (i, p(s))$ maps $U_t$ into a single connected component $v_t \in V$ of $F_i$, so $p(U_t) \subseteq D_{v_t}$. Compactness of $\I$ yields a finite subcover.
+\end{proof}
+
+Fix a root $o \in V$ (nonempty as $X$ is nonempty). Define a compact rooted graph $G = (V, o, E, \preceq)$ by setting $v \sim w \iff D_v \cap D_w \neq \emptyset$ (closed in $V \times V$ as the projection of the compact set $\{(v, w, x) : x \in D_v \cap D_w\}$) and declaring $y \preceq x$ if $y \in A$ for every finite $A \subseteq V$ with $o, x \in A$ and $\body(A)$ connected. Clearly $y \preceq o \implies y = o$ (taking $A = \{o\}$).
+
+\begin{lemma}[Intersection lemma]\label{lem:inter-body}
+Let $A \subseteq V$ be finite and $B \subseteq V$ closed, with $\body(A)$ and $\body(B)$ connected and $A \cap B \neq \emptyset$. Then $\body(A) \cap \body(B) = \body(A \cap B)$.
+\end{lemma}
+
+\begin{proof}
+Observe first that if $v \notin B$ and $D_v$ meets $D_a$ and $D_b$ for $a, b \in B$, then $a = b$: otherwise choose a clopen $U \subseteq V$ with $a \in U$ and $b \notin U$; then $D_v \cap \body(B)$ is connected (by hereditary unicoherence) and covered by the two closed sets $\body(B \cap U)$ and $\body(B \setminus U)$, both of which it meets, so there is $z \in D_v \cap D_i \cap D_j$ with $i \in B \cap U$ and $j \in B \setminus U$; since $v \notin B$ and $i \neq j$, this contradicts \cref{lem:family-basic}(i).
+
+Now let $x \in \body(A) \cap \body(B)$, so $x \in D_v \cap D_w$ for some $v \in A$ and $w \in B$. If $v \in B$ or $w \in A$, then $x \in \body(A \cap B)$. Otherwise $v \notin B$ and $w \notin A$. Pick $u \in A \cap B$ (so $u \neq v$) and $y \in D_u$. By hereditary unicoherence, $\body(A) \cap \body(B)$ is connected, and it is covered by the closed sets $D_v$ and $\body(A \setminus \{v\})$, meeting the former at $x$ and the latter at $y$. Hence there is $z \in D_v \cap \body(A \setminus \{v\}) \cap \body(B)$; pick $i \in A \setminus \{v\}$ and $j \in B$ with $z \in D_i \cap D_j$. By the first paragraph applied to $v \notin B$, both $j$ and $w$ meet $D_v$, so $j = w$. Thus $z \in D_v \cap D_i \cap D_w$ with $v, i, w$ pairwise distinct (as $i \in A \setminus \{v\}$ and $w \notin A$), contradicting \cref{lem:family-basic}(i).
+\end{proof}
+
+\begin{proposition}\label{prop:contact-tree}
+The compact rooted graph $G = (V, o, E, \preceq)$ satisfies~(T1)--(T3).
+\end{proposition}
+
+\begin{proof}
+We verify each axiom in turn. Note first that for any two $v, w \in V$, joining a point of $D_v$ to a point of $D_w$ by an arc $p$ in $X$ and covering $p(\I)$ by a finite $A_0 \subseteq V$ (\cref{lem:family-basic}(ii)) yields a finite $A = \hits(A_0 \cup \{v, w\}, p(\I))$ containing $v, w$ with $\body(A)$ connected. Furthermore, for any finite $A \subseteq V$ with $\body(A)$ connected and any $v, w \in A$, there is a walk in $G$ from $v$ to $w$ staying in $A$: if $R \subseteq A$ is the set of vertices reachable from $v$ by walks in $A$, then $\body(A) = \body(R) \cup \body(A \setminus R)$ is a union of two closed sets, which cannot be disjoint unless $A \setminus R = \emptyset$, and any point in their intersection gives an edge extending a walk in $R$ into $A \setminus R$. Conversely, the vertices of any walk $p_0, \dots, p_n$ form a finite set with connected body (by induction on $n$).
+
+\emph{Axiom~(T1):} Reachability and the walk characterization of $\preceq$ follow immediately from the remarks above. For comparability, suppose $x \sim y$ (say $z \in D_x \cap D_y$), yet $x \not\preceq y$ and $y \not\preceq x$. Then there exist finite $A, B \subseteq V$ with $\body(A)$ and $\body(B)$ connected, $o, y \in A$, $x \notin A$, $o, x \in B$, and $y \notin B$. Since $o \in A \cap B$ and $z \in \body(A) \cap \body(B)$, \cref{lem:inter-body} gives $u \in A \cap B$ with $z \in D_u$. Then $u \neq x$ (as $x \notin A$) and $u \neq y$ (as $y \notin B$), so $z \in D_u \cap D_x \cap D_y$ forces $x = y$ by \cref{lem:family-basic}(i), contradicting $x \notin A$.
+
+Note also a consequence of \cref{lem:inter-body}: if $B \subseteq V$ is closed with $\body(B)$ connected and $v, w \in B$, taking a finite $A \subseteq V$ with $v, w \in A$ and $\body(A)$ connected gives $A \cap B \subseteq B$ finite with $\body(A \cap B) = \body(A) \cap \body(B)$ connected (by hereditary unicoherence); in particular, if $o, x \in B$ and $y \preceq x$, then $y \in B$.
+
+\emph{Axiom~(T2):} Let $A, B \subseteq V$ be closed, $W \subseteq V$ clopen, $A \cap W = B \cap W = \emptyset$, and suppose every walk from $A$ to $B$ visits $W$. Set $Z = \body(V \setminus W)$, which is compact. No subcontinuum $K \subseteq Z$ can meet both $\body(A)$ and $\body(B)$: if $x \in K \cap D_a$ ($a \in A$) and $y \in K \cap D_b$ ($b \in B$), then $B_0 = \hits(V \setminus W, K)$ is closed, contains $a$ and $b$, and has connected body; by the preceding remark, some finite $L \subseteq B_0$ containing $a, b$ has connected body, yielding a walk from $a$ to $b$ inside $L \subseteq V \setminus W$, a contradiction.
+
+Therefore, in the compact zero-dimensional component space $\pi_0(Z)$, the closed images of $\body(A)$ and $\body(B)$ are disjoint and hence separated by a clopen set. Pulling back to $Z$ gives disjoint closed sets $U_0, T_0 \subseteq Z$ with $Z = U_0 \cup T_0$, $\body(A) \subseteq U_0$, and $\body(B) \subseteq T_0$. Set $U = \hits(V \setminus W, U_0)$. Since each $D_v$ is connected, for every $v \in V \setminus W$ we have $D_v \subseteq U_0$ if $v \in U$ and $D_v \subseteq T_0$ if $v \notin U$. Thus $U$ is closed, $V \setminus U = W \cup \hits(V \setminus W, T_0)$ is closed (so $U$ is clopen), $A \subseteq U$, $B \cap U = \emptyset$, and if $v, w \notin W$ with $D_v \cap D_w \neq \emptyset$, then $v \in U \iff w \in U$.
+
+\emph{Axiom~(T3):} Suppose towards a contradiction that there is an infinite strictly ascending chain $b_0 \prec b_1 \prec b_2 \prec \dotsb$ in $V$. For each $n$, $h(b_n) < h(b_{n+1})$ (\cref{lem:paths-basic}(i)), so $h(b_n) \ge n$. Let $p^{(n)}_0, \dots, p^{(n)}_{h(b_n)}$ be a shortest walk from $o$ to $b_n$, and set $a_n = p^{(n)}_n$. Then $h(a_n) = n$ and $a_n \preceq b_n \prec b_{n+1}$; since $p^{(n+1)}_n$ is also an ancestor of $b_{n+1}$ of height $n$ and the ancestors of $b_{n+1}$ form a chain, $a_n = p^{(n+1)}_n$. Consequently, $(a_n)_{n \in \N}$ is an injective sequence with $a_n \sim a_{n+1}$ for all $n$ and $a_i \preceq a_j$ for all $i \le j$.
+
+For each $n \in \N$, let $E_n = \cl{\{a_m : m \ge n\}}$. By compactness of $X$ and closedness of the incidence relation, every $v \in E_n$ has $D_v$ meeting $\cl{\body(\{a_m : m \ge n\})}$; since $\body(\{a_m : m \ge n\})$ is connected, its closure is connected and hence $\body(E_n) = \cl{\body(\{a_m : m \ge n\})} \cup \bigcup_{v \in E_n} D_v$ is connected. By compactness, $C = \bigcap_{n \in \N} E_n$ is nonempty and closed. Pick $y \in C$ and a finite $A \subseteq V$ containing $o, y$ with $\body(A)$ connected. Since $(a_n)$ is injective, there is $N \in \N$ with $a_i \notin A$ for all $i > N$. For every $i > N$ and every $n \in \N$, the set $A \cup E_n$ is closed with connected body (as $y \in A \cap E_n$) and contains $o$ and $a_{\max(i, n)}$; since $a_i \preceq a_{\max(i, n)}$, the remark after~(T1) gives $a_i \in A \cup E_n$, whence $a_i \in E_n$. Thus $a_i \in C$ for all $i > N$.
+
+On the other hand, fix $x_0 \in D_o$. For each $(j, k) \in \N \times \N$, let $T_{j,k} = \{z \in X : d(z, D_{a_j}) \ge 1/(k+1)\}$, let $K_{j,k}$ be the connected component of $x_0$ in $T_{j,k}$ (empty if $x_0 \notin T_{j,k}$), and set $B_{j,k} = \hits(V, K_{j,k})$, which is closed in $V$.
+\begin{itemize}
+  \item For every $n \ge j$, $a_n \notin B_{j,k}$: if $a_n \in B_{j,k}$, then $K_{j,k} \neq \emptyset$ is a subcontinuum containing $x_0 \in D_o$, so $B_{j,k}$ is closed with connected body and contains $o$ and $a_n$; since $a_j \preceq a_n$, we get $a_j \in B_{j,k}$, meaning $D_{a_j} \cap K_{j,k} \neq \emptyset$, contradicting $K_{j,k} \subseteq T_{j,k}$.
+  \item The sets $B_{j,k}$ cover $V$: given any $v \in V$, choose a finite $A \subseteq V$ containing $o, v$ with $\body(A)$ connected, and pick $N_v$ so that $a_i \notin A$ for all $i > N_v$. Set $j = N_v + 2$. Then $\body(A) \cap D_{a_j} = \emptyset$: if they met, $\body(A \cup \{a_j\})$ would be connected, forcing $a_{N_v+1} \in A \cup \{a_j\}$ (as $a_{N_v+1} \preceq a_j$), impossible. By compactness of $\body(A)$, choose $k \in \N$ with $1/(k+1) < \inf_{z \in \body(A)} d(z, D_{a_j})$. Then $\body(A) \subseteq T_{j,k}$, hence $\body(A) \subseteq K_{j,k}$ and $v \in B_{j,k}$.
+\end{itemize}
+Applying \cref{lem:baire-clopen} to $C$ and $V = \bigcup_{j,k} B_{j,k}$ yields a clopen $M \subseteq V$ and $(j, k)$ with $C \cap M \neq \emptyset$ and $C \cap M \subseteq B_{j,k}$. Pick $x \in C \cap M$. Since $x \in E_{\max(N+1, j)}$, the open neighbourhood $M$ of $x$ contains $a_n$ for some $n \ge \max(N+1, j)$. Then $a_n \in C \cap M \subseteq B_{j,k}$ while $n \ge j$, a contradiction.
+\end{proof}
+
+\begin{corollary}[Prescribed-point core cover]\label{cor:core-cover}
+Let $(X, d)$ be a metric dendroid, let $A \subseteq X$ be finite, and let $\delta > 0$. Then there exist a finite index set $K$, closed sets $\{P_k\}_{k \in K}$, and subcontinua $\{D_k\}_{k \in K}$ of $X$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $X = \bigcup_{k \in K} P_k$, and $d(x, y) < \delta$ for every $k \in K$ and all $x, y \in P_k$;
+  \item $D_k \subseteq P_k$ for each $k \in K$, and whenever $P_j \cap P_k \neq \emptyset$, we have $D_j \cap D_k \neq \emptyset$;
+  \item $A \subseteq \bigcup_{k \in K} D_k$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Take a finite closed cover $\{F_i\}_{i \in I}$ of $X$ at scale $\delta$ from \cref{thm:order-two}, and form its compact rooted contact graph $G = (V, o, E, \preceq)$ with coloring $c : V \to I$. For each $a \in A$, choose $v_a \in V$ with $a \in D_{v_a}$, and set $S = \{o\} \cup \bigcup_{a \in A} \{w \in V : w \preceq v_a\}$. By \cref{lem:paths-basic}(i), $S$ is finite and downward-closed with $o \in S$. By \cref{prop:contact-tree} and \cref{thm:graph-retraction}, there exists a locally constant idempotent $f : V \to V$ fixing $S$ pointwise and preserving $c$ and $E$.
+
+Let $K = f(V)$ (finite). Keeping the subcontinua $D_k$ ($k \in K$), define for each $k \in K$
+\[
+  P_k \;=\; \pi\bigl(\{s \in \Sigma : f(q(s)) = k\}\bigr).
+\]
+Since $f \circ q$ is continuous and $V$ is Hausdorff, each fibre $(f \circ q)^{-1}(\{k\})$ is compact, so $P_k$ is closed. Because $f$ preserves $c$, every $s \in \Sigma$ with $f(q(s)) = k$ satisfies $c(q(s)) = c(k)$, hence $\pi(s) \in F_{c(k)}$; thus $P_k \subseteq F_{c(k)}$, giving the mesh bound $d(x, y) < \delta$. Clearly $X = \bigcup_{k \in K} P_k$. Since $f$ is idempotent, $q(s) = k \implies f(q(s)) = k$, so $D_k \subseteq P_k$. If $x \in P_j \cap P_k$, pick $s, t \in \Sigma$ with $\pi(s) = \pi(t) = x$, $f(q(s)) = j$, and $f(q(t)) = k$; then $q(s) \sim q(t)$, so $j = f(q(s)) \sim f(q(t)) = k$, meaning $D_j \cap D_k \neq \emptyset$. Finally, for each $a \in A$, $v_a \in S$ implies $f(v_a) = v_a \in K$, so $a \in D_{v_a} \subseteq \bigcup_{k \in K} D_k$.
+\end{proof}
+
+\section{Finite arc hulls, constrained extensions, and the main theorem}
+
+In this section we assemble the finite tree $T$ and the retraction $r : X \to T$.
+
+Say that a subset $A$ of a metric space $Y$ has the \emph{extension property in $Y$} if for every closed $F \subseteq Y$ and every continuous $f : F \to A$, there exists a continuous $g : Y \to A$ with $g|_F = f$.
+
+\begin{lemma}[Extension gluing and subcontinuum extension]\label{lem:extension}
+Let $Y$ be a metric space.
+\begin{enumerate}[label=(\roman*)]
+  \item Every singleton $\{a\} \subseteq Y$ and every subcontinuum of an embedded arc $\alpha(\I) \subseteq Y$ has the extension property in $Y$.
+  \item If $A, B \subseteq Y$ are closed and $A$, $B$, and $A \cap B$ have the extension property in $Y$, then $A \cup B$ has the extension property in $Y$.
+  \item If $Y$ is hereditarily unicoherent and $S, T \subseteq Y$ are subcontinua such that every subcontinuum of $S$ and every subcontinuum of $T$ has the extension property in $Y$, then every subcontinuum of $S \cup T$ has the extension property in $Y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The singleton case is immediate via the constant map. If $\alpha : \I \to Y$ is a topological embedding and $A \subseteq \alpha(\I)$ is a subcontinuum, then $\alpha^{-1}(A)$ is a closed interval $[c, d] \subseteq \I$. Given a closed $F \subseteq Y$ and continuous $f : F \to A$, the map $\alpha^{-1} \circ f : F \to [c, d]$ extends continuously to $h : Y \to [c, d]$ by the Tietze extension theorem, and $\alpha \circ h : Y \to A$ is the required extension.
+
+(ii) Let $F \subseteq Y$ be closed and $f : F \to A \cup B$ continuous. Set $F_A = f^{-1}(A)$ and $F_B = f^{-1}(B)$, which are closed in $Y$ with $F = F_A \cup F_B$. We define closed sets $U, V \subseteq Y$ with $U \cup V = Y$, $F \cap U \subseteq F_A$, and $F \cap V \subseteq F_B$: if $F_A = \emptyset$ take $U = \emptyset, V = Y$; if $F_B = \emptyset$ take $U = Y, V = \emptyset$; otherwise take
+\[
+  U = \{y \in Y : d(y, F_A) \le d(y, F_B)\}, \qquad
+  V = \{y \in Y : d(y, F_B) \le d(y, F_A)\}.
+\]
+On the closed set $F \cap U \cap V$, $f$ takes values in $A \cap B$, so it extends continuously to $g : Y \to A \cap B$. Pasting $f|_{F \cap U}$ with $g|_{U \cap V}$ gives a continuous map $(F \cap U) \cup (U \cap V) \to A$, which extends to a continuous $u : Y \to A$; similarly, pasting $f|_{F \cap V}$ with $g|_{U \cap V}$ extends to a continuous $v : Y \to B$. Since $u$ and $v$ both agree with $g$ on $U \cap V$, pasting $u|_U$ and $v|_V$ defines a continuous extension $k : Y \to A \cup B$ of $f$.
+
+(iii) Let $A \subseteq S \cup T$ be a subcontinuum. If $A \cap S = \emptyset$ then $A \subseteq T$; if $A \cap T = \emptyset$ then $A \subseteq S$. Otherwise $A \cap S$ and $A \cap T$ are subcontinua (by hereditary unicoherence) whose intersection $A \cap S \cap T$ is nonempty (by connectedness of $A = (A \cap S) \cup (A \cap T)$) and connected (by hereditary unicoherence). Applying~(ii) to $A \cap S$ and $A \cap T$ shows that $A = (A \cap S) \cup (A \cap T)$ has the extension property in $Y$.
+\end{proof}
+
+\begin{lemma}[Constrained extension]\label{lem:constrained}
+Let $X$ be a metric dendroid and let $T \subseteq X$ be a subcontinuum such that every subcontinuum of $T$ has the extension property in $X$. Let $P_1, \dots, P_m \subseteq X$ be closed sets and $K_1, \dots, K_m \subseteq X$ subcontinua. Suppose $Z \subseteq X$ is closed, $A \subseteq T$ is compact and preconnected, $F \subseteq Z$ is closed, and $f : F \to A$ is continuous with $f(F \cap P_i) \subseteq K_i$ for all $1 \le i \le m$. Assume that for every $x \in Z$ there exists $y \in A$ such that $x \in P_i \implies y \in K_i$ for all $1 \le i \le m$. Then $f$ extends to a continuous map $g : Z \to A$ such that $g(Z \cap P_i) \subseteq K_i$ for all $1 \le i \le m$.
+\end{lemma}
+
+\begin{proof}
+We induct on $m$. When $m = 0$, if $Z = \emptyset$ there is nothing to prove; otherwise the point-existence hypothesis shows $A \neq \emptyset$, so $A$ is a subcontinuum of $T$ and the extension property of $A$ extends $f : F \to A$ to $g : X \to A$, whose restriction to $Z$ works.
+
+For the step from $m - 1$ to $m$, apply the induction hypothesis to the closed set $Z_1 = Z \cap P_m$, the target $A_1 = A \cap K_m$ (compact, and preconnected by hereditary unicoherence), the closed domain $F_1 = F \cap P_m$, the restriction $f|_{F_1}$, and the remaining constraints $(P_i, K_i)_{i=1}^{m-1}$. (The point-existence hypothesis holds on $Z_1$ because for $x \in Z \cap P_m$, the guaranteed $y \in A$ also lies in $K_m$.) This yields a continuous $g_1 : Z \cap P_m \to A \cap K_m$ agreeing with $f$ on $F \cap P_m$ and satisfying $g_1(Z \cap P_m \cap P_i) \subseteq K_i$ for $i < m$.
+
+Paste $f$ and $g_1$ to obtain a continuous map $k : F \cup (Z \cap P_m) \to A$ satisfying $k((F \cup (Z \cap P_m)) \cap P_i) \subseteq K_i$ for all $i < m$. Applying the induction hypothesis a second time to $Z$, $A$, the closed domain $F \cup (Z \cap P_m)$, $k$, and the $m - 1$ constraints $(P_i, K_i)_{i=1}^{m-1}$ yields a continuous $g : Z \to A$ extending $k$ (hence extending $f$ and mapping $Z \cap P_m$ into $K_m$) and mapping $Z \cap P_i$ into $K_i$ for all $i < m$.
+\end{proof}
+
+\begin{proposition}[Finite rooted arc hulls]\label{prop:arc-hull}
+Let $X$ be a metric dendroid, let $a \in X$, and let $\alpha_1, \dots, \alpha_m : \I \to X$ ($m \ge 1$) be continuous paths with $\alpha_i(0) = a$ such that each $\alpha_i$ is either a topological embedding or constant. Set $T = \bigcup_{i=1}^m \alpha_i(\I)$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $T$ is a finite tree, and every subcontinuum of $T$ has the extension property in $X$;
+  \item any subcontinuum $D \subseteq X$ containing $\{a, \alpha_1(1), \dots, \alpha_m(1)\}$ satisfies $T \subseteq D$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(ii) is immediate from \cref{lem:arc-subset} applied to each nonconstant $\alpha_i$.
+
+For~(i), $T$ is compact and connected (a finite union of continua sharing $a$). The map $(i, t) \mapsto \alpha_i(t)$ is a continuous closed surjection from the compact locally connected space $\{1, \dots, m\} \times \I$ onto $T$, so $T$ is locally connected. Because $X$ is hereditarily unicoherent, $T$ contains no simple closed curve (a circle decomposes into two arcs meeting in a disconnected two-point set). Every endpoint $p$ of $T$ must equal $\alpha_i(0)$ or $\alpha_i(1)$ for some $i$ (if $p = \alpha_i(t)$ with $\alpha_i$ an embedding, then $t \in \{0, 1\}$ by definition of endpoint; if $\alpha_i$ is constant, then $p = \alpha_i(0)$), so $T$ has finitely many endpoints and is therefore a finite tree. Finally, by \cref{lem:extension}(i) and induction using \cref{lem:extension}(iii) on $\{a\} \cup \bigcup_{i=1}^k \alpha_i(\I)$, every subcontinuum of $T$ has the extension property in $X$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Apply \cref{cor:core-cover} to $X$, $A$, and $\delta = \varepsilon / 4$ to obtain a finite closed cover $\{P_k\}_{k \in K}$ of mesh $< \delta$ and subcontinua $D_k \subseteq P_k$ with $P_j \cap P_k \neq \emptyset \implies D_j \cap D_k \neq \emptyset$ and $A \subseteq \bigcup_{k \in K} D_k$.
+
+First, $D = \bigcup_{k \in K} D_k$ is a subcontinuum of $X$. It is compact and nonempty; if $D \subseteq U \cup V$ for closed sets $U, V \subseteq X$ both meeting $D$, set $F_U = \bigcup \{P_k : D_k \cap U \neq \emptyset\}$ and $F_V = \bigcup \{P_k : D_k \cap V \neq \emptyset\}$. These are nonempty closed sets covering $X$ (each $D_k$ meets $U$ or $V$), so by connectedness of $X$ there is $y \in F_U \cap F_V$, giving $j, k \in K$ with $y \in P_j \cap P_k$, $D_j \cap U \neq \emptyset$, and $D_k \cap V \neq \emptyset$. Then $D_j \cap D_k \neq \emptyset$, so $D_j \cup D_k$ is a connected subset of $D \subseteq U \cup V$ meeting both $U$ and $V$, forcing $D \cap U \cap V \neq \emptyset$.
+
+Second, for each $k \in K$, define the star
+\[
+  \St_k \;=\; \bigcup \{D_j : j \in K \text{ and } P_k \cap P_j \neq \emptyset\}.
+\]
+Each $\St_k$ is a finite union of continua $D_j$, all meeting $D_k$, hence a subcontinuum of $X$. Moreover, if $x \in P_k$ and $y \in \St_k$, then $y \in D_j \subseteq P_j$ for some $j$ with $P_k \cap P_j \neq \emptyset$; picking $z \in P_k \cap P_j$ gives
+\[
+  d(x, y) \;\le\; d(x, z) + d(z, y) \;<\; \delta + \delta \;=\; 2\delta \;=\; \varepsilon / 2.
+\]
+
+Now pick one point $b_k \in D_k$ for each $k \in K$, and set $F_0 = A \cup \{b_k : k \in K\} \subseteq D$ (finite and nonempty). Fix a root $a \in D$. For each $p \in F_0$, choose a continuous path $\alpha_p : \I \to X$ from $a$ to $p$ that is either constant (if $p = a$) or an embedded arc (if $p \neq a$). By \cref{lem:arc-subset}, $\alpha_p(\I) \subseteq D$ for all $p \in F_0$. Set $T = \bigcup_{p \in F_0} \alpha_p(\I) \subseteq D$. By \cref{prop:arc-hull}(i), $T$ is a finite tree containing $A$ and every subcontinuum of $T$ has the extension property in $X$.
+
+Apply \cref{lem:constrained} with ambient space $X$, target $T$, closed domain $T$, map $\mathrm{id}_T$, and the finite family of constraints $(P_k, \St_k)_{k \in K}$:
+\begin{itemize}
+  \item For $x \in T \cap P_k$, since $T \subseteq D = \bigcup_{j \in K} D_j$, we have $x \in D_j \subseteq P_j$ for some $j \in K$; then $x \in P_k \cap P_j$, so $x \in D_j \subseteq \St_k$.
+  \item For any $x \in X$, pick $j \in K$ with $x \in P_j$. Then $y = b_j \in T$ satisfies $y \in D_j \subseteq \St_k$ whenever $x \in P_k$ (since $x \in P_k \cap P_j$).
+\end{itemize}
+Thus $\mathrm{id}_T$ extends to a continuous retraction $r : X \to T$ such that $r(P_k) \subseteq \St_k$ for all $k \in K$. For every $x \in X$, choosing $k \in K$ with $x \in P_k$ gives $r(x) \in \St_k$ and therefore $d(x, r(x)) < \varepsilon / 2$. Finally, if $r(x_1) = r(x_2) = t \in T$, then $d(x_1, x_2) \le d(x_1, t) + d(t, x_2) < \varepsilon / 2 + \varepsilon / 2 = \varepsilon$.
+\end{proof}
+
+\Cref{cor:knaster} follows immediately from \cref{thm:main} by taking $A = \emptyset$.
+
+\section{Local real charts, approximative absolute retracts, and inverse limits}
+
+We now deduce Corollaries~\ref{cor:charts}, \ref{cor:aar}, and~\ref{cor:invlim} from \cref{thm:main} and \cref{prop:arc-hull}.
+
+\subsection{Local real charts}
+
+\begin{proof}[Proof of \cref{cor:charts}]
+Since $X$ is a nondegenerate continuum, pick distinct points $x_0, y_0 \in X$ and apply \cref{thm:main} with $A = \{x_0, y_0\}$ to obtain a finite tree $T = \bigcup_{i=1}^m \alpha_i(\I)$ with common root $a = \alpha_i(0)$, containing $\{x_0, y_0\}$ (hence nondegenerate), and a continuous retraction $r : X \to T$ with $d(x, r(x)) < \varepsilon / 2 < \varepsilon$ for all $x \in X$.
+
+It remains to find a finite set $F \subseteq T$ such that every $x \in T \setminus F$ has an open neighbourhood in $T$ homeomorphic to $\R$. For each ordered pair $(j, i) \in \{1, \dots, m\}^2$, consider $S_{j,i} = \alpha_j^{-1}(\alpha_i(\I)) \subseteq \I$. This set is closed in $\I$ and contains $0$ (as $\alpha_j(0) = a = \alpha_i(0)$), so it has a greatest element $m_{j,i} \in \I$. We claim $S_{j,i} = [0, m_{j,i}]$: if $\alpha_j$ is constant then $S_{j,i} = \I$ and $m_{j,i} = 1$; if $\alpha_j$ is an embedding then $\alpha_j(S_{j,i}) = \alpha_j(\I) \cap \alpha_i(\I)$ is connected by hereditary unicoherence, so $S_{j,i}$ is a connected subset of $\I$ containing $0$ and $m_{j,i}$, hence $[0, m_{j,i}]$.
+
+Define the finite set
+\[
+  F \;=\; \{a\} \;\cup\; \{\alpha_j(m_{j,i}) : 1 \le i, j \le m\} \;\subseteq\; T.
+\]
+Let $x \in T \setminus F$, and choose $i$ and $t \in \I$ with $\alpha_i(t) = x$. Since $x \neq a$, $\alpha_i$ must be an embedding and $t \neq 0$. For every $j$ and every $u \in \I$ with $\alpha_j(u) = x$, we have $u \in S_{j,i} = [0, m_{j,i}]$, so $u \le m_{j,i}$; in particular, $t \neq 1$ (since $t = 1$ would force $m_{i,i} = 1$ and $x = \alpha_i(m_{i,i}) \in F$). Now set
+\[
+  B \;=\; \bigcup_{j=1}^m \alpha_j([m_{j,i}, 1]),
+\]
+which is closed in $T$. We have $x \notin B$: if $x = \alpha_j(u)$ with $u \ge m_{j,i}$, then $u \le m_{j,i}$ gives $u = m_{j,i}$ and $x = \alpha_j(m_{j,i}) \in F$, contradiction. Thus $O = T \setminus B$ is an open neighbourhood of $x$ in $T$. Moreover, $O \subseteq \alpha_i(\I)$: any $y \in O$ equals $\alpha_j(u)$ for some $j$ and $u < m_{j,i}$, whence $u \in S_{j,i}$ and $y \in \alpha_i(\I)$.
+
+Since $\alpha_i^{-1}(O)$ is an open neighbourhood of $t \in (0, 1)$ in $\I$, choose $c, d \in \R$ with $0 < c < t < d < 1$ and $(c, d) \subseteq \alpha_i^{-1}(O)$. Because $\alpha_i : \I \to T$ is an embedding, $\alpha_i((c, d)) = W \cap \alpha_i(\I)$ for some open set $W \subseteq T$, and hence $\alpha_i((c, d)) = W \cap O$ is an open neighbourhood of $x$ in $T$ homeomorphic to $(c, d) \cong \R$.
+\end{proof}
+
+\subsection{Approximative absolute retracts}
+
+\begin{proof}[Proof of \cref{cor:aar}]
+Let $(X, d)$ be a metric dendroid, let $Y$ be a metric space, let $e : X \to Y$ be a topological embedding, and let $\varepsilon > 0$. If $Y = \emptyset$ then $X = \emptyset$, impossible since $X$ is nonempty; pick $y_0 \in Y$. By \cref{thm:main} (with $A = \emptyset$), there exist a finite tree $T = \bigcup_{i=1}^m \alpha_i(\I) \subseteq X$ (with common root $a = \alpha_i(0)$) and a continuous retraction $r : X \to T$ such that $d(x, r(x)) < \varepsilon$ for all $x \in X$.
+
+Equip $X \times Y$ with the product metric, and embed $X$ into $X \times Y$ via $\iota(x) = (x, y_0)$. We claim that $\iota(T)$ has the extension property in $X \times Y$. Indeed, for each $k = 0, 1, \dots, m$, set $T_k = \{a\} \cup \bigcup_{i=1}^k \alpha_i(\I)$. By induction on $k$, $T_k$ is a subcontinuum of $X$ and $\iota(T_k)$ has the extension property in $X \times Y$: the base $k = 0$ is a singleton (\cref{lem:extension}(i)), and for the step from $k - 1$ to $k$, $\alpha_k(\I) \cap T_{k-1}$ is a subcontinuum of $\alpha_k(\I)$ (nonempty as it contains $a$, and connected by hereditary unicoherence), so $\iota(\alpha_k(\I))$ and $\iota(\alpha_k(\I) \cap T_{k-1}) = \iota(\alpha_k(\I)) \cap \iota(T_{k-1})$ both have the extension property in $X \times Y$ by \cref{lem:extension}(i); applying \cref{lem:extension}(ii) completes the induction.
+
+Since $X$ is compact, $e(X)$ is closed in $Y$, and hence $X \times e(X)$ is closed in $X \times Y$. The map $f : e(X) \to T$ defined by $f(e(x)) = r(x)$ is continuous (as $e$ is an embedding), so $(x', y) \mapsto \iota(f(y))$ is a continuous map from $X \times e(X)$ into $\iota(T)$. Extending it to a continuous map $k : X \times Y \to \iota(T)$ and setting $g(y) = \pi_1(k(a, y)) \in T \subseteq X$ yields a continuous map $g : Y \to X$ satisfying $g(e(x)) = f(e(x)) = r(x)$, and hence $d(x, g(e(x))) = d(x, r(x)) < \varepsilon$, for all $x \in X$.
+\end{proof}
+
+\subsection{Inverse limits of nested finite trees}
+
+\begin{proof}[Proof of \cref{cor:invlim}]
+Equip the dendroid $X$ with a compatible metric $d$. We construct recursively a sequence of finite rooted arc hulls $T_n \subseteq X$ (each with finite generating set $A_n$ consisting of its root and arc endpoints, so that by \cref{prop:arc-hull}(ii) any subcontinuum containing $A_n$ contains $T_n$), continuous retractions $r_n : X \to T_n$, and partial composites $a_{i,n} : X \to X$ ($i, n \in \N$) such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $T_n \subseteq T_{n+1}$ for every $n \in \N$;
+  \item $a_{i,n} = \mathrm{id}_X$ whenever $n \le i$, and $a_{i,n+1} = a_{i,n} \circ r_n$ whenever $i \le n$;
+  \item $\sup_{x \in X} d(a_{i,n}(x), a_{i,n+1}(x)) \le 2^{-(n+1)}$ for all $i, n \in \N$.
+\end{enumerate}
+
+Start with an auxiliary finite rooted arc hull $T_{-1}$ from \cref{thm:main} (with $A = \emptyset$, $\varepsilon = 1$) and $a_{i,0} = \mathrm{id}_X$ for all $i$. Given $T_{n-1}$ and continuous maps $a_{0,n}, \dots, a_{n,n} : X \to X$, the map $x \mapsto (a_{0,n}(x), \dots, a_{n,n}(x))$ from the compact metric space $X$ to $X^{n+1}$ (with the supremum metric) is uniformly continuous. Choose $\delta > 0$ such that $d(x, y) < \delta$ implies $d(a_{i,n}(x), a_{i,n}(y)) \le 2^{-(n+1)}$ for all $0 \le i \le n$. Applying \cref{thm:main} to the finite generating set $A_{n-1}$ of $T_{n-1}$ and $\delta$ yields a finite rooted arc hull $T_n \supseteq A_{n-1}$ (hence $T_{n-1} \subseteq T_n$ by \cref{prop:arc-hull}(ii)) and a continuous retraction $r_n : X \to T_n$ with $d(x, r_n(x)) < \delta$ for all $x \in X$. Define $a_{i,n+1} = a_{i,n} \circ r_n$ for $i \le n$ and $a_{i,n+1} = a_{i,n} = \mathrm{id}_X$ for $i > n$. Then~(1)--(3) hold at stage $n$.
+
+For each fixed $i \in \N$, by~(3) the sequence $(a_{i,n})_{n \in \N}$ is uniformly Cauchy in the complete space $C(X, X)$ with the supremum metric, and therefore converges uniformly to a continuous map $g_i : X \to X$. We record three properties of the family $(g_i)_{i \in \N}$:
+\begin{itemize}
+  \item Since $a_{i,i} = \mathrm{id}_X$, summing~(3) from $n = i$ to $\infty$ gives $d(x, g_i(x)) \le \sum_{n=i}^\infty 2^{-(n+1)} = 2^{-i}$ for all $x \in X$; in particular, $g_i(x) \to x$ as $i \to \infty$.
+  \item By induction on $n \ge i + 1$, $a_{i,n} = r_i \circ a_{i+1,n}$ (base $n = i + 1$: $a_{i,i+1} = r_i = r_i \circ a_{i+1,i+1}$; step: $a_{i,n+1} = a_{i,n} \circ r_n = r_i \circ a_{i+1,n} \circ r_n = r_i \circ a_{i+1,n+1}$). Letting $n \to \infty$ and using continuity of $r_i$ yields $r_i \circ g_{i+1} = g_i$, which also implies $g_i(X) \subseteq T_i$.
+  \item For every $x \in T_i$ and every $n \ge i$, we have $x \in T_i \subseteq T_n$ by~(1), so $r_n(x) = x$. By induction on $n \ge i$, $a_{i,n}(x) = x$, and letting $n \to \infty$ gives $g_i(x) = x$.
+\end{itemize}
+
+For each $n \in \N$, let $b_n = r_n|_{T_{n+1}} : T_{n+1} \to T_n$, which is a continuous retraction onto the nested subtree $T_n \subseteq T_{n+1}$, and form the inverse limit
+\[
+  L \;=\; \Bigl\{ z = (z_n)_{n \in \N} \in \prod_{n \in \N} T_n : b_n(z_{n+1}) = z_n \text{ for all } n \in \N \Bigr\}
+\]
+with the subspace topology inherited from $\prod_{n \in \N} T_n$. Define $\Phi : X \to L$ by $\Phi(x) = (g_n(x))_{n \in \N}$. Then $\Phi$ is well-defined (since $g_n(x) \in T_n$ and $b_n(g_{n+1}(x)) = g_n(x)$) and continuous.
+
+If $\Phi(x) = \Phi(y)$, then $g_n(x) = g_n(y)$ for all $n$, whence $x = \lim_{n \to \infty} g_n(x) = \lim_{n \to \infty} g_n(y) = y$, so $\Phi$ is injective. To see that $\Phi$ is surjective, note that $\Phi(X)$ is compact and hence closed in the Hausdorff space $L$. Let $z = (z_n)_{n \in \N} \in L$. Every basic open neighbourhood of $z$ in $L$ constrains only finitely many coordinates $0, 1, \dots, N$. Consider $w = \Phi(z_N) \in \Phi(X)$. Since $z_N \in T_N$, we have $w_N = g_N(z_N) = z_N$; applying the bonding equations $b_k$ inductively downwards yields $w_k = z_k$ for all $k \le N$. Thus every neighbourhood of $z$ in $L$ meets $\Phi(X)$, so $z \in \cl{\Phi(X)} = \Phi(X)$. As a continuous bijection from the compact space $X$ onto the Hausdorff space $L$, $\Phi$ is a homeomorphism.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Cauty2007}
+R.\ Cauty, \emph{Sur l'approximation interne des dendro\"ides par des arbres}, preprint, 2007.
+
+\bibitem{CCS2008}
+R.\ Cauty, W.\ J.\ Charatonik, and J.\ Smith, \emph{Approximation of dendroids by trees}, in \emph{Analysis and Topology}, Lviv Polytechnic National University, Lviv, 2008.
+
+\bibitem{Charatonik2003}
+J.\ J.\ Charatonik, \emph{On an old problem of Knaster}, in \emph{Problems from Topology Proceedings} (E.\ Pearl, ed.), Topology Atlas, Toronto, 2003, pp.~195--196.
+
+\bibitem{Clapp1971}
+M.\ H.\ Clapp, \emph{On a generalization of absolute neighborhood retracts}, Fund.\ Math.\ \textbf{70} (1971), no.~2, 117--130.
+
+\bibitem{Fugate1971}
+J.\ B.\ Fugate, \emph{Small retractions of smooth dendroids onto trees}, Fund.\ Math.\ \textbf{71} (1971), no.~3, 255--262.
+
+\bibitem{MM2007}
+V.\ Mart\'inez-de-la-Vega and J.\ M.\ Mart\'inez-Montejano, \emph{Open problems on dendroids}, in \emph{Open Problems in Topology~II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, Ch.~35, pp.~319--334.
+
+\bibitem{Noguchi1953}
+H.\ Noguchi, \emph{A generalization of absolute neighborhood retracts}, K\=odai Math.\ Sem.\ Rep.\ \textbf{5} (1953), no.~1, 20--22.
+
+\bibitem{Oversteegen2004}
+L.\ G.\ Oversteegen, \emph{Continuum theory} (with J.\ C.\ Mayer), in \emph{Encyclopedia of General Topology} (K.\ P.\ Hart, J.\ Nagata, and J.\ E.\ Vaughan, eds.), Elsevier, Amsterdam, 2004, Section~f-1, p.~289.
+
+\bibitem{Prajs2003}
+J.\ R.\ Prajs, \emph{Continuum theory}, in \emph{Problems from Topology Proceedings} (E.\ Pearl, ed.), Topology Atlas, Toronto, 2003, pp.~184--188.
+\end{thebibliography}
+
+\end{document}

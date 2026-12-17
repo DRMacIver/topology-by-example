@@ -1,0 +1,439 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\title[Countable Tightness in Compact Groups]{Dense Subspaces and Subgroups of Countable Tightness in Compact Topological Groups}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proofs by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\newcommand{\Ztwo}{\mathbb{Z}_2}
+\newcommand{\Sigfin}{\Sigma_{\mathrm{fin}}}
+
+\begin{document}
+\begin{abstract}
+We establish a sharp dichotomy in $\ZFC$ between dense subspaces and dense subgroups of compact Hausdorff topological groups with respect to convergence and tightness properties. First, we prove that every compact Hausdorff topological group $G$ contains a dense, zero-dimensional, $\sigma$-compact, Fr\'echet--Urysohn subspace, and consequently a dense sequential subspace and a dense subspace of countable tightness. The subspace is realized as a finite-support product of countable dense subsets of successive kernel layers across a well-ordered point-separating family of compact metrizable quotients, embedded into $G$ via a transfinite triangular system of continuous selections over zero-dimensional Lindel\"of spaces. Second, we construct a compact Hausdorff topological group---a $2$-step nilpotent central extension of elementary abelian $2$-groups indexed by a set of cardinality greater than $\cont$---in which every dense subgroup fails to have countable tightness. These results resolve Problems~4.1.1, 4.1.2, 4.1.4, 9.8.1, and the subgroup part of Problem~9.8.2 of Arhangel'skii and Tkachenko~\cite{ArhangelskiiTkachenko2008}, Problem~10.21(b) of Arhangel'skii~\cite{Arhangelskii2002}, and Arhangel'skii's compact-group question in~\cite{Pearl2003}.
+\end{abstract}
+\JournalMasthead{TBE-J-00008}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proofs and Lean~4 formalisations by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster. Settles \TbeOp{0161}, \TbeOpNum{0232}, \TbeOpNum{0311}, \TbeOpNum{0454}, \TbeOpNum{0653}, \TbeOpNum{1135}, \TbeOpNum{1136}, \TbeOpNum{1565}, and \TbeOpNum{2842}. Article page: \url{https://topologybyexample.com/journal/00008/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Recall that a topological space $X$ has \emph{countable tightness} if whenever $A \subseteq X$ and $x \in \cl{A}$, there exists a countable subset $B \subseteq A$ with $x \in \cl{B}$; $X$ is \emph{sequential} if every sequentially closed subset of $X$ is closed; and $X$ is \emph{Fr\'echet--Urysohn} if whenever $A \subseteq X$ and $x \in \cl{A}$, there exists a sequence in $A$ converging to $x$. Every Fr\'echet--Urysohn space is sequential, and every sequential space has countable tightness.
+
+By the Ivanovskii--Kuz'minov theorem~\cite{Ivanovskii1958,Kuzminov1959}, every compact Hausdorff topological group is a dyadic compactum, and a compact Hausdorff group has countable tightness if and only if it is metrizable (see~\cite{ArhangelskiiTkachenko2008}). For non-metrizable compact Hausdorff groups, it is therefore natural to ask whether countable tightness, sequentiality, or the Fr\'echet--Urysohn property can always be witnessed on a \emph{dense} subspace or a \emph{dense subgroup}. Specifically:
+\begin{itemize}
+  \item A.\ V.\ Arhangel'skii asked in~\cite[Problem~10.21(b), p.~44]{Arhangelskii2002} whether every compact Hausdorff topological group contains a dense Fr\'echet--Urysohn subspace (\TbeOp{1565}), and in~\cite[\S2.2, p.~125]{Pearl2003} whether every infinite compact Hausdorff group contains a dense sequential subspace (\TbeOp{2842}).
+  \item A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko asked in~\cite[Problems~4.1.1 and~4.1.2, p.~225]{ArhangelskiiTkachenko2008} whether every compact Hausdorff topological group contains a dense subspace of countable tightness (\TbeOp{0161}) or a dense sequential subspace (\TbeOp{0311}).
+  \item In the same monograph~\cite[Problem~4.1.4, p.~225; Problems~9.8.1 and~9.8.2, p.~633]{ArhangelskiiTkachenko2008}, Arhangel'skii and Tkachenko asked whether every compact Hausdorff topological group contains a dense \emph{subgroup} of countable tightness (\TbeOp{0232}), a dense sequential subgroup (\TbeOp{0454}), a dense countably compact subgroup of countable tightness (\TbeOp{1135}), a dense countably compact sequential subgroup (\TbeOp{1136}), or a dense countably compact $\aleph_0$-monolithic subgroup of countable tightness (\TbeOp{0653}).
+\end{itemize}
+
+In this paper we settle all of these questions in $\ZFC$, showing that dense subspaces and dense subgroups behave in opposite ways.
+
+\begin{theorem}\label{thm:dense-frechet}
+Every compact Hausdorff topological group $G$ contains a dense, zero-dimensional, $\sigma$-compact, Fr\'echet--Urysohn subspace.
+\end{theorem}
+
+\begin{corollary}\label{cor:dense-subspaces}
+Every compact Hausdorff topological group contains a dense Fr\'echet--Urysohn subspace, a dense sequential subspace, and a dense subspace of countable tightness.
+\end{corollary}
+
+\begin{theorem}\label{thm:no-dense-tight-subgroup}
+There exists a compact Hausdorff topological group $G$ (a $2$-step nilpotent central extension of elementary abelian $2$-groups) such that no dense subgroup of $G$ has countable tightness.
+\end{theorem}
+
+\begin{corollary}\label{cor:no-dense-subgroups}
+There exists a compact Hausdorff topological group containing no dense subgroup of countable tightness, and in particular no dense sequential subgroup, no dense countably compact subgroup of countable tightness, no dense countably compact sequential subgroup, and no dense countably compact $\aleph_0$-monolithic subgroup of countable tightness.
+\end{corollary}
+
+\begin{remark}[Literature status]
+Literature checks through 2026 across arXiv and standard topological-group references did not locate a prior resolution of either \cref{thm:dense-frechet} or \cref{thm:no-dense-tight-subgroup}. No priority claim is made beyond the checked references. Note that Arhangel'skii and Tkachenko's Problem~4.1.3~\cite[p.~225]{ArhangelskiiTkachenko2008} (whether every compact Hausdorff group contains a dense \emph{countably compact} $\aleph_0$-monolithic subspace of countable tightness) is not settled by \cref{thm:dense-frechet}, since the subspace constructed here is $\sigma$-compact rather than countably compact.
+\end{remark}
+
+\section{The finite-support parameter space and continuous selection}
+
+We begin by assembling two topological ingredients needed for \cref{thm:dense-frechet}: the properties of a finite-support product of countable metrizable spaces, and a self-contained zero-dimensional Lindel\"of continuous selection theorem (cf.\ Michael's selection theory~\cite{Michael1956}).
+
+\begin{definition}[Finite-support product]
+Let $I$ be an index set, let $(D_i)_{i \in I}$ be a family of topological spaces, and fix a base point $e_i \in D_i$ for each $i \in I$. The \emph{finite-support product} is the subspace
+\[
+  \Sigfin(D_i, e_i) \;=\; \Bigl\{\, p \in \prod_{i \in I} D_i \;:\; \supp(p) = \{i \in I : p_i \neq e_i\} \text{ is finite} \,\Bigr\}
+\]
+equipped with the subspace topology inherited from the product topology on $\prod_{i \in I} D_i$.
+\end{definition}
+
+\begin{proposition}\label{prop:param-space}
+Let $(D_i)_{i \in I}$ be a family of countable metrizable spaces with base points $e_i \in D_i$, and put $P = \Sigfin(D_i, e_i)$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $P$ is Fr\'echet--Urysohn;
+  \item $P$ is zero-dimensional (it has a basis of clopen sets);
+  \item $P$ is $\sigma$-compact, and in particular Lindel\"of.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For each $i \in I$, fix a compatible metric $d_i$ on $D_i$.
+
+\emph{(i)} Let $A \subseteq P$ and $x \in \cl{A}$. For any $n \in \N$ and any finite set $F \subseteq I$, the set
+\[
+  U(n, F) \;=\; \bigl\{\, y \in P : \forall i \in F,\; d_i(y_i, x_i) < 2^{-n} \,\bigr\}
+\]
+is an open neighbourhood of $x$ in $P$, so there exists $a(n, F) \in A \cap U(n, F)$. Define finite sets $F_n \subseteq I$ recursively by $F_0 = \supp(x)$ and $F_{n+1} = F_n \cup \supp(a(n, F_n))$, and set $a_n = a(n, F_n) \in A$. Then $F_0 \subseteq F_1 \subseteq \cdots$ is increasing. We check that $a_n \to x$ coordinatewise in $\prod_{i \in I} D_i$, and hence in $P$. Fix $i \in I$.
+\begin{itemize}
+  \item If $i \in F_m$ for some $m \in \N$, then $i \in F_n$ for all $n \ge m$, so $d_i((a_n)_i, x_i) < 2^{-n}$ for all $n \ge m$, giving $(a_n)_i \to x_i$.
+  \item If $i \notin \bigcup_{n \in \N} F_n$, then $i \notin F_0 = \supp(x)$ gives $x_i = e_i$, and $i \notin F_{n+1} \supseteq \supp(a_n)$ gives $(a_n)_i = e_i$ for every $n \in \N$, so $(a_n)_i = x_i$ for all $n$.
+\end{itemize}
+Thus $a_n \to x$ in $P$, proving that $P$ is Fr\'echet--Urysohn.
+
+\emph{(ii)} Each $D_i$ is countable and metrizable, hence zero-dimensional: for any $z \in D_i$ and $\varepsilon > 0$, the countable set $\{d_i(z, y) : y \in D_i\}$ omits some radius $r \in (0, \varepsilon)$, so $\{y \in D_i : d_i(z, y) < r\} = \{y \in D_i : d_i(z, y) \le r\}$ is a clopen neighbourhood of $z$ inside the $\varepsilon$-ball. A product of zero-dimensional spaces is zero-dimensional, and zero-dimensionality is hereditary, so $P$ is zero-dimensional.
+
+\emph{(iii)} For each $i \in I$, fix an injection $\mathrm{enc}_i : D_i \to \N$. For each $n \in \N$, define
+\[
+  C_{n, i} \;=\; \{e_i\} \cup \{y \in D_i : \mathrm{enc}_i(y) \le n\} \;\subseteq\; D_i,
+\]
+which is finite and hence compact, and set
+\[
+  S_n \;=\; \Bigl\{\, y \in \prod_{i \in I} D_i \;:\; \text{for every finite } F \subseteq I,\; (\forall i \in F,\; y_i \neq e_i) \implies |F| \le n \,\Bigr\}.
+\]
+Each $S_n$ is closed in $\prod_{i \in I} D_i$: if $y \notin S_n$, there is a finite set $F \subseteq I$ with $|F| > n$ and $y_i \neq e_i$ for all $i \in F$, and $\{z \in \prod_{i \in I} D_i : \forall i \in F,\; z_i \neq e_i\}$ is an open neighbourhood of $y$ disjoint from $S_n$. By Tychonoff's theorem, $K_n = \bigl(\prod_{i \in I} C_{n,i}\bigr) \cap S_n$ is compact in $\prod_{i \in I} D_i$. Every $y \in K_n$ has $|\supp(y)| \le n$, so $K_n \subseteq P$, and $K_n$ is compact in $P$. Conversely, for any $x \in P$, the set $\supp(x)$ is finite, so setting $n = \max\bigl(\{|\supp(x)|\} \cup \{\mathrm{enc}_i(x_i) : i \in \supp(x)\}\bigr)$ yields $x \in K_n$. Hence $P = \bigcup_{n \in \N} K_n$ is $\sigma$-compact, and therefore Lindel\"of.
+\end{proof}
+
+\begin{lemma}[Open-graph selection]\label{lem:select-open}
+Let $P$ be a zero-dimensional Lindel\"of space, let $M$ be a set, and let $S \subseteq P \times M$ be a relation such that:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $x \in P$, there exists $y \in M$ with $(x, y) \in S$;
+  \item for every $y \in M$, the section $\{x \in P : (x, y) \in S\}$ is open in $P$.
+\end{enumerate}
+Then for any topology on $M$, there exists a locally constant (hence continuous) map $f : P \to M$ such that $(x, f(x)) \in S$ for all $x \in P$.
+\end{lemma}
+
+\begin{proof}
+If $P = \emptyset$, the empty map works. Assume $P \neq \emptyset$. For each $x \in P$, pick $g(x) \in M$ with $(x, g(x)) \in S$. By~(ii) and zero-dimensionality of $P$, there is a clopen neighbourhood $U_x$ of $x$ with $U_x \subseteq \{z \in P : (z, g(x)) \in S\}$. Since $P$ is Lindel\"of and nonempty, the open cover $\{U_x : x \in P\}$ has a countable subcover $(U_{x_n})_{n \in \N}$. For each $x \in P$, put
+\[
+  k(x) \;=\; \min\{\, n \in \N : x \in U_{x_n} \,\}, \qquad f(x) \;=\; g(x_{k(x)}).
+\]
+Then $x \in U_{x_{k(x)}}$ gives $(x, f(x)) \in S$. Moreover, the set
+\[
+  V_x \;=\; U_{x_{k(x)}} \setminus \bigcup_{n < k(x)} U_{x_n}
+\]
+is an open neighbourhood of $x$ on which $k$ (and therefore $f$) is constant. Hence $f$ is locally constant and continuous.
+\end{proof}
+
+\begin{theorem}[Zero-dimensional Lindel\"of selection]\label{thm:selection}
+Let $P$ be a zero-dimensional Lindel\"of space, let $(M, d)$ be a complete metric space, and let $R \subseteq P \times M$ be a relation such that:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $x \in P$, the fibre $R_x = \{y \in M : (x, y) \in R\}$ is nonempty and closed in $M$;
+  \item for every open set $U \subseteq M$, the set $\{x \in P : R_x \cap U \neq \emptyset\}$ is open in $P$.
+\end{enumerate}
+Then there exists a continuous map $f : P \to M$ such that $(x, f(x)) \in R$ for every $x \in P$.
+\end{theorem}
+
+\begin{proof}
+For $n \in \N$, write $r_n = 2^{-n}$ and define $A_n(x, y)$ to mean $R_x \cap B(y, r_n) \neq \emptyset$, where $B(y, r_n) = \{z \in M : d(z, y) < r_n\}$. By~(ii), $\{x \in P : A_n(x, y)\}$ is open in $P$ for every $y \in M$.
+
+We recursively construct continuous maps $u_n : P \to M$ ($n \in \N$) such that $A_n(x, u_n(x))$ holds for all $x \in P$, and $d(u_n(x), u_{n+1}(x)) < r_n$ for all $x \in P$ and $n \in \N$. For $n = 0$, every $x \in P$ has some $y \in R_x$, which satisfies $A_0(x, y)$, so \cref{lem:select-open} applied to $A_0$ produces a continuous $u_0 : P \to M$. Given $u_n$, consider the relation
+\[
+  S_n(x, y) \;\iff\; d(y, u_n(x)) < r_n \;\land\; A_{n+1}(x, y).
+\]
+For each $y \in M$, the set $\{x \in P : S_n(x, y)\}$ is the intersection of two open sets (by continuity of $u_n$ and~(ii)), hence open. For each $x \in P$, since $A_n(x, u_n(x))$ holds, there exists $z \in R_x$ with $d(z, u_n(x)) < r_n$, and this $z$ satisfies $S_n(x, z)$. Thus \cref{lem:select-open} yields a continuous map $u_{n+1} : P \to M$ with $d(u_n(x), u_{n+1}(x)) < r_n$ and $A_{n+1}(x, u_{n+1}(x))$ for all $x \in P$.
+
+Because $d(u_n(x), u_{n+1}(x)) \le 2^{-n}$ uniformly in $x \in P$ and $M$ is complete, $(u_n(x))_{n \in \N}$ converges for each $x \in P$ to a limit $f(x) \in M$ satisfying
+\[
+  d(u_n(x), f(x)) \;\le\; \sum_{k=n}^{\infty} 2^{-k} \;=\; 2^{1-n}.
+\]
+Thus $u_n \to f$ uniformly on $P$, so $f : P \to M$ is continuous. Finally, fix $x \in P$ and $\varepsilon > 0$. Choose $n \in \N$ such that $2^{1-n} < \varepsilon/2$ (hence $r_n < \varepsilon/2$ and $d(u_n(x), f(x)) < \varepsilon/2$). Since $A_n(x, u_n(x))$ holds, there exists $z \in R_x$ with $d(z, u_n(x)) < r_n < \varepsilon/2$, and the triangle inequality gives $d(z, f(x)) < \varepsilon$. Because $R_x$ is closed, $f(x) \in R_x$, i.e.\ $(x, f(x)) \in R$.
+\end{proof}
+
+\section{Dense Fr\'echet--Urysohn subspaces of compact groups}
+
+We now prove \cref{thm:dense-frechet} in three steps: separating points of $G$ by compact metrizable quotients, building a triangular coordinate embedding of a finite-support product, and proving that its image is dense.
+
+\begin{lemma}[Compact metrizable quotients]\label{lem:metrizable-quotients}
+Let $G$ be a compact Hausdorff topological group. Then there exists a family of continuous group homomorphisms $(q_i : G \to M_i)_{i \in I}$ into compact metrizable topological groups $M_i$ that separates points of $G$: if $q_i(x) = q_i(y)$ for all $i \in I$, then $x = y$.
+\end{lemma}
+
+\begin{proof}
+Take $I = C(G, \R)$, the set of continuous real-valued functions on $G$. For each $f \in C(G, \R)$, define
+\[
+  N_f \;=\; \{\, g \in G : \forall a, b \in G,\; f(agb) = f(ab) \,\}.
+\]
+Clearly $1 \in N_f$. If $x, y \in N_f$, then for all $a, b \in G$,
+\[
+  f(a(xy)b) \;=\; f((ax)yb) \;=\; f(axb) \;=\; f(ab),
+\]
+so $xy \in N_f$. If $x \in N_f$, then $f(ax^{-1}b) = f((ax^{-1})xb) = f(ab)$, so $x^{-1} \in N_f$. For any $n \in N_f$ and $g \in G$, $f(a(gng^{-1})b) = f((ag)n(g^{-1}b)) = f((ag)(g^{-1}b)) = f(ab)$, so $N_f$ is a normal subgroup of $G$.
+
+Equip $C(G \times G, \R)$ with the uniform metric $\dist(\varphi, \psi) = \sup_{(u,v) \in G \times G} |\varphi(u,v) - \psi(u,v)|$. Since $G$ is compact and $(x, (u,v)) \mapsto f(uxv)$ is continuous on $G \times (G \times G)$, the map $\alpha_f : G \to C(G \times G, \R)$ defined by $\alpha_f(x)(u, v) = f(uxv)$ is continuous. For $x, y \in G$, we claim that
+\[
+  \alpha_f(x) = \alpha_f(y) \;\iff\; x^{-1} y \in N_f.
+\]
+Indeed, if $\alpha_f(x) = \alpha_f(y)$, then for all $u, v \in G$,
+\[
+  f(u (x^{-1} y) v) \;=\; \alpha_f(y)(ux^{-1}, v) \;=\; \alpha_f(x)(ux^{-1}, v) \;=\; f(ux^{-1} x v) \;=\; f(uv),
+\]
+so $x^{-1} y \in N_f$. Conversely, if $x^{-1} y \in N_f$, then $f(uyv) = f((ux)(x^{-1}y)v) = f(uxv)$ for all $u, v \in G$, so $\alpha_f(x) = \alpha_f(y)$.
+
+In particular, $N_f = \alpha_f^{-1}(\{\alpha_f(1)\})$ is closed in $G$. Hence the quotient $M_f = G / N_f$ is a compact Hausdorff topological group, and the quotient homomorphism $q_f : G \to M_f$ is continuous. Because $\alpha_f$ is constant on cosets of $N_f$, it descends to a continuous injection $\beta_f : M_f \to C(G \times G, \R)$. Since $M_f$ is compact and $C(G \times G, \R)$ is metric (hence Hausdorff), $\beta_f$ is a topological embedding, so $M_f$ is metrizable.
+
+Finally, suppose $q_f(x) = q_f(y)$ for all $f \in C(G, \R)$, and set $g = x^{-1} y \in \bigcap_{f \in C(G, \R)} N_f$. If $g \neq 1$, then since $G$ is compact Hausdorff (hence normal), Urysohn's lemma yields $f \in C(G, \R)$ with $f(g) = 0$ and $f(1) = 1$, contradicting $f(1 \cdot g \cdot 1) = f(1 \cdot 1)$. Thus $g = 1$, i.e.\ $x = y$.
+\end{proof}
+
+For the remainder of this section, fix a compact Hausdorff topological group $G$ and a point-separating family $(q_i : G \to M_i)_{i \in I}$ of continuous homomorphisms into compact metrizable topological groups $M_i$, equipped with a well-ordering $<$ on $I$. For each $i \in I$, define the $i$-th \emph{layer}
+\[
+  L_i \;=\; q_i\bigl(\{\, g \in G : \forall j < i,\; q_j(g) = 1 \,\}\bigr) \;\subseteq\; M_i.
+\]
+Note that $1 \in L_i$, and $L_i$ is a compact subgroup of $M_i$ (as the continuous homomorphic image of the closed subgroup $\bigcap_{j < i} \ker(q_j)$). Since $M_i$ is compact metrizable, $L_i$ is separable, so we may choose a countable dense subset $D_i \subseteq L_i$ with $1 \in D_i$. Set $e_i = 1 \in D_i$ and let $P = \Sigfin(D_i, e_i)$ be the finite-support product. By \cref{prop:param-space}, $P$ is zero-dimensional, $\sigma$-compact (hence Lindel\"of), and Fr\'echet--Urysohn.
+
+For each $i \in I$, define the truncation map $\tau_i : P \to P$ by
+\[
+  (\tau_i(p))_j \;=\;
+  \begin{cases}
+    p_j & \text{if } j < i, \\
+    1 & \text{if } j \ge i.
+  \end{cases}
+\]
+Clearly $\supp(\tau_i(p)) \subseteq \supp(p)$ is finite, $\tau_i$ is continuous (each coordinate map is either a coordinate projection or constant), $\tau_i(p) = \tau_i(t)$ whenever $p_j = t_j$ for all $j < i$, and $\tau_j(\tau_i(p)) = \tau_j(p)$ whenever $j \le i$.
+
+\begin{lemma}[Compactness realization]\label{lem:realize}
+Let $K \subseteq G$ be nonempty and compact, let $S \subseteq I$, and let $(a_j)_{j \in S} \in \prod_{j \in S} M_j$. Suppose that for every $j \in S$, there exists $g \in K$ such that $q_\ell(g) = a_\ell$ for all $\ell \in S$ with $\ell \le j$. Then there exists $g \in K$ such that $q_j(g) = a_j$ for all $j \in S$.
+\end{lemma}
+
+\begin{proof}
+For each $j \in S$, the set $C_j = \{g \in G : q_j(g) = a_j\}$ is closed in $G$. Given any finite subset $F \subseteq S$, if $F = \emptyset$ then $K \neq \emptyset$, while if $F \neq \emptyset$ then letting $j = \max F \in S$, the hypothesis supplies $g \in K$ with $q_\ell(g) = a_\ell$ for all $\ell \in F$, so $g \in K \cap \bigcap_{\ell \in F} C_\ell$. By compactness of $K$, the intersection $K \cap \bigcap_{j \in S} C_j$ is nonempty.
+\end{proof}
+
+\begin{lemma}[One-step continuous lift]\label{lem:choose-next}
+Let $i \in I$, and let $a : P \to \prod_{j < i} M_j$ be a continuous map such that for every $p \in P$, there exists $g \in G$ with $q_j(g) = a(p)_j$ for all $j < i$. Then there exists a continuous map $s : P \to M_i$ such that for every $p \in P$, there exists $g \in G$ satisfying $q_j(g) = a(p)_j$ for all $j < i$ and $q_i(g) = s(p)$.
+\end{lemma}
+
+\begin{proof}
+Define the continuous homomorphism $b : G \to \prod_{j < i} M_j$ by $b(g) = (q_j(g))_{j < i}$, and consider the relation $R \subseteq P \times M_i$ given by
+\[
+  R(p, m) \;\iff\; \exists g \in G,\; b(g) = a(p) \;\land\; q_i(g) = m.
+\]
+For each $p \in P$, the fibre $R_p = q_i(b^{-1}(\{a(p)\}))$ is nonempty by hypothesis, and closed in $M_i$ because $b^{-1}(\{a(p)\})$ is closed (hence compact) in $G$ and $M_i$ is Hausdorff.
+
+To check lower semicontinuity, let $U \subseteq M_i$ be open, and define
+\[
+  W \;=\; \bigl\{\, x \in G : \exists y \in G,\; q_i(y) \in U \;\land\; b(y) = b(x) \,\bigr\}.
+\]
+We claim that $W$ is open in $G$. Indeed, if $x \in W$ is witnessed by $y \in G$, put $k = x^{-1} y \in G$. Then $b(k) = b(x)^{-1} b(y) = 1$ and $q_i(xk) = q_i(y) \in U$. By continuity of $z \mapsto q_i(zk)$, there is a neighbourhood $V$ of $x$ in $G$ such that $q_i(zk) \in U$ for all $z \in V$. For every $z \in V$, we have $b(zk) = b(z) b(k) = b(z)$ and $q_i(zk) \in U$, so $z \in W$. Thus $W$ is open.
+
+We next verify that
+\[
+  \{\, p \in P : R_p \cap U \neq \emptyset \,\} \;=\; a^{-1}\Bigl(\Bigl(\prod_{j < i} M_j\Bigr) \setminus b(G \setminus W)\Bigr).
+\]
+If $p \in P$ satisfies $R_p \cap U \neq \emptyset$, then there is $y \in G$ with $b(y) = a(p)$ and $q_i(y) \in U$; hence every $z \in G$ with $b(z) = a(p)$ satisfies $b(z) = b(y)$ and therefore belongs to $W$, so $a(p) \notin b(G \setminus W)$. Conversely, if $a(p) \notin b(G \setminus W)$, pick $g \in G$ with $b(g) = a(p)$ (by hypothesis); then $g \in W$, so there exists $y \in G$ with $q_i(y) \in U$ and $b(y) = b(g) = a(p)$, giving $q_i(y) \in R_p \cap U$.
+
+Since $G \setminus W$ is compact and $b$ is continuous into the Hausdorff space $\prod_{j < i} M_j$, the image $b(G \setminus W)$ is closed. By continuity of $a$, the set $\{p \in P : R_p \cap U \neq \emptyset\}$ is open in $P$. Since $P$ is zero-dimensional and Lindel\"of (\cref{prop:param-space}) and $M_i$ is compact metrizable (hence completely metrizable), \cref{thm:selection} yields a continuous map $s : P \to M_i$ with $(p, s(p)) \in R$ for all $p \in P$.
+\end{proof}
+
+\begin{proposition}[Triangular realization]\label{prop:triangular}
+There exist a map $f : P \to G$ and a family of continuous maps $s_i : P \to M_i$ ($i \in I$) such that
+\begin{equation}\label{eq:triangular}
+  q_i(f(p)) \;=\; s_i(\tau_i(p)) \cdot p_i \qquad \text{for all } p \in P \text{ and all } i \in I.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We define $s_i : P \to M_i$ by well-founded recursion on $i \in I$ so that the following inductive property holds for every $i \in I$:
+\begin{equation}\label{eq:ind-lift}
+  \forall p \in P,\; \exists g \in G,\; \forall j \le i,\quad q_j(g) = s_j(\tau_j(p)) \cdot p_j.
+\end{equation}
+Fix $i \in I$ and suppose continuous maps $s_j : P \to M_j$ have been defined for all $j < i$ so that~\eqref{eq:ind-lift} holds for every $j < i$. Define $a_i : P \to \prod_{j < i} M_j$ by $(a_i(p))_j = s_j(\tau_j(p)) \cdot p_j$. Since each $s_j$ and $\tau_j$ is continuous, $a_i$ is continuous. For every $r \in P$ and every $j < i$, the inductive hypothesis~\eqref{eq:ind-lift} at $j$ supplies $g \in G$ with $q_\ell(g) = (a_i(r))_\ell$ for all $\ell \le j$. Applying \cref{lem:realize} with $K = G$ and $S = \{j \in I : j < i\}$ yields, for every $r \in P$, an element $g \in G$ with $q_j(g) = (a_i(r))_j$ for all $j < i$.
+
+By \cref{lem:choose-next}, there exists a continuous map $s_i : P \to M_i$ such that for every $r \in P$, there is $g \in G$ with $q_j(g) = (a_i(r))_j$ for all $j < i$ and $q_i(g) = s_i(r)$. To verify~\eqref{eq:ind-lift} at $i$, let $p \in P$ and apply this property to $r = \tau_i(p)$ to obtain $g \in G$ satisfying $q_j(g) = s_j(\tau_j(\tau_i(p))) \cdot (\tau_i(p))_j$ for all $j < i$ and $q_i(g) = s_i(\tau_i(p))$. For $j < i$, we have $\tau_j(\tau_i(p)) = \tau_j(p)$ and $(\tau_i(p))_j = p_j$, so $q_j(g) = s_j(\tau_j(p)) \cdot p_j$. Since $p_i \in D_i \subseteq L_i$, there exists $k \in G$ with $q_j(k) = 1$ for all $j < i$ and $q_i(k) = p_i$. Then $gk \in G$ satisfies
+\[
+  q_j(gk) \;=\; q_j(g) \cdot 1 \;=\; s_j(\tau_j(p)) \cdot p_j \quad (j < i),
+  \qquad
+  q_i(gk) \;=\; s_i(\tau_i(p)) \cdot p_i,
+\]
+establishing~\eqref{eq:ind-lift} at $i$.
+
+Once $(s_i)_{i \in I}$ are constructed, for each $p \in P$, applying \cref{lem:realize} with $K = G$ and $S = I$ (using~\eqref{eq:ind-lift} for every $i \in I$) yields an element $f(p) \in G$ satisfying~\eqref{eq:triangular} for all $i \in I$.
+\end{proof}
+
+\begin{lemma}[Embedding]\label{lem:embedding}
+The map $f : P \to G$ of \cref{prop:triangular} is a topological embedding.
+\end{lemma}
+
+\begin{proof}
+Because $G$ is compact, $\prod_{i \in I} M_i$ is Hausdorff, and the continuous map $\Phi : G \to \prod_{i \in I} M_i$, $\Phi(g) = (q_i(g))_{i \in I}$, is injective, $\Phi$ is a topological embedding. Each coordinate $p \mapsto q_i(f(p)) = s_i(\tau_i(p)) \cdot p_i$ is continuous on $P$, so $\Phi \circ f$ is continuous, and hence $f$ is continuous.
+
+It remains to show that $f$ is injective and that $f^{-1} : f(P) \to P$ is continuous; since $P$ is Hausdorff, both follow once we show that for every $p \in P$, the preimage filter $\mathcal{L} = f^{-1}(\mathcal{N}_{f(p)})$ converges to $p$ in $P$ (equivalently, every net $(t_\alpha)$ in $P$ with $f(t_\alpha) \to f(p)$ satisfies $t_\alpha \to p$). We prove by well-founded induction on $i \in I$ that the $i$-th coordinate projection $t \mapsto t_i$ converges along $\mathcal{L}$ to $p_i$. Assume that $t_j \to p_j$ along $\mathcal{L}$ for all $j < i$. Since $(\tau_i(t))_j = t_j$ for $j < i$ and $(\tau_i(t))_j = 1 = (\tau_i(p))_j$ for $j \ge i$, it follows that $\tau_i(t) \to \tau_i(p)$ in $P$ along $\mathcal{L}$. Continuity of $s_i$ gives $s_i(\tau_i(t)) \to s_i(\tau_i(p))$, while $f(t) \to f(p)$ along $\mathcal{L}$ gives $q_i(f(t)) \to q_i(f(p))$. By~\eqref{eq:triangular} and continuity of the group operations in $M_i$,
+\[
+  t_i \;=\; s_i(\tau_i(t))^{-1} \cdot q_i(f(t)) \;\longrightarrow\; s_i(\tau_i(p))^{-1} \cdot q_i(f(p)) \;=\; p_i
+\]
+along $\mathcal{L}$. Since this holds for every $i \in I$, we have $t \to p$ along $\mathcal{L}$ in the product topology on $P$. Thus $f$ is a topological embedding.
+\end{proof}
+
+\begin{lemma}[Density]\label{lem:dense}
+The image $f(P)$ is dense in $G$.
+\end{lemma}
+
+\begin{proof}
+Set $K = \cl{f(P)} \subseteq G$, which is compact and nonempty (as the base point $e = (1)_{i \in I} \in P$ gives $f(e) \in K$). We first prove a one-coordinate shift property: for every $p \in P$, every $i \in I$, and every $k \in G$ with $q_j(k) = 1$ for all $j < i$, there exists $x \in K$ such that
+\begin{equation}\label{eq:shift}
+  q_j(x) \;=\; q_j(f(p)k) \qquad \text{for all } j \le i.
+\end{equation}
+To see this, put $A = \{x \in G : \forall j < i,\; q_j(x) = q_j(f(p))\}$, which is closed in $G$, let $v = s_i(\tau_i(p)) \in M_i$, and let $T = q_i(K \cap A) \subseteq M_i$. Since $K \cap A$ is compact and $M_i$ is Hausdorff, $T$ is closed in $M_i$. For each $m \in D_i$, define $t \in P$ by setting $t_i = m$ and $t_j = p_j$ for $j \neq i$ (so $\supp(t) \subseteq \supp(p) \cup \{i\}$ is finite). For every $j \le i$, we have $\tau_j(t) = \tau_j(p)$, so~\eqref{eq:triangular} yields $q_j(f(t)) = q_j(f(p))$ for all $j < i$ (hence $f(t) \in K \cap A$) and $q_i(f(t)) = v m \in T$. Therefore $D_i \subseteq v^{-1} T$, where $v^{-1} T$ is closed in $M_i$. Since $p_i \in D_i \subseteq L_i$ and $q_i(k) \in L_i$, and $L_i$ is a subgroup of $M_i$, we have $p_i \cdot q_i(k) \in L_i \subseteq \cl{D_i} \subseteq v^{-1} T$. Hence $v \cdot p_i \cdot q_i(k) \in T$, which means there exists $x \in K \cap A$ with
+\[
+  q_i(x) \;=\; v \cdot p_i \cdot q_i(k) \;=\; q_i(f(p)) \cdot q_i(k) \;=\; q_i(f(p)k),
+\]
+while for $j < i$, $x \in A$ gives $q_j(x) = q_j(f(p)) = q_j(f(p)) \cdot 1 = q_j(f(p)k)$, proving~\eqref{eq:shift}.
+
+Now fix an arbitrary $g \in G$. We prove by well-founded induction on $i \in I$ that there exists $x \in K$ with $q_j(x) = q_j(g)$ for all $j \le i$. Assume this holds for all $j < i$. Applying \cref{lem:realize} to $K$ and $S = \{j \in I : j < i\}$ yields $y \in K$ with $q_j(y) = q_j(g)$ for all $j < i$. Put $k = y^{-1} g$, so that $q_j(k) = 1$ for all $j < i$. Define the continuous map $b_{\le i} : G \to \prod_{j \le i} M_j$ by $b_{\le i}(z) = (q_j(z))_{j \le i}$. By~\eqref{eq:shift}, for every $p \in P$ we have $b_{\le i}(f(p)k) \in b_{\le i}(K)$, so
+\[
+  f(P) \;\subseteq\; \bigl\{\, z \in G : b_{\le i}(zk) \in b_{\le i}(K) \,\bigr\}.
+\]
+Since $K$ is compact, $b_{\le i}(K)$ is closed in $\prod_{j \le i} M_j$, so the right-hand side is closed in $G$ and therefore contains $K = \cl{f(P)}$. Since $y \in K$, we obtain $b_{\le i}(g) = b_{\le i}(yk) \in b_{\le i}(K)$, yielding $x \in K$ with $q_j(x) = q_j(g)$ for all $j \le i$.
+
+Finally, applying \cref{lem:realize} to $K$ and $S = I$ yields $x \in K$ with $q_j(x) = q_j(g)$ for all $j \in I$. Since $(q_j)_{j \in I}$ separates points of $G$, we conclude $g = x \in K = \cl{f(P)}$. Thus $f(P)$ is dense in $G$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:dense-frechet} and \cref{cor:dense-subspaces}]
+By \cref{lem:metrizable-quotients}, $G$ admits a point-separating family of continuous homomorphisms into compact metrizable groups. By \cref{prop:param-space,prop:triangular,lem:embedding,lem:dense}, $f(P)$ is a dense subspace of $G$ homeomorphic to $P$, hence zero-dimensional, $\sigma$-compact, and Fr\'echet--Urysohn. Every Fr\'echet--Urysohn space is sequential, and every sequential space has countable tightness, giving \cref{cor:dense-subspaces}.
+\end{proof}
+
+\section{A compact group with no dense subgroup of countable tightness}
+
+We now construct the compact Hausdorff topological group of \cref{thm:no-dense-tight-subgroup}.
+
+\begin{construction}[The central extension $G$]\label{const:cube-group}
+Fix an index set $I$ of cardinality $|I| > \cont$ (for definiteness, $I = \pow{\N^\N}$). Let $\Ztwo = \Z/2\Z$ carry the discrete topology, and define the compact Hausdorff elementary abelian $2$-groups
+\[
+  B \;=\; \Ztwo^I \times \Ztwo^I \times \Ztwo, \qquad Z \;=\; \Ztwo^{I \times I}
+\]
+with the product topology and coordinatewise addition modulo~$2$. We view each $z \in Z$ as an $I \times I$ matrix over $\Ztwo$, writing $z(i, \cdot) \in \Ztwo^I$ for its $i$-th row. Let $\Delta \in Z$ be the identity matrix, defined by $\Delta(i, j) = 1$ if $i = j$ and $\Delta(i, j) = 0$ otherwise. Define the bilinear map $\omega : B \times B \to Z$ by
+\[
+  \omega\bigl((x, y, a),\; (x', y', a')\bigr)(i, j) \;=\; x_i y'_j + a a' \Delta(i, j) \qquad (i, j \in I).
+\]
+Let $G = B \times Z$ equipped with the product topology and the binary operation
+\[
+  (v, z) \cdot (w, t) \;=\; \bigl(v + w,\; z + t + \omega(v, w)\bigr).
+\]
+\end{construction}
+
+\begin{lemma}\label{lem:group-props}
+Under the operation and topology of \cref{const:cube-group}, $G$ is a compact Hausdorff topological group with identity $1_G = (0, 0)$ and inverse $(v, z)^{-1} = (v, z + \omega(v, v))$. Writing $\iota : Z \to G$ for the central embedding $\iota(z) = (0, z)$, we have:
+\begin{enumerate}[label=(\roman*)]
+  \item $\iota$ is a continuous group homomorphism with $\iota(z)^{-1} = \iota(z)$;
+  \item for every $g = ((x, y, a), z) \in G$, its square is
+  \[
+    g^2 \;=\; \iota(x \otimes y + a \Delta),
+  \]
+  where $(x \otimes y)(i, j) = x_i y_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\omega$ is biadditive and $\omega(0, v) = \omega(v, 0) = 0$, associativity holds:
+\begin{align*}
+  \bigl((v, z) \cdot (w, t)\bigr) \cdot (u, s)
+  &\;=\; \bigl(v + w + u,\; z + t + s + \omega(v, w) + \omega(v + w, u)\bigr) \\
+  &\;=\; \bigl(v + w + u,\; z + t + s + \omega(w, u) + \omega(v, w + u)\bigr) \\
+  &\;=\; (v, z) \cdot \bigl((w, t) \cdot (u, s)\bigr).
+\end{align*}
+Clearly $(0, 0) \cdot (v, z) = (v, z)$. Because $B$ and $Z$ have exponent~$2$,
+\[
+  (v, z + \omega(v, v)) \cdot (v, z) \;=\; \bigl(v + v,\; z + \omega(v, v) + z + \omega(v, v)\bigr) \;=\; (0, 0),
+\]
+so $G$ is a group with $(v, z)^{-1} = (v, z + \omega(v, v))$.
+
+By Tychonoff's theorem, $G = B \times Z$ is compact Hausdorff. Each coordinate of $(v, w) \mapsto \omega(v, w)$ is given by $(i, j) \mapsto x_i y'_j + a a' \Delta(i, j)$, which depends continuously on finitely many coordinates of $v$ and $w$, so $\omega$ is continuous. Hence multiplication and inversion on $G$ are continuous, making $G$ a compact Hausdorff topological group.
+
+Claim~(i) follows from $\omega(0, 0) = 0$. For~(ii), let $g = (v, z)$ with $v = (x, y, a)$. Since $v + v = 0$, $z + z = 0$, and $a^2 = a$ in $\Ztwo$, we obtain
+\[
+  g^2 \;=\; \bigl(v + v,\; z + z + \omega(v, v)\bigr) \;=\; \bigl(0,\; \omega(v, v)\bigr) \;=\; \iota(x \otimes y + a \Delta). \qedhere
+\]
+\end{proof}
+
+Define the subset of central elements having only finitely many distinct rows:
+\[
+  F \;=\; \bigl\{\, (0, z) \in G : \{ z(i, \cdot) : i \in I \} \text{ is finite} \,\bigr\}.
+\]
+Then $F$ is a subgroup of $G$: $1_G = (0, 0) \in F$ has one row; if $(0, z), (0, t) \in F$, then every row of $z + t$ is a sum of a row of $z$ and a row of $t$, so $z + t$ has at most $|\{z(i, \cdot)\}| \cdot |\{t(i, \cdot)\}|$ distinct rows; and $(0, z)^{-1} = (0, z) \in F$.
+
+\begin{lemma}[Closure of finite-row central elements]\label{lem:central-in-closure}
+Let $H \le G$ be a dense subgroup of $G$, and set $A = H \cap F$. Then $\iota(Z) \subseteq \cl{A}$ (closure in $G$).
+\end{lemma}
+
+\begin{proof}
+Consider the open set $U_0 = \{((x, y, a), z) \in G : a = 0\}$. For any $h = ((x, y, 0), z) \in H \cap U_0$, we have $h^2 \in H$, and by \cref{lem:group-props}(ii), $h^2 = \iota(x \otimes y)$. Every row of $x \otimes y$ is either $0$ or $y$, so $x \otimes y$ has at most two distinct rows; thus $h^2 \in H \cap F = A$.
+
+Now fix arbitrary $x, y \in \Ztwo^I$ and put $g_0 = ((x, y, 0), 0) \in U_0$. Since $H$ is dense in $G$ and $U_0$ is open, we have $g_0 \in \cl{H \cap U_0}$. By continuity of the squaring map $g \mapsto g^2$, which carries $H \cap U_0$ into $A$, we obtain
+\[
+  \iota(x \otimes y) \;=\; g_0^2 \;\in\; \cl{A}.
+\]
+
+Because $A = H \cap F$ is a subgroup of the topological group $G$, its closure $\cl{A}$ is a closed subgroup of $G$. Fix any $z \in Z$. For each finite subset $S \subseteq I$, define the row-truncated matrix $z_S \in Z$ by
+\[
+  z_S(i, j) \;=\;
+  \begin{cases}
+    z(i, j) & \text{if } i \in S, \\
+    0 & \text{if } i \notin S.
+  \end{cases}
+\]
+Writing $\mathbf{1}_{\{i\}} \in \Ztwo^I$ for the indicator vector of $\{i\}$, we have $z_S = \sum_{i \in S} \mathbf{1}_{\{i\}} \otimes z(i, \cdot)$, so
+\[
+  \iota(z_S) \;=\; \prod_{i \in S} \iota\bigl(\mathbf{1}_{\{i\}} \otimes z(i, \cdot)\bigr) \;\in\; \cl{A}.
+\]
+As $S$ ranges over the directed set of finite subsets of $I$ ordered by inclusion, the net $(z_S)$ converges coordinatewise to $z$ in $Z$, so $\iota(z_S) \to \iota(z)$ in $G$. Since $\cl{A}$ is closed, $\iota(z) \in \cl{A}$.
+\end{proof}
+
+\begin{lemma}[Countable-signature obstruction]\label{lem:common-pair}
+Let $D$ be a countable set, let $x : I \to \Ztwo$, and for each $d \in D$, let $r_d : I \to \Ztwo^I$ be a map with countable range. Then there exist distinct indices $i, j \in I$ such that $x(i) = x(j)$ and $r_d(i) = r_d(j)$ for all $d \in D$.
+\end{lemma}
+
+\begin{proof}
+For each $d \in D$, since $\mathrm{ran}(r_d)$ is countable, choose an injection $\mathrm{enc}_d : \mathrm{ran}(r_d) \to \N$. Define $\sigma : I \to \Ztwo \times \N^D$ by
+\[
+  \sigma(i) \;=\; \bigl(x(i),\; (\mathrm{enc}_d(r_d(i)))_{d \in D}\bigr).
+\]
+Since $D$ is countable, $|\Ztwo \times \N^D| \le 2 \cdot \aleph_0^{\aleph_0} = \cont < |I|$. Hence $\sigma$ cannot be injective: there exist distinct $i, j \in I$ with $\sigma(i) = \sigma(j)$. Then $x(i) = x(j)$, and for every $d \in D$, $\mathrm{enc}_d(r_d(i)) = \mathrm{enc}_d(r_d(j))$, whence $r_d(i) = r_d(j)$ by injectivity of $\mathrm{enc}_d$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:no-dense-tight-subgroup} and \cref{cor:no-dense-subgroups}]
+Let $G$ be the compact Hausdorff topological group of \cref{const:cube-group}, and let $H \le G$ be any dense subgroup. Set $A = H \cap F \subseteq H$.
+
+The set $U_1 = \{((x, y, a), z) \in G : a = 1\}$ is nonempty and open in $G$. Since $H$ is dense in $G$, choose an element $g = ((x, y, 1), z) \in H \cap U_1$, and set
+\[
+  p \;=\; g^2 \;=\; \iota(x \otimes y + \Delta) \;\in\; H.
+\]
+By \cref{lem:central-in-closure}, $p \in \iota(Z) \subseteq \cl{A}$, so $p \in \operatorname{cl}_H(A)$ in the subspace topology of $H$.
+
+Now let $D \subseteq A$ be any countable subset. For each $d = (0, z_d) \in D$, the row map $r_d(i) = z_d(i, \cdot)$ has finite (hence countable) range by definition of $F$. Applying \cref{lem:common-pair} to $x$ and $(r_d)_{d \in D}$ yields distinct indices $i, j \in I$ such that $x_i = x_j$ and $z_d(i, \cdot) = z_d(j, \cdot)$ for every $d \in D$.
+
+Consider the set
+\[
+  E_{i, j} \;=\; \bigl\{\, (v, t) \in G : t(i, \cdot) = t(j, \cdot) \,\bigr\}.
+\]
+Since the two row projections $(v, t) \mapsto t(i, \cdot)$ and $(v, t) \mapsto t(j, \cdot)$ from $G$ to the Hausdorff space $\Ztwo^I$ are continuous, $E_{i, j}$ is closed in $G$. By choice of $i$ and $j$, we have $D \subseteq E_{i, j}$, so $\cl{D} \subseteq E_{i, j}$. On the other hand, evaluating the $i$-th and $j$-th rows of the matrix coordinate $x \otimes y + \Delta$ of $p$ at column $i$ gives
+\[
+  (x \otimes y + \Delta)(i, i) \;=\; x_i y_i + 1 \;\neq\; x_i y_i \;=\; x_j y_i \;=\; (x \otimes y + \Delta)(j, i),
+\]
+because $x_i = x_j$ and $i \neq j$ (so $\Delta(i, i) = 1$ and $\Delta(j, i) = 0$). Hence $p \notin E_{i, j}$, which implies $p \notin \cl{D}$ and therefore $p \notin \operatorname{cl}_H(D)$.
+
+Since $p \in \operatorname{cl}_H(A)$ lies outside $\operatorname{cl}_H(D)$ for every countable $D \subseteq A$, the dense subgroup $H$ does not have countable tightness. This proves \cref{thm:no-dense-tight-subgroup}. Because every sequential space has countable tightness, \cref{cor:no-dense-subgroups} follows immediately.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Arhangelskii2002}
+A.\ V.\ Arhangel'skii, \emph{Topological invariants in algebraic environment}, in: M.\ Hu\v{s}ek and J.\ van Mill (eds.), \emph{Recent Progress in General Topology~II}, North-Holland / Elsevier, Amsterdam, 2002, pp.~1--57.
+
+\bibitem{ArhangelskiiTkachenko2008}
+A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko, \emph{Topological Groups and Related Structures}, Atlantis Studies in Mathematics, Vol.~1, Atlantis Press / World Scientific, Paris--Hackensack, 2008.
+
+\bibitem{Ivanovskii1958}
+L.\ N.\ Ivanovskii, \emph{On a conjecture of P.\ S.\ Aleksandrov} (Russian), Dokl.\ Akad.\ Nauk SSSR \textbf{123}:5 (1958), 785--786.
+
+\bibitem{Kuzminov1959}
+V.\ I.\ Kuz'minov, \emph{On a conjecture of P.\ S.\ Aleksandrov in the theory of topological groups} (Russian), Dokl.\ Akad.\ Nauk SSSR \textbf{125}:4 (1959), 727--729.
+
+\bibitem{Michael1956}
+E.\ Michael, \emph{Continuous selections.~I}, Ann.\ of Math.\ (2) \textbf{63}:2 (1956), 361--382.
+
+\bibitem{Pearl2003}
+E.\ Pearl (ed.), \emph{Problems from Topology Proceedings}, Topology Atlas, 2003, \href{https://arxiv.org/abs/math/0312456}{\texttt{arXiv:math/0312456}}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,66 @@
+id: TBE-J-00012
+slug: symmetric-products-dendroids-fpp
+title: "The Fixed-Point Property for Symmetric Products $F_n(X)$ of Dendroids"
+short_title: "Fixed-point property for symmetric products of dendroids"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Continua & Dimension Theory"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 proof of the fixed-point property for symmetric products of dendroids"
+open_problems:
+  - TBE-OP-0508
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0508.nadler
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that for every dendroid $X$ and every integer
+  $n \ge 1$, the $n$-th symmetric product $F_n(X)$—the Vietoris hyperspace of
+  all nonempty subsets of $X$ of cardinality at most $n$—has the fixed-point
+  property. This settles in the affirmative a problem of S. B. Nadler, Jr.
+  (Problem 27 in Chapter 35 of *Open Problems in Topology II*, 2007). Building
+  on the $\varepsilon$-retraction theorem and fine order-two closed covers for
+  dendroids established in TBE-J-00011, we first prove a general fixed-point
+  criterion: every nonempty compact metric space that is globally contractible,
+  admits pointed local contractions at every point, and admits arbitrarily fine
+  finite open covers of uniformly bounded multiplicity has the fixed-point
+  property. The criterion is proved by filling the upper faces of a finite
+  coordinate cube skeleton by skeleton using cone parametrizations and applying
+  Brouwer's fixed-point theorem. For any approximating finite tree $T \subseteq X$,
+  an order-two cover of $X$ produces finite open covers of $F_n(T)$ of
+  multiplicity at most $2^{2n}$, while the cylinder extension property of $T$
+  yields global contractibility and simultaneous local shrinking homotopies on
+  $T$ that lift to pointed local contractions on $F_n(T)$. Hence $F_n(T)$ has
+  the fixed-point property; pushing forward along arbitrarily fine
+  $\varepsilon$-retractions $r : X \to T$ yields approximate fixed points for
+  every continuous self-map of $F_n(X)$, and compactness of $F_n(X)$ gives a
+  fixed point.
+novelty_note: >-
+  This settles S. B. Nadler, Jr.'s problem on the fixed-point property for
+  symmetric products of dendroids (TBE-OP-0508; Martínez-de-la-Vega and
+  Martínez-Montejano, *Open Problems in Topology II*, 2007, Ch. 35, Problem 27,
+  p. 326) in $\mathsf{ZFC}$. Symmetric products $F_n(X)$ were introduced by
+  Borsuk and Ulam (1931), their retraction properties were studied by Ganea
+  (1954), and Borsuk (1954) proved that every dendroid itself (the case
+  $n = 1$) has the fixed-point property; standard references on hyperspaces
+  and symmetric products include Nadler (*Hyperspaces of Sets*, 1978), Illanes
+  and Nadler (*Hyperspaces: Fundamentals and Recent Advances*, 1999), and
+  Higuera and Illanes (2012). The present proof reduces $F_n(X)$ to symmetric
+  products of finite trees via the $\varepsilon$-retraction theorem and
+  order-two closed covers of TBE-J-00011 (following Robert Cauty's unpublished
+  2007 preprint *Sur l'approximation interne des dendroïdes par des arbres*),
+  and establishes the fixed-point property for $F_n(T)$ directly from
+  controlled face fillings and Brouwer's fixed-point theorem. Literature
+  searches through 2026 located no peer-reviewed journal publication settling
+  Problem 27 for arbitrary dendroids and all $n \ge 1$. No priority claim is
+  made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00012-v1.0.0.pdf"

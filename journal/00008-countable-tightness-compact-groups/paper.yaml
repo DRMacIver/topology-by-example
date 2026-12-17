@@ -1,0 +1,79 @@
+id: TBE-J-00008
+slug: countable-tightness-compact-groups
+title: "Dense Subspaces and Subgroups of Countable Tightness in Compact Topological Groups"
+short_title: "Countable tightness in compact groups"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proofs by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 solutions"
+open_problems:
+  - TBE-OP-0161
+  - TBE-OP-0232
+  - TBE-OP-0311
+  - TBE-OP-0454
+  - TBE-OP-0653
+  - TBE-OP-1135
+  - TBE-OP-1136
+  - TBE-OP-1565
+  - TBE-OP-2842
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0311.denseFrechet
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0311.denseSequential
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0311.denseCountablyTight
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0311.infiniteDenseSequential
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0454.not_denseCountablyTightSubgroup
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0454.not_denseSequentialSubgroup
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0454.not_denseCountablyCompactMonolithicTightSubgroup
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0454.not_denseCountablyCompactCountablyTightSubgroup
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0454.not_denseCountablyCompactSequentialSubgroup
+abstract: >-
+  We establish a sharp dichotomy in $\mathsf{ZFC}$ between dense subspaces and
+  dense subgroups of compact Hausdorff topological groups with respect to
+  convergence and tightness properties. On the positive side, we prove that
+  every compact Hausdorff topological group $G$ contains a dense,
+  zero-dimensional, $\sigma$-compact, Fréchet–Urysohn subspace—and hence a
+  dense sequential subspace and a dense subspace of countable tightness. The
+  subspace is constructed by separating the points of $G$ via compact
+  metrizable quotients induced by two-sided translates of continuous real
+  functions, well-ordering these quotients, choosing a countable dense subset in
+  each successive kernel layer, and embedding the resulting finite-support
+  product into $G$ through a transfinite triangular system of continuous
+  selections over zero-dimensional Lindelöf spaces. On the negative side, we
+  construct a compact Hausdorff topological group—a $2$-step nilpotent central
+  extension of elementary abelian $2$-groups indexed by a set of cardinality
+  greater than the continuum—in which every dense subgroup fails to have
+  countable tightness (and hence is neither sequential nor Fréchet–Urysohn).
+  Together these results resolve Problems 4.1.1, 4.1.2, 4.1.4, 9.8.1, and the
+  subgroup part of Problem 9.8.2 of Arhangel'skii and Tkachenko (2008),
+  Problem 10.21(b) of Arhangel'skii in *Recent Progress in General Topology II*
+  (2002), and Arhangel'skii's compact-group question in *Problems from Topology
+  Proceedings* (2003).
+novelty_note: >-
+  These two theorems resolve Arhangel'skii's Problem 10.21(b) in *Recent
+  Progress in General Topology II* (2002, p. 44 = TBE-OP-1565), Arhangel'skii's
+  question in §2.2 of *Problems from Topology Proceedings* (2003, p. 125 =
+  TBE-OP-2842), and Arhangel'skii and Tkachenko's Open Problems 4.1.1, 4.1.2,
+  4.1.4, 9.8.1, and the subgroup part of 9.8.2 in *Topological Groups and
+  Related Structures* (2008, pp. 225 and 633 = TBE-OP-0161, 0311, 0232, 0454,
+  0653, 1135, and 1136) in $\mathsf{ZFC}$. The Lean 4 proofs were contributed
+  by Deklan Webster (with GPT-6.3 Astra and Claude Opus 5.5). Literature
+  searches through 2026 across arXiv and topological-group monographs (including
+  work of Arhangel'skii, Tkachenko, Comfort, and Shakhmatov on dense subspaces
+  and subgroups of compact groups) did not locate a prior resolution of either
+  the general dense Fréchet–Urysohn subspace theorem or the nonabelian compact
+  group counterexample for dense countably tight subgroups; as always, no
+  priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00008-v1.0.0.pdf"
