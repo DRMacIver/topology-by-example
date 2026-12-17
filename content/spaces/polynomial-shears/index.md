@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.PolynomialShears.Space
-  module: TopologyByExample.Spaces.General.Bundle16
+  module: TopologyByExample.Spaces.LeafBundle014
 forms:
   subject: the space of eventually zero sequences with a topology defined by polynomials
 ---

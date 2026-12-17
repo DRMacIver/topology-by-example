@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
-public import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
+public import TopologyByExample.Theorems.SparseTwin011
 import Mathlib.Tactic.Group
 
 /-!

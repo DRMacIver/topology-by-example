@@ -5,7 +5,7 @@ construction:
   args: [van-mill-pol-baire-space]
 lean:
   type: "ℕ → TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace"
-  module: TopologyByExample.Spaces.General.Bundle26
+  module: TopologyByExample.Spaces.OpenProblemFrontierSpaces
 forms:
   subject: the countable power of the van Mill–Pol Baire space
 ---

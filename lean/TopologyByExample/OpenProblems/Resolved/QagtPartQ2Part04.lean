@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver, Lucas Wiman, Evgenii Pavlov, Deklan Webster
 -/
@@ -10,19 +10,15 @@ public import Mathlib.Order.KonigLemma
 public import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.OpenProblems.QagtPartQ2
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
+public import Mathlib.Order.CompletePartialOrder
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer019
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
+public import TopologyByExample.Theorems.Consolidated.TbeOp2248
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer007
 public import TopologyByExample.OpenProblems.Resolved.Helpers.WijsmanBaire
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part02
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part03
-public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Theorems.SetTheoretic.Bundle02
-public import TopologyByExample.Theorems.Consolidated.GeneralPart04
-public import TopologyByExample.Theorems.Consolidated.GeneralPart05
-public import TopologyByExample.Theorems.Consolidated.GeneralPart09
-public import TopologyByExample.Theorems.Consolidated.TbeOp2248
-public import TopologyByExample.Theorems.Consolidated.WijsmanBaire
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part04`

@@ -9,9 +9,7 @@ public import Mathlib.Algebra.Order.BigOperators.Expect
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0568`

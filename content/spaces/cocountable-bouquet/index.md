@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CocountableBouquet.Space
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle09
+  module: TopologyByExample.Spaces.CocountableBouquet
 forms:
   subject: the cocountable bouquet of four-point circles
 ---

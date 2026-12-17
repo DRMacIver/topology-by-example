@@ -5,7 +5,10 @@ Authors: Lucas Wiman
 -/
 module
 
+public import Mathlib.Data.Set.Finite.List
 public import TopologyByExample.Theorems.Consolidated.OcaTrivial
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.OcaTrivialPart02`

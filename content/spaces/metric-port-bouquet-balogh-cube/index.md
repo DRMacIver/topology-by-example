@@ -13,7 +13,7 @@ conditions:
     lean_proof: TopologyByExample.CHBouquet.BaloghCube.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.CHBouquet.BaloghCube required_pos_ch
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle08
+  module: TopologyByExample.Spaces.CHBouquetProfiles
 forms:
   subject: the metric port bouquet over the Balogh space and a Cantor cube
 ---

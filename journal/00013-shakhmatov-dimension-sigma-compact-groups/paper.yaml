@@ -1,0 +1,80 @@
+id: TBE-J-00013
+slug: shakhmatov-dimension-sigma-compact-groups
+title: "Coincidence of dim, ind, and Ind for σ-Compact Topological Groups"
+short_title: "Dimension coincidence for σ-compact groups"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Opus 5.5"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the solution and Lean 4 formalisation"
+open_problems:
+  - TBE-OP-0316
+  - TBE-OP-0318
+  - TBE-OP-1538
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0316.proved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0316.sigma_compact
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0316.k_omega
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0316.exists_path
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0316.light_map
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0316.large_of_countable_map
+summary: >-
+  Proves in ZFC that $\dim$, $\operatorname{ind}$, and $\operatorname{Ind}$
+  coincide for every $\sigma$-compact Hausdorff topological group and every
+  Hausdorff $k_\omega$-group, settling Shakhmatov's coincidence problem.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that the three classical dimension functions coincide
+  for every $\sigma$-compact Hausdorff topological group $G$: for every integer
+  $n \ge 0$, $\dim(\beta G) \le n$, $\dim G \le n$, $\operatorname{ind} G \le n$,
+  and $\operatorname{Ind} G \le n$ are pairwise equivalent, and hence
+  $\dim G = \operatorname{ind} G = \operatorname{Ind} G$. In particular, the same
+  coincidence holds for every Hausdorff $k_\omega$-topological group. Since every
+  $\sigma$-compact Hausdorff space is regular and Lindelöf (hence normal),
+  classical comparisons reduce the problem to showing $\operatorname{Ind} G \le \dim G$.
+  Adapting the product-of-continua obstruction of Banakh and Zdomskyy, we show that
+  a finite-dimensional Hausdorff topological group $G$ admits a closed $G_\delta$
+  subgroup $N$ containing no nondegenerate continuum, using a self-contained proof
+  that every nontrivial compact connected Hausdorff group contains a nonconstant
+  continuous path. Because $G \times G$ is Lindelöf, a countable family of
+  continuous functions into $[0,1]$ separates distinct cosets of $N$, producing a
+  continuous map $p : G \to [0,1]^{\mathbb{N}}$ that collapses no nondegenerate
+  continuum. Finally, a simultaneous separation argument against all finite basic
+  covers of $[0,1]^{\mathbb{N}}$, combined with local splitting over the totally
+  disconnected compact fibers of $p$ and the countable closed sum theorem, yields
+  $\operatorname{Ind} X \le \dim X$ for every normal $\sigma$-compact Hausdorff
+  space admitting such a map. This answers in the affirmative Shakhmatov's problem
+  (Arhangel'skii and Tkachenko, 2008, Open Problem 8.8.2; Dikranjan and Shakhmatov,
+  2007, Question 2) and Chasco's $k_\omega$-group question (Dikranjan and
+  Shakhmatov, 2007, Question 3).
+novelty_note: >-
+  This settles in $\mathsf{ZFC}$ Shakhmatov's problem on the coincidence of
+  $\dim$, $\operatorname{ind}$, and $\operatorname{Ind}$ for $\sigma$-compact
+  Hausdorff topological groups (Arhangel'skii and Tkachenko, *Topological Groups
+  and Related Structures*, 2008, Ch. 8, §8.8, Open Problem 8.8.2, p. 569,
+  TBE-OP-0316; Dikranjan and Shakhmatov, *Open Problems in Topology II*, 2007,
+  Ch. 41, Question 2, p. 389, TBE-OP-0318) as well as Chasco's question for
+  Hausdorff $k_\omega$-topological groups (Dikranjan and Shakhmatov, 2007,
+  Question 3, p. 389, TBE-OP-1538), extending Pasynkov's classical coincidence
+  theorem for locally compact groups (1960, 1962). The construction of the closed
+  $G_\delta$ subgroup without nondegenerate continua adapts the product-of-continua
+  obstruction and maximal-product method of Banakh and Zdomskyy, *Closed locally
+  path-connected subspaces of finite-dimensional groups are locally compact*,
+  Topology Proc. 36 (2010), 399–405 (arXiv:1510.03604). Literature searches
+  through 2026 covering Pasynkov (1960, 1962), Shakhmatov (1990), Dikranjan and
+  Shakhmatov (2007), Arhangel'skii and Tkachenko (2008), and Banakh and Zdomskyy
+  (2010) located no prior published resolution of the $\sigma$-compact or
+  $k_\omega$ cases; as always, no priority claim is made beyond the checked
+  references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00013-v1.0.0.pdf"

@@ -5,7 +5,7 @@ construction:
   args: [indiscrete-three]
 lean:
   type: "TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)"
-  module: TopologyByExample.Operators.ConsolidatedPart03
+  module: TopologyByExample.Operators.CoreExtensionTransfers
 forms:
   subject: the closed extension of the three-point indiscrete space
 ---

@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import TopologyByExample.Operators.WedgeAt
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.Metacompactness
 
 
 /-!

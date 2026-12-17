@@ -9,7 +9,7 @@
 
 use crate::ast::{Atom, CardExpr, CmpOp, EmbedQuals, Formula, MapQuals, NatExpr, SpaceExpr};
 use crate::cardinal::{CardConflict, CardKey, CardReason, CardinalGraph};
-use crate::kb::KbIndex;
+use crate::kb::{CardTermSpec, KbIndex};
 use crate::relation::{RelProvenance, RelationGraph};
 use crate::sat::{Lit, SatSolver, SolveResult};
 use std::collections::{HashMap, HashSet};
@@ -84,6 +84,7 @@ pub enum ClauseLabel {
         transfer_id: String,
         premise_prop: String,
         conclusion_prop: String,
+        guards: Vec<(String, String, bool)>,
         lean_term: String,
         lean_module: String,
     },
@@ -187,6 +188,8 @@ pub struct DpllEnv {
     pub wired_homeo: HashSet<(usize, usize)>,
     /// Power space ids already wired for nonzero-exponent reflection (`k >= 1 => X ↪ X^k, X^k ↠ X`).
     pub wired_power_nonzero: HashSet<usize>,
+    /// Pairs `(space_id, law_idx)` of `construction_cardinal_laws` already applied.
+    pub applied_construction_laws: HashSet<(usize, usize)>,
     /// Assumed natural-number / dimension / sequential-order comparisons (e.g. `dim(x) <= 2`).
     pub nat_assumptions: Vec<(NatExpr, CmpOp, NatExpr)>,
     /// Cached contradiction if the cardinal graph or SAT hit UNSAT eagerly.
@@ -248,6 +251,7 @@ impl DpllEnv {
             wired_rel_transfers: HashSet::new(),
             wired_homeo: HashSet::new(),
             wired_power_nonzero: HashSet::new(),
+            applied_construction_laws: HashSet::new(),
             nat_assumptions: Vec::new(),
             eager_conflict: None,
         }
@@ -361,11 +365,31 @@ impl DpllEnv {
         self.space_by_expr.insert(expr.clone(), sid);
         self.cards.register_space(sid);
 
-        // 1. If named space: assert its verified direct/inherited Lean facts and conditions FIRST,
-        //    so SAT unit-propagation immediately knows direct facts before chaining implications!
+        // 1. If named space (or an operator application definitionally equal to a named space,
+        //    such as `product(sorgenfrey-line, sorgenfrey-line)` = `sorgenfrey-plane`): assert its
+        //    verified direct/inherited Lean facts and conditions FIRST, so SAT unit-propagation
+        //    immediately knows direct facts before chaining implications!
+        let defeq_named_id: Option<String> = if named_id.is_none() {
+            if let SpaceExpr::Op { op, args } = expr {
+                let arg_names: Option<Vec<String>> = args
+                    .iter()
+                    .map(|a| match a {
+                        SpaceExpr::Named { id } => Some(id.clone()),
+                        _ => None,
+                    })
+                    .collect();
+                arg_names
+                    .and_then(|an| kb.op_to_defeq_space.get(&(op.clone(), an)).copied())
+                    .map(|si| kb.kb.spaces[si].id.clone())
+            } else {
+                None
+            }
+        } else {
+            None
+        };
         let mut deferred_construction: Option<(String, Vec<String>)> = None;
-        if let Some(ref sp_id) = named_id {
-            if let Some(&sp_i) = kb.space_idx.get(sp_id) {
+        if let Some(ref sp_id) = named_id.as_ref().or(defeq_named_id.as_ref()) {
+            if let Some(&sp_i) = kb.space_idx.get(*sp_id) {
                 let sp = kb.kb.spaces[sp_i].clone();
                 let reqs_met = sp.requires.iter().all(|r| self.axioms.contains(r));
                 if reqs_met {
@@ -384,9 +408,11 @@ impl DpllEnv {
                             );
                         }
                     }
-                    if let Some(ref constr) = sp.construction {
-                        deferred_construction =
-                            Some((constr.operator.clone(), constr.args.clone()));
+                    if named_id.is_some() {
+                        if let Some(ref constr) = sp.construction {
+                            deferred_construction =
+                                Some((constr.operator.clone(), constr.args.clone()));
+                        }
                     }
                     for ic in &sp.independent_cases {
                         if ic.axioms.iter().all(|a| self.axioms.contains(a)) {
@@ -627,9 +653,10 @@ impl DpllEnv {
                         size_node,
                         CmpOp::Eq,
                         param_node,
-                        CardReason::Arithmetic {
+                        CardReason::FamilySize {
+                            space_id: sid,
+                            arg: arg0.clone(),
                             desc: format!("|{family_id}({arg0})| = {arg0}"),
-                            lean: "Cardinal.mk_eq".to_string(),
                         },
                     ) {
                         self.set_card_conflict(c);
@@ -731,253 +758,320 @@ impl DpllEnv {
             }
         }
 
-        // 3. Structural relations induced by operators!
-        match (op_id, arg_ids) {
-            ("sum", [a, b]) => {
-                self.rels.add_embed(
-                    *a,
-                    sid,
-                    EmbedQuals::CLOPEN,
-                    RelProvenance::Structural {
-                        desc: "left summand embeds as a clopen subspace of A + B".to_string(),
-                        lean: "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inl".to_string(),
-                    },
-                );
-                self.rels.add_embed(
-                    *b,
-                    sid,
-                    EmbedQuals::CLOPEN,
-                    RelProvenance::Structural {
-                        desc: "right summand embeds as a clopen subspace of A + B".to_string(),
-                        lean: "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inr".to_string(),
-                    },
-                );
+        // 3. Declarative structural relations (`operator_relations` from KB: built-ins + auto-discovered!).
+        for orel in &kb.kb.operator_relations {
+            if orel.operator != op_id {
+                continue;
             }
-            ("countable-power", [a]) => {
-                self.rels.add_embed(
-                    *a,
-                    sid,
-                    EmbedQuals::BARE,
-                    RelProvenance::Structural {
-                        desc: "diagonal embedding A ↪ A^ℕ".to_string(),
-                        lean: "TopologyByExample.countablePower_diagonal_isEmbedding".to_string(),
-                    },
-                );
-                self.rels.add_surject(
-                    sid,
-                    *a,
-                    MapQuals {
-                        open: true,
-                        ..MapQuals::CONTINUOUS
-                    }
-                    .close(),
-                    RelProvenance::Structural {
-                        desc: "coordinate projection A^ℕ ↠ A".to_string(),
-                        lean: "continuous_apply 0".to_string(),
-                    },
-                );
+            let Some(&arg_sid) = arg_ids.get(orel.arg_index) else {
+                continue;
+            };
+            let prov = RelProvenance::Structural {
+                desc: orel.desc.clone(),
+                lean: orel.lean_embed_expr.clone(),
+            };
+            if orel.relation == "embeds" {
+                self.rels.add_embed(arg_sid, sid, orel.embed_quals, prov);
+            } else if orel.relation == "surjects" {
+                self.rels
+                    .add_surject(sid, arg_sid, orel.map_quals.close(), prov);
             }
-            ("alexandroff-duplicate", [a]) => {
-                self.rels.add_embed(
-                    *a,
-                    sid,
-                    EmbedQuals::CLOSED,
-                    RelProvenance::Structural {
-                        desc: "base embeds as a closed subspace of its Alexandroff duplicate".to_string(),
-                        lean: "TopologyByExample.AlexandroffDuplicate.isClosedEmbedding_base".to_string(),
-                    },
-                );
-                self.rels.add_surject(
-                    sid,
-                    *a,
-                    MapQuals::CONTINUOUS,
-                    RelProvenance::Structural {
-                        desc: "projection from Alexandroff duplicate onto base".to_string(),
-                        lean: "TopologyByExample.AlexandroffDuplicate.continuous_proj".to_string(),
-                    },
-                );
-            }
-            ("one-point-compactification", [a]) => {
-                self.rels.add_embed(
-                    *a,
-                    sid,
-                    EmbedQuals::OPEN,
-                    RelProvenance::Structural {
-                        desc: "space embeds openly into its one-point compactification".to_string(),
-                        lean: "OnePoint.isOpenEmbedding_coe".to_string(),
-                    },
-                );
-            }
-            ("uniform-cone", [a]) => {
-                self.rels.add_embed(
-                    *a,
-                    sid,
-                    EmbedQuals::CLOSED,
-                    RelProvenance::Structural {
-                        desc: "space embeds as a closed subspace of its uniform cone".to_string(),
-                        lean: "TopologyByExample.UniformCone.isClosedEmbedding_base".to_string(),
-                    },
-                );
-            }
-            ("closed-extension", [a]) => {
-                self.rels.add_embed(
-                    *a,
-                    sid,
-                    EmbedQuals::CLOSED,
-                    RelProvenance::Structural {
-                        desc: "space embeds as a closed subspace of its closed extension".to_string(),
-                        lean: "TopologyByExample.ClosedExtension.isClosedEmbedding_some".to_string(),
-                    },
-                );
-            }
-            ("open-extension", [a]) => {
-                self.rels.add_embed(
-                    *a,
-                    sid,
-                    EmbedQuals::OPEN,
-                    RelProvenance::Structural {
-                        desc: "space embeds openly into its open extension".to_string(),
-                        lean: "TopologyByExample.OpenExtension.isOpenEmbedding_some".to_string(),
-                    },
-                );
-            }
-            ("power", [a]) => {
-                if let SpaceExpr::Power { base, exp } = expr {
-                    let exp_node = self.intern_card_expr(exp, kb);
-                    let size_a = self.cards.intern(CardKey::Func(*a, "size".to_string()));
-                    let size_res = self.cards.intern(CardKey::Func(sid, "size".to_string()));
-                    let pow_node = self.cards.intern(CardKey::Pow(size_a, exp_node));
-                    if let Err(c) = self.cards.add_cmp(
-                        size_res,
-                        CmpOp::Eq,
-                        pow_node,
-                        CardReason::Arithmetic {
-                            desc: "|A^κ| = |A|^κ".to_string(),
-                            lean: "Cardinal.mk_arrow".to_string(),
-                        },
-                    ) {
-                        self.set_card_conflict(c);
-                    }
+        }
 
-                    // 1. Arbitrary-product preservation laws valid for EVERY cardinal `exp` (including 0!).
-                    const POWER_PRESERVED: &[(&str, &str, &str)] = &[
-                        ("compact", "exact Pi.compactSpace", "Tychonoff's theorem (`Pi.compactSpace`): any power of a compact space is compact"),
-                        ("t0", "exact inferInstance", "any power of a T₀ space is T₀ (`Pi.instT0Space`)"),
-                        ("t1", "exact inferInstance", "any power of a T₁ space is T₁ (`Pi.t1Space`)"),
-                        ("t2", "exact inferInstance", "any power of a Hausdorff space is Hausdorff (`Pi.t2Space`)"),
-                        ("regular", "exact inferInstance", "any power of a regular space is regular (`Pi.regularSpace`)"),
-                        ("t3", "exact inferInstance", "any power of a T₃ space is T₃ (`Pi.t3Space`)"),
-                        ("completely-regular", "exact inferInstance", "any power of a completely regular space is completely regular (`Pi.completelyRegularSpace`)"),
-                        ("tychonoff-space", "exact ⟨inferInstance, inferInstance⟩", "any power of a Tychonoff space is Tychonoff"),
-                        ("connected", "exact inferInstance", "any power of a connected space is connected (`Pi.connectedSpace`)"),
-                        ("path-connected", "exact inferInstance", "any power of a path-connected space is path-connected (`Pi.pathConnectedSpace`)"),
-                        ("totally-disconnected", "exact inferInstance", "any power of a totally disconnected space is totally disconnected (`Pi.totallyDisconnectedSpace`)"),
-                        ("totally-separated", "exact inferInstance", "any power of a totally separated space is totally separated (`Pi.totallySeparatedSpace`)"),
-                    ];
-                    for &(prop_id, tactic, eng) in POWER_PRESERVED {
-                        if let Some(&pi) = kb.prop_idx.get(prop_id) {
+        // 4. Declarative unconditional construction cardinal laws (`construction_cardinal_laws` from KB).
+        if self.spaces[sid].op.is_some() {
+            let exp_expr = match expr {
+                SpaceExpr::Power { exp, .. } => Some(exp.as_ref()),
+                _ => None,
+            };
+            if let Err(c) =
+                self.apply_construction_cardinal_laws(sid, op_id, arg_ids, exp_expr, None, None, kb)
+            {
+                self.set_card_conflict(c);
+            }
+        }
+
+        // 5. Arbitrary cardinal power `A^κ`: size arithmetic, Tychonoff/product preservation, and concrete homeomorphisms.
+        if op_id == "power" && arg_ids.len() == 1 {
+            let a = arg_ids[0];
+            if let SpaceExpr::Power { base, exp } = expr {
+                let exp_node = self.intern_card_expr(exp, kb);
+                let size_a = self.cards.intern(CardKey::Func(a, "size".to_string()));
+                let size_res = self.cards.intern(CardKey::Func(sid, "size".to_string()));
+                let pow_node = self.cards.intern(CardKey::Pow(size_a, exp_node));
+                if let Err(c) = self.cards.add_cmp(
+                    size_res,
+                    CmpOp::Eq,
+                    pow_node,
+                    CardReason::Arithmetic {
+                        desc: "|A^κ| = |A|^κ".to_string(),
+                        lean: "Cardinal.mk_arrow".to_string(),
+                    },
+                ) {
+                    self.set_card_conflict(c);
+                }
+
+                // 1. Arbitrary-product preservation laws valid for EVERY cardinal `exp` (including 0!).
+                const POWER_PRESERVED: &[(&str, &str, &str)] = &[
+                    ("compact", "exact Pi.compactSpace", "Tychonoff's theorem (`Pi.compactSpace`): any power of a compact space is compact"),
+                    ("t0", "exact inferInstance", "any power of a T₀ space is T₀ (`Pi.instT0Space`)"),
+                    ("t1", "exact inferInstance", "any power of a T₁ space is T₁ (`Pi.t1Space`)"),
+                    ("t2", "exact inferInstance", "any power of a Hausdorff space is Hausdorff (`Pi.t2Space`)"),
+                    ("regular", "exact inferInstance", "any power of a regular space is regular (`Pi.regularSpace`)"),
+                    ("t3", "exact inferInstance", "any power of a T₃ space is T₃ (`Pi.t3Space`)"),
+                    ("completely-regular", "exact inferInstance", "any power of a completely regular space is completely regular (`Pi.completelyRegularSpace`)"),
+                    ("tychonoff-space", "exact ⟨inferInstance, inferInstance⟩", "any power of a Tychonoff space is Tychonoff"),
+                    ("connected", "exact inferInstance", "any power of a connected space is connected (`Pi.connectedSpace`)"),
+                    ("path-connected", "exact inferInstance", "any power of a path-connected space is path-connected (`Pi.pathConnectedSpace`)"),
+                    ("totally-disconnected", "exact inferInstance", "any power of a totally disconnected space is totally disconnected (`Pi.totallyDisconnectedSpace`)"),
+                    ("totally-separated", "exact inferInstance", "any power of a totally separated space is totally separated (`Pi.totallySeparatedSpace`)"),
+                ];
+                for &(prop_id, tactic, eng) in POWER_PRESERVED {
+                    if let Some(&pi) = kb.prop_idx.get(prop_id) {
+                        self.add_labelled(
+                            vec![Lit::neg(self.prop_var(a, pi)), Lit::pos(self.prop_var(sid, pi))],
+                            ClauseLabel::PowerPreservation {
+                                base_expr: (**base).clone(),
+                                power_expr: expr.clone(),
+                                prop_id: prop_id.to_string(),
+                                lean_tactic: tactic.to_string(),
+                                english: eng.to_string(),
+                            },
+                        );
+                    }
+                }
+
+                // 2. Structural homeomorphisms for concrete exponents 0, 1, 2, aleph_0:
+                let equiv_target: Option<(SpaceExpr, PowerEquivKind)> = match exp.as_ref() {
+                    CardExpr::Nat { value: 0 } => kb
+                        .space_idx
+                        .contains_key("one-point-space")
+                        .then(|| {
+                            (
+                                SpaceExpr::Named {
+                                    id: "one-point-space".to_string(),
+                                },
+                                PowerEquivKind::ZeroToUnit,
+                            )
+                        }),
+                    CardExpr::Const { id } if id == "zero" => kb
+                        .space_idx
+                        .contains_key("one-point-space")
+                        .then(|| {
+                            (
+                                SpaceExpr::Named {
+                                    id: "one-point-space".to_string(),
+                                },
+                                PowerEquivKind::ZeroToUnit,
+                            )
+                        }),
+                    CardExpr::Nat { value: 1 } => {
+                        Some(((**base).clone(), PowerEquivKind::OneToBase))
+                    }
+                    CardExpr::Const { id } if id == "one" => {
+                        Some(((**base).clone(), PowerEquivKind::OneToBase))
+                    }
+                    CardExpr::Nat { value: 2 } => Some((
+                        SpaceExpr::Op {
+                            op: "product".to_string(),
+                            args: vec![(**base).clone(), (**base).clone()],
+                        },
+                        PowerEquivKind::TwoToProd,
+                    )),
+                    CardExpr::Const { id } if id == "aleph0" => Some((
+                        SpaceExpr::Op {
+                            op: "countable-power".to_string(),
+                            args: vec![(**base).clone()],
+                        },
+                        PowerEquivKind::Aleph0ToCountablePower,
+                    )),
+                    _ => None,
+                };
+                if let Some((equiv_expr, kind)) = equiv_target {
+                    let eq_id = self.intern_space(&equiv_expr, kb);
+                    self.rels.homeos.insert((sid, eq_id));
+                    self.rels.homeos.insert((eq_id, sid));
+                    let pair = if sid < eq_id { (sid, eq_id) } else { (eq_id, sid) };
+                    self.wired_homeo.insert(pair);
+                    for (pi, prop) in kb.kb.properties.iter().enumerate() {
+                        if let Some(ref inv) = prop.lean_invariant {
                             self.add_labelled(
-                                vec![Lit::neg(self.prop_var(*a, pi)), Lit::pos(self.prop_var(sid, pi))],
-                                ClauseLabel::PowerPreservation {
-                                    base_expr: (**base).clone(),
+                                vec![
+                                    Lit::neg(self.prop_var(sid, pi)),
+                                    Lit::pos(self.prop_var(eq_id, pi)),
+                                ],
+                                ClauseLabel::PowerStructuralEquiv {
                                     power_expr: expr.clone(),
-                                    prop_id: prop_id.to_string(),
-                                    lean_tactic: tactic.to_string(),
-                                    english: eng.to_string(),
+                                    equiv_expr: equiv_expr.clone(),
+                                    prop_id: prop.id.clone(),
+                                    forward: true,
+                                    lean_invariant: inv.clone(),
+                                    equiv_kind: kind,
+                                },
+                            );
+                            self.add_labelled(
+                                vec![
+                                    Lit::neg(self.prop_var(eq_id, pi)),
+                                    Lit::pos(self.prop_var(sid, pi)),
+                                ],
+                                ClauseLabel::PowerStructuralEquiv {
+                                    power_expr: expr.clone(),
+                                    equiv_expr: equiv_expr.clone(),
+                                    prop_id: prop.id.clone(),
+                                    forward: false,
+                                    lean_invariant: inv.clone(),
+                                    equiv_kind: kind,
                                 },
                             );
                         }
                     }
-
-                    // 2. Structural homeomorphisms for concrete exponents 0, 1, 2, aleph_0:
-                    let equiv_target: Option<(SpaceExpr, PowerEquivKind)> = match exp.as_ref() {
-                        CardExpr::Nat { value: 0 } => kb
-                            .space_idx
-                            .contains_key("one-point-space")
-                            .then(|| {
-                                (
-                                    SpaceExpr::Named {
-                                        id: "one-point-space".to_string(),
-                                    },
-                                    PowerEquivKind::ZeroToUnit,
-                                )
-                            }),
-                        CardExpr::Const { id } if id == "zero" => kb
-                            .space_idx
-                            .contains_key("one-point-space")
-                            .then(|| {
-                                (
-                                    SpaceExpr::Named {
-                                        id: "one-point-space".to_string(),
-                                    },
-                                    PowerEquivKind::ZeroToUnit,
-                                )
-                            }),
-                        CardExpr::Nat { value: 1 } => {
-                            Some(((**base).clone(), PowerEquivKind::OneToBase))
-                        }
-                        CardExpr::Const { id } if id == "one" => {
-                            Some(((**base).clone(), PowerEquivKind::OneToBase))
-                        }
-                        CardExpr::Nat { value: 2 } => Some((
-                            SpaceExpr::Op {
-                                op: "product".to_string(),
-                                args: vec![(**base).clone(), (**base).clone()],
-                            },
-                            PowerEquivKind::TwoToProd,
-                        )),
-                        CardExpr::Const { id } if id == "aleph0" => Some((
-                            SpaceExpr::Op {
-                                op: "countable-power".to_string(),
-                                args: vec![(**base).clone()],
-                            },
-                            PowerEquivKind::Aleph0ToCountablePower,
-                        )),
-                        _ => None,
-                    };
-                    if let Some((equiv_expr, kind)) = equiv_target {
-                        let eq_id = self.intern_space(&equiv_expr, kb);
-                        self.rels.homeos.insert((sid, eq_id));
-                        self.rels.homeos.insert((eq_id, sid));
-                        let pair = if sid < eq_id { (sid, eq_id) } else { (eq_id, sid) };
-                        self.wired_homeo.insert(pair);
-                        for (pi, prop) in kb.kb.properties.iter().enumerate() {
-                            if let Some(ref inv) = prop.lean_invariant {
-                                self.add_labelled(
-                                    vec![
-                                        Lit::neg(self.prop_var(sid, pi)),
-                                        Lit::pos(self.prop_var(eq_id, pi)),
-                                    ],
-                                    ClauseLabel::PowerStructuralEquiv {
-                                        power_expr: expr.clone(),
-                                        equiv_expr: equiv_expr.clone(),
-                                        prop_id: prop.id.clone(),
-                                        forward: true,
-                                        lean_invariant: inv.clone(),
-                                        equiv_kind: kind,
-                                    },
-                                );
-                                self.add_labelled(
-                                    vec![
-                                        Lit::neg(self.prop_var(eq_id, pi)),
-                                        Lit::pos(self.prop_var(sid, pi)),
-                                    ],
-                                    ClauseLabel::PowerStructuralEquiv {
-                                        power_expr: expr.clone(),
-                                        equiv_expr: equiv_expr.clone(),
-                                        prop_id: prop.id.clone(),
-                                        forward: false,
-                                        lean_invariant: inv.clone(),
-                                        equiv_kind: kind,
-                                    },
-                                );
-                            }
-                        }
-                    }
                 }
             }
-            _ => {}
         }
+    }
+
+    fn eval_card_term_spec(
+        &mut self,
+        spec: &CardTermSpec,
+        sid: usize,
+        arg_ids: &[usize],
+        exp_node: Option<usize>,
+    ) -> Option<usize> {
+        match spec {
+            CardTermSpec::ResultFunc { func } => {
+                Some(self.cards.intern(CardKey::Func(sid, func.clone())))
+            }
+            CardTermSpec::ArgFunc { arg, func } => arg_ids
+                .get(*arg)
+                .map(|&aid| self.cards.intern(CardKey::Func(aid, func.clone()))),
+            CardTermSpec::Exp => exp_node,
+            CardTermSpec::Const { id } => Some(self.cards.intern(CardKey::Const(id.clone()))),
+            CardTermSpec::Max { left, right } => {
+                let l = self.eval_card_term_spec(left, sid, arg_ids, exp_node)?;
+                let r = self.eval_card_term_spec(right, sid, arg_ids, exp_node)?;
+                Some(self.cards.intern(CardKey::Max(l, r)))
+            }
+        }
+    }
+
+    fn apply_construction_cardinal_laws(
+        &mut self,
+        sid: usize,
+        op_id: &str,
+        arg_ids: &[usize],
+        exp_expr: Option<&CardExpr>,
+        known_true: Option<&[HashSet<String>]>,
+        known_false: Option<&[HashSet<String>]>,
+        kb: &KbIndex,
+    ) -> Result<bool, CardConflict> {
+        let mut changed = false;
+        let mut exp_node_cache: Option<Option<usize>> = None;
+        let mut arg_leans_cache: Option<Vec<String>> = None;
+        let mut exp_lean_cache: Option<Option<String>> = None;
+
+        for (law_idx, law) in kb.kb.construction_cardinal_laws.iter().enumerate() {
+            if law.operator != op_id || self.applied_construction_laws.contains(&(sid, law_idx)) {
+                continue;
+            }
+            if !law.guards.is_empty() {
+                let (Some(kt), Some(kf)) = (known_true, known_false) else {
+                    continue;
+                };
+                let mut guards_ok = true;
+                for (role, prop_id, positive) in &law.guards {
+                    let target_sid = if role == "result" {
+                        Some(sid)
+                    } else if let Some(rest) = role.strip_prefix("arg") {
+                        rest.parse::<usize>().ok().and_then(|i| arg_ids.get(i).copied())
+                    } else {
+                        None
+                    };
+                    let Some(ts) = target_sid else {
+                        guards_ok = false;
+                        break;
+                    };
+                    let held = if *positive {
+                        kt.get(ts).is_some_and(|s| s.contains(prop_id))
+                    } else {
+                        kf.get(ts).is_some_and(|s| s.contains(prop_id))
+                    };
+                    if !held {
+                        guards_ok = false;
+                        break;
+                    }
+                }
+                if !guards_ok {
+                    continue;
+                }
+            }
+            let exp_node = *exp_node_cache
+                .get_or_insert_with(|| exp_expr.map(|e| self.intern_card_expr(e, kb)));
+            if law.exp_gt_zero {
+                let Some(en) = exp_node else {
+                    continue;
+                };
+                let zero_node = self.cards.intern(CardKey::Nat(0));
+                let one_node = self.cards.intern(CardKey::Nat(1));
+                let is_pos = self.cards.is_lt(zero_node, en)
+                    || self.cards.is_le(one_node, en)
+                    || self.cards.is_ne(en, zero_node);
+                if !is_pos {
+                    continue;
+                }
+            }
+            let Some(nl) = self.eval_card_term_spec(&law.left, sid, arg_ids, exp_node) else {
+                continue;
+            };
+            let Some(nr) = self.eval_card_term_spec(&law.right, sid, arg_ids, exp_node) else {
+                continue;
+            };
+            let cmp_op = match law.op.as_str() {
+                "=" => CmpOp::Eq,
+                "<=" | "≤" => CmpOp::Le,
+                ">=" | "≥" => CmpOp::Ge,
+                "<" => CmpOp::Lt,
+                ">" => CmpOp::Gt,
+                _ => continue,
+            };
+            let arg_leans = arg_leans_cache.get_or_insert_with(|| {
+                arg_ids
+                    .iter()
+                    .map(|&aid| crate::proof::render_space_lean(&self.spaces[aid].expr, kb))
+                    .collect()
+            });
+            let exp_lean = exp_lean_cache
+                .get_or_insert_with(|| exp_expr.map(|e| crate::proof::render_card_lean(e, kb)));
+            let lean_lines: Vec<String> = law
+                .lean_lines
+                .iter()
+                .map(|tmpl| {
+                    let mut s = tmpl.clone();
+                    for (i, al) in arg_leans.iter().enumerate() {
+                        s = s.replace(&format!("{{arg{i}}}"), al);
+                    }
+                    if let Some(ref el) = exp_lean {
+                        s = s.replace("{exp}", el);
+                    }
+                    s
+                })
+                .collect();
+            self.applied_construction_laws.insert((sid, law_idx));
+            let prev = self.cards.check_cmp(nl, cmp_op, nr);
+            self.cards.add_cmp(
+                nl,
+                cmp_op,
+                nr,
+                CardReason::ConstructionBound {
+                    desc: law.desc.clone(),
+                    lean_lines,
+                    lean_module: law.lean_module.clone(),
+                },
+            )?;
+            if prev != Some(true) {
+                changed = true;
+            }
+        }
+        Ok(changed)
     }
 
     pub fn intern_card_expr(&mut self, expr: &CardExpr, kb: &KbIndex) -> usize {
@@ -1350,8 +1444,13 @@ impl DpllEnv {
     /// Run DPLL(T) fixed-point propagation across SAT, Relations, and Cardinals.
     /// Returns `Err(Contradiction)` if unsatisfiable, or `Ok(known_props_per_space)` if consistent!
     pub fn check_consistency(&mut self, kb: &KbIndex) -> Result<Vec<HashSet<String>>, Contradiction> {
-        if let Some(ref c) = self.eager_conflict {
-            return Err(c.clone());
+        if let Some(c) = self.eager_conflict.clone() {
+            if c.labels.is_empty() {
+                if let Some(cc) = c.cardinal_conflict {
+                    return Err(self.card_conflict_contradiction(cc, kb));
+                }
+            }
+            return Err(c);
         }
 
         let mut known_true: Vec<HashSet<String>> = vec![HashSet::new(); self.spaces.len()];
@@ -1610,9 +1709,28 @@ impl DpllEnv {
                     Ok(false) => {}
                     Err(conflict) => return Err(self.card_conflict_contradiction(conflict, kb)),
                 }
+                if let Some((op_id, arg_ids)) = self.spaces[sid].op.clone() {
+                    let exp_expr = match &self.spaces[sid].expr {
+                        SpaceExpr::Power { exp, .. } => Some((**exp).clone()),
+                        _ => None,
+                    };
+                    match self.apply_construction_cardinal_laws(
+                        sid,
+                        &op_id,
+                        &arg_ids,
+                        exp_expr.as_ref(),
+                        Some(&known_true),
+                        Some(&known_false),
+                        kb,
+                    ) {
+                        Ok(true) => changed = true,
+                        Ok(false) => {}
+                        Err(conflict) => return Err(self.card_conflict_contradiction(conflict, kb)),
+                    }
+                }
             }
 
-            match self.rels.propagate_cardinals(&mut self.cards, &known_true) {
+            match self.rels.propagate_cardinals(&mut self.cards, &known_true, kb) {
                 Ok(true) => changed = true,
                 Ok(false) => {}
                 Err(conflict) => return Err(self.card_conflict_contradiction(conflict, kb)),
@@ -1736,6 +1854,8 @@ impl DpllEnv {
     fn minimize_core_preferring_facts(&mut self, mut core: Vec<Lit>) -> Vec<Lit> {
         let drop_priority = |env: &DpllEnv, l: &Lit| -> u8 {
             match env.label_for(*l) {
+                Some(ClauseLabel::ConditionImpliedBy { prop_id, .. })
+                    if prop_id == "empty-space-property" => 1,
                 Some(ClauseLabel::Implication { .. })
                 | Some(ClauseLabel::Transfer { .. })
                 | Some(ClauseLabel::RelationalTransfer { .. })
@@ -1822,6 +1942,7 @@ impl DpllEnv {
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
+                                    guards: tr.guards.clone(),
                                     lean_term: tr.lean_term.clone(),
                                     lean_module: tr.lean_module.clone(),
                                 },
@@ -1880,6 +2001,7 @@ impl DpllEnv {
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
+                                    guards: tr.guards.clone(),
                                     lean_term: tr.lean_term.clone(),
                                     lean_module: tr.lean_module.clone(),
                                 },

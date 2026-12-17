@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.ReverseNatExtensionBernstein.nontrivial
 lean:
   type: TopologyByExample.ReverseNatExtensionBernstein
-  module: TopologyByExample.Spaces.Polish.Bundle05
+  module: TopologyByExample.Spaces.ReverseNatExtensionBernstein
 forms:
   subject: the reverse-natural extension of Bernstein's connected set
 ---
@@ -28,4 +28,4 @@ These sets form a topology on $Y$: $\emptyset = \iota_1(\emptyset)$ and $Y$ sati
 
 ## Description
 
-The reverse-natural extension of Bernstein's connected set is [T₀](t0.md), [ultraconnected](ultraconnected.md), [completely normal](completely-normal.md), and [locally connected](locally-connected.md), while it is [not arc connected](arc-connected.md), [not locally path connected](locally-path-connected.md), [not biconnected](biconnected.md), [not scattered](scattered.md), and [not countably metacompact](countably-metacompact.md). Because it is ultraconnected, it is normal (since [ultraconnected spaces are normal](../../theorems/ultraconnected-implies-normal.md)), strongly connected (since [ultraconnected spaces are strongly connected](../../theorems/ultraconnected-implies-strongly-connected.md)), and path connected (since [ultraconnected spaces are path connected](../../theorems/ultraconnected-implies-path-connected.md)). Being both T₀ and ultraconnected with at least two points, it is not R₀ (since [an ultraconnected R₀ space is indiscrete](../../theorems/ultraconnected-r0-implies-indiscrete.md)) and hence not T₁ (since [T₁ spaces are R₀](../../theorems/t1-implies-r0.md)).
+The reverse-natural extension of Bernstein's connected set is [T₀](t0.md), [ultraconnected](ultraconnected.md), [completely normal](completely-normal.md), and [locally connected](locally-connected.md), while it is [not injectively path connected](injectively-path-connected.md), [not locally path connected](locally-path-connected.md), [not biconnected](biconnected.md), [not scattered](scattered.md), and [not countably metacompact](countably-metacompact.md). Because it is ultraconnected, it is normal (since [ultraconnected spaces are normal](../../theorems/ultraconnected-implies-normal.md)), strongly connected (since [ultraconnected spaces are strongly connected](../../theorems/ultraconnected-implies-strongly-connected.md)), and path connected (since [ultraconnected spaces are path connected](../../theorems/ultraconnected-implies-path-connected.md)). Being both T₀ and ultraconnected with at least two points, it is not R₀ (since [an ultraconnected R₀ space is indiscrete](../../theorems/ultraconnected-r0-implies-indiscrete.md)) and hence not T₁ (since [T₁ spaces are R₀](../../theorems/t1-implies-r0.md)).

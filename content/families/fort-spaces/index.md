@@ -13,7 +13,7 @@ conditions:
 lean:
   binders: "(X : Type u) [TopologicalSpace X] [DiscreteTopology X]"
   space: OnePoint X
-  module: TopologyByExample.Theorems.SetTheoretic.Bundle07
+  module: TopologyByExample.Theorems.FortSpaces
 references:
   - {source: steen-seebach-2e, locator: "Examples 23-24", note: "Fort's topology on a countable and on an uncountable set"}
 forms:

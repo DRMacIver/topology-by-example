@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ThetaGraph
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.CWTheta
 forms:
   subject: the theta graph
 ---

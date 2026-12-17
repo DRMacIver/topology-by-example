@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "ℕ → TopologyByExample.LongRay"
-  module: TopologyByExample.Theorems.AlgebraicTopology.Bundle04
+  module: TopologyByExample.Theorems.LocalOrderHomology
 forms:
   subject: the countable power of the long ray
 ---

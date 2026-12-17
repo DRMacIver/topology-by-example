@@ -5,7 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.NSVGammaNModel
 public import TopologyByExample.Theorems.Consolidated.PerfectNormal
 
 /-!

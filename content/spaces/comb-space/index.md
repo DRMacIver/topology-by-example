@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CombSpace
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
+  module: TopologyByExample.Spaces.SparseTwin001
 references:
   - {source: willard, locator: "27.8(b)", note: "a similar subset of the plane, made of horizontal segments accumulating at a segment, that is path connected but not locally connected"}
 forms:
@@ -30,7 +30,7 @@ and, being compact and hence Lindelöf, second countable, since
 [Lindelöf metrizable spaces are separable](../../theorems/lindelof-metrizable-implies-separable.md)
 and [separable metrizable spaces are second countable](../../theorems/separable-metrizable-implies-second-countable.md).
 It is
-[arc connected](arc-connected.md) (and hence path connected): every point is joined to the origin by going
+[injectively path connected](injectively-path-connected.md) (and hence path connected): every point is joined to the origin by going
 down its tooth and along the base. But it is
 [not locally connected](locally-connected.md), at the point $(0, 1)$ for example,
 since

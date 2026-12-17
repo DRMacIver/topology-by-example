@@ -5,21 +5,13 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Finprod
-public import Mathlib.Algebra.BigOperators.Finsupp.Basic
-public import Mathlib.Data.Finsupp.Ext
-public import Mathlib.Data.Finsupp.Single
 public import Mathlib.GroupTheory.FreeGroup.Reduce
-public import Mathlib.Topology.Algebra.Group.GroupTopology
 public import Mathlib.Topology.Algebra.Indicator
-public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.ContinuousMap.Basic
-public import Mathlib.Topology.InductiveDimension.Classes
-public import Mathlib.Topology.Instances.Int
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import Aesop.Frontend.Attribute
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.FreeGroups`

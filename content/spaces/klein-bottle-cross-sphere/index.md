@@ -5,7 +5,7 @@ construction:
   args: [klein-bottle, sphere]
 lean:
   type: "TopologyByExample.CWKleinBottle × TopologyByExample.EuclSphere 2"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.LeafBundle003
 forms:
   subject: the product of the Klein bottle and the two-sphere
 ---

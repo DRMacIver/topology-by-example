@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Metrizable.Uniformity
 public import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Submetrizable spaces

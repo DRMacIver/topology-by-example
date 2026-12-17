@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BoxRealPower.Space
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle10
+  module: TopologyByExample.Spaces.BoxRealPower
 references:
   - {source: pi-base, locator: S000107}
 forms:

@@ -87,8 +87,8 @@ derived from them (`docs/agents/design.md`).
 
 ## AI authorship
 
-This project is primarily AI-authored, working under the direction of David R. MacIver, who reviews it and is
-responsible for it. The initial work through grid-completion batch 3 was written by Claude (Anthropic's AI model);
+This project is primarily AI-authored, working under the direction of David R. MacIver, who directs and
+maintains the repository and is responsible for it. The initial work through grid-completion batch 3 was written by Claude (Anthropic's AI model);
 Codex (OpenAI's AI model) began contributing on 2026-11-30. The project does not hide that it is AI-authored: it follows Mathlib's
 conventions for disclosure and is transparent wherever a convention is unclear.
 
@@ -97,8 +97,8 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   directed the work:
   - For sessions directed by the repository owner: `Copyright (c) 2026 David R. MacIver. All rights reserved.`
     and `Authors: David R. MacIver`, with the module docstring ending: `"This file was written by <system>
-    (<vendor>'s AI model) working under the direction of David R. MacIver, who reviews it and is responsible
-    for it."`
+    (<vendor>'s AI model) working under the direction of David R. MacIver."` (Do not claim line-by-line
+    human review unless it actually happened.)
   - For external contributors (including open-problem solution PRs): use **the contributor's own name** in
     `Copyright (c) 2026 <Contributor Name>. All rights reserved.` and `Authors: <Contributor Name>` (never
     attribute external work to `David R. MacIver`), and end the module docstring with an honest AI disclosure
@@ -175,6 +175,9 @@ data/sources/              source layers: the book (steen-seebach-2e), the π-Ba
 data/crosswalks/           book ↔ π-Base, book ↔ Mathlib, pinned differences of content/ from the sources
 content/                   the canonical layer: properties, spaces, families, operators, theorems,
                            axioms, slices (studies), open problems (schema: content/README.md)
+journal/                   the Topology by Example journal: numbered papers, LaTeX sources,
+                           contextualising web articles, and immutable release PDFs (journal/README.md)
+monographs/                the monograph series (monographs/README.md)
 staging/                   spaces and families being prepared, outside content/ (tools/new_space.py)
 lean/                      the Lean library TopologyByExample on pinned Mathlib (lean/README.md);
                            lean/TopologyByExample/Wip/ is the holding directory for work in progress
@@ -208,7 +211,7 @@ uv run tools/lean_cache.py build [lake args]           # lake build --wfail shar
 ```
 
 Continuous integration runs full `uv run pytest` (including content validation, study replay and strict/draft site builds), `lake build --wfail` and `lake lint`; on a pull request the Lean
-job builds and lints only when Lean inputs change, waiting for main's cached build of the base commit
+job builds and lints only when Lean inputs change, restoring the newest matching cached build on main
 (`docs/agents/lean.md`). Pages builds its
 deployment artifact with `site build --strict` (`.github/workflows/`). The test suite is described
 in `docs/agents/tools.md`. The textbook Lake package (`lean/Textbooks`) is built by a separate
@@ -271,6 +274,12 @@ Details, the worker's conditions and the hand-back format: [`docs/agents/working
   work continues. Record the commit/run links and last observed status honestly, including
   pending at handoff. Batch plan-only follow-ups into the next substantial pull request rather than
   triggering fresh full CI for each instruction edit.
+- **Versioning (monographs and journal papers).** Never bump a monograph's or journal paper's version
+  number repeatedly during development on a branch. Keep the version number stable throughout branch
+  development and bump it at most once for a merge to `main`. For journal papers, do not commit built
+  release PDFs (`journal/<dir>/releases/<ID>-v<VER>.pdf`) mid-development; build and commit the release
+  PDF once right before merge. Existing release PDFs on `main` are immutable and must never be modified
+  or deleted (`journal/build.py --check-releases --base <ref>` guards this in CI).
 - Never force-push `main`. Do not create other repositories or contact upstream projects.
 - Never commit anything under `work/` or `references/`.
 
@@ -296,6 +305,7 @@ Read the ones your task touches.
 | [`docs/agents/design.md`](docs/agents/design.md) | before proposing a change of direction or design: the owner's decisions and conventions |
 | [`docs/agents/state.md`](docs/agents/state.md) | to know what each study, phase and batch built (counts, spaces, Lean files) |
 | [`docs/agents/working-method.md`](docs/agents/working-method.md) | before running or joining a batch of work: pipeline, worker conditions, lessons |
+| [`docs/agents/merge-open-prs.md`](docs/agents/merge-open-prs.md) | when reviewing, fixing, adjudicating priority for, and unifying open pull requests onto `main` |
 | [`docs/agents/content.md`](docs/agents/content.md) | before editing `content/` (with `content/README.md` and `content/STYLE.md`) |
 | [`docs/agents/data.md`](docs/agents/data.md) | before touching `data/`: source layers, crosswalks, chart transcription, schemas |
 | [`docs/agents/references.md`](docs/agents/references.md) | before consulting or citing a reference copy: ids, page offsets, bundling conventions |

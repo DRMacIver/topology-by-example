@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle06
-import all TopologyByExample.Theorems.MetricAndDimension.Bundle06
+public import TopologyByExample.Theorems.EuclideanCharts
+import all TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.Connectedness.Bundle08
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.SpecialFunctions.Exp
+public import TopologyByExample.Theorems.FewerThanContinuum
 
 /-!
 # Local properties of Euclidean and half-space charts

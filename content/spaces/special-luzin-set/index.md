@@ -15,7 +15,7 @@ conditions:
     lean_proof: TopologyByExample.SpecialLuzinSpace.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.SpecialLuzinSpace
-  module: TopologyByExample.Spaces.Polish.Bundle10
+  module: TopologyByExample.Spaces.SpecialLuzinSpace
 references:
   - {source: pi-base, locator: S000147}
   - {source: just-miller-scheepers-szeptycki-1995, locator: "Lemma 2.6, pp. 11–12"}

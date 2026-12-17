@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Evgenii Pavlov, Lucas Wiman, Deklan Webster, David R. MacIver
 -/
@@ -11,18 +11,10 @@ import Mathlib.Order.CompleteLatticeIntervals
 public import Mathlib.SetTheory.Cardinal.Finsupp
 import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.NatEmbedding
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
-import TopologyByExample.Spaces.CompactHausdorff.Bundle01
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.General.Bundle15
-public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-public import TopologyByExample.Theorems.Consolidated.GeneralPart07
-public import TopologyByExample.Theorems.CpOmegaOnePlusOne.Bundle01
-public import TopologyByExample.Theorems.SetTheoretic.Bundle07
-public import TopologyByExample.Theorems.General.Bundle02
-public import TopologyByExample.Theorems.General.Bundle23
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer026
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblems`

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RigidRationals.Space
-  module: TopologyByExample.Spaces.GroupsAndActions.Bundle08
+  module: TopologyByExample.Spaces.LeafBundle015
 forms:
   subject: the rigid extension of the rationals
 ---

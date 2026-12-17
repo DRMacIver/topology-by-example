@@ -6,7 +6,7 @@ construction:
   args: [unit-interval, unit-interval]
 lean:
   type: "unitInterval × unitInterval"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle02
+  module: TopologyByExample.Spaces.CWCompactLandmarks
 forms:
   subject: the closed unit square
 ---

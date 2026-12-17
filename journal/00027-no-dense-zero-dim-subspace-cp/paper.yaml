@@ -1,0 +1,73 @@
+id: TBE-J-00027
+slug: no-dense-zero-dim-subspace-cp
+title: "Function Spaces $C_p(X)$ Without Dense Zero-Dimensional Subspaces"
+short_title: "Function spaces $C_p(X)$ without dense zero-dimensional subspaces"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Opus 5.5"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed and contributed the Lean 4 solution"
+open_problems:
+  - TBE-OP-0838
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0838.disproved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0838.exists_rows
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0838.exists_patterns
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0838.exists_matrix
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0838.exists_block_color
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0838.exists_finite_color
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0838.exists_controls
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0838.missing_projection
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0838.exists_incompatible
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0838.match_tests
+summary: >-
+  Constructs in ZFC a Tychonoff space $X$ whose function space $C_p(X)$
+  contains no dense zero-dimensional subspace, settling an open problem of
+  Tkachuk.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that there exists a Tychonoff space $X$ whose
+  pointwise function space $C_p(X)$ contains no dense zero-dimensional subspace,
+  answering in the negative a problem of A. V. Arhangel'skii (Tkachuk, 2011,
+  Open Problem 4.3.1). Let $\lambda = \mathfrak{c}^{+++}$. We construct a
+  $[0,1]$-valued matrix $x : \lambda \times \lambda \to [0,1]$ and take $X$ to
+  be its set of rows with the subspace topology inherited from $[0,1]^\lambda$.
+  Below the diagonal, the rows realize every countable partial specification in
+  $[0,1]^\lambda$, forcing every continuous real-valued function on $X$ to
+  extend to $[0,1]^\lambda$ with countable support; above the diagonal, a strong
+  coloring built from ordinal walks following Shelah (1997) realizes every
+  prescribed countable $[0,1]$-valued cross matrix between the petals of any
+  full-size family of countable supports. If $C_p(X)$ had a dense
+  zero-dimensional subspace $D$, then for each ordinal $i < \lambda$, a clopen
+  separation in $D$ along a connected cube of single-row perturbations would
+  produce a countable projection omitted by $D$. Thinning the resulting
+  $\lambda$-indexed family of obstructions to a common type and applying the
+  strong coloring yields two indices $i < j$ whose functions match on the
+  entire support of the $i$-th obstruction, contradicting the omitted projection.
+novelty_note: >-
+  This settles in $\mathsf{ZFC}$ Open Problem 4.3.1 (TBE-OP-0838) of V. V.
+  Tkachuk, *A $C_p$-Theory Problem Book: Topological and Function Spaces*,
+  Vol. 1 (Springer, 2011, p. 450), attributed to A. V. Arhangel'skii. The
+  strong coloring above the diagonal adapts the ordinal-walk and maximum-rank
+  constructions of S. Shelah, *Colouring and non-productivity of
+  $\aleph_2$-c.c.*, Ann. Pure Appl. Logic 84 (1997), no. 2, 153–174
+  (arXiv:math/9609218), §§1 and 4, to the cardinal levels
+  $\mathfrak{c}^+ < \mathfrak{c}^{++} < \mathfrak{c}^{+++}$. Earlier related
+  work by K. Ciesielski (*Fund. Math.* 142 (1993), 85–88) constructed a linear
+  subspace of $\mathbb{R}^{\mathbb{R}}$ without dense totally disconnected
+  subsets in answer to a related question of Arhangel'skii, without realizing
+  the space as $C_p(X)$. Literature searches through 2026 located no prior
+  published resolution of Tkachuk's Open Problem 4.3.1; as always, no priority
+  claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00027-v1.0.0.pdf"

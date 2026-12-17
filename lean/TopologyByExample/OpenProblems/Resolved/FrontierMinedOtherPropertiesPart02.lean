@@ -5,60 +5,20 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Forcing.ConsolidatedPart02
 public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
-public import TopologyByExample.Operators.ConsolidatedPart01
-public import TopologyByExample.Operators.ConsolidatedPart02
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.WedgeAt
-public import TopologyByExample.Spaces.RealAndMetric.Bundle01
-public import TopologyByExample.Spaces.Polish.Bundle06
-public import TopologyByExample.Spaces.Polish.Bundle05
-public import TopologyByExample.Spaces.General.Bundle01
-public import TopologyByExample.Spaces.RealAndMetric.Bundle05
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle07
-public import TopologyByExample.Spaces.General.Bundle17
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Spaces.General.Bundle06
-public import TopologyByExample.Spaces.General.Bundle05
-public import TopologyByExample.Spaces.RealAndMetric.Bundle04
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
-public import TopologyByExample.Spaces.General.Bundle28
-public import TopologyByExample.Spaces.SetTheoretic.Bundle02
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle01
-public import TopologyByExample.Spaces.RealAndMetric.Bundle03
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
-public import TopologyByExample.Spaces.DomainTheory.Bundle01
-public import TopologyByExample.Spaces.General.Bundle15
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Spaces.Polish.Bundle08
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Connectedness.Bundle01
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.FranklinRajagopalanInitial
+public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
+public import TopologyByExample.Spaces.TopologistsSineCurveChain
 public import TopologyByExample.Theorems.Consolidated.Deep
 public import TopologyByExample.Theorems.Consolidated.DeepPart02
-public import TopologyByExample.Theorems.Consolidated.General
-public import TopologyByExample.Theorems.Consolidated.MooreLSpace
 public import TopologyByExample.Theorems.Consolidated.PerfectNormal
 public import TopologyByExample.Theorems.Consolidated.Sweep29
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part02
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.General.Bundle08
-public import TopologyByExample.Theorems.Connectedness.Bundle02
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.Polish.Bundle17
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle04
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.Compactness.Bundle03
-public import TopologyByExample.Theorems.AlgebraicTopology.Bundle02
+public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
+public import TopologyByExample.Theorems.TinyBundle032
+public import TopologyByExample.Theorems.WedgeAndTailProperties
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedOtherPropertiesPart02`

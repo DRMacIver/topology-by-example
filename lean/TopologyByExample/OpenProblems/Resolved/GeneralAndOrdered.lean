@@ -14,16 +14,11 @@ import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.Compactness.NhdsKer
 import Mathlib.Topology.Order.MonotoneContinuity
 import Mathlib.Topology.Order.Separable
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.OpenProblems.GeneralAndOrdered
-import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
-import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.General.Bundle12
+public import TopologyByExample.Spaces.MADPsiSpace
+public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.Compactness.Bundle02
-public import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.GeneralAndOrdered`

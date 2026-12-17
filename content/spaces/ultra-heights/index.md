@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.UltraHeights.Space
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
+  module: TopologyByExample.Spaces.LeafBundle021
 forms:
   subject: the lower-ray strip with selected heights removed
 ---

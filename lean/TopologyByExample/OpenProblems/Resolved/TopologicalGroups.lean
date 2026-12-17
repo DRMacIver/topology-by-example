@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Evgenii Pavlov, Lucas Wiman, Deklan Webster, David R. MacIver
 -/
@@ -18,31 +18,23 @@ public import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 public import Mathlib.Topology.Instances.ZMod
 import Mathlib.Topology.Maps.Proper.Basic
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer007
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242Part02
 public import TopologyByExample.OpenProblems.TopologicalGroups
-public import TopologyByExample.Spaces.SigmaProduct.Bundle01
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
-public import TopologyByExample.Theorems.CompactAbelian.Bundle01
-public import TopologyByExample.Theorems.Consolidated.General
-import TopologyByExample.Theorems.Consolidated.GeneralPart02
-public import TopologyByExample.Theorems.Consolidated.GeneralPart03
-public import TopologyByExample.Theorems.Consolidated.GeneralPart05
-public import TopologyByExample.Theorems.Consolidated.GeneralPart07
-public import TopologyByExample.Theorems.Consolidated.GeneralPart09
-public import TopologyByExample.Theorems.Consolidated.GeneralPart11
+public import TopologyByExample.Spaces.SigmaProduct.PerfectGroup
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer024
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer026
 public import TopologyByExample.Theorems.Consolidated.TbeOp0051
 public import TopologyByExample.Theorems.Consolidated.TbeOp0326
 public import TopologyByExample.Theorems.Consolidated.TbeOp3311
-public import TopologyByExample.Theorems.General.Bundle12
-public import TopologyByExample.Theorems.General.Bundle07
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.Polish.Bundle08
-import TopologyByExample.Theorems.Compactness.Bundle03
+public import TopologyByExample.Theorems.DeLaVega
+public import TopologyByExample.Theorems.EngelkingIntegration
+public import TopologyByExample.Theorems.PolishSpacesClassic1
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.TopologicalGroups`

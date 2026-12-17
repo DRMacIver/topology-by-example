@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CWKleinBottle.Single
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.LeafBundle003
 forms:
   subject: the Klein bottle with an oscillating mapping cylinder
 ---

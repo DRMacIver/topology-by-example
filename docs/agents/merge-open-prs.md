@@ -1,0 +1,165 @@
+# Playbook: Reviewing and Unifying Open Pull Requests
+
+Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Follow this playbook whenever the owner asks
+to review all non-draft open pull requests, fix minor issues, resolve conflicts, adjudicate open-problem
+priority clashes, and merge them into one unified pull request on top of the latest `main`.
+
+## 1. Fetch and discover open PRs
+
+1. Fetch the latest `origin/main` and list all open PRs:
+   ```sh
+   git fetch origin
+   gh pr list --state open --limit 100 \
+     --json number,title,isDraft,author,createdAt,headRefName,headRefOid,mergeable,statusCheckRollup,url
+   ```
+2. Exclude draft PRs (`isDraft: true`) and sort the remaining non-draft PRs in **chronological order of
+   `createdAt`** (oldest first).
+3. Fetch each non-draft PR's head ref locally so you can inspect full diffs in git (`gh pr list --json files`
+   truncates at 100 files):
+   ```sh
+   git fetch origin pull/<N>/head:pr-<N> ...
+   ```
+4. Inspect commit counts, file overlaps across open PRs, and file overlaps with `origin/main` since each PR's
+   `merge-base`:
+   - `git merge-base origin/main pr-<N>`
+   - `git diff --name-only <base>..pr-<N>` vs `git diff --name-only <base>..origin/main`
+   - Highlight any overlapping `data/open-problems/solutions/*.yaml` files (both across open PRs and against
+     `origin/main`).
+
+## 2. Review each PR for validity
+
+Before merging a PR, verify that it is mathematically and mechanically sound and follows repository rules:
+
+- **Lean proofs**:
+  - Zero `sorry` and no uncertified `axiom` declarations (check diffs for `axiom ` / `sorry`).
+  - No non-`Wip` imports of `TopologyByExample.Wip` (`uv run tools/check_no_wip_imports.py`).
+  - Proper Apache-2.0 header naming the human contributor only (never an AI system in `Copyright` or
+    `Authors:`) and an honest AI disclosure in the module docstring.
+  - Open-problem proofs live under `lean/TopologyByExample/OpenProblems/Solutions/` or `Resolved/` and do not
+    edit `lean/TopologyByExample.lean` or `OpenProblems/Solutions.lean`.
+- **Open-problem solution records (`data/open-problems/solutions/<ID>.yaml`)**:
+  - Valid schema, pinned `points`, `forcing_declaration` present for non-ZFC consistency/independence claims.
+  - `model` lists only AI model names (alphabetical, separated by ` / `), with no harness name, effort setting,
+    or role parentheticals.
+- **Content, monographs, and journal**:
+  - No hand-edited generated files, no files under `work/` or `references/`.
+  - No modified or deleted existing journal release PDFs (`journal/build.py --check-releases`).
+- **Scope of fixes**:
+  - Fix minor mechanical issues directly on the integration branch (stale imports after bundle consolidation,
+    minor identifier renames, metadata version conflicts, trivial linter warnings).
+  - If a PR has a fundamental mathematical flaw, uncertified axiom, or an unresolvable broken refactor, exclude
+    it from the unified PR, leave it open, and document the reason clearly in the PR summary and handoff.
+
+## 3. Adjudicate open-problem priority clashes
+
+**Priority rule**: Priority for an open-problem award **always goes to whichever PR opened first
+(`createdAt`) with a valid solution — even if a later PR merged to `main` first.**
+
+Whenever two PRs (either two open PRs, or an open PR and a PR already merged to `main`) touch the same
+`data/open-problems/solutions/<ID>.yaml`, inspect the `side` and `createdAt` of both PRs (find the merged PR
+for `main`'s file with `git log --ancestry-path <commit>..origin/main --merges` and `gh pr view`):
+
+1. **Same side (or full resolution vs same-side half)** — *true clash*:
+   - Compare `createdAt` of the two valid PRs.
+   - If the **earlier PR is already on `main`**: keep `origin/main`'s solution YAML (`git checkout --ours`).
+     The later PR's Lean proof may remain if it builds cleanly (e.g., an alternative proof from a weaker
+     hypothesis), or be removed if redundant.
+   - If the **earlier PR is open and a later PR merged to `main` first**: the earlier PR wins priority.
+     Because `tools/check_solution_points.py --base origin/main` guards existing awards on `main` against
+     silent edits, flag this explicitly to the owner so the award swap / bonus ledger adjustment is approved
+     cleanly.
+   - If **both PRs are open**: merge in `createdAt` order and keep the earlier PR's solution YAML.
+2. **Opposite sides (`consistent` vs `consistent_not`)** — *complementary half-awards, not a clash*:
+   - Both half-awards are valid and together prove independence. Combine them under `awards:` in `<ID>.yaml`,
+     with the earlier PR's half-award first (`rating // 2`) and the completing PR's award second
+     (`rating - already_paid`).
+3. **ZFC proof or refutation on a half-solved problem** — *completion, not a clash*:
+   - Keep the earlier half-award and append the completing ZFC award (`rating - already_paid`) under `awards:`.
+
+## 4. Merge in chronological order and resolve conflicts
+
+1. Reset or create the integration branch from the latest `origin/main` and seed the Lean cache:
+   ```sh
+   git checkout -B <integration-branch> origin/main
+   uv run tools/lean_cache.py seed
+   ```
+2. Merge each valid PR in `createdAt` order with `--no-ff` so every PR's commit history and authorship are
+   preserved:
+   ```sh
+   git merge --no-ff pr-<N> -m "Merge PR #<N>: <title>"
+   ```
+3. Resolve common conflict patterns cleanly:
+   - **Modify/delete conflicts on consolidated Lean files**: `main` periodically consolidates leaf modules
+     into `LeafBundle*.lean`. Keep the deleted files deleted (`git rm`), inspect `git diff <base>..pr-<N>` for
+     any declaration renames or code edits in those deleted files, and port them to the corresponding
+     `LeafBundle*.lean` file.
+   - **Monograph / journal metadata (`monograph.yaml`, `generated/meta.tex`, `paper.yaml`)**: keep the newer
+     version and date from `main` (bump at most once for a merge to `main`; never alter existing release PDFs).
+   - **Open-problem solution YAMLs**: apply the priority rules from Section 3.
+4. Commit any post-merge mechanical fixes as a separate, clearly described commit on the integration branch.
+
+## 5. Push, open the unified PR, and cancel superseded CI runs
+
+Open the unified PR **before** waiting on the full local Lean build and pytest suite so CI and local
+verification run in parallel:
+
+1. Commit all conflict resolutions and mechanical fixes, push the integration branch, and open a pull request
+   against `main` with `gh pr create`.
+2. Structure the PR description with:
+   - A table of all included PRs (`#N`, content summary, conflicts/fixes applied, and any priority
+     adjudications).
+   - A "Not included" section listing any skipped draft PRs or excluded invalid PRs with clear reasons.
+   - A "Verification" section (updated as local checks finish).
+   - A `Supersedes #...` line listing all consolidated PR numbers.
+   - The standard AI disclosure sentence (`AGENTS.md`).
+3. Enable auto-merge on the unified PR (`gh pr merge <UNIFIED-PR> --merge --auto`) so it lands automatically
+   once all required Checks pass while preserving commit ancestry.
+4. Cancel any in-progress or queued GitHub Actions workflow runs on the superseded PR branches so they do not
+   compete for runners with the unified PR:
+   ```sh
+   for branch in <superseded-head-branches>; do
+     for run_id in $(gh run list --branch "$branch" --status in_progress --json databaseId --jq '.[].databaseId') \
+                   $(gh run list --branch "$branch" --status queued --json databaseId --jq '.[].databaseId'); do
+       gh run cancel "$run_id"
+     done
+   done
+   ```
+
+## 6. Run the full local verification suite in parallel with CI
+
+Run all checks that CI enforces (`.github/workflows/checks.yml`) for the changed inputs while CI runs:
+
+```sh
+# 1. Build Lean and lint
+uv run tools/lean_cache.py build
+(cd lean && lake lint)
+
+# 2. Check open-problem awards, pinned points, and Wip imports
+uv run tools/check_awards.py
+uv run tools/check_solution_points.py --base origin/main
+uv run tools/check_no_wip_imports.py
+
+# 3. Rust query-engine tests (when rust/ or query engine files changed)
+cargo test --manifest-path rust/Cargo.toml -p tbe-query-core
+
+# 4. Journal and monograph validation (when journal/ or monographs/ files changed)
+uv run python journal/build.py --check
+uv run python journal/build.py --check-releases --base origin/main
+uv run python monographs/build.py --check-versions-against origin/main
+
+# 5. Full Python test suite (includes content validation, slice replay, strict/draft site builds)
+TBX_SITE_JOBS=1 uv run pytest
+```
+
+If any local or CI check fails, fix the issue, commit, and push so CI restarts promptly.
+
+## 7. Monitor until merge and close superseded PRs
+
+1. Monitor the unified PR's CI checks until it merges (use `schedule` timers or periodic checks rather than
+   tight polling loops; if a check fails, investigate, push a fix, and keep monitoring).
+2. Once the unified PR is merged onto `main`, verify that every superseded PR is closed; for any that remain
+   open, close them explicitly with a comment pointing to the merged unified PR:
+   ```sh
+   gh pr close <N> --comment "Superseded by and merged via #<UNIFIED-PR>."
+   ```
+3. Clean up temporary local `pr-<N>` refs (`git branch -D pr-<N> ...` if created as branches).

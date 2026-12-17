@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.IntervalAbsorbingTails
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle11
+  module: TopologyByExample.Spaces.LeafBundle023
 forms:
   subject: 'the interval $[-1, 1]$ with absorbing tails'
 ---
@@ -17,4 +17,4 @@ This family is a topology coarser than the Euclidean topology: arbitrary unions 
 
 ## Description
 
-The space is [semi-Hausdorff](semi-hausdorff.md), [arc connected](arc-connected.md) and [locally arc connected](locally-arc-connected.md), hence [T₁](../../theorems/semi-hausdorff-implies-t1.md). It is [not connected by embedded arcs](embedded-arc-connected.md) and [not locally connected by embedded arcs](locally-embedded-arc-connected.md), and therefore [not Hausdorff](../../theorems/arc-connected-t2-implies-embedded-arc-connected.md).
+The space is [semi-Hausdorff](semi-hausdorff.md), [injectively path connected](injectively-path-connected.md) and [locally injectively path connected](locally-injectively-path-connected.md), hence [T₁](../../theorems/semi-hausdorff-implies-t1.md). It is [not arc connected](arc-connected.md) and [not locally arc connected](locally-arc-connected.md), and therefore [not Hausdorff](../../theorems/injectively-path-connected-t2-implies-arc-connected.md).

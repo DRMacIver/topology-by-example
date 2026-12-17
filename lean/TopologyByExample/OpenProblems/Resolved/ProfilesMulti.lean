@@ -27,7 +27,6 @@ public import TopologyByExample.OpenProblems.HoustonAndNadlerContinua
 public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
 public import TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin
 public import TopologyByExample.OpenProblems.Opit1SetTheoretic
-public import TopologyByExample.OpenProblems.Opit2Ch01To17
 public import TopologyByExample.OpenProblems.Opit2Ch18To37
 public import TopologyByExample.OpenProblems.Opit2Ch57To70
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
@@ -41,16 +40,8 @@ public import TopologyByExample.OpenProblems.RecentProgress3Part2
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 public import TopologyByExample.OpenProblems.TkachukCpVol4
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle04
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle01
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle07
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle02
-public import TopologyByExample.Theorems.Submetrizable
+public import TopologyByExample.Theorems.NonRealcompactMeasurable
+public import TopologyByExample.Theorems.SparseTwin021
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.ProfilesMulti`

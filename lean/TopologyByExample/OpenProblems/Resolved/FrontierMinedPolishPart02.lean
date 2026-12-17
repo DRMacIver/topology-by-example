@@ -6,36 +6,12 @@ Authors: Lucas Wiman, Evgenii Pavlov, David R. MacIver
 module
 
 public import Mathlib.Topology.Algebra.Group.Subgroup
+import Mathlib.Analysis.CStarAlgebra.Classes
 public import TopologyByExample.OpenProblems.FrontierMined.Polish
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-import TopologyByExample.Operators.ConsolidatedPart04
-public import TopologyByExample.Spaces.General.Bundle22
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Spaces.Polish.Bundle03
-import TopologyByExample.Spaces.CompleteQBranchingTree.Bundle01
-public import TopologyByExample.Spaces.Polish.Bundle07
-public import TopologyByExample.Spaces.General.Bundle14
-public import TopologyByExample.Spaces.RigidAttachments
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle06
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle04
-public import TopologyByExample.Spaces.Polish.Bundle08
-public import TopologyByExample.Spaces.Polish.Bundle02
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
-import TopologyByExample.Theorems.Compactness.Bundle06
 public import TopologyByExample.Theorems.Consolidated.Deep
 public import TopologyByExample.Theorems.Consolidated.Sweep29
-public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.General.Bundle23
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.Polish.Bundle08
-public import TopologyByExample.Theorems.Polish.Bundle04
-public import TopologyByExample.Theorems.Polish.Bundle06
-public import TopologyByExample.Theorems.Polish.Bundle05
-public import TopologyByExample.Theorems.Polish.Bundle15
-public import TopologyByExample.Theorems.Connectedness.Bundle03
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedPolishPart02`

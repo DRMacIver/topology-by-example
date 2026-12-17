@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CoreOnePointTransfers.WilanskyCoherenceSpace
-  module: TopologyByExample.Operators.ConsolidatedPart02
+  module: TopologyByExample.Operators.CoreOnePointTransfers
 forms:
   subject: the Wilansky coherence space
 ---

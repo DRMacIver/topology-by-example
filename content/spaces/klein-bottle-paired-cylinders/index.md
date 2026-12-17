@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CWKleinBottle.Double
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.LeafBundle003
 forms:
   subject: the Klein bottle prism with paired oscillating cylinders
 ---

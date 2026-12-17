@@ -1,0 +1,447 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\CapK}{C}
+\newcommand{\CapIn}{C_*}
+\newcommand{\CapOut}{C^*}
+\newcommand{\Bball}{\overline{B}}
+
+\title[Newtonian Capacity on the Unit Ball is Not Ramsey]{Failure of the Ramsey Property for Newtonian Capacity on the Closed Unit Ball of $\R^3$}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that Newtonian capacity restricted to the closed unit ball of $\R^3$ is not a Ramsey capacity in the sense of Zapletal, answering Question~7.3.5 of \emph{Forcing Idealized} (2008) in the negative. Specifically, we construct constants $\varepsilon, \delta > 0$ and a sequence $(A_n)_{n=0}^\infty$ of compact subsets of the closed unit ball such that the outer Newtonian capacity of every $A_n$ is strictly less than $\varepsilon$, while the outer Newtonian capacity of $A_m \cup A_n$ is at least $\varepsilon + \delta$ for all distinct $m, n \in \N$. At scale $n$, the compact set $A_n$ is a union of $k_n^2$ closed balls of radius $10^{-6} / k_n^2$ ($k_n = 2^{n+1}$) centred above a $k_n \times k_n$ square grid at height $1 / (4 k_n)$. Splitting any admissible measure across pairwise disjoint enlarged open balls and applying the Cauchy--Schwarz inequality bounds the outer capacity of each layer $A_n$ uniformly from above in terms of the radius budget $10^{-6}$ and the infimal probability energy on the unit ball. Conversely, pushing a near-minimizing unit-ball probability measure onto each ball and counting grid cells in concentric square shells shows that the mutual energy between distinct layers is uniformly bounded by $1000$, which is negligible compared to the self-energy of a single layer; combining the trial measures on two distinct layers therefore yields a uniform capacity jump. The proof applies uniformly to any three-dimensional real normed space admitting a coordinate placement with standard separation bounds, covering both the Euclidean norm and the supremum norm on $\R^3$, as well as both the mass-normalized capacity and the classical reciprocal-energy normalization.
+\end{abstract}
+\JournalMasthead{TBE-J-00047}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0768}. Article page: \url{https://topologybyexample.com/journal/00047/}. CC BY 4.0.}
+
+\section{Introduction}
+
+In his monograph \emph{Forcing Idealized}~\cite{Zapletal2008}, J.\ Zapletal develops a general theory of forcing notions $P_I$ associated with $\sigma$-ideals $I$ on Polish spaces, with prominent examples coming from Choquet capacities~\cite{Choquet1954} and classical potential theory~\cite{Landkof1972,Mattila1995}. In Section~4.3 of~\cite{Zapletal2008}, Zapletal introduces the combinatorial property of being a \emph{Ramsey capacity} (Definition~4.3.9, p.~153): a capacity $C^*$ on a compact metric space $X$ satisfies the Ramsey condition if for all $\varepsilon, \delta > 0$ and every sequence $(A_n)_{n=0}^\infty$ of subsets of $X$ with $C^*(A_n) < \varepsilon$ for all $n$, there exist distinct indices $m, n \in \N$ such that $C^*(A_m \cup A_n) < \varepsilon + \delta$. Zapletal then asks in Question~7.3.5 (\cite[p.~311]{Zapletal2008}; \TbeOp{0768}) whether the classical Newtonian capacity restricted to the closed unit ball of $\R^3$ is a Ramsey capacity.
+
+In this paper we answer Zapletal's Question~7.3.5 in the negative in $\ZFC$. Our argument works in a general three-dimensional real normed vector space equipped with a coordinate placement satisfying two elementary metric bounds, and therefore applies simultaneously to $\R^3$ with the Euclidean norm $\|\cdot\|_2$ and to $\R^3$ with the supremum norm $\|\cdot\|_\infty$.
+
+Let $E$ be a three-dimensional real normed vector space with metric $d(x, y) = \|x - y\|$ and closed unit ball $B = \Bball(0, 1) = \{x \in E : \|x\| \le 1\}$. For Borel measures $\mu, \nu$ on $E$, their \emph{mutual Newtonian energy} is the extended real number
+\[
+  I(\mu, \nu) \;=\; \int_E \int_E \frac{1}{\|x - y\|}\,d\nu(y)\,d\mu(x) \;\in\; [0, \infty],
+\]
+with the convention $1/0 = \infty$ (so any measure with an atom has infinite self-energy). We write $I(\mu) = I(\mu, \mu)$ for the self-energy of $\mu$. For a compact set $K \subseteq E$, the \emph{Newtonian capacity} of $K$ (in the mass normalization) is
+\[
+  \CapK(K) \;=\; \sup\bigl\{\mu(E) : \mu \text{ Borel measure on } E,\; \mu(E \setminus K) = 0,\; I(\mu) \le 1\bigr\} \;\in\; [0, \infty].
+\]
+For an arbitrary subset $A \subseteq E$, the \emph{inner} and \emph{outer (Choquet) Newtonian capacities} are defined by
+\[
+  \CapIn(A) \;=\; \sup\bigl\{\CapK(K) : K \subseteq A \text{ compact}\bigr\},
+  \qquad
+  \CapOut(A) \;=\; \inf\bigl\{\CapIn(U) : U \supseteq A \text{ open}\bigr\}.
+\]
+We say that $\CapOut$ restricted to $B$ is \emph{Ramsey} if for all $\varepsilon, \delta > 0$ and every sequence $(A_n)_{n=0}^\infty$ of subsets of $B$ with $\CapOut(A_n) < \varepsilon$ for all $n \in \N$, there exist $m \neq n$ in $\N$ such that $\CapOut(A_m \cup A_n) < \varepsilon + \delta$.
+
+\begin{definition}\label{def:coord}
+Let $E$ be a real normed vector space. A \emph{coordinate placement} for $E$ is a map $\phi : \R^3 \to E$ satisfying:
+\begin{enumerate}[label=(\roman*)]
+  \item if $x = (x_1, x_2, x_3) \in \R^3$ has $|x_j| \le 1/4$ for each $j \in \{1, 2, 3\}$, then $\|\phi(x)\| \le 3/4$;
+  \item for all $x, y \in \R^3$ and each $j \in \{1, 2, 3\}$, $|x_j - y_j| \le \|\phi(x) - \phi(y)\|$.
+\end{enumerate}
+\end{definition}
+
+Our main result is the following theorem.
+
+\begin{theorem}\label{thm:main}
+Let $E$ be a three-dimensional real normed vector space admitting a coordinate placement $\phi : \R^3 \to E$. Then the outer Newtonian capacity $\CapOut$ restricted to the closed unit ball $B = \Bball(0, 1) \subseteq E$ is not Ramsey. In fact, there exist constants $\varepsilon, \delta > 0$ and a sequence $(A_n)_{n=0}^\infty$ of compact subsets of $B$ such that $\CapOut(A_n) < \varepsilon$ for every $n \in \N$, while $\CapOut(A_m \cup A_n) \ge \varepsilon + \delta$ for all distinct $m, n \in \N$.
+\end{theorem}
+
+\begin{corollary}\label{cor:norms}
+Newtonian capacity restricted to the closed unit ball of $\R^3$ is not a Ramsey capacity, both for the Euclidean norm $\|\cdot\|_2$ and for the supremum norm $\|\cdot\|_\infty$. In particular, the answer to Question~7.3.5 of~\cite{Zapletal2008} (\TbeOp{0768}) is negative.
+\end{corollary}
+
+\begin{remark}[Equivalence of capacity normalizations]\label{rem:normalization}
+In classical potential theory~\cite{Landkof1972,Mattila1995}, the Newtonian capacity of a compact set $K$ is often normalized as the reciprocal of the infimal probability energy,
+\[
+  \CapK_{\mathrm{cl}}(K) \;=\; \Bigl(\inf\bigl\{I(\mu) : \mu \text{ Borel probability measure on } K\bigr\}\Bigr)^{-1},
+\]
+with corresponding inner and outer capacities $C_{\mathrm{cl},*}$ and $C_{\mathrm{cl}}^*$. Because $I(c\mu) = c^2 I(\mu)$ for $c \ge 0$, every compact set $K$ satisfies $\CapK_{\mathrm{cl}}(K) = \CapK(K)^2$, and since $t \mapsto t^2$ is a continuous order-preserving bijection on $[0, \infty]$ it commutes with both suprema and infima, giving $C_{\mathrm{cl}}^*(A) = \CapOut(A)^2$ for every $A \subseteq E$. Hence the sequence $(A_n)_{n=0}^\infty$ of \cref{thm:main} also refutes the Ramsey condition for $C_{\mathrm{cl}}^*$ with parameters $\varepsilon' = \varepsilon^2 > 0$ and $\delta' = 2\varepsilon\delta + \delta^2 > 0$: every $A_n$ satisfies $C_{\mathrm{cl}}^*(A_n) < \varepsilon'$, while every distinct pair $m \neq n$ satisfies $C_{\mathrm{cl}}^*(A_m \cup A_n) \ge (\varepsilon + \delta)^2 = \varepsilon' + \delta'$.
+\end{remark}
+
+\begin{remark}[Literature status]
+Question~7.3.5 was posed by Zapletal~\cite[p.~311]{Zapletal2008} alongside Definition~4.3.9 of Ramsey capacities. Literature searches through 2026 across potential theory, geometric measure theory, and idealized forcing located no prior published resolution of this question. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Newtonian energy and the reference energy of the unit ball}
+
+Throughout Sections~2--5, let $E$ be a three-dimensional real normed vector space, equipped with a nonzero translation-invariant Borel measure $\lambda$ (Haar/Lebesgue measure on $E$, which is finite on bounded sets and positive on nonempty open sets), and let $B = \Bball(0, 1)$ denote its closed unit ball. We write $B(p, r) = \{x \in E : \|x - p\| < r\}$ and $\Bball(p, r) = \{x \in E : \|x - p\| \le r\}$ for the open and closed balls of radius $r > 0$ centred at $p \in E$.
+
+First we collect the elementary scaling and symmetry properties of mutual energy. Since $(x, y) \mapsto \|x - y\|^{-1}$ is Borel measurable and $[0, \infty]$-valued, Tonelli's theorem implies that for any $\sigma$-finite Borel measures $\mu, \nu$ on $E$:
+\begin{enumerate}[label=(\alph*)]
+  \item $I(\mu, \nu) = I(\nu, \mu)$ and $I(\mu_1 + \mu_2, \nu) = I(\mu_1, \nu) + I(\mu_2, \nu)$;
+  \item for any $c, d \in [0, \infty)$, $I(c\mu, d\nu) = c d\, I(\mu, \nu)$;
+  \item for any $a \in E$ and $r > 0$, letting $T_{a,r}(x) = a + r x$, the pushforward measures $(T_{a,r})_*\mu$ and $(T_{a,r})_*\nu$ satisfy
+  \begin{equation}\label{eq:scale}
+    I\bigl((T_{a,r})_*\mu,\, (T_{a,r})_*\nu\bigr) \;=\; r^{-1} I(\mu, \nu),
+  \end{equation}
+  because $\|(a + r x) - (a + r y)\|^{-1} = r^{-1} \|x - y\|^{-1}$ for all $x, y \in E$.
+\end{enumerate}
+
+\begin{lemma}[Existence of a finite-energy measure on $B$]\label{lem:finite-energy}
+There exists a Borel measure $\mu_0$ on $E$ with $\mu_0(E \setminus B) = 0$, $0 < \mu_0(E) < \infty$, and $I(\mu_0) < \infty$.
+\end{lemma}
+
+\begin{proof}
+Since $\dim_\R E = 3$ and all norms on $E$ are equivalent, choosing a linear isomorphism $E \cong \R^3$ shows that $z \mapsto \|z\|^{-1}$ is integrable on the open ball $B(0, 2)$ with respect to $\lambda$: in spherical coordinates for the Euclidean norm $\|\cdot\|_2$, $\int_{\|z\|_2 < R} \|z\|_2^{-1}\,dz = 4\pi \int_0^R r\,dr = 2\pi R^2 < \infty$. Thus
+\[
+  M \;=\; \int_{B(0, 2)} \frac{1}{\|z\|}\,d\lambda(z) \;<\; \infty.
+\]
+Let $\mu_0 = \lambda|_{B(0, 1)}$ be the restriction of $\lambda$ to the open unit ball $B(0, 1) \subseteq B$. Then $\mu_0(E \setminus B) = 0$ and $0 < \mu_0(E) = \lambda(B(0, 1)) < \infty$. For every $x \in B(0, 1)$ and $y \in B(0, 1)$, the triangle inequality gives $\|x - y\| \le \|x\| + \|y\| < 2$, so $x - y \in B(0, 2)$. By translation and reflection invariance of $\lambda$,
+\[
+  \int_{B(0, 1)} \frac{1}{\|x - y\|}\,d\lambda(y)
+  \;\le\; \int_E \mathbf{1}_{B(0, 2)}(x - y)\,\frac{1}{\|x - y\|}\,d\lambda(y)
+  \;=\; \int_{B(0, 2)} \frac{1}{\|z\|}\,d\lambda(z) \;=\; M.
+\]
+Integrating over $x \in B(0, 1)$ yields $I(\mu_0) \le M \cdot \lambda(B(0, 1)) < \infty$.
+\end{proof}
+
+We define the \emph{reference energy} $I_0$ of the closed unit ball $B$ by
+\[
+  I_0 \;=\; \inf\bigl\{I(\mu) : \mu \text{ Borel probability measure on } E \text{ with } \mu(E \setminus B) = 0\bigr\}.
+\]
+
+\begin{lemma}[Bounds on the reference energy]\label{lem:base-energy}
+The reference energy $I_0$ satisfies $1/2 \le I_0 < \infty$. Moreover, every finite Borel measure $\mu$ on $E$ with $\mu(E \setminus B) = 0$ satisfies
+\begin{equation}\label{eq:body-lower}
+  \mu(E)^2 I_0 \;\le\; I(\mu).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any Borel measure $\mu$ with $\mu(E \setminus B) = 0$, almost every pair $(x, y)$ with respect to $\mu \times \mu$ lies in $B \times B$ and hence satisfies $\|x - y\| \le \|x\| + \|y\| \le 2$, so $\|x - y\|^{-1} \ge 1/2$. Integrating gives
+\begin{equation}\label{eq:diam-bound}
+  \frac{1}{2}\,\mu(E)^2 \;\le\; I(\mu).
+\end{equation}
+Taking $\mu(E) = 1$ in~\eqref{eq:diam-bound} yields $I_0 \ge 1/2$. On the other hand, let $\mu_0$ be as in \cref{lem:finite-energy} and set $\rho_0 = \mu_0(E)^{-1} \mu_0$. Then $\rho_0$ is a Borel probability measure with $\rho_0(E \setminus B) = 0$, and $I(\rho_0) = \mu_0(E)^{-2} I(\mu_0) < \infty$, so $I_0 \le I(\rho_0) < \infty$.
+
+Finally, let $\mu$ be a finite Borel measure with $\mu(E \setminus B) = 0$. If $\mu(E) = 0$, then~\eqref{eq:body-lower} is trivial. If $0 < \mu(E) < \infty$, then $\rho = \mu(E)^{-1}\mu$ is a Borel probability measure supported on $B$, so $I_0 \le I(\rho) = \mu(E)^{-2} I(\mu)$; multiplying both sides by $\mu(E)^2$ gives~\eqref{eq:body-lower}.
+\end{proof}
+
+\section{Upper bound on the capacity of a layer of disjoint balls}
+
+Fix the radius budget $\beta = 10^{-6}$, and define the reference mass scale
+\[
+  M_0 \;=\; \sqrt{\frac{\beta}{I_0}} \;>\; 0,
+\]
+so that $M_0^2 I_0 = \beta$. For each $n \in \N$, set
+\[
+  k_n \;=\; 2^{n+1}, \qquad
+  \mathcal{G}_n \;=\; \{0, 1, \dots, k_n - 1\}^2, \qquad
+  r_n \;=\; \frac{\beta}{k_n^2}.
+\]
+Thus $|\mathcal{G}_n| = k_n^2$ and $\sum_{i \in \mathcal{G}_n} r_n = \beta$. Given any family of centres $p : \mathcal{G}_n \to E$, define for each $i \in \mathcal{G}_n$ the closed ball $B_i(p) = \Bball(p(i), r_n)$, the enlarged open ball $U_i(p) = B(p(i), 1.01\, r_n)$, and the compact layer
+\[
+  L(p) \;=\; \bigcup_{i \in \mathcal{G}_n} B_i(p).
+\]
+
+\begin{lemma}[Local energy bound on a ball]\label{lem:local-bound}
+Let $p \in E$ and $r > 0$, and let $\mu$ be a Borel measure on $E$ with $\mu(E \setminus B(p, r)) = 0$ and $I(\mu) < \infty$. Then $\mu(E) < \infty$ and
+\[
+  \mu(E)^2 I_0 \;\le\; r\, I(\mu).
+\]
+\end{lemma}
+
+\begin{proof}
+For all $x, y \in B(p, r)$, the triangle inequality gives $\|x - y\| \le \|x - p\| + \|y - p\| < 2r$, so $\|x - y\|^{-1} \ge (2r)^{-1}$. Integrating over $E \times E$ yields $(2r)^{-1} \mu(E)^2 \le I(\mu) < \infty$, whence $\mu(E) < \infty$.
+
+Define the affine rescaling $f : E \to E$ by $f(x) = -r^{-1} p + r^{-1} x = r^{-1}(x - p)$, and let $\nu = f_*\mu$. Since $f(B(p, r)) \subseteq B$, we have $\nu(E \setminus B) = \mu(f^{-1}(E \setminus B)) \le \mu(E \setminus B(p, r)) = 0$, and $\nu(E) = \mu(E) < \infty$. By~\eqref{eq:scale} with scale factor $r^{-1}$, we have $I(\nu) = (r^{-1})^{-1} I(\mu) = r\, I(\mu)$. Applying \cref{lem:base-energy} to $\nu$ therefore gives $\mu(E)^2 I_0 = \nu(E)^2 I_0 \le I(\nu) = r\, I(\mu)$.
+\end{proof}
+
+\begin{proposition}[Upper bound on a disjoint layer]\label{prop:cap-upper}
+Let $n \in \N$ and let $p : \mathcal{G}_n \to E$ be a family of centres such that the enlarged open balls $U_i(p) = B(p(i), 1.01\, r_n)$ ($i \in \mathcal{G}_n$) are pairwise disjoint. Then
+\[
+  \CapOut\bigl(L(p)\bigr) \;\le\; 1.05\, M_0.
+\]
+\end{proposition}
+
+\begin{proof}
+Set $U = \bigcup_{i \in \mathcal{G}_n} U_i(p)$. Then $U$ is open in $E$ and $L(p) \subseteq U$ since $r_n < 1.01\, r_n$. By definition of outer and inner capacity, it suffices to show that for every compact $K \subseteq U$ and every Borel measure $\mu$ on $E$ with $\mu(E \setminus K) = 0$ and $I(\mu) \le 1$, we have $\mu(E) \le 1.05\, M_0$.
+
+Fix such $K$ and $\mu$. Since $K \subseteq U$, we have $\mu(E \setminus U) = 0$. For each $i \in \mathcal{G}_n$, let $\nu_i = \mu|_{U_i(p)}$ be the restriction of $\mu$ to $U_i(p)$. Because the sets $U_i(p)$ are pairwise disjoint Borel sets covering $U$,
+\[
+  \mu(E) \;=\; \mu(U) \;=\; \sum_{i \in \mathcal{G}_n} \nu_i(E).
+\]
+Moreover, $\nu_i \le \mu$ for each $i$, so discarding the nonnegative cross-terms between distinct balls gives
+\[
+  \sum_{i \in \mathcal{G}_n} I(\nu_i)
+  \;\le\; \sum_{i \in \mathcal{G}_n} I(\nu_i, \mu)
+  \;=\; \sum_{i \in \mathcal{G}_n} \int_{U_i(p)} \biggl(\int_E \frac{1}{\|x - y\|}\,d\mu(y)\biggr) d\mu(x)
+  \;=\; I(\mu) \;\le\; 1.
+\]
+In particular, $I(\nu_i) < \infty$ for every $i \in \mathcal{G}_n$. Since $\nu_i(E \setminus U_i(p)) = 0$, \cref{lem:local-bound} yields $\nu_i(E) < \infty$ and $\nu_i(E)^2 I_0 \le 1.01\, r_n\, I(\nu_i)$ for every $i \in \mathcal{G}_n$. Applying the Cauchy--Schwarz inequality over the $k_n^2$ indices in $\mathcal{G}_n$, we obtain
+\begin{align*}
+  \mu(E)^2 I_0
+  \;=\; \biggl(\sum_{i \in \mathcal{G}_n} \nu_i(E)\biggr)^2 I_0
+  &\;\le\; k_n^2 \sum_{i \in \mathcal{G}_n} \nu_i(E)^2 I_0 \\
+  &\;\le\; k_n^2 \sum_{i \in \mathcal{G}_n} 1.01\, r_n\, I(\nu_i)
+  \;\le\; 1.01\, k_n^2 r_n \;=\; 1.01\,\beta.
+\end{align*}
+Because $M_0^2 I_0 = \beta$, $I_0 > 0$, and $1.01 < 1.1025 = 1.05^2$, it follows that
+\[
+  \mu(E)^2 I_0 \;\le\; 1.01\,\beta \;<\; (1.05\, M_0)^2 I_0,
+\]
+and hence $\mu(E) \le 1.05\, M_0$. Taking the supremum over $\mu$ and $K \subseteq U$ gives $\CapIn(U) \le 1.05\, M_0$, so $\CapOut(L(p)) \le 1.05\, M_0$.
+\end{proof}
+
+\section{Grid geometry and shell counting}
+
+We now construct the multi-scale family of layers using a coordinate placement $\phi : \R^3 \to E$ as in \cref{def:coord}, and establish the uniform pairwise kernel bounds via counting in concentric square shells.
+
+\begin{lemma}[Square-shell counting]\label{lem:shells}
+Let $k \ge 1$ and $a, b \in \{0, 1, \dots, k\}$. For $i = (i_1, i_2) \in \{0, 1, \dots, k - 1\}^2$, define the shell index
+\[
+  s_{a,b}(i) \;=\; \max\bigl(|i_1 - a|,\, |i_2 - b|\bigr) \;\in\; \{0, 1, \dots, k\}
+\]
+and the shell weight
+\[
+  w_k(q) \;=\; \frac{16 k}{\max(1, q)} \;=\;
+  \begin{cases}
+    16 k & \text{if } q = 0,\\
+    16 k / q & \text{if } q \ge 1.
+  \end{cases}
+\]
+Then
+\[
+  \sum_{i \in \{0, \dots, k - 1\}^2} w_k\bigl(s_{a,b}(i)\bigr) \;\le\; 1000 k^2.
+\]
+\end{lemma}
+
+\begin{proof}
+For $q = 0$, the condition $s_{a,b}(i) = 0$ holds if and only if $i_1 = a$ and $i_2 = b$, so at most one index $i$ lies in shell $0$.
+
+For each integer $q \in \{1, \dots, k\}$, consider the map $F : \{i : s_{a,b}(i) = q\} \to \Z^2$ given by $F(i_1, i_2) = (i_1 + q - a,\, i_2 + q - b)$. Clearly $F$ is injective. If $s_{a,b}(i) = q$, then $|i_1 - a| \le q$ and $|i_2 - b| \le q$, so both coordinates of $F(i)$ lie in $\{0, 1, \dots, 2q\}$; moreover, at least one of $|i_1 - a|$ or $|i_2 - b|$ equals $q$, so at least one coordinate of $F(i)$ is $0$ or $2q$. Thus $F$ injects $\{i : s_{a,b}(i) = q\}$ into
+\[
+  \{0, 1, \dots, 2q\}^2 \setminus \{1, \dots, 2q - 1\}^2,
+\]
+whose cardinality is $(2q + 1)^2 - (2q - 1)^2 = 8q$. Hence $|\{i : s_{a,b}(i) = q\}| \le 8q$.
+
+Summing over the shells $q = 0, 1, \dots, k$ gives
+\[
+  \sum_{i \in \{0, \dots, k - 1\}^2} w_k\bigl(s_{a,b}(i)\bigr)
+  \;\le\; 1 \cdot 16 k + \sum_{q=1}^{k} (8q) \cdot \frac{16 k}{q}
+  \;=\; 16 k + 128 k^2
+  \;\le\; 1000 k^2. \qedhere
+\]
+\end{proof}
+
+Now fix a coordinate placement $\phi : \R^3 \to E$. For each $n \in \N$, define the mesh spacing
+\[
+  h_n \;=\; \frac{1}{4 k_n} \;=\; \frac{1}{2^{n+3}},
+\]
+and for each $i = (i_1, i_2) \in \mathcal{G}_n = \{0, \dots, k_n - 1\}^2$, define the coordinate triple and centre
+\[
+  \ell_n(i) \;=\; (i_1 h_n,\, i_2 h_n,\, h_n) \;\in\; \R^3,
+  \qquad
+  p_n(i) \;=\; \phi\bigl(\ell_n(i)\bigr) \;\in\; E.
+\]
+Set $A_n = L(p_n) = \bigcup_{i \in \mathcal{G}_n} \Bball(p_n(i), r_n)$. Observe the basic parameter relations:
+\begin{enumerate}[label=(\arabic*)]
+  \item $k_n h_n = 1/4$ and $0 < h_n \le 1/4$;
+  \item if $n < m$, then $k_m \ge 2 k_n$ and hence $h_m \le h_n / 2$ (in particular $h_m \le h_n$ whenever $n \le m$);
+  \item $r_n = 10^{-6} / k_n^2 = (4 \cdot 10^{-6} / k_n) h_n \le h_n / 16$ (since $k_n \ge 2$).
+\end{enumerate}
+
+\begin{lemma}[Containment and disjointness]\label{lem:contain-disjoint}
+For every $n \in \N$:
+\begin{enumerate}[label=(\roman*)]
+  \item $A_n$ is a compact subset of the closed unit ball $B = \Bball(0, 1)$;
+  \item the enlarged open balls $U_i(p_n) = B(p_n(i), 1.01\, r_n)$ ($i \in \mathcal{G}_n$) are pairwise disjoint.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $A_n$ is a finite union of closed balls in the finite-dimensional normed space $E$, it is compact. For every $i = (i_1, i_2) \in \mathcal{G}_n$, we have $0 \le i_1 h_n < k_n h_n = 1/4$, $0 \le i_2 h_n < 1/4$, and $0 < h_n \le 1/4$. By \cref{def:coord}(i), $\|p_n(i)\| \le 3/4$. For any $x \in \Bball(p_n(i), r_n)$, the triangle inequality and $r_n \le h_n / 16 \le 1/64$ give
+\[
+  \|x\| \;\le\; \|p_n(i)\| + \|x - p_n(i)\| \;\le\; \frac{3}{4} + \frac{1}{64} \;<\; 1,
+\]
+so $A_n \subseteq B$.
+
+(ii) Let $i, j \in \mathcal{G}_n$ be distinct. Then either $|i_1 - j_1| \ge 1$ or $|i_2 - j_2| \ge 1$, so \cref{def:coord}(ii) gives $\|p_n(i) - p_n(j)\| \ge h_n$. Since
+\[
+  1.01\, r_n + 1.01\, r_n \;=\; 2.02\, r_n \;\le\; \frac{2.02}{16}\, h_n \;<\; h_n,
+\]
+the triangle inequality shows that $B(p_n(i), 1.01\, r_n)$ and $B(p_n(j), 1.01\, r_n)$ are disjoint.
+\end{proof}
+
+\begin{proposition}[Uniform pairwise kernel estimate]\label{prop:grid-bound}
+Let $n, m \in \N$ with $n \le m$, and fix $j \in \mathcal{G}_m$. Then there exists a function $g : \mathcal{G}_n \to [0, \infty)$ such that
+\[
+  \sum_{i \in \mathcal{G}_n} g(i) \;\le\; 1000 k_n^2,
+\]
+and for every $i \in \mathcal{G}_n$ with $(n, i) \neq (m, j)$ and all $x \in \Bball(p_n(i), r_n)$ and $y \in \Bball(p_m(j), r_m)$,
+\[
+  \frac{1}{\|x - y\|} \;\le\; g(i).
+\]
+\end{proposition}
+
+\begin{proof}
+We first choose integers $a, b \in \{0, 1, \dots, k_n\}$ approximating the horizontal coordinates of $\ell_m(j) = (j_1 h_m, j_2 h_m, h_m)$ on the coarse mesh $h_n$:
+\begin{itemize}
+  \item If $n = m$, take $a = j_1$ and $b = j_2$. Then $|j_1 h_m - a h_n| = 0 \le h_n / 2$ and $|j_2 h_m - b h_n| = 0 \le h_n / 2$.
+  \item If $n < m$, set $a = \lfloor j_1 h_m / h_n + 1/2 \rfloor$ and $b = \lfloor j_2 h_m / h_n + 1/2 \rfloor$. Since $0 \le j_1 h_m < k_m h_m = 1/4 = k_n h_n$, we have $0 \le j_1 h_m / h_n < k_n$, so $a \in \{0, 1, \dots, k_n\}$ and $|j_1 h_m / h_n - a| \le 1/2$, whence $|j_1 h_m - a h_n| \le h_n / 2$; similarly $b \in \{0, 1, \dots, k_n\}$ and $|j_2 h_m - b h_n| \le h_n / 2$.
+\end{itemize}
+Define $g(i) = w_{k_n}(s_{a,b}(i)) \ge 0$ for $i \in \mathcal{G}_n$. By \cref{lem:shells}, $\sum_{i \in \mathcal{G}_n} g(i) \le 1000 k_n^2$.
+
+Now let $i = (i_1, i_2) \in \mathcal{G}_n$ with $(n, i) \neq (m, j)$, let $q = s_{a,b}(i)$, and let $x \in \Bball(p_n(i), r_n)$ and $y \in \Bball(p_m(j), r_m)$. We claim that
+\begin{equation}\label{eq:dist-lower}
+  \frac{\max(1, q)\, h_n}{4} \;\le\; \|x - y\|.
+\end{equation}
+Notice that $r_n \le h_n / 16$ and $r_m \le h_m / 16 \le h_n / 16$, so $r_n + r_m \le h_n / 8$. By the triangle inequality,
+\[
+  \|x - y\| \;\ge\; \|p_n(i) - p_m(j)\| - r_n - r_m \;\ge\; \|p_n(i) - p_m(j)\| - \frac{h_n}{8}.
+\]
+We consider two cases.
+
+\emph{Case 1: $q = 0$.} Then $i_1 = a$ and $i_2 = b$. Since $(n, i) \neq (m, j)$, we must have $n < m$ (if $n = m$, then $(a, b) = (j_1, j_2)$ would force $i = j$). Therefore $h_m \le h_n / 2$, and \cref{def:coord}(ii) applied to the third coordinate gives
+\[
+  \|p_n(i) - p_m(j)\| \;\ge\; |h_n - h_m| \;\ge\; \frac{h_n}{2}.
+\]
+Hence $\|x - y\| \ge h_n / 2 - h_n / 8 = 3 h_n / 8 \ge h_n / 4 = \max(1, q)\, h_n / 4$.
+
+\emph{Case 2: $q \ge 1$.} Without loss of generality assume $|i_1 - a| = q$ (the case $|i_2 - b| = q$ is identical). By \cref{def:coord}(ii) applied to the first coordinate and the triangle inequality,
+\[
+  \|p_n(i) - p_m(j)\| \;\ge\; |i_1 h_n - j_1 h_m| \;\ge\; |i_1 - a|\, h_n - |j_1 h_m - a h_n| \;\ge\; q h_n - \frac{h_n}{2}.
+\]
+Therefore
+\[
+  \|x - y\| \;\ge\; q h_n - \frac{h_n}{2} - \frac{h_n}{8} \;=\; \Bigl(q - \frac{5}{8}\Bigr) h_n \;\ge\; \frac{q h_n}{4} \;=\; \frac{\max(1, q)\, h_n}{4},
+\]
+where $q - 5/8 \ge q/4$ holds because $q \ge 1$ implies $3q/4 \ge 3/4 > 5/8$.
+
+This proves~\eqref{eq:dist-lower}. Taking reciprocals and substituting $h_n = 1 / (4 k_n)$ gives
+\[
+  \frac{1}{\|x - y\|} \;\le\; \frac{4}{\max(1, q)\, h_n} \;=\; \frac{16 k_n}{\max(1, q)} \;=\; w_{k_n}(q) \;=\; g(i). \qedhere
+\]
+\end{proof}
+
+\section{Trial measures and lower bound on unions of two layers}
+
+We now construct a probability measure $\sigma_n$ supported on each layer $A_n$ and bound both its self-energy and its cross-energy with any other layer.
+
+Since $0 < I_0 < \infty$ (\cref{lem:base-energy}), we have $I_0 < 1.1\, I_0$, so by definition of $I_0$ there exists a Borel probability measure $\rho$ on $E$ with $\rho(E \setminus B) = 0$ and $I(\rho) < 1.1\, I_0$. Fix such a measure $\rho$. For each $n \in \N$ and $i \in \mathcal{G}_n$, let $T_{n,i}(x) = p_n(i) + r_n x$ and define the pushforward measure $\mu_{n,i} = (T_{n,i})_*\rho$. Then:
+\begin{itemize}
+  \item $\mu_{n,i}$ is a Borel probability measure on $E$;
+  \item since $T_{n,i}(B) = \Bball(p_n(i), r_n)$, we have $\mu_{n,i}(E \setminus \Bball(p_n(i), r_n)) = 0$;
+  \item by~\eqref{eq:scale},
+  \begin{equation}\label{eq:piece-energy}
+    I(\mu_{n,i}) \;=\; \frac{I(\rho)}{r_n} \;\le\; \frac{1.1\, I_0}{r_n}.
+  \end{equation}
+\end{itemize}
+Define the uniform mixture over layer $n$ by
+\[
+  \sigma_n \;=\; \frac{1}{k_n^2} \sum_{i \in \mathcal{G}_n} \mu_{n,i}.
+\]
+Then $\sigma_n$ is a Borel probability measure supported on $A_n$ (i.e., $\sigma_n(E \setminus A_n) = 0$). By bilinearity and symmetry of mutual energy, for any $n, m \in \N$,
+\begin{equation}\label{eq:mix-energy}
+  I(\sigma_n, \sigma_m) \;=\; \frac{1}{k_n^2 k_m^2} \sum_{j \in \mathcal{G}_m} \sum_{i \in \mathcal{G}_n} I(\mu_{n,i}, \mu_{m,j}).
+\end{equation}
+
+\begin{lemma}[Cross-energy and self-energy bounds]\label{lem:energy-bounds}
+For every $n \in \N$,
+\[
+  I(\sigma_n) \;\le\; 1000 + \frac{1.1\, I_0}{\beta},
+\]
+and for all $n, m \in \N$ with $n < m$,
+\[
+  I(\sigma_n, \sigma_m) \;\le\; 1000.
+\]
+\end{lemma}
+
+\begin{proof}
+For the cross-energy bound, let $n < m$ and fix $j \in \mathcal{G}_m$. Let $b : \mathcal{G}_n \to [0, \infty)$ be the function provided by \cref{prop:grid-bound}. Since $n \neq m$, every $i \in \mathcal{G}_n$ satisfies $(n, i) \neq (m, j)$, so $\|x - y\|^{-1} \le b(i)$ for all $x \in \Bball(p_n(i), r_n)$ and $y \in \Bball(p_m(j), r_m)$. Integrating against the probability measures $\mu_{n,i}$ and $\mu_{m,j}$ yields $I(\mu_{n,i}, \mu_{m,j}) \le b(i)$, and hence
+\[
+  \sum_{i \in \mathcal{G}_n} I(\mu_{n,i}, \mu_{m,j}) \;\le\; \sum_{i \in \mathcal{G}_n} b(i) \;\le\; 1000 k_n^2.
+\]
+Summing over the $k_m^2$ indices $j \in \mathcal{G}_m$ and substituting into~\eqref{eq:mix-energy} gives $I(\sigma_n, \sigma_m) \le 1000$.
+
+For the self-energy bound, apply \cref{prop:grid-bound} with $m = n$ to a fixed $j \in \mathcal{G}_n$. For every $i \neq j$, integrating the pointwise kernel bound yields $I(\mu_{n,i}, \mu_{n,j}) \le b(i)$. For the diagonal term $i = j$, \eqref{eq:piece-energy} gives $I(\mu_{n,j}) \le 1.1\, I_0 / r_n = 1.1\, I_0 k_n^2 / \beta$. Summing over $i \in \mathcal{G}_n$ yields
+\[
+  \sum_{i \in \mathcal{G}_n} I(\mu_{n,i}, \mu_{n,j})
+  \;\le\; \sum_{i \in \mathcal{G}_n} b(i) + \frac{1.1\, I_0 k_n^2}{\beta}
+  \;\le\; k_n^2 \Bigl(1000 + \frac{1.1\, I_0}{\beta}\Bigr).
+\]
+Averaging over $j \in \mathcal{G}_n$ via~\eqref{eq:mix-energy} gives $I(\sigma_n) \le 1000 + 1.1\, I_0 / \beta$.
+\end{proof}
+
+\begin{proposition}[Lower bound on the union of two layers]\label{prop:cap-lower}
+For all $n, m \in \N$ with $n < m$,
+\[
+  1.25\, M_0 \;\le\; \CapOut(A_n \cup A_m).
+\]
+\end{proposition}
+
+\begin{proof}
+Consider the Borel measure
+\[
+  \tau \;=\; 0.625\, M_0\, (\sigma_n + \sigma_m).
+\]
+Since $\sigma_n$ and $\sigma_m$ are probability measures supported on $A_n$ and $A_m$, respectively, $\tau$ is supported on the compact set $K = A_n \cup A_m$ (that is, $\tau(E \setminus K) = 0$) and has total mass
+\[
+  \tau(E) \;=\; 0.625\, M_0 \bigl(\sigma_n(E) + \sigma_m(E)\bigr) \;=\; 1.25\, M_0.
+\]
+By bilinearity, symmetry, and \cref{lem:energy-bounds},
+\begin{align*}
+  I(\tau)
+  &\;=\; (0.625\, M_0)^2 \bigl(I(\sigma_n) + 2 I(\sigma_n, \sigma_m) + I(\sigma_m)\bigr) \\
+  &\;\le\; (0.625)^2 M_0^2 \Bigl(4000 + \frac{2.2\, I_0}{\beta}\Bigr).
+\end{align*}
+Recall that $M_0^2 I_0 = \beta = 10^{-6}$ and $I_0 \ge 1/2$ (\cref{lem:base-energy}), so $M_0^2 = \beta / I_0 \le 2 \cdot 10^{-6}$. Substituting these bounds yields
+\[
+  I(\tau)
+  \;\le\; 0.390625 \cdot \bigl(4000 \cdot 2 \cdot 10^{-6} + 2.2\bigr)
+  \;=\; 0.390625 \cdot 2.208
+  \;=\; 0.8625 \;\le\; 1.
+\]
+Therefore $\CapK(K) \ge \tau(E) = 1.25\, M_0$. Because $K = A_n \cup A_m$ is compact, every open superset $U \supseteq K$ satisfies $\CapIn(U) \ge \CapK(K) \ge 1.25\, M_0$, and taking the infimum over all such $U$ gives $\CapOut(A_n \cup A_m) \ge 1.25\, M_0$.
+\end{proof}
+
+\section{Proof of the main theorem and corollary}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $(A_n)_{n=0}^\infty$ be the sequence of compact layers constructed in Section~4 from the coordinate placement $\phi : \R^3 \to E$. Set
+\[
+  \varepsilon \;=\; 1.1\, M_0 \;>\; 0 \qquad\text{and}\qquad \delta \;=\; 0.1\, M_0 \;>\; 0.
+\]
+By \cref{lem:contain-disjoint}, each $A_n$ is a compact subset of $B = \Bball(0, 1)$ whose enlarged open balls $U_i(p_n)$ are pairwise disjoint. Hence \cref{prop:cap-upper} gives
+\[
+  \CapOut(A_n) \;\le\; 1.05\, M_0 \;<\; 1.1\, M_0 \;=\; \varepsilon
+\]
+for every $n \in \N$. On the other hand, for any distinct $m, n \in \N$, assuming without loss of generality that $n < m$ (as $A_m \cup A_n = A_n \cup A_m$), \cref{prop:cap-lower} gives
+\[
+  \CapOut(A_m \cup A_n) \;\ge\; 1.25\, M_0 \;>\; 1.2\, M_0 \;=\; \varepsilon + \delta.
+\]
+Thus $\CapOut$ restricted to $B$ is not Ramsey.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:norms}]
+We apply \cref{thm:main} with the identity map $\phi = \mathrm{id} : \R^3 \to \R^3$ in both norms.
+\begin{itemize}
+  \item For the supremum norm $\|x\|_\infty = \max_{1 \le j \le 3} |x_j|$, if $|x_j| \le 1/4$ for $j \in \{1, 2, 3\}$ then $\|x\|_\infty \le 1/4 \le 3/4$, and $|x_j - y_j| \le \|x - y\|_\infty$ for all $x, y \in \R^3$ and $j \in \{1, 2, 3\}$.
+  \item For the Euclidean norm $\|x\|_2 = (x_1^2 + x_2^2 + x_3^2)^{1/2}$, if $|x_j| \le 1/4$ for $j \in \{1, 2, 3\}$ then $\|x\|_2^2 \le 3/16 < 9/16$, so $\|x\|_2 \le 3/4$; and $|x_j - y_j| \le \|x - y\|_2$ for all $x, y \in \R^3$ and $j \in \{1, 2, 3\}$.
+\end{itemize}
+Hence $\mathrm{id}$ is a coordinate placement in both $(\R^3, \|\cdot\|_\infty)$ and $(\R^3, \|\cdot\|_2)$, and \cref{thm:main} yields the negative answer in each case.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Choquet1954}
+G.\ Choquet, \emph{Theory of capacities}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{5} (1954), 131--295.
+
+\bibitem{Landkof1972}
+N.\ S.\ Landkof, \emph{Foundations of Modern Potential Theory}, Grundlehren der mathematischen Wissenschaften, vol.~180, Springer-Verlag, Berlin--Heidelberg--New York, 1972.
+
+\bibitem{Mattila1995}
+P.\ Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces: Fractals and Rectifiability}, Cambridge Studies in Advanced Mathematics, vol.~44, Cambridge University Press, Cambridge, 1995.
+
+\bibitem{Zapletal2008}
+J.\ Zapletal, \emph{Forcing Idealized}, Cambridge Tracts in Mathematics, vol.~174, Cambridge University Press, Cambridge, 2008.
+\end{thebibliography}
+
+\end{document}

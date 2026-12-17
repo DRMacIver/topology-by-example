@@ -8,7 +8,7 @@ construction:
   args: [opc-rationals, opc-rationals]
 lean:
   type: "OnePoint ℚ × OnePoint ℚ"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle09
+  module: TopologyByExample.Spaces.OpcRationalsSquare
 ---
 ## Definition
 

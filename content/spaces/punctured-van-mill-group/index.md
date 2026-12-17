@@ -7,7 +7,7 @@ conditions:
 - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.VanMill.Punctured
-  module: TopologyByExample.Spaces.VanMill.Bundle01
+  module: TopologyByExample.Spaces.LeafBundle028
 forms:
   subject: the punctured van Mill group
 references:

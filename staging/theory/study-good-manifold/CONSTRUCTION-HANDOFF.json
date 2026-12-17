@@ -14,8 +14,8 @@
     "t2",
     "normal",
     "not completely-normal",
-    "arc-connected",
-    "locally-arc-connected",
+    "injectively-path-connected",
+    "locally-injectively-path-connected",
     "not countably-metacompact"
   ],
   "topological_existence_hypotheses": [],

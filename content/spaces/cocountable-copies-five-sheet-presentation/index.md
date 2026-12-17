@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.FivePresentation.copies_nonempty}
 lean:
   type: TopologyByExample.CocountableCopies (TopologyByExample.Presentation.Five.Space)
-  module: TopologyByExample.Spaces.CWComplexes.Bundle08
+  module: TopologyByExample.Spaces.LeafBundle001
 forms:
   subject: the space of cocountable copies of the acyclic presentation complex
 ---

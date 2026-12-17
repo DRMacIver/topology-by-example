@@ -6,10 +6,10 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Conditional.UnderDiamond
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle03
-public import TopologyByExample.Spaces.General.Bundle21
-public import TopologyByExample.Theorems.Connectedness.Bundle07
-public import TopologyByExample.Theorems.Compactness.Bundle05
+public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
+public import TopologyByExample.Spaces.TodorcevicStrongS
+public import TopologyByExample.Theorems.UniformConeLocalProperties
+public import TopologyByExample.Theorems.UniformConeCompact
 
 /-!
 # Conditional witnesses for four Other Properties frontier questions

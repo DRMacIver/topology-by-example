@@ -5,14 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Algebra.Monoid
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.MetricSpace.Thickening
-public import Mathlib.Topology.Order.IntermediateValue
-public import TopologyByExample.Spaces.Polish.Bundle07
-public import TopologyByExample.Theorems.General.Bundle13
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Spaces.PseudoArc
+public import TopologyByExample.Theorems.TinyBundle045
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Polish study properties of the pseudo-arc
@@ -83,7 +78,7 @@ theorem pseudoArc_not_hasCountableDispersionSet :
   have hmeagre : IsMeagre (⋃ d ∈ D, composant d) := by
     have _ : Countable D := hDc.to_subtype
     have heq : (⋃ d ∈ D, composant d) = ⋃ d : D, composant d.val := by
-      ext z; simp
+      ext z; simp only [iUnion_coe_set, mem_iUnion, exists_prop, Prod.exists]
     rw [heq]
     refine isMeagre_iUnion fun d ↦ ?_
     rw [composant_eq_iUnion]
@@ -518,8 +513,10 @@ private def TautCoverChain.consolidate {X : Type*} [TopologicalSpace X]
         simp only [h2, iUnion_true] at hx₂
         have h12 := E.taut t₁ t₂ ⟨x, hx₁, hx₂⟩
         simpa [h1, h2] using hwalk.adj h12.1 h12.2
-      · simp [h2] at hx₂
-    · simp [h1] at hx₁
+      · simp only [h2, iUnion_of_empty, isClosed_empty, IsClosed.closure_eq,
+          mem_empty_iff_false] at hx₂
+    · simp only [h1, iUnion_of_empty, isClosed_empty, IsClosed.closure_eq,
+        mem_empty_iff_false] at hx₁
 
 /-- Urysohn interval coordinate of a taut covering chain on a metric space `X`.
 For every `r : Fin D.length`, `D.urysohnMap ⁻¹' Ioo (r - 1) (r + 1) = D.link r`. -/
@@ -671,7 +668,8 @@ private theorem TautCoverChain.urysohnMap_mem_Ioo_of_mem_link {X : Type*} [Metri
         have hxB := (hterm r₁).2.2.2 x |>.mp hone
         exact hxB (mem_iUnion₂.mpr ⟨k, by dsimp [r₁]; omega, hxk⟩)
       let S : Finset (Fin (D.length - 1)) := Finset.univ.filter (fun r ↦ r.val < k.val)
-      have hr₁_notS : r₁ ∉ S := by simp [S, r₁]
+      have hr₁_notS : r₁ ∉ S := by simp only [Finset.mem_filter, Finset.mem_univ,
+          lt_self_iff_false, and_false, not_false_eq_true, S, r₁]
       have hcardS : S.card = k.val := by
         have hbij : S = (Finset.range k.val).attach.image (fun i ↦
             (⟨i.val, by have := Finset.mem_range.mp i.property; have := k.isLt; omega⟩ :
@@ -701,7 +699,7 @@ private theorem TautCoverChain.urysohnMap_mem_Ioo_of_mem_link {X : Type*} [Metri
            let B : Set X := (⋃ (s : Fin D.length), ⋃ (_ : s.val ≤ r.val), D.link s)ᶜ
            Metric.infDist x A / (Metric.infDist x A + Metric.infDist x B))) ≤ (k.val : ℝ) := by
         calc ∑ r ∈ S, _ ≤ ∑ _r ∈ S, (1 : ℝ) := Finset.sum_le_sum fun r _ ↦ ((hterm r).2.1 x).2
-          _ = (k.val : ℝ) := by simp [hcardS]
+          _ = (k.val : ℝ) := by simp only [Finset.sum_const, hcardS, nsmul_eq_mul, mul_one]
       linarith
 
 /-- Helper: `D.urysohnMap x ∈ Ioo (k - 1) (k + 1)` implies `x ∈ D.link k`. -/
@@ -752,7 +750,7 @@ private theorem TautCoverChain.mem_link_of_urysohnMap_mem_Ioo {X : Type*} [Metri
     have hle : D.urysohnMap x ≤ (k.val - 1 : ℕ) := by
       rw [heq]
       calc ∑ r ∈ S, _ ≤ ∑ _r ∈ S, (1 : ℝ) := Finset.sum_le_sum fun r _ ↦ ((hterm r).2.1 x).2
-        _ = (k.val - 1 : ℕ) := by simp [hcardS]
+        _ = (k.val - 1 : ℕ) := by simp only [Finset.sum_const, hcardS, nsmul_eq_mul, mul_one]
     have hcast : ((k.val - 1 : ℕ) : ℝ) = (k.val : ℝ) - 1 := by
       rw [Nat.cast_sub (by omega : 1 ≤ k.val), Nat.cast_one]
     linarith [hmem.1]
@@ -779,7 +777,8 @@ private theorem TautCoverChain.mem_link_of_urysohnMap_mem_Ioo {X : Type*} [Metri
         Subtype.ext (congrArg Fin.val hab)), Finset.card_attach, Finset.card_range]
     have hge : (k.val + 1 : ℕ) ≤ D.urysohnMap x := by
       calc ((k.val + 1 : ℕ) : ℝ)
-          = ∑ r ∈ S, (1 : ℝ) := by simp [hcardS]
+          = ∑ r ∈ S, (1 : ℝ) := by simp only [Nat.cast_add, Nat.cast_one, Finset.sum_const, hcardS,
+              nsmul_eq_mul, mul_one]
         _ = ∑ r ∈ S,
               (let A : Set X := (⋃ (s : Fin D.length), ⋃ (_ : r.val < s.val), D.link s)ᶜ
                let B : Set X := (⋃ (s : Fin D.length), ⋃ (_ : s.val ≤ r.val), D.link s)ᶜ
@@ -844,7 +843,8 @@ private theorem TautCoverChain.urysohnMap_props {X : Type*} [MetricSpace X] [Con
     · calc ∑ r : Fin (D.length - 1), _
           ≤ ∑ _r : Fin (D.length - 1), (1 : ℝ) :=
             Finset.sum_le_sum fun r _ ↦ ((hterm r).2.1 x).2
-        _ = (D.length - 1 : ℕ) := by simp
+        _ = (D.length - 1 : ℕ) := by simp only [Finset.sum_const, Finset.card_univ,
+            Fintype.card_fin, nsmul_eq_mul, mul_one]
   have hsurj : ∀ t ∈ Icc (0 : ℝ) (D.length - 1 : ℕ), ∃ x : X, D.urysohnMap x = t := fun t ht ↦
     (isPreconnected_range hcont).Icc_subset ⟨x₀, h0⟩ ⟨x₁, h1⟩ ht
   exact ⟨hcont, h0, h1, hsurj, hrange, fun k x ↦
@@ -998,9 +998,9 @@ private theorem exists_tautCoverChain_of_grid {X : Type*} [TopologicalSpace X]
     have ha_ne : a.val ≠ M - 1 := by have := b.isLt; omega
     have hb_ne : b.val ≠ 0 := by omega
     have hRa : Rbd a = (τ a + 2 * τ ⟨a.val + 1, by omega⟩) / 3 := by
-      dsimp [Rbd]; simp [ha_ne]
+      dsimp [Rbd]; simp only [ha_ne, ↓reduceDIte]
     have hLb : Lbd b = (2 * τ ⟨b.val - 1, by omega⟩ + τ b) / 3 := by
-      dsimp [Lbd]; simp [hb_ne]
+      dsimp [Lbd]; simp only [hb_ne, ↓reduceIte]
     rw [hRa, hLb]
     have h1' : τ a < τ ⟨a.val + 1, by omega⟩ := hτ_strict (by change a.val < a.val + 1; omega)
     have h2' : τ ⟨a.val + 1, by omega⟩ ≤ τ ⟨b.val - 1, by omega⟩ :=
@@ -1083,7 +1083,7 @@ private theorem exists_tautCoverChain_of_grid {X : Type*} [TopologicalSpace X]
             have hle' : j.val + 1 ≤ j.val := Finset.le_max' S j1 hj1S
             omega
           have hRj : Rbd j = (τ j + 2 * τ j1) / 3 := by
-            dsimp [Rbd]; simp [hjlast, j1]
+            dsimp [Rbd]; simp only [hjlast, ↓reduceDIte, j1]
           have hLj1 : Lbd j1 = (2 * τ j + τ j1) / 3 := by dsimp [Lbd, j1]
           by_cases hmid : t < Rbd j
           · refine mem_iUnion.mpr ⟨j, ?_⟩
@@ -1112,7 +1112,7 @@ private theorem exists_tautCoverChain_of_grid {X : Type*} [TopologicalSpace X]
     rw [hf0] at hk
     by_contra hk0
     have hL : Lbd k = (2 * τ ⟨k.val - 1, by omega⟩ + τ k) / 3 := by
-      dsimp [Lbd]; simp [hk0]
+      dsimp [Lbd]; simp only [hk0, ↓reduceIte]
     have hge : 0 ≤ τ ⟨k.val - 1, by omega⟩ := by
       rw [← hτ0]; exact hτ_strict.monotone (Nat.zero_le _)
     have hgt : 0 < τ k := by
@@ -1126,7 +1126,7 @@ private theorem exists_tautCoverChain_of_grid {X : Type*} [TopologicalSpace X]
     by_contra hkl
     have hkNe : k.val ≠ M - 1 := hkl
     have hR : Rbd k = (τ k + 2 * τ ⟨k.val + 1, by omega⟩) / 3 := by
-      dsimp [Rbd]; simp [hkNe]
+      dsimp [Rbd]; simp only [hkNe, ↓reduceDIte]
     have hlt : τ k < R := calc
       τ k < τ ⟨M - 1, by omega⟩ := hτ_strict (by change k.val < M - 1; omega)
       _ = R := hτ1
@@ -1177,7 +1177,8 @@ private theorem TautCoverChain.exists_monotone_subdivision {X : Type*} [MetricSp
     rw [div_lt_one (by positivity)]; linarith only [hM2]
   let τ : Fin M → ℝ := fun j ↦
     (1 - lam) * (s j).val + lam * ((j.val : ℝ) / ((M - 1 : ℕ) : ℝ)) * (N : ℝ)
-  have hτ0 : τ ⟨0, by omega⟩ = 0 := by simp [τ, hs0]
+  have hτ0 : τ ⟨0, by omega⟩ = 0 := by simp only [hs0, CharP.cast_eq_zero, mul_zero, zero_div,
+      zero_mul, add_zero, τ]
   have hτ1 : τ ⟨M - 1, by omega⟩ = (N : ℝ) := by
     dsimp [τ]
     rw [hs1, div_self hM1pos.ne', mul_one]
@@ -1567,7 +1568,7 @@ private theorem TautCoverChain.exists_twoCrooked_mesh {X : Type*} [MetricSpace X
     push Not at hfin
     have huniv : (univ : Set ℕ) =
         ⋃ triple : Bool × Fin D.length × Fin D.length, {n : ℕ | (dir n, r n, s n) = triple} := by
-      ext n; simp
+      ext n; simp only [mem_univ, mem_iUnion, mem_ofPred_eq, exists_eq']
     exact Set.infinite_univ (huniv ▸ Set.finite_iUnion hfin)
   obtain ⟨⟨dir₀, r₀, s₀⟩, htriple⟩ := hinf
   obtain ⟨φ, hφ, hφ_in⟩ := exists_strictMono_of_infinite htriple
@@ -1654,7 +1655,7 @@ private theorem nFold_isWalk (N k j : ℕ) (hjk : j < k) (hkN : k ≤ N) :
 
 private theorem nFold_zero (N k j : ℕ) (hjk : j < k) (hkN : k ≤ N) :
     (nFold N k j hjk hkN ⟨0, by omega⟩).val = 0 := by
-  unfold nFold; simp
+  unfold nFold; simp only [zero_le, ↓reduceDIte, Fin.zero_eta, Fin.coe_ofNat_eq_mod, Nat.zero_mod]
 
 private theorem nFold_last (N k j : ℕ) (hjk : j < k) (hkN : k ≤ N) :
     (nFold N k j hjk hkN ⟨N + 2 * (k - j), by omega⟩).val = N := by
@@ -2152,7 +2153,7 @@ private theorem exists_nFold_decomp {N M : ℕ} (_hN : 1 ≤ N) (hM : 1 ≤ M)
         (p a).val ≤ (p ⟨a.val + d, hd⟩).val + d ∧ (p ⟨a.val + d, hd⟩).val ≤ (p a).val + d := by
       intro d hd
       induction d with
-      | zero => simp
+      | zero => simp only [add_zero, Fin.eta, Std.le_refl, and_self]
       | succ d ih =>
         have ⟨h1, h2⟩ := ih (by omega)
         have ⟨h3, h4⟩ := hp (a.val + d) hd
@@ -2320,8 +2321,9 @@ private theorem TautCoverChain.exists_nFold_realization {X : Type*} [MetricSpace
       rw [closure_iUnion_of_finite]
       congr 1; ext t
       by_cases ht : ψ t = i
-      · simp [ht]
-      · simp [ht]
+      · simp only [ht, closure_iUnion_of_finite, mem_iUnion, exists_prop]
+      · simp only [ht, iUnion_of_empty, finite_empty, Finite.isClosed, IsClosed.closure_eq,
+          mem_empty_iff_false]
     rw [hcl_eq] at hx
     obtain ⟨t, ht, hxt⟩ := mem_iUnion₂.mp hx
     have hxG : x ∈ closure (G.link (w0 t)) := subset_closure (hw0_sub t hxt)
@@ -2398,7 +2400,7 @@ private theorem TautCoverChain.exists_pattern_realization {X : Type*} [MetricSpa
           have hfin : (⟨(p' tM).val, by have := (p' tM).isLt; omega⟩ :
               Fin (N + 2 * (k - j) + 1)) = p2 (castM.symm tM) := rfl
           rw [hfin, hp2_comp (castM.symm tM)]
-          simp [p1]
+          simp only [Equiv.apply_symm_apply, p1]
         have hfinD : (⟨(nFold (D.length - 1) k j hjk hkN ⟨(p' tM).val,
             by have := (p' tM).isLt; omega⟩).val,
             by have := (nFold (D.length - 1) k j hjk hkN ⟨(p' tM).val,
@@ -3260,12 +3262,12 @@ private theorem TautCoverChain.prepend_singleton_cap {X : Type*} [MetricSpace X]
     else if i.val = 1 then E'.link ⟨0, by omega⟩ \ {p}
     else E'.link ⟨i.val - 1, by have := i.isLt; omega⟩
   have hlink0 : ∀ i : Fin L'', i.val = 0 → linkFn i = U_p := fun i hi ↦ by
-    dsimp [linkFn]; simp [hi]
+    dsimp [linkFn]; simp only [hi, ↓reduceIte]
   have hlink1 : ∀ i : Fin L'', i.val = 1 → linkFn i = E'.link ⟨0, by omega⟩ \ {p} := fun i hi ↦ by
-    dsimp [linkFn]; simp [hi]
+    dsimp [linkFn]; simp only [hi, one_ne_zero, ↓reduceIte]
   have hlink2 : ∀ i : Fin L'', 2 ≤ i.val →
       linkFn i = E'.link ⟨i.val - 1, by have := i.isLt; omega⟩ := fun i hi ↦ by
-    dsimp [linkFn]; simp [show i.val ≠ 0 by omega, show i.val ≠ 1 by omega]
+    dsimp [linkFn]; simp only [show i.val ≠ 0 by omega, ↓reduceIte, show i.val ≠ 1 by omega]
   have hsub_old : ∀ (i : Fin L''), 1 ≤ i.val →
       linkFn i ⊆ E'.link ⟨i.val - 1, by have := i.isLt; omega⟩ := fun i hi ↦ by
     by_cases h1 : i.val = 1

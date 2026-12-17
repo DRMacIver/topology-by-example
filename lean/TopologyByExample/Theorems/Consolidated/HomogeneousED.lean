@@ -5,19 +5,10 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Basic.Countable.Basic
-public import Mathlib.Basic.Finite.Prod
-public import Mathlib.Data.Fintype.Pi
-public import Mathlib.Data.Set.Finite.Lattice
-public import Mathlib.Order.Filter.Bases.Finite
-public import Mathlib.Order.Filter.Ultrafilter.Defs
-public import Mathlib.Order.Zorn
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Topology.NatEmbedding
-public import Mathlib.Topology.Separation.Regular
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.HomogeneousED`

@@ -5,7 +5,7 @@ construction:
   args: [circle, real-projective-plane]
 lean:
   type: "Circle × TopologyByExample.RealProjectivePlane"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.CWThetaProductsTubes
 forms:
   subject: the product of the circle and the real projective plane
 ---

@@ -1,0 +1,69 @@
+id: TBE-J-00049
+slug: sober-product-multipliers-dcpos
+title: "Sober-Product Multipliers Among Dcpos Need Not Be Core-Compact"
+short_title: "Sober-product multipliers among dcpos"
+version: "1.1.0"
+date: "2026-12-17"
+domain: "General & Ordered Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra, contributed by Evgenii Pavlov"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Contributed the Lean 4 solution and sober-product multiplier proof"
+open_problems:
+  - TBE-OP-0811
+spaces:
+  - many-chains-top-scott
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.SoberMultiplier.op0811
+  - TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.sober
+  - TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.not_coreCompactSpace
+  - TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.scottTopologySpace
+summary: >-
+  Constructs in ZFC a non-core-compact sober dcpo whose product with every
+  sober poset has a sober Scott space, answering negatively Problem 11 of
+  Zhao (2022).
+abstract: >-
+  We answer in the negative a problem of D. Zhao (2022, Problem 11) asking
+  whether every sober dcpo $P$ whose coordinatewise product $P \times Q$ has
+  a sober Scott space $\Sigma(P \times Q)$ for every sober dcpo $Q$ must have
+  a core-compact Scott space $\Sigma P$. Let $P$ be the countable dcpo
+  consisting of countably many disjoint ascending $\mathbb{N}$-chains below a
+  common top element $\top$. Its Scott space $\Sigma P$ is sober but not
+  core-compact. Because every nonempty subset of $P$ with a supremum strictly
+  below $\top$ attains that supremum, we can cut any Scott-closed subset $F$
+  of a product $P \times Q$ above a threshold in the first coordinate while
+  retaining all fibres that contain $\top$, producing another Scott-closed
+  subset. Two applications of irreducibility then show that every irreducible
+  Scott-closed subset of $P \times Q$ is a product of its projections; both
+  projections are irreducible and Scott-closed, so sobriety of $\Sigma P$ and
+  $\Sigma Q$ forces the subset to be a principal lower set. Consequently,
+  $\Sigma(P \times Q)$ is sober for every partially ordered set $Q$ with a
+  sober Scott space.
+novelty_note: >-
+  This settles Problem 11 (p. 105; TBE-OP-0811) of D. Zhao, *Directed complete
+  posets determined by Scott closed set lattices and related work*, Questions
+  and Answers in General Topology 40(2) (2022), 91–106, in $\mathsf{ZFC}$.
+  The preceding Problem 10 (TBE-OP-0221), asking whether the Scott space of
+  the product of two sober dcpos is always sober, was recently answered in the
+  negative by H. Miao, X. Xi, X. Jia, Q. Li, and D. Zhao (*Products of two
+  sober dcpo's need not be sober*, arXiv:2408.08587; J. London Math. Soc.
+  113(6) (2026), e70606). The underlying countable poset of countably many
+  ascending chains below a common top element is an elementary example of a
+  non-core-compact sober Scott space (also used in Lucas Wiman's solution to
+  TBE-OP-5131); the sober-product multiplier proof via the cutting lemma is
+  due to GPT-6.3 Astra, contributed by Evgenii Pavlov. Literature searches
+  through 2026 located no prior published resolution of Zhao's Problem 11; as
+  always, no priority claim is made beyond the checked references.
+versions:
+  - version: "1.1.0"
+    date: "2026-12-17"
+    summary: "Added Open questions section linking TBE-OP-11247 and TBE-OP-11248."
+    pdf: "releases/TBE-J-00049-v1.1.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00049-v1.0.0.pdf"

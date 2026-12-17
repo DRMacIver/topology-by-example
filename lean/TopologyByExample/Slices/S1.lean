@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Metrizable.Uniformity
+import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Slices.Horn
-public import TopologyByExample.Spaces.RealAndMetric.Bundle04
-public import TopologyByExample.Spaces.DomainTheory.Bundle01
+public import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.TinyBundle004
 
 /-!
 # The slice S1: countability, metrizability and the Hausdorff property

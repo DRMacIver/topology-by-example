@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0399
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsSouslin.tbe_op_0399"
+forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+notes: "Surfaced automatically by the Topological Space Query Engine; consistent_not under binary-souslin-tree (witnessed by `compact-suslin-interval`)."
+points: 90

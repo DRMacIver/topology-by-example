@@ -15,7 +15,7 @@ cross_ids:
   pi-base: S000042
 construction: base
 lean:
-  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+  module: TopologyByExample.Theorems.RightOrderTopologies
 references:
   - {source: steen-seebach-2e, locator: "Examples 49–50, p. 74", note: "the right order topology, and its instance on the real line"}
 forms:

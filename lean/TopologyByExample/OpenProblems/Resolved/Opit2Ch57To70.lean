@@ -17,13 +17,10 @@ import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 public import Mathlib.Topology.Sets.VietorisTopology
 import Mathlib.Topology.ShrinkingLemma
 public import TopologyByExample.OpenProblems.Opit2Ch57To70
-import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp3216
-public import TopologyByExample.Operators.ConsolidatedPart01
-public import TopologyByExample.Spaces.General.Bundle22
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
-public import TopologyByExample.Spaces.Kulesza.Bundle01
+public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Theorems.Consolidated.Bula
-public import TopologyByExample.Theorems.Consolidated.GeneralPart09
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer021
+import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp3216
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch57To70`

@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Cofinality.Club
-public import Mathlib.SetTheory.Cardinal.Regular
 public import TopologyByExample.Theorems.CompactHausdorffBatch11LocallyCompactParacompact
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle01
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle09
-public import TopologyByExample.Theorems.CompactHausdorffClasses
+import Mathlib.Tactic.Lemma
 
 /-!
 # Balogh–Fleissner–Shelah ZFC paracompactness reduction and Corson compacta infrastructure

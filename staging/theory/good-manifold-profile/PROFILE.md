@@ -25,8 +25,8 @@ guessing sequence and stationary partition are parameters, not new axioms.
 | Hausdorff | true | `StageData.local_properties`, from coherent open plane stages |
 | Normal | true | `SurfaceControl.normalSpace` |
 | Completely normal | false | `OriginStageData.not_completelyNormalSpace` |
-| Arc connected | true | the `StageData.Space` instance, joining points within one plane stage |
-| Locally arc connected | true | the `StageData.Space` instance, using open plane charts |
+| Injectively path connected | true | the `StageData.Space` instance, joining points within one plane stage |
+| Locally injectively path connected | true | the `StageData.Space` instance, using open plane charts |
 | Countably metacompact | false | `OriginStageData.not_countablyMetacompactSpace` |
 
 These six are inclusion-minimal for coverage of all 28 coordinates under the
@@ -39,15 +39,15 @@ No additional countable-chain-condition fact is needed.
 
 The surface is T₀, T₁, Hausdorff, Urysohn, functionally Hausdorff, regular,
 completely regular, and normal. It is not completely normal or perfectly normal.
-It is connected, path connected, arc connected, locally connected, locally path
-connected, and locally arc connected. It is not biconnected, has no dispersion
+It is connected, path connected, injectively path connected, locally connected, locally path
+connected, and locally injectively path connected. It is not biconnected, has no dispersion
 point, and is not strongly connected. It is not totally path disconnected,
 totally disconnected, totally separated, zero-dimensional, scattered, discrete,
 metrizable, completely metrizable, or countably metacompact.
 
 The proof uses the existing general theorems. Normality and Hausdorffness give
 the remaining positive separation properties. Failure of complete normality
-excludes a singleton space. Arc connectedness then excludes biconnectedness,
+excludes a singleton space. Injective path connectedness then excludes biconnectedness,
 scatteredness, and total path disconnectedness. Dispersion points imply
 biconnectedness. Strong connectedness together with functional Hausdorffness
 would force a singleton. Connected zero-dimensional spaces are indiscrete,

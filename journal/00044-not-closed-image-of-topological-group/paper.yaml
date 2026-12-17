@@ -1,0 +1,66 @@
+id: TBE-J-00044
+slug: not-closed-image-of-topological-group
+title: "Tychonoff Spaces That Are Not Closed Continuous Images of Any Topological Group"
+short_title: "Tychonoff spaces not closed images of groups"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (Lean 4 proof reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 solution to Open Problem 5.3.6"
+open_problems:
+  - TBE-OP-0659
+  - TBE-OP-1128
+  - TBE-OP-1933
+spaces:
+  - fort-uncountable
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0659.not_surjective_to_fort
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0659.not_at536TychonoffClosedImageOfGroup
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0659.not_at536RegularClosedImageOfGroup
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0659.not_at536HausdorffClosedImageOfGroup
+summary: >-
+  Proves in ZFC that the one-point compactification of any uncountable
+  discrete space is not a closed continuous image of any topological group,
+  refuting Open Problem 5.3.6 of Arhangel'skii and Tkachenko.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that the one-point compactification $D^*$ of any
+  uncountable discrete space $D$ cannot be represented as the image of any
+  topological group $G$ (not assumed Hausdorff or abelian) under a continuous
+  closed surjection. Given a continuous closed surjection $f : G \to D^*$ and a
+  choice of one lift $s(i) \in f^{-1}(\{i\})$ for each isolated point $i \in D$,
+  a maximality argument using Zorn's lemma and closedness of $f$ shows that for
+  every identity neighbourhood $V$ of $G$, the family of lifts admits a finite
+  colouring such that same-coloured lifts $s(j), s(k)$ satisfy both
+  $s(j)^{-1} s(k) \in V$ and $s(j) s(k)^{-1} \in V$. Applying this to an
+  identity neighbourhood adapted to each open fibre $f^{-1}(\{i\})$ and invoking
+  the infinite Ramsey theorem for pairs on an uncountable subset of $D$ with a
+  uniform palette size produces distinct points $a, b \in D$ and a third point
+  $k \in D$ for which $s(a) s(k)^{-1} s(b)$ lies simultaneously in
+  $f^{-1}(\{a\})$ and $f^{-1}(\{b\})$, a contradiction. Taking $D$ to be the
+  discrete real line yields a compact, zero-dimensional, hereditarily
+  paracompact Hausdorff space refuting all three cases (Tychonoff, regular
+  $T_1$, and Hausdorff) of Open Problem 5.3.6 of Arhangel'skii and Tkachenko
+  (2008).
+novelty_note: >-
+  This settles all three cases—Tychonoff (TBE-OP-0659), regular $T_1$
+  (TBE-OP-1128), and Hausdorff (TBE-OP-1933)—of Open Problem 5.3.6 of
+  Arhangel'skii and Tkachenko, *Topological Groups and Related Structures*
+  (2008, Sec. 5.3, p. 316), in $\mathsf{ZFC}$. The problem sits within the
+  classical study of continuous and closed images of topological groups,
+  including Arhangel'skii's survey *Topological homogeneity. Topological groups
+  and their continuous images* (1987) and Jan van Mill's paper *Closed images of
+  topological groups* (1985). Literature searches through 2026 located no prior
+  published resolution of Open Problem 5.3.6; as always, no priority claim is
+  made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00044-v1.0.0.pdf"

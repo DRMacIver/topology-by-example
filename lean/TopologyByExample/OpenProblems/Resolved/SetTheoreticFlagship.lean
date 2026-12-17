@@ -1,32 +1,23 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Evgenii Pavlov, Lucas Wiman, Deklan Webster, David R. MacIver
 -/
 module
 
 public import Mathlib.SetTheory.Cardinal.Regular
-public import TopologyByExample.Axioms.ConsolidatedPart02
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
-public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0381
+public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
-public import TopologyByExample.Spaces.SetTheoretic.Bundle05
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle07
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
-public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Theorems.Consolidated.GeneralPart04
-import TopologyByExample.Theorems.Consolidated.GeneralPart09
-public import TopologyByExample.Theorems.Consolidated.Morita
+public import TopologyByExample.Spaces.BaloghSpaces
+public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
+public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Theorems.Consolidated.TbeOp0555
-public import TopologyByExample.Theorems.Compactness.Bundle01
-public import TopologyByExample.Theorems.DowkerAlephTwo.Bundle01
-import TopologyByExample.Theorems.General.Bundle02
-public import TopologyByExample.Theorems.Separation.Bundle01
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Theorems.General.Bundle24
+public import TopologyByExample.Theorems.DowkerAlephTwo.Space
+public import TopologyByExample.Theorems.KappaDowker
+public import TopologyByExample.Theorems.SmallDiagonalReflection
+import TopologyByExample.Theorems.Morita.ConjecturesBC
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer012
+public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0381
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoreticFlagship`

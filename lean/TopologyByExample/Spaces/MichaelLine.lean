@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Instances.Irrational
 public import Mathlib.Topology.EMetricSpace.Paracompact
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.InductiveDimension.Classes
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Separation

@@ -8,9 +8,15 @@ module
 public import Mathlib.Topology.Algebra.Module.Cardinality
 public import Mathlib.Topology.MetricSpace.Thickening
 public import TopologyByExample.OpenProblems.Resolved.CompactOpenQuestions
-public import TopologyByExample.Spaces.General.Bundle02
-public import TopologyByExample.Spaces.General.Bundle03
-public import TopologyByExample.Spaces.General.Bundle05
+public import Mathlib.Analysis.Complex.Circle
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Mathlib.Topology.GDelta.MetrizableSpace
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CompactOpenQuestionsPart02`
@@ -236,8 +242,8 @@ theorem moved_of_not {q : ℝ × ℝ} (hq : q ∈ infiniteBroom) (hw : q ∈ D.w
     (h : q.1 ≤ 1 / D.B ∨ 1 / D.A ≤ q.1) : D.moved n q = q := by
   have h0 := D.lo_pos.trans hw.1
   ext
-  · simp [moved, D.ψ_of_not h0 h]
-  · simp [moved, D.ψ_of_not h0 h, D.on_segment n hq hw]
+  · simp only [moved, D.ψ_of_not h0 h]
+  · simp only [moved, D.ψ_of_not h0 h, D.on_segment n hq hw]
 
 open Classical in
 /-- The map of the broom reparametrising the `n`-th segment. -/
@@ -246,11 +252,11 @@ noncomputable def liftFun (q : InfiniteBroom) : InfiniteBroom :=
 
 theorem val_liftFun_of_mem {q : InfiniteBroom} (h : q.val ∈ D.window n) :
     (D.liftFun n q).val = D.moved n q.val := by
-  simp [liftFun, h]
+  simp only [liftFun, h, ↓reduceDIte]
 
 theorem liftFun_of_not_mem {q : InfiniteBroom} (h : q.val ∉ D.window n) :
     D.liftFun n q = q := by
-  simp [liftFun, h]
+  simp only [liftFun, h, ↓reduceDIte]
 
 /-- The closed part of the window where the map may move points. -/
 def core : Set (ℝ × ℝ) :=
@@ -330,7 +336,7 @@ theorem continuous_liftFun : Continuous (D.liftFun n) := by
 
 theorem symm_ψ_ψ {x : ℝ} (hx0 : 0 < x) (hx : x < 1 / 2) : D.symm.ψ (D.ψ x) = x := by
   have hφ := D.φ_pos hx0 hx
-  simp [ψ, symm]
+  simp only [ψ, symm, inv_inv, Homeomorph.symm_apply_apply]
 
 theorem symm_liftFun_liftFun (q : InfiniteBroom) : D.symm.liftFun n (D.liftFun n q) = q := by
   by_cases hw : q.val ∈ D.window n
@@ -343,8 +349,8 @@ theorem symm_liftFun_liftFun (q : InfiniteBroom) : D.symm.liftFun n (D.liftFun n
     have h0 := D.lo_pos.trans hw.1
     have hs := D.symm_ψ_ψ h0 hw.2.1
     ext
-    · simp [moved, hs]
-    · simp [moved, hs, D.on_segment n q.property hw]
+    · simp only [moved, hs]
+    · simp only [moved, hs, D.on_segment n q.property hw]
   · rw [D.liftFun_of_not_mem n hw]
     exact D.symm.liftFun_of_not_mem n hw
 
@@ -410,7 +416,7 @@ theorem tendsto_pt : Tendsto pt atTop (𝓝 InfiniteBroom.origin) := by
 theorem dist_origin (q : InfiniteBroom) :
     dist q InfiniteBroom.origin = max |q.val.1| |q.val.2| := by
   rw [Subtype.dist_eq, Prod.dist_eq, Real.dist_eq, Real.dist_eq]
-  simp [InfiniteBroom.origin]
+  simp only [InfiniteBroom.origin, sub_zero]
 
 theorem fst_nonneg (q : InfiniteBroom) : 0 ≤ q.val.1 := by
   rcases q.property with h | ⟨⟨h, -⟩, -⟩
@@ -682,7 +688,7 @@ theorem direction_smul {s : ℝ} (hs : 0 < s) {u : ℝ × ℝ} (hu : sqNorm u = 
   ext <;> simp only [direction, h, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] <;> field_simp
 
 theorem pt_eq_smul (n : ℕ) (t : ℝ) : pt n t = t • dir n := by
-  simp [pt, dir, Prod.smul_mk]
+  simp only [pt, dir, Prod.smul_mk, smul_eq_mul]
 
 theorem sqNorm_dir (n : ℕ) : sqNorm (dir n) = 1 := by
   simpa [pt_eq_smul] using sqNorm_pt n 1
@@ -931,7 +937,7 @@ end Data
 
 /-! ### The main argument -/
 
-theorem pt_one (n : ℕ) : pt n 1 = dir n := by simp [pt_eq_smul]
+theorem pt_one (n : ℕ) : pt n 1 = dir n := by simp only [pt_eq_smul, one_smul]
 
 theorem half_mem (m : ℕ) : (1 / 2 : ℝ) ∈ Icc ((1 / 2 : ℝ) ^ (m + 1)) 1 := by
   refine ⟨?_, by norm_num⟩
@@ -1337,7 +1343,7 @@ noncomputable def dir (k : ℕ) : Circle := Circle.exp (1 / ((k : ℝ) + 2))
 
 theorem dir_ne_one (k : ℕ) : dir k ≠ 1 := by
   intro h
-  have h1 : ((dir k : Circle) : ℂ).im = 0 := by rw [h]; simp
+  have h1 : ((dir k : Circle) : ℂ).im = 0 := by rw [h]; simp only [Circle.coe_one, Complex.one_im]
   rw [dir, Circle.coe_exp, Complex.exp_ofReal_mul_I_im] at h1
   have hk := k.cast_nonneg (α := ℝ)
   have : 0 < Real.sin (1 / ((k : ℝ) + 2)) := Real.sin_pos_of_pos_of_lt_pi (by positivity) (by
@@ -1359,7 +1365,7 @@ theorem op6016 : ¬ CompactOpenQuestions.CompactOpenGroupWheelWithoutHub := by
   set x : WheelWithoutHub := rim 1 with hx
   have hx1 : val x = 1 := by
     change ((1 : ℝ) • ((1 : Circle) : ℂ)) = 1
-    simp
+    simp only [Circle.coe_one, one_smul]
   have hxn : ‖val x‖ = 1 := by rw [hx1, norm_one]
   set d : ℕ → ℝ := fun k ↦ 1 / ((k : ℝ) + 4) with hd
   have hd0 : ∀ k, 0 < d k := fun k ↦ by positivity
@@ -1603,7 +1609,7 @@ theorem snd_ne_one {p : ℝ × ℝ} (hp : p ∈ nestedAngles) (h0 : 0 < p.1) : p
 
 theorem dist_apex (q : NestedAngles) : dist q apex = max |q.val.1| |q.val.2 - 1| := by
   rw [Subtype.dist_eq, Prod.dist_eq, Real.dist_eq, Real.dist_eq]
-  simp [apex]
+  simp only [apex, sub_zero]
 
 theorem dist_apex_of_seg {k : ℕ} {q : NestedAngles} (h0 : 0 ≤ q.val.1)
     (h : q.val.2 = 1 - q.val.1 * slope k) : dist q apex = q.val.1 := by
@@ -1666,8 +1672,8 @@ theorem moved_of_not {q : ℝ × ℝ} (hq : q ∈ nestedAngles) (hw : q ∈ wind
     (h : q.1 ≤ 1 / D.B ∨ 1 / D.A ≤ q.1) : moved D n q = q := by
   have h0 := D.lo_pos.trans hw.1
   ext
-  · simp [moved, D.ψ_of_not h0 h]
-  · simp [moved, D.ψ_of_not h0 h, on_segment D n hq hw]
+  · simp only [moved, D.ψ_of_not h0 h]
+  · simp only [moved, D.ψ_of_not h0 h, on_segment D n hq hw]
 
 open Classical in
 /-- The map of the space reparametrising the `n`-th segment. -/
@@ -1676,11 +1682,11 @@ noncomputable def liftFun (q : NestedAngles) : NestedAngles :=
 
 theorem val_liftFun_of_mem {q : NestedAngles} (h : q.val ∈ window D n) :
     (liftFun D n q).val = moved D n q.val := by
-  simp [liftFun, h]
+  simp only [liftFun, h, ↓reduceDIte]
 
 theorem liftFun_of_not_mem {q : NestedAngles} (h : q.val ∉ window D n) :
     liftFun D n q = q := by
-  simp [liftFun, h]
+  simp only [liftFun, h, ↓reduceDIte]
 
 /-- The closed part of the window where the map may move points. -/
 def core : Set (ℝ × ℝ) :=
@@ -1764,8 +1770,8 @@ theorem symm_liftFun_liftFun (q : NestedAngles) : liftFun D.symm n (liftFun D n 
     have h0 := D.lo_pos.trans hw.1
     have hs := D.symm_ψ_ψ h0 hw.2.1
     ext
-    · simp [moved, hs]
-    · simp [moved, hs, on_segment D n q.property hw]
+    · simp only [moved, hs]
+    · simp only [moved, hs, on_segment D n q.property hw]
   · rw [liftFun_of_not_mem D n hw]
     exact liftFun_of_not_mem D.symm n hw
 

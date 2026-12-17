@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.CountableBouquet"
-  module: TopologyByExample.Spaces.General.Bundle05
+  module: TopologyByExample.Spaces.CountableBouquetOfCircles
 forms:
   subject: the countable bouquet of circles
 ---
@@ -24,8 +24,8 @@ Each interval $[n, n+1]$ is mapped onto a loop at $*$, and two of these loops me
 
 The countable bouquet of circles is [T₁](t1.md), [perfectly normal](perfectly-normal.md),
 [σ-compact](sigma-compact.md) and [separable](separable.md), [path connected](path-connected.md)
-and [locally arc connected](locally-arc-connected.md) (hence
-[locally path connected](../../theorems/locally-arc-connected-implies-locally-path-connected.md)),
+and [locally injectively path connected](locally-injectively-path-connected.md) (hence
+[locally path connected](../../theorems/locally-injectively-path-connected-implies-locally-path-connected.md)),
 and [a Baire space](baire.md). But it is
 [not first countable](first-countable.md); in particular
 [it is not homeomorphic to the Hawaiian earring](results/not-earring.md).

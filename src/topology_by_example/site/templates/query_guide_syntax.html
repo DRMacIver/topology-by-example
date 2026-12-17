@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "_macros.html" as m with context %}
 {% from "_query_guide.html" import try_example with context %}
 {% block title %}Language reference · Query language handbook{% endblock %}
 {% block main %}
@@ -32,7 +33,7 @@
 <table class="qg-table">
   <thead><tr><th>Precedence</th><th>ASCII</th><th>Word / Unicode</th><th>Meaning</th></tr></thead>
   <tbody>
-    <tr><td>1 (tightest)</td><td><code>~A</code></td><td><code>not A</code>, <code>¬A</code></td><td>Negation</td></tr>
+    <tr><td>1 (tightest)</td><td><code>~A</code>, <code>!A</code></td><td><code>not A</code>, <code>¬A</code></td><td>Negation</td></tr>
     <tr><td>2</td><td><code>A &amp; B</code></td><td><code>A and B</code>, <code>A ∧ B</code></td><td>Conjunction</td></tr>
     <tr><td>3</td><td><code>A | B</code></td><td><code>A or B</code>, <code>A ∨ B</code></td><td>Disjunction</td></tr>
     <tr><td>4 (loosest, right-assoc.)</td><td><code>A -&gt; B</code>, <code>A &lt;-&gt; B</code></td><td><code>→</code>, <code>↔</code></td><td>Implication, biconditional</td></tr>
@@ -70,7 +71,7 @@
 <table class="qg-table">
   <thead><tr><th>Form</th><th>Examples</th><th>Meaning</th></tr></thead>
   <tbody>
-    <tr><td>Named spaces</td><td><code>R</code>, <code>Q</code>, <code>N</code>, <code>Z</code>, <code>I</code>, <code>S1</code>, <code>omega_1</code>, <code>beta-nat</code>, <code>cantor-set</code>, <code>sorgenfrey-line</code></td><td>Any space ID from the <a href="{{ root }}spaces/index.html">spaces catalogue</a> plus standard short aliases (Unicode <code>ℝ</code>, <code>ℚ</code>, <code>ℕ</code>, <code>ℤ</code> also work).</td></tr>
+    <tr><td>Named spaces</td><td><code>R</code>, <code>I</code>, <code>Q</code>, <code>N</code>, <code>S1</code>, <code>omega_1</code>, <code>beta-nat</code>, <code>cantor-set</code>, <code>sorgenfrey-line</code></td><td>Any space ID from the <a href="{{ root }}spaces/index.html">spaces catalogue</a> plus the <a href="#named-spaces">shorthand aliases below</a> (Unicode <code>ℝ</code>, <code>ℚ</code>, <code>ℕ</code> also work).</td></tr>
     <tr><td>Binary constructions</td><td><code>x * y</code> (<code>x × y</code>), <code>x + y</code> (<code>x ⊔ y</code>)</td><td>Product and disjoint topological sum.</td></tr>
     <tr><td>Powers</td><td><code>x^aleph_0</code>, <code>discrete(2)^aleph_1</code></td><td>Product power; <code>x^aleph_0</code> connects to the countable-power operator.</td></tr>
     <tr><td>Named operators</td><td><code>alexandroff-duplicate(x)</code>, <code>one-point-compactification(x)</code>, <code>uniform-cone(x)</code>, <code>closed-extension(x)</code>, <code>open-extension(x)</code>, <code>cp(x)</code>, <code>ck(x)</code>, <code>vietoris(x)</code>, <code>subcontinua(x)</code></td><td>Any operator in the <a href="{{ root }}constructions/index.html">constructions catalogue</a> plus hyperspace/function-space shorthands.</td></tr>
@@ -78,6 +79,36 @@
     <tr><td>Parametrized families</td><td><code>discrete(aleph_1)</code>, <code>indiscrete(c)</code>, <code>cofinite(aleph_0)</code>, <code>ordinal(omega_1)</code></td><td>Parametrized family instantiated at a cardinal expression.</td></tr>
   </tbody>
 </table>
+
+<h2 id="named-spaces">Named spaces and shorthand aliases</h2>
+<p>Every space in the <a href="{{ root }}spaces/index.html">spaces catalogue</a> can be used directly in a query by its <strong>catalogue ID</strong> (the slug in its page URL, such as <code>unit-interval</code>, <code>sorgenfrey-line</code>, or <code>stone-cech-naturals</code>), its name (with hyphens or underscores), or any of its aliases. In addition, the query engine provides the following built-in shorthands:</p>
+{% if space_shorthands %}
+<table class="qg-table">
+  <thead><tr><th>Shorthand(s)</th><th>Space</th><th>Catalogue ID</th></tr></thead>
+  <tbody>
+  {% for row in space_shorthands %}
+    <tr>
+      <td>{% for a in row.aliases %}<code>{{ a }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</td>
+      <td>{{ site.link("space", row.id, root) }}</td>
+      <td><code>{{ row.id }}</code></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% if named_space_ids %}
+<details class="q-details">
+  <summary>Browse all {{ named_space_ids|length }} named space IDs</summary>
+  <div class="q-details-body">
+    {{ m.filter_box("query-space-list", "named spaces") }}
+    <ul id="query-space-list" class="item-list">
+    {% for sid in named_space_ids %}
+      <li data-filter="{{ sid }} {{ site.filter_text('space', sid) }}"><code>{{ sid }}</code> — {{ site.link("space", sid, root) }}</li>
+    {% endfor %}
+    </ul>
+  </div>
+</details>
+{% endif %}
 
 <h2>Cardinal expressions</h2>
 <p>Compare cardinal expressions with <code>=</code>, <code>!=</code> (<code>≠</code>), <code>&lt;</code>, <code>&lt;=</code> (<code>≤</code>), <code>&gt;</code>, <code>&gt;=</code> (<code>≥</code>). Arithmetic includes <code>2^k</code>, <code>k+</code> (cardinal successor <code>k⁺</code>), <code>k * m</code>, <code>max(a, b)</code>, and <code>min(a, b)</code>.</p>

@@ -8,17 +8,12 @@ module
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle01
-import TopologyByExample.Spaces.LongLine
-public import TopologyByExample.Spaces.RealAndMetric.Bundle12
-public import TopologyByExample.Spaces.RealAndMetric.Bundle11
-import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.Consolidated.GeneralPart07
-public import TopologyByExample.Theorems.Consolidated.GeneralPart10
+public import TopologyByExample.Spaces.RealsContinuumPower
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer003
 public import TopologyByExample.Theorems.Consolidated.Sweep29
 public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle05
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle07
+public import TopologyByExample.Theorems.LinearHomeomorphisms
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedHomeomorphismsPart03`

@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.OpenProblems.Opit2Ch01To17
 public import Mathlib.Analysis.InnerProductSpace.Basic
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # Recent Progress in General Topology II (Hušek and van Mill, 2002)

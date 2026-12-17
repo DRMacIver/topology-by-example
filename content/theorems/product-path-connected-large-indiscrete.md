@@ -1,9 +1,9 @@
 ---
-name: A path connected space times a large indiscrete space is arc connected
+name: A path connected space times a large indiscrete space is injectively path connected
 kind: transfer
 operator: product
 clauses:
-  - [~arg1.path-connected, ~arg2.indiscrete, arg2.cardinality-less-than-c, result.arc-connected]
+  - [~arg1.path-connected, ~arg2.indiscrete, arg2.cardinality-less-than-c, result.injectively-path-connected]
 status: lean
 lean: TopologyByExample.injectivelyPathConnectedSpace_prod_indiscrete_of_not_small
 lean_proof: |
@@ -16,7 +16,7 @@ lean_proof: |
 
 If $X$ is [path connected](../properties/path-connected.md) and $Y$ is
 [indiscrete](../properties/indiscrete.md) with cardinality at least the continuum,
-then $X\times Y$ is [arc connected](../properties/arc-connected.md).
+then $X\times Y$ is [injectively path connected](../properties/injectively-path-connected.md).
 
 ## Proof
 

@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.UrysohnsLemma
+public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Core ZFC implications for non-Hausdorff topology and domain theory

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 public import TopologyByExample.Wip.FiniteT0ReductionPending7208ded4
-public import TopologyByExample.Theorems.AlgebraicTopology.Hurewicz
+public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
 public import TopologyByExample.Slices.FiniteT0.BundlePart11
 
 /-!

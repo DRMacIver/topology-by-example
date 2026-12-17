@@ -10,7 +10,7 @@ conditions:
   lean: TopologyByExample.CollapsedErdosInfinity.nontrivial
 lean:
   type: TopologyByExample.CollapsedErdosInfinity
-  module: TopologyByExample.Spaces.Polish.Bundle03
+  module: TopologyByExample.Spaces.CollapsedErdosInfinity
 forms:
   subject: the collapsed Erdős dispersion space
 ---

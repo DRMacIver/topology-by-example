@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.IntegerBroom"
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+  module: TopologyByExample.Spaces.IntegerBroom
 ---
 ## Definition
 

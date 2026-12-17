@@ -1,0 +1,75 @@
+id: TBE-J-00041
+slug: juhasz-neutral-point-picking-game
+title: "A $\\mathsf{ZFC}$ Hausdorff Space with an Undetermined Open-Point Picking Game"
+short_title: "A ZFC Hausdorff space with an undetermined point-picking game"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Selection Principles & Games"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra, contributed by Evgenii Pavlov"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Contributed the Lean 4 solution to Juhász's ZFC neutral point-picking game problem"
+open_problems:
+  - TBE-OP-0624
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.NeutralPointPicking.op0624
+  - TopologyByExample.BranchGame.exists_neutral_space
+  - TopologyByExample.BranchGame.topology
+  - TopologyByExample.BranchGame.select_play
+  - TopologyByExample.BranchGame.no_open
+  - TopologyByExample.BranchGame.no_point
+summary: >-
+  Constructs in ZFC a countable Hausdorff space in which the Berner–Juhász
+  point-picking game $G_\omega^P(X)$ is undetermined, answering Juhász's
+  Problem Y1.
+abstract: >-
+  We construct in $\mathsf{ZFC}$ a countable Hausdorff space $X$ in which
+  neither player has a winning strategy in the Berner–Juhász open-point
+  picking game $G_\omega^P(X)$, where OPEN plays nonempty open sets and POINT
+  picks points from them with the goal of avoiding a dense set. The underlying
+  set is the countable binary tree $2^{<\omega}$. We first equip $2^{<\omega}$
+  with a Hausdorff base $\{U_i : i \in \mathbb{N}\}$ such that every basic open
+  set $U_i$ contains arbitrarily high whole levels of the tree, and then refine
+  the topology by declaring the complement of each branch in a carefully chosen
+  continuum-sized family $B \subseteq 2^\omega$ to be open (together with
+  finite-height truncations). Because $B$ is uncountable, every countable
+  family of nonempty open sets is met by a single branch $L(b)$ with $b \in B$,
+  which is itself nondense; on a countable space this defeats every strategy
+  for OPEN. To defeat every strategy for POINT, we code POINT's reply ranges as
+  trees of dense subsets of $2^{<\omega}$ and build $B$ by a transfinite
+  recursion of length $\mathfrak{c}$. At each stage $\alpha < \mathfrak{c}$,
+  fewer than $\mathfrak{c}$ branches have been selected; building a binary tree
+  of finite legal plays whose large available-move sets are separated into
+  pairwise incomparable words leaves only finitely many exceptional paths per
+  density test, yielding a legal play that remains dense after protecting
+  countably many excluded branches. This answers affirmatively in
+  $\mathsf{ZFC}$ István Juhász's problem from *Problems from Topology
+  Proceedings* (Pearl 2003, Contributed Problems Y1, p. 58; TBE-OP-0624).
+novelty_note: >-
+  This settles affirmatively in $\mathsf{ZFC}$ István Juhász's problem asking
+  for a Hausdorff space with an undetermined (neutral) open-point picking game
+  $G_\omega^P(X)$ (*Problems from Topology Proceedings*, ed. E. Pearl, 2003,
+  Contributed Problems Y1, p. 58; TBE-OP-0624). Point-picking games of this
+  type were introduced by Berner and Juhász (1984) and further investigated by
+  Berner (1984) and Juhász (1985), with consistent undetermined examples
+  previously known under additional set-theoretic axioms such as $\diamondsuit$
+  or Martin's Axiom. Note that $G_\omega^P(X)$ is distinct from the
+  dense-selection game $G_1(\mathcal{D}, \mathcal{D})$ treated in companion
+  article TBE-J-00033 (2026), where Player I plays arbitrary dense subsets
+  rather than nonempty open sets. The branch-complement topology on
+  $2^{<\omega}$ and the continuum-length transfinite recursion with
+  incomparable-word separation were discovered and formalised by GPT-6.3 Astra
+  under the direction of Evgenii Pavlov. Literature searches through 2026
+  located no prior published $\mathsf{ZFC}$ construction of a Hausdorff space
+  in which $G_\omega^P(X)$ is undetermined; as always, no priority claim is
+  made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00041-v1.0.0.pdf"

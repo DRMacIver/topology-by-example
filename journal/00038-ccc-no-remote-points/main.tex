@@ -1,0 +1,383 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Ninf}{\mathbb{N}_{\infty}}
+\newcommand{\pr}{\operatorname{pr}}
+
+\title[A CCC Non-Pseudocompact Space with No Remote Points]{A CCC Non-Pseudocompact Tychonoff Space with No Remote Points}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct in $\ZFC$ a nonempty compact Hausdorff space $K$ such that the countable disjoint union $X = \N \times K$ (with $\N$ discrete) is a Tychonoff, $\sigma$-compact, non-pseudocompact space of countable cellularity (ccc) that has no remote points in its Stone--\v{C}ech remainder $\beta X \setminus X$. This answers affirmatively Question~1 of A.\ Dow in \emph{Open Problems in Topology} (1990). The compact factor $K$ is a closed subspace of edge labellings $W \times W \to \N \cup \{\infty\}$ into the one-point compactification of $\N$, constrained so that every triangle $(i, j, k) \in W^3$ has at least one edge attaining a prescribed threshold $\tau(i, j, k)$. Amalgamating compatible finite patterns by setting cross edges to $\infty$ yields countable cellularity via a $\Delta$-system argument. The thresholds $\tau$ are built from an ultrapower cofinality colouring across all ultrafilters on $\N$; any remote point of $\N \times K$ would force levelwise finite upper bounds on all edge labels along a converging ultrafilter, contradicting the triangle constraints on some triple. As immediate corollaries, the same space refutes the existence of remote points for all Lindel\"of non-compact Tychonoff spaces and refutes in $\ZFC$ the conclusion of Dow's conditional open-ccc remote-point question under $\CH$.
+\end{abstract}
+\JournalMasthead{TBE-J-00038}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original construction, proof, and Lean~4 formalisation by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster. Settles \TbeOp{0382}, \TbeOpNum{0985}, and \TbeOpNum{2153}. Article page: \url{https://topologybyexample.com/journal/00038/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $X$ be a Tychonoff space, identified with its dense image in its Stone--\v{C}ech compactification $\beta X$. A point $p \in \beta X \setminus X$ is called a \emph{remote point} of $X$ if $p \notin \cl{D}^{\beta X}$ for every nowhere dense subset $D \subseteq X$. Remote points were introduced by N.\ J.\ Fine and L.\ Gillman~\cite{FG1962}, who proved under the continuum hypothesis ($\CH$) that $\beta\R \setminus \R$ contains remote points. Independently, E.\ K.\ van Douwen~\cite{vD1981} and S.\ B.\ Chae and J.\ H.\ Smith~\cite{CS1980} established in $\ZFC$ that every non-pseudocompact Tychonoff space of countable $\pi$-weight has remote points.
+
+Understanding the sharp boundary between spaces that admit remote points and those that do not has been a central problem in the theory of Stone--\v{C}ech remainders. Van Douwen and J.\ van Mill~\cite{vDvM1983} constructed in $\ZFC$ non-compact $\sigma$-compact spaces (both locally compact and nowhere locally compact) having no remote points, but their examples fail the countable chain condition (ccc). On the positive side, A.\ Dow~\cite{Dow1984} proved in $\ZFC$ that every non-pseudocompact ccc space of $\pi$-weight at most $\omega_1$ has remote points (see also~\cite{Dow1983,Dow2003} for remote points in products and the role of ultrapower cofinalities). In his chapter of \emph{Open Problems in Topology}~\cite[Ch.~1, Question~1, p.~7]{Dow1990} (see also Porter and Woods~\cite[\S 4.4]{PW1988}), Dow posed the following problem (\TbeOp{0382}):
+\begin{quote}
+\emph{Does there exist a ccc non-pseudocompact Tychonoff space which has no remote points?}
+\end{quote}
+
+In this paper we answer Dow's question affirmatively in $\ZFC$ by constructing a single nonempty compact Hausdorff space $K$ whose countable disjoint union $\N \times K$ has countable cellularity and no remote points.
+
+\begin{theorem}\label{thm:main}
+There exists in $\ZFC$ a nonempty compact Hausdorff space $K$ such that the product $X = \N \times K$, where $\N$ carries the discrete topology, satisfies:
+\begin{enumerate}[label=(\roman*)]
+  \item $X$ is Tychonoff, locally compact, and $\sigma$-compact (in particular, Lindel\"of);
+  \item $X$ is not pseudocompact (in particular, not compact);
+  \item $X$ has countable cellularity (every family of pairwise disjoint nonempty open subsets of $X$ is countable); and
+  \item $X$ has no remote points in $\beta X \setminus X$.
+\end{enumerate}
+\end{theorem}
+
+Three open problems from the literature are settled simultaneously by \cref{thm:main}.
+
+\begin{corollary}\label{cor:problems}
+The following hold in $\ZFC$:
+\begin{enumerate}[label=(\roman*)]
+  \item (\TbeOp{0382}) There exists a ccc non-pseudocompact Tychonoff space with no remote points.
+  \item (\TbeOp{2153}) Not every Lindel\"of non-compact Tychonoff space has a remote point.
+  \item (\TbeOp{0985}) There exists a non-pseudocompact Tychonoff space $X$ containing a nonempty open ccc subset $U$ with non-pseudocompact closure $\cl{U}$ such that $X$ has no remote points. Consequently, the conditional statement
+  \begin{quote}
+  ``$\CH$ implies that every non-pseudocompact Tychonoff space containing a nonempty open ccc subset with non-pseudocompact closure has a remote point''
+  \end{quote}
+  is equivalent in $\ZFC$ to $\neg\CH$, and is therefore independent of $\ZFC$.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Literature context]
+Part~(ii) of \cref{cor:problems} addresses a question recorded in Porter and Woods~\cite[\S 4AH, p.~339; Notes, p.~769]{PW1988}; a negative answer already followed from the non-ccc $\sigma$-compact examples of van Douwen and van Mill~\cite[p.~70]{vDvM1983}, and \cref{thm:main} yields a ccc example with the same covering properties. Part~(iii) addresses Dow's Question~1 in Pearl~\cite[New Classic Problems, p.~99]{Pearl2003}; Dow's separate conjecture under $\CH$ for ccc spaces of weight strictly below $\aleph_\omega$ (\TbeOp{0762}) is not addressed here, as the space $K$ constructed below has weight at least $2^{2^{\cont}}$ (and in particular does not conflict with Dow's theorem for $\pi$-weight at most $\omega_1$~\cite{Dow1984}). The ultrapower cofinality step in \cref{sec:cost} is inspired by the background on ultrapower cofinalities and finite choices in Dow~\cite[\S\S 1--2]{Dow2003}. Literature searches through 2026 located no prior published $\ZFC$ construction of a ccc non-pseudocompact Tychonoff space with no remote points; no priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Universal triangle bounds against all ultrafilters}\label{sec:cost}
+
+We begin with the purely combinatorial ingredient: a single vertex set $V$ and a levelwise threshold function $c : V^3 \times \N \to \N$ that defeats every system of edge bounds along every ultrafilter on $\N$.
+
+Recall that a subset $S$ of a linearly ordered set $(A, \le)$ is \emph{cofinal} in $A$ if for every $a \in A$ there exists $s \in S$ with $a \le s$. The \emph{cofinality} $\cf(A)$ is the least cardinality of a cofinal subset of $A$.
+
+\begin{lemma}[Cofinal fibre]\label{lem:cofinal-fibre}
+Let $(A, \le)$ be a linearly ordered set, let $I$ be a set with $\card{I} < \cf(A)$, and let $f : A \to I$ be any function. Then there exists $i \in I$ such that the fibre $\{a \in A : f(a) = i\}$ is cofinal in $A$.
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that no fibre is cofinal in $A$. Then for each $i \in I$ there exists $b_i \in A$ such that $a < b_i$ for every $a \in A$ with $f(a) = i$. In particular, $a \le b_{f(a)}$ for every $a \in A$, so the subset $\{b_i : i \in I\} \subseteq A$ is cofinal in $A$. This implies $\cf(A) \le \card{\{b_i : i \in I\}} \le \card{I}$, contradicting $\card{I} < \cf(A)$.
+\end{proof}
+
+\begin{lemma}[Pair bounds in a linear order]\label{lem:pair-bounds}
+Let $(L, \le)$ be a nonempty linearly ordered set with no greatest element. Then there exist a set $A$ and a function $g : A \times A \to L$ such that for every function $d : A \to L$, there exist $a, b \in A$ with $d(a) \le g(a, b)$ and $d(b) \le g(a, b)$.
+\end{lemma}
+
+\begin{proof}
+Let $\kappa = \cf(L)$. Because $L$ is nonempty and has no greatest element, $\kappa \ge \aleph_0$ is an infinite regular cardinal. Let $I = \kappa$ be the initial ordinal of cardinality $\kappa$, and let $A = \kappa^+$ be the initial ordinal of cardinality $\kappa^+$. Then $\card{I} = \kappa$, $\card{A} = \kappa^+$, and $\cf(A) = \kappa^+$ since $\kappa^+$ is a regular cardinal.
+
+Choose a cofinal subset $S \subseteq L$ with $\card{S} = \kappa$ and a bijection $s : I \to S$. For each $i \in I$, the closed initial segment $I_{\le i} = \{j \in I : j \le i\}$ has cardinality strictly less than $\kappa$ (as $I$ is an infinite initial ordinal of cardinality $\kappa$). Therefore $\card{s(I_{\le i})} \le \card{I_{\le i}} < \kappa = \cf(L)$, so $s(I_{\le i})$ is not cofinal in $L$. Choose an element $t(i) \in L$ such that $s(j) < t(i)$ for all $j \in I$ with $j \le i$.
+
+For each $b \in A$, the strict initial segment $A_{< b} = \{a \in A : a < b\}$ has cardinality strictly less than $\kappa^+$, hence at most $\kappa = \card{I}$. Fix an injection $j_b : A_{< b} \hookrightarrow I$ for every $b \in A$, pick an arbitrary element $\ell_0 \in L$, and define $g : A \times A \to L$ by
+\[
+  g(a, b) \;=\; \begin{cases}
+    t\bigl(j_b(a)\bigr) & \text{if } a < b, \\
+    \ell_0 & \text{otherwise.}
+  \end{cases}
+\]
+
+Now let $d : A \to L$ be any function. Since $s(I) = S$ is cofinal in $L$, for each $a \in A$ we may choose $f(a) \in I$ with $d(a) \le s(f(a))$. Because $\card{I} = \kappa < \kappa^+ = \cf(A)$, \cref{lem:cofinal-fibre} provides an index $i \in I$ such that $H = \{a \in A : f(a) = i\}$ is cofinal in $A$. Since $H$ is cofinal in $A$, we have $\cf(H) = \cf(A) = \kappa^+$, and in particular $\card{H} \ge \kappa^+ > \kappa = \card{I}$. Choose an injection $u : I \hookrightarrow H$.
+
+Because $\card{u(I)} = \card{I} = \kappa < \kappa^+ = \cf(H)$, the image $u(I)$ is not cofinal in $H$, so there exists $b \in H$ such that $u(r) < b$ for all $r \in I$. Thus $u$ maps $I$ injectively into $A_{< b}$, and the composition $r \mapsto j_b(u(r))$ is an injection from $I$ into $I$. Since $\card{I_{\le i}} < \kappa = \card{I}$, this injection cannot take all of its values in $I_{\le i}$; hence there exists $r \in I$ with $i \le j_b(u(r))$.
+
+Put $a = u(r) \in H$. Then $a < b$ and $i \le j_b(a)$, whence
+\[
+  s(i) \;<\; t\bigl(j_b(a)\bigr) \;=\; g(a, b).
+\]
+As both $a$ and $b$ belong to $H$, we have $d(a) \le s(i) \le g(a, b)$ and $d(b) \le s(i) \le g(a, b)$.
+\end{proof}
+
+\begin{lemma}[Ultrapower pair bounds]\label{lem:ultrapower-pairs}
+For every ultrafilter $\mathcal{U}$ on $\N$ (principal or free), there exist a nonempty set $A_{\mathcal{U}}$ and a function $g_{\mathcal{U}} : A_{\mathcal{U}} \times A_{\mathcal{U}} \times \N \to \N$ such that for every function $d : A_{\mathcal{U}} \times \N \to \N$, there exist $a, b \in A_{\mathcal{U}}$ with
+\[
+  \bigl\{n \in \N : d(a, n) \le g_{\mathcal{U}}(a, b, n) \text{ and } d(b, n) \le g_{\mathcal{U}}(a, b, n)\bigr\} \;\in\; \mathcal{U}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $L = \N^{\N}/\mathcal{U}$ be the ultrapower of $\N$ modulo $\mathcal{U}$, where two functions $p, q : \N \to \N$ are identified if $\{n \in \N : p(n) = q(n)\} \in \mathcal{U}$, ordered by
+\[
+  [p] \le [q] \iff \{n \in \N : p(n) \le q(n)\} \in \mathcal{U}.
+\]
+Because $\mathcal{U}$ is an ultrafilter, $(L, \le)$ is a nonempty linear order. It has no greatest element, since for any $p : \N \to \N$ the successor function $p'(n) = p(n) + 1$ satisfies $[p] < [p']$. Applying \cref{lem:pair-bounds} to $L$ yields a set $A_{\mathcal{U}}$ and a map $\tilde{g} : A_{\mathcal{U}} \times A_{\mathcal{U}} \to L$. For each $(a, b) \in A_{\mathcal{U}} \times A_{\mathcal{U}}$, choose a representative $g_{\mathcal{U}}(a, b, \cdot) \in \N^{\N}$ of $\tilde{g}(a, b)$. Given any $d : A_{\mathcal{U}} \times \N \to \N$, applying the pair-bound property to $a \mapsto [d(a, \cdot)]$ produces $a, b \in A_{\mathcal{U}}$ with $[d(a, \cdot)] \le \tilde{g}(a, b)$ and $[d(b, \cdot)] \le \tilde{g}(a, b)$, which means precisely that both inequalities hold on sets in $\mathcal{U}$, hence simultaneously on their intersection in $\mathcal{U}$. Taking $d \equiv 0$ also shows that $A_{\mathcal{U}}$ is nonempty.
+\end{proof}
+
+\begin{proposition}[Universal triangle bounds]\label{prop:triangle-bounds}
+There exist a set $V$ and a function $c : V^3 \times \N \to \N$ such that for every ultrafilter $\mathcal{U}$ on $\N$ and every function $f : V \times V \times \N \to \N$, there exist $a, b, d \in V$ satisfying
+\[
+  \bigl\{n \in \N : f(a, b, n) < c(a, b, d, n),\; f(a, d, n) < c(a, b, d, n),\; f(b, d, n) < c(a, b, d, n)\bigr\} \;\in\; \mathcal{U}.
+\]
+\end{proposition}
+
+\begin{proof}
+For each ultrafilter $\mathcal{U}$ on $\N$, choose $(A_{\mathcal{U}}, g_{\mathcal{U}})$ as in \cref{lem:ultrapower-pairs}. Form the disjoint union
+\[
+  B \;=\; \bigsqcup_{\mathcal{U}} A_{\mathcal{U}}
+\]
+indexed by all ultrafilters $\mathcal{U}$ on $\N$, let $F$ be the set of all functions $B \times B \times \N \to \N$, and define
+\[
+  V \;=\; B \sqcup (F \times F).
+\]
+Define $c : V^3 \times \N \to \N$ by setting
+\[
+  c(x, y, z, n) \;=\; \begin{cases}
+    \max\bigl(r(x, y, n),\, h(x, y, n)\bigr) + 1 & \text{if } x, y \in B \text{ and } z = (r, h) \in F \times F, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+
+Now let $\mathcal{U}$ be an arbitrary ultrafilter on $\N$ and let $f : V \times V \times \N \to \N$. Let $\iota : A_{\mathcal{U}} \hookrightarrow B$ be the canonical inclusion into the $\mathcal{U}$-summand. Because $A_{\mathcal{U}}$ is nonempty, we may choose a left inverse $\pi : B \to A_{\mathcal{U}}$ satisfying $\pi(\iota(u)) = u$ for all $u \in A_{\mathcal{U}}$. Define $r, h \in F$ by
+\[
+  r(x, y, n) \;=\; g_{\mathcal{U}}\bigl(\pi(x), \pi(y), n\bigr), \qquad h(x, y, n) \;=\; f(x, y, n)
+\]
+for all $x, y \in B$ and $n \in \N$, and let $d = (r, h) \in F \times F \subseteq V$.
+
+Applying \cref{lem:ultrapower-pairs} to the function $(u, n) \mapsto f(\iota(u), d, n)$ on $A_{\mathcal{U}} \times \N$ yields elements $u, v \in A_{\mathcal{U}}$ such that the set
+\[
+  E \;=\; \bigl\{n \in \N : f(\iota(u), d, n) \le g_{\mathcal{U}}(u, v, n) \text{ and } f(\iota(v), d, n) \le g_{\mathcal{U}}(u, v, n)\bigr\}
+\]
+belongs to $\mathcal{U}$. Set $a = \iota(u) \in B$ and $b = \iota(v) \in B$. For every $n \in E$, we have $r(a, b, n) = g_{\mathcal{U}}(u, v, n)$ and $h(a, b, n) = f(a, b, n)$, so
+\[
+  c(a, b, d, n) \;=\; \max\bigl(g_{\mathcal{U}}(u, v, n),\, f(a, b, n)\bigr) + 1.
+\]
+Hence $f(a, b, n) < c(a, b, d, n)$, $f(a, d, n) \le g_{\mathcal{U}}(u, v, n) < c(a, b, d, n)$, and $f(b, d, n) \le g_{\mathcal{U}}(u, v, n) < c(a, b, d, n)$ for every $n \in E$. Since $E \in \mathcal{U}$, this completes the proof.
+\end{proof}
+
+\section{Compact ccc spaces of edge labellings}\label{sec:labels}
+
+Let $\Ninf = \N \cup \{\infty\}$ denote the one-point compactification of the discrete space $\N$: every subset of $\N$ is open in $\Ninf$, and the open neighbourhoods of $\infty$ are the subsets of $\Ninf$ containing $\infty$ whose complement in $\N$ is finite. Then $\Ninf$ is a countable, compact Hausdorff space. For each $m \in \N$, set
+\[
+  L_m \;=\; \{k \in \N : k < m\} \;\subseteq\; \Ninf.
+\]
+Note that $L_m$ is open in $\Ninf$ and $\infty \notin L_m$.
+
+\begin{definition}[Space of allowed edge labellings]\label{def:allowed}
+Given a set $W$ and a threshold function $\tau : W^3 \to \N$, equip $\Ninf^{W \times W}$ with the product topology and define the subspace
+\[
+  K_\tau \;=\; \bigl\{x \in \Ninf^{W \times W} : \forall\, i, j, k \in W,\; \neg\bigl(x(i, j) \in L_{\tau(i,j,k)} \land x(i, k) \in L_{\tau(i,j,k)} \land x(j, k) \in L_{\tau(i,j,k)}\bigr)\bigr\}.
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:compact}
+For every set $W$ and every $\tau : W^3 \to \N$, the space $K_\tau$ is nonempty, compact, and Hausdorff.
+\end{lemma}
+
+\begin{proof}
+The constant function $x \equiv \infty$ belongs to $K_\tau$ because $\infty \notin L_m$ for all $m \in \N$, so $K_\tau$ is nonempty. By Tychonoff's theorem, $\Ninf^{W \times W}$ is compact and Hausdorff. For each triple $(i, j, k) \in W^3$, the set
+\[
+  B_{i,j,k} \;=\; \bigl\{x \in \Ninf^{W \times W} : x(i, j) \in L_{\tau(i,j,k)},\; x(i, k) \in L_{\tau(i,j,k)},\; x(j, k) \in L_{\tau(i,j,k)}\bigr\}
+\]
+is open in $\Ninf^{W \times W}$ because $L_{\tau(i,j,k)}$ is open in $\Ninf$ and coordinate projections are continuous. Since $K_\tau = \bigcap_{i,j,k \in W} (\Ninf^{W \times W} \setminus B_{i,j,k})$, the subspace $K_\tau$ is closed in $\Ninf^{W \times W}$ and hence compact and Hausdorff.
+\end{proof}
+
+\begin{lemma}[Finite vertex support]\label{lem:support}
+Let $O \subseteq \Ninf^{W \times W}$ be open and let $x \in O$. Then there exists a finite subset $S \subseteq W$ such that every $y \in \Ninf^{W \times W}$ agreeing with $x$ on $S \times S$ belongs to $O$.
+\end{lemma}
+
+\begin{proof}
+By definition of the product topology, $x$ admits a basic open neighbourhood $U \subseteq O$ constrained on only finitely many coordinates $(i_1, j_1), \dots, (i_r, j_r) \in W \times W$. Setting $S = \{i_1, j_1, \dots, i_r, j_r\}$ gives a finite subset of $W$ such that any $y \in \Ninf^{W \times W}$ agreeing with $x$ on $S \times S$ agrees with $x$ on every constrained coordinate and hence lies in $U \subseteq O$.
+\end{proof}
+
+\begin{lemma}[Density of finite labels in each coordinate]\label{lem:finite-label}
+Let $O \subseteq K_\tau$ be open, let $x \in O$, and let $e \in W \times W$. Then there exists $y \in O$ such that $y(e) \neq \infty$.
+\end{lemma}
+
+\begin{proof}
+Write $O = P \cap K_\tau$ for an open set $P \subseteq \Ninf^{W \times W}$. By \cref{lem:support}, there is a finite subset $A \subseteq W$ such that every $w \in \Ninf^{W \times W}$ agreeing with $x$ on $A \times A$ lies in $P$. Writing $e = (e_1, e_2)$, set $S = A \cup \{e_1, e_2\}$, which is finite. Define $z \in \Ninf^{W \times W}$ by
+\[
+  z(p) \;=\; \begin{cases}
+    x(p) & \text{if } p \in S \times S, \\
+    \infty & \text{otherwise.}
+  \end{cases}
+\]
+Because $z$ agrees with $x$ on $A \times A$, we have $z \in P$. For each $n \in \N$, define $y_n \in \Ninf^{W \times W}$ by
+\[
+  y_n(p) \;=\; \begin{cases}
+    n & \text{if } p \in S \times S \text{ and } x(p) = \infty, \\
+    z(p) & \text{otherwise.}
+  \end{cases}
+\]
+As $n \to \infty$, the sequence $(n)$ converges to $\infty$ in $\Ninf$, so $y_n(p) \to z(p)$ for every $p \in W \times W$. Thus $y_n \to z$ in the product topology on $\Ninf^{W \times W}$. Since $P$ is an open neighbourhood of $z$ and $S$ is finite, we may choose $n \in \N$ such that $y_n \in P$ and
+\[
+  \tau(i, j, k) \;\le\; n \qquad \text{for all } i, j, k \in S.
+\]
+
+We verify that $y_n \in K_\tau$. Observe first that if $p \in W \times W$ and $m \in \N$ satisfy $y_n(p) \in L_m$, then $y_n(p) \neq \infty$, so $p \in S \times S$; moreover, if $m \le n$, then $x(p) \neq \infty$ (else $y_n(p) = n \notin L_m$) and therefore $x(p) = y_n(p) \in L_m$. Now suppose towards a contradiction that $i, j, k \in W$ satisfy
+\[
+  y_n(i, j) \in L_{\tau(i,j,k)}, \qquad y_n(i, k) \in L_{\tau(i,j,k)}, \qquad y_n(j, k) \in L_{\tau(i,j,k)}.
+\]
+The first two memberships imply $(i, j), (i, k) \in S \times S$, so $i, j, k \in S$, and hence $\tau(i, j, k) \le n$. By the observation above, all three values $x(i, j)$, $x(i, k)$, $x(j, k)$ also belong to $L_{\tau(i,j,k)}$, contradicting $x \in K_\tau$. Thus $y_n \in P \cap K_\tau = O$. Finally, since $e \in S \times S$, we have $y_n(e) = n \neq \infty$ if $x(e) = \infty$, and $y_n(e) = x(e) \neq \infty$ otherwise.
+\end{proof}
+
+\begin{lemma}[Amalgamation of compatible labellings]\label{lem:merge}
+Let $A, B \subseteq W$ and let $x, y \in K_\tau$ satisfy $x(i, j) = y(i, j)$ for all $i, j \in A \cap B$. Then there exists $z \in K_\tau$ such that $z$ agrees with $x$ on $A \times A$ and with $y$ on $B \times B$.
+\end{lemma}
+
+\begin{proof}
+Define $z \in \Ninf^{W \times W}$ by
+\[
+  z(i, j) \;=\; \begin{cases}
+    x(i, j) & \text{if } (i, j) \in A \times A, \\
+    y(i, j) & \text{if } (i, j) \in (B \times B) \setminus (A \times A), \\
+    \infty & \text{otherwise.}
+  \end{cases}
+\]
+Clearly $z$ agrees with $x$ on $A \times A$, and because $x$ and $y$ agree on $(A \cap B) \times (A \cap B)$, $z$ also agrees with $y$ on $B \times B$.
+
+To check that $z \in K_\tau$, suppose towards a contradiction that $i, j, k \in W$ satisfy
+\[
+  z(i, j),\, z(i, k),\, z(j, k) \;\in\; L_{\tau(i,j,k)}.
+\]
+Since $\infty \notin L_{\tau(i,j,k)}$, none of these three values is $\infty$, so each of the pairs $(i, j)$, $(i, k)$, $(j, k)$ belongs to $(A \times A) \cup (B \times B)$. If one of $i, j, k$ does not lie in $A$, then the two pairs containing it must lie in $B \times B$, which forces all three vertices $i, j, k$ into $B$. Therefore either $\{i, j, k\} \subseteq A$ or $\{i, j, k\} \subseteq B$. In the first case $z$ agrees with $x$ on $(i, j), (i, k), (j, k)$, contradicting $x \in K_\tau$; in the second case $z$ agrees with $y$ on them, contradicting $y \in K_\tau$.
+\end{proof}
+
+\begin{proposition}[Countable cellularity]\label{prop:ccc}
+For every set $W$ and every $\tau : W^3 \to \N$, the product space $\N \times K_\tau$ (with $\N$ discrete) has countable cellularity.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{F}$ be a family of pairwise disjoint nonempty open subsets of $\N \times K_\tau$, and suppose towards a contradiction that $\mathcal{F}$ is uncountable. For each $U \in \mathcal{F}$, choose a point $(n_U, x_U) \in U$. Since $\{y \in K_\tau : (n_U, y) \in U\}$ is an open neighbourhood of $x_U$ in $K_\tau$, \cref{lem:support} yields a finite subset $S_U \subseteq W$ such that for every $y \in K_\tau$ agreeing with $x_U$ on $S_U \times S_U$, we have $(n_U, y) \in U$.
+
+To ensure that distinct members of $\mathcal{F}$ receive distinct finite sets before applying the $\Delta$-system lemma, define for each $U \in \mathcal{F}$ the finite subset
+\[
+  T_U \;=\; \bigl(S_U \times \{0\}\bigr) \cup \bigl\{(U, 1)\bigr\} \;\subseteq\; (W \times \{0\}) \cup (\mathcal{F} \times \{1\}).
+\]
+The map $U \mapsto T_U$ is injective, so $\{T_U : U \in \mathcal{F}\}$ is an uncountable family of finite sets. By the $\Delta$-system lemma (see, e.g., \cite{Kunen1980}), there exist an uncountable subfamily $\mathcal{C} \subseteq \mathcal{F}$ and a finite root $R$ such that $T_U \cap T_V = R$ for all distinct $U, V \in \mathcal{C}$.
+
+Set $D = \{w \in W : (w, 0) \in R\}$. Then $D$ is finite, and for all distinct $U, V \in \mathcal{C}$ we have $S_U \cap S_V \subseteq D$. Since $\N$ and $\Ninf$ are countable and $D \times D$ is finite, the set $\N \times \Ninf^{D \times D}$ is countable. Because $\mathcal{C}$ is uncountable, the map
+\[
+  U \;\longmapsto\; \bigl(n_U,\, x_U|_{D \times D}\bigr)
+\]
+from $\mathcal{C}$ into $\N \times \Ninf^{D \times D}$ cannot be injective. Thus there exist distinct $U, V \in \mathcal{C}$ with $n_U = n_V$ and $x_U|_{D \times D} = x_V|_{D \times D}$. In particular, $x_U$ and $x_V$ agree on $(S_U \cap S_V) \times (S_U \cap S_V)$. By \cref{lem:merge}, there exists $z \in K_\tau$ agreeing with $x_U$ on $S_U \times S_U$ and with $x_V$ on $S_V \times S_V$. Then $(n_U, z) \in U$ and $(n_U, z) = (n_V, z) \in V$, contradicting the disjointness of $U$ and $V$.
+\end{proof}
+
+\section{Absence of remote points and proofs of the main results}\label{sec:proof}
+
+We now show that any remote point of $\N \times K_\tau$ would impose levelwise finite bounds on every choice of edge per level, and combine this with \cref{prop:triangle-bounds}.
+
+\begin{lemma}[Prescribed infinite coordinates are nowhere dense]\label{lem:nwd}
+Let $W$ be a set, let $\tau : W^3 \to \N$, and let $e : \N \to W \times W$. Then the set
+\[
+  D_e \;=\; \bigl\{(n, x) \in \N \times K_\tau : x(e(n)) = \infty\bigr\}
+\]
+is closed and nowhere dense in $\N \times K_\tau$.
+\end{lemma}
+
+\begin{proof}
+For each $n \in \N$, the set $F_n = \{x \in K_\tau : x(e(n)) = \infty\}$ is closed in $K_\tau$ because evaluation at $e(n)$ is continuous and $\{\infty\}$ is closed in $\Ninf$. Since $\N$ is discrete, every point $(n, x) \notin D_e$ has the open neighbourhood $\{n\} \times (K_\tau \setminus F_n)$ disjoint from $D_e$, so $D_e$ is closed.
+
+Suppose towards a contradiction that $(n, x) \in \Int(D_e)$. Then there exists an open neighbourhood $O \subseteq K_\tau$ of $x$ such that $\{n\} \times O \subseteq D_e$. By \cref{lem:finite-label}, there is $y \in O$ with $y(e(n)) \neq \infty$, contradicting $(n, y) \in D_e$. Hence $\Int(D_e) = \emptyset$, so $D_e$ is nowhere dense.
+\end{proof}
+
+\begin{lemma}[Levelwise finite bounds from a remote point]\label{lem:edge-bound}
+Let $W$ be a set, let $\tau : W^3 \to \N$, and let $p \in \beta(\N \times K_\tau) \setminus (\N \times K_\tau)$ be a remote point. Let $\mathcal{L}$ be an ultrafilter on $\N \times K_\tau$ whose image under the Stone--\v{C}ech embedding converges to $p$ in $\beta(\N \times K_\tau)$. Then for every function $e : \N \to W \times W$, there exists $f : \N \to \N$ such that
+\[
+  \bigl\{(n, x) \in \N \times K_\tau : x(e(n)) \in \N \text{ and } x(e(n)) \le f(n)\bigr\} \;\in\; \mathcal{L}.
+\]
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:nwd}, the set $D_e = \{(n, x) \in \N \times K_\tau : x(e(n)) = \infty\}$ is nowhere dense in $\N \times K_\tau$. Since $p$ is a remote point, $p \notin \cl{D_e}^{\beta(\N \times K_\tau)}$. Because $\beta(\N \times K_\tau)$ is compact Hausdorff and hence regular, there exists a closed neighbourhood $C$ of $p$ in $\beta(\N \times K_\tau)$ disjoint from $\cl{D_e}^{\beta(\N \times K_\tau)}$.
+
+Fix $n \in \N$ and put $A_n = \{x \in K_\tau : (n, x) \in C\}$ (identifying $\N \times K_\tau$ with its image in $\beta(\N \times K_\tau)$). Because $C$ is closed and $x \mapsto (n, x)$ is continuous, $A_n$ is closed in the compact space $K_\tau$, hence compact. Its continuous image
+\[
+  S_n \;=\; \bigl\{x(e(n)) : x \in A_n\bigr\} \;\subseteq\; \Ninf
+\]
+is therefore compact. Moreover, $\infty \notin S_n$: if $x \in A_n$ satisfied $x(e(n)) = \infty$, then $(n, x)$ would belong to both $C$ and $D_e$, contradicting $C \cap \cl{D_e}^{\beta(\N \times K_\tau)} = \emptyset$. In the one-point compactification $\Ninf$, any compact subset disjoint from $\{\infty\}$ is a compact subset of the discrete space $\N$ and is therefore finite. Hence there exists $f(n) \in \N$ such that every element of $S_n$ is a natural number at most $f(n)$.
+
+Because the image of $\mathcal{L}$ converges to $p$ in $\beta(\N \times K_\tau)$ and $C$ is a neighbourhood of $p$, the set $M = \{(n, x) \in \N \times K_\tau : (n, x) \in C\}$ belongs to $\mathcal{L}$. For every $(n, x) \in M$ we have $x \in A_n$ and hence $x(e(n)) \in S_n$, so $x(e(n)) \in \N$ and $x(e(n)) \le f(n)$. Thus the desired set contains $M$ and belongs to $\mathcal{L}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $(V, c)$ be given by \cref{prop:triangle-bounds}, where $c : V^3 \times \N \to \N$. Put $W = \N \times V$ and define $\tau : W^3 \to \N$ by
+\[
+  \tau\bigl((n_1, v_1),\, (n_2, v_2),\, (n_3, v_3)\bigr) \;=\; c(v_1, v_2, v_3, n_1).
+\]
+Set $K = K_\tau$ and $X = \N \times K$, with $\N$ discrete.
+
+By \cref{lem:compact}, $K$ is nonempty, compact, and Hausdorff. Consequently $X = \bigcup_{n \in \N} (\{n\} \times K)$ is a countable disjoint union of clopen compact Hausdorff spaces, so $X$ is locally compact Hausdorff (hence Tychonoff) and $\sigma$-compact (hence Lindel\"of), establishing~(i). Because $K$ is nonempty, the first projection $(n, x) \mapsto n$ defines an unbounded continuous real-valued function on $X$, so $X$ is not pseudocompact (and in particular not compact), establishing~(ii). Countable cellularity of $X$, which is~(iii), holds by \cref{prop:ccc}.
+
+It remains to prove~(iv). Suppose towards a contradiction that $X$ has a remote point $p \in \beta X \setminus X$. Because $X$ is dense in $\beta X$, every neighbourhood of $p$ in $\beta X$ meets $X$, so the preimages in $X$ of neighbourhoods of $p$ form a proper filter on $X$; extend this filter to an ultrafilter $\mathcal{L}$ on $X$. Then the image of $\mathcal{L}$ in $\beta X$ converges to $p$.
+
+For every pair $(a, b) \in V \times V$, define $e_{a,b} : \N \to W \times W$ by
+\[
+  e_{a,b}(n) \;=\; \bigl((n, a),\, (n, b)\bigr).
+\]
+Applying \cref{lem:edge-bound} to each $e_{a,b}$ produces a function $f : V \times V \times \N \to \N$ such that for all $a, b \in V$,
+\[
+  E_{a,b} \;=\; \bigl\{(n, x) \in X : x\bigl((n, a), (n, b)\bigr) \in \N \text{ and } x\bigl((n, a), (n, b)\bigr) \le f(a, b, n)\bigr\} \;\in\; \mathcal{L}.
+\]
+
+Let $\mathcal{U} = \pr_1(\mathcal{L})$ be the pushforward ultrafilter on $\N$ under the first projection $\pr_1(n, x) = n$. Applying \cref{prop:triangle-bounds} to $\mathcal{U}$ and $f$ yields $a, b, d \in V$ such that the set
+\[
+  M \;=\; \bigl\{n \in \N : f(a, b, n) < c(a, b, d, n),\; f(a, d, n) < c(a, b, d, n),\; f(b, d, n) < c(a, b, d, n)\bigr\}
+\]
+belongs to $\mathcal{U}$. By definition of the pushforward ultrafilter, $\pr_1^{-1}(M) \in \mathcal{L}$. Since $\mathcal{L}$ is a proper filter, the intersection
+\[
+  \pr_1^{-1}(M) \;\cap\; E_{a,b} \;\cap\; E_{a,d} \;\cap\; E_{b,d}
+\]
+belongs to $\mathcal{L}$ and is therefore nonempty. Pick $(n, x)$ in this intersection, and put $m = \tau((n, a), (n, b), (n, d)) = c(a, b, d, n)$. Then:
+\begin{align*}
+  x\bigl((n, a), (n, b)\bigr) &\;\le\; f(a, b, n) \;<\; m, \\
+  x\bigl((n, a), (n, d)\bigr) &\;\le\; f(a, d, n) \;<\; m, \\
+  x\bigl((n, b), (n, d)\bigr) &\;\le\; f(b, d, n) \;<\; m,
+\end{align*}
+with all three values in $\N$, so all three belong to $L_m$. This contradicts $x \in K_\tau$. Therefore $X$ has no remote points.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:problems}]
+Let $X = \N \times K$ be the space from \cref{thm:main}.
+\begin{enumerate}[label=(\roman*)]
+  \item Immediate from \cref{thm:main}(i)--(iv).
+  \item By \cref{thm:main}(i), (ii), and~(iv), $X$ is Tychonoff, Lindel\"of, non-compact, and has no remote points.
+  \item Take $U = X$. Then $U$ is a nonempty open ccc subset of $X$ whose closure $\cl{U} = X$ is non-pseudocompact, yet $X$ has no remote points. Thus the consequent of the conditional statement is false in $\ZFC$. A material implication with a false consequent is equivalent to the negation of its antecedent, so the conditional statement is equivalent in $\ZFC$ to $\neg\CH$, and is therefore independent of $\ZFC$ by the independence of $\CH$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{CS1980}
+S.\ B.\ Chae and J.\ H.\ Smith, \emph{Remote points and $G$-spaces}, Topology Appl.\ \textbf{11} (1980), no.~3, 243--246.
+
+\bibitem{vD1981}
+E.\ K.\ van Douwen, \emph{Remote points}, Dissertationes Math.\ (Rozprawy Mat.) \textbf{188} (1981), 45~pp.
+
+\bibitem{vDvM1983}
+E.\ K.\ van Douwen and J.\ van Mill, \emph{Spaces without remote points}, Pacific J.\ Math.\ \textbf{105} (1983), no.~1, 69--75.
+
+\bibitem{Dow1983}
+A.\ Dow, \emph{Remote points in large products}, Topology Appl.\ \textbf{16} (1983), no.~1, 11--17.
+
+\bibitem{Dow1984}
+A.\ Dow, \emph{Remote points in spaces with $\pi$-weight $\omega_1$}, Fund.\ Math.\ \textbf{124} (1984), no.~3, 197--205.
+
+\bibitem{Dow1990}
+A.\ Dow, \emph{Dow's questions}, in \emph{Open Problems in Topology} (J.\ van Mill and G.\ M.\ Reed, eds.), North-Holland, Amsterdam, 1990, pp.~5--12.
+
+\bibitem{Dow2003}
+A.\ Dow, \emph{Two results on special points}, Fund.\ Math.\ \textbf{176} (2003), no.~2, 171--179.
+
+\bibitem{FG1962}
+N.\ J.\ Fine and L.\ Gillman, \emph{Remote points in $\beta\R$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{13} (1962), no.~1, 29--36.
+
+\bibitem{Kunen1980}
+K.\ Kunen, \emph{Set Theory: An Introduction to Independence Proofs}, Studies in Logic and the Foundations of Mathematics, vol.~102, North-Holland, Amsterdam, 1980.
+
+\bibitem{Pearl2003}
+E.\ Pearl (ed.), \emph{Problems from Topology Proceedings}, Topology Atlas, 2003; \href{https://arxiv.org/abs/math/0312456}{arXiv:math/0312456}.
+
+\bibitem{PW1988}
+J.\ R.\ Porter and R.\ G.\ Woods, \emph{Extensions and Absolutes of Hausdorff Spaces}, Springer-Verlag, New York, 1988.
+\end{thebibliography}
+
+\end{document}

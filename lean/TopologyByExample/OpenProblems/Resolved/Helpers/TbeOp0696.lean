@@ -5,7 +5,13 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
+public import Mathlib.Topology.MetricSpace.Closeds
+public import Mathlib.Topology.UnitInterval
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Order.CompletePartialOrder
 import TopologyByExample.Theorems.Consolidated.TbeOp0932
 
 /-!

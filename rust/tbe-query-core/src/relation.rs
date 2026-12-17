@@ -232,37 +232,126 @@ impl RelationGraph {
         any
     }
 
-    /// Push sound cardinal monotonicity inequalities for all active relational edges into `cards`.
+    /// Push sound cardinal monotonicity inequalities for all active relational edges into `cards`,
+    /// driven by `kb.kb.relational_cardinal_laws` (with a built-in fallback for minimal synthetic KBs).
     pub fn propagate_cardinals(
         &self,
         cards: &mut CardinalGraph,
         known_props: &[HashSet<String>],
+        kb: &crate::kb::KbIndex,
     ) -> Result<bool, CardConflict> {
         let mut changed = false;
 
-        // Embedding monotonicity: X ↪ Y => f(X) ≤ f(Y)
-        const HEREDITARY_CARDINALS: &[(&str, &str)] = &[
-            ("size", "Cardinal.mk_le_of_injective hf.injective"),
-            ("card", "TopologyByExample.Cardinals.card_le_of_injective hf.injective"),
-            ("weight", "TopologyByExample.Cardinals.weight_le_of_isEmbedding hf"),
-            ("networkWeight", "TopologyByExample.Cardinals.networkWeight_le_of_isEmbedding hf"),
-            ("character", "TopologyByExample.Cardinals.character_le_of_isEmbedding hf"),
-            ("tightness", "TopologyByExample.Cardinals.tightness_le_of_isEmbedding hf"),
-            ("spread", "TopologyByExample.Cardinals.spread_le_of_isEmbedding hf"),
-            ("hereditaryDensity", "TopologyByExample.Cardinals.hereditaryDensity_le_of_isEmbedding hf"),
-            ("hereditaryLindelof", "TopologyByExample.Cardinals.hereditaryLindelof_le_of_isEmbedding hf"),
-        ];
-        const CLOSED_HEREDITARY_CARDINALS: &[(&str, &str)] = &[
-            ("extent", "TopologyByExample.Cardinals.extent_le_of_isClosedEmbedding hf"),
-            ("lindelofDegree", "TopologyByExample.Cardinals.lindelofDegree_le_of_isClosedEmbedding hf"),
-        ];
-        const OPEN_HEREDITARY_CARDINALS: &[(&str, &str)] = &[
-            ("cellularity", "TopologyByExample.Cardinals.cellularity_le_of_isOpenEmbedding hf"),
-            ("piWeight", "TopologyByExample.Cardinals.piWeight_le_of_isOpenEmbedding hf"),
-        ];
+        if !kb.kb.relational_cardinal_laws.is_empty() {
+            let check_guards = |src: usize, tgt: usize, guards: &[(String, String, bool)]| -> bool {
+                guards.iter().all(|(role, prop, pos)| {
+                    if !*pos {
+                        return false;
+                    }
+                    let id = if role == "source" { src } else { tgt };
+                    known_props.get(id).is_some_and(|p| p.contains(prop))
+                })
+            };
 
+            for law in &kb.kb.relational_cardinal_laws {
+                if law.relation == "embeds" {
+                    for e in self.embeds.values() {
+                        if !e.quals.entails(law.embed_quals) {
+                            continue;
+                        }
+                        if !check_guards(e.source, e.target, &law.guards) {
+                            continue;
+                        }
+                        let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
+                        let v = cards.intern(CardKey::Func(e.target, law.func.clone()));
+                        let reason = || CardReason::RelationalRule {
+                            source: e.source,
+                            target: e.target,
+                            relation: "embeds".to_string(),
+                            edge_embed_quals: e.quals,
+                            edge_map_quals: MapQuals::CONTINUOUS,
+                            req_embed_quals: law.embed_quals,
+                            func: law.func.clone(),
+                            direction: law.direction.clone(),
+                            guards: law.guards.clone(),
+                            desc: law.desc.clone(),
+                            lean: law.lean.clone(),
+                            lean_module: law.lean_module.clone(),
+                        };
+                        match law.direction.as_str() {
+                            "source_le_target" => {
+                                changed |= cards.add_edge(u, v, false, reason())?;
+                            }
+                            "target_le_source" => {
+                                changed |= cards.add_edge(v, u, false, reason())?;
+                            }
+                            "eq" => {
+                                changed |= cards.add_edge(u, v, false, reason())?;
+                                changed |= cards.add_edge(v, u, false, reason())?;
+                            }
+                            _ => {}
+                        }
+                    }
+                } else if law.relation == "surjects" {
+                    for e in self.surjects.values() {
+                        if !e.quals.entails(law.map_quals) {
+                            continue;
+                        }
+                        if !check_guards(e.source, e.target, &law.guards) {
+                            continue;
+                        }
+                        let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
+                        let v = cards.intern(CardKey::Func(e.target, law.func.clone()));
+                        let reason = || CardReason::RelationalRule {
+                            source: e.source,
+                            target: e.target,
+                            relation: "surjects".to_string(),
+                            edge_embed_quals: EmbedQuals::BARE,
+                            edge_map_quals: e.quals,
+                            req_embed_quals: EmbedQuals::BARE,
+                            func: law.func.clone(),
+                            direction: law.direction.clone(),
+                            guards: law.guards.clone(),
+                            desc: law.desc.clone(),
+                            lean: law.lean.clone(),
+                            lean_module: law.lean_module.clone(),
+                        };
+                        match law.direction.as_str() {
+                            "target_le_source" => {
+                                changed |= cards.add_edge(v, u, false, reason())?;
+                            }
+                            "source_le_target" => {
+                                changed |= cards.add_edge(u, v, false, reason())?;
+                            }
+                            "eq" => {
+                                changed |= cards.add_edge(u, v, false, reason())?;
+                                changed |= cards.add_edge(v, u, false, reason())?;
+                            }
+                            _ => {}
+                        }
+                    }
+                }
+            }
+            return Ok(changed);
+        }
+
+        // Minimal fallback for synthetic unit-test KBs without `relational_cardinal_laws`.
         for e in self.embeds.values() {
-            for &(func, lean) in HEREDITARY_CARDINALS {
+            for &(func, lean, lean_module) in &[
+                ("size", "Cardinal.mk_le_of_injective hf.injective", ""),
+                ("card", "TopologyByExample.Cardinals.card_le_of_injective hf.injective", ""),
+                (
+                    "weight",
+                    "TopologyByExample.Cardinals.Standard.weight_le_of_embedding hf",
+                    "TopologyByExample.Cardinals.StandardCompact",
+                ),
+                ("character", "TopologyByExample.Cardinals.character_le_of_isEmbedding hf", ""),
+                (
+                    "tightness",
+                    "TopologyByExample.Cardinals.tightness_le_of_isEmbedding hf",
+                    "TopologyByExample.Cardinals.SparseTwin002",
+                ),
+            ] {
                 let u = cards.intern(CardKey::Func(e.source, func.to_string()));
                 let v = cards.intern(CardKey::Func(e.target, func.to_string()));
                 changed |= cards.add_edge(
@@ -272,119 +361,26 @@ impl RelationGraph {
                     CardReason::RelationalRule {
                         source: e.source,
                         target: e.target,
+                        relation: "embeds".to_string(),
+                        edge_embed_quals: e.quals,
+                        edge_map_quals: MapQuals::CONTINUOUS,
+                        req_embed_quals: EmbedQuals::BARE,
+                        func: func.to_string(),
+                        direction: "source_le_target".to_string(),
+                        guards: Vec::new(),
                         desc: format!("{func} is monotone under embedding"),
                         lean: lean.to_string(),
-                    },
-                )?;
-            }
-            if known_props
-                .get(e.target)
-                .is_some_and(|p| p.contains("t1"))
-            {
-                let u = cards.intern(CardKey::Func(e.source, "pseudocharacter".to_string()));
-                let v = cards.intern(CardKey::Func(e.target, "pseudocharacter".to_string()));
-                changed |= cards.add_edge(
-                    u,
-                    v,
-                    false,
-                    CardReason::RelationalRule {
-                        source: e.source,
-                        target: e.target,
-                        desc: "pseudocharacter is monotone under embedding into T₁ space".to_string(),
-                        lean: "TopologyByExample.Cardinals.pseudocharacter_le_of_isEmbedding hf".to_string(),
-                    },
-                )?;
-            }
-            if e.quals.closed {
-                for &(func, lean) in CLOSED_HEREDITARY_CARDINALS {
-                    let u = cards.intern(CardKey::Func(e.source, func.to_string()));
-                    let v = cards.intern(CardKey::Func(e.target, func.to_string()));
-                    changed |= cards.add_edge(
-                        u,
-                        v,
-                        false,
-                        CardReason::RelationalRule {
-                            source: e.source,
-                            target: e.target,
-                            desc: format!("{func} is monotone under closed embedding"),
-                            lean: lean.to_string(),
-                        },
-                    )?;
-                }
-            }
-            if e.quals.open {
-                for &(func, lean) in OPEN_HEREDITARY_CARDINALS {
-                    let u = cards.intern(CardKey::Func(e.source, func.to_string()));
-                    let v = cards.intern(CardKey::Func(e.target, func.to_string()));
-                    changed |= cards.add_edge(
-                        u,
-                        v,
-                        false,
-                        CardReason::RelationalRule {
-                            source: e.source,
-                            target: e.target,
-                            desc: format!("{func} is monotone under open embedding"),
-                            lean: lean.to_string(),
-                        },
-                    )?;
-                }
-            }
-            if e.quals.dense {
-                // Dense subspace: d(Y) <= d(X) and c(X) = c(Y).
-                let dx = cards.intern(CardKey::Func(e.source, "density".to_string()));
-                let dy = cards.intern(CardKey::Func(e.target, "density".to_string()));
-                changed |= cards.add_edge(
-                    dy,
-                    dx,
-                    false,
-                    CardReason::RelationalRule {
-                        source: e.source,
-                        target: e.target,
-                        desc: "dense subspace has density ≥ ambient density".to_string(),
-                        lean: "TopologyByExample.Cardinals.density_le_of_denseRange hf".to_string(),
-                    },
-                )?;
-                let cx = cards.intern(CardKey::Func(e.source, "cellularity".to_string()));
-                let cy = cards.intern(CardKey::Func(e.target, "cellularity".to_string()));
-                changed |= cards.add_edge(
-                    cx,
-                    cy,
-                    false,
-                    CardReason::RelationalRule {
-                        source: e.source,
-                        target: e.target,
-                        desc: "dense subspace has same cellularity".to_string(),
-                        lean: "TopologyByExample.Cardinals.cellularity_eq_of_isDenseEmbedding hf".to_string(),
-                    },
-                )?;
-                changed |= cards.add_edge(
-                    cy,
-                    cx,
-                    false,
-                    CardReason::RelationalRule {
-                        source: e.source,
-                        target: e.target,
-                        desc: "dense subspace has same cellularity".to_string(),
-                        lean: "TopologyByExample.Cardinals.cellularity_eq_of_isDenseEmbedding hf".to_string(),
+                        lean_module: lean_module.to_string(),
                     },
                 )?;
             }
         }
-
-        // Continuous surjection monotonicity: X ↠ Y => f(Y) ≤ f(X)
-        const IMAGE_CARDINALS: &[(&str, &str)] = &[
-            ("size", "Cardinal.mk_le_of_surjective hsurj"),
-            ("card", "TopologyByExample.Cardinals.card_le_of_surjective hsurj"),
-            ("density", "TopologyByExample.Cardinals.density_le_of_continuous_surjective hf hsurj"),
-            ("cellularity", "TopologyByExample.Cardinals.cellularity_le_of_continuous_surjective hf hsurj"),
-            ("lindelofDegree", "TopologyByExample.Cardinals.lindelofDegree_le_of_continuous_surjective hf hsurj"),
-            ("networkWeight", "TopologyByExample.Cardinals.networkWeight_le_of_continuous_surjective hf hsurj"),
-            ("spread", "TopologyByExample.Cardinals.spread_le_of_continuous_surjective hf hsurj"),
-            ("hereditaryDensity", "TopologyByExample.Cardinals.hereditaryDensity_le_of_continuous_surjective hf hsurj"),
-            ("hereditaryLindelof", "TopologyByExample.Cardinals.hereditaryLindelof_le_of_continuous_surjective hf hsurj"),
-        ];
         for e in self.surjects.values() {
-            for &(func, lean) in IMAGE_CARDINALS {
+            for &(func, lean) in &[
+                ("size", "Cardinal.mk_le_of_surjective hsurj"),
+                ("card", "TopologyByExample.Cardinals.card_le_of_surjective hsurj"),
+                ("density", "TopologyByExample.Cardinals.density_le_of_continuous_surjective hf hsurj"),
+            ] {
                 let ux = cards.intern(CardKey::Func(e.source, func.to_string()));
                 let uy = cards.intern(CardKey::Func(e.target, func.to_string()));
                 changed |= cards.add_edge(
@@ -394,8 +390,16 @@ impl RelationGraph {
                     CardReason::RelationalRule {
                         source: e.source,
                         target: e.target,
+                        relation: "surjects".to_string(),
+                        edge_embed_quals: EmbedQuals::BARE,
+                        edge_map_quals: e.quals,
+                        req_embed_quals: EmbedQuals::BARE,
+                        func: func.to_string(),
+                        direction: "target_le_source".to_string(),
+                        guards: Vec::new(),
                         desc: format!("{func} does not increase under continuous surjection"),
                         lean: lean.to_string(),
+                        lean_module: String::new(),
                     },
                 )?;
             }

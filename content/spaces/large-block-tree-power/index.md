@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle13
+  module: TopologyByExample.Spaces.LargeBlockTrees
 forms:
   subject: the power-set block tree
 ---

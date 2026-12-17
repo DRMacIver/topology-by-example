@@ -18,7 +18,7 @@ conditions:
 lean:
   binders: "(X : Type u)"
   space: CofiniteTopology X
-  module: TopologyByExample.Theorems.SetTheoretic.Bundle02
+  module: TopologyByExample.Theorems.CofiniteTopology
 references:
   - {source: steen-seebach-2e, locator: "Examples 18-19", note: "as the finite complement topology on a countable and on an uncountable set"}
 forms:
@@ -62,11 +62,11 @@ but [the only point joined to a point $x$ by a path is $x$ itself](results/path-
 so for infinite $X$ the space is [not path connected](values/not-path-connected.md). If
 $X$ is uncountable, the space is [not first countable](values/not-first-countable.md).
 Since [every injective map from a T₁ space into the space is continuous](results/injective-maps-continuous.md),
-any injection of $[0, 1]$ into $X$ is an arc. So when $X$ has at least the
-cardinality of the continuum, the space is [arc connected](values/arc-connected.md)
-and [locally arc connected](values/locally-arc-connected.md), and hence
-[path connected](../../theorems/arc-connected-implies-path-connected.md)
-and [locally path connected](../../theorems/locally-arc-connected-implies-locally-path-connected.md). Thus a countably
+any injection of $[0, 1]$ into $X$ is an injective path. So when $X$ has at least the
+cardinality of the continuum, the space is [injectively path connected](values/injectively-path-connected.md)
+and [locally injectively path connected](values/locally-injectively-path-connected.md), and hence
+[path connected](../../theorems/injectively-path-connected-implies-path-connected.md)
+and [locally path connected](../../theorems/locally-injectively-path-connected-implies-locally-path-connected.md). Thus a countably
 infinite set gives a second countable, connected, locally connected space with no
 nonconstant paths, and a set of the cardinality of the continuum gives an
-arc connected, locally arc connected space that is not first countable.
+injectively path connected, locally injectively path connected space that is not first countable.

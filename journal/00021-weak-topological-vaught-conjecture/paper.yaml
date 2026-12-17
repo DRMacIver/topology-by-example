@@ -1,0 +1,72 @@
+id: TBE-J-00021
+slug: weak-topological-vaught-conjecture
+title: "Independence of the Weak Topological Vaught Conjecture"
+short_title: "Independence of the Weak Topological Vaught Conjecture"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Selection Principles & Descriptive Set Theory"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 solution"
+open_problems:
+  - TBE-OP-0140
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0140.iff_ch
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0140.independentOfZFC
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0140.of_ch
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0140.ch_of_weak
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0140.model_action
+  - TopologyByExample.Forcing.chIndependentOfZFC
+summary: >-
+  Proves in ZFC that the Weak Topological Vaught Conjecture is equivalent to
+  the Continuum Hypothesis ($\mathsf{CH}$), and is therefore independent of
+  ZFC.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that the Weak Topological Vaught Conjecture (WTVC)
+  is equivalent to the Continuum Hypothesis ($\mathsf{CH}$), and is therefore
+  independent of $\mathsf{ZFC}$. The conjecture asks whether every continuous
+  action of a Polish group $G$ on a Polish space $X$ has either at most
+  countably many orbits or at least $\mathfrak{c} = 2^{\aleph_0}$ orbits.
+  Assuming $\mathsf{CH}$, any uncountable quotient set has cardinality at least
+  $\aleph_1 = \mathfrak{c}$, so choosing orbit representatives immediately
+  establishes WTVC. For the converse, we combine the October 2026
+  counterexample of Ackerman, Freer, and Knight (Theorem 4.36)—an
+  $\mathcal{L}_{\omega_1,\omega}$-sentence over a countable relational
+  signature with exactly $\aleph_1$ isomorphism classes of countable
+  models—with a self-contained equivariant Polish topology refinement on the
+  space of relation tables on $\mathbb{N}$. This refinement makes the set of
+  models of the sentence clopen (hence Polish) while keeping the relabelling
+  action of the infinite symmetric group $S_\infty$ jointly continuous, yielding
+  a continuous Polish group action on a Polish space with exactly $\aleph_1$
+  orbits. Applying WTVC to this action forces $\mathfrak{c} \le \aleph_1$, and
+  hence $\mathsf{CH}$.
+novelty_note: >-
+  This settles the Weak Topological Vaught Conjecture (TBE-OP-0140), as
+  formulated by D. E. Miller and R. L. Vaught and presented in S. M. Srivastava,
+  *A Course on Borel Sets* (1998, Sec. 5.13, p. 239). The forward implication
+  from $\mathsf{CH}$ is classical and immediate by the Axiom of Choice. The
+  reverse implication relies directly on Theorem 4.36 of the October 2026
+  preprint of N. L. Ackerman, C. E. Freer, and R. W. Knight, *A counterexample
+  to Vaught's Conjecture for* $\mathcal{L}_{\omega_1,\omega}$
+  (arXiv:2610.15217), together with the equivariant change-of-topology method
+  for Polish group actions (Becker and Kechris, 1996; Sami, 1994). The
+  underlying refutation of the full Topological Vaught Conjecture (TBE-OP-0022,
+  TBE-OP-0023, TBE-OP-0036) is due to Ackerman, Freer, and Knight; the present
+  note records the self-contained equivalence with $\mathsf{CH}$ and the
+  resulting $\mathsf{ZFC}$-independence of WTVC. Literature searches through
+  2026 checked Vaught (1961), López-Escobar (1965), Miller (1977), Sami
+  (1994), Becker (1994), Becker–Kechris (1996), Srivastava (1998), Gao (2009),
+  and Ackerman–Freer–Knight (2026); no claim of priority is made beyond these
+  checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00021-v1.0.0.pdf"

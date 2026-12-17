@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FigureEightSpectrum.Space
-  module: TopologyByExample.Spaces.General.Bundle31
+  module: TopologyByExample.Spaces.LeafBundle011
 forms:
   subject: the spectrum of open sets of the countable power of the figure-eight
 ---

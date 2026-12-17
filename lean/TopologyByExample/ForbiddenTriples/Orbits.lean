@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.General.Bundle14
-public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Door
+import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!
 # Permutations of cofinite spaces and open orbits

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BernsteinNiemytzkiCorkscrew.Space
-  module: TopologyByExample.Spaces.Polish.Bundle11
+  module: TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 forms:
   subject: the Bernstein–Niemytzki corkscrew
 ---
@@ -26,4 +26,4 @@ Now identify adjacent copies in $Z$ alternately along $H$ and $K$: for each inte
 
 The Bernstein–Niemytzki corkscrew is [regular](regular.md) and [Hausdorff](t2.md), yet [not functionally Hausdorff](functionally-hausdorff.md) (and therefore not completely regular, since [completely regular T₀ spaces are functionally Hausdorff](../../theorems/completely-regular-t0-implies-functionally-hausdorff.md) and [Hausdorff spaces are T₁](../../theorems/t2-implies-t1.md)): every continuous real-valued function on $X$ [takes the same value at both ends](results/ideal-values.md).
 
-It is [connected](connected.md), [locally path connected](locally-path-connected.md), [countably metacompact](countably-metacompact.md), and [not strongly connected](strongly-connected.md). Since [connected locally path connected spaces are path connected](../../theorems/connected-locally-path-connected-implies-path-connected.md), [Hausdorff path connected spaces are arc connected](../../theorems/hausdorff-path-connected-implies-arc-connected.md), and [Hausdorff locally path connected spaces are locally arc connected](../../theorems/hausdorff-locally-path-connected-implies-locally-arc-connected.md), it is both arc connected and locally arc connected; because [nontrivial arc connected spaces are not biconnected](../../theorems/biconnected-arc-connected-implies-subsingleton.md), it is not biconnected.
+It is [connected](connected.md), [locally path connected](locally-path-connected.md), [countably metacompact](countably-metacompact.md), and [not strongly connected](strongly-connected.md). Since [connected locally path connected spaces are path connected](../../theorems/connected-locally-path-connected-implies-path-connected.md), [Hausdorff path connected spaces are injectively path connected](../../theorems/hausdorff-path-connected-implies-injectively-path-connected.md), and [Hausdorff locally path connected spaces are locally injectively path connected](../../theorems/hausdorff-locally-path-connected-implies-locally-injectively-path-connected.md), it is both injectively path connected and locally injectively path connected; because [nontrivial injectively path connected spaces are not biconnected](../../theorems/biconnected-injectively-path-connected-implies-subsingleton.md), it is not biconnected.

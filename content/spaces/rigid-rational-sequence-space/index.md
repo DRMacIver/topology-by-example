@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.RigidRationalSequence.Space"
-  module: TopologyByExample.Spaces.GroupsAndActions.Bundle07
+  module: TopologyByExample.Spaces.RigidRationalSequence
 forms:
   subject: "the rigid modification of the rational sequence space"
 ---

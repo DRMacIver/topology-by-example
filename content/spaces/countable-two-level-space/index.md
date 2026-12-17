@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.TwoTops.CountableCrown
-  module: TopologyByExample.Theorems.AlgebraicTopology.Bundle04
+  module: TopologyByExample.Theorems.HomologyPairs
 forms:
   subject: the countable two-level space with two maximal points
 ---

@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ListWedge.Plank
-  module: TopologyByExample.Spaces.CWComplexes.Bundle08
+  module: TopologyByExample.Spaces.ListWedge
 forms:
   subject: the wedge of the list space with the bouquet over the deleted Tychonoff plank
 ---

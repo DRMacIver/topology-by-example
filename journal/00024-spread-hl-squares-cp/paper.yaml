@@ -1,0 +1,89 @@
+id: TBE-J-00024
+slug: spread-hl-squares-cp
+title: "Spread and Hereditary Lindelöf Degree of Squares $C_p(X) \\times C_p(X)$"
+short_title: "Spread and hereditary Lindelöf degree of $C_p(X) \\times C_p(X)$"
+version: "1.0.1"
+date: "2026-12-17"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Opus 5.5"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 construction and proof"
+open_problems:
+  - TBE-OP-0441
+  - TBE-OP-0442
+  - TBE-OP-3502
+  - TBE-OP-3503
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0442.exists_example
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0442.disproved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0442.disproved0441
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0442.disproved3502
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0442.disproved3503
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0442.exists_matrixColor
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0442.spread_square
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0442.hit_of_matrix
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0442.hL_le_of_hit
+summary: >-
+  Constructs in ZFC a Tychonoff space $X$ whose spread and hereditary
+  Lindelöf degree of $C_p(X)$ jump from $\aleph_1$ to $\aleph_2$ upon
+  squaring, settling four problems of Tkachuk and Arhangel'skii.
+abstract: >-
+  We construct in $\mathsf{ZFC}$ a nonempty Tychonoff space $X$ whose space
+  $C_p(X)$ of continuous real-valued functions with the topology of pointwise
+  convergence satisfies
+  $s(C_p(X)) \le hL(C_p(X)) \le \aleph_1 < \aleph_2 \le s(C_p(X) \times C_p(X)) \le hL(C_p(X) \times C_p(X))$.
+  In particular, both the spread and the hereditary Lindelöf degree of $C_p(X)$
+  can increase strictly upon passing to the square $C_p(X) \times C_p(X)$. This
+  answers in the negative Open Problems 4.4.13 and 4.4.14 of Tkachuk (2014,
+  Vol. 2), attributed to Arhangel'skii, as well as the higher-cardinal
+  questions adjoining Problems 18 and 19 of Arhangel'skii in Open Problems in
+  Topology (1990), already at $\kappa = \aleph_1$ and $n = 2$. The space $X$ is
+  built as a union of $\omega_2$ copies of the plane $\mathbb{R}^2$ inside the
+  product $(\mathbb{R}^2)^{\omega_2}$, with off-diagonal transition maps drawn
+  from a countable dense family of continuous line-valued maps of $\mathbb{R}^2$
+  according to a $\mathsf{ZFC}$ matrix coloring on $\omega_2$ derived from
+  Shelah's $\aleph_2$-coloring method (1997) and Moore's simultaneous block
+  oscillation theorem (2006). For pairs of continuous functions in
+  $C_p(X) \times C_p(X)$, the coordinate projections preserve a nondegenerate
+  triangle on their own copy of $\mathbb{R}^2$ while collapsing every other
+  copy onto a line, yielding a discrete subspace of cardinality $\aleph_2$. For
+  single scalar functions in $C_p(X)$, the intermediate value theorem and
+  Tietze extension show that any finite list of scalar values on $\mathbb{R}^2$
+  is realized along a single line, allowing the matrix coloring to rule out
+  right-separated sequences of length $\omega_2$ and thereby force
+  $hL(C_p(X)) \le \aleph_1$.
+novelty_note: >-
+  This settles in $\mathsf{ZFC}$ Open Problems 4.4.13 (TBE-OP-0441) and 4.4.14
+  (TBE-OP-0442) of V. V. Tkachuk, *A $C_p$-Theory Problem Book: Special
+  Features of Function Spaces* (Vol. 2, Springer, 2014, p. 545), attributed to
+  A. V. Arhangel'skii, together with the higher-cardinal questions adjoining
+  Problems 18 and 19 of A. V. Arhangel'skii, "Problems in $C_p$-theory", in
+  *Open Problems in Topology* (J. van Mill and G. M. Reed, eds., North-Holland,
+  1990, Ch. 31, p. 608; TBE-OP-3502 and TBE-OP-3503). The combinatorial engine
+  combines the close-pair and minimal-walk coloring method of S. Shelah,
+  *Colouring and non-productivity of $\aleph_2$-c.c.*, Ann. Pure Appl. Logic
+  84 (1997), 153–174, with the simultaneous block oscillation theorem of
+  J. T. Moore, *A solution to the $L$ space problem*, J. Amer. Math. Soc. 19
+  (2006), 717–736. The countable case ($\kappa = \aleph_0$), asking whether
+  $hL(C_p(X)) = \aleph_0$ implies $hL(C_p(X)^2) = \aleph_0$ or
+  $s(C_p(X)) = \aleph_0$ implies $s(C_p(X)^2) = \aleph_0$ in $\mathsf{ZFC}$,
+  remains open. Literature searches through 2026 located no prior published
+  $\mathsf{ZFC}$ counterexample to $hL(C_p(X) \times C_p(X)) = hL(C_p(X))$ or
+  $s(C_p(X) \times C_p(X)) = s(C_p(X))$; as always, no priority claim is made
+  beyond the checked references.
+versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Added links to follow-up open problems TBE-OP-11242 and TBE-OP-11243 (countable case)."
+    pdf: "releases/TBE-J-00024-v1.0.1.pdf"
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00024-v1.0.0.pdf"

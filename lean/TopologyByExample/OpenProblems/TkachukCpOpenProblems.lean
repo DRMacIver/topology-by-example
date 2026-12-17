@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.General.Bundle23
+public import TopologyByExample.Theorems.TinyBundle057
 
 /-!
 # Open Problems from Tkachuk's *A `C_p`-Theory Problem Book*

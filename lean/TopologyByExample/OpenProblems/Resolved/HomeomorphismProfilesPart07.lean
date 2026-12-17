@@ -7,19 +7,14 @@ module
 
 import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
+import TopologyByExample.Spaces.CountableSpectrum
+import TopologyByExample.Spaces.SparseTwin057
+import TopologyByExample.Spaces.VanMill.Construction
+import TopologyByExample.Theorems.CompactComponentSums
+import TopologyByExample.Theorems.IsolatedComponent
+import TopologyByExample.Theorems.TinyBundle055
+import TopologyByExample.Theorems.TinyBundle063
 import TopologyByExample.OpenProblems.Resolved.HomeomorphismProfiles
-import TopologyByExample.Spaces.General.Bundle04
-import TopologyByExample.Spaces.VanMill.Bundle01
-import TopologyByExample.Theorems.Polish.Bundle16
-import TopologyByExample.Theorems.Compactness.Bundle04
-import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
-import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
-import TopologyByExample.Theorems.General.Bundle21
-import TopologyByExample.Theorems.SeparationVariants
-import TopologyByExample.Theorems.HomeomorphismGroups.Bundle04
-import TopologyByExample.Theorems.General.Bundle20
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart07`

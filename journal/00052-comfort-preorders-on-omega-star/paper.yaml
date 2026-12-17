@@ -1,0 +1,71 @@
+id: TBE-J-00052
+slug: comfort-preorders-on-omega-star
+title: "Comfort's Space Preorder and Group Preorder on $\\omega^*$ Differ"
+short_title: "Comfort's space and group preorders differ"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups & Topological Algebra"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Evgenii Pavlov"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Contributed the proof and Lean 4 formalisation"
+open_problems:
+  - TBE-OP-0689
+  - TBE-OP-2448
+  - TBE-OP-3260
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.Comfort.op0689
+  - TopologyByExample.OpenProblems.Solutions.Comfort.op2448
+  - TopologyByExample.OpenProblems.Solutions.Comfort.op3260
+summary: >-
+  Proves in ZFC that Comfort's space preorder and group preorder on
+  $\omega^*$ differ, refuting Questions 1A.4–1A.5 and settling Question 1A.6
+  of Comfort (1990).
+abstract: >-
+  For free ultrafilters $p, q \in \omega^* = \beta\mathbb{N} \setminus \mathbb{N}$,
+  Comfort's space preorder $p \le_{C,S} q$ asserts that every $q$-compact Tychonoff
+  space is $p$-compact, while Comfort's group preorder $p \le_{C,G} q$ asserts that
+  every $q$-compact Hausdorff topological group is $p$-compact. We prove in
+  $\mathsf{ZFC}$ that these two preorders differ: there exist a weak $P$-point
+  $p \in \omega^*$ and a free ultrafilter $q \in \omega^*$ such that $p \le_{C,G} q$
+  yet $p \not\le_{C,S} q$. The group implication is captured by a single separable
+  compact Hausdorff group $B$ built as the closure of the diagonal image of the
+  countable free group $F(\mathbb{N})$ in a product of Weil compact completions of
+  counterexample groups, equipped with a generator sequence $s$ and a dense word
+  sequence $d$ repeating every word infinitely often: whenever $s$ and $d$ share
+  their respective $p$-limit and $q$-limit in $B$, we have $p \le_{C,G} q$. Using a
+  maximal filter of subsets of $\mathbb{N}$ with dense image under $d$, we construct
+  a section $r : B \to \omega^*$ whose level sets have locally dense interior, and
+  average $r$ along left translates of a single ultrafilter $u$ on $B$ concentrating
+  on all dense open sets and converging to the identity. This excludes at most
+  continuum-many weak $P$-points from all Rudin–Keisler projections simultaneously,
+  yielding a weak $P$-point $p$ such that every point of $B$ is a $q$-limit of $d$
+  for some $q \in \omega^*$ admitting no Rudin–Keisler map to $p$. Choosing $q$ for
+  the $p$-limit of $s$ yields $p \le_{C,G} q$, whereas $\beta\mathbb{N} \setminus \{p\}$
+  is a $q$-compact Tychonoff space that fails to be $p$-compact and therefore does
+  not embed as a closed subspace of any $q$-compact Hausdorff topological group.
+  This refutes Comfort's Questions 1A.4 and 1A.5 in $\mathsf{ZFC}$ and settles
+  Question 1A.6 vacuously.
+novelty_note: >-
+  This provides a $\mathsf{ZFC}$ refutation of Questions 1A.4 (TBE-OP-0689) and
+  1A.5 (TBE-OP-2448) of W. W. Comfort, *Problems on topological groups and other
+  homogeneous spaces*, in *Open Problems in Topology* (J. van Mill and G. M. Reed,
+  eds., North-Holland, 1990, Ch. 21, p. 318), and settles the conditional
+  Question 1A.6 (TBE-OP-3260) vacuously. The theory of $p$-compactness and
+  ultrafilter preorders on $\omega^*$ builds on A. R. Bernstein (Fund. Math. 66,
+  1970), J. Ginsburg and V. Saks (Pacific J. Math. 57, 1975), W. W. Comfort and
+  K. A. Ross (Pacific J. Math. 16, 1966), K. Kunen (Colloq. Math. Soc. János
+  Bolyai 23, 1980), and S. García-Ferreira (Topology Appl. 50, 1993). Literature
+  searches through 2026 located no prior $\mathsf{ZFC}$ refutation of Questions 1A.4
+  and 1A.5; we make no priority claim and present the proof as a complete,
+  self-contained, machine-verified resolution.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00052-v1.0.0.pdf"

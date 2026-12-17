@@ -9,16 +9,10 @@ public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Instances.RatLemmas
 public import Mathlib.Topology.Order.ScottTopology
 public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer002
 public import TopologyByExample.OpenProblems.Resolved.SpmAndArxivSurveys
-public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
-public import TopologyByExample.Operators.ConsolidatedPart01
-public import TopologyByExample.Theorems.Consolidated.CoSober
-public import TopologyByExample.Theorems.Consolidated.GeneralPart04
-public import TopologyByExample.Theorems.Consolidated.GeneralPart10
-public import TopologyByExample.Theorems.Consolidated.GeneralPart12
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer006
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer024
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SpmAndArxivSurveysPart02`

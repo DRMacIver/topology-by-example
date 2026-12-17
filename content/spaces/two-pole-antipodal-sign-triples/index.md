@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.TwoPoleExtension TopologyByExample.SignTriples.Space
-  module: TopologyByExample.Spaces.General.Bundle32
+  module: TopologyByExample.Spaces.LeafBundle013
 forms:
   subject: the two-pole extension of the antipodal sign quotient
 ---

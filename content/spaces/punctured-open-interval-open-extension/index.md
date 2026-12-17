@@ -5,7 +5,7 @@ construction:
   args: [punctured-open-interval]
 lean:
   type: "TopologyByExample.OpenExtension (ℝ ⊕ ℝ)"
-  module: TopologyByExample.Operators.ConsolidatedPart03
+  module: TopologyByExample.Operators.CoreExtensionTransfers
 forms:
   subject: the open extension of the punctured open interval
 ---
@@ -15,4 +15,4 @@ The space is the [open extension](../../operators/open-extension.md) of the [pun
 
 ## Description
 
-The punctured open interval is disconnected and therefore not arc connected, whereas its open extension is [arc connected](arc-connected.md).
+The punctured open interval is disconnected and therefore not injectively path connected, whereas its open extension is [injectively path connected](injectively-path-connected.md).

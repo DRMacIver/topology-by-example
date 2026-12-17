@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PolishBiconnectedVL.Bundle03
+public import TopologyByExample.Theorems.PolishBiconnectedVL.CoanalyticInduction
+public import TopologyByExample.Theorems.PolishBiconnectedVL.TestFamily
+import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # The metric identification `Y → X` (Section 6)

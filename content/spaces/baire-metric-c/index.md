@@ -11,7 +11,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → WithDiscreteTopology ℝ"
-  module: TopologyByExample.Spaces.Polish.Bundle01
+  module: TopologyByExample.Spaces.SparseTwin012
 forms:
   subject: the countable power of an uncountable discrete space
 ---

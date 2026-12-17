@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.FranklinRajagopalanInitial.natPoint 0⟩"}
 lean:
   type: TopologyByExample.FranklinRajagopalanInitial
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
+  module: TopologyByExample.Spaces.FranklinRajagopalanInitial
 references:
   - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Example 7.1, p. 133", note: "spaces built from towers"}
   - {source: nyikos-soukup-velickovic-1995, locator: "p. 11", note: 'locally compact Hausdorff spaces with a countable dense set of isolated points and remainder $\omega_1$, of which this space is one'}

@@ -1,0 +1,292 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\title[Lindel\"of Degree Under $t$-Equivalence]{Invariance of the Lindel\"of Property and Lindel\"of Degree Under $t$-Equivalence}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that $t$-equivalence of Tychonoff spaces---the existence of a homeomorphism between their spaces $\Cp{X}$ and $\Cp{Y}$ of continuous real-valued functions with the topology of pointwise convergence---preserves the Lindel\"of degree floored at $\aleph_0$, and in particular preserves the Lindel\"of property. Given any infinite cardinal $\kappa \ge l(X)$ and any compact subset $P \subseteq \beta Y \setminus Y$ of the Stone--\v{C}ech remainder of $Y$, we show that every candidate reverse pivot label for the inverse homeomorphism $\Cp{Y} \to \Cp{X}$ can be refuted across $X \times P$ by at most $\kappa$ continuous unit-interval switches on $\beta Y$. Closing compatible coordinate families of cardinality at most $\kappa$ under these selected switches yields a family $D \subseteq C(\beta Y, \R)$ of size at most $\kappa$ whose evaluation map separates $Y$ from $P$, because every point of $Y$ realizes a reverse pivot label at some point of $X$. Mapping $\beta Y$ into the Tychonoff cube $\I^D$ of weight at most $\kappa$ then produces a subcover of size at most $\kappa$ for every open cover of $Y$, establishing $l(Y) \le \kappa$.
+\end{abstract}
+\JournalMasthead{TBE-J-00006}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof by GPT-6, contributed by Evgenii Pavlov (\texttt{ep599}). Settles \TbeOp{0077} and \TbeOp{0229}. Article page: \url{https://topologybyexample.com/journal/00006/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a Tychonoff space $X$, let $\Cp{X}$ denote the space of continuous real-valued functions on $X$ equipped with the topology of pointwise convergence. Two Tychonoff spaces $X$ and $Y$ are \emph{$t$-equivalent} if $\Cp{X}$ and $\Cp{Y}$ are homeomorphic, and \emph{$l$-equivalent} if $\Cp{X}$ and $\Cp{Y}$ are linearly homeomorphic.
+
+\begin{definition}[Lindel\"of degree]\label{def:lindelof-degree}
+The \emph{Lindel\"of degree} $l(X)$ of a topological space $X$ is the least cardinal $\lambda$ such that every open cover of $X$ admits a subcover of cardinality at most $\lambda$. A space $X$ is \emph{Lindel\"of} if every open cover of $X$ admits a countable subcover, equivalently if $l(X) \le \aleph_0$.
+\end{definition}
+
+Velichko~\cite{Velichko1998} proved that the Lindel\"of property is invariant under $l$-equivalence, and Bouziad~\cite{Bouziad2001} extended this result to show that the Lindel\"of degree is $l$-invariant. Under general $t$-equivalence, where no linear or uniform structure is preserved, Okunev established preservation of several stronger Lindel\"of-type classes, including $\sigma$-compact spaces, $K$-analytic spaces, and Lindel\"of $\Sigma$-spaces (see~\cite{Okunev2011} and the survey in~\cite{HartNagataVaughan2004}, pp.~131--134). Whether the Lindel\"of property itself, and more generally the Lindel\"of degree $l(X)$ floored at $\aleph_0$, is invariant under arbitrary $t$-equivalence was posed by Arhangel'skii~\cite{Arhangelskii1992} (see also~\cite{HartNagataVaughan2004}, p.~134, and Tkachuk~\cite{Tkachuk2016}, Open Problem~4.2.6, p.~652).
+
+In this paper we answer both questions affirmatively in $\ZFC$.
+
+\begin{theorem}\label{thm:lindelof-transfer}
+Let $X$ and $Y$ be $t$-equivalent Tychonoff spaces, and let $\kappa \ge \aleph_0$ be an infinite cardinal. If $l(X) \le \kappa$, then $l(Y) \le \kappa$.
+\end{theorem}
+
+\begin{corollary}\label{cor:lindelof-invariance}
+Let $X$ and $Y$ be $t$-equivalent Tychonoff spaces. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $\max(\aleph_0, l(X)) = \max(\aleph_0, l(Y))$ (\TbeOp{0229});
+  \item $X$ is Lindel\"of if and only if $Y$ is Lindel\"of (\TbeOp{0077}).
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Literature status]
+The solution was contributed by Evgenii Pavlov. No prior proof of $t$-invariance of the Lindel\"of property or Lindel\"of degree for arbitrary Tychonoff spaces was located in our literature checks; no priority claim is made beyond the checked references.
+\end{remark}
+
+Throughout the paper, for any Tychonoff space $Z$, we write $\iota_Z : Z \hookrightarrow \beta Z$ for the canonical topological embedding into the Stone--\v{C}ech compactification $\beta Z$. For a family $D \subseteq C(\beta Z, \R)$, let $\mathrm{eval}_D : \beta Z \to \R^D$ denote the evaluation map $\mathrm{eval}_D(z) = (d(z))_{d \in D}$, and write $\mathrm{Image}(D) = \mathrm{eval}_D(\beta Z) \subseteq \R^D$.
+
+\section{Bounding the Lindel\"of degree from compact remainders}
+
+We first reduce the bound $l(Y) \le \kappa$ to separating $\iota_Y(Y)$ from each compact subset of the Stone--\v{C}ech remainder $\beta Y \setminus \iota_Y(Y)$ by a family of at most $\kappa$ continuous functions on $\beta Y$.
+
+\begin{lemma}\label{lem:remainder-separation}
+Let $Y$ be a Tychonoff space and let $\kappa \ge \aleph_0$ be an infinite cardinal. Suppose that for every closed set $P \subseteq \beta Y$ disjoint from $\iota_Y(Y)$, there exists a family $D \subseteq C(\beta Y, \R)$ with $\card{D} \le \kappa$ such that
+\[
+  \mathrm{eval}_D(\iota_Y(y)) \neq \mathrm{eval}_D(p) \qquad \text{for all } y \in Y \text{ and } p \in P.
+\]
+Then $l(Y) \le \kappa$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{U}$ be an arbitrary open cover of $Y$. Because $\iota_Y : Y \hookrightarrow \beta Y$ is a topological embedding, for each $U \in \mathcal{U}$ we may choose an open set $V_U \subseteq \beta Y$ such that $\iota_Y^{-1}(V_U) = U$. Define
+\[
+  P \;=\; \beta Y \setminus \bigcup_{U \in \mathcal{U}} V_U.
+\]
+Then $P$ is closed in $\beta Y$ (hence compact) and disjoint from $\iota_Y(Y)$ since $\mathcal{U}$ covers $Y$. By hypothesis, there exists $D \subseteq C(\beta Y, \R)$ with $\card{D} \le \kappa$ such that $\mathrm{eval}_D(\iota_Y(y)) \neq \mathrm{eval}_D(p)$ for all $y \in Y$ and $p \in P$.
+
+Fix a continuous injection $\theta : \R \to \I$, for example $\theta(r) = \frac{1}{2}\bigl(r/(1 + |r|) + 1\bigr)$, and define the continuous map $q : \beta Y \to \I^D$ by $q(z) = (\theta(d(z)))_{d \in D}$. Because $P$ is compact and $\I^D$ is Hausdorff, $q(P)$ is compact and therefore closed in $\I^D$, so $W = \I^D \setminus q(P)$ is open in $\I^D$. For every $y \in Y$, we have $q(\iota_Y(y)) \in W$: if $q(\iota_Y(y)) = q(p)$ for some $p \in P$, injectivity of $\theta$ would give $\mathrm{eval}_D(\iota_Y(y)) = \mathrm{eval}_D(p)$, contradicting the choice of $D$.
+
+Since $\I$ has a countable basis of open intervals with rational endpoints, the product basis on $\I^D$ consisting of finite intersections of subbasic cylinders $\pi_d^{-1}(I_0)$ ($d \in D$, $I_0$ in the countable basis of $\I$) has cardinality at most $\max(\aleph_0, \card{D}) \le \kappa$. Let $\mathcal{B}$ be such a basis for $\I^D$ with $\card{\mathcal{B}} \le \kappa$, and set
+\[
+  \mathcal{B}_W \;=\; \{B \in \mathcal{B} : \cl{B} \subseteq W\}.
+\]
+For each $B \in \mathcal{B}_W$, the preimage $q^{-1}(\cl{B})$ is closed in the compact space $\beta Y$, hence compact. Moreover, $q^{-1}(\cl{B})$ is disjoint from $P$ because $\cl{B} \subseteq W = \I^D \setminus q(P)$, so $q^{-1}(\cl{B}) \subseteq \bigcup_{U \in \mathcal{U}} V_U$. By compactness, there exists a finite subfamily $\mathcal{F}_B \subseteq \mathcal{U}$ such that
+\[
+  q^{-1}(\cl{B}) \;\subseteq\; \bigcup_{U \in \mathcal{F}_B} V_U.
+\]
+Put $\mathcal{U}' = \bigcup_{B \in \mathcal{B}_W} \mathcal{F}_B \subseteq \mathcal{U}$. Since $\card{\mathcal{B}_W} \le \card{\mathcal{B}} \le \kappa$, each $\mathcal{F}_B$ is finite, and $\kappa \ge \aleph_0$, we have $\card{\mathcal{U}'} \le \kappa \cdot \aleph_0 = \kappa$. To see that $\mathcal{U}'$ covers $Y$, fix $y \in Y$. Then $q(\iota_Y(y)) \in W$. Since the compact Hausdorff space $\I^D$ is regular and $\mathcal{B}$ is a basis, there exists $B \in \mathcal{B}$ with $q(\iota_Y(y)) \in B \subseteq \cl{B} \subseteq W$. Hence $B \in \mathcal{B}_W$ and $\iota_Y(y) \in q^{-1}(\cl{B}) \subseteq \bigcup_{U \in \mathcal{F}_B} V_U$, which gives $y \in \iota_Y^{-1}(V_U) = U$ for some $U \in \mathcal{F}_B \subseteq \mathcal{U}'$. Therefore $l(Y) \le \kappa$.
+\end{proof}
+
+\section{Switch selection over compact remainders}
+
+For rationals $a, b \in \Q$ with $a < b$, define the continuous ramp $\mathrm{clip}_{a, b} : \R \to \I$ by
+\[
+  \mathrm{clip}_{a, b}(r) \;=\; \max\Bigl(0,\, \min\Bigl(1,\, \frac{r - a}{b - a}\Bigr)\Bigr),
+\]
+so that $\mathrm{clip}_{a, b}(r) = 0$ for $r \le a$ and $\mathrm{clip}_{a, b}(r) = 1$ for $r \ge b$. For $a \ge b$, set $\mathrm{clip}_{a, b}(r) = 0$ for all $r \in \R$ (only the case $a < b$ will be used in nontrivial tests).
+
+Given $u, v \in \Cp{Y}$ and a continuous switch $s \in C(\beta Y, \I)$, define the blended function $\mathrm{rawBlend}(u, v, s) \in \Cp{Y}$ by
+\[
+  \mathrm{rawBlend}(u, v, s)(y) \;=\; \bigl(1 - s(\iota_Y(y))\bigr)\,u(y) + s(\iota_Y(y))\,v(y) \qquad (y \in Y).
+\]
+Given a continuous map $G : \Cp{Y} \to \Cp{X}$, an integer $k \in \N$, and a rational $b \in \Q$ with $b > 1$, define the normalized rescaled reading $o_{k, b} : \Cp{Y} \times X \to \I$ by
+\[
+  o_{k, b}(f, x) \;=\; \mathrm{clip}_{1, b}\bigl((k + 2)\,|G(f)(x) - G(0)(x)|\bigr).
+\]
+Note that for each fixed $x \in X$, the map $f \mapsto o_{k, b}(f, x)$ is continuous on $\Cp{Y}$, and for each fixed $f \in \Cp{Y}$, the map $x \mapsto o_{k, b}(f, x)$ is continuous on $X$.
+
+\begin{lemma}[Pointwise exclusion on the remainder]\label{lem:point-bad}
+Let $X$ and $Y$ be Tychonoff spaces, let $P \subseteq \beta Y$ be disjoint from $\iota_Y(Y)$, and let $G : \Cp{Y} \to \Cp{X}$ be continuous. Fix $u, v \in \Cp{Y}$, $k \in \N$, $\delta \in \Q_{>0}$, $b \in \Q_{>1}$, $x \in X$, and $p \in P$. Then there exists a continuous switch $s \in C(\beta Y, \I)$ such that the pair of implications
+\begin{equation}\label{eq:switch-test}
+  \begin{aligned}
+    s(p) < \delta &\implies o_{k, b}(\mathrm{rawBlend}(u, v, s), x) = 0, \\
+    1 - s(p) < \delta &\implies o_{k, b}(\mathrm{rawBlend}(u, v, s), x) = 1
+  \end{aligned}
+\end{equation}
+fails (that is, at least one of the two implications is false).
+\end{lemma}
+
+\begin{proof}
+If $o_{k, b}(u, x) \neq 0$, take the constant switch $s \equiv 0 \in C(\beta Y, \I)$. Then $\mathrm{rawBlend}(u, v, s) = u$ and $s(p) = 0 < \delta$, so the first implication of~\eqref{eq:switch-test} fails.
+
+Assume now that $o_{k, b}(u, x) = 0$. By continuity of $f \mapsto o_{k, b}(f, x)$ on $\Cp{Y}$ at $u$, there exist a finite set $F \subseteq Y$ and $d > 0$ such that every $f \in \Cp{Y}$ satisfying $|f(y) - u(y)| < d$ for all $y \in F$ also satisfies $|o_{k, b}(f, x) - o_{k, b}(u, x)| < 1$, and hence $o_{k, b}(f, x) < 1$. In the compact Hausdorff (hence normal) space $\beta Y$, the finite set $\iota_Y(F)$ is closed and disjoint from $\{p\}$ because $p \in P \subseteq \beta Y \setminus \iota_Y(Y)$. By Urysohn's lemma, there exists $s \in C(\beta Y, \I)$ with $s \upharpoonright \iota_Y(F) = 0$ and $s(p) = 1$. Then $\mathrm{rawBlend}(u, v, s)(y) = u(y)$ for all $y \in F$, so $o_{k, b}(\mathrm{rawBlend}(u, v, s), x) < 1$, whereas $1 - s(p) = 0 < \delta$. Thus the second implication of~\eqref{eq:switch-test} fails.
+\end{proof}
+
+We next record the standard product covering bound for a space of Lindel\"of degree at most $\kappa$ multiplied by a compact space.
+
+\begin{lemma}\label{lem:product-cover}
+Let $X$ and $Z$ be topological spaces, let $\kappa \ge \aleph_0$ be an infinite cardinal with $l(X) \le \kappa$, and let $P \subseteq Z$ be compact. If $\{W_\alpha : \alpha \in I\}$ is a family of open subsets of $X \times Z$ covering $X \times P$, then there exists a subset $J \subseteq I$ with $\card{J} \le \kappa$ such that $X \times P \subseteq \bigcup_{\alpha \in J} W_\alpha$.
+\end{lemma}
+
+\begin{proof}
+For each $x \in X$ and $p \in P$, choose $\alpha(x, p) \in I$ with $(x, p) \in W_{\alpha(x, p)}$, and pick open neighborhoods $U_{x, p} \subseteq X$ of $x$ and $V_{x, p} \subseteq Z$ of $p$ such that $U_{x, p} \times V_{x, p} \subseteq W_{\alpha(x, p)}$. For each fixed $x \in X$, the open sets $\{V_{x, p} : p \in P\}$ cover the compact set $P$, so there exists a finite set $F_x \subseteq P$ such that $P \subseteq \bigcup_{p \in F_x} V_{x, p}$. Put $U_x = \bigcap_{p \in F_x} U_{x, p}$ and $J_x = \{\alpha(x, p) : p \in F_x\}$. Then $U_x$ is an open neighborhood of $x$, $J_x \subseteq I$ is finite, and $U_x \times P \subseteq \bigcup_{\alpha \in J_x} W_\alpha$.
+
+Since $\{U_x : x \in X\}$ is an open cover of $X$ and $l(X) \le \kappa$, there exists a subset $X_1 \subseteq X$ with $\card{X_1} \le \kappa$ such that $X = \bigcup_{x \in X_1} U_x$. Setting $J = \bigcup_{x \in X_1} J_x$ gives $\card{J} \le \kappa \cdot \aleph_0 = \kappa$ and $X \times P \subseteq \bigcup_{x \in X_1} (U_x \times P) \subseteq \bigcup_{\alpha \in J} W_\alpha$.
+\end{proof}
+
+\begin{proposition}[Switch selection for a fixed label]\label{prop:select-switches}
+Let $X$ and $Y$ be Tychonoff spaces, let $\kappa \ge \aleph_0$ be an infinite cardinal with $l(X) \le \kappa$, let $P \subseteq \beta Y$ be closed and disjoint from $\iota_Y(Y)$, and let $G : \Cp{Y} \to \Cp{X}$ be continuous. Then for every $u, v \in \Cp{Y}$, $k \in \N$, $\delta \in \Q_{>0}$, and $b \in \Q_{>1}$, there exists a family $S(u, v, k, \delta, b) \subseteq C(\beta Y, \I)$ with $\card{S(u, v, k, \delta, b)} \le \kappa$ such that for every $x \in X$ and $p \in P$, some $s \in S(u, v, k, \delta, b)$ falsifies~\eqref{eq:switch-test}.
+\end{proposition}
+
+\begin{proof}
+For each $s \in C(\beta Y, \I)$, define the subset $\mathrm{Bad}(s) \subseteq X \times \beta Y$ by
+\begin{align*}
+  \mathrm{Bad}(s) \;=\; &\bigl\{(x, p) \in X \times \beta Y : s(p) < \delta \;\text{and}\; o_{k, b}(\mathrm{rawBlend}(u, v, s), x) \neq 0\bigr\} \\
+  &\cup \bigl\{(x, p) \in X \times \beta Y : 1 - s(p) < \delta \;\text{and}\; o_{k, b}(\mathrm{rawBlend}(u, v, s), x) \neq 1\bigr\}.
+\end{align*}
+Because $s : \beta Y \to \I$ and $x \mapsto o_{k, b}(\mathrm{rawBlend}(u, v, s), x)$ are continuous, each $\mathrm{Bad}(s)$ is open in $X \times \beta Y$. By \cref{lem:point-bad}, the family $\{\mathrm{Bad}(s) : s \in C(\beta Y, \I)\}$ covers $X \times P$. Since $P$ is closed in $\beta Y$ (hence compact) and $l(X) \le \kappa$, \cref{lem:product-cover} provides a subfamily $S(u, v, k, \delta, b) \subseteq C(\beta Y, \I)$ of cardinality at most $\kappa$ such that $X \times P \subseteq \bigcup_{s \in S(u, v, k, \delta, b)} \mathrm{Bad}(s)$. By definition of $\mathrm{Bad}(s)$, any $s$ with $(x, p) \in \mathrm{Bad}(s)$ falsifies~\eqref{eq:switch-test}.
+\end{proof}
+
+\section{Compatible coordinate families and reverse pivot hits}
+
+Fix a strictly increasing homeomorphism $\psi : \R \xrightarrow{\sim} (-1, 1)$, such as $\psi(r) = r/(1 + |r|)$. For any Tychonoff space $Z$, define the following operations relating $\Cp{Z}$ and $C(\beta Z, \R)$:
+\begin{itemize}
+  \item for $g \in C(\beta Z, \R)$, its restriction $\mathrm{res}(g) = g \circ \iota_Z \in \Cp{Z}$;
+  \item for $f \in \Cp{Z}$, the unique continuous extension $\mathrm{lift}(f) \in C(\beta Z, \R)$ of $\psi \circ f : Z \to [-1, 1]$, satisfying $\mathrm{lift}(f)(\iota_Z(z)) = \psi(f(z))$ for all $z \in Z$;
+  \item for $f \in \Cp{Z}$ and $a, b \in \Q$, the unique continuous extension $\mathrm{thr}_{a, b}(f) \in C(\beta Z, \I) \subseteq C(\beta Z, \R)$ of $\mathrm{clip}_{a, b} \circ f : Z \to \I$, satisfying $\mathrm{thr}_{a, b}(f)(\iota_Z(z)) = \mathrm{clip}_{a, b}(f(z))$ for all $z \in Z$.
+\end{itemize}
+
+\begin{definition}[Compatible coordinate pair]\label{def:compatible}
+For a Tychonoff space $Z$, a pair $(A, C)$ with $A \subseteq \Cp{Z}$ and $C \subseteq C(\beta Z, \R)$ is \emph{compatible} if:
+\begin{enumerate}[label=(\roman*)]
+  \item both $A$ and $C$ contain all rational constant functions and are closed under pointwise $+$, $\cdot$, $-$, $\min$, $\max$, $|\cdot|$, and $\mathrm{clip}_{a, b}$ for all $a, b \in \Q$;
+  \item $\mathrm{res}(C) \subseteq A$, $\mathrm{lift}(A) \subseteq C$, and $\mathrm{thr}_{a, b}(A) \subseteq C$ for all $a, b \in \Q$.
+\end{enumerate}
+\end{definition}
+
+Let $(A, C)$ be a compatible pair on $Z$, and set $Z_0 = \mathrm{eval}_C(\iota_Z(Z)) \subseteq \mathrm{Image}(C)$ with surjection $q_Z = \mathrm{eval}_C \circ \iota_Z : Z \to Z_0$. For any $f \in A$, we have $\mathrm{lift}(f) \in C$; if $q_Z(z) = q_Z(z')$, then $\psi(f(z)) = \mathrm{lift}(f)(\iota_Z(z)) = \mathrm{lift}(f)(\iota_Z(z')) = \psi(f(z'))$, so $f(z) = f(z')$ by injectivity of $\psi$. Thus each $f \in A$ induces a well-defined reading $\hat{f} : Z_0 \to \R$ satisfying $\hat{f}(q_Z(z)) = f(z)$ for all $z \in Z$.
+
+Next, set $I_C = C \times \{\pm 1\} \times \{(a, c) \in \Q^2 : a < c\}$. For each $\alpha = (h, \sigma, a, c) \in I_C$, define the continuous coordinate switch $s_\alpha : \mathrm{Image}(C) \to \I$ by
+\[
+  s_\alpha(w) \;=\; \mathrm{clip}_{a, c}(\sigma\,w_h) \qquad (w \in \mathrm{Image}(C)).
+\]
+For any distinct $w, w' \in \mathrm{Image}(C)$, some coordinate $h \in C$ separates them, so there exists $\sigma \in \{\pm 1\}$ with $\sigma w_h < \sigma w'_h$; picking rationals $a, c$ with $\sigma w_h < a < c < \sigma w'_h$ yields $\alpha = (h, \sigma, a, c) \in I_C$ with $s_\alpha(w) = 0$ and $s_\alpha(w') = 1$. Moreover, $s_\alpha \circ q_Z = \mathrm{res}(\mathrm{clip}_{a, c}(\sigma h)) \in A$ by compatibility of $(A, C)$, so for any $u, v \in A$ and $\alpha \in I_C$ the blended function
+\[
+  \mathrm{blend}_C(u, v, \alpha) \;=\; (1 - s_\alpha \circ q_Z)\,u + (s_\alpha \circ q_Z)\,v
+\]
+belongs to $A$ and satisfies $\widehat{\mathrm{blend}_C(u, v, \alpha)}(p) = (1 - s_\alpha(p))\,\hat{u}(p) + s_\alpha(p)\,\hat{v}(p)$ for all $p \in Z_0$.
+
+\begin{lemma}[Single-point editing]\label{lem:single-point-editing}
+Let $(A, C)$ be a compatible pair on a Tychonoff space $Z$. For any $u_0, w_0 \in A$, any $p \in Z_0$, and any finite set $T \subseteq Z_0$, there exists $u \in A$ such that $\hat{u}(p) = \hat{u}_0(p)$ and $\hat{u}(t) = \hat{w}_0(t)$ for all $t \in T \setminus \{p\}$.
+\end{lemma}
+
+\begin{proof}
+We induct on $\card{T}$. For $T = \emptyset$, take $u = u_0$. For the inductive step, write $T = T' \cup \{t\}$ with $t \notin T'$, and let $u' \in A$ satisfy $\hat{u}'(p) = \hat{u}_0(p)$ and $\hat{u}'(r) = \hat{w}_0(r)$ for all $r \in T' \setminus \{p\}$. If $t = p$, then $u = u'$ already works. Otherwise $t \neq p$ in $\mathrm{Image}(C)$, so there exists $\alpha \in I_C$ with $s_\alpha(p) = 0$ and $s_\alpha(t) = 1$. Setting $u = \mathrm{blend}_C(u', w_0, \alpha) \in A$ gives $\hat{u}(p) = \hat{u}'(p) = \hat{u}_0(p)$, $\hat{u}(t) = \hat{w}_0(t)$, and for every $r \in T' \setminus \{p\}$, $\hat{u}(r) = (1 - s_\alpha(r))\,\hat{w}_0(r) + s_\alpha(r)\,\hat{w}_0(r) = \hat{w}_0(r)$.
+\end{proof}
+
+Now let $e : \Cp{X} \xrightarrow{\sim} \Cp{Y}$ be a homeomorphism with inverse $G = e^{-1}$, let $\kappa \ge \aleph_0$ with $l(X) \le \kappa$, and let $P \subseteq \beta Y$ be closed and disjoint from $\iota_Y(Y)$. For each $u, v \in \Cp{Y}$, $k \in \N$, $\delta \in \Q_{>0}$, and $b \in \Q_{>1}$, fix a switch family $S(u, v, k, \delta, b) \subseteq C(\beta Y, \I)$ of cardinality at most $\kappa$ given by \cref{prop:select-switches} (applied to $G = e^{-1}$). Identifying $C(\beta Y, \I)$ with a subset of $C(\beta Y, \R)$, define
+\[
+  W(u, v) \;=\; \bigcup_{k \in \N}\,\bigcup_{\delta \in \Q_{>0}}\,\bigcup_{b \in \Q_{>1}} S(u, v, k, \delta, b) \;\subseteq\; C(\beta Y, \R).
+\]
+Since $\N \times \Q_{>0} \times \Q_{>1}$ is countable and $\kappa \ge \aleph_0$, we have $\card{W(u, v)} \le \aleph_0 \cdot \kappa = \kappa$.
+
+\begin{lemma}[Closure under selected switches]\label{lem:witness-families}
+Under the hypotheses above, there exist subsets $A \subseteq \Cp{X}$, $B \subseteq \Cp{Y}$, $C \subseteq C(\beta X, \R)$, and $D \subseteq C(\beta Y, \R)$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $\card{D} \le \kappa$;
+  \item $(A, C)$ and $(B, D)$ are compatible pairs on $X$ and $Y$, respectively;
+  \item $e(A) = B$;
+  \item for all $u, v \in B$, we have $W(u, v) \subseteq D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Construct increasing sequences $A_m \subseteq \Cp{X}$, $B_m \subseteq \Cp{Y}$, $C_m \subseteq C(\beta X, \R)$, and $D_m \subseteq C(\beta Y, \R)$ ($m \in \N$) by setting $A_0 = B_0 = C_0 = D_0 = \emptyset$, and forming stage $m + 1$ from stage $m$ by adjoining:
+\begin{itemize}
+  \item all rational constant functions, and all outputs of pointwise $+$, $\cdot$, $-$, $\min$, $\max$, $|\cdot|$, and $\mathrm{clip}_{a, b}$ ($a, b \in \Q$) applied to elements of $A_m$ (into $A_{m+1}$), $B_m$ (into $B_{m+1}$), $C_m$ (into $C_{m+1}$), and $D_m$ (into $D_{m+1}$);
+  \item $\mathrm{res}(g)$ for $g \in C_m$ (into $A_{m+1}$) and for $g \in D_m$ (into $B_{m+1}$);
+  \item $\mathrm{lift}(f)$ and $\mathrm{thr}_{a, b}(f)$ ($a, b \in \Q$) for $f \in A_m$ (into $C_{m+1}$) and for $f \in B_m$ (into $D_{m+1}$);
+  \item $e^{-1}(g)$ for $g \in B_m$ (into $A_{m+1}$) and $e(f)$ for $f \in A_m$ (into $B_{m+1}$);
+  \item $\bigcup_{u, v \in B_m} W(u, v)$ (into $D_{m+1}$).
+\end{itemize}
+By induction on $m$, each of $A_m, B_m, C_m, D_m$ has cardinality at most $\kappa$: at stage $m + 1$, closing a set of size at most $\kappa$ under countably many finitary operations adds at most $\aleph_0 \cdot \kappa = \kappa$ elements, and $\bigcup_{u, v \in B_m} W(u, v)$ is a union of at most $\kappa^2 = \kappa$ sets of size at most $\kappa$, hence has cardinality at most $\kappa$.
+
+Set $A = \bigcup_{m \in \N} A_m$, $B = \bigcup_{m \in \N} B_m$, $C = \bigcup_{m \in \N} C_m$, and $D = \bigcup_{m \in \N} D_m$. Then $\card{D} \le \aleph_0 \cdot \kappa = \kappa$, proving~(i). Since the sequences are increasing, any finite tuple of elements from $A$, $B$, $C$, or $D$ appears at a common stage $m$, so all closure operations take place by stage $m + 1$; this immediately gives~(ii) and~(iii). Similarly, if $u, v \in B$, then $u, v \in B_m$ for some $m \in \N$, whence $W(u, v) \subseteq D_{m+1} \subseteq D$, establishing~(iv).
+\end{proof}
+
+Finally, we show that in any compatible pair of coordinate models linked by $e : \Cp{X} \xrightarrow{\sim} \Cp{Y}$, every actual point $y \in Y$ realizes a reverse pivot label at some actual point $x \in X$.
+
+\begin{lemma}[Reverse pivot hits at actual points]\label{lem:reverse-hit}
+Let $X$ and $Y$ be Tychonoff spaces with a homeomorphism $e : \Cp{X} \xrightarrow{\sim} \Cp{Y}$ and inverse $G = e^{-1}$. Let $(A, C)$ and $(B, D)$ be compatible pairs on $X$ and $Y$ with $e(A) = B$. Then for every $y \in Y$, there exist $x \in X$, $u, v \in B$, $k \in \N$, $\delta \in \Q_{>0}$, and $b \in \Q_{>1}$ such that for every $\beta \in I_D$,
+\begin{equation}\label{eq:reverse-hit}
+  \begin{aligned}
+    t_\beta(q_Y(y)) < \delta &\implies o_{k, b}(\mathrm{blend}_D(u, v, \beta), x) = 0, \\
+    1 - t_\beta(q_Y(y)) < \delta &\implies o_{k, b}(\mathrm{blend}_D(u, v, \beta), x) = 1,
+  \end{aligned}
+\end{equation}
+where $t_\beta : \mathrm{Image}(D) \to \I$ is the coordinate switch indexed by $\beta \in I_D$ and $q_Y = \mathrm{eval}_D \circ \iota_Y : Y \to Y_0$.
+\end{lemma}
+
+\begin{proof}
+Fix $y \in Y$. Put $X_0 = \mathrm{eval}_C(\iota_X(X))$, $q_X = \mathrm{eval}_C \circ \iota_X : X \to X_0$, and $Y_0 = \mathrm{eval}_D(\iota_Y(Y))$. Because $e(A) = B$ and $0 \in B$, we have $G(0) \in A$ and $e(G(0)) = 0$.
+
+By continuity of $f \mapsto |e(f)(y)|$ on $\Cp{X}$ at $G(0)$, there exist a finite set $F \subseteq X$ and $d > 0$ such that every $f \in \Cp{X}$ satisfying $|f(x) - G(0)(x)| < d$ for all $x \in F$ also satisfies $|e(f)(y)| < 1$. Choose $k \in \N$ with $1/(k + 1) < d$, and set $S_0 = q_X(F) \subseteq X_0$. Since $\hat{f}(q_X(x)) = f(x)$ for all $f \in A$ and $x \in X$, every $f \in A$ satisfying $|\hat{f}(p) - \widehat{G(0)}(p)| < 1/(k + 1)$ for all $p \in S_0$ satisfies $|e(f)(y)| \le 1$.
+
+Define $F_k : \Cp{Y} \to \Cp{X}$ by $F_k(g) = (k + 2)\,(G(g) - G(0))$, so that $F_k(0) = 0$ and $o_{k, b}(g, x) = \mathrm{clip}_{1, b}(|F_k(g)(x)|)$. For each $p \in S_0$, pick a representative $x_p \in X$ with $q_X(x_p) = p$. By continuity of $g \mapsto |F_k(g)(x_p)|$ on $\Cp{Y}$ at $0$, there exist a finite set $E_p \subseteq Y$ and $r_p > 0$ such that $|g(z)| < r_p$ for all $z \in E_p$ implies $|F_k(g)(x_p)| < 1$. Hence $q_Y(E_p) \subseteq Y_0$ is a finite set such that every $g \in B$ with $|\hat{g}(q)| < r_p$ for all $q \in q_Y(E_p)$ satisfies $|F_k(g)(x_p)| \le 1$. Choose a finite subset $T_0(p) \subseteq Y_0$ of minimum cardinality with this same property:
+\[
+  \forall g \in B,\quad \bigl(\forall q \in T_0(p),\; |\hat{g}(q)| < r_p\bigr) \implies |F_k(g)(x_p)| \le 1.
+\]
+
+Set $T = \bigcup_{p \in S_0} T_0(p) \subseteq Y_0$, which is finite. We claim that $q_Y(y) \in T$. Suppose towards a contradiction that $q_Y(y) \notin T$. Applying \cref{lem:single-point-editing} on $(B, D)$ to the rational constant functions $2, 0 \in B$, the point $q_Y(y) \in Y_0$, and the finite set $T$ yields $g \in B$ with $\hat{g}(q_Y(y)) = 2$ and $\hat{g}(q) = 0$ for all $q \in T$. For every $p \in S_0$, we have $|\hat{g}(q)| = 0 < r_p$ for all $q \in T_0(p)$, so $|F_k(g)(x_p)| \le 1$, which means
+\[
+  |\widehat{G(g)}(p) - \widehat{G(0)}(p)| \;=\; |G(g)(x_p) - G(0)(x_p)| \;\le\; \frac{1}{k + 2} \;<\; \frac{1}{k + 1}.
+\]
+Because $G(g) \in A$ and this holds for every $p \in S_0$, our forward control condition yields $|e(G(g))(y)| \le 1$, contradicting $e(G(g))(y) = g(y) = \hat{g}(q_Y(y)) = 2$.
+
+Thus there exists $p \in S_0$ such that $q_Y(y) \in T_0(p)$. Set $x = x_p \in X$. By minimality of $\card{T_0(p)}$, the proper subset $T_0(p) \setminus \{q_Y(y)\}$ fails the control condition, so there exists $v \in B$ such that $|\hat{v}(q)| < r_p$ for all $q \in T_0(p) \setminus \{q_Y(y)\}$ and $|F_k(v)(x)| > 1$. Pick $b \in \Q$ with $1 < b < |F_k(v)(x)|$. By continuity of $g \mapsto |F_k(g)(x)|$ on $\Cp{Y}$ at $v$, there exist a finite set $E' \subseteq Y$ and $\eta > 0$ such that $|g(z) - v(z)| < \eta$ for all $z \in E'$ implies $|F_k(g)(x)| > b$; setting $U_0 = q_Y(E') \subseteq Y_0$, every $g \in B$ with $|\hat{g}(q) - \hat{v}(q)| < \eta$ for all $q \in U_0$ satisfies $|F_k(g)(x)| > b$.
+
+Applying \cref{lem:single-point-editing} on $(B, D)$ to $0, v \in B$, the point $q_Y(y)$, and the finite set $T_0(p) \cup U_0$ yields $u \in B$ with $\hat{u}(q_Y(y)) = 0$ and $\hat{u}(q) = \hat{v}(q)$ for all $q \in (T_0(p) \cup U_0) \setminus \{q_Y(y)\}$. Choose $\delta \in \Q_{>0}$ such that
+\[
+  \delta\,|\hat{v}(q_Y(y))| \;<\; \min(r_p, \eta).
+\]
+Now fix any $\beta \in I_D$ and set $m = \mathrm{blend}_D(u, v, \beta) \in B$. For every $q \in (T_0(p) \cup U_0) \setminus \{q_Y(y)\}$, we have $\hat{u}(q) = \hat{v}(q)$ and therefore $\hat{m}(q) = \hat{v}(q)$. At $q_Y(y)$, since $\hat{u}(q_Y(y)) = 0$, we have $\hat{m}(q_Y(y)) = t_\beta(q_Y(y))\,\hat{v}(q_Y(y))$ and $\hat{m}(q_Y(y)) - \hat{v}(q_Y(y)) = -(1 - t_\beta(q_Y(y)))\,\hat{v}(q_Y(y))$.
+\begin{itemize}
+  \item If $t_\beta(q_Y(y)) < \delta$, then $|\hat{m}(q_Y(y))| = t_\beta(q_Y(y))\,|\hat{v}(q_Y(y))| \le \delta\,|\hat{v}(q_Y(y))| < r_p$, while $|\hat{m}(q)| = |\hat{v}(q)| < r_p$ for all $q \in T_0(p) \setminus \{q_Y(y)\}$. By the control property of $T_0(p)$, $|F_k(m)(x)| \le 1$, so $o_{k, b}(m, x) = \mathrm{clip}_{1, b}(|F_k(m)(x)|) = 0$.
+  \item If $1 - t_\beta(q_Y(y)) < \delta$, then $|\hat{m}(q_Y(y)) - \hat{v}(q_Y(y))| = (1 - t_\beta(q_Y(y)))\,|\hat{v}(q_Y(y))| \le \delta\,|\hat{v}(q_Y(y))| < \eta$, while $|\hat{m}(q) - \hat{v}(q)| = 0 < \eta$ for all $q \in U_0 \setminus \{q_Y(y)\}$. By the choice of $(U_0, \eta)$, $|F_k(m)(x)| > b$, so $o_{k, b}(m, x) = \mathrm{clip}_{1, b}(|F_k(m)(x)|) = 1$.
+\end{itemize}
+This establishes~\eqref{eq:reverse-hit}.
+\end{proof}
+
+\section{Proof of the main theorem}
+
+\begin{proof}[Proof of \cref{thm:lindelof-transfer}]
+Let $e : \Cp{X} \xrightarrow{\sim} \Cp{Y}$ be a homeomorphism with inverse $G = e^{-1}$, and assume $l(X) \le \kappa$ for an infinite cardinal $\kappa \ge \aleph_0$. By \cref{lem:remainder-separation}, it suffices to show that for every closed set $P \subseteq \beta Y$ disjoint from $\iota_Y(Y)$, there exists $D \subseteq C(\beta Y, \R)$ with $\card{D} \le \kappa$ such that $\mathrm{eval}_D(\iota_Y(y)) \neq \mathrm{eval}_D(p)$ for all $y \in Y$ and $p \in P$.
+
+Fix such a closed set $P \subseteq \beta Y \setminus \iota_Y(Y)$, and apply \cref{lem:witness-families} to obtain $A \subseteq \Cp{X}$, $B \subseteq \Cp{Y}$, $C \subseteq C(\beta X, \R)$, and $D \subseteq C(\beta Y, \R)$ with $\card{D} \le \kappa$, $(A, C)$ and $(B, D)$ compatible, $e(A) = B$, and $W(u, v) \subseteq D$ for all $u, v \in B$.
+
+Suppose towards a contradiction that $\mathrm{eval}_D(\iota_Y(y)) = \mathrm{eval}_D(p)$ for some $y \in Y$ and $p \in P$. By \cref{lem:reverse-hit}, there exist $x \in X$, $u, v \in B$, $k \in \N$, $\delta \in \Q_{>0}$, and $b \in \Q_{>1}$ such that~\eqref{eq:reverse-hit} holds for every $\beta \in I_D$. By \cref{prop:select-switches}, there exists a switch $s \in S(u, v, k, \delta, b)$ falsifying~\eqref{eq:switch-test} at $(x, p)$. Since $u, v \in B$, we have $s \in S(u, v, k, \delta, b) \subseteq W(u, v) \subseteq D$.
+
+Consider the switch index $\beta = (s, +1, 0, 1) \in I_D$. Because $s$ takes values in $\I$, we have $\mathrm{clip}_{0, 1}(s(z)) = s(z)$ for every $z \in \beta Y$, whence
+\[
+  t_\beta(\mathrm{eval}_D(z)) \;=\; \mathrm{clip}_{0, 1}(s(z)) \;=\; s(z) \qquad (z \in \beta Y).
+\]
+In particular, $\mathrm{blend}_D(u, v, \beta) = \mathrm{rawBlend}(u, v, s)$, and our assumption $\mathrm{eval}_D(\iota_Y(y)) = \mathrm{eval}_D(p)$ gives
+\[
+  t_\beta(q_Y(y)) \;=\; t_\beta(\mathrm{eval}_D(\iota_Y(y))) \;=\; t_\beta(\mathrm{eval}_D(p)) \;=\; s(p).
+\]
+Substituting these identities into~\eqref{eq:reverse-hit} shows that~\eqref{eq:switch-test} holds for $s$ at $(x, p)$, contradicting the choice of $s$. Therefore $\mathrm{eval}_D(\iota_Y(y)) \neq \mathrm{eval}_D(p)$ for all $y \in Y$ and $p \in P$, and \cref{lem:remainder-separation} yields $l(Y) \le \kappa$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:lindelof-invariance}]
+For~(i), put $\kappa_X = \max(\aleph_0, l(X))$ and $\kappa_Y = \max(\aleph_0, l(Y))$. Since $\kappa_X \ge \aleph_0$ and $l(X) \le \kappa_X$, \cref{thm:lindelof-transfer} gives $l(Y) \le \kappa_X$, hence $\kappa_Y \le \kappa_X$. Applying \cref{thm:lindelof-transfer} to the inverse homeomorphism $\Cp{Y} \xrightarrow{\sim} \Cp{X}$ gives $\kappa_X \le \kappa_Y$, so $\kappa_X = \kappa_Y$. Part~(ii) is the special case $\kappa = \aleph_0$ of \cref{thm:lindelof-transfer} applied in both directions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Arhangelskii1992}
+A.\ V.\ Arhangel'skii, \emph{Topological Function Spaces}, Mathematics and its Applications, vol.~78, Kluwer Academic Publishers, Dordrecht, 1992.
+
+\bibitem{Bouziad2001}
+A.\ Bouziad, \emph{Le degr\'e de Lindel\"of est $l$-invariant}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{129} (2001), no.~3, 913--919.
+
+\bibitem{HartNagataVaughan2004}
+K.\ P.\ Hart, J.\ Nagata, and J.\ E.\ Vaughan (eds.), \emph{Encyclopedia of General Topology}, Elsevier, Amsterdam, 2004.
+
+\bibitem{Okunev2011}
+O.\ G.\ Okunev, \emph{A relation between spaces implied by their $t$-equivalence}, Topology Appl.\ \textbf{158} (2011), no.~16, 2158--2164.
+
+\bibitem{Tkachuk2016}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Functional Equivalencies}, Problem Books in Mathematics, Springer, Cham, 2016.
+
+\bibitem{Velichko1998}
+N.\ V.\ Velichko, \emph{The Lindel\"of property is $l$-invariant}, Topology Appl.\ \textbf{89} (1998), 277--283.
+\end{thebibliography}
+
+\end{document}

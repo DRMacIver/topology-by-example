@@ -1,0 +1,336 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Comp}{\mathbf{Comp}}
+\newcommand{\Exp}{\exp}
+\newcommand{\pr}{\operatorname{pr}}
+
+\title[A Normal Bicommutative Functor That Is Not Open]{Shchepin's Problem: A Normal Bicommutative Functor on Compacta That Is Not Open}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (Lean~4 proof reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+For every finite nonempty label set $D$, we define a covariant endofunctor $F_D$ on the category $\Comp$ of compact Hausdorff spaces by assigning to each compact Hausdorff space $X$ the closed subspace of $\Exp(X)^D \times X^{\N}$ consisting of tuples of nonempty compact subsets $(K_d)_{d \in D}$ together with a sequence $(x_n)_{n \in \N}$ of marked points lying in $\bigcap_{d \in D} K_d$, with continuous maps acting by direct images on compact sets and coordinatewise on marks. We prove in $\ZFC$ that every $F_D$ is a normal bicommutative functor in Shchepin's sense. When $|D| = 2$, the functor $F_2$ fails to preserve the openness of the quotient map from a three-point discrete space onto a two-point discrete space, answering in the negative Shchepin's problem of whether every normal bicommutative functor on $\Comp$ is open. When $|D| = 1$, the functor $F_1$ is normal, bicommutative, and open, yet fails to preserve the openness of the characteristic map of the pullback square of two copies of a two-point discrete space over a point, answering in the negative the question of Radul and Zarichnyi on whether every normal open functor on $\Comp$ is open-bicommutative.
+\end{abstract}
+\JournalMasthead{TBE-J-00031}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (Lean~4 proof reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0587} and \TbeOp{3044}. Article page: \url{https://topologybyexample.com/journal/00031/}. CC BY 4.0.}
+
+\section{Introduction}
+
+In his foundational paper on functors and uncountable powers of compacta~\cite{Shchepin1981}, E.\ V.\ Shchepin introduced the class of \emph{normal functors} on the category $\Comp$ of compact Hausdorff spaces and continuous maps, unifying the behaviour of the Vietoris hyperspace functor $\Exp$, the Radon probability measure functor $P$, the superextension functor $\lambda$, and power functors; comprehensive expositions appear in~\cite{Fedorchuk1991,Chigogidze1996,TZ1999}.
+
+A central theme of Shchepin's theory is the interaction between categorical preservation properties and topological openness. A covariant endofunctor $F : \Comp \to \Comp$ is called \emph{open} if it sends every continuous open surjection $f : X \to Y$ to an open map $F(f) : F(X) \to F(Y)$. A commutative square in $\Comp$,
+\begin{equation}\label{eq:square}
+  h \circ f \;=\; u \circ g \qquad (f : X \to Y,\; g : X \to Z,\; h : Y \to T,\; u : Z \to T),
+\end{equation}
+determines a continuous \emph{characteristic map}
+\[
+  \chi : X \longrightarrow P \;=\; \{(y, z) \in Y \times Z : h(y) = u(z)\}, \qquad \chi(x) \;=\; (f(x), g(x)),
+\]
+into the pullback $P \subseteq Y \times Z$. The square~\eqref{eq:square} is \emph{bicommutative} if $\chi$ is surjective, and \emph{open-bicommutative} if $\chi$ is both surjective and open. A functor $F$ on $\Comp$ is \emph{bicommutative} (respectively, \emph{open-bicommutative}) if it maps every bicommutative (respectively, open-bicommutative) square in $\Comp$ to a square of the same kind. Open-multicommutativity for general diagrams was introduced and studied for measure-theoretic functors by Kozhan and Zarichnyi~\cite{KZ2004a,KZ2004b}; related preservation properties for skeletal maps were studied in~\cite{BKM2012}.
+
+Shchepin showed that every normal open functor on $\Comp$ is bicommutative~\cite{Shchepin1981}, and asked whether the converse holds. In \emph{Problems from the Lviv topological seminar}~\cite[Ch.~60, \S 5, p.~664]{BBGRZ2007}, Banakh, Bokalo, Guran, Radul, and Zarichnyi recorded two consecutive open problems:
+\begin{itemize}
+  \item \emph{Question~5.1} (Shchepin; \TbeOp{0587}): Is every normal bicommutative functor on $\Comp$ an open functor?
+  \item \emph{Question~5.2} (Radul and Zarichnyi; \TbeOp{3044}): Is every normal open functor on $\Comp$ necessarily open-bicommutative?
+\end{itemize}
+
+In this paper we answer both questions in the negative in $\ZFC$ via a single family of elementary functors $F_D$ indexed by a finite nonempty set $D$.
+
+\begin{theorem}\label{thm:main}
+For every finite nonempty set $D$, the functor $F_D : \Comp \to \Comp$ of $D$-indexed families of nonempty compact subsets sharing a sequence of marked points is normal and bicommutative. Moreover:
+\begin{enumerate}[label=(\roman*)]
+  \item For $|D| = 2$, the functor $F_2$ is not open. In particular, not every normal bicommutative functor on $\Comp$ is open (answering \TbeOp{0587} in the negative).
+  \item For $|D| = 1$, the functor $F_1$ is open, yet not open-bicommutative. In particular, not every normal open functor on $\Comp$ is open-bicommutative (answering \TbeOp{3044} in the negative).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Literature status]
+A classical criterion in Shchepin's theory states that a normal functor is open if and only if it is bicommutative and preserves openness of surjections between finite discrete spaces~\cite{Shchepin1981,TZ1999}. Accordingly, any counterexample to Question~5.1 must already fail openness on a map between finite spaces, as $F_2$ does on a three-to-two surjection. Literature searches through 2026 covering~\cite{Shchepin1981,Fedorchuk1991,Chigogidze1996,TZ1999,KZ2004a,KZ2004b,BBGRZ2007,BKM2012} and subsequent work located no prior published counterexample to either Question~5.1 or Question~5.2. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Preliminaries and the functor family \texorpdfstring{$F_D$}{FD}}
+
+Recall that the \emph{weight} $w(X)$ of a topological space $X$ is the least cardinality of a basis for its topology. A covariant endofunctor $F : \Comp \to \Comp$ (sending compact Hausdorff spaces to compact Hausdorff spaces, continuous maps to continuous maps, and preserving identities and compositions) is \emph{normal} in Shchepin's sense~\cite{Shchepin1981} if it satisfies the following seven conditions:
+\begin{enumerate}[label=(N\arabic*)]
+  \item \emph{Preservation of embeddings:} If $f : X \to Y$ is a topological embedding, then $F(f) : F(X) \to F(Y)$ is a topological embedding.
+  \item \emph{Preservation of surjections:} If $f : X \to Y$ is a continuous surjection, then $F(f) : F(X) \to F(Y)$ is surjective.
+  \item \emph{Preservation of weight:} $w(F(X)) = w(X)$ for every infinite compact Hausdorff space $X$.
+  \item \emph{Preservation of singletons, empty space, and nonemptiness:} If $|X| \le 1$, then $|F(X)| \le 1$; $F(\emptyset) = \emptyset$; and if $X \neq \emptyset$, then $F(X) \neq \emptyset$.
+  \item \emph{Preservation of intersections:} Identifying $F(A)$ for a closed subspace $A \subseteq X$ with the image of $F(\iota_A) : F(A) \to F(X)$ under the inclusion $\iota_A : A \hookrightarrow X$, we have $F\bigl(\bigcap_{i \in I} A_i\bigr) = \bigcap_{i \in I} F(A_i)$ for every family $\{A_i\}_{i \in I}$ of closed subsets of $X$.
+  \item \emph{Preservation of preimages:} For every continuous map $f : X \to Y$ in $\Comp$ and every closed subset $A \subseteq Y$, we have $F(f^{-1}(A)) = F(f)^{-1}(F(A))$ as subsets of $F(X)$.
+  \item \emph{Continuity (preservation of directed inverse limits):} For every directed inverse system $\mathcal{S} = (X_i, p_{ij}, I)$ in $\Comp$ (where $I$ is a directed preorder and $p_{ij} : X_j \to X_i$ for $i \le j$ are continuous bonding maps with $p_{ii} = \mathrm{id}_{X_i}$ and $p_{ij} \circ p_{jk} = p_{ik}$ for $i \le j \le k$), let $L = \varprojlim \mathcal{S} = \{x \in \prod_{i \in I} X_i : \forall i \le j,\; p_{ij}(x_j) = x_i\}$ with projections $\pi_i : L \to X_i$. Then the map
+  \[
+    \Phi : F(L) \longrightarrow \prod_{i \in I} F(X_i), \qquad z \longmapsto \bigl(F(\pi_i)(z)\bigr)_{i \in I},
+  \]
+  is a topological embedding whose image is $\{y \in \prod_{i \in I} F(X_i) : \forall i \le j,\; F(p_{ij})(y_j) = y_i\}$.
+\end{enumerate}
+
+For a compact Hausdorff space $X$, let $\Exp(X)$ denote the Vietoris hyperspace of all nonempty compact subsets of $X$. Its topology is generated by the subbasic open sets
+\[
+  U^+ \;=\; \{K \in \Exp(X) : K \subseteq U\} \qquad\text{and}\qquad U^- \;=\; \{K \in \Exp(X) : K \cap U \neq \emptyset\}
+\]
+for open $U \subseteq X$. Equivalently, a basis for $\Exp(X)$ is formed by the sets
+\[
+  \langle U_1, \dots, U_m \rangle \;=\; \Bigl\{K \in \Exp(X) : K \subseteq \bigcup_{k=1}^m U_k \text{ and } K \cap U_k \neq \emptyset \text{ for } 1 \le k \le m\Bigr\}
+\]
+as $\{U_1, \dots, U_m\}$ ranges over finite nonempty families of open subsets of $X$; if $\mathcal{B}$ is a basis for $X$, the sets $\langle U_1, \dots, U_m \rangle$ with $U_1, \dots, U_m \in \mathcal{B}$ form a basis for $\Exp(X)$. When $X$ is compact Hausdorff, so is $\Exp(X)$, and every continuous map $f : X \to Y$ induces a continuous map $\Exp(f) : \Exp(X) \to \Exp(Y)$ given by $K \mapsto f(K)$.
+
+\begin{construction}\label{con:FD}
+Let $D$ be a finite nonempty set, and let $\N = \{0, 1, 2, \dots\}$. For each compact Hausdorff space $X$, define
+\[
+  F_D(X) \;=\; \bigl\{\bigl((K_d)_{d \in D},\, (x_n)_{n \in \N}\bigr) \in \Exp(X)^D \times X^{\N} : x_n \in K_d \text{ for all } d \in D,\; n \in \N\bigr\},
+\]
+equipped with the subspace topology inherited from the product $\Exp(X)^D \times X^{\N}$. For a continuous map $f : X \to Y$ in $\Comp$, define $F_D(f) : F_D(X) \to F_D(Y)$ by
+\[
+  F_D(f)\bigl((K_d)_{d \in D},\, (x_n)_{n \in \N}\bigr) \;=\; \bigl((f(K_d))_{d \in D},\, (f(x_n))_{n \in \N}\bigr).
+\]
+We write $F_1$ for $F_{\{0\}}$ and $F_2$ for $F_{\{0,1\}}$.
+\end{construction}
+
+\begin{lemma}\label{lem:functor}
+For every finite nonempty set $D$, \cref{con:FD} defines a covariant endofunctor $F_D : \Comp \to \Comp$.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be a compact Hausdorff space. First observe that the incidence relation $R = \{(x, K) \in X \times \Exp(X) : x \in K\}$ is closed in $X \times \Exp(X)$: if $(x, K) \notin R$, then $x \notin K$; since $K$ is compact and $X$ is Hausdorff, there exist disjoint open sets $U, V \subseteq X$ with $x \in U$ and $K \subseteq V$, and $U \times V^+$ is an open neighbourhood of $(x, K)$ disjoint from $R$. For each $d \in D$ and $n \in \N$, the set $\{((K_i)_{i \in D}, (x_k)_{k \in \N}) : x_n \in K_d\}$ is the preimage of $R$ under the continuous projection $((K_i), (x_k)) \mapsto (x_n, K_d)$, hence closed. Intersecting over all $d \in D$ and $n \in \N$ shows that $F_D(X)$ is a closed subspace of the compact Hausdorff space $\Exp(X)^D \times X^{\N}$, so $F_D(X)$ is compact Hausdorff.
+
+If $f : X \to Y$ is continuous and $((K_d), (x_n)) \in F_D(X)$, then $f(K_d) \in \Exp(Y)$ and $f(x_n) \in f(K_d)$ for all $d, n$, so $F_D(f)$ is well-defined. Because $\Exp(f)$ and $f$ are continuous, every coordinate of $F_D(f)$ is continuous, whence $F_D(f)$ is continuous. Finally, $F_D(\mathrm{id}_X) = \mathrm{id}_{F_D(X)}$ and $F_D(g \circ f) = F_D(g) \circ F_D(f)$ hold directly from $(g \circ f)(K) = g(f(K))$.
+\end{proof}
+
+\section{Normality and bicommutativity of \texorpdfstring{$F_D$}{FD}}
+
+We verify all seven normality axioms and bicommutativity for every finite nonempty label set $D$.
+
+\begin{lemma}[Image characterisation]\label{lem:image}
+Let $D$ be finite and nonempty, and let $f : X \to Y$ be a continuous map in $\Comp$. An element $w = ((L_d)_{d \in D}, (y_n)_{n \in \N}) \in F_D(Y)$ lies in $F_D(f)(F_D(X))$ if and only if $L_d \subseteq f(X)$ for every $d \in D$.
+\end{lemma}
+
+\begin{proof}
+If $w = F_D(f)((K_d), (x_n))$, then $L_d = f(K_d) \subseteq f(X)$ for every $d \in D$. Conversely, suppose $L_d \subseteq f(X)$ for every $d \in D$. Fix an element $d_0 \in D$. For each $n \in \N$, we have $y_n \in L_{d_0} \subseteq f(X)$, so we may choose $x_n \in X$ with $f(x_n) = y_n$. For each $d \in D$, define $K_d = f^{-1}(L_d)$. Since $L_d$ is compact in the Hausdorff space $Y$, it is closed, so $K_d$ is closed in the compact space $X$ and hence compact. For every $d \in D$ and $n \in \N$, $f(x_n) = y_n \in L_d$ implies $x_n \in K_d$; in particular $x_0 \in K_d$, so $K_d$ is nonempty. Thus $z = ((K_d)_{d \in D}, (x_n)_{n \in \N}) \in F_D(X)$. Because $L_d \subseteq f(X)$, we have $f(K_d) = f(f^{-1}(L_d)) = L_d$ for all $d \in D$, and $f(x_n) = y_n$ for all $n \in \N$, so $F_D(f)(z) = w$.
+\end{proof}
+
+\begin{lemma}[Weight preservation]\label{lem:weight}
+For every finite nonempty set $D$ and every infinite compact Hausdorff space $X$, we have $w(F_D(X)) = w(X)$.
+\end{lemma}
+
+\begin{proof}
+Put $\kappa = w(X)$ and choose a basis $\mathcal{B}$ for $X$ of cardinality $\kappa$. First, $\kappa \ge \aleph_0$: since $X$ is $T_1$, the map $x \mapsto \{U \in \mathcal{B} : x \in U\}$ from $X$ into $\pow{\mathcal{B}}$ is injective, so a finite basis would force $X$ to be finite.
+
+The Vietoris sets $\langle U_1, \dots, U_m \rangle$ indexed by finite nonempty subsets $\{U_1, \dots, U_m\} \subseteq \mathcal{B}$ form a basis for $\Exp(X)$. Because $\mathcal{B}$ is infinite, the set of finite nonempty subsets of $\mathcal{B}$ has cardinality $|\mathcal{B}| = \kappa$, so $w(\Exp(X)) \le \kappa$.
+
+Next, for any countable index set $I$ and any space $Y$ with a basis $\mathcal{C}$ of cardinality at most $\kappa$, the product $Y^I$ has a basis consisting of cylinders $\prod_{i \in I} W_i$ where $W_i = Y$ for all $i$ outside a finite subset $E \subseteq I$ and $W_i \in \mathcal{C}$ for $i \in E$. The number of such basic cylinders is at most
+\[
+  \sum_{m < \omega} |I|^m \cdot |\mathcal{C}|^m \;\le\; \aleph_0 \cdot \kappa \;=\; \kappa,
+\]
+so $w(Y^I) \le \kappa$. Applying this with $I = D$, $Y = \Exp(X)$ and with $I = \N$, $Y = X$ yields $w(\Exp(X)^D) \le \kappa$ and $w(X^{\N}) \le \kappa$, whence $w(\Exp(X)^D \times X^{\N}) \le \kappa \cdot \kappa = \kappa$. As $F_D(X)$ is a subspace of $\Exp(X)^D \times X^{\N}$, we obtain $w(F_D(X)) \le \kappa$.
+
+For the reverse inequality, the map $e : X \to F_D(X)$ sending $x$ to $((\{x\})_{d \in D}, (x)_{n \in \N})$ is continuous (since $x \mapsto \{x\}$ is continuous from $X$ to $\Exp(X)$) and injective (recovering $x$ from the $0$-th mark). Since $X$ is compact and $F_D(X)$ is Hausdorff, $e$ is a topological embedding, so $w(X) \le w(F_D(X))$.
+\end{proof}
+
+\begin{lemma}[Preservation of directed inverse limits]\label{lem:limits}
+For every finite nonempty set $D$, the functor $F_D$ preserves limits of directed inverse systems in $\Comp$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{S} = (X_i, p_{ij}, I)$ be a directed inverse system in $\Comp$ with limit $L = \varprojlim \mathcal{S} \subseteq \prod_{i \in I} X_i$ and projections $\pi_i : L \to X_i$. Because $L$ is a closed subspace of $\prod_{i \in I} X_i$, it is compact Hausdorff. Consider the continuous map
+\[
+  \Phi : F_D(L) \longrightarrow \prod_{i \in I} F_D(X_i), \qquad \Phi(z) \;=\; \bigl(F_D(\pi_i)(z)\bigr)_{i \in I}.
+\]
+
+We first show that for any $K \in \Exp(L)$ and $x \in L$, if $\pi_i(x) \in \pi_i(K)$ for every $i \in I$, then $x \in K$. If $I = \emptyset$, then $L$ is a singleton and $K$ is nonempty, so $x \in K$. Assume $I \neq \emptyset$, and set $S_i = K \cap \pi_i^{-1}(\{\pi_i(x)\})$ for each $i \in I$. Each $S_i$ is nonempty and compact (being a closed subset of $K$). Whenever $i \le j$ and $y \in S_j$, we have $\pi_i(y) = p_{ij}(\pi_j(y)) = p_{ij}(\pi_j(x)) = \pi_i(x)$, so $S_j \subseteq S_i$. Since $I$ is directed, $\{S_i\}_{i \in I}$ is a downward-directed family of nonempty compact subsets of $L$, and therefore has a common point $y \in \bigcap_{i \in I} S_i$. Then $\pi_i(y) = \pi_i(x)$ for all $i \in I$, so $y = x$, giving $x \in K$.
+
+It follows immediately that $\Phi$ is injective: if $\Phi(((K_d), (x_n))) = \Phi(((K'_d), (x'_n)))$, then $\pi_i(x_n) = \pi_i(x'_n)$ for all $i \in I$, so $x_n = x'_n$; and $\pi_i(K_d) = \pi_i(K'_d)$ for all $i \in I$, so the claim above gives $K_d \subseteq K'_d$ and $K'_d \subseteq K_d$. Because $F_D(L)$ is compact and $\prod_{i \in I} F_D(X_i)$ is Hausdorff, $\Phi$ is a topological embedding.
+
+It remains to verify that the image of $\Phi$ equals
+\[
+  M \;=\; \Bigl\{y = (y_i)_{i \in I} \in \prod_{i \in I} F_D(X_i) : \forall i \le j,\; F_D(p_{ij})(y_j) = y_i\Bigr\}.
+\]
+The inclusion $\Phi(F_D(L)) \subseteq M$ is immediate from $p_{ij} \circ \pi_j = \pi_i$. Conversely, let $y = (y_i)_{i \in I} \in M$, where $y_i = ((A_{d,i})_{d \in D}, (m_{n,i})_{n \in \N})$. For each $n \in \N$, the coherence condition yields $p_{ij}(m_{n,j}) = m_{n,i}$ for all $i \le j$, so $m_n = (m_{n,i})_{i \in I} \in L$. For each $d \in D$, define
+\[
+  K_d \;=\; \{x \in L : \forall i \in I,\; \pi_i(x) \in A_{d,i}\}.
+\]
+Since each $A_{d,i}$ is closed in $X_i$, $K_d$ is closed in the compact space $L$ and hence compact. Moreover, $m_n \in K_d$ for every $d \in D$ and $n \in \N$ (as $m_{n,i} \in A_{d,i}$ for all $i$), so $K_d$ is nonempty (containing $m_0$) and $z = ((K_d)_{d \in D}, (m_n)_{n \in \N}) \in F_D(L)$.
+
+Clearly $\pi_i(m_n) = m_{n,i}$ and $\pi_i(K_d) \subseteq A_{d,i}$. To show $A_{d,j} \subseteq \pi_j(K_d)$ for fixed $d \in D$, $j \in I$, and $a \in A_{d,j}$, define for each $k \in I$ the set
+\[
+  T_k \;=\; \Bigl\{x \in \prod_{i \in I} X_i : x_j = a \text{ and } \forall l \le k,\; \bigl(x_l \in A_{d,l} \text{ and } \forall i \le l,\; p_{il}(x_l) = x_i\bigr)\Bigr\}.
+\]
+Each $T_k$ is closed in the compact product $\prod_{i \in I} X_i$, and $k_1 \le k_2$ implies $T_{k_2} \subseteq T_{k_1}$, so $\{T_k\}_{k \in I}$ is downward-directed. Each $T_k$ is nonempty: by directedness of $I$, pick $m \in I$ with $j \le m$ and $k \le m$. Since $p_{jm}(A_{d,m}) = A_{d,j}$ and $a \in A_{d,j}$, choose $b \in A_{d,m}$ with $p_{jm}(b) = a$, and define $x \in \prod_{i \in I} X_i$ by setting $x_i = p_{im}(b)$ whenever $i \le m$ and choosing $x_i \in A_{d,i}$ arbitrarily otherwise. Then $x_j = p_{jm}(b) = a$. For any $l \le k$, we have $l \le m$, so $x_l = p_{lm}(b) \in p_{lm}(A_{d,m}) = A_{d,l}$; and for any $i \le l$, we have $i \le m$ and $p_{il}(x_l) = p_{il}(p_{lm}(b)) = p_{im}(b) = x_i$. Thus $x \in T_k$.
+
+By compactness of $\prod_{i \in I} X_i$, there exists $x \in \bigcap_{k \in I} T_k$. Taking $k = l$ shows that $x_l \in A_{d,l}$ and $p_{il}(x_l) = x_i$ for all $i \le l$ in $I$, so $x \in K_d$, while $x \in T_j$ gives $\pi_j(x) = x_j = a$. Hence $\pi_j(K_d) = A_{d,j}$ for every $j \in I$ and $d \in D$, proving $\Phi(z) = y$.
+\end{proof}
+
+\begin{proposition}\label{prop:normal-bicomm}
+For every finite nonempty set $D$, the functor $F_D : \Comp \to \Comp$ is normal and bicommutative.
+\end{proposition}
+
+\begin{proof}
+We verify~(N1)--(N7) in turn, using \cref{lem:functor}.
+
+\emph{(N1) Embeddings.} If $f : X \to Y$ is an embedding, then $f$ is injective, so $K \mapsto f(K)$ and $x \mapsto f(x)$ are injective, making $F_D(f)$ a continuous injection from a compact space to a Hausdorff space, hence a topological embedding.
+
+\emph{(N2) Surjections.} If $f : X \to Y$ is a continuous surjection, then $L_d \subseteq Y = f(X)$ holds trivially for every $w = ((L_d), (y_n)) \in F_D(Y)$, so $w \in F_D(f)(F_D(X))$ by \cref{lem:image}.
+
+\emph{(N3) Weight.} This is \cref{lem:weight}.
+
+\emph{(N4) Singletons, empty space, and nonemptiness.} If $|X| \le 1$, then $|\Exp(X)| \le 1$ and $|X| \le 1$, so $|F_D(X)| \le 1$. If $X = \emptyset$, there is no $0$-th mark $x_0 \in X$, so $F_D(\emptyset) = \emptyset$. If $x \in X$, then $((\{x\})_{d \in D}, (x)_{n \in \N}) \in F_D(X)$, so $F_D(X) \neq \emptyset$.
+
+\emph{(N5) Intersections and (N6) Preimages.} For any closed subset $A \subseteq X$ with inclusion $\iota_A : A \hookrightarrow X$, \cref{lem:image} yields $w = ((L_d), (y_n)) \in F_D(A)$ if and only if $L_d \subseteq A$ for every $d \in D$. Therefore, for any family $\{A_i\}_{i \in I}$ of closed subsets of $X$,
+\[
+  w \in F_D\Bigl(\bigcap_{i \in I} A_i\Bigr) \;\iff\; \forall d \in D,\; L_d \subseteq \bigcap_{i \in I} A_i \;\iff\; \forall i \in I,\; w \in F_D(A_i),
+\]
+establishing~(N5). Similarly, for any continuous $f : X \to Y$ in $\Comp$, closed $A \subseteq Y$, and $z = ((K_d), (x_n)) \in F_D(X)$,
+\begin{align*}
+  z \in F_D(f^{-1}(A))
+  &\;\iff\; \forall d \in D,\; K_d \subseteq f^{-1}(A) \\
+  &\;\iff\; \forall d \in D,\; f(K_d) \subseteq A
+  \;\iff\; F_D(f)(z) \in F_D(A),
+\end{align*}
+establishing~(N6).
+
+\emph{(N7) Directed inverse limits.} This is \cref{lem:limits}.
+
+\emph{Bicommutativity.} Let $h \circ f = u \circ g$ be a bicommutative square in $\Comp$ as in~\eqref{eq:square}, and let $y = ((A_d)_{d \in D}, (a_n)_{n \in \N}) \in F_D(Y)$ and $z = ((B_d)_{d \in D}, (b_n)_{n \in \N}) \in F_D(Z)$ satisfy $F_D(h)(y) = F_D(u)(z)$. Then
+\[
+  h(A_d) \;=\; u(B_d) \quad (\forall d \in D) \qquad\text{and}\qquad h(a_n) \;=\; u(b_n) \quad (\forall n \in \N).
+\]
+By bicommutativity of the square, for each $n \in \N$ choose $x_n \in X$ with $f(x_n) = a_n$ and $g(x_n) = b_n$. For each $d \in D$, define
+\[
+  E_d \;=\; f^{-1}(A_d) \cap g^{-1}(B_d) \;\subseteq\; X.
+\]
+Because $A_d$ and $B_d$ are closed and $f, g$ are continuous, $E_d$ is closed in $X$ and hence compact. For every $d \in D$ and $n \in \N$, we have $f(x_n) = a_n \in A_d$ and $g(x_n) = b_n \in B_d$, so $x_n \in E_d$; in particular $x_0 \in E_d$, so $E_d$ is nonempty. Thus $w = ((E_d)_{d \in D}, (x_n)_{n \in \N}) \in F_D(X)$.
+
+Clearly $f(E_d) \subseteq A_d$. Conversely, for any $a \in A_d$, we have $h(a) \in h(A_d) = u(B_d)$, so $h(a) = u(b)$ for some $b \in B_d$. By bicommutativity, there exists $v \in X$ with $f(v) = a$ and $g(v) = b$, whence $v \in E_d$ and $a = f(v) \in f(E_d)$. Thus $f(E_d) = A_d$, and symmetrically $g(E_d) = B_d$. Since also $f(x_n) = a_n$ and $g(x_n) = b_n$ for all $n$, we conclude that $F_D(f)(w) = y$ and $F_D(g)(w) = z$.
+\end{proof}
+
+\section{Openness of \texorpdfstring{$F_1$}{F1} and finite obstructions}
+
+We first record a standard observation about the Cantor space $\{0, 1\}^{\N}$.
+
+\begin{lemma}\label{lem:cantor-change}
+Let $B = \{0, 1\}$ with the discrete topology, and let $\mathbf{0} \in B^{\N}$ denote the constant-$0$ sequence. Every open neighbourhood $U$ of $\mathbf{0}$ in $B^{\N}$ contains a sequence $t \in U$ with $t_n = 1$ for some $n \in \N$.
+\end{lemma}
+
+\begin{proof}
+By definition of the product topology, there exists a finite set $E \subseteq \N$ such that $\{t \in B^{\N} : t_k = 0 \text{ for all } k \in E\} \subseteq U$. Pick $n \in \N \setminus E$ and define $t \in B^{\N}$ by $t_n = 1$ and $t_k = 0$ for all $k \neq n$. Then $t \in U$ and $t_n = 1$.
+\end{proof}
+
+\begin{proposition}\label{prop:F2-not-open}
+The functor $F_2$ is not open.
+\end{proposition}
+
+\begin{proof}
+Let $X = \{0, 1, 2\}$ and $B = \{0, 1\}$ carry the discrete topology, and define $q : X \to B$ by $q(0) = 0$ and $q(1) = q(2) = 1$. Then $q$ is a continuous open surjection in $\Comp$.
+
+Put $K_0 = \{0, 1\}$ and $K_1 = \{0, 2\}$ in $\Exp(X)$, and consider
+\[
+  U \;=\; \bigl\{z = ((L_0, L_1), (x_n)_{n \in \N}) \in F_2(X) : L_0 = K_0 \text{ and } L_1 = K_1\bigr\}.
+\]
+Since $X$ is finite and discrete, $\Exp(X)$ is finite and discrete, so $U$ is open in $F_2(X)$. Notice that for every $z = ((K_0, K_1), (x_n)_{n \in \N}) \in U$ and every $n \in \N$, we have $x_n \in K_0 \cap K_1 = \{0\}$, so $x_n = 0$. In particular, $z_0 = ((K_0, K_1), (0, 0, \dots)) \in U$, and since $q(K_0) = q(K_1) = B$ and $q(0) = 0$, we have $F_2(q)(z_0) = ((B, B), \mathbf{0})$.
+
+Consider the continuous map $\gamma : B^{\N} \to F_2(B)$ defined by $\gamma(t) = ((B, B), t)$. Suppose towards a contradiction that $F_2(q)(U)$ is open in $F_2(B)$. Then $\gamma^{-1}(F_2(q)(U))$ is an open neighbourhood of $\mathbf{0}$ in $B^{\N}$ (since $\gamma(\mathbf{0}) = F_2(q)(z_0) \in F_2(q)(U)$). By \cref{lem:cantor-change}, there exist $t \in B^{\N}$ and $n \in \N$ such that $\gamma(t) \in F_2(q)(U)$ and $t_n = 1$. Choose $z = ((K_0, K_1), (x_k)_{k \in \N}) \in U$ with $F_2(q)(z) = \gamma(t)$. Comparing the $n$-th mark yields $q(x_n) = t_n = 1$; yet $x_n = 0$, so $q(x_n) = q(0) = 0$, a contradiction. Thus $F_2(q)(U)$ is not open, so $F_2$ is not an open functor.
+\end{proof}
+
+In contrast, when there is only one compact set, there is no intersection to enlarge under a quotient map, and $F_1$ preserves all open continuous maps.
+
+\begin{proposition}\label{prop:F1-open}
+The functor $F_1$ is open.
+\end{proposition}
+
+\begin{proof}
+Identify $F_1(X)$ with $\{(K, (x_n)_{n \in \N}) \in \Exp(X) \times X^{\N} : x_n \in K \text{ for all } n \in \N\}$. Let $f : X \to Y$ be a continuous open surjection in $\Comp$ (in fact, surjectivity is not needed below). Fix $z = (K, (x_n)_{n \in \N}) \in F_1(X)$ and an open neighbourhood $S$ of $z$ in $F_1(X)$; we show that $F_1(f)(S)$ contains an open neighbourhood of $F_1(f)(z) = (f(K), (f(x_n))_{n \in \N})$ in $F_1(Y)$.
+
+By definition of the subspace and product topologies, there exist a basic Vietoris open neighbourhood $\mathcal{U} = \langle U_1, \dots, U_m \rangle$ of $K$ in $\Exp(X)$ (with $U_1, \dots, U_m \subseteq X$ open) and a basic open neighbourhood $W = \{t \in X^{\N} : t_n \in G_n \text{ for all } n \in E\}$ of $(x_n)_{n \in \N}$ in $X^{\N}$ (with $E \subseteq \N$ finite and each $G_n \subseteq X$ open with $x_n \in G_n$) such that $(\mathcal{U} \times W) \cap F_1(X) \subseteq S$.
+
+Put $U = \bigcup_{k=1}^m U_k$. Since $K$ is closed in the compact Hausdorff (hence normal) space $X$ and $K \subseteq U$, there exists an open set $V \subseteq X$ such that
+\[
+  K \;\subseteq\; V \;\subseteq\; \cl{V} \;\subseteq\; U.
+\]
+Because $f$ is an open map, the sets $f(V)$, $f(U_k \cap V)$ ($1 \le k \le m$), and $f(V \cap G_n)$ ($n \in E$) are all open in $Y$. Define $\mathcal{O} \subseteq F_1(Y)$ to be the set of all $y = (B, (b_n)_{n \in \N}) \in F_1(Y)$ satisfying:
+\begin{enumerate}[label=(\alph*)]
+  \item $B \subseteq f(V)$;
+  \item $B \cap f(U_k \cap V) \neq \emptyset$ for every $1 \le k \le m$;
+  \item $b_n \in f(V \cap G_n)$ for every $n \in E$.
+\end{enumerate}
+Each condition is open in $F_1(Y)$, so $\mathcal{O}$ is open in $F_1(Y)$. Moreover, $F_1(f)(z) \in \mathcal{O}$: $K \subseteq V$ gives $f(K) \subseteq f(V)$; for each $1 \le k \le m$, picking $a \in K \cap U_k$ gives $a \in U_k \cap V$ and hence $f(a) \in f(K) \cap f(U_k \cap V)$; and for each $n \in E$, we have $x_n \in K \cap G_n \subseteq V \cap G_n$, so $f(x_n) \in f(V \cap G_n)$.
+
+Now take any $y = (B, (b_n)_{n \in \N}) \in \mathcal{O}$, and define
+\[
+  A \;=\; \cl{V} \cap f^{-1}(B) \;\subseteq\; X.
+\]
+Since $B$ is compact in the Hausdorff space $Y$, it is closed, so $A$ is closed in $X$ and hence compact. By~(a) we have $B \subseteq f(V) \subseteq f(\cl{V})$, whence
+\[
+  f(A) \;=\; f(\cl{V} \cap f^{-1}(B)) \;=\; f(\cl{V}) \cap B \;=\; B.
+\]
+In particular, $A$ is nonempty (since $B$ is nonempty), so $A \in \Exp(X)$. Furthermore, $A \subseteq \cl{V} \subseteq U = \bigcup_{k=1}^m U_k$, and for each $1 \le k \le m$, condition~(b) supplies a point $a \in U_k \cap V$ with $f(a) \in B$, whence $a \in \cl{V} \cap f^{-1}(B) = A$ and $A \cap U_k \neq \emptyset$. Thus $A \in \langle U_1, \dots, U_m \rangle = \mathcal{U}$.
+
+Next, define a sequence $(a_n)_{n \in \N}$ in $X$ as follows:
+\begin{itemize}
+  \item If $n \in E$, condition~(c) yields $a_n \in V \cap G_n$ with $f(a_n) = b_n$.
+  \item If $n \notin E$, since $b_n \in B \subseteq f(V)$ by~(a), choose $a_n \in V$ with $f(a_n) = b_n$.
+\end{itemize}
+In both cases $a_n \in V \subseteq \cl{V}$ and $f(a_n) = b_n \in B$, so $a_n \in A$. Therefore $w = (A, (a_n)_{n \in \N}) \in F_1(X)$ satisfies $A \in \mathcal{U}$ and $(a_n)_{n \in \N} \in W$, so $w \in S$, while $F_1(f)(w) = (f(A), (f(a_n))_{n \in \N}) = (B, (b_n)_{n \in \N}) = y$. This shows $\mathcal{O} \subseteq F_1(f)(S)$ and completes the proof that $F_1(f)$ is open.
+\end{proof}
+
+\begin{proposition}\label{prop:F1-not-open-bicomm}
+The functor $F_1$ is not open-bicommutative.
+\end{proposition}
+
+\begin{proof}
+Let $B = \{0, 1\}$ with the discrete topology and let $T = \{*\}$ be a singleton. Consider the commutative square in $\Comp$ formed by the projections $\pr_1, \pr_2 : B \times B \to B$ and the constant map $c : B \to T$:
+\[
+  c \circ \pr_1 \;=\; c \circ \pr_2.
+\]
+Its pullback is $P = B \times_T B = B \times B$, and its characteristic map $\chi = (\pr_1, \pr_2) : B \times B \to B \times B$ is the identity, hence surjective and open. Thus the square is open-bicommutative.
+
+Since $F_1(T)$ is a singleton, the pullback of $F_1(c) : F_1(B) \to F_1(T)$ with itself is $F_1(B) \times F_1(B)$, and the induced characteristic map is
+\[
+  \Psi \;=\; \bigl(F_1(\pr_1), F_1(\pr_2)\bigr) : F_1(B \times B) \longrightarrow F_1(B) \times F_1(B).
+\]
+Let $\Delta = \{(0, 0), (1, 1)\} \in \Exp(B \times B)$ be the diagonal, and consider
+\[
+  U \;=\; \bigl\{(K, (p_n)_{n \in \N}) \in F_1(B \times B) : K = \Delta\bigr\}.
+\]
+Because $B \times B$ is finite and discrete, $\Exp(B \times B)$ is finite and discrete, so $U$ is open in $F_1(B \times B)$. The point $w_0 = (\Delta, ((0, 0), (0, 0), \dots))$ belongs to $U$, and since $\pr_1(\Delta) = \pr_2(\Delta) = B$, we have $\Psi(w_0) = ((B, \mathbf{0}), (B, \mathbf{0}))$.
+
+Define a continuous map $\psi : B^{\N} \to F_1(B) \times F_1(B)$ by
+\[
+  \psi(t) \;=\; \bigl((B, \mathbf{0}),\, (B, t)\bigr).
+\]
+Suppose towards a contradiction that $\Psi(U)$ is open in $F_1(B) \times F_1(B)$. Since $\psi(\mathbf{0}) = \Psi(w_0) \in \Psi(U)$, the preimage $\psi^{-1}(\Psi(U))$ is an open neighbourhood of $\mathbf{0}$ in $B^{\N}$. By \cref{lem:cantor-change}, there exist $t \in B^{\N}$ and $n \in \N$ such that $\psi(t) \in \Psi(U)$ and $t_n = 1$. Pick $w = (\Delta, (p_k)_{k \in \N}) \in U$ with $\Psi(w) = \psi(t)$. Comparing the $n$-th marks in the two factors gives $\pr_1(p_n) = 0$ and $\pr_2(p_n) = t_n = 1$. On the other hand, $p_n \in \Delta$ forces $\pr_1(p_n) = \pr_2(p_n)$, a contradiction. Hence $\Psi(U)$ is not open, so $F_1$ is not open-bicommutative.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Normality and bicommutativity of $F_D$ for every finite nonempty $D$ are given by \cref{prop:normal-bicomm}. Assertion~(i) follows from \cref{prop:F2-not-open}, and assertion~(ii) follows from \cref{prop:F1-open,prop:F1-not-open-bicomm}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BBGRZ2007}
+T.\ Banakh, B.\ Bokalo, I.\ Guran, T.\ Radul, and M.\ Zarichnyi, \emph{Problems from the Lviv topological seminar}, in \emph{Open Problems in Topology II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, pp.~655--667.
+
+\bibitem{BKM2012}
+T.\ Banakh, A.\ Kucharski, and M.\ Martynenko, \emph{On functors preserving skeletal maps and skeletally generated compacta}, Topology Appl.\ \textbf{159} (2012), no.~10--11, 2679--2693; \href{https://arxiv.org/abs/1108.4197}{arXiv:1108.4197}.
+
+\bibitem{Chigogidze1996}
+A.\ Chigogidze, \emph{Inverse Spectra}, North-Holland Mathematical Library, vol.~53, North-Holland, Amsterdam, 1996.
+
+\bibitem{Fedorchuk1991}
+V.\ V.\ Fedorchuk, \emph{Probability measures in topology}, Uspekhi Mat.\ Nauk \textbf{46} (1991), no.~1 (277), 41--80 (Russian); English transl., Russian Math.\ Surveys \textbf{46} (1991), no.~1, 45--93.
+
+\bibitem{KZ2004a}
+R.\ V.\ Kozhan and M.\ M.\ Zarichnyi, \emph{Open-multicommutativity of the probability measure functor}, preprint (2004), \href{https://arxiv.org/abs/math/0409590}{arXiv:math/0409590}.
+
+\bibitem{KZ2004b}
+R.\ V.\ Kozhan and M.\ M.\ Zarichnyi, \emph{Open-multicommutativity of some functors related to the functor of probability measures}, preprint (2004), \href{https://arxiv.org/abs/math/0409566}{arXiv:math/0409566}.
+
+\bibitem{Shchepin1981}
+E.\ V.\ Shchepin, \emph{Functors and uncountable powers of compacta}, Uspekhi Mat.\ Nauk \textbf{36} (1981), no.~3 (219), 3--62 (Russian); English transl., Russian Math.\ Surveys \textbf{36} (1981), no.~3, 1--71.
+
+\bibitem{TZ1999}
+A.\ Teleiko and M.\ Zarichnyi, \emph{Categorical Topology of Compact Hausdorff Spaces}, Mathematical Studies Monograph Series, vol.~5, VNTL Publishers, Lviv, 1999.
+\end{thebibliography}
+
+\end{document}

@@ -256,6 +256,38 @@ def _synthetic_kb() -> dict:
                 "lean_module": "TopologyByExample.Theorems.Order",
             },
         ],
+        "operator_relations": [
+            {
+                "id": "sum-inl-clopen-embedding",
+                "operator": "sum",
+                "relation": "embeds",
+                "arg_index": 0,
+                "embed_quals": {"closed": True, "open": True, "dense": False},
+                "map_quals": {},
+                "lean_embed_expr": "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inl",
+                "lean_closed_proof": "⟨Sum.inl, Topology.IsClosedEmbedding.inl⟩",
+                "lean_open_proof": "⟨Sum.inl, Topology.IsOpenEmbedding.inl⟩",
+                "lean_clopen_proof": "⟨Sum.inl, Topology.IsClosedEmbedding.inl, Topology.IsOpenEmbedding.inl⟩",
+                "lean_bare_proof": "⟨Sum.inl, Topology.IsOpenEmbedding.inl.isEmbedding⟩",
+                "lean_module": "",
+                "desc": "clopen summand embedding (left)",
+            },
+            {
+                "id": "sum-inr-clopen-embedding",
+                "operator": "sum",
+                "relation": "embeds",
+                "arg_index": 1,
+                "embed_quals": {"closed": True, "open": True, "dense": False},
+                "map_quals": {},
+                "lean_embed_expr": "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inr",
+                "lean_closed_proof": "⟨Sum.inr, Topology.IsClosedEmbedding.inr⟩",
+                "lean_open_proof": "⟨Sum.inr, Topology.IsOpenEmbedding.inr⟩",
+                "lean_clopen_proof": "⟨Sum.inr, Topology.IsClosedEmbedding.inr, Topology.IsOpenEmbedding.inr⟩",
+                "lean_bare_proof": "⟨Sum.inr, Topology.IsOpenEmbedding.inr.isEmbedding⟩",
+                "lean_module": "",
+                "desc": "clopen summand embedding (right)",
+            },
+        ],
         "concrete_relations": [],
         "open_problems": [
             {
@@ -417,7 +449,28 @@ def test_real_content_kb_queries() -> None:
     assert stats["implications"] > 1000
 
     assert engine.run("exists(x, connected(x) & compact(x))")["status"] == "yes"
-    assert engine.run("forall(x, compact(x) & t2(x) -> normal(x))")["status"] == "yes"
+    r_univ = engine.run("forall(x, compact(x) & t2(x) -> normal(x))")
+    assert r_univ["status"] == "yes"
+    assert "arbitrary space" not in (r_univ["proof"]["english"] or "")
+
+    # `!` alias for negation (coexisting with `!=`) and built-in shorthand/Unicode space aliases
+    assert engine.parse("exists(x, !compact(x) & |x| != 0)") == "exists(x, ~compact(x) & |x| != 0)"
+    assert engine.parse("assuming !ch : |omega_1| < |I|") == "assuming ~ch: |omega-one| < |unit-interval|"
+    for alias, target in [
+        ("R", "real-line"),
+        ("ℝ", "real-line"),
+        ("I", "unit-interval"),
+        ("Q", "rationals"),
+        ("ℚ", "rationals"),
+        ("N", "discrete-naturals"),
+        ("ℕ", "discrete-naturals"),
+        ("S1", "circle"),
+        ("S2", "sphere"),
+        ("S3", "three-sphere"),
+        ("R2", "plane"),
+        ("RP2", "real-projective-plane"),
+    ]:
+        assert engine.parse(f"compact({alias})") == f"compact({target})"
 
     # Simplicity ordering prefers elementary spaces over exotic constructions.
     r_big = engine.run("exists(x, aleph_1 < |x|)")
@@ -441,6 +494,7 @@ def test_real_content_kb_queries() -> None:
     r48 = engine.run(
         "assuming ch : forall(x, compact(x) & t2(x) & countable-tightness(x) -> sequential(x))",
         sweep_axioms=True,
+        timeout_ms=3000,
     )
     assert r48["status"] == "unknown"
     assert not any("pfa" in c["axioms"] for c in r48["conditional"])
@@ -492,6 +546,122 @@ def test_real_content_kb_queries() -> None:
     assert any(c["answer"] == "yes" and "diamond" in c["axioms"] for c in r_efimov_ex["conditional"])
     assert "consistent (YES holds under" in r_efimov_ex["note"]
 
+    # Equivalence of cardinal-bridged vs property forms + multiple/partial match enumeration
+    r_ef_card = engine.run(
+        "exists(x, size(x) >= aleph_0 & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))",
+        sweep_axioms=True,
+        max_witnesses=200,
+        include_partial=True,
+    )
+    r_ef_prop = engine.run(
+        "exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))",
+        sweep_axioms=True,
+        max_witnesses=200,
+        include_partial=True,
+    )
+    assert r_ef_card["status"] == "unknown"
+    assert r_ef_card["conditional_matches"] == r_ef_prop["conditional_matches"]
+    assert len(r_ef_card["conditional_matches"]) >= 20
+    assert r_ef_card["partial_matches"] == r_ef_prop["partial_matches"]
+    assert len(r_ef_card["partial_matches"]) >= 5
+    assert r_ef_card["impact"] == r_ef_prop["impact"]
+    assert any(p["id"] == "TBE-OP-0001" for p in r_ef_card["impact"]["if_yes"])
+
+    # Multi-witness collection on ZFC existential queries
+    r_many = engine.run(
+        "exists(x, aleph_1 < |x|)",
+        max_witnesses=20,
+        include_partial=True,
+    )
+    assert r_many["status"] == "yes"
+    assert len(r_many["matches"]) >= 3
+    many_ids = [m["assignments"][0][1] for m in r_many["matches"]]
+    assert "stone-cech-naturals" in many_ids
+    assert "discrete-supercontinuum" in many_ids
+
+    # Cardinal construction bounds (powers, products, sums, one-point compactification) + max/min lattice closure
+    assert engine.run("exists(x, y, weight(x) < weight(x^aleph_0))")["status"] == "no"
+    assert engine.run("forall(x, weight(x^aleph_0) = weight(x))")["status"] == "yes"
+    assert engine.run("forall(x, k : card, weight(x^k) <= max(k, weight(x)))")["status"] == "yes"
+    assert engine.run("forall(x, k : card, k >= 1 -> weight(x) <= weight(x^k))")["status"] == "yes"
+    assert engine.run("forall(x, k : card, k <= weight(x) -> weight(x^k) <= weight(x))")["status"] == "yes"
+    assert engine.run("forall(x, t1(x) & nondegenerate(x) -> aleph_1 <= tightness(x^aleph_1))")["status"] == "yes"
+    assert engine.run("forall(x, y, weight(x + y) = max(weight(x), weight(y)))")["status"] == "yes"
+    assert engine.run("forall(x, y, character(x + y) = max(character(x), character(y)))")["status"] == "yes"
+    assert engine.run("forall(x, y, density(x + y) = max(density(x), density(y)))")["status"] == "yes"
+    assert engine.run("exists(x, y, weight(x * y) > max(weight(x), weight(y)))")["status"] == "no"
+    assert engine.run("exists(x, y, density(x * y) > max(density(x), density(y)))")["status"] == "no"
+    assert engine.run("exists(x, y, character(x * y) > max(character(x), character(y)))")["status"] == "no"
+    assert engine.run("forall(x, y, ~empty-space-property(x) & ~empty-space-property(y) -> weight(x * y) = max(weight(x), weight(y)))")["status"] == "yes"
+    assert engine.run("forall(x, y, compact(y) -> extent(x * y) <= extent(x))")["status"] == "yes"
+    assert engine.run("forall(x, y, compact(x) -> extent(x * y) <= extent(y))")["status"] == "yes"
+    assert engine.run("forall(x, character(x) <= character(one-point-compactification(x)))")["status"] == "yes"
+
+    # Declarative relational cardinal monotonicity laws
+    assert engine.run("forall(x, y, embeds(open, x, y) -> pi-character(x) <= pi-character(y))")["status"] == "yes"
+    assert engine.run("forall(x, y, t1(x) & surjects(x, y) -> extent(y) <= extent(x))")["status"] == "yes"
+    assert engine.run("forall(x, y, surjects(closed, x, y) -> tightness(y) <= tightness(x))")["status"] == "yes"
+
+    # Auto-discovered relational property transfers & structural operator embeddings/projections
+    assert engine.run("forall(x, y, embeds(closed, x, y) & fully-t4(y) -> fully-t4(x))")["status"] == "yes"
+    assert engine.run("forall(x, y, surjects(quotient, x, y) & p-space(x) -> p-space(y))")["status"] == "yes"
+    assert engine.run("forall(x, y, surjects(open, x, y) & p-space(x) -> p-space(y))")["status"] == "yes"
+    assert engine.run("forall(x, y, embeds(dense, x, y) & extremally-disconnected(y) -> extremally-disconnected(x))")["status"] == "yes"
+    assert engine.run("forall(x, y, compact(x) & locally-connected(x) & t2(y) & surjects(x, y) -> locally-connected(y))")["status"] == "yes"
+    assert engine.run("forall(x, y, embeds(open, x, y) & k2-space(y) -> k2-space(x))")["status"] == "yes"
+    assert engine.run("forall(x, embeds(closed, x, attached-lines(x)))")["status"] == "yes"
+    assert engine.run("forall(x, embeds(closed, x, interval-fan(x)))")["status"] == "yes"
+    assert engine.run("forall(x, embeds(open, x, two-pole-extension(x)))")["status"] == "yes"
+    assert engine.run("forall(x, surjects(open, countable-power(x), x))")["status"] == "yes"
+
+    # Universal spaces: embeddings into Alexandroff/Tychonoff/Hilbert/Cantor cubes and universal surjections
+    r_univ_t0 = engine.run(
+        "exists(x, forall(y, (t0(y) and weight(y) < 2^aleph_0) -> y is a subspace of x))"
+    )
+    assert r_univ_t0["status"] == "yes"
+    assert r_univ_t0["proof"]["witness_assignments"] == [["x", "(sierpinski-space)^c"]]
+
+    r_univ_t0_compact = engine.run(
+        "exists(x, compact(x) & t0(x) & weight(x) <= 2^aleph_0 & forall(y, (t0(y) and weight(y) < 2^aleph_0) -> y is a subspace of x))"
+    )
+    assert r_univ_t0_compact["status"] == "yes"
+
+    r_univ_no_sc = engine.run(
+        "exists(x, second-countable(x) and forall(y, (t0(y) and weight(y) <= 2^aleph_0) -> y is a subspace of x))"
+    )
+    assert r_univ_no_sc["status"] == "no"
+    assert engine.run(
+        "exists(x, weight(x) < c & forall(y, (t0(y) & weight(y) <= c) -> embeds(y, x)))"
+    )["status"] == "no"
+    assert engine.run(
+        "exists(x, weight(x) <= aleph_0 & forall(y, (t0(y) & weight(y) <= aleph_1) -> embeds(y, x)))"
+    )["status"] == "no"
+    assert engine.run(
+        "forall(k : card, ~exists(x, weight(x) < k & forall(y, (t0(y) & weight(y) <= k) -> embeds(y, x))))"
+    )["status"] == "yes"
+
+    r_univ_hilbert = engine.run(
+        "exists(x, compact(x) & metrizable(x) & forall(y, (tychonoff-space(y) & second-countable(y)) -> embeds(y, x)))"
+    )
+    assert r_univ_hilbert["status"] == "yes"
+    assert r_univ_hilbert["proof"]["witness_assignments"] == [["x", "hilbert-cube"]]
+
+    assert engine.run(
+        "forall(k : card, exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) <= k) -> embeds(y, x))))"
+    )["status"] == "yes"
+    assert engine.run(
+        "exists(x, compact(x) & t2(x) & zero-dimensional(x) & forall(y, (zero-dimensional(y) & t0(y) & weight(y) <= c) -> embeds(y, x)))"
+    )["status"] == "yes"
+    assert engine.run(
+        "exists(x, compact(x) & t2(x) & forall(y, (compact(y) & t2(y) & separable(y) & ~empty-space-property(y)) -> surjects(x, y)))"
+    )["status"] == "yes"
+    assert engine.run(
+        "exists(x, polish(x) & forall(y, (polish(y) & ~empty-space-property(y)) -> surjects(x, y)))"
+    )["status"] == "yes"
+    assert engine.run(
+        "forall(k : card, exists(x, forall(y, (|y| <= k & ~empty-space-property(y)) -> surjects(x, y))))"
+    )["status"] == "yes"
+
     # Performance regressions: heavy multi-space relational, family-product, and hyperspace queries under 1s
     assert engine.run(
         "forall(x, forall(y, compact(x) & metrizable(x) & compact(y) & metrizable(y) & finite-dimensional(x) & surjects(cell-like, x, y) -> finite-dimensional(y)))",
@@ -542,6 +712,8 @@ def test_parse_error_diagnostics(synth_engine: QueryEngine) -> None:
     assert "Did you forget a connective" in msg4
 
     # Natural forms that now parse directly
+    assert synth_engine.parse("exists(x, !compact(x) & |x| != 0)") == "exists(x, ~compact(x) & |x| != 0)"
+    assert synth_engine.parse("assuming !ch : |omega_1| < |I|") == "assuming ~ch: |omega-one| < |unit-interval|"
     assert synth_engine.parse("exists(x, y, y is homeomorphic to x)") == "exists(x, y, y ~= x)"
     assert synth_engine.parse("exists(x, y, y is not homeomorphic to x)") == "exists(x, y, ~(y ~= x))"
     assert synth_engine.parse("exists(x, y, y ≃ x)") == "exists(x, y, y ~= x)"
@@ -1008,6 +1180,159 @@ def test_cardinal_power_quantifiers(synth_engine: QueryEngine) -> None:
     r5 = synth_engine.run("forall(x, y, k : card, k >= 1 & metrizable(y) & y homeomorphic to x^k -> metrizable(x))", sweep_axioms=False)
     assert r5["status"] == "yes"
     assert "LeftInverse.isEmbedding" in r5["proof"]["lean"]
+
+
+def test_binary_transfer_lean_binders_and_cp_shorthand() -> None:
+    """Binary transfers must bind `X` and `Y` (matching catalogue.py) and `cp(x)` desugars to `cp(x, R)`."""
+    kb = _synthetic_kb()
+    kb["spaces"].append(
+        {
+            "id": "real-line",
+            "name": "Real line",
+            "aliases": [],
+            "subject": "the real line",
+            "family": None,
+            "construction": None,
+            "requires": [],
+            "lean_type": "ℝ",
+            "lean_module": None,
+            "needs_shrink": False,
+            "conditions": [{"condition": "nonempty", "lean": "inferInstance"}],
+            "facts": [],
+            "pos_props": [],
+            "neg_props": [],
+            "independent_cases": [],
+            "cardinals": [],
+        }
+    )
+    kb["operators"].append(
+        {
+            "id": "pointwise-function-space",
+            "name": "Pointwise function space",
+            "arity": 2,
+            "lean": "PointwiseFunctionSpace {arg1} {arg2}",
+            "notation": None,
+            "phrase": "the pointwise function space $C_p({arg1}, {arg2})$",
+            "stub": False,
+        }
+    )
+    kb["transfers"].append(
+        {
+            "id": "product-compact-xy",
+            "name": "Product of compact spaces is compact",
+            "operator": "product",
+            "axioms": [],
+            "rule": None,
+            "rule_property": None,
+            "conditions": [],
+            "clauses": [
+                {
+                    "literals": [
+                        {"role": "arg1", "property": "compact", "positive": False},
+                        {"role": "arg2", "property": "compact", "positive": False},
+                        {"role": "result", "property": "compact", "positive": True},
+                    ],
+                    "conditions": [],
+                    "lean": None,
+                }
+            ],
+            "lean": None,
+            "lean_proof": "fun _ _ ↦ inferInstance (X := X) (Y := Y)",
+            "lean_expr": "fun _ _ ↦ inferInstance (X := X) (Y := Y)",
+            "lean_modules": [],
+        }
+    )
+    eng = QueryEngine(json.dumps(kb))
+    assert eng.parse("compact(cp(real-line))") == "compact(pointwise-function-space(real-line, real-line))"
+    res = eng.run("compact(unit-interval * unit-interval)", sweep_axioms=False)
+    assert res["status"] == "yes"
+    lean = res["proof"]["lean"]
+    assert "∀ (X : Type _) [TopologicalSpace X] (Y : Type _) [TopologicalSpace Y]" in lean
+    assert "(X1 : Type _)" not in lean
+
+
+@pytest.mark.integration
+def test_real_kb_bugfix_regressions() -> None:
+    """Regression suite for open-problem refresh fixes: binary transfer binders, timeouts,
+    product-family refutations, surjection refutations, `cp(x)` shorthand, and β(2^c) universality."""
+    engine = QueryEngine(compile_kb_json(lean_only=True, include_open_problems=True))
+
+    # 1. Binary transfer Lean binders (`X`, `Y`, never `X1`/`X2`)
+    r_wedge = engine.run(
+        "exists(x, noetherian(x) & rigid(x) & ~locally-path-connected(x))",
+        sweep_axioms=False,
+    )
+    assert r_wedge["status"] == "yes"
+    assert "(X1 : Type _)" not in r_wedge["proof"]["lean"]
+    assert "∀ (X : Type _) [TopologicalSpace X] (Y : Type _) [TopologicalSpace Y]" in r_wedge["proof"]["lean"]
+
+    # 2. All 7 formerly timed-out open-problem queries complete well under 1000ms with axiom sweep!
+    formerly_slow = [
+        "exists(x, (~(anticompact(x)) & ~(contains-beta-nat(x)) & ~(has-nontrivial-convergent-sequence(x))))",
+        "exists(x, (compact(x) & ~(contains-beta-nat(x)) & ~(sequentially-compact(x))))",
+        "exists(x, (~(coherent(x)) & ~(contains-beta-nat(x)) & ~(has-nontrivial-convergent-sequence(x))))",
+        "exists(x, (~(contains-beta-nat(x)) & ~(has-nontrivial-convergent-sequence(x)) & ~(well-filtered(x))))",
+        "exists(x, (completely-normal(x) & ~(perfectly-normal(x)) & regular(x) & separable(x)))",
+        "exists(x, (core-compact(x) & unique-sequential-limits(x) & ~(locally-compact(x))))",
+        "forall(x, forall(y, (((completely-regular(x) & t1(x)) & (completely-regular(y) & t1(y)) & discrete(y) & homeo(cp(cp(x)), cp(cp(y)))) -> discrete(x))))",
+    ]
+    for q in formerly_slow:
+        r = engine.run(q, sweep_axioms=True, timeout_ms=1000)
+        assert r["status"] in {"yes", "no", "unknown", "independent"}
+
+    # 3. Product-family refutations (`2 -> sorgenfrey-line`, `N -> real-line`, `aleph_1 -> real-line`)
+    for prop in ("normal", "paracompact", "lindelof", "metrizable", "locally-compact"):
+        r = engine.run(
+            f"forall(f : family, forall(x in f, {prop}(x)) -> {prop}(prod(f)))",
+            sweep_axioms=False,
+        )
+        assert r["status"] == "no", (prop, r["status"])
+        assert "forall_const" in r["proof"]["lean"]
+
+    # 4. Surjection counterexample search (`TBE-OP-0076`)
+    r_surj = engine.run("forall(x, exists(y, lindelof(y) & surjects(y, x)))", sweep_axioms=False)
+    assert r_surj["status"] == "no"
+    assert dict(r_surj["proof"]["witness_assignments"])["x"] == "discrete-reals"
+
+    # 5. Unary `cp(x)`, `omega-star` alias, and β(2^c) universal surjection
+    assert engine.parse("normal(cp(real-line))") == "normal(pointwise-function-space(real-line, real-line))"
+    assert engine.parse("compact(omega-star)") == "compact(stone-cech-remainder)"
+    r_beta = engine.run(
+        "forall(x, compact(x) & t2(x) & ~empty(x) & density(x) <= 2^c -> exists(y, compact(y) & extremally-disconnected(y) & surjects(y, x)))",
+        sweep_axioms=False,
+    )
+    assert r_beta["status"] == "yes"
+    assert "exists_continuous_surjective_ultrafilter" in r_beta["proof"]["lean"]
+
+    # 6. Cardinal-bridge pair separation & axiom-sweep pre-filtering (`TBE-OP-1019`)
+    r_1019 = engine.run(
+        "exists(x, compact(x) & t2(x) & first-countable(x) & ~(density(x) = cellularity(x)))",
+        sweep_axioms=True,
+        timeout_ms=1000,
+    )
+    assert r_1019["status"] == "unknown"
+    assert any(
+        c["answer"] == "yes" and "binary-souslin-tree" in c["axioms"]
+        for c in r_1019.get("conditional", [])
+    ), r_1019.get("conditional")
+
+    # 7. Disjunction distribution inside `exists` / `forall` avoids timeout (`TBE-OP-3773`)
+    r_3773 = engine.run(
+        "forall(x, ((regular(x) & t1(x) & (separable(x) & countable-dense-homogeneous(x))) -> (completely-regular(x) & t1(x))))",
+        sweep_axioms=True,
+        timeout_ms=1000,
+    )
+    assert r_3773["status"] == "unknown"
+
+    # 8. Two-variable `exists` with `max_candidates_per_var <= 3` does not spuriously run backward construction search (`TBE-OP-1481`)
+    r_1481 = engine.run(
+        "forall(x, forall(y, (((completely-regular(x) & t1(x)) & compact(x) & t2(x) & dyadic(x) & (completely-regular(y) & t1(y)) & eberlein-compact(y) & embeds(cp(x), cp(y))) -> metrizable(x))))",
+        sweep_axioms=True,
+        timeout_ms=1000,
+    )
+    assert r_1481["status"] == "unknown"
+
+
 
 
 

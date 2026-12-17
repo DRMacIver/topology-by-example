@@ -5,8 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.MooreLSpace.Bundle01
-public import TopologyByExample.Spaces.MooreLSpace.Space
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.MooreLSpace`

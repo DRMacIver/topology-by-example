@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UniformAttachment
-public import TopologyByExample.Spaces.Polish.Bundle02
-import Mathlib.Topology.Baire.BaireMeasurable
+import TopologyByExample.Spaces.DiscreteReals
 
 /-!
 # Attaching punctured fans along their upper bands

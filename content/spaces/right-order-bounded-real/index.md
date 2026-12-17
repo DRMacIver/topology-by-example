@@ -17,7 +17,7 @@ cross_ids:
   pi-base: [S000160]
 construction: base
 lean:
-  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+  module: TopologyByExample.Theorems.RightOrderTopologies
 references:
   - {source: steen-seebach-2e, locator: "Example 49, p. 74", note: "the right order topology on a linearly ordered set"}
 forms:

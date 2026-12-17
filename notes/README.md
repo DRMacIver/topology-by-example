@@ -34,5 +34,4 @@ differ. Each note opens with a one-line status. Keep them for the record; do not
 The scripts here are one-off analysis aids, not part of the tooling (`src/`, `tools/`), and are
 not tested.
 
-These notes were written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews them and is responsible for them.
+These notes were written by AI models working under the direction of David R. MacIver.

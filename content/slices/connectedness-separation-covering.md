@@ -13,10 +13,10 @@ properties:
 - perfectly-normal
 - connected
 - path-connected
-- arc-connected
+- injectively-path-connected
 - locally-connected
 - locally-path-connected
-- locally-arc-connected
+- locally-injectively-path-connected
 - biconnected
 - has-dispersion-point
 - strongly-connected
@@ -383,10 +383,10 @@ This study considers thirty properties together, organised into five groups:
   [normal](../properties/normal.md), [completely normal](../properties/completely-normal.md) and
   [perfectly normal](../properties/perfectly-normal.md);
 - six global and local connectedness properties: [connected](../properties/connected.md),
-  [path connected](../properties/path-connected.md), [arc connected](../properties/arc-connected.md),
+  [path connected](../properties/path-connected.md), [injectively path connected](../properties/injectively-path-connected.md),
   [locally connected](../properties/locally-connected.md),
   [locally path connected](../properties/locally-path-connected.md) and
-  [locally arc connected](../properties/locally-arc-connected.md);
+  [locally injectively path connected](../properties/locally-injectively-path-connected.md);
 - three stronger forms of connectedness: [biconnected](../properties/biconnected.md),
   [having a dispersion point](../properties/has-dispersion-point.md) and
   [strongly connected](../properties/strongly-connected.md);
@@ -409,8 +409,8 @@ properties occur in a topological space.
 
 Beyond the hierarchies within each group, many theorems link properties across groups.
 Separation axioms sharpen connectedness and constrain biconnected spaces:
-[Hausdorff path connected spaces are arc connected](../theorems/hausdorff-path-connected-implies-arc-connected.md),
-[Hausdorff locally path connected spaces are locally arc connected](../theorems/hausdorff-locally-path-connected-implies-locally-arc-connected.md),
+[Hausdorff path connected spaces are injectively path connected](../theorems/hausdorff-path-connected-implies-injectively-path-connected.md),
+[Hausdorff locally path connected spaces are locally injectively path connected](../theorems/hausdorff-locally-path-connected-implies-locally-injectively-path-connected.md),
 [T₁ biconnected spaces are totally path disconnected](../theorems/t1-biconnected-implies-totally-path-disconnected.md),
 [non-T₁ dispersion-free biconnected spaces are finite](../theorems/not-t1-biconnected-not-dispersion-implies-finite.md)
 and
@@ -418,7 +418,7 @@ and
 Local structure also interacts strongly with biconnectedness and disconnectedness:
 [locally connected biconnected spaces are strongly connected](../theorems/biconnected-locally-connected-implies-strongly-connected.md),
 [path connected biconnected spaces are strongly connected](../theorems/biconnected-path-connected-implies-strongly-connected.md),
-[locally arc connected biconnected spaces are discrete](../theorems/biconnected-locally-arc-connected-implies-discrete.md)
+[locally injectively path connected biconnected spaces are discrete](../theorems/biconnected-locally-injectively-path-connected-implies-discrete.md)
 and
 [T₁ locally connected biconnected spaces are hyperconnected](../theorems/t1-locally-connected-biconnected-implies-hyperconnected.md);
 likewise,
@@ -481,7 +481,7 @@ zero-dimensional scattered example that fails countable metacompactness. Its com
 [arc space](../spaces/balogh-arc-space/index.md), complete
 [Bernstein space](../spaces/balogh-bernstein-space/index.md) and
 [Knaster–Kuratowski bouquet](../spaces/knaster-balogh-bouquet/index.md) keep that failure
-while being, respectively, arc connected and locally arc connected; connected and locally
+while being, respectively, injectively path connected and locally injectively path connected; connected and locally
 connected with every path constant; and biconnected with a dispersion point. The [real line with a lower-ray positive
 half](../spaces/mixed-ray/index.md) provides a non-Hausdorff example with the same failure.
 

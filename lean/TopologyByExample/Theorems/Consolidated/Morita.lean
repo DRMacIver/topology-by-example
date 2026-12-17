@@ -5,9 +5,6 @@ Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.Bundle03
-public import TopologyByExample.Theorems.Morita.Bundle02
-public import TopologyByExample.Theorems.Morita.Bundle01
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Morita`

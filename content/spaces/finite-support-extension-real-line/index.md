@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.FiniteSupportExtension ℝ"
-  module: TopologyByExample.Spaces.General.Bundle31
+  module: TopologyByExample.Spaces.FiniteSupportPaths
 forms:
   subject: "the finite support extension of the real line"
 ---

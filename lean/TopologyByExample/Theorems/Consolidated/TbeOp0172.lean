@@ -6,11 +6,6 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Analysis.SpecialFunctions.Complex.Log
-public import Mathlib.Basic.Countable.Basic
-public import Mathlib.Basic.Finite.Prod
-public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Data.Set.Card
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0172`

@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.RudinArcSpace
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
+  module: TopologyByExample.Spaces.RudinPart04
 forms:
   subject: the complete arc space over Rudin’s Dowker space
 references:
@@ -61,8 +61,8 @@ embedding of $(0, 1)$ into $A(X)$.
 The complete arc space over Rudin’s Dowker space is [Hausdorff](t2.md), [normal](normal.md),
 [connected](connected.md), and [locally path connected](locally-path-connected.md). It is therefore
 path connected (since [connected locally path connected spaces are path connected](../../theorems/connected-locally-path-connected-implies-path-connected.md)),
-arc connected (since [Hausdorff path connected spaces are arc connected](../../theorems/hausdorff-path-connected-implies-arc-connected.md)),
-and locally arc connected (since [Hausdorff locally path connected spaces are locally arc connected](../../theorems/hausdorff-locally-path-connected-implies-locally-arc-connected.md)).
+injectively path connected (since [Hausdorff path connected spaces are injectively path connected](../../theorems/hausdorff-path-connected-implies-injectively-path-connected.md)),
+and locally injectively path connected (since [Hausdorff locally path connected spaces are locally injectively path connected](../../theorems/hausdorff-locally-path-connected-implies-locally-injectively-path-connected.md)).
 Because Rudin’s Dowker space embeds as a closed subspace, $A(X)$ is
 [not completely normal](completely-normal.md) and
 [not countably metacompact](countably-metacompact.md).

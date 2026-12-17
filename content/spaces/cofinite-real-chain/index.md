@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofiniteRealChain
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+  module: TopologyByExample.Spaces.CofiniteChains
 forms:
   subject: the integer chain of cofinite reals
 ---
@@ -26,4 +26,4 @@ This family contains $\emptyset$ and $X$ and is closed under arbitrary unions an
 
 ## Description
 
-The integer chain of cofinite reals is [T₁](t1.md), [not compact](compact.md), [paracompact](paracompact.md), [strongly connected](strongly-connected.md), [arc connected](arc-connected.md), and [locally arc connected](locally-arc-connected.md). Because it is paracompact and strongly connected without being compact, it is not Hausdorff; because it is nontrivial and arc connected, it is path connected, locally path connected, locally connected, and neither biconnected, scattered, nor totally path disconnected.
+The integer chain of cofinite reals is [T₁](t1.md), [not compact](compact.md), [paracompact](paracompact.md), [strongly connected](strongly-connected.md), [injectively path connected](injectively-path-connected.md), and [locally injectively path connected](locally-injectively-path-connected.md). Because it is paracompact and strongly connected without being compact, it is not Hausdorff; because it is nontrivial and injectively path connected, it is path connected, locally path connected, locally connected, and neither biconnected, scattered, nor totally path disconnected.

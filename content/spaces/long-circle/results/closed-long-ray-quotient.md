@@ -18,7 +18,7 @@ the fibres holds by construction: $q$ is the identity on $L^* \setminus \{0, \in
 $0$ and $\infty$ to $\infty \notin M$. It is onto.
 
 *$q$ is continuous.* On $L$, $q$ coincides with the map $f : L \to M^*$ shown continuous on the page
-proving that $M^*$ is [arc connected](../arc-connected.md), and $L$ is open in $L^*$. At the point
+proving that $M^*$ is [injectively path connected](../injectively-path-connected.md), and $L$ is open in $L^*$. At the point
 $\infty$ of $L^*$: given a basic neighbourhood $N(a, b)$ of $q(\infty) = \infty$, the set
 $K = \{x \in L : x \le b\}$ is a closed interval of $L$, hence compact, and closed, so
 $\{\infty\} \cup (L \setminus K)$ is a neighbourhood of $\infty$ in $L^*$. It is mapped into

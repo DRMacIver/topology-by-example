@@ -5,7 +5,7 @@ conditions:
 - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CollapsedBernstein.Space
-  module: TopologyByExample.Spaces.Polish.Bundle06
+  module: TopologyByExample.Spaces.CollapsedBernstein
 forms:
   subject: the collapsed Bernstein set
 ---

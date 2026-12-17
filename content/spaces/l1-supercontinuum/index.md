@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨0⟩"}
 lean:
   type: TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum
-  module: TopologyByExample.Theorems.General.Bundle21
+  module: TopologyByExample.Theorems.SizeThreeGapResolutions
 forms:
   subject: the $\ell^1$ space on $\mathcal{P}(\mathcal{P}(\mathbb{R}))$
 ---
@@ -16,4 +16,4 @@ The Banach space $\ell^1(\mathcal{P}(\mathcal{P}(\mathbb{R})))$ of absolutely su
 
 ## Description
 
-This space is a completely metrizable, arc connected, locally arc connected Banach space whose cardinality exceeds $2^{\mathfrak{c}}$.
+This space is a completely metrizable, injectively path connected, locally injectively path connected Banach space whose cardinality exceeds $2^{\mathfrak{c}}$.

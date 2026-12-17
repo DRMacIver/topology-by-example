@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: OnePoint (CofiniteTopology ℕ)
-  module: TopologyByExample.Operators.ConsolidatedPart02
+  module: TopologyByExample.Operators.CoreOnePointTransfers
 forms:
   subject: 'the one-point compactification of the cofinite topology on $\mathbb{N}$'
 ---

@@ -6,21 +6,14 @@ Authors: Evgenii Pavlov, David R. MacIver, Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.NamedDEF
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.Operators.ConsolidatedPart01
-public import TopologyByExample.Operators.ConsolidatedPart02
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
-public import TopologyByExample.Spaces.Polish.Bundle03
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
-public import TopologyByExample.Theorems.Compactness.Bundle06
-public import TopologyByExample.Theorems.Consolidated.GeneralPart02
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer001
+public import TopologyByExample.Theorems.CompactOpenPermutations
+public import TopologyByExample.Theorems.CompactParacompactTransfers
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
-public import TopologyByExample.Theorems.Connectedness.Bundle06
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle07
+public import TopologyByExample.Theorems.ScatteredOpenOrbits
+public import TopologyByExample.Theorems.TinyBundle058
+import TopologyByExample.Spaces.RationalErdosDimension
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedDEF`

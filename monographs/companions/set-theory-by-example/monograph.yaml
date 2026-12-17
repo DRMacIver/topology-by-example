@@ -3,8 +3,8 @@ series: Topology by Example
 status: companion
 title: Set Theory by Example
 subtitle: Cardinal Characteristics, Combinatorial Principles, Forcing Models, and Machine-Checked Independence
-version: "0.5.0"
-date: "2026-12-08"
+version: "0.5.1"
+date: "2026-12-17"
 summary: >-
   The inaugural companion work of the Topology by Example series, providing
   the shared set-theoretic, combinatorial, and machine-checked forcing
@@ -17,11 +17,12 @@ summary: >-
   cardinals; develops internal H(theta), Axiom A, Laver forcing,
   countable-support iterated proper forcing with Shelah's preservation theorem
   and aleph_2-p.i.c., and internal ultrapowers with Laver's diamond theorem;
-  constructs fifteen flagship countable transitive models of ZFC (including
-  Godel's L with diamond for stationary systems, the Souslin-preserving
-  sigma-centred NSV model, the Laver model, and Baumgartner's full PFA model
-  from a supercompact cardinal); verifies 257 of 330 cells of their
-  simultaneous-satisfiability matrix; proves full syntactic ZFC independence
-  for nineteen core axioms together with syntactic relative consistency of PFA
-  from a supercompact cardinal; and directly certifies all 15 of 15
-  multi-axiom joint consistency regimes required across the series.
+  constructs fifteen countable transitive models of ZFC inside Lean's ambient
+  universe hierarchy (including Godel's L with diamond for stationary systems,
+  the Souslin-preserving sigma-centred NSV model, the Laver model, and
+  Baumgartner's PFA model from a supercompact cardinal); verifies 257 of 330
+  cells of their simultaneous-satisfiability matrix; establishes unprovability
+  in the library's first-order ZFC calculus (proved sound for transitive models)
+  for nineteen core axiom sentences together with relative consistency of PFA
+  from a supercompact cardinal; and certifies the sixteen multi-axiom joint
+  consistency regimes required across the series.

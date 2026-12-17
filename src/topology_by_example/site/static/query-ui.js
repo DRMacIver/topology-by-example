@@ -62,6 +62,8 @@
     theorems: Object.create(null),
     axioms: Object.create(null),
     properties: Object.create(null),
+    operators: Object.create(null),
+    families: Object.create(null),
   };
 
   let gridData = null;
@@ -293,7 +295,7 @@
     let t = raw.trim();
     let positive = true;
     while (true) {
-      if (t.startsWith("~") || t.startsWith("¬")) {
+      if (t.startsWith("~") || t.startsWith("¬") || t.startsWith("!")) {
         positive = !positive;
         t = t.slice(1).trim();
       } else if (/^not\b/i.test(t)) {
@@ -1069,6 +1071,22 @@
     }
   }
 
+  function makeOperatorLink(id, cls) {
+    const info = meta.operators && meta.operators[id];
+    const a = el("a", cls || "q-space-link");
+    a.href = siteRoot + (info ? info.href : ("constructions/" + id + ".html"));
+    appendMathText(a, info ? info.name : id);
+    return a;
+  }
+
+  function makeFamilyLink(id, cls) {
+    const info = meta.families && meta.families[id];
+    const a = el("a", cls || "q-space-link");
+    a.href = siteRoot + (info ? info.href : ("families/" + id + ".html"));
+    appendMathText(a, info ? info.name : id);
+    return a;
+  }
+
   function appendFormattedSpaceExpr(parent, expr) {
     if (meta.spaces[expr]) {
       parent.appendChild(makeSpaceLink(expr, "q-witness-link"));
@@ -1079,17 +1097,24 @@
       .replace(/\s*\+\s*/g, " ⊔ ")
       .replace(/aleph_0/g, "ℵ₀")
       .replace(/aleph_1/g, "ℵ₁")
-      .replace(/aleph_2/g, "ℵ₂")
-      .replace(/discrete-spaces\(/g, "discrete(");
+      .replace(/aleph_2/g, "ℵ₂");
     const tokenRe = /[a-z0-9][a-z0-9-]*/gi;
     let last = 0;
     let m;
     let matchedAny = false;
     while ((m = tokenRe.exec(pretty)) !== null) {
       const tok = m[0];
-      if (meta.spaces[tok]) {
+      let link = null;
+      if (meta.spaces && meta.spaces[tok]) {
+        link = makeSpaceLink(tok, "q-witness-link");
+      } else if (meta.operators && meta.operators[tok]) {
+        link = makeOperatorLink(tok, "q-witness-link");
+      } else if (meta.families && meta.families[tok]) {
+        link = makeFamilyLink(tok, "q-witness-link");
+      }
+      if (link) {
         if (m.index > last) parent.appendChild(document.createTextNode(pretty.slice(last, m.index)));
-        parent.appendChild(makeSpaceLink(tok, "q-witness-link"));
+        parent.appendChild(link);
         last = m.index + tok.length;
         matchedAny = true;
       }
@@ -1120,6 +1145,7 @@
       const line = lines[i].replace(/^[-•*]\s*/, "").trim();
       if (!line) continue;
       if (/^Take\s+`[^`]+`\s*=/.test(line)) continue;
+      if (/^Let\s+`[^`]+`\s+be an arbitrary\b/i.test(line)) continue;
       if (/^Goal\s+`[^`]+`\s+follows from the theory:?$/.test(line)) continue;
       if (/^By assumption:/i.test(line)) continue;
       if (/^By theorem\s+"/.test(line)) continue;
@@ -1168,7 +1194,11 @@
       body.appendChild(ul);
     }
     const extraNotes = rawLines.filter(function (l) {
-      return !/^Take\s+`[^`]+`\s*=/.test(l) && !/\bsatisfies side condition\b/.test(l);
+      return (
+        !/^Take\s+`[^`]+`\s*=/.test(l) &&
+        !/^Let\s+`[^`]+`\s+be an arbitrary\b/i.test(l) &&
+        !/\bsatisfies side condition\b/.test(l)
+      );
     });
     if (extraNotes.length) {
       body.appendChild(el("p", "q-details-subhead", "Steps:"));
@@ -1260,6 +1290,16 @@
           }
         });
         card.appendChild(ul);
+      } else if (!keyNotes.length) {
+        card.appendChild(
+          el(
+            "p",
+            "q-card-note",
+            opts.isRefutation
+              ? "Contradictory by the axioms and logic of the query."
+              : "Holds directly from the logical structure of the query."
+          )
+        );
       }
 
       const citedSpaces = (proof.cited_spaces || []).filter(function (sid) { return !!meta.spaces[sid]; });
@@ -1277,11 +1317,91 @@
     return card;
   }
 
+  function formatUnknownItem(item) {
+    const s = String(item || "");
+    if (meta.properties && meta.properties[s]) return meta.properties[s].name;
+    const gidx = gridPropIdxById[s];
+    if (gidx !== undefined && gridProps[gidx]) return gridProps[gidx].n;
+    return s
+      .replace(/aleph_0/g, "ℵ₀")
+      .replace(/aleph_1/g, "ℵ₁")
+      .replace(/aleph_2/g, "ℵ₂")
+      .replace(/<=/g, "≤")
+      .replace(/>=/g, "≥")
+      .replace(/!=/g, "≠");
+  }
+
+  function renderMatchListSection(headingText, rows, opts) {
+    opts = opts || {};
+    if (!rows || !rows.length) return null;
+    const sec = el("section", "q-card" + (opts.cardClass ? " " + opts.cardClass : ""));
+    if (headingText) {
+      sec.appendChild(el("h3", "q-card-heading", headingText));
+    }
+    const ul = el("ul", "q-witness-list");
+    sec.appendChild(ul);
+    const pageSize = opts.pageSize || 10;
+    let offset = 0;
+    const moreBtn = el("button", "op-btn op-btn-sm", "Show more");
+    moreBtn.type = "button";
+
+    function appendBatch() {
+      const batch = rows.slice(offset, offset + pageSize);
+      batch.forEach(function (row) {
+        const li = el("li", "q-witness-item");
+        const assigns = row.assignments || [];
+        const line = el("div", null);
+        assigns.forEach(function (pair, idx) {
+          if (idx > 0) line.appendChild(document.createTextNode(", "));
+          if (assigns.length > 1) {
+            line.appendChild(el("code", "q-var-pill", pair[0]));
+            line.appendChild(document.createTextNode(" = "));
+          }
+          appendFormattedSpaceExpr(line, pair[1]);
+        });
+        li.appendChild(line);
+
+        if (row.axioms && row.axioms.length) {
+          const axDiv = el("div", "q-muted");
+          axDiv.appendChild(document.createTextNode("Assuming "));
+          appendAxiomList(axDiv, row.axioms, false);
+          li.appendChild(axDiv);
+        }
+        if (row.unknown && row.unknown.length) {
+          const unkDiv = el("div", "q-muted");
+          unkDiv.textContent = "Unknown: " + row.unknown.map(formatUnknownItem).join(", ");
+          li.appendChild(unkDiv);
+        }
+        ul.appendChild(li);
+      });
+      offset += batch.length;
+      moreBtn.hidden = offset >= rows.length;
+      if (!moreBtn.hidden) {
+        const rem = rows.length - offset;
+        moreBtn.textContent = "Show more (" + rem + " remaining)";
+      }
+    }
+
+    moreBtn.onclick = appendBatch;
+    sec.appendChild(moreBtn);
+    appendBatch();
+
+    if (opts.proofForDetails) {
+      const details = renderDerivationDetails(opts.proofForDetails, opts.detailsLabel || "Show derivation details");
+      if (details) sec.appendChild(details);
+    }
+    return sec;
+  }
+
   function renderWasmResult(res) {
     queryOutput.innerHTML = "";
 
-    const hasPartial = res.status === "unknown" && res.conditional && res.conditional.length > 0;
-    const verdictCls = hasPartial
+    const condMatches = res.conditional_matches || [];
+    const partialMatches = res.partial_matches || [];
+    const zfcMatches = res.matches || [];
+    const hasCond = (res.conditional && res.conditional.length > 0) || condMatches.length > 0;
+    const hasPartialBanner = res.status === "unknown" && hasCond;
+    const verdictCls = hasPartialBanner
       ? "query-verdict query-verdict-unknown query-verdict-partial"
       : "query-verdict query-verdict-" + res.status;
 
@@ -1289,15 +1409,26 @@
     let badgeText = res.status.toUpperCase();
     if (res.status === "independent") {
       badgeText = "INDEPENDENT";
-    } else if (hasPartial) {
-      const dir = res.conditional[0].answer === "yes" ? "CONSISTENT YES" : "CONSISTENT NO";
+    } else if (hasPartialBanner) {
+      const dir =
+        res.conditional && res.conditional.length > 0 && res.conditional[0].answer === "no"
+          ? "CONSISTENT NO"
+          : "CONSISTENT YES";
       badgeText = "UNKNOWN IN ZFC · " + dir;
     }
     header.appendChild(el("span", "query-badge", badgeText));
 
     const summary = el("span", "query-verdict-summary");
     if (res.status === "yes" || res.status === "no") {
-      if (res.axioms && res.axioms.length) {
+      if (zfcMatches.length > 1) {
+        const noun = res.status === "yes" ? "examples" : "counterexamples";
+        if (res.axioms && res.axioms.length) {
+          summary.appendChild(document.createTextNode(zfcMatches.length + " " + noun + " assuming "));
+          appendAxiomList(summary, res.axioms, false);
+        } else {
+          summary.textContent = zfcMatches.length + " " + noun + " in ZFC";
+        }
+      } else if (res.axioms && res.axioms.length) {
         summary.appendChild(document.createTextNode("Assuming "));
         appendAxiomList(summary, res.axioms, false);
       } else {
@@ -1310,12 +1441,20 @@
       } else {
         summary.textContent = "Independent of ZFC — both outcomes hold in consistent models";
       }
-    } else if (hasPartial) {
-      const c0 = res.conditional[0];
-      summary.appendChild(document.createTextNode("Open in ZFC, but "));
-      summary.appendChild(el("strong", null, c0.answer === "yes" ? "holds" : "fails"));
-      summary.appendChild(document.createTextNode(" assuming "));
-      appendAxiomList(summary, c0.axioms, c0.large_cardinal);
+    } else if (hasPartialBanner) {
+      if (res.conditional && res.conditional.length > 0) {
+        const c0 = res.conditional[0];
+        summary.appendChild(document.createTextNode("Open in ZFC, but "));
+        summary.appendChild(el("strong", null, c0.answer === "yes" ? "holds" : "fails"));
+        summary.appendChild(document.createTextNode(" assuming "));
+        appendAxiomList(summary, c0.axioms, c0.large_cardinal);
+      } else {
+        summary.textContent =
+          "Open in ZFC — " +
+          condMatches.length +
+          (condMatches.length === 1 ? " conditional example" : " conditional examples") +
+          " below";
+      }
     } else {
       summary.textContent = "Not settled by the current verified library";
     }
@@ -1323,10 +1462,58 @@
     queryOutput.appendChild(header);
 
     if (res.status === "yes") {
-      queryOutput.appendChild(renderProofCard(res.proof, { isCounterexample: false, isRefutation: false }));
+      if (zfcMatches.length > 1) {
+        queryOutput.appendChild(
+          renderMatchListSection(
+            zfcMatches.length + " verified examples",
+            zfcMatches,
+            { proofForDetails: res.proof, detailsLabel: "Show primary derivation details" }
+          )
+        );
+      } else {
+        queryOutput.appendChild(renderProofCard(res.proof, { isCounterexample: false, isRefutation: false }));
+      }
+      if (condMatches.length) {
+        queryOutput.appendChild(
+          renderMatchListSection(
+            "Conditional examples (" + condMatches.length + ")",
+            condMatches,
+            { cardClass: "q-card-yes" }
+          )
+        );
+      }
+      if (partialMatches.length) {
+        queryOutput.appendChild(
+          renderMatchListSection("Possible matches (" + partialMatches.length + ")", partialMatches)
+        );
+      }
     } else if (res.status === "no") {
-      const hasW = !!(res.proof && res.proof.witness_assignments && res.proof.witness_assignments.length);
-      queryOutput.appendChild(renderProofCard(res.proof, { isCounterexample: hasW, isRefutation: !hasW }));
+      if (zfcMatches.length > 1) {
+        queryOutput.appendChild(
+          renderMatchListSection(
+            zfcMatches.length + " verified counterexamples",
+            zfcMatches,
+            { proofForDetails: res.proof, detailsLabel: "Show primary derivation details" }
+          )
+        );
+      } else {
+        const hasW = !!(res.proof && res.proof.witness_assignments && res.proof.witness_assignments.length);
+        queryOutput.appendChild(renderProofCard(res.proof, { isCounterexample: hasW, isRefutation: !hasW }));
+      }
+      if (condMatches.length) {
+        queryOutput.appendChild(
+          renderMatchListSection(
+            "Conditional counterexamples (" + condMatches.length + ")",
+            condMatches,
+            { cardClass: "q-card-no" }
+          )
+        );
+      }
+      if (partialMatches.length) {
+        queryOutput.appendChild(
+          renderMatchListSection("Possible counterexamples (" + partialMatches.length + ")", partialMatches)
+        );
+      }
     } else if (res.status === "independent") {
       const grid = el("div", "q-branches");
       grid.appendChild(
@@ -1353,25 +1540,81 @@
         })
       );
       queryOutput.appendChild(grid);
-    } else {
-      (res.conditional || []).forEach(function (c) {
-        const isYes = c.answer === "yes";
-        const hasW = !!(c.proof && c.proof.witness_assignments && c.proof.witness_assignments.length);
+      if (res.yes_matches && res.yes_matches.length > 1) {
         queryOutput.appendChild(
-          renderProofCard(c.proof, {
-            cardClass: isYes ? "q-card-yes" : "q-card-no",
-            isCounterexample: !isYes && hasW,
-            isRefutation: !isYes && !hasW,
-            headingFn: function (h) {
-              h.appendChild(
-                el("span", "q-branch-tag " + (isYes ? "q-branch-yes" : "q-branch-no"), isYes ? "CONSISTENT YES" : "CONSISTENT NO")
-              );
-              h.appendChild(document.createTextNode(" Assuming "));
-              appendAxiomList(h, c.axioms, c.large_cardinal);
-            },
-          })
+          renderMatchListSection(
+            "All conditional examples (" + res.yes_matches.length + ")",
+            res.yes_matches,
+            { cardClass: "q-card-yes" }
+          )
         );
-      });
+      }
+      if (res.no_matches && res.no_matches.length > 1) {
+        queryOutput.appendChild(
+          renderMatchListSection(
+            "All conditional counterexamples (" + res.no_matches.length + ")",
+            res.no_matches,
+            { cardClass: "q-card-no" }
+          )
+        );
+      }
+    } else {
+      const primaryYesCond = (res.conditional || []).find(function (c) { return c.answer === "yes"; });
+      if (condMatches.length > 0) {
+        queryOutput.appendChild(
+          renderMatchListSection(
+            "Conditional examples (" + condMatches.length + ")",
+            condMatches,
+            {
+              cardClass: "q-card-yes",
+              proofForDetails: primaryYesCond ? primaryYesCond.proof : null,
+              detailsLabel: "Show primary conditional derivation",
+            }
+          )
+        );
+        // Also render any non-yes conditional branches (e.g. a consistent NO theorem).
+        (res.conditional || []).forEach(function (c) {
+          if (c.answer === "yes") return;
+          const hasW = !!(c.proof && c.proof.witness_assignments && c.proof.witness_assignments.length);
+          queryOutput.appendChild(
+            renderProofCard(c.proof, {
+              cardClass: "q-card-no",
+              isCounterexample: hasW,
+              isRefutation: !hasW,
+              headingFn: function (h) {
+                h.appendChild(el("span", "q-branch-tag q-branch-no", "CONSISTENT NO"));
+                h.appendChild(document.createTextNode(" Assuming "));
+                appendAxiomList(h, c.axioms, c.large_cardinal);
+              },
+            })
+          );
+        });
+      } else {
+        (res.conditional || []).forEach(function (c) {
+          const isYes = c.answer === "yes";
+          const hasW = !!(c.proof && c.proof.witness_assignments && c.proof.witness_assignments.length);
+          queryOutput.appendChild(
+            renderProofCard(c.proof, {
+              cardClass: isYes ? "q-card-yes" : "q-card-no",
+              isCounterexample: !isYes && hasW,
+              isRefutation: !isYes && !hasW,
+              headingFn: function (h) {
+                h.appendChild(
+                  el("span", "q-branch-tag " + (isYes ? "q-branch-yes" : "q-branch-no"), isYes ? "CONSISTENT YES" : "CONSISTENT NO")
+                );
+                h.appendChild(document.createTextNode(" Assuming "));
+                appendAxiomList(h, c.axioms, c.large_cardinal);
+              },
+            })
+          );
+        });
+      }
+
+      if (partialMatches.length > 0) {
+        queryOutput.appendChild(
+          renderMatchListSection("Possible matches (" + partialMatches.length + ")", partialMatches)
+        );
+      }
 
       const impact = res.impact || {};
       if ((impact.if_yes && impact.if_yes.length) || (impact.if_no && impact.if_no.length)) {
@@ -1403,7 +1646,7 @@
           }
         );
         queryOutput.appendChild(sec);
-      } else if (!hasPartial) {
+      } else if (!hasPartialBanner && !partialMatches.length) {
         queryOutput.appendChild(
           el("p", "q-card-note", "No witness or refutation was found in the current verified library (including consistent axiom extensions when enabled).")
         );
@@ -1548,6 +1791,8 @@
       maxDepth: parseInt(depthInput.value, 10) || 2,
       maxNodes: 256,
       sweepAxioms: sweepInput.checked,
+      maxWitnesses: 200,
+      includePartial: true,
     });
   }
 
@@ -1586,12 +1831,12 @@
       return;
     }
 
-    // Fast path: simple single-space binary conjunctions resolved instantaneously via TBX_GRID!
-    if (info.isPureGridExists && renderGridAnswer(info)) {
-      reqId += 1; // cancel any stale in-flight WASM request
-      clearTimeout(debounceTimer);
-      clearTimeout(errorDelayTimer);
-      pendingQuery = null;
+    // Show an instant TBX_GRID preview while WASM initializes; once WASM is ready, run every query
+    // through the unified query engine so equivalent formulations (e.g. `~finite(x)` vs `size(x) >= aleph_0`)
+    // always produce identical examples, conditional examples, possible matches, and open-problem impact.
+    if (!workerReady && info.isPureGridExists && renderGridAnswer(info)) {
+      pendingQuery = q;
+      startWorker();
       return;
     }
 

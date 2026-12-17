@@ -1,0 +1,69 @@
+id: TBE-J-00002
+slug: biconnected-complete-metric-spaces
+title: "Complete Metric and Polish Biconnected Spaces Without a Dispersion Point"
+short_title: "Complete metric and Polish biconnected spaces"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Continua & Dimension Theory"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Opus"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proofs by Claude Opus and GPT-6.3 Astra, directed by David R. MacIver and Vinicius de Oliveira Rodrigues"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the CH construction and formalisation"
+  - name: "Vinicius de Oliveira Rodrigues"
+    role: "Directed the V = L Polish construction (with GPT-6.3 Astra)"
+open_problems:
+  - TBE-OP-0169
+  - TBE-OP-0700
+spaces:
+  - complete-metric-biconnected-space
+  - polish-biconnected-vl
+lean_declarations:
+  - TopologyByExample.hasCountableDispersionSet_of_polishSpace_biconnected
+  - TopologyByExample.Conj5Complete.exists_counterexample
+  - TopologyByExample.Conj5Complete.isTotallyDisconnected_of_isSeparable
+  - TopologyByExample.PolishBiconnectedVL.Space.biconnectedSpace
+  - TopologyByExample.PolishBiconnectedVL.Space.not_hasDispersionPoint
+summary: >-
+  Proves in ZFC that every Polish biconnected space has a countable
+  dispersion set, and constructs dispersion-free completely metrizable
+  (under $\mathsf{CH}$) and Polish (under $V = L$) biconnected spaces
+  addressing Lipham's question.
+abstract: >-
+  We study the existence of completely metrizable and Polish biconnected spaces
+  without a dispersion point, addressing questions of D. S. Lipham (2016, 2018).
+  First, we prove in $\mathsf{ZFC}$ that every Polish biconnected space has a
+  countable dispersion set—a countable subset whose complement is totally
+  disconnected. Second, we present a unified complete-metric gluing construction
+  that attaches a family of totally disconnected Polish spaces, each with a
+  closed discrete set of boundary points, along a common countable discrete
+  subset so that distinct identified points lie at distance $1$. Applying this
+  construction under $\mathsf{CH}$ to a transfinite family of Cantor sets in
+  the Knaster bucket-handle continuum yields a non-separable completely
+  metrizable biconnected space that remains connected after deleting any finite
+  set and whose every separable subspace is totally disconnected. Applying the
+  same construction instead to an analytic subset of the $2$-adic odometer
+  suspension built via Vidnyánszky's coanalytic induction principle (which
+  holds in $V = L$) allows the attached family to be parametrised continuously
+  by a zero-dimensional Polish space, yielding a Polish biconnected space
+  without a dispersion point.
+novelty_note: >-
+  Lipham's 2016 dissertation (§2.2, Question 1 = TBE-OP-0700) asked whether a
+  completely metrizable biconnected space without a dispersion point exists;
+  his 2018 *Fundamenta Mathematicae* paper (§7, Question 1 = TBE-OP-0169)
+  asked the stronger separable (Polish) question. The $\mathsf{CH}$
+  non-separable construction and the $\mathsf{ZFC}$ countable-dispersion-set
+  theorem were developed as part of the Topology by Example project, and the
+  $V = L$ Polish construction arose from an unpublished 2026 note directed by
+  Vinicius de Oliveira Rodrigues with GPT-6.3 Astra. Both the $\mathsf{ZFC}$
+  existence question and the $\mathsf{CH}$ Polish question remain open. No
+  priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00002-v1.0.0.pdf"

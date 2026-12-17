@@ -5,7 +5,7 @@ construction:
   args: [klein-bottle-cross-sphere, unit-interval]
 lean:
   type: "(TopologyByExample.CWKleinBottle × TopologyByExample.EuclSphere 2) × unitInterval"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.LeafBundle003
 forms:
   subject: the cylinder on the product of the Klein bottle and the two-sphere
 ---

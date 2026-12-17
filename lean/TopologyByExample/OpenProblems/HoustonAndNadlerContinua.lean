@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import TopologyByExample.Spaces.PseudoArc
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import TopologyByExample.Spaces.Polish.Bundle08
-public import TopologyByExample.Spaces.Polish.Bundle07
-public import TopologyByExample.Theorems.Connectedness.Bundle08
-public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # Open Pure-Topology Problems from the *Houston Problem Book* and *Continuum Theory*

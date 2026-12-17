@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.SeparableLevelsTails
+public import TopologyByExample.Spaces.TinyBundle017
 
 /-!
 # Biconnectedness via finite changes of rows

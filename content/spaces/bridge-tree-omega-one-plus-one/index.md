@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BridgeProfiles.ClosedOrdinal
-  module: TopologyByExample.Spaces.Polish.Bundle16
+  module: TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 forms:
   subject: the ultrafilter bridge tree over $[0, \omega_1]$
 ---

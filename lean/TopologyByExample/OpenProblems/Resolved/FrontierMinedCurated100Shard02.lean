@@ -6,11 +6,11 @@ Authors: Deklan Webster, David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
-import TopologyByExample.Spaces.General.Bundle06
-import TopologyByExample.Spaces.General.Bundle07
-public import TopologyByExample.Spaces.SigmaProduct.Bundle01
-public import TopologyByExample.Theorems.CWComplexes.Bundle03
-public import TopologyByExample.Theorems.SetTheoretic.Bundle07
+public import TopologyByExample.Spaces.SigmaProduct.LargeIndex
+public import TopologyByExample.Theorems.CWSubmetrizable
+public import TopologyByExample.Theorems.CountableDeletionTransfer
+import TopologyByExample.Spaces.HausdorffBranchSpace
+import TopologyByExample.Spaces.RigidAttachments
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard02`

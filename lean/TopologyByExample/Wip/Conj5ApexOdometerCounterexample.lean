@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.General.Bundle22
+public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Theorems.DispersionPoint
 public import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Topology.TietzeExtension

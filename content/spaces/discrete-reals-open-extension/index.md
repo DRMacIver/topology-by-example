@@ -5,7 +5,7 @@ construction:
   args: [discrete-reals]
 lean:
   type: "TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)"
-  module: TopologyByExample.Operators.ConsolidatedPart02
+  module: TopologyByExample.Operators.SparseTwin001
 forms:
   subject: the open extension of the uncountable discrete space
 ---
@@ -15,4 +15,4 @@ The space is the [open extension](../../operators/open-extension.md) of the [unc
 
 ## Description
 
-The uncountable discrete space is anticompact, extremally disconnected, locally arc connected and has a $\sigma$-locally finite base, while it is neither Lindelöf nor $\sigma$-compact. Its open extension is [compact](../../theorems/open-extension-compact.md) (hence Lindelöf and $\sigma$-compact), infinite (hence not anticompact), [not extremally disconnected](../../theorems/open-extension-extremally-disconnected.md), [not locally arc connected](../../theorems/open-extension-locally-arc-connected.md) and [does not have a $\sigma$-locally finite base](../../theorems/open-extension-sigma-locally-finite-base.md).
+The uncountable discrete space is anticompact, extremally disconnected, locally injectively path connected and has a $\sigma$-locally finite base, while it is neither Lindelöf nor $\sigma$-compact. Its open extension is [compact](../../theorems/open-extension-compact.md) (hence Lindelöf and $\sigma$-compact), infinite (hence not anticompact), [not extremally disconnected](../../theorems/open-extension-extremally-disconnected.md), [not locally injectively path connected](../../theorems/open-extension-locally-injectively-path-connected.md) and [does not have a $\sigma$-locally finite base](../../theorems/open-extension-sigma-locally-finite-base.md).

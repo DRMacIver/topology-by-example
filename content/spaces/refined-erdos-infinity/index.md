@@ -7,7 +7,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.RefinedErdosInfinity
-  module: TopologyByExample.Spaces.Polish.Bundle07
+  module: TopologyByExample.Spaces.LeafBundle020
 forms:
   subject: the refined Erdős dispersion space
 ---

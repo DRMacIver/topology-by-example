@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.AttachedLines Circle
-  module: TopologyByExample.Theorems.Connectedness.Bundle13
+  module: TopologyByExample.Theorems.CutPointExamples
 forms:
   subject: the circle with a line attached at every point
 ---

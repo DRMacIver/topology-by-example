@@ -5,22 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.General.Bundle26
-public import TopologyByExample.Spaces.General.Bundle20
-public import TopologyByExample.Spaces.RudinPart03
-public import TopologyByExample.Spaces.SetTheoretic.Bundle05
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
+public import TopologyByExample.Spaces.RudinPart04
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for open-problem frontier and literature spaces
@@ -112,9 +100,10 @@ private theorem isMeagre_biUnion_countable {X : Type*} [TopologicalSpace X] {A :
     (hA : A.Countable) {f : X → Set X} (hf : ∀ x ∈ A, IsMeagre (f x)) :
     IsMeagre (⋃ x ∈ A, f x) := by
   rcases A.eq_empty_or_nonempty with rfl | hne
-  · simp [IsMeagre]
+  · simp only [IsMeagre, mem_empty_iff_false, iUnion_of_empty, iUnion_empty, compl_empty, univ_mem]
   · obtain ⟨g, rfl⟩ := hA.exists_eq_range hne
-    have : (⋃ x ∈ range g, f x) = ⋃ n, f (g n) := by ext y; simp
+    have : (⋃ x ∈ range g, f x) = ⋃ n, f (g n) := by ext y; simp only [mem_range, iUnion_exists,
+        iUnion_iUnion_eq', mem_iUnion]
     rw [this]
     exact isMeagre_iUnion_nat fun n ↦ hf (g n) ⟨n, rfl⟩
 
@@ -132,10 +121,10 @@ theorem vanMillPolBaireSpace_cardinality_c : #VanMillPolBaireSpace = 𝔠 := by
           Sum.inr ⟨f, h⟩
       left_inv := fun x ↦ by
         cases x with
-        | inl y => simp [y.property]
+        | inl y => simp only [Sum.elim_inl, y.property, ↓reduceDIte, Subtype.coe_eta]
         | inr y =>
           have hy : StationaryBaire.seqSup y.val ∉ vanMillPolStationary := y.property
-          simp [hy]
+          simp only [Sum.elim_inr, hy, ↓reduceDIte, Subtype.coe_eta]
       right_inv := fun f ↦ by
         by_cases h : StationaryBaire.seqSup f ∈ vanMillPolStationary <;> simp [h] }
   rw [Cardinal.mk_congr e]
@@ -350,7 +339,8 @@ theorem countableCofinalityOrdinals_not_ccc :
     exact OmegaOne.toOrd_injective (Order.succ_injective h1)
   · intro α
     let y : CountableCofinalityOrdinals.Big := CountableCofinalityOrdinals.homeomorph (f α)
-    have hyval : y.val = Order.succ α.toOrd := by simp [y, f]
+    have hyval : y.val = Order.succ α.toOrd := by simp only [Homeomorph.apply_symm_apply,
+        Order.succ_eq_add_one, y, f]
     have hopen_big : IsOpen ({y} : Set CountableCofinalityOrdinals.Big) := by
       have heq : ({y} : Set CountableCofinalityOrdinals.Big) =
           Subtype.val ⁻¹' Set.Ioo α.toOrd (Order.succ (Order.succ α.toOrd)) := by
@@ -363,7 +353,7 @@ theorem countableCofinalityOrdinals_not_ccc :
       exact isOpen_Ioo.preimage continuous_subtypeVal
     have hpre : ({f α} : Set CountableCofinalityOrdinalsSpace) =
         CountableCofinalityOrdinals.homeomorph ⁻¹' {y} := by
-      ext z; simp [y]
+      ext z; simp only [mem_singleton_iff, mem_preimage, EmbeddingLike.apply_eq_iff_eq, y]
     rw [hpre]
     exact hopen_big.preimage CountableCofinalityOrdinals.homeomorph.continuous
 
@@ -592,7 +582,7 @@ theorem seqCompactTychonoffCorkscrew_not_countablyTight :
   let W : Set RegularNotCompletelyRegular.SquareCorkscrew.Plank :=
     {q | q.val.2 ∉ ((↑) '' Set.Iic β : Set (OnePoint OmegaOne))}
   have hW_open : IsOpen W := by
-    have hIic_eq : Set.Iic β = Set.Icc (⊥ : OmegaOne) β := by ext γ; simp
+    have hIic_eq : Set.Iic β = Set.Icc (⊥ : OmegaOne) β := by ext γ; simp only [mem_Iic, Icc_bot]
     have hcomp : IsCompact ((↑) '' Set.Iic β : Set (OnePoint OmegaOne)) := by
       rw [hIic_eq]
       exact (isCompact_Icc (a := (⊥ : OmegaOne)) (b := β)).image OnePoint.continuous_coe
@@ -835,7 +825,7 @@ theorem sigmaProductCantorCube_sigmaCompact :
         omega
       · have heq : {z : Set ℝ → Bool | ∀ a ∈ s, z a = true} =
             ⋂ a ∈ s, (fun z : Set ℝ → Bool ↦ z a) ⁻¹' {true} := by
-          ext z; simp
+          ext z; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff]
         rw [heq]
         exact isOpen_biInter_finset fun a _ ↦ (isOpen_discrete _).preimage (continuous_apply a)
     exact (IsInducing.subtypeVal.isCompact_iff).2 hcl.isCompact
@@ -867,7 +857,7 @@ theorem sigmaProductCantorCube_not_secondCategory :
       omega
     · have heq : {z : SigmaProductCantorCubePowersetReals | ∀ a ∈ s, z.val a = true} =
           ⋂ a ∈ s, (fun z : SigmaProductCantorCubePowersetReals ↦ z.val a) ⁻¹' {true} := by
-        ext z; simp
+        ext z; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff]
       rw [heq]
       exact isOpen_biInter_finset fun a _ ↦
         (isOpen_discrete ({true} : Set Bool)).preimage
@@ -894,7 +884,7 @@ theorem sigmaProductCantorCube_not_secondCategory :
     · exact Or.inl haJ
     · by_cases haI : a ∈ I
       · exact Or.inr haI
-      · simp [haJ, haI] at ha
+      · simp only [haJ, ↓reduceIte, haI, Bool.false_eq_true] at ha
   let z : SigmaProductCantorCubePowersetReals := ⟨y, hy_fin⟩
   have hzW : z.val ∈ W := huW fun a haI ↦ by
     have haJ : a ∉ J := fun haJ ↦ (hJsub haJ) haI
@@ -934,7 +924,7 @@ theorem sigmaProductCantorCube_not_wlc :
         simp only [mem_ofPred_eq, y] at ha
         by_contra haF
         have haF' : a ∉ F := haF
-        simp [haF'] at ha
+        simp only [haF', ↓reduceIte, Bool.false_eq_true] at ha
     let z : SigmaProductCantorCubePowersetReals := ⟨y, hy_fin⟩
     have hzW : z.val ∈ W := huW fun a haI ↦ by
       have ha_not : a ∉ range fun n ↦ (e n).val := by
@@ -951,13 +941,15 @@ theorem sigmaProductCantorCube_not_wlc :
       simpa [z, hya] using (hu a haI).2
     have hzO : z.val ∈ O := hvO fun a haF ↦ by
       have haF' : a ∈ F := haF
-      have hya : y a = w a := by simp [y, haF']
+      have hya : y a = w a := by simp only [Bool.ite_false_right, haF', decide_true, Bool.true_and,
+          y]
       simpa [z, hya] using (hv a haF).2
     exact ⟨z.val, hzO, z, hVK hzW, rfl⟩
   rw [hKcl.closure_eq] at hw_cl
   obtain ⟨x, _, hxw⟩ := hw_cl
   have hinf_supp : {a | w a = true}.Infinite := by
-    have : {a | w a = true} = range fun n ↦ (e n).val := by ext a; simp [w]
+    have : {a | w a = true} = range fun n ↦ (e n).val := by ext a; simp only [mem_range,
+        decide_eq_true_eq, mem_ofPred_eq, w]
     rw [this]
     exact Set.infinite_range_of_injective (Subtype.val_injective.comp e.injective)
   have hfin_w : {a | w a = true}.Finite := hxw ▸ x.property
@@ -982,7 +974,7 @@ private theorem sigmaProductCantorCube_eq_zero_of_mem_closure_single_diff
   have hx_eq : x = SigmaProductCantorCube.single (g i) := by
     apply Subtype.ext; funext t
     by_cases ht : t = g i
-    · simp [ht, ← hs_eq, hst, SigmaProductCantorCube.single_apply]
+    · simp only [ht, ← hs_eq, hst, SigmaProductCantorCube.single_apply, decide_true]
     · simp only [SigmaProductCantorCube.single_apply, decide_eq_false ht]
       by_contra htf
       have htt : x.val t = true := Bool.eq_true_of_not_eq_false htf
@@ -1043,7 +1035,8 @@ theorem sigmaProductCantorCube_not_completelyNormal :
       have hUo : IsOpen U :=
         (isOpen_discrete ({true} : Set Bool)).preimage
           ((continuous_apply (b n)).comp continuous_subtypeVal)
-      have hmem : ptB n ∈ U := by simp [U, ptB, SigmaProductCantorCube.single_apply]
+      have hmem : ptB n ∈ U := by simp only [mem_preimage, SigmaProductCantorCube.single_apply,
+          decide_true, mem_singleton_iff, U, ptB]
       obtain ⟨y, hyU, α, rfl⟩ := mem_closure_iff.1 hxA U hUo hmem
       simp only [U, mem_preimage, mem_singleton_iff, ptA, SigmaProductCantorCube.single_apply,
         decide_eq_true_eq] at hyU
@@ -1055,7 +1048,8 @@ theorem sigmaProductCantorCube_not_completelyNormal :
       have hUo : IsOpen U :=
         (isOpen_discrete ({true} : Set Bool)).preimage
           ((continuous_apply (a α)).comp continuous_subtypeVal)
-      have hmem : ptA α ∈ U := by simp [U, ptA, SigmaProductCantorCube.single_apply]
+      have hmem : ptA α ∈ U := by simp only [mem_preimage, SigmaProductCantorCube.single_apply,
+          decide_true, mem_singleton_iff, U, ptA]
       obtain ⟨y, hyU, n, rfl⟩ := mem_closure_iff.1 hxB U hUo hmem
       simp only [U, mem_preimage, mem_singleton_iff, ptB, SigmaProductCantorCube.single_apply,
         decide_eq_true_eq] at hyU
@@ -1172,7 +1166,7 @@ theorem sigmaProductCantorCube_not_completelyNormal :
       have hle : n ≤ Ns.sup id := Finset.le_sup (f := id) hn_mem
       omega
     have heq : (ptAB α n).val s = (ptA α).val s := by
-      simp [ptAB, ptA, SigmaProductCantorCube.single_apply, hsne]
+      simp only [hsne, or_false, SigmaProductCantorCube.single_apply, ptA, ptAB]
     simpa [heq] using (hu s hsI).2
   choose N hN using hU_ev
   -- By pigeonhole, some `N₀ : ℕ` is attained for infinitely (uncountably) many `α : OmegaOne`.
@@ -1180,7 +1174,8 @@ theorem sigmaProductCantorCube_not_completelyNormal :
     by_contra h
     push Not at h
     have hcnt : (Set.univ : Set OmegaOne).Countable := by
-      have heq : (Set.univ : Set OmegaOne) = ⋃ k : ℕ, {α | N α = k} := by ext α; simp
+      have heq : (Set.univ : Set OmegaOne) = ⋃ k : ℕ, {α | N α = k} := by ext α; simp only [
+          mem_univ, mem_iUnion, mem_ofPred_eq, exists_eq']
       rw [heq]
       exact countable_iUnion fun k ↦ (h k).countable
     exact not_countable (α := OmegaOne) (countable_univ_iff.1 hcnt)
@@ -1198,7 +1193,7 @@ theorem sigmaProductCantorCube_not_completelyNormal :
     refine huW fun s hsI ↦ ?_
     have hsne : s ≠ a α := fun hsa ↦ hαgood (show a α ∈ I from hsa ▸ hsI)
     have heq : (ptAB α N₀).val s = (ptB N₀).val s := by
-      simp [ptAB, ptB, SigmaProductCantorCube.single_apply, hsne]
+      simp only [hsne, false_or, SigmaProductCantorCube.single_apply, ptB, ptAB]
     simpa [heq] using (hu s hsI).2
   exact hUV α N₀ ⟨hmemU, hmemV⟩
 
@@ -1245,11 +1240,12 @@ theorem seqCompactNonUrysohnHausdorff_not_ccc :
     have hsing : ({T2NotUrysohnSeqCompact.Pt.old (Order.succ α, ((0 : ℕ) : OnePoint ℕ))} :
         Set SeqCompactNonUrysohnHausdorff) =
         T2NotUrysohnSeqCompact.Pt.old '' ({Order.succ α} ×ˢ {((0 : ℕ) : OnePoint ℕ)}) := by
-      ext x; simp
+      ext x; simp only [mem_singleton_iff, singleton_prod_singleton, image_singleton]
     rw [hsing]
     refine T2NotUrysohnSeqCompact.isOpen_image_old ?_
     refine IsOpen.prod ?_ (by
-      have : ({((0 : ℕ) : OnePoint ℕ)} : Set (OnePoint ℕ)) = (↑) '' ({0} : Set ℕ) := by simp
+      have : ({((0 : ℕ) : OnePoint ℕ)} : Set (OnePoint ℕ)) = (↑) '' ({0} : Set ℕ) := by simp only [
+          image_singleton]
       rw [this]
       exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (isOpen_discrete _))
     have heq : ({Order.succ α} : Set OmegaOne) = Set.Ioo α (Order.succ (Order.succ α)) := by
@@ -1275,7 +1271,7 @@ theorem seqCompactNonUrysohnHausdorff_scattered :
       have hα₀_min : ∀ α ∈ A, α₀ ≤ α := fun α hα ↦
         not_lt.1 fun hlt ↦ wellFounded_lt.not_lt_min A hα hlt
       have hIic_open : IsOpen (Set.Iic α₀) := by
-        have : Set.Iic α₀ = Set.Iio (Order.succ α₀) := by ext γ; simp
+        have : Set.Iic α₀ = Set.Iio (Order.succ α₀) := by ext γ; simp only [mem_Iic, Order.Iio_succ]
         rw [this]; exact isOpen_Iio
       by_cases hnat : ∃ n : ℕ, T2NotUrysohnSeqCompact.Pt.old (α₀, (n : OnePoint ℕ)) ∈ S
       · obtain ⟨n, hn⟩ := hnat
@@ -1283,7 +1279,8 @@ theorem seqCompactNonUrysohnHausdorff_scattered :
         let U : Set SeqCompactNonUrysohnHausdorff :=
           T2NotUrysohnSeqCompact.Pt.old '' (Set.Iic α₀ ×ˢ {(n : OnePoint ℕ)})
         have hUo : IsOpen U := T2NotUrysohnSeqCompact.isOpen_image_old (hIic_open.prod (by
-          have : ({(n : OnePoint ℕ)} : Set (OnePoint ℕ)) = (↑) '' ({n} : Set ℕ) := by simp
+          have : ({(n : OnePoint ℕ)} : Set (OnePoint ℕ)) = (↑) '' ({n} : Set ℕ) := by simp only [
+              image_singleton]
           rw [this]
           exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (isOpen_discrete _)))
         have hpU : p ∈ U := ⟨(α₀, (n : OnePoint ℕ)), ⟨(le_rfl : α₀ ≤ α₀), rfl⟩, rfl⟩
@@ -1379,7 +1376,7 @@ theorem seqCompactNonUrysohnHausdorff_semiregular :
           refine ⟨{⊥}, ?_, isClosed_singleton, rfl, singleton_subset_iff.2 hαV₁, ⊥,
             fun δ hδ ↦ le_of_eq (mem_singleton_iff.1 hδ)⟩
           have : ({(⊥ : OmegaOne)} : Set OmegaOne) = Set.Iio (Order.succ ⊥) := by
-            ext γ; simp
+            ext γ; simp only [mem_singleton_iff, Order.Iio_succ, Iic_bot]
           rw [this]; exact isOpen_Iio
         · obtain ⟨⟨a, b⟩, ⟨ha, hb⟩, hsub⟩ :=
             (nhds_basis_Ioo' (⟨⊥, bot_lt_iff_ne_bot.2 hbot⟩)
@@ -1388,14 +1385,15 @@ theorem seqCompactNonUrysohnHausdorff_semiregular :
             fun δ hδ ↦ hsub ⟨lt_of_lt_of_le (Order.lt_succ a) hδ.1, lt_of_le_of_lt hδ.2 hb⟩,
             α, fun _ h ↦ h.2⟩
           have : Set.Icc (Order.succ a) α = Set.Ioo a (Order.succ α) := by
-            ext δ; simp
+            ext δ; simp only [Order.Icc_succ_left, mem_Ioc, Order.Ioo_succ_right]
           rw [this]; exact isOpen_Ioo
       obtain ⟨W₂, hW₂o, hW₂c, hyW₂, hW₂sub⟩ :
           ∃ W₂ : Set (OnePoint ℕ), IsOpen W₂ ∧ IsClosed W₂ ∧ y ∈ W₂ ∧ W₂ ⊆ V₂ := by
         cases y with
         | coe n =>
           refine ⟨{(n : OnePoint ℕ)}, ?_, isClosed_singleton, rfl, singleton_subset_iff.2 hyV₂⟩
-          have : ({(n : OnePoint ℕ)} : Set (OnePoint ℕ)) = (↑) '' ({n} : Set ℕ) := by simp
+          have : ({(n : OnePoint ℕ)} : Set (OnePoint ℕ)) = (↑) '' ({n} : Set ℕ) := by simp only [
+              image_singleton]
           rw [this]; exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (isOpen_discrete _)
         | infty =>
           have hfin : ((↑) ⁻¹' V₂ᶜ : Set ℕ).Finite :=
@@ -1488,7 +1486,8 @@ theorem seqCompactNonUrysohnHausdorff_semiregular :
                   exact hmod (hmn ▸ hm1)
             · exfalso
               have hIic_open : IsOpen (Set.Iic β) := by
-                have : Set.Iic β = Set.Iio (Order.succ β) := by ext γ; simp
+                have : Set.Iic β = Set.Iio (Order.succ β) := by ext γ; simp only [mem_Iic,
+                    Order.Iio_succ]
                 rw [this]; exact isOpen_Iio
               let O : Set SeqCompactNonUrysohnHausdorff :=
                 T2NotUrysohnSeqCompact.Pt.old '' (Set.Iic β ×ˢ Set.univ)
@@ -1861,7 +1860,7 @@ theorem compactT1Homogeneous_not_biconnected :
   have hunion : s ∪ t = Set.univ := by
     ext x
     change TbeOp4927.val x < 0 ∨ (0 : ℤ) ≤ TbeOp4927.val x ↔ True
-    simp [lt_or_ge]
+    simp only [lt_or_ge]
   rcases hbi.partition_subsingleton s t hs_pre ht_pre hdisj hunion with hs1 | ht1
   · have heq := hs1 (show TbeOp4927.pt (-1) ∈ s by change (-1 : ℤ) < 0; omega)
       (show TbeOp4927.pt (-2) ∈ s by change (-2 : ℤ) < 0; omega)
@@ -2405,8 +2404,8 @@ private theorem uncountableJohnstone_no_injective_continuous
   have hK_fin : K.Finite := Set.Finite.of_finite_image hK_img_fin hg_inj.injOn
   exact (Set.infinite_range_of_injective hseq_inj) (hK_fin.subset (subset_insert x _))
 
-/-- `UncountableJohnstoneDcpo` is not arc-connected: no injective continuous map from `[0, 1]`
-exists. -/
+/-- `UncountableJohnstoneDcpo` is not injectively path connected: no injective continuous map from
+`[0, 1]` exists. -/
 theorem uncountableJohnstone_not_injectivelyPathConnected : ¬ InjectivelyPathConnectedSpace
     UncountableJohnstoneDcpo := by
   intro harc
@@ -2418,7 +2417,8 @@ theorem uncountableJohnstone_not_injectivelyPathConnected : ¬ InjectivelyPathCo
   obtain ⟨p, hp_inj⟩ := harc.exists_injective_path a b hab
   exact uncountableJohnstone_no_injective_continuous p p.continuous hp_inj
 
-/-- `UncountableJohnstoneDcpo` is not locally arc-connected: it has no injective path at all. -/
+/-- `UncountableJohnstoneDcpo` is not locally injectively path connected: it has no injective path
+at all. -/
 theorem uncountableJohnstone_not_locallyInjectivelyPathConnected :
     ¬ LocallyInjectivelyPathConnectedSpace UncountableJohnstoneDcpo := by
   intro hloc
@@ -2565,7 +2565,8 @@ theorem uncountableJohnstone_not_wlc : ¬ WeaklyLocallyCompactSpace UncountableJ
     exact ⟨β, image_mono hUK hβU⟩
   have hIci_fin : (Set.Ici δ).Finite := hcols.subset hsub
   have hcnt : (Set.univ : Set OmegaOne).Countable := by
-    have : (Set.univ : Set OmegaOne) = Set.Iio δ ∪ Set.Ici δ := by ext α; simp
+    have : (Set.univ : Set OmegaOne) = Set.Iio δ ∪ Set.Ici δ := by ext α; simp only [mem_univ,
+        Iio_union_Ici]
     rw [this]
     exact (OmegaOne.countable_Iio δ).union hIci_fin.countable
   exact not_countable (α := OmegaOne) (countable_univ_iff.1 hcnt)
@@ -2998,7 +2999,7 @@ theorem deletedRatNiemytzkiCorkscrew_not_pseudocompact :
     · obtain ⟨x, -, rfl⟩ := hpH; simp
     · by_cases hpK : p ∈ S2MillerRefinements.ratNiemytzkiGluing.K
       · obtain ⟨x, -, rfl⟩ := hpK; simp
-      · simp [TopologyByExample.DoubleJones.Data.slot, hpH, hpK]
+      · simp only [Int.cast_zero, DoubleJones.Data.slot, hpH, ↓reduceIte, hpK]
   have hf_cont : Continuous f := by
     rw [continuous_def]
     intro U hUo
@@ -3021,7 +3022,7 @@ theorem deletedRatNiemytzkiCorkscrew_not_pseudocompact :
           · obtain ⟨x, -, rfl⟩ := hpH; simp
           · by_cases hpK : p ∈ S2MillerRefinements.ratNiemytzkiGluing.K
             · obtain ⟨x, -, rfl⟩ := hpK; simp
-            · simp [TopologyByExample.DoubleJones.Data.slot, hpH, hpK]
+            · simp only [Int.cast_zero, DoubleJones.Data.slot, hpH, ↓reduceIte, hpK, mem_preimage]
         rw [hpre]
         have hc : Continuous (fun p : S2MillerRefinements.RatNiemytzki ↦
             (max (0 : ℤ) (-n) : ℝ) * min p.val.toPlane.2 1) :=
@@ -4130,7 +4131,7 @@ theorem completeQBranchingTree_hasCountableDispersionSet :
           | succ m ih =>
             intro u hulen hunz
             cases u with
-            | nil => simp at hulen
+            | nil => simp only [List.length_nil, reduceCtorEq] at hulen
             | cons k u' =>
               have hu'_nz : z.val u' ≠ 0 := by
                 rw [BranchingTree.parent_eq z hunz]
@@ -4257,7 +4258,7 @@ theorem dowVanMillEDDowker_not_cardLeTwoPowC :
       have h2 : (2 : Ordinal.{0}) ≤ (n + 1 : ℕ) + 1 := by exact_mod_cast (show 2 ≤ n + 2 by omega)
       exact h2))
   have hcof_ω1 : (Ordinal.omega 1).cof = ℵ₁ := by
-    simp
+    simp only [cof_omega_one]
   have hcof_add : (Ordinal.omega 1 + Ordinal.omega 1).cof = ℵ₁ := by
     rw [Ordinal.cof_add _ (Ordinal.omega_pos 1).ne', hcof_ω1]
   let Φ : RudinDowker.Space → (ℕ → Bool) := fun x n ↦
@@ -4274,11 +4275,11 @@ theorem dowVanMillEDDowker_not_cardLeTwoPowC :
       refine ⟨2, fun n ↦ ?_⟩
       have h1 : (RudinDowker.ordinal (coord n)).cof = ℵ₁ := by
         cases n with
-        | zero => simp [coord]
+        | zero => simp only [RudinDowker.ordinal_coordinate, cof_omega_one, coord]
         | succ k =>
           dsimp only [coord]
           split_ifs
-          · simp
+          · simp only [RudinDowker.ordinal_coordinate, cof_omega_one]
           · rw [RudinDowker.ordinal_coordinate, hcof_add]
       rw [h1]
       exact ⟨Cardinal.aleph0_lt_aleph_one, Cardinal.aleph_lt_aleph.2 (by norm_num)⟩
@@ -4338,7 +4339,8 @@ theorem dowVanMillEDDowker_not_cardLeTwoPowC :
     exact RudinDowker.isClopen_box lower upper
   have hΦ_clopen : ∀ A : Set (ℕ → Bool), IsClopen (Φ ⁻¹' A) := fun A ↦ by
     have hopen : ∀ B : Set (ℕ → Bool), IsOpen (Φ ⁻¹' B) := fun B ↦ by
-      have : Φ ⁻¹' B = ⋃ s ∈ B, Φ ⁻¹' {s} := by ext x; simp
+      have : Φ ⁻¹' B = ⋃ s ∈ B, Φ ⁻¹' {s} := by ext x; simp only [mem_preimage,
+          biUnion_preimage_singleton]
       rw [this]
       exact isOpen_biUnion fun s _ ↦ (hΦ_clopen_fiber s).isOpen
     exact ⟨by simpa only [preimage_compl, compl_compl] using (hopen Aᶜ).isClosed_compl, hopen A⟩
@@ -4590,7 +4592,7 @@ theorem dowVanMillEDDowker_not_wlc :
   let p₀ : RudinDowker.Space := ⟨fun n ↦ RudinDowker.coordinate n (Ordinal.omega 1)
       (Ordinal.omega_le_omega.2 (by exact_mod_cast Nat.succ_pos n)),
     ⟨2, fun n ↦ by
-      have hcof : (Ordinal.omega 1).cof = ℵ₁ := by simp
+      have hcof : (Ordinal.omega 1).cof = ℵ₁ := by simp only [cof_omega_one]
       rw [RudinDowker.ordinal_coordinate, hcof]
       exact ⟨Cardinal.aleph0_lt_aleph_one, Cardinal.aleph_lt_aleph.2 (by norm_num)⟩⟩⟩
   let x₀ : DowVanMillExtremallyDisconnectedDowker := TbeOp0265.iota RudinDowker.Space p₀
@@ -4776,7 +4778,7 @@ theorem mooreZfcLSpace_frechetUrysohn : FrechetUrysohnSpace MooreZfcLSpace := by
     MooreLSpace.embed mooreZ c
   have hind : IsInducing w := ⟨rfl⟩
   have hsupp_zero : ∀ (y : MooreZfcLSpace) (α : OmegaOne), y.toΩ ≤ α → w y α = 0 := fun y α h ↦ by
-    simp [w, MooreLSpace.embed, MooreLSpace.point, not_lt.2 h]
+    simp only [MooreLSpace.embed, MooreLSpace.point, not_lt.2 h, ↓reduceIte, w]
   let enumIio : MooreZfcLSpace → ℕ → OmegaOne := fun y ↦
     if hne : (Set.Iio y.toΩ).Nonempty then
       fun m ↦

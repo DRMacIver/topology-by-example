@@ -6,15 +6,10 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Polish
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle06
+public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Theorems.Consolidated.RigidPseudoArcTree
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part05
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.Polish.Bundle08
-public import TopologyByExample.Theorems.Polish.Bundle04
-public import TopologyByExample.Theorems.Polish.Bundle06
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedPolishPart03`

@@ -1,0 +1,65 @@
+id: TBE-J-00003
+slug: covering-dimension-t-equivalence
+title: "Preservation of Covering Dimension Under t-Equivalence"
+short_title: "Covering dimension under t-equivalence"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Evgenii Pavlov"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Contributed the Lean 4 solution"
+open_problems:
+  - TBE-OP-0015
+  - TBE-OP-0007
+  - TBE-OP-0026
+  - TBE-OP-0027
+  - TBE-OP-0056
+  - TBE-OP-0641
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0015.proved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0027.proved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0056.proved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0007.disproved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0026.disproved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0641.proved
+summary: >-
+  Proves in ZFC that $t$-equivalence of Tychonoff spaces preserves covering
+  dimension, settling Pestov's and Arhangel'skii's questions on dimension
+  invariance under homeomorphisms of $C_p(X)$.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that $t$-equivalence of Tychonoff spaces—the
+  existence of a homeomorphism between their spaces $C_p(X)$ and $C_p(Y)$ of
+  continuous real-valued functions with the topology of pointwise convergence—preserves
+  covering dimension (defined for Tychonoff spaces via finite cozero covers). The
+  core mechanism extracts, from any continuous map $H : C_p(X) \to C_p(Y)$ with
+  a continuous right inverse, a countable family of closed relations $R_j \subseteq Y \times X$
+  that are single-valued in both coordinates and whose projections cover $Y$. For compact metrizable
+  spaces this immediately covers $Y$ by countably many closed copies of closed
+  subspaces of $X$, transferring every finite dimension bound via the countable
+  closed sum theorem and in particular showing that $C_p([0,1])$ is not
+  homeomorphic to $C_p([0,1]^2)$ or $C_p(2^\omega)$. For arbitrary Tychonoff
+  spaces, countable compact coordinate models—compact metrizable continuous images
+  of $\beta X$ and $\beta Y$—detect each finite cozero cover of $Y$ while preserving
+  the input dimension bound.
+novelty_note: >-
+  This resolves Arhangel'skii's flagship dimension-invariance problem under
+  $t$-equivalence (*Open Problems in Topology*, 1990, Ch. 31, Problem 20 =
+  TBE-OP-0015, along with its compact, metrizable, and concrete cases
+  TBE-OP-0027, 0056, 0007, 0026, and the $at$-equivalence variant
+  TBE-OP-0641). Pestov (1982) proved invariance under $l$-equivalence (linear
+  homeomorphism of $C_p$) and Gul'ko (1988) proved invariance under
+  $u$-equivalence (uniform homeomorphism), leaving general $t$-equivalence open.
+  The Lean 4 proof was contributed by Evgenii Pavlov (using GPT-6). No
+  prior proof of the general $t$-equivalence theorem was located in our checks;
+  as always, no priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00003-v1.0.0.pdf"

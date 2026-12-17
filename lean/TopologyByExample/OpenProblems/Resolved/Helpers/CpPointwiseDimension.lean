@@ -6,7 +6,10 @@ Authors: Evgenii Pavlov
 module
 
 public import Mathlib.Topology.Order.ProjIcc
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
+public import Mathlib.Topology.ContinuousMap.Algebra
+public import Mathlib.Topology.UnitInterval
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Analysis.Normed.Ring.Basic
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.CpPointwiseDimension`

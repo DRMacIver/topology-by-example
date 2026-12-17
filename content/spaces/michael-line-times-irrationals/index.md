@@ -13,7 +13,7 @@ references:
   - {source: engelking, locator: "Exercise 4.3.G, p. 279", note: "the space of irrational numbers is homeomorphic to the Baire space"}
 lean:
   type: "TopologyByExample.MichaelLine × (ℕ → ℕ)"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle02
+  module: TopologyByExample.Spaces.MichaelLineTimesIrrationals
 ---
 ## Definition
 

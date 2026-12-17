@@ -9,7 +9,9 @@ public import Mathlib.Topology.Maps.OpenQuotient
 public import Mathlib.Topology.MetricSpace.Pseudo.Pi
 public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006
+public import Mathlib.Order.CompletePartialOrder
+import Mathlib.Algebra.Order.Ring.Star
 public import TopologyByExample.Theorems.Consolidated.TbeOp3236
 
 /-!

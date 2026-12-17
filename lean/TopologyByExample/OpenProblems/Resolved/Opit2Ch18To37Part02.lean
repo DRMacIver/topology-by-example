@@ -11,19 +11,20 @@ public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.ShrinkingLemma
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.OpenProblems.Opit2Ch18To37
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
+public import Mathlib.Analysis.Complex.Circle
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Mathlib.Topology.Compactification.OnePoint.Basic
+import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+import Mathlib.Topology.MetricSpace.Polish
+public import TopologyByExample.Theorems.Consolidated.TbeOp0058
+public import TopologyByExample.Theorems.Consolidated.TbeOp0932
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer015
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0172
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0250
 public import TopologyByExample.OpenProblems.Resolved.Helpers.UniformlyPathConnected
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37
-public import TopologyByExample.Theorems.Consolidated.TbeOp0058
-public import TopologyByExample.Theorems.Consolidated.TbeOp0172
-public import TopologyByExample.Theorems.Consolidated.TbeOp0932
-import TopologyByExample.Theorems.Consolidated.TbeOp2900
-public import TopologyByExample.Theorems.Consolidated.UniformlyPathConnected
-public import TopologyByExample.Theorems.Connectedness.Bundle05
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37Part02`

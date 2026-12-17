@@ -5,20 +5,10 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Baire.BaireMeasurable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.MetricSpace.Sequences
-public import Mathlib.Topology.MetricSpace.Thickening
-public import Mathlib.Topology.Path
-public import Mathlib.Topology.Separation.GDelta
-public import Mathlib.Topology.Sequences
-public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.SparseTwin009
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.UniformlyPathConnected`

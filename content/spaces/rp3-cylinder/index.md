@@ -5,7 +5,7 @@ construction:
   args: [real-projective-three-space, unit-interval]
 lean:
   type: "TopologyByExample.RealProjectiveThreeSpace × unitInterval"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.LeafBundle003
 forms:
   subject: the cylinder on the real projective three-space
 ---

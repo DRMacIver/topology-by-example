@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofiniteRightRayOmegaOnePlusOne
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+  module: TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 forms:
   subject: 'the join of the cofinite and modified right ray topologies on $\omega_1+1$'
 references:

@@ -5,7 +5,7 @@
 //! (`κ⁺`, `2^κ`, `max`, `min`, `·`, `^`), relational monotonicity edges, and
 //! bidirectional bridge exchange with the SAT solver.
 
-use crate::ast::{CardExpr, CmpOp};
+use crate::ast::{CardExpr, CmpOp, EmbedQuals, MapQuals};
 use crate::kb::KbIndex;
 use std::collections::{HashMap, HashSet, VecDeque};
 
@@ -61,13 +61,35 @@ pub enum CardReason {
     RelationalRule {
         source: usize,
         target: usize,
+        relation: String,
+        edge_embed_quals: EmbedQuals,
+        edge_map_quals: MapQuals,
+        req_embed_quals: EmbedQuals,
+        func: String,
+        direction: String,
+        guards: Vec<(String, String, bool)>,
         desc: String,
         lean: String,
+        lean_module: String,
     },
     /// Arithmetic law (`κ < 2^κ`, `κ < κ⁺`, `a ≤ max(a, b)`, etc.).
     Arithmetic { desc: String, lean: String },
+    /// Parametric family cardinality identity (`|discrete-spaces(κ)| = κ`, etc.).
+    FamilySize {
+        space_id: usize,
+        arg: CardExpr,
+        desc: String,
+    },
+    /// For any space with `ℵ₀ < card(X)`, `card(X) ≤ |X|` (since `card(X) = max ℵ₀ |X|`).
+    UncountableCardEqSize { space_id: usize },
     /// Combined `a ≤ b` and `a ≠ b` into `a < b`.
     NeqUpgrade { desc: String },
+    /// Cardinal bound/identity for a topological construction (`X^κ`, `ℕ → X`, `X × Y`, `X ⊕ Y`).
+    ConstructionBound {
+        desc: String,
+        lean_lines: Vec<String>,
+        lean_module: String,
+    },
 }
 
 #[derive(Debug, Clone)]
@@ -148,7 +170,9 @@ impl CardinalGraph {
                 true,
                 CardReason::BuiltinOrder {
                     desc: format!("{n} < ℵ₀"),
-                    lean: format!("Cardinal.nat_lt_aleph0 {n}"),
+                    lean: format!(
+                        "(by exact_mod_cast Cardinal.natCast_lt_aleph0 (n := {n}) : ({n} : Cardinal.{{0}}) < Cardinal.aleph0)"
+                    ),
                 },
             );
             let existing_nats: Vec<(usize, u64)> = self
@@ -293,15 +317,47 @@ impl CardinalGraph {
             self.intern(CardKey::Nat(n));
         }
         let strict_pairs = [
-            ("aleph0", "aleph1", "Cardinal.aleph0_lt_aleph_one"),
-            ("aleph1", "aleph2", "Order.lt_succ Cardinal.aleph_one"),
-            ("aleph2", "alephOmega", "Cardinal.aleph_lt_aleph.mpr (Ordinal.nat_lt_omega0 2)"),
-            ("c", "succC", "Order.lt_succ Cardinal.continuum"),
-            ("aleph0", "c", "Cardinal.aleph0_lt_continuum"),
-            ("aleph1", "powerOne", "Cardinal.cantor _"),
-            ("c", "power", "Cardinal.cantor _"),
-            ("powerOne", "doublePowerOne", "Cardinal.cantor _"),
-            ("power", "doublePower", "Cardinal.cantor _"),
+            (
+                "aleph0",
+                "aleph1",
+                "(Cardinal.aleph0_lt_aleph_one.{0} : (Cardinal.aleph0 : Cardinal.{0}) < Cardinal.aleph 1)",
+            ),
+            (
+                "aleph1",
+                "aleph2",
+                "(Cardinal.aleph_lt_aleph.{0}.mpr (by norm_num) : (Cardinal.aleph 1 : Cardinal.{0}) < Cardinal.aleph 2)",
+            ),
+            (
+                "aleph2",
+                "alephOmega",
+                "(Cardinal.aleph_lt_aleph.{0}.mpr (Ordinal.nat_lt_omega0 2) : (Cardinal.aleph 2 : Cardinal.{0}) < Cardinal.aleph Ordinal.omega0)",
+            ),
+            ("c", "succC", "Order.lt_succ (Cardinal.continuum : Cardinal.{0})"),
+            (
+                "aleph0",
+                "c",
+                "(Cardinal.aleph0_lt_continuum.{0} : (Cardinal.aleph0 : Cardinal.{0}) < Cardinal.continuum)",
+            ),
+            (
+                "aleph1",
+                "powerOne",
+                "Cardinal.cantor (Cardinal.aleph 1 : Cardinal.{0})",
+            ),
+            (
+                "c",
+                "power",
+                "Cardinal.cantor (Cardinal.continuum : Cardinal.{0})",
+            ),
+            (
+                "powerOne",
+                "doublePowerOne",
+                "Cardinal.cantor ((2 : Cardinal.{0}) ^ Cardinal.aleph 1)",
+            ),
+            (
+                "power",
+                "doublePower",
+                "Cardinal.cantor ((2 : Cardinal.{0}) ^ Cardinal.continuum)",
+            ),
         ];
         for (a, b, lean) in strict_pairs {
             let u = self.intern(CardKey::Const(a.to_string()));
@@ -326,7 +382,7 @@ impl CardinalGraph {
                 false,
                 CardReason::BuiltinOrder {
                     desc: "ℵ₁ ≤ 𝔠".to_string(),
-                    lean: "Cardinal.aleph_one_le_continuum".to_string(),
+                    lean: "(Cardinal.aleph_one_le_continuum.{0} : (Cardinal.aleph 1 : Cardinal.{0}) ≤ Cardinal.continuum)".to_string(),
                 },
             );
         }
@@ -888,6 +944,59 @@ impl CardinalGraph {
                 }
             }
 
+            // Universal properties of `max` and `min`:
+            // `a ≤ c ∧ b ≤ c ⇒ max(a, b) ≤ c` and `c ≤ a ∧ c ≤ b ⇒ c ≤ min(a, b)`.
+            let n_nodes = self.nodes.len();
+            for m in 0..n_nodes {
+                match self.nodes[m] {
+                    CardKey::Max(a, b) => {
+                        let after_a: Vec<usize> = self.after[a].clone();
+                        for c in after_a {
+                            if c != m && self.is_le(b, c) && !self.is_le(m, c) {
+                                if self.add_edge(
+                                    m,
+                                    c,
+                                    false,
+                                    CardReason::Arithmetic {
+                                        desc: format!(
+                                            "{} ≤ {}",
+                                            self.display_node(m),
+                                            self.display_node(c)
+                                        ),
+                                        lean: "max_le _ _".to_string(),
+                                    },
+                                )? {
+                                    changed = true;
+                                }
+                            }
+                        }
+                    }
+                    CardKey::Min(a, b) => {
+                        let before_a: Vec<usize> = self.before[a].clone();
+                        for c in before_a {
+                            if c != m && self.is_le(c, b) && !self.is_le(c, m) {
+                                if self.add_edge(
+                                    c,
+                                    m,
+                                    false,
+                                    CardReason::Arithmetic {
+                                        desc: format!(
+                                            "{} ≤ {}",
+                                            self.display_node(c),
+                                            self.display_node(m)
+                                        ),
+                                        lean: "le_min _ _".to_string(),
+                                    },
+                                )? {
+                                    changed = true;
+                                }
+                            }
+                        }
+                    }
+                    _ => {}
+                }
+            }
+
             if !changed {
                 break;
             }
@@ -982,9 +1091,11 @@ impl CardinalGraph {
             size,
             card,
             false,
-            CardReason::BuiltinOrder {
+            CardReason::GeneralRule {
+                space_id: sid,
                 desc: "|X| ≤ max(ℵ₀, |X|)".to_string(),
                 lean: "TopologyByExample.Cardinals.mk_le_card".to_string(),
+                guards: Vec::new(),
             },
         );
         let floored = [
@@ -1010,9 +1121,11 @@ impl CardinalGraph {
                 aleph0,
                 fn_node,
                 false,
-                CardReason::BuiltinOrder {
+                CardReason::GeneralRule {
+                    space_id: sid,
                     desc: format!("ℵ₀ ≤ {f}"),
                     lean: format!("TopologyByExample.Cardinals.aleph0_le_{f}"),
+                    guards: Vec::new(),
                 },
             );
         }
@@ -1141,10 +1254,7 @@ impl CardinalGraph {
                     card,
                     size,
                     false,
-                    CardReason::Arithmetic {
-                        desc: "uncountable card equals |X|".to_string(),
-                        lean: "TopologyByExample.Cardinals.card".to_string(),
-                    },
+                    CardReason::UncountableCardEqSize { space_id: sid },
                 )? {
                     changed = true;
                 }
@@ -1188,4 +1298,145 @@ impl CardinalGraph {
         }
         out
     }
+}
+
+fn flip_cmp(op: CmpOp) -> CmpOp {
+    match op {
+        CmpOp::Eq => CmpOp::Eq,
+        CmpOp::Ne => CmpOp::Ne,
+        CmpOp::Lt => CmpOp::Gt,
+        CmpOp::Le => CmpOp::Ge,
+        CmpOp::Gt => CmpOp::Lt,
+        CmpOp::Ge => CmpOp::Le,
+    }
+}
+
+fn card_expr_symbol_for_var(var: &str, expr: &CardExpr) -> Option<String> {
+    match expr {
+        CardExpr::Func { func, space } => {
+            if matches!(space.as_ref(), crate::ast::SpaceExpr::Var { name } if name == var) {
+                Some(func.clone())
+            } else {
+                None
+            }
+        }
+        CardExpr::Const { id } => Some(match id.as_str() {
+            "0" | "zero" => "zero".to_string(),
+            "1" | "one" => "one".to_string(),
+            other => other.to_string(),
+        }),
+        CardExpr::Nat { value } => Some(match *value {
+            0 => "zero".to_string(),
+            1 => "one".to_string(),
+            n => n.to_string(),
+        }),
+        CardExpr::Pow { base, exp } => {
+            let b = card_expr_symbol_for_var(var, base)?;
+            let e = card_expr_symbol_for_var(var, exp)?;
+            if b == "2" {
+                match e.as_str() {
+                    "aleph0" => Some("c".to_string()),
+                    "aleph1" => Some("powerOne".to_string()),
+                    "c" => Some("power".to_string()),
+                    "power" => Some("doublePower".to_string()),
+                    _ => None,
+                }
+            } else {
+                None
+            }
+        }
+        _ => None,
+    }
+}
+
+/// If `left op right` on variable `var` is ZFC-equivalent to a single binary property literal
+/// via an unconditional `CardinalBridgeDef` in `kb` (e.g. `size(x) >= aleph_0 <-> ~finite(x)`,
+/// `w(x) <= aleph_0 <-> second-countable(x)`, `|x| > aleph_0 <-> ~countable(x)`), return
+/// `Some((prop_idx, positive))`.
+pub fn card_cmp_to_exact_prop_lit(
+    var: &str,
+    left: &CardExpr,
+    op: CmpOp,
+    right: &CardExpr,
+    kb: &KbIndex,
+) -> Option<(usize, bool)> {
+    let l = card_expr_symbol_for_var(var, left)?;
+    let r = card_expr_symbol_for_var(var, right)?;
+
+    let check_dir = |lhs: &str, cmp: CmpOp, rhs: &str| -> Option<(usize, bool)> {
+        for b in &kb.kb.cardinal_bridges {
+            if b.domain.as_deref().is_some_and(|d| !d.is_empty()) {
+                continue;
+            }
+            let Some(&pi) = kb.prop_idx.get(&b.property) else {
+                continue;
+            };
+            // Standard cardinal invariants floored at `aleph0` (`weight = aleph0`, `density = aleph0`, ...):
+            // since `f(X) >= aleph0` holds unconditionally, `f = aleph0`, `f <= aleph0`, `f < aleph1`
+            // are all ZFC-equivalent to the property, and `f != aleph0`, `f > aleph0`, `f >= aleph1`
+            // are all ZFC-equivalent to its negation.
+            if b.op == "=" && b.right == "aleph0" && b.left != "size" && b.left != "card" {
+                if lhs == b.left {
+                    if (rhs == "aleph0" && matches!(cmp, CmpOp::Eq | CmpOp::Le))
+                        || (rhs == "aleph1" && cmp == CmpOp::Lt)
+                    {
+                        return Some((pi, true));
+                    }
+                    if (rhs == "aleph0" && matches!(cmp, CmpOp::Ne | CmpOp::Gt))
+                        || (rhs == "aleph1" && cmp == CmpOp::Ge)
+                    {
+                        return Some((pi, false));
+                    }
+                }
+            }
+            // Special discrete cardinal thresholds on `size`:
+            if b.left == "size" && lhs == "size" {
+                if b.op == "=" && b.right == "zero" {
+                    if (rhs == "zero" && matches!(cmp, CmpOp::Eq | CmpOp::Le))
+                        || (rhs == "one" && cmp == CmpOp::Lt)
+                    {
+                        return Some((pi, true));
+                    }
+                    if (rhs == "zero" && matches!(cmp, CmpOp::Ne | CmpOp::Gt))
+                        || (rhs == "one" && cmp == CmpOp::Ge)
+                    {
+                        return Some((pi, false));
+                    }
+                }
+                if b.op == "<=" && b.right == "one" {
+                    if (rhs == "one" && cmp == CmpOp::Le) || (rhs == "2" && cmp == CmpOp::Lt) {
+                        return Some((pi, true));
+                    }
+                    if (rhs == "one" && cmp == CmpOp::Gt) || (rhs == "2" && cmp == CmpOp::Ge) {
+                        return Some((pi, false));
+                    }
+                }
+                if b.op == "<=" && b.right == "aleph0" {
+                    if (rhs == "aleph0" && cmp == CmpOp::Le) || (rhs == "aleph1" && cmp == CmpOp::Lt)
+                    {
+                        return Some((pi, true));
+                    }
+                    if (rhs == "aleph0" && cmp == CmpOp::Gt) || (rhs == "aleph1" && cmp == CmpOp::Ge)
+                    {
+                        return Some((pi, false));
+                    }
+                }
+            }
+            // Exact general bridge match (positive or exact negation):
+            if lhs == b.left && rhs == b.right {
+                match (b.op.as_str(), cmp) {
+                    ("=", CmpOp::Eq) | ("<=" | "≤", CmpOp::Le) | ("<", CmpOp::Lt) => {
+                        return Some((pi, true));
+                    }
+                    ("=", CmpOp::Ne) | ("<=" | "≤", CmpOp::Gt) | ("<", CmpOp::Ge) => {
+                        return Some((pi, false));
+                    }
+                    _ => {}
+                }
+            }
+        }
+        None
+    };
+
+    check_dir(&l, op, &r).or_else(|| check_dir(&r, flip_cmp(op), &l))
 }

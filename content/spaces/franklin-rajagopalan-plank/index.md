@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.FranklinRajagopalan × OnePoint TopologyByExample.FranklinRajagopalan"
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+  module: TopologyByExample.Spaces.FranklinRajagopalanPlank
 forms:
   subject: the product of the Franklin–Rajagopalan space with its one-point compactification
 ---

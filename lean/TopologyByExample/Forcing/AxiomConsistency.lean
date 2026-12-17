@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Soundness
-public import TopologyByExample.Forcing.Constructible.Axioms
-public import TopologyByExample.Forcing.ConsolidatedPart07
-public import TopologyByExample.Forcing.Examples.MartinAxiom
 public import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!
@@ -45,6 +42,106 @@ universe u
 namespace TopologyByExample.Forcing
 
 open ZFFormula
+
+/-! ### Von Neumann Successor Helpers -/
+
+/-- Von Neumann ordinal successor `x + 1 = insert x x`. -/
+def zfSucc (x : ZFSet.{u}) : ZFSet.{u} := insert x x
+
+lemma mem_zfSucc {x z : ZFSet.{u}} : z ∈ zfSucc x ↔ z = x ∨ z ∈ x := ZFSet.mem_insert_iff
+
+lemma mem_zfSucc_self (x : ZFSet.{u}) : x ∈ zfSucc x := ZFSet.mem_insert_iff.mpr (Or.inl rfl)
+
+lemma isOrdinal_zfSucc {x : ZFSet.{u}} (hx : ZFSet.IsOrdinal x) : ZFSet.IsOrdinal (zfSucc x) :=
+  ZFSet.isOrdinal_succ hx
+
+/-- Binary union of two sets of size `≤ κ` has size `≤ κ` (for an infinite cardinal `κ ∈ M`). -/
+lemma hasInjectionIn_union_of_card {M : Set ZFSet.{u}} [TransitiveModel M]
+    {κ a b : ZFSet.{u}} (hκM : κ ∈ M) (hκCard : IsCardinalIn M κ) (hWκ : ZFSet.omega.{u} ⊆ κ)
+    (ha : a ∈ M) (hb : b ∈ M)
+    (haκ : HasInjectionIn M a κ) (hbκ : HasInjectionIn M b κ) :
+    HasInjectionIn M (a ∪ b) κ := by
+  have hT := TransitiveModel.trans (M := M)
+  have hNe := TransitiveModel.nonempty (M := M)
+  obtain ⟨fa, hfaM, hfaInj⟩ := haκ
+  obtain ⟨fb, hfbM, hfbInj⟩ := hbκ
+  have h0M : (∅ : ZFSet.{u}) ∈ M := TransitiveModel.empty_mem M
+  have h1M : ({∅} : ZFSet.{u}) ∈ M := TransitiveModel.singleton_mem h0M
+  have h0κ : (∅ : ZFSet.{u}) ∈ κ := hWκ (zfNat_mem_omega 0)
+  have h1κ : ({∅} : ZFSet.{u}) ∈ κ := hWκ (zfNat_mem_omega 1)
+  have hU : a ∪ b ∈ M := TransitiveModel.union_mem ha hb
+  have hKK : ZFSet.prod κ κ ∈ M := TransitiveModel.prod_mem hκM hκM
+  let g := ZFSet.sep (fun z =>
+      ∃ x ∈ a ∪ b, ∃ pr ∈ ZFSet.prod κ κ, z = ZFSet.pair x pr ∧
+        ((x ∈ a ∧ ∃ ξ ∈ κ, pr = ZFSet.pair ∅ ξ ∧ ZFSet.pair x ξ ∈ fa) ∨
+         (x ∉ a ∧ ∃ ξ ∈ κ, pr = ZFSet.pair {∅} ξ ∧ ZFSet.pair x ξ ∈ fb)))
+    (ZFSet.prod (a ∪ b) (ZFSet.prod κ κ))
+  have hgM : g ∈ M := by
+    have hD : Definable1 M (fun z =>
+        ∃ x ∈ a ∪ b, ∃ pr ∈ ZFSet.prod κ κ, z = ZFSet.pair x pr ∧
+          ((x ∈ a ∧ ∃ ξ ∈ κ, pr = ZFSet.pair ∅ ξ ∧ ZFSet.pair x ξ ∈ fa) ∨
+           (x ∉ a ∧ ∃ ξ ∈ κ, pr = ZFSet.pair {∅} ξ ∧ ZFSet.pair x ξ ∈ fb))) :=
+      (Delta0Pred.bex_const hT hU
+        (Delta0Pred.bex_const hT hKK
+          ((Delta0Pred.isPair hT hNe 1 0 2).and
+            (((Delta0Pred.mem_const ha 1).and
+              (Delta0Pred.bex_const hT hκM
+                ((((Delta0Pred.isPair hT hNe 0 1 2).spec h0M).reindex
+                  (fun | 0 => 0 | 1 => 1 | n => n)).and
+                  (Delta0Pred.pair_mem_const hT hNe hfaM 2 0)))).or
+             ((Delta0Pred.mem_const ha 1).not.and
+              (Delta0Pred.bex_const hT hκM
+                ((((Delta0Pred.isPair hT hNe 0 1 2).spec h1M).reindex
+                  (fun | 0 => 0 | 1 => 1 | n => n)).and
+                  (Delta0Pred.pair_mem_const hT hNe hfbM 2 0)))))))).toDefinable.of_iff
+        fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ]
+    exact TransitiveModel.sep_mem_of_definable hD (TransitiveModel.prod_mem hU hKK)
+  have hgInj : IsInjection (a ∪ b) (ZFSet.prod κ κ) g := by
+    refine ⟨⟨ZFSet.sep_subset, fun x hx => ?_⟩, fun x₁ hx₁ x₂ hx₂ pr _ h1 h2 => ?_⟩
+    · by_cases hxa : x ∈ a
+      · obtain ⟨ξ, hxξ, _⟩ := hfaInj.1.2 x hxa
+        have hξκ : ξ ∈ κ := (ZFSet.pair_mem_prod.mp (hfaInj.1.1 hxξ)).2
+        refine ⟨ZFSet.pair ∅ ξ, ZFSet.mem_sep.mpr
+          ⟨ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.pair_mem_prod.mpr ⟨h0κ, hξκ⟩⟩,
+           x, hx, ZFSet.pair ∅ ξ, ZFSet.pair_mem_prod.mpr ⟨h0κ, hξκ⟩, rfl,
+           Or.inl ⟨hxa, ξ, hξκ, rfl, hxξ⟩⟩, fun pr' hpr' => ?_⟩
+        obtain ⟨_, _, _, _, _, hp', hcase⟩ := ZFSet.mem_sep.mp hpr'
+        obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp'
+        rcases hcase with ⟨_, ξ', _, rfl, hxξ'⟩ | ⟨hna, _⟩
+        · rw [(isFunction_of_isFunc hfaInj.1).2 x ξ' ξ hxξ' hxξ]
+        · exact (hna hxa).elim
+      · have hxb : x ∈ b := (ZFSet.mem_union.mp hx).resolve_left hxa
+        obtain ⟨ξ, hxξ, _⟩ := hfbInj.1.2 x hxb
+        have hξκ : ξ ∈ κ := (ZFSet.pair_mem_prod.mp (hfbInj.1.1 hxξ)).2
+        refine ⟨ZFSet.pair {∅} ξ, ZFSet.mem_sep.mpr
+          ⟨ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.pair_mem_prod.mpr ⟨h1κ, hξκ⟩⟩,
+           x, hx, ZFSet.pair {∅} ξ, ZFSet.pair_mem_prod.mpr ⟨h1κ, hξκ⟩, rfl,
+           Or.inr ⟨hxa, ξ, hξκ, rfl, hxξ⟩⟩, fun pr' hpr' => ?_⟩
+        obtain ⟨_, _, _, _, _, hp', hcase⟩ := ZFSet.mem_sep.mp hpr'
+        obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp'
+        rcases hcase with ⟨ha', _⟩ | ⟨_, ξ', _, rfl, hxξ'⟩
+        · exact (hxa ha').elim
+        · rw [(isFunction_of_isFunc hfbInj.1).2 x ξ' ξ hxξ' hxξ]
+    · obtain ⟨_, _, _, _, _, hp1, hc1⟩ := ZFSet.mem_sep.mp h1
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1
+      obtain ⟨_, _, _, _, _, hp2, hc2⟩ := ZFSet.mem_sep.mp h2
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp2
+      rcases hc1 with ⟨ha1, ξ1, hξ1, rfl, hf1⟩ | ⟨hna1, ξ1, hξ1, rfl, hf1⟩
+      · rcases hc2 with ⟨ha2, ξ2, _, hpeq, hf2⟩ | ⟨_, ξ2, _, hpeq, _⟩
+        · obtain ⟨_, rfl⟩ := ZFSet.pair_inj.mp hpeq
+          exact hfaInj.2 x₁ ha1 x₂ ha2 ξ1 hξ1 hf1 hf2
+        · have h0 : (∅ : ZFSet.{u}) ∈ ({∅} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
+          rw [← (ZFSet.pair_inj.mp hpeq).1] at h0
+          exact (ZFSet.notMem_empty ∅ h0).elim
+      · rcases hc2 with ⟨_, _, _, hpeq, _⟩ | ⟨hna2, ξ2, _, hpeq, hf2⟩
+        · have h0 : (∅ : ZFSet.{u}) ∈ ({∅} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
+          rw [(ZFSet.pair_inj.mp hpeq).1] at h0
+          exact (ZFSet.notMem_empty ∅ h0).elim
+        · obtain ⟨_, rfl⟩ := ZFSet.pair_inj.mp hpeq
+          exact hfbInj.2 x₁ ((ZFSet.mem_union.mp hx₁).resolve_left hna1)
+            x₂ ((ZFSet.mem_union.mp hx₂).resolve_left hna2) ξ1 hξ1 hf1 hf2
+  exact hasInjectionIn_trans hU hKK hκM ⟨g, hgM, hgInj⟩
+    (hasInjectionIn_card_prod_self hκM hκCard hWκ)
 
 /-! ### Generic Soundness Corollaries -/
 
@@ -203,6 +300,69 @@ theorem realize_isCardSuccF_aleph1 {w1 w2 : ℕ} {ρ : ℕ → ZFSet.{u}}
     (hw1 : ρ w1 = aleph1In M) (hw2 : ρ w2 ∈ M) :
     Realize M (isCardSuccF w1 w2) ρ ↔ ρ w2 = aleph2In M := by
   rw [realize_isCardSuccF (hw1 ▸ aleph1In_mem) hw2, hw1]; rfl
+
+/-- First-order formula expressing `IsCardinalIn M v_κ`. -/
+def ZFFormula.isCardInF (κ : ℕ) : ZFFormula :=
+  .and (isOrdinal κ) (ball κ (.not (hasInjectionF (κ + 1) 0)))
+
+theorem realize_isCardInF {κ : ℕ} {ρ : ℕ → ZFSet.{u}} (hκM : ρ κ ∈ M) :
+    Realize M (isCardInF κ) ρ ↔ IsCardinalIn M (ρ κ) := by
+  have hT := TransitiveModel.trans (M := M)
+  rw [isCardInF, realize_and, realize_isOrdinal hT hκM, realize_ball_of_transitive hT hκM,
+    IsCardinalIn]
+  refine and_congr_right fun _ => forall_congr' fun α => imp_congr_right fun hα => ?_
+  rw [realize_not, realize_hasInjectionF hT (by simpa using hκM) (hT hκM hα)]
+  simp only [envCons_zero, envCons_succ]
+
+/-- Closed first-order sentence expressing the Generalized Continuum Hypothesis (`GCHIn M`). -/
+def gchSentence : ZFFormula :=
+  .all (.imp (isOmega 0)
+    (.all (.imp (.and (isCardInF 0) (subset 1 0))
+      (.ex (.ex (.and (isPowersetF 2 1) (.and (isCardSuccF 2 0) (hasInjectionF 1 0))))))))
+
+theorem isSentence_gchSentence : gchSentence.IsSentence := rfl
+
+theorem satisfies_gchSentence_iff :
+    Satisfies M gchSentence ↔ GCHIn M := by
+  have hT := TransitiveModel.trans (M := M)
+  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
+  rw [Satisfies, gchSentence, realize_all]
+  constructor
+  · intro h κ hκM hκCard hWκ
+    have h1 := h ZFSet.omega hW
+    rw [realize_imp, realize_isOmega_iff hT hW] at h1
+    have h2 := (realize_all _ _ _).mp (h1 rfl) κ hκM
+    rw [realize_imp, realize_and, realize_isCardInF hκM,
+      realize_subset hT (by simpa using hW)] at h2
+    obtain ⟨pκ, hpκM, h3⟩ := (realize_ex _ _ _).mp (h2 ⟨hκCard, hWκ⟩)
+    obtain ⟨κp, hκpM, h4⟩ := (realize_ex _ _ _).mp h3
+    rw [realize_and, realize_and] at h4
+    obtain ⟨hpEq, hκpEq, hInj⟩ := h4
+    rw [realize_isPowersetF (by simpa using hκM) (by simpa using hpκM)] at hpEq
+    rw [realize_isCardSuccF (by simpa using hκM) hκpM] at hκpEq
+    rw [realize_hasInjectionF hT (by simpa using hpκM) hκpM] at hInj
+    simp only [envCons_zero, envCons_succ] at hpEq hκpEq hInj
+    rw [← hpEq, ← hκpEq]
+    exact hInj
+  · intro hGCH w hwM
+    rw [realize_imp, realize_isOmega_iff hT hwM]
+    intro rfl
+    rw [realize_all]
+    intro κ hκM
+    rw [realize_imp, realize_and, realize_isCardInF hκM,
+      realize_subset hT (by simpa using hW)]
+    rintro ⟨hκCard, hWκ⟩
+    rw [realize_ex]
+    refine ⟨TransitiveModel.powersetIn M κ, TransitiveModel.powersetIn_mem hκM, ?_⟩
+    rw [realize_ex]
+    refine ⟨cardSuccIn M κ, cardSuccIn_mem hκM, ?_⟩
+    rw [realize_and, realize_and,
+      realize_isPowersetF (by simpa using hκM) (by simpa using TransitiveModel.powersetIn_mem hκM),
+      realize_isCardSuccF (by simpa using hκM) (cardSuccIn_mem hκM),
+      realize_hasInjectionF hT (by simpa using TransitiveModel.powersetIn_mem hκM)
+        (cardSuccIn_mem hκM)]
+    simp only [envCons_zero, envCons_succ]
+    exact ⟨trivial, trivial, hGCH κ hκM hκCard hWκ⟩
 
 /-- `v_{aω} = alephOmegaIn M` (assuming `ρ w = ZFSet.omega`). -/
 def ZFFormula.isAlephOmegaF (w aω : ℕ) : ZFFormula :=

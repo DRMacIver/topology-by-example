@@ -5,53 +5,45 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Spaces.Polish.Bundle06
-public import TopologyByExample.Spaces.Polish.Bundle05
-public import TopologyByExample.Spaces.Polish.Bundle11
-public import TopologyByExample.Spaces.Polish.Bundle13
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
-public import TopologyByExample.Spaces.Polish.Bundle16
-public import TopologyByExample.Spaces.Polish.Bundle15
-public import TopologyByExample.Spaces.General.Bundle01
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
-public import TopologyByExample.Spaces.Polish.Bundle03
-public import TopologyByExample.Spaces.General.Bundle22
-public import TopologyByExample.Spaces.General.Bundle06
-public import TopologyByExample.Spaces.Polish.Bundle01
-public import TopologyByExample.Spaces.General.Bundle26
-public import TopologyByExample.Spaces.General.Bundle14
-public import TopologyByExample.Spaces.Polish.Bundle04
-public import TopologyByExample.Spaces.General.Bundle20
-public import TopologyByExample.Spaces.SetTheoretic.Bundle07
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle10
-public import TopologyByExample.Spaces.SetTheoretic.Bundle08
+public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
+public import TopologyByExample.Spaces.ClopenDispersionTree
+public import TopologyByExample.Spaces.CollapsedErdosInfinity
+public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
+public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
+public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
+public import TopologyByExample.Spaces.DispersionDouble
+public import TopologyByExample.Spaces.ErdosNormExtension
+public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
+public import TopologyByExample.Spaces.HewittBernsteinTPD
+public import TopologyByExample.Spaces.HewittCondensedBernsteinCone
+public import TopologyByExample.Spaces.HewittCondensedBernsteinNiemytzki
+public import TopologyByExample.Spaces.HewittCondensedComb
+public import TopologyByExample.Spaces.HewittCondensedLongPlank
+public import TopologyByExample.Spaces.HewittCondensedRudinArc
+public import TopologyByExample.Spaces.HewittTPDRudinBernstein
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Spaces.RealAndMetric.Bundle05
-public import TopologyByExample.Spaces.SetTheoretic.Bundle05
-public import TopologyByExample.Spaces.Polish.Bundle02
-public import TopologyByExample.Spaces.General.Bundle28
-public import TopologyByExample.Spaces.Polish.Bundle09
-public import TopologyByExample.Spaces.General.Bundle02
-public import TopologyByExample.Spaces.NiemytzkiPlane
-public import TopologyByExample.Spaces.SetTheoretic.Bundle04
-public import TopologyByExample.Spaces.RealAndMetric.Bundle04
-public import TopologyByExample.Spaces.RealAndMetric.Bundle02
-public import TopologyByExample.Spaces.SetTheoretic.Bundle02
-public import TopologyByExample.Spaces.SetTheoretic.Bundle03
-public import TopologyByExample.Spaces.RudinPart03
-public import TopologyByExample.Spaces.Polish.Bundle14
-public import TopologyByExample.Spaces.General.Bundle23
-public import TopologyByExample.Spaces.General.Bundle03
-public import TopologyByExample.Spaces.General.Bundle10
-public import TopologyByExample.Spaces.General.Bundle05
+public import TopologyByExample.Spaces.KnasterDeletedCorkscrewBouquet
+public import TopologyByExample.Spaces.KnasterDeletedPlankBouquet
+public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
+public import TopologyByExample.Spaces.KnasterRudinBouquet
+public import TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
+public import TopologyByExample.Spaces.LexicographicDowkerCone
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
+public import TopologyByExample.Spaces.RadialInterval
+public import TopologyByExample.Spaces.RationalTangentDisc
+public import TopologyByExample.Spaces.SparseTwin052
+public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
+public import TopologyByExample.Spaces.UniformCorkscrewCone
 
 /-!
 # Compact-open homeomorphism groups of named spaces
 
 Each proposition asks whether composition and inversion are both continuous for
 the compact-open topology on the homeomorphisms of the specified space.
+
+The space imports are consolidated through bundled modules where applicable.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

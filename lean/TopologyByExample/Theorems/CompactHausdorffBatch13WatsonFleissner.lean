@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Cofinality.Club
-public import Mathlib.SetTheory.Cardinal.Regular
 public import TopologyByExample.Theorems.CompactHausdorffBatch12GruenhageKoszmider
+import Mathlib.Tactic.Lemma
 
 /-!
 # Fleissner–Watson paracompactness and Corson/Eberlein compacta from `♢` for stationary systems

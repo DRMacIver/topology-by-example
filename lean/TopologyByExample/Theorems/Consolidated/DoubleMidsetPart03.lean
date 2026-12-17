@@ -6,6 +6,7 @@ Authors: Lucas Alves de Almeida, David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Consolidated.DoubleMidsetPart02
+import Mathlib.Tactic.Linter.Style
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.DoubleMidsetPart03`

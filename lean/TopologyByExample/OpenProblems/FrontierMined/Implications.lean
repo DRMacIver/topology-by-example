@@ -6,13 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Theorems.Polish.Bundle02
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # Implications and transfer questions

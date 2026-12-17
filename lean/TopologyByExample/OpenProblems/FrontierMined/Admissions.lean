@@ -5,23 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Cardinals.CoreCoverage
+public import TopologyByExample.Cardinals.TinyBundle003
+public import TopologyByExample.Forcing.Layer037
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Cardinals.ConsolidatedPart09
-public import TopologyByExample.Forcing.LargeCardinals.Supercompact
-public import TopologyByExample.Forcing.ConsolidatedPart10
-public import TopologyByExample.Cardinals.Basic
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
-public import TopologyByExample.Cardinals.ConsolidatedPart11
-public import TopologyByExample.Operators.ConsolidatedPart03
-public import TopologyByExample.Cardinals.ConsolidatedPart12
-public import TopologyByExample.Cardinals.ConsolidatedPart07
-public import TopologyByExample.Spaces.SetTheoretic.Bundle04
+public import TopologyByExample.Operators.CorePowerTransfers
+public import TopologyByExample.Theorems.BabelCubeRefinement
 
 /-!
 # Newly admitted frontier questions
 
 `tools/expand_open_problems.py` appends statements here. The other files in this directory
 group earlier questions by subject and named space.
+Some space and cardinal imports are consolidated through bundled modules.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -112,5 +108,26 @@ def TightNovakCountablePseudocharacter : Prop :=
   ∀ f, TopologyByExample.Cardinals.Standard.NovakSelection f →
     let X := ↥(TopologyByExample.NovakAccumulation.principals ∪ Set.range f)
     TopologyByExample.Cardinals.pseudocharacter (TopologyByExample.CountableModification X) = ℵ₀
+
+/-- Single compact open finite-factor splitting for disconnected second-countable spectral spaces
+[Topology by Example, Babel cube Brouwer-type characterisation; Type A (ZFC)]. Let X be a nonempty
+second-countable spectral space in which every single compact open subset depends on a finite T0
+direct factor of X. Must every finite family of compact open subsets of X depend on a single
+finite T0 direct factor (equivalently, must X be homeomorphic to a countable product of nonempty
+finite T0 spaces)? -/
+def SingleCompactOpenFactorSplitting : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [Nonempty X] [SecondCountableTopology X] [SpectralSpace X],
+      TopologyByExample.BabelCubeRefinement.DependsOnSingleFiniteFactor X →
+      TopologyByExample.BabelCubeBrouwer.DependsOnFiniteFactor X
+
+/-- Single compact open characterisation of the Babel cube [Topology by Example, Babel cube
+Brouwer-type characterisation; Type A (ZFC)]. Let X be a nonempty second-countable spectral space
+in which every single compact open subset depends on a finite T0 direct factor of X and every
+nonempty finite T0 space is a direct factor of X. Must X be homeomorphic to the Babel cube? -/
+def BabelCubeSingleFactorCharacterisation : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [Nonempty X] [SecondCountableTopology X] [SpectralSpace X],
+      TopologyByExample.BabelCubeRefinement.DependsOnSingleFiniteFactor X →
+      TopologyByExample.FinitePoset.Refinement.AllFactors X →
+      Nonempty (X ≃ₜ TopologyByExample.BabelCube)
 
 end TopologyByExample.OpenProblems.FrontierMined

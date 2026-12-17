@@ -9,7 +9,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.ConnectedBabelCube
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle11
+  module: TopologyByExample.Spaces.BabelCube
 forms:
   subject: the connected Babel cube
 references:
@@ -28,8 +28,8 @@ countable. Up to homeomorphism it is the product of the connected factors of the
 ## Description
 
 The connected Babel cube is [second countable](second-countable.md) and [spectral](spectral.md),
-in particular compact and T₀. It is [arc connected](arc-connected.md), hence path connected, and
-[locally arc connected](locally-arc-connected.md), and
+in particular compact and T₀. It is [injectively path connected](injectively-path-connected.md), hence path connected, and
+[locally injectively path connected](locally-injectively-path-connected.md), and
 [every continuous map from it to a T₁ space is constant](results/maps-to-t1-spaces.md); in
 particular every continuous real-valued function on it is constant, so it is
 [strongly connected](strongly-connected.md). Every nonempty connected finite T₀ space is
@@ -58,6 +58,16 @@ Like the Babel cube it is self-similar: it is
 [homeomorphic to its countable power](results/power.md) and to
 [its product with any countable product of nonempty connected finite T₀ spaces](results/product-with-finite-spaces.md),
 and [every point has a base of open neighbourhoods homeomorphic to it](results/open-copies.md).
+Every nonempty compact open subset is
+[homeomorphic to a finite discrete product $D_n \times \mathcal{C}$](results/compact-open-sets.md),
+so every nonempty connected compact open subset is homeomorphic to $\mathcal{C}$, whereas
+disconnected compact open subsets exist. Its lattice of compact open subsets is
+[not homogeneous](results/non-homogeneous-compact-open-lattice.md), and it contains
+[infinite ascending specialisation chains](results/specialisation-chains.md).
+Among second-countable spectral spaces, it is
+[characterised by being nonempty and connected, having every single compact open subset depend on a
+finite T₀ direct factor, and having every nonempty connected finite T₀ space as a direct
+factor](results/brouwer-characterisation.md).
 It and the Babel cube are each homeomorphic to a subspace of the other
 ([the Babel cube in the connected cube](results/embeds-babel-cube.md),
 [the connected cube in the Babel cube](../babel-cube/results/embeds-connected-cube.md)), but

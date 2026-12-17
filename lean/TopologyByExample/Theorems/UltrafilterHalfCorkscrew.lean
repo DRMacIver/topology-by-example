@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
-public import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.SparseTwin012
+import TopologyByExample.Spaces.TychonoffPlank
+import TopologyByExample.Theorems.SparseTwin007
 
 /-!
 # Ultrafilter deleted Tychonoff plank and half-corkscrew

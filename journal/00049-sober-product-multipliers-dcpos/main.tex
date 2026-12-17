@@ -1,0 +1,258 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\down}{\mathord{\downarrow}}
+
+\title[Sober-Product Multipliers Among Dcpos]{Sober-Product Multipliers Among Dcpos Need Not Be Core-Compact}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra, contributed by Evgenii Pavlov}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We answer in the negative Problem~11 of D.\ Zhao (2022), which asks whether every sober dcpo $P$ such that $\Sigma(P \times Q)$ is sober for every sober dcpo $Q$ must have a core-compact Scott space $\Sigma P$. Let $P$ be the countable dcpo consisting of countably many disjoint ascending $\N$-chains below a common top element $\top$. Its Scott space $\Sigma P$ is sober but not core-compact. Because every nonempty subset of $P$ with a supremum strictly below $\top$ attains that supremum, we can cut any Scott-closed subset $F$ of a product $P \times Q$ above a threshold in the first coordinate while retaining all fibres that contain $\top$, obtaining another Scott-closed set. Two applications of irreducibility then show that every irreducible Scott-closed subset of $P \times Q$ is the product of its projections; since both projections are Scott-closed and irreducible, sobriety of $\Sigma P$ and $\Sigma Q$ forces the subset to be a principal lower set. Consequently, $\Sigma(P \times Q)$ is sober for every partially ordered set $Q$ whose Scott space $\Sigma Q$ is sober.
+\end{abstract}
+\JournalMasthead{TBE-J-00049}{1.1.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra, contributed by Evgenii Pavlov. Settles \TbeOp{0811}. Article page: \url{https://topologybyexample.com/journal/00049/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $P$ be a partially ordered set (poset). A subset $D \subseteq P$ is \emph{directed} if it is nonempty and every pair of elements in $D$ has an upper bound in $D$. A poset $P$ is a \emph{dcpo} (directed-complete partial order) if every directed subset $D \subseteq P$ has a supremum (least upper bound) $\bigvee D$ in $P$. The \emph{Scott topology} $\sigma(P)$ on a poset $P$ consists of all upper sets $U \subseteq P$ such that whenever a directed subset $D \subseteq P$ has a supremum $\bigvee D \in U$, then $D \cap U \neq \emptyset$. We write $\Sigma P = (P, \sigma(P))$ for the resulting \emph{Scott space}, and call a dcpo $P$ \emph{sober} if $\Sigma P$ is a sober topological space, meaning that every nonempty irreducible closed subset of $\Sigma P$ is the closure of a unique point.
+
+In domain theory, the relationship between sobriety, products, and core-compactness is subtle. Johnstone~\cite{Johnstone1981} constructed the first dcpo whose Scott space fails to be sober, and Isbell~\cite{Isbell1982} extended the construction to a complete lattice. For two dcpos $P$ and $Q$, the coordinatewise product $P \times Q$ is again a dcpo, and its Scott topology $\sigma(P \times Q)$ always contains the product topology $\sigma(P) \times \sigma(Q)$, but the inclusion can be strict. Recall that a topological space $X$ is \emph{core-compact} if for every open set $U \subseteq X$ and every $x \in U$, there exists an open neighbourhood $V$ of $x$ with $V \subseteq U$ such that every open cover of $U$ admits a finite subcover of $V$. A classical theorem of domain theory~\cite[Theorem~II-4.13]{GHKLMS2003} (see also~\cite[Section~5.2]{GoubaultLarrecq2013}) states that if $\Sigma P$ is core-compact, then $\Sigma(P \times Q) = \Sigma P \times \Sigma Q$ for every dcpo $Q$. Since the topological product of two sober spaces is always sober, every sober dcpo $P$ with a core-compact Scott space $\Sigma P$ is a \emph{sober-product multiplier}: $\Sigma(P \times Q)$ is sober for every sober dcpo $Q$.
+
+In his survey on $C_\sigma$-determined dcpos~\cite{Zhao2022}, D.\ Zhao posed two closely related open problems:
+\begin{itemize}
+  \item \emph{Problem~10} (\cite[p.~104]{Zhao2022}, \TbeOp{0221}): If $P$ and $Q$ are sober dcpos, must $\Sigma(P \times Q)$ be sober?
+  \item \emph{Problem~11} (\cite[p.~105]{Zhao2022}, \TbeOp{0811}): If $P$ is a sober dcpo such that $\Sigma(P \times Q)$ is sober for every sober dcpo $Q$, must $\Sigma P$ be core-compact?
+\end{itemize}
+Recently, Miao, Xi, Jia, Li, and Zhao~\cite{MXJLZ2026} answered Problem~10 in the negative by constructing two sober dcpos whose coordinatewise product is not Scott-sober. Thus the sober-product multipliers form a proper subclass of the sober dcpos containing all core-compact sober dcpos.
+
+In this paper we prove in $\ZFC$ that Problem~11 also has a negative answer, using an elementary countable dcpo.
+
+\begin{theorem}\label{thm:main}
+There exists a countable sober dcpo $P$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item the Scott space $\Sigma P$ is not core-compact; and
+  \item for every poset $Q$ whose Scott space $\Sigma Q$ is sober (in particular, for every sober dcpo $Q$), the Scott space $\Sigma(P \times Q)$ of the coordinatewise product $P \times Q$ is sober.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:zhao}
+The answer to Problem~11 of~\cite{Zhao2022} (\TbeOp{0811}) is negative: a sober dcpo $P$ for which $\Sigma(P \times Q)$ is sober for every sober dcpo $Q$ need not have a core-compact Scott space.
+\end{corollary}
+
+\begin{remark}[Literature status]
+The countable poset $P$ of countably many ascending $\N$-chains below a common top element is a standard elementary example of a non-core-compact sober Scott space (also used in \TbeOp{5131}). The sober-product multiplier property (\cref{thm:multiplier}) is proved here via an elementary cutting lemma (\cref{lem:cut}) and two applications of irreducibility. Literature searches through 2026 located no prior published resolution of Problem~11 of~\cite{Zhao2022}. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Preliminaries on Scott-closed sets and products}
+
+Let $R$ be a poset. A subset $F \subseteq R$ is a \emph{lower set} if whenever $y \in F$ and $x \le y$, we have $x \in F$; it is an \emph{upper set} if whenever $x \in F$ and $x \le y$, we have $y \in F$. Taking complements in the definition of the Scott topology, a subset $F \subseteq R$ is closed in $\Sigma R$---we say \emph{Scott-closed}---if and only if $F$ is a lower set that is closed under existing directed suprema: whenever $D \subseteq F$ is directed and has a supremum $a = \bigvee D$ in $R$, then $a \in F$.
+
+For each $x \in R$, the principal lower set $\down x = \{y \in R : y \le x\}$ is Scott-closed, and every Scott-closed set containing $x$ contains $\down x$; hence the closure of $\{x\}$ in $\Sigma R$ is $\cl{\{x\}} = \down x$. A subset $S \subseteq R$ is \emph{irreducible} in $\Sigma R$ if and only if $S$ is nonempty and whenever $F_1, F_2 \subseteq R$ are Scott-closed with $S \subseteq F_1 \cup F_2$, either $S \subseteq F_1$ or $S \subseteq F_2$. Because $\down x = \down y$ implies $x = y$ by antisymmetry of $\le$, the Scott space $\Sigma R$ is sober if and only if every irreducible Scott-closed subset of $R$ equals $\down x$ for some $x \in R$.
+
+\begin{lemma}[Preimages of Scott-closed sets]\label{lem:pull}
+Let $f : R_1 \to R_2$ be a monotone map between posets that preserves all existing suprema of nonempty subsets: whenever $D \subseteq R_1$ is nonempty and has supremum $a$ in $R_1$, $f(a)$ is the supremum of $f(D)$ in $R_2$. Then for every Scott-closed subset $F \subseteq R_2$, the preimage $f^{-1}(F)$ is Scott-closed in $R_1$.
+\end{lemma}
+
+\begin{proof}
+If $y \in f^{-1}(F)$ and $x \le y$, then $f(x) \le f(y) \in F$ by monotonicity of $f$, so $f(x) \in F$ because $F$ is a lower set; thus $f^{-1}(F)$ is a lower set. Now let $D \subseteq f^{-1}(F)$ be a directed subset with supremum $a$ in $R_1$. Then $f(D) \subseteq F$ is directed (as $f$ is monotone and $D$ is nonempty) and has supremum $f(a)$ in $R_2$ by hypothesis. Since $F$ is Scott-closed, $f(a) \in F$, so $a \in f^{-1}(F)$.
+\end{proof}
+
+Given posets $P$ and $Q$, we always equip $P \times Q$ with the coordinatewise order $(x_1, y_1) \le (x_2, y_2)$ if and only if $x_1 \le x_2$ and $y_1 \le y_2$. Write $\pi_1 : P \times Q \to P$ and $\pi_2 : P \times Q \to Q$ for the two projections. For any subset $F \subseteq P \times Q$, any $x \in P$, and any $y \in Q$, we write
+\[
+  F_x \;=\; \{v \in Q : (x, v) \in F\}
+  \qquad\text{and}\qquad
+  F^y \;=\; \{u \in P : (u, y) \in F\}
+\]
+for the vertical and horizontal slices of $F$.
+
+\begin{corollary}[Cylinders and slices]\label{cor:slices}
+Let $P$ and $Q$ be posets.
+\begin{enumerate}[label=(\roman*)]
+  \item If $A \subseteq P$ is Scott-closed, then $A \times Q = \pi_1^{-1}(A)$ is Scott-closed in $P \times Q$.
+  \item If $B \subseteq Q$ is Scott-closed, then $P \times B = \pi_2^{-1}(B)$ is Scott-closed in $P \times Q$.
+  \item If $F \subseteq P \times Q$ is Scott-closed, then for every $x \in P$ the slice $F_x$ is Scott-closed in $Q$, and for every $y \in Q$ the slice $F^y$ is Scott-closed in $P$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In the coordinatewise order on $P \times Q$, a nonempty subset $D \subseteq P \times Q$ has supremum $(a, b)$ if and only if $\pi_1(D)$ has supremum $a$ in $P$ and $\pi_2(D)$ has supremum $b$ in $Q$. Consequently, the projections $\pi_1$ and $\pi_2$, as well as the section maps $v \mapsto (x, v)$ and $u \mapsto (u, y)$ (for fixed $x \in P$, $y \in Q$), are monotone and preserve all existing nonempty suprema. All three assertions follow immediately from \cref{lem:pull}.
+\end{proof}
+
+\begin{lemma}[Closed images of irreducible sets]\label{lem:principal}
+Let $f : R_1 \to R_2$ be a map between posets such that $f^{-1}(A)$ is Scott-closed in $R_1$ for every Scott-closed subset $A \subseteq R_2$. Suppose $\Sigma R_2$ is sober, $S \subseteq R_1$ is irreducible in $\Sigma R_1$, and $f(S)$ is Scott-closed in $R_2$. Then $f(S) = \down y$ for some $y \in R_2$.
+\end{lemma}
+
+\begin{proof}
+Since $S$ is nonempty, so is $f(S)$. If $A, B \subseteq R_2$ are Scott-closed with $f(S) \subseteq A \cup B$, then $S \subseteq f^{-1}(A) \cup f^{-1}(B)$ with $f^{-1}(A)$ and $f^{-1}(B)$ Scott-closed in $R_1$. By irreducibility of $S$, either $S \subseteq f^{-1}(A)$ or $S \subseteq f^{-1}(B)$, whence $f(S) \subseteq A$ or $f(S) \subseteq B$. Thus $f(S)$ is an irreducible Scott-closed subset of $R_2$. By sobriety of $\Sigma R_2$, there exists $y \in R_2$ with $f(S) = \cl{\{y\}} = \down y$.
+\end{proof}
+
+\section{Countably many chains with a common top}
+
+\begin{construction}\label{const:P}
+Let $P = (\N \times \N) \cup \{\top\}$, where $\top \notin \N \times \N$, equipped with the partial order $\le$ defined by:
+\begin{itemize}
+  \item $z \le \top$ for all $z \in P$;
+  \item $(m_1, k_1) \le (m_2, k_2)$ if and only if $m_1 = m_2$ and $k_1 \le k_2$;
+  \item $\top \not\le (m, k)$ for all $m, k \in \N$.
+\end{itemize}
+For each $m \in \N$, we call $C_m = \{(m, k) : k \in \N\}$ the \emph{$m$-th chain} of $P$. Thus $P$ is the countable poset consisting of countably many disjoint ascending $\N$-chains below a common greatest element $\top$.
+\end{construction}
+
+The single order-theoretic feature of $P$ that drives the multiplier argument in \cref{sec:multiplier} is that no element below $\top$ can be an unattained supremum.
+
+\begin{lemma}[Suprema below $\top$ are attained]\label{lem:attained}
+If $D \subseteq P$ is a nonempty subset with supremum $x \in P$ and $x \neq \top$, then $x \in D$.
+\end{lemma}
+
+\begin{proof}
+Write $x = (m, k)$ with $m, k \in \N$, and suppose towards a contradiction that $x \notin D$. Every $y \in D$ satisfies $y \le (m, k)$, so $y \neq \top$ and $y = (m, j)$ for some $j \le k$; since $x \notin D$, we have $j < k$. Because $D$ is nonempty, it follows that $k \ge 1$ and $y \le (m, k - 1)$ for all $y \in D$. Since $x = (m, k)$ is the least upper bound of $D$, this yields $(m, k) \le (m, k - 1)$, a contradiction.
+\end{proof}
+
+We now record the basic order-theoretic and topological properties of $P$.
+
+\begin{proposition}\label{prop:P-props}
+For the countable poset $P$ of \cref{const:P}:
+\begin{enumerate}[label=(\roman*)]
+  \item A subset $U \subseteq P$ is Scott-open if and only if $U$ is an upper set and, whenever $\top \in U$, $U$ meets every chain $C_m$ ($m \in \N$).
+  \item $P$ is a dcpo.
+  \item The Scott space $\Sigma P$ is sober.
+  \item The Scott space $\Sigma P$ is not core-compact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Suppose $U \subseteq P$ is Scott-open. Then $U$ is an upper set. For each $m \in \N$, the chain $C_m$ is directed and has supremum $\top$: indeed, $\top$ is an upper bound of $C_m$, and no point $(m', k') \in \N \times \N$ can be an upper bound of $C_m$ since $(m, k' + 1) \not\le (m', k')$. Hence if $\top \in U$, then $U \cap C_m \neq \emptyset$.
+
+Conversely, suppose $U \subseteq P$ is an upper set that meets every chain whenever $\top \in U$, and let $D \subseteq P$ be a directed subset with supremum $s \in U$. If $s \neq \top$, then $s \in D$ by \cref{lem:attained}, so $s \in D \cap U$. Assume now that $s = \top$. If $\top \in D$, then $\top \in D \cap U$ immediately. Otherwise $\top \notin D$; choose any $d_0 = (m_0, k_0) \in D$, and by hypothesis choose $k_U \in \N$ with $(m_0, k_U) \in U$. Since $\top = \bigvee D$ is not below $(m_0, k_U)$, there exists $d \in D$ with $d \not\le (m_0, k_U)$. By directedness of $D$, there exists $c \in D$ with $d_0 \le c$ and $d \le c$. Since $\top \notin D$, we have $c \in C_{m_0}$ (from $d_0 \le c$) and hence $d = (m_0, k_d) \in C_{m_0}$ (from $d \le c$). Because $d \not\le (m_0, k_U)$, we obtain $k_U < k_d$, so $(m_0, k_U) \le d$ and therefore $d \in D \cap U$ as $U$ is an upper set. Thus $U$ is Scott-open.
+
+(ii) Let $D \subseteq P$ be a directed subset. If $\top \in D$, then $\top = \bigvee D$. Suppose $\top \notin D$ and pick $d_0 = (m_0, k_0) \in D$. For any $d \in D$, directedness gives $c \in D \subseteq P \setminus \{\top\}$ with $d_0 \le c$ and $d \le c$, forcing both $c$ and $d$ to lie in $C_{m_0}$. Thus $D \subseteq C_{m_0}$. If the set $\{k \in \N : (m_0, k) \in D\}$ is bounded above, it has a largest element $k^*$, and then $(m_0, k^*) = \bigvee D$. If it is unbounded, then no element of $\N \times \N$ is an upper bound of $D$, so $\top = \bigvee D$. Hence $P$ is a dcpo.
+
+(iii) Let $F \subseteq P$ be an irreducible Scott-closed subset. If $\top \in F$, then $F = P = \down \top$ because $F$ is a lower set. Suppose $\top \notin F$, so $U = P \setminus F$ is a Scott-open neighbourhood of $\top$. Since $F$ is nonempty, pick $(m, k) \in F$. By~(i), there exists $n \in \N$ with $(m, n) \in U$. Since $F$ is a lower set, every $j \in \N$ with $(m, j) \in F$ satisfies $j < n$; hence the nonempty set $\{j \in \N : (m, j) \in F\}$ is finite and has a maximum $\ell$.
+
+We claim that $F' = F \setminus \{(m, \ell)\}$ is Scott-closed. To see that $F'$ is a lower set, take $b \in F'$ and $a \le b$. Then $a \in F$ because $F$ is a lower set. If $a = (m, \ell)$, then $(m, \ell) \le b \in F \setminus \{\top\}$ forces $b = (m, j)$ with $\ell \le j$, whence $j = \ell$ by maximality of $\ell$, contradicting $b \in F'$. Thus $a \in F'$. Taking complements, $P \setminus F' = U \cup \{(m, \ell)\}$ is an upper set containing $\top$, and it meets every chain because $U$ does; by~(i), $P \setminus F'$ is Scott-open, so $F'$ is Scott-closed. Now
+\[
+  F \;=\; \down(m, \ell) \cup F'
+\]
+expresses $F$ as a union of two Scott-closed sets. Since $(m, \ell) \in F \setminus F'$, we have $F \not\subseteq F'$, so irreducibility of $F$ yields $F \subseteq \down(m, \ell)$. Because $(m, \ell) \in F$ and $F$ is a lower set, we conclude $F = \down(m, \ell)$. Therefore $\Sigma P$ is sober.
+
+(iv) Suppose towards a contradiction that $\Sigma P$ is core-compact. Applying the definition to the open set $P$ and the point $\top \in P$, we obtain a Scott-open neighbourhood $V$ of $\top$ such that every Scott-open cover of $P$ has a finite subcover of $V$. By~(i), for each $m \in \N$ we may choose $f(m) \in \N$ with $(m, f(m)) \in V$. For each $N \in \N$, define
+\[
+  W_N \;=\; \{\top\} \cup \{(m, k) \in \N \times \N : m < N \text{ or } k > f(m)\}.
+\]
+Each $W_N$ is an upper set containing $\top$, and for every $m \in \N$ we have $(m, f(m) + 1) \in W_N$; hence $W_N$ is Scott-open by~(i). Moreover, $P = \bigcup_{N \in \N} W_N$, because $\top \in W_0$ and $(m, k) \in W_{m+1}$ for all $m, k \in \N$. Note also that $(m, f(m)) \notin W_N$ whenever $N \le m$.
+
+By the choice of $V$, there exists a finite subset $E \subseteq \N$ such that $V \subseteq \bigcup_{N \in E} W_N$. Choose $M \in \N$ strictly larger than every element of $E$ (for instance, $M = 1 + \max E$ if $E \neq \emptyset$, and $M = 0$ otherwise). Then $(M, f(M)) \in V$, yet $N \le M$ for all $N \in E$, so $(M, f(M)) \notin \bigcup_{N \in E} W_N$, a contradiction. Thus $\Sigma P$ is not core-compact.
+\end{proof}
+
+\section{The cutting lemma and sober-product multiplication}\label{sec:multiplier}
+
+Throughout this section, $P$ denotes the dcpo of \cref{const:P} and $Q$ denotes an arbitrary poset. We equip $P \times Q$ with the coordinatewise order.
+
+\begin{lemma}[Cutting lemma]\label{lem:cut}
+Let $F \subseteq P \times Q$ be a Scott-closed subset and let $x \in P$. Then the subset
+\[
+  K(F, x) \;=\; \{(u, v) \in F : x \le u \implies (\top, v) \in F\}
+\]
+is Scott-closed in $P \times Q$.
+\end{lemma}
+
+\begin{proof}
+We check that $K(F, x)$ is a lower set and closed under existing directed suprema.
+
+First, let $(u_2, v_2) \in K(F, x)$ and $(u_1, v_1) \le (u_2, v_2)$. Since $F$ is a lower set, $(u_1, v_1) \in F$. If $x \le u_1$, then $x \le u_2$ by transitivity, so $(\top, v_2) \in F$ because $(u_2, v_2) \in K(F, x)$; as $(\top, v_1) \le (\top, v_2)$ and $F$ is a lower set, we get $(\top, v_1) \in F$. Thus $(u_1, v_1) \in K(F, x)$.
+
+Second, let $D \subseteq K(F, x)$ be a directed subset with supremum $(a, b)$ in $P \times Q$. Since $D \subseteq F$ and $F$ is Scott-closed, we have $(a, b) \in F$. Assume now that $x \le a$; we must show $(\top, b) \in F$. If $a = \top$, then $(\top, b) = (a, b) \in F$ immediately. Assume instead that $a \neq \top$. Because $\pi_1(D)$ is a nonempty subset of $P$ with supremum $a \neq \top$, \cref{lem:attained} gives $a \in \pi_1(D)$, so there exists $d = (a, d_2) \in D$.
+
+We claim that $D \subseteq P \times F_\top$. Take any $e = (e_1, e_2) \in D$. By directedness of $D$, there exists $c = (c_1, c_2) \in D$ with $d \le c$ and $e \le c$. Then $x \le a \le c_1$, so $c \in D \subseteq K(F, x)$ implies $(\top, c_2) \in F$. Since $e_2 \le c_2$ and $F$ is a lower set, $(\top, e_2) \in F$, i.e., $e_2 \in F_\top$ and $e \in P \times F_\top$.
+
+By \cref{cor:slices}(iii) and~(ii), the slice $F_\top$ is Scott-closed in $Q$ and therefore $P \times F_\top$ is Scott-closed in $P \times Q$. Since $D \subseteq P \times F_\top$ is directed with supremum $(a, b)$, it follows that $(a, b) \in P \times F_\top$, meaning $(\top, b) \in F$. Hence $(a, b) \in K(F, x)$.
+\end{proof}
+
+\begin{lemma}[Rectangularity of irreducible Scott-closed sets]\label{lem:corner}
+Let $F \subseteq P \times Q$ be an irreducible Scott-closed subset. Then for all $(a_1, a_2), (b_1, b_2) \in F$, we have $(a_1, b_2) \in F$.
+\end{lemma}
+
+\begin{proof}
+Fix $a = (a_1, a_2) \in F$ and $b = (b_1, b_2) \in F$. We first establish the inclusion
+\begin{equation}\label{eq:cover}
+  F \;\subseteq\; (F^{b_2} \times Q) \;\cup\; (P \times F_\top).
+\end{equation}
+Let $z = (z_1, z_2) \in F$. If $(\top, z_2) \in F$, then $z \in P \times F_\top$. Suppose instead that $(\top, z_2) \notin F$. Consider the two sets $K(F, z_1)$ and $P \times F_{z_1}$, which are both Scott-closed in $P \times Q$ by \cref{lem:cut} and \cref{cor:slices}. We have
+\[
+  F \;\subseteq\; K(F, z_1) \;\cup\; (P \times F_{z_1}):
+\]
+indeed, for any $p = (p_1, p_2) \in F$, if $z_1 \le p_1$ then $(z_1, p_2) \le (p_1, p_2) \in F$ gives $(z_1, p_2) \in F$, so $p \in P \times F_{z_1}$; if $z_1 \not\le p_1$, then the implication $z_1 \le p_1 \implies (\top, p_2) \in F$ holds vacuously, so $p \in K(F, z_1)$.
+
+By irreducibility of $F$, either $F \subseteq K(F, z_1)$ or $F \subseteq P \times F_{z_1}$. The first alternative is impossible: $z = (z_1, z_2) \in F$ satisfies $z_1 \le z_1$, whereas $(\top, z_2) \notin F$, so $z \notin K(F, z_1)$. Therefore $F \subseteq P \times F_{z_1}$. Applying this to $b = (b_1, b_2) \in F$ gives $b_2 \in F_{z_1}$, i.e., $(z_1, b_2) \in F$. Hence $z_1 \in F^{b_2}$, so $z \in F^{b_2} \times Q$. This establishes~\eqref{eq:cover}.
+
+By \cref{cor:slices}, both $F^{b_2} \times Q$ and $P \times F_\top$ are Scott-closed in $P \times Q$. A second application of irreducibility of $F$ to~\eqref{eq:cover} therefore yields either $F \subseteq F^{b_2} \times Q$ or $F \subseteq P \times F_\top$.
+\begin{itemize}
+  \item If $F \subseteq F^{b_2} \times Q$, then $a \in F$ implies $a_1 \in F^{b_2}$, so $(a_1, b_2) \in F$.
+  \item If $F \subseteq P \times F_\top$, then $b \in F$ implies $b_2 \in F_\top$, i.e., $(\top, b_2) \in F$; since $(a_1, b_2) \le (\top, b_2)$ and $F$ is a lower set, we again obtain $(a_1, b_2) \in F$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Sober-product multiplication]\label{thm:multiplier}
+For every poset $Q$ whose Scott space $\Sigma Q$ is sober, the Scott space $\Sigma(P \times Q)$ is sober.
+\end{theorem}
+
+\begin{proof}
+Let $S \subseteq P \times Q$ be an irreducible Scott-closed subset. Since $S$ is nonempty, fix a point $a = (a_1, a_2) \in S$. We claim that
+\[
+  \pi_1(S) \;=\; S^{a_2}
+  \qquad\text{and}\qquad
+  \pi_2(S) \;=\; S_{a_1}.
+\]
+Indeed, if $x \in \pi_1(S)$, pick $b = (x, b_2) \in S$; then \cref{lem:corner} applied to $b$ and $a$ gives $(x, a_2) \in S$, so $x \in S^{a_2}$. Conversely, if $x \in S^{a_2}$, then $(x, a_2) \in S$, so $x = \pi_1(x, a_2) \in \pi_1(S)$. The identity $\pi_2(S) = S_{a_1}$ is proved symmetrically by applying \cref{lem:corner} to $a$ and $(c_1, y) \in S$.
+
+By \cref{cor:slices}(iii), $\pi_1(S) = S^{a_2}$ is Scott-closed in $P$ and $\pi_2(S) = S_{a_1}$ is Scott-closed in $Q$. By \cref{cor:slices}(i)--(ii), $\pi_1$ and $\pi_2$ pull back Scott-closed sets to Scott-closed sets. Since $\Sigma P$ is sober (\cref{prop:P-props}(iii)) and $\Sigma Q$ is sober by hypothesis, \cref{lem:principal} yields $x \in P$ and $y \in Q$ such that
+\[
+  \pi_1(S) \;=\; \down x
+  \qquad\text{and}\qquad
+  \pi_2(S) \;=\; \down y.
+\]
+
+We conclude that $S = \down(x, y)$. If $(u, v) \in S$, then $u \in \pi_1(S) = \down x$ and $v \in \pi_2(S) = \down y$, so $(u, v) \le (x, y)$. Conversely, if $(u, v) \le (x, y)$, then $u \in \down x = \pi_1(S)$ and $v \in \down y = \pi_2(S)$, so there exist $b = (u, b_2) \in S$ and $c = (c_1, v) \in S$; applying \cref{lem:corner} to $b$ and $c$ yields $(u, v) \in S$. Thus every irreducible Scott-closed subset of $P \times Q$ is a principal lower set, proving that $\Sigma(P \times Q)$ is sober.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main} and \cref{cor:zhao}]
+Take $P$ to be the countable poset of \cref{const:P}. By \cref{prop:P-props}(ii)--(iv), $P$ is a sober dcpo whose Scott space $\Sigma P$ is not core-compact. By \cref{thm:multiplier}, $\Sigma(P \times Q)$ is sober for every poset $Q$ whose Scott space $\Sigma Q$ is sober, and in particular for every sober dcpo $Q$. This establishes \cref{thm:main}, and \cref{cor:zhao} follows immediately.
+\end{proof}
+
+\begin{remark}
+The proof of \cref{thm:multiplier} works directly in the Scott topology $\sigma(P \times Q)$ without asserting that $\Sigma(P \times Q)$ coincides with the product topology $\Sigma P \times \Sigma Q$. In fact, the argument uses only three properties of $P$: that $P$ has a greatest element $\top$, that $\Sigma P$ is sober, and that every nonempty subset of $P$ with a supremum strictly below $\top$ attains that supremum (\cref{lem:attained}). Any poset $P$ satisfying these three conditions is therefore a sober-product multiplier for all sober posets $Q$.
+\end{remark}
+
+\section{Open questions}
+
+The existence of a non-core-compact sober-product multiplier immediately raises several structural questions in domain theory:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Closure under finite products} (\TbeOp{11247}): If $P_1$ and $P_2$ are sober dcpos whose Scott-space products $\Sigma(P_1 \times Q)$ and $\Sigma(P_2 \times Q)$ are sober for every sober dcpo $Q$, must $\Sigma((P_1 \times P_2) \times Q)$ also be sober for every sober dcpo $Q$?
+  \item \emph{Top-free multipliers} (\TbeOp{11248}): Our cutting lemma makes essential use of the greatest element $\top \in P$. Does there exist a sober dcpo $P$ with no greatest element whose Scott space $\Sigma P$ is not core-compact, yet $\Sigma(P \times Q)$ is sober for every sober dcpo $Q$?
+  \item \emph{Intrinsic characterization}: Is there a clean order-theoretic characterization of sober-product multipliers among sober dcpos, and how does this class compare with well-filtered-product multipliers?
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{GHKLMS2003}
+G.\ Gierz, K.\ H.\ Hofmann, K.\ Keimel, J.\ D.\ Lawson, M.\ Mislove, and D.\ S.\ Scott, \emph{Continuous Lattices and Domains}, Encyclopedia of Mathematics and its Applications, vol.~93, Cambridge University Press, Cambridge, 2003.
+
+\bibitem{GoubaultLarrecq2013}
+J.\ Goubault-Larrecq, \emph{Non-Hausdorff Topology and Domain Theory: Selected Topics in Point-Set Topology}, New Mathematical Monographs, vol.~22, Cambridge University Press, Cambridge, 2013.
+
+\bibitem{Isbell1982}
+J.\ R.\ Isbell, \emph{Completion of a construction of Johnstone}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{85} (1982), no.~3, 333--334.
+
+\bibitem{Johnstone1981}
+P.\ T.\ Johnstone, \emph{Scott is not always sober}, in \emph{Continuous Lattices} (B.\ Banaschewski and R.-E.\ Hoffmann, eds.), Lecture Notes in Mathematics, vol.~871, Springer, Berlin--Heidelberg, 1981, pp.~282--283.
+
+\bibitem{MXJLZ2026}
+H.\ Miao, X.\ Xi, X.\ Jia, Q.\ Li, and D.\ Zhao, \emph{Products of two sober dcpo's need not be sober}, J.\ London Math.\ Soc.\ \textbf{113} (2026), no.~6, e70606; \href{https://arxiv.org/abs/2408.08587}{arXiv:2408.08587}.
+
+\bibitem{Zhao2022}
+D.\ Zhao, \emph{Directed complete posets determined by Scott closed set lattices and related work}, Questions Answers Gen.\ Topology \textbf{40} (2022), no.~2, 91--106.
+\end{thebibliography}
+
+\end{document}

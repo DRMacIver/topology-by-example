@@ -4,7 +4,7 @@ construction: base
 requires: [diamond]
 lean:
   type: TopologyByExample.FedorchukSpine.Space required_pos_diamond
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle12
+  module: TopologyByExample.Spaces.FedorchukSpine
 forms:
   subject: 'the compactified Fedorchuk spine'
 ---

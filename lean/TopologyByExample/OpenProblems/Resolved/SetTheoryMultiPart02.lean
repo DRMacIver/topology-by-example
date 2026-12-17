@@ -9,8 +9,6 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.SetTheory.Cardinal.Ordinal
 public import Mathlib.Topology.Compactification.StoneCech
-public import TopologyByExample.Axioms.ConsolidatedPart02
-public import TopologyByExample.Cardinals.ConsolidatedPart06
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.OpenProblems.BetaNatAndUltrafilters
 public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
@@ -19,8 +17,6 @@ public import TopologyByExample.OpenProblems.Opit2Ch01To17
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoryMultiPart02`

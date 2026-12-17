@@ -6,8 +6,11 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Resolved.Helpers.WijsmanBaire
-public import TopologyByExample.Theorems.General.Bundle13
-public import TopologyByExample.Theorems.Connectedness.Bundle03
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Separation.Regular
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.JonesTContinuous`

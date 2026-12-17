@@ -1,0 +1,451 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Cpb}[1]{C_p^*(#1)}
+\newcommand{\Idl}{\mathcal{I}}
+\newcommand{\zero}{\mathbf{0}}
+
+\title[Countable Compactness is Not $l$-Invariant]{Non-Invariance of Countable Compactness Under $l$-Equivalence}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that countable compactness of Tychonoff spaces is not preserved by $l$-equivalence: there exist Tychonoff spaces $X$ and $Y$ whose spaces $\Cp{X}$ and $\Cp{Y}$ of continuous real-valued functions with the topology of pointwise convergence are linearly homeomorphic, such that $X$ is countably compact while $Y$ is not. Moreover, the same linear homeomorphism restricts to a linear homeomorphism between the subspaces $\Cpb{X}$ and $\Cpb{Y}$ of bounded continuous real-valued functions. The construction starts with a countably compact subspace $Z$ of $\beta(\N \times \N) \times \{0,1\}^{\Idl}$, where $\Idl$ is the ideal of subsets of $\{(n,j) : n \in \N,\; 0 \le j \le n\}$ of vanishing row density, and adjoins a countable discrete sum $L = \N \times \beta\N$ of copies of $\beta\N$ to obtain a non-countably-compact Tychonoff space $W \supset Z$. Extending functions on $Z$ to $W$ by averaging over $n+1$ sample points at level $n$ produces a pointwise-continuous linear extension operator $E : \Cp{Z} \to \Cp{W}$ of uniform norm $1$ for which continuous functions on $W$ vanishing on $Z$ correspond exactly to continuous functions on $L$ vanishing at infinity. Taking $X = Z \oplus L^+$ (with $L^+$ the one-point compactification of $L$) and $Y = W \oplus \{\star\}$ yields the required linear homeomorphisms, answering in the negative an open problem of Arhangel'skii (1988; Tkachuk 2016, Open Problem~4.4.1) and the bounded-function problem of Baars, van Mill, and Tkachuk (Tkachuk 2023, Problem~99).
+\end{abstract}
+\JournalMasthead{TBE-J-00018}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0159} and \TbeOp{1079}. Article page: \url{https://topologybyexample.com/journal/00018/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a Tychonoff space $X$, let $\Cp{X}$ denote the vector space of all continuous real-valued functions on $X$ endowed with the topology of pointwise convergence, and let $\Cpb{X} \subseteq \Cp{X}$ denote its subspace of bounded continuous real-valued functions. Two Tychonoff spaces $X$ and $Y$ are called \emph{$l$-equivalent} if $\Cp{X}$ and $\Cp{Y}$ are linearly homeomorphic, and \emph{$t$-equivalent} if $\Cp{X}$ and $\Cp{Y}$ are merely homeomorphic.
+
+A foundational programme in $C_p$-theory asks which compactness-type properties are preserved by $l$-equivalence. Arhangel'skii~\cite{Arhangelskii1982} proved that compactness is an $l$-invariant, and Uspenskii~\cite{Uspenskii1982} proved that pseudocompactness is even preserved by uniform homeomorphisms of $\Cp{X}$ (and hence is an $l$-invariant). In contrast, Gul'ko and Khmyleva~\cite{GK1986} showed that compactness is not preserved by $t$-equivalence. For the intermediate property of countable compactness, the question of $l$-invariance remained open for decades:
+\begin{itemize}
+  \item \emph{Arhangel'skii's Problem} (\cite{Arhangelskii1988}; Tkachuk~\cite[Open Problem~4.4.1, p.~656]{Tkachuk2016}; Ram\'irez Hern\'andez and Okunev~\cite[Question~1]{RO2013}; \TbeOp{0159}): If $X$ is a countably compact Tychonoff space and $Y$ is $l$-equivalent to $X$, must $Y$ be countably compact?
+  \item \emph{Bounded-function variant} (Baars, van Mill, and Tkachuk; Tkachuk~\cite[Problem~99]{Tkachuk2023}; \TbeOp{1079}): If $\Cpb{X}$ and $\Cpb{Y}$ are linearly homeomorphic and $X$ is countably compact, must $Y$ be countably compact?
+\end{itemize}
+Recently, Huang~\cite{Huang2026} proved that countable compactness \emph{is} preserved by $A$-equivalence—the existence of a topological group isomorphism between the free abelian topological groups $A(X)$ and $A(Y)$—resolving Open Problem~7.10.1 of Arhangel'skii and Tkachenko~\cite{AT2008}. Because $A$-equivalence implies $l$-equivalence, this sharpened the question of whether countable compactness separates $A$-equivalence from $l$-equivalence.
+
+In this paper we construct in $\ZFC$ a pair of Tychonoff spaces answering both \TbeOp{0159} and \TbeOp{1079} in the negative.
+
+\begin{theorem}\label{thm:main}
+There exist Tychonoff spaces $X$ and $Y$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $X$ is countably compact, while $Y$ is not countably compact;
+  \item there exists a linear homeomorphism $\Phi : \Cp{X} \to \Cp{Y}$;
+  \item $\Phi$ restricts to a linear homeomorphism $\Cpb{X} \to \Cpb{Y}$ (in fact, both $\Phi$ and $\Phi^{-1}$ map functions uniformly bounded by $M$ to functions uniformly bounded by $3M$).
+\end{enumerate}
+In particular, countable compactness is neither preserved by $l$-equivalence nor preserved by linear homeomorphisms of $\Cpb{\cdot}$.
+\end{theorem}
+
+\begin{remark}[Mechanism and literature status]
+Huang's proof that countable compactness is $A$-invariant~\cite{Huang2026} relies on bounded word-length control in $A(X)$. The construction below evades this obstruction by defining a linear extension operator $E : \Cp{Z} \to \Cp{W}$ whose value at level $n$ is the arithmetic mean of $n+1$ point evaluations on $Z$: the resulting linear functionals have uniform $\ell^1$-norm~$1$, but their support sizes $n+1$ grow without bound. Literature searches through 2026 located no prior published counterexample to $l$-invariance of countable compactness or to the $\Cpb{\cdot}$ variant; no priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Preliminaries and sparse sets}
+
+We write $\N = \{0, 1, 2, \dots\}$ with the discrete topology. For any discrete set $S$, we identify its Stone--\v{C}ech compactification $\beta S$ with the space of all ultrafilters on $S$, endowed with the compact Hausdorff topology generated by the clopen sets
+\[
+  \widehat{A} \;=\; \{p \in \beta S : A \in p\} \qquad (A \subseteq S).
+\]
+Each point $s \in S$ corresponds to the principal ultrafilter $\dot{s} = \{A \subseteq S : s \in A\}$, and the subset $\{\dot{s} : s \in S\}$ is dense in $\beta S$. Every map $h : S \to T$ between discrete sets induces a continuous pushforward map $h_* : \beta S \to \beta T$ given by $h_*(p) = \{E \subseteq T : h^{-1}(E) \in p\}$, which satisfies $h_*(\dot{s}) = \dot{h(s)}$ and $(h_2 \circ h_1)_* = (h_2)_* \circ (h_1)_*$.
+
+Put $B = \N \times \N$ and
+\[
+  D \;=\; \{(n, j) : n \in \N,\; j \in J_n\}, \qquad J_n \;=\; \{0, 1, \dots, n\},
+\]
+both regarded as discrete sets, with first-coordinate projections $\pi_B : B \to \N$ and $\pi_D : D \to \N$. Write
+\[
+  Q \;=\; \beta B, \qquad P \;=\; \beta D, \qquad R \;=\; \beta\N.
+\]
+
+For a subset $S \subseteq D$ and $n \in \N$, define the $n$-th section $S_n = \{j \in J_n : (n, j) \in S\}$ and its density
+\[
+  d_n(S) \;=\; \frac{|S_n|}{n + 1}.
+\]
+We call $S \subseteq D$ \emph{sparse} if $\lim_{n \to \infty} d_n(S) = 0$, and we denote by $\Idl$ the family of all sparse subsets of $D$.
+
+\begin{lemma}[Properties of sparse sets]\label{lem:sparse}
+The family $\Idl$ satisfies:
+\begin{enumerate}[label=(\roman*)]
+  \item $\emptyset \in \Idl$, and $\Idl$ is closed under finite unions;
+  \item each level $D_n = \{(n, j) : j \in J_n\}$ ($n \in \N$) is sparse;
+  \item any subset $S \subseteq D$ with $|S_n| \le 1$ for every $n \in \N$ is sparse;
+  \item \textup{(Countable diagonalization)} for every sequence $(S^{(i)})_{i \in \N}$ in $\Idl$, there exists $T \in \Idl$ such that for every $i \in \N$, there exists $N_i \in \N$ with $S^{(i)}_n \subseteq T_n$ for all $n \ge N_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Clearly $d_n(\emptyset) = 0$. For $S, T \in \Idl$, subadditivity of cardinality yields $0 \le d_n(S \cup T) \le d_n(S) + d_n(T) \to 0$, so $S \cup T \in \Idl$; finite unions follow by induction.
+
+(ii) For $k > n$ we have $d_k(D_n) = 0$, so $d_k(D_n) \to 0$ as $k \to \infty$.
+
+(iii) If $|S_n| \le 1$ for all $n$, then $0 \le d_n(S) \le 1/(n+1) \to 0$.
+
+(iv) Put $A_k = \bigcup_{i=0}^{k} S^{(i)}$ for each $k \in \N$. By~(i), each $A_k$ is sparse, so there exists $M_k \in \N$ such that $d_n(A_k) \le 1/(k+1)$ for all $n \ge M_k$. For each $n \in \N$, define
+\[
+  b(n) \;=\; \max\bigl(\{0\} \cup \{k \le n : d_n(A_k) \le 1/(k+1)\}\bigr).
+\]
+For every $k \in \N$ and every $n \ge \max(k, M_k)$, we have $k \le n$ and $d_n(A_k) \le 1/(k+1)$, so $b(n) \ge k$; thus $\lim_{n \to \infty} b(n) = \infty$. Moreover, for all $n \ge M_0$ the set $\{k \le n : d_n(A_k) \le 1/(k+1)\}$ is nonempty (it contains $0$), so $d_n(A_{b(n)}) \le 1/(b(n)+1)$.
+
+Define $T = \{(n, j) \in D : (n, j) \in A_{b(n)}\}$. Then $T_n = (A_{b(n)})_n$, so for all $n \ge M_0$,
+\[
+  0 \;\le\; d_n(T) \;=\; d_n(A_{b(n)}) \;\le\; \frac{1}{b(n) + 1} \;\longrightarrow\; 0 \qquad (n \to \infty),
+\]
+proving $T \in \Idl$. Finally, for any $i \in \N$, choose $N_i \in \N$ such that $b(n) \ge i$ for all $n \ge N_i$. Then $S^{(i)} \subseteq A_{b(n)}$ for all $n \ge N_i$, whence $S^{(i)}_n \subseteq (A_{b(n)})_n = T_n$.
+\end{proof}
+
+\section{The countably compact core $Z$ and its extension $W$}
+
+Consider the compact Hausdorff space
+\[
+  K \;=\; Q \times \{0, 1\}^{\Idl},
+\]
+where $\{0, 1\}$ is discrete and $\{0, 1\}^{\Idl}$ carries the product topology. Every subspace of $K$ is Tychonoff. Let $\zero \in \{0, 1\}^{\Idl}$ denote the identically zero function, and define the \emph{profile map} $\rho : P \to \{0, 1\}^{\Idl}$ by
+\[
+  \rho(p)(S) \;=\; \begin{cases}
+    1 & \text{if } S \in p,\\
+    0 & \text{if } S \notin p,
+  \end{cases}
+  \qquad (p \in P,\; S \in \Idl).
+\]
+For each $S \in \Idl$, the preimage $\{p \in P : \rho(p)(S) = 1\} = \widehat{S}$ is clopen in $P$, so $\rho$ is continuous.
+
+Call an ultrafilter $q \in Q$ \emph{high} if $\pi_B$ tends to $\infty$ along $q$, meaning that $\{(n, m) \in B : n \ge N\} \in q$ for every $N \in \N$. The set of high ultrafilters,
+\[
+  H \;=\; \{q \in Q : q \text{ is high}\} \;=\; \bigcap_{N \in \N} \widehat{\{b \in B : \pi_B(b) \ge N\}},
+\]
+is closed in $Q$. Call a subset $M \subseteq B$ \emph{thin} if every vertical section $\{m \in \N : (n, m) \in M\}$ is finite for every $n \in \N$.
+
+We define two families of compact subsets of $K$:
+\begin{itemize}
+  \item For each $S \subseteq D$, the \emph{sheet}
+  \[
+    \Sigma(S) \;=\; \bigl\{(q, \rho(p)) : (q, p) \in Q \times P,\; (\pi_B)_*(q) = (\pi_D)_*(p),\; S \in p\bigr\} \;\subseteq\; K.
+  \]
+  Because $(\pi_B)_* : Q \to R$ and $(\pi_D)_* : P \to R$ are continuous, $R$ is Hausdorff, and $\widehat{S}$ is closed in $P$, the set $\{(q, p) \in Q \times P : (\pi_B)_*(q) = (\pi_D)_*(p) \text{ and } S \in p\}$ is closed in the compact space $Q \times P$; hence its continuous image $\Sigma(S)$ is compact in $K$.
+  \item For each $M \subseteq B$, the \emph{center}
+  \[
+    \Gamma(M) \;=\; (H \cap \widehat{M}) \times \{\zero\} \;=\; \{(q, \zero) \in K : q \text{ is high and } M \in q\} \;\subseteq\; K.
+  \]
+  Since $H$ and $\widehat{M}$ are closed in the compact space $Q$, $\Gamma(M)$ is compact in $K$.
+\end{itemize}
+
+Define the \emph{core} subspace $Z \subseteq K$ by
+\[
+  Z \;=\; \bigcup_{S \in \Idl} \Sigma(S) \;\cup\; \bigcup_{M \subseteq B \text{ thin}} \Gamma(M),
+\]
+equipped with the subspace topology inherited from $K$.
+
+\begin{proposition}\label{prop:Z-cc}
+The space $Z$ is Tychonoff and countably compact.
+\end{proposition}
+
+\begin{proof}
+As a subspace of the compact Hausdorff space $K$, $Z$ is Tychonoff. To prove countable compactness, it suffices to show that every sequence $(u_i)_{i \in \N}$ in $Z$ has a cluster point in $Z$. Either $u_i \in \bigcup_{S \in \Idl} \Sigma(S)$ for infinitely many $i$, or $u_i \in \bigcup_{M \text{ thin}} \Gamma(M)$ for infinitely many $i$. We treat the two cases in turn.
+
+\emph{Case 1:} There is a strictly increasing sequence $(i_k)_{k \in \N}$ such that $u_{i_k} \in \bigcup_{S \in \Idl} \Sigma(S)$ for all $k$. For each $k$, choose $(q_k, p_k) \in Q \times P$ and $S^{(k)} \in \Idl$ with $(\pi_B)_*(q_k) = (\pi_D)_*(p_k)$, $S^{(k)} \in p_k$, and $u_{i_k} = (q_k, \rho(p_k))$.
+
+\emph{Subcase 1a:} For infinitely many $k$, $\pi_D$ does not tend to $\infty$ along $p_k$. Pass to a subsequence along which this holds for all $k$. For each $k$, there exists $N_k \in \N$ such that $\{d \in D : \pi_D(d) < N_k\} \in p_k$. Since this set is finite, the ultrafilter $p_k$ is principal: $p_k = \dot{d_k}$ for some $d_k \in D$. If $\pi_D(d_k) \to \infty$ as $k \to \infty$, choose a further subsequence $(d_{k_m})_{m \in \N}$ on which $\pi_D(d_{k_m})$ is strictly increasing, and set $T = \{d_{k_m} : m \in \N\}$; then $|T_n| \le 1$ for all $n$, so $T \in \Idl$ by \cref{lem:sparse}(iii), and $T \in p_{k_m}$ for all $m$. Otherwise $\pi_D(d_k)$ is bounded along a subsequence, hence constant (say equal to $n_0$) along a further subsequence, and the sparse level $T = D_{n_0} \in \Idl$ (\cref{lem:sparse}(ii)) satisfies $T \in p_k$ for infinitely many $k$.
+
+\emph{Subcase 1b:} For all sufficiently large $k$, $\pi_D$ tends to $\infty$ along $p_k$. Apply \cref{lem:sparse}(iv) to $(S^{(k)})_{k \in \N}$ to obtain $T \in \Idl$ such that for each $k$, there exists $N_k \in \N$ with $S^{(k)}_n \subseteq T_n$ for all $n \ge N_k$. For every sufficiently large $k$, both $S^{(k)}$ and $\{d \in D : \pi_D(d) \ge N_k\}$ belong to $p_k$; their intersection is contained in $T$, so $T \in p_k$.
+
+In either subcase, there exists $T \in \Idl$ such that $u_{i_k} \in \Sigma(T)$ for infinitely many $k$. Because $\Sigma(T)$ is compact and $\Sigma(T) \subseteq Z$, the sequence $(u_i)$ has a cluster point in $\Sigma(T) \subseteq Z$.
+
+\emph{Case 2:} There is a strictly increasing sequence $(i_k)_{k \in \N}$ such that $u_{i_k} \in \bigcup_{M \text{ thin}} \Gamma(M)$ for all $k$. For each $k$, choose a high ultrafilter $q_k \in Q$ and a thin set $M_k \subseteq B$ with $M_k \in q_k$ and $u_{i_k} = (q_k, \zero)$. Set
+\[
+  T \;=\; \{(n, m) \in B : \exists k \le n,\; (n, m) \in M_k\}.
+\]
+For every $n \in \N$, the vertical section $\{m \in \N : (n, m) \in T\} = \bigcup_{k=0}^{n} \{m \in \N : (n, m) \in M_k\}$ is a finite union of finite sets, so $T$ is thin. For every $k \in \N$, because $q_k$ is high, both $M_k$ and $\{(n, m) \in B : n \ge k\}$ belong to $q_k$, and their intersection is contained in $T$; hence $T \in q_k$ and $u_{i_k} \in \Gamma(T)$ for all $k$. Since $\Gamma(T)$ is compact and $\Gamma(T) \subseteq Z$, $(u_i)$ has a cluster point in $\Gamma(T) \subseteq Z$.
+\end{proof}
+
+We now adjoin one copy of $R = \beta\N$ at each level $n \in \N$. Set
+\[
+  L \;=\; \N \times R
+\]
+with the product topology; thus $L$ is a locally compact Hausdorff space (a countable discrete union of compact Hausdorff spaces). For each $n \in \N$, let $\iota_n : \N \to B$ be the horizontal inclusion $\iota_n(m) = (n, m)$, and define the lifted ultrafilter
+\[
+  \lambda_n(r) \;=\; (\iota_n)_*(r) \;\in\; Q \qquad (r \in R).
+\]
+Then $(\pi_B)_*(\lambda_n(r)) = (\pi_B \circ \iota_n)_*(r) = \dot{n}$, and the map $(n, r) \mapsto \lambda_n(r)$ from $L$ to $Q$ is injective: $n$ is uniquely determined by $(\pi_B)_*(\lambda_n(r)) = \dot{n}$, and $r$ is recovered as $(\pi_2)_*(\lambda_n(r))$ where $\pi_2(n, m) = m$.
+
+\begin{lemma}\label{lem:disjoint}
+For every $(n, r) \in L$, we have $(\lambda_n(r), \zero) \notin Z$.
+\end{lemma}
+
+\begin{proof}
+If $(\lambda_n(r), \zero) \in \Sigma(S)$ for some $S \in \Idl$, then $\zero = \rho(p)$ for some $p \in P$ with $S \in p$, contradicting $\rho(p)(S) = 1 \ne 0 = \zero(S)$. If $(\lambda_n(r), \zero) \in \Gamma(M)$ for some thin $M \subseteq B$, then $\lambda_n(r)$ would be high, so $\{k \in \N : k > n\} \in (\pi_B)_*(\lambda_n(r)) = \dot{n}$, contradicting $n \ngtr n$.
+\end{proof}
+
+Define the subspace $W \subseteq K$ as the disjoint union
+\[
+  W \;=\; Z \;\cup\; \{(\lambda_n(r), \zero) : (n, r) \in L\} \;\subseteq\; K,
+\]
+with the subspace topology inherited from $K$. Write $\eta : L \to W$ for the injection $\eta(n, r) = (\lambda_n(r), \zero)$, and for each $n \in \N$ denote the $n$-th added fiber by
+\[
+  F_n \;=\; \eta(\{n\} \times R) \;=\; \{(\lambda_n(r), \zero) : r \in R\} \;\subseteq\; W.
+\]
+
+\begin{lemma}[Structure of the added fibers]\label{lem:fibers}
+The space $W$ is Tychonoff, $\eta : L \to W$ is continuous, and for every $n \in \N$:
+\begin{enumerate}[label=(\roman*)]
+  \item $r \mapsto \eta(n, r)$ is an open and closed topological embedding of $R$ into $W$ with compact image $F_n$;
+  \item $F_n = \{(q, \alpha) \in W : \{b \in B : \pi_B(b) = n\} \in q \text{ and } \alpha(D_n) = 0\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $W \subseteq K$, $W$ is Tychonoff. For each $n \in \N$, the map $r \mapsto \eta(n, r) = ((\iota_n)_*(r), \zero)$ is a continuous injection from the compact space $R$ into the Hausdorff space $W$, hence a closed topological embedding with compact image $F_n$.
+
+We verify~(ii). Every point $\eta(n, r) = (\lambda_n(r), \zero) \in F_n$ satisfies $\{b \in B : \pi_B(b) = n\} \in \lambda_n(r)$ (as $(\pi_B)_*(\lambda_n(r)) = \dot{n}$) and $\zero(D_n) = 0$. Conversely, suppose $w = (q, \alpha) \in W$ satisfies $\{b \in B : \pi_B(b) = n\} \in q$ (equivalently $\{n\} \in (\pi_B)_*(q)$) and $\alpha(D_n) = 0$:
+\begin{itemize}
+  \item If $w = \eta(m, r)$ for some $(m, r) \in L$, then $\{n\} \in (\pi_B)_*(\lambda_m(r)) = \dot{m}$, so $m = n$ and $w \in F_n$.
+  \item If $w = (q, \rho(p)) \in \Sigma(S)$ for some $S \in \Idl$, then $\{n\} \in (\pi_B)_*(q) = (\pi_D)_*(p)$, meaning $D_n \in p$; hence $\alpha(D_n) = \rho(p)(D_n) = 1$, a contradiction.
+  \item If $w = (q, \zero) \in \Gamma(M)$ for some thin $M \subseteq B$, then $q$ is high, so $\{k \in \N : k > n\} \in (\pi_B)_*(q)$, contradicting $\{n\} \in (\pi_B)_*(q)$.
+\end{itemize}
+This proves~(ii). Because $\{q \in Q : \{b \in B : \pi_B(b) = n\} \in q\}$ and $\{\alpha \in \{0,1\}^{\Idl} : \alpha(D_n) = 0\}$ are open in $Q$ and $\{0,1\}^{\Idl}$ respectively, (ii) shows that $F_n$ is open in $W$. Thus $r \mapsto \eta(n, r)$ is an open embedding, completing~(i). Since each $\{n\} \times R$ is open in $L$, it also follows that $\eta : L \to W$ is continuous.
+\end{proof}
+
+\begin{proposition}\label{prop:W-not-cc}
+The space $W$ is not countably compact.
+\end{proposition}
+
+\begin{proof}
+Fix any free ultrafilter $r \in R \setminus \N$ (so every cofinite subset of $\N$ belongs to $r$), and consider the sequence $u_n = \eta(n, r) \in F_n \subseteq W$ ($n \in \N$). Suppose towards a contradiction that $w \in W$ is a cluster point of $(u_n)$.
+\begin{itemize}
+  \item If $w \in F_m$ for some $m \in \N$, then $F_m$ is an open neighbourhood of $w$ in $W$ by \cref{lem:fibers}, so $u_n \in F_m$ for infinitely many $n$; this is impossible because $u_n \in F_n$ and the fibers $F_n$ are pairwise disjoint.
+  \item If $w = (q, \rho(p)) \in \Sigma(S)$ for some $S \in \Idl$, then $U = \{(q', \alpha) \in W : \alpha(S) = 1\}$ is an open neighbourhood of $w$ in $W$ (as $\rho(p)(S) = 1$). However, every $u_n$ has second coordinate $\zero$ with $\zero(S) = 0$, so $u_n \notin U$ for all $n$, a contradiction.
+  \item If $w = (q, \zero) \in \Gamma(M)$ for some thin $M \subseteq B$, then $U = \{(q', \alpha) \in W : M \in q'\}$ is an open neighbourhood of $w$ in $W$. Thus there exists $n \in \N$ with $M \in \lambda_n(r) = (\iota_n)_*(r)$, meaning $\{m \in \N : (n, m) \in M\} \in r$. Since $M$ is thin, this set is finite, so its complement is cofinite and therefore belongs to the free ultrafilter $r$, a contradiction.
+\end{itemize}
+Hence $(u_n)$ has no cluster point in $W$, and $W$ is not countably compact.
+\end{proof}
+
+\section{The averaging extension operator}
+
+For each $n \in \N$, $r \in R$, and $j \in J_n = \{0, \dots, n\}$, define the \emph{sample point}
+\[
+  s(n, r, j) \;=\; \bigl(\lambda_n(r),\; \rho(\dot{(n, j)})\bigr) \;\in\; K,
+\]
+where $\dot{(n, j)} \in P$ is the principal ultrafilter at $(n, j) \in D$. Since $(\pi_B)_*(\lambda_n(r)) = \dot{n} = (\pi_D)_*(\dot{(n, j)})$ and $D_n \in \dot{(n, j)}$ with $D_n \in \Idl$, we have $s(n, r, j) \in \Sigma(D_n) \subseteq Z$. Moreover, for fixed $n \in \N$ and $j \in J_n$, the map $r \mapsto s(n, r, j)$ from $R$ to $Z$ is continuous.
+
+Define the linear extension operator $E : \R^Z \to \R^W$ by
+\[
+  (Ef)(w) \;=\; \begin{cases}
+    f(w) & \text{if } w \in Z,\\[4pt]
+    \displaystyle \frac{1}{n + 1} \sum_{j = 0}^{n} f\bigl(s(n, r, j)\bigr) & \text{if } w = \eta(n, r) \in F_n.
+  \end{cases}
+\]
+
+\begin{lemma}[Algebraic and pointwise properties of $E$]\label{lem:E-basic}
+For all $f, g \in \R^Z$, $c \in \R$, and $w \in W$:
+\begin{enumerate}[label=(\roman*)]
+  \item $(Ef)|_Z = f$;
+  \item $E(f + g) = Ef + Eg$ and $E(cf) = c\,Ef$;
+  \item if $|f(z)| \le M$ for all $z \in Z$, then $|(Ef)(w)| \le M$ for all $w \in W$;
+  \item the evaluation functional $f \mapsto (Ef)(w)$ is continuous on $\R^Z$ with the product topology.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Properties~(i) and~(ii) are immediate from the definition of $E$. For~(iii), when $w \in Z$ the bound is tautological, and when $w = \eta(n, r) \in F_n$,
+\[
+  |(Ef)(w)| \;\le\; \frac{1}{n + 1} \sum_{j = 0}^{n} \bigl|f\bigl(s(n, r, j)\bigr)\bigr| \;\le\; \frac{1}{n + 1} \sum_{j = 0}^{n} M \;=\; M.
+\]
+For~(iv), $f \mapsto (Ef)(w)$ is a single coordinate projection if $w \in Z$ and a finite linear combination of $n+1$ coordinate projections if $w \in F_n$, hence continuous.
+\end{proof}
+
+To verify continuity of functions on $W$, we record a convenient criterion.
+
+\begin{lemma}[Continuity criterion on $W$]\label{lem:patched}
+A function $g : W \to \R$ is continuous if and only if:
+\begin{enumerate}[label=(\roman*)]
+  \item $g|_Z$ is continuous on $Z$;
+  \item for every $n \in \N$, the map $r \mapsto g(\eta(n, r))$ is continuous on $R$; and
+  \item for every $z \in Z$ and every $\varepsilon > 0$, there exists an open neighbourhood $O$ of $z$ in $W$ such that $|g(w) - g(z)| < \varepsilon$ for all $w \in O \setminus Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Necessity is immediate. Conversely, assume~(i)--(iii). At any point $w = \eta(n, r) \in F_n$, \cref{lem:fibers}(i) shows that $r \mapsto \eta(n, r)$ is an open embedding of $R$ into $W$, so~(ii) implies continuity of $g$ at $w$. At any point $z \in Z$ and any $\varepsilon > 0$, (i) gives an open neighbourhood $O_1$ of $z$ in $W$ such that $|g(w) - g(z)| < \varepsilon$ for all $w \in O_1 \cap Z$, while~(iii) gives an open neighbourhood $O_2$ of $z$ in $W$ such that $|g(w) - g(z)| < \varepsilon$ for all $w \in O_2 \setminus Z$. Then $|g(w) - g(z)| < \varepsilon$ for all $w \in O_1 \cap O_2$, so $g$ is continuous at $z$.
+\end{proof}
+
+\begin{proposition}\label{prop:E-cont}
+If $f : Z \to \R$ is continuous, then $Ef : W \to \R$ is continuous.
+\end{proposition}
+
+\begin{proof}
+We verify conditions~(i)--(iii) of \cref{lem:patched} for $g = Ef$. Condition~(i) holds since $(Ef)|_Z = f$. Condition~(ii) holds because for each $n \in \N$,
+\[
+  r \;\longmapsto\; (Ef)(\eta(n, r)) \;=\; \frac{1}{n + 1} \sum_{j = 0}^{n} f\bigl(s(n, r, j)\bigr)
+\]
+is an average of finitely many continuous functions on $R$.
+
+For~(iii), fix $z \in Z$ and $\varepsilon > 0$.
+
+\emph{Case 1:} $z = (q, \rho(p)) \in \Sigma(S)$ for some $S \in \Idl$. Then $O = \{(q', \alpha) \in W : \alpha(S) = 1\}$ is an open neighbourhood of $z$ in $W$ that is disjoint from $W \setminus Z$ (every point of $W \setminus Z$ has second coordinate $\zero$), so~(iii) holds vacuously.
+
+\emph{Case 2:} $z = (q, \zero) \in \Gamma(M)$ for some thin $M \subseteq B$, so $q$ is high. Because $Z$ is countably compact (\cref{prop:Z-cc}) and $|f| : Z \to \R$ is continuous, the image $|f|(Z)$ is a countably compact—hence compact and bounded—subset of $\R$. Choose $M_f \ge 0$ such that $|f(z')| \le M_f$ for all $z' \in Z$.
+
+By continuity of $f$ at $z = (q, \zero)$ in the subspace topology from $K = Q \times \{0,1\}^{\Idl}$, there exist an open neighbourhood $V$ of $q$ in $Q$ and finitely many sparse sets $S^{(1)}, \dots, S^{(k)} \in \Idl$ such that whenever $z' = (q', \alpha) \in Z$ satisfies $q' \in V$ and $\alpha(S^{(i)}) = 0$ for $1 \le i \le k$, we have $|f(z') - f(z)| < \varepsilon / 2$. Put $S = \bigcup_{i=1}^{k} S^{(i)}$; then $S \in \Idl$ by \cref{lem:sparse}(i). For any $n \in \N$, $r \in R$ with $\lambda_n(r) \in V$, and any $j \in J_n \setminus S_n$, we have $(n, j) \notin S^{(i)}$ for all $1 \le i \le k$, so $\rho(\dot{(n, j)})(S^{(i)}) = 0$, and therefore
+\begin{equation}\label{eq:sample-close}
+  \bigl|f\bigl(s(n, r, j)\bigr) - f(z)\bigr| \;<\; \frac{\varepsilon}{2}.
+\end{equation}
+Since $S$ is sparse, $\lim_{n \to \infty} 2 M_f d_n(S) = 0$, so there exists $N \in \N$ such that $2 M_f d_n(S) < \varepsilon / 2$ for all $n \ge N$. Set
+\[
+  A \;=\; \bigl\{b \in B : 2 M_f d_{\pi_B(b)}(S) < \varepsilon / 2\bigr\}.
+\]
+Since $q$ is high, $A \in q$, so $\widehat{A}$ is an open neighbourhood of $q$ in $Q$. Define the open neighbourhood
+\[
+  O \;=\; \{(q', \alpha) \in W : q' \in V \cap \widehat{A}\}
+\]
+of $z$ in $W$. Take any $w = \eta(n, r) \in O \setminus Z$. Then $\lambda_n(r) \in V$, and $A \in \lambda_n(r) = (\iota_n)_*(r)$, which forces $\{m \in \N : (n, m) \in A\}$ to be nonempty and hence $2 M_f d_n(S) < \varepsilon / 2$. For every $j \in J_n$, writing $\mathbf{1}_{S_n}(j) \in \{0, 1\}$ for the indicator of $S_n$, we have
+\[
+  \bigl|f\bigl(s(n, r, j)\bigr) - f(z)\bigr| \;\le\; \frac{\varepsilon}{2} + 2 M_f\,\mathbf{1}_{S_n}(j),
+\]
+using~\eqref{eq:sample-close} when $j \notin S_n$ and $|f(s(n, r, j)) - f(z)| \le |f(s(n, r, j))| + |f(z)| \le 2 M_f$ when $j \in S_n$. Averaging over $j \in J_n$ yields
+\begin{align*}
+  \bigl|(Ef)(w) - f(z)\bigr|
+  &\;=\; \left|\frac{1}{n + 1} \sum_{j = 0}^{n} \bigl(f(s(n, r, j)) - f(z)\bigr)\right| \\
+  &\;\le\; \frac{1}{n + 1} \sum_{j = 0}^{n} \left(\frac{\varepsilon}{2} + 2 M_f\,\mathbf{1}_{S_n}(j)\right)
+  \;=\; \frac{\varepsilon}{2} + 2 M_f\,d_n(S) \;<\; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} \;=\; \varepsilon.
+\end{align*}
+This verifies~(iii) and completes the proof.
+\end{proof}
+
+\section{Functions vanishing on $Z$ and functions vanishing at infinity on $L$}
+
+Let $L^+ = L \cup \{\infty\}$ denote the Alexandroff one-point compactification of the locally compact Hausdorff space $L = \N \times R$; then $L^+$ is compact Hausdorff, and a subset $U \subseteq L^+$ containing $\infty$ is open if and only if $L^+ \setminus U$ is a compact subset of $L$.
+
+\begin{lemma}[Vanishing at infinity on $L$]\label{lem:c0}
+A function $h : L \to \R$ extends continuously to $L^+$ with value $0$ at $\infty$ if and only if $h$ is continuous on $L$ and for every $\varepsilon > 0$ there exists $N \in \N$ such that $|h(n, r)| < \varepsilon$ for all $n \ge N$ and all $r \in R$.
+\end{lemma}
+
+\begin{proof}
+Every compact subset $C \subseteq L$ has compact (hence finite) projection to the discrete factor $\N$, so $C \subseteq \{0, \dots, N-1\} \times R$ for some $N \in \N$; conversely, each set $\{0, \dots, N-1\} \times R$ is compact in $L$. Thus the sets $\{(n, r) \in L : n \ge N\} \cup \{\infty\}$ ($N \in \N$) form a neighbourhood base at $\infty$ in $L^+$, and the claim follows immediately.
+\end{proof}
+
+We say that a continuous function $h : L \to \R$ \emph{vanishes at infinity} if it satisfies the equivalent conditions of \cref{lem:c0}.
+
+\begin{proposition}[Correspondence of zero-on-$Z$ functions]\label{prop:vanish-lift}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item If $h : W \to \R$ is continuous and $h|_Z \equiv 0$, then $h \circ \eta : L \to \R$ vanishes at infinity.
+  \item Conversely, if $h : L \to \R$ is continuous and vanishes at infinity, then the function $g : W \to \R$ defined by $g|_Z \equiv 0$ and $g(\eta(x)) = h(x)$ ($x \in L$) is continuous on $W$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $\eta : L \to W$ is continuous, $h \circ \eta$ is continuous on $L$. Suppose towards a contradiction that $h \circ \eta$ does not vanish at infinity. By \cref{lem:c0}, there exists $\varepsilon > 0$ such that for infinitely many $n \in \N$, there exists $r_n \in R$ with $|h(\eta(n, r_n))| \ge \varepsilon$. For each such $n$, because $r \mapsto |h(\eta(n, r))|$ is continuous on $R$ and $\{\dot{m} : m \in \N\}$ is dense in $R$, there exists $m \in \N$ with $|h(\eta(n, \dot{m}))| > \varepsilon / 2$. Thus the set
+\[
+  S \;=\; \bigl\{n \in \N : \exists m \in \N,\; |h(\eta(n, \dot{m}))| > \varepsilon / 2\bigr\}
+\]
+is infinite. Choose a free ultrafilter $p \in R \setminus \N$ with $S \in p$, and choose a map $\mu : \N \to \N$ such that $|h(\eta(n, \dot{\mu(n)}))| > \varepsilon / 2$ for every $n \in S$.
+
+Define the graph map $u : \N \to B$ by $u(n) = (n, \mu(n))$, and put $q = u_*(p) \in Q$. Then:
+\begin{itemize}
+  \item $q$ is high, because $(\pi_B)_*(q) = (\pi_B \circ u)_*(p) = p$ is a free ultrafilter on $\N$;
+  \item the image $M = u(\N) \subseteq B$ is thin (each vertical section $\{m : (n, m) \in M\} = \{\mu(n)\}$ is a singleton), and $M \in q$ since $u^{-1}(M) = \N \in p$.
+\end{itemize}
+Hence $z = (q, \zero) \in \Gamma(M) \subseteq Z$. Moreover, $\lambda_n(\dot{\mu(n)}) = \dot{u(n)}$ converges to $q = u_*(p)$ in $Q$ along $p$ (as $\dot{n} \to p$ in $R$ along $p$ and $u_* : R \to Q$ is continuous), so $\eta(n, \dot{\mu(n)}) = (\dot{u(n)}, \zero)$ converges to $z = (q, \zero)$ in $W$ along $p$. By continuity of $h$ and the assumption $h(z) = 0$, the set $\{n \in \N : |h(\eta(n, \dot{\mu(n)}))| < \varepsilon / 2\}$ belongs to $p$. Intersecting it with $S \in p$ yields some $n \in S$ with $|h(\eta(n, \dot{\mu(n)}))| < \varepsilon / 2$, contradicting the choice of $\mu$.
+
+(ii) We verify \cref{lem:patched} for $g$. Clearly $g|_Z \equiv 0$ is continuous, and for each $n \in \N$, $r \mapsto g(\eta(n, r)) = h(n, r)$ is continuous on $R$. Given $z \in Z$ and $\varepsilon > 0$, use \cref{lem:c0} to choose $N \in \N$ such that $|h(n, r)| < \varepsilon$ for all $n \ge N$ and $r \in R$. By \cref{lem:fibers}(i), each fiber $F_i$ is compact and hence closed in the Hausdorff space $W$, so the finite union $T = \bigcup_{i=0}^{N-1} F_i$ is closed in $W$ and disjoint from $Z$. Thus $O = W \setminus T$ is an open neighbourhood of $z$ in $W$, and every $w = \eta(n, r) \in O \setminus Z$ has $n \ge N$, whence $|g(w) - g(z)| = |h(n, r)| < \varepsilon$.
+\end{proof}
+
+\section{Proof of the main theorem}
+
+We now assemble the two spaces $X$ and $Y$ and construct the linear homeomorphism $\Phi : \Cp{X} \to \Cp{Y}$.
+
+\begin{proof}[Proof of \cref{thm:main}]
+Define the topological disjoint unions
+\[
+  X \;=\; Z \oplus L^+, \qquad Y \;=\; W \oplus \{\star\},
+\]
+where $\star$ is an isolated point.
+
+\emph{Step 1: Topological properties of $X$ and $Y$.}
+Since $Z$ and $W$ are Tychonoff and $L^+$ and $\{\star\}$ are compact Hausdorff (hence Tychonoff), both $X$ and $Y$ are Tychonoff. Because $Z$ is countably compact (\cref{prop:Z-cc}) and $L^+$ is compact, their disjoint union $X = Z \oplus L^+$ is countably compact. On the other hand, $W$ is a clopen subspace of $Y$ that is not countably compact (\cref{prop:W-not-cc}), so $Y$ is not countably compact. This establishes~(i).
+
+\emph{Step 2: Definition of $\Phi : \Cp{X} \to \Cp{Y}$ and its inverse $\Psi : \Cp{Y} \to \Cp{X}$.}
+For $f \in \Cp{X}$, write $f_Z = f|_Z \in \Cp{Z}$, and consider the continuous function $h_f : L \to \R$ given by $h_f(x) = f(x) - f(\infty)$ ($x \in L$). Since $f|_{L^+}$ is continuous at $\infty$, $h_f$ vanishes at infinity on $L$. By \cref{prop:vanish-lift}(ii), the function $\tilde{h}_f : W \to \R$ defined by $\tilde{h}_f|_Z \equiv 0$ and $\tilde{h}_f(\eta(x)) = h_f(x)$ ($x \in L$) is continuous on $W$. By \cref{prop:E-cont}, $E(f_Z)$ is continuous on $W$. Define $\Phi(f) : Y \to \R$ by
+\[
+  \Phi(f)(y) \;=\; \begin{cases}
+    E(f_Z)(w) + \tilde{h}_f(w) & \text{if } y = w \in W,\\
+    f(\infty) & \text{if } y = \star.
+  \end{cases}
+\]
+Since $\Phi(f)|_W = E(f_Z) + \tilde{h}_f$ is continuous on $W$ and $\star$ is isolated, $\Phi(f) \in \Cp{Y}$. Explicitly, using \cref{lem:E-basic}(i),
+\begin{equation}\label{eq:phi-explicit}
+  \Phi(f)(y) \;=\; \begin{cases}
+    f(z) & \text{if } y = z \in Z,\\
+    E(f_Z)(\eta(x)) + f(x) - f(\infty) & \text{if } y = \eta(x) \in W \setminus Z,\\
+    f(\infty) & \text{if } y = \star.
+  \end{cases}
+\end{equation}
+
+Conversely, for $g \in \Cp{Y}$, write $g_Z = g|_Z \in \Cp{Z}$ and define $e_g : W \to \R$ by $e_g(w) = g(w) - E(g_Z)(w)$. By \cref{prop:E-cont}, $e_g$ is continuous on $W$, and by \cref{lem:E-basic}(i), $e_g|_Z \equiv 0$. By \cref{prop:vanish-lift}(i), $e_g \circ \eta$ vanishes at infinity on $L$, so adding the constant $g(\star)$ yields a continuous function on $L^+$ with value $g(\star)$ at $\infty$. Define $\Psi(g) : X \to \R$ by
+\begin{equation}\label{eq:psi-explicit}
+  \Psi(g)(x) \;=\; \begin{cases}
+    g(z) & \text{if } x = z \in Z,\\
+    g(\eta(u)) - E(g_Z)(\eta(u)) + g(\star) & \text{if } x = u \in L,\\
+    g(\star) & \text{if } x = \infty.
+  \end{cases}
+\end{equation}
+Then $\Psi(g)|_Z = g|_Z$ is continuous on $Z$ and $\Psi(g)|_{L^+}$ is continuous on $L^+$, so $\Psi(g) \in \Cp{X}$.
+
+\emph{Step 3: $\Phi$ and $\Psi$ are mutually inverse linear homeomorphisms.}
+Let $f \in \Cp{X}$. From~\eqref{eq:phi-explicit} we have $\Phi(f)|_Z = f_Z$ and $\Phi(f)(\star) = f(\infty)$. Substituting into~\eqref{eq:psi-explicit} gives $\Psi(\Phi(f))(z) = f(z)$ for $z \in Z$, $\Psi(\Phi(f))(\infty) = f(\infty)$, and for $u \in L$,
+\[
+  \Psi(\Phi(f))(u) \;=\; \bigl(E(f_Z)(\eta(u)) + f(u) - f(\infty)\bigr) - E(f_Z)(\eta(u)) + f(\infty) \;=\; f(u).
+\]
+Thus $\Psi \circ \Phi = \mathrm{id}_{\Cp{X}}$. Similarly, for $g \in \Cp{Y}$, we have $\Psi(g)|_Z = g_Z$ and $\Psi(g)(\infty) = g(\star)$, whence~\eqref{eq:phi-explicit} yields $\Phi(\Psi(g))(z) = g(z)$ for $z \in Z$, $\Phi(\Psi(g))(\star) = g(\star)$, and for $u \in L$,
+\[
+  \Phi(\Psi(g))(\eta(u)) \;=\; E(g_Z)(\eta(u)) + \bigl(g(\eta(u)) - E(g_Z)(\eta(u)) + g(\star)\bigr) - g(\star) \;=\; g(\eta(u)).
+\]
+Thus $\Phi \circ \Psi = \mathrm{id}_{\Cp{Y}}$.
+
+Linearity of $\Phi$ follows directly from~\eqref{eq:phi-explicit} and the linearity of $E$ (\cref{lem:E-basic}(ii)). For pointwise continuity of $\Phi : \Cp{X} \to \Cp{Y}$, it suffices that $f \mapsto \Phi(f)(y)$ is continuous on $\Cp{X}$ for each fixed $y \in Y$. By~\eqref{eq:phi-explicit}, this functional is a point evaluation when $y \in Z$ or $y = \star$, and is the sum of $f \mapsto E(f_Z)(\eta(x))$ and two point evaluations when $y = \eta(x) \in W \setminus Z$; continuity of $f \mapsto E(f_Z)(\eta(x))$ follows from \cref{lem:E-basic}(iv) and continuity of the restriction map $f \mapsto f_Z$ from $\Cp{X}$ to $\R^Z$. By the exact same argument applied to~\eqref{eq:psi-explicit}, $\Psi : \Cp{Y} \to \Cp{X}$ is continuous. This proves~(ii).
+
+\emph{Step 4: Restriction to bounded functions.}
+Suppose $f \in \Cpb{X}$ satisfies $|f(x)| \le M$ for all $x \in X$ (so $M \ge 0$). By \cref{lem:E-basic}(iii), $|E(f_Z)(w)| \le M$ for all $w \in W$. Formula~\eqref{eq:phi-explicit} then gives $|\Phi(f)(y)| \le M \le 3M$ for $y \in Z \cup \{\star\}$, and for $y = \eta(x) \in W \setminus Z$,
+\[
+  |\Phi(f)(\eta(x))| \;\le\; |E(f_Z)(\eta(x))| + |f(x)| + |f(\infty)| \;\le\; M + M + M \;=\; 3M.
+\]
+Hence $\Phi(f) \in \Cpb{Y}$. Likewise, if $g \in \Cpb{Y}$ satisfies $|g(y)| \le M$ for all $y \in Y$, then $|E(g_Z)(w)| \le M$ for all $w \in W$, so~\eqref{eq:psi-explicit} gives $|\Psi(g)(x)| \le 3M$ for all $x \in X$, whence $\Psi(g) \in \Cpb{X}$. Therefore $\Phi$ and $\Psi$ restrict to mutually inverse linear homeomorphisms between $\Cpb{X}$ and $\Cpb{Y}$, establishing~(iii).
+\end{proof}
+
+\begin{remark}
+Because $X$ is countably compact, it is pseudocompact, and by Uspenskii's theorem~\cite{Uspenskii1982} its $l$-equivalent partner $Y$ is also pseudocompact; consequently $\Cpb{X} = \Cp{X}$ and $\Cpb{Y} = \Cp{Y}$ automatically. Step~4 above verifies the bounded-function isomorphism directly without invoking Uspenskii's theorem.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Arhangelskii1982}
+A.\ V.\ Arhangel'skii, \emph{On linear homeomorphisms of function spaces}, Dokl.\ Akad.\ Nauk SSSR \textbf{264} (1982), no.~6, 1289--1292 (Russian); English transl., Soviet Math.\ Dokl.\ \textbf{25} (1982), 852--855.
+
+\bibitem{Arhangelskii1988}
+A.\ V.\ Arhangel'skii, \emph{Some results and problems in $C_p(X)$-theory}, in \emph{General Topology and its Relations to Modern Analysis and Algebra VI} (Proc.\ Sixth Prague Topol.\ Symp., 1986), Heldermann Verlag, Berlin, 1988, pp.~11--31.
+
+\bibitem{AT2008}
+A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko, \emph{Topological Groups and Related Structures}, Atlantis Studies in Mathematics, vol.~1, Atlantis Press / World Scientific, Paris--Hackensack, 2008.
+
+\bibitem{GK1986}
+S.\ P.\ Gul'ko and T.\ E.\ Khmyleva, \emph{Compactness is not preserved by the relation of $t$-equivalence}, Mat.\ Zametki \textbf{39} (1986), no.~6, 895--903 (Russian); English transl., Math.\ Notes \textbf{39} (1986), 484--488.
+
+\bibitem{Huang2026}
+Z.\ Huang, \emph{Countable compactness is $A$-invariant}, preprint, 2026; \href{https://arxiv.org/abs/2610.12131}{arXiv:2610.12131}.
+
+\bibitem{RO2013}
+H.\ D.\ Ram\'irez Hern\'andez and O.\ Okunev, \emph{Linear homeomorphisms of function spaces and properties close to countable compactness}, Topology Proc.\ \textbf{41} (2013), 1--8.
+
+\bibitem{Tkachuk2016}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Functional Equivalencies}, Problem Books in Mathematics, Springer, Cham, 2016.
+
+\bibitem{Tkachuk2023}
+V.\ V.\ Tkachuk, \emph{$C_p$-theory in 2022}, Questions Answers Gen.\ Topology \textbf{41} (2023), no.~2, 75--133.
+
+\bibitem{Uspenskii1982}
+V.\ V.\ Uspenskii, \emph{A characterization of compactness in terms of uniform structure in a function space}, Uspekhi Mat.\ Nauk \textbf{37} (1982), no.~4(226), 183--184 (Russian); English transl., Russian Math.\ Surveys \textbf{37} (1982), no.~4, 143--144.
+\end{thebibliography}
+
+\end{document}

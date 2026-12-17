@@ -7,62 +7,21 @@ module
 
 import Mathlib.Topology.Order.WithTop
 public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
-public import TopologyByExample.Operators.ConsolidatedPart01
-public import TopologyByExample.Operators.ConsolidatedPart02
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
-public import TopologyByExample.Spaces.Polish.Bundle06
-public import TopologyByExample.Spaces.Polish.Bundle05
-public import TopologyByExample.Spaces.General.Bundle01
-public import TopologyByExample.Spaces.RealAndMetric.Bundle05
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle07
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle02
-public import TopologyByExample.Spaces.General.Bundle17
-public import TopologyByExample.Spaces.General.Bundle06
-public import TopologyByExample.Spaces.General.Bundle05
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle01
-public import TopologyByExample.Spaces.RealAndMetric.Bundle01
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
-public import TopologyByExample.Spaces.General.Bundle19
-public import TopologyByExample.Spaces.SetTheoretic.Bundle02
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.SetTheoretic.Bundle06
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.General.Bundle26
-public import TopologyByExample.Spaces.Polish.Bundle07
-public import TopologyByExample.Spaces.RealAndMetric.Bundle04
-public import TopologyByExample.Spaces.RealAndMetric.Bundle03
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
-public import TopologyByExample.Spaces.General.Bundle22
-public import TopologyByExample.Spaces.Polish.Bundle02
-public import TopologyByExample.Spaces.Polish.Bundle08
-public import TopologyByExample.Spaces.General.Bundle15
-public import TopologyByExample.Spaces.UnitInterval
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Connectedness.Bundle01
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle08
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
-public import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.General.Bundle02
-public import TopologyByExample.Theorems.Connectedness.Bundle05
-import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Polish.Bundle08
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.Polish.Bundle17
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.General.Bundle21
-public import TopologyByExample.Theorems.AlgebraicTopology.Bundle02
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+public import TopologyByExample.Spaces.Gao
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.RadialMetric
+public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
+public import TopologyByExample.Spaces.TopologistsSineCurveChain
+public import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA
+public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
+public import TopologyByExample.Theorems.TinyBundle031
+public import TopologyByExample.Theorems.TinyBundle032
+public import TopologyByExample.Theorems.TriageBatch4Theorems
+public import TopologyByExample.Theorems.WedgeAndTailProperties
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedOtherProperties`

@@ -5,49 +5,15 @@ Authors: Lucas Wiman, David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Axioms.ConsolidatedPart03
-public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
+public import Mathlib.SetTheory.ZFC.Basic
+public import TopologyByExample.Spaces.Gao
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer005
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer019
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+import TopologyByExample.Axioms.Independence.CH
+import TopologyByExample.Theorems.Consolidated.GeneralLayer022
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedOtherPropertiesPart02
-public import TopologyByExample.Operators.ConsolidatedPart01
-public import TopologyByExample.Operators.ConsolidatedPart02
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.WedgeAt
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
-public import TopologyByExample.Spaces.General.Bundle01
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Spaces.General.Bundle06
-public import TopologyByExample.Spaces.General.Bundle19
-public import TopologyByExample.Spaces.General.Bundle28
-public import TopologyByExample.Spaces.SetTheoretic.Bundle02
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.Polish.Bundle07
-public import TopologyByExample.Spaces.RealAndMetric.Bundle03
-public import TopologyByExample.Spaces.DomainTheory.Bundle01
-public import TopologyByExample.Spaces.Polish.Bundle02
-public import TopologyByExample.Spaces.Polish.Bundle08
-public import TopologyByExample.Theorems.Connectedness.Bundle01
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Consolidated.General
-public import TopologyByExample.Theorems.Consolidated.GeneralPart07
-public import TopologyByExample.Theorems.Consolidated.GeneralPart10
-import TopologyByExample.Theorems.Consolidated.GeneralPart11
-public import TopologyByExample.Theorems.Consolidated.Sweep30Part02
-public import TopologyByExample.Theorems.DomainTheory.Bundle03
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Polish.Bundle08
-public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.Compactness.Bundle03
-public import TopologyByExample.Theorems.Compactness.Bundle08
-public import TopologyByExample.Theorems.AlgebraicTopology.Bundle02
-public import TopologyByExample.Theorems.General.Bundle04
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedOtherPropertiesPart03`

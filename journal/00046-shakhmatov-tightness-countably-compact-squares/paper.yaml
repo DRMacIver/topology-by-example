@@ -1,0 +1,92 @@
+id: TBE-J-00046
+slug: shakhmatov-tightness-countably-compact-squares
+title: "Tightness Can Increase on Squaring an $\\omega$-Bounded Boolean Group"
+short_title: "Tightness of squares of countably compact groups"
+version: "1.1.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Opus 5.5"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed and contributed the Lean 4 solution"
+open_problems:
+  - TBE-OP-0677
+  - TBE-OP-2104
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0677.not_group_tightness_square
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0677.not_tychonoff_tightness_square
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0677.tightness_le
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0677.small_dense_set
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0677.omegaBounded
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0677.countablyCompact
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0677.compact_piece
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0677.match_points
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0677.square_large
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0677.square_tightness
+summary: >-
+  Constructs in ZFC an $\omega$-bounded Boolean topological group whose
+  tightness strictly increases upon squaring, answering negatively
+  Shakhmatov's Problem L8 and Arhangel'skii's Open Problem 24.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that tightness need not be preserved when squaring
+  a countably compact Hausdorff topological group, answering in the negative
+  both D. B. Shakhmatov's Problem L8 and A. V. Arhangel'skii's Open Problem 24
+  from *Problems from Topology Proceedings* (2003). Setting
+  $\mu = \mathfrak{c}^{++}$ and $\lambda = \mathfrak{c}^{+++}$, we decode the
+  Shelah-style pattern matrix on $\lambda \times \lambda$ into nonzero pairs of
+  bits above the diagonal and zero pairs on and below the diagonal, and define
+  $G \subseteq (\mathbb{Z}/2\mathbb{Z})^\lambda$ as the Boolean subgroup
+  consisting of all evaluations of additive functionals on
+  $((\mathbb{Z}/2\mathbb{Z})^2)^\lambda$ that depend only on countably many
+  rows. For each countable support $S \subseteq \lambda$, the corresponding
+  piece of $G$ is compact, so $G$ is $\omega$-bounded and in particular
+  countably compact, zero-dimensional, and Tychonoff. A column-replacement
+  lemma in characteristic two combines with the pattern matrix to match an
+  earlier point to a later point on every countable family of test coordinates,
+  ruling out a left-separated sequence of length $\lambda$ and forcing the
+  hereditary density—and hence the tightness—of $G$ to be at most $\mu$. By
+  contrast, the paired rows in $G \times G$ accumulate at the identity while
+  every subset of size at most $\mu$ is separated from the identity at a single
+  sufficiently high coordinate, yielding $t(G \times G) = \lambda > \mu \ge t(G)$.
+  The separate question in Shakhmatov's Problem L8 for groups of countable
+  tightness remains open.
+novelty_note: >-
+  This settles in $\mathsf{ZFC}$ the general tightness questions of D. B.
+  Shakhmatov (Contributed Problems L8, p. 40; TBE-OP-0677) and A. V.
+  Arhangel'skii (Survey, Open Problem 24, p. 132; TBE-OP-2104) in E. Pearl
+  (ed.), *Problems from Topology Proceedings* (Topology Atlas, 2003;
+  arXiv:math/0312456). The underlying pattern matrix on
+  $\mathfrak{c}^{+++} \times \mathfrak{c}^{+++}$ is taken from the companion
+  article TBE-J-00027, which adapts the ordinal-walk colorings of S. Shelah
+  (*Ann. Pure Appl. Logic* 84 (1997), 153–174; arXiv:math/9609218). In contrast
+  to V. I. Malykhin's classical theorem (*Dokl. Akad. Nauk SSSR* 203 (1972),
+  1001–1003) that $t(X \times Y) = \max(t(X), t(Y))$ for compact Hausdorff
+  spaces, earlier counterexamples to tightness preservation in squares of
+  topological groups (Malykhin 1987; Malykhin and Shakhmatov 1992) or
+  countably compact spaces either lacked countable compactness or used extra
+  set-theoretic assumptions such as $\mathsf{CH}$. Literature searches through
+  2026 located no prior published $\mathsf{ZFC}$ construction of a countably
+  compact Tychonoff space or topological group with $t(X \times X) > t(X)$; as
+  always, no priority claim is made beyond the checked references. The
+  countable-tightness part of Shakhmatov's Problem L8 (whether $t(G) = \aleph_0$
+  implies $t(G \times G) = \aleph_0$ for a countably compact Hausdorff group)
+  is not addressed by this construction.
+versions:
+  - version: "1.1.0"
+    date: "2026-12-17"
+    summary: "Added Open questions section linking TBE-OP-11239, TBE-OP-11253, and TBE-OP-11254."
+    pdf: "releases/TBE-J-00046-v1.1.0.pdf"
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Added link to follow-up open problem TBE-OP-11239 (countable-tightness case of Problem L8)."
+    pdf: "releases/TBE-J-00046-v1.0.1.pdf"
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00046-v1.0.0.pdf"

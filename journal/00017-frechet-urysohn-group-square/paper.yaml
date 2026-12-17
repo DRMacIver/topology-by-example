@@ -1,0 +1,76 @@
+id: TBE-J-00017
+slug: frechet-urysohn-group-square
+title: "A ZFC Fréchet–Urysohn α₁ Topological Group Whose Square Has Uncountable Tightness"
+short_title: "Fréchet–Urysohn α₁ group with non-tight square"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 solution"
+open_problems:
+  - TBE-OP-0473
+  - TBE-OP-0240
+  - TBE-OP-0893
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.example_group
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.square_uncountable_tightness
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.nonfrechet_square
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0473.alpha1_nonfrechet_square
+summary: >-
+  Constructs in ZFC a zero-dimensional abelian Fréchet–Urysohn $\alpha_1$
+  topological group whose square has uncountable tightness, settling
+  questions of Nyikos and Arhangel'skii.
+abstract: >-
+  We construct in $\mathsf{ZFC}$ a zero-dimensional abelian Hausdorff
+  Fréchet–Urysohn $\alpha_1$ topological group $G$ of exponent $2$ whose square
+  $G \times G$ fails to have countable $o$-tightness, and consequently has
+  uncountable tightness and is not Fréchet–Urysohn. The underlying group is the
+  direct sum $\bigoplus_{\alpha < \omega_1} (\mathbb{Z}/2\mathbb{Z})^2$,
+  endowed with a linear group topology determined by a degree function
+  $d : \omega_1 \to \mathbb{N}$ and a $3$-coloring
+  $c : \omega_1 \times \omega_1 \to (\mathbb{Z}/2\mathbb{Z})^2 \setminus \{(0,0)\}$
+  built from Moore's simultaneous block oscillation function and uniform
+  Kronecker approximation on the circle. Crucially, the coloring is
+  row-constant on sufficiently high finite blocks while retaining only countably
+  many distinct column restrictions below every countable ordinal. A
+  $\Delta$-system petal-separation argument yields countable tightness of $G$,
+  the countable-columns property gives every countable subset of $G$ a countable
+  relative neighbourhood basis (yielding both the Fréchet–Urysohn and $\alpha_1$
+  properties), and a family of basic open rectangles witnesses the failure of
+  countable $o$-tightness in $G \times G$. This simultaneously answers in the
+  affirmative Shakhmatov's Questions 6.7(ii) and 6.14 from *Recent Progress in
+  General Topology II* (2002) and the Arhangel'skii–Nyikos–Hrušák–Shibakov
+  question on $\mathsf{ZFC}$ Fréchet–Urysohn groups with non-Fréchet squares.
+novelty_note: >-
+  This construction answers in $\mathsf{ZFC}$ three longstanding open questions
+  in topological algebra: Shakhmatov's Question 6.7(ii) (TBE-OP-0473) and
+  Question 6.14 (TBE-OP-0893) in *Recent Progress in General Topology II*
+  (2002, Ch. 17, pp. 474–475), and the Arhangel'skii–Nyikos question surveyed
+  in Arhangel'skii and Tkachenko (2008) and Hrušák and Shibakov (*Questions and
+  Answers in General Topology* 41, 2023, pp. 29–46 = TBE-OP-0240). Earlier
+  non-productive Fréchet–Urysohn group examples relied on extra set-theoretic
+  axioms (while Hrušák and Ramos-García, 2014, showed that in a forcing model
+  every countable Fréchet–Urysohn group is metrizable, ruling out countable
+  $\mathsf{ZFC}$ examples). The Lean 4 proof was contributed by Deklan Webster
+  (with GPT-6.3 Astra and review by Claude Opus 5.5), building on Todorčević's
+  walks on ordinals (1987), Moore's block oscillation theorem (2006), and
+  Kronecker-approximation techniques related to Shani's note on Moore's
+  partition (2016). Literature searches through 2026 across arXiv, *Questions
+  and Answers in General Topology*, and surveys by Shakhmatov, Arhangel'skii,
+  Tkachenko, Todorčević, Hrušák, and Shibakov did not locate a prior published
+  $\mathsf{ZFC}$ construction of a Fréchet–Urysohn (or $\alpha_1$) topological
+  group whose square has uncountable tightness; as always, no priority claim is
+  made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00017-v1.0.0.pdf"

@@ -8,7 +8,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.BiconnectedGroups.Example
-  module: TopologyByExample.Spaces.BiconnectedGroups.Bundle01
+  module: TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
 forms:
   subject: the biconnected dense subgroup of a power of the plane
 ---

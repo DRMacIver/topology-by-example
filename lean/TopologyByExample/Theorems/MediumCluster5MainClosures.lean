@@ -5,38 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.Instances.Irrational
-public import Mathlib.Topology.Order.Real
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 import all TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle07
-import all TopologyByExample.Spaces.CompactHausdorff.Bundle07
-public import TopologyByExample.Spaces.DomainTheory.Bundle01
-public import TopologyByExample.Spaces.DomainTheory.Bundle02
-public import TopologyByExample.Spaces.Polish.Bundle13
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle10
-public import TopologyByExample.Spaces.RealAndMetric.Bundle10
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
-public import TopologyByExample.Spaces.General.Bundle12
-public import TopologyByExample.Spaces.General.Bundle16
-public import TopologyByExample.Spaces.General.Bundle18
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
-public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+import all TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+public import TopologyByExample.Spaces.KhalimskySequenceInterval
+public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
+public import TopologyByExample.Spaces.RayExtensionBernsteinCone
+public import TopologyByExample.Spaces.RayExtensionComb
+public import TopologyByExample.Spaces.ScatteredDoubleInterval
+public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
+public import TopologyByExample.Spaces.SolomonVariantDouble
 
 /-!
 # Main-property closures for fifteen base spaces (medium cluster 5)
@@ -331,7 +310,7 @@ private theorem onePointIocRadialPath_injective {X : Type*} [TopologicalSpace X]
   · exact Subtype.ext (le_antisymm (s₁.property.2.trans (not_lt.1 h2))
       (s₂.property.2.trans (not_lt.1 h1)))
 
-/-- For any topological space `X`, `OnePoint (X × (0, 1])` is arc connected. -/
+/-- For any topological space `X`, `OnePoint (X × (0, 1])` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_onePoint_prod_Ioc {X : Type*} [TopologicalSpace X] :
     InjectivelyPathConnectedSpace (OnePoint (X × Set.Ioc (0 : ℝ) 1)) := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
@@ -443,7 +422,7 @@ namespace ConeMrowkaQSetClosures
 variable {hMA : SetTheory.MartinsAxiomSigmaCentredFull}
   {hNCH : Cardinal.continuum.{0} ≠ Cardinal.aleph 1}
 
-/-- `ConeMrowkaQSet.Space` is arc connected. -/
+/-- `ConeMrowkaQSet.Space` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
     (ConeMrowkaQSet.Space hMA hNCH) :=
   injectivelyPathConnectedSpace_of_homeomorph (ConeMrowkaQSet.homeoOnePoint (hMA := hMA) (hNCH
@@ -560,7 +539,7 @@ private theorem not_locallyConnected_kunenBase :
   let _ : TotallyDisconnectedSpace (KunenUnitInterval.Base hCH) := totallyDisconnected_kunenBase
   not_discrete_kunenBase discreteTopology_of_totallyDisconnected_locallyConnected
 
-/-- `ConeKunenLine.Space` is arc connected. -/
+/-- `ConeKunenLine.Space` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (ConeKunenLine.Space hCH) :=
   injectivelyPathConnectedSpace_of_homeomorph (ConeKunenLine.homeoOnePoint (hCH := hCH)).symm
     injectivelyPathConnectedSpace_onePoint_prod_Ioc
@@ -716,7 +695,7 @@ private theorem spinePath_injective {c₁ c₂ : I} (hne : c₁ ≠ c₂) :
   · exact Subtype.ext (by linarith)
   · exact (hne (Subtype.ext (by linarith))).elim
 
-/-- `LuzinCombCompact.Space` is arc connected. -/
+/-- `LuzinCombCompact.Space` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (LuzinCombCompact.Space hCH)
     := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
@@ -911,7 +890,7 @@ theorem not_mk_le_two_pow_continuum : ¬(#TychonoffCubeTwoToC.Space ≤ 2 ^ 𝔠
   rw [hpow] at h2
   exact (Cardinal.cantor ((2 : Cardinal) ^ 𝔠)).not_ge (h2.trans hle)
 
-/-- `[0, 1]^{2^𝔠}` is arc connected. -/
+/-- `[0, 1]^{2^𝔠}` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace TychonoffCubeTwoToC.Space
     := by
   refine ⟨fun f g hne ↦ ?_⟩
@@ -937,7 +916,7 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace TychonoffC
   · exact Subtype.ext (by linarith)
   · exact (hs₀ (Subtype.ext (by linarith))).elim
 
-/-- `[0, 1]^{2^𝔠}` is locally arc connected. -/
+/-- `[0, 1]^{2^𝔠}` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     TychonoffCubeTwoToC.Space := by
   refine ⟨fun f U hUo hfU ↦ ?_⟩
@@ -950,7 +929,7 @@ theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSp
   have hVo : IsOpen V := by
     have hVeq : V = ⋂ (s : S), (fun g : TychonoffCubeTwoToC.Space ↦ g s.val) ⁻¹'
         Metric.ball (f s.val) (ε s.val s.property) := by
-      ext g; simp [V]
+      ext g; simp only [Metric.mem_ball, mem_ofPred_eq, mem_iInter, mem_preimage, Subtype.forall, V]
     rw [hVeq]
     exact isOpen_iInter_of_finite fun s ↦ Metric.isOpen_ball.preimage (continuous_apply s.val)
   refine ⟨V, hVo, fun s hs ↦ Metric.mem_ball_self (hεpos s hs), fun g hg ↦ hsub fun s hs ↦
@@ -1064,7 +1043,7 @@ private theorem radialPath_injective (r : WithDiscreteTopology (Set ℝ)) (u : S
   · exact Subtype.ext (le_antisymm (s₁.property.2.trans (not_lt.1 h2))
       (s₂.property.2.trans (not_lt.1 h1)))
 
-/-- `CompactSupercontinuumStar.Space` is arc connected. -/
+/-- `CompactSupercontinuumStar.Space` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
     CompactSupercontinuumStar.Space := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
@@ -1132,7 +1111,8 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
           have hσ1 : (1 : ℝ) - (t : ℝ) = 1 := le_antisymm (σ t).property.2 (not_lt.1 ht)
           exact Subtype.ext (by change (t : ℝ) = 0; linarith)
 
-/-- Local arc-connectedness of `CompactSupercontinuumStar.Space` at a finite ray point. -/
+/-- Local injective path connectedness of `CompactSupercontinuumStar.Space` at a finite ray point.
+-/
 private theorem locallyInjectivelyPathConnected_some (p : CompactSupercontinuumStar.Base)
     (U : Set CompactSupercontinuumStar.Space) (hUo : IsOpen U)
     (hzU : (OnePoint.some p : CompactSupercontinuumStar.Space) ∈ U) :
@@ -1205,7 +1185,7 @@ private theorem locallyInjectivelyPathConnected_some (p : CompactSupercontinuumS
     · exact Subtype.ext (by linarith)
     · exact (hune (by linarith)).elim
 
-/-- `CompactSupercontinuumStar.Space` is locally arc connected. -/
+/-- `CompactSupercontinuumStar.Space` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     CompactSupercontinuumStar.Space := by
   classical
@@ -1552,9 +1532,9 @@ theorem selBump_add_compl (S : Set ℕ) (t : Set.Ici (0 : ℝ)) :
   rw [selBump_eq_ite, selBump_eq_ite]
   by_cases h : Nat.floor ((t : ℝ) / 2) ∈ S
   · have hc : Nat.floor ((t : ℝ) / 2) ∉ Sᶜ := fun h' ↦ h' h
-    simp [h, hc]
+    simp only [h, ↓reduceIte, hc, Icc.coe_zero, add_zero]
   · have hc : Nat.floor ((t : ℝ) / 2) ∈ Sᶜ := h
-    simp [h, hc]
+    simp only [h, ↓reduceIte, Icc.coe_zero, hc, zero_add]
 
 theorem selBump_mul_compl (S : Set ℕ) (t : Set.Ici (0 : ℝ)) :
     (selBump S t : ℝ) * (selBump Sᶜ t : ℝ) = 0 := by
@@ -1562,9 +1542,9 @@ theorem selBump_mul_compl (S : Set ℕ) (t : Set.Ici (0 : ℝ)) :
   rw [selBump_eq_ite, selBump_eq_ite]
   by_cases h : Nat.floor ((t : ℝ) / 2) ∈ S
   · have hc : Nat.floor ((t : ℝ) / 2) ∉ Sᶜ := fun h' ↦ h' h
-    simp [h, hc]
+    simp only [h, ↓reduceIte, hc, Icc.coe_zero, mul_zero]
   · have hc : Nat.floor ((t : ℝ) / 2) ∈ Sᶜ := h
-    simp [h, hc]
+    simp only [h, ↓reduceIte, Icc.coe_zero, hc, zero_mul]
 
 /-- Splitting an infinite set of naturals into two disjoint infinite sets. -/
 theorem exists_infinite_split {A : Set ℕ} (hA : A.Infinite) :
@@ -1752,7 +1732,7 @@ theorem not_mk_le_two_pow_continuum :
       ((continuous_stoneCechExtend continuous_snd).tendsto z).comp hzt'
     have hconst : proj ∘ seq = fun _ ↦ f := by
       funext n
-      simp [proj, seq, stoneCechExtend_stoneCechUnit]
+      simp only [Nonneg.mk_natCast, comp_apply, stoneCechExtend_stoneCechUnit, proj, seq]
     rw [hconst] at hcomp
     exact tendsto_nhds_unique hcomp tendsto_const_nhds
   exact TychonoffCubeTwoToCClosures.not_mk_le_two_pow_continuum
@@ -1775,7 +1755,7 @@ theorem not_hasCountableDispersionSet :
     have hfun : proj ∘ emb f = fun _ ↦ f := by
       refine denseRange_stoneCechUnit.equalizer (hprojc.comp (hemb_cont f)) continuous_const ?_
       funext t
-      simp [proj, emb, stoneCechExtend_stoneCechUnit]
+      simp only [id_eq, comp_apply, stoneCechExtend_stoneCechUnit, proj, emb]
     exact congrFun hfun z
   let back : StoneCech BetaHalfLineHighWeightRemainder.HalfProd → StoneCech (Set.Ici (0 : ℝ)) :=
     stoneCechExtend (continuous_stoneCechUnit.comp continuous_fst)
@@ -1785,7 +1765,7 @@ theorem not_hasCountableDispersionSet :
         ((continuous_stoneCechExtend (continuous_stoneCechUnit.comp continuous_fst)).comp
           (hemb_cont f)) continuous_id ?_
       funext t
-      simp [back, emb, stoneCechExtend_stoneCechUnit]
+      simp only [id_eq, comp_apply, stoneCechExtend_stoneCechUnit, back, emb]
     exact congrFun hfun z
   have hemb_rem : ∀ f (z : BetaHalfLineRemainder.Space),
       emb f z.val ∈ (range (stoneCechUnit : BetaHalfLineHighWeightRemainder.HalfProd → _))ᶜ := by
@@ -1933,7 +1913,7 @@ private theorem not_countable_freeUltrafilter_nat :
       by_contra hge
       have hkm : k < m := by omega
       have hget := congrArg (fun l : List Bool ↦ l[k]?) hlist
-      simp [hkm] at hget
+      simp only [List.length_ofFn, hkm, getElem?_pos, List.getElem_ofFn, Option.some.injEq] at hget
       exact hk hget.symm
     have hcof : (branch f ∩ branch g)ᶜ ∈ (emb f).val :=
       (emb f).property (mem_cofinite.2 (by simpa using hfin))
@@ -2142,7 +2122,7 @@ private theorem exists_uncountable_disjoint_preconnected_betaHalfLine :
       exact hge
     · intro hn
       rw [BetaHalfLineHelpers.selBump_eq_ite]
-      simp [hfl, hn]
+      simp only [hfl, hn, ↓reduceIte, Icc.coe_zero]
   refine ⟨ι, not_countable_freeUltrafilter_nat, F, ?_, ?_, ?_⟩
   · intro u v huv
     change Disjoint _ _
@@ -2736,7 +2716,7 @@ theorem openNat_coherentSpace {B : Type*} [TopologicalSpace B] [CoherentSpace B]
           OpenNatExtension.upTo (min m₁ m₂) := by
         ext z
         cases z with
-        | inl b => change (True ∧ True) ↔ True; simp
+        | inl b => change (True ∧ True) ↔ True; simp only [and_self]
         | inr k => change (k ≤ m₁ ∧ k ≤ m₂) ↔ k ≤ min m₁ m₂; exact le_min_iff.symm
       rw [heq]
       exact openNat_isCompact_upTo _
@@ -2853,7 +2833,7 @@ theorem ray_not_locallyRelativelyCompactSpace {X : Type*} [TopologicalSpace X] :
   change -(n : ℝ) < -(N : ℝ) at hnN
   have hle : n ≤ t.sup id := Finset.le_sup (f := id) hnt
   have hle' : (n : ℝ) ≤ ((t.sup id : ℕ) : ℝ) := Nat.cast_le.2 hle
-  have hNeq : (N : ℝ) = ((t.sup id : ℕ) : ℝ) + 1 := by simp [N]
+  have hNeq : (N : ℝ) = ((t.sup id : ℕ) : ℝ) + 1 := by simp only [Nat.cast_add, Nat.cast_one, N]
   linarith
 
 theorem ray_not_semiregularSpace {X : Type*} [TopologicalSpace X] :
@@ -2995,7 +2975,7 @@ theorem ray_coherentSpace {X : Type*} [TopologicalSpace X] [CoherentSpace X] :
       have heq : rayClosedTail (X := X) a₁ ∩ rayClosedTail a₂ = rayClosedTail (max a₁ a₂) := by
         ext z
         cases z with
-        | inl x => change (True ∧ True) ↔ True; simp
+        | inl x => change (True ∧ True) ↔ True; simp only [and_self]
         | inr r => change (a₁ ≤ r ∧ a₂ ≤ r) ↔ max a₁ a₂ ≤ r; exact max_le_iff.symm
       rw [heq]
       exact ray_isCompact_closedTail _
@@ -3250,8 +3230,10 @@ private theorem sierpinskiCircle_coherent : CoherentSpace SierpinskiCircle := by
         SierpinskiCircle.of '' ((SierpinskiCircle.of ⁻¹' K₁) ∩ (SierpinskiCircle.of ⁻¹' K₂)) := by
       ext w
       cases w with
-      | dup => simp [hd]
-      | of c => simp
+      | dup => simp only [hd, mem_image, mem_inter_iff, mem_preimage, reduceCtorEq, and_false,
+          exists_const]
+      | of c => simp only [mem_inter_iff, mem_image, mem_preimage, SierpinskiCircle.of.injEq,
+          exists_eq_right]
     rw [heq]
     exact hinter.image SierpinskiCircle.continuous_of
 
@@ -3369,7 +3351,8 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet OpenNatSierpinskiC
   let Qre : Set Circle := {c : Circle | ∃ q : ℚ, (c : ℂ).re = q}
   let Qim : Set Circle := {c : Circle | ∃ q : ℚ, (c : ℂ).im = q}
   have hQre_c : Qre.Countable := by
-    have hEq : Qre = ⋃ q : ℚ, {c : Circle | (c : ℂ).re = q} := by ext c; simp [Qre]
+    have hEq : Qre = ⋃ q : ℚ, {c : Circle | (c : ℂ).re = q} := by ext c; simp only [mem_ofPred_eq,
+        mem_iUnion, Qre]
     rw [hEq]
     refine countable_iUnion fun q ↦ Set.Finite.countable ?_
     refine Set.Finite.of_finite_image (f := fun c : Circle ↦ decide (0 ≤ (c : ℂ).im))
@@ -3397,7 +3380,8 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet OpenNatSierpinskiC
           linarith
     exact Subtype.ext (Complex.ext hre him)
   have hQim_c : Qim.Countable := by
-    have hEq : Qim = ⋃ q : ℚ, {c : Circle | (c : ℂ).im = q} := by ext c; simp [Qim]
+    have hEq : Qim = ⋃ q : ℚ, {c : Circle | (c : ℂ).im = q} := by ext c; simp only [mem_ofPred_eq,
+        mem_iUnion, Qim]
     rw [hEq]
     refine countable_iUnion fun q ↦ Set.Finite.countable ?_
     refine Set.Finite.of_finite_image (f := fun c : Circle ↦ decide (0 ≤ (c : ℂ).re))
@@ -3729,7 +3713,7 @@ theorem coherentSpace_of_proj_unitInterval {X : Type*} [TopologicalSpace X]
     fun n ↦ Classical.choose_spec (hstep (seq n))
   have hwidth : ∀ n, (seq n).val.2 - (seq n).val.1 = (1 / 2 : ℝ) ^ n := by
     intro n; induction n with
-    | zero => simp [seq]
+    | zero => simp only [Nat.rec_zero, sub_zero, one_div, pow_zero, seq]
     | succ n ih =>
       rw [(hspec n).2.2, ih, pow_succ]
       ring
@@ -4277,7 +4261,8 @@ theorem not_sigmaLocallyFiniteBase : ¬SigmaLocallyFiniteBase ScatteredDoubleInt
     by_contra hall
     push Not at hall
     have hIc : (Set.univ : Set I).Countable := by
-      have : (Set.univ : Set I) = ⋃ k : ℕ × ℚ × ℚ, tag ⁻¹' {k} := by ext t; simp
+      have : (Set.univ : Set I) = ⋃ k : ℕ × ℚ × ℚ, tag ⁻¹' {k} := by ext t; simp only [mem_univ,
+          mem_iUnion, mem_preimage, mem_singleton_iff, exists_eq']
       rw [this]
       exact countable_iUnion fun k ↦ (hall k).countable
     have : Countable I := countable_univ_iff.1 hIc
@@ -4846,7 +4831,7 @@ theorem coherentSpace : CoherentSpace ScatteredOmegaOneNatTail := by
         have hmA : m ∈ A := by
           obtain ⟨i, _, hi⟩ := Finset.mem_biUnion.1 (Finset.max'_mem S hSne)
           cases i with
-          | none => simp at hi
+          | none => simp only [Finset.notMem_empty] at hi
           | some α =>
             have hmEq : S.max' hSne = α.val := Finset.mem_singleton.1 hi
             change S.max' hSne ∈ A
@@ -5086,7 +5071,8 @@ theorem not_sigmaLocallyFiniteBase : ¬SigmaLocallyFiniteBase ScatteredOmegaOneN
     by_contra hall
     push Not at hall
     have hIc : (Set.univ : Set I).Countable := by
-      have : (Set.univ : Set I) = ⋃ k : ℕ × ℚ × ℚ, tag ⁻¹' {k} := by ext t; simp
+      have : (Set.univ : Set I) = ⋃ k : ℕ × ℚ × ℚ, tag ⁻¹' {k} := by ext t; simp only [mem_univ,
+          mem_iUnion, mem_preimage, mem_singleton_iff, exists_eq']
       rw [this]
       exact countable_iUnion fun k ↦ (hall k).countable
     exact not_countable_I (countable_univ_iff.1 hIc)
@@ -7443,7 +7429,7 @@ private theorem exists_nontrivial_seq_tendsto_tip :
     have htip : SolomonVariant.tip.val = (apex (d := Solomon.system), (∞ : OnePoint ℕ)) := by
       have hnm : (apex (d := Solomon.system)) ∉ SolomonVariant.reservoir := by
         rintro ⟨_, h⟩; cases h
-      simp [SolomonVariant.tip, IsolatedLevels.sample, hnm]
+      simp only [SolomonVariant.tip, IsolatedLevels.sample, hnm, ↓reduceDIte]
     rw [htip, nhds_prod_eq, tendsto_prod_iff']
     refine ⟨?_, ?_⟩
     · rw [tendsto_atTop_nhds]
@@ -7561,7 +7547,8 @@ theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace SolomonVaria
     have hz₀W : ((middle m₀ : SolomonScattered), (∞ : OnePoint ℕ)) ∈ W := by
       have hnm : (middle (d := Solomon.system) m₀) ∉ SolomonVariant.reservoir := by
         rintro ⟨_, h⟩; cases h
-      have hval : z₀.val = (middle m₀, ∞) := by simp [z₀, IsolatedLevels.sample, hnm]
+      have hval : z₀.val = (middle m₀, ∞) := by simp only [IsolatedLevels.sample, hnm, ↓reduceDIte,
+          z₀]
       rw [← hWU] at hz₀U
       exact hval ▸ hz₀U
     obtain ⟨U₁, U₂, hU₁o, hU₂o, hmU₁, hinfU₂, hprod⟩ := isOpen_prod_iff.1 hWo _ _ hz₀W
@@ -7825,7 +7812,7 @@ theorem not_metacompactSpace : ¬MetacompactSpace SolomonVariant.Space := by
       have hval : (IsolatedLevels.sample SolomonVariant.reservoir
           (middle (d := Solomon.system) ⟨r, s⟩) 0).val =
           (middle (d := Solomon.system) ⟨r, s⟩, ∞) := by
-        simp [IsolatedLevels.sample, hnm]
+        simp only [IsolatedLevels.sample, hnm, ↓reduceDIte]
       have hmem := hiv s
       rw [← hWV] at hmem
       exact hval ▸ hmem

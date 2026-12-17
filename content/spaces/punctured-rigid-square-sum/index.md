@@ -9,7 +9,7 @@ conditions:
   lean_proof: "by nonempty_of_literal (TopologyByExample.PuncturedRigidSquareSum.not_lindelofSpace)"
 lean:
   type: TopologyByExample.PuncturedRigidSquareSum.Space
-  module: TopologyByExample.Spaces.GroupsAndActions.Bundle08
+  module: TopologyByExample.Spaces.PuncturedRigidSquareSum
 forms:
   subject: the sum of punctured rigid squares
 ---
@@ -22,7 +22,7 @@ spaces so obtained.
 ## Description
 
 This [completely metrizable](completely-metrizable.md), [locally compact](locally-compact.md),
-[locally arc-connected](locally-arc-connected.md) space is [rigid](rigid.md): each summand is
+[locally injectively path connected](locally-injectively-path-connected.md) space is [rigid](rigid.md): each summand is
 connected, a homeomorphism between two summands extends to a homeomorphism of the rigid square,
 and the rigid square has no homeomorphism other than the identity. It has
 [cardinality of the continuum](cardinality-c.md) and

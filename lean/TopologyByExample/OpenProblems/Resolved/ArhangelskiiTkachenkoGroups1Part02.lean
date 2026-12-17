@@ -12,18 +12,14 @@ public import Mathlib.SetTheory.Cardinal.Arithmetic
 import Mathlib.SetTheory.Cardinal.Subfield
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.Metrizable.Uniformity
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
+public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups1
-public import TopologyByExample.OpenProblems.Resolved.Helpers.General
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.Consolidated.General
-public import TopologyByExample.Theorems.Consolidated.GeneralPart02
-public import TopologyByExample.Theorems.Consolidated.GeneralPart04
-public import TopologyByExample.Theorems.Consolidated.GeneralPart05
-public import TopologyByExample.Theorems.Consolidated.Morita
-public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer005
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer038
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups1Part02`

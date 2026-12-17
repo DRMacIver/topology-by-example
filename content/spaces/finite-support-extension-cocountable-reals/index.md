@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.FiniteSupportExtension.CocountableReals"
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle08
+  module: TopologyByExample.Spaces.FiniteSupportCocountable
 forms:
   subject: "the finite support extension of the cocountable reals"
 ---

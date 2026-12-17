@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1681
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SuslinCardinals.op1681
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under Jensen’s diamond, Fedorchuk’s compactum as formalised in
+  Spaces.CompactHausdorffFedorchuk has hereditary separability and hence countable spread,
+  yielding the cellularity bound. Its countable tightness and complete normality coexist
+  with cardinality strictly above the continuum.

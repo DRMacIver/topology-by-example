@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.CWComplexes.Bundle03
-public import TopologyByExample.Spaces.CWWedgeLandmarks
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexes.Bundle02
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Spaces.CWCircleBase
+public import TopologyByExample.Spaces.CWWedgeBase
+import TopologyByExample.Theorems.CWComplexExclusions
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Classification theorems for compact 1-dimensional CW-complexes (finite graphs)
@@ -658,47 +657,6 @@ theorem asphericalSpace_iff_of_homotopyEquiv {X : Type u} {Y : Type v}
     [TopologicalSpace X] [TopologicalSpace Y] (e : ContinuousMap.HomotopyEquiv X Y) :
     AsphericalSpace X ↔ AsphericalSpace Y :=
   ⟨fun _ ↦ asphericalSpace_of_homotopyEquiv e.symm, fun _ ↦ asphericalSpace_of_homotopyEquiv e⟩
-
-/-- Reindexing a `Bouquet` along an equivalence `ι ≃ ι'` yields a homeomorphism. -/
-def bouquetCongr {ι : Type u} {ι' : Type v} (e : ι ≃ ι') : Bouquet ι ≃ₜ Bouquet ι' where
-  toFun
-    | Bouquet.center => Bouquet.center
-    | Bouquet.pt i r => Bouquet.pt (e i) r
-  invFun
-    | Bouquet.center => Bouquet.center
-    | Bouquet.pt j r => Bouquet.pt (e.symm j) r
-  left_inv x := by cases x <;> simp
-  right_inv y := by cases y <;> simp
-  continuous_toFun := by
-    rw [Bouquet.continuous_iff]
-    intro i
-    have hfun : (fun t : I ↦ match Bouquet.petal i t with
-        | Bouquet.center => Bouquet.center
-        | Bouquet.pt k r => Bouquet.pt (e k) r) = Bouquet.petal (e i) := by
-      funext t
-      by_cases ht : 0 < t.val ∧ t.val < 1
-      · rw [Bouquet.petal_of_mem_Ioo i ht.1 ht.2, Bouquet.petal_of_mem_Ioo (e i) ht.1 ht.2]
-      · rw [Bouquet.petal_of_not_mem_Ioo i ht, Bouquet.petal_of_not_mem_Ioo (e i) ht]
-    change Continuous (fun t : I ↦ match Bouquet.petal i t with
-        | Bouquet.center => Bouquet.center
-        | Bouquet.pt k r => Bouquet.pt (e k) r)
-    rw [hfun]
-    exact Bouquet.continuous_petal (e i)
-  continuous_invFun := by
-    rw [Bouquet.continuous_iff]
-    intro j
-    have hfun : (fun t : I ↦ match Bouquet.petal j t with
-        | Bouquet.center => Bouquet.center
-        | Bouquet.pt k r => Bouquet.pt (e.symm k) r) = Bouquet.petal (e.symm j) := by
-      funext t
-      by_cases ht : 0 < t.val ∧ t.val < 1
-      · rw [Bouquet.petal_of_mem_Ioo j ht.1 ht.2, Bouquet.petal_of_mem_Ioo (e.symm j) ht.1 ht.2]
-      · rw [Bouquet.petal_of_not_mem_Ioo j ht, Bouquet.petal_of_not_mem_Ioo (e.symm j) ht]
-    change Continuous (fun t : I ↦ match Bouquet.petal j t with
-        | Bouquet.center => Bouquet.center
-        | Bouquet.pt k r => Bouquet.pt (e.symm k) r)
-    rw [hfun]
-    exact Bouquet.continuous_petal (e.symm j)
 
 /-- `Bouquet (Fin 0)` is a nonempty subsingleton and hence contractible. -/
 theorem bouquet_fin_zero_contractible : ContractibleSpace (Bouquet (Fin 0)) := by

@@ -14,7 +14,7 @@ conditions:
   lean_proof: "not_subsingleton_iff_nontrivial.mp fun _ ↦ TopologyByExample.rswSpace_not_connected inferInstance"
 lean:
   type: TopologyByExample.RSWSpace
-  module: TopologyByExample.Spaces.General.Bundle14
+  module: TopologyByExample.Spaces.RSWPol
 forms:
   subject: the Rubin-Schori-Walsh space
 ---

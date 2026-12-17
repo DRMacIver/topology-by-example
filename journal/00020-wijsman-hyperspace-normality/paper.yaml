@@ -1,0 +1,69 @@
+id: TBE-J-00020
+slug: wijsman-hyperspace-normality
+title: "Normality of the Wijsman Hyperspace Implies Metrizability"
+short_title: "Normality of the Wijsman hyperspace"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "General & Ordered Topology"
+models:
+  - "Claude Opus 5.5"
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 proof resolving TBE-OP-0725, TBE-OP-0809, and TBE-OP-1834"
+open_problems:
+  - TBE-OP-0725
+  - TBE-OP-0809
+  - TBE-OP-1834
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0809.normal_implies_separable
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0809.normal_iff_metrizable
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0809.uniformly_discrete
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0809.no_net
+summary: >-
+  Proves in ZFC that the Wijsman hyperspace of a metric space $(X, d)$ is
+  normal if and only if it is metrizable (equivalently, $X$ is separable),
+  settling questions of Di Maio, Meccariello, and Cao.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that for every metric space $(X, d)$, the Wijsman
+  hyperspace $(\mathrm{CL}(X), \tau_W(d))$ of all nonempty closed subsets of $X$
+  is normal if and only if it is metrizable, and equivalently if and only if $X$
+  is separable. This resolves in the affirmative the Di Maio–Meccariello
+  normality problem for Wijsman hyperspaces (1998) and the corresponding
+  questions of Cao (2017), including the non-normality of the Wijsman hyperspace
+  of every uniformly discrete non-separable metric space. The proof assumes a
+  normal Wijsman hyperspace and rules out any uncountable uniformly separated
+  subset of $X$. Passing to the closed Wijsman subspace consisting of all
+  nonempty subsets of such a separated family while retaining all ambient
+  distance functionals, a Jones-type diagonal argument on Cantor space forbids
+  uncountably many pairwise separated infinite blocks of points. Combining this
+  obstruction with a separation of ordinal tails yields countable hitting sets
+  for uncountable families of balls with uncountable traces. Transposing the
+  incidence relation between ball centres and separated points then produces a
+  forbidden family of blocks, forcing every $r$-separated subset of $X$ to be
+  countable and hence $X$ to be separable.
+novelty_note: >-
+  This settles in $\mathsf{ZFC}$ the normality problem for Wijsman hyperspaces
+  posed by Di Maio and Meccariello (1998) and highlighted as Problems 2.1 and
+  2.2 (TBE-OP-0809, TBE-OP-0725) and Question 2.5 (TBE-OP-1834) in Cao's survey
+  *Three open problems on the Wijsman topology* (2017; arXiv:1609.03119). Prior
+  published partial results include the equivalence of metrizability and
+  separability due to Lechicki and Levi (1987; see also Beer 1993), the case of
+  linear metric spaces due to Holá and Novotný (2013; arXiv:1106.4676), the
+  hereditarily normal case due to Cao and Junnila (2014; arXiv:1211.0043), and
+  the locally separable regular-weight case due to Hernández-Gutiérrez and
+  Szeptycki (2015; arXiv:1312.1705), whose ordinal-tails technique inspired the
+  tail-separation step here. The proof and Lean 4 formalisation were contributed
+  by Deklan Webster with GPT-6.3 Astra and reviewed by Claude Opus 5.5.
+  Literature searches through 2026 located no prior general $\mathsf{ZFC}$
+  resolution of the Di Maio–Meccariello problem; as always, no priority claim is
+  made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00020-v1.0.0.pdf"

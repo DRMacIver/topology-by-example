@@ -3,7 +3,7 @@ name: Real layered space
 construction: base
 lean:
   type: TopologyByExample.Spaces.RealLayeredSpace.X
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle03
+  module: TopologyByExample.Spaces.SparseTwin055
 forms:
   subject: the real layered space
 ---

@@ -5,7 +5,7 @@ construction:
   args: [opc-discrete-naturals, discrete-naturals]
 lean:
   type: "OnePoint ℕ ⊕ ℕ"
-  module: TopologyByExample.Theorems.General.Bundle23
+  module: TopologyByExample.Theorems.OpenProblemSpaceProperties
 forms:
   subject: the disjoint sum of the one-point compactification of the natural numbers and the discrete natural numbers
 ---

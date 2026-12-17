@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SelectorTopology.Point
-  module: TopologyByExample.Spaces.General.Bundle25
+  module: TopologyByExample.Spaces.LeafBundle008
 forms:
   subject: the Noetherian space of partial selectors
 ---

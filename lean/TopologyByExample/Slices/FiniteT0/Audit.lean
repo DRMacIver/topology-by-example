@@ -5,13 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.BundlePart01
-public import TopologyByExample.Slices.FiniteT0.BundlePart04
-public import TopologyByExample.Slices.FiniteT0.BundlePart03
-public import TopologyByExample.Slices.FiniteT0.BundlePart02
-public import TopologyByExample.Slices.FiniteT0.BundlePart06
-public import TopologyByExample.Slices.FiniteT0.BundlePart05
+public import TopologyByExample.Slices.FiniteT0.UpperBoundMaps
 
 /-!
 # Finite T₀ exclusion audit

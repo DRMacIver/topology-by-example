@@ -1,0 +1,62 @@
+id: TBE-J-00006
+slug: lindelof-degree-t-equivalence
+title: "Invariance of the Lindelöf Property and Lindelöf Degree Under t-Equivalence"
+short_title: "Lindelöf degree under t-equivalence"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Evgenii Pavlov"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Contributed the Lean 4 solution"
+open_problems:
+  - TBE-OP-0077
+  - TBE-OP-0229
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0077.proved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0229.proved
+summary: >-
+  Proves in ZFC that $t$-equivalence of Tychonoff spaces preserves the
+  Lindelöf property and Lindelöf degree, settling Arhangel'skii's questions
+  on Lindelöf invariance under $C_p(X)$ homeomorphisms.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that $t$-equivalence of Tychonoff spaces—the
+  existence of a homeomorphism between their spaces $C_p(X)$ and $C_p(Y)$ of
+  continuous real-valued functions with the topology of pointwise convergence—preserves
+  the Lindelöf degree floored at $\aleph_0$, and in particular preserves the
+  Lindelöf property. Given any infinite cardinal $\kappa \ge l(X)$ and any
+  compact subset $P \subseteq \beta Y \setminus Y$ of the Stone–Čech remainder
+  of $Y$, we show that every candidate reverse pivot label for the inverse
+  homeomorphism $C_p(Y) \to C_p(X)$ can be refuted across $X \times P$ by at
+  most $\kappa$ continuous unit-interval switches on $\beta Y$. Closing paired
+  coordinate algebras of cardinality at most $\kappa$ under these selected
+  switches produces a family $D \subseteq C(\beta Y, \mathbb{R})$ of size at
+  most $\kappa$ whose evaluation map separates $Y$ from $P$, because every point
+  of $Y$ realizes a reverse pivot label at some point of $X$. Embedding
+  $\beta Y$ into the Tychonoff cube $[0,1]^D$ of weight at most $\kappa$ then
+  yields a subcover of cardinality at most $\kappa$ for every open cover of $Y$,
+  giving $l(Y) \le \kappa$.
+novelty_note: >-
+  This resolves Arhangel'skii's problems on the invariance of the Lindelöf
+  property (*Encyclopedia of General Topology*, 2004, p. 134 = TBE-OP-0077) and
+  of the Lindelöf degree $l(X)$ (Arhangel'skii 1992; Tkachuk, *A $C_p$-Theory
+  Problem Book*, Vol. 4, 2016, Open Problem 4.2.6 = TBE-OP-0229) under
+  $t$-equivalence. Velichko (1998) proved invariance of the Lindelöf property
+  under $l$-equivalence (linear homeomorphism of $C_p$), Bouziad (2001) extended
+  $l$-invariance to the Lindelöf degree $l(X)$, and Okunev established
+  $t$-invariance for $\sigma$-compact, $K$-analytic, and Lindelöf
+  $\Sigma$-spaces, leaving general $t$-equivalence open. The Lean 4 proof was
+  contributed by Evgenii Pavlov (using GPT-6). No prior proof of $t$-invariance
+  of the Lindelöf property or Lindelöf degree for arbitrary Tychonoff spaces was
+  located in our literature checks; as always, no priority claim is made beyond
+  the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00006-v1.0.0.pdf"

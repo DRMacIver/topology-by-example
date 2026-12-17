@@ -5,16 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.SetTheory.Cardinal.Arithmetic
-import Mathlib.Topology.Algebra.Order.Archimedean
-public import Mathlib.Topology.InductiveDimension.Classes
-import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.Metrizable.Basic
-import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UnitInterval
-import TopologyByExample.Theorems.Connectedness.Bundle01
+import TopologyByExample.Theorems.SparseTwin042
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.DimensionGap`

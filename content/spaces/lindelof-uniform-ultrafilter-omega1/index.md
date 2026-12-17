@@ -12,7 +12,7 @@ conditions:
     lean_proof: "TopologyByExample.LindelofUniformUltrafilterOmegaOne.nontrivial"
 lean:
   type: TopologyByExample.LindelofUniformUltrafilterOmegaOne
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
+  module: TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 forms:
   subject: the Lindelöf uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$
 ---

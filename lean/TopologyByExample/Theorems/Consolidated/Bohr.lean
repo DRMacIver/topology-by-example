@@ -5,41 +5,15 @@ Authors: Evgenii Pavlov
 -/
 module
 
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Group.AddCircle
-public import Mathlib.Analysis.Normed.Group.Constructions
-import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Prod
-public import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Nat.Choose.Central
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Set.Card
 import Mathlib.Data.Set.Card.Arithmetic
-public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Order.Filter.Ultrafilter.Basic
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Instances.AddCircle.Real
-public import Mathlib.Topology.UnitInterval
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.Tactic.Positivity.Finset
+public import Mathlib.Data.Nat.Choose.Central
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Bohr`

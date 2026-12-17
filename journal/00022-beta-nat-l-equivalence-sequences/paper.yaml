@@ -1,0 +1,73 @@
+id: TBE-J-00022
+slug: beta-nat-l-equivalence-sequences
+title: "No $l$-Equivalence Between $\\beta\\mathbb{N}$ and Compacta with a Convergent Sequence"
+short_title: "No $l$-equivalence for $\\beta\\mathbb{N}$ and convergent sequences"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Fable 5.2"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by Claude Fable 5.2 (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 solution"
+open_problems:
+  - TBE-OP-0446
+spaces:
+  - stone-cech-naturals
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0446.not_compactLEquivToCompactWithConvergentSeq
+  - TopologyByExample.CpLinear.not_lEquivalent_betaNat
+  - TopologyByExample.Phillips.not_exists_biorthogonal
+summary: >-
+  Proves in ZFC that $\beta\mathbb{N}$ is not $l$-equivalent to any compact
+  Hausdorff space containing a nontrivial convergent sequence, answering a
+  question of Tkachuk.
+abstract: >-
+  We give a self-contained proof in $\mathsf{ZFC}$ that the Stone–Čech
+  compactification $\beta\mathbb{N}$ of the discrete natural numbers is not
+  $l$-equivalent to any compact Hausdorff space $Y$ containing a nontrivial
+  convergent sequence: there is no linear homeomorphism between the pointwise
+  function spaces $C_p(\beta\mathbb{N})$ and $C_p(Y)$. Given any linear
+  homeomorphism between $C_p(\beta\mathbb{N})$ and $C_p(Y)$, the closed graph
+  theorem bounds both the map and its inverse in the supremum norms. Pulling
+  back a sequence of disjointly supported continuous bump functions along the
+  convergent sequence in $Y$ yields a uniformly bounded, point-finite
+  biorthogonal system in $C(\beta\mathbb{N})$ whose functionals converge
+  pointwise to zero. Using an uncountable almost disjoint family of infinite
+  subsets of $\mathbb{N}$, we show that no such biorthogonal system exists,
+  adapting Whitley's proof of Phillips's theorem that $c_0$ is uncomplemented
+  in $\ell_\infty$. In particular, not every infinite compact Hausdorff space
+  is $l$-equivalent to a compact Hausdorff space containing a nontrivial
+  convergent sequence, refuting the statement catalogued as TBE-OP-0446.
+novelty_note: >-
+  This resolves in $\mathsf{ZFC}$ the statement catalogued as TBE-OP-0446
+  (recorded as Open Problem 4.4.12 in V. V. Tkachuk, *A $C_p$-Theory Problem
+  Book: Functional Equivalencies*, Springer, 2016, p. 657; originating in
+  A. V. Arhangel'skii, *Problems in $C_p$-theory*, in *Open Problems in
+  Topology*, North-Holland, 1990, Problem 25, p. 609, where the $t$-equivalence
+  version TBE-OP-2717 remains open). The printed wording of Open Problem 4.4.12
+  in Tkachuk (2016) was not verified directly against a physical copy. No
+  mathematical novelty is claimed for the underlying obstruction: in Banach
+  space theory, a linear homeomorphism $C_p(\beta\mathbb{N}) \cong C_p(Y)$ is
+  a Banach-space isomorphism $C(\beta\mathbb{N}) \cong C(Y)$, whereas
+  $C(\beta\mathbb{N}) \cong \ell_\infty$ is a Grothendieck space (Grothendieck
+  1953) in which $c_0$ is not complemented (Phillips 1940; Whitley 1966), while
+  any compact Hausdorff space with a nontrivial convergent sequence yields a
+  complemented copy of $c_0$ in $C(Y)$. In $C_p$-theory, Banakh, Kąkol, and
+  Śliwa (2019, RACSAM 113, 3015–3030; arXiv:1809.07054) characterize the
+  Josefson–Nissenzweig property for $C_p(X)$ via quotients isomorphic to $c_0$
+  with the product topology, and note that $C_p(\beta\mathbb{N})$ fails it (see
+  also Kąkol, Sobota, and Zdomskyy, arXiv:2009.07552, and Marciszewski, Sobota,
+  and Zdomskyy, arXiv:2303.03809). Literature searches through 2026 located no
+  published note explicitly citing this argument as an answer to Tkachuk's Open
+  Problem 4.4.12; the present article provides an elementary, self-contained
+  proof.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00022-v1.0.0.pdf"

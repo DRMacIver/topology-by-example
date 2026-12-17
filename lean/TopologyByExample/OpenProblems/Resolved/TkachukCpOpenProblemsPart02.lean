@@ -14,14 +14,14 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.MetricSpace.PiNat
 import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblems
-public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
-public import TopologyByExample.Spaces.BaireSpace
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.Consolidated.General
+public import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.NatEmbedding
+import Mathlib.Topology.Order.Separable
+import Mathlib.Topology.Separation.Connected
+import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.Theorems.Consolidated.TbeOp0442
 public import TopologyByExample.Theorems.Consolidated.TbeOp0838Part02
-public import TopologyByExample.Theorems.Compactness.Bundle03
-public import TopologyByExample.Theorems.General.Bundle12
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblemsPart02`

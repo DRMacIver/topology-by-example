@@ -12,7 +12,7 @@ conditions:
   lean_proof: TopologyByExample.KnasterNonUrysohnBouquet.nontrivial
 lean:
   type: TopologyByExample.KnasterNonUrysohnBouquet
-  module: TopologyByExample.Spaces.Polish.Bundle06
+  module: TopologyByExample.Spaces.KnasterNonUrysohnBouquet
 forms:
   subject: the Knaster–Kuratowski bouquet over the countable non-Urysohn space
 references:

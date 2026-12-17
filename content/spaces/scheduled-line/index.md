@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ScheduledLine.Space
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle13
+  module: TopologyByExample.Spaces.LeafBundle023
 forms:
   subject: the branching line with right-hand gaps
 ---

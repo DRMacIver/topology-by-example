@@ -1,0 +1,68 @@
+id: TBE-J-00032
+slug: regular-connected-irresolvable-space
+title: "An Infinite Regular Connected Irresolvable Space in $\\mathsf{ZFC}$"
+short_title: "An infinite regular connected irresolvable space"
+version: "1.0.1"
+date: "2026-12-17"
+domain: "General & Ordered Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra, contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 construction and proof"
+open_problems:
+  - TBE-OP-0075
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0075.pavlovRegularConnectedIrresolvable
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0075.connected_dense_of_countable_projections
+summary: >-
+  Constructs in ZFC an infinite Tychonoff (hence regular $T_1$) connected
+  irresolvable space, answering Question 1 of Pavlov (2007) and
+  Comfort–García-Ferreira (1996).
+abstract: >-
+  We construct in $\mathsf{ZFC}$ an infinite Tychonoff (in particular, regular
+  $T_1$) connected irresolvable topological space, answering Question 1 of
+  Pavlov (2007) and the corresponding Tychonoff question of Comfort and
+  García-Ferreira (1996). The space is obtained as a dense subspace $X$ of the
+  Tychonoff cube $[0,1]^{2^{\mathfrak{c}}}$ of cardinality at most $\mathfrak{c}$.
+  Starting from a countably independent matrix of entries in $[0,1]$ indexed by
+  a continuum-sized set of rows and $2^{\mathfrak{c}}$ labels, a transfinite
+  recursion over all two-colourings of the rows adapts Lipin's coordinate
+  modification: at each stage $\alpha < 2^{\mathfrak{c}}$, a fresh label is
+  chosen and selectively zeroed on one colour inside a nonempty basic open
+  region so that an open subset of the cube separates the two colours, while
+  simultaneously attaching full vertical intervals to a finitely supported
+  connected auxiliary set. Because closures of open subsets of a Tychonoff cube
+  depend on at most countably many coordinates, any subspace reproducing all
+  countable projections of a dense connected subset of $[0,1]^{2^{\mathfrak{c}}}$
+  is itself dense and connected; the transfinite invariants ensure that $X$
+  reproduces every countable projection of the final connected auxiliary set.
+novelty_note: >-
+  This settles Question 1 of O. I. Pavlov, "Problems on (ir)resolvability", in
+  Open Problems in Topology II (2007, Ch. 7, p. 52; TBE-OP-0075), together with
+  the Tychonoff version posed by W. W. Comfort and S. García-Ferreira (1996),
+  in $\mathsf{ZFC}$. Historically, Hewitt (1943) introduced irresolvable spaces
+  and Padmavally (1953) constructed a connected irresolvable Hausdorff space,
+  while Costantini (2005) showed that every crowded regular locally connected
+  space is $\omega$-resolvable. The coordinate-zeroing step adapts the
+  modification method in Theorem 3.3 of A. E. Lipin, "On resolvability,
+  connectedness and pseudocompactness", Acta Mathematica Hungarica 172 (2024),
+  519–528 (arXiv:2308.01259v2), where cardinal-arithmetic assumptions were used
+  to obtain non-$\kappa^+$-resolvable pseudocompact connected examples.
+  Literature searches through 2026 for regular or Tychonoff connected
+  irresolvable spaces in $\mathsf{ZFC}$ located no prior verified proof of this
+  conclusion; as always, no priority claim is made beyond the checked
+  references.
+versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Added link to follow-up open problem TBE-OP-11246 (normal connected irresolvable space in ZFC)."
+    pdf: "releases/TBE-J-00032-v1.0.1.pdf"
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00032-v1.0.0.pdf"

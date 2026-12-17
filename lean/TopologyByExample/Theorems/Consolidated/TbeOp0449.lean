@@ -6,9 +6,7 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Analysis.Normed.Operator.Banach
-public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
-public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 

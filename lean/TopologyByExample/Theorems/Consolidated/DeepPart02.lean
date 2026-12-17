@@ -5,39 +5,14 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Data.Nat.Nth
-public import Mathlib.Order.Cofinal
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.SetTheory.Cardinal.Cofinality.Basic
-public import Mathlib.SetTheory.Ordinal.FixedPoint
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.ContinuousMap.Bounded.Basic
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.Order.OrderClosed
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Operators.ConsolidatedPart01
-public import TopologyByExample.Spaces.General.Bundle06
-public import TopologyByExample.Spaces.General.Bundle19
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
-public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.Polish.Bundle07
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.General.Bundle07
-public import TopologyByExample.Theorems.Compactness.Bundle03
+public import TopologyByExample.Spaces.ContinuumCubeProducts
+public import TopologyByExample.Spaces.DeletedOrdinalProperties
+public import TopologyByExample.Spaces.PseudoArc
+public import TopologyByExample.Theorems.TinyBundle010
+import TopologyByExample.Spaces.OmegaOneTimesSuccessor
+import TopologyByExample.Theorems.Submetrizable
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.DeepPart02`

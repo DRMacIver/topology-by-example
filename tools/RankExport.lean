@@ -3,7 +3,20 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-import TopologyByExample.Cardinals.ConsolidatedPart10
+import TopologyByExample.Cardinals.LargePowerBranchClassification
+import TopologyByExample.Cardinals.LargePowerLayerSpaceRank
+import TopologyByExample.Cardinals.LargePowerSingularRecipes
+import TopologyByExample.Cardinals.LeafBundle001
+import TopologyByExample.Cardinals.LeafBundle002
+import TopologyByExample.Cardinals.LeafBundle003
+import TopologyByExample.Cardinals.SpectrumRelative
+import TopologyByExample.Cardinals.StandardCompact
+import TopologyByExample.Cardinals.StandardLimits
+import TopologyByExample.Cardinals.StandardLines
+import TopologyByExample.Cardinals.StandardLong
+import TopologyByExample.Cardinals.StandardOrdered
+import TopologyByExample.Cardinals.StandardOrdinals
+import TopologyByExample.Cardinals.StandardPlank
 import TopologyByExample.Cardinals.ConsolidatedPart13
 
 /-!

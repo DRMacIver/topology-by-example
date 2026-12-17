@@ -1,0 +1,590 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\CL}{\mathrm{CL}}
+\newcommand{\TW}{\tau_W}
+\newcommand{\Sf}{\mathcal{S}}
+\newcommand{\Cantor}{2^\omega}
+\newcommand{\tog}{\operatorname{tog}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\lab}{\operatorname{lab}}
+\newcommand{\lev}{\operatorname{lev}}
+
+\title[Normality of the Wijsman Hyperspace]{Normality of the Wijsman Hyperspace Implies Metrizability}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that for every metric space $(X, d)$, the Wijsman hyperspace $(\CL(X), \TW(d))$ of all nonempty closed subsets of $X$ is normal if and only if it is metrizable, and equivalently if and only if $X$ is separable. This resolves in the affirmative the normality problem of Di Maio and Meccariello (1998) and the corresponding questions of Cao (2017), including the non-normality of the Wijsman hyperspace of every uniformly discrete non-separable metric space. Assuming normality of $(\CL(X), \TW(d))$, we rule out any uncountable uniformly separated subset of $X$ by working inside the closed Wijsman subspace of all nonempty subsets of such a family while retaining all ambient distance functionals. A Jones-type diagonal argument on Cantor space rules out uncountably many pairwise separated infinite blocks; combining this with a separation of ordinal tails yields countable hitting sets for uncountable families of balls with uncountable traces; and transposing the incidence relation between ball centres and separated points then produces a forbidden family of blocks.
+\end{abstract}
+\JournalMasthead{TBE-J-00020}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0725}, \TbeOpNum{0809}, and \TbeOpNum{1834}. Article page: \url{https://topologybyexample.com/journal/00020/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $(X, d)$ be a metric space, and let $\CL(X)$ denote the collection of all nonempty closed subsets of $X$. For each $x \in X$ and $A \in \CL(X)$, write
+\[
+  d(x, A) \;=\; \inf_{a \in A} d(x, a).
+\]
+The \emph{Wijsman topology} $\TW(d)$ on $\CL(X)$ is the weakest topology making every distance functional $A \mapsto d(x, A)$ ($x \in X$) continuous. Introduced by Wijsman~\cite{Wijsman1966} for sequences of closed convex sets and developed systematically by Lechicki and Levi~\cite{LL1987} and Beer~\cite{Beer1993}, the Wijsman hyperspace $(\CL(X), \TW(d))$ is always Tychonoff (being a subspace of the product $\R^X$), and its topology depends on the metric $d$ rather than merely on the topology of $X$.
+
+By a foundational theorem of Lechicki and Levi~\cite{LL1987} (see also~\cite[Theorem~2.1.5]{Beer1993}), $(\CL(X), \TW(d))$ is metrizable if and only if $X$ is separable. In their 1998 survey~\cite{DMM1998}, G.\ Di Maio and E.\ Meccariello asked whether normality of the Wijsman hyperspace is already equivalent to its metrizability---that is, whether normality of $(\CL(X), \TW(d))$ forces $X$ to be separable. J.\ Cao highlighted this problem as the first of his \emph{Three open problems on the Wijsman topology}~\cite[Problems~2.1 and~2.2, p.~51]{Cao2017} (\TbeOp{0809}, \TbeOp{0725}), together with the specific test case asking whether $(\CL(X), \TW(d))$ must fail to be normal whenever $(X, d)$ is uniformly discrete and non-separable~\cite[Question~2.5, p.~52]{Cao2017} (\TbeOp{1834}).
+
+Substantial partial results were established over the subsequent two decades: \v{L}.\ Hol\'a and B.\ Novotn\'y~\cite{HN2013} proved that normality implies metrizability when $(X, d)$ is a linear metric space; J.\ Cao and H.\ J.\ K.\ Junnila~\cite{CJ2014} proved that every \emph{hereditarily normal} Wijsman hyperspace is metrizable; and R.\ Hern\'andez-Guti\'errez and P.\ J.\ Szeptycki~\cite{HGS2015} proved that $(\CL(X), \TW(d))$ is not normal whenever $X$ is locally separable and its weight is a regular uncountable cardinal.
+
+In this paper we settle the Di Maio--Meccariello problem in full generality in $\ZFC$.
+
+\begin{theorem}\label{thm:main}
+For every metric space $(X, d)$, the following conditions are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item The Wijsman hyperspace $(\CL(X), \TW(d))$ is normal.
+  \item The underlying metric space $X$ is separable.
+  \item The Wijsman hyperspace $(\CL(X), \TW(d))$ is metrizable.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:uniformly-discrete}
+The answers to Problems~2.1 and~2.2 (\TbeOp{0809}, \TbeOp{0725}) and Question~2.5 (\TbeOp{1834}) of~\cite{Cao2017} are all affirmative. In particular, if $(X, d)$ is any non-separable metric space (and in particular any uniformly discrete non-separable metric space), then $(\CL(X), \TW(d))$ is not normal.
+\end{corollary}
+
+\begin{remark}[Literature status]
+The ordinal-tails separation in \cref{sec:tails} is inspired by the tail method of Hern\'andez-Guti\'errez and Szeptycki~\cite{HGS2015}. The key new ingredients that remove all extra hypotheses on $(X, d)$ are: (a) retaining all ambient distance functionals on the closed subspace of nonempty subsets of an uncountable uniformly separated set; (b) a Jones-type Cantor-space obstruction forbidding uncountably many isolated infinite blocks (\cref{sec:blocks}); and (c) a transposition argument swapping the roles of probe centres and separated points (\cref{sec:transpose}). Literature searches through 2026 located no prior general $\ZFC$ resolution of the Di Maio--Meccariello problem. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Uniformly separated families and buffered probes}\label{sec:setup}
+
+Throughout the paper, $(X, d)$ is a metric space, $\omega_1$ denotes the first uncountable ordinal (identified with the set of all countable ordinals), and $\Cantor = \{0, 1\}^{\N}$ denotes Cantor space with the product topology of the discrete two-point space $\{0, 1\}$.
+
+\begin{definition}\label{def:spaced}
+Let $I$ be an index set. A \emph{uniformly separated family} in $(X, d)$ is a map $f : I \to X$ for which there exists $\varepsilon > 0$ such that $d(f(i), f(j)) \ge \varepsilon$ for all distinct $i, j \in I$.
+\end{definition}
+
+If $f : I \to X$ is uniformly separated, then $f$ is injective, and for every $A \subseteq I$ the image $f(A)$ is closed in $X$ (since every point of $X$ lies at distance less than $\varepsilon/2$ from at most one point of $f(A)$). Let
+\[
+  \Sf(f) \;=\; \{A \subseteq I : A \neq \emptyset\},
+\]
+and define the realization map $\iota_f : \Sf(f) \to \CL(X)$ by $\iota_f(A) = f(A)$. We endow $\Sf(f)$ with the weakest topology making $\iota_f : \Sf(f) \to (\CL(X), \TW(d))$ continuous (equivalently, the subspace topology pulled back from $(\CL(X), \TW(d))$ via $\iota_f$). Note that for every $x \in X$---not merely for $x \in f(I)$---the distance functional $A \mapsto d(x, f(A))$ is continuous on $\Sf(f)$.
+
+\begin{lemma}\label{lem:closed-spots}
+Let $f : I \to X$ be a uniformly separated family with $I \neq \emptyset$. Then $\iota_f : \Sf(f) \to (\CL(X), \TW(d))$ is a closed topological embedding. Consequently, if $(\CL(X), \TW(d))$ is normal, then $\Sf(f)$ is normal.
+\end{lemma}
+
+\begin{proof}
+Since $f$ is injective, $\iota_f$ is injective, and by definition of the topology on $\Sf(f)$ it is a topological embedding. Since $f(I)$ is closed and nonempty in $X$, we claim that
+\[
+  \iota_f(\Sf(f)) \;=\; \bigcap_{x \in X} \bigl\{C \in \CL(X) : d(x, f(I)) \le d(x, C)\bigr\}.
+\]
+If $C = f(A)$ for some $A \in \Sf(f)$, then $C \subseteq f(I)$ and hence $d(x, f(I)) \le d(x, C)$ for all $x \in X$. Conversely, suppose $C \in \CL(X)$ satisfies $d(x, f(I)) \le d(x, C)$ for all $x \in X$. For any $x \in C$, we have $0 \le d(x, f(I)) \le d(x, C) = 0$, so $x \in \cl{f(I)} = f(I)$. Thus $C \subseteq f(I)$, so $A = f^{-1}(C)$ is nonempty and $\iota_f(A) = f(A) = C$.
+
+Because each functional $C \mapsto d(x, C)$ is continuous on $(\CL(X), \TW(d))$, each set $\{C \in \CL(X) : d(x, f(I)) \le d(x, C)\}$ is closed, and therefore $\iota_f(\Sf(f))$ is closed in $(\CL(X), \TW(d))$. Since normality is inherited by closed subspaces, $\Sf(f)$ is normal whenever $(\CL(X), \TW(d))$ is normal.
+\end{proof}
+
+\begin{lemma}\label{lem:coord-clopen}
+Let $f : I \to X$ be a uniformly separated family. For every $i \in I$, both $\{A \in \Sf(f) : i \in A\}$ and $\{A \in \Sf(f) : i \notin A\}$ are closed (and hence clopen) in $\Sf(f)$.
+\end{lemma}
+
+\begin{proof}
+Let $\varepsilon > 0$ witness the uniform separation of $f$. Since $f(A)$ is closed in $X$ and $f$ is injective, for any $A \in \Sf(f)$ we have
+\[
+  i \in A \;\iff\; f(i) \in f(A) \;\iff\; d(f(i), f(A)) = 0,
+\]
+and
+\[
+  i \notin A \;\iff\; \forall j \in A,\; d(f(i), f(j)) \ge \varepsilon \;\iff\; d(f(i), f(A)) \ge \varepsilon.
+\]
+Both conditions define closed subsets of $\Sf(f)$ by continuity of $A \mapsto d(f(i), f(A))$.
+\end{proof}
+
+\begin{definition}\label{def:probe}
+A \emph{probe} in $X$ is a triple $p = (x, r, s)$ with $x \in X$ and $r, s \in \Q$ satisfying $r < s$. Given a uniformly separated family $f : I \to X$, the \emph{inner trace} and \emph{outer trace} of $p$ on $I$ are
+\[
+  N_f(p) \;=\; \{i \in I : d(x, f(i)) \le r\}, \qquad T_f(p) \;=\; \{i \in I : d(x, f(i)) < s\}.
+\]
+Clearly $N_f(p) \subseteq T_f(p)$.
+\end{definition}
+
+\begin{lemma}[Local test characterization]\label{lem:local-tests}
+Let $f : I \to X$ be a uniformly separated family, let $U \subseteq \Sf(f)$ be open, and let $A \in U$. Then there exist a finite subset $F \subseteq A$ and a finite set $P$ of probes in $X$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $p = (x, r, s) \in P$, $s < d(x, f(A))$ (in particular, $T_f(p) \cap A = \emptyset$);
+  \item every $B \in \Sf(f)$ satisfying $F \subseteq B$ and $N_f(p) \cap B = \emptyset$ for all $p \in P$ belongs to $U$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By definition of the topology on $\Sf(f)$, there exist a finite set $J \subseteq X$ and $\delta > 0$ such that every $B \in \Sf(f)$ satisfying $|d(x, f(B)) - d(x, f(A))| < \delta$ for all $x \in J$ belongs to $U$. For each $x \in J$, pick rationals $r_x, s_x \in \Q$ with
+\[
+  d(x, f(A)) - \delta \;<\; r_x \;<\; s_x \;<\; d(x, f(A)),
+\]
+and pick an index $j_x \in A$ with $d(x, f(j_x)) < d(x, f(A)) + \delta$. Set $F = \{j_x : x \in J\} \subseteq A$ and $P = \{p_x : x \in J\}$, where $p_x = (x, r_x, s_x)$.
+
+Condition~(i) holds by construction; if $i \in T_f(p_x) \cap A$, then $d(x, f(A)) \le d(x, f(i)) < s_x < d(x, f(A))$, a contradiction. For~(ii), suppose $B \in \Sf(f)$ satisfies $F \subseteq B$ and $N_f(p_x) \cap B = \emptyset$ for all $x \in J$. Then for every $x \in J$:
+\begin{itemize}
+  \item every $k \in B$ satisfies $k \notin N_f(p_x)$, hence $d(x, f(k)) > r_x$, so $d(x, f(B)) \ge r_x > d(x, f(A)) - \delta$;
+  \item since $j_x \in F \subseteq B$, we have $d(x, f(B)) \le d(x, f(j_x)) < d(x, f(A)) + \delta$.
+\end{itemize}
+Therefore $|d(x, f(B)) - d(x, f(A))| < \delta$ for all $x \in J$, whence $B \in U$.
+\end{proof}
+
+We call a pair $(F, P)$ satisfying \cref{lem:local-tests}(i)--(ii) a \emph{local test pair} for $A \in U$. Two immediate consequences will be used throughout:
+
+\begin{corollary}\label{cor:tests-down-lower}
+Let $(F, P)$ be a local test pair for $A \in U$ in $\Sf(f)$.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{(Downward closure)} Every $B \in \Sf(f)$ with $F \subseteq B \subseteq A$ belongs to $U$.
+  \item \emph{(Lower open neighbourhood)} The set
+  \[
+    V \;=\; \bigcap_{p = (x, r, s) \in P} \bigl\{B \in \Sf(f) : s < d(x, f(B))\bigr\}
+  \]
+  is an open neighbourhood of $A$ in $\Sf(f)$ such that $N_f(p) \cap B = \emptyset$ for all $B \in V$ and all $p \in P$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For~(i), if $F \subseteq B \subseteq A$, then for every $p \in P$ we have $N_f(p) \subseteq T_f(p)$ and $T_f(p) \cap A = \emptyset$, so $N_f(p) \cap B = \emptyset$, and hence $B \in U$ by \cref{lem:local-tests}(ii). For~(ii), $V$ is a finite intersection of open sets containing $A$ by \cref{lem:local-tests}(i). If $B \in V$, $p = (x, r, s) \in P$, and $i \in N_f(p) \cap B$, then $s < d(x, f(B)) \le d(x, f(i)) \le r < s$, a contradiction.
+\end{proof}
+
+\section{A Jones-type obstruction to uncountably many isolated blocks}\label{sec:blocks}
+
+We begin with three general lemmas about families indexed by Cantor space $\Cantor = \{0, 1\}^{\N}$. The first is a standard diagonalization in the style of Jones~\cite{Jones1937}.
+
+\begin{lemma}\label{lem:jones}
+Let $Y$ be a normal topological space, and let $q : \Cantor \to Y$ be a map such that $q(\Cantor)$ is closed in $Y$ and every $b \in \Cantor$ admits an open neighbourhood $V$ of $q(b)$ with $q^{-1}(V) = \{b\}$. Then there is no countable subset $D \subseteq Y$ with $q(\Cantor) \subseteq \cl{D}$.
+\end{lemma}
+
+\begin{proof}
+First observe that $q(S)$ is closed in $Y$ for every subset $S \subseteq \Cantor$: if $y \in \cl{q(S)}$, then $y \in \cl{q(\Cantor)} = q(\Cantor)$, so $y = q(b)$ for some $b \in \Cantor$; taking an open neighbourhood $V$ of $q(b)$ with $q^{-1}(V) = \{b\}$, the set $V$ must meet $q(S)$, which forces $b \in S$ and $y \in q(S)$. Note also that the hypothesis implies $q$ is injective.
+
+Suppose towards a contradiction that $D \subseteq Y$ is countable with $q(\Cantor) \subseteq \cl{D}$. Fix an injection $e : D \to \N$. For each $b \in \Cantor$, put
+\[
+  C(b) \;=\; \{y \in D : b(e(y)) = 1\},
+\]
+and define $S = \{b \in \Cantor : q(b) \notin \cl{C(b)}\}$. Because $q$ is injective, $q(S)$ and $q(\Cantor \setminus S)$ are disjoint closed subsets of $Y$. By normality of $Y$, choose disjoint open sets $U, V \subseteq Y$ with $q(S) \subseteq U$ and $q(\Cantor \setminus S) \subseteq V$. Define $b_0 \in \Cantor$ by
+\[
+  b_0(n) \;=\;
+  \begin{cases}
+    1 & \text{if } n = e(y) \text{ for some } y \in U \cap D, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+Since $e$ is injective, $C(b_0) = U \cap D$.
+\begin{itemize}
+  \item If $b_0 \in S$, then $q(b_0) \in U$ and $q(b_0) \in \cl{D}$; since $U$ is open, $q(b_0) \in \cl{U \cap D} = \cl{C(b_0)}$, contradicting $b_0 \in S$.
+  \item If $b_0 \notin S$, then $q(b_0) \in V$ and $q(b_0) \in \cl{C(b_0)} = \cl{U \cap D} \subseteq \cl{U}$, contradicting $U \cap V = \emptyset$ with $V$ open. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:closed-branches}
+Let $f : I \to X$ be a uniformly separated family and let $q : \Cantor \to \Sf(f)$ be a map such that $\{b \in \Cantor : i \in q(b)\}$ is clopen in $\Cantor$ for every $i \in I$. Then $q(\Cantor)$ is closed in $\Sf(f)$.
+\end{lemma}
+
+\begin{proof}
+Consider the graph
+\[
+  G \;=\; \bigl\{(A, b) \in \Sf(f) \times \Cantor : \forall i \in I,\; (i \in A \iff i \in q(b))\bigr\}.
+\]
+For each $i \in I$, the set $\{(A, b) : i \in A \iff i \in q(b)\}$ is the intersection of $\{(A, b) : i \notin A \text{ or } i \in q(b)\}$ and $\{(A, b) : i \notin q(b) \text{ or } i \in A\}$, both of which are closed in $\Sf(f) \times \Cantor$ by \cref{lem:coord-clopen} and the clopenness hypothesis. Hence $G$ is closed in $\Sf(f) \times \Cantor$. Because $\Cantor$ is compact, the projection $\pi_1 : \Sf(f) \times \Cantor \to \Sf(f)$ is a closed map, so $q(\Cantor) = \pi_1(G)$ is closed in $\Sf(f)$.
+\end{proof}
+
+\begin{lemma}\label{lem:common-closure}
+Let $f : I \to X$ be a uniformly separated family, let $q : \Cantor \to \Sf(f)$, and suppose there exists a countable set $S \subseteq I$ such that $q(b) \setminus S = q(c) \setminus S$ for all $b, c \in \Cantor$. Then there exists a countable subset $D \subseteq \Sf(f)$ such that $q(\Cantor) \subseteq \cl{D}$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathbf{1} \in \Cantor$ be the constant-$1$ sequence, set $C = q(\mathbf{1}) \setminus S$, and define
+\[
+  D \;=\; \{A \in \Sf(f) : C \subseteq A \subseteq C \cup S \text{ and } A \cap S \text{ is finite}\}.
+\]
+The map $A \mapsto A \cap S$ is an injection from $D$ into the family of finite subsets of the countable set $S$, so $D$ is countable. Let $b \in \Cantor$ and let $U \subseteq \Sf(f)$ be an open neighbourhood of $q(b)$. Choose a local test pair $(F, P)$ for $q(b) \in U$ (\cref{lem:local-tests}) and pick any $i_0 \in q(b)$. Put $A = C \cup F \cup \{i_0\} \in \Sf(f)$. Since $q(b) \setminus S = C$, we have $F \subseteq A \subseteq q(b)$, so $A \in U$ by \cref{cor:tests-down-lower}(i). Moreover $C \subseteq A \subseteq C \cup S$ and $A \cap S \subseteq F \cup \{i_0\}$ is finite, so $A \in D$. Thus $q(b) \in \cl{D}$.
+\end{proof}
+
+We now introduce the notion of an isolated family of infinite blocks and show that normality of $(\CL(X), \TW(d))$ forbids uncountably many such blocks.
+
+\begin{definition}\label{def:block}
+Let $f : \omega_1 \to X$ be a uniformly separated family. A \emph{block} for $f$ is a pair $(p, B)$ consisting of a probe $p$ in $X$ and a countably infinite subset $B \subseteq N_f(p)$.
+\end{definition}
+
+We first prove the obstruction in a paired normal form on the index set $J = \omega_1 \times \{0, 1\} \times \N$.
+
+\begin{lemma}\label{lem:no-detect}
+Suppose $(\CL(X), \TW(d))$ is normal. There is no uniformly separated family $f : \omega_1 \times \{0, 1\} \times \N \to X$ such that for every $(\alpha, v) \in \omega_1 \times \{0, 1\}$ there exists a probe $p_{\alpha, v}$ with
+\begin{enumerate}[label=(\roman*)]
+  \item $(\alpha, v, n) \in N_f(p_{\alpha, v})$ for all $n \in \N$, and
+  \item $T_f(p_{\alpha, v}) \subseteq \{(\alpha, v)\} \times \N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that such a uniformly separated family $f$ and probes $p_{\alpha, v} = (x_{\alpha, v}, r_{\alpha, v}, s_{\alpha, v})$ exist. By \cref{lem:closed-spots}, $\Sf(f)$ is normal.
+
+\emph{Step 1: Two disjoint closed families in $\Sf(f)$.}
+Define
+\[
+  \mathcal{H} \;=\; \{A \in \Sf(f) : \forall (\alpha, v) \in \omega_1 \times \{0, 1\},\; \exists n \in \N,\; (\alpha, v, n) \in A\}.
+\]
+We claim that $\mathcal{H}$ is closed in $\Sf(f)$. Indeed, for fixed $(\alpha, v)$, we have
+\[
+  \bigl(\exists n \in \N,\; (\alpha, v, n) \in A\bigr) \;\iff\; d(x_{\alpha, v}, f(A)) \le r_{\alpha, v}:
+\]
+if $(\alpha, v, n) \in A$, then $d(x_{\alpha, v}, f(A)) \le d(x_{\alpha, v}, f(\alpha, v, n)) \le r_{\alpha, v}$ by~(i); conversely, if $d(x_{\alpha, v}, f(A)) \le r_{\alpha, v} < s_{\alpha, v}$, then there is some $(\beta, w, n) \in A$ with $d(x_{\alpha, v}, f(\beta, w, n)) < s_{\alpha, v}$, i.e., $(\beta, w, n) \in T_f(p_{\alpha, v})$, which forces $(\beta, w) = (\alpha, v)$ by~(ii). Thus $\mathcal{H}$ is an intersection of closed sets.
+
+For $A \in \Sf(f)$, $\alpha < \omega_1$, and $v \in \{0, 1\}$, define the condition $\mathrm{tag}_v(A, \alpha)$ to mean
+\[
+  (\alpha, 1, 0) \notin A \quad\text{if } v = 1, \qquad\text{and}\qquad (\alpha, 1, 0) \in A \quad\text{if } v = 0.
+\]
+For each $v \in \{0, 1\}$, define
+\begin{multline*}
+  \mathcal{F}_v \;=\; \bigl\{A \in \mathcal{H} : \forall \alpha, \beta < \omega_1 \text{ with } \alpha \neq \beta,\; \forall k \in \N,\\
+  \bigl(\mathrm{tag}_v(A, \alpha) \land \mathrm{tag}_v(A, \beta) \land (\alpha, v, k) \in A \implies (\beta, v, k) \notin A\bigr)\bigr\}.
+\end{multline*}
+Since $\mathcal{H}$ is closed and every coordinate condition $(\alpha, w, k) \in A$ or $(\alpha, w, k) \notin A$ is clopen (\cref{lem:coord-clopen}), both $\mathcal{F}_1$ and $\mathcal{F}_0$ are closed in $\Sf(f)$. Moreover, for any $A \in \mathcal{F}_v$, the set $T_v(A) = \{\alpha < \omega_1 : \mathrm{tag}_v(A, \alpha)\}$ is countable: choosing for each $\alpha \in T_v(A)$ some $k_\alpha \in \N$ with $(\alpha, v, k_\alpha) \in A$ (possible since $A \in \mathcal{H}$) yields an injection $\alpha \mapsto k_\alpha$ from $T_v(A)$ into $\N$. Because $T_1(A) \cup T_0(A) = \omega_1$ is uncountable, $\mathcal{F}_1$ and $\mathcal{F}_0$ are disjoint.
+
+By normality of $\Sf(f)$, choose disjoint open sets $U, V \subseteq \Sf(f)$ with $\mathcal{F}_1 \subseteq U$ and $\mathcal{F}_0 \subseteq V$.
+
+\emph{Step 2: Batch allocation of witness coordinates.}
+A \emph{plan} is a triple $a = (\dom(a), \lab_a, \lev_a)$ consisting of a subset $\dom(a) \subseteq \omega_1$ and functions $\lab_a, \lev_a : \omega_1 \to \N$ such that $\lab_a$ is injective on $\dom(a)$. Say that a plan $b$ \emph{extends} $a$ if $\dom(a) \subseteq \dom(b)$ and $\lab_b, \lev_b$ agree with $\lab_a, \lev_a$ on $\dom(a)$. Given any finite-domain plan $a$, any finite set $S \subseteq \omega_1$, and any $n \in \N$, we can extend $a$ to a finite-domain plan $b$ with $\dom(b) = \dom(a) \cup S$, assigning fresh pairwise distinct labels in $\N$ (strictly larger than $\lab_a(\alpha)$ for every $\alpha \in \dom(a)$) to elements of $S \setminus \dom(a)$ and setting $\lev_b(\alpha) = n$ for all $\alpha \in S \setminus \dom(a)$.
+
+For any plan $a$ and any subset $S \subseteq \omega_1$, define $A^{\mathrm{pre}}(a, S) \in \Sf(f)$ by
+\[
+  (\alpha, v, k) \in A^{\mathrm{pre}}(a, S) \;\iff\; \bigl(\alpha \in \dom(a) \land v = \mathbf{1}_S(\alpha) \implies k = \lab_a(\alpha) + 1\bigr),
+\]
+where $\mathbf{1}_S(\alpha) = 1$ if $\alpha \in S$ and $0$ otherwise. This set is nonempty (it contains $(0, 1, \lab_a(0) + 1)$) and lies in $\mathcal{F}_1$: indeed, $(\alpha, v, \lab_a(\alpha) + 1) \in A^{\mathrm{pre}}(a, S)$ for all $(\alpha, v)$, so $A^{\mathrm{pre}}(a, S) \in \mathcal{H}$; and if $\mathrm{tag}_1(A^{\mathrm{pre}}(a, S), \alpha)$ holds, i.e., $(\alpha, 1, 0) \notin A^{\mathrm{pre}}(a, S)$, then $\alpha \in \dom(a)$ and $\alpha \in S$, so the unique $k$ with $(\alpha, 1, k) \in A^{\mathrm{pre}}(a, S)$ is $k = \lab_a(\alpha) + 1$, which is injective in $\alpha \in \dom(a)$.
+
+Since $A^{\mathrm{pre}}(a, S) \in \mathcal{F}_1 \subseteq U$, we may choose a local test pair $(F(a, S), P(a, S))$ for $A^{\mathrm{pre}}(a, S) \in U$ (\cref{lem:local-tests}), and let
+\[
+  \Phi(a, S) \;=\; \{\alpha < \omega_1 : \exists v \in \{0, 1\},\; \exists k \in \N,\; (\alpha, v, k) \in F(a, S)\},
+\]
+which is a finite subset of $\omega_1$.
+
+Construct by recursion a sequence of finite-domain plans $a_0, a_1, a_2, \dots$ as follows. Start with $\dom(a_0) = \emptyset$ and $\lab_{a_0} \equiv \lev_{a_0} \equiv 0$. Given $a_n$ with $\dom(a_n)$ finite, the set
+\[
+  \bigcup_{S \subseteq \dom(a_n)} \Phi(a_n, S)
+\]
+is a finite union of finite sets, hence finite. Let $a_{n+1}$ be a finite-domain extension of $a_n$ with $\bigcup_{S \subseteq \dom(a_n)} \Phi(a_n, S) \subseteq \dom(a_{n+1})$ and $\lev_{a_{n+1}}(\alpha) = n$ for all $\alpha \in \dom(a_{n+1}) \setminus \dom(a_n)$.
+
+Let $a$ be the union plan: $\dom(a) = \bigcup_{n \in \N} \dom(a_n)$ (which is countable), and for each $\alpha \in \dom(a)$ define $\lab_a(\alpha) = \lab_{a_n}(\alpha)$ and $\lev_a(\alpha) = \lev_{a_n}(\alpha)$ for any $n$ with $\alpha \in \dom(a_n)$ (and $0$ for $\alpha \notin \dom(a)$). Then $a$ extends every $a_n$, $\lab_a$ is injective on $\dom(a)$, and $\lev_a(\alpha) = n$ whenever $\alpha \in \dom(a_{n+1}) \setminus \dom(a_n)$.
+
+\emph{Step 3: Branch points in $\mathcal{F}_0$ and interpolation into $U$.}
+For $b \in \Cantor$ and $n \in \N$, define the balanced bit
+\[
+  \mathrm{bit}(b, n) \;=\;
+  \begin{cases}
+    b(n/2) & \text{if } n \text{ is even,} \\
+    1 - b((n-1)/2) & \text{if } n \text{ is odd.}
+  \end{cases}
+\]
+Observe that if $b, c \in \Cantor$ are distinct, then picking $m \in \N$ with $b(m) \neq c(m)$ gives $n \in \{2m, 2m+1\}$ such that $\mathrm{bit}(b, n) = 1$ and $\mathrm{bit}(c, n) = 0$.
+
+For $b \in \Cantor$ and $\alpha < \omega_1$, put
+\[
+  \mathrm{mode}(b, \alpha) \;=\;
+  \begin{cases}
+    \mathrm{bit}(b, \lev_a(\alpha)) & \text{if } \alpha \in \dom(a), \\
+    1 & \text{if } \alpha \notin \dom(a),
+  \end{cases}
+\]
+and define $q : \Cantor \to \Sf(f)$ by
+\[
+  (\alpha, v, k) \in q(b) \;\iff\; \bigl(v = \mathrm{mode}(b, \alpha) \implies k = \lab_a(\alpha) + 1\bigr).
+\]
+Again $(0, 1, \lab_a(0) + 1) \in q(b)$, and $q(b) \in \mathcal{F}_0$: indeed, $(\alpha, v, \lab_a(\alpha) + 1) \in q(b)$ for all $(\alpha, v)$, so $q(b) \in \mathcal{H}$; and if $\mathrm{tag}_0(q(b), \alpha)$ holds, i.e., $(\alpha, 1, 0) \in q(b)$, then $\mathrm{mode}(b, \alpha) \neq 1$, which forces $\alpha \in \dom(a)$ and $\mathrm{mode}(b, \alpha) = 0$, so the unique $k$ with $(\alpha, 0, k) \in q(b)$ is $k = \lab_a(\alpha) + 1$, injective in $\alpha \in \dom(a)$. Hence $q(\Cantor) \subseteq \mathcal{F}_0 \subseteq V$.
+
+We claim that for any distinct $b, c \in \Cantor$, there exists $A \in U$ such that $q(b) \subseteq A \subseteq q(b) \cup q(c)$. Choose $n \in \N$ with $\mathrm{bit}(b, n) = 1$ and $\mathrm{bit}(c, n) = 0$. Set
+\[
+  S \;=\; \{\alpha \in \dom(a_n) : \mathrm{mode}(b, \alpha) = 1\} \;\subseteq\; \dom(a_n),
+\]
+and let $A = q(b) \cup F(a_n, S) \in \Sf(f)$. Note that for every $\alpha \in \dom(a_n)$, $\mathbf{1}_S(\alpha) = \mathrm{mode}(b, \alpha)$ and $\lab_{a_n}(\alpha) = \lab_a(\alpha)$, which immediately gives $q(b) \subseteq A^{\mathrm{pre}}(a_n, S)$. Since $F(a_n, S) \subseteq A^{\mathrm{pre}}(a_n, S)$ as well, we have $F(a_n, S) \subseteq A \subseteq A^{\mathrm{pre}}(a_n, S)$, and therefore $A \in U$ by \cref{cor:tests-down-lower}(i).
+
+To verify $A \subseteq q(b) \cup q(c)$, take any $(\alpha, v, k) \in F(a_n, S)$.
+\begin{itemize}
+  \item If $\alpha \in \dom(a_n)$, then $(\alpha, v, k) \in A^{\mathrm{pre}}(a_n, S)$ implies that if $v = \mathrm{mode}(b, \alpha) = \mathbf{1}_S(\alpha)$, then $k = \lab_{a_n}(\alpha) + 1 = \lab_a(\alpha) + 1$, so $(\alpha, v, k) \in q(b)$.
+  \item If $\alpha \notin \dom(a_n)$, then $\alpha \in \Phi(a_n, S) \subseteq \dom(a_{n+1})$, so $\alpha \in \dom(a)$ and $\lev_a(\alpha) = n$. Hence $\mathrm{mode}(b, \alpha) = \mathrm{bit}(b, n) = 1$ and $\mathrm{mode}(c, \alpha) = \mathrm{bit}(c, n) = 0$. If $v = 0$, then $v \neq \mathrm{mode}(b, \alpha)$ so $(\alpha, 0, k) \in q(b)$; if $v = 1$, then $v \neq \mathrm{mode}(c, \alpha)$ so $(\alpha, 1, k) \in q(c)$.
+\end{itemize}
+Thus $q(b) \subseteq A \subseteq q(b) \cup q(c)$, proving the claim.
+
+\emph{Step 4: Contradiction via \cref{lem:jones}.}
+For every $(\alpha, v, k) \in \omega_1 \times \{0, 1\} \times \N$, the map $b \mapsto \mathrm{mode}(b, \alpha)$ is continuous on $\Cantor$, so $\{b \in \Cantor : (\alpha, v, k) \in q(b)\}$ is clopen in $\Cantor$; by \cref{lem:closed-branches}, $q(\Cantor)$ is closed in $\Sf(f)$.
+
+Next, for each $b \in \Cantor$, since $q(b) \in V$ we may choose a local test pair $(F_b, P_b)$ for $q(b) \in V$ and let $W_b$ be the open neighbourhood of $q(b)$ given by \cref{cor:tests-down-lower}(ii). We claim $q^{-1}(W_b) = \{b\}$. Suppose $c \in \Cantor$ satisfies $q(c) \in W_b$ and $c \neq b$. Let $A \in U$ satisfy $q(b) \subseteq A \subseteq q(b) \cup q(c)$. Then $F_b \subseteq q(b) \subseteq A$, and for every $p \in P_b$, both $q(b)$ and $q(c)$ lie in $W_b$ and are therefore disjoint from $N_f(p)$, whence $N_f(p) \cap A = \emptyset$. By \cref{lem:local-tests}(ii), $A \in V$, contradicting $U \cap V = \emptyset$.
+
+Finally, for any $(\alpha, v, k)$ outside the countable set $S_0 = \dom(a) \times \{0, 1\} \times \N$, we have $\mathrm{mode}(b, \alpha) = 1$ independently of $b$, so $q(b) \setminus S_0 = q(c) \setminus S_0$ for all $b, c \in \Cantor$. By \cref{lem:common-closure}, there exists a countable subset $D \subseteq \Sf(f)$ with $q(\Cantor) \subseteq \cl{D}$. This contradicts \cref{lem:jones} applied to $Y = \Sf(f)$.
+\end{proof}
+
+\begin{proposition}[No uncountably many isolated infinite blocks]\label{prop:no-blocks}
+Suppose $(\CL(X), \TW(d))$ is normal and $g : \omega_1 \to X$ is a uniformly separated family. There cannot exist blocks $(p_\alpha, B_\alpha)$ ($\alpha < \omega_1$) for $g$ such that $T_g(p_\alpha) \cap B_\beta = \emptyset$ for all distinct $\alpha, \beta < \omega_1$.
+\end{proposition}
+
+\begin{proof}
+Suppose such blocks $(p_\alpha, B_\alpha)$ exist. Fix a bijection $e : \omega_1 \times \omega_1 \to \omega_1$, pick two distinct elements $u_0, u_1 \in \omega_1$, and define $\mathrm{code}(\alpha, v) = e(\alpha, u_v)$ for $(\alpha, v) \in \omega_1 \times \{0, 1\}$; then $\mathrm{code}$ is injective. For each $\gamma < \omega_1$, enumerate the countably infinite set $B_\gamma$ without repetition as $\{b_\gamma(n) : n \in \N\}$. Define $a : \omega_1 \times \{0, 1\} \times \N \to \omega_1$ by
+\[
+  a(\alpha, v, n) \;=\; b_{\mathrm{code}(\alpha, v)}(n).
+\]
+For any $(\alpha, v), (\beta, w) \in \omega_1 \times \{0, 1\}$ and $n \in \N$, if $a(\beta, w, n) \in T_g(p_{\mathrm{code}(\alpha, v)})$, then $T_g(p_{\mathrm{code}(\alpha, v)}) \cap B_{\mathrm{code}(\beta, w)} \neq \emptyset$, so $\mathrm{code}(\alpha, v) = \mathrm{code}(\beta, w)$ and hence $(\alpha, v) = (\beta, w)$. Since $a(\alpha, v, m) \in B_{\mathrm{code}(\alpha, v)} \subseteq N_g(p_{\mathrm{code}(\alpha, v)}) \subseteq T_g(p_{\mathrm{code}(\alpha, v)})$, this also shows that $a$ is injective.
+
+Therefore $f = g \circ a : \omega_1 \times \{0, 1\} \times \N \to X$ is a uniformly separated family, and the probes $p_{\mathrm{code}(\alpha, v)}$ satisfy conditions~(i) and~(ii) of \cref{lem:no-detect}, a contradiction.
+\end{proof}
+
+\section{Separating ordinal tails}\label{sec:tails}
+
+We now develop a tail-separation argument inspired by Hern\'andez-Guti\'errez and Szeptycki~\cite{HGS2015}, adapted to work relative to an arbitrary fixed common subset $M \subseteq \omega_1$ and with all ambient probes.
+
+\begin{definition}\label{def:split}
+Let $f : \omega_1 \to X$ be a uniformly separated family. A pair $(M, S)$ of subsets of $\omega_1$ is a \emph{split} for $f$ if:
+\begin{enumerate}[label=(\roman*)]
+  \item $S$ is uncountable and $S \cap M = \emptyset$;
+  \item $\omega_1 \setminus (M \cup S)$ is uncountable;
+  \item either $M = \emptyset$, or there exists a probe $p$ in $X$ (a \emph{guard probe}) such that $T_f(p) \cap M = \emptyset$ and $N_f(p) \setminus S$ is uncountable.
+\end{enumerate}
+Say that $(M, S)$ admits a \emph{large probe} if there exists a probe $p$ in $X$ such that $T_f(p) \cap M = \emptyset$, $T_f(p) \setminus S$ is countable, and $N_f(p)$ is uncountable.
+\end{definition}
+
+\begin{proposition}[Tails test]\label{prop:tails-test}
+Suppose $(\CL(X), \TW(d))$ is normal, $f : \omega_1 \to X$ is a uniformly separated family, and $(M, S)$ is a split for $f$ that admits no large probe. Then for every countable set $N \subseteq \omega_1$ and every assignment $\mathrm{bad} : \omega_1 \to [\omega_1]^{\le \aleph_0}$ of a countable forbidden set to each countable ordinal, there exists a probe $q$ in $X$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $T_f(q) \cap M = \emptyset$ and $T_f(q)$ is countable;
+  \item $N_f(q)$ is infinite;
+  \item there exist $i, j \in N_f(q)$ with $i \notin N$ and $j \notin \mathrm{bad}(i)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:closed-spots}, $\Sf(f)$ is normal. For any $R \subseteq \omega_1$, define
+\begin{multline*}
+  \mathrm{Final}(M, R) \;=\; \bigl\{A \in \Sf(f) : M \subseteq A,\; R \cap A = \emptyset,\text{ and}\\
+  \forall \alpha \le \beta < \omega_1,\; (\alpha \notin M \land \beta \notin R \land \alpha \in A \implies \beta \in A)\bigr\},
+\end{multline*}
+and put
+\[
+  \mathcal{T}(M, R) \;=\; \{A \in \mathrm{Final}(M, R) : A \not\subseteq M\}.
+\]
+By \cref{lem:coord-clopen}, $\mathrm{Final}(M, R)$ is closed in $\Sf(f)$.
+
+\emph{Claim 1: Both $\mathcal{T}(M, S)$ and $\mathcal{T}(M, \emptyset)$ are closed in $\Sf(f)$ and disjoint.}
+If $M = \emptyset$, then $A \not\subseteq \emptyset$ holds automatically for every $A \in \Sf(f)$, so $\mathcal{T}(\emptyset, R) = \mathrm{Final}(\emptyset, R)$ is closed for both $R = S$ and $R = \emptyset$. Suppose instead that $p = (x, r, s)$ is a guard probe for $(M, S)$. Then $T_f(p) \cap M = \emptyset$ and $N_f(p) \setminus R$ is uncountable for both $R = S$ and $R = \emptyset$. We verify that for $A \in \mathrm{Final}(M, R)$,
+\[
+  A \not\subseteq M \;\iff\; d(x, f(A)) \le r.
+\]
+If $A \not\subseteq M$, pick $\alpha \in A \setminus M$; since $N_f(p) \setminus R$ is uncountable, choose $\beta \in N_f(p) \setminus R$ with $\beta \ge \alpha$; then $\beta \in A$ by definition of $\mathrm{Final}(M, R)$, so $d(x, f(A)) \le d(x, f(\beta)) \le r$. Conversely, if $d(x, f(A)) \le r < s$, there exists $\beta \in A$ with $d(x, f(\beta)) < s$, i.e., $\beta \in T_f(p)$, whence $\beta \notin M$ and $A \not\subseteq M$. Therefore $\mathcal{T}(M, R) = \mathrm{Final}(M, R) \cap \{A \in \Sf(f) : d(x, f(A)) \le r\}$ is closed.
+
+To see disjointness, suppose $A \in \mathcal{T}(M, S) \cap \mathcal{T}(M, \emptyset)$. Pick $\alpha \in A \setminus M$. Because $S$ is uncountable, there exists $\beta \in S$ with $\beta \ge \alpha$. Since $A \in \mathrm{Final}(M, \emptyset)$, we get $\beta \in A$, contradicting $S \cap A = \emptyset$.
+
+\emph{Claim 2: Separating tails produces countable-trace probe lists with a hitting property.}
+By normality of $\Sf(f)$, choose disjoint open sets $U, V \subseteq \Sf(f)$ with $\mathcal{T}(M, S) \subseteq U$ and $\mathcal{T}(M, \emptyset) \subseteq V$. For each $\beta < \omega_1$, set $B_\beta = M \cup [\beta, \omega_1)$. Since $\omega_1 \setminus M \supseteq \omega_1 \setminus (M \cup S)$ is uncountable, $B_\beta \in \mathcal{T}(M, \emptyset) \subseteq V$; choose a local test pair $(F_\beta, P_\beta)$ for $B_\beta \in V$. For every $p \in P_\beta$, we have $T_f(p) \cap B_\beta = \emptyset$, so $T_f(p) \cap M = \emptyset$ and $T_f(p) \subseteq [0, \beta)$ is countable.
+
+We claim that for every countable subset $D \subseteq \omega_1$, there exist a finite set $F' \subseteq \omega_1 \setminus D$ and a countable set $E \subseteq \omega_1$ such that for every $\beta \in \omega_1 \setminus E$, there exist $p \in P_\beta$ and $i \in F' \cap N_f(p)$.
+
+Indeed, given $D$ countable, pick $\alpha < \omega_1$ strictly greater than every element of $D$. Set $A_\alpha = M \cup ([\alpha, \omega_1) \setminus S)$. Since $\omega_1 \setminus (M \cup S)$ is uncountable and $S \cap M = \emptyset$, we have $A_\alpha \in \mathcal{T}(M, S) \subseteq U$. Choose a local test pair $(F, P)$ for $A_\alpha \in U$. For every $p \in P$, we have $T_f(p) \cap A_\alpha = \emptyset$, which implies $T_f(p) \cap M = \emptyset$ and $T_f(p) \setminus S \subseteq [0, \alpha)$ is countable. Since $(M, S)$ admits no large probe, $N_f(p)$ must be countable for every $p \in P$. Hence $W = \bigcup_{p \in P} N_f(p)$ is countable; choose $\delta < \omega_1$ bounding $W$ above.
+
+Set $F' = F \setminus M$ and $E = [0, \delta]$. Then $F'$ is finite, $E$ is countable, and since $F \subseteq A_\alpha$, every element of $F'$ lies in $[\alpha, \omega_1)$ and hence outside $D$. Now let $\beta \in \omega_1 \setminus E$ (so $\beta > \delta$), and consider $C = B_\beta \cup F \in \Sf(f)$. For every $p \in P$, $N_f(p)$ is disjoint from $M$ and $F$ (since $T_f(p) \cap A_\alpha = \emptyset$ and $M \cup F \subseteq A_\alpha$) and disjoint from $[\beta, \omega_1)$ (since $N_f(p) \subseteq [0, \delta]$ and $\beta > \delta$). Thus $N_f(p) \cap C = \emptyset$ for all $p \in P$, and since $F \subseteq C$, we get $C \in U$. Because $U \cap V = \emptyset$ and $F_\beta \subseteq B_\beta \subseteq C$, there must exist $p \in P_\beta$ and $i \in N_f(p) \cap C$. Since $T_f(p) \cap B_\beta = \emptyset$ and $N_f(p) \subseteq T_f(p)$, we cannot have $i \in B_\beta$; therefore $i \in F \setminus M = F'$.
+
+\emph{Claim 3: Extracting the probe $q$.}
+Construct by recursion on $n \in \N$ finite sets $F_n \subseteq \omega_1$ and countable sets $E_n \subseteq \omega_1$ as follows. Given $F_0, \dots, F_{n-1}$, the set
+\[
+  D_n \;=\; N \;\cup\; \bigcup_{m < n} \bigcup_{i \in F_m} \bigl(\{i\} \cup \mathrm{bad}(i)\bigr)
+\]
+is countable. Applying Claim~2 to $D_n$ yields a finite set $F_n \subseteq \omega_1 \setminus D_n$ and a countable set $E_n \subseteq \omega_1$ such that for every $\beta \in \omega_1 \setminus E_n$, some $p \in P_\beta$ meets $F_n$ in $N_f(p)$.
+
+Since $\bigcup_{n \in \N} E_n$ is countable, choose $\beta \in \omega_1 \setminus \bigcup_{n \in \N} E_n$. For each $n \in \N$, pick $p_n \in P_\beta$ and $y_n \in F_n \cap N_f(p_n)$. For all $m < n$, we have $y_n \in F_n \subseteq \omega_1 \setminus D_n$, so $y_n \notin \{y_m\} \cup \mathrm{bad}(y_m)$; in particular, the points $y_n$ ($n \in \N$) are pairwise distinct, and $y_n \notin N$ for all $n$.
+
+Because $P_\beta$ is finite, the pigeonhole principle gives a probe $q \in P_\beta$ such that the set $K = \{n \in \N : p_n = q\}$ is infinite. Then $T_f(q) \cap M = \emptyset$ and $T_f(q)$ is countable (as $q \in P_\beta$), and $\{y_n : n \in K\}$ is an infinite subset of $N_f(q)$. Picking any $m < n$ in $K$ gives $i = y_m \in N_f(q) \setminus N$ and $j = y_n \in N_f(q) \setminus \mathrm{bad}(i)$.
+\end{proof}
+
+\section{Countable hitting sets for uncountable probes}\label{sec:cover}
+
+We first record a standard set-theoretic splitting lemma on $\omega_1$.
+
+\begin{lemma}\label{lem:split-many}
+Let $\{P_\beta : \beta < \omega_1\}$ be a family of uncountable subsets of $\omega_1$. Then there exist pairwise disjoint subsets $S_\alpha \subseteq \omega_1$ ($\alpha < \omega_1$) such that $S_\alpha \cap P_\beta$ is uncountable for all $\alpha, \beta < \omega_1$.
+\end{lemma}
+
+\begin{proof}
+Fix a bijection $e : \omega_1 \to \omega_1 \times \omega_1 \times \omega_1$, writing $e(\tau) = (\alpha(\tau), \beta(\tau), \gamma(\tau))$. By transfinite recursion on $\tau < \omega_1$, choose $a(\tau) \in P_{\beta(\tau)} \setminus \{a(\sigma) : \sigma < \tau\}$ (possible since $P_{\beta(\tau)}$ is uncountable and $\{a(\sigma) : \sigma < \tau\}$ is countable). Then $a : \omega_1 \to \omega_1$ is injective. Set $S_\alpha = \{a(\tau) : \alpha(\tau) = \alpha\}$. The sets $S_\alpha$ are pairwise disjoint, and for every $\alpha, \beta < \omega_1$, the map $\gamma \mapsto a(e^{-1}(\alpha, \beta, \gamma))$ is an injection from $\omega_1$ into $S_\alpha \cap P_\beta$.
+\end{proof}
+
+\begin{lemma}[Local block extraction]\label{lem:local-block}
+Suppose $(\CL(X), \TW(d))$ is normal, $f : \omega_1 \to X$ is uniformly separated, $q$ is a probe in $X$, and $S \subseteq \omega_1$ is such that both $S \cap N_f(q)$ and $N_f(q) \setminus S$ are uncountable. Then there exists a block $(p, B)$ for $f$ such that $T_f(p) \subseteq T_f(q)$ and either:
+\begin{enumerate}[label=(\roman*)]
+  \item $B \subseteq S$ and $T_f(p) \setminus S$ is countable; or
+  \item $T_f(p)$ is countable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $M = \omega_1 \setminus T_f(q)$ and $R = S \setminus M = S \cap T_f(q)$. We check that $(M, R)$ is a split for $f$ (\cref{def:split}):
+\begin{itemize}
+  \item $R \supseteq S \cap N_f(q)$ is uncountable, and $R \cap M = \emptyset$;
+  \item $\omega_1 \setminus (M \cup R) = T_f(q) \setminus S \supseteq N_f(q) \setminus S$ is uncountable;
+  \item $q$ is a guard probe, since $T_f(q) \cap M = \emptyset$ and $N_f(q) \setminus R = N_f(q) \setminus S$ is uncountable.
+\end{itemize}
+We consider two cases:
+\begin{itemize}
+  \item If $(M, R)$ admits a large probe $p$, then $T_f(p) \cap M = \emptyset$ (so $T_f(p) \subseteq T_f(q)$), $T_f(p) \setminus S \subseteq T_f(p) \setminus R$ is countable, and $N_f(p)$ is uncountable. Since $N_f(p) \subseteq (N_f(p) \cap S) \cup (T_f(p) \setminus S)$, the set $N_f(p) \cap S$ is uncountable and hence infinite. Choosing any countably infinite subset $B \subseteq N_f(p) \cap S$ yields a block $(p, B)$ satisfying~(i).
+  \item If $(M, R)$ admits no large probe, apply \cref{prop:tails-test} (with $N = \emptyset$ and $\mathrm{bad} \equiv \emptyset$) to obtain a probe $p$ with $T_f(p) \cap M = \emptyset$ (so $T_f(p) \subseteq T_f(q)$), $T_f(p)$ countable, and $N_f(p)$ infinite. Setting $B = N_f(p)$ yields a block $(p, B)$ satisfying~(ii). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Countable hitting set theorem]\label{prop:cover}
+Suppose $(\CL(X), \TW(d))$ is normal, $f : \omega_1 \to X$ is uniformly separated, and $\{q_\beta : \beta < \omega_1\}$ is a family of probes in $X$ such that $N_f(q_\beta)$ is uncountable for every $\beta < \omega_1$. Then there exists a countable subset $N \subseteq \omega_1$ such that $N \cap T_f(q_\beta) \neq \emptyset$ for every $\beta < \omega_1$.
+\end{proposition}
+
+\begin{proof}
+Suppose towards a contradiction that for every countable $N \subseteq \omega_1$, there exists $\beta < \omega_1$ with $T_f(q_\beta) \cap N = \emptyset$. Apply \cref{lem:split-many} to $\{N_f(q_\beta) : \beta < \omega_1\}$ to obtain pairwise disjoint subsets $S_\alpha \subseteq \omega_1$ ($\alpha < \omega_1$) such that $S_\alpha \cap N_f(q_\beta)$ is uncountable for all $\alpha, \beta < \omega_1$.
+
+By transfinite recursion on $\alpha < \omega_1$, construct blocks $(p_\alpha, B_\alpha)$ for $f$ and countable subsets $E_\alpha \subseteq \omega_1$ as follows. Given $\{E_\gamma : \gamma < \alpha\}$, the union $N_\alpha = \bigcup_{\gamma < \alpha} E_\gamma$ is countable. By our contradiction hypothesis, choose $\beta < \omega_1$ with $T_f(q_\beta) \cap N_\alpha = \emptyset$. Picking any $\alpha' \neq \alpha$, we have $N_f(q_\beta) \setminus S_\alpha \supseteq S_{\alpha'} \cap N_f(q_\beta)$, so both $S_\alpha \cap N_f(q_\beta)$ and $N_f(q_\beta) \setminus S_\alpha$ are uncountable. By \cref{lem:local-block}, there exists a block $(p_\alpha, B_\alpha)$ with $T_f(p_\alpha) \subseteq T_f(q_\beta)$ (and hence $T_f(p_\alpha) \cap N_\alpha = \emptyset$) such that either:
+\begin{itemize}
+  \item \emph{(type I)} $B_\alpha \subseteq S_\alpha$ and $T_f(p_\alpha) \setminus S_\alpha$ is countable, in which case we set $E_\alpha = B_\alpha \cup (T_f(p_\alpha) \setminus S_\alpha)$; or
+  \item \emph{(type II)} $T_f(p_\alpha)$ is countable, in which case we set $E_\alpha = T_f(p_\alpha)$.
+\end{itemize}
+In both cases $E_\alpha$ is countable and $B_\alpha \subseteq E_\alpha$.
+
+By the pigeonhole principle, either $\{\alpha < \omega_1 : B_\alpha \subseteq S_\alpha\}$ or its complement is uncountable; choose an order-preserving injection $a : \omega_1 \to \omega_1$ whose image lies entirely in one of these two sets, and write $(p'_\xi, B'_\xi) = (p_{a(\xi)}, B_{a(\xi)})$ and $E'_\xi = E_{a(\xi)}$. Note that for $\xi < \eta < \omega_1$, we have $a(\xi) < a(\eta)$, so $T_f(p'_\eta) \cap E'_\xi = \emptyset$.
+
+We claim that $T_f(p'_\xi) \cap B'_\eta = \emptyset$ for all distinct $\xi, \eta < \omega_1$. Suppose $k \in T_f(p'_\xi) \cap B'_\eta$.
+\begin{itemize}
+  \item If $\xi > \eta$, then $k \in B'_\eta \subseteq E'_\eta$, contradicting $T_f(p'_\xi) \cap E'_\eta = \emptyset$.
+  \item If $\xi < \eta$, then $k \in B'_\eta \subseteq N_f(p'_\eta) \subseteq T_f(p'_\eta)$, so $k \notin E'_\xi$. This is impossible if $a(\xi)$ has type~II (since then $T_f(p'_\xi) = E'_\xi$). If $a(\xi)$ has type~I, then $B'_\xi \subseteq S_{a(\xi)}$, so by choice of $a$ we also have $B'_\eta \subseteq S_{a(\eta)}$. Since $k \in T_f(p'_\xi) \setminus E'_\xi$ and $T_f(p'_\xi) \setminus S_{a(\xi)} \subseteq E'_\xi$, we must have $k \in S_{a(\xi)}$, contradicting $S_{a(\xi)} \cap S_{a(\eta)} = \emptyset$.
+\end{itemize}
+Thus $T_f(p'_\xi) \cap B'_\eta = \emptyset$ for all $\xi \neq \eta$, contradicting \cref{prop:no-blocks}.
+\end{proof}
+
+\section{Transposing probes and points}\label{sec:transpose}
+
+Given a uniformly separated family $f : \omega_1 \to X$, a subset $C \subseteq \omega_1$, and $i \in \omega_1$, define the \emph{co-occurrence set}
+\[
+  \tog_f(C, i) \;=\; \bigl\{j \in C : \exists \text{ probe } p \text{ in } X \text{ with } T_f(p) \cap C \text{ countable and } i, j \in T_f(p)\bigr\}.
+\]
+
+\begin{lemma}[Transposition lemma]\label{lem:transpose}
+Suppose $(\CL(X), \TW(d))$ is normal and $f : \omega_1 \to X$ is a uniformly separated family. Then for every $C \subseteq \omega_1$, the set
+\[
+  E(C) \;=\; \{i \in C : \tog_f(C, i) \text{ is uncountable}\}
+\]
+is countable.
+\end{lemma}
+
+\begin{proof}
+For each pair of rationals $r < s$, define
+\[
+  \tog_{r, s}(C, i) \;=\; \bigl\{j \in C : \exists \text{ probe } p = (x, r, s) \text{ with } T_f(p) \cap C \text{ countable and } i, j \in N_f(p)\bigr\},
+\]
+and set $E_{r, s} = \{i \in C : \tog_{r, s}(C, i) \text{ is uncountable}\}$.
+
+\emph{Claim: $E_{r, s}$ is countable for every pair of rationals $r < s$.}
+Suppose towards a contradiction that $E_{r, s}$ is uncountable, and let $u : \omega_1 \to E_{r, s}$ be injective. Fix a bijection $e : \omega_1 \to \omega_1 \times \omega_1$, and write $\mathrm{task}(\tau) = u(\pi_1(e(\tau)))$ for $\tau < \omega_1$.
+
+By transfinite recursion on $\tau < \omega_1$, choose probes $p_\tau = (c_\tau, r, s)$ with $T_f(p_\tau) \cap C$ countable such that $\mathrm{task}(\tau) \in N_f(p_\tau)$ and there exists $k_\tau \in N_f(p_\tau) \cap C$ outside $\bigcup_{\sigma < \tau} (T_f(p_\sigma) \cap C)$. This is always possible because $\bigcup_{\sigma < \tau} (T_f(p_\sigma) \cap C)$ is countable while $\tog_{r, s}(C, \mathrm{task}(\tau))$ is uncountable.
+
+Now let $\sigma < \tau < \omega_1$. Since $k_\tau \in N_f(p_\tau)$, we have $d(c_\tau, f(k_\tau)) \le r$; since $k_\tau \in C$ and $k_\tau \notin T_f(p_\sigma) \cap C$, we have $k_\tau \notin T_f(p_\sigma)$, so $d(c_\sigma, f(k_\tau)) \ge s$. By the triangle inequality,
+\[
+  d(c_\tau, c_\sigma) \;\ge\; d(c_\sigma, f(k_\tau)) - d(c_\tau, f(k_\tau)) \;\ge\; s - r \;>\; 0.
+\]
+Hence $g : \omega_1 \to X$, defined by $g(\tau) = c_\tau$, is a uniformly separated family with separation $s - r > 0$.
+
+Now transpose the roles of centres and points: for each $\alpha < \omega_1$, define the probe $q_\alpha = (f(u(\alpha)), r, s)$. For every $\gamma < \omega_1$, let $\tau = e^{-1}(\alpha, \gamma)$; then $\mathrm{task}(\tau) = u(\alpha) \in N_f(p_\tau)$, so
+\[
+  d\bigl(f(u(\alpha)),\, g(\tau)\bigr) \;=\; d\bigl(c_\tau,\, f(u(\alpha))\bigr) \;\le\; r,
+\]
+meaning $\tau \in N_g(q_\alpha)$. Since $\gamma \mapsto e^{-1}(\alpha, \gamma)$ is injective, $N_g(q_\alpha)$ is uncountable for every $\alpha < \omega_1$.
+
+By \cref{prop:cover} applied to $g$ and $\{q_\alpha : \alpha < \omega_1\}$, there exists a countable subset $N \subseteq \omega_1$ such that for every $\alpha < \omega_1$ there is some $\tau \in N$ with $\tau \in T_g(q_\alpha)$, i.e., $d(c_\tau, f(u(\alpha))) = d(f(u(\alpha)), g(\tau)) < s$. This means $u(\alpha) \in T_f(p_\tau) \cap C$ for all $\alpha < \omega_1$. Therefore
+\[
+  u(\omega_1) \;\subseteq\; \bigcup_{\tau \in N} \bigl(T_f(p_\tau) \cap C\bigr),
+\]
+a countable union of countable sets, contradicting that $u$ is injective. This proves the claim.
+
+Finally, if $i \in C$ and $j \in \tog_f(C, i)$ is witnessed by a probe $p = (x, r_0, s)$, then $\max(d(x, f(i)), d(x, f(j))) < s$; choosing a rational $r \in \Q$ with $\max(d(x, f(i)), d(x, f(j))) < r < s$, the probe $(x, r, s)$ has the same outer trace $T_f(p)$ and satisfies $i, j \in N_f((x, r, s))$, so $j \in \tog_{r, s}(C, i)$. Thus $\tog_f(C, i) = \bigcup_{r < s \text{ in } \Q} \tog_{r, s}(C, i)$. Consequently $E(C) \subseteq \bigcup_{r < s \text{ in } \Q} E_{r, s}$, which is a countable union of countable sets and therefore countable.
+\end{proof}
+
+\begin{lemma}\label{lem:avoid-blocks}
+Suppose $(\CL(X), \TW(d))$ is normal and $f : \omega_1 \to X$ is uniformly separated. There cannot exist blocks $(p_\alpha, B_\alpha)$ ($\alpha < \omega_1$) for $f$ with the sets $B_\alpha$ pairwise disjoint such that $T_f(p_\alpha) \cap \bigcup_{\beta < \omega_1} B_\beta$ is countable for every $\alpha < \omega_1$.
+\end{lemma}
+
+\begin{proof}
+Suppose such blocks exist. Put $C = \bigcup_{\beta < \omega_1} B_\beta$, and let $E = E(C)$ be the set of all $i \in C$ for which $\tog_f(C, i)$ is uncountable; by \cref{lem:transpose}, $E$ is countable. Because the sets $B_\alpha$ ($\alpha < \omega_1$) are pairwise disjoint, any countable subset of $\omega_1$ meets at most countably many $B_\alpha$, so for every countable set $N \subseteq \omega_1$ there exists $\alpha < \omega_1$ with $B_\alpha \cap N = \emptyset$.
+
+By transfinite recursion on $\gamma < \omega_1$, choose indices $\alpha_\gamma < \omega_1$ such that $B_{\alpha_\gamma}$ is disjoint from
+\[
+  E \;\cup\; \bigcup_{\delta < \gamma} \bigcup_{k \in B_{\alpha_\delta}} \tog_f(C, k).
+\]
+This union is countable at each step $\gamma$ because every $B_{\alpha_\delta}$ ($\delta < \gamma$) is countable and disjoint from $E$ (so $\tog_f(C, k)$ is countable for every $k \in B_{\alpha_\delta}$).
+
+We claim that $T_f(p_{\alpha_\gamma}) \cap B_{\alpha_\delta} = \emptyset$ for all distinct $\gamma, \delta < \omega_1$. Suppose $y \in T_f(p_{\alpha_\gamma}) \cap B_{\alpha_\delta}$. Pick any $x \in B_{\alpha_\gamma} \subseteq N_f(p_{\alpha_\gamma}) \subseteq T_f(p_{\alpha_\gamma})$. Since $T_f(p_{\alpha_\gamma}) \cap C$ is countable and $x, y \in T_f(p_{\alpha_\gamma}) \cap C$, we have both $y \in \tog_f(C, x)$ and $x \in \tog_f(C, y)$. If $\gamma < \delta$, then $y \in B_{\alpha_\delta} \cap \tog_f(C, x)$ contradicts the choice of $\alpha_\delta$; if $\delta < \gamma$, then $x \in B_{\alpha_\gamma} \cap \tog_f(C, y)$ contradicts the choice of $\alpha_\gamma$.
+
+Therefore the blocks $(p_{\alpha_\gamma}, B_{\alpha_\gamma})$ ($\gamma < \omega_1$) satisfy $T_f(p_{\alpha_\gamma}) \cap B_{\alpha_\delta} = \emptyset$ for all $\gamma \neq \delta$, contradicting \cref{prop:no-blocks}.
+\end{proof}
+
+\begin{theorem}\label{thm:no-net}
+If $(\CL(X), \TW(d))$ is normal, then $(X, d)$ admits no uniformly separated family indexed by $\omega_1$.
+\end{theorem}
+
+\begin{proof}
+Suppose towards a contradiction that $f : \omega_1 \to X$ is a uniformly separated family. Apply \cref{lem:split-many} to the constant family $P_\beta = \omega_1$ to obtain pairwise disjoint uncountable subsets $S_\alpha \subseteq \omega_1$ ($\alpha < \omega_1$).
+
+We claim that for every $\alpha < \omega_1$, the pair $(\emptyset, S_\alpha)$ admits a large probe (\cref{def:split}). Fix $\alpha < \omega_1$. Picking any $\alpha' \neq \alpha$, we have $\omega_1 \setminus S_\alpha \supseteq S_{\alpha'}$, which is uncountable; thus $(\emptyset, S_\alpha)$ is a split for $f$ (with $M = \emptyset$). Suppose towards a contradiction that $(\emptyset, S_\alpha)$ admits no large probe. Set
+\[
+  E \;=\; \{k \in \omega_1 : \tog_f(\omega_1, k) \text{ is uncountable}\},
+\]
+which is countable by \cref{lem:transpose}, and define $\mathrm{bad}(k) = \emptyset$ for $k \in E$ and $\mathrm{bad}(k) = \tog_f(\omega_1, k)$ for $k \notin E$. Then $\mathrm{bad}(k)$ is countable for every $k < \omega_1$. Applying \cref{prop:tails-test} to $(\emptyset, S_\alpha)$, $E$, and $\mathrm{bad}$ yields a probe $p$ with $T_f(p)$ countable and points $x, y \in N_f(p) \subseteq T_f(p)$ such that $x \notin E$ and $y \notin \mathrm{bad}(x) = \tog_f(\omega_1, x)$. Yet $p$ itself has $T_f(p) \cap \omega_1 = T_f(p)$ countable and $x, y \in T_f(p)$, so $y \in \tog_f(\omega_1, x)$, a contradiction.
+
+Thus for every $\alpha < \omega_1$, there exists a probe $p_\alpha$ with $T_f(p_\alpha) \setminus S_\alpha$ countable and $N_f(p_\alpha)$ uncountable. Since $N_f(p_\alpha) \subseteq (N_f(p_\alpha) \cap S_\alpha) \cup (T_f(p_\alpha) \setminus S_\alpha)$, the set $N_f(p_\alpha) \cap S_\alpha$ is uncountable and hence infinite; choose a countably infinite subset $B_\alpha \subseteq N_f(p_\alpha) \cap S_\alpha$.
+
+Then $(p_\alpha, B_\alpha)$ ($\alpha < \omega_1$) are blocks for $f$ with the sets $B_\alpha \subseteq S_\alpha$ pairwise disjoint. Moreover, for each $\alpha < \omega_1$, every element of $T_f(p_\alpha) \cap \bigcup_{\beta < \omega_1} B_\beta$ either lies in $B_\alpha$ or lies in $B_\beta \subseteq S_\beta$ for some $\beta \neq \alpha$ and hence in $T_f(p_\alpha) \setminus S_\alpha$. Thus
+\[
+  T_f(p_\alpha) \cap \bigcup_{\beta < \omega_1} B_\beta \;\subseteq\; B_\alpha \cup \bigl(T_f(p_\alpha) \setminus S_\alpha\bigr),
+\]
+which is countable. This contradicts \cref{lem:avoid-blocks}.
+\end{proof}
+
+\section{Proof of the main theorem and corollaries}\label{sec:main-proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+\emph{(i) $\Rightarrow$ (ii).}
+Suppose $(\CL(X), \TW(d))$ is normal. By \cref{thm:no-net}, $(X, d)$ admits no uniformly separated family indexed by $\omega_1$. We claim that for every $r > 0$, there exists a countable subset $N_r \subseteq X$ such that every $x \in X$ lies at distance strictly less than $r$ from some point of $N_r$. Indeed, if no such countable $N_r$ existed, then transfinite recursion on $\alpha < \omega_1$ would select points $a(\alpha) \in X$ with $d(a(\alpha), a(\beta)) \ge r$ for all $\beta < \alpha$, producing a uniformly separated family $a : \omega_1 \to X$, a contradiction.
+
+For each $n \in \N$, choose a countable $(1/(n+1))$-net $N_n \subseteq X$. Then $D = \bigcup_{n \in \N} N_n$ is countable, and for every $x \in X$ and $\varepsilon > 0$, picking $n$ with $1/(n+1) < \varepsilon$ gives $y \in N_n \subseteq D$ with $d(x, y) < \varepsilon$. Thus $D$ is dense in $X$, so $X$ is separable.
+
+\emph{(ii) $\Rightarrow$ (iii).}
+Suppose $X$ has a countable dense subset $D$. Define $\varphi : \CL(X) \to \R^D$ by $\varphi(A) = (d(y, A))_{y \in D}$, where $\R^D$ carries the product topology. For any $A, B \in \CL(X)$, the functions $x \mapsto d(x, A)$ and $x \mapsto d(x, B)$ are continuous on $X$; if $\varphi(A) = \varphi(B)$, then they agree on the dense set $D$ and hence on all of $X$, whence $A = \{x \in X : d(x, A) = 0\} = \{x \in X : d(x, B) = 0\} = B$. Thus $\varphi$ is injective.
+
+Let $\tau_D$ be the weakest topology on $\CL(X)$ making $\varphi : \CL(X) \to \R^D$ continuous. Since each coordinate $A \mapsto d(y, A)$ ($y \in D$) is $\TW(d)$-continuous, we have $\tau_D \subseteq \TW(d)$. Conversely, fix any $x \in X$. By the triangle inequality, for every $y \in X$ and every $A \in \CL(X)$ we have $|d(x, A) - d(y, A)| \le d(x, y)$. Hence, for any $\varepsilon > 0$, choosing $y \in D$ with $d(x, y) < \varepsilon$ gives $\sup_{A \in \CL(X)} |d(x, A) - d(y, A)| < \varepsilon$. Thus $A \mapsto d(x, A)$ is a uniform limit of $\tau_D$-continuous functions on $\CL(X)$ and is therefore $\tau_D$-continuous. Since this holds for all $x \in X$, we obtain $\TW(d) \subseteq \tau_D$, and hence $\TW(d) = \tau_D$. Therefore $\varphi : (\CL(X), \TW(d)) \to \R^D$ is a topological embedding. Because $D$ is countable, $\R^D$ is metrizable, and hence $(\CL(X), \TW(d))$ is metrizable.
+
+\emph{(iii) $\Rightarrow$ (i).}
+Every metrizable space is normal.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:uniformly-discrete}]
+This follows immediately from \cref{thm:main} by contraposition: if $(X, d)$ is non-separable, then $(\CL(X), \TW(d))$ cannot be normal.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Beer1993}
+G.\ Beer, \emph{Topologies on Closed and Closed Convex Sets}, Mathematics and Its Applications, vol.~268, Kluwer Academic Publishers, Dordrecht, 1993.
+
+\bibitem{Cao2017}
+J.\ Cao, \emph{Three open problems on the Wijsman topology}, Questions Answers Gen.\ Topology \textbf{35} (2017), no.~1, 49--58; \href{https://arxiv.org/abs/1609.03119}{arXiv:1609.03119}.
+
+\bibitem{CJ2014}
+J.\ Cao and H.\ J.\ K.\ Junnila, \emph{Hereditarily normal Wijsman hyperspaces are metrizable}, Topology Appl.\ \textbf{169} (2014), 148--155; \href{https://arxiv.org/abs/1211.0043}{arXiv:1211.0043}.
+
+\bibitem{DMM1998}
+G.\ Di Maio and E.\ Meccariello, \emph{Wijsman topology}, in \emph{Recent Progress in Function Spaces} (G.\ Di Maio and \v{L}.\ Hol\'a, eds.), Quad.\ Mat., vol.~3, Dept.\ Math., Seconda Univ.\ Napoli, Caserta, 1998, pp.~55--91.
+
+\bibitem{HGS2015}
+R.\ Hern\'andez-Guti\'errez and P.\ J.\ Szeptycki, \emph{Wijsman hyperspaces of non-separable metric spaces}, Fund.\ Math.\ \textbf{228} (2015), no.~1, 63--79; \href{https://arxiv.org/abs/1312.1705}{arXiv:1312.1705}.
+
+\bibitem{HN2013}
+\v{L}.\ Hol\'a and B.\ Novotn\'y, \emph{On normality of the Wijsman topology}, Ann.\ Mat.\ Pura Appl.\ (4) \textbf{192} (2013), no.~3, 349--359; \href{https://arxiv.org/abs/1106.4676}{arXiv:1106.4676}.
+
+\bibitem{Jones1937}
+F.\ B.\ Jones, \emph{Concerning normal and completely normal spaces}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{43} (1937), no.~10, 671--677.
+
+\bibitem{LL1987}
+A.\ Lechicki and S.\ Levi, \emph{Wijsman convergence in the hyperspace of a metric space}, Boll.\ Un.\ Mat.\ Ital.\ B (7) \textbf{1} (1987), no.~2, 439--452.
+
+\bibitem{Wijsman1966}
+R.\ A.\ Wijsman, \emph{Convergence of sequences of convex sets, cones and functions.\ II}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{123} (1966), no.~1, 32--45.
+\end{thebibliography}
+
+\end{document}

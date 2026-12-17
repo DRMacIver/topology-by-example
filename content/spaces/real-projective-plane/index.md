@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.RealProjectivePlane.nontrivial}
 lean:
   type: TopologyByExample.RealProjectivePlane
-  module: TopologyByExample.Spaces.CWComplexes.Bundle01
+  module: TopologyByExample.Spaces.RealProjectivePlane
 forms:
   subject: the real projective plane
 ---
@@ -37,6 +37,6 @@ $v_j w_i = v_i w_j$ for every $j$, so $v = (v_i / w_i) w$ and $[v] = [w]$.
 ## Description
 
 The real projective plane is [compact](compact.md), [metrizable](metrizable.md),
-[path connected](path-connected.md), [locally arc connected](locally-arc-connected.md) and
+[path connected](path-connected.md), [locally injectively path connected](locally-injectively-path-connected.md) and
 [infinite](finite.md). It is the
 [quotient of the sphere by the identification of antipodal points](results/sphere-quotient.md).

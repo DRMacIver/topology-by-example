@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OmegaOneTopNoetherian
-  module: TopologyByExample.Spaces.DomainTheory.Bundle04
+  module: TopologyByExample.Spaces.LeafBundle007
 forms:
   subject: the space of countable ordinals with an upper-ray endpoint
 ---

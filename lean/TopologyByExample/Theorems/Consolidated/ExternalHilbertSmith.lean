@@ -5,14 +5,9 @@ Authors: A. Dabrowski, Lucas Wiman
 -/
 module
 
-public import HSFormal.Cubical.Part04
-public import HSFormal.LTheory.Part11
-public import HSFormal.LTheory.Part09
-public import HSFormal.LTheory.Part07
-public import HSFormal.LTheory.Part08
-public import HSFormal.LTheory.Part06
-public import HSFormal.Core.Part06
-public import HSFormal.Newman.All
+public import HSFormal.Layer117
+public import HSFormal.Layer115
+public import HSFormal.Layer113
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.ExternalHilbertSmith`

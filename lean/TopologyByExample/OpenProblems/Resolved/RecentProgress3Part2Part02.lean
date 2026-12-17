@@ -11,15 +11,15 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.SetTheory.Ordinal.Basic
 import Mathlib.Topology.Baire.LocallyCompactRegular
 import Mathlib.Topology.MetricSpace.PiNat
-public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GammaSets
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart03
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer007
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer003
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part2
 import all TopologyByExample.OpenProblems.Resolved.RecentProgress3Part2
-public import TopologyByExample.Theorems.Polish.Bundle01
-public import TopologyByExample.Theorems.Consolidated.GeneralPart08
+public import TopologyByExample.Theorems.SparseTwin004
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer015
 public import TopologyByExample.Theorems.Consolidated.TbeOp0752
 
 /-!

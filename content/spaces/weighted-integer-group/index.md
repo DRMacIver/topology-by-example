@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.WeightedIntegerGroup.Space
-  module: TopologyByExample.Spaces.General.Bundle25
+  module: TopologyByExample.Spaces.QuasicomponentPairs
 forms:
   subject: the group of integer vectors with real weights
 ---

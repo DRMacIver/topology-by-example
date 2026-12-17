@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.CantorCubeTwoToC.nontrivial
 lean:
   type: TopologyByExample.CantorCubeTwoToC.Space
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle06
+  module: TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 forms:
   subject: the Cantor cube of weight $2^{\mathfrak{c}}$
 ---

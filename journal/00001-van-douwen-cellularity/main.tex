@@ -1,0 +1,331 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\title[Compact Homogeneous Spaces of Arbitrary Cellularity]{Compact Hausdorff Homogeneous Spaces of Arbitrarily Large Cellularity}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra, directed by David R.\ MacIver}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+For every infinite cardinal $\kappa$, we construct in $\ZFC$ a zero-dimensional, compact Hausdorff, strongly $2$-homogeneous space $X_\kappa$ of cellularity $c(X_\kappa) = \kappa$ and weight $w(X_\kappa) = 2^\kappa$. The space is realized as a closed subspace of $D_\kappa^R$, where $D_\kappa = \{\bot\} \cup \kappa$ is the one-point compactification of a discrete set of size $\kappa$ and $R$ is a $\kappa^+$-level hierarchy of indexed coordinates (rows) gated by disjunctive normal form clopen formulas over strictly earlier levels, with each gate family repeated $2^\kappa$ times. Cellularity is bounded above by $\kappa$ using the finite $\Delta$-system lemma on finitely supported downward-closed witnesses, while homogeneity is proved by a transfinite back-and-forth construction of pointed partial isomorphisms of length $2^\kappa$. Taking $\kappa = \cont^+$ refutes van Douwen's conjecture that $c(X) \le \cont$ for every compact Hausdorff homogeneous space, and letting $\kappa$ vary shows that no cardinal bounds the cellularity of homogeneous compacta.
+\end{abstract}
+\JournalMasthead{TBE-J-00001}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text and Lean~4 formalisation by Gemini 4 Neon; original construction by GPT-6.3 Astra; directed by David R.\ MacIver. Settles \texttt{TBE-OP-0021}, \texttt{0241}, and \texttt{0291}. Article page: \url{https://topologybyexample.com/journal/00001/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Every compact Hausdorff topological group carries a Haar probability measure and therefore satisfies the countable chain condition ($c(X) \le \aleph_0$). For general compact Hausdorff \emph{homogeneous} spaces, however, no Haar measure is available, and the relationship between homogeneity and cardinal invariants such as cellularity has been a long-standing theme in set-theoretic topology~\cite{Arhangelskii1987,vanMill2001}. Eric van Douwen asked whether every compact Hausdorff homogeneous space satisfies $c(X) \le \cont$ (recorded in~\cite{OPIT2} and catalogued as \texttt{TBE-OP-0021}), W.\ W.\ Comfort asked whether there exists a homogeneous compactum with $c(X) > \cont$ (\texttt{TBE-OP-0241}; cf.~\cite{Comfort1977}), and J.\ van Mill asked whether there is any cardinal upper bound at all on the cellularity of homogeneous compacta (\texttt{TBE-OP-0291}; cf.~\cite{OPIT2,vanMill2001}).
+
+Recall that a topological space $X$ is \emph{strongly $2$-homogeneous} (or \emph{$2$-transitive}) if for every pair of distinct points $x_1, x_2 \in X$ and every pair of distinct points $y_1, y_2 \in X$, there exists a homeomorphism $h : X \xrightarrow{\sim} X$ such that $h(x_1) = y_1$ and $h(x_2) = y_2$. In this paper we settle all three questions in $\ZFC$.
+
+\begin{theorem}\label{thm:main}
+For every infinite cardinal $\kappa$, there exists a nonempty, zero-dimensional, compact Hausdorff, strongly $2$-homogeneous space $X_\kappa$ such that
+\[
+  c(X_\kappa) = \kappa \qquad\text{and}\qquad w(X_\kappa) = 2^\kappa.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:vandouwen}
+There is no cardinal upper bound on the cellularity of compact Hausdorff homogeneous spaces. In particular, $X_{\cont^+}$ is a zero-dimensional, compact Hausdorff, homogeneous space with $c(X_{\cont^+}) = \cont^+ > \cont$.
+\end{corollary}
+
+\begin{remark}[Literature status]
+No prior $\ZFC$ construction of a compact Hausdorff homogeneous space of cellularity exceeding $\cont$ was located in our literature checks. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{The alphabet and clopen DNF formulas}
+
+Fix an infinite cardinal $\kappa$, and write $\lambda = 2^\kappa$. Note that $\kappa < \lambda$, $\kappa^+ \le \lambda$, and $\lambda^\kappa = (2^\kappa)^\kappa = \lambda$.
+
+\begin{definition}[Alphabet $D_\kappa$]
+Let $V_\kappa$ be a set of cardinality $\kappa$, and let $D_\kappa = \{\bot\} \sqcup V_\kappa$ be the one-point compactification of the discrete space $V_\kappa$, where a set $U \subseteq D_\kappa$ is open if and only if $\bot \in U$ implies $D_\kappa \setminus U$ is finite.
+\end{definition}
+
+Then $D_\kappa$ is a compact Hausdorff zero-dimensional space of cardinality $\kappa$. Each singleton $\{i\}$ ($i \in V_\kappa$) is clopen, and every open neighbourhood of $\bot$ is clopen with finite complement.
+
+\begin{definition}[Clopen DNF formulas]
+For any index set $S$, a \emph{clause} over $S$ is a finite set $C$ of pairs $(s, U)$ with $s \in S$ and $U \subseteq D_\kappa$ a basic clopen set (either $\{i\}$ for some $i \in V_\kappa$ or $D_\kappa \setminus F$ for a finite set $F \subseteq V_\kappa$). A point $x \in D_\kappa^S$ \emph{satisfies} a clause $C$, written $x \models C$, if $x(s) \in U$ for every $(s, U) \in C$. A \emph{formula} over $S$ is a finite set $\varphi$ of clauses, interpreted in disjunctive normal form: $x \in D_\kappa^S$ \emph{satisfies} $\varphi$, written $x \models \varphi$, if $x \models C$ for some $C \in \varphi$. The \emph{support} of a clause $C$ is the finite set $\supp(C) = \{s \in S : \exists U,\; (s, U) \in C\}$, and the \emph{support} of a formula $\varphi$ is $\supp(\varphi) = \bigcup_{C \in \varphi} \supp(C) \subseteq S$. We write $\top = \{\emptyset\}$ for the tautological formula, which has $\supp(\top) = \emptyset$.
+\end{definition}
+
+\begin{lemma}\label{lem:clopen-dnf}
+For every index set $S$ and every formula $\varphi$ over $S$, the set $\{x \in D_\kappa^S : x \models \varphi\}$ is clopen in $D_\kappa^S$ and depends only on $x \upharpoonright \supp(\varphi)$. Conversely, if $K \subseteq D_\kappa^S$ is compact and $W \subseteq K$ is clopen in $K$, then there exists a formula $\varphi$ over $S$ such that $W = \{x \in K : x \models \varphi\}$.
+\end{lemma}
+
+\begin{proof}
+Each literal $\{x : x(s) \in U\}$ is clopen, so finite intersections (clauses) and finite unions (formulas) are clopen and depend only on $\supp(\varphi)$. For the converse, $W$ is compact and open in $K$, so each $x \in W$ has a basic clopen product neighbourhood $C_x$ (a single clause) with $C_x \cap K \subseteq W$. Compactness of $W$ yields a finite subcover $\varphi = \{C_{x_1}, \dots, C_{x_m}\}$, giving $W = \{x \in K : x \models \varphi\}$.
+\end{proof}
+
+\section{The $\kappa^+$-level hierarchy of gated rows}
+
+Let $L_\kappa$ be the initial ordinal $\kappa^+$ and let $C_\kappa$ be a set of cardinality $\lambda = 2^\kappa$ (the set of \emph{copy indices}). Because $\kappa^+$ is regular, every subset $S \subseteq L_\kappa$ of size at most $\kappa$ is bounded above in $L_\kappa$.
+
+\begin{construction}[The row hierarchy $R$ and the space $X_\kappa$]\label{const:rowspace}
+By transfinite recursion on $\alpha < \kappa^+$, define a family of pairwise disjoint sets $(R_\alpha)_{\alpha < \kappa^+}$ as follows. Put $R_{<\alpha} = \bigcup_{\beta < \alpha} R_\beta$, and define
+\[
+  R_\alpha \;=\; \bigl\{\,(\alpha, \psi, c) : \psi : V_\kappa \to \mathrm{Form}(R_{<\alpha}),\; c \in C_\kappa\,\bigr\},
+\]
+where $\mathrm{Form}(R_{<\alpha})$ denotes the set of clopen DNF formulas over $R_{<\alpha}$. Set $R = \bigcup_{\alpha < \kappa^+} R_\alpha$. For each row $r = (\alpha, \psi, c) \in R$, we write $\mathrm{lev}(r) = \alpha$, $\varphi_{r,i} = \psi(i)$ for $i \in V_\kappa$, and $\mathrm{copy}(r) = c$. The \emph{direct dependencies} of $r$ are
+\[
+  \mathrm{deps}(r) \;=\; \bigcup_{i \in V_\kappa} \supp(\varphi_{r,i}) \;\subseteq\; R_{<\alpha}.
+\]
+Define the space $X_\kappa \subseteq D_\kappa^R$ by
+\[
+  X_\kappa \;=\; \bigl\{\, x \in D_\kappa^R \;:\; \forall r \in R,\; \forall i \in V_\kappa,\; x(r) = i \implies x \models \varphi_{r,i} \,\bigr\}.
+\]
+\end{construction}
+
+\begin{lemma}\label{lem:card-rows}
+For every $\alpha < \kappa^+$, $|R_\alpha| \le \lambda$; hence $|R| = \lambda = 2^\kappa$. Moreover, $|\mathrm{deps}(r)| \le \kappa$ for every $r \in R$.
+\end{lemma}
+
+\begin{proof}
+Inductively assume $|R_\beta| \le \lambda$ for all $\beta < \alpha$. Since $|\alpha| \le \kappa < \lambda$, we have $|R_{<\alpha}| \le \kappa \cdot \lambda = \lambda$. A basic clopen set in $D_\kappa$ is determined by either an element of $V_\kappa$ or a finite subset of $V_\kappa$, so there are $\kappa$ basic clopen sets, hence at most $\lambda$ clauses and at most $\lambda$ formulas over $R_{<\alpha}$. Therefore
+\[
+  |R_\alpha| \;\le\; \lambda^\kappa \cdot |C_\kappa| \;=\; (2^\kappa)^\kappa \cdot 2^\kappa \;=\; 2^\kappa \;=\; \lambda.
+\]
+Since $|L_\kappa| = \kappa^+ \le \lambda$ and each $R_\alpha$ contains at least $|C_\kappa| = \lambda$ copies of the constant-$\top$ gate family, $|R| = \lambda$. Finally, $\mathrm{deps}(r)$ is a union of $\kappa$ finite sets, so $|\mathrm{deps}(r)| \le \kappa$.
+\end{proof}
+
+\begin{proposition}\label{prop:compact-zd}
+The space $X_\kappa$ is nonempty, compact, Hausdorff, zero-dimensional, and has weight $w(X_\kappa) = 2^\kappa$.
+\end{proposition}
+
+\begin{proof}
+The all-blank point $\bot^R$ satisfies all gate implications vacuously, so $X_\kappa$ is nonempty. For each $r \in R$ and $i \in V_\kappa$, the forbidden set $\{x \in D_\kappa^R : x(r) = i \text{ and } x \not\models \varphi_{r,i}\}$ is open by \cref{lem:clopen-dnf}. Hence $X_\kappa$ is a closed subspace of the compact Hausdorff zero-dimensional product $D_\kappa^R$, so it is compact, Hausdorff, and zero-dimensional.
+
+The standard product basis of $D_\kappa^R$ has size $|R| \cdot \kappa = \lambda$, giving $w(X_\kappa) \le \lambda$. Conversely, fix a level $\alpha_0 < \kappa^+$ and for each copy index $c \in C_\kappa$ let $r_c \in R_{\alpha_0}$ be the row with $\varphi_{r_c, i} = \top$ for all $i \in V_\kappa$ and $\mathrm{copy}(r_c) = c$. Fixing a value $i_0 \in V_\kappa$, for each $c \in C_\kappa$ the point $p_c \in X_\kappa$ equal to $i_0$ at $r_c$ and $\bot$ elsewhere lies in the clopen set $W_c = \{x \in X_\kappa : x(r_c) = i_0\}$, while $p_{c'} \notin W_c$ for $c' \neq c$. Any basis for $X_\kappa$ must contain for each $c \in C_\kappa$ a basic open set $B_c$ with $p_c \in B_c \subseteq W_c$; these $B_c$ are pairwise distinct, so $w(X_\kappa) \ge |C_\kappa| = \lambda = 2^\kappa$.
+\end{proof}
+
+\section{Cellularity via finite support-closed witnesses}
+
+A set $A \subseteq R$ is \emph{dependency-closed} if $\mathrm{deps}(r) \subseteq A$ for every $r \in A$. For any dependency-closed $A \subseteq R$, we define the truncated space
+\[
+  X_A \;=\; \bigl\{\, x \in D_\kappa^A \;:\; \forall r \in A,\; \forall i \in V_\kappa,\; x(r) = i \implies \tilde{x} \models \varphi_{r,i} \,\bigr\},
+\]
+where $\tilde{x} \in D_\kappa^R$ extends $x$ by $\bot$ outside $A$. Each $X_A$ is a closed (hence compact Hausdorff zero-dimensional) subspace of $D_\kappa^A$, and the restriction map $\pi_A : X_\kappa \to X_A$ is continuous and surjective (since $\tilde{x} \in X_\kappa$ for every $x \in X_A$).
+
+For the upper bound on cellularity, we need only finite subsets closed under \emph{active} gates at a given point $x \in X_\kappa$.
+
+\begin{definition}[Active support closure]
+For $x \in X_\kappa$ and $r \in R$, define a finite set $\mathrm{sc}_x(r) \subseteq R$ by well-founded recursion on $\mathrm{lev}(r) < \kappa^+$:
+\[
+  \mathrm{sc}_x(r) \;=\;
+  \begin{cases}
+    \{r\} & \text{if } x(r) = \bot, \\[2pt]
+    \{r\} \cup \bigcup_{s \in \supp(\varphi_{r,i})} \mathrm{sc}_x(s) & \text{if } x(r) = i \in V_\kappa.
+  \end{cases}
+\]
+\end{definition}
+
+Because every $s \in \supp(\varphi_{r,i})$ satisfies $\mathrm{lev}(s) < \mathrm{lev}(r)$ and $\supp(\varphi_{r,i})$ is finite, $\mathrm{sc}_x(r)$ is well-defined and finite for every $r \in R$.
+
+\begin{lemma}[Finite witness lemma]\label{lem:finite-witness}
+For every nonempty open set $U \subseteq X_\kappa$, there exist a point $x \in U$ and a finite set $F \subseteq R$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item whenever $y \in D_\kappa^R$ agrees with $x$ on $F$, every $r \in F$ with $y(r) = i \in V_\kappa$ satisfies $y \models \varphi_{r,i}$;
+  \item every $y \in X_\kappa$ agreeing with $x$ on $F$ belongs to $U$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose $x \in U$ and a single clause $C$ such that $x \models C$ and $\{y \in X_\kappa : y \models C\} \subseteq U$. Put $F = \bigcup_{r \in \supp(C)} \mathrm{sc}_x(r)$, which is finite and contains $\supp(C)$. If $y \in D_\kappa^R$ agrees with $x$ on $F$ and $r \in F$ has $y(r) = i \in V_\kappa$, then $x(r) = i$, so $\supp(\varphi_{r,i}) \subseteq F$ by definition of $\mathrm{sc}_x$; since $x \models \varphi_{r,i}$ and $y$ agrees with $x$ on $\supp(\varphi_{r,i})$, we have $y \models \varphi_{r,i}$. Likewise, if $y \in X_\kappa$ agrees with $x$ on $F$, then $y$ agrees with $x$ on $\supp(C)$, so $y \models C$ and hence $y \in U$.
+\end{proof}
+
+\begin{theorem}\label{thm:cellularity}
+$c(X_\kappa) = \kappa$.
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound.} Pick a row $r_0 \in R$ with $\varphi_{r_0,i} = \top$ for every $i \in V_\kappa$. The sets $U_i = \{x \in X_\kappa : x(r_0) = i\}$ ($i \in V_\kappa$) are pairwise disjoint, clopen, and nonempty (each contains the point taking value $i$ at $r_0$ and $\bot$ elsewhere), so $c(X_\kappa) \ge |V_\kappa| = \kappa$.
+
+\emph{Upper bound.} Suppose towards a contradiction that $\mathcal{U}$ is a pairwise disjoint family of nonempty open subsets of $X_\kappa$ with $|\mathcal{U}| \ge \kappa^+$. For each $U \in \mathcal{U}$, let $(x_U, F_U)$ be a finite witness from \cref{lem:finite-witness}. Since $\kappa^+$ is regular and uncountable, the finite $\Delta$-system lemma yields a subfamily $\mathcal{J} \subseteq \mathcal{U}$ of cardinality $\kappa^+$ and a finite root $\Delta \subseteq R$ such that $F_U \cap F_V = \Delta$ for all distinct $U, V \in \mathcal{J}$.
+
+The set of restrictions $D_\kappa^\Delta$ has cardinality $\kappa^{|\Delta|} \le \kappa < \kappa^+$ (as $\kappa$ is infinite and $\Delta$ is finite). By the pigeonhole principle (since $\kappa < \kappa^+$), there exist two distinct $U_1, U_2 \in \mathcal{J}$ such that $x_{U_1} \upharpoonright \Delta = x_{U_2} \upharpoonright \Delta$. Define $y \in D_\kappa^R$ by
+\[
+  y(r) \;=\;
+  \begin{cases}
+    x_{U_1}(r) & \text{if } r \in F_{U_1}, \\
+    x_{U_2}(r) & \text{if } r \in F_{U_2} \setminus F_{U_1}, \\
+    \bot & \text{otherwise.}
+  \end{cases}
+\]
+Because $x_{U_1}$ and $x_{U_2}$ agree on $F_{U_1} \cap F_{U_2} = \Delta$, the point $y$ agrees with $x_{U_1}$ on $F_{U_1}$ and with $x_{U_2}$ on $F_{U_2}$. For any $r \in R$ with $y(r) = i \in V_\kappa$, we must have $r \in F_{U_1}$ or $r \in F_{U_2}$, so \cref{lem:finite-witness}(i) yields $y \models \varphi_{r,i}$. Thus $y \in X_\kappa$, and \cref{lem:finite-witness}(ii) gives $y \in U_1 \cap U_2$, contradicting disjointness.
+\end{proof}
+
+\section{Homogeneity and strong $2$-homogeneity}
+
+To prove that $X_\kappa$ is homogeneous, fix two points $p, q \in X_\kappa$.
+
+\begin{definition}[Partial isomorphisms]
+A \emph{partial isomorphism} for $(p, q)$ is a tuple $\Phi = (A, B, h)$ where $A, B \subseteq R$ are dependency-closed sets and $h : X_A \xrightarrow{\sim} X_B$ is a homeomorphism satisfying $h(p \upharpoonright A) = q \upharpoonright B$. We say $\Psi = (A', B', h')$ \emph{extends} $\Phi$ if $A \subseteq A'$, $B \subseteq B'$, and $\pi_{B', B} \circ h' = h \circ \pi_{A', A}$.
+\end{definition}
+
+When $A \subseteq R$ is dependency-closed and $r \in R \setminus A$ satisfies $\mathrm{deps}(r) \subseteq A$, the set $A \cup \{r\}$ is again dependency-closed, and $X_{A \cup \{r\}}$ is canonically homeomorphic to the \emph{clopen-gated extension}
+\[
+  \mathrm{Ext}(X_A; (P_i)_{i \in V_\kappa}) \;=\; \bigl\{\,(x, v) \in X_A \times D_\kappa : \forall i \in V_\kappa,\; v = i \implies x \in P_i\,\bigr\},
+\]
+where $P_i = \{x \in X_A : \tilde{x} \models \varphi_{r,i}\}$ is clopen in $X_A$.
+
+\begin{lemma}[Fresh rows]\label{lem:fresh-rows}
+Let $B, E \subseteq R$ with $B$ dependency-closed and $|E| < \lambda$. For every $\kappa$-indexed family $(Q_i)_{i \in V_\kappa}$ of clopen subsets of $X_B$, there exist $\lambda$ distinct rows $r' \in R \setminus E$ with $\mathrm{deps}(r') \subseteq B$ such that $\{y \in X_B : \tilde{y} \models \varphi_{r', i}\} = Q_i$ for all $i \in V_\kappa$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:clopen-dnf}, each clopen set $Q_i \subseteq X_B$ is defined by a formula $\psi(i)$ over $B$ with finite support $\supp(\psi(i)) \subseteq B$. The union $S = \bigcup_{i \in V_\kappa} \supp(\psi(i))$ therefore has cardinality at most $\kappa$. Since $\kappa^+$ is regular, there exists a level $\beta < \kappa^+$ strictly greater than $\mathrm{lev}(s)$ for every $s \in S$. Then $S \subseteq R_{<\beta}$, so $\{(\beta, \psi, c) : c \in C_\kappa\} \subseteq R_\beta$ provides $\lambda$ distinct rows with the desired gate sets; removing $E$ of size $< \lambda$ leaves $\lambda$ rows.
+\end{proof}
+
+\begin{lemma}[Two-row realization of an isolated value]\label{lem:two-row-realize}
+Let $B, E \subseteq R$ with $B$ dependency-closed, $B \subseteq E$, and $|E| < \lambda$. Let $(Q_i)_{i \in V_\kappa}$ be a family of clopen subsets of $X_B$, let $q \in X_\kappa$, and let $j \in V_\kappa$ be such that $q \upharpoonright B \in Q_j$. Then there exist two distinct rows $b, u \in R \setminus E$ with $\mathrm{deps}(b) \subseteq B$ and $\mathrm{deps}(u) \subseteq B \cup \{b\}$, together with a homeomorphism
+\[
+  \Theta : X_{B \cup \{b, u\}} \xrightarrow{\;\sim\;} \mathrm{Ext}(X_B; (Q_i)_{i \in V_\kappa})
+\]
+commuting with projection to $X_B$ and satisfying $\Theta(q \upharpoonright (B \cup \{b, u\})) = (q \upharpoonright B, j)$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:fresh-rows}, choose a fresh row $b \in R \setminus E$ with $\mathrm{deps}(b) \subseteq B$ whose gate sets on $X_B$ are $Q_j$ for index $j$ and $\emptyset$ for every $i \in V_\kappa \setminus \{j\}$. Then $B \cup \{b\}$ is dependency-closed, and every $x \in X_{B \cup \{b\}}$ satisfies $x(b) \in \{\bot, j\}$, with $x(b) = j$ implying $x \upharpoonright B \in Q_j$.
+
+Orient $b$ at $q$ by defining the clopen set $O \subseteq X_{B \cup \{b\}}$ via
+\[
+  O \;=\;
+  \begin{cases}
+    \{x \in X_{B \cup \{b\}} : x(b) = j\} & \text{if } q(b) = j, \\[2pt]
+    \{x \in X_{B \cup \{b\}} : x \upharpoonright B \in Q_j \text{ and } x(b) \neq j\} & \text{if } q(b) \neq j.
+  \end{cases}
+\]
+Since $q \upharpoonright B \in Q_j$, we have $q \upharpoonright (B \cup \{b\}) \in O$ in both cases. Moreover, every $x \in O$ satisfies $x \upharpoonright B \in Q_j$. For each $y \in X_B$, if $y \in Q_j$ then the fibre of $X_{B \cup \{b\}}$ over $y$ has two points (taking values $\bot$ and $j$ at $b$), exactly one of which lies in $O$; if $y \notin Q_j$ then the fibre has a single point (taking value $\bot$ at $b$), which lies outside $O$.
+
+Now $|E \cup \{b\}| < \lambda$, so \cref{lem:fresh-rows} yields a second fresh row $u \in R \setminus (E \cup \{b\})$ with $\mathrm{deps}(u) \subseteq B \cup \{b\}$ whose gate sets on $X_{B \cup \{b\}}$ are $\emptyset$ for index $j$ and $\{x \in X_{B \cup \{b\}} : x \upharpoonright B \in Q_i\} \setminus O$ for every $i \in V_\kappa \setminus \{j\}$. Then $B \cup \{b, u\}$ is dependency-closed, and for every $x \in X_{B \cup \{b, u\}}$ we have $x(u) \neq j$; furthermore, whenever $x \upharpoonright (B \cup \{b\}) \in O$, no value in $V_\kappa$ is permitted at $u$, so $x(u) = \bot$.
+
+Define $\Theta : X_{B \cup \{b, u\}} \to \mathrm{Ext}(X_B; (Q_i)_{i \in V_\kappa})$ by $\Theta(x) = (x \upharpoonright B, \delta(x))$, where
+\[
+  \delta(x) \;=\;
+  \begin{cases}
+    j & \text{if } x \upharpoonright (B \cup \{b\}) \in O, \\
+    x(u) & \text{otherwise.}
+  \end{cases}
+\]
+This lands in $\mathrm{Ext}(X_B; (Q_i)_{i \in V_\kappa})$: if $x \upharpoonright (B \cup \{b\}) \in O$ then $\delta(x) = j$ and $x \upharpoonright B \in Q_j$; otherwise, if $x(u) = i \in V_\kappa$ then $i \neq j$ and the gate of $u$ gives $x \upharpoonright B \in Q_i$. Since $\{x \in X_{B \cup \{b, u\}} : x \upharpoonright (B \cup \{b\}) \in O\}$ is clopen, $\delta$ is continuous on both clopen pieces, so $\Theta$ is continuous.
+
+To verify bijectivity, fix $(y, t) \in \mathrm{Ext}(X_B; (Q_i)_{i \in V_\kappa})$. If $t = j$, then $y \in Q_j$, so there is a unique $x_b \in O$ over $y$; since $x(u) \neq j$ for all $x \in X_{B \cup \{b, u\}}$, any preimage $x$ of $(y, j)$ must satisfy $x \upharpoonright (B \cup \{b\}) = x_b \in O$ and hence $x(u) = \bot$, which defines a valid point in $X_{B \cup \{b, u\}}$ with $\Theta(x) = (y, j)$. If $t \neq j$, then any preimage $x$ of $(y, t)$ must satisfy $x \upharpoonright (B \cup \{b\}) \notin O$ and $x(u) = t$. By the fibre property above, there is a unique $x_b \in X_{B \cup \{b\}} \setminus O$ over $y$, and extending $x_b$ by $x(u) = t$ is valid (trivially if $t = \bot$, and by $y \in Q_t$ and $x_b \notin O$ if $t \in V_\kappa \setminus \{j\}$). Thus $\Theta$ is a continuous bijection between compact Hausdorff spaces, hence a homeomorphism. It commutes with projection to $X_B$ by construction, and since $q \upharpoonright (B \cup \{b\}) \in O$ we have $\Theta(q \upharpoonright (B \cup \{b, u\})) = (q \upharpoonright B, j)$.
+\end{proof}
+
+\begin{lemma}[One-step extension]\label{lem:extend-step}
+Let $\Phi = (A, B, h)$ be a partial isomorphism for $(p, q)$ with $|A|, |B| < \lambda$, and let $r \in R \setminus A$ satisfy $\mathrm{deps}(r) \subseteq A$. Then there exists a partial isomorphism $\Psi = (A', B', h')$ extending $\Phi$ with $r \in A'$ and $|A' \setminus A|, |B' \setminus B| \le \kappa$.
+\end{lemma}
+
+\begin{proof}
+Let $P_i = \{x \in X_A : \tilde{x} \models \varphi_{r,i}\}$ for $i \in V_\kappa$, and transport these clopen sets across $h$ to $Q_i = h(P_i) \subseteq X_B$. Let $e_L : X_{A \cup \{r\}} \xrightarrow{\sim} \mathrm{Ext}(X_A; (P_i))$ be the canonical homeomorphism $x \mapsto (x \upharpoonright A, x(r))$, and let $\hat{h} : \mathrm{Ext}(X_A; (P_i)) \xrightarrow{\sim} \mathrm{Ext}(X_B; (Q_i))$ be the homeomorphism $(x, v) \mapsto (h(x), v)$.
+
+\emph{Case 1: $p(r) = j \in V_\kappa$.}
+Then $p \upharpoonright A \in P_j$, so $q \upharpoonright B = h(p \upharpoonright A) \in Q_j$. Applying \cref{lem:two-row-realize} to $(B, B, (Q_i), q, j)$ yields distinct fresh rows $b, u \in R \setminus B$ and a homeomorphism $\Theta : X_{B \cup \{b, u\}} \xrightarrow{\sim} \mathrm{Ext}(X_B; (Q_i))$ commuting with projection to $X_B$ and sending $q \upharpoonright (B \cup \{b, u\})$ to $(q \upharpoonright B, j)$. Setting $A' = A \cup \{r\}$, $B' = B \cup \{b, u\}$, and $h' = \Theta^{-1} \circ \hat{h} \circ e_L : X_{A'} \xrightarrow{\sim} X_{B'}$ gives an extending partial isomorphism with
+\[
+  h'(p \upharpoonright A') \;=\; \Theta^{-1}(h(p \upharpoonright A), p(r)) \;=\; \Theta^{-1}(q \upharpoonright B, j) \;=\; q \upharpoonright B',
+\]
+adding $1$ row on the left and $2$ rows on the right.
+
+\emph{Case 2: $p(r) = \bot$.}
+First suppose there exists a fresh row $s \in R \setminus B$ with $\mathrm{deps}(s) \subseteq B$ realizing the gate family $(Q_i)_{i \in V_\kappa}$ on $X_B$ such that $q(s) = \bot$. With $e_R : X_{B \cup \{s\}} \xrightarrow{\sim} \mathrm{Ext}(X_B; (Q_i))$ the canonical homeomorphism, $h' = e_R^{-1} \circ \hat{h} \circ e_L : X_{A \cup \{r\}} \xrightarrow{\sim} X_{B \cup \{s\}}$ extends $h$ and sends $p \upharpoonright (A \cup \{r\})$ to $q \upharpoonright (B \cup \{s\})$, adding $1$ row on each side.
+
+Suppose now that every fresh row $s \in R \setminus B$ with $\mathrm{deps}(s) \subseteq B$ realizing $(Q_i)_{i \in V_\kappa}$ satisfies $q(s) \neq \bot$. By \cref{lem:fresh-rows}, there are $\lambda > \kappa$ such rows, so we may pick a pairwise distinct family $(a_i)_{i \in V_\kappa}$ of fresh rows in $R \setminus B$ with $\mathrm{deps}(a_i) \subseteq B$ and gate family $(Q_k)_{k \in V_\kappa}$. For each $i \in V_\kappa$, let $j_i \in V_\kappa$ be the value $q(a_i) = j_i$; then $q \upharpoonright B \in Q_{j_i}$.
+
+Set $B_1 = B \cup \{a_i : i \in V_\kappa\}$, which is dependency-closed with $|B_1| < \lambda$. By \cref{lem:fresh-rows}, pick a fresh diagonal row $d \in R \setminus B_1$ with $\mathrm{deps}(d) \subseteq B_1$ whose gate set on $X_{B_1}$ for each $i \in V_\kappa$ is the clopen set
+\[
+  D_i \;=\; \bigl\{\,y \in X_{B_1} : y \upharpoonright B \in Q_i \text{ and } y(a_i) \neq j_i\,\bigr\},
+\]
+and put $B' = B_1 \cup \{d\}$. Since $q(a_i) = j_i$ for every $i \in V_\kappa$, we have $q \upharpoonright B_1 \notin D_i$ for all $i$, forcing $q(d) = \bot$.
+
+On the left, put $A_1 = A \cup \{r\}$. For each $i, k \in V_\kappa$, define the clopen subset $H_{i, k} \subseteq X_{A_1}$ by
+\[
+  H_{i, k} \;=\;
+  \begin{cases}
+    \{x \in X_{A_1} : x \upharpoonright A \in P_k \text{ and } x(r) \neq i\} & \text{if } k = j_i, \\
+    \{x \in X_{A_1} : x \upharpoonright A \in P_k\} & \text{if } k \neq j_i.
+  \end{cases}
+\]
+Because $p(r) = \bot \neq i$ and $p \upharpoonright A = h^{-1}(q \upharpoonright B) \in P_{j_i}$, we have $p \upharpoonright A_1 \in H_{i, j_i}$ for every $i \in V_\kappa$. We now carry out the two-row realization construction of \cref{lem:two-row-realize} simultaneously for all $i \in V_\kappa$ over $A_1$. Using \cref{lem:fresh-rows} and transfinite recursion along a well-ordering of $V_\kappa$ of order type $\kappa$ (at each step fewer than $\kappa$ rows have been chosen, so the forbidden set retains cardinality $< \lambda$), choose pairwise distinct fresh rows $(b_i)_{i \in V_\kappa}$ in $R \setminus A_1$ with $\mathrm{deps}(b_i) \subseteq A_1$ such that $b_i$ has gate $H_{i, j_i}$ for $j_i$ and $\emptyset$ for $k \neq j_i$. For each $i \in V_\kappa$, orient $b_i$ at $p$ to obtain the clopen set $O_i \subseteq X_{A_1 \cup \{b_i\}}$:
+\[
+  O_i \;=\;
+  \begin{cases}
+    \{x \in X_{A_1 \cup \{b_i\}} : x(b_i) = j_i\} & \text{if } p(b_i) = j_i, \\[2pt]
+    \{x \in X_{A_1 \cup \{b_i\}} : x \upharpoonright A_1 \in H_{i, j_i} \text{ and } x(b_i) \neq j_i\} & \text{if } p(b_i) \neq j_i,
+  \end{cases}
+\]
+so that $p \upharpoonright (A_1 \cup \{b_i\}) \in O_i$. Since $|A_1 \cup \{b_i : i \in V_\kappa\}| < \lambda$, choose similarly pairwise distinct fresh rows $(u_i)_{i \in V_\kappa}$ in $R \setminus (A_1 \cup \{b_i : i \in V_\kappa\})$ with $\mathrm{deps}(u_i) \subseteq A_1 \cup \{b_i\}$ such that $u_i$ has gate $\emptyset$ for $j_i$ and $\{x \in X_{A_1 \cup \{b_i\}} : x \upharpoonright A_1 \in H_{i, k}\} \setminus O_i$ for $k \neq j_i$. Put $A' = A_1 \cup \{b_i, u_i : i \in V_\kappa\}$, which is dependency-closed with $|A' \setminus A| \le \kappa$ and $|B' \setminus B| \le \kappa$.
+
+For each $i \in V_\kappa$, define the continuous map $\delta_i : X_{A'} \to D_\kappa$ by
+\[
+  \delta_i(x) \;=\;
+  \begin{cases}
+    j_i & \text{if } x \upharpoonright (A_1 \cup \{b_i\}) \in O_i, \\
+    x(u_i) & \text{otherwise,}
+  \end{cases}
+\]
+and define $h' : X_{A'} \to X_{B'}$ coordinatewise by
+\[
+  h'(x) \upharpoonright B \;=\; h(x \upharpoonright A), \qquad
+  h'(x)(d) \;=\; x(r), \qquad
+  h'(x)(a_i) \;=\; \delta_i(x) \quad (i \in V_\kappa).
+\]
+We verify that $h'$ is well-defined: on $B$, $h(x \upharpoonright A) \in X_B$; at $a_i$, if $\delta_i(x) = k \in V_\kappa$ then by construction of $(b_i, u_i)$ we have $x \upharpoonright A_1 \in H_{i, k}$, so $x \upharpoonright A \in P_k$ and hence $h(x \upharpoonright A) \in Q_k$; at $d$, if $x(r) = i \in V_\kappa$ then $h(x \upharpoonright A) \in Q_i$, and moreover $\delta_i(x) \neq j_i$ (for otherwise $x \upharpoonright A_1 \in H_{i, j_i}$, which forbids $x(r) = i$), so $h'(x) \upharpoonright B_1 \in D_i$. Each coordinate of $h'$ is continuous, so $h'$ is continuous.
+
+For bijectivity, fix $y \in X_{B'}$. Setting $x_A = h^{-1}(y \upharpoonright B) \in X_A$ and $t = y(d)$, if $t = i \in V_\kappa$ then the gate $D_i$ of $d$ yields $y \upharpoonright B \in Q_i$ and thus $x_A \in P_i$, so $(x_A, t)$ determines a unique $x_1 \in X_{A_1}$ with $h(x_1 \upharpoonright A) = y \upharpoonright B$ and $x_1(r) = y(d)$. For each $i \in V_\kappa$, if $y(a_i) = k \in V_\kappa$ then the gate of $a_i$ gives $x_A \in P_k$, and if $k = j_i$ then the gate $D_i$ of $d$ precludes $y(d) = i$ (so $x_1(r) \neq i$); hence $(x_1, y(a_i)) \in \mathrm{Ext}(X_{A_1}; (H_{i, k})_{k \in V_\kappa})$. By the same fibre uniqueness as in \cref{lem:two-row-realize}, for each $i \in V_\kappa$ independently there is a unique valid pair $(x(b_i), x(u_i))$ over $x_1$ with $\delta_i(x) = y(a_i)$. Hence $h'$ is a continuous bijection between compact Hausdorff spaces, and therefore a homeomorphism. It extends $h$ by definition, and at $p \upharpoonright A'$ we have $h(p \upharpoonright A) = q \upharpoonright B$, $h'(p \upharpoonright A')(d) = p(r) = \bot = q(d)$, and $h'(p \upharpoonright A')(a_i) = \delta_i(p \upharpoonright A') = j_i = q(a_i)$ since $p \upharpoonright (A_1 \cup \{b_i\}) \in O_i$.
+\end{proof}
+
+\begin{lemma}[Closure under a single row]\label{lem:include-row}
+For every partial isomorphism $\Phi = (A, B, h)$ with $|A|, |B| < \lambda$ and every $r_0 \in R$, there exists a partial isomorphism $\Psi = (A', B', h')$ extending $\Phi$ with $r_0 \in A'$ and $|A' \setminus A|, |B' \setminus B| \le \kappa$.
+\end{lemma}
+
+\begin{proof}
+Let $D = \mathrm{depClosure}(r_0)$ be the smallest dependency-closed subset of $R$ containing $r_0$. Because $|\mathrm{deps}(r)| \le \kappa$ for every $r \in R$, iterating $\mathrm{deps}$ $\omega$ times gives $|D| \le \kappa$. Well-order $D \setminus A$ in order type $\gamma \le \kappa$ respecting row level (so every $r \in D \setminus A$ has all its dependencies earlier in the well-order or in $A$). Transfinite recursion along $\gamma$, applying \cref{lem:extend-step} at successor stages and taking inverse limits of the compact spaces $X_{A_\xi} \xrightarrow{\sim} X_{B_\xi}$ at limit stages, produces an extending partial isomorphism $\Psi$ with $r_0 \in D \subseteq A'$ and $|A' \setminus A|, |B' \setminus B| \le \kappa$.
+\end{proof}
+
+\begin{theorem}\label{thm:homogeneous}
+For every infinite cardinal $\kappa$, the space $X_\kappa$ is homogeneous; in fact, $X_\kappa$ is strongly $2$-homogeneous.
+\end{theorem}
+
+\begin{proof}
+Fix $p, q \in X_\kappa$. Enumerate $R = \{r_\xi : \xi < \lambda\}$. Construct by transfinite recursion a continuous chain of partial isomorphisms $\Phi_\xi = (A_\xi, B_\xi, h_\xi)$ ($\xi \le \lambda$) with $|A_\xi|, |B_\xi| \le \max(\kappa, |\xi|) < \lambda$ for all $\xi < \lambda$:
+\begin{itemize}
+  \item $\Phi_0 = (\emptyset, \emptyset, \mathrm{id})$;
+  \item at successor $\xi + 1$, apply \cref{lem:include-row} on the left to include $r_\xi$ in $A$, and then symmetrically (via $\Phi \mapsto \Phi^{-1}$) on the right to include $r_\xi$ in $B$;
+  \item at limit ordinals $\delta \le \lambda$, set $A_\delta = \bigcup_{\xi < \delta} A_\xi$, $B_\delta = \bigcup_{\xi < \delta} B_\xi$, and let $h_\delta : X_{A_\delta} \xrightarrow{\sim} X_{B_\delta}$ be the unique homeomorphism induced on the inverse limit (a continuous bijection between compact Hausdorff spaces).
+\end{itemize}
+At $\xi = \lambda$ we obtain $A_\lambda = B_\lambda = R$, so $h_\lambda : X_\kappa \xrightarrow{\sim} X_\kappa$ is a homeomorphism with $h_\lambda(p) = q$.
+
+Finally, we show that every homogeneous, zero-dimensional Hausdorff space $X$ (in particular $X_\kappa$) is strongly $2$-homogeneous. Let $x_1, x_2 \in X$ be distinct and $y_1, y_2 \in X$ be distinct. By homogeneity, choose a homeomorphism $g : X \xrightarrow{\sim} X$ with $g(x_1) = y_1$, and set $x = g(x_2) \neq y_1$. If $x = y_2$, then $g$ already maps $(x_1, x_2)$ to $(y_1, y_2)$. Otherwise $x \neq y_2$, and by homogeneity there is a homeomorphism $e : X \xrightarrow{\sim} X$ with $e(x) = y_2$. Since $X$ is zero-dimensional and Hausdorff, distinct points are separated by clopen sets; choose clopen sets $A, B, C \subseteq X$ with
+\[
+  x \in A,\; y_2 \notin A; \qquad x \in B,\; y_1 \notin B; \qquad y_2 \in C,\; y_1 \notin C.
+\]
+Put $D = (A \cap B) \cap e^{-1}((X \setminus A) \cap C)$. Then $D$ is clopen, $x \in D$ (as $x \in A \cap B$ and $e(x) = y_2 \in (X \setminus A) \cap C$), $D \cap e(D) = \emptyset$ (as $D \subseteq A$ while $e(D) \subseteq X \setminus A$), and $y_1 \notin D \cup e(D)$ (as $D \subseteq B$, $e(D) \subseteq C$, and $y_1 \notin B \cup C$). Since $D$, $e(D)$, and $X \setminus (D \cup e(D))$ form a clopen partition of $X$, the map $f : X \to X$ defined by
+\[
+  f(z) \;=\;
+  \begin{cases}
+    e(z) & \text{if } z \in D, \\
+    e^{-1}(z) & \text{if } z \in e(D), \\
+    z & \text{otherwise}
+  \end{cases}
+\]
+is an involutive homeomorphism of $X$ satisfying $f(y_1) = y_1$ and $f(x) = e(x) = y_2$. Consequently $f \circ g : X \xrightarrow{\sim} X$ is a homeomorphism mapping $x_1 \mapsto y_1$ and $x_2 \mapsto y_2$.
+\end{proof}
+
+\begin{remark}
+Since every compact Hausdorff topological group satisfies the countable chain condition, \cref{thm:cellularity,thm:homogeneous} imply that for every uncountable cardinal $\kappa$, $X_\kappa$ is a compact Hausdorff strongly $2$-homogeneous space that admits no compatible topological group structure.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Arhangelskii1987}
+A.\ V.\ Arhangel'skii, \emph{Topological homogeneity. Topological groups and their continuous images}, Russian Math.\ Surveys \textbf{42}:2 (1987), 83--131.
+
+\bibitem{Comfort1977}
+W.\ W.\ Comfort, \emph{Ultrafilters: some old and some new results}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{83} (1977), 417--455.
+
+\bibitem{OPIT2}
+E.\ Pearl (ed.), \emph{Open Problems in Topology~II}, Elsevier, Amsterdam, 2007.
+
+\bibitem{vanMill2001}
+J.\ van Mill, \emph{The Infinite-Dimensional Topology of Function Spaces}, North-Holland, Amsterdam, 2001.
+\end{thebibliography}
+
+\end{document}

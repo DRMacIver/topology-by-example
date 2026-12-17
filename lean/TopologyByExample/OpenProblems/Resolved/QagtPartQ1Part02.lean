@@ -11,15 +11,20 @@ public import Mathlib.SetTheory.Cardinal.Aleph
 import Mathlib.Topology.EMetricSpace.Paracompact
 public import Mathlib.Topology.MetricSpace.Pseudo.Pi
 import Mathlib.Topology.Metrizable.CompletelyMetrizable
-import Mathlib.Topology.PartitionOfUnity
-public import TopologyByExample.OpenProblems.QagtPartQ1
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Mathlib.Topology.PartitionOfUnity
+public import Mathlib.Topology.UnitInterval
+import Mathlib.Data.Nat.Nth
+import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.MetricSpace.Polish
+import Mathlib.Topology.Order.WithTop
+import Mathlib.Topology.Separation.CompletelyRegular
+import TopologyByExample.Theorems.Consolidated.GeneralLayer035
 public import TopologyByExample.OpenProblems.Resolved.Helpers.FedorchukDim
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ1
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
-public import TopologyByExample.Theorems.Consolidated.FedorchukDim
-import TopologyByExample.Theorems.Consolidated.GeneralPart07
-import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ1Part02`

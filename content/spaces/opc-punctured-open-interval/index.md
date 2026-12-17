@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: OnePoint (ℝ ⊕ ℝ)
-  module: TopologyByExample.Operators.ConsolidatedPart02
+  module: TopologyByExample.Operators.CoreOnePointTransfers
 forms:
   subject: the one-point compactification of the punctured open interval
 ---
@@ -19,5 +19,5 @@ The [one-point compactification](../../operators/one-point-compactification.md) 
 ## Description
 
 Adjoining the point at infinity glues the two copies of $\mathbb{R}$ into a wedge of two circles
-at $\infty$, which is [arc connected](arc-connected.md) and hence path connected, even though the
+at $\infty$, which is [injectively path connected](injectively-path-connected.md) and hence path connected, even though the
 punctured open interval is disconnected.

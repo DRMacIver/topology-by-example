@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CompactUltrafilterDoubledCantor
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+  module: TopologyByExample.Spaces.CompactUltrafilterSpaces
 forms:
   subject: the compactified ultrafilter space with a doubled Cantor set
 ---

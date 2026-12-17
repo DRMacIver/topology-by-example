@@ -1,0 +1,61 @@
+id: TBE-J-00058
+slug: abelian-group-not-minimizable-modulo-compact
+title: "An Abelian Group Not Minimizable Modulo Compact"
+short_title: "An abelian group not minimizable modulo compact"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Evgenii Pavlov"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Contributed the Lean 4 solution to Dikranjan, He, and Peng's Question 2.3 on minimizability modulo compact"
+open_problems:
+  - TBE-OP-0887
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.ModCompact.op0887
+summary: >-
+  Proves in ZFC that not every abelian group is minimizable modulo compact,
+  refuting Question 2.3 of Dikranjan, He, and Peng (2024).
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that not every abelian group is minimizable modulo
+  compact: there exists an abelian group $G$ that is not algebraically
+  isomorphic to $H / K$ for any minimal abelian Hausdorff topological group $H$
+  and compact subgroup $K \le H$. Specifically, we take $G$ to be the torsion
+  subgroup of the product $\mathbb{T}^I$ of $|I| = 2^{\mathfrak{c}}$ copies of
+  the circle group $\mathbb{T}$. Because $G$ is divisible and has cardinality
+  strictly larger than $|\mathbb{T}^{\mathbb{N}}| = \mathfrak{c}$, every
+  point-separating subgroup $B$ of the abstract character group
+  $\operatorname{Hom}(G, \mathbb{T})$ is both uncountable and torsion-free, and
+  therefore admits a surjective homomorphism $q : B \to \mathbb{Q}$. We show
+  that this algebraic property obstructs minimizability modulo compact for any
+  torsion abelian group $G$: if $G \cong H / K$ with $H$ minimal abelian
+  Hausdorff and $K \le H$ compact, then by the Prodanov–Stoyanov theorem $H$
+  embeds densely into its compact completion $C$, the continuous characters of
+  $C$ vanishing on $K$ yield a point-separating subgroup
+  $B \le \operatorname{Hom}(G, \mathbb{T})$ embedded into the Pontryagin dual
+  $\widehat{C}$, and extending $q : B \to \mathbb{Q}$ to a homomorphism
+  $p : \widehat{C} \to \mathbb{Q}$ produces a nontrivial closed annihilator
+  $N = (\ker p)^\perp \le C$ that meets $H$ trivially, contradicting the
+  minimality of $H$. This answers Question 2.3 of Dikranjan, He, and Peng
+  (2024) in the negative.
+novelty_note: >-
+  This settles in the negative Question 2.3 (TBE-OP-0887) of D. Dikranjan,
+  W. He, and D. Peng, *Open questions on products of minimal groups*, Questions
+  and Answers in General Topology 42 (2024), no. 2, 75–112 (p. 83), in
+  $\mathsf{ZFC}$. The proof builds on the classical structure theory of minimal
+  abelian groups due to R. M. Stephenson, Jr. (1971), B. Banaschewski (1974),
+  and I. Prodanov and L. Stoyanov (1984), as presented in Dikranjan, Prodanov,
+  and Stoyanov (1990). The counterexample and character-extension obstruction
+  were developed with GPT-6 and contributed by Evgenii Pavlov. Literature
+  searches through 2026 located no prior published resolution of Question 2.3;
+  as always, no priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00058-v1.0.0.pdf"

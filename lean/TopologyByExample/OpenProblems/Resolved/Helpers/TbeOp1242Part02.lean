@@ -5,7 +5,24 @@ Authors: Lucas Wiman
 -/
 module
 
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Topology.InductiveDimension.Functions
+public import Mathlib.Topology.TietzeExtension
+
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.MetricSpace.Polish
+public import Mathlib.Topology.Separation.GDelta
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Topology.Algebra.Module.PerfectSpace
+import Mathlib.Topology.Algebra.UniformField
+import Mathlib.Topology.Baire.CompleteMetrizable
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242Part02`

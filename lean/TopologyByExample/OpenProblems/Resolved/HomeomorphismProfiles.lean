@@ -7,25 +7,22 @@ module
 
 import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-public import TopologyByExample.Spaces.ConeDihedral.Bundle01
-import TopologyByExample.Spaces.General.Bundle24
-import TopologyByExample.Spaces.General.Bundle13
-public import TopologyByExample.Spaces.CosetTopologyGroup.Bundle01
-public import TopologyByExample.Spaces.General.Bundle05
-import TopologyByExample.Spaces.General.Bundle03
-import TopologyByExample.Theorems.Compactness.Bundle06
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle05
-import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle01
-import TopologyByExample.Theorems.General.Bundle05
-import TopologyByExample.Theorems.MetricAndDimension.Bundle06
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle04
-public import TopologyByExample.Theorems.General.Bundle11
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle04
-public import TopologyByExample.Theorems.Connectedness.Bundle05
-import TopologyByExample.Theorems.OrderAndOrdinal.Bundle07
-public import TopologyByExample.Theorems.SetTheoretic.Bundle03
+public import TopologyByExample.Spaces.ConeDihedral.Properties
+public import TopologyByExample.Spaces.CosetTopologyGroup.Space
+public import TopologyByExample.Theorems.CompactOpenTranslates
+public import TopologyByExample.Theorems.IncidenceExtensionOrbits
+public import TopologyByExample.Theorems.LongCycles
+public import TopologyByExample.Theorems.SquareCompactOpen
+public import TopologyByExample.Theorems.TorsionLocalOrbits
+public import TopologyByExample.Theorems.UltrafilterIncidenceActions
+public import TopologyByExample.Theorems.UltrafilterIncidenceConvergence
+import TopologyByExample.Spaces.ContactExtras
+import TopologyByExample.Spaces.ContactLimits
+import TopologyByExample.Spaces.SparseTwin011
+import TopologyByExample.Theorems.CompactComponentSumRealisation
+import TopologyByExample.Theorems.HomeomorphismGroupExamples
+import TopologyByExample.Theorems.TreeIncidenceRealisation
+import TopologyByExample.Theorems.UncountableIncidenceRealisation
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfiles`
@@ -257,10 +254,10 @@ private def initState (H : GraphActionData) : H.State :=
   { dom := {H.x0}
     val := fun x ↦ if x = H.x0 then {0} else {1}
     x0_mem := Finset.mem_singleton_self H.x0
-    val_x0 := by simp
+    val_x0 := by simp only [↓reduceIte, Fin.isValue]
     val_outside := fun x hx ↦ by
       have hne : x ≠ H.x0 := by simpa using hx
-      simp [hne]
+      simp only [hne, ↓reduceIte, Fin.isValue]
     legal := fun x ↦ by split_ifs; exacts [legal_sing0, legal_sing1]
     compat := fun p q _ _ hq _ ↦ by
       change (2 : Fin 4) ∈ (if q = H.x0 then ({0} : Finset (Fin 4)) else {1}) at hq
@@ -294,7 +291,7 @@ private theorem extend_isolated (H : GraphActionData) (st : H.State)
       x0_mem := Finset.mem_union_left P st.x0_mem
       val_x0 := by
         have h0P : H.x0 ∉ P := fun h ↦ hdisj H.x0 h st.x0_mem
-        simp [f, h0P, st.val_x0]
+        simp only [h0P, ↓reduceIte, st.val_x0, Fin.isValue, f]
       val_outside := hf_outside
       legal := fun x ↦ by
         dsimp only [f]
@@ -351,8 +348,10 @@ private theorem step_t2 (H : GraphActionData) (st : H.State) {x y : H.X} (hxy : 
     (fun u _ ↦ by dsimp only [newVal]; split_ifs; exacts [legal_sing0, legal_sing3])
     (fun _ _ _ _ _ _ h2 _ ↦ by dsimp only [newVal] at h2; split_ifs at h2 <;> simp at h2)
   have hsubP : P ⊆ st'.dom := hdomP.symm ▸ Finset.subset_union_right
-  have hmx : t • x ∈ P := by simp [P]
-  have hmy : t • y ∈ P := by simp [P]
+  have hmx : t • x ∈ P := by simp only [Finset.mem_insert, Finset.mem_singleton,
+      smul_left_cancel_iff, true_or, P]
+  have hmy : t • y ∈ P := by simp only [Finset.mem_insert, smul_left_cancel_iff,
+      Finset.mem_singleton, or_true, P]
   refine ⟨st', t, hext, hsubP hmx, hsubP hmy, ?_, ?_⟩
   · simpa [newVal] using hval _ hmx
   · simpa [newVal, hne.symm] using hval _ hmy
@@ -381,13 +380,15 @@ private theorem step_sep (H : GraphActionData) (st : H.State) {x y : H.X}
         simp only [P, Finset.mem_insert, Finset.mem_singleton] at hq
         dsimp only [newVal] at h2
         rcases hq with rfl | rfl
-        · simp at h2
+        · simp only [↓reduceIte, Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at h2
         · rfl
       subst hp'; subst hq'
       exact hno ((H.edge_smul t x y).mp ht))
   have hsubP : P ⊆ st'.dom := hdomP.symm ▸ Finset.subset_union_right
-  have hmx : t • x ∈ P := by simp [P]
-  have hmy : t • y ∈ P := by simp [P]
+  have hmx : t • x ∈ P := by simp only [Finset.mem_insert, Finset.mem_singleton,
+      smul_left_cancel_iff, true_or, P]
+  have hmy : t • y ∈ P := by simp only [Finset.mem_insert, smul_left_cancel_iff,
+      Finset.mem_singleton, or_true, P]
   refine ⟨st', t, hext, hsubP hmx, hsubP hmy, ?_, ?_⟩
   · simpa [newVal] using hval _ hmx
   · simpa [newVal, hne.symm] using hval _ hmy
@@ -595,8 +596,10 @@ private theorem step_conv (H : GraphActionData) (st : H.State) (T : Finset H.G) 
     have ht0 : H.Edge (u₁ • H.x0) (u₂ • H.x0) := hedge u₁ hu₁ u₂ hu₂ ht H.x0
     rw [hnewVal_eq u₁ hu₁] at h0
     rw [hnewVal_eq u₂ hu₂] at h2
-    have h1T : u₁ ∈ T := by by_contra h; simp only [h, ↓reduceIte] at h0; simp at h0
-    have h2T : u₂ ∈ T := by by_contra h; simp only [h, ↓reduceIte] at h2; simp at h2
+    have h1T : u₁ ∈ T := by by_contra h; simp only [h, ↓reduceIte] at h0; simp only [Fin.isValue,
+        Finset.mem_singleton, zero_ne_one] at h0
+    have h2T : u₂ ∈ T := by by_contra h; simp only [h, ↓reduceIte] at h2; simp only [Fin.isValue,
+        Finset.mem_singleton, Fin.reduceEq] at h2
     simp only [h1T, ↓reduceIte, zero_mem_pick1_iff] at h0
     simp only [h2T, ↓reduceIte, two_mem_pick1_iff] at h2
     exact st0.compat _ _ ht0 (by simp [h0]) (by simp [h2]) (Or.inl (Or.inl h0))
@@ -649,13 +652,13 @@ private theorem step_discont (H : GraphActionData) (st : H.State) (D : Finset H.
     else {1}
   have hA1 : ∀ d ∈ st0.dom, newVal (a • d) = st0.val d := fun d hd ↦ by
     have hm : a • d ∈ A1 := Finset.mem_image.mpr ⟨d, hd, rfl⟩
-    simp [newVal, hm]
+    simp only [Fin.isValue, hm, ↓reduceIte, inv_smul_smul, newVal]
   have hA2 : ∀ d ∈ st0.dom, newVal (a⁻¹ • d) = st0.val d := fun d hd ↦ by
     have hm : a⁻¹ • d ∈ A2 := Finset.mem_image.mpr ⟨d, hd, rfl⟩
     have hn1 : a⁻¹ • d ∉ A1 := by
       rintro h; obtain ⟨d₁, hd₁, heq⟩ := Finset.mem_image.mp h
       exact (hpairNe d₁ hd₁ d hd).1 heq
-    simp [newVal, hn1, hm]
+    simp only [Fin.isValue, hn1, ↓reduceIte, hm, smul_inv_smul, newVal]
   have hB1 : ∀ d ∈ st0.dom, newVal (b • d) = st0.val d := fun d hd ↦ by
     have hm : b • d ∈ B1 := Finset.mem_image.mpr ⟨d, hd, rfl⟩
     have hn1 : b • d ∉ A1 := by
@@ -664,7 +667,7 @@ private theorem step_discont (H : GraphActionData) (st : H.State) (D : Finset H.
     have hn2 : b • d ∉ A2 := by
       rintro h; obtain ⟨d₁, hd₁, heq⟩ := Finset.mem_image.mp h
       exact (hpairNe d₁ hd₁ d hd).2.2.2.1 heq
-    simp [newVal, hn1, hn2, hm]
+    simp only [Fin.isValue, hn1, ↓reduceIte, hn2, hm, inv_smul_smul, newVal]
   have hB2 : ∀ d ∈ st0.dom, newVal (b⁻¹ • d) = st0.val d := fun d hd ↦ by
     have hm : b⁻¹ • d ∈ B2 := Finset.mem_image.mpr ⟨d, hd, rfl⟩
     have hn1 : b⁻¹ • d ∉ A1 := by
@@ -676,7 +679,7 @@ private theorem step_discont (H : GraphActionData) (st : H.State) (D : Finset H.
     have hn3 : b⁻¹ • d ∉ B1 := by
       rintro h; obtain ⟨d₁, hd₁, heq⟩ := Finset.mem_image.mp h
       exact (hpairNe d₁ hd₁ d hd).2.2.2.2.2 heq
-    simp [newVal, hn1, hn2, hn3, hm]
+    simp only [Fin.isValue, hn1, ↓reduceIte, hn2, hn3, hm, smul_inv_smul, newVal]
   have hp0_val : newVal p0 = {1} := by
     have hn1 : p0 ∉ A1 := by
       rintro h; obtain ⟨d, hd, heq⟩ := Finset.mem_image.mp h
@@ -690,7 +693,7 @@ private theorem step_discont (H : GraphActionData) (st : H.State) (D : Finset H.
     have hn4 : p0 ∉ B2 := by
       rintro h; obtain ⟨d, hd, heq⟩ := Finset.mem_image.mp h
       exact (habNe d hd).2.2.2.2 heq.symm
-    simp [newVal, hn1, hn2, hn3, hn4]
+    simp only [Fin.isValue, hn1, ↓reduceIte, hn2, hn3, hn4, newVal]
   have hmemP : ∀ x ∈ P, (∃ d ∈ st0.dom, x = a • d) ∨ (∃ d ∈ st0.dom, x = a⁻¹ • d) ∨
       (∃ d ∈ st0.dom, x = b • d) ∨ (∃ d ∈ st0.dom, x = b⁻¹ • d) ∨ x = p0 := by
     intro x hx
@@ -908,7 +911,7 @@ private theorem exists_enumG_zero (H : GraphActionData) :
   obtain ⟨e0⟩ := nonempty_equiv_of_countable (α := ℕ) (β := H.G)
   let k := e0.symm 1
   refine ⟨(Equiv.swap 0 k).trans e0, ?_⟩
-  simp [k]
+  simp only [Equiv.trans_apply, Equiv.swap_apply_left, Equiv.apply_symm_apply, k]
 
 open Classical in
 private noncomputable def doTask (H : GraphActionData) (eG : ℕ ≃ H.G) (st : H.State) :
@@ -1025,7 +1028,8 @@ private theorem exists_paint_close (H : GraphActionData) (eG : ℕ ≃ H.G)
     simpa only [← hcu, ← hcz] using hmatch u hu
   have hstep := H.step_close (seq k) z x S0 T hmatch_k
   have hseq : seq (k + 1) = hstep.choose := by
-    rw [hseq_succ k, hk]; simp [doTask, hmatch_k]
+    rw [hseq_succ k, hk]; simp only [doTask, hmatch_k, ↓reduceDIte, Finset.mem_union,
+        exists_and_left]
   obtain ⟨w, _, hdomW, hSsub, hTsub⟩ := hstep.choose_spec
   refine ⟨w, fun s hs ↦ ?_, fun t ht ↦ ?_⟩
   · have hs0 : s ∈ S0 := hSS0 hs
@@ -1067,7 +1071,7 @@ private theorem exists_paint (H : GraphActionData) : Nonempty (H.Paint) := by
   have hc_out : ∀ x : H.X, (∀ n, x ∉ (seq n).dom) → c x = {1} := by
     intro x hx
     have hno : ¬∃ n, x ∈ (seq n).dom := fun ⟨n, hn⟩ ↦ hx n hn
-    simp [c, hno]
+    simp only [Fin.isValue, hno, ↓reduceDIte, c]
   have hc_x0 : c H.x0 = {0} := by
     rw [hc_eq 0 H.x0 (seq 0).x0_mem]
     exact (seq 0).val_x0
@@ -1102,7 +1106,8 @@ private theorem exists_paint (H : GraphActionData) : Nonempty (H.Paint) := by
     have hstep := H.step_t2 (seq k) hxy
     have hseq : seq (k + 1) = hstep.choose := by
       change (H.doTask eG (seq k) (enumT k)).val = _
-      rw [hk]; simp [doTask, hxy]
+      rw [hk]; simp only [doTask, ne_eq, hxy, not_false_eq_true, ↓reduceDIte, Fin.isValue,
+          exists_and_left]
     obtain ⟨t, _, htx, hty, hvx, hvy⟩ := hstep.choose_spec
     refine ⟨t, ?_, ?_⟩
     · rw [hc_eq (k + 1) (t • x) (hseq ▸ htx), hseq]; exact hvx
@@ -1115,7 +1120,8 @@ private theorem exists_paint (H : GraphActionData) : Nonempty (H.Paint) := by
     have hstep := H.step_sep (seq k) hxy hno
     have hseq : seq (k + 1) = hstep.choose := by
       change (H.doTask eG (seq k) (enumT k)).val = _
-      rw [hk]; simp [doTask, hcond]
+      rw [hk]; simp only [doTask, ne_eq, hcond, not_false_eq_true, and_self, ↓reduceDIte,
+          Fin.isValue, exists_and_left]
     obtain ⟨t, _, htx, hty, hvx, hvy⟩ := hstep.choose_spec
     refine ⟨t, ?_, ?_⟩
     · rw [hc_eq (k + 1) (t • x) (hseq ▸ htx), hseq]; exact hvx
@@ -1127,7 +1133,7 @@ private theorem exists_paint (H : GraphActionData) : Nonempty (H.Paint) := by
     have hstep := H.step_meet (seq k) ht T
     have hseq : seq (k + 1) = hstep.choose := by
       change (H.doTask eG (seq k) (enumT k)).val = _
-      rw [hk]; simp [doTask, ht]
+      rw [hk]; simp only [doTask, ht, ↓reduceDIte, exists_and_left]
     obtain ⟨z, _, hdom, hval⟩ := hstep.choose_spec
     refine ⟨z, fun t htT ↦ ?_⟩
     obtain ⟨hx, hy, hz⟩ := hdom t htT
@@ -1408,7 +1414,7 @@ private theorem realizes_homeo_eq_smul {τ : TopologicalSpace H.X} (hR : P.Reali
   have he'_edge : ∀ x y : H.X, H.Edge (e' x) (e' y) ↔ H.Edge x y := by
     intro x y
     by_cases hxy : x = y
-    · subst hxy; simp [H.edge_irrefl]
+    · subst hxy; simp only [H.edge_irrefl]
     · have hne : e' x ≠ e' y := fun h ↦ hxy (e'.injective h)
       rw [← hR.touch_iff (e' x) (e' y) hne, ← hR.touch_iff x y hxy]
       constructor
@@ -1755,7 +1761,8 @@ private instance : Group DInf where
 
 private instance : MulAction DInf ℤ where
   smul a x := (if a.sgn then -x else x) + a.shift
-  one_smul x := by change (if false then -x else x) + 0 = x; simp
+  one_smul x := by change (if false then -x else x) + 0 = x; simp only [Bool.false_eq_true,
+      ↓reduceIte, add_zero]
   mul_smul a b x := by
     cases a with | mk sa xa =>
     cases b with | mk sb xb =>
@@ -1776,13 +1783,15 @@ private instance : Infinite DInf :=
 private def trans (k : ℤ) : DInf := ⟨false, k⟩
 private def refl (k : ℤ) : DInf := ⟨true, k⟩
 
-private theorem trans_smul (k x : ℤ) : trans k • x = x + k := by simp [trans, smul_def]
-private theorem refl_smul (k x : ℤ) : refl k • x = -x + k := by simp [refl, smul_def]
+private theorem trans_smul (k x : ℤ) : trans k • x = x + k := by simp only [trans, smul_def,
+    Bool.false_eq_true, ↓reduceIte]
+private theorem refl_smul (k x : ℤ) : refl k • x = -x + k := by simp only [refl, smul_def,
+    ↓reduceIte]
 
 private theorem trans_inv (k : ℤ) : (trans k)⁻¹ = trans (-k) := rfl
 private theorem trans_mul (a b : ℤ) : trans a * trans b = trans (b + a) := by
   change DInf.mk (xor false false) ((if false then -b else b) + a) = DInf.mk false (b + a)
-  simp
+  simp only [bne_self_eq_false, Bool.false_eq_true, ↓reduceIte]
 
 private theorem trans_norm (t : DInf) (k : ℤ) :
     t * trans k = trans k * t ∨ t * trans k = (trans k)⁻¹ * t := by
@@ -2122,7 +2131,7 @@ private instance : MulAction ZDInf (ℤ × ℤ) where
   one_smul p := by
     cases p
     change (_ + 0, (1 : DInf) • _) = _
-    simp
+    simp only [add_zero, one_smul]
   mul_smul a b p := by
     cases a; cases b; cases p
     change (_ + (_ + _), (_ * _) • _) = ((_ + _) + _, _ • (_ • _))
@@ -2142,20 +2151,20 @@ private def transX (k : ℤ) : ZDInf := ⟨k, 1⟩
 
 private theorem transX_smul (k : ℤ) (p : ℤ × ℤ) :
     transX k • p = (p.1 + k, p.2) := by
-  simp [transX, smul_def]
+  simp only [transX, smul_def, one_smul]
 
 private theorem transX_inv (k : ℤ) : (transX k)⁻¹ = transX (-k) := by
   change ZDInf.mk (-k) (1⁻¹) = ZDInf.mk (-k) 1
-  simp
+  simp only [inv_one]
 
 private theorem transX_mul (a b : ℤ) : transX a * transX b = transX (a + b) := by
   change ZDInf.mk (a + b) (1 * 1) = ZDInf.mk (a + b) 1
-  simp
+  simp only [mul_one]
 
 private theorem transX_comm (t : ZDInf) (k : ℤ) : t * transX k = transX k * t := by
   cases t with | mk a g =>
   change ZDInf.mk (a + k) (g * 1) = ZDInf.mk (k + a) (1 * g)
-  simp [add_comm]
+  simp only [add_comm, mul_one, one_mul]
 
 end ZDInf
 
@@ -2328,12 +2337,12 @@ private theorem gridEdge_aut (f : (ℤ × ℤ) ≃ (ℤ × ℤ))
   have hx0 : gx.shift = 0 := by
     have h := hgx 0
     change (f (0, 0)).1 = (if gx.sgn then -0 else 0) + gx.shift at h
-    simp [hf0] at h
+    simp only [hf0, neg_zero, ite_self, zero_add] at h
     exact h.symm
   have hy0 : gy.shift = 0 := by
     have h := hgy 0
     change (f (0, 0)).2 = (if gy.sgn then -0 else 0) + gy.shift at h
-    simp [hf0] at h
+    simp only [hf0, neg_zero, ite_self, zero_add] at h
     exact h.symm
   refine ⟨gx.sgn, gy.sgn, fun p ↦ ?_⟩
   rw [hsplit p]
@@ -2635,12 +2644,12 @@ private theorem zdinf_profile {τ : TopologicalSpace (ℤ × ℤ)} {P : ZDInfDat
     have hrefl : r = Homeomorph.refl (ℤ × ℤ) := by
       have ha : r (0, 0) = (0, 0) := by
         change (0 + 0, DInf.refl 0 • (0 : ℤ)) = (0, 0)
-        simp [DInf.refl_smul]
+        simp only [add_zero, DInf.refl_smul, neg_zero]
       have hb : Homeomorph.refl (ℤ × ℤ) (0, 0) = (0, 0) := rfl
       exact h1.unique ha hb
     have h01 := congrArg (fun f : (ℤ × ℤ) ≃ₜ (ℤ × ℤ) ↦ (f (0, 1)).2) hrefl
     change DInf.refl 0 • (1 : ℤ) = (1 : ℤ) at h01
-    simp [DInf.refl_smul] at h01
+    simp only [DInf.refl_smul, Int.reduceNeg, add_zero, reduceCtorEq] at h01
 
 /-- TBE-OP-6394: `(ℤ × D_∞) ↷ (ℤ × ℤ)` with the coarse 2-way contact graph topology (`+COG`). -/
 public theorem tbe_op_6394 :
@@ -3155,10 +3164,11 @@ public theorem op6265 : HomeomorphismProfile00111111011100001001000 := by
     intro x y
     let b := (boolean.old y).val * (boolean.old x).val⁻¹
     refine ⟨boolean.leftY b, Point.ext ?_, Point.ext ?_⟩
-    · exact show b * (boolean.old x).val = (boolean.old y).val by simp [b]
+    · exact show b * (boolean.old x).val = (boolean.old y).val by simp only [inv_mul_cancel_right,
+        b]
     change b * (boolean.old y).val = (boolean.old x).val
     rw [← boolean_inv b]
-    simp [b, mul_assoc]
+    simp only [mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel, mul_one, b]
   exact ⟨boolean.Y, inferInstance, boolean.sharpY, boolean.noncompactY, boolean.notT2Y,
     inferInstance, boolean.countableHomeomorphismGroup_Y, hc,
     HomeoGroups.bihomogeneous_abelian_torsion, hb, boolean.cogY, boolean.not_cdh_Y⟩

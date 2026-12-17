@@ -136,18 +136,16 @@ The informal proofs are in the session notebooks M1 and C1; C1 is the independen
 
 ## Questions
 
-- **A Brouwer-type characterisation (conjecture).** For nonempty connected finite T₀ spaces
-  $X_0, X_1, \dots$, is $\prod_n X_n \cong \mathcal C$ if and only if every nonempty connected finite
-  T₀ space is a retract of $\prod_n X_n$? The same question can be asked for $\mathcal B$. Here is
-  what is known:
-  - The "only if" direction holds.
-  - The "if" direction holds when every class occurs infinitely often among the factors (the
-    normal form).
-  - The analogue for finite discrete factors and the Cantor set is Brouwer's theorem.
-
-  A further question: is $\mathcal C$ characterised among the second-countable connected spectral
-  spaces by such retract conditions on its compact open subsets? Neither question has been searched
-  for in the literature.
+- **A Brouwer-type characterisation (resolved).**
+  - *Retracts fail even locally on countable products of finite T₀ spaces* (`Theorems/FinitePosetRefinement/BabelTail.lean`, Volume 3 Epilogue): adjoining a two-point chain $m_P < a_P < b_P$ above a point $m_P$ of each factor of $\mathcal C^{\mathbb N}$ (or $\mathcal B^{\mathbb N}$) produces a countable product of nonempty (connected) finite T₀ spaces in which every nonempty (connected) finite T₀ space is a retract of every nonempty open (in particular, compact open) subset, yet the maximal tuple $(b_P)$ has every lower cover midway in a three-point interval, ruling out a homeomorphism with $\mathcal C$ or $\mathcal B$.
+  - *Direct factors characterise both cubes among countable products of finite T₀ spaces* (`Theorems/FinitePosetRefinement/Classification.lean`, `Arbitrary.lean`, Volume 3 Epilogue): a countable product $\prod_n F_n$ of nonempty (connected) finite T₀ spaces is homeomorphic to $\mathcal C$ (respectively $\mathcal B$) iff every nonempty (connected) finite T₀ space is a direct factor.
+  - *Intrinsic Brouwer-type characterisation among all second-countable spectral spaces* (`Theorems/BabelCubeBrouwer.lean`, 2026-12-17): a nonempty second-countable spectral space $X$ is homeomorphic to a countable product of nonempty finite T₀ spaces iff every finite collection of compact open subsets of $X$ depends on a finite T₀ direct factor of $X$ (`DependsOnFiniteFactor`, equivalently every spectral map from $X$ to a finite T₀ space factors through a finite T₀ direct factor, `SpectralMapFactors`). Combining this with the direct-factor classification characterises $\mathcal B$ and $\mathcal C$ intrinsically among all second-countable spectral spaces. Neither condition can be dropped: $\mathcal C \times S_\omega$ and $\mathcal B \times S_\omega$ (where $S_\omega = \omega + 1$ with the Scott topology) are second-countable (connected, resp.) spectral spaces with all (connected) finite T₀ spaces as direct factors and a base of open copies at every point, yet fail to be homeomorphic to any product of finite T₀ spaces because they contain an infinite totally ordered specialisation interval.
+  - *Topological strict refinement and single-set characterisation of $\mathcal C$* (`Theorems/BabelCubeRefinement.lean`, 2026-12-17): given any homeomorphism $e : G_1 \times Y_1 \simeq_t G_2 \times Y_2$ with $G_1, G_2$ nonempty connected finite T₀ spaces and $Y_1, Y_2$ nonempty connected T₀ spaces, Hashimoto's slice-closure lemma yields a continuous map from $Y_1$ into the space $\mathcal R$ of monotone rectangular bands on $G_1$. Because monotone rectangular bands (and bijections $A \to A'$) on a finite poset form antichains in the pointwise specialisation order, they are finite discrete spaces; connectedness of $Y_1$ and $Y_2$ forces constancy, giving a global topological strict refinement $G_1 \times Y_1 \simeq_t (A \times B \times C) \times Z$. Consequently, for any nonempty connected T₀ space $X$, splitting every *single* compact open subset off a finite T₀ direct factor (`DependsOnSingleFiniteFactor`) is equivalent to `DependsOnFiniteFactor`, sharpening the intrinsic characterisation of $\mathcal C$ to single compact open subsets.
+- **Follow-up structural results on $\mathcal B$ and $\mathcal C$ (`Theorems/BabelCubeRefinement.lean`, 2026-12-17):**
+  - *Compact open subsets of $\mathcal C$*: every nonempty compact open subset of $\mathcal C$ is homeomorphic to $D_n \times \mathcal C$ for some finite discrete space $D_n$ ($n \ge 1$); in particular every nonempty connected compact open subset is homeomorphic to $\mathcal C$, whereas pulling back the two maximal points of the 3-point V-poset $\{0 < 1, 0 < 2\}$ gives a nonempty compact open subset homeomorphic to $D_2 \times \mathcal C$ (contrasting with $\mathcal B$, where every nonempty compact open subset is homeomorphic to $\mathcal B$).
+  - *Non-homogeneity of the compact open lattices (contrast with the Fraïssé limit of finite bounded distributive lattices)*: both $\mathcal B$ and $\mathcal C$ contain a dense proper nonempty compact open subset $U_1$ (the preimage of the open point in a Sierpiński factor) alongside disjoint nonempty compact open subsets $U_2, U_3$ (the preimages of the two maximal points in a 3-point V-poset factor). No self-homeomorphism maps $U_1$ to $U_2$, so by Stone duality neither compact open lattice is ultrahomogeneous — unlike the Fraïssé limit of finite bounded distributive lattices (whose dual spectral space is therefore not homeomorphic to $\mathcal B$ or $\mathcal C$).
+  - *Infinite ascending specialisation chains*: using infinitely many Sierpiński coordinates in the normal form, both $\mathcal B$ and $\mathcal C$ contain infinite strictly ascending specialisation chains $c_0 < c_1 < c_2 < \cdots$, contrasting with the finiteness of every totally ordered specialisation *interval* in any product of finite T₀ spaces.
+- **Open question: single compact open splitting for disconnected spectral spaces** (`content/problems/single-compact-open-factor-splitting.md`): does `DependsOnSingleFiniteFactor X` imply `DependsOnFiniteFactor X` for *disconnected* nonempty second-countable spectral spaces $X$ (and in particular, does `DependsOnSingleFiniteFactor X ∧ AllFactors X` characterise $\mathcal B$)? Partial reduction proved in `Theorems/BabelCubeRefinement.lean`: every connected component $C$ of $X$ inherits `DependsOnSingleFiniteFactor` and is therefore a countable product of nonempty connected finite T₀ spaces; under `AllFactors X`, every connected component is homeomorphic to $\mathcal C$ and no component is open. What remains open is gluing or refining factorisations across disconnected spaces, where the rectangular-band map $Y_1 \to \mathcal R$ is only locally constant.
 - Whether $\pi_n(\mathcal C)$ contains every $\pi_n(S^k)$ as a direct factor: it would need a
   homeomorphism from the realisation of a finite model of $S^k$ onto the sphere, which the library
   does not have.
@@ -192,5 +190,5 @@ ingredients are standard:
 
 Per the project rules, the pages make no claim that the space is new.
 
-This note was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This note was written by Claude (Anthropic's AI model) and updated by Gemini (Google's AI model)
+working under the direction of David R. MacIver, who reviews it and is responsible for it.

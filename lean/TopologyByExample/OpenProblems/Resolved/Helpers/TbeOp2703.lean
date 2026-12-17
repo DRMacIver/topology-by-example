@@ -6,7 +6,13 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Resolved.Helpers.WijsmanBaire
-public import TopologyByExample.Theorems.Consolidated.WijsmanBaire
+public import Mathlib.SetTheory.Cardinal.Cofinality.Club
+public import Mathlib.SetTheory.Cardinal.Continuum
+public import Mathlib.Topology.MetricSpace.PiNat
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp2703`

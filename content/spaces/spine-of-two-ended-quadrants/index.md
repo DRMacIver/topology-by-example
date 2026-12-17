@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.SpineOfQuadrants"
-  module: TopologyByExample.Spaces.General.Bundle25
+  module: TopologyByExample.Spaces.LeafBundle010
 ---
 ## Definition
 
@@ -28,7 +28,7 @@ in $Z$.
 
 ## Description
 
-The space is [embedded-arc connected](embedded-arc-connected.md) and
+The space is [arc connected](arc-connected.md) and
 [semi-Hausdorff](semi-hausdorff.md), so it is T₁ (since
 [semi-Hausdorff spaces are T₁](../../theorems/semi-hausdorff-implies-t1.md)). It is
 [not locally Hausdorff](locally-hausdorff.md), because every neighbourhood of $0$ contains whole

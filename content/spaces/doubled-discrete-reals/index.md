@@ -7,7 +7,7 @@ construction:
   args: [discrete-reals, indiscrete-pair]
 lean:
   type: TopologyByExample.DoubledDiscreteReals.Space
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle09
+  module: TopologyByExample.Spaces.LeafBundle024
 references:
   - {source: steen-seebach-2e, locator: 'Example 5, item 7, p. 44'}
 forms:
@@ -24,7 +24,7 @@ of the two-point *blocks* $\{x\} \times \{0, 1\}$ ($x \in \mathbb{R}$).
 
 Each block $\{x\} \times \{0, 1\}$ is the smallest open neighbourhood of both of its points,
 so every nonempty open set has at least two points and no point is isolated; yet every
-arc-connected subset has at most one point, so the space is
-[not locally arc connected](locally-arc-connected.md). It is
+injectively path connected subset has at most one point, so the space is
+[not locally injectively path connected](locally-injectively-path-connected.md). It is
 [limit point compact](../../theorems/product-indiscrete-limit-point-compact.md) and
 [not Lindelöf](../../theorems/product-lindelof-first-factor.md).

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.IsolatedEnd
-  module: TopologyByExample.Spaces.General.Bundle07
+  module: TopologyByExample.Spaces.LeafBundle008
 forms:
   subject: the countable ordinals with an endpoint approached through isolated ordinals
 ---

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.SignTriples.sheet_nontrivial}
 lean:
   type: TopologyByExample.SignTriples.Sheet
-  module: TopologyByExample.Theorems.AlgebraicTopology.Bundle04
+  module: TopologyByExample.Theorems.FiniteHomotopyExamples
 forms:
   subject: the space of nonzero sign triples
 ---

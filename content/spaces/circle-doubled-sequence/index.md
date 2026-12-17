@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CircleDoubledSequence
-  module: TopologyByExample.Spaces.Polish.Bundle13
+  module: TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
 forms:
   subject: the circle with a doubled convergent sequence
 ---
@@ -24,6 +24,6 @@ This family contains $\emptyset$ and $X$ and is closed under arbitrary unions an
 
 ## Description
 
-The circle with a doubled convergent sequence is [T₁](t1.md), [compact](compact.md), [not strongly connected](strongly-connected.md), [arc connected](arc-connected.md), [locally path connected](locally-path-connected.md), and [not locally arc connected](locally-arc-connected.md).
+The circle with a doubled convergent sequence is [T₁](t1.md), [compact](compact.md), [not strongly connected](strongly-connected.md), [injectively path connected](injectively-path-connected.md), [locally path connected](locally-path-connected.md), and [not locally injectively path connected](locally-injectively-path-connected.md).
 
-Because it is locally path connected and not locally arc connected, it is not Hausdorff (since [Hausdorff locally path-connected spaces are locally arc connected](../../theorems/hausdorff-locally-path-connected-implies-locally-arc-connected.md)), hence fails all separation axioms from Hausdorff upward. Because it is compact, it is paracompact and countably metacompact; because it is nontrivial and arc connected, it is path connected, locally connected, connected, and neither biconnected, scattered, nor totally path disconnected.
+Because it is locally path connected and not locally injectively path connected, it is not Hausdorff (since [Hausdorff locally path-connected spaces are locally injectively path connected](../../theorems/hausdorff-locally-path-connected-implies-locally-injectively-path-connected.md)), hence fails all separation axioms from Hausdorff upward. Because it is compact, it is paracompact and countably metacompact; because it is nontrivial and injectively path connected, it is path connected, locally connected, connected, and neither biconnected, scattered, nor totally path disconnected.

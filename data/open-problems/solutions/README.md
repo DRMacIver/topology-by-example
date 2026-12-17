@@ -10,14 +10,19 @@ contributors or pull requests work on different problems concurrently.
 Every problem is a plain statement `P` (its catalogue Lean `Prop`); the catalogue's logical type
 (Type A/B/C) does not change what counts.
 
-* A problem is **resolved** when `P` is proved in ZFC, refuted in ZFC (`¬ P`), or shown
-  **independent** (both `P` and `¬ P` shown consistent, by one award or two).
+* A problem is **resolved** when `P` is proved in ZFC, refuted in ZFC (`¬ P`), or both `P` and
+  `¬ P` are shown to follow from certified ZFC-consistent hypotheses (either via a direct
+  `IndependentOfZFC P` bundle or across two half awards).
 * Showing **one direction consistent** is a **half award**: it pays half the problem's rating and
-  the problem stays open ("half solved"). Accepted evidence that `P` is consistent (symmetrically
-  for `¬ P`): a `ConsistentWithZFC P` bundle (or `ConsistentRelativeToSupercompact P`); or a Lean
-  proof of `H → P` with a `forcing_declaration` certifying `H` as `ConsistentWithZFC H`,
+  the problem stays open ("half solved"). Accepted evidence for `P` (symmetrically for `¬ P`): a
+  direct `ConsistentWithZFC P` bundle (or `ConsistentRelativeToSupercompact P`); or a Lean proof of
+  `H → P` paired with a `forcing_declaration` certifying `H` as `ConsistentWithZFC H`,
   `IndependentOfZFC H` (or `IndependentOfZFC H'` with `H = ¬ H'`), or
-  `ConsistentRelativeToSupercompact H` (PFA and the like count the same).
+  `ConsistentRelativeToSupercompact H` (PFA and the like count the same). Note the metamathematical
+  caveat in `lean/TopologyByExample/Forcing/Bridge/Basic.lean`: a Lean proof of `H → P` is a
+  theorem of Lean's type theory rather than a syntactic derivation of a first-order sentence for
+  `P` from ZFC plus `H`, so combining two such half awards yields a split by certified consistent
+  hypotheses rather than a mechanised syntactic independence proof of `P` itself.
 * An **equivalence** `P ↔ Q` (or `P ↔ ¬ Q`) with another problem `Q`, both open when it is
   recorded, closes the **lower-rated** of the two (on a tie, the later-numbered ID) and pays its
   rating. The record goes in the merged problem's file and names the survivor in `equivalent_to`,

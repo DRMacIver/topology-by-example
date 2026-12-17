@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.LeafBundle028
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Order.IntermediateValue
 

@@ -5,13 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Order.WellFounded
-public import Mathlib.Order.Zorn
-public import Mathlib.Tactic
-public import Mathlib.Topology.Baire.Lemmas
+import Mathlib.Tactic
 public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.LocallyConstant.Basic
 
 /-!

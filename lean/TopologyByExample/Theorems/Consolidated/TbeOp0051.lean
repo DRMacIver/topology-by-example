@@ -5,14 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Order.WellFoundedSet
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Topology.Algebra.Group.Pointwise
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Instances.AddCircle.Defs
-public import Mathlib.Topology.Ultrafilter
-public import TopologyByExample.Spaces.Wallace.Bundle02
-public import TopologyByExample.Spaces.Wallace.Bundle01
+public import TopologyByExample.Spaces.Wallace.FullTopologyMain
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0051`

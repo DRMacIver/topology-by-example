@@ -46,9 +46,12 @@ pub enum ProofNode {
         witness: NatExpr,
         body: Box<ProofNode>,
     },
-    /// Existential constant-family witness `ℕ → member` (product = `countable-power(member)`).
+    /// Existential constant-family witness (`ℕ → member` when `index_exp` is `None`, or
+    /// `Quotient.out (exp : Cardinal.{0}) → member` when `index_exp` is `Some(exp)`).
     ExistsConstFamily {
         var: String,
+        #[serde(default)]
+        index_exp: Option<CardExpr>,
         member: SpaceExpr,
         prod: SpaceExpr,
         body: Box<ProofNode>,
@@ -184,13 +187,13 @@ pub(crate) fn power_equiv_lean_lines(
     match kind {
         PowerEquivKind::ZeroToUnit => vec![
             format!(
-                "haveI : IsEmpty (Cardinal.out ({exp_lean})) := Cardinal.mk_eq_zero_iff.mp (by rw [Cardinal.mk_out])"
+                "haveI : IsEmpty (Quotient.out ({exp_lean})) := Cardinal.mk_eq_zero_iff.mp (by rw [Cardinal.mk_out])"
             ),
             format!("let _e : ({p_lean}) ≃ₜ ({e_lean}) := Homeomorph.homeomorphOfUnique ({p_lean}) ({e_lean})"),
         ],
         PowerEquivKind::OneToBase => vec![
             format!(
-                "have _ei : Cardinal.out ({exp_lean}) ≃ Unit := (Cardinal.eq.mp (by simp [Cardinal.mk_out])).some"
+                "have _ei : Quotient.out ({exp_lean}) ≃ Unit := (Cardinal.eq.mp (by simp [Cardinal.mk_out])).some"
             ),
             format!(
                 "let _e : ({p_lean}) ≃ₜ ({e_lean}) := (Homeomorph.piCongrLeft (Y := fun _ => ({b_lean})) _ei).trans (Homeomorph.funUnique Unit ({b_lean}))"
@@ -198,7 +201,7 @@ pub(crate) fn power_equiv_lean_lines(
         ],
         PowerEquivKind::TwoToProd => vec![
             format!(
-                "have _ei : Cardinal.out ({exp_lean}) ≃ Fin 2 := (Cardinal.eq.mp (by simp [Cardinal.mk_out])).some"
+                "have _ei : Quotient.out ({exp_lean}) ≃ Fin 2 := (Cardinal.eq.mp (by simp [Cardinal.mk_out])).some"
             ),
             format!(
                 "let _e : ({p_lean}) ≃ₜ ({e_lean}) := (Homeomorph.piCongrLeft (Y := fun _ => ({b_lean})) _ei).trans (Homeomorph.piFinTwo (fun _ => ({b_lean})))"
@@ -206,7 +209,7 @@ pub(crate) fn power_equiv_lean_lines(
         ],
         PowerEquivKind::Aleph0ToCountablePower => vec![
             format!(
-                "have _ei : Cardinal.out ({exp_lean}) ≃ ℕ := (Cardinal.eq.mp (by simp [Cardinal.mk_out])).some"
+                "have _ei : Quotient.out ({exp_lean}) ≃ ℕ := (Cardinal.eq.mp (by simp [Cardinal.mk_out])).some"
             ),
             format!(
                 "let _e : ({p_lean}) ≃ₜ ({e_lean}) := Homeomorph.piCongrLeft (Y := fun _ => ({b_lean})) _ei"
@@ -372,8 +375,12 @@ pub fn proof_from_contradiction(
                         let op = &kb.kb.operators[oi];
                         imports.extend(op.lean_modules.iter().cloned());
                         if let Some(ref op_tmpl) = op.lean {
-                            let arg_names: Vec<String> =
-                                (1..=op.arity).map(|i| format!("X{i}")).collect();
+                            let arg_names: Vec<String> = match op.arity {
+                                1 => vec!["X".to_string()],
+                                2 => vec!["X".to_string(), "Y".to_string()],
+                                n => (1..=n).map(|i| format!("X{i}")).collect(),
+                            };
+                            let default_arg = arg_names.first().map(|s| s.as_str()).unwrap_or("X");
                             let mut res_tmpl = op_tmpl.clone();
                             for (i, an) in arg_names.iter().enumerate() {
                                 res_tmpl = res_tmpl.replace(&format!("{{arg{}}}", i + 1), an);
@@ -390,9 +397,9 @@ pub fn proof_from_contradiction(
                                     res_tmpl.as_str()
                                 } else if let Some(rest) = role.strip_prefix("arg") {
                                     let idx = rest.parse::<usize>().unwrap_or(1).saturating_sub(1);
-                                    arg_names.get(idx).map(|s| s.as_str()).unwrap_or("X1")
+                                    arg_names.get(idx).map(|s| s.as_str()).unwrap_or(default_arg)
                                 } else {
-                                    "X1"
+                                    default_arg
                                 };
                                 let cn = format!("c{}", i + 1);
                                 cond_parts.push(format!("({})", cond_lean_at(kb, cid, target_v)));
@@ -447,9 +454,9 @@ pub fn proof_from_contradiction(
                                                 res_tmpl.as_str()
                                             } else if let Some(rest) = lit.role.strip_prefix("arg") {
                                                 let idx = rest.parse::<usize>().unwrap_or(1).saturating_sub(1);
-                                                arg_names.get(idx).map(|s| s.as_str()).unwrap_or("X1")
+                                                arg_names.get(idx).map(|s| s.as_str()).unwrap_or(default_arg)
                                             } else {
-                                                "X1"
+                                                default_arg
                                             };
                                             if lit.positive {
                                                 poss.push(format!("({})", prop_lean_at(kb, &lit.property, tv, true)));
@@ -650,17 +657,27 @@ pub fn proof_from_contradiction(
                     let k = step_counter;
                     step_counter += 1;
                     let mut lean_lines = Vec::new();
-                    if let Some(ref pterm) = cond.implied_by_proof {
+                    if prop_id == "empty-space-property" && !*positive && cond_id == "nonempty" {
+                        lean_lines.push(format!(
+                            "have _cimp{k} : ({}) → ({}) := not_isEmpty_iff.mp",
+                            prop_lean_at(kb, prop_id, &sp_lean, *positive),
+                            cond_lean_at(kb, cond_id, &sp_lean)
+                        ));
+                    } else if let Some(ref pterm) = cond.implied_by_proof {
                         lean_lines.push(format!(
                             "have _cimp{k} : ({}) → ({}) := by",
                             prop_lean_at(kb, prop_id, &sp_lean, *positive),
                             cond_lean_at(kb, cond_id, &sp_lean)
                         ));
-                        lean_lines.push("  intro h1".to_string());
-                        if is_prop_class(kb, prop_id, *positive) {
-                            lean_lines.push("  let := h1".to_string());
+                        if pterm.trim_start().starts_with("fun ") {
+                            lean_lines.push(format!("  exact ({pterm})"));
+                        } else {
+                            lean_lines.push("  intro h1".to_string());
+                            if is_prop_class(kb, prop_id, *positive) {
+                                lean_lines.push("  let := h1".to_string());
+                            }
+                            lean_lines.push(format!("  exact ({pterm})"));
                         }
-                        lean_lines.push(format!("  exact ({pterm})"));
                     }
                     steps.push(ProofStep {
                         english: format!(
@@ -707,6 +724,7 @@ pub fn proof_from_contradiction(
                 transfer_id,
                 premise_prop,
                 conclusion_prop,
+                guards,
                 lean_term,
                 lean_module,
                 ..
@@ -722,22 +740,38 @@ pub fn proof_from_contradiction(
                 if let Some(&pi) = kb.prop_idx.get(conclusion_prop) {
                     imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
                 }
+                for (_, gp, _) in guards {
+                    if let Some(&pi) = kb.prop_idx.get(gp) {
+                        imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                    }
+                }
 
                 let s_lean = render_space_lean(source_expr, kb);
                 let t_lean = render_space_lean(target_expr, kb);
+                let mut guard_sig = String::new();
+                let mut guard_binders = String::new();
+                let mut guard_lets = Vec::new();
+                for (gi, (role, gp, gpos)) in guards.iter().enumerate() {
+                    let sp_l = if role == "source" { &s_lean } else { &t_lean };
+                    guard_sig.push_str(&format!("({}) → ", prop_lean_at(kb, gp, sp_l, *gpos)));
+                    guard_binders.push_str(&format!(" hg{gi}"));
+                    if is_prop_class(kb, gp, *gpos) {
+                        guard_lets.push(format!("  let := hg{gi}"));
+                    }
+                }
                 let k = step_counter;
                 step_counter += 1;
                 let mut lean_lines = Vec::new();
                 if relation == "embeds" {
                     let edge_pred = embed_quals_lean(*edge_embed_quals);
                     lean_lines.push(format!(
-                        "have _rel{k} : (∃ f : ({s_lean}) → ({t_lean}), {edge_pred}) → ({}) → ({}) := by",
+                        "have _rel{k} : (∃ f : ({s_lean}) → ({t_lean}), {edge_pred}) → ({}) → {guard_sig}({}) := by",
                         prop_lean_at(kb, premise_prop, &t_lean, true),
                         prop_lean_at(kb, conclusion_prop, &s_lean, true)
                     ));
                     match (edge_embed_quals.closed, edge_embed_quals.open, edge_embed_quals.dense) {
                         (true, true, false) => {
-                            lean_lines.push("  rintro ⟨f, hf_c, hf_o⟩ hp".to_string());
+                            lean_lines.push(format!("  rintro ⟨f, hf_c, hf_o⟩ hp{guard_binders}"));
                             if req_embed_quals.closed {
                                 lean_lines.push("  have hf := hf_c".to_string());
                             } else if req_embed_quals.open {
@@ -747,7 +781,9 @@ pub fn proof_from_contradiction(
                             }
                         }
                         (true, true, true) => {
-                            lean_lines.push("  rintro ⟨f, hf_c, hf_o, _⟩ hp".to_string());
+                            lean_lines.push(format!(
+                                "  rintro ⟨f, hf_c, hf_o, hdense⟩ hp{guard_binders}"
+                            ));
                             if req_embed_quals.closed {
                                 lean_lines.push("  have hf := hf_c".to_string());
                             } else if req_embed_quals.open {
@@ -757,7 +793,7 @@ pub fn proof_from_contradiction(
                             }
                         }
                         (false, true, true) => {
-                            lean_lines.push("  rintro ⟨f, hf_o, _⟩ hp".to_string());
+                            lean_lines.push(format!("  rintro ⟨f, hf_o, hdense⟩ hp{guard_binders}"));
                             if req_embed_quals.open {
                                 lean_lines.push("  have hf := hf_o".to_string());
                             } else {
@@ -765,7 +801,7 @@ pub fn proof_from_contradiction(
                             }
                         }
                         (true, false, true) => {
-                            lean_lines.push("  rintro ⟨f, hf_c, _⟩ hp".to_string());
+                            lean_lines.push(format!("  rintro ⟨f, hf_c, hdense⟩ hp{guard_binders}"));
                             if req_embed_quals.closed {
                                 lean_lines.push("  have hf := hf_c".to_string());
                             } else {
@@ -773,10 +809,10 @@ pub fn proof_from_contradiction(
                             }
                         }
                         (false, false, true) => {
-                            lean_lines.push("  rintro ⟨f, hf, _⟩ hp".to_string());
+                            lean_lines.push(format!("  rintro ⟨f, hf, hdense⟩ hp{guard_binders}"));
                         }
                         _ => {
-                            lean_lines.push("  rintro ⟨f, hf⟩ hp".to_string());
+                            lean_lines.push(format!("  rintro ⟨f, hf⟩ hp{guard_binders}"));
                             if (edge_embed_quals.closed || edge_embed_quals.open)
                                 && req_embed_quals.is_bare()
                             {
@@ -787,31 +823,65 @@ pub fn proof_from_contradiction(
                     if is_prop_class(kb, premise_prop, true) {
                         lean_lines.push("  let := hp".to_string());
                     }
+                    lean_lines.extend(guard_lets);
                     lean_lines.push(format!("  exact {lean_term}"));
                 } else {
                     let edge_pred = map_quals_lean(*edge_map_quals);
                     lean_lines.push(format!(
-                        "have _rel{k} : (∃ f : ({s_lean}) → ({t_lean}), {edge_pred}) → ({}) → ({}) := by",
+                        "have _rel{k} : (∃ f : ({s_lean}) → ({t_lean}), {edge_pred}) → ({}) → {guard_sig}({}) := by",
                         prop_lean_at(kb, premise_prop, &s_lean, true),
                         prop_lean_at(kb, conclusion_prop, &t_lean, true)
                     ));
                     let mq = edge_map_quals.close();
-                    if mq.open && !mq.closed && !mq.perfect {
-                        lean_lines.push("  rintro ⟨f, hf, hopen, hsurj⟩ hp".to_string());
-                    } else if mq.closed && !mq.open && !mq.perfect {
-                        lean_lines.push("  rintro ⟨f, hf, hclosed, hsurj⟩ hp".to_string());
-                    } else if mq.perfect {
-                        lean_lines.push("  rintro ⟨f, hf, hclosed, hsurj, _⟩ hp".to_string());
-                    } else if mq.quotient && !mq.open && !mq.closed {
-                        lean_lines.push("  rintro ⟨f, hq⟩ hp".to_string());
+                    if mq.perfect || mq.proper {
+                        lean_lines
+                            .push(format!("  rintro ⟨f, hf, hclosed, hsurj, _⟩ hp{guard_binders}"));
+                        if lean_term.contains("hq") {
+                            lean_lines.push(
+                                "  have hq : Topology.IsQuotientMap f := hclosed.isQuotientMap hf hsurj"
+                                    .to_string(),
+                            );
+                        }
+                    } else if mq.cell_like || mq.monotone || mq.finite_to_one || mq.light {
+                        lean_lines.push(format!("  rintro ⟨f, hf, hsurj, _⟩ hp{guard_binders}"));
+                    } else if mq.open && mq.closed {
+                        lean_lines.push(format!(
+                            "  rintro ⟨f, hf, hopen, hclosed, hsurj⟩ hp{guard_binders}"
+                        ));
+                        if lean_term.contains("hq") {
+                            lean_lines.push(
+                                "  have hq : Topology.IsQuotientMap f := hopen.isQuotientMap hf hsurj"
+                                    .to_string(),
+                            );
+                        }
+                    } else if mq.open {
+                        lean_lines.push(format!("  rintro ⟨f, hf, hopen, hsurj⟩ hp{guard_binders}"));
+                        if lean_term.contains("hq") {
+                            lean_lines.push(
+                                "  have hq : Topology.IsQuotientMap f := hopen.isQuotientMap hf hsurj"
+                                    .to_string(),
+                            );
+                        }
+                    } else if mq.closed {
+                        lean_lines
+                            .push(format!("  rintro ⟨f, hf, hclosed, hsurj⟩ hp{guard_binders}"));
+                        if lean_term.contains("hq") {
+                            lean_lines.push(
+                                "  have hq : Topology.IsQuotientMap f := hclosed.isQuotientMap hf hsurj"
+                                    .to_string(),
+                            );
+                        }
+                    } else if mq.quotient {
+                        lean_lines.push(format!("  rintro ⟨f, hq⟩ hp{guard_binders}"));
                         lean_lines.push("  have hf := hq.continuous".to_string());
                         lean_lines.push("  have hsurj := hq.surjective".to_string());
                     } else {
-                        lean_lines.push("  rintro ⟨f, hf, hsurj⟩ hp".to_string());
+                        lean_lines.push(format!("  rintro ⟨f, hf, hsurj⟩ hp{guard_binders}"));
                     }
                     if is_prop_class(kb, premise_prop, true) {
                         lean_lines.push("  let := hp".to_string());
                     }
+                    lean_lines.extend(guard_lets);
                     lean_lines.push(format!("  exact {lean_term}"));
                 }
                 steps.push(ProofStep {
@@ -988,7 +1058,7 @@ pub fn proof_from_contradiction(
                     ),
                     "  intro hne hp".to_string(),
                     format!(
-                        "  have h_nonempty : Nonempty (Cardinal.out ({exp_lean})) := Cardinal.mk_ne_zero_iff.mp (by rwa [Cardinal.mk_out])"
+                        "  have h_nonempty : Nonempty (Quotient.out ({exp_lean})) := Cardinal.mk_ne_zero_iff.mp (by rwa [Cardinal.mk_out])"
                     ),
                     "  obtain ⟨i₀⟩ := h_nonempty".to_string(),
                 ];
@@ -997,7 +1067,7 @@ pub fn proof_from_contradiction(
                 }
                 if relation == "embeds" {
                     lean_lines.push(format!(
-                        "  have hf : Topology.IsEmbedding (fun x : ({b_lean}) => fun _ : Cardinal.out ({exp_lean}) => x) := Function.LeftInverse.isEmbedding (f := fun u : ({p_lean}) => u i₀) (fun _ => rfl) (continuous_apply i₀) (continuous_pi fun _ => continuous_id)"
+                        "  have hf : Topology.IsEmbedding (fun x : ({b_lean}) => fun _ : Quotient.out ({exp_lean}) => x) := Function.LeftInverse.isEmbedding (f := fun u : ({p_lean}) => u i₀) (fun _ => rfl) (continuous_apply i₀) (continuous_pi fun _ => continuous_id)"
                     ));
                     lean_lines.push(format!("  exact {lean_term}"));
                 } else {
@@ -1091,15 +1161,20 @@ pub fn proof_from_contradiction(
                 });
             }
             ClauseLabel::CardinalBridge {
+                space_expr,
                 prop_id,
                 value,
                 lean,
                 ..
             } => {
+                collect_space_imports(space_expr, kb, &mut imports);
+                let sp_lean = render_space_lean(space_expr, kb);
+                let lean_lines =
+                    cardinal_bridge_lean_lines(lean, &sp_lean, &mut step_counter, &mut imports);
                 let pred = property_phrase(kb, prop_id, *value);
                 steps.push(ProofStep {
                     english: format!("Cardinal bounds imply the space {pred} ({lean})."),
-                    lean_lines: Vec::new(),
+                    lean_lines,
                     theorem_id: None,
                     space_id: None,
                 });
@@ -1125,7 +1200,7 @@ pub fn proof_from_contradiction(
             match reason {
                 CardReason::BuiltinOrder { desc, lean } => {
                     if lean.contains("CardinalCharacteristics") || lean.contains("towerNumber") {
-                        imports.insert("TopologyByExample.Axioms.ConsolidatedPart02".to_string());
+                        imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
                     }
                     let lean_lines = if !lean.contains(" _")
                         && !lean.starts_with("by ")
@@ -1149,6 +1224,64 @@ pub fn proof_from_contradiction(
                     steps.push(ProofStep {
                         english: format!("Cardinal order: {desc}."),
                         lean_lines: vec![format!("-- {lean}")],
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+                CardReason::FamilySize {
+                    space_id,
+                    arg,
+                    desc,
+                } => {
+                    let mut lean_lines = Vec::new();
+                    if let Some(sp_expr) = c.space_exprs.get(*space_id) {
+                        collect_space_imports(sp_expr, kb, &mut imports);
+                        let sp_lean = render_space_lean(sp_expr, kb);
+                        let arg_lean = render_card_lean(arg, kb);
+                        let proof_term = family_size_proof_term(sp_expr, arg, kb);
+                        let k = step_counter;
+                        step_counter += 1;
+                        lean_lines.push(format!(
+                            "have _ord{k} : Cardinal.mk ({sp_lean}) = ({arg_lean}) := {proof_term}"
+                        ));
+                    }
+                    steps.push(ProofStep {
+                        english: format!("Cardinal order: {desc}."),
+                        lean_lines,
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+                CardReason::UncountableCardEqSize { space_id } => {
+                    let mut lean_lines = Vec::new();
+                    if let Some(sp_expr) = c.space_exprs.get(*space_id) {
+                        collect_space_imports(sp_expr, kb, &mut imports);
+                        let sp_lean = render_space_lean(sp_expr, kb);
+                        let k = step_counter;
+                        step_counter += 1;
+                        lean_lines.push(format!(
+                            "have _ord{k} : (Cardinal.aleph0 : Cardinal.{{0}}) < TopologyByExample.Cardinals.card ({sp_lean}) → TopologyByExample.Cardinals.card ({sp_lean}) ≤ Cardinal.mk ({sp_lean}) := fun h ↦ (le_total (Cardinal.aleph0 : Cardinal.{{0}}) (Cardinal.mk ({sp_lean}))).elim (fun hle ↦ max_le hle le_rfl) (fun hle ↦ False.elim (lt_irrefl _ (by rw [TopologyByExample.Cardinals.card, max_eq_left hle] at h; exact h)))"
+                        ));
+                        let k2 = step_counter;
+                        step_counter += 1;
+                        lean_lines.push(format!(
+                            "have _ord{k2} := TopologyByExample.Cardinals.mk_le_card ({sp_lean})"
+                        ));
+                        let k3 = step_counter;
+                        step_counter += 1;
+                        lean_lines.push(format!("have _ord{k3} := Cardinal.aleph0_lt_aleph_one.{{0}}"));
+                        for other_expr in &c.space_exprs {
+                            let o_lean = render_space_lean(other_expr, kb);
+                            let ko = step_counter;
+                            step_counter += 1;
+                            lean_lines.push(format!(
+                                "have _ord{ko} := TopologyByExample.Cardinals.aleph0_le_weight ({o_lean})"
+                            ));
+                        }
+                    }
+                    steps.push(ProofStep {
+                        english: "Cardinal order: uncountable card equals |X|.".to_string(),
+                        lean_lines,
                         theorem_id: None,
                         space_id: None,
                     });
@@ -1188,13 +1321,23 @@ pub fn proof_from_contradiction(
                     });
                 }
                 CardReason::Bridge {
+                    space_id,
                     space_name,
                     property,
                     positive,
                     lean,
-                    ..
                 } => {
                     let mut lean_lines = Vec::new();
+                    if let Some(sp_expr) = c.space_exprs.get(*space_id) {
+                        collect_space_imports(sp_expr, kb, &mut imports);
+                        let sp_lean = render_space_lean(sp_expr, kb);
+                        lean_lines.extend(cardinal_bridge_lean_lines(
+                            lean,
+                            &sp_lean,
+                            &mut step_counter,
+                            &mut imports,
+                        ));
+                    }
                     if let Some(sid) = space_name {
                         if emitted_bridge_facts.insert((sid.clone(), property.clone(), *positive)) {
                             if let Some(&si) = kb.space_idx.get(sid) {
@@ -1245,11 +1388,208 @@ pub fn proof_from_contradiction(
                         space_id: None,
                     });
                 }
-                CardReason::GeneralRule { desc, lean, .. }
-                | CardReason::RelationalRule { desc, lean, .. } => {
+                CardReason::GeneralRule {
+                    space_id,
+                    desc,
+                    lean,
+                    guards,
+                } => {
+                    let mut lean_lines = Vec::new();
+                    if let Some(sp_expr) = c.space_exprs.get(*space_id) {
+                        collect_space_imports(sp_expr, kb, &mut imports);
+                        let sp_lean = render_space_lean(sp_expr, kb);
+                        lean_lines.extend(cardinal_general_rule_lean_lines(
+                            lean,
+                            guards,
+                            sp_expr,
+                            &sp_lean,
+                            kb,
+                            &mut step_counter,
+                            &mut imports,
+                        ));
+                    }
                     steps.push(ProofStep {
                         english: format!("Cardinal inequality: {desc} ({lean})."),
-                        lean_lines: Vec::new(),
+                        lean_lines,
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+                CardReason::RelationalRule {
+                    source,
+                    target,
+                    relation,
+                    edge_embed_quals,
+                    edge_map_quals,
+                    req_embed_quals,
+                    func,
+                    direction,
+                    guards,
+                    desc,
+                    lean,
+                    lean_module,
+                } => {
+                    if !lean_module.is_empty() {
+                        imports.insert(lean_module.clone());
+                    }
+                    let mut lean_lines = Vec::new();
+                    if let (Some(src_expr), Some(tgt_expr)) =
+                        (c.space_exprs.get(*source), c.space_exprs.get(*target))
+                    {
+                        collect_space_imports(src_expr, kb, &mut imports);
+                        collect_space_imports(tgt_expr, kb, &mut imports);
+                        let s_lean = render_space_lean(src_expr, kb);
+                        let t_lean = render_space_lean(tgt_expr, kb);
+                        let card_fn = |sp: &str| {
+                            if func == "size" {
+                                format!("Cardinal.mk ({sp})")
+                            } else {
+                                format!("TopologyByExample.Cardinals.{func} ({sp})")
+                            }
+                        };
+                        let concl = match direction.as_str() {
+                            "source_le_target" => format!("{} ≤ {}", card_fn(&s_lean), card_fn(&t_lean)),
+                            "target_le_source" => format!("{} ≤ {}", card_fn(&t_lean), card_fn(&s_lean)),
+                            "eq" => format!("{} = {}", card_fn(&s_lean), card_fn(&t_lean)),
+                            _ => String::new(),
+                        };
+                        if !concl.is_empty() {
+                            let mut guard_sig = String::new();
+                            let mut guard_binders = String::new();
+                            let mut guard_lets = Vec::new();
+                            for (gi, (role, gp, gpos)) in guards.iter().enumerate() {
+                                if let Some(&pi) = kb.prop_idx.get(gp) {
+                                    imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                                }
+                                let sp_l = if role == "source" { &s_lean } else { &t_lean };
+                                guard_sig.push_str(&format!(
+                                    "({}) → ",
+                                    prop_lean_at(kb, gp, sp_l, *gpos)
+                                ));
+                                guard_binders.push_str(&format!(" hg{gi}"));
+                                if is_prop_class(kb, gp, *gpos) {
+                                    guard_lets.push(format!("  let := hg{gi}"));
+                                }
+                            }
+                            let k = step_counter;
+                            step_counter += 1;
+                            if relation == "embeds" {
+                                let edge_pred = embed_quals_lean(*edge_embed_quals);
+                                lean_lines.push(format!(
+                                    "have _rc{k} : (∃ f : ({s_lean}) → ({t_lean}), {edge_pred}) → {guard_sig}({concl}) := by"
+                                ));
+                                match (
+                                    edge_embed_quals.closed,
+                                    edge_embed_quals.open,
+                                    edge_embed_quals.dense,
+                                ) {
+                                    (true, true, false) => {
+                                        lean_lines.push(format!(
+                                            "  rintro ⟨f, hf_c, hf_o⟩{guard_binders}"
+                                        ));
+                                        if req_embed_quals.closed {
+                                            lean_lines.push("  have hf := hf_c".to_string());
+                                        } else if req_embed_quals.open {
+                                            lean_lines.push("  have hf := hf_o".to_string());
+                                        } else {
+                                            lean_lines
+                                                .push("  have hf := hf_c.isEmbedding".to_string());
+                                        }
+                                    }
+                                    (true, true, true) => {
+                                        lean_lines.push(format!(
+                                            "  rintro ⟨f, hf_c, hf_o, hdense⟩{guard_binders}"
+                                        ));
+                                        if req_embed_quals.closed {
+                                            lean_lines.push("  have hf := hf_c".to_string());
+                                        } else if req_embed_quals.open {
+                                            lean_lines.push("  have hf := hf_o".to_string());
+                                        } else {
+                                            lean_lines
+                                                .push("  have hf := hf_c.isEmbedding".to_string());
+                                        }
+                                    }
+                                    (false, true, true) => {
+                                        lean_lines.push(format!(
+                                            "  rintro ⟨f, hf_o, hdense⟩{guard_binders}"
+                                        ));
+                                        if req_embed_quals.open {
+                                            lean_lines.push("  have hf := hf_o".to_string());
+                                        } else {
+                                            lean_lines
+                                                .push("  have hf := hf_o.isEmbedding".to_string());
+                                        }
+                                    }
+                                    (true, false, true) => {
+                                        lean_lines.push(format!(
+                                            "  rintro ⟨f, hf_c, hdense⟩{guard_binders}"
+                                        ));
+                                        if req_embed_quals.closed {
+                                            lean_lines.push("  have hf := hf_c".to_string());
+                                        } else {
+                                            lean_lines
+                                                .push("  have hf := hf_c.isEmbedding".to_string());
+                                        }
+                                    }
+                                    (false, false, true) => {
+                                        lean_lines.push(format!(
+                                            "  rintro ⟨f, hf, hdense⟩{guard_binders}"
+                                        ));
+                                    }
+                                    _ => {
+                                        lean_lines.push(format!("  rintro ⟨f, hf⟩{guard_binders}"));
+                                        if (edge_embed_quals.closed || edge_embed_quals.open)
+                                            && req_embed_quals.is_bare()
+                                        {
+                                            lean_lines
+                                                .push("  have hf := hf.isEmbedding".to_string());
+                                        }
+                                    }
+                                }
+                                lean_lines.extend(guard_lets);
+                                lean_lines.push(format!("  exact {lean}"));
+                            } else {
+                                let edge_pred = map_quals_lean(*edge_map_quals);
+                                lean_lines.push(format!(
+                                    "have _rc{k} : (∃ f : ({s_lean}) → ({t_lean}), {edge_pred}) → {guard_sig}({concl}) := by"
+                                ));
+                                let mq = edge_map_quals.close();
+                                if mq.perfect || mq.proper {
+                                    lean_lines.push(format!(
+                                        "  rintro ⟨f, hf, hclosed, hsurj, _⟩{guard_binders}"
+                                    ));
+                                } else if mq.cell_like || mq.monotone || mq.finite_to_one || mq.light
+                                {
+                                    lean_lines
+                                        .push(format!("  rintro ⟨f, hf, hsurj, _⟩{guard_binders}"));
+                                } else if mq.open && mq.closed {
+                                    lean_lines.push(format!(
+                                        "  rintro ⟨f, hf, hopen, hclosed, hsurj⟩{guard_binders}"
+                                    ));
+                                } else if mq.open {
+                                    lean_lines.push(format!(
+                                        "  rintro ⟨f, hf, hopen, hsurj⟩{guard_binders}"
+                                    ));
+                                } else if mq.closed {
+                                    lean_lines.push(format!(
+                                        "  rintro ⟨f, hf, hclosed, hsurj⟩{guard_binders}"
+                                    ));
+                                } else if mq.quotient {
+                                    lean_lines.push(format!("  rintro ⟨f, hq⟩{guard_binders}"));
+                                    lean_lines.push("  have hf := hq.continuous".to_string());
+                                    lean_lines.push("  have hsurj := hq.surjective".to_string());
+                                } else {
+                                    lean_lines
+                                        .push(format!("  rintro ⟨f, hf, hsurj⟩{guard_binders}"));
+                                }
+                                lean_lines.extend(guard_lets);
+                                lean_lines.push(format!("  exact {lean}"));
+                            }
+                        }
+                    }
+                    steps.push(ProofStep {
+                        english: format!("Cardinal inequality: {desc} ({lean})."),
+                        lean_lines,
                         theorem_id: None,
                         space_id: None,
                     });
@@ -1266,6 +1606,33 @@ pub fn proof_from_contradiction(
                     steps.push(ProofStep {
                         english: format!("{desc}."),
                         lean_lines: Vec::new(),
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+                CardReason::ConstructionBound {
+                    desc,
+                    lean_lines,
+                    lean_module,
+                } => {
+                    if !lean_module.is_empty() {
+                        imports.insert(lean_module.clone());
+                    }
+                    let mut rendered = Vec::new();
+                    for line in lean_lines {
+                        let k = step_counter;
+                        step_counter += 1;
+                        let unique = line
+                            .replacen("have _cb_a0", &format!("have _cb_a0_{k}"), 1)
+                            .replacen("have _cb_nz", &format!("have _cb_nz_{k}"), 1)
+                            .replacen("have _cb_ge1", &format!("have _cb_ge1_{k}"), 1)
+                            .replacen("have _cb ", &format!("have _cb{k} "), 1)
+                            .replacen("have _cb:", &format!("have _cb{k}:"), 1);
+                        rendered.push(unique);
+                    }
+                    steps.push(ProofStep {
+                        english: format!("Cardinal bound: {desc}."),
+                        lean_lines: rendered,
                         theorem_id: None,
                         space_id: None,
                     });
@@ -1365,7 +1732,7 @@ fn collect_card_imports(expr: &CardExpr, kb: &KbIndex, imports: &mut BTreeSet<St
                 id.as_str(),
                 "bounding" | "dominating" | "splitting" | "tower" | "pseudoIntersection"
             ) {
-                imports.insert("TopologyByExample.Axioms.ConsolidatedPart02".to_string());
+                imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
             }
         }
         CardExpr::Nat { .. } | CardExpr::Var { .. } => {}
@@ -1522,7 +1889,10 @@ pub fn render_space_lean(expr: &SpaceExpr, kb: &KbIndex) -> String {
                 match fam.parametric_kind.as_deref() {
                     Some("discrete") => {
                         if let Some(k) = args.first() {
-                            return format!("Discrete ({})", render_card_carrier_lean(k, kb));
+                            return format!(
+                                "WithDiscreteTopology ({})",
+                                render_card_carrier_lean(k, kb)
+                            );
                         }
                     }
                     Some("indiscrete") => {
@@ -1574,7 +1944,7 @@ pub fn render_space_lean(expr: &SpaceExpr, kb: &KbIndex) -> String {
         }
         SpaceExpr::Power { base, exp } => {
             format!(
-                "(Cardinal.out ({})) → ({})",
+                "(Quotient.out (({}) : Cardinal.{{0}})) → ({})",
                 render_card_lean(exp, kb),
                 render_space_lean(base, kb)
             )
@@ -1583,14 +1953,195 @@ pub fn render_space_lean(expr: &SpaceExpr, kb: &KbIndex) -> String {
     }
 }
 
-fn render_card_carrier_lean(c: &CardExpr, kb: &KbIndex) -> String {
+fn cardinal_bridge_lean_lines(
+    lean: &str,
+    sp_lean: &str,
+    step_counter: &mut usize,
+    imports: &mut BTreeSet<String>,
+) -> Vec<String> {
+    if lean.is_empty() || lean == "Iff.rfl" {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    let k = *step_counter;
+    match lean {
+        "Cardinal.mk_le_aleph0_iff"
+        | "Cardinal.mk_lt_aleph0_iff"
+        | "Cardinal.mk_eq_zero_iff"
+        | "Cardinal.le_one_iff_subsingleton" => {
+            *step_counter += 1;
+            out.push(format!("have _cb{k} := @{lean} ({sp_lean})"));
+        }
+        "TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff" => {
+            imports.insert("TopologyByExample.Cardinals.Basic".to_string());
+            *step_counter += 1;
+            out.push(format!(
+                "have _cb{k} := fun (h : T1Space ({sp_lean})) ↦ by let := h; exact {lean} (X := {sp_lean})"
+            ));
+            let k2 = *step_counter;
+            *step_counter += 1;
+            out.push(format!(
+                "have _cb{k2} := TopologyByExample.Cardinals.aleph0_le_pseudocharacter ({sp_lean})"
+            ));
+        }
+        _ if lean.starts_with("TopologyByExample.Cardinals.") => {
+            imports.insert("TopologyByExample.Cardinals.Basic".to_string());
+            if lean.contains("hereditaryDensity_countable")
+                || lean.contains("hereditaryLindelof_countable")
+            {
+                imports.insert("TopologyByExample.Cardinals.SparseTwin002".to_string());
+            }
+            *step_counter += 1;
+            out.push(format!("have _cb{k} := {lean} (X := {sp_lean})"));
+            if let Some(func) = lean
+                .strip_prefix("TopologyByExample.Cardinals.")
+                .and_then(|s| s.strip_suffix("_eq_aleph0_iff"))
+            {
+                let k2 = *step_counter;
+                *step_counter += 1;
+                out.push(format!(
+                    "have _cb{k2} := TopologyByExample.Cardinals.aleph0_le_{func} ({sp_lean})"
+                ));
+            }
+        }
+        _ => {}
+    }
+    out
+}
+
+fn family_size_proof_term(sp_expr: &SpaceExpr, arg: &CardExpr, kb: &KbIndex) -> String {
+    let inner = match arg {
+        CardExpr::Nat { .. } => "Cardinal.mk_fin _".to_string(),
+        CardExpr::Const { id } if id == "zero" => "Cardinal.mk_eq_zero _".to_string(),
+        CardExpr::Const { id } if id == "one" => "Cardinal.mk_punit".to_string(),
+        CardExpr::Const { id } if id == "aleph0" => "Cardinal.mk_denumerable ℕ".to_string(),
+        CardExpr::Const { id } if id == "c" => "Cardinal.mk_real".to_string(),
+        CardExpr::Pow { base, exp }
+            if matches!(base.as_ref(), CardExpr::Nat { value: 2 })
+                && matches!(exp.as_ref(), CardExpr::Func { func, .. } if func == "size") =>
+        {
+            "Cardinal.mk_set".to_string()
+        }
+        other => format!(
+            "Cardinal.mk_out (({}) : Cardinal.{{0}})",
+            render_card_lean(other, kb)
+        ),
+    };
+    if let SpaceExpr::Family { family, .. } = sp_expr {
+        if let Some(&fi) = kb.family_idx.get(family) {
+            if kb.kb.families[fi].parametric_kind.as_deref() == Some("discrete") {
+                return format!("(Cardinal.mk_congr (WithTopology.equiv _ ⊥)).trans ({inner})");
+            }
+        }
+    }
+    inner
+}
+
+fn cardinal_general_rule_lean_lines(
+    lean: &str,
+    guards: &[String],
+    _sp_expr: &SpaceExpr,
+    sp_lean: &str,
+    _kb: &KbIndex,
+    step_counter: &mut usize,
+    imports: &mut BTreeSet<String>,
+) -> Vec<String> {
+    let mut out = Vec::new();
+    let has_discrete_inst = sp_lean.starts_with("WithDiscreteTopology ");
+    if lean == "TopologyByExample.Cardinals.weight_le_of_card_character" {
+        imports.insert("TopologyByExample.Cardinals.Basic".to_string());
+        imports.insert("TopologyByExample.Cardinals.Inequalities".to_string());
+        let k = *step_counter;
+        *step_counter += 1;
+        out.push(format!(
+            "have _cr{k} := TopologyByExample.Cardinals.weight_le_max_card_character ({sp_lean})"
+        ));
+        let k2 = *step_counter;
+        *step_counter += 1;
+        out.push(format!(
+            "have _cr{k2} := TopologyByExample.Cardinals.aleph0_le_card ({sp_lean})"
+        ));
+        let k3 = *step_counter;
+        *step_counter += 1;
+        out.push(format!(
+            "have _cr{k3} := TopologyByExample.Cardinals.mk_le_card ({sp_lean})"
+        ));
+        if has_discrete_inst {
+            let k4 = *step_counter;
+            *step_counter += 1;
+            out.push(format!(
+                "have _cr{k4} : TopologyByExample.Cardinals.character ({sp_lean}) = Cardinal.aleph0 := TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr inferInstance"
+            ));
+        }
+        return out;
+    }
+    if lean == "TopologyByExample.Cardinals.card_le_cellularity_of_discrete"
+        || lean == "TopologyByExample.Cardinals.card_le_extent_of_discrete"
+    {
+        imports.insert("TopologyByExample.Cardinals.SparseTwin002".to_string());
+        let k = *step_counter;
+        *step_counter += 1;
+        if has_discrete_inst {
+            out.push(format!("have _cr{k} := {lean} ({sp_lean})"));
+        } else {
+            out.push(format!(
+                "have _cr{k} := fun (h : DiscreteTopology ({sp_lean})) ↦ by let := h; exact {lean} ({sp_lean})"
+            ));
+        }
+        return out;
+    }
+    if !guards.is_empty() {
+        return out;
+    }
+    let Some(suffix) = lean.strip_prefix("TopologyByExample.Cardinals.") else {
+        return out;
+    };
+    let is_basic_or_ineq = suffix.starts_with("aleph0_le_")
+        || matches!(
+            suffix,
+            "mk_le_card"
+                | "cellularity_le_density"
+                | "density_le_piWeight"
+                | "piWeight_le_weight"
+                | "density_le_networkWeight"
+                | "networkWeight_le_weight"
+                | "networkWeight_le_card"
+                | "lindelofDegree_le_networkWeight"
+                | "character_le_weight"
+                | "piCharacter_le_character"
+                | "piCharacter_le_piWeight"
+                | "tightness_le_character"
+                | "spread_le_hereditaryDensity"
+                | "spread_le_hereditaryLindelof"
+                | "extent_le_spread"
+                | "extent_le_lindelofDegree"
+                | "density_le_hereditaryDensity"
+                | "lindelofDegree_le_hereditaryLindelof"
+                | "cellularity_le_spread"
+                | "hereditaryDensity_le_networkWeight"
+                | "hereditaryLindelof_le_networkWeight"
+        );
+    if !is_basic_or_ineq {
+        return out;
+    }
+    imports.insert("TopologyByExample.Cardinals.Basic".to_string());
+    imports.insert("TopologyByExample.Cardinals.Inequalities".to_string());
+    let k = *step_counter;
+    *step_counter += 1;
+    out.push(format!("have _cr{k} := {lean} ({sp_lean})"));
+    out
+}
+
+pub(crate) fn render_card_carrier_lean(c: &CardExpr, kb: &KbIndex) -> String {
     match c {
         CardExpr::Nat { value } => format!("Fin {value}"),
         CardExpr::Const { id } if id == "zero" => "Empty".to_string(),
         CardExpr::Const { id } if id == "one" => "Unit".to_string(),
         CardExpr::Const { id } if id == "aleph0" => "ℕ".to_string(),
         CardExpr::Const { id } if id == "c" => "ℝ".to_string(),
-        CardExpr::Const { id } if id == "aleph1" => "Ordinal.Iio Cardinal.aleph_one.ord".to_string(),
+        CardExpr::Const { id } if id == "aleph1" => {
+            "Quotient.out ((Cardinal.aleph 1) : Cardinal.{0})".to_string()
+        }
         CardExpr::Pow { base, exp } => {
             if matches!(base.as_ref(), CardExpr::Nat { value: 2 }) {
                 if let CardExpr::Func { func, space } = exp.as_ref() {
@@ -1599,9 +2150,12 @@ fn render_card_carrier_lean(c: &CardExpr, kb: &KbIndex) -> String {
                     }
                 }
             }
-            format!("Cardinal.out ({})", render_card_lean(c, kb))
+            format!("Quotient.out (({}) : Cardinal.{{0}})", render_card_lean(c, kb))
         }
-        other => format!("Cardinal.out ({})", render_card_lean(other, kb)),
+        other => format!(
+            "Quotient.out (({}) : Cardinal.{{0}})",
+            render_card_lean(other, kb)
+        ),
     }
 }
 
@@ -2105,6 +2659,26 @@ pub fn render_proof(
     }
 }
 
+fn proof_contains_witness(node: &ProofNode) -> bool {
+    match node {
+        ProofNode::ExistsSpace { .. }
+        | ProofNode::ExistsCard { .. }
+        | ProofNode::ExistsNat { .. }
+        | ProofNode::ExistsConstFamily { .. } => true,
+        ProofNode::ForallIntro { body, .. } | ProofNode::WithLemmas { body, .. } => {
+            proof_contains_witness(body)
+        }
+        ProofNode::OrIntro { inner, .. } | ProofNode::OrGuarded { inner, .. } => {
+            proof_contains_witness(inner)
+        }
+        ProofNode::AndIntro { items } => items.iter().any(proof_contains_witness),
+        ProofNode::Trivial
+        | ProofNode::FamilyProductPreservation { .. }
+        | ProofNode::DirectAtom { .. }
+        | ProofNode::ByContradiction { .. } => false,
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 fn emit_proof(
     node: &ProofNode,
@@ -2146,7 +2720,9 @@ fn emit_proof(
             lean.push(format!("{pad}trivial"));
         }
         ProofNode::ForallIntro { var, sort, body } => {
-            english.push(format!("{epad}Let `{var}` be an arbitrary {sort}."));
+            if proof_contains_witness(body) {
+                english.push(format!("{epad}For any {sort} `{var}`:"));
+            }
             let next_surface = match surface {
                 Formula::Quant { body: b, .. } => b.as_ref(),
                 other => other,
@@ -2250,6 +2826,7 @@ fn emit_proof(
         }
         ProofNode::ExistsConstFamily {
             var,
+            index_exp,
             member,
             prod,
             body,
@@ -2258,12 +2835,30 @@ fn emit_proof(
             let lean_m = render_space_lean(member, kb);
             collect_space_imports(member, kb, imports);
             collect_space_imports(prod, kb, imports);
+            if let Some(exp) = index_exp {
+                collect_card_imports(exp, kb, imports);
+            }
             if let SpaceExpr::Named { id } = member {
                 spaces.insert(id.clone());
             }
-            witnesses.push((var.clone(), format!("ℕ → {member}")));
+            let (idx_display, idx_lean, eng_desc) = match index_exp {
+                None => (
+                    "ℕ".to_string(),
+                    "ℕ".to_string(),
+                    format!("the constant countable family of copies of {eng_m} (`ℕ → {member}`)"),
+                ),
+                Some(exp) => {
+                    let exp_lean = render_card_lean(exp, kb);
+                    (
+                        exp.to_string(),
+                        format!("Quotient.out (({exp_lean}) : Cardinal.{{0}})"),
+                        format!("the constant family of {exp} copies of {eng_m} (`{exp} → {member}`)"),
+                    )
+                }
+            };
+            witnesses.push((var.clone(), format!("{idx_display} → {member}")));
             english.push(format!(
-                "{epad}Take `{var}` = the constant countable family of copies of {eng_m} (`ℕ → {member}`), whose Tychonoff product is `{prod}`."
+                "{epad}Take `{var}` = {eng_desc}, whose Tychonoff product is `{prod}`."
             ));
             let next_surface = match surface {
                 Formula::Quant { body: b, .. } => subst_family_const_formula(b, var, member, prod),
@@ -2271,14 +2866,23 @@ fn emit_proof(
             };
             if negated {
                 lean.push(format!("{pad}classical"));
-                lean.push(format!("{pad}rw [not_forall]; refine ⟨ℕ, ?_⟩"));
+                lean.push(format!("{pad}rw [not_forall]; refine ⟨{idx_lean}, ?_⟩"));
                 lean.push(format!("{pad}rw [not_forall]; refine ⟨fun _ => ({lean_m}), ?_⟩"));
                 lean.push(format!("{pad}rw [not_forall]; refine ⟨fun _ => inferInstance, ?_⟩"));
             } else {
                 lean.push(format!(
-                    "{pad}refine ⟨ℕ, fun _ => ({lean_m}), fun _ => inferInstance, ?_⟩"
+                    "{pad}refine ⟨{idx_lean}, fun _ => ({lean_m}), fun _ => inferInstance, ?_⟩"
                 ));
             }
+            if let Some(exp) = index_exp {
+                let exp_lean = render_card_lean(exp, kb);
+                if let Some(nz) = concrete_card_ne_zero_lean(exp) {
+                    lean.push(format!(
+                        "{pad}have : Nonempty (Quotient.out (({exp_lean}) : Cardinal.{{0}})) := Cardinal.mk_ne_zero_iff.mp (by rw [Cardinal.mk_out]; exact {nz})"
+                    ));
+                }
+            }
+            lean.push(format!("{pad}dsimp only; simp only [forall_const, exists_const]"));
             emit_proof(
                 body,
                 &next_surface,
@@ -2613,7 +3217,9 @@ fn emit_proof(
                 if !st.lean_lines.is_empty() {
                     lean.push(format!("{pad}-- {}", st.english));
                     for line in &st.lean_lines {
-                        lean.push(format!("{pad}{line}"));
+                        for subline in line.lines() {
+                            lean.push(format!("{pad}{subline}"));
+                        }
                     }
                 }
             }

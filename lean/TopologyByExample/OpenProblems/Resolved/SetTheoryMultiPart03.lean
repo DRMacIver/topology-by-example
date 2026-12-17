@@ -8,11 +8,8 @@ module
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import TopologyByExample.Axioms.ConsolidatedPart02
-public import TopologyByExample.Axioms.ConsolidatedPart04
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Cardinals.ConsolidatedPart06
-public import TopologyByExample.Cardinals.Inequalities
+public import TopologyByExample.Axioms.ProperForcingAxiom
+public import TopologyByExample.Cardinals.GchSpaces
 public import TopologyByExample.OpenProblems.BetaNatAndUltrafilters
 public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
@@ -24,9 +21,7 @@ public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.QagtPartQ3
 public import TopologyByExample.OpenProblems.SelectionAndReals
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Theorems.General.Bundle04
+public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoryMultiPart03`
@@ -462,7 +457,7 @@ private def prefixCode (s : ℕ → Bool) (k : ℕ) : ℕ :=
 private theorem prefixCode_lt (s : ℕ → Bool) (k : ℕ) : prefixCode s k < 2 ^ (k + 1) := by
   have hsum : ((Finset.range k).sum fun i => if s i then 2 ^ i else 0) < 2 ^ k := by
     induction k with
-    | zero => simp
+    | zero => simp only [Finset.range_zero, Finset.sum_empty, pow_zero, Order.lt_one_iff]
     | succ k ih =>
       rw [Finset.sum_range_succ, Nat.pow_succ]
       split_ifs <;> omega
@@ -491,11 +486,11 @@ private theorem prefixCode_testBit (s : ℕ → Bool) (k i : ℕ) (hik : i < k) 
       · have hmod : (if s n then 2 ^ n else 0) % 2 ^ (i + 1) = 0 := by
           split_ifs
           · exact Nat.dvd_iff_mod_eq_zero.mp (Nat.pow_dvd_pow 2 (by omega))
-          · simp
+          · simp only [Nat.zero_mod]
         have hlt_sum : ((Finset.range n).sum fun j => if s j then 2 ^ j else 0) < 2 ^ n := by
           clear ih hmod hlt hn
           induction n with
-          | zero => simp
+          | zero => simp only [Finset.range_zero, Finset.sum_empty, pow_zero, Order.lt_one_iff]
           | succ m ihm =>
             rw [Finset.sum_range_succ, Nat.pow_succ]
             split_ifs <;> omega
@@ -507,7 +502,7 @@ private theorem prefixCode_testBit (s : ℕ → Bool) (k i : ℕ) (hik : i < k) 
           split_ifs
           · rw [Nat.add_div_of_dvd_left (Nat.pow_dvd_pow 2 (by omega)),
               Nat.pow_div (by omega) (by omega)]
-          · simp
+          · simp only [add_zero]
         rw [hdiv]
         have heven : (if s n then 2 ^ (n - i) else 0) % 2 = 0 := by
           split_ifs
@@ -515,14 +510,14 @@ private theorem prefixCode_testBit (s : ℕ → Bool) (k i : ℕ) (hik : i < k) 
             have hpow : 2 ^ (n - i) = 2 * 2 ^ (n - i - 1) := by
               conv_lhs => rw [← Nat.sub_add_cancel hpos, Nat.pow_succ, mul_comm]
             rw [hpow]; omega
-          · simp
+          · simp only [Nat.zero_mod]
         rw [Nat.add_mod, heven, add_zero, Nat.mod_mod]
         rw [← Nat.testBit_eq_decide_div_mod_eq]
         exact ih hlt
       · have hlt_sum : ((Finset.range i).sum fun j => if s j then 2 ^ j else 0) < 2 ^ i := by
           clear ih hn
           induction i with
-          | zero => simp
+          | zero => simp only [Finset.range_zero, Finset.sum_empty, pow_zero, Order.lt_one_iff]
           | succ m ihm =>
             rw [Finset.sum_range_succ, Nat.pow_succ]
             split_ifs <;> omega
@@ -836,7 +831,7 @@ theorem splittingLeUltrapowerCofinality_of_ch (hCH : Cardinal.continuum.{0} = �
   have hne : {κ : Cardinal.{0} | ∃ F : Set (ℕ → ℕ), #F = κ ∧
       ∀ g : ℕ → ℕ, ∃ f ∈ F, {n : ℕ | g n ≤ f n} ∈ U.val}.Nonempty :=
     ⟨#(univ : Set (ℕ → ℕ)), univ, rfl, fun g => ⟨g, mem_univ _, by
-      have : {n : ℕ | g n ≤ g n} = univ := by ext n; simp
+      have : {n : ℕ | g n ≤ g n} = univ := by ext n; simp only [Std.le_refl, ofPred_true, mem_univ]
       rw [this]; exact Filter.univ_mem⟩⟩
   refine le_csInf hne ?_
   rintro κ ⟨F, rfl, hF⟩
@@ -1140,7 +1135,7 @@ private theorem continuous_tent (c δ : ℝ) : Continuous (tent c δ) :=
   continuous_const.max (continuous_const.sub ((continuous_id.sub continuous_const).abs.div_const δ))
 
 private theorem tent_self (c δ : ℝ) : tent c δ c = 1 := by
-  simp [tent]
+  simp only [tent, sub_self, abs_zero, zero_div, sub_zero, zero_le_one, sup_of_le_right]
 
 private theorem tent_eq_zero_of_le (c : ℝ) {δ : ℝ} (hδ : 0 < δ) {x : ℝ} (h : δ ≤ |x - c|) :
     tent c δ x = 0 := by
@@ -1185,7 +1180,7 @@ private theorem isOpen_cpUnitOpen : IsOpen cpUnitOpen := by
       ({g : CpSpace I | g.val zeroPt < (1 : ℝ) / (m + 1)} ∩
         {g : CpSpace I | ∀ k ∈ Finset.range (m + 1),
           ∃ x : I, (k : ℝ) / (m + 1) < x.val ∧ x.val < ((k : ℝ) + 1) / (m + 1) ∧ 1 < g.val x}) := by
-    ext g; simp
+    ext g; simp only [one_div, Order.lt_add_one_iff, mem_ofPred_eq, Finset.mem_range, mem_inter_iff]
   rw [heq]
   exact h1.inter (h2.inter h3)
 
@@ -1452,7 +1447,8 @@ private theorem not_kappaFrechet_cp_unitInterval :
       have hfl : (Nat.floor (a * ((m n : ℝ) + 1)) : ℝ) ≤ a * ((m n : ℝ) + 1) :=
         Nat.floor_le (mul_nonneg ha0 (by positivity))
       have hk_le : (k : ℝ) + 1 ≤ a * ((m n : ℝ) + 1) + 2 := by
-        have : (k : ℝ) = (Nat.floor (a * ((m n : ℝ) + 1)) : ℝ) + 1 := by simp [k]
+        have : (k : ℝ) = (Nat.floor (a * ((m n : ℝ) + 1)) : ℝ) + 1 := by simp only [Nat.cast_add,
+            Nat.cast_one, k]
         linarith
       rw [div_lt_iff₀ (by positivity : (0 : ℝ) < (m n : ℝ) + 1)]
       rw [div_lt_iff₀ (by positivity : (0 : ℝ) < (m n : ℝ) + 1)] at hinv_small
@@ -2198,7 +2194,7 @@ private theorem cantor_embedding_of_dense_cyl (f : (ℕ → Bool) → (ℕ → B
       refine List.prefix_iff_getElem?.mpr fun i hi => ?_
       have hi' : i < s'.length := by simp [s', L']; omega
       rw [List.getElem?_eq_getElem hi']
-      simp [s', hxs i hi]
+      simp only [List.getElem_ofFn, hxs i hi, s']
     refine ⟨s', hss', by simp [s', L'], n, hnm, hnA, fun z hz => hLsub ?_⟩
     intro i hi
     have hiL : i < L := by simpa using hi
@@ -2213,7 +2209,7 @@ private theorem cantor_embedding_of_dense_cyl (f : (ℕ → Bool) → (ℕ → B
   let node (σ : List Bool) : {s : List Bool // t <+: s} :=
     σ.foldl nextNode ⟨t, List.prefix_refl t⟩
   have hnode_append : ∀ σ b, node (σ ++ [b]) = nextNode (node σ) b := fun σ b => by
-    simp [node]
+    simp only [List.foldl_append, List.foldl_cons, List.foldl_nil, node]
   have hnext_pref : ∀ prev b, (prev.val ++ [b]) <+: (nextNode prev b).val := fun prev b =>
     (hstep (prev.val ++ [b]) (prev.property.trans (List.prefix_append prev.val [b]))
       (prev.val.length + 1)).choose_spec.1
@@ -2292,7 +2288,7 @@ private theorem cantor_embedding_of_dense_cyl (f : (ℕ → Bool) → (ℕ → B
     change e z i = b
     have heq : e z i = e y i := by
       dsimp only [e]
-      simp [hpref_eq]
+      simp only [hpref_eq]
     rw [heq]
     exact hy
   have he_inj : Injective e := by
@@ -2304,12 +2300,12 @@ private theorem cantor_embedding_of_dense_cyl (f : (ℕ → Bool) → (ℕ → B
     have hk_ne : y k ≠ z k := Nat.find_spec hdiff
     have hpref_eq : pref y k = pref z k := by
       apply List.ext_getElem
-      · simp [pref]
+      · simp only [List.length_ofFn, pref]
       · intro i hi1 hi2
         have hik : i < k := by simpa [pref] using hi1
         have heqi : y i = z i := by
           by_contra h; exact Nat.find_min hdiff hik h
-        simp [pref, heqi]
+        simp only [List.getElem_ofFn, heqi, pref]
     let p := node (pref y k)
     let idx := p.val.length
     have hpy : e y idx = y k := by
@@ -2591,7 +2587,7 @@ theorem normalSpaceExpExtentLeExpDensity_of_gch
   have hext : topExtent X ≤ topDensity X := by
     apply csSup_le
     · refine ⟨0, ∅, isClosed_empty, isDiscrete_iff_discreteTopology.mpr inferInstance, ?_⟩
-      simp
+      simp only [Cardinal.mk_eq_zero]
     · rintro κ ⟨F, hFcl, hFdisc, rfl⟩
       dsimp only [topDensity]
       rw [← hDcard]
@@ -2884,7 +2880,7 @@ theorem partitionReapingNumberEqualsMaxReapingDominating_of_ch
           simp only [mem_union, Finset.mem_coe, Finset.mem_range, not_or] at hnot
           have hlt : x₀ < y := by omega
           have hfalse := hmono x₀ hx₀A y hyA hx₀F hnot.1 hlt
-          simp [c, hyX] at hfalse
+          simp only [hyX, decide_true, Bool.true_eq_false, c] at hfalse
         exact (hsplits A hA).1 (((Finset.finite_toSet F).union (Finset.finite_toSet _)).subset hsub)
       · have hsub : A \ X ⊆ (F : Set ℕ) ∪ (Finset.range (x₀ + 1) : Set ℕ) := by
           intro y ⟨hyA, hyX⟩
@@ -2892,7 +2888,7 @@ theorem partitionReapingNumberEqualsMaxReapingDominating_of_ch
           simp only [mem_union, Finset.mem_coe, Finset.mem_range, not_or] at hnot
           have hlt : x₀ < y := by omega
           have htrue := hmono x₀ hx₀A y hyA hx₀F hnot.1 hlt
-          simp [c, hyX] at htrue
+          simp only [hyX, decide_false, Bool.false_eq_true, c] at htrue
         exact (hsplits A hA).2 (((Finset.finite_toSet F).union (Finset.finite_toSet _)).subset hsub)
     exact CardinalCharacteristics.aleph_one_le_reapingNumber.trans
       (CardinalCharacteristics.reapingNumber_le_of_witness hreap)
@@ -3253,7 +3249,7 @@ private theorem card_split_reaping_family {I : Type} {κ : Cardinal.{0}}
     have hInonempty : Nonempty I :=
       Cardinal.mk_ne_zero_iff.mp (hI ▸ (Cardinal.aleph0_pos.trans_le hκinf).ne')
     let J := κ.ord.ToType
-    have hJ : #J = κ := by simp [J]
+    have hJ : #J = κ := by simp only [Cardinal.mk_toType, Cardinal.card_ord, J]
     have hprod_le : #(ℛ × I) ≤ #J := by
       rw [hJ, Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id, hI]
       exact (mul_le_mul' hℛle le_rfl).trans (le_of_eq (Cardinal.mul_eq_self hκinf))
@@ -3816,7 +3812,7 @@ theorem gchWithEveryOmegaTwoAronszajnTreeSpecial_not_of_higherSouslinGCH
           right_inv := fun ⟨i, ⟨x, hx⟩⟩ => by subst hx; rfl }
     calc #(TreeNode T) = Cardinal.sum fun i : I => #(f ⁻¹' {i} : Set (TreeNode T)) := heq
       _ ≤ Cardinal.sum (fun _ : I => (ℵ₁ : Cardinal.{0})) := Cardinal.sum_le_sum _ _ hfib
-      _ = #I * ℵ₁ := by simp [Cardinal.sum_const]
+      _ = #I * ℵ₁ := by simp only [Cardinal.sum_const, Cardinal.lift_eq_id, id_eq]
       _ ≤ ℵ₁ * ℵ₁ := mul_le_mul' hIcard le_rfl
       _ = ℵ₁ := Cardinal.mul_eq_self Cardinal.aleph0_lt_aleph_one.le
   have hT_ge : (Cardinal.aleph.{0} 2 : Cardinal.{0}) ≤ #(TreeNode T) := by

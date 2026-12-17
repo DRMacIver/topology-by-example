@@ -340,6 +340,128 @@ pub struct CardinalRuleDef {
     pub needs: Vec<(String, String)>,
 }
 
+/// Declarative cardinal expression template used in `ConstructionCardinalLaw`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum CardTermSpec {
+    ResultFunc { func: String },
+    ArgFunc { arg: usize, func: String },
+    Exp,
+    Const { id: String },
+    Max {
+        left: Box<CardTermSpec>,
+        right: Box<CardTermSpec>,
+    },
+}
+
+/// Declarative cardinal bound/identity for a topological construction (`sum`, `product`, `power`, ...).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConstructionCardinalLaw {
+    pub id: String,
+    pub operator: String,
+    pub left: CardTermSpec,
+    /// `"="`, `"<="`, `">="`
+    pub op: String,
+    pub right: CardTermSpec,
+    /// Optional property guards on arguments: `(role: "arg0"|"arg1", prop_id, positive)`.
+    #[serde(default)]
+    pub guards: Vec<(String, String, bool)>,
+    #[serde(default)]
+    pub exp_gt_zero: bool,
+    pub desc: String,
+    #[serde(default)]
+    pub lean_lines: Vec<String>,
+    #[serde(default)]
+    pub lean_module: String,
+}
+
+/// Declarative cardinal monotonicity law along an embedding or continuous surjection.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RelationalCardinalLaw {
+    pub id: String,
+    /// `"embeds"` or `"surjects"`
+    pub relation: String,
+    pub func: String,
+    /// `"source_le_target"`, `"target_le_source"`, or `"eq"`
+    pub direction: String,
+    #[serde(default)]
+    pub embed_quals: EmbedQuals,
+    #[serde(default)]
+    pub map_quals: MapQuals,
+    /// Optional property guards: `(role: "source"|"target", prop_id, positive)`.
+    #[serde(default)]
+    pub guards: Vec<(String, String, bool)>,
+    pub desc: String,
+    pub lean: String,
+    #[serde(default)]
+    pub lean_module: String,
+}
+
+/// Structural embedding or surjection between a registered operator's argument and result.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OperatorRelationDef {
+    pub id: String,
+    pub operator: String,
+    /// `"embeds"` (arg ↪ op(arg)) or `"surjects"` (op(arg) ↠ arg)
+    pub relation: String,
+    pub arg_index: usize,
+    #[serde(default)]
+    pub embed_quals: EmbedQuals,
+    #[serde(default)]
+    pub map_quals: MapQuals,
+    #[serde(default)]
+    pub lean_embed_expr: String,
+    #[serde(default)]
+    pub lean_closed_proof: Option<String>,
+    #[serde(default)]
+    pub lean_open_proof: Option<String>,
+    #[serde(default)]
+    pub lean_clopen_proof: Option<String>,
+    #[serde(default)]
+    pub lean_bare_proof: Option<String>,
+    #[serde(default)]
+    pub lean_module: String,
+    #[serde(default)]
+    pub desc: String,
+}
+
+/// Pattern describing the universal space in a `UniversalRelationLaw`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum UniversalSpacePattern {
+    Named { id: String },
+    Power { base: String },
+    CountablePower { base: String },
+    DiscreteParam,
+}
+
+/// Declarative universality theorem (`embeds(Y, U)` or `surjects(U, Y)`).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UniversalRelationLaw {
+    pub id: String,
+    /// `"embeds"` (`Y ↪ U`) or `"surjects"` (`U ↠ Y`)
+    pub relation: String,
+    #[serde(default)]
+    pub embed_quals: EmbedQuals,
+    #[serde(default)]
+    pub map_quals: MapQuals,
+    pub universal_space: UniversalSpacePattern,
+    #[serde(default)]
+    pub required_props: Vec<String>,
+    #[serde(default)]
+    pub required_conds: Vec<String>,
+    #[serde(default)]
+    pub card_func: Option<String>,
+    #[serde(default)]
+    pub card_bound: Option<String>,
+    pub lean_term: String,
+    #[serde(default)]
+    pub lean_module: String,
+    #[serde(default)]
+    pub theorem_id: Option<String>,
+    pub desc: String,
+}
+
 /// Relational property transfer rule (hereditary, closed-hereditary, continuous-image, etc.).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RelationalPropTransfer {
@@ -426,6 +548,14 @@ pub struct KnowledgeBase {
     pub characterisations: Vec<CharacterisationDef>,
     pub cardinal_bridges: Vec<CardinalBridgeDef>,
     pub cardinal_rules: Vec<CardinalRuleDef>,
+    #[serde(default)]
+    pub construction_cardinal_laws: Vec<ConstructionCardinalLaw>,
+    #[serde(default)]
+    pub relational_cardinal_laws: Vec<RelationalCardinalLaw>,
+    #[serde(default)]
+    pub operator_relations: Vec<OperatorRelationDef>,
+    #[serde(default)]
+    pub universal_relations: Vec<UniversalRelationLaw>,
     pub relational_transfers: Vec<RelationalPropTransfer>,
     pub concrete_relations: Vec<ConcreteRelation>,
     #[serde(default)]
@@ -500,6 +630,13 @@ pub struct KbIndex {
     pub cond_by_lit: Vec<Vec<usize>>,
     /// Pre-compiled transfer clauses indexed by canonical operator id.
     pub transfers_by_op: HashMap<String, Vec<CompiledTransferClause>>,
+    /// Precomputed ZFC monotone reachability upper bound `(rpos, rneg)` per operator id.
+    pub op_zfc_reach: HashMap<String, (Vec<u64>, Vec<u64>)>,
+    /// Precomputed ZFC reverse single-space implication map `(concl_pi, concl_pos) -> [hyps]` (len <= 2).
+    pub zfc_rev_imps: HashMap<(usize, bool), Vec<Vec<(usize, bool)>>>,
+    /// Map `(op_id, [arg_space_id, ...]) -> space_idx` for named spaces whose Lean type is
+    /// definitionally identical to the operator application (e.g. `product(sorgenfrey-line, sorgenfrey-line) -> sorgenfrey-plane`).
+    pub op_to_defeq_space: HashMap<(String, Vec<String>), usize>,
 }
 
 pub fn parse_transfer_role(role: &str) -> Option<u8> {
@@ -655,18 +792,32 @@ impl KbIndex {
         }
         for (alias, target) in [
             ("r", "real-line"),
+            ("ℝ", "real-line"),
             ("reals", "real-line"),
+            ("r2", "plane"),
             ("i", "unit-interval"),
             ("q", "rationals"),
+            ("ℚ", "rationals"),
             ("rationals", "rationals"),
             ("rational-numbers", "rationals"),
             ("n", "discrete-naturals"),
+            ("ℕ", "discrete-naturals"),
             ("nat", "discrete-naturals"),
+            ("s1", "circle"),
+            ("s2", "sphere"),
+            ("s3", "three-sphere"),
+            ("rp2", "real-projective-plane"),
             ("sierpinski", "sierpinski-space"),
             ("cantor", "cantor-set"),
             ("beta-n", "stone-cech-naturals"),
             ("beta-nat", "stone-cech-naturals"),
             ("betan", "stone-cech-naturals"),
+            ("beta-n-minus-n", "stone-cech-remainder"),
+            ("beta-nat-remainder", "stone-cech-remainder"),
+            ("omega-star", "stone-cech-remainder"),
+            ("n-star", "stone-cech-remainder"),
+            ("discrete-two", "finite-discrete"),
+            ("two-point-discrete", "finite-discrete"),
             ("omega-1", "omega-one"),
             ("omega1", "omega-one"),
             ("w1", "omega-one"),
@@ -791,7 +942,11 @@ impl KbIndex {
         let mut compiled_cond_implied_by = Vec::new();
         let mut cond_by_lit = vec![Vec::new(); num_props * 2];
         for (ci, cond) in kb.conditions.iter().enumerate() {
-            for (p, pos) in &cond.implied_by {
+            // Put `empty-space-property` first so `~empty-space-property -> nonempty` is always preferred
+            // over longer property-implication detours during SAT unit propagation.
+            let mut entries: Vec<&(String, bool)> = cond.implied_by.iter().collect();
+            entries.sort_by_key(|(p, _)| if p == "empty-space-property" { 0u8 } else { 1u8 });
+            for (p, pos) in entries {
                 if let Some(&pi) = prop_idx.get(p) {
                     compiled_cond_implied_by.push((ci, pi, *pos));
                     cond_by_lit[pi * 2 + usize::from(*pos)].push(ci);
@@ -897,6 +1052,247 @@ impl KbIndex {
             }
         }
 
+        // Precompute ZFC reverse single-space implications (used by backward sufficient-condition search).
+        let mut zfc_rev_imps: HashMap<(usize, bool), Vec<Vec<(usize, bool)>>> = HashMap::new();
+        for imp in &compiled_implications {
+            if imp.has_conditions || !imp.axioms.is_empty() || imp.hyps.len() > 2 {
+                continue;
+            }
+            if let Some((cpi, cpos)) = imp.concl {
+                zfc_rev_imps
+                    .entry((cpi, cpos))
+                    .or_default()
+                    .push(imp.hyps.clone());
+                if imp.hyps.len() == 1 {
+                    let (hpi, hpos) = imp.hyps[0];
+                    zfc_rev_imps
+                        .entry((hpi, !hpos))
+                        .or_default()
+                        .push(vec![(cpi, !cpos)]);
+                }
+            }
+        }
+
+        // Precompute ZFC monotone reachability upper bound `(rpos, rneg)` per operator.
+        let mut op_zfc_reach: HashMap<String, (Vec<u64>, Vec<u64>)> = HashMap::new();
+        let set_b = |bits: &mut [u64], pi: usize| -> bool {
+            let w = pi / 64;
+            let bit = 1u64 << (pi % 64);
+            if (bits[w] & bit) == 0 {
+                bits[w] |= bit;
+                true
+            } else {
+                false
+            }
+        };
+        let has_b = |bits: &[u64], pi: usize| -> bool { (bits[pi / 64] & (1u64 << (pi % 64))) != 0 };
+        for (op_id, clauses) in &transfers_by_op {
+            let mut rpos = vec![0u64; prop_words];
+            let mut rneg = vec![0u64; prop_words];
+            let mut work: Vec<usize> = Vec::new();
+            for cl in clauses {
+                if !cl.axioms.is_empty() {
+                    continue;
+                }
+                for &(role, pi, pos) in &cl.literals {
+                    if role == 0 {
+                        let added = if pos {
+                            set_b(&mut rpos, pi)
+                        } else {
+                            set_b(&mut rneg, pi)
+                        };
+                        if added {
+                            work.push(pi * 2 + usize::from(pos));
+                        }
+                    }
+                }
+            }
+            let mut head = 0usize;
+            while head < work.len() {
+                let lit = work[head];
+                head += 1;
+                for &cidx in &imp_by_falsified_lit[lit] {
+                    let imp = &compiled_implications[cidx];
+                    if !imp.axioms.is_empty() {
+                        continue;
+                    }
+                    if let Some((cpi, cpos)) = imp.concl {
+                        let already = if cpos {
+                            has_b(&rpos, cpi)
+                        } else {
+                            has_b(&rneg, cpi)
+                        };
+                        if !already
+                            && imp.hyps.iter().all(|&(hpi, hpos)| {
+                                if hpos {
+                                    has_b(&rpos, hpi)
+                                } else {
+                                    has_b(&rneg, hpi)
+                                }
+                            })
+                        {
+                            let added = if cpos {
+                                set_b(&mut rpos, cpi)
+                            } else {
+                                set_b(&mut rneg, cpi)
+                            };
+                            if added {
+                                work.push(cpi * 2 + usize::from(cpos));
+                            }
+                        }
+                        let neg_concl_reach = if cpos {
+                            has_b(&rneg, cpi)
+                        } else {
+                            has_b(&rpos, cpi)
+                        };
+                        if neg_concl_reach && !imp.hyps.is_empty() {
+                            let mut missing_idx: Option<usize> = None;
+                            let mut too_many = false;
+                            for (i, &(hpi, hpos)) in imp.hyps.iter().enumerate() {
+                                let reach = if hpos {
+                                    has_b(&rpos, hpi)
+                                } else {
+                                    has_b(&rneg, hpi)
+                                };
+                                if !reach {
+                                    if missing_idx.is_some() {
+                                        too_many = true;
+                                        break;
+                                    }
+                                    missing_idx = Some(i);
+                                }
+                            }
+                            if !too_many {
+                                match missing_idx {
+                                    Some(mi) => {
+                                        let (hpi, hpos) = imp.hyps[mi];
+                                        let added = if hpos {
+                                            set_b(&mut rneg, hpi)
+                                        } else {
+                                            set_b(&mut rpos, hpi)
+                                        };
+                                        if added {
+                                            work.push(hpi * 2 + usize::from(!hpos));
+                                        }
+                                    }
+                                    None => {
+                                        for &(hpi, hpos) in &imp.hyps {
+                                            let added = if hpos {
+                                                set_b(&mut rneg, hpi)
+                                            } else {
+                                                set_b(&mut rpos, hpi)
+                                            };
+                                            if added {
+                                                work.push(hpi * 2 + usize::from(!hpos));
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else if !imp.hyps.is_empty() {
+                        let mut missing_idx: Option<usize> = None;
+                        let mut too_many = false;
+                        for (i, &(hpi, hpos)) in imp.hyps.iter().enumerate() {
+                            let reach = if hpos {
+                                has_b(&rpos, hpi)
+                            } else {
+                                has_b(&rneg, hpi)
+                            };
+                            if !reach {
+                                if missing_idx.is_some() {
+                                    too_many = true;
+                                    break;
+                                }
+                                missing_idx = Some(i);
+                            }
+                        }
+                        if !too_many {
+                            match missing_idx {
+                                Some(mi) => {
+                                    let (hpi, hpos) = imp.hyps[mi];
+                                    let added = if hpos {
+                                        set_b(&mut rneg, hpi)
+                                    } else {
+                                        set_b(&mut rpos, hpi)
+                                    };
+                                    if added {
+                                        work.push(hpi * 2 + usize::from(!hpos));
+                                    }
+                                }
+                                None => {
+                                    for &(hpi, hpos) in &imp.hyps {
+                                        let added = if hpos {
+                                            set_b(&mut rneg, hpi)
+                                        } else {
+                                            set_b(&mut rpos, hpi)
+                                        };
+                                        if added {
+                                            work.push(hpi * 2 + usize::from(!hpos));
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            op_zfc_reach.insert(op_id.clone(), (rpos, rneg));
+        }
+
+        // Build strict definitional-equality index from `(op_id, [arg_id, ...])` to named space idx.
+        let mut op_to_defeq_space: HashMap<(String, Vec<String>), usize> = HashMap::new();
+        for (si, sp) in kb.spaces.iter().enumerate() {
+            let (Some(ref c), Some(ref sp_lt)) = (&sp.construction, &sp.lean_type) else {
+                continue;
+            };
+            let Some(&oi) = op_idx.get(&c.operator) else {
+                continue;
+            };
+            let Some(ref op_tmpl) = kb.operators[oi].lean else {
+                continue;
+            };
+            if c.args.len() != kb.operators[oi].arity {
+                continue;
+            }
+            let mut arg_lts: Vec<&str> = Vec::with_capacity(c.args.len());
+            let mut all_ok = true;
+            for a in &c.args {
+                if let Some(&asi) = space_idx.get(a) {
+                    if let Some(ref alt) = kb.spaces[asi].lean_type {
+                        arg_lts.push(alt.trim());
+                        continue;
+                    }
+                }
+                all_ok = false;
+                break;
+            }
+            if !all_ok {
+                continue;
+            }
+            let mut b_raw = op_tmpl.clone();
+            let mut b_par = op_tmpl.clone();
+            for (i, alt) in arg_lts.iter().enumerate() {
+                let ph = format!("{{arg{}}}", i + 1);
+                b_raw = b_raw.replace(&ph, alt);
+                b_par = b_par.replace(&ph, &format!("({alt})"));
+            }
+            let lt = sp_lt.trim();
+            if lt == b_raw.trim() || lt == b_par.trim() || format!("({lt})") == b_par.trim() {
+                let key = (c.operator.clone(), c.args.clone());
+                let replace = match op_to_defeq_space.get(&key) {
+                    None => true,
+                    Some(&prev) => {
+                        (sp.requires.len(), sp.simplicity_rank)
+                            < (kb.spaces[prev].requires.len(), kb.spaces[prev].simplicity_rank)
+                    }
+                };
+                if replace {
+                    op_to_defeq_space.insert(key, si);
+                }
+            }
+        }
+
         Self {
             kb,
             prop_idx,
@@ -922,6 +1318,9 @@ impl KbIndex {
             unit_implications,
             cond_by_lit,
             transfers_by_op,
+            op_zfc_reach,
+            zfc_rev_imps,
+            op_to_defeq_space,
         }
     }
 

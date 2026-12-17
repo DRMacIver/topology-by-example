@@ -1,0 +1,69 @@
+id: TBE-J-00031
+slug: shchepin-normal-bicommutative-functor
+title: "Shchepin's Problem: A Normal Bicommutative Functor on Compacta That Is Not Open"
+short_title: "A normal bicommutative functor that is not open"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Compacta & Homogeneity"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (Lean 4 proof reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 solutions to TBE-OP-0587 and TBE-OP-3044"
+open_problems:
+  - TBE-OP-0587
+  - TBE-OP-3044
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0587.disproved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0587.disproved3044
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0587.isNormal
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0587.isBicommutative
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0587.not_isOpenFunctor
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0587.isOpenMap_act_unit
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0587.not_isOpenBicommutativeFunctor
+summary: >-
+  Constructs in ZFC a normal bicommutative endofunctor on compact Hausdorff
+  spaces that is not open, answering Shchepin's problem in the negative.
+abstract: >-
+  For every finite nonempty label set $D$, we define a covariant endofunctor
+  $F_D$ on the category of compact Hausdorff spaces by assigning to each compact
+  Hausdorff space $X$ the closed subspace of $\exp(X)^D \times X^{\mathbb{N}}$
+  consisting of tuples of nonempty compact subsets $(K_d)_{d \in D}$ together
+  with a sequence $(x_n)_{n \in \mathbb{N}}$ of marked points lying in the
+  common intersection $\bigcap_{d \in D} K_d$, with continuous maps acting by
+  direct images on compact sets and coordinatewise on marks. We prove in
+  $\mathsf{ZFC}$ that every $F_D$ is a normal bicommutative functor in
+  Shchepin's sense. When $|D| = 2$, the functor $F_2$ fails to preserve the
+  openness of the quotient map from a three-point discrete space onto a
+  two-point discrete space, giving a negative answer to Shchepin's problem
+  (TBE-OP-0587) asking whether every normal bicommutative functor on compact
+  Hausdorff spaces is open. When $|D| = 1$, the functor $F_1$ is normal,
+  bicommutative, and open, yet fails to preserve the openness of the
+  characteristic map of the pullback square of two copies of a two-point
+  discrete space over a point, giving a negative answer to the question of
+  Radul and Zarichnyi (TBE-OP-3044) asking whether every normal open functor on
+  compact Hausdorff spaces is open-bicommutative.
+novelty_note: >-
+  This settles Questions 5.1 (TBE-OP-0587, attributed to E. V. Shchepin) and
+  5.2 (TBE-OP-3044, attributed to T. Radul and M. Zarichnyi) in T. Banakh,
+  B. Bokalo, I. Guran, T. Radul, and M. Zarichnyi, *Problems from the Lviv
+  topological seminar*, in *Open Problems in Topology II* (E. Pearl, ed.,
+  Elsevier, 2007, Ch. 60, p. 664), both in the negative in $\mathsf{ZFC}$.
+  Normal functors on compact Hausdorff spaces were introduced by Shchepin
+  (1981) and developed further by Fedorchuk (1991), Chigogidze (1996), and
+  Teleiko and Zarichnyi (1999); open-multicommutativity was introduced by
+  Kozhan and Zarichnyi (2004), and related preservation properties for skeletal
+  maps were studied by Banakh, Kucharski, and Martynenko (2012). Literature
+  searches through 2026 located no prior published counterexample to either
+  Question 5.1 or Question 5.2; as always, no priority claim is made beyond
+  the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00031-v1.0.0.pdf"

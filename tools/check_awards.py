@@ -103,9 +103,10 @@ class Record:
 
 def load_records(catalogue: Path = CATALOGUE, solutions: Path = SOLUTIONS) -> list[Record]:
     problems = {p["id"]: p for p in json.loads(catalogue.read_text(encoding="utf-8"))["problems"]}
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
     out = []
     for path in sorted(solutions.glob("*.yaml")):
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        raw = yaml.load(path.read_text(encoding="utf-8"), Loader=loader)
         awards = parse_solution_file(raw, source=str(path), expected_pid=path.stem)
         problem = problems[path.stem]
         for i, a in enumerate(awards, 1):

@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.ExtendedTopologistsSineCurve"
-  module: TopologyByExample.Spaces.Polish.Bundle02
+  module: TopologyByExample.Spaces.SparseTwin005
 forms:
   subject: the extended topologist's sine curve
 ---
@@ -28,6 +28,6 @@ $(1/(\pi/2 + 2n\pi), 1)$, and meets $L$ at $(0, 1)$.
 
 ## Description
 
-The segment $H$ supplies the arcs that the closed sine curve lacks, so $T$ is [arc connected](arc-connected.md) (and hence [path connected](../../theorems/arc-connected-implies-path-connected.md)). It is still [not locally connected](locally-connected.md): every point of $H$ is at height $1$, so $T$ and the closed sine curve have the same points at distance less than $1$ from the origin. So arc connectedness and path connectedness do not imply local connectedness, even for [compact](compact.md) [completely metrizable](completely-metrizable.md) spaces.
+The segment $H$ supplies the arcs that the closed sine curve lacks, so $T$ is [injectively path connected](injectively-path-connected.md) (and hence [path connected](../../theorems/injectively-path-connected-implies-path-connected.md)). It is still [not locally connected](locally-connected.md): every point of $H$ is at height $1$, so $T$ and the closed sine curve have the same points at distance less than $1$ from the origin. So injective path connectedness and path connectedness do not imply local connectedness, even for [compact](compact.md) [completely metrizable](completely-metrizable.md) spaces.
 
 The [Warsaw circle](../warsaw-circle/index.md) has the same properties; it closes the closed sine curve up with an arc instead of the segment $H$.

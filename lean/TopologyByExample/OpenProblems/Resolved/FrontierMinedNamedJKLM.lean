@@ -8,21 +8,10 @@ module
 public import Mathlib.Order.Filter.Curry
 public import Mathlib.Order.Monotone.Union
 public import TopologyByExample.OpenProblems.FrontierMined.NamedJKLM
-public import TopologyByExample.Spaces.SetTheoretic.Bundle09
-public import TopologyByExample.Spaces.Polish.Bundle06
-public import TopologyByExample.Spaces.Polish.Bundle04
-public import TopologyByExample.Spaces.LongLine
-public import TopologyByExample.Spaces.MichaelLine
-public import TopologyByExample.Spaces.General.Bundle19
-public import TopologyByExample.Spaces.RealAndMetric.Bundle05
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle02
-public import TopologyByExample.Theorems.Consolidated.General
-public import TopologyByExample.Theorems.Consolidated.GeneralPart02
+public import TopologyByExample.Spaces.MisraPart03
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
-public import TopologyByExample.Theorems.SetTheoretic.Bundle02
+public import TopologyByExample.Theorems.ScatteredPSpaceHomeomorphisms
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedJKLM`

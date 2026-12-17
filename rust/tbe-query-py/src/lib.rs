@@ -100,7 +100,8 @@ impl PyEngine {
     }
 
     /// Execute a query and return the structured `QueryResult` serialized as JSON.
-    #[pyo3(signature = (query, *, max_depth=2, max_nodes=256, max_candidates=120, max_prover_nodes=2000, timeout_ms=1000, sweep_axioms=true))]
+    #[pyo3(signature = (query, *, max_depth=2, max_nodes=256, max_candidates=120, max_prover_nodes=2000, timeout_ms=1000, sweep_axioms=true, max_witnesses=None, include_partial=false))]
+    #[allow(clippy::too_many_arguments)]
     fn run_json(
         &self,
         query: &str,
@@ -110,6 +111,8 @@ impl PyEngine {
         max_prover_nodes: usize,
         timeout_ms: u64,
         sweep_axioms: bool,
+        max_witnesses: Option<usize>,
+        include_partial: bool,
     ) -> PyResult<String> {
         let budget = SearchBudget {
             max_construction_depth: max_depth,
@@ -117,6 +120,8 @@ impl PyEngine {
             max_candidates_per_var: max_candidates,
             max_prover_nodes,
             timeout_ms,
+            max_witnesses,
+            include_partial,
         };
         let res = self.inner.run(query, budget, sweep_axioms).map_err(|e| {
             if e.starts_with("query timed out") {

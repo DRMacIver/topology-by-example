@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.RadialMetric"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle04
+  module: TopologyByExample.Spaces.RadialMetric
 forms:
   subject: the radial metric space
 ---
@@ -37,7 +37,7 @@ $y = 0$ (two points aligned with the same nonzero point lie on its line), and eq
 
 The radial metric is [complete](completely-metrizable.md), and
 [the metric on each line through the origin is the Euclidean one](results/lines-euclidean.md).
-Every sufficiently small open ball is arc connected, so the space is
-[locally arc connected](locally-arc-connected.md); it is also [path connected](path-connected.md). The vertical line through
+Every sufficiently small open ball is injectively path connected, so the space is
+[locally injectively path connected](locally-injectively-path-connected.md); it is also [path connected](path-connected.md). The vertical line through
 $(1, 0)$ is [a closed discrete set with as many points as the real line](closed-discrete-continuum.md),
 and [the origin has no compact neighbourhood](weakly-locally-compact.md).

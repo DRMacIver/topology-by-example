@@ -14,7 +14,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.TodorcevicStrongSSpace
-  module: TopologyByExample.Spaces.General.Bundle21
+  module: TopologyByExample.Spaces.TodorcevicStrongSResults
 references:
 - source: todorcevic-1989-partition
   locator: Chapter 2, pp. 23–26, Theorems 2.4–2.5
