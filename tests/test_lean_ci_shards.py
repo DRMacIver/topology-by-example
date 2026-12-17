@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 import sys
 import urllib.request
@@ -23,14 +24,15 @@ def _load_shards_module():
 def test_live_plan_is_complete_disjoint_and_topologically_valid():
     shards = _load_shards_module()
     lean_dir = REPO_ROOT / "lean"
-    plan = shards.compute_plan(lean_dir, workers=19, max_waves=7)
+    plan = shards.compute_plan(lean_dir, workers=19, max_waves=9)
 
-    assert plan["schema_version"] == 2
+    assert plan["schema_version"] == 3
     assert plan["total_modules"] > 2000
-    assert 2 <= plan["num_waves"] <= 7
+    assert 2 <= plan["num_waves"] <= 9
     assert len(plan["workers"]) == 19
     assert len(plan["waves"]) == plan["num_waves"]
     assert plan["merge"]["modules"]
+    assert plan["wave0_planned_cpu"]
 
     # 19 persistent workers + 1 pipelined Merge+Lint job = 20 concurrent runners.
     assert len(plan["workers"]) + 1 <= 20
@@ -38,6 +40,8 @@ def test_live_plan_is_complete_disjoint_and_topologically_valid():
         assert 1 <= len(shard_ids) <= 19
         for sid in shard_ids:
             assert plan["shards"][sid]["wave_index"] == wi
+            # Workers do zero linting; Merge lints all waves (w0..W-2 pipelined, W-1 in merge).
+            assert plan["shards"][sid]["lint_modules"] == []
 
     # Total uploaded + merge modules must equal total_modules with zero overlap.
     owned: set[str] = set()
@@ -50,18 +54,94 @@ def test_live_plan_is_complete_disjoint_and_topologically_valid():
     owned |= merge_mods
     assert len(owned) == plan["total_modules"]
 
-    # Every TopologyByExample.* module must be linted exactly once.
+    # Every TopologyByExample.* module must be linted exactly once across wave_lint + merge.
     lint_seen: set[str] = set()
     for mods in plan["wave_lint"].values():
         assert not (lint_seen & set(mods))
         lint_seen |= set(mods)
-    for s in plan["shards"].values():
-        assert not (lint_seen & set(s["lint_modules"]))
-        lint_seen |= set(s["lint_modules"])
     assert not (lint_seen & set(plan["merge"]["lint_modules"]))
     lint_seen |= set(plan["merge"]["lint_modules"])
     expected_lint = {m for m in owned if m.startswith("TopologyByExample.")}
     assert lint_seen == expected_lint
+
+
+def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: Path):
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
+    plan_path = tmp_path / "plan.json"
+    init_plan = shards.compute_plan(lean_dir, workers=17, max_waves=9)
+    plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
+
+    # Simulate a 2x VM speed spread (0.74x fastest .. 1.44x slowest).
+    speeds = [
+        0.89, 1.00, 1.07, 0.74, 1.28, 0.99, 0.99, 1.30, 0.94,
+        1.31, 0.94, 0.99, 1.44, 0.99, 1.05, 1.00, 1.02,
+    ]
+    build_dir = tmp_path / "build"
+    speeds_dir = build_dir / "_ci_speeds"
+    speeds_dir.mkdir(parents=True)
+    for idx, ratio in enumerate(speeds):
+        (speeds_dir / f"worker-{idx:02d}.json").write_text(
+            json.dumps({"worker": f"{idx:02d}", "speed_ratio": ratio}),
+            encoding="utf-8",
+        )
+
+    out1 = tmp_path / "rebalanced1.json"
+    out2 = tmp_path / "rebalanced2.json"
+    p1 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out1)
+    p2 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out2)
+
+    # Bit-for-bit identical across independent invocations (workers + Merge).
+    assert out1.read_text(encoding="utf-8") == out2.read_text(encoding="utf-8")
+    assert p1["rebalanced"] is True
+    assert p1["waves"][0] == init_plan["waves"][0]
+
+    # Across Waves 1..W-1, the fastest VM (03, 0.74x) should do significantly more total CPU
+    # than the slowest VM (12, 1.44x), while keeping effective wave wall times tightly balanced.
+    fast_tot = sum(
+        s["est_cpu_s"] for s in p1["shards"].values() if s["wave_index"] >= 1 and s["worker"] == "03"
+    )
+    slow_tot = sum(
+        s["est_cpu_s"] for s in p1["shards"].values() if s["wave_index"] >= 1 and s["worker"] == "12"
+    )
+    assert fast_tot > slow_tot * 1.5
+    w1_walls = [p1["shards"][sid]["est_wall_s"] for sid in p1["waves"][1]]
+    assert max(w1_walls) - min(w1_walls) < 10.0
+
+
+def test_record_speed_parses_lake_build_log(tmp_path: Path):
+    shards = _load_shards_module()
+    plan_path = tmp_path / "plan.json"
+    plan_path.write_text(
+        json.dumps({
+            "wave0_planned_cpu": {
+                "TopologyByExample.A": 4.0,
+                "TopologyByExample.B": 6.0,
+                "TopologyByExample.C": 10.0,
+                "TopologyByExample.Tiny": 0.5,
+            },
+            "shards": {
+                "w0-03": {"worker": "03", "est_wall_s": 20.0},
+            },
+        }),
+        encoding="utf-8",
+    )
+    log_path = tmp_path / "w0.log"
+    log_path.write_text(
+        "\n".join([
+            "✔ [1/4] Built TopologyByExample.A (3.0s)",
+            "✔ [2/4] Built TopologyByExample.B (4.5s)",
+            "✔ [3/4] Built TopologyByExample.C (7.5s)",
+            "✔ [4/4] Built TopologyByExample.Tiny (800ms)",
+        ]),
+        encoding="utf-8",
+    )
+    build_dir = tmp_path / "build"
+    rec = shards.record_speed(plan_path, "w0-03", log_path, build_dir, wall_s=15.0)
+    assert rec["method"] == "module_median"
+    assert rec["samples"] == 3
+    assert abs(rec["speed_ratio"] - 0.75) < 1e-3
+    assert (build_dir / "_ci_speeds" / "worker-03.json").is_file()
 
 
 def test_synthetic_dag_partition(tmp_path: Path):

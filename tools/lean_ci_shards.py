@@ -2,21 +2,24 @@
 
 Reads ``lean/lakefile.toml``, the live ``lean/`` import graph, and optional measured
 per-module timings (``tools/lean_ci_timings.json``) to partition the default Lean
-build into ``W`` sequential waves (auto-tuned across 5..7 waves) executed by ``N``
-persistent worker runners (default 19) alongside 1 pipelined Merge+Lint runner
-(20 concurrent jobs total, matching GitHub Actions' public-repo runner limit):
+build into ``W`` sequential waves (up to ``max_waves``, default 9) executed by ``N``
+persistent worker runners (17..19 depending on concurrent jobs) alongside 1 pipelined
+Merge+Lint runner (<= 20 concurrent jobs total, matching GitHub Actions' public-repo
+runner limit):
 
-- Persistent workers (``00`` .. ``18``) boot once at ``t=0``, restore the Lean/Mathlib
-  SquashFS cache once, and execute waves ``0 .. W-1`` in order, syncing only newly
-  produced wave artifacts between waves via the GitHub Actions REST API.
-- The Merge job (``Lean (lake build --wfail, lake lint)``) boots in parallel with
-  Wave 0, streams each completed wave as it arrives, lints intermediate waves
-  ``0 .. W-2`` on its own CPUs while workers compile waves ``1 .. W-1``, and after
-  the final wave builds only the tiny root aggregators (~6 modules) before running
-  post-build verification checks in parallel.
-- Final-wave linting is distributed across final-wave workers inversely proportional
-  to each worker's build load, and runs before final-wave upload, so completion of
-  all final-wave artifacts guarantees every build and worker lint passed.
+- **Wave 0 (short, zero-duplication speed probe)**: builds ~170-200 leaf/near-leaf
+  modules with ``dup = 1.00x`` (~20-28s even on slow VMs). Each worker measures its
+  live VM speed ratio via ``record-speed`` and packs ``_ci_speeds/worker-{W}.json``
+  into its Wave 0 artifact.
+- **Deterministic live rebalance**: right after ``sync-wave 0``, every worker and the
+  Merge runner deterministically run ``rebalance`` (~1.5s), re-packing Waves ``1 .. W-1``
+  with a critical-path-first bounded-overlap scheduler scaled inversely to each live
+  VM's measured speed ratio (eliminating 2x GitHub Actions VM speed variance and
+  keeping duplication at ~1.16-1.24x).
+- **Pipelined Merge+Lint**: Merge streams waves ``0 .. W-2`` and lints each completed
+  intermediate wave while workers build the next wave. Workers do zero linting on the
+  final wave ``W-1``; Merge lints Wave ``W-1`` together with the tiny root aggregators
+  in parallel with ``catalogue`` checks (zero extra critical-path time).
 
 Every buildable module has exactly one canonical upload owner, and every
 ``TopologyByExample.*`` module has exactly one canonical lint owner.
@@ -29,12 +32,14 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import hashlib
 import heapq
 import io
 import json
 import os
 from pathlib import Path
 import re
+import statistics
 import subprocess
 import sys
 import time
@@ -49,6 +54,10 @@ IMPORT_RE = re.compile(
     re.MULTILINE,
 )
 
+BUILT_TIME_RE = re.compile(
+    r"Built\s+([A-Za-z0-9_.]+)\s+\(([0-9]+(?:\.[0-9]+)?)(ms|s)\)"
+)
+
 # Minimal set of tiny high-fanin root aggregators left for the final Merge job.
 MERGE_SEED_EXACT = frozenset({
     "TopologyByExample",
@@ -61,6 +70,10 @@ MERGE_SEED_EXACT = frozenset({
 
 DEFAULT_TIMINGS_PATH = Path(__file__).resolve().with_name("lean_ci_timings.json")
 EFF_CORES_PER_RUNNER = 3.2
+WAVE0_BUDGET_S = 22.0
+SYNC_OVERHEAD_S = 7.0
+MIN_SPEED_RATIO = 0.55
+MAX_SPEED_RATIO = 2.00
 
 
 def _load_lake_libs(lean_dir: Path) -> tuple[list[dict], list[str]]:
@@ -268,134 +281,163 @@ def _sim_4cpu(
     return tot, mcp, wall
 
 
-def _cone_cpu_in(
-    universe: set[str],
-    order: list[str],
-    deps: dict[str, set[str]],
-    cpu: dict[str, float],
-) -> tuple[dict[str, set[str]], dict[str, float]]:
-    cmap: dict[str, set[str]] = {}
-    for u in order:
-        if u not in universe:
+def _compute_merge_set(
+    all_mods: set[str], rdeps: dict[str, set[str]]
+) -> tuple[set[str], set[str]]:
+    """Return ``(main_pool, base_merge_set)``."""
+    merge_seeds = {m for m in all_mods if m in MERGE_SEED_EXACT}
+    merge_set: set[str] = set()
+    st = list(merge_seeds)
+    while st:
+        u = st.pop()
+        if u in merge_set:
             continue
-        c = {u}
-        for v in deps[u]:
-            if v in universe:
-                c |= cmap[v]
-        cmap[u] = c
-    return cmap, {u: sum(cpu[x] for x in c) for u, c in cmap.items()}
+        merge_set.add(u)
+        for w in rdeps[u]:
+            st.append(w)
+
+    main_pool = all_mods - merge_set
+    if not main_pool:
+        main_pool = set(all_mods)
+        merge_set = set()
+    return main_pool, merge_set
 
 
-def _pack_wave_balanced(
-    wave_set: set[str],
-    k: int,
+def _pack_wave_cp_first(
+    rem: set[str],
+    done: set[str],
+    speeds: list[float],
     deps: dict[str, set[str]],
     rdeps: dict[str, set[str]],
     cpu: dict[str, float],
+    rcp: dict[str, float],
     *,
-    alpha: float = 14.0,
-    refine_steps: int = 24,
-) -> tuple[list[tuple[list[str], set[str]]], float]:
-    """Pack ``wave_set`` into ``<= k`` balanced, overlap-aware shards."""
-    if not wave_set or k <= 0:
-        return [], 0.0
+    budget: float,
+    max_dup: float,
+    eff_cores: float = EFF_CORES_PER_RUNNER,
+) -> tuple[list[set[str]], set[str]]:
+    """Pack one wave using critical-path-first bounded-overlap scheduling.
 
-    sinks = sorted(u for u in wave_set if not (rdeps[u] & wave_set))
-    cones = {u: _closure({u}, deps, wave_set) for u in sinks}
-    ccpu = {u: sum(cpu[x] for x in cones[u]) for u in sinks}
-    uniq_cpu = sum(cpu[x] for x in wave_set)
-    num_shards = min(k, len(sinks))
-    target = (uniq_cpu / num_shards) * 1.15
+    ``speeds[i]`` is the relative slowness of worker ``i`` (smaller = faster VM).
+    Every worker's assigned node set ``wnodes[i]`` is downward-closed inside ``rem``
+    relative to ``done``, so building its sinks builds ``wnodes[i]`` cleanly.
+    """
+    k = len(speeds)
+    wnodes: list[set[str]] = [set() for _ in range(k)]
+    wcpu: list[float] = [0.0] * k
+    wfcp: list[dict[str, float]] = [{} for _ in range(k)]
+    wmax_cp: list[float] = [0.0] * k
+    owner: dict[str, int] = {}
 
-    # 1. Overlap-penalized farthest-point seeding.
-    seeds: list[str] = []
-    covered: set[str] = set()
-    remaining = sorted(sinks, key=lambda u: (-ccpu[u], u))
-    for i in range(num_shards):
-        if i == 0:
-            best_u = remaining[0]
-        else:
-            cands = remaining[:100]
+    unbuilt: dict[str, set[str]] = {u: set(deps[u] - done) for u in rem}
+    in_wave_rem: set[str] = set(rem)
 
-            def _seed_key(u: str) -> tuple[float, float, str]:
-                marg = sum(cpu[x] for x in (cones[u] - covered))
-                ov = ccpu[u] - marg
-                return (marg - 1.5 * ov, marg, u)
-
-            best_u = max(cands, key=_seed_key)
-        seeds.append(best_u)
-        covered |= cones[best_u]
-        remaining.remove(best_u)
-
-    shard_sinks: list[list[str]] = [[u] for u in seeds]
-    shard_nodes: list[set[str]] = [set(cones[u]) for u in seeds]
-    shard_cpu: list[float] = [ccpu[u] for u in seeds]
-
-    # 2. Overlap-biased assignment for remaining sinks.
-    for u in remaining:
-        cu = cones[u]
-        best_i = 0
-        best_sc = float("inf")
-        for i in range(num_shards):
-            added = cu - shard_nodes[i]
-            add_cpu = sum(cpu[x] for x in added)
-            new_cpu = shard_cpu[i] + add_cpu
-            over = max(0.0, new_cpu - target)
-            sc = over * 8.0 + new_cpu * 0.35 + add_cpu * alpha
-            if sc < best_sc:
-                best_sc = sc
-                best_i = i
-        shard_sinks[best_i].append(u)
-        shard_nodes[best_i] |= cu
-        shard_cpu[best_i] = sum(cpu[x] for x in shard_nodes[best_i])
-
-    # 3. Local-search refinement minimizing simulated runner wall time.
-    times = [_sim_4cpu(shard_nodes[i], deps, cpu)[2] for i in range(num_shards)]
-    for _ in range(refine_steps):
-        hi = max(range(num_shards), key=lambda i: times[i])
-        if len(shard_sinks[hi]) <= 1:
-            break
-        cur_max = times[hi]
-        cands = sorted(range(num_shards), key=lambda j: times[j])[:7]
-        best_move = None
-        for u in list(shard_sinks[hi]):
-            nhc: set[str] = set()
-            for v in shard_sinks[hi]:
-                if v != u:
-                    nhc |= cones[v]
-            if len(nhc) == len(shard_nodes[hi]):
-                continue
-            nht = _sim_4cpu(nhc, deps, cpu)[2]
-            if nht >= cur_max - 0.5:
-                continue
-            for j in cands:
-                if j == hi:
-                    continue
-                njc = shard_nodes[j] | cones[u]
-                njt = _sim_4cpu(njc, deps, cpu)[2]
-                new_pair = max(nht, njt)
-                if new_pair < cur_max - 0.5 and (
-                    best_move is None or new_pair < best_move[0]
-                ):
-                    best_move = (new_pair, u, j, nhc, nht, njc, njt)
-        if best_move is None:
-            break
-        _, u, j, nhc, nht, njc, njt = best_move
-        shard_sinks[hi].remove(u)
-        shard_sinks[j].append(u)
-        shard_nodes[hi] = nhc
-        shard_nodes[j] = njc
-        shard_cpu[hi] = sum(cpu[x] for x in nhc)
-        shard_cpu[j] = sum(cpu[x] for x in njc)
-        times[hi] = nht
-        times[j] = njt
-
-    packed = [
-        (sorted(shard_sinks[i]), shard_nodes[i])
-        for i in range(num_shards)
-        if shard_sinks[i]
+    pq: list[tuple[float, float, str]] = [
+        (-rcp[u], -cpu[u], u) for u in rem if not unbuilt[u]
     ]
-    return packed, max(times, default=0.0)
+    heapq.heapify(pq)
+    in_pq: set[str] = {u for _, _, u in pq}
+
+    while pq:
+        _, _, u = heapq.heappop(pq)
+        if u not in in_wave_rem:
+            continue
+        if any(v not in owner for v in unbuilt[u]):
+            continue
+        req_owners = {owner[v] for v in unbuilt[u]}
+
+        if len(req_owners) > 1:
+            if max_dup <= 0.0:
+                continue
+            best_cand = None
+            for i in sorted(req_owners, key=lambda idx: (speeds[idx], idx)):
+                missing = _closure(unbuilt[u], deps, rem) - wnodes[i]
+                if any(x not in owner for x in missing):
+                    continue
+                dup_cost = sum(cpu[x] for x in missing)
+                if dup_cost > max_dup:
+                    continue
+                if ((wcpu[i] + dup_cost + cpu[u]) / eff_cores) * speeds[i] > budget:
+                    continue
+                _, _, est_w = _sim_4cpu(wnodes[i] | missing | {u}, deps, cpu)
+                est_w *= speeds[i]
+                if est_w <= budget:
+                    sc = (dup_cost * speeds[i], est_w, i)
+                    if best_cand is None or sc < best_cand[0]:
+                        best_cand = (sc, i, missing)
+            if best_cand is None:
+                continue
+            _, i, missing = best_cand
+            for x in _topo_order(missing | {u}, deps):
+                if x not in wnodes[i]:
+                    wnodes[i].add(x)
+                    wcpu[i] += cpu[x]
+                    xf = cpu[x] + max(
+                        (wfcp[i][v] for v in deps[x] if v in wfcp[i]), default=0.0
+                    )
+                    wfcp[i][x] = xf
+                    wmax_cp[i] = max(wmax_cp[i], xf)
+            owner[u] = i
+            in_wave_rem.remove(u)
+        else:
+            if len(req_owners) == 1:
+                cand_workers = [next(iter(req_owners))]
+            else:
+                cand_workers = sorted(
+                    range(k),
+                    key=lambda i: (
+                        round(max(wmax_cp[i], wcpu[i] / eff_cores) * speeds[i]),
+                        speeds[i],
+                        i,
+                    ),
+                )
+
+            # First try every candidate worker that stays strictly within `budget`.
+            chosen = None
+            for i in cand_workers:
+                uf = cpu[u] + max((wfcp[i][v] for v in unbuilt[u]), default=0.0)
+                ncp = max(wmax_cp[i], uf)
+                ncpu = wcpu[i] + cpu[u]
+                nw = max(ncp, ncpu / eff_cores) * speeds[i]
+                if nw <= budget:
+                    chosen = (i, uf, ncp, ncpu)
+                    break
+
+            # If a single ready monolith exceeds `budget` on every worker, assign it
+            # to the fastest empty worker so the wave still advances cleanly.
+            if chosen is None and len(req_owners) == 0:
+                empty_workers = [i for i in sorted(range(k), key=lambda j: (speeds[j], j)) if not wnodes[i]]
+                if empty_workers:
+                    i = empty_workers[0]
+                    uf = cpu[u]
+                    chosen = (i, uf, uf, cpu[u])
+
+            if chosen is None:
+                continue
+
+            i, uf, ncp, ncpu = chosen
+            wnodes[i].add(u)
+            owner[u] = i
+            wfcp[i][u] = uf
+            wmax_cp[i] = ncp
+            wcpu[i] = ncpu
+            in_wave_rem.remove(u)
+
+        for w in rdeps[u]:
+            if w in in_wave_rem and w not in in_pq and all(v in owner for v in unbuilt[w]):
+                if max_dup > 0.0 or len({owner[v] for v in unbuilt[w]}) <= 1:
+                    heapq.heappush(pq, (-rcp[w], -cpu[w], w))
+                    in_pq.add(w)
+
+    if not owner:
+        # Guaranteed progress fallback: place all ready modules across fastest workers.
+        for u in sorted((x for x in rem if not unbuilt[x]), key=lambda x: (-rcp[x], x)):
+            i = min(range(k), key=lambda j: (wcpu[j] * speeds[j], speeds[j], j))
+            wnodes[i].add(u)
+            owner[u] = i
+            wcpu[i] += cpu[u]
+
+    return wnodes, set(owner.keys())
 
 
 def _assign_disjoint_owners(
@@ -434,305 +476,272 @@ def _assign_disjoint_owners(
     return owned
 
 
-def _assign_final_wave_lint(shards: list[dict], cpu: dict[str, float]) -> None:
-    """Assign final-wave ``TopologyByExample.*`` lints inversely to build wall time."""
-    if not shards:
-        return
-    tbe_mods = sorted(
-        (
-            m
-            for s in shards
-            for m in s["upload_modules"]
-            if m.startswith("TopologyByExample.")
-        ),
-        key=lambda m: (-cpu[m], m),
-    )
-    if not tbe_mods:
-        return
-    # Note: a worker can lint any module in the final wave only if that module is
-    # ALREADY present in its local .lake/build (which means it built it!).
-    # So each module m must be linted by one of the shards that built m (i.e. m in _nodes).
-    builders: dict[str, list[dict]] = defaultdict(list)
-    for s in shards:
-        for m in s["_nodes"]:
-            if m.startswith("TopologyByExample."):
-                builders[m].append(s)
-
-    # Estimate total wall = est_wall_s + lint_time (~0.15s per module).
-    load: dict[str, float] = {s["id"]: float(s["est_wall_s"]) for s in shards}
-    lint_map: dict[str, list[str]] = {s["id"]: [] for s in shards}
-    for m in tbe_mods:
-        cands = builders.get(m) or shards
-        chosen = min(cands, key=lambda s: (load[s["id"]], s["id"]))
-        lint_map[chosen["id"]].append(m)
-        load[chosen["id"]] += max(0.08, min(0.6, cpu[m] * 0.04))
-
-    for s in shards:
-        lm = sorted(lint_map[s["id"]])
-        s["lint_modules"] = lm
-        s["lint_count"] = len(lm)
-
-
-def _peel_waves(
-    main_pool: set[str],
-    workers: int,
-    wave_specs: list[tuple[float, float]],
+def _make_wave_records(
+    wi: int,
+    worker_ids: list[str],
+    wnodes: list[set[str]],
+    speeds: list[float],
     deps: dict[str, set[str]],
     rdeps: dict[str, set[str]],
     cpu: dict[str, float],
-    *,
-    alpha: float = 14.0,
-    refine_steps: int = 16,
-) -> tuple[list[tuple[set[str], list[tuple[list[str], set[str]]], float]], float]:
-    """Peel downward-closed waves from ``main_pool`` and pack each onto ``workers``."""
-    rem = set(main_pool)
-    results: list[tuple[set[str], list[tuple[list[str], set[str]]], float]] = []
-    total_build = 0.0
-
-    for h_k, c_k in wave_specs:
-        if not rem:
-            break
-        order = _topo_order(rem, deps)
-        fcp: dict[str, float] = {}
-        for u in order:
-            fcp[u] = cpu[u] + max((fcp[v] for v in deps[u] if v in rem), default=0.0)
-        _, cone_c = _cone_cpu_in(rem, order, deps, cpu)
-        wk = {u for u in rem if fcp[u] <= h_k and cone_c[u] <= c_k}
-        if not wk:
-            wk = {u for u in rem if not (deps[u] & rem)}
-        packed, wall = _pack_wave_balanced(
-            wk, workers, deps, rdeps, cpu, alpha=alpha, refine_steps=refine_steps
-        )
-        results.append((wk, packed, wall))
-        total_build += wall
-        rem -= wk
-
-    if rem:
-        packed, wall = _pack_wave_balanced(
-            rem, workers, deps, rdeps, cpu, alpha=alpha, refine_steps=refine_steps + 6
-        )
-        results.append((rem, packed, wall))
-        total_build += wall
-
-    sync_cost = max(0, len(results) - 1) * 9.0
-    return results, total_build + sync_cost
-
-
-def compute_plan(
-    lean_dir: Path,
-    *,
-    workers: int = 19,
-    max_waves: int = 7,
-    timings_path: Path | None = DEFAULT_TIMINGS_PATH,
-) -> dict:
-    """Compute a complete, verified persistent multi-wave shard plan."""
-    mod_to_path, root_globs = _discover_modules(lean_dir)
-    all_mods, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs)
-    timings = _load_timings(timings_path)
-    cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
-
-    # 1. Minimal merge set: tiny root/leaf aggregators + upward closure.
-    merge_seeds = {m for m in all_mods if m in MERGE_SEED_EXACT}
-    merge_set: set[str] = set()
-    st = list(merge_seeds)
-    while st:
-        u = st.pop()
-        if u in merge_set:
+) -> list[dict]:
+    """Build shard records for wave ``wi`` from per-worker node sets."""
+    records: list[dict] = []
+    for i, nodes in enumerate(wnodes):
+        if not nodes:
             continue
-        merge_set.add(u)
-        for w in rdeps[u]:
-            st.append(w)
-
-    main_pool = all_mods - merge_set
-    if not main_pool:
-        # Degenerate tiny test graph where every module is a merge seed.
-        main_pool = set(all_mods)
-        merge_set = set()
-
-    order = _topo_order(main_pool, deps)
-    fcp: dict[str, float] = {}
-    for u in order:
-        fcp[u] = cpu[u] + max((fcp[v] for v in deps[u] if v in main_pool), default=0.0)
-    max_cp = max(fcp.values(), default=0.0)
-
-    # 2. Auto-tune persistent wave slicing.
-    if len(main_pool) <= 30 or max_cp <= 20.0:
-        packed0, wall0 = _pack_wave_balanced(
-            main_pool, workers, deps, rdeps, cpu, refine_steps=5
-        )
-        wave_results = [(set(main_pool), packed0, wall0)]
-        chosen_params: dict = {"mode": "small", "num_waves": 1}
-    else:
-        # Scale candidate wave heights proportionally to max_cp (reference ~360s).
-        s = max(0.4, max_cp / 360.0)
-        candidates: list[tuple[str, list[tuple[float, float]], float]] = [
-            (
-                "5W-balanced",
-                [(26 * s, 68 * s), (60 * s, 170 * s), (86 * s, 255 * s), (116 * s, 370 * s)],
-                14.0,
-            ),
-            (
-                "6W-balanced",
-                [
-                    (22 * s, 55 * s),
-                    (50 * s, 140 * s),
-                    (66 * s, 185 * s),
-                    (82 * s, 235 * s),
-                    (104 * s, 315 * s),
-                ],
-                14.0,
-            ),
-            (
-                "6W-shallow",
-                [
-                    (19 * s, 46 * s),
-                    (46 * s, 125 * s),
-                    (64 * s, 180 * s),
-                    (82 * s, 240 * s),
-                    (106 * s, 330 * s),
-                ],
-                16.0,
-            ),
-            (
-                "6W-wide",
-                [
-                    (25 * s, 65 * s),
-                    (54 * s, 150 * s),
-                    (72 * s, 205 * s),
-                    (90 * s, 265 * s),
-                    (112 * s, 350 * s),
-                ],
-                14.0,
-            ),
-            (
-                "7W-balanced",
-                [
-                    (17 * s, 40 * s),
-                    (39 * s, 102 * s),
-                    (55 * s, 152 * s),
-                    (69 * s, 198 * s),
-                    (84 * s, 250 * s),
-                    (104 * s, 325 * s),
-                ],
-                15.0,
-            ),
-        ]
-        # Filter candidates that fit within max_waves.
-        candidates = [c for c in candidates if len(c[1]) + 1 <= max_waves]
-        best_score = float("inf")
-        best_res = None
-        best_name = ""
-        for cname, specs, alpha in candidates:
-            res, score = _peel_waves(
-                main_pool,
-                workers,
-                specs,
-                deps,
-                rdeps,
-                cpu,
-                alpha=alpha,
-                refine_steps=8,
-            )
-            if score < best_score:
-                best_score = score
-                best_res = res
-                best_name = cname
-        assert best_res is not None
-        # Final polish pass on the winning wave partition with extra refinement steps.
-        wave_results = []
-        for wk, _, _ in best_res:
-            pk, wl = _pack_wave_balanced(
-                wk, workers, deps, rdeps, cpu, alpha=14.0, refine_steps=24
-            )
-            wave_results.append((wk, pk, wl))
-        chosen_params = {
-            "mode": best_name,
-            "num_waves": len(wave_results),
-            "max_cp_s": round(max_cp, 1),
-            "est_waves_plus_sync_s": round(best_score, 1),
-        }
-
-    num_waves = len(wave_results)
-    worker_ids = [f"{i:02d}" for i in range(workers)]
-
-    def _mk_shard(sid: str, wave_idx: int, worker_id: str, targets: list[str], nodes: set[str]) -> dict:
+        wid = worker_ids[i]
+        targets = sorted(u for u in nodes if not (rdeps[u] & nodes))
         tot, mcp, wall = _sim_4cpu(nodes, deps, cpu)
-        return {
-            "id": sid,
-            "wave": f"w{wave_idx}",
-            "wave_index": wave_idx,
-            "worker": worker_id,
+        eff_wall = wall * speeds[i]
+        records.append({
+            "id": f"w{wi}-{wid}",
+            "wave": f"w{wi}",
+            "wave_index": wi,
+            "worker": wid,
             "targets": targets,
             "build_count": len(nodes),
             "est_cpu_s": round(tot, 1),
             "est_cp_s": round(mcp, 1),
-            "est_wall_s": round(wall, 1),
+            "est_wall_s": round(eff_wall, 1),
+            "vm_speed": round(speeds[i], 4),
             "_nodes": nodes,
-        }
+        })
+    return records
 
+
+def _plan_remaining_waves(
+    rem0: set[str],
+    done0: set[str],
+    base_merge_set: set[str],
+    worker_ids: list[str],
+    speeds: list[float],
+    deps: dict[str, set[str]],
+    rdeps: dict[str, set[str]],
+    cpu: dict[str, float],
+    rcp: dict[str, float],
+    *,
+    max_waves: int,
+) -> tuple[list[tuple[list[set[str]], set[str]]], set[str], dict]:
+    """Auto-tune Waves ``1 .. W-1`` (up to ``max_waves`` total) for live ``speeds``."""
+    if not rem0:
+        return [], set(), {"mode": "empty_tail", "budget_s": 0.0, "md1": 0.0, "md": 0.0}
+
+    k = len(worker_ids)
+    avg_s = sum(speeds) / max(k, 1)
+    _, _, base_mw = _sim_4cpu(base_merge_set, deps, cpu)
+    max_extra_waves = max(1, max_waves - 1)
+
+    # Small remaining pool: single wave is optimal.
+    if len(rem0) <= 30 or max_extra_waves == 1:
+        wn, wd = _pack_wave_cp_first(
+            rem0, done0, speeds, deps, rdeps, cpu, rcp, budget=1e9, max_dup=40.0
+        )
+        leftover = rem0 - wd
+        return [(wn, wd)], leftover, {"mode": "single_tail", "budget_s": 0.0, "md1": 40.0, "md": 40.0}
+
+    best: tuple | None = None
+    for b_base in (42.0, 46.0, 50.0, 54.0, 58.0, 66.0):
+        budget = round(b_base * avg_s, 1)
+        for md1, md in ((15.0, 35.0), (30.0, 40.0), (40.0, 60.0)):
+            rem = set(rem0)
+            done = set(done0)
+            waves_out: list[tuple[list[set[str]], set[str]]] = []
+            tot_wall = 0.0
+            extra_merge: set[str] = set()
+
+            for wi in range(1, max_waves):
+                if not rem:
+                    break
+                # Fold a tiny final tail directly into Merge instead of paying a sync barrier.
+                if len(rem) <= 15:
+                    _, _, mw_cand = _sim_4cpu(rem | base_merge_set, deps, cpu)
+                    if mw_cand <= max(22.0, base_mw + 10.0):
+                        extra_merge = set(rem)
+                        rem = set()
+                        break
+
+                wn, wd = _pack_wave_cp_first(
+                    rem,
+                    done,
+                    speeds,
+                    deps,
+                    rdeps,
+                    cpu,
+                    rcp,
+                    budget=budget,
+                    max_dup=(md1 if wi == 1 else md),
+                )
+                walls = [
+                    speeds[i] * _sim_4cpu(wn[i], deps, cpu)[2]
+                    for i in range(k)
+                    if wn[i]
+                ]
+                tot_wall += max(walls, default=0.0)
+                waves_out.append((wn, wd))
+                done |= wd
+                rem -= wd
+
+            if rem:
+                continue
+
+            sync = len(waves_out) * SYNC_OVERHEAD_S
+            _, _, mw_tot = _sim_4cpu(extra_merge | base_merge_set, deps, cpu)
+            extra_mw = max(0.0, mw_tot - base_mw)
+            score = tot_wall + sync + extra_mw
+            if best is None or score < best[0]:
+                best = (
+                    score,
+                    waves_out,
+                    extra_merge,
+                    {
+                        "mode": "cp_first_autotune",
+                        "budget_s": budget,
+                        "md1": md1,
+                        "md": md,
+                        "est_rem_score_s": round(score, 1),
+                    },
+                )
+
+    if best is not None:
+        _, waves_out, extra_merge, meta = best
+        return waves_out, extra_merge, meta
+
+    # Fallback if even budget=66*avg_s didn't finish within max_waves: raise budget.
+    rem = set(rem0)
+    done = set(done0)
+    waves_out = []
+    for wi in range(1, max_waves):
+        if not rem:
+            break
+        b = 1e9 if wi == max_waves - 1 else round(90.0 * avg_s, 1)
+        wn, wd = _pack_wave_cp_first(
+            rem, done, speeds, deps, rdeps, cpu, rcp, budget=b, max_dup=80.0
+        )
+        waves_out.append((wn, wd))
+        done |= wd
+        rem -= wd
+    return waves_out, rem, {"mode": "cp_first_fallback", "budget_s": round(90.0 * avg_s, 1)}
+
+
+def _assemble_plan(
+    *,
+    all_mods: set[str],
+    deps: dict[str, set[str]],
+    rdeps: dict[str, set[str]],
+    cpu: dict[str, float],
+    worker_ids: list[str],
+    speeds: list[float],
+    max_waves: int,
+    w0_records: list[dict],
+    rem_waves: list[tuple[list[set[str]], set[str]]],
+    chosen_params: dict,
+    rebalanced: bool,
+) -> dict:
+    """Assemble and verify a complete schema-v3 shard plan."""
+    num_waves = 1 + len(rem_waves)
     owned: set[str] = set()
     all_shards: list[dict] = []
     waves_map: list[list[str]] = []
     wave_lint: dict[str, list[str]] = {}
     wave_summaries: list[dict] = []
 
-    for wi, (wk, packed, _) in enumerate(wave_results):
-        # Sort shards in wave by descending wall so worker 00..K-1 assignment is deterministic.
-        packed_sorted = sorted(
-            packed,
-            key=lambda item: (-_sim_4cpu(item[1], deps, cpu)[2], item[0]),
+    # Wave 0 (either freshly built or preserved verbatim from initial plan).
+    if "_nodes" in w0_records[0] if w0_records else False:
+        owned = _assign_disjoint_owners(w0_records, owned, cpu)
+        w0_comp = sum(s["est_cpu_s"] for s in w0_records)
+        w0_uniq = sum(cpu[m] for s in w0_records for m in s["upload_modules"])
+    else:
+        for s in w0_records:
+            s["lint_modules"] = []
+            s["lint_count"] = 0
+            owned.update(s["upload_modules"])
+        w0_comp = sum(float(s["est_cpu_s"]) for s in w0_records)
+        w0_uniq = sum(cpu[m] for s in w0_records for m in s["upload_modules"])
+
+    wave0_planned_cpu = {
+        m: round(cpu[m], 2)
+        for s in w0_records
+        for m in s["upload_modules"]
+    }
+
+    w0_walls = [float(s["est_wall_s"]) for s in w0_records]
+    wave_summaries.append({
+        "wave": "w0",
+        "shards": len(w0_records),
+        "modules": sum(s["upload_count"] for s in w0_records),
+        "min_wall_s": round(min(w0_walls, default=0.0), 1),
+        "max_wall_s": round(max(w0_walls, default=0.0), 1),
+        "dup": round(w0_comp / max(w0_uniq, 1e-6), 2),
+    })
+    waves_map.append([s["id"] for s in w0_records])
+    all_shards.extend(w0_records)
+
+    # Waves 1 .. num_waves - 1.
+    wave_records_by_idx: list[list[dict]] = [w0_records]
+    for idx_offset, (wnodes, wdone) in enumerate(rem_waves, start=1):
+        w_records = _make_wave_records(
+            idx_offset, worker_ids, wnodes, speeds, deps, rdeps, cpu
         )
-        w_records = [
-            _mk_shard(f"w{wi}-{worker_ids[i]}", wi, worker_ids[i], targs, nodes)
-            for i, (targs, nodes) in enumerate(packed_sorted)
-        ]
         owned = _assign_disjoint_owners(w_records, owned, cpu)
-
-        if wi < num_waves - 1:
-            # Intermediate wave: pipelined Merge lints these modules during wave wi+1.
-            wave_lint[f"w{wi}"] = sorted(
-                m
-                for s in w_records
-                for m in s["upload_modules"]
-                if m.startswith("TopologyByExample.")
-            )
-        else:
-            # Final wave: workers lint inversely proportional to their build wall.
-            _assign_final_wave_lint(w_records, cpu)
-            wave_lint[f"w{wi}"] = []
-
         w_walls = [s["est_wall_s"] for s in w_records]
         w_comp = sum(s["est_cpu_s"] for s in w_records)
-        w_uniq = sum(cpu[m] for m in wk)
+        w_uniq = sum(cpu[m] for m in wdone)
         wave_summaries.append({
-            "wave": f"w{wi}",
+            "wave": f"w{idx_offset}",
             "shards": len(w_records),
-            "modules": len(wk),
+            "modules": len(wdone),
             "min_wall_s": round(min(w_walls, default=0.0), 1),
             "max_wall_s": round(max(w_walls, default=0.0), 1),
             "dup": round(w_comp / max(w_uniq, 1e-6), 2),
         })
         waves_map.append([s["id"] for s in w_records])
         all_shards.extend(w_records)
+        wave_records_by_idx.append(w_records)
+
+    # Lint ownership:
+    # - Intermediate waves 0 .. num_waves - 2 -> Merge lints in background during next wave.
+    # - Final wave num_waves - 1 -> Merge lints in merge["lint_modules"] (zero worker lint!).
+    final_wave_tbe: list[str] = []
+    for wi, w_records in enumerate(wave_records_by_idx):
+        tbe_mods = sorted(
+            m
+            for s in w_records
+            for m in s["upload_modules"]
+            if m.startswith("TopologyByExample.")
+        )
+        if wi < num_waves - 1:
+            wave_lint[f"w{wi}"] = tbe_mods
+        else:
+            wave_lint[f"w{wi}"] = []
+            final_wave_tbe = tbe_mods
 
     merge_mods = sorted(all_mods - owned)
-    merge_lint = [m for m in merge_mods if m.startswith("TopologyByExample.")]
+    merge_lint = sorted(
+        set(final_wave_tbe)
+        | {m for m in merge_mods if m.startswith("TopologyByExample.")}
+    )
     m_tot, m_cp, m_wall = _sim_4cpu(set(merge_mods), deps, cpu)
 
     for s in all_shards:
-        del s["_nodes"]
+        s.pop("_nodes", None)
 
     total_build_wall = sum(ws["max_wall_s"] for ws in wave_summaries)
-    total_sync = max(0, num_waves - 1) * 9.0
+    total_sync = max(0, num_waves - 1) * SYNC_OVERHEAD_S
+    speeds_map = {worker_ids[i]: round(speeds[i], 4) for i in range(len(worker_ids))}
 
     plan = {
-        "schema_version": 2,
+        "schema_version": 3,
+        "rebalanced": rebalanced,
+        "max_waves": max_waves,
         "total_modules": len(all_mods),
         "workers": worker_ids,
+        "worker_speeds": speeds_map,
         "num_waves": num_waves,
         "chosen_params": chosen_params,
+        "wave0_planned_cpu": wave0_planned_cpu,
         "summary": {
-            "workers": workers,
+            "workers": len(worker_ids),
             "num_waves": num_waves,
             "waves_build_wall_s": round(total_build_wall, 1),
             "waves_sync_s": round(total_sync, 1),
@@ -756,6 +765,243 @@ def compute_plan(
     return plan
 
 
+def compute_plan(
+    lean_dir: Path,
+    *,
+    workers: int = 19,
+    max_waves: int = 9,
+    timings_path: Path | None = DEFAULT_TIMINGS_PATH,
+    worker_speeds: list[float] | None = None,
+) -> dict:
+    """Compute a complete, verified persistent multi-wave shard plan."""
+    mod_to_path, root_globs = _discover_modules(lean_dir)
+    all_mods, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs)
+    timings = _load_timings(timings_path)
+    cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
+
+    main_pool, base_merge_set = _compute_merge_set(all_mods, rdeps)
+    order = _topo_order(main_pool, deps)
+    rcp: dict[str, float] = {}
+    for u in reversed(order):
+        rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in main_pool), default=0.0)
+    fcp: dict[str, float] = {}
+    for u in order:
+        fcp[u] = cpu[u] + max((fcp[v] for v in deps[u] if v in main_pool), default=0.0)
+    max_cp = max(fcp.values(), default=0.0)
+
+    worker_ids = [f"{i:02d}" for i in range(workers)]
+    uniform_speeds = [1.0] * workers
+    live_speeds = list(worker_speeds) if worker_speeds is not None else list(uniform_speeds)
+
+    if len(main_pool) <= 30 or max_cp <= 20.0 or max_waves <= 1:
+        w0_nodes, w0_done = _pack_wave_cp_first(
+            main_pool, set(), uniform_speeds, deps, rdeps, cpu, rcp, budget=1e9, max_dup=0.0
+        )
+        # If any module in a small test graph had deps split across 2 workers, put them in one wave.
+        rem_small = main_pool - w0_done
+        if rem_small:
+            w0_nodes[0] |= _closure(rem_small, deps, main_pool)
+        w0_records = _make_wave_records(
+            0, worker_ids, w0_nodes, uniform_speeds, deps, rdeps, cpu
+        )
+        return _assemble_plan(
+            all_mods=all_mods,
+            deps=deps,
+            rdeps=rdeps,
+            cpu=cpu,
+            worker_ids=worker_ids,
+            speeds=live_speeds,
+            max_waves=max_waves,
+            w0_records=w0_records,
+            rem_waves=[],
+            chosen_params={"mode": "small", "num_waves": 1},
+            rebalanced=worker_speeds is not None,
+        )
+
+    # Wave 0: short, zero-duplication speed probe across all workers.
+    w0_nodes, w0_done = _pack_wave_cp_first(
+        main_pool,
+        set(),
+        uniform_speeds,
+        deps,
+        rdeps,
+        cpu,
+        rcp,
+        budget=WAVE0_BUDGET_S,
+        max_dup=0.0,
+    )
+    w0_records = _make_wave_records(
+        0, worker_ids, w0_nodes, uniform_speeds, deps, rdeps, cpu
+    )
+
+    rem0 = main_pool - w0_done
+    rem_waves, _, chosen_params = _plan_remaining_waves(
+        rem0,
+        w0_done,
+        base_merge_set,
+        worker_ids,
+        live_speeds,
+        deps,
+        rdeps,
+        cpu,
+        rcp,
+        max_waves=max_waves,
+    )
+    chosen_params["max_cp_s"] = round(max_cp, 1)
+
+    return _assemble_plan(
+        all_mods=all_mods,
+        deps=deps,
+        rdeps=rdeps,
+        cpu=cpu,
+        worker_ids=worker_ids,
+        speeds=live_speeds,
+        max_waves=max_waves,
+        w0_records=w0_records,
+        rem_waves=rem_waves,
+        chosen_params=chosen_params,
+        rebalanced=worker_speeds is not None,
+    )
+
+
+def record_speed(
+    plan_path: Path,
+    shard_id: str,
+    log_path: Path,
+    build_dir: Path,
+    *,
+    wall_s: float | None = None,
+) -> dict:
+    """Measure live VM speed ratio from Wave 0 ``lake build`` output and save JSON."""
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    shard = plan["shards"][shard_id]
+    worker_id = str(shard["worker"])
+    planned_cpu: dict[str, float] = {
+        str(k): float(v) for k, v in plan.get("wave0_planned_cpu", {}).items()
+    }
+
+    ratios: list[float] = []
+    if log_path.is_file():
+        text = log_path.read_text(encoding="utf-8", errors="ignore")
+        for mod, val_s, unit in BUILT_TIME_RE.findall(text):
+            planned = planned_cpu.get(mod)
+            if planned is None or planned < 1.5:
+                continue
+            actual = float(val_s) / 1000.0 if unit == "ms" else float(val_s)
+            if actual > 0.05:
+                ratios.append(actual / planned)
+
+    if len(ratios) >= 3:
+        raw_ratio = statistics.median(ratios)
+        method = "module_median"
+    elif wall_s is not None and wall_s > 0.5 and float(shard.get("est_wall_s", 0.0)) > 0.5:
+        raw_ratio = wall_s / float(shard["est_wall_s"])
+        method = "wall_ratio"
+    else:
+        raw_ratio = 1.0
+        method = "default"
+
+    clamped = round(min(MAX_SPEED_RATIO, max(MIN_SPEED_RATIO, raw_ratio)), 4)
+    rec = {
+        "worker": worker_id,
+        "shard": shard_id,
+        "speed_ratio": clamped,
+        "raw_ratio": round(raw_ratio, 4),
+        "samples": len(ratios),
+        "method": method,
+        "wall_s": round(wall_s, 2) if wall_s is not None else None,
+    }
+    out_file = build_dir / "_ci_speeds" / f"worker-{worker_id}.json"
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+    return rec
+
+
+def rebalance_plan(
+    plan_path: Path,
+    lean_dir: Path,
+    build_dir: Path,
+    out_path: Path,
+    *,
+    timings_path: Path | None = DEFAULT_TIMINGS_PATH,
+) -> dict:
+    """Deterministically re-pack Waves ``1 .. W-1`` using live Wave 0 VM speeds."""
+    old_plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    worker_ids: list[str] = list(old_plan["workers"])
+    max_waves = int(old_plan.get("max_waves", 9))
+
+    # Load measured speed ratios (missing workers default to 1.0).
+    speeds_dir = build_dir / "_ci_speeds"
+    speeds: list[float] = []
+    measured_count = 0
+    for wid in worker_ids:
+        sf = speeds_dir / f"worker-{wid}.json"
+        ratio = 1.0
+        if sf.is_file():
+            try:
+                data = json.loads(sf.read_text(encoding="utf-8"))
+                ratio = float(data.get("speed_ratio", 1.0))
+                ratio = min(MAX_SPEED_RATIO, max(MIN_SPEED_RATIO, ratio))
+                measured_count += 1
+            except Exception:
+                ratio = 1.0
+        speeds.append(round(ratio, 4))
+
+    mod_to_path, root_globs = _discover_modules(lean_dir)
+    all_mods, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs)
+    timings = _load_timings(timings_path)
+    cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
+    main_pool, base_merge_set = _compute_merge_set(all_mods, rdeps)
+
+    order = _topo_order(main_pool, deps)
+    rcp: dict[str, float] = {}
+    for u in reversed(order):
+        rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in main_pool), default=0.0)
+
+    # Preserve Wave 0 shards verbatim.
+    w0_ids = old_plan["waves"][0]
+    w0_records = [dict(old_plan["shards"][sid]) for sid in w0_ids]
+    w0_owned = {m for s in w0_records for m in s["upload_modules"]}
+
+    rem0 = main_pool - w0_owned
+    rem_waves, _, chosen_params = _plan_remaining_waves(
+        rem0,
+        w0_owned,
+        base_merge_set,
+        worker_ids,
+        speeds,
+        deps,
+        rdeps,
+        cpu,
+        rcp,
+        max_waves=max_waves,
+    )
+    chosen_params["measured_workers"] = measured_count
+    chosen_params["speed_min"] = round(min(speeds), 3)
+    chosen_params["speed_max"] = round(max(speeds), 3)
+
+    new_plan = _assemble_plan(
+        all_mods=all_mods,
+        deps=deps,
+        rdeps=rdeps,
+        cpu=cpu,
+        worker_ids=worker_ids,
+        speeds=speeds,
+        max_waves=max_waves,
+        w0_records=w0_records,
+        rem_waves=rem_waves,
+        chosen_params=chosen_params,
+        rebalanced=True,
+    )
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_out = out_path.with_suffix(".json.tmp")
+    encoded = json.dumps(new_plan, indent=2) + "\n"
+    tmp_out.write_text(encoded, encoding="utf-8")
+    os.replace(tmp_out, out_path)
+    return new_plan
+
+
 def verify_plan(
     plan: dict, all_mods: set[str], deps: dict[str, set[str]]
 ) -> None:
@@ -768,7 +1014,9 @@ def verify_plan(
         for sid in shard_ids:
             s = plan["shards"][sid]
             if s["wave_index"] != wi:
-                raise AssertionError(f"Shard {sid} wave_index mismatch ({s['wave_index']} != {wi})")
+                raise AssertionError(
+                    f"Shard {sid} wave_index mismatch ({s['wave_index']} != {wi})"
+                )
             for m in s["upload_modules"]:
                 if m in seen:
                     raise AssertionError(f"Module {m} owned by both {seen[m]} and {sid}")
@@ -848,7 +1096,7 @@ def _module_build_files(build_dir: Path, mod: str) -> list[str]:
 
 
 def pack_shard(plan_path: Path, shard_id: str, build_dir: Path, out_path: Path) -> int:
-    """Create a ``.tar.zst`` archive of ``shard_id``'s owned outputs."""
+    """Create a ``.tar.zst`` archive of ``shard_id``'s owned outputs (+ Wave 0 speed JSON)."""
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     shard = plan["shards"][shard_id]
     rel_files: list[str] = []
@@ -864,6 +1112,13 @@ def pack_shard(plan_path: Path, shard_id: str, build_dir: Path, out_path: Path) 
             f"Shard {shard_id} missing build outputs for {len(missing_mods)} module(s), "
             f"e.g. {missing_mods[:5]}"
         )
+
+    # Include this worker's Wave 0 measured VM speed file so all peers + Merge see it.
+    if shard.get("wave_index") == 0:
+        worker_id = str(shard["worker"])
+        speed_rel = f"_ci_speeds/worker-{worker_id}.json"
+        if (build_dir / speed_rel).is_file():
+            rel_files.append(speed_rel)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     file_list = "\0".join(rel_files).encode("utf-8")
@@ -1052,6 +1307,8 @@ def sync_wave(
 ) -> float:
     """Wait for all wave ``wave_idx`` artifacts and unpack them in parallel."""
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    if wave_idx >= len(plan["waves"]):
+        return 0.0
     shard_ids: list[str] = plan["waves"][wave_idx]
     expected = {f"lean-out-{sid}": sid for sid in shard_ids}
     if not expected:
@@ -1110,47 +1367,87 @@ def sync_wave(
     return time.monotonic() - t0
 
 
+def _print_plan_summary(prefix: str, plan: dict) -> None:
+    s = plan["summary"]
+    per_w = " + ".join(
+        f"{ws['wave']}:{ws['max_wall_s']}s({ws['min_wall_s']}..{ws['max_wall_s']},{ws['dup']}x,{ws['modules']})"
+        for ws in s["per_wave"]
+    )
+    digest_payload = [
+        (sid, plan["shards"][sid]["targets"], plan["shards"][sid]["upload_modules"])
+        for w in plan["waves"]
+        for sid in w
+    ]
+    digest = hashlib.sha256(
+        json.dumps(digest_payload, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()[:12]
+    print(
+        f"{prefix} [{digest}] {plan['total_modules']} modules ({plan['chosen_params']}): "
+        f"workers={s['workers']}, waves={s['num_waves']} "
+        f"({s['waves_build_wall_s']}s + {s['waves_sync_s']}s sync), "
+        f"merge={s['merge_count']} ({s['merge_est_wall_s']}s)\n  {per_w}",
+        flush=True,
+    )
+
+
 def merge_stream(
     plan_path: Path,
     lean_dir: Path,
     *,
+    timings_path: Path | None = DEFAULT_TIMINGS_PATH,
     timeout_s: int = 1500,
 ) -> None:
-    """Stream all waves into ``lean_dir/.lake/build`` and lint waves 0..W-2 in parallel."""
-    plan = json.loads(plan_path.read_text(encoding="utf-8"))
-    num_waves = int(plan["num_waves"])
+    """Stream all waves into ``lean_dir/.lake/build``, rebalance after w0, and lint w0..W-2."""
     build_dir = lean_dir / ".lake" / "build"
     build_dir.mkdir(parents=True, exist_ok=True)
 
-    for wi in range(num_waves):
-        sync_wave(plan_path, wi, build_dir, timeout_s=timeout_s)
+    # Wave 0: sync first, then deterministically rebalance Waves 1..W-1 identically to workers.
+    sync_wave(plan_path, 0, build_dir, timeout_s=timeout_s)
+    speeds_dir = build_dir / "_ci_speeds"
+    if speeds_dir.is_dir() and any(speeds_dir.glob("worker-*.json")):
+        plan = rebalance_plan(
+            plan_path, lean_dir, build_dir, plan_path, timings_path=timings_path
+        )
+        _print_plan_summary("Merge rebalanced", plan)
+    else:
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+
+    num_waves = int(plan["num_waves"])
+
+    def _lint_wave(wi: int) -> None:
         lint_mods = plan["wave_lint"].get(f"w{wi}", [])
-        if lint_mods:
-            t_lint = time.monotonic()
-            lst_path = Path(f"/tmp/wave-{wi}-lint.txt")
-            lst_path.write_text("\n".join(lint_mods) + "\n", encoding="utf-8")
-            print(
-                f"Linting wave {wi} ({len(lint_mods)} modules) while wave {wi + 1} builds...",
-                flush=True,
-            )
-            proc = subprocess.run(
-                [
-                    "lake",
-                    "env",
-                    "python3",
-                    "../tools/lean_solution_lint.py",
-                    "--only",
-                    "--from-file",
-                    str(lst_path),
-                ],
-                cwd=str(lean_dir),
-            )
-            if proc.returncode != 0:
-                raise RuntimeError(f"Wave {wi} lint failed with exit code {proc.returncode}")
-            print(
-                f"Wave {wi} lint passed in {time.monotonic() - t_lint:.1f}s",
-                flush=True,
-            )
+        if not lint_mods:
+            return
+        t_lint = time.monotonic()
+        lst_path = Path(f"/tmp/wave-{wi}-lint.txt")
+        lst_path.write_text("\n".join(lint_mods) + "\n", encoding="utf-8")
+        print(
+            f"Linting wave {wi} ({len(lint_mods)} modules) while wave {wi + 1} builds...",
+            flush=True,
+        )
+        proc = subprocess.run(
+            [
+                "lake",
+                "env",
+                "python3",
+                "../tools/lean_solution_lint.py",
+                "--only",
+                "--from-file",
+                str(lst_path),
+            ],
+            cwd=str(lean_dir),
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(f"Wave {wi} lint failed with exit code {proc.returncode}")
+        print(
+            f"Wave {wi} lint passed in {time.monotonic() - t_lint:.1f}s",
+            flush=True,
+        )
+
+    _lint_wave(0)
+    for wi in range(1, num_waves):
+        sync_wave(plan_path, wi, build_dir, timeout_s=timeout_s)
+        _lint_wave(wi)
 
     repo = os.environ["GITHUB_REPOSITORY"]
     run_id = os.environ["GITHUB_RUN_ID"]
@@ -1167,8 +1464,12 @@ def main(argv: list[str] | None = None) -> int:
     p_plan.add_argument("--out", type=Path, required=True)
     p_plan.add_argument("--github-output", type=Path, default=None)
     p_plan.add_argument("--workers", type=int, default=19)
-    p_plan.add_argument("--max-waves", type=int, default=7)
+    p_plan.add_argument("--max-waves", type=int, default=9)
     p_plan.add_argument("--timings", type=Path, default=DEFAULT_TIMINGS_PATH)
+
+    p_hw = sub.add_parser("has-wave", help="Exit 0 iff wave index exists in plan")
+    p_hw.add_argument("--plan", type=Path, required=True)
+    p_hw.add_argument("--wave", type=int, required=True)
 
     p_has = sub.add_parser("has-shard", help="Exit 0 iff shard exists in plan")
     p_has.add_argument("--plan", type=Path, required=True)
@@ -1181,6 +1482,20 @@ def main(argv: list[str] | None = None) -> int:
     p_lint = sub.add_parser("lint-targets", help="Print owned lint modules for a shard or 'merge'")
     p_lint.add_argument("--plan", type=Path, required=True)
     p_lint.add_argument("--shard", required=True)
+
+    p_rec = sub.add_parser("record-speed", help="Record live VM speed ratio from Wave 0 log")
+    p_rec.add_argument("--plan", type=Path, required=True)
+    p_rec.add_argument("--shard", required=True)
+    p_rec.add_argument("--log", type=Path, required=True)
+    p_rec.add_argument("--build-dir", type=Path, default=Path("lean/.lake/build"))
+    p_rec.add_argument("--wall-s", type=float, default=None)
+
+    p_reb = sub.add_parser("rebalance", help="Re-pack Waves 1..W-1 using live Wave 0 VM speeds")
+    p_reb.add_argument("--plan", type=Path, required=True)
+    p_reb.add_argument("--lean-dir", type=Path, default=Path("lean"))
+    p_reb.add_argument("--build-dir", type=Path, default=Path("lean/.lake/build"))
+    p_reb.add_argument("--out", type=Path, required=True)
+    p_reb.add_argument("--timings", type=Path, default=DEFAULT_TIMINGS_PATH)
 
     p_pack = sub.add_parser("pack", help="Pack a shard's owned outputs into .tar.zst")
     p_pack.add_argument("--plan", type=Path, required=True)
@@ -1200,6 +1515,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_merge.add_argument("--plan", type=Path, required=True)
     p_merge.add_argument("--lean-dir", type=Path, default=Path("lean"))
+    p_merge.add_argument("--timings", type=Path, default=DEFAULT_TIMINGS_PATH)
     p_merge.add_argument("--timeout", type=int, default=1500)
 
     args = ap.parse_args(argv)
@@ -1213,21 +1529,16 @@ def main(argv: list[str] | None = None) -> int:
         )
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
-        s = plan["summary"]
-        per_w = " + ".join(
-            f"{ws['wave']}:{ws['max_wall_s']}s({ws['min_wall_s']}..{ws['max_wall_s']},{ws['dup']}x)"
-            for ws in s["per_wave"]
-        )
-        print(
-            f"Planned {plan['total_modules']} modules ({plan['chosen_params']}): "
-            f"workers={s['workers']}, waves={s['num_waves']} ({s['waves_build_wall_s']}s + {s['waves_sync_s']}s sync), "
-            f"merge={s['merge_count']} ({s['merge_est_wall_s']}s)\n  {per_w}"
-        )
+        _print_plan_summary("Planned", plan)
         if args.github_output is not None:
             with args.github_output.open("a", encoding="utf-8") as f:
                 f.write(f"workers_matrix={json.dumps(plan['workers'])}\n")
                 f.write(f"num_waves={plan['num_waves']}\n")
         return 0
+
+    if args.cmd == "has-wave":
+        plan = json.loads(args.plan.read_text(encoding="utf-8"))
+        return 0 if 0 <= args.wave < int(plan["num_waves"]) else 1
 
     if args.cmd == "has-shard":
         plan = json.loads(args.plan.read_text(encoding="utf-8"))
@@ -1248,6 +1559,25 @@ def main(argv: list[str] | None = None) -> int:
             print(m)
         return 0
 
+    if args.cmd == "record-speed":
+        rec = record_speed(
+            args.plan, args.shard, args.log, args.build_dir, wall_s=args.wall_s
+        )
+        print(
+            f"Recorded speed for {args.shard} (worker {rec['worker']}): "
+            f"ratio={rec['speed_ratio']} (raw={rec['raw_ratio']}, "
+            f"samples={rec['samples']}, method={rec['method']}, wall={rec['wall_s']}s)",
+            flush=True,
+        )
+        return 0
+
+    if args.cmd == "rebalance":
+        plan = rebalance_plan(
+            args.plan, args.lean_dir, args.build_dir, args.out, timings_path=args.timings
+        )
+        _print_plan_summary("Rebalanced", plan)
+        return 0
+
     if args.cmd == "pack":
         n = pack_shard(args.plan, args.shard, args.build_dir, args.out)
         size_mb = args.out.stat().st_size / (1024 * 1024)
@@ -1265,7 +1595,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "merge-stream":
-        merge_stream(args.plan, args.lean_dir, timeout_s=args.timeout)
+        merge_stream(
+            args.plan,
+            args.lean_dir,
+            timings_path=args.timings,
+            timeout_s=args.timeout,
+        )
         return 0
 
     return 2

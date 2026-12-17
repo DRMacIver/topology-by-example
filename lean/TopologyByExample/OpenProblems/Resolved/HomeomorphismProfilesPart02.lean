@@ -236,10 +236,10 @@ private def initState (H : GraphActionData) : H.State :=
   { dom := {H.x0}
     val := fun x ↦ if x = H.x0 then {0} else {1}
     x0_mem := Finset.mem_singleton_self H.x0
-    val_x0 := by simp
+    val_x0 := by simp only [↓reduceIte, Fin.isValue]
     val_outside := fun x hx ↦ by
       have hne : x ≠ H.x0 := by simpa using hx
-      simp [hne]
+      simp only [hne, ↓reduceIte, Fin.isValue]
     legal := fun x ↦ by split_ifs; exacts [legal_sing0, legal_sing1]
     compat := fun p q _ _ hq _ ↦ by
       change (2 : Fin 4) ∈ (if q = H.x0 then ({0} : Finset (Fin 4)) else {1}) at hq
@@ -273,7 +273,7 @@ private theorem extend_isolated (H : GraphActionData) (st : H.State)
       x0_mem := Finset.mem_union_left P st.x0_mem
       val_x0 := by
         have h0P : H.x0 ∉ P := fun h ↦ hdisj H.x0 h st.x0_mem
-        simp [f, h0P, st.val_x0]
+        simp only [h0P, ↓reduceIte, st.val_x0, Fin.isValue, f]
       val_outside := hf_outside
       legal := fun x ↦ by
         dsimp only [f]
@@ -330,8 +330,10 @@ private theorem step_t2 (H : GraphActionData) (st : H.State) {x y : H.X} (hxy : 
     (fun u _ ↦ by dsimp only [newVal]; split_ifs; exacts [legal_sing0, legal_sing3])
     (fun _ _ _ _ _ _ h2 _ ↦ by dsimp only [newVal] at h2; split_ifs at h2 <;> simp at h2)
   have hsubP : P ⊆ st'.dom := hdomP.symm ▸ Finset.subset_union_right
-  have hmx : t • x ∈ P := by simp [P]
-  have hmy : t • y ∈ P := by simp [P]
+  have hmx : t • x ∈ P := by simp only [Finset.mem_insert, Finset.mem_singleton,
+      smul_left_cancel_iff, true_or, P]
+  have hmy : t • y ∈ P := by simp only [Finset.mem_insert, smul_left_cancel_iff,
+      Finset.mem_singleton, or_true, P]
   refine ⟨st', t, hext, hsubP hmx, hsubP hmy, ?_, ?_⟩
   · simpa [newVal] using hval _ hmx
   · simpa [newVal, hne.symm] using hval _ hmy
@@ -360,13 +362,15 @@ private theorem step_sep (H : GraphActionData) (st : H.State) {x y : H.X}
         simp only [P, Finset.mem_insert, Finset.mem_singleton] at hq
         dsimp only [newVal] at h2
         rcases hq with rfl | rfl
-        · simp at h2
+        · simp only [↓reduceIte, Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at h2
         · rfl
       subst hp'; subst hq'
       exact hno ((H.edge_smul t x y).mp ht))
   have hsubP : P ⊆ st'.dom := hdomP.symm ▸ Finset.subset_union_right
-  have hmx : t • x ∈ P := by simp [P]
-  have hmy : t • y ∈ P := by simp [P]
+  have hmx : t • x ∈ P := by simp only [Finset.mem_insert, Finset.mem_singleton,
+      smul_left_cancel_iff, true_or, P]
+  have hmy : t • y ∈ P := by simp only [Finset.mem_insert, smul_left_cancel_iff,
+      Finset.mem_singleton, or_true, P]
   refine ⟨st', t, hext, hsubP hmx, hsubP hmy, ?_, ?_⟩
   · simpa [newVal] using hval _ hmx
   · simpa [newVal, hne.symm] using hval _ hmy
@@ -574,8 +578,10 @@ private theorem step_conv (H : GraphActionData) (st : H.State) (T : Finset H.G) 
     have ht0 : H.Edge (u₁ • H.x0) (u₂ • H.x0) := hedge u₁ hu₁ u₂ hu₂ ht H.x0
     rw [hnewVal_eq u₁ hu₁] at h0
     rw [hnewVal_eq u₂ hu₂] at h2
-    have h1T : u₁ ∈ T := by by_contra h; simp only [h, ↓reduceIte] at h0; simp at h0
-    have h2T : u₂ ∈ T := by by_contra h; simp only [h, ↓reduceIte] at h2; simp at h2
+    have h1T : u₁ ∈ T := by by_contra h; simp only [h, ↓reduceIte] at h0; simp only [Fin.isValue,
+        Finset.mem_singleton, zero_ne_one] at h0
+    have h2T : u₂ ∈ T := by by_contra h; simp only [h, ↓reduceIte] at h2; simp only [Fin.isValue,
+        Finset.mem_singleton, Fin.reduceEq] at h2
     simp only [h1T, ↓reduceIte, zero_mem_pick1_iff] at h0
     simp only [h2T, ↓reduceIte, two_mem_pick1_iff] at h2
     exact st0.compat _ _ ht0 (by simp [h0]) (by simp [h2]) (Or.inl (Or.inl h0))
@@ -628,13 +634,13 @@ private theorem step_discont (H : GraphActionData) (st : H.State) (D : Finset H.
     else {1}
   have hA1 : ∀ d ∈ st0.dom, newVal (a • d) = st0.val d := fun d hd ↦ by
     have hm : a • d ∈ A1 := Finset.mem_image.mpr ⟨d, hd, rfl⟩
-    simp [newVal, hm]
+    simp only [Fin.isValue, hm, ↓reduceIte, inv_smul_smul, newVal]
   have hA2 : ∀ d ∈ st0.dom, newVal (a⁻¹ • d) = st0.val d := fun d hd ↦ by
     have hm : a⁻¹ • d ∈ A2 := Finset.mem_image.mpr ⟨d, hd, rfl⟩
     have hn1 : a⁻¹ • d ∉ A1 := by
       rintro h; obtain ⟨d₁, hd₁, heq⟩ := Finset.mem_image.mp h
       exact (hpairNe d₁ hd₁ d hd).1 heq
-    simp [newVal, hn1, hm]
+    simp only [Fin.isValue, hn1, ↓reduceIte, hm, smul_inv_smul, newVal]
   have hB1 : ∀ d ∈ st0.dom, newVal (b • d) = st0.val d := fun d hd ↦ by
     have hm : b • d ∈ B1 := Finset.mem_image.mpr ⟨d, hd, rfl⟩
     have hn1 : b • d ∉ A1 := by
@@ -643,7 +649,7 @@ private theorem step_discont (H : GraphActionData) (st : H.State) (D : Finset H.
     have hn2 : b • d ∉ A2 := by
       rintro h; obtain ⟨d₁, hd₁, heq⟩ := Finset.mem_image.mp h
       exact (hpairNe d₁ hd₁ d hd).2.2.2.1 heq
-    simp [newVal, hn1, hn2, hm]
+    simp only [Fin.isValue, hn1, ↓reduceIte, hn2, hm, inv_smul_smul, newVal]
   have hB2 : ∀ d ∈ st0.dom, newVal (b⁻¹ • d) = st0.val d := fun d hd ↦ by
     have hm : b⁻¹ • d ∈ B2 := Finset.mem_image.mpr ⟨d, hd, rfl⟩
     have hn1 : b⁻¹ • d ∉ A1 := by
@@ -655,7 +661,7 @@ private theorem step_discont (H : GraphActionData) (st : H.State) (D : Finset H.
     have hn3 : b⁻¹ • d ∉ B1 := by
       rintro h; obtain ⟨d₁, hd₁, heq⟩ := Finset.mem_image.mp h
       exact (hpairNe d₁ hd₁ d hd).2.2.2.2.2 heq
-    simp [newVal, hn1, hn2, hn3, hm]
+    simp only [Fin.isValue, hn1, ↓reduceIte, hn2, hn3, hm, smul_inv_smul, newVal]
   have hp0_val : newVal p0 = {1} := by
     have hn1 : p0 ∉ A1 := by
       rintro h; obtain ⟨d, hd, heq⟩ := Finset.mem_image.mp h
@@ -669,7 +675,7 @@ private theorem step_discont (H : GraphActionData) (st : H.State) (D : Finset H.
     have hn4 : p0 ∉ B2 := by
       rintro h; obtain ⟨d, hd, heq⟩ := Finset.mem_image.mp h
       exact (habNe d hd).2.2.2.2 heq.symm
-    simp [newVal, hn1, hn2, hn3, hn4]
+    simp only [Fin.isValue, hn1, ↓reduceIte, hn2, hn3, hn4, newVal]
   have hmemP : ∀ x ∈ P, (∃ d ∈ st0.dom, x = a • d) ∨ (∃ d ∈ st0.dom, x = a⁻¹ • d) ∨
       (∃ d ∈ st0.dom, x = b • d) ∨ (∃ d ∈ st0.dom, x = b⁻¹ • d) ∨ x = p0 := by
     intro x hx
@@ -887,7 +893,7 @@ private theorem exists_enumG_zero (H : GraphActionData) :
   obtain ⟨e0⟩ := nonempty_equiv_of_countable (α := ℕ) (β := H.G)
   let k := e0.symm 1
   refine ⟨(Equiv.swap 0 k).trans e0, ?_⟩
-  simp [k]
+  simp only [Equiv.trans_apply, Equiv.swap_apply_left, Equiv.apply_symm_apply, k]
 
 open Classical in
 private noncomputable def doTask (H : GraphActionData) (eG : ℕ ≃ H.G) (st : H.State) :
@@ -1004,7 +1010,8 @@ private theorem exists_paint_close (H : GraphActionData) (eG : ℕ ≃ H.G)
     simpa only [← hcu, ← hcz] using hmatch u hu
   have hstep := H.step_close (seq k) z x S0 T hmatch_k
   have hseq : seq (k + 1) = hstep.choose := by
-    rw [hseq_succ k, hk]; simp [doTask, hmatch_k]
+    rw [hseq_succ k, hk]; simp only [doTask, hmatch_k, ↓reduceDIte, Finset.mem_union,
+        exists_and_left]
   obtain ⟨w, _, hdomW, hSsub, hTsub⟩ := hstep.choose_spec
   refine ⟨w, fun s hs ↦ ?_, fun t ht ↦ ?_⟩
   · have hs0 : s ∈ S0 := hSS0 hs
@@ -1046,7 +1053,7 @@ private theorem exists_paint (H : GraphActionData) : Nonempty (H.Paint) := by
   have hc_out : ∀ x : H.X, (∀ n, x ∉ (seq n).dom) → c x = {1} := by
     intro x hx
     have hno : ¬∃ n, x ∈ (seq n).dom := fun ⟨n, hn⟩ ↦ hx n hn
-    simp [c, hno]
+    simp only [Fin.isValue, hno, ↓reduceDIte, c]
   have hc_x0 : c H.x0 = {0} := by
     rw [hc_eq 0 H.x0 (seq 0).x0_mem]
     exact (seq 0).val_x0
@@ -1081,7 +1088,8 @@ private theorem exists_paint (H : GraphActionData) : Nonempty (H.Paint) := by
     have hstep := H.step_t2 (seq k) hxy
     have hseq : seq (k + 1) = hstep.choose := by
       change (H.doTask eG (seq k) (enumT k)).val = _
-      rw [hk]; simp [doTask, hxy]
+      rw [hk]; simp only [doTask, ne_eq, hxy, not_false_eq_true, ↓reduceDIte, Fin.isValue,
+          exists_and_left]
     obtain ⟨t, _, htx, hty, hvx, hvy⟩ := hstep.choose_spec
     refine ⟨t, ?_, ?_⟩
     · rw [hc_eq (k + 1) (t • x) (hseq ▸ htx), hseq]; exact hvx
@@ -1094,7 +1102,8 @@ private theorem exists_paint (H : GraphActionData) : Nonempty (H.Paint) := by
     have hstep := H.step_sep (seq k) hxy hno
     have hseq : seq (k + 1) = hstep.choose := by
       change (H.doTask eG (seq k) (enumT k)).val = _
-      rw [hk]; simp [doTask, hcond]
+      rw [hk]; simp only [doTask, ne_eq, hcond, not_false_eq_true, and_self, ↓reduceDIte,
+          Fin.isValue, exists_and_left]
     obtain ⟨t, _, htx, hty, hvx, hvy⟩ := hstep.choose_spec
     refine ⟨t, ?_, ?_⟩
     · rw [hc_eq (k + 1) (t • x) (hseq ▸ htx), hseq]; exact hvx
@@ -1106,7 +1115,7 @@ private theorem exists_paint (H : GraphActionData) : Nonempty (H.Paint) := by
     have hstep := H.step_meet (seq k) ht T
     have hseq : seq (k + 1) = hstep.choose := by
       change (H.doTask eG (seq k) (enumT k)).val = _
-      rw [hk]; simp [doTask, ht]
+      rw [hk]; simp only [doTask, ht, ↓reduceDIte, exists_and_left]
     obtain ⟨z, _, hdom, hval⟩ := hstep.choose_spec
     refine ⟨z, fun t htT ↦ ?_⟩
     obtain ⟨hx, hy, hz⟩ := hdom t htT
@@ -1387,7 +1396,7 @@ private theorem realizes_homeo_eq_smul {τ : TopologicalSpace H.X} (hR : P.Reali
   have he'_edge : ∀ x y : H.X, H.Edge (e' x) (e' y) ↔ H.Edge x y := by
     intro x y
     by_cases hxy : x = y
-    · subst hxy; simp [H.edge_irrefl]
+    · subst hxy; simp only [H.edge_irrefl]
     · have hne : e' x ≠ e' y := fun h ↦ hxy (e'.injective h)
       rw [← hR.touch_iff (e' x) (e' y) hne, ← hR.touch_iff x y hxy]
       constructor
@@ -1837,7 +1846,7 @@ private theorem isGen_ne_zero {s : Z3Vec} (h : IsGen s) : s ≠ 0 := by
   subst h0
   rcases h with ⟨n, hn | hn⟩ | ⟨i, j, hij, hij' | hij'⟩
   · have := congrArg (fun f : Z3Vec ↦ f n) hn
-    simp [e_apply_self] at this
+    simp only [Finsupp.coe_zero, Pi.zero_apply, e_apply_self, zero_ne_one] at this
   · have := congrArg (fun f : Z3Vec ↦ f n) hn
     simp [e_apply_self] at this
   · have := congrArg (fun f : Z3Vec ↦ f i) hij'
@@ -1852,15 +1861,17 @@ private theorem isGen_same_sign {s : Z3Vec} (h : IsGen s) :
     · subst hk; right; exact e_apply_self n
     · left; exact e_apply_ne hk
   · right; intro k; by_cases hk : n = k
-    · subst hk; right; simp [e_apply_self]
-    · left; simp [e_apply_ne hk]
+    · subst hk; right; simp only [Finsupp.coe_neg, Pi.neg_apply, e_apply_self]
+    · left; simp only [Finsupp.coe_neg, Pi.neg_apply, e_apply_ne hk, neg_zero]
   · left; intro k
     have hne := natAdj_ne hij
     by_cases hi : i = k
-    · subst hi; right; simp [e_apply_self, e_apply_ne hne.symm]
+    · subst hi; right; simp only [Finsupp.coe_add, Pi.add_apply, e_apply_self, e_apply_ne hne.symm,
+        add_zero]
     · by_cases hj : j = k
-      · subst hj; right; simp [e_apply_self, e_apply_ne hi]
-      · left; simp [e_apply_ne hi, e_apply_ne hj]
+      · subst hj; right; simp only [Finsupp.coe_add, Pi.add_apply, e_apply_ne hi, e_apply_self,
+          zero_add]
+      · left; simp only [Finsupp.coe_add, Pi.add_apply, e_apply_ne hi, e_apply_ne hj, add_zero]
   · right; intro k
     have hne := natAdj_ne hij
     by_cases hi : i = k
@@ -2047,7 +2058,7 @@ private theorem cnFinE_card (n : ℕ) : (cnFinE n).card = 1 + 2 * natDeg n := by
     intro a b h; by_contra hne
     have h' : e a = e b := add_left_cancel h
     have hv := congrArg (fun f : Z3Vec ↦ f a) h'
-    simp [e_apply_self, e_apply_ne (Ne.symm hne)] at hv
+    simp only [e_apply_self, e_apply_ne (Ne.symm hne), one_ne_zero] at hv
   rw [cnFinE, Finset.card_insert_of_notMem hnot, Finset.card_union_of_disjoint h3,
     Finset.card_image_of_injective _ hinj1, Finset.card_image_of_injective _ hinj2]
   change natDeg n + natDeg n + 1 = 1 + 2 * natDeg n
@@ -2166,7 +2177,7 @@ private theorem cnFinPair_card {i j : ℕ} (hij : natAdj i j) : (cnFinPair i j).
   have hne := natAdj_ne hij
   have h1 : e i ≠ e j := fun h ↦ by
     have hv := congrArg (fun f : Z3Vec ↦ f i) h
-    simp [e_apply_self, e_apply_ne hne.symm] at hv
+    simp only [e_apply_self, e_apply_ne hne.symm, one_ne_zero] at hv
   have h2 : e i ≠ -(e i + e j) := fun h ↦ by
     have hv := congrArg (fun f : Z3Vec ↦ f j) h
     simp [e_apply_self, e_apply_ne hne] at hv
@@ -2267,12 +2278,12 @@ private theorem z3Edge_connected (P : Z3Vec → Prop) (h : ∀ x y, z3Edge x y �
   have hstep : ∀ (x : Z3Vec) (n : ℕ) (a : ZMod 3), P x ↔ P (x + Finsupp.single n a) := by
     intro x n a
     rcases z3_cases a with rfl | rfl | rfl
-    · simp
+    · simp only [Finsupp.single_zero, add_zero]
     · exact h x (x + e n) (by
         have heq : x - (x + e n) = -e n := by abel
         unfold z3Edge; rw [heq]; exact isGen_neg_e n)
     · have hneg : x + Finsupp.single n (-1 : ZMod 3) = x - e n := by
-        rw [sub_eq_add_neg]; simp [e, Finsupp.single_neg]
+        rw [sub_eq_add_neg]; simp only [Finsupp.single_neg, e]
       rw [hneg]
       exact h x (x - e n) (by
         have heq : x - (x - e n) = e n := by abel
@@ -2319,7 +2330,7 @@ private theorem z3Edge_aut_zero_basis (f : Z3Vec ≃ Z3Vec)
     have hne : f (-e n) ≠ f (e n) := fun heq ↦ by
       have h' := f.injective heq
       have hv := congrArg (fun v : Z3Vec ↦ v n) h'
-      simp [e_apply_self] at hv
+      simp only [Finsupp.coe_neg, Pi.neg_apply, e_apply_self] at hv
       exact z3_one_ne_neg_one hv.symm
     rcases hbase n with h1 | h1 <;> rcases hmem with h2 | h2
     · exact (hne (h2.trans h1.symm)).elim
@@ -2352,7 +2363,7 @@ private theorem z3Edge_aut_zero_basis (f : Z3Vec ≃ Z3Vec)
       induction n with
       | zero => exact h0
       | succ k ih => exact (hsame k).mp ih
-    simp [hn, hneg n]
+    simp only [hn, Bool.false_eq_true, ↓reduceIte, hneg n, and_self]
   · refine ⟨true, fun n ↦ ?_⟩
     have hn : f (e n) = -e n := by
       induction n with
@@ -2363,10 +2374,10 @@ private theorem z3Edge_aut_zero_basis (f : Z3Vec ≃ Z3Vec)
           have hk := (hsame k).mpr hpos
           rw [ih] at hk
           have hv := congrArg (fun v : Z3Vec ↦ v k) hk
-          simp [e_apply_self] at hv
+          simp only [Finsupp.coe_neg, Pi.neg_apply, e_apply_self] at hv
           exact z3_one_ne_neg_one hv.symm
         · exact hneg'
-    simp [hn, hneg n]
+    simp only [hn, ↓reduceIte, hneg n, neg_neg, and_self]
 
 private theorem z3Edge_aut_zero (f : Z3Vec ≃ Z3Vec)
     (hf : ∀ x y, z3Edge (f x) (f y) ↔ z3Edge x y) (hf0 : f 0 = 0) :
@@ -2378,7 +2389,8 @@ private theorem z3Edge_aut_zero (f : Z3Vec ≃ Z3Vec)
     let fx : Z3Vec ≃ Z3Vec :=
       { toFun := fun y ↦ f (y + x) - f x
         invFun := fun y ↦ f.symm (y + f x) - x
-        left_inv := fun y ↦ by simp
+        left_inv := fun y ↦ by simp only [sub_add_cancel, Equiv.symm_apply_apply,
+            add_sub_cancel_right]
         right_inv := fun y ↦ by simp }
     have hfx : ∀ a b, z3Edge (fx a) (fx b) ↔ z3Edge a b := by
       intro a b
@@ -2388,7 +2400,7 @@ private theorem z3Edge_aut_zero (f : Z3Vec ≃ Z3Vec)
       change IsGen (fx a - fx b) ↔ IsGen (a - b)
       rw [h1, ← h2]
       exact hf (a + x) (b + x)
-    have hfx0 : fx 0 = 0 := by change f (0 + x) - f x = 0; simp
+    have hfx0 : fx 0 = 0 := by change f (0 + x) - f x = 0; simp only [zero_add, sub_self]
     obtain ⟨sgn, hsgn⟩ := z3Edge_aut_zero_basis fx hfx hfx0
     refine ⟨sgn, fun n ↦ ?_⟩
     obtain ⟨h1, h2⟩ := hsgn n
@@ -2426,7 +2438,8 @@ private theorem z3Edge_aut_zero (f : Z3Vec ≃ Z3Vec)
         Pi.neg_apply, e_apply_self] at hv
       have : (1 : ZMod 3) = 0 := by
         have := congrArg (fun t ↦ t - f x n) hv
-        simp [add_assoc] at this
+        simp only [add_sub_cancel_left, add_assoc, neg_add_cancel, add_zero, sub_self,
+            one_ne_zero] at this
       exact (z3_one_ne_zero this).elim
     · rfl
   have hsgn_const : ∀ x : Z3Vec, sgn x = sgn 0 := by
@@ -2439,11 +2452,11 @@ private theorem z3Edge_aut_zero (f : Z3Vec ≃ Z3Vec)
       · rw [add_comm]; exact (hsgn_step g n).trans ih
       · have heq : Finsupp.single n (-1 : ZMod 3) + g = (g + e n) + e n := by
           rw [add_assoc, z3vec_add_self, add_comm]
-          simp [e, Finsupp.single_neg]
+          simp only [Finsupp.single_neg, e]
         rw [heq, hsgn_step, hsgn_step, ih]
   refine ⟨sgn 0, fun x ↦ ?_⟩
   induction x using Finsupp.induction with
-  | zero => simp [hf0]
+  | zero => simp only [hf0, neg_zero, ite_self]
   | single_add n a g _ _ ih =>
     rcases z3_cases a with rfl | rfl | rfl
     · simpa using ih
@@ -2453,12 +2466,12 @@ private theorem z3Edge_aut_zero (f : Z3Vec ≃ Z3Vec)
       change f (g + e n) = _
       rw [hstep]
       cases sgn 0
-      · simp [e]
+      · simp only [Bool.false_eq_true, ↓reduceIte, e]
       · simp [e]; abel
     · have hstep := (hsgn g n).2
       rw [hsgn_const g, ih] at hstep
       have heq : Finsupp.single n (-1 : ZMod 3) + g = g - e n := by
-        rw [sub_eq_add_neg, add_comm]; simp [e, Finsupp.single_neg]
+        rw [sub_eq_add_neg, add_comm]; simp only [Finsupp.single_neg, e]
       rw [heq, hstep]
       cases sgn 0
       · simp [e]; abel
@@ -2504,7 +2517,8 @@ private instance : Group D3 where
 
 private instance : MulAction D3 Z3Vec where
   smul a x := (if a.sgn then -x else x) + a.shift
-  one_smul x := by change (if false then -x else x) + 0 = x; simp
+  one_smul x := by change (if false then -x else x) + 0 = x; simp only [Bool.false_eq_true,
+      ↓reduceIte, add_zero]
   mul_smul a b x := by
     cases a with | mk sa xa =>
     cases b with | mk sb xb =>
@@ -2531,17 +2545,18 @@ private def trans (a : Z3Vec) : D3 := ⟨false, a⟩
 private def refl (a : Z3Vec) : D3 := ⟨true, a⟩
 
 private theorem trans_smul (a x : Z3Vec) : trans a • x = x + a := by
-  change (if false then -x else x) + a = x + a; simp
+  change (if false then -x else x) + a = x + a; simp only [Bool.false_eq_true, ↓reduceIte]
 
 private theorem refl_smul (a x : Z3Vec) : refl a • x = -x + a := by
-  change (if true then -x else x) + a = -x + a; simp
+  change (if true then -x else x) + a = -x + a; simp only [↓reduceIte]
 
 private theorem trans_inv (a : Z3Vec) : (trans a)⁻¹ = trans (-a) := by
-  change D3.mk false (if false then a else -a) = D3.mk false (-a); simp
+  change D3.mk false (if false then a else -a) = D3.mk false (-a); simp only [Bool.false_eq_true,
+      ↓reduceIte]
 
 private theorem trans_mul (a b : Z3Vec) : trans a * trans b = trans (a + b) := by
   change D3.mk (xor false false) ((if false then -b else b) + a) = D3.mk false (a + b)
-  simp [add_comm]
+  simp only [bne_self_eq_false, Bool.false_eq_true, ↓reduceIte, add_comm]
 
 private theorem trans_norm (t : D3) (a : Z3Vec) :
     t * trans a = trans a * t ∨ t * trans a = (trans a)⁻¹ * t := by
@@ -2566,7 +2581,7 @@ private theorem pow_six (g : D3) : g ^ 6 = 1 := by
   · have h2 : (D3.mk true a) ^ 2 = 1 := by
       rw [pow_two]
       change D3.mk false (-a + a) = D3.mk false 0
-      simp
+      simp only [neg_add_cancel]
     calc (D3.mk true a) ^ 6 = ((D3.mk true a) ^ 2) ^ 3 := by rw [← pow_mul]
       _ = 1 := by rw [h2, one_pow]
 
@@ -2759,9 +2774,10 @@ private theorem d3_discont_step (D : Finset Z3Vec) :
   · intro d₁ hd₁ d₂ hd₂
     simp only [D3.trans_inv, D3.trans_smul]
     have hdiff_u : ∀ k ≥ N, k < N + 3 → (d₁ - d₂) k = 0 := fun k h1 _ ↦ by
-      simp [hD0 d₁ hd₁ k h1, hD0 d₂ hd₂ k h1]
+      simp only [Finsupp.coe_sub, Pi.sub_apply, hD0 d₁ hd₁ k h1, hD0 d₂ hd₂ k h1, sub_self]
     have hdiff_v : ∀ k ≥ N + 3, k < N + 6 → (d₁ - d₂) k = 0 := fun k h1 _ ↦ by
-      simp [hD0 d₁ hd₁ k (by omega), hD0 d₂ hd₂ k (by omega)]
+      simp only [Finsupp.coe_sub, Pi.sub_apply, hD0 d₁ hd₁ k (by omega), hD0 d₂ hd₂ k (by omega),
+          sub_self]
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · have heq : d₁ + u - d₂ = u + (d₁ - d₂) := by abel
       unfold z3Edge; rw [heq]; exact (hno_u _ hdiff_u).1
@@ -2832,7 +2848,7 @@ private def D3Data : GraphActionData where
     · simp only [D3.smul_def, ↓reduceIte, neg_zero, zero_add] at h0 h1
       subst h0; simp only [add_zero] at h1
       have hv := congrArg (fun v : Z3Vec ↦ v 0) h1
-      simp [e_apply_self] at hv
+      simp only [Finsupp.coe_neg, Pi.neg_apply, e_apply_self] at hv
       exact (z3_one_ne_neg_one hv.symm).elim
   transitive x y := ⟨D3.trans (y - x), by simp [D3.trans_smul]⟩
   Edge := z3Edge
@@ -3014,7 +3030,7 @@ private theorem d3_profile {τ : TopologicalSpace Z3Vec} {P : D3Data.Paint}
     have hiter : ∀ k : ℕ, ∀ x : Z3Vec, (h : Z3Vec → Z3Vec)^[k] x = (g' ^ k) • x := by
       intro k
       induction k with
-      | zero => intro x; simp
+      | zero => intro x; simp only [iterate_zero, id_eq, pow_zero, one_smul]
       | succ k ih =>
         intro x
         rw [Function.iterate_succ_apply', ih, pow_succ', mul_smul]
@@ -3027,16 +3043,19 @@ private theorem d3_profile {τ : TopologicalSpace Z3Vec} {P : D3Data.Paint}
     change (x + e 0) 0 = x 0 at hv
     simp only [Finsupp.coe_add, Pi.add_apply, e_apply_self] at hv
     have : (1 : ZMod 3) = 0 := by
-      have := congrArg (fun t ↦ t - x 0) hv; simp at this
+      have := congrArg (fun t ↦ t - x 0) hv; simp only [add_sub_cancel_left, sub_self,
+          one_ne_zero] at this
     exact z3_one_ne_zero this
   · refine ⟨fun x y ↦ ⟨P.realizesSmul hR (D3.refl (x + y)), ?_, ?_⟩⟩
     · change -x + (x + y) = y; abel
     · change -y + (x + y) = x; abel
   · intro hs2h
     have hne01 : (0 : Z3Vec) ≠ e 0 := fun h ↦ by
-      have hv := congrArg (fun v : Z3Vec ↦ v 0) h; simp [e_apply_self] at hv
+      have hv := congrArg (fun v : Z3Vec ↦ v 0) h; simp only [Finsupp.coe_zero, Pi.zero_apply,
+          e_apply_self, zero_ne_one] at hv
     have hne02 : (0 : Z3Vec) ≠ e 1 := fun h ↦ by
-      have hv := congrArg (fun v : Z3Vec ↦ v 1) h; simp [e_apply_self] at hv
+      have hv := congrArg (fun v : Z3Vec ↦ v 1) h; simp only [Finsupp.coe_zero, Pi.zero_apply,
+          e_apply_self, zero_ne_one] at hv
     obtain ⟨h, h0, h1⟩ := hs2h.out 0 (e 0) 0 (e 1) hne01 hne02
     obtain ⟨g, hg⟩ := P.realizes_homeo_eq_smul hR h
     let g' : D3 := g
@@ -3049,7 +3068,7 @@ private theorem d3_profile {τ : TopologicalSpace Z3Vec} {P : D3Data.Paint}
       simp only [Bool.false_eq_true, ↓reduceIte, zero_add] at g0 g1
       rw [g0, add_zero] at g1
       have hv := congrArg (fun v : Z3Vec ↦ v 0) g1
-      simp [e_apply_self, e_apply_ne (by omega : 1 ≠ 0)] at hv
+      simp only [e_apply_self, e_apply_ne (by omega : 1 ≠ 0), one_ne_zero] at hv
     · rw [hs] at g0 g1
       simp only [↓reduceIte, neg_zero, zero_add] at g0 g1
       rw [g0, add_zero] at g1
@@ -3136,25 +3155,25 @@ private def transX (a : Z3Vec) : AD3 := ⟨a, 1⟩
 
 private theorem transX_smul (a : Z3Vec) (p : Z3Vec × Z3Vec) :
     transX a • p = (p.1 + a, p.2) := by
-  simp [transX, smul_def]
+  simp only [transX, smul_def, one_smul]
 
 private theorem transX_inv (a : Z3Vec) : (transX a)⁻¹ = transX (-a) := by
-  change AD3.mk (-a) (1⁻¹) = AD3.mk (-a) 1; simp
+  change AD3.mk (-a) (1⁻¹) = AD3.mk (-a) 1; simp only [inv_one]
 
 private theorem transX_mul (a b : Z3Vec) : transX a * transX b = transX (a + b) := by
-  change AD3.mk (a + b) (1 * 1) = AD3.mk (a + b) 1; simp
+  change AD3.mk (a + b) (1 * 1) = AD3.mk (a + b) 1; simp only [mul_one]
 
 private theorem transX_comm (t : AD3) (a : Z3Vec) : t * transX a = transX a * t := by
   cases t with | mk x y =>
   change AD3.mk (x + a) (y * 1) = AD3.mk (a + x) (1 * y)
-  simp [add_comm]
+  simp only [add_comm, mul_one, one_mul]
 
 private theorem pow_six (g : AD3) : g ^ 6 = 1 := by
   cases g with | mk x y =>
   have hpow : ∀ k : ℕ, (AD3.mk x y) ^ k = AD3.mk (k • x) (y ^ k) := by
     intro k
     induction k with
-    | zero => change AD3.mk 0 1 = AD3.mk (0 • x) (y ^ 0); simp
+    | zero => change AD3.mk 0 1 = AD3.mk (0 • x) (y ^ 0); simp only [zero_nsmul, pow_zero]
     | succ k ih =>
       rw [pow_succ, ih, pow_succ, succ_nsmul]
       rfl
@@ -3437,14 +3456,14 @@ private theorem prodZ3Edge_aut_zero_basis (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3
     rcases hfp with hp1 | hp1 | hp1 | hp1 <;> rcases hfq with hq1 | hq1 | hq1 | hq1
     all_goals rw [hp1, hq1] at hfe hne ⊢
     · exact (hne rfl).elim
-    · simp
+    · simp only [neg_zero]
     · exfalso; rcases hfe with ⟨h, _⟩ | ⟨h, _⟩
       · exact hne0 h.symm
       · exact hne0 h
     · exfalso; rcases hfe with ⟨h, _⟩ | ⟨h, _⟩
       · exact hne_neg h.symm
       · exact hne0 h
-    · simp
+    · simp only [neg_neg, neg_zero]
     · exact (hne rfl).elim
     · exfalso; rcases hfe with ⟨h, _⟩ | ⟨h, _⟩
       · exact hne0 h.symm
@@ -3459,14 +3478,14 @@ private theorem prodZ3Edge_aut_zero_basis (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3
       · exact hne0 h
       · exact hne_neg h.symm
     · exact (hne rfl).elim
-    · simp
+    · simp only [neg_zero]
     · exfalso; rcases hfe with ⟨h, _⟩ | ⟨h, _⟩
       · exact hne_neg h
       · exact hne0 h.symm
     · exfalso; rcases hfe with ⟨h, _⟩ | ⟨h, _⟩
       · exact hne_neg h
       · exact hne_neg h.symm
-    · simp
+    · simp only [neg_zero, neg_neg]
     · exact (hne rfl).elim
   have hcommonL : ∀ n : ℕ, ∃ a, prodZ3Edge (0, 0) a ∧
       prodZ3Edge (e n, 0) a ∧ prodZ3Edge (e (n + 1), 0) a := fun n ↦ by
@@ -3585,7 +3604,8 @@ private theorem prodZ3Edge_aut_local (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3Vec))
   let fp : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3Vec) :=
     { toFun := fun q ↦ f (q + p) - f p
       invFun := fun q ↦ f.symm (q + f p) - p
-      left_inv := fun q ↦ by simp
+      left_inv := fun q ↦ by simp only [sub_add_cancel, Equiv.symm_apply_apply,
+          add_sub_cancel_right]
       right_inv := fun q ↦ by simp }
   have hfp : ∀ a b, prodZ3Edge (fp a) (fp b) ↔ prodZ3Edge a b := by
     intro a b
@@ -3727,7 +3747,7 @@ private theorem prodZ3Edge_aut_zero (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3Vec))
         exact ⟨(hstepX (g, y) n).1.trans ih.1, (hstepX (g, y) n).2.trans ih.2.1,
           (hcross (g, y) n).1.trans ih.2.2⟩
       · have heq : Finsupp.single n (-1 : ZMod 3) + g = (g + e n) + e n := by
-          rw [add_assoc, z3vec_add_self, add_comm]; simp [e, Finsupp.single_neg]
+          rw [add_assoc, z3vec_add_self, add_comm]; simp only [Finsupp.single_neg, e]
         rw [heq]
         exact ⟨(hstepX (g + e n, y) n).1.trans ((hstepX (g, y) n).1.trans ih.1),
           (hstepX (g + e n, y) n).2.trans ((hstepX (g, y) n).2.trans ih.2.1),
@@ -3744,7 +3764,7 @@ private theorem prodZ3Edge_aut_zero (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3Vec))
         exact ⟨(hstepY (0, g) n).1.trans ih.1, (hcross (0, g) n).2.trans ih.2.1,
           (hstepY (0, g) n).2.trans ih.2.2⟩
       · have heq : Finsupp.single n (-1 : ZMod 3) + g = (g + e n) + e n := by
-          rw [add_assoc, z3vec_add_self, add_comm]; simp [e, Finsupp.single_neg]
+          rw [add_assoc, z3vec_add_self, add_comm]; simp only [Finsupp.single_neg, e]
         rw [heq]
         exact ⟨(hstepY (0, g + e n) n).1.trans ((hstepY (0, g) n).1.trans ih.1),
           (hcross (0, g + e n) n).2.trans ((hcross (0, g) n).2.trans ih.2.1),
@@ -3772,7 +3792,7 @@ private theorem prodZ3Edge_aut_zero (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3Vec))
       · have hs := (hstep (0, g) n).2.2.2
         rw [(hconst (0, g)).1, (hconst (0, g)).2.2, ih] at hs
         have heq : Finsupp.single n (-1 : ZMod 3) + g = g - e n := by
-          rw [sub_eq_add_neg, add_comm]; simp [e, Finsupp.single_neg]
+          rw [sub_eq_add_neg, add_comm]; simp only [Finsupp.single_neg, e]
         rw [heq, hs]
         cases sw (0, 0) <;> cases sy (0, 0) <;> ext <;> simp [e] <;> abel
   induction x using Finsupp.induction with
@@ -3791,7 +3811,7 @@ private theorem prodZ3Edge_aut_zero (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3Vec))
     · have hs := (hstep (g, y) n).2.1
       rw [(hconst (g, y)).1, (hconst (g, y)).2.1, ih] at hs
       have heq : Finsupp.single n (-1 : ZMod 3) + g = g - e n := by
-        rw [sub_eq_add_neg, add_comm]; simp [e, Finsupp.single_neg]
+        rw [sub_eq_add_neg, add_comm]; simp only [Finsupp.single_neg, e]
       rw [heq, hs]
       cases sw (0, 0) <;> cases sx (0, 0) <;> cases sy (0, 0) <;> ext <;> simp [e] <;> abel
 
@@ -3872,13 +3892,13 @@ private theorem ad3_far_point (D : Finset (Z3Vec × Z3Vec)) (T : Finset AD3) :
         have ha : a₁ = a₂ := add_left_cancel hy
         have hdiff : block3 N + dx₁ - (block3 N + dx₂) = p.1 + dx₁ - (p.1 + dx₂) := by abel
         left; refine ⟨?_, ?_⟩
-        · simp [AD3.smul_def, D3.smul_def, ha]
+        · simp only [ha, AD3.smul_def, D3.smul_def, Bool.false_eq_true, ↓reduceIte]
         · unfold z3Edge at hx ⊢; simp only [AD3.smul_def]; rwa [← hdiff]
       · simp only [w, AD3.smul_def, D3.smul_def, Bool.false_eq_true, ↓reduceIte] at hy hx
         have hdx : dx₁ = dx₂ := add_left_cancel hx
         have hdiff : block3 (N + 3) + a₁ - (block3 (N + 3) + a₂) = p.2 + a₁ - (p.2 + a₂) := by abel
         right; refine ⟨?_, ?_⟩
-        · simp [AD3.smul_def, hdx]
+        · simp only [hdx, AD3.smul_def]
         · unfold z3Edge at hy ⊢; simp only [AD3.smul_def, D3.smul_def, Bool.false_eq_true,
             ↓reduceIte]; rwa [← hdiff]
     · exfalso
@@ -3924,14 +3944,14 @@ private theorem ad3_far_point (D : Finset (Z3Vec × Z3Vec)) (T : Finset AD3) :
         have ha : a₁ = a₂ := add_left_cancel hy
         have hdiff : block3 N + dx₁ - (block3 N + dx₂) = p.1 + dx₁ - (p.1 + dx₂) := by abel
         left; refine ⟨?_, ?_⟩
-        · simp [AD3.smul_def, D3.smul_def, ha]
+        · simp only [ha, AD3.smul_def, D3.smul_def, ↓reduceIte]
         · unfold z3Edge at hx ⊢; simp only [AD3.smul_def]; rwa [← hdiff]
       · simp only [w, AD3.smul_def, D3.smul_def, ↓reduceIte] at hy hx
         have hdx : dx₁ = dx₂ := add_left_cancel hx
         have hdiff : -block3 (N + 3) + a₁ - (-block3 (N + 3) + a₂) = -p.2 + a₁ - (-p.2 + a₂) := by
           abel
         right; refine ⟨?_, ?_⟩
-        · simp [AD3.smul_def, hdx]
+        · simp only [hdx, AD3.smul_def]
         · unfold z3Edge at hy ⊢; simp only [AD3.smul_def, D3.smul_def, ↓reduceIte]; rwa [← hdiff]
 
 private theorem ad3_discont_step (D : Finset (Z3Vec × Z3Vec)) :
@@ -4126,7 +4146,7 @@ private def AD3Data : GraphActionData where
       rw [neg_zero, zero_add] at ha
       subst ha; rw [add_zero] at h1'
       have hv := congrArg (fun v : Z3Vec ↦ v 0) h1'
-      simp [e_apply_self] at hv
+      simp only [Finsupp.coe_neg, Pi.neg_apply, e_apply_self] at hv
       exact (z3_one_ne_neg_one hv.symm).elim
   transitive p q := ⟨⟨q.1 - p.1, D3.trans (q.2 - p.2)⟩, by
     ext <;> simp [AD3.smul_def, D3.trans_smul]⟩
@@ -4279,7 +4299,7 @@ private theorem ad3_profile {τ : TopologicalSpace (Z3Vec × Z3Vec)} {P : AD3Dat
         (h : Z3Vec × Z3Vec → Z3Vec × Z3Vec)^[k] p = (g' ^ k) • p := by
       intro k
       induction k with
-      | zero => intro p; simp
+      | zero => intro p; simp only [iterate_zero, id_eq, pow_zero, one_smul]
       | succ k ih =>
         intro p
         rw [Function.iterate_succ_apply', ih, pow_succ', mul_smul]
@@ -4292,7 +4312,8 @@ private theorem ad3_profile {τ : TopologicalSpace (Z3Vec × Z3Vec)} {P : AD3Dat
     change (p.1 + e 0) 0 = p.1 0 at hv
     simp only [Finsupp.coe_add, Pi.add_apply, e_apply_self] at hv
     have : (1 : ZMod 3) = 0 := by
-      have := congrArg (fun t ↦ t - p.1 0) hv; simp at this
+      have := congrArg (fun t ↦ t - p.1 0) hv; simp only [add_sub_cancel_left, sub_self,
+          one_ne_zero] at this
     exact z3_one_ne_zero this
   · intro hbi
     obtain ⟨h, h01, h10⟩ := hbi.out (0, 0) (e 0, 0)
@@ -4313,12 +4334,12 @@ private theorem ad3_profile {τ : TopologicalSpace (Z3Vec × Z3Vec)} {P : AD3Dat
     have hrefl : r = Homeomorph.refl (Z3Vec × Z3Vec) := by
       have ha : r (0, 0) = (0, 0) := by
         change ((0 : Z3Vec) + 0, D3.refl 0 • (0 : Z3Vec)) = (0, 0)
-        simp [D3.refl_smul]
+        simp only [add_zero, D3.refl_smul, neg_zero]
       have hb : Homeomorph.refl (Z3Vec × Z3Vec) (0, 0) = (0, 0) := rfl
       exact h1.unique ha hb
     have h01 := congrArg (fun f : (Z3Vec × Z3Vec) ≃ₜ (Z3Vec × Z3Vec) ↦ (f (0, e 0)).2 0) hrefl
     change (D3.refl 0 • e 0) 0 = e 0 0 at h01
-    simp [D3.refl_smul, e_apply_self] at h01
+    simp only [D3.refl_smul, add_zero, Finsupp.coe_neg, Pi.neg_apply, e_apply_self] at h01
     exact z3_one_ne_neg_one h01.symm
 
 /-- TBE-OP-6428: `(Z3Vec × D3) ↷ (Z3Vec × Z3Vec)` with the coarse contact topology (`+COG`). -/

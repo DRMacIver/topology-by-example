@@ -167,7 +167,7 @@ private def ratScaleInt (k : ℕ) (q : ℚ) : ℤ :=
   ((k / q.den : ℕ) : ℤ) * q.num
 
 private lemma ratScaleInt_zero (k : ℕ) : ratScaleInt k 0 = 0 := by
-  simp [ratScaleInt]
+  simp only [ratScaleInt, Rat.den_ofNat, Nat.div_one, Rat.num_ofNat, mul_zero]
 
 private lemma ratScaleInt_cast {k : ℕ} {q : ℚ} (hd : q.den ∣ k) :
     ((ratScaleInt k q : ℤ) : ℚ) = (k : ℚ) * q := by
@@ -198,7 +198,7 @@ theorem exists_pos_nsmul_mem_range_boundary_of_rat {X : Type u} [TopologicalSpac
     by_cases hs : s ∈ cQ.support
     · exact ratScaleInt_cast (Finset.dvd_prod_of_mem (fun t ↦ (cQ t).den) hs)
     · have h0 : cQ s = 0 := Finsupp.notMem_support_iff.mp hs
-      simp [h0, ratScaleInt_zero]
+      simp only [h0, ratScaleInt_zero, Int.cast_zero, mul_zero]
   refine ⟨k, hk_ne, cZ, ?_⟩
   apply castChainIntToRat_injective (m + 1)
   rw [← concreteBoundary_castChainIntToRat, hcZ_cast, map_smul, hcQ]
@@ -415,7 +415,7 @@ lemma mem_antipodalSubgroup {q : ThreeSphere} : q ∈ antipodalSubgroup ↔ q = 
 instance antipodalSubgroup_normal : antipodalSubgroup.Normal where
   conj_mem n hn g := by
     rcases hn with rfl | rfl
-    · simp
+    · simp only [mul_one, mul_inv_cancel, one_mem]
     · right
       apply Subtype.ext
       change (g : Quaternion ℝ) * (-1) * (g : Quaternion ℝ)⁻¹ = -1
@@ -453,19 +453,22 @@ def antipodalSubgroupMulEquiv : antipodalSubgroup ≃* Multiplicative (ZMod 2) :
       invFun := fun z ↦ if Multiplicative.toAdd z = 0 then ⟨1, Or.inl rfl⟩ else ⟨-1, Or.inr rfl⟩
       left_inv := fun ⟨g, hg⟩ ↦ by
         rcases hg with rfl | rfl
-        · simp
-        · simp [threeSphere_one_ne_neg_one.symm]
+        · simp only [↓reduceIte, ofAdd_zero, toAdd_one]
+        · simp only [threeSphere_one_ne_neg_one.symm, ↓reduceIte, toAdd_ofAdd, one_ne_zero]
       right_inv := fun z ↦ by
         rcases zmod2_eq_zero_or_one (Multiplicative.toAdd z) with h0 | h1
         · have hz : z = Multiplicative.ofAdd (0 : ZMod 2) := Multiplicative.toAdd.injective h0
-          subst hz; simp
+          subst hz; simp only [ofAdd_zero, toAdd_one, ↓reduceIte]
         · have hz : z = Multiplicative.ofAdd (1 : ZMod 2) := Multiplicative.toAdd.injective h1
-          subst hz; simp [threeSphere_one_ne_neg_one.symm]
+          subst hz; simp only [toAdd_ofAdd, one_ne_zero, ↓reduceIte,
+              threeSphere_one_ne_neg_one.symm]
       map_mul' := fun ⟨a, ha⟩ ⟨b, hb⟩ ↦ by
         rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
-        · simp
-        · simp [threeSphere_one_ne_neg_one.symm]
-        · simp [threeSphere_one_ne_neg_one.symm]
+        · simp only [Subgroup.coe_mul, mul_one, ↓reduceIte, ofAdd_zero]
+        · simp only [Subgroup.coe_mul, one_mul, threeSphere_one_ne_neg_one.symm, ↓reduceIte,
+            ofAdd_zero]
+        · simp only [Subgroup.coe_mul, mul_one, threeSphere_one_ne_neg_one.symm, ↓reduceIte,
+            ofAdd_zero]
         · have hne : (-1 : ThreeSphere) ≠ 1 := threeSphere_one_ne_neg_one.symm
           have hmul : (-1 : ThreeSphere) * -1 = 1 :=
             Subtype.ext (by change (-1 : Quaternion ℝ) * (-1) = 1; norm_num)
@@ -519,7 +522,7 @@ lemma threeSphereToRP3_eq_iff (p q : ThreeSphere) :
       rw [← mul_assoc, mul_inv_cancel₀ (ne_zero_of_mem_unit_sphere p), one_mul, mul_neg_one] at h2
       exact neg_eq_iff_eq_neg.mp h2.symm
   · rintro (rfl | h)
-    · left; simp
+    · left; simp only [inv_mul_cancel]
     · right
       apply Subtype.ext
       change (p.val : Quaternion ℝ)⁻¹ * q.val = -1
@@ -536,24 +539,24 @@ def antipodalAction (n : ℕ) : MulAction (Multiplicative (ZMod 2)) (EuclSphere 
   smul := antipodalSMul n
   one_smul x := by
     change antipodalSMul n 1 x = x
-    simp [antipodalSMul]
+    simp only [antipodalSMul, toAdd_one, ↓reduceIte]
   mul_smul g₁ g₂ x := by
     change antipodalSMul n (g₁ * g₂) x = antipodalSMul n g₁ (antipodalSMul n g₂ x)
     rcases zmod2_eq_zero_or_one (Multiplicative.toAdd g₁) with h1 | h1 <;>
     rcases zmod2_eq_zero_or_one (Multiplicative.toAdd g₂) with h2 | h2
     · have h12 : Multiplicative.toAdd (g₁ * g₂) = 0 := by
         change Multiplicative.toAdd g₁ + Multiplicative.toAdd g₂ = 0; rw [h1, h2]; decide
-      simp [antipodalSMul, h1, h2, h12]
+      simp only [antipodalSMul, h12, ↓reduceIte, h1, h2]
     · have h12 : Multiplicative.toAdd (g₁ * g₂) = 1 := by
         change Multiplicative.toAdd g₁ + Multiplicative.toAdd g₂ = 1; rw [h1, h2]; decide
-      simp [antipodalSMul, h1, h2, h12]
+      simp only [antipodalSMul, h12, one_ne_zero, ↓reduceIte, h1, h2]
     · have h12 : Multiplicative.toAdd (g₁ * g₂) = 1 := by
         change Multiplicative.toAdd g₁ + Multiplicative.toAdd g₂ = 1; rw [h1, h2]; decide
-      simp [antipodalSMul, h1, h2, h12]
+      simp only [antipodalSMul, h12, one_ne_zero, ↓reduceIte, h1, h2]
     · have h12 : Multiplicative.toAdd (g₁ * g₂) = 0 := by
         change Multiplicative.toAdd g₁ + Multiplicative.toAdd g₂ = 0; rw [h1, h2]; decide
       apply Subtype.ext
-      simp [antipodalSMul, h1, h2, h12]
+      simp only [antipodalSMul, h12, ↓reduceIte, h1, one_ne_zero, h2, neg_neg, Subtype.coe_eta]
 
 /-- The sphere-to-projective-plane projection `S² → ℝP²` is a 2-sheeted quotient covering map. -/
 theorem isQuotientCoveringMap_ofSphere :
@@ -569,12 +572,12 @@ theorem isQuotientCoveringMap_ofSphere :
       continuous_const_smul := fun g ↦ by
         rcases zmod2_eq_zero_or_one (Multiplicative.toAdd g) with hg | hg
         · have hfun : (fun x : EuclSphere 2 ↦ antipodalSMul 2 g x) = id := by
-            funext x; simp [antipodalSMul, hg]
+            funext x; simp only [antipodalSMul, hg, ↓reduceIte, id_eq]
           change Continuous (fun x : EuclSphere 2 ↦ antipodalSMul 2 g x)
           rw [hfun]; exact continuous_id
         · have hfun : (fun x : EuclSphere 2 ↦ antipodalSMul 2 g x) = fun x ↦ ⟨-x.val, by
               simp [mem_sphere_zero_iff_norm.mp x.property]⟩ := by
-            funext x; simp [antipodalSMul, hg]
+            funext x; simp only [antipodalSMul, hg, one_ne_zero, ↓reduceIte, Nat.reduceAdd]
           change Continuous (fun x : EuclSphere 2 ↦ antipodalSMul 2 g x)
           rw [hfun]; exact (continuous_subtypeVal.neg).subtype_mk _
       apply_eq_iff_mem_orbit := fun {e₁ e₂} ↦ by
@@ -590,12 +593,12 @@ theorem isQuotientCoveringMap_ofSphere :
           rcases zmod2_eq_zero_or_one (Multiplicative.toAdd g) with h0 | h1
           · left
             have : g • e₂ = e₂ := by
-              change (if Multiplicative.toAdd g = 0 then e₂ else _) = e₂; simp [h0]
+              change (if Multiplicative.toAdd g = 0 then e₂ else _) = e₂; simp only [h0, ↓reduceIte]
             exact (this.symm.trans hg).symm
           · right
             have hsmul : (g • e₂).val = -e₂.val := by
               change (if Multiplicative.toAdd g = 0 then e₂ else _).val = -e₂.val
-              simp [h1]
+              simp only [Nat.reduceAdd, h1, one_ne_zero, ↓reduceIte]
             have hval := congrArg Subtype.val hg
             exact (hsmul.symm.trans hval).symm
       disjoint := fun e ↦ ?_ }
@@ -605,7 +608,7 @@ theorem isQuotientCoveringMap_ofSphere :
   · exfalso
     have hsmul : (g • x).val = -x.val := by
       change (if Multiplicative.toAdd g = 0 then x else _).val = -x.val
-      simp [h1]
+      simp only [Nat.reduceAdd, h1, one_ne_zero, ↓reduceIte]
     have hxy : y.val = -x.val := (congrArg Subtype.val hgx).symm.trans hsmul
     have hx' : dist x.val e.val < 1 := hx
     have hy' : dist y.val e.val < 1 := hy
@@ -667,7 +670,7 @@ theorem euclSphere_not_aspherical (n : ℕ) (hn : 2 ≤ n) : ¬AsphericalSpace (
     · simpa [Metric.mem_closedBall, dist_zero_right] using htoBox_closed u
     · calc (1 : ℝ) = |toBox u i| := by
             rcases hi with hi | hi
-            · simp [toBox, hi]
+            · simp only [hi, Icc.coe_zero, mul_zero, zero_sub, abs_neg, abs_one, toBox]
             · simp [toBox, hi]; norm_num
         _ = ‖toBox u i‖ := (Real.norm_eq_abs _).symm
         _ ≤ ‖toBox u‖ := norm_le_pi_norm (toBox u) i
@@ -859,7 +862,7 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
     else PathConnectedSpace.somePath x₀ x
   have hα_in_U : ∀ x, x ∈ U → ∀ t : I, α x t ∈ U := fun x hxU t ↦ by
     by_cases hx : x = x₀
-    · subst hx; simp [α, hx₀U]
+    · subst hx; simp only [mem_inter_iff, dite_eq_ite, ↓reduceIte, Path.refl_apply, hx₀U, α]
     · by_cases hUVx : x ∈ U ∩ V
       · simp only [α, hx, hUVx, ↓reduceDIte, Path.map_coe, Function.comp_apply]
         exact ((PathConnectedSpace.somePath (⟨x₀, hx₀U, hx₀V⟩ : (U ∩ V : Set X))
@@ -868,7 +871,7 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
         exact ((PathConnectedSpace.somePath (⟨x₀, hx₀U⟩ : U) ⟨x, hxU⟩) t).property
   have hα_in_V : ∀ x, x ∈ V → ∀ t : I, α x t ∈ V := fun x hxV t ↦ by
     by_cases hx : x = x₀
-    · subst hx; simp [α, hx₀V]
+    · subst hx; simp only [mem_inter_iff, dite_eq_ite, ↓reduceIte, Path.refl_apply, hx₀V, α]
     · by_cases hUVx : x ∈ U ∩ V
       · simp only [α, hx, hUVx, ↓reduceDIte, Path.map_coe, Function.comp_apply]
         exact ((PathConnectedSpace.somePath (⟨x₀, hx₀U, hx₀V⟩ : (U ∩ V : Set X))
@@ -876,7 +879,7 @@ private lemma loop_nullhomotopic_of_open_simplyConnected_cover {X : Type u} [Top
       · have hxU : x ∉ U := fun h ↦ hUVx ⟨h, hxV⟩
         simp only [α, hx, hUVx, hxU, hxV, ↓reduceDIte, Path.map_coe, Function.comp_apply]
         exact ((PathConnectedSpace.somePath (⟨x₀, hx₀V⟩ : V) ⟨x, hxV⟩) t).property
-  have hα0 : α x₀ = Path.refl x₀ := by simp [α]
+  have hα0 : α x₀ = Path.refl x₀ := by simp only [mem_inter_iff, dite_eq_ite, ↓reduceIte, α]
   let pt (m : ℕ) (hm : m ≤ N) : I :=
     ⟨(m : ℝ) / (N : ℝ), div_nonneg (Nat.cast_nonneg m) (Nat.cast_nonneg N),
       div_le_one_of_le₀ (Nat.cast_le.mpr hm) (Nat.cast_nonneg N)⟩
@@ -1085,7 +1088,7 @@ lemma projHemiAux_mem (n k : ℕ) (hk : k ≤ n) (w : EuclideanSpace ℝ (Fin k)
   have h1r : 0 ≤ 1 - r ^ 2 := by nlinarith
   have hnorm_u : ‖u‖ = r := by
     by_cases hw : ‖w‖ ≤ 1
-    · simp [u, hw, r]
+    · simp only [hw, ↓reduceIte, inf_of_le_right, u, r]
     · have hw1 : 1 < ‖w‖ := lt_of_not_ge hw
       have hw0 : ‖w‖ ≠ 0 := by linarith
       simp only [u, hw, ↓reduceIte, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hw0, r,
@@ -1115,12 +1118,12 @@ lemma projHemiAux_mem (n k : ℕ) (hk : k ≤ n) (w : EuclideanSpace ℝ (Fin k)
     rw [← Finset.sum_subset hsub hzero]
     refine (Finset.sum_bij (fun (j : Fin k) _ ↦ (⟨j.val, by omega⟩ : Fin (n + 1)))
       ?_ ?_ ?_ ?_).symm
-    · intro j _; simp [S]
+    · intro j _; simp only [Finset.mem_filter, Finset.mem_univ, Fin.is_lt, and_self, S]
     · intro j₁ _ j₂ _ h; exact Fin.ext (congrArg (Fin.val : Fin (n + 1) → ℕ) h)
     · intro j hj
       simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hj
       exact ⟨⟨j.val, hj⟩, Finset.mem_univ _, rfl⟩
-    · intro j _; simp [projHemiAux, u]
+    · intro j _; simp only [projHemiAux, Fin.is_lt, ↓reduceDIte, Fin.eta, u]
   rw [hkterm, hrest]; ring
 
 /-- The `k`-th upper hemisphere map `(Fin k → ℝ) → EuclSphere n` for `k ≤ n`. -/
@@ -1220,13 +1223,15 @@ def antipodalQuotientCellMap {n : ℕ} {X : Type} (q : EuclSphere n → X) (hq_s
     · rw [hM_q]
       have hlt : ¬(j.val < k) := by omega
       have hne : j.val ≠ k := by omega
-      simp [projHemi, projHemiAux, hlt, hne]
+      simp only [projHemi, projHemiAux, boxToBallHomeomorph_norm, hlt, ↓reduceDIte, hne,
+          ↓reduceIte, mul_zero]
   map_target' p := by
     rintro ⟨hp_pos, hp_zero⟩
     have hM_q := antipodalQuotientProj_apply q hq_surj hq_eq
     obtain ⟨x, rfl⟩ := hq_surj p
     rw [hM_q] at hp_pos
-    have hxk_ne : x.val ⟨k, by omega⟩ ≠ 0 := by intro h0; simp [h0] at hp_pos
+    have hxk_ne : x.val ⟨k, by omega⟩ ≠ 0 := by intro h0; simp only [h0, mul_zero,
+        lt_self_iff_false] at hp_pos
     have hxk_sq_pos : 0 < (x.val ⟨k, by omega⟩) ^ 2 := by positivity
     rw [Metric.mem_ball, dist_zero_right]
     simp only [boxToBallHomeomorph_symm_norm]
@@ -1252,7 +1257,8 @@ def antipodalQuotientCellMap {n : ℕ} {X : Type} (q : EuclSphere n → X) (hq_s
             exact ⟨⟨j.val, hj⟩, Finset.mem_univ _, rfl⟩)
           (fun _ _ ↦ rfl)
       rw [hSsum]
-      have hkNotS : (⟨k, by omega⟩ : Fin (n + 1)) ∉ S := by simp [S]
+      have hkNotS : (⟨k, by omega⟩ : Fin (n + 1)) ∉ S := by simp only [Finset.mem_filter,
+          Finset.mem_univ, lt_self_iff_false, and_false, not_false_eq_true, S]
       have hle : ∑ j ∈ insert (⟨k, by omega⟩ : Fin (n + 1)) S, (x.val j) ^ 2 ≤
           ∑ j : Fin (n + 1), (x.val j) ^ 2 :=
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun _ _ _ ↦ sq_nonneg _
@@ -1284,18 +1290,19 @@ def antipodalQuotientCellMap {n : ℕ} {X : Type} (q : EuclSphere n → X) (hq_s
     have hM_q := antipodalQuotientProj_apply q hq_surj hq_eq
     obtain ⟨x₀, rfl⟩ := hq_surj p
     rw [hM_q] at hp_pos
-    have hxk_ne : x₀.val ⟨k, by omega⟩ ≠ 0 := by intro h0; simp [h0] at hp_pos
+    have hxk_ne : x₀.val ⟨k, by omega⟩ ≠ 0 := by intro h0; simp only [h0, mul_zero,
+        lt_self_iff_false] at hp_pos
     let x : EuclSphere n := if 0 < x₀.val ⟨k, by omega⟩ then x₀
       else ⟨-x₀.val, by simp [mem_sphere_zero_iff_norm.mp x₀.property]⟩
     have hqx : q x = q x₀ := by
       rw [hq_eq]
       by_cases hpos : 0 < x₀.val ⟨k, by omega⟩
-      · left; simp [x, hpos]
-      · right; simp [x, hpos]
+      · left; simp only [hpos, ↓reduceIte, x]
+      · right; simp only [hpos, ↓reduceIte, x]
     rw [← hqx]
     have hxk_pos : 0 < x.val ⟨k, by omega⟩ := by
       by_cases hpos : 0 < x₀.val ⟨k, by omega⟩
-      · simp [x, hpos]
+      · simp only [hpos, ↓reduceIte, x]
       · have hlt : x₀.val ⟨k, by omega⟩ < 0 := lt_of_le_of_ne (not_lt.mp hpos) hxk_ne
         change 0 < (if 0 < x₀.val ⟨k, by omega⟩ then x₀
           else ⟨-x₀.val, by simp [mem_sphere_zero_iff_norm.mp x₀.property]⟩).val ⟨k, by omega⟩
@@ -1341,7 +1348,7 @@ def antipodalQuotientCellMap {n : ℕ} {X : Type} (q : EuclSphere n → X) (hq_s
     congr 1; apply Subtype.ext; ext j
     simp only [projHemi, hw_eq, projHemiAux, min_eq_right hw1, hw1, ↓reduceIte]
     by_cases hj : j.val < k
-    · simp [hj, w]
+    · simp only [hj, ↓reduceDIte, Fin.eta, w]
     · by_cases hjk : j.val = k
       · rw [show j = ⟨k, by omega⟩ from Fin.ext hjk]
         simp only [lt_irrefl, ↓reduceDIte, ↓reduceIte]
@@ -1419,7 +1426,8 @@ def cwComplexOfAntipodalQuotient {n : ℕ} {X : Type} [TopologicalSpace X] [T2Sp
         · apply hmx; simp [x, projHemi, projHemiAux, hmeq, hv1]
         · apply hmx
           have h1 : ¬(m.val < k) := by omega
-          simp [x, projHemi, projHemiAux, h1, hmeq]
+          simp only [projHemi, projHemiAux, boxToBallHomeomorph_norm, h1, ↓reduceDIte, hmeq,
+              ↓reduceIte, x]
       have hmn : m.val ≤ n := Nat.le_of_lt_succ m.isLt
       have hpt : q x ∈ antipodalQuotientTarget q hq_surj m.val hmn := by
         refine ⟨?_, fun j hj ↦ ?_⟩
@@ -1514,7 +1522,7 @@ theorem singularHomologySuccEquivConcrete_map (R : Type) [CommRing R]
         (HomologicalComplex.homologyMapIso (singularChainComplexIsoConcrete R Y) (m + 1)).hom = _
     rw [HomologicalComplex.homologyMapIso_hom, HomologicalComplex.homologyMapIso_inv, hhom,
       ← Category.assoc, ← HomologicalComplex.homologyMap_comp]
-    simp
+    simp only [Iso.inv_hom_id, HomologicalComplex.homologyMap_id, Category.id_comp]
     rfl
   let sMap : K.sc' (m + 2) (m + 1) m ⟶ L.sc' (m + 2) (m + 1) m :=
     (HomologicalComplex.shortComplexFunctor' (ModuleCat.{u} R) _ (m + 2) (m + 1) m).map ι
@@ -1610,8 +1618,8 @@ def circleSq : C(Circle, Circle) :=
 def circleStdLoop : Path (1 : Circle) 1 where
   toFun t := Circle.exp (2 * Real.pi * (t : ℝ))
   continuous_toFun := Circle.exp.continuous.comp (continuous_const.mul continuous_subtypeVal)
-  source' := by simp
-  target' := by simp [Circle.exp_two_pi]
+  source' := by simp only [Icc.coe_zero, mul_zero, Circle.exp_zero]
+  target' := by simp only [Icc.coe_one, mul_one, Circle.exp_two_pi]
 
 private lemma circleStdLoop_map_sq (t : I) :
     circleSq (circleStdLoop t) = (circleStdLoop.trans circleStdLoop) t := by
@@ -1637,7 +1645,7 @@ private lemma circleStdLoop_generates_pi1 :
   have : Fact (0 < 2 * Real.pi) := ⟨hp⟩
   let e : AddCircle (2 * Real.pi) ≃ₜ Circle := AddCircle.homeomorphCircle'
   have he0 : e.toContinuousMap (0 : AddCircle (2 * Real.pi)) = 1 := by
-    change Circle.exp 0 = 1; simp
+    change Circle.exp 0 = 1; simp only [Circle.exp_zero]
   have he0' : e.symm.toContinuousMap (1 : Circle) = 0 := by
     change e.symm 1 = 0
     have h0 : e 0 = 1 := he0
@@ -1684,7 +1692,7 @@ private lemma circleStdLoop_generates_pi1 :
     exact AddCircle.windingNumber_zsmulLoop (p := 2 * Real.pi) 0 1
   rw [hw1]
   change w = Multiplicative.ofAdd (Multiplicative.toAdd w * (1 : ℤ))
-  simp
+  simp only [mul_one, ofAdd_toAdd]
 
 /-- The squaring map `z ↦ z^2` on `Circle` induces multiplication by `2` on `H₁(Circle; ℤ)`. -/
 theorem singularHomologyMap_circleSq_int (x : SingularHomology ℤ Circle 1) :
@@ -1886,7 +1894,7 @@ lemma rp2_proj_trace_eq_one (p : RealProjectivePlane) :
     intro i j
     rw [RealProjectivePlane.ofSphere, RealProjectivePlane.proj_mk, RealProjectivePlane.projMatrix,
       mem_sphere_zero_iff_norm.mp x.property]
-    simp
+    simp only [one_pow, div_one]
   simp only [hproj]
   have hsum := euclSphere_norm_sq x
   rw [Fin.sum_univ_three] at hsum
@@ -1915,7 +1923,7 @@ def rp2OpenUHomeomorph : (rp2OpenU : Set RealProjectivePlane) ≃ₜ EuclideanSp
       have hne : (!₂[y 0, y 1, 1] : EuclideanSpace ℝ (Fin 3)) ≠ 0 := by
         intro h0
         have h2 := congrArg (fun v : EuclideanSpace ℝ (Fin 3) ↦ v 2) h0
-        simp at h2
+        simp only [Fin.isValue, Matrix.cons_val, PiLp.zero_apply, one_ne_zero] at h2
       exact sq_pos_of_pos (norm_pos_iff.mpr hne)
     simp [hpos]⟩
   left_inv p := by
@@ -1927,7 +1935,7 @@ def rp2OpenUHomeomorph : (rp2OpenU : Set RealProjectivePlane) ≃ₜ EuclideanSp
       intro i j
       rw [RealProjectivePlane.ofSphere, RealProjectivePlane.proj_mk,
         RealProjectivePlane.projMatrix, mem_sphere_zero_iff_norm.mp x.property]
-      simp
+      simp only [one_pow, div_one]
     have hx2_ne : x.val 2 ≠ 0 := by
       intro h0
       have hp' : 0 < RealProjectivePlane.proj (RealProjectivePlane.ofSphere x) 2 2 := hp
@@ -1954,7 +1962,8 @@ def rp2OpenUHomeomorph : (rp2OpenU : Set RealProjectivePlane) ≃ₜ EuclideanSp
     simp only [RealProjectivePlane.proj_mk, RealProjectivePlane.projMatrix]
     have hne : ‖(!₂[y 0, y 1, 1] : EuclideanSpace ℝ (Fin 3))‖ ^ 2 ≠ 0 := by
       have h0 : (!₂[y 0, y 1, 1] : EuclideanSpace ℝ (Fin 3)) ≠ 0 := fun h ↦ by
-        have := congrArg (fun v : EuclideanSpace ℝ (Fin 3) ↦ v 2) h; simp at this
+        have := congrArg (fun v : EuclideanSpace ℝ (Fin 3) ↦ v 2) h; simp only [Fin.isValue,
+            Matrix.cons_val, PiLp.zero_apply, one_ne_zero] at this
       exact pow_ne_zero 2 (norm_ne_zero_iff.mpr h0)
     fin_cases i <;> simp
   continuous_toFun := by
@@ -1996,7 +2005,7 @@ def rp2OpenVToCircle : C((rp2OpenV : Set RealProjectivePlane), Circle) :=
           intro i j
           rw [← hx, RealProjectivePlane.ofSphere, RealProjectivePlane.proj_mk,
             RealProjectivePlane.projMatrix, mem_sphere_zero_iff_norm.mp x.property]
-          simp
+          simp only [one_pow, div_one]
         dsimp only [a, b, c]
         rw [hproj 0 1, hproj 0 0, hproj 1 1]
         ring
@@ -2136,17 +2145,17 @@ private lemma rp2OpenVToCircle_comp_circleToRP2OpenV :
       (circleToRP2OpenV (AddCircle.homeomorphCircle' (t : AddCircle (2 * Real.pi)))).val 0 0 =
       Real.cos (t / 2) ^ 2 := by
     rw [hval, RealProjectivePlane.proj_mk, RealProjectivePlane.projMatrix, hnorm]
-    simp [rp2HalfAngleVec, sq]
+    simp only [Fin.isValue, rp2HalfAngleVec, Matrix.cons_val_zero, div_one, sq]
   have hproj11 : RealProjectivePlane.proj
       (circleToRP2OpenV (AddCircle.homeomorphCircle' (t : AddCircle (2 * Real.pi)))).val 1 1 =
       Real.sin (t / 2) ^ 2 := by
     rw [hval, RealProjectivePlane.proj_mk, RealProjectivePlane.projMatrix, hnorm]
-    simp [rp2HalfAngleVec, sq]
+    simp only [Fin.isValue, rp2HalfAngleVec, Matrix.cons_val_one, Matrix.cons_val_zero, div_one, sq]
   have hproj01 : RealProjectivePlane.proj
       (circleToRP2OpenV (AddCircle.homeomorphCircle' (t : AddCircle (2 * Real.pi)))).val 0 1 =
       Real.cos (t / 2) * Real.sin (t / 2) := by
     rw [hval, RealProjectivePlane.proj_mk, RealProjectivePlane.projMatrix, hnorm]
-    simp [rp2HalfAngleVec]
+    simp only [Fin.isValue, rp2HalfAngleVec, Matrix.cons_val_zero, Matrix.cons_val_one, div_one]
   have hcos : Real.cos (t / 2) ^ 2 - Real.sin (t / 2) ^ 2 = Real.cos t := by
     have h := Real.cos_two_mul (t / 2)
     have h2 : 2 * (t / 2) = t := by ring
@@ -2306,7 +2315,7 @@ lemma rp2OpenV_deformation_homotopic :
           x.val.val i * x.val.val j := fun i j ↦ by
       rw [RealProjectivePlane.ofSphere, RealProjectivePlane.proj_mk,
         RealProjectivePlane.projMatrix, mem_sphere_zero_iff_norm.mp x.val.property]
-      simp
+      simp only [one_pow, div_one, Nat.reduceAdd]
     have hcost : Real.cos t = (x.val.val 0 ^ 2 - x.val.val 1 ^ 2) /
         (x.val.val 0 ^ 2 + x.val.val 1 ^ 2) := by
       have hre := congrArg (fun w : Circle ↦ (w : ℂ).re) hy
@@ -2498,7 +2507,7 @@ lemma rp2Inter_deformation_homotopic :
     intro t p
     have hpos : 0 < ‖yOf p‖ := norm_pos_iff.mpr (hy_ne p)
     by_cases ht : (t : ℝ) = 0
-    · simp [ht]
+    · simp only [ht, sub_zero, zero_div, add_zero, zero_lt_one]
     · have htpos : 0 < (t : ℝ) := lt_of_le_of_ne t.property.1 (Ne.symm ht)
       linarith [div_pos htpos hpos, t.property.2]
   have hscale_mem : ∀ (t : I) (p : (rp2OpenU ∩ rp2OpenV : Set RealProjectivePlane)),
@@ -2518,7 +2527,8 @@ lemma rp2Inter_deformation_homotopic :
       linarith
     have hden_pos : 0 < ‖(!₂[scaleY t p 0, scaleY t p 1, 1] : EuclideanSpace ℝ (Fin 3))‖ ^ 2 := by
       have h0 : (!₂[scaleY t p 0, scaleY t p 1, 1] : EuclideanSpace ℝ (Fin 3)) ≠ 0 := fun h ↦ by
-        have := congrArg (fun v : EuclideanSpace ℝ (Fin 3) ↦ v 2) h; simp at this
+        have := congrArg (fun v : EuclideanSpace ℝ (Fin 3) ↦ v 2) h; simp only [Fin.isValue,
+            Matrix.cons_val, PiLp.zero_apply, one_ne_zero] at this
       exact sq_pos_of_pos (norm_pos_iff.mpr h0)
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, ← add_div]
     exact div_pos (by nlinarith) hden_pos
@@ -2535,7 +2545,8 @@ lemma rp2Inter_deformation_homotopic :
       map_zero_left := fun p ↦ by
         apply Subtype.ext
         dsimp only
-        have h0 : scaleY 0 p = yOf p := by simp [scaleY]
+        have h0 : scaleY 0 p = yOf p := by simp only [Icc.coe_zero, sub_zero, zero_div, add_zero,
+            one_smul, scaleY]
         rw [h0]
         exact congrArg Subtype.val (rp2OpenUHomeomorph.left_inv ⟨p.val, p.property.1⟩)
       map_one_left := fun p ↦ by
@@ -2574,14 +2585,17 @@ private lemma rp2_incl_comp_eq_circleSq :
     have := Circle.normSq_coe z; rw [Complex.normSq_apply] at this; nlinarith
   have hproj00 : RealProjectivePlane.proj (circleToRP2Inter z).val 0 0 = (z : ℂ).re ^ 2 / 2 := by
     change RealProjectivePlane.proj (Projectivization.mk ℝ !₂[(z : ℂ).re, (z : ℂ).im, 1] _) 0 0 = _
-    rw [RealProjectivePlane.proj_mk, RealProjectivePlane.projMatrix, hnorm]; simp [sq]
+    rw [RealProjectivePlane.proj_mk, RealProjectivePlane.projMatrix, hnorm]; simp only [
+        Fin.isValue, Matrix.cons_val_zero, sq]
   have hproj11 : RealProjectivePlane.proj (circleToRP2Inter z).val 1 1 = (z : ℂ).im ^ 2 / 2 := by
     change RealProjectivePlane.proj (Projectivization.mk ℝ !₂[(z : ℂ).re, (z : ℂ).im, 1] _) 1 1 = _
-    rw [RealProjectivePlane.proj_mk, RealProjectivePlane.projMatrix, hnorm]; simp [sq]
+    rw [RealProjectivePlane.proj_mk, RealProjectivePlane.projMatrix, hnorm]; simp only [
+        Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero, sq]
   have hproj01 : RealProjectivePlane.proj (circleToRP2Inter z).val 0 1 =
       (z : ℂ).re * (z : ℂ).im / 2 := by
     change RealProjectivePlane.proj (Projectivization.mk ℝ !₂[(z : ℂ).re, (z : ℂ).im, 1] _) 0 1 = _
-    rw [RealProjectivePlane.proj_mk, RealProjectivePlane.projMatrix, hnorm]; simp
+    rw [RealProjectivePlane.proj_mk, RealProjectivePlane.projMatrix, hnorm]; simp only [
+        Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one]
   apply Subtype.ext
   apply Complex.ext
   · rw [ContinuousMap.comp_apply, ContinuousMap.comp_apply, rp2OpenVToCircle_re]
@@ -2884,7 +2898,7 @@ lemma rp3Proj_qRP3 (x : EuclSphere 3) (i j : Fin 4) :
     (surjective_qRP3 (qRP3 x)).choose_spec
   rcases h with h | h
   · rw [h]
-  · rw [h]; simp
+  · rw [h]; simp only [Nat.reduceAdd, PiLp.neg_apply, mul_neg, neg_mul, neg_neg]
 
 /-- Each coordinate `rp3Proj · i j` is continuous on `ℝP³`. -/
 lemma continuous_rp3Proj (i j : Fin 4) :
@@ -2930,7 +2944,7 @@ noncomputable def eucl3ToSphere3 (y : EuclideanSpace ℝ (Fin 3)) : EuclSphere 3
   let v : EuclideanSpace ℝ (Fin 4) := !₂[y 0, y 1, y 2, 1]
   have hv : v ≠ 0 := fun h0 ↦ by
     have h3 := congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 3) h0
-    simp [v] at h3
+    simp only [Fin.isValue, Matrix.cons_val, PiLp.zero_apply, one_ne_zero, v] at h3
   ⟨‖v‖⁻¹ • v, by
     rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
       inv_mul_cancel₀ (norm_ne_zero_iff.mpr hv)]⟩
@@ -2947,7 +2961,7 @@ lemma continuous_eucl3ToSphere3 : Continuous eucl3ToSphere3 := by
     · exact continuous_const
   have hv_ne : ∀ y, ‖v y‖ ≠ 0 := fun y ↦ norm_ne_zero_iff.mpr fun h0 ↦ by
     have h3 := congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 3) h0
-    simp [v] at h3
+    simp only [Fin.isValue, Matrix.cons_val, PiLp.zero_apply, one_ne_zero, v] at h3
   exact ((hv_cont.norm.inv₀ hv_ne).smul hv_cont).subtype_mk _
 
 /-- Explicit homeomorphism `rp3OpenU ≃ₜ EuclideanSpace ℝ (Fin 3)`. -/
@@ -2960,7 +2974,8 @@ noncomputable def rp3OpenUHomeomorph :
     have hne : (eucl3ToSphere3 y).val 3 ≠ 0 := by
       dsimp only [eucl3ToSphere3]
       have hv : (!₂[y 0, y 1, y 2, 1] : EuclideanSpace ℝ (Fin 4)) ≠ 0 := fun h0 ↦ by
-        have h3 := congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 3) h0; simp at h3
+        have h3 := congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 3) h0; simp only [Fin.isValue,
+            Matrix.cons_val, PiLp.zero_apply, one_ne_zero] at h3
       simp [norm_ne_zero_iff.mpr hv]
     exact mul_self_pos.mpr hne⟩
   left_inv p := by
@@ -3008,7 +3023,8 @@ noncomputable def rp3OpenUHomeomorph :
     dsimp only [eucl3ToSphere3]
     have hnorm_ne : ‖(!₂[y 0, y 1, y 2, 1] : EuclideanSpace ℝ (Fin 4))‖ ≠ 0 :=
       norm_ne_zero_iff.mpr fun h0 ↦ by
-        have h3 := congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 3) h0; simp at h3
+        have h3 := congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 3) h0; simp only [Fin.isValue,
+            Matrix.cons_val, PiLp.zero_apply, one_ne_zero] at h3
     fin_cases i <;> (simp; field_simp [hnorm_ne])
   continuous_toFun := by
     refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ ?_)
@@ -3415,7 +3431,8 @@ noncomputable def rp3InterHomotopyEquivSphere2 :
       rp3Proj (qRP3 (eucl3ToSphere3 z.val)) 2 2
     rw [rp3Proj_qRP3, rp3Proj_qRP3, rp3Proj_qRP3]
     have hv_ne : (!₂[z.val 0, z.val 1, z.val 2, 1] : EuclideanSpace ℝ (Fin 4)) ≠ 0 := fun h0 ↦ by
-      have h3 := congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 3) h0; simp at h3
+      have h3 := congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 3) h0; simp only [Fin.isValue,
+          Nat.reduceAdd, Matrix.cons_val, PiLp.zero_apply, one_ne_zero] at h3
     have hinv_pos : 0 < ‖(!₂[z.val 0, z.val 1, z.val 2, 1] : EuclideanSpace ℝ (Fin 4))‖⁻¹ ^ 2 :=
       sq_pos_of_pos (inv_pos.mpr (norm_pos_iff.mpr hv_ne))
     have hz2 : z.val 0 ^ 2 + z.val 1 ^ 2 + z.val 2 ^ 2 = 1 := by
@@ -3446,7 +3463,7 @@ noncomputable def rp3InterHomotopyEquivSphere2 :
   have hscale_pos : ∀ (t : I) p, 0 < (1 - (t : ℝ)) + (t : ℝ) / ‖yOf p‖ := fun t p ↦ by
     have hpos : 0 < ‖yOf p‖ := norm_pos_iff.mpr (hy_ne p)
     by_cases ht : (t : ℝ) = 0
-    · simp [ht]
+    · simp only [ht, sub_zero, zero_div, add_zero, zero_lt_one]
     · exact by linarith [div_pos (lt_of_le_of_ne t.property.1 (Ne.symm ht)) hpos, t.property.2]
   have hscale_mem : ∀ (t : I) p,
       (rp3OpenUHomeomorph.symm (scaleY t p)).val ∈ rp3OpenU ∩ rp3OpenV := by
@@ -3460,7 +3477,8 @@ noncomputable def rp3InterHomotopyEquivSphere2 :
     rw [rp3Proj_qRP3, rp3Proj_qRP3, rp3Proj_qRP3]
     set s := scaleY t p
     have hv_ne : (!₂[s 0, s 1, s 2, 1] : EuclideanSpace ℝ (Fin 4)) ≠ 0 := fun h0 ↦ by
-      have h3 := congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 3) h0; simp at h3
+      have h3 := congrArg (fun w : EuclideanSpace ℝ (Fin 4) ↦ w 3) h0; simp only [Fin.isValue,
+          Matrix.cons_val, PiLp.zero_apply, one_ne_zero] at h3
     have hinv_pos : 0 < ‖(!₂[s 0, s 1, s 2, 1] : EuclideanSpace ℝ (Fin 4))‖⁻¹ ^ 2 :=
       sq_pos_of_pos (inv_pos.mpr (norm_pos_iff.mpr hv_ne))
     have hs2 : 0 < s 0 ^ 2 + s 1 ^ 2 + s 2 ^ 2 := by
@@ -3496,13 +3514,14 @@ noncomputable def rp3InterHomotopyEquivSphere2 :
               hscale_cont)).subtype_mk _⟩
           map_zero_left := fun p ↦ by
             apply Subtype.ext; dsimp only
-            have h0 : scaleY 0 p = yOf p := by simp [scaleY]
+            have h0 : scaleY 0 p = yOf p := by simp only [Icc.coe_zero, sub_zero, zero_div,
+                add_zero, one_smul, scaleY]
             rw [h0]
             exact congrArg Subtype.val (rp3OpenUHomeomorph.left_inv ⟨p.val, p.property.1⟩)
           map_one_left := fun p ↦ by
             apply Subtype.ext; dsimp only
             have h1 : scaleY 1 p = ‖yOf p‖⁻¹ • yOf p := by
-              simp [scaleY, div_eq_inv_mul]
+              simp only [div_eq_inv_mul, Icc.coe_one, sub_self, mul_one, zero_add, scaleY]
             rw [h1]; rfl }⟩
       right_inv := by
         have hright : toFun.comp invFun = ContinuousMap.id (EuclSphere 2) := by
@@ -3745,7 +3764,7 @@ theorem topologicalGroup_not_rigid (G : Type u)
   obtain ⟨g, hg⟩ := exists_ne (1 : G)
   have heq := hR.out (Homeomorph.mulLeft g)
   have h1 := congrArg (fun f : G ≃ₜ G ↦ f 1) heq
-  simp [hg] at h1
+  simp only [Homeomorph.coe_mulLeft, mul_one, Homeomorph.refl_apply, id_eq, hg] at h1
 
 /-- A nontrivial topological group does not have the fixed point property. -/
 theorem topologicalGroup_not_fixedPointProperty (G : Type u)
@@ -3875,7 +3894,8 @@ theorem unit_cwComplexSpace : CWComplexSpace Unit := by
       map_source' := fun _ _ ↦ trivial
       map_target' := fun _ _ ↦ by
         rw [Metric.mem_ball, dist_zero_right]
-        have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp [Pi.norm_def]
+        have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+            Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
         linarith
       left_inv' := fun v _ ↦ by ext i; exact i.elim0
       right_inv' := fun _ _ ↦ rfl }
@@ -3892,7 +3912,8 @@ theorem unit_cwComplexSpace : CWComplexSpace Unit := by
     (mapsTo' := fun n i ↦ match n, i with
       | 0, _ => ⟨fun _ ↦ ∅, fun v hv ↦ by
           rw [Metric.mem_sphere, dist_zero_right] at hv
-          have : ‖v‖ = 0 := by simp [Pi.norm_def]
+          have : ‖v‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+              Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
           linarith⟩)
     (closed' := fun A _ _ ↦ isClosed_discrete A)
     (union' := by
@@ -3924,7 +3945,8 @@ theorem unitInterval_cwComplexSpace : CWComplexSpace I := by
       map_source' := fun _ _ ↦ rfl
       map_target' := fun _ _ ↦ by
         rw [Metric.mem_ball, dist_zero_right]
-        have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp [Pi.norm_def]
+        have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+            Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
         linarith
       left_inv' := fun v _ ↦ by ext i; exact i.elim0
       right_inv' := fun _ hx ↦ hx.symm }
@@ -4015,7 +4037,8 @@ theorem unitInterval_cwComplexSpace : CWComplexSpace I := by
     (mapsTo' := fun n i ↦ match n, i with
       | 0, _ => ⟨fun _ ↦ ∅, fun v hv ↦ by
           rw [Metric.mem_sphere, dist_zero_right] at hv
-          have : ‖v‖ = 0 := by simp [Pi.norm_def]
+          have : ‖v‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+              Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
           linarith⟩
       | 1, () =>
         ⟨fun m ↦ match m with | 0 => {false, true} | _ + 1 => ∅, fun v hv ↦ by
@@ -4127,7 +4150,8 @@ theorem realLine_cwComplexSpace : CWComplexSpace ℝ := by
       map_source' := fun _ _ ↦ rfl
       map_target' := fun _ _ ↦ by
         rw [Metric.mem_ball, dist_zero_right]
-        have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp [Pi.norm_def]
+        have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+            Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
         linarith
       left_inv' := fun v _ ↦ by ext i; exact i.elim0
       right_inv' := fun _ hx ↦ hx.symm }
@@ -4185,7 +4209,8 @@ theorem realLine_cwComplexSpace : CWComplexSpace ℝ := by
     (mapsTo' := fun n i ↦ match n, i with
       | 0, _ => ⟨fun _ ↦ ∅, fun v hv ↦ by
           rw [Metric.mem_sphere, dist_zero_right] at hv
-          have : ‖v‖ = 0 := by simp [Pi.norm_def]
+          have : ‖v‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+              Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
           linarith⟩
       | 1, k =>
         ⟨fun m ↦ match m with | 0 => {k, k + 1} | _ + 1 => ∅, fun v hv ↦ by
@@ -4300,7 +4325,8 @@ theorem ici_cwComplexSpace : CWComplexSpace (Set.Ici (0 : ℝ)) := by
       map_source' := fun _ _ ↦ rfl
       map_target' := fun _ _ ↦ by
         rw [Metric.mem_ball, dist_zero_right]
-        have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp [Pi.norm_def]
+        have : ‖(Fin.elim0 : Fin 0 → ℝ)‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+            Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
         linarith
       left_inv' := fun v _ ↦ by ext i; exact i.elim0
       right_inv' := fun _ hx ↦ hx.symm }
@@ -4358,7 +4384,8 @@ theorem ici_cwComplexSpace : CWComplexSpace (Set.Ici (0 : ℝ)) := by
     (mapsTo' := fun n i ↦ match n, i with
       | 0, _ => ⟨fun _ ↦ ∅, fun v hv ↦ by
           rw [Metric.mem_sphere, dist_zero_right] at hv
-          have : ‖v‖ = 0 := by simp [Pi.norm_def]
+          have : ‖v‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+              Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
           linarith⟩
       | 1, k =>
         ⟨fun m ↦ match m with | 0 => {k, k + 1} | _ + 1 => ∅, fun v hv ↦ by

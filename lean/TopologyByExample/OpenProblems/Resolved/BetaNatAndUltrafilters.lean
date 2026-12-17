@@ -471,7 +471,8 @@ theorem puncturedBetaNatAlwaysNonNormal_of_ch (hch : (𝔠 : Cardinal.{0}) = ℵ
         obtain ⟨s, hs, hsq⟩ := hnotle
         have hfin : sᶜ.Finite := Filter.mem_cofinite.mp hs
         have hsc : sᶜ ∈ q := Ultrafilter.compl_mem_iff_notMem.mpr hsq
-        have hcov : (⋃ n ∈ sᶜ, ({n} : Set ℕ)) = sᶜ := by ext x; simp
+        have hcov : (⋃ n ∈ sᶜ, ({n} : Set ℕ)) = sᶜ := by ext x; simp only [mem_compl_iff,
+            mem_iUnion, mem_singleton_iff, exists_prop, exists_eq_right']
         obtain ⟨m, _, hm⟩ := (Ultrafilter.finite_biUnion_mem_iff hfin).mp (hcov.symm ▸ hsc)
         exact ⟨m, hm⟩
       · rintro ⟨n, hn⟩ hfree
@@ -766,7 +767,7 @@ private theorem exists_densityZero_subset {B : Set ℕ} (hB : B.Infinite) (f : �
       have h2e : 2 < ε * (Nat.sqrt n : ℝ) := by
         have := (div_lt_iff₀ hε).mp h2_lt
         linarith
-      have hs_eq : (s : ℝ) = (Nat.sqrt n : ℝ) + 1 := by simp [s]
+      have hs_eq : (s : ℝ) = (Nat.sqrt n : ℝ) + 1 := by simp only [Nat.cast_add, Nat.cast_one, s]
       rw [hs_eq]
       nlinarith
     exact lt_of_le_of_lt hcard hs_lt
@@ -809,11 +810,11 @@ theorem existsDensityZeroUltrafilter_of_ch (hch : (𝔠 : Cardinal.{0}) = ℵ₁
             · refine ⟨β₂, ?_, by simp⟩
               rcases lt_or_eq_of_le hle with hlt | hEq
               · exact (ih β₂.val β₂.property).2 β₁.val hlt
-              · rw [hEq]; simp
+              · rw [hEq]; simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
             · refine ⟨β₁, by simp, ?_⟩
               rcases lt_or_eq_of_le hle with hlt | hEq
               · exact (ih β₁.val β₁.property).2 β₂.val hlt
-              · rw [hEq]; simp
+              · rw [hEq]; simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
           obtain ⟨D, hDinf, hDsub⟩ :=
             exists_pseudoIntersection_of_chain (fun β : Set.Iio α => seq β.val)
             (fun β => (ih β.val β.property).1) hdir
@@ -896,7 +897,7 @@ theorem existsDensityZeroUltrafilter_of_ch (hch : (𝔠 : Cardinal.{0}) = ℵ₁
           rw [show u = seq (αOf ⟨u, hu⟩) from (hαOf ⟨u, hu⟩).symm]
           rcases lt_or_eq_of_le hle with hlt | hEq
           · exact (hseq_ok γ).2 _ hlt
-          · rw [hEq]; simp
+          · rw [hEq]; simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
         exact ((hseq_ok γ).1.sdiff hdiff).mono fun x hx => by
           by_contra hnot; exact hx.2 ⟨hx.1, hnot⟩
       · rw [Set.not_nonempty_iff_eq_empty.mp hUne, Set.sInter_empty]; exact Set.infinite_univ
@@ -924,11 +925,11 @@ theorem existsDensityZeroUltrafilter_of_ch (hch : (𝔠 : Cardinal.{0}) = ℵ₁
         · refine ⟨β₂, ?_, by simp⟩
           rcases lt_or_eq_of_le hle with hlt | hEq
           · exact (hseq_ok β₂.val).2 β₁.val hlt
-          · rw [hEq]; simp
+          · rw [hEq]; simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
         · refine ⟨β₁, by simp, ?_⟩
           rcases lt_or_eq_of_le hle with hlt | hEq
           · exact (hseq_ok β₁.val).2 β₂.val hlt
-          · rw [hEq]; simp
+          · rw [hEq]; simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
       have hex := exists_pseudoIntersection_of_chain (fun β : Set.Iio α => seq β.val)
         (fun β => (hseq_ok β.val).1) hdir
       simp only [dite_eq_left hIio, dite_eq_left hex]
@@ -1144,7 +1145,8 @@ private theorem cantorRat_isClosed {E : Set ℚ} {e : ℕ → ℚ} (he : Surject
       (e n : ℝ) < (tr s).2.1 ∨ (tr s).2.2 < (e n : ℝ) := by
     intro s hs
     cases s with
-    | nil => simp at hs
+    | nil => simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+        and_false] at hs
     | cons b s₁ =>
       simp only [List.length_cons, Nat.succ.injEq] at hs
       have hsp := htr_spec s₁
@@ -1279,10 +1281,12 @@ private theorem exists_closed_nwd_crowded_in_interval {E : Set ℚ} (hEcr : IsCr
     | succ n ih =>
       intro s t hs ht hne
       cases s with
-      | nil => simp at hs
+      | nil => simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+          and_false] at hs
       | cons b₁ s₁ =>
         cases t with
-        | nil => simp at ht
+        | nil => simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+            and_false] at ht
         | cons b₂ t₁ =>
           simp only [List.length_cons, Nat.succ.injEq] at hs ht
           by_cases hst : s₁ = t₁
@@ -1328,7 +1332,8 @@ private theorem exists_closed_nwd_crowded_in_interval {E : Set ℚ} (hEcr : IsCr
     obtain ⟨s, hslen, hls, hrs⟩ := hK_in_lvl (m + 1) x (interior_subset hx)
     have hwid : (tr s).2.2 - (tr s).2.1 < ε := by
       cases s with
-      | nil => simp at hslen
+      | nil => simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+          and_false] at hslen
       | cons b s' =>
         simp only [List.length_cons, Nat.succ.injEq] at hslen
         have h1 := htr_width b s'
@@ -1357,7 +1362,8 @@ private theorem exists_closed_nwd_crowded_in_interval {E : Set ℚ} (hEcr : IsCr
     have hrK : r ∈ K := interior_subset (hball hr_ball)
     obtain ⟨t, htlen, hlt, hrt⟩ := hK_in_lvl (m + 2) r hrK
     cases t with
-    | nil => simp at htlen
+    | nil => simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff,
+        OfNat.ofNat_ne_zero, and_false] at htlen
     | cons b t' =>
       simp only [List.length_cons, Nat.succ.injEq] at htlen
       by_cases hts : t' = s
@@ -1377,8 +1383,9 @@ private theorem exists_closed_nwd_crowded_in_interval {E : Set ℚ} (hEcr : IsCr
     refine ⟨(tr (true :: t)).1, ⟨true :: t, rfl⟩, hteq ▸ (htr_spec t).u1_ne_v, ?_⟩
     have hwid : (tr t).2.2 - (tr t).2.1 < ε := by
       let s' := List.replicate m false ++ s
-      have heqt : t = false :: s' := by simp [t, s', List.replicate_succ]
-      have hs'len : m ≤ s'.length := by simp [s']
+      have heqt : t = false :: s' := by simp only [List.replicate_succ, List.cons_append, t, s']
+      have hs'len : m ≤ s'.length := by simp only [List.length_append, List.length_replicate,
+          le_add_iff_nonneg_right, zero_le, s']
       have h1 : (tr t).2.2 - (tr t).2.1 < 1 / (2 : ℝ) ^ s'.length := heqt ▸ htr_width false s'
       have h2 : (1 / (2 : ℝ) ^ s'.length) ≤ (1 / 2 : ℝ) ^ m := by
         rw [one_div_pow]
@@ -1456,7 +1463,7 @@ private theorem nearXi_extract_seq (B : ℕ → Set ℚ) (hB : ∀ n, NearXi (B 
   have hε_le_pow : ∀ n, εSeq n ≤ (1 / 2 : ℝ) ^ n := by
     intro n
     induction n with
-    | zero => simp [εSeq, recSt]
+    | zero => simp only [Nat.rec_zero, one_div, pow_zero, Std.le_refl, εSeq, recSt]
     | succ n ih =>
       have h1 := (hK_prop n).1
       rw [pow_succ]
@@ -1820,7 +1827,7 @@ private theorem omegaOne_countable_bddAbove (f : ℕ → TopologyByExample.Omega
   have hcnt : (univ : Set TopologyByExample.OmegaOne).Countable := by
     refine (Set.countable_iUnion fun n => ?_).mono hcov
     have hIic : Set.Iic (f n) = insert (f n) (Set.Iio (f n)) := by
-      ext x; simp [le_iff_eq_or_lt]
+      ext x; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio]
     rw [hIic]
     exact (TopologyByExample.OmegaOne.countable_Iio (f n)).insert (f n)
   have hle : #TopologyByExample.OmegaOne ≤ ℵ₀ := by
@@ -2038,7 +2045,7 @@ private theorem map_empty (h : IsHomModFin 𝒜 ψ) : ψ ⟨∅, h.empty_mem⟩ 
 
 private theorem map_univ (h : IsHomModFin 𝒜 ψ) : ψ ⟨univ, h.univ_mem⟩ = ⊤ := by
   have heq : (⟨univ, h.univ_mem⟩ : 𝒜) = ⟨(⟨∅, h.empty_mem⟩ : 𝒜).valᶜ, h.compl_mem h.empty_mem⟩ := by
-    ext; simp
+    ext; simp only [mem_univ, compl_empty]
   rw [heq, h.map_compl ⟨∅, h.empty_mem⟩, h.map_empty, compl_bot]
 
 private theorem map_union (h : IsHomModFin 𝒜 ψ) (A C : 𝒜) :
@@ -2048,7 +2055,7 @@ private theorem map_union (h : IsHomModFin 𝒜 ψ) (A C : 𝒜) :
   let AcCc : 𝒜 := ⟨Ac.val ∩ Cc.val, h.inter_mem Ac.property Cc.property⟩
   have heq : (⟨A.val ∪ C.val, h.union_mem A.property C.property⟩ : 𝒜) =
       ⟨AcCc.valᶜ, h.compl_mem AcCc.property⟩ := by
-    ext x; simp [Ac, Cc, AcCc]
+    ext x; simp only [mem_union, compl_inf, compl_compl, AcCc, Ac, Cc]
   rw [heq, h.map_compl AcCc, h.map_inter Ac Cc, h.map_compl A, h.map_compl C,
     compl_inf, compl_compl, compl_compl]
 
@@ -2163,10 +2170,12 @@ private theorem extend_hom_one {B : Type} [BooleanAlgebra B]
           = ((uᶜ ⊔ Dᶜ) ⊓ vᶜ) ⊔ ((uᶜ ⊔ Dᶜ) ⊓ D) := inf_sup_left _ _ _
         _ = ((uᶜ ⊓ vᶜ) ⊔ (Dᶜ ⊓ vᶜ)) ⊔ ((uᶜ ⊓ D) ⊔ (Dᶜ ⊓ D)) := by
             rw [inf_sup_right, inf_sup_right]
-        _ = ((uᶜ ⊓ vᶜ) ⊔ (vᶜ ⊓ Dᶜ)) ⊔ (uᶜ ⊓ D) := by simp [inf_comm Dᶜ vᶜ]
+        _ = ((uᶜ ⊓ vᶜ) ⊔ (vᶜ ⊓ Dᶜ)) ⊔ (uᶜ ⊓ D) := by simp only [inf_comm Dᶜ vᶜ, compl_inf_self,
+            bot_le, sup_of_le_left]
         _ ≤ (uᶜ ⊓ D) ⊔ (vᶜ ⊓ Dᶜ) := by
             refine sup_le (sup_le ?_ le_sup_right) le_sup_left
-            calc uᶜ ⊓ vᶜ = (uᶜ ⊓ vᶜ) ⊓ (D ⊔ Dᶜ) := by simp
+            calc uᶜ ⊓ vᶜ = (uᶜ ⊓ vᶜ) ⊓ (D ⊔ Dᶜ) := by simp only [sup_compl_eq_top, le_top,
+                inf_of_le_left]
               _ = ((uᶜ ⊓ vᶜ) ⊓ D) ⊔ ((uᶜ ⊓ vᶜ) ⊓ Dᶜ) := inf_sup_left _ _ _
               _ ≤ (uᶜ ⊓ D) ⊔ (vᶜ ⊓ Dᶜ) :=
                 sup_le_sup (inf_le_inf_right D inf_le_left) (inf_le_inf_right Dᶜ inf_le_right)
@@ -2181,10 +2190,10 @@ private theorem extend_hom_one {B : Type} [BooleanAlgebra B]
     have h1 : (u₁ ⊓ D) ⊓ (u₂ ⊓ D) = (u₁ ⊓ u₂) ⊓ D := by ac_rfl
     have h2 : (v₁ ⊓ Dᶜ) ⊓ (u₂ ⊓ D) = ⊥ := by
       calc (v₁ ⊓ Dᶜ) ⊓ (u₂ ⊓ D) = (v₁ ⊓ u₂) ⊓ (Dᶜ ⊓ D) := by ac_rfl
-        _ = ⊥ := by simp
+        _ = ⊥ := by simp only [compl_inf_self, bot_le, inf_of_le_right]
     have h3 : (u₁ ⊓ D) ⊓ (v₂ ⊓ Dᶜ) = ⊥ := by
       calc (u₁ ⊓ D) ⊓ (v₂ ⊓ Dᶜ) = (u₁ ⊓ v₂) ⊓ (D ⊓ Dᶜ) := by ac_rfl
-        _ = ⊥ := by simp
+        _ = ⊥ := by simp only [inf_compl_self, bot_le, inf_of_le_right]
     have h4 : (v₁ ⊓ Dᶜ) ⊓ (v₂ ⊓ Dᶜ) = (v₁ ⊓ v₂) ⊓ Dᶜ := by ac_rfl
     rw [h1, h2, h3, h4, sup_bot_eq, bot_sup_eq]
   have hψ'_ok : IsHomModFin 𝒜' ψ' :=
@@ -2219,7 +2228,7 @@ private theorem extend_hom_one {B : Type} [BooleanAlgebra B]
   refine ⟨𝒜', ψ', hsub, hS, h𝒜'cnt, hψ'_ok, ?_, ?_⟩
   · rw [hψ'_eq ⟨S, hS⟩ ⟨univ, hψ.univ_mem⟩ ⟨∅, hψ.empty_mem⟩ (by ext n; simp),
       hψ.map_univ, hψ.map_empty]
-    simp
+    simp only [le_top, inf_of_le_right, bot_le, inf_of_le_left, sup_of_le_left]
   · intro A hA
     rw [hψ'_eq ⟨A, hsub hA⟩ ⟨A, hA⟩ ⟨A, hA⟩ (by ext n; by_cases h : n ∈ S <;> simp),
       ← inf_sup_left, sup_compl_eq_top, inf_top_eq]
@@ -2487,15 +2496,15 @@ private noncomputable def baseHomStage (B : Type) [BooleanAlgebra B] : HomStage 
       map_compl := fun ⟨A, hA⟩ => by
         dsimp only
         rcases hA with rfl | rfl
-        · simp [Set.univ_nonempty.ne_empty]
-        · simp [Set.univ_nonempty.ne_empty]
+        · simp only [compl_empty, Set.univ_nonempty.ne_empty, ↓reduceIte, compl_bot]
+        · simp only [compl_univ, ↓reduceIte, Set.univ_nonempty.ne_empty, compl_top]
       map_inter := fun ⟨A, hA⟩ ⟨C, hC⟩ => by
         dsimp only
         rcases hA with rfl | rfl <;> rcases hC with rfl | rfl <;> simp [Set.univ_nonempty.ne_empty]
       map_finite := fun ⟨A, hA⟩ hfin => by
         dsimp only
         rcases hA with rfl | rfl
-        · simp
+        · simp only [↓reduceIte]
         · exact (Set.infinite_univ hfin).elim }⟩
 
 private theorem union_coherent_hom_stage {B : Type} [BooleanAlgebra B]
@@ -2651,7 +2660,8 @@ private theorem advance_hom_stage {X : Type} [TopologicalSpace X]
       pideal_step hcnt2 hok2 K₂ hK₂
     let g₃ : Set ℕ → Clopens X := fun A => if h : A ∈ 𝒜₃ then ψ₃ ⟨A, h⟩ else ⊥
     have hg₃ : IsHomModFin 𝒜₃ (fun A => g₃ A.val) := by
-      convert hok3 using 1; ext A; simp [g₃, A.property]
+      convert hok3 using 1; ext A; simp only [A.property, ↓reduceDIte, Subtype.coe_eta,
+          SetLike.mem_coe, g₃]
     refine ⟨⟨(𝒜₃, g₃), hcnt3, hg₃⟩, hsub1.trans (hsub2.trans hsub3), ?_,
       hsub3 (hsub2 hSt), ⟨S_back, hsub3 hSb, ?_⟩, fun _ => ⟨S_p, hSp, ?_, hKS⟩⟩
     · intro A hA
@@ -2663,7 +2673,8 @@ private theorem advance_hom_stage {X : Type} [TopologicalSpace X]
     · simp only [g₃, hSp, ↓reduceDIte]; exact hSpbot
   · let g₂ : Set ℕ → Clopens X := fun A => if h : A ∈ 𝒜₂ then ψ₂ ⟨A, h⟩ else ⊥
     have hg₂ : IsHomModFin 𝒜₂ (fun A => g₂ A.val) := by
-      convert hok2 using 1; ext A; simp [g₂, A.property]
+      convert hok2 using 1; ext A; simp only [A.property, ↓reduceDIte, Subtype.coe_eta,
+          SetLike.mem_coe, g₂]
     refine ⟨⟨(𝒜₂, g₂), hcnt2, hg₂⟩, hsub1.trans hsub2, ?_,
       hsub2 hSt, ⟨S_back, hSb, ?_⟩, fun h => (hK h).elim⟩
     · intro A hA
@@ -2723,7 +2734,8 @@ private theorem exists_pideal_surjection_of_ch (hch : (𝔠 : Cardinal.{0}) = �
       have h2 := eqPair.injective h1
       exact (Prod.mk.inj h2).2
     have hIic_cnt : (Set.Iic β).Countable := by
-      have hIic : Set.Iic β = insert β (Set.Iio β) := by ext x; simp [le_iff_eq_or_lt]
+      have hIic : Set.Iic β = insert β (Set.Iio β) := by ext x; simp only [mem_Iic,
+          le_iff_eq_or_lt, insert_Iio]
       rw [hIic]; exact (TopologyByExample.OmegaOne.countable_Iio β).insert β
     have hle : #TopologyByExample.OmegaOne ≤ ℵ₀ :=
       (Cardinal.mk_le_of_injective hginj).trans (Cardinal.le_aleph0_iff_set_countable.mpr hIic_cnt)
@@ -3052,7 +3064,8 @@ theorem ne_pure_of_free {u : Ultrafilter ℕ} (hu : IsFreeUltrafilter u) (k : �
   rintro rfl
   have : ({k}ᶜ : Set ℕ) ∈ (pure k : Ultrafilter ℕ) :=
     hu (Filter.mem_cofinite.2 (by simp))
-  simp at this
+  simp only [Ultrafilter.mem_pure, Set.mem_compl_iff, Set.mem_singleton_iff,
+      not_true_eq_false] at this
 
 /-- Every ultrafilter on `ℕ` is free or principal. -/
 theorem free_or_pure (u : Ultrafilter ℕ) : IsFreeUltrafilter u ∨ ∃ k, u = pure k :=
@@ -3080,9 +3093,9 @@ theorem free_of_rk {u v : Ultrafilter ℕ} (hu : IsFreeUltrafilter u)
 theorem pure_rk (k : ℕ) (w : Ultrafilter ℕ) : IsRudinKeislerBelow (pure k) w := by
   refine ⟨fun _ ↦ k, Ultrafilter.ext fun s ↦ ?_⟩
   by_cases hk : k ∈ s
-  · simp [Ultrafilter.mem_map, hk, univ_mem']
+  · simp only [Ultrafilter.mem_map, hk, Set.preimage_const_of_mem, univ_mem', Ultrafilter.mem_pure]
   · simp only [Ultrafilter.mem_map, Ultrafilter.mem_pure, hk, iff_false]
-    simp [Set.preimage, hk]
+    simp only [Set.preimage, hk, Set.ofPred_false, Ultrafilter.empty_notMem, not_false_eq_true]
 
 /-! ### The Fubini product -/
 
@@ -3114,7 +3127,7 @@ theorem rk_tensor_left (v w : Ultrafilter ℕ) : IsRudinKeislerBelow v (tensor v
   congr! 1
   ext a
   by_cases ha : a ∈ s
-  · simp [ha, univ_mem']
+  · simp only [Set.mem_preimage, Nat.unpair_pair, Set.mem_ofPred_eq, ha, Set.ofPred_true, univ_mem']
   · simp [ha]
 
 /-- The second factor is Rudin–Keisler below the product. -/
@@ -3123,8 +3136,8 @@ theorem rk_tensor_right (v w : Ultrafilter ℕ) : IsRudinKeislerBelow w (tensor 
   rw [Ultrafilter.mem_map, mem_tensor]
   simp only [Set.mem_preimage, Nat.unpair_pair, Set.ofPred_mem_eq]
   by_cases hs : s ∈ w
-  · simp [hs, univ_mem']
-  · simp [hs]
+  · simp only [hs, Set.ofPred_true, univ_mem']
+  · simp only [hs, Set.ofPred_false, Ultrafilter.empty_notMem]
 
 /-- The product is monotone in both factors. -/
 theorem tensor_rk_mono {v v' w w' : Ultrafilter ℕ} (hv : IsRudinKeislerBelow v v')
@@ -3235,7 +3248,7 @@ theorem rk_finProd (u : Fin n → Ultrafilter ℕ) {S : Finset (Fin n)} {i : Fin
     · exact rk_trans (ih h) (rk_tensor_left _ _)
     · refine rk_trans ?_ (rk_tensor_right _ _)
       subst h
-      simp [factor, hi, rk_refl]
+      simp only [factor, Fin.is_lt, ↓reduceDIte, Fin.eta, hi, ↓reduceIte, rk_refl]
 
 /-- For an antichain of weak P-points, `u i` lies below the product indexed by `S` only if
 `i ∈ S`. -/
@@ -3277,7 +3290,8 @@ theorem everyFinitePosetEmbeds_of_antichains
   obtain ⟨n, ⟨σ⟩⟩ := Finite.exists_equiv_fin P
   obtain ⟨u, hP, hA⟩ := h n
   let down : P → Finset (Fin n) := fun x ↦ Finset.univ.filter fun i ↦ σ.symm i ≤ x
-  have hself : ∀ x, σ x ∈ down x := fun x ↦ by simp [down]
+  have hself : ∀ x, σ x ∈ down x := fun x ↦ by simp only [Finset.mem_filter, Finset.mem_univ,
+      Equiv.symm_apply_apply, Std.le_refl, and_self, down]
   refine ⟨fun x ↦ ⟨finProd u (down x), finProd_free hP ⟨_, hself x⟩⟩, fun x y ↦ ⟨fun hxy ↦ ?_,
     fun hxy ↦ ?_⟩⟩
   · refine finProd_mono u fun i hi ↦ ?_

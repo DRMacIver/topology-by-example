@@ -79,7 +79,7 @@ private theorem left_mul_of_pair_size {G : Type*} [Group G] (hnoinv : NoInvoluti
   have hτdiff : ∀ a b : G, (τ a)⁻¹ * τ b = a⁻¹ * b ∨ (τ a)⁻¹ * τ b = b⁻¹ * a := by
     intro a b
     have heq : (τ a)⁻¹ * τ b = (σ a)⁻¹ * σ b := by
-      simp [τ, mul_assoc]
+      simp only [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left, τ]
     rw [heq]
     simpa [mul_inv_rev] using hσ a b
   have hτself : ∀ x : G, τ x = x ∨ τ x = x⁻¹ := by
@@ -98,20 +98,20 @@ private theorem left_mul_of_pair_size {G : Type*} [Group G] (hnoinv : NoInvoluti
         exact hgne (mul_left_cancel heq).symm
       · rw [hh, hginv] at heq
         apply h1
-        calc g * h⁻¹ = g * (h⁻¹ * g⁻¹) * g := by simp [mul_assoc]
+        calc g * h⁻¹ = g * (h⁻¹ * g⁻¹) * g := by simp only [mul_assoc, inv_mul_cancel, mul_one]
           _ = g * (g⁻¹ * h) * g := by rw [heq]
-          _ = h * g := by simp
+          _ = h * g := by simp only [mul_inv_cancel_left]
     · rcases hτdiff h g with heq | heq
       · rw [hh, hginv, inv_inv] at heq
         apply h2
-        calc h * h = h * (h * g⁻¹) * g := by simp [mul_assoc]
+        calc h * h = h * (h * g⁻¹) * g := by simp only [mul_assoc, inv_mul_cancel, mul_one]
           _ = h * (h⁻¹ * g) * g := by rw [heq]
-          _ = g * g := by simp
+          _ = g * g := by simp only [mul_inv_cancel_left]
       · rw [hh, hginv, inv_inv] at heq
         apply h3
-        calc h * g = g * (g⁻¹ * h) * g := by simp
+        calc h * g = g * (g⁻¹ * h) * g := by simp only [mul_inv_cancel_left]
           _ = g * (h * g⁻¹) * g := by rw [← heq]
-          _ = g * h := by simp [mul_assoc]
+          _ = g * h := by simp only [mul_assoc, inv_mul_cancel, mul_one]
   intro g
   have hg := hτid g
   dsimp only [τ] at hg
@@ -223,12 +223,13 @@ private theorem add_pair_step (D : ActionData) (st : D.SeedState) {g : D.G}
     · exact st.ne_one c ha
     · intro h
       apply st.ne_one a ha
-      calc a = g * (g⁻¹ * a * g) * g⁻¹ := by simp [mul_assoc]
+      calc a = g * (g⁻¹ * a * g) * g⁻¹ := by simp only [mul_assoc, mul_inv_cancel_left,
+          mul_inv_cancel, mul_one]
         _ = g * 1 * g⁻¹ := by rw [h]
-        _ = 1 := by simp
+        _ = 1 := by simp only [mul_one, mul_inv_cancel]
     · intro h
       have heq : a = g := by
-        calc a = g * (g⁻¹ * a) := by simp
+        calc a = g * (g⁻¹ * a) := by simp only [mul_inv_cancel_left]
           _ = g * 1 := by rw [h]
           _ = g := mul_one g
       exact hgA (heq ▸ ha)
@@ -322,7 +323,7 @@ private theorem seedState_add_pair (D : ActionData) (st : D.SeedState) {g : D.G}
   · refine ⟨g • x, ?_, ?_⟩
     · simp only [Finset.mem_filter, st', S', Finset.mem_insert, inv_smul_smul, true_or, or_true,
         and_self]
-    · simp [hgxS]
+    · simp only [Finset.mem_filter, hgxS, inv_smul_smul, false_and, not_false_eq_true]
   · intro y hy
     simp only [Finset.mem_filter] at hy ⊢
     exact ⟨hext.1 hy.1, hext.1 hy.2⟩
@@ -605,7 +606,7 @@ private theorem exists_rigidSeed (D : ActionData) : Nonempty D.RigidSeed := by
     cases hm0 : m with
     | zero =>
       rw [hm0] at hm
-      simp [seq, init] at hm
+      simp only [Nat.rec_zero, Finset.notMem_empty, seq, init] at hm
     | succ k =>
       have hnot : g ∉ (seq k).A := Nat.find_min hex (by omega)
       have hin : g ∈ (seq (k + 1)).A := hm0 ▸ hm
@@ -726,7 +727,7 @@ private theorem rigid_of_block_perm (D : ActionData) (R : D.RigidSeed) (f : D.X 
   have hσ_diff : ∀ a b : D.G, (σ a)⁻¹ * σ b = a⁻¹ * b ∨ (σ a)⁻¹ * σ b = (a⁻¹ * b)⁻¹ := by
     intro a b
     by_cases hab : a = b
-    · subst hab; left; simp
+    · subst hab; left; simp only [inv_mul_cancel]
     · have hab1 : a⁻¹ * b ≠ 1 := by
         intro h; exact hab (eq_of_inv_mul_eq_one h)
       have hσab : σ a ≠ σ b := by
@@ -1070,7 +1071,8 @@ private theorem bn_homeo_eq_action (D : ActionData) (R : D.RigidSeed) (e : D.BN 
           intro hcovJ
           have heq : (⋃ h ∈ insert a s, BN.block D (R := R) h) =
               BN.block D (R := R) a ∪ ⋃ h ∈ s, BN.block D (R := R) h := by
-            ext z; simp
+            ext z; simp only [Finset.mem_insert, iUnion_iUnion_eq_or_left, mem_union, mem_iUnion,
+                exists_prop]
           rw [heq] at hcovJ
           have hc1 : IsClosed (BN.block D (R := R) a) := D.bn_block_closed R a
           have hc2 : IsClosed (⋃ h ∈ s, BN.block D (R := R) h) :=
@@ -1549,7 +1551,7 @@ private def buAct (D : ActionData) (R : D.RigidSeed) (g : D.G) : D.BU R ≃ₜ D
     intro U hU
     have htr : ∀ a : D.G, BU.trace D (R := R) a ((fun x : D.BU R ↦ (⟨g • x.val⟩ : D.BU R)) ⁻¹' U) =
         BU.trace D (R := R) (g * a) U := by
-      intro a; ext s; simp [BU.trace, mul_smul]
+      intro a; ext s; simp only [BU.trace, mem_preimage, mem_ofPred_eq, mul_smul]
     refine ⟨?_, fun a x hx ha ↦ ?_⟩
     · rintro ⟨x, hx⟩
       have hinj : Injective (fun a : D.G ↦ g * a) := fun _ _ h ↦ mul_left_cancel h
@@ -1566,7 +1568,7 @@ private def buAct (D : ActionData) (R : D.RigidSeed) (g : D.G) : D.BU R ≃ₜ D
     have htr : ∀ a : D.G,
         BU.trace D (R := R) a ((fun x : D.BU R ↦ (⟨g⁻¹ • x.val⟩ : D.BU R)) ⁻¹' U) =
         BU.trace D (R := R) (g⁻¹ * a) U := by
-      intro a; ext s; simp [BU.trace, mul_smul]
+      intro a; ext s; simp only [BU.trace, mem_preimage, mem_ofPred_eq, mul_smul]
     refine ⟨?_, fun a x hx ha ↦ ?_⟩
     · rintro ⟨x, hx⟩
       have hinj : Injective (fun a : D.G ↦ g⁻¹ * a) := fun _ _ h ↦ mul_left_cancel h
@@ -1829,7 +1831,7 @@ private theorem bn_not_abelian (D : ActionData) (R : D.RigidSeed)
 private theorem bnAct_iterate (D : ActionData) (R : D.RigidSeed) (g : D.G) (n : ℕ) (x : D.BN R) :
     ((D.bnAct R g : D.BN R → D.BN R)^[n]) x = ⟨(g ^ n) • x.val⟩ := by
   induction n with
-  | zero => simp
+  | zero => simp only [iterate_zero, id_eq, pow_zero, one_smul]
   | succ n ih =>
     rw [Function.iterate_succ_apply', ih, pow_succ', mul_smul]
     rfl
@@ -1945,7 +1947,7 @@ private theorem bu_not_abelian (D : ActionData) (R : D.RigidSeed)
 private theorem buAct_iterate (D : ActionData) (R : D.RigidSeed) (g : D.G) (n : ℕ) (x : D.BU R) :
     ((D.buAct R g : D.BU R → D.BU R)^[n]) x = ⟨(g ^ n) • x.val⟩ := by
   induction n with
-  | zero => simp
+  | zero => simp only [iterate_zero, id_eq, pow_zero, one_smul]
   | succ n ih =>
     rw [Function.iterate_succ_apply', ih, pow_succ', mul_smul]
     rfl
@@ -2132,8 +2134,8 @@ private theorem gl_torsion_f2Bar (n : ℕ) (A : GL (Fin n) F2Bar) :
       intro i j
       change (1 : Matrix (Fin n) (Fin n) F2Bar) i j ∈ R
       by_cases hij : i = j
-      · subst hij; simp
-      · simp [hij]
+      · subst hij; simp only [Matrix.one_apply_eq, one_mem]
+      · simp only [ne_eq, hij, not_false_eq_true, Matrix.one_apply_ne, zero_mem]
     | succ m ih =>
       intro i j
       have hmul : (A ^ (m + 1)).val i j = ∑ k : Fin n, (A ^ m).val i k * A.val k j := by
@@ -2194,7 +2196,8 @@ private instance : Group DInf where
 
 private instance : MulAction DInf ℤ where
   smul a x := (if a.flip then -x else x) + a.shift
-  one_smul x := by change (if false then -x else x) + 0 = x; simp
+  one_smul x := by change (if false then -x else x) + 0 = x; simp only [Bool.false_eq_true,
+      ↓reduceIte, add_zero]
   mul_smul a b x := by
     cases a with | mk sa fa =>
     cases b with | mk sb fb =>
@@ -2327,7 +2330,7 @@ private instance : Group AffF2 where
 
 private instance : MulAction AffF2 F2Bar where
   smul a x := (a.lin : F2Bar) * x + a.trans
-  one_smul x := by change (1 : F2Bar) * x + 0 = x; simp
+  one_smul x := by change (1 : F2Bar) * x + 0 = x; simp only [one_mul, add_zero]
   mul_smul a b x := by
     change ((a.lin * b.lin : F2Barˣ) : F2Bar) * x +
       ((a.lin : F2Bar) * b.trans + a.trans) =
@@ -2509,10 +2512,11 @@ private theorem mobiusFun_mul {K : Type*} [Field K] (A B : GL (Fin 2) K) (p : Op
     simp only [mobiusFun]
     rw [h00, h10]
     by_cases hB10 : B.val 1 0 = 0
-    · have hB00 : B.val 0 0 ≠ 0 := by intro h; simp [h, hB10] at hdetB
+    · have hB00 : B.val 0 0 ≠ 0 := by intro h; simp only [Fin.isValue, h, zero_mul, hB10, mul_zero,
+        sub_self, ne_eq, not_true_eq_false] at hdetB
       simp only [hB10, mul_zero, add_zero, ↓reduceIte]
       by_cases hA10 : A.val 1 0 = 0
-      · simp [hA10, hB10]
+      · simp only [Fin.isValue, hA10, zero_mul, hB10, mul_zero, add_zero, ↓reduceIte]
       · have hprod : A.val 1 0 * B.val 0 0 ≠ 0 := mul_ne_zero hA10 hB00
         simp only [hB10, mul_zero, add_zero, hprod, hA10, ↓reduceIte, Option.some.injEq]
         field_simp
@@ -2521,7 +2525,7 @@ private theorem mobiusFun_mul {K : Type*} [Field K] (A B : GL (Fin 2) K) (p : Op
       have hden_eq : A.val 1 0 * B.val 0 0 + A.val 1 1 * B.val 1 0 = den * B.val 1 0 := by
         dsimp [den]; rw [add_mul, mul_assoc, div_mul_cancel₀ _ hB10]
       by_cases hden0 : den = 0
-      · simp [hden_eq, hden0]
+      · simp only [Fin.isValue, hden_eq, hden0, zero_mul, ↓reduceIte]
       · have hne : A.val 1 0 * B.val 0 0 + A.val 1 1 * B.val 1 0 ≠ 0 := by
           rw [hden_eq]; exact mul_ne_zero hden0 hB10
         simp only [hne, hden0, ↓reduceIte, Option.some.injEq]
@@ -2551,7 +2555,7 @@ private theorem mobiusFun_mul {K : Type*} [Field K] (A B : GL (Fin 2) K) (p : Op
       simp only [hdenB, ↓reduceIte]
       rw [hdenAB, hnumAB]
       by_cases hA10 : A.val 1 0 = 0
-      · simp [hA10]
+      · simp only [Fin.isValue, hA10, zero_mul, ↓reduceIte]
       · simp only [mul_ne_zero hA10 hnumB, hA10, ↓reduceIte, Option.some.injEq]
         field_simp
     · simp only [hdenB, ↓reduceIte]
@@ -2569,7 +2573,7 @@ private theorem mobiusFun_mul {K : Type*} [Field K] (A B : GL (Fin 2) K) (p : Op
           rw [add_mul, mul_assoc, div_mul_cancel₀ _ hdenB]
         rw [hstep]; dsimp [numB, denB]; ring
       by_cases hdenA : denA = 0
-      · simp [hden_eq, hdenA]
+      · simp only [Fin.isValue, hden_eq, hdenA, zero_mul, ↓reduceIte]
       · have hne : (A.val 1 0 * B.val 0 0 + A.val 1 1 * B.val 1 0) * x +
             (A.val 1 0 * B.val 0 1 + A.val 1 1 * B.val 1 1) ≠ 0 := by
           rw [hden_eq]; exact mul_ne_zero hdenA hdenB
@@ -2633,7 +2637,8 @@ private theorem pgl2_fix_finite {K : Type*} [Field K] (g : PGL2 K) (hg : g ≠ 1
     have h11 : A.val 1 1 ≠ 0 := by
       have hd := (Matrix.isUnit_det_of_invertible A.val).ne_zero
       rw [Matrix.det_fin_two] at hd
-      intro h0; simp [h10, h00, h0] at hd
+      intro h0; simp only [Fin.isValue, h00, h0, mul_zero, h10, sub_self, ne_eq,
+          not_true_eq_false] at hd
     apply hne
     apply Equiv.ext
     intro p
@@ -2677,7 +2682,7 @@ private theorem pgl2_fix_finite {K : Type*} [Field K] (g : PGL2 K) (hg : g ≠ 1
     rw [Finset.mem_coe, Multiset.mem_toFinset, Polynomial.mem_roots hpoly0, Polynomial.IsRoot.def]
     simp only [mobiusFun] at hp'
     by_cases hden : A.val 1 0 * x + A.val 1 1 = 0
-    · simp [hden] at hp'
+    · simp only [Fin.isValue, hden, ↓reduceIte, reduceCtorEq] at hp'
     · simp only [hden, ↓reduceIte, Option.some.injEq] at hp'
       have hmul : (A.val 0 0 * x + A.val 0 1) = x * (A.val 1 0 * x + A.val 1 1) :=
         (div_eq_iff hden).mp hp'
@@ -2739,14 +2744,14 @@ private theorem pgl2_noInvAut {K : Type*} [Field K] [Infinite K] : NoInvolutionA
         intro p
         rw [hs_app]
         cases p with
-        | none => simp
+        | none => simp only [reduceCtorEq, or_false]
         | some x =>
           simp only [Option.some.injEq, reduceCtorEq, false_or]
           constructor
           · intro hx
             have : (lam - 1) * x = 0 := by linear_combination hx
             exact (mul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr hlam1)
-          · rintro rfl; simp
+          · rintro rfl; simp only [mul_zero]
       have hmap0inf : ∀ p : Option K, (p = none ∨ p = some 0) →
           g.val p = none ∨ g.val p = some 0 := by
         intro p hp
@@ -2764,21 +2769,25 @@ private theorem pgl2_noInvAut {K : Type*} [Field K] [Infinite K] : NoInvolutionA
       rcases hinf_or with hinf_inf | hinf_0
       · have h0_0 : g.val (some 0) = some 0 :=
           h0_or.resolve_left fun h ↦ by
-            have := g.val.injective (h.trans hinf_inf.symm); simp at this
+            have := g.val.injective (h.trans hinf_inf.symm); simp only [reduceCtorEq] at this
         rw [hmob] at hinf_inf h0_0
         have h10 : A.val 1 0 = 0 := by
-          by_contra h10; simp [mobiusFun, h10] at hinf_inf
+          by_contra h10; simp only [mobiusFun, Fin.isValue, h10, ↓reduceIte,
+              reduceCtorEq] at hinf_inf
         have h11 : A.val 1 1 ≠ 0 := by
-          intro h0; simp [h10, h0] at hdet
+          intro h0; simp only [Fin.isValue, h0, mul_zero, h10, sub_self, ne_eq,
+              not_true_eq_false] at hdet
         have h01 : A.val 0 1 = 0 := by
           have : A.val 0 1 / A.val 1 1 = 0 := by simpa [mobiusFun, h10, h11] using h0_0
           exact (div_eq_zero_iff.mp this).resolve_right h11
         have h00 : A.val 0 0 ≠ 0 := by
-          intro h0; simp [h10, h0] at hdet
+          intro h0; simp only [Fin.isValue, h0, zero_mul, h10, mul_zero, sub_self, ne_eq,
+              not_true_eq_false] at hdet
         have hcomm1 := congrArg (fun k : PGL2 K ↦ k.val (some 1)) hc1
         change h1.val (g.val (some 1)) = g.val (h1.val (some 1)) at hcomm1
         have hg1 : g.val (some 1) = some (A.val 0 0 / A.val 1 1) := by
-          rw [hmob]; simp [mobiusFun, h10, h11, h01]
+          rw [hmob]; simp only [mobiusFun, Fin.isValue, h10, mul_one, zero_add, h11, ↓reduceIte,
+              h01, add_zero]
         have hh11 : h1.val (some 1) = some 1 := by
           simp [h1, A1, mkGL2, mobiusHom, mobiusFun]
         rw [hg1, hh11, hg1] at hcomm1
@@ -2793,7 +2802,7 @@ private theorem pgl2_noInvAut {K : Type*} [Field K] [Infinite K] : NoInvolutionA
           apply Subtype.ext; apply Equiv.ext; intro p
           change g.val (g.val p) = p
           cases p with
-          | none => simp [hmob, mobiusFun, h10]
+          | none => simp only [hmob, mobiusFun, Fin.isValue, h10, ↓reduceIte]
           | some x =>
             simp only [hmob, mobiusFun, h10, h11, h01, zero_mul, zero_add, add_zero, ↓reduceIte,
               Option.some.injEq]
@@ -2803,23 +2812,28 @@ private theorem pgl2_noInvAut {K : Type*} [Field K] [Infinite K] : NoInvolutionA
         exact hne (eq_inv_of_mul_eq_one_left hg2)
       · have h0_inf : g.val (some 0) = none :=
           h0_or.resolve_right fun h ↦ by
-            have := g.val.injective (h.trans hinf_0.symm); simp at this
+            have := g.val.injective (h.trans hinf_0.symm); simp only [reduceCtorEq] at this
         rw [hmob] at hinf_0 h0_inf
-        have h10 : A.val 1 0 ≠ 0 := by intro h; simp [mobiusFun, h] at hinf_0
+        have h10 : A.val 1 0 ≠ 0 := by intro h; simp only [mobiusFun, Fin.isValue, h, ↓reduceIte,
+            reduceCtorEq] at hinf_0
         have h00 : A.val 0 0 = 0 := by
           have : A.val 0 0 / A.val 1 0 = 0 := by simpa [mobiusFun, h10] using hinf_0
           exact (div_eq_zero_iff.mp this).resolve_right h10
         have h11 : A.val 1 1 = 0 := by
-          by_contra h11; simp [mobiusFun, h11] at h0_inf
-        have h01 : A.val 0 1 ≠ 0 := by intro h; simp [h00, h] at hdet
+          by_contra h11; simp only [mobiusFun, Fin.isValue, mul_zero, zero_add, h11, ↓reduceIte,
+              reduceCtorEq] at h0_inf
+        have h01 : A.val 0 1 ≠ 0 := by intro h; simp only [Fin.isValue, h00, zero_mul, h, sub_self,
+            ne_eq, not_true_eq_false] at hdet
         have hg2 : g * g = 1 := by
           apply Subtype.ext; apply Equiv.ext; intro p
           change g.val (g.val p) = p
           cases p with
-          | none => simp [hmob, mobiusFun, h10, h00, h11]
+          | none => simp only [hmob, mobiusFun, Fin.isValue, h10, ↓reduceIte, h00, zero_div,
+              mul_zero, h11, add_zero]
           | some x =>
             by_cases hx : x = 0
-            · simp [hmob, mobiusFun, h10, h00, h11, hx]
+            · simp only [hx, hmob, mobiusFun, Fin.isValue, mul_zero, h11, add_zero, ↓reduceIte,
+                h10, h00, zero_div]
             · have hmul : A.val 1 0 * x ≠ 0 := mul_ne_zero h10 hx
               have hval : A.val 1 0 * (A.val 0 1 / (A.val 1 0 * x)) ≠ 0 :=
                 mul_ne_zero h10 (div_ne_zero h01 hmul)
@@ -2892,7 +2906,7 @@ private theorem pgl2_hfpp {K : Type*} [Field K] [IsAlgClosed K] (g : PGL2 K) :
   by_cases hv1 : v 1 = 0
   · have hv0' : v 0 ≠ 0 := fun h ↦ hv0 (by ext i; fin_cases i <;> assumption)
     have h10 : A.val 1 0 = 0 := by
-      simp [hv1] at h1
+      simp only [Fin.isValue, hv1, mul_zero, add_zero, mul_eq_zero] at h1
       exact h1.resolve_right hv0'
     refine ⟨none, ?_⟩
     rw [← hA]
@@ -2986,7 +3000,8 @@ private theorem pgl2_qBar_not_torsion :
   have hpow : ∀ n : ℕ, (g ^ n).val (some 0) = some (n : QBar) := by
     intro n
     induction n with
-    | zero => simp
+    | zero => simp only [pow_zero, OneMemClass.coe_one, Equiv.Perm.coe_one, id_eq,
+        CharP.cast_eq_zero]
     | succ n ih =>
       rw [pow_succ']
       change g.val ((g ^ n).val (some 0)) = some ((n + 1 : ℕ) : QBar)
@@ -3079,7 +3094,7 @@ private theorem pgl2Prod_not_s2h {K : Type} [Field K] [Countable K] [Infinite K]
   have hf1 : g.1.val none = none := congrArg Prod.fst h1
   have hf2 : g.1.val none = some 0 := congrArg Prod.fst h2
   have := hf1.symm.trans hf2
-  simp at this
+  simp only [reduceCtorEq] at this
 
 /-! #### Family 5: `PGL₃(K) ↷ Fl(K)` (`TBE-OP-6395`, `TBE-OP-6429`) -/
 
@@ -3151,9 +3166,11 @@ private theorem normVec_smul {K : Type} [Field K] {c : K} (hc : c ≠ 0) (v : Fi
 
 private theorem normVec_eq_self {K : Type} [Field K] (p : P2 K) : normVec p.val = p.val := by
   rcases p.norm with h0 | ⟨h0, h1⟩ | ⟨h0, h1, h2⟩
-  · simp [normVec, h0]
+  · simp only [normVec, Fin.isValue, h0, ne_eq, one_ne_zero, not_false_eq_true, ↓reduceIte,
+      inv_one, one_smul]
   · simp [normVec, h0, h1]
-  · simp [normVec, h0, h1, h2]
+  · simp only [normVec, Fin.isValue, h0, ne_eq, not_true_eq_false, ↓reduceIte, h1, h2, inv_one,
+      one_smul]
 
 private noncomputable def mkP2 {K : Type} [Field K] {v : Fin 3 → K} (hv : v ≠ 0) : P2 K :=
   ⟨normVec v, normVec_norm hv⟩
@@ -3444,9 +3461,10 @@ private theorem pgl3_fix_curve_finite {K : Type} [Field K] (g : PGL3 K) (hg : g 
   have hAV : A.val * Vᵀ = (l4 • (1 : Matrix (Fin 3) (Fin 3) K)) * Vᵀ := by
     ext i j
     have hj : (A.val * Vᵀ) i j = A.val.mulVec (V j) i := by
-      simp [Matrix.mul_apply, Matrix.mulVec, dotProduct]
+      simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.mulVec, dotProduct]
     have hj2 : ((l4 • (1 : Matrix (Fin 3) (Fin 3) K)) * Vᵀ) i j = l4 * V j i := by
-      simp
+      simp only [Algebra.smul_mul_assoc, one_mul, Matrix.smul_apply, Matrix.transpose_apply,
+          smul_eq_mul]
     rw [hj, hj2]
     fin_cases j
     · change A.val.mulVec (p x1) i = l4 * p x1 i
@@ -3586,7 +3604,8 @@ private theorem pgl3_noInvAut {K : Type} [Field K] [Infinite K] : NoInvolutionAu
         have hrow2 : ∃ j : Fin 3, A.val 2 j ≠ 0 := by
           by_contra hall; push Not at hall
           have hdet0 : A.val.det = 0 := by
-            rw [Matrix.det_fin_three]; simp [hall 0, hall 1, hall 2]
+            rw [Matrix.det_fin_three]; simp only [Fin.isValue, hall 2, mul_zero, hall 1, sub_self,
+                hall 0, add_zero]
           exact (Matrix.isUnit_det_of_invertible A.val).ne_zero hdet0
         obtain ⟨j0, hj0⟩ := hrow2
         have hc1' : c = 1 := by
@@ -3845,7 +3864,7 @@ private theorem pgl3_hfpp {K : Type} [Field K] [IsAlgClosed K] (g : PGL3 K) :
     { carrier := {w | dotProduct v w = 0}
       add_mem' := fun {x y} hx hy ↦ by
         change dotProduct v (x + y) = 0; rw [dotProduct_add, hx, hy, add_zero]
-      zero_mem' := by change dotProduct v 0 = 0; simp
+      zero_mem' := by change dotProduct v 0 = 0; simp only [dotProduct_zero]
       smul_mem' := fun a {x} hx ↦ by
         change dotProduct v (a • x) = 0; rw [dotProduct_smul, hx, smul_zero] }
   have hWnt : Nontrivial W := by

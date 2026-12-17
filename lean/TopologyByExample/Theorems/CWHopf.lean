@@ -59,15 +59,15 @@ def tensorH : V (A.B × B.B) →ₗ[𝕜] V (A.B × B.B) :=
 theorem tensorH_tens (x : V A.B) (y : V B.B) :
     tensorH p q (tens x y) = tens (p.h x) y + tens (sign A (p.R.app x)) (q.h y) := by
   induction x using lin with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb, add_add_add_comm]
-  | smul r a ha => simp [ha, smul_add]
+  | zero => simp only [map_zero, LinearMap.zero_apply, add_zero]
+  | add a b ha hb => simp only [map_add, LinearMap.add_apply, ha, hb, add_add_add_comm]
+  | smul r a ha => simp only [map_smul, LinearMap.smul_apply, ha, smul_add]
   | basis i =>
     induction y using lin with
-    | zero => simp
-    | add a b ha hb => simp [ha, hb, add_add_add_comm]
-    | smul r a ha => simp [ha, smul_add]
-    | basis j => simp [tensorH]
+    | zero => simp only [map_zero, add_zero]
+    | add a b ha hb => simp only [map_add, ha, hb, add_add_add_comm]
+    | smul r a ha => simp only [map_smul, ha, smul_add]
+    | basis j => simp only [tensorH, tens_e, extend_e]
 
 theorem tensorH_mem {n : ℕ} {x : V (A.B × B.B)} (hx : x ∈ G (tensor A B).g n) :
     tensorH p q x ∈ G (tensor A B).g (n + 1) := by
@@ -88,7 +88,7 @@ theorem tensorH_mem {n : ℕ} {x : V (A.B × B.B)} (hx : x ∈ G (tensor A B).g 
 theorem tensorH_d (x : V (A.B × B.B)) : (tensor A B).d (tensorH p q x) +
     tensorH p q ((tensor A B).d x) = x - (tmap p.R q.R).app x := by
   induction x using lin with
-  | zero => simp
+  | zero => simp only [map_zero, add_zero, sub_self]
   | add _ _ ha hb =>
     simp only [map_add]
     rw [add_add_add_comm, ha, hb]
@@ -98,11 +98,11 @@ theorem tensorH_d (x : V (A.B × B.B)) : (tensor A B).d (tensorH p q x) +
     obtain ⟨i, j⟩ := z
     have hh : sign A (p.h (e i)) = -p.h (sign A (e i)) := by
       rw [sign_mem A (p.hg (e_mem _ _)), sign_e, map_smul, pow_succ]
-      simp
+      simp only [mul_neg, mul_one, neg_smul]
     have hs : sign A (sign A (p.R.app (e i))) = p.R.app (e i) := by
       rw [sign_mem A (p.R.g (e_mem _ _)), map_smul, sign_mem A (p.R.g (e_mem _ _)),
         smul_smul, ← mul_pow]
-      simp
+      simp only [mul_neg, mul_one, neg_neg, one_pow, one_smul]
     have hz : A.d (sign A (p.R.app (e i))) = 0 := by
       rw [sign_mem A (p.R.g (e_mem _ _)), map_smul, p.closed, smul_zero]
     rw [← tens_e, tensorH_tens, map_add, d_tens, d_tens, d_tens, map_add,
@@ -118,13 +118,13 @@ def tensor : Retraction (Hopf.tensor A B) where
   closed := by
     intro x
     induction x using lin with
-    | zero => simp
-    | add a b ha hb => simp [ha, hb]
-    | smul r a ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add a b ha hb => simp only [map_add, ha, hb, add_zero]
+    | smul r a ha => simp only [map_smul, ha, smul_zero]
     | basis z =>
       obtain ⟨i, j⟩ := z
       rw [← tens_e, tmap_tens, d_tens, p.closed, q.closed]
-      simp
+      simp only [map_zero, LinearMap.zero_apply, add_zero]
   h := tensorH p q
   hg := tensorH_mem p q
   dh := tensorH_d p q
@@ -137,19 +137,19 @@ theorem collapse (idemp : ∀ y, p.R.app (p.R.app y) = p.R.app y)
     obtain ⟨y, _, hy⟩ := ha n z hz hc
     rw [← hy, ← p.R.d, p.closed]
   induction x using lin with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb, add_smul]
-  | smul r a ha => simp [ha, mul_smul]
+  | zero => simp only [map_zero, zero_smul]
+  | add a b ha hb => simp only [map_add, ha, hb, add_smul]
+  | smul r a ha => simp only [map_smul, ha, smul_eq_mul, mul_smul]
   | basis i =>
     by_cases hi : A.g i = 0
     · have h := vanish (Submodule.sub_mem (G A.g 0)
         (hi ▸ e_mem A.g i) (ha0 ▸ e_mem A.g a))
         ⟨by rw [map_sub, A.dz i hi, A.dz a ha0, sub_zero], by simp [hi, ha0]⟩
       rw [map_sub, sub_eq_zero] at h
-      simp [hi, h]
+      simp only [h, aug_e, hi, ↓reduceIte, one_smul]
     have h := vanish (p.R.g (e_mem _ i)) ⟨p.closed _, by rw [p.R.a]; simp [hi]⟩
     rw [idemp] at h
-    simp [hi, h]
+    simp only [h, aug_e, hi, ↓reduceIte, zero_smul]
 
 end Retraction
 
@@ -157,9 +157,9 @@ variable {X : Type u} [TopologicalSpace X]
 
 theorem Split.idempotent (s : Split X) (y : V (SX X)) : s.P (s.P y) = s.P y := by
   induction y using lin with
-  | zero => simp
-  | add _ _ ha hb => simp [ha, hb]
-  | smul _ _ ha => simp [ha]
+  | zero => simp only [map_zero]
+  | add _ _ ha hb => simp only [map_add, ha, hb]
+  | smul _ _ ha => simp only [map_smul, ha]
   | basis z =>
     obtain ⟨n, t⟩ := z
     rw [← incl_e, s.P_incl, s.P_incl, s.pi]
@@ -177,9 +177,9 @@ theorem tensor_sing_acyclic (X Y : Type u) [TopologicalSpace X] [TopologicalSpac
   have he (z : V (SX X × SX Y)) : r.R.app z =
       aug (tensor (sing X) (sing Y)).g z • tens (p.P (e a)) (q.P (e b)) := by
     induction z using lin with
-    | zero => simp
-    | add _ _ ha hb => simp [ha, hb, add_smul]
-    | smul _ _ ha => simp [ha, mul_smul]
+    | zero => simp only [map_zero, zero_smul]
+    | add _ _ ha hb => simp only [map_add, ha, hb, add_smul]
+    | smul _ _ ha => simp only [map_smul, ha, smul_eq_mul, mul_smul]
     | basis z =>
       obtain ⟨i, j⟩ := z
       change (tmap p.retraction.R q.retraction.R).app _ = _
@@ -232,7 +232,8 @@ def capR (f : V J →ₗ[𝕜] 𝕜) : V (I × J) →ₗ[𝕜] V I :=
 
 @[simp]
 theorem cap_tens (f : V I →ₗ[𝕜] 𝕜) (x : V I) (y : V J) :
-    cap f (tens x y) = f x • y := by simp [cap]
+    cap f (tens x y) = f x • y := by simp only [cap, lift_tens, LinearMap.coe_smulRight,
+        LinearMap.smul_apply, LinearMap.id_coe, id_eq]
 
 @[simp]
 theorem capR_tens (f : V J →ₗ[𝕜] 𝕜) (x : V I) (y : V J) :
@@ -240,9 +241,9 @@ theorem capR_tens (f : V J →ₗ[𝕜] 𝕜) (x : V I) (y : V J) :
 
 private theorem aug_sign (A : Chains.{u}) (x : V A.B) : aug A.g (sign A x) = aug A.g x := by
   induction x using lin with
-  | zero => simp
-  | add _ _ ha hb => simp [ha, hb]
-  | smul _ _ ha => simp [ha]
+  | zero => simp only [map_zero]
+  | add _ _ ha hb => simp only [map_add, ha, hb]
+  | smul _ _ ha => simp only [map_smul, ha, smul_eq_mul]
   | basis i =>
     rw [sign_e, map_smul, aug_e]
     split <;> simp_all
@@ -255,9 +256,9 @@ def fst (A B : Chains.{u}) : Morphism (tensor A B) A where
   app := capR (aug B.g)
   d x := by
     induction x using lin with
-    | zero => simp
-    | add _ _ ha hb => simp [ha, hb]
-    | smul _ _ ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add _ _ ha hb => simp only [map_add, ha, hb]
+    | smul _ _ ha => simp only [map_smul, ha]
     | basis p =>
       obtain ⟨i, j⟩ := p
       rw [← tens_e, d_tens, map_add, capR_tens, capR_tens, capR_tens, B.ad]
@@ -277,12 +278,12 @@ def fst (A B : Chains.{u}) : Morphism (tensor A B) A where
         simp only [h, add_zero] at hz
         rw [one_smul, ← hz]
         exact e_mem _ _
-      · simp
+      · simp only [zero_smul, zero_mem]
   a x := by
     induction x using lin with
-    | zero => simp
-    | add _ _ ha hb => simp [ha, hb]
-    | smul _ _ ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add _ _ ha hb => simp only [map_add, ha, hb]
+    | smul _ _ ha => simp only [map_smul, ha, smul_eq_mul]
     | basis p =>
       obtain ⟨i, j⟩ := p
       rw [← tens_e, aug_tens, capR_tens, map_smul, smul_eq_mul, mul_comm]
@@ -290,9 +291,9 @@ def fst (A B : Chains.{u}) : Morphism (tensor A B) A where
 theorem fst_map {A B C D : Chains.{u}} (f : Morphism A C) (g : Morphism B D) (x) :
     capR (aug D.g) ((tmap f g).app x) = f.app (capR (aug B.g) x) := by
     induction x using lin with
-    | zero => simp
-    | add _ _ ha hb => simp [ha, hb]
-    | smul _ _ ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add _ _ ha hb => simp only [map_add, ha, hb]
+    | smul _ _ ha => simp only [map_smul, ha]
     | basis p =>
       obtain ⟨i, j⟩ := p
       rw [← tens_e, tmap_tens, capR_tens, capR_tens, g.a, map_smul]
@@ -307,9 +308,9 @@ def snd (A B : Chains.{u}) : Morphism (tensor A B) B where
   app := cap (aug A.g)
   d x := by
     induction x using lin with
-    | zero => simp
-    | add _ _ ha hb => simp [ha, hb]
-    | smul _ _ ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add _ _ ha hb => simp only [map_add, ha, hb]
+    | smul _ _ ha => simp only [map_smul, ha]
     | basis p =>
       obtain ⟨i, j⟩ := p
       rw [← tens_e, d_tens, map_add, cap_tens, cap_tens, cap_tens, A.ad, aug_sign]
@@ -329,12 +330,12 @@ def snd (A B : Chains.{u}) : Morphism (tensor A B) B where
         simp only [h, zero_add] at hz
         rw [one_smul, ← hz]
         exact e_mem _ _
-      · simp
+      · simp only [zero_smul, zero_mem]
   a x := by
     induction x using lin with
-    | zero => simp
-    | add _ _ ha hb => simp [ha, hb]
-    | smul _ _ ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add _ _ ha hb => simp only [map_add, ha, hb]
+    | smul _ _ ha => simp only [map_smul, ha, smul_eq_mul]
     | basis p =>
       obtain ⟨i, j⟩ := p
       rw [← tens_e, aug_tens, cap_tens, map_smul, smul_eq_mul]
@@ -342,9 +343,9 @@ def snd (A B : Chains.{u}) : Morphism (tensor A B) B where
 theorem snd_map {A B C D : Chains.{u}} (f : Morphism A C) (g : Morphism B D) (x) :
     cap (aug C.g) ((tmap f g).app x) = g.app (cap (aug A.g) x) := by
     induction x using lin with
-    | zero => simp
-    | add _ _ ha hb => simp [ha, hb]
-    | smul _ _ ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add _ _ ha hb => simp only [map_add, ha, hb]
+    | smul _ _ ha => simp only [map_smul, ha]
     | basis p =>
       obtain ⟨i, j⟩ := p
       rw [← tens_e, tmap_tens, cap_tens, cap_tens, f.a, map_smul]
@@ -451,9 +452,9 @@ private lemma project_homotopic (s : Split X) (f : C(X, X))
     (hf : f.Homotopic (ContinuousMap.id X)) (x : V (SX X)) :
     s.P ((singMap f).app (s.P x)) = s.P x := by
   induction x using lin with
-  | zero => simp
-  | add _ _ ha hb => simp [ha, hb]
-  | smul _ _ ha => simp [ha]
+  | zero => simp only [map_zero]
+  | add _ _ ha hb => simp only [map_add, ha, hb]
+  | smul _ _ ha => simp only [map_smul, ha]
   | basis i =>
     obtain ⟨n, σ⟩ := i
     rw [← incl_e, s.P_incl, singMap_incl, s.P_incl, s.homotopy _ _ hf, concreteMapChain_id,
@@ -498,7 +499,7 @@ theorem unit_left (s : Split X) (x : V (SX X)) (hx : s.P x = x) :
   rw [hx] at hdx
   have hcy : (tensor (sing X) (sing X)).d (tens one x) = 0 := by
     rw [d_tens, d_one, hdx]
-    simp
+    simp only [map_zero, LinearMap.zero_apply, add_zero]
   obtain ⟨w, hw⟩ := freePair.homologous second_exact (pr₂.comp cross) (projTwo first second)
     (TopCat.of X, TopCat.of X) (x := tens one x) hcy
   let y := cross.app (TopCat.of X, TopCat.of X) (tens one x)
@@ -519,7 +520,7 @@ theorem unit_right (s : Split X) (x : V (SX X)) (hx : s.P x = x) :
   rw [hx] at hdx
   have hcy : (tensor (sing X) (sing X)).d (tens x one) = 0 := by
     rw [d_tens, d_one, hdx]
-    simp
+    simp only [map_zero, LinearMap.zero_apply, add_zero]
   obtain ⟨w, hw⟩ := freePair.homologous first_exact (pr₁.comp cross) (projOne first second)
     (TopCat.of X, TopCat.of X) (x := tens x one) hcy
   let y := cross.app (TopCat.of X, TopCat.of X) (tens x one)
@@ -582,7 +583,8 @@ theorem trace_zero (H : ℕ → Type*) [∀ n, AddCommGroup (H n)] [∀ n, Modul
         LinearMap.id + (-1 : 𝕜) ^ m • (M n ∘ₗ D n) := LinearMap.ext (hhi n)
     dsimp only [f, t, e]
     rw [he, map_add, trace_id, map_smul, smul_eq_mul, trace_comp_comm', pow_add]
-    have hs : (-1 : 𝕜) ^ m * (-1) ^ m = 1 := by rw [← mul_pow]; simp
+    have hs : (-1 : 𝕜) ^ m * (-1) ^ m = 1 := by rw [← mul_pow]; simp only [mul_neg, mul_one,
+        neg_neg, one_pow]
     linear_combination (-1 : 𝕜) ^ n * trace 𝕜 _ (D n ∘ₗ M n) * hs
   have top (n : ℕ) : f (N + n) = 0 := by
     have := hN (N + n) (by omega)
@@ -634,7 +636,7 @@ variable (A B : Chains.{u})
 theorem sign_tens (x : V A.B) (y : V B.B) :
     sign (tensor A B) (tens x y) = tens (sign A x) (sign B y) := by
   induction x using lin with
-  | zero => simp
+  | zero => simp only [map_zero, LinearMap.zero_apply]
   | add x x' hx hx' => simp [hx, hx']
   | smul r x hx => simp [hx]
   | basis i =>
@@ -669,22 +671,22 @@ private theorem interchange {n m : ℕ} {x : V A.B} {y : V B.B}
       simp only [map_smul, LinearMap.smul_apply, hu]
       exact smul_comm _ _ _) (fun j hj ↦ ?_)
   induction a using lin with
-  | zero => simp
+  | zero => simp only [map_zero, LinearMap.zero_apply, smul_zero]
   | add _ _ ha hb => simp only [map_add, LinearMap.add_apply, ha, hb, smul_add]
   | smul _ _ ha => simp only [map_smul, LinearMap.smul_apply, ha]; exact smul_comm _ _ _
   | basis k =>
     induction b using lin with
-    | zero => simp
+    | zero => simp only [tens_e, map_zero, smul_zero]
     | add _ _ ha hb => simp only [map_add, ha, hb, smul_add]
     | smul _ _ ha => simp only [map_smul, ha]; exact smul_comm _ _ _
-    | basis l => simp [braidLinear, hi, hj]
+    | basis l => simp only [braidLinear, tens_e, extend_e, hi, hj]
 
 private theorem interchange_dx {n m : ℕ} {x : V A.B} {y : V B.B}
     (hx : x ∈ G A.g n) (hy : y ∈ G B.g m) (a : V A.B) (b : V B.B) :
     braidLinear A B (tens (tens a (A.d x)) (tens y b)) =
       (-1 : 𝕜) ^ (n * m) • tens (tens a (sign B y)) (tens (A.d x) b) := by
   cases n with
-  | zero => simp [A.d_zero hx]
+  | zero => simp only [A.d_zero hx, map_zero, LinearMap.zero_apply, zero_mul, pow_zero, smul_zero]
   | succ n =>
     rw [interchange A B (A.d_mem hx) hy, sign_mem B hy]
     simp only [Nat.add_sub_cancel, Nat.succ_mul, pow_add, map_smul, LinearMap.smul_apply,
@@ -697,7 +699,7 @@ private theorem interchange_dy {n m : ℕ} {x : V A.B} {y : V B.B}
     braidLinear A B (tens (tens a (sign A x)) (tens (B.d y) b)) =
       (-1 : 𝕜) ^ (n * m) • tens (tens a (B.d y)) (tens x b) := by
   cases m with
-  | zero => simp [B.d_zero hy]
+  | zero => simp only [B.d_zero hy, map_zero, LinearMap.zero_apply, mul_zero, pow_zero, smul_zero]
   | succ m =>
     rw [interchange A B (sign_grading A hx) (B.d_mem hy), sign_mem A hx]
     simp only [Nat.add_sub_cancel, Nat.mul_succ, pow_add, map_smul, LinearMap.smul_apply,
@@ -722,9 +724,9 @@ def braid : Morphism (tensor (tensor A A) (tensor B B)) (tensor (tensor A B) (te
   d := by
     intro z
     induction z using lin with
-    | zero => simp
-    | add _ _ ha hb => simp [ha, hb]
-    | smul _ _ ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add _ _ ha hb => simp only [map_add, ha, hb]
+    | smul _ _ ha => simp only [map_smul, ha]
     | basis p =>
       obtain ⟨⟨i, j⟩, k, l⟩ := p
       simpa only [tens_e] using
@@ -743,16 +745,16 @@ def braid : Morphism (tensor (tensor A A) (tensor B B)) (tensor (tensor A B) (te
   a := by
     intro z
     induction z using lin with
-    | zero => simp
-    | add _ _ ha hb => simp [ha, hb]
-    | smul _ _ ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add _ _ ha hb => simp only [map_add, ha, hb]
+    | smul _ _ ha => simp only [map_smul, ha, smul_eq_mul]
     | basis p =>
       obtain ⟨⟨i, j⟩, k, l⟩ := p
       rw [braidLinear, extend_e, map_smul, aug_e, aug_e]
       simp only [tensorDegree, smul_eq_mul]
       by_cases hj : A.g j = 0
       · simp [hj, and_assoc]
-      · simp [hj]
+      · simp only [Nat.add_eq_zero_iff, hj, false_and, and_false, ↓reduceIte, mul_zero]
 
 theorem braid_tens {n m : ℕ} {x : V A.B} {y : V B.B}
     (hx : x ∈ G A.g n) (hy : y ∈ G B.g m) (a : V A.B) (b : V B.B) :
@@ -818,9 +820,9 @@ theorem braid_natural (f : Morphism A C) (g : Morphism B D) (x) :
     (braid C D).app ((tmap (tmap f f) (tmap g g)).app x) =
       (tmap (tmap f g) (tmap f g)).app ((braid A B).app x) := by
   induction x using lin with
-  | zero => simp
-  | add _ _ ha hb => simp [ha, hb]
-  | smul _ _ ha => simp [ha]
+  | zero => simp only [map_zero]
+  | add _ _ ha hb => simp only [map_add, ha, hb]
+  | smul _ _ ha => simp only [map_smul, ha]
   | basis z =>
     obtain ⟨⟨i, j⟩, k, l⟩ := z
     rw [← tens_e, ← tens_e i j, ← tens_e k l, tmap_tens, tmap_tens, tmap_tens,
@@ -924,9 +926,9 @@ theorem through (f : Morphism A B) (p : Retraction A) (q : Retraction B)
 theorem compose_tmap (f : Morphism B C) (g : Morphism A B) (x) :
     (tmap f f).app ((tmap g g).app x) = (tmap (f.comp g) (f.comp g)).app x := by
   induction x using lin with
-  | zero => simp
-  | add _ _ ha hb => simp [ha, hb]
-  | smul _ _ ha => simp [ha]
+  | zero => simp only [map_zero]
+  | add _ _ ha hb => simp only [map_add, ha, hb]
+  | smul _ _ ha => simp only [map_smul, ha]
   | basis z =>
     obtain ⟨i, j⟩ := z
     rw [← tens_e, tmap_tens, tmap_tens, tmap_tens]
@@ -999,7 +1001,7 @@ theorem compatible {x y : V (SX X)} (hx : s.P x = x) (hy : s.P y = y) :
   have hz : (tensor (sing X) (sing X)).d z = 0 := by
     dsimp only [z]
     rw [d_tens, s.cycle hx, s.cycle hy]
-    simp
+    simp only [map_zero, LinearMap.zero_apply, add_zero]
   have hw : (tensor (tensor (sing X) (sing X)) (tensor (sing X) (sing X))).d w = 0 := by
     dsimp only [w]
     rw [ (tmap (δ X) (δ X)).d, hz, map_zero]
@@ -1056,7 +1058,7 @@ theorem U_mem : s.U ∈ G (sing X).g 0 := s.retraction.R.g one_mem
 theorem mul_U_left (x : V (SX X)) (h : s.P x = x) : s.mul.app (tens s.U x) = x := by
   have hz : (tensor (sing X) (sing X)).d (tens one x) = 0 := by
     rw [d_tens, d_one, s.cycle h]
-    simp
+    simp only [map_zero, LinearMap.zero_apply, add_zero]
   have ht : s.mul.app (tens one x) =
       s.mul.app ((tmap s.retraction.R s.retraction.R).app (tens one x)) :=
     through (μ X) (s.retraction.tensor s.retraction) s.retraction hz
@@ -1068,7 +1070,7 @@ theorem mul_U_left (x : V (SX X)) (h : s.P x = x) : s.mul.app (tens s.U x) = x :
 theorem mul_U_right (x : V (SX X)) (h : s.P x = x) : s.mul.app (tens x s.U) = x := by
   have hz : (tensor (sing X) (sing X)).d (tens x one) = 0 := by
     rw [d_tens, s.cycle h, d_one]
-    simp
+    simp only [map_zero, LinearMap.zero_apply, add_zero]
   have ht : s.mul.app (tens x one) =
       s.mul.app ((tmap s.retraction.R s.retraction.R).app (tens x one)) :=
     through (μ X) (s.retraction.tensor s.retraction) s.retraction hz
@@ -1132,13 +1134,13 @@ theorem primitive {m : ℕ} (hm : 0 < m)
     by_cases hi : (sing X).g i = 0
     · have hj : (sing X).g j ≠ 0 := by omega
       rw [ite_eq_right hj, ite_eq_left hi, s.vertex_eq i hi]
-      simp
+      simp only [zero_smul, map_zero, LinearMap.zero_apply, one_smul, zero_add]
     by_cases hj : (sing X).g j = 0
     · rw [ite_eq_right hi, ite_eq_left hj, s.vertex_eq j hj]
-      simp
+      simp only [one_smul, zero_smul, map_zero, add_zero]
     rw [ite_eq_right hi, ite_eq_right hj,
       hl ((sing X).g i) (by omega) (by omega) _ (e_mem (sing X).g i)]
-    simp
+    simp only [map_zero, LinearMap.zero_apply, smul_zero, zero_smul, add_zero]
   have hs := hsplit _ ((δ X).g hz)
   change s.com.app z = tens (capR a (s.com.app z)) s.U + tens s.U (cap a (s.com.app z)) at hs
   rw [s.first_com hp, s.second_com hp] at hs
@@ -1191,9 +1193,11 @@ theorem euler (h : s.Commutator) {z : ℤ} (hz : HasEulerOver 𝕜 X z) : (z : �
   obtain ⟨m, hm, M, D, hM, hD, he⟩ := h
   let j := fun n ↦ (incl X n).comp (s.i n)
   let k := fun n ↦ (s.p n).comp (proj X n)
-  have kj (n) (x) : k n (j n x) = x := by simp [k, j, s.pi]
+  have kj (n) (x) : k n (j n x) = x := by simp only [LinearMap.coe_comp, Function.comp_apply,
+      proj_incl, s.pi, k, j]
   have mem (n) (x) : j n x ∈ G (sing X).g n := incl_mem X n _
-  have fix (n) (x) : s.P (j n x) = j n x := by simp [j, P_incl, s.pi]
+  have fix (n) (x) : s.P (j n x) = j n x := by simp only [LinearMap.coe_comp, Function.comp_apply,
+      P_incl, s.pi, j]
   have jk (n) (x) (hx : x ∈ G (sing X).g n) (hp : s.P x = x) : j n (k n x) = x := by
     rw [show j n (k n x) = s.P (incl X n (proj X n x)) from (s.P_incl n _).symm,
       incl_proj X n hx, hp]
@@ -1301,9 +1305,9 @@ theorem lower_fixed (u : V (SX X) →ₗ[𝕜] 𝕜) (x) :
   suffices he : ∀ w, s.P (cap u (s.PP.app w)) = cap u (s.PP.app w) from he ((δ X).app x)
   intro w
   induction w using lin with
-  | zero => simp
-  | add _ _ ha hb => simp [ha, hb]
-  | smul _ _ ha => simp [ha]
+  | zero => simp only [map_zero]
+  | add _ _ ha hb => simp only [map_add, ha, hb]
+  | smul _ _ ha => simp only [map_smul, ha]
   | basis p =>
     obtain ⟨i, j⟩ := p
     rw [← tens_e, s.PP_tens, cap_tens, map_smul, s.idempotent]
@@ -1326,7 +1330,7 @@ theorem lower_mem (hu : ∀ p, p ≠ m → ∀ x ∈ G (sing X).g p, u x = 0)
   · exact ⟨Submodule.smul_mem _ _ (by rw [show n - m = (sing X).g j by omega]; exact e_mem _ _),
       fun _ ↦ by omega⟩
   · rw [hu _ hi _ (e_mem _ i), zero_smul]
-    simp
+    simp only [zero_mem, implies_true, and_self]
 
 variable [HSpace X] {z : V (SX X)}
 
@@ -1903,7 +1907,7 @@ theorem cw_compact_hSpace_rationallyAcyclic_contractible [h : RationallyAcyclicS
     obtain ⟨z, he⟩ := cw_compact_hasEuler_all X
     have h1 := (he ℚ).unique HasEulerOver.of_acyclic
     have h0 := euler_cast (ZMod p) (he (ZMod p)) ⟨m + 1, Nat.succ_pos m, hn⟩
-    simp [h1] at h0
+    simp only [h1, Int.cast_one, one_ne_zero] at h0
   have : AsphericalSpace X := asphericalSpace_of_acyclic_simplyConnected
   exact cw_simplyConnected_aspherical_contractible
 
