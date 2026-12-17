@@ -28,6 +28,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0838.missing_projection
   - TopologyByExample.OpenProblems.Solutions.TbeOp0838.exists_incompatible
   - TopologyByExample.OpenProblems.Solutions.TbeOp0838.match_tests
+summary: >-
+  Constructs in ZFC a Tychonoff space $X$ whose function space $C_p(X)$
+  contains no dense zero-dimensional subspace, settling an open problem of
+  Tkachuk.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that there exists a Tychonoff space $X$ whose
   pointwise function space $C_p(X)$ contains no dense zero-dimensional subspace,

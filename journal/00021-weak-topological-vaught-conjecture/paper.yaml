@@ -24,6 +24,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0140.ch_of_weak
   - TopologyByExample.OpenProblems.Solutions.TbeOp0140.model_action
   - TopologyByExample.Forcing.chIndependentOfZFC
+summary: >-
+  Proves in ZFC that the Weak Topological Vaught Conjecture is equivalent to
+  the Continuum Hypothesis ($\mathsf{CH}$), and is therefore independent of
+  ZFC.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that the Weak Topological Vaught Conjecture (WTVC)
   is equivalent to the Continuum Hypothesis ($\mathsf{CH}$), and is therefore

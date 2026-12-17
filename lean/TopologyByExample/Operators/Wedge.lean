@@ -268,7 +268,7 @@ theorem pathPreconnectedSpace_iff :
   (Homeomorph.pathPreconnectedSpace_iff (equivWedgeAt (X := X) (Y := Y))).trans
     WedgeAt.pathPreconnectedSpace_iff
 
-/-- A closed-point wedge is arc-connected if and only if both summands are. -/
+/-- A closed-point wedge is injectively path connected if and only if both summands are. -/
 theorem injectivelyPathConnectedSpace_iff :
     InjectivelyPathConnectedSpace (ClosedPointWedge X Y) ↔ InjectivelyPathConnectedSpace X ∧
         InjectivelyPathConnectedSpace Y :=
@@ -292,7 +292,7 @@ theorem locallyPathConnectedSpace_iff :
     (WedgeAt.locallyPathConnectedSpace_iff
       (isClosed_canonicalBasepoint hX) (isClosed_canonicalBasepoint hY))
 
-/-- A closed-point wedge is locally arc-connected if and only if both summands are. -/
+/-- A closed-point wedge is locally injectively path connected if and only if both summands are. -/
 theorem locallyInjectivelyPathConnectedSpace_iff :
     LocallyInjectivelyPathConnectedSpace (ClosedPointWedge X Y) ↔
       LocallyInjectivelyPathConnectedSpace X ∧ LocallyInjectivelyPathConnectedSpace Y :=

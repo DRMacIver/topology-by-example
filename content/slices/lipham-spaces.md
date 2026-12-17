@@ -72,7 +72,7 @@ the incremental path toward a Polish example:
   [countable dense homogeneous](../properties/countable-dense-homogeneous.md).
 
 Every Lipham space is already connected and totally path disconnected, and none can be path
-connected, arc connected, contractible, scattered, discrete, finite, linearly orderable,
+connected, injectively path connected, contractible, scattered, discrete, finite, linearly orderable,
 embeddable in the real line, zero-dimensional, totally disconnected, or ultraconnected. Every
 Polish Lipham space would be simultaneously completely metrizable, separable, perfectly normal,
 paracompact, Lindelöf, Baire, non-compact, non-$\sigma$-compact, not locally connected, and would

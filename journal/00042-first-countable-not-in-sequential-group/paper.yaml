@@ -2,7 +2,7 @@ id: TBE-J-00042
 slug: first-countable-not-in-sequential-group
 title: "First-Countable Spaces Not Embeddable in Sequential or Fréchet–Urysohn Topological Groups"
 short_title: "First-countable spaces and convergence groups"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Topological Groups"
 models:
@@ -26,6 +26,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0857.not_at471FirstCountableTychonoffEmbedsInFrechetGroup
   - TopologyByExample.PsiSpace.not_isEmbedding_frechetUrysohnGroup
   - TopologyByExample.S2MillerRefinements.DeletedRatNiemytzkiCorkscrew.not_completelyRegularSpace
+summary: >-
+  Establishes two ZFC obstructions to embedding first-countable spaces into
+  convergence groups, settling Hrušák–Shibakov Question 20(c) (regular case)
+  and Arhangel'skii–Tkachenko Open Problem 4.7.1 (general Tychonoff case).
 abstract: >-
   We establish two $\mathsf{ZFC}$ obstructions to embedding first-countable
   spaces into topological groups with strong convergence properties. First, we
@@ -70,6 +74,10 @@ novelty_note: >-
   beyond the checked references, and no novelty is claimed for the classical
   observation that Nyikos's $\alpha_4$ method excludes Mrówka–Isbell spaces.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Added links to follow-up open problems TBE-OP-11240 (Tychonoff) and TBE-OP-11241 (normal)."
+    pdf: "releases/TBE-J-00042-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

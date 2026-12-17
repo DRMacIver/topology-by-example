@@ -2808,7 +2808,7 @@ irrational as a single point, ordered lexicographically, and give the result its
   of the rational chains are distinct, it fixes each of them, and then by density it fixes every
   point. A homeomorphism of an upper topology is an order automorphism, so the space is rigid.
 * Above every point lies an injective continuous copy of the real line, so the space is locally
-  arc connected (`TopologyByExample.UpperRay.locallyArcConnectedSpace`).
+  arc connected (`TopologyByExample.UpperRay.locallyInjectivelyPathConnectedSpace`).
 * The whole space is directed and has no largest element, so it is not a `d`-space.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
@@ -3079,7 +3079,7 @@ theorem notDSpace : ¬ DSpace Space := by
 locally arc connected and rigid but not a `d`-space. -/
 theorem curated100Frontier10804 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10804 :=
-  ⟨Space, inferInstance, UpperRay.locallyArcConnectedSpace existsLine, rigid, notDSpace⟩
+  ⟨Space, inferInstance, UpperRay.locallyInjectivelyPathConnectedSpace existsLine, rigid, notDSpace⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10804
 
@@ -4343,7 +4343,7 @@ theorem continuous_arcThrough (y z : Y) : Continuous (arcThrough y z) := by
     congr 3
     ring
 
-/-- The open extension of `Y` is arc connected. -/
+/-- The open extension of `Y` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace X := by
   refine ⟨fun x y hxy ↦ ?_⟩
   rcases x with _ | x <;> rcases y with _ | y

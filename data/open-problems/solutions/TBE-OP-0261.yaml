@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0261
+resolution: literature_resolution
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Antigravity
+model: "Claude Opus 5.5 / Gemini 4 Neon"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0261.disproved
+notes: >-
+  Negative in ZFC. Formalises Theorem 1.1 of G. Fernandes, R. M. Mezabarba, and
+  V. de Oliveira Rodrigues, "A discretely Lindelöf space which is not Lindelöf"
+  (arXiv:2612.22947, 14 Dec 2026), specialised to the strong-limit singular cardinal
+  ℶ_ω so that the scale modulo finite sets is obtained via the elementary exact upper
+  bound theorem above 2^ℵ₀ rather than Shelah's general scale theorem. Claude Opus 5.5
+  wrote the blueprint, shared definitions, exact upper bound theorem, and Lemma 3.1
+  formalisation, and drafted the scale and space modules; Gemini 4 Neon completed the
+  scale and space modules and integrated the proof.
+points: 180

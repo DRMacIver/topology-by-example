@@ -81,7 +81,7 @@ journal/
   preamble.tex       shared amsart / arXiv-style LaTeX preamble
   build.py           PDF compiler, metadata validator, and release-immutability guard
   00001-<slug>/
-    paper.yaml       structured metadata (id, version, models, contributors, Lean decls, versions)
+    paper.yaml       structured metadata (id, version, models, contributors, Lean decls, summary, versions)
     article.md       short contextualising web essay rendered at /journal/00001/
     main.tex         full mathematical paper source
     references.bib   optional BibTeX bibliography
@@ -119,11 +119,27 @@ journal/
      (`https://topologybyexample.com/journal/<NNNNN>/`), not directly to the `.bib` file.
    - Link every open-problem ID in `main.tex` using `\TbeOp{XXXX}` (or `\TbeOpNum{XXXX}`
      for shorthand follow-ups) so PDF mentions link directly to the problem page. (Web
-     essays and metadata fields auto-link `TBE-OP-XXXX` mentions during site build.)
+     essays and metadata fields auto-link `TBE-OP-XXXX` and `TBE-OP-XXXXX` mentions during
+     site build.)
+   - **Attribute every open problem to its originator, and mark our own as `(new)`.** Never
+     refer to a previously published open problem solely by its `TBE-OP-*` identifier; always
+     name the originator(s) and source alongside the link. Label newly proposed open problems
+     originating from our own project as `(new)`.
    - Use only LaTeX packages available in CI TinyTeX (see `preamble.tex` and
      `.github/workflows/pages.yml`), and verify zero LaTeX errors, undefined references, or
      overfull/underfull hbox warnings.
-6. **Run an independent mathematician-reader pass before shipping.** Have a fresh reviewer
+6. **Include natural open questions and close the loop to the open-problems list.** When a
+   paper's proof or construction naturally raises crisp open questions (for instance, a
+   $\mathsf{ZFC}$ completion of a consistency-only half-resolution, sharpness of a cardinal
+   bound, or strengthening a counterexample to normal, compact, countable, or Urysohn),
+   include a short *Open questions* subsection or remark — without padding when nothing
+   natural arises. Check any genuinely new, formalizable follow-up question against
+   `notes/open-problems-survey/catalogue.json` and the literature; if it is not already
+   tracked or settled, add a new `TBE-OP-*` entry citing `TBE-J-<NNNNN>` (with
+   `follow_up_to` pointing at the parent problem) together with a fresh Lean `Prop`
+   declaration in `lean/TopologyByExample/OpenProblems/JournalFollowUps.lean`, and link it
+   from the paper with `\TbeOp{...}`.
+7. **Run an independent mathematician-reader pass before shipping.** Have a fresh reviewer
    (e.g., an independent subagent with no prior context from the drafting session) read
    `paper.yaml`, `article.md`, and `main.tex` end-to-end as a working topologist seeing the
    paper for the first time, checking specifically for:
@@ -132,7 +148,7 @@ journal/
    - consistency between the abstract, `article.md`, `paper.yaml`, and `main.tex`;
    - leaked Lean identifiers or repository-internal framing;
    - consistent author/contributor attribution and clean TeX rendering on the web pages.
-7. **Preview locally with incremental builds.** Build into `work/_site_preview` (incremental
+8. **Preview locally with incremental builds.** Build into `work/_site_preview` (incremental
    by default via `work/site-cache/`, taking ~20s after the initial seed; pass `--clean` for
    a full rebuild) and inspect both the HTML pages (including MathJax rendering) and the
    compiled PDFs before committing the release PDF once right before merge.

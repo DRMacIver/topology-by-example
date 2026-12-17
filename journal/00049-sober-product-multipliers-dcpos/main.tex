@@ -11,7 +11,7 @@
 \begin{abstract}
 We answer in the negative Problem~11 of D.\ Zhao (2022), which asks whether every sober dcpo $P$ such that $\Sigma(P \times Q)$ is sober for every sober dcpo $Q$ must have a core-compact Scott space $\Sigma P$. Let $P$ be the countable dcpo consisting of countably many disjoint ascending $\N$-chains below a common top element $\top$. Its Scott space $\Sigma P$ is sober but not core-compact. Because every nonempty subset of $P$ with a supremum strictly below $\top$ attains that supremum, we can cut any Scott-closed subset $F$ of a product $P \times Q$ above a threshold in the first coordinate while retaining all fibres that contain $\top$, obtaining another Scott-closed set. Two applications of irreducibility then show that every irreducible Scott-closed subset of $P \times Q$ is the product of its projections; since both projections are Scott-closed and irreducible, sobriety of $\Sigma P$ and $\Sigma Q$ forces the subset to be a principal lower set. Consequently, $\Sigma(P \times Q)$ is sober for every partially ordered set $Q$ whose Scott space $\Sigma Q$ is sober.
 \end{abstract}
-\JournalMasthead{TBE-J-00049}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00049}{1.1.0}{2026-12-17}
 \maketitle
 \JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra, contributed by Evgenii Pavlov. Settles \TbeOp{0811}. Article page: \url{https://topologybyexample.com/journal/00049/}. CC BY 4.0.}
 
@@ -225,6 +225,15 @@ Take $P$ to be the countable poset of \cref{const:P}. By \cref{prop:P-props}(ii)
 \begin{remark}
 The proof of \cref{thm:multiplier} works directly in the Scott topology $\sigma(P \times Q)$ without asserting that $\Sigma(P \times Q)$ coincides with the product topology $\Sigma P \times \Sigma Q$. In fact, the argument uses only three properties of $P$: that $P$ has a greatest element $\top$, that $\Sigma P$ is sober, and that every nonempty subset of $P$ with a supremum strictly below $\top$ attains that supremum (\cref{lem:attained}). Any poset $P$ satisfying these three conditions is therefore a sober-product multiplier for all sober posets $Q$.
 \end{remark}
+
+\section{Open questions}
+
+The existence of a non-core-compact sober-product multiplier immediately raises several structural questions in domain theory:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Closure under finite products} (\TbeOp{11247}): If $P_1$ and $P_2$ are sober dcpos whose Scott-space products $\Sigma(P_1 \times Q)$ and $\Sigma(P_2 \times Q)$ are sober for every sober dcpo $Q$, must $\Sigma((P_1 \times P_2) \times Q)$ also be sober for every sober dcpo $Q$?
+  \item \emph{Top-free multipliers} (\TbeOp{11248}): Our cutting lemma makes essential use of the greatest element $\top \in P$. Does there exist a sober dcpo $P$ with no greatest element whose Scott space $\Sigma P$ is not core-compact, yet $\Sigma(P \times Q)$ is sober for every sober dcpo $Q$?
+  \item \emph{Intrinsic characterization}: Is there a clean order-theoretic characterization of sober-product multipliers among sober dcpos, and how does this class compare with well-filtered-product multipliers?
+\end{enumerate}
 
 \begin{thebibliography}{9}
 \bibitem{GHKLMS2003}

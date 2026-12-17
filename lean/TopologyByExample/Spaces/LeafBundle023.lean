@@ -198,7 +198,7 @@ connected by embedded arcs (no embedded arc can cross `[0.9 · p_n, 2.1 · p_n]`
 ## Main results
 
 * `IntervalAbsorbingTails.semiHausdorffSpace`, `.not_t2Space`
-* `IntervalAbsorbingTails.arcConnectedSpace`, `.locallyArcConnectedSpace`
+* `IntervalAbsorbingTails.injectivelyPathConnectedSpace`, `.locallyInjectivelyPathConnectedSpace`
 * `IntervalAbsorbingTails.not_embeddedArcConnected`, `.not_locallyEmbeddedArcConnected`
 
 This file was written by Gemini (Google's AI model) working under the direction of
@@ -935,7 +935,7 @@ private theorem exists_straight_path_in {V : Set IntervalAbsorbingTails}
   · exact (hxy' (by linarith)).elim
 
 /-- The space is injectively path connected via straight Euclidean segments. -/
-instance arcConnectedSpace : InjectivelyPathConnectedSpace IntervalAbsorbingTails := by
+instance injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace IntervalAbsorbingTails := by
   refine ⟨fun x y hxy ↦ ?_⟩
   have hconv :
       Convex ℝ ((fun t : Base ↦ t.val) '' (toX ⁻¹' (univ : Set IntervalAbsorbingTails))) := by
@@ -1334,7 +1334,7 @@ private theorem locallyArc_other {x : IntervalAbsorbingTails} {U : Set IntervalA
     ⟨fun a b hab ↦ exists_straight_path_in hVconv hab⟩⟩
 
 /-- The space is locally injectively path connected. -/
-instance locallyArcConnectedSpace :
+instance locallyInjectivelyPathConnectedSpace :
     LocallyInjectivelyPathConnectedSpace IntervalAbsorbingTails := by
   classical
   constructor
@@ -1772,7 +1772,7 @@ theorem injectiveSeg {r s : ℝ} (h : r ≠ s) : Injective (seg r s) := by
   exact Subtype.ext (mul_right_cancel₀ (sub_ne_zero.2 h.symm) (by linarith))
 
 /-- The whole space is injectively path connected. -/
-theorem arcConnectedSpaceUniv : InjectivelyPathConnectedSpace (univ : Set Sp) := by
+theorem injectivelyPathConnectedSpaceUniv : InjectivelyPathConnectedSpace (univ : Set Sp) := by
   refine injectivelyPathConnectedSpace_of fun x _ y _ hxy ↦ ?_
   rcases eqPtOrTop x with ⟨r, rfl⟩ | ⟨b, rfl⟩ <;> rcases eqPtOrTop y with ⟨s, rfl⟩ | ⟨c, rfl⟩
   · exact ⟨seg r s, injectiveSeg fun h ↦ hxy (h ▸ rfl), fun _ ↦ mem_univ _⟩
@@ -1782,7 +1782,7 @@ theorem arcConnectedSpaceUniv : InjectivelyPathConnectedSpace (univ : Set Sp) :=
   · exact ⟨topTop b c, injectiveTopTop fun h ↦ hxy (h ▸ rfl), fun _ ↦ mem_univ _⟩
 
 /-- The space is locally injectively path connected. -/
-theorem locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace Sp := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Sp := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   rcases eqPtOrTop x with ⟨r, rfl⟩ | ⟨b, rfl⟩
   · obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hU.1 r hx
@@ -1796,7 +1796,7 @@ theorem locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace Sp := by
       refine ⟨seg a c, injectiveSeg fun h ↦ hxy (h ▸ rfl), fun u ↦ ⟨_, ?_, rfl⟩⟩
       simpa [smul_eq_mul] using (convex_Ioo (r - ε) (r + ε)).add_smul_sub_mem ha hc u.property
   · rw [hU.2 ⟨b, hx⟩]
-    exact ⟨univ, isOpen_univ, mem_univ _, subset_rfl, arcConnectedSpaceUniv⟩
+    exact ⟨univ, isOpen_univ, mem_univ _, subset_rfl, injectivelyPathConnectedSpaceUniv⟩
 
 /-- The two extra points are indistinguishable, so the space is not `T₀`. -/
 theorem notT0Space : ¬ T0Space Sp := by

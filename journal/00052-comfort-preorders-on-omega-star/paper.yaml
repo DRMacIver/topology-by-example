@@ -22,6 +22,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.Comfort.op0689
   - TopologyByExample.OpenProblems.Solutions.Comfort.op2448
   - TopologyByExample.OpenProblems.Solutions.Comfort.op3260
+summary: >-
+  Proves in ZFC that Comfort's space preorder and group preorder on
+  $\omega^*$ differ, refuting Questions 1A.4–1A.5 and settling Question 1A.6
+  of Comfort (1990).
 abstract: >-
   For free ultrafilters $p, q \in \omega^* = \beta\mathbb{N} \setminus \mathbb{N}$,
   Comfort's space preorder $p \le_{C,S} q$ asserts that every $q$-compact Tychonoff

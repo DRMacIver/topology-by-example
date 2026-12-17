@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2949
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SuslinCardinals.op2949
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 30
+notes: >-
+  From a binary Souslin tree use the nonseparable compact interval from
+  Spaces.CompactSuslinInterval. Its perfect normality gives hereditary Lindelöfness, hence
+  countable spread and cellularity. First countability and complete normality hold, but
+  even separability fails.

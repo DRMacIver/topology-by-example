@@ -99,7 +99,7 @@ TOPICS = [
         baire scattered has-isolated-point second-category
     """),
     ("connectedness", "Connectedness", """
-        embedded-arc-connected arc-connected unique-path-class path-connected sigma-connected
+        arc-connected injectively-path-connected unique-path-class path-connected sigma-connected
         has-dispersion-point biconnected connected continuum-space fixed-point-property cut-point-space
         has-cut-point strongly-connected
     """),
@@ -108,9 +108,9 @@ TOPICS = [
         locally-contractible ultraparacompact indiscrete hyperconnected ultraconnected
     """),
     ("local-connectedness", "Local connectedness", """
-        locally-embedded-arc-connected locally-arc-connected locally-path-connected locally-connected
+        locally-arc-connected locally-injectively-path-connected locally-path-connected locally-connected
         open-components open-path-components connected-quasicomponents connected path-connected
-        weakly-locally-simply-connected t1 discrete embedded-arc-connected
+        weakly-locally-simply-connected t1 discrete arc-connected
     """),
     ("extremes", "Hyperconnectedness and ultraconnectedness", """
         indiscrete has-generic-point has-focal-point hereditarily-connected hyperconnected
@@ -181,7 +181,7 @@ TOPICS = [
         h-space completely-normal hereditarily-paracompact ultraparacompact partition-topology toronto
     """),
     ("small-spaces", "Spaces with at most one point", """
-        subsingleton empty-space-property finite rigid uniquely-homogeneous biconnected arc-connected
+        subsingleton empty-space-property finite rigid uniquely-homogeneous biconnected injectively-path-connected
         unique-path-class locally-one-euclidean discrete indiscrete
     """),
     ("cardinality", "Cardinality and density", """
@@ -280,7 +280,7 @@ TOPICS = [
     """),
     ("groups", "Topological groups and vector spaces", """
         real-tvs-topology admits-topological-group-structure bihomogeneous completely-regular h-space
-        arc-connected contractible abelian-fundamental-group locally-arc-connected locally-contractible
+        injectively-path-connected contractible abelian-fundamental-group locally-injectively-path-connected locally-contractible
         strongly-locally-homogeneous
     """),
 ]

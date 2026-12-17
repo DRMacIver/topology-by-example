@@ -1025,7 +1025,7 @@ theorem not_pathPreconnectedSpace [Nonempty B] [T1Space B] [TotallySeparatedSpac
   obtain ⟨x, y, hxy⟩ := exists_pair_ne (CorkscrewDispersionTree B)
   exact hxy (TotallyPathDisconnectedSpace.eq_of_joined x y (hpc.joined x y))
 
-/-- `CorkscrewDispersionTree B` is not arc connected. -/
+/-- `CorkscrewDispersionTree B` is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace [Nonempty B] [T1Space B] [TotallySeparatedSpace B] :
     ¬InjectivelyPathConnectedSpace (CorkscrewDispersionTree B) := fun _ ↦
   not_pathPreconnectedSpace (B := B) inferInstance
@@ -1043,7 +1043,7 @@ theorem not_locallyPathConnectedSpace [Nonempty B] [T1Space B] [TotallySeparated
     ¬LocallyPathConnectedSpace (CorkscrewDispersionTree B) := fun _ ↦
   not_locallyConnectedSpace (B := B) inferInstance
 
-/-- `CorkscrewDispersionTree B` is not locally arc connected. -/
+/-- `CorkscrewDispersionTree B` is not locally injectively path connected. -/
 theorem not_locallyInjectivelyPathConnectedSpace [Nonempty B] [T1Space B]
     [TotallySeparatedSpace B] :
     ¬LocallyInjectivelyPathConnectedSpace (CorkscrewDispersionTree B) := fun _ ↦

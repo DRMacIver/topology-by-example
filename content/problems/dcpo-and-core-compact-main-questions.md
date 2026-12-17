@@ -3,36 +3,36 @@ name: "Covering, connectedness, and convergence questions on exotic dcpos and no
 origin: here
 literature_search: "We have not found a complete published profile of all separation, covering, convergence, and connectedness properties for these specific dcpo and core-compact constructions, and we have not searched exhaustively."
 status: open
-properties: [arc-connected, connected, countable-chain-condition, countable-tightness, countably-compact, countably-metacompact, countably-paracompact, extremally-disconnected, frechet-urysohn, has-countable-dispersion-set, has-dispersion-point, hyperconnected, limit-point-compact, lindelof, locally-arc-connected, locally-connected, locally-path-connected, locally-relatively-compact, metacompact, normal, path-connected, pseudocompact, second-category, semiregular, separable, sequential, sequentially-compact, sequentially-discrete, sigma-compact, sigma-locally-compact, strongly-connected, totally-path-disconnected, ultraconnected, unique-sequential-limits, weakly-locally-compact]
+properties: [injectively-path-connected, connected, countable-chain-condition, countable-tightness, countably-compact, countably-metacompact, countably-paracompact, extremally-disconnected, frechet-urysohn, has-countable-dispersion-set, has-dispersion-point, hyperconnected, limit-point-compact, lindelof, locally-injectively-path-connected, locally-connected, locally-path-connected, locally-relatively-compact, metacompact, normal, path-connected, pseudocompact, second-category, semiregular, separable, sequential, sequentially-compact, sequentially-discrete, sigma-compact, sigma-locally-compact, strongly-connected, totally-path-disconnected, ultraconnected, unique-sequential-limits, weakly-locally-compact]
 cells:
-  - {space: chen-dcpo, property: arc-connected}
-  - {space: chen-dcpo, property: locally-arc-connected}
+  - {space: chen-dcpo, property: injectively-path-connected}
+  - {space: chen-dcpo, property: locally-injectively-path-connected}
   - {space: countable-branch-space, property: frechet-urysohn}
   - {space: countable-branch-space, property: sequential}
   - {space: countable-scott-lattice, property: frechet-urysohn}
-  - {space: he-dcpo, property: arc-connected}
+  - {space: he-dcpo, property: injectively-path-connected}
   - {space: he-dcpo, property: countable-tightness}
   - {space: he-dcpo, property: frechet-urysohn}
-  - {space: he-dcpo, property: locally-arc-connected}
+  - {space: he-dcpo, property: locally-injectively-path-connected}
   - {space: he-dcpo, property: normal}
   - {space: he-dcpo, property: sequential}
   - {space: he-dcpo, property: ultraconnected}
-  - {space: hofmann-lawson-space, property: arc-connected}
-  - {space: hofmann-lawson-space, property: locally-arc-connected}
+  - {space: hofmann-lawson-space, property: injectively-path-connected}
+  - {space: hofmann-lawson-space, property: locally-injectively-path-connected}
   - {space: hofmann-lawson-space, property: locally-path-connected}
   - {space: hofmann-lawson-space, property: path-connected}
-  - {space: scale-dcpo, property: arc-connected}
+  - {space: scale-dcpo, property: injectively-path-connected}
   - {space: scale-dcpo, property: countably-metacompact}
   - {space: scale-dcpo, property: has-countable-dispersion-set}
   - {space: scale-dcpo, property: limit-point-compact}
-  - {space: scale-dcpo, property: locally-arc-connected}
+  - {space: scale-dcpo, property: locally-injectively-path-connected}
   - {space: scale-dcpo, property: metacompact}
   - {space: scale-dcpo, property: normal}
   - {space: scale-dcpo, property: sigma-compact}
   - {space: scale-dcpo, property: sigma-locally-compact}
   - {space: scale-dcpo, property: ultraconnected}
   - {space: scale-dcpo, property: weakly-locally-compact}
-  - {space: t1-core-compact-non-locally-compact, property: arc-connected}
+  - {space: t1-core-compact-non-locally-compact, property: injectively-path-connected}
   - {space: t1-core-compact-non-locally-compact, property: connected}
   - {space: t1-core-compact-non-locally-compact, property: countable-chain-condition}
   - {space: t1-core-compact-non-locally-compact, property: countable-tightness}
@@ -45,7 +45,7 @@ cells:
   - {space: t1-core-compact-non-locally-compact, property: hyperconnected}
   - {space: t1-core-compact-non-locally-compact, property: limit-point-compact}
   - {space: t1-core-compact-non-locally-compact, property: lindelof}
-  - {space: t1-core-compact-non-locally-compact, property: locally-arc-connected}
+  - {space: t1-core-compact-non-locally-compact, property: locally-injectively-path-connected}
   - {space: t1-core-compact-non-locally-compact, property: locally-connected}
   - {space: t1-core-compact-non-locally-compact, property: locally-path-connected}
   - {space: t1-core-compact-non-locally-compact, property: locally-relatively-compact}
@@ -67,4 +67,4 @@ cells:
 ---
 ## Statement
 
-Which covering, connectedness, arc-connectedness, and convergence properties hold for the $T_1$ core-compact non-locally-compact space, the scale dcpo, He's dcpo, the Hofmann–Lawson space, Chen's dcpo, the countable Scott lattice, and the countable branch space?
+Which covering, connectedness, injective path connectedness, and convergence properties hold for the $T_1$ core-compact non-locally-compact space, the scale dcpo, He's dcpo, the Hofmann–Lawson space, Chen's dcpo, the countable Scott lattice, and the countable branch space?

@@ -93,7 +93,7 @@ theorem not_pathPreconnectedSpace : ¬PathPreconnectedSpace CorkscrewDispersionT
   have : TotallySeparatedSpace RudinDowker.Space := PSpace.totallySeparatedSpace
   exact CorkscrewDispersionTree.not_pathPreconnectedSpace
 
-/-- `CorkscrewDispersionTreeRudin` is not arc connected. -/
+/-- `CorkscrewDispersionTreeRudin` is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
     CorkscrewDispersionTreeRudin := by
   have : TotallySeparatedSpace RudinDowker.Space := PSpace.totallySeparatedSpace
@@ -110,7 +110,7 @@ theorem not_locallyPathConnectedSpace :
   have : TotallySeparatedSpace RudinDowker.Space := PSpace.totallySeparatedSpace
   exact CorkscrewDispersionTree.not_locallyPathConnectedSpace
 
-/-- `CorkscrewDispersionTreeRudin` is not locally arc connected. -/
+/-- `CorkscrewDispersionTreeRudin` is not locally injectively path connected. -/
 theorem not_locallyInjectivelyPathConnectedSpace :
     ¬LocallyInjectivelyPathConnectedSpace CorkscrewDispersionTreeRudin := by
   have : TotallySeparatedSpace RudinDowker.Space := PSpace.totallySeparatedSpace

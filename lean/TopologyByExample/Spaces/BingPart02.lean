@@ -508,10 +508,10 @@ theorem preconnectedSpace : PreconnectedSpace BingHArcSpace := inferInstance
 /-- `BingHArcSpace` is locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace BingHArcSpace := inferInstance
 
-/-- `BingHArcSpace` is arc connected. -/
+/-- `BingHArcSpace` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace BingHArcSpace := inferInstance
 
-/-- `BingHArcSpace` is locally arc connected. -/
+/-- `BingHArcSpace` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace BingHArcSpace
     := inferInstance
 

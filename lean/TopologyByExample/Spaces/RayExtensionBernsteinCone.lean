@@ -58,7 +58,7 @@ theorem completelyNormalSpace : CompletelyNormalSpace RayExtensionBernsteinCone 
   let _ : TopologicalSpace.MetrizableSpace (UniformCone BernsteinPlane.carrier) := metrizable_cone
   exact inferInstance
 
-/-- `RayExtensionBernsteinCone` is arc connected. -/
+/-- `RayExtensionBernsteinCone` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace RayExtensionBernsteinCone
     := by
   let _ : InjectivelyPathConnectedSpace (UniformCone BernsteinPlane.carrier) :=

@@ -21,6 +21,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.Averages.not_lInvariant
   - TopologyByExample.OpenProblems.Solutions.Averages.not_boundedInvariant
   - TopologyByExample.OpenProblems.Solutions.AverageTransfer.Data.counterexample
+summary: >-
+  Proves in ZFC that countable compactness of Tychonoff spaces is not
+  preserved by $l$-equivalence, answering negatively questions of
+  Arhangel'skii and Tkachuk.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that countable compactness of Tychonoff spaces is
   not preserved by $l$-equivalence: there exist Tychonoff spaces $X$ and $Y$

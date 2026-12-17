@@ -4,8 +4,8 @@
     "t2": true,
     "normal": true,
     "completely-normal": false,
-    "arc-connected": true,
-    "locally-arc-connected": true,
+    "injectively-path-connected": true,
+    "locally-injectively-path-connected": true,
     "countably-metacompact": false
   },
   "properties": [
@@ -21,10 +21,10 @@
     "perfectly-normal",
     "connected",
     "path-connected",
-    "arc-connected",
+    "injectively-path-connected",
     "locally-connected",
     "locally-path-connected",
-    "locally-arc-connected",
+    "locally-injectively-path-connected",
     "biconnected",
     "has-dispersion-point",
     "strongly-connected",
@@ -51,10 +51,10 @@
     "perfectly-normal": false,
     "connected": true,
     "path-connected": true,
-    "arc-connected": true,
+    "injectively-path-connected": true,
     "locally-connected": true,
     "locally-path-connected": true,
-    "locally-arc-connected": true,
+    "locally-injectively-path-connected": true,
     "biconnected": false,
     "has-dispersion-point": false,
     "strongly-connected": false,
@@ -172,16 +172,16 @@
       ]
     },
     "path-connected": {
-      "theorem": "arc-connected-implies-path-connected",
+      "theorem": "injectively-path-connected-implies-path-connected",
       "premises": [
         [
           "good-profile-client",
-          "arc-connected",
+          "injectively-path-connected",
           true
         ]
       ]
     },
-    "arc-connected": {
+    "injectively-path-connected": {
       "theorem": null,
       "premises": []
     },
@@ -196,25 +196,25 @@
       ]
     },
     "locally-path-connected": {
-      "theorem": "locally-arc-connected-implies-locally-path-connected",
+      "theorem": "locally-injectively-path-connected-implies-locally-path-connected",
       "premises": [
         [
           "good-profile-client",
-          "locally-arc-connected",
+          "locally-injectively-path-connected",
           true
         ]
       ]
     },
-    "locally-arc-connected": {
+    "locally-injectively-path-connected": {
       "theorem": null,
       "premises": []
     },
     "biconnected": {
-      "theorem": "biconnected-locally-arc-connected-implies-discrete",
+      "theorem": "biconnected-locally-injectively-path-connected-implies-discrete",
       "premises": [
         [
           "good-profile-client",
-          "locally-arc-connected",
+          "locally-injectively-path-connected",
           true
         ],
         [
@@ -305,11 +305,11 @@
       ]
     },
     "scattered": {
-      "theorem": "locally-arc-connected-scattered-implies-discrete",
+      "theorem": "locally-injectively-path-connected-scattered-implies-discrete",
       "premises": [
         [
           "good-profile-client",
-          "locally-arc-connected",
+          "locally-injectively-path-connected",
           true
         ],
         [
@@ -376,15 +376,15 @@
     "completely-normal": [
       "completely-normal"
     ],
-    "arc-connected": [
+    "injectively-path-connected": [
       "connected",
       "path-connected",
-      "arc-connected"
+      "injectively-path-connected"
     ],
-    "locally-arc-connected": [
+    "locally-injectively-path-connected": [
       "locally-connected",
       "locally-path-connected",
-      "locally-arc-connected"
+      "locally-injectively-path-connected"
     ],
     "countably-metacompact": [
       "countably-metacompact"
@@ -448,7 +448,7 @@
       "sha256": "29baa3f4b6ad5403675fabcb5cf7cf5830b790c2436e69ab6909513374ba50a1"
     },
     {
-      "path": "properties/arc-connected.md",
+      "path": "properties/injectively-path-connected.md",
       "sha256": "9cec5b395ccc02951748bc652304b8fac4979d1efbb88acc955aad0d6c97a80d"
     },
     {
@@ -460,7 +460,7 @@
       "sha256": "f66c6a5a465ba60314b97cfd6a31493d77d2856f35d284c1d2b9ec6a63749018"
     },
     {
-      "path": "properties/locally-arc-connected.md",
+      "path": "properties/locally-injectively-path-connected.md",
       "sha256": "90279310e2f7387f0236e4b4d94f89bfb619b65d45c5a6fe6b3a6419498bbf0d"
     },
     {
@@ -512,11 +512,11 @@
       "sha256": "7fe96b6c35d59ddb105e6672b92d6d163b67b20c2357e1f5e6d94cf1e92f4625"
     },
     {
-      "path": "theorems/arc-connected-implies-path-connected.md",
+      "path": "theorems/injectively-path-connected-implies-path-connected.md",
       "sha256": "3af1e5c520069c03c7adf08a4e0ae848fb0cabfd3c905d42a694d9976031bcc5"
     },
     {
-      "path": "theorems/biconnected-locally-arc-connected-implies-discrete.md",
+      "path": "theorems/biconnected-locally-injectively-path-connected-implies-discrete.md",
       "sha256": "8d43e620afd74453738e51ce459c1081df4f8b66e13cdf49745a34c09171514a"
     },
     {
@@ -552,11 +552,11 @@
       "sha256": "f7c403e98ea82755beecd3beaa542a8350970e1f0fa85a262e2028c338658a39"
     },
     {
-      "path": "theorems/locally-arc-connected-implies-locally-path-connected.md",
+      "path": "theorems/locally-injectively-path-connected-implies-locally-path-connected.md",
       "sha256": "db9f871e05ba7bdf9ff7cc4cc73cd831f2ebf1c0ef506397e88291666d1ef77c"
     },
     {
-      "path": "theorems/locally-arc-connected-scattered-implies-discrete.md",
+      "path": "theorems/locally-injectively-path-connected-scattered-implies-discrete.md",
       "sha256": "c7149dd149965898b2ef6a093b5be12803960edd70cea1bec3df087b429902ed"
     },
     {

@@ -34,7 +34,7 @@
   <ul class="item-list">
   {% for pid in paper.open_problems %}
     {% set pe = site.journal_problem_entry(pid) %}
-    <li>{% if pe %}<a href="{{ root }}{{ pe.page_path }}"><strong>{{ pid }}</strong></a> — {{ pe.title|notation }}{% else %}{{ pid }}{% endif %}</li>
+    <li>{% if pe %}<a href="{{ root }}{{ pe.page_path }}"><strong>{{ pid }}</strong></a>{% set cit = site.journal_problem_citation(pe) %}{% if cit %} ({{ cit }}){% endif %} — {{ pe.title|notation }}{% else %}{{ pid }}{% endif %}</li>
   {% endfor %}
   </ul>
   {% endif %}

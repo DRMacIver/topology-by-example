@@ -2239,7 +2239,7 @@ theorem starConvex_S : StarConvex ℝ 0 S := by
   · exact Or.inl (by simpa using mul_nonpos_of_nonneg_of_nonpos hb h)
   · exact Or.inr ⟨q, by simp [hq]; ring⟩
 
-/-- `S` is arc connected. -/
+/-- `S` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace S
     := injectivelyPathConnectedSpace_of_starConvex starConvex_S
 

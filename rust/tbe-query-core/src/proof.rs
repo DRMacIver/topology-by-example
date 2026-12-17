@@ -46,9 +46,12 @@ pub enum ProofNode {
         witness: NatExpr,
         body: Box<ProofNode>,
     },
-    /// Existential constant-family witness `ℕ → member` (product = `countable-power(member)`).
+    /// Existential constant-family witness (`ℕ → member` when `index_exp` is `None`, or
+    /// `Quotient.out (exp : Cardinal.{0}) → member` when `index_exp` is `Some(exp)`).
     ExistsConstFamily {
         var: String,
+        #[serde(default)]
+        index_exp: Option<CardExpr>,
         member: SpaceExpr,
         prod: SpaceExpr,
         body: Box<ProofNode>,
@@ -372,8 +375,12 @@ pub fn proof_from_contradiction(
                         let op = &kb.kb.operators[oi];
                         imports.extend(op.lean_modules.iter().cloned());
                         if let Some(ref op_tmpl) = op.lean {
-                            let arg_names: Vec<String> =
-                                (1..=op.arity).map(|i| format!("X{i}")).collect();
+                            let arg_names: Vec<String> = match op.arity {
+                                1 => vec!["X".to_string()],
+                                2 => vec!["X".to_string(), "Y".to_string()],
+                                n => (1..=n).map(|i| format!("X{i}")).collect(),
+                            };
+                            let default_arg = arg_names.first().map(|s| s.as_str()).unwrap_or("X");
                             let mut res_tmpl = op_tmpl.clone();
                             for (i, an) in arg_names.iter().enumerate() {
                                 res_tmpl = res_tmpl.replace(&format!("{{arg{}}}", i + 1), an);
@@ -390,9 +397,9 @@ pub fn proof_from_contradiction(
                                     res_tmpl.as_str()
                                 } else if let Some(rest) = role.strip_prefix("arg") {
                                     let idx = rest.parse::<usize>().unwrap_or(1).saturating_sub(1);
-                                    arg_names.get(idx).map(|s| s.as_str()).unwrap_or("X1")
+                                    arg_names.get(idx).map(|s| s.as_str()).unwrap_or(default_arg)
                                 } else {
-                                    "X1"
+                                    default_arg
                                 };
                                 let cn = format!("c{}", i + 1);
                                 cond_parts.push(format!("({})", cond_lean_at(kb, cid, target_v)));
@@ -447,9 +454,9 @@ pub fn proof_from_contradiction(
                                                 res_tmpl.as_str()
                                             } else if let Some(rest) = lit.role.strip_prefix("arg") {
                                                 let idx = rest.parse::<usize>().unwrap_or(1).saturating_sub(1);
-                                                arg_names.get(idx).map(|s| s.as_str()).unwrap_or("X1")
+                                                arg_names.get(idx).map(|s| s.as_str()).unwrap_or(default_arg)
                                             } else {
-                                                "X1"
+                                                default_arg
                                             };
                                             if lit.positive {
                                                 poss.push(format!("({})", prop_lean_at(kb, &lit.property, tv, true)));
@@ -2819,6 +2826,7 @@ fn emit_proof(
         }
         ProofNode::ExistsConstFamily {
             var,
+            index_exp,
             member,
             prod,
             body,
@@ -2827,12 +2835,30 @@ fn emit_proof(
             let lean_m = render_space_lean(member, kb);
             collect_space_imports(member, kb, imports);
             collect_space_imports(prod, kb, imports);
+            if let Some(exp) = index_exp {
+                collect_card_imports(exp, kb, imports);
+            }
             if let SpaceExpr::Named { id } = member {
                 spaces.insert(id.clone());
             }
-            witnesses.push((var.clone(), format!("ℕ → {member}")));
+            let (idx_display, idx_lean, eng_desc) = match index_exp {
+                None => (
+                    "ℕ".to_string(),
+                    "ℕ".to_string(),
+                    format!("the constant countable family of copies of {eng_m} (`ℕ → {member}`)"),
+                ),
+                Some(exp) => {
+                    let exp_lean = render_card_lean(exp, kb);
+                    (
+                        exp.to_string(),
+                        format!("Quotient.out (({exp_lean}) : Cardinal.{{0}})"),
+                        format!("the constant family of {exp} copies of {eng_m} (`{exp} → {member}`)"),
+                    )
+                }
+            };
+            witnesses.push((var.clone(), format!("{idx_display} → {member}")));
             english.push(format!(
-                "{epad}Take `{var}` = the constant countable family of copies of {eng_m} (`ℕ → {member}`), whose Tychonoff product is `{prod}`."
+                "{epad}Take `{var}` = {eng_desc}, whose Tychonoff product is `{prod}`."
             ));
             let next_surface = match surface {
                 Formula::Quant { body: b, .. } => subst_family_const_formula(b, var, member, prod),
@@ -2840,14 +2866,23 @@ fn emit_proof(
             };
             if negated {
                 lean.push(format!("{pad}classical"));
-                lean.push(format!("{pad}rw [not_forall]; refine ⟨ℕ, ?_⟩"));
+                lean.push(format!("{pad}rw [not_forall]; refine ⟨{idx_lean}, ?_⟩"));
                 lean.push(format!("{pad}rw [not_forall]; refine ⟨fun _ => ({lean_m}), ?_⟩"));
                 lean.push(format!("{pad}rw [not_forall]; refine ⟨fun _ => inferInstance, ?_⟩"));
             } else {
                 lean.push(format!(
-                    "{pad}refine ⟨ℕ, fun _ => ({lean_m}), fun _ => inferInstance, ?_⟩"
+                    "{pad}refine ⟨{idx_lean}, fun _ => ({lean_m}), fun _ => inferInstance, ?_⟩"
                 ));
             }
+            if let Some(exp) = index_exp {
+                let exp_lean = render_card_lean(exp, kb);
+                if let Some(nz) = concrete_card_ne_zero_lean(exp) {
+                    lean.push(format!(
+                        "{pad}have : Nonempty (Quotient.out (({exp_lean}) : Cardinal.{{0}})) := Cardinal.mk_ne_zero_iff.mp (by rw [Cardinal.mk_out]; exact {nz})"
+                    ));
+                }
+            }
+            lean.push(format!("{pad}dsimp only; simp only [forall_const, exists_const]"));
             emit_proof(
                 body,
                 &next_surface,

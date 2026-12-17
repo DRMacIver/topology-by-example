@@ -18,6 +18,10 @@ open_problems:
   - TBE-OP-0508
 lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0508.nadler
+summary: >-
+  Proves in ZFC that every $n$-th symmetric product $F_n(X)$ of a dendroid
+  $X$ has the fixed-point property, settling a conjecture of Illanes and
+  Nadler.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that for every dendroid $X$ and every integer
   $n \ge 1$, the $n$-th symmetric product $F_n(X)$—the Vietoris hyperspace of

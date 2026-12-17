@@ -15,7 +15,7 @@ If a space $X$ [is locally $n$-Euclidean](../properties/locally-n-euclidean.md) 
 
 ## Proof
 
-$X$ [is locally Euclidean](locally-n-euclidean-implies-locally-euclidean.md), [is weakly locally compact](locally-euclidean-implies-weakly-locally-compact.md), and [is arc connected](real-tvs-topology-implies-arc-connected.md). It follows that $X$ [is path connected](arc-connected-implies-path-connected.md), [is connected](path-connected-implies-connected.md), and [admits a topological group structure](real-tvs-topology-implies-admits-topological-group-structure.md).
+$X$ [is locally Euclidean](locally-n-euclidean-implies-locally-euclidean.md), [is weakly locally compact](locally-euclidean-implies-weakly-locally-compact.md), and [is injectively path connected](real-tvs-topology-implies-injectively-path-connected.md). It follows that $X$ [is path connected](injectively-path-connected-implies-path-connected.md), [is connected](path-connected-implies-connected.md), and [admits a topological group structure](real-tvs-topology-implies-admits-topological-group-structure.md).
 
 It follows that $X$ [is completely regular](admits-group-implies-completely-regular.md), [is regular](completely-regular-implies-regular.md), and [is locally compact](regular-weakly-locally-compact-implies-locally-compact.md). It follows that $X$ [is locally metrizable](locally-euclidean-implies-locally-metrizable.md), [is first countable](locally-metrizable-implies-first-countable.md), and [is locally Hausdorff](locally-metrizable-implies-locally-hausdorff.md).
 

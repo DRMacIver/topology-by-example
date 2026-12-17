@@ -344,6 +344,7 @@ impl<'a> ProverState<'a> {
                                 self.kb,
                                 self.budget,
                                 self.deadline,
+                                self.allowed_named_spaces.as_ref(),
                             )?;
                             if let Some(ref allowed) = self.allowed_named_spaces {
                                 diag_cands.retain(|c| match c {
@@ -394,8 +395,11 @@ impl<'a> ProverState<'a> {
                         };
                         inner_budget.max_candidates_per_var =
                             inner_budget.max_candidates_per_var.min(cap2);
-                        inner_budget.max_construction_depth =
-                            inner_budget.max_construction_depth.min(1);
+                        inner_budget.max_construction_depth = if cap2 <= 3 {
+                            0
+                        } else {
+                            inner_budget.max_construction_depth.min(1)
+                        };
                         let power_link = detect_power_homeo_vars(inner_body, var, var2);
                         let prefer_y_first = match power_link {
                             Some((base_is_second, _)) => base_is_second,
@@ -403,6 +407,7 @@ impl<'a> ProverState<'a> {
                         };
                         let orders: Vec<bool> = match power_link {
                             Some((base_is_second, _)) => vec![base_is_second],
+                            None if cap2 <= 3 => vec![prefer_y_first],
                             None => {
                                 if prefer_y_first {
                                     vec![true, false]
@@ -437,6 +442,7 @@ impl<'a> ProverState<'a> {
                                     self.kb,
                                     inner_budget,
                                     self.deadline,
+                                    None,
                                 )? {
                                     if !cands1.contains(&c) {
                                         cands1.push(c);
@@ -449,6 +455,13 @@ impl<'a> ProverState<'a> {
                                     if self.nodes_visited >= self.budget.max_prover_nodes {
                                         break;
                                     }
+                                    let cand1_allowed = self.allowed_named_spaces.as_ref().map_or(
+                                        true,
+                                        |allowed| match &cand1 {
+                                            SpaceExpr::Named { id } => allowed.contains(id),
+                                            _ => true,
+                                        },
+                                    );
                                     let inst_x = subst_space_formula(inner_body, var, &cand1);
                                     let cands2 = generate_space_candidates(
                                         env,
@@ -459,14 +472,12 @@ impl<'a> ProverState<'a> {
                                         self.kb,
                                         nested_budget,
                                         self.deadline,
-                                    )?;
-                                    let cand1_allowed = self.allowed_named_spaces.as_ref().map_or(
-                                        true,
-                                        |allowed| match &cand1 {
-                                            SpaceExpr::Named { id } => allowed.contains(id),
-                                            _ => true,
+                                        if cand1_allowed {
+                                            None
+                                        } else {
+                                            self.allowed_named_spaces.as_ref()
                                         },
-                                    );
+                                    )?;
                                     for cand2 in cands2.into_iter().take(12) {
                                         if !cand1_allowed {
                                             if let Some(ref allowed) = self.allowed_named_spaces {
@@ -525,6 +536,7 @@ impl<'a> ProverState<'a> {
                                     self.kb,
                                     inner_budget,
                                     self.deadline,
+                                    None,
                                 )? {
                                     if !cands2.contains(&c) {
                                         cands2.push(c);
@@ -537,6 +549,13 @@ impl<'a> ProverState<'a> {
                                     if self.nodes_visited >= self.budget.max_prover_nodes {
                                         break;
                                     }
+                                    let cand2_allowed = self.allowed_named_spaces.as_ref().map_or(
+                                        true,
+                                        |allowed| match &cand2 {
+                                            SpaceExpr::Named { id } => allowed.contains(id),
+                                            _ => true,
+                                        },
+                                    );
                                     let inst_y = subst_space_formula(inner_body, var2, &cand2);
                                     let cands1 = generate_space_candidates(
                                         env,
@@ -547,14 +566,12 @@ impl<'a> ProverState<'a> {
                                         self.kb,
                                         nested_budget,
                                         self.deadline,
-                                    )?;
-                                    let cand2_allowed = self.allowed_named_spaces.as_ref().map_or(
-                                        true,
-                                        |allowed| match &cand2 {
-                                            SpaceExpr::Named { id } => allowed.contains(id),
-                                            _ => true,
+                                        if cand2_allowed {
+                                            None
+                                        } else {
+                                            self.allowed_named_spaces.as_ref()
                                         },
-                                    );
+                                    )?;
                                     for cand1 in cands1.into_iter().take(12) {
                                         if !cand2_allowed {
                                             if let Some(ref allowed) = self.allowed_named_spaces {
@@ -597,6 +614,34 @@ impl<'a> ProverState<'a> {
                     }
                 }
 
+                // Distribute small disjunctions out of `exists(x, A & (B1 | ... | Bk))` (e.g. from
+                // negating `forall(x, A -> (C1 & ... & Ck))`) so each branch gets full bitmask
+                // pruning and targeted construction search instead of brute-forcing unfiltered spaces.
+                if let Some(branches) = split_exists_disjunction(body) {
+                    for branch in branches {
+                        self.deadline.check()?;
+                        let branch_q = Formula::Quant {
+                            quant: Quantifier::Exists,
+                            var: var.clone(),
+                            sort: Sort::Space,
+                            body: Box::new(branch),
+                        };
+                        if let Some(ProofNode::ExistsSpace { witness, .. }) =
+                            self.prove(env, &branch_q, bound_spaces, bound_cards)?
+                        {
+                            let inst = subst_space_formula(body, var, &witness);
+                            if let Some(sub) = self.prove(env, &inst, bound_spaces, bound_cards)? {
+                                return Ok(Some(ProofNode::ExistsSpace {
+                                    var: var.clone(),
+                                    witness,
+                                    body: Box::new(sub),
+                                }));
+                            }
+                        }
+                    }
+                    return Ok(None);
+                }
+
                 let has_inner_forall = has_quantifier(body, Quantifier::Forall);
                 let has_op_on_var = formula_has_op_on_var(body, var);
                 let inside_forall = !bound_spaces.is_empty();
@@ -618,6 +663,7 @@ impl<'a> ProverState<'a> {
                     self.kb,
                     cand_budget,
                     self.deadline,
+                    self.allowed_named_spaces.as_ref(),
                 )?;
                 if let Some(ref allowed) = self.allowed_named_spaces {
                     candidates.retain(|c| match c {
@@ -773,14 +819,15 @@ impl<'a> ProverState<'a> {
                 let mut cands: Vec<SpaceExpr> = Vec::new();
                 let mut seen: HashSet<String> = HashSet::new();
                 // Prioritize classic non-productive counterexample seeds (`sorgenfrey-line`,
-                // `real-line`, `discrete-two`, ...) when they satisfy the member hypothesis,
-                // before falling back to generic `generate_space_candidates` results.
+                // `real-line`, `unit-interval`, `first-uncountable-ordinal`, `finite-discrete`, ...)
+                // when they satisfy the member hypothesis, before falling back to generic candidates.
                 let priority_seeds = [
                     "sorgenfrey-line",
                     "real-line",
-                    "first-uncountable-ordinal",
-                    "discrete-two",
                     "unit-interval",
+                    "first-uncountable-ordinal",
+                    "finite-discrete",
+                    "discrete-naturals",
                 ];
                 if let Some((mem_var, mem_body)) = find_member_forall_body(body, var) {
                     let (req_pos, req_neg, _, _, _) =
@@ -812,6 +859,7 @@ impl<'a> ProverState<'a> {
                         self.kb,
                         c_budget,
                         self.deadline,
+                        self.allowed_named_spaces.as_ref(),
                     ) {
                         for c in found {
                             if let SpaceExpr::Named { ref id } = c {
@@ -836,23 +884,48 @@ impl<'a> ProverState<'a> {
                         _ => true,
                     });
                 }
-                for member in cands.into_iter().take(5) {
-                    self.deadline.check()?;
-                    if self.nodes_visited >= self.budget.max_prover_nodes {
-                        break;
-                    }
-                    let prod = SpaceExpr::Op {
-                        op: "countable-power".to_string(),
-                        args: vec![member.clone()],
-                    };
-                    let inst = subst_family_const_formula(body, var, &member, &prod);
-                    if let Some(sub) = self.prove(env, &inst, bound_spaces, bound_cards)? {
-                        return Ok(Some(ProofNode::ExistsConstFamily {
-                            var: var.clone(),
-                            member,
-                            prod,
-                            body: Box::new(sub),
-                        }));
+                // Try constant families indexed by:
+                // 1) `2` (`member^2 ≃ₜ member × member`, e.g. Sorgenfrey plane refutes normal/paracompact/Lindelof)
+                // 2) `ℕ` (`countable-power(member)`, e.g. `ℝ^ℕ` refutes locally-compact)
+                // 3) `aleph_1` (`member^aleph_1`, e.g. `I^aleph_1` refutes metrizable / first-countable)
+                // 4) `c` (`member^c`)
+                let index_variants: [Option<CardExpr>; 4] = [
+                    Some(CardExpr::Nat { value: 2 }),
+                    None,
+                    Some(CardExpr::Const {
+                        id: "aleph1".to_string(),
+                    }),
+                    Some(CardExpr::Const {
+                        id: "c".to_string(),
+                    }),
+                ];
+                let family_members: Vec<SpaceExpr> = cands.into_iter().take(5).collect();
+                for idx_exp in index_variants {
+                    for member in &family_members {
+                        self.deadline.check()?;
+                        if self.nodes_visited >= self.budget.max_prover_nodes {
+                            break;
+                        }
+                        let prod = match &idx_exp {
+                            None => SpaceExpr::Op {
+                                op: "countable-power".to_string(),
+                                args: vec![member.clone()],
+                            },
+                            Some(exp) => SpaceExpr::Power {
+                                base: Box::new(member.clone()),
+                                exp: Box::new(exp.clone()),
+                            },
+                        };
+                        let inst = subst_family_const_formula(body, var, member, &prod);
+                        if let Some(sub) = self.prove(env, &inst, bound_spaces, bound_cards)? {
+                            return Ok(Some(ProofNode::ExistsConstFamily {
+                                var: var.clone(),
+                                index_exp: idx_exp,
+                                member: member.clone(),
+                                prod,
+                                body: Box::new(sub),
+                            }));
+                        }
                     }
                 }
                 Ok(None)
@@ -2006,6 +2079,15 @@ impl<'a> ProverState<'a> {
             let mut probe = env.clone();
             let s_id = probe.intern_space(source, self.kb);
             let t_id = probe.intern_space(target, self.kb);
+            let has_product = probe
+                .spaces
+                .iter()
+                .any(|s| s.op.as_ref().is_some_and(|(o, _)| o == "product"));
+            let empty_known = vec![HashSet::new(); probe.spaces.len()];
+            probe.rels.close(&empty_known);
+            if !has_product && !probe.rels.embeds.contains_key(&(s_id, t_id)) {
+                return None;
+            }
             if let Ok(_) = probe.check_consistency(self.kb) {
                 if let Some(edge) = probe.rels.embeds.get(&(s_id, t_id)) {
                     if edge.quals.entails(quals) {
@@ -3820,9 +3902,17 @@ fn collect_multi_var_matches(
         max_witnesses: None,
         include_partial: false,
     };
-    let Ok(cands1) =
-        generate_space_candidates(&base_env, v1, b1, &[], &[], kb, sub_budget, soft_deadline)
-    else {
+    let Ok(cands1) = generate_space_candidates(
+        &base_env,
+        v1,
+        b1,
+        &[],
+        &[],
+        kb,
+        sub_budget,
+        soft_deadline,
+        None,
+    ) else {
         return out;
     };
     let mut prover = ProverState::new(kb, sub_budget, soft_deadline);
@@ -3841,6 +3931,7 @@ fn collect_multi_var_matches(
             kb,
             sub_budget,
             soft_deadline,
+            None,
         ) else {
             break;
         };
@@ -3869,4 +3960,56 @@ fn collect_multi_var_matches(
         }
     }
     out
+}
+
+/// If `body` is a small disjunction `B1 | ... | Bk` or a conjunction containing 1–2 small
+/// disjunctions `A & (B1 | ... | Bk)`, return the equivalent expanded branches
+/// `[A & B1, ..., A & Bk]` so existential search gets full bitmask/construction pruning on each.
+fn split_exists_disjunction(body: &Formula) -> Option<Vec<Formula>> {
+    match body {
+        Formula::Or(items) if (2..=8).contains(&items.len()) => Some(items.clone()),
+        Formula::And(_) => {
+            fn flatten_and<'a>(f: &'a Formula, out: &mut Vec<&'a Formula>) {
+                match f {
+                    Formula::And(items) => {
+                        for it in items {
+                            flatten_and(it, out);
+                        }
+                    }
+                    other => out.push(other),
+                }
+            }
+            let mut flat = Vec::new();
+            flatten_and(body, &mut flat);
+            let mut or_indices = Vec::new();
+            for (idx, it) in flat.iter().enumerate() {
+                if let Formula::Or(ds) = it {
+                    if (2..=8).contains(&ds.len()) {
+                        or_indices.push(idx);
+                    }
+                }
+            }
+            if or_indices.is_empty() || or_indices.len() > 2 {
+                return None;
+            }
+            let split_idx = or_indices[0];
+            let Formula::Or(ds) = flat[split_idx] else {
+                return None;
+            };
+            let mut branches = Vec::with_capacity(ds.len());
+            for d in ds {
+                let mut parts = Vec::with_capacity(flat.len());
+                for (idx, it) in flat.iter().enumerate() {
+                    if idx == split_idx {
+                        parts.push(d.clone());
+                    } else {
+                        parts.push((*it).clone());
+                    }
+                }
+                branches.push(Formula::And(parts));
+            }
+            Some(branches)
+        }
+        _ => None,
+    }
 }

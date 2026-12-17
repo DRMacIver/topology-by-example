@@ -2404,8 +2404,8 @@ private theorem uncountableJohnstone_no_injective_continuous
   have hK_fin : K.Finite := Set.Finite.of_finite_image hK_img_fin hg_inj.injOn
   exact (Set.infinite_range_of_injective hseq_inj) (hK_fin.subset (subset_insert x _))
 
-/-- `UncountableJohnstoneDcpo` is not arc-connected: no injective continuous map from `[0, 1]`
-exists. -/
+/-- `UncountableJohnstoneDcpo` is not injectively path connected: no injective continuous map from
+`[0, 1]` exists. -/
 theorem uncountableJohnstone_not_injectivelyPathConnected : ¬ InjectivelyPathConnectedSpace
     UncountableJohnstoneDcpo := by
   intro harc
@@ -2417,7 +2417,8 @@ theorem uncountableJohnstone_not_injectivelyPathConnected : ¬ InjectivelyPathCo
   obtain ⟨p, hp_inj⟩ := harc.exists_injective_path a b hab
   exact uncountableJohnstone_no_injective_continuous p p.continuous hp_inj
 
-/-- `UncountableJohnstoneDcpo` is not locally arc-connected: it has no injective path at all. -/
+/-- `UncountableJohnstoneDcpo` is not locally injectively path connected: it has no injective path
+at all. -/
 theorem uncountableJohnstone_not_locallyInjectivelyPathConnected :
     ¬ LocallyInjectivelyPathConnectedSpace UncountableJohnstoneDcpo := by
   intro hloc

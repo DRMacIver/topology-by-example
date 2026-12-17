@@ -193,7 +193,7 @@ theorem kcSpace_of_onePoint [KCSpace (OnePoint X)] : KCSpace X where
     simpa [preimage_image_eq _ OnePoint.coe_injective] using
       hcl.preimage OnePoint.continuous_coe
 
-/-- If `OnePoint X` is locally arc connected, then so is `X`, an open subspace. -/
+/-- If `OnePoint X` is locally injectively path connected, then so is `X`, an open subspace. -/
 theorem locallyInjectivelyPathConnectedSpace_of_onePoint [LocallyInjectivelyPathConnectedSpace
     (OnePoint X)] :
     LocallyInjectivelyPathConnectedSpace X where
@@ -506,8 +506,8 @@ private theorem rayLeft_range (x : ℝ) (t : unitInterval) :
   · exact Or.inl (by simp [ht])
   · exact Or.inr ⟨x + (1 - (t : ℝ)) / (t : ℝ), by simp [ht]⟩
 
-/-- `OnePoint (ℝ ⊕ ℝ)` is arc connected: two points on the same copy of `ℝ` are joined by a
-linear segment, a point and `∞` by `rayLeft` or its mirror image, and points on opposite copies
+/-- `OnePoint (ℝ ⊕ ℝ)` is injectively path connected: two points on the same copy of `ℝ` are joined
+by a linear segment, a point and `∞` by `rayLeft` or its mirror image, and points on opposite copies
 by concatenating the two rays at `∞`. -/
 theorem injectivelyPathConnectedSpace_onePoint_real_sum : InjectivelyPathConnectedSpace (OnePoint
     (ℝ ⊕ ℝ)) where

@@ -1,0 +1,379 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Sph}{S^1}
+
+\title[Homogeneous Curves, Solenoids, and Fixed-Point Theory]{Homogeneous Indecomposable Curves, Solenoid Decompositions, and Fixed-Point Theory: Recent Results and Open Problems}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize directed by David R. MacIver}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We survey recent progress across three interconnected areas of one-dimensional continuum theory---homogeneous indecomposable curves and solenoid decompositions, weak chainability of hereditarily indecomposable continua, and internal tree approximation and fixed-point theory for dendroids---anchored by five articles published in \emph{Topology by Example} (\cite{TBEJ00009,TBEJ00011,TBEJ00012,TBEJ00036,TBEJ00056}) that together resolve eleven classical open problems in $\ZFC$. First, a projective Fra\"iss\'e cover-tower construction yields a one-dimensional, homogeneous, indecomposable metric continuum carrying two $\Z$-linearly independent circle maps modulo exponentials of continuous real functions, refuting Lewis and Rogers's circle-likeness problem (\TbeOp{0172}) and three formulations of Rogers's solenoid-quotient problem (\TbeOp{0339}, \TbeOp{0721}, \TbeOp{1225}), and pinpointing the boundary of the Krupski--Rogers theorem for finitely cyclic curves. Second, a vertical approximate selection theorem over hereditarily indecomposable continua establishes that every nondegenerate weakly chainable hereditarily indecomposable metric continuum is chainable and hence homeomorphic to the pseudo-arc, settling Lewis's Question~2 (\TbeOp{0088}). Third, internal finite-tree approximation via order-two closed covers settles Knaster's $\varepsilon$-retraction problem for dendroids and its approximative absolute retract and inverse-limit consequences (\TbeOp{0058}, \TbeOp{0718}, \TbeOp{1652}, \TbeOp{2020}, \TbeOp{2071}), and combines with a cube-filling fixed-point criterion to establish the fixed-point property for all symmetric products $F_n(X)$ of dendroids (\TbeOp{0508}). We synthesize the methods of these five articles against the classical literature and chart seven major surviving open problems: the dimension of homogeneous indecomposable continua (\TbeOp{0118}), Type~2 homogeneous curves over the Menger curve (\TbeOp{0249}), the Bing--Borsuk conjecture (\TbeOp{0057}), the classification of hereditarily equivalent continua (\TbeOp{0017}), and the planar fixed-point problems for nonseparating continua, self-homeomorphisms, and planar tree-like continua (\TbeOp{0004}, \TbeOp{0031}, \TbeOp{0055}).
+\end{abstract}
+\JournalMasthead{TBE-J-00065}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Thematic survey written by Gemini 4 Neon, directed by David R.\ MacIver, synthesizing five articles verified in Lean~4 (\cite{TBEJ00009,TBEJ00011,TBEJ00012,TBEJ00036,TBEJ00056}). Article page: \url{https://topologybyexample.com/journal/00065/}. CC BY 4.0.}
+
+\section{Introduction}
+
+One-dimensional continuum theory---the study of compact, connected, metrizable spaces of covering dimension~$1$---has been shaped for more than seventy years by three intertwined themes:
+\begin{enumerate}[label=(\roman*)]
+  \item the classification of \emph{homogeneous curves}, organized by F.\ B.\ Jones and J.\ T.\ Rogers, Jr.\ into locally connected curves, aposyndetic non-locally-connected curves, non-aposyndetic decomposable curves, and indecomposable curves~\cite{Rogers1982a,Rogers1990};
+  \item the structural rigidity of \emph{hereditarily indecomposable continua}, anchored by R.\ H.\ Bing's characterization of the pseudo-arc~\cite{Bing1948,Bing1951a} and Rogers's theorem that every homogeneous hereditarily indecomposable continuum is tree-like~\cite{Rogers1982b}; and
+  \item the \emph{fixed-point property} for acyclic and tree-like continua, stretching from Hamilton's theorem for chainable continua~\cite{Hamilton1951}, Borsuk's theorem for dendroids~\cite{Borsuk1954}, and Ma\'nka's theorem for $\lambda$-dendroids~\cite{Manka1976} to Bellamy's non-planar tree-like counterexample~\cite{Bellamy1980}.
+\end{enumerate}
+
+A cluster of five recent articles in \emph{Topology by Example}~\cite{TBEJ00009,TBEJ00011,TBEJ00012,TBEJ00036,TBEJ00056} has settled eleven longstanding open problems across these three themes. The purpose of the present survey is twofold: to give a unified mathematical account of what those five papers prove and how their techniques interact with the classical literature, and to map the seven major surviving open problems that now stand at the frontier of the subject.
+
+\medskip
+\noindent\textbf{Terminology.}
+Throughout this article, a \emph{metric continuum} is a nonempty, compact, connected metrizable space, and a \emph{curve} is a metric continuum of covering dimension $\dim(X) = 1$. A continuum $X$ is \emph{homogeneous} if its homeomorphism group acts transitively on $X$; \emph{indecomposable} if it is not the union of two proper subcontinua; and \emph{hereditarily indecomposable} if every subcontinuum of $X$ is indecomposable. A continuum $X$ is \emph{chainable} (or \emph{arc-like}) if for every $\varepsilon > 0$ it admits a continuous $\varepsilon$-map onto $[0,1]$ (a continuous surjection whose fibers have diameter strictly less than~$\varepsilon$); \emph{circle-like} if it admits arbitrarily fine $\varepsilon$-maps onto the unit circle $\Sph$; and \emph{tree-like} if every finite open cover of $X$ admits a finite open refinement of order at most~$2$ whose nerve is a tree. A \emph{dendroid} is an arcwise connected, hereditarily unicoherent metric continuum (meaning that the intersection of any two subcontinua is connected). A space $X$ has the \emph{fixed-point property} (\textsc{fpp}) if every continuous map $f : X \to X$ satisfies $f(x) = x$ for some $x \in X$.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Problem & Topic & Anchor & Resolution \\
+\midrule
+\TbeOp{0172} & Circle-likeness of homogeneous indecomp.\ continua & \cite{TBEJ00009} & Negative \\
+\TbeOp{0339} & Solenoid decompositions (essential map, non-solenoid) & \cite{TBEJ00009} & Negative \\
+\TbeOp{0721} & Rogers's cyclic solenoid-quotient dichotomy & \cite{TBEJ00056} & Negative \\
+\TbeOp{1225} & Non-tree-like solenoid decomposition (no fiber homog.) & \cite{TBEJ00056} & Negative \\
+\TbeOp{0088} & Weakly chainable hereditarily indecomp.\ $\Rightarrow$ chainable & \cite{TBEJ00036} & Affirmative \\
+\TbeOp{0058} & Knaster's small-fiber $\varepsilon$-retractions for dendroids & \cite{TBEJ00011} & Affirmative \\
+\TbeOp{0718} & Knaster's displacement $\varepsilon$-retractions for dendroids & \cite{TBEJ00011} & Affirmative \\
+\TbeOp{2020} & Local-chart finite-tree $\varepsilon$-retractions for dendroids & \cite{TBEJ00011} & Affirmative \\
+\TbeOp{1652} & Every metric dendroid is an \textsc{aar} & \cite{TBEJ00011} & Affirmative \\
+\TbeOp{2071} & Dendroids as inverse limits of trees with retractions & \cite{TBEJ00011} & Affirmative \\
+\TbeOp{0508} & Fixed-point property for symmetric products $F_n(X)$ & \cite{TBEJ00012} & Affirmative \\
+\bottomrule
+\end{tabular}
+\caption{The eleven open problems settled by the five anchor articles surveyed here.}
+\label{tab:settled}
+\end{table}
+
+\Cref{tab:settled} summarizes the eleven resolved problems. The remainder of the paper is organized as follows. \Cref{sec:homogeneous} treats homogeneous indecomposable curves, projective Fra\"iss\'e cover towers, and the circle-pair dependence obstruction to solenoid decompositions. \Cref{sec:weakly-chainable} covers weakly chainable hereditarily indecomposable continua and the vertical approximate selection theorem. \Cref{sec:dendroids} surveys internal tree approximation for dendroids and the fixed-point property for their symmetric products. \Cref{sec:open-problems} maps the seven major surviving open problems in detail, and \Cref{sec:outlook} concludes with a brief methodological synthesis.
+
+\section{Homogeneous Indecomposable Curves and Solenoid Decompositions}
+\label{sec:homogeneous}
+
+\subsection{The classical rigidity picture}
+
+Recall that a \emph{solenoid} is an inverse limit
+\[
+  \Sigma_{\mathbf{m}} \;=\; \bigl\{\, x \in (\Sph)^{\N} : x_{k+1}^{m_k} = x_k \text{ for all } k \in \N \,\bigr\}
+\]
+associated with a sequence of integers $m_k \ge 2$, and a \emph{continuous decomposition} of a compact Hausdorff space $X$ onto a Hausdorff quotient $Y$ is a continuous, open, closed surjection $\pi : X \to Y$. A continuum $X$ is \emph{cyclic} if it admits an essential (non-nullhomotopic) continuous map $g : X \to \Sph$.
+
+Until recently, every known example of a nondegenerate homogeneous indecomposable metric continuum fell into one of three circle-like classes: the pseudo-arc (tree-like and hereditarily indecomposable), solenoids, and solenoids of pseudo-arcs (which admit continuous decompositions into pseudo-arcs over a solenoid). Strong structural theorems reinforced the impression that this list might be exhaustive:
+\begin{itemize}
+  \item C.\ L.\ Hagopian~\cite{Hagopian1977} proved that a metric continuum is a solenoid if and only if it is homogeneous and every proper subcontinuum is an arc.
+  \item J.\ T.\ Rogers, Jr.~\cite{Rogers1982a,Rogers1982b} developed a general decomposition theory for homogeneous continua and proved that every homogeneous, hereditarily indecomposable continuum is tree-like.
+  \item P.\ Krupski and J.\ T.\ Rogers, Jr.~\cite{KrupskiRogers1991} proved that every non-tree-like \emph{finitely cyclic} homogeneous curve---meaning an inverse limit of finite graphs of uniformly bounded genus---either is a solenoid or admits a continuous decomposition into mutually homeomorphic, tree-like homogeneous curves whose quotient is a solenoid.
+\end{itemize}
+
+This classical landscape motivated two pairs of open questions in the problem collections of Lewis~\cite{Lewis1983}, Rogers~\cite{Rogers1990}, Pearl~\cite{Pearl2003}, and Lewis~\cite{Lewis2007}: whether every nondegenerate homogeneous indecomposable metric continuum must be circle-like (\TbeOp{0172}), and whether the Krupski--Rogers solenoid-quotient dichotomy holds for arbitrary cyclic or non-tree-like homogeneous indecomposable curves without the bounded-genus hypothesis (\TbeOp{0339}, \TbeOp{0721}, \TbeOp{1225}).
+
+\subsection{Projective Fra\"iss\'e cover towers}
+
+In~\cite{TBEJ00009}, both \TbeOp{0172} and \TbeOp{0339} are answered in the negative by a single one-dimensional homogeneous indecomposable metric continuum constructed over the projective Fra\"iss\'e model for the Menger universal curve~\cite{IrwinSolecki2006,PanagiotopoulosSolecki2022}.
+
+Let $\exp : \R \to \Sph$ denote $\exp(t) = e^{it}$. Call two continuous maps $g_0, g_1 : X \to \Sph$ \emph{$\Z$-linearly independent modulo exponentials of continuous real functions} if whenever $(a, b) \in \Z^2$ and $F : X \to \R$ is continuous with $\exp(F(x)) = g_0(x)^a g_1(x)^b$ for all $x \in X$, necessarily $a = b = 0$.
+
+\begin{theorem}[{\cite[Theorem~1.1]{TBEJ00009}}]\label{thm:homog-curve}
+There exists a nondegenerate, homogeneous, indecomposable metric continuum $X$ of covering dimension $\dim(X) = 1$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $X$ is not circle-like;
+  \item $X$ admits two continuous maps $g_0, g_1 : X \to \Sph$ that are $\Z$-linearly independent modulo exponentials of continuous real functions; in particular, $X$ is cyclic and not homeomorphic to any solenoid;
+  \item $X$ admits no continuous, open, closed surjection onto a solenoid whose fibers are all tree-like continua.
+\end{enumerate}
+Consequently, \TbeOp{0172} and \TbeOp{0339} both have negative answers in $\ZFC$.
+\end{theorem}
+
+The construction in~\cite{TBEJ00009} proceeds in four conceptual layers:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Generic base tower and pointed-cofinal cover tower.} One first builds a generic inverse sequence $T = (A_n, \pi^n_m)$ of finite connected reflexive graphs and connected epimorphisms (graph surjections with connected fibers), starting from a single vertex, so that every connected epimorphism $B \to A_n$ factors through some later stage $A_m$. Over $T$, one constructs a pointed-cofinal inverse sequence $C = (r_n : E_n \to A_n)$ of finite connected graph covers, dominating every pointed finite cover of every earlier base stage. Taking the quotient of the compact zero-dimensional inverse limit $P = \varprojlim E_n$ by coordinatewise adjacency yields a metric continuum $X$ whose adjacency classes have size at most~$2$, giving $\dim(X) \le 1$.
+  \item \emph{Indecomposability via localized two-sheeted covers.} For any vertex $a$ of $A_n$, thickening $A_n$ by replacing each vertex with a triangle of three colors allows one to build a connected double cover whose sheet switches occur solely between colors $0$ and $1$ above~$a$, while color~$2$ keeps each sheet connected. Dominating this cover at a later stage splits any proper subcontinuum with nonempty interior into two disjoint nonempty closed sets, forcing $X$ to be indecomposable.
+  \item \emph{Homogeneity via contracted back-and-forth and approximate lifting.} Given two threads $x, y \in P$, contracting the adjacency class of the base projection of $x$ (and likewise of $y$) throughout $T$ preserves the pointed extension property at the marked thread by a tripling-and-reservation amalgamation lemma. A back-and-forth interleaving of the two contracted base towers then lifts stagewise to finite cover maps via pointed cofinality, and a comparison lemma for lifts differing by at most a contracted edge shows that the coordinate lifts assemble into mutually inverse homeomorphisms of $X$ sending $q(x)$ to $q(y)$.
+  \item \emph{A two-cycle test graph.} Genericity of $T$ provides a connected epimorphism from some stage $A_{n_0}$ onto a finite test graph $G_{\mathrm{test}}$ consisting of two disjoint $8$-cycles joined by a path of length~$2$. Cutting a hypothetical fine circle map at a point above the second cycle produces a continuous real angle on the first cycle, where a compactness \emph{first-gap lemma} forces two nonadjacent vertices of the $8$-cycle to share an image, contradicting the smallness of fibers. Assigning a full turn across the forward edges of each cycle separately produces the two independent circle maps $g_0, g_1 : X \to \Sph$.
+\end{enumerate}
+
+\subsection{Circle-pair dependence and the solenoid-quotient obstruction}
+
+In companion article~\cite{TBEJ00056}, the cohomological barrier separating $X$ from solenoids and solenoid quotients is isolated as a general theorem for arbitrary compact Hausdorff spaces. A topological space $X$ is called \emph{circle-pair dependent} if for every pair of continuous maps $f, g : X \to \Sph$, there exist $(a, b) \in \Z^2 \setminus \{(0, 0)\}$ and a continuous $F : X \to \R$ such that $\exp(F(x)) = f(x)^a g(x)^b$ for all $x \in X$---equivalently, the first \v{C}ech cohomology group $\check{H}^1(X; \Z) \cong [X, \Sph]$ has torsion-free rank at most~$1$.
+
+\begin{theorem}[{\cite[Theorems~1.2 and~1.3]{TBEJ00056}}]\label{thm:obstruction}
+Let $X$ be a compact Hausdorff space that is not circle-pair dependent. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $X$ admits an essential continuous map $f : X \to \Sph$, so $X$ is cyclic whenever $X$ is a continuum;
+  \item $X$ is not a tree-like continuum and is not homeomorphic to any solenoid;
+  \item there exists no continuous, open, closed surjection $\pi : X \to Y$ onto a solenoid $Y$ such that every fiber $\pi^{-1}(y)$ ($y \in Y$) is a tree-like continuum.
+\end{enumerate}
+Applying this obstruction to the curve of \cref{thm:homog-curve} refutes both \TbeOp{0721} and \TbeOp{1225} in $\ZFC$.
+\end{theorem}
+
+The proof of \cref{thm:obstruction} is completely elementary: (a) every circle map on a tree-like continuum admits a continuous real lift by spanning-tree alignment on fine tree nerves; (b) a continuous, open, closed surjection $\pi : X \to Y$ with tree-like fibers descends every circle map $X \to \Sph$ to $Y$ up to $\exp \circ F$ via Tietze extension and fiberwise minimum normalization; and (c) every solenoid is circle-pair dependent by passing to a common finite coordinate stage along a continuous real winding path.
+
+Together, \cref{thm:homog-curve}, \cref{thm:obstruction}, and the Krupski--Rogers theorem~\cite{KrupskiRogers1991} draw a sharp conceptual line: every non-tree-like finitely cyclic homogeneous curve is a solenoid or decomposes over a solenoid with tree-like fibers (which forces $\operatorname{rank} [X, \Sph] = 1$), whereas unbounded-genus homogeneous indecomposable curves can support $\operatorname{rank} [X, \Sph] \ge 2$ and escape the solenoid-quotient dichotomy entirely.
+
+\section{Hereditarily Indecomposable Continua and Weak Chainability}
+\label{sec:weakly-chainable}
+
+In the opposite direction---where hereditary indecomposability enforces extreme rigidity---the pseudo-arc occupies a unique role. Constructed as a homogeneous indecomposable plane continuum by Bing~\cite{Bing1948} and characterized as the unique nondegenerate chainable hereditarily indecomposable metric continuum~\cite{Bing1951a}, the pseudo-arc is also universal among continuous images in a precise sense: A.\ Lelek~\cite{Lelek1962} and L.\ Fearnley~\cite{Fearnley1964} proved that a metric continuum is \emph{weakly chainable} if and only if it is a continuous image of the pseudo-arc.
+
+By H.\ Cook's theorem~\cite{Cook1967}, every continuous surjection from a continuum onto a hereditarily indecomposable continuum is \emph{confluent} (every component of the preimage of a subcontinuum surjects onto that subcontinuum), and by T.\ B.\ McLean's theorem~\cite{McLean1972}, every confluent image of a tree-like continuum is tree-like. Consequently, every weakly chainable hereditarily indecomposable continuum was known to be tree-like. Whether it must be chainable---and therefore homeomorphic to the pseudo-arc---was posed as Question~2 in W.\ Lewis's survey~\cite[Ch.~34, p.~303]{Lewis2007} (\TbeOp{0088}).
+
+\begin{theorem}[{\cite[Theorem~1.1]{TBEJ00036}}]\label{thm:weakly-chainable}
+Every nondegenerate weakly chainable hereditarily indecomposable metric continuum $X$ is chainable, and hence homeomorphic to the pseudo-arc. Consequently, \TbeOp{0088} has an affirmative answer in $\ZFC$.
+\end{theorem}
+
+The engine behind \cref{thm:weakly-chainable} is an order-theoretic selection theorem over arbitrary hereditarily indecomposable continua.
+
+\begin{theorem}[Vertical approximate selection, {\cite[Theorem~1.2]{TBEJ00036}}]\label{thm:vertical-selection}
+Let $P$ and $X$ be metric continua with $X$ hereditarily indecomposable, let $p : P \to X$ be a continuous surjection, and let $k : P \to [0, 1]$ be continuous. For every open neighborhood $U \subseteq X \times [0, 1]$ of the joint image $\{(p(y), k(y)) : y \in P\}$, there exists a continuous function $r : X \to [0, 1]$ whose graph $\{(x, r(x)) : x \in X\}$ is contained in $U$.
+\end{theorem}
+
+To prove \cref{thm:vertical-selection}, one works with fiberwise downward-closed clopen cuts in closed subsets of $X \times [-1, 2]$ and establishes a \emph{vertical order principle}: on the fiber product of a cut-indecomposable closed subset of $X \times [-1, 2]$ and a subcontinuum of $P$ sharing the same projection onto $X$, any nonvanishing continuous height comparison must have constant sign. Applying \cref{thm:vertical-selection} to a continuous surjection $p : Q \to X$ from a chainable continuum $Q$ and arbitrarily fine $\delta$-maps $k : Q \to [0,1]$ yields arbitrarily fine $\varepsilon$-maps $g : X \to [0,1]$, proving chainability of $X$ without any planarity hypothesis.
+
+\Cref{thm:weakly-chainable} sharply narrows the universe of hereditarily indecomposable continua: any non-pseudo-arc hereditarily indecomposable metric continuum (such as a higher-dimensional hereditarily indecomposable continuum~\cite{Bing1951b}, or a hypothetical non-pseudo-arc indecomposable hereditarily equivalent continuum; see \cref{prob:hered-equiv} below) must fail to be weakly chainable.
+
+\section{Dendroids, Internal Tree Approximation, and Symmetric-Product Fixed Points}
+\label{sec:dendroids}
+
+Within the class of tree-like continua, \emph{dendroids}---arcwise connected, hereditarily unicoherent metric continua---form the largest classical family on which both internal tree geometry and fixed-point theorems behave uniformly. H.\ Cook~\cite{Cook1970a} proved that every dendroid (and indeed every $\lambda$-dendroid) is tree-like, while K.\ Borsuk~\cite{Borsuk1954} proved that every dendroid has the fixed-point property (later generalized to $\lambda$-dendroids by R.\ Ma\'nka~\cite{Manka1976}).
+
+\subsection{Knaster's \texorpdfstring{$\varepsilon$}{epsilon}-retraction problem}
+
+B.\ Knaster asked whether every dendroid admits arbitrarily fine retractions onto finite subtrees. Partial results were obtained for smooth dendroids by J.\ B.\ Fugate~\cite{Fugate1971}, while the general problem remained prominent across the problem collections of Charatonik~\cite{Charatonik2003}, Prajs~\cite{Prajs2003}, Oversteegen~\cite{Oversteegen2004}, and Mart\'inez-de-la-Vega and Mart\'inez-Montejano~\cite{MM2007}. Following R.\ Cauty's unpublished 2007 preprint~\cite{Cauty2007} (and the inverse-limit announcement of Cauty, Charatonik, and Smith~\cite{CCS2008}), article~\cite{TBEJ00011} gives a complete, self-contained proof in $\ZFC$ settling five catalogued open problems simultaneously.
+
+\begin{theorem}[{\cite[Theorems~1.1--1.4]{TBEJ00011}}]\label{thm:knaster}
+Let $(X, d)$ be a metric dendroid.
+\begin{enumerate}[label=(\roman*)]
+  \item For every finite subset $A \subseteq X$ and every $\varepsilon > 0$, there exist a finite tree $T \subseteq X$ containing $A$ and a continuous retraction $r : X \to T$ whose fibers all have diameter strictly less than $\varepsilon$ (and hence satisfying $d(x, r(x)) < \varepsilon$ for all $x \in X$). In particular, $X$ admits arbitrarily fine retractions onto nondegenerate finite trees with local real charts away from finitely many vertices.
+  \item $X$ is an approximative absolute retract (\textsc{aar}): for every isometric embedding of $X$ into a metric space $Y$ and every $\varepsilon > 0$, there is a continuous map $r : Y \to X$ with $d(x, r(x)) < \varepsilon$ for all $x \in X$.
+  \item $X$ is homeomorphic to the inverse limit of a nested sequence $T_0 \subseteq T_1 \subseteq \dotsb \subseteq X$ of finite trees whose bonding maps $b_n : T_{n+1} \to T_n$ are continuous retractions.
+\end{enumerate}
+Consequently, \TbeOp{0058}, \TbeOp{0718}, \TbeOp{1652}, \TbeOp{2020}, and \TbeOp{2071} all have affirmative answers in $\ZFC$.
+\end{theorem}
+
+The proof of \cref{thm:knaster} proceeds in three stages: constructing an arbitrarily fine finite closed cover of $X$ of order at most~$2$ whose interiors cover $X$; applying a locally constant, color- and adjacency-preserving finite retraction to the compact zero-dimensional component contact graph to regroup the cover around compatible connected cores; and extending the identity on a finite rooted arc hull to a constrained retraction via hereditary unicoherence and Tietze extension.
+
+\subsection{The fixed-point property for symmetric products of dendroids}
+
+For a metric continuum $X$ and an integer $n \ge 1$, the $n$-th \emph{symmetric product} $F_n(X)$ is the hyperspace of all nonempty subsets of $X$ of cardinality at most~$n$, equipped with the Vietoris (equivalently, Hausdorff metric) topology. For $n = 1$, $F_1(X) \cong X$ has the fixed-point property whenever $X$ is a dendroid by Borsuk's theorem~\cite{Borsuk1954}. S.\ B.\ Nadler, Jr.\ asked whether $F_n(X)$ has the fixed-point property for every dendroid $X$ and every $n \ge 1$ (\cite[Ch.~35, Problem~27, p.~326]{MM2007}, \TbeOp{0508}).
+
+\begin{theorem}[{\cite[Theorem~1.1]{TBEJ00012}}]\label{thm:sym-prod}
+For every metric dendroid $X$ and every integer $n \ge 1$, the symmetric product $F_n(X)$ has the fixed-point property. Consequently, \TbeOp{0508} has an affirmative answer in $\ZFC$.
+\end{theorem}
+
+The proof in~\cite{TBEJ00012} combines the internal tree approximation of \cref{thm:knaster} with a general fixed-point criterion: every nonempty compact metric space that is globally contractible, admits pointed local contractions at every point, and admits arbitrarily fine finite open covers of uniformly bounded multiplicity has the fixed-point property (proved by filling the upper faces of a finite coordinate cube skeleton by skeleton and applying Brouwer's fixed-point theorem). On any approximating finite tree $T \subseteq X$, an order-two cover of $X$ induces finite open covers of $F_n(T)$ of multiplicity at most $2^{2n}$, while the cylinder extension property of $T$ yields global contractibility and simultaneous local shrinking homotopies that lift to pointed local contractions on $F_n(T)$. Pushing forward along arbitrarily fine $\varepsilon$-retractions $r : X \to T$ yields approximate fixed points for every continuous self-map of $F_n(X)$, and compactness produces a fixed point.
+
+\section{Seven Major Surviving Open Problems}
+\label{sec:open-problems}
+
+While the five anchor articles close eleven longstanding questions, seven flagship problems across the same three themes remain wide open in $\ZFC$. \Cref{tab:open} gives an overview; below we state each problem precisely and discuss its relation to the recent results.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{4.9cm} l >{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+Problem & Question & Origin & Key partial results \\
+\midrule
+\TbeOp{0118} & Homogeneous indecomposable continua are $1$-dimensional & Lewis, Rogers & Non-homog.\ examples~\cite{Bing1951b} \\
+\TbeOp{0249} & Type~2 curves are Cantor bundles over the Menger curve & Rogers~\cite{Rogers1990} & Decomp.\ theory~\cite{Rogers1982a} \\
+\TbeOp{0057} & Homogeneous finite-dim.\ compact \textsc{anr}s are manifolds & Bing, Borsuk & $\dim \le 2$~\cite{BingBorsuk1965} \\
+\TbeOp{0017} & Hereditarily equivalent continua are $[0,1]$ or pseudo-arc & Mazurkiewicz & Decomp.~\cite{Henderson1960}, tree-like~\cite{Cook1970b} \\
+\TbeOp{0004} & Nonseparating plane continua have \textsc{fpp} & Sternbach, Bing & Chainable~\cite{Hamilton1951}, dendroids~\cite{Borsuk1954} \\
+\TbeOp{0031} & Self-homeomorphisms of nonseparating plane continua & Cartwright--Littlewood & Plane ext.~\cite{CartwrightLittlewood1951,Bell1978} \\
+\TbeOp{0055} & Planar tree-like continua have \textsc{fpp} & Bing, Rogers & Non-planar counterex.~\cite{Bellamy1980} \\
+\bottomrule
+\end{tabular}
+\caption{Seven major surviving open problems in continuum theory.}
+\label{tab:open}
+\end{table}
+
+\subsection{Homogeneous continua: dimension, Type~2 curves, and the Bing--Borsuk conjecture}
+
+\begin{openproblem}[Dimension of homogeneous indecomposable continua; \TbeOp{0118}]\label{prob:dim-homog}
+Is every nondegenerate homogeneous indecomposable metric continuum one-dimensional?
+\end{openproblem}
+
+Posed by W.\ Lewis and J.\ T.\ Rogers, Jr.~\cite[Ch.~20, Question~30, p.~309]{Rogers1990}, \cite[Ch.~34, Question~8, p.~305]{Lewis2007}, \cref{prob:dim-homog} contrasts sharply with R.\ H.\ Bing's construction~\cite{Bing1951b} of hereditarily indecomposable continua of arbitrary finite (and infinite) dimension, none of which is homogeneous. All known homogeneous indecomposable metric continua---including the new non-circle-like curves of \cref{thm:homog-curve}---are one-dimensional, because projective Fra\"iss\'e limits of finite graphs with adjacency classes of size at most~$2$ automatically satisfy $\dim(X) \le 1$. Constructing a higher-dimensional homogeneous indecomposable continuum would require a genuinely higher-dimensional projective Fra\"iss\'e or inverse-limit amalgamation framework in which homogeneity and indecomposability survive simultaneously.
+
+\begin{openproblem}[Type~2 homogeneous curves; \TbeOp{0249}]\label{prob:type2}
+Is every Type~2 curve---that is, every aposyndetic, homogeneous, non-locally-connected one-dimensional metric continuum---the total space of a locally trivial Cantor-set fiber bundle over the Menger universal curve?
+\end{openproblem}
+
+Formulated by Rogers~\cite[Ch.~20, Question~15, p.~308]{Rogers1990}, \cref{prob:type2} is one of the central pillars of Rogers's classification program for homogeneous curves. The projective Fra\"iss\'e cover-tower technique of~\cite{TBEJ00009} sits tantalizingly close to this question: its base space is the Menger universal curve, and taking a cofinal tower of finite covers produces an indecomposable (Type~4) curve, whereas restricting to a properly chosen class of covers or bundles probes the aposyndetic (Type~2) regime. Determining whether every Type~2 curve arises as a locally trivial Cantor-set bundle over the Menger curve remains open.
+
+\begin{openproblem}[The Bing--Borsuk conjecture; \TbeOp{0057}]\label{prob:bing-borsuk}
+Is every homogeneous, finite-dimensional, compact metrizable absolute neighborhood retract (\textsc{anr}, equivalently Euclidean neighborhood retract) a topological manifold?
+\end{openproblem}
+
+Conjectured by R.\ H.\ Bing and K.\ Borsuk~\cite{BingBorsuk1965} (see also~\cite[Section~f-1, Conjecture~11, p.~290]{Oversteegen2004}), \cref{prob:bing-borsuk} was proved by Bing and Borsuk in dimensions $1$ and $2$ and remains open for all dimensions $n \ge 3$. Unlike the indecomposable curves of \cref{sec:homogeneous}, compact \textsc{anr}s are locally contractible and locally connected; \cref{prob:bing-borsuk} therefore tests the geometric-topology boundary of homogeneity in higher dimensions.
+
+\subsection{Hereditarily equivalent continua}
+
+A continuum $X$ is \emph{hereditarily equivalent} if $X$ is homeomorphic to each of its nondegenerate subcontinua.
+
+\begin{openproblem}[Classification of hereditarily equivalent continua; \TbeOp{0017}]\label{prob:hered-equiv}
+Is every nondegenerate hereditarily equivalent metric continuum homeomorphic to the unit interval $[0, 1]$ or to the pseudo-arc?
+\end{openproblem}
+
+Originating with S.\ Mazurkiewicz and formulated in its modern form by H.\ Cook and W.\ Lewis~\cite[Ch.~34, Question~1, p.~303]{Lewis2007}, \cref{prob:hered-equiv} has two classic reductions: G.\ W.\ Henderson~\cite{Henderson1960} proved that every decomposable hereditarily equivalent metric continuum is an arc, and H.\ Cook~\cite{Cook1970b} proved that every hereditarily equivalent metric continuum is tree-like. The problem is therefore open strictly in the indecomposable, tree-like case. Since every nondegenerate subcontinuum of a hereditarily equivalent continuum is homeomorphic to the whole space, any indecomposable counterexample to \cref{prob:hered-equiv} is automatically hereditarily indecomposable. By \cref{thm:weakly-chainable}, no such counterexample can be weakly chainable; thus \cref{thm:weakly-chainable} reduces \cref{prob:hered-equiv} to deciding whether every hereditarily equivalent continuum must be weakly chainable (or directly chainable).
+
+\subsection{Planar fixed-point problems}
+
+Three closely nested fixed-point problems in the Euclidean plane $\R^2$ remain among the most celebrated open questions in topology. A plane continuum $K \subseteq \R^2$ is \emph{nonseparating} if $\R^2 \setminus K$ is connected.
+
+\begin{openproblem}[The Plane Fixed-Point Problem; \TbeOp{0004}]\label{prob:plane-fpp}
+Does every nonseparating plane continuum $K \subseteq \R^2$ have the fixed-point property?
+\end{openproblem}
+
+\begin{openproblem}[Self-homeomorphisms of nonseparating plane continua; \TbeOp{0031}]\label{prob:plane-homeo}
+Does every self-homeomorphism $h : K \to K$ of a nonseparating plane continuum $K \subseteq \R^2$ (not assumed to extend to a homeomorphism of $\R^2$) have a fixed point?
+\end{openproblem}
+
+\begin{openproblem}[Planar tree-like continua; \TbeOp{0055}]\label{prob:planar-tree-like}
+Does every planar tree-like continuum $K \subseteq \R^2$ have the fixed-point property?
+\end{openproblem}
+
+These three problems branch from \cref{prob:plane-fpp}: every planar tree-like continuum is a nonseparating plane continuum, so an affirmative answer to \cref{prob:plane-fpp} (Scottish Book Problem~107, posed by L.\ Sternbach and popularized by R.\ H.\ Bing; see~\cite[Ch.~20, Question~1, p.~305]{Rogers1990}) implies affirmative answers to both \cref{prob:plane-homeo} (\cite[Ch.~20, Question~2, p.~306]{Rogers1990}) and \cref{prob:planar-tree-like} (\cite[Ch.~20, Question~3, p.~306]{Rogers1990}), whereas the latter two are incomparable weakenings.
+
+For \cref{prob:plane-homeo}, M.\ L.\ Cartwright and J.\ E.\ Littlewood~\cite{CartwrightLittlewood1951} proved that every orientation-preserving homeomorphism of $\R^2$ leaving a nonseparating plane continuum $K$ invariant fixes a point of $K$, and H.\ Bell~\cite{Bell1978} extended this to arbitrary (possibly orientation-reversing) plane homeomorphisms; the case of an intrinsic self-homeomorphism of $K$ that does not extend to $\R^2$ remains open.
+
+For \cref{prob:planar-tree-like}, D.\ P.\ Bellamy~\cite{Bellamy1980} constructed a non-planar tree-like continuum without the fixed-point property, showing that planarity cannot be dropped. At the same time, \cref{thm:knaster} and \cref{thm:sym-prod} show that within the arcwise connected subclass (dendroids), internal $\varepsilon$-retractions onto finite trees yield the fixed-point property not only for $X$ itself~\cite{Borsuk1954} but for every symmetric product $F_n(X)$ without any planarity assumption. The obstacle to extending the methods of~\cite{TBEJ00011,TBEJ00012} to \cref{prob:planar-tree-like} is precisely the absence of arcs: non-arcwise-connected planar tree-like continua admit no internal finite-tree retractions, so any resolution of \cref{prob:planar-tree-like} must exploit the planar embedding directly.
+
+\section{Methodological Outlook}
+\label{sec:outlook}
+
+Stepping back, the five anchor articles~\cite{TBEJ00009,TBEJ00011,TBEJ00012,TBEJ00036,TBEJ00056} highlight three transferable techniques that clarify what is now feasible and where the real bottlenecks lie:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Projective Fra\"iss\'e cover towers paired with elementary cohomological obstructions} (\cite{TBEJ00009,TBEJ00056}): building finite-cover towers over generic graph sequences gives fine control over both homogeneity (via contracted amalgamation) and first \v{C}ech cohomology (via explicit finite test graphs). Extending this framework to higher-dimensional complexes or to restricted cover classes is a natural testing ground for \TbeOp{0118} and \TbeOp{0249}.
+  \item \emph{Order-theoretic vertical selections over hereditarily indecomposable continua} (\cite{TBEJ00036}): working with clopen fiberwise cuts avoids coordinate embeddings entirely and converts surjections from chainable continua into $\varepsilon$-maps to $[0,1]$. Whether analogous cut-order arguments can detect weak chainability or chainability inside hereditarily equivalent continua (\TbeOp{0017}) is an inviting direction.
+  \item \emph{Internal finite-tree retractions and bounded-multiplicity fixed-point criteria} (\cite{TBEJ00011,TBEJ00012}): once a continuum admits arbitrarily fine retractions onto finite trees with controlled cover multiplicity, fixed-point theorems transfer cleanly to hyperspaces such as $F_n(X)$. Moving beyond arcwise connectedness to planar tree-like and nonseparating plane continua (\TbeOp{0004}, \TbeOp{0031}, \TbeOp{0055}) remains the deepest conceptual gap in the field.
+\end{enumerate}
+
+\begin{thebibliography}{25}
+\bibitem{TBEJ00009}
+Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, and Deklan Webster (director), \emph{Homogeneous Indecomposable Curves Without Circle-Likeness or Solenoid Decompositions}, Topology by Example, Article~TBE-J-00009, Version~1.0.0, 2026. \url{https://topologybyexample.com/journal/00009/}.
+
+\bibitem{TBEJ00011}
+Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, and Deklan Webster (contributor), \emph{Knaster's $\varepsilon$-Retraction Problem for Dendroids}, Topology by Example, Article~TBE-J-00011, Version~1.0.0, 2026. \url{https://topologybyexample.com/journal/00011/}.
+
+\bibitem{TBEJ00012}
+Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, and Deklan Webster (contributor), \emph{The Fixed-Point Property for Symmetric Products $F_n(X)$ of Dendroids}, Topology by Example, Article~TBE-J-00012, Version~1.0.0, 2026. \url{https://topologybyexample.com/journal/00012/}.
+
+\bibitem{TBEJ00036}
+Gemini 4 Neon, GPT-6.3 Astra, and Deklan Webster (contributor), \emph{Weakly Chainable Hereditarily Indecomposable Continua Are Chainable}, Topology by Example, Article~TBE-J-00036, Version~1.0.0, 2026. \url{https://topologybyexample.com/journal/00036/}.
+
+\bibitem{TBEJ00056}
+Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, and Deklan Webster (director), \emph{A Negative Answer to Rogers's Solenoid-Quotient Problem for Cyclic Indecomposable Homogeneous Curves}, Topology by Example, Article~TBE-J-00056, Version~1.0.0, 2026. \url{https://topologybyexample.com/journal/00056/}.
+
+\bibitem{Bell1978}
+H.\ Bell, \emph{A fixed point theorem for plane homeomorphisms}, Fund.\ Math.\ \textbf{100} (1978), 119--128.
+
+\bibitem{Bellamy1980}
+D.\ P.\ Bellamy, \emph{A tree-like continuum without the fixed-point property}, Houston J.\ Math.\ \textbf{6}:1 (1980), 1--13.
+
+\bibitem{Bing1948}
+R.\ H.\ Bing, \emph{A homogeneous indecomposable plane continuum}, Duke Math.\ J.\ \textbf{15}:3 (1948), 729--742.
+
+\bibitem{Bing1951a}
+R.\ H.\ Bing, \emph{Concerning hereditarily indecomposable continua}, Pacific J.\ Math.\ \textbf{1}:1 (1951), 43--51.
+
+\bibitem{Bing1951b}
+R.\ H.\ Bing, \emph{Higher-dimensional hereditarily indecomposable continua}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{71}:2 (1951), 267--273.
+
+\bibitem{BingBorsuk1965}
+R.\ H.\ Bing and K.\ Borsuk, \emph{Some remarks concerning topologically homogeneous spaces}, Ann.\ of Math.\ (2) \textbf{81} (1965), 100--111.
+
+\bibitem{Borsuk1954}
+K.\ Borsuk, \emph{A theorem on fixed points}, Bull.\ Acad.\ Polon.\ Sci.\ Cl.\ III \textbf{2} (1954), 17--20.
+
+\bibitem{CartwrightLittlewood1951}
+M.\ L.\ Cartwright and J.\ E.\ Littlewood, \emph{Some fixed point theorems}, Ann.\ of Math.\ (2) \textbf{54} (1951), 1--37.
+
+\bibitem{Cauty2007}
+R.\ Cauty, \emph{Sur l'approximation interne des dendro\"ides par des arbres}, preprint, 2007.
+
+\bibitem{CCS2008}
+R.\ Cauty, W.\ J.\ Charatonik, and J.\ Smith, \emph{Approximation of dendroids by trees}, in \emph{Analysis and Topology}, Lviv Polytechnic National University, Lviv, 2008.
+
+\bibitem{Charatonik2003}
+J.\ J.\ Charatonik, \emph{On an old problem of Knaster}, in \emph{Problems from Topology Proceedings} (E.\ Pearl, ed.), Topology Atlas, Toronto, 2003, pp.~195--196.
+
+\bibitem{Cook1967}
+H.\ Cook, \emph{Continua which admit only the identity mapping onto non-degenerate subcontinua}, Fund.\ Math.\ \textbf{60} (1967), 241--249.
+
+\bibitem{Cook1970a}
+H.\ Cook, \emph{Tree-likeness of dendroids and $\lambda$-dendroids}, Fund.\ Math.\ \textbf{68}:1 (1970), 19--22.
+
+\bibitem{Cook1970b}
+H.\ Cook, \emph{Tree-likeness of hereditarily equivalent continua}, Fund.\ Math.\ \textbf{68} (1970), 203--205.
+
+\bibitem{Fearnley1964}
+L.\ Fearnley, \emph{Characterizations of the continuous images of the pseudo-arc}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{111} (1964), 380--399.
+
+\bibitem{Fugate1971}
+J.\ B.\ Fugate, \emph{Small retractions of smooth dendroids onto trees}, Fund.\ Math.\ \textbf{71}:3 (1971), 255--262.
+
+\bibitem{Hagopian1977}
+C.\ L.\ Hagopian, \emph{A characterization of solenoids}, Pacific J.\ Math.\ \textbf{68}:2 (1977), 425--435.
+
+\bibitem{Hamilton1951}
+O.\ H.\ Hamilton, \emph{A fixed point theorem for pseudo-arcs and certain other metric continua}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{2} (1951), 173--174.
+
+\bibitem{Henderson1960}
+G.\ W.\ Henderson, \emph{Proof that every compact decomposable continuum which is topologically equivalent to each of its nondegenerate subcontinua is an arc}, Ann.\ of Math.\ (2) \textbf{72}:3 (1960), 421--428.
+
+\bibitem{IrwinSolecki2006}
+T.\ Irwin and S.\ Solecki, \emph{Projective Fra\"iss\'e limits and the pseudo-arc}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{358}:7 (2006), 3077--3096.
+
+\bibitem{KrupskiRogers1991}
+P.\ Krupski and J.\ T.\ Rogers, Jr., \emph{Finitely cyclic homogeneous continua}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{113}:4 (1991), 1173--1177.
+
+\bibitem{Lelek1962}
+A.\ Lelek, \emph{On weakly chainable continua}, Fund.\ Math.\ \textbf{51} (1962), 271--282.
+
+\bibitem{Lewis1983}
+W.\ Lewis, \emph{Continuum theory problems}, Topology Proc.\ \textbf{8}:2 (1983), 361--394.
+
+\bibitem{Lewis2007}
+W.\ Lewis, \emph{Indecomposable continua}, in \emph{Open Problems in Topology~II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, Ch.~34, pp.~303--317.
+
+\bibitem{Manka1976}
+R.\ Ma\'nka, \emph{Association and fixed points}, Fund.\ Math.\ \textbf{91}:2 (1976), 105--121.
+
+\bibitem{MM2007}
+V.\ Mart\'inez-de-la-Vega and J.\ M.\ Mart\'inez-Montejano, \emph{Open problems on dendroids}, in \emph{Open Problems in Topology~II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, Ch.~35, pp.~319--334.
+
+\bibitem{McLean1972}
+T.\ B.\ McLean, \emph{Confluent images of tree-like curves are tree-like}, Duke Math.\ J.\ \textbf{39}:3 (1972), 465--473.
+
+\bibitem{Oversteegen2004}
+L.\ G.\ Oversteegen, \emph{Continuum theory} (with J.\ C.\ Mayer), in \emph{Encyclopedia of General Topology} (K.\ P.\ Hart, J.\ Nagata, and J.\ E.\ Vaughan, eds.), Elsevier, Amsterdam, 2004, Section~f-1, pp.~287--291.
+
+\bibitem{PanagiotopoulosSolecki2022}
+A.\ Panagiotopoulos and S.\ Solecki, \emph{A combinatorial model for the Menger curve}, J.\ Topol.\ Anal.\ \textbf{14}:1 (2022), 203--229 (arXiv:1803.02516).
+
+\bibitem{Pearl2003}
+E.\ Pearl (ed.), \emph{Problems from Topology Proceedings}, 2003 (arXiv:math/0312456).
+
+\bibitem{Prajs2003}
+J.\ R.\ Prajs, \emph{Continuum theory}, in \emph{Problems from Topology Proceedings} (E.\ Pearl, ed.), Topology Atlas, Toronto, 2003, pp.~184--188.
+
+\bibitem{Rogers1982a}
+J.\ T.\ Rogers, Jr., \emph{Decompositions of homogeneous continua}, Pacific J.\ Math.\ \textbf{99}:1 (1982), 137--144.
+
+\bibitem{Rogers1982b}
+J.\ T.\ Rogers, Jr., \emph{Homogeneous, hereditarily indecomposable continua are tree-like}, Houston J.\ Math.\ \textbf{8}:3 (1982), 421--428.
+
+\bibitem{Rogers1990}
+J.\ T.\ Rogers, Jr., \emph{Tree-like curves and three classical problems}, in \emph{Open Problems in Topology} (J.\ van Mill and G.\ M.\ Reed, eds.), North-Holland, Amsterdam, 1990, Ch.~20, pp.~303--318.
+\end{thebibliography}
+
+\end{document}

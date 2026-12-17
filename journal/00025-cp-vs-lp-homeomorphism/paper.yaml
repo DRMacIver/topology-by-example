@@ -22,6 +22,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0644.cp_equivalent
   - TopologyByExample.OpenProblems.Solutions.TbeOp0644.first_hemicompact
   - TopologyByExample.OpenProblems.Solutions.TbeOp0644.second_not_hemicompact
+summary: >-
+  Proves in ZFC that a homeomorphism $C_p(X) \cong C_p(Y)$ need not imply a
+  homeomorphism of weak duals $L_p(X) \cong L_p(Y)$, settling a question of
+  Arhangel'skii and Tkachuk.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that homeomorphism of the pointwise function spaces
   $C_p(X)$ and $C_p(Y)$ does not imply homeomorphism of their weak duals $L_p(X)$

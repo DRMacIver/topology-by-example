@@ -1416,7 +1416,7 @@ end Moves
 theorem slh [h : RealVectorTopologySpace E] : StronglyLocallyHomogeneousSpace E := by
   have : AdmitsTopologicalGroupStructure E := group_of_vector
   have : CompletelyRegularSpace E := completelyRegularSpace_of_admitsGroup
-  have : LocallyInjectivelyPathConnectedSpace E := locallyArcConnected_of_vector
+  have : LocallyInjectivelyPathConnectedSpace E := locallyInjectivelyPathConnected_of_vector
   obtain ⟨g, m, ht, hs⟩ := h.out
   refine ⟨fun x W hw hx ↦ ?_⟩
   obtain ⟨U, ⟨hu, hxu, hc⟩, hsub⟩ :=

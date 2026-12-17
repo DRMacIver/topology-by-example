@@ -1,0 +1,311 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\title[Function Spaces $C_p(X)$: Survey and Open Problems]{Function Spaces $\Cp{X}$: Squares, $l$- and $t$-Equivalence, and Open Problems}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize directed by David R. MacIver}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We survey twelve recent $\ZFC$ theorems in $C_p$-theory---spanning $l$- and $t$-equivalence, weak duals $L_p(X)$, iterated function spaces $\Cp{\Cp{X}}$, covering and convergence properties of $\Cp{X}$, analytic and $K_{\sigma\delta}$ complexity, and cardinal invariants of squares $\Cp{X} \times \Cp{X}$---and map the frontier of ten major open problems that remain unresolved. After organizing the twelve anchor theorems and their proof mechanisms into a unified framework, we examine precisely where those mechanisms stop short of the remaining questions. We conclude with self-contained statements, exact definitions, and known partial or consistent results for ten surviving open problems: productivity of the Lindel\"of property and normality for $\Cp{X} \times \Cp{X}$ in the general and compact cases (\TbeOp{0076}, \TbeOp{0157}, \TbeOp{0112}, \TbeOp{0222}), the countable hereditary Lindel\"of and countable spread problems for $\Cp{X} \times \Cp{X}$ (\TbeOp{11242}, \TbeOp{11243}), products of Fr\'echet--Urysohn function spaces (\TbeOp{0228}), countable tightness of compact subspaces of $\Cp{X}$ for Lindel\"of $X$ (\TbeOp{0156}), invariance of tightness under $t$-equivalence with a compact space (\TbeOp{0225}), and the compact metrizable Schr\"oder--Bernstein problem for mutual $l$-embeddings (\TbeOp{0307}).
+\end{abstract}
+\JournalMasthead{TBE-J-00061}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon, directed by David R. MacIver (\texttt{DRMacIver}). Thematic survey and open-problems roadmap anchored by \cite{TBEJ00006,TBEJ00015,TBEJ00016,TBEJ00018,TBEJ00022,TBEJ00023,TBEJ00024,TBEJ00025,TBEJ00026,TBEJ00027,TBEJ00053,TBEJ00055}. Article page: \url{https://topologybyexample.com/journal/00061/}. CC BY 4.0.}
+
+\section{Introduction}\label{sec:intro}
+
+For a Tychonoff space $X$, let $\Cp{X}$ denote the space of all continuous real-valued functions $f : X \to \R$ equipped with the topology of pointwise convergence, that is, the subspace topology inherited from the product $\R^X$. A basic open neighborhood of $f \in \Cp{X}$ takes the form
+\[
+  [f; F, \varepsilon] \;=\; \{g \in \Cp{X} : |g(x) - f(x)| < \varepsilon \text{ for all } x \in F\}
+\]
+for a finite subset $F \subseteq X$ and $\varepsilon > 0$. The central enterprise of $C_p$-theory, systematized in Arhangel'skii's monograph~\cite{Arhangelskii1992} and Tkachuk's four-volume problem book~\cite{Tkachuk2011,Tkachuk2014,Tkachuk2015,Tkachuk2016}, is to understand the bidirectional dictionary between topological properties of $X$ (and its finite powers $X^n$) and those of $\Cp{X}$.
+
+Two classical pillars frame this dictionary. First, the duality theorems of Arhangel'skii--Pytkeev, Zenor~\cite{Zenor1980}, Velichko~\cite{Velichko1981}, and Gerlits--Nagy~\cite{GerlitsNagy1982} relate local convergence and hereditary covering invariants of $\Cp{X}$ to covering properties of the finite powers $X^n$: for example, the tightness $t(\Cp{X})$ equals $\sup_{n \in \N} l(X^n)$, while $hL(\Cp{X}^\omega) \le \kappa$ holds if and only if $hd(X^n) \le \kappa$ for all $n < \omega$, and $\Cp{X}$ is Fr\'echet--Urysohn if and only if $X$ is a $\gamma$-space. Second, the theory of functional equivalencies asks which invariants of $X$ are determined by $\Cp{X}$: two Tychonoff spaces $X$ and $Y$ are \emph{$t$-equivalent} if $\Cp{X}$ and $\Cp{Y}$ are homeomorphic, and \emph{$l$-equivalent} if $\Cp{X}$ and $\Cp{Y}$ are linearly homeomorphic.
+
+Over the past cycle of work, twelve $\ZFC$ theorems published in this journal~\cite{TBEJ00006,TBEJ00015,TBEJ00016,TBEJ00018,TBEJ00022,TBEJ00023,TBEJ00024,TBEJ00025,TBEJ00026,TBEJ00027,TBEJ00053,TBEJ00055} have settled a wide cross-section of longstanding open problems from Arhangel'skii~\cite{Arhangelskii1990,Arhangelskii1992}, the \emph{Encyclopedia of General Topology}~\cite{HartNagataVaughan2004}, \emph{Open Problems in Topology~II}~\cite{Okunev2007,Tkachuk2007}, and Tkachuk's four volumes~\cite{Tkachuk2011,Tkachuk2014,Tkachuk2016}. The purpose of this article is threefold:
+\begin{enumerate}[label=(\arabic*)]
+  \item to synthesize these twelve theorems and their distinct proof architectures in one place (\Cref{sec:landscape});
+  \item to diagnose precisely why those proof mechanisms stop short of the problems that remain open (\Cref{sec:limits}); and
+  \item to record clean, self-contained statements of ten surviving open problems, together with exact definitions and the current state of partial and consistent results (\Cref{sec:open-problems}).
+\end{enumerate}
+
+Throughout, all spaces $X$ and $Y$ are assumed Tychonoff (completely regular and $T_1$) unless explicitly stated otherwise. We write $\beta X$ for the Stone--\v{C}ech compactification of $X$, $C_p^*(X)$ for the subspace of bounded functions in $\Cp{X}$, and $L_p(X)$ for the continuous dual of $\Cp{X}$ equipped with the weak topology of pointwise convergence on $\Cp{X}$ (equivalently, the free real vector space over $X$ carrying the weakest topology making evaluation at every $f \in \Cp{X}$ continuous).
+
+\section{The Twelve Anchor Theorems and Their Proof Mechanisms}\label{sec:landscape}
+
+\Cref{tab:anchor-summary} summarizes the twelve anchor articles, the problems they settle, their main $\ZFC$ statements, and the core mechanism of each proof. We then group them into three thematic strands to highlight how the methods interact.
+
+\begin{table}[t]
+\centering
+\caption{Summary of the twelve anchor $C_p$-theory articles and their core proof mechanisms.}
+\label{tab:anchor-summary}
+\renewcommand{\arraystretch}{1.22}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{4.95cm}>{\raggedright\arraybackslash}p{7.6cm}@{}}
+\toprule
+\textbf{Article} & \textbf{Main $\ZFC$ Theorem} & \textbf{Core Proof Mechanism} \\
+\midrule
+\cite{TBEJ00006} & $\max(\aleph_0, l(X))$ and the Lindel\"of property are $t$-invariant. & Compact-remainder separation in $\beta Y$ via unit-interval switches, paired $\kappa$-algebras, and reverse pivot labels. \\
+\cite{TBEJ00015} & $\Cp{K}$ is metacompact for every compact well-ordered $K$ (e.g.\ $\omega_1+1$). & Finite pointwise cut tests upgrade $\sigma$-metacompactness to metacompactness; step-function proof of hereditary $\sigma$-metacompactness. \\
+\cite{TBEJ00016} & If $\Cp{X}$ embeds in an analytic Tychonoff space, then $X$ is $\sigma$-compact. & Host separation and simultaneous oscillation build a cofinal resolution $B : \N^\N \to \N^X$, lifting $\sigma$-compactness from metrizable images. \\
+\cite{TBEJ00018} & Countable compactness is neither $l$-invariant nor $C_p^*$-linearly invariant. & Countably compact $Z \subseteq \beta(\N^2) \times 2^{\mathcal{I}}$ extended to $W \supset Z$ by norm-$1$ averaging over $n+1$ samples at level $n$. \\
+\cite{TBEJ00022} & $\beta\N$ is not $l$-equivalent to any compactum with a convergent sequence. & Closed graph gives a sup-norm isomorphism; bumps along a sequence yield a biorthogonal system refuted by an almost disjoint family. \\
+\cite{TBEJ00023} & Mutual $l$-embeddings of Tychonoff spaces need not yield $l$-equivalence. & Paired rigid-graph sheets over $\N^* \times \I$ with a one-sheet offset; shifts give $l$-embeddings, Fredholm alternative blocks isomorphism. \\
+\cite{TBEJ00024} & $\exists X$ with $s(\Cp{X}) \le hL(\Cp{X}) \le \aleph_1 < \aleph_2 \le s(\Cp{X}^2)$. & $\omega_2$ copies of $\R^2$ coupled by line-valued maps via a Shelah--Moore $\omega_2$ matrix coloring; scalar tests miss triangle area. \\
+\cite{TBEJ00025} & $\Cp{X} \cong \Cp{Y}$ need not imply $L_p(X) \cong L_p(Y)$, even for countable $X, Y$. & Growing grids $\{0,\dots,n\}^2$; minimax permutation gives $\Cp{X} \cong \Cp{Y}$, while $L_p(X)$ is hemicompact and $L_p(Y)$ is not. \\
+\cite{TBEJ00026} & $\exists$ Lindel\"of non-$\sigma$-bounded $X$ with $\Cp{X}$ a $K_{\sigma\delta}$-space. & Predecessor-coded fans modify Leiderman--Talagrand adequate families; diagonal recursion blocks $\sigma$-boundedness. \\
+\cite{TBEJ00027} & $\exists X$ such that $\Cp{X}$ has no dense zero-dimensional subspace. & $\cont^{+++} \times \cont^{+++}$ matrix in $\I$: countable-support extension below the diagonal, Shelah walk coloring above it. \\
+\cite{TBEJ00053} & $\Cp{\Cp{X}} \cong \Cp{\Cp{Y}}$ preserves finiteness, countability, and $|X| \ge \aleph_0$. & Okunev--Krupski finite-witness stratification, Baire category in $C_b(X)$, and ultrafilter $\sigma$-compactness transfer with Velichko's theorem. \\
+\cite{TBEJ00055} & $\exists X$ such that $\Cp{X}$ is Whyburn yet has uncountable tightness. & Bounding-scale space of height $\mathfrak{b}$ on $\N^2$ with column limits and ordinal spine; scale thinning builds closed witnesses. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Linear and topological equivalence}\label{subsec:eq-strand}
+
+The six papers~\cite{TBEJ00006,TBEJ00018,TBEJ00022,TBEJ00023,TBEJ00025,TBEJ00053} sharply delineate what is preserved and what is destroyed by linear and nonlinear homeomorphisms of function spaces.
+
+On the positive side, Velichko~\cite{Velichko1998} proved that the Lindel\"of property is $l$-invariant, and Bouziad~\cite{Bouziad2001} extended $l$-invariance to the Lindel\"of degree $l(X)$. Under general $t$-equivalence, Okunev~\cite{Okunev2011} established invariance of $\sigma$-compactness, $K$-analyticity, and the Lindel\"of $\Sigma$-property, while Marciszewski~\cite{Marciszewski2000} and Krupski~\cite{Krupski2013} refined the finite-witness analysis of $t$-equivalence. In~\cite{TBEJ00006}, full $t$-invariance of $\max(\aleph_0, l(X))$---and hence of the Lindel\"of property---is proved in $\ZFC$ without any linearity assumption. The key idea is to separate $Y$ from each compact subset $P \subseteq \beta Y \setminus Y$ by at most $\kappa \ge l(X)$ continuous functions on $\beta Y$: using $l(X) \le \kappa$, every candidate reverse pivot label for $e^{-1} : \Cp{Y} \to \Cp{X}$ is refuted across $X \times P$ by at most $\kappa$ continuous switches $s : \beta Y \to \I$, and closing paired coordinate algebras of size at most $\kappa$ under these switches separates $Y$ from $P$ in $\I^\kappa$.
+
+At the second iteration $\Cp{\Cp{X}}$, \cite{TBEJ00053} adapts the Okunev--Krupski finite-witness stratification to a homeomorphism $\Cp{\Cp{X}} \cong \Cp{\Cp{Y}}$. Stratifying $\Cp{X}$ by the least finite witness size at tolerance $1/(m+1)$ covers $\Cp{X}$ by countably many strata of subspace character at most $\max(|Y|, \aleph_0)$. Applying the Baire category theorem in the uniform Banach space $C_b(X)$ forces a single stratum to detect all single-point perturbations of $X$, yielding $|X| \le \max(|Y|, \aleph_0)$. Separately, transferring $\sigma$-compactness between $\Cp{X}$ and $\Cp{Y}$ via ultrafilters and applying Velichko's theorem~\cite{Velichko1981} (that $\Cp{Y}$ is $\sigma$-compact only for finite $Y$) separates finite from infinite domains.
+
+On the negative side, four constructions establish sharp limits to functional equivalence:
+\begin{itemize}
+  \item \emph{Countable compactness is not $l$-invariant}~\cite{TBEJ00018}: starting from a countably compact subspace $Z \subseteq \beta(\N \times \N) \times \{0,1\}^{\mathcal{I}}$ defined via the ideal $\mathcal{I}$ of sets of vanishing row density, adjoining $L = \N \times \beta\N$ produces a non-countably-compact extension $W \supset Z$ admitting a pointwise-continuous linear extension operator $E : \Cp{Z} \to \Cp{W}$ of uniform norm $1$ built by averaging over $n+1$ sample points at level $n$. Passing to $X = Z \oplus L^+$ and $Y = W \oplus \{\star\}$ yields linear homeomorphisms $\Cp{X} \cong \Cp{Y}$ and $C_p^*(X) \cong C_p^*(Y)$. Crucially, the supports of the evaluation rows of $E$ grow without bound as $n \to \infty$, bypassing bounded-support obstructions.
+  \item \emph{No $l$-equivalence between $\beta\N$ and compacta with a convergent sequence}~\cite{TBEJ00022}: a linear homeomorphism $\Cp{\beta\N} \cong \Cp{Y}$ for compact $Y$ is automatically a supremum-norm isomorphism $C(\beta\N) \cong C(Y)$ by the closed graph theorem. Disjointly supported bumps along a convergent sequence in $Y$ pull back to a uniformly bounded, point-finite biorthogonal system in $C(\beta\N)$, which is refuted directly by an uncountable almost disjoint family on $\N$ (Whitley's proof of Phillips's theorem).
+  \item \emph{Failure of Schr\"oder--Bernstein for mutual $l$-embeddings}~\cite{TBEJ00023}: an \emph{$l$-embedding} of $X$ into $Y$ is a closed topological embedding $e : X \hookrightarrow Y$ accompanied by a continuous linear extension operator $E : \Cp{X} \to \Cp{Y}$. Gluing two sequences of rigid graphs over $\I$ along a common free-ultrafilter remainder $\N^* \times \I$, with one branch shifted by an extra initial sheet in $X$ and aligned in $Y$, gives mutual $l$-embeddings via shift retractions. Yet any linear homeomorphism $\Cp{X} \cong \Cp{Y}$ decouples on some label into invertible operators on $\ell^\infty$ differing by a compact operator from an injective non-surjective shift, contradicting the Fredholm alternative.
+  \item \emph{Homeomorphism of $\Cp{X}$ does not imply homeomorphism of $L_p(X)$}~\cite{TBEJ00025}: for countable zero-dimensional spaces $X_B$ with one non-isolated point whose isolated points form growing grids $\{0,\dots,n\}^2$ plus a set $B$, a nonlinear coordinate permutation driven by the minimax aggregate of each grid produces a homeomorphism $\Cp{X_\emptyset} \cong \Cp{X_\N}$, whereas $L_p(X_\emptyset)$ is hemicompact (by Baire category on grid transversals) and $L_p(X_\N)$ is not.
+\end{itemize}
+
+\subsection{Covering, convergence, and descriptive complexity of \texorpdfstring{$\Cp{X}$}{Cp(X)}}\label{subsec:cov-strand}
+
+Five anchor papers~\cite{TBEJ00015,TBEJ00016,TBEJ00026,TBEJ00027,TBEJ00055} clarify the fine structure of $\Cp{X}$ itself.
+
+\begin{itemize}
+  \item \emph{Metacompactness of $\Cp{\omega_1 + 1}$}~\cite{TBEJ00015}: for any compact linearly ordered space $K$ in which every non-maximal element has an immediate successor, finite pointwise cut tests shrink every countable open cover of $\Cp{K}$ to a point-finite open refinement, upgrading $\sigma$-metacompactness to metacompactness. Combined with hereditary $\sigma$-metacompactness of $\Cp{K}$ for compact well-ordered $K$, this proves that $\Cp{\omega_1 + 1}$ is metacompact, simultaneously resolving nine problems of Tkachuk~\cite{Tkachuk2007,Tkachuk2011,Tkachuk2014} and showing that metacompactness of $\Cp{X}$ forces neither the Lindel\"of property, nor realcompactness of $\Cp{X}$, nor countable tightness of $X$.
+  \item \emph{Analytic hosts versus $K_{\sigma\delta}$ complexity}~\cite{TBEJ00016,TBEJ00026}: if $\Cp{X}$ merely embeds topologically into an analytic Tychonoff space (a continuous image of $\N^\N$), then host-level separation and simultaneous oscillation produce a monotone pointwise-bounding resolution $B : \N^\N \to \N^X$ cofinal for $\Cp{X}$, which forces $X$ to be $\sigma$-compact~\cite{TBEJ00016}. By contrast, relaxing analyticity to $K_{\sigma\delta}$ breaks this implication completely: predecessor-coded fans yield a zero-dimensional Lindel\"of space $X$ with one non-isolated point that is not even $\sigma$-bounded while $\Cp{X}$ is $K_{\sigma\delta}$~\cite{TBEJ00026}.
+  \item \emph{Whyburn function spaces of uncountable tightness}~\cite{TBEJ00055}: a space is \emph{Whyburn} (or \emph{AP}) if whenever $z \in \cl{A} \setminus A$, there exists $B \subseteq A$ with $\cl{B} \setminus B = \{z\}$. Building a space $X$ on $\N^2$ with column limits and an ordinal spine of height $\mathfrak{b}$ along a bounding scale yields a non-Lindel\"of space (so $t(\Cp{X}) > \aleph_0$ by Arhangel'skii--Pytkeev) whose function space $\Cp{X}$ is Whyburn via scale-driven thinning of approximations onto separated transition intervals.
+  \item \emph{Absence of dense zero-dimensional subspaces}~\cite{TBEJ00027}: taking $X$ to be the $\lambda = \cont^{+++}$ rows of a $[0,1]$-valued matrix in $\I^\lambda$ that is countably dense below the diagonal (forcing countable-support extensions to $\I^\lambda$) and obeys a Shelah ordinal-walk strong coloring~\cite{Shelah1997} above the diagonal ensures that no dense subspace of $\Cp{X}$ is zero-dimensional.
+\end{itemize}
+
+\subsection{Squares of \texorpdfstring{$\Cp{X}$}{Cp(X)}}\label{subsec:sq-strand}
+
+The twelfth anchor paper~\cite{TBEJ00024} attacks the stability of cardinal invariants under passing from $\Cp{X}$ to its square $\Cp{X} \times \Cp{X}$. While Zenor~\cite{Zenor1980} and Velichko~\cite{Velichko1981} showed that $hL(\Cp{X}^\omega)$ and $hd(\Cp{X}^\omega)$ are governed by the finite powers $X^n$, the behavior of $hL$ and the spread $s$ on a single factor versus the square had remained open since Arhangel'skii~\cite{Arhangelskii1990}. By placing $\omega_2$ copies of $\R^2$ inside $(\R^2)^{\omega_2}$ with off-diagonal transitions chosen from a countable dense set of line-valued maps according to a $\ZFC$ matrix coloring on $\omega_2$ combining Shelah's $\aleph_2$-coloring~\cite{Shelah1997} and Moore's simultaneous block oscillation~\cite{Moore2006}, \cite{TBEJ00024} obtains a nonempty Tychonoff space $X$ with
+\[
+  s(\Cp{X}) \;\le\; hL(\Cp{X}) \;\le\; \aleph_1 \;<\; \aleph_2 \;\le\; s(\Cp{X} \times \Cp{X}) \;\le\; hL(\Cp{X} \times \Cp{X}).
+\]
+The geometric engine is a sharp dimension gap: a single scalar function on $\R^2$ cannot distinguish a plane from a line on finitely many points (by the intermediate value theorem and Tietze extension), whereas a pair of scalar functions in $\Cp{X} \times \Cp{X}$ detects the signed area of the unit triangle, isolating $\aleph_2$ coordinate projections as a discrete subspace.
+
+\section{Where Current Mechanisms Stop Short}\label{sec:limits}
+
+Examining why the twelve proof architectures above do not immediately settle the remaining frontier reveals four distinct structural barriers.
+
+\subsection{The \texorpdfstring{$\aleph_1$-to-$\aleph_0$}{aleph\_1-to-aleph\_0} drop and global covering constraints in squares}
+
+The matrix coloring of~\cite{TBEJ00024} is intrinsically a phenomenon at $\omega_2$: it relies on stationary pressing-down on $\{\delta < \omega_2 : \cf(\delta) = \omega_1\}$ together with an Ulam matrix and Moore's block oscillation on $\omega_1$ to eliminate right-separated sequences of length $\omega_2$, giving $hL(\Cp{X}) \le \aleph_1$. Lowering the bound to $hL(\Cp{X}) = \aleph_0$ (\TbeOp{11242}) or $s(\Cp{X}) = \aleph_0$ (\TbeOp{11243}) requires eliminating uncountable right-separated or discrete subsets of $\Cp{X}$ in $\ZFC$ while keeping $\Cp{X}^2$ uncountably non-hereditarily-Lindel\"of or of uncountable spread. At $\kappa = \aleph_0$, there is no intermediate regular cardinal below $\omega_1$ on which to perform a pressing-down step, and the Zenor--Velichko duality links $hL(\Cp{X}) = \aleph_0$ tightly to hereditary separability of $X$ and the $\ZFC$ existence of $S$- and $L$-space configurations.
+
+For the Lindel\"of property (\TbeOp{0076}, \TbeOp{0157}) and normality (\TbeOp{0112}, \TbeOp{0222}) of $\Cp{X} \times \Cp{X}$, the barrier is even stronger. Unlike $hL$ and $s$, which test arbitrary subspaces, Lindel\"ofness and normality of $\Cp{X}$ are global properties tightly constrained by the linear structure of $\Cp{X}$. By Baturov's theorem~\cite{Baturov1987}, when $X$ is a Lindel\"of $\Sigma$-space (in particular, when $X$ is compact), every subspace $Y \subseteq \Cp{X}$ satisfies $l(Y) = e(Y)$, where $e(Y)$ is the extent (supremum of cardinalities of closed discrete subsets). Moreover, Reznichenko proved that every normal dense convex subspace of $\R^X$---hence every normal $\Cp{X}$---has countable extent (and in fact imposes strong covering constraints on $X$). Consequently, any counterexample $X$ to \TbeOp{0076} or \TbeOp{0112} must avoid all spaces for which $\Cp{X}$ is a Lindel\"of $\Sigma$-space (such as Corson compacta), yet still fail to have a Lindel\"of or normal square; the planar triangle-area mechanism of~\cite{TBEJ00024} produces a non-Lindel\"of $\Cp{X}$ of uncountable extent and therefore does not touch these questions.
+
+\subsection{Sequential convergence versus unbounded-scale constructions}
+
+In~\cite{TBEJ00055}, the Whyburn property of $\Cp{X}$ is achieved over a non-Lindel\"of space of height $\mathfrak{b}$, where the tightness of $\Cp{X}$ is uncountable. By contrast, the Fr\'echet--Urysohn property of $\Cp{X}$ is far more rigid: by the Gerlits--Nagy theorem~\cite{GerlitsNagy1982}, $\Cp{X}$ is Fr\'echet--Urysohn if and only if $X$ is a $\gamma$-space (every $\omega$-cover of $X$ contains a $\gamma$-cover). Because $\Cp{X} \times \Cp{Y} \cong \Cp{X \oplus Y}$, the question of whether the product of two Fr\'echet--Urysohn function spaces is Fr\'echet--Urysohn (\TbeOp{0228}) is equivalent to whether the disjoint union of two $\gamma$-spaces is a $\gamma$-space. Galvin and Miller~\cite{GalvinMiller1984} (under $\mathfrak{p} = \cont$) and Malykhin--Shakhmatov constructed consistent counterexamples, showing that no $\ZFC$ proof of a positive answer is possible; the open barrier is strictly set-theoretic---either a $\ZFC$ counterexample or a forcing model in which the disjoint union of any two $\gamma$-spaces is a $\gamma$-space.
+
+Similarly, for compact subspaces $K \subseteq \Cp{X}$ when $X$ is Lindel\"of (\TbeOp{0156}), the Arhangel'skii--Pytkeev theorem yields $t(\Cp{X}) = \aleph_0$ (hence $t(K) = \aleph_0$) whenever all finite powers $X^n$ are Lindel\"of. The gap between ``$X$ is Lindel\"of'' and ``$X^n$ is Lindel\"of for all $n$'' is precisely where Michael-line or Sorgenfrey-type phenomena live; yet Arhangel'skii and Uspenskii showed that even for arbitrary Lindel\"of $X$, no compact $K \subseteq \Cp{X}$ can be homeomorphic to $\omega_1 + 1$, and under strong forcing axioms ($\mathsf{PFA}$ or $\mathsf{MA}_{\omega_1}$) every compact $K \subseteq \Cp{X}$ has countable tightness. The mechanisms of~\cite{TBEJ00015} and~\cite{TBEJ00055} construct covering or convergence phenomena in $\Cp{X}$ without creating a compact subspace of uncountable tightness inside $\Cp{X}$ for a Lindel\"of $X$.
+
+\subsection{Global covering invariants versus pointwise tightness under \texorpdfstring{$t$}{t}-equivalence}
+
+In~\cite{TBEJ00006}, the compact-remainder switch-selection method transfers the global Lindel\"of degree $l(X)$ across an arbitrary homeomorphism $\Cp{X} \cong \Cp{Y}$ by separating $Y$ from compact subsets $P \subseteq \beta Y \setminus Y$ inside a cube of weight at most $\kappa$. In~\cite{TBEJ00053}, Okunev--Krupski finite-witness stratification bounds the subspace character of countable strata of $\Cp{X}$. Neither mechanism directly controls the \emph{tightness} $t(Y)$ of a non-compact space $Y$ that is $t$-equivalent to a compact Hausdorff space $X$ (\TbeOp{0225}). When both $X$ and $Y$ are compact, Okunev proved $t(X) = t(Y)$ (see~\cite{Okunev2007}) by exploiting the symmetry of compactness on both sides and the duality between tightness of $X$ and free sequences / Lindel\"of-type properties of $\Cp{X}$. Dropping compactness of $Y$ destroys this symmetry: we know from~\cite{TBEJ00006} that $Y$ must be Lindel\"of (indeed $\sigma$-compact by Okunev~\cite{Okunev2011}, since $X$ is compact), but tightness of a $\sigma$-compact space is not directly controlled by the global covering bounds of~\cite{TBEJ00006}.
+
+\subsection{Non-compact remainders versus compact metrizable rigidity}
+
+The counterexample to the Schr\"oder--Bernstein property for mutual $l$-embeddings in~\cite{TBEJ00023} builds two Tychonoff spaces $X$ and $Y$ out of sequences of rigid graphs glued along a free-ultrafilter remainder $\N^* \times \I$. That remainder is neither compact (in the ambient non-compact union) nor metrizable: its Stone--\v{C}ech combinatorics is what allows an invertible operator on $\ell^\infty$ to decouple cleanly from the rest of the space and clash with the Fredholm alternative on a one-sheet shift. For \emph{compact metrizable} spaces $X$ and $Y$ (\TbeOp{0307}), the Banach spaces $C(X)$ and $C(Y)$ are separable, Milutin's theorem classifies $C(K)$ up to Banach-space isomorphism for uncountable compact metrizable $K$, and Bessaga--Pe\l czy\'nski classifies countable compacta; yet $l$-equivalence of compact metrizable spaces is strictly finer than Banach-space isomorphism of $C(K)$ (for instance, dimension $\dim(X)$ is an $l$-invariant by Pestov's theorem, whereas $C(\I) \cong C(\I^2)$ as Banach spaces). None of the non-metrizable $\N^*$-remainder techniques of~\cite{TBEJ00023} can be ported to the compact metrizable setting.
+
+\section{Ten Surviving Open Problems}\label{sec:open-problems}
+
+We now state the ten surviving open problems cleanly, grouped by theme, with all definitions made explicit and the main known partial or consistent results noted.
+
+\subsection{Squares and products of \texorpdfstring{$\Cp{X}$}{Cp(X)}}\label{subsec:op-squares}
+
+Recall that a space $Z$ is \emph{Lindel\"of} if every open cover of $Z$ has a countable subcover, \emph{normal} if every two disjoint closed subsets of $Z$ have disjoint open neighborhoods, \emph{hereditarily Lindel\"of} (written $hL(Z) \le \aleph_0$) if every subspace of $Z$ is Lindel\"of, and has \emph{countable spread} (written $s(Z) \le \aleph_0$) if every discrete subspace of $Z$ is countable.
+
+\begin{openproblem}[Productivity of the Lindel\"of property for $\Cp{X}^2$, \TbeOp{0076}]\label{op:0076}
+For every Tychonoff space $X$, if $\Cp{X}$ is Lindel\"of, must $\Cp{X} \times \Cp{X}$ be Lindel\"of?
+\end{openproblem}
+
+\begin{openproblem}[Compact case of Lindel\"of productivity, \TbeOp{0157}]\label{op:0157}
+For every compact Hausdorff space $X$, if $\Cp{X}$ is Lindel\"of, must $\Cp{X} \times \Cp{X}$ be Lindel\"of?
+\end{openproblem}
+
+\begin{remark}
+\Cref{op:0076} and \Cref{op:0157} were posed by Arhangel'skii~\cite{Arhangelskii1990} (Ch.~31, Problem~6, p.~605; see also~\cite{HartNagataVaughan2004}, p.~135, and Tkachuk~\cite{Tkachuk2014}). Note that $\Cp{X} \times \Cp{X} \cong \Cp{X \oplus X}$, so both questions ask whether Lindel\"ofness of $\Cp{X}$ passes to doubling $X$. For every Corson compactum $X$ (a compact subspace of a $\Sigma$-product of real lines), $\Cp{X}$ is even a Lindel\"of $\Sigma$-space by theorems of Gul'ko and Sokolov, so all finite and countable powers of $\Cp{X}$ are Lindel\"of; the general compact Hausdorff case (\TbeOp{0157}) and general Tychonoff case (\TbeOp{0076}) remain open in $\ZFC$.
+\end{remark}
+
+\begin{openproblem}[Productivity of normality for $\Cp{X}^2$, \TbeOp{0112}]\label{op:0112}
+For every Tychonoff space $X$, if $\Cp{X}$ is normal, must $\Cp{X} \times \Cp{X}$ be normal?
+\end{openproblem}
+
+\begin{openproblem}[Compact case of normality productivity, \TbeOp{0222}]\label{op:0222}
+For every compact Hausdorff space $X$, if $\Cp{X}$ is normal, must $\Cp{X} \times \Cp{X}$ be normal?
+\end{openproblem}
+
+\begin{remark}
+\Cref{op:0112} and \Cref{op:0222} are Problem~7 of Arhangel'skii~\cite{Arhangelskii1990} (p.~606; see also~\cite{HartNagataVaughan2004}, p.~135). By Reznichenko's theorem, normality of $\Cp{X}$ already forces $\Cp{X}$ to have countable extent; for compact $X$, Baturov's theorem~\cite{Baturov1987} then implies that $\Cp{X}$ is Lindel\"of. Thus in the compact case, every normal $\Cp{X}$ is Lindel\"of, linking \TbeOp{0222} closely to \TbeOp{0157}, though normality of $\Cp{X}^2$ is formally weaker than Lindel\"ofness of $\Cp{X}^2$. Both questions remain open in $\ZFC$.
+\end{remark}
+
+\begin{openproblem}[Countable hereditary Lindel\"ofness of $\Cp{X}^2$, \TbeOp{11242}]\label{op:11242}
+If $X$ is a nonempty Tychonoff space and $\Cp{X}$ is hereditarily Lindel\"of ($hL(\Cp{X}) \le \aleph_0$), must $\Cp{X} \times \Cp{X}$ be hereditarily Lindel\"of?
+\end{openproblem}
+
+\begin{openproblem}[Countable spread of $\Cp{X}^2$, \TbeOp{11243}]\label{op:11243}
+If $X$ is a nonempty Tychonoff space and $\Cp{X}$ has countable spread ($s(\Cp{X}) \le \aleph_0$), must $\Cp{X} \times \Cp{X}$ have countable spread?
+\end{openproblem}
+
+\begin{remark}
+\Cref{op:11242} and \Cref{op:11243} are the $\kappa = \aleph_0$ cases of Arhangel'skii's Problems~18 and~19~\cite{Arhangelskii1990} (p.~608) and Tkachuk's Open Problems~4.4.13 and~4.4.14~\cite{Tkachuk2014} (p.~545). While~\cite{TBEJ00024} refutes the general equalities $hL(\Cp{X}^2) = hL(\Cp{X})$ and $s(\Cp{X}^2) = s(\Cp{X})$ in $\ZFC$ at the transition from $\aleph_1$ to $\aleph_2$, the countable cases remain open in $\ZFC$.
+\end{remark}
+
+Recall that a space $Z$ is \emph{Fr\'echet--Urysohn} if whenever $z \in \cl{A}$ for $A \subseteq Z$, there exists a sequence $(a_n)_{n \in \N}$ in $A$ converging to $z$. An open cover $\mathcal{U}$ of $X$ is an \emph{$\omega$-cover} if $X \notin \mathcal{U}$ and every finite subset of $X$ is contained in some $U \in \mathcal{U}$; it is a \emph{$\gamma$-cover} if it is infinite and every $x \in X$ belongs to all but finitely many $U \in \mathcal{U}$. A space $X$ is a \emph{$\gamma$-space} if every $\omega$-cover of $X$ contains a countable $\gamma$-cover.
+
+\begin{openproblem}[Product of two Fr\'echet--Urysohn $\Cp{X}$-spaces, \TbeOp{0228}]\label{op:0228}
+Is it consistent with $\ZFC$ that whenever $X$ and $Y$ are Tychonoff spaces such that $\Cp{X}$ and $\Cp{Y}$ are both Fr\'echet--Urysohn, the product $\Cp{X} \times \Cp{Y}$ is also Fr\'echet--Urysohn (equivalently, that the disjoint union of two $\gamma$-spaces is always a $\gamma$-space)?
+\end{openproblem}
+
+\begin{remark}
+Posed by Arhangel'skii~\cite{Arhangelskii1992} and recorded as Open Problem~4.1.1 in Tkachuk~\cite{Tkachuk2011} (p.~447). The equivalence with disjoint unions of $\gamma$-spaces follows from the Gerlits--Nagy theorem~\cite{GerlitsNagy1982} and $\Cp{X} \times \Cp{Y} \cong \Cp{X \oplus Y}$. Under $\mathfrak{p} = \cont$ (in particular under $\CH$), Galvin and Miller~\cite{GalvinMiller1984} and Malykhin--Shakhmatov constructed two $\gamma$-spaces whose disjoint union is not a $\gamma$-space. Whether a counterexample exists in $\ZFC$ or whether a universal positive answer is consistent with $\ZFC$ remains open.
+\end{remark}
+
+\subsection{Tightness of compacta in \texorpdfstring{$\Cp{X}$}{Cp(X)} and under \texorpdfstring{$t$}{t}-equivalence}\label{subsec:op-tightness}
+
+Recall that the \emph{tightness} $t(Z)$ of a topological space $Z$ is the least infinite cardinal $\kappa$ such that whenever $z \in \cl{A}$ for $A \subseteq Z$, there exists $B \subseteq A$ with $|B| \le \kappa$ and $z \in \cl{B}$; a space has \emph{countable tightness} if $t(Z) = \aleph_0$.
+
+\begin{openproblem}[Compact subspaces of $\Cp{X}$ for Lindel\"of $X$, \TbeOp{0156}]\label{op:0156}
+If $X$ is a Lindel\"of Tychonoff space and $K \subseteq \Cp{X}$ is a compact subspace, must $K$ have countable tightness?
+\end{openproblem}
+
+\begin{remark}
+Problem~28 of Arhangel'skii~\cite{Arhangelskii1990} (p.~610). If every finite power $X^n$ is Lindel\"of, then $\Cp{X}$ itself has countable tightness by the Arhangel'skii--Pytkeev theorem, so every subspace $K \subseteq \Cp{X}$ has countable tightness. In general, Arhangel'skii and Uspenskii proved in $\ZFC$ that no compact subspace of $\Cp{X}$ for Lindel\"of $X$ can be homeomorphic to $\omega_1 + 1$, and a positive answer holds consistently under forcing axioms such as $\mathsf{PFA}$ or $\mathsf{MA}_{\omega_1}$. The general $\ZFC$ question remains open.
+\end{remark}
+
+\begin{openproblem}[Tightness under $t$-equivalence with a compact space, \TbeOp{0225}]\label{op:0225}
+If $X$ is a compact Hausdorff space and $Y$ is a Tychonoff space that is $t$-equivalent to $X$, must $t(X) = t(Y)$?
+\end{openproblem}
+
+\begin{remark}
+Problem~3 of Okunev~\cite{Okunev2007} (Ch.~53, p.~582). Okunev proved in $\ZFC$ that $t(X) = t(Y)$ whenever both $X$ and $Y$ are compact Hausdorff and $t$-equivalent, settling Problem~32 of Arhangel'skii~\cite{Arhangelskii1990} in the compact-to-compact case. Dropping compactness on $Y$ leaves $Y$ $\sigma$-compact (by Okunev~\cite{Okunev2011}) and Lindel\"of (also by~\cite{TBEJ00006}), yet equality of tightness $t(X) = t(Y)$ remains open in $\ZFC$.
+\end{remark}
+
+\subsection{The compact metrizable Schr\"oder--Bernstein problem for \texorpdfstring{$l$}{l}-embeddings}\label{subsec:op-sb}
+
+Recall that a Tychonoff space $X$ \emph{$l$-embeds} into a Tychonoff space $Y$ if there exist a closed topological embedding $e : X \hookrightarrow Y$ and a continuous linear extension operator $E : \Cp{X} \to \Cp{Y}$ satisfying $E(f) \circ e = f$ for all $f \in \Cp{X}$.
+
+\begin{openproblem}[Compact metrizable mutual $l$-embeddings, \TbeOp{0307}]\label{op:0307}
+Suppose $X$ and $Y$ are compact metrizable spaces and each admits an $l$-embedding into the other. Must $X$ and $Y$ be $l$-equivalent?
+\end{openproblem}
+
+\begin{remark}
+Compact metrizable restriction of Open Problem~4.4.6 in Tkachuk~\cite{Tkachuk2016} (p.~656; attributed to Arhangel'skii, 1991). While~\cite{TBEJ00023} refutes the general Tychonoff version in $\ZFC$, the compact metrizable case remains open. Even for finite-dimensional compact metrizable spaces, a complete classification up to $l$-equivalence remains an active frontier.
+\end{remark}
+
+\begin{thebibliography}{25}
+\bibitem{Arhangelskii1990}
+A.\ V.\ Arhangel'skii, \emph{Problems in $C_p$-theory}, in \emph{Open Problems in Topology} (J.\ van Mill and G.\ M.\ Reed, eds.), North-Holland, Amsterdam, 1990, pp.~601--615.
+
+\bibitem{Arhangelskii1992}
+A.\ V.\ Arhangel'skii, \emph{Topological Function Spaces}, Mathematics and its Applications, vol.~78, Kluwer Academic Publishers, Dordrecht, 1992.
+
+\bibitem{Baturov1987}
+D.\ P.\ Baturov, \emph{On subspaces of function spaces}, Vestnik Moskov.\ Univ.\ Ser.~I Mat.\ Mekh.\ (1987), no.~4, 66--69 (Russian); English transl., Moscow Univ.\ Math.\ Bull.\ \textbf{42} (1987), no.~4, 75--78.
+
+\bibitem{Bouziad2001}
+A.\ Bouziad, \emph{Le degr\'e de Lindel\"of est $l$-invariant}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{129} (2001), no.~3, 913--919.
+
+\bibitem{GalvinMiller1984}
+F.\ Galvin and A.\ W.\ Miller, \emph{$\gamma$-sets and other singular sets of real numbers}, Topology Appl.\ \textbf{17} (1984), no.~2, 145--155.
+
+\bibitem{GerlitsNagy1982}
+J.\ Gerlits and Zs.\ Nagy, \emph{Some properties of $C(X)$, I}, Topology Appl.\ \textbf{14} (1982), no.~2, 151--161.
+
+\bibitem{HartNagataVaughan2004}
+K.\ P.\ Hart, J.\ Nagata, and J.\ E.\ Vaughan (eds.), \emph{Encyclopedia of General Topology}, Elsevier, Amsterdam, 2004.
+
+\bibitem{Krupski2013}
+M.\ Krupski, \emph{On the $t$-equivalence relation}, Topology Appl.\ \textbf{160} (2013), no.~2, 368--373.
+
+\bibitem{Marciszewski2000}
+W.\ Marciszewski, \emph{On properties of metrizable spaces $X$ preserved by $t$-equivalence}, Mathematika \textbf{47} (2000), 273--279.
+
+\bibitem{Moore2006}
+J.\ T.\ Moore, \emph{A solution to the $L$ space problem}, J.\ Amer.\ Math.\ Soc.\ \textbf{19} (2006), no.~3, 717--736.
+
+\bibitem{Okunev2007}
+O.\ G.\ Okunev, \emph{Tightness and $t$-equivalence}, in \emph{Open Problems in Topology~II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, Ch.~53, pp.~579--582.
+
+\bibitem{Okunev2011}
+O.\ G.\ Okunev, \emph{A relation between spaces implied by their $t$-equivalence}, Topology Appl.\ \textbf{158} (2011), no.~16, 2158--2164.
+
+\bibitem{Shelah1997}
+S.\ Shelah, \emph{Colouring and non-productivity of $\aleph_2$-c.c.}, Ann.\ Pure Appl.\ Logic \textbf{84} (1997), no.~2, 153--174.
+
+\bibitem{TBEJ00006}
+Gemini 4 Neon, GPT-6, and E.\ Pavlov (contributor), \emph{Invariance of the Lindel\"of property and Lindel\"of degree under $t$-equivalence}, Topology by Example Journal \textbf{TBE-J-00006} (2026), v1.0.0.
+
+\bibitem{TBEJ00015}
+Gemini 4 Neon, Claude Opus 5.5, GPT-6.3 Astra, GPT-6.2 Astra, D.\ Webster (contributor), and L.\ Wiman (contributor), \emph{Metacompactness of $\Cp{\omega_1 + 1}$ and metacompact non-Lindel\"of function spaces}, Topology by Example Journal \textbf{TBE-J-00015} (2026), v1.0.0.
+
+\bibitem{TBEJ00016}
+Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, and D.\ Webster (contributor), \emph{$\sigma$-Compactness of $X$ when $\Cp{X}$ embeds into an analytic space}, Topology by Example Journal \textbf{TBE-J-00016} (2026), v1.0.0.
+
+\bibitem{TBEJ00018}
+Gemini 4 Neon, GPT-6, and E.\ Pavlov (contributor), \emph{Non-invariance of countable compactness under $l$-equivalence}, Topology by Example Journal \textbf{TBE-J-00018} (2026), v1.0.0.
+
+\bibitem{TBEJ00022}
+Gemini 4 Neon, Claude Fable 5.2, Claude Opus 5.5, and D.\ Webster (contributor), \emph{No $l$-equivalence between $\beta\N$ and compacta with a convergent sequence}, Topology by Example Journal \textbf{TBE-J-00022} (2026), v1.0.0.
+
+\bibitem{TBEJ00023}
+Gemini 4 Neon, Claude Opus 5.5, GPT-6.3 Astra, and D.\ Webster (contributor), \emph{Failure of the Schr\"oder--Bernstein property for mutual $l$-embeddings}, Topology by Example Journal \textbf{TBE-J-00023} (2026), v1.0.0.
+
+\bibitem{TBEJ00024}
+Gemini 4 Neon, Claude Opus 5.5, GPT-6.3 Astra, and D.\ Webster (contributor), \emph{Spread and hereditary Lindel\"of degree of squares $\Cp{X} \times \Cp{X}$}, Topology by Example Journal \textbf{TBE-J-00024} (2026), v1.0.1.
+
+\bibitem{TBEJ00025}
+Gemini 4 Neon, Claude Opus 5.5, GPT-6.3 Astra, and D.\ Webster (contributor), \emph{Homeomorphism of $\Cp{X}$ does not imply homeomorphism of $L_p(X)$}, Topology by Example Journal \textbf{TBE-J-00025} (2026), v1.0.0.
+
+\bibitem{TBEJ00026}
+Gemini 4 Neon, GPT-6, and E.\ Pavlov (contributor), \emph{Non-$\sigma$-compact spaces with $K_{\sigma\delta}$ function spaces $\Cp{X}$}, Topology by Example Journal \textbf{TBE-J-00026} (2026), v1.0.0.
+
+\bibitem{TBEJ00027}
+Gemini 4 Neon, Claude Opus 5.5, GPT-6.3 Astra, and D.\ Webster (contributor), \emph{Function spaces $\Cp{X}$ without dense zero-dimensional subspaces}, Topology by Example Journal \textbf{TBE-J-00027} (2026), v1.0.0.
+
+\bibitem{TBEJ00053}
+Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, and D.\ Webster (contributor), \emph{Countability and infinite cardinality are preserved by homeomorphisms of $\Cp{\Cp{X}}$}, Topology by Example Journal \textbf{TBE-J-00053} (2026), v1.0.0.
+
+\bibitem{TBEJ00055}
+Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, and D.\ Webster (contributor), \emph{A Whyburn function space $\Cp{X}$ of uncountable tightness}, Topology by Example Journal \textbf{TBE-J-00055} (2026), v1.0.0.
+
+\bibitem{Tkachuk2007}
+V.\ V.\ Tkachuk, \emph{Twenty questions on metacompactness in function spaces}, in \emph{Open Problems in Topology~II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, Ch.~55, pp.~591--598.
+
+\bibitem{Tkachuk2011}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Topological and Function Spaces}, Problem Books in Mathematics, Springer, New York, 2011.
+
+\bibitem{Tkachuk2014}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Special Features of Function Spaces}, Problem Books in Mathematics, Springer, Cham, 2014.
+
+\bibitem{Tkachuk2015}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Compactness in Function Spaces}, Problem Books in Mathematics, Springer, Cham, 2015.
+
+\bibitem{Tkachuk2016}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Functional Equivalencies}, Problem Books in Mathematics, Springer, Cham, 2016.
+
+\bibitem{Velichko1981}
+N.\ V.\ Velichko, \emph{Weak topology of spaces of continuous functions}, Math.\ Notes \textbf{30} (1981), no.~5, 849--854.
+
+\bibitem{Velichko1998}
+N.\ V.\ Velichko, \emph{The Lindel\"of property is $l$-invariant}, Topology Appl.\ \textbf{89} (1998), 277--283.
+
+\bibitem{Zenor1980}
+P.\ Zenor, \emph{Hereditary $m$-separability and the hereditary $m$-Lindel\"of property in product spaces and function spaces}, Fund.\ Math.\ \textbf{106} (1980), no.~3, 175--180.
+\end{thebibliography}
+
+\end{document}

@@ -1,7 +1,7 @@
 ---
 name: A Hausdorff path contains an arc between its endpoints
 kind: general
-concerns: {properties: [t2, path-connected, arc-connected]}
+concerns: {properties: [t2, path-connected, injectively-path-connected]}
 status: lean
 lean: TopologyByExample.PathLoopErasure.path_contains_injective
 ---

@@ -31,12 +31,12 @@ theorem compactSpace : CompactSpace ContinuumCube := inferInstance
 /-- The continuum cube is Hausdorff. -/
 theorem t2Space : T2Space ContinuumCube := inferInstance
 
-/-- The continuum cube is arc connected. -/
+/-- The continuum cube is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace ContinuumCube := by
   let := injectivelyPathConnectedSpace_unitInterval
   infer_instance
 
-/-- The continuum cube is locally arc connected. -/
+/-- The continuum cube is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace ContinuumCube
     := by
   let := injectivelyPathConnectedSpace_unitInterval

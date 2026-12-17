@@ -28,6 +28,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0007.disproved
   - TopologyByExample.OpenProblems.Solutions.TbeOp0026.disproved
   - TopologyByExample.OpenProblems.Solutions.TbeOp0641.proved
+summary: >-
+  Proves in ZFC that $t$-equivalence of Tychonoff spaces preserves covering
+  dimension, settling Pestov's and Arhangel'skii's questions on dimension
+  invariance under homeomorphisms of $C_p(X)$.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that $t$-equivalence of Tychonoff spaces—the
   existence of a homeomorphism between their spaces $C_p(X)$ and $C_p(Y)$ of

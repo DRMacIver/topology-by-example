@@ -149,7 +149,7 @@ theorem injectivelyPathConnectedSpace_of_continuous_bijective {X Y : Type*}
       (congrArg f h))
   exact ⟨p.map hf, hinj.comp hp⟩
 
-/-- An injective continuous map preserves arc connectedness on its image. -/
+/-- An injective continuous map preserves injective path connectedness on its image. -/
 theorem injectivelyPathConnectedSpace_image {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : X → Y} (hf : Continuous f) (hinj : Function.Injective f)
     (s : Set X) [InjectivelyPathConnectedSpace s] : InjectivelyPathConnectedSpace (f '' s) := by
@@ -161,7 +161,7 @@ theorem injectivelyPathConnectedSpace_image {X Y : Type*} [TopologicalSpace X] [
   · rintro ⟨y, x, hx, rfl⟩
     exact ⟨⟨x, hx⟩, rfl⟩
 
-/-- Real-line charts give an open arc-connected neighborhood basis on the circle. -/
+/-- Real-line charts give an open injectively path connected neighborhood basis on the circle. -/
 instance locallyInjectivelyPathConnectedSpace_circle : LocallyInjectivelyPathConnectedSpace Circle
     := by
   let : Infinite Circle := Circle.infinite
@@ -184,7 +184,7 @@ instance locallyInjectivelyPathConnectedSpace_circle : LocallyInjectivelyPathCon
   exact ⟨f '' W, hfo W hWo, ⟨r, hrW, hfr⟩, image_subset_iff.mpr hWU,
     injectivelyPathConnectedSpace_image hf hfi W⟩
 
-/-- Local arc connectedness passes to open subspaces. -/
+/-- Local injective path connectedness passes to open subspaces. -/
 theorem locallyInjectivelyPathConnectedSpace_open {X : Type*} [TopologicalSpace X]
     [LocallyInjectivelyPathConnectedSpace X] {s : Set X} (hs : IsOpen s) :
     LocallyInjectivelyPathConnectedSpace s := by

@@ -91,7 +91,7 @@ T089,core,zfc,basically-disconnected,cut-point-space,fully-normal,khalimsky-line
 T090,core,zfc,euler-characteristic-zero,hereditarily-connected,~omega-rothberger,empty-space,+circle,+left-ray-omega-one,A8 K3,T746
 T091,core,zfc,cgwh,~countable-homeomorphism-group,noetherian,circle,empty-space,cofinite-reals,F15,T509
 T092,core,zfc,f-space,has-cut-point,perfectly-normal-t1,integer-broom,empty-space,real-line,F2,T326
-T093,core,zfc,embedded-arc-connected,has-isolated-point,~omega-menger,one-point-space,deleted-radius,+omega-one,K3,T749
+T093,core,zfc,arc-connected,has-isolated-point,~omega-menger,one-point-space,deleted-radius,+omega-one,K3,T749
 T094,core,zfc,~omega-lindelof,sigma-connected,zero-dimensional,deleted-radius,sorgenfrey-line,empty-space,K1 K14,T750
 T095,core,zfc,corson-compact,weakly-first-countable,~well-based,circle,fort-two-to-c,arens-space,R3,T751
 T096,core,zfc,~d-space,~dispersion-free,~locally-contractible,indiscrete-pair,double-pointed-cocountable,erdos-star,A8,T753
@@ -125,7 +125,7 @@ T123,core,zfc,ultraparacompact,unique-sequential-limits,~urysohn,rationals,indis
 T124,core,zfc,complete-linearly-orderable,~has-countable-dispersion-set,sigma-locally-finite-network,closed-long-ray,cantor-set,plane,C7,T771
 T125,core,zfc,~strongly-kc,totally-disconnected,weakly-locally-contractible,multi-fan,indiscrete-pair,one-point-space,A2,T589
 T126,core,zfc,go-space,k-omega-1-space,~paracompact,real-line,omega-one,gap-grid,F20,T768
-T127,core,zfc,~arc-connected,hereditarily-realcompact,weakly-contractible,rationals,indiscrete-pair,real-line,A12,T772
+T127,core,zfc,~injectively-path-connected,hereditarily-realcompact,weakly-contractible,rationals,indiscrete-pair,real-line,A12,T772
 T128,core,zfc,~hereditarily-paracompact,k-omega-3-space,markov-rothberger,helly-space,gap-grid,empty-space,F20 K10,T102
 T129,core,zfc,embeddable-in-real-line,nowhere-locally-compact,~strongly-zero-dimensional,rationals,real-line,erdos-star,F7,T773
 T130,core,zfc,~finitely-generated-homology,strongly-connected,ultraparacompact,kirch-space,rationals,empty-space,F7,T272
@@ -146,33 +146,33 @@ T144,core,zfc,~has-nontrivial-convergent-sequence,~omega-lindelof,sequentially-c
 T145,core,zfc,countable-sets-closed,~lc-one,unique-path-class,club-fan,empty-space,gao-space,A5 R6,T058
 T146,core,zfc,lc,~sigma-locally-finite-k-network,zero-dimensional,+long-ray,+empty-space,omega-one,A5 F11,T080
 T147,core,zfc,continuum-space,~locally-pseudometrizable,sigma-space,helly-space,circle,arens-space,C7,T784
-T148,core,zfc,cgwh,~locally-arc-connected,noetherian,omega-one,empty-space,indiscrete-pair,F15,T509
+T148,core,zfc,cgwh,~locally-injectively-path-connected,noetherian,omega-one,empty-space,indiscrete-pair,F15,T509
 T149,core,zfc,countable-sets-closed,hereditarily-separable,~lc-one,empty-space,club-fan,rationals,A5 F14,T058
 T150,core,zfc,admits-topological-group-structure,alexandrov,~ultranormal,discrete-reals,circle,pseudocircle,F2,T302
 T151,core,zfc,locally-half-line,~r1,weak-hausdorff,telophase,unit-interval,cross-fan,F15,T158
 T152,core,zfc,fully-t4,strongly-connected,~ultranormal,empty-space,circle,jia-dcpo,F2,T415
 T153,core,zfc,lc,~metacompact,zero-dimensional,+long-ray,+empty-space,omega-one,A5,T080
 T154,core,zfc,cech-complete,countable-network,~monotonically-normal,circle,helly-space,indiscrete-pair,C7,T343
-T155,core,zfc,~arc-connected,eberlein-compact,weakly-contractible,cantor-set,indiscrete-pair,unit-interval,A12,T772
+T155,core,zfc,~injectively-path-connected,eberlein-compact,weakly-contractible,cantor-set,indiscrete-pair,unit-interval,A12,T772
 T156,core,zfc,~omega-lindelof,realcompact,sequentially-compact,peng-wu-group,+omega-one,circle,K1 K14,T783
 T157,core,zfc,locally-metrizable,ultraparacompact,~urysohn,rationals,telophase,indiscrete-pair,F7,T123
 T158,core,zfc,locally-one-euclidean,~r1,weak-hausdorff,line-two-origins,circle,cross-fan,F15,T775
 T159,core,zfc,acyclic,countable-sets-closed,~lc-one,one-point-space,comb-space,club-fan,A5 R6,T058
 T160,core,zfc,c-space,t1,~van-douwen-d-space,empty-space,+indiscrete-pair,+omega-one,K12,T017
 T161,core,zfc,omega-rothberger,rationally-acyclic,~strongly-connected,+indiscrete-pair,+rationals,real-line,K13,T600
-T162,core,zfc,~arc-connected,completely-normal-hausdorff,weakly-contractible,omega-one,indiscrete-pair,real-line,A12,T772
+T162,core,zfc,~injectively-path-connected,completely-normal-hausdorff,weakly-contractible,omega-one,indiscrete-pair,real-line,A12,T772
 T163,core,zfc,~b-space,locally-n-euclidean,strategically-rothberger,circle,rationals,one-point-space,A11 K9,T788
 T164,core,zfc,extremally-disconnected,normal-hausdorff,~ultranormal,empty-space,jia-dcpo,circle,F2,T482
 T165,core,zfc,compact-open-basis,cosmic,~semimetrizable,cantor-set,indiscrete-pair,arens-space,C7,T766
 T166,core,zfc,countable-k-network,linearly-orderable,~separable-compression,rationals,indiscrete-pair,omega-one,C7,T789
-T167,core,zfc,~arc-connected,dyadic,weakly-contractible,cantor-set,indiscrete-pair,unit-interval,A12,T772
+T167,core,zfc,~injectively-path-connected,dyadic,weakly-contractible,cantor-set,indiscrete-pair,unit-interval,A12,T772
 T168,core,zfc,scattered,simply-connected,~strongly-zero-dimensional,one-point-space,double-solomon,real-line,F2,T774
 T169,core,zfc,pseudometrizable,~sigma-relatively-compact,strategically-rothberger,discrete-reals,rationals,cocountable-reals,F11 K8,T327
 T170,core,zfc,cosmic,~embeds-in-w-group,limit-point-compact,arens-space,circle,sierpinski-space,C7,T329
 T171,core,zfc,totally-disconnected,~tychonoff-space,weakly-locally-contractible,misra-e0,one-point-space,indiscrete-pair,A2,T067
 T172,core,zfc,~locally-relatively-compact,pseudometrizable,strategically-k-rothberger,rationals,+he-dcpo,+circle,K11,T496
 T173,core,zfc,~countably-compact,has-dispersion-point,k-omega-3-space,erdos-star,real-line,one-point-space,F20,T736
-T174,core,zfc,locally-embedded-arc-connected,ultraparacompact,~urysohn,empty-space,double-origin-plane,indiscrete-pair,F7,T123
+T174,core,zfc,locally-arc-connected,ultraparacompact,~urysohn,empty-space,double-origin-plane,indiscrete-pair,F7,T123
 T175,core,zfc,k-omega-3-space,~omega-bounded,pseudocompact,real-line,circle,he-dcpo,F20,T793
 T176,core,zfc,embeddable-in-euclidean-space,markov-rothberger,~ultranormal,rationals,real-line,jia-dcpo,F7 K9,T794
 T177,core,zfc,finite-cantor-bendixson-rank,k-omega-3-space,~totally-separated,empty-space,sierpinski-space,circle,F20,T057
@@ -184,11 +184,11 @@ T182,core,zfc,kc-square,locally-n-euclidean-half-space,~semiregular,unit-interva
 T183,core,zfc,connected,locally-euclidean-half-space,~path-connected,unit-interval,erdos-star,two-closed-intervals,A11,T711
 T184,core,zfc,~cozero-complemented,open-path-components,totally-separated,long-circle,michael-line,empty-space,A2,T557
 T185,core,zfc,dowker,open-path-components,totally-separated,rudin-arc-space,balogh-dowker,empty-space,A2,T557
-T186,core,zfc,closed-discrete-continuum,embedded-arc-connected,ultraparacompact,half-disc,michael-line,empty-space,F7,T434
+T186,core,zfc,closed-discrete-continuum,arc-connected,ultraparacompact,half-disc,michael-line,empty-space,F7,T434
 T187,core,zfc,~countable-extent,sequentially-discrete,weakly-contractible,discrete-reals,radial-metric,one-point-space,A12,T354
 T188,core,zfc,~alpha-4,biconnected,k-omega-3-space,opc-rationals,continuum-cube,empty-space,F20,T668
 T189,core,zfc,~alpha-3,open-path-components,totally-separated,continuum-cube,sequential-fan,empty-space,A2,T557
-T190,core,zfc,~alpha-2,embedded-arc-connected,ultraparacompact,continuum-cube,sequential-fan,empty-space,F7,T357
+T190,core,zfc,~alpha-2,arc-connected,ultraparacompact,continuum-cube,sequential-fan,empty-space,F7,T357
 T191,core,zfc,~alpha-1,totally-disconnected,weakly-contractible,sequential-fan,continuum-cube,one-point-space,A12,T380
 T192,core,zfc,~alpha-1-5,cw-complex,omega-rothberger,radial-interval,+opc-rationals,+empty-space,A6 K13,T068
 T193,core,zfc,~collectionwise-hausdorff,open-path-components,totally-separated,half-disc,bing-example-g,empty-space,A2,T557
@@ -235,11 +235,11 @@ T233,core,zfc,~locally-connected,sequentially-discrete,weakly-contractible,club-
 T234,core,zfc,biconnected,~finite-dimensional,k-omega-3-space,erdos-star,empty-space,hilbert-cube,F20,T668
 T235,core,zfc,omega-rothberger,ordinal-space,~van-douwen-d-space,+second-limit-ordinal,+indiscrete-pair,+omega-one,K13 K6,T399
 T236,core,zfc,density-at-most-c,ultrametrizable,~weight-at-most-c,cantor-set,he-dcpo,discrete-supercontinuum,C13,T517
-T237,core,zfc,arc-connected,countable-sets-closed,~indiscrete,empty-space,circle,discrete-reals,R6,T806
+T237,core,zfc,injectively-path-connected,countable-sets-closed,~indiscrete,empty-space,circle,discrete-reals,R6,T806
 T238,core,zfc,biconnected,~countable-dimensional,k-omega-3-space,erdos-star,empty-space,hilbert-cube,F20,T668
 T239,core,zfc,~core-compact,sequentially-discrete,weakly-locally-simply-connected,club-fan,fork-power,one-point-space,A2,T401
 T240,core,zfc,~cardinality-at-most-2-to-c,k-omega-3-space,separable,cantor-cube-two-to-c,he-dcpo,circle,F20,T107
-T241,core,zfc,embedded-arc-connected,~finite-homeomorphism-group,ultraparacompact,circle,empty-space,rationals,F7,T434
+T241,core,zfc,arc-connected,~finite-homeomorphism-group,ultraparacompact,circle,empty-space,rationals,F7,T434
 T242,core,zfc,acyclic,countable-sets-closed,~homeomorphism-fixed-point-property,one-point-space,real-line,empty-space,R6,T404
 T243,core,zfc,~countable-tightness,totally-disconnected,weakly-contractible,misra-e0,continuum-cube,one-point-space,A12,T380
 T244,core,zfc,lc,~weakly-infinite-dimensional,zero-dimensional,+telophase,+empty-space,novak-space,A5,T080
@@ -261,16 +261,16 @@ T259,core,zfc,~countably-paracompact,punctiform,semilocally-contractible,misra-e
 T260,core,zfc,k-omega-1-space,~pseudonormal,regular,multi-fan,circle,thomas-plank,F16,T769
 T261,core,zfc,extremally-disconnected,shrinking,~ultranormal,empty-space,jia-dcpo,circle,F2,T164
 T262,core,zfc,~normal,weakly-contractible,zero-dimensional,telophase,novak-space,indiscrete-pair,A12,T214
-T263,core,zfc,k-omega-3-space,~locally-embedded-arc-connected,locally-path-connected,cantor-set,circle,indiscrete-pair,F20,T583
+T263,core,zfc,k-omega-3-space,~locally-arc-connected,locally-path-connected,cantor-set,circle,indiscrete-pair,F20,T583
 T264,core,zfc,countably-infinite,locally-hausdorff,weakly-contractible,rationals,integer-broom,real-line,A12,T623
 T265,core,zfc,~open-orbits,open-path-components,totally-separated,unit-interval,omega-one,empty-space,A2,T557
 T266,core,zfc,~has-countable-dispersion-set,ultraparacompact,unique-sequential-limits,deleted-integer,plane,rationals,F7,T732
 T267,core,zfc,~go-space,totally-disconnected,weakly-locally-contractible,cross-fan,indiscrete-pair,one-point-space,A2,T432
 T268,core,zfc,~hereditarily-realcompact,open-components,stone-space,indiscrete-pair,tychonoff-plank,empty-space,A2,T061
-T269,core,zfc,~hereditarily-paracompact,locally-embedded-arc-connected,ultraparacompact,long-ray,dieudonne-plank,empty-space,F7,T174
+T269,core,zfc,~hereditarily-paracompact,locally-arc-connected,ultraparacompact,long-ray,dieudonne-plank,empty-space,F7,T174
 T270,core,zfc,biconnected,~countable-chain-condition,k-omega-3-space,bridge-tree-plank,empty-space,long-circle,F20,T668
 T271,core,zfc,acyclic,countable-sets-closed,nowhere-locally-compact,one-point-space,real-power,empty-space,R6,T436
-T272,core,zfc,embedded-arc-connected,~finitely-generated-homology,ultraparacompact,uncountable-bouquet,empty-space,rationals,F7,T434
+T272,core,zfc,arc-connected,~finitely-generated-homology,ultraparacompact,uncountable-bouquet,empty-space,rationals,F7,T434
 T273,core,zfc,~bihomogeneous,sequentially-discrete,weakly-locally-simply-connected,misra-e0,unit-interval,one-point-space,A2,T195
 T274,core,zfc,~k2-hausdorff,totally-path-disconnected,ultraparacompact,multi-fan,indiscrete-pair,rationals,F7,T439
 T275,core,zfc,biconnected,cardinality-c,k-omega-3-space,erdos-star,empty-space,circle,F20,T668
@@ -297,7 +297,7 @@ T295,core,zfc,lc,~sigma-locally-finite-k-network,totally-path-disconnected,+long
 T296,core,zfc,lc,~locally-pseudometrizable,zero-dimensional,+sierpinski-space,+empty-space,arens-space,A5,T080
 T297,core,zfc,biconnected,k-omega-3-space,~weakly-locally-compact,empty-space,erdos-star,arens-space,F20,T668
 T298,core,zfc,hemicompact,~ultranormal,zero-dimensional,circle,cantor-set,novak-space,F7,T055
-T299,core,zfc,locally-arc-connected,~ultranormal,zero-dimensional,circle,empty-space,novak-space,F2,T055
+T299,core,zfc,locally-injectively-path-connected,~ultranormal,zero-dimensional,circle,empty-space,novak-space,F2,T055
 T300,core,zfc,compact-open-basis,cosmic,~locally-orderable,cantor-set,indiscrete-pair,plane,C7,T766
 T301,core,zfc,countable-sets-closed,hereditarily-separable,~scattered,empty-space,cocountable-reals,circle,F14,T149
 T302,core,zfc,admits-topological-group-structure,countable,~ultranormal,rationals,circle,jia-dcpo,F7,T786
@@ -305,7 +305,7 @@ T303,core,zfc,locally-half-line,markov-menger,~sigma-compact,unit-interval,long-
 T304,core,zfc,~fully-t4,semilocally-contractible,sequentially-discrete,telophase,club-fan,one-point-space,A2,T438
 T305,core,zfc,k-omega-3-space,~totally-path-disconnected,zero-set-f-space,circle,empty-space,indiscrete-pair,F20,T064
 T306,core,zfc,almost-discrete,~monotonically-normal,symmetrizable,sierpinski-space,metric-fan,multi-fan,R3 R5,T702
-T307,core,zfc,eberlein-compact,lc,~locally-arc-connected,+circle,cantor-set,+indiscrete-pair,A5,T814
+T307,core,zfc,eberlein-compact,lc,~locally-injectively-path-connected,+circle,cantor-set,+indiscrete-pair,A5,T814
 T308,core,zfc,corson-compact,~totally-separated,ultraparacompact,circle,cantor-set,indiscrete-pair,F7,T815
 T309,core,zfc,basically-disconnected,realcompact,~totally-separated,empty-space,indiscrete-pair,circle,F2,T473
 T310,core,zfc,~functionally-hausdorff,k-omega-1-space,t2,indiscrete-pair,misra-e0,circle,F20,T816
@@ -318,10 +318,10 @@ T316,core,zfc,basically-disconnected,completely-normal-hausdorff,~countable-dime
 T317,core,zfc,~b-space,lc,totally-separated,+circle,omega-one,+empty-space,A2,T819
 T318,core,zfc,normal-hausdorff,p-space,~ultranormal,empty-space,circle,misra-e0,F2,T482
 T319,core,zfc,biconnected,contractible,~strongly-zero-dimensional,indiscrete-pair,erdos-star,real-line,F2,T820
-T320,core,zfc,lc,~locally-arc-connected,separable-compression,+indiscrete-pair,+circle,rationals,A5,T814
+T320,core,zfc,lc,~locally-injectively-path-connected,separable-compression,+indiscrete-pair,+circle,rationals,A5,T814
 T321,core,zfc,lc,~proximal,zero-dimensional,+sierpinski-space,+empty-space,arens-space,A5,T080
 T322,core,zfc,dyadic,~totally-separated,ultraparacompact,circle,cantor-set,indiscrete-pair,F7,T815
-T323,core,zfc,~embedded-arc-connected,k-omega-3-space,simply-connected,cantor-set,indiscrete-pair,real-line,F20,T821
+T323,core,zfc,~arc-connected,k-omega-3-space,simply-connected,cantor-set,indiscrete-pair,real-line,F20,T821
 T324,core,zfc,~omega-rothberger,~t0,uniquely-homogeneous,+double-pointed-reals,+van-mill-boolean-group,+indiscrete-pair,K3 S2,T710
 T325,core,zfc,almost-discrete,~submetrizable,symmetrizable,sierpinski-space,metric-fan,multi-fan,R3 R5,T702
 T326,core,zfc,f-space,~has-countable-dispersion-set,perfectly-normal-t1,he-dcpo,empty-space,plane,F2,T747
@@ -329,11 +329,11 @@ T327,core,zfc,pseudometrizable,~sigma-relatively-compact,strategically-k-rothber
 T328,core,zfc,alexandrov,dieudonne-complete,~ultranormal,empty-space,pseudocircle,circle,F2,T150
 T329,core,zfc,compact-open-basis,cosmic,~embeds-in-w-group,cantor-set,sierpinski-space,arens-space,C7,T766
 T330,core,zfc,open-path-components,~regular-hausdorff,totally-separated,indiscrete-pair,empty-space,tight-novak,A2,T557
-T331,core,zfc,embedded-arc-connected,~tychonoff-space,ultraparacompact,half-disc,empty-space,indiscrete-pair,F7,T434
+T331,core,zfc,arc-connected,~tychonoff-space,ultraparacompact,half-disc,empty-space,indiscrete-pair,F7,T434
 T332,core,zfc,~r1,second-countable,weak-hausdorff,sierpinski-space,cross-fan,circle,F15,T158
 T333,core,zfc,~locally-relatively-compact,semilocally-contractible,sequentially-discrete,fork-power,club-fan,one-point-space,A2,T493
 T334,core,zfc,cardinality-2-to-c,locally-euclidean,spectral,line-power-set-many-origins,stone-cech-naturals,one-point-space,C1,T822
-T335,core,zfc,lc,linearly-orderable,~locally-arc-connected,+real-line,+indiscrete-pair,omega-one,A5,T814
+T335,core,zfc,lc,linearly-orderable,~locally-injectively-path-connected,+real-line,+indiscrete-pair,omega-one,A5,T814
 T336,core,zfc,countably-compact,dieudonne-complete,~k-menger,circle,+omega-one,+rationals,F9 K1,T707
 T337,core,zfc,~k-lindelof,omega-bounded,sigma-locally-finite-base,+omega-one,+discrete-reals,circle,K1,T342
 T338,core,zfc,embeddable-in-euclidean-space,~totally-separated,ultraparacompact,real-line,rationals,indiscrete-pair,F7,T815
@@ -342,7 +342,7 @@ T340,core,zfc,polish,~ultranormal,zero-dimensional,circle,cantor-set,novak-space
 T341,core,zfc,finite-cantor-bendixson-rank,~strongly-connected,weakly-contractible,discrete-reals,one-point-space,real-line,A12,T468
 T342,core,zfc,has-generic-point,~k-lindelof,omega-bounded,+left-ray-omega-one,indiscrete-pair,+omega-one,K1,T646
 T343,core,zfc,cech-complete,countable-network,~gdelta-diagonal,circle,long-circle,indiscrete-pair,C7,T787
-T344,core,zfc,aleph-zero-space,lc,~locally-arc-connected,+circle,rationals,+indiscrete-pair,A5,T814
+T344,core,zfc,aleph-zero-space,lc,~locally-injectively-path-connected,+circle,rationals,+indiscrete-pair,A5,T814
 T345,core,zfc,k-rothberger,~locally-compact,moore-space,+chen-dcpo,+circle,rationals,K11 K2,T060
 T346,core,zfc,hereditarily-collectionwise-normal,hyperconnected,~locally-contractible,empty-space,rationals,gao-space,A8,T823
 T347,core,zfc,~embeddable-in-real-line,rothberger,topological-manifold,indiscrete-pair,circle,one-point-space,A11 A6,T779
@@ -355,7 +355,7 @@ T353,core,zfc,closed-discrete-continuum,totally-disconnected,weakly-contractible
 T354,core,zfc,~countable-extent,weakly-contractible,zero-dimensional,radial-metric,discrete-reals,indiscrete-pair,A12,T214
 T355,core,zfc,~alpha-4,punctiform,weakly-locally-simply-connected,sequential-fan,continuum-cube,one-point-space,A2,T213
 T356,core,zfc,~alpha-3,punctiform,weakly-contractible,sequential-fan,continuum-cube,one-point-space,A12,T360
-T357,core,zfc,~alpha-2,locally-embedded-arc-connected,ultraparacompact,continuum-cube,sequential-fan,empty-space,F7,T174
+T357,core,zfc,~alpha-2,locally-arc-connected,ultraparacompact,continuum-cube,sequential-fan,empty-space,F7,T174
 T358,core,zfc,~alpha-1-5,semilocally-contractible,totally-separated,continuum-cube,sequential-fan,one-point-space,A2,T381
 T359,core,zfc,~collectionwise-hausdorff,open-path-components,sequentially-discrete,half-disc,katetov-subspace,empty-space,A2,T193
 T360,core,zfc,contains-beta-nat,punctiform,weakly-contractible,double-ultrafilter,continuum-cube,one-point-space,A12,T194
@@ -380,12 +380,12 @@ T378,core,zfc,embeddable-in-real-line,~k-menger,real-tvs-topology,+rationals,rea
 T379,core,zfc,~coherent,punctiform,weakly-contractible,multi-fan,chen-dcpo,one-point-space,A12,T360
 T380,core,zfc,totally-disconnected,weakly-contractible,~weakly-lindelof,one-point-space,omega-one,radial-metric,A12,T540
 T381,core,zfc,~compact-open-homeo-group,semilocally-contractible,totally-separated,real-power,rationals,one-point-space,A2,T215
-T382,core,zfc,locally-embedded-arc-connected,~radial,ultraparacompact,radial-plane,empty-space,arens-space,F7,T174
+T382,core,zfc,locally-arc-connected,~radial,ultraparacompact,radial-plane,empty-space,arens-space,F7,T174
 T383,core,zfc,cut-point-space,semilocally-contractible,totally-path-disconnected,real-line,pointed-rational-extension,one-point-space,A2,T430
 T384,core,zfc,~finitely-many-orbits,semilocally-contractible,totally-separated,rigid-square,omega-one,one-point-space,A2,T221
 T385,core,zfc,~countable-homeomorphism-group,punctiform,weakly-contractible,omega-one,real-line,one-point-space,A12,T360
 T386,core,zfc,has-cut-point,lc,totally-path-disconnected,+real-line,long-lexicographic-ray,+empty-space,A2,T535
-T387,core,zfc,embedded-arc-connected,has-isolated-point,~markov-k-menger,one-point-space,+long-ray,+omega-one,K1,T093
+T387,core,zfc,arc-connected,has-isolated-point,~markov-k-menger,one-point-space,+long-ray,+omega-one,K1,T093
 T388,core,zfc,~path-connected,semilocally-contractible,sigma-connected,+discrete-reals,k-topology,real-line,A2,T830
 T389,core,zfc,countable-sets-closed,~h-space,rationally-acyclic,empty-space,one-point-space,rp2-cylinder,R6,T315
 T390,core,zfc,~connected,~omega-rothberger,uniquely-homogeneous,sorgenfrey-line,finite-discrete,+van-mill-boolean-group,K3,T324
@@ -432,7 +432,7 @@ T430,core,zfc,semilocally-contractible,totally-path-disconnected,~unique-sequent
 T431,core,zfc,biconnected,k-omega-3-space,~strongly-kc,empty-space,indiscrete-pair,long-circle,F20,T668
 T432,core,zfc,~go-space,totally-disconnected,weakly-contractible,cross-fan,indiscrete-pair,one-point-space,A12,T380
 T433,core,zfc,~hereditarily-realcompact,semilocally-contractible,stone-space,indiscrete-pair,tychonoff-plank,one-point-space,A2,T268
-T434,core,zfc,embedded-arc-connected,~hereditarily-paracompact,ultraparacompact,long-ray,empty-space,dieudonne-plank,F7,T269
+T434,core,zfc,arc-connected,~hereditarily-paracompact,ultraparacompact,long-ray,empty-space,dieudonne-plank,F7,T269
 T435,core,zfc,~countable-chain-condition,extremally-disconnected,weakly-contractible,discrete-reals,fork-power,indiscrete-pair,A12,T593
 T436,core,zfc,countable-sets-closed,nowhere-locally-compact,simply-connected,empty-space,one-point-space,real-power,R6,T549
 T437,core,zfc,cgwh,~finitely-generated-homology,noetherian,omega-one,empty-space,noetherian-mad,F15,T509
@@ -455,7 +455,7 @@ T453,core,zfc,~door,sequentially-discrete,weakly-contractible,misra-e0,real-line
 T454,core,zfc,cardinality-2-to-c,cw-complex,strategically-menger,discrete-power-set-reals,continuum-cube,circle,C1,T291
 T455,core,zfc,~2-markov-menger,countable-sets-closed,weakly-contractible,discrete-reals,real-power,one-point-space,A12 R6,T836
 T456,core,zfc,has-nontrivial-convergent-sequence,semilocally-contractible,stone-space,real-line,cantor-set,one-point-space,A2,T293
-T457,core,zfc,embedded-arc-connected,ultraparacompact,~unique-path-class,empty-space,circle,rationals,F7,T434
+T457,core,zfc,arc-connected,ultraparacompact,~unique-path-class,empty-space,circle,rationals,F7,T434
 T458,core,zfc,anticompact,k-omega-1-space,~sigma-locally-finite-k-network,empty-space,novak-space,either-or,F16,T427
 T459,core,zfc,anticompact,locally-pseudometrizable,~ultranormal,empty-space,misra-e0,circle,F2,T844
 T460,core,zfc,open-path-components,sequentially-discrete,~weakly-locally-compact,empty-space,jia-dcpo,club-fan,A2,T351
@@ -468,7 +468,7 @@ T466,core,zfc,~paracompact,sequentially-discrete,weakly-locally-simply-connected
 T467,core,zfc,lc,zero-dimensional,~zero-set-f-space,+empty-space,+circle,omega-one,A5,T080
 T468,core,zfc,countably-infinite,~strongly-connected,weakly-contractible,rationals,integer-broom,real-line,A12,T623
 T469,core,zfc,lc,~metacompact,totally-path-disconnected,+long-ray,+empty-space,omega-one,A2,T535
-T470,core,zfc,lc,~locally-arc-connected,monotonically-normal,+indiscrete-pair,+circle,rationals,A5,T814
+T470,core,zfc,lc,~locally-injectively-path-connected,monotonically-normal,+indiscrete-pair,+circle,rationals,A5,T814
 T471,core,zfc,eberlein-compact,omega-rothberger,~totally-path-disconnected,+empty-space,circle,+indiscrete-pair,A6 K13,T805
 T472,core,zfc,~continuum-space,corson-compact,weakly-contractible,cantor-set,real-line,unit-interval,A12,T845
 T473,core,zfc,basically-disconnected,~countable-dimensional,realcompact,real-scott,empty-space,rsw-space,F2,T105
@@ -482,7 +482,7 @@ T480,core,zfc,basically-disconnected,completely-normal-hausdorff,~connected-quas
 T481,core,zfc,~b-space,locally-n-euclidean,scattered,circle,omega-one,one-point-space,A11,T163
 T482,core,zfc,countable-endomorphisms,normal-hausdorff,~ultranormal,empty-space,pseudocircle,circle,F7,T755
 T483,core,zfc,~completely-regular,strongly-2-homogeneous,ultraparacompact,cocountable-reals,sierpinski-space,rationals,F7 S1,T849
-T484,core,zfc,~arc-connected,separable-compression,weakly-contractible,rationals,indiscrete-pair,real-line,A12,T772
+T484,core,zfc,~injectively-path-connected,separable-compression,weakly-contractible,rationals,indiscrete-pair,real-line,A12,T772
 T485,core,zfc,complete-linearly-orderable,countable-sets-closed,~lc-one,one-point-space,cantor-set,club-fan,A5 R6,T058
 T486,core,zfc,~p-space,weakly-contractible,zero-dimensional,real-line,omega-one,indiscrete-pair,A12,T214
 T487,core,zfc,locally-euclidean,~sigma-locally-compact,sigma-relatively-compact,long-line,circle,rationals,A11,T740
@@ -514,7 +514,7 @@ T512,core,zfc,~baire,pseudometrizable,strategically-k-menger,rationals,+he-dcpo,
 T513,core,zfc,anticompact,markov-k-rothberger,~separable,+empty-space,discrete-reals,+either-or,K1,T429
 T514,core,zfc,locally-n-euclidean-half-space,markov-rothberger,~semiregular,+one-point-space,telophase,sierpinski-space,A11 K9,T592
 T515,core,zfc,locally-euclidean-half-space,~totally-disconnected,ultraparacompact,unit-interval,+one-point-space,indiscrete-pair,F7,T852
-T516,core,zfc,~cozero-complemented,embedded-arc-connected,ultraparacompact,long-circle,michael-line,empty-space,F7,T434
+T516,core,zfc,~cozero-complemented,arc-connected,ultraparacompact,long-circle,michael-line,empty-space,F7,T434
 T517,core,zfc,cardinality-2-to-c,density-at-most-c,ultrametrizable,novak-space,discrete-power-set-reals,cantor-set,C1 C13,T726
 T518,core,zfc,basically-disconnected,dowker,open-components,rudin-dowker-space,empty-space,rudin-arc-space,A2 F2,T062
 T519,core,zfc,closed-discrete-continuum,countable-sets-closed,unique-path-class,discrete-reals,radial-metric,empty-space,R6,T145
@@ -531,7 +531,7 @@ T529,core,zfc,~k2-space,sequentially-discrete,weakly-contractible,club-fan,weak-
 T530,core,zfc,~abelian-homeomorphism-group,countable-sets-closed,weakly-contractible,discrete-reals,real-line,one-point-space,A12 R6,T836
 T531,core,zfc,semilocally-contractible,stone-space,~torsion-homeomorphism-group,one-point-space,real-line,cantor-set,A2,T369
 T532,core,zfc,biconnected,~quasi-sober,weakly-contractible,ultrafilter-rudin-dowker,indiscrete-pair,chen-dcpo,A12,T622
-T533,core,zfc,embedded-arc-connected,~k1-space,ultraparacompact,weak-hilbert-space,empty-space,appert-space,F7,T434
+T533,core,zfc,arc-connected,~k1-space,ultraparacompact,weak-hilbert-space,empty-space,appert-space,F7,T434
 T534,core,zfc,locally-euclidean,~submetacompact,totally-disconnected,long-line,one-point-space,omega-one,A11,T207
 T535,core,zfc,lc,~para-lindelof,totally-path-disconnected,+long-ray,+empty-space,omega-one,A2,T080
 T536,core,zfc,locally-euclidean,~meta-lindelof,totally-disconnected,long-line,one-point-space,omega-one,A11,T209
@@ -541,7 +541,7 @@ T539,core,zfc,~coherent,locally-euclidean,totally-disconnected,line-two-origins,
 T540,core,zfc,biconnected,weakly-contractible,~weakly-lindelof,indiscrete-pair,bridge-tree-plank,radial-metric,A12,T622
 T541,core,zfc,open-path-components,~pseudoradial,totally-separated,+bing-h-arc-space,empty-space,naturals-continuum-power,A2,T557
 T542,core,zfc,~compact-open-homeo-group,open-path-components,sequentially-discrete,gap-grid,cocountable-reals,empty-space,A2,T215
-T543,core,zfc,embedded-arc-connected,~radial,ultraparacompact,radial-plane,empty-space,arens-space,F7,T382
+T543,core,zfc,arc-connected,~radial,ultraparacompact,radial-plane,empty-space,arens-space,F7,T382
 T544,core,zfc,basically-disconnected,completely-normal-hausdorff,cut-point-space,empty-space,khalimsky-line,real-line,F2,T316
 T545,core,zfc,countable-homeomorphism-group,~omega-lindelof,open-orbits,+left-ray-omega-one,empty-space,peng-wu-group,K3,T857
 T546,core,zfc,has-cut-point,totally-path-disconnected,weakly-contractible,long-lexicographic-ray,real-line,one-point-space,A12,T386
@@ -554,7 +554,7 @@ T552,core,zfc,countable-endomorphisms,~finite,locally-euclidean-half-space,kanna
 T553,core,zfc,countable-sets-closed,~sober,weakly-contractible,cocountable-reals,one-point-space,indiscrete-pair,A12 R6,T836
 T554,core,zfc,~finitely-many-open-sets,locally-n-euclidean,spectral,circle,cantor-set,one-point-space,A11,T861
 T555,core,zfc,open-path-components,sequentially-discrete,~strongly-choquet,empty-space,gap-grid,rigid-tree-layer,A2,T231
-T556,core,zfc,embedded-arc-connected,~locally-connected,ultraparacompact,comb-space,empty-space,rationals,F7,T434
+T556,core,zfc,arc-connected,~locally-connected,ultraparacompact,comb-space,empty-space,rationals,F7,T434
 T557,core,zfc,~finite-dimensional,open-path-components,totally-separated,real-power,rsw-space,empty-space,A2,T398
 T558,core,zfc,~fully-t4,k-lindelof,ordinal-space,+he-dcpo,omega-one,+omega-one-plus-one,K2,T399
 T559,core,zfc,anticompact,k-omega-1-space,~weight-at-most-c,empty-space,rigid-ordered-tree,fort-two-to-c,F16,T427
@@ -571,7 +571,7 @@ T569,core,zfc,cw-complex,~frechet-urysohn,omega-rothberger,real-direct-sum,+empt
 T570,core,zfc,~dim-at-most-one,k-omega-3-space,strongly-zero-dimensional,plane,+coherent-fan,cantor-set,F20,T250
 T571,core,zfc,~countably-metacompact,sequentially-discrete,weakly-contractible,club-fan,nested-interval,one-point-space,A12,T252
 T572,core,zfc,~cardinality-less-than-2-to-c,k-omega-1-space,locally-countable,+continuum-cube,+strong-ultrafilter,empty-space,F16,T413
-T573,core,zfc,locally-embedded-arc-connected,ultraparacompact,~weakly-first-countable,empty-space,continuum-cube,appert-space,F7,T174
+T573,core,zfc,locally-arc-connected,ultraparacompact,~weakly-first-countable,empty-space,continuum-cube,appert-space,F7,T174
 T574,core,zfc,~completely-normal,gdelta-space,ultraparacompact,multi-fan,dieudonne-plank,rationals,F7,T865
 T575,core,zfc,countable-sets-closed,~limit-point-compact,weakly-contractible,discrete-reals,one-point-space,real-line,A12 R6,T836
 T576,core,zfc,countable-pi-weight,k-omega-3-space,~weight-at-most-c,circle,strong-ultrafilter,fort-two-to-c,F20,T400
@@ -581,7 +581,7 @@ T579,core,zfc,~countably-paracompact,totally-path-disconnected,weakly-locally-co
 T580,core,zfc,~pseudonormal,totally-separated,weakly-locally-simply-connected,tight-novak,telophase,one-point-space,A2,T421
 T581,core,zfc,lc,~shrinking,totally-path-disconnected,+telophase,+empty-space,misra-e0,A2,T535
 T582,core,zfc,countable-sets-closed,~normal,sequentially-compact,misra-e0,empty-space,multi-fan,R6,T562
-T583,core,zfc,countable-sets-closed,~locally-embedded-arc-connected,locally-path-connected,club-fan,empty-space,indiscrete-pair,R6,T424
+T583,core,zfc,countable-sets-closed,~locally-arc-connected,locally-path-connected,club-fan,empty-space,indiscrete-pair,R6,T424
 T584,core,zfc,~locally-hausdorff,punctiform,semilocally-contractible,cofinite-left-ray-omega-one,indiscrete-pair,one-point-space,A2,T065
 T585,core,zfc,discrete,~k-menger,lindelof,+discrete-reals,empty-space,+rationals,K1,T426
 T586,core,zfc,~countable-spread,has-dispersion-point,k-omega-3-space,power-set-erdos-star,long-circle,one-point-space,F20,T736
@@ -635,7 +635,7 @@ T633,core,zfc,~completely-regular,r1,ultraparacompact,misra-e0,sierpinski-space,
 T634,core,zfc,~compact-open-basis,complete-linearly-orderable,ultraparacompact,unit-interval,rationals,cantor-set,F7,T873
 T635,core,zfc,omega-rothberger,separable-compression,~totally-path-disconnected,+rationals,+indiscrete-pair,circle,A6 K13,T805
 T636,core,zfc,lc,~proximal,totally-disconnected,+sierpinski-space,+empty-space,misra-e0,A2,T321
-T637,core,zfc,dyadic,lc,~locally-arc-connected,+circle,cantor-set,+indiscrete-pair,A5,T814
+T637,core,zfc,dyadic,lc,~locally-injectively-path-connected,+circle,cantor-set,+indiscrete-pair,A5,T814
 T638,core,zfc,lc,~submetrizable,totally-disconnected,+indiscrete-pair,+empty-space,omega-one,A2,T636
 T639,core,zfc,cardinality-2-to-c,perfectly-normal-t1,sigma-locally-compact,power-set-erdos-star,continuum-cube,circle,C1,T837
 T640,core,zfc,locally-euclidean,polish,~sigma-relatively-compact,circle,long-line,real-power,A11,T874
@@ -647,14 +647,14 @@ T645,core,zfc,k-omega-1-space,~strongly-paracompact,zero-dimensional,gap-grid,ca
 T646,core,zfc,has-generic-point,omega-bounded,~omega-lindelof,indiscrete-pair,+left-ray-omega-one,+omega-one,K1 K14,T795
 T647,core,zfc,embeddable-in-euclidean-space,locally-euclidean,~sigma-locally-compact,real-line,rationals,long-line,A11,T740
 T648,core,zfc,cech-complete,countable-k-network,~semimetrizable,circle,long-circle,indiscrete-pair,C7,T787
-T649,core,zfc,aleph-space,~arc-connected,weakly-contractible,rationals,real-line,indiscrete-pair,A12,T772
+T649,core,zfc,aleph-space,~injectively-path-connected,weakly-contractible,rationals,real-line,indiscrete-pair,A12,T772
 T650,core,zfc,cosmic,finite-cantor-bendixson-rank,~ultranormal,empty-space,circle,cross-fan,F7,T767
 T651,core,zfc,aleph-zero-space,cech-complete,~embeds-in-w-group,circle,arens-space,long-circle,C7,T876
 T652,core,zfc,countably-compact,~k-menger,partition-topology,+omega-one,empty-space,+discrete-reals,K1,T336
-T653,core,zfc,lc,~locally-arc-connected,moore-space,+indiscrete-pair,+circle,rationals,A5,T814
+T653,core,zfc,lc,~locally-injectively-path-connected,moore-space,+indiscrete-pair,+circle,rationals,A5,T814
 T654,core,zfc,hyperconnected,~path-connected,semilocally-contractible,coherent-fan,indiscrete-pair,+discrete-reals,A2,T830
 T655,core,zfc,~embeddable-in-real-line,topological-manifold,ultraparacompact,circle,indiscrete-pair,one-point-space,F7,T779
-T656,core,zfc,arc-connected,~locally-simply-connected,zero-dimensional,comb-space,empty-space,omega-one,A8,T878
+T656,core,zfc,injectively-path-connected,~locally-simply-connected,zero-dimensional,comb-space,empty-space,omega-one,A8,T878
 T657,core,zfc,k-omega-3-space,strategically-rothberger,~totally-path-disconnected,empty-space,circle,indiscrete-pair,A6 F20,T305
 T658,core,zfc,cardinality-2-to-c,~dispersion-free,k-omega-3-space,power-set-erdos-star,continuum-cube,one-point-space,C1 F20,T671
 T659,link,zfc,~bihomogeneous,stonean,weakly-locally-simply-connected,stone-cech-naturals,unit-interval,one-point-space,A2,T273
@@ -747,7 +747,7 @@ T745,link,zfc,has-dispersion-point,k-omega-3-space,~lc-one,one-point-space,erdos
 T746,link,zfc,biconnected,hereditarily-connected,~omega-rothberger,empty-space,+erdos-star,+left-ray-omega-one,K3,T709
 T747,link,zfc,f-space,~has-countable-dispersion-set,topological-manifold-with-boundary,he-dcpo,+one-point-space,closed-annulus,A11,T748
 T748,link,zfc,biconnected,~has-countable-dispersion-set,topological-manifold-with-boundary,uniform-ultrafilter-omega1,+one-point-space,closed-annulus,A11,T661
-T749,link,zfc,embedded-arc-connected,~omega-menger,ultraparacompact,deleted-radius,empty-space,sorgenfrey-line,F7 K3,T434
+T749,link,zfc,arc-connected,~omega-menger,ultraparacompact,deleted-radius,empty-space,sorgenfrey-line,F7 K3,T434
 T750,link,zfc,~omega-lindelof,weakly-contractible,zero-dimensional,+radial-metric,sorgenfrey-line,indiscrete-pair,A12 K1 K14,T214
 T751,link,zfc,corson-compact,markov-rothberger,~well-based,empty-space,fort-two-to-c,jia-dcpo,K10,T752
 T752,link,zfc,corson-compact,~finite-dimensional,markov-rothberger,hilbert-cube,empty-space,coherent-fan,K10,T102
@@ -770,7 +770,7 @@ T768,link,zfc,k-omega-1-space,kc-square,~paracompact,circle,gap-grid,omega-one,F
 T769,link,zfc,k-omega-1-space,~pseudonormal,totally-separated,multi-fan,cantor-set,tight-novak,F20,T421
 T770,link,zfc,gdelta-space,k-rothberger,~metacompact,+circle,pol-space,+he-dcpo,K2,T624
 T771,link,zfc,complete-linearly-orderable,countable-sets-closed,~has-countable-dispersion-set,one-point-space,closed-long-ray,cocountable-reals,R6,T485
-T772,link,zfc,~arc-connected,totally-disconnected,weakly-contractible,omega-one,indiscrete-pair,one-point-space,A12,T380
+T772,link,zfc,~injectively-path-connected,totally-disconnected,weakly-contractible,omega-one,indiscrete-pair,one-point-space,A12,T380
 T773,link,zfc,embeddable-in-real-line,scattered,~strongly-zero-dimensional,empty-space,real-line,double-solomon,F7,T774
 T774,link,zfc,k-omega-3-space,scattered,~strongly-zero-dimensional,empty-space,circle,double-solomon,F20 F7,T411
 T775,link,zfc,locally-one-euclidean,~semiregular,weak-hausdorff,line-two-origins,circle,half-disc,A11 F15,T313
@@ -804,7 +804,7 @@ T802,link,zfc,~abelian-homeomorphism-group,countable-sets-closed,euler-character
 T803,link,zfc,partition-topology,weakly-contractible,~weakly-lindelof,indiscrete-pair,discrete-reals,radial-metric,A12,T540
 T804,link,zfc,~fully-t4,monotonically-normal,omega-rothberger,cohen-modified-plank,+gap-grid,+rationals,K2,T625
 T805,link,zfc,k-omega-3-space,omega-rothberger,~totally-path-disconnected,+empty-space,circle,+indiscrete-pair,A6 F20 K13,T305
-T806,link,zfc,~abelian-homeomorphism-group,arc-connected,countable-sets-closed,circle,discrete-reals,empty-space,R6,T530
+T806,link,zfc,~abelian-homeomorphism-group,injectively-path-connected,countable-sets-closed,circle,discrete-reals,empty-space,R6,T530
 T807,link,zfc,has-dispersion-point,k-omega-3-space,~second-category,one-point-space,opc-rationals,empty-space,F20,T736
 T808,link,zfc,~kc-space,locally-n-euclidean,ultraparacompact,line-two-origins,indiscrete-pair,one-point-space,F7,T601
 T809,link,zfc,~developable,open-path-components,sequentially-discrete,jia-dcpo,club-fan,empty-space,A2,T351
@@ -812,14 +812,14 @@ T810,link,zfc,aleph-space,cardinality-2-to-c,k-omega-3-space,power-set-erdos-sta
 T811,link,zfc,has-focal-point,k-omega-3-space,~locally-simply-connected,one-point-space,integer-broom,cantor-set,A5,T739
 T812,link,zfc,basically-disconnected,k-omega-3-space,~totally-disconnected,empty-space,indiscrete-pair,circle,F2 F20,T105
 T813,link,zfc,cardinality-2-to-c,k-omega-3-space,sigma-space,continuum-cube,power-set-erdos-star,circle,C1 C7,T671
-T814,link,zfc,lc,~locally-arc-connected,totally-path-disconnected,+indiscrete-pair,+empty-space,omega-one,A2,T535
+T814,link,zfc,lc,~locally-injectively-path-connected,totally-path-disconnected,+indiscrete-pair,+empty-space,omega-one,A2,T535
 T815,link,zfc,k-omega-3-space,~totally-separated,ultraparacompact,circle,cantor-set,indiscrete-pair,F7,T057
 T816,link,zfc,~functionally-hausdorff,k-omega-1-space,kc-square,indiscrete-pair,misra-e0,circle,F20 R7,T054
 T817,link,zfc,biconnected,~gdelta-space,k-omega-3-space,sierpinski-space,empty-space,helly-space,F20,T668
 T818,link,zfc,~developable,has-cofinite-topology,ultraparacompact,cofinite-reals,arens-space,empty-space,F7,T601
 T819,link,zfc,~finite-dimensional,lc,totally-separated,+line-countably-many-origins,rsw-space,+empty-space,A2,T398
 T820,link,zfc,biconnected,~strongly-zero-dimensional,topological-manifold-with-boundary,erdos-star,+one-point-space,unit-interval,A11,T661
-T821,link,zfc,~embedded-arc-connected,has-dispersion-point,k-omega-3-space,indiscrete-pair,cantor-set,one-point-space,F20,T736
+T821,link,zfc,~arc-connected,has-dispersion-point,k-omega-3-space,indiscrete-pair,cantor-set,one-point-space,F20,T736
 T822,link,zfc,biconnected,cardinality-2-to-c,locally-euclidean,power-set-erdos-star,one-point-space,line-power-set-many-origins,A11 C1,T675
 T823,link,zfc,hyperconnected,k-omega-3-space,~locally-contractible,empty-space,gao-space,cantor-set,A5 F20,T754
 T824,link,zfc,k-omega-1-space,locally-finite,~sigma-locally-compact,empty-space,arens-space,discrete-reals,F16,T179
@@ -849,7 +849,7 @@ T847,link,zfc,k-omega-3-space,~totally-path-disconnected,ultraparacompact,circle
 T848,link,zfc,~countable,rothberger,topological-manifold-with-boundary,modified-fort,unit-interval,+one-point-space,A11 A6,T665
 T849,link,zfc,~completely-regular,locally-n-euclidean-half-space,ultraparacompact,telophase,sierpinski-space,+one-point-space,F7,T350
 T850,link,zfc,~compact-open-homeo-group,semilocally-contractible,totally-disconnected,real-power,rationals,one-point-space,A2,T381
-T851,link,zfc,embedded-arc-connected,~ultraconnected,ultraparacompact,circle,empty-space,rationals,F7,T434
+T851,link,zfc,arc-connected,~ultraconnected,ultraparacompact,circle,empty-space,rationals,F7,T434
 T852,link,zfc,locally-n-euclidean,~totally-disconnected,ultraparacompact,circle,one-point-space,indiscrete-pair,F7,T601
 T853,link,zfc,artinian,~ultranormal,zero-dimensional,pseudocircle,empty-space,novak-space,F2,T055
 T854,link,zfc,~locally-compact,pseudometrizable,strategically-k-menger,rationals,+chen-dcpo,+circle,K11,T287

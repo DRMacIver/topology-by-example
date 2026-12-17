@@ -26,6 +26,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0718.encyclopedia
   - TopologyByExample.OpenProblems.Solutions.TbeOp0718.aar
   - TopologyByExample.OpenProblems.Solutions.TbeOp0718.inverseLimit
+summary: >-
+  Gives a complete ZFC solution to Knaster's $\varepsilon$-retraction
+  problem for dendroids and establishes its principal finite-tree
+  approximation consequences.
 abstract: >-
   We give a complete, self-contained proof in $\mathsf{ZFC}$ of Knaster's
   $\varepsilon$-retraction problem for dendroids and its principal structural

@@ -271,7 +271,7 @@ end Uac
 
 open Uac
 
-/-- The model of Sobolewski's continuum is arc-connected. -/
+/-- The model of Sobolewski's continuum is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_SobX : InjectivelyPathConnectedSpace SobX := by
   have h := injectivelyPathConnectedSpace_iUnion_of_monotone stage_mono (fun n ↦ (good_stage n).2)
   unfold SobX

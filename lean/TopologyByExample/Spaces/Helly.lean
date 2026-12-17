@@ -181,7 +181,7 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space :=
     (injectivelyPathConnectedSpace_of_convex convex_range)
 
 /-- Restricting an open convex neighbourhood in the pointwise function space gives
-an open arc-connected neighbourhood in the Helly space. -/
+an open injectively path connected neighbourhood in the Helly space. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   refine ⟨fun f U hU hf ↦ ?_⟩
   obtain ⟨O, hO, rfl⟩ := embedding_realMap.isOpen_iff.mp hU

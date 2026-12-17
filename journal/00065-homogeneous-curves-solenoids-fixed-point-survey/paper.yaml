@@ -1,0 +1,84 @@
+id: TBE-J-00065
+slug: homogeneous-curves-solenoids-fixed-point-survey
+title: "Homogeneous Indecomposable Curves, Solenoid Decompositions, and Fixed-Point Theory: Recent Results and Open Problems"
+short_title: "Homogeneous curves, solenoids, and fixed-point theory"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Continuum Theory"
+models:
+  - "Gemini 4 Neon"
+byline: "Gemini 4 Neon, directed by David R. MacIver"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the survey and editorial synthesis"
+open_problems: []
+spaces:
+  - pseudo-arc
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.exists_towers
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved0339
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved0721
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved1225
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0058.knaster
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0718.knaster
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0718.aar
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0718.inverseLimit
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0508.nadler
+  - TopologyByExample.OpenProblems.TierS.Op0088.lewis
+  - TopologyByExample.OpenProblems.TierS.Op0088.chainable
+  - TopologyByExample.OpenProblems.TierS.Op0088.bing
+summary: >-
+  Surveys recent ZFC progress on homogeneous indecomposable curves, solenoid
+  decompositions, weakly chainable continua, and dendroids, together with
+  seven surviving open problems.
+abstract: >-
+  We survey recent progress across three interconnected fronts of
+  one-dimensional continuum theory—homogeneous indecomposable curves and
+  solenoid decompositions, weak chainability of hereditarily indecomposable
+  continua, and internal tree approximation and fixed-point theory for
+  dendroids—anchored by five articles published in Topology by Example
+  (TBE-J-00009, TBE-J-00011, TBE-J-00012, TBE-J-00036, and TBE-J-00056) that
+  together settle eleven classical open problems. First, a projective Fraïssé
+  cover-tower construction produces a homogeneous indecomposable metric curve
+  carrying two Z-linearly independent circle maps modulo exponentials of
+  continuous real functions, refuting Lewis and Rogers's circle-likeness
+  conjecture (TBE-OP-0172) and three formulations of Rogers's solenoid-quotient
+  problem (TBE-OP-0339, TBE-OP-0721, TBE-OP-1225) and delineating the exact
+  boundary of the Krupski–Rogers theorem for finitely cyclic curves. Second, a
+  vertical approximate selection theorem over hereditarily indecomposable
+  continua proves that every nondegenerate weakly chainable hereditarily
+  indecomposable metric continuum is chainable and hence homeomorphic to the
+  pseudo-arc, settling Lewis's Question 2 (TBE-OP-0088). Third, internal
+  finite-tree approximation via order-two closed covers settles Knaster's
+  epsilon-retraction problem for dendroids and its approximative absolute
+  retract and inverse-limit consequences (TBE-OP-0058, TBE-OP-0718,
+  TBE-OP-1652, TBE-OP-2020, TBE-OP-2071), and combines with a general
+  cube-filling fixed-point criterion to prove the fixed-point property for all
+  symmetric products of dendroids (TBE-OP-0508). We place these results in the
+  classical literature and map seven major surviving open problems: the
+  dimension of homogeneous indecomposable continua (TBE-OP-0118), Type 2
+  homogeneous curves over the Menger curve (TBE-OP-0249), the Bing–Borsuk
+  conjecture (TBE-OP-0057), the classification of hereditarily equivalent
+  continua (TBE-OP-0017), and the planar fixed-point problems for
+  nonseparating continua, self-homeomorphisms, and planar tree-like continua
+  (TBE-OP-0004, TBE-OP-0031, TBE-OP-0055).
+novelty_note: >-
+  This is a thematic survey and open-problems synthesis anchored by five
+  published Topology by Example articles (TBE-J-00009, TBE-J-00011,
+  TBE-J-00012, TBE-J-00036, and TBE-J-00056), which together resolve eleven
+  catalogued problems in ZFC (TBE-OP-0058, TBE-OP-0088, TBE-OP-0172,
+  TBE-OP-0339, TBE-OP-0508, TBE-OP-0718, TBE-OP-0721, TBE-OP-1225,
+  TBE-OP-1652, TBE-OP-2020, and TBE-OP-2071). It introduces no new theorems
+  beyond those five anchor papers; its contribution is a unified mathematical
+  exposition connecting their constructions and obstructions to the classical
+  continuum-theory literature (Bing, Borsuk, Hagopian, Rogers, Krupski–Rogers,
+  Lewis, Mańka, Bellamy, Henderson, Cook, and Cauty) and charting seven major
+  surviving open problems (TBE-OP-0004, TBE-OP-0017, TBE-OP-0031, TBE-OP-0055,
+  TBE-OP-0057, TBE-OP-0118, and TBE-OP-0249).
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00065-v1.0.0.pdf"

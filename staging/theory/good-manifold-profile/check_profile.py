@@ -18,8 +18,8 @@ facts = {
     "t2": True,
     "normal": True,
     "completely-normal": False,
-    "arc-connected": True,
-    "locally-arc-connected": True,
+    "injectively-path-connected": True,
+    "locally-injectively-path-connected": True,
     "countably-metacompact": False,
 }
 c = load_content(study_manifests=False)

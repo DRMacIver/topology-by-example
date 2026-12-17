@@ -49,7 +49,7 @@ theorem subsingleton_rigidSpace {X : Type u} [TopologicalSpace X] [Subsingleton 
     RigidSpace X :=
   ⟨fun _ ↦ Homeomorph.ext fun _ ↦ Subsingleton.elim _ _⟩
 
-/-- Every anticompact arc-connected space is a subsingleton. -/
+/-- Every anticompact injectively path connected space is a subsingleton. -/
 theorem anticompact_injectivelyPathConnected_subsingleton {X : Type u} [TopologicalSpace X]
     [AnticompactSpace X] [InjectivelyPathConnectedSpace X] : Subsingleton X := by
   refine ⟨fun x y ↦ ?_⟩
@@ -60,7 +60,8 @@ theorem anticompact_injectivelyPathConnected_subsingleton {X : Type u} [Topologi
   have hinf : (range p).Infinite := Set.infinite_range_of_injective hp_inj
   exact hinf hfin
 
-/-- Every arc-connected space with no nontrivial convergent sequence is a subsingleton. -/
+/-- Every injectively path connected space with no nontrivial convergent sequence is a subsingleton.
+-/
 theorem injectivelyPathConnected_not_hasNontrivialConvergentSequence_subsingleton {X : Type u}
     [TopologicalSpace X] [InjectivelyPathConnectedSpace X]
         (hno : ¬ HasNontrivialConvergentSequence X) :

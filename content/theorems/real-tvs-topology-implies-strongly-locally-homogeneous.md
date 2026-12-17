@@ -31,4 +31,4 @@ takes $a$ to $b$ and fixes every point outside $U$.
 The homeomorphisms fixing the complement of $U$ consequently have
 open orbits in $U$. If $U$ is connected, there can be only one such
 orbit for nonempty $U$. Connected open sets form a basis because $E$
-is [locally arc connected](real-tvs-topology-implies-locally-arc-connected.md). $\blacksquare$
+is [locally injectively path connected](real-tvs-topology-implies-locally-injectively-path-connected.md). $\blacksquare$

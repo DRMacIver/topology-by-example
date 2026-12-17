@@ -2095,7 +2095,7 @@ theorem rayFun_mem {U : Set (OnePoint E)} (hU : ∞ ∈ U) {y : E} {J : Set ℕ}
 
 /-! ### The space -/
 
-/-- Every neighbourhood of `∞` that is open is arc connected. -/
+/-- Every neighbourhood of `∞` that is open is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_of_infty {U : Set (OnePoint E)} (hUo : IsOpen U)
     (hU : ∞ ∈ U) :
     TopologyByExample.InjectivelyPathConnectedSpace U := by
@@ -2164,7 +2164,7 @@ theorem injectivelyPathConnectedSpace_of_infty {U : Set (OnePoint E)} (hUo : IsO
           rw [ray_apply_of_ne (Ne.symm hm2), ray_apply_of_ne (Ne.symm hm2')] at this
           exact (hj this).elim
 
-/-- Products of finitely many coordinate balls are arc connected. -/
+/-- Products of finitely many coordinate balls are injectively path connected. -/
 theorem injectivelyPathConnectedSpace_pi {J : Set ℕ} {x : E} {ε : ℕ → ℝ} :
     TopologyByExample.InjectivelyPathConnectedSpace
       (((↑) : E → OnePoint E) '' J.pi fun i ↦ Metric.ball (x i) (ε i)) := by
@@ -2184,7 +2184,7 @@ theorem injectivelyPathConnectedSpace_pi {J : Set ℕ} {x : E} {ε : ℕ → ℝ
     simp only [add_right_inj] at h
     exact Subtype.ext (smul_left_injective ℝ hab h)
 
-/-- The one-point compactification of `E` is locally arc connected. -/
+/-- The one-point compactification of `E` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace :
     TopologyByExample.LocallyInjectivelyPathConnectedSpace (OnePoint E) := by
   refine ⟨fun x U hU hx ↦ ?_⟩

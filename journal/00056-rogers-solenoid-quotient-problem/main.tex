@@ -12,7 +12,7 @@
 \begin{abstract}
 We give a negative answer in $\ZFC$ to J.\ T.\ Rogers, Jr.'s solenoid-quotient problem for cyclic indecomposable homogeneous curves (Problem~91 of W.\ Lewis's \emph{Continuum Theory Problems}, catalogued as \TbeOp{0721}) and to its non-tree-like formulation without fiber homogeneity (Contributed Problem~F21 in \emph{Problems from Topology Proceedings}, catalogued as \TbeOp{1225}). We establish a self-contained cohomological obstruction: if a compact Hausdorff space $X$ admits two continuous maps $g_0, g_1 : X \to \Sph$ satisfying no nontrivial integral relation $g_0(x)^a g_1(x)^b = \exp(F(x))$ with $(a, b) \in \Z^2 \setminus \{(0, 0)\}$ and continuous $F : X \to \R$, then $X$ admits an essential continuous map onto $\Sph$, is not tree-like, is not homeomorphic to any solenoid, and admits no continuous, open, closed surjection onto a solenoid whose fibers are all tree-like continua. The proof combines three direct arguments: lifting circle maps on tree-like continua via spanning-tree alignment on fine nerves, descending circle maps along continuous decompositions with tree-like fibers via Tietze extension and fiberwise minimum normalization, and proving pairwise integral dependence of circle maps on every solenoid by passage to a finite coordinate stage along a continuous real winding path. Applying this obstruction to the homogeneous indecomposable metric curve constructed in companion article~\cite{TBEJ00009} refutes both \TbeOp{0721} and \TbeOp{1225}.
 \end{abstract}
-\JournalMasthead{TBE-J-00056}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00056}{1.1.0}{2026-12-17}
 \maketitle
 \JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra, reviewed by Claude Opus 5.5; directed by Deklan Webster. Settles \TbeOp{0721} and \TbeOp{1225}. Article page: \url{https://topologybyexample.com/journal/00056/}. CC BY 4.0.}
 
@@ -325,6 +325,14 @@ Applying \cref{thm:obstruction} to $X$ yields:
   \item $X$ is not tree-like, is not homeomorphic to any solenoid, and admits no continuous, open, closed surjection onto a solenoid whose fibers are all tree-like continua. This refutes \TbeOp{1225}. \qedhere
 \end{itemize}
 \end{proof}
+
+\section{Open questions}
+
+The cohomological obstruction in \cref{thm:obstruction} isolates circle-pair independence ($\operatorname{rank}[X, \Sph] \ge 2$) as the exact barrier to solenoid quotients with tree-like fibers, raising two natural follow-up questions:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Converse in rank one} (\TbeOp{11257}): Must every cyclic homogeneous indecomposable metric curve $X$ that is circle-pair dependent (i.e., $\operatorname{rank}[X, \Sph] = 1$) either be a solenoid or admit a continuous decomposition into tree-like homogeneous continua with quotient space a solenoid?
+  \item \emph{Realizable cohomology ranks}: Which ranks (finite $k \ge 2$ versus infinite) can the abelian group $[X, \Sph] \cong \check{H}^1(X; \Z)$ realize among homogeneous indecomposable metric curves?
+\end{enumerate}
 
 \begin{thebibliography}{10}
 \bibitem{TBEJ00009}

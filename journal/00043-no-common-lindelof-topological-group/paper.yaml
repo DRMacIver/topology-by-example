@@ -32,6 +32,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.LindelofPair.op2347
   - TopologyByExample.OpenProblems.Solutions.OkunevProduct.exists_reserved
   - TopologyByExample.OpenProblems.Solutions.OkunevProduct.isLindelof_univ_pow
+summary: >-
+  Constructs in ZFC two abelian Lindelöf Hausdorff topological groups that
+  admit no common Lindelöf topological overgroup, refuting Open Problems
+  5.1.5–5.1.7 of Arhangel'skii and Tkachenko.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that there exist two abelian Lindelöf Hausdorff
   topological groups $G_1$ and $G_2$ such that no Lindelöf topological group

@@ -24,7 +24,7 @@ open Set Topology TopologicalSpace
 namespace TopologyByExample
 
 /-- If every continuous map from the unit interval has countable range, a nondiscrete
-space is neither arc connected nor locally arc connected. -/
+space is neither injectively path connected nor locally injectively path connected. -/
 theorem not_injectivelyPathConnected_and_not_locally_of_countable_ranges
     {X : Type*} [TopologicalSpace X]
     (h : ∀ f : unitInterval → X, Continuous f → (range f).Countable)
@@ -92,7 +92,7 @@ private theorem not_discrete_of_upper {X : Type*} [LinearOrder X] [TopologicalSp
   intro _
   exact hab.ne' (h (isOpen_discrete ({a} : Set X)) hab.le (mem_singleton _))
 
-/-- Neither form of arc connectedness holds for the right open-ray topology on the
+/-- Neither form of injective path connectedness holds for the right open-ray topology on the
 first uncountable ordinal. -/
 theorem right : ¬ InjectivelyPathConnectedSpace (WithUpper OmegaOne) ∧
     ¬ LocallyInjectivelyPathConnectedSpace (WithUpper OmegaOne) :=
@@ -102,7 +102,7 @@ theorem right : ¬ InjectivelyPathConnectedSpace (WithUpper OmegaOne) ∧
       (show (⊥ : OmegaOne) < Order.succ (⊥ : OmegaOne) from Order.lt_succ _)
       Topology.IsUpper.isUpperSet_of_isOpen)
 
-/-- Neither form of arc connectedness holds for the upper set topology on the first
+/-- Neither form of injective path connectedness holds for the upper set topology on the first
 uncountable ordinal. -/
 theorem closedRay : ¬ InjectivelyPathConnectedSpace (WithUpperSet OmegaOne) ∧
     ¬ LocallyInjectivelyPathConnectedSpace (WithUpperSet OmegaOne) :=
@@ -113,7 +113,7 @@ theorem closedRay : ¬ InjectivelyPathConnectedSpace (WithUpperSet OmegaOne) ∧
       (show (⊥ : OmegaOne) < Order.succ (⊥ : OmegaOne) from Order.lt_succ _)
       Topology.IsUpperSet.isOpen_iff_isUpperSet.mp)
 
-/-- Neither form of arc connectedness holds for the left ray topology on the first
+/-- Neither form of injective path connectedness holds for the left ray topology on the first
 uncountable ordinal. -/
 theorem left : ¬ InjectivelyPathConnectedSpace LeftRay ∧
     ¬ LocallyInjectivelyPathConnectedSpace LeftRay :=

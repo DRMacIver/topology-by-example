@@ -25,6 +25,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0769.inseparable
   - TopologyByExample.OpenProblems.Solutions.TbeOp0769.separator
   - TopologyByExample.OpenProblems.Solutions.TbeOp0769.splits
+summary: >-
+  Constructs in ZFC two Borel-generated $\sigma$-ideals on $2^\omega \times
+  \mathbb{R}$ whose idealized forcings are proper while the forcing of their
+  join is not, refuting Question 7.4.5(a) of Zapletal (2008).
 abstract: >-
   We construct in $\mathsf{ZFC}$ two Borel-generated $\sigma$-ideals $I$ and $J$
   on the Polish space $X = 2^{\omega} \times \mathbb{R}$ such that both contain
