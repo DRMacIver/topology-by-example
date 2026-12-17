@@ -5,7 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib
+public import Mathlib.Order.Filter.AtTopBot.Defs
+import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Order.Filter.AtTopBot.Basic
+import Mathlib.SetTheory.Cardinal.Pigeonhole
+import Mathlib.SetTheory.Ordinal.FundamentalSequence
 public import TopologyByExample.OpenProblems.Solutions.TbeOp0261.Defs
 
 /-!

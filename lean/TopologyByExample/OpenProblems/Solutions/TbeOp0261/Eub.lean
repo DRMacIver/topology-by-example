@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib
+public import Mathlib.Order.Filter.AtTopBot.Defs
+import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.OpenProblems.Solutions.TbeOp0261.Defs
 
 /-!

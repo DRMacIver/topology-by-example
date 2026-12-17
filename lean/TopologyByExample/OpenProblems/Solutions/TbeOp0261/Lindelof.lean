@@ -5,6 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Compactness.Lindelof
+import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Order.Compact
 public import TopologyByExample.OpenProblems.Solutions.TbeOp0261.Defs
 
 /-!

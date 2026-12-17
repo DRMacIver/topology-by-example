@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib
+public import Mathlib.SetTheory.Cardinal.Regular
+public import Mathlib.SetTheory.Ordinal.Topology
 
 /-!
 # A discretely Lindelöf space that is not Lindelöf: shared definitions
