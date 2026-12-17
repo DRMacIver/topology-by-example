@@ -320018,7 +320018,7 @@
       "status_notes": "Follow-up to TBE-OP-0677 (resolved in TBE-J-00046 by an omega-bounded Boolean group with t(G) <= c^{++} < c^{+++} = t(G x G)). Shakhmatov's Problem L8 in Pearl (2003, p. 40) explicitly asks this countable-tightness question separately; literature searches through 2026 located no ZFC resolution.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 37,
+      "lean_line": 41,
       "rank": 11192
     },
     {
@@ -320051,7 +320051,7 @@
       "status_notes": "Follow-up to TBE-OP-0891 (resolved in TBE-J-00042 by a first-countable regular non-completely-regular corkscrew space). Because every topological group is Tychonoff, strengthening the hypothesis to Tychonoff removes the complete-regularity obstruction; literature searches through 2026 located no ZFC resolution.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 46,
+      "lean_line": 50,
       "rank": 11193
     },
     {
@@ -320085,7 +320085,7 @@
       "status_notes": "Follow-up to TBE-OP-0891 (resolved in TBE-J-00042 by a non-Tychonoff regular first-countable space). Explicitly noted as remaining open in TBE-J-00042; literature searches through 2026 located no ZFC resolution.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 56,
+      "lean_line": 60,
       "rank": 11194
     },
     {
@@ -320118,7 +320118,7 @@
       "status_notes": "Follow-up to TBE-OP-0441 (resolved in TBE-J-00024 with hL(C_p(X)) = aleph_1 < aleph_2 = hL(C_p(X) x C_p(X))). As noted in TBE-J-00024, the countable case hL(C_p(X)) = aleph_0 remains open in ZFC.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 66,
+      "lean_line": 70,
       "rank": 11195
     },
     {
@@ -320151,7 +320151,7 @@
       "status_notes": "Follow-up to TBE-OP-0442 (resolved in TBE-J-00024 with s(C_p(X)) = aleph_1 < aleph_2 = s(C_p(X) x C_p(X))). As noted in TBE-J-00024, the countable-spread case s(C_p(X)) = aleph_0 remains open in ZFC.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 76,
+      "lean_line": 80,
       "rank": 11196
     },
     {
@@ -320183,7 +320183,7 @@
       "status_notes": "Follow-up to TBE-OP-0464 (refuted in TBE-J-00045 by the continuum-sized discrete MAP group of null-homotopic continuous self-maps of S^3). Literature searches through 2026 located no resolution for countable discrete MAP groups.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 86,
+      "lean_line": 90,
       "rank": 11197
     },
     {
@@ -320216,7 +320216,7 @@
       "status_notes": "Follow-up to TBE-OP-0622 (resolved in TBE-J-00054 for Hausdorff spaces). Because every countable regular space is zero-dimensional and hence disconnected, Urysohn (T_{2.5}) is the sharp strengthening; literature searches through 2026 located no ZFC resolution.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 96,
+      "lean_line": 100,
       "rank": 11198
     },
     {
@@ -320250,7 +320250,7 @@
       "status_notes": "Follow-up to TBE-OP-0075 (resolved in TBE-J-00032 by a Tychonoff connected irresolvable subspace of [0, 1]^{2^c}). Achieving normality (and likewise Lindelofness, TBE-OP-2664) in ZFC remains open; literature searches through 2026 located no ZFC construction.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 107,
+      "lean_line": 111,
       "rank": 11199
     },
     {
