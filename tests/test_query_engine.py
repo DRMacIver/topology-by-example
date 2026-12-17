@@ -1304,6 +1304,35 @@ def test_real_kb_bugfix_regressions() -> None:
     assert r_beta["status"] == "yes"
     assert "exists_continuous_surjective_ultrafilter" in r_beta["proof"]["lean"]
 
+    # 6. Cardinal-bridge pair separation & axiom-sweep pre-filtering (`TBE-OP-1019`)
+    r_1019 = engine.run(
+        "exists(x, compact(x) & t2(x) & first-countable(x) & ~(density(x) = cellularity(x)))",
+        sweep_axioms=True,
+        timeout_ms=1000,
+    )
+    assert r_1019["status"] == "unknown"
+    assert any(
+        c["answer"] == "yes" and "binary-souslin-tree" in c["axioms"]
+        for c in r_1019.get("conditional", [])
+    ), r_1019.get("conditional")
+
+    # 7. Disjunction distribution inside `exists` / `forall` avoids timeout (`TBE-OP-3773`)
+    r_3773 = engine.run(
+        "forall(x, ((regular(x) & t1(x) & (separable(x) & countable-dense-homogeneous(x))) -> (completely-regular(x) & t1(x))))",
+        sweep_axioms=True,
+        timeout_ms=1000,
+    )
+    assert r_3773["status"] == "unknown"
+
+    # 8. Two-variable `exists` with `max_candidates_per_var <= 3` does not spuriously run backward construction search (`TBE-OP-1481`)
+    r_1481 = engine.run(
+        "forall(x, forall(y, (((completely-regular(x) & t1(x)) & compact(x) & t2(x) & dyadic(x) & (completely-regular(y) & t1(y)) & eberlein-compact(y) & embeds(cp(x), cp(y))) -> metrizable(x))))",
+        sweep_axioms=True,
+        timeout_ms=1000,
+    )
+    assert r_1481["status"] == "unknown"
+
+
 
 
 
