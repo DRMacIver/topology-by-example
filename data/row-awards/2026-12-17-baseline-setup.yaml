@@ -3,10 +3,10 @@ date: "2026-12-17"
 contributor: "David R. MacIver"
 github: "DRMacIver"
 agent: "Antigravity"
-scope: main
-base_snapshot: 2026-12-17-baseline-pre-blowup
+scope: all
+base_snapshot: 2026-12-16-fec2b85
 head_snapshot: 2026-12-17-kolmogorov-blowups
-delta_bits_mature: 0.4032
+delta_bits_mature: 0.0
 delta_bits_cooldown: 0.0
 points: 0
 waived: true

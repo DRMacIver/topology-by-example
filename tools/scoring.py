@@ -31,7 +31,7 @@ from topology_by_example.scoring import (
     DEFAULT_CATALOGUE_BOUNTIES_REL,
     DEFAULT_ROW_AWARDS_REL,
     DEFAULT_SNAPSHOTS_REL,
-    POINTS_PER_BIT_MAIN,
+    POINTS_PER_BIT,
     capture_bounds_snapshot,
     compute_unified_leaderboard,
     extract_catalogue_bounties,
@@ -183,11 +183,14 @@ def cmd_diff(args: argparse.Namespace) -> int:
     s_base = snaps[args.base]
     s_head = snaps[args.head]
     eval_date = args.date or s_head.date
+    scope = getattr(args, "scope", "all")
+    b_scope = s_base.all_props if (scope == "all" and s_base.all_props is not None) else s_base.main
+    h_scope = s_head.all_props if (scope == "all" and s_head.all_props is not None) else s_head.main
     rep = score_bounds_delta(
-        s_base.main,
-        s_head.main,
+        b_scope,
+        h_scope,
         eval_date=eval_date,
-        points_per_bit=POINTS_PER_BIT_MAIN,
+        points_per_bit=POINTS_PER_BIT,
     )
     if args.json:
         print(json.dumps(rep.to_dict(), indent=2))

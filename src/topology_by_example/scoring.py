@@ -73,7 +73,9 @@ from .profile_dag import (
     assess_global_bounds,
     build_profile_dag,
     discover_symbolic_reductions,
+    exact_sum_semilattice_count,
     extract_theory_cnf,
+    has_pyganak,
     precompute_space_rows,
 )
 
@@ -81,12 +83,14 @@ from .profile_dag import (
 # Scoring policy constants
 # ---------------------------------------------------------------------------
 
-#: Points per effective bit closed on the primary ``main`` property set.
-#: Calibrated against the remaining ~6.04 effective bits on main-68 so that
-#: clearing the entire remaining set on its own yields ~120,800 points —
+#: Points per effective bit closed across the full tracked property set.
+#: Calibrated against the remaining ~46.7 effective bits on the full 305-property
+#: set so that clearing the entire remaining set on its own yields ~140,000 points —
 #: comfortably but not unassailably ahead of the top open-problems standings,
 #: while reserving major headline awards for curated obstruction bounties.
-POINTS_PER_BIT_MAIN: int = 20_000
+POINTS_PER_BIT: int = 3_000
+#: Compatibility alias for the primary scoring rate.
+POINTS_PER_BIT_MAIN: int = POINTS_PER_BIT
 
 #: Cooldown window (in calendar days) for newly added properties.
 NEW_PROPERTY_COOLDOWN_DAYS: int = 7
@@ -419,7 +423,7 @@ def save_bounds_history(snapshots: Sequence[BoundsSnapshot], path: Path | str) -
     p.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "schema_version": 1,
-        "points_per_bit_main": POINTS_PER_BIT_MAIN,
+        "points_per_bit": POINTS_PER_BIT,
         "new_property_cooldown_days": NEW_PROPERTY_COOLDOWN_DAYS,
         "snapshots": [s.to_dict() for s in snapshots],
     }
@@ -502,13 +506,30 @@ def capture_bounds_snapshot(
                 if all_rep.u_zfc_reduced is not None
                 else 0
             )
+            all_blocks = [r.blocking_clause for r in all_rep.symbolic_reductions]
+            if all_blocks:
+                all_u_cons_red, _ = th.count_all_conditional_union(
+                    None, extra_clauses=all_blocks
+                )
+            else:
+                all_u_cons_red = all_rep.u_cons
+            all_l_named = max(all_rep.l_named_complete_zfc, all_rep.l_named_distinct_zfc)
+            all_l_cons_named = max(all_rep.l_named_complete_cons, all_rep.l_named_distinct_cons)
+            all_l_closure = max(all_l_named, main_bounds.l_zfc_eff)
+            if include_closure and has_pyganak():
+                semi_cnt, _ = exact_sum_semilattice_count(
+                    eng, all_props_list, rows_cache, zfc_only=True
+                )
+                all_l_closure = max(all_l_closure, semi_cnt)
             all_bounds = ScopeBounds(
                 n_props=all_rep.n_props,
                 u_zfc=all_rep.u_zfc,
                 u_zfc_reduced=all_rep.u_zfc_reduced,
                 u_cons=all_rep.u_cons,
-                l_zfc_named=max(all_rep.l_named_complete_zfc, all_rep.l_named_distinct_zfc),
-                l_cons_named=max(all_rep.l_named_complete_cons, all_rep.l_named_distinct_cons),
+                u_cons_reduced=all_u_cons_red,
+                l_zfc_named=all_l_named,
+                l_zfc_closure=all_l_closure,
+                l_cons_named=all_l_cons_named,
                 collapsed_rows=all_collapsed,
                 backend=all_rep.backend,
             )
@@ -1465,39 +1486,65 @@ def compute_unified_leaderboard(
 # ---------------------------------------------------------------------------
 
 
+def _short_date(iso_date: str) -> str:
+    """Format '2026-12-17' -> 'Dec 17' for crisp x-axis labels."""
+    try:
+        d = dt.date.fromisoformat(iso_date)
+        return d.strftime("%b %-d") if hasattr(d, "strftime") else iso_date
+    except Exception:
+        return iso_date
+
+
+def _nice_ticks(y_min: float, y_max: float, target_ticks: int = 5) -> tuple[float, float, list[float]]:
+    """Compute clean, round y-axis tick values (multiples of 1, 2, 5, 10, 20)."""
+    span = max(1.0, y_max - y_min)
+    raw_step = span / max(1, target_ticks)
+    for step in (0.5, 1.0, 2.0, 4.0, 5.0, 10.0, 15.0, 20.0, 25.0):
+        if step >= raw_step:
+            chosen = step
+            break
+    else:
+        chosen = math.ceil(raw_step / 10.0) * 10.0
+    lo = max(0.0, math.floor(y_min / chosen) * chosen)
+    hi = math.ceil(y_max / chosen) * chosen
+    if hi <= lo:
+        hi = lo + chosen
+    ticks: list[float] = []
+    v = lo
+    while v <= hi + 1e-9:
+        ticks.append(round(v, 4))
+        v += chosen
+    return lo, hi, ticks
+
+
 def render_bounds_svg(
     points: Sequence[tuple[str, str, ScopeBounds]],
     *,
     title: str,
-    width: int = 760,
-    height: int = 290,
+    width: int = 820,
+    height: int = 330,
 ) -> str:
-    """Render an accessible, zero-JS inline SVG logarithmic progress chart.
+    """Render a clean, Tufte-style inline SVG logarithmic bounds chart.
 
-    ``points`` is an ordered sequence of ``(date_or_label, tooltip_label, ScopeBounds)``.
-    Plots ``log2(U_ZFC)``, ``log2(U_ZFC_eff)`` (when distinct), ``log2(U_cons)``,
-    and ``log2(L_ZFC)`` over time with a shaded remaining-gap region.
+    Features direct right-margin end-of-line labels (with vertical collision
+    avoidance), round y-axis ticks, human-readable short dates, subtle
+    property-expansion vertical hairlines when ``n_props`` changes, and a soft
+    shaded remaining-gap band.
     """
     if not points:
         return ""
 
-    ml, mr, mt, mb = 60, 26, 34, 54
+    ml, mr, mt, mb = 52, 168, 42, 36
     pw = width - ml - mr
     ph = height - mt - mb
 
     u_zfc_vals = [b.log2_u_zfc for _, _, b in points]
     u_eff_vals = [b.log2_u_zfc_eff for _, _, b in points]
-    u_cons_vals = [b.log2_u_cons for _, _, b in points]
+    u_cons_vals = [b.log2_u_cons_eff for _, _, b in points]
     l_zfc_vals = [b.log2_l_zfc for _, _, b in points]
 
     all_y = u_zfc_vals + u_eff_vals + u_cons_vals + l_zfc_vals
-    y_min_raw = min(all_y)
-    y_max_raw = max(all_y)
-    span = max(1.0, y_max_raw - y_min_raw)
-    y_min = max(0.0, math.floor(y_min_raw - 0.12 * span))
-    y_max = math.ceil(y_max_raw + 0.12 * span)
-    if y_max <= y_min:
-        y_max = y_min + 1.0
+    y_min, y_max, y_ticks = _nice_ticks(min(all_y), max(all_y), target_ticks=5)
 
     n = len(points)
 
@@ -1512,148 +1559,201 @@ def render_bounds_svg(
     def polyline_pts(vals: Sequence[float]) -> str:
         return " ".join(f"{x_of(i):.1f},{y_of(v):.1f}" for i, v in enumerate(vals))
 
-    # Shaded gap polygon between u_eff_vals (top) and l_zfc_vals (bottom)
+    # Shaded gap polygon between effective upper bound and witness lower bound
     gap_poly = ""
     if n >= 2:
         top_pts = [f"{x_of(i):.1f},{y_of(v):.1f}" for i, v in enumerate(u_eff_vals)]
         bot_pts = [f"{x_of(i):.1f},{y_of(v):.1f}" for i, v in reversed(list(enumerate(l_zfc_vals)))]
         gap_poly = (
             f'<polygon points="{" ".join(top_pts + bot_pts)}" '
-            f'fill="currentColor" fill-opacity="0.08" stroke="none"/>'
+            f'fill="#0f766e" fill-opacity="0.07" stroke="none"/>'
         )
     elif n == 1:
         x0 = x_of(0)
         y_top = y_of(u_eff_vals[0])
         y_bot = y_of(l_zfc_vals[0])
         gap_poly = (
-            f'<rect x="{x0 - 18:.1f}" y="{y_top:.1f}" width="36" '
+            f'<rect x="{x0 - 16:.1f}" y="{y_top:.1f}" width="32" '
             f'height="{max(1.0, y_bot - y_top):.1f}" '
-            f'fill="currentColor" fill-opacity="0.10" rx="3"/>'
+            f'fill="#0f766e" fill-opacity="0.09" rx="3"/>'
         )
 
-    # Grid lines (4 to 5 ticks)
-    n_ticks = 4
+    # Subtle horizontal gridlines & round y-axis tick labels
     grid_parts: list[str] = []
-    for k in range(n_ticks + 1):
-        val = y_min + (y_max - y_min) * k / n_ticks
+    for val in y_ticks:
         yp = y_of(val)
+        lbl = f"{int(val)}" if abs(val - round(val)) < 1e-6 else f"{val:.1f}"
         grid_parts.append(
-            f'<line x1="{ml}" y1="{yp:.1f}" x2="{width - mr}" y2="{yp:.1f}" '
-            f'stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="2,3"/>'
+            f'<line x1="{ml}" y1="{yp:.1f}" x2="{ml + pw}" y2="{yp:.1f}" '
+            f'stroke="currentColor" stroke-opacity="0.10"/>'
         )
         grid_parts.append(
-            f'<text x="{ml - 8}" y="{yp + 4:.1f}" text-anchor="end" '
-            f'font-size="11" fill="currentColor" opacity="0.72">{val:.1f}</text>'
+            f'<text x="{ml - 9}" y="{yp + 3.5:.1f}" text-anchor="end" '
+            f'font-size="11" fill="currentColor" opacity="0.62">{lbl}</text>'
         )
 
-    # X-axis labels (up to 6 evenly spaced)
+    # Subtle vertical hairlines where n_props expands (skip closely spaced ones)
+    prop_markers: list[str] = []
+    last_marker_x = -999.0
+    for i in range(1, n):
+        p_prev = points[i - 1][2].n_props
+        p_cur = points[i][2].n_props
+        if p_cur != p_prev:
+            xp = x_of(i)
+            if xp - last_marker_x >= 46.0:
+                prop_markers.append(
+                    f'<line x1="{xp:.1f}" y1="{mt}" x2="{xp:.1f}" y2="{mt + ph}" '
+                    f'stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="2,3"/>'
+                )
+                prop_markers.append(
+                    f'<text x="{xp + 3:.1f}" y="{mt + 11}" text-anchor="start" '
+                    f'font-size="9.5" fill="currentColor" opacity="0.52">{p_cur}p</text>'
+                )
+                last_marker_x = xp
+
+    # Clean short x-axis date ticks (up to 6 evenly spaced, never clipped)
     x_labels: list[str] = []
-    step = max(1, (n - 1) // 5) if n > 1 else 1
-    shown_idxs = list(range(0, n, step))
-    if (n - 1) not in shown_idxs:
-        shown_idxs.append(n - 1)
+    if n == 1:
+        shown_idxs = [0]
+    elif n <= 6:
+        shown_idxs = list(range(n))
+    else:
+        step = max(1, round((n - 1) / 5))
+        shown_idxs = list(range(0, n, step))
+        if (n - 1) - shown_idxs[-1] < max(1, step // 2):
+            shown_idxs[-1] = n - 1
+        elif shown_idxs[-1] != n - 1:
+            shown_idxs.append(n - 1)
+
     for i in shown_idxs:
-        lbl = html.escape(points[i][0])
+        lbl = html.escape(_short_date(points[i][0]))
         xp = x_of(i)
+        anchor = "start" if (n >= 2 and i == 0) else ("end" if (n >= 2 and i == n - 1) else "middle")
         x_labels.append(
-            f'<text x="{xp:.1f}" y="{height - mb + 18}" text-anchor="middle" '
-            f'font-size="11" fill="currentColor" opacity="0.75">{lbl}</text>'
+            f'<text x="{xp:.1f}" y="{mt + ph + 20}" text-anchor="{anchor}" '
+            f'font-size="11" fill="currentColor" opacity="0.65">{lbl}</text>'
         )
 
-    # Series lines + markers
-    show_u_eff = any(abs(a - b) > 1e-4 for a, b in zip(u_zfc_vals, u_eff_vals))
-    show_u_cons = any(abs(a - b) > 1e-4 for a, b in zip(u_zfc_vals, u_cons_vals))
+    show_u_eff = abs(u_zfc_vals[-1] - u_eff_vals[-1]) > 0.05
+    show_u_cons = any(abs(a - b) > 0.05 for a, b in zip(u_eff_vals, u_cons_vals))
 
+    # Series paths
     lines_parts: list[str] = []
     if n >= 2:
-        lines_parts.append(
-            f'<polyline fill="none" stroke="#c0392b" stroke-width="2.2" '
-            f'points="{polyline_pts(u_zfc_vals)}"/>'
-        )
         if show_u_eff:
             lines_parts.append(
-                f'<polyline fill="none" stroke="#d97706" stroke-width="2.0" '
-                f'stroke-dasharray="6,3" points="{polyline_pts(u_eff_vals)}"/>'
+                f'<polyline fill="none" stroke="#b91c1c" stroke-opacity="0.40" stroke-width="1.5" '
+                f'stroke-dasharray="3,3" points="{polyline_pts(u_zfc_vals)}"/>'
+            )
+            lines_parts.append(
+                f'<polyline fill="none" stroke="#b91c1c" stroke-width="2.3" '
+                f'points="{polyline_pts(u_eff_vals)}"/>'
+            )
+        else:
+            lines_parts.append(
+                f'<polyline fill="none" stroke="#b91c1c" stroke-width="2.3" '
+                f'points="{polyline_pts(u_zfc_vals)}"/>'
             )
         if show_u_cons:
             lines_parts.append(
-                f'<polyline fill="none" stroke="#7c3aed" stroke-width="1.8" '
-                f'stroke-dasharray="2,3" points="{polyline_pts(u_cons_vals)}"/>'
+                f'<polyline fill="none" stroke="#6d28d9" stroke-width="1.8" '
+                f'stroke-dasharray="5,3" points="{polyline_pts(u_cons_vals)}"/>'
             )
         lines_parts.append(
-            f'<polyline fill="none" stroke="#0f766e" stroke-width="2.4" '
+            f'<polyline fill="none" stroke="#0f766e" stroke-width="2.5" '
             f'points="{polyline_pts(l_zfc_vals)}"/>'
         )
 
+    # Interactive hover dots (small along path, emphasized at final endpoint)
     dots_parts: list[str] = []
     for i, (_x_lbl, tip_lbl, sb) in enumerate(points):
         xp = x_of(i)
+        is_end = i == n - 1
+        r_dot = 3.8 if is_end else 2.2
         esc_tip = html.escape(tip_lbl)
         dots_parts.append(
-            f'<circle cx="{xp:.1f}" cy="{y_of(u_zfc_vals[i]):.1f}" r="3.6" fill="#c0392b">'
-            f"<title>{esc_tip}: U_ZFC = {sb.u_zfc:,} ({sb.log2_u_zfc:.2f} bits)</title></circle>"
+            f'<circle cx="{xp:.1f}" cy="{y_of(u_eff_vals[i]):.1f}" r="{r_dot}" fill="#b91c1c">'
+            f"<title>{esc_tip}: U_ZFC = {sb.u_zfc:,} ({sb.log2_u_zfc:.2f}b), "
+            f"U_eff = {sb.u_zfc_eff:,.0f} ({sb.log2_u_zfc_eff:.2f}b)</title></circle>"
         )
-        if show_u_eff:
+        if show_u_cons and (is_end or abs(u_eff_vals[i] - u_cons_vals[i]) > 0.05):
             dots_parts.append(
-                f'<circle cx="{xp:.1f}" cy="{y_of(u_eff_vals[i]):.1f}" r="3.2" fill="#d97706">'
-                f"<title>{esc_tip}: U_ZFC,eff = {sb.u_zfc_eff:,.0f} ({sb.log2_u_zfc_eff:.2f} bits)</title></circle>"
-            )
-        if show_u_cons:
-            dots_parts.append(
-                f'<circle cx="{xp:.1f}" cy="{y_of(u_cons_vals[i]):.1f}" r="3.0" fill="#7c3aed">'
-                f"<title>{esc_tip}: U_cons = {sb.u_cons:,} ({sb.log2_u_cons:.2f} bits)</title></circle>"
+                f'<circle cx="{xp:.1f}" cy="{y_of(u_cons_vals[i]):.1f}" r="{3.2 if is_end else 2.0}" fill="#6d28d9">'
+                f"<title>{esc_tip}: U_cons,eff = {sb.u_cons_eff:,.0f} ({sb.log2_u_cons_eff:.2f}b)</title></circle>"
             )
         dots_parts.append(
-            f'<circle cx="{xp:.1f}" cy="{y_of(l_zfc_vals[i]):.1f}" r="3.8" fill="#0f766e">'
-            f"<title>{esc_tip}: L_ZFC = {sb.l_zfc_eff:,} ({sb.log2_l_zfc:.2f} bits)</title></circle>"
+            f'<circle cx="{xp:.1f}" cy="{y_of(l_zfc_vals[i]):.1f}" r="{r_dot}" fill="#0f766e">'
+            f"<title>{esc_tip}: L_ZFC = {sb.l_zfc_eff:,} ({sb.log2_l_zfc:.2f}b) · gap {sb.remaining_bits:.2f}b</title></circle>"
         )
 
-    # Legend at bottom
-    leg_y = height - 12
-    legend_items = [
-        ("#c0392b", "solid", "log₂ U_ZFC"),
+    # Direct right-margin end-of-line callout labels with vertical collision avoidance
+    latest = points[-1][2]
+    raw_callouts: list[tuple[float, str, str, str]] = [
+        (
+            y_of(u_eff_vals[-1]),
+            "#b91c1c",
+            "Upper bound (eff.)" if show_u_eff else "Upper bound (ZFC)",
+            f"{u_eff_vals[-1]:.2f} bits",
+        ),
     ]
-    if show_u_eff:
-        legend_items.append(("#d97706", "6,3", "log₂ U_ZFC,eff (SCC-reduced)"))
     if show_u_cons:
-        legend_items.append(("#7c3aed", "2,3", "log₂ U_cons"))
-    legend_items.append(("#0f766e", "solid", "log₂ L_ZFC (witness closure)"))
+        raw_callouts.append(
+            (y_of(u_cons_vals[-1]), "#6d28d9", "Consistent bound", f"{u_cons_vals[-1]:.2f} bits")
+        )
+    raw_callouts.append(
+        (y_of(l_zfc_vals[-1]), "#0f766e", "Witness closure", f"{l_zfc_vals[-1]:.2f} bits")
+    )
 
-    legend_parts: list[str] = []
-    lx = ml
-    for color, dash, text in legend_items:
-        da = "" if dash == "solid" else f' stroke-dasharray="{dash}"'
-        legend_parts.append(
-            f'<line x1="{lx}" y1="{leg_y - 4}" x2="{lx + 18}" y2="{leg_y - 4}" '
-            f'stroke="{color}" stroke-width="2.2"{da}/>'
+    raw_callouts.sort(key=lambda c: c[0])
+    min_sep = 34.0
+    placed_y: list[float] = []
+    for idx, (yc, _, _, _) in enumerate(raw_callouts):
+        if idx == 0:
+            placed_y.append(max(mt + 8.0, yc))
+        else:
+            placed_y.append(max(yc, placed_y[-1] + min_sep))
+    # Pull back upward if bottom label overflows plot bottom
+    overflow = placed_y[-1] - (mt + ph - 4.0)
+    if overflow > 0:
+        placed_y = [max(mt + 8.0, y - overflow) for y in placed_y]
+
+    callout_parts: list[str] = []
+    x_end = x_of(n - 1)
+    x_lbl_start = ml + pw + 12
+    for (y_orig, color, name, val_txt), y_pos in zip(raw_callouts, placed_y):
+        callout_parts.append(
+            f'<line x1="{x_end + 5:.1f}" y1="{y_orig:.1f}" x2="{x_lbl_start - 3:.1f}" y2="{y_pos:.1f}" '
+            f'stroke="{color}" stroke-opacity="0.45" stroke-width="1"/>'
         )
-        legend_parts.append(
-            f'<text x="{lx + 23}" y="{leg_y}" font-size="11" fill="currentColor" opacity="0.85">'
-            f"{html.escape(text)}</text>"
+        callout_parts.append(
+            f'<text x="{x_lbl_start:.1f}" y="{y_pos - 2:.1f}" font-size="11" font-weight="600" '
+            f'fill="{color}">{html.escape(name)}</text>'
         )
-        lx += 28 + len(text) * 6.4
+        callout_parts.append(
+            f'<text x="{x_lbl_start:.1f}" y="{y_pos + 11:.1f}" font-size="10.5" '
+            f'fill="currentColor" opacity="0.68">{html.escape(val_txt)}</text>'
+        )
 
     esc_title = html.escape(title)
-    latest = points[-1][2]
-    subtitle = f"Latest remaining gap: {latest.remaining_bits:.2f} eff. bits ({latest.remaining_bits_zfc:.2f} ZFC bits)"
+    subtitle = f"Gap: {latest.remaining_bits:.2f} eff. bits ({latest.remaining_bits_zfc:.2f} ZFC)"
 
     return (
         f'<svg class="bounds-chart" viewBox="0 0 {width} {height}" '
         f'role="img" aria-label="{esc_title} — {html.escape(subtitle)}" '
         f'xmlns="http://www.w3.org/2000/svg">\n'
         f"  <title>{esc_title}</title>\n"
-        f'  <text x="{ml}" y="20" font-size="13" font-weight="600" fill="currentColor">{esc_title}</text>\n'
-        f'  <text x="{width - mr}" y="20" text-anchor="end" font-size="11" fill="currentColor" opacity="0.72">'
+        f'  <text x="{ml}" y="22" font-size="13.5" font-weight="600" fill="currentColor">{esc_title}</text>\n'
+        f'  <text x="{ml + pw}" y="22" text-anchor="end" font-size="11" fill="currentColor" opacity="0.62">'
         f"{html.escape(subtitle)}</text>\n"
-        f'  <text x="16" y="{mt + ph / 2:.1f}" transform="rotate(-90 16 {mt + ph / 2:.1f})" '
-        f'text-anchor="middle" font-size="11" fill="currentColor" opacity="0.72">log₂ (rows)</text>\n'
-        f'  <line x1="{ml}" y1="{mt}" x2="{ml}" y2="{height - mb}" stroke="currentColor" stroke-opacity="0.35"/>\n'
-        f'  <line x1="{ml}" y1="{height - mb}" x2="{width - mr}" y2="{height - mb}" stroke="currentColor" stroke-opacity="0.35"/>\n'
+        f'  <text x="15" y="{mt + ph / 2:.1f}" transform="rotate(-90 15 {mt + ph / 2:.1f})" '
+        f'text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.58">bits (log₂ rows)</text>\n'
+        f'  <line x1="{ml}" y1="{mt + ph}" x2="{ml + pw}" y2="{mt + ph}" stroke="currentColor" stroke-opacity="0.28"/>\n'
         f"  {''.join(grid_parts)}\n"
+        f"  {''.join(prop_markers)}\n"
         f"  {gap_poly}\n"
         f"  {''.join(lines_parts)}\n"
         f"  {''.join(dots_parts)}\n"
         f"  {''.join(x_labels)}\n"
-        f"  {''.join(legend_parts)}\n"
+        f"  {''.join(callout_parts)}\n"
         f"</svg>"
     )

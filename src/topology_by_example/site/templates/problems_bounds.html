@@ -3,6 +3,7 @@
 {% set open_bounties = site.open_bounties %}
 {% set featured = site.featured_bounties %}
 {% set study_groups = site.bounty_summary_by_study %}
+{% set study_rows = site.study_progress_rows() %}
 {% block title %}Combinatorial bounds &amp; obstruction bounties{% endblock %}
 {% block main %}
 <nav class="crumb" aria-label="Breadcrumb">
@@ -11,214 +12,178 @@
   <span>Bounds &amp; bounties</span>
 </nav>
 
-<h1>Combinatorial bounds &amp; obstruction bounties</h1>
-<p class="lede">The underlying goal of <em>Topology by Example</em> is to map out the exact combinatorial structure of topological space properties: for a collection of $N$ binary properties, which truth assignments are realised by topological spaces and which are ruled out. We track two Lean-verified counting problems over time: an exact <code>#SAT</code> upper bound (tightened by theorems and SAT-verified symbolic equivalence reductions) and a multi-operator witness-closure lower bound.</p>
+<h1>Combinatorial bounds &amp; bounties</h1>
+<p class="lede">We track how tightly Lean-verified theorems and spaces pin down the realised combinations of <em>N</em> topological properties: an exact <code>#SAT</code> upper bound (compressed by symbolic equivalence reductions) and a multi-operator witness-closure lower bound. Progress earns telescoping logarithmic points on the <a href="{{ root }}problems/leaderboard.html">leaderboard</a>, plus curated bounties on specific blocking obstructions.</p>
 
 {% if latest %}
-{% set mb = latest.main %}
-<ul class="op-metrics" aria-label="Current main-property bounds">
-  <li><strong>{{ "{:,}".format(mb.u_zfc) }}</strong><span>ZFC SAT upper bound ({{ "%.2f"|format(mb.log2_u_zfc) }} bits)</span></li>
-  <li><strong>{{ "{:,.0f}".format(mb.u_zfc_eff) }}</strong><span>SCC-reduced upper bound ({{ "%.2f"|format(mb.log2_u_zfc_eff) }} bits)</span></li>
-  <li><strong>{{ "{:,}".format(mb.l_zfc_eff) }}</strong><span>ZFC witness closure ({{ "%.2f"|format(mb.log2_l_zfc) }} bits)</span></li>
-  <li><strong>{{ "%.2f"|format(mb.remaining_bits) }}</strong><span>remaining effective bits ({{ mb.n_props }} main props)</span></li>
-  <li><strong>{{ "{:,}".format(open_bounties|length) }}</strong><span>open obstruction bounties ({{ featured|length }} flagship)</span></li>
-  <li><strong>{{ "{:,}".format(site.total_open_bounty_points) }}</strong><span>open bounty points</span></li>
+{% set pb = latest.all_props or latest.main %}
+<ul class="bounds-kpi" aria-label="Current full-property-set bounds">
+  <li>
+    <span class="kpi-label">Upper bound</span>
+    <strong title="{{ '{:,.0f}'.format(pb.u_zfc_eff) }} rows">{{ site.compact_num(pb.u_zfc_eff) }}</strong>
+    <span class="kpi-sub">{{ "%.2f"|format(pb.log2_u_zfc_eff) }} bits{% if pb.collapsed_rows %} · {{ site.compact_num(pb.collapsed_rows) }} collapsed{% elif pb.log2_u_cons_eff < pb.log2_u_zfc_eff - 0.05 %} · {{ "%.2f"|format(pb.log2_u_cons_eff) }} cons.{% endif %}</span>
+  </li>
+  <li>
+    <span class="kpi-label">Witness closure</span>
+    <strong title="{{ '{:,}'.format(pb.l_zfc_eff) }} ZFC rows">{{ site.compact_num(pb.l_zfc_eff) }}</strong>
+    <span class="kpi-sub">{{ "%.2f"|format(pb.log2_l_zfc) }} bits · {{ "{:,}".format(pb.l_zfc_named) }} named</span>
+  </li>
+  <li>
+    <span class="kpi-label">Remaining gap</span>
+    <strong>{{ "%.2f"|format(pb.remaining_bits) }} bits</strong>
+    <span class="kpi-sub">{{ pb.n_props }} tracked properties</span>
+  </li>
+  <li>
+    <span class="kpi-label">Bounty pool</span>
+    <strong>{{ "{:,}".format(site.total_open_bounty_points) }} pts</strong>
+    <span class="kpi-sub">{{ "{:,}".format(open_bounties|length) }} open · {{ featured|length }} flagship</span>
+  </li>
 </ul>
 {% endif %}
 
-<div class="op-actions">
-  <a class="op-btn" href="{{ root }}problems/leaderboard.html">Leaderboard</a>
-  <a class="op-btn" href="#bounties">Flagship bounties ({{ featured|length }})</a>
-  <a class="op-btn" href="#bounties-by-study">All bounties by study ({{ "{:,}".format(open_bounties|length) }})</a>
-  <a class="op-btn" href="#studies-bounds">Study bounds</a>
-  <a class="op-btn" href="#scoring-policy">How row scoring works</a>
-</div>
-
 {% if latest %}
-<section class="op-section" aria-labelledby="global-charts-h">
-  <h2 id="global-charts-h">Logarithmic bounds over time</h2>
-  <p>Each curve plots $\log_2$ of the row count so that cutting the remaining search space in half is always a uniform vertical step of $1.0$ bit, and adding a new property unlocks at most $1.0$ bit. The shaded band between the effective upper bound and the ZFC witness closure represents the remaining combinatorial gap.</p>
+<section class="op-section" id="progress" aria-labelledby="progress-h">
+  <h2 id="progress-h">Progress over time</h2>
   <div class="bounds-chart-wrap">
-    {{ site.bounds_svg("main") }}
+    {{ site.bounds_svg("all") if latest.all_props else site.bounds_svg("main") }}
   </div>
-  {% if latest.all_props %}
-  <div class="bounds-chart-wrap">
-    {{ site.bounds_svg("all") }}
-  </div>
+  <p class="chart-caption">Dashed vertical markers indicate expansions of the tracked property set; between expansions, theorems and forcing independence results push the upper curves downward while constructed spaces and operator closures push the lower curve upward.</p>
+  {% if latest.all_props and latest.main %}
+  <details class="bounds-secondary-details">
+    <summary>Core {{ latest.main.n_props }}-property subset (<code>main</code>) — {{ "%.2f"|format(latest.main.remaining_bits) }} eff. bits remaining</summary>
+    <div class="bounds-chart-wrap bounds-chart-nested">
+      {{ site.bounds_svg("main") }}
+    </div>
+  </details>
   {% endif %}
+</section>
+{% endif %}
+
+{% if study_rows %}
+<section class="op-section" id="studies" aria-labelledby="studies-h">
+  <h2 id="studies-h">Progress by study</h2>
+  <div class="op-table-wrap">
+    <table class="op-table bounds-table">
+      <thead>
+        <tr>
+          <th scope="col">Study</th>
+          <th scope="col" class="num">Props</th>
+          <th scope="col" class="num">Upper (eff.)</th>
+          <th scope="col" class="num">Witnessed</th>
+          <th scope="col" class="num">Gap (bits)</th>
+          <th scope="col">Coverage</th>
+          <th scope="col" class="num">Open bounties</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for row in study_rows %}
+        {% set sb = row.sb %}
+        <tr>
+          <td>{{ site.link("slice", row.sid, root) }}</td>
+          <td class="num">{{ sb.n_props }}</td>
+          <td class="num">{{ "{:,.0f}".format(sb.u_zfc_eff) }}</td>
+          <td class="num">{{ "{:,}".format(sb.l_zfc_eff) }}</td>
+          <td class="num"><strong>{{ "%.2f"|format(sb.remaining_bits) }}</strong></td>
+          <td class="bar-cell" title="{{ row.progress_pct }}% of log₂ upper bound witnessed">
+            <span class="progress-track"><span class="progress-fill" style="width: {{ row.progress_pct }}%"></span></span>
+          </td>
+          <td class="num">{% if row.bounty_count %}{{ "{:,}".format(row.bounty_count) }} <span class="muted">({{ "{:,}".format(row.bounty_points) }})</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </section>
 {% endif %}
 
 <section class="op-section" id="bounties" aria-labelledby="bounties-h">
-  <h2 id="bounties-h">Flagship &amp; priority obstruction bounties</h2>
-  <p>Full property-assignment rows are the primary scored object. Every open problem in the catalogue whose formal Lean statement is an exact property-tuple obstruction automatically becomes a unified obstruction bounty linked 1-to-1 to its problem page (no double-counting: solving it earns its row-resolution bits plus its boosted bounty rating, with multipliers of <strong>5×</strong> for Tier S, <strong>4× / 3×</strong> for Tier A, and <strong>2×</strong> for Tier B in priority studies or <code>main</code>), alongside standalone bounties for major study-sink obstructions not yet in the catalogue.</p>
+  <h2 id="bounties-h">Flagship obstruction bounties</h2>
+  <p>Every open problem in the catalogue whose formal Lean statement is an exact property-tuple obstruction is linked 1-to-1 as a bounty (with priority/tier multipliers and no double-counting against base open-problem points), alongside standalone bounties for major study-sink obstructions not yet in the catalogue.</p>
   {% if featured %}
   <div class="op-table-wrap">
-    <table class="op-table">
+    <table class="op-table bounds-table bounds-bounties-table">
       <thead>
         <tr>
           <th scope="col">ID</th>
-          <th scope="col">Obstruction tuple &amp; problem</th>
-          <th scope="col">Scope</th>
-          <th scope="col">Bounty</th>
-          <th scope="col">Status</th>
+          <th scope="col">Obstruction &amp; property tuple</th>
+          <th scope="col" class="num">Bounty</th>
         </tr>
       </thead>
       <tbody>
-      {% for b in featured %}
+      {% for b in featured[:25] %}
         <tr>
-          <td>
+          <td class="bounty-id-cell">
             {% if b.page_path %}<a href="{{ root }}{{ b.page_path }}"><code>{{ b.id }}</code></a>{% else %}<code>{{ b.id }}</code>{% endif %}
-            {% if b.tier %}<span class="bounty-badge">Tier {{ b.tier }}</span>{% elif b.is_standalone %}<span class="bounty-badge">sink</span>{% endif %}
+            {% if b.tier %}<span class="bounty-badge">{{ b.tier }}</span>{% elif b.is_standalone %}<span class="bounty-badge">sink</span>{% endif %}
+            {% if b.status == "half_claimed" %}<br><span class="bounty-half">half claimed</span>{% endif %}
           </td>
           <td>
-            <strong>{% if b.page_path %}<a href="{{ root }}{{ b.page_path }}">{{ b.title|notation }}</a>{% else %}{{ b.title }}{% endif %}</strong>
-            <div class="bounty-literals">
-              {% for lit in b.literals %}
-                {% set neg = lit.startswith("~") %}
-                {% set pid = lit[1:] if neg else lit %}
-                <span class="bounty-lit">{% if neg %}¬{% endif %}{% if pid in site.c.properties %}{{ site.link("property", pid, root) }}{% else %}<code>{{ pid }}</code>{% endif %}</span>{% if not loop.last %} ∧ {% endif %}
-              {% endfor %}
-            </div>
-            {% if b.is_standalone %}<p class="bounty-rationale">{{ b.rationale }}</p>{% endif %}
+            <div class="bounty-title">{% if b.page_path %}<a href="{{ root }}{{ b.page_path }}">{{ b.title|notation }}</a>{% else %}<strong>{{ b.title }}</strong>{% endif %}</div>
+            <div class="bounty-chips">{% for lit in b.literals %}<code class="bounty-chip{% if lit.startswith('~') %} neg{% endif %}">{{ lit.replace("~", "¬") }}</code>{% endfor %}</div>
+            <div class="bounty-meta">{% if b.study and b.study in site.c.slices %}{{ site.link("slice", b.study, root) }}{% elif b.in_main %}Main properties{% else %}All tracked properties{% endif %}</div>
           </td>
-          <td>
-            {% if b.study and b.study in site.c.slices %}
-              {{ site.link("slice", b.study, root) }}
-              {% if b.priority_study %}<span class="bounty-badge">priority</span>{% endif %}
-            {% elif b.in_main %}
-              <span class="muted">Main properties</span>
-            {% else %}
-              <span class="muted">All properties</span>
-            {% endif %}
-          </td>
-          <td>
+          <td class="num bounty-pts-cell">
             <strong>{{ "{:,}".format(b.remaining_points) }}</strong>
-            {% if b.multiplier > 1 and b.base_points %}<br><span class="muted">{{ "{:,}".format(b.base_points) }} × {{ b.multiplier }}×</span>{% endif %}
+            {% if b.multiplier > 1 and b.base_points %}<br><span class="muted">{{ b.multiplier }}×</span>{% endif %}
           </td>
-          <td><code>{{ b.status }}</code></td>
         </tr>
       {% endfor %}
       </tbody>
     </table>
   </div>
-  {% else %}
-  <p class="muted">No flagship obstruction bounties are currently open.</p>
+  {% endif %}
+
+  {% if study_groups %}
+  <details class="bounds-secondary-details" id="bounties-by-study">
+    <summary>Browse all {{ "{:,}".format(open_bounties|length) }} open obstruction bounties by study</summary>
+    <div class="bounty-dir">
+    {% for g in study_groups %}
+      <details class="bounty-group-details">
+        <summary>
+          {% if g.study and g.study in site.c.slices %}{{ site.plain("slice", g.study) }}{% elif g.key == "__main__" %}Main properties (cross-study){% else %}All properties (cross-study){% endif %}
+          <span class="muted">— {{ "{:,}".format(g.count) }} {{ "bounty" if g.count == 1 else "bounties" }} · {{ "{:,}".format(g.points) }} pts</span>
+        </summary>
+        <div class="op-table-wrap">
+          <table class="op-table bounds-table">
+            <thead>
+              <tr><th scope="col">ID</th><th scope="col">Problem &amp; tuple</th><th scope="col" class="num">Bounty</th></tr>
+            </thead>
+            <tbody>
+            {% for b in g.bounties %}
+              <tr>
+                <td class="bounty-id-cell">{% if b.page_path %}<a href="{{ root }}{{ b.page_path }}"><code>{{ b.id }}</code></a>{% else %}<code>{{ b.id }}</code>{% endif %}{% if b.tier %} <span class="muted">{{ b.tier }}</span>{% endif %}{% if b.status == "half_claimed" %}<br><span class="bounty-half">half claimed</span>{% endif %}</td>
+                <td>
+                  {% if b.page_path %}<a href="{{ root }}{{ b.page_path }}">{{ b.title|notation }}</a>{% else %}{{ b.title }}{% endif %}
+                  <div class="bounty-chips">{% for lit in b.literals %}<code class="bounty-chip{% if lit.startswith('~') %} neg{% endif %}">{{ lit.replace("~", "¬") }}</code>{% endfor %}</div>
+                </td>
+                <td class="num bounty-pts-cell"><strong>{{ "{:,}".format(b.remaining_points) }}</strong>{% if b.multiplier > 1 %} <span class="muted">{{ b.multiplier }}×</span>{% endif %}</td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    {% endfor %}
+    </div>
+  </details>
   {% endif %}
 </section>
 
-{% if study_groups %}
-<section class="op-section" id="bounties-by-study" aria-labelledby="bounties-study-h">
-  <h2 id="bounties-study-h">All {{ "{:,}".format(open_bounties|length) }} open obstruction bounties by study</h2>
-  <p>Every exact property-tuple open problem in the repository is grouped below by the tightest study slice containing its properties (or <em>Main properties</em> / <em>All properties</em> when it spans outside individual studies).</p>
-  <div class="op-table-wrap">
-    <table class="op-table">
-      <thead>
-        <tr>
-          <th scope="col">Study / scope</th>
-          <th scope="col">Open bounties</th>
-          <th scope="col">Flagship (S/A/sink)</th>
-          <th scope="col">Total bounty points</th>
-        </tr>
-      </thead>
-      <tbody>
-      {% for g in study_groups %}
-        <tr>
-          <td>
-            {% if g.study and g.study in site.c.slices %}
-              {{ site.link("slice", g.study, root) }}
-              {% if g.priority %}<span class="bounty-badge">priority</span>{% endif %}
-            {% elif g.key == "__main__" %}
-              <strong>Main properties (cross-study)</strong>
-            {% else %}
-              <span class="muted">All properties (cross-study)</span>
-            {% endif %}
-          </td>
-          <td>{{ "{:,}".format(g.count) }}</td>
-          <td>{{ g.tier_sa + g.standalone }}</td>
-          <td><strong>{{ "{:,}".format(g.points) }}</strong></td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
-
-  {% for g in study_groups %}
-  <details class="bounty-group-details">
-    <summary>
-      {% if g.study and g.study in site.c.slices %}{{ site.plain("slice", g.study) }}{% elif g.key == "__main__" %}Main properties (cross-study){% else %}All properties (cross-study){% endif %}
-      — {{ "{:,}".format(g.count) }} open bounties ({{ "{:,}".format(g.points) }} pts)
-    </summary>
-    <div class="op-table-wrap">
-      <table class="op-table">
-        <thead>
-          <tr><th scope="col">ID</th><th scope="col">Title &amp; tuple</th><th scope="col">Bounty</th><th scope="col">Status</th></tr>
-        </thead>
-        <tbody>
-        {% for b in g.bounties %}
-          <tr>
-            <td>{% if b.page_path %}<a href="{{ root }}{{ b.page_path }}"><code>{{ b.id }}</code></a>{% else %}<code>{{ b.id }}</code>{% endif %}{% if b.tier %} <span class="muted">({{ b.tier }})</span>{% endif %}</td>
-            <td>
-              {% if b.page_path %}<a href="{{ root }}{{ b.page_path }}">{{ b.title|notation }}</a>{% else %}{{ b.title }}{% endif %}
-              <div class="bounty-literals">{% for lit in b.literals %}<code>{{ lit }}</code>{% if not loop.last %} ∧ {% endif %}{% endfor %}</div>
-            </td>
-            <td><strong>{{ "{:,}".format(b.remaining_points) }}</strong>{% if b.multiplier > 1 %} <span class="muted">({{ b.multiplier }}×)</span>{% endif %}</td>
-            <td><code>{{ b.status }}</code></td>
-          </tr>
-        {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  </details>
-  {% endfor %}
-</section>
-{% endif %}
-
-{% if latest and latest.studies %}
-<section class="op-section" id="studies-bounds" aria-labelledby="studies-bounds-h">
-  <h2 id="studies-bounds-h">Study bounds snapshot</h2>
-  <p>Each study is a focused slice of the main combinatorial space; click any study to view its monograph, witness recipes, and logarithmic progress chart over time.</p>
-  <div class="op-table-wrap">
-    <table class="op-table">
-      <thead>
-        <tr>
-          <th scope="col">Study</th>
-          <th scope="col">Props</th>
-          <th scope="col">U<sub>ZFC</sub></th>
-          <th scope="col">U<sub>ZFC,eff</sub></th>
-          <th scope="col">L<sub>ZFC</sub></th>
-          <th scope="col">SCCs</th>
-          <th scope="col">Remaining bits</th>
-        </tr>
-      </thead>
-      <tbody>
-      {% for sid in site.study_order(site.c.slices) %}
-        {% if sid in latest.studies %}
-        {% set sb = latest.studies[sid] %}
-        <tr>
-          <td>{{ site.link("slice", sid, root) }}</td>
-          <td>{{ sb.n_props }}</td>
-          <td>{{ "{:,}".format(sb.u_zfc) }}</td>
-          <td>{{ "{:,.1f}".format(sb.u_zfc_eff) if sb.effective_independent_rows is not none else "{:,}".format(sb.u_zfc_eff|int) }}</td>
-          <td>{{ "{:,}".format(sb.l_zfc_eff) }}</td>
-          <td>{{ "{:,}".format(sb.scc_count) if sb.scc_count is not none else "—" }}</td>
-          <td><strong>{{ "%.3f"|format(sb.remaining_bits) }}</strong></td>
-        </tr>
-        {% endif %}
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</section>
-{% endif %}
-
 <section class="op-section" id="scoring-policy" aria-labelledby="scoring-policy-h">
-  <h2 id="scoring-policy-h">How row-resolution scoring works</h2>
-  <ul>
-    <li><strong>Logarithmic &amp; telescoping ({{ "{:,}".format(site.scoring_points_per_bit) }} points / bit on <code>main</code>):</strong> The remaining gap potential is $G = \max(0,\; u_{\mathrm{eff}} - l_{\mathrm{eff}})$ where $u_{\mathrm{eff}} = \tfrac{1}{2}\log_2 U_{\mathrm{ZFC,eff}} + \tfrac{1}{2}\log_2 U_{\mathrm{cons,eff}}$ and $l_{\mathrm{eff}} = \tfrac{1}{2}\log_2 L_{\mathrm{ZFC,eff}} + \tfrac{1}{2}\log_2 L_{\mathrm{cons,eff}}$. Every verified step earns $\lfloor \Delta G \times {{ "{:,}".format(site.scoring_points_per_bit) }} \rfloor$ points; telescoping guarantees the total points available for any property set are strictly bounded regardless of how work is split across pull requests.</li>
-    <li><strong>Full vs. half credit:</strong> A ZFC theorem or ZFC space construction moves both the ZFC and consistency bounds and earns <strong>100% credit</strong>. A one-sided consistency exclusion or conditional construction moves only the consistency bound and earns <strong>50% credit</strong>.</li>
-    <li><strong>Equivalent rows &amp; directed edges:</strong> A Lean-verified operator equivalence (an SCC collapse or symbolic reduction) earns the same credit as resolving all but one row of each strongly connected component. A one-way existence implication $A \to B$ between unresolved rows reduces the meta-<code>#SAT</code> upper-set count from $2^2 = 4$ to $3$ ($\approx 41.5\%$ of an SCC collapse), with the remaining $\approx 58.5\%$ awarded when the reverse edge closes the cycle.</li>
-    <li><strong>{{ site.scoring_cooldown_days }}-day new-property cooldown:</strong> Adding a new property earns <strong>0 points</strong> on rows split by that property in the PR that adds it; however, the PR is still evaluated projected onto pre-existing properties, so any spillover implications that resolve old rows earn <strong>100% credit</strong>. For the first {{ site.scoring_cooldown_days }} days after a property’s <code>added_date</code>, extra bits attributable to that young property are linearly damped by $\mathrm{age}/{{ site.scoring_cooldown_days }}$, and no obstruction bounties may be minted on properties still in cooldown.</li>
-  </ul>
+  <h2 id="scoring-policy-h">Scoring rules</h2>
+  <p>Row-resolution points are strictly telescoping on the remaining logarithmic gap <em>G</em> = max(0, <em>u</em><sub>eff</sub> − <em>l</em><sub>eff</sub>), paid at <strong>{{ "{:,}".format(site.scoring_points_per_bit) }} points per effective bit</strong> across the full tracked property set (where <em>u</em><sub>eff</sub> = ½ log<sub>2</sub> <em>U</em><sub>ZFC,eff</sub> + ½ log<sub>2</sub> <em>U</em><sub>cons,eff</sub> and <em>l</em><sub>eff</sub> = ½ log<sub>2</sub> <em>L</em><sub>ZFC,eff</sub> + ½ log<sub>2</sub> <em>L</em><sub>cons,eff</sub>).</p>
+  <div class="op-table-wrap">
+    <table class="op-table bounds-table">
+      <thead>
+        <tr><th scope="col">Contribution</th><th scope="col">Credit</th><th scope="col">Details</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ZFC theorem or witness</td><td class="bounty-id-cell"><strong>100%</strong></td><td>Moves both ZFC and consistency bounds; witness credit includes automatic operator closure.</td></tr>
+        <tr><td>One-sided consistency</td><td class="bounty-id-cell"><strong>50%</strong></td><td>Moves only the consistency bound; completing the ZFC proof or independence pays the remaining 50%.</td></tr>
+        <tr><td>Row equivalence / 1-way edge</td><td class="bounty-id-cell"><strong>100% / ~41.5%</strong></td><td>SCC collapses earn full credit for redundant rows; one-way implications <em>A</em> → <em>B</em> earn exact meta-<code>#SAT</code> credit (2 − log<sub>2</sub> 3).</td></tr>
+        <tr><td>New-property cooldown</td><td class="bounty-id-cell"><strong>{{ site.scoring_cooldown_days }} days</strong></td><td>0 points on rows split by a property in the PR that adds it (100% credit for spillover on old properties); linear ramp over {{ site.scoring_cooldown_days }} days; no bounties during cooldown.</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 {% endblock %}

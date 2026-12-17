@@ -4246,13 +4246,14 @@ class Site:
         """Aggregate open/half-claimed bounties by study slice (plus main-68 / other)."""
         groups: dict[str, dict[str, Any]] = {}
         for b in self.open_bounties:
-            key = b.study if b.study else ("__main__" if b.in_main else "__other__")
+            valid_study = b.study if (b.study and b.study in self.c.slices) else None
+            key = valid_study if valid_study else ("__main__" if b.in_main else "__other__")
             g = groups.setdefault(
                 key,
                 {
                     "key": key,
-                    "study": b.study,
-                    "priority": b.priority_study,
+                    "study": valid_study,
+                    "priority": b.priority_study if valid_study else False,
                     "count": 0,
                     "points": 0,
                     "tier_sa": 0,
@@ -4275,8 +4276,8 @@ class Site:
 
     @property
     def scoring_points_per_bit(self) -> int:
-        from ..scoring import POINTS_PER_BIT_MAIN
-        return POINTS_PER_BIT_MAIN
+        from ..scoring import POINTS_PER_BIT
+        return POINTS_PER_BIT
 
     @property
     def scoring_cooldown_days(self) -> int:
@@ -4290,7 +4291,52 @@ class Site:
     def bounties_for_study(self, sid: str):
         return [b for b in self.bounties if b.study == sid and b.status in ("open", "half_claimed")]
 
-    def bounds_svg(self, scope: str = "main", title: str | None = None) -> Markup:
+    def study_progress_rows(self) -> list[dict[str, Any]]:
+        """Unified per-study bounds + open-bounty summary for the Bounds & Bounties page."""
+        latest = self.latest_bounds_snapshot
+        if latest is None:
+            return []
+        bounty_by_study: dict[str, tuple[int, int]] = {}
+        for g in self.bounty_summary_by_study:
+            if g["study"]:
+                bounty_by_study[g["study"]] = (g["count"], g["points"])
+        out: list[dict[str, Any]] = []
+        for sid in self.study_order(self.c.slices):
+            sb = latest.studies.get(sid)
+            if sb is None:
+                continue
+            b_cnt, b_pts = bounty_by_study.get(sid, (0, 0))
+            pct = (
+                100.0
+                if sb.log2_u_zfc_eff <= 0
+                else min(100.0, max(0.0, 100.0 * sb.log2_l_zfc / sb.log2_u_zfc_eff))
+            )
+            out.append(
+                {
+                    "sid": sid,
+                    "sb": sb,
+                    "bounty_count": b_cnt,
+                    "bounty_points": b_pts,
+                    "progress_pct": round(pct, 1),
+                }
+            )
+        return out
+
+    @staticmethod
+    def compact_num(n: float | int) -> Markup:
+        val = float(n)
+        if val >= 1e12:
+            mant, exp = f"{val:.2e}".split("e")
+            return Markup(f"{mant} × 10<sup>{int(exp)}</sup>")
+        if val >= 1e9:
+            return Markup(f"{val / 1e9:.2f}B")
+        if val >= 1e6:
+            return Markup(f"{val / 1e6:.2f}M")
+        if val >= 1e4:
+            return Markup(f"{val:,.0f}")
+        return Markup(f"{int(round(val)):,}")
+
+    def bounds_svg(self, scope: str = "all", title: str | None = None) -> Markup:
         from ..scoring import render_bounds_svg
         pts = []
         for snap in self.bounds_history:
@@ -4305,12 +4351,13 @@ class Site:
         if not pts:
             return Markup("")
         chart_title = title or (
-            "Main property set (log₂ upper vs. lower bounds)"
-            if scope == "main"
-            else ("All properties (log₂ upper vs. lower bounds)" if scope == "all"
+            "All tracked properties — combinatorial bounds over time"
+            if scope == "all"
+            else ("Core property subset (main) — combinatorial bounds over time" if scope == "main"
                   else f"{self.plain('slice', scope)} — bounds over time")
         )
-        return Markup(render_bounds_svg(pts, title=chart_title))
+        h = 330 if scope in ("main", "all") else 260
+        return Markup(render_bounds_svg(pts, title=chart_title, width=820, height=h))
 
     def catalogue_domains(self) -> list[tuple[str, str, int, int, int, int]]:
         """Each domain in ``self.catalogue`` as ``(slug, label, total, open, solved, tier_s)``,

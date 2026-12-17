@@ -21,12 +21,12 @@
   {% if half %}<li><strong>{{ "{:,}".format(half|length) }}</strong><span>half solved</span></li>{% endif %}
   {% if cat.merged_count %}<li><strong>{{ "{:,}".format(cat.merged_count) }}</strong><span>merged by equivalence</span></li>{% endif %}
   <li><strong>{{ contribs|length }}</strong><span>contributors</span></li>
-  <li><strong>{{ res_counts.get("proved", 0) + res_counts.get("disproved", 0) }}</strong><span>ZFC proofs / disproofs</span></li>
-  <li><strong>{{ res_counts.get("consistent", 0) + res_counts.get("independent", 0) }}</strong><span>forcing / independence</span></li>
+  <li><strong>{{ "{:,}".format(res_counts.get("proved", 0) + res_counts.get("disproved", 0)) }}</strong><span>ZFC proofs / disproofs</span></li>
+  <li><strong>{{ "{:,}".format(res_counts.get("consistent", 0) + res_counts.get("independent", 0)) }}</strong><span>forcing / independence</span></li>
 </ul>
 
 <div class="op-actions">
-  <a class="op-btn" href="{{ root }}problems/bounds.html">Bounds &amp; obstruction bounties{% if site.open_bounties %} ({{ site.open_bounties|length }} open){% endif %}</a>
+  <a class="op-btn" href="{{ root }}problems/bounds.html">Bounds &amp; obstruction bounties{% if site.open_bounties %} ({{ "{:,}".format(site.open_bounties|length) }} open){% endif %}</a>
   <a class="op-btn" href="{{ root }}problems/resolved/index.html">Verified resolutions log ({{ "{:,}".format(cat.solved_count) }})</a>
   <a class="op-btn" href="#claim-credit">How to claim credit</a>
   <a class="op-btn" href="{{ root }}problems/index.html">Open problems desk</a>
@@ -64,7 +64,7 @@
           <td>{{ "{:,}".format(r.bounty_points) }}{% if r.bounties_claimed %} <span class="muted">({{ r.bounties_claimed }})</span>{% endif %}</td>
           <td>{{ "{:,}".format(r.bonus_points) }}</td>
           <td>{{ r.models|join(", ") if r.models else "—" }}</td>
-          <td>{{ r.latest_date or "—" }}</td>
+          <td class="bounty-id-cell">{{ r.latest_date or "—" }}</td>
         </tr>
       {% endfor %}
       </tbody>
@@ -90,12 +90,12 @@
         <tr>
           <td>#{{ r.rank }}</td>
           <td><strong>{{ r.contributor }}</strong>{% if r.github %} <span class="muted">(<code>@{{ r.github }}</code>)</span>{% endif %}</td>
-          <td><a href="{{ root }}problems/resolved/index.html?contributor={{ r.contributor|urlencode }}" title="View verified resolutions by {{ r.contributor }}">{{ r.solved }}</a></td>
-          <td>{{ r.half }}</td>
+          <td><a href="{{ root }}problems/resolved/index.html?contributor={{ r.contributor|urlencode }}" title="View verified resolutions by {{ r.contributor }}">{{ "{:,}".format(r.solved) }}</a></td>
+          <td>{{ "{:,}".format(r.half) }}</td>
           <td><strong>{{ "{:,}".format(r.points) }}</strong></td>
-          <td>{{ r.tier_s }} / {{ r.tier_a }} / {{ r.tier_b }} / {{ r.tier_c }}</td>
+          <td class="bounty-id-cell">{{ "{:,}".format(r.tier_s) }} / {{ "{:,}".format(r.tier_a) }} / {{ "{:,}".format(r.tier_b) }} / {{ "{:,}".format(r.tier_c) }}</td>
           <td>{{ r.agents|join(", ") if r.agents else "—" }}</td>
-          <td>{{ r.latest_date or "—" }}</td>
+          <td class="bounty-id-cell">{{ r.latest_date or "—" }}</td>
         </tr>
       {% endfor %}
       </tbody>
