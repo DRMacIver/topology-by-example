@@ -165,6 +165,8 @@ class QueryEngine:
         max_prover_nodes: int = 2000,
         timeout_ms: int = 1000,
         sweep_axioms: bool = True,
+        max_witnesses: int | None = None,
+        include_partial: bool = False,
         hypothetical_transfers: Sequence[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         eng = self._target_engine(hypothetical_transfers)
@@ -176,6 +178,8 @@ class QueryEngine:
             max_prover_nodes=max_prover_nodes,
             timeout_ms=timeout_ms,
             sweep_axioms=sweep_axioms,
+            max_witnesses=max_witnesses,
+            include_partial=include_partial,
         )
         return json.loads(raw)
 

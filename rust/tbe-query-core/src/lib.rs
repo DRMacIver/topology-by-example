@@ -16,7 +16,7 @@ pub mod search;
 pub use ast::Query;
 pub use kb::{KbIndex, KnowledgeBase, KB_VERSION};
 pub use parser::{parse_query, ParseError};
-pub use prover::{evaluate_query, QueryResult};
+pub use prover::{evaluate_query, QueryResult, WitnessMatch};
 pub use research::{
     EvaluatedProfile, HypotheticalTransferSpec, PartialMatch, PartialMatchesReport,
     ProfileEnumerationReport, Recipe, SufficientConditionSet, SufficientConditionsReport,
@@ -771,6 +771,56 @@ mod tests {
                 domain: None,
             }],
             cardinal_rules: vec![],
+            construction_cardinal_laws: vec![],
+            relational_cardinal_laws: vec![],
+            operator_relations: vec![
+                OperatorRelationDef {
+                    id: "sum-inl-clopen-embedding".to_string(),
+                    operator: "sum".to_string(),
+                    relation: "embeds".to_string(),
+                    arg_index: 0,
+                    embed_quals: EmbedQuals::CLOPEN,
+                    map_quals: MapQuals::CONTINUOUS,
+                    lean_embed_expr: "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inl"
+                        .to_string(),
+                    lean_closed_proof: Some(
+                        "⟨Sum.inl, Topology.IsClosedEmbedding.inl⟩".to_string(),
+                    ),
+                    lean_open_proof: Some("⟨Sum.inl, Topology.IsOpenEmbedding.inl⟩".to_string()),
+                    lean_clopen_proof: Some(
+                        "⟨Sum.inl, Topology.IsClosedEmbedding.inl, Topology.IsOpenEmbedding.inl⟩"
+                            .to_string(),
+                    ),
+                    lean_bare_proof: Some(
+                        "⟨Sum.inl, Topology.IsOpenEmbedding.inl.isEmbedding⟩".to_string(),
+                    ),
+                    lean_module: String::new(),
+                    desc: "clopen summand embedding (left)".to_string(),
+                },
+                OperatorRelationDef {
+                    id: "sum-inr-clopen-embedding".to_string(),
+                    operator: "sum".to_string(),
+                    relation: "embeds".to_string(),
+                    arg_index: 1,
+                    embed_quals: EmbedQuals::CLOPEN,
+                    map_quals: MapQuals::CONTINUOUS,
+                    lean_embed_expr: "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inr"
+                        .to_string(),
+                    lean_closed_proof: Some(
+                        "⟨Sum.inr, Topology.IsClosedEmbedding.inr⟩".to_string(),
+                    ),
+                    lean_open_proof: Some("⟨Sum.inr, Topology.IsOpenEmbedding.inr⟩".to_string()),
+                    lean_clopen_proof: Some(
+                        "⟨Sum.inr, Topology.IsClosedEmbedding.inr, Topology.IsOpenEmbedding.inr⟩"
+                            .to_string(),
+                    ),
+                    lean_bare_proof: Some(
+                        "⟨Sum.inr, Topology.IsOpenEmbedding.inr.isEmbedding⟩".to_string(),
+                    ),
+                    lean_module: String::new(),
+                    desc: "clopen summand embedding (right)".to_string(),
+                },
+            ],
             relational_transfers: vec![
                 RelationalPropTransfer {
                     id: "hereditary-metrizable".to_string(),

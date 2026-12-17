@@ -340,6 +340,91 @@ pub struct CardinalRuleDef {
     pub needs: Vec<(String, String)>,
 }
 
+/// Declarative cardinal expression template used in `ConstructionCardinalLaw`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum CardTermSpec {
+    ResultFunc { func: String },
+    ArgFunc { arg: usize, func: String },
+    Exp,
+    Const { id: String },
+    Max {
+        left: Box<CardTermSpec>,
+        right: Box<CardTermSpec>,
+    },
+}
+
+/// Declarative cardinal bound/identity for a topological construction (`sum`, `product`, `power`, ...).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ConstructionCardinalLaw {
+    pub id: String,
+    pub operator: String,
+    pub left: CardTermSpec,
+    /// `"="`, `"<="`, `">="`
+    pub op: String,
+    pub right: CardTermSpec,
+    /// Optional property guards on arguments: `(role: "arg0"|"arg1", prop_id, positive)`.
+    #[serde(default)]
+    pub guards: Vec<(String, String, bool)>,
+    #[serde(default)]
+    pub exp_gt_zero: bool,
+    pub desc: String,
+    #[serde(default)]
+    pub lean_lines: Vec<String>,
+    #[serde(default)]
+    pub lean_module: String,
+}
+
+/// Declarative cardinal monotonicity law along an embedding or continuous surjection.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RelationalCardinalLaw {
+    pub id: String,
+    /// `"embeds"` or `"surjects"`
+    pub relation: String,
+    pub func: String,
+    /// `"source_le_target"`, `"target_le_source"`, or `"eq"`
+    pub direction: String,
+    #[serde(default)]
+    pub embed_quals: EmbedQuals,
+    #[serde(default)]
+    pub map_quals: MapQuals,
+    /// Optional property guards: `(role: "source"|"target", prop_id, positive)`.
+    #[serde(default)]
+    pub guards: Vec<(String, String, bool)>,
+    pub desc: String,
+    pub lean: String,
+    #[serde(default)]
+    pub lean_module: String,
+}
+
+/// Structural embedding or surjection between a registered operator's argument and result.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OperatorRelationDef {
+    pub id: String,
+    pub operator: String,
+    /// `"embeds"` (arg ↪ op(arg)) or `"surjects"` (op(arg) ↠ arg)
+    pub relation: String,
+    pub arg_index: usize,
+    #[serde(default)]
+    pub embed_quals: EmbedQuals,
+    #[serde(default)]
+    pub map_quals: MapQuals,
+    #[serde(default)]
+    pub lean_embed_expr: String,
+    #[serde(default)]
+    pub lean_closed_proof: Option<String>,
+    #[serde(default)]
+    pub lean_open_proof: Option<String>,
+    #[serde(default)]
+    pub lean_clopen_proof: Option<String>,
+    #[serde(default)]
+    pub lean_bare_proof: Option<String>,
+    #[serde(default)]
+    pub lean_module: String,
+    #[serde(default)]
+    pub desc: String,
+}
+
 /// Relational property transfer rule (hereditary, closed-hereditary, continuous-image, etc.).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RelationalPropTransfer {
@@ -426,6 +511,12 @@ pub struct KnowledgeBase {
     pub characterisations: Vec<CharacterisationDef>,
     pub cardinal_bridges: Vec<CardinalBridgeDef>,
     pub cardinal_rules: Vec<CardinalRuleDef>,
+    #[serde(default)]
+    pub construction_cardinal_laws: Vec<ConstructionCardinalLaw>,
+    #[serde(default)]
+    pub relational_cardinal_laws: Vec<RelationalCardinalLaw>,
+    #[serde(default)]
+    pub operator_relations: Vec<OperatorRelationDef>,
     pub relational_transfers: Vec<RelationalPropTransfer>,
     pub concrete_relations: Vec<ConcreteRelation>,
     #[serde(default)]

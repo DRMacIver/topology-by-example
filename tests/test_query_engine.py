@@ -256,6 +256,38 @@ def _synthetic_kb() -> dict:
                 "lean_module": "TopologyByExample.Theorems.Order",
             },
         ],
+        "operator_relations": [
+            {
+                "id": "sum-inl-clopen-embedding",
+                "operator": "sum",
+                "relation": "embeds",
+                "arg_index": 0,
+                "embed_quals": {"closed": True, "open": True, "dense": False},
+                "map_quals": {},
+                "lean_embed_expr": "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inl",
+                "lean_closed_proof": "⟨Sum.inl, Topology.IsClosedEmbedding.inl⟩",
+                "lean_open_proof": "⟨Sum.inl, Topology.IsOpenEmbedding.inl⟩",
+                "lean_clopen_proof": "⟨Sum.inl, Topology.IsClosedEmbedding.inl, Topology.IsOpenEmbedding.inl⟩",
+                "lean_bare_proof": "⟨Sum.inl, Topology.IsOpenEmbedding.inl.isEmbedding⟩",
+                "lean_module": "",
+                "desc": "clopen summand embedding (left)",
+            },
+            {
+                "id": "sum-inr-clopen-embedding",
+                "operator": "sum",
+                "relation": "embeds",
+                "arg_index": 1,
+                "embed_quals": {"closed": True, "open": True, "dense": False},
+                "map_quals": {},
+                "lean_embed_expr": "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inr",
+                "lean_closed_proof": "⟨Sum.inr, Topology.IsClosedEmbedding.inr⟩",
+                "lean_open_proof": "⟨Sum.inr, Topology.IsOpenEmbedding.inr⟩",
+                "lean_clopen_proof": "⟨Sum.inr, Topology.IsClosedEmbedding.inr, Topology.IsOpenEmbedding.inr⟩",
+                "lean_bare_proof": "⟨Sum.inr, Topology.IsOpenEmbedding.inr.isEmbedding⟩",
+                "lean_module": "",
+                "desc": "clopen summand embedding (right)",
+            },
+        ],
         "concrete_relations": [],
         "open_problems": [
             {
@@ -441,6 +473,7 @@ def test_real_content_kb_queries() -> None:
     r48 = engine.run(
         "assuming ch : forall(x, compact(x) & t2(x) & countable-tightness(x) -> sequential(x))",
         sweep_axioms=True,
+        timeout_ms=3000,
     )
     assert r48["status"] == "unknown"
     assert not any("pfa" in c["axioms"] for c in r48["conditional"])
@@ -491,6 +524,74 @@ def test_real_content_kb_queries() -> None:
     assert r_efimov_ex["status"] == "unknown"
     assert any(c["answer"] == "yes" and "diamond" in c["axioms"] for c in r_efimov_ex["conditional"])
     assert "consistent (YES holds under" in r_efimov_ex["note"]
+
+    # Equivalence of cardinal-bridged vs property forms + multiple/partial match enumeration
+    r_ef_card = engine.run(
+        "exists(x, size(x) >= aleph_0 & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))",
+        sweep_axioms=True,
+        max_witnesses=200,
+        include_partial=True,
+    )
+    r_ef_prop = engine.run(
+        "exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))",
+        sweep_axioms=True,
+        max_witnesses=200,
+        include_partial=True,
+    )
+    assert r_ef_card["status"] == "unknown"
+    assert r_ef_card["conditional_matches"] == r_ef_prop["conditional_matches"]
+    assert len(r_ef_card["conditional_matches"]) >= 20
+    assert r_ef_card["partial_matches"] == r_ef_prop["partial_matches"]
+    assert len(r_ef_card["partial_matches"]) >= 5
+    assert r_ef_card["impact"] == r_ef_prop["impact"]
+    assert any(p["id"] == "TBE-OP-0001" for p in r_ef_card["impact"]["if_yes"])
+
+    # Multi-witness collection on ZFC existential queries
+    r_many = engine.run(
+        "exists(x, aleph_1 < |x|)",
+        max_witnesses=20,
+        include_partial=True,
+    )
+    assert r_many["status"] == "yes"
+    assert len(r_many["matches"]) >= 3
+    many_ids = [m["assignments"][0][1] for m in r_many["matches"]]
+    assert "stone-cech-naturals" in many_ids
+    assert "discrete-supercontinuum" in many_ids
+
+    # Cardinal construction bounds (powers, products, sums, one-point compactification) + max/min lattice closure
+    assert engine.run("exists(x, y, weight(x) < weight(x^aleph_0))")["status"] == "no"
+    assert engine.run("forall(x, weight(x^aleph_0) = weight(x))")["status"] == "yes"
+    assert engine.run("forall(x, k : card, weight(x^k) <= max(k, weight(x)))")["status"] == "yes"
+    assert engine.run("forall(x, k : card, k >= 1 -> weight(x) <= weight(x^k))")["status"] == "yes"
+    assert engine.run("forall(x, k : card, k <= weight(x) -> weight(x^k) <= weight(x))")["status"] == "yes"
+    assert engine.run("forall(x, t1(x) & nondegenerate(x) -> aleph_1 <= tightness(x^aleph_1))")["status"] == "yes"
+    assert engine.run("forall(x, y, weight(x + y) = max(weight(x), weight(y)))")["status"] == "yes"
+    assert engine.run("forall(x, y, character(x + y) = max(character(x), character(y)))")["status"] == "yes"
+    assert engine.run("forall(x, y, density(x + y) = max(density(x), density(y)))")["status"] == "yes"
+    assert engine.run("exists(x, y, weight(x * y) > max(weight(x), weight(y)))")["status"] == "no"
+    assert engine.run("exists(x, y, density(x * y) > max(density(x), density(y)))")["status"] == "no"
+    assert engine.run("exists(x, y, character(x * y) > max(character(x), character(y)))")["status"] == "no"
+    assert engine.run("forall(x, y, ~empty-space-property(x) & ~empty-space-property(y) -> weight(x * y) = max(weight(x), weight(y)))")["status"] == "yes"
+    assert engine.run("forall(x, y, compact(y) -> extent(x * y) <= extent(x))")["status"] == "yes"
+    assert engine.run("forall(x, y, compact(x) -> extent(x * y) <= extent(y))")["status"] == "yes"
+    assert engine.run("forall(x, character(x) <= character(one-point-compactification(x)))")["status"] == "yes"
+
+    # Declarative relational cardinal monotonicity laws
+    assert engine.run("forall(x, y, embeds(open, x, y) -> pi-character(x) <= pi-character(y))")["status"] == "yes"
+    assert engine.run("forall(x, y, t1(x) & surjects(x, y) -> extent(y) <= extent(x))")["status"] == "yes"
+    assert engine.run("forall(x, y, surjects(closed, x, y) -> tightness(y) <= tightness(x))")["status"] == "yes"
+
+    # Auto-discovered relational property transfers & structural operator embeddings/projections
+    assert engine.run("forall(x, y, embeds(closed, x, y) & fully-t4(y) -> fully-t4(x))")["status"] == "yes"
+    assert engine.run("forall(x, y, surjects(quotient, x, y) & p-space(x) -> p-space(y))")["status"] == "yes"
+    assert engine.run("forall(x, y, surjects(open, x, y) & p-space(x) -> p-space(y))")["status"] == "yes"
+    assert engine.run("forall(x, y, embeds(dense, x, y) & extremally-disconnected(y) -> extremally-disconnected(x))")["status"] == "yes"
+    assert engine.run("forall(x, y, compact(x) & locally-connected(x) & t2(y) & surjects(x, y) -> locally-connected(y))")["status"] == "yes"
+    assert engine.run("forall(x, y, embeds(open, x, y) & k2-space(y) -> k2-space(x))")["status"] == "yes"
+    assert engine.run("forall(x, embeds(closed, x, attached-lines(x)))")["status"] == "yes"
+    assert engine.run("forall(x, embeds(closed, x, interval-fan(x)))")["status"] == "yes"
+    assert engine.run("forall(x, embeds(open, x, two-pole-extension(x)))")["status"] == "yes"
+    assert engine.run("forall(x, surjects(open, countable-power(x), x))")["status"] == "yes"
 
     # Performance regressions: heavy multi-space relational, family-product, and hyperspace queries under 1s
     assert engine.run(

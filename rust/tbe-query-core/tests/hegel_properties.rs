@@ -292,6 +292,7 @@ fn hegel_arbitrary_queries_lean_compiles(tc: TestCase) {
         max_candidates_per_var: 24,
         max_prover_nodes: 250,
         timeout_ms: if cfg!(debug_assertions) { 5000 } else { 1000 },
+        ..Default::default()
     };
     let res = engine
         .run(&query, budget, false)
@@ -407,6 +408,7 @@ fn hegel_satisfiable_queries_found_and_lean_compiles(tc: TestCase) {
         max_candidates_per_var: 120,
         max_prover_nodes: 1500,
         timeout_ms: if cfg!(debug_assertions) { 5000 } else { 1000 },
+        ..Default::default()
     };
     let res = engine
         .run(&query, budget, false)
@@ -542,6 +544,7 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
         max_candidates_per_var: 24,
         max_prover_nodes: 250,
         timeout_ms: if cfg!(debug_assertions) { 5000 } else { 1000 },
+        ..Default::default()
     };
     let res = engine
         .run(&query, budget, false)

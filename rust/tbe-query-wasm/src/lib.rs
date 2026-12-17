@@ -27,6 +27,7 @@ impl WasmQueryEngine {
         Ok(q.to_string())
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub fn run(
         &self,
         query: &str,
@@ -34,6 +35,8 @@ impl WasmQueryEngine {
         max_nodes: usize,
         sweep_axioms: bool,
         timeout_ms: Option<u32>,
+        max_witnesses: Option<usize>,
+        include_partial: Option<bool>,
     ) -> Result<String, JsValue> {
         let budget = SearchBudget {
             max_construction_depth: max_depth,
@@ -41,6 +44,8 @@ impl WasmQueryEngine {
             max_candidates_per_var: 120,
             max_prover_nodes: 2000,
             timeout_ms: timeout_ms.map(u64::from).unwrap_or(1000),
+            max_witnesses,
+            include_partial: include_partial.unwrap_or(false),
         };
         let res = self
             .inner
