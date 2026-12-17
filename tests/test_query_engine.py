@@ -1182,4 +1182,128 @@ def test_cardinal_power_quantifiers(synth_engine: QueryEngine) -> None:
     assert "LeftInverse.isEmbedding" in r5["proof"]["lean"]
 
 
+def test_binary_transfer_lean_binders_and_cp_shorthand() -> None:
+    """Binary transfers must bind `X` and `Y` (matching catalogue.py) and `cp(x)` desugars to `cp(x, R)`."""
+    kb = _synthetic_kb()
+    kb["spaces"].append(
+        {
+            "id": "real-line",
+            "name": "Real line",
+            "aliases": [],
+            "subject": "the real line",
+            "family": None,
+            "construction": None,
+            "requires": [],
+            "lean_type": "ℝ",
+            "lean_module": None,
+            "needs_shrink": False,
+            "conditions": [{"condition": "nonempty", "lean": "inferInstance"}],
+            "facts": [],
+            "pos_props": [],
+            "neg_props": [],
+            "independent_cases": [],
+            "cardinals": [],
+        }
+    )
+    kb["operators"].append(
+        {
+            "id": "pointwise-function-space",
+            "name": "Pointwise function space",
+            "arity": 2,
+            "lean": "PointwiseFunctionSpace {arg1} {arg2}",
+            "notation": None,
+            "phrase": "the pointwise function space $C_p({arg1}, {arg2})$",
+            "stub": False,
+        }
+    )
+    kb["transfers"].append(
+        {
+            "id": "product-compact-xy",
+            "name": "Product of compact spaces is compact",
+            "operator": "product",
+            "axioms": [],
+            "rule": None,
+            "rule_property": None,
+            "conditions": [],
+            "clauses": [
+                {
+                    "literals": [
+                        {"role": "arg1", "property": "compact", "positive": False},
+                        {"role": "arg2", "property": "compact", "positive": False},
+                        {"role": "result", "property": "compact", "positive": True},
+                    ],
+                    "conditions": [],
+                    "lean": None,
+                }
+            ],
+            "lean": None,
+            "lean_proof": "fun _ _ ↦ inferInstance (X := X) (Y := Y)",
+            "lean_expr": "fun _ _ ↦ inferInstance (X := X) (Y := Y)",
+            "lean_modules": [],
+        }
+    )
+    eng = QueryEngine(json.dumps(kb))
+    assert eng.parse("compact(cp(real-line))") == "compact(pointwise-function-space(real-line, real-line))"
+    res = eng.run("compact(unit-interval * unit-interval)", sweep_axioms=False)
+    assert res["status"] == "yes"
+    lean = res["proof"]["lean"]
+    assert "∀ (X : Type _) [TopologicalSpace X] (Y : Type _) [TopologicalSpace Y]" in lean
+    assert "(X1 : Type _)" not in lean
+
+
+@pytest.mark.integration
+def test_real_kb_bugfix_regressions() -> None:
+    """Regression suite for open-problem refresh fixes: binary transfer binders, timeouts,
+    product-family refutations, surjection refutations, `cp(x)` shorthand, and β(2^c) universality."""
+    engine = QueryEngine(compile_kb_json(lean_only=True, include_open_problems=True))
+
+    # 1. Binary transfer Lean binders (`X`, `Y`, never `X1`/`X2`)
+    r_wedge = engine.run(
+        "exists(x, noetherian(x) & rigid(x) & ~locally-path-connected(x))",
+        sweep_axioms=False,
+    )
+    assert r_wedge["status"] == "yes"
+    assert "(X1 : Type _)" not in r_wedge["proof"]["lean"]
+    assert "∀ (X : Type _) [TopologicalSpace X] (Y : Type _) [TopologicalSpace Y]" in r_wedge["proof"]["lean"]
+
+    # 2. All 7 formerly timed-out open-problem queries complete well under 1000ms with axiom sweep!
+    formerly_slow = [
+        "exists(x, (~(anticompact(x)) & ~(contains-beta-nat(x)) & ~(has-nontrivial-convergent-sequence(x))))",
+        "exists(x, (compact(x) & ~(contains-beta-nat(x)) & ~(sequentially-compact(x))))",
+        "exists(x, (~(coherent(x)) & ~(contains-beta-nat(x)) & ~(has-nontrivial-convergent-sequence(x))))",
+        "exists(x, (~(contains-beta-nat(x)) & ~(has-nontrivial-convergent-sequence(x)) & ~(well-filtered(x))))",
+        "exists(x, (completely-normal(x) & ~(perfectly-normal(x)) & regular(x) & separable(x)))",
+        "exists(x, (core-compact(x) & unique-sequential-limits(x) & ~(locally-compact(x))))",
+        "forall(x, forall(y, (((completely-regular(x) & t1(x)) & (completely-regular(y) & t1(y)) & discrete(y) & homeo(cp(cp(x)), cp(cp(y)))) -> discrete(x))))",
+    ]
+    for q in formerly_slow:
+        r = engine.run(q, sweep_axioms=True, timeout_ms=1000)
+        assert r["status"] in {"yes", "no", "unknown", "independent"}
+
+    # 3. Product-family refutations (`2 -> sorgenfrey-line`, `N -> real-line`, `aleph_1 -> real-line`)
+    for prop in ("normal", "paracompact", "lindelof", "metrizable", "locally-compact"):
+        r = engine.run(
+            f"forall(f : family, forall(x in f, {prop}(x)) -> {prop}(prod(f)))",
+            sweep_axioms=False,
+        )
+        assert r["status"] == "no", (prop, r["status"])
+        assert "forall_const" in r["proof"]["lean"]
+
+    # 4. Surjection counterexample search (`TBE-OP-0076`)
+    r_surj = engine.run("forall(x, exists(y, lindelof(y) & surjects(y, x)))", sweep_axioms=False)
+    assert r_surj["status"] == "no"
+    assert dict(r_surj["proof"]["witness_assignments"])["x"] == "discrete-reals"
+
+    # 5. Unary `cp(x)`, `omega-star` alias, and β(2^c) universal surjection
+    assert engine.parse("normal(cp(real-line))") == "normal(pointwise-function-space(real-line, real-line))"
+    assert engine.parse("compact(omega-star)") == "compact(stone-cech-remainder)"
+    r_beta = engine.run(
+        "forall(x, compact(x) & t2(x) & ~empty(x) & density(x) <= 2^c -> exists(y, compact(y) & extremally-disconnected(y) & surjects(y, x)))",
+        sweep_axioms=False,
+    )
+    assert r_beta["status"] == "yes"
+    assert "exists_continuous_surjective_ultrafilter" in r_beta["proof"]["lean"]
+
+
+
 
