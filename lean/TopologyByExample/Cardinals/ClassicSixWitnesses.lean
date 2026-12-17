@@ -1733,13 +1733,55 @@ def zfcRecipes : List ZfcRecipe :=
 /-- The `277` GCH-core profiles realised in pure ZFC. -/
 def zfcWitnessRanks : List Rank8 := zfcRecipes.map zfcAnyRank
 
+/-- Single-pass kernel check of length, strictly sorted `Rank8.key`, and an element predicate `p`.
+Traversing a computed witness list once avoids redundant kernel reductions. -/
+private def checkRank8List (p : Rank8 → Bool) : List Rank8 → Nat × Bool × Bool
+  | [] => (0, true, true)
+  | [r] => (1, true, p r)
+  | r :: s :: rest =>
+      let res := checkRank8List p (s :: rest)
+      (res.1 + 1, Nat.blt r.key s.key && res.2.1, p r && res.2.2)
+
+private theorem checkRank8List_spec (p : Rank8 → Bool) :
+    ∀ l : List Rank8,
+      checkRank8List p l = (l.length, isStrictlySorted (l.map Rank8.key), l.all p)
+  | [] => rfl
+  | [_] => by simp [checkRank8List, isStrictlySorted]
+  | r :: s :: rest => by
+      simp only [checkRank8List, checkRank8List_spec p (s :: rest), List.length_cons,
+        List.map_cons, isStrictlySorted, List.all_cons]
+
+private def zfcCheckPred (r : Rank8) : Bool :=
+  r.isGchRule &&
+  !([⟨0, 1, 0, 1, 1, 0, 0, 1⟩, ⟨0, 1, 1, 1, 3, 0, 3, 2⟩] : List Rank8).contains r &&
+  !([⟨0, 1, 0, 1, 4, 2, 4, 3⟩, ⟨0, 1, 0, 2, 5, 3, 5, 4⟩, ⟨0, 1, 1, 1, 4, 2, 4, 3⟩,
+     ⟨0, 1, 1, 2, 5, 3, 5, 4⟩, ⟨0, 1, 2, 2, 2, 1, 0, 2⟩, ⟨0, 1, 2, 2, 5, 3, 5, 4⟩,
+     ⟨0, 1, 2, 3, 6, 4, 6, 5⟩] : List Rank8).contains r
+
+private theorem zfcWitnessRanks_check :
+    checkRank8List zfcCheckPred zfcWitnessRanks = (277, true, true) := by
+  decide +kernel
+
+private theorem zfcWitnessRanks_all_pred :
+    zfcWitnessRanks.all zfcCheckPred = true := by
+  have h := zfcWitnessRanks_check
+  rw [checkRank8List_spec] at h
+  exact (Prod.mk.inj (Prod.mk.inj h).2).2
+
 /-- Kernel-checked summary of the `277` ZFC witnesses: exact count, strictly sorted keys
 (implying `Nodup` in linear time), and GCH-core membership. -/
 theorem zfcWitnessRanks_summary :
     zfcWitnessRanks.length = 277 ∧
     isStrictlySorted (zfcWitnessRanks.map Rank8.key) = true ∧
     zfcWitnessRanks.all Rank8.isGchRule = true := by
-  decide +kernel
+  have h := zfcWitnessRanks_check
+  rw [checkRank8List_spec] at h
+  refine ⟨(Prod.mk.inj h).1, (Prod.mk.inj (Prod.mk.inj h).2).1, ?_⟩
+  rw [List.all_eq_true]
+  intro r hr
+  have hp := List.all_eq_true.mp zfcWitnessRanks_all_pred r hr
+  simp only [zfcCheckPred, Bool.and_eq_true] at hp
+  exact hp.1.1
 
 theorem zfcWitnessRanks_length : zfcWitnessRanks.length = 277 := zfcWitnessRanks_summary.1
 
@@ -1872,7 +1914,12 @@ theorem chExtraRanks_disjoint_zfc :
     (zfcWitnessRanks.all fun r ↦ !chExtraRanks.contains r) = true ∧
     (chExtraRanks.all Rank8.isGchRule) = true ∧
     isStrictlySorted (chExtraRanks.map Rank8.key) = true := by
-  decide +kernel
+  refine ⟨?_, by decide, by decide⟩
+  rw [List.all_eq_true]
+  intro r hr
+  have hp := List.all_eq_true.mp zfcWitnessRanks_all_pred r hr
+  simp only [zfcCheckPred, Bool.and_eq_true] at hp
+  exact hp.1.2
 
 /-- **CH cardinality lower bound**: under `CH` (`𝔠 = ℵ₁`), at least `279` distinct 40-bit
 Classic Six binary profiles are realised by infinite Hausdorff spaces (`91.8%` of the
@@ -2069,7 +2116,12 @@ theorem gchExtraRanks_summary :
     isStrictlySorted (gchExtraRanksLit.map Rank8.key) = true ∧
     (gchExtraRanksLit.all fun r ↦ !chExtraRanks.contains r && r.isGchRule) = true ∧
     (zfcWitnessRanks.all fun r ↦ !gchExtraRanksLit.contains r) = true := by
-  decide +kernel
+  refine ⟨by decide, by decide, by decide, ?_⟩
+  rw [List.all_eq_true]
+  intro r hr
+  have hp := List.all_eq_true.mp zfcWitnessRanks_all_pred r hr
+  simp only [zfcCheckPred, Bool.and_eq_true] at hp
+  exact hp.2
 
 /-- Every profile in `gchExtraRanks` is realised under `GCH`. -/
 theorem gchExtraRanks_realised (hGCH : GCH.{0}) {r : Rank8} (hr : r ∈ gchExtraRanks) :
@@ -3378,13 +3430,19 @@ def condRecipes : List (CondAtom × List CondAtom ⊕ CondSingAtom × List CondS
 /-- The `677` gap profiles realised under `ℵ₆ < 𝔠` and refuted under `CH`. -/
 def condWitnessRanks : List Rank8 := condRecipes.map condAnyRank
 
+private theorem condWitnessRanks_check :
+    checkRank8List (fun r ↦ !r.isChRule) condWitnessRanks = (677, true, true) := by
+  decide +kernel
+
 /-- Kernel-checked summary of the `677` conditional witnesses: exact count, strictly sorted keys
 (implying `Nodup` in linear time), and every profile has `isChRule = false`. -/
 theorem condWitnessRanks_summary :
     condWitnessRanks.length = 677 ∧
     isStrictlySorted (condWitnessRanks.map Rank8.key) = true ∧
     condWitnessRanks.all (fun r ↦ !r.isChRule) = true := by
-  decide +kernel
+  have h := condWitnessRanks_check
+  rw [checkRank8List_spec] at h
+  exact ⟨(Prod.mk.inj h).1, (Prod.mk.inj (Prod.mk.inj h).2).1, (Prod.mk.inj (Prod.mk.inj h).2).2⟩
 
 theorem condWitnessRanks_length : condWitnessRanks.length = 677 := condWitnessRanks_summary.1
 

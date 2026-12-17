@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Tactic
+import Mathlib.Tactic
 public import Mathlib.Topology.Baire.LocallyCompactRegular
+public import Mathlib.Topology.LocallyConstant.Basic
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0058`
