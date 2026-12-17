@@ -524,7 +524,7 @@ def test_open_problems_site_fixture_build(tmp_path):
 
     # Open Type C problem shows forcing policy, current Status notes label, and Lean statement block.
     p1 = (out_dir / "problems" / "tbe-op-0001.html").read_text(encoding="utf-8")
-    assert "Difficulty D5" in p1 and "2160 points" in p1
+    assert "Difficulty D5" in p1 and "Bounty: 2,160 points" in p1
     assert "The obstacle persists." in p1
     assert "Forcing policy" in p1
     assert "<strong>Status notes:</strong>" in p1
@@ -551,7 +551,7 @@ def test_open_problems_site_fixture_build(tmp_path):
     assert 'id="op-difficulty"' in prob_idx
     assert 'id="op-pager"' in prob_idx
     faq = (out_dir / "problems" / "faq.html").read_text()
-    assert 'id="ratings"' in faq and "<td>2160</td>" in faq
+    assert 'id="ratings"' in faq and "fixed bounty" in faq and "Combinatorial bounds" in faq
     assert 'id="op-pager-bottom"' in prob_idx
 
     # Leaderboard renders contributor and agent standings, and links out to the resolved log
@@ -752,9 +752,9 @@ def test_site_js_open_problems_helpers():
     script = f"""
     const s = require({json.dumps(str(js_path))});
     const list = [
-      {{i:"TBE-OP-0001", t:"Efimov", d:"set-theoretic-topology", dl:"Set", g:"S", difficulty:"D5", points:2160, b:10800, bm:5, accessible:0.1, flagship:540, ty:"consistency", p:"literature", st:"open", state:"half", au:"Efimov", src:"s", ln:"Efimov"}},
-      {{i:"TBE-OP-0002", t:"Boundary", d:"compacta-homogeneity", dl:"Comp", g:"B", difficulty:"D2", points:60, b:0, bm:0, accessible:100, flagship:60, ty:"zfc", p:"frontier-mined", st:"open", state:"open", au:"", src:"s", ln:"Bnd"}},
-      {{i:"TBE-OP-0003", t:"Solved one", d:"frontier-mined", dl:"Front", g:"C", difficulty:"unknown", points:10, b:0, bm:0, ty:"zfc", p:"frontier-mined", st:"solved", state:"solved", au:"", src:"s", ln:"Slv"}}
+      {{i:"TBE-OP-0001", t:"Efimov", d:"set-theoretic-topology", dl:"Set", g:"S", difficulty:"D5", points:2160, accessible:0.1, flagship:540, ty:"consistency", p:"literature", st:"open", state:"half", au:"Efimov", src:"s", ln:"Efimov"}},
+      {{i:"TBE-OP-0002", t:"Boundary", d:"compacta-homogeneity", dl:"Comp", g:"B", difficulty:"D2", points:60, accessible:100, flagship:60, ty:"zfc", p:"frontier-mined", st:"open", state:"open", au:"", src:"s", ln:"Bnd"}},
+      {{i:"TBE-OP-0003", t:"Solved one", d:"frontier-mined", dl:"Front", g:"C", difficulty:"unknown", points:10, ty:"zfc", p:"frontier-mined", st:"solved", state:"solved", au:"", src:"s", ln:"Slv"}}
     ];
     const easy = s.filterOpenProblems(list, {{status:"all", order:"easy"}});
     const hard = s.filterOpenProblems(list, {{status:"all", order:"hard"}});
@@ -763,8 +763,6 @@ def test_site_js_open_problems_helpers():
     if (halfOnly.length !== 1 || halfOnly[0].i !== "TBE-OP-0001") throw new Error("half filter failed");
     const unsolvedOnly = s.filterOpenProblems(list, {{status:"unsolved"}});
     if (unsolvedOnly.length !== 1 || unsolvedOnly[0].i !== "TBE-OP-0002") throw new Error("unsolved filter failed");
-    const bountyOnly = s.filterOpenProblems(list, {{status:"open", bounty:"1"}});
-    if (bountyOnly.length !== 1 || bountyOnly[0].i !== "TBE-OP-0001") throw new Error("bounty filter failed");
     const rated = s.filterOpenProblems(list, {{difficulty:"D5"}});
     if (rated.length !== 1 || rated[0] !== list[0]) throw new Error("difficulty filter failed");
     if (s.pickWeightedProblem(list.slice(0, 2), "accessible", () => 0.01) !== list[1]) throw new Error("bias");

@@ -255,7 +255,7 @@ def test_site_shows_half_solved_merged_and_bonus_items(tmp_path):
                                                    open_problems_solutions=sol_path), with_sources=False)
     half = (out / "problems" / "tbe-op-0001.html").read_text(encoding="utf-8")
     assert "Half solved" in half and "Negation consistent with ZFC" in half
-    assert "1080 points remaining (rated 2160)" in half and "remaining <strong>1080</strong> points" in half
+    assert "1,080 points remaining (bounty 2,160)" in half and "remaining <strong>1080</strong> points" in half
     assert "Consistency certificate" in half and "Bonus awards" in half
     assert "The other half of an earlier full award." in half
     assert "Equivalent problems merged into this one" in half and "tbe-op-0002.html" in half

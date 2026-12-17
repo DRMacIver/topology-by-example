@@ -1,22 +1,20 @@
 {% extends "base.html" %}
 {% set latest = site.latest_bounds_snapshot %}
 {% set pb = (latest.all_props or latest.main) if latest else none %}
-{% set open_bounties = site.open_bounties %}
-{% set featured = site.featured_bounties %}
 {% set study_rows = site.study_progress_rows() %}
-{% block title %}Bounds &amp; bounties{% endblock %}
+{% block title %}Combinatorial bounds{% endblock %}
 {% block main %}
 <nav class="crumb" aria-label="Breadcrumb">
   <a href="{{ root }}index.html">Home</a>
   <span aria-hidden="true"> / </span>
-  <span>Bounds &amp; bounties</span>
+  <span>Bounds</span>
 </nav>
 
-<h1>Combinatorial bounds &amp; bounties</h1>
+<h1>Combinatorial bounds</h1>
 <p class="lede">The core aim of <em>Topology by Example</em> is to map which combinations of topological properties can occur, which are impossible in ZFC, and which are independent. Below we track our current known upper and lower bounds on how many combinations of our {{ pb.n_props if pb else site.c.properties|length }} topological properties can occur. If you want to help close this gap, you can <a href="{{ root }}problems/faq.html">point your agent at the repository</a> and earn points on the <a href="{{ root }}problems/leaderboard.html">leaderboard</a>.</p>
 
 {% if pb %}
-<ul class="bounds-kpi" aria-label="Current bounds summary">
+<ul class="bounds-kpi bounds-kpi-3" aria-label="Current bounds summary">
   <li>
     <span class="kpi-label">Upper bound</span>
     <strong title="{{ '{:,.0f}'.format(pb.u_zfc_eff) }} combinations">{{ site.compact_num(pb.u_zfc_eff) }}</strong>
@@ -31,11 +29,6 @@
     <span class="kpi-label">Remaining gap</span>
     <strong>{{ "%.2f"|format(pb.remaining_bits) }} bits</strong>
     <span class="kpi-sub">{{ pb.n_props }} properties</span>
-  </li>
-  <li>
-    <span class="kpi-label">Bounty pool</span>
-    <strong>{{ "{:,}".format(site.total_open_bounty_points) }} pts</strong>
-    <span class="kpi-sub"><a href="{{ root }}problems/index.html?bounty=1">{{ "{:,}".format(open_bounties|length) }} open</a> · {{ featured|length }} flagship</span>
   </li>
 </ul>
 
@@ -61,7 +54,6 @@
           <th scope="col" class="num">Witnessed</th>
           <th scope="col" class="num">Gap (bits)</th>
           <th scope="col">Coverage</th>
-          <th scope="col" class="num">Open bounties</th>
         </tr>
       </thead>
       <tbody>
@@ -76,45 +68,6 @@
           <td class="bar-cell" title="{{ row.progress_pct }}% of log₂ upper bound witnessed">
             <span class="progress-track"><span class="progress-fill" style="width: {{ row.progress_pct }}%"></span></span>
           </td>
-          <td class="num">{% if row.bounty_count %}{{ "{:,}".format(row.bounty_count) }} <span class="muted">({{ "{:,}".format(row.bounty_points) }})</span>{% else %}<span class="muted">—</span>{% endif %}</td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</section>
-{% endif %}
-
-{% if featured %}
-<section class="op-section" id="bounties" aria-labelledby="bounties-h">
-  <h2 id="bounties-h">Flagship bounties</h2>
-  <p>Open problems whose Lean statement is an exact combination of properties carry a bounty multiplier on top of their base rating — <a href="{{ root }}problems/index.html?bounty=1">browse all {{ "{:,}".format(open_bounties|length) }} on the open problems desk</a>.</p>
-  <div class="op-table-wrap">
-    <table class="op-table bounds-table bounds-bounties-table">
-      <thead>
-        <tr>
-          <th scope="col">ID</th>
-          <th scope="col">Problem &amp; property combination</th>
-          <th scope="col" class="num">Bounty</th>
-        </tr>
-      </thead>
-      <tbody>
-      {% for b in featured[:15] %}
-        <tr>
-          <td class="bounty-id-cell">
-            {% if b.page_path %}<a href="{{ root }}{{ b.page_path }}"><code>{{ b.id }}</code></a>{% else %}<code>{{ b.id }}</code>{% endif %}
-            {% if b.tier %}<span class="bounty-badge">{{ b.tier }}</span>{% endif %}
-            {% if b.status == "half_claimed" %}<br><span class="bounty-half">half claimed</span>{% endif %}
-          </td>
-          <td>
-            <div class="bounty-title">{% if b.page_path %}<a href="{{ root }}{{ b.page_path }}">{{ b.title|notation }}</a>{% else %}<strong>{{ b.title }}</strong>{% endif %}</div>
-            <div class="bounty-chips">{% for lit in b.literals %}<code class="bounty-chip{% if lit.startswith('~') %} neg{% endif %}">{{ lit.replace("~", "¬") }}</code>{% endfor %}</div>
-            {% if b.study and b.study in site.c.slices %}<div class="bounty-meta">{{ site.link("slice", b.study, root) }}</div>{% endif %}
-          </td>
-          <td class="num bounty-pts-cell">
-            <strong>{{ "{:,}".format(b.remaining_points) }}</strong>
-            {% if b.multiplier > 1 and b.base_points %}<br><span class="muted">{{ b.multiplier }}×</span>{% endif %}
-          </td>
         </tr>
       {% endfor %}
       </tbody>
@@ -125,6 +78,6 @@
 
 <section class="op-section" id="scoring-policy" aria-labelledby="scoring-policy-h">
   <h2 id="scoring-policy-h">How points work</h2>
-  <p>Closing the remaining gap earns <strong>{{ "{:,}".format(site.scoring_points_per_bit) }} points per effective bit</strong> across all tracked properties (half credit for one-sided consistency results, with a {{ site.scoring_cooldown_days }}-day cooldown on newly added properties), stacking with obstruction bounty multipliers and open-problem ratings. See <a href="{{ root }}problems/leaderboard.html#how-scoring-works">How scoring works</a> on the leaderboard for the full rules and submission guide.</p>
+  <p>Closing the remaining gap earns <strong>{{ "{:,}".format(site.scoring_points_per_bit) }} points per effective bit</strong> across all tracked properties (half credit for one-sided consistency results, with a {{ site.scoring_cooldown_days }}-day cooldown on newly added properties), stacking with individual <a href="{{ root }}problems/index.html">open-problem bounties</a>. See <a href="{{ root }}problems/leaderboard.html#how-scoring-works">How scoring works</a> on the leaderboard for the full rules and submission guide.</p>
 </section>
 {% endblock %}

@@ -167,7 +167,7 @@ NAV_GROUPS = (
     ("Explore", (("grid.html", "The grid", None), ("implications/index.html", "Implications", None),
                  ("find.html", "Find & query", None),
                  ("query-guide/index.html", "Query handbook", None))),
-    ("Progress", (("problems/bounds.html", "Bounds & bounties", "bounds"),
+    ("Progress", (("problems/bounds.html", "Bounds", "bounds"),
                   ("problems/leaderboard.html", "Leaderboard", "leaderboard"),
                   ("problems/index.html", "Open problems", "problem"),
                   ("problems/resolved/index.html", "Resolved log", "resolved"),
@@ -4323,21 +4323,22 @@ class Site:
     def bounties_for_study(self, sid: str):
         return [b for b in self.bounties if b.study == sid and b.status in ("open", "half_claimed")]
 
+    @property
+    def open_problem_bounty_pool(self) -> int:
+        if self.catalogue is None:
+            return 0
+        return sum(p.remaining_points for p in self.catalogue.problems if not p.is_solved)
+
     def study_progress_rows(self) -> list[dict[str, Any]]:
-        """Unified per-study bounds + open-bounty summary for the Bounds & Bounties page."""
+        """Per-study combinatorial bounds summary for the Bounds page."""
         latest = self.latest_bounds_snapshot
         if latest is None:
             return []
-        bounty_by_study: dict[str, tuple[int, int]] = {}
-        for g in self.bounty_summary_by_study:
-            if g["study"]:
-                bounty_by_study[g["study"]] = (g["count"], g["points"])
         out: list[dict[str, Any]] = []
         for sid in self.study_order(self.c.slices):
             sb = latest.studies.get(sid)
             if sb is None:
                 continue
-            b_cnt, b_pts = bounty_by_study.get(sid, (0, 0))
             pct = (
                 100.0
                 if sb.log2_u_zfc_eff <= 0
@@ -4347,8 +4348,6 @@ class Site:
                 {
                     "sid": sid,
                     "sb": sb,
-                    "bounty_count": b_cnt,
-                    "bounty_points": b_pts,
                     "progress_pct": round(pct, 1),
                 }
             )
@@ -4505,12 +4504,8 @@ class Site:
         biased random problem selection (works offline and from ``file://``)."""
         if self.catalogue is None:
             return []
-        bounty_map = self.bounty_by_id
-        out: list[dict[str, Any]] = []
-        for p in self.catalogue.problems:
-            b = bounty_map.get(p.id)
-            active_b = b if (b is not None and b.status in ("open", "half_claimed")) else None
-            out.append({
+        return [
+            {
                 "i": p.id,
                 "r": p.rank,
                 "s": p.slug,
@@ -4523,8 +4518,6 @@ class Site:
                 "g": p.tier,
                 "difficulty": p.difficulty,
                 "points": p.points,
-                "b": active_b.remaining_points if active_b is not None else 0,
-                "bm": active_b.multiplier if active_b is not None else 0,
                 "accessible": ACCESSIBLE_WEIGHTS[p.difficulty],
                 "flagship": TIER_POINTS[p.tier],
                 "ty": p.type_slug,
@@ -4538,8 +4531,9 @@ class Site:
                 "au": ", ".join(p.origin_authors),
                 "src": p.source_id,
                 "ln": p.short_lean_name,
-            })
-        return out
+            }
+            for p in self.catalogue.problems
+        ]
 
     @staticmethod
     def resolved_log_page_path(page: int) -> str:

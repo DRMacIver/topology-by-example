@@ -9,7 +9,7 @@
   <h1 id="op-desk-h">Open problems &amp; frontier conjectures</h1>
   <p>{{ "{:,}".format(cat.open_count) }} formalised entries remain open (including {{ "{:,}".format(half_count) }} half solved), combining open problems from the topology literature with classification-frontier conjectures generated from this project’s property tables (use the <em>Origin</em> filter below to separate them). Standalone, human-readable proofs of flagship resolutions are published in the {% if site.journal_papers %}<a href="{{ root }}journal/index.html">Journal</a>{% else %}Journal{% endif %}; use <a href="{{ root }}find.html">Find &amp; query</a> to explore what is possible and surface new questions.</p>
   <div class="op-actions">
-    <a class="op-btn op-btn-primary" href="{{ root }}problems/bounds.html">Bounds &amp; bounties</a>
+    <a class="op-btn op-btn-primary" href="{{ root }}problems/bounds.html">Bounds</a>
     <a class="op-btn" href="{{ root }}problems/leaderboard.html">Leaderboard</a>
     <a class="op-btn" href="{{ root }}problems/resolved/index.html">Resolved log ({{ "{:,}".format(cat.solved_count) }})</a>
     <a class="op-btn" href="{{ root }}problems/faq.html">Agent FAQ</a>
@@ -29,7 +29,7 @@
 
 <section class="op-browser js-only" id="problem-browser" aria-labelledby="browser-h" data-root="{{ root }}" data-index="{{ root }}static/problems-index.js">
   <h2 id="browser-h">Browse all {{ "{:,}".format(cat.total) }} formalized problems</h2>
-  <p>Importance measures impact. Difficulty estimates the work of solving the mathematics. <a href="{{ root }}problems/faq.html#ratings">See the rubric and points table</a>.</p>
+  <p>Every open problem carries a fixed bounty; resolving one also earns combinatorial bounds points if it narrows the gap on <a href="{{ root }}problems/bounds.html">Bounds</a>. See <a href="{{ root }}problems/leaderboard.html#how-scoring-works">how scoring works</a>.</p>
   <form class="op-filters" id="op-filters" aria-label="Filter open problems">
     <label class="op-search-label">
       <span>Search</span>
@@ -92,22 +92,13 @@
         <option value="all">All</option>
       </select>
     </label>
-    {% if site.open_bounties %}
-    <label>
-      <span>Bounty</span>
-      <select id="op-bounty">
-        <option value="">All</option>
-        <option value="1">Has bounty ({{ "{:,}".format(site.open_bounties|length) }})</option>
-      </select>
-    </label>
-    {% endif %}
     <label>
       <span>Order by</span>
       <select id="op-order">
         <option value="">Catalogue order</option>
+        <option value="points">Highest bounty</option>
         <option value="easy">Easiest first</option>
         <option value="hard">Hardest first</option>
-        <option value="points">Highest points</option>
         <option value="importance">Highest importance</option>
       </select>
     </label>
@@ -123,7 +114,7 @@
           <th scope="col">ID</th>
           <th scope="col">Importance</th>
           <th scope="col">Difficulty</th>
-          <th scope="col">Points</th>
+          <th scope="col">Bounty</th>
           <th scope="col">Problem</th>
           <th scope="col">Domain</th>
           <th scope="col">Type</th>

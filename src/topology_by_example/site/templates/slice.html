@@ -40,22 +40,10 @@
 <p class="algorithm-line">{{ m.algorithm(rid) }}</p>
 
 {% set study_svg = site.bounds_svg(rid) %}
-{% set study_bounties = site.bounties_for_study(rid) %}
-{% if study_svg or study_bounties %}
+{% if study_svg %}
 <section class="study-bounds" aria-labelledby="bounds-{{ rid }}-h">
   <h2 id="bounds-{{ rid }}-h">Combinatorial bounds over time</h2>
-  {% if study_svg %}
   <div class="bounds-chart-wrap">{{ study_svg }}</div>
-  {% endif %}
-  {% if study_bounties %}
-  <p><strong>Open obstruction bounties in this study ({{ "{:,}".format(study_bounties|length) }}):</strong></p>
-  <ul class="study-bounty-list">
-    {% for b in study_bounties[:8] %}
-    <li>{% if b.page_path %}<a href="{{ root }}{{ b.page_path }}"><code>{{ b.id }}</code></a>{% else %}<a href="{{ root }}problems/bounds.html#bounties"><code>{{ b.id }}</code></a>{% endif %} — {{ b.title|notation }} (<strong>{{ "{:,}".format(b.remaining_points) }} pts</strong>{% if b.multiplier > 1 %}, {{ b.multiplier }}×{% endif %})</li>
-    {% endfor %}
-  </ul>
-  {% if study_bounties|length > 8 %}<p><a href="{{ root }}problems/index.html?bounty=1">Browse all {{ "{:,}".format(study_bounties|length) }} open bounties on the open problems desk</a>.</p>{% endif %}
-  {% endif %}
 </section>
 {% endif %}
 

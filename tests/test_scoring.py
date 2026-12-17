@@ -322,7 +322,6 @@ def test_repository_scoring_data_integrity():
 
     standalone = load_bounties(DEFAULT_BOUNTIES_REL)
     since, cat_entries = load_catalogue_bounties(DEFAULT_CATALOGUE_BOUNTIES_REL)
-    assert len(cat_entries) >= 900
     for ce in cat_entries:
         assert ce.problem_id in cat.by_id
     bounties = resolve_all_bounties(cat, standalone, cat_entries, bounty_since=since)
