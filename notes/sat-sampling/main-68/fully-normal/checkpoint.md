@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,740 |
+| Unconditional witness | 6,758 |
 | Excluded in ZFC | 1,117 |
 | Excluded under a consistency assumption | 412 |
 | Assigned to a declared open problem | 1,099 |
-| Unresolved | 575 |
+| Unresolved | 557 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 575
+## Progress from 784 to 557
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -144,6 +144,19 @@ the PFA cases retain the stronger consistency assumption described in the README
      `140, 142, 513, 515, 706, 2173, 2710, 2714, 2955, 2956, 3159, 3165` and CH-excluded Rows
      `2260, 2261, 2262, 9856, 9864`. Full ledger replay passes:
      `6740 witnessed, 1529 excluded, 1099 open, 575 remaining` (`280 direct, 295 conditional, 0 cyclic`).
+9. **Gated slalom continuum, colimit power, and countable chain (`GatedSlalom`).**
+   - Exposed `FuzzySlalom.exists_countable_coloring` ($\sigma$-linkedness of `FuzzySlalom.Space`)
+     and formalised [GatedSlalom](../../../../lean/TopologyByExample/Spaces/GatedSlalom.lean),
+     starting the transfinite gated resolution from `FuzzySlalom.Space` at stage $0$ to produce
+     [gated-slalom-continuum](../../../../content/spaces/gated-slalom-continuum/index.md),
+     together with its colimit power
+     [colimit-gated-slalom](../../../../content/spaces/colimit-gated-slalom/index.md) and countable chain
+     [chain-gated-slalom](../../../../content/spaces/chain-gated-slalom/index.md).
+   - `lake build --wfail TopologyByExample`, `lake lint`, `topology_by_example.catalogue` (38
+     claims, 0 failures), and `content check` all pass.
+   - Harvesting witnessed **18** more rows (`575 → 557`): Rows `2582, 2589, 2602, 2604, 3120,
+     3127, 3137, 3153, 3156, 3157, 3162, 3164, 4377, 4379, 4418, 4419, 4424, 4426`. Full ledger
+     replay passes: `6758 witnessed, 1529 excluded, 1099 open, 557 remaining` (`278 direct, 279 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 

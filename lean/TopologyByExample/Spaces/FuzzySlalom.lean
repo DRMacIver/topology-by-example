@@ -572,47 +572,58 @@ private theorem merge_fuzzy (f g : FuzzySmall) {N : ℕ}
   refine ⟨h, fun _ ↦ le_max_left _ _, fun _ ↦ le_max_right _ _,
     fun n hn i ↦ by simp [h, he n hn i], fun n hn i ↦ by simp [h, he n hn i]⟩
 
+/-- `Space` is `σ`-linked: nonempty open sets admit a countable colouring such that any two
+monochromatic open sets intersect. -/
+theorem exists_countable_coloring :
+    ∃ (C : Type) (_ : Countable C) (c : {U : Set Space // IsOpen U ∧ U.Nonempty} → C),
+      ∀ U V, c U = c V → (U.val ∩ V.val).Nonempty := by
+  let OpenNE := {U : Set Space // IsOpen U ∧ U.Nonempty}
+  choose f hf hrat using fun s : OpenNE ↦ exists_rational_in_open s.val s.property.1 s.property.2
+  choose N hN hgood using fun s : OpenNE ↦ good_head (f s) s.val s.property.1 (hf s)
+  choose q_of hq_of using fun s : OpenNE ↦ fun p : ℕ × ℕ ↦ hrat s p.1 p.2
+  let color (s : OpenNE) : Σ n : ℕ, Fin n → Finset (ℕ × ℚ) :=
+    ⟨N s, fun k ↦ ((f s).supp.val k).image fun i ↦ (i, q_of s (k, i))⟩
+  refine ⟨Σ n : ℕ, Fin n → Finset (ℕ × ℚ), inferInstance, color, fun s t hst ↦ ?_⟩
+  have hn : N s = N t := congrArg Sigma.fst hst
+  have hset : ∀ k (hk : k < N s),
+      ((f s).supp.val k).image (fun i ↦ (i, q_of s (k, i))) =
+      ((f t).supp.val k).image (fun i ↦ (i, q_of t (k, i))) := by
+    intro k hk
+    let read (c : Σ n : ℕ, Fin n → Finset (ℕ × ℚ)) := if h : k < c.1 then c.2 ⟨k, h⟩ else ∅
+    simpa [read, color, hk, show k < N t from hn ▸ hk] using congrArg read hst
+  have hsupp : ∀ k < N s, (f s).supp.val k = (f t).supp.val k := by
+    intro k hk
+    have h1 := congrArg (Finset.image Prod.fst) (hset k hk)
+    simpa [Finset.image_image, Function.comp_def, Finset.image_id'] using h1
+  have hag : Agrees (f s) (f t) (N s) := by
+    intro k hk i
+    by_cases hi : i ∈ (f s).supp.val k
+    · have hmem : (i, q_of s (k, i)) ∈
+          ((f t).supp.val k).image (fun j ↦ (j, q_of t (k, j))) := by
+        rw [← hset k hk]
+        exact Finset.mem_image_of_mem _ hi
+      obtain ⟨j, _, hj⟩ := Finset.mem_image.mp hmem
+      have hji : j = i := congrArg Prod.fst hj
+      have hqeq : q_of t (k, i) = q_of s (k, i) := hji ▸ congrArg Prod.snd hj
+      exact Subtype.ext (by rw [hq_of s (k, i), hq_of t (k, i), hqeq])
+    · have hi' : i ∉ (f t).supp.val k := hsupp k hk ▸ hi
+      rw [(f s).zero_outside k i hi, (f t).zero_outside k i hi']
+  obtain ⟨h, h1, h2, h3, h4⟩ := merge_fuzzy (f s) (f t) (hN s) (hn.symm ▸ hN t) hag hsupp
+  exact ⟨point h, hgood s h h1 h3, hgood t h h2 (hn ▸ h4)⟩
+
 /-- `Space` satisfies the countable chain condition. -/
 theorem ccc : ∀ S : Set (Set Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
     S.PairwiseDisjoint id → S.Countable := by
   intro S ho hd
-  choose f hf hrat using fun s : S ↦ exists_rational_in_open s.val (ho s.val s.property).1
-    (ho s.val s.property).2
-  choose N hN hgood using fun s : S ↦ good_head (f s) s.val (ho s.val s.property).1 (hf s)
-  choose q_of hq_of using fun s : S ↦ fun p : ℕ × ℕ ↦ hrat s p.1 p.2
-  let color (s : S) : Σ n : ℕ, Fin n → Finset (ℕ × ℚ) :=
-    ⟨N s, fun k ↦ ((f s).supp.val k).image fun i ↦ (i, q_of s (k, i))⟩
-  have hcolor_inj : Function.Injective color := by
+  obtain ⟨C, _, c, hc⟩ := exists_countable_coloring
+  let g : S → C := fun s ↦ c ⟨s.val, ho s.val s.property⟩
+  have hg_inj : Function.Injective g := by
     intro s t hst
-    have hn : N s = N t := congrArg Sigma.fst hst
-    have hset : ∀ k (hk : k < N s),
-        ((f s).supp.val k).image (fun i ↦ (i, q_of s (k, i))) =
-        ((f t).supp.val k).image (fun i ↦ (i, q_of t (k, i))) := by
-      intro k hk
-      let read (c : Σ n : ℕ, Fin n → Finset (ℕ × ℚ)) := if h : k < c.1 then c.2 ⟨k, h⟩ else ∅
-      simpa [read, color, hk, show k < N t from hn ▸ hk] using congrArg read hst
-    have hsupp : ∀ k < N s, (f s).supp.val k = (f t).supp.val k := by
-      intro k hk
-      have h1 := congrArg (Finset.image Prod.fst) (hset k hk)
-      simpa [Finset.image_image, Function.comp_def, Finset.image_id'] using h1
-    have hag : Agrees (f s) (f t) (N s) := by
-      intro k hk i
-      by_cases hi : i ∈ (f s).supp.val k
-      · have hmem : (i, q_of s (k, i)) ∈
-            ((f t).supp.val k).image (fun j ↦ (j, q_of t (k, j))) := by
-          rw [← hset k hk]
-          exact Finset.mem_image_of_mem _ hi
-        obtain ⟨j, _, hj⟩ := Finset.mem_image.mp hmem
-        have hji : j = i := congrArg Prod.fst hj
-        have hqeq : q_of t (k, i) = q_of s (k, i) := hji ▸ congrArg Prod.snd hj
-        exact Subtype.ext (by rw [hq_of s (k, i), hq_of t (k, i), hqeq])
-      · have hi' : i ∉ (f t).supp.val k := hsupp k hk ▸ hi
-        rw [(f s).zero_outside k i hi, (f t).zero_outside k i hi']
-    obtain ⟨h, h1, h2, h3, h4⟩ := merge_fuzzy (f s) (f t) (hN s) (hn.symm ▸ hN t) hag hsupp
     apply Subtype.ext
     by_contra hne
-    exact disjoint_left.mp (hd s.property t.property hne) (hgood s h h1 h3) (hgood t h h2 (hn ▸ h4))
-  exact countable_coe_iff.mp hcolor_inj.countable
+    obtain ⟨x, hx1, hx2⟩ := hc ⟨s.val, ho s.val s.property⟩ ⟨t.val, ho t.val t.property⟩ hst
+    exact disjoint_left.mp (hd s.property t.property hne) hx1 hx2
+  exact countable_coe_iff.mp hg_inj.countable
 
 private def base (x : Space) (p : ℕ × ℕ) : I := x.val (.inl p)
 

@@ -240,6 +240,7 @@ public import TopologyByExample.Spaces.GatedLocal
 public import TopologyByExample.Spaces.GatedMarkers
 public import TopologyByExample.Spaces.GatedProjection
 public import TopologyByExample.Spaces.GatedRealise
+public import TopologyByExample.Spaces.GatedSlalom
 public import TopologyByExample.Spaces.GatedStage
 public import TopologyByExample.Spaces.GatedSuccessor
 public import TopologyByExample.Spaces.GatedTests
