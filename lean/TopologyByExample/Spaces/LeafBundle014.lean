@@ -1948,7 +1948,7 @@ theorem exists_jump (hne : (shadow ⁻¹' U).Nonempty) {r : R} (hr : base r ∈ 
     exact ⟨mem_preimage.mp (pathComponentIn_subset (hαC u)), Or.inr ⟨α u, hαC u, rfl⟩⟩
 
 /-- An open set containing a shadow is injectively path connected. -/
-theorem arcConnectedSpace_of_open (hne : (shadow ⁻¹' U).Nonempty) :
+theorem injectivelyPathConnectedSpace_of_open (hne : (shadow ⁻¹' U).Nonempty) :
     InjectivelyPathConnectedSpace U := by
   have hT := (isOpen_iff.mp hU).cofinite hne
   refine ⟨fun x y hxy ↦ ?_⟩
@@ -2072,15 +2072,15 @@ theorem arcConnectedSpace_of_open (hne : (shadow ⁻¹' U).Nonempty) :
 
 end Arcs
 
-/-- The shadow space of a connected, locally arc connected Hausdorff space with at least
-continuum many points is locally arc connected. -/
+/-- The shadow space of a connected, locally injectively path connected Hausdorff space with at
+least continuum many points is locally injectively path connected. -/
 theorem locallyArcConnectedSpace [T2Space R] [LocallyArcConnectedSpace R] [PreconnectedSpace R]
     [Nontrivial R] [Infinite R] (hR : 𝔠 ≤ #R) : LocallyInjectivelyPathConnectedSpace (Space R) := by
   refine ⟨fun z U hU hz ↦ ?_⟩
   cases z with
   | base r =>
     exact LocallyInjectivelyPathConnectedSpace.exists_open_image isOpenEmbedding_base r hU hz
-  | shadow s => exact ⟨U, hU, hz, subset_rfl, arcConnectedSpace_of_open hR hU ⟨s, hz⟩⟩
+  | shadow s => exact ⟨U, hU, hz, subset_rfl, injectivelyPathConnectedSpace_of_open hR hU ⟨s, hz⟩⟩
 
 end TopologyByExample.ShadowCopy
 
