@@ -724,7 +724,8 @@ theorem injectivelyPathConnectedSpace_of_isOpen {U : Set HilbertCountableComplem
     fun t t' h ↦ hγi (toX_injective (congrArg Subtype.val h))⟩
 
 /-- The space is injectively path connected. -/
-instance injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HilbertCountableComplement := by
+instance injectivelyPathConnectedSpace :
+    InjectivelyPathConnectedSpace HilbertCountableComplement := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨γ, hγc, hγi, hγ0, hγ1, _⟩ :=
     exists_injective_path_avoiding countable_empty (ofX_injective.ne hxy)

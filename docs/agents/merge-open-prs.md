@@ -142,9 +142,10 @@ uv run tools/check_no_wip_imports.py
 # 3. Rust query-engine tests (when rust/ or query engine files changed)
 cargo test --manifest-path rust/Cargo.toml -p tbe-query-core
 
-# 4. Journal validation (when journal/ files changed)
+# 4. Journal and monograph validation (when journal/ or monographs/ files changed)
 uv run python journal/build.py --check
 uv run python journal/build.py --check-releases --base origin/main
+uv run python monographs/build.py --check-versions-against origin/main
 
 # 5. Full Python test suite (includes content validation, slice replay, strict/draft site builds)
 TBX_SITE_JOBS=1 uv run pytest

@@ -1538,7 +1538,8 @@ private theorem halfEdgePath_injective {x : Ultrafilter ℕ} {e : Edge} (hxe : x
     have hv := congrArg Subtype.val (Space.arc.inj h).2
     exact Subtype.ext (mul_left_cancel₀ s.prop.1.ne' hv)
 
-private theorem injectivelyPathConnectedSpace_cofinite_edge {e : Edge} {U : Set Space} (hU : U ⊆ edgeSet e)
+private theorem injectivelyPathConnectedSpace_cofinite_edge {e : Edge} {U : Set Space}
+    (hU : U ⊆ edgeSet e)
     (hfin : (edgeSet e \ U).Finite) : InjectivelyPathConnectedSpace U := by
   refine ⟨fun p q hpq ↦ ?_⟩
   obtain ⟨sp, hsp⟩ := mem_edgeSet_iff.1 (hU p.prop)

@@ -2096,7 +2096,8 @@ theorem arcFromApproach {U : Set (Pt Y)} (hU : IsOpen U) {a w c : Y} (α : Path 
   rw [hz]
 
 /-- An open set containing a shadow is arc connected. -/
-theorem injectivelyPathConnectedOfShadow {U : Set (Pt Y)} (hU : IsOpen U) {s : Y} (hs : shadow s ∈ U) :
+theorem injectivelyPathConnectedOfShadow {U : Set (Pt Y)} (hU : IsOpen U) {s : Y}
+    (hs : shadow s ∈ U) :
     InjectivelyPathConnectedSpace U := by
   have key : ∀ x ∈ U, ∀ y ∈ U, x ≠ y → (∃ c, y = shadow c) →
       ∃ p : Path x y, Injective p ∧ ∀ t, p t ∈ U := by
