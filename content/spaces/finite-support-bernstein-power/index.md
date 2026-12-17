@@ -1,0 +1,19 @@
+---
+name: 'Finite-support Bernstein power with index set of cardinality $2^{\mathfrak c}$'
+aliases: []
+family: finite-support-bernstein-powers
+hypothesis: [uncountable, power]
+order: 2
+witness: {I: 'Set ℝ'}
+witness_proofs:
+  uncountable: 'Set.singleton_injective.uncountable'
+  power: 'by dsimp only; rw [Cardinal.mk_set, Cardinal.mk_real]'
+example: '$\mathcal P(\mathbb R)$'
+construction: base
+forms:
+  subject: 'the finite-support Bernstein power with index set of cardinality $2^{\mathfrak c}$'
+---
+## Definition
+
+Take the [finite-support Bernstein power](../../families/finite-support-bernstein-powers/index.md)
+on an index set of cardinality $2^{\mathfrak c}$, for example $\mathcal P(\mathbb R)$.

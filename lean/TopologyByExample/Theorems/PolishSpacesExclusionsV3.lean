@@ -255,7 +255,7 @@ private theorem exists_nested_unbounded_components
 
 /-- Concatenate a sequence of paths `α n : Path (x n) (x (n + 1))` into a continuous map
 `γ : ℝ → X` that is constant `x 0` for `t ≤ 0` and follows `α ⌊t⌋₊` on `[n, n + 1]`. -/
-private theorem exists_concatenated_ray {x : ℕ → X} (α : ∀ n, Path (x n) (x (n + 1))) :
+theorem exists_concatenated_ray {x : ℕ → X} (α : ∀ n, Path (x n) (x (n + 1))) :
     ∃ γ : ℝ → X, Continuous γ ∧
       ∀ t : ℝ, 0 ≤ t → γ t ∈ range (α ⌊t⌋₊) := by
   let γ : ℝ → X := fun t ↦

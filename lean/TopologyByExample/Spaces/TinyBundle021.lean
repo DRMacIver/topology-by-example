@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.FanTests
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.TinyBundle017
 
@@ -66,19 +67,22 @@ namespace TopologyByExample
 namespace FanBridgeTree
 
 /-- A sequence of defective points with a specified limit in the cube. -/
-structure Test where
+structure TrialOf (ι : Type) [FanTests.System ι] where
   /-- Terms. -/
-  u : ℕ → Cube
+  u : ℕ → (Set ι → Bool)
   /-- Limit. -/
-  x : Cube
-  bad : ∀ n, Bad (u n)
-  used : SequentialBridgeTree.Used x
+  x : (Set ι → Bool)
+  bad : ∀ n, FanTests.Defect (u n)
+  used : FanTests.Allowed x
   conv : Tendsto u atTop (𝓝 x)
 
 /-- The limit is indexed by `none`. -/
-def Test.atIndex (s : Test) : Option ℕ → Cube
+def TrialOf.atIndex {ι : Type} [FanTests.System ι] (s : TrialOf ι) : Option ℕ → (Set ι → Bool)
   | none => s.x
   | some n => s.u n
+
+/-- Tests on the uniform index set. -/
+abbrev Test := TrialOf I
 
 /-- All points except the attachment point. -/
 abbrev Tip := {z : Z // z ≠ q}
@@ -91,40 +95,51 @@ end FanBridgeTree
 open FanBridgeTree
 
 /-- Principal vertices, ordinary cube points and points of the auxiliary fans. -/
-inductive FanBridgeTree where
+inductive MetricTree (ι : Type) [FanTests.System ι] where
   /-- Global apex. -/
-  | apex (i : I)
+  | apex (i : ι)
   /-- Ordinary point of the cube at a vertex. -/
-  | child (w : FanBridgeTree) (z : {x : Cube // Bad x})
+  | child (w : MetricTree ι) (z : {x : (Set ι → Bool) // FanTests.Defect x})
   /-- A point in one of the fans implementing a convergence test. -/
-  | port (w : FanBridgeTree) (s : Test) (j : Option ℕ) (t : Tip)
+  | port (w : MetricTree ι) (s : TrialOf ι) (j : Option ℕ) (t : Tip)
+
+/-- The metric fan bridge tree on the uniform index set. -/
+abbrev FanBridgeTree := MetricTree I
 
 namespace FanBridgeTree
 
+export MetricTree (apex child port)
+
+variable {ι : Type} [FanTests.System ι]
+
+local notation "Model" => MetricTree ι
+local notation "Trial" => TrialOf ι
+
+
 /-- The vertex corresponding to a cube point. -/
-def point (w : FanBridgeTree) (x : Cube) : FanBridgeTree := by
+def point (w : Model) (x : (Set ι → Bool)) : Model := by
   classical
-  exact if hx : Bad x then child w ⟨x, hx⟩
-    else if h : ∃ i, mark i = x then apex h.choose else w
+  exact if hx : FanTests.Defect x then child w ⟨x, hx⟩
+    else if h : ∃ i, FanTests.evalAt i = x then apex h.choose else w
 
 /-- The vertex corresponding to the term or limit of a test. -/
-def target (w : FanBridgeTree) (s : Test) (j : Option ℕ) := point w (s.atIndex j)
+def target (w : Model) (s : Trial) (j : Option ℕ) := point w (s.atIndex j)
 
 /-- Each test gives a block of countably many rows. Every neighbourhood of the
 limit foot contains a uniform neighbourhood of the feet of all sufficiently late rows. -/
-def BlockOpen (U : Set FanBridgeTree) : Prop :=
+def BlockOpen (U : Set Model) : Prop :=
   (∀ w s j, IsOpen (port w s j ⁻¹' U)) ∧
     ∀ w s, port w s none foot ∈ U → ∃ r : ℝ, 0 < r ∧
       ∀ᶠ n in atTop, ∀ t ∈ ball foot r, port w s (some n) t ∈ U
 
 /-- A set contains a ball of the same radius in every fan attached at a point of it. -/
-def Thick (r : ℝ) (U : Set FanBridgeTree) : Prop :=
+def Thick (r : ℝ) (U : Set Model) : Prop :=
   ∀ w s j, target w s j ∈ U → ∀ t : Tip, dist t.val q < r → port w s j t ∈ U
 
 /-- Uniformly thick block-open sets form a base. -/
-def Good (U : Set FanBridgeTree) : Prop := BlockOpen U ∧ ∃ r, 0 < r ∧ Thick r U
+def Good (U : Set Model) : Prop := BlockOpen U ∧ ∃ r, 0 < r ∧ Thick r U
 
-theorem Good.inter {U V : Set FanBridgeTree} (hu : Good U) (hv : Good V) :
+theorem Good.inter {U V : Set Model} (hu : Good U) (hv : Good V) :
     Good (U ∩ V) := by
   refine ⟨⟨fun w s j ↦ (hu.1.1 w s j).inter (hv.1.1 w s j), ?_⟩, ?_⟩
   · intro w s h
@@ -139,7 +154,7 @@ theorem Good.inter {U V : Set FanBridgeTree} (hu : Good U) (hv : Good V) :
     exact ⟨min r t, lt_min hr ht, fun w s j h z hz ↦
       ⟨hU _ _ _ h.1 _ (lt_min_iff.mp hz).1, hV _ _ _ h.2 _ (lt_min_iff.mp hz).2⟩⟩
 
-instance : TopologicalSpace FanBridgeTree where
+instance : TopologicalSpace Model where
   IsOpen S := ∀ x ∈ S, ∃ U, x ∈ U ∧ U ⊆ S ∧ Good U
   isOpen_univ := fun _ _ ↦ ⟨univ, trivial, Subset.rfl,
     ⟨fun _ _ _ ↦ isOpen_univ, fun _ _ _ ↦ ⟨1, one_pos,
@@ -155,19 +170,19 @@ instance : TopologicalSpace FanBridgeTree where
     obtain ⟨U, hu, hU, gu⟩ := h _ hs _ hxs
     exact ⟨_, hu, hU.trans (subset_sUnion_of_mem hs), gu⟩
 
-theorem isOpen_iff {S : Set FanBridgeTree} :
+theorem isOpen_iff {S : Set Model} :
     IsOpen S ↔ ∀ x ∈ S, ∃ U, x ∈ U ∧ U ⊆ S ∧ Good U := Iff.rfl
 
-theorem Good.isOpen {U : Set FanBridgeTree} (h : Good U) : IsOpen U :=
+theorem Good.isOpen {U : Set Model} (h : Good U) : IsOpen U :=
   isOpen_iff.mpr fun _ hx ↦ ⟨_, hx, Subset.rfl, h⟩
 
 /-- Rank decreases when moving to the attachment point of a row. -/
-def rank : FanBridgeTree → ℕ
+def rank : Model → ℕ
   | apex _ => 0
   | child w _ => rank w + 1
   | port w _ _ _ => rank w + 2
 
-theorem rank_target_lt (w : FanBridgeTree) (s : Test) (j : Option ℕ) (t : Tip) :
+theorem rank_target_lt (w : Model) (s : Trial) (j : Option ℕ) (t : Tip) :
     rank (target w s j) < rank (port w s j t) := by
   unfold target point
   split_ifs <;> simp [rank]

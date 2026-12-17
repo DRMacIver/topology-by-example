@@ -25,6 +25,8 @@ open TopologyByExample.BiconnectedBridge
 
 namespace TopologyByExample
 
+universe u
+
 /-- Ordinary points of the bridge become children of their attachment vertex. -/
 abbrev BiconnectedBridge.Ord :=
   {x : BiconnectedBridge.Space // x ≠ neg ∧ ∀ n, x ≠ topPt n}
@@ -32,7 +34,7 @@ abbrev BiconnectedBridge.Ord :=
 /-- The ultrafilter bridge tree over a base space `B`: a countable set of apexes `.apex n`,
 a stage-`0` copy of `B`, and recursively fresh ordinary bridge children `.child w p`
 attached to every existing node `w`. -/
-inductive BiconnectedBridgeTree (B : Type) : Type where
+inductive BiconnectedBridgeTree (B : Type u) : Type u where
   /-- The `n`-th global apex point shared by the upper boundaries of all bridge copies. -/
   | apex (n : ℕ)
   /-- A stage-`0` base point. -/
@@ -44,7 +46,7 @@ namespace BiconnectedBridgeTree
 
 section Basic
 
-variable {B : Type}
+variable {B : Type*}
 
 /-- Tree depth of a node: `0` on apexes and base points, `w.depth + 1` on children of `w`. -/
 def depth : BiconnectedBridgeTree B → ℕ
@@ -342,7 +344,7 @@ private theorem not_separableSpace_of_pairwiseDisjoint_open_aux {X ι : Type*} [
 
 /-- `BiconnectedBridgeTree B` is never countably compact: every subset of the global apexes is
 closed. -/
-theorem biconnectedBridgeTree_not_countablyCompactSpace {B : Type} [TopologicalSpace B] :
+theorem biconnectedBridgeTree_not_countablyCompactSpace {B : Type*} [TopologicalSpace B] :
     ¬CountablyCompactSpace (BiconnectedBridgeTree B) := by
   intro _
   have hfin : (range (BiconnectedBridgeTree.apex (B := B))).Finite := by
@@ -354,7 +356,7 @@ theorem biconnectedBridgeTree_not_countablyCompactSpace {B : Type} [TopologicalS
   exact Set.infinite_range_of_injective BiconnectedBridgeTree.apex_injective hfin
 
 /-- The root base point (if any) of a node in `BiconnectedBridgeTree B`. -/
-private def bridgeRoot {B : Type} : BiconnectedBridgeTree B → Option B
+private def bridgeRoot {B : Type*} : BiconnectedBridgeTree B → Option B
   | .apex _ => none
   | .base b => some b
   | .child w _ => bridgeRoot w
@@ -368,7 +370,7 @@ private def witnessBridgeOrd : BiconnectedBridge.Ord :=
 
 /-- `BiconnectedBridgeTree B` is not separable whenever `B` is uncountable: the strict descendant
 subtrees of distinct base points form pairwise disjoint nonempty open sets. -/
-theorem biconnectedBridgeTree_not_separableSpace_of_uncountable {B : Type} [TopologicalSpace B]
+theorem biconnectedBridgeTree_not_separableSpace_of_uncountable {B : Type*} [TopologicalSpace B]
     (hB : ¬Countable B) : ¬SeparableSpace (BiconnectedBridgeTree B) := by
   let U (b : B) : Set (BiconnectedBridgeTree B) :=
     { x | bridgeRoot x = some b ∧ x ≠ .base b }

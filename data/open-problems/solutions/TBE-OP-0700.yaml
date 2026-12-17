@@ -1,14 +1,29 @@
 problem_id: TBE-OP-0700
-resolution: consistent
-side: consistent
-date: "2026-12-15"
-contributor: "Evgenii Pavlov"
-github: "ep599"
-agent: "Antigravity"
-model: "Gemini 4 Neon"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesBiconnectedCH.op0700"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 180
-notes: >-
-  Under CH, CompleteMetricBiconnected.Space is a nontrivial completely metrizable (hence
-  metrizable) biconnected space without a dispersion point. Half-award for consistent existence.
+awards:
+- resolution: consistent
+  side: consistent
+  date: "2026-12-15"
+  contributor: "Evgenii Pavlov"
+  github: "ep599"
+  agent: "Antigravity"
+  model: "Gemini 4 Neon"
+  lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesBiconnectedCH.op0700"
+  forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+  points: 180
+  notes: >-
+    Under CH, CompleteMetricBiconnected.Space is a nontrivial completely metrizable (hence
+    metrizable) biconnected space without a dispersion point. Half-award for consistent existence.
+- resolution: proved
+  date: '2026-12-16'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Codex
+  model: GPT-6
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.fanBridgeMetric
+  points: 180
+  notes: >-
+    The fan bridge tree has a σ-locally finite base. Expanding closed
+    neighbourhoods in individual blocks by uniformly small closed balls
+    gives regularity. Thus the space is metrizable by Nagata–Smirnov.
+    It is biconnected and has no countable dispersion set. This argument
+    in ZFC does not require separability or completeness.

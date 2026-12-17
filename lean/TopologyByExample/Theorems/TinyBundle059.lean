@@ -42,7 +42,7 @@ open TopologyByExample.BiconnectedBridge
 
 namespace TopologyByExample.BiconnectedBridgeTree
 
-variable {B : Type} [TopologicalSpace B]
+variable {B : Type*} [TopologicalSpace B]
 
 private def ordinary : Set Space := ({neg} ∪ range topPt)ᶜ
 

@@ -204,10 +204,11 @@ private theorem inner_card : #KInner = 𝔠 := by
 
 omit [TopologicalSpace D] in
 /-- The size is the larger of the size of the base and the continuum. -/
-theorem card [Nonempty D] : #(KnasterDowkerBouquet D) = max #D 𝔠 := by
+theorem card {D : Type*} [Nonempty D] :
+    #(KnasterDowkerBouquet D) = max #D 𝔠 := by
   let d : D := Classical.ofNonempty
   refine le_antisymm ?_ (max_le (mk_le_of_injective base_injective)
-    (inner_card.ge.trans (mk_le_of_injective (petal_injective d))))
+    (by simpa [inner_card] using (lift_mk_le'.mpr ⟨⟨_, petal_injective d⟩⟩)))
   let a := max #D 𝔠
   have ha : ℵ₀ ≤ a := aleph0_le_continuum.trans (le_max_right _ _)
   let f : Unit ⊕ D ⊕ (D × KInner) → KnasterDowkerBouquet D :=
@@ -219,14 +220,15 @@ theorem card [Nonempty D] : #(KnasterDowkerBouquet D) = max #D 𝔠 := by
     | base x => exact ⟨.inr (.inl x),rfl⟩
     | petal x z => exact ⟨.inr (.inr (x,z)),rfl⟩
   apply (mk_le_of_surjective hf).trans
-  simp only [mk_sum,mk_prod,lift_id,inner_card,mk_unit]
+  simp only [mk_sum,mk_prod,lift_id,inner_card,mk_unit,lift_continuum,lift_one,lift_uzero]
   have hd : #D ≤ a := le_max_left _ _
   have hp := (mul_le_mul' hd (show 𝔠 ≤ a from le_max_right _ _)).trans_eq (mul_eq_self ha)
   exact (add_le_add (one_le_aleph0.trans ha)
     ((add_le_add hd hp).trans_eq (Cardinal.add_eq_self ha))).trans_eq (Cardinal.add_eq_self ha)
 
 /-- Countable collar and apex bases suffice whenever the index space is first countable. -/
-theorem first [FirstCountableTopology D] : FirstCountableTopology (KnasterDowkerBouquet D) := by
+theorem first {D : Type*} [TopologicalSpace D] [FirstCountableTopology D] :
+    FirstCountableTopology (KnasterDowkerBouquet D) := by
   constructor
   intro x
   cases x with

@@ -1120,25 +1120,8 @@ pub fn generate_space_candidates(
                             );
                         }
                     }
-                    for orel in &kb.kb.operator_relations {
-                        if orel.relation != "embeds" || orel.arg_index != 0 {
-                            continue;
-                        }
-                        if let Some(&oi) = kb.op_idx.get(&orel.operator) {
-                            if kb.kb.operators[oi].arity == 1
-                                && tried_ops.insert(orel.operator.as_str())
-                            {
-                                push_cand(
-                                    &mut candidates,
-                                    &mut seen,
-                                    SpaceExpr::Op {
-                                        op: orel.operator.clone(),
-                                        args: vec![sub.clone()],
-                                    },
-                                );
-                            }
-                        }
-                    }
+                    // Always keep `sum(sub, discrete-spaces(2^|sub|))` ahead of the unbounded
+                    // operator-relations loop so candidate truncation cannot drop it.
                     push_cand(
                         &mut candidates,
                         &mut seen,
@@ -1159,6 +1142,25 @@ pub fn generate_space_candidates(
                             ],
                         },
                     );
+                    for orel in &kb.kb.operator_relations {
+                        if orel.relation != "embeds" || orel.arg_index != 0 {
+                            continue;
+                        }
+                        if let Some(&oi) = kb.op_idx.get(&orel.operator) {
+                            if kb.kb.operators[oi].arity == 1
+                                && tried_ops.insert(orel.operator.as_str())
+                            {
+                                push_cand(
+                                    &mut candidates,
+                                    &mut seen,
+                                    SpaceExpr::Op {
+                                        op: orel.operator.clone(),
+                                        args: vec![sub.clone()],
+                                    },
+                                );
+                            }
+                        }
+                    }
                     if let SpaceExpr::Named { id } = sub {
                         for cr in &kb.kb.concrete_relations {
                             if cr.relation == "embeds" && &cr.source == id {

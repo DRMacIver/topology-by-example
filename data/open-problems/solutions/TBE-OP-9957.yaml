@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9957
+resolution: proved
+date: "2026-12-16"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TreeExamples.op9957
+points: 10
+notes: >-
+  In a binary tree with splitting levels tending to one, allow deletion of
+  countably many leaves from open sets. Arcs through common ancestors survive
+  and rational heights below one give a countable dispersion set. Each leaf
+  lies in the closure of the other leaves, but countable sets of leaves are closed.
