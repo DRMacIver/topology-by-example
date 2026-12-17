@@ -221,7 +221,7 @@ theorem oddShift_zero (N : ℕ) : oddShift N 0 = 0 := by
 
 /-- Splicing a prefix `p` (supported on `< N`), an even dyadic tail `a`, and an odd tail `z`
 into `ErdosSpace`. -/
-private def spliceErdos (N M : ℕ) (p : ErdosSpace) (hp : ∀ k ≥ N, ErdosSpace.inclusion p k = 0)
+def spliceErdos (N M : ℕ) (p : ErdosSpace) (hp : ∀ k ≥ N, ErdosSpace.inclusion p k = 0)
     (a : ℕ → Bool) (z : CompleteErdosSpace) : ErdosSpace :=
   ⟨ErdosSpace.inclusion p + evenTail N M a + oddShift N z.val, fun k ↦ by
     change ∃ q : ℚ, ErdosSpace.inclusion p k + evenTailFun N M a k + oddShiftFun N z.val k = (q : ℝ)
@@ -249,7 +249,8 @@ private def spliceErdos (N M : ℕ) (p : ErdosSpace) (hp : ∀ k ≥ N, ErdosSpa
         · exact ⟨0, by rw [h0]; simp⟩
         · exact ⟨(1 / 2 : ℚ) ^ m, by rw [← hm]; push_cast; rfl⟩⟩
 
-private theorem isometry_spliceErdos (N M : ℕ) (p : ErdosSpace)
+/-- `spliceErdos` is an isometry from `CompleteErdosSpace` into `ErdosSpace`. -/
+theorem isometry_spliceErdos (N M : ℕ) (p : ErdosSpace)
     (hp : ∀ k ≥ N, ErdosSpace.inclusion p k = 0) (a : ℕ → Bool) :
     Isometry (spliceErdos N M p hp a) := by
   intro z₁ z₂
@@ -261,7 +262,8 @@ private theorem isometry_spliceErdos (N M : ℕ) (p : ErdosSpace)
     (ErdosSpace.inclusion p + evenTail N M a + oddShift N z₂.val)‖ = ‖z₁.val - z₂.val‖
   rw [add_sub_add_left_eq_sub, oddShift_sub, norm_oddShift]
 
-private theorem spliceErdos_disjoint (N M : ℕ) (p : ErdosSpace)
+/-- Distinct even-tail selectors produce disjoint `spliceErdos` ranges. -/
+theorem spliceErdos_disjoint (N M : ℕ) (p : ErdosSpace)
     (hp : ∀ k ≥ N, ErdosSpace.inclusion p k = 0) {a₁ a₂ : ℕ → Bool} (hne : a₁ ≠ a₂)
     (z₁ z₂ : CompleteErdosSpace) :
     spliceErdos N M p hp a₁ z₁ ≠ spliceErdos N M p hp a₂ z₂ := by
@@ -491,7 +493,8 @@ theorem completeErdos_slice_no_bounded_clopen {S : Set CompleteErdosSpace} (hS :
 
 /-! ### Nonempty open sets are uncountable -/
 
-private theorem erdos_open_uncountable (U : Set ErdosSpace) (hU : IsOpen U) (hne : U.Nonempty) :
+/-- Every nonempty open subset of `ErdosSpace` is uncountable. -/
+theorem erdos_open_uncountable (U : Set ErdosSpace) (hU : IsOpen U) (hne : U.Nonempty) :
     ¬ U.Countable := by
   intro hcnt
   obtain ⟨x₀, hx₀⟩ := hne

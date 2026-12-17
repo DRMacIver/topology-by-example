@@ -753,8 +753,8 @@ theorem isMeagre_univ
 
 /-- Helper: every closed-and-open set `A` in `Space B ℬ f` has an open set `W ⊆ B` and countable
 `T ⊆ C` such that `x ∈ A ↔ proj x ∈ W` whenever `f (proj x) ∉ T`. -/
-private theorem isClopen_open_factor [SecondCountableTopology B]
-    {A : Set (Space B ℬ f)} (hA : IsClopen A) :
+private theorem isOpen_isLindelof_factor
+    {A : Set (Space B ℬ f)} (hA_open : IsOpen A) (hA_lind : IsLindelof A) :
     ∃ (T : Set C), T.Countable ∧ ∃ (W : Set B), IsOpen W ∧
       ∀ x : Space B ℬ f, f (proj ℬ f x) ∉ T → (x ∈ A → proj ℬ f x ∈ W) ∧
         (proj ℬ f x ∈ W → x ∈ A) := by
@@ -762,7 +762,7 @@ private theorem isClopen_open_factor [SecondCountableTopology B]
   have hbas : ∀ x : A, ∃ (U : Set B) (F : Finset (OmegaOne × ℝ)), IsOpen U ∧ proj ℬ f x.val ∈ U ∧
       {y : Space B ℬ f | proj ℬ f y ∈ U ∧
         ∀ p ∈ F, y.val.2 p.1 p.2 = x.val.val.2 p.1 p.2} ⊆ A :=
-    fun x ↦ exists_basic_nhds ℬ f hA.isOpen x.property
+    fun x ↦ exists_basic_nhds ℬ f hA_open x.property
   choose U F hU hxU hsub using hbas
   let V (x : A) : Set (Space B ℬ f) :=
     {y | proj ℬ f y ∈ U x ∧ ∀ p ∈ F x, y.val.2 p.1 p.2 = x.val.val.2 p.1 p.2}
@@ -776,9 +776,8 @@ private theorem isClopen_open_factor [SecondCountableTopology B]
           ((continuous_coord p.1 p.2).comp (continuous_snd.comp continuous_subtypeVal))
     convert h1.inter h2 using 1
     ext y; simp [V]
-  have hAlind : IsLindelof A := hA.isClosed.isLindelof
   have hcov : A ⊆ ⋃ x : A, V x := fun y hy ↦ mem_iUnion.mpr ⟨⟨y, hy⟩, hxU ⟨y, hy⟩, fun _ _ ↦ rfl⟩
-  obtain ⟨S, hScnt, hScov⟩ := hAlind.elim_countable_subcover V hV_open hcov
+  obtain ⟨S, hScnt, hScov⟩ := hA_lind.elim_countable_subcover V hV_open hcov
   let T : Set C := ⋃ x ∈ S, splitSet ℬ (F x)
   have hTcnt : T.Countable := hScnt.biUnion fun x _ ↦ splitSet_countable ℬ (F x)
   let W : Set B := ⋃ x ∈ S, {b : B | b ∈ U x ∧
@@ -818,8 +817,9 @@ theorem clopen_factors_off_countable [SecondCountableTopology B]
       ∃ (W : Set {b : B // f b ∉ T}), IsClopen W ∧
         ∀ (x : Space B ℬ f) (hx : f (proj ℬ f x) ∉ T),
           x ∈ A ↔ (⟨proj ℬ f x, hx⟩ : {b : B // f b ∉ T}) ∈ W := by
-  obtain ⟨T₁, hT₁, W₁, hW₁, h1⟩ := isClopen_open_factor ℬ f hA
-  obtain ⟨T₂, hT₂, W₂, hW₂, h2⟩ := isClopen_open_factor ℬ f hA.compl
+  obtain ⟨T₁, hT₁, W₁, hW₁, h1⟩ := isOpen_isLindelof_factor ℬ f hA.isOpen hA.isClosed.isLindelof
+  obtain ⟨T₂, hT₂, W₂, hW₂, h2⟩ :=
+    isOpen_isLindelof_factor ℬ f hA.compl.isOpen hA.compl.isClosed.isLindelof
   let T : Set C := T₁ ∪ T₂
   have hT : T.Countable := hT₁.union hT₂
   let W : Set {b : B // f b ∉ T} := {b | b.val ∈ W₁}
@@ -843,6 +843,51 @@ theorem clopen_factors_off_countable [SecondCountableTopology B]
     exact hW₂.preimage continuous_subtypeVal
   refine ⟨T, hT, W, ⟨hW_closed, hW_open⟩, fun x hx ↦ ?_⟩
   have hx1 : f (proj ℬ f x) ∉ T₁ := fun h ↦ hx (Or.inl h)
+  exact ⟨(h1 x hx1).1, (h1 x hx1).2⟩
+
+/-- Every relatively clopen subset of a Lindelöf open preimage `(proj ℬ f) ⁻¹' O` pulls back from
+a clopen subset of `{b : B // b ∈ O ∧ f b ∉ T}` for a countable set `T ⊆ C`. -/
+theorem relClopen_factors_off_countable
+    (hfin : ∀ c : C, (f ⁻¹' {c}).Finite)
+    (hunc : ∀ U : Set B, IsOpen U → U.Nonempty → ¬ U.Countable)
+    {O : Set B} (hO_lind : IsLindelof (proj ℬ f ⁻¹' O))
+    {A : Set (Space B ℬ f)} (hA_sub : A ⊆ proj ℬ f ⁻¹' O)
+    (hA_open : IsOpen A) (hA_compl_open : IsOpen (proj ℬ f ⁻¹' O \ A)) :
+    ∃ (T : Set C), T.Countable ∧
+      ∃ (W : Set {b : B // b ∈ O ∧ f b ∉ T}), IsClopen W ∧
+        ∀ (x : Space B ℬ f) (hxO : proj ℬ f x ∈ O) (hxT : f (proj ℬ f x) ∉ T),
+          x ∈ A ↔ (⟨proj ℬ f x, hxO, hxT⟩ : {b : B // b ∈ O ∧ f b ∉ T}) ∈ W := by
+  have hA_eq : A = proj ℬ f ⁻¹' O \ (proj ℬ f ⁻¹' O \ A) := by
+    ext x; constructor
+    · intro hx; exact ⟨hA_sub hx, fun h ↦ h.2 hx⟩
+    · rintro ⟨hxO, hnot⟩; by_contra hxA; exact hnot ⟨hxO, hxA⟩
+  have hA_lind : IsLindelof A := hA_eq ▸ hO_lind.diff hA_compl_open
+  have hB_lind : IsLindelof (proj ℬ f ⁻¹' O \ A) := hO_lind.diff hA_open
+  obtain ⟨T₁, hT₁, W₁, hW₁, h1⟩ := isOpen_isLindelof_factor ℬ f hA_open hA_lind
+  obtain ⟨T₂, hT₂, W₂, hW₂, h2⟩ := isOpen_isLindelof_factor ℬ f hA_compl_open hB_lind
+  let T : Set C := T₁ ∪ T₂
+  have hT : T.Countable := hT₁.union hT₂
+  let W : Set {b : B // b ∈ O ∧ f b ∉ T} := {b | b.val ∈ W₁}
+  have hW_open : IsOpen W := hW₁.preimage continuous_subtypeVal
+  have hW_compl : Wᶜ = {b : {b : B // b ∈ O ∧ f b ∉ T} | b.val ∈ W₂} := by
+    ext ⟨b, hbO, hbT⟩
+    have hb1 : f b ∉ T₁ := fun h ↦ hbT (Or.inl h)
+    have hb2 : f b ∉ T₂ := fun h ↦ hbT (Or.inr h)
+    simp only [W, mem_compl_iff]
+    obtain ⟨x, rfl⟩ := proj_surjective ℬ f hfin hunc b
+    have hiff1 := h1 x hb1
+    have hiff2 := h2 x hb2
+    constructor
+    · intro hnot
+      have hx : x ∉ A := fun h ↦ hnot (hiff1.1 h)
+      exact hiff2.1 ⟨hbO, hx⟩
+    · intro hw2 hw1
+      exact (hiff2.2 hw2).2 (hiff1.2 hw1)
+  have hW_closed : IsClosed W := by
+    rw [← isOpen_compl_iff, hW_compl]
+    exact hW₂.preimage continuous_subtypeVal
+  refine ⟨T, hT, W, ⟨hW_closed, hW_open⟩, fun x _ hxT ↦ ?_⟩
+  have hx1 : f (proj ℬ f x) ∉ T₁ := fun h ↦ hxT (Or.inl h)
   exact ⟨(h1 x hx1).1, (h1 x hx1).2⟩
 
 open Classical in

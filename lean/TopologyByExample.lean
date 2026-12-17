@@ -434,6 +434,8 @@ public import TopologyByExample.Spaces.SplitIter
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.TallFortRigid
+public import TopologyByExample.Spaces.TameDispersion
+public import TopologyByExample.Spaces.TameDispersionGraph
 public import TopologyByExample.Spaces.ThinBridgeTree
 public import TopologyByExample.Spaces.ThinRim
 public import TopologyByExample.Spaces.Torus

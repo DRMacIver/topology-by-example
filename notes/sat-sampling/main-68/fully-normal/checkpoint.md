@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,983 |
+| Unconditional witness | 6,988 |
 | Excluded in ZFC | 1,121 |
 | Excluded under a consistency assumption | 412 |
 | Assigned to a declared open problem | 1,112 |
-| Unresolved | 315 |
+| Unresolved | 310 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 315
+## Progress from 784 to 310
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -380,6 +380,30 @@ the PFA cases retain the stronger consistency assumption described in the README
       7763, 7815, 7817, 7961, 7963, 7965, 7967, 8027, 8029, 8031, 8033`). Full ledger replay
       passes: `6983 witnessed, 1533 excluded, 1112 open, 315 remaining`
       (`227 direct, 88 conditional, 0 cyclic`).
+21. **Batch 5C-5: tame-ball dispersion extension and iterated tame dispersion graph (`TameDispersion`, `TameDispersionGraph`; `315 → 310`).**
+    - Generalised `SplitIter.relClopen_factors_off_countable` for Lindelöf open preimages and
+      formalised [TameDispersion](../../../../lean/TopologyByExample/Spaces/TameDispersion.lean),
+      a one-point extension of `ErdosSplit.Erdos` using locally finite summable-radius families of
+      closed $\ell^2$-balls with uniform fattening factor $r > 1$, proving regularity, Lindelöfness,
+      paracompactness, normality, separability, sequential discreteness, $\beta\mathbb{N}$-containment,
+      $|X| \le 2^{\mathfrak{c}}$, meagreness, and connectedness of every basic open neighbourhood of
+      $\infty$ (`isPreconnected_basicNhds`) via dyadic-weight prefix avoidance, $\ell^2$-Pythagoras,
+      and radial measure avoidance.
+    - Formalised [TameDispersionGraph](../../../../lean/TopologyByExample/Spaces/TameDispersionGraph.lean),
+      iterating countable dense-graph edge attachments with edge model `WedgeAt TameDispersion.Space
+      TameDispersion.Space` $\omega$ times under the direct-limit topology, proving normality
+      (inductive Tietze extension), Lindelöfness, paracompactness, separability, connectedness,
+      local connectedness (connected tube towers), sequential discreteness, total separatedness off
+      a countable dispersion set (lifting disjoint open separations across every stage), meagreness,
+      and $\beta\mathbb{N}$-containment.
+    - Registered [tame-dispersion-graph](../../../../content/spaces/tame-dispersion-graph/index.md).
+      `lake build --wfail TopologyByExample`, `runLinter` on `SplitIter`, `ErdosSplit`,
+      `TameDispersion`, and `TameDispersionGraph`, `topology_by_example.catalogue spaces`
+      (16,808 claims, 0 failures), `content check`, and `tools/check_no_wip_imports.py` all pass.
+    - Harvesting witnessed **5** rows (`315 → 310`): `3198` (`tame-dispersion-graph`) and its four
+      disconnected sums `77, 2199, 2672, 2683`. Full ledger replay passes:
+      `6988 witnessed, 1533 excluded, 1112 open, 310 remaining`
+      (`224 direct, 86 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 

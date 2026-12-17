@@ -76,7 +76,7 @@ row,witness,exclusion
 74,"sum(discrete-supercontinuum, dieudonne-plank)",
 75,"sum(discrete-supercontinuum, wedge(dense-graph(stone-cech-naturals), wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 76,"sum(discrete-supercontinuum, pathless-graph(stone-cech-naturals))",
-77,,
+77,"sum(tame-dispersion-graph, discrete-supercontinuum)",
 78,"sum(sum(cantor-cube-two-to-c, circle), discrete-reals)",
 79,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-reals), cantor-cube-two-to-c)",
 80,"sum(cantor-cube-two-to-c, discrete-reals)",
@@ -2198,7 +2198,7 @@ row,witness,exclusion
 2196,"sum(discrete-power-set-reals, dieudonne-plank)",
 2197,"sum(discrete-reals, wedge(dense-graph(stone-cech-naturals), wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
 2198,"sum(discrete-reals, pathless-graph(stone-cech-naturals))",
-2199,,
+2199,"sum(tame-dispersion-graph, discrete-ordinal-limit-successors)",
 2200,"sum(sum(discrete-reals, stone-cech-naturals), circle)",
 2201,"sum(sum(discrete-reals, stone-cech-naturals), punctured-arcless-comb)",
 2202,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
@@ -2671,7 +2671,7 @@ row,witness,exclusion
 2669,"sum(rational-cross(wedge(dense-graph(stone-cech-naturals), sine-continuum-network)), grid-comb)",
 2670,"sum(horizontal-sine-network, pathless-graph(stone-cech-naturals))",
 2671,"sum(network-comb, pathless-graph(stone-cech-naturals))",
-2672,,
+2672,"sum(tame-dispersion-graph, tame-dispersion-graph)",
 2673,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 2674,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2675,"sum(bernstein-sine-network, wedge(dense-graph(stone-cech-naturals), wedge(dense-graph(double-arrow-square), sine-continuum-network)))",
@@ -2682,7 +2682,7 @@ row,witness,exclusion
 2680,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2681,"sum(discrete-three, pathless-graph(stone-cech-naturals))",
 2682,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-2683,,
+2683,"sum(tame-dispersion-graph, discrete-naturals)",
 2684,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2685,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 2686,"sum(measure-algebra-stone-space, real-line)",
@@ -3197,7 +3197,7 @@ row,witness,exclusion
 3195,"wedge(bernstein-sine-network, pathless-graph(stone-cech-naturals))",
 3196,pathless-graph(stone-cech-naturals),
 3197,,locally-connected-pathless-dispersion-nowhere-locally-compact
-3198,,
+3198,tame-dispersion-graph,
 3199,,
 3200,,sequentially-discrete-t2-countable-dispersion-implies-punctiform
 3201,,locally-connected-pathless-dispersion-nowhere-locally-compact
