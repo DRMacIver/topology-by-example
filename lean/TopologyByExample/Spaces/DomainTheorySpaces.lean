@@ -49,7 +49,8 @@ namespace TopologyByExample
 private theorem isSaturated_of_t1Space {X : Type*} [TopologicalSpace X] [T1Space X] (S : Set X) :
     IsSaturated S :=
   isSaturated_iff_forall_specLE.2 fun a ha b hab ↦ by
-    have hEq : a = b := by simpa [SpecLE] using hab
+    have hEq : a = b := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+        IsClosed.closure_eq, mem_singleton_iff] using hab
     exact hEq ▸ ha
 
 private theorem not_kcSpace_of_not_t1Space {X : Type*} [TopologicalSpace X] (h : ¬T1Space X) :
@@ -104,7 +105,7 @@ instance : TopologicalSpace NatUpperSpace where
       · exact Or.inl (inter_empty _)
       · refine Or.inr ⟨max m n, ?_⟩
         ext x
-        simp [max_le_iff]
+        simp only [mem_inter_iff, mem_ofPred_eq, max_le_iff]
   isOpen_sUnion S hS := by
     classical
     by_cases hne : (⋃₀ S).Nonempty
@@ -248,12 +249,13 @@ theorem not_baireSpace : ¬BaireSpace NatUpperSpace := fun hb ↦ by
   have hd := hb.baire_property f hopen hdense
   rw [hinter] at hd
   have : (⟨0⟩ : NatUpperSpace) ∈ closure (∅ : Set NatUpperSpace) := hd ⟨0⟩
-  simp at this
+  simp only [isClosed_empty, IsClosed.closure_eq, mem_empty_iff_false] at this
 
 /-- `NatUpperSpace` is not $T_1$. -/
 theorem not_t1Space : ¬T1Space NatUpperSpace := fun _ ↦ by
   have h01 : SpecLE (⟨0⟩ : NatUpperSpace) ⟨1⟩ := specLE_iff.2 (Nat.zero_le 1)
-  simp [SpecLE] at h01
+  simp only [SpecLE, finite_singleton, Finite.isClosed, IsClosed.closure_eq, mem_singleton_iff,
+      mk.injEq, zero_ne_one] at h01
 
 /-- `NatUpperSpace` is $T_D$. -/
 instance instTDSpace : TDSpace NatUpperSpace := tdSpace_of_alexandrovDiscrete
@@ -337,7 +339,7 @@ instance : TopologicalSpace NatTopScottSpace where
       · refine Or.inr ⟨max m n, ?_⟩
         ext x
         cases hx : x.val with
-        | top => simp [hx]
+        | top => simp only [mem_inter_iff, mem_ofPred_eq, hx, le_top, and_self]
         | coe k =>
           simp only [mem_inter_iff, mem_ofPred_eq, hx]
           exact ⟨fun ⟨h1, h2⟩ ↦ WithTop.coe_le_coe.2 (max_le (WithTop.coe_le_coe.1 h1)
@@ -394,7 +396,7 @@ theorem specLE_iff {x y : NatTopScottSpace} : SpecLE x y ↔ x.val ≤ y.val := 
       | coe k =>
         have hmem : y ∈ {z : NatTopScottSpace | (k : WithTop ℕ) ≤ z.val} :=
           h _ (Or.inr ⟨k, rfl⟩) (by simp [hx])
-        simpa [hy] using hmem
+        simpa only [ENat.some_eq_natCast, Nat.cast_le, ge_iff_le, mem_ofPred_eq, hy] using hmem
   · intro hxy U hU hxU
     rcases hU with rfl | ⟨n, rfl⟩
     · exact hxU.elim
@@ -415,7 +417,7 @@ instance instBSpace : BSpace NatTopScottSpace where
     · have hsat : saturation ({⟨(n : WithTop ℕ)⟩} : Set NatTopScottSpace) =
           {z : NatTopScottSpace | (n : WithTop ℕ) ≤ z.val} := by
         ext z
-        simp [saturation_singleton_eq, specLE_iff]
+        simp only [saturation_singleton_eq, specLE_iff, mem_ofPred_eq]
       refine ⟨⟨(n : WithTop ℕ)⟩, show (n : WithTop ℕ) ≤ (n : WithTop ℕ) from le_rfl, ?_, ?_⟩
       · rw [hsat]; exact Or.inr ⟨n, rfl⟩
       · rw [hsat]; exact hx
@@ -432,7 +434,7 @@ instance instDSpace : DSpace NatTopScottSpace where
         let S : Set ℕ := {k : ℕ | (⟨(k : WithTop ℕ)⟩ : NatTopScottSpace) ∈ D}
         have hSfin : S.Finite := (Set.finite_Iic M).subset fun k hk ↦ by
           have := hM ⟨(k : WithTop ℕ)⟩ hk
-          simpa using this
+          simpa only [mem_Iic, ge_iff_le, Nat.cast_le] using this
         have hSne : S.Nonempty := by
           obtain ⟨⟨d⟩, hd⟩ := hDne
           cases d with
@@ -458,7 +460,7 @@ instance instDSpace : DSpace NatTopScottSpace where
             obtain ⟨d, hdD, hdm⟩ := hbdd m
             have hdu : d.val ≤ (m : WithTop ℕ) := by
               have := specLE_iff.1 (hu d hdD)
-              simpa [huval] using this
+              simpa only [ge_iff_le, huval, ENat.some_eq_natCast] using this
             exact (not_lt_of_ge hdu hdm).elim
         · rw [mem_closure_iff]
           rintro U (rfl | ⟨n, rfl⟩) htopU
@@ -586,7 +588,7 @@ theorem not_zeroDimensionalSpace : ¬ZeroDimensionalSpace NatTopScottSpace := by
     have : (⟨(0 : WithTop ℕ)⟩ : NatTopScottSpace) ∈
         ({x : NatTopScottSpace | (1 : WithTop ℕ) ≤ x.val} : Set NatTopScottSpace) := by
       rw [hEq]; trivial
-    simp at this
+    simp only [mem_ofPred_eq, nonpos_iff_eq_zero, one_ne_zero] at this
 
 end NatTopScottSpace
 
@@ -606,13 +608,13 @@ instance : TopologicalSpace RealScottSpace where
   isOpen_inter s t hs ht := by
     rcases hs with rfl | rfl | ⟨a, rfl⟩
     · exact Or.inl (empty_inter t)
-    · simpa [univ_inter] using ht
+    · simpa only [subset_univ, inf_of_le_right] using ht
     · rcases ht with rfl | rfl | ⟨b, rfl⟩
       · exact Or.inl (inter_empty _)
       · simpa [inter_univ] using Or.inr (Or.inr ⟨a, rfl⟩)
       · refine Or.inr (Or.inr ⟨max a b, ?_⟩)
         ext x
-        simp [max_lt_iff]
+        simp only [mem_inter_iff, mem_ofPred_eq, max_lt_iff]
   isOpen_sUnion S hS := by
     by_cases huniv : univ ∈ S
     · exact Or.inr (Or.inl (univ_subset_iff.1 (subset_sUnion_of_mem huniv)))
@@ -829,7 +831,7 @@ theorem not_dSpace : ¬DSpace RealScottSpace := fun h ↦ by
 theorem not_bSpace : ¬BSpace RealScottSpace := fun h ↦ by
   obtain ⟨y, _, hopen, _⟩ := h.exists_open_saturation univ isOpen_univ ⟨0⟩ trivial
   have hsat : saturation ({y} : Set RealScottSpace) = {z | y.val ≤ z.val} := by
-    ext z; simp [saturation_singleton_eq, specLE_iff]
+    ext z; simp only [saturation_singleton_eq, specLE_iff, mem_ofPred_eq]
   rw [hsat] at hopen
   rcases hopen with hEq | hEq | ⟨a, hEq⟩
   · have : y ∈ (∅ : Set RealScottSpace) := hEq ▸ show y.val ≤ y.val from le_rfl
@@ -905,7 +907,7 @@ theorem not_baireSpace : ¬BaireSpace RealScottSpace := fun hb ↦ by
   have hd := hb.baire_property f hopen hdense
   rw [hinter] at hd
   have : (⟨0⟩ : RealScottSpace) ∈ closure (∅ : Set RealScottSpace) := hd ⟨0⟩
-  simp at this
+  simp only [isClosed_empty, IsClosed.closure_eq, mem_empty_iff_false] at this
 
 /-- `RealScottSpace` is not $T_1$. -/
 theorem not_t1Space : ¬T1Space RealScottSpace := fun _ ↦ not_tdSpace tdSpace_of_t1Space
@@ -966,13 +968,13 @@ instance : TopologicalSpace UnitIntervalScottSpace where
   isOpen_inter s t hs ht := by
     rcases hs with rfl | rfl | ⟨a, rfl⟩
     · exact Or.inl (empty_inter t)
-    · simpa [univ_inter] using ht
+    · simpa only [subset_univ, inf_of_le_right] using ht
     · rcases ht with rfl | rfl | ⟨b, rfl⟩
       · exact Or.inl (inter_empty _)
       · simpa [inter_univ] using Or.inr (Or.inr ⟨a, rfl⟩)
       · refine Or.inr (Or.inr ⟨max a b, ?_⟩)
         ext x
-        simp [max_lt_iff]
+        simp only [mem_inter_iff, mem_ofPred_eq, max_lt_iff]
   isOpen_sUnion S hS := by
     by_cases huniv : univ ∈ S
     · exact Or.inr (Or.inl (univ_subset_iff.1 (subset_sUnion_of_mem huniv)))
@@ -1172,7 +1174,7 @@ theorem not_bSpace : ¬BSpace UnitIntervalScottSpace := fun h ↦ by
     h.exists_open_saturation U (Or.inr (Or.inr ⟨0, rfl⟩)) one (show (0 : ℝ) < 1 from zero_lt_one)
   have hy0 : (0 : ℝ) < y.val.val := hyU
   have hsat : saturation ({y} : Set UnitIntervalScottSpace) = {z | y.val.val ≤ z.val.val} := by
-    ext z; simp [saturation_singleton_eq, specLE_iff]
+    ext z; simp only [saturation_singleton_eq, specLE_iff, Subtype.coe_le_coe, mem_ofPred_eq]
   rw [hsat] at hopen
   rcases hopen with hEq | hEq | ⟨a, hEq⟩
   · have : y ∈ (∅ : Set UnitIntervalScottSpace) := hEq ▸ show y.val.val ≤ y.val.val from le_rfl
@@ -1312,7 +1314,7 @@ instance : TopologicalSpace OmegaOneSuccScottSpace where
   isOpen_inter s t hs ht := by
     rcases hs with rfl | rfl | ⟨a, rfl⟩
     · exact Or.inl (empty_inter t)
-    · simpa [univ_inter] using ht
+    · simpa only [subset_univ, inf_of_le_right] using ht
     · rcases ht with rfl | rfl | ⟨b, rfl⟩
       · exact Or.inl (inter_empty _)
       · simpa [inter_univ] using Or.inr (Or.inr ⟨a, rfl⟩)
@@ -1401,7 +1403,7 @@ instance instBSpace : BSpace OmegaOneSuccScottSpace where
         ext z
         simp only [saturation_singleton_eq, mem_ofPred_eq, specLE_iff, y]
         cases hz : z.val with
-        | top => simp
+        | top => simp only [le_top, WithTop.coe_lt_top]
         | coe c =>
           simp only [WithTop.coe_le_coe, WithTop.coe_lt_coe]
           exact Order.succ_le_iff
@@ -1442,7 +1444,7 @@ instance instDSpace : DSpace OmegaOneSuccScottSpace where
             rw [WithTop.coe_le_coe]
             refine csSup_le hAne fun a haA ↦ ?_
             have := specLE_iff.1 (hu ⟨(a : WithTop OmegaOne)⟩ haA)
-            simpa [huval] using this
+            simpa only [ge_iff_le, huval, WithTop.coe_le_coe] using this
         · rw [mem_closure_iff]
           rintro U (rfl | rfl | ⟨b, rfl⟩) hsU
           · exact hsU.elim
@@ -1460,7 +1462,7 @@ instance instDSpace : DSpace OmegaOneSuccScottSpace where
             apply hbdd
             refine ⟨c, fun a haA ↦ ?_⟩
             have := specLE_iff.1 (hu ⟨(a : WithTop OmegaOne)⟩ haA)
-            simpa [huval] using this
+            simpa only [ge_iff_le, huval, WithTop.coe_le_coe] using this
         · rw [mem_closure_iff]
           rintro U (rfl | rfl | ⟨b, rfl⟩) htopU
           · exact htopU.elim
@@ -1662,7 +1664,7 @@ theorem specLE_iff {A B : PowerNatScottSpace} : SpecLE A B ↔ A.val ⊆ B.val :
   · intro h n hnA
     have hmem := h {C | (({n} : Finset ℕ) : Set ℕ) ⊆ C.val} (isOpen_finset_upper {n})
       (by simpa using hnA)
-    simpa using hmem
+    simpa only [Finset.coe_singleton, singleton_subset_iff, mem_ofPred_eq] using hmem
   · intro hAB U hU hAU
     obtain ⟨F, hFA, hFU⟩ := hU A hAU
     exact hFU B (hFA.trans hAB)
@@ -1681,7 +1683,7 @@ instance instBSpace : BSpace PowerNatScottSpace where
     have hsat : saturation ({⟨(F : Set ℕ)⟩} : Set PowerNatScottSpace) =
         {B : PowerNatScottSpace | (F : Set ℕ) ⊆ B.val} := by
       ext B
-      simp [saturation_singleton_eq, specLE_iff]
+      simp only [saturation_singleton_eq, specLE_iff, mem_ofPred_eq]
     refine ⟨⟨(F : Set ℕ)⟩, hFU ⟨(F : Set ℕ)⟩ Subset.rfl, ?_, ?_⟩
     · rw [hsat]; exact isOpen_finset_upper F
     · rw [hsat]; exact hFA
@@ -1720,7 +1722,7 @@ instance instCompactSpace : CompactSpace PowerNatScottSpace where
   isCompact_univ := by
     have hsat : saturation ({⟨∅⟩} : Set PowerNatScottSpace) = univ := by
       ext B
-      simp [saturation_singleton_eq, specLE_iff]
+      simp only [saturation_singleton_eq, specLE_iff, empty_subset, ofPred_true, mem_univ]
     rw [← hsat]
     exact isCompact_saturation_singleton (⟨∅⟩ : PowerNatScottSpace)
 
@@ -1756,7 +1758,7 @@ instance instCoherentSpace : CoherentSpace PowerNatScottSpace where
       have hopen_sing : ∀ n : ℕ, IsOpen {C : PowerNatScottSpace | n ∈ C.val} := fun n ↦ by
         convert isOpen_finset_upper {n} using 1
         ext C
-        simp
+        simp only [mem_ofPred_eq, Finset.coe_singleton, singleton_subset_iff]
       obtain ⟨Fset, hFsub, hFfin, hFcov⟩ :=
         hK.elim_finite_subcover_image (fun n _ ↦ hopen_sing n) hcov
       let F : Finset ℕ := hFfin.toFinset
@@ -1781,7 +1783,7 @@ instance instCoherentSpace : CoherentSpace PowerNatScottSpace where
       classical
       refine ⟨fun n ↦ decide (n ∈ A.val), ?_⟩
       ext n
-      simp [ofFun]
+      simp only [decide_eq_true_eq, ofPred_mem_eq, ofFun]
     rw [← hsurj.image_preimage (K₁ ∩ K₂)]
     exact hcomp_pre.image hcont
 
@@ -1887,7 +1889,8 @@ theorem not_zeroDimensionalSpace : ¬ZeroDimensionalSpace PowerNatScottSpace := 
     have : (⟨∅⟩ : PowerNatScottSpace) ∈
         ({B : PowerNatScottSpace | (({0} : Finset ℕ) : Set ℕ) ⊆ B.val} :
           Set PowerNatScottSpace) := by rw [hEq]; trivial
-    simp at this
+    simp only [Finset.coe_singleton, singleton_subset_iff, mem_ofPred_eq,
+        mem_empty_iff_false] at this
 
 end PowerNatScottSpace
 
@@ -2232,8 +2235,8 @@ private theorem ι₂_injective : Function.Injective ι₂ := by
   simp only [ι₂] at h
   by_cases hf : f = zeroSeq <;> by_cases hg : g = zeroSeq
   · exact hf.trans hg.symm
-  · simp [hf, hg] at h
-  · simp [hf, hg] at h
+  · simp only [hf, ↓reduceIte, hg, mk.injEq, reduceCtorEq] at h
+  · simp only [hf, ↓reduceIte, hg, mk.injEq, reduceCtorEq] at h
   · simp only [hf, hg, ↓reduceIte] at h
     exact Option.some_injective _ (congrArg val h)
 
@@ -2268,8 +2271,9 @@ theorem isOpenMap_ι₁ : IsOpenMap ι₁ := by
     ext f
     simp only [mem_preimage, mem_image, Set.mem_sdiff, mem_singleton_iff, ι₁, ι₂]
     by_cases hf : f = zeroSeq
-    · simp [hf]
-    · simp [hf]
+    · simp only [hf, ↓reduceIte, mk.injEq, reduceCtorEq, and_false, exists_const, not_true_eq_false]
+    · simp only [hf, ↓reduceIte, mk.injEq, Option.some.injEq, exists_eq_right, not_false_eq_true,
+        and_true]
   rw [hpre]
   exact hV.sdiff isClosed_singleton
 
@@ -2287,13 +2291,13 @@ theorem isOpenMap_ι₂ : IsOpenMap ι₂ := by
       simp only [not_true_eq_false, and_false, iff_false, not_exists, not_and]
       intro g _
       by_cases hg : g = zeroSeq
-      · simp [hg]
+      · simp only [hg, ↓reduceIte, mk.injEq, reduceCtorEq, not_false_eq_true]
       · intro hEq
         simp only [hg, ↓reduceIte, CantorTwoOriginsSpace.mk.injEq, Option.some.injEq] at hEq
     · constructor
       · rintro ⟨g, hgV, hEq⟩
         by_cases hg : g = zeroSeq
-        · simp [hg] at hEq
+        · simp only [hg, ↓reduceIte, mk.injEq, reduceCtorEq] at hEq
         · simp only [hg, ↓reduceIte, CantorTwoOriginsSpace.mk.injEq, Option.some.injEq] at hEq
           exact ⟨hEq ▸ hgV, hf⟩
       · rintro ⟨hfV, _⟩
@@ -2328,13 +2332,13 @@ private theorem exists_ne_zeroSeq_mem {V : Set (ℕ → Bool)} (hV : IsOpen V) (
   let f : ℕ → Bool := fun n ↦ decide (n = k)
   have hf_ne : f ≠ zeroSeq := fun hEq ↦ by
     have : f k = zeroSeq k := congrFun hEq k
-    simp [f, zeroSeq] at this
+    simp only [decide_true, zeroSeq, Bool.true_eq_false, f] at this
   have hf_mem : f ∈ V := by
     apply hsub
     intro i hi
     have hiF : i ∈ hIfin.toFinset := hIfin.mem_toFinset.2 hi
     have hik : i ≠ k := Nat.ne_of_lt (Nat.lt_succ_of_le (Finset.le_sup (f := id) hiF))
-    have hfi : f i = zeroSeq i := by simp [f, zeroSeq, hik]
+    have hfi : f i = zeroSeq i := by simp only [hik, decide_false, zeroSeq, f]
     rw [hfi]
     exact mem_of_mem_nhds (ht i)
   exact ⟨f, hf_mem, hf_ne⟩
@@ -2451,12 +2455,12 @@ private theorem not_disjoint_open_origins {U V : Set CantorTwoOriginsSpace}
   have h0U : zeroSeq ∈ ι₁ ⁻¹' U := h1
   have h0V : zeroSeq ∈ ι₂ ⁻¹' V := by
     change ι₂ zeroSeq ∈ V
-    simpa [ι₂] using h2
+    simpa only [ι₂, ↓reduceIte] using h2
   obtain ⟨f, ⟨hfU, hfV⟩, hf_ne⟩ := exists_ne_zeroSeq_mem (hU.1.inter hV.2) ⟨h0U, h0V⟩
   have hf_in_U : (⟨some f⟩ : CantorTwoOriginsSpace) ∈ U := hfU
   have hf_in_V : (⟨some f⟩ : CantorTwoOriginsSpace) ∈ V := by
     have : ι₂ f ∈ V := hfV
-    simpa [ι₂, hf_ne] using this
+    simpa only [ι₂, hf_ne, ↓reduceIte] using this
   exact Set.disjoint_left.1 hdisj hf_in_U hf_in_V
 
 /-- `CantorTwoOriginsSpace` is not Hausdorff. -/
@@ -2490,7 +2494,7 @@ theorem not_coherentSpace : ¬CoherentSpace CantorTwoOriginsSpace := fun h ↦ b
     constructor
     · rintro ⟨_, g, hg⟩ rfl
       by_cases hgz : g = zeroSeq
-      · simp [ι₁, ι₂, hgz] at hg
+      · simp only [ι₂, hgz, ↓reduceIte, ι₁, mk.injEq, reduceCtorEq] at hg
       · simp only [ι₁, ι₂, hgz, ↓reduceIte, CantorTwoOriginsSpace.mk.injEq, Option.some.injEq] at hg
     · intro hf
       exact ⟨⟨f, rfl⟩, ⟨f, by simp [ι₁, ι₂, hf]⟩⟩
@@ -2500,7 +2504,7 @@ theorem not_coherentSpace : ¬CoherentSpace CantorTwoOriginsSpace := fun h ↦ b
       (inter_subset_left.trans Subset.rfl)
   have hcl : IsClosed ({zeroSeq}ᶜ : Set (ℕ → Bool)) := hsub_comp.isClosed
   have hopen0 : IsOpen ({zeroSeq} : Set (ℕ → Bool)) := by
-    simpa [compl_compl] using hcl.isOpen_compl
+    simpa only [compl_compl] using hcl.isOpen_compl
   obtain ⟨f, hf, hf_ne⟩ := exists_ne_zeroSeq_mem hopen0 rfl
   exact hf_ne (mem_singleton_iff.1 hf)
 
@@ -2521,7 +2525,7 @@ private theorem not_isOpen_singleton_origin :
   have hopen0 : IsOpen ({zeroSeq} : Set (ℕ → Bool)) := by
     have hpre : ι₁ ⁻¹' ({⟨some zeroSeq⟩} : Set CantorTwoOriginsSpace) = {zeroSeq} := by
       ext f
-      simp [ι₁]
+      simp only [mem_preimage, ι₁, mem_singleton_iff, mk.injEq, Option.some.injEq]
     rw [← hpre]
     exact h.1
   obtain ⟨f, hf, hf_ne⟩ := exists_ne_zeroSeq_mem hopen0 rfl
@@ -2608,7 +2612,7 @@ def branch (f : ℕ → Bool) : Set AlmostDisjointNoetherianNat :=
 private theorem branch_infinite (f : ℕ → Bool) : (branch f).Infinite := by
   refine Set.infinite_range_of_injective fun m n hEq ↦ ?_
   have hlen := congrArg (fun x : AlmostDisjointNoetherianNat ↦ x.val.length) hEq
-  simpa using hlen
+  simpa only [List.length_ofFn] using hlen
 
 private theorem branch_inter_finite {f g : ℕ → Bool} (hfg : f ≠ g) :
     (branch f ∩ branch g).Finite := by
@@ -2622,13 +2626,13 @@ private theorem branch_inter_finite {f g : ℕ → Bool} (hfg : f ≠ g) :
   rintro x ⟨⟨m, rfl⟩, ⟨n, hn⟩⟩
   have hlen : n = m := by
     have := congrArg (fun z : AlmostDisjointNoetherianNat ↦ z.val.length) hn
-    simpa using this
+    simpa only [List.length_ofFn] using this
   subst hlen
   have hnk : n ≤ k := by
     by_contra hlt
     push Not at hlt
     have hget := congrArg (fun z : AlmostDisjointNoetherianNat ↦ z.val[k]?) hn
-    simp [hlt] at hget
+    simp only [List.length_ofFn, hlt, getElem?_pos, List.getElem_ofFn, Option.some.injEq] at hget
     exact hk hget.symm
   exact ⟨n, hnk, rfl⟩
 
@@ -2760,7 +2764,7 @@ instance : TopologicalSpace AlmostDisjointNoetherianNat where
     have hmem : ∀ C ∈ (compl '' S), IsClosedPred C := by
       rintro _ ⟨U, hUS, rfl⟩
       exact hS U hUS
-    simpa [sInter_image] using (sInter_closedPred_finite_sub hmem).1
+    simpa only [sInter_image] using (sInter_closedPred_finite_sub hmem).1
 
 /-- `AlmostDisjointNoetherianNat` is nonempty. -/
 instance instNonempty : Nonempty AlmostDisjointNoetherianNat := ⟨⟨[]⟩⟩
@@ -2818,7 +2822,7 @@ theorem not_finite : ¬Finite AlmostDisjointNoetherianNat := by
   exact Infinite.of_injective
     (fun n : ℕ ↦ (⟨List.replicate n false⟩ : AlmostDisjointNoetherianNat)) fun m n hEq ↦ by
       have hlen := congrArg (fun x : AlmostDisjointNoetherianNat ↦ x.val.length) hEq
-      simpa using hlen
+      simpa only [List.length_replicate] using hlen
 
 /-- `AlmostDisjointNoetherianNat` is not well-filtered (cofinite sets form a filtered family of
 compact saturated sets with empty intersection). -/
@@ -2837,7 +2841,7 @@ theorem not_wellFilteredSpace : ¬WellFilteredSpace AlmostDisjointNoetherianNat 
   have hKeq : K = ∅ := subset_empty_iff.1 hKempty
   have huniv_fin : (univ : Set AlmostDisjointNoetherianNat).Finite := by
     have : Kᶜ.Finite := hK𝒦
-    simpa [hKeq] using this
+    simpa only [hKeq, compl_empty] using this
   exact not_finite (Set.finite_univ_iff.1 huniv_fin)
 
 /-- `AlmostDisjointNoetherianNat` is not sober. -/
@@ -2883,7 +2887,9 @@ theorem not_firstCountableTopology :
       simpa [x₁] using this
     subst hlen
     have hhead := congrArg (fun z : AlmostDisjointNoetherianNat ↦ z.val[0]?) hn
-    simp [x₁, hg0] at hhead
+    simp only [Fin.val_eq_zero, hg0, List.ofFn_succ, List.ofFn_zero, List.length_cons,
+        List.length_nil, zero_add, Order.lt_one_iff, getElem?_pos, List.getElem_cons_zero,
+        Option.some.injEq, Bool.false_eq_true, x₁] at hhead
   have hWnhds : (branch g)ᶜ ∈ 𝓝 x₁ := hbranch_cl.isOpen_compl.mem_nhds hx₁_not
   obtain ⟨n, hn⟩ := hVbasis.mem_iff.1 hWnhds
   have hg_notSn : g ∉ S n := fun hmem ↦ hg_not (mem_iUnion.2 ⟨n, hmem⟩)
@@ -2972,7 +2978,7 @@ theorem not_zeroDimensionalSpace : ¬ZeroDimensionalSpace AlmostDisjointNoetheri
         obtain ⟨g, hg⟩ := hex
         have hcov : branch g ⊆ (F₁ ∪ F₂) ∪ ⋃ f ∈ (S₁ ∪ S₂), branch f := by
           intro x _
-          have hx : x ∈ C ∪ Cᶜ := by simp
+          have hx : x ∈ C ∪ Cᶜ := by simp only [sup_compl_eq_top, top_eq_univ, mem_univ]
           rcases hx with hxC | hxCc
           · rw [hCeq] at hxC
             rcases hxC with hxF₁ | hxS₁
@@ -3619,7 +3625,7 @@ instance instDSpace : DSpace NonCoherentAlexandrovSpace where
       have hEq : u = ⟨Sum.inr n⟩ := by
         rcases specLE_iff.1 hnu with h | ⟨hL, _⟩
         · exact h.symm
-        · simp at hL
+        · simp only [Sum.isLeft_inr, Bool.false_eq_true] at hL
       exact hEq ▸ hdu
     · obtain ⟨d₀, hd₀D⟩ := hDne
       refine ⟨d₀, ⟨fun d hd ↦ ?_, fun u hu ↦ hu d₀ hd₀D⟩, subset_closure hd₀D⟩
@@ -3627,7 +3633,7 @@ instance instDSpace : DSpace NonCoherentAlexandrovSpace where
       have hu_not_r : ∀ n : ℕ, u ≠ ⟨Sum.inr n⟩ := fun n hEq ↦ hex ⟨n, hEq ▸ huD⟩
       have hu_not_isRight : ¬ u.val.isRight := by
         cases huv : u.val with
-        | inl b => simp
+        | inl b => simp only [Sum.isRight_inl, Bool.false_eq_true, not_false_eq_true]
         | inr n => exact (hu_not_r n (NonCoherentAlexandrovSpace.ext huv)).elim
       have h1 : d₀ = u := (specLE_iff.1 hd₀u).resolve_right fun h ↦ hu_not_isRight h.2
       have h2 : d = u := (specLE_iff.1 hdu).resolve_right fun h ↦ hu_not_isRight h.2
@@ -3677,7 +3683,7 @@ theorem not_coherentSpace : ¬CoherentSpace NonCoherentAlexandrovSpace := fun h 
     subst hx
     rcases hxy with rfl | ⟨hL, _⟩
     · rfl
-    · simp at hL
+    · simp only [Sum.isLeft_inr, Bool.false_eq_true] at hL
   have hcov : K₁ ∩ K₂ ⊆ ⋃ n, U n := by
     rintro ⟨x⟩ ⟨hx1, hx2⟩
     simp only [K₁, K₂, saturation_singleton_eq, mem_ofPred_eq, specLE_iff, ncle] at hx1 hx2
@@ -3686,10 +3692,10 @@ theorem not_coherentSpace : ¬CoherentSpace NonCoherentAlexandrovSpace := fun h 
       cases b
       · rcases hx2 with hEq | ⟨_, hR⟩
         · exact (Bool.false_ne_true (Sum.inl.inj (congrArg val hEq)).symm).elim
-        · simp at hR
+        · simp only [Sum.isRight_inl, Bool.false_eq_true] at hR
       · rcases hx1 with hEq | ⟨_, hR⟩
         · exact (Bool.false_ne_true (Sum.inl.inj (congrArg val hEq))).elim
-        · simp at hR
+        · simp only [Sum.isRight_inl, Bool.false_eq_true] at hR
     | inr n => exact mem_iUnion.2 ⟨n, rfl⟩
   obtain ⟨t, ht⟩ := hcomp.elim_finite_subcover U hUopen hcov
   let m : ℕ := t.sup id + 1
@@ -3712,7 +3718,8 @@ theorem not_noetherianSpace : ¬NoetherianSpace NonCoherentAlexandrovSpace := fu
 theorem not_t1Space : ¬T1Space NonCoherentAlexandrovSpace := fun _ ↦ by
   have hle : SpecLE (⟨Sum.inl false⟩ : NonCoherentAlexandrovSpace) ⟨Sum.inr 0⟩ :=
     specLE_iff.2 (Or.inr ⟨rfl, rfl⟩)
-  simp [SpecLE] at hle
+  simp only [SpecLE, finite_singleton, Finite.isClosed, IsClosed.closure_eq, mem_singleton_iff,
+      mk.injEq, reduceCtorEq] at hle
 
 /-- `NonCoherentAlexandrovSpace` is $T_D$. -/
 instance instTDSpace : TDSpace NonCoherentAlexandrovSpace := tdSpace_of_alexandrovDiscrete
@@ -3798,7 +3805,7 @@ theorem not_zeroDimensionalSpace : ¬ZeroDimensionalSpace NonCoherentAlexandrovS
     rw [saturation_singleton_eq, mem_ofPred_eq, specLE_iff] at hmem
     rcases hmem with h | ⟨_, hR⟩
     · exact Bool.false_ne_true (Sum.inl.inj (congrArg val h))
-    · simp at hR
+    · simp only [Sum.isRight_inl, Bool.false_eq_true] at hR
 
 end NonCoherentAlexandrovSpace
 

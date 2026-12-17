@@ -271,12 +271,12 @@ theorem continuous_y : Continuous y := by
   · by_cases hx : z.x < 1 / 2
     · rw [basic_left h0 hx] at hq
       rcases hq with rfl | ⟨-, hq⟩
-      · simpa
-      · simpa [h0] using hq
+      · simpa only [sub_self, abs_zero]
+      · simpa only [h0, sub_zero] using hq
     · rw [basic_right h0 hx] at hq
       rcases hq with rfl | ⟨-, hq⟩
-      · simpa
-      · simpa [h0] using hq
+      · simpa only [sub_self, abs_zero]
+      · simpa only [h0, sub_zero] using hq
   · by_cases hx : z.x = 1 / 2
     · rw [basic_mid h0 hx] at hq
       exact hq.2.2.2
@@ -503,14 +503,14 @@ theorem not_hasIsolatedPoint : ¬HasIsolatedPoint A := by
     refine ⟨u, ?_, fun hu ↦ ?_⟩
     · rw [h, basic_left (by simp) (by simp)]
       exact .inr ⟨h2, by rw [abs_lt]; constructor <;> linarith [min_le_left ε 1]⟩
-    · rw [hu, h] at h3; simp at h3
+    · rw [hu, h] at h3; simp only [y_mk, lt_self_iff_false] at h3
   · obtain ⟨u, h1, h2, h3, h4, -, -⟩ := hA.exists_pick (a := 3 / 4) (b := 1) (c := 0)
       (d := min ε 1) (by norm_num) (by norm_num) le_rfl le_rfl (lt_min hε one_pos)
       (min_le_right _ _)
     refine ⟨u, ?_, fun hu ↦ ?_⟩
     · rw [h, basic_right (by simp) (by simp; norm_num)]
       exact .inr ⟨h1, by rw [abs_lt]; constructor <;> linarith [min_le_left ε 1]⟩
-    · rw [hu, h] at h3; simp at h3
+    · rw [hu, h] at h3; simp only [y_mk, lt_self_iff_false] at h3
   · by_cases hx : z.val.x = 1 / 2
     · obtain ⟨u, h1, h2, h3, h4, -, hu0⟩ := hA.exists_pick (a := 1 / 4) (b := 1 / 2)
         (c := max 0 (z.val.y - ε)) (d := min 1 (z.val.y + ε)) (by norm_num) (by norm_num)
@@ -567,8 +567,8 @@ theorem not_pseudocompactSpace (hc : A.Countable) : ¬PseudocompactSpace A := by
 /-- The points of a subspace have nonnegative heights. -/
 theorem y_nonneg (z : A) : 0 ≤ z.val.y := by
   rcases hA.mem z.val z.property with h | h | h
-  · simp [h]
-  · simp [h]
+  · simp only [h, y_mk, Std.le_refl]
+  · simp only [h, y_mk, Std.le_refl]
   · exact h.2.2.1.le
 
 omit hA in
@@ -582,25 +582,25 @@ theorem closure_subset_band {S : Set A} {c r : ℝ} (h : ∀ q ∈ S, |q.val.y -
 theorem isClosed_x_le_quarter : IsClosed {q : A | q.val.x ≤ 1 / 4} := by
   rw [← isOpen_compl_iff]
   convert hA.isOpen_lt_x (t := 1 / 4) (by norm_num) (.inr le_rfl) (by norm_num) using 1
-  ext; simp [not_le]
+  ext; simp only [one_div, mem_compl_iff, mem_ofPred_eq, not_le]
 
 /-- The points of `A` with `3/4 ≤ x` form a closed set. -/
 theorem isClosed_le_x_three_quarters : IsClosed {q : A | 3 / 4 ≤ q.val.x} := by
   rw [← isOpen_compl_iff]
   convert hA.isOpen_x_lt (t := 3 / 4) (by norm_num) (.inr le_rfl) (by norm_num) using 1
-  ext; simp [not_le]
+  ext; simp only [mem_compl_iff, mem_ofPred_eq, not_le]
 
 /-- The points of `A` with `1/4 ≤ x` form a closed set. -/
 theorem isClosed_quarter_le_x : IsClosed {q : A | 1 / 4 ≤ q.val.x} := by
   rw [← isOpen_compl_iff]
   convert hA.isOpen_x_lt (t := 1 / 4) le_rfl (.inl (by norm_num)) (by norm_num) using 1
-  ext; simp [not_le]
+  ext; simp only [one_div, mem_compl_iff, mem_ofPred_eq, not_le]
 
 /-- The points of `A` with `x ≤ 3/4` form a closed set. -/
 theorem isClosed_x_le_three_quarters : IsClosed {q : A | q.val.x ≤ 3 / 4} := by
   rw [← isOpen_compl_iff]
   convert hA.isOpen_lt_x (t := 3 / 4) le_rfl (.inl (by norm_num)) (by norm_num) using 1
-  ext; simp [not_le]
+  ext; simp only [mem_compl_iff, mem_ofPred_eq, not_le]
 
 omit hA in
 /-- Near an ordinary point `z`, the points of `A` within `r` of the height of `z` that lie on the
@@ -696,14 +696,14 @@ theorem interior_closure_basic_subset (z : A) {ε : ℝ} (hε : 0 < ε) (h8 : ε
       change p.val ∈ basic z.val (ε / 2) at hp
       rw [hz, basic_left (by simp) (by simp)] at hp
       rcases hp with hp | hp
-      · simp [hp]
+      · simp only [one_div, mem_ofPred_eq, hp, x_mk, inv_nonneg, Nat.ofNat_nonneg]
       · exact hp.1.le) hA.isClosed_x_le_quarter hq
     have hBy := closure_subset_band (S := B) (c := 0) (r := ε / 2) fun p hp ↦ by
       change p.val ∈ basic z.val (ε / 2) at hp
       rw [hz, basic_left (by simp) (by simp)] at hp
       rcases hp with hp | hp
       · rw [hp, y_mk, sub_zero, abs_zero]; positivity
-      · simpa using hp.2.le
+      · simpa only [sub_zero] using hp.2.le
     rcases hA.mem w.val w.property with hw' | hw' | ⟨hwx0, hwx1, hwy0, hwy1⟩
     · change w.val ∈ basic z.val ε
       rw [hw', hz]; exact mem_basic_self _ hε
@@ -732,7 +732,7 @@ theorem interior_closure_basic_subset (z : A) {ε : ℝ} (hε : 0 < ε) (h8 : ε
       rw [hz, basic_right (by simp) (by simp; norm_num)] at hp
       rcases hp with hp | hp
       · rw [hp, y_mk, sub_zero, abs_zero]; positivity
-      · simpa using hp.2.le
+      · simpa only [sub_zero] using hp.2.le
     rcases hA.mem w.val w.property with hw' | hw' | ⟨hwx0, hwx1, hwy0, hwy1⟩
     · have := hB w hwc; simp [hw'] at this; linarith
     · change w.val ∈ basic z.val ε
@@ -929,8 +929,8 @@ theorem mem_closure_basic_mid (u : A) (hu0 : 0 < u.val.y) (hux : u.val.x ≠ 1 /
     u ∈ closure (((↑) : A → ArensPlane) ⁻¹' basic m δ) := by
   have hu1 : u.val.y < 1 := by
     rcases hA.mem u.val u.property with h | h | h
-    · simp [h] at hu0
-    · simp [h] at hu0
+    · simp only [h, y_mk, lt_self_iff_false] at hu0
+    · simp only [h, y_mk, lt_self_iff_false] at hu0
     · exact h.2.2.2
   rw [abs_lt] at hδ
   refine (mem_closure_iff_nhds_basis' (hasBasis_nhds_sub u)).2 fun η hη ↦ ?_
@@ -1942,7 +1942,8 @@ theorem isClopen_singleton_left (n : ℕ) : IsClopen ({left n} : Set Space) := b
     exact isOpen_univ
   · have : left ⁻¹' ({left n}ᶜ : Set Space) = {n}ᶜ := by
       ext m
-      simp [left_injective.eq_iff]
+      simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff,
+          left_injective.eq_iff]
     rw [this]
     exact compl_mem_hyperfilter_of_finite (finite_singleton n)
   · have : right ⁻¹' ({left n} : Set Space) = ∅ :=
@@ -2051,7 +2052,7 @@ def indicator (n : ℕ) : ℕ → Bool := fun k ↦ decide (k = n)
 theorem tendsto_indicator : Tendsto indicator atTop (𝓝 fun _ ↦ false) := by
   refine tendsto_pi_nhds.2 fun k ↦ tendsto_const_nhds.congr' ?_
   filter_upwards [eventually_gt_atTop k] with n hn
-  simp [indicator, hn.ne]
+  simp only [indicator, hn.ne, decide_false]
 
 /-- The space is not sequentially discrete. -/
 theorem not_sequentiallyDiscreteSpace : ¬ TopologyByExample.SequentiallyDiscreteSpace Space := by
@@ -2060,7 +2061,7 @@ theorem not_sequentiallyDiscreteSpace : ¬ TopologyByExample.SequentiallyDiscret
     (continuous_right.tendsto _).comp tendsto_indicator
   obtain ⟨n, hn⟩ := (h.eventually_eq_of_tendsto _ _ ht).exists
   have := congrFun (right_injective hn) n
-  simp [indicator] at this
+  simp only [indicator, decide_true, Bool.true_eq_false] at this
 
 end TopologyByExample.UltrafilterCantorSum
 

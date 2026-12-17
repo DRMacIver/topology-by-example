@@ -548,7 +548,7 @@ theorem hedgehog_not_locallyCompact :
           ((seq i).val - (seq j).val) i
       change |(seq i).val i - (seq j).val i| ≤ dist (seq i).val (seq j).val
       rw [dist_eq_norm]
-      simpa [Real.norm_eq_abs] using h1
+      simpa only [mem_ofPred_eq, ne_eq, Real.norm_eq_abs] using h1
     have hsi : (seq i).val i = t := lp.single_apply_self (E := fun _ : ℕ ↦ ℝ) 1 i t
     have hsj : (seq j).val i = 0 := lp.single_apply_ne (E := fun _ : ℕ ↦ ℝ) 1 j t hij
     rw [hsi, hsj, sub_zero, abs_of_pos htpos] at hcoord
@@ -1042,7 +1042,8 @@ theorem realSumPlane_not_hasIsolatedPoint : ¬HasIsolatedPoint (ℝ ⊕ (ℝ × 
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hp p rfl
     have : (p.1 + ε / 2, p.2) ∈ ({p} : Set (ℝ × ℝ)) := hball <| by
       rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq]
-      simp [abs_of_pos (half_pos hε), max_lt_iff, hε]
+      simp only [add_sub_cancel_left, abs_of_pos (half_pos hε), sub_self, abs_zero, max_lt_iff,
+          half_lt_self_iff, hε, and_self]
     have := congrArg Prod.fst (mem_singleton_iff.1 this)
     linarith
   exact sum_not_hasIsolatedPoint hR hP
@@ -1111,7 +1112,8 @@ theorem realSumPlane_not_homogeneous : ¬HomogeneousSpace (ℝ ⊕ (ℝ × ℝ))
     have heq : h.symm '' ((range (Sum.inr : ℝ × ℝ → ℝ ⊕ (ℝ × ℝ))) \ {Sum.inr (0, 0)}) =
         (range (Sum.inl : ℝ → ℝ ⊕ (ℝ × ℝ))) \ {Sum.inl 0} := by
       rw [← hcomp_eq, ← h0, image_sdiff h.symm.injective, image_singleton]
-      ext z; simp
+      ext z; simp only [Homeomorph.symm_apply_apply, Set.mem_sdiff, mem_image, mem_range,
+          exists_exists_eq_and, mem_singleton_iff]
     rw [← heq]
     exact hR_punct.image h.symm h.symm.continuous.continuousOn
   obtain ⟨z, _, hz1, hz2⟩ := hL_punct (Sum.inl '' Iio 0) (Sum.inl '' Ioi 0)
@@ -1238,7 +1240,7 @@ theorem realSumOnePointNat_not_cdh : ¬CountableDenseHomogeneousSpace (ℝ ⊕ O
     have ho1 : IsOpen ({OnePoint.some n} : Set (OnePoint ℕ)) := by
       simpa [image_singleton] using
         OnePoint.isOpenEmbedding_coe.isOpenMap _ (isOpen_discrete {n})
-    simpa [image_singleton] using isOpenMap_inr _ ho1
+    simpa only [mem_ofPred_eq, image_singleton] using isOpenMap_inr _ ho1
   exact hinf_not (hcl.closure_eq ▸ hinf_cl)
 
 /-! ### 14. `[0, 1] ∪ ([√2 + 1, 3) \ ℚ)` inside `ℝ` (rows 5433, 5438) -/
@@ -1257,7 +1259,7 @@ private theorem irrCut_lt_three : irrCut < 3 := by
   unfold irrCut; linarith
 
 private theorem irrational_irrCut : Irrational irrCut := by
-  simpa [irrCut, add_comm] using irrational_sqrt_two.ratCast_add 1
+  simpa only [irrCut, add_comm, Rat.cast_one] using irrational_sqrt_two.ratCast_add 1
 
 /-- The subspace `[0, 1] ∪ ([√2 + 1, 3) \ ℚ)` of `ℝ`. -/
 abbrev IntervalPlusIrrationals : Type :=
@@ -1386,7 +1388,7 @@ private def intervalPlusIrrHomeo : IntervalPlusIrrationals ≃ₜ IrrTail ⊕ I 
               (not_le_of_gt (by linarith [h'.1, irrCut_gt_two]) h).elim⟩ : I) ∈
               Sum.inr ⁻¹' U ↔ x.val ∈ W₂ := by
             rw [← hW₂]; rfl
-          simpa using hmem
+          simpa only [and_true, mem_preimage] using hmem
         · have h' := x.property.elim (fun h1 ↦ (h h1.2).elim) id
           have hxgt2 : 2 < x.val := by linarith [h'.1, irrCut_gt_two]
           have hxnotlt2 : ¬x.val < 2 := by linarith
@@ -1394,7 +1396,7 @@ private def intervalPlusIrrHomeo : IntervalPlusIrrationals ≃ₜ IrrTail ⊕ I 
           have hmem : (⟨x.val, x.property.elim (fun h1 ↦ (h h1.2).elim) id⟩ : IrrTail) ∈
               Sum.inl ⁻¹' U ↔ x.val ∈ W₁ := by
             rw [← hW₁]; rfl
-          simpa using hmem
+          simpa only [and_true, mem_preimage] using hmem
       rw [heq]
       exact ((hW₁o.inter isOpen_Ioi).preimage continuous_subtypeVal).union
         ((hW₂o.inter isOpen_Iio).preimage continuous_subtypeVal)
@@ -1625,12 +1627,12 @@ private theorem exists_collapsed_with_slice {Y Z : Type} [TopologicalSpace Y] [P
       refine ⟨ε, hε, fun {z₁ z₂} h ↦ ?_⟩
       rw [ClosedSetMetricCollapse.dist_mk]
       apply min_lt_of_left_lt
-      simpa [Prod.dist_eq] using h
+      simpa only [Prod.dist_eq, dist_self, dist_nonneg, sup_of_le_right] using h
     · intro ε hε
       refine ⟨min ε (infDist b T), lt_min hε hr, fun {z₁ z₂} h ↦ ?_⟩
       have hd := ClosedSetMetricCollapse.dist_lt_of_mk_dist_lt S
         (x := (b, z₁)) (y := (b, z₂)) (h.trans_le (min_le_min_left ε (hl z₁)))
-      simpa [Prod.dist_eq] using hd
+      simpa only [gt_iff_lt, Prod.dist_eq, dist_self, dist_nonneg, sup_of_le_right] using hd
   exact ⟨ClosedSetMetricCollapse.Space S, inferInstance, hpol, hdisp, _, hcl⟩
 
 /-- Existence of a Polish dispersion-point space containing `RSWSpace` as a closed subspace
@@ -1836,7 +1838,7 @@ theorem dyadicL2_separable : SeparableSpace DyadicL2Group := by
       change Memℓp _ 2
       rw [memℓp_gen_iff (by norm_num : (0 : ℝ) < (2 : ENNReal).toReal)]
       refine summable_of_ne_finset_zero (s := Finset.range N) fun n hn ↦ ?_
-      have hnot : ¬n < N := by simpa [Finset.mem_range] using hn
+      have hnot : ¬n < N := by simpa only [not_lt, Finset.mem_range] using hn
       simp [hnot]⟩, fun n ↦ by
       by_cases h : n < N
       · exact ⟨f ⟨n, h⟩, by simp [h]⟩
@@ -1848,7 +1850,7 @@ theorem dyadicL2_separable : SeparableSpace DyadicL2Group := by
   intro x ε hε
   have hsum : Summable (fun n : ℕ ↦ (x.val n) ^ 2) := by
     have hs := (memℓp_gen_iff (by norm_num : (0 : ℝ) < (2 : ENNReal).toReal)).1 x.val.property
-    simpa [Real.rpow_two, Real.norm_eq_abs, sq_abs] using hs
+    simpa only [Real.norm_eq_abs, ENNReal.toReal_ofNat, Real.rpow_ofNat, sq_abs] using hs
   have htend : Filter.Tendsto (fun N : ℕ ↦ ∑' n : ℕ, if n < N then 0 else (x.val n) ^ 2)
       Filter.atTop (𝓝 0) := by
     have heq : ∀ N : ℕ, (∑' n : ℕ, if n < N then 0 else (x.val n) ^ 2) =
@@ -1967,7 +1969,7 @@ def dyadicPrefix (f : ℕ → ℤ) (N : ℕ) : DyadicL2Group :=
     change Memℓp _ 2
     rw [memℓp_gen_iff (by norm_num : (0 : ℝ) < (2 : ENNReal).toReal)]
     refine summable_of_ne_finset_zero (s := Finset.range N) fun n hn ↦ ?_
-    have hnot : ¬n < N := by simpa [Finset.mem_range] using hn
+    have hnot : ¬n < N := by simpa only [not_lt, Finset.mem_range] using hn
     simp [hnot]⟩, fun n ↦ by
     by_cases h : n < N
     · exact ⟨f n, by simp [h]⟩
@@ -2010,7 +2012,8 @@ private theorem dyadicL2_step {U : Set DyadicL2Group} (hUball : U ⊆ Metric.bal
         have hlt' : n < N + 1 := by omega
         simp only [hlt', ↓reduceIte, ne_eq, hne, not_false_eq_true, update_of_ne, hlt]
       · by_cases heq' : n = N
-        · subst heq'; simp [hm0]
+        · subst heq'; simp only [lt_add_iff_pos_right, Order.lt_one_iff, ↓reduceIte, hm0,
+            CharP.cast_eq_zero, update_self, Int.cast_zero, zero_div, lt_self_iff_false]
         · have hnot : ¬n < N + 1 := by omega
           simp only [hnot, ↓reduceIte, hlt]
     rw [heq]; exact hfU
@@ -2063,7 +2066,7 @@ theorem dyadicL2_not_zeroDimensional : ¬ZeroDimensionalSpace DyadicL2Group := b
       · refine Finset.sum_congr rfl fun n hn ↦ ?_
         rw [dyadicPrefix_apply, ite_eq_left (Finset.mem_range.1 hn)]
       · intro n hn
-        have hnot : ¬n < N := by simpa [Finset.mem_range] using hn
+        have hnot : ¬n < N := by simpa only [not_lt, Finset.mem_range] using hn
         rw [dyadicPrefix_apply, ite_eq_right hnot]; simp only [ne_eq, OfNat.ofNat_ne_zero,
             not_false_eq_true, zero_pow]
     linarith
@@ -2752,11 +2755,11 @@ theorem paDouble_not_fpp : ¬FixedPointProperty PseudoArcDouble := fun hfpp ↦ 
   have hz3 : -z.val.2 = z.val.2 := congrArg (fun u : PseudoArcDouble ↦ u.val.2) hz
   have hz0 : z.val.2 = 0 := by linarith
   rcases z.property with ⟨p, hp⟩ | ⟨p, hp⟩
-  · have hwp : paWeight p = 0 := by simpa [paEmb0, hz0] using congrArg Prod.snd hp
+  · have hwp : paWeight p = 0 := by simpa only [paEmb0, hz0] using congrArg Prod.snd hp
     rcases (paWeight_eq_zero_iff p).1 hwp with rfl | rfl
-    · have : z.val.1.1 = 0 := by simpa [paEmb0, paA] using congrArg (fun u ↦ u.1.1) hp.symm
+    · have : z.val.1.1 = 0 := by simpa only [paEmb0, paA] using congrArg (fun u ↦ u.1.1) hp.symm
       linarith
-    · have : z.val.1.1 = 1 := by simpa [paEmb0, paB] using congrArg (fun u ↦ u.1.1) hp.symm
+    · have : z.val.1.1 = 1 := by simpa only [paEmb0, paB] using congrArg (fun u ↦ u.1.1) hp.symm
       linarith
   · have hwp : paWeight p = 0 := by
       have : -paWeight p = 0 := by simpa [paEmb1, hz0] using congrArg Prod.snd hp
@@ -2979,7 +2982,8 @@ theorem paDouble_totallyPathDisconnected : TotallyPathDisconnectedSpace PseudoAr
           linarith
         rcases (paWeight_eq_zero_iff q).1 hwp with rfl | rfl
         · right; simpa [paEmb1, paA, paWeight] using hq.symm
-        · left; simpa [paEmb1, paB, paWeight] using hq.symm
+        · left; simpa only [paEmb1, paB, sub_self, neg_zero, paWeight, dist_self,
+            mul_zero] using hq.symm
     have hrange : range (fun t : I ↦ (p t).val.1.1) ⊆ ({0, 1} : Set ℝ) := by
       rintro _ ⟨t, rfl⟩
       rcases hpt_of_z0 (p t) (hall t) with h | h <;> simp [h]
@@ -3025,7 +3029,7 @@ theorem paDouble_totallyPathDisconnected : TotallyPathDisconnectedSpace PseudoAr
           ⟨(lt_of_le_of_ne hle (hnz t)).le, hpos.le⟩
         exact hnz s hs
     have hEq := paDouble_const_in_branch p.toContinuousMap 0 1 hbr_all 1 bot_le le_rfl
-    simpa using hEq.symm
+    simpa only [Path.coe_toContinuousMap, Path.source, Path.target] using hEq.symm
 
 /-- `PseudoArcDouble` is not path-preconnected. -/
 theorem paDouble_not_pathPreconnected : ¬PathPreconnectedSpace PseudoArcDouble := fun hp ↦ by
@@ -3282,9 +3286,11 @@ private theorem qTree_exists_child {x : BranchingTree.Space} {w : BranchingTree.
   obtain ⟨j, hj, hxj⟩ := hact
   obtain ⟨v, hv, hxv⟩ := qTree_active_at_depth x j hxj (w.length + 1) hj
   cases v with
-  | nil => simp at hv
+  | nil => simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff,
+      List.length_eq_zero_iff, one_ne_zero, and_false] at hv
   | cons k u =>
-    have hl : u.length = w.length := by simpa using hv
+    have hl : u.length = w.length := by simpa only [List.length_cons,
+        Nat.add_right_cancel_iff] using hv
     have heu : u = w := by
       by_contra hne
       have he := BranchingTree.low_match (j := u) x hw hl.le
@@ -3465,14 +3471,14 @@ private theorem cube_upper_triangular_all_mem {n : ℕ}
   have hg_cont : ∀ k, Continuous (g k) := fun k ↦ Metric.continuous_infDist_pt (W k)ᶜ
   have hg_pos_iff : ∀ k y, 0 < g k y ↔ y ∈ W k := fun k y ↦ by
     have := (hWo k).isClosed_compl.notMem_iff_infDist_pos (x := y) (hW_compl_ne k)
-    simpa [g] using this.symm
+    simpa only [mem_compl_iff, Decidable.not_not, g] using this.symm
   let Δ : Fin d → (Fin d → I) → ℝ := fun i y ↦
     (∑ k : Fin (d + 1), if i.castSucc < k then g k y else 0) - g i.castSucc y
   have hΔ_cont : ∀ i, Continuous (Δ i) := fun i ↦ by
     have hsum_cont : ∀ s : Finset (Fin (d + 1)),
         Continuous (fun y : Fin d → I ↦ ∑ k ∈ s, if i.castSucc < k then g k y else 0) := fun s ↦ by
       induction s using Finset.cons_induction with
-      | empty => simpa using continuous_const
+      | empty => simpa only [Finset.sum_empty] using continuous_const
       | cons k s hks ih =>
         have heq : (fun y : Fin d → I ↦ ∑ j ∈ Finset.cons k s hks,
             if i.castSucc < j then g j y else 0) =
@@ -3571,7 +3577,7 @@ private theorem cube_upper_triangular_all_mem {n : ℕ}
       (fun j _ ↦ by split_ifs <;> [exact infDist_nonneg; exact le_rfl])
       (Finset.mem_univ (Fin.last d))
     have hlt : i.castSucc < Fin.last d := Fin.castSucc_lt_last i
-    simpa [hlt] using hterm
+    simpa only [ge_iff_le, hlt, ↓reduceIte] using hterm
   linarith
 
 /-- No `(n + 1)`-fold power of the pseudo-arc has covering dimension `≤ n`: pushing an order-`≤ d`

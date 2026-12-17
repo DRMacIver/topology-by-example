@@ -55,7 +55,8 @@ private theorem measurable_of_preimage_singleton {α β : Type*} [MeasurableSpac
     [MeasurableSpace β] [Countable β] {f : α → β}
     (h : ∀ y : β, MeasurableSet (f ⁻¹' {y})) : Measurable f := by
   intro s _
-  have hEq : f ⁻¹' s = ⋃ y ∈ s, f ⁻¹' {y} := by ext x; simp
+  have hEq : f ⁻¹' s = ⋃ y ∈ s, f ⁻¹' {y} := by ext x; simp only [mem_preimage,
+      biUnion_preimage_singleton]
   rw [hEq]
   exact MeasurableSet.biUnion (Set.to_countable s) fun y _ ↦ h y
 
@@ -68,7 +69,7 @@ def binVal : List Bool → ℝ
 
 theorem binVal_nonneg (s : List Bool) : 0 ≤ binVal s := by
   induction s with
-  | nil => simp [binVal]
+  | nil => simp only [binVal, Std.le_refl]
   | cons b s ih =>
     simp only [binVal]
     split_ifs <;> linarith
@@ -76,7 +77,8 @@ theorem binVal_nonneg (s : List Bool) : 0 ≤ binVal s := by
 theorem binVal_add_inv_pow_le_one (s : List Bool) :
     binVal s + 1 / (2 : ℝ) ^ s.length ≤ 1 := by
   induction s with
-  | nil => simp [binVal]
+  | nil => simp only [binVal, List.length_nil, pow_zero, ne_eq, one_ne_zero, not_false_eq_true,
+      div_self, zero_add, Std.le_refl]
   | cons b s ih =>
     simp only [binVal, List.length_cons, pow_succ]
     have hpow : (1 : ℝ) / ((2 : ℝ) ^ s.length * 2) = (1 / (2 : ℝ) ^ s.length) / 2 := by ring
@@ -91,15 +93,16 @@ theorem binVal_lt_one (s : List Bool) : binVal s < 1 := by
 theorem binVal_append (s t : List Bool) :
     binVal (s ++ t) = binVal s + binVal t / (2 : ℝ) ^ s.length := by
   induction s with
-  | nil => simp [binVal]
+  | nil => simp only [List.nil_append, binVal, List.length_nil, pow_zero, div_one, zero_add]
   | cons b s ih =>
     simp only [List.cons_append, binVal, List.length_cons, pow_succ, ih]
     ring
 
 theorem binVal_replicate_false (m : ℕ) : binVal (List.replicate m false) = 0 := by
   induction m with
-  | zero => simp [binVal]
-  | succ m ih => simp [List.replicate_succ, binVal, ih]
+  | zero => simp only [List.replicate_zero, binVal]
+  | succ m ih => simp only [List.replicate_succ, binVal, Bool.false_eq_true, ↓reduceIte, ih,
+      add_zero, zero_div]
 
 theorem binVal_append_replicate_false (s : List Bool) (m : ℕ) :
     binVal (s ++ List.replicate m false) = binVal s := by
@@ -107,7 +110,7 @@ theorem binVal_append_replicate_false (s : List Bool) (m : ℕ) :
 
 theorem binVal_pos_of_mem_true {s : List Bool} (h : true ∈ s) : 0 < binVal s := by
   induction s with
-  | nil => simp at h
+  | nil => simp only [List.not_mem_nil] at h
   | cons b s ih =>
     simp only [binVal]
     rcases List.mem_cons.mp h with rfl | hs
@@ -163,7 +166,7 @@ theorem binIcc_subset_of_prefix {s t : List Bool} (h : s <+: t) : binIcc t ⊆ b
 theorem binVal_eq_sum (s : List Bool) :
     binVal s = ∑ i : Fin s.length, (if s[i.val] then (1 : ℝ) else 0) / (2 : ℝ) ^ (i.val + 1) := by
   induction s with
-  | nil => simp [binVal]
+  | nil => simp only [binVal, List.length_nil, Finset.univ_eq_empty, Finset.sum_empty]
   | cons b s ih =>
     simp only [binVal, ih, List.length_cons, Fin.sum_univ_succ, Fin.val_zero, Fin.val_succ,
       zero_add, pow_one]
@@ -345,7 +348,7 @@ theorem irrational_binReal {α : Cantor}
     have hzero : ∑ i ∈ Finset.range (M + 1),
         (if tail i then (1 : ℝ) else 0) / (2 : ℝ) ^ (i + 1) = 0 := by
       refine Finset.sum_eq_zero fun i hi ↦ ?_
-      simp [tail, hblk i (Finset.mem_range.mp hi)]
+      simp only [hblk i (Finset.mem_range.mp hi), Bool.false_eq_true, ↓reduceIte, zero_div, tail]
     rw [hsplit, hzero, zero_add]
     exact div_le_div_of_nonneg_right (binReal_le_one _) (by positivity)
   have htail_lt : binReal tail * (q.den : ℝ) < 1 := by
@@ -403,17 +406,21 @@ def hasNo11 : List Bool → Bool
 theorem hasNo11_iff (v : List Bool) :
     hasNo11 v = true ↔ ∀ i (hi : i + 1 < v.length), ¬(v[i] = true ∧ v[i + 1] = true) := by
   induction v with
-  | nil => simp [hasNo11]
+  | nil => simp only [hasNo11, List.length_nil, not_lt_zero, not_and, Bool.not_eq_true,
+      IsEmpty.forall_iff, implies_true]
   | cons a t ih =>
     cases t with
-    | nil => simp [hasNo11]
+    | nil => simp only [hasNo11, List.length_cons, List.length_nil, zero_add, Order.lt_one_iff,
+        Nat.add_eq_zero_iff, one_ne_zero, and_false, List.getElem_singleton,
+        List.getElem_cons_succ, not_and, Bool.not_eq_true, IsEmpty.forall_iff, implies_true]
     | cons b u =>
       cases a <;> cases b
       · simp only [hasNo11, ih]
         constructor
         · intro h i hi
           cases i with
-          | zero => simp
+          | zero => simp only [List.getElem_cons_zero, Bool.false_eq_true, zero_add,
+              List.getElem_cons_succ, and_self, not_false_eq_true]
           | succ j => exact h j (by simpa using hi)
         · intro h j hj
           exact h (j + 1) (by simpa using hj)
@@ -421,7 +428,8 @@ theorem hasNo11_iff (v : List Bool) :
         constructor
         · intro h i hi
           cases i with
-          | zero => simp
+          | zero => simp only [List.getElem_cons_zero, Bool.false_eq_true, zero_add,
+              List.getElem_cons_succ, and_true, not_false_eq_true]
           | succ j => exact h j (by simpa using hi)
         · intro h j hj
           exact h (j + 1) (by simpa using hj)
@@ -429,7 +437,8 @@ theorem hasNo11_iff (v : List Bool) :
         constructor
         · intro h i hi
           cases i with
-          | zero => simp
+          | zero => simp only [List.getElem_cons_zero, zero_add, List.getElem_cons_succ,
+              Bool.false_eq_true, and_false, not_false_eq_true]
           | succ j => exact h j (by simpa using hi)
         · intro h j hj
           exact h (j + 1) (by simpa using hj)
@@ -449,10 +458,13 @@ theorem hasNo11_append_false_append {u v : List Bool}
   · by_cases h2 : i = u.length
     · subst h2
       rw [List.getElem_append_right (le_refl _)]
-      simp
+      simp only [tsub_self, List.getElem_cons_zero, Bool.false_eq_true, le_add_iff_nonneg_right,
+          zero_le, List.getElem_append_right, add_tsub_cancel_left, List.getElem_cons_succ,
+          false_and, not_false_eq_true]
     · by_cases h3 : i + 1 = u.length
       · rw [List.getElem_append_left (by omega), List.getElem_append_right (by omega)]
-        simp [h3]
+        simp only [h3, tsub_self, List.getElem_cons_zero, Bool.false_eq_true, and_false,
+            not_false_eq_true]
       · have hgt : u.length < i := by omega
         rw [List.getElem_append_right (by omega), List.getElem_append_right (by omega)]
         have hlen_fv : (false :: v).length = v.length + 1 := rfl
@@ -470,7 +482,7 @@ theorem hasNo11_append_false_append {u v : List Bool}
 theorem hasNo11_replicate_false (m : ℕ) : hasNo11 (List.replicate m false) = true := by
   rw [hasNo11_iff]
   intro i hi
-  simp [List.getElem_replicate]
+  simp only [List.getElem_replicate, Bool.false_eq_true, and_self, not_false_eq_true]
 
 /-- The set `Q_w ⊆ Dyadic` of heights of the form `0.(w ++ [false] ++ v)` with `hasNo11 v`
 and at least one `true` bit. -/
@@ -490,7 +502,7 @@ theorem measurableSet_isRedColoring : MeasurableSet {c : ℕ → Bool | IsRedCol
         ⋃ (n : ℕ) (_ : pickPt n ∈ cylinder V ∧ (markedHeight n).val ∈ QSet w),
           {c : ℕ → Bool | c n = true} := by
     ext c
-    simp [IsRedColoring, and_assoc]
+    simp only [IsRedColoring, mem_ofPred_eq, mem_iInter, mem_iUnion, exists_prop, and_assoc]
   rw [hEq]
   refine MeasurableSet.iInter fun V ↦ MeasurableSet.iInter fun w ↦
     MeasurableSet.iUnion fun n ↦ MeasurableSet.iUnion fun _ ↦ ?_
@@ -522,7 +534,7 @@ theorem measurableSet_isBluePairAt (k : ℕ) :
           (markedHeight n).val ∈ QSet (enumWordPair k).2),
         {c : ℕ → Bool | c n = false} := by
     ext c
-    simp [isBluePairAt]
+    simp only [isBluePairAt, mem_ofPred_eq, mem_iInter, and_imp]
   rw [hEq]
   refine MeasurableSet.iInter fun n ↦ MeasurableSet.iInter fun _ ↦ ?_
   exact (measurableSet_singleton false).preimage (measurable_pi_apply n)
@@ -557,8 +569,8 @@ theorem measurable_bluePairIdx : Measurable bluePairIdx := by
       simp only [mem_preimage, mem_singleton_iff, mem_union, mem_inter_iff, mem_ofPred_eq,
         bluePairIdx]
       split_ifs with h
-      · simp [h]
-      · simp [h, Nat.find_eq_zero]
+      · simp only [h, not_true_eq_false, false_and, or_false]
+      · simp only [Nat.find_eq_zero, h, not_false_eq_true, true_and, false_or]
     rw [hEq]
     exact measurableSet_isRedColoring.union
       (measurableSet_isRedColoring.compl.inter (measurableSet_isBluePairAt 0))
@@ -569,7 +581,7 @@ theorem measurable_bluePairIdx : Measurable bluePairIdx := by
       simp only [mem_preimage, mem_singleton_iff, mem_inter_iff, mem_iInter, Finset.mem_range,
         mem_ofPred_eq, bluePairIdx]
       split_ifs with h
-      · simp [h, Ne.symm hk]
+      · simp only [Ne.symm hk, h, not_true_eq_false, false_and]
       · rw [Nat.find_eq_iff]
         exact ⟨fun ⟨h1, h2⟩ ↦ ⟨⟨h, h1⟩, h2⟩, fun ⟨⟨_, h1⟩, h2⟩ ↦ ⟨h1, h2⟩⟩
     rw [hEq]
@@ -620,7 +632,7 @@ theorem mem_cylinder_childCyl_iff {V : List Bool} {x y : Cantor} {i : ℕ} :
         simp only [childCyl]
         rw [List.getElem_append_left (by simp; omega),
           List.getElem_append_right (Nat.le_add_right _ _)]
-        simp
+        simp only [add_tsub_cancel_left, List.getElem_ofFn]
       rwa [h2] at h1
     · have hk : V.length + i < (childCyl V x i).length := by rw [length_childCyl]; omega
       have h1 : y (V.length + i) = (childCyl V x i)[V.length + i]'hk :=
@@ -628,7 +640,7 @@ theorem mem_cylinder_childCyl_iff {V : List Bool} {x y : Cantor} {i : ℕ} :
       have h2 : (childCyl V x i)[V.length + i]'hk = !x (V.length + i) := by
         simp only [childCyl]
         rw [List.getElem_append_right (by simp)]
-        simp
+        simp only [List.length_append, List.length_ofFn, tsub_self, List.getElem_cons_zero]
       rwa [h2] at h1
   · rintro ⟨hyV, hagree, hflip⟩
     rw [mem_cylinder_iff]
@@ -646,14 +658,14 @@ theorem mem_cylinder_childCyl_iff {V : List Bool} {x y : Cantor} {i : ℕ} :
           simp only [childCyl]
           rw [List.getElem_append_left (by simp; omega),
             List.getElem_append_right (by omega)]
-          simp
+          simp only [List.getElem_ofFn]
         rw [hget, ← hagree (k - V.length) hj, Nat.add_sub_cancel' (by omega)]
       · have heq : k = V.length + i := by omega
         subst heq
         have hget : (childCyl V x i)[V.length + i]'hk = !x (V.length + i) := by
           simp only [childCyl]
           rw [List.getElem_append_right (by simp)]
-          simp
+          simp only [List.length_append, List.length_ofFn, tsub_self, List.getElem_cons_zero]
         rw [hget]
         exact hflip
 
@@ -711,7 +723,8 @@ def trailingZeros : List Bool → ℕ
 theorem trailingZeros_append_false (s : List Bool) :
     trailingZeros (s ++ [false]) = trailingZeros s + 1 := by
   induction s with
-  | nil => simp [trailingZeros]
+  | nil => simp only [List.nil_append, trailingZeros, beq_false, List.all_nil, ↓reduceIte,
+      Bool.false_eq_true, List.length_nil, add_zero, zero_add]
   | cons b s ih =>
     simp only [List.cons_append, trailingZeros, List.all_append, List.all_cons, List.all_nil,
       beq_self_eq_true, Bool.and_true, List.length_append, List.length_singleton]
@@ -720,17 +733,19 @@ theorem trailingZeros_append_false (s : List Bool) :
 theorem trailingZeros_append_true_false (s : List Bool) :
     trailingZeros (s ++ [true, false]) = 1 := by
   induction s with
-  | nil => simp [trailingZeros]
+  | nil => simp only [List.nil_append, trailingZeros, beq_false, List.all_cons, Bool.not_false,
+      List.all_nil, Bool.and_self, ↓reduceIte, List.length_cons, List.length_nil, zero_add]
   | cons b s ih =>
     have hnot : (s ++ [true, false]).all (· == false) = false := by
-      simp
+      simp only [beq_false, List.all_append, List.all_cons, Bool.not_true, Bool.not_false,
+          List.all_nil, Bool.and_self, Bool.and_true, Bool.and_false]
     simp only [List.cons_append, trailingZeros, hnot, Bool.false_eq_true, ↓reduceIte]
     exact ih
 
 theorem trailingZeros_append_replicate_false (s : List Bool) (m : ℕ) :
     trailingZeros (s ++ List.replicate m false) = trailingZeros s + m := by
   induction m with
-  | zero => simp
+  | zero => simp only [List.replicate_zero, List.append_nil, add_zero]
   | succ m ih =>
     rw [List.replicate_succ', ← List.append_assoc, trailingZeros_append_false, ih]
     omega
@@ -742,7 +757,7 @@ def lastTrueIdx (s : List Bool) : ℕ :=
 theorem trailingZeros_lt_length_of_mem_true {s : List Bool} (h : true ∈ s) :
     trailingZeros s < s.length := by
   induction s with
-  | nil => simp at h
+  | nil => simp only [List.not_mem_nil] at h
   | cons b s ih =>
     simp only [trailingZeros, List.length_cons]
     split_ifs with hall hb
@@ -753,7 +768,7 @@ theorem trailingZeros_lt_length_of_mem_true {s : List Bool} (h : true ∈ s) :
         rcases List.mem_cons.mp h with hcontra | hs
         · exact absurd hcontra (by decide)
         · have := List.all_eq_true.mp hall true hs
-          simp at this
+          simp only [beq_false, Bool.not_true, Bool.false_eq_true] at this
     · have hs : true ∈ s := by
         by_contra hnot
         have : s.all (· == false) = true := by
@@ -770,13 +785,14 @@ theorem getElem_lastTrueIdx {s : List Bool} (h : true ∈ s) :
     s[lastTrueIdx s]'(by
       have := trailingZeros_lt_length_of_mem_true h; unfold lastTrueIdx; omega) = true := by
   induction s with
-  | nil => simp at h
+  | nil => simp only [List.not_mem_nil] at h
   | cons b s ih =>
     by_cases hs : true ∈ s
     · have hnot : s.all (· == false) = false := by
         cases h' : s.all (· == false)
         · rfl
-        · have := List.all_eq_true.mp h' true hs; simp at this
+        · have := List.all_eq_true.mp h' true hs; simp only [beq_false, Bool.not_true,
+            Bool.false_eq_true] at this
       have htz : trailingZeros (b :: s) = trailingZeros s := by
         simp only [trailingZeros, hnot, Bool.false_eq_true, ↓reduceIte]
       have hlt := trailingZeros_lt_length_of_mem_true hs
@@ -795,21 +811,22 @@ theorem getElem_lastTrueIdx {s : List Bool} (h : true ∈ s) :
         have htz : trailingZeros (true :: s) = s.length := by
           simp only [trailingZeros, hall, ↓reduceIte, zero_add]
         have hidx : lastTrueIdx (true :: s) = 0 := by
-          simp [lastTrueIdx, htz]
-        simp [hidx]
+          simp only [lastTrueIdx, List.length_cons, htz, add_tsub_cancel_left, tsub_self]
+        simp only [hidx, List.getElem_cons_zero]
       · exact absurd hcontra hs
 
 theorem getElem_gt_lastTrueIdx {s : List Bool} (h : true ∈ s) {j : ℕ}
     (hj1 : lastTrueIdx s < j) (hj2 : j < s.length) :
     s[j]'hj2 = false := by
   induction s generalizing j with
-  | nil => simp at h
+  | nil => simp only [List.not_mem_nil] at h
   | cons b s ih =>
     by_cases hs : true ∈ s
     · have hnot : s.all (· == false) = false := by
         cases h' : s.all (· == false)
         · rfl
-        · have := List.all_eq_true.mp h' true hs; simp at this
+        · have := List.all_eq_true.mp h' true hs; simp only [beq_false, Bool.not_true,
+            Bool.false_eq_true] at this
       have htz : trailingZeros (b :: s) = trailingZeros s := by
         simp only [trailingZeros, hnot, Bool.false_eq_true, ↓reduceIte]
       have hlt := trailingZeros_lt_length_of_mem_true hs
@@ -833,7 +850,7 @@ theorem getElem_gt_lastTrueIdx {s : List Bool} (h : true ∈ s) {j : ℕ}
           have htz : trailingZeros (true :: s) = s.length := by
             simp only [trailingZeros, hall, ↓reduceIte, zero_add]
           have hidx : lastTrueIdx (true :: s) = 0 := by
-            simp [lastTrueIdx, htz]
+            simp only [lastTrueIdx, List.length_cons, htz, add_tsub_cancel_left, tsub_self]
           omega
         | succ j' =>
           simp only [List.getElem_cons_succ]
@@ -922,8 +939,8 @@ theorem measurable_pickRedStep (V w : List Bool) :
         ext c
         simp only [pickCode, mem_preimage, mem_singleton_iff, mem_iInter, mem_ofPred_eq]
         split_ifs with h
-        · simp [h]
-        · push Not at h; simp [h]
+        · simp only [false_iff, not_forall, Decidable.not_not, h]
+        · push Not at h; simp only [h, not_false_eq_true, implies_true]
       rw [hEq]
       exact MeasurableSet.iInter fun code ↦ (measurableSet_isValidRedChoice V w code).compl
     | some k =>
@@ -1061,12 +1078,14 @@ theorem measurable_nodeData (side : Bool) (p : List ℕ) :
         · have : (fun ac : Cantor × (ℕ → Bool) ↦
               open Classical in decide (IsRedColoring ac.2)) ⁻¹' {false} =
               Prod.snd ⁻¹' {c | ¬IsRedColoring c} := by
-            ext ac; simp
+            ext ac; simp only [mem_preimage, mem_singleton_iff, decide_eq_false_iff_not,
+                preimage_ofPred_eq, mem_ofPred_eq]
           rw [this]; exact measurableSet_isRedColoring.compl.preimage measurable_snd
         · have : (fun ac : Cantor × (ℕ → Bool) ↦
               open Classical in decide (IsRedColoring ac.2)) ⁻¹' {true} =
               Prod.snd ⁻¹' {c | IsRedColoring c} := by
-            ext ac; simp
+            ext ac; simp only [mem_preimage, mem_singleton_iff, decide_eq_true_eq,
+                preimage_ofPred_eq, mem_ofPred_eq]
           rw [this]; exact measurableSet_isRedColoring.preimage measurable_snd
       have h2 : Measurable fun ac : Cantor × (ℕ → Bool) ↦ ac.1 p.length :=
         (measurable_pi_apply p.length).comp measurable_fst
@@ -1133,16 +1152,19 @@ theorem nodeData_invariants (a : Cantor) (c : ℕ → Bool) (side : Bool) (p : L
       have hstep : pickRedStep [] (redRootPref side) c =
           ((Nat.unpair code).1,
             redRootPref side ++ [false] ++ enumWord (Nat.unpair code).2 ++ [false]) := by
-        simp [pickRedStep, dite_eq_left hex, code]
+        simp only [pickRedStep, List.append_assoc, List.cons_append, List.nil_append,
+            dite_eq_left hex, code]
       rw [hstep]
       refine ⟨hspec.1, hspec.2.1, ?_, ?_, ?_, fun h ↦ False.elim (h trivial),
         List.nil_prefix, le_rfl⟩
       · have : true ∈ redRootPref side := by cases side <;> simp [redRootPref]
-        simp [this]
+        simp only [List.append_assoc, List.cons_append, List.nil_append, List.mem_append, this,
+            List.mem_cons, Bool.true_eq_false, List.not_mem_nil, or_self, or_false, false_or,
+            true_or]
       · simp only [List.append_assoc, List.cons_append, List.nil_append]
         rw [List.getLast?_append_of_ne_nil _ (by simp)]
         rw [List.getLast?_cons_of_ne_nil (by simp)]
-        simp
+        simp only [List.getLast?_append, List.getLast?_singleton, Option.some_or]
       · dsimp only
         rw [show redRootPref side ++ [false] ++ enumWord (Nat.unpair code).2 ++ [false] =
           (redRootPref side ++ [false] ++ enumWord (Nat.unpair code).2) ++ List.replicate 1 false
@@ -1195,7 +1217,7 @@ theorem nodeData_invariants (a : Cantor) (c : ℕ → Bool) (side : Bool) (p : L
       · simp only [List.append_assoc, List.cons_append, List.nil_append]
         rw [List.getLast?_append_of_ne_nil _ (by simp)]
         rw [List.getLast?_cons_of_ne_nil (by simp)]
-        simp
+        simp only [List.getLast?_append, List.getLast?_singleton, Option.some_or]
       · dsimp only
         rw [show prescribed ++ [false] ++ enumWord (Nat.unpair code).2 ++ [false] =
           (prescribed ++ [false] ++ enumWord (Nat.unpair code).2) ++ List.replicate 1 false
@@ -1209,7 +1231,9 @@ theorem nodeData_invariants (a : Cantor) (c : ℕ → Bool) (side : Bool) (p : L
       set targetParity := if a p.length then 1 else 0
       set m := if (trailingZeros s + m0) % 2 == targetParity then m0 else m0 + 1
       set sChild := s ++ List.replicate m false ++ [true, false]
-      have htrue_sc : true ∈ sChild := by simp [sChild]
+      have htrue_sc : true ∈ sChild := by simp only [List.append_assoc, List.mem_append,
+          List.mem_replicate, ne_eq, Bool.true_eq_false, and_false, List.mem_cons,
+          List.not_mem_nil, or_self, or_false, or_true, sChild]
       have hspec := pickBluePt_spec (V := Vchild) htrue_sc
       obtain ⟨v, hv11, hveq⟩ := hblue_s hred
       have hm_ge : 1 ≤ m := by simp only [m, m0]; split_ifs <;> omega
@@ -1228,8 +1252,8 @@ theorem nodeData_invariants (a : Cantor) (c : ℕ → Bool) (side : Bool) (p : L
               rw [List.replicate_succ']
               exact hasNo11_append_false_append (hasNo11_replicate_false r) rfl
           have h1 := hasNo11_append_false_append hv11 hright
-          simpa [hrep, List.append_assoc] using h1
-        · simp [sChild, hveq, List.append_assoc]
+          simpa only [hrep, List.cons_append, List.nil_append, List.append_assoc] using h1
+        · simp only [List.append_assoc, hveq, List.cons_append, List.nil_append, sChild]
       obtain ⟨v', hv'11, hv'eq⟩ := h11_sc
       have hQ : binVal sChild ∈ QSet (enumWordPair (bluePairIdx c)).2 :=
         ⟨v', hv'11, hv'eq ▸ htrue_sc, hv'eq ▸ rfl⟩
@@ -1239,7 +1263,8 @@ theorem nodeData_invariants (a : Cantor) (c : ℕ → Bool) (side : Bool) (p : L
       have hbase_child : baseWord c <+: Vchild :=
         hbase_s.trans (prefix_childCyl V' (pickPt ptIdx) i)
       have hVchild_sub : cylinder Vchild ⊆ cylinder (enumWordPair (bluePairIdx c)).1 := by
-        have hb : baseWord c = (enumWordPair (bluePairIdx c)).1 := by simp [baseWord, hred]
+        have hb : baseWord c = (enumWordPair (bluePairIdx c)).1 := by simp only [baseWord, hred,
+            ↓reduceIte]
         exact cylinder_subset_of_prefix (hb ▸ hbase_child)
       have hcol_sc : c (pickBluePt Vchild sChild) = false := by
         apply hblue
@@ -1368,7 +1393,7 @@ theorem traceStep_spec {a : Cantor} {c : ℕ → Bool} {side : Bool} {x : Cantor
     intro p hp
     simp only [traceStep] at hp
     cases hprev : traceStep a c side x n with
-    | none => simp [hprev] at hp
+    | none => simp only [hprev, reduceCtorEq] at hp
     | some q =>
       simp only [hprev] at hp
       split_ifs at hp with hcond
@@ -1384,11 +1409,11 @@ theorem traceStep_none_iff {a : Cantor} {c : ℕ → Bool} {side : Bool} {x : Ca
     traceStep a c side x n = none ↔
       ∃ m < n, ∃ p, traceStep a c side x m = some p ∧ x = pickPt (nodeData a c side p).2.1 := by
   induction n with
-  | zero => simp [traceStep]
+  | zero => simp only [traceStep, reduceCtorEq, not_lt_zero, false_and, exists_const]
   | succ n ih =>
     cases hprev : traceStep a c side x n with
     | none =>
-      have hnone_succ : traceStep a c side x (n + 1) = none := by simp [traceStep, hprev]
+      have hnone_succ : traceStep a c side x (n + 1) = none := by simp only [traceStep, hprev]
       rw [hnone_succ]
       simp only [true_iff]
       obtain ⟨m, hm, p, hp, hxeq⟩ := ih.mp hprev
@@ -1427,7 +1452,7 @@ theorem branchBits_mem_cylinder {a : Cantor} {c : ℕ → Bool} {side : Bool} {x
     simp only [traceStep, hq] at hs ⊢
     split_ifs at hs ⊢ with hcond
     · exact ⟨_, rfl⟩
-    · simp at hs
+    · simp only [Option.isSome_none, Bool.false_eq_true] at hs
   have hpref : ∀ m₁ m₂ q₁ q₂, m₁ ≤ m₂ →
       traceStep a c side x m₁ = some q₁ → traceStep a c side x m₂ = some q₂ →
       (nodeData a c side q₁).2.2 <+: (nodeData a c side q₂).2.2 := by
@@ -1517,7 +1542,7 @@ theorem graphVal_mem_binIcc_of_trace {a : Cantor} {c : ℕ → Bool} {side : Boo
     | succ m₂ ih =>
       rcases Nat.le_succ_iff.mp hle with hle' | rfl
       · cases hprev : traceStep a c side x m₂ with
-        | none => simp [traceStep, hprev] at h2
+        | none => simp only [traceStep, hprev, reduceCtorEq] at h2
         | some q' =>
           simp only [traceStep, hprev] at h2
           split_ifs at h2 with hcond
@@ -1532,7 +1557,7 @@ theorem graphVal_mem_binIcc_of_trace {a : Cantor} {c : ℕ → Bool} {side : Boo
     have hm_pos : 0 < m := by
       by_contra h0
       have : m = 0 := by omega
-      rw [this] at hm_none; simp [traceStep] at hm_none
+      rw [this] at hm_none; simp only [traceStep, reduceCtorEq] at hm_none
     have hprev_ne : traceStep a c side x (m - 1) ≠ none :=
       Nat.find_min hex (show m - 1 < m by omega)
     obtain ⟨q, hq⟩ := Option.ne_none_iff_exists'.mp hprev_ne
@@ -1556,7 +1581,7 @@ theorem graphVal_mem_binIcc_of_trace {a : Cantor} {c : ℕ → Bool} {side : Boo
       intro hnone
       exact hex ⟨m, hnone⟩
     have hval : graphVal a c side x = binReal (branchBits a c side x) := by
-      simp [graphVal, dite_eq_right hex]
+      simp only [graphVal, one_div, dite_eq_right hex]
     rw [hval]
     exact binReal_mem_binIcc (branchBits_mem_cylinder hinf n hp)
 
@@ -1591,9 +1616,9 @@ theorem graphVal_lt_sides (a : Cantor) (c : ℕ → Bool) {x : Cantor}
     exact ⟨by linarith, by linarith, by linarith⟩
   · set w := (enumWordPair (bluePairIdx c)).2
     have hr0 : (rootNode c false).2.2 = w ++ [false, false, false, true, false, false] := by
-      simp [rootNode, hred, blueRootPref, w]
+      simp only [rootNode, hred, ↓reduceIte, blueRootPref, Bool.false_eq_true, w]
     have hr1 : (rootNode c true).2.2 = w ++ [false, true, false, false] := by
-      simp [rootNode, hred, blueRootPref, w]
+      simp only [rootNode, hred, ↓reduceIte, blueRootPref, w]
     rw [hr0] at h0
     rw [hr1] at h1
     simp only [binIcc, binVal_append, List.length_append, List.length_cons, List.length_nil,
@@ -1634,7 +1659,7 @@ theorem traceStep_agree_of_mem_cylinder {a : Cantor} {c : ℕ → Bool} {side : 
   | succ n ih =>
     simp only [traceStep] at hp ⊢
     cases hprev : traceStep a c side x n with
-    | none => simp [hprev] at hp
+    | none => simp only [hprev, reduceCtorEq] at hp
     | some q =>
       simp only [hprev] at hp
       split_ifs at hp with hcond
@@ -1672,7 +1697,7 @@ theorem continuous_graphVal (a : Cantor) (c : ℕ → Bool) (side : Bool) :
     have hm_pos : 0 < m := by
       by_contra h0
       have : m = 0 := by omega
-      rw [this] at hm_none; simp [traceStep] at hm_none
+      rw [this] at hm_none; simp only [traceStep, reduceCtorEq] at hm_none
     obtain ⟨p, hp⟩ := Option.ne_none_iff_exists'.mp (Nat.find_min hex (show m - 1 < m by omega))
     have hxeq : x = pickPt (nodeData a c side p).2.1 :=
       (traceStep_succ_none_iff hp (traceStep_spec hx (m - 1) p hp).2).mp
@@ -1681,7 +1706,7 @@ theorem continuous_graphVal (a : Cantor) (c : ℕ → Bool) (side : Bool) :
     let Wword : List Bool := List.ofFn fun j : Fin (V'.length + N) ↦ x j.val
     have hxW : x ∈ cylinder Wword := by
       intro ⟨k, hk⟩
-      simp [Wword]
+      simp only [Fin.getElem_fin, List.getElem_ofFn, Wword]
     have hW_sub_V' : cylinder Wword ⊆ cylinder V' := by
       intro y hy
       rw [mem_cylinder_iff]
@@ -1697,7 +1722,7 @@ theorem continuous_graphVal (a : Cantor) (c : ℕ → Bool) (side : Bool) :
     rintro ⟨y, hy⟩ hyW
     change dist (graphVal a c side y) (graphVal a c side x) < ε
     by_cases hyx : y = x
-    · subst hyx; simpa using hε
+    · subst hyx; simpa only [dist_self, gt_iff_lt] using hε
     · have hyV' : y ∈ cylinder V' := hW_sub_V' hyW
       have htr_y : traceStep a c side y (m - 1) = some p :=
         traceStep_agree_of_mem_cylinder hp hyV'
@@ -1837,7 +1862,7 @@ theorem dense_assigned_graph (a : Cantor) (c : ℕ → Bool) (side : Bool) :
     have hm_pos : 0 < m := by
       by_contra h0
       have : m = 0 := by omega
-      rw [this] at hm_none; simp [traceStep] at hm_none
+      rw [this] at hm_none; simp only [traceStep, reduceCtorEq] at hm_none
     obtain ⟨p, hp⟩ := Option.ne_none_iff_exists'.mp (Nat.find_min hex (show m - 1 < m by omega))
     have hxeq : x = pickPt (nodeData a c side p).2.1 :=
       (traceStep_succ_none_iff hp (traceStep_spec hx (m - 1) p hp).2).mp
@@ -1888,7 +1913,7 @@ theorem branchBits_infinite_properties {a : Cantor} {c : ℕ → Bool} {side : B
     simp only [traceStep, hp] at hs ⊢
     split_ifs at hs ⊢ with hcond
     · exact ⟨_, rfl⟩
-    · simp at hs
+    · simp only [Option.isSome_none, Bool.false_eq_true] at hs
   have hlen_ge : ∀ n p, traceStep a c side x n = some p →
       n ≤ (nodeData a c side p).2.2.length := by
     intro n
@@ -1912,7 +1937,7 @@ theorem branchBits_infinite_properties {a : Cantor} {c : ℕ → Bool} {side : B
     -- Show there is a `true` in `s'` at index `≥ s.length ≥ N`.
     have hex_true : ∃ k, s.length ≤ k ∧ k < s'.length ∧ s'[k]? = some true := by
       rcases hpd : nodeData a c side p with ⟨V', ptIdx, s0⟩
-      have hs0 : s0 = s := by simp [s, hpd]
+      have hs0 : s0 = s := by simp only [hpd, s]
       subst hs0
       simp only [s', nodeData, hpd, childNode]
       by_cases hred : IsRedColoring c
@@ -1963,7 +1988,7 @@ theorem branchBits_infinite_properties {a : Cantor} {c : ℕ → Bool} {side : B
           intro q hq
           simp only [traceStep] at hq
           cases hprev : traceStep a c side x m with
-          | none => simp [hprev] at hq
+          | none => simp only [hprev, reduceCtorEq] at hq
           | some q' =>
             simp only [hprev] at hq
             split_ifs at hq with hcond
@@ -2000,7 +2025,7 @@ theorem irrational_unmarked_graph (a : Cantor) (c : ℕ → Bool) (side : Bool)
     have hm_pos : 0 < m := by
       by_contra h0
       have : m = 0 := by omega
-      rw [this] at hm_none; simp [traceStep] at hm_none
+      rw [this] at hm_none; simp only [traceStep, reduceCtorEq] at hm_none
     obtain ⟨p, hp⟩ := Option.ne_none_iff_exists'.mp (Nat.find_min hex (show m - 1 < m by omega))
     have hxeq : x.val = pickPt (nodeData a c side p).2.1 :=
       (traceStep_succ_none_iff hp (traceStep_spec x.property (m - 1) p hp).2).mp
@@ -2015,8 +2040,8 @@ theorem irrational_unmarked_graph (a : Cantor) (c : ℕ → Bool) (side : Bool)
     have hnot : ¬∃ n, traceStep a c side x.val n = none := by
       rintro ⟨n, hn⟩
       have := hinf n
-      rw [hn] at this; simp at this
-    simp [graphFun, graphVal, dite_eq_right hnot]
+      rw [hn] at this; simp only [Option.isSome_none, Bool.false_eq_true] at this
+    simp only [graphFun, graphVal, one_div, dite_eq_right hnot]
   rw [hval]
   obtain ⟨htrue, hzeros⟩ := branchBits_infinite_properties hinf
   exact irrational_binReal htrue hzeros
@@ -2050,7 +2075,7 @@ theorem codePair_monochromatic (a : Cantor) (c : ℕ → Bool) :
         rw [Option.isSome_iff_ne_none]
         intro hnone; exact hno ⟨m, hnone⟩
       have hval : (graphFun a c side x).val = binReal (branchBits a c side x.val) := by
-        simp [graphFun, graphVal, dite_eq_right hno]
+        simp only [graphFun, graphVal, one_div, dite_eq_right hno]
       obtain ⟨htrue, hzeros⟩ := branchBits_infinite_properties hinf
       have hirr : Irrational (graphFun a c side x).val := hval ▸ irrational_binReal htrue hzeros
       have hht : (graphFun a c side x).val = (markedHeight n).val :=
@@ -2063,7 +2088,7 @@ theorem codePair_monochromatic (a : Cantor) (c : ℕ → Bool) :
     have hm_pos : 0 < m := by
       by_contra h0
       have : m = 0 := by omega
-      rw [this] at hm_none; simp [traceStep] at hm_none
+      rw [this] at hm_none; simp only [traceStep, reduceCtorEq] at hm_none
     obtain ⟨p, hp⟩ := Option.ne_none_iff_exists'.mp (Nat.find_min hex (show m - 1 < m by omega))
     have hxeq : x.val = pickPt (nodeData a c side p).2.1 :=
       (traceStep_succ_none_iff hp (traceStep_spec x.property (m - 1) p hp).2).mp
@@ -2117,13 +2142,14 @@ theorem measurable_next110 (start : ℕ) : Measurable fun β : Cantor ↦ next11
           ((fun β : Cantor ↦ β p) ⁻¹' {true}) ∩
           ((fun β : Cantor ↦ β (p + 1)) ⁻¹' {true}) ∩
           ((fun β : Cantor ↦ β (p + 2)) ⁻¹' {false}) := by
-        ext β; simp [hp, and_assoc]
+        ext β; simp only [ge_iff_le, hp, true_and, mem_ofPred_eq, mem_inter_iff, mem_preimage,
+            mem_singleton_iff, and_assoc]
       rw [hEq]
       exact (((measurableSet_singleton true).preimage (measurable_pi_apply p)).inter
         ((measurableSet_singleton true).preimage (measurable_pi_apply (p + 1)))).inter
         ((measurableSet_singleton false).preimage (measurable_pi_apply (p + 2)))
     · have : {β : Cantor | p ≥ start ∧ β p = true ∧ β (p + 1) = true ∧ β (p + 2) = false} = ∅ := by
-        ext β; simp [hp]
+        ext β; simp only [ge_iff_le, hp, false_and, ofPred_false, mem_empty_iff_false]
       rw [this]; exact MeasurableSet.empty
   cases o with
   | none =>
@@ -2145,7 +2171,7 @@ theorem measurable_next110 (start : ℕ) : Measurable fun β : Cantor ↦ next11
         simp only [mem_preimage, mem_singleton_iff, mem_empty_iff_false, iff_false, next110]
         split_ifs
         · simp; omega
-        · simp
+        · simp only [not_false_eq_true]
       rw [hEq]; exact MeasurableSet.empty
     · have hEq : (fun β ↦ next110 β start) ⁻¹' {some m} =
           {β : Cantor | m - 3 ≥ start ∧ β (m - 3) = true ∧
@@ -2183,7 +2209,7 @@ theorem measurable_redBitPos (k₀ n : ℕ) : Measurable fun β : Cantor ↦ red
       · intro h
         refine ⟨redBitPos β k₀ n, rfl, ?_⟩
         cases hprev : redBitPos β k₀ n with
-        | none => rw [hprev] at h; simp [h.symm]
+        | none => rw [hprev] at h; simp only [h.symm, Option.bind_none, ↓reduceIte, mem_univ]
         | some p => rw [hprev] at h; exact h
       · rintro ⟨prev, hprev, h2⟩
         rw [hprev]
@@ -2206,9 +2232,10 @@ theorem measurable_nextOne (start : ℕ) : Measurable fun β : Cantor ↦ nextOn
   have hhit : ∀ p : ℕ, MeasurableSet {β : Cantor | p ≥ start + 1 ∧ β p = true} := fun p ↦ by
     by_cases hp : p ≥ start + 1
     · have : {β : Cantor | p ≥ start + 1 ∧ β p = true} = {β : Cantor | β p = true} := by
-        ext β; simp [hp]
+        ext β; simp only [ge_iff_le, hp, true_and, mem_ofPred_eq]
       rw [this]; exact (measurableSet_singleton true).preimage (measurable_pi_apply p)
-    · have : {β : Cantor | p ≥ start + 1 ∧ β p = true} = ∅ := by ext β; simp [hp]
+    · have : {β : Cantor | p ≥ start + 1 ∧ β p = true} = ∅ := by ext β; simp only [ge_iff_le, hp,
+        false_and, ofPred_false, mem_empty_iff_false]
       rw [this]; exact MeasurableSet.empty
   cases o with
   | none =>
@@ -2256,7 +2283,7 @@ theorem measurable_blueOnePos (k₀ n : ℕ) : Measurable fun β : Cantor ↦ bl
       · intro h
         refine ⟨blueOnePos β k₀ n, rfl, ?_⟩
         cases hprev : blueOnePos β k₀ n with
-        | none => rw [hprev] at h; simp [h.symm]
+        | none => rw [hprev] at h; simp only [h.symm, Option.bind_none, ↓reduceIte, mem_univ]
         | some p => rw [hprev] at h; exact h
       · rintro ⟨prev, hprev, h2⟩
         rw [hprev]
@@ -2298,14 +2325,16 @@ theorem measurableSet_decoderDom (j : ℕ) : MeasurableSet (decoderDom j) := by
   split_ifs
   · have hEq : {t : ℝ | ∀ n, (redBitPos (binExpand t) (j / 2) n).isSome} =
         ⋂ n : ℕ, ((fun t ↦ redBitPos (binExpand t) (j / 2) n) ⁻¹' {none})ᶜ := by
-      ext t; simp [Option.isSome_iff_ne_none]
+      ext t; simp only [Option.isSome_iff_ne_none, ne_eq, mem_ofPred_eq, mem_iInter, mem_compl_iff,
+          mem_preimage, mem_singleton_iff]
     rw [hEq]
     exact MeasurableSet.iInter fun n ↦
       (((measurable_redBitPos (j / 2) n).comp measurable_binExpand)
         (measurableSet_singleton none)).compl
   · have hEq : {t : ℝ | ∀ n, (blueOnePos (binExpand t) (j / 2) n).isSome} =
         ⋂ n : ℕ, ((fun t ↦ blueOnePos (binExpand t) (j / 2) n) ⁻¹' {none})ᶜ := by
-      ext t; simp [Option.isSome_iff_ne_none]
+      ext t; simp only [Option.isSome_iff_ne_none, ne_eq, mem_ofPred_eq, mem_iInter, mem_compl_iff,
+          mem_preimage, mem_singleton_iff]
     rw [hEq]
     exact MeasurableSet.iInter fun n ↦
       (((measurable_blueOnePos (j / 2) n).comp measurable_binExpand)
@@ -2410,9 +2439,11 @@ private theorem decode_red_step {β : Cantor} {s v : List Bool} {bit : Bool} {ga
   refine ⟨hnext, hget_off 3 (by omega), by omega, ?_⟩
   intro q hq1 hq2
   by_cases hq4 : q = marker + 4
-  · subst hq4; simp [hget_off 4 (by omega)]
+  · subst hq4; simp only [hget_off 4 (by omega), List.getElem_cons_succ, List.getElem_cons_zero,
+      Bool.false_eq_true, false_and, not_false_eq_true]
   · by_cases hq5 : q = marker + 5
-    · subst hq5; simp [hget_off 5 (by omega)]
+    · subst hq5; simp only [hget_off 5 (by omega), List.getElem_cons_succ, List.getElem_cons_zero,
+        Bool.false_eq_true, false_and, not_false_eq_true]
     · have hq6 : marker + 6 ≤ q := by omega
       have hlen_pre : (prescribed ++ [false]).length = marker + 6 := by
         simp only [prescribed, marker, List.length_append, List.length_replicate,
@@ -2421,8 +2452,9 @@ private theorem decode_red_step {β : Cantor} {s v : List Bool} {bit : Bool} {ga
       · have hβlast : β (q + 1) = false := by
           rw [hβ_lt (q + 1) (by omega)]
           rw [List.getElem_append_right (by rw [List.length_append, hlen_pre]; omega)]
-          simp
-        simp [hβlast]
+          simp only [List.append_assoc, List.cons_append, List.nil_append, List.length_append,
+              List.length_cons, List.getElem_singleton]
+        simp only [hβlast, Bool.false_eq_true, and_false, not_false_eq_true]
       · have hqv : q - (marker + 6) + 1 < v.length := by omega
         have hβq : β q = v[q - (marker + 6)]'(by omega) := by
           rw [hβ_lt q (by omega)]
@@ -2471,7 +2503,7 @@ private theorem decode_red_branch {a : Cantor} {c : ℕ → Bool} {side : Bool}
       have hp0 : pAt 0 = [] := by
         have := hpAt_eq 0; simp [traceStep] at this; exact this.symm
       rcases hr0 : rootNode c side with ⟨V0, pt0, s0⟩
-      have hk₀ : k₀ = s0.length := by simp [k₀, hr0]
+      have hk₀ : k₀ = s0.length := by simp only [hr0, k₀]
       set prescribed := s0 ++ List.replicate (0 + i + 2) false ++
         [true, true, false, a 0, false]
       have hex := exists_isValidRedChoice (V := childCyl V0 (pickPt pt0) i)
@@ -2495,7 +2527,7 @@ private theorem decode_red_branch {a : Cantor} {c : ℕ → Bool} {side : Bool}
       set pn := pAt (n + 1)
       have hpn_len : pn.length = n + 1 := hpAt_len (n + 1)
       rcases hnd : nodeData a c side pn with ⟨V', ptIdx, s⟩
-      have hs_eq : (nodeData a c side pn).2.2 = s := by simp [hnd]
+      have hs_eq : (nodeData a c side pn).2.2 = s := by simp only [hnd]
       set prescribed := s ++ List.replicate (pn.length + i + 2) false ++
         [true, true, false, a pn.length, false]
       have hex := exists_isValidRedChoice (V := childCyl V' (pickPt ptIdx) i)
@@ -2523,11 +2555,11 @@ private theorem decode_red_branch {a : Cantor} {c : ℕ → Bool} {side : Bool}
     rw [hbin]
     intro n
     obtain ⟨pos, hpos, _⟩ := hclaim n
-    simp [hpos]
+    simp only [hpos, Option.isSome_some]
   · ext n
     simp only [decoder, hmod, ↓reduceIte, hdiv, hbin]
     obtain ⟨pos, hpos, hbit, _⟩ := hclaim n
-    simp [hpos, hbit]
+    simp only [hpos, hbit]
 
 /-- Helper for Lemma 3 (2): decode `a` from an infinite branch in the blue case. -/
 private theorem decode_blue_branch {a : Cantor} {c : ℕ → Bool} {side : Bool}
@@ -2557,12 +2589,12 @@ private theorem decode_blue_branch {a : Cantor} {c : ℕ → Bool} {side : Bool}
     | zero =>
       have hp0 : pAt 0 = [] := by
         have := hpAt_eq 0; simp [traceStep] at this; exact this.symm
-      simp [blueOnePos, hp0, nodeData, k₀]
+      simp only [blueOnePos, hp0, nodeData, k₀]
     | succ n ih =>
       obtain ⟨i, hi⟩ := hpAt_step n
       set pn := pAt n
       rcases hnd : nodeData a c side pn with ⟨V', ptIdx, s⟩
-      have hs_eq : (nodeData a c side pn).2.2 = s := by simp [hnd]
+      have hs_eq : (nodeData a c side pn).2.2 = s := by simp only [hnd]
       have htrue_s : true ∈ s := hs_eq ▸ (nodeData_invariants a c side pn).2.2.1
       have htz_lt : trailingZeros s < s.length := trailingZeros_lt_length_of_mem_true htrue_s
       set m0 := pn.length + i + 2
@@ -2582,11 +2614,13 @@ private theorem decode_blue_branch {a : Cantor} {c : ℕ → Bool} {side : Bool}
         omega
       have hβ_true : β (s.length + m) = true := by
         have hlt : s.length + m < (s ++ List.replicate m false ++ [true, false]).length := by
-          simp
+          simp only [List.append_assoc, List.length_append, List.length_replicate,
+              List.length_cons, List.length_nil, zero_add, Nat.reduceAdd, add_lt_add_iff_left,
+              lt_add_iff_pos_right, Order.lt_two_iff, zero_le]
         have h1 := mem_cylinder_iff.mp hcyl (s.length + m) hlt
         rw [h1]
         rw [List.getElem_append_right (by rw [List.length_append, List.length_replicate])]
-        simp
+        simp only [List.length_append, List.length_replicate, tsub_self, List.getElem_cons_zero]
       have hβ_between : ∀ q, lastTrueIdx s < q → q < s.length + m → β q = false := by
         intro q hq1 hq2
         have hlt : q < (s ++ List.replicate m false ++ [true, false]).length := by
@@ -2617,14 +2651,14 @@ private theorem decode_blue_branch {a : Cantor} {c : ℕ → Bool} {side : Bool}
     change ∀ n, (blueOnePos (binExpand t) k₀ n).isSome
     rw [hbin]
     intro n
-    simp [hpos_ind n]
+    simp only [hpos_ind n, Option.isSome_some]
   · ext n
     simp only [decoder, hmod, ↓reduceIte, hdiv, hbin, hpos_ind n, hpos_ind (n + 1)]
     obtain ⟨i, hi⟩ := hpAt_step n
     set pn := pAt n
     have hpn_len : pn.length = n := hpAt_len n
     rcases hnd : nodeData a c side pn with ⟨V', ptIdx, s⟩
-    have hs_eq : (nodeData a c side pn).2.2 = s := by simp [hnd]
+    have hs_eq : (nodeData a c side pn).2.2 = s := by simp only [hnd]
     have htrue_s : true ∈ s := hs_eq ▸ (nodeData_invariants a c side pn).2.2.1
     have htz_lt : trailingZeros s < s.length := trailingZeros_lt_length_of_mem_true htrue_s
     set m0 := pn.length + i + 2
@@ -2651,7 +2685,7 @@ private theorem decode_blue_branch {a : Cantor} {c : ℕ → Bool} {side : Bool}
       split_ifs with hcond
       · exact beq_iff_eq.mp hcond
       · have hne : (trailingZeros s + m0) % 2 ≠ targetParity := by
-          simpa [beq_iff_eq] using hcond
+          simpa only [ne_eq, beq_iff_eq] using hcond
         have htp : targetParity = 0 ∨ targetParity = 1 := by
           simp only [targetParity]; split_ifs <;> simp
         omega
@@ -2683,7 +2717,7 @@ theorem exists_decoder_of_mem_codePair_sdiff_D {a : Cantor} {c : ℕ → Bool}
       have hm_pos : 0 < m := by
         by_contra h0
         have : m = 0 := by omega
-        rw [this] at hm_none; simp [traceStep] at hm_none
+        rw [this] at hm_none; simp only [traceStep, reduceCtorEq] at hm_none
       obtain ⟨p, hp⟩ := Option.ne_none_iff_exists'.mp
         (Nat.find_min hex (show m - 1 < m by omega))
       have hyeq : y.val = pickPt (nodeData a c side p).2.1 :=
@@ -2694,9 +2728,10 @@ theorem exists_decoder_of_mem_codePair_sdiff_D {a : Cantor} {c : ℕ → Bool}
       rw [hysub, hD] at hEq
       exact hnotD (hEq ▸ mem_range_self _)
     have hnot_none : ¬∃ n, traceStep a c side y.val n = none := by
-      rintro ⟨n, hn⟩; have := hinf n; rw [hn] at this; simp at this
+      rintro ⟨n, hn⟩; have := hinf n; rw [hn] at this; simp only [Option.isSome_none,
+          Bool.false_eq_true] at this
     have ht_eq : t.val = binReal (branchBits a c side y.val) := by
-      rw [← hgt]; simp [graphFun, graphVal, dite_eq_right hnot_none]
+      rw [← hgt]; simp only [graphFun, graphVal, one_div, dite_eq_right hnot_none]
     obtain ⟨_, hzeros⟩ := branchBits_infinite_properties hinf
     have hinf_false : ∀ N, ∃ k ≥ N, branchBits a c side y.val k = false := fun N ↦ by
       obtain ⟨k, hk, hblk⟩ := hzeros 1 N
@@ -2739,7 +2774,7 @@ theorem graph_eq_closure_assigned (a : Cantor) (c : ℕ → Bool) (side : Bool) 
       have hinf : ∀ m, (traceStep a c side y.val m).isSome := by
         intro m; rw [Option.isSome_iff_ne_none]; intro h; exact hno ⟨m, h⟩
       have hval : (graphFun a c side y).val = binReal (branchBits a c side y.val) := by
-        simp [graphFun, graphVal, dite_eq_right hno]
+        simp only [graphFun, graphVal, one_div, dite_eq_right hno]
       obtain ⟨htrue, hzeros⟩ := branchBits_infinite_properties hinf
       have hirr : Irrational (graphFun a c side y).val := hval ▸ irrational_binReal htrue hzeros
       obtain ⟨n, hn⟩ := hyD
@@ -2752,7 +2787,7 @@ theorem graph_eq_closure_assigned (a : Cantor) (c : ℕ → Bool) (side : Bool) 
     have hm_none : traceStep a c side y.val m = none := Nat.find_spec hex
     have hm_pos : 0 < m := by
       by_contra h0; have : m = 0 := by omega
-      rw [this] at hm_none; simp [traceStep] at hm_none
+      rw [this] at hm_none; simp only [traceStep, reduceCtorEq] at hm_none
     obtain ⟨p, hp⟩ := Option.ne_none_iff_exists'.mp (Nat.find_min hex (show m - 1 < m by omega))
     have hyeq : y.val = pickPt (nodeData a c side p).2.1 :=
       (traceStep_succ_none_iff hp (traceStep_spec y.property (m - 1) p hp).2).mp

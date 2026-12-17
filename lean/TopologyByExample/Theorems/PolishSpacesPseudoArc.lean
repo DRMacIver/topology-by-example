@@ -136,7 +136,7 @@ private def TautCoverChain.rev {X : Type*} [TopologicalSpace X]
     have hpos : 0 < C.length := C.length_pos
     refine mem_iUnion.mpr ⟨⟨C.length - 1 - i.val, by dsimp only; omega⟩, ?_⟩
     have hidx : C.length - 1 - (C.length - 1 - i.val) = i.val := by omega
-    simpa [hidx] using hi
+    simpa only [hidx, Fin.eta] using hi
   taut i j hij := by
     have h := C.taut ⟨C.length - 1 - i.val, by omega⟩ ⟨C.length - 1 - j.val, by omega⟩ hij
     dsimp only at h
@@ -319,7 +319,7 @@ private theorem mem_connectedComponentIn_of_chains {X : Type*} [MetricSpace X] [
   have hall : ∀ k : ℕ, (hk : k ≤ m) → f ⟨k, by omega⟩ ∈ H₁ := by
     intro k hk
     induction k with
-    | zero => simpa [hf0] using hxH₁
+    | zero => simpa only [Fin.zero_eta, hf0] using hxH₁
     | succ k ih =>
       have hk' : k < m := by omega
       have hfk : f ⟨k, by omega⟩ ∈ H₁ := ih (by omega)
@@ -416,7 +416,7 @@ private def TautCoverChain.consolidate {X : Type*} [TopologicalSpace X]
       obtain ⟨t₁, ht₁, hx₁⟩ := mem_iUnion₂.mp hxi
       obtain ⟨t₂, ht₂, hx₂⟩ := mem_iUnion₂.mp hxj
       have h12 := (E.inter_nonempty t₁ t₂).mp ⟨x, hx₁, hx₂⟩
-      simpa [ht₁, ht₂] using hwalk.adj h12.1 h12.2
+      simpa only [ht₁, ht₂] using hwalk.adj h12.1 h12.2
     · rintro ⟨hij, hji⟩
       by_cases heq : i = j
       · subst heq
@@ -512,7 +512,7 @@ private def TautCoverChain.consolidate {X : Type*} [TopologicalSpace X]
       · simp only [h1, iUnion_true] at hx₁
         simp only [h2, iUnion_true] at hx₂
         have h12 := E.taut t₁ t₂ ⟨x, hx₁, hx₂⟩
-        simpa [h1, h2] using hwalk.adj h12.1 h12.2
+        simpa only [h1, h2] using hwalk.adj h12.1 h12.2
       · simp only [h2, iUnion_of_empty, isClosed_empty, IsClosed.closure_eq,
           mem_empty_iff_false] at hx₂
     · simp only [h1, iUnion_of_empty, isClosed_empty, IsClosed.closure_eq,
@@ -813,7 +813,7 @@ private theorem TautCoverChain.urysohnMap_props {X : Type*} [MetricSpace X] [Con
            Metric.infDist x A / (Metric.infDist x A + Metric.infDist x B)) from this Finset.univ
     intro s
     induction s using Finset.induction_on with
-    | empty => simpa using continuous_const
+    | empty => simpa only [compl_iUnion, Finset.sum_empty] using continuous_const
     | insert a s ha ih =>
       simp_rw [Finset.sum_insert ha]
       exact (hterm a).1.add ih
@@ -1234,13 +1234,13 @@ private theorem TautCoverChain.exists_monotone_subdivision {X : Type*} [MetricSp
     · have hj_eq : jM = ⟨0, by omega⟩ := Fin.ext hj0
       rw [hj_eq, hs0]; push_cast; linarith only [hxr.1]
     · have hL : (2 * τ ⟨j.val - 1, by have := j.isLt; omega⟩ + τ jM) / 3 ≤ D.urysohnMap x := by
-        have h := hxI.1; simpa [hj0, jM] using h
+        have h := hxI.1; simpa only [ge_iff_le, hj0, ↓reduceDIte] using h
       have hnj1 := abs_lt.mp (hτ_near ⟨j.val - 1, by omega⟩)
       have hstep := (hwalk (j.val - 1) (by have := j.isLt; omega)).2
       have hjs : (s jM).val ≤ (s ⟨j.val - 1, by omega⟩).val + 1 := by
         have : (⟨j.val - 1 + 1, by have := j.isLt; omega⟩ : Fin M) = jM :=
           Fin.ext (by dsimp [jM]; omega)
-        simpa [this] using hstep
+        simpa only [ge_iff_le, this] using hstep
       have hjs' : ((s jM).val : ℝ) ≤ (s ⟨j.val - 1, by omega⟩).val + 1 := by exact_mod_cast hjs
       linarith only [hL, hnj.1, hnj1.1, hjs']
   · by_cases hjl : j.val = M - 1
@@ -1248,7 +1248,7 @@ private theorem TautCoverChain.exists_monotone_subdivision {X : Type*} [MetricSp
       rw [hj_eq, hs1]; change D.urysohnMap x < (N : ℝ) + 1; linarith only [hxr.2]
     · have hR : D.urysohnMap x ≤
           (τ jM + 2 * τ ⟨j.val + 1, by have := j.isLt; omega⟩) / 3 := by
-        have h := hxI.2; simpa [hjl, jM] using h
+        have h := hxI.2; simpa only [ge_iff_le, hjl, ↓reduceDIte] using h
       have hnj1 := abs_lt.mp (hτ_near ⟨j.val + 1, by have := j.isLt; omega⟩)
       have hstep := (hwalk j.val (by have := j.isLt; omega)).2
       have hjs' : ((s ⟨j.val + 1, by have := j.isLt; omega⟩).val : ℝ) ≤ (s jM).val + 1 := by
@@ -1578,7 +1578,7 @@ private theorem TautCoverChain.exists_twoCrooked_mesh {X : Type*} [MetricSpace X
   cases dir₀
   · have hgap0 : r₀.val + 4 ≤ s₀.val := by
       have ⟨hd, hr, hs⟩ := hφ_mem 0
-      simpa [hr, hs] using (hfalse (φ 0) hd).1
+      simpa only [ge_iff_le, hr, hs] using (hfalse (φ 0) hd).1
     exact twoCrooked_upward_contra hNest D hgap0 hφ (fun k ↦ E (φ k)) (fun k ↦ w (φ k))
       (fun k ↦ a (φ k)) (fun k ↦ b (φ k))
       (fun k ↦ hEmesh (φ k)) (fun k ↦ hwWalk (φ k)) (fun k ↦ hwSub (φ k))
@@ -1589,7 +1589,7 @@ private theorem TautCoverChain.exists_twoCrooked_mesh {X : Type*} [MetricSpace X
         simpa [hr, hs] using (hfalse (φ k) hd).2 u v hau huv hvb)
   · have hgap0 : s₀.val + 4 ≤ r₀.val := by
       have ⟨hd, hr, hs⟩ := hφ_mem 0
-      simpa [hr, hs] using (htrue (φ 0) hd).1
+      simpa only [ge_iff_le, hs, hr] using (htrue (φ 0) hd).1
     let revIdx : ∀ k, Fin (E (φ k)).rev.length → Fin (E (φ k)).length := fun k i ↦
       ⟨(E (φ k)).length - 1 - i.val, by
         have hi : i.val < (E (φ k)).length := i.isLt; omega⟩
@@ -2048,7 +2048,7 @@ private theorem nFold_lift_twoCrooked {N K J L : ℕ} (hJ : 2 ≤ J) (hJK : J < 
   obtain ⟨Ψ, h0, h1, hW, hE⟩ := nFold_lift_suffix hJ hJK hKN hL hw hcr hw1 (L - 1)
     ⟨0, by omega⟩ false (by simp) (fun _ ↦ by rw [hw0]; omega) (fun h ↦ by cases h)
   refine ⟨Ψ, fun i hi ↦ hW i hi (Nat.zero_le _), ?_, h1, fun t ↦ hE t (Nat.zero_le _)⟩
-  simpa [hw0] using h0
+  simpa only [Fin.val_eq_zero_iff, Bool.false_eq_true, ↓reduceIte, hw0] using h0
 
 /-- Rounding projection from the factor-10 N-fold to the base N-fold, with error at most `5`. -/
 private def roundNFoldProj (N k j : ℕ) (hjk : j < k) (hkN : k ≤ N) :
@@ -2163,7 +2163,7 @@ private theorem exists_nFold_decomp {N M : ℕ} (_hN : 1 ≤ N) (hM : 1 ≤ M)
     have := hstep (b.val - a.val) (by have := b.isLt; omega)
     have hbeq : (⟨a.val + (b.val - a.val), by have := b.isLt; omega⟩ : Fin (M + 1)) = b :=
       Fin.ext (by dsimp only; have : a.val ≤ b.val := hab; omega)
-    simpa [hbeq] using this
+    simpa only [hbeq] using this
   have hM_ge : N + 2 * (k - j) ≤ M := by
     have h1 := (hwalk_dist ⟨0, by omega⟩ t₁ (Nat.zero_le _)).2
     have h2 := (hwalk_dist t₁ t₂ ht₁t₂.le).1
@@ -2461,7 +2461,7 @@ private theorem TautCoverChain.tipZero_rev {X : Type*} [TopologicalSpace X]
       (by dsimp only; omega)
     apply hrev
     have hidx : C.length - 1 - (C.length - 1 - i.val) = i.val := by omega
-    simpa [TautCoverChain.rev, hidx] using hxi
+    simpa only [rev, hidx, Fin.eta] using hxi
   · intro h i hi hxi
     have hiLt : i.val < C.length := i.isLt
     have hpos := C.length_pos
@@ -2479,7 +2479,7 @@ private theorem TautCoverChain.tipLast_rev {X : Type*} [TopologicalSpace X]
       (by dsimp [TautCoverChain.rev]; omega)
     apply hrev
     have hidx : C.length - 1 - (C.length - 1 - i.val) = i.val := by omega
-    simpa [TautCoverChain.rev, hidx] using hxi
+    simpa only [rev, hidx, Fin.eta] using hxi
   · intro h i hi hxi
     have hiLt : i.val < C.length := i.isLt
     have hpos := C.length_pos
@@ -2780,14 +2780,14 @@ private theorem TautCoverChain.unfold_at_zero_build {X : Type*} [MetricSpace X]
           have heq : (⟨1, by omega⟩ : Fin E.length) = ⟨k - r, by omega⟩ :=
             Fin.ext (by dsimp only; omega)
           exact ⟨heq ▸ hi1_eq ▸ hxi, hH₁O₁ (hZH₁ hxZ)⟩
-        · dsimp [linkFn]; simpa [hrk1] using hx0
+        · dsimp [linkFn]; simpa only [hrk1, lt_self_iff_false, ↓reduceDIte] using hx0
       · by_cases hrk2 : r = k
         · obtain ⟨x, hxY, hx0⟩ := hY_E0
           obtain ⟨i, hi1, hxi⟩ := mem_iUnion₂.mp (hH₂U₂ (hYH₂ hxY))
           have h0i := (E.inter_nonempty ⟨0, by omega⟩ i).mp ⟨x, hx0, hxi⟩
           have hi1_eq : i = ⟨1, by omega⟩ := Fin.ext (by dsimp only at h0i ⊢; omega)
           refine ⟨x, ?_, ?_⟩
-          · dsimp [linkFn]; simpa [hrk2] using hx0
+          · dsimp [linkFn]; simpa only [hrk2, lt_self_iff_false, ↓reduceDIte] using hx0
           · dsimp [linkFn]
             simp only [show ¬(r + 1 < k) by omega, show ¬(r + 1 = k) by omega, ↓reduceDIte]
             have heq : (⟨1, by omega⟩ : Fin E.length) = ⟨r + 1 - k, by omega⟩ :=
@@ -3199,7 +3199,7 @@ private theorem exists_tautCoverChain_start_at {X : Type*} [MetricSpace X] [Comp
   · by_cases hpM : p ∈ E.link ⟨E.length - 1, by omega⟩
     · have hrev_len : E.rev.length = E.length := rfl
       refine finish E.rev (by omega) (TautCoverChain.rev_hasMesh hEmesh) ?_ (by rwa [E.tipLast_rev])
-      simpa [TautCoverChain.rev] using hpM
+      simpa only [TautCoverChain.rev, tsub_zero] using hpM
     · have hE3 : 3 ≤ E.length := by
         obtain ⟨i, hi⟩ := E.exists_mem p
         have h0 : i.val ≠ 0 := fun h ↦ hp0 ((Fin.ext h : i = ⟨0, by omega⟩) ▸ hi)
@@ -3232,7 +3232,7 @@ private theorem exists_tautCoverChain_start_at {X : Type*} [MetricSpace X] [Comp
         exact finish F hF2 (hFmesh ε hEmesh) hpF (hWM.mono hFtip)
       · have hrev_len : E.rev.length = E.length := rfl
         have hErev_cl : closure V_M ⊆ E.rev.link ⟨0, by omega⟩ := by
-          simpa [TautCoverChain.rev] using hclVM.trans sdiff_subset
+          simpa only [TautCoverChain.rev, tsub_zero] using hclVM.trans sdiff_subset
         obtain ⟨F, hF2, hFmesh, hpF, _, hFtip⟩ := unfold_from_disjoint_tip
           hNest E.rev (by omega) (by rwa [E.tipZero_rev])
           (by rwa [E.tipLast_rev]) hVMo (by rwa [E.tipZero_rev]) hErev_cl
@@ -3552,7 +3552,8 @@ private theorem endpoints_of_nested {X : Type*} [MetricSpace X] [CompactSpace X]
       exact hy (mem_iUnion₂.mpr ⟨⟨j.val + 1, by have := j.isLt; omega⟩, by dsimp only; omega, hyj⟩)
   by_cases hqM : q ∈ E'.link ⟨E'.length - 1, by omega⟩
   · have hE'rev_len : E'.rev.length = E'.length := rfl
-    have hq_rev0 : q ∈ E'.rev.link ⟨0, by omega⟩ := by simpa [TautCoverChain.rev] using hqM
+    have hq_rev0 : q ∈ E'.rev.link ⟨0, by omega⟩ := by simpa only [TautCoverChain.rev,
+        tsub_zero] using hqM
     obtain ⟨R, hRlen, hRsub, _, hRq⟩ := E'.rev.make_exclusive_zero (by omega) hq_rev0
     have hRrev_len : R.rev.length = R.length := rfl
     refine ⟨R.rev, by omega, TautCoverChain.rev_hasMesh (fun i x hx y hy ↦
@@ -3564,7 +3565,7 @@ private theorem endpoints_of_nested {X : Type*} [MetricSpace X] [CompactSpace X]
         have h1 : p ∈ R.link ⟨R.length - 1 - s.val, by omega⟩ := hs
         have h2 := hRsub ⟨R.length - 1 - s.val, by omega⟩ h1
         have hidx : E'.length - 1 - (R.length - 1 - s.val) = s.val := by omega
-        simpa [TautCoverChain.rev, hidx] using h2
+        simpa only [TautCoverChain.rev, hidx] using h2
       by_contra hs0
       have h0s := (E'.inter_nonempty ⟨0, by omega⟩ ⟨s.val, hsLt⟩).mp ⟨p, hp_E'0, hs_old⟩
       have hs1 : s.val = 1 := by dsimp only at h0s; omega
@@ -3608,7 +3609,7 @@ private theorem endpoints_of_nested {X : Type*} [MetricSpace X] [CompactSpace X]
     have hE''rev_len : E''.rev.length = E''.length := rfl
     have hclVM_rev : closure V_M ⊆ E''.rev.link ⟨0, by omega⟩ := by
       have : E''.rev.link ⟨0, by omega⟩ = E'.link ⟨E'.length - 1, by omega⟩ := by
-        simpa [TautCoverChain.rev] using hE''last
+        simpa only [TautCoverChain.rev, tsub_zero] using hE''last
       rw [this]; exact hclVM.trans sdiff_subset
     obtain ⟨F, hF2, hFmesh, hqF, hFexcl, _⟩ := unfold_from_disjoint_tip
       hNest E''.rev (by omega)
@@ -3762,12 +3763,12 @@ private theorem matching_homeomorph {X : Type*} [MetricSpace X] [CompactSpace X]
   have hDref' : ∀ m (j : Fin (D (m + 1)).length),
       closure ((D (m + 1)).link j) ⊆ (D m).link (r' m j) := fun m j ↦ by
     have h := hDref m (finCongr (hlen (m + 1)).symm j)
-    simpa [r'] using h
+    simpa only [finCongr_apply, ge_iff_le, Fin.cast_cast, Fin.cast_eq_self, r'] using h
   have hCref' : ∀ m (j : Fin (D (m + 1)).length),
       closure ((C (m + 1)).link (finCongr (hlen (m + 1)).symm j)) ⊆
         (C m).link (finCongr (hlen m).symm (r' m j)) := fun m j ↦ by
     have h := hCref m (finCongr (hlen (m + 1)).symm j)
-    simpa [r'] using h
+    simpa only [finCongr_apply, Fin.cast_cast, Fin.cast_eq_self, ge_iff_le, r'] using h
   obtain ⟨g, hg_cont, hg_mem, hg_uniq⟩ :=
     exists_chainSystem_map D C (fun m ↦ (hlen m).symm) hCmesh r' hDref' hCref'
   have hgf : ∀ x, g (f x) = x := fun x ↦ by
@@ -3776,14 +3777,16 @@ private theorem matching_homeomorph {X : Type*} [MetricSpace X] [CompactSpace X]
     intro m
     obtain ⟨j, hxj, hfj⟩ := mem_iUnion₂.mp (hf_mem (m + 1) x)
     refine mem_iUnion₂.mpr ⟨finCongr (hlen m) (r m j), hDref m j hfj, ?_⟩
-    simpa using subset_closure (hCref m j (subset_closure hxj))
+    simpa only [finCongr_apply, Fin.cast_cast,
+        Fin.cast_eq_self] using subset_closure (hCref m j (subset_closure hxj))
   have hfg : ∀ y, f (g y) = y := fun y ↦ by
     symm
     apply hf_uniq (g y) y
     intro m
     obtain ⟨j, hyj, hgj⟩ := mem_iUnion₂.mp (hg_mem (m + 1) y)
     refine mem_iUnion₂.mpr ⟨finCongr (hlen m).symm (r' m j), hCref' m j hgj, ?_⟩
-    simpa using subset_closure (hDref' m j (subset_closure hyj))
+    simpa only [finCongr_apply, Fin.cast_cast,
+        Fin.cast_eq_self] using subset_closure (hDref' m j (subset_closure hyj))
   let h : X ≃ₜ X :=
     { toFun := f
       invFun := g
@@ -3870,10 +3873,12 @@ private theorem exists_backAndForth_base {p q p' q' : PseudoArcConstruction.Spac
   refine ⟨⟨C, D, by omega, by omega, ?_, ?_, hCp, hCq, hDp, hDq⟩⟩
   · intro i x hx y hy
     have h1 := hC0m _ x (hCsub i (subset_closure hx)) y (hCsub i (subset_closure hy))
-    simpa using h1
+    simpa only [CharP.cast_eq_zero, zero_add, ne_eq, one_ne_zero, not_false_eq_true, div_self,
+        gt_iff_lt] using h1
   · intro i x hx y hy
     have h1 := hD0m _ x (hDsub i (subset_closure hx)) y (hDsub i (subset_closure hy))
-    simpa using h1
+    simpa only [CharP.cast_eq_zero, zero_add, ne_eq, one_ne_zero, not_false_eq_true, div_self,
+        gt_iff_lt] using h1
 
 /-- Inductive step (`m → m + 1`) of the back-and-forth construction: refine `C`, realize in `D`,
 then refine `D'`, realize in `C'`. -/

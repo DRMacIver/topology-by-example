@@ -63,7 +63,8 @@ theorem inIdeal_of_finite {𝒜 : Set (Set ℕ)} {X : Set ℕ} (h : X.Finite) : 
 theorem inIdeal_of_mem {𝒜 : Set (Set ℕ)} {A : Set ℕ} (h : A ∈ 𝒜) : InIdeal 𝒜 A := by
   classical
   refine ⟨{A}, by simpa using h, ?_⟩
-  simp
+  simp only [Finset.mem_singleton, iUnion_iUnion_eq_left, _root_.sdiff_self, bot_eq_empty,
+      finite_empty]
 
 theorem InIdeal.union {𝒜 : Set (Set ℕ)} {X Y : Set ℕ} (hX : InIdeal 𝒜 X) (hY : InIdeal 𝒜 Y) :
     InIdeal 𝒜 (X ∪ Y) := by
@@ -189,7 +190,7 @@ theorem mad_exists_infinite_inter {𝒜 : Set (Set ℕ)} (h : IsMADFamily 𝒜) 
     · rintro x (rfl | hx) y (rfl | hy) hxy
       · exact absurd rfl hxy
       · exact hfin y hy
-      · simpa [AlmostDisjoint, inter_comm] using hfin x hx
+      · simpa only [AlmostDisjoint, inter_comm] using hfin x hx
       · exact h.2.1.2 x hx y hy hxy
   have := h.2.2 _ had (subset_insert _ _)
   exact hYn (this ▸ mem_insert Y 𝒜)
@@ -231,7 +232,7 @@ theorem mad_infinite_options {𝒜 : Set (Set ℕ)} (h : IsMADFamily 𝒜) {X : 
 def pre (f : ℕ → ℕ) (n : ℕ) : List ℕ := List.ofFn (fun i : Fin n => f i)
 
 @[simp] theorem pre_length (f : ℕ → ℕ) (n : ℕ) : (pre f n).length = n := by
-  simp [pre]
+  simp only [pre, List.length_ofFn]
 
 @[simp] theorem pre_zero (f : ℕ → ℕ) : pre f 0 = [] := rfl
 
@@ -240,7 +241,7 @@ theorem pre_succ (f : ℕ → ℕ) (n : ℕ) : pre f (n + 1) = pre f n ++ [f n] 
 
 theorem pre_prefix (f : ℕ → ℕ) {n m : ℕ} (h : n ≤ m) : pre f n <+: pre f m := by
   induction m with
-  | zero => simp [Nat.le_zero.mp h]
+  | zero => simp only [Nat.le_zero.mp h, pre_zero, List.prefix_rfl]
   | succ m ih =>
     rcases Nat.lt_or_ge n (m + 1) with h' | h'
     · rw [pre_succ]
@@ -249,12 +250,12 @@ theorem pre_prefix (f : ℕ → ℕ) {n m : ℕ} (h : n ≤ m) : pre f n <+: pre
 
 theorem pre_injective (f : ℕ → ℕ) : Function.Injective (pre f) := by
   intro n m h
-  simpa using congrArg List.length h
+  simpa only [pre_length] using congrArg List.length h
 
 /-- A prefix of an initial segment of `f` is an initial segment of `f`. -/
 theorem eq_pre_of_prefix {f : ℕ → ℕ} {s : List ℕ} {m : ℕ} (h : s <+: pre f m) :
     s = pre f s.length := by
-  have hle : s.length ≤ m := by simpa using h.length_le
+  have hle : s.length ≤ m := by simpa only [pre_length] using h.length_le
   have h2 := pre_prefix f hle
   exact List.prefix_of_prefix_length_le h h2 (by simp) |>.eq_of_length (by simp)
 
@@ -265,7 +266,7 @@ theorem append_singleton_prefix_pre {f : ℕ → ℕ} {u : List ℕ} {k m : ℕ}
   have hu : u = pre f u.length := (List.append_inj h1 (by simp)).1
   refine ⟨hu, ?_⟩
   have := (List.append_inj h1 (by simp)).2
-  simpa using this
+  simpa only [List.cons.injEq, and_true] using this
 
 /-! ### Trees -/
 
@@ -287,7 +288,7 @@ theorem IsTree.mem_of_prefix {T : Set (List ℕ)} (hT : IsTree T) {s t : List �
     (h : s <+: t) : s ∈ T := by
   obtain ⟨r, rfl⟩ := h
   induction r using List.reverseRecOn with
-  | nil => simpa using ht
+  | nil => simpa only [List.append_nil] using ht
   | append_singleton r k ih =>
     apply ih
     rw [← List.append_assoc] at ht
@@ -324,7 +325,7 @@ theorem exists_branch {T : Set (List ℕ)} (hsucc : ∀ s ∈ T, ∃ k, s ++ [k]
   have hseq_pre : ∀ n m, n ≤ m → seq n <+: seq m := by
     intro n m h
     induction m with
-    | zero => simp [Nat.le_zero.mp h]
+    | zero => simp only [Nat.le_zero.mp h, List.prefix_rfl]
     | succ m ih =>
       rcases Nat.lt_or_ge n (m + 1) with h' | h'
       · rw [hseq_succ]
@@ -334,7 +335,7 @@ theorem exists_branch {T : Set (List ℕ)} (hsucc : ∀ s ∈ T, ∃ k, s ++ [k]
   have hf : ∀ n, pre f n <+: seq n := by
     intro n
     induction n with
-    | zero => simp
+    | zero => simp only [pre_zero, List.nil_prefix]
     | succ n ih =>
       rw [pre_succ]
       have hpn : pre f n <+: seq (n + 1) := ih.trans (hseq_pre n (n + 1) (Nat.le_succ n))
@@ -435,7 +436,7 @@ theorem IsMiller.pre_eq_of_min_split {q : Set (List ℕ)} (hq : IsMiller q) {f :
       have hvne : v ≠ t := by
         intro h
         have := congrArg List.length h
-        simp [hv] at this
+        simp only [hv, List.length_take, inf_eq_right] at this
         omega
       have hvq : v ∈ q := hq.tree.mem_of_prefix ht hvt
       have hvns := hmin v huv hvt hvne
@@ -467,7 +468,7 @@ theorem IsMiller.frequently_split {q : Set (List ℕ)} (hq : IsMiller q) {f : �
     change pre f t.length ∈ Split q
     rw [hpt]; exact ht
   have h1 := hN this
-  have h2 : N + 1 ≤ t.length := by simpa using hut.length_le
+  have h2 : N + 1 ≤ t.length := by simpa only [Order.add_one_le_iff, pre_length] using hut.length_le
   omega
 
 /-! ### Pruning -/
@@ -503,7 +504,8 @@ theorem prune_isTree {q : Set (List ℕ)} (hq : IsTree q) (P : List ℕ → ℕ 
     IsTree (prune q P) := by
   refine ⟨⟨hq.1, fun u k hu _ => ?_⟩, fun s k hs => ((prune_append_iff hq).1 hs).2.1⟩
   have := hu.length_le
-  simp at this
+  simp only [List.length_append, List.length_cons, List.length_nil, zero_add, nonpos_iff_eq_zero,
+      Nat.add_eq_zero_iff, List.length_eq_zero_iff, one_ne_zero, and_false] at this
 
 theorem mem_split_prune {q : Set (List ℕ)} (hq : IsTree q) {P : List ℕ → ℕ → Prop}
     (hP : ∀ s ∈ Split q, {k | k ∈ succSet q s ∧ P s k}.Infinite) {s : List ℕ} :
@@ -536,7 +538,8 @@ theorem prune_isMiller {q : Set (List ℕ)} (hq : IsMiller q) {P : List ℕ → 
             intro hut'
             have := hu.length_le
             rw [hut'] at this
-            simp at this
+            simp only [List.length_append, List.length_cons, List.length_nil, zero_add,
+                add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at this
           exact hmin u h' hut hne hus
     exact ⟨t, (mem_split_prune hq.tree hP).2 ⟨ht, htp⟩, hst⟩
 
@@ -601,14 +604,17 @@ theorem mem_split_restrict {q : Set (List ℕ)} {t s : List ℕ} :
         · exact absurd h2 hts
     have hlen : s.length < t.length := by
       have := hk'.length_le
-      simp at this
+      simp only [List.length_append, List.length_cons, List.length_nil, zero_add,
+          Order.add_one_le_iff] at this
       omega
     rw [List.prefix_iff_eq_take] at hk'
     have h1 := congrArg (fun l => l.getD s.length 0) hk'
     simp only [List.getD_eq_getElem?_getD] at h1
     simp only [mem_singleton_iff, List.getD_eq_getElem?_getD]
     rw [List.getElem?_take] at h1
-    simpa [hlen] using h1
+    simpa only [hlen, getElem?_pos, Option.getD_some, List.length_append, List.length_cons,
+        List.length_nil, zero_add, lt_add_iff_pos_right, Order.lt_one_iff, Std.le_refl,
+        List.getElem_append_right, tsub_self, List.getElem_cons_zero, ↓reduceIte] using h1
   · rintro ⟨hs, hts⟩
     refine ⟨⟨hs.1, Or.inr hts⟩, hs.2.mono ?_⟩
     intro k hk
@@ -720,7 +726,7 @@ theorem capNodes_level_finite {q : Set (List ℕ)} (hq : IsTree q) (H : List ℕ
   | zero =>
     refine (finite_singleton ([] : List ℕ)).subset ?_
     rintro s ⟨-, hs⟩
-    simpa using hs
+    simpa only [mem_singleton_iff, List.length_eq_zero_iff] using hs
   | succ ℓ ih =>
     let K : List ℕ → Set ℕ := fun s' =>
       if s' ∈ Split q then Iio (H s') else succSet q s'
@@ -737,11 +743,13 @@ theorem capNodes_level_finite {q : Set (List ℕ)} (hq : IsTree q) (H : List ℕ
     rintro s ⟨⟨hsq, hts, hcap⟩, hlen⟩
     obtain ⟨s', k, rfl⟩ : ∃ s' k, s = s' ++ [k] := by
       rcases List.eq_nil_or_concat s with h | ⟨L, b, h⟩
-      · subst h; simp at hlen
+      · subst h; simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+          and_false] at hlen
       · exact ⟨L, b, by simpa using h⟩
     by_cases hts' : t <+: s'
     · right
-      have hs'len : s'.length = ℓ := by simpa using hlen
+      have hs'len : s'.length = ℓ := by simpa only [List.length_append, List.length_cons,
+          List.length_nil, zero_add, Nat.add_right_cancel_iff] using hlen
       refine mem_iUnion₂.2 ⟨s', ⟨⟨hq.2 _ _ hsq, hts', fun u j htu hu hus =>
         hcap u j htu (hu.trans (List.prefix_append _ _)) hus⟩, hs'len⟩, k, ?_, rfl⟩
       by_cases h : s' ∈ Split q
@@ -784,7 +792,7 @@ theorem exists_catching_bound {q : Set (List ℕ)} (hq : IsMiller q) {ι : Type}
     intro ℓ hℓ
     refine ⟨hf ℓ, pre_prefix f hℓ, fun u k htu hu hus => ?_⟩
     obtain ⟨hu1, hu2⟩ := append_singleton_prefix_pre hu
-    have hNu : N ≤ u.length := by simpa [ht] using htu.length_le
+    have hNu : N ≤ u.length := by simpa only [ht, pre_length] using htu.length_le
     have := hN u.length hNu (hu1 ▸ hus)
     rw [hu2, ← hu1] at *
     exact this
@@ -807,7 +815,7 @@ theorem exists_catching_bound {q : Set (List ℕ)} (hq : IsMiller q) {ι : Type}
   · rw [hpre]; exact hsplit
   · have hlen : ℓ ≤ (ns u).length := by
       have := hus.length_le
-      simpa [hu] using this
+      simpa only [hu, ge_iff_le, pre_length] using this
     have h1 : f (ns u).length < H i (pre f (ns u).length) :=
       hN _ (by have := le_max_right a N; omega) (by rw [hpre]; exact hsplit)
     have h2 : H i (ns u) + 1 ≤ φ (t, i) ℓ := by
@@ -843,7 +851,7 @@ theorem prune_ge_isMiller {q : Set (List ℕ)} (hq : IsMiller q) (G : List ℕ �
     IsMiller (prune q fun s k => G s ≤ k) := by
   refine prune_isMiller hq fun s hs => ?_
   have : {k | k ∈ succSet q s ∧ G s ≤ k} = succSet q s \ Iio (G s) := by
-    ext k; simp [not_lt]
+    ext k; simp only [mem_ofPred_eq, Set.mem_sdiff, mem_Iio, not_lt]
   rw [this]
   exact hs.2.sdiff (finite_Iio _)
 
@@ -946,7 +954,8 @@ theorem exists_bound_of_not_good {q : Set (List ℕ)} (_hq : IsMiller q) {S : Se
       ∃ b < a, t ∈ Φ (OrdinalApprox.lfpApprox Φ ⊥ b) := by
     intro a t ht
     rw [OrdinalApprox.lfpApprox] at ht
-    simpa using ht
+    simpa only [bot_eq_empty, iSup_eq_iUnion, empty_subset, sup_of_le_right, mem_iUnion,
+        exists_prop] using ht
   have hne : ∀ s ∈ Split q, {a | s ∈ Φ (OrdinalApprox.lfpApprox Φ ⊥ a)}.Nonempty := by
     intro s hs
     refine ⟨Cardinal.ord (Order.succ (Cardinal.mk (Set (List ℕ)))), ?_⟩
@@ -1045,7 +1054,7 @@ theorem exists_dominating_enum : ∃ d : Ordinal.{0} → (ℕ → ℕ),
     have hξ : ξ.val < dOrd := ξ.property
     have hd : d ξ.val = f := by
       simp only [d, hξ, ↓reduceDIte]
-      simp [ξ]
+      simp only [Subtype.coe_eta, OrderIso.apply_symm_apply, Equiv.apply_symm_apply, ξ]
     rwa [hd]
   · have h1 := Cardinal.mk_image_le_lift (f := d) (s := Iio γ)
     rw [Ordinal.cardinalMk_Iio, Cardinal.lift_lift] at h1
@@ -1177,7 +1186,7 @@ theorem exists_injective_choice_nat {α : Type*} {O : ℕ → Set α} (h : ∀ n
       rw [hL]
       rcases Nat.lt_succ_iff_lt_or_eq.mp hmn with h' | h'
       · exact List.mem_append_left _ (ih h')
-      · subst h'; simp
+      · subst h'; simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_true]
   refine ⟨fun n => step n (L n), ?_, fun n => (hstep n (L n)).1⟩
   intro m n hmn
   by_contra hne
@@ -1193,7 +1202,7 @@ theorem exists_injective_choice {α : Type*} {O : List ℕ → Set α} (h : ∀ 
   obtain ⟨c, hc, hcO⟩ := exists_injective_choice_nat (O := fun n => O (Denumerable.ofNat _ n))
     (fun n => h _)
   refine ⟨fun s => c (Encodable.encode s), hc.comp Encodable.encode_injective, fun s => ?_⟩
-  simpa using hcO (Encodable.encode s)
+  simpa only [Denumerable.ofNat_encode] using hcO (Encodable.encode s)
 
 theorem eventually_atTop_of_finite {P : ℕ → Prop} (h : {n | ¬ P n}.Finite) :
     ∀ᶠ n in atTop, P n := by
@@ -1292,7 +1301,8 @@ theorem exists_positive_branch_of_card_lt {𝒜 : Set (Set ℕ)} (h𝒜 : IsMADF
     have h2 : {n | ¬ A (pre f n) ∉ F0}.Finite := by
       refine (F0.finite_toSet.preimage ((hAinj.comp (pre_injective f)).injOn)).subset ?_
       intro n hn
-      simpa using hn
+      simpa only [mem_preimage, Function.comp_apply, SetLike.mem_coe, Decidable.not_not,
+          mem_ofPred_eq] using hn
     filter_upwards [eventually_atTop_of_finite h1, eventually_atTop_of_finite h2] with n hn1 hn2
     exact hH F (pre f n) (by rw [hFF]; exact hn2) (hA _).1 (f n)
       ⟨(hfP' n).1, by rw [hFF]; exact hn1⟩
@@ -1342,7 +1352,7 @@ def skel (t : List ℕ → ℕ → List ℕ) (w₀ : List ℕ) (u : List ℕ) : 
 theorem skel_nil : skel t w₀ [] = w₀ := rfl
 
 theorem skel_concat (u : List ℕ) (i : ℕ) : skel t w₀ (u ++ [i]) = t (skel t w₀ u) i := by
-  simp [skel, List.foldl_append]
+  simp only [skel, List.foldl_append, List.foldl_cons, List.foldl_nil]
 
 private theorem prefix_eq_of_length {l₁ l₂ l : List ℕ} (h1 : l₁ <+: l) (h2 : l₂ <+: l)
     (h : l₁.length = l₂.length) : l₁ = l₂ :=
@@ -1356,7 +1366,7 @@ private theorem exists_concat_prefix {x y : List ℕ} (h : x <+: y) (hne : x ≠
     ∃ c, x ++ [c] <+: y := by
   obtain ⟨r, rfl⟩ := h
   cases r with
-  | nil => simp at hne
+  | nil => simp only [List.append_nil, ne_eq, not_true_eq_false] at hne
   | cons c r => exact ⟨c, r, by simp⟩
 
 variable (hw₀ : w₀ ∈ W) (hP : ∀ s ∈ W, ∀ i, t s i ∈ W ∧ s ++ [e s i] <+: t s i)
@@ -1387,7 +1397,7 @@ theorem skel_length_lt (u : List ℕ) (i : ℕ) :
 theorem skel_mono {u v : List ℕ} (h : u <+: v) : skel t w₀ u <+: skel t w₀ v := by
   obtain ⟨r, rfl⟩ := h
   induction r using List.reverseRecOn with
-  | nil => simp
+  | nil => simp only [List.append_nil, List.prefix_rfl]
   | append_singleton r i ih =>
     rw [← List.append_assoc]
     exact ih.trans (skel_prefix_step hw₀ hP _ i)
@@ -1877,10 +1887,10 @@ theorem inIdeal_opp_of_lt_alpha (had : PairwiseAD 𝒜) (hS : OmegaSplitting S) 
   have hζd : ζ < dOrd := hζ.trans (alpha_lt had hS hX)
   simp only [posSplitSet, mem_ofPred_eq, not_and, not_not] at hnot
   by_cases h : InIdeal 𝒜 (X \ S ζ)
-  · have hb : bitsOf 𝒜 S X ζ = true := by simp [bitsOf, h]
+  · have hb : bitsOf 𝒜 S X ζ = true := by simp only [bitsOf, h, decide_true]
     rw [hb]
-    simpa [side, ← Set.sdiff_eq] using h
-  · have hb : bitsOf 𝒜 S X ζ = false := by simp [bitsOf, h]
+    simpa only [side, Bool.not_true, Bool.false_eq_true, ↓reduceIte, ← Set.sdiff_eq] using h
+  · have hb : bitsOf 𝒜 S X ζ = false := by simp only [bitsOf, h, decide_false]
     rw [hb]
     by_contra h'
     exact h (hnot hζd (by simpa [side] using h'))
@@ -1888,11 +1898,11 @@ theorem inIdeal_opp_of_lt_alpha (had : PairwiseAD 𝒜) (hS : OmegaSplitting S) 
 
 theorem bitsOf_eq_true {X : Set ℕ} {ζ : Ordinal.{0}} :
     bitsOf 𝒜 S X ζ = true ↔ InIdeal 𝒜 (X \ S ζ) := by
-  simp [bitsOf]
+  simp only [bitsOf, decide_eq_true_eq]
 
 theorem bitsOf_eq_false {X : Set ℕ} {ζ : Ordinal.{0}} :
     bitsOf 𝒜 S X ζ = false ↔ ¬ InIdeal 𝒜 (X \ S ζ) := by
-  simp [bitsOf]
+  simp only [bitsOf, decide_eq_false_iff_not]
 
 theorem compl_side (T : Set ℕ) (b : Bool) : (side T b)ᶜ = side T (!b) := by
   cases b <;> simp [side]
@@ -1947,8 +1957,8 @@ theorem child_pos (had : PairwiseAD 𝒜) (hS : OmegaSplitting S) {X : Set ℕ}
     (hX : ¬ InIdeal 𝒜 X) (b : Bool) : ¬ InIdeal 𝒜 (child 𝒜 S X b) := by
   obtain ⟨-, h1, h2⟩ := alpha_mem had hS hX
   cases b
-  · simpa [child, side, ← Set.sdiff_eq] using h2
-  · simpa [child, side] using h1
+  · simpa only [child, side, Bool.false_eq_true, ↓reduceIte, ← Set.sdiff_eq] using h2
+  · simpa only [child, side, ↓reduceIte] using h1
 
 theorem child_subset (X : Set ℕ) (b : Bool) : child 𝒜 S X b ⊆ X := inter_subset_left
 
@@ -1963,11 +1973,13 @@ theorem alpha_lt_alpha_child (had : PairwiseAD 𝒜) (hS : OmegaSplitting S) {X 
   · apply h1
     apply inIdeal_of_finite
     convert finite_empty
-    ext x; simp [child, side]
+    ext x; simp only [child, side, Bool.false_eq_true, ↓reduceIte, mem_inter_iff, mem_compl_iff,
+        mem_empty_iff_false, iff_false, not_and, and_imp, imp_self, implies_true]
   · apply h2
     apply inIdeal_of_finite
     convert finite_empty
-    ext x; simp [child, side]
+    ext x; simp only [child, side, ↓reduceIte, Set.mem_sdiff, mem_inter_iff, mem_empty_iff_false,
+        iff_false, not_and, not_not, and_imp, imp_self, implies_true]
 
 theorem bitsOf_child (had : PairwiseAD 𝒜) (hS : OmegaSplitting S) {X : Set ℕ}
     (hX : ¬ InIdeal 𝒜 X) (b : Bool) : bitsOf 𝒜 S (child 𝒜 S X b) (alpha 𝒜 S X) = b := by
@@ -1975,11 +1987,13 @@ theorem bitsOf_child (had : PairwiseAD 𝒜) (hS : OmegaSplitting S) {X : Set �
   cases b
   · rw [bitsOf_eq_false]
     convert hc using 2
-    ext x; simp [child, side]
+    ext x; simp only [child, side, Bool.false_eq_true, ↓reduceIte, Set.mem_sdiff, mem_inter_iff,
+        mem_compl_iff, and_self_right]
   · rw [bitsOf_eq_true]
     apply inIdeal_of_finite
     convert finite_empty
-    ext x; simp [child, side]
+    ext x; simp only [child, side, ↓reduceIte, Set.mem_sdiff, mem_inter_iff, mem_empty_iff_false,
+        iff_false, not_and, not_not, and_imp, imp_self, implies_true]
 
 /-! ### Splitting along a branch of the binary tree -/
 
@@ -2102,7 +2116,8 @@ end PosCode
 
 theorem mk_nat_bool : #(ℕ → Bool) = 𝔠 := by
   rw [← Cardinal.two_power_aleph0]
-  simp
+  simp only [mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const, lift_eq_id, id_eq,
+      mk_eq_aleph0, two_power_aleph0]
 
 /-- Among the continuum many limit codes, one is extended by no code of a small family. -/
 theorem exists_etaG_fresh {𝒜 : Set (Set ℕ)} {S : Ordinal.{0} → Set ℕ} (had : PairwiseAD 𝒜)
@@ -2216,7 +2231,7 @@ theorem extend {S : Ordinal.{0} → Set ℕ} (hS : OmegaSplitting S)
   have hbitsY : ∀ ζ < η.1, ((Y1 ∩ X) \ side (S ζ) (η.2 ζ)).Finite := by
     intro ζ hζ
     set t : η.1.ToType := Ordinal.ToType.mk ⟨ζ, hζ⟩
-    have htζ : tz t = ζ := by simp [t, tz]
+    have htζ : tz t = ζ := by simp only [OrderIso.symm_apply_apply, tz, t]
     have h1 := hFfin t
     rw [htζ] at h1
     have h2 : (Y1 ∩ ⋃ a ∈ F t, a).Finite := by
@@ -2377,7 +2392,7 @@ theorem exists_partition {Y : Set ℕ} (hY : Y.Infinite) :
     refine (Set.infinite_of_injective_forall_mem (f := fun m => y (Nat.pair n m)) ?_ ?_)
     · intro a b h
       have := congrArg (fun j => (Nat.unpair j).2) (hy h)
-      simpa using this
+      simpa only [Nat.unpair_pair] using this
     · intro m
       exact ⟨Nat.pair n m, by simp, rfl⟩
   · intro m n hmn
@@ -2550,7 +2565,7 @@ theorem treeSplitSet_nonempty (hS : OmegaSplitting S) {q : Set (List ℕ)} (hq :
     (treeSplitSet S q).Nonempty := by
   obtain ⟨ξ, hξ, hsplit⟩ := hS (splitSuccFam q) (splitSuccFam_infinite q)
   refine ⟨ξ, hξ, good_of_splitsInf hq fun n => (hsplit n).1, good_of_splitsInf hq fun n => ?_⟩
-  simpa [Set.sdiff_eq] using (hsplit n).2
+  simpa only [Set.sdiff_eq] using (hsplit n).2
 
 /-- The first splitting index of a Miller tree is a splitting index. -/
 theorem treeAlpha_mem (hS : OmegaSplitting S) {q : Set (List ℕ)} (hq : IsMiller q) :
@@ -2565,27 +2580,27 @@ theorem treeAlpha_lt (hS : OmegaSplitting S) {q : Set (List ℕ)} (hq : IsMiller
 /-- A bit of the code is `true` exactly when the tree is good for `S ζ`. -/
 theorem treeCode_bit_eq_true {q : Set (List ℕ)} {ζ : Ordinal.{0}} :
     (treeCode S q).2 ζ = true ↔ Good q (S ζ) := by
-  simp [treeCode]
+  simp only [treeCode, decide_eq_true_eq]
 
 /-- A bit of the code is `false` exactly when the tree is not good for `S ζ`. -/
 theorem treeCode_bit_eq_false {q : Set (List ℕ)} {ζ : Ordinal.{0}} :
     (treeCode S q).2 ζ = false ↔ ¬ Good q (S ζ) := by
-  simp [treeCode]
+  simp only [treeCode, decide_eq_false_iff_not]
 
 /-- Below the length, the side opposite to the bit is not good. -/
 theorem not_good_opp_of_lt {q : Set (List ℕ)} (_hq : IsMiller q) {ζ : Ordinal.{0}}
     (hζ : ζ < treeAlpha S q) :
     ¬ Good q (side (S ζ) (!(treeCode S q).2 ζ)) := by
   rcases (treeSplitSet S q).eq_empty_or_nonempty with he | hne
-  · simp [treeAlpha, he] at hζ
+  · simp only [treeAlpha, he, Ordinal.sInf_empty, not_lt_zero] at hζ
   have hnot : ζ ∉ treeSplitSet S q := notMem_of_lt_csInf' hζ
   have hζd : ζ < dOrd := hζ.trans (csInf_mem hne).1
   simp only [treeSplitSet, mem_ofPred_eq, not_and] at hnot
   cases hb : (treeCode S q).2 ζ
   · rw [treeCode_bit_eq_false] at hb
-    simpa [side] using hb
+    simpa only [side, Bool.not_false, ↓reduceIte] using hb
   · rw [treeCode_bit_eq_true] at hb
-    simpa [side] using hnot hζd hb
+    simpa only [side, Bool.not_true, Bool.false_eq_true, ↓reduceIte] using hnot hζd hb
 
 /-- Codes grow as Miller trees shrink. -/
 theorem codeLE_treeCode (hS : OmegaSplitting S) {q q' : Set (List ℕ)} (hq : IsMiller q)
@@ -2746,7 +2761,7 @@ theorem exists_escape (hS : OmegaSplitting S) (hG : GoodFam S G)
         rw [← pre_succ]; exact hfp (n + 1)
       exact absurd (hbA (pre f n) _ (f n) ⟨hsucc, hn⟩) (not_lt.mpr hb)
     · set t : τ.1.ToType := Ordinal.ToType.mk ⟨ζ, hζτ⟩
-      have htζ : (Ordinal.ToType.mk.symm t).val = ζ := by simp [t]
+      have htζ : (Ordinal.ToType.mk.symm t).val = ζ := by simp only [OrderIso.symm_apply_apply, t]
       refine ⟨Sum.inr t, ?_⟩
       have hfin := hG.bits x hxG ζ hζx
       have hside : x.2.2 ζ = !τ.2 ζ := by
@@ -2823,7 +2838,7 @@ theorem exists_limit_of_prefix_chain {t : ℕ → List ℕ} (hmono : ∀ n, t n 
   refine ⟨fun m => (t (m + 1)).getD m 0, fun n => ?_⟩
   have : pre (fun m => (t (m + 1)).getD m 0) n = (t n).take n := by
     refine List.ext_getElem (by simp [hlen n]) fun i h1 h2 => ?_
-    have hi : i < n := by simpa using h1
+    have hi : i < n := by simpa only [List.getD_eq_getElem?_getD, pre_length] using h1
     have hl : i < (t (i + 1)).length := by have := hlen (i + 1); omega
     simp only [pre, List.getElem_ofFn, List.getElem_take]
     rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hl, Option.getD_some]

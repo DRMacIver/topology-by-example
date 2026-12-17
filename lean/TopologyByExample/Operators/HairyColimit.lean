@@ -126,10 +126,12 @@ theorem isOpen_hairyBasic {Y F : Type*} [TopologicalSpace Y] [TopologicalSpace F
       rw [heq]; exact hOo
     · by_cases hzW : z ∈ W
       · have heq : {t : F | (⟨z, t⟩ : Hairy Y F f₀) ∈ hairyBasic f₀ y W O} = Set.univ := by
-          ext t; simp [hairyBasic, hzy, hzW]
+          ext t; simp only [hairyBasic, ne_eq, mem_ofPred_eq, hzy, false_and, hzW,
+              not_false_eq_true, and_self, or_true, ofPred_true, mem_univ]
         rw [heq]; exact isOpen_univ
       · have heq : {t : F | (⟨z, t⟩ : Hairy Y F f₀) ∈ hairyBasic f₀ y W O} = ∅ := by
-          ext t; simp [hairyBasic, hzy, hzW]
+          ext t; simp only [hairyBasic, ne_eq, mem_ofPred_eq, hzy, false_and, hzW,
+              not_false_eq_true, and_true, or_self, ofPred_false, mem_empty_iff_false]
         rw [heq]; exact isOpen_empty
   · rcases hz with ⟨rfl, _⟩ | ⟨hzW, hzy⟩
     · exact ⟨W, hWo, hyW, fun u hu huy t ↦ Or.inr ⟨hu, huy⟩⟩
@@ -151,7 +153,8 @@ theorem isOpen_hairySlice {Y F : Type*} [TopologicalSpace Y] [TopologicalSpace F
       ext t; simp only [hairySlice, mem_ofPred_eq, true_and]
     rw [heq]; exact hOo
   · have heq : {t : F | (⟨z, t⟩ : Hairy Y F f₀) ∈ hairySlice f₀ y O} = ∅ := by
-      ext t; simp [hairySlice, hzy]
+      ext t; simp only [hairySlice, mem_ofPred_eq, hzy, false_and, ofPred_false,
+          mem_empty_iff_false]
     rw [heq]; exact isOpen_empty
 
 theorem continuous_hairyProj {Y F : Type*} [TopologicalSpace Y] [TopologicalSpace F] (f₀ : F) :
@@ -162,10 +165,10 @@ theorem continuous_hairyProj {Y F : Type*} [TopologicalSpace Y] [TopologicalSpac
   refine ⟨fun y ↦ ?_, fun y hyW ↦ ⟨W, hWo, hyW, fun z hzW _ _ ↦ hzW⟩⟩
   by_cases hyW : y ∈ W
   · have heq : {t : F | (⟨y, t⟩ : Hairy Y F f₀) ∈ hairyProj ⁻¹' W} = Set.univ := by
-      ext t; simp [hairyProj, hyW]
+      ext t; simp only [mem_preimage, hairyProj, hyW, ofPred_true, mem_univ]
     rw [heq]; exact isOpen_univ
   · have heq : {t : F | (⟨y, t⟩ : Hairy Y F f₀) ∈ hairyProj ⁻¹' W} = ∅ := by
-      ext t; simp [hairyProj, hyW]
+      ext t; simp only [mem_preimage, hairyProj, hyW, ofPred_false, mem_empty_iff_false]
     rw [heq]; exact isOpen_empty
 
 theorem isEmbedding_hairyFiber {Y F : Type*} [TopologicalSpace Y] [TopologicalSpace F] [T1Space Y]
@@ -175,7 +178,8 @@ theorem isEmbedding_hairyFiber {Y F : Type*} [TopologicalSpace Y] [TopologicalSp
   constructor
   · intro hOo
     refine ⟨hairyBasic f₀ y Set.univ O, isOpen_hairyBasic isOpen_univ trivial hOo, ?_⟩
-    ext t; simp [hairyBasic, hairyFiber]
+    ext t; simp only [hairyBasic, mem_univ, ne_eq, true_and, preimage_ofPred_eq, hairyFiber,
+        not_true_eq_false, or_false, ofPred_mem_eq]
   · rintro ⟨U, hUo, rfl⟩
     exact (isOpen_hairy_iff.mp hUo).1 y
 
@@ -546,7 +550,7 @@ theorem hairy_locallyConnected {Y F : Type*} [TopologicalSpace Y] [TopologicalSp
           intro p hp
           obtain ⟨z, _⟩ := mem_iUnion.mp hp
           exact hne ⟨z⟩
-        simpa [hemp] using hfirst
+        simpa only [ne_eq, hemp, empty_subset, sup_of_le_left] using hfirst
     · rintro ⟨z, s⟩ (⟨rfl, hsO⟩ | ⟨hzW, hzy⟩)
       · exact hU₀U (hOO₀ hsO)
       · exact hU₀U (hW₀ z (hWW₀ hzW) hzy s)
@@ -594,7 +598,7 @@ theorem hairy_totallyPathDisconnected {Y F : Type*} [TopologicalSpace Y] [Topolo
   have hconst : ∀ s : unitInterval, (γ s).fst = y₁ := fun s ↦ by
     have hγ' := (γ.subpath 0 s).map (continuous_hairyProj f₀)
     have heq := TotallyPathDisconnectedSpace.eq_of_joined _ _ ⟨hγ'⟩
-    simpa [hairyProj, γ.source] using heq.symm
+    simpa only [hairyProj, γ.source] using heq.symm
   let γF : Path t₁ t₂ :=
     { toFun := fun s ↦ (γ s).snd
       continuous_toFun := by
@@ -604,7 +608,7 @@ theorem hairy_totallyPathDisconnected {Y F : Type*} [TopologicalSpace Y] [Topolo
           exact Hairy.ext (hconst s).symm rfl
         rw [heq]
         exact γ.continuous
-      source' := by simp
+      source' := by simp only [Path.source]
       target' := by simp }
   have ht : t₁ = t₂ := TotallyPathDisconnectedSpace.eq_of_joined t₁ t₂ ⟨γF⟩
   exact Hairy.ext rfl ht
@@ -857,18 +861,18 @@ theorem embed_injective {Y F : Type} (f₀ : F) (N : ℕ) :
   subst hb
   refine Stage.ext rfl (funext fun i ↦ ?_)
   have := congrFun (congrArg Space.tail h) i.val
-  simpa [embed, i.isLt] using this
+  simpa only [embed, i.isLt, ↓reduceDIte, Fin.eta] using this
 
 theorem mem_stageSet_iff {Y F : Type} {f₀ : F} {N : ℕ} {x : Space Y F f₀} :
     x ∈ stageSet f₀ N ↔ ∀ n ≥ N, x.tail n = f₀ := by
   constructor
   · rintro ⟨p, rfl⟩ n hn
-    simp [embed, not_lt.mpr hn]
+    simp only [embed, not_lt.mpr hn, ↓reduceDIte]
   · intro h
     refine ⟨retract N x, Space.ext rfl (funext fun n ↦ ?_)⟩
     by_cases hn : n < N
-    · simp [embed, retract, hn]
-    · simp [embed, hn, h n (not_lt.mp hn)]
+    · simp only [embed, retract, dite_eq_ite, hn, ↓reduceIte]
+    · simp only [embed, hn, ↓reduceDIte, h n (not_lt.mp hn)]
 
 theorem stageSet_mono {Y F : Type} (f₀ : F) {M N : ℕ} (h : M ≤ N) :
     stageSet (Y := Y) f₀ M ⊆ stageSet f₀ N := fun _ hx ↦
@@ -879,7 +883,7 @@ theorem embed_pad {Y F : Type} (f₀ : F) {M N : ℕ} (h : M ≤ N) (p : Stage Y
   refine Space.ext rfl (funext fun n ↦ ?_)
   by_cases hnM : n < M
   · have hnN : n < N := lt_of_lt_of_le hnM h
-    simp [embed, pad, hnM, hnN]
+    simp only [embed, pad, hnN, ↓reduceDIte, hnM]
   · by_cases hnN : n < N <;> simp [embed, pad, hnM, hnN]
 
 theorem embed_stageSuccSymm_base {Y F : Type} [TopologicalSpace Y] [TopologicalSpace F]
@@ -954,7 +958,7 @@ theorem isClosedEmbedding_pad {Y F : Type} [TopologicalSpace Y] [TopologicalSpac
       refine Stage.ext rfl (funext fun i ↦ ?_)
       by_cases h1 : i.val < M
       · have h2 : i.val < M + d := by omega
-        simp [pad, h1, h2]
+        simp only [pad, h1, ↓reduceDIte, Nat.succ_eq_add_one, Function.comp_apply, h2]
       · by_cases h2 : i.val < M + d <;> simp [pad, h1, h2]
     rw [hcomp2]
     exact hstep.comp (ih (by omega))
@@ -970,7 +974,7 @@ theorem continuous_retract {Y F : Type} [TopologicalSpace Y] [TopologicalSpace F
   · have hcomp : retract (Y := Y) (f₀ := f₀) M ∘ embed f₀ N = trunc hMN := by
       funext p
       refine Stage.ext rfl (funext fun i ↦ ?_)
-      simp [retract, embed, trunc, lt_of_lt_of_le i.isLt hMN]
+      simp only [Function.comp_apply, retract, embed, lt_of_lt_of_le i.isLt hMN, ↓reduceDIte, trunc]
     change IsOpen ((retract M ∘ embed f₀ N) ⁻¹' U)
     rw [hcomp]
     exact hUo.preimage (continuous_trunc f₀ hMN)
@@ -1166,7 +1170,7 @@ theorem normalSpace {Y F : Type} [TopologicalSpace Y] [TopologicalSpace F]
     rw [heq]
     refine isOpen_iUnion fun n ↦ isOpen_iUnion fun hMn ↦ ?_
     have heq' : embed f₀ M ⁻¹' f n = pad f₀ hMn ⁻¹' (embed f₀ n ⁻¹' f n) := by
-      ext g; simp [embed_pad]
+      ext g; simp only [mem_preimage, embed_pad]
     rw [heq']
     exact (hfo n).preimage (isClosedEmbedding_pad f₀ hMn).continuous
   refine ⟨⋃ n, (seq n).val.1, ⋃ n, (seq n).val.2,
@@ -1345,7 +1349,7 @@ theorem completelyNormalSpace {Y F : Type} [TopologicalSpace Y] [TopologicalSpac
     rw [heq]
     refine isOpen_iUnion fun n ↦ isOpen_iUnion fun hMn ↦ ?_
     have heq' : embed f₀ M ⁻¹' f n = pad f₀ hMn ⁻¹' (embed f₀ n ⁻¹' f n) := by
-      ext g; simp [embed_pad]
+      ext g; simp only [mem_preimage, embed_pad]
     rw [heq']
     exact (hfo n).preimage (isClosedEmbedding_pad f₀ hMn).continuous
   refine ⟨⋃ n, (seq n).val.1, ⋃ n, (seq n).val.2,
@@ -1589,7 +1593,7 @@ theorem sequentiallyDiscreteSpace {Y F : Type} [TopologicalSpace Y] [Topological
   choose pu hpu using hu_mem
   have hpu_lim : Tendsto pu atTop (𝓝 pa) := by
     rw [(isClosedEmbedding_embed f₀ N).isInducing.tendsto_nhds_iff]
-    simpa [Function.comp_def, hpu] using hu
+    simpa only [Function.comp_def, hpu] using hu
   have hev := SequentiallyDiscreteSpace.eventually_eq_of_tendsto pu pa hpu_lim
   filter_upwards [hev] with k hk
   rw [← hpu k, hk]
@@ -1713,8 +1717,12 @@ private theorem locallyConnected_step {Y F : Type} [TopologicalSpace Y] [Topolog
   · ext q
     have hcomp : stageSuccHomeomorph f₀ n (pad f₀ (Nat.le_succ n) q) = hairyBase f₀ q := by
       refine Hairy.ext (Stage.ext rfl (funext fun i ↦ ?_)) ?_
-      · simp [stageSuccHomeomorph, splitStage, pad, hairyBase]
-      · simp [stageSuccHomeomorph, splitStage, pad, hairyBase]
+      · simp only [stageSuccHomeomorph, splitStage, Equiv.coe_fn_mk, Equiv.symm_mk, pad,
+          Homeomorph.homeomorph_mk_coe, Fin.val_castSucc, Fin.is_lt, ↓reduceDIte, Fin.eta,
+          Fin.val_last, lt_self_iff_false, hairyBase]
+      · simp only [stageSuccHomeomorph, splitStage, Equiv.coe_fn_mk, Equiv.symm_mk, pad,
+          Homeomorph.homeomorph_mk_coe, Fin.val_castSucc, Fin.is_lt, ↓reduceDIte, Fin.eta,
+          Fin.val_last, lt_self_iff_false, hairyBase]
     change stageSuccHomeomorph f₀ n (pad f₀ (Nat.le_succ n) q) ∈ Hset ↔ q ∈ W
     rw [hcomp, ← mem_preimage (f := hairyBase f₀), hHbase]
 
@@ -1765,7 +1773,7 @@ theorem locallyConnectedSpace {Y F : Type} [TopologicalSpace Y] [TopologicalSpac
             ext u
             have hpad : pad f₀ (by omega : m + k ≤ m + (k + 0)) u = u :=
               Stage.ext rfl (funext fun i ↦ by simp [pad])
-            simp [hpad]
+            simp only [Nat.add_zero, mem_preimage, hpad]
           | succ d ih =>
             ext u
             have hcomp : pad f₀ (by omega : m + k ≤ m + (k + d + 1)) u =
@@ -1774,7 +1782,7 @@ theorem locallyConnectedSpace {Y F : Type} [TopologicalSpace Y] [TopologicalSpac
               refine Stage.ext rfl (funext fun i ↦ ?_)
               by_cases h1 : i.val < m + k
               · have h2 : i.val < m + (k + d) := by omega
-                simp [pad, h1, h2]
+                simp only [pad, h1, ↓reduceDIte, Nat.succ_eq_add_one, h2]
               · by_cases h2 : i.val < m + (k + d) <;> simp [pad, h1, h2]
             change pad f₀ (by omega : m + k ≤ m + (k + d + 1)) u ∈ (seq (k + d + 1)).val ↔ _
             rw [hcomp, ← mem_preimage (f := pad f₀ (Nat.le_succ (m + (k + d)))),
@@ -1799,7 +1807,7 @@ theorem locallyConnectedSpace {Y F : Type} [TopologicalSpace Y] [TopologicalSpac
       rw [hpre_eq k]; exact (seq k).property.1
     · have hle : N ≤ m := le_of_not_ge hNm
       have heq : embed f₀ N ⁻¹' V = pad f₀ hle ⁻¹' (embed f₀ m ⁻¹' V) := by
-        ext p; simp [embed_pad]
+        ext p; simp only [mem_preimage, embed_pad]
       have h0 : embed f₀ m ⁻¹' V = (seq 0).val := hpre_eq 0
       rw [heq, h0]
       exact (seq 0).property.1.preimage (isClosedEmbedding_pad f₀ hle).continuous
@@ -1858,7 +1866,7 @@ theorem card_eq_left {Y F : Type} [Infinite Y] (f₀ : F) (hFY : #F ≤ #Y) :
       simp only [lift_id]
       have hpow : #F ^ (N : Cardinal) ≤ #Y := by
         by_cases hN : N = 0
-        · subst hN; simp [one_le_aleph0.trans (aleph0_le_mk Y)]
+        · subst hN; simp only [CharP.cast_eq_zero, power_zero, one_le_aleph0.trans (aleph0_le_mk Y)]
         · exact (power_le_power_right hFY).trans (power_nat_le (aleph0_le_mk Y))
       exact mul_le_of_le (aleph0_le_mk Y) le_rfl hpow
     exact (Cardinal.sum_le_sum _ _ hle).trans (by
@@ -1888,7 +1896,7 @@ theorem card_eq_right {Y F : Type} [Nonempty Y] [Infinite F] (f₀ : F) (hYF : #
       simp only [lift_id]
       have hpow : #F ^ (N : Cardinal) ≤ #F := by
         by_cases hN : N = 0
-        · subst hN; simp [one_le_aleph0.trans (aleph0_le_mk F)]
+        · subst hN; simp only [CharP.cast_eq_zero, power_zero, one_le_aleph0.trans (aleph0_le_mk F)]
         · exact power_nat_le (aleph0_le_mk F)
       exact mul_le_of_le (aleph0_le_mk F) hYF hpow
     exact (Cardinal.sum_le_sum _ _ hle).trans (by
@@ -1922,14 +1930,18 @@ private theorem hairy_zeroDimensional {Y F : Type*} [TopologicalSpace Y] [Topolo
       · by_cases hzp : z = py
         · subst z
           have heq : {t : F | (⟨py, t⟩ : Hairy Y F f₀) ∈ (hairyBasic f₀ py W' O)ᶜ} = Oᶜ := by
-            ext t; simp [hairyBasic]
+            ext t; simp only [hairyBasic, ne_eq, mem_compl_iff, mem_ofPred_eq, true_and,
+                not_true_eq_false, and_false, or_false]
           rw [heq]; exact hOcl.isClosed.isOpen_compl
         · by_cases hzW : z ∈ W'
           · have heq : {t : F | (⟨z, t⟩ : Hairy Y F f₀) ∈ (hairyBasic f₀ py W' O)ᶜ} = ∅ := by
-              ext t; simp [hairyBasic, hzp, hzW]
+              ext t; simp only [hairyBasic, ne_eq, mem_compl_iff, mem_ofPred_eq, hzp, false_and,
+                  hzW, not_false_eq_true, and_self, or_true, not_true_eq_false, ofPred_false,
+                  mem_empty_iff_false]
             rw [heq]; exact isOpen_empty
           · have heq : {t : F | (⟨z, t⟩ : Hairy Y F f₀) ∈ (hairyBasic f₀ py W' O)ᶜ} = Set.univ := by
-              ext t; simp [hairyBasic, hzp, hzW]
+              ext t; simp only [hairyBasic, ne_eq, mem_compl_iff, mem_ofPred_eq, hzp, false_and,
+                  hzW, not_false_eq_true, and_true, or_self, ofPred_true, mem_univ]
             rw [heq]; exact isOpen_univ
       · have hzW' : z ∉ W' := by
           intro hzW'
@@ -1955,18 +1967,23 @@ private theorem hairy_zeroDimensional {Y F : Type*} [TopologicalSpace Y] [Topolo
       refine ⟨fun z ↦ ?_, fun z hz ↦ (hf₀nO hz.2).elim⟩
       by_cases hzp : z = py
       · subst z
-        have heq : {t : F | (⟨py, t⟩ : Hairy Y F f₀) ∈ V} = O := by ext t; simp [V]
+        have heq : {t : F | (⟨py, t⟩ : Hairy Y F f₀) ∈ V} = O := by ext t; simp only [
+            mem_ofPred_eq, true_and, ofPred_mem_eq, V]
         rw [heq]; exact hOcl.isOpen
-      · have heq : {t : F | (⟨z, t⟩ : Hairy Y F f₀) ∈ V} = ∅ := by ext t; simp [V, hzp]
+      · have heq : {t : F | (⟨z, t⟩ : Hairy Y F f₀) ∈ V} = ∅ := by ext t; simp only [mem_ofPred_eq,
+          hzp, false_and, ofPred_false, mem_empty_iff_false, V]
         rw [heq]; exact isOpen_empty
     have hVco : IsOpen Vᶜ := by
       rw [isOpen_hairy_iff]
       refine ⟨fun z ↦ ?_, fun z _ ↦ ?_⟩
       · by_cases hzp : z = py
         · subst z
-          have heq : {t : F | (⟨py, t⟩ : Hairy Y F f₀) ∈ Vᶜ} = Oᶜ := by ext t; simp [V]
+          have heq : {t : F | (⟨py, t⟩ : Hairy Y F f₀) ∈ Vᶜ} = Oᶜ := by ext t; simp only [
+              mem_compl_iff, mem_ofPred_eq, true_and, V]
           rw [heq]; exact hOcl.isClosed.isOpen_compl
-        · have heq : {t : F | (⟨z, t⟩ : Hairy Y F f₀) ∈ Vᶜ} = Set.univ := by ext t; simp [V, hzp]
+        · have heq : {t : F | (⟨z, t⟩ : Hairy Y F f₀) ∈ Vᶜ} = Set.univ := by ext t; simp only [
+            mem_compl_iff, mem_ofPred_eq, hzp, false_and, not_false_eq_true, ofPred_true, mem_univ,
+            V]
           rw [heq]; exact isOpen_univ
       · by_cases hzp : z = py
         · subst z
@@ -2018,7 +2035,9 @@ private theorem zeroDimensional_step {Y F : Type} [TopologicalSpace Y] [Topologi
     (continuous_hairyProj f₀).comp (stageSuccHomeomorph f₀ n).continuous
   have hproj_pad : ∀ p : Stage Y F f₀ n, proj (pad f₀ (Nat.le_succ n) p) = p := fun p ↦ by
     refine Stage.ext rfl (funext fun i ↦ ?_)
-    simp [proj, hairyProj, stageSuccHomeomorph, splitStage, pad]
+    simp only [stageSuccHomeomorph, splitStage, Equiv.coe_fn_mk, Equiv.symm_mk,
+        Homeomorph.homeomorph_mk_coe, pad, Function.comp_apply, hairyProj, Fin.val_castSucc,
+        Fin.is_lt, ↓reduceDIte, Fin.eta, proj]
   refine ⟨D ∩ proj ⁻¹' C, hDcl.inter (hCcl.preimage hprojc), inter_subset_left.trans hDV, ?_⟩
   ext p
   simp only [mem_preimage, mem_inter_iff, hproj_pad]
@@ -2069,7 +2088,7 @@ theorem zeroDimensionalSpace {Y F : Type} [TopologicalSpace Y] [TopologicalSpace
             ext u
             have hpad : pad f₀ (by omega : m + k ≤ m + (k + 0)) u = u :=
               Stage.ext rfl (funext fun i ↦ by simp [pad])
-            simp [hpad]
+            simp only [Nat.add_zero, mem_preimage, hpad]
           | succ d ih =>
             ext u
             have hcomp : pad f₀ (by omega : m + k ≤ m + (k + d + 1)) u =
@@ -2078,7 +2097,7 @@ theorem zeroDimensionalSpace {Y F : Type} [TopologicalSpace Y] [TopologicalSpace
               refine Stage.ext rfl (funext fun i ↦ ?_)
               by_cases h1 : i.val < m + k
               · have h2 : i.val < m + (k + d) := by omega
-                simp [pad, h1, h2]
+                simp only [pad, h1, ↓reduceDIte, Nat.succ_eq_add_one, h2]
               · by_cases h2 : i.val < m + (k + d) <;> simp [pad, h1, h2]
             change pad f₀ (by omega : m + k ≤ m + (k + d + 1)) u ∈ (seq (k + d + 1)).val ↔ _
             rw [hcomp, ← mem_preimage (f := pad f₀ (Nat.le_succ (m + (k + d)))),
@@ -2105,7 +2124,7 @@ theorem zeroDimensionalSpace {Y F : Type} [TopologicalSpace Y] [TopologicalSpace
         rw [hpre_eq k]; exact (seq k).property.1.isClosed.isOpen_compl
       · have hle : N ≤ m := le_of_not_ge hNm
         have heq : embed f₀ N ⁻¹' V = pad f₀ hle ⁻¹' (embed f₀ m ⁻¹' V) := by
-          ext p; simp [embed_pad]
+          ext p; simp only [mem_preimage, embed_pad]
         have h0 : embed f₀ m ⁻¹' V = (seq 0).val := hpre_eq 0
         rw [heq, h0, ← preimage_compl]
         exact (seq 0).property.1.isClosed.isOpen_compl.preimage
@@ -2117,7 +2136,7 @@ theorem zeroDimensionalSpace {Y F : Type} [TopologicalSpace Y] [TopologicalSpace
         rw [hpre_eq k]; exact (seq k).property.1.isOpen
       · have hle : N ≤ m := le_of_not_ge hNm
         have heq : embed f₀ N ⁻¹' V = pad f₀ hle ⁻¹' (embed f₀ m ⁻¹' V) := by
-          ext p; simp [embed_pad]
+          ext p; simp only [mem_preimage, embed_pad]
         have h0 : embed f₀ m ⁻¹' V = (seq 0).val := hpre_eq 0
         rw [heq, h0]
         exact (seq 0).property.1.isOpen.preimage (isClosedEmbedding_pad f₀ hle).continuous

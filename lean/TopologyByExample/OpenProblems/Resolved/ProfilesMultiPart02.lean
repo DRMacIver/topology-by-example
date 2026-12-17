@@ -153,13 +153,13 @@ private theorem isClosedEmbedding_of_continuous_retract {X G : Type*}
     intro U hUo
     refine ⟨r ⁻¹' U, hUo.preimage hr, ?_⟩
     ext x
-    simp [hri]
+    simp only [mem_preimage, hri]
   have hcl : IsClosed (range i) := by
     have heq : range i = {g : G | i (r g) = g} := by
       ext g
       constructor
       · rintro ⟨x, rfl⟩
-        simp [hri]
+        simp only [mem_ofPred_eq, hri]
       · intro h
         exact ⟨r g, h⟩
     rw [heq]
@@ -493,7 +493,7 @@ private theorem injective_cantorRealEmbed : Injective cantorRealEmbed := by
         Finset.sum_eq_zero fun i hi ↦ by
           simp only [fa, fb, hagree i (Finset.mem_range.mp hi), sub_self]
       rw [hzero, zero_add]
-      simp [fa, fb, hak, hbk]
+      simp only [inv_pow, hak, ↓reduceIte, hbk, Bool.false_eq_true, sub_zero, fa, fb]
     have htail_bound :
         -(∑' m : ℕ, (3 : ℝ)⁻¹ ^ (m + k + 2)) ≤ ∑' m : ℕ, (fa (m + (k + 1)) - fb (m + (k + 1))) := by
       have hSg : Summable (fun m : ℕ ↦ (3 : ℝ)⁻¹ ^ (m + k + 2)) := by
@@ -675,7 +675,8 @@ private theorem isOpenEmbedding_sigmaMk' {ι : Type*} {X : ι → Type*} [∀ i,
       rwa [heq]
     · have heq : (Sigma.mk m : X m → _) ⁻¹' (Sigma.mk n '' U) = ∅ := by
         ext x
-        simp [Ne.symm hmn]
+        simp only [mem_preimage, mem_image, Sigma.mk.injEq, Ne.symm hmn, false_and, and_false,
+            exists_false, mem_empty_iff_false]
       rw [heq]
       exact isOpen_empty
   exact ⟨⟨⟨le_antisymm continuous_sigmaMk.le_induced fun U hUo ↦
@@ -726,7 +727,7 @@ theorem op0267_iff_not_op0064 :
     have hf_open : ∀ n : ℕ, IsOpenEmbedding (f n) := fun n ↦
       OnePoint.isOpenEmbedding_coe.comp (isOpenEmbedding_sigmaMk' n)
     have hf_closed : ∀ n : ℕ, IsClosed (range (f n)) := fun n ↦ by
-      have heq : range (f n) = f n '' univ := by simp
+      have heq : range (f n) = f n '' univ := by simp only [image_univ]
       rw [heq]
       exact (isCompact_univ.image (hf_open n).continuous).isClosed
     have hf_ce : ∀ n : ℕ, IsClosedEmbedding (f n) := fun n ↦
@@ -794,7 +795,7 @@ theorem op0267_iff_not_op0064 :
           rw [OnePoint.isOpen_iff_of_mem hy]
           have hpre : (((↑) : S → Y) ⁻¹' Aᶜ)ᶜ = (((↑) : S → Y) ⁻¹' A) := by
             ext p
-            simp
+            simp only [preimage_compl, compl_compl, mem_preimage]
           rw [hpre]
           exact ⟨hKclosed, hKcompact⟩
         exact hAopen.mem_nhds hy
@@ -877,7 +878,7 @@ private theorem uniformContinuous_cp_iff {X Y : Type} [TopologicalSpace X] [Topo
         refine mem_iInter.mpr fun ⟨z, hz⟩ ↦ ?_
         have hz' : z ∈ F' := hIfin.mem_toFinset.mpr hz
         have hle : δ ≤ r' z := Finset.min'_le _ _ (Finset.mem_image_of_mem r' hz')
-        have hr'eq : r' z = r ⟨z, hz⟩ := by simp [r', hz]
+        have hr'eq : r' z = r ⟨z, hz⟩ := by simp only [hz, ↓reduceDIte, r']
         rw [hr'eq] at hle
         exact hrV ⟨z, hz⟩ q (lt_of_lt_of_le (hq z hz') hle)
       · rw [Finset.not_nonempty_iff_eq_empty] at hFe
@@ -892,13 +893,13 @@ private theorem uniformContinuous_cp_iff {X Y : Type} [TopologicalSpace X] [Topo
       have heq : {q : (Z → ℝ) × (Z → ℝ) | ∀ z ∈ F, |q.1 z - q.2 z| < δ} =
           ⋂ z ∈ F, {q : (Z → ℝ) × (Z → ℝ) | |q.1 z - q.2 z| < δ} := by
         ext q
-        simp
+        simp only [mem_ofPred_eq, mem_iInter]
       rw [heq, Filter.biInter_finset_mem]
       intro z _
       refine Filter.mem_iInf_of_mem z ?_
       refine Filter.mem_comap.mpr ⟨{p : ℝ × ℝ | dist p.1 p.2 < δ},
         Metric.mem_uniformity_dist.mpr ⟨δ, hδ, fun _ _ h ↦ h⟩, fun q hq ↦ ?_⟩
-      simpa [Real.dist_eq] using hq
+      simpa only [mem_ofPred_eq, Real.dist_eq, preimage_ofPred_eq] using hq
   have hcpX : (𝓤 (CpSpace X)).HasBasis (fun p : Finset X × ℝ ↦ 0 < p.2)
       (fun p ↦ {q : CpSpace X × CpSpace X | ∀ x ∈ p.1, |q.1.val x - q.2.val x| < p.2}) :=
     (hpi_basis X).comap (Prod.map (fun f : CpSpace X ↦ f.val) (fun f : CpSpace X ↦ f.val))
@@ -1047,7 +1048,7 @@ theorem op1658_iff_op1226 :
         have hqK' : q ∈ e ⁻¹' K := by
           by_contra hqnot
           exact hno (e ⁻¹' K) hK'c hK'conn hqnot hpInt
-        simpa [heq] using hqK'
+        simpa only [mem_preimage, heq] using hqK'
       exact ⟨e p, hep_mem, x, hx_mem, hep_ne⟩
     have hhi := h X hMC hDec hNApo hHom x hNontriv
     dsimp only at hhi ⊢
@@ -1467,7 +1468,7 @@ private theorem ordWithTop_invariants (κ : Cardinal.{0}) (hκ : (ℵ₀ : Cardi
           rw [WithTop.coe_lt_coe]
           have h1 : e (e.symm a₀) < e ⟨Order.succ (e.symm a₀).val, hsucc_lt⟩ :=
             e.lt_iff_lt.mpr (Order.lt_succ (e.symm a₀).val)
-          simpa using h1
+          simpa only [Order.succ_eq_add_one, gt_iff_lt, OrderIso.apply_symm_apply] using h1
         have hyA : y ∈ A := (hx_ord_lt y).mpr ⟨_, rfl, by simpa using hlam_succ _ ha₀⟩
         exact ⟨y, hsub ⟨hay, le_of_lt hyA⟩, hyA⟩
       obtain ⟨B, hBA, hBμ, hxB⟩ := hμ A x hx_cl
@@ -1493,7 +1494,7 @@ private theorem ordWithTop_invariants (κ : Cardinal.{0}) (hκ : (ℵ₀ : Cardi
       let βZ : Z := (e ⟨(eL.symm β).val, (eL.symm β).property.trans_le hlam_ord_le⟩ : Z)
       have hβx : βZ < x := (hx_ord_lt βZ).mpr ⟨_, rfl, by
         have h1 : (e.symm (e ⟨(eL.symm β).val, (eL.symm β).property.trans_le hlam_ord_le⟩)).val =
-            (eL.symm β).val := by simp
+            (eL.symm β).val := by simp only [OrderIso.symm_apply_apply]
         rw [h1]
         exact (eL.symm β).property⟩
       obtain ⟨b, hbIoi, hbB⟩ := mem_closure_iff.mp hxB (Ioi βZ) isOpen_Ioi hβx
@@ -1580,7 +1581,8 @@ private theorem topCellularity_sum_eq {X Z : Type} [TopologicalSpace X] [Topolog
           | inr z =>
             have hzV : z ∈ Sum.inr ⁻¹' V.val := heq ▸ hy
             exact Set.disjoint_left.mp hdis hy hzV
-      simpa [Cardinal.mk_sum] using Cardinal.mk_le_of_injective hfinj
+      simpa only [ge_iff_le, Cardinal.mk_sum, Cardinal.lift_eq_id,
+          id_eq] using Cardinal.mk_le_of_injective hfinj
     calc #𝒰 ≤ #𝒰₁ + #𝒰₂ := hsplit
       _ ≤ topCellularity X + topCellularity Z := add_le_add hle1 hle2
       _ ≤ κ + κ := add_le_add hcX hcZ.le
@@ -1908,7 +1910,8 @@ theorem op1879_iff_op1148 :
       apply ContinuousMap.ext
       intro x
       have hm := hmul (φ h₂) (φ h₁) x
-      simpa [φ, hHomeo, toSub] using hm.symm
+      simpa only [Homeomorph.trans_apply, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+          Homeomorph.apply_symm_apply, ContinuousMap.coe_mk, φ, hHomeo, toSub] using hm.symm
     have htriv := h1879 V π hRef
       (fun h ↦ ⟨(rep (φ h)).property.1, (rep (φ h)).property.2.1, (rep (φ h)).property.2.2.2,
         (rep (φ h)).property.2.2.1⟩)
@@ -2079,7 +2082,8 @@ private theorem exists_closed_subspace_linearIsometryEquiv
     intro i₁ i₂
     by_cases h : i₁ = i₂
     · subst h
-      simp [v, inner_self_eq_norm_sq_to_K, hb_norm]
+      simp only [inner_self_eq_norm_sq_to_K, hb_norm, Complex.coe_algebraMap, Complex.ofReal_one,
+          one_pow, ↓reduceIte, v]
     · simp only [h, ↓reduceIte]
       exact hb_orth (j i₁) (j i₂) (fun heq ↦ h (hj_inj heq))
   let M : Submodule ℂ H := (Submodule.span ℂ (range v)).topologicalClosure
@@ -2264,7 +2268,7 @@ private theorem op0227_to_op0165 :
       rwa [hnorm] at h1
     have hmemW : g₀ * (g₀⁻¹ * g) ∈ W := hVW1 hdiff
     rw [mul_inv_cancel_left] at hmemW
-    simpa using hmemW
+    simpa only [mem_preimage, MulEquiv.symm_apply_apply] using hmemW
   let πG : S →* G := φ.comp eS.symm.toMonoidHom
   refine ⟨S, πG, hφcont.comp heS_inv_cont, ?_, hφsurj.comp eS.symm.surjective⟩
   intro W hWo
@@ -2307,7 +2311,7 @@ private theorem separableSpace_l2_nat : SeparableSpace (lp (fun _ : ℕ ↦ ℂ)
   have hΦeq : Φ l = ∑ i ∈ s, lp.single 2 i (d i : ℂ) := by
     have hmap : l.map (fun p : ℕ × D ↦ lp.single (E := fun _ : ℕ ↦ ℂ) 2 p.1 (p.2 : ℂ)) =
         s.toList.map (fun i ↦ lp.single (E := fun _ : ℕ ↦ ℂ) 2 i (d i : ℂ)) := by
-      simp [l]
+      simp only [List.map_map, List.map_inj_left, Finset.mem_toList, comp_apply, implies_true, l]
     change (l.map fun p ↦ lp.single (E := fun _ : ℕ ↦ ℂ) 2 p.1 (p.2 : ℂ)).sum = _
     rw [hmap, ← Multiset.sum_coe, ← Multiset.map_coe, Finset.coe_toList]
     rfl
@@ -2322,11 +2326,13 @@ private theorem separableSpace_l2_nat : SeparableSpace (lp (fun _ : ℕ ↦ ℂ)
               lp.single (E := fun _ : ℕ ↦ ℂ) 2 i ((d i : ℂ) - x i) := by
             ext j
             by_cases hj : j = i
-            · subst hj; simp [lp.single_apply]
-            · simp [lp.single_apply, hj]
+            · subst hj; simp only [AddSubgroupClass.coe_sub, PreLp.sub_apply, lp.single_apply,
+                Pi.single_eq_same, lp.single_sub]
+            · simp only [AddSubgroupClass.coe_sub, PreLp.sub_apply, lp.single_apply, ne_eq, hj,
+                not_false_eq_true, Pi.single_eq_of_ne, sub_self, lp.single_sub]
           rw [hsub, lp.norm_single (by norm_num : (0 : ENNReal) < 2), dist_eq_norm]
       _ ≤ ∑ _i ∈ s, δ := Finset.sum_le_sum fun i _ ↦ le_of_lt (hd i)
-      _ = (s.card : ℝ) * δ := by simp
+      _ = (s.card : ℝ) * δ := by simp only [Finset.sum_const, nsmul_eq_mul]
       _ < ((s.card : ℝ) + 1) * δ := by nlinarith
       _ = ε / 2 := by
           dsimp only [δ]
@@ -2347,8 +2353,10 @@ private theorem op0165_to_op0227 :
     have h0 : ∀ k : ℕ, inner ℂ (b m k) (b n k) = 0 := fun k ↦ by
       by_cases hkm : k = m
       · subst hkm
-        simp [b, lp.single_apply, Ne.symm hmn]
-      · simp [b, lp.single_apply, hkm]
+        simp only [lp.single_apply, Pi.single_eq_same, ne_eq, Ne.symm hmn, not_false_eq_true,
+            Pi.single_eq_of_ne', RCLike.inner_apply, map_one, mul_one, b]
+      · simp only [lp.single_apply, ne_eq, hkm, not_false_eq_true, Pi.single_eq_of_ne,
+          RCLike.inner_apply, map_zero, mul_zero, b]
     simp_rw [h0]
     exact tsum_zero
   have hHsep : SeparableSpace H := separableSpace_l2_nat
@@ -2378,7 +2386,7 @@ private theorem op0165_to_op0227 :
     let ε : ℝ := (F.image r').min' (hFe.image r')
     have hε : 0 < ε := by
       obtain ⟨v, hvF, hrv⟩ := Finset.mem_image.mp (Finset.min'_mem _ (hFe.image r'))
-      have hpos : 0 < r' v := by simp [r', hvF, hr_pos v hvF]
+      have hpos : 0 < r' v := by simp only [hvF, ↓reduceDIte, hr_pos v hvF, r']
       exact show 0 < (F.image r').min' (hFe.image r') from hrv ▸ hpos
     refine ⟨F, ε, hε, fun s hs ↦ hFsub fun v hvF ↦ ?_⟩
     have hvF' : v ∈ F := Finset.mem_coe.mp hvF
@@ -2477,7 +2485,7 @@ private theorem exists_dist_of_metrizable {X : Type*} [TopologicalSpace X] [Metr
   refine ⟨fun y ↦ dist y x, continuous_id.dist continuous_const, fun _ ↦ dist_nonneg,
     fun _ ↦ dist_eq_zero, ?_⟩
   have hcont : Continuous (fun y : X ↦ dist y x) := continuous_id.dist continuous_const
-  simpa [dist_self] using hcont.tendsto x
+  simpa only [dist_self] using hcont.tendsto x
 
 private theorem exists_tendsto_dist_of_submetrizable {X : Type*} [τ : TopologicalSpace X]
     [hsub : SubmetrizableSpace X] (hX : BelowMeasurable X) {F : Filter X} [F.NeBot]
@@ -2516,7 +2524,7 @@ theorem realcompactSpace_of_submetrizable_of_belowMeasurable {X : Type*} [τ : T
     CompletelyRegularSpace.completely_regular_isOpen x U hUo hxU
   have hg_one : ∀ y ∈ Uᶜ, (g y : ℝ) = 1 := fun y hy ↦ by
     have := hgU hy
-    simpa using congrArg Subtype.val this
+    simpa only [Icc.coe_eq_one, Pi.one_apply, Icc.coe_one] using congrArg Subtype.val this
   have hg_tend : Tendsto (fun y ↦ (g y : ℝ)) (F : Filter X) (𝓝 1) :=
     tendsto_nhds_of_eventually_eq (Filter.mem_of_superset hUc hg_one)
   let k : X → ℝ := fun y ↦ d y + |(g y : ℝ) - 1|
@@ -2529,13 +2537,14 @@ theorem realcompactSpace_of_submetrizable_of_belowMeasurable {X : Type*} [τ : T
     have habs0 : |(g y : ℝ) - 1| = 0 := by linarith
     have hyx : y = x := (hd_zero y).mp hdist0
     have hgy1 : (g y : ℝ) = 1 := sub_eq_zero.mp (abs_eq_zero.mp habs0)
-    have hgx0 : (g x : ℝ) = 0 := by simpa using congrArg Subtype.val hgx
+    have hgx0 : (g x : ℝ) = 0 := by simpa only [Icc.coe_eq_zero,
+        Icc.coe_zero] using congrArg Subtype.val hgx
     rw [hyx, hgx0] at hgy1
     exact zero_ne_one hgy1
   have hk_tend : Tendsto k (F : Filter X) (𝓝 0) := by
     have hsub_tend : Tendsto (fun y ↦ |(g y : ℝ) - 1|) (F : Filter X) (𝓝 |(1 : ℝ) - 1|) :=
       (hg_tend.sub tendsto_const_nhds).abs
-    simpa [k] using hd_tend.add hsub_tend
+    simpa only [sub_self, abs_zero, add_zero] using hd_tend.add hsub_tend
   obtain ⟨L, hL⟩ := hF ⟨fun y ↦ (k y)⁻¹, hk_cont.inv₀ hk_ne⟩
   have hprod : Tendsto (fun y ↦ k y * (k y)⁻¹) (F : Filter X) (𝓝 (0 * L)) := hk_tend.mul hL
   simp only [mul_inv_cancel₀ (hk_ne _), zero_mul] at hprod
@@ -2577,7 +2586,7 @@ private theorem completelyRegularSpace_of_zeroDimensional {X : Type*} [Topologic
       · exact isOpen_empty
   refine ⟨f, hf, by simp [f, hxU], fun y hy ↦ ?_⟩
   have hyU : y ∉ U := fun h ↦ hUs h hy
-  simp [f, hyU]
+  simp only [hyU, ↓reduceIte, Pi.one_apply, f]
 
 /-! ### Discrete LOTS and discrete topological group witnesses -/
 
@@ -3029,7 +3038,7 @@ namespace LOne
 
 instance instTopologicalSpace : TopologicalSpace LOne where
   IsOpen U := LOne.mk none ∈ U → {α : OmegaOne | LOne.mk (some α) ∉ U}.Countable
-  isOpen_univ _ := by simp
+  isOpen_univ _ := by simp only [mem_univ, not_true_eq_false, ofPred_false, countable_empty]
   isOpen_inter U V hU hV h := by
     refine ((hU h.1).union (hV h.2)).mono fun α hα ↦ ?_
     simp only [mem_ofPred_eq, mem_inter_iff, not_and_or, mem_union] at hα ⊢
@@ -3042,7 +3051,7 @@ instance instTopologicalSpace : TopologicalSpace LOne where
     exact (hS U hUS hU).mono hsub
 
 theorem isOpen_singleton_some (α : OmegaOne) : IsOpen ({LOne.mk (some α)} : Set LOne) :=
-  fun h ↦ by simp at h
+  fun h ↦ by simp only [mem_singleton_iff, mk.injEq, reduceCtorEq] at h
 
 theorem isClosed_singleton_some (α : OmegaOne) : IsClosed ({LOne.mk (some α)} : Set LOne) := by
   rw [← isOpen_compl_iff]
@@ -3107,7 +3116,7 @@ namespace LTwo
 
 instance instTopologicalSpace : TopologicalSpace LTwo where
   IsOpen U := LTwo.mk none ∈ U → #{β : AlephTwo | LTwo.mk (some β) ∉ U} ≤ Cardinal.aleph 1
-  isOpen_univ _ := by simp
+  isOpen_univ _ := by simp only [mem_univ, not_true_eq_false, ofPred_false, mk_eq_zero, zero_le]
   isOpen_inter U V hU hV h := by
     have hsub : {β : AlephTwo | LTwo.mk (some β) ∉ U ∩ V} ⊆
         {β : AlephTwo | LTwo.mk (some β) ∉ U} ∪ {β : AlephTwo | LTwo.mk (some β) ∉ V} := by
@@ -3130,7 +3139,7 @@ instance instTopologicalSpace : TopologicalSpace LTwo where
     exact (Cardinal.mk_le_mk_of_subset hsub).trans (hS U hUS hU)
 
 theorem isOpen_singleton_some (β : AlephTwo) : IsOpen ({LTwo.mk (some β)} : Set LTwo) :=
-  fun h ↦ by simp at h
+  fun h ↦ by simp only [mem_singleton_iff, mk.injEq, reduceCtorEq] at h
 
 theorem isClosed_singleton_some (β : AlephTwo) : IsClosed ({LTwo.mk (some β)} : Set LTwo) := by
   rw [← isOpen_compl_iff]
@@ -3175,7 +3184,8 @@ instance instPSpace : PSpace LTwo := by
         Cardinal.mk_iUnion_le_sum_mk
     _ ≤ Cardinal.sum (fun _ : ℕ ↦ Cardinal.aleph 1) :=
         Cardinal.sum_le_sum _ _ fun n ↦ hu n (mem_iInter.mp hmem n)
-    _ = ℵ₀ * Cardinal.aleph 1 := by simp [Cardinal.sum_const]
+    _ = ℵ₀ * Cardinal.aleph 1 := by simp only [sum_const, lift_eq_id, mk_eq_aleph0, id_eq,
+        aleph0_le_aleph, aleph0_mul_eq]
     _ = Cardinal.aleph 1 :=
         Cardinal.mul_eq_right (Cardinal.aleph0_le_aleph 1) (Cardinal.aleph0_le_aleph 1)
           Cardinal.aleph0_ne_zero
@@ -3287,7 +3297,7 @@ theorem not_normalSpace : ¬ NormalSpace PPlank := by
     push Not at hsmall
     have hcov : (Set.univ : Set AlephTwo) = ⋃ α₀ : OmegaOne, {β : AlephTwo | αOf β = α₀} := by
       ext β
-      simp
+      simp only [mem_univ, mem_iUnion, mem_ofPred_eq, exists_eq']
     have hle : #AlephTwo ≤ Cardinal.aleph 1 := by
       calc
         #AlephTwo = #(Set.univ : Set AlephTwo) := (Cardinal.mk_univ (α := AlephTwo)).symm
@@ -3296,7 +3306,7 @@ theorem not_normalSpace : ¬ NormalSpace PPlank := by
             Cardinal.mk_iUnion_le_sum_mk
         _ ≤ Cardinal.sum (fun _ : OmegaOne ↦ Cardinal.aleph 1) :=
             Cardinal.sum_le_sum _ _ hsmall
-        _ = #OmegaOne * Cardinal.aleph 1 := by simp [Cardinal.sum_const]
+        _ = #OmegaOne * Cardinal.aleph 1 := by simp only [sum_const, lift_eq_id, id_eq]
         _ = Cardinal.aleph 1 * Cardinal.aleph 1 := by rw [mk_omegaOne]
         _ = Cardinal.aleph 1 := Cardinal.mul_eq_self (Cardinal.aleph0_le_aleph 1)
     rw [mk_alephTwo] at hle
@@ -3355,10 +3365,10 @@ def ofClopen {U : Set X} (hU : IsClopen U) : ClopenPartition X where
     by_cases hx : x ∈ U
     · convert hU.isOpen using 1
       ext y
-      simp [hx]
+      simp only [hx, true_iff, ofPred_mem_eq]
     · convert hU.isClosed.isOpen_compl using 1
       ext y
-      simp [hx]
+      simp only [hx, false_iff, mem_ofPred_eq, mem_compl_iff]
 
 /-- Common refinement of two clopen partitions. -/
 def inf (P Q : ClopenPartition X) : ClopenPartition X where
@@ -3377,7 +3387,7 @@ def iInf [PSpace X] (P : ℕ → ClopenPartition X) : ClopenPartition X where
   isOpen_class x := by
     have heq : {y : X | ∀ n : ℕ, (P n).rel x y} = ⋂ n : ℕ, {y : X | (P n).rel x y} := by
       ext y
-      simp
+      simp only [mem_ofPred_eq, mem_iInter]
     rw [heq]
     exact PSpace.isOpen_iInter _ fun n ↦ (P n).isOpen_class x
 
@@ -3418,7 +3428,8 @@ theorem cellSum_add (P : ClopenPartition X) (f g : FreePGroup X) (x : X) :
 
 theorem cellSum_zero (P : ClopenPartition X) (x : X) : cellSum P 0 x = 0 := by
   classical
-  simp [cellSum]
+  simp only [cellSum, Finsupp.support_zero, Finset.filter_empty, Finsupp.coe_zero, Pi.zero_apply,
+      Finset.sum_const_zero]
 
 theorem cellSum_neg (P : ClopenPartition X) (f : FreePGroup X) (x : X) :
     cellSum P (-f) x = -cellSum P f x := by
@@ -3436,8 +3447,8 @@ theorem cellSum_single (P : ClopenPartition X) (a x : X) :
     simp only [Finsupp.mem_support_iff, Finset.mem_singleton, Finsupp.single_apply]
     by_cases hy : a = y
     · subst hy
-      simp
-    · simp [hy, Ne.symm hy]
+      simp only [↓reduceIte, ne_eq, one_ne_zero, not_false_eq_true]
+    · simp only [hy, ↓reduceIte, ne_eq, not_true_eq_false, Ne.symm hy]
   rw [hsupp]
   by_cases h : P.rel x a
   · have hfilt : ({a} : Finset X).filter (P.rel x) = {a} := by
@@ -3445,14 +3456,14 @@ theorem cellSum_single (P : ClopenPartition X) (a x : X) :
       simp only [Finset.mem_filter, Finset.mem_singleton]
       exact ⟨fun hy ↦ hy.1, fun hy ↦ ⟨hy, hy ▸ h⟩⟩
     rw [hfilt]
-    simp [h]
+    simp only [Finset.sum_singleton, Finsupp.single_eq_same, h, ↓reduceIte]
   · have hfilt : ({a} : Finset X).filter (P.rel x) = ∅ := by
       ext y
       simp only [Finset.mem_filter, Finset.mem_singleton, Finset.notMem_empty, iff_false]
       rintro ⟨rfl, hrel⟩
       exact h hrel
     rw [hfilt]
-    simp [h]
+    simp only [Finset.sum_empty, h, ↓reduceIte]
 
 /-- The basic open subgroup associated to a clopen partition `P`. -/
 def openSubgroup (P : ClopenPartition X) : Set (FreePGroup X) :=
@@ -3597,7 +3608,9 @@ theorem t1Space [T2Space X] [RegularSpace X] [PSpace X] : T1Space (FreePGroup X)
   -- Separate `x` from `(g - f).support \ {x}` by a clopen set `U`.
   let F : Finset X := (g - f).support.erase x
   have hFc : IsClosed (F : Set X) := F.finite_toSet.isClosed
-  have hxF : x ∉ (F : Set X) := by simp [F]
+  have hxF : x ∉ (F : Set X) := by simp only [Finset.coe_erase, Set.mem_sdiff, SetLike.mem_coe,
+      Finsupp.mem_support_iff, Finsupp.coe_sub, Pi.sub_apply, ne_eq, mem_singleton_iff,
+      not_true_eq_false, and_false, not_false_eq_true, F]
   obtain ⟨U, hUcl, hxU, hUF⟩ := PSpace.exists_isClopen_subset (hFc.isOpen_compl.mem_nhds hxF)
   refine ⟨ClopenPartition.ofClopen hUcl, fun h hh hhf ↦ ?_⟩
   have hhf' : h = f := hhf
@@ -3617,7 +3630,7 @@ theorem t1Space [T2Space X] [RegularSpace X] [PSpace X] : T1Space (FreePGroup X)
   have hval : cellSum (ClopenPartition.ofClopen hUcl) (g - f) x = (g - f) x := by
     unfold cellSum
     rw [hfilt]
-    simp
+    simp only [Finsupp.coe_sub, Pi.sub_apply, Finset.sum_sub_distrib, Finset.sum_singleton]
   rw [hval] at hsum
   exact hx hsum
 
@@ -3699,20 +3712,24 @@ theorem isClosedEmbedding_embed [T2Space X] [RegularSpace X] [PSpace X] :
         refine ⟨x₁, Finsupp.ext fun y ↦ ?_⟩
         by_cases hy : y = x₁
         · subst hy
-          simp [embed, hx₁_val]
+          simp only [embed, Finsupp.single_eq_same, hx₁_val]
         · have hy0 : f y = 0 := by
             by_contra hne
             exact hy (hno y (Finsupp.mem_support_iff.mpr hne))
-          simp [embed, Ne.symm hy, hy0]
+          simp only [embed, ne_eq, Ne.symm hy, not_false_eq_true, Finsupp.single_eq_of_ne', hy0]
       obtain ⟨x₂, hx₂, hx₂₁⟩ := hex₂
       have hx₂_val : f x₂ = 1 := hne1 (f x₂) (Finsupp.mem_support_iff.mp hx₂)
       -- Separate `x₁` from `f.support \ {x₁}` and `x₂` from `f.support \ {x₂}` by clopen sets.
       let F₁ : Finset X := f.support.erase x₁
-      have hx₁F₁ : x₁ ∉ (F₁ : Set X) := by simp [F₁]
+      have hx₁F₁ : x₁ ∉ (F₁ : Set X) := by simp only [Finset.coe_erase, Set.mem_sdiff,
+          SetLike.mem_coe, Finsupp.mem_support_iff, ne_eq, mem_singleton_iff, not_true_eq_false,
+          and_false, not_false_eq_true, F₁]
       obtain ⟨U₁, hU₁cl, hx₁U₁, hU₁F⟩ :=
         PSpace.exists_isClopen_subset (F₁.finite_toSet.isClosed.isOpen_compl.mem_nhds hx₁F₁)
       let F₂ : Finset X := f.support.erase x₂
-      have hx₂F₂ : x₂ ∉ (F₂ : Set X) := by simp [F₂]
+      have hx₂F₂ : x₂ ∉ (F₂ : Set X) := by simp only [Finset.coe_erase, Set.mem_sdiff,
+          SetLike.mem_coe, Finsupp.mem_support_iff, ne_eq, mem_singleton_iff, not_true_eq_false,
+          and_false, not_false_eq_true, F₂]
       obtain ⟨U₂, hU₂cl, hx₂U₂, hU₂F⟩ :=
         PSpace.exists_isClopen_subset (F₂.finite_toSet.isClosed.isOpen_compl.mem_nhds hx₂F₂)
       let P : ClopenPartition X :=
@@ -3745,7 +3762,7 @@ theorem isClosedEmbedding_embed [T2Space X] [RegularSpace X] [PSpace X] :
         have hf1 : cellSum P f x₁ = 1 := by
           unfold cellSum
           rw [hP1]
-          simp [hx₁_val]
+          simp only [Finset.sum_singleton, hx₁_val]
         rw [hf1] at h0
         exact eq_of_sub_eq_zero (by simpa [sub_eq_add_neg] using h0)
       have hsum2 : cellSum P (embed z) x₂ = 1 := by
@@ -3754,7 +3771,7 @@ theorem isClosedEmbedding_embed [T2Space X] [RegularSpace X] [PSpace X] :
         have hf2 : cellSum P f x₂ = 1 := by
           unfold cellSum
           rw [hP2]
-          simp [hx₂_val]
+          simp only [Finset.sum_singleton, hx₂_val]
         rw [hf2] at h0
         exact eq_of_sub_eq_zero (by simpa [sub_eq_add_neg] using h0)
       unfold embed at hsum1 hsum2

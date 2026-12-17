@@ -243,7 +243,7 @@ theorem cofiniteChain_not_uniqueSequentialLimitsSpace {α : Type*} [Infinite α]
     rw [tendsto_nhds]
     intro U hUo h1U
     have hfin : {a : α | CofiniteChain.link 0 a ∉ U}.Finite := by
-      simpa using (hUo.1 1 h1U).1
+      simpa only [sub_self] using (hUo.1 1 h1U).1
     have hpre : (e ⁻¹' {a : α | CofiniteChain.link 0 a ∉ U}).Finite :=
       hfin.preimage e.injective.injOn
     obtain ⟨N, hN⟩ := hpre.bddAbove
@@ -267,7 +267,7 @@ theorem cofiniteChain_not_anticompactSpace {α : Type*} [Infinite α] :
     fun _ _ h ↦ (CofiniteChain.link.inj h).2
   have hinf : (CofiniteChain.linkInterior (α := α) 0).Infinite := by
     have : CofiniteChain.linkInterior (α := α) 0 = range (CofiniteChain.link 0) := by
-      ext x; simp [CofiniteChain.linkInterior, eq_comm]
+      ext x; simp only [CofiniteChain.linkInterior, mem_ofPred_eq, mem_range, eq_comm]
     rw [this]
     exact infinite_range_of_injective hinj
   exact hinf hfin
@@ -579,7 +579,7 @@ private theorem cantorHalf1_ne_cantorHalf2 : cantorHalf1 ≠ cantorHalf2 := fun 
 
 private theorem cantorHalf1_ne_top : cantorHalf1 ≠ cantorTop := fun h ↦ by
   have := congrFun h 1
-  simp [cantorHalf1, cantorTop] at this
+  simp only [cantorHalf1, one_ne_zero, decide_false, cantorTop, Bool.false_eq_true] at this
 
 private theorem cantorHalf2_ne_top : cantorHalf2 ≠ cantorTop := fun h ↦ by
   have := congrFun h 0
@@ -590,13 +590,13 @@ private theorem cantorToUnit_half1 : cantorToUnit cantorHalf1 = 1 / 2 := by
   rw [tsum_eq_single 0]
   · norm_num
   · intro n hn
-    simp [hn]
+    simp only [hn, decide_false, Bool.false_eq_true, ↓reduceIte]
 
 private theorem cantorToUnit_half2 : cantorToUnit cantorHalf2 = 1 / 2 := by
   have htop : cantorToUnit cantorTop = 1 := cantorToUnit_top
   have hsum : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ (n + 1)) 1 := by
     have h0 : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ n) 2 := by
-      simpa [one_div] using hasSum_geometric_two
+      simpa only [one_div, inv_pow] using hasSum_geometric_two
     have h1 := h0.mul_left (1 / 2)
     simpa [pow_succ', mul_comm] using h1
   have hsplit := hsum.tsum_eq
@@ -637,9 +637,9 @@ private theorem exists_cantorCyl_subset {c : ℕ → Bool} {U : Set (ℕ → Boo
 private theorem exists_ne_in_cantorCyl (c : ℕ → Bool) (n : ℕ) :
     ∃ d ∈ cantorCyl c n, d ≠ c := by
   refine ⟨Function.update c n (!c n), fun i hi ↦ ?_, fun h ↦ ?_⟩
-  · simp [Function.update_of_ne (Nat.ne_of_lt hi)]
+  · simp only [Function.update_of_ne (Nat.ne_of_lt hi)]
   · have := congrFun h n
-    simp at this
+    simp only [Function.update_self, Bool.not_eq_eq_eq_not, Bool.eq_not_self] at this
 
 /-- Basic open neighbourhood in `CantorFiberSpace`. -/
 private def cfBasic (p : CantorFiberSpace) (n m k : ℕ) : Set CantorFiberSpace :=
@@ -726,20 +726,20 @@ theorem compactDispersionCantor_cardinal_eq :
           rw [Cardinal.mk_prod]
           have hc : Cardinal.mk (ℕ → Bool) = Cardinal.continuum := by
             rw [Cardinal.mk_arrow, Cardinal.mk_bool, Cardinal.mk_nat]
-            simp [Cardinal.two_power_aleph0]
-          simp [hc]
+            simp only [Cardinal.lift_eq_id, id_eq, Cardinal.two_power_aleph0]
+          simp only [Cardinal.lift_eq_id, hc, id_eq, Cardinal.continuum_mul_self]
       _ = Cardinal.continuum := Cardinal.mul_eq_self Cardinal.aleph0_le_continuum
   · have hinj : Function.Injective
         (fun x : ℕ → Bool ↦ CompactDispersionCantor.mk ⟨x, cantorBot⟩) := by
       intro x₁ x₂ h
       have hne : cantorBot ≠ cantorTop := fun e ↦ by
-        have := congrFun e 0; simp [cantorBot, cantorTop] at this
+        have := congrFun e 0; simp only [cantorBot, cantorTop, Bool.false_eq_true] at this
       have heq := (CompactDispersionCantor.mk_eq_mk_of_ne_top hne).mp h
       exact congrArg CantorFiberSpace.fst heq
     calc Cardinal.continuum
         = Cardinal.mk (ℕ → Bool) := by
             rw [Cardinal.mk_arrow, Cardinal.mk_bool, Cardinal.mk_nat]
-            simp [Cardinal.two_power_aleph0]
+            simp only [Cardinal.lift_eq_id, id_eq, Cardinal.two_power_aleph0]
       _ ≤ Cardinal.mk CompactDispersionCantor := Cardinal.mk_le_of_injective hinj
 
 /-- `CompactDispersionCantor` is separable. -/
@@ -761,7 +761,7 @@ private theorem cantorToUnit_lt_of_false {c : ℕ → Bool} {j : ℕ} (hj : c j 
     cantorToUnit c ≤ 1 - ((1 : ℝ) / 2) ^ (j + 1) := by
   have hsum : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ (n + 1)) 1 := by
     have h0 : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ n) 2 := by
-      simpa [one_div] using hasSum_geometric_two
+      simpa only [one_div, inv_pow] using hasSum_geometric_two
     have h1 := h0.mul_left (1 / 2)
     simpa [pow_succ', mul_comm] using h1
   have hsumm_c : Summable (fun n : ℕ ↦ if c n then ((1 : ℝ) / 2) ^ (n + 1) else 0) :=
@@ -774,9 +774,9 @@ private theorem cantorToUnit_lt_of_false {c : ℕ → Bool} {j : ℕ} (hj : c j 
       ∑' n : ℕ, (((1 : ℝ) / 2) ^ (n + 1) - (if c n then ((1 : ℝ) / 2) ^ (n + 1) else 0)) := by
     have hle := hdiff.le_tsum j (fun n _ ↦ by
       split_ifs
-      · simp
+      · simp only [one_div, inv_pow, sub_self, Std.le_refl]
       · rw [sub_zero]; positivity)
-    simpa [hj] using hle
+    simpa only [one_div, inv_pow, ge_iff_le, hj, Bool.false_eq_true, ↓reduceIte, sub_zero] using hle
   rw [hsum.summable.tsum_sub hsumm_c, hsum.tsum_eq] at hge
   unfold cantorToUnit
   linarith
@@ -922,7 +922,7 @@ theorem compactDispersionCantor_not_uniqueSequentialLimitsSpace :
     obtain ⟨N, hN⟩ := exists_cantorCyl_subset hAo hbA
     refine eventually_atTop.mpr ⟨N, fun n hn ↦ ?_⟩
     have hxA : xSeq n ∈ A := hN fun i hi ↦ by
-      simp [xSeq, Function.update_of_ne (Nat.ne_of_lt (lt_of_lt_of_le hi hn))]
+      simp only [Function.update_of_ne (Nat.ne_of_lt (lt_of_lt_of_le hi hn)), xSeq]
     have hxne : xSeq n ≠ cantorBot := fun h ↦ by
       have := congrFun h n; simp [xSeq, cantorBot] at this
     exact hH (xSeq n) hxA hxne cantorHalf1 (by rw [cantorToUnit_half1, ← hy]; exact hyJ)
@@ -1030,7 +1030,7 @@ theorem compactDispersionCantor_not_locallyCompactSpace :
         have hge : (1 : ℝ) / 2 ≤ cantorToUnit r.snd := by
           have hsum : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ (n + 1)) 1 := by
             have h0 : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ n) 2 := by
-              simpa [one_div] using hasSum_geometric_two
+              simpa only [one_div, inv_pow] using hasSum_geometric_two
             have h1 := h0.mul_left (1 / 2)
             simpa [pow_succ', mul_comm] using h1
           have hsumm : Summable (fun n : ℕ ↦ if r.snd n then ((1 : ℝ) / 2) ^ (n + 1) else 0) :=
@@ -1038,7 +1038,7 @@ theorem compactDispersionCantor_not_locallyCompactSpace :
               (fun _ ↦ by split_ifs <;> [exact le_rfl; positivity]) hsum.summable
           have h0le := hsumm.le_tsum 0 (fun _ _ ↦ by split_ifs <;> positivity)
           unfold cantorToUnit
-          simpa [hrB] using h0le
+          simpa only [one_div, inv_pow, ge_iff_le, hrB, ↓reduceIte, zero_add, pow_one] using h0le
         linarith
       · have hex : ∃ k : ℕ, r.fst k ≠ cantorBot k := by
           by_contra! hall
@@ -1256,7 +1256,7 @@ theorem compactDispersionCantor_not_sigmaLocallyFiniteBase :
     exact hH₁ x₂ hx₂A₁ hx₂ne cantorHalf2
       (by rw [cantorToUnit_half2, ← cantorToUnit_half1]; exact hpJ₁)
   have hbad := hVfU x₂ hmem2 ⟨x₂, cantorHalf2⟩ rfl rfl
-  simp [cantorHalf2] at hbad
+  simp only [cantorHalf2, ne_eq, not_true_eq_false, decide_false, Bool.false_eq_true] at hbad
 
 /-- `CompactDispersionCantor` is not coherent. -/
 theorem compactDispersionCantor_not_coherentSpace :
@@ -1398,7 +1398,7 @@ theorem compactDispersionCantor_not_isMeagre_univ :
     have hltab : a < b := by
       have hsum : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ (n + 1)) 1 := by
         have h0 : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ n) 2 := by
-          simpa [one_div] using hasSum_geometric_two
+          simpa only [one_div, inv_pow] using hasSum_geometric_two
         have h1 := h0.mul_left (1 / 2)
         simpa [pow_succ', mul_comm] using h1
       have hs0 : Summable (fun n : ℕ ↦ if c₀ n then ((1 : ℝ) / 2) ^ (n + 1) else 0) :=
@@ -1420,7 +1420,7 @@ theorem compactDispersionCantor_not_isMeagre_univ :
       have hba : b - a = ((1 : ℝ) / 2) ^ m := by
         have hsum : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ (n + 1)) 1 := by
           have h0 : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ n) 2 := by
-            simpa [one_div] using hasSum_geometric_two
+            simpa only [one_div, inv_pow] using hasSum_geometric_two
           have h1 := h0.mul_left (1 / 2)
           simpa [pow_succ', mul_comm] using h1
         have hs0 : Summable (fun n : ℕ ↦ if c₀ n then ((1 : ℝ) / 2) ^ (n + 1) else 0) :=
@@ -1450,11 +1450,11 @@ theorem compactDispersionCantor_not_isMeagre_univ :
           have hzero : ∑ i ∈ Finset.range m, (if m ≤ i then ((1 : ℝ) / 2) ^ (i + 1) else 0) = 0 :=
             Finset.sum_eq_zero fun i hi ↦ by
               have hlt : ¬ m ≤ i := not_le.mpr (Finset.mem_range.mp hi)
-              simp [hlt]
+              simp only [hlt, ↓reduceIte]
           rw [hzero, sub_zero]
           refine htail.congr_fun fun k ↦ ?_
           have hge : m ≤ k + m := Nat.le_add_left m k
-          simp [Nat.add_comm]
+          simp only [Nat.add_comm, le_add_iff_nonneg_right, zero_le, ↓reduceIte, one_div, inv_pow]
         exact hfull.tsum_eq
       let u : ℝ := (t - a) * (2 : ℝ) ^ m
       have hu0 : 0 ≤ u := mul_nonneg (by linarith) (by positivity)
@@ -1470,7 +1470,7 @@ theorem compactDispersionCantor_not_isMeagre_univ :
       refine ⟨y, fun k hk ↦ by simp [y, hk], ?_⟩
       have hsum : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ (n + 1)) 1 := by
         have h0 : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ n) 2 := by
-          simpa [one_div] using hasSum_geometric_two
+          simpa only [one_div, inv_pow] using hasSum_geometric_two
         have h1 := h0.mul_left (1 / 2)
         simpa [pow_succ', mul_comm] using h1
       have hs0 : Summable (fun n : ℕ ↦ if c₀ n then ((1 : ℝ) / 2) ^ (n + 1) else 0) :=
@@ -1558,7 +1558,7 @@ theorem compactDispersionCantor_not_isMeagre_univ :
       obtain ⟨s, hsS, hps⟩ := mem_sUnion.mp (hcov (mem_univ (g p)))
       exact mem_sUnion.mpr ⟨g ⁻¹' closure s, ⟨s, hsS, rfl⟩, subset_closure hps⟩
   have hres : (∅ : Set ((ℕ → Bool) × (ℕ → Bool))) ∈ residual ((ℕ → Bool) × (ℕ → Bool)) := by
-    simpa [IsMeagre] using hmeagre
+    simpa only [IsMeagre, compl_univ] using hmeagre
   exact (dense_of_mem_residual hres).nonempty.ne_empty rfl
 
 /-! #### `AttachedCompactDispersionCantor` -/
@@ -1801,7 +1801,7 @@ private theorem not_locallyCompactSpace_nonApex :
   let seq : ℕ → ℕ → Bool := fun n k ↦ if k = N + n then true else x₀ k
   have hseq_cyl : ∀ n, seq n ∈ cantorCyl x₀ N := fun n k hk ↦ by
     have : k ≠ N + n := by omega
-    simp [seq, this]
+    simp only [Bool.ite_true_left, this, decide_false, Bool.false_or, seq]
   have hseq_ne : ∀ n, seq n ≠ x₀ := fun n h ↦ by
     have := congrFun h (N + n)
     simp [seq, x₀, cantorBot] at this
@@ -1919,7 +1919,7 @@ private theorem not_locallyCompactSpace_nonApex :
         have hge : (1 : ℝ) / 2 ≤ cantorToUnit p.snd := by
           have hsum : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ (n + 1)) 1 := by
             have h0' : HasSum (fun n : ℕ ↦ ((1 : ℝ) / 2) ^ n) 2 := by
-              simpa [one_div] using hasSum_geometric_two
+              simpa only [one_div, inv_pow] using hasSum_geometric_two
             have h1 := h0'.mul_left (1 / 2)
             simpa [pow_succ', mul_comm] using h1
           have hsy : Summable (fun n : ℕ ↦ if p.snd n then ((1 : ℝ) / 2) ^ (n + 1) else 0) :=
@@ -1964,7 +1964,7 @@ private theorem not_locallyCompactSpace_nonApex :
     have hneq : N + n ≠ N + M := fun h ↦ hM_not ((show n = M by omega) ▸ his)
     change (if N + n = N + M then true else x₀ (N + n)) = true at hq1
     rw [ite_eq_right_iff.mpr (fun h ↦ (hneq h).elim)] at hq1
-    simp [x₀, cantorBot] at hq1
+    simp only [cantorBot, Bool.false_eq_true, x₀] at hq1
 
 /-- `AttachedCompactDispersionCantor` is not locally compact. -/
 theorem attachedCompactDispersionCantor_not_locallyCompactSpace :
@@ -2115,7 +2115,7 @@ theorem attachedCompactDispersionCantor_not_coherentSpace :
     filter_upwards [Filter.eventually_ge_atTop M] with n hn
     have hcyl : seq n ∈ cantorCyl x₀ M := fun k hk ↦ by
       have : k ≠ n := by omega
-      simp [seq, this, x₀, cantorBot]
+      simp only [Bool.ite_false_right, Bool.and_true, this, decide_false, cantorBot, seq, x₀]
     have hne : seq n ≠ x₀ := fun h ↦ by
       have := congrFun h n; simp [seq, x₀, cantorBot] at this
     exact hH (seq n) (hM hcyl) hne y₁ (by rw [cantorToUnit_half1, ← hy]; exact hyJ)
@@ -2257,8 +2257,8 @@ theorem compactUltrafilterCantor_cardinal_eq : #CompactUltrafilterCantor = 𝔠 
       rw [Cardinal.mk_prod]
       have h1 : #(ℕ → Bool) = 𝔠 := by
         rw [Cardinal.mk_arrow, Cardinal.mk_bool, Cardinal.mk_nat]
-        simp [Cardinal.two_power_aleph0]
-      simp [h1, Cardinal.continuum_mul_self]
+        simp only [Cardinal.lift_eq_id, id_eq, Cardinal.two_power_aleph0]
+      simp only [Cardinal.lift_eq_id, h1, id_eq, Cardinal.continuum_mul_self]
     calc #CompactUltrafilterCantor
         ≤ #(Unit ⊕ ℕ ⊕ ((ℕ → Bool) × (ℕ → Bool))) := Cardinal.mk_le_of_injective hinj
       _ = 1 + (ℵ₀ + 𝔠) := by simp [Cardinal.mk_sum, hc]
@@ -2271,7 +2271,7 @@ theorem compactUltrafilterCantor_cardinal_eq : #CompactUltrafilterCantor = 𝔠 
       fun _ _ h ↦ congrArg CantorFiberSpace.fst (CompactUltrafilterCantor.pt.inj h)
     calc 𝔠 = #(ℕ → Bool) := by
           rw [Cardinal.mk_arrow, Cardinal.mk_bool, Cardinal.mk_nat]
-          simp [Cardinal.two_power_aleph0]
+          simp only [Cardinal.lift_eq_id, id_eq, Cardinal.two_power_aleph0]
       _ ≤ #CompactUltrafilterCantor := Cardinal.mk_le_of_injective hinj
 
 /-- `CompactUltrafilterCantor` is separable. -/
@@ -2599,7 +2599,7 @@ theorem compactUltrafilterCantor_not_uniqueSequentialLimitsSpace :
     filter_upwards [Filter.eventually_ge_atTop M] with n hn
     have hcyl : xSeq n ∈ cantorCyl cantorBot M := fun k hk ↦ by
       have : k ≠ n := by omega
-      simp [xSeq, this, cantorBot]
+      simp only [Bool.ite_false_right, Bool.and_true, this, decide_false, cantorBot, xSeq]
     have hne : xSeq n ≠ cantorBot := fun h ↦ by
       have := congrFun h n; simp [xSeq, cantorBot] at this
     exact hH (xSeq n) (hM hcyl) hne cantorHalf1 (by rw [cantorToUnit_half1, ← hy]; exact hyJ)
@@ -2792,7 +2792,7 @@ theorem compactUltrafilterCantor_not_coherentSpace :
     filter_upwards [Filter.eventually_ge_atTop M] with n hn
     have hcyl : seq n ∈ cantorCyl cantorBot M := fun k hk ↦ by
       have : k ≠ n := by omega
-      simp [seq, this, cantorBot]
+      simp only [Bool.ite_false_right, Bool.and_true, this, decide_false, cantorBot, seq]
     have hne : seq n ≠ cantorBot := fun h ↦ by
       have := congrFun h n; simp [seq, cantorBot] at this
     exact hH (seq n) (hM hcyl) hne cantorHalf1 (by rw [cantorToUnit_half1, ← hy]; exact hyJ)
@@ -3120,7 +3120,7 @@ theorem tightNovak_not_isMeagre_univ : ¬IsMeagre (univ : Set TightNovak.Space) 
   have hopen : IsOpen ({CountableModification.of p0} : Set TightNovak.Space) := by
     have heq : ({CountableModification.of p0} : Set TightNovak.Space) =
         CountableModification.of.symm ⁻¹' {p0} := by
-      ext y; simp [Equiv.symm_apply_eq]
+      ext y; simp only [mem_singleton_iff, mem_preimage, Equiv.symm_apply_eq]
     rw [heq]
     exact hopen_novak.preimage CountableModification.continuous_symm
   intro hM
@@ -3229,7 +3229,7 @@ theorem tightNovak_extremallyDisconnected : ExtremallyDisconnected TightNovak.Sp
     h1.preimage CountableModification.continuous_symm
   have heq : closure U =
       CountableModification.of.symm ⁻¹' (CountableModification.of ⁻¹' closure U) := by
-    ext y; simp
+    ext y; simp only [Equiv.symm_preimage_preimage]
   rwa [heq]
 
 /-- `TightNovak.Space` is not semiregular: its regular open sets are open in `NovakSpace.Carrier`,
@@ -3268,9 +3268,9 @@ theorem tightNovak_not_semiregularSpace : ¬SemiregularSpace TightNovak.Space :=
     refine ⟨e2.symm '' C, ?_, hCc.image _, ?_⟩
     · rintro _ ⟨y, hyC, rfl⟩
       obtain ⟨a, haA, rfl⟩ := hCsub hyC
-      simpa using haA
+      simpa only [Homeomorph.symm_apply_apply] using haA
     · have hmem := image_closure_subset_closure_image e2.symm.continuous ⟨e2 x, hxC, rfl⟩
-      simpa using hmem
+      simpa only [Homeomorph.symm_apply_apply] using hmem
   exact DoubleNovak.not_countablyTightSpace hct
 
 /-- `DoubleTightNovak.Space` has cardinality `2 ^ 𝔠`. -/
@@ -3346,7 +3346,7 @@ theorem doubleTightNovak_not_isMeagre_univ : ¬IsMeagre (univ : Set DoubleTightN
   have hopen_tn : IsOpen ({CountableModification.of p0} : Set TightNovak.Space) := by
     have heq : ({CountableModification.of p0} : Set TightNovak.Space) =
         CountableModification.of.symm ⁻¹' {p0} := by
-      ext y; simp [Equiv.symm_apply_eq]
+      ext y; simp only [mem_singleton_iff, mem_preimage, Equiv.symm_apply_eq]
     rw [heq]
     exact hopen_novak.preimage CountableModification.continuous_symm
   let q0 : DoubleTightNovak.Space := WithOrigins.chart false (CountableModification.of p0)
@@ -3522,7 +3522,7 @@ theorem longLexicographicRay_cardinal_eq : #LongLexicographicRay = 𝔠 := by
         = #OmegaOne * #LongLexicographicBlock := by
           change #(OmegaOne ×ₗ LongLexicographicBlock) = _
           rw [Cardinal.mk_congr toLex.symm, Cardinal.mk_prod]
-          simp
+          simp only [Cardinal.lift_eq_id, id_eq, Cardinal.mul_mk_eq_max]
       _ ≤ 𝔠 * 𝔠 := mul_le_mul' hω₁ hblk
       _ = 𝔠 := Cardinal.continuum_mul_self
   · let f : (ℕ → Bool) → LongLexicographicRay := fun x ↦
@@ -3547,7 +3547,7 @@ theorem longLexicographicRay_cardinal_eq : #LongLexicographicRay = 𝔠 := by
       cases hx₁ : x₁ n <;> cases hx₂ : x₂ n <;> simp [hx₁, hx₂] at h2 ⊢
     calc 𝔠 = #(ℕ → Bool) := by
           rw [Cardinal.mk_arrow, Cardinal.mk_bool, Cardinal.mk_nat]
-          simp [Cardinal.two_power_aleph0]
+          simp only [Cardinal.lift_eq_id, id_eq, Cardinal.two_power_aleph0]
       _ ≤ #LongLexicographicRay := Cardinal.mk_le_of_injective hinj
 
 /-- `LongLexicographicRay` is first countable. -/
@@ -3572,7 +3572,7 @@ theorem longLexicographicRay_firstCountableTopology :
             have h1 : ((ofLex c) n : ℝ) = 1 :=
               congrArg Subtype.val (congrFun (congrArg ofLex h) n)
             dsimp [c] at h1
-            simp at h1
+            simp only [lt_self_iff_false, ↓reduceIte, Icc.coe_zero, zero_ne_one] at h1
           toLex (β, ⟨c, hc⟩)
         let T : Set LongLexicographicRay := ⋃ β ∈ Iio α, range (topSeq β)
         have hTcnt : T.Countable := hcnt.biUnion fun β _ ↦ countable_range (topSeq β)
@@ -3791,7 +3791,7 @@ private theorem not_isMeagre_univ_of_open_baire {X Y : Type*} [TopologicalSpace 
     · intro y _
       obtain ⟨s, hsS, hys⟩ := mem_sUnion.mp (hcov (mem_univ (f y)))
       exact mem_sUnion.mpr ⟨f ⁻¹' s, ⟨s, hsS, rfl⟩, hys⟩
-  have hres : (∅ : Set Y) ∈ residual Y := by simpa [IsMeagre] using hmeagreY
+  have hres : (∅ : Set Y) ∈ residual Y := by simpa only [IsMeagre, compl_univ] using hmeagreY
   exact (dense_of_mem_residual hres).nonempty.ne_empty rfl
 
 /-- `Balogh.Space` has cardinality continuum. -/
@@ -4504,7 +4504,7 @@ theorem knasterOmegaOnePlusOneBouquet_cardinal_eq :
       · intro h
         have h1 := KnasterKuratowski.isEmbedding_toFan.injective h
         have h2 := congrArg (fun q : KnasterKuratowski.params ↦ q.val.2) h1
-        have h3 : t = 0 := by simpa [p, KnasterKuratowski.baseParam] using h2
+        have h3 : t = 0 := by simpa only [KnasterKuratowski.baseParam] using h2
         linarith
     have hinj : Function.Injective
         (fun c ↦ KnasterDowkerBouquet.petal (OnePoint.infty : OnePoint OmegaOne) (f c)) := by
@@ -4516,7 +4516,7 @@ theorem knasterOmegaOnePlusOneBouquet_cardinal_eq :
     have hcantor : 𝔠 ≤ #{c : ℝ // c ∈ cantorSet} := by
       have h1 : #(ℕ → Bool) = 𝔠 := by
         rw [Cardinal.mk_arrow, Cardinal.mk_bool, Cardinal.mk_nat]
-        simp [Cardinal.two_power_aleph0]
+        simp only [Cardinal.lift_eq_id, id_eq, Cardinal.two_power_aleph0]
       rw [← h1, Cardinal.mk_congr cantorSetHomeomorphNatToBool.toEquiv.symm]
     exact hcantor.trans (Cardinal.mk_le_of_injective hinj)
 
@@ -4720,7 +4720,7 @@ theorem knasterOmegaOnePlusOneBouquet_not_countablyTightSpace :
   have hAc : A.Countable := hCc.preimage OnePoint.coe_injective
   obtain ⟨β, hβ⟩ := OmegaOne.bddAbove_of_countable hAc
   have hKcomp : IsCompact (Iic β) := by
-    have heq : Iic β = Icc (⊥ : OmegaOne) β := by ext α; simp
+    have heq : Iic β = Icc (⊥ : OmegaOne) β := by ext α; simp only [mem_Iic, Icc_bot]
     rw [heq]
     exact isCompact_Icc
   have hUopen : IsOpen (((OnePoint.some : OmegaOne → OnePoint OmegaOne) '' Iic β)ᶜ :
@@ -4862,7 +4862,7 @@ theorem millerStoneCechNaturals_cardinal_eq (hCH : 𝔠 = Cardinal.aleph 1) :
     calc #(S2MillerRefinements.MillerAttach hCH (Ultrafilter ℕ))
         ≤ #(S2MillerRefinements.Punctured hCH ⊕ Ultrafilter ℕ) := Cardinal.mk_le_of_injective hinj
       _ = #(S2MillerRefinements.Punctured hCH) + 2 ^ 𝔠 := by
-          simp [Cardinal.mk_sum, hβ]
+          simp only [Cardinal.mk_sum, Cardinal.lift_eq_id, id_eq, hβ]
       _ ≤ 𝔠 + 2 ^ 𝔠 := add_le_add hP le_rfl
       _ = 2 ^ 𝔠 := Cardinal.add_eq_right
           (Cardinal.aleph0_le_continuum.trans (Cardinal.cantor 𝔠).le) (Cardinal.cantor 𝔠).le
@@ -5062,7 +5062,7 @@ theorem millerDiamondSum_cardinal_eq (hdiam : OrdinalCombinatorics.Diamond) :
       rfl
     have hω₁ : #S2MillerRefinements.Ω₁ ≤ 𝔠 := by
       have h1 : #S2MillerRefinements.Ω₁ = Cardinal.aleph 1 := by
-        simp [RudinDowker.cardinal_index 0]
+        simp only [RudinDowker.cardinal_index 0, CharP.cast_eq_zero, zero_add]
       rw [h1]
       exact Cardinal.aleph_one_le_continuum
     calc #(Conj3ScatteredNormalZD.SpaceOf D)
@@ -5166,7 +5166,7 @@ private theorem chBouquet_not_ccc {B : Type} [TopologicalSpace B]
     rw [not_nonempty_iff_eq_empty, compl_empty_iff] at hemp
     have hconn : IsPreconnected (univ : Set (Conj5Complete.Space hCH)) :=
       (Conj5Complete.isConnected_compl_finite hCH ∅ finite_empty).isPreconnected |> fun h ↦ by
-        simpa using h
+        simpa only [compl_empty] using h
     obtain ⟨x, y, hxy⟩ := (inferInstance : Nontrivial (Conj5Complete.Space hCH)).exists_pair_ne
     have hcl : IsClosed ({x} : Set (Conj5Complete.Space hCH)) :=
       Conj5Complete.isClosed_of_subset_ports hCH (hemp.symm ▸ subset_univ _)
@@ -5339,7 +5339,7 @@ private theorem chBouquet_not_isMeagre_univ {B : Type} [TopologicalSpace B] [Non
     rw [not_nonempty_iff_eq_empty, compl_empty_iff] at hemp
     have hconn : IsPreconnected (univ : Set (Conj5Complete.Space hCH)) :=
       (Conj5Complete.isConnected_compl_finite hCH ∅ finite_empty).isPreconnected |> fun h ↦ by
-        simpa using h
+        simpa only [compl_empty] using h
     obtain ⟨x, y, hxy⟩ := (inferInstance : Nontrivial (Conj5Complete.Space hCH)).exists_pair_ne
     have hcl : IsClosed ({x} : Set (Conj5Complete.Space hCH)) :=
       Conj5Complete.isClosed_of_subset_ports hCH (hemp.symm ▸ subset_univ _)
@@ -5430,7 +5430,7 @@ private theorem chBouquet_not_sequentiallyDiscreteSpace {B : Type} [TopologicalS
     Conj5Complete.isClosed_of_subset_ports hCH Subset.rfl
   have hconn : IsPreconnected (univ : Set (Conj5Complete.Space hCH)) :=
     (Conj5Complete.isConnected_compl_finite hCH ∅ finite_empty).isPreconnected |> fun h ↦ by
-      simpa using h
+      simpa only [compl_empty] using h
   obtain ⟨y₀, hy₀⟩ : (Conj5Complete.ports hCH)ᶜ.Nonempty := by
     by_contra hemp
     rw [not_nonempty_iff_eq_empty, compl_empty_iff] at hemp
@@ -5525,7 +5525,7 @@ theorem chBouquetBaloghCube_not_cardinal_eq_continuum :
     have hcube : #CantorContinuumCube = 2 ^ 𝔠 := by
       change #(ℝ → Bool) = 2 ^ 𝔠
       rw [Cardinal.mk_arrow, Cardinal.mk_bool, Cardinal.mk_real]
-      simp
+      simp only [Cardinal.lift_eq_id, id_eq]
     rw [← hcube]
     exact Cardinal.mk_le_of_injective hinj
   exact (lt_of_lt_of_le (Cardinal.cantor 𝔠) h2c).ne'
@@ -5542,7 +5542,7 @@ theorem chBouquetBaloghCube_not_cardinal_lt_continuum :
     have hcube : #CantorContinuumCube = 2 ^ 𝔠 := by
       change #(ℝ → Bool) = 2 ^ 𝔠
       rw [Cardinal.mk_arrow, Cardinal.mk_bool, Cardinal.mk_real]
-      simp
+      simp only [Cardinal.lift_eq_id, id_eq]
     rw [← hcube]
     exact Cardinal.mk_le_of_injective hinj
   exact not_lt.mpr ((Cardinal.cantor 𝔠).le.trans h2c)

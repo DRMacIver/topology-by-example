@@ -87,28 +87,42 @@ lemma pcZ_idem : pcZ Z ≫ pcZ Z = pcZ Z := coneMap_idem _ B.neg.p_idem Z.pD_ide
 omit [Linear ℚ V] in
 lemma iK_kar : X.pD ≫ iK Z X ≫ pK Z X = iK Z X := by
   ext n
-  simp [iK, pSK]
+  simp only [homotopyCofiber_X, SymPoincare.neg_C, iK, assoc, PairOn.pD_idem'_assoc, comp_f,
+      sumComplex_X, sumInl_f, BinaryBiproduct.bicone_inl, inr_f, inrX_coneMap_f, pSK, add_f_apply,
+      sumFst_f, BinaryBiproduct.bicone_fst, sumSnd_f, BinaryBiproduct.bicone_snd, sumInr_f,
+      BinaryBiproduct.bicone_inr, add_comp, comp_add, BinaryBicone.inl_fst_assoc,
+      BinaryBicone.inl_snd_assoc, zero_comp, add_zero, PairOn.pD_idem', idem_f_assoc]
 
 omit [Linear ℚ V] in
 lemma qK_kar : pK Z X ≫ qK Z X ≫ pBc b Z = qK Z X := by
   rw [qK, coneMap_comp, coneMap_comp]
   apply coneMap_ext'
-  · simp
+  · simp only [SymPoincare.neg_C, comp_add, add_comp, assoc, sumInl_sumFst_assoc,
+      SymPoincare.p_idem_assoc, sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero,
+      sumInl_sumSnd_assoc, sumInr_sumSnd_assoc, zero_add]
   · ext n : 1
     apply biprod.hom_ext'
-    · simp [pSK]
+    · simp only [sumComplex_X, pSK, assoc, add_comp, sumInl_sumSnd_assoc, zero_comp, comp_zero,
+        sumInr_sumSnd_assoc, zero_add, comp_f, sumSnd_f, BinaryBiproduct.bicone_snd, pSB_idem_f,
+        BinaryBicone.inl_snd_assoc]
     · apply biprod.hom_ext' <;> simp [pSK, pSB]
 
 omit [Linear ℚ V] in
 lemma ιZk_kar : Z.pD ≫ ιZk Z X ≫ pW Z X = ιZk Z X := by
   ext n
-  simp [ιZk, pSW]
+  simp only [homotopyCofiber_X, SymPoincare.neg_C, ιZk, assoc, PairOn.pD_idem'_assoc, comp_f,
+      sumComplex_X, sumInr_f, BinaryBiproduct.bicone_inr, inr_f, inrX_coneMap_f, pSW, add_f_apply,
+      sumFst_f, BinaryBiproduct.bicone_fst, sumInl_f, BinaryBiproduct.bicone_inl, sumSnd_f,
+      BinaryBiproduct.bicone_snd, add_comp, comp_add, BinaryBicone.inr_fst_assoc, zero_comp,
+      BinaryBicone.inr_snd_assoc, zero_add, PairOn.pD_idem', idem_f_assoc]
 
 omit [Linear ℚ V] in
 lemma πW_kar : pW Z X ≫ πW Z X ≫ pcX X = πW Z X := by
   rw [πW, coneMap_comp, coneMap_comp]
   apply coneMap_ext'
-  · simp
+  · simp only [SymPoincare.neg_C, comp_add, add_comp, assoc, sumInl_sumFst_assoc,
+      SymPoincare.p_idem_assoc, sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero,
+      sumInl_sumSnd_assoc, sumInr_sumSnd_assoc, zero_add]
   · ext n : 1
     apply biprod.hom_ext' <;> simp [pSW]
 
@@ -116,9 +130,14 @@ omit [HasFiniteBiproducts V] [Linear ℚ V] in
 lemma c_kar : pcZ Z ≫ c Z ≫ pBc b Z = c Z := by
   rw [c, coneMap_comp, coneMap_comp]
   apply coneMap_ext'
-  · simp [c₀, SymPoincare.neg]
+  · simp only [SymPoincare.neg, SymPoincare.neg_C, c₀, comp_add, sub_comp, sumInl_sumFst_assoc,
+      sumInr_sumFst_assoc, zero_comp, sub_zero, sumInl_sumSnd_assoc, sumInr_sumSnd_assoc, zero_sub,
+      add_comp, assoc, SymPoincare.p_idem_assoc, neg_comp, comp_zero, neg_zero, add_zero, zero_add,
+      comp_neg]
   · ext n : 1
-    simp [c₁, pSB]
+    simp only [sumComplex_X, c₁, pSB, comp_add, assoc, sumInl_sumFst_assoc, PairOn.pD_idem'_assoc,
+        sumInl_sumSnd_assoc, zero_comp, comp_zero, add_zero, comp_f, sumInl_f,
+        BinaryBiproduct.bicone_inl]
 
 omit [HasFiniteBiproducts V] [Linear ℚ V] in
 lemma relDuality_Z_kar :
@@ -166,21 +185,36 @@ omit [Linear ℚ V] in
 lemma pK_kK_kar_a : pK Z X ≫ ka Z X ≫ Glue.pU (σ (Q b)) X (uturn b Z) = ka Z X := by
   rw [ka, coneMap_comp, coneMap_comp]
   apply coneMap_ext'
-  · simp
+  · simp only [SymPoincare.neg_C, comp_add, add_comp, assoc, sumInl_sumFst_assoc,
+      SymPoincare.p_idem_assoc, sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero,
+      sumInl_sumSnd_assoc, sumInr_sumSnd_assoc, zero_add]
   · ext n : 1
     apply biprod.hom_ext'
-    · simp [pSK, nka, Glue.pS]
+    · simp only [sumComplex_X, pSK, nka, Glue.pS, comp_add, add_comp, assoc, sumInl_sumFst_assoc,
+        PairOn.pD_idem'_assoc, sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero,
+        sumInl_sumSnd_assoc, sumInr_sumSnd_assoc, zero_add, add_f_apply, comp_f, sumFst_f,
+        BinaryBiproduct.bicone_fst, sumInl_f, BinaryBiproduct.bicone_inl, sumSnd_f,
+        BinaryBiproduct.bicone_snd, sumInr_f, BinaryBiproduct.bicone_inr,
+        BinaryBicone.inl_fst_assoc, BinaryBicone.inl_snd_assoc]
     · apply biprod.hom_ext' <;> simp [pSK, pSB, nka, Glue.pS, mB, inrD, comp_sub, sub_comp]
       all_goals rfl
 
 lemma pK_kK_kar_b : pK Z X ≫ kb Z X ≫ Glue.pU (σ (Q b)) X (cyl b) = kb Z X := by
   rw [kb, coneMap_comp, coneMap_comp]
   apply coneMap_ext'
-  · simp [add_comp, comp_add]
+  · simp only [SymPoincare.neg_C, neg_add_rev, comp_add, add_comp, neg_comp, assoc,
+      sumInr_sumFst_assoc, zero_comp, comp_zero, neg_zero, sumInl_sumFst_assoc,
+      SymPoincare.p_idem_assoc, zero_add, sumInr_sumSnd_assoc, sumInl_sumSnd_assoc, add_zero,
+      comp_neg]
     abel
   · ext n : 1
     apply biprod.hom_ext'
-    · simp [pSK, nkb, Glue.pS]
+    · simp only [sumComplex_X, pSK, nkb, neg_add_rev, Glue.pS, comp_add, add_comp, neg_comp, assoc,
+        sumInr_sumFst_assoc, zero_comp, comp_zero, neg_zero, sumInl_sumFst_assoc,
+        PairOn.pD_idem'_assoc, zero_add, sumInr_sumSnd_assoc, sumInl_sumSnd_assoc, add_zero,
+        comp_neg, add_f_apply, neg_f_apply, comp_f, sumFst_f, BinaryBiproduct.bicone_fst, sumInl_f,
+        BinaryBiproduct.bicone_inl, sumSnd_f, BinaryBiproduct.bicone_snd, sumInr_f,
+        BinaryBiproduct.bicone_inr, BinaryBicone.inl_fst_assoc, BinaryBicone.inl_snd_assoc]
     · apply biprod.hom_ext' <;> simp [pSK, pSB, nkb, Glue.pS, cyl_pD]
 
 lemma inl_bd_p : sumInl (bb Z X) ≫ (bd Z X).p =
@@ -267,7 +301,10 @@ omit [Linear ℚ V] in
 lemma pW_support : SupportedIn (pW Z X) 0 (N + 1 + 1) := by
   intro r hr
   rw [coneMap_f _ r (r - 1) (down_rel_pred r), (Q b).support (r - 1) (by omega)]
-  simp [pSW, X.support r (by omega), Z.support r (by omega)]
+  simp only [homotopyCofiber_X, SymPoincare.neg_C, sumComplex_X, zero_comp, comp_zero, pSW,
+      add_f_apply, comp_f, sumFst_f, BinaryBiproduct.bicone_fst, X.support r (by omega), sumInl_f,
+      BinaryBiproduct.bicone_inl, sumSnd_f, BinaryBiproduct.bicone_snd, Z.support r (by omega),
+      sumInr_f, BinaryBiproduct.bicone_inr, add_zero]
 
 /-- **The U-turn null-cobordism** of `(X ∪ (Z ⊕ -Z)) ⊕ -(X ∪ Cyl)`. -/
 def nullPair : SymPair J (N + 1) where
@@ -279,11 +316,14 @@ def nullPair : SymPair J (N + 1) where
   j := jj Z X
   j_kar := jj_kar Z X
   δφ := Homotopy.ofEq (jj_bd_jj Z X)
-  δφ_kar r r' := by simp [Homotopy.ofEq]
+  δφ_kar r r' := by simp only [dualComplex_X, homotopyCofiber_X, SymPoincare.neg_C, dualHom_f,
+      SymPoincare.sum_φ, SymPoincare.neg_φ, Homotopy.ofEq, Pi.zero_apply, zero_comp, comp_zero]
   symm := by
     rw [IsSymmHomotopy, transposeHomotopy_hom]
     funext a b
-    simp [Homotopy.ofEq, transposeHomFamily]
+    simp only [dualComplex_X, homotopyCofiber_X, SymPoincare.neg_C, transposeHomFamily,
+        SymPoincare.sum_φ, SymPoincare.neg_φ, Homotopy.ofEq, Pi.zero_apply,
+        StrictInvolution.star_zero, bidual_hom_f, Linear.comp_units_smul, zero_comp, smul_zero]
   poincare := poincare Z X
 
 theorem nullCobordant_bd : NullCobordant (bd Z X) := ⟨nullPair Z X, rfl⟩
@@ -410,40 +450,55 @@ lemma Qp_fst : (Q (bQ B)).p ≫ sumFst (bQ B) = sumFst (bQ B) ≫ B.p := by simp
     SymPoincare.neg_C, add_comp, assoc, sumInl_sumFst, comp_id, sumInr_sumFst, comp_zero, add_zero]
 
 omit [HasFiniteBiproducts V] in
-lemma Qp_snd : (Q (bQ B)).p ≫ sumSnd (bQ B) = sumSnd (bQ B) ≫ B.p := by simp [SymPoincare.neg]
+lemma Qp_snd : (Q (bQ B)).p ≫ sumSnd (bQ B) = sumSnd (bQ B) ≫ B.p := by simp only [SymPoincare.neg,
+    SymPoincare.neg_C, add_comp, assoc, sumInl_sumSnd, comp_zero, sumInr_sumSnd, comp_id, zero_add]
 
 omit [HasFiniteBiproducts V] in
 lemma inl_Qp : sumInl (bQ B) ≫ (Q (bQ B)).p = B.p ≫ sumInl (bQ B) := by simp only [
     SymPoincare.neg_C, comp_add, sumInl_sumFst_assoc, sumInl_sumSnd_assoc, zero_comp, add_zero]
 
 omit [HasFiniteBiproducts V] in
-lemma inr_Qp : sumInr (bQ B) ≫ (Q (bQ B)).p = B.p ≫ sumInr (bQ B) := by simp [SymPoincare.neg]
+lemma inr_Qp : sumInr (bQ B) ≫ (Q (bQ B)).p = B.p ≫ sumInr (bQ B) := by simp only [SymPoincare.neg,
+    SymPoincare.neg_C, comp_add, sumInr_sumFst_assoc, zero_comp, sumInr_sumSnd_assoc, zero_add]
 
 lemma comm₁ : sumFst (bQ B) ≫ u₁ Y Z = uL Y Y₂ Z ≫ π₁ Y Y₂ Z := by
   simp only [Glue.u, π₁, Glue.β, comp_add, add_comp, assoc, sumInl_sumFst_assoc,
     sumInl_sumSnd_assoc, sumInr_sumFst_assoc, sumInr_sumSnd_assoc, zero_comp, comp_zero,
     add_zero, zero_add, Glue.jY]
   rw [← assoc (σ B).ιB, ← assoc (σ (Q (bQ B))).ιB]
-  simp [Union.σ, BdSplit.ofRight, XS, PairOn.sum, PairSum.j, uturn, add_comp, reassoc_of% (Qp_fst (B := B))]
+  simp only [σ, BdSplit.ofRight, PairOn.p_comp_j, SymPoincare.neg_C, XS, PairOn.sum, PairSum.j,
+      comp_add, reassoc_of% (Qp_fst (B := B)), PairOn.p_comp_j_assoc, add_comp, assoc,
+      sumInl_sumSnd_assoc, zero_comp, comp_zero, sumInr_sumSnd_assoc, zero_add,
+      sumInl_sumFst_assoc, sumInr_sumFst_assoc, add_zero, uturn, Double.Xn_j, SymPoincare.sum_φ,
+      SymPoincare.neg_φ]
 
 lemma comm₂ : sumSnd (bQ B) ≫ u₂ Y₂ Z = uL Y Y₂ Z ≫ π₂ Y Y₂ Z := by
   simp only [Glue.u, π₂, Glue.β, comp_add, add_comp, assoc, sumInl_sumFst_assoc,
     sumInl_sumSnd_assoc, sumInr_sumFst_assoc, sumInr_sumSnd_assoc, zero_comp, comp_zero,
     add_zero, zero_add, Glue.jY]
   rw [← assoc (σ B.neg).ιB, ← assoc (σ (Q (bQ B))).ιB]
-  simp [Union.σ, BdSplit.ofRight, XS, PairOn.sum, PairSum.j, uturn, add_comp, reassoc_of% (Qp_snd (B := B))]
+  simp only [SymPoincare.neg_C, σ, BdSplit.ofRight, assoc, Double.Xn_j, XS, PairOn.sum, PairSum.j,
+      comp_add, add_comp, sumInl_sumFst_assoc, PairOn.p_comp_j_assoc, sumInr_sumFst_assoc,
+      zero_comp, comp_zero, add_zero, reassoc_of% (Qp_snd (B := B)), sumInl_sumSnd_assoc,
+      sumInr_sumSnd_assoc, zero_add, uturn, SymPoincare.sum_φ, SymPoincare.neg_φ]
 
 lemma comm₁' : sumInl (bQ B) ≫ uL Y Y₂ Z = u₁ Y Z ≫ ι₁ Y Y₂ Z := by
   simp only [Glue.u, ι₁, Glue.β, comp_add, add_comp, assoc, sumInl_sumFst_assoc,
     sumInl_sumSnd_assoc, sumInr_sumFst_assoc, sumInr_sumSnd_assoc, zero_comp, comp_zero,
     add_zero, zero_add, Glue.jY]
-  simp [Union.σ, BdSplit.ofRight, XS, PairOn.sum, PairSum.j, uturn, add_comp]
+  simp only [XS, PairOn.sum, PairSum.j, SymPoincare.neg_C, uturn, Double.Xn_j, SymPoincare.sum_φ,
+      SymPoincare.neg_φ, σ, BdSplit.ofRight, add_comp, assoc, comp_add, sumInl_sumFst_assoc,
+      PairOn.p_comp_j_assoc, sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero,
+      sumInl_sumSnd_assoc, sumInr_sumSnd_assoc, zero_add]
 
 lemma comm₂' : sumInr (bQ B) ≫ uL Y Y₂ Z = u₂ Y₂ Z ≫ ι₂ Y Y₂ Z := by
   simp only [Glue.u, ι₂, Glue.β, comp_add, add_comp, assoc, sumInl_sumFst_assoc,
     sumInl_sumSnd_assoc, sumInr_sumFst_assoc, sumInr_sumSnd_assoc, zero_comp, comp_zero,
     add_zero, zero_add, Glue.jY]
-  simp [Union.σ, BdSplit.ofRight, XS, PairOn.sum, PairSum.j, uturn, add_comp]
+  simp only [XS, PairOn.sum, PairSum.j, SymPoincare.neg_C, uturn, Double.Xn_j, SymPoincare.sum_φ,
+      SymPoincare.neg_φ, σ, BdSplit.ofRight, add_comp, assoc, comp_add, sumInl_sumFst_assoc,
+      PairOn.p_comp_j_assoc, sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero,
+      sumInl_sumSnd_assoc, sumInr_sumSnd_assoc, zero_add]
 
 variable [Linear ℚ V]
 
@@ -502,10 +557,18 @@ lemma ι₂_π₂_f (n : ℤ) : (ι₂ Y Y₂ Z).f n ≫ (π₂ Y Y₂ Z).f n = 
 lemma E_Einv : E Y Y₂ Z ≫ Einv Y Y₂ Z = 𝟙 _ := by
   ext n
   apply ext_from_X (uL Y Y₂ Z) (n - 1) n (down_rel_pred n)
-  · simp [E, Einv, e₁, e₂, f₁, f₂]
+  · simp only [SymPoincare.neg_C, sumComplex_X, E, e₁, e₂, Einv, f₁, f₂, comp_add, add_comp, assoc,
+      sumInl_sumFst_assoc, sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero,
+      sumInl_sumSnd_assoc, sumInr_sumSnd_assoc, zero_add, add_f_apply, comp_f, homotopyCofiber_X,
+      inlX_coneMap_f_assoc, sumFst_f, BinaryBiproduct.bicone_fst, inlX_coneMap_f, sumInl_f,
+      BinaryBiproduct.bicone_inl, sumSnd_f, BinaryBiproduct.bicone_snd, sumInr_f,
+      BinaryBiproduct.bicone_inr, id_f]
     rw [← assoc, ← assoc, ← add_comp, biprod.total, id_comp]
     erw [comp_id]
-  · simp [E, Einv, e₁, e₂, f₁, f₂]
+  · simp only [sumComplex_X, SymPoincare.neg_C, E, e₁, e₂, Einv, f₁, f₂, comp_add, add_comp, assoc,
+      sumInl_sumFst_assoc, sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero,
+      sumInl_sumSnd_assoc, sumInr_sumSnd_assoc, zero_add, add_f_apply, comp_f, homotopyCofiber_X,
+      inrX_coneMap_f_assoc, inrX_coneMap_f, id_f]
     rw [← assoc, ← assoc, ← add_comp, πι_total]
     erw [id_comp, comp_id]
 
@@ -513,11 +576,28 @@ lemma Einv_E : Einv Y Y₂ Z ≫ E Y Y₂ Z = 𝟙 _ := by
   ext n : 1
   apply biprod.hom_ext'
   · apply ext_from_X (u₁ Y Z) (n - 1) n (down_rel_pred n)
-    · simp [E, Einv, e₁, e₂, f₁, f₂]
-    · simp [E, Einv, e₁, e₂, f₁, f₂]
+    · simp only [sumComplex_X, Einv, SymPoincare.neg_C, f₁, f₂, E, e₁, e₂, comp_add, add_comp,
+        assoc, add_f_apply, comp_f, sumFst_f, BinaryBiproduct.bicone_fst, homotopyCofiber_X,
+        sumInl_f, BinaryBiproduct.bicone_inl, sumSnd_f, BinaryBiproduct.bicone_snd, sumInr_f,
+        BinaryBiproduct.bicone_inr, BinaryBicone.inl_fst_assoc, BinaryBicone.inl_snd_assoc,
+        zero_comp, add_zero, inlX_coneMap_f_assoc, id_f, comp_id]
+    · simp only [sumComplex_X, Einv, SymPoincare.neg_C, f₁, f₂, E, e₁, e₂, comp_add, add_comp,
+        assoc, add_f_apply, comp_f, sumFst_f, BinaryBiproduct.bicone_fst, homotopyCofiber_X,
+        sumInl_f, BinaryBiproduct.bicone_inl, sumSnd_f, BinaryBiproduct.bicone_snd, sumInr_f,
+        BinaryBiproduct.bicone_inr, BinaryBicone.inl_fst_assoc, BinaryBicone.inl_snd_assoc,
+        zero_comp, add_zero, inrX_coneMap_f_assoc, ι₁_π₁_f_assoc, ι₁_π₂_f_assoc, id_f, comp_id]
   · apply ext_from_X (u₂ Y₂ Z) (n - 1) n (down_rel_pred n)
-    · simp [E, Einv, e₁, e₂, f₁, f₂]
-    · simp [E, Einv, e₁, e₂, f₁, f₂]
+    · simp only [SymPoincare.neg_C, sumComplex_X, Einv, f₁, f₂, E, e₁, e₂, comp_add, add_comp,
+        assoc, add_f_apply, comp_f, sumFst_f, BinaryBiproduct.bicone_fst, homotopyCofiber_X,
+        sumInl_f, BinaryBiproduct.bicone_inl, sumSnd_f, BinaryBiproduct.bicone_snd, sumInr_f,
+        BinaryBiproduct.bicone_inr, BinaryBicone.inr_fst_assoc, zero_comp,
+        BinaryBicone.inr_snd_assoc, zero_add, inlX_coneMap_f_assoc, id_f, comp_id]
+    · simp only [sumComplex_X, SymPoincare.neg_C, Einv, f₁, f₂, E, e₁, e₂, comp_add, add_comp,
+        assoc, add_f_apply, comp_f, sumFst_f, BinaryBiproduct.bicone_fst, homotopyCofiber_X,
+        sumInl_f, BinaryBiproduct.bicone_inl, sumSnd_f, BinaryBiproduct.bicone_snd, sumInr_f,
+        BinaryBiproduct.bicone_inr, BinaryBicone.inr_fst_assoc, zero_comp,
+        BinaryBicone.inr_snd_assoc, zero_add, inrX_coneMap_f_assoc, ι₂_π₁_f_assoc, ι₂_π₂_f_assoc,
+        id_f, comp_id]
 
 /-! ### Idempotents -/
 
@@ -563,7 +643,8 @@ omit [Linear ℚ V] in
 lemma ιW_e₂ : Glue.ιW (σ (Q (bQ B))) (XS Y Y₂) (uturn (bQ B) Z) ≫ e₂ Y Y₂ Z =
     sumSnd (bY Y Y₂) ≫ Glue.ιW (σ B.neg) Y₂ (Zn Z) := by
   rw [Glue.ιW, assoc, e₂, Glue.inr_coneMap, ← assoc, Glue.ιW]
-  simp [π₂]
+  simp only [SymPoincare.neg_C, π₂, comp_add, sumInl_sumFst_assoc, sumInl_sumSnd_assoc, zero_comp,
+      add_zero, assoc]
 
 omit [Linear ℚ V] in
 lemma ιY_e₁ : Glue.ιY (σ (Q (bQ B))) (XS Y Y₂) (uturn (bQ B) Z) ≫ e₁ Y Y₂ Z =
@@ -575,7 +656,8 @@ omit [Linear ℚ V] in
 lemma ιY_e₂ : Glue.ιY (σ (Q (bQ B))) (XS Y Y₂) (uturn (bQ B) Z) ≫ e₂ Y Y₂ Z =
     sumSnd (bZ Z) ≫ Glue.ιY (σ B.neg) Y₂ (Zn Z) := by
   rw [Glue.ιY, assoc, e₂, Glue.inr_coneMap, ← assoc, Glue.ιY]
-  simp [π₂]
+  simp only [SymPoincare.neg_C, π₂, comp_add, sumInr_sumFst_assoc, zero_comp, sumInr_sumSnd_assoc,
+      zero_add, assoc]
 
 omit [Linear ℚ V] in
 lemma K'_e₁ (x y : ℤ) : (Glue.K' (σ (Q (bQ B))) (XS Y Y₂) (uturn (bQ B) Z)).hom x y ≫
@@ -757,7 +839,13 @@ lemma Hns₁₁ (a b : ℤ) : (dualHom J N (e₁ Y Y₂ Z)).f a ≫
     Linear.comp_units_smul, Linear.units_smul_comp, neg_f_apply, J.star_neg, neg_comp, comp_neg,
     star_e₁_star_ιW_assoc, star_e₁_star_ιY_assoc, star_e₁_star_K'_assoc, star_e₁_star_c'_assoc,
     ιW_f_e₁_f, ιY_f_e₁_f, β'_f_e₁_f, K'_e₁_f]
-  simp [XS, PairOn.sum, PairSum.δφ_hom, uturn, SymPoincare.sum]
+  simp only [homotopyCofiber_X, XS, PairOn.sum, SymPoincare.sum, SymPoincare.neg_C,
+      SymPoincare.neg_p, SymPoincare.neg_φ, sumComplex_X, sumFst_f, BinaryBiproduct.bicone_fst,
+      PairSum.δφ_hom, dualComplex_X, Homotopy.compLeft_hom, dualHom_f, sumInl_f,
+      BinaryBiproduct.bicone_inl, Homotopy.compRight_hom, sumInr_f, BinaryBiproduct.bicone_inr,
+      add_comp, assoc, BinaryBicone.inl_fst_assoc, BinaryBicone.inr_fst_assoc, zero_comp,
+      comp_zero, add_zero, star_biprod_fst_inl_assoc, add_f_apply, comp_f, neg_f_apply, neg_comp,
+      neg_zero, neg_neg, uturn, SymPoincare.sum_φ, homotopyCongr_hom, Double.Xn_j]
 
 omit [Linear ℚ V] in
 lemma Hns₁₂ (a b : ℤ) : (dualHom J N (e₁ Y Y₂ Z)).f a ≫
@@ -767,7 +855,14 @@ lemma Hns₁₂ (a b : ℤ) : (dualHom J N (e₁ Y Y₂ Z)).f a ≫
     Linear.comp_units_smul, Linear.units_smul_comp, neg_f_apply, J.star_neg, neg_comp, comp_neg,
     star_e₁_star_ιW_assoc, star_e₁_star_ιY_assoc, star_e₁_star_K'_assoc, star_e₁_star_c'_assoc,
     ιW_f_e₂_f, ιY_f_e₂_f, β'_f_e₂_f, K'_e₂_f]
-  simp [XS, PairOn.sum, PairSum.δφ_hom, uturn, SymPoincare.sum]
+  simp only [homotopyCofiber_X, XS, PairOn.sum, SymPoincare.sum, SymPoincare.neg_C,
+      SymPoincare.neg_p, SymPoincare.neg_φ, sumComplex_X, sumFst_f, BinaryBiproduct.bicone_fst,
+      PairSum.δφ_hom, dualComplex_X, Homotopy.compLeft_hom, dualHom_f, sumInl_f,
+      BinaryBiproduct.bicone_inl, Homotopy.compRight_hom, sumInr_f, BinaryBiproduct.bicone_inr,
+      sumSnd_f, BinaryBiproduct.bicone_snd, add_comp, assoc, BinaryBicone.inl_snd_assoc, zero_comp,
+      comp_zero, BinaryBicone.inr_snd_assoc, zero_add, star_biprod_fst_inr_assoc, add_f_apply,
+      comp_f, neg_f_apply, neg_comp, comp_neg, neg_zero, smul_zero, add_zero, uturn,
+      SymPoincare.sum_φ, homotopyCongr_hom, Double.Xn_j]
 
 omit [Linear ℚ V] in
 lemma Hns₂₁ (a b : ℤ) : (dualHom J N (e₂ Y Y₂ Z)).f a ≫
@@ -777,7 +872,14 @@ lemma Hns₂₁ (a b : ℤ) : (dualHom J N (e₂ Y Y₂ Z)).f a ≫
     Linear.comp_units_smul, Linear.units_smul_comp, neg_f_apply, J.star_neg, neg_comp, comp_neg,
     star_e₂_star_ιW_assoc, star_e₂_star_ιY_assoc, star_e₂_star_K'_assoc, star_e₂_star_c'_assoc,
     ιW_f_e₁_f, ιY_f_e₁_f, β'_f_e₁_f, K'_e₁_f]
-  simp [XS, PairOn.sum, PairSum.δφ_hom, uturn, SymPoincare.sum]
+  simp only [homotopyCofiber_X, SymPoincare.neg_C, XS, PairOn.sum, SymPoincare.sum,
+      SymPoincare.neg_p, SymPoincare.neg_φ, sumComplex_X, sumSnd_f, BinaryBiproduct.bicone_snd,
+      PairSum.δφ_hom, dualComplex_X, Homotopy.compLeft_hom, dualHom_f, sumInl_f,
+      BinaryBiproduct.bicone_inl, Homotopy.compRight_hom, sumInr_f, BinaryBiproduct.bicone_inr,
+      sumFst_f, BinaryBiproduct.bicone_fst, add_comp, assoc, BinaryBicone.inl_fst_assoc,
+      BinaryBicone.inr_fst_assoc, zero_comp, comp_zero, add_zero, star_biprod_snd_inl_assoc,
+      add_f_apply, comp_f, neg_f_apply, neg_comp, neg_zero, smul_zero, uturn, SymPoincare.sum_φ,
+      homotopyCongr_hom, Double.Xn_j]
 
 omit [Linear ℚ V] in
 lemma Hns₂₂ (a b : ℤ) : (dualHom J N (e₂ Y Y₂ Z)).f a ≫
@@ -788,7 +890,14 @@ lemma Hns₂₂ (a b : ℤ) : (dualHom J N (e₂ Y Y₂ Z)).f a ≫
     Linear.comp_units_smul, Linear.units_smul_comp, neg_f_apply, J.star_neg, neg_comp, comp_neg,
     star_e₂_star_ιW_assoc, star_e₂_star_ιY_assoc, star_e₂_star_K'_assoc, star_e₂_star_c'_assoc,
     ιW_f_e₂_f, ιY_f_e₂_f, β'_f_e₂_f, K'_e₂_f]
-  simp [XS, PairOn.sum, PairSum.δφ_hom, uturn, SymPoincare.sum]
+  simp only [homotopyCofiber_X, SymPoincare.neg_C, XS, PairOn.sum, SymPoincare.sum,
+      SymPoincare.neg_p, SymPoincare.neg_φ, sumComplex_X, sumSnd_f, BinaryBiproduct.bicone_snd,
+      PairSum.δφ_hom, dualComplex_X, Homotopy.compLeft_hom, dualHom_f, sumInl_f,
+      BinaryBiproduct.bicone_inl, Homotopy.compRight_hom, sumInr_f, BinaryBiproduct.bicone_inr,
+      add_comp, assoc, BinaryBicone.inl_snd_assoc, zero_comp, comp_zero,
+      BinaryBicone.inr_snd_assoc, zero_add, star_biprod_snd_inr_assoc, add_f_apply, comp_f,
+      neg_f_apply, neg_comp, comp_neg, smul_neg, neg_neg, uturn, SymPoincare.sum_φ,
+      homotopyCongr_hom, Double.Xn_j]
 
 /-! ### The blocks of the pushforward of the union structure -/
 
@@ -807,7 +916,8 @@ omit [HasBinaryBiproducts V] [HasFiniteBiproducts V] [Linear ℚ V] in
 lemma transposeHomFamily_zero' {C D : ChainComplex V ℤ} :
     transposeHomFamily J N (C := C) (D := D) (fun _ _ ↦ 0) = fun _ _ ↦ 0 := by
   funext r r'
-  simp [transposeHomFamily]
+  simp only [dualComplex_X, transposeHomFamily, StrictInvolution.star_zero, bidual_hom_f,
+      Linear.comp_units_smul, zero_comp, smul_zero]
 
 lemma δφZ₁₁ (a b : ℤ) : (dualHom J N (e₁ Y Y₂ Z)).f a ≫
     (Glue.δφZ (σ (Q (bQ B))) (XS Y Y₂) (uturn (bQ B) Z)).hom a b ≫ (e₁ Y Y₂ Z).f b =

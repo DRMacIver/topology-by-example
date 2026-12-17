@@ -99,7 +99,7 @@ theorem realize_isBinarySouslinTreeF_general {w w1 two T : ℕ} {ρ : ℕ → ZF
     simp only [envCons_succ, hw1]
     refine exists_congr fun α => and_congr_right fun hα => ?_
     rw [realize_isFunc hT (hT hκpM hα) (by simpa using h2M) (by simpa using hT hTM ht)]
-    simp [htwo]
+    simp only [envCons_zero, envCons_succ, htwo]
   rw [hC1]
   refine and_congr_right fun hNodes => and_congr_right fun _ =>
     and_congr ?_ (and_congr ?_ (and_congr ?_ ?_))
@@ -196,7 +196,7 @@ theorem realize_isBinarySouslinTreeF_general {w w1 two T : ℕ} {ρ : ℕ → ZF
         · intro hps
           have h1 := hmem p hps
           rw [realize_or, realize_isPair hT (hT (hT hTM hsT) hps), realize_mem] at h1
-          simpa [hdEq] using h1
+          simpa only [hdEq, envCons_zero, envCons_succ] using h1
         · rintro (rfl | hpt)
           · exact (by simpa [hdEq] using hpair)
           · exact hsub hpt
@@ -1728,7 +1728,8 @@ private lemma isHigherSouslinCond_one {M : Set ZFSet.{u}} [TransitiveModel M]
     (mem_binSeqsLtIn hκpM hκpOrd).mpr
       ⟨h0M, ∅, h0κp, fun _ h => (ZFSet.notMem_empty _ h).elim,
         fun _ h => (ZFSet.notMem_empty _ h).elim⟩
-  have hDom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext x; simp [mem_dom]
+  have hDom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext x; simp only [mem_dom, ZFSet.notMem_empty,
+      exists_const]
   have h0κ : (∅ : ZFSet.{u}) ∈ κ := hWκ (zfNat_mem_omega 0)
   have hInj : HasInjectionIn M ({∅} : ZFSet.{u}) κ := by
     refine ⟨{ZFSet.pair ∅ ∅}, TransitiveModel.singleton_mem (TransitiveModel.pair_mem h0M h0M),
@@ -1905,7 +1906,8 @@ def higherSouslinPoset (M : Set ZFSet.{u}) [TransitiveModel M]
     have hCond0 := isHigherSouslinCond_one hκM hκCard hWκ
     have hSingIn : ({∅} : ZFSet.{u}) ∈ TransitiveModel.powersetIn M (binSeqsLtIn M κp) :=
       (TransitiveModel.mem_powersetIn (binSeqsLtIn_mem hκpM)).mpr ⟨hCond0.2.1, hCond0.2.2.1⟩
-    have hDom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext x; simp [mem_dom]
+    have hDom0 : dom (∅ : ZFSet.{u}) = ∅ := by ext x; simp only [mem_dom, ZFSet.notMem_empty,
+        exists_const]
     obtain ⟨hpair, α, hα, t, ht, rfl, hCond⟩ := ZFSet.mem_sep.mp hp
     refine ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr
       ⟨hpair, ZFSet.pair_mem_prod.mpr ⟨hCond0.1, hSingIn⟩⟩,
@@ -5261,7 +5263,7 @@ private lemma exists_p0_forces_max_antichain (M : CTM.{u})
         refine ⟨a, ha, ?_⟩
         rw [realize_or, realize_subset hTN (by simpa using huN),
           realize_subset hTN (by simpa using hTN hτN ha)]
-        simpa using hOr
+        simpa only [envCons_succ, envCons_zero] using hOr
   let σ : ℕ → ZFSet.{u} := fun
     | 0 => check poset.one κp | 1 => check poset.one PowBin | 2 => check poset.one Bin
     | 3 => gDot poset.P poset.one | 4 => τ | _ => ∅

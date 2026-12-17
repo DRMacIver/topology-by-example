@@ -57,7 +57,7 @@ def extend (v : I → Chains J) := Finsupp.linearCombination (ZMod 2) v
 
 @[simp]
 theorem extend_gen (v : I → Chains J) (s : I) : extend v (gen s) = v s := by
-  simp [extend, gen]
+  simp only [extend, gen, Finsupp.linearCombination_single, one_smul]
 
 /-- Check a statement on sums and generators over the two-element field. -/
 theorem chainsInduction {P : Chains I → Prop} (c : Chains I) (h₀ : P 0)
@@ -123,7 +123,7 @@ private theorem projectRight_step (v : α) (d : Chains (Face α × Face α)) :
   refine chainsInduction (P := fun c ↦ projectRight α (step v c) = 0) d
     (by simp) (fun a b ha hb ↦ by simp [ha, hb]) ?_
   rintro ⟨s, t⟩
-  simp [step, projectRight]
+  simp only [projectRight, step, extend_gen, map_add, add_zero]
 
 private theorem projectLeft_step (v : α) (d : Chains (Face α × Face α)) :
     projectLeft α (step v d) = prefixMap v (projectLeft α d) := by
@@ -135,16 +135,16 @@ private theorem projectLeft_step (v : α) (d : Chains (Face α × Face α)) :
 /-- Right projection of the higher diagonal. -/
 theorem projectRight_diag (s : Face α) : projectRight α (diagGen s) = gen s := by
   cases s with
-  | vertex => simp [diagGen, projectRight]
-  | cone => rw [diagGen, map_add, projectRight_step, add_zero]; simp [projectRight]
+  | vertex => simp only [projectRight, diagGen, extend_gen]
+  | cone => rw [diagGen, map_add, projectRight_step, add_zero]; simp only [projectRight, extend_gen]
 
 /-- Left projection of the higher diagonal. -/
 theorem projectLeft_diag (s : Face α) : projectLeft α (diagGen s) = gen s := by
   induction s with
-  | vertex => simp [diagGen, projectLeft]
+  | vertex => simp only [projectLeft, diagGen, extend_gen]
   | cone v s ih =>
     rw [diagGen, map_add, projectLeft_step, ih]
-    simp [projectLeft, prefixMap]
+    simp only [projectLeft, extend_gen, prefixMap, zero_add]
 
 private theorem step_right (v : α) (b : Face α) (u : Chains (Face α)) :
     step v (right b u) = right b (prefixMap v u) + left (cone v b) (prefixMap v u) := by
@@ -152,7 +152,7 @@ private theorem step_right (v : α) (b : Face α) (u : Chains (Face α)) :
     right b (prefixMap v x) + left (cone v b) (prefixMap v x)) u (by simp)
     (fun a b ha hb ↦ by simp [ha, hb]; ac_rfl) ?_
   intro s
-  simp [step, prefixMap, right, left]
+  simp only [step, right, extend_gen, prefixMap, left]
 
 private theorem step_left (v : α) (a : Face α) (u : Chains (Face α)) :
     step v (left a u) = left (cone v a) u + right (cone v a) (prefixMap v u) := by
@@ -160,16 +160,16 @@ private theorem step_left (v : α) (a : Face α) (u : Chains (Face α)) :
     left (cone v a) x + right (cone v a) (prefixMap v x)) u (by simp)
     (fun a b ha hb ↦ by simp [ha, hb]; ac_rfl) ?_
   intro s
-  simp [step, prefixMap, right, left]
+  simp only [step, left, extend_gen, right, prefixMap]
 
 /-- The pair differential on a generator. -/
 theorem delta_gen (s t : Face α) : delta α (gen (s, t)) =
     right t (boundaryGen s) + left s (boundaryGen t) + gen (s, t) + gen (t, s) := by
-  simp [delta]
+  simp only [delta, extend_gen, Prod.swap_prod_mk]
 
 private theorem step_gen (v : α) (s t : Face α) : step v (gen (s, t)) =
     gen (cone v s, t) + gen (cone v t, cone v s) := by
-  simp [step]
+  simp only [step, extend_gen]
 
 private theorem delta_step (v : α) (d : Chains (Face α × Face α)) :
     delta α (step v d) + step v (delta α d) =
@@ -197,7 +197,7 @@ private theorem diag_prefix (v : α) (c : Chains (Face α)) :
     left (vertex v) (prefixMap v x) + step v (diag α x)) c (by simp)
     (fun a b ha hb ↦ by simp [ha, hb]; ac_rfl) ?_
   intro s
-  simp [diag, prefixMap, diagGen, left]
+  simp only [diag, prefixMap, extend_gen, diagGen, left]
 
 private theorem diag_apex (v : α) (s : Face α) :
     diag α (apex v (gen s)) = left (vertex v) (apex v (gen s)) := by
@@ -253,7 +253,8 @@ theorem Subface.dim_le {s t : Face α} (h : Subface s t) : dim s ≤ dim t := by
 def Carried (P : I → Prop) (c : Chains I) : Prop := ∀ i, c i ≠ 0 → P i
 
 /-- Every condition holds on the support of zero. -/
-theorem carried_zero (P : I → Prop) : Carried P 0 := by simp [Carried]
+theorem carried_zero (P : I → Prop) : Carried P 0 := by simp only [Carried, Finsupp.coe_zero,
+    Pi.zero_apply, ne_eq, not_true_eq_false, IsEmpty.forall_iff, implies_true]
 
 /-- Verify the support condition on a generator. -/
 theorem carried_gen {P : I → Prop} {s : I} (h : P s) : Carried P (gen s) := by
@@ -261,7 +262,8 @@ theorem carried_gen {P : I → Prop} {s : I} (h : P s) : Carried P (gen s) := by
   intro i hi
   by_cases hsi : s = i
   · exact hsi ▸ h
-  · simp [gen, hsi] at hi
+  · simp only [gen, ne_eq, hsi, not_false_eq_true, Finsupp.single_eq_of_ne',
+      not_true_eq_false] at hi
 
 /-- A support condition is stable under addition. -/
 theorem Carried.add {P : I → Prop} {a b : Chains I} (ha : Carried P a)
@@ -283,7 +285,7 @@ theorem Carried.map {P : I → Prop} {Q : J → Prop} {v : I → Chains J}
   have h0 : v i j = 0 := by
     by_contra hne
     exact hn (h i (ha i (Finsupp.mem_support_iff.mp hi)) j hne)
-  simp [h0]
+  simp only [Finsupp.coe_smul, Pi.smul_apply, h0, smul_eq_mul, mul_zero]
 
 /-- The two proper-face terms in each step never fall below the input dimension
 and at least one factor is a proper face. -/
@@ -316,9 +318,11 @@ theorem diagGen_decomposition (s : Face α) :
     · rw [diagGen, hd, map_add, step_gen]
       ac_rfl
     · refine ⟨.apex v s, .refl _, ?_⟩
-      simp [dim]
+      simp only [dim, zero_add, Std.le_refl, lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le,
+          lt_self_iff_false, or_false, and_self]
     · refine ⟨.refl _, .drop v (.refl _), ?_⟩
-      simp [dim]
+      simp only [dim, le_add_iff_nonneg_right, zero_le, lt_self_iff_false, lt_add_iff_pos_right,
+          Order.lt_one_iff, or_true, and_self]
 
 end TopologyByExample.OpenProblems.Schauder.HigherDiagonal
 
@@ -626,7 +630,7 @@ theorem exists_nonzero_diagonal [Nontrivial R] {f : C(X, X)} (hf : f.Nullhomotop
   obtain ⟨H, h0, hs⟩ := concrete_homotopy R hx
   by_contra! h
   have hzero (n : ℕ) : diagonalSum ((concreteMapChain R f n).comp (B.map n)) = 0 := by
-    simp [diagonalSum, h]
+    simp only [diagonalSum, LinearMap.coe_comp, Function.comp_apply, h, finsum_zero]
   let d := concreteBoundary R X
   let K := fun n ↦ (H n).comp (B.map n)
   let A := fun n ↦ (concreteMapChain R (ContinuousMap.const X x) n).comp (B.map n)
@@ -669,7 +673,8 @@ theorem exists_nonzero_diagonal [Nontrivial R] {f : C(X, X)} (hf : f.Nullhomotop
     | succ n ih => rw [Nat.mul_succ, hpair, ih]
   obtain ⟨N, hN⟩ := B.cutoff
   have hempty : t (2 * N) = 0 := by
-    simp [t, K, hN (2 * N) (by omega), diagonalSum]
+    simp only [diagonalSum, LinearMap.coe_comp, Function.comp_apply, hN (2 * N) (by omega),
+        LinearMap.zero_apply, map_zero, Finsupp.coe_zero, Pi.zero_apply, finsum_zero, t, K]
   rw [← heven N, hempty, zero_add] at ht
   exact one_ne_zero ht
 
@@ -745,7 +750,7 @@ variable {I J α β γ : Type}
 def push (f : I → J) := extend fun i ↦ gen (f i)
 
 @[simp]
-theorem push_gen (f : I → J) (i : I) : push f (gen i) = gen (f i) := by simp [push]
+theorem push_gen (f : I → J) (i : I) : push f (gen i) = gen (f i) := by simp only [push, extend_gen]
 
 /-- Mapping all vertices. -/
 def changeVerts (f : α → β) : Face α → Face β
@@ -809,7 +814,7 @@ theorem boundaryGen_pack (n : ℕ) (f : Fin (n + 2) → α) :
     conv_rhs => rw [Fin.sum_univ_succ]
     have h : apex (f 0) (gen (pack (n + 1) (f ∘ Fin.succ))) = 0 := by
       rw [pack]
-      simp [apex]
+      simp only [apex, Function.comp_apply, Fin.succ_zero_eq_one, extend_gen]
     rw [h, add_zero, show (0 : Fin (n + 3)).succAbove = Fin.succ from by funext i; simp]
     congr 1
     refine Finset.sum_congr rfl fun i _ ↦ ?_
@@ -821,14 +826,15 @@ theorem boundaryGen_pack (n : ℕ) (f : Fin (n + 2) → α) :
       simp only [Fin.succAbove]
       split_ifs <;> simp_all [Fin.lt_def]
       omega
-    simp [prefixMap, pack, he]
+    simp only [prefixMap, he, extend_gen, pack, Function.comp_apply, ne_eq, Fin.succ_ne_zero,
+        not_false_eq_true, Fin.succAbove_ne_zero_zero]
 
 /-- Agreement on the support suffices to compare images. -/
 theorem agree {M : Type} [AddCommMonoid M] [Module (ZMod 2) M]
     {A B : Chains I →ₗ[ZMod 2] M} {c : Chains I}
     (h : ∀ i, c i ≠ 0 → A (gen i) = B (gen i)) : A c = B c := by
   have hc : c = ∑ i ∈ c.support, c i • gen i := by
-    simpa [gen, Finsupp.sum, Finsupp.smul_single] using c.sum_single.symm
+    simpa only [gen, Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.sum] using c.sum_single.symm
   rw [hc, map_sum, map_sum]
   refine Finset.sum_congr rfl fun i hi ↦ ?_
   rw [map_smul, map_smul, h i (Finsupp.mem_support_iff.mp hi)]
@@ -837,7 +843,8 @@ theorem agree {M : Type} [AddCommMonoid M] [Module (ZMod 2) M]
 abbrev form (f : I → ZMod 2) := Finsupp.linearCombination (ZMod 2) f
 
 @[simp]
-theorem form_gen (f : I → ZMod 2) (i : I) : form f (gen i) = f i := by simp [form, gen]
+theorem form_gen (f : I → ZMod 2) (i : I) : form f (gen i) = f i := by simp only [form, gen,
+    Finsupp.linearCombination_single, smul_eq_mul, one_mul]
 
 /-- Specialization of support agreement to cochains. -/
 theorem form_congr {f g : I → ZMod 2} {c : Chains I} (h : ∀ i, c i ≠ 0 → f i = g i) :
@@ -848,16 +855,16 @@ theorem form_congr {f g : I → ZMod 2} {c : Chains I} (h : ∀ i, c i ≠ 0 →
 theorem push_diagGen (f : α → β) (s : Face α) :
     push (Prod.map (changeVerts f) (changeVerts f)) (diagGen s) = diagGen (changeVerts f s) := by
   induction s with
-  | vertex => simp [diagGen, changeVerts]
+  | vertex => simp only [diagGen, push_gen, Prod.map_apply, changeVerts]
   | cone v s ih =>
     let L := push (Prod.map (changeVerts f) (changeVerts f))
     have h (c : Chains (Face α × Face α)) : L (step v c) = step (f v) (L c) := by
       refine chainsInduction (P := fun x ↦ L (step v x) = step (f v) (L x)) c
         (by simp) (fun a b ha hb ↦ by simp [ha, hb]) ?_
       rintro ⟨a, b⟩
-      simp [step, L, changeVerts]
+      simp only [step, extend_gen, map_add, push_gen, Prod.map_apply, changeVerts, L]
     rw [diagGen, changeVerts, diagGen, map_add, push_gen, h]
-    simp [L, changeVerts, ih]
+    simp only [Prod.map_apply, changeVerts, ih, L]
 
 /-- A relabeling respects ordinary boundaries. -/
 theorem push_boundaryGen (f : α → β) (s : Face α) :
@@ -865,9 +872,9 @@ theorem push_boundaryGen (f : α → β) (s : Face α) :
   have h (n : ℕ) (g : Fin (n + 1) → α) :
       push (changeVerts f) (boundaryGen (pack n g)) = boundaryGen (changeVerts f (pack n g)) := by
     cases n with
-    | zero => simp [pack, changeVerts, boundaryGen]
+    | zero => simp only [pack, Fin.isValue, boundaryGen, map_zero, changeVerts]
     | succ n => simp only [changeVerts_pack, boundaryGen_pack, map_sum, push_gen]; rfl
-  simpa using h (dim s) (unpack s)
+  simpa only [pack_unpack] using h (dim s) (unpack s)
 
 
 end TopologyByExample.OpenProblems.Schauder.HigherDiagonal
@@ -958,7 +965,8 @@ theorem delta_primitive (t : I → F) (i j : I) :
   rw [C.delta_add (fun x y ↦ t x * t y) (fun x y ↦ C.d t x * t y),
     C.delta_mul, C.delta_mul, d_d, zero_mul, zero_add, mul_comm (t j) (t i),
     mul_comm (t i) (C.d t j)]
-  simp [add_assoc, add_comm, add_left_comm]
+  simp only [add_comm, CharTwo.add_cancel_left, add_assoc, add_left_comm, CharTwo.add_self_eq_zero,
+      zero_add]
 
 theorem d_comm (K : I → I → F) (i j : I) :
     C.d (fun x ↦ C.d (K x) j) i = C.d (fun y ↦ C.d (fun x ↦ K x y) i) j :=
@@ -969,7 +977,8 @@ theorem delta_delta (K : I → I → F) (i j : I) : C.delta (C.delta K) i j = 0 
   unfold delta
   simp only [d_add, d_d]
   rw [C.d_comm K i j]
-  simp [add_assoc, add_comm, add_left_comm]
+  simp only [zero_add, add_comm, add_left_comm, CharTwo.add_self_eq_zero, add_assoc,
+      CharTwo.add_cancel_left]
 
 theorem delta_congr {K L : I → I → F} {s : Set I} (h : C.Closed s)
     (he : ∀ i ∈ s, ∀ j ∈ s, K i j = L i j) {i j : I} (hi : i ∈ s) (hj : j ∈ s) :
@@ -1074,7 +1083,7 @@ theorem sum {s : Finset J} {f : J → I →₀ R} (hf : ∀ j ∈ s, OnBasis P (
 theorem apply_linear (T : (J →₀ R) →ₗ[R] (I →₀ R)) (c : J →₀ R)
     (h : ∀ j ∈ c.support, OnBasis P (T (Finsupp.single j 1))) : OnBasis P (T c) := by
   have he : c = ∑ j ∈ c.support, c j • Finsupp.single j (1 : R) := by
-    simpa [Finsupp.smul_single, Finsupp.sum] using c.sum_single.symm
+    simpa only [Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.sum] using c.sum_single.symm
   rw [he, map_sum]
   exact sum fun j hj ↦ by rw [map_smul]; exact (h j hj).smul _
 
@@ -1103,7 +1112,11 @@ private structure Endo (R X : Type) [CommRing R] [TopologicalSpace X] where
 private theorem aug_boundary (R : Type) [CommRing R] (x : X) :
     (concreteMapChain R (ContinuousMap.const X x) 0).comp (concreteBoundary R X 0) = 0 := by
   refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext fun r ↦ ?_
-  simp [concreteBoundary_single, Fin.sum_univ_two]
+  simp only [Nat.reduceAdd, LinearMap.coe_comp, comp_apply, Finsupp.lsingle_apply,
+      concreteBoundary_single, Finsupp.smul_single, smul_eq_mul, Fin.sum_univ_two, Fin.isValue,
+      Fin.coe_ofNat_eq_mod, Nat.zero_mod, pow_zero, one_mul, Nat.mod_succ, pow_one, neg_mul,
+      Finsupp.single_neg, map_add, concreteMapChain_single, ContinuousMap.const_comp, map_neg,
+      add_neg_cancel, LinearMap.zero_comp, LinearMap.zero_apply]
 
 private def Endo.update (A : Endo R X) (K : Hom R X) : Endo R X where
   T n := A.T n + (corrected K n - LinearMap.id)
@@ -1140,7 +1153,7 @@ private def labels (U : ι → Set X) {n : ℕ} (s : Sim X n) : Finset ι := by
 private theorem mem_labels {U : ι → Set X} {n : ℕ} {s : Sim X n} {i : ι} :
     i ∈ labels U s ↔ ∃ u, s u ∈ U i := by
   classical
-  simp [labels]
+  simp only [labels, Finset.mem_filter, Finset.mem_univ, true_and]
 
 private theorem labels_face (U : ι → Set X) {n : ℕ} (s : Sim X (n + 1))
     (i : Fin (n + 2)) : labels U (s.comp (stdFaceMap i)) ⊆ labels U s := by
@@ -1157,7 +1170,7 @@ private theorem patch_single (U : ι → Set X) (A : Endo R X) (H : Finset ι �
     {n : ℕ} (s : Sim X n) :
     patch U A H n (Finsupp.single s 1) =
       H (labels U s) n (A.T n (Finsupp.single s 1)) := by
-  simp [patch]
+  simp only [patch, Finsupp.linearCombination_single, one_smul]
 
 /-- The patched map differs from the local one by terms from proper faces. Terms whose
 face has the full label set vanish. -/
@@ -1247,7 +1260,7 @@ private theorem Good.update {U V W : ι → Set X} {A : Endo R X} {k : ℕ}
     by_cases he : J = I
     · change OnBasis _ ((H J n - H I n) c)
       rw [he, LinearMap.sub_apply, sub_self]
-      exact fun _ h ↦ by simp at h
+      exact fun _ h ↦ by simp only [Finsupp.support_zero, Finset.notMem_empty] at h
     have hstrict := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hji, he⟩)
     have hb (L : Finset ι) (hjl : J ⊆ L) (hli : L ⊆ I) :
         OnBasis (fun u : Sim X (n + 1) ↦ range u ⊆ zone W I ∧
@@ -1334,7 +1347,8 @@ private def subdivide (B : FiniteChainMap R X) (k : ℕ) : FiniteChainMap R X wh
   cutoff := by
     obtain ⟨N, hn⟩ := B.cutoff
     exact ⟨N, fun n h ↦ by rw [hn n h, LinearMap.comp_zero]⟩
-  aug x := by simpa [sdSingular_zero] using B.aug x
+  aug x := by simpa only [Nat.reduceAdd, sdSingular_zero, Module.End.id_pow,
+      LinearMap.id_comp] using B.aug x
 
 /-- A single subdivision order works for the whole finite image. -/
 private theorem eventually_small (B : FiniteChainMap R X) {U V : Set X} (hu : IsOpen U)
@@ -1361,7 +1375,9 @@ private theorem eventually_small (B : FiniteChainMap R X) {U V : Set X} (hu : Is
   intro n c
   by_cases hlt : n < N
   · exact hk n (Finset.mem_range.mpr hlt) c
-  · simp [subdivide, hn n (le_of_not_gt hlt), OnBasis]
+  · simp only [OnBasis, subdivide, hn n (le_of_not_gt hlt), LinearMap.comp_zero,
+      LinearMap.zero_apply, Finsupp.support_zero, Finset.notMem_empty, IsEmpty.forall_iff,
+      implies_true]
 
 /-- On a compact Hausdorff space, local chain compressions give global finite-output
 chain maps controlled by any open neighborhood of the diagonal. -/
@@ -1467,9 +1483,9 @@ theorem Fits.adjust (h : C.Fits Q r Φ f K) (t : I → F)
     rw [Complex.adjust, h.k_bound i j hij]
     by_cases hi : r < 2 * C.deg i
     · rw [h.f_bound i hi, hd i hi, ht i (by omega)]
-      simp
+      simp only [zero_mul, add_zero]
     rw [ht j (by omega), hd j (by omega)]
-    simp
+    simp only [mul_zero, add_zero]
   · intro s hs i hi
     rw [C.d_add, C.d_d, add_zero, h.cycle s hs i hi]
   · intro s hs i hi j hj
@@ -1492,7 +1508,7 @@ theorem Fits.perturb (h : C.Fits Q r Φ f K) (L : I → I → F)
     have h₂ : C.d (L i) j = 0 :=
       C.d_zero fun y hy ↦ hL i y (by have := C.lower j y hy; omega)
     rw [h.k_bound i j hij, delta, h₁, h₂, hL i j (by omega), hL j i (by omega)]
-    simp
+    simp only [add_zero]
   · intro s hs i hi j hj
     rw [C.delta_add, C.delta_delta, add_zero, h.eq s hs i hi j hj]
 
@@ -1602,7 +1618,7 @@ theorem lin_support {a : Op I} {x : I →₀ F} {j : I} (h : lin a x j ≠ 0) :
   exact h ((lin_coord a x j).trans (ev_zero hn))
 
 theorem lin_e (a : Op I) (i : I) : lin a (e i) = a i := by
-  simp [lin, e]
+  simp only [lin, e, Finsupp.linearCombination_single, one_smul]
 
 private theorem split_linear (D : (I →₀ F) →ₗ[F] (I →₀ F)) :
     ∃ H : (I →₀ F) →ₗ[F] (I →₀ F), ∀ x, D (H (D x)) = D x := by
@@ -1620,7 +1636,8 @@ private theorem exists_raw (s : Set I) :
   obtain ⟨H, hH⟩ := split_linear D
   have hlin : lin (fun i ↦ H (e i)) = H := by
     ext i
-    simp [lin, e]
+    simp only [lin, e, LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
+        Finsupp.linearCombination_single, one_smul]
   refine ⟨fun i ↦ H (e i), fun i hi ↦ ?_⟩
   rw [hlin]
   simpa only [D, lin_e, Set.indicator_of_mem hi] using hH (e i)
@@ -1659,13 +1676,13 @@ theorem exists_lift (s : Set I) : Nonempty (C.Lift s) := by
       by_cases hk : k ∈ s
       · rw [Set.indicator_of_mem hk]
         by_cases hkj : C.bd k j = 0
-        · simp [hkj]
+        · simp only [hkj, smul_eq_mul, mul_zero, ite_self]
         have hp : p k := ⟨hk, (C.lower k j hkj).symm.trans (hj.trans hl'.symm)⟩
         rw [ite_eq_left hp]
         exact congrArg (fun c ↦ c • C.bd k j) (Finsupp.filter_apply_pos p _ hp)
       · have hn : ¬p k := fun hmem ↦ hk hmem.1
         rw [ite_eq_right hn, Set.indicator_of_notMem hk]
-        simp
+        simp only [Finsupp.coe_zero, Pi.zero_apply, smul_eq_mul, mul_zero]
     rw [he, ha i hi]
   · have hz : C.bd i j = 0 := by by_contra hne; exact hj (C.lower i j hne)
     rw [hz]
@@ -1746,7 +1763,7 @@ private theorem exists_lift (R : Type) [Field R] (U : Set X) :
           concreteBoundary R X n (q (concreteBoundary R X n c)) = -concreteBoundary R X n c := by
     let L : Submodule R (ConcreteChain R X (n + 1)) :=
       { carrier := {c | Within U c}
-        zero_mem' := fun _ h ↦ by simp at h
+        zero_mem' := fun _ h ↦ by simp only [Finsupp.support_zero, Finset.notMem_empty] at h
         add_mem' := fun h h' ↦ OnBasis.add h h'
         smul_mem' := fun r _ h ↦ OnBasis.smul r h }
     obtain ⟨a, ha⟩ := select_linear (R := R)
@@ -1754,10 +1771,13 @@ private theorem exists_lift (R : Type) [Field R] (U : Set X) :
       (by simp) (fun _ _ _ _ h h' ↦ by simp [h, h']) (fun _ _ _ h ↦ by simp [h])
     refine ⟨(-(L.subtype.comp a)), ?_, ?_⟩
     · intro c
-      simpa [Within] using (OnBasis.smul (-1 : R) (show Within U (a c).val from (a c).property))
+      simpa only [Within, LinearMap.neg_apply, LinearMap.coe_comp, Submodule.coe_subtype,
+          Function.comp_apply, neg_smul,
+          one_smul] using (OnBasis.smul (-1 : R) (show Within U (a c).val from (a c).property))
     · intro c hc
       have h' := ha (concreteBoundary R X n c) ⟨⟨c, hc⟩, rfl⟩
-      simpa using congrArg Neg.neg h'
+      simpa only [LinearMap.neg_apply, LinearMap.coe_comp, Submodule.coe_subtype,
+          Function.comp_apply, map_neg, neg_inj] using congrArg Neg.neg h'
   choose Q hQ using h
   exact ⟨Q, fun n ↦ (hQ n).1, fun n ↦ (hQ n).2⟩
 
@@ -1821,7 +1841,9 @@ theorem localCompression_of_localFiniteRank (h : LocalFiniteRank R X) :
           (c + concreteBoundary R X n (a c)) := by
     let P := fun (c : ConcreteChain R X n) (b : ConcreteChain R X (n + 1)) ↦
       Within V b ∧ OnBasis (fun s ↦ Sigma.mk n s ∈ S) (c + concreteBoundary R X n b)
-    have h0 : P 0 0 := by simp [P, Within, OnBasis]
+    have h0 : P 0 0 := by simp only [Within, OnBasis, Finsupp.mem_support_iff, ne_eq,
+        Finsupp.coe_add, Pi.add_apply, Finsupp.coe_zero, Pi.zero_apply, not_true_eq_false,
+        IsEmpty.forall_iff, implies_true, map_zero, add_zero, and_self, P]
     have hsum (x y z w) (hx : P x y) (hz : P z w) : P (x + z) (y + w) := by
       refine ⟨OnBasis.add hx.1 hz.1, ?_⟩
       rw [map_add, add_add_add_comm]
@@ -1908,7 +1930,7 @@ theorem p_ev (f : I → F) (i : I) :
   unfold p u d ev lin
   rw [map_add, map_add, Finsupp.linearCombination_linearCombination,
     Finsupp.linearCombination_linearCombination]
-  simp [e]
+  simp only [e, Finsupp.linearCombination_single, smul_eq_mul, one_mul]
 
 /-- Chain representative corresponding to the cochain projection. -/
 def rep (i : I) : I →₀ F := e i + lin H.h (C.bd i) + lin C.bd (H.h i)
@@ -1920,7 +1942,8 @@ theorem rep_support (hs : C.Closed s) {i j : I} (hi : i ∈ s) (hj : H.rep i j �
   · exact he ▸ And.intro hi rfl
   by_cases hl : lin H.h (C.bd i) j = 0
   · have hn : lin C.bd (H.h i) j ≠ 0 := by
-      simpa [rep, e, Finsupp.single_apply, he, hl] using hj
+      simpa only [ne_eq, rep, e, Finsupp.coe_add, Pi.add_apply, he, not_false_eq_true,
+          Finsupp.single_eq_of_ne', hl, add_zero, zero_add] using hj
     obtain ⟨k, hk, hkj⟩ := lin_support hn
     obtain ⟨hks, hkd⟩ := H.higher i k hk
     exact ⟨hs k hks j hkj, Nat.succ.inj ((C.lower k j hkj).trans hkd)⟩
@@ -2005,12 +2028,13 @@ theorem Within.mono {U V : Set X} {n : ℕ} {c : ConcreteChain R X n}
 
 /-- The zero chain is supported in every set. -/
 theorem Within.zero (R : Type) [Field R] (U : Set X) (n : ℕ) :
-    Within U (0 : ConcreteChain R X n) := by simp [Within, OnBasis]
+    Within U (0 : ConcreteChain R X n) := by simp only [Within, OnBasis, Finsupp.support_zero,
+        Finset.notMem_empty, IsEmpty.forall_iff, implies_true]
 
 /-- Changing signs preserves support. -/
 theorem Within.neg {U : Set X} {n : ℕ} {c : ConcreteChain R X n}
     (hc : Within U c) : Within U (-c) := by
-  simpa [Within] using OnBasis.smul (-1 : R) hc
+  simpa only [Within, neg_smul, one_smul] using OnBasis.smul (-1 : R) hc
 
 /-- A chain from a subspace is supported in that subspace. -/
 theorem inc_support (V : Set X) {n : ℕ} (b : ConcreteChain R V n) :
@@ -2140,7 +2164,9 @@ private theorem split_cycle {n : ℕ} {U A B : Set X} (ha : IsOpen A) (hb : IsOp
   rw [he, map_neg]
   unfold d
   cases n with
-  | zero => simp [sdSingular_zero, homotopySingularIter, homotopySingular_zero]
+  | zero => simp only [sdSingular_zero, Module.End.id_pow, LinearMap.id_coe, id_eq, Nat.reduceAdd,
+      homotopySingularIter, homotopySingular_zero, LinearMap.comp_id, Finset.sum_const_zero,
+      LinearMap.zero_apply, map_zero, neg_zero, add_zero]
   | succ n =>
     have h := LinearMap.congr_fun (homotopySingularIter_identity R X n k) c
     change concreteBoundary R X n c = 0 at hz
@@ -2249,13 +2275,14 @@ private theorem finiteClasses_cover [NormalSpace X] (n : ℕ)
   classical
   induction s using Finset.induction_on generalizing U with
   | empty =>
-    have he : closure U ⊆ ∅ := by simpa using hu
+    have he : closure U ⊆ ∅ := by simpa only [subset_empty_iff, closure_empty_iff,
+        Finset.notMem_empty, iUnion_of_empty, iUnion_empty] using hu
     refine ⟨{0}, finite_singleton 0, fun c h _ ↦ ⟨_, Within.zero R V (n + 1), ?_⟩⟩
     have hz : c = 0 := by
       rw [← Finsupp.support_eq_empty, Finset.eq_empty_iff_forall_notMem]
       intro t ht
       exact he (subset_closure (h t ht (mem_range_self (StdSimplex.single 0))))
-    simp [hz]
+    simp only [hz, map_zero, add_zero, mem_singleton_iff]
   | insert i s _ hind =>
     rw [Finset.set_biUnion_insert] at hu
     let T := ⋃ j ∈ s, W j
@@ -2319,7 +2346,7 @@ theorem localContractions_of_convex {E : Type} [AddCommGroup E] [Module ℝ E]
   have hone (y : D) : F (1, y) = x := Subtype.ext (by simp [F])
   have hfx (t : unitInterval) : F (t, x) = x := by
     apply Subtype.ext
-    simp [F, ← add_smul]
+    simp only [← add_smul, sub_add_cancel, one_smul, F]
   have h : univ ×ˢ {x} ⊆ F ⁻¹' V := by
     rintro ⟨t, y⟩ ⟨-, hy : y ∈ ({x} : Set D)⟩
     rw [mem_singleton_iff] at hy
@@ -2465,7 +2492,7 @@ private theorem residual_closed (hs : C.Closed s) (Γ : I → I → F)
     C.delta_add (fun x y ↦ Φ x y + f x * f y) (C.delta K),
     C.delta_add Φ (fun x y ↦ f x * f y), C.delta_delta, C.delta_mul,
     hΦ i hi j hj, hf i hi, hf j hj, mul_comm (f j) (f i)]
-  simp [CharTwo.add_self_eq_zero]
+  simp only [zero_mul, mul_zero, CharTwo.add_self_eq_zero, zero_add]
 
 private theorem combine {Γ : I → I → F}
     (hb : ∀ i, q < 2 * C.deg i → f i = 0)
@@ -2482,8 +2509,8 @@ private theorem combine {Γ : I → I → F}
     unfold M
     rw [hk i j hij, h.k_bound i j hij]
     by_cases hi : q < 2 * C.deg i
-    · simp [hb i hi]
-    simp [h.f_bound j (by omega)]
+    · simp only [add_zero, hb i hi, zero_mul]
+    simp only [add_zero, h.f_bound j (by omega), mul_zero]
   · intro t ht i hi
     obtain rfl := Finset.mem_singleton.mp ht
     rw [C.d_add, hf i hi, h.cycle _ ht i hi, zero_add]
@@ -2556,7 +2583,7 @@ theorem splits_of_pp (hs : C.Closed s)
       refine ⟨0, 0, fun _ _ ↦ rfl, fun _ _ _ ↦ rfl, fun _ _ i _ ↦ hz i, ?_⟩
       intro _ _ i _ j _
       have hz' : C.d (fun _ ↦ 0) i = 0 := hz i
-      simp [hd i j (Nat.zero_le _), delta, hz', hz]
+      simp only [hd i j (Nat.zero_le _), Pi.zero_apply, mul_zero, delta, hz', hz, add_zero]
     | succ n ih =>
       obtain ⟨f, K, hfb, hkb, hf, he⟩ := hpp Ψ q hb' hΨ
       obtain ⟨Γ, M, hΓ, hΓb, hΓz, hM, he'⟩ := H.lower_step hs hΨ hd hb' hf hkb he
@@ -2610,7 +2637,7 @@ theorem r_ev (f : I → F) (i : I) :
     H.r f i = ev f (e i + lin C.bd (H.h i)) := by
   unfold r u d ev lin
   rw [map_add, Finsupp.linearCombination_linearCombination]
-  simp [e]
+  simp only [e, Finsupp.linearCombination_single, smul_eq_mul, one_mul]
 
 theorem r_zero (hs : C.Closed s) {f : I → F} {i : I} (hi : i ∈ s)
     (hf : ∀ j ∈ s, C.deg j = C.deg i → f j = 0) : H.r f i = 0 := by
@@ -2775,7 +2802,9 @@ theorem exists_small_cycle {R : Type} [Field R] {ι : Type} [Finite ι]
     obtain ⟨i, hi⟩ := hc (t u)
     exact ⟨i, (h i t ht).resolve_right fun hn ↦ hn (mem_range_self u) hi⟩
   · cases n with
-    | zero => simp [sdSingular_zero, homotopySingularIter, homotopySingular_zero]
+    | zero => simp only [sdSingular_zero, Module.End.id_pow, LinearMap.id_coe, id_eq,
+        Nat.reduceAdd, homotopySingularIter, homotopySingular_zero, LinearMap.comp_id,
+        Finset.sum_const_zero, LinearMap.zero_apply, map_zero, add_zero]
     | succ n =>
       change concreteBoundary R X n c = 0 at hz
       have he := LinearMap.congr_fun (homotopySingularIter_identity R X n k) c
@@ -3004,7 +3033,7 @@ theorem ev_top {n : ℕ} (σ : Sim X n) : ev σ (top n) = ⟨n, σ⟩ := by
   rw [top, ev_pack]
   congr 1
   ext x
-  simp
+  simp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, StdSimplex.map_id]
 
 /-- Evaluation after a change of vertices is evaluation in the induced simplex. -/
 theorem ev_change {n m : ℕ} (σ : Sim X n) (u : Fin (m + 1) → Fin (n + 1))
@@ -3014,7 +3043,8 @@ theorem ev_change {n m : ℕ} (σ : Sim X n) (u : Fin (m + 1) → Fin (n + 1))
   rw [← pack_unpack s, changeVerts_pack, ev_pack, ev_pack]
   congr 1
   ext x
-  simp [StdSimplex.map_comp]
+  simp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, StdSimplex.map_comp,
+      ContinuousMap.comp_assoc]
 
 /-- Forget the degree of a homogeneous chain. -/
 def embed (X : Type) [TopologicalSpace X] (n : ℕ) :=
@@ -3031,23 +3061,25 @@ theorem bd_ev {n : ℕ} (σ : Sim X n) (s : Face (Fin (n + 1))) :
     bd (ev σ s) = push (ev σ) (boundaryGen s) := by
   have h (m : ℕ) (u : Fin (m + 1) → Fin (n + 1)) :
       bd (ev σ (pack m u)) = push (ev σ) (boundaryGen (pack m u)) := by
-    have he : changeVerts u (top m) = pack m u := by simp [top]
+    have he : changeVerts u (top m) = pack m u := by simp only [top, changeVerts_pack,
+        CompTriple.comp_eq]
     rw [ev_pack]
     conv_rhs => rw [← he, ← push_boundaryGen, push_push]
     simp only [bd, Function.comp_def, ev_change]
-  simpa using h (dim s) (unpack s)
+  simpa only [pack_unpack] using h (dim s) (unpack s)
 
 /-- The diagonal of an evaluated tuple. -/
 theorem D_ev {n : ℕ} (σ : Sim X n) (s : Face (Fin (n + 1))) :
     D (ev σ s) = push (Prod.map (ev σ) (ev σ)) (diagGen s) := by
   have h (m : ℕ) (u : Fin (m + 1) → Fin (n + 1)) :
       D (ev σ (pack m u)) = push (Prod.map (ev σ) (ev σ)) (diagGen (pack m u)) := by
-    have he : changeVerts u (top m) = pack m u := by simp [top]
+    have he : changeVerts u (top m) = pack m u := by simp only [top, changeVerts_pack,
+        CompTriple.comp_eq]
     rw [ev_pack]
     conv_rhs => rw [← he, ← push_diagGen, push_push]
     simp only [D, Function.comp_def, Prod.map, ev_change]
     rfl
-  simpa using h (dim s) (unpack s)
+  simpa only [pack_unpack] using h (dim s) (unpack s)
 
 /-- Modulo two the signs of the face maps disappear. -/
 theorem bd_succ {n : ℕ} (σ : Sim X (n + 1)) :
@@ -3057,10 +3089,10 @@ theorem bd_succ {n : ℕ} (σ : Sim X (n + 1)) :
     one_smul, map_sum]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   change push _ (gen _) = push _ (gen _)
-  simp [stdFaceMap]
+  simp only [CompTriple.comp_eq, push_gen, ev_pack, stdFaceMap]
 
 theorem bd_zero (σ : Sim X 0) : bd ⟨0, σ⟩ = 0 := by
-  simp [bd, top, pack, boundaryGen]
+  simp only [bd, Nat.reduceAdd, top, pack, Fin.isValue, id_eq, boundaryGen, map_zero]
 
 /-- The singular boundary commutes with forgetting the degree. -/
 theorem bd_embed {n : ℕ} (c : ConcreteChain F X (n + 1)) :
@@ -3095,7 +3127,7 @@ theorem bd_support (i j : Sx X) (h : bd i j ≠ 0) :
     j.1 + 1 = i.1 ∧ ∀ U, i ∈ patch U → j ∈ patch U := by
   classical
   rcases i with ⟨_ | n, σ⟩
-  · simp [bd_zero] at h
+  · simp only [bd_zero, Finsupp.coe_zero, Pi.zero_apply, ne_eq, not_true_eq_false] at h
   rw [bd, top, boundaryGen_pack, map_sum] at h
   obtain ⟨u, -, hu⟩ := Finset.exists_ne_zero_of_sum_ne_zero
     (show ∑ u, push (ev σ) (gen (pack n (id ∘ Fin.succAbove u))) j ≠ 0 from
@@ -3133,7 +3165,7 @@ theorem form_add (f g : I → F) (c : Chains I) :
 theorem form_zero {f : I → F} {c : Chains I} (h : ∀ i, c i ≠ 0 → f i = 0) :
     form f c = 0 := by
   rw [form_congr (g := fun _ ↦ 0) h]
-  simp [form, Finsupp.linearCombination_apply]
+  simp only [form, Finsupp.linearCombination_apply, smul_eq_mul, mul_zero, Finsupp.sum_fun_zero]
 
 /-- Pull a cochain on pairs of simplices back along the higher diagonal. -/
 def pull (k : Sx X → Sx X → F) (i : Sx X) :=
@@ -3267,9 +3299,9 @@ theorem Fits.join (h : C.Fits Q r Φ f K) {s : Set I} (h' : C.Fits {s} r Φ g L)
       rfl
   refine ⟨F', M, ?_, ?_, fun t ht ↦ (he t ht).1, fun t ht ↦ (he t ht).2⟩
   · intro i hi
-    simp [F', h.f_bound i hi, h'.f_bound i hi]
+    simp only [h'.f_bound i hi, h.f_bound i hi, ite_self, F']
   · intro i j hij
-    simp [M, h.k_bound i j hij, h'.k_bound i j hij]
+    simp only [h'.k_bound i j hij, h.k_bound i j hij, ite_self, M]
 
 private theorem splits_fit (h : C.Splits Q r) (q : ℕ)
     (hb : ∀ i j, q < C.deg i + C.deg j → Φ i j = 0)
@@ -3582,7 +3614,7 @@ theorem apex_prefix (w v : α) (c : Chains (Face α)) : apex w (prefixMap v c) =
 @[simp]
 theorem apex_boundaryGen (v : α) (s : Face α) : apex v (boundaryGen s) = 0 := by
   cases s with
-  | vertex => simp [boundaryGen]
+  | vertex => simp only [boundaryGen, map_zero]
   | cone w s =>
     rw [boundaryGen, map_add, map_add, apex_prefix]
     cases s <;> simp only [apex, extend_gen, map_zero, add_zero]
@@ -3597,7 +3629,7 @@ theorem boundary_apex (v : α) (s : Face α) : boundary α (apex v (gen s)) = 0 
 /-- The tuple boundary squares to zero. -/
 theorem boundary_sq (s : Face α) : boundary α (boundaryGen s) = 0 := by
   induction s with
-  | vertex => simp [boundaryGen]
+  | vertex => simp only [boundaryGen, map_zero]
   | cone v s ih =>
     rw [boundaryGen, map_add, map_add, boundary_apex, boundary_prefix, ih,
       apex_boundaryGen, map_zero, add_zero, add_zero, add_zero]
@@ -3816,7 +3848,7 @@ theorem apex_pr (v : α × β) (p : Pair α β) :
     apex v (pr p) = if sumDim p = 0 then gen (vertex v) else 0 := by
   rw [pr_rec]
   split
-  · simp [apex]
+  · simp only [apex, extend_gen]
   exact apex_prefix _ _ _
 
 /-- Products commute with boundaries. -/
@@ -3901,9 +3933,10 @@ theorem apex_diff (v : α × α) (s : Face α) : apex v (diff s) = 0 := by
       intro q hq
       have hlo := (hl q hq).2.2.1
       have hpos : sumDim q ≠ 0 := (Nat.lt_of_lt_of_le (Nat.succ_pos _) hlo).ne'
-      simp [hpos]
+      simp only [apex_pr, hpos, ↓reduceIte, Pi.zero_apply]
     rw [hd, map_add, h, add_zero, extend_gen, apex_pr]
-    simp [changeVerts, sumDim, dim, apex]
+    simp only [sumDim, dim, Nat.add_eq_zero_iff, one_ne_zero, and_false, and_self, ↓reduceIte,
+        apex, changeVerts, extend_gen, add_zero]
 
 /-- The transposition terms cancel against every invariant test cochain. -/
 theorem eval_boundary_pr {w : Chains (Face (α × α)) →ₗ[F] F} (hw : Invariant w)
@@ -4033,19 +4066,21 @@ theorem value_change (σ : C(StdSimplex ℝ β, Y)) (u : α → β) (s : Face α
   rw [← pack_unpack s, changeVerts_pack, value_pack, value_pack]
   congr 1
   ext x
-  simp [induced, StdSimplex.map_comp]
+  simp only [induced, ContinuousMap.comp_apply, ContinuousMap.coe_mk, StdSimplex.map_comp,
+      ContinuousMap.comp_assoc]
 
 /-- Boundary of an evaluated tuple. -/
 theorem bd_value (σ : C(StdSimplex ℝ α, Y)) (s : Face α) :
     bd (value σ s) = push (value σ) (boundaryGen s) := by
   have h (m : ℕ) (u : Fin (m + 1) → α) :
       bd (value σ (pack m u)) = push (value σ) (boundaryGen (pack m u)) := by
-    have he : changeVerts u (top m) = pack m u := by simp [top]
+    have he : changeVerts u (top m) = pack m u := by simp only [top, changeVerts_pack,
+        CompTriple.comp_eq]
     rw [value_pack]
     conv_rhs => rw [← he, ← push_boundaryGen, push_push]
     simp only [bd, Function.comp_def, value_change]
     rfl
-  simpa using h (dim s) (unpack s)
+  simpa only [pack_unpack] using h (dim s) (unpack s)
 
 /-- Evaluation against a singular cochain. -/
 def test (a : Sx Y → F) (σ : C(StdSimplex ℝ α, Y)) := form (a ∘ value σ)
@@ -4098,14 +4133,16 @@ theorem onPair_change (m : C(Squares A, Y)) (h : Legal A i j) {p q : ℕ}
   ext x
   apply congrArg m
   apply Subtype.ext
-  simp [induced, StdSimplex.map_map]
+  simp only [induced, ContinuousMap.coe_mk, StdSimplex.map_map, Prod.map_fst, Prod.map_snd,
+      ContinuousMap.comp_apply]
 
 theorem onPair_swap (m : C(Squares A, Y))
     (hm : ∀ p q : Squares A, p.val.swap = q.val → m p = m q) (h : Legal A i j) :
     (onPair m h).comp (induced Prod.swap) = onPair m h.symm := by
   ext x
   apply hm
-  simp [induced, StdSimplex.map_map]
+  simp only [induced, ContinuousMap.coe_mk, StdSimplex.map_map, Prod.fst_swap, Prod.snd_swap,
+      Prod.swap_prod_mk]
 
 theorem onPair_diag (m : C(Squares A, Y)) (g : C(X, Y))
     (hg : ∀ x (h : (x, x) ∈ Squares A), m ⟨(x, x), h⟩ = g x) (h : Legal A i i) :
@@ -4155,15 +4192,15 @@ def comparePull (i : Sx X) : F :=
 
 theorem phi_eq (h : Legal A i j) :
     phi m a i j = test a (onPair m h) (pr (top i.1, top j.1)) := by
-  simp [phi, h]
+  simp only [phi, h, ↓reduceDIte]
 
 theorem comparePull_eq (h : Legal A i i) :
     comparePull m a i = test a (onPair m h) (ht (top i.1)) := by
-  simp [comparePull, h]
+  simp only [comparePull, h, ↓reduceDIte]
 
 @[simp]
 theorem change_top (s : Face α) : changeVerts (unpack s) (top (dim s)) = s := by
-  simp [top]
+  simp only [top, changeVerts_pack, CompTriple.comp_eq, pack_unpack]
 
 /-- Evaluating an arbitrary pair of faces gives the corresponding value of the
 cochain on the singular simplices. -/
@@ -4192,7 +4229,7 @@ theorem phi_bound (n : ℕ) (ha : ∀ x : Sx Y, n < x.1 → a x = 0)
     apply ha
     change n < dim s
     rw [pr_degree _ _ hs]
-    simpa [sumDim, top] using hij
+    simpa only [sumDim, top, dim_pack] using hij
   rfl
 
 /-- An invariant map yields an invariant product cochain. -/

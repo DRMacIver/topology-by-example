@@ -129,7 +129,7 @@ private theorem exists_dyadic_btwn {u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (hv 
     ∃ m : ℕ, u < dyadic m ∧ dyadic m < v := by
   have hpos : 0 < v - u := by linarith
   obtain ⟨r, hr⟩ := exists_pow_lt_of_lt_one hpos (show (1 / 2 : ℝ) < 1 by norm_num)
-  have hr' : (1 : ℝ) / (2 : ℝ) ^ r < v - u := by simpa [one_div_pow] using hr
+  have hr' : (1 : ℝ) / (2 : ℝ) ^ r < v - u := by simpa only [one_div, inv_pow] using hr
   have h2r : (0 : ℝ) < (2 : ℝ) ^ r := by positivity
   let a : ℕ := Nat.floor (u * (2 : ℝ) ^ r)
   have ha1 : (a : ℝ) ≤ u * (2 : ℝ) ^ r := Nat.floor_le (by positivity)
@@ -199,7 +199,7 @@ private theorem exists_nonDyadic_btwn {u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (
     ∃ j k : ℕ, u < nonDyadic j k ∧ nonDyadic j k < v := by
   have hpos : 0 < v - u := by linarith
   obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one hpos (show (1 / 2 : ℝ) < 1 by norm_num)
-  have hk' : (1 : ℝ) / (2 : ℝ) ^ k < v - u := by simpa [one_div_pow] using hk
+  have hk' : (1 : ℝ) / (2 : ℝ) ^ k < v - u := by simpa only [one_div, inv_pow] using hk
   have h2k : (0 : ℝ) < (2 : ℝ) ^ k := by positivity
   let j : ℕ := Nat.floor (u * (2 : ℝ) ^ k)
   have hj1 : (j : ℝ) / (2 : ℝ) ^ k ≤ u := (div_le_iff₀ h2k).2 (Nat.floor_le (by positivity))
@@ -353,7 +353,7 @@ private theorem parent_lt {e : ℕ} (he : e ≠ 0) : parent e < e := by
 /-- Length `(1 / 2) ^ e` of edge `e`. -/
 def edgeLen (e : ℕ) : ℝ := (1 / 2 : ℝ) ^ e
 
-private theorem edgeLen_zero : edgeLen 0 = 1 := by simp [edgeLen]
+private theorem edgeLen_zero : edgeLen 0 = 1 := by simp only [edgeLen, one_div, pow_zero]
 
 private theorem edgeLen_pos (e : ℕ) : 0 < edgeLen e := by unfold edgeLen; positivity
 
@@ -396,7 +396,7 @@ private theorem branchOf_eq_of_parent_attach {e : ℕ} (he : e ≠ 0) {k : ℕ}
   have hslot : branchSlot (branchOf e) = branchSlot k := dyadic_injective hdy
   have hunp : Nat.unpair (branchOf e) = Nat.unpair k := Prod.ext hp hslot
   have hpair := congrArg (fun p : ℕ × ℕ ↦ Nat.pair p.1 p.2) hunp
-  simpa using hpair
+  simpa only [Nat.pair_unpair] using hpair
 
 /-! ### Ancestors in the rooted edge tree -/
 
@@ -412,7 +412,7 @@ private def strictAncestors (e : ℕ) : Finset ℕ := (ancestors e).erase e
 private theorem mem_ancestors_self (e : ℕ) : e ∈ ancestors e := by
   rw [ancestors]
   by_cases h : e = 0
-  · subst h; simp
+  · subst h; simp only [↓reduceDIte, Finset.mem_singleton]
   · rw [dite_eq_right h]; exact Finset.mem_insert_self _ _
 
 private theorem le_of_mem_ancestors {a e : ℕ} (h : a ∈ ancestors e) : a ≤ e := by
@@ -430,7 +430,7 @@ private theorem notMem_ancestors_parent {e : ℕ} (he : e ≠ 0) : e ∉ ancesto
   fun h ↦ not_lt_of_ge (le_of_mem_ancestors h) (parent_lt he)
 
 private theorem strictAncestors_zero : strictAncestors 0 = ∅ := by
-  simp [strictAncestors, ancestors]
+  simp only [strictAncestors, ancestors, ↓reduceDIte, Finset.erase_singleton]
 
 private theorem strictAncestors_eq_ancestors_parent {e : ℕ} (he : e ≠ 0) :
     strictAncestors e = ancestors (parent e) := by
@@ -442,7 +442,7 @@ private theorem zero_mem_ancestors (e : ℕ) : 0 ∈ ancestors e := by
   | ind e ih =>
     rw [ancestors]
     by_cases h0 : e = 0
-    · subst h0; simp
+    · subst h0; simp only [↓reduceDIte, Finset.mem_singleton]
     · rw [dite_eq_right h0]
       exact Finset.mem_insert_of_mem (ih (parent e) (parent_lt h0))
 
@@ -456,7 +456,7 @@ private theorem ancestors_trans {a b c : ℕ} (hab : a ∈ ancestors b) (hbc : b
       simp only [↓reduceDIte, Finset.mem_singleton] at hbc ⊢
       subst hbc
       rw [ancestors] at hab
-      simpa using hab
+      simpa only [↓reduceDIte, Finset.mem_singleton] using hab
     · rw [dite_eq_right h0, Finset.mem_insert] at hbc
       rw [dite_eq_right h0]
       rcases hbc with rfl | hbc'
@@ -469,7 +469,7 @@ private theorem exists_child_of_strictAncestors {a e : ℕ} (h : a ∈ strictAnc
   induction e using Nat.strong_induction_on with
   | ind e ih =>
     by_cases h0 : e = 0
-    · subst h0; simp [strictAncestors_zero] at h
+    · subst h0; simp only [strictAncestors_zero, Finset.notMem_empty] at h
     · rw [strictAncestors_eq_ancestors_parent h0] at h
       by_cases hpe : a = parent e
       · exact ⟨e, mem_ancestors_self e, h0, hpe.symm⟩
@@ -513,7 +513,8 @@ def IsDendritePoint (x : ℕ → I) : Prop :=
 private theorem isClosed_isDendritePoint : IsClosed {x : ℕ → I | IsDendritePoint x} := by
   have h1 : IsClosed {x : ℕ → I | ∀ e, (x e : ℝ) ≤ edgeLen e} := by
     have heq : {x : ℕ → I | ∀ e, (x e : ℝ) ≤ edgeLen e} =
-        ⋂ e : ℕ, {x : ℕ → I | (x e : ℝ) ≤ edgeLen e} := by ext x; simp
+        ⋂ e : ℕ, {x : ℕ → I | (x e : ℝ) ≤ edgeLen e} := by ext x; simp only [mem_ofPred_eq,
+            mem_iInter]
     rw [heq]
     exact isClosed_iInter fun e ↦ isClosed_le
       (continuous_subtypeVal.comp (continuous_apply e)) continuous_const
@@ -543,7 +544,7 @@ private theorem isClosed_isDendritePoint : IsClosed {x : ℕ → I | IsDendriteP
         (x e₁ : ℝ) = 0 ∨ (x e₂ : ℝ) = 0} =
         ⋂ (e₁ : ℕ) (e₂ : ℕ) (_ : e₁ ≠ 0) (_ : e₂ ≠ 0) (_ : e₁ ≠ e₂) (_ : parent e₁ = parent e₂),
           ({x : ℕ → I | (x e₁ : ℝ) = 0} ∪ {x : ℕ → I | (x e₂ : ℝ) = 0}) := by
-      ext x; simp
+      ext x; simp only [ne_eq, Icc.coe_eq_zero, mem_ofPred_eq, mem_iInter, mem_union]
     rw [heq]
     refine isClosed_iInter fun e₁ ↦ isClosed_iInter fun e₂ ↦ isClosed_iInter fun _ ↦
       isClosed_iInter fun _ ↦ isClosed_iInter fun _ ↦ isClosed_iInter fun _ ↦ IsClosed.union ?_ ?_
@@ -554,7 +555,8 @@ private theorem isClosed_isDendritePoint : IsClosed {x : ℕ → I | IsDendriteP
       {x : ℕ → I | ∀ e, e ≠ 0 → 0 < (x e : ℝ) → (x (parent e) : ℝ) = attach e} ∩
       {x : ℕ → I | ∀ e₁ e₂, e₁ ≠ 0 → e₂ ≠ 0 → e₁ ≠ e₂ → parent e₁ = parent e₂ →
         (x e₁ : ℝ) = 0 ∨ (x e₂ : ℝ) = 0} := by
-    ext x; simp [IsDendritePoint, and_assoc]
+    ext x; simp only [IsDendritePoint, ne_eq, coe_pos, Icc.coe_eq_zero, mem_ofPred_eq,
+        mem_inter_iff, and_assoc]
   rw [heq]
   exact (h1.inter h2).inter h3
 
@@ -690,8 +692,8 @@ decreasing_by exact parent_lt ‹_›
 private theorem edgeCoord_self (e : ℕ) (t : ℝ) : edgeCoord e t e = t := by
   rw [edgeCoord]
   by_cases h : e = 0
-  · subst h; simp
-  · rw [dite_eq_right h]; simp
+  · subst h; simp only [↓reduceDIte, update_self]
+  · rw [dite_eq_right h]; simp only [update_self]
 
 private theorem edgeCoord_of_notMem (e : ℕ) (t : ℝ) {d : ℕ} (hd : d ∉ ancestors e) :
     edgeCoord e t d = 0 := by
@@ -701,7 +703,7 @@ private theorem edgeCoord_of_notMem (e : ℕ) (t : ℝ) {d : ℕ} (hd : d ∉ an
     by_cases h0 : e = 0
     · subst h0
       have hd0 : d ≠ 0 := fun h ↦ hd (by rw [h]; exact mem_ancestors_self 0)
-      simp [hd0]
+      simp only [↓reduceDIte, ne_eq, hd0, not_false_eq_true, update_of_ne, Pi.zero_apply]
     · rw [dite_eq_right h0]
       have hde : d ≠ e := fun h ↦ hd (h ▸ mem_ancestors_self e)
       rw [Function.update_of_ne hde]
@@ -742,7 +744,7 @@ private theorem edgeCoord_isDendritePoint (e : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (h
       · by_cases h0 : e = 0
         · subst h0
           rw [edgeCoord, dite_eq_left rfl, Function.update_of_ne hde] at hpos
-          simp at hpos
+          simp only [Pi.zero_apply, lt_self_iff_false] at hpos
         · have hne_p : parent d ≠ e := by
             intro hpe
             have hd_anc : d ∈ ancestors e := by
@@ -928,7 +930,7 @@ private def prefixLen (e : ℕ) (x : RigidDendrite) : ℝ := ∑ a ∈ strictAnc
 private theorem continuous_prefixLen (e : ℕ) : Continuous (prefixLen e) := by
   unfold prefixLen
   induction (strictAncestors e) using Finset.cons_induction with
-  | empty => simpa using continuous_const
+  | empty => simpa only [Finset.sum_empty] using continuous_const
   | cons a s has ih =>
     have heq : (fun x : RigidDendrite ↦ ∑ i ∈ Finset.cons a s has, coord x i) =
         fun x ↦ coord x a + ∑ i ∈ s, coord x i := by
@@ -1068,7 +1070,8 @@ private theorem geodesic_at_zero (x : RigidDendrite) :
     · subst hd; rw [edgeCoord_self]
     · rw [edgeCoord_of_notMem _ _ (by simp [ancestors, hd])]
   · have hpos : 0 < coord x 0 := lt_of_le_of_ne (coord_nonneg x 0) (Ne.symm h0)
-    have hpre0 : prefixLen 0 x = 0 := by simp [prefixLen, strictAncestors_zero]
+    have hpre0 : prefixLen 0 x = 0 := by simp only [prefixLen, strictAncestors_zero,
+        Finset.sum_empty]
     have h := geodesic_at_edge hpos
     rwa [hpre0, zero_add] at h
 
@@ -1081,7 +1084,7 @@ private theorem coord_geodesic_convex_eq (x : RigidDendrite) (e : ℕ) (t : I) :
 
 private theorem coord_geodesic_zero_convex_eq (x : RigidDendrite) (t : I) :
     coord (geodesic ((1 - (t : ℝ)) * totalLen x + (t : ℝ) * coord x 0) x) 0 = coord x 0 := by
-  have hpre0 : prefixLen 0 x = 0 := by simp [prefixLen, strictAncestors_zero]
+  have hpre0 : prefixLen 0 x = 0 := by simp only [prefixLen, strictAncestors_zero, Finset.sum_empty]
   have h := coord_geodesic_convex_eq x 0 t
   rwa [hpre0, zero_add] at h
 
@@ -1135,7 +1138,8 @@ private theorem isPreconnected_upper (e : ℕ) {c : ℝ} (hc0 : 0 ≤ c) (hc1 : 
         (t : ℝ) * (prefixLen e x + coord x e)) x
       continuous_toFun := continuous_geodesic.comp
         (Continuous.prodMk (by fun_prop) continuous_const)
-      source' := by simp [geodesic_totalLen]
+      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero,
+          geodesic_totalLen]
       target' := by
         simpa [x_e] using geodesic_at_edge hpos }
   let γ2 : Path x_e tip :=
@@ -1145,7 +1149,7 @@ private theorem isPreconnected_upper (e : ℕ) {c : ℝ} (hc0 : 0 ≤ c) (hc1 : 
         apply ext_coord; intro d
         change edgeCoord e ((1 - (0 : ℝ)) * coord x e + (0 : ℝ) * edgeLen e) d =
           edgeCoord e (coord x e) d
-        simp
+        simp only [sub_zero, one_mul, zero_mul, add_zero]
       target' := by
         apply ext_coord; intro d
         change edgeCoord e ((1 - (1 : ℝ)) * coord x e + (1 : ℝ) * edgeLen e) d =
@@ -1170,7 +1174,7 @@ private theorem isPreconnected_lower (e : ℕ) {c : ℝ} :
     { toFun := fun t ↦ geodesic ((1 - (t : ℝ)) * totalLen x) x
       continuous_toFun := continuous_geodesic.comp
         (Continuous.prodMk (by fun_prop) continuous_const)
-      source' := by simp [geodesic_totalLen]
+      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, geodesic_totalLen]
       target' := by simp [geodesic_zero] }
   refine ⟨γ, ?_⟩
   rintro z ⟨t, rfl⟩
@@ -1198,7 +1202,8 @@ private theorem isPreconnected_lower_open (e : ℕ) {c : ℝ} (hc : 0 < c) :
       { toFun := fun t ↦ geodesic ((1 - (t : ℝ)) * totalLen x + (t : ℝ) * coord x 0) x
         continuous_toFun := continuous_geodesic.comp
           (Continuous.prodMk (by fun_prop) continuous_const)
-        source' := by simp [geodesic_totalLen]
+        source' := by simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero,
+            geodesic_totalLen]
         target' := by simpa [x0] using geodesic_at_zero x }
     let γ2 : Path x0 base :=
       { toFun := edgeSegment 0 (coord_nonneg x 0) (coord_le_len x 0) hb0 hb1
@@ -1206,7 +1211,7 @@ private theorem isPreconnected_lower_open (e : ℕ) {c : ℝ} (hc : 0 < c) :
         source' := by
           apply ext_coord; intro d
           change edgeCoord 0 ((1 - (0 : ℝ)) * coord x 0 + (0 : ℝ) * bval) d = edgeCoord 0 _ d
-          simp
+          simp only [sub_zero, one_mul, zero_mul, add_zero]
         target' := by
           apply ext_coord; intro d
           change edgeCoord 0 ((1 - (1 : ℝ)) * coord x 0 + (1 : ℝ) * bval) d = edgeCoord 0 bval d
@@ -1234,7 +1239,8 @@ private theorem isPreconnected_lower_open (e : ℕ) {c : ℝ} (hc : 0 < c) :
       { toFun := fun t ↦ geodesic ((1 - (t : ℝ)) * totalLen x + (t : ℝ) * coord x 0) x
         continuous_toFun := continuous_geodesic.comp
           (Continuous.prodMk (by fun_prop) continuous_const)
-        source' := by simp [geodesic_totalLen]
+        source' := by simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero,
+            geodesic_totalLen]
         target' := by simpa [x0] using geodesic_at_zero x }
     let γ2 : Path x0 tip0 :=
       { toFun := edgeSegment 0 (coord_nonneg x 0) (coord_le_len x 0)
@@ -1243,7 +1249,7 @@ private theorem isPreconnected_lower_open (e : ℕ) {c : ℝ} (hc : 0 < c) :
         source' := by
           apply ext_coord; intro d
           change edgeCoord 0 ((1 - (0 : ℝ)) * coord x 0 + (0 : ℝ) * 1) d = edgeCoord 0 _ d
-          simp
+          simp only [sub_zero, one_mul, mul_one, add_zero]
         target' := by
           apply ext_coord; intro d
           change edgeCoord 0 ((1 - (1 : ℝ)) * coord x 0 + (1 : ℝ) * 1) d = edgeCoord 0 1 d
@@ -1305,7 +1311,7 @@ private theorem card_le_of_open_disjoint_and_preconnected_cover {Y : Type*} [Top
       (by rw [union_compl_self]; exact subset_univ _)
       ⟨y₁, hy₁V, hy₁U⟩ ⟨y₂, hy₂V, hy₂c⟩
     exact hz2 hz1
-  simpa using Fintype.card_le_of_injective f hfinj
+  simpa only [ge_iff_le, Fintype.card_fin] using Fintype.card_le_of_injective f hfinj
 
 /-- Every `RigidDendrite \ {branchPoint k}` splits into `k + 3` pairwise disjoint nonempty open
 preconnected subsets (and the same holds in `OpenRigidDendrite`). -/
@@ -1491,7 +1497,8 @@ private theorem isPreconnected_open_of_no_geodesic {y : RigidDendrite} {e : ℕ}
     { toFun := fun t ↦ geodesic ((1 - (t : ℝ)) * totalLen x + (t : ℝ) * coord x 0) x
       continuous_toFun := continuous_geodesic.comp
         (Continuous.prodMk (by fun_prop) continuous_const)
-      source' := by simp [geodesic_totalLen]
+      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero,
+          geodesic_totalLen]
       target' := by simpa [x0] using geodesic_at_zero x }
   let γ2 : Path x0 tip0 :=
     { toFun := edgeSegment 0 (coord_nonneg x 0) (coord_le_len x 0)
@@ -1500,7 +1507,7 @@ private theorem isPreconnected_open_of_no_geodesic {y : RigidDendrite} {e : ℕ}
       source' := by
         apply ext_coord; intro d
         change edgeCoord 0 ((1 - (0 : ℝ)) * coord x 0 + (0 : ℝ) * 1) d = edgeCoord 0 _ d
-        simp
+        simp only [sub_zero, one_mul, mul_one, add_zero]
       target' := by
         apply ext_coord; intro d
         change edgeCoord 0 ((1 - (1 : ℝ)) * coord x 0 + (1 : ℝ) * 1) d = edgeCoord 0 1 d
@@ -1533,7 +1540,7 @@ private theorem isPreconnected_compl_of_no_geodesic {y : RigidDendrite}
     { toFun := fun t ↦ geodesic ((1 - (t : ℝ)) * totalLen x) x
       continuous_toFun := continuous_geodesic.comp
         (Continuous.prodMk (by fun_prop) continuous_const)
-      source' := by simp [geodesic_totalLen]
+      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, geodesic_totalLen]
       target' := by simp [geodesic_zero] }
   exact ⟨γ, fun z ⟨t, ht⟩ ↦ ht ▸ hno x hx _⟩
 
@@ -1576,7 +1583,8 @@ private theorem interior_nonBranch_complement_le_two {y : RigidDendrite} {e : �
             rw [hy_eq]
             apply ext_coord
             intro w
-            have hbp : branchParent (branchOf c) = e := by simpa [parent, hc0] using hpc
+            have hbp : branchParent (branchOf c) = e := by simpa only [parent, hc0,
+                ↓reduceIte] using hpc
             have hba : branchAttach (branchOf c) = coord y e := hat.symm
             change edgeCoord (branchParent (branchOf c)) (branchAttach (branchOf c)) w =
               edgeCoord e (coord y e) w
@@ -1586,7 +1594,9 @@ private theorem interior_nonBranch_complement_le_two {y : RigidDendrite} {e : �
   · intro j; fin_cases j
     · exact isPreconnected_lower e
     · exact isPreconnected_upper e he_pos.le hlt_len
-  · rw [← hsplit]; ext x; simp [Fin.exists_fin_two]
+  · rw [← hsplit]; ext x; simp only [mem_iUnion, Fin.exists_fin_two, Fin.isValue,
+      Matrix.cons_val_zero, mem_ofPred_eq, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+      lt_or_lt_iff_ne, ne_eq, mem_union]
   · intro j; fin_cases j
     · exact isPreconnected_lower_open e he_pos
     · exact isPreconnected_upper e he_pos.le hlt_len
@@ -1676,7 +1686,7 @@ private theorem nonBranchPoint_complement_le_two {y : RigidDendrite} (hy : y ∉
           · have hy_tip0 : y = tip0 := by
               rw [hy_eq]; apply ext_coord; intro d
               change edgeCoord e (coord y e) d = edgeCoord 0 1 d
-              rw [htip, he0]; simp [edgeLen]
+              rw [htip, he0]; simp only [edgeLen, one_div, pow_zero]
             have hlt1 : ∀ x : RigidDendrite, x ≠ y → coord x 0 < 1 := fun x hx ↦ by
               refine lt_of_le_of_ne ((coord_le_len x 0).trans (by norm_num [edgeLen])) fun h1 ↦
                 hx (ext_coord fun d ↦ ?_)
@@ -1753,7 +1763,7 @@ private theorem exists_coord_box_subset {x : RigidDendrite} {U : Set RigidDendri
       {r : I | |(r : ℝ) - (x.val e : ℝ)| < ε} ⊆ t e := fun e ↦ by
     obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (htnhds e)
     refine ⟨ε, hε, fun r hr ↦ hball ?_⟩
-    simpa [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hr
+    simpa only [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, mem_ofPred_eq] using hr
   choose eps heps_pos heps_sub using hpick
   let ε : ℝ := if h : F.Nonempty then F.inf' h eps else 1
   have hε_pos : 0 < ε := by
@@ -1792,8 +1802,8 @@ private theorem dense_range_branchPoint : Dense (range branchPoint) := by
         div_lt_div_of_pos_right (by linarith) (edgeLen_pos e₀)⟩
     obtain ⟨m, hm1, hm2⟩ := exists_dyadic_btwn hlo_nonneg hlo_lt_hi hhi_le
     let k := Nat.pair e₀ m
-    have hbp : branchParent k = e₀ := by simp [branchParent, k]
-    have hbs : branchSlot k = m := by simp [branchSlot, k]
+    have hbp : branchParent k = e₀ := by simp only [branchParent, Nat.unpair_pair, k]
+    have hbs : branchSlot k = m := by simp only [branchSlot, Nat.unpair_pair, k]
     refine ⟨branchPoint k, hbox ?_, ⟨k, rfl⟩⟩
     intro e heF
     have hbk_e₀ : coord (branchPoint k) e₀ = dyadic m * edgeLen e₀ := by
@@ -1826,8 +1836,8 @@ private theorem dense_range_branchPoint : Dense (range branchPoint) := by
   · obtain ⟨m, hm1, hm2⟩ := exists_dyadic_btwn le_rfl
       (lt_min zero_lt_one (half_pos hε)) (min_le_left _ _)
     let k := Nat.pair 0 m
-    have hbp : branchParent k = 0 := by simp [branchParent, k]
-    have hbs : branchSlot k = m := by simp [branchSlot, k]
+    have hbp : branchParent k = 0 := by simp only [branchParent, Nat.unpair_pair, k]
+    have hbs : branchSlot k = m := by simp only [branchSlot, Nat.unpair_pair, k]
     refine ⟨branchPoint k, hbox ?_, ⟨k, rfl⟩⟩
     intro e heF
     have hxe : coord x e = 0 := by
@@ -1871,19 +1881,19 @@ private theorem continuous_trunc (N : ℕ) : Continuous (trunc N) := by
   by_cases he : e < N
   · refine ((continuous_apply e).comp continuous_subtypeVal).congr fun a ↦ ?_
     change a.val e = (trunc N a).val e
-    simp [trunc, he]
+    simp only [trunc, he, ↓reduceIte]
   · refine (continuous_const (y := (0 : I))).congr fun a ↦ ?_
     change (0 : I) = (trunc N a).val e
-    simp [trunc, he]
+    simp only [trunc, he, ↓reduceIte]
 
 private theorem coord_trunc_lt {N e : ℕ} (h : e < N) (x : RigidDendrite) :
     coord (trunc N x) e = coord x e := by
-  simp [coord, trunc, h]
+  simp only [coord, trunc, h, ↓reduceIte]
 
 private theorem coord_trunc_ge {N e : ℕ} (h : N ≤ e) (x : RigidDendrite) :
     coord (trunc N x) e = 0 := by
   have hn : ¬e < N := not_lt.2 h
-  simp [coord, trunc, hn]
+  simp only [coord, trunc, hn, ↓reduceIte, Icc.coe_zero]
 
 /-- The finite subtree of points supported on edges `< N`. -/
 private abbrev TreeN (N : ℕ) : Type := {x : RigidDendrite // ∀ e ≥ N, coord x e = 0}
@@ -1983,7 +1993,7 @@ private theorem fixedPointProperty_treeN (N : ℕ) : FixedPointProperty (TreeN (
         have heq0 : edgeParam e 0 = edgePoint e 0 le_rfl (edgeLen_pos e).le := by
           apply ext_coord; intro d
           change edgeCoord e ((0 : ℝ) * edgeLen e) d = edgeCoord e 0 d
-          simp
+          simp only [zero_mul]
         rw [heq0, edgePoint_zero he0]
       let φ : I → I := fun t ↦
         ⟨coord (g (seg t)).val e / edgeLen e,
@@ -2076,7 +2086,8 @@ theorem contractibleSpace : ContractibleSpace RigidDendrite := by
       continuous_toFun := continuous_geodesic.comp
         (((continuous_subtypeVal.comp continuous_fst).mul
           (continuous_totalLen.comp continuous_snd)).prodMk continuous_snd)
-      map_zero_left := fun x ↦ by simp [geodesic_zero]
+      map_zero_left := fun x ↦ by simp only [Icc.coe_zero, zero_mul, geodesic_zero,
+          ContinuousMap.const_apply]
       map_one_left := fun x ↦ by simp [geodesic_totalLen] }
   exact (contractible_iff_id_nullhomotopic RigidDendrite).2 ⟨rootPt, ⟨H.symm⟩⟩
 
@@ -2189,7 +2200,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace RigidDendrite := by
     have hVo : IsOpen V := by
       have heq : V = {y | a - δ < coord y e₀} ∩ {y | coord y e₀ < a + δ} ∩
           ⋂ c ∈ G, {y | coord y c < η c} := by
-        ext y; simp [V, and_assoc]
+        ext y; simp only [mem_ofPred_eq, mem_inter_iff, mem_iInter, and_assoc, V]
       rw [heq]
       exact ((isOpen_Ioi.preimage (continuous_coord e₀)).inter
         (isOpen_Iio.preimage (continuous_coord e₀))).inter
@@ -2274,7 +2285,8 @@ theorem locallyConnectedSpace : LocallyConnectedSpace RigidDendrite := by
             ((1 - (t : ℝ)) * totalLen y + (t : ℝ) * (prefixLen e₀ y + coord y e₀)) y
           continuous_toFun := continuous_geodesic.comp
             (Continuous.prodMk (by fun_prop) continuous_const)
-          source' := by simp [geodesic_totalLen]
+          source' := by simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero,
+              geodesic_totalLen]
           target' := by simpa [ye] using geodesic_at_edge hye₀_pos }
       let γ2 : Path ye base :=
         { toFun := edgeSegment e₀ (coord_nonneg y e₀) (coord_le_len y e₀)
@@ -2283,7 +2295,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace RigidDendrite := by
           source' := by
             apply ext_coord; intro d
             change edgeCoord e₀ ((1 - (0 : ℝ)) * coord y e₀ + (0 : ℝ) * a) d = edgeCoord e₀ _ d
-            simp
+            simp only [sub_zero, one_mul, zero_mul, add_zero]
           target' := by
             apply ext_coord; intro d
             change edgeCoord e₀ ((1 - (1 : ℝ)) * coord y e₀ + (1 : ℝ) * a) d = edgeCoord e₀ a d
@@ -2401,10 +2413,11 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet RigidDendrite := b
               have hzc := coord_pos_of_ancestor z hc hpos
               have hat := coord_parent_of_pos z hc0 hzc
               rw [hpc, hze] at hat
-              have hbp : branchParent (branchOf c) = e := by simpa [parent, hc0] using hpc
+              have hbp : branchParent (branchOf c) = e := by simpa only [parent, hc0,
+                  ↓reduceIte] using hpc
               have heq_nd : nonDyadic j k * edgeLen e =
                   dyadic (branchSlot (branchOf c)) * edgeLen e := by
-                simpa [q, attach, branchAttach, hbp] using hat
+                simpa only [mul_eq_mul_right_iff, attach, branchAttach, hbp, q] using hat
               exact nonDyadic_ne_dyadic j k (branchSlot (branchOf c))
                 (mul_right_cancel₀ (edgeLen_pos e).ne' heq_nd)
       exact hSD hzS (hzp ▸ hpD)
@@ -2501,7 +2514,7 @@ theorem rigidSpace : RigidSpace RigidDendrite := by
           exact hxmem
         refine ⟨⟨h.symm x, fun heq ↦ hxne ?_⟩, x, hxU, rfl⟩
         have := congrArg h heq
-        simpa [hk'] using this
+        simpa only [hk', Homeomorph.apply_symm_apply] using this
       have hU''disj : Pairwise (Disjoint on U'') := fun i₁ i₂ hne ↦ by
         refine Set.disjoint_left.2 fun y hy₁ hy₂ ↦ ?_
         obtain ⟨x₁, hx₁, heq₁⟩ := hy₁
@@ -2795,11 +2808,12 @@ theorem not_compactSpace : ¬CompactSpace OpenRigidDendrite := by
     isCompact_range continuous_subtypeVal
   have hrange : range (Subtype.val : OpenRigidDendrite → RigidDendrite) =
       {RigidDendrite.root}ᶜ := by
-    ext x; simp
+    ext x; simp only [ne_eq, Subtype.range_coe_subtype, mem_ofPred_eq, mem_compl_iff,
+        mem_singleton_iff]
   rw [hrange] at hcmp
   have hclosed : IsClosed ({RigidDendrite.root}ᶜ : Set RigidDendrite) := hcmp.isClosed
   have hopen : IsOpen ({RigidDendrite.root} : Set RigidDendrite) := by
-    simpa using hclosed.isOpen_compl
+    simpa only [compl_compl] using hclosed.isOpen_compl
   exact RigidDendrite.not_hasIsolatedPoint ⟨RigidDendrite.root, hopen⟩
 
 /-- `OpenRigidDendrite` is nontrivial. -/
@@ -2812,7 +2826,7 @@ theorem nontrivial : Nontrivial OpenRigidDendrite := by
   have h2 : coord (branchPoint 0) 0 < 1 := by
     change coord (branchPoint 0) (branchParent 0) < 1
     rw [coord_branchPoint_self]
-    simpa [hbp0, edgeLen_zero] using branchAttach_lt 0
+    simpa only [hbp0, edgeLen_zero] using branchAttach_lt 0
   linarith
 
 /-- `OpenRigidDendrite` is contractible (2-stage geodesic retraction to the tip of edge `0`). -/
@@ -2859,7 +2873,8 @@ theorem contractibleSpace : ContractibleSpace OpenRigidDendrite := by
     have hx_pos : 0 < coord p.2.val 0 := coord_zero_pos_of_ne_root p.2.property
     dsimp only [Hfun]
     split_ifs with hp
-    · have hpre0 : prefixLen 0 p.2.val = 0 := by simp [prefixLen, strictAncestors_zero]
+    · have hpre0 : prefixLen 0 p.2.val = 0 := by simp only [prefixLen, strictAncestors_zero, ne_eq,
+        Finset.sum_empty]
       have htot := prefixLen_add_coord_le_totalLen 0 p.2.val
       rw [hpre0, zero_add] at htot
       have hge : prefixLen 0 p.2.val + coord p.2.val 0 ≤
@@ -3086,7 +3101,7 @@ theorem rigidSpace : RigidSpace OpenRigidDendrite := by
         let ox : OpenRigidDendrite := ⟨x, hx0⟩
         refine ⟨⟨h.symm ox, fun heq ↦ hxne ?_⟩, ox, hxU, rfl⟩
         have := congrArg (fun z ↦ (h z).val) heq
-        simpa [hk'] using this
+        simpa only [hk', ne_eq, Homeomorph.apply_symm_apply] using this
       have hU''disj : Pairwise (Disjoint on U'') := fun i₁ i₂ hne ↦ by
         refine Set.disjoint_left.2 fun y hy₁ hy₂ ↦ ?_
         obtain ⟨x₁, hx₁, heq₁⟩ := hy₁
@@ -3247,7 +3262,7 @@ theorem not_punctiformSpace : ¬PunctiformSpace OpenRigidDendrite := by
     have h2 : coord (branchPoint 0) 0 < 1 := by
       change coord (branchPoint 0) (branchParent 0) < 1
       rw [coord_branchPoint_self]
-      simpa [hbp0, edgeLen_zero] using branchAttach_lt 0
+      simpa only [hbp0, edgeLen_zero] using branchAttach_lt 0
     linarith
   have _ : PathConnectedSpace OpenRigidDendrite := pathConnectedSpace
   obtain ⟨γ⟩ := PathConnectedSpace.joined a b

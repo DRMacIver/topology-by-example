@@ -96,11 +96,11 @@ theorem add (hu : IsSeq π A B g u) (hu' : IsSeq π A B g u') :
   tendsto_zero_of_le (by simpa using hu.max hu') fun _ ↦ graphProp_add_le _
 
 theorem neg (hu : IsSeq π A B g u) : IsSeq π A B g (fun i ↦ -u i) := by
-  simpa [IsSeq] using hu
+  simpa only [IsSeq, graphProp_neg] using hu
 
 theorem sub (hu : IsSeq π A B g u) (hu' : IsSeq π A B g u') :
     IsSeq π A B g (fun i ↦ u i - u' i) := by
-  simpa [sub_eq_add_neg] using hu.add hu'.neg
+  simpa only [sub_eq_add_neg] using hu.add hu'.neg
 
 theorem smul (c : ℚ) (hu : IsSeq π A B g u) : IsSeq π A B g (fun i ↦ c • u i) :=
   tendsto_zero_of_le hu fun _ ↦ graphProp_smul_le _ c
@@ -118,17 +118,17 @@ theorem mul {v : ∀ i, Matrix (B'.C i).X (B.C i).X ℚ} (hu : IsSeq π A B g u)
 
 theorem transpose (hu : IsSeq π A B g u) :
     IsSeq π B A (fun i ↦ (g i)⁻¹) (fun i ↦ (u i)ᵀ) := by
-  simpa [IsSeq] using hu
+  simpa only [IsSeq, map_inv, graphProp_transpose] using hu
 
 end IsSeq
 
 theorem isSeq_one {u : ∀ i, Matrix (B.C i).X (A.C i).X ℚ} (hu : PropTendsto u A.label B.label) :
     IsSeq π A B 1 u := by
-  simpa [IsSeq, PropTendsto] using hu
+  simpa only [IsSeq, Pi.one_apply, map_one, graphProp_one, PropTendsto] using hu
 
 theorem IsSeq.toProp {u : ∀ i, Matrix (B.C i).X (A.C i).X ℚ} (hu : IsSeq π A B 1 u) :
     PropTendsto u A.label B.label := by
-  simpa [IsSeq, PropTendsto] using hu
+  simpa only [PropTendsto, IsSeq, Pi.one_apply, map_one, graphProp_one] using hu
 
 /-- A sequence `j i ∈ J i` of a uniform graph family. -/
 theorem isSeq_of_graphTendsto {J : ℕ → Type*} {τ : ∀ i, J i → G i}
@@ -297,7 +297,7 @@ theorem matEd_add_le :
     matEd Z (u + v) source target ≤ max (matEd Z u source target) (matEd Z v source target) :=
   matEd_le_iff.mpr fun b a h ↦ by
     by_cases hu : u b a = 0
-    · have hv : v b a ≠ 0 := by simpa [hu] using h
+    · have hv : v b a ≠ 0 := by simpa only [ne_eq, Matrix.add_apply, hu, zero_add] using h
       exact (infEDist_le_matEd hv).imp (le_max_of_le_right ·) (le_max_of_le_right ·)
     · exact (infEDist_le_matEd hu).imp (le_max_of_le_left ·) (le_max_of_le_left ·)
 
@@ -320,11 +320,11 @@ theorem add (hu : ExtTendsto Z u source target) (hv : ExtTendsto Z v source targ
   tendsto_zero_of_le (by simpa using hu.max hv) fun _ ↦ matEd_add_le
 
 theorem neg (hu : ExtTendsto Z u source target) : ExtTendsto Z (fun i ↦ -u i) source target := by
-  simpa [ExtTendsto, matEd_neg] using hu
+  simpa only [ExtTendsto, matEd_neg] using hu
 
 theorem sub (hu : ExtTendsto Z u source target) (hv : ExtTendsto Z v source target) :
     ExtTendsto Z (fun i ↦ u i - v i) source target := by
-  simpa [sub_eq_add_neg] using hu.add hv.neg
+  simpa only [sub_eq_add_neg] using hu.add hv.neg
 
 theorem zero : ExtTendsto Z (fun i ↦ (0 : Matrix (β i) (α i) ℚ)) source target :=
   tendsto_zero_of_forall_eq_zero fun _ ↦ le_antisymm (matEd_le_iff.mpr fun _ _ h ↦ (h rfl).elim)
@@ -404,8 +404,8 @@ theorem dist_ge_of_word {α β γ : Type*} [Fintype β] {u : Matrix β α ℚ} {
     rw [farProj, diagonal_mul]
     by_cases hf : far b
     · have : u b a = 0 := by by_contra h'; exact hn ⟨hf, h'⟩
-      simp [this]
-    · simp [hf]
+      simp only [this, mul_zero]
+    · simp only [hf, ↓reduceIte, zero_mul]
   have h₁ := hfar b hfb.1
   have h₂ : dist (fb b) (fa a) < t - R :=
     edist_lt_ofReal.mp ((edist_le_prop hfb.2).trans_lt hu)
@@ -448,7 +448,7 @@ theorem matEd_farProj_mul_le {α β : Type*} [Fintype α] {far : α → Prop} {u
     rw [farProj, diagonal_mul] at h
     by_cases hf : far κ
     · exact ⟨hf, by simpa [hf] using h⟩
-    · simp [hf] at h
+    · simp only [hf, ↓reduceIte, zero_mul, ne_eq, not_true_eq_false] at h
   have h0 : infEDist (fa κ) Z₀ = 0 := infEDist_zero_of_mem (hfar κ hκ.1)
   refine ⟨by rw [h0]; exact zero_le, ?_⟩
   calc infEDist (fb b) Z₀ ≤ infEDist (fa κ) Z₀ + edist (fb b) (fa κ) :=
@@ -637,7 +637,7 @@ def toSymPoincare (π : ∀ i, G i →* H) (hZ : ∀ h : H, h • Z = Z) (hφ : 
     rw [HomologicalComplex.id_f, extInv_mapC_id]
     exact bx_eq_zero_of_deg _ fun i κ σ hσ _ ↦ by exfalso; have := hN i σ; omega
   φ := (extInv π Z).mapDual (ControlledSeq.dualityMap π hN φ)
-  φ_kar := by simp
+  φ_kar := by simp only [dualHom_id, Category.comp_id, Category.id_comp]
   symm := by
     rw [IsStrictSymm, InvFunctor.transposeHom_mapDual]
     exact congrArg _ (ControlledSeq.isStrictSymm_dualityMap hφ)
@@ -681,7 +681,7 @@ theorem ind_map_bx {u : ∀ i, Matrix (B.C i).X (A.C i).X ℚ} (hu : IsSeq (scal
 end Ind
 
 theorem smul_Z₀ {p : ℕ} (cd : ControlData p) (h : cd.Cp) : h • cd.Z₀ = cd.Z₀ := by
-  ext z; simp [Set.mem_smul_set]
+  ext z; simp only [Set.mem_smul_set, RoundSphere.smul_eq, exists_eq_right]
 
 /-! ### The chain-model input of §8 -/
 
@@ -1298,7 +1298,7 @@ theorem uncompressed_proj_C :
     (I.uncompressed.map cd.proj).C = I.D.extComplex (scalarHom cd.Cp) cd.Z₀ := rfl
 
 theorem compressed_push_p : (I.compressed.map cd.push).p = 𝟙 _ := by
-  simp [SymPoincare.map, compressed_p]
+  simp only [SymPoincare.map, compressed_p, CategoryTheory.Functor.map_id]
 
 theorem uncompressed_proj_p : (I.uncompressed.map cd.proj).p = 𝟙 _ := by
   simp [SymPoincare.map, uncompressed, ControlledSeq.SymDuality.symPoincare,

@@ -1163,9 +1163,11 @@ private theorem cantorRat_isClosed {E : Set ℚ} {e : ℕ → ℚ} (he : Surject
         refine ((ih.image (List.cons false)).union (ih.image (List.cons true))).subset ?_
         intro s hs
         cases s with
-        | nil => simp at hs
+        | nil => simp only [mem_ofPred_eq, List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff,
+            one_ne_zero, and_false] at hs
         | cons b t =>
-          have ht : t.length = k := by simpa using hs
+          have ht : t.length = k := by simpa only [mem_ofPred_eq, List.length_cons,
+              Nat.add_right_cancel_iff] using hs
           cases b
           · exact Or.inl ⟨t, ht, rfl⟩
           · exact Or.inr ⟨t, ht, rfl⟩
@@ -1189,7 +1191,7 @@ private theorem cantorRat_isClosed {E : Set ℚ} {e : ℕ → ℚ} (he : Surject
   have hδs : δ ≤ min |(e n : ℝ) - (tr s).2.1| |(e n : ℝ) - (tr s).2.2| :=
     Finset.inf'_le _ (hLv_fin.mem_toFinset.mpr hslen)
   have hyd : |(y : ℝ) - (e n : ℝ)| < δ := by
-    simpa [Rat.dist_eq, Real.dist_eq] using Metric.mem_ball.mp hy
+    simpa only [Rat.dist_eq] using Metric.mem_ball.mp hy
   rcases havoid s hslen with hlt | hgt
   · have h1 : δ ≤ (tr s).2.1 - (e n : ℝ) := by
       have := le_trans hδs (min_le_left _ _); rw [abs_of_neg (sub_neg.mpr hlt)] at this; linarith
@@ -1490,7 +1492,7 @@ private theorem nearXi_extract_seq (B : ℕ → Set ℚ) (hB : ∀ n, NearXi (B 
       exact hball1 hy1 (Set.mem_iUnion₂.mpr ⟨n, Finset.mem_range.mpr hn, hyn⟩)
     · have hy2 : |(y : ℝ) - q| < |(q : ℝ) - xiRat| / 2 := by
         have := lt_of_lt_of_le (Metric.mem_ball.mp hy) (min_le_right _ _)
-        simpa [Rat.dist_eq, Real.dist_eq] using this
+        simpa only [gt_iff_lt, Rat.dist_eq] using this
       have hyx : |(y : ℝ) - xiRat| < εSeq n := ((hK_prop n).2.2.2.2.2.2 y hyn).2
       have hεn : εSeq n ≤ εSeq N := hε_anti (le_of_not_gt hn)
       have hεN : εSeq N < |(q : ℝ) - xiRat| / 2 := lt_of_le_of_lt (hε_le_pow N) hN
@@ -1514,7 +1516,7 @@ private theorem nearXi_extract_seq (B : ℕ → Set ℚ) (hB : ∀ n, NearXi (B 
         (lt_of_lt_of_le (Metric.mem_ball.mp hy) (min_le_left _ _))))
       obtain ⟨m, hym⟩ := Set.mem_iUnion.mp hyC
       have hyd : |(y : ℝ) - q| < δ := by
-        simpa [Rat.dist_eq, Real.dist_eq] using Metric.mem_ball.mp hy
+        simpa only [Rat.dist_eq] using Metric.mem_ball.mp hy
       have hd1 : |(y : ℝ) - q| < |(q : ℝ) - xiRat| - 2 * εSeq (n + 1) :=
         lt_of_lt_of_le hyd (le_trans (min_le_right _ _) (min_le_left _ _))
       have hd2 : |(y : ℝ) - q| < εSeq n - |(q : ℝ) - xiRat| :=
@@ -1831,7 +1833,7 @@ private theorem omegaOne_countable_bddAbove (f : ℕ → TopologyByExample.Omega
     exact (TopologyByExample.OmegaOne.countable_Iio (f n)).insert (f n)
   have hle : #TopologyByExample.OmegaOne ≤ ℵ₀ := by
     have := Cardinal.le_aleph0_iff_set_countable.mpr hcnt
-    simpa using this
+    simpa only [ge_iff_le, Cardinal.mk_univ] using this
   rw [mk_omegaOne] at hle
   exact not_lt_of_ge hle (Cardinal.aleph0_lt_aleph_one)
 
@@ -1881,7 +1883,7 @@ private theorem mk_clopens_le_of_topWeight {X : Type} [TopologicalSpace X] [Comp
     intro C₁ C₂ h
     ext x
     have := congrArg (fun F : Finset ℬ => x ∈ ⋃ U ∈ F, (U.val : Set X)) h
-    simpa [← hg C₁, ← hg C₂] using this
+    simpa only [SetLike.mem_coe, ← hg C₁, ← hg C₂, eq_iff_iff] using this
   calc #(Clopens X) ≤ #(Finset ℬ) := Cardinal.mk_le_of_injective hinj
     _ ≤ max #ℬ ℵ₀ := mk_finset_le_max ℬ
     _ ≤ κ := max_le hℬcard hκ0
@@ -1909,8 +1911,10 @@ private theorem countable_union_clopen_is_cozero {X : Type} [TopologicalSpace X]
         ((if (1 / 2 : ℝ) ^ n ∈ U then (C n : Set X) else ∅) ∪
          (if (0 : ℝ) ∈ U then (C n : Set X)ᶜ else ∅)) := by
       ext x; dsimp only [g]; by_cases hx : x ∈ C n
-      · simp [hx]
-      · simp [hx]
+      · simp only [SetLike.mem_coe, one_div, inv_pow, mem_preimage, hx, ↓reduceIte, mem_union,
+          mem_ite_empty_right, and_true, mem_compl_iff, not_true_eq_false, and_false, or_false]
+      · simp only [SetLike.mem_coe, one_div, inv_pow, mem_preimage, hx, ↓reduceIte, mem_union,
+          mem_ite_empty_right, and_false, mem_compl_iff, not_false_eq_true, and_true, false_or]
     rw [hpre]
     apply IsOpen.union <;> split_ifs
     · exact (C n).isClopen'.isOpen
@@ -1985,7 +1989,8 @@ private theorem fspace_clopen_sep {X : Type} [TopologicalSpace X]
     change ((t.sup fun x => W x.val x.property : Clopens X) : Set X) = _
     clear ht
     induction t using Finset.cons_induction with
-    | empty => ext y; simp
+    | empty => ext y; simp only [ne_eq, Finset.sup_empty, Clopens.coe_bot, mem_empty_iff_false,
+        Finset.notMem_empty, iUnion_of_empty, iUnion_empty]
     | cons a s has ih =>
       rw [Finset.sup_cons]
       ext y
@@ -2258,10 +2263,10 @@ private theorem forth_step {X : Type} [TopologicalSpace X]
     fun i j => hψ.map_mono_almostSub (almostSub_trans (eL i).property (eU j).property)
   have hL' : ∀ A : 𝒜, AlmostSub A.val S → ψ A ≤ D := fun A hA => by
     obtain ⟨i, hi⟩ := heL ⟨A, hA⟩
-    have := hDL i; simpa [hi] using this
+    have := hDL i; simpa only [ge_iff_le, hi] using this
   have hU' : ∀ C : 𝒜, AlmostSub S C.val → D ≤ ψ C := fun C hC => by
     obtain ⟨j, hj⟩ := heU ⟨C, hC⟩
-    have := hDU j; simpa [hj] using this
+    have := hDU j; simpa only [ge_iff_le, hj] using this
   obtain ⟨𝒜', ψ', hsub, hS, hcnt, hok, _, hag⟩ := extend_hom_one h𝒜cnt hψ S D hL' hU'
   exact ⟨𝒜', ψ', hsub, hS, hcnt, hok, hag⟩
 
@@ -2561,7 +2566,7 @@ private theorem union_coherent_hom_stage {B : Type} [BooleanAlgebra B]
     · rcases hA with hA | hA
       · rcases hA with rfl | rfl
         · exact Or.inl (by simp [base, baseHomStage])
-        · simpa using hC
+        · simpa only [subset_univ, inf_of_le_right] using hC
       · exact (h1 (Set.mem_iUnion.mp hA)).elim
   have hok : IsHomModFin 𝒜_prev (fun A => ψ_prev A.val) :=
     { empty_mem := h𝒜_empty
@@ -2708,7 +2713,9 @@ private theorem exists_pideal_surjection_of_ch (hch : (𝔠 : Cardinal.{0}) = �
   have hcard_seq : #(ℕ → Set ℕ) = #TopologyByExample.OmegaOne := by
     rw [mk_omegaOne, ← hch]
     calc #(ℕ → Set ℕ) = (𝔠 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) := by
-          simp [Cardinal.prod_const, Cardinal.mk_set, Cardinal.two_power_aleph0]
+          simp only [Cardinal.mk_pi, Cardinal.mk_set, Cardinal.mk_eq_aleph0,
+              Cardinal.two_power_aleph0, Cardinal.prod_const, Cardinal.lift_eq_id, id_eq,
+              Cardinal.continuum_power_aleph0]
       _ = 𝔠 := by
           rw [← Cardinal.two_power_aleph0, ← Cardinal.power_mul, Cardinal.aleph0_mul_aleph0]
   have hcard_pair : #(TopologyByExample.OmegaOne × TopologyByExample.OmegaOne) =
@@ -2846,7 +2853,7 @@ private theorem exists_pideal_surjection_of_ch (hch : (𝔠 : Cardinal.{0}) = �
       · rw [hαseq, ← hψ_eq (β n) (K n) (hβ n)]; exact hK n
     obtain ⟨S, hS, hSbot, hKS⟩ := (hchain α).2.2.2 hKpre
     refine ⟨S, (hψ_eq α S hS).trans hSbot, fun n => ?_⟩
-    simpa [hαseq] using hKS n
+    simpa only [hαseq] using hKS n
 
 /-! ### Section 6: Stone duality to closed P-set embeddings (`TBE-OP-1303` & `TBE-OP-0275`) -/
 
@@ -3127,7 +3134,8 @@ theorem rk_tensor_left (v w : Ultrafilter ℕ) : IsRudinKeislerBelow v (tensor v
   ext a
   by_cases ha : a ∈ s
   · simp only [Set.mem_preimage, Nat.unpair_pair, Set.mem_ofPred_eq, ha, Set.ofPred_true, univ_mem']
-  · simp [ha]
+  · simp only [Set.mem_preimage, Nat.unpair_pair, Set.mem_ofPred_eq, ha, Set.ofPred_false,
+      Ultrafilter.empty_notMem]
 
 /-- The second factor is Rudin–Keisler below the product. -/
 theorem rk_tensor_right (v w : Ultrafilter ℕ) : IsRudinKeislerBelow w (tensor v w) := by

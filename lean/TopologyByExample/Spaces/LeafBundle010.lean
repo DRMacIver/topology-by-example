@@ -69,7 +69,7 @@ private theorem shorter {P G : Set B} {w v : List s.Letter}
   | nil => exact False.elim h
   | cons a v ih =>
     rcases h with ⟨rfl, _⟩ | ⟨_, h⟩
-    · simp
+    · simp only [List.length_cons, lt_add_iff_pos_right, Order.lt_one_iff]
     exact Nat.lt_succ_of_lt (ih h)
 
 private theorem label {P G : Set B} {w : List s.Letter} {z : s.Space}
@@ -679,7 +679,7 @@ public theorem not_normalSpace : ¬ NormalSpace Space := by
     exact hj (h₀ j h)
   obtain ⟨U,V,hu,hv,ha,hb,hdj⟩ := normal_separation (hc 0) (hc 1) hd
   have hm (i : Fin 3) (a : DiscreteReal) : axis i a ∈ A i :=
-    fun j hj ↦ by simp [axis,hj]
+    fun j hj ↦ by simp only [ne_eq, axis, hj, ↓reduceIte]
   choose E he hE using fun a ↦ axis_box hu (ha (hm 0 a))
   choose F hf hF using fun a ↦ axis_box hv (hb (hm 1 a))
   obtain ⟨g,hg⟩ := free_triple (fun a ↦ E a ∪ F a) fun a ↦ (he a).union (hf a)
@@ -826,7 +826,7 @@ private theorem common (g : Fin m → ℝ → Vertex) (hg : ∀ i r, (g i r).1 =
   rw [← he]
   refine hs i (r i) ⟨?_, Finset.le_sup (f := fun i ↦ d i (r i)) (Finset.mem_univ i),
     mem_range_self i, disjoint_left.mpr ?_, fun h ↦ ht (mem_iUnion.mpr ⟨i, h⟩)⟩
-  · simp [hg, p]
+  · simp only [hg, zero_sub, Int.reduceNeg, Left.neg_nonpos_iff, zero_le_one, zero_add, and_self, p]
   rintro _ h ⟨j, rfl⟩
   exact hr i j h
 
@@ -863,7 +863,8 @@ theorem not_finite_dimensional : ¬ FiniteDimensionalSpace Core := by
   obtain ⟨z, hz⟩ := hf V ho hs hv
   have hle := hm z
   rw [show {i | z ∈ V i} = univ from eq_univ_of_forall hz] at hle
-  simp at hle
+  simp only [ncard_univ, Nat.card_eq_fintype_card, Fintype.card_fin, add_le_add_iff_left,
+      Nat.not_ofNat_le_one] at hle
 
 end TopologyByExample.CutChain
 
@@ -989,7 +990,7 @@ private theorem op {U : Set Space} : IsOpen U ↔
 
 private theorem closed (x : Space) : IsClosed (down x) := by
   refine isOpen_compl_iff.mp (op.mpr ⟨fun _ ↦ ?_, ?_⟩)
-  · simpa using finite x
+  · simpa only [compl_compl] using finite x
   exact fun y z h hy hz ↦ hy (lower hz h)
 
 /-- The proper closed sets are finite, so all subsets are compact. -/
@@ -1099,7 +1100,7 @@ private theorem incidence {u v : Vertex} {y : Space}
     u = v ∨ Arrow u v ∨ Arrow v u := by
   cases y with
   | vertex w =>
-    simp [down] at hu hv
+    simp only [down, mem_singleton_iff, vertex.injEq] at hu hv
     exact Or.inl (hu.trans hv.symm)
   | edge e =>
     simp only [down, mem_insert_iff, reduceCtorEq, vertex.injEq, mem_singleton_iff,
@@ -1124,7 +1125,8 @@ private theorem recurring (f : C(Space, Space)) (h : Small f) (g : Vertex → Ve
   refine ⟨j, fun m ↦ ?_⟩
   let B := (fun k ↦ vertex (j, k)) '' Iic m
   have hf : (f ⁻¹' B).Finite := ((finite_Iic m).image _).preimage' (fun z _ ↦ h z)
-  have hi : Function.Injective (fun n ↦ vertex (i, n)) := by simp [Function.Injective]
+  have hi : Function.Injective (fun n ↦ vertex (i, n)) := by simp only [Function.Injective,
+      vertex.injEq, Prod.mk.injEq, true_and, imp_self, implies_true]
   have hn := ((finite_Iic m).union (hf.preimage hi.injOn))
   have hne : {n | (g (i, n)).1 = j}.Infinite := infinite_coe_iff.mp hj
   obtain ⟨n, he, hm⟩ := not_subset.mp (fun hs ↦ hne (hn.subset hs))
@@ -1178,7 +1180,8 @@ private theorem shifted (f : C(Space, Space)) (h : Small f) :
     have h₄ := (step 0 4 (n + 1) (n + 1) ⟨by simp only; decide, by simp⟩).2
     have h₅ := (step 4 1 (n + 1) (n + 1) ⟨by simp only; decide, by simp⟩).2
     have h₆ := (step 1 0 (n + 1) n ⟨by simp only; decide, by simp⟩).2
-    simp at h₀ h₁ h₂ h₃ h₄ h₅ h₆
+    simp only [Fin.isValue, and_self, ↓reduceIte, zero_ne_one, Fin.reduceEq, add_zero,
+        Order.add_one_le_iff, and_true, and_false, one_ne_zero] at h₀ h₁ h₂ h₃ h₄ h₅ h₆
     fin_cases i <;> norm_num <;> omega
   have hz (n : ℕ) : a 0 n = a 0 0 + n := by
     induction n with
@@ -1187,8 +1190,9 @@ private theorem shifted (f : C(Space, Space)) (h : Small f) :
   refine ⟨fun i ↦ a i 0, fun i n ↦ ?_⟩
   rw [hg, eq]
   cases n with
-  | zero => simp
-  | succ n => rw [shift, hz n, add_assoc]; simp
+  | zero => simp only [↓reduceIte]
+  | succ n => rw [shift, hz n, add_assoc]; simp only [Fin.isValue, Nat.add_eq_zero_iff,
+      one_ne_zero, and_false, ↓reduceIte]
 
 private theorem only_edge (u v : Vertex) (h : v.1 ∈ row u.1) (z : Space)
     (hu : vertex u ∈ down z) (hv : vertex v ∈ down z) :
@@ -1198,7 +1202,7 @@ private theorem only_edge (u v : Vertex) (h : v.1 ∈ row u.1) (z : Space)
     exact antisym _ _ h h
   cases z with
   | vertex w =>
-    simp [down] at hu hv
+    simp only [down, mem_singleton_iff, vertex.injEq] at hu hv
     exact (hn (hu.trans hv.symm)).elim
   | edge e =>
     simp only [down, mem_insert_iff, reduceCtorEq, vertex.injEq, mem_singleton_iff,
@@ -1399,7 +1403,8 @@ noncomputable def sectionThread (n : ℕ) (f : MapSection Y e (layer e n)) (k : 
 
 /-- The section thread retains its starting function. -/
 @[simp] theorem sectionThread_self (n : ℕ) (f : MapSection Y e (layer e n)) :
-    sectionThread e n f n = f.value := by simp [sectionThread]
+    sectionThread e n f n = f.value := by simp only [sectionThread, Std.le_refl, ↓reduceDIte,
+        futureSection_self]
 
 /-- The stage functions agree along every bonding map. -/
 theorem sectionThread_step (n : ℕ) (f : MapSection Y e (layer e n)) (k : ℕ)
@@ -1674,12 +1679,12 @@ noncomputable def embedQ (k : ℕ) (q : TwoEndedQuadrant) : SpineOfQuadrants := 
 
 theorem embedQ_origin (k : ℕ) : embedQ k (TwoEndedQuadrant.pt (0, 0)) = spine (attachPt k) := by
   classical
-  simp [embedQ]
+  simp only [embedQ, ↓reduceDIte]
 
 theorem embedQ_of_ne (k : ℕ) {q : TwoEndedQuadrant} (hq : q ≠ TwoEndedQuadrant.pt (0, 0)) :
     embedQ k q = branch k ⟨q, hq⟩ := by
   classical
-  simp [embedQ, hq]
+  simp only [embedQ, hq, ↓reduceDIte, ne_eq]
 
 theorem embedQ_injective (k : ℕ) : Function.Injective (embedQ k) := by
   intro q₁ q₂ h
@@ -1763,10 +1768,10 @@ theorem continuous_proj : Continuous proj := by
   refine ⟨hU, fun k ↦ ?_, fun h0 ↦ ?_⟩
   · by_cases hk : attachPt k ∈ U
     · have heq : embedQ k ⁻¹' (proj ⁻¹' U) = univ := by
-        ext q; simp [proj_embedQ, hk]
+        ext q; simp only [mem_preimage, proj_embedQ, hk, mem_univ]
       rw [heq]; exact isOpen_univ
     · have heq : embedQ k ⁻¹' (proj ⁻¹' U) = ∅ := by
-        ext q; simp [proj_embedQ, hk]
+        ext q; simp only [mem_preimage, proj_embedQ, hk, mem_empty_iff_false]
       rw [heq]; exact isOpen_empty
   · have h0U : (0 : I) ∈ U := h0
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hU 0 h0U
@@ -1800,15 +1805,20 @@ theorem isClosedEmbedding_spine : IsClosedEmbedding spine := by
             ({TwoEndedQuadrant.pt (0, 0)} : Set TwoEndedQuadrant)ᶜ := by
           ext q
           by_cases hq : q = TwoEndedQuadrant.pt (0, 0)
-          · subst hq; simp [embedQ_origin, hk]
-          · simp [embedQ_of_ne k hq, hq]
+          · subst hq; simp only [preimage_compl, mem_compl_iff, mem_preimage, embedQ_origin,
+              mem_image, spine.injEq, exists_eq_right, hk, not_true_eq_false, mem_singleton_iff]
+          · simp only [preimage_compl, mem_compl_iff, mem_preimage, embedQ_of_ne k hq, ne_eq,
+              mem_image, reduceCtorEq, and_false, exists_const, not_false_eq_true,
+              mem_singleton_iff, hq]
         rw [heq]
         exact isClosed_singleton.isOpen_compl
       · have heq : embedQ k ⁻¹' (spine '' F)ᶜ = univ := by
           ext q
           by_cases hq : q = TwoEndedQuadrant.pt (0, 0)
-          · subst hq; simp [embedQ_origin, hk]
-          · simp [embedQ_of_ne k hq]
+          · subst hq; simp only [preimage_compl, mem_compl_iff, mem_preimage, embedQ_origin,
+              mem_image, spine.injEq, exists_eq_right, hk, not_false_eq_true, mem_univ]
+          · simp only [preimage_compl, mem_compl_iff, mem_preimage, embedQ_of_ne k hq, ne_eq,
+              mem_image, reduceCtorEq, and_false, exists_const, not_false_eq_true, mem_univ]
         rw [heq]
         exact isOpen_univ
     · have h0F : (0 : I) ∈ Fᶜ := fun h ↦ h0 ⟨0, h, rfl⟩
@@ -1983,7 +1993,7 @@ private theorem exists_open_around_origin (k : ℕ) {U : Set TwoEndedQuadrant}
   let J : Set I := {t : I | |(t : ℝ) - (attachPt k : ℝ)| < δ}
   have hJopen : IsOpen J :=
     isOpen_lt (continuous_abs.comp (continuous_subtypeVal.sub continuous_const)) continuous_const
-  have hJ_mem : attachPt k ∈ J := by simp [J, hδpos]
+  have hJ_mem : attachPt k ∈ J := by simp only [mem_ofPred_eq, sub_self, abs_zero, hδpos, J]
   have hJ_not_zero : (0 : I) ∉ J := by
     simp only [J, mem_ofPred_eq, Set.Icc.coe_zero, zero_sub, abs_neg,
       abs_of_pos (attachPt_pos k), not_lt]
@@ -2387,8 +2397,9 @@ private theorem exists_closedArc_colEnd_origin_Q :
   let f : I → TwoEndedQuadrant := fun t ↦
     if (t : ℝ) = 0 then TwoEndedQuadrant.colEnd
     else TwoEndedQuadrant.pt (Real.toNNReal ((1 - (t : ℝ)) / (t : ℝ)), 0)
-  have hf0 : f 0 = TwoEndedQuadrant.colEnd := by simp [f]
-  have hf1 : f 1 = TwoEndedQuadrant.pt (0, 0) := by simp [f]
+  have hf0 : f 0 = TwoEndedQuadrant.colEnd := by simp only [Icc.coe_eq_zero, ↓reduceIte, f]
+  have hf1 : f 1 = TwoEndedQuadrant.pt (0, 0) := by simp only [Icc.coe_eq_zero, one_ne_zero,
+      ↓reduceIte, Icc.coe_one, sub_self, div_one, Real.toNNReal_zero, f]
   have hf_cont : Continuous f := by
     rw [continuous_iff_continuousAt]
     intro t

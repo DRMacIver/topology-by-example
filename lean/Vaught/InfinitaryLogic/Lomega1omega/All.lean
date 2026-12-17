@@ -480,7 +480,7 @@ theorem BoundedFormulaω.realize_equiv.{u_1} {M N : Type w} [L.Structure M] [L.S
     (v : α → M) (xs : Fin n → M) :
     φ.Realize v xs ↔ φ.Realize (e ∘ v) (e ∘ xs) := by
   induction φ with
-  | falsum => simp
+  | falsum => simp only [BoundedFormulaInf.realize_falsum]
   | equal t₁ t₂ => exact (e.toEmbedding.realize_equal_comp t₁ t₂).symm
   | rel R ts => exact (e.toEmbedding.realize_rel_comp R ts).symm
   | imp φ ψ ihφ ihψ =>
@@ -957,7 +957,7 @@ theorem GeneratedFrom.of_componentStep {S : Set (Σ n, L.BoundedFormulaω Empty 
   · exact Option.some_injective _ h ▸ hq.all_body
   · exact Option.some_injective _ h ▸ hq.iInf_comp _
   · exact Option.some_injective _ h ▸ hq.iSup_comp _
-  · simp at h
+  · simp only [reduceCtorEq] at h
 
 /-- **The path characterization**: the generated fragment is exactly what is reachable from
 `S` by finitely many coded component steps. -/
@@ -1267,7 +1267,7 @@ theorem realize_relabel_sumInr {n : ℕ} :
     φ.Realize (xs ∘ Fin.castAdd k) (xs ∘ Fin.natAdd n) := by
   intro k φ
   induction φ with
-  | falsum => intro xs; simp [relabel, Realize]
+  | falsum => intro xs; simp only [Realize, relabel, BoundedFormulaInf.realize_falsum]
   | equal t₁ t₂ =>
     intro xs
     simp only [relabel, realize_equal, Term.realize_relabel, sum_elim_relabelAux_sumInr]
@@ -1303,7 +1303,8 @@ theorem realize_relabel_sumInr_zero {n : ℕ} (φ : L.Formulaω (Fin n)) (xs : F
     (φ.relabel (Sum.inr : Fin n → Empty ⊕ Fin n)).Realize (Empty.elim : Empty → M) xs ↔
     Formulaω.Realize φ xs := by
   have h := realize_relabel_sumInr (k := 0) φ xs
-  have h1 : xs ∘ Fin.castAdd 0 = xs := by funext i; simp [Fin.castAdd]
+  have h1 : xs ∘ Fin.castAdd 0 = xs := by funext i; simp only [castAdd, Nat.add_zero, castLE_rfl,
+      Function.comp_apply, id_eq]
   have h2 : (xs ∘ Fin.natAdd n : Fin 0 → M) = Fin.elim0 := Fin.eq_elim0 _
   rw [h1, h2] at h
   exact h
@@ -1339,7 +1340,7 @@ theorem realize_mapFreeVars {M : Type*} [L.Structure M]
     (f : α → β) (φ : L.BoundedFormulaω α n) (v : β → M) (xs : Fin n → M) :
     (φ.mapFreeVars f).Realize v xs ↔ φ.Realize (v ∘ f) xs := by
   induction φ with
-  | falsum => simp [mapFreeVars, Realize]
+  | falsum => simp only [Realize, mapFreeVars, BoundedFormulaInf.realize_falsum]
   | equal t₁ t₂ =>
     simp only [mapFreeVars, realize_equal, Term.realize_relabel, Sum.elim_comp_map,
       Function.comp_id]
@@ -1363,12 +1364,12 @@ theorem realize_mapFreeVars {M : Type*} [L.Structure M]
 @[simp]
 theorem mapFreeVars_id : ∀ {n} (φ : L.BoundedFormulaω α n), φ.mapFreeVars id = φ
   | _, .falsum => rfl
-  | _, .equal t₁ t₂ => by simp [mapFreeVars, Sum.map_id_id, Term.relabel_id]
-  | _, .rel R ts => by simp [mapFreeVars, Sum.map_id_id, Term.relabel_id]
-  | _, .imp φ ψ => by simp [mapFreeVars, mapFreeVars_id φ, mapFreeVars_id ψ]
-  | _, .all φ => by simp [mapFreeVars, mapFreeVars_id φ]
-  | _, .iSup φs => by simp [mapFreeVars, mapFreeVars_id]
-  | _, .iInf φs => by simp [mapFreeVars, mapFreeVars_id]
+  | _, .equal t₁ t₂ => by simp only [mapFreeVars, Sum.map_id_id, Term.relabel_id]
+  | _, .rel R ts => by simp only [mapFreeVars, Sum.map_id_id, Term.relabel_id]
+  | _, .imp φ ψ => by simp only [mapFreeVars, mapFreeVars_id φ, mapFreeVars_id ψ]
+  | _, .all φ => by simp only [mapFreeVars, mapFreeVars_id φ]
+  | _, .iSup φs => by simp only [mapFreeVars, mapFreeVars_id]
+  | _, .iInf φs => by simp only [mapFreeVars, mapFreeVars_id]
 
 private theorem sum_elim_subst_tf {M : Type*} [L.Structure M]
     (tf : α → L.Term β) (v : β → M) (xs : Fin n → M) :
@@ -1378,8 +1379,8 @@ private theorem sum_elim_subst_tf {M : Type*} [L.Structure M]
     Sum.elim (fun a => (tf a).realize v) xs := by
   funext x
   rcases x with a | j
-  · simp [Term.realize_relabel, Sum.elim_comp_inl]
-  · simp
+  · simp only [Sum.elim_inl, Function.comp_apply, Term.realize_relabel, Sum.elim_comp_inl]
+  · simp only [Sum.elim_inr, Function.comp_apply, Term.realize_var]
 
 /-- Realization commutes with free variable substitution.
 
@@ -1389,7 +1390,7 @@ theorem realize_subst {M : Type*} [L.Structure M]
     (tf : α → L.Term β) (φ : L.BoundedFormulaω α n) (v : β → M) (xs : Fin n → M) :
     (φ.subst tf).Realize v xs ↔ φ.Realize (fun a => (tf a).realize v) xs := by
   induction φ with
-  | falsum => simp [subst, Realize]
+  | falsum => simp only [Realize, subst, BoundedFormulaInf.realize_falsum]
   | equal t₁ t₂ =>
     simp only [subst, realize_equal, Term.realize_subst, sum_elim_subst_tf]
   | rel R ts =>
@@ -1444,13 +1445,14 @@ the last element of `Fin (n+1)` into `Fin n ⊕ Fin 1`. -/
 theorem insertLastBound_eq_finSumFinEquiv_symm (n : ℕ) :
     (insertLastBound : Fin (n + 1) → Fin n ⊕ Fin 1) = finSumFinEquiv.symm := by
   funext ⟨i, hi⟩
-  simp [insertLastBound, finSumFinEquiv, Fin.addCases, Fin.castAdd, Fin.natAdd]
+  simp only [insertLastBound, isValue, finSumFinEquiv, castAdd, addCases, natAdd, val_subNat,
+      val_cast, eq_rec_constant, Equiv.symm_mk, Equiv.coe_fn_mk, castLT_mk, cast_mk, subNat_mk]
   split
-  · simp
+  · simp only
   · next h =>
     push Not at h
     have : i = n := Nat.le_antisymm (Nat.lt_succ_iff.mp hi) h
-    subst this; simp
+    subst this; simp only [isValue, tsub_self, zero_eta]
 
 /-- The composition `(Sum.elim Empty.elim Sum.inl) ∘ (relabelAux Sum.inr k)` maps
 `Fin n ⊕ Fin k` to `Fin (n+k) ⊕ Fin 0` via `Sum.inl ∘ finSumFinEquiv`. -/
@@ -1460,8 +1462,10 @@ private theorem term_roundtrip_comp (n k : ℕ) :
     (Sum.inl ∘ finSumFinEquiv : Fin n ⊕ Fin k → Fin (n+k) ⊕ Fin 0) := by
   funext x
   rcases x with ⟨i, hi⟩ | ⟨j, hj⟩
-  · simp [relabelAux, Equiv.sumAssoc, finSumFinEquiv, Fin.castAdd]
-  · simp [relabelAux, Equiv.sumAssoc, finSumFinEquiv, Fin.castAdd]
+  · simp only [relabelAux, finSumFinEquiv, castAdd, Equiv.coe_fn_mk, Equiv.sumAssoc,
+      Function.comp_apply, Sum.map_inl, Sum.elim_inl, Sum.elim_inr, Sum.map_inr, castLE_mk]
+  · simp only [relabelAux, finSumFinEquiv, castAdd, Equiv.coe_fn_mk, Equiv.sumAssoc,
+      Function.comp_apply, Sum.map_inr, id_eq, Sum.elim_inr, natAdd_mk]
 
 private theorem term_roundtrip_full (n k : ℕ) (t : L.Term (Fin n ⊕ Fin k)) :
     ((t.relabel (relabelAux (Sum.inr : Fin n → Empty ⊕ Fin n) k)).relabel
@@ -1507,19 +1511,22 @@ private theorem term_roundtrip_full (n k : ℕ) (t : L.Term (Fin n ⊕ Fin k)) :
 private lemma relabelAux_inl_inl'.{w} {α' β' : Type w} {n' : ℕ} (g : α' → β' ⊕ Fin n') (k : ℕ)
     (a : α') (b : β') (hg : g a = Sum.inl b) :
     relabelAux g k (Sum.inl a) = Sum.inl b := by
-  simp [relabelAux, hg, Function.comp, Equiv.sumAssoc]
+  simp only [relabelAux, Function.comp, Equiv.sumAssoc, Sum.map_inl, hg, Equiv.coe_fn_mk,
+      Sum.elim_inl, id_eq]
 
 -- Helper: relabelAux applied to Sum.inl where g returns Sum.inr
 private lemma relabelAux_inl_inr'.{w} {α' β' : Type w} {n' : ℕ} (g : α' → β' ⊕ Fin n') (k : ℕ)
     (a : α') (c : Fin n') (hg : g a = Sum.inr c) :
     relabelAux g k (Sum.inl a) = Sum.inr (Fin.castAdd k c) := by
-  simp [relabelAux, hg, Function.comp, Equiv.sumAssoc, finSumFinEquiv, Sum.elim, Fin.castAdd]
+  simp only [relabelAux, Function.comp, finSumFinEquiv, castAdd, Equiv.coe_fn_mk, Equiv.sumAssoc,
+      Sum.map_inl, hg, Sum.elim, Sum.map_inr]
 
 -- Helper: relabelAux applied to Sum.inr
 private lemma relabelAux_inr'.{w} {α' β' : Type w} {n' : ℕ} (g : α' → β' ⊕ Fin n') (k : ℕ)
     (j : Fin k) :
     relabelAux g k (Sum.inr j) = Sum.inr (Fin.natAdd n' j) := by
-  simp [relabelAux, Function.comp, Equiv.sumAssoc, finSumFinEquiv, Sum.elim, Fin.natAdd]
+  simp only [relabelAux, Function.comp, finSumFinEquiv, Equiv.coe_fn_mk, Equiv.sumAssoc,
+      Sum.map_inr, id_eq, Sum.elim, natAdd]
 
 private theorem relabelAux_insertLastBound_finSumFinEquiv (n k l : ℕ) (x : Fin (n+k+1) ⊕ Fin l) :
     relabelAux (fun i => finSumFinEquiv.symm i : Fin (n+k) → Fin n ⊕ Fin k) (1+l)
@@ -1553,7 +1560,8 @@ private theorem relabelAux_insertLastBound_finSumFinEquiv (n k l : ℕ) (x : Fin
         · -- Both sides are inr. Use dsimp to definitionally reduce, then simp + omega.
           rw [Fin.val_castLT] at h2
           simp only [Fin.subNat]
-          simp [Sum.elim, Fin.castLT]
+          simp only [castLT_mk, cast_mk, castLT, eq_rec_constant, Equiv.sumAssoc_apply_inl_inr,
+              Sum.map_inr, Sum.elim, castLE_mk]
     · -- i ≥ n+k (i.e., i = n+k)
       push Not at h1
       have h_eq : i = n + k := Nat.le_antisymm (by omega) h1
@@ -1561,8 +1569,10 @@ private theorem relabelAux_insertLastBound_finSumFinEquiv (n k l : ℕ) (x : Fin
       split <;> rename_i h2
       · exfalso; omega
       · simp only [Fin.subNat]
-        simp [Sum.elim, Fin.castLT]
-        ext; simp [Fin.val_natAdd, Fin.val_castLE]
+        simp only [castLT, val_cast, eq_rec_constant, cast_mk, tsub_self, zero_eta, isValue,
+            Equiv.sumAssoc_apply_inl_inr, Sum.map_inr, Sum.elim, id_eq, Equiv.sumAssoc_apply_inr,
+            add_tsub_cancel_left, castLE_mk, Sum.inr.injEq]
+        ext; simp only [isValue, val_natAdd, val_castLE, val_eq_zero, add_zero]
   · -- Bound variable j
     simp only [relabelAux, Function.comp_apply, Sum.map_inr,
       Equiv.sumAssoc_apply_inr, Sum.elim_inr, id_eq, Fin.castLE, Fin.natAdd,
@@ -1747,7 +1757,7 @@ theorem LHom.onTerm_relabel {L' : Language.{u, v}} (g : L →ᴸ L')
     {γ δ : Type*} (f : γ → δ) (t : L.Term γ) :
     g.onTerm (t.relabel f) = (g.onTerm t).relabel f := by
   induction t with
-  | var => simp [Term.relabel, LHom.onTerm]
+  | var => simp only [Term.relabel, LHom.onTerm]
   | func fn ts ih =>
     simp only [Term.relabel, LHom.onTerm]
     congr 1; funext i; exact ih i
@@ -1757,7 +1767,7 @@ theorem LHom.onTerm_subst {L' : Language.{u, v}} (g : L →ᴸ L')
     {γ δ : Type*} (tf : γ → L.Term δ) (t : L.Term γ) :
     g.onTerm (t.subst tf) = (g.onTerm t).subst (fun a => g.onTerm (tf a)) := by
   induction t with
-  | var => simp [Term.subst, LHom.onTerm]
+  | var => simp only [Term.subst, LHom.onTerm]
   | func fn ts ih =>
     simp only [Term.subst, LHom.onTerm]
     congr 1; funext i; exact ih i
@@ -1813,8 +1823,8 @@ theorem mapLanguage_subst {L' : Language.{u, v}} (g : L →ᴸ L')
     congr 1; funext i
     rw [LHom.onTerm_subst]
     congr 1; funext x; cases x with
-    | inl a => simp [LHom.onTerm_relabel]
-    | inr j => simp [LHom.onTerm]
+    | inl a => simp only [Sum.elim_inl, Function.comp_apply, LHom.onTerm_relabel]
+    | inr j => simp only [Sum.elim_inr, Function.comp_apply, LHom.onTerm]
   | imp _ _ ih₁ ih₂ => simp only [subst, mapLanguage, ih₁, ih₂]
   | all _ ih => simp only [subst, mapLanguage, ih]
   | iSup _ ih => simp only [subst, mapLanguage]; congr 1; funext i; exact ih i
@@ -2234,7 +2244,7 @@ private theorem term_realize_openBounds {M : Type*} [L.Structure M]
   congr 1
   funext x; rcases x with e | i
   · exact Empty.elim e
-  · simp [Sum.elim, Function.comp]
+  · simp only [Function.comp, Sum.elim]
 
 /-- Helper: `snoc Fin.elim0 x` evaluated at `0 : Fin 1` gives `x`. -/
 lemma snoc_elim0_zero_eq {M : Type*} (x : M) :
@@ -2388,7 +2398,7 @@ abbrev IsExistential {n : ℕ} (φ : L.BoundedFormulaω α n) : Prop := universa
     universalSigned s φ.not ↔ universalSigned (!s) φ := by
   show universalSigned (!s) φ ∧ universalSigned s
     (BoundedFormulaω.falsum : L.BoundedFormulaω α n) ↔ _
-  simp
+  simp only [universalSigned_falsum, and_true]
 
 theorem isUniversal_imp {n : ℕ} (φ ψ : L.BoundedFormulaω α n) :
     IsUniversal (φ.imp ψ) ↔ IsExistential φ ∧ IsUniversal ψ := Iff.rfl
@@ -2403,10 +2413,11 @@ theorem isExistential_not {n : ℕ} (φ : L.BoundedFormulaω α n) :
     IsExistential φ.not ↔ IsUniversal φ := universalSigned_not false φ
 
 theorem isUniversal_all {n : ℕ} (φ : L.BoundedFormulaω α (n + 1)) :
-    IsUniversal φ.all ↔ IsUniversal φ := by simp
+    IsUniversal φ.all ↔ IsUniversal φ := by simp only [universalSigned_all, true_and]
 
 theorem not_isExistential_all {n : ℕ} (φ : L.BoundedFormulaω α (n + 1)) :
-    ¬ IsExistential φ.all := by simp
+    ¬ IsExistential φ.all := by simp only [universalSigned_all, Bool.false_eq_true, false_and,
+        not_false_eq_true]
 
 /-- Dually to `not_isExistential_all`: an existential quantifier is a *negative* `all`, so `∃x φ` is
 existential exactly when `φ` is, and never universal (unless it is vacuous, which this syntax does
@@ -2414,12 +2425,13 @@ not distinguish). -/
 theorem isExistential_ex {n : ℕ} (φ : L.BoundedFormulaω α (n + 1)) :
     IsExistential φ.ex ↔ IsExistential φ := by
   show universalSigned false (φ.not.all).not ↔ _
-  simp
+  simp only [universalSigned_not, Bool.not_false, universalSigned_all, Bool.not_true, true_and]
 
 theorem not_isUniversal_ex {n : ℕ} (φ : L.BoundedFormulaω α (n + 1)) :
     ¬ IsUniversal φ.ex := by
   show ¬ universalSigned true (φ.not.all).not
-  simp
+  simp only [universalSigned_not, Bool.not_true, universalSigned_all, Bool.false_eq_true,
+      Bool.not_false, false_and, not_false_eq_true]
 
 /-! ## The derived connectives -/
 
@@ -2429,12 +2441,12 @@ theorem not_isUniversal_ex {n : ℕ} (φ : L.BoundedFormulaω α (n + 1)) :
 @[simp] theorem universalSigned_and {n : ℕ} (s : Bool) (φ ψ : L.BoundedFormulaω α n) :
     universalSigned s (φ.and ψ) ↔ universalSigned s φ ∧ universalSigned s ψ := by
   show universalSigned s ((φ.imp ψ.not).not) ↔ _
-  simp
+  simp only [universalSigned_not, universalSigned_imp, Bool.not_not]
 
 @[simp] theorem universalSigned_or {n : ℕ} (s : Bool) (φ ψ : L.BoundedFormulaω α n) :
     universalSigned s (φ.or ψ) ↔ universalSigned s φ ∧ universalSigned s ψ := by
   show universalSigned s (φ.not.imp ψ) ↔ _
-  simp
+  simp only [universalSigned_imp, universalSigned_not, Bool.not_not]
 
 theorem universalSigned_einf {ι : Type*} [Encodable ι] {n : ℕ} (s : Bool)
     (φs : ι → L.BoundedFormulaω α n) (h : ∀ i, universalSigned s (φs i)) :
@@ -2684,7 +2696,8 @@ theorem qrank_top : (⊤ : L.BoundedFormulaω α n).qrank = 0 := by
 /-- Negation preserves quantifier rank. -/
 @[simp]
 theorem qrank_not (φ : L.BoundedFormulaω α n) : φ.not.qrank = φ.qrank := by
-  simp [BoundedFormulaInf.not]
+  simp only [BoundedFormulaInf.not, BoundedFormulaInf.qrank_imp, BoundedFormulaInf.qrank_falsum,
+      zero_le, sup_of_le_left]
 
 /-- Conjunction takes max of ranks. -/
 theorem qrank_and (φ ψ : L.BoundedFormulaω α n) :
@@ -2725,13 +2738,13 @@ theorem qrank_einf {ι : Type*} [Encodable ι] (φs : ι → L.BoundedFormulaω 
   apply le_antisymm
   · apply Ordinal.iSup_le; intro k
     match h : Encodable.decode (α := ι) k with
-    | none => simp
+    | none => simp only [BoundedFormulaInf.qrank_top, zero_le]
     | some i => exact Ordinal.le_iSup _ i
   · apply Ordinal.iSup_le; intro i
     refine le_trans ?_ (Ordinal.le_iSup
       (fun k : ℕ => (match Encodable.decode (α := ι) k with
         | some i => φs i | none => ⊤).qrank) (Encodable.encode i))
-    simp [Encodable.encodek]
+    simp only [Encodable.encodek, Std.le_refl]
 
 /-- The quantifier rank of esup is the sup of the family's ranks. -/
 theorem qrank_esup {ι : Type*} [Encodable ι] (φs : ι → L.BoundedFormulaω α n) :
@@ -2741,13 +2754,13 @@ theorem qrank_esup {ι : Type*} [Encodable ι] (φs : ι → L.BoundedFormulaω 
   apply le_antisymm
   · apply Ordinal.iSup_le; intro k
     match h : Encodable.decode (α := ι) k with
-    | none => simp
+    | none => simp only [BoundedFormulaInf.qrank_bot, zero_le]
     | some i => exact Ordinal.le_iSup _ i
   · apply Ordinal.iSup_le; intro i
     refine le_trans ?_ (Ordinal.le_iSup
       (fun k : ℕ => (match Encodable.decode (α := ι) k with
         | some i => φs i | none => ⊥).qrank) (Encodable.encode i))
-    simp [Encodable.encodek]
+    simp only [Encodable.encodek, Std.le_refl]
 
 /-- `castLE` preserves quantifier rank. -/
 theorem qrank_castLE {m n : ℕ} (h : m ≤ n) (φ : L.BoundedFormulaω α m) :

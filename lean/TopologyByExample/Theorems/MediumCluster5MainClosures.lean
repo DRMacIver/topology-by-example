@@ -53,7 +53,7 @@ namespace TopologyByExample.MediumCluster5MainClosures
 
 /-- `unitInterval.symm` (`σ`) is injective. -/
 private theorem unitInterval_symm_injective : Injective (unitInterval.symm) := fun a b h ↦ by
-  simpa using congrArg unitInterval.symm h
+  simpa only [unitInterval.symm_symm] using congrArg unitInterval.symm h
 
 /-- Convex combination of two real numbers strictly less than `c` is strictly less than `c`. -/
 private theorem convex_lt {a b c t : ℝ} (ha : a < c) (hb : b < c) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
@@ -161,12 +161,12 @@ theorem injective_path_trans {X : Type*} [TopologicalSpace X]
   by_cases hs : (s : ℝ) ≤ 2⁻¹ <;> by_cases ht : (t : ℝ) ≤ 2⁻¹
   · have h1 : p ⟨2 * (s : ℝ), by constructor <;> linarith [s.property.1]⟩ =
         p ⟨2 * (t : ℝ), by constructor <;> linarith [t.property.1]⟩ := by
-      simpa [Path.trans_apply, hs, ht] using hst
+      simpa only [Path.trans_apply, one_div, hs, ↓reduceDIte, ht] using hst
     have h2 := congrArg Subtype.val (hp h1)
     exact Subtype.ext (by dsimp at h2; linarith)
   · have h1 : p ⟨2 * (s : ℝ), by constructor <;> linarith [s.property.1]⟩ =
         q ⟨2 * (t : ℝ) - 1, by constructor <;> linarith [t.property.2]⟩ := by
-      simpa [Path.trans_apply, hs, ht] using hst
+      simpa only [Path.trans_apply, one_div, hs, ↓reduceDIte, ht] using hst
     obtain ⟨hs1, ht0⟩ := hmeet _ _ h1
     have h1' := congrArg Subtype.val hs1
     have h2' := congrArg Subtype.val ht0
@@ -174,7 +174,7 @@ theorem injective_path_trans {X : Type*} [TopologicalSpace X]
     exact Subtype.ext (by linarith)
   · have h1 : p ⟨2 * (t : ℝ), by constructor <;> linarith [t.property.1]⟩ =
         q ⟨2 * (s : ℝ) - 1, by constructor <;> linarith [s.property.2]⟩ := by
-      simpa [Path.trans_apply, hs, ht] using hst.symm
+      simpa only [Path.trans_apply, one_div, ht, ↓reduceDIte, hs] using hst.symm
     obtain ⟨ht1, hs0⟩ := hmeet _ _ h1
     have h1' := congrArg Subtype.val ht1
     have h2' := congrArg Subtype.val hs0
@@ -182,7 +182,7 @@ theorem injective_path_trans {X : Type*} [TopologicalSpace X]
     exact Subtype.ext (by linarith)
   · have h1 : q ⟨2 * (s : ℝ) - 1, by constructor <;> linarith [s.property.2]⟩ =
         q ⟨2 * (t : ℝ) - 1, by constructor <;> linarith [t.property.2]⟩ := by
-      simpa [Path.trans_apply, hs, ht] using hst
+      simpa only [Path.trans_apply, one_div, hs, ↓reduceDIte, ht] using hst
     have h2 := congrArg Subtype.val (hq h1)
     exact Subtype.ext (by dsimp at h2; linarith)
 
@@ -943,9 +943,9 @@ theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSp
          by nlinarith [t.property.1, t.property.2, (g₁ s).property.2, (g₂ s).property.2]⟩⟩,
         fun s hs ↦ by
         have h1 : |(g₁ s : ℝ) - (f s : ℝ)| < ε s hs := by
-          simpa [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hg₁ s hs
+          simpa only [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hg₁ s hs
         have h2 : |(g₂ s : ℝ) - (f s : ℝ)| < ε s hs := by
-          simpa [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hg₂ s hs
+          simpa only [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hg₂ s hs
         rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
         dsimp
         have hEq : (1 - (t : ℝ)) * (g₁ s : ℝ) + (t : ℝ) * (g₂ s : ℝ) - (f s : ℝ) =
@@ -991,7 +991,7 @@ theorem not_hasCountableDispersionSet :
       continuous_pi fun s ↦ by
         by_cases hs : s = ∅
         · simp only [hs, ↓reduceIte]; exact continuous_id
-        · simpa [hs] using continuous_const
+        · simpa only [hs, ↓reduceIte] using continuous_const
     exact isPreconnected_univ.image _ hcont.continuousOn
   · intro r
     refine ⟨_, ⟨(0 : I), mem_univ _, rfl⟩, _, ⟨(1 : I), mem_univ _, rfl⟩, fun h ↦ ?_⟩
@@ -1130,7 +1130,8 @@ private theorem locallyInjectivelyPathConnected_some (p : CompactSupercontinuumS
   have hVo : IsOpen V := by
     have heq : V = ((↑) : CompactSupercontinuumStar.Base → CompactSupercontinuumStar.Space) ''
         (({r} : Set (WithDiscreteTopology (Set ℝ))) ×ˢ Metric.ball u ε) := by
-      ext w; simp [V]
+      ext w; simp only [mem_image, Metric.mem_ball, Subtype.exists, mem_Ico, mem_prod,
+          mem_singleton_iff, Prod.exists, ↓existsAndEq, true_and, V]
     rw [heq]
     exact OnePoint.isOpenEmbedding_coe.isOpenMap _
       ((isOpen_discrete {r}).prod Metric.isOpen_ball)
@@ -1158,9 +1159,9 @@ private theorem locallyInjectivelyPathConnected_some (p : CompactSupercontinuumS
                · have hlt : (s : ℝ) < 1 := lt_of_le_of_ne s.property.2 hs1
                  nlinarith [s.property.1, u₁.property.2, u₂.property.2]⟩⟩, by
             have h1 : |(u₁ : ℝ) - (u : ℝ)| < ε := by
-              simpa [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hu₁
+              simpa only [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hu₁
             have h2 : |(u₂ : ℝ) - (u : ℝ)| < ε := by
-              simpa [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hu₂
+              simpa only [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hu₂
             rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
             dsimp
             have hEq : (1 - (s : ℝ)) * (u₁ : ℝ) + (s : ℝ) * (u₂ : ℝ) - (u : ℝ) =
@@ -1223,7 +1224,8 @@ theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSp
       rw [OnePoint.isOpen_iff_of_mem (mem_insert ∞ _)]
       have hpre : (((↑) : CompactSupercontinuumStar.Base → _) ⁻¹' V) = K'ᶜ := by
         ext p
-        simp [V]
+        simp only [mem_preimage, mem_insert_iff, coe_ne_infty, mem_image, mem_compl_iff,
+            some_eq_iff, exists_eq_right, false_or, V]
       rw [hpre, compl_compl]
       exact ⟨hK'comp.isClosed, hK'comp⟩
     have hVU : V ⊆ U := by
@@ -1239,7 +1241,8 @@ theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSp
       · simp only [CompactSupercontinuumStar.radialPath, Path.coe_mk_mk, hs, dite_true]
         refine Or.inr ⟨_, fun hmem ↦ ?_, rfl⟩
         obtain ⟨r', hr'F, rfl, hle⟩ := mem_iUnion₂.1 hmem
-        have hle : (1 - (s : ℝ)) * (u : ℝ) + (s : ℝ) ≤ c r := by simpa using hle
+        have hle : (1 - (s : ℝ)) * (u : ℝ) + (s : ℝ) ≤ c r := by simpa only [
+            mem_ofPred_eq] using hle
         have hgt : c r < (u : ℝ) := by
           rcases hru with h | ⟨p, hp, hp_eq⟩
           · exact (OnePoint.coe_ne_infty _ h).elim
@@ -1312,7 +1315,7 @@ theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSp
                     by_contra hnot
                     exact hp (mem_biUnion hr'F ⟨rfl, not_lt.1 hnot⟩)
                 have hle' : (1 - (s : ℝ)) * (u₁ : ℝ) + (s : ℝ) * (u₂ : ℝ) ≤ c r₁ := by
-                  simpa using hle
+                  simpa only [mem_ofPred_eq] using hle
                 exact (convex_gt hgt1 hgt2 s.property.1 s.property.2).not_ge hle'⟩
               continuous_toFun := by
                 refine Continuous.subtype_mk (OnePoint.continuous_coe.comp
@@ -1502,7 +1505,7 @@ theorem continuous_selBump (S : Set ℕ) : Continuous (selBump S) := by
       rw [selBump_eq_ite]
       split_ifs
       · exact hs
-      · simpa using hε
+      · simpa only [dist_self, gt_iff_lt] using hε
 
 /-- Point `2n + 1/2` in `[0, ∞)`. -/
 def halfPt (n : ℕ) : Set.Ici (0 : ℝ) := ⟨2 * (n : ℝ) + 1 / 2, by change (0 : ℝ) ≤ _; positivity⟩
@@ -1884,7 +1887,7 @@ private theorem not_countable_freeUltrafilter_nat :
   have hbr_inf : ∀ f : ℕ → Bool, (branch f).Infinite := fun f ↦
     Set.infinite_range_of_injective fun m n h ↦ by
       have hlen := congrArg List.length (Encodable.encode_injective h)
-      simpa using hlen
+      simpa only [List.length_ofFn] using hlen
   let emb : (ℕ → Bool) → {u : Ultrafilter ℕ // (u : Filter ℕ) ≤ cofinite} := fun f ↦
     ⟨BetaHalfLineHelpers.freeUltrafilterOfInfinite (hbr_inf f),
      BetaHalfLineHelpers.freeUltrafilterOfInfinite_le_cofinite (hbr_inf f)⟩
@@ -1906,7 +1909,7 @@ private theorem not_countable_freeUltrafilter_nat :
       have hlist := Encodable.encode_injective hn
       have hmn : m = n := by
         have := congrArg List.length hlist
-        simpa using this.symm
+        simpa only [List.length_ofFn] using this.symm
       subst hmn
       refine ⟨m, ?_, rfl⟩
       change m < k + 1
@@ -2106,7 +2109,7 @@ private theorem exists_uncountable_disjoint_preconnected_betaHalfLine :
           have hle2 : Real.pi * ((t : ℝ) - 2 * (n : ℝ)) ≤ Real.pi / 2 := by
             nlinarith [Real.pi_pos]
           have := Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos]) hle2 hle
-          simpa [Real.sin_pi_div_six] using this
+          simpa only [one_div, ge_iff_le, Real.sin_pi_div_six] using this
         · have hsym : Real.sin (Real.pi * ((t : ℝ) - 2 * (n : ℝ))) =
               Real.sin (Real.pi - Real.pi * ((t : ℝ) - 2 * (n : ℝ))) := (Real.sin_pi_sub _).symm
           rw [hsym]
@@ -2115,7 +2118,7 @@ private theorem exists_uncountable_disjoint_preconnected_betaHalfLine :
           have hle2 : Real.pi - Real.pi * ((t : ℝ) - 2 * (n : ℝ)) ≤ Real.pi / 2 := by
             nlinarith [Real.pi_pos]
           have := Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos]) hle2 hle
-          simpa [Real.sin_pi_div_six] using this
+          simpa only [one_div, Real.sin_pi_sub, ge_iff_le, Real.sin_pi_div_six] using this
       have hle1 : Real.sin (Real.pi * (t : ℝ)) ≤ 1 := Real.sin_le_one _
       change (1 / 2 : ℝ) ≤ (Set.projIcc (0 : ℝ) 1 zero_le_one (Real.sin (Real.pi * (t : ℝ))) : ℝ)
       rw [Set.projIcc_of_mem zero_le_one ⟨by linarith, hle1⟩]
@@ -2389,7 +2392,8 @@ theorem not_locallyConnectedSpace :
       (isClosed_singleton.union isClosed_singleton).isOpen_compl
   have hU₀sat : BetaHalfLineIdentifiedPair.pointP ∈ U₀ ↔
       BetaHalfLineIdentifiedPair.pointQ ∈ U₀ := by
-    simp [U₀]
+    simp only [one_div, mem_inter_iff, mem_ofPred_eq, mem_compl_iff, mem_insert_iff,
+        mem_singleton_iff, true_or, not_true_eq_false, and_false, or_true, U₀]
   have hzU₀ : zpt ∈ U₀ := by
     refine ⟨?_, ?_⟩
     · change (1 / 2 : ℝ) < (Φ (z k) : ℝ); rw [hΦz]; norm_num
@@ -2929,7 +2933,8 @@ theorem ray_coherentSpace {X : Type*} [TopologicalSpace X] [CoherentSpace X] :
             change r.val < m.val at hrm
             exact (hm.2 r hrt).not_gt hrm
           · rw [Finset.not_nonempty_iff_eq_empty.1 hte] at ht
-            simpa using ht hr₀
+            simpa only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty,
+                mem_empty_iff_false] using ht hr₀
         let a := sInf (RayExtension.inr (X := X) ⁻¹' K)
         have haK : RayExtension.inr (X := X) a ∈ K := by
           by_contra hnot
@@ -2948,7 +2953,8 @@ theorem ray_coherentSpace {X : Type*} [TopologicalSpace X] [CoherentSpace X] :
             change r.val < m.val at hrm
             exact (hm.2 r hrt).not_gt hrm
           · rw [Finset.not_nonempty_iff_eq_empty.1 hte] at ht
-            simpa using ht hr₀
+            simpa only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty,
+                mem_empty_iff_false] using ht hr₀
         refine ⟨a, ?_⟩
         ext z
         cases z with
@@ -3132,7 +3138,8 @@ private theorem sierpinskiCircle_secondCountable : SecondCountableTopology Sierp
       · refine ⟨?_, fun _ ↦ Or.inr ⟨-1, h1U, rfl⟩⟩
         have hpre : SierpinskiCircle.of ⁻¹'
             insert SierpinskiCircle.dup (SierpinskiCircle.of '' U) = U := by
-          ext z; simp
+          ext z; simp only [mem_preimage, mem_insert_iff, reduceCtorEq, mem_image,
+              SierpinskiCircle.of.injEq, exists_eq_right, false_or]
         rw [hpre]
         exact hℬb.isOpen hUℬ
     · intro z W hzW hWo
@@ -3176,7 +3183,8 @@ private theorem sierpinskiCircle_locallyCompact : LocallyCompactSpace Sierpinski
       · refine ⟨?_, fun _ ↦ Or.inr ⟨-1, h1V, rfl⟩⟩
         have hpre : SierpinskiCircle.of ⁻¹'
             insert SierpinskiCircle.dup (SierpinskiCircle.of '' V) = V := by
-          ext c; simp
+          ext c; simp only [mem_preimage, mem_insert_iff, reduceCtorEq, mem_image,
+              SierpinskiCircle.of.injEq, exists_eq_right, false_or]
         rw [hpre]; exact hVo
       · exact insert_subset_insert (image_mono hVK)
     · rcases hw with rfl | ⟨c, hcK, rfl⟩
@@ -7139,7 +7147,8 @@ theorem firstCountableTopology : FirstCountableTopology SolomonVariant.Space := 
         rw [OnePoint.isOpen_iff_of_mem (Or.inl rfl)]
         refine ⟨isClosed_discrete _, ?_⟩
         have hcompl : (((↑) : ℕ → OnePoint ℕ) ⁻¹' B N)ᶜ = {k : ℕ | k < N} := by
-          ext k; simp [B]
+          ext k; simp only [mem_compl_iff, mem_preimage, mem_insert_iff, coe_ne_infty, mem_image,
+              mem_ofPred_eq, some_eq_iff, exists_eq_right, false_or, not_le, B]
         rw [hcompl]
         exact (finite_Iio N).isCompact
       have hB : (𝓝 (∞ : OnePoint ℕ)).HasBasis (fun _ : ℕ ↦ True) B := by
@@ -7765,7 +7774,7 @@ theorem not_metacompactSpace : ¬MetacompactSpace SolomonVariant.Space := by
       rintro ⟨_, h⟩; cases h
     rcases idx with a | ⟨⟩ | ⟨x, n⟩
     · have h1 : middle (d := Solomon.system) ⟨r, s⟩ ∈ basic a ∅ := by
-        simpa [cov, IsolatedLevels.proj_sample] using hmem
+        simpa only [mem_preimage, IsolatedLevels.proj_sample, cov] using hmem
       rcases h1 with h1 | ⟨_, _, h1⟩
       · have hEq : (⟨r, s⟩ : Solomon.Middle) = a := middle.inj h1
         exact hEq ▸ hsub
@@ -7785,7 +7794,7 @@ theorem not_metacompactSpace : ¬MetacompactSpace SolomonVariant.Space := by
         (middle (d := Solomon.system) ⟨r, s₁⟩) 0 ∈ cov (Sum.inl ⟨r, s₂⟩) :=
       hiv_sub s₂ (hEq ▸ hiv s₁)
     have h1 : middle (d := Solomon.system) ⟨r, s₁⟩ ∈ basic (d := Solomon.system) ⟨r, s₂⟩ ∅ := by
-      simpa [cov, IsolatedLevels.proj_sample] using hmem
+      simpa only [mem_preimage, IsolatedLevels.proj_sample, cov] using hmem
     rcases h1 with h1 | ⟨_, _, h1⟩
     · have h2 := middle.inj h1
       exact (Sigma.mk.inj_iff.1 h2).2 |> eq_of_heq

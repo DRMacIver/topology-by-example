@@ -129,7 +129,8 @@ private theorem approximate {b : ℕ → H} (hb : Orthonormal ℂ b)
   let d := fun z w => (∑ x : F, dist ((k z)⁻¹ (p x)) ((k w)⁻¹ (p x)) ^ 2) / δ ^ 2
   have h₁ (z) : Continuous (fun w => d w z) :=
     (continuous_finsetSum _ fun x _ => hcont (p x) z).div_const _
-  have h₂ (z) : d z z = 0 := by simp [d]
+  have h₂ (z) : d z z = 0 := by simp only [Finset.univ_eq_attach, dist_self, ne_eq,
+      OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, Finset.sum_const_zero, zero_div, d]
   have h₃ (z w) : 0 ≤ d z w := by unfold d; positivity
   have h₄ z i v w (hvw : ∀ j, j ≠ i → v j = w j) : d v z ≤ d w z + M / n := by
     have ht := Finset.sum_le_sum (s := Finset.univ) fun (x : F) _ => hcost (p x) z i v w hvw
@@ -182,7 +183,8 @@ theorem fixed_of_approximate {G : Type} (act : G → X → X)
       obtain ⟨x, hx⟩ := h (s.image Prod.fst) i.2.val i.2.property
       exact ⟨x, mem_univ _, mem_iInter₂.mpr fun j hj =>
         (hx j.1 (Finset.mem_image_of_mem _ hj)).le.trans (hi _ hj)⟩
-    · simp [Finset.not_nonempty_iff_eq_empty.mp hs]
+    · simp only [Finset.not_nonempty_iff_eq_empty.mp hs, Finset.notMem_empty, iInter_of_empty,
+        iInter_univ, Std.le_refl, inf_of_le_left, univ_nonempty]
   obtain ⟨x, _, hx⟩ := isCompact_univ.inter_iInter_nonempty C hC hfin
   refine ⟨x, fun g => ?_⟩
   by_contra hg
@@ -396,7 +398,8 @@ private theorem ortho_basis {D : Submodule ℂ H} (b : HilbertBasis ℕ ℂ D) {
   apply h'.unique
   convert hasSum_zero (β := ℕ) (α := ℂ) using 1
   ext i
-  simp [f, hx]
+  simp only [Submodule.coe_subtypeₗᵢ, Submodule.coe_subtype, Function.comp_apply, SetLike.val_smul,
+      map_smul, coe_innerSL_apply, hx, smul_eq_mul, mul_zero, f]
 
 omit [TopologicalSpace.SeparableSpace H] [CompleteSpace H] in
 private theorem room_of_subseq {A : Submodule ℂ H} {x : ℕ → H} (hm : ∀ i, x i ∈ A)
@@ -702,7 +705,8 @@ theorem not_hasKirchbergProperty :
   have hab : ∀ i j, a i * b j = b j * a i := by
     intro i j
     ext n
-    simp [a, b, Equiv.permCongr_apply, mul_assoc]
+    simp only [Perm.coe_mul, Function.comp_apply, permCongr_apply, coe_mulRight, symm_apply_apply,
+        coe_mulLeft, mul_assoc, a, b]
   -- The prescription set.
   let P : List paritySwapGroup :=
     [1, ga, gb, gc, ga⁻¹ * 1, ga⁻¹ * (ga⁻¹ * 1), gb⁻¹ * (ga⁻¹ * (ga⁻¹ * 1)),
@@ -970,7 +974,10 @@ theorem exists_sphereSum_eq (q : E) :
   · have hq' : ‖q‖ ≠ 0 := norm_ne_zero_iff.2 hq
     refine ⟨ExpL1Group.equiv (Finsupp.single ⟨‖q‖⁻¹ • q, by
       simp [norm_smul, hq']⟩ ‖q‖), ?_, by rw [l1_single, abs_norm]⟩
-    simp [sphereSum, smul_smul, hq']
+    simp only [sphereSum, AddMonoidHom.coe_comp, LinearMap.toAddMonoidHom_coe,
+        LinearEquiv.coe_toLinearMap, comp_apply, LinearEquiv.symm_apply_apply,
+        Finsupp.linearCombination_single, smul_smul, ne_eq, hq', not_false_eq_true,
+        mul_inv_cancel₀, one_smul]
 
 theorem surjective_sphereSum : Surjective (sphereSum E) :=
   fun q => (exists_sphereSum_eq q).imp fun _ h => h.1
@@ -1096,7 +1103,8 @@ private theorem trivRep_apply (p : ChuQuasiDual G) : (p.val 1 trivRep).val 0 0 =
   have hn : (p.val 1 trivRep).val 0 0 ≠ 0 := by
     intro he
     have hu := (p.val 1 trivRep).property 0 0
-    simp [he] at hu
+    simp only [Finset.univ_unique, Fin.default_eq_zero, Fin.isValue, RCLike.star_def,
+        Finset.sum_singleton, he, map_zero, mul_zero, ↓reduceIte, zero_ne_one] at hu
   exact mul_left_cancel₀ hn (ht.symm.trans (mul_one _).symm)
 
 private def pad (A : Sq n) : Sq (n + 1) :=
@@ -1196,7 +1204,9 @@ private theorem det_of_exchange (A : Sq 2)
     (h : matMul (squarePlusOne A) exchange.val = matMul exchange.val (squarePlusOne A)) :
     A 0 0 * A 1 1 - A 0 1 * A 1 0 = 1 := by
   have h' := congrFun (congrFun h 1) 4
-  simp [matMul, Fin.sum_univ_five, squarePlusOne, exchange] at h'
+  simp only [matMul, squarePlusOne, Fin.isValue, Matrix.cons_val', Matrix.cons_val_fin_one,
+      Matrix.cons_val_one, Matrix.cons_val_zero, RCLike.star_def, exchange, one_div,
+      Matrix.cons_val, Fin.sum_univ_five, mul_zero, zero_add, mul_neg, add_zero, mul_one] at h'
   apply mul_right_cancel₀ phase_ne_zero
   linear_combination h'
 
@@ -1299,7 +1309,7 @@ private lemma pushAway_avoids_ray (u : ThreeSphere) (t : ℝ) (x : ThreeSphere)
 
 private lemma pushAway_ne_zero (u : ThreeSphere) (t : ℝ) (x : ThreeSphere) :
     pushAway u t x ≠ 0 := by
-  simpa using pushAway_avoids_ray u t x (le_refl (0 : ℝ))
+  simpa only [ne_eq, zero_smul] using pushAway_avoids_ray u t x (le_refl (0 : ℝ))
 
 /-- Normalize the displaced point back to the unit sphere. -/
 private def deform (u : ThreeSphere) (t : ℝ) (x : ThreeSphere) : ThreeSphere :=
@@ -1326,7 +1336,7 @@ private lemma null_of_omits (f : C(ThreeSphere, ThreeSphere)) (u : ThreeSphere)
   have := CWManifolds.threeSphere_pathConnectedSpace
   let p := PathConnectedSpace.somePath (-u) (1 : ThreeSphere)
   refine (homotopic_of_ne_neg f (ContinuousMap.const _ (-u)) (fun x ↦ ?_)).trans ?_
-  · simpa using hf x
+  · simpa only [ContinuousMap.const_apply, neg_neg, ne_eq] using hf x
   · exact ⟨{
       toFun := fun z ↦ p z.1
       continuous_toFun := p.continuous.comp continuous_fst
@@ -1371,7 +1381,9 @@ private lemma quotient_near_one (p : ThreeSphere × ℝ) (hp : 0 < p.2)
     ∀ᶠ q in 𝓝 p, ∀ x, ((moving p)⁻¹ * moving q).toMap x ∈ W := by
   have hc := isCompact_univ (X := ThreeSphere)
   suffices ∀ᶠ q in 𝓝 p, ∀ x ∈ (univ : Set ThreeSphere),
-      ((moving p)⁻¹ * moving q).toMap x ∈ W by simpa using this
+      ((moving p)⁻¹ * moving q).toMap x ∈ W by simpa only [G.toMap_mul, G.toMap_inv,
+          ContinuousMap.mul_apply, ContinuousMap.inv_apply, Subtype.forall, mem_sphere_iff_norm,
+          sub_zero, mem_univ, forall_const] using this
   apply hc.eventually_forall_of_forall_eventually
   intro x _
   have hf : ContinuousAt (fun z : (ThreeSphere × ℝ) × ThreeSphere ↦
@@ -1379,7 +1391,7 @@ private lemma quotient_near_one (p : ThreeSphere × ℝ) (hp : 0 < p.2)
     ((moving p).toMap.continuous.comp continuous_snd).continuousAt.inv.mul
       (moving_continuousAt p hp x)
   apply hf.preimage_mem_nhds
-  simpa using hW
+  simpa only [inv_mul_cancel, G.toMap_one, ContinuousMap.one_apply] using hW
 
 /-- The closed ball remains inside the chosen open neighborhood for nearby parameters. -/
 private lemma nearby_balls (p : ThreeSphere × ℝ) {U : Set ThreeSphere} (hU : IsOpen U)
@@ -1421,7 +1433,7 @@ private lemma nearby_value (π : FinUnitaryRep G n) (p : ThreeSphere × ℝ)
   have hm : π.val (moving p * ((moving p)⁻¹ * moving q)) = π.val (moving p * 1) := by
     apply Subtype.ext
     rw [π.property.2, he, π.property.2]
-  simpa using hm
+  simpa only [RCLike.star_def, mul_inv_cancel_left, mul_one] using hm
 
 /-- The admissible radii form an interval because shrinking a ball preserves admissibility. -/
 private lemma same_center (π : FinUnitaryRep G n) (u : ThreeSphere)
@@ -1950,7 +1962,7 @@ theorem isBoundedGroup : IsBoundedGroup IntervalGroup := by
       push_cast
       linarith
   have htN : t N = 1 := Subtype.ext (by simp [t, div_self hNpos.ne'])
-  simpa [htN, chain_one] using key N
+  simpa only [ge_iff_le, htN, chain_one, inv_inv] using key N
 
 /-! ### Failure of functional balance -/
 
@@ -2513,7 +2525,7 @@ theorem exists_mem_nhds_shuffle_of_isReflexivelyRep {G : Type} [Group G] [Topolo
     obtain ⟨I, hI, t, ht, hIt⟩ := hW'
     have hball : ∀ᶠ η in 𝓝[>] (0 : ℝ), ∀ v ∈ I, Metric.ball v η ⊆ t v := by
       refine (hI.eventually_all).2 fun v _ => ?_
-      have htv : t v ∈ 𝓝 v := by simpa [hone] using ht v
+      have htv : t v ∈ 𝓝 v := by simpa only [hone] using ht v
       obtain ⟨r, hr, hrt⟩ := Metric.mem_nhds_iff.1 htv
       filter_upwards [Ioo_mem_nhdsGT hr] with η hη
       exact (Metric.ball_subset_ball hη.2.le).trans hrt
@@ -2529,7 +2541,8 @@ theorem wordProd_append {M : Type*} [Monoid M] (w₁ w₂ : List (ℕ → M)) (n
   | nil => simp only [List.nil_append, wordProd_nil, List.length_nil, List.drop_zero, one_mul]
   | cons s w ih =>
     cases ns with
-    | nil => simp [wordProd]
+    | nil => simp only [wordProd, List.cons_append, List.zipWith_nil_right, List.prod_nil,
+        List.length_cons, List.drop_nil, mul_one]
     | cons n ns => simp only [List.cons_append, wordProd_cons_cons, ih, List.length_cons,
         List.drop_succ_cons, mul_assoc]
 
@@ -2547,7 +2560,7 @@ theorem not_isReflexivelyRep_of_continuousMap {G : Type} [Group G] [TopologicalS
   have hι1 : ι 1 = 0 := by
     have := hmul 1 1
     rw [mul_one] at this
-    simpa using this
+    simpa only [left_eq_add] using this
   have hιinv : ∀ x, ι x⁻¹ = -ι x := fun x => by
     have := hmul x⁻¹ x
     rw [inv_mul_cancel, hι1] at this
@@ -2620,12 +2633,16 @@ theorem not_isReflexivelyRep_of_continuousMap {G : Type} [Group G] [TopologicalS
         ((ms.take j).map g).sum := by
     intro s g x hs j
     induction j with
-    | zero => intro ms; simp [hι1]
+    | zero => intro ms; simp only [List.replicate_zero, wordProd_nil, hι1,
+        ContinuousMap.zero_apply, List.take_zero, List.map_nil, List.sum_nil]
     | succ j ih =>
       intro ms
       cases ms with
-      | nil => simp [wordProd, hι1]
-      | cons n ms => simp [List.replicate_succ, hmul, hs, ih]
+      | nil => simp only [wordProd, List.zipWith_nil_right, List.prod_nil, hι1,
+          ContinuousMap.zero_apply, List.take_nil, List.map_nil, List.sum_nil]
+      | cons n ms => simp only [List.replicate_succ, wordProd_cons_cons, hmul,
+          ContinuousMap.add_apply, hs, ih, List.map_take, List.take_succ_cons, List.map_cons,
+          List.sum_cons]
   set ms := ns.take k with hms
   set ls := ns.drop k with hls
   have hns : ns = ms ++ ls := (List.take_append_drop k ns).symm
@@ -2668,7 +2685,7 @@ theorem not_isReflexivelyRep_of_continuousMap {G : Type} [Group G] [TopologicalS
   have := ContinuousMap.norm_coe_le_norm (ι (wordProd (blockWord (b k) (a k) k) ns)) x
   rw [hval] at this
   have h' : ‖ι (wordProd (blockWord (b k) (a k) k) ns)‖ < 1 := by
-    simpa [hUdef] using hmem
+    simpa only [hUdef, mem_preimage, Metric.mem_ball, dist_zero_right] using hmem
   norm_num at this
   linarith
 
@@ -2726,7 +2743,7 @@ theorem thomSeq_ne_one (j : ℕ) : thomSeq j ≠ 1 := thomWord_ne_one _ _
 
 /-- Thom's sequence is injective. -/
 theorem thomSeq_injective : Function.Injective thomSeq := fun _ _ h =>
-  by simpa using thomWord_injective 0 h
+  by simpa only [mul_eq_mul_left_iff, OfNat.ofNat_ne_zero, or_false] using thomWord_injective 0 h
 
 /-- **Thom's Proposition 3.1 (uniform form).** For every dimension `n` there is `q` such that
 `‖1 - ρ (thomSeq j)‖ ≤ 2⁻¹² / 2 ^ j` for all homomorphisms `ρ : F₂ → U(n)` and all `j ≥ q`. -/
@@ -2745,7 +2762,7 @@ theorem tendsto_uLen_thomSeq (n : ℕ) (ρ : FreeGroup (Fin 2) →* Matrix.unita
   have hlim : Tendsto (fun j : ℕ => ((2 : ℝ) ^ 12)⁻¹ / 2 ^ j) atTop (𝓝 0) := by
     have := (tendsto_pow_atTop_nhds_zero_of_lt_one (r := (1 / 2 : ℝ)) (by norm_num)
       (by norm_num)).const_mul ((2 : ℝ) ^ 12)⁻¹
-    simpa [div_eq_mul_inv, one_div, inv_pow] using this
+    simpa only [div_eq_mul_inv, one_mul, inv_pow, mul_zero] using this
   refine squeeze_zero' (Eventually.of_forall fun j => isThomLength_uLen.nonneg _) ?_ hlim
   exact eventually_atTop.2 ⟨q, fun j hj => hq ρ j hj⟩
 
@@ -2756,7 +2773,8 @@ theorem mem_unitaryGroup_of_unitaryMatrix {n : ℕ} (U : UnitaryMatrix n) :
     (Matrix.of U.val : Matrix (Fin n) (Fin n) ℂ) ∈ Matrix.unitaryGroup (Fin n) ℂ := by
   rw [Matrix.mem_unitaryGroup_iff]
   ext i j
-  simpa [Matrix.mul_apply, Matrix.one_apply] using U.property i j
+  simpa only [RCLike.star_def, Matrix.mul_apply, Matrix.of_apply, Matrix.star_apply,
+      Matrix.one_apply] using U.property i j
 
 /-- A homomorphism into the matrices underlying a catalogue representation. -/
 noncomputable def repHom {G : Type} [Group G] [TopologicalSpace G] {n : ℕ}
@@ -3025,7 +3043,8 @@ theorem dist_slot_neg (x y : Pt) (n : ℕ) (s : Bool) (k J : ℕ) :
   have hp : par (Pt.fan x y n (.slot s k (-(J : ℤ)))) = Pt.fan x y n (.mark s k) := by
     rw [par_slot]; simp only [show -(J : ℤ) ≤ 0 by omega, ↓reduceIte]
   rw [hp] at this
-  rw [this, wt_slot]; simp
+  rw [this, wt_slot]; simp only [inv_pow, Int.natAbs_neg, Int.natAbs_natCast, NNReal.coe_mul,
+      NNReal.coe_inv, NNReal.coe_pow, NNReal.coe_ofNat]
 
 theorem dist_slot_pos (x y : Pt) (n : ℕ) (s : Bool) (k J : ℕ) :
     dist (Pt.fan x y n (.slot s k ((J : ℤ) + 1))) (Pt.fan x y n (outerPos s k)) =
@@ -3045,7 +3064,7 @@ theorem tendsto_slot_neg (x y : Pt) (n : ℕ) (s : Bool) (k : ℕ) :
   simp only [dist_slot_neg]
   have := (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 2⁻¹)
     (by norm_num)).const_mul ((2⁻¹ : ℝ) ^ (k + 2))
-  simpa using this
+  simpa only [inv_pow, mul_zero] using this
 
 theorem tendsto_slot_pos (x y : Pt) (n : ℕ) (s : Bool) (k : ℕ) :
     Tendsto (fun J : ℕ => Pt.fan x y n (.slot s k ((J : ℤ) + 1))) atTop
@@ -3054,7 +3073,7 @@ theorem tendsto_slot_pos (x y : Pt) (n : ℕ) (s : Bool) (k : ℕ) :
   simp only [dist_slot_pos]
   have := ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 2⁻¹)
     (by norm_num)).comp (tendsto_add_atTop_nat 1)).const_mul ((2⁻¹ : ℝ) ^ (k + 2))
-  simpa [Function.comp_def] using this
+  simpa only [inv_pow, Function.comp_apply, mul_zero] using this
 
 /-- For a finite set of points, all large edges carry slots not occurring in these points. -/
 theorem eventually_not_mem_slots (F : Finset Pt) (x y : Pt) (s : Bool) (k : ℕ) :
@@ -3503,7 +3522,8 @@ private theorem unit_ball (E : Submodule ℂ H) [FiniteDimensional ℂ E]
   intro x
   by_cases hx : x = 0
   · subst x
-    simp [show g 0 = 0 from map_zero (toLIE g)]
+    simp only [ZeroMemClass.coe_zero, show g 0 = 0 from map_zero (toLIE g), sub_self, norm_zero,
+        mul_zero, Std.le_refl]
   have hn := norm_pos_iff.mpr hx
   let a := (‖x‖ : ℂ)⁻¹
   have he : ‖a‖ = ‖x‖⁻¹ := by simp only [← Submodule.norm_coe, norm_inv, Complex.norm_real,
@@ -3770,7 +3790,8 @@ theorem not_isReflexivelyRep_of_continuousMap_unitInterval {G : Type} [Group G]
     have hpos : (0 : ℝ) < 2 ^ (m + 1) := by positivity
     have hle : (2 : ℝ) ^ (m + 1) ≥ 1 := one_le_pow₀ (by norm_num)
     refine ⟨⟨(2 ^ (m + 1))⁻¹, by positivity, inv_le_one_of_one_le₀ hle⟩, ?_, ?_⟩
-    · simp [hpos.ne']
+    · simp only [unitIntervalRamp_apply, ne_eq, hpos.ne', not_false_eq_true, mul_inv_cancel₀,
+        sub_self, max_self, zero_le_one, inf_of_le_right]
     · have h2 : (2 : ℝ) ^ (l + 1) * (2 ^ (m + 1))⁻¹ = 2 ^ (l - m) := by
         rw [show l + 1 = (l - m) + (m + 1) by omega, pow_add, mul_assoc,
           mul_inv_cancel₀ hpos.ne', mul_one]

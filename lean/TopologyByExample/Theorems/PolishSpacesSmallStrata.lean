@@ -225,13 +225,15 @@ private def extendClopenHomeomorph {C : Set X} (hC : IsClopen C) (e : C ≃ₜ C
       left_inv := fun x ↦ by
         by_cases hx : x ∈ C
         · have he : (e ⟨x, hx⟩).val ∈ C := (e ⟨x, hx⟩).property
-          simp [toFun, invFun, hx, he]
-        · simp [toFun, invFun, hx]
+          simp only [hx, ↓reduceDIte, he, Subtype.coe_eta, Homeomorph.symm_apply_apply, invFun,
+              toFun]
+        · simp only [hx, ↓reduceDIte, invFun, toFun]
       right_inv := fun x ↦ by
         by_cases hx : x ∈ C
         · have he : (e.symm ⟨x, hx⟩).val ∈ C := (e.symm ⟨x, hx⟩).property
-          simp [toFun, invFun, hx, he]
-        · simp [toFun, invFun, hx]
+          simp only [hx, ↓reduceDIte, he, Subtype.coe_eta, Homeomorph.apply_symm_apply, toFun,
+              invFun]
+        · simp only [hx, ↓reduceDIte, toFun, invFun]
       continuous_toFun := hcont e
       continuous_invFun := hcont e.symm }
 
@@ -244,7 +246,8 @@ private theorem not_rigid_of_clopen_not_rigid {C : Set X} (hC : IsClopen C)
   have h1 : extendClopenHomeomorph hC e = Homeomorph.refl X := RigidSpace.out _
   ext ⟨x, hx⟩
   have h2 := congrArg (fun f : X ≃ₜ X ↦ f x) h1
-  simpa [extendClopenHomeomorph, hx] using h2
+  simpa only [Homeomorph.refl_apply, id_eq, extendClopenHomeomorph, Homeomorph.homeomorph_mk_coe,
+      Equiv.coe_fn_mk, hx, ↓reduceDIte] using h2
 
 /-- Swapping two distinct isolated points of a `T₁` space refutes rigidity. -/
 private theorem not_rigid_of_two_isolated [T1Space X] {a b : X} (hab : a ≠ b)
@@ -258,10 +261,16 @@ private theorem not_rigid_of_two_isolated [T1Space X] {a b : X} (hab : a ≠ b)
         (W \ {a, b}) ∪ (if b ∈ W then {a} else ∅) ∪ (if a ∈ W then {b} else ∅) := by
       ext z
       by_cases hza : z = a
-      · subst hza; simp [hab]
+      · subst hza; simp only [mem_preimage, Equiv.swap_apply_left, mem_union, Set.mem_sdiff,
+          mem_insert_iff, mem_singleton_iff, hab, or_false, not_true_eq_false, and_false,
+          mem_ite_empty_right, and_true, false_or]
       · by_cases hzb : z = b
-        · subst hzb; simp [hab.symm]
-        · simp [Equiv.swap_apply_of_ne_of_ne hza hzb, hza, hzb]
+        · subst hzb; simp only [mem_preimage, Equiv.swap_apply_right, mem_union, Set.mem_sdiff,
+            mem_insert_iff, hab.symm, mem_singleton_iff, or_true, not_true_eq_false, and_false,
+            mem_ite_empty_right, or_self, and_true, false_or]
+        · simp only [mem_preimage, Equiv.swap_apply_of_ne_of_ne hza hzb, mem_union, Set.mem_sdiff,
+            mem_insert_iff, hza, mem_singleton_iff, hzb, or_self, not_false_eq_true, and_true,
+            mem_ite_empty_right, and_false, or_false]
     rw [hpre]
     have h1 : IsOpen (W \ {a, b}) := hWo.sdiff (isClosed_singleton.union isClosed_singleton)
     have h2 : IsOpen (if b ∈ W then ({a} : Set X) else ∅) := by
@@ -296,7 +305,8 @@ private theorem cantorSet_not_rigid : ¬RigidSpace (ℕ → Bool) := by
     have := congrFun (congrArg (fun g : (ℕ → Bool) ≃ₜ (ℕ → Bool) ↦ g (fun _ ↦ false))
       (RigidSpace.out e)) 0
     exact this
-  simp [e, flip] at hfix
+  simp only [Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, ↓reduceIte, Bool.not_false,
+      Bool.true_eq_false, e, flip] at hfix
 
 /-- Every subspace of a zero-dimensional space is zero-dimensional. -/
 private theorem zeroDimensionalSpace_subtype [ZeroDimensionalSpace X] (S : Set X) :
@@ -336,7 +346,8 @@ private theorem baireSpace_not_rigid : ¬RigidSpace (ℕ → ℕ) := by
     have := congrFun (congrArg (fun g : (ℕ → ℕ) ≃ₜ (ℕ → ℕ) ↦ g (fun _ ↦ 0))
       (RigidSpace.out e)) 0
     exact this
-  simp [e, sw] at hfix
+  simp only [Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, ↓reduceIte, Equiv.swap_apply_left,
+      one_ne_zero, e, sw] at hfix
 
 /-- Every zero-dimensional rigid Polish space has at most one point. -/
 theorem zeroDimensional_polish_rigid_subsingleton [ZeroDimensionalSpace X]
@@ -359,7 +370,7 @@ theorem zeroDimensional_polish_rigid_subsingleton [ZeroDimensionalSpace X]
     have hY_noiso : ¬HasIsolatedPoint Y := by
       rintro ⟨⟨y, hyY⟩, hopen⟩
       have hy_open : IsOpen ({y} : Set X) := by
-        have himg : Subtype.val '' ({⟨y, hyY⟩} : Set Y) = {y} := by simp
+        have himg : Subtype.val '' ({⟨y, hyY⟩} : Set Y) = {y} := by simp only [image_singleton]
         rw [← himg]
         exact hY_clopen.isOpen.isOpenMap_subtypeVal _ hopen
       exact hyY hy_open
@@ -388,7 +399,7 @@ theorem zeroDimensional_polish_rigid_subsingleton [ZeroDimensionalSpace X]
       have hC_noiso : ¬HasIsolatedPoint C := by
         rintro ⟨⟨x, hxC⟩, hopen⟩
         have hx_open : IsOpen ({x} : Set X) := by
-          have himg : Subtype.val '' ({⟨x, hxC⟩} : Set C) = {x} := by simp
+          have himg : Subtype.val '' ({⟨x, hxC⟩} : Set C) = {x} := by simp only [image_singleton]
           rw [← himg]
           exact hC_clopen.isOpen.isOpenMap_subtypeVal _ hopen
         rcases hxC with ⟨z, _, rfl⟩
@@ -1169,7 +1180,7 @@ private theorem nonempty_homeomorph_real_of_open_interval {I₀ : Set ℝ} (hIo 
           left_inv := fun x ↦ Subtype.ext (by
             have hx : 0 < x.val - a := sub_pos.2 x.property
             simp [Real.exp_log hx])
-          right_inv := fun t ↦ by simp
+          right_inv := fun t ↦ by simp only [add_sub_cancel_left, Real.log_exp]
           continuous_toFun := (continuous_subtypeVal.sub continuous_const).log
             fun x ↦ (sub_pos.2 x.property).ne'
           continuous_invFun := (continuous_const.add Real.continuous_exp).subtype_mk _ }
@@ -1197,7 +1208,7 @@ private theorem nonempty_homeomorph_real_of_open_interval {I₀ : Set ℝ} (hIo 
           left_inv := fun x ↦ Subtype.ext (by
             have hx : 0 < b - x.val := sub_pos.2 x.property
             simp [Real.exp_log hx])
-          right_inv := fun t ↦ by simp
+          right_inv := fun t ↦ by simp only [sub_sub_cancel, Real.log_exp]
           continuous_toFun := (continuous_const.sub continuous_subtypeVal).log
             fun x ↦ (sub_pos.2 x.property).ne'
           continuous_invFun := (continuous_const.sub Real.continuous_exp).subtype_mk _ }
@@ -1263,11 +1274,11 @@ private def swapClopenHomeomorph {C₁ C₂ : Set X} (hC₁ : IsClopen C₁) (hC
     by_cases h1 : x ∈ C₁
     · have h2 : (e ⟨x, h1⟩).val ∈ C₂ := (e ⟨x, h1⟩).property
       have h1' : (e ⟨x, h1⟩).val ∉ C₁ := Set.disjoint_right.1 hdisj h2
-      simp [toFun, h1, h1', h2]
+      simp only [h1, ↓reduceDIte, h1', h2, Subtype.coe_eta, Homeomorph.symm_apply_apply, toFun]
     · by_cases h2 : x ∈ C₂
       · have h1' : (e.symm ⟨x, h2⟩).val ∈ C₁ := (e.symm ⟨x, h2⟩).property
-        simp [toFun, h1, h2, h1']
-      · simp [toFun, h1, h2]
+        simp only [h1, ↓reduceDIte, h2, h1', Subtype.coe_eta, Homeomorph.apply_symm_apply, toFun]
+      · simp only [h1, ↓reduceDIte, h2, toFun]
   exact
     { toFun := toFun
       invFun := toFun
@@ -1324,7 +1335,10 @@ theorem locallyConnected_embeddableInRealLine_cdh_noIsolatedPoint_homogeneous
     have hcl : IsClopen (connectedComponent x) :=
       ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩
     refine ⟨extendClopenHomeomorph hcl eC, ?_⟩
-    simp [extendClopenHomeomorph, mem_connectedComponent, eC, tx]
+    simp only [extendClopenHomeomorph, Homeomorph.trans_apply, Homeomorph.coe_addRight,
+        Homeomorph.symm_trans_apply, Homeomorph.symm_symm, Homeomorph.homeomorph_mk_coe,
+        Equiv.coe_fn_mk, mem_connectedComponent, ↓reduceDIte, add_sub_cancel,
+        Homeomorph.symm_apply_apply, eC, tx]
   · obtain ⟨ex⟩ := hcomp_real x
     obtain ⟨ey⟩ := hcomp_real y
     let tx : ℝ ≃ₜ ℝ := Homeomorph.addRight (ey ⟨y, mem_connectedComponent⟩ -
@@ -1338,7 +1352,10 @@ theorem locallyConnected_embeddableInRealLine_cdh_noIsolatedPoint_homogeneous
       refine Set.disjoint_left.2 fun z hzx hzy ↦ hsame ?_
       exact (connectedComponent_eq hzx).trans (connectedComponent_eq hzy).symm
     refine ⟨swapClopenHomeomorph hclx hcly hdisj eXY, ?_⟩
-    simp [swapClopenHomeomorph, mem_connectedComponent, eXY, tx]
+    simp only [swapClopenHomeomorph, Homeomorph.trans_apply, Homeomorph.coe_addRight,
+        Homeomorph.symm_trans_apply, Homeomorph.symm_symm, Homeomorph.homeomorph_mk_coe,
+        Equiv.coe_fn_mk, mem_connectedComponent, ↓reduceDIte, add_sub_cancel,
+        Homeomorph.symm_apply_apply, eXY, tx]
 
 /-- Helper: every nonempty open interval in `ℝ` contains a non-rational number. -/
 private theorem exists_mem_Ioo_not_rat {a b : ℝ} (hab : a < b) :
@@ -1523,13 +1540,13 @@ private theorem baireSpace_orderable_noMin_noMax :
       exists_mem_Ioo_not_rat (a := 0) (b := (e.symm x).val) (e.symm x).property.1
     refine ⟨e ⟨r, hr1, hrnot⟩, ?_⟩
     change (e.symm (e ⟨r, hr1, hrnot⟩)).val < (e.symm x).val
-    simpa using hr2
+    simpa only [Homeomorph.symm_apply_apply] using hr2
   · obtain ⟨r, ⟨hr1, hr2⟩, hrnot⟩ :=
       exists_mem_Ioo_not_rat (a := (e.symm x).val) (b := (e.symm x).val + 1) (by linarith)
     have hr0 : 0 < r := (e.symm x).property.1.trans hr1
     refine ⟨e ⟨r, hr0, hrnot⟩, ?_⟩
     change (e.symm x).val < (e.symm (e ⟨r, hr0, hrnot⟩)).val
-    simpa using hr1
+    simpa only [Homeomorph.symm_apply_apply] using hr1
 
 /-- Helper: the Baire space `ℕ → ℕ` admits a compatible linear order with a minimum and no
 maximum. -/
@@ -1606,13 +1623,13 @@ private theorem baireSpace_orderable_hasMin_noMax :
     orderTopology_lift_of_homeomorph e.symm inferInstance hAord
   refine ⟨oB, hBord, ⟨e ⟨r₀, le_rfl, hr₀_not⟩, fun x ↦ ?_⟩, fun x ↦ ?_⟩
   · change (e.symm (e ⟨r₀, le_rfl, hr₀_not⟩)).val ≤ (e.symm x).val
-    simpa using (e.symm x).property.1
+    simpa only [Homeomorph.symm_apply_apply] using (e.symm x).property.1
   · obtain ⟨r, ⟨hr1, _⟩, hrnot⟩ :=
       exists_mem_Ioo_not_rat (a := (e.symm x).val) (b := (e.symm x).val + 1) (by linarith)
     have hrge : r₀ ≤ r := (e.symm x).property.1.trans hr1.le
     refine ⟨e ⟨r, hrge, hrnot⟩, ?_⟩
     change (e.symm x).val < (e.symm (e ⟨r, hrge, hrnot⟩)).val
-    simpa using hr1
+    simpa only [Homeomorph.symm_apply_apply] using hr1
 
 /-- Helper: when the right endpoint of `A` and the left endpoint of `B` match (either both exist
 or neither exists), the lexicographic order on `A ⊕ B` induces the disjoint-sum topology. -/
@@ -1635,9 +1652,9 @@ theorem sum_lex_orderTopology {A B : Type*}
     rw [← eLex.isOpen_preimage]
     exact isOpen_sum_iff
   have hlt_inl : ∀ a₁ a₂ : A, toLex (Sum.inl a₁ : A ⊕ B) < toLex (Sum.inl a₂) ↔ a₁ < a₂ :=
-    fun _ _ ↦ by simp
+    fun _ _ ↦ by simp only [Sum.Lex.toLex_lt_toLex, Sum.lex_inl_inl]
   have hlt_inr : ∀ b₁ b₂ : B, toLex (Sum.inr b₁ : A ⊕ B) < toLex (Sum.inr b₂) ↔ b₁ < b₂ :=
-    fun _ _ ↦ by simp
+    fun _ _ ↦ by simp only [Sum.Lex.toLex_lt_toLex, Sum.lex_inr_inr]
   have hlt_lr : ∀ (a : A) (b : B), toLex (Sum.inl a : A ⊕ B) < toLex (Sum.inr b) :=
     fun a b ↦ Sum.Lex.sep a b
   have hnot_rl : ∀ (b : B) (a : A), ¬(toLex (Sum.inr b : A ⊕ B) < toLex (Sum.inl a)) :=
@@ -1652,34 +1669,34 @@ theorem sum_lex_orderTopology {A B : Type*}
         rcases x with a | b
         · constructor
           · have : Sum.inl ⁻¹' (toLex ⁻¹' Ioi (toLex (Sum.inl a : A ⊕ B))) = Ioi a := by
-              ext z; simp [hlt_inl]
+              ext z; simp only [mem_preimage, mem_Ioi, hlt_inl]
             rw [this]; exact isOpen_Ioi
           · have : Sum.inr ⁻¹' (toLex ⁻¹' Ioi (toLex (Sum.inl a : A ⊕ B))) = univ := by
-              ext z; simp [hlt_lr]
+              ext z; simp only [mem_preimage, mem_Ioi, hlt_lr, mem_univ]
             rw [this]; exact isOpen_univ
         · constructor
           · have : Sum.inl ⁻¹' (toLex ⁻¹' Ioi (toLex (Sum.inr b : A ⊕ B))) = ∅ := by
-              ext z; simp [hnot_rl]
+              ext z; simp only [mem_preimage, mem_Ioi, hnot_rl, mem_empty_iff_false]
             rw [this]; exact isOpen_empty
           · have : Sum.inr ⁻¹' (toLex ⁻¹' Ioi (toLex (Sum.inr b : A ⊕ B))) = Ioi b := by
-              ext z; simp [hlt_inr]
+              ext z; simp only [mem_preimage, mem_Ioi, hlt_inr]
             rw [this]; exact isOpen_Ioi
       · rw [mem_ofPred_eq, hisOpen_lex]
         obtain ⟨x, rfl⟩ := toLex.surjective x
         rcases x with a | b
         · constructor
           · have : Sum.inl ⁻¹' (toLex ⁻¹' Iio (toLex (Sum.inl a : A ⊕ B))) = Iio a := by
-              ext z; simp [hlt_inl]
+              ext z; simp only [mem_preimage, mem_Iio, hlt_inl]
             rw [this]; exact isOpen_Iio
           · have : Sum.inr ⁻¹' (toLex ⁻¹' Iio (toLex (Sum.inl a : A ⊕ B))) = ∅ := by
-              ext z; simp [hnot_rl]
+              ext z; simp only [mem_preimage, mem_Iio, hnot_rl, mem_empty_iff_false]
             rw [this]; exact isOpen_empty
         · constructor
           · have : Sum.inl ⁻¹' (toLex ⁻¹' Iio (toLex (Sum.inr b : A ⊕ B))) = univ := by
-              ext z; simp [hlt_lr]
+              ext z; simp only [mem_preimage, mem_Iio, hlt_lr, mem_univ]
             rw [this]; exact isOpen_univ
           · have : Sum.inr ⁻¹' (toLex ⁻¹' Iio (toLex (Sum.inr b : A ⊕ B))) = Iio b := by
-              ext z; simp [hlt_inr]
+              ext z; simp only [mem_preimage, mem_Iio, hlt_inr]
             rw [this]; exact isOpen_Iio
     · let tOrd : TopologicalSpace (A ⊕ₗ B) := Preorder.topology (A ⊕ₗ B)
       have hIoi_o : ∀ x : A ⊕ₗ B, IsOpen[tOrd] (Ioi x) := fun x ↦
@@ -1696,7 +1713,8 @@ theorem sum_lex_orderTopology {A B : Type*}
             ext x
             obtain ⟨x, rfl⟩ := toLex.surjective x
             rcases x with a | b
-            · simp [inlL, inrL, hlt_lr]
+            · simp only [mem_range, EmbeddingLike.apply_eq_iff_eq, Sum.inl.injEq, exists_eq,
+                mem_Iio, hlt_lr, inlL, inrL]
             · simp only [mem_range, inlL, inrL, Equiv.apply_eq_iff_eq, reduceCtorEq, exists_false,
                 mem_Iio, false_iff]
               exact (hlt_inr b mB).not.2 (not_lt.2 (hmB b))
@@ -1722,7 +1740,8 @@ theorem sum_lex_orderTopology {A B : Type*}
             · simp only [mem_range, inlL, inrL, Equiv.apply_eq_iff_eq, reduceCtorEq, exists_false,
                 mem_Ioi, false_iff]
               exact (hlt_inl mA a).not.2 (not_lt.2 (hmA a))
-            · simp [inlL, inrL, hlt_lr]
+            · simp only [mem_range, EmbeddingLike.apply_eq_iff_eq, Sum.inr.injEq, exists_eq,
+                mem_Ioi, hlt_lr, inrL, inlL]
           rw [heq]; exact hIoi_o _
         · have heq : range inrL = ⋃ b : B, Ioi (inrL b) := by
             ext x
@@ -1872,17 +1891,17 @@ private def threeClopenSplitHomeo {U W N : Set X} (hUcl : IsClopen U) (hWcl : Is
       left_inv := fun p ↦ by
         rcases p with (⟨w, hw⟩ | ⟨n, hn⟩) | ⟨u, hu⟩
         · have hnu : w ∉ U := Set.disjoint_left.1 hWU hw
-          simp [toFun, invFun, hnu, hw]
+          simp only [Sum.elim_inl, hnu, ↓reduceDIte, hw, invFun, toFun]
         · have hnu : n ∉ U := Set.disjoint_left.1 hNU hn
           have hnw : n ∉ W := Set.disjoint_right.1 hWN hn
-          simp [toFun, invFun, hnu, hnw]
-        · simp [toFun, invFun, hu]
+          simp only [Sum.elim_inl, Sum.elim_inr, hnu, ↓reduceDIte, hnw, invFun, toFun]
+        · simp only [Sum.elim_inr, hu, ↓reduceDIte, invFun, toFun]
       right_inv := fun x ↦ by
         by_cases hu : x ∈ U
-        · simp [toFun, invFun, hu]
+        · simp only [hu, ↓reduceDIte, Sum.elim_inr, toFun, invFun]
         · by_cases hw : x ∈ W
-          · simp [toFun, invFun, hu, hw]
-          · simp [toFun, invFun, hu, hw]
+          · simp only [hu, ↓reduceDIte, hw, Sum.elim_inl, toFun, invFun]
+          · simp only [hu, ↓reduceDIte, hw, Sum.elim_inl, Sum.elim_inr, toFun, invFun]
       continuous_toFun := hto_cont
       continuous_invFun := hinv_cont }
 
@@ -2216,15 +2235,15 @@ private def threeRealLinesHomeoFin3 : ((ℝ ⊕ ℝ) ⊕ ℝ) ≃ₜ (Fin 3 × �
     · refine ((continuous_inl.comp continuous_inl).comp continuous_snd).continuousAt.congr ?_
       filter_upwards [hmem] with p hp
       have hp1 : p.1 = 0 := hp.1
-      simp [invFun, hp1]
+      simp only [comp_apply, hp1, Fin.isValue, invFun]
     · refine ((continuous_inl.comp continuous_inr).comp continuous_snd).continuousAt.congr ?_
       filter_upwards [hmem] with p hp
       have hp1 : p.1 = 1 := hp.1
-      simp [invFun, hp1]
+      simp only [comp_apply, hp1, Fin.isValue, invFun]
     · refine (continuous_inr.comp continuous_snd).continuousAt.congr ?_
       filter_upwards [hmem] with p hp
       have hp1 : p.1 = 2 := hp.1
-      simp [invFun, hp1]
+      simp only [comp_apply, hp1, Fin.isValue, invFun]
   exact
     { toFun := toFun
       invFun := invFun
@@ -2299,17 +2318,20 @@ theorem threeRealLines_not_hasIsolatedPoint : ¬HasIsolatedPoint ((ℝ ⊕ ℝ) 
   rcases x with (r | r) | r
   · have hopen : IsOpen ({r} : Set ℝ) := by
       have : ({r} : Set ℝ) =
-          (Sum.inl ∘ Sum.inl : ℝ → (ℝ ⊕ ℝ) ⊕ ℝ) ⁻¹' {Sum.inl (Sum.inl r)} := by ext t; simp
+          (Sum.inl ∘ Sum.inl : ℝ → (ℝ ⊕ ℝ) ⊕ ℝ) ⁻¹' {Sum.inl (Sum.inl r)} := by ext t; simp only [
+              mem_singleton_iff, mem_preimage, comp_apply, Sum.inl.injEq]
       rw [this]; exact hx.preimage (continuous_inl.comp continuous_inl)
     exact not_isOpen_singleton r hopen
   · have hopen : IsOpen ({r} : Set ℝ) := by
       have : ({r} : Set ℝ) =
-          (Sum.inl ∘ Sum.inr : ℝ → (ℝ ⊕ ℝ) ⊕ ℝ) ⁻¹' {Sum.inl (Sum.inr r)} := by ext t; simp
+          (Sum.inl ∘ Sum.inr : ℝ → (ℝ ⊕ ℝ) ⊕ ℝ) ⁻¹' {Sum.inl (Sum.inr r)} := by ext t; simp only [
+              mem_singleton_iff, mem_preimage, comp_apply, Sum.inl.injEq, Sum.inr.injEq]
       rw [this]; exact hx.preimage (continuous_inl.comp continuous_inr)
     exact not_isOpen_singleton r hopen
   · have hopen : IsOpen ({r} : Set ℝ) := by
       have : ({r} : Set ℝ) =
-          (Sum.inr : ℝ → (ℝ ⊕ ℝ) ⊕ ℝ) ⁻¹' {Sum.inr r} := by ext t; simp
+          (Sum.inr : ℝ → (ℝ ⊕ ℝ) ⊕ ℝ) ⁻¹' {Sum.inr r} := by ext t; simp only [mem_singleton_iff,
+              mem_preimage, Sum.inr.injEq]
       rw [this]; exact hx.preimage continuous_inr
     exact not_isOpen_singleton r hopen
 
@@ -2480,17 +2502,19 @@ theorem twoClosedRaysAndInterval_not_hasIsolatedPoint :
   · exact hray r (by
       have heq : ({r} : Set ClosedRealRaySums.Ray) =
           (Sum.inl ∘ Sum.inl : ClosedRealRaySums.Ray → ClosedRealRaySums.Space) ⁻¹'
-            {Sum.inl (Sum.inl r)} := by ext z; simp
+            {Sum.inl (Sum.inl r)} := by ext z; simp only [mem_singleton_iff, mem_preimage,
+                comp_apply, Sum.inl.injEq]
       rw [heq]; exact hx.preimage (continuous_inl.comp continuous_inl))
   · exact not_isOpen_singleton t (by
       have heq : ({t} : Set I) =
           (Sum.inl ∘ Sum.inr : I → ClosedRealRaySums.Space) ⁻¹'
-            {Sum.inl (Sum.inr t)} := by ext z; simp
+            {Sum.inl (Sum.inr t)} := by ext z; simp only [mem_singleton_iff, mem_preimage,
+                comp_apply, Sum.inl.injEq, Sum.inr.injEq]
       rw [heq]; exact hx.preimage (continuous_inl.comp continuous_inr))
   · exact hray r (by
       have heq : ({r} : Set ClosedRealRaySums.Ray) =
           (Sum.inr : ClosedRealRaySums.Ray → ClosedRealRaySums.Space) ⁻¹'
-            {Sum.inr r} := by ext z; simp
+            {Sum.inr r} := by ext z; simp only [mem_singleton_iff, mem_preimage, Sum.inr.injEq]
       rw [heq]; exact hx.preimage continuous_inr)
 
 /-- `ClosedRealRaySums.Space` is not countable dense homogeneous. -/
@@ -2649,12 +2673,12 @@ theorem twoClosedRaysAndTwoIntervals_not_hasIsolatedPoint :
   · exact twoClosedRaysAndInterval_not_hasIsolatedPoint ⟨x, by
       have heq : ({x} : Set ClosedRealRaySums.Space) =
           (Sum.inl : ClosedRealRaySums.Space → ClosedRealRaySums.Space ⊕ unitInterval) ⁻¹'
-            {Sum.inl x} := by ext z; simp
+            {Sum.inl x} := by ext z; simp only [mem_singleton_iff, mem_preimage, Sum.inl.injEq]
       rw [heq]; exact hx.preimage continuous_inl⟩
   · exact not_isOpen_singleton t (by
       have heq : ({t} : Set I) =
           (Sum.inr : unitInterval → ClosedRealRaySums.Space ⊕ unitInterval) ⁻¹'
-            {Sum.inr t} := by ext z; simp
+            {Sum.inr t} := by ext z; simp only [mem_singleton_iff, mem_preimage, Sum.inr.injEq]
       rw [heq]; exact hx.preimage continuous_inr)
 
 /-- `ClosedRealRaySums.Space ⊕ unitInterval` is not countable dense homogeneous. -/
@@ -2984,7 +3008,7 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
     dsimp [G, rad]
     rw [hH0 u]
     have h1 : normInf u.val = 1 := u.property
-    simp [h1]
+    simp only [h1, div_one, Prod.mk.eta]
   have hG1 : ∀ u : SquareBdy, G (1, u) = rad c := fun u ↦ by
     dsimp [G]; rw [hH1 u]
   -- Retraction `R : SquareDisc → ℝ × ℝ` landing in `SquareBdy`, followed by antipodal map `-R`
@@ -3004,12 +3028,13 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
     · simp only [R, hp, ↓reduceDIte]
       exact hrad_norm _ (hHne _ _)
   have hR_bdy : ∀ p : SquareDisc, normInf p.val = 1 → R p = p.val := fun p hp1 ↦ by
-    have hp0 : p.val ≠ (0, 0) := fun h ↦ by simp [normInf, h] at hp1
+    have hp0 : p.val ≠ (0, 0) := fun h ↦ by simp only [h, max_self, abs_zero, zero_ne_one,
+        normInf] at hp1
     simp only [R, hp0, ↓reduceDIte]
     have hs0 : (⟨1 - normInf p.val, sub_nonneg.2 p.property,
         by linarith [hnorm_pos p.val hp0]⟩ : I) = 0 := Subtype.ext (by simp [hp1])
     rw [hs0, hG0]
-    dsimp [rad]; simp [hp1]
+    dsimp [rad]; simp only [hp1, div_one, Prod.mk.eta]
   have hR_cont : Continuous R := by
     rw [continuous_iff_continuousAt]
     intro p
@@ -3020,7 +3045,7 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
       have hopen_tube : IsOpen {x : I × SquareBdy | dist (G x) (rad c) < ε} :=
         isOpen_lt (hGcont.dist continuous_const) continuous_const
       have h1_mem : ∀ u : SquareBdy, (1, u) ∈ {x : I × SquareBdy | dist (G x) (rad c) < ε} :=
-        fun u ↦ by simp [hG1 u, hε]
+        fun u ↦ by simp only [mem_ofPred_eq, hG1 u, dist_self, hε]
       have hδ_ex : ∀ u : SquareBdy, ∃ (δ : ℝ) (W : Set SquareBdy),
           0 < δ ∧ IsOpen W ∧ u ∈ W ∧
           ∀ t : I, 1 - δ < (t : ℝ) → ∀ v ∈ W, dist (G (t, v)) (rad c) < ε := fun u ↦ by
@@ -3048,10 +3073,10 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
             (continuous_snd.comp continuous_subtypeVal).abs) continuous_const
         exact hopen.mem_nhds (by simp [normInf, hp, hδ₀])
       filter_upwards [hnhds] with q hq
-      have hRp : R p = rad c := by simp [R, hp]
+      have hRp : R p = rad c := by simp only [hp, ↓reduceDIte, R]
       rw [hRp]
       by_cases hq0 : q.val = (0, 0)
-      · simp [R, hq0, hε]
+      · simp only [hq0, ↓reduceDIte, dist_self, hε, R]
       · simp only [R, hq0, ↓reduceDIte]
         let v : SquareBdy := ⟨rad q.val, hrad_norm q.val hq0⟩
         obtain ⟨u, huF, hvW⟩ := mem_iUnion₂.1 (hFcov (mem_univ v))
@@ -3083,7 +3108,7 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
             (hnorm_pos p.val hp).ne')
         refine hrad_at.congr ?_
         filter_upwards [hnhds] with q hq
-        simp [hq]
+        simp only [hq, ↓reduceDIte]
       have hs_cont : Continuous (fun q : SquareDisc ↦
           (⟨max 0 (min 1 (1 - normInf q.val)), le_max_left _ _,
             max_le zero_le_one (min_le_left _ _)⟩ : I)) := by
@@ -3102,7 +3127,7 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
       · apply Subtype.ext
         have h1 : 0 ≤ 1 - normInf q.val := sub_nonneg.2 q.property
         have h2 : 1 - normInf q.val ≤ 1 := by linarith [hnorm_pos q.val hq]
-        simp [min_eq_right h2, max_eq_right h1]
+        simp only [min_eq_right h2, max_eq_right h1]
       · rfl
   -- Antipodal map composed with retraction has no fixed point on `SquareDisc`
   let F : SquareDisc → SquareDisc := fun p ↦
@@ -3118,14 +3143,14 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
     rw [← hRp_eq]
     have h := hR_norm p
     dsimp [normInf] at h ⊢
-    simpa [abs_neg] using h
+    simpa only [abs_neg] using h
   have hRp_self : R p = p.val := hR_bdy p hp_norm
   rw [hRp_self] at hRp_eq
   have h1 : -p.val.1 = p.val.1 := congrArg Prod.fst hRp_eq
   have h2 : -p.val.2 = p.val.2 := congrArg Prod.snd hRp_eq
   have hx0 : p.val.1 = 0 := by linarith
   have hy0 : p.val.2 = 0 := by linarith
-  simp [normInf, hx0, hy0] at hp_norm
+  simp only [hy0, abs_zero, hx0, Std.le_refl, sup_of_le_left, zero_ne_one, normInf] at hp_norm
 
 /-- Local punctured-neighbourhood contractibility of `SquareBdy`-loops around a point `p`. -/
 private def HasNullHomotopicPuncturedLoops (X : Type*) [TopologicalSpace X] (p : X) : Prop :=
@@ -3150,7 +3175,7 @@ private theorem hasNullHomotopicPuncturedLoops_of_homeomorph {X Y : Type*}
         rw [← hvf, e.symm_apply_apply]; exact hvV
       · have hfeq : e.symm (f u) = p := heq
         have := congrArg e hfeq
-        simpa using this
+        simpa only [mem_singleton_iff, Homeomorph.apply_symm_apply] using this
   refine ⟨e ∘ H, e.continuous.comp hHcont, fun t u ↦ ?_, fun u ↦ by simp [hH0 u], e c,
     fun u ↦ by simp [hH1 u]⟩
   obtain ⟨h1, h2⟩ := hHmem t u
@@ -3287,7 +3312,7 @@ private theorem closedHalfPlane_interior_not_loops (x : ℝ) (y : Set.Ico (0 : �
       have hu10 : u.val.1 = 0 := (mul_eq_zero.1 h1).resolve_left hδ.ne'
       have hu20 : u.val.2 = 0 := (mul_eq_zero.1 h2).resolve_left hδ.ne'
       have := u.property
-      simp [hu10, hu20] at this
+      simp only [hu10, abs_zero, hu20, max_self, zero_ne_one] at this
   obtain ⟨H, hHcont, hHmem, hH0, c, hH1⟩ := hnull f hf_cont hf_mem
   apply squareBdy_not_nullhomotopic_in_puncturedPlane
   let H' : I × SquareBdy → ℝ × ℝ := fun p ↦
@@ -3354,7 +3379,8 @@ theorem closedHalfPlane_not_countableDenseHomogeneous :
       exact hx (by simpa using hasNullHomotopicPuncturedLoops_of_homeomorph h.symm hy)
     · intro hy
       refine ⟨h.symm y, fun hx ↦ hy ?_, h.apply_symm_apply y⟩
-      simpa using hasNullHomotopicPuncturedLoops_of_homeomorph h hx
+      simpa only [
+          Homeomorph.apply_symm_apply] using hasNullHomotopicPuncturedLoops_of_homeomorph h hx
   have hUcl : IsClopen U := cdh_secondCountable_invariant_open_isClopen hUo hUinv
   have hconn : PreconnectedSpace (ℝ × Set.Ico (0 : ℝ) 1) := by
     have _ : ConnectedSpace (Set.Ico (0 : ℝ) 1) :=
@@ -3373,7 +3399,8 @@ theorem closedHalfPlane_not_hasIsolatedPoint :
     ¬HasIsolatedPoint (ℝ × Set.Ico (0 : ℝ) 1) := by
   rintro ⟨⟨x, t⟩, hx⟩
   have hopen : IsOpen ({x} : Set ℝ) := by
-    have heq : ({x} : Set ℝ) = (fun r : ℝ ↦ (r, t)) ⁻¹' {(x, t)} := by ext r; simp
+    have heq : ({x} : Set ℝ) = (fun r : ℝ ↦ (r, t)) ⁻¹' {(x, t)} := by ext r; simp only [
+        mem_singleton_iff, mem_preimage, Prod.mk.injEq, and_true]
     rw [heq]; exact hx.preimage (continuous_id.prodMk continuous_const)
   exact not_isOpen_singleton x hopen
 
@@ -3395,7 +3422,8 @@ private def hyperbolicRegionHomeoTwoHalfPlanes :
         (fun t ↦ ⟨Real.exp t, (Real.exp_pos t).ne'⟩)
       left_inv := fun x ↦ Subtype.ext (by
         by_cases h : 0 < x.val
-        · simp [h, Real.exp_log h]
+        · simp only [ne_eq, mem_ofPred_eq, h, ↓reduceIte, Sum.elim_inr, Real.exp_log h,
+            Subtype.coe_eta]
         · have hneg : 0 < -x.val := by
             have : x.val < 0 := lt_of_le_of_ne (not_lt.1 h) x.property
             linarith
@@ -3404,8 +3432,8 @@ private def hyperbolicRegionHomeoTwoHalfPlanes :
       right_inv := fun s ↦ by
         rcases s with t | t
         · have hnot : ¬(0 < -Real.exp t) := not_lt.2 (by linarith [Real.exp_pos t])
-          simp [hnot]
-        · simp [Real.exp_pos t]
+          simp only [ne_eq, mem_ofPred_eq, Sum.elim_inl, hnot, ↓reduceIte, neg_neg, Real.log_exp]
+        · simp only [ne_eq, mem_ofPred_eq, Sum.elim_inr, Real.exp_pos t, ↓reduceIte, Real.log_exp]
       continuous_toFun := by
         rw [continuous_iff_continuousAt]
         intro x
@@ -3418,7 +3446,7 @@ private def hyperbolicRegionHomeoTwoHalfPlanes :
               (Real.continuousAt_log h.ne' |>.comp continuous_subtypeVal.continuousAt)
           refine hc.congr ?_
           filter_upwards [hmem] with y hy
-          simp [hy]
+          simp only [ne_eq, hy, ↓reduceIte]
         · have hlt : x.val < 0 := lt_of_le_of_ne (not_lt.1 h) x.property
           have hmem : {y : {x : ℝ | x ≠ 0} | y.val < 0} ∈ 𝓝 x :=
             (isOpen_Iio.preimage continuous_subtypeVal).mem_nhds hlt
@@ -3429,7 +3457,7 @@ private def hyperbolicRegionHomeoTwoHalfPlanes :
                 (continuous_subtypeVal.neg.continuousAt))
           refine hc.congr ?_
           filter_upwards [hmem] with y hy
-          simp [not_lt.2 (le_of_lt hy)]
+          simp only [ne_eq, Real.log_neg_eq_log, not_lt.2 (le_of_lt hy), ↓reduceIte]
       continuous_invFun :=
         ((Real.continuous_exp.neg).subtype_mk _).sumElim (Real.continuous_exp.subtype_mk _) }
   let eRay : Ici (1 : ℝ) ≃ₜ Set.Ico (0 : ℝ) 1 :=
@@ -3588,7 +3616,8 @@ theorem hyperbolicRegion_not_countableDenseHomogeneous :
       exact hx (by simpa using hasNullHomotopicPuncturedLoops_of_homeomorph h.symm hy)
     · intro hy
       refine ⟨h.symm y, fun hx ↦ hy ?_, h.apply_symm_apply y⟩
-      simpa using hasNullHomotopicPuncturedLoops_of_homeomorph h hx
+      simpa only [
+          Homeomorph.apply_symm_apply] using hasNullHomotopicPuncturedLoops_of_homeomorph h hx
   have hUcl : IsClopen U := cdh_secondCountable_invariant_open_isClopen hUo hUinv
   have hpre_cl : IsClopen (Sum.inl ⁻¹' U : Set (ℝ × Set.Ico (0 : ℝ) 1)) :=
     hUcl.preimage continuous_inl
@@ -3619,7 +3648,8 @@ theorem hyperbolicRegion_not_rigid : ¬RigidSpace HyperbolicRegion := by
   let e := Homeomorph.sumComm (ℝ × Set.Ico (0 : ℝ) 1) (ℝ × Set.Ico (0 : ℝ) 1)
   have h1 := congrArg (fun f : ((ℝ × Set.Ico (0 : ℝ) 1) ⊕ _) ≃ₜ _ ↦
     f (Sum.inl (0, ⟨0, le_rfl, zero_lt_one⟩))) (RigidSpace.out e)
-  simp [e] at h1
+  simp only [Ico.mk_zero, Homeomorph.coe_sumComm, Sum.swap_inl, Homeomorph.refl_apply, id_eq,
+      reduceCtorEq, e] at h1
 
 /-- `HyperbolicRegion` is not nowhere locally compact. -/
 theorem hyperbolicRegion_not_nowhereLocallyCompact :
@@ -3718,7 +3748,8 @@ private theorem coveringDimLe_of_open_and_closed_discrete {X : Type*} [Topologic
   · intro x
     have hsplit : {i : Fin m | x ∈ V i} =
         {i : Fin m | x ∈ Subtype.val '' VH i} ∪ {i : Fin m | x ∈ W i} := by
-      ext i; simp [V]
+      ext i; simp only [mem_union, mem_image, Subtype.exists, exists_and_right, exists_eq_right,
+          mem_ofPred_eq, V]
     rw [hsplit]
     have hcardW : {i : Fin m | x ∈ W i}.ncard ≤ 1 := by
       have hsub : {i : Fin m | x ∈ W i}.Subsingleton := fun i₁ hi₁ i₂ hi₂ ↦ by
@@ -3753,7 +3784,8 @@ theorem rationalTangentDisc_finiteDimensional : FiniteDimensionalSpace RationalT
       (continuous_snd.comp (Niemytzki.continuous_toPlane.comp RationalTangentDisc.continuous_val))
   have hcompl_eq : RationalTangentDisc.upperᶜ = RationalTangentDisc.axisPart := by
     ext p
-    simp [RationalTangentDisc.upper, RationalTangentDisc.axisPart]
+    simp only [RationalTangentDisc.upper, ne_eq, mem_compl_iff, mem_ofPred_eq, Decidable.not_not,
+        RationalTangentDisc.axisPart]
   have hdisc_compl : DiscreteTopology (RationalTangentDisc.upperᶜ : Set RationalTangentDisc) := by
     rw [hcompl_eq]
     exact inferInstance

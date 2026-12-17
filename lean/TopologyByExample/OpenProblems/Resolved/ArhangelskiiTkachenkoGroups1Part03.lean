@@ -507,7 +507,7 @@ def gen (e : Γ → ℝ) (h : Req Γ → Γ) (ρ : Req Γ) : Γ → SorgenfreyCi
 /-- A generator at a coordinate its request does not mention. -/
 theorem gen_of_not {e : Γ → ℝ} {h : Req Γ → Γ} {ρ : Req Γ} {γ : Γ}
     (hγ : ¬ ∃ v : ℚ × ℚ, (γ, v) ∈ ρ) : gen e h ρ γ = (circ (e (h ρ)), -circ (e (h ρ))) := by
-  simp [gen, hγ]
+  simp only [gen, hγ, ↓reduceDIte]
 
 /-- A generator at a coordinate its request mentions with a single value. -/
 theorem gen_of_mem {e : Γ → ℝ} {h : Req Γ → Γ} {ρ : Req Γ} {γ : Γ} {v : ℚ × ℚ}
@@ -644,7 +644,7 @@ theorem precompact (e : Γ → ℝ) (h : Req Γ → Γ) (U : Set (Grp e h)) (hU 
     intro x
     obtain ⟨j, hj, hx⟩ := exists_sub_mem_arc n x
     refine ⟨⟨j, hj⟩, ?_⟩
-    simpa using hx
+    simpa only [Rat.cast_div, Rat.cast_natCast] using hx
   choose j hj using hcoord
   let k : I → Fin n × Fin n := fun i =>
     (j ((g : Γ → SorgenfreyCircle × SorgenfreyCircle) i).1,
@@ -683,7 +683,7 @@ theorem infinite_grp [Infinite Γ] {e : Γ → ℝ} {h : Req Γ → Γ} (hh : In
       rw [Finsupp.support_single _ one_ne_zero, Finset.mem_singleton] at hτ
       exact hτ ▸ hnot σ hσ
     rw [← comb_apply_of_not e h _ hs]
-    simp [comb]
+    simp only [comb, Finsupp.linearCombination_single, Pi.smul_apply, one_smul]
   have hval := congrArg (fun g : Grp e h => ((g : Γ → SorgenfreyCircle × SorgenfreyCircle) γ).1) hρ
   simp only at hval
   rw [hcomb ρ (by simp), hcomb ρ' (by simp)] at hval
@@ -789,7 +789,8 @@ noncomputable def seq (j : I) (n : ℕ) : I →₀ ℤ := Finsupp.single j ((n :
 theorem seq_injective (j : I) : Injective (seq j) := by
   intro m n h
   have := congrArg (fun x : I →₀ ℤ => x j) h
-  simp [seq] at this
+  simp only [seq, Finsupp.single_add, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+      add_left_inj, Nat.cast_inj] at this
   omega
 
 theorem support_seq (j : I) (n : ℕ) : (seq j n).support = {j} :=
@@ -824,7 +825,7 @@ theorem add_mem_cone {x y : I →₀ ℤ} (hx : x ∈ cone) (hy : y ∈ cone) : 
       exact ⟨by tauto, hij⟩
     obtain ⟨k, hkF, hkmax⟩ := F.exists_max_image id ⟨j, hjF⟩
     simp only [hF, Finset.mem_filter, Finset.mem_union, Finsupp.mem_support_iff] at hkF
-    have habk : x k + y k = 0 := by simpa using hab k hkF.2
+    have habk : x k + y k = 0 := by simpa only [Finsupp.coe_add, Pi.add_apply] using hab k hkF.2
     have above : ∀ l, k < l → x l = 0 ∧ y l = 0 := by
       intro l hkl
       by_contra! hl
@@ -841,7 +842,7 @@ theorem add_mem_cone {x y : I →₀ ℤ} (hx : x ∈ cone) (hy : y ∈ cone) : 
     have h1 := hx k hxk fun l hl => (above l hl).1
     have h2 := hy k hyk fun l hl => (above l hl).2
     omega
-  have hi' : x i + y i ≠ 0 := by simpa using hi
+  have hi' : x i + y i ≠ 0 := by simpa only [ne_eq, Finsupp.coe_add, Pi.add_apply] using hi
   have hxi : x i ≤ 0 := by
     by_cases h : x i = 0
     · omega
@@ -870,10 +871,13 @@ theorem sub_single_mem_cone {y : I →₀ ℤ} {i : I} (hy : ∀ j ∈ y.support
   intro k hk habove
   rcases lt_trichotomy k i with hki | rfl | hik
   · have := habove i hki
-    simp [hyi] at this
-  · simp [hyi]
+    simp only [Finsupp.coe_sub, Pi.sub_apply, hyi, Finsupp.single_eq_same, zero_sub, Int.reduceNeg,
+        neg_eq_zero, one_ne_zero] at this
+  · simp only [Finsupp.coe_sub, Pi.sub_apply, hyi, Finsupp.single_eq_same, zero_sub, Int.reduceNeg,
+      Int.neg_neg_iff_pos, zero_lt_one]
   · have hk' : y k ≠ 0 := by
-      simpa [Finsupp.single_apply, hik.ne] using hk
+      simpa only [ne_eq, Finsupp.coe_sub, Pi.sub_apply, hik.ne, not_false_eq_true,
+          Finsupp.single_eq_of_ne', sub_zero] using hk
     exact absurd (hy k (Finsupp.mem_support_iff.mpr hk')) (not_lt.mpr hik.le)
 
 /-- If every coordinate of `g` lies below `i`, then `e_i - g` is not in the cone. -/
@@ -884,22 +888,25 @@ theorem single_sub_notMem_cone {g : I →₀ ℤ} {i : I} (hg : ∀ j ∈ g.supp
   have := h i (by simp [hgi]) fun j hij => by
     have hgj : g j = 0 :=
       Finsupp.notMem_support_iff.mp fun h' => absurd (hg j h') (not_lt.mpr hij.le)
-    simp [hij.ne, hgj]
-  simp [hgi] at this
+    simp only [Finsupp.coe_sub, Pi.sub_apply, ne_eq, hij.ne, not_false_eq_true,
+        Finsupp.single_eq_of_ne', hgj, sub_self]
+  simp only [Finsupp.coe_sub, Pi.sub_apply, Finsupp.single_eq_same, hgi, sub_zero,
+      Int.reduceLT] at this
 
 /-- `n • e_j - e_j` is not in the cone for `n ≥ 2`. -/
 theorem nsmul_single_sub_notMem_cone (j : I) {n : ℕ} (hn : 2 ≤ n) :
     n • Finsupp.single j (1 : ℤ) - Finsupp.single j 1 ∉ cone := by
   intro h
   have := h j (by simp; omega) fun k hk => by simp [hk.ne]
-  simp at this
+  simp only [Finsupp.smul_single, Int.nsmul_eq_mul, mul_one, Finsupp.coe_sub, Pi.sub_apply,
+      Finsupp.single_eq_same, sub_neg, Nat.cast_lt_one] at this
   omega
 
 /-- The translate `a + S` of the cone, written as `{y | y - a ∈ S}`. -/
 def shift (a : I →₀ ℤ) : Set (I →₀ ℤ) := {y | y - a ∈ cone}
 
 theorem mem_shift_self (a : I →₀ ℤ) : a ∈ shift a := by
-  simpa [shift] using (zero_mem_cone : (0 : I →₀ ℤ) ∈ cone)
+  simpa only [shift, mem_ofPred_eq, sub_self] using (zero_mem_cone : (0 : I →₀ ℤ) ∈ cone)
 
 theorem shift_subset {a b : I →₀ ℤ} (h : b ∈ shift a) : shift b ⊆ shift a := by
   intro y hy
@@ -934,7 +941,7 @@ theorem isOpen_shift (a : I →₀ ℤ) : IsOpen[L.sigma] (shift a) :=
   TopologicalSpace.le_def.mp inf_le_right _ (isOpen_generateFrom_of_mem ⟨a, rfl⟩)
 
 theorem isOpen_cone : IsOpen[L.sigma] (cone : Set (I →₀ ℤ)) := by
-  simpa [shift] using L.isOpen_shift 0
+  simpa only [shift, sub_zero, ofPred_mem_eq] using L.isOpen_shift 0
 
 /-- The `σ`-neighbourhoods of `a` are the `τ`-neighbourhoods of `a` intersected with `a + S`. -/
 theorem nhds_sigma (a : I →₀ ℤ) :
@@ -1021,7 +1028,7 @@ theorem not_continuous_neg_sigma [Nonempty I] :
       simp only [mem_singleton_iff, shift, mem_inter_iff, mem_ofPred_eq, mem_preimage]
       constructor
       · rintro rfl
-        simp [zero_mem_cone]
+        simp only [sub_self, zero_mem_cone, neg_add_cancel, and_self]
       · rintro ⟨h1, h2⟩
         have h2' : -(y - a) ∈ cone := by rwa [neg_sub, sub_eq_neg_add]
         exact sub_eq_zero.mp (eq_zero_of_mem_cone_of_neg_mem h1 h2')
@@ -1061,7 +1068,7 @@ theorem not_countablyCompactSpace_prod_sigma [Nonempty I] :
     · intro m n h
       exact seq_injective j (congrArg Prod.fst h)
     · intro n
-      simp [hD]
+      simp only [hD, mem_ofPred_eq, add_neg_cancel]
   obtain ⟨a, haD, hacc⟩ :=
     isCountablyCompact_iff_infinite_subset_has_accPt.mp hDc.isCountablyCompact D subset_rfl hinf
   have hU : shift a.1 ×ˢ shift a.2 ∈ 𝓝 a :=
@@ -1281,7 +1288,8 @@ theorem le_of_mem_support_of_add_eq_single {x y : I →₀ ℤ} (hx : x ∈ cone
   have hlt := lt_of_not_ge hle
   have hval : ∀ m, i₀ < m → x m + y m = 0 := fun m hm => by
     have h := DFunLike.congr_fun hxy m
-    simpa [Finsupp.single_apply, hm.ne] using h
+    simpa only [Finsupp.coe_add, Pi.add_apply, ne_eq, hm.ne, not_false_eq_true,
+        Finsupp.single_eq_of_ne'] using h
   rcases hx with rfl | ⟨m, hm, hmz⟩
   · exact hk rfl
   have hkm := le_of_posTop hmz hk
@@ -1331,7 +1339,7 @@ theorem isCountablyCompact_coneT [T1Space (I →₀ ℤ)]
   refine ⟨Finsupp.single i 1, single_mem_coneT i zero_le_one, accPt_iff_nhds.2 fun U hU => ?_⟩
   obtain ⟨n, hn⟩ := Ultrafilter.nonempty_of_mem (hT hU)
   refine ⟨s (φ n), ⟨hn, (f (φ n)).property⟩, fun h => lt_irrefl i (hsupp (φ n) i ?_)⟩
-  simp [h]
+  simp only [h, ne_eq, one_ne_zero, not_false_eq_true, Finsupp.support_single, Finset.mem_singleton]
 
 /-- Given ordered free-ultrafilter limits of injective sequences, the cone `T` is a countably
 compact space. -/
@@ -1367,7 +1375,7 @@ theorem not_countablyCompactSpace_coneT_prod [ContinuousAdd (I →₀ ℤ)] [T2S
       rintro _ ⟨q, hq, rfl⟩
       exact le_of_mem_support_of_add_eq_single q.1.property q.2.property hq)
   have hinj : Function.Injective fun n : ℕ => Finsupp.single j (n : ℤ) := fun a b h => by
-    simpa using DFunLike.congr_fun h j
+    simpa only [Finsupp.single_eq_same, Nat.cast_inj] using DFunLike.congr_fun h j
   have hsub : range (fun n : ℕ => Finsupp.single j (n : ℤ)) ⊆
       (fun q : coneT I × coneT I => (q.1 : I →₀ ℤ)) '' A := by
     rintro _ ⟨n, rfl⟩
@@ -1725,9 +1733,10 @@ abbrev F : Type := Omega1 →₀ ZMod 3
 /-- The subgroup of functions vanishing below `α`. -/
 def level (α : Omega1) : AddSubgroup F where
   carrier := {f | ∀ β < α, f β = 0}
-  add_mem' := fun {f g} hf hg β hβ ↦ by simp [hf β hβ, hg β hβ]
+  add_mem' := fun {f g} hf hg β hβ ↦ by simp only [coe_add, Pi.add_apply, hf β hβ, hg β hβ,
+      add_zero]
   zero_mem' := fun _ _ ↦ rfl
-  neg_mem' := fun {f} hf β hβ ↦ by simp [hf β hβ]
+  neg_mem' := fun {f} hf β hβ ↦ by simp only [coe_neg, Pi.neg_apply, hf β hβ, neg_zero]
 
 theorem mem_level {α : Omega1} {f : F} : f ∈ level α ↔ ∀ β < α, f β = 0 := Iff.rfl
 
@@ -1735,7 +1744,7 @@ theorem level_anti {α γ : Omega1} (h : α ≤ γ) : level γ ≤ level α :=
   fun _ hf β hβ ↦ hf β (hβ.trans_le h)
 
 theorem single_mem_level (α : Omega1) (c : ZMod 3) : single α c ∈ level α :=
-  fun β hβ ↦ by simp [hβ.ne']
+  fun β hβ ↦ by simp only [ne_eq, hβ.ne', not_false_eq_true, single_eq_of_ne']
 
 /-- The filter basis of the subgroups `level α`. -/
 @[instance_reducible]
@@ -1913,7 +1922,7 @@ theorem isGDeltaPreserving_G : IsGDeltaPreserving G :=
 def σ : G →+ F := Finsupp.liftAddHom fun _ ↦ AddMonoidHom.id F
 
 theorem σ_single (k : ℕ) (y : F) : σ (single k y) = y := by
-  simp [σ]
+  simp only [σ, liftAddHom_apply, AddMonoidHom.coe_id, id_eq, sum_single_index]
 
 theorem σ_mem_level {g : G} {α : Omega1} (hg : ∀ n, g n ∈ level α) : σ g ∈ level α := by
   rw [σ, liftAddHom_apply]
@@ -1923,7 +1932,7 @@ theorem continuous_σ : Continuous σ := by
   refine continuous_of_continuousAt_zero σ fun s hs ↦ ?_
   obtain ⟨α, hα⟩ := mem_nhdsF.1 hs
   refine mem_map.2 (mem_nhdsG.2 ⟨0, α, fun y hy ↦ ?_⟩)
-  simpa using hα (σ y) (σ_mem_level hy.1)
+  simpa only [zero_add, mem_preimage, map_zero] using hα (σ y) (σ_mem_level hy.1)
 
 theorem isOpenMap_σ : IsOpenMap σ := by
   intro U hU
@@ -2155,7 +2164,7 @@ theorem boxes {I : Type} (size : #I = ℵ₁) (h : SmallDom) :
     exact (Nat.le_ceil _).trans (by exact_mod_cast hh)
   · rw [dite_eq_right hs]
     have hz : x.val i = 0 := by_contra fun hn ↦ hs (ha (mem_image_of_mem e hn))
-    simp [hz]
+    simp only [ne_eq, hz, abs_zero, CharP.cast_eq_zero, Std.le_refl]
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4406
 
@@ -2383,7 +2392,7 @@ private theorem coordinate_limit (e : G ≃ₜ (I → ℝ)) (hG : IsPrecompactGr
     intro k
     by_cases hk : k ∈ J
     · simpa [ext, hk] using (continuous_apply (A := fun _ : J => ℝ) ⟨k, hk⟩)
-    · simp [ext, hk, continuous_const]
+    · simp only [hk, ↓reduceDIte, continuous_const, ext]
   let u (a : G) (j : J) := e (a * x) j.val
   have hu : Tendsto u p (𝓝 l) := tendsto_pi_nhds.mpr hl
   have ht := (hf.comp (he.prodMk (continuous_const (y := e x)))).continuousAt.tendsto.comp hu
@@ -2398,7 +2407,7 @@ theorem disproved : ¬ At371GroupHomeoUncountableRealPowerPrecompact := by
   have := hg.1
   have hne : Nonempty I := by
     by_contra! h
-    simp at hi
+    simp only [Cardinal.mk_eq_zero, not_lt_zero] at hi
   let i := Classical.choice hne
   let s (n : ℕ) := e.symm (fun _ => (n : ℝ))
   let p := (Ultrafilter.of (atTop : Filter ℕ)).map s
@@ -2485,7 +2494,7 @@ private theorem lindelof_eval (h : ∀ n : ℕ, IsLindelof (univ : Set (Fin n �
   have hw : (spanEv X : Set (C(X, ℝ) → ℝ)) = ⋃ n, ⋃ a, w n a '' univ := by
     ext g
     change (∃ n a x, w n a x = g) ↔ _
-    simp
+    simp only [image_univ, mem_iUnion, mem_range]
   rw [hw]
   refine isLindelof_iUnion fun n ↦ isLindelof_iUnion fun a ↦ (h n).image ?_
   exact continuous_finsetSum _ fun i _ ↦
@@ -2556,7 +2565,7 @@ public theorem op0658 : ¬ At515TwoLindelofGroupsEmbedInLindelofGroup := by
   let := metrizableSpaceMetric Cantor
   have hzero : Tendsto (fun t : B ↦ dist t.val a) F (𝓝[>] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨?_, hne.mono fun _ ht ↦ dist_pos.mpr ht⟩
-    simpa using ha.dist (tendsto_const_nhds (x := a))
+    simpa only [dist_self] using ha.dist (tendsto_const_nhds (x := a))
   have hinf := tendsto_inv_nhdsGT_zero.comp hzero
   by_cases hab : a ∈ B
   · have hb : Tendsto (fun t : B ↦ t) F (𝓝 (⟨a, hab⟩ : B)) := tendsto_subtype_rng.mpr ha
@@ -2728,7 +2737,7 @@ theorem noCechCompleteSum : ¬ At466RealPowerOmegaOneCechCompleteSelfGrasp := by
       obtain ⟨k, b, hb⟩ :=
         hv (fun z : B => z.val i) ((continuous_apply i).comp continuous_subtypeVal)
       refine ⟨pair (j, k), a + b, fun y hy => ?_⟩
-      have hy' : y ∈ U j ×ˢ V k := by simpa [N] using hsub _ hy
+      have hy' : y ∈ U j ×ˢ V k := by simpa only [mem_prod, Equiv.symm_apply_apply] using hsub _ hy
       exact add_lt_add (ha _ hy'.1) (hb _ hy'.2)
     obtain ⟨n, hn⟩ := local_of_sequence hI f W hh
     exact ⟨W n, hw n, hxw n, hn⟩
@@ -2886,7 +2895,7 @@ private theorem compact_box {I : Type} (r : I → ℕ) (hr : {i | r i ≠ 0}.Cou
   intro hz
   have h := hf i trivial
   apply hi
-  simpa [hz] using h
+  simpa only [hz, CharP.cast_eq_zero, neg_zero, Icc_self, mem_singleton_iff] using h
 
 private theorem compact_cover {I : Type} (hI : #I = ℵ₁)
     (hd : CardinalCharacteristics.dominatingNumber = ℵ₁) :
@@ -2923,7 +2932,7 @@ private theorem compact_cover {I : Type} (hI : #I = ℵ₁)
     · have hz : g.val i = 0 := by
         by_contra h
         exact hi (ha (mem_image_of_mem e h))
-      simp [r, hi, hz]
+      simp only [ne_eq, hz, abs_zero, hi, ↓reduceDIte, CharP.cast_eq_zero, Std.le_refl, r]
 
 private def side {I T : Type} (e : Bool × T ↪ I) (i : I) : Bool :=
   open Classical in decide (i ∈ range fun t ↦ e (true, t))
@@ -3109,14 +3118,15 @@ private theorem zone_iff (e : I ≃ Labels) (b : Index → I → ℕ)
   have tag (v : C) (hv : v ≠ l) :
       x (e.symm (v, k, j)) = if (k, j) = (l, u) then 1 else 0 := by
     have h := hx (e.symm (v, k, j)) (mem_univ _)
-    simpa [cell, Equiv.apply_symm_apply, hv, marker] using h
+    simpa only [Prod.mk.injEq, Equiv.apply_symm_apply, hv, ↓reduceIte, marker,
+        mem_singleton_iff] using h
   constructor
   · intro hz
     obtain ⟨v, hv, hv'⟩ := (by decide : ∀ a b : C, ∃ c : C, c ≠ a ∧ c ≠ b) k l
     have pos := mem_iInter.mp (mem_iInter.mp hz v) hv
     change 0 < x (e.symm (v, k, j)) at pos
     by_contra hn
-    simp [tag v hv', Ne.symm hn] at pos
+    simp only [tag v hv', Ne.symm hn, ↓reduceIte, lt_self_iff_false] at pos
   · rintro he
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
     apply mem_iInter.mpr
@@ -3124,7 +3134,7 @@ private theorem zone_iff (e : I ≃ Labels) (b : Index → I → ℕ)
     apply mem_iInter.mpr
     intro hv
     change 0 < x (e.symm (v, l, u))
-    simp [tag v hv]
+    simp only [tag v hv, ↓reduceIte, zero_lt_one]
 
 private theorem family_lc (e : I ≃ Labels) (b : Index → I → ℕ)
     (support : ∀ j, {i | b j i ≠ 0}.Countable) :
@@ -3160,7 +3170,7 @@ private theorem encode_mem (e : I ≃ Labels) (b : Index → I → ℕ)
   by_cases hi : (e i).1 = k
   · rw [ite_eq_left hi, ite_eq_left hi]
     exact abs_le.mp (h i)
-  · simp [hi]
+  · simp only [hi, ↓reduceIte, mem_singleton_iff]
 
 /-- A pointwise dominating family of size ℵ₁ yields locally compact generators. -/
 theorem sufficient (hd : SmallDom) :
@@ -3180,7 +3190,8 @@ theorem sufficient (hd : SmallDom) :
   have eqn : (∑ k : C, g k) = x.val := by
     funext i
     simp only [Finset.sum_apply, g, Pi.sub_apply, encode]
-    simp [ite_sub_ite]
+    simp only [ne_eq, Pi.zero_apply, ite_sub_ite, sub_zero, sub_self, Finset.sum_ite_eq,
+        Finset.mem_univ, ↓reduceIte]
   exact eqn ▸ H.sum_mem (fun k _ ↦ hg k)
 
 /-- The printed generator assertion is equivalent to pointwise domination by ℵ₁ functions. -/
@@ -3460,7 +3471,7 @@ theorem isDeltaTight_of_countablyTight [h : CountablyTightSpace X] : IsDeltaTigh
 omit [TopologicalSpace X] in
 theorem sUnion_singletons (A : Set X) : ⋃₀ ((fun a ↦ ({a} : Set X)) '' A) = A := by
   ext x
-  simp
+  simp only [sUnion_image, biUnion_of_singleton]
 
 theorem not_isGDeltaTight_of (hG : ∀ x : X, IsGδ ({x} : Set X))
     (h : ¬ CountablyTightSpace X) : ¬ IsGDeltaTight X := by
@@ -3494,7 +3505,7 @@ theorem isGδ_singleton_prod {Y : Type} [TopologicalSpace Y] (hX : ∀ x : X, Is
     (hY : ∀ y : Y, IsGδ ({y} : Set Y)) (p : X × Y) : IsGδ ({p} : Set (X × Y)) := by
   have : ({p} : Set (X × Y)) = Prod.fst ⁻¹' {p.1} ∩ Prod.snd ⁻¹' {p.2} := by
     ext q
-    simp [Prod.ext_iff]
+    simp only [mem_singleton_iff, Prod.ext_iff, mem_inter_iff, mem_preimage]
   rw [this]
   exact ((hX p.1).preimage continuous_fst).inter ((hY p.2).preimage continuous_snd)
 

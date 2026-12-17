@@ -55,9 +55,11 @@ universe v u
 
 variable {V : Type u} [Category.{v} V] [Preadditive V] [HasBinaryBiproducts V]
 
-lemma down_rel_succ (i : ℤ) : (ComplexShape.down ℤ).Rel (i + 1) i := by simp
+lemma down_rel_succ (i : ℤ) : (ComplexShape.down ℤ).Rel (i + 1) i := by simp only [
+    ComplexShape.down_Rel]
 
-lemma down_rel_pred (i : ℤ) : (ComplexShape.down ℤ).Rel i (i - 1) := by simp
+lemma down_rel_pred (i : ℤ) : (ComplexShape.down ℤ).Rel i (i - 1) := by simp only [
+    ComplexShape.down_Rel, sub_add_cancel]
 
 section ConeContraction
 
@@ -70,7 +72,7 @@ lemma contraction_comm {K : ChainComplex V ℤ} (H : Homotopy (𝟙 K) 0) (i k l
     𝟙 (K.X i) = K.d i k ≫ H.hom k i + H.hom i l ≫ K.d l i := by
   have h := H.comm i
   rw [dNext_eq _ hk, prevD_eq _ hl] at h
-  simpa using h
+  simpa only [id_f, zero_f, add_zero] using h
 
 /-- The homotopy inverse `g = inr^* s inl` extracted from a contraction `s` of `Cone(f)`. -/
 @[simps]
@@ -80,7 +82,9 @@ def coneInv : Y ⟶ X where
     obtain rfl : i = i' + 1 := by simp at h; omega
     have e := congrArg (fun φ ↦ inrX f (i' + 1) ≫ φ ≫ fstX f (i' + 1) i' (down_rel_succ i'))
       (contraction_comm H (i' + 1) i' (i' + 1 + 1) (down_rel_succ i') (down_rel_succ (i' + 1)))
-    simp [d_fstX f _ _ _ (down_rel_succ (i' + 1)) (down_rel_succ i')] at e
+    simp only [homotopyCofiber_X, id_comp, inrX_fstX, homotopyCofiber_d, add_comp, assoc,
+        d_fstX f _ _ _ (down_rel_succ (i' + 1)) (down_rel_succ i'), comp_neg, comp_add,
+        inrX_d_assoc] at e
     simp only [assoc]
     exact (add_neg_eq_zero.mp e.symm).symm
 
@@ -105,7 +109,8 @@ def coneInvHomotopyY : Homotopy (coneInv H ≫ f) (𝟙 Y) :=
       ext i
       have e := congrArg (fun φ ↦ inrX f i ≫ φ ≫ sndX f i)
         (contraction_comm H i (i - 1) (i + 1) (down_rel_pred i) (down_rel_succ i))
-      simp [d_sndX f (i + 1) i (down_rel_succ i)] at e
+      simp only [homotopyCofiber_X, id_comp, inrX_sndX, homotopyCofiber_d, add_comp, assoc,
+          d_sndX f (i + 1) i (down_rel_succ i), comp_add, inrX_d_assoc] at e
       rw [add_f_apply, Homotopy.nullHomotopicMap'_f (down_rel_succ i) (down_rel_pred i)]
       simp only [comp_f, coneInv_f, id_f, e, assoc, comp_neg, neg_comp]
       abel) (zero_add _)
@@ -144,7 +149,8 @@ omit [HasBinaryBiproducts V] in
 lemma adjHomotopy_hom (i j : ℤ) :
     (adjHomotopy e).hom i j = -(e.homotopyHomInvId.hom i j ≫ e.hom.f j ≫ e.inv.f j) +
       e.hom.f i ≫ e.homotopyInvHomId.hom i j ≫ e.inv.f j + e.homotopyHomInvId.hom i j := by
-  simp [adjHomotopy]
+  simp only [adjHomotopy, Homotopy.trans_hom, Homotopy.symm_hom, homotopyCongr_hom,
+      Homotopy.compRight_hom, comp_f, Homotopy.compLeft_hom, assoc]
 
 omit [HasBinaryBiproducts V] in
 /-- The defect `f h₁ - h₂ f`, a degree-one cycle. -/
@@ -163,7 +169,7 @@ lemma defect_anticomm (a b c : ℤ) (hab : (ComplexShape.down ℤ).Rel b a)
       e.homotopyInvHomId.hom a b ≫ Y.d b a) - (X.d a c ≫ e.homotopyHomInvId.hom c a +
       e.homotopyHomInvId.hom a b ≫ X.d b a) ≫ e.hom.f a = 0 := by
     rw [← sub_eq_iff_eq_add.mpr h₁, ← sub_eq_iff_eq_add.mpr h₂]
-    simp
+    simp only [comp_sub, comp_id, sub_comp, assoc, id_comp, sub_self]
   rw [← this]
   simp only [comp_add, add_comp, assoc]
   abel
@@ -202,8 +208,15 @@ lemma nullHomotopicMap'_coneContractionHom :
       simp only [defect, adjHomotopy_hom, comp_sub, sub_comp, add_comp, assoc, neg_comp, comp_id]
       abel
   · apply ext_to_X e.hom i (i - 1) (down_rel_pred i)
-    · simp [coneContractionHom, d_fstX e.hom _ _ _ (down_rel_succ i) (down_rel_pred i)]
-    · simp [coneContractionHom, d_sndX e.hom _ _ (down_rel_succ i)]
+    · simp only [homotopyCofiber_X, homotopyCofiber_d, coneContractionHom, comp_sub, comp_add,
+        add_comp, sub_comp, assoc, inrX_d, inrX_d_assoc, inrX_fstX_assoc, zero_comp, comp_zero,
+        sub_self, inrX_sndX_assoc, zero_add, inlX_fstX, comp_id, inrX_fstX, sub_zero,
+        d_fstX e.hom _ _ _ (down_rel_succ i) (down_rel_pred i), comp_neg, inlX_fstX_assoc,
+        Hom.comm, add_neg_cancel, id_f]
+    · simp only [homotopyCofiber_X, homotopyCofiber_d, coneContractionHom, comp_sub, comp_add,
+        add_comp, sub_comp, assoc, inrX_d, inrX_d_assoc, inrX_fstX_assoc, zero_comp, comp_zero,
+        sub_self, inrX_sndX_assoc, zero_add, inlX_sndX, inrX_sndX, comp_id, zero_sub,
+        d_sndX e.hom _ _ (down_rel_succ i), inlX_fstX_assoc, inlX_sndX_assoc, add_zero, id_f]
       have β := homotopy_comm e.homotopyInvHomId i (i - 1) (i + 1) (down_rel_pred i)
         (down_rel_succ i)
       simp only [comp_f, id_f] at β
@@ -246,21 +259,21 @@ omit [HasBinaryBiproducts V] in
 lemma i_q (n : ℤ) : i.f n ≫ q.f n = 0 := by
   have h : i.f n ≫ q.f n = i.f n ≫ q.f n + i.f n ≫ q.f n := by
     conv_lhs => rw [← id_comp (q.f n), ← S.total n]
-    simp [add_comp]
-  simpa using h
+    simp only [add_comp, assoc, sq, comp_id, comp_add, it_assoc]
+  simpa only [left_eq_add] using h
 
 omit [HasBinaryBiproducts V] in
 @[reassoc (attr := simp)]
 lemma s_t (n : ℤ) : S.s n ≫ S.t n = 0 := by
   have h : S.s n ≫ S.t n = S.s n ≫ (S.t n ≫ i.f n + q.f n ≫ S.s n) ≫ S.t n := by
     rw [S.total, id_comp]
-  simpa [comp_add, add_comp] using h
+  simpa only [add_comp, assoc, it, comp_id, comp_add, sq_assoc, left_eq_add] using h
 
 omit [HasBinaryBiproducts V] in
 /-- `d t = t d + q s d t`. -/
 lemma d_t (a b : ℤ) : M.d a b ≫ S.t b = S.t a ≫ K.d a b + q.f a ≫ S.s a ≫ M.d a b ≫ S.t b := by
   conv_lhs => rw [← id_comp (M.d a b), ← S.total a]
-  simp [add_comp]
+  simp only [add_comp, assoc, Hom.comm, it, comp_id]
 
 omit [HasBinaryBiproducts V] in
 /-- `s d = d s + s d t i`. -/
@@ -278,7 +291,7 @@ lemma d_i_h_q (hM : Homotopy (𝟙 M) 0) (a b c : ℤ) (hab : (ComplexShape.down
     K.d a b ≫ i.f b ≫ hM.hom b a ≫ q.f a = -(i.f a ≫ hM.hom a c ≫ q.f c ≫ Q.d c a) := by
   have c₁ := contraction_comm hM a b c hab hca
   rw [← i.comm_assoc, ← assoc (M.d a b), eq_sub_of_add_eq c₁.symm]
-  simp [sub_comp, q.comm, S.i_q]
+  simp only [sub_comp, id_comp, assoc, comp_sub, S.i_q, zero_sub, q.comm]
 
 omit [HasBinaryBiproducts V] in
 /-- `θ = s d t` anticommutes with the differentials. -/
@@ -288,7 +301,7 @@ lemma s_d_t_d (a b c : ℤ) :
   have e : S.t b ≫ K.d b c = M.d b c ≫ S.t c - q.f b ≫ S.s b ≫ M.d b c ≫ S.t c :=
     eq_sub_of_add_eq (S.d_t b c).symm
   rw [e, comp_sub, comp_sub, M.d_comp_d_assoc, ← q.comm_assoc, S.sq_assoc]
-  simp
+  simp only [zero_comp, comp_zero, zero_sub]
 
 /-- **Two-out-of-three, left**: if `M` and `Q` are contractible, so is `K`. -/
 def contractionLeft (hM : Homotopy (𝟙 M) 0) (hQ : Homotopy (𝟙 Q) 0) : Homotopy (𝟙 K) 0 :=
@@ -385,8 +398,12 @@ def DegreewiseSplit.cone {l : K ⟶ K'} {m : M ⟶ M'} {r : Q ⟶ Q'} (h₁ : i 
   sq n := by apply ext_from_X r (n - 1) n (down_rel_pred n) <;> simp
   total n := by
     apply ext_from_X m (n - 1) n (down_rel_pred n)
-    · simp [add_comp]
-    · simp [add_comp]
+    · simp only [homotopyCofiber_X, add_comp, assoc, inlX_coneMap_f, inrX_coneMap_f, comp_add,
+        coneMap_f_fstX_assoc, coneMap_f_sndX_assoc, inlX_fstX_assoc, inlX_sndX_assoc, zero_comp,
+        add_zero, total_assoc, comp_id]
+    · simp only [homotopyCofiber_X, add_comp, assoc, inlX_coneMap_f, inrX_coneMap_f, comp_add,
+        coneMap_f_fstX_assoc, coneMap_f_sndX_assoc, inrX_fstX_assoc, zero_comp, inrX_sndX_assoc,
+        zero_add, total_assoc, comp_id]
 
 /-- **Two-out-of-three (R2), left**: for a strictly commuting ladder of degreewise split
 sequences whose middle and right maps are homotopy equivalences, the left map `l` is one
@@ -423,7 +440,8 @@ variable {C D R : ChainComplex V ℤ} {j : C ⟶ D} {q : D ⟶ R} (S : Degreewis
 @[simps]
 def coneToCoker : cone j ⟶ R where
   f n := sndX j n ≫ q.f n
-  comm' n n' h := by simp [d_sndX_assoc j n n' h, S.i_q]
+  comm' n n' h := by simp only [homotopyCofiber_X, assoc, Hom.comm, homotopyCofiber_d,
+      d_sndX_assoc j n n' h, add_comp, S.i_q, comp_zero, zero_add]
 
 /-- The inverse `τ = (s, -e)` with `je = d s - s d` (l. 1009). -/
 @[simps]
@@ -433,11 +451,16 @@ def cokerToCone : R ⟶ cone j where
   comm' n n' h := by
     obtain rfl : n' = n - 1 := by simp at h; omega
     apply ext_to_X j (n - 1) (n - 1 - 1) (down_rel_pred _)
-    · simp [d_fstX j n (n - 1) (n - 1 - 1) h (down_rel_pred _), S.s_d_t_d]
-    · simp [d_sndX j n (n - 1) h, S.s_d n (n - 1)]
+    · simp only [homotopyCofiber_X, assoc, homotopyCofiber_d, sub_comp, inrX_d, inrX_fstX,
+        comp_zero, d_fstX j n (n - 1) (n - 1 - 1) h (down_rel_pred _), comp_neg, inlX_fstX_assoc,
+        S.s_d_t_d, neg_neg, zero_sub, comp_sub, inlX_fstX, comp_id]
+    · simp only [homotopyCofiber_X, assoc, homotopyCofiber_d, sub_comp, inrX_d, inrX_sndX, comp_id,
+        S.s_d n (n - 1), d_sndX j n (n - 1) h, comp_add, inlX_fstX_assoc, inlX_sndX_assoc,
+        zero_comp, add_zero, add_sub_cancel_right, comp_sub, inlX_sndX, comp_zero, sub_zero]
 
 lemma cokerToCone_coneToCoker : cokerToCone S ≫ coneToCoker S = 𝟙 R := by
-  ext n; simp
+  ext n; simp only [comp_f, homotopyCofiber_X, cokerToCone_f, assoc, coneToCoker_f, sub_comp,
+      inrX_sndX_assoc, DegreewiseSplit.sq, inlX_sndX_assoc, zero_comp, comp_zero, sub_zero, id_f]
 
 /-- **The cone of a degreewise split mono is its cokernel**: `Cone(j) ⟶ D/C` is a homotopy
 equivalence, with homotopy `h = k(1 - τq)`, `k(x, c) = (0, t x)` (l. 1009–1013). -/
@@ -450,13 +473,29 @@ def coneToCokerEquiv : HomotopyEquiv (cone j) R where
       rw [add_f_apply, Homotopy.nullHomotopicMap'_f (down_rel_succ n) (down_rel_pred n)]
       apply ext_from_X j (n - 1) n (down_rel_pred n)
       · apply ext_to_X j n (n - 1) (down_rel_pred n)
-        · simp [inlX_d_assoc j n (n - 1) (n - 1 - 1) (down_rel_pred n) (down_rel_pred _)]
-        · simp [inlX_d_assoc j n (n - 1) (n - 1 - 1) (down_rel_pred n) (down_rel_pred _)]
+        · simp only [homotopyCofiber_X, homotopyCofiber_d, comp_neg, neg_comp, assoc, id_f,
+            comp_add, inlX_d_assoc j n (n - 1) (n - 1 - 1) (down_rel_pred n) (down_rel_pred _),
+            add_comp, inlX_sndX_assoc, zero_comp, comp_zero, neg_zero, inrX_sndX_assoc,
+            DegreewiseSplit.it_assoc, zero_add, add_zero, comp_id, neg_add_cancel, comp_f,
+            coneToCoker_f, cokerToCone_f, comp_sub, sub_self]
+        · simp only [homotopyCofiber_X, homotopyCofiber_d, comp_neg, neg_comp, assoc, id_f,
+            comp_add, inlX_d_assoc j n (n - 1) (n - 1 - 1) (down_rel_pred n) (down_rel_pred _),
+            add_comp, inlX_sndX_assoc, zero_comp, comp_zero, neg_zero, inrX_sndX_assoc,
+            DegreewiseSplit.it_assoc, zero_add, add_zero, comp_id, neg_add_cancel, comp_f,
+            coneToCoker_f, cokerToCone_f, comp_sub, sub_self]
       · apply ext_to_X j n (n - 1) (down_rel_pred n)
-        · simp [d_fstX j _ _ _ (down_rel_succ n) (down_rel_pred n)]
+        · simp only [homotopyCofiber_X, homotopyCofiber_d, comp_neg, neg_comp, assoc, id_f,
+            comp_add, inrX_d_assoc, inrX_sndX_assoc, comp_id, add_comp, inlX_fstX,
+            d_fstX j _ _ _ (down_rel_succ n) (down_rel_pred n), inlX_fstX_assoc, neg_neg,
+            inrX_fstX, add_zero, comp_f, coneToCoker_f, cokerToCone_f, comp_sub, sub_comp,
+            comp_zero, zero_sub]
           nth_rewrite 1 [S.d_t n (n - 1)]
           abel
-        · simp [d_sndX j _ _ (down_rel_succ n)]
+        · simp only [homotopyCofiber_X, homotopyCofiber_d, comp_neg, neg_comp, assoc, id_f,
+            comp_add, inrX_d_assoc, inrX_sndX_assoc, comp_id, add_comp, inlX_sndX, comp_zero,
+            neg_zero, d_sndX j _ _ (down_rel_succ n), inlX_fstX_assoc, inlX_sndX_assoc, zero_comp,
+            add_zero, zero_add, inrX_sndX, comp_f, coneToCoker_f, cokerToCone_f, comp_sub,
+            sub_comp, sub_zero]
           rw [← S.total n]
           abel) (zero_add _)
   homotopyInvHomId := Homotopy.ofEq (cokerToCone_coneToCoker S)
@@ -477,8 +516,8 @@ def DegreewiseSplit.dual {K M Q : ChainComplex V ℤ} {i : K ⟶ M} {q : M ⟶ Q
     (S : DegreewiseSplit i q) : DegreewiseSplit (dualHom J N q) (dualHom J N i) where
   t n := J.star (S.s (N - n))
   s n := J.star (S.t (N - n))
-  it n := by simp [← J.star_comp]
-  sq n := by simp [← J.star_comp]
+  it n := by simp only [dualComplex_X, dualHom_f, ← J.star_comp, sq, StrictInvolution.star_id]
+  sq n := by simp only [dualComplex_X, dualHom_f, ← J.star_comp, it, StrictInvolution.star_id]
   total n := by
     simp only [dualHom_f, ← J.star_comp, ← J.star_add]
     rw [add_comm, S.total]
@@ -697,7 +736,8 @@ lemma diagMat_ne (d : ∀ v, X.obj v ⟶ Y.obj v) {w v : ℤ} (h : v ≠ w) : di
   dite_eq_right h
 
 lemma propLE_diagMat (d : ∀ v, X.obj v ⟶ Y.obj v) : PropLE (diagMat d) 0 := fun w v h ↦
-  diagMat_ne d fun hvw ↦ by subst hvw; simp at h
+  diagMat_ne d fun hvw ↦ by subst hvw; simp only [CharP.cast_eq_zero, sub_self, abs_zero,
+      lt_self_iff_false] at h
 
 lemma diagMat_matComp (d : ∀ v, X.obj v ⟶ Y.obj v) (g : Mat Y Z) :
     matComp (diagMat d) g = fun u v ↦ d v ≫ g u v := by

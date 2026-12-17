@@ -81,11 +81,11 @@ lemma zero_apply (k : ℕ) : (0 : RealDirectSum) k = 0 :=
 lemma single_apply (k j : ℕ) (r : ℝ) :
     single k r j = if k = j then r else 0 := by
   change Finsupp.single k r j = _
-  simp [Finsupp.single_apply]
+  simp only [Finsupp.single_apply]
 
 @[simp]
 lemma single_zero (k : ℕ) : single k 0 = 0 := by
-  ext j; simp
+  ext j; simp only [single_apply, ite_self, zero_apply]
 
 @[simp]
 lemma add_apply (x y : RealDirectSum) (k : ℕ) : (x + y) k = x k + y k :=
@@ -107,7 +107,7 @@ lemma finset_sum_apply {ι : Type*} (s : Finset ι) (f : ι → RealDirectSum) (
     (∑ i ∈ s, f i) k = ∑ i ∈ s, f i k := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty => simp only [Finset.sum_empty, zero_apply]
   | @insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha, add_apply, ih]
 
@@ -123,24 +123,24 @@ lemma embedN_apply (n : ℕ) (v : Fin n → ℝ) (k : ℕ) :
   by_cases h : k < n
   · simp only [h, ↓reduceDIte]
     rw [Finset.sum_eq_single ⟨k, h⟩]
-    · simp
+    · simp only [single_apply, ↓reduceIte]
     · intro i _ hi
       have hne : i.val ≠ k := fun heq ↦ hi (Fin.ext heq)
-      simp [hne]
+      simp only [single_apply, hne, ↓reduceIte]
     · intro hmem; exact (hmem (Finset.mem_univ _)).elim
   · simp only [h, ↓reduceDIte]
     refine Finset.sum_eq_zero fun i _ ↦ ?_
     have hne : i.val ≠ k := by omega
-    simp [hne]
+    simp only [single_apply, hne, ↓reduceIte]
 
 lemma embedN_injective (n : ℕ) : Injective (embedN n) := by
   intro u v huv
   ext i
   have := congrFun (congrArg DFunLike.coe huv) i.val
-  simpa [embedN_apply, i.isLt] using this
+  simpa only [embedN_apply, i.isLt, ↓reduceDIte, Fin.eta] using this
 
 lemma embedN_zero (n : ℕ) : embedN n 0 = 0 := by
-  ext k; simp [embedN_apply]
+  ext k; simp only [embedN_apply, Pi.zero_apply, dite_eq_ite, ite_self, zero_apply]
 
 lemma embedN_add (n : ℕ) (u v : Fin n → ℝ) :
     embedN n (u + v) = embedN n u + embedN n v := by
@@ -161,7 +161,7 @@ lemma exists_embedN (x : RealDirectSum) : ∃ (n : ℕ) (v : Fin n → ℝ), emb
   ext k
   rw [embedN_apply]
   by_cases h : k < n
-  · simp [h]
+  · simp only [h, ↓reduceDIte]
   · simp only [h, ↓reduceDIte]
     by_contra hne
     have hmem : k ∈ (x : ℕ →₀ ℝ).support := Finsupp.mem_support_iff.mpr (Ne.symm hne)
@@ -174,7 +174,7 @@ instance instTopologicalSpace : TopologicalSpace RealDirectSum :=
 
 lemma isOpen_iff (U : Set RealDirectSum) :
     IsOpen U ↔ ∀ n : ℕ, IsOpen (embedN n ⁻¹' U) := by
-  simp [isOpen_iSup_iff, isOpen_coinduced]
+  simp only [isOpen_iSup_iff, isOpen_coinduced]
 
 lemma isClosed_iff (F : Set RealDirectSum) :
     IsClosed F ↔ ∀ n : ℕ, IsClosed (embedN n ⁻¹' F) := by
@@ -231,15 +231,15 @@ lemma isOpen_openBox (x₀ : RealDirectSum) (ε : ℕ → ℝ) : IsOpen (openBox
     constructor
     · intro hv
       refine ⟨fun i ↦ ?_, fun k hk ↦ ?_⟩
-      · simpa [embedN_apply, i.isLt] using hv i.val
+      · simpa only [embedN_apply, i.isLt, ↓reduceDIte, Fin.eta] using hv i.val
       · have hnot : ¬(k < n) := by omega
         have := hv k
-        simpa [embedN_apply, hnot, abs_neg] using this
+        simpa only [gt_iff_lt, embedN_apply, hnot, ↓reduceDIte, zero_sub, abs_neg] using this
     · rintro ⟨h1, h2⟩ k
       by_cases hk : k < n
       · simpa [embedN_apply, hk] using h1 ⟨k, hk⟩
       · have := h2 k (by omega)
-        simpa [embedN_apply, hk, abs_neg] using this
+        simpa only [embedN_apply, hk, ↓reduceDIte, zero_sub, abs_neg, gt_iff_lt] using this
   rw [heq]
   refine (isOpen_iInter_of_finite fun i ↦ ?_).inter ?_
   · exact isOpen_lt (continuous_abs.comp ((continuous_apply i).sub continuous_const))
@@ -253,7 +253,7 @@ lemma isOpen_openBox (x₀ : RealDirectSum) (ε : ℕ → ℝ) : IsOpen (openBox
       rw [this]; exact isOpen_empty
 
 lemma mem_openBox_self (x₀ : RealDirectSum) {ε : ℕ → ℝ} (hε : ∀ k, 0 < ε k) :
-    x₀ ∈ openBox x₀ ε := fun k ↦ by simpa using hε k
+    x₀ ∈ openBox x₀ ε := fun k ↦ by simpa only [sub_self, abs_zero] using hε k
 
 /-- Helper: extending a closed box in `ℝ^n` to `ℝ^(n+1)` inside an open set `U`. -/
 private lemma box_step (x₀ : RealDirectSum) {U : Set RealDirectSum} (hUo : IsOpen U)
@@ -281,12 +281,12 @@ private lemma box_step (x₀ : RealDirectSum) {U : Set RealDirectSum} (hUo : IsO
       rw [embedN_apply, embedN_apply]
       by_cases hkn : k < n
       · have hkn1 : k < n + 1 := by omega
-        simp [hkn, hkn1]
+        simp only [hkn1, ↓reduceDIte, hkn]
       · by_cases hkn1 : k < n + 1
         · have hk : k = n := by omega
           subst hk
-          simp [hvn]
-        · simp [hkn, hkn1]
+          simp only [lt_add_iff_pos_right, Order.lt_one_iff, ↓reduceDIte, hvn, lt_self_iff_false]
+        · simp only [hkn1, ↓reduceDIte, hkn]
     rw [mem_preimage, heq]
     refine hsub (fun i ↦ v ⟨i.val, by omega⟩) fun i ↦ ?_
     have hi := hv ⟨i.val, by omega⟩ (Set.mem_univ _)
@@ -302,12 +302,12 @@ private lemma box_step (x₀ : RealDirectSum) {U : Set RealDirectSum} (hUo : IsO
     · simp only [hj, ↓reduceDIte, w, ↓reduceIte, mem_Icc]
       have h1 := abs_sub_le_iff.mp (hv ⟨j.val, hj⟩)
       exact ⟨by linarith [h1.1, h1.2], by linarith [h1.1, h1.2]⟩
-    · simp [hj, w]
+    · simp only [hj, ↓reduceDIte, Icc_self, ↓reduceIte, mem_singleton_iff, w]
   have hdist : dist v w < δ := by
     rw [dist_pi_lt_iff hδpos]
     intro j
     by_cases hj : j.val < n
-    · simp [w, hj, hδpos]
+    · simp only [hj, ↓reduceIte, dist_self, hδpos, w]
     · have hjn_val : j.val = n := by have := j.isLt; omega
       have hjn : j = ⟨n, Nat.lt_succ_self n⟩ := Fin.ext hjn_val
       rw [hjn]
@@ -331,8 +331,8 @@ theorem exists_openBox_subset {x₀ : RealDirectSum} {U : Set RealDirectSum}
     ext k
     rw [embedN_apply]
     by_cases hk : k < M
-    · simp [hk]
-    · simp [hk, hx₀M k (by omega)]
+    · simp only [hk, ↓reduceDIte]
+    · simp only [hk, ↓reduceDIte, hx₀M k (by omega)]
   have hopenM : IsOpen (embedN M ⁻¹' U) := (isOpen_iff U).mp hUo M
   have hmemM : (fun i : Fin M ↦ x₀ i.val) ∈ embedN M ⁻¹' U := by
     rw [mem_preimage, hx₀emb]; exact hx₀
@@ -359,7 +359,7 @@ theorem exists_openBox_subset {x₀ : RealDirectSum} {U : Set RealDirectSum}
       · simp only [h, ↓reduceDIte]; exact hδpos
     · refine hδsub v (fun i ↦ ?_) ?_
       · have hi := hv ⟨i.val, by omega⟩
-        simpa [i.isLt] using hi
+        simpa only [ge_iff_le, i.isLt, ↓reduceDIte, Fin.eta] using hi
       · have hn := hv ⟨M + d, by omega⟩
         have hnot : ¬(M + d < M + d) := lt_irrefl _
         simp only [hnot, ↓reduceDIte, hx₀M (M + d) (by omega), sub_zero] at hn
@@ -394,10 +394,10 @@ theorem exists_openBox_subset {x₀ : RealDirectSum} {U : Set RealDirectSum}
       rw [embedN_apply, embedN_apply]
       by_cases hk : k < N
       · have hk2 : k < M + d := by omega
-        simp [hk, hk2, embedN_apply]
+        simp only [hk, ↓reduceDIte, hk2, embedN_apply]
       · by_cases hk2 : k < M + d
-        · simp [hk, hk2, embedN_apply]
-        · simp [hk, hk2]
+        · simp only [hk, ↓reduceDIte, hk2, embedN_apply]
+        · simp only [hk, ↓reduceDIte, hk2]
     rw [hemb]
     refine (seq d).property.2 (fun i ↦ embedN N v i.val) fun i ↦ ?_
     have hxi := le_of_lt (hx i.val)
@@ -536,8 +536,9 @@ theorem contractibleSpace : ContractibleSpace RealDirectSum :=
       toContinuousMap := ⟨fun p ↦ (p.1 : ℝ) • p.2,
         continuous_smul.comp
           ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)⟩
-      map_zero_left := fun x ↦ by simp
-      map_one_left := fun x ↦ by simp
+      map_zero_left := fun x ↦ by simp only [Icc.coe_zero, zero_smul, ContinuousMap.const_zero,
+          ContinuousMap.comp_const, ContinuousMap.zero_apply]
+      map_one_left := fun x ↦ by simp only [Icc.coe_one, one_smul, ContinuousMap.id_apply]
     }⟩
     right_inv := ⟨ContinuousMap.Homotopy.refl _⟩
   }⟩⟩
@@ -549,7 +550,7 @@ theorem nonempty : Nonempty RealDirectSum := ⟨0⟩
 theorem nontrivial : Nontrivial RealDirectSum := by
   refine ⟨⟨0, single 0 1, fun h ↦ ?_⟩⟩
   have := congrArg (fun x : RealDirectSum ↦ x 0) h
-  simp at this
+  simp only [zero_apply, single_apply, ↓reduceIte, zero_ne_one] at this
 
 /-- `RealDirectSum` is not a subsingleton. -/
 theorem not_subsingleton : ¬Subsingleton RealDirectSum :=
@@ -606,7 +607,7 @@ theorem separableSpace : SeparableSpace RealDirectSum := by
       (∑ i ∈ s, g i) k = ∑ i ∈ s, g i k := by
     intro ι s g k
     induction s using Finset.induction_on with
-    | empty => simp
+    | empty => simp only [Finset.sum_empty, Finsupp.coe_zero, Pi.zero_apply]
     | @insert a s ha ih =>
       rw [Finset.sum_insert ha, Finset.sum_insert ha, Finsupp.add_apply, ih]
   let f : (ℕ →₀ ℚ) → RealDirectSum := fun q ↦ q.mapRange (fun r : ℚ ↦ (r : ℝ)) (by simp)
@@ -627,10 +628,10 @@ theorem separableSpace : SeparableSpace RealDirectSum := by
       have hq_eq : q k = qf k hk := by
         dsimp only [q]
         rw [hsum_rat, Finset.sum_eq_single ⟨k, hk⟩]
-        · simp
+        · simp only [Finsupp.single_eq_same]
         · intro j _ hne
           have hval : j.val ≠ k := fun h ↦ hne (Subtype.ext h)
-          simp [hval]
+          simp only [ne_eq, hval, not_false_eq_true, Finsupp.single_eq_of_ne']
         · intro hmem; exact (hmem (Finset.mem_attach _ _)).elim
       change (q k : ℝ) = (qf k hk : ℝ)
       rw [hq_eq]
@@ -643,10 +644,10 @@ theorem separableSpace : SeparableSpace RealDirectSum := by
         rw [hsum_rat]
         refine Finset.sum_eq_zero fun j _ ↦ ?_
         have hne : j.val ≠ k := fun h ↦ hk (h ▸ j.property)
-        simp [hne]
+        simp only [ne_eq, hne, not_false_eq_true, Finsupp.single_eq_of_ne']
       change (q k : ℝ) = 0
-      rw [hq_eq]; simp
-    rw [hqk, hx0]; simpa using hεpos k
+      rw [hq_eq]; simp only [Rat.cast_zero]
+    rw [hqk, hx0]; simpa only [sub_self, abs_zero, gt_iff_lt] using hεpos k
 
 /-- `RealDirectSum` does not have the fixed-point property (translation by `e₀` is fixed-point
 free). -/
@@ -655,14 +656,15 @@ theorem not_fixedPointProperty : ¬FixedPointProperty RealDirectSum := by
   let f : RealDirectSum → RealDirectSum := fun x ↦ x + single 0 1
   obtain ⟨x, hx⟩ := hfpp.out f (continuous_add.comp (continuous_id.prodMk continuous_const))
   have := congrArg (fun z : RealDirectSum ↦ z 0) hx
-  simp [f] at this
+  simp only [add_apply, single_apply, ↓reduceIte, add_eq_left, one_ne_zero, f] at this
 
 /-- `RealDirectSum` does not have the homeomorphism fixed-point property. -/
 theorem not_homeomorphismFixedPointProperty : ¬HomeomorphismFixedPointProperty RealDirectSum := by
   intro h
   obtain ⟨x, hx⟩ := h.out (Homeomorph.addRight (single 0 1))
   have := congrArg (fun z : RealDirectSum ↦ z 0) hx
-  simp at this
+  simp only [Homeomorph.coe_addRight, add_apply, single_apply, ↓reduceIte, add_eq_left,
+      one_ne_zero] at this
 
 /-! ### Strong local homogeneity -/
 
@@ -681,13 +683,13 @@ private lemma tent1D_eq_self_of_abs_ge {r a t x : ℝ} (hx : r ≤ |x|) (hr : 0 
     · subst hlt
       have h1' : ¬(x ≤ -x) := by linarith
       have h2' : ¬(x ≤ 0) := by linarith
-      simp [tent1D, h1', h2']
+      simp only [tent1D, h1', ↓reduceIte, h2', Std.le_refl, sub_self, mul_zero, zero_div, add_zero]
     · have h1' : ¬(x ≤ -r) := by linarith
       have h2' : ¬(x ≤ 0) := by linarith
       have h3' : ¬(x ≤ r) := by linarith [lt_of_le_of_ne h1 (Ne.symm hlt)]
-      simp [tent1D, h1', h2', h3']
+      simp only [tent1D, h1', ↓reduceIte, h2', h3']
   · have hle : x ≤ -r := by linarith
-    simp [tent1D, hle]
+    simp only [tent1D, hle, ↓reduceIte]
 
 private lemma tent1D_zero (r a t : ℝ) (hr : 0 < r) : tent1D r a t 0 = t * a := by
   have h1 : ¬((0 : ℝ) ≤ -r) := by linarith
@@ -703,11 +705,11 @@ private lemma continuous_tent1D (r a : ℝ) (hr : 0 < r) :
   refine Continuous.if_le continuous_snd ?_ continuous_snd continuous_const ?_
   · refine Continuous.if_le (by fun_prop) ?_ continuous_snd continuous_const ?_
     · refine Continuous.if_le (by fun_prop) continuous_snd continuous_snd continuous_const ?_
-      intro p hp; rw [hp]; simp
-    · intro p hp; rw [hp]; simp [hr.le]
+      intro p hp; rw [hp]; simp only [sub_self, mul_zero, zero_div, add_zero]
+    · intro p hp; rw [hp]; simp only [zero_add, hr.le, ↓reduceIte, sub_zero]
   · intro p hp
     have h1 : -r ≤ 0 := by linarith
-    simp [hp, h1]
+    simp only [hp, h1, ↓reduceIte, neg_add_cancel, mul_zero, zero_div, add_zero]
 
 /-- Inverse of `tent1D r a t` when `|a| < r` and `t ∈ [0, 1]`. -/
 private def tent1DInv (r a t y : ℝ) : ℝ :=
@@ -730,7 +732,7 @@ private lemma tent1D_inv_left {r a t x : ℝ} (hr : 0 < r) (ha : |a| < r)
   have hpos2 : 0 < r - t * a := by linarith
   unfold tent1D
   split_ifs with h1 h2 h3
-  · simp [tent1DInv, h1]
+  · simp only [tent1DInv, h1, ↓reduceIte]
   · have hy1 : ¬(x + t * a * (x + r) / r ≤ -r) := by
       have : (r + t * a) * (x + r) > 0 := mul_pos hpos1 (by linarith)
       intro hc
@@ -759,7 +761,7 @@ private lemma tent1D_inv_left {r a t x : ℝ} (hr : 0 < r) (ha : |a| < r)
     field_simp; ring
   · have hy1 : ¬(x ≤ -r) := by linarith
     have hy2 : ¬(x ≤ t * a) := by linarith
-    simp [tent1DInv, hy1, hy2, h3]
+    simp only [tent1DInv, hy1, ↓reduceIte, hy2, h3]
 
 private lemma tent1D_inv_right {r a t y : ℝ} (hr : 0 < r) (ha : |a| < r)
     (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
@@ -775,7 +777,7 @@ private lemma tent1D_inv_right {r a t y : ℝ} (hr : 0 < r) (ha : |a| < r)
   have hpos2 : 0 < r - t * a := by linarith
   unfold tent1DInv
   split_ifs with h1 h2 h3
-  · simp [tent1D, h1]
+  · simp only [tent1D, h1, ↓reduceIte]
   · have hx1 : ¬((r * y - t * a * r) / (r + t * a) ≤ -r) := by
       rw [div_le_iff₀ hpos1]; nlinarith
     have hx2 : (r * y - t * a * r) / (r + t * a) ≤ 0 := by
@@ -792,7 +794,7 @@ private lemma tent1D_inv_right {r a t y : ℝ} (hr : 0 < r) (ha : |a| < r)
     field_simp; ring
   · have hx1 : ¬(y ≤ -r) := by linarith
     have hx2 : ¬(y ≤ 0) := by linarith
-    simp [tent1D, hx1, hx2, h3]
+    simp only [tent1D, hx1, ↓reduceIte, hx2, h3]
 
 private lemma continuous_tent1DInv (r a : ℝ) (hr : 0 < r) (ha : |a| < r) :
     Continuous (fun p : I × ℝ ↦ tent1DInv r a (p.1 : ℝ) p.2) := by
@@ -851,10 +853,11 @@ private lemma continuous_single (k : ℕ) : Continuous (fun t : ℝ ↦ single k
     funext t; ext j
     rw [embedN_apply]
     by_cases hjk : j = k
-    · subst hjk; simp
+    · subst hjk; simp only [single_apply, ↓reduceIte, lt_add_iff_pos_right, Order.lt_one_iff,
+        ↓reduceDIte]
     · by_cases hlt : j < k + 1
-      · simp [Ne.symm hjk, hlt, hjk]
-      · simp [Ne.symm hjk, hlt]
+      · simp only [single_apply, Ne.symm hjk, ↓reduceIte, hlt, ↓reduceDIte, hjk]
+      · simp only [single_apply, Ne.symm hjk, ↓reduceIte, hlt, ↓reduceDIte]
   rw [hfun]
   refine (continuous_embedN (k + 1)).comp (continuous_pi fun i ↦ ?_)
   by_cases hi : i.val = k
@@ -866,7 +869,7 @@ private lemma prod_le_one_of_mem_Icc {ι : Type*} (s : Finset ι) (f : ι → �
     (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ 1) : ∏ i ∈ s, f i ≤ 1 := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty => simp only [Finset.prod_empty, Std.le_refl]
   | @insert a s ha ih =>
     rw [Finset.prod_insert ha]
     have ha0 : 0 ≤ f a := h0 a (Finset.mem_insert_self a s)
@@ -914,7 +917,8 @@ private lemma continuous_coordBump (ε r : ℕ → ℝ) (hrlt : ∀ k, r k < ε 
         exact hk.2 (hnot hne)
       have hden : 0 < ε k - r k := sub_pos.mpr (hrlt k)
       have hge1 : 1 ≤ ε k / (ε k - r k) := (one_le_div hden).mpr (by linarith [hrpos k])
-      simp [flatBumpTerm, h0, max_eq_right (zero_le_one.trans hge1), min_eq_left hge1]
+      simp only [flatBumpTerm, h0, abs_zero, sub_zero, max_eq_right (zero_le_one.trans hge1),
+          min_eq_left hge1]
   change Continuous (fun v : Fin n → ℝ ↦ (coordBump ε r j (embedN n v) : ℝ))
   rw [hfun]
   have hprod_cont : ∀ (s : Finset ℕ),
@@ -944,7 +948,7 @@ private lemma coordBump_add_single (ε r : ℕ → ℝ) (j : ℕ) (x : RealDirec
   rw [hset]
   refine Finset.prod_congr rfl fun k hk ↦ ?_
   have hkj : k ≠ j := (Finset.mem_filter.mp hk).2
-  simp [flatBumpTerm, add_apply, single_apply, Ne.symm hkj]
+  simp only [flatBumpTerm, add_apply, single_apply, Ne.symm hkj, ↓reduceIte, add_zero]
 
 /-- Single-coordinate shift homeomorphism supported in `openBox 0 ε`, sending `x` with `x j = 0`
 and `∀ k ≠ j, |x k| ≤ r k` to `x + single j c`. -/
@@ -961,7 +965,7 @@ private def coordShiftHomeo (ε r : ℕ → ℝ) (hεpos : ∀ k, 0 < ε k) (hrp
       simp only [↓reduceIte, add_apply, single_apply, add_sub_cancel]
       exact tent1D_inv_left (hεpos k) hc (coordBump ε r k x).property.1
         (coordBump ε r k x).property.2
-    · simp [Ne.symm hkj]
+    · simp only [Ne.symm hkj, ↓reduceIte, add_zero]
   right_inv x := by
     ext k
     rw [add_apply, single_apply, coordBump_add_single, add_apply, single_apply]
@@ -970,7 +974,7 @@ private def coordShiftHomeo (ε r : ℕ → ℝ) (hεpos : ∀ k, 0 < ε k) (hrp
       simp only [↓reduceIte, add_apply, single_apply, add_sub_cancel]
       exact tent1D_inv_right (hεpos k) hc (coordBump ε r k x).property.1
         (coordBump ε r k x).property.2
-    · simp [Ne.symm hkj]
+    · simp only [Ne.symm hkj, ↓reduceIte, add_zero]
   continuous_toFun := continuous_id.add ((continuous_single j).comp
     (((continuous_tent1D (ε j) c (hεpos j)).comp
       ((continuous_subtypeVal.comp (continuous_coordBump ε r hrlt hrpos j)).prodMk
@@ -986,7 +990,7 @@ private lemma coordShiftHomeo_eq_self_of_notMem {ε r : ℕ → ℝ} (hεpos : �
     coordShiftHomeo ε r hεpos hrpos hrlt j c hc x = x := by
   simp only [openBox, mem_ofPred_eq, not_forall, not_lt] at hx
   obtain ⟨k₀, hk₀⟩ := hx
-  have hk₀' : ε k₀ ≤ |x k₀| := by simpa using hk₀
+  have hk₀' : ε k₀ ≤ |x k₀| := by simpa only [zero_apply, sub_zero] using hk₀
   ext k
   change (x + single j (tent1D (ε j) c (coordBump ε r j x : ℝ) (x j) - x j)) k = x k
   rw [add_apply, single_apply]
@@ -1002,11 +1006,11 @@ private lemma coordShiftHomeo_eq_self_of_notMem {ε r : ℕ → ℝ} (hεpos : �
         have hden : 0 < ε k₀ - r k₀ := sub_pos.mpr (hrlt k₀)
         have hle0 : (ε k₀ - |x k₀|) / (ε k₀ - r k₀) ≤ 0 :=
           div_nonpos_of_nonpos_of_nonneg (by linarith) hden.le
-        simp [flatBumpTerm, max_eq_left hle0]
+        simp only [flatBumpTerm, max_eq_left hle0, zero_le_one, inf_of_le_right]
       have hprod : (coordBump ε r k x : ℝ) = 0 := by
         rw [coordBump_val]; exact Finset.prod_eq_zero hmem hzero
       rw [hprod, tent1D_t_zero]
-  · simp [Ne.symm hkj]
+  · simp only [Ne.symm hkj, ↓reduceIte, add_zero]
 
 private lemma coordShiftHomeo_apply_of_small {ε r : ℕ → ℝ} (hεpos : ∀ k, 0 < ε k)
     (hrpos : ∀ k, 0 < r k) (hrlt : ∀ k, r k < ε k) (j : ℕ) (c : ℝ) (hc : |c| < ε j)
@@ -1026,9 +1030,9 @@ private lemma coordShiftHomeo_apply_of_small {ε r : ℕ → ℝ} (hεpos : ∀ 
       have hden : 0 < ε m - r m := sub_pos.mpr (hrlt m)
       have hge1 : 1 ≤ (ε m - |x m|) / (ε m - r m) :=
         (one_le_div hden).mpr (by linarith [hxsmall m hmk])
-      simp [flatBumpTerm, max_eq_right (zero_le_one.trans hge1), min_eq_left hge1]
+      simp only [flatBumpTerm, max_eq_right (zero_le_one.trans hge1), min_eq_left hge1]
     rw [hprod, tent1D_zero _ _ _ (hεpos k), one_mul]
-  · simp [Ne.symm hkj]
+  · simp only [Ne.symm hkj, ↓reduceIte, add_zero]
 
 /-- Helper: given `a ∈ openBox 0 ε`, there is an autohomeomorphism supported in `openBox 0 ε`
 sending `0 ↦ a`. -/
@@ -1036,7 +1040,7 @@ private lemma exists_homeo_zero_to_of_mem_openBox {ε : ℕ → ℝ} (hεpos : �
     {a : RealDirectSum} (ha : a ∈ openBox 0 ε) :
     ∃ h : RealDirectSum ≃ₜ RealDirectSum, h 0 = a ∧ ∀ z, z ∉ openBox 0 ε → h z = z := by
   classical
-  have ha_lt : ∀ k, |a k| < ε k := fun k ↦ by simpa [openBox] using ha k
+  have ha_lt : ∀ k, |a k| < ε k := fun k ↦ by simpa only [zero_apply, sub_zero] using ha k
   let r : ℕ → ℝ := fun k ↦ (|a k| + ε k) / 2
   have hrpos : ∀ k, 0 < r k := fun k ↦ by dsimp [r]; linarith [abs_nonneg (a k), hεpos k]
   have hrlt : ∀ k, r k < ε k := fun k ↦ by dsimp [r]; linarith [ha_lt k]
@@ -1054,13 +1058,13 @@ private lemma exists_homeo_zero_to_of_mem_openBox {ε : ℕ → ℝ} (hεpos : �
     by_cases hk : k < m
     · simp only [hk, ↓reduceIte]
       rw [Finset.sum_eq_single k]
-      · simp
-      · intro j _ hne; simp [hne]
+      · simp only [single_apply, ↓reduceIte]
+      · intro j _ hne; simp only [single_apply, hne, ↓reduceIte]
       · intro hmem; exact (hmem (Finset.mem_range.mpr hk)).elim
     · simp only [hk, ↓reduceIte]
       refine Finset.sum_eq_zero fun j hj ↦ ?_
       have hne : j ≠ k := by have := Finset.mem_range.mp hj; omega
-      simp [hne]
+      simp only [single_apply, hne, ↓reduceIte]
   have hbuild : ∀ m : ℕ, ∃ h0 : RealDirectSum ≃ₜ RealDirectSum,
       h0 0 = pref m ∧ ∀ z, z ∉ openBox 0 ε → h0 z = z := by
     intro m
@@ -1072,14 +1076,14 @@ private lemma exists_homeo_zero_to_of_mem_openBox {ε : ℕ → ℝ} (hεpos : �
       refine ⟨h0.trans step, ?_, ?_⟩
       · change step (h0 0) = pref (m + 1)
         rw [h0zero]
-        have h1 : pref m m = 0 := by rw [hpref_apply]; simp
+        have h1 : pref m m = 0 := by rw [hpref_apply]; simp only [lt_self_iff_false, ↓reduceIte]
         have h2 : ∀ k, k ≠ m → |pref m k| ≤ r k := fun k _ ↦ by
           rw [hpref_apply]
           split_ifs
           · exact har k
           · rw [abs_zero]; exact (hrpos k).le
         rw [coordShiftHomeo_apply_of_small hεpos hrpos hrlt m (a m) (ha_lt m) h1 h2]
-        simp [pref, Finset.sum_range_succ]
+        simp only [Finset.sum_range_succ, pref]
       · intro z hz
         change step (h0 z) = z
         rw [h0fix z hz]
@@ -1089,8 +1093,8 @@ private lemma exists_homeo_zero_to_of_mem_openBox {ε : ℕ → ℝ} (hεpos : �
     ext k
     rw [hpref_apply]
     by_cases hk : k < N
-    · simp [hk]
-    · simp [hk, haN k (by omega)]
+    · simp only [hk, ↓reduceIte]
+    · simp only [hk, ↓reduceIte, haN k (by omega)]
   exact ⟨h0, h0zero.trans hprefN, h0fix⟩
 
 /-- `RealDirectSum` is strongly locally homogeneous. -/
@@ -1179,25 +1183,26 @@ private lemma cubicalToPt_apply (d : ℕ) (c : CubicalCell d) (v : Fin d → ℝ
       ((c.val k).baseInt : ℝ) := by
     by_cases hk : k ∈ c.val.support
     · rw [Finset.sum_eq_single k]
-      · simp
-      · intro j _ hne; simp [hne]
+      · simp only [single_apply, ↓reduceIte]
+      · intro j _ hne; simp only [single_apply, hne, ↓reduceIte]
       · intro hm; exact (hm hk).elim
     · have h0 : c.val k = 0 := Finsupp.notMem_support_iff.mp hk
       have hsum0 : (∑ j ∈ c.val.support, single j ((c.val j).baseInt : ℝ) k) = 0 :=
         Finset.sum_eq_zero fun j hj ↦ by
           have hne : j ≠ k := fun h ↦ hk (h ▸ hj)
-          simp [hne]
+          simp only [single_apply, hne, ↓reduceIte]
       rw [hsum0, h0]
       change (0 : ℝ) = ((0 : ℤ) : ℝ)
-      simp
+      simp only [Int.cast_zero]
   rw [hbase]
   cases hck : c.val k with
   | inl z =>
-    have hnot : k ∉ activeDims c.val := by simp [mem_activeDims_iff, hck, CellCode.isOpenCell]
+    have hnot : k ∉ activeDims c.val := by simp only [mem_activeDims_iff, CellCode.isOpenCell, hck,
+        Bool.false_eq_true, not_false_eq_true]
     have hsum0 : (∑ i : Fin d, single (e i).val ((v i + 1) / 2) k) = 0 :=
       Finset.sum_eq_zero fun i _ ↦ by
         have hne : (e i).val ≠ k := fun h ↦ hnot (h ▸ (e i).property)
-        simp [hne]
+        simp only [single_apply, hne, ↓reduceIte]
     rw [hsum0, add_zero]; rfl
   | inr z =>
     have hmem : k ∈ activeDims c.val :=
@@ -1259,7 +1264,7 @@ private def cubicalMapCell (d : ℕ) (c : CubicalCell d) :
     have hopen : (c.val k).isOpenCell = true := (mem_activeDims_iff c.val k).mp hkmem
     have hxk := hx k
     cases hck : c.val k with
-    | inl z => simp [hck, CellCode.isOpenCell] at hopen
+    | inl z => simp only [CellCode.isOpenCell, hck, Bool.false_eq_true] at hopen
     | inr z =>
       rw [hck] at hxk
       dsimp only at hxk
@@ -1275,7 +1280,7 @@ private def cubicalMapCell (d : ℕ) (c : CubicalCell d) :
     change 2 * (cubicalToPt d c v k - ((c.val k).baseInt : ℝ)) - 1 = v i
     rw [cubicalToPt_apply]
     cases hck : c.val k with
-    | inl z => simp [hck, CellCode.isOpenCell] at hopen
+    | inl z => simp only [CellCode.isOpenCell, hck, Bool.false_eq_true] at hopen
     | inr z =>
       simp only [hkmem, ↓reduceDIte, CellCode.baseInt]
       have hsym : e.symm ⟨k, hkmem⟩ = i := e.symm_apply_apply i
@@ -1330,7 +1335,7 @@ private lemma cubicalClosed_eq (d : ℕ) (c : CubicalCell d) :
       have hopen : (c.val k).isOpenCell = true := (mem_activeDims_iff c.val k).mp hkmem
       have hxk := hx k
       cases hck : c.val k with
-      | inl z => simp [hck, CellCode.isOpenCell] at hopen
+      | inl z => simp only [CellCode.isOpenCell, hck, Bool.false_eq_true] at hopen
       | inr z =>
         rw [hck] at hxk
         dsimp only at hxk
@@ -1388,13 +1393,13 @@ private lemma continuous_cubicalToPt (d : ℕ) (c : CubicalCell d) :
     change cubicalToPt d c v k = embedN N (fun j : Fin N ↦ cubicalToPt d c v j.val) k
     rw [embedN_apply]
     by_cases hk : k < N
-    · simp [hk]
+    · simp only [hk, ↓reduceDIte]
     · simp only [hk, ↓reduceDIte]
       have hnot : k ∉ c.val.support := fun hm ↦ by
         have hle : k ≤ c.val.support.sup id := Finset.le_sup (f := id) hm
         omega
       have h0 : c.val k = Sum.inl 0 := Finsupp.notMem_support_iff.mp hnot
-      rw [cubicalToPt_apply, h0]; simp
+      rw [cubicalToPt_apply, h0]; simp only [Int.cast_zero]
   rw [hfact]
   refine (continuous_embedN N).comp (continuous_pi fun j ↦ ?_)
   have hc : (fun v : Fin d → ℝ ↦ cubicalToPt d c v j.val) =
@@ -1447,13 +1452,14 @@ private lemma cubical_mapsTo (d : ℕ) (c : CubicalCell d) :
     by_contra hnot
     have h1 : faceCode f k = c.val k := by
       change (if hk' : k ∈ activeDims c.val then _ else c.val k) = c.val k
-      simp [hnot]
+      simp only [hnot, ↓reduceDIte]
     rw [h1] at hk
     exact hnot ((mem_activeDims_iff c.val k).mpr hk)
-  have hnorm : ‖v‖ = 1 := by simpa [Metric.mem_sphere, dist_zero_right] using hv
+  have hnorm : ‖v‖ = 1 := by simpa only [mem_sphere_iff_norm, sub_zero] using hv
   have hne_d : d ≠ 0 := by
     intro hd; subst hd
-    have : ‖v‖ = 0 := by simp [Pi.norm_def]
+    have : ‖v‖ = 0 := by simp only [Pi.norm_def, Finset.univ_eq_empty,
+        Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero]
     linarith
   have hex_i : ∃ i₀ : Fin d, |v i₀| = 1 := by
     have hpos : (Finset.univ : Finset (Fin d)).Nonempty :=
@@ -1475,8 +1481,8 @@ private lemma cubical_mapsTo (d : ℕ) (c : CubicalCell d) :
       have hsym : e.symm ⟨(e i₀).val, (e i₀).property⟩ = i₀ := e.symm_apply_apply i₀
       rw [hsym]
       rcases abs_eq zero_le_one |>.mp hi₀ with h1 | h1
-      · simp [h1]
-      · simp [h1]
+      · simp only [h1, Fin.mk_one, Fin.isValue, ↓reduceIte, Fin.reduceFinMk]
+      · simp only [h1, ↓reduceIte, Fin.mk_one, Fin.isValue]
     have hval : faceCode f (e i₀).val =
         if v i₀ = -1 then Sum.inl (c.val (e i₀).val).baseInt
         else Sum.inl ((c.val (e i₀).val).baseInt + 1) := by
@@ -1505,7 +1511,7 @@ private lemma cubical_mapsTo (d : ℕ) (c : CubicalCell d) :
   by_cases hk : k ∈ activeDims c.val
   · have hopen : (c.val k).isOpenCell = true := (mem_activeDims_iff c.val k).mp hk
     cases hck : c.val k with
-    | inl z => simp [hck, CellCode.isOpenCell] at hopen
+    | inl z => simp only [CellCode.isOpenCell, hck, Bool.false_eq_true] at hopen
     | inr z =>
       have hvi : |v (e.symm ⟨k, hk⟩)| ≤ 1 := by
         have := norm_le_pi_norm v (e.symm ⟨k, hk⟩)
@@ -1517,7 +1523,7 @@ private lemma cubical_mapsTo (d : ℕ) (c : CubicalCell d) :
           change (if hk' : k ∈ activeDims c.val then _ else _) = _
           rw [dite_eq_left hk]
           have hfk : f ⟨k, hk⟩ = ⟨1, by omega⟩ := by
-            dsimp only [f, e]; simp [hneg]
+            dsimp only [f, e]; simp only [hneg, ↓reduceIte, Fin.mk_one, Fin.isValue]
           rw [hfk, hck]; rfl
         rw [hfc]
         dsimp only
@@ -1538,7 +1544,7 @@ private lemma cubical_mapsTo (d : ℕ) (c : CubicalCell d) :
             change (if hk' : k ∈ activeDims c.val then _ else _) = _
             rw [dite_eq_left hk]
             have hfk : f ⟨k, hk⟩ = ⟨0, by omega⟩ := by
-              dsimp only [f, e]; simp [hneg, hpos]
+              dsimp only [f, e]; simp only [hneg, ↓reduceIte, hpos, Fin.zero_eta, Fin.isValue]
             rw [hfk, hck]; rfl
           rw [hfc]
           dsimp only
@@ -1546,7 +1552,7 @@ private lemma cubical_mapsTo (d : ℕ) (c : CubicalCell d) :
           exact ⟨by linarith, by linarith⟩
   · have hfc : faceCode f k = c.val k := by
       change (if hk' : k ∈ activeDims c.val then _ else c.val k) = c.val k
-      simp [hk]
+      simp only [hk, ↓reduceDIte]
     rw [hfc]
     cases hck : c.val k with
     | inl z => rfl
@@ -1721,7 +1727,7 @@ theorem isCompact_subset_range_embedN {K : Set RealDirectSum} (hK : IsCompact K)
     ext k
     rw [embedN_apply]
     by_cases hk : k < m
-    · simp [hk]
+    · simp only [hk, ↓reduceDIte]
     · simp only [hk, ↓reduceDIte]; exact (hall k (by omega)).symm
   -- Build `(x_j, B_j)` via `Nat.rec` so `x_j ∈ K` has a nonzero coordinate `≥ B_j`, and
   -- `B_{j+1} = max(B_j, sup(support x_j)) + 1`.
@@ -1796,11 +1802,11 @@ theorem isCompact_subset_range_embedN {K : Set RealDirectSum} (hK : IsCompact K)
         have hjsucc : j = (j - 1) + 1 := by omega
         rw [← hjsucc, hj, embedN_apply] at hxk
         have hnot : ¬(k < n) := by omega
-        simp [hnot] at hxk
+        simp only [hnot, ↓reduceDIte, ne_eq, not_true_eq_false] at hxk
       refine ⟨j, Finset.mem_range.mpr hjn, ?_⟩
       ext i
       have := congrArg (fun z : RealDirectSum ↦ z i.val) hj
-      simpa [embedN_apply, i.isLt] using this
+      simpa only [embedN_apply, i.isLt, ↓reduceDIte, Fin.eta] using this
     exact hfin.isClosed
   -- `range x` is an infinite closed discrete subset of the compact set `K`, contradiction.
   have hK_range : IsCompact (range x) :=
@@ -1849,7 +1855,7 @@ private lemma exists_shift_radius {K U : Set RealDirectSum} (hK : IsCompact K) (
     obtain ⟨y, hyF, hxy⟩ := hmem
     have ht_lt : |t| < εf y := lt_of_lt_of_le ht (Finset.inf'_le εf hyF)
     have hball : t ∈ Metric.ball (0 : ℝ) (εf y) := by
-      simpa [Metric.mem_ball, Real.dist_eq] using ht_lt
+      simpa only [mem_ball, dist_zero_right, Real.norm_eq_abs] using ht_lt
     exact hsub y (Set.mk_mem_prod hball hxy)
   · refine ⟨1, zero_lt_one, fun _ _ x hx ↦ ?_⟩
     have hmem := hF hx
@@ -1864,12 +1870,12 @@ private def coordShearHomeo (N : ℕ) (hN0 : N ≠ 0) (c : ℝ) : RealDirectSum 
   left_inv x := by
     dsimp only
     have hN : (x + single 0 (c * x N)) N = x N := by
-      simp [add_apply, single_apply, Ne.symm hN0]
+      simp only [add_apply, single_apply, Ne.symm hN0, ↓reduceIte, add_zero]
     rw [hN, add_sub_cancel_right]
   right_inv x := by
     dsimp only
     have hN : (x - single 0 (c * x N)) N = x N := by
-      simp [sub_apply, single_apply, Ne.symm hN0]
+      simp only [sub_apply, single_apply, Ne.symm hN0, ↓reduceIte, sub_zero]
     rw [hN, sub_add_cancel]
   continuous_toFun := continuous_id.add
     ((continuous_single 0).comp (continuous_const.mul (continuous_eval N)))
@@ -1891,7 +1897,8 @@ private lemma exists_compactOpen_finset_of_compactOpenHomeoGroup {X : Type*} [To
     (ContinuousMap.isOpen_setOfPred_mapsTo isCompact_singleton hU₀o).preimage continuous_induced_dom
   have hreflW : (Homeomorph.refl X, Homeomorph.refl X) ∈
       (fun p : (X ≃ₜ X) × (X ≃ₜ X) ↦ p.1.trans p.2) ⁻¹' W := by
-    simp [W, MapsTo, hx₀]
+    simp only [preimage_ofPred_eq, MapsTo, mem_singleton_iff, Homeomorph.coe_toContinuousMap,
+        forall_eq, Homeomorph.trans_apply, mem_ofPred_eq, Homeomorph.refl_apply, id_eq, hx₀, W]
   have hcomp_open : IsOpen
       ((fun p : (X ≃ₜ X) × (X ≃ₜ X) ↦ p.1.trans p.2) ⁻¹' W) := hWo.preimage hco.continuous_comp
   rw [isOpen_prod_iff] at hcomp_open
@@ -1979,7 +1986,7 @@ theorem not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup RealDirectSum := by
       rw [hfx]
       exact hKUsub s hx)
   have hval : (f (g 0)) 0 = 2 := by
-    have hg0 : g 0 = single N δ := by simp [g]
+    have hg0 : g 0 = single N δ := by simp only [Homeomorph.coe_addRight, zero_add, g]
     rw [hg0]
     change (single N δ + single 0 ((2 / δ) * single N δ N)) 0 = 2
     simp only [add_apply, single_apply, hN0, ↓reduceIte, zero_add]
@@ -2009,7 +2016,7 @@ theorem mem_range_embedN_iff {n : ℕ} {x : RealDirectSum} :
     x ∈ range (embedN n) ↔ ∀ k, n ≤ k → x k = 0 := by
   constructor
   · rintro ⟨v, rfl⟩ k hk
-    simp [embedN_apply, show ¬k < n by omega]
+    simp only [embedN_apply, show ¬k < n by omega, ↓reduceDIte]
   · intro hx
     refine ⟨fun i ↦ x i.val, ext fun k ↦ ?_⟩
     rw [embedN_apply]
@@ -2022,7 +2029,7 @@ theorem isClosed_range_embedN (n : ℕ) : IsClosed (range (embedN n)) := by
   have : range (embedN n) = ⋂ k, ⋂ (_ : n ≤ k), (fun x : RealDirectSum ↦ x k) ⁻¹' {0} := by
     ext x
     rw [mem_range_embedN_iff]
-    simp
+    simp only [mem_iInter, mem_preimage, mem_singleton_iff]
   rw [this]
   exact isClosed_iInter fun k ↦ isClosed_iInter fun _ ↦
     isClosed_singleton.preimage (continuous_eval k)
@@ -2044,7 +2051,7 @@ theorem interior_range_embedN (n : ℕ) : interior (range (embedN n)) = ∅ := b
     refine ext fun k ↦ ?_
     simp only [g, embedN_apply]
     by_cases hk : k < n
-    · simp [hk, show k < n + 1 by omega]
+    · simp only [show k < n + 1 by omega, ↓reduceDIte, hk]
     · by_cases hk' : k < n + 1 <;> simp [hk, hk']
   have hnhds : g ⁻¹' interior (range (embedN n)) ∈ 𝓝 (0 : ℝ) :=
     hg.continuousAt.preimage_mem_nhds (isOpen_interior.mem_nhds (hg0 ▸ hx))
@@ -2062,7 +2069,7 @@ theorem not_baireSpace : ¬BaireSpace RealDirectSum := by
   have hcover : ⋃ n, range (embedN n) = univ :=
     eq_univ_of_forall fun x ↦ mem_iUnion.2 <| (exists_embedN x).elim fun n hn ↦ ⟨n, hn⟩
   obtain ⟨n, hn⟩ := nonempty_interior_of_iUnion_of_closed isClosed_range_embedN hcover
-  simp [interior_range_embedN] at hn
+  simp only [interior_range_embedN, Set.not_nonempty_empty] at hn
 
 /-- `RealDirectSum` is hereditarily separable. -/
 theorem hereditarilySeparableSpace : HereditarilySeparableSpace RealDirectSum := by

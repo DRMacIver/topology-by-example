@@ -162,13 +162,13 @@ def lowA (A : OmegaOne → Set ℕ) : WithBot OmegaOne → Set ℕ
 theorem tower_almostSubset_le (hA : IsIncreasingOmega1Tower A) {α β : OmegaOne} (h : α ≤ β) :
     (A α \ A β).Finite := by
   rcases eq_or_lt_of_le h with rfl | hlt
-  · simp
+  · simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
   · exact (hA.2 α β hlt).1
 
 theorem lowA_almostSubset (hA : IsIncreasingOmega1Tower A) {g g' : WithBot OmegaOne} (h : g ≤ g') :
     (lowA A g \ lowA A g').Finite := by
   induction g with
-  | bot => simp
+  | bot => simp only [lowA_bot, empty_sdiff, finite_empty]
   | coe γ =>
     induction g' with
     | bot => exact absurd h (by simp)
@@ -181,11 +181,13 @@ def basic (A : OmegaOne → Set ℕ) (g : WithBot OmegaOne) (α : OmegaOne) (F :
 
 @[simp] theorem idx_mem_basic {g : WithBot OmegaOne} {α β : OmegaOne} {F : Finset ℕ} :
     idx β ∈ basic A g α F ↔ g < β ∧ β ≤ α := by
-  simp [basic]
+  simp only [basic, mem_union, mem_image, mem_ofPred_eq, idx_inj, exists_eq_right, Set.mem_sdiff,
+      SetLike.mem_coe, nat_ne_idx, and_false, exists_const, or_false]
 
 @[simp] theorem nat_mem_basic {g : WithBot OmegaOne} {α : OmegaOne} {F : Finset ℕ} {n : ℕ} :
     nat n ∈ basic A g α F ↔ n ∈ A α ∧ n ∉ lowA A g ∧ n ∉ F := by
-  simp [basic, and_assoc]
+  simp only [basic, mem_union, mem_image, mem_ofPred_eq, idx_ne_nat, and_false, exists_const,
+      Set.mem_sdiff, SetLike.mem_coe, and_assoc, nat_inj, ↓existsAndEq, and_true, false_or]
 
 theorem basic_anti {g : WithBot OmegaOne} {α : OmegaOne} {F F' : Finset ℕ} (h : F ⊆ F') :
     basic A g α F' ⊆ basic A g α F := by
@@ -194,7 +196,7 @@ theorem basic_anti {g : WithBot OmegaOne} {α : OmegaOne} {F F' : Finset ℕ} (h
   | nat n =>
     simp only [nat_mem_basic] at hx ⊢
     exact ⟨hx.1, hx.2.1, fun hn ↦ hx.2.2 (h hn)⟩
-  | idx β => simpa using hx
+  | idx β => simpa only [idx_mem_basic] using hx
 
 theorem exists_basic_subset (hA : IsIncreasingOmega1Tower A) {g g' : WithBot OmegaOne}
     {α β : OmegaOne} (hg : g ≤ g') (hβα : β ≤ α) (F : Finset ℕ) :
@@ -269,7 +271,7 @@ theorem isOpen_singleton_nat (hA : IsIncreasingOmega1Tower A) (n : ℕ) :
 theorem isOpen_image_nat (hA : IsIncreasingOmega1Tower A) (S : Set ℕ) :
     IsOpen (nat '' S : Set (GammaN A)) := by
   have hEq : (nat '' S : Set (GammaN A)) = ⋃ n ∈ S, {nat n} := by
-    ext x; simp [eq_comm]
+    ext x; simp only [mem_image, eq_comm, mem_iUnion, mem_singleton_iff, exists_prop]
   rw [hEq]
   exact isOpen_biUnion fun n _ ↦ isOpen_singleton_nat hA n
 
@@ -406,11 +408,19 @@ theorem isCompact_basic (hA : IsIncreasingOmega1Tower A) (g : WithBot OmegaOne) 
     cases x with
     | nat n =>
       cases g with
-      | bot => simp [gSet, downSet, basic]
-      | coe γ => simp [gSet, downSet, basic, and_assoc]
+      | bot => simp only [basic, WithBot.bot_lt_coe, true_and, lowA_bot, sdiff_empty, mem_union,
+          mem_image, mem_ofPred_eq, idx_ne_nat, and_false, exists_const, Set.mem_sdiff,
+          SetLike.mem_coe, nat_inj, exists_eq_right, false_or, downSet, Finset.coe_empty, gSet]
+      | coe γ => simp only [basic, WithBot.coe_lt_coe, lowA_coe, mem_union, mem_image,
+          mem_ofPred_eq, idx_ne_nat, and_false, exists_const, Set.mem_sdiff, SetLike.mem_coe,
+          and_assoc, nat_inj, ↓existsAndEq, and_true, false_or, downSet, WithBot.bot_lt_coe,
+          true_and, lowA_bot, sdiff_empty, Finset.coe_empty, exists_eq_right, gSet]
     | idx β =>
       cases g with
-      | bot => simp [gSet, downSet, basic]
+      | bot => simp only [basic, WithBot.bot_lt_coe, true_and, lowA_bot, sdiff_empty, mem_union,
+          mem_image, mem_ofPred_eq, idx_inj, exists_eq_right, Set.mem_sdiff, SetLike.mem_coe,
+          nat_ne_idx, and_false, exists_const, or_false, downSet, Finset.coe_empty,
+          not_false_eq_true, and_true, gSet]
       | coe γ =>
         simp only [gSet, idx_mem_basic, Set.mem_sdiff, downSet, WithBot.bot_lt_coe, true_and,
           mem_image, nat_ne_idx, and_false, exists_false, not_false_eq_true, and_true,
@@ -523,7 +533,7 @@ theorem dense_range_nat (hA : IsIncreasingOmega1Tower A) :
     obtain ⟨⟨g, F⟩, hgα, hsub⟩ := (hasBasis_nhds_idx hA α).mem_iff.1 (hUo.mem_nhds hx)
     have hinf : (A α \ lowA A g).Infinite := by
       cases g with
-      | bot => simpa using hA.1 α
+      | bot => simpa only [lowA_bot, sdiff_empty] using hA.1 α
       | coe γ => exact (hA.2 γ α (WithBot.coe_lt_coe.1 hgα)).2
     obtain ⟨n, ⟨hnC, hng⟩, hnF⟩ := (hinf.sdiff F.finite_toSet).nonempty
     exact ⟨nat n, hsub (nat_mem_basic.2 ⟨hnC, hng, hnF⟩), n, rfl⟩
@@ -535,7 +545,7 @@ theorem continuous_idx (hA : IsIncreasingOmega1Tower A) :
   rw [ContinuousAt, (hasBasis_nhds_idx hA α).tendsto_right_iff]
   rintro ⟨g, F⟩ hgα
   have hIic_open : ∀ α : OmegaOne, IsOpen (Iic α) := fun α ↦ by
-    have hEq : Iic α = Iio (Order.succ α) := by ext β; simp
+    have hEq : Iic α = Iio (Order.succ α) := by ext β; simp only [mem_Iic, Iio_succ]
     rw [hEq]
     exact isOpen_Iio
   cases g with
@@ -555,7 +565,7 @@ theorem countable_downSet (α : OmegaOne) : (downSet A α).Countable := by
     · exact Or.inr ⟨n, rfl⟩
     · exact Or.inl ⟨β, (idx_mem_basic.1 hx).2, rfl⟩
   have hIic : (Iic α).Countable := by
-    have : Iic α = insert α (Iio α) := by ext β; simp [le_iff_eq_or_lt]
+    have : Iic α = insert α (Iio α) := by ext β; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio]
     rw [this]
     exact (OmegaOne.countable_Iio α).insert α
   exact ((hIic.image idx).union (countable_range nat)).mono hsub
@@ -663,7 +673,8 @@ private theorem sep_of_bddAbove_ord (hA : IsIncreasingOmega1Tower A)
     have hEq : E' ∩ Wᶜ = nat '' {n : ℕ | nat n ∈ E' ∩ Wᶜ} := by
       ext x
       cases x with
-      | nat n => simp
+      | nat n => simp only [mem_inter_iff, mem_compl_iff, mem_image, mem_ofPred_eq, nat_inj,
+          exists_eq_right]
       | idx α =>
         simp only [mem_image, nat_ne_idx, and_false, exists_false, iff_false]
         rintro ⟨hxE', hxW⟩
@@ -1089,7 +1100,8 @@ theorem hasPseudoIntersection_of_maAlephOne
       have h := hs (p.E.image Subtype.val) fun z hz ↦ by
         obtain ⟨y, -, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hz)
         exact y.property
-      simpa [Finset.set_biInter_finset_image] using h
+      simpa only [iInter_coe_set, Finset.mem_image, Subtype.exists, exists_and_right,
+          exists_eq_right, iInter_exists] using h
     obtain ⟨T, hT, hTcard⟩ := (hA.sdiff p.s.finite_toSet).exists_subset_card_eq (n + 1)
     refine ⟨⟨p.s ∪ T, insert x p.E⟩, ⟨Finset.mem_insert_self _ _, ?_⟩, Finset.subset_union_left,
       Finset.subset_insert _ _, fun m hm hmp y hy ↦ ?_⟩
@@ -1100,7 +1112,7 @@ theorem hasPseudoIntersection_of_maAlephOne
       exact mem_iInter₂.1 (hT (Finset.mem_coe.2 hmT)).1 y hy
   have hDcard : #D ≤ aleph 1 := by
     calc #D ≤ #(↥F × ℕ) := Cardinal.mk_range_le
-      _ = #F * ℵ₀ := by simp [Cardinal.mk_prod]
+      _ = #F * ℵ₀ := by simp only [mk_prod, lift_eq_id, id_eq, mk_eq_aleph0]
       _ ≤ aleph 1 * aleph 1 := mul_le_mul' hcard (aleph0_le_aleph 1)
       _ = aleph 1 := Cardinal.mul_eq_self (aleph0_le_aleph 1)
   obtain ⟨G, hGf, hmeet⟩ := hMA (PICond F) (piCond_ccc F) D hD hDcard
@@ -1349,7 +1361,7 @@ theorem radialSpace : RadialSpace (Space hMA hNSV) := by
           refine ⟨hnS, fun hmem ↦ hnot
             (mem_iUnion₂.2 ⟨⟨X, hXG⟩, Finset.mem_attach _ _, hmem, hnmax⟩)⟩
         · rw [Finset.not_nonempty_iff_eq_empty.1 hGne]
-          simpa using infinite_univ
+          simpa only [Finset.notMem_empty, iInter_of_empty, iInter_univ] using infinite_univ
       have hℱ_card : #ℱ ≤ aleph 1 := by
         calc #ℱ ≤ #OmegaOne := Cardinal.mk_range_le
           _ = aleph 1 := TodorcevicStrongSSpace.cardinality
@@ -1615,15 +1627,15 @@ private lemma tripleCode_injective {A : OmegaOne → Set ℕ} (hA : IsIncreasing
   have hU : tripleU A t₁ = tripleU A t₂ := by
     ext n
     have := congrArg (fun f : CodeSpace ↦ (f n).1) h
-    simpa [tripleCode] using this
+    simpa only [tripleCode, decide_eq_decide] using this
   have hV : tripleV A t₁ = tripleV A t₂ := by
     ext n
     have := congrArg (fun f : CodeSpace ↦ (f n).2.1) h
-    simpa [tripleCode] using this
+    simpa only [tripleCode, decide_eq_decide] using this
   have hW : tripleW A t₁ = tripleW A t₂ := by
     ext n
     have := congrArg (fun f : CodeSpace ↦ (f n).2.2) h
-    simpa [tripleCode] using this
+    simpa only [tripleCode, decide_eq_decide] using this
   have heq_of_symmDiff_fin : ∀ {α β : OmegaOne}, (A α \ A β).Finite → (A β \ A α).Finite → α = β :=
     fun {α β} h1 h2 ↦ by
       rcases lt_trichotomy α β with hlt | rfl | hgt
@@ -1632,8 +1644,10 @@ private lemma tripleCode_injective {A : OmegaOne → Set ℕ} (hA : IsIncreasing
       · exact False.elim ((hA.2 β α hgt).2 h1)
   have hμ : t₁.val.2.2 = t₂.val.2.2 := by
     apply heq_of_symmDiff_fin
-    · change (tripleW A t₁ \ tripleW A t₂).Finite; rw [hW]; simp
-    · change (tripleW A t₂ \ tripleW A t₁).Finite; rw [hW]; simp
+    · change (tripleW A t₁ \ tripleW A t₂).Finite; rw [hW]; simp only [_root_.sdiff_self,
+        bot_eq_empty, finite_empty]
+    · change (tripleW A t₂ \ tripleW A t₁).Finite; rw [hW]; simp only [_root_.sdiff_self,
+        bot_eq_empty, finite_empty]
   have hη : t₁.val.2.1 = t₂.val.2.1 := by
     have hVfin₁ : (A t₁.val.2.1 \ tripleV A t₁).Finite :=
       (hA.2 t₁.val.2.1 t₁.val.2.2 t₁.property.2).1.subset
@@ -1679,7 +1693,7 @@ private lemma isOpen_ocaEdge : IsOpen {pq : CodeSpace × CodeSpace | ocaEdge pq.
           {pq : CodeSpace × CodeSpace | (pq.1 n).1 = false} ∩
           {pq : CodeSpace × CodeSpace | (pq.2 n).2.2 = true} ∩
           {pq : CodeSpace × CodeSpace | (pq.2 n).2.1 = false} := by
-      ext pq; simp [and_assoc]
+      ext pq; simp only [mem_ofPred_eq, mem_iUnion, mem_inter_iff, and_assoc]
     rw [hEq]
     refine isOpen_iUnion fun n ↦ IsOpen.inter (IsOpen.inter (IsOpen.inter ?_ ?_) ?_) ?_
     · exact (isOpen_discrete {true}).preimage
@@ -1696,7 +1710,7 @@ private lemma isOpen_ocaEdge : IsOpen {pq : CodeSpace × CodeSpace | ocaEdge pq.
         ∃ m : ℕ, (pq.2 m).1 = true ∧ (pq.1 m).2.2 = false} =
         ⋃ m : ℕ, {pq : CodeSpace × CodeSpace | (pq.2 m).1 = true} ∩
           {pq : CodeSpace × CodeSpace | (pq.1 m).2.2 = false} := by
-      ext pq; simp
+      ext pq; simp only [mem_ofPred_eq, mem_iUnion, mem_inter_iff]
     rw [hEq]
     refine isOpen_iUnion fun m ↦ IsOpen.inter ?_ ?_
     · exact (isOpen_discrete {true}).preimage
@@ -1718,7 +1732,7 @@ private lemma oca_finite_nat_diff_open {A : OmegaOne → Set ℕ} (hA : IsIncrea
   obtain ⟨t, ht⟩ := hcomp.elim_finite_subcover _ hopen fun x hx ↦ by
     obtain ⟨n, rfl⟩ := hsub hx
     refine mem_iUnion.2 ⟨nat n, ?_⟩
-    simp
+    simp only [nat_inj, exists_eq', ↓reduceIte, mem_singleton_iff]
   have hfin : (basic A ξ α ∅ \ U).Finite := by
     refine (t.finite_toSet).subset fun x hx ↦ ?_
     obtain ⟨y, hyt, hxy⟩ := mem_iUnion₂.1 (ht hx)
@@ -1757,7 +1771,8 @@ private lemma oca_half1_fix_countable {A : OmegaOne → Set ℕ} (hA : IsIncreas
   obtain ⟨K, hKunc⟩ := hexK
   let TK : Set NSVTriple := {t : NSVTriple | ∃ ht : t ∈ Tξ, M ⟨t, ht⟩ ≤ K}
   let pref : NSVTriple → (Fin K → Bool3) := fun t i ↦ tripleCode A t i.val
-  have hcov2 : TK = ⋃ g : Fin K → Bool3, {t ∈ TK | pref t = g} := by ext t; simp
+  have hcov2 : TK = ⋃ g : Fin K → Bool3, {t ∈ TK | pref t = g} := by ext t; simp only [mem_iUnion,
+      mem_ofPred_eq, exists_and_left, ↓existsAndEq, and_true]
   have hex_g : ∃ g : Fin K → Bool3, ¬({t ∈ TK | pref t = g}).Countable := by
     by_contra hall
     push Not at hall
@@ -1773,15 +1788,15 @@ private lemma oca_half1_fix_countable {A : OmegaOne → Set ℕ} (hA : IsIncreas
       (A ξ \ A s₁.val.2.2 ⊆ Finset.range K) → pref s₁ = pref s₂ →
       ∀ m, ¬((tripleCode A s₂ m).1 = true ∧ (tripleCode A s₁ m).2.2 = false) := by
     intro s₁ s₂ _ hs₂ hs₁K hpr m ⟨hm1, hm2⟩
-    have hmu : m ∈ tripleU A s₂ := by simpa [tripleCode] using hm1
-    have hmw : m ∉ tripleW A s₁ := by simpa [tripleCode] using hm2
+    have hmu : m ∈ tripleU A s₂ := by simpa only [tripleCode, decide_eq_true_eq] using hm1
+    have hmw : m ∉ tripleW A s₁ := by simpa only [tripleCode, decide_eq_false_iff_not] using hm2
     have hmξ : m ∈ A ξ := hs₂ ▸ hmu.1.1
     have hmK : m < K := Finset.mem_range.1 (hs₁K ⟨hmξ, hmw⟩)
     have hm1' : (tripleCode A s₁ m).1 = true := by
       change (pref s₁ ⟨m, hmK⟩).1 = true
       rw [hpr]
       exact hm1
-    have hmu₁ : m ∈ tripleU A s₁ := by simpa [tripleCode] using hm1'
+    have hmu₁ : m ∈ tripleU A s₁ := by simpa only [tripleCode, decide_eq_true_eq] using hm1'
     exact hmw hmu₁.2
   have hK₁ : A ξ \ A t₁.val.2.2 ⊆ Finset.range K :=
     (hMspec ⟨t₁, ht₁ξ⟩).trans (Finset.range_mono hM₁)
@@ -1810,7 +1825,7 @@ private lemma oca_half1_contradiction {A : OmegaOne → Set ℕ} (hA : IsIncreas
     by_contra hall
     push Not at hall
     have hIic : (Iic γ).Countable := by
-      have : Iic γ = insert γ (Iio γ) := by ext β; simp [le_iff_eq_or_lt]
+      have : Iic γ = insert γ (Iio γ) := by ext β; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio]
       rw [this]; exact (OmegaOne.countable_Iio γ).insert γ
     have hsub : T_H ⊆ ⋃ ξ ∈ Iic γ, {t ∈ T_H | t.val.1 = ξ} := fun t ht ↦
       mem_iUnion₂.2 ⟨t.val.1, hall t ht, ht, rfl⟩
@@ -1917,7 +1932,8 @@ private lemma oca_half1_contradiction {A : OmegaOne → Set ℕ} (hA : IsIncreas
   obtain ⟨K, hKunc⟩ := hexK
   let ΩK : Set OmegaOne := {α : OmegaOne | kOf α ≤ K ∧ mOf α ≤ K}
   let pref : OmegaOne → (Fin K → Bool3) := fun α i ↦ tripleCode A (seq α) i.val
-  have hcov_g : ΩK = ⋃ g : Fin K → Bool3, {α ∈ ΩK | pref α = g} := by ext α; simp
+  have hcov_g : ΩK = ⋃ g : Fin K → Bool3, {α ∈ ΩK | pref α = g} := by ext α; simp only [mem_iUnion,
+      mem_ofPred_eq, exists_and_left, ↓existsAndEq, and_true]
   have hex_g : ∃ g : Fin K → Bool3, ¬({α ∈ ΩK | pref α = g}).Countable := by
     by_contra hall; push Not at hall
     exact hKunc (by change ΩK.Countable; rw [hcov_g]; exact countable_iUnion hall)
@@ -1932,10 +1948,12 @@ private lemma oca_half1_contradiction {A : OmegaOne → Set ℕ} (hA : IsIncreas
   have hkill : ∀ γ δ : OmegaOne, kOf γ ≤ K → mOf δ ≤ K → pref γ = pref δ →
       ¬ocaEdge (tripleCode A (seq γ)) (tripleCode A (seq δ)) := by
     intro γ δ hkγ hmδ hpr ⟨⟨n, h1, h2, h3, h4⟩, _⟩
-    have hnVγ : n ∈ tripleV A (seq γ) := by simpa [tripleCode] using h1
-    have hnUγ : n ∉ tripleU A (seq γ) := by simpa [tripleCode] using h2
-    have hnWδ : n ∈ tripleW A (seq δ) := by simpa [tripleCode] using h3
-    have hnVδ : n ∉ tripleV A (seq δ) := by simpa [tripleCode] using h4
+    have hnVγ : n ∈ tripleV A (seq γ) := by simpa only [tripleCode, decide_eq_true_eq] using h1
+    have hnUγ : n ∉ tripleU A (seq γ) := by simpa only [tripleCode,
+        decide_eq_false_iff_not] using h2
+    have hnWδ : n ∈ tripleW A (seq δ) := by simpa only [tripleCode, decide_eq_true_eq] using h3
+    have hnVδ : n ∉ tripleV A (seq δ) := by simpa only [tripleCode,
+        decide_eq_false_iff_not] using h4
     have hKn : K ≤ n := by
       by_contra hlt
       have hnK : n < K := lt_of_not_ge hlt
@@ -2042,10 +2060,12 @@ private lemma oca_half2_contradiction {A : OmegaOne → Set ℕ} (hA : IsIncreas
       exact False.elim (hφ_out η₂ (hsub (hEq.symm ▸ hφ_in η₁)))
   have hIoi_cnt : (Ioi αstar).Countable := countable_coe_iff.1 hφ_inj.countable
   have hIic_cnt : (Iic αstar).Countable := by
-    have : Iic αstar = insert αstar (Iio αstar) := by ext β; simp [le_iff_eq_or_lt]
+    have : Iic αstar = insert αstar (Iio αstar) := by ext β; simp only [mem_Iic, le_iff_eq_or_lt,
+        insert_Iio]
     rw [this]; exact (OmegaOne.countable_Iio αstar).insert αstar
   have hΩcnt : (univ : Set OmegaOne).Countable := by
-    have hEq : (univ : Set OmegaOne) = Iic αstar ∪ Ioi αstar := by ext β; simp
+    have hEq : (univ : Set OmegaOne) = Iic αstar ∪ Ioi αstar := by ext β; simp only [mem_univ,
+        Iic_union_Ioi]
     rw [hEq]; exact hIic_cnt.union hIoi_cnt
   have hΩcard : #OmegaOne = aleph 1 := TodorcevicStrongSSpace.cardinality
   have hle : #OmegaOne ≤ ℵ₀ := Cardinal.mk_le_aleph0_iff.2 (countable_univ_iff.1 hΩcnt)

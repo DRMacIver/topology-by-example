@@ -128,7 +128,7 @@ public theorem s3zTouch_right (g a b c : S3Z) :
     constructor
     · rintro ⟨π, σ, k, m, hm, htr, heq⟩
       refine ⟨π * g.1⁻¹, g.1 * σ * g.1⁻¹, k - Multiplicative.toAdd g.2, m, hm, ?_, ?_⟩
-      · simpa using (isTransp_conj g.1⁻¹ σ).mpr htr
+      · simpa only [inv_inv] using (isTransp_conj g.1⁻¹ σ).mpr htr
       · ext w
         have hw := Finset.ext_iff.mp heq (w * g)
         simp only [Finset.mem_insert, Finset.mem_singleton] at hw ⊢
@@ -237,7 +237,7 @@ private theorem s3z_deg_step1 (s : ℤ) (hs : s = 1 ∨ s = -1) :
           rcases hs with rfl | rfl <;> rcases hd with rfl | rfl | rfl | rfl <;>
             simp only [ite_true, show (-1 : ℤ) ≠ 1 by decide, ite_false] at hk ⊢ <;> omega
         refine Finset.mem_image.mpr ⟨d, by simp [hd], Prod.ext hw1 ?_⟩
-        apply Multiplicative.toAdd.injective; simpa using hwz_eq.symm
+        apply Multiplicative.toAdd.injective; simpa only [toAdd_ofAdd] using hwz_eq.symm
       · exfalso
         obtain ⟨π, σ, k, m, hm, _, heq⟩ := hcr
         have h0 : ((1 : S3), Multiplicative.ofAdd (0 : ℤ)) ∈
@@ -449,7 +449,7 @@ private theorem s3z_deg_other {v : S3Z}
             rcases hB with ⟨h1, _⟩ | ⟨h1, _⟩ | h3
             · exact absurd (by simpa using h1) htr.1
             · exact absurd (by rw [hv_fst] at h1; simpa using h1) htr.1
-            · simpa using h3.symm
+            · simpa only [one_mul] using h3.symm
           exact Finset.mem_image.mpr ⟨σ, Finset.mem_filter.mpr ⟨Finset.mem_univ _, htr⟩,
             by rw [hw, hk]⟩
       · calc T.card ≤ (Finset.univ.filter IsTransp).card := Finset.card_image_le
@@ -486,7 +486,7 @@ private theorem s3z_deg_other {v : S3Z}
             subst hk_eq
             have heq_w : ({(0 : ℤ), n, Multiplicative.toAdd w.2} : Finset ℤ) =
                 {0, n, Multiplicative.toAdd w₀.2} := by
-              simpa [n] using heq.trans heq₀.symm
+              simpa only [ofAdd_zero, toAdd_one] using heq.trans heq₀.symm
             have hmem : Multiplicative.toAdd w.2 ∈
                 ({(0 : ℤ), n, Multiplicative.toAdd w₀.2} : Finset ℤ) :=
               heq_w ▸ by simp only [Finset.mem_insert, toAdd_eq_zero, Finset.mem_singleton, or_true]
@@ -534,7 +534,7 @@ private theorem s3z_deg_other {v : S3Z}
           have : π * σ = 1 := hp0.symm
           have hinv : π = σ := by
             have := congrArg (fun x ↦ x * σ) this
-            simpa [mul_assoc, htr.2] using this
+            simpa only [mul_assoc, htr.2, mul_one, one_mul] using this
           exact hp1.trans hinv
         exact hv3 ⟨hσ ▸ htr, by omega⟩
       · exact absurd (hp1.trans hp0.symm) hv_fst
@@ -611,7 +611,7 @@ private theorem int_inj_step_lin {ψ : ℤ → ℤ} (hψ0 : ψ 0 = 0)
       have heq : Int.negSucc k = -((k + 1 : ℕ) : ℤ) := by omega
       rw [heq]; exact (hneg k).2
   rcases h1 with h1 | h1
-  · exact Or.inl fun n ↦ by simpa using hpos 1 (Or.inl rfl) h1 n
+  · exact Or.inl fun n ↦ by simpa only [one_mul] using hpos 1 (Or.inl rfl) h1 n
   · exact Or.inr fun n ↦ by simpa using hpos (-1) (Or.inr rfl) h1 n
 
 private theorem s3zTouch_step1 (f : S3Z ≃ S3Z)
@@ -721,7 +721,7 @@ private theorem s3zTouch_fiber_map (f : S3Z ≃ S3Z)
     | zero => rfl
     | succ k ih =>
       have h := (hstep1 (π, Multiplicative.ofAdd (k : ℤ)) 1 (Or.inl rfl)).1
-      simpa [mul_one, ← ofAdd_add] using h.trans ih
+      simpa only [ofAdd_zero, Prod.mk_mul_mk, mul_one, ← ofAdd_add] using h.trans ih
     | pred k ih =>
       have h := (hstep1 (π, Multiplicative.ofAdd (-(k : ℤ))) (-1) (Or.inr rfl)).1
       have hmul : (π, Multiplicative.ofAdd (-(k : ℤ))) * (1, Multiplicative.ofAdd (-1)) =
@@ -754,7 +754,7 @@ private theorem s3zTouch_fiber_map (f : S3Z ≃ S3Z)
         Prod.ext ((hfst_const π m₁).trans (hfst_const π m₂).symm)
           (Multiplicative.toAdd.injective heq)
       have := congrArg (fun p : S3Z ↦ Multiplicative.toAdd p.2) (f.injective hpair)
-      simpa using this
+      simpa only [toAdd_ofAdd] using this
     let ψ : ℤ → ℤ := fun n ↦ Multiplicative.toAdd (f (π, Multiplicative.ofAdd n)).2 - c0
     have hψ0 : ψ 0 = 0 := by simp only [ofAdd_zero, sub_self, ψ, c0]
     have hψ_step : ∀ m : ℤ, |ψ (m + 1) - ψ m| = 1 := fun m ↦ by
@@ -896,7 +896,7 @@ private theorem s3zTouch_fiber_map (f : S3Z ≃ S3Z)
       intro π
       rcases s3_gen_transp π with rfl | htr | ⟨τ₁, τ₂, h1, h2, rfl⟩
       · rfl
-      · simpa using (hstepS 1 π htr).symm
+      · simpa only [ofAdd_zero, one_mul] using (hstepS 1 π htr).symm
       · exact (hstepS τ₁ τ₂ h2).symm.trans (by simpa using (hstepS 1 τ₁ h1).symm)
     have h0 : ∀ x : S3Z, P x ↔ P (1, Multiplicative.ofAdd 0) := fun x ↦ by
       have hx : x = (x.1, Multiplicative.ofAdd (Multiplicative.toAdd x.2)) := Prod.ext rfl rfl
@@ -1182,7 +1182,7 @@ private theorem s3s_triple_ne {g : S3Sum} {n j : ℕ} {σ τ ρ : S3}
       have hinv : (s3Single n σ)⁻¹ = s3Single n σ := by
         rw [s3Single_inv]; congr 1
         have := congrArg (fun x ↦ σ⁻¹ * x) hσ.2
-        simpa [← mul_assoc] using this.symm
+        simpa only [mul_one, ← mul_assoc, inv_mul_cancel, one_mul] using this.symm
       rw [mul_inv_rev, hinv]; group
     rw [inv_mul_cancel, hrhs] at this
     have hc := congrArg (fun x ↦ (s3Supp x).card) this
@@ -1206,7 +1206,7 @@ private theorem s3s_pair_cases {g u v w : S3Sum} {n j : ℕ} {σ τ ρ : S3}
   have hinv_s : ∀ (m : ℕ) (s : S3), IsTransp s → (s3Single m s)⁻¹ = s3Single m s := fun m s hs ↦ by
     rw [s3Single_inv]; congr 1
     have := congrArg (fun x ↦ s⁻¹ * x) hs.2
-    simpa [← mul_assoc] using this.symm
+    simpa only [mul_one, ← mul_assoc, inv_mul_cancel, one_mul] using this.symm
   set A := g
   set B := g * s3Single n σ
   set C := g * s3Single (2 * kIdx n j) τ * s3Single (2 * kIdx n j + 1) ρ
@@ -1324,7 +1324,7 @@ private theorem s3s_deg_single (n : ℕ) {σ : S3} (hσ : IsTransp σ) :
         subst hm
         have hσeq : σ = σ' := by
           have := congrArg (fun x : S3Sum ↦ x.val n) hrat
-          simpa [s3Single_apply] using this
+          simpa only [ne_eq, s3Single_apply, ↓reduceIte] using this
         subst hσeq
         have hg : g = 1 ∨ g = s3Single n σ := by
           have := Finset.ext_iff.mp hpair g
@@ -1378,7 +1378,7 @@ private theorem s3s_deg_single (n : ℕ) {σ : S3} (hσ : IsTransp σ) :
             (if 2 * kIdx n j₁ = 2 * kIdx n j₁ + 1 then ρ₁ else 1) =
           (if 2 * kIdx n j₁ = 2 * kIdx n j₁ then τ₂ else 1) *
             (if 2 * kIdx n j₁ = 2 * kIdx n j₁ + 1 then ρ₂ else 1) at this
-        simpa [show 2 * kIdx n j₁ ≠ 2 * kIdx n j₁ + 1 by omega] using this
+        simpa only [↓reduceIte, Nat.left_eq_add, one_ne_zero, mul_one] using this
       have hρ : ρ₁ = ρ₂ := by
         have := congrArg (fun y : S3Sum ↦ y.val (2 * kIdx n j₁ + 1)) heq
         change (if 2 * kIdx n j₁ + 1 = 2 * kIdx n j₁ then τ₁ else 1) *
@@ -1563,7 +1563,7 @@ public theorem s3sTouch_left (h a b c : S3Sum) :
       simp only [Finset.mem_insert, Finset.mem_singleton] at hw ⊢
       have hmul : ∀ p : S3Sum, h * w = p ↔ w = h⁻¹ * p := fun p ↦
         ⟨fun hp ↦ by rw [← hp, inv_mul_cancel_left], fun hp ↦ by rw [hp, mul_inv_cancel_left]⟩
-      simpa [hmul, mul_assoc] using hw
+      simpa only [mul_assoc, hmul, inv_mul_cancel_left] using hw
     · rintro ⟨g, n, j, σ, τ, ρ, hj, hσ, hτ, hρ, heq⟩
       refine ⟨h * g, n, j, σ, τ, ρ, hj, hσ, hτ, hρ, ?_⟩
       ext w
@@ -1571,7 +1571,7 @@ public theorem s3sTouch_left (h a b c : S3Sum) :
       simp only [Finset.mem_insert, Finset.mem_singleton] at hw ⊢
       have hmul : ∀ p : S3Sum, h⁻¹ * w = p ↔ w = h * p := fun p ↦
         ⟨fun hp ↦ by rw [← hp, mul_inv_cancel_left], fun hp ↦ by rw [hp, inv_mul_cancel_left]⟩
-      simpa [hmul, mul_assoc] using hw
+      simpa only [mul_assoc, hmul] using hw
   simp only [s3sTouch, ne_eq, mul_right_inj, hedge]
 
 public theorem s3sTouch_right (h a b c : S3Sum) :
@@ -1616,7 +1616,7 @@ public theorem s3sTouch_right (h a b c : S3Sum) :
           rw [inv_inv, hinv1, inv_inv] at hc0
           exact hc0
         rw [← hc1, ← hc2]; group
-      simpa [hmul, h1, h2] using hw
+      simpa only [ne_eq, h1, h2, hmul, mul_inv_cancel_right] using hw
     · rintro ⟨g, n, j, σ, τ, ρ, hj, hσ, hτ, hρ, heq⟩
       refine ⟨g * h, n, j, (h.val n)⁻¹ * σ * h.val n,
         (h.val (2 * kIdx n j))⁻¹ * τ * h.val (2 * kIdx n j),
@@ -1637,7 +1637,7 @@ public theorem s3sTouch_right (h a b c : S3Sum) :
             ((h.val (2 * kIdx n j + 1))⁻¹ * ρ * h.val (2 * kIdx n j + 1)) =
           g * s3Single (2 * kIdx n j) τ * s3Single (2 * kIdx n j + 1) ρ * h := by
         rw [← s3Single_conj h (2 * kIdx n j) τ, ← s3Single_conj h (2 * kIdx n j + 1) ρ]; group
-      simpa [hmul, h1, h2] using hw
+      simpa only [ne_eq, h1, h2, hmul] using hw
   simp only [s3sTouch, ne_eq, mul_left_inj, hedge]
 
 private theorem s3sEdge_ne {u v w : S3Sum} (h : s3sEdge u v w) : u ≠ v ∧ u ≠ w ∧ v ≠ w := by
@@ -1664,7 +1664,7 @@ private theorem s3Sum_ind {P : S3Sum → Prop} (h1 : P 1)
     (hstep : ∀ x n σ, IsTransp σ → P x → P (x * s3Single n σ)) (x : S3Sum) : P x := by
   have hgen : ∀ x n γ, P x → P (x * s3Single n γ) := fun x n γ hx ↦ by
     rcases s3_gen_transp γ with rfl | htr | ⟨τ₁, τ₂, hτ1, hτ2, rfl⟩
-    · simpa [s3Single_one] using hx
+    · simpa only [s3Single_one, mul_one] using hx
     · exact hstep x n γ htr hx
     · rw [← s3Single_mul_same, ← mul_assoc]
       exact hstep _ n τ₂ hτ2 (hstep x n τ₁ hτ1 hx)
@@ -1747,7 +1747,7 @@ private theorem s3sTouch_coordwise (f : S3Sum ≃ S3Sum)
     refine ⟨σ', hσ', ?_⟩
     have hv_def : (f x)⁻¹ * f (x * s3Single n σ) = s3Single n σ' := hv_eq
     have := congrArg (fun z ↦ f x * z) hv_def
-    simpa [← mul_assoc] using this
+    simpa only [← mul_assoc, mul_inv_cancel, one_mul] using this
   have hstep_gen : ∀ (x : S3Sum) (n : ℕ) (γ : S3) (k : ℕ), k ≠ n →
       (f (x * s3Single n γ)).val k = (f x).val k := by
     intro x n γ k hkn
@@ -1798,7 +1798,7 @@ private theorem s3sTouch_coordwise (f : S3Sum ≃ S3Sum)
         rw [hz_eq, ← mul_assoc, hstep_gen (x * z') a (z.val a) k hka]
         exact ih z' hz'_sub hks
     have hmul : x * (x⁻¹ * y) = y := mul_inv_cancel_left x y
-    simpa [hmul] using (haux (x⁻¹ * y) hd).symm
+    simpa only [ne_eq, hmul] using (haux (x⁻¹ * y) hd).symm
   have hcw : ∀ x k, (f x).val k = (f (s3Single k (x.val k))).val k := fun x k ↦
     hcoord_eq x (s3Single k (x.val k)) k (by simp [s3Single_apply])
   exact ⟨hcw, fun x ↦ by

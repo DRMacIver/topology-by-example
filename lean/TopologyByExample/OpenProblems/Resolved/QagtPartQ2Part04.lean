@@ -101,7 +101,7 @@ theorem toQ_ne_infty (α : OmegaOne) : toQ α ≠ (OnePoint.infty : Q) :=
 
 theorem isOpen_singleton_toQ (α : OmegaOne) : IsOpen ({toQ α} : Set Q) := by
   have h : ({toQ α} : Set Q) = OnePoint.some '' ({⟨α⟩} : Set DiscOmegaOne) := by
-    simp [toQ]
+    simp only [toQ, image_singleton]
   rw [h]
   exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (isOpen_discrete _)
 
@@ -247,7 +247,7 @@ theorem subset_preimage_of_isConnected_of_totallyDisconnected {Z : Type} [Topolo
     TotallyDisconnectedSpace.isTotallyDisconnected_univ (f '' A) (subset_univ _)
       (hA.isPreconnected.image f f.continuous.continuousOn)
   have hfy : f y = f x := hsub ⟨y, hyA, rfl⟩ ⟨x, hxA, rfl⟩
-  simpa [mem_preimage, hfy] using hxU
+  simpa only [mem_preimage, hfy] using hxU
 
 /-- For any totally disconnected space `Z`, `Set.univ : Set Space` is `Z`-compact. -/
 theorem isZCompact_univ (Z : Type) [TopologicalSpace Z] [TotallyDisconnectedSpace Z] :
@@ -350,12 +350,12 @@ noncomputable def switchMap {Z : Type} [TopologicalSpace Z] (α : OmegaOne) (z�
 theorem switchMap_apply_of_mem {Z : Type} [TopologicalSpace Z] (α : OmegaOne) (z₀ z₁ : Z)
     {p : Space} (hp : p ∈ fiber α) : switchMap α z₀ z₁ p = z₁ := by
   classical
-  simp [switchMap, hp]
+  simp only [switchMap, ContinuousMap.coe_mk, hp, ↓reduceIte]
 
 theorem switchMap_apply_of_not_mem {Z : Type} [TopologicalSpace Z] (α : OmegaOne) (z₀ z₁ : Z)
     {p : Space} (hp : p ∉ fiber α) : switchMap α z₀ z₁ p = z₀ := by
   classical
-  simp [switchMap, hp]
+  simp only [switchMap, ContinuousMap.coe_mk, hp, ↓reduceIte]
 
 /-! ### General separation theorems for `zCompactOpenTopology` and `zIsbellTopology` -/
 
@@ -405,7 +405,7 @@ theorem zCompactOpenTopology_ne_compactOpen (Z : Type) [TopologicalSpace Z]
     have hpSlab : p ∈ slab α := hα (mem_iUnion.mpr ⟨⟨s, hs⟩, hpK⟩)
     have hpNotFib : p ∉ fiber α := Set.disjoint_left.mp (disjoint_slab_fiber α) hpSlab
     have hfp : f p = c₀ p := by
-      simp [f, c₀, switchMap_apply_of_not_mem α z₀ z₁ hpNotFib]
+      simp only [switchMap_apply_of_not_mem α z₀ z₁ hpNotFib, ContinuousMap.const_apply, f, c₀]
     rw [hfp]
     exact hc₀s hpK
   have hfeq : f = c₀ := hBsub hfB
@@ -430,7 +430,7 @@ theorem zIsbellTopology_ne_stdIsbellTopology (Z : Type) [TopologicalSpace Z]
     constructor
     · intro h
       ext p
-      simp [h p]
+      simp only [mem_preimage, h p, mem_singleton_iff, mem_univ]
     · intro h p
       have hp : p ∈ (f : Space → Z) ⁻¹' {z₀} := by rw [h]; exact mem_univ p
       exact hp
@@ -472,7 +472,7 @@ theorem zIsbellTopology_ne_stdIsbellTopology (Z : Type) [TopologicalSpace Z]
       exact inter_subset_inter_right _ (slab_mono hle)
     have hsub2 : c₀ ⁻¹' U ∩ slab β₀ ⊆ f ⁻¹' U := by
       rintro p ⟨hpU, hpSlab⟩
-      simpa [mem_preimage, hf p hpSlab] using hpU
+      simpa only [mem_preimage, hf p hpSlab] using hpU
     exact hHup _ _ hEmem (hUopen.preimage f.continuous) (hsub1.trans hsub2)
   let α : OmegaOne := hFfin.toFinset.attach.sup fun s ↦
     (hpick_β s.val (hFfin.mem_toFinset.mp s.property)).choose
@@ -487,7 +487,7 @@ theorem zIsbellTopology_ne_stdIsbellTopology (Z : Type) [TopologicalSpace Z]
     refine (hpick_β s hs).choose_spec f fun p hp ↦ ?_
     have hpα : p ∈ slab α := slab_mono hle hp
     have hpNotFib : p ∉ fiber α := Set.disjoint_left.mp (disjoint_slab_fiber α) hpα
-    simp [f, c₀, switchMap_apply_of_not_mem α z₀ z₁ hpNotFib]
+    simp only [switchMap_apply_of_not_mem α z₀ z₁ hpNotFib, ContinuousMap.const_apply, f, c₀]
   have hfeq : f = c₀ := hBsub hfB
   have hval := DFunLike.congr_fun hfeq (fiberBasePt α)
   rw [switchMap_apply_of_mem α z₀ z₁ (mem_fiber_fiberBasePt α)] at hval
@@ -621,7 +621,7 @@ theorem not_continuous_comp_zIsbell :
     constructor
     · intro hh
       ext p
-      simp [hh p]
+      simp only [mem_preimage, hh p, mem_singleton_iff, mem_univ]
     · intro hh p
       have hp : p ∈ (h : Space → Bool) ⁻¹' {true} := by rw [hh]; exact mem_univ p
       exact hp
@@ -674,7 +674,7 @@ theorem not_continuous_comp_zIsbell :
       exact inter_subset_inter_right _ (slab_mono hle)
     have hsub2 : f₀ ⁻¹' V ∩ slab β₀ ⊆ f ⁻¹' V := by
       rintro p ⟨hpV, hpSlab⟩
-      simpa [mem_preimage, hf p hpSlab] using hpV
+      simpa only [mem_preimage, hf p hpSlab] using hpV
     exact hHup _ _ hEmem ⟨f, V, hVopen, rfl⟩ (hsub1.trans hsub2)
   let α : OmegaOne := hFfin.toFinset.attach.sup fun s ↦
     (hpick_β s.val (hFfin.mem_toFinset.mp s.property)).choose
@@ -703,10 +703,11 @@ theorem not_continuous_comp_zIsbell :
     refine (hpick_β s hs).choose_spec f' fun p hp ↦ ?_
     have hpα : p ∈ slab α := slab_mono hle hp
     have hpNotFib : p ∉ fiber α := Set.disjoint_left.mp (disjoint_slab_fiber α) hpα
-    simp [f', f₀, hpNotFib]
+    simp only [ContinuousMap.coe_mk, hpNotFib, ↓reduceIte, f', f₀]
   have hcomp_eq : g₀.comp f' = c₀ := hBsub hf'B
   have hval := DFunLike.congr_fun hcomp_eq (fiberBasePt α)
-  simp [f', g₀, c₀, mem_fiber_fiberBasePt α] at hval
+  simp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, mem_fiber_fiberBasePt α, ↓reduceIte,
+      Sum.elim_inr, ContinuousMap.const_apply, Bool.false_eq_true, g₀, f', c₀] at hval
 
 end TopologyByExample.OpenProblems.Solutions.ZTopologyCounterexample
 
@@ -1296,7 +1297,8 @@ private theorem not_closed_A : ¬IsClosed A := by
     intro b hb
     exact ⟨rfl, Set.Finite.countable hb⟩)
   have hh : ones ℝ ∈ f ⁻¹' A := (h.preimage hf).closure_subset (hd _)
-  have hu : (supp (ones ℝ)) = univ := by ext i; simp [supp, ones]
+  have hu : (supp (ones ℝ)) = univ := by ext i; simp only [supp, ones, Fin.isValue, ne_eq,
+      one_ne_zero, not_false_eq_true, ofPred_true, mem_univ]
   exact not_countable_univ (α := ℝ) (hu ▸ hh.2)
 
 private theorem dense_D : Dense D := by
@@ -1307,7 +1309,8 @@ private theorem dense_D : Dense D := by
   obtain ⟨b, hb, hbf⟩ := dense_iff_inter_open.mp (dense_finite_support J) V₁ ho₁ ⟨_, hx₁⟩
   have hne : b ≠ ones J := by
     rintro rfl
-    have hu : supp (ones J) = univ := by ext j; simp [supp, ones]
+    have hu : supp (ones J) = univ := by ext j; simp only [supp, ones, Fin.isValue, ne_eq,
+        one_ne_zero, not_false_eq_true, ofPred_true, mem_univ]
     change (supp (ones J)).Finite at hbf
     exact infinite_univ (hu ▸ hbf)
   let y : X := ⟨(b, x.val.2)⟩
@@ -1874,7 +1877,7 @@ theorem exists_wijsman_open_inside {U : Set (VietorisHyperspace X)} (hU : IsOpen
       rw [wijsmanMap_hyperIncl]
       refine (sInf_image_le (fun _ => dist_nonneg) (show a V ∈ T from
         mem_insert_of_mem _ ⟨V, rfl⟩)).trans_lt ?_
-      simpa using hr V
+      simpa only [dist_self] using hr V
   · rintro B ⟨hBp, hBV⟩
     refine hbasic B (fun b hb => (hp b).1 ?_) fun V hV => ?_
     · have h := hBp
@@ -1911,7 +1914,7 @@ theorem isOpenMap_sliceMap (c : AuxSpace X) : IsOpenMap (sliceMap c) := by
   · exact isOpenMap_auxIncl
   · intro U _
     rcases U.eq_empty_or_nonempty with rfl | hU
-    · simp
+    · simp only [image_empty, isOpen_empty]
     · change IsOpen ((fun _ => auxPt p) '' U)
       rw [hU.image_const]
       exact isOpen_singleton_auxPt p
@@ -2203,12 +2206,14 @@ def indMap {Z : Type} [TopologicalSpace Z] (C : Set (ℕ → Bool)) (hC : IsClop
 /-- `indMap` takes the value `a` on `C`. -/
 theorem indMap_of_mem {Z : Type} [TopologicalSpace Z] {C : Set (ℕ → Bool)} (hC : IsClopen C)
     (a b : Z) {y : CantorCocountable} (hy : toCantor y ∈ C) : indMap C hC a b y = a := by
-  simp [indMap, (Set.mem_iff_boolIndicator (s := C) _).1 hy]
+  simp only [indMap, cond_eq_ite, ContinuousMap.coe_mk,
+      (Set.mem_iff_boolIndicator (s := C) _).1 hy, ↓reduceIte]
 
 /-- `indMap` takes the value `b` off `C`. -/
 theorem indMap_of_notMem {Z : Type} [TopologicalSpace Z] {C : Set (ℕ → Bool)} (hC : IsClopen C)
     (a b : Z) {y : CantorCocountable} (hy : toCantor y ∉ C) : indMap C hC a b y = b := by
-  simp [indMap, (Set.notMem_iff_boolIndicator (s := C) _).1 hy]
+  simp only [indMap, cond_eq_ite, ContinuousMap.coe_mk,
+      (Set.notMem_iff_boolIndicator (s := C) _).1 hy, Bool.false_eq_true, ↓reduceIte]
 
 /-! ### The two topologies on `C(CantorCocountable, Z)` -/
 
@@ -2261,7 +2266,7 @@ theorem not_isOpen_compactOpen {a b : Z} (hab : a ≠ b) :
   obtain ⟨F, hF, hFO⟩ := exists_finite_of_isOpen a hO (by rintro _ ⟨y, -, rfl⟩; rfl)
   have : Infinite (ℕ → Bool) :=
     Infinite.of_injective (fun n m => decide (m = n)) fun n n' h => by
-      simpa using congrFun h n
+      simpa only [decide_true, true_eq_decide_iff] using congrFun h n
   obtain ⟨y, hy⟩ := (hF.image toCantor).infinite_compl.nonempty
   obtain ⟨C, hC, hFC, hyC⟩ := exists_isClopen (hF.image toCantor) hy
   have h := hFO (indMap C hC a b) fun x hx => indMap_of_mem hC a b (hFC ⟨x, hx, rfl⟩)
@@ -2552,7 +2557,7 @@ theorem le_height {A : Set (X φ)} (hA : A.Countable) {a : X φ} (ha : a ∈ A) 
 /-- An ordinal below the truncation height lies below the height of some point of `A`. -/
 theorem mem_below_of_lt {A : Set (X φ)} {γ : OmegaOne} (h : γ < height A) : γ ∈ below A := by
   rcases ((fun a : X φ ↦ a.val.2) '' A).eq_empty_or_nonempty with he | hne
-  · simp [height, he] at h
+  · simp only [height, he, csSup_empty, not_lt_bot] at h
   · obtain ⟨_, ⟨a, ha, rfl⟩, hγ⟩ := exists_lt_of_lt_csSup hne h
     exact mem_biUnion ha hγ
 
@@ -2704,7 +2709,7 @@ theorem extendPlan (n : ℕ) (a : Plan) (ha : a.dom.Finite)
   have small (i : O) (h : i ∈ a.dom) : l i ≤ m := by
     simpa [l, h] using (show a.lab i ≤ m from hm (mem_image_of_mem _ h))
   have large (i : O) (h : i ∈ a.dom ∪ S) (k : i ∉ a.dom) : m < l i := by
-    simp [l, k, h.resolve_left k]
+    simp only [k, ↓reduceIte, h.resolve_left k, ↓reduceDIte, l]
     omega
   have inj : InjOn l (a.dom ∪ S) := by
     intro i hi j hj hij
@@ -3097,13 +3102,15 @@ theorem conjugate_of_transversals (G : AddSubgroup ℝ) (f : G ≃ₜ G) (F : Se
   let t := eF.symm.trans (((Homeomorph.refl ℤ).prodCongr b).trans eB)
   refine ⟨t, fun x => ?_⟩
   have hcoord (n : ℤ) (y : F) : t (eF (n, y)) = shift (n, b y) := by
-    simp [t, eB]
+    simp only [Homeomorph.trans_apply, Homeomorph.symm_apply_apply, Homeomorph.coe_prodCongr,
+        Homeomorph.refl_apply, Prod.map_apply, id_eq, Equiv.toHomeomorphOfContinuousOpen_apply,
+        Equiv.ofBijective_apply, t, eB]
   obtain ⟨⟨n, y⟩, rfl⟩ := eF.surjective x
   have step : f (eF (n, y)) = eF (n + 1, y) := by
     change f ((f ^ n) _) = (f ^ (n + 1)) _
     rw [add_comm n 1, zpow_add, zpow_one, Homeomorph.mul_apply]
   rw [step, hcoord, hcoord]
-  simp [shift, add_zsmul, add_assoc]
+  simp only [add_zsmul, one_smul, add_assoc, shift]
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp2848
 
@@ -3151,7 +3158,7 @@ lemma isSubmeasure_finTransport {n : ℕ} {φ : Finset (Fin n) → ℕ} (h0 : φ
 lemma good_empty (μ ν : Finset ℕ → ℕ) (hμ : μ ∅ = 0) (hν : ν ∅ = 0) : Good μ ν ∅ := by
   refine ⟨by simp, by simp, fun s hs => ?_⟩
   rw [subset_empty.1 hs]
-  simp [hμ, hν]
+  simp only [image_empty, hμ, hν]
 
 /-- The universal submeasure is universal for finite `ℕ`-valued submeasures. -/
 theorem univSubmeasure_universal (n : ℕ) (φ : Finset (Fin n) → ℕ) (h0 : φ ∅ = 0)
@@ -3199,7 +3206,7 @@ theorem univSubmeasure_universal (n : ℕ) (φ : Finset (Fin n) → ℕ) (h0 : �
   simp only [finTransport]
   congr 1
   ext i
-  simp [Fin.val_inj]
+  simp only [mem_image, Fin.val_inj, exists_eq_right, subset_univ, filter_mem_eq_of_subset]
 
 /-- The universal submeasure is ultrahomogeneous. -/
 theorem univSubmeasure_homogeneous (n : ℕ) (e₁ e₂ : Fin n ↪ ℕ)
@@ -3668,7 +3675,7 @@ private theorem closed_family (det : Detect f) (v : Bool) : IsClosed (Family f v
   have ht (i : O) : IsClosed {A : Spot f | ¬tag A i v} := by
     cases v
     · exact closed_miss _
-    · simpa [tag] using (closed_bit (f := f) (i, true, 0))
+    · simpa only [tag, ↓reduceIte, not_not] using (closed_bit (f := f) (i, true, 0))
   refine closed_and (closed_hits det) (closed_all fun i ↦ closed_all fun j ↦
     closed_all fun _ ↦ closed_all fun k ↦ ?_)
   exact closed_imp (ht i) (closed_imp (ht j) (closed_imp (closed_miss _) (closed_miss _)))
@@ -3701,7 +3708,9 @@ private theorem bit_det {b c : Branch} (h : ∀ n, bit b n = true → bit c n = 
   have h₁ := h (2*n)
   have h₂ := h (2*n+1)
   have hy : (2*n+1) / 2 = n := by omega
-  simp [bit, hy] at h₁ h₂
+  simp only [bit, Nat.mul_mod_right, ↓reduceIte, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+      mul_div_cancel_left₀, Nat.mul_add_mod_self_left, Nat.mod_succ, one_ne_zero, hy,
+      Bool.not_eq_eq_eq_not, Bool.not_true] at h₁ h₂
   cases hb : b n <;> cases hc : c n <;> simp_all
 
 open Classical in
@@ -3777,7 +3786,7 @@ private theorem cut (f : Spaced Cell X) {U : Set (Spot f)} (hu : IsOpen U)
     (after f a b).ne.mono subset_union_left⟩
   have eq (i : O) (hi : i ∈ (p n).dom) :
       @decide (i ∈ S) (Classical.propDecidable _) = mode a b i := by
-    simp [S, hi]
+    simp only [mem_ofPred_eq, hi, true_and, Bool.decide_eq_true, S]
   have sub : (after f a b).s ⊆ (before f (p n) S).s := by
     rintro ⟨i, v, k⟩ h hi hv
     exact (h (hv.trans (eq i hi))).trans (congrArg Nat.succ (he n i hi).2.1.symm)
@@ -3795,10 +3804,10 @@ private theorem cut (f : Spaced Cell X) {U : Set (Spot f)} (hu : IsOpen U)
   cases v
   · left
     change false = mode a b i → _
-    simp [mode, hd, hr, hb]
+    simp only [mode, hd, ↓reduceIte, hr, hb, Bool.false_eq_true, IsEmpty.forall_iff]
   · right
     change true = mode a c i → _
-    simp [mode, hd, hr, hc]
+    simp only [mode, hd, ↓reduceIte, hr, hc, Bool.true_eq_false, IsEmpty.forall_iff]
 
 /-- Normality rules out the paired configuration with distinguishing probes. -/
 theorem no_detect (hn : WNormal X) (det : Detect f) : False := by
@@ -3930,7 +3939,7 @@ private theorem branch_cauchy (p : ℕ → X × ℝ) (hp : ∀ j, 0 < (p j).2)
   rw [not_exists] at hs
   have bound (j : ℕ) : (p j).2 ≤ (p 0).2 * (1 / 2 : ℝ) ^ j := by
     induction j with
-    | zero => simp
+    | zero => simp only [one_div, pow_zero, mul_one, Std.le_refl]
     | succ j ih =>
       rw [pow_succ]
       linarith [hhalf j (hs j)]
@@ -4201,7 +4210,8 @@ lemma isClosed_tournament :
   simp only [Set.ofPred_forall]
   refine isClosed_iInter fun x => isClosed_iInter fun y => ?_
   by_cases hxy : x = y
-  · simp [hxy]
+  · simp only [hxy, ne_eq, not_true_eq_false, Bool.eq_not_self, Set.ofPred_false,
+      Set.iInter_of_empty, isClosed_univ]
   · simp only [ne_eq, hxy, not_false_eq_true, Set.iInter_true]
     have h2 : Continuous fun R : ℕ × ℕ → Bool => !R (y, x) :=
       (continuous_of_discreteTopology (f := Bool.not)).comp (continuous_apply (y, x))
@@ -4215,7 +4225,7 @@ instance : T2Space Tournament := inferInstanceAs (T2Space (Subtype _))
 instance : Nonempty Tournament :=
   ⟨⟨fun p => decide (p.1 < p.2), fun x y hxy => by
     rcases lt_or_gt_of_ne hxy with h | h
-    · simp [h, h.not_gt]
+    · simp only [h, decide_true, h.not_gt, decide_false, Bool.not_false]
     · simp [h, h.not_gt]⟩⟩
 
 /-- An automorphism acts on tournaments by moving the vertices. -/
@@ -4241,7 +4251,7 @@ lemma continuous_eval_of_discrete {X : Type*} [TopologicalSpace X] {f : X → �
   refine ((continuous_apply (f x₀)).comp hh).continuousAt.congr ?_
   filter_upwards [(hf.isOpen_preimage {f x₀} (isOpen_discrete _)).mem_nhds rfl] with x hx
   simp only [Set.mem_preimage, Set.mem_singleton_iff] at hx
-  simp [hx]
+  simp only [Function.comp_apply, hx]
 
 lemma continuous_tournamentAct (ρ : Finset ℕ → ℕ) :
     @Continuous (SubmeasureAutGroup ρ × Tournament) Tournament
@@ -4380,11 +4390,11 @@ theorem winning [CompleteSpace X] (e : X ≃ₜ Y) :
     @IsStronglyAlphaFavorable (VietorisHyperspace Y) (wijsmanTopology Y) := by
   classical
   refine ⟨tactic e, fun A U ho ha ↦ ?_, fun A U hU hh ↦ ?_⟩
-  · simpa [tactic, ho, ha] using (reply e ho ha).legal
+  · simpa only [tactic, ho, ha, and_self, ↓reduceDIte] using (reply e ho ha).legal
   let f (n : ℕ) := reply e (hU n).1 (hU n).2
   let B (n : ℕ) := (f n).balls
   have act (n : ℕ) : tactic e (A n) (U n) = (f n).answer := by
-    simp [tactic, hU n, f]
+    simp only [tactic, hU n, and_self, ↓reduceDIte, f]
   have step (n : ℕ) : U (n + 1) ⊆ (f n).answer := act n ▸ hh n
   have anti : Antitone U := antitone_nat_of_succ_le fun n ↦ (step n).trans (f n).legal.2.2
   have hits (n : ℕ) (b : X × ℝ) (hb : b ∈ B n) :

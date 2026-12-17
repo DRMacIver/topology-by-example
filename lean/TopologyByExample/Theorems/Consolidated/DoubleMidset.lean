@@ -847,11 +847,11 @@ theorem exists_injective (hg : Continuous g) :
     obtain ⟨r, hr1, hr2⟩ := exists_rat_btwn (e.symm.strictMono hw)
     refine ⟨ι.symm r, ?_, ?_⟩
     · have : (⟨w₁, hw₁⟩ : Ioo (-1 : ℝ) 1) < e (r : ℝ) := by
-        simpa using e.strictMono hr1
+        simpa only [OrderIso.apply_symm_apply] using e.strictMono hr1
       have h' : w₁ < e (r : ℝ) := this
       simp only [ν, OrderIso.apply_symm_apply]; simp only [w₁] at h'; linarith
     · have : e (r : ℝ) < (⟨w₂, hw₂⟩ : Ioo (-1 : ℝ) 1) := by
-        simpa using e.strictMono hr2
+        simpa only [OrderIso.apply_symm_apply] using e.strictMono hr2
       have h' : (e (r : ℝ) : ℝ) < w₂ := this
       simp only [ν, OrderIso.apply_symm_apply]; simp only [w₂] at h'; linarith
   -- the collapsing function
@@ -924,14 +924,14 @@ theorem exists_injective (hg : Continuous g) :
     by_cases hu : u < 0
     · refine ⟨(u + min v 0) / 2, ⟨(u + min v 0) / 2, ?_⟩, ?_, ?_⟩
       · have : (u + min v 0) / 2 < 0 := by linarith [min_le_right v 0]
-        simp [Ψ, this]
+        simp only [this, ↓reduceIte, Ψ]
       · linarith [lt_min huv hu]
       · linarith [min_le_left v 0, lt_min huv hu]
     by_cases hv : 1 < v
     · refine ⟨(max u 1 + v) / 2, ⟨(max u 1 + v) / 2, ?_⟩, ?_, ?_⟩
       · have h1 : 1 < (max u 1 + v) / 2 := by linarith [le_max_right u 1]
         have h0 : ¬ (max u 1 + v) / 2 < 0 := by linarith
-        simp [Ψ, h1, h0]
+        simp only [h0, ↓reduceIte, h1, Ψ]
       · linarith [le_max_left u 1, max_lt huv hv]
       · linarith [max_lt huv hv]
     · obtain ⟨q, hq1, hq2⟩ := hνdense u v (not_lt.1 hu) huv (not_lt.1 hv)
@@ -941,7 +941,7 @@ theorem exists_injective (hg : Continuous g) :
       simp only [Ψ, h0, h1, ite_false]
       exact hψq q)
   have hΨψ : ∀ x, 0 ≤ x → x ≤ 1 → Ψ x = ψ x := fun x h0 h1 => by
-    simp [Ψ, not_lt.2 h0, not_lt.2 h1]
+    simp only [not_lt.2 h0, ↓reduceIte, not_lt.2 h1, Ψ]
   -- every value is attained on `K`
   have hsurj : ∀ u : ℝ, 0 ≤ u → u ≤ 1 → ∃ s ∈ K, ψ s = u := by
     intro u hu0 hu1
@@ -1106,7 +1106,7 @@ theorem refine_stage {n K : ℕ} {g : ℕ → X} (h : StageP P a b n K g) :
   have hL : 0 < L := by positivity
   have hML : M < L - 1 := by
     have := Nat.lt_two_pow_self (n := M)
-    have h2 : L = 2 * 2 ^ M := by simp [L, k, pow_succ, mul_comm]
+    have h2 : L = 2 * 2 ^ M := by simp only [pow_succ, mul_comm, L, k]
     omega
   let d : ℕ → ℕ → X := fun i j => if j ≤ m i then c i j else g (i + 1)
   let g' : ℕ → X := fun p => if p / L < 2 ^ K then d (p / L) (p % L) else b
@@ -1116,12 +1116,12 @@ theorem refine_stage {n K : ℕ} {g : ℕ → X} (h : StageP P a b n K g) :
     · rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hj]
   have hg'eq : ∀ i < 2 ^ K, ∀ j < L, g' (i * L + j) = d i j := fun i hi j hj => by
     simp only [g', (hdiv i j hj).1, (hdiv i j hj).2, hi, ite_true]
-  have hd0 : ∀ i < 2 ^ K, d i 0 = g i := fun i hi => by simp [d, hc0 i hi]
+  have hd0 : ∀ i < 2 ^ K, d i 0 = g i := fun i hi => by simp only [zero_le, ↓reduceIte, hc0 i hi, d]
   have hdlast : ∀ i < 2 ^ K, ∀ j, m i ≤ j → d i j = g (i + 1) := fun i hi j hj => by
     by_cases h' : j ≤ m i
     · have : j = m i := le_antisymm h' hj
-      simp [d, this, hcm i hi]
-    · simp [d, h']
+      simp only [this, Std.le_refl, ↓reduceIte, hcm i hi, d]
+    · simp only [h', ↓reduceIte, d]
   have hdC : ∀ i < 2 ^ K, ∀ j, d i j ∈ C i := fun i hi j => by
     by_cases h' : j ≤ m i
     · simp only [d, h', ite_true]; exact hcC i hi j h'
@@ -1129,10 +1129,10 @@ theorem refine_stage {n K : ℕ} {g : ℕ → X} (h : StageP P a b n K g) :
   have hcorner : ∀ i ≤ 2 ^ K, g' (i * L) = g i := fun i hi => by
     rcases hi.lt_or_eq with hi | rfl
     · rw [show i * L = i * L + 0 from rfl, hg'eq i hi 0 hL, hd0 i hi]
-    · simp [g', Nat.mul_div_cancel _ hL, h.top]
+    · simp only [Nat.mul_div_cancel _ hL, lt_self_iff_false, ↓reduceIte, h.top, g']
   refine ⟨k, g', ⟨?_, ?_, ?_⟩, hcorner, ?_⟩
   · have := hcorner 0 (Nat.zero_le _)
-    simpa [h.zero] using this
+    simpa only [zero_mul, h.zero] using this
   · rw [pow_add]; exact (hcorner (2 ^ K) le_rfl).trans h.top
   · intro p hp
     have hpL : p / L < 2 ^ K := by
@@ -1188,7 +1188,7 @@ theorem exists_path_near [CompleteSpace X] {ε : ℝ} (hε : 0 < ε)
   have : Nonempty X := ⟨a⟩
   have h0 : StageP P a b 0 0 (fun i => if i = 0 then a else b) :=
     ⟨by simp, by simp, fun i hi => by
-      have : i = 0 := by simpa using hi
+      have : i = 0 := by simpa only [pow_zero, Order.lt_one_iff] using hi
       subst this; simpa using hab⟩
   let S := stage P a b h0
   let K : ℕ → ℕ := fun n => (S n).val.1
@@ -1458,7 +1458,7 @@ theorem sub_image (g : ℝ → X) {s t : ℝ} (hst : s ≤ t) :
     · subst h
       refine ⟨0, ⟨le_rfl, zero_le_one⟩, ?_⟩
       have : v = s := le_antisymm hv.2 hv.1
-      simp [this]
+      simp only [sub_self, mul_zero, add_zero, this]
     · refine ⟨(v - s) / (t - s), ⟨div_nonneg (by linarith [hv.1]) (by linarith),
         (div_le_one (by linarith)).2 (by linarith [hv.2])⟩, ?_⟩
       exact congrArg g (by field_simp; ring)
@@ -1492,7 +1492,7 @@ theorem IsArcBetween.symm [T2Space X] {A : Set X} {p q : X} (h : IsArcBetween A 
     IsArcBetween A q p := by
   obtain ⟨g, hg, rfl, rfl, rfl⟩ := h.exists_param
   have := hg.symm.isArcBetween
-  simpa [IsArcParam.symm_image] using this
+  simpa only [IsArcParam.symm_image, sub_zero, sub_self] using this
 
 theorem IsArcBetween.ne {A : Set X} {p q : X} (h : IsArcBetween A p q) : p ≠ q := by
   obtain ⟨g, hg, -, rfl, rfl⟩ := h.exists_param
@@ -3026,7 +3026,7 @@ theorem prop_3_2 (h2 : MidsetsAtMostTwo X) {C : Set X} (hC : IsSimpleClosedCurve
     have : c (t - ⌊t⌋) = c t := by
       have key : ∀ n : ℕ, ∀ s, c (s + n) = c s := by
         intro n; induction n with
-        | zero => intro s; simp
+        | zero => intro s; simp only [CharP.cast_eq_zero, add_zero]
         | succ n ih => intro s; rw [Nat.cast_succ, ← add_assoc, hper, ih]
       rcases le_or_gt 0 ⌊t⌋ with h | h
       · obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le h

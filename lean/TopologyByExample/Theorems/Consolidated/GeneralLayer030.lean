@@ -310,11 +310,11 @@ theorem algebraicIndependent_of_transcendental_Iio (x : J → A)
   classical
   refine algebraicIndependent_of_finite_type fun t ht => ?_
   suffices ∀ s : Finset J, AlgebraicIndepOn R x (s : Set J) by
-    simpa [ht.coe_toFinset] using this ht.toFinset
+    simpa only [ht.coe_toFinset] using this ht.toFinset
   intro s
   induction s using Finset.induction_on_max with
   | empty =>
-    have : IsEmpty ((∅ : Finset J) : Set J) := by simp
+    have : IsEmpty ((∅ : Finset J) : Set J) := by simp only [Finset.coe_empty, isEmpty_coe_sort]
     exact algebraicIndependent_empty_type_iff.mpr hinj
   | insert a s hlt ih =>
     rw [Finset.coe_insert]
@@ -456,11 +456,11 @@ lemma dist'_of_not_sib {p q : S.Pt} (h : ¬ S.Sib p q) : S.dist' p q = S.gen p q
   · rfl
   · rfl
   · have hrs : r ≠ s := by rintro rfl; exact h ⟨r, i, j, rfl, rfl⟩
-    simp [dist', hrs]
+    simp only [dist', hrs, ↓reduceIte]
 
 lemma dist'_sib (r : S.Req) (i j : Idx) :
     S.dist' (.inr (r, i)) (.inr (r, j)) = tab r.a r.b i j := by
-  simp [dist']
+  simp only [dist', ↓reduceIte]
 
 lemma tab_le_gen (r : S.Req) (i j : Idx) :
     tab r.a r.b i j ≤ S.gen (.inr (r, i)) (.inr (r, j)) := by
@@ -527,7 +527,7 @@ noncomputable def extend : DistSpace M where
   dist := S.dist'
   dist_self p := by
     rcases p with u | ⟨r, i⟩
-    · simp [dist', gen, anc, off, S.dist_self]
+    · simp only [dist', gen, anc, S.dist_self, off, Std.le_refl, sup_of_le_left]
     · rw [dist'_sib]; cases i <;> rfl
   dist_comm p q := by
     by_cases h : S.Sib p q
@@ -539,7 +539,7 @@ noncomputable def extend : DistSpace M where
 
 lemma extend_dist_inl (u v : S.carrier) :
     S.extend.dist (.inl u) (.inl v) = S.dist u v := by
-  simp [extend, dist', gen, anc, off]
+  simp only [extend, dist', gen, anc, off, bot_le, sup_of_le_left]
 
 lemma extend_witness (r : S.Req) :
     S.extend.dist (.inl r.x) (.inr (r, .z0)) ≤ r.a ∧
@@ -615,7 +615,7 @@ lemma ball_apply (a : M) (x y : S.carrier) : S.ball a x y ↔ S.dist x y ≤ a :
 
 lemma ball_inf (a b : M) : S.ball (a ⊓ b) = S.ball a ⊓ S.ball b := by
   ext x y
-  simp [Setoid.inf_iff_and]
+  simp only [ball_apply, le_inf_iff, Setoid.inf_iff_and]
 
 lemma ball_sup (h : S.JoinProp) (a b : M) : S.ball (a ⊔ b) = S.ball a ⊔ S.ball b := by
   apply le_antisymm
@@ -660,18 +660,18 @@ open scoped Classical in
 noncomputable def base : DistSpace M where
   carrier := M
   dist x y := if x = y then ⊥ else x ⊔ y
-  dist_self x := by simp
+  dist_self x := by simp only [↓reduceIte]
   dist_comm x y := by
     by_cases h : x = y
-    · simp [h]
-    · simp [h, Ne.symm h, sup_comm]
+    · simp only [h, ↓reduceIte]
+    · simp only [h, ↓reduceIte, Ne.symm h, sup_comm]
   dist_triangle x y z := by
     by_cases hxz : x = z
-    · simp [hxz]
+    · simp only [hxz, ↓reduceIte, bot_le]
     by_cases hxy : x = y
-    · subst hxy; simp [hxz]
+    · subst hxy; simp only [hxz, ↓reduceIte, bot_le, sup_of_le_right, Std.le_refl]
     by_cases hyz : y = z
-    · subst hyz; simp [hxy]
+    · subst hyz; simp only [hxy, ↓reduceIte, bot_le, sup_of_le_left, Std.le_refl]
     simp only [hxz, hxy, hyz, ite_false]
     order
 
@@ -832,7 +832,7 @@ def flipL (x : Fin 2 × Bool) : Fin 2 × Bool := (x.1, !x.2)
 
 /-- Inverting a letter twice gives the letter back. -/
 theorem flipL_flipL (x : Fin 2 × Bool) : flipL (flipL x) = x := by
-  simp [flipL]
+  simp only [flipL, Bool.not_not, Prod.mk.eta]
 
 /-- Concatenation of segments whose junction does not cancel. -/
 theorem IsSeg.append {L₁ L₂ : List (Fin 2 × Bool)} {h₁ l₁ h₂ l₂ : Fin 2 × Bool}
@@ -854,11 +854,12 @@ theorem IsSeg.append {L₁ L₂ : List (Fin 2 × Bool)} {h₁ l₁ h₂ l₂ : F
     simp only [flipL, Prod.mk.injEq, true_and]
     cases d <;> cases d' <;> simp_all
   · cases L₁ with
-    | nil => simp at a₁
-    | cons _ _ => simpa using a₁
+    | nil => simp only [List.head?_nil, reduceCtorEq] at a₁
+    | cons _ _ => simpa only [List.cons_append, List.head?_cons, Option.some.injEq] using a₁
   · rcases L₂.eq_nil_or_concat with h | ⟨L, x, rfl⟩
-    · subst h; simp at a₂
-    · simpa [← List.append_assoc] using b₂
+    · subst h; simp only [List.head?_nil, reduceCtorEq] at a₂
+    · simpa only [List.concat_eq_append, ← List.append_assoc, List.getLast?_append,
+        List.getLast?_singleton, Option.some_or, Option.some.injEq] using b₂
 
 /-- The inverse of a segment. -/
 theorem IsSeg.invRev {L : List (Fin 2 × Bool)} {h l : Fin 2 × Bool} (s : IsSeg L h l) :
@@ -874,7 +875,8 @@ theorem IsSeg.invRev {L : List (Fin 2 × Bool)} {h l : Fin 2 × Bool} (s : IsSeg
 theorem IsSeg.ne_nil {L : List (Fin 2 × Bool)} {h l : Fin 2 × Bool} (s : IsSeg L h l) :
     L ≠ [] := by
   rintro rfl
-  simp [IsSeg] at s
+  simp only [IsSeg, IsReduced.nil, List.head?_nil, reduceCtorEq, List.getLast?_nil, and_self,
+      and_false] at s
 
 /-- Two reduced words representing the same element are equal. -/
 theorem eq_of_isReduced {L₁ L₂ : List (Fin 2 × Bool)} (h₁ : IsReduced L₁) (h₂ : IsReduced L₂)
@@ -907,13 +909,19 @@ theorem headL_ne (k : ℤ) :
   rcases emod_three_cases k with h | h | h
   · have h1 : (k - 1) % 3 = 2 := by omega
     have h2 : (k + 1) % 3 = 1 := by omega
-    simp [headL, h, h1, h2]
+    simp only [headL, h1, OfNat.ofNat_ne_zero, ↓reduceIte, OfNat.ofNat_ne_one, Fin.isValue, h,
+        ne_eq, Prod.mk.injEq, one_ne_zero, and_true, not_false_eq_true, h2, Bool.true_eq_false,
+        and_false, and_self]
   · have h1 : (k - 1) % 3 = 0 := by omega
     have h2 : (k + 1) % 3 = 2 := by omega
-    simp [headL, h, h1, h2]
+    simp only [headL, h1, ↓reduceIte, Fin.isValue, h, one_ne_zero, ne_eq, Prod.mk.injEq,
+        Bool.true_eq_false, and_false, not_false_eq_true, h2, OfNat.ofNat_ne_zero,
+        OfNat.ofNat_ne_one, zero_ne_one, Bool.false_eq_true, and_self, and_true]
   · have h1 : (k - 1) % 3 = 1 := by omega
     have h2 : (k + 1) % 3 = 0 := by omega
-    simp [headL, h, h1, h2]
+    simp only [headL, h1, one_ne_zero, ↓reduceIte, Fin.isValue, h, OfNat.ofNat_ne_zero,
+        OfNat.ofNat_ne_one, ne_eq, Prod.mk.injEq, zero_ne_one, Bool.false_eq_true, and_self,
+        not_false_eq_true, h2, and_true, and_false]
 
 /-- No head is the letter `b⁻¹`. -/
 theorem headL_ne_binv (k : ℤ) : headL k ≠ (1, false) := by
@@ -928,7 +936,7 @@ theorem baseExp_pos (k : ℤ) : 0 < baseExp k := by
 
 /-- For `k ≥ 1` the base exponent is `k`. -/
 theorem baseExp_of_pos {k : ℤ} (hk : 1 ≤ k) : (baseExp k : ℤ) = k := by
-  simp [baseExp, hk]
+  simp only [baseExp, hk, ↓reduceIte, Int.ofNat_toNat, sup_eq_left]
   omega
 
 /-- The word `[[x, y], z] = x y x⁻¹ y⁻¹ z y x y⁻¹ x⁻¹ z⁻¹` of three words. -/
@@ -974,9 +982,9 @@ theorem isSeg_conj {L : List (Fin 2 × Bool)} {h l : Fin 2 × Bool} (k : ℤ) (s
     IsSeg (conjList k ++ L ++ invRev (conjList k)) (headL k) (flipL (headL k)) := by
   have hc := isSeg_conjList k
   have hc' : IsSeg (invRev (conjList k)) (1, false) (flipL (headL k)) := by
-    simpa [flipL] using hc.invRev
+    simpa only [Fin.isValue, flipL, Bool.not_true] using hc.invRev
   refine (hc.append s ?_).append hc' ?_
-  · simpa [flipL] using hh
+  · simpa only [flipL, Fin.isValue, Bool.not_true, ne_eq] using hh
   · intro e
     apply hl
     have := congrArg flipL e
@@ -990,8 +998,9 @@ theorem isSeg_thomList (n : ℕ) (k : ℤ) : IsSeg (thomList n k) (headL k) (fli
       obtain ⟨m, hm⟩ : ∃ m, baseExp k = m + 1 := ⟨_, (Nat.succ_pred_eq_of_pos (baseExp_pos k)).symm⟩
       refine ⟨?_, ?_, ?_⟩
       · exact List.isChain_replicate_of_rel _ (fun _ => rfl)
-      · simp [hm, List.replicate_succ]
-      · simp [hm, List.replicate_succ']
+      · simp only [hm, Fin.isValue, List.replicate_succ, List.head?_cons]
+      · simp only [hm, Fin.isValue, List.replicate_succ', List.getLast?_append,
+          List.getLast?_singleton, Option.some_or]
     exact isSeg_conj k hr (by simp) (by simp)
   | succ n ih =>
     obtain ⟨h1, h2, h3⟩ := headL_ne k
@@ -1016,7 +1025,7 @@ theorem isSeg_thomList (n : ℕ) (k : ℤ) : IsSeg (thomList n k) (headL k) (fli
     intro e
     apply headL_ne_binv (k + 1)
     have := congrArg flipL e
-    simpa [flipL_flipL, flipL] using this
+    simpa only [Fin.isValue, flipL, Bool.not_not, Prod.mk.eta, Bool.not_true] using this
 
 /-- Thom's words are nontrivial. -/
 theorem thomWord_ne_one (n : ℕ) (k : ℤ) : thomWord n k ≠ 1 := by
@@ -1093,7 +1102,7 @@ theorem exists_lt_mem_of_countablyCompact [CountablyCompactSpace G] (u : ℕ →
       (𝓝 ((1 : G), (1 : G))) := by
     have := (show Continuous fun p : G × G => (p.2⁻¹ * p.1, p.1 * p.2⁻¹) by fun_prop).tendsto
       (x, x)
-    simpa using this
+    simpa only [inv_mul_cancel, mul_inv_cancel] using this
   have h := hc (prod_mem_nhds hW hW)
   rw [nhds_prod_eq] at h
   obtain ⟨O, hO, hOO⟩ := mem_prod_self_iff.mp h
@@ -1114,7 +1123,7 @@ theorem exists_conj_mem_of_countablyCompact [CountablyCompactSpace G] {U : Set G
     rw [← nhds_prod_eq, ← nhds_prod_eq]
     have := (show Continuous fun p : G × G × G => p.1 * p.2.1 * p.2.2⁻¹ by fun_prop).tendsto
       (1, 1, 1)
-    simpa using this
+    simpa only [mul_one, inv_one] using this
   obtain ⟨B₁, hB₁, T, hT, hBT⟩ := mem_prod_iff.mp (hc hU)
   obtain ⟨B₂, hB₂, B₃, hB₃, hB23⟩ := mem_prod_iff.mp hT
   set B := B₁ ∩ B₂ ∩ B₃ with hBdef
@@ -1124,7 +1133,7 @@ theorem exists_conj_mem_of_countablyCompact [CountablyCompactSpace G] {U : Set G
   choose g v hv hgv using hbad
   have hconj : ∀ c : G, Tendsto (fun y => c * y * c⁻¹) (𝓝 1) (𝓝 1) := fun c => by
     have := (show Continuous fun y : G => c * y * c⁻¹ by fun_prop).tendsto 1
-    simpa using this
+    simpa only [mul_one, mul_inv_cancel] using this
   let W : ℕ → {V : Set G // V ∈ 𝓝 (1 : G)} := fun n => Nat.rec ⟨B, hB⟩
     (fun _ w => ⟨w.val ∩ (fun y => g w.val w.property * y * (g w.val w.property)⁻¹) ⁻¹' B,
       inter_mem w.property (hconj _ hB)⟩) n
@@ -1308,7 +1317,7 @@ theorem exists_countable_mul_inv_subset [T2Space L] [LindelofSpace L]
   obtain ⟨x, hxr, hyx⟩ := mem_iUnion₂.1 (hcover hyU)
   obtain ⟨a, ha, b, hb, hab⟩ := hy ⟨x, hxr⟩
   refine hWx x _ hyx a ha b hb ?_
-  simpa [mul_assoc] using hab
+  simpa only [mul_inv_cancel_left] using hab
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1927
 
@@ -1488,7 +1497,8 @@ private theorem exists_low_indegree [DecidableEq ι] (A : ι → Finset ι) (s :
           calc ∑ v ∈ s, (if v ∈ A u ∧ (A u).card = (A v).card then 1 else 0)
               ≤ ∑ v ∈ s, (if v ∈ A u then 1 else 0) :=
                 Finset.sum_le_sum fun v _ => by split_ifs <;> simp_all
-            _ = (s.filter (· ∈ A u)).card := by simp [Finset.card_filter]
+            _ = (s.filter (· ∈ A u)).card := by simp only [sum_ite_mem, sum_const,
+                Nat.nsmul_eq_mul, mul_one, card_filter]
             _ ≤ (A u).card := Finset.card_le_card fun v hv => (Finset.mem_filter.1 hv).2
   obtain ⟨v, hv, h⟩ := Finset.exists_le_of_sum_le hs key
   exact ⟨v, hv, h⟩
@@ -1522,8 +1532,8 @@ private theorem exists_good (A : ι → Finset ι) (hA : ∀ a, a ∉ A a) :
         _ = _ := (Finset.card_range _).symm
     refine ⟨Function.update g v c, fun a => ?_, ?_⟩
     · by_cases h : a = v
-      · subst h; simpa [k, Nat.lt_succ_iff] using hc
-      · simpa [h] using hgb a
+      · subst h; simpa only [Function.update_self, mem_range, Order.lt_add_one_iff] using hc
+      · simpa only [ne_eq, h, not_false_eq_true, Function.update_of_ne] using hgb a
     · intro a ha b hb hab hcard
       have hne : a ≠ b := fun h => hA a (h ▸ hab)
       by_cases hav : a = v
@@ -1633,7 +1643,7 @@ def rowHit (k N : ℕ) : Set (ℕ → Bool) := {y | ∃ j, N ≤ j ∧ (Nat.unpa
 theorem isOpen_rowHit (k N : ℕ) : IsOpen (rowHit k N) := by
   have : rowHit k N = ⋃ j ∈ {j : ℕ | N ≤ j ∧ (Nat.unpair j).1 = k}, {y | y j = true} := by
     ext y
-    simp [rowHit, and_assoc]
+    simp only [rowHit, mem_ofPred_eq, mem_iUnion, exists_prop, and_assoc]
   rw [this]
   exact isOpen_biUnion fun j _ =>
     (isOpen_discrete ({true} : Set Bool)).preimage (continuous_apply j :
@@ -1699,7 +1709,7 @@ theorem exists_step {G : Set (ℕ → Bool)} (hG : IsGδ G) (hGR : G ⊆ finiteR
   · have : j ∉ I := fun h => by
       have := hI j h
       omega
-    simp [this]
+    simp only [this, ↓reduceIte]
   · let y : ℕ → Bool := fun j => if (Nat.unpair j).1 < k ∨ j < n then y0 j else x j
     have hgy : g y = x := by
       funext j
@@ -1714,8 +1724,9 @@ theorem exists_step {G : Set (ℕ → Bool)} (hG : IsGδ G) (hGR : G ⊆ finiteR
         exact (hu j hj).2
       · have hxj : x j = y0 j := by
           rw [hx j (Or.inr (lt_of_lt_of_le (hI j hj) (le_max_right _ _)))]
-          simp [hg, glue, h, Finset.mem_coe.1 hj]
-        have hyx : y j = x j := by simp [y, h]
+          simp only [hg, Bool.ite_false_right, glue, h, ↓reduceIte, Finset.mem_coe.1 hj,
+              decide_true, Bool.true_and]
+        have hyx : y j = x j := by simp only [h, ↓reduceIte, y]
         rw [hyx, hxj]
         exact (hu j hj).2
     exact hIu hyI (subset_closure (show y ∈ g ⁻¹' G by rw [mem_preimage, hgy]; exact hxG))
@@ -1751,7 +1762,8 @@ theorem finiteRows_ne_iUnion_isGδ (G : ℕ → Set (ℕ → Bool)) (hG : ∀ m,
   have hfin : ∀ k, (st k).2 ∈ finiteRows := by
     intro k
     induction k with
-    | zero => intro i; simp [hst0, row]
+    | zero => intro i; simp only [row, hst0, Bool.false_eq_true, and_false, ofPred_false,
+        finite_empty]
     | succ k ih =>
       intro i
       refine ((ih i).union (finite_lt_nat (N k (st k).1 (st k).2))).subset ?_

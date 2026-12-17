@@ -135,7 +135,7 @@ theorem capDefect_apply (i : ℕ) (κ σ : (K.W.C i).X) :
   by_cases hκ : K.SA i κ
   · rw [dite_eq_left hκ, mul_inclHom_transpose_apply]
     by_cases hσ : K.SA i σ
-    · rw [dite_eq_left hσ, ite_eq_left ⟨hκ, hσ⟩]; simp [cutTop]
+    · rw [dite_eq_left hσ, ite_eq_left ⟨hκ, hσ⟩]; simp only [cutTop, submatrix_apply, sub_self]
     · rw [dite_eq_right hσ, ite_eq_right fun h ↦ hσ h.2]; ring
   · rw [dite_eq_right hκ, ite_eq_right fun h ↦ hκ h.1]; ring
 
@@ -209,7 +209,7 @@ theorem r3_hcap (hψ : IsKarEquiv (𝟙 _) (𝟙 _) (dualityMap π K.hW K.ψ))
     fun i ↦ iSup_le fun κ ↦ iSup_le fun σ ↦ iSup_le fun h ↦ ?_)
   have hM : ((inclHom (K.hA i)).f * (cutTop (K.hW i) (K.ψ.f i) (K.SA i) *
       ((1 : Matrix {σ // K.SA i σ} {σ // K.SA i σ} ℚ) * (inclHom (K.hA i)).fᵀ)) - K.psiM i) κ σ ≠ 0 := by
-    simpa [Matrix.mul_assoc] using h
+    simpa only [Matrix.one_mul, Matrix.sub_apply, ne_eq, mul_one, Matrix.mul_assoc] using h
   rw [capDefect_apply] at hM
   split_ifs at hM with hκσ
   · exact absurd rfl hM
@@ -460,13 +460,15 @@ lemma star_app_star_map {X Y : A} (f : X ⟶ Y) :
 @[reassoc]
 lemma app_XIsoOfEq (C : ChainComplex A ℤ) {a b : ℤ} (h : a = b) :
     α.app (C.X a) ≫ ((Ψ.mapC C).XIsoOfEq h).hom = ((Φ.mapC C).XIsoOfEq h).hom ≫ α.app (C.X b) := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id,
+      id_comp]
 
 @[reassoc]
 lemma star_app_XIsoOfEq (C : ChainComplex A ℤ) {a b : ℤ} (h : a = b) :
     B.inv.star (α.app (C.X a)) ≫ ((Φ.mapC C).XIsoOfEq h).hom =
       ((Ψ.mapC C).XIsoOfEq h).hom ≫ B.inv.star (α.app (C.X b)) := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id,
+      id_comp]
 
 end InvNat
 
@@ -478,43 +480,46 @@ variable {A B : InvCat} (Φ : A ⟶ B)
 lemma XIsoOfEq_map' {C D : ChainComplex A ℤ} (f : C ⟶ D) {a b : ℤ} (h : a = b) :
     ((Φ.mapC C).XIsoOfEq h).hom ≫ Φ.F.map (f.f b) =
       Φ.F.map (f.f a) ≫ ((Φ.mapC D).XIsoOfEq h).hom := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, id_comp,
+      comp_id]
 
 @[reassoc]
 lemma XIsoOfEq_star_map' {C D : ChainComplex A ℤ} (f : C ⟶ D) {a b : ℤ} (h : a = b) :
     ((Φ.mapC D).XIsoOfEq h).hom ≫ B.inv.star (Φ.F.map (f.f b)) =
       B.inv.star (Φ.F.map (f.f a)) ≫ ((Φ.mapC C).XIsoOfEq h).hom := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, id_comp,
+      comp_id]
 
 @[reassoc]
 lemma XIsoOfEq_map_fam' {C D : ChainComplex A ℤ} (F : ∀ i j, C.X i ⟶ D.X j) {a a' : ℤ}
     (h : a = a') (b : ℤ) :
     ((Φ.mapC C).XIsoOfEq h).hom ≫ Φ.F.map (F a' b) = Φ.F.map (F a b) := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 @[reassoc]
 lemma map_fam_XIsoOfEq' {C D : ChainComplex A ℤ} (F : ∀ i j, C.X i ⟶ D.X j) (a : ℤ) {b b' : ℤ}
     (h : b = b') :
     Φ.F.map (F a b) ≫ ((Φ.mapC D).XIsoOfEq h).hom = Φ.F.map (F a b') := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id]
 
 @[reassoc]
 lemma XIsoOfEq_star_map_fam' {C D : ChainComplex A ℤ} (F : ∀ i j, C.X i ⟶ D.X j) {b b' : ℤ}
     (h : b = b') (a : ℤ) :
     ((Φ.mapC D).XIsoOfEq h).hom ≫ B.inv.star (Φ.F.map (F a b')) =
       B.inv.star (Φ.F.map (F a b)) := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 @[reassoc]
 lemma star_map_fam_XIsoOfEq' {C D : ChainComplex A ℤ} (F : ∀ i j, C.X i ⟶ D.X j) (b : ℤ)
     {a a' : ℤ} (h : a = a') :
     B.inv.star (Φ.F.map (F a b)) ≫ ((Φ.mapC C).XIsoOfEq h).hom =
       B.inv.star (Φ.F.map (F a' b)) := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id]
 
 lemma map_eqToHom_X' (C : ChainComplex A ℤ) {a b : ℤ} (h : a = b) :
     Φ.F.map (eqToHom (congrArg C.X h)) = ((Φ.mapC C).XIsoOfEq h).hom := by
-  subst h; simp
+  subst h; simp only [eqToHom_refl, CategoryTheory.Functor.map_id,
+      Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom]
 
 lemma mapC_dual_XIsoOfEq' {M : ℤ} (C : ChainComplex A ℤ) {a b : ℤ} (h : a = b) :
     (Φ.mapC (dualComplex A.inv M C)).XIsoOfEq h =
@@ -524,7 +529,8 @@ lemma mapC_dual_XIsoOfEq' {M : ℤ} (C : ChainComplex A ℤ) {a b : ℤ} (h : a 
 lemma mapC_dual_d' (M : ℤ) (C : ChainComplex A ℤ) (r r' : ℤ) :
     (Φ.mapC (dualComplex A.inv M C)).d r r' =
       r.negOnePow • B.inv.star ((Φ.mapC C).d (M - r') (M - r)) := by
-  simp [Functor.map_units_smul, Φ.map_star]
+  simp only [Functor.mapHomologicalComplex_obj_X, dualComplex_X,
+      Functor.mapHomologicalComplex_obj_d, Functor.map_units_smul, Φ.map_star]
 
 end InvFunctor
 
@@ -583,7 +589,8 @@ abbrev cx (C : ChainComplex A ℤ) : ChainComplex B ℤ := cone (H.g C)
 
 lemma mapH_comp_g {C D : ChainComplex A ℤ} (f : C ⟶ D) :
     H.E.mapH f ≫ H.g D = H.g C ≫ H.V.mapH f := by
-  ext i; simp [sub_comp, comp_sub, InvNat.app_map, -NatTrans.naturality, -NatTrans.naturality_assoc]
+  ext i; simp only [Functor.mapHomologicalComplex_obj_X, comp_f,
+      Functor.mapHomologicalComplex_map_f, g_f, comp_sub, sub_comp, InvNat.app_map]
 
 /-- A chain map acts diagonally on the half-line complexes. -/
 def map {C D : ChainComplex A ℤ} (f : C ⟶ D) : H.cx C ⟶ H.cx D :=
@@ -631,31 +638,36 @@ lemma map_id (C : ChainComplex A ℤ) : H.map (𝟙 C) = 𝟙 _ := by
 def htpy {C D : ChainComplex A ℤ} {f f' : C ⟶ D} (Hf : Homotopy f f') :
     Homotopy (H.map f) (H.map f') :=
   coneMapHomotopy _ _ (H.E.F.mapHomotopy Hf) (H.V.F.mapHomotopy Hf) fun i k ↦ by
-    simp [sub_comp, comp_sub, InvNat.app_map, -NatTrans.naturality, -NatTrans.naturality_assoc]
+    simp only [Functor.mapHomologicalComplex_obj_X, Functor.mapHomotopy_hom, g_f, comp_sub,
+        sub_comp, InvNat.app_map]
 
 lemma map_supportedIn {C : ChainComplex A ℤ} {p : C ⟶ C} {lo hi : ℤ}
     (hp : SupportedIn p lo hi) : SupportedIn (H.map p) lo (hi + 1) := fun r hr ↦ by
   apply ext_from_X (H.g C) (r - 1) r (by simp)
-  · simp [hp (r - 1) (by omega)]
-  · simp [hp r (by omega)]
+  · simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, inlX_map,
+      hp (r - 1) (by omega), Functor.map_zero, zero_comp, comp_zero]
+  · simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, inrX_map, hp r (by omega),
+      Functor.map_zero, zero_comp, comp_zero]
 
 /-! ### The boundary vertex -/
 
 /-- `β : OC ⟶ VC` as a chain map. -/
 def βC (C : ChainComplex A ℤ) : H.O.mapC C ⟶ H.V.mapC C where
   f i := H.β.app (C.X i)
-  comm' i j _ := by simp [InvNat.app_map, -NatTrans.naturality, -NatTrans.naturality_assoc]
+  comm' i j _ := by simp only [Functor.mapHomologicalComplex_obj_X,
+      Functor.mapHomologicalComplex_obj_d, InvNat.app_map]
 
 /-- The inclusion `j_C = inr ∘ β : OC ⟶ H.cx C` of the boundary vertex. -/
 def jC (C : ChainComplex A ℤ) : H.O.mapC C ⟶ H.cx C := H.βC C ≫ inr (H.g C)
 
 @[simp]
 lemma jC_f (C : ChainComplex A ℤ) (i : ℤ) : (H.jC C).f i = H.β.app (C.X i) ≫ inrX (H.g C) i := by
-  simp [jC, βC]
+  simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, jC, βC, comp_f, inr_f]
 
 lemma jC_natural {C D : ChainComplex A ℤ} (f : C ⟶ D) :
     H.O.mapH f ≫ H.jC D = H.jC C ≫ H.map f := by
-  ext i; simp [InvNat.app_map_assoc, -NatTrans.naturality, -NatTrans.naturality_assoc]
+  ext i; simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, comp_f,
+      Functor.mapHomologicalComplex_map_f, jC_f, assoc, inrX_map, InvNat.app_map_assoc]
 
 variable {H} in
 @[reassoc]
@@ -801,7 +813,8 @@ lemma Θ_f (hab : a + b = 1) (C : ChainComplex A ℤ) (r : ℤ) :
       (r + 1).negOnePow • (B.inv.star (inlX (H.jC C) (M - r) (M + 1 - r) (down_rel_sub M r)) ≫
         H.β.app (C.X (M - r)) ≫ inrX (H.g (dualComplex A.inv M C)) r :
           _ ⟶ (H.cx (dualComplex A.inv M C)).X r) := by
-  simp [Θ, relTopH_δH]
+  simp only [dualComplex_X, homotopyCofiber_X, Θ, relDualityH_f, relTopH_δH,
+      Functor.mapHomologicalComplex_obj_X, InvFunctor.mapDualIso_inv_f, jC_f, id_comp]
 
 @[reassoc]
 lemma T_natural {C D : ChainComplex A ℤ} (f : C ⟶ D) (r : ℤ) :
@@ -890,8 +903,9 @@ def TdiffHtpy (hab : a + b = 1) (C : ChainComplex A ℤ) :
     else 0
   zero r r' hr := dite_eq_right hr
   comm r := by
-    have h₀ : (ComplexShape.down ℤ).Rel r (r - 1) := by simp
-    have h₃ : (ComplexShape.down ℤ).Rel (r + 1) r := by simp
+    have h₀ : (ComplexShape.down ℤ).Rel r (r - 1) := by simp only [ComplexShape.down_Rel,
+        sub_add_cancel]
+    have h₃ : (ComplexShape.down ℤ).Rel (r + 1) r := by simp only [ComplexShape.down_Rel]
     rw [dNext_eq _ h₀, prevD_eq _ h₃, dite_eq_left h₀, dite_eq_left h₃]
     simp only [relTopDiffH_f, relTopH_δH, zero_f, add_zero]
     obtain rfl : a = 1 - b := by linarith

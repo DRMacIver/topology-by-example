@@ -135,13 +135,13 @@ lemma πU_ιU' (r : ℤ) {Z : A.cz} (Y : P.C.X r ⟶ Z) :
 lemma πE_thomIso_ιE {a b : ℤ} (h : a = b) {Z : A.cz} (Y : P.C.X b ⟶ Z) :
     (D.σ a).πE ≫ (D.thom.C.XIsoOfEq h).hom ≫ (D.σ b).ιE ≫ Y =
       (D.σ a).πE ≫ (D.σ a).ιE ≫ (P.C.XIsoOfEq h).hom ≫ Y := by
-  subst h; simp
+  subst h; simp only [thom_C, SplitCx.quot_X, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 /-- Moving a cast of `T` through `π_E ⋯ ι_E` (cast on the left). -/
 lemma πE_thomIso_ιE' {a b : ℤ} (h : a = b) {Z : A.cz} (Y : P.C.X b ⟶ Z) :
     (D.σ a).πE ≫ (D.thom.C.XIsoOfEq h).hom ≫ (D.σ b).ιE ≫ Y =
       (P.C.XIsoOfEq h).hom ≫ (D.σ b).πE ≫ (D.σ b).ιE ≫ Y := by
-  subst h; simp
+  subst h; simp only [thom_C, SplitCx.quot_X, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 lemma star_d_E_cast {i a a' m : ℤ} (b : ℤ) (h : a' = a) (hm : m = i) (h₁ : a' = N + 1 - m)
     (h₂ : m = i) (h₃ : a = N + 1 - i) {Z : A.cz} (Y : P.C.X i ⟶ Z) :
@@ -149,7 +149,7 @@ lemma star_d_E_cast {i a a' m : ℤ} (b : ℤ) (h : a' = a) (hm : m = i) (h₁ :
       P.φ.f m ≫ (P.C.XIsoOfEq h₂).hom ≫ Y =
     A.cz.inv.star (P.C.d a b) ≫ (D.σ a).πE ≫ (D.σ a).ιE ≫ (P.C.XIsoOfEq h₃).hom ≫
       P.φ.f i ≫ Y := by
-  subst h hm; simp
+  subst h hm; simp only [XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 /-! ### The relative structure `δφ⁺` -/
 
@@ -162,7 +162,8 @@ def topPlus (ε : ℤˣ) (i j : ℤ) (hij : (ComplexShape.down ℤ).Rel j i) :
 
 lemma topPlus_succ (ε : ℤˣ) (i : ℤ) (h : (ComplexShape.down ℤ).Rel (i + 1) i) :
     D.topPlus ε i (i + 1) h = ε • ((D.σ (N - i)).ιU ≫ (φN P).f i ≫ (D.σ (i + 1)).πU) := by
-  simp [topPlus]
+  simp only [dualComplex_X, SplitCx.sub_X, topPlus, desusp_X, comp_f, dualDesuspIso_hom_f,
+      desuspMap_f, XIsoOfEq_rfl, Iso.refl_hom, id_comp, assoc]
 
 lemma deltaPlus_eq (hp : P.p = 𝟙 _) :
     dualHom A.cz.inv N D.jPlus ≫ (-D.thom.bdφ) ≫ D.jPlus =
@@ -204,7 +205,7 @@ lemma deltaPlus_hom_of_not_rel (hp : P.p = 𝟙 _) {i j : ℤ} (h : ¬ (ComplexS
 
 lemma πU_eqToHom {a b : ℤ} (h : a = b) :
     (D.σ a).πU ≫ eqToHom (congrArg D.subC.X h) = (P.C.XIsoOfEq h).hom ≫ (D.σ b).πU := by
-  subst h; simp
+  subst h; simp only [SplitCx.sub_X, eqToHom_refl, comp_id, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 /-- `δφ⁺` is symmetric. -/
 lemma deltaPlus_symm (hp : P.p = 𝟙 _) : IsSymmHomotopy A.cz.inv N (D.deltaPlus hp) := by
@@ -230,7 +231,8 @@ lemma deltaPlus_symm (hp : P.p = 𝟙 _) : IsSymmHomotopy A.cz.inv N (D.deltaPlu
   · have h' : ¬ (ComplexShape.down ℤ).Rel (N - r) (N - r') := by
       simp only [ComplexShape.down_Rel] at h ⊢; omega
     rw [D.deltaPlus_hom_of_not_rel hp h', D.deltaPlus_hom_of_not_rel hp h]
-    simp
+    simp only [SplitCx.sub_X, StrictInvolution.star_zero, bidual_hom_f, Linear.comp_units_smul,
+        zero_comp, smul_zero]
 
 
 
@@ -266,7 +268,8 @@ def coneComp : cone D.jPlus ⟶ cone D.φq := desc D.jPlus (D.inclS ≫ inr D.φ
 
 lemma inrX_coneComp (r : ℤ) :
     inrX D.jPlus r ≫ D.coneComp.f r = (D.σ r).ιU ≫ inrX D.φq r := by
-  simp [coneComp]
+  simp only [SplitCx.sub_X, homotopyCofiber_X, coneComp, inrX_desc_f, comp_f, SplitCx.fromSub_f,
+      inr_f]
 
 lemma inlX_coneComp (r : ℤ) :
     inlX D.jPlus (r - 1) r (by simp) ≫ D.coneComp.f r =
@@ -278,7 +281,8 @@ lemma inlX_coneComp (r : ℤ) :
     Homotopy.compLeft_hom]
   rw [D.glueHomotopy_hom (by simp), inrCompHomotopy_hom _ _ _ _ (by simp),
     add_comm (D.glueHom (r - 1) r _ ≫ _)]
-  simp [glueHom]
+  simp only [thom_C, thom_φ, homotopyCofiber_X, desusp_X, SplitCx.quot_X, coneFst_f, glueHom,
+      inr_f, assoc]
 
 /-- The degreewise inverse of `coneComp`: `(α; c) ↦ (α, π_E c; π_U c)`. -/
 def coneCompInvF (r : ℤ) : (cone D.φq).X r ⟶ (cone D.jPlus).X r :=
@@ -295,34 +299,46 @@ def coneCompInvF (r : ℤ) : (cone D.φq).X r ⟶ (cone D.jPlus).X r :=
 @[reassoc]
 lemma ιE_cast_πE {a b : ℤ} (h : a = b) :
     (D.σ a).ιE ≫ (P.C.XIsoOfEq h).hom ≫ (D.σ b).πE ≫ (D.thomC.XIsoOfEq h.symm).hom = 𝟙 _ := by
-  subst h; simp [Splitting.ιE_πE]
+  subst h; simp only [SplitCx.quot_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp, Splitting.ιE_πE]
 
 @[reassoc]
 lemma ιE_cast_πU {a b : ℤ} (h : a = b) :
     (D.σ a).ιE ≫ (P.C.XIsoOfEq h).hom ≫ (D.σ b).πU = 0 := by
-  subst h; simp [Splitting.ιE_πU]
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, id_comp, Splitting.ιE_πU]
 
 @[reassoc]
 lemma πE_cast_ιE {a b : ℤ} (h : a = b) :
     (D.σ a).πE ≫ (D.thomC.XIsoOfEq h).hom ≫ (D.σ b).ιE ≫ (P.C.XIsoOfEq h.symm).hom =
       (D.σ a).πE ≫ (D.σ a).ιE := by
-  subst h; simp
+  subst h; simp only [SplitCx.quot_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp]
 
 lemma coneComp_inv (r : ℤ) : D.coneComp.f r ≫ D.coneCompInvF r = 𝟙 _ := by
   apply ext_from_X D.jPlus (r - 1) r (by simp)
   · rw [reassoc_of% D.inlX_coneComp]
     erw [comp_id]
     apply ext_from_X D.thom.φ (r - 1) (r - 1 + 1) (by simp)
-    · simp [coneCompInvF]
-    · simp [coneCompInvF, D.ιE_cast_πU_assoc, D.ιE_cast_πE_assoc]
+    · simp only [thom_C, dualComplex_X, SplitCx.quot_X, homotopyCofiber_X, thom_φ, coneCompInvF,
+        comp_add, add_comp, assoc, inlX_fstX_assoc, inrX_fstX_assoc, zero_comp, comp_zero,
+        add_zero, inlX_sndX_assoc, inrX_sndX_assoc, zero_add]
+    · simp only [thom_C, SplitCx.quot_X, homotopyCofiber_X, thom_φ, coneCompInvF, dualComplex_X,
+        comp_add, add_comp, assoc, inlX_fstX_assoc, inrX_fstX_assoc, zero_comp, comp_zero,
+        add_zero, inlX_sndX_assoc, inrX_sndX_assoc, D.ιE_cast_πE_assoc, zero_add,
+        D.ιE_cast_πU_assoc]
   · rw [reassoc_of% D.inrX_coneComp]
     erw [comp_id]
-    simp [coneCompInvF]
+    simp only [SplitCx.sub_X, homotopyCofiber_X, coneCompInvF, dualComplex_X, SplitCx.quot_X,
+        thom_C, thom_φ, comp_add, inrX_fstX_assoc, zero_comp, inrX_sndX_assoc, zero_add,
+        σ_ιU_πE_assoc, σ_ιU_πU_assoc]
 
 lemma inv_coneComp (r : ℤ) : D.coneCompInvF r ≫ D.coneComp.f r = 𝟙 _ := by
   apply ext_from_X D.φq (r - 1) r (by simp)
-  · simp [coneCompInvF, D.inlX_coneComp]
-  · simp [coneCompInvF, D.inlX_coneComp, D.inrX_coneComp, D.πE_cast_ιE_assoc]
+  · simp only [dualComplex_X, SplitCx.quot_X, homotopyCofiber_X, coneCompInvF, thom_C, thom_φ,
+      comp_add, add_comp, assoc, D.inlX_coneComp, inlX_fstX_assoc, inlX_sndX_assoc, zero_comp,
+      add_zero, inrX_fstX_assoc, inrX_sndX_assoc, zero_add, comp_id]
+  · simp only [homotopyCofiber_X, coneCompInvF, dualComplex_X, SplitCx.quot_X, thom_C, thom_φ,
+      comp_add, add_comp, assoc, D.inlX_coneComp, inlX_fstX_assoc, inlX_sndX_assoc, zero_comp,
+      add_zero, inrX_fstX_assoc, inrX_sndX_assoc, zero_add, D.πE_cast_ιE_assoc, D.inrX_coneComp,
+      comp_id]
     simp only [← assoc, ← add_comp, Splitting.total, id_comp]
 
 @[reassoc]
@@ -330,8 +346,12 @@ lemma coneComp_fstX (r : ℤ) :
     D.coneComp.f r ≫ fstX D.φq r (r - 1) (by simp) =
       fstX D.jPlus r (r - 1) (by simp) ≫ fstX D.thom.φ (r - 1 + 1) (r - 1) (by simp) := by
   apply ext_from_X D.jPlus (r - 1) r (by simp)
-  · simp [reassoc_of% D.inlX_coneComp]
-  · simp [reassoc_of% D.inrX_coneComp]
+  · simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, dualComplex_X, SplitCx.quot_X,
+      reassoc_of% D.inlX_coneComp, add_comp, assoc, inlX_fstX, comp_id, inrX_fstX, comp_zero,
+      add_zero, inlX_fstX_assoc]
+  · simp only [SplitCx.sub_X, dualComplex_X, SplitCx.quot_X, homotopyCofiber_X,
+      reassoc_of% D.inrX_coneComp, inrX_fstX, comp_zero, desusp_X, thom_C, thom_φ, inrX_fstX_assoc,
+      zero_comp]
 
 @[reassoc]
 lemma coneComp_sndX (r : ℤ) :
@@ -339,8 +359,12 @@ lemma coneComp_sndX (r : ℤ) :
       fstX D.jPlus r (r - 1) (by simp) ≫ sndX D.thom.φ (r - 1 + 1) ≫ (D.σ (r - 1 + 1)).ιE ≫
         (P.C.XIsoOfEq (by omega : r - 1 + 1 = r)).hom + sndX D.jPlus r ≫ (D.σ r).ιU := by
   apply ext_from_X D.jPlus (r - 1) r (by simp)
-  · simp [reassoc_of% D.inlX_coneComp]
-  · simp [reassoc_of% D.inrX_coneComp]
+  · simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, reassoc_of% D.inlX_coneComp,
+      SplitCx.quot_X, add_comp, assoc, inlX_sndX, comp_zero, inrX_sndX, comp_id, zero_add,
+      SplitCx.sub_X, comp_add, inlX_fstX_assoc, inlX_sndX_assoc, zero_comp, add_zero]
+  · simp only [SplitCx.sub_X, homotopyCofiber_X, reassoc_of% D.inrX_coneComp, inrX_sndX, comp_id,
+      desusp_X, thom_C, thom_φ, SplitCx.quot_X, comp_add, inrX_fstX_assoc, zero_comp,
+      inrX_sndX_assoc, zero_add]
 
 section Casts
 
@@ -349,7 +373,7 @@ variable {K L : ChainComplex A.cz ℤ} (f : K ⟶ L)
 @[reassoc]
 lemma cone_inrX_eqToHom {i i' : ℤ} (h : i = i') :
     inrX f i ≫ eqToHom (congrArg (homotopyCofiber f).X h) = (L.XIsoOfEq h).hom ≫ inrX f i' := by
-  subst h; simp
+  subst h; simp only [homotopyCofiber_X, eqToHom_refl, comp_id, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 @[reassoc]
 lemma cone_inlX_eqToHom {k i i' : ℤ} (hk : (ComplexShape.down ℤ).Rel i k) (h : i = i') :
@@ -358,7 +382,7 @@ lemma cone_inlX_eqToHom {k i i' : ℤ} (hk : (ComplexShape.down ℤ).Rel i k) (h
         inlX f (i' - 1) i' (by simp) := by
   subst h
   obtain rfl : k = i - 1 := by simp only [ComplexShape.down_Rel] at hk; omega
-  simp
+  simp only [homotopyCofiber_X, eqToHom_refl, comp_id, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 /-- The components of the transposed relative duality map `TΨ : D^{N+1-*} ⟶ Cone(j)`. -/
 lemma transposeHom_relDuality_f {B : ChainComplex A.cz ℤ} {j : B ⟶ L}
@@ -383,41 +407,43 @@ lemma bdC_cast_fstX {a b : ℤ} (h : a = b) :
     (D.thom.bdC.XIsoOfEq h).hom ≫ fstX D.thom.φ (b + 1) b (by simp) =
       fstX D.thom.φ (a + 1) a (by simp) ≫
         ((dualComplex A.cz.inv (N + 1) D.thomC).XIsoOfEq h).hom := by
-  subst h; simp
+  subst h; simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, dualComplex_X, SplitCx.quot_X,
+      XIsoOfEq_rfl, Iso.refl_hom, id_comp, comp_id]
 
 @[reassoc]
 lemma bdC_cast_sndX {a b : ℤ} (h : a = b) :
     (D.thom.bdC.XIsoOfEq h).hom ≫ sndX D.thom.φ (b + 1) =
       sndX D.thom.φ (a + 1) ≫ (D.thomC.XIsoOfEq (by omega : a + 1 = b + 1)).hom := by
-  subst h; simp
+  subst h; simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, SplitCx.quot_X, XIsoOfEq_rfl,
+      Iso.refl_hom, id_comp, comp_id]
 
 @[reassoc]
 lemma star_d_πE_cast {a m : ℤ} (h : a = m) (b : ℤ) :
     A.cz.inv.star (P.C.d a b) ≫ (D.σ a).πE ≫ (D.thomC.XIsoOfEq h).hom =
       A.cz.inv.star (P.C.d m b) ≫ (D.σ m).πE := by
-  subst h; simp
+  subst h; simp only [SplitCx.quot_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id]
 
 lemma star_d_πE_cast₂ {a m c : ℤ} (h : a = c) (h' : c = m) (b : ℤ) :
     A.cz.inv.star (P.C.d a b) ≫ (D.σ a).πE ≫ (D.thom.C.XIsoOfEq h).hom ≫
         (D.thomC.XIsoOfEq h').hom = A.cz.inv.star (P.C.d m b) ≫ (D.σ m).πE := by
-  subst h h'; simp
+  subst h h'; simp only [SplitCx.quot_X, thom_C, XIsoOfEq_rfl, Iso.refl_hom, comp_id]
 
 @[reassoc]
 lemma πE_cast_ιE_cast {a b c : ℤ} (h : a = b) (h' : b = c) :
     (D.σ a).πE ≫ (D.thomC.XIsoOfEq h).hom ≫ (D.σ b).ιE ≫ (P.C.XIsoOfEq h').hom =
       (P.C.XIsoOfEq (h.trans h')).hom ≫ (D.σ c).πE ≫ (D.σ c).ιE := by
-  subst h h'; simp
+  subst h h'; simp only [SplitCx.quot_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp]
 
 @[reassoc]
 lemma πU_cast {a b : ℤ} (h : a = b) :
     (D.σ a).πU ≫ (D.subC.XIsoOfEq h).hom = (P.C.XIsoOfEq h).hom ≫ (D.σ b).πU := by
-  subst h; simp
+  subst h; simp only [SplitCx.sub_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp]
 
 lemma relTop_deltaPlus_aux {k m a : ℤ} (hm : m = k) (ha : a = N + 1 - k) (h₀ : N + 1 - k = a)
     (h₁ : a = N + 1 - m) (h₂ : m = k) :
     (D.subC.XIsoOfEq h₀).hom ≫ (D.σ a).ιU ≫ (P.C.XIsoOfEq h₁).hom ≫ P.φ.f m ≫
       (P.C.XIsoOfEq h₂).hom ≫ (D.σ k).πU = (D.σ (N + 1 - k)).ιU ≫ P.φ.f k ≫ (D.σ k).πU := by
-  subst hm ha; simp
+  subst hm ha; simp only [SplitCx.sub_X, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 /-- The relative top structure of the upper pair is `(-1)^N ι_U φ π_U`. -/
 lemma relTop_deltaPlus (hp : P.p = 𝟙 _) (k : ℤ) :
@@ -431,7 +457,7 @@ lemma πE_cast₂_ιE_cast {a b b' c : ℤ} (h : a = b) (h₀ : b = b') (h' : b'
     (D.σ a).πE ≫ (D.thom.C.XIsoOfEq h).hom ≫ (D.thomC.XIsoOfEq h₀).hom ≫ (D.σ b').ιE ≫
       (P.C.XIsoOfEq h').hom = (P.C.XIsoOfEq (h.trans (h₀.trans h'))).hom ≫ (D.σ c).πE ≫
         (D.σ c).ιE := by
-  subst h h₀ h'; simp
+  subst h h₀ h'; simp only [thom_C, SplitCx.quot_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp]
 
 /-- The dual degreewise split sequence `0 ⟶ T^{N+1-*} ⟶ C^{N+1-*} ⟶ S^{N+1-*} ⟶ 0`. -/
 abbrev split₁ := D.split₀.dual A.cz.inv (N + 1)
@@ -521,7 +547,9 @@ lemma isKarEquiv_TΨ (hp : P.p = 𝟙 _) :
   let E : HomotopyEquiv (dualComplex A.cz.inv (N + 1) D.subC) (cone D.jPlus) :=
     ((coneToCokerEquiv D.split₁).symm.trans E₂).trans (HomotopyEquiv.ofIso (asIso D.coneComp).symm)
   have hE : E.hom = (cokerToCone D.split₁ ≫ D.coneφ) ≫ inv D.coneComp := by
-    simp [E, HomotopyEquiv.trans, HomotopyEquiv.symm, coneToCokerEquiv, hE₂, HomotopyEquiv.ofIso]
+    simp only [HomotopyEquiv.trans, coneToCokerEquiv, ComplexShape.down_Rel, dualComplex_X,
+        SplitCx.quot_X, HomotopyEquiv.symm, eq_mp_eq_cast, eq_mpr_eq_cast, HomotopyEquiv.ofIso,
+        Iso.symm_hom, asIso_inv, Iso.symm_inv, asIso_hom, cast_cast, hE₂, assoc, E]
   have key : transposeHom A.cz.inv (N + 1) (relDuality (D.deltaPlus hp)) =
       N.negOnePow • E.hom := by
     rw [hE, ← Linear.units_smul_comp, ← D.TΨ_comp_coneComp hp, assoc, IsIso.hom_inv_id, comp_id]
@@ -556,17 +584,17 @@ def rawUpperPair (hp : P.p = 𝟙 _) : RawPair A.cz.inv N where
   p := D.thom.bdP
   p_idem := D.thom.bdP_idem
   φ := -D.thom.bdφ
-  φ_kar := by simp [D.thom.bdφ_kar]
+  φ_kar := by simp only [neg_comp, comp_neg, D.thom.bdφ_kar]
   φ_symm := D.thom.bdφ_symm.neg
   φ_poincare := D.thom.bdφ_poincare.neg
   D := D.subC
   pD := 𝟙 _
-  pD_idem := by simp
+  pD_idem := by simp only [comp_id]
   support r hr := (D.isZero_subC hp hr).eq_of_src _ _
   j := D.jPlus
-  j_kar := by rw [D.bdP_eq_id hp]; simp
+  j_kar := by rw [D.bdP_eq_id hp]; simp only [comp_id, id_comp]
   δφ := D.deltaPlus hp
-  δφ_kar r r' := by simp
+  δφ_kar r r' := by simp only [dualComplex_X, SplitCx.sub_X, dualHom_id, id_f, comp_id, id_comp]
   symm := D.deltaPlus_symm hp
   poincare := by
     have key : ∀ h : D.thom.bdP ≫ D.jPlus = D.jPlus ≫ 𝟙 D.subC,
@@ -592,7 +620,9 @@ lemma upperPair_j : (upperPair S hp hN).j = (truncEquiv S hp hN).g ≫ D.jPlus :
 (`SymPair.union`). -/
 theorem upperPair_bd : (upperPair S hp hN).bd = (lowerPair S hp hN).bd.neg :=
   SymPoincare.ext_of_φ rfl HEq.rfl (heq_of_eq (by
-    simp [upperPair, lowerPair, rawUpperPair, RawPair.transportBd, RawPair.bdTransport]
+    simp only [upperPair, RawPair.transportBd, rawUpperPair, RawPair.bdTransport, neg_comp,
+        comp_neg, lowerPair, SymComplex.rawBoundaryPair_p, SymComplex.rawBoundaryPair_φ,
+        SymComplex.rawBoundaryPair_pD, thom_C, thom_p, SymComplex.rawBoundaryPair_j]
     rfl))
 
 lemma upperPair_D_posHalf (r : ℤ) : posHalf A ((upperPair S hp hN).D.X r) := D.subC_posHalf r

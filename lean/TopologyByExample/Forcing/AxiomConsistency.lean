@@ -180,7 +180,7 @@ theorem realize_pairMemF {x y f : ℕ} {ρ : ℕ → ZFSet.{u}} (hf : ρ f ∈ M
   constructor
   · rintro ⟨p, hpf, hp⟩
     rw [realize_isPair hT (hT hf hpf)] at hp
-    simpa [envCons_zero, envCons_succ] using hp ▸ hpf
+    simpa only using hp ▸ hpf
   · intro hxy
     exact ⟨ZFSet.pair (ρ x) (ρ y), hxy, (realize_isPair hT (hT hf hxy)).mpr rfl⟩
 
@@ -423,7 +423,7 @@ theorem realize_isAlephOmegaF {w aω : ℕ} {ρ : ℕ → ZFSet.{u}}
         rw [realize_imp, realize_pairMemF (by simpa using hsM)] at h6
         have h7 := h6 hp2
         rw [realize_isCardSuccF (by simpa using hT haω hκ1) (hT haω hκ2)] at h7
-        simpa [ih, alephNatIn] using h7
+        simpa only [alephNatIn, ih, envCons_zero, envCons_succ] using h7
     ext x; rw [mem_alephOmegaIn_iff]; constructor
     · intro hx
       rw [realize_ball_of_transitive hT (by simpa using haω)] at hCov
@@ -465,7 +465,7 @@ theorem realize_isAlephOmegaF {w aω : ℕ} {ρ : ℕ → ZFSet.{u}}
           isFunction_alephSeqIn.2 _ y _ hy hp⟩
     refine ⟨alephSeqIn M, alephSeqIn_mem, ?_, ?_, ?_, ?_, ?_⟩
     · rw [realize_isFunc hT (by simpa using hwM) (by simpa using haω) alephSeqIn_mem]
-      simpa [hw, heq] using hsFunc
+      simpa only [envCons_succ, hw, heq, envCons_zero] using hsFunc
     · rw [realize_ball_of_transitive hT (by simpa using hwM)]
       intro z hz
       rw [realize_imp, realize_isEmpty hT (hT hwM hz),
@@ -864,7 +864,7 @@ theorem realize_isTwoF {t : ℕ} {ρ : ℕ → ZFSet.{u}} (ht : ρ t ∈ M) :
     refine ⟨∅, h0M, (realize_isEmpty hT h0M).mpr rfl,
       insert ∅ ∅, h1M, (realize_isSucc hT (by simpa using h0M) h1M).mpr rfl, ?_⟩
     rw [realize_isSucc hT h1M (by simpa using ht)]
-    simpa [zfNat] using heq
+    simpa only [insert_empty_eq, envCons_succ, envCons_zero, zfNat] using heq
 
 /-- `IsBinarySouslinTreeIn M v_T` (assuming `ρ w = ω`, `ρ w1 = ω₁^M`, `ρ two = zfNat 2`). -/
 def ZFFormula.isBinarySouslinTreeF (w w1 two T : ℕ) : ZFFormula :=
@@ -903,7 +903,7 @@ theorem realize_isBinarySouslinTreeF {w w1 two T : ℕ} {ρ : ℕ → ZFSet.{u}}
     simp only [envCons_succ, hw1]
     refine exists_congr fun α => and_congr_right fun hα => ?_
     rw [realize_isFunc hT (hT aleph1In_mem hα) (by simpa using h2M) (by simpa using hT hTM ht)]
-    simp [htwo]
+    simp only [envCons_zero, envCons_succ, htwo]
   rw [hC1]
   refine and_congr_right fun hNodes => and_congr_right fun _ =>
     and_congr ?_ (and_congr ?_ (and_congr ?_ ?_))
@@ -1082,7 +1082,7 @@ theorem realize_isBinarySouslinTreeF {w w1 two T : ℕ} {ρ : ℕ → ZFSet.{u}}
     refine forall_congr' fun t => imp_congr_right fun _ => ?_
     rw [realize_imp, realize_not, realize_eq, realize_not,
       realize_subset hT (by simpa using hT hAM hs)]
-    simp [envCons_zero, envCons_succ]
+    simp only [envCons_succ, envCons_zero, ne_eq]
 
 end BuildingBlocks
 

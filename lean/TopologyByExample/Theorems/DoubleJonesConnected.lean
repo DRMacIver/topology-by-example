@@ -68,7 +68,8 @@ theorem isClosed_singleton_neg : IsClosed ({Space.neg} : Set (Space d)) := by
   rw [← isOpen_compl_iff, d.isOpen_iff]
   refine ⟨fun n ↦ ?_, by simp, fun _ ↦ ⟨0, fun _ _ _ ↦ by simp [chart]⟩⟩
   have h : d.chart n ⁻¹' ({Space.neg}ᶜ : Set (Space d)) = univ := by
-    ext y; simp [chart]
+    ext y; simp only [preimage_compl, mem_compl_iff, mem_preimage, chart, mem_singleton_iff,
+        reduceCtorEq, not_false_eq_true, mem_univ]
   rw [h]; exact isOpen_univ
 
 /-- The upper ideal singleton is always closed in the double Jones space. -/
@@ -76,7 +77,8 @@ theorem isClosed_singleton_pos : IsClosed ({Space.pos} : Set (Space d)) := by
   rw [← isOpen_compl_iff, d.isOpen_iff]
   refine ⟨fun n ↦ ?_, fun _ ↦ ⟨0, fun _ _ _ ↦ by simp [chart]⟩, by simp⟩
   have h : d.chart n ⁻¹' ({Space.pos}ᶜ : Set (Space d)) = univ := by
-    ext y; simp [chart]
+    ext y; simp only [preimage_compl, mem_compl_iff, mem_preimage, chart, mem_singleton_iff,
+        reduceCtorEq, not_false_eq_true, mem_univ]
   rw [h]; exact isOpen_univ
 
 /-- The upper tail of the glued chain, together with its ideal end. -/
@@ -106,7 +108,7 @@ theorem upperTail_mem_nhds (N : ℤ) : d.upperTail N ∈ 𝓝 (Space.pos : Space
             ext y
             constructor
             · rintro (h | h | ⟨z, hz, heq⟩)
-              · simp [chart] at h
+              · simp only [chart, reduceCtorEq] at h
               · obtain ⟨n, hn, z, hzeq⟩ := mem_iUnion₂.mp h
                 have hn' : N + 1 < n := mem_Ioi.mp hn
                 obtain ⟨hs, hzy⟩ := Space.point.inj hzeq
@@ -117,10 +119,10 @@ theorem upperTail_mem_nhds (N : ℤ) : d.upperTail N ∈ 𝓝 (Space.pos : Space
                 split_ifs with hp
                 · intro hyK
                   have hyH : z ∉ d.H := disjoint_right.mp d.disjoint hyK
-                  simp [slot, hyH, hyK] at hs
+                  simp only [slot, hyH, ↓reduceIte, hyK] at hs
                   omega
                 · intro hyH
-                  simp [slot, hyH] at hs
+                  simp only [slot, hyH, ↓reduceIte] at hs
                   omega
               · exact (Space.point.inj heq).2 ▸ hz
             · intro hy
@@ -132,7 +134,7 @@ theorem upperTail_mem_nhds (N : ℤ) : d.upperTail N ∈ 𝓝 (Space.pos : Space
         · have he : d.chart k ⁻¹' V = ∅ := by
             apply eq_empty_of_forall_notMem
             rintro y (h | h | ⟨z, hz, heq⟩)
-            · simp [chart] at h
+            · simp only [chart, reduceCtorEq] at h
             · obtain ⟨n, hn, z, hzeq⟩ := mem_iUnion₂.mp h
               have hn' : N + 1 < n := mem_Ioi.mp hn
               obtain ⟨hs, hzy⟩ := Space.point.inj hzeq
@@ -149,12 +151,12 @@ theorem upperTail_mem_nhds (N : ℤ) : d.upperTail N ∈ 𝓝 (Space.pos : Space
                 · simp [slot, hzH] at hs; omega
                 · by_cases hzK : z ∈ d.K
                   · exact hz hzK
-                  · simp [slot, hzH, hzK] at hs
+                  · simp only [slot, hzH, ↓reduceIte, hzK, add_eq_left, one_ne_zero] at hs
               · by_cases hzH : z ∈ d.H
                 · exact hz hzH
                 · by_cases hzK : z ∈ d.K
                   · simp [slot, hzH, hzK] at hs; omega
-                  · simp [slot, hzH, hzK] at hs
+                  · simp only [slot, hzH, ↓reduceIte, hzK, add_eq_left, one_ne_zero] at hs
           rw [he]; exact isOpen_empty
     · rintro (h | h | ⟨z, _, h⟩)
       · cases h
@@ -187,7 +189,7 @@ theorem lowerTail_mem_nhds (N : ℤ) : d.lowerTail N ∈ 𝓝 (Space.neg : Space
             ext y
             constructor
             · rintro (h | h | ⟨z, hz, heq⟩)
-              · simp [chart] at h
+              · simp only [chart, reduceCtorEq] at h
               · obtain ⟨n, hn, z, hzeq⟩ := mem_iUnion₂.mp h
                 have hn' : n < N - 1 := mem_Iio.mp hn
                 obtain ⟨hs, hzy⟩ := Space.point.inj hzeq
@@ -197,11 +199,11 @@ theorem lowerTail_mem_nhds (N : ℤ) : d.lowerTail N ∈ 𝓝 (Space.neg : Space
                 subst n
                 split_ifs with hp
                 · intro hzH
-                  simp [slot, hzH] at hs
+                  simp only [slot, hzH, ↓reduceIte] at hs
                   omega
                 · intro hzK
                   have hzH : z ∉ d.H := disjoint_right.mp d.disjoint hzK
-                  simp [slot, hzH, hzK] at hs
+                  simp only [slot, hzH, ↓reduceIte, hzK, sub_add_cancel] at hs
                   omega
               · exact (Space.point.inj heq).2 ▸ hz
             · intro hy
@@ -213,7 +215,7 @@ theorem lowerTail_mem_nhds (N : ℤ) : d.lowerTail N ∈ 𝓝 (Space.neg : Space
         · have he : d.chart k ⁻¹' V = ∅ := by
             apply eq_empty_of_forall_notMem
             rintro y (h | h | ⟨z, hz, heq⟩)
-            · simp [chart] at h
+            · simp only [chart, reduceCtorEq] at h
             · obtain ⟨n, hn, z, hzeq⟩ := mem_iUnion₂.mp h
               have hn' : n < N - 1 := mem_Iio.mp hn
               obtain ⟨hs, hzy⟩ := Space.point.inj hzeq
@@ -230,12 +232,12 @@ theorem lowerTail_mem_nhds (N : ℤ) : d.lowerTail N ∈ 𝓝 (Space.neg : Space
                 · exact hz hzH
                 · by_cases hzK : z ∈ d.K
                   · simp [slot, hzH, hzK] at hs; omega
-                  · simp [slot, hzH, hzK] at hs
+                  · simp only [slot, hzH, ↓reduceIte, hzK, sub_eq_self, one_ne_zero] at hs
               · by_cases hzH : z ∈ d.H
                 · simp [slot, hzH] at hs; omega
                 · by_cases hzK : z ∈ d.K
                   · exact hz hzK
-                  · simp [slot, hzH, hzK] at hs
+                  · simp only [slot, hzH, ↓reduceIte, hzK, sub_eq_self, one_ne_zero] at hs
           rw [he]; exact isOpen_empty
     · rintro (h | h | ⟨z, _, h⟩)
       · cases h
@@ -351,13 +353,14 @@ private theorem continuousOn_zig {seg : ℕ → unitInterval → Space d}
     · have hf : ⌊(j : ℝ) + 1⌋₊ = j + 1 := by
         rw [← Nat.cast_succ, Nat.floor_natCast]
       have h0 : projIcc (0 : ℝ) 1 zero_le_one (((j : ℝ) + 1) - ((j + 1 : ℕ) : ℝ)) = 0 := by
-        ext; simp
+        ext; simp only [Nat.cast_add, Nat.cast_one, sub_self, projIcc_left, Icc.mk_zero,
+            Icc.coe_zero]
       have h1 : projIcc (0 : ℝ) 1 zero_le_one ((j : ℝ) + 1 - j) = 1 := by
-        ext; simp
+        ext; simp only [add_sub_cancel_left, projIcc_right, Icc.mk_one, Icc.coe_one]
       simp only [zig, hf, h0, h1, hglue j]
     · have hs_nonneg : 0 ≤ s := (Nat.cast_nonneg j).trans hs0
       have hf : ⌊s⌋₊ = j := (Nat.floor_eq_iff hs_nonneg).mpr ⟨hs0, hslt⟩
-      simp [zig, hf]
+      simp only [hf, zig]
   intro s hs
   set j := ⌊s⌋₊
   have hjle : (j : ℝ) ≤ s := Nat.floor_le hs
@@ -489,12 +492,14 @@ theorem isPathConnected_upperTail [PathConnectedSpace Y]
       refine hcomp.congr ?_
       filter_upwards [hopen.mem_nhds ht1] with u hu
       have hu1 : u ≠ 1 := fun h ↦ hu.ne (congrArg Subtype.val h)
-      simp [ray, f, hu1]
+      simp only [Function.comp_apply, hu1, ↓reduceIte, f, ray]
   let startPt : Space d := seg 0 0
   let rayPath : Path startPt .pos :=
     { toFun := ray
       continuous_toFun := hray_cont
-      source' := by simp [ray, zig, startPt]
+      source' := by simp only [zero_ne_one, ↓reduceIte, Icc.coe_zero, sub_zero, div_one,
+          Nat.floor_zero, CharP.cast_eq_zero, sub_self, projIcc_left, Icc.mk_zero, ray, zig,
+          startPt]
       target' := by simp [ray] }
   have hray_mem (t : unitInterval) : rayPath t ∈ d.upperTail M := by
     change ray t ∈ d.upperTail M
@@ -617,12 +622,14 @@ theorem isPathConnected_lowerTail [PathConnectedSpace Y]
       refine hcomp.congr ?_
       filter_upwards [hopen.mem_nhds ht1] with u hu
       have hu1 : u ≠ 1 := fun h ↦ hu.ne (congrArg Subtype.val h)
-      simp [ray, f, hu1]
+      simp only [Function.comp_apply, hu1, ↓reduceIte, f, ray]
   let startPt : Space d := seg 0 0
   let rayPath : Path startPt .neg :=
     { toFun := ray
       continuous_toFun := hray_cont
-      source' := by simp [ray, zig, startPt]
+      source' := by simp only [zero_ne_one, ↓reduceIte, Icc.coe_zero, sub_zero, div_one,
+          Nat.floor_zero, CharP.cast_eq_zero, sub_self, projIcc_left, Icc.mk_zero, ray, zig,
+          startPt]
       target' := by simp [ray] }
   have hray_mem (t : unitInterval) : rayPath t ∈ d.lowerTail M := by
     change ray t ∈ d.lowerTail M
@@ -711,7 +718,7 @@ private theorem isOpen_pair_chart_H {m : ℤ} (hm : m % 2 = 0) {V : Set Y}
           by_cases hzH : z ∈ d.H
           · simp [slot, hzH] at hs; omega
           · simp [slot, hzH, hzK] at hs; omega
-        simpa [hkm] using hz
+        simpa only [hkm, ↓reduceIte] using hz
       · obtain ⟨hs, hzy⟩ := Space.point.inj heq
         subst hzy
         have hzK : z ∉ d.K := disjoint_left.mp hK hz
@@ -719,13 +726,14 @@ private theorem isOpen_pair_chart_H {m : ℤ} (hm : m % 2 = 0) {V : Set Y}
           by_cases hzH : z ∈ d.H
           · simp [slot, hzH] at hs; omega
           · simp [slot, hzH, hzK] at hs; omega
-        simpa [hkm] using hz
+        simpa only [hkm, ↓reduceIte] using hz
     · split_ifs with hk
       · intro hy
         rcases hk with rfl | rfl
         · exact Or.inl ⟨y, hy, rfl⟩
         · exact Or.inr ⟨y, hy, rfl⟩
-      · simp
+      · simp only [mem_empty_iff_false, preimage_union, mem_union, mem_preimage, mem_image,
+          IsEmpty.forall_iff]
   rw [he]
   split_ifs
   · exact hV
@@ -748,7 +756,7 @@ private theorem isOpen_pair_chart_K {m : ℤ} (hm : m % 2 ≠ 0) {V : Set Y}
           by_cases hzK : z ∈ d.K
           · simp [slot, hzH, hzK] at hs; omega
           · simp [slot, hzH, hzK] at hs; omega
-        simpa [hkm] using hz
+        simpa only [hkm, ↓reduceIte] using hz
       · obtain ⟨hs, hzy⟩ := Space.point.inj heq
         subst hzy
         have hzH : z ∉ d.H := disjoint_left.mp hH hz
@@ -756,13 +764,14 @@ private theorem isOpen_pair_chart_K {m : ℤ} (hm : m % 2 ≠ 0) {V : Set Y}
           by_cases hzK : z ∈ d.K
           · simp [slot, hzH, hzK] at hs; omega
           · simp [slot, hzH, hzK] at hs; omega
-        simpa [hkm] using hz
+        simpa only [hkm, ↓reduceIte] using hz
     · split_ifs with hk
       · intro hy
         rcases hk with rfl | rfl
         · exact Or.inl ⟨y, hy, rfl⟩
         · exact Or.inr ⟨y, hy, rfl⟩
-      · simp
+      · simp only [mem_empty_iff_false, preimage_union, mem_union, mem_preimage, mem_image,
+          IsEmpty.forall_iff]
   rw [he]
   split_ifs
   · exact hV
@@ -1037,9 +1046,9 @@ theorem pathConnectedSpace (d : Data Y) [PathConnectedSpace Y]
   have hup := d.isPathConnected_upperTail hH hK 0
   have hsub : d.upperTail 0 ⊆ ({Space.neg}ᶜ : Set (Space d)) := by
     rintro _ (rfl | h)
-    · simp
+    · simp only [mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true]
     · obtain ⟨n, _, y, rfl⟩ := mem_iUnion₂.mp h
-      simp [Data.chart]
+      simp only [Data.chart, mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true]
   have hjoined_pos (y : Y) : Joined (chart d 0 y) (pos d) := by
     obtain ⟨γ, hγ⟩ := hup.joinedIn _
       (mem_insert_of_mem _ (mem_iUnion₂.mpr ⟨0, mem_Ici.mpr le_rfl, mem_range_self y⟩))
@@ -1107,7 +1116,7 @@ theorem countablyMetacompactSpace (d : Data Y) [CountablyMetacompactSpace Y] :
   refine countablyMetacompactSpace_of_countable_closed_cover C ?_ ?_ ?_
   · rintro (_ | k)
     · have h : ({pos d} : Set (DeletedSpace d)) = Subtype.val ⁻¹' {Space.pos} := by
-        ext x; simp [pos, Subtype.ext_iff]
+        ext x; simp only [pos, mem_singleton_iff, Subtype.ext_iff, mem_preimage]
       change IsClosed ({pos d} : Set (DeletedSpace d))
       rw [h]
       exact d.isClosed_singleton_pos.preimage continuous_subtypeVal
@@ -1166,11 +1175,11 @@ private theorem exists_bump_at_H (d : Data Y) [CompletelyRegularSpace Y] [T2Spac
     by_cases hwH : w ∈ d.H
     · have hiff : d.slot j w = k₀ ↔ j = m ∨ j = m + 1 := by
         simp only [slot, hwH, ↓reduceIte, m]; omega
-      simp [hwH, hiff]
+      simp only [hwH, ↓reduceIte, hiff]
     · by_cases hwK : w ∈ d.K
       · have hgw : g w = 1 := hgF (Or.inl (Or.inl hwK))
-        simp [hwH, hgw]
-      · simp [slot, hwH, hwK]
+        simp only [hwH, ↓reduceIte, hgw, unitInterval.symm_one, ite_self]
+      · simp only [hwH, ↓reduceIte, slot, hwK]
   have hf_cont : Continuous fFun := by
     refine continuous_def.mpr fun U hU ↦
       isOpen_iff.mpr ⟨fun j ↦ ?_, fun h0 ↦ ⟨m + 2, fun j hj w ↦ ?_⟩⟩
@@ -1187,17 +1196,17 @@ private theorem exists_bump_at_H (d : Data Y) [CompletelyRegularSpace Y] [T2Spac
     · change fFun (chart d j w) ∈ U
       rw [hf_chart]
       have hj' : ¬(j = m ∨ j = m + 1) := by omega
-      simpa [hj'] using (show (0 : unitInterval) ∈ U from h0)
+      simpa only [hj', ↓reduceIte] using (show (0 : unitInterval) ∈ U from h0)
   refine ⟨⟨fFun, hf_cont⟩, ?_, ?_⟩
   · change fFun (chart d n y) = 1
     rw [hcm, hf_chart]
-    simp [hgy]
+    simp only [left_eq_add, one_ne_zero, or_false, ↓reduceIte, hgy, unitInterval.symm_zero]
   · obtain ⟨u, hu⟩ := d.surjective_quotient z.val
     cases u with
     | neg => exact (z.property hu.symm).elim
     | pos =>
       have hzpos : z = pos d := Subtype.ext hu.symm
-      simp [hzpos, fFun, pos]
+      simp only [hzpos, pos, ContinuousMap.coe_mk, fFun]
     | layer j w =>
       have hzj : z = chart d j w := Subtype.ext hu.symm
       change fFun z = 0
@@ -1205,9 +1214,9 @@ private theorem exists_bump_at_H (d : Data Y) [CompletelyRegularSpace Y] [T2Spac
       split_ifs with hj
       · rcases hj with rfl | rfl
         · have : g w = 1 := hgF (Or.inl (Or.inr hzj.symm))
-          simp [this]
+          simp only [this, unitInterval.symm_one]
         · have : g w = 1 := hgF (Or.inr hzj.symm)
-          simp [this]
+          simp only [this, unitInterval.symm_one]
       · rfl
 
 private theorem exists_bump_at_K (d : Data Y) [CompletelyRegularSpace Y] [T2Space Y]
@@ -1249,11 +1258,11 @@ private theorem exists_bump_at_K (d : Data Y) [CompletelyRegularSpace Y] [T2Spac
     · have hwH : w ∉ d.H := disjoint_right.mp d.disjoint hwK
       have hiff : d.slot j w = k₀ ↔ j = m ∨ j = m + 1 := by
         simp only [slot, hwH, hwK, ↓reduceIte, m]; omega
-      simp [hwK, hiff]
+      simp only [hwK, ↓reduceIte, hiff]
     · by_cases hwH : w ∈ d.H
       · have hgw : g w = 1 := hgF (Or.inl (Or.inl hwH))
-        simp [hwK, hgw]
-      · simp [slot, hwH, hwK]
+        simp only [hwK, ↓reduceIte, hgw, unitInterval.symm_one, ite_self]
+      · simp only [hwK, ↓reduceIte, slot, hwH]
   have hf_cont : Continuous fFun := by
     refine continuous_def.mpr fun U hU ↦
       isOpen_iff.mpr ⟨fun j ↦ ?_, fun h0 ↦ ⟨m + 2, fun j hj w ↦ ?_⟩⟩
@@ -1270,17 +1279,17 @@ private theorem exists_bump_at_K (d : Data Y) [CompletelyRegularSpace Y] [T2Spac
     · change fFun (chart d j w) ∈ U
       rw [hf_chart]
       have hj' : ¬(j = m ∨ j = m + 1) := by omega
-      simpa [hj'] using (show (0 : unitInterval) ∈ U from h0)
+      simpa only [hj', ↓reduceIte] using (show (0 : unitInterval) ∈ U from h0)
   refine ⟨⟨fFun, hf_cont⟩, ?_, ?_⟩
   · change fFun (chart d n y) = 1
     rw [hcm, hf_chart]
-    simp [hgy]
+    simp only [left_eq_add, one_ne_zero, or_false, ↓reduceIte, hgy, unitInterval.symm_zero]
   · obtain ⟨u, hu⟩ := d.surjective_quotient z.val
     cases u with
     | neg => exact (z.property hu.symm).elim
     | pos =>
       have hzpos : z = pos d := Subtype.ext hu.symm
-      simp [hzpos, fFun, pos]
+      simp only [hzpos, pos, ContinuousMap.coe_mk, fFun]
     | layer j w =>
       have hzj : z = chart d j w := Subtype.ext hu.symm
       change fFun z = 0
@@ -1288,9 +1297,9 @@ private theorem exists_bump_at_K (d : Data Y) [CompletelyRegularSpace Y] [T2Spac
       split_ifs with hj
       · rcases hj with rfl | rfl
         · have : g w = 1 := hgF (Or.inl (Or.inr hzj.symm))
-          simp [this]
+          simp only [this, unitInterval.symm_one]
         · have : g w = 1 := hgF (Or.inr hzj.symm)
-          simp [this]
+          simp only [this, unitInterval.symm_one]
       · rfl
 
 private theorem exists_bump_at_plain (d : Data Y) [CompletelyRegularSpace Y] [T2Space Y]
@@ -1316,11 +1325,11 @@ private theorem exists_bump_at_plain (d : Data Y) [CompletelyRegularSpace Y] [T2
     change (if d.slot j w = n then σ (g w) else 0) = _
     by_cases hwH : w ∈ d.H
     · have hgw : g w = 1 := hgF (Or.inl (Or.inl hwH))
-      simp [hgw]
+      simp only [hgw, unitInterval.symm_one, ite_self]
     · by_cases hwK : w ∈ d.K
       · have hgw : g w = 1 := hgF (Or.inl (Or.inr hwK))
-        simp [hgw]
-      · simp [slot, hwH, hwK]
+        simp only [hgw, unitInterval.symm_one, ite_self]
+      · simp only [slot, hwH, ↓reduceIte, hwK]
   have hf_cont : Continuous fFun := by
     refine continuous_def.mpr fun U hU ↦
       isOpen_iff.mpr ⟨fun j ↦ ?_, fun h0 ↦ ⟨n + 1, fun j hj w ↦ ?_⟩⟩
@@ -1337,17 +1346,17 @@ private theorem exists_bump_at_plain (d : Data Y) [CompletelyRegularSpace Y] [T2
     · change fFun (chart d j w) ∈ U
       rw [hf_chart]
       have hj' : j ≠ n := by omega
-      simpa [hj'] using (show (0 : unitInterval) ∈ U from h0)
+      simpa only [hj', ↓reduceIte] using (show (0 : unitInterval) ∈ U from h0)
   refine ⟨⟨fFun, hf_cont⟩, ?_, ?_⟩
   · change fFun (chart d n y) = 1
     rw [hf_chart]
-    simp [hgy]
+    simp only [↓reduceIte, hgy, unitInterval.symm_zero]
   · obtain ⟨u, hu⟩ := d.surjective_quotient z.val
     cases u with
     | neg => exact (z.property hu.symm).elim
     | pos =>
       have hzpos : z = pos d := Subtype.ext hu.symm
-      simp [hzpos, fFun, pos]
+      simp only [hzpos, pos, ContinuousMap.coe_mk, fFun]
     | layer j w =>
       have hzj : z = chart d j w := Subtype.ext hu.symm
       change fFun z = 0
@@ -1355,7 +1364,7 @@ private theorem exists_bump_at_plain (d : Data Y) [CompletelyRegularSpace Y] [T2
       split_ifs with hj
       · subst hj
         have : g w = 1 := hgF (Or.inr hzj.symm)
-        simp [this]
+        simp only [this, unitInterval.symm_one]
       · rfl
 
 /-- Separating an ordinary point of the deleted space from any distinct point via a bump
@@ -1405,11 +1414,11 @@ theorem not_completelyRegularSpace (d : Data Y) [T2Space (Space d)]
   let F (x : Space d) : unitInterval :=
     if hx : x ≠ .neg then f ⟨x, hx⟩ else 1
   have hF (x : DeletedSpace d) : F x.val = f x := by
-    simp [F, (show x.val ≠ .neg from x.property)]
+    simp only [ne_eq, dite_not, (show x.val ≠ .neg from x.property), ↓reduceDIte, F]
   have hFU : EqOn F 1 U := by
     intro x hx
     by_cases hn : x = .neg
-    · simp [F, hn]
+    · simp only [ne_eq, dite_not, hn, ↓reduceDIte, Pi.one_apply, F]
     · exact (hF ⟨x, hn⟩).trans (hfo (show x ∉ V from disjoint_left.mp hd hx))
   have hFD : ContinuousOn F ({Space.neg}ᶜ : Set (Space d)) := by
     rw [continuousOn_iff_continuous_domRestrict]

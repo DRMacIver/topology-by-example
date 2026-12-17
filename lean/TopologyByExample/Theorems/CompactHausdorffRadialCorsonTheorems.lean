@@ -99,7 +99,7 @@ theorem corsonCompact_weightAtMostContinuum_cardAtMostContinuum {X : Type u} [To
           Cardinal.mk_iUnion_le_sum_mk
         _ ≤ Cardinal.sum (fun _ : Bne ↦ (ℵ₀ : Cardinal.{u})) :=
           Cardinal.sum_le_sum _ _ fun U ↦ Cardinal.le_aleph0_iff_set_countable.2 (hfiber U)
-        _ = #Bne * ℵ₀ := by simp
+        _ = #Bne * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
         _ ≤ 𝔠 * 𝔠 := mul_le_mul' hBne_card Cardinal.aleph0_lt_continuum.le
         _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le
     -- Each `x : X` is uniquely determined by a sequence enumerating its nonzero pairs `(γ, e x γ)`.
@@ -166,7 +166,7 @@ theorem corsonCompact_weightAtMostContinuum_cardAtMostContinuum {X : Type u} [To
       _ = 2 ^ (ℵ₀ : Cardinal.{u}) := by rw [Cardinal.mul_eq_self le_rfl]
       _ = 𝔠 := Cardinal.two_power_aleph0
   · rw [not_nonempty_iff] at hne
-    simp
+    simp only [mk_eq_zero, zero_le]
 
 /-! ### 2. Cardinality bounds for radial spaces -/
 
@@ -271,7 +271,7 @@ theorem t2_radial_separable_cardAtMostContinuum {X : Type u} [TopologicalSpace X
       have : x ∈ closure (∅ : Set X) := by rw [← hDe, hDd.closure_eq]; exact mem_univ x
       rw [closure_empty] at this
       exact this⟩
-    simp
+    simp only [mk_eq_zero, zero_le]
 
 /-- In any regular Hausdorff radial space with the countable chain condition and a dense subset
 `D`, every point is the limit of a sequence in `D`, so `#X ≤ (max ℵ₀ #D) ^ ℵ₀`. -/
@@ -380,7 +380,7 @@ theorem regular_t2_radial_ccc_card_le_density_pow_aleph0 {X : Type u} [Topologic
       have : x ∈ closure (∅ : Set X) := by rw [← hDe, hDd.closure_eq]; exact mem_univ x
       rw [closure_empty] at this
       exact this⟩
-    simp
+    simp only [mk_eq_zero, zero_le, sup_of_le_left, aleph0_power_aleph0]
 
 /-! ### 3. Linearly orderable Corson compacta are metrizable -/
 
@@ -609,17 +609,19 @@ private theorem gapFilled_exists_isLUB {X : Type u} [LinearOrder X] [Topological
   classical
   let B : Set X := {x : X | ∀ v ∈ S, v ≤ GapFilled.orig x}
   have hBc : IsClosed B := by
-    have hEq : B = ⋂ v ∈ S, {x : X | v ≤ GapFilled.orig x} := by ext x; simp [B]
+    have hEq : B = ⋂ v ∈ S, {x : X | v ≤ GapFilled.orig x} := by ext x; simp only [mem_ofPred_eq,
+        mem_iInter, B]
     rw [hEq]
     refine isClosed_biInter fun v _ ↦ ?_
     cases v with
     | orig y =>
       have : {x : X | GapFilled.orig y ≤ GapFilled.orig x} = Ici y := by
-        ext x; simp [LE.le, gapFilledLt, le_iff_lt_or_eq]
+        ext x; simp only [LE.le, gapFilledLt, GapFilled.orig.injEq, mem_ofPred_eq, mem_Ici,
+            le_iff_lt_or_eq]
       rw [this]; exact isClosed_Ici
     | mid p t =>
       have : {x : X | GapFilled.mid p t ≤ GapFilled.orig x} = Ici p.val.2 := by
-        ext x; simp [LE.le, gapFilledLt]
+        ext x; simp only [LE.le, gapFilledLt, reduceCtorEq, or_false, mem_ofPred_eq, mem_Ici]
       rw [this]; exact isClosed_Ici
   have hBne : B.Nonempty := ⟨⊤, fun v _ ↦ by
     cases v with
@@ -818,8 +820,9 @@ private theorem continuous_gapFilled_bump {X : Type u} [LinearOrder X] (q : Jump
         | orig _ => rfl
         | mid p t =>
           have hne : p ≠ q := fun h ↦ not_lt_of_ge (h ▸ hv) p.property.1
-          simp [g, hne]
-      simpa [g, hgv] using hε
+          simp only [hne, ↓reduceIte, g]
+      simpa only [dist_zero_right, Real.norm_eq_abs, mem_ofPred_eq, hgv, abs_zero, gt_iff_lt,
+          g] using hε
     · let δ : ℝ := min (ε / 2) (1 / 2)
       have hδ_pos : 0 < δ := lt_min (half_pos hε) (by norm_num)
       have hδ_lt1 : δ < 1 := lt_of_le_of_lt (min_le_right _ _) (by norm_num)
@@ -828,16 +831,19 @@ private theorem continuous_gapFilled_bump {X : Type u} [LinearOrder X] (q : Jump
       refine Filter.mem_of_superset (isOpen_Iio.mem_nhds (mem_Iio.2 (show GapFilled.orig q.val.1 <
           hi from le_rfl))) fun v hv ↦ ?_
       cases v with
-      | orig _ => simpa [g] using hε
+      | orig _ => simpa only [dist_zero_right, Real.norm_eq_abs, mem_ofPred_eq, abs_zero,
+          gt_iff_lt] using hε
       | mid p t =>
         rcases hv with hpq | ⟨rfl, htδ⟩
         · have hne : p ≠ q := fun h ↦ lt_irrefl _ (h ▸ hpq)
-          simpa [g, hne] using hε
+          simpa only [dist_zero_right, Real.norm_eq_abs, mem_ofPred_eq, hne, ↓reduceIte, abs_zero,
+              gt_iff_lt] using hε
         · have hnn : 0 ≤ min t.down.val (1 - t.down.val) :=
             le_min t.down.property.1.le (by linarith [t.down.property.2])
           have hlt : min t.down.val (1 - t.down.val) < ε :=
             lt_of_le_of_lt (min_le_left _ _) (lt_trans htδ hδ_lt)
-          simpa [g, Real.dist_eq, abs_of_nonneg hnn] using hlt
+          simpa only [dist_zero_right, Real.norm_eq_abs, mem_ofPred_eq, ↓reduceIte,
+              abs_of_nonneg hnn, min_lt_iff] using hlt
     · have hq2x : q.val.2 ≤ x := jump_snd_le_of_fst_lt q hgt
       rcases hq2x.lt_or_eq with hlt | rfl
       · refine Filter.mem_of_superset (isOpen_Ioi.mem_nhds (mem_Ioi.2 (show GapFilled.orig q.val.2 <
@@ -847,8 +853,9 @@ private theorem continuous_gapFilled_bump {X : Type u} [LinearOrder X] (q : Jump
           | orig _ => rfl
           | mid p t =>
             have hne : p ≠ q := fun h ↦ not_lt_of_ge (h ▸ hv) p.property.1
-            simp [g, hne]
-        simpa [g, hgv] using hε
+            simp only [hne, ↓reduceIte, g]
+        simpa only [dist_zero_right, Real.norm_eq_abs, mem_ofPred_eq, hgv, abs_zero, gt_iff_lt,
+            g] using hε
       · let δ : ℝ := min (ε / 2) (1 / 2)
         have hδ_pos : 0 < δ := lt_min (half_pos hε) (by norm_num)
         have hδ_lt1 : δ < 1 := lt_of_le_of_lt (min_le_right _ _) (by norm_num)
@@ -857,17 +864,20 @@ private theorem continuous_gapFilled_bump {X : Type u} [LinearOrder X] (q : Jump
         refine Filter.mem_of_superset (isOpen_Ioi.mem_nhds (mem_Ioi.2 (show lo <
             GapFilled.orig q.val.2 from le_rfl))) fun v hv ↦ ?_
         cases v with
-        | orig _ => simpa [g] using hε
+        | orig _ => simpa only [dist_zero_right, Real.norm_eq_abs, mem_ofPred_eq, abs_zero,
+            gt_iff_lt] using hε
         | mid p t =>
           rcases hv with hqp | ⟨hEq, hδt⟩
           · have hne : p ≠ q := fun h ↦ lt_irrefl _ (h ▸ hqp)
-            simpa [g, hne] using hε
+            simpa only [dist_zero_right, Real.norm_eq_abs, mem_ofPred_eq, hne, ↓reduceIte,
+                abs_zero, gt_iff_lt] using hε
           · subst hEq
             have hnn : 0 ≤ min t.down.val (1 - t.down.val) :=
               le_min t.down.property.1.le (by linarith [t.down.property.2])
             have hlt : min t.down.val (1 - t.down.val) < ε :=
               lt_of_le_of_lt (min_le_right _ _) (by linarith)
-            simpa [g, Real.dist_eq, abs_of_nonneg hnn] using hlt
+            simpa only [dist_zero_right, Real.norm_eq_abs, mem_ofPred_eq, ↓reduceIte,
+                abs_of_nonneg hnn, min_lt_iff] using hlt
   | mid p t =>
     by_cases hpq : p = q
     · subst hpq
@@ -936,7 +946,8 @@ private theorem continuous_gapFilled_bump {X : Type u} [LinearOrder X] (q : Jump
             jump_le_fst_of_lt_snd p (lt_of_lt_of_le r.property.1 h2)
           exact jump_snd_eq_of_fst_eq (le_antisymm hle h1)
         subst hrp
-        simpa [g, hpq] using hε
+        simpa only [hpq, ↓reduceIte, dist_zero_right, Real.norm_eq_abs, mem_ofPred_eq, abs_zero,
+            gt_iff_lt] using hε
 
 private def gapFilledInterp {X : Type u} [LinearOrder X] (φ : X → ℝ) : GapFilled X → ℝ
   | GapFilled.orig x => φ x
@@ -985,7 +996,7 @@ private theorem gapFilledInterp_left_nhd {X : Type u} [LinearOrder X] [Topologic
         · exact h.le
         · exact (GapFilled.orig.inj h).le
       have hEq : y = x := le_antisymm hyx hxy
-      subst hEq; simpa [gapFilledInterp] using hε
+      subst hEq; simpa only [gapFilledInterp, sub_self, abs_zero, gt_iff_lt] using hε
     | mid q s =>
       have hqp : q = p := by
         have hq1 : a ≤ q.val.1 := by
@@ -1091,7 +1102,7 @@ private theorem gapFilledInterp_right_nhd {X : Type u} [LinearOrder X] [Topologi
         · exact h.le
         · exact (GapFilled.orig.inj h).le
       have hEq : y = x := le_antisymm hyx hxy
-      subst hEq; simpa [gapFilledInterp] using hε
+      subst hEq; simpa only [gapFilledInterp, sub_self, abs_zero, gt_iff_lt] using hε
     | mid q s =>
       have hqp : q = p := by
         have hq1 : x ≤ q.val.1 := by
@@ -1267,7 +1278,8 @@ theorem corsonCompact_linearlyOrderable_metrizable {X : Type u} [TopologicalSpac
     have hCompGF : CompactSpace (GapFilled X) := compactSpace_of_completeLinearOrder
     have hConnGF : ConnectedSpace (GapFilled X) := by
       have hneGF : Nonempty (GapFilled X) := ⟨GapFilled.orig b⟩
-      have huniv : (Set.univ : Set (GapFilled X)) = Icc ⊥ ⊤ := by ext u; simp
+      have huniv : (Set.univ : Set (GapFilled X)) = Icc ⊥ ⊤ := by ext u; simp only [mem_univ,
+          Icc_top, Ici_bot]
       have hpre : PreconnectedSpace (GapFilled X) :=
         ⟨by rw [huniv]; exact isPreconnected_Icc⟩
       exact ⟨hneGF⟩
@@ -1443,7 +1455,7 @@ private theorem delta_system_gt_continuum {α : Type u} {ι : Type u} [Decidable
               #U ≤ Cardinal.sum (fun a : A ↦ #(G a.val : Set ι)) := Cardinal.mk_iUnion_le_sum_mk
               _ ≤ Cardinal.sum (fun _ : A ↦ (ℵ₀ : Cardinal.{u})) :=
                 Cardinal.sum_le_sum _ _ fun a ↦ (G a.val).finite_toSet.countable.le_aleph0
-              _ = #A * ℵ₀ := by simp
+              _ = #A * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
               _ ≤ 𝔠 * 𝔠 := mul_le_mul' hAle Cardinal.aleph0_lt_continuum.le
               _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le
           let Bad : Set α := ⋃ x : U, {b ∈ T | x.val ∈ G b}
@@ -1453,7 +1465,7 @@ private theorem delta_system_gt_continuum {α : Type u} {ι : Type u} [Decidable
                 Cardinal.mk_iUnion_le_sum_mk
               _ ≤ Cardinal.sum (fun _ : U ↦ (𝔠 : Cardinal.{u})) :=
                 Cardinal.sum_le_sum _ _ fun x ↦ hheavy x.val
-              _ = #U * 𝔠 := by simp
+              _ = #U * 𝔠 := by simp only [sum_const, lift_eq_id, id_eq]
               _ ≤ 𝔠 * 𝔠 := mul_le_mul' hUle le_rfl
               _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le
           have hnotSub : ¬ T ⊆ Bad := fun hsub ↦
@@ -1494,7 +1506,8 @@ private theorem delta_system_gt_continuum {α : Type u} {ι : Type u} [Decidable
           Cardinal.mk_iUnion_le_sum_mk
         _ ≤ Cardinal.sum (fun _ : ULift.{u} ℕ ↦ (𝔠 : Cardinal.{u})) :=
           Cardinal.sum_le_sum _ _ fun k ↦ h k.down
-        _ = #(ULift.{u} ℕ) * 𝔠 := by simp
+        _ = #(ULift.{u} ℕ) * 𝔠 := by simp only [sum_const, lift_eq_id, mk_eq_aleph0, id_eq,
+            aleph0_mul_continuum]
         _ = ℵ₀ * 𝔠 := by rw [hnat]
         _ ≤ 𝔠 * 𝔠 := mul_le_mul' Cardinal.aleph0_lt_continuum.le le_rfl
         _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le
@@ -1581,7 +1594,8 @@ private theorem weightAtMostContinuum_cantorCube_of_card_le_continuum {J : Type 
   refine isTopologicalBasis_of_isOpen_of_nhds ?_ ?_
   · rintro _ ⟨F, rfl⟩
     have hEq : cyl F = ⋂ p ∈ F, (fun x : J → Bool ↦ x p.1) ⁻¹' {p.2.down} := by
-      ext x; simp [cyl]
+      ext x; simp only [Prod.forall, ULift.forall, Bool.forall_bool, mem_ofPred_eq, mem_iInter,
+          mem_preimage, mem_singleton_iff, cyl]
     rw [hEq]
     exact isOpen_biInter_finset fun p _ ↦ (isOpen_discrete _).preimage (continuous_apply p.1)
   · intro x U hxU hUo
@@ -1669,7 +1683,7 @@ private theorem exists_stageC_separated_cylinders {X : Type u} [TopologicalSpace
           ≤ Cardinal.sum (fun β : Iio α ↦ #(G β : Set ι)) := Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : Iio α ↦ (ℵ₀ : Cardinal.{u})) :=
         Cardinal.sum_le_sum _ _ fun β ↦ (G β).finite_toSet.countable.le_aleph0
-      _ = #(Iio α) * ℵ₀ := by simp
+      _ = #(Iio α) * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ 𝔠 * 𝔠 := mul_le_mul' (cardinal_Iio_le α) Cardinal.aleph0_lt_continuum.le
       _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le
   let data : Stage (𝔠 : Cardinal.{u}) → Finset ι × (ι → Bool) × (ι → Bool) :=
@@ -1722,11 +1736,12 @@ private theorem containsBetaNat_of_cantorCube_embedding {X : Type u} [Topologica
     cases b with
     | true =>
       have hEq : (fun p : Ultrafilter ℕ ↦ e₁ p A) ⁻¹' {true} = {p : Ultrafilter ℕ | A ∈ p} := by
-        ext p; simp [e₁]
+        ext p; simp only [mem_preimage, mem_singleton_iff, decide_eq_true_eq, mem_ofPred_eq, e₁]
       rw [hEq]; exact ultrafilter_isOpen_basic A
     | false =>
       have hEq : (fun p : Ultrafilter ℕ ↦ e₁ p A) ⁻¹' {false} = {p : Ultrafilter ℕ | Aᶜ ∈ p} := by
-        ext p; simp [e₁, Ultrafilter.compl_mem_iff_notMem]
+        ext p; simp only [mem_preimage, mem_singleton_iff, decide_eq_false_iff_not,
+            Ultrafilter.compl_mem_iff_notMem, mem_ofPred_eq, e₁]
       rw [hEq]; exact ultrafilter_isOpen_basic Aᶜ
   have he₁_inj : Injective e₁ := by
     intro p q hEq
@@ -1821,7 +1836,9 @@ theorem dyadic_not_weightAtMostContinuum_containsBetaNat {X : Type u} [Topologic
             Cardinal.mk_iUnion_le_sum_mk
           _ ≤ Cardinal.sum (fun _ : R → ULift.{u} Bool ↦ (𝔠 : Cardinal.{u})) :=
             Cardinal.sum_le_sum _ _ h
-          _ = #(R → ULift.{u} Bool) * 𝔠 := by simp
+          _ = #(R → ULift.{u} Bool) * 𝔠 := by simp only [sum_const, lift_eq_id, mk_fintype,
+              Fintype.card_pi, Finset.univ_eq_attach, Fintype.card_ulift, Fintype.card_bool,
+              Finset.prod_const, Finset.card_attach, Nat.cast_pow, Nat.cast_ofNat, id_eq]
           _ ≤ 𝔠 * 𝔠 := mul_le_mul' hRfin le_rfl
           _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le
       exact hA'gt hle
@@ -2212,7 +2229,7 @@ private theorem alster_pointFinite_refinement_countable
     let V : ℕ → Set X := fun n ↦ (e n).val \ ⋃ k < n, (e k).val
     have hVclop : ∀ n : ℕ, IsClopen (V n) := fun n ↦ by
       have hfin : (⋃ k < n, (e k).val) = ⋃ k ∈ Finset.range n, (e k).val := by
-        ext x; simp [Finset.mem_range]
+        ext x; simp only [mem_iUnion, exists_prop, Finset.mem_range]
       have hcl : IsClopen (⋃ k < n, (e k).val) := by
         rw [hfin]
         exact ⟨isClosed_biUnion_finset fun k _ ↦ (hUclop _ (e k).property).isClosed,
@@ -2301,14 +2318,14 @@ private theorem alster_cbTop_close [CompactSpace X] [ScatteredSpace X]
         have htop_cnt : (cbTop (⋂ U ∈ F, U.val)).Countable :=
           (cbTop_finite hcl h.2).countable
         exact Cardinal.le_aleph0_iff_set_countable.2 (htop_cnt.biUnion fun x _ ↦ hpc x)
-      · simp
+      · simp only [mk_eq_zero, zero_le]
     calc
       #(step ℬ) ≤ #ℬ + #(⋃ F : Finset ℬ, piece ℬ F) := Cardinal.mk_union_le _ _
       _ ≤ μ + Cardinal.sum (fun F : Finset ℬ ↦ #(piece ℬ F)) :=
         add_le_add hℬc Cardinal.mk_iUnion_le_sum_mk
       _ ≤ μ + Cardinal.sum (fun _ : Finset ℬ ↦ (ℵ₀ : Cardinal.{u})) :=
         add_le_add le_rfl (Cardinal.sum_le_sum _ _ hpiece)
-      _ = μ + #(Finset ℬ) * ℵ₀ := by simp
+      _ = μ + #(Finset ℬ) * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ μ + μ * μ := add_le_add le_rfl (mul_le_mul' hfin_card hμ)
       _ = μ + μ := by rw [Cardinal.mul_eq_self hμ]
       _ = μ := Cardinal.add_eq_self hμ
@@ -2330,7 +2347,7 @@ private theorem alster_cbTop_close [CompactSpace X] [ScatteredSpace X]
   · calc
       #𝒜' ≤ Cardinal.sum (fun n : ULift.{u} ℕ ↦ #(↥(seq n.down))) := Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : ULift.{u} ℕ ↦ μ) := Cardinal.sum_le_sum _ _ fun n ↦ hseq_card n.down
-      _ = #(ULift.{u} ℕ) * μ := by simp
+      _ = #(ULift.{u} ℕ) * μ := by simp only [sum_const, lift_eq_id, mk_eq_aleph0, id_eq]
       _ = ℵ₀ * μ := by rw [hnat]
       _ ≤ μ * μ := mul_le_mul' hμ le_rfl
       _ = μ := Cardinal.mul_eq_self hμ
@@ -2435,7 +2452,7 @@ private theorem alster_pointFinite_refinement [CompactSpace X] [ScatteredSpace X
                   _ ≤ Cardinal.sum (fun _ : Iio α ↦ μ) := Cardinal.sum_le_sum _ _ fun β ↦
                     (ihα β.val β.property).2.2.1.trans (max_le_max_left ℵ₀
                       (Cardinal.mk_le_mk_of_subset (Iic_subset_Iic.2 β.property.le)))
-                  _ = #(Iio α) * μ := by simp
+                  _ = #(Iio α) * μ := by simp only [sum_const, lift_eq_id, id_eq]
                   _ ≤ μ * μ := mul_le_mul'
                     ((Cardinal.mk_le_mk_of_subset Iio_subset_Iic_self).trans (le_max_right _ _))
                     le_rfl
@@ -2590,7 +2607,8 @@ private theorem eberleinCompact_of_pointFinite_clopen_cover [CompactSpace X] [T2
       cases opt with
       | none =>
         have hev : (fun y : X ↦ e y ⟨V, none⟩) =ᶠ[𝓝 x] fun _ ↦ (1 : ℝ) :=
-          Filter.mem_of_superset hnhd fun y hy ↦ by simp [e, hy]
+          Filter.mem_of_superset hnhd fun y hy ↦ by simp only [dite_eq_ite, ite_eq_left_iff,
+              zero_ne_one, imp_false, Decidable.not_not, ofPred_mem_eq, hy, e]
         exact continuousAt_const.congr hev.symm
       | some γ =>
         have hcontOn : ContinuousOn (fun y : X ↦ e y ⟨V, some γ⟩) V.val := by
@@ -2598,7 +2616,7 @@ private theorem eberleinCompact_of_pointFinite_clopen_cover [CompactSpace X] [T2
           have hEq : V.val.domRestrict (fun y : X ↦ e y ⟨V, some γ⟩) =
               fun y : V.val ↦ f V y γ := by
             funext y
-            simp [Set.domRestrict, e, y.property]
+            simp only [domRestrict, y.property, ↓reduceDIte, Subtype.coe_eta, e]
           rw [hEq]
           exact (continuous_apply γ).comp (hf_emb V).continuous
         exact hcontOn.continuousAt hnhd
@@ -2606,7 +2624,7 @@ private theorem eberleinCompact_of_pointFinite_clopen_cover [CompactSpace X] [T2
       have hev : (fun y : X ↦ e y ⟨V, opt⟩) =ᶠ[𝓝 x] fun _ ↦ (0 : ℝ) :=
         Filter.mem_of_superset hnhd fun y hy ↦ by
           have hy' : y ∉ V.val := hy
-          simp [e, hy']
+          simp only [dite_eq_right_iff, mem_ofPred_eq, hy', IsEmpty.forall_iff, e]
       exact continuousAt_const.congr hev.symm
   have he_inj : Injective e := by
     intro x y hEq
@@ -2634,7 +2652,7 @@ private theorem eberleinCompact_of_pointFinite_clopen_cover [CompactSpace X] [T2
   let F : Set 𝒱 := {V : 𝒱 | x ∈ V.val}
   have hFfin : F.Finite := by
     have hEq : F = Subtype.val ⁻¹' {U ∈ 𝒱 | x ∈ U} := by
-      ext V; simp [F]
+      ext V; simp only [mem_ofPred_eq, preimage_ofPred_eq, Subtype.coe_prop, true_and, F]
     rw [hEq]
     exact (hpf x).preimage Subtype.val_injective.injOn
   have : Finite F := hFfin.to_subtype
@@ -2644,7 +2662,7 @@ private theorem eberleinCompact_of_pointFinite_clopen_cover [CompactSpace X] [T2
     intro ⟨V, opt⟩ hd
     have hxV : x ∈ V.val := by
       by_contra hnot
-      have h0 : e x ⟨V, opt⟩ = 0 := by simp [e, hnot]
+      have h0 : e x ⟨V, opt⟩ = 0 := by simp only [hnot, ↓reduceDIte, e]
       have hge : ε ≤ |e x ⟨V, opt⟩| := hd
       rw [h0, abs_zero] at hge
       linarith
@@ -2732,7 +2750,7 @@ theorem corsonCompact_scattered_eberleinCompact [hC : CorsonCompactSpace X]
       have hloc : ∀ y : C, ∃ V : Set K, IsClopen V ∧ y.val ∈ V ∧ V ⊆ Oγ ∧
           EberleinCompactSpace V := fun y ↦ by
         have hyne : y.val.val ≠ x₀ := fun h ↦ by
-          have : g y.val γ = 0 := by simp [g, h]
+          have : g y.val γ = 0 := by simp only [h, sub_self, g]
           exact hCOγ y.property this
         obtain ⟨U, hUclop, hyU, hUEb⟩ := hKF y.val.val y.val.property hyne
         let U' : Set K := Subtype.val ⁻¹' U
@@ -2819,7 +2837,7 @@ theorem corsonCompact_scattered_eberleinCompact [hC : CorsonCompactSpace X]
           by_contra hne
           have hgne : g y ≠ g x₀K := fun h ↦ hne (hg_inj h)
           obtain ⟨γ, hγ⟩ := Function.ne_iff.1 hgne
-          have hgy0 : g y γ ≠ 0 := by simpa [g, x₀K] using hγ
+          have hgy0 : g y γ ≠ 0 := by simpa only [ne_eq, sub_self, g, x₀K] using hγ
           obtain ⟨n, hn⟩ := exists_nat_one_div_lt (abs_pos.2 hgy0)
           have hyW : y ∈ W (γ, n) := hCsubW (γ, n) (le_of_lt hn)
           have hyU : y ∈ ⋃₀ 𝒰 := mem_sUnion.2 ⟨W (γ, n), ⟨(γ, n), rfl⟩, hyW⟩
@@ -3092,8 +3110,8 @@ private theorem compact_t2_countablyTight_exists_countable_piBase
             · simpa using h _ (Or.inl ⟨⟨β, hβ⟩, rfl⟩)
             · simpa using h _ (Or.inr ⟨⟨γ, hγ⟩, rfl⟩)
           · rintro ⟨h1, h2⟩ q (⟨⟨β, hβ⟩, rfl⟩ | ⟨⟨γ, hγ⟩, rfl⟩)
-            · simpa using h1 β hβ
-            · simpa using h2 γ hγ
+            · simpa only [Bool.false_eq_true, ↓reduceIte] using h1 β hβ
+            · simpa only [↓reduceIte] using h2 γ hγ
         obtain ⟨z, hzF, hzB⟩ := (hAB_props γm).2.2.2.2 F (hFeq.symm ▸ hprev)
         rw [hFeq] at hzF
         refine ⟨z, hzF.1, mem_iInter₂.2 fun γ hγ ↦ ?_⟩
@@ -3291,14 +3309,15 @@ private theorem regular_ccc_countablePiBase_exists_dense [RegularSpace X]
           _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le
       set 𝒱 : Set (Set X) := ⋃ p ∈ S, ℬ p
       have h𝒱card : #𝒱 ≤ 𝔠 := by
-        have hEq : 𝒱 = ⋃ p : S, ℬ p.val := by ext U; simp [𝒱]
+        have hEq : 𝒱 = ⋃ p : S, ℬ p.val := by ext U; simp only [mem_iUnion, exists_prop,
+            iUnion_coe_set, 𝒱]
         rw [hEq]
         calc
           #(⋃ p : S, ℬ p.val) ≤ Cardinal.sum (fun p : S ↦ #(ℬ p.val)) :=
             Cardinal.mk_iUnion_le_sum_mk
           _ ≤ Cardinal.sum (fun _ : S ↦ (ℵ₀ : Cardinal.{u})) :=
             Cardinal.sum_le_sum _ _ fun p ↦ Cardinal.le_aleph0_iff_set_countable.2 (hℬc p.val)
-          _ = #S * ℵ₀ := by simp
+          _ = #S * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
           _ ≤ 𝔠 * 𝔠 := mul_le_mul' hScard Cardinal.aleph0_lt_continuum.le
           _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le
       have hOpt : #(Option 𝒱) ≤ 𝔠 := by
@@ -3328,7 +3347,8 @@ private theorem regular_ccc_countablePiBase_exists_dense [RegularSpace X]
           add_le_add hScard Cardinal.mk_iUnion_le_sum_mk
         _ ≤ 𝔠 + Cardinal.sum (fun _ : ULift.{u} ℕ → Option 𝒱 ↦ (1 : Cardinal.{u})) :=
           add_le_add le_rfl (Cardinal.sum_le_sum _ _ fun _ ↦ hpick_le _)
-        _ = 𝔠 + #(ULift.{u} ℕ → Option 𝒱) := by simp
+        _ = 𝔠 + #(ULift.{u} ℕ → Option 𝒱) := by simp only [sum_const, lift_eq_id, mk_pi, mk_option,
+            prod_const, id_eq, mk_eq_aleph0, mul_one]
         _ ≤ 𝔠 + 𝔠 := add_le_add le_rfl hFun
         _ = 𝔠 := Cardinal.add_eq_self Cardinal.aleph0_lt_continuum.le
   let D : Set X := ⋃ α : OmegaOne, A α
@@ -3436,7 +3456,7 @@ private theorem regular_ccc_countablePiBase_weightAtMostContinuum [RegularSpace 
       #ℬall ≤ Cardinal.sum (fun p : D ↦ #(ℬ p.val)) := Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : D ↦ (ℵ₀ : Cardinal.{u})) :=
         Cardinal.sum_le_sum _ _ fun p ↦ Cardinal.le_aleph0_iff_set_countable.2 (hℬc p.val)
-      _ = #D * ℵ₀ := by simp
+      _ = #D * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ 𝔠 * 𝔠 := mul_le_mul' hDcard Cardinal.aleph0_lt_continuum.le
       _ = 𝔠 := Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le
   let regOpen : (ULift.{u} ℕ → Option ℬall) → Set X := fun f ↦

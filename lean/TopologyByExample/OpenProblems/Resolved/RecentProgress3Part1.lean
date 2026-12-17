@@ -122,7 +122,7 @@ theorem total_of_dense {D K : Type} [Group D] [Group K]
     have hc := R.mul_mem (R.mul_mem hmem hn) (R.inv_mem hmem)
     change (f a * n * (f a)⁻¹, q a * 1 * (q a)⁻¹) ∈ R at hc
     change (f a * n * (f a)⁻¹, (1 : H)) ∈ R
-    simpa using hc
+    simpa only [mul_one, mul_inv_cancel] using hc
   have hker (d : D) (h : f d ∈ M) : q d = 1 := by
     by_contra hne
     obtain ⟨V, W, hv, hw, hvd, hw1, hvw⟩ := t2_separation hne
@@ -197,7 +197,8 @@ private theorem from_single [DecidableEq ι] (N : Subgroup ((i : ι) → A i))
       · subst j
         simp only [Finset.mem_insert, hi, or_false, ↓reduceIte, Pi.mul_apply, Pi.mulSingle_eq_same,
             mul_one]
-      · simp [hji]
+      · simp only [Finset.mem_insert, hji, false_or, Pi.mul_apply, ne_eq, not_false_eq_true,
+          Pi.mulSingle_eq_of_ne, mul_ite, one_mul, mul_one]
   refine ⟨_, hJU ?_, hmem J⟩
   intro i hi
   simpa only [ite_eq_left (show i ∈ J from hi)] using hxJ i hi
@@ -386,7 +387,7 @@ theorem minimal_version
     surjective_id
   refine le_antisymm ?_ hle
   intro U hU
-  simpa using hi U hU
+  simpa only [MonoidHom.id_apply, image_id'] using hi U hU
 
 end
 end TopologyByExample.OpenProblems.Solutions.ClosedEmbedding
@@ -569,7 +570,8 @@ private theorem lifts : Lifts inr.range := by
     rw [hconj, hconj, rot_sq, map_mul, map_inv]
     rwa [hconj] at h'
   have hm : a ∈ N := by
-    simpa [mul_assoc] using hn.conj_mem _ (hn.conj_mem _ h u⁻¹) u⁻¹
+    simpa only [mul_assoc, inv_mul_cancel_left, inv_inv, inv_mul_cancel,
+        mul_one] using hn.conj_mem _ (hn.conj_mem _ h u⁻¹) u⁻¹
   refine ⟨m, ⟨_, rfl⟩, ?_⟩
   rw [← he, mul_inv_rev, ← mul_assoc, mul_inv_cancel, one_mul]
   exact N.inv_mem hm
@@ -705,7 +707,7 @@ public theorem op3973 :
     surjective_id
   refine le_antisymm ?_ hle
   intro U hU
-  simpa using hi U hU
+  simpa only [MonoidHom.id_apply, image_id'] using hi U hU
 
 namespace Powers
 
@@ -774,7 +776,8 @@ private theorem central_left (z : K) (hz : z ∈ Subgroup.center K) (i : I) :
   classical
   have h (y : W) : y * z i * y⁻¹ * (z i)⁻¹ ∈ (⊥ : Subgroup W) := by
     have he : y * z i = z i * y := by
-      simpa using congrFun (Subgroup.mem_center_iff.mp hz (Pi.mulSingle i y)) i
+      simpa only [Pi.mul_apply,
+          Pi.mulSingle_eq_same] using congrFun (Subgroup.mem_center_iff.mp hz (Pi.mulSingle i y)) i
     simp only [he, mul_inv_cancel_right, mul_inv_cancel, one_mem]
   obtain ⟨w, ⟨b, rfl⟩, hw⟩ := lifts ⊥ inferInstance (by simp) (z i) h
   rw [← mul_inv_eq_one.mp (Subgroup.mem_bot.mp hw)]
@@ -823,7 +826,7 @@ private theorem seq_complete (H : Type) [Group H] [TopologicalSpace H] [T2Space 
   refine mem_atTop_sets.mpr ⟨N, fun n hn ↦ ?_⟩
   have hm' : s m * ((s m)⁻¹ * s n) ∈ U :=
     @hvt (s m, (s m)⁻¹ * s n) ⟨hms, hw (hN m hm n hn).1⟩
-  simpa using hm'
+  simpa only [mem_preimage, mul_inv_cancel_left] using hm'
 
 private theorem example_group :
     ∃ (G : Subgroup K) (g : G), CountablyCompactSpace G ∧ IsMinimalGroup G ∧
@@ -1055,7 +1058,7 @@ theorem hasPDiagonal_subtype {X : Type*} [TopologicalSpace X] {Y : Set X} (hY : 
       have : (Prod.map ((↑) : Y → X) ((↑) : Y → X) p) ∈ ⋃ α, A α := by
         rw [hcov]
         exact fun h ↦ hp (Subtype.ext h)
-      simpa using this
+      simpa only [mem_iUnion] using this
 
 /-! ## The abstract recursion -/
 
@@ -1320,9 +1323,9 @@ theorem IsBig.exists_avoid [NoMaxOrder Ω] {φ : X → Ω → Bool} (hφ : Conti
     · exact hδ'.le
     · exact hδ'.le.trans (hγ.le.trans (hs α hα)))
   refine ⟨x, ⟨hx, ?_⟩, fun α hα ↦ ?_⟩
-  · simpa using hxv δ' (Finset.mem_insert_self _ _)
+  · simpa only [mem_ofPred_eq, Function.update_self] using hxv δ' (Finset.mem_insert_self _ _)
   · have hne : α ≠ δ' := (hγ.trans_le (hs α hα)).ne'
-    simpa [Function.update_of_ne hne] using hxv α (Finset.mem_insert_of_mem hα)
+    simpa only [Function.update_of_ne hne] using hxv α (Finset.mem_insert_of_mem hα)
 
 /-- **Dow and Hart's theorem, given the covering lemma.** Let `Ω` be a linear order with no
 largest element in which every countable set is bounded above. If `BigCoverProperty Ω` holds,
@@ -1837,7 +1840,9 @@ def rotations : Subgroup D where
 lie outside the chosen reflection subgroup. -/
 def group : Subgroup (ℝ → D) where
   carrier := {x | {i | x i ∉ vertex}.Countable}
-  one_mem' := by simp [vertex]
+  one_mem' := by simp only [vertex, Subgroup.mem_mk, Submonoid.mem_mk, Subsemigroup.mem_mk,
+      mem_ofPred_eq, not_or, Pi.one_apply, not_true_eq_false, false_and, ofPred_false,
+      countable_empty]
   mul_mem' {x y} hx hy := (hx.union hy).mono (by
     intro i hi
     by_contra h
@@ -2005,7 +2010,7 @@ theorem proved : NonDiscreteMinimalFieldAffineGroupIsMinimal := by
     apply Prod.ext
     · simp only [ne_eq, ei, law, one_mul]
     · exact Subtype.ext (by simp [law, ei])
-  have i0 : i 0 = 1 := by simpa using (ia 0 0).symm
+  have i0 : i 0 = 1 := by simpa only [add_zero, mul_eq_left] using (ia 0 0).symm
   have iNeg x : i (-x) = (i x)⁻¹ := by
     apply eq_inv_of_mul_eq_one_left
     rw [← ia, neg_add_cancel, i0]
@@ -2113,7 +2118,7 @@ private theorem embedding_slice (c : κ) : IsClosedEmbedding (slice c) := by
     · simpa [slice, hn] using
         (continuous_const (y := if 0 < n then (c : OnePoint κ) else ∞))
   · intro a b hab
-    simpa [slice] using congrFun hab 0
+    simpa only [slice, ↓reduceIte] using congrFun hab 0
 
 private noncomputable def relabel (a b : κ) : OnePoint κ ≃ₜ OnePoint κ := by
   classical
@@ -2534,7 +2539,8 @@ theorem wordNorm_le_list (l : List G) : wordNorm c l.prod ≤ (l.map c).sum :=
 
 /-- Length does not exceed the cost of a single letter. -/
 theorem wordNorm_le (x : G) : wordNorm c x ≤ c x := by
-  simpa using wordNorm_le_list h [x]
+  simpa only [List.prod_cons, List.prod_nil, mul_one, List.map_cons, List.map_nil, List.sum_cons,
+      List.sum_nil, add_zero] using wordNorm_le_list h [x]
 
 /-- The empty word has zero cost. -/
 theorem wordNorm_one : wordNorm c 1 = 0 :=
@@ -2560,7 +2566,7 @@ theorem wordNorm_mul (x y : G) : wordNorm c (x * y) ≤ wordNorm c x + wordNorm 
   apply le_wordNorm
   rintro k rfl
   rw [sub_le_iff_le_add, add_comm, ← List.prod_append]
-  simpa using wordNorm_le_list h (l ++ k)
+  simpa only [List.prod_append, List.map_append, List.sum_append] using wordNorm_le_list h (l ++ k)
 
 omit h in
 /-- Any strict upper bound can be attained by a representative word. -/
@@ -2665,7 +2671,7 @@ theorem value_congr (F : dual L u) {p q : Path L u} (e : p.val =ᶠ[u] q.val) :
   let o : Path L u := ⟨fun _ => 1, 1, one_pos, Eventually.of_forall fun i => by
     simpa only [L.one, one_mul] using L.nonneg i⟩
   have h := value_mul F o o o (Eventually.of_forall fun i => (one_mul _).symm)
-  have ho : value F o = 0 := by simpa using h.symm
+  have ho : value F o = 0 := by simpa only [add_eq_left] using h.symm
   rw [value_mul F q o p (e.mono fun i hi => hi.trans (mul_one _).symm), ho, add_zero]
 
 theorem value_bound (F : dual L u) (p : Path L u) : ‖value F p‖ ≤ p.radius * ‖F‖ := by
@@ -2751,7 +2757,7 @@ def pieces (V : Set G) : Set G := {x | ∃ K : Subgroup G, (K : Set G) ⊆ V ∧
 /-- The trivial subgroup contributes the identity. -/
 theorem one_mem_pieces {V : Set G} (h : (1 : G) ∈ V) : 1 ∈ pieces V := by
   refine ⟨⊥, ?_, (⊥ : Subgroup G).one_mem⟩
-  simpa using h
+  simpa only [Subgroup.coe_bot, singleton_subset_iff] using h
 
 /-- Inversion preserves the union of the subgroups inside the chosen set. -/
 theorem inv_mem_pieces {V : Set G} {x : G} : x⁻¹ ∈ pieces V ↔ x ∈ pieces V := by
@@ -2765,7 +2771,7 @@ theorem inv_mem_pieces {V : Set G} {x : G} : x⁻¹ ∈ pieces V ↔ x ∈ piece
 theorem inv_mem_words {V : Set G} {n : ℕ} {x : G} (hx : x ∈ pieces V ^ n) :
     x⁻¹ ∈ pieces V ^ n := by
   induction n generalizing x with
-  | zero => simpa using hx
+  | zero => simpa only [pow_zero, Set.mem_one, inv_eq_one] using hx
   | succ n ih =>
     rw [pow_succ] at hx
     obtain ⟨a, ha, b, hb, rfl⟩ := mem_mul.mp hx
@@ -3289,7 +3295,7 @@ theorem truncate_eq_iff {δ : OmegaOne} {x y : OmegaOne → Bool} :
   constructor
   · intro h γ hγ
     have := congrFun h γ
-    simpa [truncate, hγ] using this
+    simpa only [truncate, hγ, ↓reduceIte] using this
   · intro h
     funext γ
     by_cases hγ : δ ≤ γ <;> simp [truncate, hγ, h]
@@ -3869,7 +3875,8 @@ private lemma affine_center (x : Aff V) (hc : ∀ g, g * x = x * g) : x = 1 := b
     simpa only [v_mul, Units.val_one, one_apply_eq_self, add_comm v x.v] using h.symm
   have hx := congrArg Aff.v (hc ⟨0, -1⟩)
   apply aff_ext
-  · have h : -x.v = x.v := by simpa using hx
+  · have h : -x.v = x.v := by simpa only [v_mul, Units.val_neg, Units.val_one, neg_apply,
+      one_apply_eq_self, zero_add, map_zero, add_zero] using hx
     apply (smul_eq_zero_iff_right (by norm_num : (2 : ℝ) ≠ 0)).mp
     rw [two_smul]
     exact (congrArg (· + x.v) h.symm).trans (neg_add_cancel _)
@@ -3891,7 +3898,9 @@ private lemma bad_rotations
   refine ⟨rot e, ⟨e, rfl⟩, ?_, ?_⟩
   · intro g hg
     apply aff_ext
-    · simp [hs g.v (Finset.mem_image_of_mem _ hg)]
+    · simp only [v_mul, rot_v, map_zero, add_zero, rot_T, ContinuousLinearEquiv.coe_coe,
+        LinearIsometryEquiv.coe_toContinuousLinearEquiv, hs g.v (Finset.mem_image_of_mem _ hg),
+        zero_add]
     · apply Units.ext
       ext v
       exact (ht g.T.val (Finset.mem_image_of_mem _ hg) v).symm
@@ -4161,7 +4170,7 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp3286
 private theorem zero_basis (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     [TopologicalSpace K] [OrderTopology K] :
     (𝓝 (0 : K)).HasBasis (fun r : K ↦ 0 < r) (fun r ↦ {x : K | |x| < r}) := by
-  simpa using nhds_basis_abs_sub_lt (0 : K)
+  simpa only [sub_zero] using nhds_basis_abs_sub_lt (0 : K)
 
 private theorem continuous_coordinates {K V : Type} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [TopologicalSpace K] [OrderTopology K] [AddCommGroup V]

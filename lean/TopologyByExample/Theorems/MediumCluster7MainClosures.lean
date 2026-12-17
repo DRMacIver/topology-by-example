@@ -287,8 +287,8 @@ theorem openNat_coherentSpace [CoherentSpace B] : CoherentSpace (OpenNatExtensio
           OpenNatExtension.upTo (min n₁ n₂) := by
         ext z
         rcases z with b | k
-        · change (True ∧ True) ↔ True; simp
-        · change (k ≤ n₁ ∧ k ≤ n₂) ↔ k ≤ min n₁ n₂; simp [le_min_iff]
+        · change (True ∧ True) ↔ True; simp only [and_self]
+        · change (k ≤ n₁ ∧ k ≤ n₂) ↔ k ≤ min n₁ n₂; simp only [le_min_iff]
       rw [heq]
       exact openNat_isCompact_upTo (min n₁ n₂)
     · have heq : OpenNatExtension.upTo (B := B) n₁ ∩ K₂ = K₂ :=
@@ -589,7 +589,8 @@ theorem cardinal_le_two_pow_continuum :
   have hK : #KhalimskyOmegaOne ≤ 𝔠 := by
     have hinj : Function.Injective KhalimskyOmegaOne.toVal := fun _ _ h ↦ KhalimskyOmegaOne.ext h
     calc #KhalimskyOmegaOne ≤ #(WithTop OmegaOne) := Cardinal.mk_le_of_injective hinj
-      _ = #OmegaOne + 1 := by simp [WithTop, Cardinal.mk_option]
+      _ = #OmegaOne + 1 := by simp only [WithTop, Cardinal.mk_option, Cardinal.aleph0_le_mk,
+          Cardinal.add_one_of_aleph0_le]
       _ ≤ 𝔠 + 1 := by
         gcongr
         rw [omegaOne_cardinal_eq]
@@ -752,10 +753,11 @@ theorem not_countablyTightSpace :
   have hV : IsOpen V := by
     rw [OnePoint.isOpen_iff_of_mem (fun _ h ↦ (OnePoint.infty_ne_coe _ h).elim)]
     have heq : ((((↑) : OmegaOne → OnePoint OmegaOne) ⁻¹' V)ᶜ) = Iic β := by
-      ext α; simp [V, not_lt]
+      ext α; simp only [preimage_ofPred_eq, OnePoint.some_eq_iff, forall_eq', mem_compl_iff,
+          mem_ofPred_eq, not_lt, mem_Iic, V]
     rw [heq]
     have hIic : IsCompact (Iic β) := by
-      have : Iic β = Icc (⊥ : OmegaOne) β := by ext x; simp
+      have : Iic β = Icc (⊥ : OmegaOne) β := by ext x; simp only [mem_Iic, Icc_bot]
       rw [this]
       exact isCompact_Icc
     exact ⟨isClosed_Iic, hIic⟩
@@ -978,7 +980,7 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace X := by
     ext ⟨z, hz⟩
     simp only [mem_preimage, mem_Iic, mem_singleton_iff, Subtype.mk.injEq]
     rcases hz with rfl | rfl | rfl
-    · simp
+    · simp only [Std.le_refl]
     · constructor
       · rintro (⟨h1, _⟩ | ⟨h1, _⟩) <;> (dsimp [a, b] at h1; omega)
       · intro heq; have := congrArg X.n heq; dsimp [a, b] at this; omega
@@ -996,7 +998,7 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace X := by
         · dsimp [a, b] at h1; omega
         · dsimp [a, b] at h2; unfold cost at h2; norm_num at h2
       · intro heq; have := congrArg X.n heq; dsimp [a, b] at this; omega
-    · simp
+    · simp only [Std.le_refl]
     · constructor
       · rintro (⟨h1, _⟩ | ⟨h1, _⟩) <;> (dsimp [b, c] at h1; omega)
       · intro heq; have := congrArg X.n heq; dsimp [b, c] at this; omega
@@ -1235,10 +1237,11 @@ private theorem deletedTychonoffPlank_not_countablyTightSpace :
   have hV : IsOpen V := by
     rw [OnePoint.isOpen_iff_of_mem (fun _ h ↦ (OnePoint.infty_ne_coe _ h).elim)]
     have heq : ((((↑) : OmegaOne → OnePoint OmegaOne) ⁻¹' V)ᶜ) = Iic β := by
-      ext α; simp [V, not_lt]
+      ext α; simp only [preimage_ofPred_eq, OnePoint.some_eq_iff, forall_eq', mem_compl_iff,
+          mem_ofPred_eq, not_lt, mem_Iic, V]
     rw [heq]
     have hIic : IsCompact (Iic β) := by
-      have : Iic β = Icc (⊥ : OmegaOne) β := by ext x; simp
+      have : Iic β = Icc (⊥ : OmegaOne) β := by ext x; simp only [mem_Iic, Icc_bot]
       rw [this]
       exact isCompact_Icc
     exact ⟨isClosed_Iic, hIic⟩
@@ -1403,7 +1406,7 @@ private theorem completeBernstein_not_pseudocompactSpace {X : Type} [Topological
     have hm_sub : IsMeagre {q : ℝ × ℝ | 2 < q.1} := hm_img.mono hall
     have hne_res : ({q : ℝ × ℝ | 2 < q.1} ∩ ({q : ℝ × ℝ | 2 < q.1})ᶜ).Nonempty :=
       (dense_of_mem_residual hm_sub).inter_open_nonempty _ hopen hne'
-    simp at hne_res
+    simp only [inf_compl_self, bot_eq_empty, Set.not_nonempty_empty] at hne_res
   obtain ⟨q, hq2, hqB⟩ := hq_exists
   -- For `w : OpenB`, `w.val.val ≠ q`, so `dist w.val.val q > 0`.
   -- Choose `r = 1/2`: every `w` with `dist w q ≤ 1/2` has `w.1 > 3/2`, while `p₀.1 = 0, p₁.1 = 1`.
@@ -1435,7 +1438,7 @@ private theorem completeBernstein_not_pseudocompactSpace {X : Type} [Topological
             (fun s : OpenB ↦ max (1 / dist s.val.val q - 2) 0) ⁻¹' U := by
           ext s
           change (if e0 = e0 then max (1 / dist s.val.val q - 2) 0 else 0) ∈ U ↔ _
-          simp
+          simp only [↓reduceIte, ne_eq, one_div, mem_preimage]
         rw [hpre]
         exact hUo.preimage hcont_e
       · have hpre : edgePt e ⁻¹' (g ⁻¹' U) = if (0 : ℝ) ∈ U then univ else ∅ := by
@@ -1487,13 +1490,13 @@ private theorem completeBernstein_not_pseudocompactSpace {X : Type} [Topological
         change g (edgePt ⟨(u, v), huv⟩ s) ∈ U
         have hne_e : (⟨(u, v), huv⟩ : Edge X) ≠ e0 := fun heq ↦
           hv (congrArg (fun e : Edge X ↦ e.val.2) heq)
-        simp [g, edgePt, hne_e, h0U]
+        simp only [ne_eq, one_div, edgePt, hne_e, ↓reduceIte, h0U, g]
       · refine ⟨({x₀}ᶜ : Set X), isClosed_singleton.isOpen_compl,
           by simp [hx0], fun u _ ↦ h0U, fun u hu v _ huv s ↦ ?_⟩
         change g (edgePt ⟨(u, v), huv⟩ s) ∈ U
         have hne_e : (⟨(u, v), huv⟩ : Edge X) ≠ e0 := fun heq ↦
           hu (congrArg (fun e : Edge X ↦ e.val.1) heq)
-        simp [g, edgePt, hne_e, h0U]
+        simp only [ne_eq, one_div, edgePt, hne_e, ↓reduceIte, h0U, g]
   obtain ⟨⟨M, hM⟩, -⟩ := hpc.bddAbove_and_bddBelow_range ⟨g, hg_cont⟩
   let r : ℝ := min (1 / (max M 0 + 3)) (1 / 2)
   have hrpos : 0 < r := lt_min (by positivity) (by norm_num)
@@ -1569,7 +1572,8 @@ private theorem completeBernstein_not_secondCategory {X : Type} [TopologicalSpac
     have hopen : IsOpenEmbedding (Subtype.val : OpenB → Bernstein) := by
       have ho : IsOpen {w : Bernstein | w ≠ p₀ ∧ w ≠ p₁} := by
         have heq : {w : Bernstein | w ≠ p₀ ∧ w ≠ p₁} = ({p₀} ∪ {p₁} : Set Bernstein)ᶜ := by
-          ext w; simp [not_or, and_comm]
+          ext w; simp only [ne_eq, mem_ofPred_eq, union_singleton, mem_compl_iff, mem_insert_iff,
+              mem_singleton_iff, not_or, and_comm]
         rw [heq]
         exact ((isClosed_singleton (x := p₀)).union (isClosed_singleton (x := p₁))).isOpen_compl
       exact ho.isOpenEmbedding_subtypeVal
@@ -1923,8 +1927,8 @@ private theorem card_node_depth_le (n : ℕ) :
       | base u₁ =>
         cases w₂ with
         | base u₂ => cases u₁; cases u₂; rfl
-        | child _ _ _ => simp [Node.depth] at h₂
-      | child _ _ _ => simp [Node.depth] at h₁
+        | child _ _ _ => simp only [Node.depth, Nat.add_eq_zero_iff, one_ne_zero, and_false] at h₂
+      | child _ _ _ => simp only [Node.depth, Nat.add_eq_zero_iff, one_ne_zero, and_false] at h₁
     exact (Cardinal.mk_le_aleph0 (α := {w : Node PUnit // w.depth = 0})).trans
       Cardinal.aleph0_le_continuum
   | succ n ih =>
@@ -1935,10 +1939,12 @@ private theorem card_node_depth_le (n : ℕ) :
     have hf : Function.Injective f := by
       rintro ⟨w₁, h₁⟩ ⟨w₂, h₂⟩ heq
       cases w₁ with
-      | base _ => simp [Node.depth] at h₁
+      | base _ => simp only [Node.depth, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+          and_false] at h₁
       | child p₁ k₁ y₁ =>
         cases w₂ with
-        | base _ => simp [Node.depth] at h₂
+        | base _ => simp only [Node.depth, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+            and_false] at h₂
         | child p₂ k₂ y₂ =>
           simp only [f, Prod.mk.injEq, Subtype.mk.injEq] at heq
           rcases heq with ⟨rfl, rfl, rfl⟩
@@ -2055,20 +2061,22 @@ theorem not_ccc :
       intro hK
       exact OnePoint.coe_ne_infty (Order.succ α) hK
     have hslot0 : TychonoffCorkscrew.gluing.slot 0 (pt α) = 0 := by
-      simp [DoubleJones.Data.slot, hnotH, hnotK]
+      simp only [DoubleJones.Data.slot, hnotH, ↓reduceIte, hnotK]
     rw [isOpen_coinduced]
     have hpre : TychonoffCorkscrew.gluing.quotient ⁻¹' W α = {.layer 0 (pt α)} := by
       ext r
       cases r with
-      | neg => simp [W, DoubleJones.Data.quotient, DoubleJones.Data.chart]
-      | pos => simp [W, DoubleJones.Data.quotient, DoubleJones.Data.chart]
+      | neg => simp only [DoubleJones.Data.chart, mem_preimage, DoubleJones.Data.quotient,
+          mem_singleton_iff, reduceCtorEq, W]
+      | pos => simp only [DoubleJones.Data.chart, mem_preimage, DoubleJones.Data.quotient,
+          mem_singleton_iff, reduceCtorEq, W]
       | layer n y =>
         simp only [mem_preimage, mem_singleton_iff, W, DoubleJones.Data.quotient,
           DoubleJones.Data.chart, DoubleJones.Space.point.injEq]
         constructor
         · rintro ⟨hslot, rfl⟩
           have hn : TychonoffCorkscrew.gluing.slot n (pt α) = n := by
-            simp [DoubleJones.Data.slot, hnotH, hnotK]
+            simp only [DoubleJones.Data.slot, hnotH, ↓reduceIte, hnotK]
           rw [hn, hslot0] at hslot
           rw [hslot]
         · intro h; cases h; exact ⟨rfl, rfl⟩
@@ -2077,11 +2085,12 @@ theorem not_ccc :
     by_cases hn : n = 0
     · subst hn
       have hpre0 : DoubleJones.Raw.layer (0 : ℤ) ⁻¹' ({.layer 0 (pt α)} : Set _) = {pt α} := by
-        ext y; simp
+        ext y; simp only [mem_preimage, mem_singleton_iff, DoubleJones.Raw.layer.injEq, true_and]
       rw [hpre0]
       exact hpt_open α
     · have hpre0 : DoubleJones.Raw.layer n ⁻¹' ({.layer 0 (pt α)} : Set _) = ∅ := by
-        ext y; simp [hn]
+        ext y; simp only [mem_preimage, mem_singleton_iff, DoubleJones.Raw.layer.injEq, hn,
+            false_and, mem_empty_iff_false]
       rw [hpre0]
       exact isOpen_empty
   let U (α : OmegaOne) : Set TopologyByExample.CorkscrewDispersionTreeUnit :=
@@ -2106,7 +2115,7 @@ theorem not_ccc :
       (Node.child (Node.base PUnit.unit) (TychonoffCorkscrew.gluing.slot 0 (pt α)) (pt α)) =
         some (k, y) ∧ DoubleJones.Space.point k y ∈ W α
     refine ⟨TychonoffCorkscrew.gluing.slot 0 (pt α), pt α, ?_, rfl⟩
-    simp [CorkscrewDispersionTree.childStep]
+    simp only [CorkscrewDispersionTree.childStep, ↓reduceIte]
   have hU_disj : Pairwise fun α β : OmegaOne ↦ Disjoint (U α) (U β) := by
     intro α β hne
     rw [Set.disjoint_left]
@@ -2217,16 +2226,17 @@ theorem not_secondCategory :
       y' = y₀ := by
     have hnode : Node.child p' (TychonoffCorkscrew.gluing.slot n y') y' =
         Node.child w (TychonoffCorkscrew.gluing.slot m y₀) y₀ := by
-      simpa [bandMap, copy, DoubleJones.Data.quotient, DoubleJones.Data.chart] using heq
+      simpa only [Node.child.injEq, bandMap, copy, DoubleJones.Data.chart,
+          DoubleJones.Data.quotient, CorkscrewDispersionTree.node.injEq] using heq
     exact ⟨(Node.child.inj hnode).2.1, (Node.child.inj hnode).2.2⟩
   have hnotH : y₀ ∉ TychonoffCorkscrew.gluing.H := fun hH ↦
     OnePoint.coe_ne_infty (0 : ℕ) hH
   have hnotK : y₀ ∉ TychonoffCorkscrew.gluing.K := fun hK ↦
     OnePoint.coe_ne_infty (⊥ : OmegaOne) hK
   have hsm : TychonoffCorkscrew.gluing.slot m y₀ = m := by
-    simp [DoubleJones.Data.slot, hnotH, hnotK]
+    simp only [DoubleJones.Data.slot, hnotH, ↓reduceIte, hnotK]
   have hsn : TychonoffCorkscrew.gluing.slot n y₀ = n := by
-    simp [DoubleJones.Data.slot, hnotH, hnotK]
+    simp only [DoubleJones.Data.slot, hnotH, ↓reduceIte, hnotK]
   have hmn : m ≤ n - 2 := min_le_right _ _
   rw [hslot_eq.2, hsn, hsm] at hslot_eq
   omega
@@ -2518,7 +2528,8 @@ theorem secondCategory : ¬IsMeagre (univ : Set TopologyByExample.KnasterOmegaOn
   have hK : BaireSpace K := KnasterKuratowskiFan.baireSpace
   have hopen : IsOpen ({z : K | z ≠ kApex ∧ z ≠ kBase} : Set K) := by
     have heq : {z : K | z ≠ kApex ∧ z ≠ kBase} = ({kApex} ∪ {kBase} : Set K)ᶜ := by
-      ext z; simp [not_or, and_comm]
+      ext z; simp only [ne_eq, mem_ofPred_eq, union_singleton, mem_compl_iff, mem_insert_iff,
+          mem_singleton_iff, not_or, and_comm]
     rw [heq]
     exact ((isClosed_singleton (x := kApex)).union (isClosed_singleton (x := kBase))).isOpen_compl
   have : BaireSpace KInner := hopen.baireSpace
@@ -2570,7 +2581,7 @@ theorem not_seqCompactSpace : ¬SeqCompactSpace TopologyByExample.KnasterOmegaOn
       have h1 : Tendsto (fun n : ℕ ↦ ((φ n : ℝ) + 10)) atTop atTop :=
         (tendsto_natCast_atTop_atTop.comp hφ.tendsto_atTop).atTop_add tendsto_const_nhds
       exact (tendsto_inv_atTop_zero.comp h1).congr fun n ↦ (one_div _).symm
-    simpa using tendsto_const_nhds.add h0
+    simpa only [one_div, add_zero] using tendsto_const_nhds.add h0
   cases x with
   | apex =>
     -- `y` coordinate of `kApex` is `1/2`, while `y` of `z n` is `< 1/2 - 1/40`, so `dist ≥ 1/40`.
@@ -2623,7 +2634,8 @@ theorem not_seqCompactSpace : ¬SeqCompactSpace TopologyByExample.KnasterOmegaOn
       have h1' : Tendsto (Prod.fst ∘ fun n ↦ (z (φ n)).val.val) atTop
           (𝓝 ((1 - 2 * (Real.sqrt 2 / 4)) * KnasterKuratowski.someEndpoint +
             2 * (Real.sqrt 2 / 4) * (1 / 2))) := h1.congr fun n ↦ by
-        simp [Function.comp_apply, z, param, KnasterKuratowski.toFan, KnasterKuratowski.legPoint]
+        simp only [one_div, KnasterKuratowski.toFan, KnasterKuratowski.legPoint,
+            Function.comp_apply, param, z]
         ring
       exact tendsto_nhds_unique (continuous_fst.tendsto w.val.val |>.comp hconv_plane) h1'
     have hw_range : w.val ∈ range KnasterKuratowski.toFan := by
@@ -2632,7 +2644,7 @@ theorem not_seqCompactSpace : ¬SeqCompactSpace TopologyByExample.KnasterOmegaOn
     obtain ⟨p, hp⟩ := hw_range
     have hp2 : p.val.2 = Real.sqrt 2 / 4 := by
       have := congrArg (fun u : K ↦ u.val.2) hp
-      simpa [KnasterKuratowski.toFan, KnasterKuratowski.legPoint] using this.trans hw2
+      simpa only [KnasterKuratowski.toFan, KnasterKuratowski.legPoint] using this.trans hw2
     have hp1 : p.val.1 = KnasterKuratowski.someEndpoint := by
       have := congrArg (fun u : K ↦ u.val.1) hp
       have hsq2 : Real.sqrt 2 < 2 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
@@ -2720,9 +2732,9 @@ private theorem isOpen_posTail_doubleJones {Y : Type*} [TopologicalSpace Y]
           ext y
           simp only [mem_ofPred_eq, mem_compl_iff, DoubleJones.Data.slot]
           split_ifs with hH hK
-          · simp [hH]
-          · simp [hH]
-          · simp [hH]
+          · simp only [Int.reduceDiv, Nat.not_ofNat_le_one, hH, not_true_eq_false]
+          · simp only [Int.reduceAdd, Int.reduceDiv, Std.le_refl, hH, not_false_eq_true]
+          · simp only [Int.reduceLE, hH, not_false_eq_true]
         rw [heq]; exact d.closedH.isOpen_compl
       · by_cases h2 : n = 2
         · subst h2
@@ -2730,9 +2742,11 @@ private theorem isOpen_posTail_doubleJones {Y : Type*} [TopologicalSpace Y]
             ext y
             simp only [mem_ofPred_eq, mem_compl_iff, mem_union, not_or, DoubleJones.Data.slot]
             split_ifs with hH hK
-            · simp [hH]
-            · simp [hH, hK]
-            · simp [hH, hK]
+            · simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, EuclideanDomain.div_self,
+                Nat.not_ofNat_le_one, hH, not_true_eq_false, false_and]
+            · simp only [Int.reduceAdd, Int.reduceDiv, Nat.not_ofNat_le_one, hH, not_false_eq_true,
+                hK, not_true_eq_false, and_false]
+            · simp only [Std.le_refl, hH, not_false_eq_true, hK, and_self]
           rw [heq]; exact (d.closedH.union d.closedK).isOpen_compl
         · have heq : {y : Y | 2 ≤ d.slot n y} = ∅ := by
             ext y
@@ -2769,8 +2783,9 @@ private theorem isOpen_negTail_doubleJones {Y : Type*} [TopologicalSpace Y]
           simp only [mem_ofPred_eq, mem_compl_iff, DoubleJones.Data.slot]
           split_ifs with hH hK
           · exact iff_of_true (by omega) (Set.disjoint_left.mp d.disjoint hH)
-          · simp [hK]
-          · simp [hK]
+          · simp only [Int.reduceNeg, Int.reduceAdd, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+              Int.neg_ediv_self, neg_le_neg_iff, Nat.not_ofNat_le_one, hK, not_true_eq_false]
+          · simp only [Int.reduceNeg, neg_le_neg_iff, Int.reduceLE, hK, not_false_eq_true]
         rw [heq]; exact d.closedK.isOpen_compl
       · by_cases h2 : n = -2
         · subst h2
@@ -2778,9 +2793,12 @@ private theorem isOpen_negTail_doubleJones {Y : Type*} [TopologicalSpace Y]
             ext y
             simp only [mem_ofPred_eq, mem_compl_iff, mem_union, not_or, DoubleJones.Data.slot]
             split_ifs with hH hK
-            · simp [hH]
-            · simp [hH, hK]
-            · simp [hH, hK]
+            · simp only [Int.reduceNeg, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+                Int.neg_ediv_self, neg_le_neg_iff, Nat.not_ofNat_le_one, hH, not_true_eq_false,
+                false_and]
+            · simp only [Int.reduceNeg, Int.reduceAdd, Int.reduceDiv, neg_le_neg_iff,
+                Nat.not_ofNat_le_one, hH, not_false_eq_true, hK, not_true_eq_false, and_false]
+            · simp only [Int.reduceNeg, Std.le_refl, hH, not_false_eq_true, hK, and_self]
           rw [heq]; exact (d.closedH.union d.closedK).isOpen_compl
         · have heq : {y : Y | d.slot n y ≤ -2} = ∅ := by
             ext y
@@ -2957,7 +2975,7 @@ theorem not_countablyParacompactSpace :
     (closedEmbedding_chart (attach := pairs) 0 0).countablyParacompactSpace
   have : SeparableSpace Level := separableSpace_level
   let A : Set Level := range axis
-  have hAc : IsClosed A := by simpa [A, image_univ] using isClosed_axis_image univ
+  have hAc : IsClosed A := by simpa only [image_univ] using isClosed_axis_image univ
   have hAd : DiscreteTopology A := by
     rw [discreteTopology_iff_isOpen_singleton]
     rintro ⟨p, x, rfl⟩
@@ -2986,7 +3004,7 @@ theorem not_metacompactSpace :
     (closedEmbedding_chart (attach := pairs) 0 0).metacompactSpace
   have : SeparableSpace Level := separableSpace_level
   let A : Set Level := range axis
-  have hAc : IsClosed A := by simpa [A, image_univ] using isClosed_axis_image univ
+  have hAc : IsClosed A := by simpa only [image_univ] using isClosed_axis_image univ
   have hAd : DiscreteTopology A := by
     rw [discreteTopology_iff_isOpen_singleton]
     rintro ⟨p, x, rfl⟩
@@ -3036,12 +3054,12 @@ theorem not_hasCountableDispersionSet :
 private theorem level_snd_eq_zero_of_mem_H {y : Level} (hH : y ∈ gluing.H) :
     (toPlane y).2 = 0 := by
   obtain ⟨x, -, rfl⟩ := hH
-  simp
+  simp only [BernsteinTPDCorkscrew.toPlane_axis]
 
 private theorem level_snd_eq_zero_of_mem_K {y : Level} (hK : y ∈ gluing.K) :
     (toPlane y).2 = 0 := by
   obtain ⟨x, -, rfl⟩ := hK
-  simp
+  simp only [BernsteinTPDCorkscrew.toPlane_axis]
 
 theorem not_secondCategory :
     ¬¬IsMeagre (univ : Set TopologyByExample.HewittBernsteinTPD.Space) := by
@@ -3166,7 +3184,7 @@ theorem not_ccc :
   have hU_mem (r : ℝ) :
       (⟨⟨r, 0, baseLevel⟩⟩ : TopologyByExample.HewittBernsteinTPD.Space) ∈ U r := by
     refine mem_iUnion.mpr ⟨0, rfl, rfl, ?_⟩
-    simp [B₀, toPlane_baseLevel]
+    simp only [one_div, mem_ofPred_eq, toPlane_baseLevel, dist_self, inv_pos, Nat.ofNat_pos, B₀]
   have hU_open (r : ℝ) : IsOpen (U r) := by
     rw [TopologyByExample.HewittBernsteinTPD.isOpen_iff]
     intro j
@@ -3216,10 +3234,10 @@ theorem not_ccc :
             · exact ih hk'
             · left; right
               have hp1' : ⟨(pairs j).1⟩ ∈ U r := mem_iUnion.mpr ⟨k, hp1⟩
-              simp [hp1', hm2]
+              simp only [hp1', ↓reduceIte, mem_ofPred_eq, hm2]
             · right
               have hp2' : ⟨(pairs j).2⟩ ∈ U r := mem_iUnion.mpr ⟨k, hp2⟩
-              simp [hp2', hm2]
+              simp only [hp2', ↓reduceIte, Int.reduceNeg, mem_ofPred_eq, hm2]
         · rintro ((h1 | h2) | h3)
           · split_ifs at h1 with hj
             · exact mem_iUnion.mpr ⟨0, hj, h1.1, h1.2⟩
@@ -3303,7 +3321,7 @@ theorem not_frechetUrysohnSpace :
       have hmem := hN ((n : ℤ) + 1) h1 baseLevel
       change copy pairs i₀ (gluing.chart ((n : ℤ) + 1) baseLevel) ∈ U at hmem
       have heq : copy pairs i₀ (gluing.chart ((n : ℤ) + 1) baseLevel) = x n := by
-        simp [copy, DoubleJones.Data.chart, hslot_base, x]
+        simp only [copy, DoubleJones.Data.chart, hslot_base, x]
       exact heq ▸ hmem
     have h1 : IsOpen (gluing.quotient ⁻¹' (copy pairs (idx n) ⁻¹' U)) :=
       isOpen_coinduced.mp
@@ -3319,7 +3337,7 @@ theorem not_frechetUrysohnSpace :
       have hmem := hM ((m : ℤ) + 1) h2 baseLevel
       change copy pairs (idx n) (gluing.chart ((m : ℤ) + 1) baseLevel) ∈ U at hmem
       have heq : copy pairs (idx n) (gluing.chart ((m : ℤ) + 1) baseLevel) = y n m := by
-        simp [copy, DoubleJones.Data.chart, hslot_base, y]
+        simp only [copy, DoubleJones.Data.chart, hslot_base, y]
       exact heq ▸ hmem
     exact ⟨y n m, hymU, n, m, rfl⟩
   obtain ⟨u, huA, hutend⟩ := hfu.closure_subset_seqClosure A hx₀_mem
@@ -3384,7 +3402,7 @@ theorem not_frechetUrysohnSpace :
       exact hx_ne j (this.symm.trans ht)
     · have hlevel :=
         congrArg (fun z : TopologyByExample.HewittBernsteinTPD.Space ↦ z.toPoint.level) ht
-      simp [copy, DoubleJones.Data.chart, hslot_base, x₀] at hlevel
+      simp only [copy, DoubleJones.Data.chart, hslot_base, x₀] at hlevel
       omega
   · push Not at hbdd
     have hnext (k : ℕ) : ∃ k' : ℕ, k < k' ∧ fn k < fn k' := by
@@ -3558,7 +3576,7 @@ theorem not_metacompactSpace :
   have : MetacompactSpace Niemytzki := closedEmbedding_niemytzki.metacompactSpace
   let A : Set Niemytzki := range Niemytzki.axisPt
   have hAc : IsClosed A := by
-    simpa [A, image_univ] using BernsteinNiemytzkiCorkscrew.isClosed_axisPt_image univ
+    simpa only [image_univ] using BernsteinNiemytzkiCorkscrew.isClosed_axisPt_image univ
   have hAd : DiscreteTopology A := by
     rw [discreteTopology_iff_isOpen_singleton]
     rintro ⟨p, x, rfl⟩
@@ -3656,18 +3674,18 @@ theorem not_hasCountableDispersionSet :
   have h2 := (closedEmbedding_bandMap 0).injective h1
   have h3 : Niemytzki.axisPt 0 = Niemytzki.axisPt 1 := by
     have := congrArg Sigma.snd h2
-    simpa using this
+    simpa only using this
   exact zero_ne_one (BernsteinNiemytzkiCorkscrew.axisPt_injective h3)
 
 private theorem niemytzki_snd_eq_zero_of_mem_H {y : Niemytzki} (hH : y ∈ gluing.H) :
     y.toPlane.2 = 0 := by
   obtain ⟨x, -, rfl⟩ := hH
-  simp
+  simp only [Niemytzki.toPlane_axisPt]
 
 private theorem niemytzki_snd_eq_zero_of_mem_K {y : Niemytzki} (hK : y ∈ gluing.K) :
     y.toPlane.2 = 0 := by
   obtain ⟨x, -, rfl⟩ := hK
-  simp
+  simp only [Niemytzki.toPlane_axisPt]
 
 theorem not_secondCategory :
     ¬¬IsMeagre (univ : Set TopologyByExample.HewittStarIndiscreteTail) := by
@@ -3903,7 +3921,7 @@ theorem not_ccc :
     rw [HewittBaseCondensation.isOpen_iff]
     refine ⟨?_, fun j ↦ ?_⟩
     · have hpre : base starAttach ⁻¹' V r = ∅ := by
-        ext t; simp [hV_noBase r t]
+        ext t; simp only [mem_preimage, hV_noBase r t, mem_empty_iff_false]
       rw [hpre]; exact isOpen_empty
     · classical
       let S₁ : Set BernsteinNiemytzkiCorkscrew.Space :=
@@ -3923,7 +3941,7 @@ theorem not_ccc :
           simp only [mem_preimage, mem_union, S₁, S₂]
           change anchorPt ∈ V r ↔ _
           have hna : anchorPt ∉ V r := hV_noBase r 1
-          simp [hna]
+          simp only [hna, mem_ite_empty_right, mem_ofPred_eq, and_false, or_self]
         | pos =>
           simp only [mem_preimage, mem_union, S₁, S₂]
           change ⟨(starAttach j).1⟩ ∈ V r ↔ _
@@ -3937,13 +3955,13 @@ theorem not_ccc :
             induction k with
             | zero =>
               rcases hk with ⟨hj, hm, hy⟩
-              left; simp [hj, hm, hy]
+              left; simp only [hj, ↓reduceIte, hm, mem_ofPred_eq, hy, and_self]
             | succ k ih =>
               rcases hk with hk' | ⟨hm2, hp1⟩
               · exact ih hk'
               · right
                 have hp1' : ⟨(starAttach j).1⟩ ∈ V r := mem_iUnion.mpr ⟨k, hp1⟩
-                simp [hp1', hm2]
+                simp only [hp1', ↓reduceIte, mem_ofPred_eq, hm2]
           · rintro (h1 | h2)
             · split_ifs at h1 with hj
               · exact mem_iUnion.mpr ⟨0, hj, h1.1, h1.2⟩
@@ -3967,7 +3985,7 @@ theorem not_ccc :
     refine mem_iUnion.mpr ⟨0, rfl, rfl, ?_⟩
     have hp2 : p₂.toPlane = (0, 2) :=
       Niemytzki.toPlane_ofPlane (show (0 : ℝ) ≤ (0, 2).2 by norm_num)
-    simp [B₀, hp2]
+    simp only [one_div, mem_ofPred_eq, hp2, dist_self, inv_pos, Nat.ofNat_pos, B₀]
   have hU_disj : Pairwise fun r s : ℝ ↦ Disjoint (U r) (U s) := fun r s hrs ↦
     (hV_disj hrs).preimage proj
   have hU_inj : Function.Injective U := fun r s heq ↦ by
@@ -4163,7 +4181,7 @@ theorem not_frechetUrysohnSpace :
     change copy starAttach (idx n) (gluing.chart ((m : ℤ) + 1) p₂) ∈ V at hmem
     have heq : copy starAttach (idx n) (gluing.chart ((m : ℤ) + 1) p₂) =
         ⟨.cork (idx n) ((m : ℤ) + 1) p₂⟩ := by
-      simp [copy, DoubleJones.Data.chart, hslot_p2]
+      simp only [copy, DoubleJones.Data.chart, hslot_p2]
     refine ⟨y n m, ?_, n, m, rfl⟩
     change proj (y n m) ∈ V
     dsimp [y, proj]

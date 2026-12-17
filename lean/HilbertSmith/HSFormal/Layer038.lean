@@ -82,21 +82,23 @@ variable {C C' D D' E : BasedComplex} {N N' M : ℕ}
 
 theorem HtpyEquiv.trans_homInv_h (e : HtpyEquiv C D) (e' : HtpyEquiv D D') :
     (e.trans e').homInv.h = e.inv.f * (e'.homInv.h * e.hom.f) + e.homInv.h := by
-  simp [HtpyEquiv.trans]
+  simp only [trans, Htpy.trans_h, Htpy.congr_h, Htpy.compLeft_h, Htpy.compRight_h]
 
 theorem HtpyEquiv.trans_invHom_h (e : HtpyEquiv C D) (e' : HtpyEquiv D D') :
     (e.trans e').invHom.h = e'.hom.f * (e.invHom.h * e'.inv.f) + e'.invHom.h := by
-  simp [HtpyEquiv.trans]
+  simp only [trans, Htpy.trans_h, Htpy.congr_h, Htpy.compLeft_h, Htpy.compRight_h]
 
 theorem HtpyEquiv.tensor_homInv_h (e : HtpyEquiv C C') (e' : HtpyEquiv D D') :
     (e.tensor e').homInv.h =
       e.homInv.h ⊗ₖ (e'.inv.f * e'.hom.f) + C.sgn ⊗ₖ e'.homInv.h := by
-  simp [HtpyEquiv.tensor]
+  simp only [tensor, Htpy.congr_h, Htpy.trans_h, Htpy.tensorRight_h, Hom.comp_f, Htpy.tensorLeft_h,
+      Hom.id_f, one_mul]
 
 theorem HtpyEquiv.tensor_invHom_h (e : HtpyEquiv C C') (e' : HtpyEquiv D D') :
     (e.tensor e').invHom.h =
       e.invHom.h ⊗ₖ (e'.hom.f * e'.inv.f) + C'.sgn ⊗ₖ e'.invHom.h := by
-  simp [HtpyEquiv.tensor]
+  simp only [tensor, Htpy.congr_h, Htpy.trans_h, Htpy.tensorRight_h, Hom.comp_f, Htpy.tensorLeft_h,
+      Hom.id_f, one_mul]
 
 /-! ### Iterated tensor products -/
 
@@ -118,13 +120,14 @@ theorem DimLE.prod : (n : ℕ) → {C : Fin n → BasedComplex} → (∀ i, (C i
 def point.dualHom : Hom (point.dual 0 dimLE_point) point where
   f := 1
   deg0 _ _ _ := rfl
-  comm := by simp [point]
+  comm := by simp only [point, mul_one, pow_zero, transpose_zero, zero_mul, smul_zero, mul_zero]
 
 /-- The `0`-dimensional symmetric duality of the point. -/
 def point.duality : SymDuality point 0 dimLE_point where
   toHtpyEquiv := HtpyEquiv.ofIso point.dualHom 1 (fun _ _ _ ↦ rfl) (by simp [point.dualHom])
     (by simp [point.dualHom])
-  symm := by ext ⟨⟩ ⟨⟩; simp [transpose_f, eps, HtpyEquiv.ofIso, point.dualHom, point]
+  symm := by ext ⟨⟩ ⟨⟩; simp only [point, HtpyEquiv.ofIso, dualHom, transpose_f, eps, zero_add,
+      pow_one, pow_zero, diagonal_one, transpose_one, mul_one, one_apply_eq]
 
 @[simp] theorem point.duality_hom_f : point.duality.hom.f = 1 := rfl
 @[simp] theorem point.duality_inv_f : point.duality.inv.f = 1 := rfl
@@ -191,7 +194,7 @@ theorem HtpyEquiv.dualTensor_homInv_h :
       ((e.homInv.h ⊗ₖ (e'.inv.f * e'.hom.f) + (C.dual N hC).sgn ⊗ₖ e'.homInv.h) *
         koszul C C' M) := by
   rw [HtpyEquiv.dualTensor, HtpyEquiv.trans_homInv_h, HtpyEquiv.tensor_homInv_h]
-  simp [dualTensorEquiv, tensorDual]
+  simp only [dualTensorEquiv, tensorDual]
   erw [Htpy.ofEq_h, add_zero]
   rfl
 
@@ -199,7 +202,7 @@ theorem HtpyEquiv.dualTensor_invHom_h :
     (e.dualTensor e').invHom.h =
       e.invHom.h ⊗ₖ (e'.hom.f * e'.inv.f) + D.sgn ⊗ₖ e'.invHom.h := by
   rw [HtpyEquiv.dualTensor, HtpyEquiv.trans_invHom_h, HtpyEquiv.tensor_invHom_h]
-  simp [dualTensorEquiv]
+  simp only [dualTensorEquiv, Htpy.ofEq_h, Matrix.zero_mul, Matrix.mul_zero, zero_add]
 
 theorem SymDuality.tensor_toHtpyEquiv {P : SymDuality C N hC} {Q : SymDuality C' M hC'} :
     (P.tensor Q).toHtpyEquiv = P.toHtpyEquiv.dualTensor Q.toHtpyEquiv := rfl
@@ -270,7 +273,8 @@ theorem SymDuality.aug_prod : (n : ℕ) → {C : Fin n → BasedComplex} →
   | 0, _, _, _, _, _, _ => fun τ ↦ by
     change ∑ σ : Unit, (if (0 : ℕ) = 0 then (1 : ℚ) else 0) * (1 : Matrix Unit Unit ℚ) σ τ = 1
     cases τ
-    simp
+    simp only [Finset.univ_unique, PUnit.default_eq_unit, ↓reduceIte, one_apply_eq, mul_one,
+        Finset.sum_const, Finset.card_singleton, one_smul]
   | n + 1, _, _, P, _, hz, hP => fun τ ↦ by
     rw [SymDuality.prod, SymDuality.castDim_hom_f]
     exact SymDuality.aug_tensor _ _ (hz 0) (IsCycle.prod n fun i ↦ hz i.succ) (hP 0)
@@ -311,7 +315,8 @@ section Circle
 variable (m : ℕ) [NeZero m]
 
 theorem circle.ne_add_one (hm : 2 ≤ m) (e : Fin m) : e ≠ e + 1 := fun h ↦ by
-  have h₁ : (0 : Fin m) = 1 := by simpa using congrArg (· - e) h
+  have h₁ : (0 : Fin m) = 1 := by simpa only [Fin.zero_eq_one_iff, sub_self,
+      add_sub_cancel_left] using congrArg (· - e) h
   have := congrArg Fin.val h₁
   rw [Fin.val_zero, Fin.val_one', Nat.mod_eq_of_lt (by omega)] at this
   omega
@@ -324,10 +329,12 @@ theorem circle.isCellLocal_inv (hm : 2 ≤ m) :
   rcases σ with v | e <;> rcases τ with w | f <;> simp [circle.bMat] at h
   · subst h
     refine ⟨.inr f, fun Q hQ hf ↦ ⟨hQ _ _ ?_ hf, hf⟩⟩
-    simp [(circle.ne_add_one m hm f).symm]
+    simp only [id_eq, of_apply, ↓reduceIte, (circle.ne_add_one m hm f).symm, sub_zero, ne_eq,
+        one_ne_zero, not_false_eq_true]
   · subst h
     refine ⟨.inr e, fun Q hQ he ↦ ⟨he, hQ _ _ ?_ he⟩⟩
-    simp [circle.ne_add_one m hm e]
+    simp only [id_eq, of_apply, circle.ne_add_one m hm e, ↓reduceIte, zero_sub, ne_eq, neg_eq_zero,
+        one_ne_zero, not_false_eq_true]
 
 theorem circle.duality_homInv_h :
     (circle.duality m).homInv.h =
@@ -544,10 +551,13 @@ theorem ratEquivariantSignature_congr [Finite G] (hb₁ : IsInvariantForm ρ₁ 
     fun x y ↦ ?_
   · induction x using TensorProduct.inductionOn with
     | add x x' hx hx' => simp only [map_add, hx, hx']
-    | tmul a v => simp [LinearEquiv.baseChange_tmul, he]
+    | tmul a v => simp only [realRep_apply, LinearMap.baseChange_tmul, LinearEquiv.baseChange_tmul,
+        he]
   · have h : (BilinForm.baseChange ℝ b₂).compl₁₂ (e.baseChange ℚ ℝ V₁ V₂).toLinearMap
         (e.baseChange ℚ ℝ V₁ V₂).toLinearMap = BilinForm.baseChange ℝ b₁ :=
-      bilin_baseChange_ext fun v w ↦ by simp [hbe]
+      bilin_baseChange_ext fun v w ↦ by simp only [LinearEquiv.coe_baseChange,
+          LinearMap.compl₁₂_apply, LinearMap.baseChange_tmul, LinearEquiv.coe_toLinearMap,
+          BilinForm.baseChange_tmul, hbe, mul_one, Rat.smul_one_eq_cast]
     exact LinearMap.congr_fun₂ h x y
 
 omit [FiniteDimensional ℚ V₁] [FiniteDimensional ℚ V₂] in
@@ -594,7 +604,8 @@ lemma exists_transpose_mulVec_eq {ι κ : Type*} [Fintype ι] [Fintype κ] [Deci
   obtain ⟨w, rfl⟩ := (dotProductEquiv ℚ κ).surjective χ
   refine ⟨w, (dotProductEquiv ℚ ι).injective (LinearMap.ext fun u ↦ ?_)⟩
   rw [← hχ]
-  simp [Matrix.mulVec_transpose, Matrix.dotProduct_mulVec]
+  simp only [Matrix.mulVec_transpose, dotProductEquiv_apply_apply, LinearMap.dualMap_apply,
+      Matrix.mulVecBilin_apply, Matrix.dotProduct_mulVec]
 
 lemma units_smul_mem {V : Type*} [AddCommGroup V] [Module ℚ V] {W : Submodule ℚ V} (u : ℤˣ)
     {x : V} (hx : x ∈ W) : u • x ∈ W := by
@@ -620,8 +631,10 @@ abbrev Sp (X : PermRep G S) : Type := X.Idx → ℚ
 /-- `G` permutes the basis. -/
 def act (X : PermRep G S) : Representation ℚ G X.Sp where
   toFun g := LinearMap.funLeft ℚ ℚ fun x : X.Idx ↦ (x.1, g⁻¹ • x.2)
-  map_one' := LinearMap.ext fun _ ↦ funext fun _ ↦ by simp
-  map_mul' g h := LinearMap.ext fun _ ↦ funext fun _ ↦ by simp [mul_smul]
+  map_one' := LinearMap.ext fun _ ↦ funext fun _ ↦ by simp only [inv_one, one_smul, Prod.mk.eta,
+      LinearMap.funLeft_apply, one_apply_eq_self]
+  map_mul' g h := LinearMap.ext fun _ ↦ funext fun _ ↦ by simp only [mul_inv_rev, mul_smul,
+      LinearMap.funLeft_apply, mul_apply_eq_comp]
 
 @[simp]
 lemma act_apply (X : PermRep G S) (g : G) (v : X.Sp) (x : X.Idx) :
@@ -636,9 +649,9 @@ lemma dotProduct_act (X : PermRep G S) (g : G) (v w : X.Sp) :
 /-- The `G`-equivariant matrices `ℚ^X → ℚ^Y`. -/
 def homSubmodule (X Y : PermRep G S) : Submodule ℚ (Matrix Y.Idx X.Idx ℚ) where
   carrier := {M | ∀ (g : G) i s j t, M (i, g • s) (j, g • t) = M (i, s) (j, t)}
-  add_mem' ha hb g i s j t := by simp [ha g i s j t, hb g i s j t]
-  zero_mem' := by simp
-  smul_mem' c M h g i s j t := by simp [h g i s j t]
+  add_mem' ha hb g i s j t := by simp only [Matrix.add_apply, ha g i s j t, hb g i s j t]
+  zero_mem' := by simp only [Set.mem_ofPred_eq, Matrix.zero_apply, implies_true]
+  smul_mem' c M h g i s j t := by simp only [Matrix.smul_apply, h g i s j t, smul_eq_mul]
 
 lemma mul_mem_homSubmodule {X Y Z : PermRep G S} {A : Matrix Z.Idx Y.Idx ℚ}
     {B : Matrix Y.Idx X.Idx ℚ} (hA : A ∈ homSubmodule Y Z) (hB : B ∈ homSubmodule X Y) :
@@ -699,7 +712,9 @@ lemma val_eq_regMatrix [Fintype G] [DecidableEq G] {X : PermRep G G} (f : X ⟶ 
         Prod.swap := by
   have h : f.1 = (regMatrix (groupMatrix f)).submatrix Prod.swap Prod.swap := by
     ext ⟨i, s⟩ ⟨j, t⟩
-    simpa [regMatrix, groupMatrix] using (f.2 s⁻¹ i s j t).symm
+    simpa only [groupMatrix, Matrix.submatrix_apply, regMatrix, Prod.swap_prod_mk, Matrix.of_apply,
+        Finsupp.equivFunOnFinite_symm_apply_apply, smul_eq_mul,
+        inv_mul_cancel] using (f.2 s⁻¹ i s j t).symm
   refine ⟨h, ?_⟩
   rw [star_val, h, Matrix.transpose_submatrix, regMatrix_transpose]
 
@@ -738,7 +753,7 @@ lemma toLin_comp_eq {Y' : PermRep G S} {f : X ⟶ Y} {g : Y ⟶ Z} {f' : X ⟶ Y
 /-- `⟨f^* x, y⟩ = ⟨x, f y⟩`. -/
 lemma toLin_star_dotProduct (f : X ⟶ Y) (x : Y.Sp) (y : X.Sp) :
     toLin ((inv G S).star f) x ⬝ᵥ y = x ⬝ᵥ toLin f y := by
-  simp [toLin_apply, Matrix.mulVec_transpose, Matrix.dotProduct_mulVec]
+  simp only [toLin_apply, star_val, Matrix.mulVec_transpose, Matrix.dotProduct_mulVec]
 
 lemma dotProduct_toLin_star (f : X ⟶ Y) (x : X.Sp) (y : Y.Sp) :
     x ⬝ᵥ toLin ((inv G S).star f) y = toLin f x ⬝ᵥ y := by
@@ -749,7 +764,8 @@ lemma toLin_act (f : X ⟶ Y) (g : G) (v : X.Sp) : toLin f (X.act g v) = Y.act g
   funext ⟨i, s⟩
   simp only [toLin_apply, act_apply, Matrix.mulVec, dotProduct]
   exact Fintype.sum_equiv ((Equiv.refl _).prodCongr (MulAction.toPerm g⁻¹)) _ _ fun ⟨j, t⟩ ↦ by
-    simp [f.2 g⁻¹ i s j t]
+    simp only [Equiv.prodCongr_apply, Equiv.coe_refl, Prod.map_apply, id_eq,
+        MulAction.toPerm_apply, f.2 g⁻¹ i s j t]
 
 section KarHomology
 
@@ -1054,10 +1070,14 @@ lemma HomotopyIsometry.middleForm_middleMap (e : HomotopyIsometry P Q) (u v : Q.
 
 variable (b : ∀ r, BinaryBicone (P.C.X r) (Q.C.X r))
 
-lemma sumInl_comp_p : sumInl b ≫ (P.sum Q b).p = P.p ≫ sumInl b := by simp
-lemma sumInr_comp_p : sumInr b ≫ (P.sum Q b).p = Q.p ≫ sumInr b := by simp
-lemma p_comp_sumFst : (P.sum Q b).p ≫ sumFst b = sumFst b ≫ P.p := by simp
-lemma p_comp_sumSnd : (P.sum Q b).p ≫ sumSnd b = sumSnd b ≫ Q.p := by simp
+lemma sumInl_comp_p : sumInl b ≫ (P.sum Q b).p = P.p ≫ sumInl b := by simp only [comp_add,
+    sumInl_sumFst_assoc, sumInl_sumSnd_assoc, zero_comp, add_zero]
+lemma sumInr_comp_p : sumInr b ≫ (P.sum Q b).p = Q.p ≫ sumInr b := by simp only [comp_add,
+    sumInr_sumFst_assoc, zero_comp, sumInr_sumSnd_assoc, zero_add]
+lemma p_comp_sumFst : (P.sum Q b).p ≫ sumFst b = sumFst b ≫ P.p := by simp only [add_comp, assoc,
+    sumInl_sumFst, comp_id, sumInr_sumFst, comp_zero, add_zero]
+lemma p_comp_sumSnd : (P.sum Q b).p ≫ sumSnd b = sumSnd b ≫ Q.p := by simp only [add_comp, assoc,
+    sumInl_sumSnd, comp_zero, sumInr_sumSnd, comp_id, zero_add]
 
 /-- `(inl^*, inr^*) : H^m(P ⊕ Q) → H^m(P) × H^m(Q)`. -/
 def sumToProd : (P.sum Q b).middle m →ₗ[ℚ] P.middle m × Q.middle m :=

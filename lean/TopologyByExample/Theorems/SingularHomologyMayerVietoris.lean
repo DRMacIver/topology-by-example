@@ -154,7 +154,8 @@ def prodChainInl {R : Type} [CommRing R] (K L : ChainComplex (ModuleCat.{u} R) �
     intro a
     apply Prod.ext
     · rfl
-    · simp
+    · simp only [ModuleCat.hom_comp, ConcreteCategory.hom_ofHom, LinearMap.coe_comp,
+        LinearMap.coe_inl, Function.comp_apply, LinearMap.prodMap_apply, map_zero]
 
 /-- Second inclusion from `L` into `prodChainComplex K L`. -/
 def prodChainInr {R : Type} [CommRing R] (K L : ChainComplex (ModuleCat.{u} R) ℕ) :
@@ -165,7 +166,8 @@ def prodChainInr {R : Type} [CommRing R] (K L : ChainComplex (ModuleCat.{u} R) �
     apply LinearMap.ext
     intro b
     apply Prod.ext
-    · simp
+    · simp only [ModuleCat.hom_comp, ConcreteCategory.hom_ofHom, LinearMap.coe_comp,
+        LinearMap.coe_inr, Function.comp_apply, LinearMap.prodMap_apply, map_zero]
     · rfl
 
 private theorem prodChainInl_fst {R : Type} [CommRing R]
@@ -201,8 +203,18 @@ private theorem prodChain_total {R : Type} [CommRing R]
   apply LinearMap.ext
   rintro ⟨a, b⟩
   apply Prod.ext
-  · simp [prodChainFst, prodChainInl, prodChainSnd, prodChainInr]
-  · simp [prodChainFst, prodChainInl, prodChainSnd, prodChainInr]
+  · simp only [prodChainFst, prodChainInl, prodChainSnd, prodChainInr,
+      HomologicalComplex.add_f_apply, HomologicalComplex.comp_f, ModuleCat.hom_add,
+      ModuleCat.hom_comp, ConcreteCategory.hom_ofHom, LinearMap.add_apply, LinearMap.coe_comp,
+      LinearMap.coe_inl, LinearMap.coe_fst, Function.comp_apply, LinearMap.coe_inr,
+      LinearMap.coe_snd, Prod.mk_add_mk, add_zero, zero_add, HomologicalComplex.id_f,
+      ModuleCat.hom_id, LinearMap.id_coe, id_eq]
+  · simp only [prodChainFst, prodChainInl, prodChainSnd, prodChainInr,
+      HomologicalComplex.add_f_apply, HomologicalComplex.comp_f, ModuleCat.hom_add,
+      ModuleCat.hom_comp, ConcreteCategory.hom_ofHom, LinearMap.add_apply, LinearMap.coe_comp,
+      LinearMap.coe_inl, LinearMap.coe_fst, Function.comp_apply, LinearMap.coe_inr,
+      LinearMap.coe_snd, Prod.mk_add_mk, add_zero, zero_add, HomologicalComplex.id_f,
+      ModuleCat.hom_id, LinearMap.id_coe, id_eq]
 
 /-- Linear equivalence between the homology of `prodChainComplex K L` and the product of
 homologies `K.homology n × L.homology n`. -/
@@ -224,7 +236,8 @@ def prodChainComplexHomologyEquiv {R : Type} [CommRing R]
             HomologicalComplex.homologyMap (prodChainInl K L) n +
           HomologicalComplex.homologyMap (prodChainSnd K L) n ≫
             HomologicalComplex.homologyMap (prodChainInr K L) n = 𝟙 _)
-    simpa using h
+    simpa only [ModuleCat.hom_add, ModuleCat.hom_comp, LinearMap.add_apply, LinearMap.coe_comp,
+        Function.comp_apply, ModuleCat.hom_id, LinearMap.id_coe, id_eq] using h
   right_inv p := by
     rcases p with ⟨a, b⟩
     ext
@@ -243,7 +256,9 @@ def prodChainComplexHomologyEquiv {R : Type} [CommRing R]
           HomologicalComplex.homologyMap (prodChainFst K L) n) a +
         (HomologicalComplex.homologyMap (prodChainInr K L) n ≫
           HomologicalComplex.homologyMap (prodChainFst K L) n) b = a
-      simpa using congrArg₂ (· + ·) h1 h2
+      simpa only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply, ModuleCat.hom_id,
+          LinearMap.id_coe, id_eq, ModuleCat.hom_zero, LinearMap.zero_apply,
+          add_zero] using congrArg₂ (· + ·) h1 h2
     · have h1 := congrArg (fun m : K.homology n ⟶ _ ↦ m a)
         (by rw [← HomologicalComplex.homologyMap_comp, prodChainInl_snd,
             HomologicalComplex.homologyMap_zero] :
@@ -259,7 +274,9 @@ def prodChainComplexHomologyEquiv {R : Type} [CommRing R]
           HomologicalComplex.homologyMap (prodChainSnd K L) n) a +
         (HomologicalComplex.homologyMap (prodChainInr K L) n ≫
           HomologicalComplex.homologyMap (prodChainSnd K L) n) b = b
-      simpa using congrArg₂ (· + ·) h1 h2
+      simpa only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply, ModuleCat.hom_zero,
+          LinearMap.zero_apply, ModuleCat.hom_id, LinearMap.id_coe, id_eq,
+          zero_add] using congrArg₂ (· + ·) h1 h2
 
 /-- Inclusion `U ∩ V → U` as a continuous map. -/
 def mvInclUVToU {X : Type u} [TopologicalSpace X] (U V : Set X) :
@@ -314,7 +331,8 @@ private theorem smallChainIncl_comp_smallMapFromU (R : Type) [CommRing R] {X : T
   intro s
   apply LinearMap.ext
   intro r
-  simp [smallChainIncl, smallMapFromU, concreteMapChain]
+  simp only [smallChainIncl, smallMapFromU, LinearMap.coe_comp, Function.comp_apply,
+      Finsupp.lsingle_apply, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, concreteMapChain]
 
 private theorem smallChainIncl_comp_smallMapFromV (R : Type) [CommRing R] {X : Type u}
     [TopologicalSpace X] (U V : Set X) (n : ℕ) :
@@ -324,7 +342,8 @@ private theorem smallChainIncl_comp_smallMapFromV (R : Type) [CommRing R] {X : T
   intro s
   apply LinearMap.ext
   intro r
-  simp [smallChainIncl, smallMapFromV, concreteMapChain]
+  simp only [smallChainIncl, smallMapFromV, LinearMap.coe_comp, Function.comp_apply,
+      Finsupp.lsingle_apply, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, concreteMapChain]
 
 private theorem smallMapFromU_injective (R : Type) [CommRing R] {X : Type u}
     [TopologicalSpace X] (U V : Set X) (n : ℕ) :
@@ -480,7 +499,7 @@ theorem mayerVietorisShortExact (R : Type) [CommRing R] {X : Type u} [Topologica
           exact Finsupp.mem_support_iff.mp hs
         rw [hinc_eq] at hne
         have hne' : concreteMapChain R (mvInclVToX V) n b ((mvInclUToX U).comp s) ≠ 0 := by
-          simpa using hne
+          simpa only [ne_eq, Finsupp.coe_neg, Pi.neg_apply, neg_eq_zero] using hne
         have hmem : (mvInclUToX U).comp s ∈ (concreteMapChain R (mvInclVToX V) n b).support :=
           Finsupp.mem_support_iff.mpr hne'
         obtain ⟨sV, _, hsV⟩ := Finset.mem_image.mp (Finsupp.mapDomain_support hmem)
@@ -529,8 +548,18 @@ theorem mayerVietorisShortExact (R : Type) [CommRing R] {X : Type u} [Topologica
         rw [hca] at hzero
         exact add_left_cancel (hzero.trans hgab.symm)
       apply Prod.ext
-      · simpa [prodChainInl, prodChainInr] using hca
-      · simpa [prodChainInl, prodChainInr] using hcb
+      · simpa only [ShortComplex.map_X₁, HomologicalComplex.eval_obj, ShortComplex.map_X₂,
+          ShortComplex.map_f, prodChainInl, prodChainInr, HomologicalComplex.eval_map,
+          HomologicalComplex.sub_f_apply, HomologicalComplex.comp_f, concreteSingularChainMap_f,
+          ModuleCat.hom_sub, ModuleCat.hom_comp, ConcreteCategory.hom_ofHom, LinearMap.sub_apply,
+          LinearMap.coe_comp, LinearMap.coe_inl, Function.comp_apply, LinearMap.coe_inr,
+          Prod.mk_sub_mk, sub_zero, zero_sub] using hca
+      · simpa only [ShortComplex.map_X₁, HomologicalComplex.eval_obj, ShortComplex.map_X₂,
+          ShortComplex.map_f, prodChainInl, prodChainInr, HomologicalComplex.eval_map,
+          HomologicalComplex.sub_f_apply, HomologicalComplex.comp_f, concreteSingularChainMap_f,
+          ModuleCat.hom_sub, ModuleCat.hom_comp, ConcreteCategory.hom_ofHom, LinearMap.sub_apply,
+          LinearMap.coe_comp, LinearMap.coe_inl, Function.comp_apply, LinearMap.coe_inr,
+          Prod.mk_sub_mk, sub_zero, zero_sub] using hcb
     · rintro ⟨c, hc⟩
       rw [← hc]
       exact congrArg (fun m : (mayerVietorisShortComplex R U V).X₁.X n ⟶ _ ↦ m c)
@@ -540,7 +569,12 @@ theorem mayerVietorisShortExact (R : Type) [CommRing R] {X : Type u} [Topologica
     have h1 : concreteMapChain R (mvInclUVToU U V) n c₁ =
         concreteMapChain R (mvInclUVToU U V) n c₂ := by
       have hf := congrArg Prod.fst h
-      simpa [prodChainInl, prodChainInr] using hf
+      simpa only [ShortComplex.map_X₁, HomologicalComplex.eval_obj, ShortComplex.map_X₂,
+          ShortComplex.map_f, prodChainInl, prodChainInr, HomologicalComplex.eval_map,
+          HomologicalComplex.sub_f_apply, HomologicalComplex.comp_f, concreteSingularChainMap_f,
+          ModuleCat.hom_sub, ModuleCat.hom_comp, ConcreteCategory.hom_ofHom, LinearMap.sub_apply,
+          LinearMap.coe_comp, LinearMap.coe_inl, Function.comp_apply, LinearMap.coe_inr,
+          Prod.mk_sub_mk, sub_zero, zero_sub] using hf
     exact concreteMapChain_injective R (f := mvInclUVToU U V)
       (Set.inclusion_injective Set.inter_subset_left) n h1
   · -- Surjectivity of `g_n`.
@@ -1030,7 +1064,7 @@ def mayerVietorisH1OfBoolInter (R : Type) [CommRing R]
         have hx' : eUV (r₁, r₂) = x := by rw [← hxy, LinearEquiv.apply_symm_apply]
         have hsum : r₁ + r₂ = 0 := (hmem r₁ r₂).mp (hx'.symm ▸ hx)
         have hr2 : r₂ = -r₁ := eq_neg_of_add_eq_zero_right hsum
-        simpa [hxy, hr2] using hx'
+        simpa only [hxy, hr2] using hx'
       right_inv := fun r ↦ by simp }
   exact (mayerVietorisH1EquivKerOfContractibleCover R hU hV hUV).trans eKer
 
@@ -1074,14 +1108,16 @@ def euclSphereZeroHomeomorphBool : EuclSphere 0 ≃ₜ Bool where
     rw [euclSphere_mem_iff]
     cases b <;> simp⟩
   left_inv x := by
-    have hx : (x.val 0) ^ 2 = 1 := by simpa using euclSphere_norm_sq x
+    have hx : (x.val 0) ^ 2 = 1 := by simpa only [Nat.reduceAdd, Fin.isValue, sq_eq_one_iff,
+        Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton] using euclSphere_norm_sq x
     have hcases : x.val 0 = 1 ∨ x.val 0 = -1 := sq_eq_one_iff.mp hx
     apply Subtype.ext
     ext i
     fin_cases i
     rcases hcases with h1 | h2
     · simp only [Nat.reduceAdd, Fin.isValue, h1, zero_le_one, decide_true, ↓reduceIte, Fin.zero_eta]
-    · simp [h2]
+    · simp only [Nat.reduceAdd, Fin.isValue, h2, Left.nonneg_neg_iff, decide_eq_true_eq,
+        Fin.zero_eta, ite_eq_right_iff, isEmpty_Prop, not_le, zero_lt_one, IsEmpty.forall_iff]
   right_inv b := by cases b <;> simp
   continuous_toFun := by
     rw [continuous_discrete_rng]
@@ -1099,7 +1135,9 @@ def euclSphereZeroHomeomorphBool : EuclSphere 0 ≃ₜ Bool where
     · have heq : (fun x : EuclSphere 0 ↦ decide (0 ≤ x.val 0)) ⁻¹' {true} =
           (fun x : EuclSphere 0 ↦ x.val 0) ⁻¹' Set.Ioi (-1 : ℝ) := by
         ext x
-        have hx : (x.val 0) ^ 2 = 1 := by simpa using euclSphere_norm_sq x
+        have hx : (x.val 0) ^ 2 = 1 := by simpa only [Nat.reduceAdd, Fin.isValue, sq_eq_one_iff,
+            Finset.univ_unique, Fin.default_eq_zero,
+            Finset.sum_singleton] using euclSphere_norm_sq x
         rcases sq_eq_one_iff.mp hx with h | h <;> simp [h]
       rw [heq]
       exact isOpen_Ioi.preimage hcont
@@ -1113,16 +1151,16 @@ def circleHomeomorphEuclSphereOne : Circle ≃ₜ EuclSphere 1 where
     have hsq : z.val.re ^ 2 + z.val.im ^ 2 = 1 := by
       have h := Complex.sq_norm z.val
       rw [hz, one_pow] at h
-      simpa [Complex.normSq_apply, sq] using h.symm
+      simpa only [sq, Complex.normSq_apply] using h.symm
     simpa using hsq⟩
   invFun x := ⟨⟨x.val 0, x.val 1⟩, by
     simp only [Submonoid.unitSphere, Submonoid.mem_mk, Subsemigroup.mem_mk,
       mem_sphere_zero_iff_norm]
     have hx : (x.val 0) ^ 2 + (x.val 1) ^ 2 = 1 := by
-      simpa [Fin.sum_univ_two] using euclSphere_norm_sq x
+      simpa only [Nat.reduceAdd, Fin.isValue, Fin.sum_univ_two] using euclSphere_norm_sq x
     have hsq : ‖(⟨x.val 0, x.val 1⟩ : ℂ)‖ ^ 2 = 1 := by
       rw [Complex.sq_norm, Complex.normSq_apply]
-      simpa [sq] using hx
+      simpa only [Nat.reduceAdd, Fin.isValue, sq] using hx
     nlinarith [norm_nonneg (⟨x.val 0, x.val 1⟩ : ℂ)]⟩
   left_inv z := by
     apply Subtype.ext
@@ -1501,7 +1539,8 @@ def euclSphereInterHomotopyEquiv (k : ℕ) :
         ext i
         refine Fin.lastCases ?_ (fun j ↦ ?_) i
         · change ‖v (1, x)‖⁻¹ * v (1, x) (Fin.last (k + 1)) = _
-          simp [v, invFun]
+          simp only [Icc.coe_one, sub_self, zero_mul, Fin.snoc_last, mul_zero,
+              ContinuousMap.comp_apply, ContinuousMap.coe_mk, v, invFun]
         · change ‖v (1, x)‖⁻¹ * v (1, x) j.castSucc = _
           rw [hv1_norm]
           simp [v, invFun, toFun, proj] }
@@ -1547,11 +1586,13 @@ theorem euclSphere_pathConnected (k : ℕ) : PathConnectedSpace (EuclSphere (k +
       rw [euclSphere_mem_iff]; simp⟩
   have hzU : z ∈ euclSphereLower k := by
     have h0ne : (0 : Fin (k + 2)) ≠ Fin.last (k + 1) := by
-      intro h; have := congrArg Fin.val h; simp at this
+      intro h; have := congrArg Fin.val h; simp only [Fin.coe_ofNat_eq_mod, Nat.zero_mod,
+          Fin.val_last, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero, and_false] at this
     simp only [euclSphereLower, mem_ofPred_eq, h0ne.symm, ↓reduceIte, zero_lt_one, z]
   have hzV : z ∈ euclSphereUpper k := by
     have h0ne : (0 : Fin (k + 2)) ≠ Fin.last (k + 1) := by
-      intro h; have := congrArg Fin.val h; simp at this
+      intro h; have := congrArg Fin.val h; simp only [Fin.coe_ofNat_eq_mod, Nat.zero_mod,
+          Fin.val_last, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero, and_false] at this
     simp only [euclSphereUpper, mem_ofPred_eq, h0ne.symm, ↓reduceIte, Left.neg_neg_iff,
         zero_lt_one, z]
   have hjoin : ∀ x : EuclSphere (k + 1), Joined z x := by
@@ -1790,13 +1831,15 @@ theorem singularHomologyMap_snd_boolProd_equiv (R : Type) [CommRing R]
     have hm : singularHomologyMap R eF n ≫ singularHomologyMap R (mvInclUToX U) n ≫
         singularHomologyMap R ContinuousMap.snd n = 𝟙 _ := by
       rw [← singularHomologyMap_comp, ← singularHomologyMap_comp, hF, singularHomologyMap_id]
-    simpa using congrArg (fun m ↦ m a) hm
+    simpa only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply, ModuleCat.hom_id,
+        LinearMap.id_coe, id_eq] using congrArg (fun m ↦ m a) hm
   have h2 : singularHomologyMap R ContinuousMap.snd n
       (singularHomologyMap R (mvInclVToX V) n (singularHomologyMap R eT n b)) = b := by
     have hm : singularHomologyMap R eT n ≫ singularHomologyMap R (mvInclVToX V) n ≫
         singularHomologyMap R ContinuousMap.snd n = 𝟙 _ := by
       rw [← singularHomologyMap_comp, ← singularHomologyMap_comp, hT, singularHomologyMap_id]
-    simpa using congrArg (fun m ↦ m b) hm
+    simpa only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply, ModuleCat.hom_id,
+        LinearMap.id_coe, id_eq] using congrArg (fun m ↦ m b) hm
   rw [h1, h2]
 
 /-- Projection `A × Y → Y` is a homotopy equivalence whenever `A` is contractible. -/
@@ -2000,7 +2043,7 @@ def singularHomologyCircleProdSuccEquiv (R : Type) [CommRing R]
       have hsum : a + b = 0 := by
         have hf := congrArg (fun p ↦ eU n p.1) hin0
         rw [hmvIn_fst n a b] at hf
-        simpa using hf
+        simpa only [Prod.fst_zero, map_zero] using hf
       have hb0 : b = 0 := by rw [ha0, zero_add] at hsum; exact hsum
       rw [hδeq, ha0, hb0]
       exact map_zero (eUV n)

@@ -155,10 +155,11 @@ namespace IsSignatureInvolution
 variable {ρ : Representation ℝ G V} {b : BilinForm ℝ V} {J : V →ₗ[ℝ] V}
 
 theorem mem_ker_sub_id {v : V} : v ∈ LinearMap.ker (J - LinearMap.id) ↔ J v = v := by
-  simp [sub_eq_zero]
+  simp only [LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.id_coe, id_eq, sub_eq_zero]
 
 theorem mem_ker_add_id {v : V} : v ∈ LinearMap.ker (J + LinearMap.id) ↔ J v = -v := by
-  simp [add_eq_zero_iff_eq_neg]
+  simp only [LinearMap.mem_ker, LinearMap.add_apply, LinearMap.id_coe, id_eq,
+      add_eq_zero_iff_eq_neg]
 
 /-- The signature decomposition `V^± = ker (J ∓ 1)` of a signature involution. -/
 def decomposition (hJ : IsSignatureInvolution ρ b J) : SignatureDecomposition ρ b where
@@ -180,9 +181,10 @@ def decomposition (hJ : IsSignatureInvolution ρ b J) : SignatureDecomposition �
   neg_le_comap g v hv := by
     rw [Submodule.mem_comap, mem_ker_add_id, hJ.comm, mem_ker_add_id.mp hv, map_neg]
   posDefOn v hv h := by
-    simpa [mem_ker_sub_id.mp hv] using hJ.posDef v h
+    simpa only [mem_ker_sub_id.mp hv] using hJ.posDef v h
   negDefOn v hv h := by
-    simpa [mem_ker_add_id.mp hv] using hJ.posDef v h
+    simpa only [LinearMap.neg_apply, Left.neg_pos_iff, mem_ker_add_id.mp hv,
+        map_neg] using hJ.posDef v h
   orthogonal v hv w hw := by
     have := hJ.selfAdjoint v w
     rw [mem_ker_sub_id.mp hv, mem_ker_add_id.mp hw, map_neg] at this
@@ -250,7 +252,7 @@ theorem neg (h : IsInvariantForm ρ₁ b₁) : IsInvariantForm ρ₁ (-b₁) whe
   isSymm := ⟨fun x y => by simp [h.isSymm.eq x y]⟩
   nondegenerate := ⟨fun x hx => h.nondegenerate.1 x fun y => by simpa using hx y,
     fun x hx => h.nondegenerate.2 x fun y => by simpa using hx y⟩
-  map_map g v w := by simp [h.map_map]
+  map_map g v w := by simp only [LinearMap.neg_apply, h.map_map]
 
 theorem orthSum (h₁ : IsInvariantForm ρ₁ b₁) (h₂ : IsInvariantForm ρ₂ b₂) :
     IsInvariantForm (ρ₁.prod ρ₂) (orthSum b₁ b₂) where
@@ -261,7 +263,8 @@ theorem orthSum (h₁ : IsInvariantForm ρ₁ b₁) (h₂ : IsInvariantForm ρ�
     fun x hx => Prod.ext
       (h₁.nondegenerate.2 x.1 fun y => by simpa using hx (y, 0))
       (h₂.nondegenerate.2 x.2 fun y => by simpa using hx (0, y))⟩
-  map_map g v w := by simp [h₁.map_map, h₂.map_map]
+  map_map g v w := by simp only [Representation.prod_apply_apply, orthSum_apply, h₁.map_map,
+      h₂.map_map]
 
 end IsInvariantForm
 
@@ -283,8 +286,9 @@ theorem congr {J : V₁ →ₗ[ℝ] V₁} (hJ : IsSignatureInvolution ρ₁ b₁
   have he' : ∀ g v, e.symm (ρ₂ g v) = ρ₁ g (e.symm v) := fun g v => by
     rw [LinearEquiv.symm_apply_eq, he, LinearEquiv.apply_symm_apply]
   refine ⟨fun v => ?_, fun g v => ?_, fun v w => ?_, fun v hv => ?_⟩
-  · simp [hJ.apply_apply]
-  · simp [he', hJ.comm, he]
+  · simp only [LinearEquiv.conj_apply_apply, LinearEquiv.symm_apply_apply, hJ.apply_apply,
+      LinearEquiv.apply_symm_apply]
+  · simp only [LinearEquiv.conj_apply_apply, he', hJ.comm, he]
   · rw [LinearEquiv.conj_apply_apply, LinearEquiv.conj_apply_apply, ← e.apply_symm_apply w, hbe,
       ← e.apply_symm_apply v, hbe, LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply,
       hJ.selfAdjoint]
@@ -304,9 +308,9 @@ theorem prodMap {J₁ : V₁ →ₗ[ℝ] V₁} {J₂ : V₂ →ₗ[ℝ] V₂} (h
     (hJ₂ : IsSignatureInvolution ρ₂ b₂ J₂) :
     IsSignatureInvolution (ρ₁.prod ρ₂) (orthSum b₁ b₂) (J₁.prodMap J₂) := by
   refine ⟨fun v => ?_, fun g v => ?_, fun v w => ?_, fun v hv => ?_⟩
-  · simp [hJ₁.apply_apply, hJ₂.apply_apply]
-  · simp [hJ₁.comm, hJ₂.comm]
-  · simp [hJ₁.selfAdjoint, hJ₂.selfAdjoint]
+  · simp only [LinearMap.prodMap_apply, hJ₁.apply_apply, hJ₂.apply_apply, Prod.mk.eta]
+  · simp only [Representation.prod_apply_apply, LinearMap.prodMap_apply, hJ₁.comm, hJ₂.comm]
+  · simp only [LinearMap.prodMap_apply, orthSum_apply, hJ₁.selfAdjoint, hJ₂.selfAdjoint]
   · simp only [LinearMap.prodMap_apply, orthSum_apply]
     by_cases h : v.1 = 0
     · have h₂ : v.2 ≠ 0 := fun h₂ => hv (Prod.ext h h₂)
@@ -322,7 +326,8 @@ theorem posDefOn_smul_iff {c : ℝ} (hc : 0 < c) {W : Submodule ℝ V} :
 /-- The ordinary signature is invariant under positive rescaling (e.g. by `1 / |G|`). -/
 theorem signature_smul {c : ℝ} (hc : 0 < c) (b : BilinForm ℝ V) :
     signature (c • b) = signature b := by
-  have h : -(c • b) = c • -b := by ext; simp
+  have h : -(c • b) = c • -b := by ext; simp only [LinearMap.neg_apply, LinearMap.smul_apply,
+      smul_eq_mul, smul_neg]
   rw [signature, signature, h]
   simp only [posIndex, posDefOn_smul_iff hc]
 
@@ -342,7 +347,7 @@ theorem IsSignatureInvolution.equivariantSignature_congr {J : V₁ →ₗ[ℝ] V
     ← LinearMap.trace_conj' _ e]
   congr 3
   ext v
-  simp [he]
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.conj_apply_apply, he]
 
 /-- `Sign_G` is an isometry invariant. -/
 theorem equivariantSignature_congr [Finite G] (hb₁ : IsInvariantForm ρ₁ b₁) (e : V₁ ≃ₗ[ℝ] V₂)
@@ -384,10 +389,11 @@ theorem equivariantSignature_eq_zero_of_isotropic [Finite G] (hb : IsInvariantFo
   obtain ⟨d⟩ := exists_signatureDecomposition ρ hb.isSymm hb.nondegenerate hb.map_map
   have hneg : Disjoint L d.neg := Submodule.disjoint_def.mpr fun v hvL hvN => by
     by_contra h
-    simpa [hiso v hvL v hvL] using d.negDefOn v hvN h
+    simpa only [LinearMap.neg_apply, hiso v hvL v hvL, neg_zero,
+        lt_self_iff_false] using d.negDefOn v hvN h
   have hpos : Disjoint L d.pos := Submodule.disjoint_def.mpr fun v hvL hvP => by
     by_contra h
-    simpa [hiso v hvL v hvL] using d.posDefOn v hvP h
+    simpa only [hiso v hvL v hvL, lt_self_iff_false] using d.posDefOn v hvP h
   have h₁ := Submodule.finrank_sup_add_finrank_inf_eq L d.neg
   have h₂ := Submodule.finrank_sup_add_finrank_inf_eq L d.pos
   rw [hneg.eq_bot, finrank_bot] at h₁
@@ -493,7 +499,9 @@ variable {G V W : Type*} [Group G] [AddCommGroup V] [Module ℝ V] [AddCommGroup
 theorem tmul_compl₁₂_map (J : V →ₗ[ℝ] V) :
     (b.tmul c).compl₁₂ (TensorProduct.map J LinearMap.id) LinearMap.id =
       LinearMap.BilinForm.tmul (b.compl₁₂ J LinearMap.id) c :=
-  TensorProduct.ext' fun _ _ => TensorProduct.ext' fun _ _ => by simp
+  TensorProduct.ext' fun _ _ => TensorProduct.ext' fun _ _ => by simp only [
+      LinearMap.compl₁₂_apply, map_tmul, LinearMap.id_coe, id_eq, BilinForm.tensorDistrib_tmul,
+      smul_eq_mul]
 
 theorem IsSignatureInvolution.map_id [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     (hJ : IsSignatureInvolution ρ b J) (hb : b.IsSymm) (hc : c.IsSymm)
@@ -510,7 +518,8 @@ theorem IsSignatureInvolution.map_id [FiniteDimensional ℝ V] [FiniteDimensiona
   · have key : (b.tmul c).compl₁₂ (TensorProduct.map J LinearMap.id) LinearMap.id =
         (b.tmul c).compl₁₂ LinearMap.id (TensorProduct.map J LinearMap.id) :=
       TensorProduct.ext' fun v w => TensorProduct.ext' fun v' w' => by
-        simp [hJ.selfAdjoint]
+        simp only [LinearMap.compl₁₂_apply, map_tmul, LinearMap.id_coe, id_eq,
+            BilinForm.tensorDistrib_tmul, hJ.selfAdjoint, smul_eq_mul]
     exact LinearMap.congr_fun₂ key x y
   · have h : b.tmul c (TensorProduct.map J LinearMap.id x) x =
         LinearMap.BilinForm.tmul (b.compl₁₂ J LinearMap.id) c x x :=
@@ -543,7 +552,8 @@ theorem IsInvariantForm.tmul [Finite G] [FiniteDimensional ℝ V] [FiniteDimensi
   map_map g x y := by
     have key : (b.tmul c).compl₁₂ ((ρ.tprod σ) g) ((ρ.tprod σ) g) = b.tmul c :=
       TensorProduct.ext' fun v w => TensorProduct.ext' fun v' w' => by
-        simp [hb.map_map, hc.map_map]
+        simp only [Representation.tprod_apply, LinearMap.compl₁₂_apply, map_tmul,
+            BilinForm.tensorDistrib_tmul, hc.map_map, hb.map_map, smul_eq_mul]
     exact LinearMap.congr_fun₂ key x y
 
 end Tensor
@@ -565,7 +575,9 @@ variable {k H}
 @[simp]
 theorem permForm_apply [CommRing k] (f f' : MonoidAlgebra k H) :
     permForm k H f f' = ∑ x, f.coeff x * f'.coeff x := by
-  simp [permForm]
+  simp only [permForm, LinearMap.coe_sum, Finset.sum_apply, LinearMap.compl₁₂_apply,
+      LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+      MonoidAlgebra.coeffLinearEquiv_apply, Finsupp.lapply_apply, LinearMap.mul_apply_apply]
 
 theorem permForm_isSymm [CommRing k] : (permForm k H).IsSymm :=
   ⟨fun f f' => by simp [mul_comm]⟩
@@ -577,9 +589,13 @@ theorem isInvariantForm_permForm [CommRing k] :
     classical
     refine ⟨fun f hf => ?_, fun f hf => ?_⟩
     · ext y
-      simpa [Finsupp.single_apply] using hf (MonoidAlgebra.single y 1)
+      simpa only [MonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, permForm_apply,
+          MonoidAlgebra.coeff_single, Finsupp.single_apply, mul_ite, mul_one, mul_zero,
+          Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte] using hf (MonoidAlgebra.single y 1)
     · ext y
-      simpa [Finsupp.single_apply] using hf (MonoidAlgebra.single y 1)
+      simpa only [MonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, permForm_apply,
+          MonoidAlgebra.coeff_single, Finsupp.single_apply, ite_mul, one_mul, zero_mul,
+          Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte] using hf (MonoidAlgebra.single y 1)
   map_map g f f' := by
     simp only [permForm_apply, coeff_ofMulAction]
     exact Fintype.sum_equiv (MulAction.toPerm g⁻¹) _ _ fun x => rfl
@@ -597,7 +613,10 @@ theorem trace_ofMulAction [CommRing k] [DecidableEq H] (g : G) :
     LinearMap.trace k (MonoidAlgebra k H) (ofMulAction k G H g) =
       ∑ x : H, if g • x = x then 1 else 0 := by
   rw [LinearMap.trace_eq_matrix_trace k (MonoidAlgebra.basis H k)]
-  simp [Matrix.trace, LinearMap.toMatrix_apply, MonoidAlgebra.basis, Finsupp.single_apply]
+  simp only [Matrix.trace, MonoidAlgebra.basis, Matrix.diag_apply, LinearMap.toMatrix_apply,
+      Basis.coe_ofRepr, MonoidAlgebra.coeffLinearEquiv_symm_apply, MonoidAlgebra.ofCoeff_single,
+      ofMulAction_single, MonoidAlgebra.coeffLinearEquiv_apply, MonoidAlgebra.coeff_single,
+      Finsupp.single_apply, Finset.sum_boole]
 
 theorem smul_eq_self_iff_mem {K : Subgroup G} [K.Normal] (g : G) (x : G ⧸ K) :
     g • x = x ↔ g ∈ K := by
@@ -614,8 +633,9 @@ theorem trace_ofMulAction_quotient [CommRing k] (K : Subgroup G) [K.Normal] [Fin
   rw [trace_ofMulAction]
   simp_rw [smul_eq_self_iff_mem]
   split_ifs
-  · simp [Subgroup.index_eq_card, Nat.card_eq_fintype_card]
-  · simp
+  · simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one, Subgroup.index_eq_card,
+      Nat.card_eq_fintype_card]
+  · simp only [Finset.sum_const_zero]
 
 end Permutation
 
@@ -632,7 +652,7 @@ theorem map_nu_pow {A F : Type*} [AddCommGroup A] [CommRing F] (S : A →+ F)
     (T : AddMonoid.End A) (χ : F) (hT : ∀ x, S (T x) = χ * S x) (p s : ℕ) (x : A) :
     S ((((p : AddMonoid.End A) - T) ^ s) x) = ((p : F) - χ) ^ s * S x := by
   induction s with
-  | zero => simp
+  | zero => simp only [pow_zero, AddMonoid.End.coe_one, id_eq, one_mul]
   | succ s ih =>
     have hs : (((p : AddMonoid.End A) - T) ^ (s + 1)) x =
         ((p : AddMonoid.End A) - T) ((((p : AddMonoid.End A) - T) ^ s) x) := by
@@ -671,7 +691,8 @@ theorem prime_dvd_signature_of_nu_pow_eq_zero [Fintype G] (hb : IsInvariantForm 
   have h := map_nu_pow S T _ hT p s x
   rw [hx, map_zero, hSx] at h
   refine (prime_dvd_signature_of_annihilation (s := s) hb hp hG hg fun y => ?_).2
-  simpa using (congr_fun h y).symm
+  simpa only [mul_eq_zero, pow_eq_zero_iff', ne_eq, Pi.mul_apply, Pi.pow_apply, Pi.sub_apply,
+      Pi.natCast_apply, Pi.zero_apply] using (congr_fun h y).symm
 
 end Annihilation
 
@@ -700,7 +721,8 @@ theorem forgetForm_invariant {l : V →ₗ[k] V →ₗ[k] MonoidAlgebra k G}
     (hl₂ : ∀ h v w, l v (ρ h w) = l v w * MonoidAlgebra.single h⁻¹ 1) (g : G) (v w : V) :
     forgetForm l (ρ g v) (ρ g w) = forgetForm l v w := by
   rw [forgetForm_apply, forgetForm_apply, hl₁, hl₂]
-  simp [coeff_single_mul_apply, coeff_mul_single_apply]
+  simp only [coeff_single_mul_apply, mul_one, coeff_mul_single_apply, inv_inv, inv_mul_cancel,
+      one_mul]
 
 variable {ι : Type*}
 
@@ -716,7 +738,8 @@ def groupAdjoint (A : Matrix ι ι (MonoidAlgebra k G)) : Matrix ι ι (MonoidAl
 theorem regMatrix_transpose (A : Matrix ι ι (MonoidAlgebra k G)) :
     (regMatrix A).transpose = regMatrix (groupAdjoint A) := by
   ext ⟨g, i⟩ ⟨h, j⟩
-  simp [regMatrix, groupAdjoint, Finsupp.equivMapDomain_apply]
+  simp only [Matrix.transpose_apply, regMatrix, groupAdjoint, Finsupp.equivMapDomain_apply,
+      Equiv.inv_symm, Equiv.inv_apply, mul_inv_rev, inv_inv]
 
 variable [Fintype G] (ρ) (b : BilinForm k V)
 
@@ -726,23 +749,24 @@ def hermForm : V →ₗ[k] V →ₗ[k] MonoidAlgebra k G :=
 
 theorem hermForm_apply (v w : V) :
     hermForm ρ b v w = ∑ g, MonoidAlgebra.single g (b v (ρ g w)) := by
-  simp [hermForm]
+  simp only [hermForm, LinearMap.coe_sum, Finset.sum_apply, LinearMap.compr₂_apply,
+      LinearMap.compl₂_apply, lsingle_apply]
 
 @[simp]
 theorem hermForm_apply_apply (v w : V) (x : G) : (hermForm ρ b v w).coeff x = b v (ρ x w) := by
   classical
   rw [hermForm_apply, coeff_sum, Finsupp.finsetSum_apply]
-  simp [Finsupp.single_apply]
+  simp only [coeff_single, Finsupp.single_apply, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
 
 /-- Manuscript (3.2): `tr₁ λ(v, w) = b(v, w)`. -/
 theorem trOne_hermForm (v w : V) : trOne (hermForm ρ b v w) = b v w := by
   change (hermForm ρ b v w).coeff 1 = b v w
-  simp
+  simp only [hermForm_apply_apply, map_one, one_apply_eq_self]
 
 /-- Forgetting the action returns the original form, with no factor `1 / |G|`. -/
 theorem forgetForm_hermForm : forgetForm (hermForm ρ b) = b := by
   ext v w
-  simp
+  simp only [forgetForm_apply, hermForm_apply_apply, map_one, one_apply_eq_self]
 
 variable {ρ b}
 
@@ -765,9 +789,10 @@ theorem hermForm_swap (hb : b.IsSymm) (hinv : ∀ g v w, b (ρ g v) (ρ g w) = b
 
 theorem hermForm_eq_zero_iff (v : V) : (∀ w, hermForm ρ b v w = 0) ↔ ∀ w, b v w = 0 := by
   refine ⟨fun h w => ?_, fun h w => ?_⟩
-  · simpa using congr_arg (·.coeff 1) (h w)
+  · simpa only [hermForm_apply_apply, map_one, one_apply_eq_self, coeff_zero, Finsupp.coe_zero,
+      Pi.zero_apply] using congr_arg (·.coeff 1) (h w)
   · ext x
-    simp [h]
+    simp only [hermForm_apply_apply, h, coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
 
 /-- Conversely, `λ ↦ tr₁ ∘ λ` inverts `b ↦ λ` on sesquilinear forms. -/
 theorem hermForm_forgetForm {l : V →ₗ[k] V →ₗ[k] MonoidAlgebra k G}
@@ -783,7 +808,8 @@ theorem regMatrix_mul [Fintype ι] (A B : Matrix ι ι (MonoidAlgebra k G)) :
   rw [coeff_sum, Finsupp.finsetSum_apply, Finset.sum_comm]
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [coeff_mul_apply_left, Finsupp.sum_fintype _ _ (by simp)]
-  exact Fintype.sum_equiv (Equiv.mulLeft g) _ _ fun x => by simp [mul_assoc]
+  exact Fintype.sum_equiv (Equiv.mulLeft g) _ _ fun x => by simp only [Equiv.coe_mulLeft,
+      inv_mul_cancel_left, mul_inv_rev, mul_assoc]
 
 /-- The Gram matrix of `b` in a free equivariant basis `(g, i) ↦ g e_i` is the `k`-matrix of
 the `k[G]`-Gram matrix `λ(e_i, e_j)`. -/
@@ -815,7 +841,9 @@ theorem ratSignature_smul {c : ℚ} (hc : 0 < c) (b : BilinForm ℚ V) :
     ratSignature (c • b) = ratSignature b := by
   have h : BilinForm.baseChange ℝ (c • b) = (c : ℝ) • BilinForm.baseChange ℝ b := by
     ext x y
-    simp [Algebra.smul_def]
+    simp only [AlgebraTensorModule.curry_apply, curry_apply, LinearMap.coe_restrictScalars,
+        BilinForm.baseChange_tmul, LinearMap.smul_apply, smul_eq_mul, mul_one, Algebra.smul_def,
+        eq_ratCast, Rat.cast_mul, LinearMap.restrictScalars_smul]
   rw [ratSignature, ratSignature, h, signature_smul (by exact_mod_cast hc)]
 
 end RationalTrace
@@ -888,7 +916,8 @@ theorem IsInvariantForm.baseChange (hb : IsInvariantForm ρ b) :
 omit [FiniteDimensional ℚ W] in
 theorem baseChange_neg (c : BilinForm ℚ W) :
     BilinForm.baseChange ℝ (-c) = -BilinForm.baseChange ℝ c :=
-  bilin_baseChange_ext fun v w => by simp
+  bilin_baseChange_ext fun v w => by simp only [BilinForm.baseChange_tmul, LinearMap.neg_apply,
+      mul_one, neg_smul, Rat.smul_one_eq_cast]
 
 /-- A positive definite rational form stays positive definite over `ℝ`. -/
 theorem posDef_baseChange (hc : c.IsSymm) (hpos : ∀ w, w ≠ 0 → 0 < c w w) (x : ℝ ⊗[ℚ] W)
@@ -897,8 +926,10 @@ theorem posDef_baseChange (hc : c.IsSymm) (hpos : ∀ w, w ≠ 0 → 0 < c w w) 
   refine posDef_of_basis (Algebra.TensorProduct.basis ℝ e) (fun i j hij => ?_) (fun i => ?_) x hx
   · change BilinForm.baseChange ℝ c (Algebra.TensorProduct.basis ℝ e i)
       (Algebra.TensorProduct.basis ℝ e j) = 0
-    simp [Algebra.TensorProduct.basis_apply, show c (e i) (e j) = 0 from he hij]
-  · simpa [Algebra.TensorProduct.basis_apply] using hpe i
+    simp only [Algebra.TensorProduct.basis_apply, BilinForm.baseChange_tmul,
+        show c (e i) (e j) = 0 from he hij, mul_one, zero_smul]
+  · simpa only [Algebra.TensorProduct.basis_apply, BilinForm.baseChange_tmul, mul_one,
+      Rat.smul_one_eq_cast, Rat.cast_pos] using hpe i
 
 theorem ratEquivariantSignature_neg [Finite G] (hb : IsInvariantForm ρ b) :
     ratEquivariantSignature ρ (-b) = -ratEquivariantSignature ρ b := by
@@ -916,11 +947,14 @@ theorem ratEquivariantSignature_orthSum [Finite G] (hb₁ : IsInvariantForm ρ�
     (prodRight ℚ ℝ ℝ V₁ V₂) (fun g x => ?_) fun x y => ?_).symm
   · induction x using TensorProduct.inductionOn with
     | add x x' hx hx' => simp only [map_add, hx, hx']
-    | tmul a v => simp
+    | tmul a v => simp only [realRep_apply, LinearMap.baseChange_tmul, prod_apply_apply,
+        prodRight_tmul]
   · have h : (orthSum (BilinForm.baseChange ℝ b₁) (BilinForm.baseChange ℝ b₂)).compl₁₂
         (prodRight ℚ ℝ ℝ V₁ V₂).toLinearMap (prodRight ℚ ℝ ℝ V₁ V₂).toLinearMap =
         BilinForm.baseChange ℝ (orthSum b₁ b₂) :=
-      bilin_baseChange_ext fun v w => by simp [add_smul]
+      bilin_baseChange_ext fun v w => by simp only [LinearMap.compl₁₂_apply,
+          LinearEquiv.coe_toLinearMap, prodRight_tmul, orthSum_apply, BilinForm.baseChange_tmul,
+          mul_one, Rat.smul_one_eq_cast, add_smul]
     exact LinearMap.congr_fun₂ h x y
 
 /-- The rational `Sign_G` vanishes on metabolic forms. -/
@@ -937,9 +971,12 @@ theorem ratEquivariantSignature_eq_zero_of_isotropic [Finite G] (hb : IsInvarian
     refine ⟨((ρ g).restrict (hL g)).baseChange ℝ x, ?_⟩
     induction x using TensorProduct.inductionOn with
     | add x x' hx hx' => simp only [map_add, hx, hx']
-    | tmul a v => simp [ι]
+    | tmul a v => simp only [LinearMap.baseChange_tmul, subtype_apply,
+        LinearMap.coe_restrict_apply, realRep_apply, ι]
   have hzero : (BilinForm.baseChange ℝ b).compl₁₂ ι ι = 0 :=
-    bilin_baseChange_ext fun v w => by simp [ι, hiso _ v.2 _ w.2]
+    bilin_baseChange_ext fun v w => by simp only [LinearMap.compl₁₂_apply,
+        LinearMap.baseChange_tmul, subtype_apply, BilinForm.baseChange_tmul, hiso _ v.2 _ w.2,
+        mul_one, zero_smul, LinearMap.zero_apply, ι]
   refine equivariantSignature_eq_zero_of_isotropic hb.baseChange hinv ?_ ?_
   · rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
     exact LinearMap.congr_fun₂ hzero x y
@@ -969,18 +1006,24 @@ theorem ratEquivariantSignature_tprod [Finite G] (hb : IsInvariantForm ρ b) (hc
   have hJ' := hJ.map_id (σ := realRep σ) hb.baseChange.isSymm hcℝ (posDef_baseChange hc hcpos)
   set e := (TensorProduct.AlgebraTensorModule.distribBaseChange ℚ ℝ V W).symm
   have he : ∀ a a' v w, e ((a ⊗ₜ v) ⊗ₜ (a' ⊗ₜ w)) = (a' * a) ⊗ₜ (v ⊗ₜ w) := fun a a' v w => by
-    simp [e, TensorProduct.AlgebraTensorModule.distribBaseChange, smul_tmul', smul_eq_mul]
+    simp only [AlgebraTensorModule.distribBaseChange, LinearEquiv.trans_symm,
+        LinearEquiv.symm_symm, LinearEquiv.trans_apply, AlgebraTensorModule.cancelBaseChange_tmul,
+        smul_tmul', smul_eq_mul, AlgebraTensorModule.assoc_tmul, e]
   rw [ratEquivariantSignature, hJ'.equivariantSignature_congr e (fun g x => ?_) fun x y => ?_,
     equivariantSignature_tprod hb.baseChange hcℝ (posDef_baseChange hc hcpos), realRep_apply,
     LinearMap.trace_baseChange, ratEquivariantSignature]
   · rfl
   · have h : e.toLinearMap ∘ₗ ((realRep ρ).tprod (realRep σ)) g =
         realRep (ρ.tprod σ) g ∘ₗ e.toLinearMap :=
-      linearMap_baseChange_tmul_ext fun v w => by simp [he]
+      linearMap_baseChange_tmul_ext fun v w => by simp only [tprod_apply, realRep_apply,
+          LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, map_tmul,
+          LinearMap.baseChange_tmul, he, mul_one]
     exact LinearMap.congr_fun h x
   · have h : (BilinForm.baseChange ℝ (b.tmul c)).compl₁₂ e.toLinearMap e.toLinearMap =
         (BilinForm.baseChange ℝ b).tmul (BilinForm.baseChange ℝ c) :=
-      bilin_baseChange_tmul_ext fun v w v' w' => by simp [he, mul_comm]
+      bilin_baseChange_tmul_ext fun v w v' w' => by simp only [LinearMap.compl₁₂_apply,
+          LinearEquiv.coe_toLinearMap, he, mul_one, BilinForm.baseChange_tmul,
+          BilinForm.tensorDistrib_tmul, smul_eq_mul, mul_comm, Rat.smul_one_eq_cast, Rat.cast_mul]
     exact LinearMap.congr_fun₂ h x y
 
 open Classical in

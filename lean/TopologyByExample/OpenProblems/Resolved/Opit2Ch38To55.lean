@@ -257,7 +257,7 @@ theorem extremely_of_dense_differences {G : Type} [Group G] [TopologicalSpace G]
   rintro X t act hcompact hsep hne ⟨hc, hone, hmul⟩
   let T (n : ℤ) := act (a ^ n)
   have ht (n : ℤ) : Continuous (T n) := hc.comp (continuous_const.prodMk continuous_id)
-  have hz (x : X) : T 0 x = x := by simp [T, hone]
+  have hz (x : X) : T 0 x = x := by simp only [zpow_ofNat, pow_zero, hone, T]
   have ha (m n : ℤ) (x : X) : T m (T n x) = T (m + n) x := by
     unfold T
     rw [zpow_add, hmul]
@@ -490,7 +490,7 @@ private theorem marked_clopen {K : Type} [TopologicalSpace K] {f : K → Branch}
   have he : marked f a n = {x | f x (number (initialNode a n)) = true} ∩
       ⋂ i ∈ Finset.range n, {x | f x (number (initialNode a i)) = false} := by
     ext x
-    simp [marked]
+    simp only [marked, mem_ofPred_eq, Finset.mem_range, mem_inter_iff, mem_iInter]
   rw [he]
   exact (h _ _).inter (isClopen_biInter_finset fun _ _ => h _ _)
 
@@ -583,8 +583,11 @@ theorem independent_of_cantor_quotient {K : Type} [TopologicalSpace K]
     exact hab (mem_singleton_iff.mp hb).symm
   refine ⟨range B, ?_, ?_, ?_⟩
   · calc
-      #(range B) = #Branch := by simpa using Cardinal.mk_range_eq_of_injective hinj
-      _ = 𝔠 := by simp [Branch]
+      #(range B) = #Branch := by simpa only [mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat,
+          prod_const, lift_eq_id, id_eq, mk_eq_aleph0,
+          two_power_aleph0] using Cardinal.mk_range_eq_of_injective hinj
+      _ = 𝔠 := by simp only [Branch, mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat,
+          prod_const, lift_eq_id, id_eq, mk_eq_aleph0, two_power_aleph0]
   · rintro _ ⟨a, rfl⟩
     exact ⟨isClosed_closure, ho a⟩
   · intro F G hF hG hdisj
@@ -658,11 +661,11 @@ private def c0Sub : Submodule ℝ (ℕ →ᵇ ℝ) where
   carrier := {f : ℕ →ᵇ ℝ | Tendsto f atTop (𝓝 0)}
   add_mem' {f g} hf hg := by
     change Tendsto (fun n ↦ f n + g n) atTop (𝓝 0)
-    simpa using hf.add hg
+    simpa only [add_zero] using hf.add hg
   zero_mem' := tendsto_const_nhds
   smul_mem' c {f} hf := by
     change Tendsto (fun n ↦ c * f n) atTop (𝓝 0)
-    simpa using hf.const_mul c
+    simpa only [mul_zero] using hf.const_mul c
 
 private abbrev C0 : Type := c0Sub
 
@@ -702,7 +705,7 @@ private noncomputable def listRatToC0 (L : List (ℤ × ℕ)) : C0 :=
           by_cases ht : t < L.length
           · exact Finset.single_le_sum (fun _ _ ↦ norm_nonneg _) (Finset.mem_range.mpr ht)
           · have hnone : L[t]? = none := List.getElem?_eq_none (Nat.le_of_not_lt ht)
-            have h0 : eval t = 0 := by simp [eval, hnone]
+            have h0 : eval t = 0 := by simp only [hnone, eval]
             rw [h0, norm_zero]
             exact Finset.sum_nonneg fun _ _ ↦ norm_nonneg _
         calc dist (eval i) (eval j) ≤ ‖eval i‖ + ‖eval j‖ := by
@@ -715,7 +718,7 @@ private noncomputable def listRatToC0 (L : List (ℤ × ℕ)) : C0 :=
       intro ε hε
       refine ⟨L.length, fun n hn ↦ ?_⟩
       have hnone : L[n]? = none := List.getElem?_eq_none hn
-      have h0 : eval n = 0 := by simp [eval, hnone]
+      have h0 : eval n = 0 := by simp only [hnone, eval]
       simpa [h0] using hε⟩
 
 private lemma separableSpace_C0 : SeparableSpace C0 := by
@@ -742,7 +745,7 @@ private lemma separableSpace_C0 : SeparableSpace C0 := by
       have hget :
           L[i]? = some ((Classical.choose (hrat i)).num, (Classical.choose (hrat i)).den) := by
         rw [List.getElem?_eq_getElem hlen]
-        simp [L]
+        simp only [List.getElem_ofFn, L]
       have hval : (listRatToC0 L).val i = ((Classical.choose (hrat i) : ℚ) : ℝ) := by
         change (match L[i]? with | some p => (p.1 : ℝ) / (p.2 : ℝ) | none => 0) = _
         rw [hget]
@@ -783,11 +786,11 @@ private def snocInc {r : ℕ} (c : Inc r) (m : ℕ) (hm : ∀ i : Fin r, c.val i
 
 private lemma snocInc_castSucc {r : ℕ} (c : Inc r) (m : ℕ) (hm : ∀ i : Fin r, c.val i < m)
     (i : Fin r) : (snocInc c m hm).val i.castSucc = c.val i := by
-  simp [snocInc]
+  simp only [snocInc, Fin.snoc_castSucc]
 
 private lemma snocInc_last {r : ℕ} (c : Inc r) (m : ℕ) (hm : ∀ i : Fin r, c.val i < m) :
     (snocInc c m hm).val (Fin.last r) = m := by
-  simp [snocInc]
+  simp only [snocInc, Fin.snoc_last]
 
 /-- The `m`-th summing-basis element `s_m ∈ C0`: `1` on `{0, ..., m}` and `0` beyond `m`. -/
 private noncomputable def sumElem (m : ℕ) : C0 :=
@@ -920,7 +923,7 @@ private lemma one_le_norm_yVec_sub_of_sep {k : ℕ} (hk : 0 < k) {a b : Inc k}
       have hjle : a.val j ≤ a.val ⟨k - 1, Nat.sub_lt hk Nat.zero_lt_one⟩ :=
         a.property.monotone (show j ≤ ⟨k - 1, _⟩ by change j.val ≤ k - 1; omega)
       exact not_le_of_gt (lt_of_le_of_lt hjle hsep)
-    simp [hemp]
+    simp only [hemp, Finset.card_empty, CharP.cast_eq_zero, zero_div]
   have hb1 : (yVec k b).val i = 1 := by
     rw [yVec_apply]
     have hall : (Finset.univ.filter fun j : Fin k ↦ i ≤ b.val j) = Finset.univ := by
@@ -987,7 +990,7 @@ private lemma exists_weak_ulimit {U : Type} [NormedAddCommGroup U] [NormedSpace 
     exact (hLspec φ).2
   have hv_norm : ‖v‖ ≤ M := by
     obtain ⟨φ, hφnorm, hφv⟩ := exists_dual_vector'' ℝ v
-    have hφv' : φ v = ‖v‖ := by simpa using hφv
+    have hφv' : φ v = ‖v‖ := by simpa only [RCLike.ofReal_real_eq_id, id_eq] using hφv
     have h1 : φ v = Lval φ := (hv φ).symm
     have h2 : Lval φ ≤ ‖φ‖ * M := (hLspec φ).1.2
     have h3 : ‖φ‖ * M ≤ 1 * M := mul_le_mul_of_nonneg_right hφnorm hM
@@ -1033,7 +1036,7 @@ private lemma exists_list_convex_approx {U : Type} [NormedAddCommGroup U] [Norme
       have htne : t.Nonempty := by
         by_contra hemp
         rw [Finset.not_nonempty_iff_eq_empty] at hemp
-        simp [hemp] at hsum
+        simp only [hemp, Finset.sum_empty, zero_ne_one] at hsum
       obtain ⟨i₀, hi₀⟩ := htne
       obtain ⟨a₀, ha₀, _⟩ := hz i₀ hi₀
       exact ⟨a₀, ha₀⟩)
@@ -1046,7 +1049,7 @@ private lemma exists_list_convex_approx {U : Type} [NormedAddCommGroup U] [Norme
     simp only [pickA, dite_eq_left hit]
     exact (Classical.choose_spec (hpick i hit)).1
   · have hmap : L.map Prod.fst = t.toList.map w := by
-      simp [L, List.map_map, Function.comp_def]
+      simp only [List.map_map, comp_def, L]
     have hsum_toList : (t.toList.map w).sum = ∑ i ∈ t, w i := by
       rw [← Multiset.sum_coe, ← Multiset.map_coe, Finset.coe_toList]
       rfl
@@ -1054,7 +1057,7 @@ private lemma exists_list_convex_approx {U : Type} [NormedAddCommGroup U] [Norme
     exact hsum
   · have hsum_eq : (L.map fun p ↦ p.1 • g p.2).sum = y := by
       have hmap : (L.map fun p ↦ p.1 • g p.2) = t.toList.map fun i ↦ w i • g (pickA i) := by
-        simp [L, List.map_map, Function.comp_def]
+        simp only [List.map_map, comp_def, L]
       have hsum_toList : (t.toList.map fun i ↦ w i • g (pickA i)).sum =
           ∑ i ∈ t, w i • g (pickA i) := by
         rw [← Multiset.sum_coe, ← Multiset.map_coe, Finset.coe_toList]
@@ -1078,13 +1081,13 @@ private lemma list_flatMap_sum_eq {α β : Type} (L : List (ℝ × α))
     ((L.flatMap fun p ↦ (M p.2).map fun q ↦ (p.1 * q.1, q.2)).map Prod.fst).sum =
       (L.map Prod.fst).sum := by
   induction L with
-  | nil => simp
+  | nil => simp only [List.flatMap_nil, List.map_nil, List.sum_nil]
   | cons p ps ih =>
     simp only [List.flatMap_cons, List.map_append, List.sum_append, List.map_cons, List.sum_cons]
     have hhead : (((M p.2).map fun q ↦ (p.1 * q.1, q.2)).map Prod.fst).sum = p.1 := by
       have hm : ((M p.2).map fun q ↦ (p.1 * q.1, q.2)).map Prod.fst =
           ((M p.2).map Prod.fst).map (p.1 * ·) := by
-        simp [List.map_map, Function.comp_def]
+        simp only [List.map_map, comp_def]
       rw [hm, List.sum_map_mul_left, List.map_id', hM p List.mem_cons_self, mul_one]
     rw [hhead, ih fun x hx ↦ hM x (List.mem_cons_of_mem p hx)]
 
@@ -1097,7 +1100,8 @@ private lemma list_convex_approx_step {U : Type} [NormedAddCommGroup U] [NormedS
       ((L.flatMap fun p ↦ (M p.2).map fun q ↦ (p.1 * q.1, q.2)).map fun r ↦ r.1 • G₂ r.2).sum‖ ≤
       (L.map Prod.fst).sum * ε := by
   induction L with
-  | nil => simp
+  | nil => simp only [List.map_nil, List.sum_nil, List.flatMap_nil, sub_self, norm_zero, zero_mul,
+      Std.le_refl]
   | cons p ps ih =>
     simp only [List.map_cons, List.sum_cons, List.flatMap_cons, List.map_append, List.sum_append]
     have hhead_eq :
@@ -1105,11 +1109,11 @@ private lemma list_convex_approx_step {U : Type} [NormedAddCommGroup U] [NormedS
           p.1 • ((M p.2).map fun q ↦ q.1 • G₂ q.2).sum := by
       have hm : (((M p.2).map fun q ↦ (p.1 * q.1, q.2)).map fun r ↦ r.1 • G₂ r.2) =
           ((M p.2).map fun q ↦ q.1 • G₂ q.2).map (p.1 • ·) := by
-        simp [List.map_map, Function.comp_def, mul_smul]
+        simp only [List.map_map, comp_def, mul_smul]
       rw [hm]
       induction (M p.2).map (fun q ↦ q.1 • G₂ q.2) with
-      | nil => simp
-      | cons x xs ihx => simp [ihx, smul_add]
+      | nil => simp only [List.map_nil, List.sum_nil, smul_zero]
+      | cons x xs ihx => simp only [List.map_cons, List.sum_cons, ihx, smul_add]
     rw [hhead_eq]
     have hsplit : (p.1 • G₁ p.2 + (ps.map fun p ↦ p.1 • G₁ p.2).sum) -
         (p.1 • ((M p.2).map fun q ↦ q.1 • G₂ q.2).sum +
@@ -1179,7 +1183,7 @@ private lemma list_convex_dist_bound {U : Type} [NormedAddCommGroup U] [NormedSp
           cases ps with
           | nil =>
             right
-            simp [hpzero]
+            simp only [hpzero, List.map_nil, List.sum_nil, add_zero]
           | cons q qs =>
             rcases ih_lt (List.cons_ne_nil q qs) with hlt | hzero
             · left
@@ -1191,9 +1195,9 @@ private lemma list_convex_dist_bound {U : Type} [NormedAddCommGroup U] [NormedSp
               exact hzero
   have hne : L ≠ [] := by
     intro hemp
-    simp [hemp] at hsum
+    simp only [hemp, List.map_nil, List.sum_nil, zero_ne_one] at hsum
   rcases (haux L hnonneg hbd).2 hne with hlt | hzero
-  · simpa [hsum] using hlt
+  · simpa only [gt_iff_lt, hsum, one_smul, one_mul] using hlt
   · linarith
 
 /-! ### 5. Main Kalton disproof -/
@@ -1243,7 +1247,7 @@ private lemma exists_weak_tower
           (le_trans (Finset.le_sup (f := c.val) (Finset.mem_univ i)) (le_max_right _ _)) hm
       have hmcut : cut < m := lt_of_le_of_lt (le_max_left _ _) hm
       refine ⟨⟨m, hmc⟩, hmcut, ?_⟩
-      simp [u, dite_eq_left hmc]
+      simp only [dite_eq_left hmc, u]
     exact ⟨fun c ↦ Classical.choose (hfor c),
       fun c ↦ (Classical.choose_spec (hfor c)).1,
       fun c cut ↦ (Classical.choose_spec (hfor c)).2 cut⟩
@@ -1322,7 +1326,9 @@ private lemma exists_interlacing_approx
         simp only [List.mem_singleton] at hp
         subst hp
         exact ⟨zero_le_one, ⟨fun j ↦ Fin.elim0 j, fun j ↦ Fin.elim0 j⟩⟩
-      · simp [w, hε']
+      · simp only [Fin.zero_eta, List.map_cons, one_smul, List.map_nil, List.sum_cons,
+          List.sum_nil, add_zero, sub_self, norm_zero, CharP.cast_eq_zero, zero_add, one_mul, hε',
+          w]
     | succ r ih =>
       intro hr
       obtain ⟨a, L, hN₀a, hLprop, hLsum, hLdist⟩ := ih (Nat.le_of_succ_le hr)
@@ -1356,7 +1362,7 @@ private lemma exists_interlacing_approx
       have har_gt_a : ∀ i : Fin r, a.val i < ar := by
         intro i
         have hLne : L ≠ [] := by
-          intro hemp; simp [hemp] at hLsum
+          intro hemp; simp only [hemp, List.map_nil, List.sum_nil, zero_ne_one] at hLsum
         obtain ⟨p₀, hp₀⟩ := List.exists_mem_of_ne_nil L hLne
         exact lt_trans ((hLprop p₀ hp₀).2.1 i) (har_gt_L p₀ hp₀ i)
       let a' : Inc (r + 1) := snocInc a ar har_gt_a
@@ -1378,13 +1384,13 @@ private lemma exists_interlacing_approx
           have hspec := hM0prop q₀ hq₀
           exact ⟨hspec.1, q₀.2.val, q₀.2.property, hspec.2, rfl⟩
         · have hm : M.map Prod.fst = M0.map Prod.fst := by
-            simp [M, List.map_map, Function.comp_def]
+            simp only [List.map_map, comp_def, M]
           rw [hm]
           exact hM0sum
         · have hm : (M.map fun q ↦ q.1 • G ⟨r + 1, Nat.lt_succ_of_le hr⟩ q.2) =
               (M0.map fun q ↦
                 q.1 • G ⟨r + 1, Nat.lt_succ_of_le hr⟩ (snocInc b q.2.val q.2.property)) := by
-            simp [M, List.map_map, Function.comp_def]
+            simp only [List.map_map, comp_def, M]
           rw [hm]
           exact hM0dist
       let Mof : Inc r → List (ℝ × Inc (r + 1)) := fun b ↦ Classical.choose (happrox_each b)
@@ -1441,7 +1447,7 @@ private lemma exists_interlacing_approx
         let s1 : U := (L.map fun p ↦ p.1 • G ⟨r, Nat.lt_succ_of_le (Nat.le_of_succ_le hr)⟩ p.2).sum
         let s2 : U := (L'.map fun p ↦ p.1 • G ⟨r + 1, Nat.lt_succ_of_le hr⟩ p.2).sum
         have htri : ‖w - s2‖ ≤ ‖w - s1‖ + ‖s1 - s2‖ := by
-          simpa using norm_add_le (w - s1) (s1 - s2)
+          simpa only [sub_add_sub_cancel] using norm_add_le (w - s1) (s1 - s2)
         push_cast
         linarith
   obtain ⟨a, L, hN₀a, hLprop, hLsum, hLdist⟩ := hind k le_rfl
@@ -1500,7 +1506,7 @@ private lemma not_uniform_embed_C0_into_reflexive
       rw [Subtype.dist_eq, dist_eq_norm]
       change ‖x.val - y.val‖ ≤ (k : ℝ)⁻¹ at hxy
       exact lt_of_le_of_lt hxy hkinv
-    simpa [dist_eq_norm] using hηspec hd
+    simpa only [gt_iff_lt, dist_eq_norm] using hηspec hd
   -- Uniform bound `M` on `{x : C0 | ‖x‖ ≤ 1}`.
   obtain ⟨r, hr, hrspec⟩ := hf 1 zero_lt_one
   obtain ⟨N, hNgt⟩ := exists_nat_gt r⁻¹
@@ -1521,7 +1527,7 @@ private lemma not_uniform_embed_C0_into_reflexive
       induction m with
       | zero =>
         intro _
-        simp
+        simp only [CharP.cast_eq_zero, zero_div, zero_smul, add_zero, Std.le_refl]
       | succ m ih =>
         intro hm
         have hstep_dist :
@@ -1542,7 +1548,7 @@ private lemma not_uniform_embed_C0_into_reflexive
             _ = (N : ℝ)⁻¹ := mul_one _
             _ < r := hNinv
         have hdiff : ‖f ((((m + 1 : ℕ) : ℝ) / (N : ℝ)) • x) - f (((m : ℝ) / (N : ℝ)) • x)‖ < 1 := by
-          simpa [dist_eq_norm] using hrspec hstep_dist
+          simpa only [Nat.cast_add, Nat.cast_one, dist_eq_norm] using hrspec hstep_dist
         have hprev := ih (Nat.le_of_succ_le hm)
         have htri : ‖f ((((m + 1 : ℕ) : ℝ) / (N : ℝ)) • x)‖ ≤
             ‖f ((((m + 1 : ℕ) : ℝ) / (N : ℝ)) • x) - f (((m : ℝ) / (N : ℝ)) • x)‖ +
@@ -1554,7 +1560,7 @@ private lemma not_uniform_embed_C0_into_reflexive
         linarith
     have hN' := hstep N le_rfl
     have hdiv : ((N : ℝ) / (N : ℝ)) = 1 := div_self (Nat.cast_ne_zero.mpr (ne_of_gt hNpos))
-    simpa [hdiv, M] using hN'
+    simpa only [ge_iff_le, hdiv, one_smul] using hN'
   -- Step 2: Summing-basis map `F : Inc k → U`.
   let F : Inc k → U := fun a ↦ f (yVec k a)
   have hF_bound : ∀ a : Inc k, ‖F a‖ ≤ M := fun a ↦
@@ -1575,7 +1581,7 @@ private lemma not_uniform_embed_C0_into_reflexive
   have hsep : a.val ⟨k - 1, Nat.sub_lt hkpos Nat.zero_lt_one⟩ < a'.val ⟨0, hkpos⟩ := by omega
   have hge : δ ≤ ‖F a - F a'‖ := hF_sep hsep
   have htri : ‖F a - F a'‖ ≤ ‖F a - w‖ + ‖w - F a'‖ := by
-    simpa using norm_add_le (F a - w) (w - F a')
+    simpa only [sub_add_sub_cancel] using norm_add_le (F a - w) (w - F a')
   rw [norm_sub_rev w (F a')] at htri
   linarith
 
@@ -1621,16 +1627,20 @@ def nullGroup : Subgroup C(ThreeSphere, ThreeSphere) where
     exact ⟨{
       toFun := fun z ↦ H z * K z
       continuous_toFun := H.continuous.mul K.continuous
-      map_zero_left := by simp
-      map_one_left := by simp
+      map_zero_left := by simp only [ContinuousMap.Homotopy.apply_zero, ContinuousMap.mul_apply,
+          implies_true]
+      map_one_left := by simp only [ContinuousMap.Homotopy.apply_one, ContinuousMap.one_apply,
+          mul_one, implies_true]
     }⟩
   inv_mem' := by
     rintro f ⟨H⟩
     exact ⟨{
       toFun := fun z ↦ (H z)⁻¹
       continuous_toFun := H.continuous.inv
-      map_zero_left := by simp
-      map_one_left := by simp
+      map_zero_left := by simp only [ContinuousMap.Homotopy.apply_zero, ContinuousMap.inv_apply,
+          implies_true]
+      map_one_left := by simp only [ContinuousMap.Homotopy.apply_one, ContinuousMap.one_apply,
+          inv_one, implies_true]
     }⟩
 
 /-- The null-homotopic maps, with a separate type to install the discrete topology. -/
@@ -1854,7 +1864,8 @@ private noncomputable def B (v₁ v₂ : V) : W :=
 
 private lemma B_apply (v₁ v₂ : V) (p : Pair) :
     B v₁ v₂ p = v₁ p.val.1 * v₂ p.val.2 - v₁ p.val.2 * v₂ p.val.1 := by
-  simp [B]
+  simp only [B, Finset.product_union, Finset.union_product, Finset.union_assoc,
+      Finsupp.onFinset_apply]
 
 private lemma B_add_left (v₁ v₂ v₃ : V) : B (v₁ + v₂) v₃ = B v₁ v₃ + B v₂ v₃ := by
   ext p
@@ -1868,11 +1879,11 @@ private lemma B_add_right (v₁ v₂ v₃ : V) : B v₁ (v₂ + v₃) = B v₁ v
 
 private lemma B_zero_left (v : V) : B 0 v = 0 := by
   ext p
-  simp [B_apply]
+  simp only [B_apply, Finsupp.coe_zero, Pi.zero_apply, zero_mul, sub_self]
 
 private lemma B_zero_right (v : V) : B v 0 = 0 := by
   ext p
-  simp [B_apply]
+  simp only [B_apply, Finsupp.coe_zero, Pi.zero_apply, mul_zero, sub_self]
 
 private lemma B_neg_left_self (v : V) : B (-v) v = 0 := by
   ext p
@@ -1895,21 +1906,21 @@ private noncomputable instance : Group G where
   one_mul x := by
     ext p
     · change (0 + x.v) p = x.v p
-      simp
+      simp only [zero_add]
     · change (0 + x.w + B 0 x.v) p = x.w p
-      simp [B_zero_left]
+      simp only [zero_add, B_zero_left, add_zero]
   mul_one x := by
     ext p
     · change (x.v + 0) p = x.v p
-      simp
+      simp only [add_zero]
     · change (x.w + 0 + B x.v 0) p = x.w p
-      simp [B_zero_right]
+      simp only [add_zero, B_zero_right]
   inv_mul_cancel x := by
     ext p
     · change (-x.v + x.v) p = (0 : V) p
-      simp
+      simp only [neg_add_cancel, Finsupp.coe_zero, Pi.zero_apply]
     · change (-x.w + x.w + B (-x.v) x.v) p = (0 : W) p
-      simp [B_neg_left_self]
+      simp only [neg_add_cancel, B_neg_left_self, add_zero, Finsupp.coe_zero, Pi.zero_apply]
 
 private lemma G_one_v : (1 : G).v = 0 := rfl
 private lemma G_one_w : (1 : G).w = 0 := rfl
@@ -2004,20 +2015,21 @@ private def permMat (h : H3) : UnitaryMatrix 27 :=
           rw [h1, inv_mul_cancel_left]
         calc k = equivH3 (equivH3.symm k) := (Equiv.apply_symm_apply _ _).symm
           _ = k₀ := by rw [h2]
-      simp [hne]
+      simp only [hne, ↓reduceIte, RCLike.star_def, MonoidWithZeroHom.map_ite_one_zero, mul_ite,
+          mul_one, mul_zero, ite_self]
     rw [Finset.sum_eq_single k₀ hsingle (by simp)]
     have hk0 : equivH3 (h * equivH3.symm k₀) = i := by
-      simp [k₀]
+      simp only [Equiv.symm_apply_apply, mul_inv_cancel_left, Equiv.apply_symm_apply, k₀]
     rw [hk0, ite_eq_left rfl, one_mul]
     by_cases hij : i = j
     · subst hij
-      simp
+      simp only [↓reduceIte, star_one]
     · have hji : j ≠ i := Ne.symm hij
       simp [hij, hji]⟩
 
 private lemma permMat_one : (permMat 1).val = matId 27 := by
   ext i j
-  simp [permMat, matId]
+  simp only [RCLike.star_def, permMat, one_mul, Equiv.apply_symm_apply, matId]
 
 private lemma permMat_mul (h₁ h₂ : H3) :
     (permMat (h₁ * h₂)).val = matMul (permMat h₁).val (permMat h₂).val := by
@@ -2028,10 +2040,10 @@ private lemma permMat_mul (h₁ h₂ : H3) :
       (if i = equivH3 (h₁ * equivH3.symm k) then (1 : ℂ) else 0) *
         (if k = equivH3 (h₂ * equivH3.symm j) then (1 : ℂ) else 0) = 0 := by
     intro k _ hk
-    simp [k₀] at hk
-    simp [hk]
+    simp only [ne_eq, k₀] at hk
+    simp only [hk, ↓reduceIte, mul_zero]
   rw [Finset.sum_eq_single k₀ hsingle (by simp)]
-  simp [k₀, mul_assoc]
+  simp only [mul_assoc, Equiv.symm_apply_apply, ↓reduceIte, mul_one, k₀]
 
 private lemma permMat_injective : Injective (fun h : H3 ↦ (permMat h).val) := by
   intro h₁ h₂ hEq
@@ -2039,7 +2051,7 @@ private lemma permMat_injective : Injective (fun h : H3 ↦ (permMat h).val) := 
   simp only [permMat, Equiv.symm_apply_apply, mul_one, ↓reduceIte] at hentry
   by_cases h : equivH3 h₁ = equivH3 h₂
   · exact equivH3.injective h
-  · simp [h] at hentry
+  · simp only [h, ↓reduceIte, one_ne_zero] at hentry
 
 private lemma eventually_eq_of_tendsto_permMat {h : ℕ → H3} {h₀ : H3}
     (ht : Tendsto (fun k ↦ permMat (h k)) atTop (𝓝 (permMat h₀))) :
@@ -2051,7 +2063,7 @@ private lemma eventually_eq_of_tendsto_permMat {h : ℕ → H3} {h₀ : H3}
   have ht' : Tendsto (fun k ↦ eval (permMat (h k))) atTop (𝓝 (eval (permMat h₀))) :=
     (hcont.tendsto _).comp ht
   have heval0 : eval (permMat h₀) = 1 := by
-    simp [eval, permMat]
+    simp only [RCLike.star_def, permMat, Equiv.symm_apply_apply, mul_one, ↓reduceIte, eval]
   rw [heval0] at ht'
   have hmem : {z : ℂ | z ≠ 0} ∈ 𝓝 (1 : ℂ) := isOpen_ne.mem_nhds one_ne_zero
   obtain ⟨K, hK⟩ := Filter.eventually_atTop.mp (ht'.eventually hmem)
@@ -2060,7 +2072,7 @@ private lemma eventually_eq_of_tendsto_permMat {h : ℕ → H3} {h₀ : H3}
   simp only [eval, permMat, Equiv.symm_apply_apply, mul_one] at hne
   by_contra hneq
   have heq : equivH3 h₀ ≠ equivH3 (h k) := fun e ↦ hneq (equivH3.injective e).symm
-  simp [heq] at hne
+  simp only [heq, ↓reduceIte, ne_eq, not_true_eq_false] at hne
 
 /-! ### 3. Linear and alternating-bilinear functionals `L`, `Q` and homomorphisms `Φ` -/
 
@@ -2075,7 +2087,7 @@ private lemma L_add (α : ℕ → ZMod 3) (v₁ v₂ : V) : L α (v₁ + v₂) =
     (h := fun i c ↦ α i * c) (fun _ ↦ by ring) (fun _ _ _ ↦ by ring)
 
 private lemma L_zero (α : ℕ → ZMod 3) : L α 0 = 0 := by
-  simp [L]
+  simp only [L, Finsupp.sum_zero_index]
 
 private lemma Q_add (α β : ℕ → ZMod 3) (w₁ w₂ : W) : Q α β (w₁ + w₂) = Q α β w₁ + Q α β w₂ := by
   simpa [Q] using Finsupp.sum_add_index' (f := w₁) (g := w₂)
@@ -2083,7 +2095,7 @@ private lemma Q_add (α β : ℕ → ZMod 3) (w₁ w₂ : W) : Q α β (w₁ + w
     (fun _ ↦ by ring) (fun _ _ _ ↦ by ring)
 
 private lemma Q_zero (α β : ℕ → ZMod 3) : Q α β 0 = 0 := by
-  simp [Q]
+  simp only [Q, Finsupp.sum_zero_index]
 
 private lemma L_eq_sum_of_support_subset (α : ℕ → ZMod 3) (v : V) {S : Finset ℕ}
     (hS : v.support ⊆ S) : L α v = ∑ i ∈ S, α i * v i := by
@@ -2115,7 +2127,7 @@ private lemma sum_lt_add_swap (S : Finset ℕ) (F : ℕ → ℕ → ZMod 3) :
   have hdiag : ∑ i ∈ S, F i i = ∑ p ∈ Peq, F p.1 p.2 := by
     refine Finset.sum_bij (fun i _ ↦ (i, i)) ?_ ?_ ?_ ?_
     · intro i hi
-      simp [Peq, P, hi]
+      simp only [Finset.mem_filter, Finset.mem_product, hi, and_self, Peq, P]
     · intro i₁ _ i₂ _ h
       exact congr_arg Prod.fst h
     · intro p hp
@@ -2238,7 +2250,7 @@ private lemma L_delta (i : ℕ) (v : V) : L (delta i) v = v i := by
   by_cases hi : i ∈ v.support
   · unfold L Finsupp.sum
     rw [Finset.sum_eq_single i (fun j _ hj ↦ by simp [delta, hj]) (fun h ↦ (h hi).elim)]
-    simp [delta]
+    simp only [delta, ↓reduceIte, one_mul]
   · unfold L Finsupp.sum
     rw [Finset.sum_eq_zero (fun j hj ↦ by
       have hne : j ≠ i := fun h ↦ hi (h ▸ hj)
@@ -2254,13 +2266,13 @@ private lemma Q_delta_delta (p : Pair) (w : W) : Q (delta p.val.1) (delta p.val.
     by_cases hqp : q = p
     · subst hqp
       have hne : q.val.1 ≠ q.val.2 := ne_of_lt q.property
-      simp [delta, hne, Ne.symm hne]
+      simp only [delta, ↓reduceIte, mul_one, hne, Ne.symm hne, mul_zero, sub_zero]
     · rw [ite_eq_right hqp]
       have h1 : delta p.val.1 q.val.1 * delta p.val.2 q.val.2 = 0 := by
         by_cases ha : q.val.1 = p.val.1
         · have hb : q.val.2 ≠ p.val.2 := fun hb ↦ hqp (Subtype.ext (Prod.ext ha hb))
-          simp [delta, hb]
-        · simp [delta, ha]
+          simp only [delta, hb, ↓reduceIte, mul_zero]
+        · simp only [delta, ha, ↓reduceIte, mul_ite, mul_one, mul_zero, ite_self]
       have h2 : delta p.val.2 q.val.1 * delta p.val.1 q.val.2 = 0 := by
         by_cases ha : q.val.1 = p.val.2
         · have hb : q.val.2 ≠ p.val.1 := by
@@ -2268,8 +2280,8 @@ private lemma Q_delta_delta (p : Pair) (w : W) : Q (delta p.val.1) (delta p.val.
             have hlt1 : q.val.1 < q.val.2 := q.property
             have hlt2 : p.val.1 < p.val.2 := p.property
             omega
-          simp [delta, hb]
-        · simp [delta, ha]
+          simp only [delta, hb, ↓reduceIte, mul_zero]
+        · simp only [delta, ha, ↓reduceIte, mul_ite, mul_one, mul_zero, ite_self]
       rw [h1, h2, sub_self]
   have hQeq :
       Q (delta p.val.1) (delta p.val.2) w = ∑ q ∈ w.support, (if q = p then 1 else 0) * w q := by
@@ -2280,7 +2292,7 @@ private lemma Q_delta_delta (p : Pair) (w : W) : Q (delta p.val.1) (delta p.val.
   rw [hQeq]
   by_cases hp : p ∈ w.support
   · rw [Finset.sum_eq_single p (fun q _ hq ↦ by simp [hq]) (fun h ↦ (h hp).elim)]
-    simp
+    simp only [↓reduceIte, one_mul]
   · rw [Finset.sum_eq_zero (fun q hq ↦ by
       have hne : q ≠ p := fun h ↦ hp (h ▸ hq)
       simp [hne])]
@@ -2337,7 +2349,7 @@ private lemma no_finite_index_abelian_subgroup :
     intro offset
     let pick : Fin (M + 1) → F := fun k ↦ Classical.choose (hcoset (offset + k.val))
     have hcard : Fintype.card F < Fintype.card (Fin (M + 1)) := by
-      simp [M]
+      simp only [Fintype.card_coe, Fintype.card_fin, lt_add_iff_pos_right, Order.lt_one_iff, M]
     obtain ⟨k₁, k₂, hne, heq⟩ := Fintype.exists_ne_map_eq_of_card_lt pick hcard
     have hmemA : ∀ a b : Fin (M + 1), pick a = pick b →
         (u (offset + a.val))⁻¹ * u (offset + b.val) ∈ A := by
@@ -2364,18 +2376,24 @@ private lemma no_finite_index_abelian_subgroup :
   simp only [G_mul_w, Finsupp.add_apply, B_apply] at hxy
   have hxv1 : x.v i₁ = -1 := by
     have hne : j₁ ≠ i₁ := ne_of_gt hij₁
-    simp [x, u, G_mul_v, G_inv_v, hne]
+    simp only [G_mul_v, G_inv_v, Finsupp.coe_add, Finsupp.coe_neg, Pi.add_apply, Pi.neg_apply,
+        Finsupp.single_eq_same, ne_eq, hne, not_false_eq_true, Finsupp.single_eq_of_ne', add_zero,
+        x, u]
   have hxv2 : x.v i₂ = 0 := by
     have h1 : i₁ ≠ i₂ := by omega
     have h2 : j₁ ≠ i₂ := by omega
-    simp [x, u, G_mul_v, G_inv_v, h1, h2]
+    simp only [G_mul_v, G_inv_v, Finsupp.coe_add, Finsupp.coe_neg, Pi.add_apply, Pi.neg_apply,
+        ne_eq, h1, not_false_eq_true, Finsupp.single_eq_of_ne', neg_zero, h2, add_zero, x, u]
   have hyv1 : y.v i₁ = 0 := by
     have h1 : i₂ ≠ i₁ := by omega
     have h2 : j₂ ≠ i₁ := by omega
-    simp [y, u, G_mul_v, G_inv_v, h1, h2]
+    simp only [G_mul_v, G_inv_v, Finsupp.coe_add, Finsupp.coe_neg, Pi.add_apply, Pi.neg_apply,
+        ne_eq, h1, not_false_eq_true, Finsupp.single_eq_of_ne', neg_zero, h2, add_zero, y, u]
   have hyv2 : y.v i₂ = -1 := by
     have hne : j₂ ≠ i₂ := ne_of_gt hij₂
-    simp [y, u, G_mul_v, G_inv_v, hne]
+    simp only [G_mul_v, G_inv_v, Finsupp.coe_add, Finsupp.coe_neg, Pi.add_apply, Pi.neg_apply,
+        Finsupp.single_eq_same, ne_eq, hne, not_false_eq_true, Finsupp.single_eq_of_ne', add_zero,
+        y, u]
   simp only [p, hxv1, hxv2, hyv1, hyv2] at hxy
   have hcontra : (1 : ZMod 3) = -1 := by
     have h0 : x.w p + y.w p + (-1 * -1 - 0 * 0) = y.w p + x.w p + (0 * 0 - -1 * -1) := hxy
@@ -2477,7 +2495,7 @@ private lemma dual_escape (u : ℕ → V)
         simp [α, hno])
       (fun h ↦ (h (hidx_mem K)).elim)]
     have hex : ∃ m : ℕ, idx K = idx m := ⟨K, rfl⟩
-    simp [α, hex]
+    simp only [hex, ↓reduceIte, one_mul, α]
   have hzero : L α (u (seq K)) = 0 := hK (seq K) (hseq_ge K)
   rw [hL] at hzero
   exact (Finsupp.mem_support_iff.mp (hidx_mem K)) hzero
@@ -2503,7 +2521,7 @@ private noncomputable def row (i : ℕ) (w : W) : V :=
 
 private lemma row_apply (i : ℕ) (w : W) (j : ℕ) :
     row i w j = if h : i < j then w ⟨(i, j), h⟩ else if h' : j < i then -w ⟨(j, i), h'⟩ else 0 := by
-  simp [row]
+  simp only [row, Finsupp.onFinset_apply]
 
 private lemma L_row_eq_Q_delta (i : ℕ) (β : ℕ → ZMod 3) (w : W) :
     L β (row i w) = Q (delta i) β w := by
@@ -2549,7 +2567,7 @@ private lemma L_row_eq_Q_delta (i : ℕ) (β : ℕ → ZMod 3) (w : W) :
     refine Finset.sum_eq_zero fun j hj ↦ ?_
     have hji : j = i := (Finset.mem_filter.mp hj).2
     subst hji
-    simp [row_apply]
+    simp only [row_apply, lt_self_iff_false, ↓reduceDIte, mul_zero]
   rw [hSeq, add_zero]
   -- Now split `w.support` into `p.val.1 = i`, `p.val.2 = i`, and neither.
   let W1 := w.support.filter (fun p : Pair ↦ p.val.1 = i)
@@ -2581,7 +2599,7 @@ private lemma L_row_eq_Q_delta (i : ℕ) (β : ℕ → ZMod 3) (w : W) :
   have hW0 : ∑ p ∈ W0, (delta i p.val.1 * β p.val.2 - delta i p.val.2 * β p.val.1) * w p = 0 := by
     refine Finset.sum_eq_zero fun p hp ↦ ?_
     have hne := (Finset.mem_filter.mp hp).2
-    simp [delta, hne.1, hne.2]
+    simp only [delta, hne.1, ↓reduceIte, zero_mul, hne.2, sub_self]
   rw [hW0, add_zero]
   have hsum1 : ∑ j ∈ S_gt, β j * row i w j =
       ∑ p ∈ W1, (delta i p.val.1 * β p.val.2 - delta i p.val.2 * β p.val.1) * w p := by
@@ -2614,7 +2632,7 @@ private lemma L_row_eq_Q_delta (i : ℕ) (β : ℕ → ZMod 3) (w : W) :
     rw [row_apply, dite_eq_left hlt]
     have hpeq : (⟨(i, p.val.2), hlt⟩ : Pair) = p := Subtype.ext (Prod.ext h1.symm rfl)
     rw [hpeq]
-    simp [delta, h1, hne]
+    simp only [delta, h1, ↓reduceIte, one_mul, hne, zero_mul, sub_zero]
   have hsum2 : ∑ j ∈ S_lt, β j * row i w j =
       ∑ p ∈ W2, (delta i p.val.1 * β p.val.2 - delta i p.val.2 * β p.val.1) * w p := by
     have hlt_sub : ∀ j ∈ S_lt, j ∉ (W2.image (fun p : Pair ↦ p.val.1)) → β j * row i w j = 0 := by
@@ -2648,7 +2666,7 @@ private lemma L_row_eq_Q_delta (i : ℕ) (β : ℕ → ZMod 3) (w : W) :
     rw [row_apply, dite_eq_right hnotgt, dite_eq_left hlt]
     have hpeq : (⟨(p.val.1, i), hlt⟩ : Pair) = p := Subtype.ext (Prod.ext rfl h2.symm)
     rw [hpeq]
-    simp [delta, h2, hne]
+    simp only [mul_neg, delta, hne, ↓reduceIte, h2, zero_mul, one_mul, zero_sub, neg_mul]
   rw [hsum1, hsum2]
 
 /-- Four-point bilinear identity for `Q`: changing `α` at `i*` and `β` at `j*` (`i* < j*`)
@@ -2711,13 +2729,13 @@ private lemma caseB_contradiction (w : ℕ → W) (K₀ : ℕ)
     have h4 := Q_four_point α β (w k) p
     have hne : w k p ≠ 0 := Finsupp.mem_support_iff.mp hp
     have hα1B : ∀ t ∈ B, α1 t = α t := fun t ht ↦ by
-      simp [α1, show t ≠ p.val.1 from fun e ↦ h1 (e ▸ ht)]
+      simp only [show t ≠ p.val.1 from fun e ↦ h1 (e ▸ ht), ↓reduceIte, α1]
     have hα0B : ∀ t ∈ B, α0 t = α t := fun t ht ↦ by
-      simp [α0, show t ≠ p.val.1 from fun e ↦ h1 (e ▸ ht)]
+      simp only [show t ≠ p.val.1 from fun e ↦ h1 (e ▸ ht), ↓reduceIte, α0]
     have hβ1B : ∀ t ∈ B, β1 t = β t := fun t ht ↦ by
-      simp [β1, show t ≠ p.val.2 from fun e ↦ h2 (e ▸ ht)]
+      simp only [show t ≠ p.val.2 from fun e ↦ h2 (e ▸ ht), ↓reduceIte, β1]
     have hβ0B : ∀ t ∈ B, β0 t = β t := fun t ht ↦ by
-      simp [β0, show t ≠ p.val.2 from fun e ↦ h2 (e ▸ ht)]
+      simp only [show t ≠ p.val.2 from fun e ↦ h2 (e ▸ ht), ↓reduceIte, β0]
     by_cases c11 : Q α1 β1 (w k) ≠ 0
     · exact ⟨α1, β1, hα1B, hβ1B, c11⟩
     · by_cases c10 : Q α1 β0 (w k) ≠ 0
@@ -3070,7 +3088,7 @@ theorem coe_infty {I : Type} [TopologicalSpace I] [DiscreteTopology I] :
 theorem level_infty (d : Sheet) : Tendsto (fun n : ℕ ↦ ((n, d) : Level) : ℕ → OnePoint Level)
     atTop (𝓝 ∞) := by
   have h := (show Injective (fun n : ℕ ↦ (n, d)) from fun _ _ e ↦ congrArg Prod.fst e)
-  simpa [Nat.cofinite_eq_atTop, Function.comp_def] using coe_infty.comp h.tendsto_cofinite
+  simpa only [comp_def, Nat.cofinite_eq_atTop] using coe_infty.comp h.tendsto_cofinite
 
 end
 
@@ -3326,19 +3344,20 @@ theorem separableSpace_W : SeparableSpace W := inferInstance
 theorem eq_innerSL_toDual_symm (ψ : L2 →L[ℝ] ℝ) :
     ψ = innerSL ℝ ((InnerProductSpace.toDual ℝ L2).symm ψ) := by
   ext w
-  simp [InnerProductSpace.toDual_symm_apply]
+  simp only [coe_innerSL_apply, InnerProductSpace.toDual_symm_apply]
 
 /-- The decomposition of a functional on `W` along the two factors. -/
 theorem functional_apply (φ : W →L[ℝ] ℝ) (s : ℝ) (y : L2) :
     φ (s, y) = s * φ (1, 0) + φ (0, y) := by
-  have : ((s, y) : W) = s • ((1 : ℝ), (0 : L2)) + ((0 : ℝ), y) := by simp
+  have : ((s, y) : W) = s • ((1 : ℝ), (0 : L2)) + ((0 : ℝ), y) := by simp only [Prod.smul_mk,
+      smul_eq_mul, mul_one, smul_zero, Prod.mk_add_mk, add_zero, zero_add]
   rw [this, map_add, map_smul, smul_eq_mul]
 
 /-- The functional `w ↦ Φ (⟪w, ·⟫ ∘ snd)` on `ℓ²` attached to an element `Φ` of the bidual. -/
 noncomputable def sndDual (Φ : (W →L[ℝ] ℝ) →L[ℝ] ℝ) : L2 →L[ℝ] ℝ :=
   LinearMap.mkContinuous
     { toFun := fun w => Φ ((innerSL ℝ w).comp (ContinuousLinearMap.snd ℝ ℝ L2))
-      map_add' := fun w w' => by simp [ContinuousLinearMap.add_comp]
+      map_add' := fun w w' => by simp only [map_add, ContinuousLinearMap.add_comp]
       map_smul' := fun c w => by simp [ContinuousLinearMap.smul_comp] }
     ‖Φ‖ fun w => by
       refine (Φ.le_opNorm _).trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _))
@@ -3361,7 +3380,8 @@ theorem isReflexiveBanach_W : IsReflexiveBanach W := by
       (innerSL ℝ z).comp (ContinuousLinearMap.snd ℝ ℝ L2) := by
     refine ContinuousLinearMap.ext fun p => ?_
     rw [← Prod.mk.eta (p := p), functional_apply, hz]
-    simp [mul_comm]
+    simp only [Prod.mk.eta, add_apply, smul_apply, ContinuousLinearMap.coe_fst', smul_eq_mul,
+        mul_comm, ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_snd', coe_innerSL_apply]
   have hΦ : Φ ((innerSL ℝ z).comp (ContinuousLinearMap.snd ℝ ℝ L2)) = φ (0, y) := by
     change sndDual Φ z = _
     rw [hz, ← InnerProductSpace.toDual_symm_apply, real_inner_comm]
@@ -3406,15 +3426,15 @@ theorem one_le_distExt_one_zero : 1 ≤ distExt (1, 0) := by
   rw [extremeSet_eq] at hp
   rw [Prod.dist_eq]
   refine le_trans (le_of_eq ?_) (le_max_right _ _)
-  simpa [dist_comm] using hp.2.symm
+  simpa only [dist_comm, dist_zero_right] using hp.2.symm
 
 /-- The points `(1, bₙ)` lie on the unit sphere. -/
 theorem norm_one_basis (n : ℕ) : ‖((1 : ℝ), stdBasis n)‖ = 1 := by
-  simp [Prod.norm_def, stdBasis.orthonormal.1 n]
+  simp only [Prod.norm_def, norm_one, stdBasis.orthonormal.1 n, max_self]
 
 /-- The point `(1, 0)` lies on the unit sphere. -/
 theorem norm_one_zero : ‖((1 : ℝ), (0 : L2))‖ = 1 := by
-  simp [Prod.norm_def]
+  simp only [Prod.norm_def, norm_one, norm_zero, zero_le_one, sup_of_le_left]
 
 /-- The coefficients of a vector in the standard basis tend to zero. -/
 theorem tendsto_inner_basis (z : L2) :
@@ -3559,7 +3579,8 @@ lemma pure_none_ne_map_some {α : Type} (w : Ultrafilter α) :
   have h1 : ({none} : Set (Option α)) ∈ (pure none : Ultrafilter (Option α)) := rfl
   rw [heq] at h1
   have hemp : (∅ : Set α) ∈ w := by
-    have : some ⁻¹' ({none} : Set (Option α)) = ∅ := by ext a; simp
+    have : some ⁻¹' ({none} : Set (Option α)) = ∅ := by ext a; simp only [mem_preimage,
+        mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
     exact this ▸ h1
   exact Ultrafilter.empty_notMem hemp
 
@@ -3589,11 +3610,13 @@ lemma u_map_fst : u.map Prod.fst = v := by
     ext n
     by_cases hn : n ∈ V
     · refine iff_of_true ?_ hn
-      have h1 : {k : ℕ | (n, k) ∈ Prod.fst ⁻¹' V} = univ := by ext k; simp [hn]
+      have h1 : {k : ℕ | (n, k) ∈ Prod.fst ⁻¹' V} = univ := by ext k; simp only [mem_preimage, hn,
+          ofPred_true, mem_univ]
       change {k : ℕ | (n, k) ∈ Prod.fst ⁻¹' V} ∈ (v : Filter ℕ)
       rw [h1]; exact Filter.univ_mem
     · refine iff_of_false ?_ hn
-      have h0 : {k : ℕ | (n, k) ∈ Prod.fst ⁻¹' V} = ∅ := by ext k; simp [hn]
+      have h0 : {k : ℕ | (n, k) ∈ Prod.fst ⁻¹' V} = ∅ := by ext k; simp only [mem_preimage, hn,
+          ofPred_false, mem_empty_iff_false]
       change {k : ℕ | (n, k) ∈ Prod.fst ⁻¹' V} ∉ v
       rw [h0]; exact Ultrafilter.empty_notMem
   rw [heq]
@@ -3666,7 +3689,8 @@ lemma eq_map_section_of_map_snd {α : Type} (w : Ultrafilter α)
     have hrange : range (some : α → Option α) ∈ U.map (fun q ↦ q.val.2) := by
       rw [hU]
       change some ⁻¹' range some ∈ w
-      have : some ⁻¹' range (some : α → Option α) = univ := by ext a; simp
+      have : some ⁻¹' range (some : α → Option α) = univ := by ext a; simp only [preimage_range,
+          mem_univ]
       rw [this]
       exact Filter.univ_mem
     refine Filter.mem_of_superset hrange ?_
@@ -3899,9 +3923,9 @@ private theorem digit {k : ℕ} [NeZero k] (h : CyclicTests k) (n : ℕ) (m : �
     exact_mod_cast (by linarith : 2 * |(a : ℝ)| ≤ q)
   · intro x hx
     apply he (x : ZMod q)
-    simpa using (ZMod.finEquiv k).injective hx
+    simpa only [Int.cast_add] using (ZMod.finEquiv k).injective hx
   · intro i
-    have hi : ‖χ i (a : ZMod q)‖ < δ / 2 := by simpa using hs i.succ
+    have hi : ‖χ i (a : ZMod q)‖ < δ / 2 := by simpa only [Fin.cons_succ] using hs i.succ
     rw [mul_comm m, mul_smul]
     exact lt_of_le_of_lt (norm_le_norm_sub_add _ (χ i (a : ZMod q)))
       ((add_lt_add ((hχ i a).trans_lt hl) hi).trans_eq (add_halves δ))
@@ -4058,7 +4082,7 @@ private theorem constant_in_closure (he : IsExtremelyAmenable G)
   have hconst : (fun _ : G ↦ b.val 1) = b.val := by
     funext x
     have hh : b.val (1 * x) = b.val 1 := congrArg (fun c : K ↦ c.val 1) (hb x)
-    simpa using hh.symm
+    simpa only [one_mul] using hh.symm
   exact ⟨b.val 1, hconst.symm ▸ b.property⟩
 
 /-- Outside the closure of the differences, the original set and the corresponding
@@ -4216,7 +4240,8 @@ theorem norm_basisVec (n : ℕ) (a : ℂ) : ‖basisVec n a‖ = ‖a‖ :=
 theorem exists_orthonormal_seq :
     ∃ b : ℕ → Hsp, (∀ n, ‖b n‖ = 1) ∧ ∀ m n, m ≠ n → inner ℂ (b m) (b n) = 0 := by
   refine ⟨fun n => basisVec n 1, fun n => by simp, fun m n hmn => ?_⟩
-  simp [basisVec, lp.inner_single_left, hmn]
+  simp only [basisVec, lp.inner_single_left, lp.single_apply, ne_eq, hmn, not_false_eq_true,
+      Pi.single_eq_of_ne, RCLike.inner_apply, map_one, mul_one]
 
 /-- The scale factors `c n = 1 + 1 / (n + 1)`. -/
 noncomputable abbrev scale (n : ℕ) : ℝ := 1 + 1 / ((n : ℝ) + 1)
@@ -4305,7 +4330,7 @@ theorem disproved : ¬ MegrelishviliUnitaryHilbertActionEquinormal := by
   have hG := h Hsp inferInstance separableSpace_Hsp exists_orthonormal_seq (UnitarySOT Hsp)
     (UnitarySOT.unitarySOTHomeomorph Hsp) inferInstance (fun _ => rfl) (fun _ _ _ => rfl)
   refine not_separated (hG.2 setA setB ?_ ?_ arePiDisjoint_setA_setB)
-  · exact isClosed_range_basisVec (fun _ => 1) fun _ => by simp
+  · exact isClosed_range_basisVec (fun _ => 1) fun _ => by simp only [norm_one, Std.le_refl]
   · refine isClosed_range_basisVec (fun n => (scale n : ℂ)) fun n => ?_
     have := one_lt_scale n
     rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]

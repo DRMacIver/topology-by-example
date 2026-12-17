@@ -109,13 +109,13 @@ private theorem needed {r w a b : ℕ} (hn : weight X = r) (hw : spread X = w)
       have h := (mk_le_mk_of_subset (insert_subset hz' (insert_subset hy' hk))).trans_eq hn
       rw [mk_insert hz'', mk_insert hy, he] at h
       exact_mod_cast h
-    simpa using one hy' hy
+    simpa only [add_zero, Order.add_one_le_iff, gt_iff_lt] using one hy' hy
   split
   · rename_i hb'
     obtain ⟨_, _, y, hy', hy, _⟩ := larger hD hk (by rw [hb, he]; exact_mod_cast hb')
-    simpa using one hy' hy
+    simpa only [add_zero, Order.add_one_le_iff, gt_iff_lt] using one hy' hy
   have h := he.ge.trans ((mk_le_mk_of_subset hk).trans_eq hn)
-  simpa using (show w ≤ r by exact_mod_cast h)
+  simpa only [add_zero, ge_iff_le] using (show w ≤ r by exact_mod_cast h)
 
 /-- Necessary conditions for the unfloored invariants on a nonempty finite space. -/
 theorem size_constraints [Nonempty X] {n r w a b e : ℕ} (h : Profile X n r a b w e) :
@@ -773,7 +773,7 @@ private theorem dominates_of_mem_closure {D : Set Space} (hd : D ⊆ nonzeroCoor
   obtain ⟨d, hm, hD⟩ := mem_closure_iff.mp hx _ (around_open origin f) (mem_around _ _)
   refine ⟨_, mem_range_self ⟨d, hD⟩, Eventually.of_forall fun i ↦ ?_⟩
   have h : |d.coord i| < radius (f i) := by
-    simpa [Real.dist_eq, origin] using mem_ball.mp (hm i)
+    simpa only [origin, dist_zero_right, Real.norm_eq_abs] using mem_ball.mp (hm i)
   exact le_of_not_gt (fun he ↦ (h.trans_le (radius_anti he.le)).not_ge (hg ⟨d, hD⟩ i).le)
 
 theorem box_tightness : dominatingNumber ≤ tightness Space := by
@@ -833,7 +833,7 @@ def densityZeroCof : Cardinal.{0} := Order.cof {A : Set ℕ // IsDensityZero A}
 
 theorem densityZeroCof_le_continuum : densityZeroCof ≤ 𝔠 := by
   refine (Order.cof_le_cardinalMk _).trans ((mk_subtype_le _).trans_eq ?_)
-  simp [two_power_aleph0]
+  simp only [mk_set, mk_eq_aleph0, two_power_aleph0]
 
 namespace Blocks
 
@@ -887,7 +887,8 @@ private theorem count_ge (n : ℕ) :
     m n ≤ countBelow (blocks m) (start m n + m n) := by
   have hs : Ico (start m n) (start m n + m n) ⊆ blocks m ∩ Iio (start m n + m n) :=
     fun _ h ↦ ⟨mem_iUnion.mpr ⟨n, h⟩, h.2⟩
-  simpa [countBelow] using ncard_le_ncard hs ((finite_Iio _).inter_of_right _)
+  simpa only [countBelow, ge_iff_le, ncard_Ico_nat,
+      add_tsub_cancel_left] using ncard_le_ncard hs ((finite_Iio _).inter_of_right _)
 
 end Blocks
 
@@ -1130,7 +1131,8 @@ theorem pseudocharacter_ordinalFan : pseudocharacter OrdinalFan = ℵ₀ := by
       {apex (!c)}ᶜ ∩ ⋂ i : ℕ, (range fun a ↦ grid a i)ᶜ := by
     ext x
     cases x with
-    | grid a i => simp
+    | grid a i => simp only [mem_singleton_iff, reduceCtorEq, mem_inter_iff, mem_compl_iff,
+        not_false_eq_true, mem_iInter, mem_range, grid.injEq, exists_eq_left, forall_eq, and_false]
     | apex b => cases c <;> cases b <;> simp
   rw [he]
   exact isClosed_singleton.isOpen_compl.isGδ.inter
@@ -1384,7 +1386,8 @@ private def finalPart (b : OmegaOne) (n : ℕ) : Set VaughanSpace :=
 
 private theorem open_finalPart (b : OmegaOne) (n : ℕ) : IsOpen (finalPart b n) := by
   have ho : IsOpen {x | b < rank x} := by
-    have he : {x | b < rank x} = {x | rank x ≤ b}ᶜ := by ext; simp
+    have he : {x | b < rank x} = {x | rank x ≤ b}ᶜ := by ext; simp only [mem_ofPred_eq,
+        mem_compl_iff, not_le]
     rw [he]
     exact (isClosed_setOf_rank_le b).isOpen_compl
   refine (ho.inter (isOpen_iff_mem_nhds.mpr ?_)).inter (isClosed_setOf_isExtra _).isOpen_compl
@@ -1398,9 +1401,9 @@ private theorem cover_finalPart {U : Set OrdinalFan} (hx : apex true ∈ U)
   rintro (⟨a, i⟩ | ⟨a, ha⟩ | ⟨a, ha, c⟩) ⟨⟨hb, hn⟩, he⟩
   · exact h a hb i hn
   · change tipColour a ≠ false at he
-    simpa [collapse, Bool.eq_true_of_not_eq_false he] using hx
+    simpa only [mem_preimage, collapse, Bool.eq_true_of_not_eq_false he] using hx
   · change c ≠ false at he
-    simpa [collapse, Bool.eq_true_of_not_eq_false he] using hx
+    simpa only [Bool.eq_true_of_not_eq_false he, mem_preimage, collapse] using hx
 
 private theorem fibre_apex (x : VaughanSpace) : collapse x = apex true ↔ IsExtra true x := by
   cases x <;> simp [collapse, IsExtra]
@@ -1685,11 +1688,14 @@ private def joinOpen (A : Set ℕ) (V : Set (ℕ → ℕ)) := nat '' A ∪ seq '
 private theorem isOpen_joinOpen {A : Set ℕ} (ha : A ∈ hyperfilter ℕ)
     {V : Set (ℕ → ℕ)} (hv : IsOpen V) : IsOpen (joinOpen A V) := by
   refine Or.inr ⟨mem_of_superset ha fun n hn ↦ Or.inl (mem_image_of_mem nat hn), ?_⟩
-  have he : UltrafilterBaireExtension.seq ⁻¹' joinOpen A V = V := by ext; simp [joinOpen]
+  have he : UltrafilterBaireExtension.seq ⁻¹' joinOpen A V = V := by ext; simp only [joinOpen,
+      preimage_union, mem_union, mem_preimage, mem_image, reduceCtorEq, and_false, exists_const,
+      seq.injEq, exists_eq_right, false_or]
   rwa [he]
 
 private theorem open_nat (A : Set ℕ) (ha : A ∈ hyperfilter ℕ) : IsOpen (nat '' A) := by
-  simpa [joinOpen] using isOpen_joinOpen ha (isOpen_empty (X := ℕ → ℕ))
+  simpa only [joinOpen, image_empty, empty_subset,
+      sup_of_le_left] using isOpen_joinOpen ha (isOpen_empty (X := ℕ → ℕ))
 
 theorem ultraBaire_size : #UltrafilterBaireExtension = 𝔠 := by
   have he : #(ℕ → ℕ) = 𝔠 := by
@@ -1829,15 +1835,16 @@ def uniformDoubleDiagram :
   t := dup
   R := ∅
   small := countable_empty
-  extra := by simp
+  extra := by simp only [mem_empty_iff_false, IsEmpty.forall_iff, implies_true]
   cover := by rintro (x | x | x) <;> simp
   hi := fun _ _ h ↦ core.inj h
   bi := fun _ _ h ↦ base.inj h
   ti := fun _ _ h ↦ dup.inj h
-  ne := by simp
+  ne := by simp only [ne_eq, reduceCtorEq, not_false_eq_true, implies_true]
   open_d := by
     intro A ha
-    have hb : base ⁻¹' (core '' A) = ∅ := by ext; simp
+    have hb : base ⁻¹' (core '' A) = ∅ := by ext; simp only [mem_preimage, mem_image, reduceCtorEq,
+        and_false, exists_const, mem_empty_iff_false]
     refine ⟨fun _ ↦ mem_of_superset ha (subset_preimage_image _ _),
       ?_, by simp⟩
     rw [hb]
@@ -1858,13 +1865,16 @@ def uniformDoubleDiagram :
     let U := core '' A ∪ dup '' V ∪ base '' (V \ {z})
     have hm : core ⁻¹' U ∈ F :=
       mem_of_superset ha fun _ h ↦ Or.inl (Or.inl (mem_image_of_mem _ h))
-    have hb : base ⁻¹' U = V \ {z} := by ext; simp [U]
+    have hb : base ⁻¹' U = V \ {z} := by ext; simp only [preimage_union, mem_union, mem_preimage,
+        mem_image, reduceCtorEq, and_false, exists_const, or_self, Set.mem_sdiff,
+        mem_singleton_iff, base.injEq, exists_eq_right, false_or, U]
     refine ⟨fun _ ↦ hm,  ?_, ?_⟩
     · change IsOpen (base ⁻¹' U)
       rw [hb]
       exact hv.sdiff isClosed_singleton
     intro y hy
-    have hyV : y ∈ V := by simpa using hy
+    have hyV : y ∈ V := by simpa only [mem_union, mem_image, reduceCtorEq, and_false, exists_const,
+        dup.injEq, exists_eq_right, false_or, Set.mem_sdiff, mem_singleton_iff, or_false] using hy
     by_cases he : y = z
     · subst y
       exact ⟨V, hv, hyV, fun _ h ↦ Or.inl (Or.inr (mem_image_of_mem _ h)),
@@ -1944,7 +1954,7 @@ private theorem open_core : IsOpenEmbedding core := by
   intro A ha
   rcases UniformUltrafilterOmegaOne.isOpen_iff.mp ha with h | rfl
   · exact uniformDoubleDiagram.open_d _ h
-  simp
+  simp only [image_empty, isOpen_empty]
 
 theorem uniformDouble_tightness : ℵ₁ ≤ tightness UniformUltrafilterDoubledCantor :=
   uniform_tightness.trans (tightness_le_of_isEmbedding open_core.isEmbedding)
@@ -2050,10 +2060,14 @@ private theorem extraBase : Doubled.HasBase CompactUltrafilterDoubledCantor inft
       fun _ ↦ s.finite_toSet.subset ?_, ?_, ?_⟩, mem_insert _ _⟩
     · intro i hi
       exact by_contra fun hn ↦ hi (mem_insert_of_mem _ (mem_image_of_mem _ hn))
-    · have he : base ⁻¹' V s = ∅ := by ext; simp [V]
+    · have he : base ⁻¹' V s = ∅ := by ext; simp only [mem_preimage, mem_insert_iff, reduceCtorEq,
+        mem_image, mem_compl_iff, SetLike.mem_coe, and_false, exists_const, or_self,
+        mem_empty_iff_false, V]
       rw [he]
       exact isOpen_empty
-    · simp [V]
+    · simp only [mem_insert_iff, reduceCtorEq, mem_image, mem_compl_iff, SetLike.mem_coe,
+        and_false, exists_const, or_self, imp_false, ne_eq, not_not, nat.injEq, exists_eq_right,
+        false_or, Ultrafilter.mem_coe, IsEmpty.forall_iff, implies_true, V]
   intro U ho hx
   have hf := ho.2.1 hx
   refine ⟨_, mem_range_self hf.toFinset, insert_subset hx (image_subset_iff.mpr ?_)⟩
@@ -2067,15 +2081,16 @@ def compactDoubleDiagram : Doubled.Diagram CompactUltrafilterDoubledCantor ℕ (
   t := dup
   R := {infty}
   small := countable_singleton _
-  extra := by simpa using extraBase
+  extra := by simpa only [mem_singleton_iff, forall_eq] using extraBase
   cover := by rintro (_ | x | x | x) <;> simp
   hi := fun _ _ h ↦ nat.inj h
   bi := fun _ _ h ↦ base.inj h
   ti := fun _ _ h ↦ dup.inj h
-  ne := by simp
+  ne := by simp only [ne_eq, reduceCtorEq, not_false_eq_true, implies_true]
   open_d := by
     intro A ha
-    have hb : base ⁻¹' (nat '' A) = ∅ := by ext; simp
+    have hb : base ⁻¹' (nat '' A) = ∅ := by ext; simp only [mem_preimage, mem_image, reduceCtorEq,
+        and_false, exists_const, mem_empty_iff_false]
     refine ⟨fun _ ↦ mem_of_superset ha (subset_preimage_image _ _), by simp,
       ?_, by simp⟩
     rw [hb]
@@ -2096,13 +2111,16 @@ def compactDoubleDiagram : Doubled.Diagram CompactUltrafilterDoubledCantor ℕ (
     let U := nat '' A ∪ dup '' V ∪ base '' (V \ {z})
     have hm : nat ⁻¹' U ∈ (hyperfilter ℕ) :=
       mem_of_superset ha fun _ h ↦ Or.inl (Or.inl (mem_image_of_mem _ h))
-    have hb : base ⁻¹' U = V \ {z} := by ext; simp [U]
+    have hb : base ⁻¹' U = V \ {z} := by ext; simp only [preimage_union, mem_union, mem_preimage,
+        mem_image, reduceCtorEq, and_false, exists_const, or_self, Set.mem_sdiff,
+        mem_singleton_iff, base.injEq, exists_eq_right, false_or, U]
     refine ⟨fun _ ↦ hm, by simp, ?_, ?_⟩
     · change IsOpen (base ⁻¹' U)
       rw [hb]
       exact hv.sdiff isClosed_singleton
     intro y hy
-    have hyV : y ∈ V := by simpa using hy
+    have hyV : y ∈ V := by simpa only [mem_union, mem_image, reduceCtorEq, and_false, exists_const,
+        dup.injEq, exists_eq_right, false_or, Set.mem_sdiff, mem_singleton_iff, or_false] using hy
     by_cases he : y = z
     · subst y
       exact ⟨V, hv, hyV, fun _ h ↦ Or.inl (Or.inr (mem_image_of_mem _ h)),
@@ -2243,7 +2261,8 @@ private theorem sigmaUniform_profile : Layer.Profile SigmaCompactUniformUltrafil
   apply Layer.profile core_injective
   · intro A hA
     refine Or.inr ⟨mem_of_superset hA (subset_preimage_image _ _), ?_⟩
-    simp
+    simp only [mem_image, reduceCtorEq, and_false, exists_const, not_exists, not_and,
+        IsEmpty.forall_iff, implies_true]
   · exact fun _ ho hn ↦ (ho.resolve_left hn.ne_empty).1
   · exact (countable_range tip).mono (by rintro (a | n) h <;> simp_all)
   · exact ⟨tip 0, by simp⟩
@@ -2256,7 +2275,8 @@ private theorem sigmaUniform_profile : Layer.Profile SigmaCompactUniformUltrafil
     refine Or.inr ⟨mem_of_superset hA (fun i hi ↦ mem_insert_of_mem _
       (Or.inl (mem_image_of_mem _ hi))), ?_⟩
     intro m hm
-    obtain rfl : m = n := by simpa using hm
+    obtain rfl : m = n := by simpa only [mem_insert_iff, tip.injEq, mem_union, mem_image,
+        reduceCtorEq, and_false, exists_const, mem_compl_iff, or_self, or_false] using hm
     refine hb.subset fun i hi ↦ ?_
     exact by_contra fun hn ↦ hi (mem_insert_of_mem _ (Or.inr (mem_image_of_mem _ hn)))
 
@@ -2294,7 +2314,8 @@ private theorem nonHomogeneousUniform_profile :
   apply Layer.profile core_injective
   · intro A hA
     refine Or.inr ⟨mem_of_superset hA (subset_preimage_image _ _), ?_⟩
-    simp
+    simp only [mem_image, reduceCtorEq, and_false, exists_const, not_exists, not_and,
+        IsEmpty.forall_iff]
   · exact fun _ ho hn ↦ (ho.resolve_left hn.ne_empty).1
   · exact (countable_singleton infty).mono (by rintro (a | _) h <;> simp_all)
   · exact ⟨infty, by simp⟩
@@ -2395,7 +2416,7 @@ private theorem compactUniform_profile : Layer.Profile CompactUniformUltrafilter
   apply Layer.profile core_injective
   · intro A hA
     refine Or.inr ⟨mem_of_superset hA (subset_preimage_image _ _), ?_⟩
-    simp
+    simp only [mem_image, reduceCtorEq, and_false, exists_const, IsEmpty.forall_iff]
   · exact fun _ ho hn ↦ (ho.resolve_left hn.ne_empty).1
   · exact (countable_singleton infty).mono (by rintro (a | _) h <;> simp_all)
   · exact ⟨infty, by simp⟩
@@ -2442,7 +2463,7 @@ private theorem lindelofUniform_profile : Layer.Profile LindelofUniformUltrafilt
   apply Layer.profile core_injective
   · intro A hA
     refine Or.inr ⟨mem_of_superset hA (subset_preimage_image _ _), ?_⟩
-    simp
+    simp only [mem_image, reduceCtorEq, and_false, exists_const, IsEmpty.forall_iff]
   · exact fun _ ho hn ↦ (ho.resolve_left hn.ne_empty).1
   · exact (countable_singleton infty).mono (by rintro (a | _) h <;> simp_all)
   · exact ⟨infty, by simp⟩

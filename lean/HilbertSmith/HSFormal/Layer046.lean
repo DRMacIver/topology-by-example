@@ -106,7 +106,7 @@ lemma sum {ι : Type*} (s : Finset ι) {e : ι → (P.C ⟶ P.C)} (he : ∀ i, P
     (horth : ∀ i j, i ≠ j → e i ≫ e j = 0) : P.IsReducing (∑ i ∈ s, e i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using zero
+  | empty => simpa only [Finset.sum_empty] using zero
   | insert a s ha ih =>
     rw [Finset.sum_insert ha]
     refine (he a).add ih ?_ ?_
@@ -121,7 +121,7 @@ def cut {e : P.C ⟶ P.C} (he : P.IsReducing e) : SymPoincare J N where
   C := P.C
   p := P.p ≫ e
   p_idem := by rw [assoc, he.kar]
-  support r hr := by simp [P.support r hr]
+  support r hr := by simp only [comp_f, P.support r hr, zero_comp]
   φ := P.φ ≫ e
   φ_kar := by
     simp only [dualHom_comp, assoc, P.dualHom_p_comp_φ_assoc, he.adj_assoc, he.idem_assoc]
@@ -131,7 +131,7 @@ def cut {e : P.C ⟶ P.C} (he : P.IsReducing e) : SymPoincare J N where
     exact h ▸ P.symm.conj e
   poincare := by
     obtain ⟨ψ, hψ, ⟨H₁⟩, ⟨H₂⟩⟩ := P.poincare
-    have hψ' : P.p ≫ ψ = ψ := by rw [← hψ]; simp
+    have hψ' : P.p ≫ ψ = ψ := by rw [← hψ]; simp only [p_idem_assoc]
     have hd : dualHom J N e ≫ dualHom J N e = dualHom J N e := by rw [← dualHom_comp, he.idem]
     have hdc : dualHom J N e ≫ dualHom J N P.p = dualHom J N P.p ≫ dualHom J N e := by
       rw [← dualHom_comp, ← dualHom_comp, he.comm]
@@ -139,9 +139,9 @@ def cut {e : P.C ⟶ P.C} (he : P.IsReducing e) : SymPoincare J N where
       ⟨homotopyCongr ((H₂.compRight (dualHom J N e)).compLeft (dualHom J N e)) ?_ ?_⟩⟩
     · simp only [assoc, dualHom_comp]
       rw [he.idem_assoc, reassoc_of% hd, hdc, ← he.comm_assoc, reassoc_of% hψ]
-    · simp [he.adj_assoc, he.idem]
+    · simp only [assoc, he.adj_assoc, he.idem]
     · rw [he.comm_assoc, he.idem]
-    · simp [he.adj_assoc, he.idem_assoc]
+    · simp only [assoc, he.adj_assoc, he.idem_assoc]
     · rw [dualHom_comp, reassoc_of% hdc, hd, hdc]
 
 /-- `P ≃ P.cut e` when `pe = p`. -/
@@ -171,11 +171,11 @@ def cutAddIsometry {e₁ e₂ : P.C ⟶ P.C} (h₁ : P.IsReducing e₁) (h₂ : 
 def zero (C : ChainComplex V ℤ) : SymPoincare J N where
   C := C
   p := 0
-  p_idem := by simp
+  p_idem := by simp only [comp_zero]
   support _ _ := rfl
   φ := 0
-  φ_kar := by simp
-  symm := by simp [IsStrictSymm]
+  φ_kar := by simp only [dualHom_zero, comp_zero]
+  symm := by simp only [IsStrictSymm, transposeHom_zero]
   poincare := ⟨0, by simp, ⟨.ofEq (by simp)⟩, ⟨.ofEq (by simp)⟩⟩
 
 /-- Two complexes with `p = 0` are isometric. -/
@@ -237,8 +237,9 @@ def lift {M : Type*} [AddCommGroup M] (f : SymPoincare A.inv N → M)
     (hnull : ∀ P, NullCobordant P → f P = 0) : Lconc A N →+ M :=
   QuotientAddGroup.lift _ (FreeAddCommGroup.lift f) <| (AddSubgroup.closure_le _).mpr <| by
     rintro x (⟨P, Q, b⟩ | ⟨P, hP⟩)
-    · simp [hsum]
-    · simp [hnull P hP]
+    · simp only [SetLike.mem_coe, AddMonoidHom.mem_ker, map_sub, FreeAddCommGroup.lift_apply_of,
+        hsum, add_sub_cancel_left, sub_self]
+    · simp only [SetLike.mem_coe, AddMonoidHom.mem_ker, FreeAddCommGroup.lift_apply_of, hnull P hP]
 
 @[simp]
 lemma lift_cls {M : Type*} [AddCommGroup M] (f : SymPoincare A.inv N → M) (hsum hnull)
@@ -349,7 +350,7 @@ def adjNatTrans : Φ.F ⟶ Ψ.F where
   app X := B.inv.star (ι.app X)
   naturality X Y f := by
     have := congrArg B.inv.star (ι.naturality (A.inv.star f))
-    simpa [B.inv.star_comp, Φ.map_star, Ψ.map_star, B.inv.star_star] using this.symm
+    simpa only [Φ.map_star, B.inv.star_comp, B.inv.star_star, Ψ.map_star] using this.symm
 
 @[reassoc (attr := simp)]
 lemma map_comp_star_app {X Y : A} (f : X ⟶ Y) :
@@ -376,9 +377,17 @@ variable {ι} (hι : ∀ X, ι.app X ≫ B.inv.star (ι.app X) = 𝟙 _)
 include hι
 
 lemma isReducing_retractIdem : (P.map Φ).IsReducing (retractIdem ι P) where
-  idem := by ext; simp [reassoc_of% (hι _)]
-  comm := by ext; simp
-  adj := by ext; simp [B.inv.star_comp, B.inv.star_star]
+  idem := by ext; simp only [SymPoincare.map_C, Functor.mapHomologicalComplex_obj_X, comp_f,
+      NatTrans.mapHomologicalComplex_app_f, NatTrans.comp_app, adjNatTrans_app, assoc,
+      reassoc_of% (hι _)]
+  comm := by ext; simp only [SymPoincare.map_C, Functor.mapHomologicalComplex_obj_X, comp_f,
+      NatTrans.mapHomologicalComplex_app_f, NatTrans.comp_app, adjNatTrans_app,
+      Functor.mapHomologicalComplex_map_f, assoc, NatTrans.naturality,
+      NatTrans.mapHomologicalComplex_comp]
+  adj := by ext; simp only [SymPoincare.map_C, dualComplex_X, Functor.mapHomologicalComplex_obj_X,
+      comp_f, dualHom_f, NatTrans.mapHomologicalComplex_app_f, NatTrans.comp_app, adjNatTrans_app,
+      B.inv.star_comp, B.inv.star_star, InvFunctor.mapDual_f, assoc, map_comp_star_app_assoc,
+      NatTrans.naturality]
 
 /-- `Φ(P)` cut down by `ι^* ι` is isometric to `Ψ(P)`. -/
 def retractIsometry :
@@ -426,7 +435,10 @@ theorem map_eq_of_unitaryIso {Φ Ψ : A ⟶ B} (e : InvCat.UnitaryIso Φ Ψ) :
     (map Φ : Lconc A N →+ _) = map Ψ := by
   ext P
   rw [map_cls, map_cls, map_retract e.iso.inv (fun X ↦ by simp [e.star_inv]), cls_cut_of_eq]
-  ext; simp [e.star_inv]
+  ext; simp only [SymPoincare.map_C, Functor.mapHomologicalComplex_obj_X, NatTrans.naturality,
+      NatTrans.mapHomologicalComplex_comp, NatTrans.comp_app, assoc, comp_f,
+      NatTrans.mapHomologicalComplex_app_f, adjNatTrans_app, e.star_inv,
+      Functor.mapHomologicalComplex_map_f, Iso.hom_inv_id_app_assoc]
 
 lemma hom_sum_f {ι : Type*} {X Y : ChainComplex B ℤ} (s : Finset ι) (f : ι → (X ⟶ Y)) (r : ℤ) :
     (∑ i ∈ s, f i).f r = ∑ i ∈ s, (f i).f r :=
@@ -440,8 +452,12 @@ theorem map_finSum {ι : Type*} [Fintype ι] {Φ : ι → (A ⟶ B)} {S : A ⟶ 
   simp only [map_cls, AddMonoidHom.finsetSum_apply]
   have he i := isReducing_retractIdem P (h.inc_star_self i)
   have horth : ∀ i j, i ≠ j → retractIdem (h.inc i) P ≫ retractIdem (h.inc j) P = 0 :=
-    fun i j hij ↦ by ext; simp [reassoc_of% (h.inc_star_ne i j hij)]
-  have htot : ∑ i, retractIdem (h.inc i) P = 𝟙 _ := by ext; simp [hom_sum_f, h.total]
+    fun i j hij ↦ by ext; simp only [SymPoincare.map_C, Functor.mapHomologicalComplex_obj_X,
+        comp_f, NatTrans.mapHomologicalComplex_app_f, NatTrans.comp_app, adjNatTrans_app, assoc,
+        reassoc_of% (h.inc_star_ne i j hij), zero_comp, comp_zero, zero_f]
+  have htot : ∑ i, retractIdem (h.inc i) P = 𝟙 _ := by ext; simp only [SymPoincare.map_C,
+      Functor.mapHomologicalComplex_obj_X, hom_sum_f, NatTrans.mapHomologicalComplex_app_f,
+      NatTrans.comp_app, adjNatTrans_app, h.total, id_f]
   rw [← cls_cut_of_eq (P.map S) (SymPoincare.IsReducing.sum Finset.univ he horth)
     (by rw [htot, comp_id]), cls_cut_sum _ _ _ he horth]
   exact Finset.sum_congr rfl fun i _ ↦ (map_retract _ (h.inc_star_self i) P).symm
@@ -609,7 +625,8 @@ def pi (P : ∀ i, SymPoincare (A i).inv N) : SymPoincare (InvCat.pi A).inv N wh
   symm := Hom.ext (funext fun r ↦ funext fun i ↦ by
     have := congr_hom (P i).symm r
     rw [transposeHom_f] at this ⊢
-    simp
+    simp only [dualComplex_X, pi_units_smul_apply, pi_comp_apply, pi_star_apply, piDualHom_f,
+        pi_eqToHom_apply]
     exact this)
   poincare := by
     choose ψ hψ H₁ H₂ using fun i ↦ (P i).poincare
@@ -654,20 +671,21 @@ def single (i : ι) : A i ⟶ pi A where
       map := singleMap A i
       map_id X := funext fun j ↦ by
         by_cases h : j = i
-        · subst h; simp [singleMap_self]
+        · subst h; simp only [singleMap_self, id_comp, eqToHom_trans, eqToHom_refl, pi_id_apply]
         · exact (singleObj_isZero A h X).eq_of_src _ _
       map_comp f g := funext fun j ↦ by
         by_cases h : j = i
-        · subst h; simp [singleMap_self]
+        · subst h; simp only [singleMap_self, assoc, pi_comp_apply, eqToHom_trans_assoc,
+            eqToHom_refl, id_comp]
         · simp [singleMap_ne A h] }
   additive := ⟨fun {X Y f g} ↦ funext fun j ↦ by
     by_cases h : j = i
-    · subst h; simp [singleMap_self]
+    · subst h; simp only [singleMap_self, add_comp, comp_add, pi_add_apply]
     · simp [singleMap_ne A h]⟩
   map_star f := funext fun j ↦ by
     by_cases h : j = i
-    · subst h; simp [singleMap_self, (A j).inv.star_comp, star_eqToHom]
-    · simp [singleMap_ne A h]
+    · subst h; simp only [singleMap_self, pi_star_apply, (A j).inv.star_comp, star_eqToHom, assoc]
+    · simp only [singleMap_ne A h, pi_star_apply, StrictInvolution.star_zero]
 
 @[simp] lemma single_obj (i : ι) (X : A i) : (single A i).F.obj X = singleObj A i X := rfl
 
@@ -681,10 +699,12 @@ def singleInc (i : ι) : (eval A i ≫ single A i).F ⟶ (𝟙 (pi A) : pi A ⟶
   naturality X Y f := funext fun j ↦ by
     erw [pi_comp_apply, pi_comp_apply]
     by_cases h : j = i
-    · subst h; simp [singleMap_self]
+    · subst h; simp only [comp_F, Functor.comp_obj, single_obj, id_F, Functor.id_obj,
+        Functor.comp_map, single_map, singleMap_self, Function.update_self, Functor.id_map]
       erw [Category.assoc, Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
       rfl
-    · simp [Function.update_of_ne h]
+    · simp only [comp_F, Functor.comp_obj, single_obj, id_F, Functor.id_obj, Functor.comp_map,
+        single_map, Function.update_of_ne h, Functor.id_map]
       erw [comp_zero, zero_comp]
 
 lemma singleInc_self (i : ι) (X : pi A) :
@@ -700,7 +720,8 @@ lemma singleInc_star_self (i : ι) (X : pi A) :
     (singleInc A i).app X ≫ (pi A).inv.star ((singleInc A i).app X) = 𝟙 _ := funext fun j ↦ by
   erw [pi_comp_apply, pi_star_apply]
   by_cases h : j = i
-  · subst h; simp [singleInc_self]
+  · subst h; simp only [comp_F, Functor.comp_obj, single_obj, id_F, Functor.id_obj, singleInc_self,
+      pi_id_apply]
     erw [star_eqToHom, eqToHom_trans, eqToHom_refl]
   · exact (singleObj_isZero A h _).eq_of_src _ _
 
@@ -708,9 +729,11 @@ lemma singleInc_star_ne {i j : ι} (hij : i ≠ j) (X : pi A) :
     (singleInc A i).app X ≫ (pi A).inv.star ((singleInc A j).app X) = 0 := funext fun k ↦ by
   erw [pi_comp_apply, pi_star_apply]
   by_cases h : k = i
-  · subst h; simp [singleInc_ne A hij]
+  · subst h; simp only [comp_F, Functor.comp_obj, single_obj, id_F, Functor.id_obj,
+      singleInc_ne A hij, pi_zero_apply]
     erw [StrictInvolution.star_zero, comp_zero]; rfl
-  · simp [singleInc_ne A h]
+  · simp only [comp_F, Functor.comp_obj, single_obj, id_F, Functor.id_obj, singleInc_ne A h,
+      pi_zero_apply]
     erw [zero_comp]; rfl
 
 lemma sum_singleInc_apply (S : Finset ι) (X : pi A) (k : ι) :
@@ -719,10 +742,11 @@ lemma sum_singleInc_apply (S : Finset ι) (X : pi A) (k : ι) :
   rw [pi_sum_apply]
   split_ifs with hk
   · rw [Finset.sum_eq_single k (fun i _ hi ↦ by
-      erw [pi_comp_apply, pi_star_apply]; simp [singleInc_ne A (Ne.symm hi)]
+      erw [pi_comp_apply, pi_star_apply]; simp only [id_F, Functor.id_obj, comp_F,
+          Functor.comp_obj, single_obj, singleInc_ne A (Ne.symm hi)]
       erw [comp_zero]; rfl) (by simp [hk])]
     erw [pi_comp_apply, pi_star_apply]
-    simp [singleInc_self]
+    simp only [id_F, Functor.id_obj, comp_F, Functor.comp_obj, single_obj, singleInc_self]
     erw [star_eqToHom, eqToHom_trans, eqToHom_refl]
   · exact Finset.sum_eq_zero fun i hi ↦ by
       erw [pi_comp_apply, pi_star_apply]
@@ -909,7 +933,7 @@ theorem finSuppComparison_injective :
   obtain ⟨P, rfl⟩ := cls_surjective x
   obtain ⟨S, hS⟩ := exists_support P
   rw [cls_eq_sum_single P hS, hx]
-  simp
+  simp only [Pi.zero_apply, map_zero, Finset.sum_const_zero]
 
 end Lconc
 

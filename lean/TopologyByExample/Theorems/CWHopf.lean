@@ -237,7 +237,8 @@ theorem cap_tens (f : V I →ₗ[𝕜] 𝕜) (x : V I) (y : V J) :
 
 @[simp]
 theorem capR_tens (f : V J →ₗ[𝕜] 𝕜) (x : V I) (y : V J) :
-    capR f (tens x y) = f y • x := by simp [capR]
+    capR f (tens x y) = f y • x := by simp only [capR, lift_tens, LinearMap.flip_apply,
+        LinearMap.coe_smulRight, LinearMap.smul_apply, LinearMap.id_coe, id_eq]
 
 private theorem aug_sign (A : Chains.{u}) (x : V A.B) : aug A.g (sign A x) = aug A.g x := by
   induction x using lin with
@@ -753,7 +754,8 @@ def braid : Morphism (tensor (tensor A A) (tensor B B)) (tensor (tensor A B) (te
       rw [braidLinear, extend_e, map_smul, aug_e, aug_e]
       simp only [tensorDegree, smul_eq_mul]
       by_cases hj : A.g j = 0
-      · simp [hj, and_assoc]
+      · simp only [hj, zero_mul, pow_zero, zero_add, Nat.add_eq_zero_iff, and_assoc, mul_ite,
+          mul_one, mul_zero, add_zero]
       · simp only [Nat.add_eq_zero_iff, hj, false_and, and_false, ↓reduceIte, mul_zero]
 
 theorem braid_tens {n m : ℕ} {x : V A.B} {y : V B.B}
@@ -1090,12 +1092,19 @@ theorem vertex_eq (i : SX X) (hi : (sing X).g i = 0) : s.P (e i) = s.U := by
     ext x
     have hx : x = .single 0 := Subsingleton.elim x _
     subst x
-    simp [stdFaceMap, pathToSimplex, StdSimplex.map_single]
+    simp only [Nat.reduceAdd, pathToSimplex, Fin.isValue, stdFaceMap, Fin.succAbove_zero,
+        ContinuousMap.comp_assoc, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+        StdSimplex.map_single, Fin.succ_zero_eq_one, Homeomorph.coe_toContinuousMap,
+        StdSimplex.homeomorphI_single_one, Path.coe_toContinuousMap, Path.target]
   have h1 : (pathToSimplex γ).comp (stdFaceMap (1 : Fin 2)) = constSimplex 0 HSpace.e := by
     ext x
     have hx : x = .single 0 := Subsingleton.elim x _
     subst x
-    simp [stdFaceMap, pathToSimplex, constSimplex, StdSimplex.map_single]
+    simp only [Nat.reduceAdd, pathToSimplex, Fin.isValue, stdFaceMap, ContinuousMap.comp_assoc,
+        ContinuousMap.comp_apply, ContinuousMap.coe_mk, StdSimplex.map_single, ne_eq, one_ne_zero,
+        not_false_eq_true, Fin.succAbove_ne_zero_zero, Homeomorph.coe_toContinuousMap,
+        StdSimplex.homeomorphI_single_zero, Path.coe_toContinuousMap, Path.source, constSimplex,
+        ContinuousMap.const_apply]
   have hp := s.kills (incl X 1 (Finsupp.single (pathToSimplex γ) 1))
   rw [d_incl, concreteBoundary_single, Fin.sum_univ_two] at hp
   simp only [h0, h1, Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one,
@@ -1260,10 +1269,12 @@ theorem Split.detect {X : Type*} [TopologicalSpace X] (s : Split X)
       Classical.byContradiction fun ht ↦ (Nat.find_min he hnm) ⟨hn, ht⟩
     rw [← incl_proj X n hx, s.P_incl, Subsingleton.elim (s.p n _) 0, map_zero, map_zero]
   · rw [s.P_incl, s.pi]
-  · simp [s.pi, hf]
+  · simp only [LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply, proj_incl, s.pi,
+      smul_eq_mul, ne_eq, hf, not_false_eq_true, inv_mul_cancel₀]
   intro n hn x hx
   rw [← incl_proj X n hx]
-  simp [proj_ne X hn.symm]
+  simp only [LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply, proj_ne X hn.symm,
+      map_zero, smul_eq_mul, mul_zero]
 
 end TopologyByExample.CWComplexes.Hopf
 
@@ -1616,7 +1627,8 @@ private def reduce (p n : ℕ) : ConcreteChain ℤ X n →ₗ[ℤ] ConcreteChain
 
 private lemma reduce_single (p n : ℕ) (s : C(StdSimplex ℝ (Fin (n + 1)), X)) (r : ℤ) :
     reduce p n (Finsupp.single s r) = Finsupp.single s (r : ZMod p) := by
-  simp [reduce, Finsupp.mapRange_single]
+  simp only [reduce, Finsupp.mapRange.linearMap_apply, AddMonoidHom.coe_toIntLinearMap,
+      Int.coe_castAddHom, Finsupp.mapRange_single]
 
 private lemma reduce_d (p n : ℕ) (c : ConcreteChain ℤ X (n + 1)) :
     concreteBoundary (ZMod p) X n (reduce p (n + 1) c) =

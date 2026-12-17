@@ -143,12 +143,6 @@ jobs:
       num_waves: ${{ steps.plan.outputs.num_waves || '0' }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          filter: blob:none
-          sparse-checkout: |
-            lean
-            tools
-            .github/actions
 
       - name: Check whether Lean inputs changed
         id: scope
@@ -1442,16 +1436,41 @@ jobs:
 
       # Warnings, including Mathlib's standard linter set, are errors. Modules that are up to date
       # replay their stored messages, so an old warning fails the build as a new one does.
+      # On cold runs, final-wave / silo modules (merge-pre) are already unpacked and read-only,
+      # so linting them in parallel with the tiny merge-root build overlaps ~14s off Bucket B.
       - name: lake build --wfail
         id: build
         if: env.BUILD == 'true'
         working-directory: lean
-        run: lake build --wfail --fail-fast
+        run: |
+          if [ "${COLD:-}" = "true" ] && [ -f /tmp/lean-shard-plan.json ]; then
+            python3 ../tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge-pre > /tmp/merge-pre-lint.txt
+            if [ -s /tmp/merge-pre-lint.txt ]; then
+              echo "Running lake build --wfail in parallel with pre-merge lint ($(wc -l < /tmp/merge-pre-lint.txt) modules)..."
+              (LEAN_NUM_THREADS=2 lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-pre-lint.txt) > /tmp/merge-pre-lint.log 2>&1 &
+              lint_pid=$!
+              build_rc=0
+              lake build --wfail --fail-fast || build_rc=$?
+              lint_rc=0
+              wait "$lint_pid" || lint_rc=$?
+              if [ "$lint_rc" -ne 0 ]; then
+                echo "::error::Pre-merge lint failed:"
+                cat /tmp/merge-pre-lint.log
+              else
+                echo "=== Pre-merge lint passed ==="
+                tail -n 15 /tmp/merge-pre-lint.log
+              fi
+              if [ "$build_rc" -ne 0 ]; then exit "$build_rc"; fi
+              if [ "$lint_rc" -ne 0 ]; then exit "$lint_rc"; fi
+              exit 0
+            fi
+          fi
+          lake build --wfail --fail-fast
 
-      # Run post-build checks across 2 balanced parallel buckets (~35-39s wall on 4 vCPUs;
+      # Run post-build checks across 2 balanced parallel buckets (~34s wall on 4 vCPUs;
       # 3 concurrent Lean processes thrashed the 4-vCPU runner in benchmarks):
-      # bucket A = catalogue (~30s)
-      # bucket B = awards + merge-lint (cold) + rank-export/compiled-claims fallbacks (~32s)
+      # bucket A = catalogue (~34s)
+      # bucket B = awards (~28s) + merge-post lint (cold, ~2s) + fallbacks
       - name: Check claims, awards, and rank data
         if: env.BUILD == 'true'
         run: |
@@ -1469,8 +1488,8 @@ jobs:
             echo "=== Running awards ==="
             .venv/bin/python tools/check_awards.py
             if [ "$COLD" = "true" ]; then
-              echo "=== Running merge lint (final wave + merge roots) ==="
-              python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge > /tmp/merge-lint.txt
+              echo "=== Running merge-post lint (merge roots) ==="
+              python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge-post > /tmp/merge-lint.txt
               if [ -s /tmp/merge-lint.txt ]; then
                 (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
               fi

@@ -74,7 +74,7 @@ def ind (n : ℕ) : C := fun k ↦ decide (k = n)
 theorem tendsto_ind : Tendsto ind atTop (𝓝 fun _ ↦ false) := by
   refine tendsto_pi_nhds.mpr fun k ↦ tendsto_nhds_of_eventually_eq ?_
   filter_upwards [eventually_gt_atTop k] with n hn
-  simp [ind, hn.ne]
+  simp only [ind, hn.ne, decide_false]
 
 /-- The convergent sequence `{ind n} ∪ {0}` in Cantor space. -/
 def Sset : Set C := insert (fun _ ↦ false) (range ind)
@@ -85,7 +85,7 @@ abbrev S : Type := Sset
 /-- Distinct singletons have distinct indicator functions. -/
 theorem ind_injective : Function.Injective ind := fun m n h ↦ by
   have := congrFun h m
-  simpa [ind, eq_comm] using this
+  simpa only [ind, decide_true, true_eq_decide_iff] using this
 
 /-- The convergent sequence is compact. -/
 theorem compactSpace_S : CompactSpace S :=
@@ -316,7 +316,7 @@ instance : SeqCompactSpace H := by
   · have hconst : ∀ n, (u (ψ (φ n)) : ℝ → ZMod 2) x = c₀ := fun n ↦ by
       by_contra h
       exact hx (mem_iUnion.2 ⟨φ n, by simpa [hcψ] using h⟩)
-    have hgx : g x = c₀ := by simp [g, hx]
+    have hgx : g x = c₀ := by simp only [hx, ↓reduceDIte, g]
     change Tendsto (fun n ↦ (u (ψ (φ n)) : ℝ → ZMod 2) x) atTop (𝓝 (g x))
     simp only [hconst, hgx]
     exact tendsto_const_nhds
@@ -336,7 +336,7 @@ theorem isSeqClosed_C : IsSeqClosed C := by
 theorem one_notMem_C : one ∉ C := by
   intro h
   refine Cardinal.not_countable_real (h.mono fun x _ ↦ ?_)
-  simp [one]
+  simp only [one, ne_eq, one_ne_zero, not_false_eq_true, ofPred_true, mem_univ]
 
 theorem one_mem_closure_C : one ∈ closure C := by
   classical
@@ -349,7 +349,7 @@ theorem one_mem_closure_C : one ∈ closure C := by
     by_contra h
     exact hx (by simp [f, show x ∉ I from h])
   refine ⟨⟨f, 0, hfin⟩, hIt fun x hx ↦ ?_, hfin⟩
-  have : f x = 1 := by simp [f, Finset.mem_coe.1 hx]
+  have : f x = 1 := by simp only [Finset.mem_coe.1 hx, ↓reduceIte, f]
   change f x ∈ w x
   rw [this]
   exact (hw x hx).2
@@ -511,7 +511,7 @@ theorem Reserve.decide (h : Reserve F S) (A : Set D) :
     exact hn.elim (fun e ↦ e.2 (hh.mp e.1)) fun e ↦ e.1 (hh.mpr e.2)
   refine ⟨d, hv' hn, fun i hi ↦ ?_⟩
   have hn' : i ∉ t := fun hit ↦ hr i hi (Or.inr hit)
-  simpa [hn'] using hd i (Finset.mem_union_right _ hi)
+  simpa only [hn', ↓reduceIte] using hd i (Finset.mem_union_right _ hi)
 
 /-- A fresh bit can be assigned either value. -/
 theorem Reserve.force (h : Reserve F S) {i : Bit} (hi : i ∉ S) (p : Prop) :
@@ -525,7 +525,7 @@ theorem Reserve.force (h : Reserve F S) {i : Bit} (hi : i ∉ S) (p : Prop) :
     (fun j ↦ if j = i then p else b j) _ (mem_inf_principal.mp hu)
   refine ⟨d, hd (by simpa using hb i (by simp)), fun j hj ↦ ?_⟩
   have hne : j ≠ i := fun he ↦ ht j hj (Or.inl he)
-  simpa [hne] using hb j (Finset.mem_insert_of_mem hj)
+  simpa only [hne, ↓reduceIte] using hb j (Finset.mem_insert_of_mem hj)
 
 /-- A requirement asks for a particular map to fail to send one ultrafilter to another. -/
 abbrev Task := ℕ × ℕ × (D → D)
@@ -558,12 +558,12 @@ private theorem advance (f : ℕ → Filter D) (h : ∀ i, Reserve (f i) S) (hs 
       Reserve (f i ⊓ 𝓟 (g ⁻¹' B)ᶜ) (S ∪ ↑t) := by
     rcases ht with ht | ht
     · refine ⟨{d | ¬read r d}, ?_, ?_⟩
-      · simpa using (h j).force hr False
-      · simpa [preimage, compl_ofPred] using ht
+      · simpa only [iff_false] using (h j).force hr False
+      · simpa only [preimage, mem_ofPred_eq, compl_ofPred, Decidable.not_not] using ht
     · exact ⟨{d | read r d}, by simpa using (h j).force hr True, ht⟩
   let u k := if k = i then f i ⊓ 𝓟 (g ⁻¹' B)ᶜ else if k = j then f j ⊓ 𝓟 B else f k
-  have hi : u i = f i ⊓ 𝓟 (g ⁻¹' B)ᶜ := by simp [u]
-  have hj : u j = f j ⊓ 𝓟 B := by simp [u, Ne.symm hij]
+  have hi : u i = f i ⊓ 𝓟 (g ⁻¹' B)ᶜ := by simp only [↓reduceIte, u]
+  have hj : u j = f j ⊓ 𝓟 B := by simp only [Ne.symm hij, ↓reduceIte, u]
   refine ⟨⟨u, insert r t⟩, ?_, ?_, ?_⟩
   · intro k
     change u k ≤ f k
@@ -571,7 +571,7 @@ private theorem advance (f : ℕ → Filter D) (h : ∀ i, Reserve (f i) S) (hs 
     · subst k; rw [hi]; exact inf_le_left
     by_cases hkj : k = j
     · subst k; rw [hj]; exact inf_le_left
-    simp [u, hk, hkj]
+    simp only [hk, ↓reduceIte, hkj, Std.le_refl, u]
   · intro _
     refine ⟨B, ?_, ?_⟩
     · change B ∈ u j
@@ -605,7 +605,8 @@ private theorem limit_reserve {ι : Type} [LinearOrder ι] (v : ι → Stage)
     (hr : ∀ i n, Reserve ((v i).base n) (used v)) (n : ℕ) :
     Reserve (limit v n) (used v) := by
   rcases isEmpty_or_nonempty ι with he | he
-  · simpa [limit] using rows_reserve.weaken (empty_subset (used v))
+  · simpa only [limit, iInf_of_isEmpty, _root_.sInf_empty, le_top,
+      inf_of_le_left] using rows_reserve.weaken (empty_subset (used v))
   intro t ht b U hu
   have hd : Directed (· ≥ ·) (fun i ↦ (v i).base n) := fun i j ↦
     ⟨max i j, hm (le_max_left _ _) n, hm (le_max_right _ _) n⟩
@@ -782,7 +783,7 @@ theorem toCircle_sum {T : ℝ} {κ : Type*} (s : Finset κ) (f : κ → AddCircl
     toCircle (∑ i ∈ s, f i) = ∏ i ∈ s, toCircle (f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty => simp only [Finset.sum_empty, toCircle_zero, Finset.prod_empty]
   | insert j s hj ih => rw [Finset.sum_insert hj, Finset.prod_insert hj, toCircle_add, ih]
 
 /-- The character `x ↦ exp (2 π i ∑ k i x i)` of the torus `ι → UnitAddCircle`. -/
@@ -820,7 +821,8 @@ theorem torusChar_add (k l : ι → ℤ) : torusChar (k + l) = torusChar k * tor
 /-- The trivial character. -/
 theorem torusChar_zero : torusChar (0 : ι → ℤ) = 1 := by
   ext x
-  simp [torusChar_apply]
+  simp only [torusChar_apply, Pi.zero_apply, zero_smul, Finset.sum_const_zero, toCircle_zero,
+      Circle.coe_one, ContinuousMap.one_apply]
 
 /-- The conjugate of a character is a character. -/
 theorem star_torusChar (k : ι → ℤ) : star (torusChar k) = torusChar (-k) := by
@@ -832,7 +834,8 @@ theorem star_torusChar (k : ι → ℤ) : star (torusChar k) = torusChar (-k) :=
 /-- The character attached to a coordinate. -/
 theorem torusChar_single [DecidableEq ι] (i : ι) (x : ι → UnitAddCircle) :
     torusChar (Pi.single i 1) x = (toCircle (x i) : ℂ) := by
-  simp [torusChar_apply, Pi.single_apply]
+  simp only [torusChar_apply, Pi.single_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
+      Finset.mem_univ, ↓reduceIte]
 
 /-- The star subalgebra of `C(ι → UnitAddCircle, ℂ)` generated by the characters. -/
 def torusCharSubalgebra : StarSubalgebra ℂ C(ι → UnitAddCircle, ℂ) where
@@ -886,7 +889,7 @@ omit [Fintype ι] in
 /-- Orbit averages are additive in the function. -/
 theorem orbitAvg_add (a : ι → UnitAddCircle) (f g : C(ι → UnitAddCircle, ℂ)) (M : ℕ)
     (t : ι → UnitAddCircle) : orbitAvg a (f + g) M t = orbitAvg a f M t + orbitAvg a g M t := by
-  simp [orbitAvg, Finset.sum_add_distrib, mul_add]
+  simp only [orbitAvg, ContinuousMap.add_apply, Finset.sum_add_distrib, mul_add]
 
 omit [Fintype ι] in
 /-- Orbit averages are homogeneous in the function. -/
@@ -900,7 +903,8 @@ omit [Fintype ι] in
 theorem norm_orbitAvg_sub_le (a : ι → UnitAddCircle) (f g : C(ι → UnitAddCircle, ℂ)) (M : ℕ)
     (t : ι → UnitAddCircle) : ‖orbitAvg a f M t - orbitAvg a g M t‖ ≤ ‖f - g‖ := by
   rcases Nat.eq_zero_or_pos M with rfl | hM
-  · simp [orbitAvg]
+  · simp only [orbitAvg, CharP.cast_eq_zero, inv_zero, Finset.range_zero, Finset.sum_empty,
+      mul_zero, sub_self, norm_zero, norm_nonneg]
   rw [orbitAvg, orbitAvg, ← mul_sub, ← Finset.sum_sub_distrib, norm_mul, norm_inv,
     Complex.norm_natCast]
   have hsum : ‖∑ m ∈ Finset.range M, (f (m • a + t) - g (m • a + t))‖ ≤ M * ‖f - g‖ := by
@@ -908,7 +912,7 @@ theorem norm_orbitAvg_sub_le (a : ι → UnitAddCircle) (f g : C(ι → UnitAddC
     calc ∑ m ∈ Finset.range M, ‖f (m • a + t) - g (m • a + t)‖
         ≤ ∑ _m ∈ Finset.range M, ‖f - g‖ := Finset.sum_le_sum fun m _ ↦ by
           rw [← ContinuousMap.sub_apply]; exact (f - g).norm_coe_le_norm _
-      _ = M * ‖f - g‖ := by simp
+      _ = M * ‖f - g‖ := by simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
   rw [inv_mul_le_iff₀ (by exact_mod_cast hM)]
   exact hsum
 
@@ -917,10 +921,11 @@ equal. -/
 def goodSubmodule (a : ι → UnitAddCircle) : Submodule ℂ C(ι → UnitAddCircle, ℂ) where
   carrier := {f | ∀ t s, Tendsto (fun M ↦ orbitAvg a f M t - orbitAvg a f M s) atTop (𝓝 0)}
   add_mem' {f g} hf hg t s := by
-    simpa [orbitAvg_add, add_sub_add_comm] using (hf t s).add (hg t s)
-  zero_mem' t s := by simp [orbitAvg]
+    simpa only [orbitAvg_add, add_sub_add_comm, add_zero] using (hf t s).add (hg t s)
+  zero_mem' t s := by simp only [orbitAvg, ContinuousMap.zero_apply, Finset.sum_const_zero,
+      mul_zero, sub_self, tendsto_const_nhds_iff]
   smul_mem' c f hf t s := by
-    simpa [orbitAvg_smul, ← mul_sub] using (hf t s).const_mul c
+    simpa only [orbitAvg_smul, ← mul_sub, mul_zero] using (hf t s).const_mul c
 
 omit [Fintype ι] in
 /-- `goodSubmodule a` is closed. -/
@@ -954,7 +959,7 @@ theorem tendsto_geom_avg {w : ℂ} (hw : ‖w‖ = 1) (hw1 : w ≠ 1) :
     have : ‖w ^ M - 1‖ ≤ 2 := (norm_sub_le _ _).trans (by simp [hw]; norm_num)
     calc (M : ℝ)⁻¹ * (‖w ^ M - 1‖ / ‖w - 1‖) ≤ (M : ℝ)⁻¹ * (2 / ‖w - 1‖) := by gcongr
       _ = _ := mul_comm _ _
-  · simpa using (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul (2 / ‖w - 1‖)
+  · simpa only [mul_zero] using (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul (2 / ‖w - 1‖)
 
 /-- Under the hypothesis of Kronecker's theorem every character lies in `goodSubmodule a`. -/
 theorem torusChar_mem_goodSubmodule {a : ι → UnitAddCircle}
@@ -963,7 +968,8 @@ theorem torusChar_mem_goodSubmodule {a : ι → UnitAddCircle}
   intro t s
   by_cases hk : k = 0
   · subst hk
-    simp [orbitAvg, torusChar_zero]
+    simp only [orbitAvg, torusChar_zero, ContinuousMap.one_apply, Finset.sum_const,
+        Finset.card_range, nsmul_eq_mul, mul_one, sub_self, tendsto_const_nhds_iff]
   have hw1 : torusChar k a ≠ 1 := fun h ↦ hk (ha k h)
   have key : ∀ u M, orbitAvg a (torusChar k) M u =
       torusChar k u * ((M : ℂ)⁻¹ * ∑ m ∈ Finset.range M, torusChar k a ^ m) := by
@@ -1003,7 +1009,7 @@ theorem exists_nsmul_mem_of_isOpen {a : ι → UnitAddCircle}
     apply hball
     rw [Metric.mem_ball]
     by_contra! h
-    simp [φ, h] at hx
+    simp only [tsub_le_iff_right, zero_add, h, sup_of_le_left, lt_self_iff_false, φ] at hx
   let f : C(ι → UnitAddCircle, ℂ) := ⟨fun x ↦ (φ x : ℂ), Complex.continuous_ofReal.comp hφc⟩
   have hgood : f ∈ goodSubmodule a := (goodSubmodule_eq_top ha).symm ▸ Submodule.mem_top
   -- The averages of `f` along the orbit of `0` tend to zero.
@@ -1015,7 +1021,7 @@ theorem exists_nsmul_mem_of_isOpen {a : ι → UnitAddCircle}
       intro m hm
       have : φ (m • a) = 0 :=
         le_antisymm (not_lt.mp fun h ↦ hcon m (Finset.mem_Ico.mp hm).1 (hφU _ h)) (hφ0 _)
-      simp [f, this]
+      simp only [ContinuousMap.coe_mk, this, Complex.ofReal_zero, f]
     have := (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℂ)).mul_const
       (∑ m ∈ Finset.range N, f (m • a))
     rw [zero_mul] at this
@@ -1023,12 +1029,13 @@ theorem exists_nsmul_mem_of_isOpen {a : ι → UnitAddCircle}
   -- Hence along every orbit.
   have ht : ∀ t, Tendsto (fun M ↦ orbitAvg a f M t) atTop (𝓝 0) := by
     intro t
-    simpa using (hgood t 0).add h0
+    simpa only [sub_add_cancel, add_zero] using (hgood t 0).add h0
   -- Finitely many translates of the support of `φ` cover the torus.
   have hcover : Set.univ ⊆ ⋃ t, {y | 0 < φ (y + t)} := by
     intro y _
     refine mem_iUnion.mpr ⟨x₀ - y, ?_⟩
-    simp [φ, hr]
+    simp only [lt_max_iff, lt_self_iff_false, sub_pos, false_or, mem_ofPred_eq, add_sub_cancel,
+        dist_self, hr, φ]
   obtain ⟨F, hF⟩ := isCompact_univ.elim_finite_subcover (fun t ↦ {y | 0 < φ (y + t)})
     (fun t ↦ isOpen_lt continuous_const (hφc.comp (continuous_id.add continuous_const))) hcover
   set g : (ι → UnitAddCircle) → ℝ := fun y ↦ ∑ t ∈ F, φ (y + t) with hg_def
@@ -1055,7 +1062,8 @@ theorem exists_nsmul_mem_of_isOpen {a : ι → UnitAddCircle}
     intro M hM
     have hM' : (0 : ℝ) < M := by exact_mod_cast hM
     rw [le_inv_mul_iff₀ hM']
-    calc (M : ℝ) * g y₀ = ∑ _m ∈ Finset.range M, g y₀ := by simp
+    calc (M : ℝ) * g y₀ = ∑ _m ∈ Finset.range M, g y₀ := by simp only [Finset.sum_const,
+        Finset.card_range, nsmul_eq_mul]
       _ ≤ _ := Finset.sum_le_sum fun m _ ↦ hy₀ (Set.mem_univ _)
   have := ge_of_tendsto hre ((eventually_ge_atTop 1).mono hlow)
   linarith [hgpos y₀]
@@ -1090,7 +1098,7 @@ theorem torusChar_coe_eq_one {θ : ι → ℝ} (hθ : KroneckerIndependent θ) (
     intro s
     classical
     induction s using Finset.induction_on with
-    | empty => simp
+    | empty => simp only [Finset.sum_empty, QuotientAddGroup.mk_zero]
     | insert j s hj ih =>
       rw [Finset.sum_insert hj, Finset.sum_insert hj, AddCircle.coe_add, ih, ← zsmul_eq_mul,
         AddCircle.coe_zsmul]
@@ -1180,7 +1188,7 @@ theorem kroneckerIndependent_of_linearIndependent {θ : ι → ℝ}
     rw [Fintype.sum_option]
     simp [Rat.smul_def, hn])
   funext i
-  simpa using hk (some i)
+  simpa only [Pi.zero_apply, Option.elim'_some, Int.cast_eq_zero] using hk (some i)
 
 /-- Conversely, `KroneckerIndependent θ` gives linear independence of `1, θ i` over `ℚ`. -/
 theorem linearIndependent_of_kroneckerIndependent {θ : ι → ℝ} (h : KroneckerIndependent θ) :
@@ -1257,7 +1265,7 @@ theorem exists_linearIndependent_of_injective {α : Type*} (f : α → ℝ) (hf 
     rw [← Real.rank_rat_real]
     refine (Module.Basis.mk hli' ?_).mk_eq_rank''
     intro x _
-    simpa using hspan (mem_univ x)
+    simpa only [Subtype.range_coe_subtype, ofPred_mem_eq, SetLike.mem_coe] using hspan (mem_univ x)
   have one_mem : (1 : ℝ) ∈ b := h1b rfl
   have : Infinite b := Cardinal.infinite_iff.mpr (hb ▸ aleph0_le_continuum)
   let c : Set b := {⟨1, one_mem⟩}ᶜ
@@ -1336,7 +1344,7 @@ open Filter Set TopologicalSpace Topology
 def relationMap {G : Type u} [AddCommGroup G] {m : ℕ} (z : Fin m → G) :
     (Fin m → ℤ) →+ G where
   toFun a := ∑ i, a i • z i
-  map_zero' := by simp
+  map_zero' := by simp only [Pi.zero_apply, zero_smul, Finset.sum_const_zero]
   map_add' a b := by
     simp only [Pi.add_apply, add_zsmul]
     exact Finset.sum_add_distrib
@@ -1346,7 +1354,7 @@ theorem relationMap_single {G : Type u} [AddCommGroup G] {m : ℕ}
     (z : Fin m → G) (i : Fin m) :
     relationMap z (Pi.single i 1) = z i := by
   classical
-  simp [relationMap]
+  simp only [relationMap, AddMonoidHom.coe_mk, ZeroHom.coe_mk, Fintype.sum_single_smul, one_smul]
 
 /-- Evaluation of an integer vector on a tuple in the unit additive torus. -/
 def torusRelationMap {m : ℕ} (t : Fin m → UnitAddCircle) :
@@ -1457,7 +1465,8 @@ theorem exists_character_ne_zero {G : Type u} [AddCommGroup G] [IsAddTorsionFree
     rw [respectsRelations_iff]
     intro a ha
     have ha0 : a 0 = 0 := by
-      have : a 0 • x = 0 := by simpa [z] using ha
+      have : a 0 • x = 0 := by simpa only [Fin.isValue, IsAddTorsionFree.zsmul_eq_zero_iff,
+          Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton] using ha
       exact (IsAddTorsionFree.zsmul_eq_zero_iff_left hx).mp this
     simp [t, ha0]
   obtain ⟨χ, hχ⟩ := exists_character_of_respectsRelations z t hrel
@@ -1467,7 +1476,7 @@ theorem exists_character_ne_zero {G : Type u} [AddCommGroup G] [IsAddTorsionFree
   intro hzero
   rw [AddCircle.coe_eq_zero_iff] at hzero
   obtain ⟨n, hn⟩ := hzero
-  have hnR : (n : ℝ) = 1 / 2 := by simpa using hn
+  have hnR : (n : ℝ) = 1 / 2 := by simpa only [one_div, zsmul_eq_mul, mul_one] using hn
   have hn' : (2 : ℝ) * (n : ℝ) = 1 := by linarith
   have hnInt : (2 : ℤ) * n = 1 := by exact_mod_cast hn'
   omega
@@ -1499,7 +1508,7 @@ theorem rationalCircleToUnit_injective : Function.Injective rationalCircleToUnit
   intro x y hxy
   rw [← sub_eq_zero]
   apply rationalCircleToUnit_eq_zero
-  simpa using sub_eq_zero.mpr hxy
+  simpa only [map_sub] using sub_eq_zero.mpr hxy
 
 /-- Characters into the real unit circle separate points of every Abelian group.  The
 `CharacterModule` theorem supplies a rational-circle character and the preceding embedding changes
@@ -1522,7 +1531,8 @@ def integerAnnihilator {m : ℕ} (R : AddSubgroup (Fin m → ℤ)) :
   carrier := {x | ∀ a ∈ R, torusRelationMap x a = 0}
   zero_mem' := by
     intro a _ha
-    simp [torusRelationMap, relationMap]
+    simp only [torusRelationMap, relationMap, Pi.zero_apply, smul_zero, Finset.sum_const_zero,
+        AddMonoidHom.coe_mk, ZeroHom.coe_mk]
   add_mem' {x y} hx hy a ha := by
     change (∀ a ∈ R, ∑ i, a i • x i = 0) at hx
     change (∀ a ∈ R, ∑ i, a i • y i = 0) at hy
@@ -1600,7 +1610,7 @@ theorem exists_mem_integerAnnihilator_not_annihilate {m : ℕ}
     calc
       _ = QuotientAddGroup.mk' R (∑ i, b i • Pi.single i 1) := by
         rw [map_sum]
-        simp
+        simp only [QuotientAddGroup.mk'_apply, zsmul_eq_mul, QuotientAddGroup.mk_int_mul]
       _ = QuotientAddGroup.mk' R b := congrArg _ (intTuple_eq_sum_single b)
   let x : UnitAddTorus (Fin m) := fun i ↦ c (z i)
   have heval (b : Fin m → ℤ) : torusRelationMap x b = c (QuotientAddGroup.mk' R b) := by
@@ -1608,7 +1618,7 @@ theorem exists_mem_integerAnnihilator_not_annihilate {m : ℕ}
     calc
       _ = c (∑ i, b i • z i) := by
         rw [map_sum]
-        simp
+        simp only [map_zsmul]
       _ = c (relationMap z b) := rfl
       _ = c (QuotientAddGroup.mk' R b) := congrArg c (hz b)
   refine ⟨x, ?_, ?_⟩
@@ -1636,7 +1646,8 @@ theorem mFourier_eq_toCircle_relation {m : ℕ} (a : Fin m → ℤ)
       (∏ i ∈ s, (AddCircle.toCircle (a i • x i) : ℂ)) =
         (AddCircle.toCircle (∑ i ∈ s, a i • x i) : ℂ) := by
     induction s using Finset.induction_on with
-    | empty => simp
+    | empty => simp only [Finset.prod_empty, Finset.sum_empty, AddCircle.toCircle_zero,
+        Circle.coe_one]
     | @insert i s hi ih =>
         rw [Finset.prod_insert hi, Finset.sum_insert hi, AddCircle.toCircle_add, ih]
         simp only [Circle.coe_mul]
@@ -1872,9 +1883,9 @@ private theorem integral_mFourier_eq_zero_of_not_mem {m : ℕ}
     intro hone
     have hcirc : AddCircle.toCircle (torusRelationMap x a) = 1 := by
       apply Subtype.ext
-      simpa [mFourier_eq_toCircle_relation] using hone
+      simpa only [Circle.coe_one, mFourier_eq_toCircle_relation] using hone
     exact hxa <| AddCircle.injective_toCircle one_ne_zero <| by
-      simpa using hcirc
+      simpa only [AddCircle.toCircle_zero] using hcirc
   by_contra hI
   apply hfactor
   exact mul_right_cancel₀ hI (by simpa only [one_mul] using hscalar)
@@ -1890,7 +1901,7 @@ private theorem integral_mFourier_eq_one_of_mem {m : ℕ}
     rw [mFourier_eq_toCircle_relation, h.property a ha, AddCircle.toCircle_zero]
     rfl
   simp_rw [hone]
-  simp
+  simp only [MeasureTheory.integral_const, MeasureTheory.probReal_univ, one_smul]
 
 /-- Averaging a finite Fourier polynomial over a translated annihilator deletes exactly the
 frequencies which are not relations. -/
@@ -1965,7 +1976,9 @@ theorem infDist_integerAnnihilator_lt_of_finite_relations {m : ℕ} {δ : ℝ} (
     · simp only [filteredFourierTerm, ite_eq_left haR]
       have hat : torusRelationMap t a = 0 := ht a haS haR
       rw [mFourier_eq_toCircle_relation, hat, AddCircle.toCircle_zero]
-      simp [UnitAddTorus.mFourier]
+      simp only [Circle.coe_one, mul_one, UnitAddTorus.mFourier, AddCircle.fourier_apply,
+          ContinuousMap.coe_mk, Pi.zero_apply, smul_zero, AddCircle.toCircle_zero,
+          Finset.prod_const_one]
     · simp only [filteredFourierTerm, ite_eq_right haR]
   have hdistInvariant : ∀ h : integerAnnihilator R,
       annihilatorDistance R (t + h.val) = annihilatorDistance R t := by
@@ -1997,7 +2010,8 @@ theorem infDist_integerAnnihilator_lt_of_finite_relations {m : ℕ} {δ : ℝ} (
     have hconst :
         (∫ _ : integerAnnihilator R, (annihilatorDistance R t : ℂ)
             ∂(annihilatorHaarMeasure R)) = (annihilatorDistance R t : ℂ) := by
-      simp
+      simp only [annihilatorDistance_apply, MeasureTheory.integral_const,
+          MeasureTheory.probReal_univ, one_smul]
     have hsub :
         (∫ h : integerAnnihilator R,
             (P (t + h.val) - (annihilatorDistance R t : ℂ))

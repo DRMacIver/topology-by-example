@@ -67,7 +67,7 @@ MERGE_SEED_EXACT = frozenset({
 
 DEFAULT_TIMINGS_PATH = Path(__file__).resolve().with_name("lean_ci_timings.json")
 EFF_CORES_PER_RUNNER = 2.95
-WAVE0_BUDGET_S = 26.0
+WAVE0_BUDGET_S = 30.0
 WAVE0_MAX_DUP_S = 16.0
 SYNC_OVERHEAD_S = 18.0
 MIN_SPEED_RATIO = 0.55
@@ -565,6 +565,15 @@ def _pack_wave_cp_first(
         else:
             if len(req_owners) == 1:
                 cand_workers = [next(iter(req_owners))]
+            elif cpu[u] >= 28.0:
+                cand_workers = sorted(
+                    range(k),
+                    key=lambda i: (
+                        speeds[i],
+                        round(max(wmax_cp[i], wcpu[i] / eff_cores) * speeds[i]),
+                        i,
+                    ),
+                )
             else:
                 cand_workers = sorted(
                     range(k),
@@ -726,9 +735,9 @@ def _plan_remaining_waves(
         leftover = rem0 - wd
         return [(wn, wd)], leftover, {"mode": "single_tail", "budget_s": 0.0, "md1": 45.0, "md": 45.0}
 
-    # Fast 3-combo auto-tune grid (~3s total on 2,900 modules).
+    # Fast 4-combo auto-tune grid (~3s total on 2,900 modules).
     best: tuple | None = None
-    for b_base in (52.0, 58.0, 64.0):
+    for b_base in (54.0, 60.0, 66.0, 72.0):
         budget = round(b_base * avg_s, 1)
         for md1, md in ((25.0, 38.0),):
             rem = set(rem0)
@@ -741,8 +750,8 @@ def _plan_remaining_waves(
                 if not rem:
                     break
                 # Fold tiny remaining tail directly into Merge whenever doing so adds less
-                # wall time than paying an entire extra wave sync barrier (~14s).
-                if len(rem) <= 14:
+                # wall time than paying an entire extra wave sync barrier (~18s).
+                if len(rem) <= 18:
                     _, _, mw_cand = _sim_4cpu(rem | base_merge_set, deps, cpu)
                     if mw_cand <= max(24.0, base_mw + SYNC_OVERHEAD_S - 2.0):
                         extra_merge = set(rem)
@@ -1311,9 +1320,10 @@ def rebalance_plan(
                 * avg_s
                 + 5.0 * SYNC_OVERHEAD_S
             )
-            # Barrier-free silo runs 300+ modules continuously across all 4 vCPUs (~3.7x
-            # effective cores vs 2.95x in _sim_4cpu, i.e. ~0.80x of _sim_4cpu wall).
-            if exp_1x * 0.80 * min(speeds) <= est_waves - 30.0:
+            # Barrier-free silo runs 260-300+ modules continuously across all 4 vCPUs (~3.9x
+            # effective cores vs 2.95x in _sim_4cpu, plus Wave-0 shrinkage toward 1.0 on the
+            # fastest VM -> ~0.68x of _sim_4cpu * w0_speed in live CI runs).
+            if exp_1x * 0.68 * min(speeds) <= est_waves - 20.0:
                 silo_mods = exp_mods
                 eff_merge_set = exp_merge
                 silo_expanded = True
@@ -2261,6 +2271,12 @@ def main(argv: list[str] | None = None) -> int:
         plan = json.loads(args.plan.read_text(encoding="utf-8"))
         if args.shard == "merge":
             mods = plan["merge"]["lint_modules"]
+        elif args.shard == "merge-pre":
+            merge_mods = set(plan["merge"]["modules"])
+            mods = [m for m in plan["merge"]["lint_modules"] if m not in merge_mods]
+        elif args.shard == "merge-post":
+            merge_mods = set(plan["merge"]["modules"])
+            mods = [m for m in plan["merge"]["lint_modules"] if m in merge_mods]
         else:
             mods = plan["shards"][args.shard]["lint_modules"]
         for m in mods:

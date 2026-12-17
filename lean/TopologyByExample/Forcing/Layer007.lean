@@ -59,13 +59,13 @@ def closeAll : ℕ → ZFFormula → ZFFormula
 theorem freeBound_closeAll (k : ℕ) (φ : ZFFormula) :
     (closeAll k φ).freeBound = φ.freeBound - k := by
   induction k generalizing φ with
-  | zero => simp [closeAll]
+  | zero => simp only [closeAll, tsub_zero]
   | succ k ih =>
     simp only [closeAll, ih, ZFFormula.all, freeBound]
     omega
 
 theorem isSentence_closeAll (φ : ZFFormula) : (closeAll φ.freeBound φ).IsSentence := by
-  simp [IsSentence, freeBound_closeAll]
+  simp only [IsSentence, freeBound_closeAll, tsub_self]
 
 theorem realize_closeAll {T : Set ZFSet.{u}} (hT : T.Nonempty) (k : ℕ) (φ : ZFFormula)
     (Q : Prop) (h : ∀ ρ, (∀ i, ρ i ∈ T) → (Realize T φ ρ ↔ Q)) :
@@ -357,7 +357,7 @@ def codeFormula : ZFFormula → ZFSet.{u}
 
 theorem zfNat_mem_zfNat_iff (m n : ℕ) : zfNat.{u} m ∈ zfNat.{u} n ↔ m < n := by
   induction n with
-  | zero => simp [zfNat]
+  | zero => simp only [zfNat, ZFSet.notMem_empty, not_lt_zero]
   | succ n ih =>
     simp only [zfNat, ZFSet.mem_insert_iff, ih, Nat.lt_succ_iff, le_iff_eq_or_lt]
     constructor
@@ -472,8 +472,10 @@ def formLt (φ ψ : ZFFormula) : Prop :=
 
 theorem formLt_irrefl (φ : ZFFormula) : ¬ formLt φ φ := by
   induction φ with
-  | mem i j => simp [formLt, formSubLt]
-  | eq i j => simp [formLt, formSubLt]
+  | mem i j => simp only [formLt, lt_self_iff_false, formSubLt, and_false, or_self,
+      not_false_eq_true]
+  | eq i j => simp only [formLt, lt_self_iff_false, formSubLt, and_false, or_self,
+      not_false_eq_true]
   | not φ ih =>
     rintro (h | ⟨_, h⟩)
     · exact Nat.lt_irrefl _ h
@@ -609,7 +611,7 @@ theorem wellFounded_formLt : WellFounded formLt := by
           (hIJ p).rec fun ⟨i', j'⟩ _ ihp =>
             Acc.intro _ fun ψ hψ => by
               rcases hψ with hd | ⟨_, hs⟩
-              · simp [formDepthNat] at hd
+              · simp only [formDepthNat, not_lt_zero] at hd
               · cases ψ with
                 | mem i'' j'' =>
                   exact ihp (i'', j'') (by
@@ -625,7 +627,7 @@ theorem wellFounded_formLt : WellFounded formLt := by
           (hIJ p).rec fun ⟨i', j'⟩ _ ihp =>
             Acc.intro _ fun ψ hψ => by
               rcases hψ with hd | ⟨heq, hs⟩
-              · simp [formDepthNat] at hd
+              · simp only [formDepthNat, not_lt_zero] at hd
               · cases ψ with
                 | mem i'' j'' =>
                   exact iht 0 (by simp [formTag] at hφt; omega) (.mem i'' j'')
@@ -747,7 +749,7 @@ theorem zfNat_mem_of_omega_mem {T : Set ZFSet.{u}} (hT : IsTransitiveClass T)
 theorem singleton_mem_of_closed {T : Set ZFSet.{u}}
     (hUp : ∀ x ∈ T, ∀ y ∈ T, ({x, y} : ZFSet.{u}) ∈ T)
     {x : ZFSet.{u}} (hx : x ∈ T) : ({x} : ZFSet.{u}) ∈ T := by
-  simpa using hUp x hx x hx
+  simpa only [ZFSet.pair_eq_singleton] using hUp x hx x hx
 
 theorem pair_mem_of_closed {T : Set ZFSet.{u}}
     (hUp : ∀ x ∈ T, ∀ y ∈ T, ({x, y} : ZFSet.{u}) ∈ T)
@@ -803,7 +805,7 @@ theorem exists_formationSeq_in {T : Set ZFSet.{u}} (hT : IsTransitiveClass T)
         · exact hfT m h
         · exact hPair (hNat 2) (hfT k le_rfl)
       · by_cases h : m ≤ k
-        · have hf'eq : ∀ r ≤ k, f' r = f r := fun r hr => by simp [f', hr]
+        · have hf'eq : ∀ r ≤ k, f' r = f r := fun r hr => by simp only [hr, ↓reduceIte, f']
           rw [hf'eq m h]
           rcases hfStep m h with h0 | ⟨m₁, hm₁, h1⟩ | ⟨m₁, hm₁, m₂, hm₂, h2⟩
           · exact Or.inl h0
@@ -821,7 +823,7 @@ theorem exists_formationSeq_in {T : Set ZFSet.{u}} (hT : IsTransitiveClass T)
         · exact hfT m h
         · exact hPair (hNat 4) (hfT k le_rfl)
       · by_cases h : m ≤ k
-        · have hf'eq : ∀ r ≤ k, f' r = f r := fun r hr => by simp [f', hr]
+        · have hf'eq : ∀ r ≤ k, f' r = f r := fun r hr => by simp only [hr, ↓reduceIte, f']
           rw [hf'eq m h]
           rcases hfStep m h with h0 | ⟨m₁, hm₁, h1⟩ | ⟨m₁, hm₁, m₂, hm₂, h2⟩
           · exact Or.inl h0
@@ -849,7 +851,7 @@ theorem exists_formationSeq_in {T : Set ZFSet.{u}} (hT : IsTransitiveClass T)
         · exact hf₂T (m - (k₁ + 1)) (by omega)
         · exact hPair (hNat 3) (hPair (hf₁T k₁ le_rfl) (hf₂T k₂ le_rfl))
       · by_cases h1 : m ≤ k₁
-        · have heq : ∀ r ≤ k₁, f' r = f₁ r := fun r hr => by simp [f', hr]
+        · have heq : ∀ r ≤ k₁, f' r = f₁ r := fun r hr => by simp only [hr, ↓reduceIte, f']
           rw [heq m h1]
           rcases hf₁Step m h1 with h0 | ⟨m₁, hm₁, hA⟩ | ⟨m₁, hm₁, m₂, hm₂, hB⟩
           · exact Or.inl h0
@@ -860,7 +862,7 @@ theorem exists_formationSeq_in {T : Set ZFSet.{u}} (hT : IsTransitiveClass T)
           · have heq2 : ∀ r, r ≤ k₂ → f' (k₁ + 1 + r) = f₂ r := fun r hr => by
               have ha : ¬ k₁ + 1 + r ≤ k₁ := by omega
               have hb : k₁ + 1 + r ≤ k₁ + 1 + k₂ := by omega
-              simp [f', ha, hb]
+              simp only [ha, ↓reduceIte, hb, add_tsub_cancel_left, f']
             have hm' : m = k₁ + 1 + (m - (k₁ + 1)) := by omega
             rw [hm', heq2 (m - (k₁ + 1)) (by omega)]
             rcases hf₂Step (m - (k₁ + 1)) (by omega) with
@@ -876,7 +878,7 @@ theorem exists_formationSeq_in {T : Set ZFSet.{u}} (hT : IsTransitiveClass T)
             have ha : ¬ k ≤ k₁ := by omega
             have hb : ¬ k ≤ k₁ + 1 + k₂ := by omega
             have hc : ¬ k₁ + 1 + k₂ ≤ k₁ := by omega
-            simp [f', ha, hb, hc]
+            simp only [ha, ↓reduceIte, hb, Std.le_refl, hc, add_tsub_cancel_left, f']
   obtain ⟨k, f, hfk, hfT, hfStep⟩ := hBuild φ
   -- Materialize `g = { ⟨zfNat m, f m⟩ | m ≤ k }` inside `T` by finite induction on `k`.
   let mkG : ℕ → ZFSet.{u} := fun n =>
@@ -1607,7 +1609,7 @@ theorem isEvalAt_iff {A n s : ZFSet.{u}} (hsF : ZFSet.IsFunc n A s) (i : ℕ) (v
     constructor
     · intro hp; exact (apply_eq_of_mem (isFunction_of_isFunc hsF) hp).symm
     · rintro rfl; exact pair_apply_mem (isFunction_of_isFunc hsF) (hdom.symm ▸ hi)
-  · simp [hi]
+  · simp only [hi, false_and, not_false_eq_true, true_and, false_or, ↓reduceIte]
 
 /-- `Δ₀` characterization of `S = satRel A` given `w = ω`, `F = finSeqs A`, `C = codedFormulas`. -/
 def IsSatRel (w A F C S : ZFSet.{u}) : Prop :=
@@ -1817,8 +1819,8 @@ theorem isDefPowerset_iff {A D : ZFSet.{u}} :
         (envCons x (envOfFinSeq s))) A
       refine ⟨y, mem_defPowerset.mpr ⟨ZFSet.sep_subset, φ, s, hs, fun x hx => ?_⟩,
         (definesIn_iff hs).mpr ⟨ZFSet.sep_subset, fun x hx => ?_⟩⟩
-      · simp [y, hx]
-      · simp [y, hx]
+      · simp only [SetLike.setOfPred_mem_eq, ZFSet.mem_sep, hx, true_and, y]
+      · simp only [SetLike.setOfPred_mem_eq, ZFSet.mem_sep, hx, true_and, y]
 
 /-- Strict total well-ordering of a set `A` by a binary relation `R ⊆ A × A`. -/
 def IsStrictWellOrder (A R : ZFSet.{u}) : Prop :=
@@ -2376,10 +2378,10 @@ def lOrder (α : Ordinal.{u}) : ZFSet.{u} := (lPair α).2
 def constructibleClass : Set ZFSet.{u} := { x : ZFSet.{u} | ∃ α : Ordinal.{u}, x ∈ lStage α }
 
 theorem lStage_zero : lStage.{u} 0 = ∅ := by
-  unfold lStage; rw [lPair]; simp
+  unfold lStage; rw [lPair]; simp only [↓reduceIte]
 
 theorem lOrder_zero : lOrder.{u} 0 = ∅ := by
-  unfold lOrder; rw [lPair]; simp
+  unfold lOrder; rw [lPair]; simp only [↓reduceIte]
 
 theorem lPair_succ (α : Ordinal.{u}) :
     lPair (Order.succ α) = (defPowerset (lStage α), defPowersetOrder (lStage α) (lOrder α)) := by
@@ -2443,8 +2445,9 @@ theorem exists_finSeq_of_list {A : ZFSet.{u}} (l : List ZFSet.{u}) (hl : ∀ x �
       fun i => ?_⟩
     unfold envOfFinSeq
     have hdom0 : dom (∅ : ZFSet.{u}) = ∅ := by
-      ext z; simp [mem_dom]
-    rw [hdom0]; simp
+      ext z; simp only [mem_dom, ZFSet.notMem_empty, exists_const]
+    rw [hdom0]; simp only [ZFSet.notMem_empty, ↓reduceIte, List.getD_eq_getElem?_getD,
+        List.length_nil, not_lt_zero, not_false_eq_true, getElem?_neg, Option.getD_none]
   | cons a t ih =>
     obtain ⟨s, hs, hspec⟩ := ih (fun x hx => hl x (List.mem_cons_of_mem a hx))
     have haA : a ∈ A := hl a (List.mem_cons_self ..)
@@ -2453,7 +2456,8 @@ theorem exists_finSeq_of_list {A : ZFSet.{u}} (l : List ZFSet.{u}) (hl : ∀ x �
     rw [envOfFinSeq_consFinSeq haA hn hsF]
     cases i with
     | zero => rfl
-    | succ i => simp [envCons_succ, hspec i]
+    | succ i => simp only [envCons_succ, hspec i, List.getD_eq_getElem?_getD,
+        List.getElem?_cons_succ]
 
 /-- Convenience helper: if a subset `y ⊆ A` is defined by a `ZFFormula` `φ` with finitely many
 parameters `l` in `A`, then `y ∈ defPowerset A`. -/
@@ -2530,7 +2534,7 @@ theorem rank_lStage (α : Ordinal.{u}) : (lStage α).rank = α := by
   refine WellFounded.induction (C := fun α : Ordinal.{u} => (lStage α).rank = α)
     (wellFounded_lt (α := Ordinal.{u})) α fun α ih => ?_
   by_cases h0 : α = 0
-  · subst h0; rw [lStage_zero]; simp
+  · subst h0; rw [lStage_zero]; simp only [ZFSet.rank_empty]
   · by_cases hS : ∃ β, α = Order.succ β
     · obtain ⟨β, rfl⟩ := hS
       apply le_antisymm
@@ -2586,7 +2590,8 @@ theorem toZFSet_mem_lStage_of_lt {β α : Ordinal.{u}} (h : β < α) : β.toZFSe
 theorem empty_mem_lStage_succ (α : Ordinal.{u}) : (∅ : ZFSet.{u}) ∈ lStage (Order.succ α) := by
   rw [lStage_succ]
   exact mem_defPowerset_of_list (ZFSet.empty_subset _) (.not (.eq 0 0)) [] (by simp) fun x _ => by
-    simp
+    simp only [ZFSet.notMem_empty, SetLike.setOfPred_mem_eq, realize_not, realize_eq, envCons_zero,
+        not_true_eq_false]
 
 theorem upair_mem_lStage_succ {α : Ordinal.{u}} {x y : ZFSet.{u}}
     (hx : x ∈ lStage α) (hy : y ∈ lStage α) : ({x, y} : ZFSet.{u}) ∈ lStage (Order.succ α) := by
@@ -2596,11 +2601,12 @@ theorem upair_mem_lStage_succ {α : Ordinal.{u}} {x y : ZFSet.{u}}
     ((ZFFormula.eq 0 1).or (ZFFormula.eq 0 2)) [x, y]
     (by intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
         rcases hp with rfl | rfl <;> assumption)
-    fun z _ => by simp
+    fun z _ => by simp only [ZFSet.mem_insert_iff, ZFSet.mem_singleton, SetLike.setOfPred_mem_eq,
+        envOfList_cons, realize_or, realize_eq, envCons_zero, envCons_succ]
 
 theorem singleton_mem_lStage_succ {α : Ordinal.{u}} {x : ZFSet.{u}} (hx : x ∈ lStage α) :
     ({x} : ZFSet.{u}) ∈ lStage (Order.succ α) := by
-  simpa using upair_mem_lStage_succ hx hx
+  simpa only [Order.succ_eq_add_one, ZFSet.pair_eq_singleton] using upair_mem_lStage_succ hx hx
 
 theorem pair_mem_lStage_add_two {α : Ordinal.{u}} {x y : ZFSet.{u}}
     (hx : x ∈ lStage α) (hy : y ∈ lStage α) :
@@ -2618,7 +2624,8 @@ theorem sUnion_mem_lStage_succ {α : Ordinal.{u}} {x : ZFSet.{u}} (hx : x ∈ lS
   rw [realize_bex_of_transitive (M := { z : ZFSet.{u} | z ∈ lStage α })
     (fun _ _ ha hb => isTransitive_lStage α _ ha hb)
     (by simpa [envOfList] using hx)]
-  simp [ZFSet.mem_sUnion]
+  simp only [ZFSet.mem_sUnion, envOfList_cons, envCons_succ, envCons_zero,
+      SetLike.setOfPred_mem_eq, realize_mem]
 
 theorem union_mem_lStage_add_two {α : Ordinal.{u}} {x y : ZFSet.{u}}
     (hx : x ∈ lStage α) (hy : y ∈ lStage α) :
@@ -2637,7 +2644,8 @@ theorem insert_mem_lStage_succ {α : Ordinal.{u}} {x y : ZFSet.{u}}
   refine mem_defPowerset_of_list hsub ((ZFFormula.eq 0 1).or (.mem 0 2)) [x, y]
     (by intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
         rcases hp with rfl | rfl <;> assumption)
-    fun z _ => by simp [ZFSet.mem_insert_iff]
+    fun z _ => by simp only [ZFSet.mem_insert_iff, SetLike.setOfPred_mem_eq, envOfList_cons,
+        realize_or, realize_eq, envCons_zero, envCons_succ, realize_mem]
 
 /-- `lOrder α` is a strict total well-ordering of `lStage α`, end-extending `lOrder β` for
 `β < α`. -/

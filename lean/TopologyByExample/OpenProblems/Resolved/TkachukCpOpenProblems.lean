@@ -614,7 +614,8 @@ def truncate (b : I) (p : Cube) : X :=
 
 /-- Truncation preserves coordinates up to the specified bound. -/
 @[simp] theorem truncate_of_le {b i : I} (p : Cube) (hi : i ≤ b) :
-    (truncate b p).val i = p i := by simp [truncate, hi]
+    (truncate b p).val i = p i := by simp only [truncate, Bool.ite_false_right, hi, decide_true,
+        Bool.true_and]
 
 /-- The countable cube on an initial segment as a face of the full Σ-product. -/
 def face (b : I) (p : Iic b → Bool) : X :=
@@ -657,14 +658,14 @@ private theorem control (f : CpSpace X) {ε : ℝ} (hε : 0 < ε) :
     apply Subtype.ext
     funext i
     by_cases hi : i ≤ B
-    · simp [face, hi, seq]
+    · simp only [face, dite_eq_ite, Bool.ite_false_right, hi, decide_true, Bool.true_and, seq]
     · have hlt : bu (b n) ≤ b (n + 1) := (le_max_left _ _).trans (le_max_right _ _)
       simp [face, hi, hu _ i (lt_of_le_of_lt (hlt.trans (hB ⟨n + 1, rfl⟩)) (lt_of_not_ge hi))]
   have ev (n : ℕ) : face B (seq n).2 = v (b n) := by
     apply Subtype.ext
     funext i
     by_cases hi : i ≤ B
-    · simp [face, hi, seq]
+    · simp only [face, dite_eq_ite, Bool.ite_false_right, hi, decide_true, Bool.true_and, seq]
     · have hlt : bv (b n) ≤ b (n + 1) := (le_max_right _ _).trans (le_max_right _ _)
       simp [face, hi, hv _ i (lt_of_le_of_lt (hlt.trans (hB ⟨n + 1, rfl⟩)) (lt_of_not_ge hi))]
   have eq : z.1 = z.2 := by
@@ -691,7 +692,7 @@ private theorem control (f : CpSpace X) {ε : ℝ} (hε : 0 < ε) :
     rw [eu, ev]
     exact hdist _))
   change ε ≤ dist (f.val (face B z.1)) (f.val (face B z.2)) at h
-  simp [eq, hε.not_ge] at h
+  simp only [eq, dist_self, hε.not_ge] at h
 
 /-- Every continuous real-valued function on the Σ-product is determined by countably
 many coordinates. -/
@@ -737,7 +738,7 @@ public theorem separator [CompletelyRegularSpace X] (x : X) {K : Set X}
   obtain ⟨g, hg, h₀, h₁⟩ := CompletelyRegularSpace.completely_regular x K hk hx
   refine ⟨fun y ↦ 1 - (g y : ℝ), continuous_const.sub
     (continuous_subtypeVal.comp hg), by simp [h₀], fun y hy ↦ ?_⟩
-  simp [h₁ hy]
+  simp only [h₁ hy, Pi.one_apply, Icc.coe_one, sub_self]
 
 /-- Pointwise evaluation is continuous at each fixed argument. -/
 public theorem continuous_eval (x : X) : Continuous (fun f : CpSpace X ↦ f.val x) :=
@@ -1470,7 +1471,7 @@ private lemma isClosed_PSlice (t : Option (List ℕ)) : IsClosed (PSlice t) := b
     have heq : PSlice none =
         ⋂ (α : Gamma) (β : Gamma) (_ : α ≠ β),
           {u : Gamma → Bool | u α = false ∨ u β = false} := by
-      ext u; simp [PSlice]
+      ext u; simp only [PSlice, ne_eq, mem_ofPred_eq, mem_iInter]
     rw [heq]
     exact isClosed_iInter fun α => isClosed_iInter fun β => isClosed_iInter fun _ =>
       (hc α).union (hc β)
@@ -1597,7 +1598,7 @@ private lemma isClosed_EBlock (k n q : ℕ) : IsClosed (EBlock k n q) := by
             w.2.2.1 i.val ∈ PSlice ((enumList k)[i.val])} =
           ⋂ i : Fin (enumList k).length,
             {w : WSpace | w.2.2.1 i.val ∈ PSlice ((enumList k)[i.val])} := by
-        ext w; simp
+        ext w; simp only [mem_ofPred_eq, mem_iInter]
       rw [heq]
       refine isClosed_iInter fun i => (isClosed_PSlice ((enumList k)[i.val])).preimage ?_
       exact (continuous_apply i.val).comp (continuous_fst.comp (continuous_snd.comp continuous_snd))
@@ -1671,7 +1672,7 @@ private lemma isClosed_EBlock (k n q : ℕ) : IsClosed (EBlock k n q) := by
       refine hc_o.inter ?_
       cases hget : (enumList k)[(Nat.unpair (n' / 2)).1]? with
       | none =>
-        have : {w : WSpace | True} = univ := by ext; simp
+        have : {w : WSpace | True} = univ := by ext; simp only [ofPred_true, mem_univ]
         rw [this]; exact isClosed_univ
       | some t =>
         cases t with
@@ -2582,10 +2583,11 @@ theorem tendsto_cpSpace {Y ι : Type*} [TopologicalSpace Y] {l : Filter ι} {f :
 /-- The interpolation `a + (1 - a) min(1, t)`. -/
 def ramp (a t : ℝ) : ℝ := a + (1 - a) * min 1 t
 
-theorem ramp_zero (a : ℝ) : ramp a 0 = a := by simp [ramp]
+theorem ramp_zero (a : ℝ) : ramp a 0 = a := by simp only [ramp, zero_le_one, inf_of_le_right,
+    mul_zero, add_zero]
 
 theorem ramp_of_one_le {a t : ℝ} (h : 1 ≤ t) : ramp a t = 1 := by
-  simp [ramp, min_eq_left h]
+  simp only [ramp, min_eq_left h, mul_one, add_sub_cancel]
 
 theorem continuous_ramp (a : ℝ) : Continuous (ramp a) := by
   unfold ramp
@@ -2622,7 +2624,8 @@ theorem false_of_isWhyburnSpace (hW : IsWhyburnSpace (CpSpace (CpSpace X)))
       (𝓝 (cpConst (CpSpace X) 0)) := by
     exact tendsto_cpSpace fun _ => tendsto_wt
   have h0 : cpConst (CpSpace X) 0 ∈ closure A := by
-    simpa [closure_closure] using mem_closure_of_tendsto hT (Eventually.of_forall hcl)
+    simpa only [isClosed_closure,
+        IsClosed.closure_eq] using mem_closure_of_tendsto hT (Eventually.of_forall hcl)
   obtain ⟨B, hBA, hB⟩ := hW A _ ⟨h0, h0A⟩
   have h0B : cpConst (CpSpace X) 0 ∈ closure B := by
     have : cpConst (CpSpace X) 0 ∈ closure B \ B := hB ▸ mem_singleton _
@@ -2661,7 +2664,7 @@ theorem continuous_hump (x : X) (n : ℕ) : Continuous fun y => hump x y n := by
 theorem hump_self (x : X) (n : ℕ) : hump x x n = cpConst (CpSpace X) (wt n) := by
   apply Subtype.ext
   funext φ
-  simp [hump_apply, ramp_zero]
+  simp only [hump_apply, sub_self, abs_zero, zero_div, ramp_zero, cpConst_apply]
 
 theorem hump_apply_eq_one {x y : X} {n : ℕ} {φ : CpSpace X}
     (h : wt n ≤ |φ.val y - φ.val x|) : (hump x y n).val φ = 1 :=
@@ -2711,15 +2714,15 @@ theorem false_of_nonisolated [T35Space X] (hW : IsWhyburnSpace (CpSpace (CpSpace
     rintro _ hH
     obtain ⟨y, -, n, rfl⟩ := hBA hH
     apply hump_apply_eq_one
-    have hgx : gf x = 0 := by simp [gf, hux]
+    have hgx : gf x = 0 := by simp only [hux, Icc.coe_zero, mul_zero, tsum_zero, gf]
     have huy : (u n y : ℝ) = 1 := by
       have hy : y ∈ ((fun y => hump x y n) ⁻¹' (closure B)ᶜ)ᶜ := by
-        simpa using subset_closure hH
-      simpa using congrArg Subtype.val (hu1 n hy)
+        simpa only [preimage_compl, compl_compl, mem_preimage] using subset_closure hH
+      simpa only [Icc.coe_eq_one, Pi.one_apply, Icc.coe_one] using congrArg Subtype.val (hu1 n hy)
     have hgy : wt n ≤ gf y := by
       have h := Summable.le_tsum (f := fun k => wt k * (u k y : ℝ))
         (Summable.of_nonneg_of_le (hnn · y) (hle · y) summable_wt) n (fun j _ => hnn j y)
-      simpa [huy] using h
+      simpa only [ge_iff_le, huy, mul_one] using h
     change wt n ≤ |gf y - gf x|
     rw [hgx, sub_zero]
     exact hgy.trans (le_abs_self _)
@@ -2740,7 +2743,7 @@ theorem tendsto_step (e : ℕ → X) (n : ℕ) :
   refine tendsto_cpSpace fun φ => tendsto_const_nhds.congr' ?_
   filter_upwards [eventually_ge_atTop ⌈|φ.val (e n)|⌉₊] with m hm
   have h : |φ.val (e n)| ≤ m := (Nat.le_ceil _).trans (by exact_mod_cast hm)
-  simp [step_apply, max_eq_left (sub_nonpos.2 h), ramp_zero]
+  simp only [cpConst_apply, step_apply, max_eq_left (sub_nonpos.2 h), ramp_zero]
 
 /-- If every point of an infinite space is isolated, `C_p(C_p(X))` is not Whyburn. -/
 theorem false_of_discrete [Infinite X] (hW : IsWhyburnSpace (CpSpace (CpSpace X)))
@@ -2942,7 +2945,7 @@ theorem proved : TkachukCpOpenProblems.RealPowerImageInCountablyTightCompactIsCo
       apply hdet n
       intro i hi
       have hit : i ∈ T := subset_iUnion S n hi
-      simp [y, ext, hit]
+      simp only [dite_eq_ite, hit, ↓reduceIte, y, ext]
     exact tendsto_nhds_unique (hf.continuousAt.tendsto.comp (cut_tendsto y))
       ((hf.continuousAt.tendsto.comp (cut_tendsto x)).congr (fun n ↦ (hn n).symm))
   let q : (T → ℝ) → range f := rangeFactorization f ∘ ext
@@ -3078,7 +3081,7 @@ theorem finite_of_continuousExtender (X : Type) [TopologicalSpace X] [T2Space X]
       (continuous_apply x).comp (continuous_subtypeVal (p := fun f : X → ℝ => Continuous f))
     have h3 := (h2.tendsto (φ y0)).comp h1
     have := h3.sub_const ((φ y0).val x)
-    simpa [h, Function.comp_def] using this
+    simpa only [comp_apply, sub_self] using this
   -- bump functions
   let p : ℕ → X → ℝ := fun n x =>
     max 0 (2 / 3 - h n x) * ∏ k ∈ Finset.range n, max 0 (h k x - 5 / 6)
@@ -3326,13 +3329,15 @@ private theorem spike_continuous (p : X) : Continuous (spike p) := by
   cases p using _root_.OnePoint.rec with
   | infty =>
     change Continuous (fun q : X => if ∞ = q ∧ (∞ : X) ≠ ∞ then (1 : ℝ) else 0)
-    simpa using (continuous_const : Continuous (fun _ : X => (0 : ℝ)))
+    simpa only [ne_eq, not_true_eq_false, and_false,
+        ↓reduceIte] using (continuous_const : Continuous (fun _ : X => (0 : ℝ)))
   | coe d =>
     have hc : IsClopen ({(d : X)} : Set X) :=
       ⟨isClosed_singleton, FortSpaces.isOpen_singleton_coe d⟩
     convert hc.continuous_indicator (continuous_const (y := (1 : ℝ))) using 1
     ext q
-    simp [spike, Set.indicator, eq_comm]
+    simp only [spike, eq_comm, ne_eq, infty_ne_coe, not_false_eq_true, and_true, indicator,
+        mem_singleton_iff]
 
 private theorem not_small : ¬ HasCountableIWeight (CpSpace X) := by
   classical
@@ -3344,16 +3349,18 @@ private theorem not_small : ¬ HasCountableIWeight (CpSpace X) := by
     convert spike_continuous q using 1
     ext p
     by_cases h : p = q
-    · simp [h]
-    · simp [spike, h, Ne.symm h]
+    · simp only [h]
+    · simp only [spike, h, ne_eq, false_and, ↓reduceIte, Ne.symm h]
   have hi : Injective j := by
     intro p q h
     by_contra hne
     have he (x : X) : spike p x = spike q x := congrArg (fun k : CpSpace X => k.val x) h
     by_cases hp : p = ∞
     · subst p
-      simpa [spike, hne, Ne.symm hne] using he q
-    · simpa [spike, hp, hne, Ne.symm hne] using he p
+      simpa only [spike, hne, ne_eq, not_true_eq_false, and_self, ↓reduceIte, Ne.symm hne,
+          not_false_eq_true, zero_ne_one] using he q
+    · simpa only [spike, ne_eq, hp, not_false_eq_true, and_self, ↓reduceIte, Ne.symm hne,
+        false_and, one_ne_zero] using he p
   exact FortSpaces.not_firstCountableTopology (X := D)
     (((hg.comp hj).isClosedEmbedding (hbij.injective.comp hi)).isEmbedding.firstCountableTopology)
 
@@ -3562,8 +3569,9 @@ theorem exists_eqOn_le [T35Space X] (f : CpSpace X) (F : Finset X) {x : X} (hx :
   have hg : Continuous g := continuous_const.sub (continuous_subtypeVal.comp hφ)
   refine ⟨⟨fun y ↦ f.val y + (c - f.val x) * g y, f.property.add (continuous_const.mul hg)⟩,
     fun y hy ↦ ?_, ?_⟩
-  · have : (φ y : ℝ) = 1 := by simpa using congrArg Subtype.val (hφF hy)
-    simp [g, this]
+  · have : (φ y : ℝ) = 1 := by simpa only [Icc.coe_eq_one, Pi.one_apply,
+      Icc.coe_one] using congrArg Subtype.val (hφF hy)
+    simp only [this, sub_self, mul_zero, add_zero, g]
   · simp only [g, hφx, Set.Icc.coe_zero, sub_zero, mul_one, add_sub_cancel]
     exact le_abs_self c
 
@@ -3755,7 +3763,8 @@ private lemma isolate_fan {d : ℕ} {A : Set Gamma} (hA : IsFan d A) (x : Gamma)
     obtain ⟨i, hi⟩ := Function.ne_iff.mp hyx
     obtain ⟨j, hj⟩ := Function.ne_iff.mp hi
     refine ⟨{((d, 0), x d 0), ((i, j), x i j)}, ?_, ?_⟩
-    · simp [cylinder]
+    · simp only [cylinder, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, ↓forallImpEq,
+        forall_const, mem_ofPred_eq, and_self]
     · intro z hz hzc
       have he : label d z = label d x := hzc ((d, 0), x d 0) (by simp)
       have he' : z i j = x i j := hzc ((i, j), x i j) (by simp)
@@ -4100,7 +4109,8 @@ theorem test_injective : Function.Injective test := by
   have hcell (n m : ℕ) (y : X) (h : test (cell n m) = test y) : cell n m = y := by
     have he := congrFun h (cell n m)
     cases y with
-    | cell j k => simpa [test, eq_comm] using he
+    | cell j k => simpa only [cell.injEq, test, and_self, ↓reduceIte, eq_comm, left_eq_ite_iff,
+        not_and, zero_ne_one, imp_false, not_imp, Decidable.not_not] using he
     | _ => simp [test] at he
   intro x y h
   cases x with
@@ -4112,7 +4122,7 @@ theorem test_injective : Function.Injective test := by
   | level a =>
     cases y with
     | cell j k => exact (hcell j k _ h.symm).symm
-    | tip n => simpa [test] using congrFun h (tip n)
+    | tip n => simpa only [reduceCtorEq, test, ↓reduceIte, zero_ne_one] using congrFun h (tip n)
     | level b =>
       apply congrArg level
       exact le_antisymm (by simpa [test] using congrFun h (level b))
@@ -4153,7 +4163,8 @@ theorem not_lindelof : ¬LindelofSpace X := by
   obtain ⟨x, hx, he⟩ := mem_iUnion₂.mp (hc (mem_univ (level b)))
   have h := hb ⟨x, hx⟩
   cases x with
-  | level a => simp [U, test, (show a < b from h).not_ge] at he
+  | level a => simp only [test, mem_ofPred_eq, (show a < b from h).not_ge, ↓reduceIte,
+      lt_self_iff_false, U] at he
   | _ => simp [U, test] at he
 
 theorem not_countablyTight : ¬CountablyTightSpace (CpSpace X) :=
@@ -4167,11 +4178,11 @@ theorem tendsto_tip (n : ℕ) : Tendsto (cell n) atTop (𝓝 (tip n)) := by
   cases x with
   | cell j k =>
     filter_upwards [eventually_gt_atTop k] with m hm
-    simp [test, hm.ne']
+    simp only [Function.comp_apply, test, hm.ne', and_false, ↓reduceIte]
   | tip j => exact Eventually.of_forall fun m => rfl
   | level a =>
     filter_upwards [eventually_gt_atTop (height a n)] with m hm
-    simp [test, hm.not_ge]
+    simp only [Function.comp_apply, test, hm.not_ge, ↓reduceIte]
 
 /-- Convergence to a level is read off by comparison with every graph. -/
 theorem tendsto_level (a : Index) (n m : ℕ → ℕ) (hn : Tendsto n atTop atTop)
@@ -4184,13 +4195,13 @@ theorem tendsto_level (a : Index) (n m : ℕ → ℕ) (hn : Tendsto n atTop atTo
   cases x with
   | cell j l =>
     filter_upwards [hn.eventually (eventually_gt_atTop j)] with k hk
-    simp [test, hk.ne']
+    simp only [Function.comp_apply, test, hk.ne', false_and, ↓reduceIte]
   | tip j =>
     filter_upwards [hn.eventually (eventually_gt_atTop j)] with k hk
-    simp [test, hk.ne']
+    simp only [Function.comp_apply, test, hk.ne', ↓reduceIte]
   | level b =>
     filter_upwards [hm b] with k hk
-    simp [test, hk]
+    simp only [Function.comp_apply, test, hk]
 
 /-- The graph of a scale member converges to its level. -/
 theorem tendsto_graph (a : Index) :

@@ -94,7 +94,7 @@ theorem singChain_strictMono : StrictMono singChain := by
   | 1 => exact Cardinal.cantor (𝔠 : Cardinal.{0})
   | 2 =>
     have h2 : bethSeq 2 = (2 : Cardinal.{0}) ^ (𝔠 : Cardinal.{0}) := by
-      simp [bethSeq, Cardinal.two_power_aleph0]
+      simp only [bethSeq, two_power_aleph0]
     change (2 : Cardinal.{0}) ^ (𝔠 : Cardinal.{0}) < bethOmega
     rw [← h2]
     exact bethSeq_lt_bethOmega 2
@@ -126,7 +126,7 @@ theorem singApexChain_strictMono : StrictMono singApexChain := by
   | 1 => exact Cardinal.cantor (𝔠 : Cardinal.{0})
   | 2 =>
     have h2 : bethSeq 2 = (2 : Cardinal.{0}) ^ (𝔠 : Cardinal.{0}) := by
-      simp [bethSeq, Cardinal.two_power_aleph0]
+      simp only [bethSeq, two_power_aleph0]
     change (2 : Cardinal.{0}) ^ (𝔠 : Cardinal.{0}) < bethOmega
     rw [← h2]
     exact bethSeq_lt_bethOmega 2
@@ -172,7 +172,7 @@ theorem singSuccChain_strictMono : StrictMono singSuccChain := by
   | 1 => exact Cardinal.cantor (𝔠 : Cardinal.{0})
   | 2 =>
     have h2 : bethSeq 2 = (2 : Cardinal.{0}) ^ (𝔠 : Cardinal.{0}) := by
-      simp [bethSeq, Cardinal.two_power_aleph0]
+      simp only [bethSeq, two_power_aleph0]
     change (2 : Cardinal.{0}) ^ (𝔠 : Cardinal.{0}) < bethOmega
     rw [← h2]
     exact bethSeq_lt_bethOmega 2
@@ -231,7 +231,7 @@ theorem aleph0_le_condChain (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
 
 theorem condChain_le_continuum (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     {k : Nat} (hk : k ≤ 7) : condChain k ≤ (𝔠 : Cardinal.{0}) := by
-  simpa [condChain_seven] using (condChain_strictMono h).monotone hk
+  simpa only [condChain_seven] using (condChain_strictMono h).monotone hk
 
 /-- The 5-level conditional singular-`ω` chain under `ℵ₆ < 𝔠`:
 `0 ↦ ℵ₀`, `1 ↦ ℵ₁`, `2 ↦ 𝔠`, `3 ↦ ℶ_ω`, `4 ↦ ℶ_ω ^ ℵ₀`. -/
@@ -307,7 +307,8 @@ private theorem countNatLt_eq_filter_length (x : Nat) : ∀ l : List Nat,
     · simp [h, Nat.blt_eq.mpr h, countNatLt_eq_filter_length x t]
     · have hf : Nat.blt a x = false :=
         Bool.eq_false_iff.mpr fun hb ↦ h (Nat.blt_eq.mp hb)
-      simp [h, hf, countNatLt_eq_filter_length x t]
+      simp only [hf, Bool.false_eq_true, ↓reduceIte, countNatLt_eq_filter_length x t, h,
+          decide_false]
 
 /-- Computable dense rank of a single coordinate inside a `Nat`-valued 8-tuple. -/
 def denseRankNatCoord (f : Fin 8 → Nat) (i : Fin 8) : Nat :=
@@ -1746,7 +1747,8 @@ private theorem checkRank8List_spec (p : Rank8 → Bool) :
     ∀ l : List Rank8,
       checkRank8List p l = (l.length, isStrictlySorted (l.map Rank8.key), l.all p)
   | [] => rfl
-  | [_] => by simp [checkRank8List, isStrictlySorted]
+  | [_] => by simp only [checkRank8List, List.length_cons, List.length_nil, zero_add,
+      List.map_cons, List.map_nil, isStrictlySorted, List.all_cons, List.all_nil, Bool.and_true]
   | r :: s :: rest => by
       simp only [checkRank8List, checkRank8List_spec p (s :: rest), List.length_cons,
         List.map_cons, isStrictlySorted, List.all_cons]
@@ -3474,7 +3476,7 @@ theorem strict_independence_677_profiles {r : Rank8} (hr : r ∈ condWitnessRank
   refine ⟨fun h ↦ condWitnessRanks_realised h hr, fun hCH X _ _ _ ↦ ?_⟩
   have hgap : r.isChRule = false := by
     have hall := List.all_eq_true.mp condWitnessRanks_summary.2.2 r hr
-    simpa using hall
+    simpa only [Bool.not_eq_eq_eq_not, Bool.not_true] using hall
   exact gapProfile_not_realised_of_ch hCH hgap X
 
 /-- **Conditional cardinality lower bound under `ℵ_ω ≤ 𝔠`**: at least `954` (`277 + 677`)
@@ -3498,7 +3500,7 @@ theorem realisedRows_ncard_ge_of_alephOmega_le_continuum
     have hch1 : a.cont = 1 := by
       simp only [Rank8.isGchRule, Bool.and_eq_true, beq_iff_eq] at h1
       exact h1.1.1.1.1.1.1
-    simp [Rank8.isChRule, hch1] at h2
+    simp only [Rank8.isChRule, hch1, BEq.rfl, decide_true, Bool.not_true, Bool.false_eq_true] at h2
   have hall_nodup : allRanks.Nodup :=
     List.nodup_append.mpr ⟨zfcWitnessRanks_nodup, condWitnessRanks_nodup, hdisj⟩
   have hlen : allRanks.length = 954 := by

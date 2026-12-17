@@ -58,18 +58,18 @@ def inr (y : Y) : WedgeAt X Y x₀ y₀ :=
   if h : y = y₀ then glue else right ⟨y, h⟩
 
 @[simp] theorem inl_base : inl (X := X) (Y := Y) (x₀ := x₀) (y₀ := y₀) x₀ = glue := by
-  simp [inl]
+  simp only [inl, ↓reduceDIte]
 
 @[simp] theorem inr_base : inr (X := X) (Y := Y) (x₀ := x₀) (y₀ := y₀) y₀ = glue := by
-  simp [inr]
+  simp only [inr, ↓reduceDIte]
 
 theorem inl_of_ne {x : X} (hx : x ≠ x₀) :
     inl (Y := Y) (y₀ := y₀) x = left ⟨x, hx⟩ := by
-  simp [inl, hx]
+  simp only [inl, hx, ↓reduceDIte, ne_eq]
 
 theorem inr_of_ne {y : Y} (hy : y ≠ y₀) :
     inr (X := X) (x₀ := x₀) y = right ⟨y, hy⟩ := by
-  simp [inr, hy]
+  simp only [inr, hy, ↓reduceDIte, ne_eq]
 
 /-- Left inclusion is injective. -/
 theorem inl_injective : Function.Injective (inl (X := X) (Y := Y) (x₀ := x₀) (y₀ := y₀)) := by
@@ -242,7 +242,7 @@ theorem range_inl_inter_range_inr :
   constructor
   · rintro ⟨⟨x, rfl⟩, ⟨y, hy⟩⟩
     have ⟨hx, _⟩ := inl_eq_inr_iff.mp hy.symm
-    simp [hx]
+    simp only [hx, inl_base, mem_singleton_iff]
   · rintro rfl
     exact ⟨⟨x₀, inl_base⟩, ⟨y₀, inr_base⟩⟩
 
@@ -374,11 +374,11 @@ theorem t1Space_iff (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : IsClosed ({y₀
   | glue => exact isClosed_singleton_glue hx₀ hy₀
   | left x =>
     have : ({left x} : Set (WedgeAt X Y x₀ y₀)) = inl '' {x.val} := by
-      simp [image_singleton, inl_of_ne x.property]
+      simp only [ne_eq, image_singleton, inl_of_ne x.property, Subtype.coe_eta]
     rw [this]; exact isClosed_image_inl hy₀ isClosed_singleton
   | right y =>
     have : ({right y} : Set (WedgeAt X Y x₀ y₀)) = inr '' {y.val} := by
-      simp [image_singleton, inr_of_ne y.property]
+      simp only [ne_eq, image_singleton, inr_of_ne y.property, Subtype.coe_eta]
     rw [this]; exact isClosed_image_inr hx₀ isClosed_singleton
 
 theorem t2Space_iff (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : IsClosed ({y₀} : Set Y)) :
@@ -934,7 +934,7 @@ theorem perfectlyNormalSpace_iff (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : Is
             · exact False.elim
                 (x.property (inl_eq_inr_iff.mp ((inl_of_ne x.property).trans hvx.symm)).1)
           rw [← hFU] at hx
-          simpa [inl_of_ne x.property] using hx
+          simpa only [ne_eq, mem_preimage, inl_of_ne x.property, Subtype.coe_eta] using hx
       | right y =>
         constructor
         · intro hz n
@@ -947,7 +947,7 @@ theorem perfectlyNormalSpace_iff (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : Is
                 (y.property (inl_eq_inr_iff.mp (huy.trans (inr_of_ne y.property).symm)).2)
             · exact (inr_injective (hvy.trans (inr_of_ne y.property).symm)) ▸ hv
           rw [← hFV] at hy
-          simpa [inr_of_ne y.property] using hy
+          simpa only [ne_eq, mem_preimage, inr_of_ne y.property, Subtype.coe_eta] using hy
     rw [hEq]
     exact IsGδ.iInter_of_isOpen fun n ↦ isOpen_union_image (hUo n) (hVo n) (hx₀U n) (hy₀V n)
   · have hEq : F = ⋂ n, (inl '' (U n \ {x₀}) ∪ inr '' (V n \ {y₀})) := by
@@ -971,7 +971,7 @@ theorem perfectlyNormalSpace_iff (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : Is
             · exact False.elim
                 (x.property (inl_eq_inr_iff.mp ((inl_of_ne x.property).trans hvx.symm)).1)
           rw [← hFU] at hx
-          simpa [inl_of_ne x.property] using hx
+          simpa only [ne_eq, mem_preimage, inl_of_ne x.property, Subtype.coe_eta] using hx
       | right y =>
         constructor
         · intro hz n
@@ -984,7 +984,7 @@ theorem perfectlyNormalSpace_iff (hx₀ : IsClosed ({x₀} : Set X)) (hy₀ : Is
                 (y.property (inl_eq_inr_iff.mp (huy.trans (inr_of_ne y.property).symm)).2)
             · exact (inr_injective (hvy.trans (inr_of_ne y.property).symm)) ▸ hv.1
           rw [← hFV] at hy
-          simpa [inr_of_ne y.property] using hy
+          simpa only [ne_eq, mem_preimage, inr_of_ne y.property, Subtype.coe_eta] using hy
     rw [hEq]
     exact IsGδ.iInter_of_isOpen fun n ↦
       (isOpen_image_inl_of_notMem ((hUo n).sdiff hx₀) (by simp)).union
@@ -1481,15 +1481,15 @@ private def openSubspaceWedgeHomeomorph {U : Set X} {V : Set Y}
     · convert (continuous_inl (x₀ := x₀) (y₀ := y₀)).comp continuous_subtypeVal using 1
       ext ⟨u, hu⟩
       by_cases h : u = x₀
-      · subst h; simp [WedgeAt.inl]
+      · subst h; simp only [ne_eq, Function.comp_apply, inl, ↓reduceDIte]
       · have h' : (⟨u, hu⟩ : U) ≠ ⟨x₀, hx₀U⟩ := fun e ↦ h (congrArg Subtype.val e)
-        simp [WedgeAt.inl, h, h']
+        simp only [ne_eq, Function.comp_apply, inl, h', ↓reduceDIte, h]
     · convert (continuous_inr (x₀ := x₀) (y₀ := y₀)).comp continuous_subtypeVal using 1
       ext ⟨v, hv⟩
       by_cases h : v = y₀
-      · subst h; simp [WedgeAt.inr]
+      · subst h; simp only [ne_eq, Function.comp_apply, inr, ↓reduceDIte]
       · have h' : (⟨v, hv⟩ : V) ≠ ⟨y₀, hy₀V⟩ := fun e ↦ h (congrArg Subtype.val e)
-        simp [WedgeAt.inr, h, h']
+        simp only [ne_eq, Function.comp_apply, inr, h', ↓reduceDIte, h]
   continuous_invFun := by
     rw [continuous_def]
     intro S hS
@@ -1501,10 +1501,12 @@ private def openSubspaceWedgeHomeomorph {U : Set X} {V : Set Y}
     rw [isOpen_induced_iff]
     by_cases hg : (WedgeAt.glue : WedgeAt U V ⟨x₀, hx₀U⟩ ⟨y₀, hy₀V⟩) ∈ S
     · have hx₀A : x₀ ∈ A := by
-        have : (⟨x₀, hx₀U⟩ : U) ∈ WedgeAt.inl ⁻¹' S := by simpa using hg
+        have : (⟨x₀, hx₀U⟩ : U) ∈ WedgeAt.inl ⁻¹' S := by simpa only [mem_preimage,
+            inl_base] using hg
         rw [← hAU] at this; exact this
       have hy₀B : y₀ ∈ B := by
-        have : (⟨y₀, hy₀V⟩ : V) ∈ WedgeAt.inr ⁻¹' S := by simpa using hg
+        have : (⟨y₀, hy₀V⟩ : V) ∈ WedgeAt.inr ⁻¹' S := by simpa only [mem_preimage,
+            inr_base] using hg
         rw [← hBV] at this; exact this
       refine ⟨inl '' A ∪ inr '' B, isOpen_union_image hAo hBo hx₀A hy₀B, ?_⟩
       ext ⟨z, hz⟩
@@ -1657,7 +1659,8 @@ theorem locallyInjectivelyPathConnectedSpace_left
           exact Or.inl ⟨u.val, by simpa [U', inl_of_ne u.property] using h, inl_of_ne u.property⟩
         · rintro (⟨w, hw, heq⟩ | ⟨v, _, heq⟩)
           · have hwu : w = u.val := inl_injective (heq.trans (inl_of_ne u.property).symm)
-            simpa [U', hwu, inl_of_ne u.property] using hw
+            simpa only [hwu, ne_eq, mem_preimage, inl_of_ne u.property, Subtype.coe_eta,
+                U'] using hw
           · exact False.elim
               (u.property (inl_eq_inr_iff.mp ((inl_of_ne u.property).trans heq.symm)).1)
       | right v =>
@@ -1668,17 +1671,20 @@ theorem locallyInjectivelyPathConnectedSpace_left
           · exact False.elim
               (v.property (inl_eq_inr_iff.mp (heq.trans (inr_of_ne v.property).symm)).2)
           · have hwv : w = v.val := inr_injective (heq.trans (inr_of_ne v.property).symm)
-            simpa [V', hwv, inr_of_ne v.property] using hw
+            simpa only [hwv, ne_eq, mem_preimage, inr_of_ne v.property, Subtype.coe_eta,
+                V'] using hw
     have hVarc' : InjectivelyPathConnectedSpace ↥(inl (x₀ := x₀) (y₀ := y₀) '' U' ∪ inr '' V') := by
       rw [← hVeq]; exact hVarc
     have hWarc : InjectivelyPathConnectedSpace (WedgeAt U' V' ⟨x₀, hx₀U'⟩ ⟨y₀, hy₀V'⟩) :=
       (Homeomorph.injectivelyPathConnectedSpace_iff
           (openSubspaceWedgeHomeomorph hx₀U' hy₀V')).mpr hVarc'
     have hx₀_sub : IsClosed ({(⟨x₀, hx₀U'⟩ : U')} : Set U') := by
-      have : ({(⟨x₀, hx₀U'⟩ : U')} : Set U') = Subtype.val ⁻¹' {x₀} := by ext ⟨u, _⟩; simp
+      have : ({(⟨x₀, hx₀U'⟩ : U')} : Set U') = Subtype.val ⁻¹' {x₀} := by ext ⟨u, _⟩; simp only [
+          mem_singleton_iff, Subtype.mk.injEq, mem_preimage]
       rw [this]; exact hx₀.preimage continuous_subtypeVal
     have hy₀_sub : IsClosed ({(⟨y₀, hy₀V'⟩ : V')} : Set V') := by
-      have : ({(⟨y₀, hy₀V'⟩ : V')} : Set V') = Subtype.val ⁻¹' {y₀} := by ext ⟨v, _⟩; simp
+      have : ({(⟨y₀, hy₀V'⟩ : V')} : Set V') = Subtype.val ⁻¹' {y₀} := by ext ⟨v, _⟩; simp only [
+          mem_singleton_iff, Subtype.mk.injEq, mem_preimage]
       rw [this]; exact hy₀.preimage continuous_subtypeVal
     exact ⟨U', hU'o, hx₀U', hU'U, injectivelyPathConnectedSpace_left hx₀_sub hy₀_sub⟩
   · let W : Set (WedgeAt X Y x₀ y₀) := inl '' (U \ {x₀})
@@ -1696,7 +1702,7 @@ theorem locallyInjectivelyPathConnectedSpace_left
         exact ⟨u, by simpa only [mem_preimage, hu] using (p t).property, hu⟩
       have hmem_t : ∀ t, retractLeft (p t).val ∈ inl (x₀ := x₀) (y₀ := y₀) ⁻¹' V := fun t ↦ by
         obtain ⟨u, hu, heq⟩ := hsub t
-        simpa [← heq] using hu
+        simpa only [← heq, retractLeft_inl, mem_preimage] using hu
       let q : Path (⟨a, ha⟩ : ↥(inl (x₀ := x₀) (y₀ := y₀) ⁻¹' V)) ⟨b, hb⟩ :=
         { toFun := fun t ↦ ⟨retractLeft (p t).val, hmem_t t⟩
           continuous_toFun :=
@@ -1733,10 +1739,12 @@ theorem locallyInjectivelyPathConnectedSpace_iff
       obtain ⟨V, hVo, hy₀V, hVW, hVarc⟩ :=
         hY.exists_open y₀ (inr ⁻¹' W) hW.2 (by simpa using hz)
       have hx₀_sub : IsClosed ({(⟨x₀, hx₀U⟩ : U)} : Set U) := by
-        have : ({(⟨x₀, hx₀U⟩ : U)} : Set U) = Subtype.val ⁻¹' {x₀} := by ext ⟨u, _⟩; simp
+        have : ({(⟨x₀, hx₀U⟩ : U)} : Set U) = Subtype.val ⁻¹' {x₀} := by ext ⟨u, _⟩; simp only [
+            mem_singleton_iff, Subtype.mk.injEq, mem_preimage]
         rw [this]; exact hx₀.preimage continuous_subtypeVal
       have hy₀_sub : IsClosed ({(⟨y₀, hy₀V⟩ : V)} : Set V) := by
-        have : ({(⟨y₀, hy₀V⟩ : V)} : Set V) = Subtype.val ⁻¹' {y₀} := by ext ⟨v, _⟩; simp
+        have : ({(⟨y₀, hy₀V⟩ : V)} : Set V) = Subtype.val ⁻¹' {y₀} := by ext ⟨v, _⟩; simp only [
+            mem_singleton_iff, Subtype.mk.injEq, mem_preimage]
         rw [this]; exact hy₀.preimage continuous_subtypeVal
       have hWarc : InjectivelyPathConnectedSpace (WedgeAt U V ⟨x₀, hx₀U⟩ ⟨y₀, hy₀V⟩) :=
         (injectivelyPathConnectedSpace_iff hx₀_sub hy₀_sub).mpr ⟨hUarc, hVarc⟩
@@ -1793,11 +1801,11 @@ theorem stronglyConnectedSpace_iff :
     · have := StronglyConnectedSpace.apply_eq_apply
         ⟨f ∘ retractLeft, f.continuous.comp continuous_retractLeft⟩
         (inl (y₀ := y₀) (x₀ := x₀) a) (inl b)
-      simpa using this
+      simpa only [ContinuousMap.coe_mk, Function.comp_apply, retractLeft_inl] using this
     · have := StronglyConnectedSpace.apply_eq_apply
         ⟨g ∘ retractRight, g.continuous.comp continuous_retractRight⟩
         (inr (x₀ := x₀) (y₀ := y₀) a) (inr b)
-      simpa using this
+      simpa only [ContinuousMap.coe_mk, Function.comp_apply, retractRight_inr] using this
   · rintro ⟨_, _⟩
     refine ⟨fun f a b ↦ ?_⟩
     have hL : ∀ z : WedgeAt X Y x₀ y₀, f z = f glue := by
@@ -1807,11 +1815,13 @@ theorem stronglyConnectedSpace_iff :
       | left x =>
         have := StronglyConnectedSpace.apply_eq_apply
           ⟨f ∘ inl, f.continuous.comp continuous_inl⟩ x.val x₀
-        simpa [inl_of_ne x.property] using this
+        simpa only [ne_eq, ContinuousMap.coe_mk, Function.comp_apply, inl_of_ne x.property,
+            Subtype.coe_eta, inl_base] using this
       | right y =>
         have := StronglyConnectedSpace.apply_eq_apply
           ⟨f ∘ inr, f.continuous.comp continuous_inr⟩ y.val y₀
-        simpa [inr_of_ne y.property] using this
+        simpa only [ne_eq, ContinuousMap.coe_mk, Function.comp_apply, inr_of_ne y.property,
+            Subtype.coe_eta, inr_base] using this
     exact (hL a).trans (hL b).symm
 
 /-! ### Disconnectedness, scatteredness, biconnectedness, dispersion, countable metacompactness -/
@@ -2047,7 +2057,7 @@ theorem hasDispersionPoint_of_dispersion
     have himg : retractLeft '' C ⊆ ({x₀}ᶜ : Set X) := by
       rintro _ ⟨z, hzC, rfl⟩
       obtain ⟨x, hx, rfl⟩ := hCL hzC
-      simpa using hx
+      simpa only [retractLeft_inl, mem_compl_iff, mem_singleton_iff] using hx
     have heq := hdx _ himg (hCc.image _ continuous_retractLeft.continuousOn)
       ⟨inl xa, ha, retractLeft_inl xa⟩ ⟨inl xb, hb, retractLeft_inl xb⟩
     exact congrArg inl heq
@@ -2057,7 +2067,7 @@ theorem hasDispersionPoint_of_dispersion
     have himg : retractRight '' C ⊆ ({y₀}ᶜ : Set Y) := by
       rintro _ ⟨z, hzC, rfl⟩
       obtain ⟨y, hy, rfl⟩ := hCR hzC
-      simpa using hy
+      simpa only [retractRight_inr, mem_compl_iff, mem_singleton_iff] using hy
     have heq := hdy _ himg (hCc.image _ continuous_retractRight.continuousOn)
       ⟨inr ya, ha, retractRight_inr ya⟩ ⟨inr yb, hb, retractRight_inr yb⟩
     exact congrArg inr heq
@@ -2094,7 +2104,7 @@ theorem ultraconnectedSpace_iff
         (inl (x₀ := x₀) (y₀ := y₀) a) (inl b)
       refine ⟨retractLeft z, ?_, ?_⟩
       · have h1 := mem_closure_image continuous_retractLeft.continuousAt hza
-        simpa [image_singleton, retractLeft_inl] using h1
+        simpa only [image_singleton, retractLeft_inl] using h1
       · have h2 := mem_closure_image continuous_retractLeft.continuousAt hzb
         simpa [image_singleton, retractLeft_inl] using h2⟩
     have hY : UltraconnectedSpace Y := ⟨fun a b ↦ by
@@ -2102,7 +2112,7 @@ theorem ultraconnectedSpace_iff
         (inr (x₀ := x₀) (y₀ := y₀) a) (inr b)
       refine ⟨retractRight z, ?_, ?_⟩
       · have h1 := mem_closure_image continuous_retractRight.continuousAt hza
-        simpa [image_singleton, retractRight_inr] using h1
+        simpa only [image_singleton, retractRight_inr] using h1
       · have h2 := mem_closure_image continuous_retractRight.continuousAt hzb
         simpa [image_singleton, retractRight_inr] using h2⟩
     exact ⟨hX, hY⟩
@@ -2116,13 +2126,15 @@ theorem ultraconnectedSpace_iff
         rw [hx₀.closure_eq, mem_singleton_iff] at hux₀
         subst u
         have h1 := mem_closure_image (continuous_inl (x₀ := x₀) (y₀ := y₀)).continuousAt hux
-        simpa [image_singleton, inl_of_ne x.property] using h1
+        simpa only [ne_eq, image_singleton, inl_of_ne x.property, Subtype.coe_eta,
+            inl_base] using h1
       | right y =>
         obtain ⟨v, hvy, hvy₀⟩ := UltraconnectedSpace.closure_inter_closure_nonempty y.val y₀
         rw [hy₀.closure_eq, mem_singleton_iff] at hvy₀
         subst v
         have h1 := mem_closure_image (continuous_inr (x₀ := x₀) (y₀ := y₀)).continuousAt hvy
-        simpa [image_singleton, inr_of_ne y.property] using h1
+        simpa only [ne_eq, image_singleton, inr_of_ne y.property, Subtype.coe_eta,
+            inr_base] using h1
     exact ⟨fun a b ↦ ⟨glue, hglue a, hglue b⟩⟩
 
 /-- A wedge at closed points is totally separated if and only if both summands are. -/
@@ -2292,19 +2304,19 @@ omit [TopologicalSpace X] [TopologicalSpace Y] in
 private theorem wedgeDist_inl_inl [MetricSpace X] [MetricSpace Y] (a b : X) :
     wedgeDist (inl (x₀ := x₀) (y₀ := y₀) a) (inl b) = dist a b := by
   by_cases ha : a = x₀ <;> by_cases hb : b = x₀
-  · subst ha; subst hb; simp [wedgeDist]
-  · subst ha; simp [inl_of_ne hb, wedgeDist]
-  · subst hb; simp [inl_of_ne ha, wedgeDist]
-  · simp [inl_of_ne ha, inl_of_ne hb, wedgeDist]
+  · subst ha; subst hb; simp only [wedgeDist, inl_base, dist_self]
+  · subst ha; simp only [wedgeDist, inl_base, inl_of_ne hb, ne_eq]
+  · subst hb; simp only [wedgeDist, inl_of_ne ha, ne_eq, inl_base]
+  · simp only [wedgeDist, inl_of_ne ha, ne_eq, inl_of_ne hb]
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
 private theorem wedgeDist_inr_inr [MetricSpace X] [MetricSpace Y] (a b : Y) :
     wedgeDist (inr (x₀ := x₀) (y₀ := y₀) a) (inr b) = dist a b := by
   by_cases ha : a = y₀ <;> by_cases hb : b = y₀
-  · subst ha; subst hb; simp [wedgeDist]
-  · subst ha; simp [inr_of_ne hb, wedgeDist]
-  · subst hb; simp [inr_of_ne ha, wedgeDist]
-  · simp [inr_of_ne ha, inr_of_ne hb, wedgeDist]
+  · subst ha; subst hb; simp only [wedgeDist, inr_base, dist_self]
+  · subst ha; simp only [wedgeDist, inr_base, inr_of_ne hb, ne_eq]
+  · subst hb; simp only [wedgeDist, inr_of_ne ha, ne_eq, inr_base]
+  · simp only [wedgeDist, inr_of_ne ha, ne_eq, inr_of_ne hb]
 
 /-- A wedge at closed points is metrizable if and only if both summands are. -/
 theorem metrizableSpace_iff
@@ -2331,7 +2343,7 @@ theorem metrizableSpace_iff
             | left x =>
               cases c with
               | glue => simp only [wedgeDist]; positivity
-              | left x' => simpa [wedgeDist] using dist_triangle x₀ x.val x'.val
+              | left x' => simpa only [wedgeDist, ne_eq] using dist_triangle x₀ x.val x'.val
               | right y =>
                 simp only [wedgeDist]
                 linarith [dist_nonneg (x := x₀) (y := x.val),
@@ -2343,18 +2355,18 @@ theorem metrizableSpace_iff
                 simp only [wedgeDist]
                 linarith [dist_nonneg (x := y₀) (y := y.val),
                   dist_nonneg (x := y.val) (y := y₀)]
-              | right y' => simpa [wedgeDist] using dist_triangle y₀ y.val y'.val
+              | right y' => simpa only [wedgeDist, ne_eq] using dist_triangle y₀ y.val y'.val
           | left x =>
             cases b with
             | glue =>
               cases c with
-              | glue => simp [wedgeDist]
-              | left x' => simpa [wedgeDist] using dist_triangle x.val x₀ x'.val
-              | right y => simp [wedgeDist]
+              | glue => simp only [wedgeDist, ne_eq, add_zero, Std.le_refl]
+              | left x' => simpa only [wedgeDist, ne_eq] using dist_triangle x.val x₀ x'.val
+              | right y => simp only [wedgeDist, ne_eq, Std.le_refl]
             | left x' =>
               cases c with
-              | glue => simpa [wedgeDist] using dist_triangle x.val x'.val x₀
-              | left x'' => simpa [wedgeDist] using dist_triangle x.val x'.val x''.val
+              | glue => simpa only [wedgeDist, ne_eq] using dist_triangle x.val x'.val x₀
+              | left x'' => simpa only [wedgeDist, ne_eq] using dist_triangle x.val x'.val x''.val
               | right y =>
                 simp only [wedgeDist]
                 linarith [dist_triangle x.val x'.val x₀]
@@ -2374,9 +2386,9 @@ theorem metrizableSpace_iff
             cases b with
             | glue =>
               cases c with
-              | glue => simp [wedgeDist]
-              | left x => simp [wedgeDist]
-              | right y' => simpa [wedgeDist] using dist_triangle y.val y₀ y'.val
+              | glue => simp only [wedgeDist, ne_eq, add_zero, Std.le_refl]
+              | left x => simp only [wedgeDist, ne_eq, Std.le_refl]
+              | right y' => simpa only [wedgeDist, ne_eq] using dist_triangle y.val y₀ y'.val
             | left x =>
               cases c with
               | glue =>
@@ -2391,11 +2403,11 @@ theorem metrizableSpace_iff
                   dist_comm x.val x₀]
             | right y' =>
               cases c with
-              | glue => simpa [wedgeDist] using dist_triangle y.val y'.val y₀
+              | glue => simpa only [wedgeDist, ne_eq] using dist_triangle y.val y'.val y₀
               | left x =>
                 simp only [wedgeDist]
                 linarith [dist_triangle y.val y'.val y₀]
-              | right y'' => simpa [wedgeDist] using dist_triangle y.val y'.val y''.val
+              | right y'' => simpa only [wedgeDist, ne_eq] using dist_triangle y.val y'.val y''.val
         eq_of_dist_eq_zero := fun {a b} h ↦ by
           cases a with
           | glue =>
@@ -2453,10 +2465,10 @@ theorem metrizableSpace_iff
           | glue => exact hz
           | left x =>
             have hx : dist x.val x₀ < ε₁ := lt_of_lt_of_le hw (min_le_left _ _)
-            simpa [inl_of_ne x.property] using hb₁ hx
+            simpa only [ne_eq, mem_preimage, inl_of_ne x.property, Subtype.coe_eta] using hb₁ hx
           | right y =>
             have hy : dist y.val y₀ < ε₂ := lt_of_lt_of_le hw (min_le_right _ _)
-            simpa [inr_of_ne y.property] using hb₂ hy
+            simpa only [ne_eq, mem_preimage, inr_of_ne y.property, Subtype.coe_eta] using hb₂ hy
         | left x =>
           obtain ⟨ε₁, hε₁, hb₁⟩ :=
             Metric.isOpen_iff.mp h1 x.val (by simpa [inl_of_ne x.property] using hz)
@@ -2469,7 +2481,7 @@ theorem metrizableSpace_iff
             exact False.elim (lt_irrefl _ this)
           | left x' =>
             have hx' : dist x'.val x.val < ε₁ := lt_of_lt_of_le hw (min_le_left _ _)
-            simpa [inl_of_ne x'.property] using hb₁ hx'
+            simpa only [ne_eq, mem_preimage, inl_of_ne x'.property, Subtype.coe_eta] using hb₁ hx'
           | right y =>
             have hlt : dist y.val y₀ + dist x₀ x.val < dist x.val x₀ :=
               lt_of_lt_of_le hw (min_le_right _ _)
@@ -2494,7 +2506,7 @@ theorem metrizableSpace_iff
             linarith
           | right y' =>
             have hy' : dist y'.val y.val < ε₂ := lt_of_lt_of_le hw (min_le_left _ _)
-            simpa [inr_of_ne y'.property] using hb₂ hy'
+            simpa only [ne_eq, mem_preimage, inr_of_ne y'.property, Subtype.coe_eta] using hb₂ hy'
     have hmet : @TopologicalSpace.MetrizableSpace (WedgeAt X Y x₀ y₀)
         m.toUniformSpace.toTopologicalSpace :=
       let := m

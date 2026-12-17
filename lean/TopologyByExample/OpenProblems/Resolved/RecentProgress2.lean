@@ -141,7 +141,7 @@ theorem succ_mul_unif_le_one (k : ℕ × ℕ) : ((k.1 : ℝ) + 1) * unif k ≤ 1
   unfold unif
   split_ifs
   · rw [mul_one_div_cancel (by positivity)]
-  · simp
+  · simp only [mul_zero, zero_le_one]
 
 theorem unif_pos {n i : ℕ} (h : i ≤ n) : 0 < unif (n, i) := by
   simp only [unif, h, ↓reduceIte]
@@ -166,7 +166,8 @@ theorem isGδ_Y : IsGδ Y := by
   have hY : Y = decode ⁻¹' simplexProd ∩
       ⋂ M : ℕ, ⋃ k : ℕ × ℕ, {b | (M : ℝ) < (k.1 + 1) * decode b k} := by
     ext b
-    simp [Y]
+    simp only [Y, Prod.exists, mem_ofPred_eq, mem_inter_iff, Set.mem_preimage, mem_iInter,
+        mem_iUnion]
   rw [hY]
   refine (isClosed_simplexProd.preimage continuous_decode).isGδ.inter
     (IsGδ.iInter_of_isOpen fun M => isOpen_iUnion fun k => ?_)
@@ -188,7 +189,8 @@ theorem encode_apply (z : simplexProd) (k : ℕ × ℕ) :
 
 theorem decode_encode (z : simplexProd) : decode (encode z) = z := by
   funext k
-  simp [decode, encode_apply, mul_div_cancel₀]
+  simp only [decode, encode_apply, ne_eq, pow_eq_zero_iff', OfNat.ofNat_ne_zero, false_and,
+      not_false_eq_true, mul_div_cancel₀]
 
 /-- The multivalued map: the points of `Y` supported in the support of `x`. -/
 def Φ (x : simplexProd) : Set Y := {y | ∀ k, (x : ℕ × ℕ → ℝ) k = 0 → (y : B) k = 0}
@@ -196,7 +198,7 @@ def Φ (x : simplexProd) : Set Y := {y | ∀ k, (x : ℕ × ℕ → ℝ) k = 0 �
 theorem isClosed_Φ (x : simplexProd) : IsClosed (Φ x) := by
   have : Φ x = ⋂ k, ⋂ (_ : (x : ℕ × ℕ → ℝ) k = 0), {y : Y | (y : B) k = 0} := by
     ext y
-    simp [Φ]
+    simp only [Φ, Prod.forall, mem_ofPred_eq, mem_iInter]
   rw [this]
   exact isClosed_iInter fun k => isClosed_iInter fun _ => isClosed_eq
     ((continuous_eval_const k).comp continuous_subtypeVal)
@@ -330,10 +332,12 @@ theorem dist_encode_patch_le (y₀ : B) (hy₀ : decode y₀ ∈ simplexProd) (x
   refine (BoundedContinuousFunction.dist_le (by positivity)).2 fun k => ?_
   rw [encode_apply]
   have hy : y₀ k = decode y₀ k / 2 ^ k.1 := by
-    simp [decode, mul_div_cancel_left₀]
+    simp only [decode, ne_eq, pow_eq_zero_iff', OfNat.ofNat_ne_zero, false_and, not_false_eq_true,
+        mul_div_cancel_left₀]
   rw [hy, Real.dist_eq, ← sub_div, abs_div, abs_of_pos (by positivity : (0 : ℝ) < 2 ^ k.1)]
   by_cases hk : k.1 < N
-  · simp [patch, hk]
+  · simp only [patch, hk, ↓reduceIte, sub_self, abs_zero, zero_div, one_div, inv_pow, inv_nonneg,
+      Nat.ofNat_nonneg, pow_nonneg]
   · have hp := patch_mem hy₀ x N
     have h1 : |patch (decode y₀) x N k - decode y₀ k| ≤ 1 :=
       abs_sub_le_of_nonneg_of_le (hp.1 k) (le_one_of_mem hp k) (hy₀.1 k) (le_one_of_mem hy₀ k)
@@ -486,7 +490,7 @@ theorem continuous_toCube : Continuous (toCube N) :=
 
 theorem cubeCoord_toCube (p : simplexProd) {n j : ℕ} (hn : n < N) (hj : j < N) :
     cubeCoord N (toCube N p) (n, j) = (p : ℕ × ℕ → ℝ) (n, j) := by
-  simp [cubeCoord, hn, hj, toCube]
+  simp only [cubeCoord, hn, hj, and_self, ↓reduceDIte, toCube, Equiv.symm_apply_apply]
 
 theorem retract_toCube (p : simplexProd)
     (hp : ∀ k : ℕ × ℕ, N ≤ k.1 → (p : ℕ × ℕ → ℝ) k = unif k) :
@@ -651,7 +655,7 @@ theorem exists_eq_unif_of_face_preserving (hF : Continuous F)
       (F x : ℕ × ℕ → ℝ) k = 0) (N : ℕ) :
     ∃ p : simplexProd, ∀ k : ℕ × ℕ, k.1 < N → (F p : ℕ × ℕ → ℝ) k = unif k := by
   obtain ⟨p, hp⟩ := exists_fixed N (normMap F N) (continuous_normMap F hF N)
-    fun p k hk => by simp [normMap, normFun, not_lt.2 hk]
+    fun p k hk => by simp only [normMap, normFun, not_lt.2 hk, ↓reduceIte]
   refine ⟨p, fun k hk => ?_⟩
   obtain ⟨n, i⟩ := k
   by_cases hi : i ≤ n
@@ -669,7 +673,7 @@ theorem not_exists_selection :
   have hFc : Continuous F :=
     (continuous_decode.comp (continuous_subtypeVal.comp hf)).subtype_mk _
   have hface : ∀ (x : simplexProd) (k : ℕ × ℕ), (x : ℕ × ℕ → ℝ) k = 0 → (F x : ℕ × ℕ → ℝ) k = 0 :=
-    fun x k hk => by simp [F, decode, hsel x k hk]
+    fun x k hk => by simp only [decode, hsel x k hk, mul_zero, F]
   choose p hp using exists_eq_unif_of_face_preserving F hFc hface
   have hcpt : IsCompact (range fun x => (f x : B)) :=
     isCompact_range (continuous_subtypeVal.comp hf)
@@ -1171,8 +1175,8 @@ theorem not_separableSpace : ¬ SeparableSpace Witness := by
     refine MvPolynomial.hom_congr_vars (f₁ := (ev none : P →+* ℝ))
       (f₂ := (ev (some γ) : P →+* ℝ)) ?_ (fun i hi _ => ?_) rfl
     · ext a
-      simp [ev]
-    · simp [ev, idx, hp i hi]
+      simp only [ev, eq_ratCast]
+    · simp only [ev, RingHom.coe_coe, MvPolynomial.aeval_X, comp_apply, idx, hp i hi, ↓reduceIte]
   have hvA : ∀ z ∈ D, ∀ j ∈ (A z).vars, j < γ := fun z hz j hj =>
     (hu (mem_biUnion hz (by simp [hj]))).trans_lt hγ
   have hvB : ∀ z ∈ D, ∀ j ∈ (B z).vars, j < γ := fun z hz j hj =>
@@ -1367,7 +1371,8 @@ theorem not_isScottDomainRepresentable_bennettLutzer :
     by_contra h
     rw [not_nonempty_iff_eq_empty] at h
     rw [h] at hEmpty
-    have : Space.limit (fun _ => false) ∈ (⋂ y ∈ (∅ : Set Cantor), C y) := by simp
+    have : Space.limit (fun _ => false) ∈ (⋂ y ∈ (∅ : Set Cantor), C y) := by simp only [
+        mem_empty_iff_false, iInter_of_empty, iInter_univ, mem_univ]
     rw [hEmpty] at this
     exact this
   have hSdir : isDir S := by
@@ -1649,7 +1654,7 @@ lemma H_tendsto [TopologicalSpace X] (x : CpSpace X) (g : ℕ → ℕ → CpSpac
       atTop (𝓝 (x.val p + (∑ j ∈ Finset.range (k + 1), |(y j).val p - (y j).val p|) + 0)) :=
     (tendsto_const_nhds.add (tendsto_finsetSum _ fun j _ =>
       ((hgp j).sub tendsto_const_nhds).abs)).add hδ
-  simpa [H] using this
+  simpa only [H, sub_self, abs_zero, Finset.sum_const_zero, add_zero] using this
 
 /-- Ramsey implies `α₂` in `C_p(X)`. -/
 theorem ramsey_imp_alpha2 [TopologicalSpace X] (hR : HasRamseyProperty (CpSpace X)) :
@@ -1745,7 +1750,7 @@ theorem alpha2_imp_ramsey [TopologicalSpace X] (hA : IsAlpha2Space (CpSpace X)) 
     obtain ⟨μ, ⟨m0, rfl⟩, hμ⟩ := exists_min_image (range v) id hvfin ⟨_, mem_range_self 0⟩
     have hvt : Tendsto v atTop (𝓝 0) := by
       have := ((cp_tendsto_iff _ _).1 (hrow k) p0).sub_const (x.val p0)
-      simpa [v] using this
+      simpa only [sub_self] using this
     obtain ⟨N, hN⟩ := (Metric.tendsto_atTop.1 hvt) (v m0) (hvpos m0)
     have := hN N le_rfl
     rw [Real.dist_eq, sub_zero, abs_of_pos (hvpos N)] at this
@@ -1927,13 +1932,13 @@ private def decodeM (k : ℕ) : ℕ := (Nat.unpair (Nat.unpair k).1).2
 private def decodeJ (k : ℕ) : ℕ := (Nat.unpair k).2
 
 @[simp] private lemma decodeN_code (n m j : ℕ) : decodeN (code n m j) = n := by
-  simp [decodeN, code]
+  simp only [decodeN, code, Nat.unpair_pair]
 
 @[simp] private lemma decodeM_code (n m j : ℕ) : decodeM (code n m j) = m := by
-  simp [decodeM, code]
+  simp only [decodeM, code, Nat.unpair_pair]
 
 @[simp] private lemma decodeJ_code (n m j : ℕ) : decodeJ (code n m j) = j := by
-  simp [decodeJ, code]
+  simp only [decodeJ, code, Nat.unpair_pair]
 
 /-- Any injective sequence whose terms all lie in the range of a convergent sequence `t' → x`
 also converges to `x`. -/
@@ -1986,7 +1991,7 @@ private lemma exists_injective_tendsto_of_infinite_range {X : Type*} [Topologica
     | zero =>
       intro j hj
       obtain rfl : j = 0 := Nat.eq_zero_of_le_zero hj
-      simp [state, f]
+      simp only [Nat.rec_zero, Finset.mem_singleton, state, f]
     | succ k ih =>
       intro j hj
       rcases eq_or_lt_of_le hj with rfl | hlt
@@ -2002,13 +2007,13 @@ private lemma exists_injective_tendsto_of_infinite_range {X : Type*} [Topologica
   · have h1 : r₀ (f j) ∈ (state (k - 1)).2 := hmem (k - 1) j (by omega)
     have h2 : r₀ (f k) ∉ (state (k - 1)).2 := by
       have hk : k - 1 + 1 = k := by omega
-      simpa [hk] using hnotmem (k - 1)
+      simpa only [hk] using hnotmem (k - 1)
     rw [hjk] at h1
     exact h2 h1
   · have h1 : r₀ (f k) ∈ (state (j - 1)).2 := hmem (j - 1) k (by omega)
     have h2 : r₀ (f j) ∉ (state (j - 1)).2 := by
       have hj : j - 1 + 1 = j := by omega
-      simpa [hj] using hnotmem (j - 1)
+      simpa only [hj] using hnotmem (j - 1)
     rw [← hjk] at h1
     exact h2 h1
 
@@ -2038,7 +2043,7 @@ private lemma exists_strictMono_mul_injective {G : Type*} [Group G]
     | zero =>
       intro j hj
       obtain rfl : j = 0 := Nat.eq_zero_of_le_zero hj
-      simp [state, p]
+      simp only [Nat.rec_zero, Finset.mem_singleton, state, p]
     | succ k ih =>
       intro j hj
       rcases eq_or_lt_of_le hj with rfl | hlt
@@ -2053,13 +2058,13 @@ private lemma exists_strictMono_mul_injective {G : Type*} [Group G]
   · have h1 := hmem (k - 1) j (by omega)
     have h2 : r (p k) * b k ∉ (state (k - 1)).2 := by
       have hk : k - 1 + 1 = k := by omega
-      simpa [hk] using hnotmem (k - 1)
+      simpa only [hk] using hnotmem (k - 1)
     rw [hjk] at h1
     exact h2 h1
   · have h1 := hmem (j - 1) k (by omega)
     have h2 : r (p j) * b j ∉ (state (j - 1)).2 := by
       have hj : j - 1 + 1 = j := by omega
-      simpa [hj] using hnotmem (j - 1)
+      simpa only [hj] using hnotmem (j - 1)
     rw [← hjk] at h1
     exact h2 h1
 
@@ -2094,7 +2099,7 @@ private lemma isAlpha1Space_of_isAlphaThreeHalvesSpace {G : Type*} [Group G] [To
   intro x s hs
   let a : ℕ → ℕ → G := fun n k => x⁻¹ * s n k
   have ha : ∀ n, Tendsto (a n) atTop (𝓝 (1 : G)) := fun n => by
-    simpa [a] using (tendsto_const_nhds (x := x⁻¹)).mul (hs n)
+    simpa only [inv_mul_cancel, a] using (tendsto_const_nhds (x := x⁻¹)).mul (hs n)
   by_cases h_ex : ∃ r₀ : ℕ → G, Tendsto r₀ atTop (𝓝 (1 : G)) ∧ (range r₀).Infinite
   · obtain ⟨r₀, hr₀_lim, hr₀_inf⟩ := h_ex
     obtain ⟨r, hr_inj, hr_lim⟩ := exists_injective_tendsto_of_infinite_range hr₀_lim hr₀_inf
@@ -2131,7 +2136,7 @@ private lemma isAlpha1Space_of_isAlphaThreeHalvesSpace {G : Type*} [Group G] [To
       have hmul := ht_idx.mul ha_idx
       rw [one_mul] at hmul
       refine hmul.congr fun q => ?_
-      simp [S', u, b, idx]
+      simp only [decodeN_code, decodeM_code, idx, S', u, b]
     have hS'_inf : ∀ j, (range (S' j)).Infinite := fun j =>
       Set.infinite_range_of_injective (hu_inj.comp (hidx_inj j))
     have hS'_disj : Pairwise (fun j₁ j₂ => Disjoint (range (S' j₁)) (range (S' j₂))) := by
@@ -2155,15 +2160,15 @@ private lemma isAlpha1Space_of_isAlphaThreeHalvesSpace {G : Type*} [Group G] [To
     let w : ℕ → G := fun l => b (e l)
     have hw_lim : Tendsto w atTop (𝓝 (1 : G)) := by
       have hinv : Tendsto (fun l => (t (e l))⁻¹) atTop (𝓝 (1 : G)) := by
-        simpa using (ht_lim.comp he_mono.tendsto_atTop).inv
+        simpa only [comp_apply, inv_one] using (ht_lim.comp he_mono.tendsto_atTop).inv
       have hu_lim : Tendsto (fun l => u (e l)) atTop (𝓝 (1 : G)) :=
         tendsto_of_injective_mem_range ht'_lim (hu_inj.comp he_mono.injective) he_mem
       have hmul := hinv.mul hu_lim
       rw [one_mul] at hmul
       refine hmul.congr fun l => ?_
-      simp [w, u]
+      simp only [inv_mul_cancel_left, u, w]
     refine ⟨fun l => x * w l, ?_, ?_⟩
-    · simpa using (tendsto_const_nhds (x := x)).mul hw_lim
+    · simpa only [mul_one] using (tendsto_const_nhds (x := x)).mul hw_lim
     · intro i
       obtain ⟨j, hjI, hij⟩ := hI_inf.exists_gt i
       obtain ⟨N, hN⟩ := hjI
@@ -2184,8 +2189,8 @@ private lemma isAlpha1Space_of_isAlphaThreeHalvesSpace {G : Type*} [Group G] [To
       have hel : e l = code i m j := Nat.nth_count hmemK
       refine ⟨l, ?_⟩
       have hwl : w l = a i m := by
-        simp [w, hel, b]
-      simp [hwl, a]
+        simp only [hel, decodeN_code, decodeM_code, w, b]
+      simp only [hwl, mul_inv_cancel_left, a]
   · refine ⟨fun _ => x, tendsto_const_nhds, fun n => ?_⟩
     have hfin : (range (a n)).Finite := by
       by_contra hinf
@@ -2274,7 +2279,8 @@ omit [Group G] [TopologicalSpace G] in
 /-- Reading an entry of a history of a play back from the list. -/
 lemma getD_ofFn (U : ℕ → Set G) {n m : ℕ} (hm : m < n) :
     (List.ofFn fun i : Fin n => U i.val).getD m ∅ = U m := by
-  simp [List.getD_eq_getElem?_getD, hm]
+  simp only [List.getD_eq_getElem?_getD, List.length_ofFn, hm, getElem?_pos, List.getElem_ofFn,
+      Option.getD_some]
 
 /-- Against a legal play, the strengthened strategy covers a given point at every sufficiently
 late move. -/
@@ -2969,7 +2975,7 @@ theorem qn_of_alpha1 (hA : IsAlpha1Space (CpSpace X)) : IsQNSpace X := by
     ⟨fun x => ((i : ℝ) + 1) * f n x, continuous_const.mul (hf n)⟩
   let z : CpSpace X := ⟨fun _ => 0, continuous_const⟩
   have hr : ∀ i, Tendsto (r i) atTop (𝓝 z) := fun i => tendsto_cp_iff.2 fun x => by
-    simpa [r, z] using (hlim x).const_mul ((i : ℝ) + 1)
+    simpa only [mul_zero, z, r] using (hlim x).const_mul ((i : ℝ) + 1)
   obtain ⟨t, ht, hrange⟩ := hA z r hr
   have hgood : ∀ i, ∀ᶠ n in atTop, r i n ∈ range t ∧ ∀ j ≤ i, t j ≠ z → r i n ≠ t j := by
     intro i
@@ -3143,12 +3149,12 @@ private theorem peak_exists {U : Set X} (ho : IsOpen U) {c : X} (hc : c ∈ U) :
     · exact infDist_nonneg
   have ap (x : X) : 0 < a x ↔ x ∈ U := by
     by_cases h : U = univ
-    · simp [a, h]
+    · simp only [h, ↓reduceIte, zero_lt_one, mem_univ, a]
     · simpa [a, h] using (ho.isClosed_compl.notMem_iff_infDist_pos (Set.nonempty_compl.mpr h)
         (x := x)).symm
   have dp (x : X) : 0 < a x + dist x c := by
     by_cases h : x = c
-    · simpa [h] using (ap c).mpr hc
+    · simpa only [h, dist_self, add_zero] using (ap c).mpr hc
     · exact add_pos_of_nonneg_of_pos (an x) (dist_pos.mpr h)
   refine ⟨fun x ↦ a x / (a x + dist x c),
     ac.div (ac.add (continuous_id.dist continuous_const)) (fun x ↦ (dp x).ne'), ?_, ?_, ?_⟩
@@ -3221,7 +3227,7 @@ theorem gauge_spec (C : ColoredCover X) :
   · obtain ⟨i, hi⟩ := attained C x y
     exact hi ▸ ⟨dist_nonneg, peak_dist_le C i x y⟩
   · obtain ⟨i, hi⟩ := attained C x x
-    simpa using hi
+    simpa only [dist_self] using hi
   · simp only [gauge, dist_comm]
   · obtain ⟨i, hi⟩ := attained C x z
     rw [hi]
@@ -3888,7 +3894,7 @@ def nextCover (D : Distance X) (n : ℕ) : ColoredCover X := (small_cover D (rad
 
 private def augment (D : Distance X) (n : ℕ) : Distance X where
   d x y := max (D.d x y) (radius n * gauge (nextCover D n) x y)
-  self x := by simp [D.self, (gauge_spec _).2.1]
+  self x := by simp only [D.self, (gauge_spec _).2.1, mul_zero, max_self]
   symm x y := by rw [D.symm x y, (gauge_spec _).2.2.1 x y]
   triangle x y z := by
     let C := nextCover D n
@@ -3912,12 +3918,12 @@ def stage (X : Type) [MetricSpace X] : ℕ → Distance X
 
 /-- The stage-zero distance is the original metric. -/
 theorem zero_distance (x y : X) : (stage X 0).d x y = dist x y := by
-  simp [stage, original]
+  simp only [stage, original]
 
 /-- A step superimposes a bounded family of distance coordinates by taking a maximum. -/
 theorem succ_distance (n : ℕ) (x y : X) : (stage X (n + 1)).d x y =
     max ((stage X n).d x y) (radius n * gauge (nextCover (stage X n) n) x y) := by
-  simp [stage, augment]
+  simp only [stage, augment]
 
 /-- The new distance is strictly below the stage radius throughout its chosen open set. -/
 theorem stage_ball (n : ℕ) (i : (nextCover (stage X n) n).I) (x : X) :
@@ -3927,7 +3933,7 @@ theorem stage_ball (n : ℕ) (i : (nextCover (stage X n) n).I) (x : X) :
   rw [succ_distance, max_lt_iff]
   have hh : radius n * gauge C (C.center i) x < radius n ↔ x ∈ C.U i := by
     convert (mul_lt_mul_iff_right₀ (radius_pos n)).trans (gauge_ball C i x) using 1
-    simp
+    simp only [mul_one]
   exact ⟨fun h ↦ hh.mp h.2, fun hx ↦ ⟨(small_cover (stage X n) (radius_pos n)).choose_spec
     i _ (C.center_mem i) x hx, hh.mpr hx⟩⟩
 
@@ -4020,7 +4026,7 @@ theorem subsingleton_of_forall_bnbd {K : Set Burke}
   have mixed : ∀ (A : Idx) (r : ℝ), Sum.inl A ∈ K → Sum.inr r ∈ K → False := by
     intro A r hA hr
     have hBA : ∀ n, B n = A := fun n => (inl_mem_bnbd_iff.1 (hB n hA)).symm
-    have hrA : r ∈ A.val := by simpa [hBA 0] using (inr_mem_bnbd (hB 0 hr)).1
+    have hrA : r ∈ A.val := by simpa only [hBA 0] using (inr_mem_bnbd (hB 0 hr)).1
     have hr : r = lim A := by
       refine eq_of_forall_dist_le fun ε hε => ?_
       obtain ⟨n, hn⟩ := exists_nat_one_div_lt hε
@@ -4126,7 +4132,7 @@ theorem not_exists_maxMeasurement : ¬ ∃ μ : Dom Burke → ℝ, IsMaxMeasurem
     by_contra h
     exact hrk ⟨hrA, h⟩
   have hsub := hεU r k hrk' (hμk.trans (hBZ hrB).2)
-  simpa using hsub hAk
+  simpa only [mem_singleton_iff, reduceCtorEq] using hsub hAk
 
 /-- TBE-OP-3854 (Martin–Mislove–Reed): there is a Scott domain whose maximal elements form a
 `G_δ` set in the Scott topology but which has no measurement (in Martin's sense) with kernel the
@@ -4275,7 +4281,7 @@ private theorem final_near (x : X) (ε : ℝ) (he : 0 < ε) :
 @[instance_reducible] def finalMetric (X : Type) [MetricSpace X] : MetricSpace X := by
   refine MetricSpace.ofDistTopology finalDist (fun x ↦ ?_) (fun x y ↦ ?_) (fun x y z ↦ ?_)
     (fun S ↦ ?_) (fun x y he ↦ ?_)
-  · simp [finalDist, (stage X _).self]
+  · simp only [finalDist, (stage X _).self, ciSup_const]
   · simp only [finalDist, (stage X _).symm x y]
   · exact ciSup_le fun n ↦ ((stage X n).triangle x y z).trans
       (add_le_add (stage_le n x y) (stage_le n y z))

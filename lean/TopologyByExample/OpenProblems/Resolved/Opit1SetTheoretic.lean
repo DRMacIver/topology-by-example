@@ -208,7 +208,8 @@ open scoped Cardinal
 
 private abbrev Omega1 : Type := (ℵ₁ : Cardinal.{0}).ord.ToType
 
-private theorem mk_omega1 : #Omega1 = ℵ₁ := by simp [Omega1]
+private theorem mk_omega1 : #Omega1 = ℵ₁ := by simp only [Omega1, Cardinal.ord_aleph,
+    Cardinal.mk_toType, Ordinal.card_omega]
 
 private theorem countable_Iio_omega1 (α : Omega1) : (Iio α).Countable := by
   have h := Cardinal.mk_Iio_lt α (by rw [mk_omega1, Ordinal.type_toType])
@@ -218,7 +219,7 @@ private theorem countable_Iio_omega1 (α : Omega1) : (Iio α).Countable := by
 private theorem countable_Iic_omega1 (α : Omega1) : (Iic α).Countable := by
   have h : Iic α = Iio α ∪ {α} := by
     ext β
-    simp [le_iff_lt_or_eq]
+    simp only [mem_Iic, le_iff_lt_or_eq, union_singleton, insert_Iio]
   rw [h]
   exact (countable_Iio_omega1 α).union (countable_singleton α)
 
@@ -521,8 +522,8 @@ private theorem stabOrbit_symm_map_mem {F : Finset X} {x₀ y : X} {f : X ≃ₜ
     y ∈ stabOrbit F x₀ := by
   have hsymm : ∀ z ∈ F, f.symm z = z := fun z hz => by
     apply f.injective
-    simp [hfix z hz]
-  simpa using stabOrbit_map_mem hsymm hy
+    simp only [Homeomorph.apply_symm_apply, hfix z hz]
+  simpa only [Homeomorph.symm_apply_apply] using stabOrbit_map_mem hsymm hy
 
 private theorem stabOrbit_eq_of_mem {F : Finset X} {x₀ y : X} (hy : y ∈ stabOrbit F x₀) :
     stabOrbit F y = stabOrbit F x₀ := by
@@ -1125,7 +1126,7 @@ public theorem proved :
       · rintro ⟨_, ⟨w, hw, rfl⟩, rfl⟩
         exact ⟨w, hw, rfl⟩
     have hh₁img : h₁ '' ({a₁, a₂} : Set X) = ({b₁, c} : Set X) := by
-      simp [hh₁, c]
+      simp only [image_insert_eq, hh₁, image_singleton, c]
     rw [hcomp, hh₁img, hk]
   let Kc : Set X := connectedComponentIn ({b₁}ᶜ : Set X) c
   let K₂ : Set X := connectedComponentIn ({b₁}ᶜ : Set X) b₂
@@ -1140,7 +1141,7 @@ public theorem proved :
       (mem_connectedComponentIn hc_in) hb₂_Kc
     refine ⟨g, ?_⟩
     have hgb₁ : g b₁ = b₁ := hgfix b₁ (by simp)
-    simp [hgb₁, hgc]
+    simp only [image_insert_eq, hgb₁, image_singleton, hgc]
   · -- Case B: `Kc` and `K₂` are the two distinct components of `{b₁}ᶜ`.
     have hdisj_K : Disjoint Kc K₂ := by
       rw [Set.disjoint_left]
@@ -1418,7 +1419,8 @@ theorem card_le_basicSet {A : Set ℕ} (hA : A.Infinite) (y : K) :
   let p : ℕ → Ultrafilter ℕ := fun n ↦ pure (e n : ℕ)
   have hdisj : Pairwise (fun a b ↦ Disjoint ({(e a : ℕ)} : Set ℕ) {(e b : ℕ)}) := by
     intro a b hab
-    simpa using fun h ↦ hab (e.injective (Subtype.val_injective h))
+    simpa only [disjoint_singleton_left, mem_singleton_iff,
+        imp_false] using fun h ↦ hab (e.injective (Subtype.val_injective h))
   have hpA : ∀ n, ({(e n : ℕ)} : Set ℕ) ∈ p n := fun n ↦ Ultrafilter.mem_pure.2 rfl
   have hfree (u : K) : extension p u.val ∉ range (pure : ℕ → Ultrafilter ℕ) := by
     rintro ⟨m, hm⟩
@@ -1768,7 +1770,7 @@ theorem eq_zero_of_cosetTopology_eq_bot {H : AddSubgroup W} (hH : cosetTopology 
     {h : W} (hh : h ∈ H) : h = 0 := by
   have : IsOpen[cosetTopology H] ({0} : Set W) := by
     rw [hH]; exact @isOpen_discrete W (⊥ : TopologicalSpace W) (discreteTopology_bot W) {0}
-  simpa using this 0 rfl h hh
+  simpa only [zero_add, mem_singleton_iff] using this 0 rfl h hh
 
 /-- A subgroup is determined by its coset topology. -/
 theorem cosetTopology_injective : Injective (cosetTopology (W := W)) := by
@@ -1776,7 +1778,7 @@ theorem cosetTopology_injective : Injective (cosetTopology (W := W)) := by
     intro H K hHK k hk
     have hopen : IsOpen[cosetTopology K] (H : Set W) := by
       rw [← hHK]; exact fun w hw h hh ↦ H.add_mem hw hh
-    simpa using hopen 0 H.zero_mem k hk
+    simpa only [zero_add, SetLike.mem_coe] using hopen 0 H.zero_mem k hk
   exact fun H K hHK ↦ le_antisymm (key K H hHK.symm) (key H K hHK)
 
 /-- Complementary subgroups give complementary coset topologies. -/
@@ -1785,9 +1787,9 @@ theorem isCompl_of {H K : AddSubgroup W} (hi : ∀ w ∈ H, w ∈ K → w = 0)
     cosetTopology H ⊓ cosetTopology K = ⊥ ∧ cosetTopology H ⊔ cosetTopology K = ⊤ := by
   refine ⟨eq_bot_of_singletons_open fun w ↦ ?_, le_antisymm le_top ?_⟩
   · have hH : IsOpen[cosetTopology H] {x | x - w ∈ H} := fun x hx h hh ↦ by
-      simpa [add_sub_right_comm] using H.add_mem hx hh
+      simpa only [mem_ofPred_eq, add_sub_right_comm] using H.add_mem hx hh
     have hK : IsOpen[cosetTopology K] {x | x - w ∈ K} := fun x hx h hh ↦ by
-      simpa [add_sub_right_comm] using K.add_mem hx hh
+      simpa only [mem_ofPred_eq, add_sub_right_comm] using K.add_mem hx hh
     have hHK := @IsOpen.inter W (cosetTopology H ⊓ cosetTopology K) _ _
       (TopologicalSpace.le_def.1
         (inf_le_left : cosetTopology H ⊓ cosetTopology K ≤ cosetTopology H) _ hH)
@@ -1855,9 +1857,12 @@ noncomputable def slope (e : V → ℚ) (v : V) : Coord E → ℚ
 the origin with the slope of `v`. -/
 def lineSubgroup (e : V → ℚ) (v : V) : AddSubgroup (Coord E →₀ ℚ × ℚ) where
   carrier := {w | ∀ j, (w j).2 = slope E e v j * (w j).1}
-  add_mem' {a b} ha hb j := by simp [ha j, hb j, mul_add]
-  zero_mem' j := by simp
-  neg_mem' {a} ha j := by simp [ha j]
+  add_mem' {a b} ha hb j := by simp only [Finsupp.coe_add, Pi.add_apply, Prod.snd_add, ha j, hb j,
+      Prod.fst_add, mul_add]
+  zero_mem' j := by simp only [Finsupp.coe_zero, Pi.zero_apply, Prod.snd_zero, Prod.fst_zero,
+      mul_zero]
+  neg_mem' {a} ha j := by simp only [Finsupp.coe_neg, Pi.neg_apply, Prod.snd_neg, ha j,
+      Prod.fst_neg, mul_neg]
 
 variable {E}
 
@@ -1866,8 +1871,9 @@ theorem single_mem_lineSubgroup {e : V → ℚ} {v : V} {j : Coord E} {x : ℚ} 
     Finsupp.single j (x, slope E e v j * x) ∈ lineSubgroup E e v := by
   intro i
   rcases eq_or_ne j i with rfl | h
-  · simp
-  · simp [h]
+  · simp only [Finsupp.single_eq_same]
+  · simp only [ne_eq, h, not_false_eq_true, Finsupp.single_eq_of_ne', Prod.snd_zero, Prod.fst_zero,
+      mul_zero]
 
 /-- Adjacent vertices have different slopes at every coordinate. -/
 theorem slope_ne {e : V → ℚ} (he : Injective e) (hs : ∀ u v, E u v → E v u) {u v : V}
@@ -1891,7 +1897,8 @@ theorem inter_eq_zero {e : V → ℚ} {u v : V} (hsl : ∀ j, slope E e u j ≠ 
     exact h.resolve_left (sub_ne_zero.2 (hsl j))
   · have h := (hu j).symm.trans (hv j)
     rw [← sub_eq_zero, ← sub_mul, mul_eq_zero] at h
-    simp [hu j, h.resolve_left (sub_ne_zero.2 (hsl j))]
+    simp only [hu j, h.resolve_left (sub_ne_zero.2 (hsl j)), mul_zero, Finsupp.coe_zero,
+        Pi.zero_apply, Prod.snd_zero]
 
 /-- Vertices with different slopes everywhere have subgroups spanning the whole group. -/
 theorem mem_sup {e : V → ℚ} {u v : V} (hsl : ∀ j, slope E e u j ≠ slope E e v j)
@@ -1911,7 +1918,7 @@ theorem mem_sup {e : V → ℚ} {u v : V} (hsl : ∀ j, slope E e u j ≠ slope 
       congr 1
       have hα : (r - s) * α = y - s * x := mul_div_cancel₀ _ hrs
       ext
-      · simp
+      · simp only [Prod.mk_add_mk, add_sub_cancel]
       · change y = r * α + s * (x - α)
         linear_combination -hα
     rw [hsplit]
@@ -1935,12 +1942,12 @@ theorem proved : WatsonComplementationGraphUniversalCountable := by
   set τ : V → TopologicalSpace (Coord E →₀ ℚ × ℚ) := fun v ↦ cosetTopology (lineSubgroup E e v)
   have hbase (v : V) : Finsupp.single none (1, e v) ∈ lineSubgroup E e v := by
     have := single_mem_lineSubgroup (E := E) (e := e) (v := v) (j := none) (x := 1)
-    simpa [slope] using this
+    simpa only [ne_eq, slope, mul_one] using this
   refine ⟨fun v ↦ T (τ v), fun u v huv ↦ ?_, fun u v ↦ ?_⟩
   · by_contra hne
     have h := cosetTopology_injective (T.injective huv) ▸ hbase u
     have := h none
-    simp [slope] at this
+    simp only [ne_eq, Finsupp.single_eq_same, slope, mul_one] at this
     exact hne (he (by linarith))
   rw [← T.map_inf, ← T.map_sup, ← T.map_bot, ← T.map_top, T.injective.eq_iff,
     T.injective.eq_iff]
@@ -1956,7 +1963,8 @@ theorem proved : WatsonComplementationGraphUniversalCountable := by
     · subst hne
       exact not_inf_eq_bot (w := Finsupp.single none (1, e u)) (by simp) (hbase u) (hbase u) hinf
     · set j : Coord E := some ⟨(u, v), hne, huv⟩
-      have hj : slope E e v j * 1 = slope E e u j * 1 := by simp [j, slope, hne]
+      have hj : slope E e v j * 1 = slope E e u j * 1 := by simp only [slope, ↓reduceIte, mul_one,
+          hne, j]
       refine not_inf_eq_bot (w := Finsupp.single j (1, slope E e u j * 1)) (by simp)
         single_mem_lineSubgroup ?_ hinf
       rw [← hj]
@@ -2045,7 +2053,7 @@ private abbrev J := θ.ToType
 private def Small (s : Set J) := typeLT s < θ
 
 private theorem ltθ : ω < θ := by
-  simpa using (opow_lt_opow_iff_right one_lt_omega0).mpr one_lt_omega0
+  simpa only [opow_one] using (opow_lt_opow_iff_right one_lt_omega0).mpr one_lt_omega0
 
 private theorem mul_ltθ {a b : Ordinal.{0}} (ha : a < θ) (hb : b < θ) :
     a * b < θ := by
@@ -2135,7 +2143,7 @@ private theorem compare_types {I : Type} [LinearOrder I] [WellFoundedLT I]
       rcases Prod.Lex.lt_iff.mp (he h) with h' | ⟨h', hu⟩
       · exact Prod.Lex.left _ _ h'
       · exact Prod.Lex.lt_iff.mpr (.inr ⟨Subtype.ext h', hu⟩)
-    simpa [type_lt_prod_lex, type_nat_lt] using ord_le f hf
+    simpa only [ge_iff_le, type_lt_prod_lex, type_nat_lt] using ord_le f hf
 
 /-- Repeating each index countably often preserves the ideal. -/
 private theorem reindex {I : Type} [Countable I] (π : I → J) (h : ¬ Small (range π)) :
@@ -2197,7 +2205,7 @@ private instance : TopologicalSpace (Fan X) where
     (tip ∈ U → Small {j | ¬ range (arm j) ⊆ U})
   isOpen_univ := by
     refine ⟨by simp, fun _ => small_empty.subset ?_⟩
-    simp
+    simp only [subset_univ, not_true_eq_false, ofPred_false, Std.le_refl]
   isOpen_inter U V hU hV := by
     refine ⟨fun j => (hU.1 j).inter (hV.1 j), fun h =>
       ((hU.2 h.1).union (hV.2 h.2)).subset ?_⟩
@@ -2226,7 +2234,8 @@ private theorem arm_open (j : J) : IsOpenEmbedding (arm (X := X) j) := by
     · subst i
       simpa [preimage_image_eq _ (show Injective (arm (X := X) j) by
         intro x y e; cases e; rfl)] using hU
-    · have hz : arm i ⁻¹' (arm j '' U) = ∅ := by ext; simp [Ne.symm h]
+    · have hz : arm i ⁻¹' (arm j '' U) = ∅ := by ext; simp only [mem_preimage, mem_image,
+        arm.injEq, Ne.symm h, false_and, and_false, exists_false, mem_empty_iff_false]
       rw [hz]
       exact isOpen_empty
 
@@ -2239,7 +2248,8 @@ private theorem tip_nhds {U : Set (Fan X)} :
   · rintro ⟨ht, hs⟩
     let V := insert (tip : Fan X) (⋃ j : {i | range (arm i) ⊆ U}, range (arm j.val))
     have eq (i : J) (x : X) : arm i x ∈ V ↔ range (arm i) ⊆ U := by
-      simp [V]
+      simp only [iUnion_coe_set, mem_ofPred_eq, mem_insert_iff, reduceCtorEq, mem_iUnion,
+          mem_range, arm.injEq, exists_eq_right, exists_prop, false_or, V]
     refine mem_nhds_iff.mpr ⟨V, insert_subset ht (iUnion_subset fun j => j.property),
       ⟨fun i => ?_, fun _ => hs.subset ?_⟩, mem_insert _ _⟩
     · by_cases h : range (arm i) ⊆ U
@@ -2389,12 +2399,15 @@ private theorem assign [Countable I] (D : Set I) (π : I → J) (hD : ¬ Small (
       (∀ i ∈ D, g (m i) = i) ∧ ∀ S, Small (m '' S) ↔ Small (π '' S) := by
   classical
   let q (x : D) := π x.val
-  have hq : range q = π '' D := by ext; simp [q]
+  have hq : range q = π '' D := by ext; simp only [mem_range, Subtype.exists, exists_prop,
+      mem_image, q]
   obtain ⟨b, hb⟩ := reindex q (hq ▸ hD)
   let g (j : J) := (b j).val
   let m (i : I) := if hi : i ∈ D then b.symm ⟨i, hi⟩ else π i
-  have mg (j) : m (g j) = j := by simp [m, g]
-  have gm (i) (h : i ∈ D) : g (m i) = i := by simp [g, m, h]
+  have mg (j) : m (g j) = j := by simp only [Subtype.coe_prop, ↓reduceDIte, Subtype.coe_eta,
+      Equiv.symm_apply_apply, m, g]
+  have gm (i) (h : i ∈ D) : g (m i) = i := by simp only [h, ↓reduceDIte, Equiv.apply_symm_apply, g,
+      m]
   refine ⟨g, m, fun j => (b j).property, mg, gm, fun S => ?_⟩
   have h (s : Set I) : Small (m '' s) ↔ Small (π '' s) := by
     let t : Set D := Subtype.val ⁻¹' s
@@ -2471,7 +2484,8 @@ private theorem glue [Countable I] {p : X} {k : ℕ} (ha : Absorb k)
       simp only [mem_ofPred_eq, not_subset, mem_image, he]
       grind
     rw [hn, image_id, eq, hs]
-  have e : (⋃ i, (a i).car) = ⋃ j, (c j).car := by ext; simp [he]
+  have e : (⋃ i, (a i).car) = ⋃ j, (c j).car := by ext; simp only [mem_iUnion, he, ↓existsAndEq,
+      true_and]
   rw [e]
   exact assemble c hd' hc hp' hn'
 
@@ -2481,7 +2495,7 @@ private theorem absorb (k : ℕ) : Absorb k := by
     intro Y _ L _ c a hc h _ _
     refine ⟨c, hc, ?_⟩
     have : IsEmpty L := ⟨fun i => Nat.not_lt_zero _ (h i)⟩
-    simp
+    simp only [iUnion_of_empty, empty_subset, sup_of_le_left]
   | succ n ih =>
     intro Y _ L _ c a hc h hd hca
     obtain ⟨m, f, hf⟩ := c
@@ -2570,7 +2584,7 @@ private theorem single {p : X} (h : {p} ∈ 𝓝 p) :
       (injective_of_subsingleton f)
     intro U _
     rcases U.eq_empty_or_nonempty with rfl|⟨z, hz⟩
-    · simp
+    · simp only [image_empty, isOpen_empty]
     · rw [show f '' U = {p} from Subset.antisymm
         (image_subset_iff.mpr fun _ _ => rfl)
         (singleton_subset_iff.mpr ⟨z, hz, rfl⟩)]
@@ -2748,7 +2762,7 @@ private theorem split (n : ℕ) (s : Set (T n)) : Split s n := by
   | zero =>
     change Set Unit at s
     change Split s 0
-    have h (i : s) : {i} ∈ 𝓝 i := by simp
+    have h (i : s) : {i} ∈ 𝓝 i := by simp only [nhds_discrete, Filter.mem_pure, mem_singleton_iff]
     choose a ha he using fun i : s => single (h i)
     exact ⟨s, inferInstance, a, ⟨fun _ _ hn => (hn (Subsingleton.elim _ _)).elim,
       fun x => ⟨x, by rw [he]; exact rfl⟩⟩, fun i => (ha i).le⟩
@@ -2802,9 +2816,12 @@ private theorem absorb_sum {L : Type} [Countable L] (a : I → Part X) (ha : Who
       (fun _ => hd _)
     refine ⟨c, hc, ?_, ?_⟩
     · intro x
-      simp [he, A, B, Part.car_push]
+      simp only [he, Part.car_push, mem_union, mem_image, Sum.inl.injEq, exists_eq_right,
+          mem_iUnion, reduceCtorEq, and_false, exists_false, or_false, A, B]
     · intro y
-      simp [he, A, B, Part.car_push, R]
+      simp only [he, Part.car_push, mem_union, mem_image, reduceCtorEq, and_false, exists_false,
+          mem_iUnion, Sum.inr.injEq, exists_eq_right, Subtype.exists, exists_prop, false_or, A, R,
+          B]
   choose c hc hL hR using one
   have hw : Whole c := by
     constructor
@@ -2850,7 +2867,7 @@ private theorem D_subtype (s : Set X) (n : ℕ) (x : X) :
   induction n generalizing x with
   | zero =>
     change x ∈ s ↔ ∃ y : s, y.val = x ∧ y ∈ univ
-    simp
+    simp only [mem_univ, and_true, Subtype.exists, exists_prop, exists_eq_right]
   | succ n ih =>
     have hd (y : s) :
         D n s \ {y.val} = Subtype.val '' (D n univ \ {y}) := by
@@ -2918,7 +2935,8 @@ private theorem rank (n : ℕ) :
     change (D 0 (univ : Set Unit)).Nonempty ∧ D 1 (univ : Set Unit) = ∅
     refine ⟨⟨(), mem_univ _⟩, eq_empty_of_forall_notMem fun x h => ?_⟩
     have hc := (D_succ.mp h).2
-    simp [D] at hc
+    simp only [D, isClosed_discrete, IsClosed.closure_eq, mem_sdiff, mem_singleton_iff,
+        not_true_eq_false, and_false, ofPred_false, iterate_zero, id_eq, mem_univ] at hc
   | succ n ih => exact rank_fan n ih.1 ih.2
 
 /-- Gruenhage and Moore's affirmative answer to Steprāns's Question 1.2. -/
@@ -3365,7 +3383,7 @@ lemma satTop_inf (E F : Setoid X) : satTop (E ⊓ F) = satTop E ⊓ satTop F := 
 
 lemma satTop_bot : satTop (⊥ : Setoid X) = ⊥ := by
   refine le_antisymm (TopologicalSpace.le_def.2 fun U _ x y hxy hx => ?_) bot_le
-  have : x = y := by simpa [Setoid.bot_def] using hxy
+  have : x = y := by simpa only [Setoid.ker_def] using hxy
   exact this ▸ hx
 
 lemma satTop_top : satTop (⊤ : Setoid X) = ⊤ := by
@@ -3491,9 +3509,12 @@ theorem disproved :
   have eqs (x : Vertex) : (g x = 0 ↔ x ∈ U) ∧ (g x = 1 ↔ x ∈ V) ∧ (g x = 2 ↔ x ∈ W) := by
     have hx : x ∈ U ∪ V ∪ W := cov.symm ▸ mem_univ x
     rcases hx with (hx | hx) | hx
-    · simp [g, hx, disjoint_left.mp dUV hx, disjoint_left.mp dUW hx]
-    · simp [g, hx, disjoint_left.mp dUV.symm hx, disjoint_left.mp dVW hx]
-    · simp [g, hx, disjoint_left.mp dUW.symm hx, disjoint_left.mp dVW.symm hx]
+    · simp only [Fin.isValue, hx, ↓reduceIte, zero_ne_one, disjoint_left.mp dUV hx, Fin.reduceEq,
+        disjoint_left.mp dUW hx, and_self, g]
+    · simp only [Fin.isValue, disjoint_left.mp dUV.symm hx, ↓reduceIte, hx, one_ne_zero,
+        Fin.reduceEq, disjoint_left.mp dVW hx, and_self, g]
+    · simp only [Fin.isValue, disjoint_left.mp dUW.symm hx, ↓reduceIte,
+        disjoint_left.mp dVW.symm hx, Fin.reduceEq, hx, and_self, g]
   apply no_coloring g
   · apply continuous_discrete_rng.mpr
     intro i
@@ -3577,8 +3598,8 @@ def seed : Set (TopologicalSpace Carrier) := range topS
 theorem topS_injective : Function.Injective topS := by
   intro s r h
   by_contra hsr
-  have h₁ : topS s = ⊥ := by simpa [h] using topS_inf_eq_bot hsr
-  have h₂ : topS s = ⊤ := by simpa [h] using topS_sup_eq_top hsr
+  have h₁ : topS s = ⊥ := by simpa only [h, Std.le_refl, inf_of_le_left] using topS_inf_eq_bot hsr
+  have h₂ : topS s = ⊤ := by simpa only [h, Std.le_refl, sup_of_le_left] using topS_sup_eq_top hsr
   have hopen : IsOpen[topS s] {basePt} := by
     rw [h₁]
     trivial
@@ -3586,7 +3607,7 @@ theorem topS_injective : Function.Injective topS := by
   rcases hopen with h | h
   · exact (singleton_nonempty _).ne_empty h
   · have : (Sum.inr ∅ : Carrier) ∈ ({basePt} : Set Carrier) := h ▸ mem_univ _
-    simp [basePt] at this
+    simp only [basePt, mem_singleton_iff, reduceCtorEq] at this
 
 /-- The seed family is mutually complementary. -/
 theorem mutCompl_seed : MutCompl seed := by
@@ -3620,7 +3641,7 @@ theorem basePt_mem_interior {t : TopologicalSpace Carrier} (h : t ⊓ topS 0 = �
   | inr k =>
     have : (Sum.inr k : Carrier) ∈ ({basePt} : Set Carrier) :=
       hUV ▸ ⟨hz, hOV (inr_mem_of_basePt_mem hO hbO k)⟩
-    simp [basePt] at this
+    simp only [basePt, mem_singleton_iff, reduceCtorEq] at this
 
 /-- The trace on the plane of the `t`-interior of the plane. -/
 def trace (t : TopologicalSpace Carrier) : Set (ℚ × ℚ) :=
@@ -3653,7 +3674,7 @@ theorem trace_injOn {ℱ : Set (TopologicalSpace Carrier)} (hℱ : MutCompl ℱ)
     exact hb
   · have : (Sum.inr ∅ : Carrier) ∈ range (Sum.inl : ℚ × ℚ → Carrier) :=
       @interior_subset _ t₁ _ _ (by rw [h]; exact mem_univ _)
-    simp at this
+    simp only [mem_range, reduceCtorEq, exists_const] at this
 
 /-- Watson's problem has a positive answer: there is a set carrying an infinite family of mutually
 complementary topologies, of cardinality smaller than the set, admitting no further topology

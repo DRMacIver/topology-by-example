@@ -340,7 +340,8 @@ instance t1Space [T1Space X] : T1Space (CompleteBernsteinSpace X) where
       refine ⟨?_, fun e ↦ ?_, fun y hy w hwy ↦ ?_, fun y hy ↦ ?_⟩
       · have hpre : vertex ⁻¹' ({vertex x}ᶜ) = ({x}ᶜ : Set X) := by
           ext u
-          simp [vertex_injective.eq_iff]
+          simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff,
+              vertex_injective.eq_iff]
         rw [hpre]
         exact isClosed_singleton.isOpen_compl
       · have hpre : edgePt e ⁻¹' ({vertex x}ᶜ) = univ := by
@@ -366,12 +367,14 @@ instance t1Space [T1Space X] : T1Space (CompleteBernsteinSpace X) where
         · subst he
           have hpre : edgePt e' ⁻¹' ({edgePt e' s}ᶜ) = ({s}ᶜ : Set OpenB) := by
             ext t
-            simp [edgePt_eq_iff]
+            simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff,
+                edgePt_eq_iff, true_and]
           rw [hpre]
           exact isClosed_singleton.isOpen_compl
         · have hpre : edgePt e' ⁻¹' ({edgePt e s}ᶜ) = univ := by
             ext t
-            simp [edgePt_eq_iff, he]
+            simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff,
+                edgePt_eq_iff, he, false_and, not_false_eq_true, mem_univ]
           rw [hpre]
           exact isOpen_univ
       · refine ⟨⟨dist s.val p₀, dist_pos.2 s.property.1, fun t ht heq ↦ ?_⟩,
@@ -408,12 +411,12 @@ theorem disjoint_openLiftWith {U V : Set X} (hUV : Disjoint U V) {r : ℝ} (hr :
       · exact disjoint_left.1 hUV huU huV
       · exact disjoint_left.1 hUV huU huV
       · have htri : d₀ ≤ dist s.val p₀ + dist s.val p₁ := by
-          simpa [d₀, dist_comm] using dist_triangle p₀ s.val p₁
+          simpa only [d₀, ne_eq, dist_comm] using dist_triangle p₀ s.val p₁
         linarith
     · rcases hzV with ⟨_, _, _, hvV⟩ | ⟨_, hsV⟩ | ⟨hvV, _⟩
       · exact disjoint_left.1 hUV hvU hvV
       · have htri : d₀ ≤ dist s.val p₀ + dist s.val p₁ := by
-          simpa [d₀, dist_comm] using dist_triangle p₀ s.val p₁
+          simpa only [d₀, ne_eq, dist_comm] using dist_triangle p₀ s.val p₁
         linarith
       · exact disjoint_left.1 hUV hvU hvV
 
@@ -607,14 +610,14 @@ private theorem exists_disjoint_open_of_separated_and_vertex_sep
         · have h1 := (hεA_bd e.val.1 huA e.val.2 e.property).2
           have h2 := (hεB_bd e.val.2 hvB e.val.1 e.property.symm).2
           have htri : d₀ ≤ dist s.val p₀ + dist s.val p₁ := by
-            simpa [d₀, dist_comm] using dist_triangle p₀ s.val p₁
+            simpa only [d₀, ne_eq, dist_comm] using dist_triangle p₀ s.val p₁
           linarith [d₀_pos]
       · rcases hzB with ⟨y, hy, _, hvM⟩ | ⟨huB, hsB⟩ | ⟨hvB, _⟩
         · exact disjoint_left.1 hU_disj hvA (hM_sub y hy hvM)
         · have h1 := (hεA_bd e.val.2 hvA e.val.1 e.property.symm).2
           have h2 := (hεB_bd e.val.1 huB e.val.2 e.property).2
           have htri : d₀ ≤ dist s.val p₀ + dist s.val p₁ := by
-            simpa [d₀, dist_comm] using dist_triangle p₀ s.val p₁
+            simpa only [d₀, ne_eq, dist_comm] using dist_triangle p₀ s.val p₁
           linarith [d₀_pos]
         · exact disjoint_left.1 hU_disj hvA hvB
   have hcl_OB_A : ∀ e : Edge X, Disjoint (closure (edgePt e ⁻¹' O_B)) (edgePt e ⁻¹' A) := by
@@ -741,16 +744,16 @@ def edgeMap (e : Edge X) (w : Bernstein) : CompleteBernsteinSpace X :=
 
 omit [TopologicalSpace X] in
 theorem edgeMap_p₀ (e : Edge X) : edgeMap e p₀ = vertex e.val.1 := by
-  simp [edgeMap]
+  simp only [edgeMap, ↓reduceDIte, ne_eq]
 
 omit [TopologicalSpace X] in
 theorem edgeMap_p₁ (e : Edge X) : edgeMap e p₁ = vertex e.val.2 := by
-  simp [edgeMap, p₀_ne_p₁.symm]
+  simp only [edgeMap, p₀_ne_p₁.symm, ↓reduceDIte, ne_eq]
 
 omit [TopologicalSpace X] in
 theorem edgeMap_of_mem_openB (e : Edge X) (s : OpenB) :
     edgeMap e s.val = edgePt e s := by
-  simp [edgeMap, s.property.1, s.property.2]
+  simp only [edgeMap, ne_eq, s.property.1, ↓reduceDIte, s.property.2, Subtype.coe_eta]
 
 theorem continuous_edgeMap (e : Edge X) : Continuous (edgeMap e) := by
   rw [continuous_def]
@@ -759,14 +762,15 @@ theorem continuous_edgeMap (e : Edge X) : Continuous (edgeMap e) := by
   intro w hw
   by_cases h0 : w = p₀
   · subst h0
-    have hv : vertex e.val.1 ∈ W := by simpa [edgeMap] using hw
+    have hv : vertex e.val.1 ∈ W := by simpa only [ne_eq, mem_preimage, edgeMap,
+        ↓reduceDIte] using hw
     obtain ⟨⟨ε, hε, hout⟩, _⟩ := hW.2.2.1 e.val.1 hv e.val.2 e.property
     let r : ℝ := min ε d₀
     have hr : 0 < r := lt_min hε d₀_pos
     refine Filter.mem_of_superset (Metric.ball_mem_nhds p₀ hr) fun q hq ↦ ?_
     change edgeMap e q ∈ W
     by_cases hq0 : q = p₀
-    · simpa [edgeMap, hq0] using hv
+    · simpa only [edgeMap, hq0, ↓reduceDIte, ne_eq] using hv
     · have hq1 : q ≠ p₁ := by
         intro heq
         subst heq
@@ -777,7 +781,8 @@ theorem continuous_edgeMap (e : Edge X) : Continuous (edgeMap e) := by
       simpa [edgeMap, hq0, hq1] using hout ⟨q, hq0, hq1⟩ hq_lt
   · by_cases h1 : w = p₁
     · subst h1
-      have hv : vertex e.val.2 ∈ W := by simpa [edgeMap, p₀_ne_p₁.symm] using hw
+      have hv : vertex e.val.2 ∈ W := by simpa only [ne_eq, mem_preimage, edgeMap, p₀_ne_p₁.symm,
+          ↓reduceDIte] using hw
       obtain ⟨_, ⟨ε, hε, hin⟩⟩ := hW.2.2.1 e.val.2 hv e.val.1 e.property.symm
       let r : ℝ := min ε d₀
       have hr : 0 < r := lt_min hε d₀_pos
@@ -793,8 +798,9 @@ theorem continuous_edgeMap (e : Edge X) : Continuous (edgeMap e) := by
       · have hq_lt : dist q p₁ < ε := lt_of_lt_of_le hq (min_le_left _ _)
         have heq : (⟨(e.val.1, e.val.2), e.property.symm.symm⟩ : Edge X) = e := rfl
         have hmem := hin ⟨q, hq0, hq1⟩ hq_lt
-        simpa [edgeMap, hq0, hq1, heq] using hmem
-    · have hpt : edgePt e ⟨w, h0, h1⟩ ∈ W := by simpa [edgeMap, h0, h1] using hw
+        simpa only [edgeMap, hq0, ↓reduceDIte, hq1, ne_eq, Prod.mk.eta, heq] using hmem
+    · have hpt : edgePt e ⟨w, h0, h1⟩ ∈ W := by simpa only [ne_eq, mem_preimage, edgeMap, h0,
+        ↓reduceDIte, h1] using hw
       obtain ⟨U, hU, hpre⟩ := isOpen_induced_iff.1 (hW.2.1 e)
       have hwU : w ∈ U := by
         have : (⟨w, h0, h1⟩ : OpenB) ∈ Subtype.val ⁻¹' U := hpre.symm ▸ hpt
@@ -807,7 +813,7 @@ theorem continuous_edgeMap (e : Edge X) : Continuous (edgeMap e) := by
       have hq0 : q ≠ p₀ := fun h ↦ hqnot (Or.inl h)
       have hq1 : q ≠ p₁ := fun h ↦ hqnot (Or.inr h)
       have hmem : (⟨q, hq0, hq1⟩ : OpenB) ∈ edgePt e ⁻¹' W := hpre ▸ hqU
-      simpa [edgeMap, hq0, hq1] using hmem
+      simpa only [mem_preimage, edgeMap, hq0, ↓reduceDIte, hq1, ne_eq] using hmem
 
 /-- `CompleteBernsteinSpace X` is preconnected. -/
 instance preconnectedSpace : PreconnectedSpace (CompleteBernsteinSpace X) := by
@@ -1117,7 +1123,8 @@ private theorem ball_nontrivial (z : Bernstein) {r : ℝ} (hr : 0 < r) :
     (Metric.ball c (r / 4)) hc_open ⟨c, Metric.mem_ball_self (by linarith)⟩
   have hzc : dist z.val c = r / 2 := by
     rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq]
-    simp [c, abs_of_pos (half_pos hr), (half_pos hr).le]
+    simp only [sub_add_cancel_left, abs_neg, abs_of_pos (half_pos hr), sub_self, abs_zero,
+        (half_pos hr).le, sup_of_le_left, c]
   have hwz : dist w z.val < r := by
     have h1 : dist w c < r / 4 := hw_ball
     have h2 : dist c z.val = r / 2 := by rw [dist_comm, hzc]
@@ -1241,13 +1248,13 @@ theorem not_stronglyConnectedSpace [T1Space X] [Nontrivial X] :
           have hpre : edgePt e ⁻¹' (f ⁻¹' U) = g ⁻¹' U := by
             ext s
             change f (edgePt e s) ∈ U ↔ g s ∈ U
-            simp [f, edgePt]
+            simp only [edgePt, ↓reduceIte, f]
           rw [hpre]
           exact hU.preimage hg_cont
         · have hpre : edgePt e' ⁻¹' (f ⁻¹' U) = univ := by
             ext s
             change f (edgePt e' s) ∈ U ↔ True
-            simp [f, edgePt, he', h0U]
+            simp only [edgePt, he', ↓reduceIte, h0U, f]
           rw [hpre]
           exact isOpen_univ
       · refine ⟨⟨1 / 3, by norm_num, fun s hs ↦ ?_⟩, ⟨1 / 3, by norm_num, fun s hs ↦ ?_⟩⟩
@@ -1286,26 +1293,26 @@ theorem not_stronglyConnectedSpace [T1Space X] [Nontrivial X] :
           · change f (edgePt ⟨(u, v), huv⟩ s) ∈ U
             have hne : (⟨(u, v), huv⟩ : Edge X) ≠ e := fun heq ↦
               hv (congrArg (fun p : Edge X ↦ p.val.2) heq)
-            simp [f, edgePt, hne, h0U]
+            simp only [edgePt, ne_eq, hne, ↓reduceIte, h0U, f]
         · refine ⟨{x}ᶜ, isClosed_singleton.isOpen_compl, hzx, fun _ _ ↦ h0U,
             fun u hu v _ huv s ↦ ?_⟩
           change f (edgePt ⟨(u, v), huv⟩ s) ∈ U
           have hne : (⟨(u, v), huv⟩ : Edge X) ≠ e := fun heq ↦
             hu (congrArg (fun p : Edge X ↦ p.val.1) heq)
-          simp [f, edgePt, hne, h0U]
+          simp only [edgePt, ne_eq, hne, ↓reduceIte, h0U, f]
     · refine isOpen_of_disjoint_range_vertex (fun u hu ↦ h0U hu) fun e' ↦ ?_
       by_cases he' : e' = e
       · subst he'
         have hpre : edgePt e ⁻¹' (f ⁻¹' U) = g ⁻¹' U := by
           ext s
           change f (edgePt e s) ∈ U ↔ g s ∈ U
-          simp [f, edgePt]
+          simp only [edgePt, ↓reduceIte, f]
         rw [hpre]
         exact hU.preimage hg_cont
       · have hpre : edgePt e' ⁻¹' (f ⁻¹' U) = ∅ := by
           ext s
           change f (edgePt e' s) ∈ U ↔ False
-          simp [f, edgePt, he', h0U]
+          simp only [edgePt, he', ↓reduceIte, h0U, f]
         rw [hpre]
         exact isOpen_empty
   have heq := hSC.apply_eq_apply ⟨f, hf_cont⟩ (vertex x) (edgePt e q₁')
@@ -1361,13 +1368,13 @@ theorem isClosed_closedHalfEdgeNbhd {K : Set X} (hK : IsClosed K) {ε : X → X 
       · exact hxK hx'
       · have hbd := hε y hyK x hxy.symm
         have htri : d₀ ≤ dist s.val p₀ + dist s.val p₁ := by
-          simpa [d₀, dist_comm] using dist_triangle p₀ s.val p₁
+          simpa only [d₀, ne_eq, dist_comm] using dist_triangle p₀ s.val p₁
         linarith
     · rcases hmem with ⟨_, hx'⟩ | ⟨hyK, hle⟩ | ⟨hx', _⟩
       · exact hxK hx'
       · have hbd := hε y hyK x hxy.symm
         have htri : d₀ ≤ dist s.val p₀ + dist s.val p₁ := by
-          simpa [d₀, dist_comm] using dist_triangle p₀ s.val p₁
+          simpa only [d₀, ne_eq, dist_comm] using dist_triangle p₀ s.val p₁
         linarith
       · exact hxK hx'
   · refine ⟨Kᶜ, hK.isOpen_compl, hx, subset_rfl, fun u hu v hv _ _ hmem ↦ ?_⟩
@@ -1394,7 +1401,7 @@ theorem isClosed_edgePt_image_of_away [T1Space X] (e : Edge X) {C : Set OpenB} (
     · subst he
       have hpre : edgePt e' ⁻¹' (edgePt e' '' C)ᶜ = Cᶜ := by
         ext s
-        simp [(edgePt_injective e').mem_set_image]
+        simp only [preimage_compl, mem_compl_iff, mem_preimage, (edgePt_injective e').mem_set_image]
       rw [hpre]
       exact hC.isOpen_compl
     · have hpre : edgePt e' ⁻¹' (edgePt e '' C)ᶜ = univ := by
@@ -1555,14 +1562,14 @@ instance t25Space [T25Space X] : T25Space (CompleteBernsteinSpace X) := by
         · exact disjoint_left.1 hUV huU huV
         · exact disjoint_left.1 hUV huU huV
         · have htri : d₀ ≤ dist s.val p₀ + dist s.val p₁ := by
-            simpa [d₀, dist_comm] using dist_triangle p₀ s.val p₁
+            simpa only [d₀, ne_eq, dist_comm] using dist_triangle p₀ s.val p₁
           change dist s.val p₀ ≤ d₀ / 4 at hsU
           change dist s.val p₁ ≤ d₀ / 4 at hsV
           linarith [d₀_pos]
       · rcases hzV with ⟨_, hvV⟩ | ⟨_, hsV⟩ | ⟨hvV, _⟩
         · exact disjoint_left.1 hUV hvU hvV
         · have htri : d₀ ≤ dist s.val p₀ + dist s.val p₁ := by
-            simpa [d₀, dist_comm] using dist_triangle p₀ s.val p₁
+            simpa only [d₀, ne_eq, dist_comm] using dist_triangle p₀ s.val p₁
           change dist s.val p₁ ≤ d₀ / 4 at hsU
           change dist s.val p₀ ≤ d₀ / 4 at hsV
           linarith [d₀_pos]
@@ -1776,7 +1783,7 @@ private theorem edgeWeight_eq_zero {w : Bernstein} (hw : dist w p₀ ≤ d₀ / 
 private theorem edgeWeight_eq_one {w : Bernstein} (hw : dist w p₁ ≤ d₀ / 4) :
     edgeWeight w = 1 := by
   have htri : d₀ ≤ dist w p₀ + dist w p₁ := by
-    simpa [d₀, dist_comm] using dist_triangle p₀ w p₁
+    simpa only [d₀, dist_comm] using dist_triangle p₀ w p₁
   have hdiv : 1 ≤ (dist w p₀ - d₀ / 4) / (d₀ / 4) := by
     rw [le_div_iff₀ (by linarith [d₀_pos])]
     linarith [d₀_pos]
@@ -1808,10 +1815,10 @@ theorem continuous_liftReal {g : X → ℝ} (hg : Continuous g) : Continuous (li
       ⟨d₀ / 4, by linarith [d₀_pos], fun s hs ↦ ?_⟩⟩
     · change (1 - edgeWeight s.val) * g x + edgeWeight s.val * g y ∈ W
       rw [edgeWeight_eq_zero hs.le]
-      simpa using hxW
+      simpa only [sub_zero, one_mul, zero_mul, add_zero] using hxW
     · change (1 - edgeWeight s.val) * g y + edgeWeight s.val * g x ∈ W
       rw [edgeWeight_eq_one hs.le]
-      simpa using hxW
+      simpa only [sub_self, zero_mul, one_mul, zero_add] using hxW
   · obtain ⟨δ, hδ_pos, hδ_sub⟩ := Metric.isOpen_iff.1 hW (g x) hx
     let U : Set X := g ⁻¹' Metric.ball (g x) δ
     refine ⟨U, Metric.isOpen_ball.preimage hg, Metric.mem_ball_self hδ_pos,
@@ -1850,13 +1857,13 @@ private theorem continuous_edgeBump [T1Space X] (e : Edge X) (s : OpenB) {r : �
         have hpre : edgePt e ⁻¹' (edgeBump e s r ⁻¹' U) = g ⁻¹' U := by
           ext t
           change edgeBump e s r (edgePt e t) ∈ U ↔ g t ∈ U
-          simp [edgeBump, edgePt, g]
+          simp only [edgeBump, edgePt, ↓reduceIte, ne_eq, g]
         rw [hpre]
         exact hU.preimage hg_cont
       · have hpre : edgePt e' ⁻¹' (edgeBump e s r ⁻¹' U) = univ := by
           ext t
           change edgeBump e s r (edgePt e' t) ∈ U ↔ True
-          simp [edgeBump, edgePt, he', h0U]
+          simp only [edgeBump, edgePt, he', ↓reduceIte, h0U]
         rw [hpre]
         exact isOpen_univ
     · refine ⟨⟨dist s.val p₀ - r, by linarith, fun t ht ↦ ?_⟩,
@@ -1884,26 +1891,26 @@ private theorem continuous_edgeBump [T1Space X] (e : Edge X) (s : OpenB) {r : �
         · change edgeBump e s r (edgePt ⟨(u, v), huv⟩ t) ∈ U
           have hne : (⟨(u, v), huv⟩ : Edge X) ≠ e := fun heq ↦
             hv (congrArg (fun p : Edge X ↦ p.val.2) heq)
-          simp [edgeBump, edgePt, hne, h0U]
+          simp only [edgeBump, edgePt, ne_eq, hne, ↓reduceIte, h0U]
       · refine ⟨{e.val.1}ᶜ, isClosed_singleton.isOpen_compl, hzx, fun _ _ ↦ h0U,
           fun u hu v _ huv t ↦ ?_⟩
         change edgeBump e s r (edgePt ⟨(u, v), huv⟩ t) ∈ U
         have hne : (⟨(u, v), huv⟩ : Edge X) ≠ e := fun heq ↦
           hu (congrArg (fun p : Edge X ↦ p.val.1) heq)
-        simp [edgeBump, edgePt, hne, h0U]
+        simp only [edgeBump, edgePt, ne_eq, hne, ↓reduceIte, h0U]
   · refine isOpen_of_disjoint_range_vertex (fun u hu ↦ h0U hu) fun e' ↦ ?_
     by_cases he' : e' = e
     · rw [he']
       have hpre : edgePt e ⁻¹' (edgeBump e s r ⁻¹' U) = g ⁻¹' U := by
         ext t
         change edgeBump e s r (edgePt e t) ∈ U ↔ g t ∈ U
-        simp [edgeBump, edgePt, g]
+        simp only [edgeBump, edgePt, ↓reduceIte, ne_eq, g]
       rw [hpre]
       exact hU.preimage hg_cont
     · have hpre : edgePt e' ⁻¹' (edgeBump e s r ⁻¹' U) = ∅ := by
         ext t
         change edgeBump e s r (edgePt e' t) ∈ U ↔ False
-        simp [edgeBump, edgePt, he', h0U]
+        simp only [edgeBump, edgePt, he', ↓reduceIte, h0U]
       rw [hpre]
       exact isOpen_empty
 
@@ -1941,10 +1948,11 @@ instance functionallyHausdorffSpace [FunctionallyHausdorffSpace X] :
         refine ⟨⟨edgeBump e' s r, continuous_edgeBump e' s hr_0 hr_1⟩, ?_⟩
         change edgeBump e' s r (edgePt e' s) ≠ edgeBump e' s r (edgePt e' t)
         have hval1 : edgeBump e' s r (edgePt e' s) = r := by
-          simp [edgeBump, edgePt, hr_pos.le]
+          simp only [edgeBump, edgePt, ↓reduceIte, ne_eq, dist_self, sub_zero, hr_pos.le,
+              sup_of_le_right]
         have hval2 : edgeBump e' s r (edgePt e' t) = 0 := by
           have hle : r ≤ dist t.val s.val := (min_le_right _ _).trans (by linarith)
-          simp [edgeBump, edgePt, sub_nonpos.2 hle]
+          simp only [edgeBump, edgePt, ↓reduceIte, ne_eq, sub_nonpos.2 hle, sup_of_le_left]
         rw [hval1, hval2]
         exact hr_pos.ne'
       · refine ⟨⟨edgeBump e s r₀, continuous_edgeBump e s hr₀_0 hr₀_1⟩, ?_⟩
@@ -2069,19 +2077,19 @@ private theorem completelyRegular_vertex [CompletelyRegularSpace X] (x : X)
           by_cases hwK : w ∈ K
           · simp only [huK, hwK, and_self, ↓reduceIte]
             rw [edgeWeight_eq_zero (lt_of_lt_of_le ht (min_le_left _ _)).le]
-            simpa using huW
+            simpa only [sub_zero, one_mul, zero_mul, add_zero] using huW
           · simp only [huK, hwK, and_false, ↓reduceIte]
             rw [collarRamp_zero hε_pos (lt_of_lt_of_le ht (min_le_right _ _)).le]
-            simpa using huW
+            simpa only [sub_zero, one_mul, add_zero] using huW
         · change fR (edgePt ⟨(w, u), huw.symm⟩ t) ∈ W
           dsimp only [fR, edgePt]
           by_cases hwK : w ∈ K
           · simp only [hwK, huK, and_self, ↓reduceIte]
             rw [edgeWeight_eq_one (lt_of_lt_of_le ht (min_le_left _ _)).le]
-            simpa using huW
+            simpa only [sub_self, zero_mul, one_mul, zero_add] using huW
           · simp only [hwK, huK, false_and, ↓reduceIte]
             rw [collarRamp_zero hε_pos (lt_of_lt_of_le ht (min_le_right _ _)).le]
-            simpa using huW
+            simpa only [sub_zero, one_mul, add_zero] using huW
       · have h1W : (1 : ℝ) ∈ W := hg₁_eq_one_of_notMem u huK ▸ huW
         refine ⟨⟨d₀ / 2, half_pos d₀_pos, fun t ht ↦ ?_⟩,
           ⟨d₀ / 2, half_pos d₀_pos, fun t ht ↦ ?_⟩⟩
@@ -2090,7 +2098,7 @@ private theorem completelyRegular_vertex [CompletelyRegularSpace X] (x : X)
           by_cases hwK : w ∈ K
           · simp only [huK, hwK, false_and, ↓reduceIte]
             have htri : d₀ ≤ dist t.val p₀ + dist t.val p₁ := by
-              simpa [d₀, dist_comm] using dist_triangle p₀ t.val p₁
+              simpa only [d₀, ne_eq, dist_comm] using dist_triangle p₀ t.val p₁
             have hbd := hε_bd w hwK u huw.symm
             rw [collarRamp_one hbd.1 (by linarith [d₀_pos])]
             simpa using h1W
@@ -2207,7 +2215,8 @@ private theorem completelyRegular_edgePt [T1Space X] (e : Edge X) (s : OpenB)
   · apply Subtype.ext
     change 1 - min 1 (edgeBump e s r (edgePt e s) / r) = 0
     have hb : edgeBump e s r (edgePt e s) = r := by
-      simp [edgeBump, edgePt, hr_pos.le]
+      simp only [edgeBump, edgePt, ↓reduceIte, ne_eq, dist_self, sub_zero, hr_pos.le,
+          sup_of_le_right]
     rw [hb, div_self hr_pos.ne', min_self, sub_self]
   · apply Subtype.ext
     change 1 - min 1 (edgeBump e s r y / r) = 1

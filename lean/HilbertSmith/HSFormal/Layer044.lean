@@ -104,12 +104,12 @@ theorem propOn_smul_le (c : ℚ) : propOn buf (c • u) source target ≤ propOn
 
 @[simp]
 theorem propOn_neg : propOn buf (-u) source target = propOn buf u source target := by
-  simp [propOn]
+  simp only [propOn, Matrix.neg_apply, ne_eq, neg_eq_zero]
 
 theorem propOn_sub_le :
     propOn buf (u - v) source target ≤
       max (propOn buf u source target) (propOn buf v source target) := by
-  simpa [sub_eq_add_neg] using propOn_add_le (u := u) (v := -v)
+  simpa only [sub_eq_add_neg, le_max_iff, propOn_neg] using propOn_add_le (u := u) (v := -v)
 
 /-- **Restriction to a region inside the buffer gives honest control.** -/
 theorem prop_submatrix_le_propOn {A' B' : Type*} (f : A' → A) (g : B' → B) (hf : ∀ a, buf (f a)) :
@@ -163,7 +163,7 @@ theorem graphPropOn_true (h : H) :
 
 @[simp]
 theorem graphPropOn_one : graphPropOn buf (1 : H) u source target = propOn buf u source target := by
-  simp [graphPropOn]
+  simp only [graphPropOn, one_smul]
 
 /-- **Graph type on the buffer becomes honest graph type on a region inside the buffer**, e.g.
 the retained cells of `C_i = D_i/F_i` (§9, l.721). -/
@@ -266,12 +266,12 @@ theorem smul (k : ∀ i, J i → ℚ) (hu : GraphTendsto buf θ u a b) :
 
 theorem neg (hu : GraphTendsto buf θ u a b) : GraphTendsto buf θ (fun i j ↦ -u i j) a b := by
   have : graphErr buf θ (fun i j ↦ -u i j) a b = graphErr buf θ u a b :=
-    funext fun _ ↦ by simp [graphErr, graphPropOn]
+    funext fun _ ↦ by simp only [graphErr, graphPropOn, propOn_neg]
   rwa [GraphTendsto, this]
 
 theorem sub (hu : GraphTendsto buf θ u a b) (hu' : GraphTendsto buf θ u' a b) :
     GraphTendsto buf θ (fun i j ↦ u i j - u' i j) a b := by
-  simpa [sub_eq_add_neg] using hu.add hu'.neg
+  simpa only [sub_eq_add_neg] using hu.add hu'.neg
 
 theorem zero : GraphTendsto buf θ (fun _ _ ↦ (0 : Matrix (β _) (α _) ℚ)) a b :=
   tendsto_zero_of_forall_eq_zero fun _ ↦ le_antisymm (iSup_le fun _ ↦ by simp [graphPropOn]) bot_le
@@ -318,7 +318,7 @@ theorem transpose (hu : GraphTendsto (fun _ _ ↦ True) θ u a b) :
     GraphTendsto (fun _ _ ↦ True) (fun i j ↦ (θ i j)⁻¹) (fun i j ↦ (u i j)ᵀ) b a := by
   have : graphErr (fun _ _ ↦ True) (fun i j ↦ (θ i j)⁻¹) (fun i j ↦ (u i j)ᵀ) b a =
       graphErr (fun _ _ ↦ True) θ u a b :=
-    funext fun _ ↦ by simp [graphErr]
+    funext fun _ ↦ by simp only [graphErr, graphPropOn_true, graphProp_transpose]
   rwa [GraphTendsto, this]
 
 end GraphTendsto
@@ -353,7 +353,7 @@ theorem mul_left {bufB : ∀ i, β i → Prop} {w : ∀ i, Matrix (γ i) (β i) 
     (hw : PropTendstoOn bufB w b c) (hu : GraphTendsto buf θ u a b)
     (hbuf : ∀ᶠ i in atTop, ∀ j y x, buf i x → u i j y x ≠ 0 → bufB i y) :
     GraphTendsto buf θ (fun i j ↦ w i * u i j) a c := by
-  simpa using hu.mul (hw.graphTendsto (H := H)) hbuf
+  simpa only [one_mul] using hu.mul (hw.graphTendsto (H := H)) hbuf
 
 omit [∀ i, Fintype (β i)] in
 /-- A type-`1` factor on the right. -/
@@ -361,7 +361,7 @@ theorem mul_right {w : ∀ i, Matrix (α i) (γ i) ℚ} [∀ i, Fintype (α i)] 
     {d : ∀ i, γ i → X} (hw : PropTendstoOn bufC w d a) (hu : GraphTendsto buf θ u a b)
     (hbuf : ∀ᶠ i in atTop, ∀ x z, bufC i z → w i x z ≠ 0 → buf i x) :
     GraphTendsto bufC θ (fun i j ↦ u i j * w i) d b := by
-  simpa using (hw.graphTendsto (J := J) (H := H)).mul hu (hbuf.mono fun _ hi _ ↦ hi)
+  simpa only [mul_one] using (hw.graphTendsto (J := J) (H := H)).mul hu (hbuf.mono fun _ hi _ ↦ hi)
 
 end GraphTendsto
 
@@ -377,7 +377,7 @@ theorem hasGraphType_iff_graphTendsto {a : GraphFamily J M N} :
     HasGraphType τ a ↔
       GraphTendsto (fun _ _ ↦ True) (fun i j ↦ π i (τ i j)) a M.label N.label := by
   have : graphPropSeq τ a = graphErr (fun _ _ ↦ True) (fun i j ↦ π i (τ i j)) a M.label N.label :=
-    funext fun _ ↦ by simp [graphPropSeq, graphErr]
+    funext fun _ ↦ by simp only [graphPropSeq, graphErr, graphPropOn_true]
   rw [HasGraphType, GraphTendsto, this]
 
 end AsymptoticObject
@@ -411,16 +411,19 @@ def homotopyOfMod {f g : ∀ i, K.X i ⟶ L.X i} (hf hg) (h : ∀ i j, K.X i ⟶
   comm i := by
     have H := hcomm i
     dsimp [dNext, prevD] at H ⊢
-    simp [H]
+    simp only [chainMapOfMod_f, H, AddMonoidHom.mk'_apply, Functor.map_add, Functor.map_comp,
+        Functor.mapHomologicalComplex_obj_X]
 
 theorem chainMapOfMod_comp {M : HomologicalComplex V c} {f : ∀ i, K.X i ⟶ L.X i}
     {g : ∀ i, L.X i ⟶ M.X i} (hf hg) (hfg) :
     chainMapOfMod F f hf ≫ chainMapOfMod F g hg = chainMapOfMod F (fun i ↦ f i ≫ g i) hfg := by
-  ext i; simp
+  ext i; simp only [Functor.mapHomologicalComplex_obj_X, HomologicalComplex.comp_f,
+      chainMapOfMod_f, Functor.map_comp]
 
 theorem chainMapOfMod_add {f g : ∀ i, K.X i ⟶ L.X i} (hf hg) (hfg) :
     chainMapOfMod F f hf + chainMapOfMod F g hg = chainMapOfMod F (fun i ↦ f i + g i) hfg := by
-  ext i; simp
+  ext i; simp only [Functor.mapHomologicalComplex_obj_X, HomologicalComplex.add_f_apply,
+      chainMapOfMod_f, Functor.map_add]
 
 theorem chainMapOfMod_ext {f g : ∀ i, K.X i ⟶ L.X i} (hf hg) (h : ∀ i, F.map (f i) = F.map (g i)) :
     chainMapOfMod F f hf = chainMapOfMod F g hg := by
@@ -552,7 +555,7 @@ theorem graphHom_eq_zero (hu) {r r' : ℤ}
     (h : ∀ i j κ σ, (A.C i).deg σ = r → (B.C i).deg κ = r' → u i j κ σ = 0) :
     graphHom π τ u hu r r' = 0 :=
   hom_ext fun i ↦ by
-    simp [graphHom_val, blockMat_eq_zero (h i _)]
+    simp only [graphHom_val, blockMat_eq_zero (h i _), sheet_zero, Finset.sum_const_zero, zero_val]
 
 /-- A sequence on one sheet is the type-`1` shifted sum over a point. -/
 theorem hom_eq_graphHom (u : ∀ i, Matrix (B.C i).X (A.C i).X ℚ) (hu : PropTendsto u A.label B.label)
@@ -573,7 +576,8 @@ theorem graphHom_sub (hu hu') (r r' : ℤ) :
 
 theorem graphHom_neg (hu) (r r' : ℤ) :
     -graphHom π τ u hu r r' = graphHom π τ (fun i j ↦ -u i j) hu.neg r r' :=
-  hom_ext fun i ↦ by simp [graphHom_val, sheet_neg, blockMat, submatrix_neg]
+  hom_ext fun i ↦ by simp only [neg_val, graphHom_val, blockMat, submatrix_neg, Pi.neg_apply,
+      sheet_neg, Finset.sum_neg_distrib]
 
 theorem graphHom_smul (c : ℚ) (hu) (r r' : ℤ) :
     c • graphHom π τ u hu r r' = graphHom π τ (fun i j ↦ c • u i j) (hu.smul fun _ _ ↦ c) r r' :=
@@ -868,18 +872,20 @@ variable (P) in
 def nearProj : Matrix {a // P a} α ℚ := Matrix.of fun σ ρ ↦ if σ.1 = ρ then 1 else 0
 
 theorem nearIncl_ne_zero {ρ : α} {σ : {a // P a}} (h : nearIncl P ρ σ ≠ 0) : σ.1 = ρ := by
-  by_contra h'; simp [nearIncl, h'] at h
+  by_contra h'; simp only [nearIncl, of_apply, h', ↓reduceIte, ne_eq, not_true_eq_false] at h
 
 theorem nearProj_ne_zero {ρ : α} {σ : {a // P a}} (h : nearProj P σ ρ ≠ 0) : σ.1 = ρ := by
-  by_contra h'; simp [nearProj, h'] at h
+  by_contra h'; simp only [nearProj, of_apply, h', ↓reduceIte, ne_eq, not_true_eq_false] at h
 
 theorem nearProj_mul [Fintype α] {β : Type*} (u : Matrix α β ℚ) :
     nearProj P * u = u.submatrix Subtype.val id := by
-  ext σ b; simp [nearProj, Matrix.mul_apply]
+  ext σ b; simp only [nearProj, Matrix.mul_apply, of_apply, ite_mul, one_mul, zero_mul,
+      Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, submatrix_apply, id_eq]
 
 theorem mul_nearIncl [Fintype α] {β : Type*} (u : Matrix β α ℚ) :
     u * nearIncl P = u.submatrix id Subtype.val := by
-  ext b σ; simp [nearIncl, Matrix.mul_apply]
+  ext b σ; simp only [nearIncl, Matrix.mul_apply, of_apply, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, submatrix_apply, id_eq]
 
 /-- `π u σ` is the restriction of `u` to the retained cells. -/
 theorem nearProj_mul_mul_nearIncl [Fintype α] {β : Type*} [DecidableEq β] [Fintype β]
@@ -891,7 +897,7 @@ theorem nearProj_mul_mul_nearIncl [Fintype α] {β : Type*} [DecidableEq β] [Fi
 theorem nearProj_mul_nearIncl [Fintype α] : nearProj P * nearIncl P = 1 := by
   rw [nearProj_mul]
   ext σ σ'
-  simp [nearIncl, Matrix.one_apply, Subtype.ext_iff, eq_comm]
+  simp only [nearIncl, eq_comm, submatrix_apply, id_eq, of_apply, Matrix.one_apply, Subtype.ext_iff]
 
 theorem nearIncl_mul_nearProj_apply [DecidablePred P] [Fintype {a // P a}] (ρ ρ' : α) :
     (nearIncl P * nearProj P) ρ ρ' = if P ρ ∧ ρ = ρ' then 1 else 0 := by
@@ -899,14 +905,14 @@ theorem nearIncl_mul_nearProj_apply [DecidablePred P] [Fintype {a // P a}] (ρ �
   by_cases hρ : P ρ
   · rw [Finset.sum_eq_single ⟨ρ, hρ⟩ (fun σ _ hσ ↦ ?_) (by simp)]
     · by_cases h : ρ = ρ'
-      · subst h; simp [nearIncl, nearProj, hρ]
-      · simp [nearIncl, nearProj, h]
+      · subst h; simp only [nearIncl, of_apply, ↓reduceIte, nearProj, mul_one, hρ, and_self]
+      · simp only [nearIncl, of_apply, ↓reduceIte, nearProj, h, mul_zero, and_false]
     · have : σ.1 ≠ ρ := fun h ↦ hσ (Subtype.ext h)
-      simp [nearIncl, this]
+      simp only [nearIncl, of_apply, this, ↓reduceIte, zero_mul]
   · rw [Finset.sum_eq_zero fun σ _ ↦ ?_]
-    · simp [hρ]
+    · simp only [hρ, false_and, ↓reduceIte]
     · have : σ.1 ≠ ρ := fun h ↦ hρ (h ▸ σ.2)
-      simp [nearIncl, this]
+      simp only [nearIncl, of_apply, this, ↓reduceIte, zero_mul]
 
 /-- `P = 1 - σπ` is the diagonal far projection of Lemma 9.1. -/
 theorem one_sub_nearIncl_mul_nearProj [Fintype α] (far : α → Prop) [DecidablePred far] :
@@ -915,7 +921,8 @@ theorem one_sub_nearIncl_mul_nearProj [Fintype α] (far : α → Prop) [Decidabl
   rw [Matrix.sub_apply, nearIncl_mul_nearProj_apply]
   by_cases h : ρ = ρ'
   · subst h; by_cases hf : far ρ <;> simp [farProj, hf]
-  · simp [farProj, h]
+  · simp only [ne_eq, h, not_false_eq_true, one_apply_ne, and_false, ↓reduceIte, sub_self, farProj,
+      diagonal_apply_ne]
 
 variable {Y : Type*} [PseudoEMetricSpace Y]
 
@@ -1339,7 +1346,8 @@ theorem freeSheet_map_hom (u : ∀ i, Matrix (B.C i).X (A.C i).X ℚ) (hu) (r r'
     rw [freeSheet_map, sheetHom_val, hom_val]
     congr 1
     ext k' k
-    simp [scalarMatrix, hom_val, sheet_apply, block]
+    simp only [scalarMatrix, hom_val, PUnit.one_eq, block, sheet_apply, ↓reduceIte,
+        submatrix_apply, of_apply]
 
 variable (π) in
 /-- `Ind`: the free sheets over the scalar complex of a controlled sequence are its complex in

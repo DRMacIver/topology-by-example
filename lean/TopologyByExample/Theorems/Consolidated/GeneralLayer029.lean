@@ -93,7 +93,7 @@ theorem some_meagre (F : ℝ → Set Site) (hm : ∀ i, MeasurableSet (F i))
     have E : U i = ∅ := h
     apply hn i
     filter_upwards [heq i] with x hx
-    simpa [E] using hx
+    simpa only [mem_compl_iff, E, mem_empty_iff_false, iff_false] using hx
   have disjoint : (univ : Set ℝ).PairwiseDisjoint U := by
     intro i _ j _ hij
     apply Set.disjoint_left.mpr
@@ -186,7 +186,7 @@ theorem row_measurable : MeasurableSet {p : Code × Site | p.2 ∈ row p.1} := b
       ⋂ n : ℕ, ⋃ i : ℕ, ⋃ j : ℕ, {p : Code × Site | p.1 n i = j} ∩
         {p : Code × Site | p.2 ∈ slot i j} := by
     ext p
-    simp [row, level]
+    simp only [row, level, mem_iInter, mem_iUnion, mem_ofPred_eq, mem_inter_iff, exists_eq_left']
   rw [E]
   refine MeasurableSet.iInter fun n ↦ MeasurableSet.iUnion fun i ↦ MeasurableSet.iUnion fun j ↦ ?_
   have H : Measurable (fun p : Code × Site ↦ p.1 n i) :=
@@ -255,7 +255,7 @@ def IsNhdsChain (c : ℕ → Set K) : Prop :=
 
 /-- The terms of a chain decrease. -/
 lemma IsNhdsChain.succ_subset {c : ℕ → Set K} (hc : IsNhdsChain c) (j : ℕ) : c (j + 1) ⊆ c j :=
-  fun x hx => by simpa using (hc j).2.2.2 x hx 1 (hc (j + 1)).2.1
+  fun x hx => by simpa only [mul_one] using (hc j).2.2.2 x hx 1 (hc (j + 1)).2.1
 
 /-- A chain is antitone. -/
 lemma IsNhdsChain.antitone {c : ℕ → Set K} (hc : IsNhdsChain c) : Antitone c :=
@@ -271,7 +271,7 @@ lemma IsNhdsChain.closure_succ_subset {c : ℕ → Set K} (hc : IsNhdsChain c) (
     ((hc (j + 1)).1.preimage (continuous_const.mul continuous_id))
     (by simpa using (hc (j + 1)).2.1)
   have := (hc j).2.2.2 y hy2 _ ((hc (j + 1)).2.2.1 _ hy1)
-  simpa using this
+  simpa only [mul_inv_rev, inv_inv, mul_inv_cancel_left] using this
 
 /-- A symmetric open neighbourhood of `1` whose products lie in a given open neighbourhood. -/
 lemma exists_half {U : Set K} (hU : IsOpen U) (h1 : (1 : K) ∈ U) :
@@ -295,7 +295,7 @@ lemma exists_chain_subset (O : ℕ → Set K) (hO : ∀ j, IsOpen (O j) ∧ (1 :
     · exact ⟨U, fun h1 h2 => absurd ⟨h1, h2⟩ hU⟩
   choose h hh using hstep
   have hsub : ∀ U : Set K, IsOpen U → (1 : K) ∈ U → h U ⊆ U := fun U h1 h2 x hx => by
-    simpa using (hh U h1 h2).2.2.2 x hx 1 (hh U h1 h2).2.1
+    simpa only [mul_one] using (hh U h1 h2).2.2.2 x hx 1 (hh U h1 h2).2.1
   obtain ⟨d, hd0, hd⟩ : ∃ d : ℕ → Set K, d 0 = h (O 0) ∧ ∀ j, d (j + 1) = h (d j ∩ O (j + 1)) :=
     ⟨fun n => Nat.rec (h (O 0)) (fun j U => h (U ∩ O (j + 1))) n, rfl, fun _ => rfl⟩
   have hd1 : ∀ j, IsOpen (d j) ∧ (1 : K) ∈ d j := by
@@ -343,9 +343,9 @@ lemma exists_countable_select {ι : Type*} (X : ι → Set K) {c : ℕ → Set K
     obtain ⟨hx, hkx⟩ := hk.choose_spec.choose_spec
     refine ⟨hk.choose, mem_iUnion.2 ⟨j, mem_iUnion₂.2 ⟨k, hkt, ?_⟩⟩,
       a⁻¹ * hk.choose_spec.choose, ?_, by simpa using hx⟩
-    · simp [S, hk]
+    · simp only [hk, ↓reduceDIte, mem_singleton_iff, S]
     · have := (hc j).2.2.2 _ ((hc (j + 1)).2.2.1 _ hka) _ hkx
-      simpa [mul_assoc] using this
+      simpa only [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left] using this
 
 /-- **Countable selection in a compact group.** If each `X i` is stable under right
 multiplication by a `G_δ`-set containing `1`, then countably many of the `X i` have the whole
@@ -422,7 +422,7 @@ theorem exists_countable_subset_closure_iUnion {ι : Type*} (X : ι → Set K)
   refine mem_closure_iff.2 fun O hO haO => ?_
   set M : Set K := (fun y => a * y) ⁻¹' O with hM
   have hMo : IsOpen M := hO.preimage (continuous_const.mul continuous_id)
-  have hM1 : (1 : K) ∈ M := by simpa [hM] using haO
+  have hM1 : (1 : K) ∈ M := by simpa only [hM, mem_preimage, mul_one] using haO
   -- some stage lies inside `M * N`
   obtain ⟨k, hk⟩ : ∃ k, closure (s k k) ⊆ M * N := by
     refine exists_subset_nhds_of_compactSpace (Antitone.directed_ge fun p q hpq =>
@@ -437,7 +437,7 @@ theorem exists_countable_subset_closure_iUnion {ι : Type*} (X : ι → Set K)
   obtain ⟨m, hm, z, hz, rfl⟩ := hk (subset_closure hu)
   refine ⟨a * m, hm, mem_iUnion₂.2 ⟨i', mem_iUnion.2 ⟨k, hi'⟩, ?_⟩⟩
   have := hPX i' _ hau z⁻¹ (hNP k i' hi' (hNinv z hz))
-  simpa [mul_assoc] using this
+  simpa only [mul_assoc, mul_inv_cancel, mul_one] using this
 
 end TopologyByExample.OpenProblems.Solutions.Moscow
 
@@ -601,7 +601,8 @@ private theorem bump_self (a : ℝ) (n : ℕ) : bump a n a = 1 := by
 private theorem bump_rat (a : ℝ) (n : ℕ) (q : ℚ) :
     ∃ r : ℚ, bump a n q = r := by
   refine ⟨max 0 (min 1 (2 - |(n : ℚ) * q - ⌊(n : ℝ) * a⌋|)), ?_⟩
-  simp [bump]
+  simp only [bump, Rat.cast_max, Rat.cast_zero, Rat.cast_min, Rat.cast_one, Rat.cast_sub,
+      Rat.cast_ofNat, Rat.cast_abs, Rat.cast_mul, Rat.cast_natCast, Rat.cast_intCast]
 
 private theorem eventually_off {a t : ℝ} (ht : t ≠ a) :
     ∃ N : ℕ, ∀ n ≥ N, bump a n t = 0 := by
@@ -646,11 +647,11 @@ private theorem one_point {a : ℝ} (ha : Irrational a) (u : ℝ) :
     dsimp only
     rw [tsum_eq_sum (f := fun n ↦ term n (q : ℝ)) (s := range N) (fun n hn ↦ by
       simp [term,hN n (by simpa using hn)])]
-    simp [term,hv]
+    simp only [hv, Rat.cast_add, Rat.cast_sum, Rat.cast_mul, term]
   · have hr : Tendsto (fun n ↦ (r n : ℝ)) atTop (𝓝 u) := by
       apply tendsto_of_tendsto_of_tendsto_of_le_of_le
         (g := fun n ↦ u - w n) (h := fun _ : ℕ ↦ u)
-      · simpa using tendsto_const_nhds.sub hw.tendsto_atTop_zero
+      · simpa only [sub_zero] using tendsto_const_nhds.sub hw.tendsto_atTop_zero
       · exact tendsto_const_nhds
       · exact fun n ↦ (low n).le
       · exact fun n ↦ (high n).le
@@ -678,8 +679,8 @@ public theorem exists_pair {a b : ℝ} (ha : Irrational a) (hb : Irrational b) (
     obtain ⟨k, hk⟩ := rf q
     obtain ⟨l, hl⟩ := rg q
     exact ⟨i*k+j*l, by simp [hi,hj,hk,hl]⟩
-  · simp [bump_self,hm m le_rfl,hfa]
-  · simp [bump_self,hn n le_rfl,hgb]
+  · simp only [bump_self, hfa, one_mul, hm m le_rfl, zero_mul, add_zero]
+  · simp only [hn n le_rfl, zero_mul, bump_self, hgb, one_mul, zero_add]
 
 end TopologyByExample.OpenProblems.Solutions.RationalInterpolation
 
@@ -727,7 +728,8 @@ theorem red_ne_zero (t : unitInterval) : red t ≠ 0 := by
   intro he
   have ha : (1 / 16 + 7 * t.val / 8 : ℝ) ∈ Ico 0 (0 + 1) := by
     constructor <;> linarith [ht.1, ht.2]
-  have hz : (0 : ℝ) ∈ Ico 0 (0 + 1) := by simp
+  have hz : (0 : ℝ) ∈ Ico 0 (0 + 1) := by simp only [zero_add, mem_Ico, Std.le_refl, zero_lt_one,
+      and_self]
   have := (AddCircle.coe_eq_coe_iff_of_mem_Ico ha hz).mp he
   linarith [ht.1]
 
@@ -755,7 +757,8 @@ private theorem displacement_sum_ne_zero (s t : unitInterval) :
   intro he
   have ha : (1 / 4 + s.val / 8 + (1 / 4 + t.val / 8) : ℝ) ∈ Ico 0 (0 + 1) := by
     constructor <;> linarith [s.property.1, s.property.2, t.property.1, t.property.2]
-  have hz : (0 : ℝ) ∈ Ico 0 (0 + 1) := by simp
+  have hz : (0 : ℝ) ∈ Ico 0 (0 + 1) := by simp only [zero_add, mem_Ico, Std.le_refl, zero_lt_one,
+      and_self]
   have := (AddCircle.coe_eq_coe_iff_of_mem_Ico ha hz).mp he
   linarith [s.property.1, t.property.1]
 
@@ -939,7 +942,7 @@ theorem not_exists_continuous :
   have tdn : Tendsto dn atTop (𝓝 c0) := by
     rw [tendsto_subtype_rng]
     have hu' : Tendsto (fun n : ℕ => -(1 / ((n : ℝ) + 1))) atTop (𝓝 0) := by
-      simpa using hu.neg
+      simpa only [one_div, neg_zero] using hu.neg
     exact (continuous_pt.tendsto 0).comp hu'
   have vup : ∀ n, (a (up n)).val 2 = 0 := fun n =>
     height_eq_zero (hpos n) (a (up n)).property (by rw [(hor (up n)).1]; simp [up, pt])
@@ -1001,7 +1004,7 @@ lemma blk_succ (x : ℕ → Bool) (a len : ℕ) :
 
 lemma blk_lt (x : ℕ → Bool) (a len : ℕ) : blk x a len < 2 ^ len := by
   induction len with
-  | zero => simp [blk]
+  | zero => simp only [blk, pow_zero, Order.lt_one_iff]
   | succ n ih =>
     have := bit_le_one (x (a + n))
     rw [blk_succ, pow_succ]
@@ -1010,7 +1013,7 @@ lemma blk_lt (x : ℕ → Bool) (a len : ℕ) : blk x a len < 2 ^ len := by
 lemma blk_eq_iff {x y : ℕ → Bool} {a len : ℕ} :
     blk x a len = blk y a len ↔ ∀ i < len, x (a + i) = y (a + i) := by
   induction len with
-  | zero => simp [blk]
+  | zero => simp only [blk, not_lt_zero, IsEmpty.forall_iff, implies_true]
   | succ n ih =>
     rw [blk_succ, blk_succ]
     constructor
@@ -1030,7 +1033,7 @@ lemma blk_eq_iff {x y : ℕ → Bool} {a len : ℕ} :
 lemma blk_add (x : ℕ → Bool) (a l₁ l₂ : ℕ) :
     blk x a (l₁ + l₂) = 2 ^ l₂ * blk x a l₁ + blk x (a + l₁) l₂ := by
   induction l₂ with
-  | zero => simp [blk]
+  | zero => simp only [add_zero, pow_zero, one_mul, blk]
   | succ n ih =>
     rw [← add_assoc, blk_succ, ih, blk_succ, pow_succ, add_assoc a l₁ n]
     ring
@@ -1053,7 +1056,8 @@ lemma partialSum_eq (x : ℕ → Bool) (n : ℕ) :
     (Finset.range n).sum (fun i => if x i then ((1 : ℝ) / 2) ^ (i + 1) else 0) =
       (blk x 0 n : ℝ) / 2 ^ n := by
   induction n with
-  | zero => simp [blk]
+  | zero => simp only [Finset.range_zero, one_div, inv_pow, Finset.sum_empty, blk,
+      CharP.cast_eq_zero, pow_zero, div_one]
   | succ n ih =>
     rw [Finset.sum_range_succ, ih, blk_succ, zero_add]
     cases x n <;> simp [bit] <;> field_simp <;> ring
@@ -1105,7 +1109,7 @@ lemma term_le (i : ℕ) (b : Bool) : term i b ≤ ((1 : ℝ) / 2) ^ (i + 1) := b
   · positivity
 
 lemma summable_geom_succ : Summable (fun i : ℕ => ((1 : ℝ) / 2) ^ (i + 1)) := by
-  simpa [pow_succ] using (summable_geometric_two).mul_right (1 / 2 : ℝ)
+  simpa only [one_div, pow_succ, inv_pow] using (summable_geometric_two).mul_right (1 / 2 : ℝ)
 
 lemma summable_term (x : ℕ → Bool) : Summable (fun i => term i (x i)) :=
   Summable.of_nonneg_of_le (fun _ => term_nonneg _ _) (fun _ => term_le _ _) summable_geom_succ
@@ -1167,7 +1171,8 @@ lemma bit_greedy (r : ℝ) (n : ℕ) :
   rw [he]
   simp only [greedy, bit, he]
   by_cases hc : ⌊2 * ((2 : ℝ) ^ n * r)⌋ = 2 * ⌊(2 : ℝ) ^ n * r⌋
-  · simp [hc]
+  · simp only [hc, ne_eq, not_true_eq_false, decide_false, Bool.false_eq_true, ↓reduceIte,
+      CharP.cast_eq_zero, sub_self]
   · simp [hc]; omega
 
 lemma blk_greedy {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (n : ℕ) :
@@ -1211,7 +1216,7 @@ lemma greedy_mem_cylinder (v : ℕ → Bool) (L : ℕ) {r : ℝ}
     rw [hfl] at this
     exact_mod_cast this
   intro i hi
-  simpa using (blk_eq_iff.1 heq) i hi
+  simpa only [zero_add] using (blk_eq_iff.1 heq) i hi
 
 /-! ### Nowhere dense sets in the Cantor space -/
 
@@ -1247,7 +1252,7 @@ lemma isClosed_differOn (q : ℕ → Bool) (a b : ℕ) :
     IsClosed {v : ℕ → Bool | ∃ i, a ≤ i ∧ i < b ∧ v i ≠ q i} := by
   have : {v : ℕ → Bool | ∃ i, a ≤ i ∧ i < b ∧ v i ≠ q i} =
       ⋃ i ∈ Finset.Ico a b, {v | v i ≠ q i} := by
-    ext v; simp [and_assoc]
+    ext v; simp only [ne_eq, mem_ofPred_eq, Finset.mem_Ico, mem_iUnion, exists_prop, and_assoc]
   rw [this]
   refine (Finset.Ico a b).finite_toSet.isClosed_biUnion fun i _ => ?_
   have hc : Continuous fun v : ℕ → Bool => v i := continuous_apply i
@@ -1266,12 +1271,12 @@ lemma isMeagre_B {s : ℕ → ℕ} (hs : StrictMono s) (q : ℕ → Bool) : IsMe
     isClosed_biInter fun n _ => isClosed_differOn q _ _
   refine isNowhereDense_of_cylinder hcl fun x L => ?_
   refine ⟨fun i => if i < L then x i else q i, ?_, ?_⟩
-  · rw [mem_cylinder_iff]; intro i hi; simp [hi]
+  · rw [mem_cylinder_iff]; intro i hi; simp only [hi, ↓reduceIte]
   · intro hmem
     have hn := mem_iInter₂.1 hmem (max N L) (mem_Ici.2 (le_max_left _ _))
     obtain ⟨i, hi₁, hi₂, hne⟩ := hn
     have hL : L ≤ i := le_trans (le_trans (le_max_right N L) (hs.id_le _)) hi₁
-    simp [show ¬ i < L by omega] at hne
+    simp only [show ¬i < L by omega, ↓reduceIte, ne_eq, not_true_eq_false] at hne
 
 /-! ### Every meagre set lies in some `B s q` -/
 
@@ -1313,13 +1318,13 @@ lemma exists_ext_finset {F : Set (ℕ → Bool)} (hF : IsClosed F) (hFn : IsNowh
       · have := hy i (lt_of_lt_of_le hiL hL')
         simp only [splice, hiL, ↓reduceIte] at this ⊢
         exact this.symm
-      · simp [splice, hiL]
+      · simp only [splice, hiL, ↓reduceIte]
     · apply hu p' hp' z
       rw [mem_cylinder_iff]
       intro i hi
       rw [hz i (lt_of_lt_of_le hi (le_max_left _ _))]
       by_cases hiL : i < L
-      · simp [splice, hiL]
+      · simp only [splice, hiL, ↓reduceIte]
       · have := hy i hi
         simp only [splice, hiL, ↓reduceIte] at this ⊢
         exact this
@@ -1377,7 +1382,7 @@ theorem exists_B_of_isMeagre {M : Set (ℕ → Bool)} (hM : IsMeagre M) :
       refine ⟨k, mem_iUnion₂.2 ⟨k, Finset.mem_range.2 (by omega), ?_⟩⟩
       simp only [htS, ↓reduceIte]
       exact subset_closure hvt
-    · simp [hF] at htS
+    · simp only [hF, mem_empty_iff_false] at htS
   -- the extension data
   choose ext hext u hu using fun n L => exists_ext (hGc n) (hGn n) L
   let s : ℕ → ℕ := fun n => Nat.rec (motive := fun _ => ℕ) 0 (fun n sn => ext n sn) n
@@ -1416,7 +1421,7 @@ theorem exists_B_of_isMeagre {M : Set (ℕ → Bool)} (hM : IsMeagre M) :
   intro i hi
   rw [← hsucc] at hi
   rcases lt_or_ge i (s n) with his | his
-  · simp [splice, his]
+  · simp only [splice, his, ↓reduceIte]
   · simp only [splice, show ¬ i < s n by omega, ↓reduceIte]
     have := hcon i his hi
     simp only [q, hιeq n i (by omega) hi] at this
@@ -1588,7 +1593,7 @@ theorem mem_maxAlg_of_forall {S : Set ℚ}
   have hle : ℬ ⊆ maxAlg := maximal_maxAlg.2 hgood hsub
   refine hle ⟨univ, mem_maxAlg_of_isClopen isClopen_univ, ∅,
     mem_maxAlg_of_isClopen isClopen_empty, ?_⟩
-  simp
+  simp only [subset_univ, inf_of_le_right, empty_sdiff, empty_subset, sup_of_le_left]
 
 /-- `ℚ` with the topology generated by the maximal good family `maxAlg`. -/
 def MaxSpace : Type := ℚ

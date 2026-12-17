@@ -143,10 +143,11 @@ theorem two : StronglyTwoHomogeneousSpace Space := by
     continuous_send hf a b c d, continuous_send hf c d a b⟩, ?_, ?_⟩
   · change send f a b c d a = c
     ext i
-    simp [send, step, scale]
+    simp only [send, step, one_mul, add_sub_cancel, scale, sub_self, zero_div, zero_mul, add_zero]
   change send f a b c d b = d
   ext i
-  simp [send, step, scale, sub_ne_zero.mpr h₁.symm]
+  simp only [send, step, one_mul, scale, ne_eq, sub_ne_zero.mpr h₁.symm, not_false_eq_true,
+      div_self]
   ring
 
 /-- The first coordinate axis. -/
@@ -177,7 +178,7 @@ theorem tendsto_seq (t : ℝ) : Tendsto seq atTop (𝓝 (line t)) := by
     · refine Eventually.of_forall fun n ↦ ?_
       rw [on_line hf t, hz] at ht
       rw [on_line hf, hz]
-      simpa using ht
+      simpa only [sub_self, mul_zero, add_zero, ne_eq] using ht
     by_cases h : ∃ k : ℕ, f (line k) = 0
     · obtain ⟨k, hk⟩ := h
       refine eventually_atTop.mpr ⟨k + 1, fun n hn he ↦ ?_⟩
@@ -193,7 +194,8 @@ theorem tendsto_seq (t : ℝ) : Tendsto seq atTop (𝓝 (line t)) := by
   exact hn
 
 private theorem coord_mem (n m : ℕ) : (seq m).coord (n + 1) ≠ 0 ↔ n = m := by
-  simp [seq, line]
+  simp only [seq, line, Nat.add_right_cancel_iff, Nat.add_eq_zero_iff, one_ne_zero, and_false,
+      ↓reduceIte, ne_eq, ite_eq_right_iff, imp_false, Decidable.not_not]
 
 private theorem seq_inj : Function.Injective seq := by
   intro n m h
@@ -223,7 +225,7 @@ theorem not_coherent : ¬ CoherentSpace Space := by
   have hn : line 0 ≠ line 1 := by
     intro he
     have := congrArg (fun x ↦ x.coord 0) he
-    simp [line] at this
+    simp only [line, ite_self, ↓reduceIte, zero_ne_one] at this
   have he : insert (line 0) (range seq) ∩ insert (line 1) (range seq) = range seq := by
     ext y
     constructor
@@ -366,9 +368,9 @@ theorem plane [T1Space X] [PathConnectedSpace X] : ArcConnectedSpace (X × ℝ �
   let f : unitInterval → X × ℝ × ℝ := fun t ↦ (p (pause t), curve a b t)
   have hc : Continuous f := (p.continuous.comp pause_cont).prodMk (curve_cont a b)
   have h₀ : f 0 = (x, a) := by
-    simp [f, curve_zero, pause_zero (t := 0) (by norm_num)]
+    simp only [pause_zero (t := 0) (by norm_num), Path.source, curve_zero, f]
   have h₁ : f 1 = (y, b) := by
-    simp [f, curve_one, pause_one (t := 1) (by norm_num)]
+    simp only [pause_one (t := 1) (by norm_num), Path.target, curve_one, f]
   refine ⟨⟨⟨f, hc⟩, h₀, h₁⟩, embedded (f := f) hc ?_⟩
   intro s t hs
   by_cases he : curve a b s = curve a b t
@@ -537,11 +539,11 @@ theorem idem (x : Base) (a : Index) : canon x (canon x a) = canon x a := by
 
 private def marks : Set Base := {pt 0 [], pt 1 [], pt 2 [], pt 3 [], pt 4 [], pt 5 []}
 
-private theorem fin : marks.Finite := by simp [marks]
+private theorem fin : marks.Finite := by simp only [marks, finite_insert, finite_singleton]
 
 private theorem free {x : Base} (h : x ∉ marks) (a : Index) : canon x a = a := by
-  simp [marks] at h
-  simp [canon, h]
+  simp only [marks, mem_insert_iff, mem_singleton_iff, not_or] at h
+  simp only [canon, h, or_self, ↓reduceIte]
 
 /-- A point records its position and the canonical label at that position. -/
 @[ext]
@@ -696,7 +698,8 @@ private theorem copy_of_proj (f : Base → Space) (hf : Continuous f)
       fun _ hm ↦ (Kannan.open_iff.mp hu).tree _ _ hm
     obtain ⟨y, hy, hc⟩ := Kannan.hit_even hk hl ht hne (pt l [])
     have hy' : y ≠ [] := fun e ↦ hy (congrArg (pt l) e)
-    have hn : pt l y ∉ marks := by simp [marks, hy']
+    have hn : pt l y ∉ marks := by simp only [marks, mem_insert_iff, pt.injEq, hy', and_false,
+        mem_singleton_iff, or_self, not_false_eq_true]
     exact ⟨y, hn, hcl hn (closure_mono (image_preimage_subset _ _) hc)⟩
   have he : (f top).label = a := hcl (by simp [marks]) (Kannan.ends hr).1
   exact Space.ext (h x) (by change a = canon x _; rw [free hx, he])
@@ -760,7 +763,7 @@ private theorem arithmetic (F : Index → Index)
     Prod.ext (h₁ _ (x, 0) rfl) (h₂ _ (0, y) rfl)
   have eq (x y : ℤ) : u x + v y = u (x + y) + v 0 := by
     simpa only [e] using h₃ (x, y) (x + y, 0) (by simp)
-  have eq' (y : ℤ) : u 0 + v y = u y + v 0 := by simpa using eq 0 y
+  have eq' (y : ℤ) : u 0 + v y = u y + v 0 := by simpa only [zero_add] using eq 0 y
   let A : ℤ →+ ℤ :=
     { toFun := fun x ↦ u x - u 0
       map_zero' := sub_self _
@@ -838,14 +841,14 @@ theorem countableMaps : CountableEndomorphisms Space := by
 theorem shift_cancel (k : ℤ) (z : Space) :
     act 1 (-k, 0) (act 1 (k, 0) z) = z := by
   conv_lhs => rw [← chart_self z, act_chart, act_chart]
-  simpa [affine] using chart_self z
+  simpa only [affine, mul_one, add_zero, add_neg_cancel_right, Prod.mk.eta] using chart_self z
 
 /-- Unit translation on the first grid coordinate. -/
 def shift : Space ≃ₜ Space where
   toFun := act 1 (1, 0)
   invFun := act 1 (-1, 0)
   left_inv := shift_cancel 1
-  right_inv := fun z ↦ by simpa using shift_cancel (-1) z
+  right_inv := fun z ↦ by simpa only [Int.reduceNeg, neg_neg] using shift_cancel (-1) z
   continuous_toFun := act_continuous _ _
   continuous_invFun := act_continuous _ _
 
@@ -858,7 +861,7 @@ theorem not_torsion : ¬ TorsionHomeomorphismGroup Space := by
       rw [Function.iterate_succ_apply', ih]
       change act 1 (1, 0) (chart (n, 0) top) = _
       rw [act_chart]
-      simp [affine]
+      simp only [affine, mul_one, add_zero, Nat.cast_add, Nat.cast_one]
   intro h
   obtain ⟨n, hn, eq⟩ := h.out shift
   have hh := he n
@@ -901,7 +904,7 @@ def move (d : ℤ) := act 1 (d, 0)
 
 private theorem motion (d : ℤ) (a : Index) (x : Base) :
     move d (chart a x) = chart (a.1 + d, a.2) x := by
-  simp [move, act_chart, affine]
+  simp only [move, act_chart, affine, mul_one, add_zero]
 
 private theorem commute (d e : ℤ) (z : Space) : move d (move e z) = move e (move d z) := by
   rw [← chart_self z, motion, motion, motion, motion, add_right_comm]
@@ -1089,7 +1092,8 @@ instance : T2Space Forward := by
     refine ⟨_, _, test_open x.base k (· = a), test_open x.base k (· ≠ a), ?_, ?_,
       disjoint_left.mpr fun _ h1 h2 ↦ h2.2 h1.2⟩
     · change x ∈ test x.base k (· = a)
-      simp [test, x.fixed, a]
+      simp only [test, Set.mem_sdiff, mem_singleton_iff, not_and, not_not, mem_ofPred_eq,
+          implies_true, x.fixed, and_self, a]
     change y ∈ test x.base k (· ≠ a)
     rw [e]
     exact ⟨by simp, by rw [y.fixed]; exact Ne.symm hk⟩
@@ -1132,14 +1136,17 @@ theorem not_compactOpen : ¬ CompactOpenHomeoGroup Forward := by
   let z := point (chart 0 top)
   have hz : z ∈ point.symm ⁻¹' right := by
     change chart 0 top ∈ right
-    simp [right, chart, marks, canon]
+    simp only [right, marks, mem_insert_iff, mem_singleton_iff, not_or, chart, canon, reduceCtorEq,
+        or_self, ↓reduceIte, mem_ofPred_eq, not_false_eq_true, and_self, Prod.fst_zero, Std.le_refl]
   have he := ContinuousMap.tendsto_nhds_compactOpen.mp ht {z} isCompact_singleton _
     right_open (by rintro _ rfl; exact hz)
   obtain ⟨n, hn⟩ := he.exists
   have hn' : move (-step n) (chart 0 top) ∈ right := hn (mem_singleton z)
   rw [motion] at hn'
   have hp : 0 < step n := by unfold step; exact_mod_cast n.factorial_pos
-  simp [right, marks, chart, canon, not_le.mpr hp] at hn'
+  simp only [right, marks, mem_insert_iff, mem_singleton_iff, not_or, chart, canon, reduceCtorEq,
+      or_self, ↓reduceIte, Prod.fst_zero, zero_add, Prod.snd_zero, mem_ofPred_eq,
+      not_false_eq_true, and_self, Int.neg_nonneg, not_le.mpr hp, and_false] at hn'
 
 end TopologyByExample.ForwardGrid
 
@@ -1276,7 +1283,7 @@ private def shift (x v : Space) (t : ℝ) : Space where
     obtain ⟨m, hm⟩ := x.bound
     obtain ⟨n, hn⟩ := v.bound
     refine ⟨max m n, fun i hi ↦ ?_⟩
-    simp [hm i (by omega), hn i (by omega)]
+    simp only [hm i (by omega), hn i (by omega), mul_zero, add_zero]
 
 private theorem continuous_shift {f : Space → ℝ} (hf : Poly f) (v : Space) (t : ℝ) :
     Continuous (fun x ↦ shift x v (t * f x)) := by
@@ -1334,11 +1341,14 @@ theorem move {U : Set Space} (hu : IsOpen U) {a b : Space} (ha : a ∈ U) (hb : 
   let d : Space := ⟨fun i ↦ b.coord i - a.coord i, N, fun i hi ↦ by
     simp [hr i (by omega), hs i (by omega)]⟩
   have hi (x t) : f (shift x w t) = f x :=
-    hm _ _ fun i hi ↦ by simp [shift, w, show ¬ N ≤ i by omega]
+    hm _ _ fun i hi ↦ by simp only [shift, mul_ite, mul_one, mul_zero, show ¬N ≤ i by omega,
+        false_and, ↓reduceIte, add_zero, w]
   have hj (x t) : g (shift x w t) = g x :=
-    hn _ _ fun i hi ↦ by simp [shift, w, show ¬ N ≤ i by omega]
+    hn _ _ fun i hi ↦ by simp only [shift, mul_ite, mul_one, mul_zero, show ¬N ≤ i by omega,
+        false_and, ↓reduceIte, add_zero, w]
   have hl (x t) : k (shift x d t) = k x :=
-    hdep _ _ fun i hi ↦ by simp [shift, d, hr i (by omega), hs i (by omega)]
+    hdep _ _ fun i hi ↦ by simp only [shift, hs i (by omega), hr i (by omega), sub_self, mul_zero,
+        add_zero, d]
   let F := shear hf.1 w hi
   let G := shear hg.1 w hj
   let K := shear hk.1 d hl
@@ -1346,28 +1356,29 @@ theorem move {U : Set Space} (hu : IsOpen U) {a b : Space} (ha : a ∈ U) (hb : 
     apply hblock
     intro i hin him
     change (shift a w (1 * f a)).coord i = 1
-    simp [shift, w, hr i (by omega), hfa, hin, him]
+    simp only [shift, hfa, mul_one, mul_ite, mul_zero, hr i (by omega), hin, him, and_self,
+        ↓reduceIte, zero_add, w]
   have he : K (F a) = G b := by
     change shift (F a) d (1 * k (F a)) = shift b w (1 * g b)
     rw [hka, hgb]
     change shift (shift a w (1 * f a)) d (1 * 1) = _
     ext i
-    simp [shift, d, hfa]
+    simp only [shift, hfa, mul_one, one_mul, d]
     ring
   refine ⟨(F.trans K).trans G.symm, G.symm_apply_eq.mpr he, ?_⟩
   intro x hx
   have hF : F x = x := by
     change shift x w (1 * f x) = x
     ext i
-    simp [shift, hf.2 x hx]
+    simp only [shift, hf.2 x hx, mul_zero, zero_mul, add_zero]
   have hG : G x = x := by
     change shift x w (1 * g x) = x
     ext i
-    simp [shift, hg.2 x hx]
+    simp only [shift, hg.2 x hx, mul_zero, zero_mul, add_zero]
   have hK : K x = x := by
     change shift x d (1 * k x) = x
     ext i
-    simp [shift, hk.2 x hx]
+    simp only [shift, hk.2 x hx, mul_zero, zero_mul, add_zero]
   exact G.symm_apply_eq.mpr (show K (F x) = G x by rw [hF, hG, hK])
 
 /-- The open sets themselves give the required basis. -/
@@ -1386,7 +1397,7 @@ def seq (n : ℕ) : Space := ⟨fun i ↦ if i = 2 * n + 1 then 1 else (line n).
 private theorem distinct : line 0 ≠ line 1 := by
   intro he
   have := congrArg (fun x ↦ x.coord 0) he
-  simp [line] at this
+  simp only [line, ite_self, ↓reduceIte, zero_ne_one] at this
 
 instance : Nontrivial Space := ⟨_, _, distinct⟩
 
@@ -1416,7 +1427,7 @@ theorem tendsto_seq (t : ℝ) : Tendsto seq atTop (𝓝 (line t)) := by
   have hn : p ≠ 0 := by
     intro h
     rw [hp t, h] at he
-    simp at he
+    simp only [Polynomial.eval_zero, zero_ne_one] at he
   obtain ⟨N, hN⟩ := hf.1.bound
   have hs : {n : ℕ | p.IsRoot (n : ℝ)}.Finite :=
     (Polynomial.finite_setOfPred_isRoot hn).preimage Nat.cast_injective.injOn
@@ -1580,7 +1591,7 @@ theorem isOpenMap_base : IsOpenMap (base : R → Space R) := by
   intro V hV
   have hs : shadow ⁻¹' (base '' V : Set (Space R)) = ∅ := by
     ext r
-    simp
+    simp only [mem_preimage, mem_image, reduceCtorEq, and_false, exists_false, mem_empty_iff_false]
   refine isOpen_iff.mpr ⟨by rwa [preimage_image_eq _ base_injective], fun h ↦ ?_, ?_⟩
   · rw [hs] at h
     exact (not_nonempty_empty h).elim
@@ -1602,7 +1613,7 @@ theorem not_isClosed_base (r : R) : ¬ IsClosed {(base r : Space R)} := by
   intro h
   have := mem_closure_base r
   rw [h.closure_eq] at this
-  simp at this
+  simp only [mem_singleton_iff, reduceCtorEq] at this
 
 /-- Shadows are closed points. -/
 theorem isClosed_shadow (r : R) : IsClosed {(shadow r : Space R)} := by
@@ -1610,16 +1621,18 @@ theorem isClosed_shadow (r : R) : IsClosed {(shadow r : Space R)} := by
   refine isOpen_iff.mpr ⟨?_, fun _ ↦ ?_, ?_⟩
   · have : base ⁻¹' ({shadow r}ᶜ : Set (Space R)) = Set.univ := by
       ext x
-      simp
+      simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, reduceCtorEq,
+          not_false_eq_true, mem_univ]
     rw [this]
     exact isOpen_univ
   · have : (shadow ⁻¹' ({shadow r}ᶜ : Set (Space R)))ᶜ = {r} := by
       ext x
-      simp
+      simp only [preimage_compl, compl_compl, mem_preimage, mem_singleton_iff, shadow.injEq]
     rw [this]
     exact finite_singleton r
   · intro x _
-    simp
+    simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, reduceCtorEq,
+        not_false_eq_true]
 
 /-- The set of shadows is closed. -/
 theorem isClosed_range_shadow : IsClosed (range (shadow : R → Space R)) := by
@@ -1638,7 +1651,8 @@ theorem eq_of_mem_closure_base [T1Space R] {r t : R}
     refine isOpen_iff.mpr ⟨?_, fun _ ↦ ?_, ?_⟩
     · have : base ⁻¹' N = {r}ᶜ := by
         ext x
-        simp [N]
+        simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_insert_iff, base.injEq,
+            mem_singleton_iff, reduceCtorEq, or_false, N]
       rw [this]
       exact isOpen_compl_singleton
     · have : (shadow ⁻¹' N)ᶜ = {r} := by
@@ -1749,12 +1763,12 @@ def shadowPath {s t : R} (φ : unitInterval → R) (hφ : Function.Injective φ)
     (h1 : φ 1 = t) : Path (shadow s : Space R) (shadow t) where
   toFun u := shadow (φ u)
   continuous_toFun := continuous_shadow_comp hφ
-  source' := by simp [h0]
-  target' := by simp [h1]
+  source' := by simp only [h0]
+  target' := by simp only [h1]
 
 /-- The endpoints of the unit interval are distinct. -/
 theorem zero_ne_one' : (0 : unitInterval) ≠ 1 := fun h ↦ by
-  simpa using congrArg Subtype.val h
+  simpa only [Icc.coe_zero, Icc.coe_one, zero_ne_one] using congrArg Subtype.val h
 
 open scoped Classical in
 /-- A path in `R` which jumps at its end to the shadow of its endpoint. -/
@@ -1874,7 +1888,7 @@ theorem exists_injective_map [Infinite R] (hR : 𝔠 ≤ #R) {T : Set R} (hT : T
       | exact ((he _).right huv.symm).elim
       | exact ((he _).right huv).elim
       | exact e.injective (Subtype.ext huv)
-  · simp [zero_ne_one'.symm]
+  · simp only [zero_ne_one'.symm, ↓reduceIte]
   · intro u
     dsimp only
     split_ifs
@@ -2172,10 +2186,11 @@ private theorem op (i) : IsOpen (patch i) := by
     exact h m (hv.resolve_right (by simp [linked]))
   · refine ⟨k+1, ?_⟩
     rintro _ hv m rfl
-    simp [ball, linked] at hv
+    simp only [ball, linked, Order.add_one_le_iff, mem_ofPred_eq, reduceCtorEq, lt_self_iff_false,
+        and_false, or_self] at hv
   refine ⟨0, ?_⟩
   rintro _ hv m rfl
-  simp [ball, linked] at hv
+  simp only [ball, linked, zero_le, and_true, mem_ofPred_eq, reduceCtorEq, or_self] at hv
 
 private theorem cover : ⋃₀ range patch = univ := by
   apply eq_univ_of_forall
@@ -2278,7 +2293,7 @@ private theorem edge_of_vertices {x : Space} {m n : ℕ} (hm : vertex m ∈ down
     (hn : vertex n ∈ down x) (he : m < n) : ∃ b, x = edge m b ∧ target m b = n := by
   cases x with
   | vertex k => simp [down] at hm hn; omega
-  | limit => simp [down] at hm
+  | limit => simp only [down, mem_singleton_iff, reduceCtorEq] at hm
   | edge k b =>
     simp only [down, mem_insert_iff, mem_singleton_iff, vertex.injEq, false_or,
       reduceCtorEq] at hm hn
@@ -2334,7 +2349,7 @@ private theorem no_constant (hf : (range f).Infinite) (a : ℕ)
   apply bounded f (M + 8)
   have he (n : ℕ) : f (vertex (a + 3 * n)) = f (vertex a) := by
     induction n with
-    | zero => simp
+    | zero => simp only [mul_zero, add_zero]
     | succ n ih =>
       rw [show a + 3 * (n + 1) = a + 3 * n + 3 by omega, ← hc (a + 3 * n) (by omega) (by omega), ih]
   have next (k : ℕ) : ht (f (vertex (k + 1))) ≤ ht (f (vertex k)) + 4 := by
@@ -2485,7 +2500,8 @@ private theorem permutation (hf : (range f).Infinite) :
       cases e : f (vertex k) with
       | limit => contradiction
       | vertex m => rw [e] at h; exact vertex_mem_colour.mp h
-      | edge m b => simp [e, colour] at h
+      | edge m b => simp only [colour, e, mem_insert_iff, reduceCtorEq, mem_range, exists_const,
+          or_self] at h
     refine ⟨hl.trans hx.symm, by omega, ?_⟩
     have hei : (⟨l k % 3, by omega⟩ : Fin 3) = i := Fin.ext (by simp [i, hx])
     rwa [hei]
@@ -2501,7 +2517,8 @@ private theorem permutation (hf : (range f).Infinite) :
   have hy := (same 1).2.2
   cases e : f limit with
   | limit => rfl
-  | edge m b => simp [e, colour] at hx
+  | edge m b => simp only [colour, e, mem_insert_iff, reduceCtorEq, mem_range, exists_const,
+      or_self] at hx
   | vertex m =>
     rw [e, vertex_mem_colour] at hx hy
     have h : l 0 ≠ l 1 := mt (lab_inj _ _).mp (by decide)
@@ -2542,7 +2559,7 @@ private theorem index_shift (g : ℕ → ℕ)
     omega
   intro k
   induction k with
-  | zero => simp
+  | zero => simp only [add_zero]
   | succ k ih =>
     have := inc k
     have : g (k + 1) < g (k + 2) := inc (k + 1)
@@ -2577,7 +2594,7 @@ theorem infinite_image (hf : (range f).Infinite) :
   refine unique_edge (by unfold target; omega) ha hb (by simp [down]) ?_
   have e : g 0 + target k b = target (g 0 + k) b := by unfold target; omega
   rw [e]
-  simp [down]
+  simp only [down, mem_insert_iff, reduceCtorEq, vertex.injEq, mem_singleton_iff, or_true]
 
 private abbrev Code := ℕ ⊕ (Σ S : Finset Space, S → Opens Space)
 

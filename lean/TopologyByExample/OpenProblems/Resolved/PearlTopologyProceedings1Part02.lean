@@ -284,7 +284,7 @@ private lemma lexLSup_le {S : Set LexL} {u : LexL} (hu : ∀ a ∈ S, lexLLe a u
     · have hmem : ⟨supSeq (LexL.seq '' S), true⟩ ∈ S := of_decide_eq_true hsup
       have hle := hu _ hmem
       have hle' : lexLLe ⟨supSeq (LexL.seq '' S), true⟩ u := hle
-      simpa [lexLSup, hsup] using hle'
+      simpa only [lexLSup, hsup] using hle'
   · exact Or.inr (Or.inl hlt)
 
 @[instance_reducible]
@@ -420,7 +420,8 @@ private def chiEmb : OmegaOne ↪ (ℕ → Bool) := by
       change #(Ordinal.omega 1 : Ordinal.{0}).ToType = Cardinal.aleph 1
       rw [Cardinal.mk_toType, Ordinal.card_omega]
     have h2 : #(ℕ → Bool) = 𝔠 := by
-      simp [Cardinal.two_power_aleph0]
+      simp only [mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const, lift_eq_id,
+          id_eq, mk_eq_aleph0, two_power_aleph0]
     rw [h1, h2]
     exact Cardinal.aleph_one_le_continuum
   exact Classical.choice ((Cardinal.le_def OmegaOne (ℕ → Bool)).1 hle)
@@ -439,12 +440,12 @@ private lemma chi_injective : Function.Injective chi := by
   apply chiEmb.injective
   funext n
   have h' := congrFun h (n + 2)
-  simpa [chi] using h'
+  simpa only [chi] using h'
 
 private lemma chi_ne_not_chi (α β : OmegaOne) : chi α ≠ fun n => !(chi β n) := by
   intro h
   have h0 := congrFun h 0
-  simp [chi] at h0
+  simp only [chi, Bool.not_false, Bool.false_eq_true] at h0
 
 /-- XOR twist of `x : Seq` at coordinate `n : ℕ`. -/
 private def twist (x : Seq) (n : ℕ) : Seq :=
@@ -465,7 +466,7 @@ private lemma phi_injective : Function.Injective phi := by
   intro x y h
   funext α
   have h0 := congrFun (congrArg LexL.seq (congrFun h 0)) α
-  simpa [phi, twist, chi] using h0
+  simpa only [phi, twist, chi, Bool.bne_false] using h0
 
 /-- Open right half-line `[(z, true), ∞) = Ioi (z, false)` in `LexL`. -/
 private lemma isOpen_rightRay (z : Seq) :
@@ -556,11 +557,13 @@ private lemma exists_pinOpen (z : Seq) (d : Bool) (ξ : OmegaOne) (hzd : z ξ �
       cases hwξ : w ξ
       · rcases hvw with ⟨γ, hγ, hvγ, hwγ⟩
         rcases lt_trichotomy γ ξ with h | rfl | h
-        · have hvz' : v γ = z γ := by simp [v, h]
+        · have hvz' : v γ = z γ := by simp only [Bool.ite_true_right, Bool.or_false, h, ↓reduceIte,
+            v]
           have hwz' : w γ = z γ := hlt_eq γ h
           exact absurd (hvγ.symm.trans (hvz'.trans (hwz'.symm.trans hwγ))) Bool.false_ne_true
         · exact absurd (hwξ.symm.trans hwγ) Bool.false_ne_true
-        · have hv1 : v γ = true := by simp [v, not_lt.2 (le_of_lt h), ne_of_gt h]
+        · have hv1 : v γ = true := by simp only [Bool.ite_true_right, Bool.or_false,
+            not_lt.2 (le_of_lt h), ↓reduceIte, ne_of_gt h, decide_false, Bool.not_false, v]
           exact absurd (hvγ.symm.trans hv1) Bool.false_ne_true
       · exact hzξ.symm
   · have hzξ : z ξ = false := by cases h : z ξ <;> simp_all
@@ -605,11 +608,13 @@ private lemma exists_pinOpen (z : Seq) (d : Bool) (ξ : OmegaOne) (hzd : z ξ �
       · exact hzξ.symm
       · rcases hwu with ⟨γ, hγ, hwγ, huγ⟩
         rcases lt_trichotomy γ ξ with h | rfl | h
-        · have huz' : u γ = z γ := by simp [u, h]
+        · have huz' : u γ = z γ := by simp only [Bool.ite_false_right, Bool.and_true, h,
+            ↓reduceIte, u]
           have hwz' : w γ = z γ := hlt_eq γ h
           exact absurd (hwγ.symm.trans (hwz'.trans (huz'.symm.trans huγ))) Bool.false_ne_true
         · exact absurd (hwξ.symm.trans hwγ) Bool.false_ne_true.symm
-        · have hu0 : u γ = false := by simp [u, not_lt.2 (le_of_lt h), ne_of_gt h]
+        · have hu0 : u γ = false := by simp only [Bool.ite_false_right, Bool.and_true,
+            not_lt.2 (le_of_lt h), ↓reduceIte, ne_of_gt h, decide_false, u]
           exact absurd (huγ.symm.trans hu0) Bool.false_ne_true.symm
 
 /-- Refine a box neighborhood `H` of `z` by pinning at `min Cᶜ` whenever `Cᶜ` is nonempty. -/
@@ -665,8 +670,9 @@ private lemma exists_open_disjoint_range_phi (z : BoxSpace) (hrange : ¬ ∃ x :
   have hH_mem : ∀ n, z n ∈ H n := by
     intro n
     by_cases h : (z n).bit = true
-    · simp [H, h, seqLe]
-    · simp [H, h, seqLe]
+    · simp only [seqLe, h, ↓reduceIte, mem_ofPred_eq, true_or, imp_self, and_self, H]
+    · simp only [seqLe, h, Bool.false_eq_true, ↓reduceIte, mem_ofPred_eq, true_or, imp_self,
+        and_self, H]
   -- Consistent coordinates `C`.
   let C : Set OmegaOne :=
     {θ | ∃ b : Bool, ∀ n : ℕ, xor ((z n).seq θ) (chi θ n) = b}
@@ -687,18 +693,18 @@ private lemma exists_open_disjoint_range_phi (z : BoxSpace) (hrange : ¬ ∃ x :
         · exact absurd (h2.symm.trans h1) (chi_ne_not_chi α₀ α)
         · apply chi_injective
           funext n
-          simpa using congrFun (h1.symm.trans h2) n
+          simpa only [Bool.not_eq_eq_eq_not, Bool.not_not] using congrFun (h1.symm.trans h2) n
       by_cases hne : (z 0).seq α₀ ≠ (z 0).bit
       · obtain ⟨P, hPo, hPm, hPpin⟩ := exists_pinOpen (z 0).seq (z 0).bit α₀ hne
         let V : ℕ → Set LexL := fun n => if n = 0 then V₁ 0 ∩ P else V₁ n
         refine ⟨V,
           fun n => by
             by_cases h : n = 0
-            · simpa [V, h] using @IsOpen.inter _ lexLTop _ _ (hV₁o 0) hPo
+            · simpa only [h, ↓reduceIte, V] using @IsOpen.inter _ lexLTop _ _ (hV₁o 0) hPo
             · simp [V, h, hV₁o n],
           fun n => by
             by_cases h : n = 0
-            · simp [V, h, hV₁m 0, hPm]
+            · simp only [h, ↓reduceIte, mem_inter_iff, hV₁m 0, hPm, and_self, V]
             · simp [V, h, hV₁m n],
           fun n => by
             by_cases h : n = 0
@@ -740,7 +746,7 @@ private lemma exists_open_disjoint_range_phi (z : BoxSpace) (hrange : ¬ ∃ x :
           have h1 := hb n₀
           rw [← hybeq] at h1
           have h2 := congrArg (fun t => xor t (chi α n₀)) h1
-          simpa [twist, twist_invol] using h2.symm
+          simpa only [twist, Bool.bne_self_right] using h2.symm
         intro n heq
         have h1 := hb n
         rw [← heq, twist, twist_invol] at h1
@@ -759,7 +765,7 @@ private lemma exists_open_disjoint_range_phi (z : BoxSpace) (hrange : ¬ ∃ x :
               · rfl
               · exact absurd (hγ α h).symm (hne_all n)
             rw [← hγα, hzγ]
-            simp [δ, hd]
+            simp only [hd, Bool.not_true, δ]
         · have hdf : (z n).bit = false := by cases h : (z n).bit <;> simp_all
           simp only [H, hd, phi] at hHn
           have hle : seqLe (twist y n) (z n).seq := hHn.1
@@ -771,7 +777,7 @@ private lemma exists_open_disjoint_range_phi (z : BoxSpace) (hrange : ¬ ∃ x :
               · rfl
               · exact absurd (hγ α h) (hne_all n)
             rw [← hγα, hzγ]
-            simp [δ, hdf]
+            simp only [hdf, Bool.not_false, δ]
       have hδchi : δ = chi α ∨ δ = fun n => !(chi α n) := by
         cases b
         · right
@@ -904,16 +910,16 @@ private lemma club_inter_nonempty {C₁ C₂ : Set OmegaOne} (h₁ : IsClub C₁
   have ha_even : ∀ k : ℕ, a (2 * k) ∈ C₁ := by
     intro k
     cases k with
-    | zero => simpa [a] using hf_mem 0 ⊥
+    | zero => simpa only [mul_zero, Nat.rec_zero, Nat.zero_mod, ↓reduceIte, a] using hf_mem 0 ⊥
     | succ k =>
       have hmod : (2 * k + 1 + 1) % 2 = 0 := by omega
       have := hf_mem (2 * k + 1 + 1) (a (2 * k + 1))
-      simpa [a, hmod, Nat.mul_succ] using this
+      simpa only [Nat.mul_succ, hmod, ↓reduceIte, a] using this
   have ha_odd : ∀ k : ℕ, a (2 * k + 1) ∈ C₂ := by
     intro k
     have hmod : (2 * k + 1) % 2 ≠ 0 := by omega
     have := hf_mem (2 * k + 1) (a (2 * k))
-    simpa [a, hmod] using this
+    simpa only [Nat.mul_add_mod_self_left, Nat.mod_succ, one_ne_zero, ↓reduceIte] using this
   have hbdd : BddAbove (range a) := OmegaOne.bddAbove_of_countable (countable_range a)
   have hsup_eq : sSup (range fun k => a (2 * k)) = sSup (range fun k => a (2 * k + 1)) := by
     apply le_antisymm
@@ -970,7 +976,7 @@ private lemma exists_init_avoid_badSet (η₀ : OmegaOne) (s₀ : Seq) :
     if α < η₀ then s₀ α
     else @dite Bool (∃ n : ℕ, seqN n = α) (Classical.propDecidable _)
       (fun h => chi α h.choose) (fun _ => false)
-  have hs_init_eq : ∀ α < η₀, s_init α = s₀ α := fun α hα => by simp [s_init, hα]
+  have hs_init_eq : ∀ α < η₀, s_init α = s₀ α := fun α hα => by simp only [hα, ↓reduceIte, s_init]
   have hs_init_avoid : ∀ z ∈ cyl η_init s_init, z ∉ badSet := by
     rintro z hz ⟨n, hn⟩
     have hlt := hseqN_lt n
@@ -981,7 +987,7 @@ private lemma exists_init_avoid_badSet (η₀ : OmegaOne) (s₀ : Seq) :
     have hsval : s_init (seqN n) = chi (seqN n) n := by
       simp only [s_init, not_lt.2 (le_of_lt hgt), ↓reduceIte, hex, ↓reduceDIte, hchoose]
     have htw : twist z n (seqN n) = false := by
-      simp [twist, hzeq, hsval]
+      simp only [twist, hzeq, hsval, bne_self_eq_false]
     exact Bool.false_ne_true (htw.symm.trans (hn (seqN n)))
   exact ⟨η_init, hη₀_le_init, s_init, hs_init_eq, hs_init_avoid⟩
 
@@ -1110,7 +1116,7 @@ private lemma club_baire (b : Bool) (η₀ : OmegaOne) (s₀ : Seq)
     have hf_eq : f ξ = η_base := hf_eq_all ξ
     have hinit_le_base : η_init ≤ η_base := by
       by_cases hbot : ξ = ⊥
-      · simp [η_base, hbot]
+      · simp only [hbot, ↓reduceIte, Std.le_refl, η_base]
       · have hpos : ⊥ < ξ := bot_lt_iff_ne_bot.2 hbot
         simp only [η_base, hbot, ↓reduceIte]
         have hmem : g ⊥ ∈ {γ | ∃ ζ, ∃ _ : ζ < ξ, g ζ = γ} := ⟨⊥, hpos, rfl⟩
@@ -1137,7 +1143,7 @@ private lemma club_baire (b : Bool) (η₀ : OmegaOne) (s₀ : Seq)
     have hs_base_init : ∀ α < η_init, s_base α = s_init α := by
       intro α hα
       by_cases hbot : ξ = ⊥
-      · simp [s_base, hbot]
+      · simp only [hbot, ↓reduceIte, s_base]
       · have hpos : ⊥ < ξ := bot_lt_iff_ne_bot.2 hbot
         have hih := ih ⊥ hpos
         have hαg : α < g ⊥ := lt_of_lt_of_le hα
@@ -1146,7 +1152,7 @@ private lemma club_baire (b : Bool) (η₀ : OmegaOne) (s₀ : Seq)
     have ht_init : ∀ α < η_init, t α = s_init α := by
       intro α hα
       have hne : α ≠ η_base := ne_of_lt (lt_of_lt_of_le hα hinit_le_base)
-      simp [t, hne, hs_base_init α hα]
+      simp only [hne, ↓reduceIte, hs_base_init α hα, t]
     have ht_s0 : ∀ α < η₀, t α = s₀ α := fun α hα =>
       (ht_init α (lt_of_lt_of_le hα hη₀_le_init)).trans (hs_init_eq α hα)
     have hcond : η₀ ≤ Order.succ η_base ∧ (∀ α < η₀, t α = s₀ α) :=
@@ -1172,9 +1178,9 @@ private lemma club_baire (b : Bool) (η₀ : OmegaOne) (s₀ : Seq)
     · have hα_lt : α < η_base := lt_of_lt_of_le hα (hg_le_base ζ hζ)
       have hα_succ : α < Order.succ η_base := hα_lt.trans (Order.lt_succ _)
       rw [hs_agrees_t α hα_succ]
-      simp [t, ne_of_lt hα_lt, hs_base_coh ζ hζ α hα]
+      simp only [ne_of_lt hα_lt, ↓reduceIte, hs_base_coh ζ hζ α hα, t]
     · rw [hf_eq, hs_agrees_t η_base (Order.lt_succ η_base)]
-      simp [t]
+      simp only [↓reduceIte, t]
   -- Step 2: Assemble `z := ⋃_ξ s ξ` and verify all properties.
   have hf_strictMono : StrictMono f := fun ζ ξ hlt =>
     lt_of_lt_of_le (lt_of_lt_of_le (Order.lt_succ (f ζ)) (hinv ζ).2.1) ((hinv ξ).2.2.1 ζ hlt)
@@ -1312,7 +1318,7 @@ private lemma not_normal_boxTop : ¬ @NormalSpace BoxSpace boxTop := by
       if seqLe (twist x n) (twist y n) then twist y n else twist x n
     have hwU : (fun n => (⟨w n, true⟩ : LexL)) ∈ U := by
       have hspec := (hγA x hx).choose_spec
-      have hγx : (hγA x hx).choose = γA x := by simp [γA, hx]
+      have hγx : (hγA x hx).choose = γA x := by simp only [hx, ↓reduceDIte, γA]
       rw [hγx] at hspec
       apply hspec w
       intro n
@@ -1322,14 +1328,14 @@ private lemma not_normal_boxTop : ¬ @NormalSpace BoxSpace boxTop := by
         by_cases hle : seqLe (twist x n) (twist y n)
         · simp only [w, hle, ↓reduceIte]
           exact (twist_eq_iff y x n α).2 (hagree α hα').symm
-        · simp [w, hle]
+        · simp only [hle, ↓reduceIte, w]
       · by_cases hle : seqLe (twist x n) (twist y n)
-        · simp [w, hle]
+        · simp only [hle, ↓reduceIte, w]
         · simp only [w, hle, ↓reduceIte]
           exact Or.inl rfl
     have hwV : (fun n => (⟨w n, true⟩ : LexL)) ∈ V := by
       have hspec := (hγB y hy).choose_spec
-      have hγy : (hγB y hy).choose = γB y := by simp [γB, hy]
+      have hγy : (hγB y hy).choose = γB y := by simp only [hy, ↓reduceDIte, γB]
       rw [hγy] at hspec
       apply hspec w
       intro n
@@ -1337,7 +1343,7 @@ private lemma not_normal_boxTop : ¬ @NormalSpace BoxSpace boxTop := by
       · intro α hα
         have hα' : α < max (γA x) (γB y) := lt_of_lt_of_le hα (le_max_right _ _)
         by_cases hle : seqLe (twist x n) (twist y n)
-        · simp [w, hle]
+        · simp only [hle, ↓reduceIte, w]
         · simp only [w, hle, ↓reduceIte]
           exact (twist_eq_iff x y n α).2 (hagree α hα')
       · by_cases hle : seqLe (twist x n) (twist y n)
@@ -2100,7 +2106,7 @@ theorem disproved : ¬ PearlTopologyProceedings1.PearlNewClassicWatsonFiniteLatt
         rw [← e.symm_apply_apply q]; exact e.symm.monotone hsq'
       have hsbot : e.symm s ≤ M3.bot := hpq ▸ le_inf hsp hsq
       have hle' : s ≤ e M3.bot := by
-        have := e.monotone hsbot; simpa using this
+        have := e.monotone hsbot; simpa only [ge_iff_le, OrderIso.apply_symm_apply] using this
       exact hle'
     · exact le_inf (he_le .bot p (by cases p <;> rfl)) (he_le .bot q (by cases q <;> rfl))
   have hsup_eq : ∀ p q : M3, p ⊔ q = M3.top → (e p).val ⊔ (e q).val = τ₀ := by
@@ -2118,7 +2124,7 @@ theorem disproved : ¬ PearlTopologyProceedings1.PearlNewClassicWatsonFiniteLatt
         rw [← e.symm_apply_apply q]; exact e.symm.monotone hqs'
       have htop : M3.top ≤ e.symm s := hpq ▸ sup_le hps hqs
       have hle' : e M3.top ≤ s := by
-        have := e.monotone htop; simpa using this
+        have := e.monotone htop; simpa only [ge_iff_le, OrderIso.apply_symm_apply] using this
       exact hle'
   have hinf_ab : τa ⊓ τb ≤ τc := (hinf_eq .a .b rfl).symm ▸ hbot_c
   have hinf_bc : τb ⊓ τc ≤ τa := (hinf_eq .b .c rfl).symm ▸ hbot_a
@@ -2200,7 +2206,7 @@ theorem cube_injection [T35Space X] {f : B → K X} (hf : Continuous f) (hs : Su
     convert (upper hf hU).preimage
       (continuous_subtypeVal : Continuous (Subtype.val : S → B)) using 1
     ext a
-    simp [hq]
+    simp only [mem_preimage, preimage_ofPred_eq, hq, singleton_subset_iff, mem_ofPred_eq]
   have hsq : Surjective q := by
     intro x
     obtain ⟨a, ha⟩ := hs ⟨⟨{x}, isClosed_singleton, singleton_nonempty _⟩, isCompact_singleton⟩
@@ -2289,10 +2295,12 @@ def bits (t : B) : C := fun n ↦ (Equiv.boolProdNatEquivNat.symm (t n)).1
 def zip (a : B) (b : C) : B := fun n ↦ Equiv.boolProdNatEquivNat (b n, a n)
 
 theorem address_zip (a : B) (b : C) : address (zip a b) = a := by
-  funext n; simp [address, zip]
+  funext n; simp only [address, zip, Equiv.boolProdNatEquivNat_apply, uncurry_apply_pair,
+      Equiv.boolProdNatEquivNat_symm_apply, Nat.bodd_bit, Nat.div2_bit]
 
 theorem bits_zip (a : B) (b : C) : bits (zip a b) = b := by
-  funext n; simp [bits, zip]
+  funext n; simp only [bits, zip, Equiv.boolProdNatEquivNat_apply, uncurry_apply_pair,
+      Equiv.boolProdNatEquivNat_symm_apply, Nat.bodd_bit, Nat.div2_bit]
 
 theorem continuous_address : Continuous address :=
   continuous_pi fun n ↦ (continuous_of_discreteTopology (f := fun x : ℕ ↦
@@ -2600,7 +2608,7 @@ theorem ext_t2 [T2Space X] (hUo : ∀ i, IsOpen (U i)) (hcov : ∀ x, ∃ i, x �
       lift_disjoint U (Set.disjoint_left.2 fun z hz h => h (subset_closure hz))
         (fun h => h.1)⟩
     change (closure (⋃ j ∈ ({i} : Finset ι), U j))ᶜ ⊆ (closure (U i))ᶜ
-    simp
+    simp only [Finset.mem_singleton, iUnion_iUnion_eq_left, Std.le_refl]
   refine ⟨fun a b hab => ?_⟩
   match a, b, hab with
   | none, none, hab => exact (hab rfl).elim
@@ -2975,7 +2983,8 @@ theorem exists_compact_nhds_base {X : Type} [TopologicalSpace X] [RegularSpace X
     have hmem : ∀ F, RF F \ O ∈ 𝒰 := fun F =>
       Ultrafilter.of_le (⨅ F, f F) (mem_iInf_of_mem F (mem_principal_self _))
     obtain ⟨z, hzM, hz⟩ := key 𝒰 fun i n =>
-      mem_of_superset (hmem {(i, n)}) fun w hw => by simpa [RF] using hw.1
+      mem_of_superset (hmem {(i, n)}) fun w hw => by simpa only [Finset.mem_singleton,
+          iInter_iInter_eq_left, RF] using hw.1
     have h1 : O ∈ 𝒰 := hz (hO.mem_nhds (hMO hzM))
     have h2 : Oᶜ ∈ 𝒰 := mem_of_superset (hmem ∅) fun w hw => hw.2
     exact Ultrafilter.compl_notMem_iff.2 h1 h2
@@ -3061,7 +3070,7 @@ lemma loc_of_cont {J : Type} {P : (J → ℝ) → Prop} (φ : {f // P f} → ℝ
   obtain ⟨L, δ, hδ, hL⟩ := box_of_nhds _ hu
   refine ⟨L, fun w hw => ?_⟩
   have : w ∈ φ ⁻¹' Metric.ball (φ z) ε := hus (hL _ fun j hj => by simp [hw j hj, hδ])
-  simpa [Metric.mem_ball, Real.dist_eq] using this
+  simpa only [gt_iff_lt, mem_preimage, Metric.mem_ball, Real.dist_eq] using this
 
 lemma tests_countable {J : Type} {D : Set J} (hD : D.Countable) :
     {s : Finset (J × ℚ) | ∀ p ∈ s, p.1 ∈ D}.Countable := by
@@ -3168,7 +3177,7 @@ theorem not_normal {I : Type} (X1 X2 : Set I) (h1 : ¬ X1.Countable) (h2 : ¬ X2
     let T : Finset I := (M ∪ L).filter (fun j => j ∈ C ∧ x.val j = 1)
     let s : Finset (I × ℚ) := T.image (fun j => (j, (0 : ℚ)))
     have hsT : s.image Prod.fst = T := by
-      ext j; simp [s]
+      ext j; simp only [Finset.mem_image, exists_exists_and_eq_and, exists_eq_right, s]
     have hsC : ∀ p ∈ s, p.1 ∈ C := by
       intro p hp
       simp only [s, Finset.mem_image] at hp
@@ -3188,17 +3197,17 @@ theorem not_normal {I : Type} (X1 X2 : Set I) (h1 : ¬ X1.Countable) (h2 : ¬ X2
       by_cases hjC : j ∈ C
       · simp only [hjC, not_true_eq_false, ite_false, true_and]
         rcases h01 j with h | h <;> simp [h]
-      · simp [hjC]
+      · simp only [hjC, not_false_eq_true, ↓reduceIte, ne_eq]
     have e2 : |φ w - φ (d T)| < 1 / ((n : ℝ) + 1) := hKd w fun j hj => by
       have jC : j ∈ C := hKC hj
-      simp [w, wfun, d, jC]
+      simp only [ne_eq, jC, not_true_eq_false, and_false, ↓reduceIte, wfun, w, d]
     have e3 : |φ (d T) - φ z| < ε := hL (d T) fun j hj => by
       rw [hz j]
       simp only [d, dfun, T, Finset.mem_filter, Finset.mem_union, hj, or_true, true_and]
       by_cases hjC : j ∈ C
       · simp only [hjC, true_and, ite_true]
         rcases h01 j with h | h <;> simp [h]
-      · simp [hjC]
+      · simp only [hjC, ne_eq, false_and, ↓reduceIte]
     rw [abs_lt] at e1 e2 e3
     have : |φ x - φ z| < 3 * ε := by rw [abs_lt]; constructor <;> linarith
     linarith
@@ -3223,7 +3232,7 @@ theorem not_normal {I : Type} (X1 X2 : Set I) (h1 : ¬ X1.Countable) (h2 : ¬ X2
   let vNC : ZZ I := ⟨fun i => if i ∈ C then vN.val i else 0, cmem _ C hCc fun i hi => by simp [hi]⟩
   have hA : |φ vN - φ v| < 1/4 := hM vN fun j hj => by
     change (if j ∈ N then vfun j else 0) = vfun j
-    simp [N, hj]
+    simp only [Finset.mem_union, hj, true_or, ↓reduceIte, N]
   have hB : |φ vNC - φ u| < 1/4 := hL vNC fun j hj => by
     simp only [vNC, vN, u, N, Finset.mem_union, hj, or_true, ite_true]
   have hcl : φ vN = φ vNC := claim vN N (fun i hi => by simp [vN, hi])
@@ -3283,7 +3292,7 @@ theorem normal_SS (J : Type) : NormalSpace (SS J) := by
       · have := (continuous_apply (⟨j, hj⟩ : A)).continuousAt.eventually
           (Metric.ball_mem_nhds (a ⟨j, hj⟩) (half_pos hη))
         filter_upwards [this] with b hb h'
-        simpa [Metric.mem_ball, Real.dist_eq] using hb
+        simpa only [Real.dist_eq] using hb
       · exact Filter.Eventually.of_forall fun b h => absurd h hj
     obtain ⟨_, hbx, ⟨x, hxP, rfl⟩⟩ := mem_closure_iff_nhds.1 ha _ hnb
     let s : Finset (J × ℚ) := (L.filter (· ∈ A)).image (fun j => (j, q j))
@@ -3312,7 +3321,7 @@ theorem normal_SS (J : Type) : NormalSpace (SS J) := by
       constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
     · have hy0 : y.val j = 0 := by
         by_contra h; exact hjA (hysupp j h)
-      simp [hjA, hy0, hε]
+      simp only [ne_eq, hy0, hjA, ↓reduceDIte, sub_self, abs_zero, hε]
   have hFext := key F hF fun s n hs h => by
     obtain ⟨y, hy, hyb, hys⟩ := hWF s n h
     exact ⟨y, hy, hyb, fun j hj => hA s hs n (Or.inl (hys j hj))⟩
@@ -3339,11 +3348,11 @@ public theorem disproved : ¬ PearlL42FortissimoRestrictionCpHomeoSigmaProd := b
   have h1 : ¬ (Set.range (Sum.inl : ℝ → ℝ ⊕ ℝ)).Countable := by
     intro hc
     apply Cardinal.not_countable_real
-    simpa using hc.preimage Sum.inl_injective
+    simpa only [preimage_range] using hc.preimage Sum.inl_injective
   have h2 : ¬ (Set.range (Sum.inr : ℝ → ℝ ⊕ ℝ)).Countable := by
     intro hc
     apply Cardinal.not_countable_real
-    simpa using hc.preimage Sum.inr_injective
+    simpa only [preimage_range] using hc.preimage Sum.inr_injective
   have hd : Disjoint (Set.range (Sum.inl : ℝ → ℝ ⊕ ℝ)) (Set.range Sum.inr) := by
     rw [Set.disjoint_left]
     rintro _ ⟨a, rfl⟩ ⟨b, hb⟩
@@ -3420,7 +3429,7 @@ private theorem project_cont (n : ℕ) : Continuous (fun x : Matrix ↦ x n) := 
     · intro hx j
       by_cases h : j = n <;> simp [h, hx]
     · intro hx
-      simpa using hx n
+      simpa only [↓reduceIte] using hx n
 
 private def row (n : ℕ) (r : P) : P := fun k ↦
   if k < r (Nat.pair n 0) then r (Nat.pair n (k + 1)) else r (Nat.unpair k).1
@@ -3439,7 +3448,8 @@ private theorem row_injective (n : ℕ) : Function.Injective (row n) := by
   let b := max (r (Nat.pair n 0)) (s (Nat.pair n 0))
   have h₁ : r (Nat.pair n 0) ≤ Nat.pair j b := (le_max_left ..).trans (Nat.right_le_pair j b)
   have h₂ : s (Nat.pair n 0) ≤ Nat.pair j b := (le_max_right ..).trans (Nat.right_le_pair j b)
-  simpa [row, not_lt.mpr h₁, not_lt.mpr h₂] using congrFun h (Nat.pair j b)
+  simpa only [row, not_lt.mpr h₁, ↓reduceIte, Nat.unpair_pair,
+      not_lt.mpr h₂] using congrFun h (Nat.pair j b)
 
 private def sectionSet : Set Matrix := {x | ∀ n, x (n + 1) = row n (x 0)}
 
@@ -3483,10 +3493,10 @@ private theorem section_dense : Dense (proj '' sectionSet) := by
     | 0 => l n
     | k + 1 => x (n + 1) k
   let r : P := fun j ↦ data (Nat.unpair j).1 (Nat.unpair j).2
-  have hr (n k : ℕ) : r (Nat.pair n k) = data n k := by simp [r]
+  have hr (n k : ℕ) : r (Nat.pair n k) = data n k := by simp only [Nat.unpair_pair, r]
   have hrow (n : ℕ) : row n r ∈ U (n + 1) := by
     apply hl
-    exact PiNat.mem_cylinder_iff.mpr fun k hk ↦ by simp [row, hr, data, hk]
+    exact PiNat.mem_cylinder_iff.mpr fun k hk ↦ by simp only [row, hr, hk, ↓reduceIte, data]
   let a : Matrix := fun j ↦ Nat.casesOn j r (fun n ↦ row n r)
   let b : Matrix := fun j ↦ Nat.casesOn j (x 0) (fun n ↦ row n r)
   have hb : b ∈ proj ⁻¹' W := hsub fun n ↦ by cases n <;> first | exact hx 0 | apply hrow
@@ -3573,7 +3583,7 @@ theorem not_linearizable {m : ℕ} (i : ℤ_[2] → (Fin m → ℝ)) (hi : Conti
   have hpow : ∀ (n : ℕ) (x : ℤ_[2]), (L ^ n) (i x) = i (x + n) := by
     intro n
     induction n with
-    | zero => intro x; simp
+    | zero => intro x; simp only [pow_zero, one_apply_eq_self, CharP.cast_eq_zero, add_zero]
     | succ n ih =>
       intro x
       rw [pow_succ', mul_apply_eq_comp, ih, hL]
@@ -3593,14 +3603,14 @@ theorem not_linearizable {m : ℕ} (i : ℤ_[2] → (Fin m → ℝ)) (hi : Conti
     | mem w hw =>
       obtain ⟨x, rfl⟩ := hw
       rw [hL]; exact Submodule.subset_span (mem_range_self _)
-    | zero => simp
+    | zero => simp only [map_zero, zero_mem]
     | add u w _ _ hu hw => rw [map_add]; exact add_mem hu hw
     | smul c u _ hu => rw [map_smul]; exact Submodule.smul_mem _ c hu
   let A : V →ₗ[ℝ] V := L.restrict hmaps
   have hApow : ∀ (n : ℕ) (w : V), ((A ^ n) w : Fin m → ℝ) = (L ^ n) (w : Fin m → ℝ) := by
     intro n
     induction n with
-    | zero => intro w; simp
+    | zero => intro w; simp only [pow_zero, one_apply_eq_self]
     | succ n ih =>
       intro w
       rw [pow_succ', mul_apply_eq_comp, pow_succ', mul_apply_eq_comp, ← ih]
@@ -3608,7 +3618,7 @@ theorem not_linearizable {m : ℕ} (i : ℤ_[2] → (Fin m → ℝ)) (hi : Conti
   let toC : (V →ₗ[ℝ] V) → (V →L[ℝ] V) := fun g ↦ LinearMap.toContinuousLinearMap g
   have htoC_mul : ∀ g h : V →ₗ[ℝ] V, toC (g * h) = toC g * toC h := fun _ _ ↦ rfl
   have htoC_add : ∀ g h : V →ₗ[ℝ] V, toC (g + h) = toC g + toC h := fun _ _ ↦ by
-    simp [toC]
+    simp only [map_add, toC]
   let D : ℕ → V →ₗ[ℝ] V := fun j ↦ A ^ (2 ^ j) - 1
   let B : ℕ → V →L[ℝ] V := fun j ↦ toC (D j)
   -- The doubling identity `B (j + 1) = B j + B j + B j * B j`.
@@ -3649,7 +3659,7 @@ theorem not_linearizable {m : ℕ} (i : ℤ_[2] → (Fin m → ℝ)) (hi : Conti
     have hcont : Tendsto (fun j : ℕ ↦ i (x + 2 ^ j) - i x) atTop (𝓝 (i x - i x)) := by
       refine Tendsto.sub_const ?_ _
       refine (hi.tendsto x).comp ?_
-      simpa using (tendsto_const_nhds (x := x)).add h2pow
+      simpa only [add_zero] using (tendsto_const_nhds (x := x)).add h2pow
     rw [sub_self] at hcont
     have := hcont.norm
     simp only [norm_zero] at this
@@ -3657,7 +3667,7 @@ theorem not_linearizable {m : ℕ} (i : ℤ_[2] → (Fin m → ℝ)) (hi : Conti
     rw [← hBapply]; rfl
   let bas := Module.Basis.span hli
   have hbas : ∀ l, bas l = ⟨i (a l), hmemV (a l)⟩ := fun l ↦ by
-    simp [bas]
+    simp only [Module.Basis.span_apply, comp_apply, bas]
   set K := Fintype.card κ • ‖bas.equivFunL.toContinuousLinearMap‖ with hK
   have hBle : ∀ j, ‖B j‖ ≤ K * ∑ l, ‖B j (bas l)‖ := fun j ↦
     bas.opNorm_le (Finset.sum_nonneg fun l _ ↦ norm_nonneg _)
@@ -3674,7 +3684,7 @@ theorem not_linearizable {m : ℕ} (i : ℤ_[2] → (Fin m → ℝ)) (hi : Conti
   have hmono : ∀ n, ‖B k‖ ≤ ‖B (k + n)‖ := by
     intro n
     induction n with
-    | zero => simp
+    | zero => simp only [add_zero, Std.le_refl]
     | succ n ih => exact ih.trans (hgrow _ (hk _ (by omega)))
   have hBk : ‖B k‖ = 0 := by
     by_contra hne
@@ -3769,7 +3779,7 @@ private theorem height_ne (n : ℕ) : height n ≠ 0 := fun h ↦ by
 private theorem height_inj : Function.Injective height := by
   intro i j h
   have H := congrArg Subtype.val h
-  simpa [height, one_div] using H
+  simpa only [height, one_div, inv_inj, add_left_inj, Nat.cast_inj] using H
 
 /-- An asymptotic pseudo-orbit whose tails are dense gives an elevated generating
 sequence. The extension is obtained by inverting the first projection of its closed graph. -/
@@ -3963,7 +3973,8 @@ theorem mk_le_continuum_of_isCountablyDenseHomogeneous [T2Space X]
     · simp only [F, hx, hy, ↓reduceDIte, Sum.inr.injEq] at hxy
       exact eq_of_code_eq hD hx (hhom' x) (hhom' y) hxy
   calc #X ≤ #(D ⊕ (D → Option D)) := mk_le_of_injective hF
-    _ = #D + #(Option D) ^ #D := by simp
+    _ = #D + #(Option D) ^ #D := by simp only [mk_sum, lift_eq_id, id_eq, mk_pi, mk_option,
+        prod_const]
     _ ≤ ℵ₀ + ℵ₀ ^ ℵ₀ := by
         have hD0 : #D ≤ ℵ₀ := mk_le_aleph0
         have hO : #(Option D) ≤ ℵ₀ := mk_le_aleph0

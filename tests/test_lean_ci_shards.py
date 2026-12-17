@@ -425,3 +425,29 @@ def test_dynamic_silo_expansion_persists_across_rebalances(tmp_path: Path):
     assert p1["chosen_params"].get("silo_expanded") is True
     assert p1["silo"]["shard_id"] == silo_sid
     assert set(p1["shards"][silo_sid]["upload_modules"]) == silo_mods
+
+
+def test_merge_pre_and_post_lint_targets_partition(tmp_path: Path, capsys):
+    shards = _load_shards_module()
+    plan_path = tmp_path / "plan.json"
+    plan = {
+        "merge": {
+            "modules": ["TopologyByExample.OpenProblems.Solutions", "TopologyByExample"],
+            "lint_modules": [
+                "TopologyByExample.OpenProblems.Solutions",
+                "TopologyByExample.Theorems.Foo",
+                "TopologyByExample.Theorems.Bar",
+            ],
+        },
+        "shards": {},
+    }
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+
+    assert shards.main(["lint-targets", "--plan", str(plan_path), "--shard", "merge-pre"]) == 0
+    pre = set(capsys.readouterr().out.splitlines())
+    assert shards.main(["lint-targets", "--plan", str(plan_path), "--shard", "merge-post"]) == 0
+    post = set(capsys.readouterr().out.splitlines())
+    assert pre == {"TopologyByExample.Theorems.Foo", "TopologyByExample.Theorems.Bar"}
+    assert post == {"TopologyByExample.OpenProblems.Solutions"}
+    assert pre.isdisjoint(post)
+    assert pre | post == set(plan["merge"]["lint_modules"])

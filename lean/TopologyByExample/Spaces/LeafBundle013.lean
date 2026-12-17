@@ -94,8 +94,8 @@ private theorem empty : p.small ∅ := p.mono (empty_subset _) (p.rows 0)
 private theorem finite_union {f : ℕ → Set D} (hf : ∀ n, p.small (f n))
     {s : Set ℕ} (hs : s.Finite) : p.small (⋃ n ∈ s, f n) := by
   induction s, hs using Set.Finite.induction_on with
-  | empty => simpa using empty p
-  | insert h _ ih => simpa using p.union (hf _) ih
+  | empty => simpa only [mem_empty_iff_false, iUnion_of_empty, iUnion_empty] using empty p
+  | insert h _ ih => simpa only [mem_insert_iff, iUnion_iUnion_eq_or_left] using p.union (hf _) ih
 
 private theorem cover {F : Set (Set D)} (hc : F.Countable) :
     ∃ f : ℕ → Set D, F ⊆ range f ∧ ∀ n, f n ∈ F ∨ f n = ∅ := by
@@ -734,7 +734,7 @@ private theorem countablyGenerated_nhds (a : Ordinal.{0}) (ha : a.cof ≤ ℵ₀
   obtain ⟨s, hs, hm⟩ := Order.exists_cof_eq (Iio a)
   have : Countable s := by
     rw [← mk_le_aleph0_iff, hm, Ordinal.cof_Iio, ← lift_cof]
-    simpa using Cardinal.lift_le.mpr ha
+    simpa only [lift_cof, lift_aleph0, ge_iff_le] using Cardinal.lift_le.mpr ha
   have he : 𝓝 a = (⨅ c : s, 𝓟 (Ioi c.val.val)) ⊓ 𝓟 (Iic a) := by
     refine le_antisymm (le_inf (le_iInf fun c ↦ le_principal_iff.mpr
       (isOpen_Ioi.mem_nhds c.val.property))
@@ -1269,9 +1269,11 @@ private theorem embedding : IsEmbedding old := by
     let V := old '' U ∪ range extra
     have he : old ⁻¹' V = U := by
       ext x
-      simp [V]
+      simp only [preimage_union, mem_union, mem_preimage, mem_image, old.injEq, exists_eq_right,
+          mem_range, reduceCtorEq, exists_const, or_false, V]
     refine ⟨V, ⟨fun _ ↦ finite_of_extra ?_, he.symm ▸ hU⟩, he⟩
-    simp [V, preimage_compl]
+    simp only [compl_sup, preimage_inter, preimage_compl, preimage_range, compl_univ, empty_subset,
+        inf_of_le_right, finite_empty, V]
   rintro ⟨V, hV, rfl⟩
   exact hV.2
 
@@ -1519,7 +1521,8 @@ theorem singleton_component :
     refine ⟨?_, by simp⟩
     have he : base ⁻¹' ({point}ᶜ : Set (CofinitePoint (OpenExtension X))) = univ := by
       ext
-      simp
+      simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, reduceCtorEq,
+          not_false_eq_true, mem_univ]
     rw [he]
     exact isOpen_univ
   refine Subset.antisymm ?_ (singleton_subset_iff.mpr (mem_pathComponent_self _))
@@ -1839,7 +1842,7 @@ private theorem finite_parts {I : Type*} {A : Set (I → Prop)} (ha : ChainClose
   have step (s : Set I) (ih : ∀ i ∈ s, P (Iio i)) : P s := by
     intro F
     rcases s.eq_empty_or_nonempty with rfl | hs
-    · simpa using hfin F
+    · simpa only [mem_empty_iff_false, false_or] using hfin F
     have := hs.to_subtype
     let g (j : s) := fun i ↦ (i < j.val ∨ i ∈ insert j.val F) ∧ x i
     refine ha.mem (f := g) (fun j ↦ ih j.val j.property (insert j.val F)) ?_
@@ -1851,7 +1854,7 @@ private theorem finite_parts {I : Type*} {A : Set (I → Prop)} (ha : ChainClose
     · exact Eventually.of_forall fun _ ↦ ⟨.inr (Finset.mem_insert_of_mem hi), hx⟩
   have all (i : I) : P (Iio i) :=
     wellFounded_lt.induction i (fun j ih ↦ step _ fun k hk ↦ ih k hk)
-  simpa using step univ (fun i _ ↦ all i) ∅
+  simpa only [mem_univ, Finset.notMem_empty, or_false, true_and] using step univ (fun i _ ↦ all i) ∅
 
 /-- Every power of the Sierpiński space is pseudoradial. -/
 theorem pseudo_sierpinski_power (I : Type*) : Pseudo (I → Prop) := by
@@ -2070,7 +2073,7 @@ private theorem view_limit (k : ℕ) {U : Set Pseudocircle} (hu : a₀ ∈ U) :
   have ho : IsClosed D := hf.isClosed_biUnion fun _ _ ↦ closed _
   have hz : limit ∉ D := by simp [D, F, down]
   filter_upwards [ho.isOpen_compl.mem_nhds hz] with x hx
-  apply show view k x = a₀ → x ∈ view k ⁻¹' U from fun h ↦ by simpa [h] using hu
+  apply show view k x = a₀ → x ∈ view k ⁻¹' U from fun h ↦ by simpa only [mem_preimage, h] using hu
   cases x with
   | limit => rfl
   | vertex j =>
@@ -2211,7 +2214,9 @@ private theorem character : ∃ χ : FundamentalGroup Pseudocircle a₀ →* C�
   have hker : ⊤ ≤ χ.ker := generator ▸ (Subgroup.zpowers_le.mpr h)
   have he := hker (Subgroup.mem_top (e.symm (Multiplicative.ofAdd 1)))
   change χ (e.symm (Multiplicative.ofAdd 1)) = 1 at he
-  simp [χ] at he
+  simp only [MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_comp, AddMonoidHom.coe_toMultiplicative,
+      Int.coe_castAddHom, MonoidHom.coe_ofClass, comp_apply, MulEquiv.apply_symm_apply,
+      toAdd_ofAdd, Int.cast_one, ofAdd_eq_one, one_ne_zero, χ] at he
 
 private theorem finite_characters {G : Type} [Group G] (h : Group.FG G) :
     Finite (G →* C₂) := by
@@ -2362,7 +2367,7 @@ private theorem arrival_cont (k : ℕ) : Continuous (arrival k) := by
     apply hv
     rw [arrival]
     split
-    · simpa [arrival] using h
+    · simpa only [arrival, ↓reduceIte] using h
     next hs' =>
       have h1 : (N : ℝ) + 1 < s.val⁻¹ :=
         (lt_inv_comm₀ (hp s hs') (by positivity)).mp hs
@@ -2386,7 +2391,8 @@ private def approach (k : ℕ) : Path limit (vertex k) where
   toFun := arrival k
   continuous_toFun := arrival_cont k
   source' := by simp only [arrival, ↓reduceIte]
-  target' := by simp [arrival, walk]
+  target' := by simp only [arrival, one_ne_zero, ↓reduceIte, walk, Icc.coe_one, inv_one, sub_self,
+      Nat.floor_zero, CharP.cast_eq_zero, add_zero]
 
 private def loop (k : ℕ) : Path limit limit :=
   ((approach (k + 1)).trans (square k)).trans (approach (k + 1)).symm
@@ -2574,7 +2580,8 @@ private def patch (X : Type*) (b : Bool) : Set (TwoPoleExtension X) := {pole (!b
 
 private theorem open_patch (b : Bool) : IsOpen (patch X b) := by
   refine ⟨?_, by simp [patch]⟩
-  have he : base ⁻¹' patch X b = univ := by ext; simp [patch]
+  have he : base ⁻¹' patch X b = univ := by ext; simp only [patch, preimage_compl, mem_compl_iff,
+      mem_preimage, mem_singleton_iff, reduceCtorEq, not_false_eq_true, mem_univ]
   rw [he]
   exact isOpen_univ
 
@@ -2583,14 +2590,17 @@ private theorem cover : patch X false ∪ patch X true = univ := by
   ext x
   cases x with
   | pole b => cases b <;> simp [patch]
-  | base => simp [patch]
+  | base => simp only [patch, Bool.not_false, Bool.not_true, mem_union, mem_compl_iff,
+      mem_singleton_iff, reduceCtorEq, not_false_eq_true, or_self, mem_univ]
 
 omit [TopologicalSpace X] in
 private theorem overlap : patch X false ∩ patch X true = range base := by
   ext x
   cases x with
   | pole b => cases b <;> simp [patch]
-  | base => simp [patch]
+  | base => simp only [patch, Bool.not_false, Bool.not_true, mem_inter_iff, mem_compl_iff,
+      mem_singleton_iff, reduceCtorEq, not_false_eq_true, and_self, mem_range, base.injEq,
+      exists_eq]
 
 private theorem contractible_patch (b : Bool) : ContractibleSpace (patch X b) := by
   let p : patch X b := ⟨pole b, by cases b <;> simp [patch]⟩
@@ -2695,7 +2705,9 @@ theorem torsionFree (h : TorsionFreeHomologySpace (TwoPoleExtension X)) :
     have hm : k • e x = 0 := by rw [← map_nsmul, hx, map_zero]
     rw [map_zero]
     ext i
-    simpa [hk] using congrArg (fun v : ZerothHomotopy X →₀ ℤ ↦ v i) hm
+    simpa only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.coe_smul, Pi.smul_apply, Int.nsmul_eq_mul,
+        mul_eq_zero, Int.natCast_eq_zero, hk,
+        false_or] using congrArg (fun v : ZerothHomotopy X →₀ ℤ ↦ v i) hm
   | succ n =>
     let e := (shifted ℤ X (n + 1) (by omega)).some.symm
     apply e.injective

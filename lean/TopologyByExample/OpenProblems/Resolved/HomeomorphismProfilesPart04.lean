@@ -194,11 +194,11 @@ private def Edge (H : RegularGraphData) (x y : H.G) : Prop :=
   H.IsGen (x⁻¹ * y)
 
 private theorem edge_irrefl (H : RegularGraphData) (x : H.G) : ¬H.Edge x x := by
-  simpa [Edge] using H.one_not_gen
+  simpa only [Edge, inv_mul_cancel] using H.one_not_gen
 
 private theorem edge_symm (H : RegularGraphData) {x y : H.G} (h : H.Edge x y) : H.Edge y x := by
   have h1 := H.gen_inv _ h
-  simpa [Edge, mul_inv_rev] using h1
+  simpa only [Edge, mul_inv_rev, inv_inv] using h1
 
 private theorem edge_mul_left (H : RegularGraphData) (g x y : H.G) :
     H.Edge (g * x) (g * y) ↔ H.Edge x y := by
@@ -243,7 +243,7 @@ private def initState (H : RegularGraphData) : H.State :=
     one_mem := Finset.mem_singleton_self 1
     val_one := by simp only [↓reduceIte, Fin.isValue]
     val_outside := fun x hx ↦ by
-      have hne : x ≠ 1 := by simpa using hx
+      have hne : x ≠ 1 := by simpa only [ne_eq, Finset.mem_singleton] using hx
       simp only [hne, ↓reduceIte, Fin.isValue]
     val_reserved := fun x hx ↦ by
       have hne : x ≠ 1 := fun h ↦ H.one_not_reserved (h ▸ hx)
@@ -1270,7 +1270,7 @@ private theorem coarse_realizes : P.Realizes P.coarseTop := by
   intro U hU h0U
   obtain ⟨T, hT⟩ := hU 1 h0U
   filter_upwards [eventually_ge_atTop T] with S hTS
-  exact hT fun t ht ↦ by simpa [mul_one] using P.kill_sub i S t (hTS ht)
+  exact hT fun t ht ↦ by simpa only [mul_one] using P.kill_sub i S t (hTS ht)
 
 private theorem exists_thin_realizes :
     ∃ (τ : TopologicalSpace H.G) (_ : P.Realizes τ) (lX : Ultrafilter (Finset H.G)),
@@ -1340,7 +1340,7 @@ private theorem exists_thin_realizes :
     intro U hU h0U
     obtain ⟨T, hT⟩ := hU 1 h0U
     filter_upwards [eventually_ge_atTop T] with D hTD
-    exact hT fun t ht ↦ by simpa [mul_one] using P.kill_sub i D t (hTD ht)
+    exact hT fun t ht ↦ by simpa only [mul_one] using P.kill_sub i D t (hTD ht)
   have hfiner : ThinTopology.topology F ≤ P.coarseTop := fun _ hU ↦ ThinTopology.isOpen F hU
   have hmul : ∀ g : H.G, @Continuous H.G H.G (ThinTopology.topology F) (ThinTopology.topology F)
       (g * ·) := by
@@ -1605,7 +1605,7 @@ private theorem vmProd_thin_core_props {H : RegularGraphData} (P : H.Paint) :
     have : Countable ((VM × H.G) ≃ₜ (VM × H.G)) := hcnt.out
     have hinj : Injective (fun a : VM ↦ vmProdShift hR a 1) := fun a₁ a₂ h ↦ by
       have h0 := congrArg (fun f : (VM × H.G) ≃ₜ (VM × H.G) ↦ (f (0, 1)).1) h
-      simpa [vmProdShift_apply] using h0
+      simpa only [vmProdShift_apply, zero_add, mul_one] using h0
     have hcntVM : Countable VM := hinj.countable
     apply TopologyByExample.VanMill.uncountable_group
     refine ⟨?_⟩
@@ -1632,7 +1632,7 @@ private theorem vmProd_thin_abelian_iff {H : RegularGraphData} {P : H.Paint}
   · intro hab g₁ g₂
     have hc := congrArg (fun f : (VM × H.G) ≃ₜ (VM × H.G) ↦ (f (0, 1)).2)
       (hab.out (vmProdShift hR 0 g₂) (vmProdShift hR 0 g₁))
-    simpa [vmProdShift_apply] using hc
+    simpa only [Homeomorph.trans_apply, vmProdShift_apply, add_zero, mul_one] using hc
   · intro hcomm
     refine ⟨fun e₁ e₂ ↦ ?_⟩
     obtain ⟨a₁, g₁, h₁⟩ := vm_thin_homeo_split hR e₁
@@ -1667,7 +1667,7 @@ private theorem vmProd_thin_torsion_iff {H : RegularGraphData} {P : H.Paint}
     refine ⟨n, hpos, ?_⟩
     have h0 := congrArg Prod.snd (congrFun hn (0, 1))
     rw [hiter 0 g _ (vmProdShift_apply hR 0 g) n (0, 1)] at h0
-    simpa using h0
+    simpa only [mul_one, id_eq] using h0
   · intro htor
     refine ⟨fun e ↦ ?_⟩
     obtain ⟨a, g, hag⟩ := vm_thin_homeo_split hR e
@@ -1756,8 +1756,8 @@ private theorem int_aut_dichotomy (f : IntG ≃ IntG)
       induction n using Nat.strong_induction_on with
       | ind n ih =>
         match n with
-        | 0 => simpa using hf0
-        | 1 => simpa using h1s
+        | 0 => simpa only [CharP.cast_eq_zero, ofAdd_zero, mul_zero, toAdd_eq_zero] using hf0
+        | 1 => simpa only [Nat.cast_one, mul_one] using h1s
         | k + 2 =>
           have hk1 := ih (k + 1) (by omega)
           have hk0 := ih k (by omega)
@@ -1796,7 +1796,7 @@ private theorem int_aut_dichotomy (f : IntG ≃ IntG)
       | ind n ih =>
         match n with
         | 0 => simpa using hf0
-        | 1 => simpa using hneg1
+        | 1 => simpa only [Nat.cast_one, Int.reduceNeg, ofAdd_neg, mul_one] using hneg1
         | k + 2 =>
           have hk1 := ih (k + 1) (by omega)
           have hk0 := ih k (by omega)
@@ -1818,19 +1818,19 @@ private theorem int_aut_dichotomy (f : IntG ≃ IntG)
     obtain ⟨m, hm | hm⟩ := Int.eq_nat_or_neg (Multiplicative.toAdd x)
     · have hx : x = Multiplicative.ofAdd (m : ℤ) := Multiplicative.toAdd.injective (by
         simp [hm])
-      rw [hx]; simpa using hnat m
+      rw [hx]; simpa only [toAdd_ofAdd] using hnat m
     · have hx : x = Multiplicative.ofAdd (-(m : ℤ)) := Multiplicative.toAdd.injective (by
         simp [hm])
-      rw [hx]; simpa [mul_neg] using hneg m
+      rw [hx]; simpa only [ofAdd_neg, toAdd_inv, toAdd_ofAdd, mul_neg] using hneg m
   rcases hf1_or with h | h
   · left
     ext x
     have := hbranch 1 (Or.inl rfl) h x
-    simpa using this
+    simpa only [Equiv.refl_apply, EmbeddingLike.apply_eq_iff_eq, one_mul] using this
   · right
     intro x
     have := hbranch (-1) (Or.inr rfl) h x
-    simpa using this
+    simpa only [Int.reduceNeg, neg_mul, one_mul] using this
 
 private def intGraphData : RegularGraphData where
   G := IntG
@@ -1986,7 +1986,7 @@ private def intGraphData : RegularGraphData where
     · intro f hf
       rw [Finset.mem_singleton]
       apply Multiplicative.toAdd.injective
-      simpa using hf (Multiplicative.ofAdd B)
+      simpa only [ofAdd_neg, toAdd_inv, toAdd_ofAdd] using hf (Multiplicative.ofAdd B)
 
 
 /-- `TBE-OP-6203`: Noncompact nonmetrizable Hausdorff uniquely homogeneous space with uncountable
@@ -3026,7 +3026,7 @@ private theorem z3_aut_on_basis (f : Z3A ≃ Z3A)
     intro n c hc
     have hgen : z3IsGenA (f (z3e n c)) := by
       have h1 : z3IsGenA (z3e n c - 0) := by rw [sub_zero]; exact Or.inl ⟨n, c, hc, rfl⟩
-      simpa [h0] using (hE (z3e n c) 0).mp h1
+      simpa only [h0, sub_zero] using (hE (z3e n c) 0).mp h1
     have hbij : Set.BijOn f {u : Z3A | z3IsGenA u ∧ z3IsGenA (u - z3e n c)}
         {v : Z3A | z3IsGenA v ∧ z3IsGenA (v - f (z3e n c))} := by
       refine ⟨fun u ⟨h1, h2⟩ ↦ ⟨by simpa [h0] using (hE u 0).mp (by simpa using h1),
@@ -3403,7 +3403,7 @@ private def z3GraphData : RegularGraphData where
     rintro (⟨n, c, hc, h⟩ | ⟨i, j, c, hij, hc, h⟩)
     · exact z3e_ne_zero hc h.symm
     · exact z3_pair_ne_zero (treeAdj_ne hij) hc h.symm
-  gen_inv := fun g hg ↦ by simpa [toAdd_inv] using z3IsGenA_neg hg
+  gen_inv := fun g hg ↦ by simpa only [toAdd_inv] using z3IsGenA_neg hg
   gen_conj := fun g p ↦ by simp only [inv_mul_cancel_comm]
   connected := fun P hP x y ↦ by
     have h0 : ∀ v : Z3A, P (Multiplicative.ofAdd v) ↔ P 1 := by
@@ -3589,7 +3589,7 @@ private def z3GraphData : RegularGraphData where
     · intro f hf
       rw [Finset.mem_singleton]
       apply Multiplicative.toAdd.injective
-      simpa using hf (Multiplicative.ofAdd wA)
+      simpa only [ofAdd_neg, toAdd_inv, toAdd_ofAdd] using hf (Multiplicative.ofAdd wA)
 
 private theorem z3G_pow_three (g : Z3G) : g ^ 3 = 1 :=
   Multiplicative.toAdd.injective (by rw [toAdd_pow, toAdd_one]; exact z3_three_nsmul _)
@@ -3763,7 +3763,7 @@ private theorem s3z2_cn_single_card (n : ℕ) :
       have hneg2 : -(Multiplicative.toAdd q.2) = Multiplicative.toAdd q.2 := z2_neg_eq_self _
       have hq2' : z2IsGenA (Multiplicative.toAdd q.2 + z2e n) := by
         rcases hq2 with ⟨_, h⟩ | ⟨ht, _⟩
-        · simpa [toAdd_mul, toAdd_inv, hneg2] using h
+        · simpa only [Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, hneg2, toAdd_ofAdd] using h
         · simp [hq1_1, isTransp] at ht
       have hmem : Multiplicative.toAdd q.2 ∈
           ((treeNbrs n).image z2e ∪ (treeNbrs n).image (fun m ↦ z2e n + z2e m) : Finset Z2A) := by
@@ -3818,7 +3818,7 @@ private theorem s3z2_cn_single_card (n : ℕ) :
         rcases hq2 with ⟨h1, _⟩ | ⟨_, h2⟩
         · exfalso; have hinv : σ⁻¹ = σ := inv_eq_of_mul_eq_one_right ht.2
           exact ht.1 (by simpa [hq1_eq, hinv] using h1)
-        · simpa [toAdd_mul, toAdd_inv, hneg2] using h2
+        · simpa only [Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, hneg2, toAdd_ofAdd] using h2
       simp only [Finset.mem_insert, Finset.mem_singleton] at hqσ
       rcases hqσ with rfl | rfl | rfl
       · rcases hq2_cases with h | h | h
@@ -3971,7 +3971,7 @@ private theorem s3z2_cn_other_le_two {p : S3Z2G} (hp : s3z2IsGen p)
         rcases hq1 with ⟨hq1_1, hq1_2⟩ | ⟨htq, hq1_2⟩
         · have hq2' : z2IsGenA (Multiplicative.toAdd q.2 + (z2e i + z2e j)) := by
             rcases hq2 with ⟨_, h⟩ | ⟨ht2, _⟩
-            · simpa [toAdd_mul, toAdd_inv, hneg2, hij'] using h
+            · simpa only [Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, hneg2, hij'] using h
             · simp [hq1_1, hp1, isTransp] at ht2
           have hmem : Multiplicative.toAdd q.2 ∈ ({z2e i, z2e j} : Finset Z2A) := by
             rw [← Finset.mem_coe, ← z2_cn_pair hij]
@@ -4109,7 +4109,7 @@ private theorem s3z2_aut_classify (f : S3Z2G ≃ S3Z2G)
     have hgen : s3z2IsGen (g (1, Multiplicative.ofAdd (z2e n))) := by
       have := (hgE 1 (1, Multiplicative.ofAdd (z2e n))).mpr (by
         simp only [inv_one, one_mul]; exact Or.inl ⟨rfl, Or.inl ⟨n, rfl⟩⟩)
-      simpa [hg1] using this
+      simpa only [hg1, inv_one, one_mul] using this
     have hbij : Set.BijOn g
         {q : S3Z2G | s3z2IsGen q ∧ s3z2IsGen (q⁻¹ * (1, Multiplicative.ofAdd (z2e n)))}
         {r : S3Z2G | s3z2IsGen r ∧ s3z2IsGen (r⁻¹ * g (1, Multiplicative.ofAdd (z2e n)))} := by
@@ -4148,7 +4148,7 @@ private theorem s3z2_aut_classify (f : S3Z2G ≃ S3Z2G)
     have hgen : s3z2IsGen (g (σ, 1)) := by
       have := (hgE 1 (σ, 1)).mpr (by
         simp only [inv_one, one_mul]; exact Or.inr ⟨hσ, Or.inl rfl⟩)
-      simpa [hg1] using this
+      simpa only [hg1, inv_one, one_mul] using this
     have hbij : Set.BijOn g
         {q : S3Z2G | s3z2IsGen q ∧ s3z2IsGen (q⁻¹ * (σ, 1))}
         {r : S3Z2G | s3z2IsGen r ∧ s3z2IsGen (r⁻¹ * g (σ, 1))} := by
@@ -4218,7 +4218,7 @@ private theorem s3z2_aut_classify (f : S3Z2G ≃ S3Z2G)
         ext
         · simp only [Prod.mk_mul_mk, mul_one, Prod.fst_mul, ofAdd_add]
         · simp [z2e, add_comm]
-    simpa [ofAdd_toAdd] using hA (Multiplicative.toAdd v)
+    simpa only [ofAdd_toAdd] using hA (Multiplicative.toAdd v)
   have hs3_pres : ∀ σ : S3, (f (σ, 1)).2 = 1 := by
     have hstep_t : ∀ (σ τ : S3), isTransp τ → (f (σ, 1)).2 = 1 → (f (σ * τ, 1)).2 = 1 := by
       intro σ τ hτ hσ2
@@ -4490,7 +4490,7 @@ private def s3z2GraphData : RegularGraphData where
             left; refine ⟨by simp, Or.inl ⟨n, ?_⟩⟩
             simp [z2e]
           exact (hP _ _ he).symm.trans ih
-      simpa [ofAdd_toAdd] using hA (Multiplicative.toAdd v)
+      simpa only [ofAdd_toAdd] using hA (Multiplicative.toAdd v)
     have hs3 : ∀ σ : S3, P (σ, 1) ↔ P (1, 1) := by
       intro σ
       obtain ⟨l, hl, rfl⟩ := s3_gen_by_transp σ
@@ -4613,7 +4613,7 @@ private def s3z2GraphData : RegularGraphData where
       have h2 : Multiplicative.ofAdd wA = t.2 * Multiplicative.ofAdd wA := congrArg Prod.snd hvt
       refine ⟨fun ht1 ↦ hσ₀ (by rw [h1, ht1, one_mul]), ?_⟩
       have h3 := congrArg (· * (Multiplicative.ofAdd wA)⁻¹) h2
-      simpa using h3.symm
+      simpa only [mul_inv_cancel_right, mul_inv_cancel] using h3.symm
     · intro f hf
       rw [Finset.mem_singleton]
       exact hf σ₀ (Multiplicative.ofAdd wA)
@@ -4851,7 +4851,7 @@ private theorem s3Int_aut_preserves_types (g : S3IntG ≃ S3IntG)
     have hgen : s3IntIsGen (g (1, Multiplicative.ofAdd s)) := by
       have := (hgE 1 (1, Multiplicative.ofAdd s)).mpr (by
         simp only [inv_one, one_mul]; exact Or.inl ⟨rfl, hs⟩)
-      simpa [hg1] using this
+      simpa only [hg1, inv_one, one_mul] using this
     have hcard := hbij_gen (1, Multiplicative.ofAdd s)
     rw [s3Int_cn_zstep_card s hs] at hcard
     rcases hgen with ⟨h1, h2 | h2⟩ | ⟨ht, h2 | h2 | h2⟩
@@ -4877,7 +4877,7 @@ private theorem s3Int_aut_preserves_types (g : S3IntG ≃ S3IntG)
     have hgen : s3IntIsGen (g (σ, 1)) := by
       have := (hgE 1 (σ, 1)).mpr (by
         simp only [inv_one, one_mul]; exact Or.inr ⟨hσ, Or.inl rfl⟩)
-      simpa [hg1] using this
+      simpa only [hg1, inv_one, one_mul] using this
     have hcard := hbij_gen (σ, 1)
     rw [s3Int_cn_transp_card hσ] at hcard
     rcases hgen with ⟨h1, h2 | h2⟩ | ⟨ht, h2 | h2 | h2⟩
@@ -4924,8 +4924,8 @@ private theorem int_inj_step_linear (gZ : IntG → IntG) (hgZ_inj : Injective gZ
       induction n using Nat.strong_induction_on with
       | ind n ih =>
         match n with
-        | 0 => simpa using hgZ0
-        | 1 => simpa using h1s
+        | 0 => simpa only [CharP.cast_eq_zero, ofAdd_zero, mul_zero, toAdd_eq_zero] using hgZ0
+        | 1 => simpa only [Nat.cast_one, mul_one] using h1s
         | k + 2 =>
           have hk1 := ih (k + 1) (by omega)
           have hk0 := ih k (by omega)
@@ -4957,7 +4957,7 @@ private theorem int_inj_step_linear (gZ : IntG → IntG) (hgZ_inj : Injective gZ
       | ind n ih =>
         match n with
         | 0 => simpa using hgZ0
-        | 1 => simpa using hneg1
+        | 1 => simpa only [Nat.cast_one, Int.reduceNeg, ofAdd_neg, mul_one] using hneg1
         | k + 2 =>
           have hk1 := ih (k + 1) (by omega)
           have hk0 := ih k (by omega)
@@ -4976,10 +4976,10 @@ private theorem int_inj_step_linear (gZ : IntG → IntG) (hgZ_inj : Injective gZ
     intro z
     obtain ⟨m, hm | hm⟩ := Int.eq_nat_or_neg (Multiplicative.toAdd z)
     · have hz : z = Multiplicative.ofAdd (m : ℤ) := Multiplicative.toAdd.injective (by simp [hm])
-      rw [hz]; simpa using hnat m
+      rw [hz]; simpa only [toAdd_ofAdd] using hnat m
     · have hz : z = Multiplicative.ofAdd (-(m : ℤ)) :=
         Multiplicative.toAdd.injective (by simp [hm])
-      rw [hz]; simpa [mul_neg] using hneg m
+      rw [hz]; simpa only [ofAdd_neg, toAdd_inv, toAdd_ofAdd, mul_neg] using hneg m
   rcases hgZ1 with h | h
   · exact ⟨1, Or.inl rfl, hbranch 1 (Or.inl rfl) h⟩
   · exact ⟨-1, Or.inr rfl, hbranch (-1) (Or.inr rfl) h⟩
@@ -5046,7 +5046,7 @@ private theorem s3Int_aut_classify (f : S3IntG ≃ S3IntG)
         · exact hpos k
         · exact hneg k
       intro z
-      simpa [ofAdd_toAdd] using hstep (Multiplicative.toAdd z)
+      simpa only [ofAdd_toAdd] using hstep (Multiplicative.toAdd z)
     let gZ : IntG → IntG := fun z ↦ (f (σ, 1)).2⁻¹ * (f (σ, z)).2
     have hgZ_inj : Injective gZ := fun z₁ z₂ h ↦ by
       have h2 : (f (σ, z₁)).2 = (f (σ, z₂)).2 := mul_left_cancel h
@@ -5302,7 +5302,7 @@ private def s3IntGraphData : RegularGraphData where
       obtain ⟨rfl, hs⟩ := hnot
       have hst : s = true := by cases s <;> simp_all
       apply hne
-      exact Equiv.ext fun ⟨σ, z⟩ ↦ by simpa [hst] using hα σ z
+      exact Equiv.ext fun ⟨σ, z⟩ ↦ by simpa only [Equiv.refl_apply, hst, ↓reduceIte] using hα σ z
     exact ⟨⟨(α, s), hα1, hor⟩, hα⟩
   kill_step := fun k D T ↦ by
     let B : ℤ := (((D.sup fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) : ℕ) : ℤ) +

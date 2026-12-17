@@ -43,7 +43,7 @@ def affineSimplexFun {m n : ℕ} (w : Fin (n + 1) → StdSimplex ℝ (Fin (m + 1
       rw [Finsupp.sum_smul_index' (by simp)]
       simp only [smul_eq_mul]
       rw [← Finsupp.mul_sum, (w i).total, mul_one]
-    simp [hterm]
+    simp only [hterm, StdSimplex.total_of_fintype]
 
 /-- The affine `n`-simplex `Δ^n → Δ^m` sending vertex `i` to `w i`. -/
 def affineSimplex {m n : ℕ} (w : Fin (n + 1) → StdSimplex ℝ (Fin (m + 1))) :
@@ -55,7 +55,8 @@ def affineSimplex {m n : ℕ} (w : Fin (n + 1) → StdSimplex ℝ (Fin (m + 1)))
     have hfun : ∀ t : StdSimplex ℝ (Fin (n + 1)),
         (affineSimplexFun w t).weights j = ∑ i : Fin (n + 1), t.weights i * (w i).weights j := by
       intro t
-      simp [affineSimplexFun]
+      simp only [affineSimplexFun, Finsupp.coe_finsetSum, Finsupp.coe_smul, Finset.sum_apply,
+          Pi.smul_apply, smul_eq_mul]
     simp only [Function.comp_def, hfun]
     have hterm : ∀ i : Fin (n + 1),
         Continuous (fun t : StdSimplex ℝ (Fin (n + 1)) ↦ t.weights i * (w i).weights j) :=
@@ -67,7 +68,8 @@ def affineSimplex {m n : ℕ} (w : Fin (n + 1) → StdSimplex ℝ (Fin (m + 1)))
 theorem affineSimplex_weights_apply {m n : ℕ} (w : Fin (n + 1) → StdSimplex ℝ (Fin (m + 1)))
     (t : StdSimplex ℝ (Fin (n + 1))) (j : Fin (m + 1)) :
     (affineSimplex w t).weights j = ∑ i : Fin (n + 1), t.weights i * (w i).weights j := by
-  simp [affineSimplex, affineSimplexFun]
+  simp only [affineSimplex, ContinuousMap.coe_mk, affineSimplexFun, Finsupp.coe_finsetSum,
+      Finsupp.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
 
 /-- Evaluating `affineSimplex w` at the `i`-th vertex gives `w i`. -/
 @[simp]
@@ -76,7 +78,8 @@ theorem affineSimplex_single {m n : ℕ} (w : Fin (n + 1) → StdSimplex ℝ (Fi
     affineSimplex w (.single k) = w k := by
   ext j
   rw [affineSimplex_weights_apply]
-  simp [StdSimplex.single, Finsupp.single_apply]
+  simp only [StdSimplex.single, Finsupp.single_apply, ite_mul, one_mul, zero_mul,
+      Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
 
 /-- The affine simplex spanned by the standard vertices of `Δ^n` is the identity map. -/
 @[simp]
@@ -85,7 +88,8 @@ theorem affineSimplex_stdVertex (n : ℕ) :
       ContinuousMap.id _ := by
   ext t j
   rw [affineSimplex_weights_apply]
-  simp [StdSimplex.single, Finsupp.single_apply]
+  simp only [StdSimplex.single, Finsupp.single_apply, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, ContinuousMap.id_apply]
 
 /-- Precomposing an affine simplex with `stdFaceMap i` restricts its vertices via `i.succAbove`. -/
 theorem affineSimplex_comp_stdFaceMap {m n : ℕ} (w : Fin (n + 2) → StdSimplex ℝ (Fin (m + 1)))
@@ -96,7 +100,7 @@ theorem affineSimplex_comp_stdFaceMap {m n : ℕ} (w : Fin (n + 2) → StdSimple
   simp_rw [weights_stdFaceMap_apply, Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
-  simp [ite_mul]
+  simp only [ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
 
 /-- Composition of two affine simplices is the affine simplex on the image vertices. -/
 theorem affineSimplex_comp_affineSimplex {m n p : ℕ}
@@ -122,7 +126,7 @@ theorem barycenterOf_weights_apply {m n : ℕ} (w : Fin (n + 1) → StdSimplex �
   rw [barycenterOf, affineSimplex_weights_apply, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [StdSimplex.weights_barycenter_apply]
-  simp
+  simp only [Fintype.card_fin, Nat.cast_add, Nat.cast_one]
 
 /-- Affine maps commute with taking barycenters. -/
 theorem affineSimplex_barycenterOf {m n p : ℕ}
@@ -256,13 +260,18 @@ def affineAug (R : Type) [CommRing R] (m : ℕ) : AffineChain R m 0 →ₗ[R] R 
 theorem affineAug_single (R : Type) [CommRing R] (m : ℕ)
     (w : Fin 1 → StdSimplex ℝ (Fin (m + 1))) (r : R) :
     affineAug R m (Finsupp.single w r) = r := by
-  simp [affineAug]
+  simp only [affineAug, Nat.reduceAdd, Finsupp.coe_lsum, LinearMap.id_coe, id_eq,
+      Finsupp.sum_single_index]
 
 /-- The augmentation `affineAug` vanishes on `1`-boundaries. -/
 theorem affineAug_comp_affineBoundary (R : Type) [CommRing R] (m : ℕ) :
     (affineAug R m).comp (affineBoundary R m 0) = 0 := by
   refine Finsupp.lhom_ext' fun w ↦ LinearMap.ext fun r ↦ ?_
-  simp [affineBoundary_single, Fin.sum_univ_two]
+  simp only [Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
+      affineBoundary_single, Finsupp.smul_single, smul_eq_mul, Fin.sum_univ_two, Fin.isValue,
+      Fin.succAbove_zero, Fin.coe_ofNat_eq_mod, Nat.zero_mod, pow_zero, one_mul, Nat.mod_succ,
+      pow_one, neg_mul, Finsupp.single_neg, map_add, affineAug_single, map_neg, add_neg_cancel,
+      LinearMap.zero_comp, LinearMap.zero_apply]
 
 /-- Boundary of a cone over an affine `0`-chain. -/
 theorem affineBoundary_zero_coneAff (R : Type) [CommRing R] (m : ℕ)
@@ -293,13 +302,14 @@ theorem affineBoundary_succ_coneAff (R : Type) [CommRing R] (m : ℕ)
   simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_succ, pow_succ, mul_neg_one, neg_smul,
     Finset.sum_neg_distrib, map_smul, coneAff_single, ← sub_eq_add_neg]
   have h0 : Fin.cons b w ∘ (0 : Fin (n + 3)).succAbove = w := by
-    funext i; simp
+    funext i; simp only [Fin.succAbove_zero, Function.comp_apply, Fin.cons_succ]
   have hs : ∀ j : Fin (n + 2),
       Fin.cons b w ∘ j.succ.succAbove = Fin.cons b (w ∘ j.succAbove) := by
     intro j
     funext i
     refine Fin.cases ?_ ?_ i
-    · simp
+    · simp only [Function.comp_apply, ne_eq, Fin.succ_ne_zero, not_false_eq_true,
+        Fin.succAbove_ne_zero_zero, Fin.cons_zero]
     · intro k
       simp only [Function.comp_apply, Fin.cons_succ]
       have hsub : j.succ.succAbove k.succ = (j.succAbove k).succ := by
@@ -350,7 +360,9 @@ theorem sdAff_succ_single (R : Type) [CommRing R] (m n : ℕ)
     sdAff R m (n + 1) (Finsupp.single w r) =
       r • coneAff R m (barycenterOf w) n
         (sdAff R m n (affineBoundary R m n (Finsupp.single w 1))) := by
-  simp [sdAff]
+  simp only [sdAff, affineBoundary_single, Finsupp.smul_single, smul_eq_mul, mul_one, map_sum,
+      Finsupp.coe_lsum, LinearMap.coe_smulRight, LinearMap.id_coe, id_eq, zero_smul,
+      Finsupp.sum_single_index]
 
 /-- Barycentric subdivision on affine chains is a chain map. -/
 theorem affineBoundary_comp_sdAff (R : Type) [CommRing R] (m : ℕ) (n : ℕ) :
@@ -384,7 +396,7 @@ theorem pushAff_comp_sdAff (R : Type) [CommRing R] {m p : ℕ}
     (pushAff R u n).comp (sdAff R m n) = (sdAff R p n).comp (pushAff R u n) := by
   induction n with
   | zero =>
-      simp [sdAff]
+      simp only [Nat.reduceAdd, sdAff, LinearMap.comp_id, LinearMap.id_comp]
   | succ n ih =>
       refine Finsupp.lhom_ext' fun w ↦ LinearMap.ext fun r ↦ ?_
       simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, sdAff_succ_single, pushAff_single,
@@ -417,7 +429,9 @@ theorem homotopyAff_succ_single (R : Type) [CommRing R] (m n : ℕ)
       r • coneAff R m (barycenterOf w) (n + 1)
         (Finsupp.single w 1 - sdAff R m (n + 1) (Finsupp.single w 1) -
           homotopyAff R m n (affineBoundary R m n (Finsupp.single w 1))) := by
-  simp [homotopyAff]
+  simp only [homotopyAff, affineBoundary_single, Finsupp.smul_single, smul_eq_mul, mul_one,
+      map_sum, map_sub, coneAff_single, Finsupp.coe_lsum, LinearMap.coe_smulRight,
+      LinearMap.id_coe, id_eq, zero_smul, Finsupp.sum_single_index]
 
 /-- Chain homotopy identity `∂_L T_aff + T_aff ∂_L = id - sdAff` on affine chains. -/
 theorem homotopyAff_identity (R : Type) [CommRing R] (m : ℕ) (n : ℕ) :
@@ -459,7 +473,8 @@ theorem homotopyAff_identity (R : Type) [CommRing R] (m : ℕ) (n : ℕ) :
         rw [hdd, map_zero, add_zero] at hih
         rw [hsd, hih, sub_self]
       rw [hinner, map_zero, sub_zero, smul_sub, smul_sub]
-      have hr1 : r • Finsupp.single w (1 : R) = Finsupp.single w r := by simp
+      have hr1 : r • Finsupp.single w (1 : R) = Finsupp.single w r := by simp only [
+          Finsupp.smul_single, smul_eq_mul, mul_one]
       rw [← map_smul, ← map_smul, ← map_smul, hr1]
       abel
 
@@ -470,7 +485,7 @@ theorem pushAff_comp_homotopyAff (R : Type) [CommRing R] {m p : ℕ}
       (homotopyAff R p n).comp (pushAff R u n) := by
   induction n with
   | zero =>
-      simp [homotopyAff]
+      simp only [Nat.reduceAdd, homotopyAff, LinearMap.comp_zero, LinearMap.zero_comp]
   | succ n ih =>
       refine Finsupp.lhom_ext' fun w ↦ LinearMap.ext fun r ↦ ?_
       simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, homotopyAff_succ_single,
@@ -580,7 +595,8 @@ theorem simplexDist_barycenterOf_le {m n : ℕ} {w : Fin (n + 1) → StdSimplex 
         (n + 1 : ℝ)⁻¹ *
           ∑ j ∈ Finset.univ.erase i, ((w j).weights k - (w i).weights k) := by
       have hcard : (∑ _ : Fin (n + 1), (w i).weights k) = (n + 1 : ℝ) * (w i).weights k := by
-        simp
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+            Nat.cast_add, Nat.cast_one]
       have hsum_sub :
           (∑ j : Fin (n + 1), (w j).weights k) - (n + 1 : ℝ) * (w i).weights k =
           ∑ j ∈ Finset.univ.erase i, ((w j).weights k - (w i).weights k) := by
@@ -644,7 +660,8 @@ theorem sdAff_support_props (R : Type) [CommRing R] (m : ℕ) (n : ℕ) :
       subst hwu
       refine ⟨fun a ↦ ⟨.single a, affineSimplex_single w a⟩, fun d _ _ i j ↦ ?_⟩
       fin_cases i; fin_cases j
-      simp [simplexDist]
+      simp only [simplexDist, Nat.reduceAdd, Fin.zero_eta, Fin.isValue, dist_self,
+          CharP.cast_eq_zero, zero_add, div_one, zero_mul, Std.le_refl]
   | succ n ih =>
       intro w u hu
       classical
@@ -676,11 +693,13 @@ theorem sdAff_support_props (R : Type) [CommRing R] (m : ℕ) (n : ℕ) :
         · simp only [Fin.cons_zero, simplexDist, dist_self]
           positivity
         · intro j'
-          simpa using simplexDist_barycenterOf_le hd hw (hface_hull (u' j') (ih'.1 j'))
+          simpa only [Fin.cons_zero, Fin.cons_succ, Nat.cast_add, Nat.cast_one,
+              ge_iff_le] using simplexDist_barycenterOf_le hd hw (hface_hull (u' j') (ih'.1 j'))
         · intro i'
           have hsymm : simplexDist (u' i') (barycenterOf w) =
               simplexDist (barycenterOf w) (u' i') := dist_comm _ _
-          simpa [hsymm] using simplexDist_barycenterOf_le hd hw (hface_hull (u' i') (ih'.1 i'))
+          simpa only [Fin.cons_succ, Fin.cons_zero, hsymm, Nat.cast_add, Nat.cast_one,
+              ge_iff_le] using simplexDist_barycenterOf_le hd hw (hface_hull (u' i') (ih'.1 i'))
         · intro i' j'
           simpa using (ih'.2 d hd hface_mesh _ _).trans
             (mul_le_mul_of_nonneg_right hfrac hd)
@@ -698,7 +717,7 @@ theorem sdAff_pow_support_mesh (R : Type) [CommRing R] (m n : ℕ) (k : ℕ) :
         by_contra hne
         exact Finsupp.mem_support_iff.mp hu (Finsupp.single_eq_of_ne (Ne.symm hne))
       subst hwu
-      simpa using hw
+      simpa only [pow_zero, one_mul] using hw
   | succ k ih =>
       intro w u hu d hd hw
       rw [pow_succ', mul_apply_eq_comp] at hu
@@ -708,7 +727,7 @@ theorem sdAff_pow_support_mesh (R : Type) [CommRing R] (m n : ℕ) (k : ℕ) :
         conv_lhs => rw [← Finsupp.sum_single (((sdAff R m n) ^ k) (Finsupp.single w 1))]
         rw [Finsupp.sum]
         refine Finset.sum_congr rfl fun v _ ↦ ?_
-        simp
+        simp only [Finsupp.smul_single, smul_eq_mul, mul_one]
       rw [hexp, map_sum] at hu
       obtain ⟨v, hv, hvu⟩ := mem_support_finset_sum hu
       rw [map_smul] at hvu
@@ -738,13 +757,17 @@ theorem sdSingular_single (R : Type) [CommRing R] (X : Type u) [TopologicalSpace
     sdSingular R X n (Finsupp.single s r) =
       r • concreteMapChain R s n
         (evalAffine R n n (sdAff R n n (Finsupp.single StdSimplex.single 1))) := by
-  simp [sdSingular]
+  simp only [sdSingular, Finsupp.coe_lsum, LinearMap.coe_smulRight, LinearMap.id_coe, id_eq,
+      zero_smul, Finsupp.sum_single_index]
 
 /-- In degree `0`, `sdSingular` is the identity map. -/
 theorem sdSingular_zero (R : Type) [CommRing R] (X : Type u) [TopologicalSpace X] :
     sdSingular R X 0 = LinearMap.id := by
   refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext fun r ↦ ?_
-  simp [sdSingular_single]
+  simp only [Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
+      sdSingular_single, sdAff_zero, LinearMap.id_coe, id_eq, evalAffine_single,
+      affineSimplex_stdVertex, concreteMapChain_single, ContinuousMap.comp_id, Finsupp.smul_single,
+      smul_eq_mul, mul_one, LinearMap.id_comp]
 
 /-- Naturality of `sdSingular` with respect to continuous maps. -/
 theorem concreteMapChain_comp_sdSingular (R : Type) [CommRing R] {X Y : Type u}
@@ -774,7 +797,7 @@ theorem concreteBoundary_comp_sdSingular (R : Type) [CommRing R] (X : Type u)
   have hface : (StdSimplex.single : Fin (n + 2) → _) ∘ i.succAbove =
       fun j ↦
         affineSimplex (fun k ↦ StdSimplex.single (i.succAbove k)) (StdSimplex.single j) := by
-    funext j; simp
+    funext j; simp only [Function.comp_apply, affineSimplex_single]
   have haff_face :
       affineSimplex (fun k : Fin (n + 1) ↦ StdSimplex.single (R := ℝ) (i.succAbove k)) =
       stdFaceMap i := by
@@ -813,13 +836,16 @@ theorem homotopySingular_single (R : Type) [CommRing R] (X : Type u) [Topologica
     homotopySingular R X n (Finsupp.single s r) =
       r • concreteMapChain R s (n + 1)
         (evalAffine R n (n + 1) (homotopyAff R n n (Finsupp.single StdSimplex.single 1))) := by
-  simp [homotopySingular]
+  simp only [homotopySingular, Finsupp.coe_lsum, LinearMap.coe_smulRight, LinearMap.id_coe, id_eq,
+      zero_smul, Finsupp.sum_single_index]
 
 /-- In degree `0`, `homotopySingular` is the zero map. -/
 theorem homotopySingular_zero (R : Type) [CommRing R] (X : Type u) [TopologicalSpace X] :
     homotopySingular R X 0 = 0 := by
   refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext fun r ↦ ?_
-  simp [homotopySingular_single, homotopyAff]
+  simp only [Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
+      homotopySingular_single, homotopyAff, LinearMap.zero_apply, map_zero, smul_zero,
+      LinearMap.zero_comp]
 
 /-- Chain homotopy identity `∂ T + T ∂ = id - sd` on concrete singular chains. -/
 theorem homotopySingular_identity (R : Type) [CommRing R] (X : Type u) [TopologicalSpace X]
@@ -849,7 +875,7 @@ theorem homotopySingular_identity (R : Type) [CommRing R] (X : Type u) [Topologi
     have hface : (StdSimplex.single : Fin (n + 2) → _) ∘ i.succAbove =
         fun j ↦
           affineSimplex (fun k ↦ StdSimplex.single (i.succAbove k)) (StdSimplex.single j) := by
-      funext j; simp
+      funext j; simp only [Function.comp_apply, affineSimplex_single]
     have haff_face :
         affineSimplex (fun k : Fin (n + 1) ↦ StdSimplex.single (R := ℝ) (i.succAbove k)) =
         stdFaceMap i := by
@@ -997,7 +1023,7 @@ theorem sdSingular_pow_single (R : Type) [CommRing R] (X : Type u) [TopologicalS
         (Finsupp.single StdSimplex.single 1)
       simp only [LinearMap.comp_apply, pushAff_single] at hpush
       have hw : (fun i ↦ affineSimplex w (StdSimplex.single i)) = w := by
-        funext i; simp
+        funext i; simp only [affineSimplex_single]
       rw [hw] at hpush
       rw [show Finsupp.single w r = r • Finsupp.single w (1 : R) by simp, map_smul, map_smul,
         map_smul, ← hpush]
@@ -1103,10 +1129,10 @@ theorem exists_sdSingular_pow_small_single (R : Type) [CommRing R] {X : Type u} 
     rcases hx with hxU | hxV
     · refine ⟨true, ?_⟩
       have : x ∈ emb ⁻¹' AU := by rw [hAU_eq]; exact hxU
-      simpa using this
+      simpa only [↓reduceIte, mem_preimage] using this
     · refine ⟨false, ?_⟩
       have : x ∈ emb ⁻¹' AV := by rw [hAV_eq]; exact hxV
-      simpa using this
+      simpa only [Bool.false_eq_true, ↓reduceIte, mem_preimage] using this
   obtain ⟨δ, hδ_pos, hleb⟩ := lebesgue_number_lemma_of_metric hS_compact
     (fun b : Bool ↦ by cases b <;> assumption) hcover
   -- Choose `k` such that `(n / (n + 1))^k < δ`.
@@ -1176,7 +1202,7 @@ theorem exists_sdSingular_pow_small (R : Type) [CommRing R] {X : Type u} [Topolo
     conv_lhs => rw [← Finsupp.sum_single c]
     rw [Finsupp.sum]
     refine Finset.sum_congr rfl fun s _ ↦ ?_
-    simp
+    simp only [Finsupp.smul_single, smul_eq_mul, mul_one]
   rw [hexp, map_sum] at ht
   obtain ⟨s, hs, hts⟩ := mem_support_finset_sum ht
   rw [map_smul] at hts
@@ -1298,7 +1324,7 @@ abbrev smallSingularChainComplex (R : Type) [CommRing R] {X : Type u} [Topologic
     else 0
   shape i j hij := by
     have hne : ¬ (j + 1 = i) := fun h ↦ hij h
-    simp [hne]
+    simp only [hne, ↓reduceDIte]
   d_comp_d' i j k hij hjk := by
     change j + 1 = i at hij
     change k + 1 = j at hjk
@@ -1332,13 +1358,13 @@ private theorem chainComplex_d_eq_left {C : Type*} [Category C] [HasZeroMorphism
     (K : ChainComplex C ℕ) {i i' j : ℕ} (h : i = i') :
     K.d i j = eqToHom (congrArg K.X h) ≫ K.d i' j := by
   subst h
-  simp
+  simp only [eqToHom_refl, Category.id_comp]
 
 private theorem chainComplex_d_eq_right {C : Type*} [Category C] [HasZeroMorphisms C]
     (K : ChainComplex C ℕ) {i j j' : ℕ} (h : j = j') :
     K.d i j = K.d i j' ≫ eqToHom (congrArg K.X h.symm) := by
   subst h
-  simp
+  simp only [eqToHom_refl, Category.comp_id]
 
 private theorem chainComplex_sc_f_eq {C : Type*} [Category C] [HasZeroMorphisms C]
     (K : ChainComplex C ℕ) (n : ℕ) :
@@ -1480,7 +1506,11 @@ private theorem smallChainInclusion_fMod_injective (R : Type) [CommRing R] {X : 
                     K.X m ⟶ K.X ((ComplexShape.down ℕ).next (m + 1))) ≫
                   (eqToHom (by simp) : K.X ((ComplexShape.down ℕ).next (m + 1)) ⟶ K.X m))
                     (a₁.val - a₂.val) = 0 := hinv
-            simpa using hcomp
+            simpa only [HomologicalComplex.shortComplexFunctor_obj_X₂,
+                HomologicalComplex.shortComplexFunctor_obj_X₃,
+                HomologicalComplex.shortComplexFunctor_obj_g, ChainComplex.next_nat_succ,
+                Nat.add_left_cancel_iff, map_sub, eqToHom_trans, eqToHom_refl,
+                Category.comp_id] using hcomp
           rw [smallSingularChainComplex_d_succ] at hdiff0
           have hcb := LinearMap.congr_fun (smallChainIncl_comp_smallBoundary R U V m)
             (a₁.val - a₂.val)
@@ -1541,7 +1571,11 @@ private theorem smallChainInclusion_fMod_surjective (R : Type) [CommRing R] {X :
                 (eqToHom (by simp) : L.X m ⟶ L.X ((ComplexShape.down ℕ).next (m + 1))) ≫
                 (eqToHom (by simp) : L.X ((ComplexShape.down ℕ).next (m + 1)) ⟶ L.X m))
                   b.val = 0 := hinv
-          have h1 : (L.d (m + 1) m) bVal = 0 := by simpa using hcomp
+          have h1 : (L.d (m + 1) m) bVal = 0 := by simpa only [eqToHom_trans, eqToHom_refl,
+              Category.comp_id, HomologicalComplex.shortComplexFunctor_obj_X₂,
+              HomologicalComplex.shortComplexFunctor_obj_X₃,
+              HomologicalComplex.shortComplexFunctor_obj_g, ChainComplex.next_nat_succ,
+              Nat.add_left_cancel_iff] using hcomp
           rw [concreteSingularChainComplex_d_succ] at h1
           exact h1
         have hsm0 : smallBoundary R U V m zSmall = 0 := by
@@ -1579,7 +1613,11 @@ private theorem smallChainInclusion_fMod_surjective (R : Type) [CommRing R] {X :
               (eqToHom (by simp) : L.X m ⟶ L.X ((ComplexShape.down ℕ).next (m + 1))) ≫
               (eqToHom (by simp) : L.X ((ComplexShape.down ℕ).next (m + 1)) ⟶ L.X m))
                 b.val = 0 := hinv
-        have h1 : (L.d (m + 1) m) bVal = 0 := by simpa using hcomp
+        have h1 : (L.d (m + 1) m) bVal = 0 := by simpa only [eqToHom_trans, eqToHom_refl,
+            Category.comp_id, HomologicalComplex.shortComplexFunctor_obj_X₂,
+            HomologicalComplex.shortComplexFunctor_obj_X₃,
+            HomologicalComplex.shortComplexFunctor_obj_g, ChainComplex.next_nat_succ,
+            Nat.add_left_cancel_iff] using hcomp
         rw [concreteSingularChainComplex_d_succ] at h1
         exact h1
       have hht := LinearMap.congr_fun (homotopySingularIter_identity R X m k) bVal
@@ -1622,7 +1660,12 @@ theorem isIso_smallChainInclusion_homology (R : Type) [CommRing R] {X : Type u}
       ⟨smallChainInclusion_fMod_injective R hU hV hUV n,
         smallChainInclusion_fMod_surjective R hU hV hUV n⟩
     have hEq : HomologicalComplex.homologyMap ι n = eK.hom ≫ fMod ≫ eL.inv := by
-      dsimp only [fMod]; simp
+      dsimp only [fMod]; simp only [ShortComplex.moduleCatLeftHomologyData_H,
+          HomologicalComplex.shortComplexFunctor_obj_X₂,
+          HomologicalComplex.shortComplexFunctor_obj_X₃,
+          HomologicalComplex.shortComplexFunctor_obj_g,
+          HomologicalComplex.shortComplexFunctor_obj_X₁, Category.assoc, Iso.hom_inv_id,
+          Category.comp_id, Iso.hom_inv_id_assoc]
     rw [hEq]
     have heK : Function.Bijective eK.hom.hom := eK.toLinearEquiv.bijective
     have heL : Function.Bijective eL.inv.hom := eL.symm.toLinearEquiv.bijective

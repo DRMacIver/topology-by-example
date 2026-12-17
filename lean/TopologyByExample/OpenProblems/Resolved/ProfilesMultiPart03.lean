@@ -139,12 +139,14 @@ noncomputable def succ (x : OmegaTwo) : OmegaTwo :=
 
 theorem lt_succ (x : OmegaTwo) : x < succ x := by
   rw [← toOrd_lt_iff]
-  simp [succ, toOrd]
+  simp only [toOrd, succ, Order.succ_eq_add_one, OrderIso.symm_apply_apply, lt_add_iff_pos_right,
+      Order.lt_one_iff]
 
 theorem succ_le_of_lt {x y : OmegaTwo} (h : x < y) : succ x ≤ y := by
   rw [← toOrd_le_iff]
   have h' : toOrd x < toOrd y := toOrd_lt_iff.mpr h
-  simpa [succ, toOrd] using Order.succ_le_of_lt h'
+  simpa only [toOrd, succ, Order.succ_eq_add_one, OrderIso.symm_apply_apply, Order.add_one_le_iff,
+      Subtype.coe_lt_coe, OrderIso.lt_iff_lt, gt_iff_lt] using Order.succ_le_of_lt h'
 
 /-- Every `OmegaOne`-indexed family in `OmegaTwo` is strictly bounded above. -/
 theorem exists_gt_of_omegaOne (f : OmegaOne → OmegaTwo) :
@@ -160,7 +162,7 @@ theorem exists_gt_of_omegaOne (f : OmegaOne → OmegaTwo) :
     exact Order.lt_succ _
   have hlt : ⨆ i : OmegaOne, toOrd (f i) < ordTwo := by
     have h := Ordinal.lift_iSup_lt_of_lt_cof (by simpa using hmk) (fun i ↦ toOrd_lt (f i))
-    simpa [Ordinal.lift_id] using h
+    simpa only [gt_iff_lt] using h
   let s : OmegaTwo := mkIso ⟨⨆ i : OmegaOne, toOrd (f i), hlt⟩
   refine ⟨succ s, fun i ↦ lt_of_le_of_lt ?_ (lt_succ s)⟩
   rw [← toOrd_le_iff]
@@ -406,8 +408,11 @@ noncomputable def negBasis (α : OmegaOne) : AntiLex := ⟨Finsupp.single α (-1
 
 theorem negBasis_lt_zero (α : OmegaOne) : negBasis α < zero := by
   refine ⟨α, ?_, fun β hβ ↦ ?_⟩
-  · simp [negBasis, zero]
-  · simp [negBasis, zero, Finsupp.single_eq_of_ne (ne_of_gt hβ)]
+  · simp only [negBasis, Int.reduceNeg, Finsupp.single_neg, Finsupp.coe_neg, Pi.neg_apply,
+      Finsupp.single_eq_same, zero, Finsupp.coe_zero, Pi.zero_apply, Int.neg_neg_iff_pos,
+      zero_lt_one]
+  · simp only [negBasis, Int.reduceNeg, Finsupp.single_neg, Finsupp.coe_neg, Pi.neg_apply,
+      Finsupp.single_eq_of_ne (ne_of_gt hβ), neg_zero, zero, Finsupp.coe_zero, Pi.zero_apply]
 
 /-- Immediate predecessor `m - e_⊥` in `AntiLex`. -/
 noncomputable def pred (m : AntiLex) : AntiLex := ⟨m.val - Finsupp.single (⊥ : OmegaOne) 1⟩
@@ -417,13 +422,15 @@ noncomputable def succ (m : AntiLex) : AntiLex := ⟨m.val + Finsupp.single (⊥
 
 theorem pred_lt (m : AntiLex) : pred m < m := by
   refine ⟨⊥, ?_, fun β hβ ↦ ?_⟩
-  · simp [pred]
-  · simp [pred, Finsupp.single_eq_of_ne (ne_of_gt hβ)]
+  · simp only [pred, Finsupp.coe_sub, Pi.sub_apply, Finsupp.single_eq_same, sub_lt_self_iff,
+      zero_lt_one]
+  · simp only [pred, Finsupp.coe_sub, Pi.sub_apply, Finsupp.single_eq_of_ne (ne_of_gt hβ), sub_zero]
 
 theorem lt_succ (m : AntiLex) : m < succ m := by
   refine ⟨⊥, ?_, fun β hβ ↦ ?_⟩
-  · simp [succ]
-  · simp [succ, Finsupp.single_eq_of_ne (ne_of_gt hβ)]
+  · simp only [succ, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same, lt_add_iff_pos_right,
+      zero_lt_one]
+  · simp only [succ, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_of_ne (ne_of_gt hβ), add_zero]
 
 theorem eq_of_pred_lt_of_lt_succ {m x : AntiLex} (h1 : pred m < x) (h2 : x < succ m) : x = m := by
   by_contra hne
@@ -492,11 +499,13 @@ theorem exists_negBasis_lt (u : ℕ → AntiLex) :
   · have hnot : Order.succ δ₀ ∉ (u n).val.support := fun hmem ↦
       not_lt_of_ge (hδ₀ (mem_iUnion.mpr ⟨n, hmem⟩)) (Order.lt_succ δ₀)
     have h0 : (u n).val (Order.succ δ₀) = 0 := Finsupp.notMem_support_iff.mp hnot
-    simp [negBasis, h0]
+    simp only [negBasis, Int.reduceNeg, Finsupp.single_neg, Finsupp.coe_neg, Pi.neg_apply,
+        Finsupp.single_eq_same, h0, Int.neg_neg_iff_pos, zero_lt_one]
   · have hnot : β ∉ (u n).val.support := fun hmem ↦
       not_lt_of_ge (hδ₀ (mem_iUnion.mpr ⟨n, hmem⟩)) ((Order.lt_succ δ₀).trans hβ)
     have h0 : (u n).val β = 0 := Finsupp.notMem_support_iff.mp hnot
-    simp [negBasis, h0, Finsupp.single_eq_of_ne (ne_of_gt hβ)]
+    simp only [negBasis, Int.reduceNeg, Finsupp.single_neg, Finsupp.coe_neg, Pi.neg_apply,
+        Finsupp.single_eq_of_ne (ne_of_gt hβ), neg_zero, h0]
 
 end AntiLex
 
@@ -537,7 +546,7 @@ instance instOrderTopology : OrderTopology PLots := ⟨rfl⟩
 theorem lt_iff {p q : PLots} :
     p < q ↔ p.fst < q.fst ∨ p.fst = q.fst ∧ p.snd < q.snd := by
   change toLex (p.fst, p.snd) < toLex (q.fst, q.snd) ↔ _
-  simp [Prod.Lex.lt_iff]
+  simp only [Prod.Lex.lt_iff, ofLex_toLex]
 
 /-- Construct an isolated point `(α, ↑m)` of `PLots`. -/
 def mkPt (α : OmegaTwo) (m : AntiLex) : PLots :=
@@ -998,19 +1007,20 @@ private theorem wedgeAt_separableSpace {X Y : Type*} [TopologicalSpace X] [Topol
   intro U hUo ⟨z, hzU⟩
   cases z with
   | glue =>
-    have hx₀ : x₀ ∈ WedgeAt.inl (x₀ := x₀) (y₀ := y₀) ⁻¹' U := by simpa using hzU
+    have hx₀ : x₀ ∈ WedgeAt.inl (x₀ := x₀) (y₀ := y₀) ⁻¹' U := by simpa only [mem_preimage,
+        WedgeAt.inl_base] using hzU
     obtain ⟨x, hxU, hxD⟩ :=
       hDXd.inter_open_nonempty _ (hUo.preimage WedgeAt.continuous_inl) ⟨x₀, hx₀⟩
     exact ⟨WedgeAt.inl x, hxU, Or.inl ⟨x, hxD, rfl⟩⟩
   | left x =>
     have hx : x.val ∈ WedgeAt.inl (x₀ := x₀) (y₀ := y₀) ⁻¹' U := by
-      simpa [WedgeAt.inl_of_ne x.property] using hzU
+      simpa only [ne_eq, mem_preimage, WedgeAt.inl_of_ne x.property, Subtype.coe_eta] using hzU
     obtain ⟨a, haU, haD⟩ :=
       hDXd.inter_open_nonempty _ (hUo.preimage WedgeAt.continuous_inl) ⟨x.val, hx⟩
     exact ⟨WedgeAt.inl a, haU, Or.inl ⟨a, haD, rfl⟩⟩
   | right y =>
     have hy : y.val ∈ WedgeAt.inr (x₀ := x₀) (y₀ := y₀) ⁻¹' U := by
-      simpa [WedgeAt.inr_of_ne y.property] using hzU
+      simpa only [ne_eq, mem_preimage, WedgeAt.inr_of_ne y.property, Subtype.coe_eta] using hzU
     obtain ⟨b, hbU, hbD⟩ :=
       hDYd.inter_open_nonempty _ (hUo.preimage WedgeAt.continuous_inr) ⟨y.val, hy⟩
     exact ⟨WedgeAt.inr b, hbU, Or.inr ⟨b, hbD, rfl⟩⟩
@@ -1070,7 +1080,7 @@ private theorem autohomeo_fixes_glue_of_wedge_dispersion
           ({WedgeAt.left x}ᶜ : Set (WedgeAt X Y x₀ y₀)) := by
         rintro _ ⟨y, _, rfl⟩ heq
         by_cases hy : y = y₀
-        · subst hy; simp at heq
+        · subst hy; simp only [WedgeAt.inr_base, mem_singleton_iff, reduceCtorEq] at heq
         · rw [WedgeAt.inr_of_ne hy] at heq; cases heq
       have hconn : IsPreconnected (WedgeAt.inr (x₀ := x₀) (y₀ := y₀) '' univ) :=
         isPreconnected_univ.image _ WedgeAt.continuous_inr.continuousOn
@@ -1082,7 +1092,7 @@ private theorem autohomeo_fixes_glue_of_wedge_dispersion
           ({WedgeAt.right y}ᶜ : Set (WedgeAt X Y x₀ y₀)) := by
         rintro _ ⟨x, _, rfl⟩ heq
         by_cases hx : x = x₀
-        · subst hx; simp at heq
+        · subst hx; simp only [WedgeAt.inl_base, mem_singleton_iff, reduceCtorEq] at heq
         · rw [WedgeAt.inl_of_ne hx] at heq; cases heq
       have hconn : IsPreconnected (WedgeAt.inl (x₀ := x₀) (y₀ := y₀) '' univ) :=
         isPreconnected_univ.image _ WedgeAt.continuous_inl.continuousOn
@@ -1092,7 +1102,8 @@ private theorem autohomeo_fixes_glue_of_wedge_dispersion
   have htd_img : IsTotallyDisconnected ({h WedgeAt.glue}ᶜ : Set (WedgeAt X Y x₀ y₀)) := by
     have heq : h '' ({WedgeAt.glue}ᶜ : Set (WedgeAt X Y x₀ y₀)) = {h WedgeAt.glue}ᶜ := by
       ext z
-      simp [h.image_eq_preimage_symm, h.symm_apply_eq]
+      simp only [h.image_eq_preimage_symm, preimage_compl, mem_compl_iff, mem_preimage,
+          mem_singleton_iff, h.symm_apply_eq, ne_eq]
     rw [← heq]
     exact h.isEmbedding.isTotallyDisconnected_image.mpr htd_glue
   cases hEq : h WedgeAt.glue with
@@ -1103,7 +1114,7 @@ private theorem autohomeo_fixes_glue_of_wedge_dispersion
         ({WedgeAt.left x}ᶜ : Set (WedgeAt X Y x₀ y₀)) := by
       rintro _ ⟨y, _, rfl⟩ heq
       by_cases hy : y = y₀
-      · subst hy; simp at heq
+      · subst hy; simp only [WedgeAt.inr_base, mem_singleton_iff, reduceCtorEq] at heq
       · rw [WedgeAt.inr_of_ne hy] at heq; cases heq
     have hconn : IsPreconnected (WedgeAt.inr (x₀ := x₀) (y₀ := y₀) '' univ) :=
       isPreconnected_univ.image _ WedgeAt.continuous_inr.continuousOn
@@ -1116,7 +1127,7 @@ private theorem autohomeo_fixes_glue_of_wedge_dispersion
         ({WedgeAt.right y}ᶜ : Set (WedgeAt X Y x₀ y₀)) := by
       rintro _ ⟨x, _, rfl⟩ heq
       by_cases hx : x = x₀
-      · subst hx; simp at heq
+      · subst hx; simp only [WedgeAt.inl_base, mem_singleton_iff, reduceCtorEq] at heq
       · rw [WedgeAt.inl_of_ne hx] at heq; cases heq
     have hconn : IsPreconnected (WedgeAt.inl (x₀ := x₀) (y₀ := y₀) '' univ) :=
       isPreconnected_univ.image _ WedgeAt.continuous_inl.continuousOn
@@ -1173,7 +1184,7 @@ theorem op4947_iff_op6547 :
           have hsub : WedgeAt.inr (x₀ := q) (y₀ := q) '' univ ⊆ ({WedgeAt.left u}ᶜ : Set H2) := by
             rintro _ ⟨y, _, rfl⟩ heq
             by_cases hy : y = q
-            · subst hy; simp at heq
+            · subst hy; simp only [WedgeAt.inr_base, mem_singleton_iff, reduceCtorEq] at heq
             · rw [WedgeAt.inr_of_ne hy] at heq; cases heq
           have hsing := hr _ hsub (isPreconnected_univ.image _ WedgeAt.continuous_inr.continuousOn)
           exact False.elim
@@ -1182,7 +1193,7 @@ theorem op4947_iff_op6547 :
           have hsub : WedgeAt.inl (x₀ := q) (y₀ := q) '' univ ⊆ ({WedgeAt.right u}ᶜ : Set H2) := by
             rintro _ ⟨y, _, rfl⟩ heq
             by_cases hy : y = q
-            · subst hy; simp at heq
+            · subst hy; simp only [WedgeAt.inl_base, mem_singleton_iff, reduceCtorEq] at heq
             · rw [WedgeAt.inl_of_ne hy] at heq; cases heq
           have hsing := hr _ hsub (isPreconnected_univ.image _ WedgeAt.continuous_inl.continuousOn)
           exact False.elim
@@ -1566,7 +1577,8 @@ private theorem locallyConnectedSpace_of_extremallyDisconnected_sequential {X : 
       refine ⟨inter_subset_left, hU₀o.inter (ExtremallyDisconnected.open_closure A' hA'o), ?_,
         ⟨hxU₀, subset_closure hxA'⟩⟩
       have heq : (Subtype.val : U₀ → X) ⁻¹' W = Subtype.val ⁻¹' closure A' := by
-        ext ⟨w, _⟩; simp [W]
+        ext ⟨w, _⟩; simp only [preimage_inter, Subtype.coe_preimage_self, subset_univ,
+            inf_of_le_right, mem_preimage, W]
       rw [heq]
       exact isClosed_closure.preimage continuous_subtypeVal
     have hyW : y ∈ W := sInter_subset_of_mem hW𝒞 (hB'Q hyB')
@@ -1666,9 +1678,11 @@ private theorem zeroDim_subsingleton_homotopyGroup {X : Type*} [TopologicalSpace
   let s₀ : Fin n → I := fun _ ↦ 0
   have hs₀_bd : s₀ ∈ Cube.boundary (Fin n) := ⟨⟨0, hn⟩, Or.inl rfl⟩
   have hf : ∀ s C, IsClopen C → (f.val s ∈ C ↔ x ∈ C) := fun s C hCc ↦ by
-    simpa [f.property s₀ hs₀_bd] using preconnected_same_clopen f.val.continuous s₀ s C hCc
+    simpa only [GenLoop.coe_coe,
+        f.property s₀ hs₀_bd] using preconnected_same_clopen f.val.continuous s₀ s C hCc
   have hg : ∀ s C, IsClopen C → (g.val s ∈ C ↔ x ∈ C) := fun s C hCc ↦ by
-    simpa [g.property s₀ hs₀_bd] using preconnected_same_clopen g.val.continuous s₀ s C hCc
+    simpa only [GenLoop.coe_coe,
+        g.property s₀ hs₀_bd] using preconnected_same_clopen g.val.continuous s₀ s C hCc
   exact
     { toFun := fun p ↦ if (p.1 : ℝ) < 1 / 2 then f.val p.2 else g.val p.2
       continuous_toFun := zeroDim_continuous_twoPiece hf hg
@@ -1748,12 +1762,12 @@ private theorem baireSpace_of_alexandrovDiscrete_fixedPointProperty {X : Type*} 
   have hWo : ∀ n, IsOpen (W n) := fun n ↦
     isOpen_biInter_finset (s := Finset.range (n + 1)) (fun k _ ↦ hUo k) |> fun h ↦ by
       have heq : W n = ⋂ k ∈ Finset.range (n + 1), U k := by
-        ext y; simp [W]
+        ext y; simp only [mem_iInter, Finset.mem_range, Order.lt_add_one_iff, W]
       rwa [heq]
   have hWd : ∀ n, Dense (W n) := fun n ↦ by
     induction n with
     | zero =>
-      have heq : W 0 = U 0 := by ext y; simp [W]
+      have heq : W 0 = U 0 := by ext y; simp only [nonpos_iff_eq_zero, iInter_iInter_eq_left, W]
       rw [heq]; exact hUd 0
     | succ k ih =>
       have heq : W (k + 1) = W k ∩ U (k + 1) := by
@@ -2086,7 +2100,7 @@ private theorem card_le_continuum_of_t2_hereditarilyLindelof {X : Type} [Topolog
     have hXeq : #X = #Aall := by rw [hAall_univ, Cardinal.mk_univ]
     exact hXeq ▸ hAall_card
   · have _ : IsEmpty X := not_nonempty_iff.mp hneX
-    simp
+    simp only [mk_eq_zero, zero_le]
 
 private theorem t2Space_of_fullyT4_t1 {X : Type*} [TopologicalSpace X]
     [hF : FullyT4Space X] [T1Space X] : T2Space X := by
@@ -2421,7 +2435,7 @@ def instTop : TopologicalSpace TwoApexStar where
     refine ⟨fun b r ↦ ?_, fun r hr ↦ ?_, fun b hb ↦ ?_⟩
     · have heq : {t : Ioo (0 : ℝ) 1 | arm b r t ∈ ⋃₀ S} =
           ⋃ U ∈ S, {t : Ioo (0 : ℝ) 1 | arm b r t ∈ U} := by
-        ext t; simp
+        ext t; simp only [mem_sUnion, mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [heq]
       exact isOpen_biUnion fun U hUS ↦ (hS U hUS).1 b r
     · rcases mem_sUnion.mp hr with ⟨U, hUS, hrU⟩
@@ -2448,16 +2462,16 @@ noncomputable def ray (b : Bool) (r : ℝ) (s : I) : TwoApexStar :=
   else arm b r ⟨s, lt_of_le_of_ne s.prop.1 (Ne.symm h0), lt_of_le_of_ne s.prop.2 h1⟩
 
 lemma ray_zero (b : Bool) (r : ℝ) : ray b r 0 = apex b := by
-  simp [ray]
+  simp only [ray, Icc.coe_zero, ↓reduceDIte]
 
 lemma ray_one (b : Bool) (r : ℝ) : ray b r 1 = mid r := by
-  simp [ray]
+  simp only [ray, Icc.coe_one, one_ne_zero, ↓reduceDIte]
 
 lemma ray_of_mem_Ioo (b : Bool) (r : ℝ) (t : Ioo (0 : ℝ) 1) :
     ray b r ⟨t.val, le_of_lt t.prop.1, le_of_lt t.prop.2⟩ = arm b r t := by
   have h0 : t.val ≠ 0 := ne_of_gt t.prop.1
   have h1 : t.val ≠ 1 := ne_of_lt t.prop.2
-  simp [ray, h0, h1]
+  simp only [ray, h0, ↓reduceDIte, h1, Subtype.coe_eta]
 
 lemma continuous_ray (b : Bool) (r : ℝ) : Continuous (ray b r) := by
   rw [continuous_iff_continuousAt]
@@ -2465,7 +2479,7 @@ lemma continuous_ray (b : Bool) (r : ℝ) : Continuous (ray b r) := by
   rw [ContinuousAt, tendsto_nhds]
   intro U hUo hsU
   by_cases h0 : (s : ℝ) = 0
-  · have hEq : ray b r s = apex b := by simp [ray, h0]
+  · have hEq : ray b r s = apex b := by simp only [ray, h0, ↓reduceDIte]
     rw [hEq] at hsU
     obtain ⟨_, _, hδall⟩ := hUo.2.2 b hsU
     obtain ⟨δ, hδ, hδU⟩ := hδall r
@@ -2481,7 +2495,7 @@ lemma continuous_ray (b : Bool) (r : ℝ) : Continuous (ray b r) := by
       simp only [mem_preimage, ray, ht0, ht1, ↓reduceDIte]
       exact hδU _ (lt_of_lt_of_le htlt (min_le_left _ _))
   · by_cases h1 : (s : ℝ) = 1
-    · have hEq : ray b r s = mid r := by simp [ray, h1]
+    · have hEq : ray b r s = mid r := by simp only [ray, h1, one_ne_zero, ↓reduceDIte]
       rw [hEq] at hsU
       obtain ⟨δ, hδ, hδU⟩ := hUo.2.1 r hsU
       refine Filter.mem_of_superset
@@ -2491,19 +2505,19 @@ lemma continuous_ray (b : Bool) (r : ℝ) : Continuous (ray b r) := by
       have htgt : max (1 - δ) 0 < (t : ℝ) := ht
       have ht0 : (t : ℝ) ≠ 0 := ne_of_gt (lt_of_le_of_lt (le_max_right _ _) htgt)
       by_cases ht1 : (t : ℝ) = 1
-      · have hEq' : ray b r t = mid r := by simp [ray, ht1]
+      · have hEq' : ray b r t = mid r := by simp only [ray, ht1, one_ne_zero, ↓reduceDIte]
         change ray b r t ∈ U
         rw [hEq']
         exact hsU
       · have htIoo : (t : ℝ) ∈ Ioo (0 : ℝ) 1 :=
           ⟨lt_of_le_of_ne t.prop.1 (Ne.symm ht0), lt_of_le_of_ne t.prop.2 ht1⟩
-        have hEq' : ray b r t = arm b r ⟨t, htIoo⟩ := by simp [ray, ht0, ht1]
+        have hEq' : ray b r t = arm b r ⟨t, htIoo⟩ := by simp only [ray, ht0, ↓reduceDIte, ht1]
         change ray b r t ∈ U
         rw [hEq']
         exact hδU b _ (lt_of_le_of_lt (le_max_left _ _) htgt)
     · have hsIoo : (s : ℝ) ∈ Ioo (0 : ℝ) 1 :=
         ⟨lt_of_le_of_ne s.prop.1 (Ne.symm h0), lt_of_le_of_ne s.prop.2 h1⟩
-      have hEq : ray b r s = arm b r ⟨s, hsIoo⟩ := by simp [ray, h0, h1]
+      have hEq : ray b r s = arm b r ⟨s, hsIoo⟩ := by simp only [ray, h0, ↓reduceDIte, h1]
       rw [hEq] at hsU
       have hopen : IsOpen {t : Ioo (0 : ℝ) 1 | arm b r t ∈ U} := hUo.1 b r
       obtain ⟨W, hWo, hWeq⟩ := isOpen_induced_iff.mp hopen
@@ -2586,22 +2600,26 @@ lemma isOpen_apexNbhd (b : Bool) {C : Set ℝ} (hC : C.Countable) {δ : ℝ} (h�
       by_cases hrC : r ∈ C
       · have heq : {t : Ioo (0 : ℝ) 1 | arm b' r t ∈ apexNbhd b' C δ} =
             (Subtype.val : Ioo (0 : ℝ) 1 → ℝ) ⁻¹' Iio δ := by
-          ext t; simp [apexNbhd, hrC]
+          ext t; simp only [apexNbhd, mem_ofPred_eq, hrC, not_true_eq_false, false_or, true_and,
+              Bool.eq_not_self, false_and, and_self, or_false, mem_preimage, mem_Iio]
         rw [heq]
         exact isOpen_Iio.preimage continuous_subtypeVal
       · have heq : {t : Ioo (0 : ℝ) 1 | arm b' r t ∈ apexNbhd b' C δ} = univ := by
-          ext t; simp [apexNbhd, hrC]
+          ext t; simp only [apexNbhd, mem_ofPred_eq, hrC, not_false_eq_true, true_or, and_self,
+              Bool.eq_not_self, true_and, false_and, or_false, ofPred_true, mem_univ]
         rw [heq]
         exact isOpen_univ
     · have hbn : b' = !b := by cases b <;> cases b' <;> simp_all
       by_cases hrC : r ∈ C
       · have heq : {t : Ioo (0 : ℝ) 1 | arm b' r t ∈ apexNbhd b C δ} = ∅ := by
-          ext t; simp [apexNbhd, hbb, hrC]
+          ext t; simp only [apexNbhd, mem_ofPred_eq, hbb, hrC, not_true_eq_false, false_or,
+              false_and, and_false, or_self, ofPred_false, mem_empty_iff_false]
         rw [heq]
         exact isOpen_empty
       · have heq : {t : Ioo (0 : ℝ) 1 | arm b' r t ∈ apexNbhd b C δ} =
             (Subtype.val : Ioo (0 : ℝ) 1 → ℝ) ⁻¹' Ioi (1 - δ) := by
-          ext t; simp [apexNbhd, hbn, hrC]
+          ext t; simp only [apexNbhd, hbn, mem_ofPred_eq, Bool.not_eq_eq_eq_not, Bool.eq_not_self,
+              hrC, not_false_eq_true, true_or, and_true, true_and, false_or, mem_preimage, mem_Ioi]
         rw [heq]
         exact isOpen_Ioi.preimage continuous_subtypeVal
   · change r ∉ C at hr
@@ -2631,11 +2649,11 @@ lemma isOpen_midNbhd (r : ℝ) {δ : ℝ} (hδ : 0 < δ) : IsOpen (midNbhd r δ)
     · subst hrr
       have heq : {t : Ioo (0 : ℝ) 1 | arm b r' t ∈ midNbhd r' δ} =
           (Subtype.val : Ioo (0 : ℝ) 1 → ℝ) ⁻¹' Ioi (1 - δ) := by
-        ext t; simp [midNbhd]
+        ext t; simp only [midNbhd, mem_ofPred_eq, true_and, mem_preimage, mem_Ioi]
       rw [heq]
       exact isOpen_Ioi.preimage continuous_subtypeVal
     · have heq : {t : Ioo (0 : ℝ) 1 | arm b r' t ∈ midNbhd r δ} = ∅ := by
-        ext t; simp [midNbhd, hrr]
+        ext t; simp only [midNbhd, mem_ofPred_eq, hrr, false_and, ofPred_false, mem_empty_iff_false]
       rw [heq]
       exact isOpen_empty
   · change r' = r at hr'
@@ -2654,7 +2672,7 @@ lemma isOpen_armNbhd (b : Bool) (r a c : ℝ) : IsOpen (armNbhd b r a c) := by
   · rcases h with ⟨rfl, rfl⟩
     have heq : {t : Ioo (0 : ℝ) 1 | arm b' r' t ∈ armNbhd b' r' a c} =
         (Subtype.val : Ioo (0 : ℝ) 1 → ℝ) ⁻¹' Ioo a c := by
-      ext t; simp [armNbhd]
+      ext t; simp only [armNbhd, mem_ofPred_eq, true_and, mem_preimage, mem_Ioo]
     rw [heq]
     exact isOpen_Ioo.preimage continuous_subtypeVal
   · have heq : {t : Ioo (0 : ℝ) 1 | arm b' r' t ∈ armNbhd b r a c} = ∅ := by
@@ -2975,19 +2993,24 @@ private lemma exists_open_pathConnected_nhds_apex (b : Bool) {U : Set TwoApexSta
           by_cases hrC : r ∈ C
           · have heq : {t : Ioo (0 : ℝ) 1 | arm b' r t ∈ V} =
                 (Subtype.val : Ioo (0 : ℝ) 1 → ℝ) ⁻¹' Iio (δ r) := by
-              ext t; simp [V, hrC]
+              ext t; simp only [mem_ofPred_eq, hrC, not_true_eq_false, false_or, true_and,
+                  Bool.eq_not_self, false_and, and_self, or_false, mem_preimage, mem_Iio, V]
             rw [heq]; exact isOpen_Iio.preimage continuous_subtypeVal
           · have heq : {t : Ioo (0 : ℝ) 1 | arm b' r t ∈ V} = univ := by
-              ext t; simp [V, hrC]
+              ext t; simp only [mem_ofPred_eq, hrC, not_false_eq_true, true_or, and_self,
+                  Bool.eq_not_self, true_and, false_and, or_false, ofPred_true, mem_univ, V]
             rw [heq]; exact isOpen_univ
         · have hbn : b' = !b := by cases b <;> cases b' <;> simp_all
           by_cases hrC : r ∈ C
           · have heq : {t : Ioo (0 : ℝ) 1 | arm b' r t ∈ V} = ∅ := by
-              ext t; simp [V, hbb, hrC]
+              ext t; simp only [mem_ofPred_eq, hbb, hrC, not_true_eq_false, false_or, false_and,
+                  and_false, or_self, ofPred_false, mem_empty_iff_false, V]
             rw [heq]; exact isOpen_empty
           · have heq : {t : Ioo (0 : ℝ) 1 | arm b' r t ∈ V} =
                 (Subtype.val : Ioo (0 : ℝ) 1 → ℝ) ⁻¹' Ioi (1 - η r) := by
-              ext t; simp [V, hbn, hrC]
+              ext t; simp only [hbn, mem_ofPred_eq, Bool.not_eq_eq_eq_not, Bool.eq_not_self, hrC,
+                  not_false_eq_true, true_or, and_true, true_and, false_or, mem_preimage, mem_Ioi,
+                  V]
             rw [heq]; exact isOpen_Ioi.preimage continuous_subtypeVal
       · change r ∉ C at hr
         refine ⟨η r, hηpos r, fun b' t ht ↦ ?_⟩
@@ -3189,13 +3212,14 @@ lemma uniqueSequentialLimits_doubledOmegaOne : UniqueSequentialLimitsSpace Doubl
       IsOpen ({Sum.inr c} ∪ Sum.inl '' Ioi β : Set DoubledOmegaOne) := fun c β ↦ by
     refine ⟨?_, fun c' hc' ↦ ?_⟩
     · have heq : Sum.inl ⁻¹' ({Sum.inr c} ∪ Sum.inl '' Ioi β : Set DoubledOmegaOne) = Ioi β := by
-        ext α; simp
+        ext α; simp only [singleton_union, mem_preimage, mem_insert_iff, reduceCtorEq, mem_image,
+            mem_Ioi, Sum.inl.injEq, exists_eq_right, false_or]
       rw [heq]; exact isOpen_Ioi
     · exact ⟨β, fun α hα ↦ Or.inr ⟨α, hα, rfl⟩⟩
   have hinit_open : ∀ β : OmegaOne, IsOpen (Sum.inl '' Iio β : Set DoubledOmegaOne) := fun β ↦
     ⟨by
       have heq : Sum.inl ⁻¹' (Sum.inl '' Iio β : Set DoubledOmegaOne) = Iio β := by
-        ext α; simp
+        ext α; simp only [mem_preimage, mem_image, mem_Iio, Sum.inl.injEq, exists_eq_right]
       rw [heq]; exact isOpen_Iio,
      fun _ h ↦ by rcases h with ⟨_, _, h⟩; exact absurd h (by simp)⟩
   cases a with
@@ -3227,7 +3251,7 @@ lemma uniqueSequentialLimits_doubledOmegaOne : UniqueSequentialLimitsSpace Doubl
         rcases h1 with h | ⟨α', hα', hEq⟩
         · exact absurd h (by simp)
         · have hαeq : α' = α := Sum.inl_injective hEq
-          have hlt : α < β := by simpa [pick, hu] using hβ n
+          have hlt : α < β := by simpa only [hu, pick] using hβ n
           exact lt_asymm (hαeq ▸ hα') hlt
     | inl α =>
       obtain ⟨β, hαβ⟩ := exists_gt α
@@ -3258,12 +3282,14 @@ lemma uniqueSequentialLimits_doubledOmegaOne : UniqueSequentialLimitsSpace Doubl
       obtain ⟨U, V, hUo, hVo, hαU, hγV, hUV⟩ := t2_separation hαγ
       have hUo' : IsOpen (Sum.inl '' U : Set DoubledOmegaOne) :=
         ⟨by
-          have : Sum.inl ⁻¹' (Sum.inl '' U : Set DoubledOmegaOne) = U := by ext x; simp
+          have : Sum.inl ⁻¹' (Sum.inl '' U : Set DoubledOmegaOne) = U := by ext x; simp only [
+              mem_preimage, mem_image, Sum.inl.injEq, exists_eq_right]
           rw [this]; exact hUo,
          fun _ h ↦ by rcases h with ⟨_, _, h⟩; exact absurd h (by simp)⟩
       have hVo' : IsOpen (Sum.inl '' V : Set DoubledOmegaOne) :=
         ⟨by
-          have : Sum.inl ⁻¹' (Sum.inl '' V : Set DoubledOmegaOne) = V := by ext x; simp
+          have : Sum.inl ⁻¹' (Sum.inl '' V : Set DoubledOmegaOne) = V := by ext x; simp only [
+              mem_preimage, mem_image, Sum.inl.injEq, exists_eq_right]
           rw [this]; exact hVo,
          fun _ h ↦ by rcases h with ⟨_, _, h⟩; exact absurd h (by simp)⟩
       refine hsep (Sum.inl '' U) (Sum.inl '' V) hUo' hVo' ⟨α, hαU, rfl⟩ ⟨γ, hγV, rfl⟩
@@ -3311,7 +3337,8 @@ lemma compactSpace_doubledOmegaOne : CompactSpace DoubledOmegaOne := by
       (range (Sum.inl : OmegaOne → DoubledOmegaOne) ∪ {Sum.inr false}) ∪ {Sum.inr true} := by
     ext x
     cases x with
-    | inl α => simp
+    | inl α => simp only [mem_univ, union_singleton, mem_insert_iff, reduceCtorEq, mem_range,
+        Sum.inl.injEq, exists_eq, or_true]
     | inr b => cases b <;> simp
   rw [huniv]
   exact isCompact_omegaOneFalse.union isCompact_singleton
@@ -3420,8 +3447,8 @@ lemma simplyConnected_dCone : SimplyConnectedSpace DoubledOmegaOneCone := by
       · rfl
       · apply dConeMk_eq_iff.mpr
         refine Or.inr ⟨Subtype.ext ?_, Subtype.ext ?_⟩
-        · simp [scale, h1]
-        · simp [scale, h2]
+        · simp only [h1, Icc.coe_zero, mul_zero, scale]
+        · simp only [h2, Icc.coe_zero, mul_zero, scale]
   have hHcont : Continuous Hfun := by
     rw [continuous_iff_continuousAt]
     rintro ⟨s, z⟩

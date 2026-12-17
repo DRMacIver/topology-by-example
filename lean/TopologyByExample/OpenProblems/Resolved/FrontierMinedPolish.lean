@@ -686,7 +686,8 @@ private theorem kinSpace_contractible : ContractibleSpace KinSpace := by
   · intro p
     apply Subtype.ext
     change Hfun (0, p) = p.val
-    simp [Hfun]
+    simp only [one_div, Icc.coe_zero, inv_nonneg, Nat.ofNat_nonneg, ↓reduceIte, mul_zero, sub_zero,
+        one_mul, Prod.mk.eta, Hfun]
   · intro p
     apply Subtype.ext
     change Hfun (1, p) = basePt.val
@@ -787,7 +788,8 @@ private lemma hAmb_mem_kinSet {p : R3} (hp : p ∈ kinSet) : hAmb p ∈ kinSet :
     · refine Or.inr (Or.inr ⟨0, le_rfl, min 1 (0 + max 0 (1 - rad p / r0)), ?_, ?_⟩)
       · refine ⟨le_min zero_le_one (by linarith [le_max_left (0 : ℝ) (1 - rad p / r0)]),
           min_le_left _ _⟩
-      · simp [hAmb, hScale, hle, hz, spiralPt, rho]
+      · simp only [hAmb, hScale, hle, ↓reduceIte, zero_mul, hz, zero_add, spiralPt, rho, div_one,
+          cos_zero, mul_one, sin_zero, mul_zero]
     · push Not at hle
       have hmax : max (0 : ℝ) (1 - rad p / r0) = 0 :=
         max_eq_left (by rw [sub_nonpos, one_le_div r0_pos]; exact hle.le)
@@ -818,7 +820,7 @@ private lemma hAmb_mem_kinSet {p : R3} (hp : p ∈ kinSet) : hAmb p ∈ kinSet :
       rw [hScale, hr]
       simp only [not_le_of_gt r0_lt_one, ↓reduceIte, qRad_one, div_one]
     have heq : hAmb p = (-p.1, -p.2.1, p.2.2) := by
-      simp [hAmb, hsc, hmax, min_eq_right hz.2]
+      simp only [hAmb, hsc, neg_mul, one_mul, hmax, add_zero, min_eq_right hz.2]
     refine Or.inr (Or.inl ⟨?_, by rw [heq]; exact hz⟩)
     rw [heq, rad]
     have : (-p.1) ^ 2 + (-p.2.1) ^ 2 = p.1 ^ 2 + p.2.1 ^ 2 := by ring
@@ -834,7 +836,8 @@ private lemma hAmb_mem_kinSet {p : R3} (hp : p ∈ kinSet) : hAmb p ∈ kinSet :
       · exact ⟨le_min zero_le_one (add_nonneg hz.1 (le_max_left _ _)), min_le_left _ _⟩
       · have hsc0 : hScale (rad (spiralPt t z)) = 0 := by simp only [hScale, hrle, ↓reduceIte]
         rw [hAmb, hsc0]
-        simp [spiralPt, rho]
+        simp only [spiralPt, rho, zero_mul, zero_add, div_one, cos_zero, mul_one, sin_zero,
+            mul_zero]
     · push Not at hle
       have hrgt : r0 < rad (spiralPt t z) := by
         rw [rad_spiralPt ht z, r0]
@@ -901,7 +904,7 @@ private lemma advRad_rho {t a : ℝ} (ht : 0 ≤ t) (ha : 0 ≤ a) :
   ring
 
 private lemma advRad_one (a : ℝ) : advRad 1 a = 1 := by
-  simp [advRad]
+  simp only [advRad, sub_self, mul_zero, add_zero, ne_eq, one_ne_zero, not_false_eq_true, div_self]
 
 /-- Outer chart formula for `g` on `wallSet ∩ {rad > 0}`. -/
 private def gOuter (p : R3) : R3 :=
@@ -950,7 +953,7 @@ private def gAmb (p : R3) : R3 :=
   else gOuter p
 
 private lemma gAmb_eq_on_disk {p : R3} (hp : p ∈ diskSet) : gAmb p = p := by
-  simp [gAmb, hp.2]
+  simp only [gAmb, hp.2, ↓reduceIte]
 
 private lemma gAmb_eq_on_spiral {t z : ℝ} (ht : 0 ≤ t) (hz : z ∈ Icc (0 : ℝ) 1) :
     gAmb (spiralPt t z) = spiralPt (t + alpha z) (zeta z) := by
@@ -958,7 +961,8 @@ private lemma gAmb_eq_on_spiral {t z : ℝ} (ht : 0 ≤ t) (hz : z ∈ Icc (0 : 
   split_ifs with hz0 hr
   · have hze : z = 0 := hz0
     subst hze
-    simp [alpha, zeta]
+    simp only [alpha, one_div, inv_nonneg, Nat.ofNat_nonneg, inf_of_le_left, mul_zero, add_zero,
+        zeta, zero_le_one]
   · exact gInner_eq_spiralPt ht
   · push Not at hr
     have htpos : 0 < t := by
@@ -979,7 +983,7 @@ private lemma gAmb_eq_on_cyl {p : R3} (hp : p ∈ cylSet) :
       Real.cos_zero, Real.sin_zero, mul_one, sub_zero, zero_add, min_eq_left zero_le_one]
     exact Prod.ext rfl (Prod.ext rfl hz0)
   · rw [hp.1] at hr; linarith
-  · simp [gOuter, hp.1, advRad_one]
+  · simp only [gOuter, hp.1, advRad_one, ne_eq, one_ne_zero, not_false_eq_true, div_self, one_mul]
 
 private lemma gAmb_mem_kinSet {p : R3} (hp : p ∈ kinSet) : gAmb p ∈ kinSet := by
   rcases hp with hD | (hC | ⟨t, ht, z, hz, rfl⟩)
@@ -1093,7 +1097,8 @@ private lemma continuousOn_gAmb_wallSet : ContinuousOn gAmb wallSet := by
     have heq : ∀ q : wallSet, 0 < rad q.val → gAmb q.val = gOuter q.val := by
       intro q hq
       rcases q.property with hC | ⟨t, ht, z, hz, hqeq⟩
-      · rw [gAmb_eq_on_cyl hC]; simp [gOuter, hC.1, advRad_one]
+      · rw [gAmb_eq_on_cyl hC]; simp only [gOuter, hC.1, advRad_one, ne_eq, one_ne_zero,
+          not_false_eq_true, div_self, one_mul]
       · have htpos : 0 < t := by
           by_contra hle
           push Not at hle
@@ -1139,7 +1144,8 @@ private theorem kinSpace_not_fixedPointProperty : ¬FixedPointProperty KinSpace 
         have h1 : 1 - rad p / r0 ≤ 1 := by linarith [div_nonneg (rad_nonneg p) r0_pos.le]
         have h0 : 0 ≤ 1 - rad p / r0 := by
           rw [sub_nonneg, div_le_one r0_pos]; exact hle
-        simp [hAmb, hScale, hle, hD.2, max_eq_right h0, min_eq_right h1, spiralPt, rho]
+        simp only [hAmb, hScale, hle, ↓reduceIte, zero_mul, hD.2, max_eq_right h0, zero_add,
+            min_eq_right h1, spiralPt, rho, div_one, cos_zero, mul_one, sin_zero, mul_zero]
       have hz_in : 1 - rad p / r0 ∈ Icc (0 : ℝ) 1 :=
         ⟨by rw [sub_nonneg, div_le_one r0_pos]; exact hle,
          by linarith [div_nonneg (rad_nonneg p) r0_pos.le]⟩
@@ -1149,7 +1155,8 @@ private theorem kinSpace_not_fixedPointProperty : ¬FixedPointProperty KinSpace 
         rw [hz0] at hpeq
         simp only [alpha, zeta, min_eq_left (by norm_num : (0 : ℝ) ≤ 1 / 2), mul_zero, add_zero,
           min_eq_left zero_le_one, spiralPt, rho, zero_div, zero_mul] at hpeq
-        have hrp : rad p = 0 := by rw [← hpeq]; simp [rad]
+        have hrp : rad p = 0 := by rw [← hpeq]; simp only [rad, ne_eq, OfNat.ofNat_ne_zero,
+            not_false_eq_true, zero_pow, add_zero, sqrt_zero]
         linarith [r0_pos]
       · have hpos : 0 < 1 - rad p / r0 := by rw [sub_pos, div_lt_one r0_pos]; exact hlt
         have hz' : zeta (1 - rad p / r0) = 0 := (congrArg (fun q : R3 ↦ q.2.2) hpeq).trans hD.2
@@ -1186,7 +1193,8 @@ private theorem kinSpace_not_fixedPointProperty : ¬FixedPointProperty KinSpace 
         have hy : -p.2.1 = p.2.1 := by simpa [hAmb, hsc1] using congrArg (fun q : R3 ↦ q.2.1) hpeq
         have hx0 : p.1 = 0 := by linarith
         have hy0 : p.2.1 = 0 := by linarith
-        have hr0' : rad p = 0 := by simp [rad, hx0, hy0]
+        have hr0' : rad p = 0 := by simp only [rad, hx0, ne_eq, OfNat.ofNat_ne_zero,
+            not_false_eq_true, zero_pow, hy0, add_zero, sqrt_zero]
         linarith
       · have hrpos : 0 < rad p := lt_trans r0_pos hle
         have hrad' : rad (hAmb p) = qRad (rad p) := by
@@ -1206,7 +1214,7 @@ private theorem kinSpace_not_fixedPointProperty : ¬FixedPointProperty KinSpace 
       rw [hScale, hC.1]
       simp only [not_le_of_gt r0_lt_one, ↓reduceIte, qRad_one, div_one]
     have hhC : hAmb p = (-p.1, -p.2.1, p.2.2) := by
-      simp [hAmb, hsc, hmax, min_eq_right hC.2.2]
+      simp only [hAmb, hsc, neg_mul, one_mul, hmax, add_zero, min_eq_right hC.2.2]
     have hmemC : (-p.1, -p.2.1, p.2.2) ∈ cylSet := by
       refine ⟨?_, hC.2⟩
       rw [rad]
@@ -1228,10 +1236,14 @@ private theorem kinSpace_not_fixedPointProperty : ¬FixedPointProperty KinSpace 
       have hsin : Real.sin (3 * Real.pi / 2) = -1 := by
         rw [show (3 * Real.pi / 2 : ℝ) = Real.pi / 2 + Real.pi by ring, Real.sin_add_pi,
           Real.sin_pi_div_two]
-      have hx : -p.2.1 = p.1 := by simpa [halp, hcos, hsin] using congrArg Prod.fst hpeq
+      have hx : -p.2.1 = p.1 := by simpa only [halp, hcos, mul_zero, hsin, mul_neg, mul_one,
+          neg_neg, zero_sub] using congrArg Prod.fst hpeq
       have hy : p.1 = p.2.1 := by
-        simpa [halp, hcos, hsin] using congrArg (fun q : R3 ↦ q.2.1) hpeq
-      have hr0' : rad p = 0 := by simp [rad, show p.1 = 0 by linarith, show p.2.1 = 0 by linarith]
+        simpa only [halp, hsin, mul_neg, mul_one, neg_neg, hcos, mul_zero,
+            add_zero] using congrArg (fun q : R3 ↦ q.2.1) hpeq
+      have hr0' : rad p = 0 := by simp only [rad, show p.1 = 0 by linarith, ne_eq,
+          OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, show p.2.1 = 0 by linarith, add_zero,
+          sqrt_zero]
       linarith [hC.1]
   · by_cases hlt : t < Real.pi
     · have hrlt : rad (spiralPt t z) < r0 := by
@@ -1240,7 +1252,8 @@ private theorem kinSpace_not_fixedPointProperty : ¬FixedPointProperty KinSpace 
       have hh : hAmb (spiralPt t z) = spiralPt 0 zh := by
         have hsc0 : hScale (rad (spiralPt t z)) = 0 := by simp only [hScale, hrlt.le, ↓reduceIte]
         rw [hAmb, hsc0]
-        simp [spiralPt, rho, zh]
+        simp only [spiralPt, rho, zero_mul, zero_add, div_one, cos_zero, mul_one, sin_zero,
+            mul_zero, zh]
       have hzh_in : zh ∈ Icc (0 : ℝ) 1 :=
         ⟨le_min zero_le_one (add_nonneg hz.1 (le_max_left _ _)), min_le_left _ _⟩
       rw [hh, gAmb_eq_on_spiral le_rfl hzh_in] at hpeq
@@ -1270,7 +1283,8 @@ private theorem kinSpace_not_fixedPointProperty : ¬FixedPointProperty KinSpace 
         · have hsc0 : hScale (rad (spiralPt Real.pi z)) = 0 := by
             simp only [hScale, le_refl, rad_spiralPt Real.pi_pos.le z, r0, ↓reduceIte]
           rw [hAmb, hsc0, hmax]
-          simp [spiralPt, rho, min_eq_right hz.2]
+          simp only [spiralPt, rho, cos_pi, mul_neg, mul_one, sin_pi, mul_zero, zero_mul, neg_zero,
+              add_zero, min_eq_right hz.2, sub_self, zero_add, div_one, cos_zero, sin_zero]
         · have hrgt : r0 < rad (spiralPt t z) := by
             rw [rad_spiralPt ht z, r0]; exact rho_strictMono Real.pi_pos.le ht hgt
           have hsc : hScale (rad (spiralPt t z)) = -(rho (t - Real.pi) / rho t) := by
@@ -1579,7 +1593,7 @@ private instance : SecondCountableTopology TreePol := by
       intro p hp
       have hpO : p ∈ qMap ⁻¹' O := by
         have hpy : qMap p = y := hp
-        simp [hpy, hyO]
+        simp only [mem_preimage, hpy, hyO]
       obtain ⟨U, hUB, hpU, hUO⟩ := hBbas.exists_subset_of_mem_open hpO hpre_o
       exact mem_iUnion₂.2 ⟨⟨U, hUB⟩, hUO, hpU⟩
     obtain ⟨t, htS, htfin, ht⟩ := hFcmp.elim_finite_subcover_image
@@ -1613,14 +1627,14 @@ private def cyl (N : ℕ) (p : Fin N → Bool) : Set Cantor :=
 
 private lemma isOpen_cyl (N : ℕ) (p : Fin N → Bool) : IsOpen (cyl N p) := by
   have heq : cyl N p = ⋂ i : Fin N, (fun a : Cantor ↦ a i.val) ⁻¹' {p i} := by
-    ext a; simp [cyl]
+    ext a; simp only [cyl, mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff]
   rw [heq]
   exact isOpen_iInter_of_finite fun i ↦
     (isOpen_discrete _).preimage (continuous_apply i.val)
 
 private lemma isClosed_cyl (N : ℕ) (p : Fin N → Bool) : IsClosed (cyl N p) := by
   have heq : cyl N p = ⋂ i : Fin N, (fun a : Cantor ↦ a i.val) ⁻¹' {p i} := by
-    ext a; simp [cyl]
+    ext a; simp only [cyl, mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff]
   rw [heq]
   exact isClosed_iInter fun i ↦
     (isClosed_discrete _).preimage (continuous_apply i.val)
@@ -1685,7 +1699,7 @@ private lemma locallyConnected_at_pos {c : Cantor} {t : I} (ht0 : t ≠ 0)
   let K : Set I := {s : I | |(s : ℝ) - (t : ℝ)| < δ}
   have hKo : IsOpen K :=
     isOpen_lt ((continuous_subtypeVal.sub continuous_const).abs) continuous_const
-  have htK : t ∈ K := by simp [K, hδ]
+  have htK : t ∈ K := by simp only [mem_ofPred_eq, sub_self, abs_zero, hδ, K]
   have hKJ : K ⊆ J := fun s hs ↦ hballJ (by
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
     exact lt_of_lt_of_le hs ((min_le_left _ _).trans (min_le_left _ _)))
@@ -2135,7 +2149,7 @@ private lemma countableDimensional_upperTree (N : ℕ) :
           pow_le_pow_of_le_one (by positivity) (by norm_num) hge
         have hle : (1 / 2 : ℝ) ^ N ≤ (s : ℝ) := hs.1
         linarith
-      simp [cOf, hnN]
+      simp only [hnN, ↓reduceDIte, cOf]
     · rintro ⟨p, ⟨s, hs⟩, rfl⟩
       exact ⟨cOf p, s, hs, rfl⟩
   let eFin : (Fin N → Bool) ≃ Fin (Fintype.card (Fin N → Bool)) := Fintype.equivFin _
@@ -2391,13 +2405,13 @@ private theorem sq_norm_truncate (N : ℕ) (x : CompleteErdosSpace) :
     ‖(CompleteErdosSpace.truncate N x).val‖ ^ 2 = ∑ i ∈ Finset.range N, (x.val i) ^ 2 := by
   rw [sq_norm_eq_tsum]
   rw [tsum_eq_sum (s := Finset.range N) (fun i hi ↦ by
-    have hge : ¬ i < N := by simpa [Finset.mem_range] using hi
+    have hge : ¬ i < N := by simpa only [not_lt, Finset.mem_range] using hi
     rw [CompleteErdosSpace.truncate_apply]
     simp [hge])]
   refine Finset.sum_congr rfl fun i hi ↦ ?_
   have hlt : i < N := Finset.mem_range.mp hi
   rw [CompleteErdosSpace.truncate_apply]
-  simp [hlt]
+  simp only [hlt, ↓reduceIte]
 
 private theorem sq_norm_eq_add_tail (N : ℕ) (x : CompleteErdosSpace) :
     ‖x.val‖ ^ 2 = ‖(CompleteErdosSpace.truncate N x).val‖ ^ 2 +
@@ -2442,13 +2456,13 @@ private theorem prefixCone_continuous (N : ℕ) (x : CompleteErdosSpace) :
     refine ⟨(1 + R)⁻¹, inv_pos.mpr hR, fun w hw ↦ ?_⟩
     by_cases hwp : w = CompleteErdosInfinity.point
     · subst hwp
-      simpa [prefixCone] using hε
+      simpa only [prefixCone, ↓reduceDIte, dist_self, gt_iff_lt] using hε
     · have hcone_p : prefixCone N x CompleteErdosInfinity.point = CompleteErdosInfinity.point := by
-        simp [prefixCone]
+        simp only [prefixCone, ↓reduceDIte]
       have hcone_w : prefixCone N x w = CompleteErdosInfinity.ofErdos
           (CompleteErdosSpace.replacePrefix N x
             (CompleteErdosInfinity.punctureRecover ⟨w, hwp⟩)) := by
-        simp [prefixCone, hwp]
+        simp only [prefixCone, hwp, ↓reduceDIte, ne_eq]
       rw [hcone_p, hcone_w, CompleteErdosInfinity.dist_ofErdos_point]
       let u := CompleteErdosInfinity.punctureRecover ⟨w, hwp⟩
       have hwu : CompleteErdosInfinity.ofErdos u = w :=
@@ -2465,7 +2479,7 @@ private theorem prefixCone_continuous (N : ℕ) (x : CompleteErdosSpace) :
       have hpos1 : 0 < 1 + ‖(CompleteErdosSpace.replacePrefix N x u).val‖ := by positivity
       have hinv : (1 + ‖(CompleteErdosSpace.replacePrefix N x u).val‖)⁻¹ < (ε⁻¹)⁻¹ :=
         (inv_lt_inv₀ hpos1 (inv_pos.mpr hε)).mpr (by linarith)
-      simpa using hinv
+      simpa only [ne_eq, gt_iff_lt, inv_inv] using hinv
   · let U : Set CompleteErdosInfinity := {CompleteErdosInfinity.point}ᶜ
     have hU : IsOpen U := isClosed_singleton.isOpen_compl
     have hzU : z ∈ U := hz
@@ -2499,7 +2513,8 @@ private theorem eq_q_of_prefix_disjoint {f : CompleteErdosInfinity → CompleteE
     rintro _ ⟨z, rfl⟩
     by_cases hz : z = CompleteErdosInfinity.point
     · subst hz
-      simpa [prefixCone] using hq
+      simpa only [Function.comp_apply, prefixCone, ↓reduceDIte, mem_compl_iff, mem_singleton_iff,
+          ne_eq] using hq
     · simp only [Function.comp_apply, prefixCone, hz, ↓reduceDIte, mem_compl_iff,
         mem_singleton_iff]
       apply hdisj
@@ -2509,7 +2524,7 @@ private theorem eq_q_of_prefix_disjoint {f : CompleteErdosInfinity → CompleteE
           (CompleteErdosSpace.truncate N (CompleteErdosInfinity.punctureRecover ⟨z, hz⟩)).val i =
         x.val i
       rw [CompleteErdosSpace.truncate_apply, CompleteErdosSpace.truncate_apply]
-      simp [hi]
+      simp only [hi, ↓reduceIte, ne_eq, add_sub_cancel_right]
   have hpre : IsPreconnected (range (f ∘ prefixCone N x)) :=
     isPreconnected_range (hf.comp hcone_cont)
   have hsing : (range (f ∘ prefixCone N x)).Subsingleton :=
@@ -2733,7 +2748,7 @@ private theorem no_closed_bounded_avoiding_prefix {F : Set CompleteErdosSpace}
           ((seq j).pt.val L) ^ 2 := by
         change ((seq j).pt.val L - (CompleteErdosSpace.truncate L (seq j).pt).val L) ^ 2 = _
         rw [CompleteErdosSpace.truncate_apply]
-        simp
+        simp only [lt_self_iff_false, ↓reduceIte, sub_zero]
       rw [← hL]
       exact (summable_sq _).le_tsum L (fun i _ ↦ sq_nonneg _)
     have hsq_lt : ((seq j).pt.val L) ^ 2 < ((1 / 2 : ℝ) ^ k) ^ 2 := by
@@ -2776,7 +2791,8 @@ private theorem no_closed_bounded_avoiding_prefix {F : Set CompleteErdosSpace}
     have h2 : x.val i = (seq j).pt.val i := by
       have hne : i ≠ L := by omega
       change (seq j).pt.val i + lp.single (E := fun _ : ℕ ↦ ℝ) 2 L _ i = _
-      simp [lp.single_apply, hne]
+      simp only [one_div, inv_pow, lp.single_sub, AddSubgroupClass.coe_sub, PreLp.sub_apply,
+          lp.single_apply, ne_eq, hne, not_false_eq_true, Pi.single_eq_of_ne, sub_self, add_zero]
     exact h1.trans (h2.trans ((seq j).inPrev.2 i hi))
   have hy_le : ‖y.val‖ ^ 2 ≤ maxSq F (seq j).prevPt (seq j).prevCut :=
     sq_le_maxSq hR hy_prev
@@ -2794,13 +2810,15 @@ private theorem no_closed_bounded_avoiding_prefix {F : Set CompleteErdosSpace}
       have h2 : x.val i = (seq j).pt.val i := by
         have hne : i ≠ L := by omega
         change (seq j).pt.val i + lp.single (E := fun _ : ℕ ↦ ℝ) 2 L _ i = _
-        simp [lp.single_apply, hne]
+        simp only [one_div, inv_pow, lp.single_sub, AddSubgroupClass.coe_sub, PreLp.sub_apply,
+            lp.single_apply, ne_eq, hne, not_false_eq_true, Pi.single_eq_of_ne, sub_self, add_zero]
       rw [h1, h2]
     have hyL : (y.val L) ^ 2 = (1 / 4 : ℝ) ^ k := by
       have h1 : y.val L = x.val L := hy.2 L (Nat.lt_succ_self L)
       have h2 : x.val L = (1 / 2 : ℝ) ^ k := by
         change (seq j).pt.val L + lp.single (E := fun _ : ℕ ↦ ℝ) 2 L _ L = _
-        simp [lp.single_apply]
+        simp only [one_div, inv_pow, lp.single_sub, AddSubgroupClass.coe_sub, PreLp.sub_apply,
+            lp.single_apply, Pi.single_eq_same, add_sub_cancel]
       rw [h1, h2, ← pow_mul, mul_comm, pow_mul]; norm_num
     linarith
   have hsq_j := sq_norm_eq_add_tail L (seq j).pt
@@ -2845,7 +2863,7 @@ theorem completeErdosInfinity_fixedPointProperty : FixedPointProperty CompleteEr
       have hpos : 0 < 1 + ‖y.val‖ := by positivity
       have hinv : (1 + ‖y.val‖)⁻¹ < (r⁻¹)⁻¹ :=
         (inv_lt_inv₀ hpos (inv_pos.mpr hr)).mpr (by linarith)
-      simpa using hinv
+      simpa only [gt_iff_lt, inv_inv] using hinv
     exact hball hd hy
   let U : Set CompleteErdosSpace := {x : CompleteErdosSpace | ∃ N, prefixSet F x N = ∅}
   have hU_eq : ∀ x ∈ U,
@@ -3072,7 +3090,7 @@ private theorem root_active {x : Space} (h : x ≠ point [] 0) : x.val [] ≠ 0 
     rw [edge_zero]; exact hzero j
   obtain ⟨j, hj⟩ := hact
   obtain ⟨w, hw, hxw⟩ := active_at_depth x j hj 0 (Nat.zero_le _)
-  simpa [List.length_eq_zero_iff.mp hw] using hxw
+  simpa only [ne_eq, List.length_eq_zero_iff.mp hw] using hxw
 
 private noncomputable def posOn (w : Word) (x : Space) : unitInterval :=
   ⟨x.val w / scale w, div_nonneg (bounds x w).1 (scale_pos _).le,
@@ -3091,9 +3109,11 @@ private theorem exists_child {x : Space} {w : Word} (hw : x.val w ≠ 0)
   obtain ⟨j, hj, hxj⟩ := hact
   obtain ⟨v, hv, hxv⟩ := active_at_depth x j hxj (w.length + 1) hj
   cases v with
-  | nil => simp at hv
+  | nil => simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff,
+      List.length_eq_zero_iff, one_ne_zero, and_false] at hv
   | cons k u =>
-    have hl : u.length = w.length := by simpa using hv
+    have hl : u.length = w.length := by simpa only [List.length_cons,
+        Nat.add_right_cancel_iff] using hv
     have heu : u = w := by
       by_contra hne
       have he := low_match (j := u) x hw hl.le
@@ -3121,7 +3141,7 @@ private theorem branchTree_hasCountableDispersionSet : HasCountableDispersionSet
     have hsub : D ⊆ ⋃ p : Word × ℚ, f p := by
       rintro z ⟨w, q, h0, h1, rfl⟩
       refine mem_iUnion.2 ⟨(w, q), ?_⟩
-      simp [f, h0, h1]
+      simp only [h0, h1, and_self, ↓reduceDIte, mem_singleton_iff, f]
     have huc : (⋃ p : Word × ℚ, f p).Countable := by
       refine countable_iUnion fun p ↦ ?_
       dsimp only [f]
@@ -3254,7 +3274,7 @@ private theorem joinedIn_edge_segment {U : Set Space} {u : Word} {a b : unitInte
   refine ⟨{
     toFun := fun t ↦ point u (f t)
     continuous_toFun := (continuous_point u).comp hf
-    source' := by congr 1; ext; simp [f]
+    source' := by congr 1; ext; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, f]
     target' := by congr 1; ext; simp [f] }, fun t ↦ ?_⟩
   apply hseg (f t)
   by_cases hab : (a : ℝ) ≤ (b : ℝ)
@@ -3283,7 +3303,7 @@ private theorem joinedIn_ball_of_active_ancestor {w₀ : Word} {t₀ : unitInter
         push Not at hgt
         have hne : k :: u ≠ w₀ := fun h ↦ by subst h; omega
         exact hk (edge_coord_zero _ (by omega) hne)
-      simp at hlen
+      simp only [List.length_cons, Order.add_one_le_iff] at hlen
       omega
   | succ m ih =>
     intro u hle hu hin
@@ -3506,13 +3526,15 @@ private def cubeRoot : Fin 3 → ℂ
 private def cDot (z w : ℂ) : ℝ := z.re * w.re + z.im * w.im
 
 private lemma cDot_eq_mul_star_re (z w : ℂ) : cDot z w = (z * star w).re := by
-  simp [cDot, Complex.mul_re]
+  simp only [cDot, RCLike.star_def, Complex.mul_re, Complex.conj_re, Complex.conj_im, mul_neg,
+      sub_neg_eq_add]
 
 private lemma cubeRoot_sum_zero : ∑ i : Fin 3, cubeRoot i = 0 := by
   rw [Fin.sum_univ_three]
   apply Complex.ext
   · simp [cubeRoot]; ring
-  · simp [cubeRoot]
+  · simp only [cubeRoot, one_div, Complex.add_im, Complex.one_im, zero_add, add_neg_cancel,
+      Complex.zero_im]
 
 private lemma cDot_cubeRoot_pos (z : Circle) : ∃ i : Fin 3, 0 < cDot (z : ℂ) (cubeRoot i) := by
   by_contra h
@@ -3594,7 +3616,7 @@ private theorem exists_continuous_extend_circle {X : Type*} [MetricSpace X]
     dsimp only [d]
     split_ifs with hne
     · have hVu : V i = univ := compl_empty_iff.1 hne
-      simp [hVu]
+      simp only [zero_lt_one, hVu, mem_univ]
     · rw [lt_min_iff]
       have hne' : (V i)ᶜ.Nonempty := Set.ne_empty_iff_nonempty.1 hne
       rw [← (hVo i).isClosed_compl.notMem_iff_infDist_pos hne', mem_compl_iff, not_not]
@@ -3602,7 +3624,7 @@ private theorem exists_continuous_extend_circle {X : Type*} [MetricSpace X]
   let S : X → ℝ := fun x ↦ ∑ i : Fin 3, d i x
   have hS_cont : Continuous S := by
     have hEq : S = fun x ↦ d 0 x + d 1 x + d 2 x := funext fun x ↦ by
-      simp [S, Fin.sum_univ_three]
+      simp only [Fin.sum_univ_three, Fin.isValue, S]
     rw [hEq]
     exact ((hd_cont 0).add (hd_cont 1)).add (hd_cont 2)
   have hS_pos : ∀ x, 0 < S x := fun x ↦ by
@@ -3630,7 +3652,7 @@ private theorem exists_continuous_extend_circle {X : Type*} [MetricSpace X]
   let v : X → ℂ := fun x ↦ ∑ i : Fin 3, (ρ i x : ℂ) * cubeRoot i
   have hv_cont : Continuous v := by
     have hEq : v = fun x ↦ (ρ 0 x : ℂ) * cubeRoot 0 + (ρ 1 x : ℂ) * cubeRoot 1 +
-        (ρ 2 x : ℂ) * cubeRoot 2 := funext fun x ↦ by simp [v, Fin.sum_univ_three]
+        (ρ 2 x : ℂ) * cubeRoot 2 := funext fun x ↦ by simp only [Fin.sum_univ_three, Fin.isValue, v]
     rw [hEq]
     exact (((Complex.continuous_ofReal.comp (hρ_cont 0)).mul continuous_const).add
       ((Complex.continuous_ofReal.comp (hρ_cont 1)).mul continuous_const)).add
@@ -3691,7 +3713,7 @@ private theorem exists_continuous_extend_circle {X : Type*} [MetricSpace X]
     have := congrArg (fun f : C(A, ℝ) ↦ f a) hβ
     exact this
   have hratio_norm : ‖ratio a‖ = 1 := by
-    simp [ratio, Circle.norm_coe]
+    simp only [RCLike.star_def, Complex.norm_mul, Circle.norm_coe, RCLike.norm_conj, mul_one, ratio]
   have hexp : (Circle.exp (β a) : ℂ) = ratio a := by
     rw [Circle.coe_exp, hβa]
     have := Complex.norm_mul_exp_arg_mul_I (ratio a)
@@ -3836,7 +3858,8 @@ private lemma arcHull_prefix_of_injective_path {a b : X} (p : Path a b) (hp : Fu
       have hseg : Path.segment ((0 : I) : ℝ) (t : ℝ) s = (u : ℝ) := by
         change AffineMap.lineMap (0 : ℝ) (t : ℝ) ((u : ℝ) / (t : ℝ)) = (u : ℝ)
         rw [AffineMap.lineMap_apply_module]
-        simp [ne_of_gt htpos]
+        simp only [smul_eq_mul, mul_zero, isUnit_iff_ne_zero, ne_eq, ne_of_gt htpos,
+            not_false_eq_true, IsUnit.div_mul_cancel, zero_add]
       rw [hseg, p.extend_extends']
 
 omit [LocallyConnectedSpace X] in

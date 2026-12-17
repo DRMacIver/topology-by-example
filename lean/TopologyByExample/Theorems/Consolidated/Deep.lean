@@ -292,7 +292,7 @@ theorem lineSet_infinite {a : Vec3} (ha : a ≠ 0) : (lineSet a).Infinite := by
       · have h1 : t • v = -u := eq_neg_of_add_eq_zero_right h0
         have h2 := congrArg (fun w : Vec3 ↦ t⁻¹ • w) h1
         simp only [smul_smul, inv_mul_cancel₀ ht, one_smul, smul_neg] at h2
-        simpa [neg_smul] using h2
+        simpa only [neg_smul] using h2
     exact hcr ((cross3_eq_zero_iff hu).2 ⟨-t⁻¹, this⟩)
   let f : ℝ → RP2 := fun t ↦ mkPt (u + t • v) (huv t)
   have hf_mem : range f ⊆ lineSet a := by
@@ -311,7 +311,8 @@ theorem lineSet_infinite {a : Vec3} (ha : a ≠ 0) : (lineSet a).Infinite := by
       linarith
     by_cases hc1 : c = 1
     · subst hc1
-      have hst0 : (s - t) • v = 0 := by simpa using hcomb
+      have hst0 : (s - t) • v = 0 := by simpa only [smul_eq_zero, sub_self, zero_smul, one_mul,
+          zero_add] using hcomb
       have hv0 : v = 0 := by
         have hne0 : s - t ≠ 0 := sub_ne_zero.2 hne_st
         exact (smul_eq_zero.1 hst0).resolve_left hne0
@@ -798,9 +799,9 @@ theorem projHomeo_exists_fixedPoint (M : Matrix (Fin 3) (Fin 3) ℝ) (hM : M.det
   obtain ⟨v, hv, hMv0⟩ := Matrix.exists_mulVec_eq_zero_iff.2 ht
   have hMv : M *ᵥ v = t • v := by
     have hsub : M *ᵥ v - (t • (1 : Matrix (Fin 3) (Fin 3) ℝ)) *ᵥ v = 0 := by
-      simpa [Matrix.sub_mulVec] using hMv0
+      simpa only [sub_mulVec] using hMv0
     have h1 : M *ᵥ v = (t • (1 : Matrix (Fin 3) (Fin 3) ℝ)) *ᵥ v := sub_eq_zero.1 hsub
-    simpa [Matrix.smul_mulVec, Matrix.one_mulVec] using h1
+    simpa only [smul_mulVec, one_mulVec] using h1
   have ht0 : t ≠ 0 := by
     intro h0
     rw [h0, zero_smul] at hMv
@@ -840,8 +841,10 @@ private theorem aff_inj {x₁ y₁ x₂ y₂ : ℝ} (h : aff x₁ y₁ = aff x�
   have h2 : (1 : ℝ) = c * 1 := by simpa [Pi.smul_apply] using congrFun hc 2
   have hc1 : c = 1 := by linarith
   subst hc1
-  have h0 : x₁ = 1 * x₂ := by simpa [Pi.smul_apply] using congrFun hc 0
-  have h1 : y₁ = 1 * y₂ := by simpa [Pi.smul_apply] using congrFun hc 1
+  have h0 : x₁ = 1 * x₂ := by simpa only [one_mul, Fin.isValue, cons_val_zero, Pi.smul_apply,
+      smul_eq_mul] using congrFun hc 0
+  have h1 : y₁ = 1 * y₂ := by simpa only [one_mul, Fin.isValue, cons_val_one, cons_val_zero,
+      Pi.smul_apply, smul_eq_mul] using congrFun hc 1
   exact ⟨by linarith, by linarith⟩
 
 private theorem ringHom_real_eq_id (σ : ℝ →+* ℝ) : ∀ x : ℝ, σ x = x := by
@@ -874,11 +877,13 @@ private theorem homeo_fix_Linf_of_fix_aff (g : RP2 ≃ₜ RP2)
   let Linf : Set RP2 := lineSet ![0, 0, 1]
   have haff_not_Linf : ∀ x y : ℝ, aff x y ∉ Linf := fun x y h ↦ by
     have : dot3 ![0, 0, 1] ![x, y, 1] = 0 := h
-    simp [dot3] at this
+    simp only [dot3, Fin.isValue, cons_val_zero, zero_mul, cons_val_one, add_zero, cons_val,
+        mul_one, zero_add, one_ne_zero] at this
   obtain ⟨v, hv, rfl⟩ := exists_rep p
   have hv2 : v 2 = 0 := by
     have : dot3 ![0, 0, 1] v = 0 := hpL
-    simpa [dot3] using this
+    simpa only [Fin.isValue, dot3, cons_val_zero, zero_mul, cons_val_one, add_zero, cons_val,
+        one_mul, zero_add] using this
   by_cases hv0 : v 0 = 0
   · have hv1 : v 1 ≠ 0 := fun h1 ↦ hv (vec3_ext hv0 h1 hv2)
     have heq : mkPt v hv = mkPt ![0, 1, 0] vec_ne_zero_1 :=
@@ -905,7 +910,8 @@ private theorem homeo_fix_Linf_of_fix_aff (g : RP2 ≃ₜ RP2)
     obtain ⟨q, hq⟩ := lineSet_inter_eq_singleton
       (fun h ↦ by have := congrFun h 1; norm_num at this) vec_ne_zero_2 hne_lines
     have hm1 : mkPt ![1, a, 0] (vec_ne_zero_inf a) ∈ Ma := by
-      change dot3 ![a, -1, 0] ![1, a, 0] = 0; simp [dot3]
+      change dot3 ![a, -1, 0] ![1, a, 0] = 0; simp only [dot3, Fin.isValue, cons_val_zero, mul_one,
+          cons_val_one, neg_mul, one_mul, add_neg_cancel, cons_val, mul_zero, add_zero]
     have hm2 : mkPt ![1, a, 0] (vec_ne_zero_inf a) ∈ Linf := by
       change dot3 ![0, 0, 1] ![1, a, 0] = 0; simp only [dot3, Fin.isValue, cons_val_zero, mul_one,
           cons_val_one, zero_mul, add_zero, cons_val, mul_zero]
@@ -949,7 +955,8 @@ private theorem homeo_eq_refl_of_fix_frame (g : RP2 ≃ₜ RP2)
     · simp only [Fin.isValue, Pi.smul_apply, cons_val, smul_eq_mul, mul_one]
   have haff_not_Linf : ∀ x y : ℝ, aff x y ∉ Linf := fun x y h ↦ by
     have : dot3 ![0, 0, 1] ![x, y, 1] = 0 := h
-    simp [dot3] at this
+    simp only [dot3, Fin.isValue, cons_val_zero, zero_mul, cons_val_one, add_zero, cons_val,
+        mul_one, zero_add, one_ne_zero] at this
   have hg_aff : ∀ x y : ℝ, ∃ x' y' : ℝ, g (aff x y) = aff x' y' := fun x y ↦ by
     refine haff_of_not_Linf (g (aff x y)) fun hmem ↦ ?_
     rw [← hLinf_fix] at hmem
@@ -1030,7 +1037,9 @@ private theorem homeo_eq_refl_of_fix_frame (g : RP2 ≃ₜ RP2)
   -- Point at infinity on the diagonal `dInf = [1 : 1 : 0]` is fixed
   let dInf : RP2 := mkPt ![1, 1, 0] (vec_ne_zero_inf 1)
   have hdInf_fix : g dInf = dInf := by
-    have hmemD : dInf ∈ Diag := by change dot3 ![1, -1, 0] ![1, 1, 0] = 0; simp [dot3]
+    have hmemD : dInf ∈ Diag := by change dot3 ![1, -1, 0] ![1, 1, 0] = 0; simp only [dot3,
+        Fin.isValue, cons_val_zero, mul_one, cons_val_one, add_neg_cancel, cons_val, mul_zero,
+        add_zero]
     have hmemI : dInf ∈ Linf := by change dot3 ![0, 0, 1] ![1, 1, 0] = 0; simp only [dot3,
         Fin.isValue, cons_val_zero, mul_one, cons_val_one, add_zero, cons_val, mul_zero]
     have hne : Diag ≠ Linf := fun h ↦ by
@@ -1264,7 +1273,7 @@ theorem homeo_eq_projHomeo (h : RP2 ≃ₜ RP2) :
   ext p
   have hp : φ.symm (h p) = p := congrArg (fun f : RP2 ≃ₜ RP2 ↦ f p) hg_refl
   have := congrArg φ hp
-  simpa using this
+  simpa only [Homeomorph.apply_symm_apply] using this
 
 /-- Every autohomeomorphism of `RP2` with the co-line topology has a fixed point. -/
 theorem hfpp : HomeomorphismFixedPointProperty RP2 := by
@@ -2564,7 +2573,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace IteratedPseudoArc := by
       (show 0 < ε / (8 * pArcScaleBound) by positivity) (show (1 / 2 : ℝ) < 1 by norm_num)
     have hbound : 8 * pArcScaleBound / (2 : ℝ) ^ m₀ < ε := by
       have h1 : (1 : ℝ) / (2 : ℝ) ^ m₀ < ε / (8 * pArcScaleBound) := by
-        simpa [one_div_pow] using hm₀
+        simpa only [one_div, inv_pow] using hm₀
       have h2 := (lt_div_iff₀' (show 0 < 8 * pArcScaleBound by positivity)).1 h1
       have h3 : 8 * pArcScaleBound * (1 / (2 : ℝ) ^ m₀) = 8 * pArcScaleBound / (2 : ℝ) ^ m₀ := by
         ring

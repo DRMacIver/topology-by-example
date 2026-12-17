@@ -188,7 +188,8 @@ theorem IsLomega1omegaIndiscernible.pair_const {a : I → M}
     intro p q hpq x y hxy
     match x, y with
     | 0, 0 => exact absurd hxy (by decide)
-    | 0, 1 => simpa using hpq
+    | 0, 1 => simpa only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_fin_one, gt_iff_lt] using hpq
     | 1, 0 => exact absurd hxy (by decide)
     | 1, 1 => exact absurd hxy (by decide)
   exact h 2 φ ![i₁, i₂] (aux hi) ![j₁, j₂] (aux hj)
@@ -338,7 +339,7 @@ theorem realizesTemplate_restrict {a : I → M}
   -- `e ∘ t : Fin n → I` is strictly increasing, so we can use it as a witness.
   have heT : StrictMono (e ∘ t) := e.strictMono.comp ht
   have := h.template_truth_iff φ heT
-  simpa [Function.comp_assoc] using this
+  simpa only [Function.comp_assoc] using this
 
 /-- Reindexing an indiscernible sequence by an order isomorphism `e : J ≃o I`
 produces a sequence that realizes the same template. -/
@@ -360,13 +361,13 @@ theorem template_reindex {a : I → M}
   refine ⟨?_, ?_⟩
   · rintro ⟨s, hs, hφ⟩
     refine ⟨e ∘ s, e.strictMono.comp hs, ?_⟩
-    simpa [Function.comp_assoc] using hφ
+    simpa only [Function.comp_assoc] using hφ
   · rintro ⟨t, ht, hφ⟩
     refine ⟨e.symm ∘ t, e.symm.strictMono.comp ht, ?_⟩
     have hcomp : (a ∘ e) ∘ (e.symm ∘ t) = a ∘ t := by
       funext i
-      simp [Function.comp]
-    simpa [hcomp] using hφ
+      simp only [Function.comp, OrderIso.apply_symm_apply]
+    simpa only [hcomp] using hφ
 
 end IsLomega1omegaIndiscernible
 
@@ -1322,7 +1323,7 @@ private theorem func_congr_step (f : L.Functions n) (args : Fin n → L.Term Emp
     congr 1
     · congr 1; funext j
       split
-      · simp [Term.subst, Sum.elim_inl, Function.comp_apply]
+      · simp only [Term.subst, Fin.isValue, Sum.elim_inl, Function.comp_apply]
       · exact term_subst_empty_aux (args j) s
     · congr 1; funext j; exact term_subst_empty_aux (args j) s
   -- φ(args i) = "f(args) = f(args)" which is in S by C5 (reflexivity)
@@ -1373,7 +1374,7 @@ theorem func_congr (f : L.Functions n) (a b : Fin n → L.Term Empty)
         (Term.func f (fun j => if j.val < k then b j else a j)) from by
     have hmixed_n := h n le_rfl
     have heq : (fun j : Fin n => if j.val < n then b j else a j) = b := by
-      funext j; simp [j.isLt]
+      funext j; simp only [j.isLt, ↓reduceIte]
     rwa [heq] at hmixed_n
   intro k
   induction k with
@@ -1443,7 +1444,7 @@ private theorem rel_mem_of_update (R : L.Relations n) (args : Fin n → L.Term E
           (Sum.elim (Term.relabel Sum.inl ∘ fun _ => s) (Term.var ∘ Sum.inr)))) = _
     congr 1; funext j
     split
-    · simp [Term.subst, Sum.elim_inl, Function.comp_apply]
+    · simp only [Term.subst, Fin.isValue, Sum.elim_inl, Function.comp_apply]
     · exact term_subst_empty_aux (args j) s
   -- φ(args i) = "R(args)" which is in S by hypothesis
   have hφ_ai : φ.subst (fun _ => args i) ∈ S := by
@@ -1474,7 +1475,7 @@ theorem rel_congr (R : L.Relations n) (a b : Fin n → L.Term Empty)
     have heq : (fun j : Fin n => (if j.val < n then b j else a j).relabel
         (Sum.inl : Empty → Empty ⊕ Fin 0)) =
         (fun j => (b j).relabel (Sum.inl : Empty → Empty ⊕ Fin 0)) := by
-      funext j; simp [j.isLt]
+      funext j; simp only [j.isLt, ↓reduceIte]
     rw [heq] at hmixed_n
     exact propext hmixed_n
   intro k
@@ -2718,7 +2719,7 @@ theorem baseRelSym_ne_graphRelSym (p : Σ n, L.Relations n) (q : Σ n, L.Functio
   rw [baseRelSym, graphRelSym, Sigma.mk.injEq] at h
   obtain ⟨rfl, h2⟩ := h
   rw [heq_eq_eq] at h2
-  simp at h2
+  simp only [reduceCtorEq] at h2
 
 /-! Singleton preimages of the two embeddings — the Sigma-free interface the back-translation
 occurrence calculus computes with. -/
@@ -2726,12 +2727,12 @@ occurrence calculus computes with. -/
 theorem baseRelSym_preimage_base_singleton (p : Σ n, L.Relations n) :
     baseRelSym L ⁻¹' {baseRelSym L p} = {p} := by
   ext q
-  simp [baseRelSym_injective.eq_iff]
+  simp only [Set.mem_preimage, Set.mem_singleton_iff, baseRelSym_injective.eq_iff]
 
 theorem graphRelSym_preimage_graph_singleton (q : Σ n, L.Functions n) :
     graphRelSym L ⁻¹' {graphRelSym L q} = {q} := by
   ext p
-  simp [graphRelSym_injective.eq_iff]
+  simp only [Set.mem_preimage, Set.mem_singleton_iff, graphRelSym_injective.eq_iff]
 
 theorem graphRelSym_preimage_base_singleton (p : Σ n, L.Relations n) :
     graphRelSym L ⁻¹' {baseRelSym L p} = ∅ := by
@@ -2775,7 +2776,7 @@ theorem relSym_inter (F₁ : Set (Σ n, L.Functions n)) (R₁ : Set (Σ n, L.Rel
     ← Set.image_inter baseRelSym_injective, ← Set.image_inter graphRelSym_injective]
 
 @[simp] theorem relSym_empty : relSym L ∅ ∅ = ∅ := by
-  simp [relSym]
+  simp only [relSym, Set.image_empty, Std.le_refl, sup_of_le_left]
 
 /-- `relSym` turns unions of symbol sets into unions — the algebra the exact occurrence
 identity of the formula translation steps through at binary connectives. -/
@@ -2829,7 +2830,7 @@ theorem Term.functionsIn_onTerm {α : Type} (t : L.Term α) :
     (g.onTerm t).functionsIn =
       (fun p : Σ n, L.Functions n => ⟨p.1, g.onFunction p.2⟩) '' t.functionsIn := by
   induction t with
-  | var x => simp [LHom.onTerm, Term.functionsIn]
+  | var x => simp only [LHom.onTerm, functionsIn, Set.image_empty]
   | func f ts ih =>
     simp only [LHom.onTerm, Term.functionsIn, Set.image_insert_eq, Set.image_iUnion, ih]
 
@@ -2840,7 +2841,7 @@ theorem BoundedFormulaω.functionsIn_mapLanguage {α : Type} {n : ℕ}
     (φ.mapLanguage g).functionsIn =
       (fun p : Σ n, L.Functions n => ⟨p.1, g.onFunction p.2⟩) '' φ.functionsIn := by
   induction φ with
-  | falsum => simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.functionsIn]
+  | falsum => simp only [mapLanguage, functionsIn, Set.image_empty]
   | equal t u =>
     simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.functionsIn, Term.functionsIn_onTerm,
       Set.image_union]
@@ -2848,12 +2849,12 @@ theorem BoundedFormulaω.functionsIn_mapLanguage {α : Type} {n : ℕ}
     simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.functionsIn, Term.functionsIn_onTerm,
       Set.image_iUnion]
   | imp φ ψ ihφ ihψ =>
-    simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.functionsIn, ihφ, ihψ, Set.image_union]
-  | all φ ih => simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.functionsIn, ih]
+    simp only [mapLanguage, functionsIn, ihφ, ihψ, Set.image_union]
+  | all φ ih => simp only [mapLanguage, functionsIn, ih]
   | iSup φs ih =>
-    simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.functionsIn, ih, Set.image_iUnion]
+    simp only [mapLanguage, functionsIn, ih, Set.image_iUnion]
   | iInf φs ih =>
-    simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.functionsIn, ih, Set.image_iUnion]
+    simp only [mapLanguage, functionsIn, ih, Set.image_iUnion]
 
 /-! ## `relationsIn` of a language-mapped formula (companion to `functionsIn_mapLanguage`) -/
 
@@ -2862,16 +2863,16 @@ theorem BoundedFormulaω.relationsIn_mapLanguage {L L' : Language} (g : L →ᴸ
     (φ.mapLanguage g).relationsIn =
       (fun p : Σ n, L.Relations n => ⟨p.1, g.onRelation p.2⟩) '' φ.relationsIn := by
   induction φ with
-  | falsum => simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.relationsIn]
-  | equal t u => simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.relationsIn]
-  | rel R ts => simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.relationsIn]
+  | falsum => simp only [mapLanguage, relationsIn, Set.image_empty]
+  | equal t u => simp only [mapLanguage, relationsIn, Set.image_empty]
+  | rel R ts => simp only [mapLanguage, relationsIn, Set.image_singleton]
   | imp φ ψ ihφ ihψ =>
-    simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.relationsIn, ihφ, ihψ, Set.image_union]
-  | all φ ih => simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.relationsIn, ih]
+    simp only [mapLanguage, relationsIn, ihφ, ihψ, Set.image_union]
+  | all φ ih => simp only [mapLanguage, relationsIn, ih]
   | iSup φs ih =>
-    simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.relationsIn, ih, Set.image_iUnion]
+    simp only [mapLanguage, relationsIn, ih, Set.image_iUnion]
   | iInf φs ih =>
-    simp [BoundedFormulaω.mapLanguage, BoundedFormulaω.relationsIn, ih, Set.image_iUnion]
+    simp only [mapLanguage, relationsIn, ih, Set.image_iUnion]
 
 end FirstOrder.Language
 
@@ -3057,21 +3058,21 @@ theorem BoundedFormulaω.functionsIn_openBounds :
 /-- A term mentions only finitely many function symbols (it is a finite tree). -/
 theorem Term.functionsIn_finite (t : L.Term α) : t.functionsIn.Finite := by
   induction t with
-  | var x => simp [Term.functionsIn]
+  | var x => simp only [functionsIn, Set.finite_empty]
   | func f ts ih => exact (Set.finite_iUnion ih).insert _
 
 /-- Substitution only adds symbols: `φ`'s own symbols survive (only variables are replaced). -/
 theorem Term.functionsIn_subset_subst (tf : α → L.Term β) (t : L.Term α) :
     t.functionsIn ⊆ (t.subst tf).functionsIn := by
   induction t with
-  | var x => simp [Term.functionsIn]
+  | var x => simp only [functionsIn, subst, Set.empty_subset]
   | func f ts ih => exact Set.insert_subset_insert (Set.iUnion_mono ih)
 
 theorem BoundedFormulaω.functionsIn_subset_subst (tf : α → L.Term β) :
     ∀ {k : ℕ} (φ : L.BoundedFormulaω α k), φ.functionsIn ⊆ (φ.subst tf).functionsIn := by
   intro k φ
   induction φ with
-  | falsum => simp [BoundedFormulaω.functionsIn]
+  | falsum => simp only [functionsIn, Set.empty_subset]
   | equal t₁ t₂ =>
     exact Set.union_subset_union (Term.functionsIn_subset_subst _ _)
       (Term.functionsIn_subset_subst _ _)
@@ -3280,7 +3281,8 @@ def sentenceJConsts {α : Type} {n : ℕ} (φ : L'[[J]].BoundedFormulaω α n) :
 theorem sentenceJConsts_not {α : Type} {n : ℕ} (φ : L'[[J]].BoundedFormulaω α n) :
     sentenceJConsts (L' := L') φ.not = sentenceJConsts (L' := L') φ := by
   ext j
-  simp [sentenceJConsts, BoundedFormulaω.functionsIn]
+  simp only [sentenceJConsts, BoundedFormulaω.functionsIn, Set.empty_subset, sup_of_le_left,
+      Set.mem_ofPred_eq]
 
 /-- A conjunction component's constant support is contained in the conjunction's. -/
 theorem sentenceJConsts_component_iInf {α : Type} {n : ℕ}
@@ -3326,7 +3328,7 @@ def constTerm (j : J) : L'[[J]].Term Empty :=
 theorem constTerm_functionsIn (j : J) :
     (constTerm (L' := L') j).functionsIn =
       {(⟨0, (Sum.inr j : L'[[J]].Functions 0)⟩ : Σ n, L'[[J]].Functions n)} := by
-  simp [constTerm, Term.functionsIn, Set.iUnion_of_empty]
+  simp only [constTerm, Term.functionsIn, Set.iUnion_of_empty, insert_empty_eq]
 
 /-- `openBounds` does not change the constant support. -/
 theorem sentenceJConsts_openBounds {n : ℕ} (φ : L'[[J]].BoundedFormulaω Empty n) :
@@ -4311,11 +4313,11 @@ private def closeWith : ∀ {m k : ℕ}, (Fin m → L.Term (Empty ⊕ Fin k)) �
 
 private theorem extendAssign_castSucc {m k : ℕ} (ρ : Fin m → L.Term (Empty ⊕ Fin k)) (j : Fin m) :
     extendAssign ρ (Fin.castSucc j) = (ρ j).relabel (Sum.map id Fin.castSucc) := by
-  simp [extendAssign]
+  simp only [extendAssign, Fin.lastCases_castSucc]
 
 private theorem extendAssign_last {m k : ℕ} (ρ : Fin m → L.Term (Empty ⊕ Fin k)) :
     extendAssign ρ (Fin.last m) = Term.var (Sum.inr (Fin.last k)) := by
-  simp [extendAssign]
+  simp only [extendAssign, Fin.lastCases_last]
 
 /-- `closeWith` depends on the assignment only pointwise. -/
 private theorem closeWith_congr : ∀ {m k : ℕ} {ρ ρ' : Fin m → L.Term (Empty ⊕ Fin k)}
@@ -4364,13 +4366,13 @@ private theorem relabel_castSucc_subst {k l : ℕ} (ρ' : Fin k → L.Term (Empt
   funext x
   rcases x with e | j
   · rfl
-  · simp [extendAssign_castSucc]
+  · simp only [Function.comp_apply, Sum.map_inr, Sum.elim_inr, extendAssign_castSucc]
 
 private theorem extendAssign_compose {m k l : ℕ} (ρ : Fin m → L.Term (Empty ⊕ Fin k))
     (ρ' : Fin k → L.Term (Empty ⊕ Fin l)) (j : Fin (m + 1)) :
     composeAssign (extendAssign ρ) (extendAssign ρ') j = extendAssign (composeAssign ρ ρ') j := by
   refine Fin.lastCases ?_ (fun j => ?_) j
-  · simp [composeAssign, extendAssign_last]
+  · simp only [composeAssign, extendAssign_last, Term.subst, Sum.elim_inr]
   · simp only [composeAssign, extendAssign_castSucc]
     exact relabel_castSucc_subst ρ' (ρ j)
 
@@ -4405,8 +4407,11 @@ lemmas of `Operations.lean`, exactly as in `openBounds_relabel_sumInr`. -/
 private theorem relabelAux_zero_inl {α β : Type} {k : ℕ} (g : α → β ⊕ Fin k) (a : α) :
     BoundedFormulaω.relabelAux g 0 (Sum.inl a) = Sum.map id (Fin.castAdd 0) (g a) := by
   rcases hg : g a with b | j
-  · simp [BoundedFormulaω.relabelAux, hg, Equiv.sumAssoc]
-  · simp [BoundedFormulaω.relabelAux, hg, Equiv.sumAssoc, finSumFinEquiv]
+  · simp only [Nat.add_zero, BoundedFormulaω.relabelAux, Equiv.sumAssoc, Equiv.coe_fn_mk,
+      Function.comp_apply, Sum.map_inl, hg, Sum.elim_inl, id_eq, Fin.castAdd_zero, Fin.cast_refl]
+  · simp only [Nat.add_zero, BoundedFormulaω.relabelAux, finSumFinEquiv, Fin.castAdd_zero,
+      Fin.cast_refl, Equiv.coe_fn_mk, Equiv.sumAssoc, Function.comp_apply, Sum.map_inl, hg,
+      Sum.elim_inl, Sum.elim_inr, Sum.map_inr, id_eq]
 
 private theorem Term.subst_empty_eq_relabel {β : Type} (t : L.Term Empty) (f : Empty → L.Term β)
     (g : Empty → β) : t.subst f = t.relabel g := by
@@ -4551,10 +4556,10 @@ private theorem closeBy_all_remainder_eq_closeWith {n : ℕ}
   refine Fin.lastCases ?_ (fun j => ?_) j
   · have hl : (Fin.last n) = Fin.natAdd n (0 : Fin 1) := Fin.ext (by simp)
     conv_lhs => rw [hl, finSumFinEquiv_symm_apply_natAdd]
-    simp [Fin.lastCases_last]
+    simp only [Fin.isValue, Sum.elim_inr, Function.comp_apply, Fin.lastCases_last]
   · have hc : (Fin.castSucc j) = Fin.castAdd 1 j := rfl
     conv_lhs => rw [hc, finSumFinEquiv_symm_apply_castAdd]
-    simp [Fin.lastCases_castSucc]
+    simp only [Sum.elim_inl, Function.comp_apply, Fin.isValue, Fin.lastCases_castSucc]
 
 /-- Closing by the identity assignment does nothing. -/
 private theorem closeWith_id : ∀ {m : ℕ} (φ : L.BoundedFormulaω Empty m)
@@ -4611,7 +4616,8 @@ theorem instConst_closeBy_all_remainder {n : ℕ} (φ : L[[ℕ]].BoundedFormula�
   refine closeWith_congr (fun j => ?_) φ
   simp only [composeAssign, constAssign, constAssignSucc]
   refine Fin.lastCases ?_ (fun j => ?_) j
-  · simp [Fin.snoc_last, constAssign]
+  · simp only [Fin.isValue, Fin.lastCases_last, Term.subst, Sum.elim_inr, constAssign,
+      Fin.snoc_last]
   · simp only [Fin.lastCases_castSucc, Fin.snoc_castSucc]
     rw [Term.subst_relabel]
     exact Term.subst_empty_eq_relabel _ _ _

@@ -291,7 +291,7 @@ theorem corkscrewDispersionTreeUnit_cardinality :
       left_inv := fun w ↦ by
         induction w with
         | base u => cases u; rfl
-        | child w k y ih => simp [nodeToList, nodeOfList, ih]
+        | child w k y ih => simp only [nodeToList, nodeOfList, ih]
       right_inv := fun l ↦ by
         induction l with
         | nil => rfl
@@ -440,7 +440,8 @@ private theorem overlappingInterval_exists_min_max {K : Set OverlappingInterval}
         (fun a ↦ OverlappingInterval.isOpen_gt a.property.2) hcov
       have htne : t.Nonempty := by
         rcases t.eq_empty_or_nonempty with rfl | h
-        · obtain ⟨x₀, hx₀⟩ := hne; simpa using ht hx₀
+        · obtain ⟨x₀, hx₀⟩ := hne; simpa only [Finset.not_nonempty_empty, Finset.notMem_empty,
+            iUnion_of_empty, iUnion_empty, mem_empty_iff_false] using ht hx₀
         · exact h
       obtain ⟨a₀, ha₀t, ha₀min⟩ := t.exists_min_image (fun a ↦ a.val) htne
       have hlb : a₀.val ≤ l := le_csInf (hne.image _) fun r hr ↦ by
@@ -468,7 +469,8 @@ private theorem overlappingInterval_exists_min_max {K : Set OverlappingInterval}
         (fun b ↦ OverlappingInterval.isOpen_lt b.property.1) hcov
       have htne : t.Nonempty := by
         rcases t.eq_empty_or_nonempty with rfl | h
-        · obtain ⟨x₀, hx₀⟩ := hne; simpa using ht hx₀
+        · obtain ⟨x₀, hx₀⟩ := hne; simpa only [Finset.not_nonempty_empty, Finset.notMem_empty,
+            iUnion_of_empty, iUnion_empty, mem_empty_iff_false] using ht hx₀
         · exact h
       obtain ⟨b₀, hb₀t, hb₀max⟩ := t.exists_max_image (fun b ↦ b.val) htne
       have hub : u ≤ b₀.val := csSup_le (hne.image _) fun r hr ↦ by
@@ -916,7 +918,7 @@ theorem withUpper_nat_prod_coherentSpace {Y : Type*} [TopologicalSpace Y]
         have hcl : IsClosed {p : WithUpper ℕ × Y | WithUpper.ofUpper p.1 ≤ n} := by
           have : ({p : WithUpper ℕ × Y | n < WithUpper.ofUpper p.1})ᶜ =
               {p : WithUpper ℕ × Y | WithUpper.ofUpper p.1 ≤ n} := by
-            ext p; simp [not_lt]
+            ext p; simp only [mem_compl_iff, mem_ofPred_eq, not_lt]
           rw [← this]
           exact hopen.isClosed_compl
         exact hK.inter_right hcl
@@ -1126,7 +1128,8 @@ theorem finiteSupportOrdinalPower_not_countablyTightSpace :
   have hf_cont : Continuous f :=
     (FiniteSupportOrdinalPower.continuous_pad 1).comp (continuous_pi fun _ ↦ continuous_id)
   have hf_left : LeftInverse (FiniteSupportOrdinalPower.ev 0) f := fun a ↦ by
-    simp [f, FiniteSupportOrdinalPower.ev, FiniteSupportOrdinalPower.pad]
+    simp only [FiniteSupportOrdinalPower.ev, FiniteSupportOrdinalPower.pad, Order.lt_one_iff,
+        dite_eq_ite, ↓reduceIte, f]
   have hf_ind : IsInducing f :=
     hf_left.isEmbedding (FiniteSupportOrdinalPower.continuous_ev 0) hf_cont |>.isInducing
   refine TailCleanupMainClosures.not_countablyTightSpace_of_isInducing hf_ind ?_
@@ -1140,7 +1143,8 @@ theorem finiteSupportOrdinalPower_not_countablyTightSpace :
     have hne : (((↑) : OmegaOne → OnePoint OmegaOne) ⁻¹' U).Nonempty := by
       by_contra hemp
       rw [not_nonempty_iff_eq_empty] at hemp
-      have huniv : IsCompact (Set.univ : Set OmegaOne) := by simpa [hemp] using hcomp
+      have huniv : IsCompact (Set.univ : Set OmegaOne) := by simpa only [hemp,
+          compl_empty] using hcomp
       exact OmegaOne.not_compactSpace ⟨huniv⟩
     obtain ⟨a, ha⟩ := hne
     exact ⟨a, ha, ⟨a, rfl⟩⟩
@@ -1152,11 +1156,13 @@ theorem finiteSupportOrdinalPower_not_countablyTightSpace :
   have hUo : IsOpen U := by
     rw [OnePoint.isOpen_iff_of_mem (by simp [U])]
     have hpre : (((↑) : OmegaOne → OnePoint OmegaOne) ⁻¹' U)ᶜ = Iic β := by
-      ext a; simp [U]
+      ext a; simp only [preimage_compl, compl_compl, mem_preimage, mem_image, mem_Iic,
+          OnePoint.some_eq_iff, exists_eq_right, U]
     rw [hpre]
-    have hIic : Iic β = Icc ⊥ β := by ext a; simp
+    have hIic : Iic β = Icc ⊥ β := by ext a; simp only [mem_Iic, Icc_bot]
     exact ⟨isClosed_Iic, hIic ▸ isCompact_Icc⟩
-  have hinfU : (OnePoint.infty : OnePoint OmegaOne) ∈ U := by simp [U]
+  have hinfU : (OnePoint.infty : OnePoint OmegaOne) ∈ U := by simp only [mem_compl_iff, mem_image,
+      mem_Iic, OnePoint.coe_ne_infty, and_false, exists_const, not_false_eq_true, U]
   obtain ⟨y, hyU, hyC⟩ := mem_closure_iff.mp hinfC U hUo hinfU
   obtain ⟨a, rfl⟩ := hCsub hyC
   exact hyU ⟨a, hβ hyC, rfl⟩
@@ -1169,7 +1175,7 @@ theorem misraSubspace_not_countablyTightSpace : ¬CountablyTightSpace MisraSubsp
   have hunc : ¬(MisraSubspace.row ⁻¹' U).Countable := by
     have huniv : MisraSubspace.row ⁻¹' U = Set.univ := eq_univ_of_forall fun α h ↦ by
       have := congrArg Subtype.val h
-      simp [MisraSubspace.row, MisraSubspace.apex] at this
+      simp only [MisraSubspace.row, MisraSubspace.apex, reduceCtorEq] at this
     rw [huniv]
     exact fun h ↦ not_countable_iff.mpr (inferInstance : Uncountable OmegaOne)
       (countable_univ_iff.mp h)
@@ -1412,7 +1418,8 @@ theorem sharpLayered_coherentSpace : CoherentSpace Spaces.SharpLayeredSpace.X wh
       rcases t.eq_empty_or_nonempty with rfl | hne
       · refine ⟨0, ?_⟩
         rintro _ ⟨y, hy, rfl⟩
-        simpa using ht hy
+        simpa only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty,
+            mem_empty_iff_false] using ht hy
       · obtain ⟨m₀, _, hm₀⟩ := t.exists_min_image id hne
         refine ⟨m₀, ?_⟩
         rintro _ ⟨y, hy, rfl⟩
@@ -1434,26 +1441,26 @@ theorem sharpLayered_not_completelyNormalSpace :
     rintro (h | ⟨hn, _⟩ | hn)
     · have : (0 : Fin 8) = 1 := congrArg Spaces.SharpLayeredSpace.X.i h
       omega
-    · simp [a, b] at hn
-    · simp [a, b] at hn
+    · simp only [zero_add, zero_ne_one, a, b] at hn
+    · simp only [zero_add, Int.reduceLT, a, b] at hn
   have hnot_ba : ¬b ≤ a := by
     rintro (h | ⟨hn, _⟩ | hn)
     · have : (1 : Fin 8) = 0 := congrArg Spaces.SharpLayeredSpace.X.i h
       omega
-    · simp [a, b] at hn
-    · simp [a, b] at hn
+    · simp only [zero_add, zero_ne_one, a, b] at hn
+    · simp only [zero_add, Int.reduceLT, a, b] at hn
   have hnot_ca : ¬c ≤ a := by
     rintro (h | ⟨hn, _⟩ | hn)
     · have : (1 : ℤ) = 0 := congrArg Spaces.SharpLayeredSpace.X.n h
       omega
-    · simp [a, c] at hn
-    · simp [a, c] at hn
+    · simp only [Int.reduceAdd, OfNat.zero_ne_ofNat, c, a] at hn
+    · simp only [Int.reduceAdd, Int.reduceLT, c, a] at hn
   have hnot_cb : ¬c ≤ b := by
     rintro (h | ⟨hn, _⟩ | hn)
     · have : (1 : ℤ) = 0 := congrArg Spaces.SharpLayeredSpace.X.n h
       omega
-    · simp [b, c] at hn
-    · simp [b, c] at hn
+    · simp only [Int.reduceAdd, OfNat.zero_ne_ofNat, c, b] at hn
+    · simp only [Int.reduceAdd, Int.reduceLT, c, b] at hn
   let S : Set Spaces.SharpLayeredSpace.X := {a, b, c}
   have : NormalSpace S := inferInstance
   let a' : S := ⟨a, Or.inl rfl⟩
@@ -1631,7 +1638,7 @@ private theorem oscillatoryGraph_interior_eq_empty_of_isCompact
         Rat.denseRange_cast.exists_mem_open hopen_rem hne_rem
       let m : ℕ := Denumerable.eqv ℚ q
       have hrat_m : OscillatoryGraph.rational m = (q : ℝ) := by
-        simp [OscillatoryGraph.rational, m]
+        simp only [OscillatoryGraph.rational, Equiv.symm_apply_apply, m]
       have hm_ge : M ≤ m := by
         by_contra hlt
         exact hy_notbad ⟨m, Finset.mem_range.mpr (not_le.mp hlt), hrat_m⟩
@@ -1658,7 +1665,7 @@ private theorem oscillatoryGraph_interior_eq_empty_of_isCompact
     · obtain ⟨n, hrat_eq⟩ := hrat
       have hlim1 : Tendsto (fun k ↦ OscillatoryGraph.rational n + OscillatoryGraph.zeroStep k)
           atTop (𝓝 (OscillatoryGraph.rational n)) := by
-        simpa using tendsto_const_nhds.add OscillatoryGraph.tendsto_zeroStep
+        simpa only [add_zero] using tendsto_const_nhds.add OscillatoryGraph.tendsto_zeroStep
       have hev1' : ∀ᶠ k in atTop, OscillatoryGraph.rational n + OscillatoryGraph.zeroStep k ∈
           Metric.ball (OscillatoryGraph.rational n) (ε / 2) :=
         hlim1.eventually (Metric.ball_mem_nhds _ (half_pos hε))
@@ -1731,7 +1738,7 @@ private theorem oscillatoryGraph_interior_eq_empty_of_isCompact
      OscillatoryGraph.weight m + OscillatoryGraph.oscillation (OscillatoryGraph.rational m))
   have hx_lim : Tendsto (fun k ↦ OscillatoryGraph.rational m + OscillatoryGraph.highStep k)
       atTop (𝓝 (OscillatoryGraph.rational m)) := by
-    simpa using tendsto_const_nhds.add OscillatoryGraph.tendsto_highStep
+    simpa only [add_zero] using tendsto_const_nhds.add OscillatoryGraph.tendsto_highStep
   have hseq_lim : Tendsto seq atTop (𝓝 limPt) :=
     hx_lim.prodMk_nhds (OscillatoryGraph.tendsto_oscillation_add_highStep m)
   have hlim_in : limPt ∈ Metric.ball x₀ ε ×ˢ Metric.ball (OscillatoryGraph.oscillation x₀) δ :=
@@ -1882,7 +1889,8 @@ theorem bingExampleH_not_countablyTightSpace : ¬CountablyTightSpace BingExample
       have h := hmod q₀ (Finset.mem_singleton_self q₀)
       classical
       have hq₀' : (0 : ℝ) ∈ q₀ := hq₀
-      have h0 : (BingExampleH.point 0).value q₀ = 1 := by simp [BingExampleH.point, hq₀']
+      have h0 : (BingExampleH.point 0).value q₀ = 1 := by simp only [BingExampleH.point, hq₀',
+          ↓reduceIte]
       rw [h0] at h
       exact h
     exact hq₀C (mem_biUnion hxC hq1)
@@ -1904,7 +1912,7 @@ theorem onePoint_sequentialFan_kcSpace : KCSpace (OnePoint SequentialFan) where
       rw [← isClosed_compl_iff]
       let A : Set SequentialFan := ((↑) : SequentialFan → OnePoint SequentialFan) ⁻¹' K
       have hAeq : (((↑) : SequentialFan → OnePoint SequentialFan) ⁻¹' Kᶜ)ᶜ = A := by
-        ext y; simp [A]
+        ext y; simp only [preimage_compl, compl_compl, mem_preimage, A]
       rw [hAeq]
       by_cases hv : SequentialFan.vertex ∈ A
       · exact SequentialFan.isClosed_of_vertex_mem hv
@@ -1931,7 +1939,8 @@ theorem onePoint_sequentialFan_kcSpace : KCSpace (OnePoint SequentialFan) where
           rw [OnePoint.isOpen_iff_of_mem (by simp [U₀])]
           have hpre : (((↑) : SequentialFan → OnePoint SequentialFan) ⁻¹' U₀)ᶜ =
               insert SequentialFan.vertex (range u) := by
-            ext y; simp [U₀]
+            ext y; simp only [image_insert_eq, preimage_compl, compl_compl, mem_preimage,
+                mem_insert_iff, OnePoint.some_eq_iff, mem_image, mem_range, exists_eq_right, U₀]
           rw [hpre]
           exact ⟨hclS, hcompS⟩
         let V : Option ℕ → Set (OnePoint SequentialFan)
@@ -1986,7 +1995,7 @@ theorem onePoint_sequentialFan_kcSpace : KCSpace (OnePoint SequentialFan) where
       rw [← isOpen_compl_iff]
       rw [OnePoint.isOpen_iff_of_mem hinf]
       have hpre : (((↑) : SequentialFan → OnePoint SequentialFan) ⁻¹' Kᶜ)ᶜ = A := by
-        ext y; simp [A]
+        ext y; simp only [preimage_compl, compl_compl, mem_preimage, A]
       rw [hpre]
       exact ⟨hAc.isClosed, hAc⟩
 
@@ -2003,7 +2012,8 @@ theorem onePoint_sequentialFan_frechetUrysohnSpace :
         have hUo : IsOpen U := by
           rw [OnePoint.isOpen_iff_of_mem (by simp [U])]
           have hpre : (((↑) : SequentialFan → OnePoint SequentialFan) ⁻¹' U)ᶜ =
-              SequentialFan.initialSpines N := by ext y; simp [U]
+              SequentialFan.initialSpines N := by ext y; simp only [preimage_compl, compl_compl,
+                  mem_preimage, mem_image, OnePoint.some_eq_iff, exists_eq_right, U]
           rw [hpre]
           exact ⟨SequentialFan.isClosed_of_vertex_mem (SequentialFan.vertex_mem_initialSpines N),
             SequentialFan.isCompact_initialSpines N⟩
@@ -2116,7 +2126,9 @@ theorem convergingSequenceNonHausdorff_kcSpace :
         have hcomp_slice : IsCompact {w : OnePoint SequentialFan | (w, k) ∈ A} := by
           have heq : {w : OnePoint SequentialFan | (w, k) ∈ A} =
               Prod.fst '' (A ∩ (Set.univ ×ˢ ({k} : Set ℕ))) := by
-            ext w; simp
+            ext w; simp only [mem_ofPred_eq, mem_image, mem_inter_iff, mem_prod, mem_univ,
+                mem_singleton_iff, true_and, Prod.exists, exists_and_right, ↓existsAndEq, and_true,
+                exists_eq_right]
           rw [heq]
           exact (hAc.inter_right (isClosed_univ.prod (isClosed_discrete _))).image continuous_fst
         have hcl_slice : IsClosed {w : OnePoint SequentialFan | (w, k) ∈ A} :=
@@ -2127,7 +2139,8 @@ theorem convergingSequenceNonHausdorff_kcSpace :
           rintro ⟨w, m⟩ ⟨hw, rfl⟩; exact hw)
       rw [← isOpen_compl_iff, OnePoint.isOpen_iff_of_mem hinf]
       have hpre : (((↑) : OnePoint SequentialFan × ℕ →
-          OnePoint (OnePoint SequentialFan × ℕ)) ⁻¹' Kᶜ)ᶜ = A := by ext p; simp [A]
+          OnePoint (OnePoint SequentialFan × ℕ)) ⁻¹' Kᶜ)ᶜ = A := by ext p; simp only [
+              preimage_compl, compl_compl, mem_preimage, A]
       rw [hpre]
       exact ⟨hAcl, hAc⟩
 

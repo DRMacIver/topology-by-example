@@ -227,7 +227,8 @@ lemma ccc (𝒜 : Set (Set X)) (hA : ∀ A ∈ 𝒜, IsOpen A ∧ A.Nonempty)
     push Not at hc
     apply hunc
     have hu : (univ : Set 𝒜).Countable := by
-      have : (univ : Set 𝒜) = ⋃ n, {U : 𝒜 | k U = n} := by ext; simp
+      have : (univ : Set 𝒜) = ⋃ n, {U : 𝒜 | k U = n} := by ext; simp only [mem_univ, mem_iUnion,
+          mem_ofPred_eq, exists_eq']
       rw [this]
       exact countable_iUnion fun n => (hc n).countable
     rw [Set.countable_univ_iff, Set.countable_coe_iff] at hu
@@ -461,13 +462,13 @@ lemma beta_kappa : ∃ ψ : StoneCech X → Set (StoneCech X) → ℝ,
         CompletelyRegularSpace.completely_regular p C (isClosed_of_rc hC) hpC
       let φ : StoneCech X → ℝ := fun q => G C hC q + (u q : ℝ)
       have hφc : Continuous φ := (hGc _ _).add (continuous_subtypeVal.comp hu)
-      have hφp : φ p = 0 := by simp [φ, hp0, hup]
+      have hφp : φ p = 0 := by simp only [hp0, hup, Icc.coe_zero, add_zero, φ]
       have hφpos : ∀ x, 0 < φ (stoneCechUnit x) := by
         intro x
         by_cases hx : stoneCechUnit x ∈ C
         · have h1' : (u (stoneCechUnit x) : ℝ) = 1 := by
             have := huC hx
-            simp [this]
+            simp only [this, Pi.one_apply, Icc.coe_one]
           simp only [φ]
           rw [h1']
           linarith [hG0 C hC (stoneCechUnit x)]
@@ -625,7 +626,8 @@ private theorem interval_finiteGraph : FiniteGraph unitInterval := by
 /-- The circle admits a universal map onto the interval. -/
 theorem proved : PearlG32UniversalMapFromNonTreeGraphToGraph := by
   let f (z : Circle) : unitInterval := ⟨((z : ℂ).re + 1) / 2, by
-    have h : |(z : ℂ).re| ≤ 1 := by simpa using Complex.abs_re_le_norm (z : ℂ)
+    have h : |(z : ℂ).re| ≤ 1 := by simpa only [
+        Circle.norm_coe] using Complex.abs_re_le_norm (z : ℂ)
     obtain ⟨hl, hu⟩ := abs_le.mp h
     constructor <;> linarith⟩
   have hf : Continuous f := by fun_prop
@@ -818,7 +820,7 @@ theorem radial_dist_same (s : S) (a b : unitInterval) :
     mul_le_of_le_one_right (abs_nonneg _) (slope_bound s).2]
 theorem height_le_dist (x y : Y) : dist (ht x) (ht y) ≤ dist x y := by
   change |(x.val.1+1)-(y.val.1+1)| ≤ max |x.val.1-y.val.1| |x.val.2-y.val.2|
-  simp
+  simp only [add_sub_add_right_eq_sub, le_sup_left]
 theorem radial_dist_change (s t : S) (a : unitInterval) :
     dist (radial s a) (radial t a) ≤ |s.val-t.val| := by
   change max |(a.val-1)-(a.val-1)| |(1+(a.val-1))*s.val - (1+(a.val-1))*t.val| ≤ _
@@ -834,7 +836,7 @@ theorem single_ray {Q : Set Y} (hc : IsPreconnected Q) (hv : v ∉ Q)
   have h0 (s : S) (a : unitInterval) (h : radial s a ∈ Q) : 0 < a.val := by
     refine lt_of_le_of_ne a.property.1 (fun e ↦ hv ?_)
     have e' : a = 0 := Subtype.ext e.symm
-    simpa [e'] using h
+    simpa only [e', radial_zero] using h
   have ht : A ∈ rawQ Q := A_mem_of_two_legs (hc.image _ continuous_subtypeVal.continuousOn)
     (by rintro _ ⟨z, -, rfl⟩; exact z.property)
     (by linarith [h0 s a hy] : -1 < a.val-1) (by linarith [h0 t b h] : -1 < b.val-1)
@@ -905,7 +907,7 @@ theorem metric_at_unrooted {K : Set Y} (hc : IsClosed K) (hk : IsConnected K) (h
     (continuous_const.add (continuous_fst.comp continuous_subtypeVal)).continuousAt (by
       simpa [x, radial, pt] using ha)
   have eqsl (s : S) (c : unitInterval) (hc : c.val ≠ 0) : sl (radial s c) = s.val := by
-    simp [sl, radial, pt, hc]
+    simp only [radial, pt, add_sub_cancel, ne_eq, hc, not_false_eq_true, mul_div_cancel_left₀, sl]
   intro ε hε
   obtain ⟨δ, hδ, hd⟩ := Metric.continuousAt_iff.1 hsl (ε/2) (half_pos hε)
   refine ⟨min δ (min (ε/2) a.val),
@@ -913,7 +915,7 @@ theorem metric_at_unrooted {K : Set Y} (hc : IsClosed K) (hk : IsConnected K) (h
   obtain ⟨t, b, rfl⟩ := radial_repr y
   obtain ⟨hδ', hε', ha'⟩ := lt_min_iff.mp hy |>.imp_right lt_min_iff.mp
   have hdist : dist a b ≤ dist (radial s a) (radial t b) := by
-    simpa using height_le_dist (radial s a) (radial t b)
+    simpa only [ht_radial] using height_le_dist (radial s a) (radial t b)
   have hb : b.val ≠ 0 := by
     intro hh
     change |a.val-b.val| ≤ _ at hdist
@@ -1034,7 +1036,8 @@ def ret (u : I) : I := ⟨1-u.val/3, by constructor <;> linarith [u.property.1, 
 def raw (s t : S) (x : Ambient) : ℝ × ℝ :=
   (x.1.val.1 + x.2.1.val/3 + x.2.2.1.val - x.2.2.2.val/3,
    x.1.val.2 + x.2.1.val/3*s.val + (x.2.2.1.val-x.2.2.2.val/3)*t.val)
-theorem raw_c0 (s t : S) (y : Y) : raw s t (c0 y) = y.val := by simp [raw, c0]
+theorem raw_c0 (s t : S) (y : Y) : raw s t (c0 y) = y.val := by simp only [raw, c0, Icc.coe_zero,
+    zero_div, add_zero, sub_zero, zero_mul, sub_self, Prod.mk.eta]
 theorem raw_c1 (s t : S) (u : I) : raw s t (c1 u) = (radial s (third u)).val := by
   ext <;> simp [raw, c1, radial, third, v, A, pt]; ring
 theorem raw_c2 (s t : S) (u : I) : raw s t (c2 u) = (radial t u).val := by
@@ -1076,7 +1079,7 @@ theorem uniform : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ x : X,
   have bound (n : ℕ) (hn : n ≥ N) : |(sn n).val-slope0.val| < ε := hN _ hn
   refine ⟨N, fun n hn x ↦ ?_⟩
   rcases casesX x with (⟨y, rfl⟩ | ⟨u, rfl⟩ | ⟨u, rfl⟩ | ⟨u, rfl⟩)
-  · simpa using hε
+  · simpa only [fold_core, dist_self, gt_iff_lt] using hε
   · simp only [fold_e1]
     exact (radial_dist_change ..).trans_lt (bound n hn)
   · simp only [fold_e2]
@@ -1132,12 +1135,13 @@ theorem order_ret : Antitone ret := fun a b h ↦
 
 theorem distinct_legs {s t : S} (hst : s ≠ t) {a b : I} (h : radial s a = radial t b) :
     radial s a = v := by
-  have e : a = b := by simpa using congrArg ht h
+  have e : a = b := by simpa only [ht_radial] using congrArg ht h
   subst b
   by_cases h0 : a.val = 0
-  · simp [show a = 0 from Subtype.ext h0]
+  · simp only [show a = 0 from Subtype.ext h0, radial_zero]
   · have h' := congrArg (fun z : Y ↦ z.val.2) h
-    have hs : a.val*s.val = a.val*t.val := by simpa [radial, pt] using h'
+    have hs : a.val*s.val = a.val*t.val := by simpa only [mul_eq_mul_left_iff, Icc.coe_eq_zero,
+        radial, pt, add_sub_cancel] using h'
     exact (hst (Subtype.ext (mul_left_cancel₀ h0 hs))).elim
 
 theorem semi_fold {s t : S} (hst : s ≠ t) :
@@ -1270,7 +1274,8 @@ theorem not_semi : ¬ PearlTopologyProceedings1.IsSemiConfluentMap (fold slope0 
   change f '' (Subtype.val '' connectedComponent x) ⊆ f '' (Subtype.val '' connectedComponent y) ∨
     f '' (Subtype.val '' connectedComponent y) ⊆ f '' (Subtype.val '' connectedComponent x) at hh
   have e : f x.val ≠ f y.val := fun he ↦ lohi.ne (by simpa [x, y, f, lo, hi] using congrArg ht he)
-  simp [hx, hy, e, e.symm] at hh
+  simp only [hx, image_singleton, hy, subset_singleton_iff, mem_singleton_iff, forall_eq, e,
+      e.symm, or_self] at hh
 
 /-- The sequence folds two additional intervals onto distinct rays of the harmonic fan.
 Its uniform limit folds them onto the same ray and fails semi-confluence. -/
@@ -1322,7 +1327,7 @@ private theorem approximate {A Y E : Type} [TopologicalSpace A] [CompactSpace A]
   classical
   let t (y : Y) : Set E := ⋂ (a : A) (_ : q a = y), ball (u a) ε
   have mem (v : E) (y : Y) : v ∈ t y ↔ ∀ a, q a = y → dist v (u a) < ε := by
-    simp [t, mem_ball]
+    simp only [mem_iInter, mem_ball, t]
   have hop : HasOpenLowerSections t := by
     rw [hasOpenLowerSections_iff_isOpen]
     intro v
@@ -1356,8 +1361,12 @@ private theorem extend_bounded {X E : Type} [MetricSpace X]
     · have eq : {x | (t x ∩ O).Nonempty} = ((Subtype.val : F → X) '' (u ⁻¹' Oᶜ))ᶜ := by
         ext x
         by_cases hx : x ∈ F
-        · simp [t, hx]
-        · simp [t, hx, ho]
+        · simp only [mem_ofPred_eq, hx, ↓reduceDIte, singleton_inter_nonempty, preimage_compl,
+            image_val_compl, mem_compl_iff, mem_sdiff, mem_image, mem_preimage, Subtype.exists,
+            exists_and_right, exists_eq_right, exists_true_left, true_and, Decidable.not_not, t]
+        · simp only [mem_ofPred_eq, hx, ↓reduceDIte, ho, preimage_compl, image_val_compl,
+            mem_compl_iff, mem_sdiff, mem_image, mem_preimage, Subtype.exists, exists_and_right,
+            exists_eq_right, IsEmpty.exists_iff, not_false_eq_true, and_true, t]
       rw [eq]
       exact (hF.isClosedMap_subtypeVal _ (hO.isClosed_compl.preimage hu)).isOpen_compl
     · have eq : {x | (t x ∩ O).Nonempty} = ∅ := by
@@ -1430,7 +1439,7 @@ theorem proved : PearlTopologyProceedings1.PearlO10RefinableMapPreservesAnrExten
   have memU (y : R) : a y ∈ U := by
     obtain ⟨x, hx⟩ := y.property
     obtain ⟨hz, _⟩ := hd (f x) _ (ha' x)
-    simpa [hx] using hz
+    simpa only [hx] using hz
   let fR (y : R) := ρ ⟨a y, memU y⟩
   have hfR : Continuous fR := hρ.comp ((ha.comp continuous_subtypeVal).subtype_mk _)
   obtain ⟨b, hb, hb'⟩ := hY R fR (isCompact_range hqF).isClosed hfR
@@ -1446,7 +1455,7 @@ theorem proved : PearlTopologyProceedings1.PearlO10RefinableMapPreservesAnrExten
   obtain ⟨D, hD, hDb, hDF⟩ := extend_bounded hF hd' hε.le hdn
   have hW (x : X) : v x + D x ∈ U := by
     apply hth (mem_cthickening_of_dist_le _ (v x) _ _ (mem_range_self _) ?_)
-    simpa [mem_closedBall] using hDb x
+    simpa only [dist_self_add_left, mem_closedBall, dist_zero_right] using hDb x
   refine ⟨fun x ↦ ρ ⟨v x + D x, hW x⟩, hρ.comp ((hv.add hD).subtype_mk _), fun x ↦ ?_⟩
   have hh : v x.val + D x.val = e (f x) := by rw [hDF]; dsimp [d]; abel
   exact (congrArg ρ (Subtype.ext hh)).trans (hfix _)
@@ -1590,7 +1599,7 @@ private def orbit (label : ℕ → B) (n : ℕ) : A :=
 
 private theorem orbit_pair (label : ℕ → B) (u v : ℕ) :
     orbit label (Nat.pair u v) = if u < v then l (v - 1 - u) else r (u - v) (label u) := by
-  simp [orbit]
+  simp only [orbit, Nat.unpair_pair]
 
 private theorem denseTails (label : ℕ → B) (hl : ∀ t N, ∃ m ≥ N, label m = t) :
     ∀ a, MapClusterPt a atTop (orbit label) := by
@@ -1603,13 +1612,13 @@ private theorem denseTails (label : ℕ → B) (hl : ∀ t N, ∃ m ≥ N, label
     have h : N < m := by dsimp [m]; omega
     apply subset_closure
     refine ⟨Nat.pair N m, (Nat.left_le_pair N m), ?_⟩
-    simp [orbit_pair, h, m]
+    simp only [orbit_pair, h, ↓reduceIte, add_tsub_cancel_right, add_tsub_cancel_left, m]
   have hR (i : ℕ) (t : B) : r i t ∈ C := by
     obtain ⟨m, hm, ht⟩ := hl t (max N i)
     have hi : i ≤ m := (le_max_right ..).trans hm
     refine subset_closure ⟨Nat.pair m (m - i), ((le_max_left ..).trans hm).trans
       (Nat.left_le_pair ..), ?_⟩
-    simp [orbit_pair, Nat.not_lt.mpr (Nat.sub_le ..), Nat.sub_sub_self hi, ht]
+    simp only [orbit_pair, Nat.not_lt.mpr (Nat.sub_le ..), ↓reduceIte, Nat.sub_sub_self hi, ht]
   rcases a with b | b
   · induction b using OnePoint.rec with
     | coe i => exact hL i
@@ -2083,7 +2092,7 @@ theorem disproved : ¬ PearlU03CompleteUniformHasCompletePseudoSubgage := by
     have hxa : p x a = 0 := hsame a x (hdiag a)
     have hya : p y a = 0 := hsame a y (hdiag a)
     apply le_antisymm _ (hp₀ x y)
-    simpa [hxa, hsym a y, hya] using htri x a y
+    simpa only [hxa, hsym a y, hya, add_zero] using htri x a y
   let proj (x : PoleSpace S) := x.val none
   have hproj : UniformContinuous proj :=
     (Pi.uniformContinuous_proj (fun _ : Index S ↦ ℂ) none).comp uniformContinuous_subtypeVal
@@ -2092,7 +2101,7 @@ theorem disproved : ¬ PearlU03CompleteUniformHasCompletePseudoSubgage := by
   obtain ⟨F, ε, hε, hF, hFE⟩ := (hbase E).mp hE
   have he : (x₀, x₁) ∈ E := hFE (fun p hpF ↦ (hzero p (hF p hpF) x₀ x₁).trans_lt hε)
   change dist (0 : ℂ) 1 < 1 at he
-  simp at he
+  simp only [dist_zero, norm_one, lt_self_iff_false] at he
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4648
 
@@ -2563,7 +2572,7 @@ theorem isMaxLimitIn_hyperMap {K M : SubcontinuumHyperspace P} (h : P ≃ₜ P)
     (tendsto_hyperMap h.symm hs') ((image_mono hM'K).trans hK')
   rw [← key]
   apply Subtype.ext; apply Subtype.ext
-  simp [hyperMap_val, image_image]
+  simp only [hyperMap_val, image_image, Homeomorph.apply_symm_apply, image_id']
 
 /-- Points of the helix have `s = 0`. -/
 theorem sP_of_mem_Mset {p : P} (hp : p ∈ Mset) : sP p = 0 := by

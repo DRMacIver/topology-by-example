@@ -776,7 +776,7 @@ theorem paired_sphere {x : S²} : ¬HomeomorphismFixedPointProperty (Paired x) :
     change -(reflect x (reflect v x)).val = x.val
     change inner ℝ v.val x.val = 0 at h
     rw [reflected, reflected, h, zero_smul, smul_zero, zero_sub, inner_neg_right, hv]
-    simp
+    simp only [Nat.reduceAdd, neg_smul, one_smul, smul_neg, sub_neg_eq_add, neg_add_rev, neg_neg]
     abel
   · intro z hz
     simp only [g, Homeomorph.trans_apply, p.target, twice] at hz
@@ -1506,7 +1506,7 @@ lemma normSq_eq_zero_iff (x : ℕ →₀ ℝ) : infSphereNormSq x = 0 ↔ x = 0 
     · exact sq_eq_zero_iff.mp (h0 n hn)
     · exact Finsupp.notMem_support_iff.mp hn
   · rintro rfl
-    simp [infSphereNormSq]
+    simp only [infSphereNormSq, Finsupp.sum_zero_index]
 
 lemma normSq_pos_of_ne_zero {x : ℕ →₀ ℝ} (hx : x ≠ 0) : 0 < infSphereNormSq x :=
   lt_of_le_of_ne (normSq_nonneg x) (Ne.symm (mt (normSq_eq_zero_iff x).mp hx))
@@ -1516,11 +1516,11 @@ lemma normSq_smul (c : ℝ) (x : ℕ →₀ ℝ) : infSphereNormSq (c • x) = c
     Finsupp.sum_of_support_subset (c • x) Finsupp.support_smul _ (by simp),
     Finsupp.sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
-  simp [mul_pow]
+  simp only [Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul, mul_pow]
 
 lemma normSq_neg (x : ℕ →₀ ℝ) : infSphereNormSq (-x) = infSphereNormSq x := by
   have := normSq_smul (-1) x
-  simpa using this
+  simpa only [neg_smul, one_smul, even_two, Even.neg_pow, one_pow, one_mul] using this
 
 /-- Normalize a nonzero finitely supported sequence to lie on `S^∞`. -/
 def normalize (x : ℕ →₀ ℝ) (hx : x ≠ 0) : InfiniteSphere :=
@@ -1540,11 +1540,12 @@ def embVec (n : ℕ) (v : EuclideanSpace ℝ (Fin (n + 1))) : ℕ →₀ ℝ :=
     rw [Finsupp.mapDomain_apply, Finsupp.sum_fintype _ _ (by simp)]
     simp only [Finsupp.single_apply]
     rw [Finset.sum_eq_single (⟨k, h⟩ : Fin (n + 1))]
-    · simp
+    · simp only [↓reduceIte, Finsupp.equivFunOnFinite_symm_apply_apply]
     · intro b _ hb
       have hne : b.val ≠ k := fun heq ↦ hb (Fin.ext heq)
-      simp [hne]
-    · simp
+      simp only [hne, ↓reduceIte]
+    · simp only [Finset.mem_univ, not_true_eq_false, ↓reduceIte,
+        Finsupp.equivFunOnFinite_symm_apply_apply, IsEmpty.forall_iff]
   · simp only [h, ↓reduceDIte]
     refine Finsupp.mapDomain_of_notMem_range _ _ ?_
     rintro ⟨i, rfl⟩
@@ -1556,12 +1557,12 @@ lemma normSq_embVec (n : ℕ) (v : EuclideanSpace ℝ (Fin (n + 1))) :
   rw [Finsupp.sum_of_support_subset (embVec n v) (s := Finset.range (n + 1)) ?_ _ (by simp)]
   · rw [Finset.sum_range]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
-    simp [embVec_apply, i.isLt, Real.norm_eq_abs, sq_abs]
+    simp only [embVec_apply, i.isLt, ↓reduceDIte, Fin.eta, Real.norm_eq_abs, sq_abs]
   · intro k hk
     rw [Finsupp.mem_support_iff, embVec_apply] at hk
     by_contra h
     rw [Finset.mem_range] at h
-    simp [h] at hk
+    simp only [h, ↓reduceDIte, ne_eq, not_true_eq_false] at hk
 
 /-- Inclusion of the `n`-sphere `EuclSphere n` into `InfiniteSphere`. -/
 def incl (n : ℕ) (v : EuclSphere n) : InfiniteSphere :=
@@ -1576,7 +1577,7 @@ lemma isOpen_iff {U : Set InfiniteSphere} :
     IsOpen U ↔ ∀ n : ℕ, IsOpen (incl n ⁻¹' U) := by
   rw [show IsOpen U ↔ @IsOpen _ (⨆ n : ℕ, TopologicalSpace.coinduced (incl n) inferInstance) U
     from Iff.rfl, isOpen_iSup_iff]
-  simp [isOpen_coinduced]
+  simp only [isOpen_coinduced]
 
 lemma continuous_incl (n : ℕ) : Continuous (incl n) := by
   rw [continuous_def]
@@ -1602,7 +1603,7 @@ lemma continuous_prod_of_incl {Y : Type*} [TopologicalSpace Y] (f : I × Infinit
       ext k
       rw [embVec_apply]
       by_cases hk : k < N + 1
-      · simp [hk, v]
+      · simp only [hk, ↓reduceDIte, v]
       · simp only [hk, ↓reduceDIte]
         by_contra hne
         exact hk (hN k (Finsupp.mem_support_iff.mpr (Ne.symm hne)))
@@ -1630,11 +1631,11 @@ lemma continuous_coord (k : ℕ) : Continuous (fun x : InfiniteSphere ↦ x.val 
   change Continuous (fun v : EuclSphere n ↦ embVec n v.val k)
   by_cases h : k < n + 1
   · have hfun : (fun v : EuclSphere n ↦ embVec n v.val k) = fun v ↦ v.val ⟨k, h⟩ := by
-      funext v; simp [embVec_apply, h]
+      funext v; simp only [embVec_apply, h, ↓reduceDIte]
     rw [hfun]
     exact (EuclideanSpace.proj (⟨k, h⟩ : Fin (n + 1))).continuous.comp continuous_subtypeVal
   · have hfun : (fun v : EuclSphere n ↦ embVec n v.val k) = fun _ ↦ 0 := by
-      funext v; simp [embVec_apply, h]
+      funext v; simp only [embVec_apply, h, ↓reduceDIte]
     rw [hfun]
     exact continuous_const
 
@@ -1655,7 +1656,7 @@ def shiftVec (x : ℕ →₀ ℝ) : ℕ →₀ ℝ :=
   rw [shiftVec, Finsupp.mapDomain_apply, Finsupp.sum]
   by_cases hn : n ∈ x.support
   · rw [Finset.sum_eq_single n]
-    · simp
+    · simp only [Nat.succ_eq_add_one, Finsupp.single_eq_same]
     · intro b _ hb
       exact Finsupp.single_eq_of_ne (by omega)
     · intro hnot; exact absurd hn hnot
@@ -1665,7 +1666,8 @@ def shiftVec (x : ℕ →₀ ℝ) : ℕ →₀ ℝ :=
     exact Finsupp.single_eq_of_ne (by omega)
 
 lemma normSq_shiftVec (x : ℕ →₀ ℝ) : infSphereNormSq (shiftVec x) = infSphereNormSq x := by
-  simp [infSphereNormSq, shiftVec, Finsupp.sum_mapDomain_index_inj Nat.succ_injective]
+  simp only [infSphereNormSq, shiftVec, Nat.succ_eq_add_one,
+      Finsupp.sum_mapDomain_index_inj Nat.succ_injective]
 
 /-- Convex combination of `x` and `shiftVec x` is never zero for `x ≠ 0`. -/
 lemma shift_comb_ne_zero (t : I) (x : InfiniteSphere) :
@@ -1673,15 +1675,15 @@ lemma shift_comb_ne_zero (t : I) (x : InfiniteSphere) :
   have hx0 : x.val ≠ 0 := by
     intro h
     have := x.property
-    simp [h, infSphereNormSq] at this
+    simp only [infSphereNormSq, h, Finsupp.sum_zero_index, zero_ne_one] at this
   by_cases ht0 : (t : ℝ) = 0
-  · simpa [ht0] using hx0
+  · simpa only [ht0, sub_zero, one_smul, zero_smul, add_zero, ne_eq] using hx0
   by_cases ht1 : (t : ℝ) = 1
   · intro h
     simp only [ht1, sub_self, zero_smul, zero_add, one_smul] at h
     have := normSq_shiftVec x.val
     rw [h, x.property] at this
-    simp [infSphereNormSq] at this
+    simp only [infSphereNormSq, Finsupp.sum_zero_index, zero_ne_one] at this
   have h1t : (1 - (t : ℝ)) ≠ 0 := sub_ne_zero.mpr (Ne.symm ht1)
   have hsupp : x.val.support.Nonempty := Finsupp.support_nonempty_iff.mpr hx0
   let k := x.val.support.min' hsupp
@@ -1709,7 +1711,7 @@ lemma push_comb_ne_zero (t : I) (x : InfiniteSphere) :
   · simp only [ht0, Set.Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero] at hzero
     have := normSq_shiftVec x.val
     rw [hzero, x.property] at this
-    simp [infSphereNormSq] at this
+    simp only [infSphereNormSq, Finsupp.sum_zero_index, zero_ne_one] at this
   · have hval := DFunLike.congr_fun hzero 0
     simp only [Finsupp.coe_add, Finsupp.coe_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
       shiftVec_zero, mul_zero, zero_add, Finsupp.single_eq_same, mul_one, Finsupp.coe_zero,
@@ -1743,10 +1745,11 @@ lemma continuous_shiftHomotopyFun : Continuous shiftHomotopyFun := by
       congr 1
       · rw [embVec_apply]
       · cases k with
-        | zero => simp [shiftVec_zero]
+        | zero => simp only [lt_self_iff_false, ↓reduceDIte, mul_zero, shiftVec_zero]
         | succ m =>
           have hm : m < n + 1 := by omega
-          simp [shiftVec_succ, embVec_apply, hm]
+          simp only [lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le, ↓reduceDIte,
+              add_tsub_cancel_right, shiftVec_succ, embVec_apply, hm]
     · simp only [hk2, ↓reduceDIte]
       have hk1 : ¬(k < n + 1) := by omega
       have hshift : shiftVec (embVec n p.2.val) k = 0 := by
@@ -1754,13 +1757,14 @@ lemma continuous_shiftHomotopyFun : Continuous shiftHomotopyFun := by
         | zero => exact shiftVec_zero _
         | succ m =>
           have hm : ¬(m < n + 1) := by omega
-          simp [shiftVec_succ, embVec_apply, hm]
-      simp [embVec_apply, hk1, hshift]
+          simp only [shiftVec_succ, embVec_apply, hm, ↓reduceDIte]
+      simp only [embVec_apply, hk1, ↓reduceDIte, mul_zero, hshift, add_zero]
   have hf_ne (p : I × EuclSphere n) : f p ≠ 0 := by
     intro h0
     have h1 := hf_emb p
     rw [h0] at h1
-    have hem0 : embVec (n + 1) 0 = 0 := by ext k; simp [embVec_apply]
+    have hem0 : embVec (n + 1) 0 = 0 := by ext k; simp only [embVec_apply, Order.lt_add_one_iff,
+        PiLp.zero_apply, dite_eq_ite, ite_self, Finsupp.coe_zero, Pi.zero_apply]
     rw [hem0] at h1
     exact shift_comb_ne_zero p.1 (incl n p.2) h1.symm
   have hf_cont : Continuous f := by
@@ -1816,21 +1820,28 @@ lemma continuous_pushHomotopyFun : Continuous pushHomotopyFun := by
     by_cases hk2 : k < n + 2
     · simp only [hk2, ↓reduceDIte, f]
       cases k with
-      | zero => simp [shiftVec_zero]
+      | zero => simp only [lt_self_iff_false, ↓reduceDIte, mul_zero, ↓reduceIte, mul_one, zero_add,
+          shiftVec_zero, Finsupp.single_eq_same]
       | succ m =>
         have hm : m < n + 1 := by omega
-        simp [shiftVec_succ, embVec_apply, hm]
+        simp only [lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le, ↓reduceDIte,
+            add_tsub_cancel_right, Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte,
+            mul_zero, add_zero, shiftVec_succ, embVec_apply, hm, ne_eq, not_false_eq_true,
+            Finsupp.single_eq_of_ne]
     · simp only [hk2, ↓reduceDIte]
       cases k with
       | zero => omega
       | succ m =>
         have hm : ¬(m < n + 1) := by omega
-        simp [shiftVec_succ, embVec_apply, hm]
+        simp only [shiftVec_succ, embVec_apply, hm, ↓reduceDIte, mul_zero, ne_eq,
+            Nat.add_eq_zero_iff, one_ne_zero, and_false, not_false_eq_true,
+            Finsupp.single_eq_of_ne, add_zero]
   have hf_ne (p : I × EuclSphere n) : f p ≠ 0 := by
     intro h0
     have h1 := hf_emb p
     rw [h0] at h1
-    have hem0 : embVec (n + 1) 0 = 0 := by ext k; simp [embVec_apply]
+    have hem0 : embVec (n + 1) 0 = 0 := by ext k; simp only [embVec_apply, Order.lt_add_one_iff,
+        PiLp.zero_apply, dite_eq_ite, ite_self, Finsupp.coe_zero, Pi.zero_apply]
     rw [hem0] at h1
     exact push_comb_ne_zero p.1 (incl n p.2) h1.symm
   have hf_cont : Continuous f := by
@@ -1872,7 +1883,8 @@ def shiftMap : C(InfiniteSphere, InfiniteSphere) where
         fun x ↦ shiftHomotopyFun (1, x) := by
       funext x
       apply Subtype.ext
-      simp [shiftHomotopyFun, normalize, normSq_shiftVec, x.property]
+      simp only [shiftHomotopyFun, normalize, Icc.coe_one, sub_self, zero_smul, one_smul, zero_add,
+          normSq_shiftVec, x.property, Real.sqrt_one, inv_one]
     rw [heq]
     exact continuous_shiftHomotopyFun.comp (continuous_const.prodMk continuous_id)
 
@@ -1884,10 +1896,12 @@ instance contractibleSpace : ContractibleSpace InfiniteSphere := by
       continuous_toFun := continuous_shiftHomotopyFun
       map_zero_left := fun x ↦ by
         apply Subtype.ext
-        simp [shiftHomotopyFun, normalize, x.property]
+        simp only [shiftHomotopyFun, normalize, Icc.coe_zero, sub_zero, one_smul, zero_smul,
+            add_zero, x.property, Real.sqrt_one, inv_one, ContinuousMap.id_apply]
       map_one_left := fun x ↦ by
         apply Subtype.ext
-        simp [shiftHomotopyFun, normalize, normSq_shiftVec, x.property]
+        simp only [shiftHomotopyFun, normalize, Icc.coe_one, sub_self, zero_smul, one_smul,
+            zero_add, normSq_shiftVec, x.property, Real.sqrt_one, inv_one]
         rfl
     }⟩
   have h2 : shiftMap.Homotopic (ContinuousMap.const InfiniteSphere basepoint) := by
@@ -1896,11 +1910,14 @@ instance contractibleSpace : ContractibleSpace InfiniteSphere := by
       continuous_toFun := continuous_pushHomotopyFun
       map_zero_left := fun x ↦ by
         apply Subtype.ext
-        simp [pushHomotopyFun, normalize, normSq_shiftVec, x.property]
+        simp only [pushHomotopyFun, normalize, Icc.coe_zero, sub_zero, one_smul, zero_smul,
+            add_zero, normSq_shiftVec, x.property, Real.sqrt_one, inv_one]
         rfl
       map_one_left := fun x ↦ by
         apply Subtype.ext
-        simp [pushHomotopyFun, normalize, infSphereNormSq]
+        simp only [infSphereNormSq, pushHomotopyFun, normalize, Icc.coe_one, sub_self, zero_smul,
+            one_smul, zero_add, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+            Finsupp.sum_single_index, one_pow, Real.sqrt_one, inv_one, ContinuousMap.const_apply]
         rfl
     }⟩
   exact ⟨⟨{
@@ -1922,26 +1939,26 @@ instance antipodalAction : MulAction (Multiplicative (ZMod 2)) InfiniteSphere wh
   smul := antipodalSMul
   one_smul x := by
     change antipodalSMul 1 x = x
-    simp [antipodalSMul]
+    simp only [antipodalSMul, toAdd_one, ↓reduceIte]
   mul_smul g₁ g₂ x := by
     change antipodalSMul (g₁ * g₂) x = antipodalSMul g₁ (antipodalSMul g₂ x)
     rcases zmod2_eq_zero_or_one (Multiplicative.toAdd g₁) with h1 | h1 <;>
     rcases zmod2_eq_zero_or_one (Multiplicative.toAdd g₂) with h2 | h2
     · have h12 : Multiplicative.toAdd (g₁ * g₂) = 0 := by
         change Multiplicative.toAdd g₁ + Multiplicative.toAdd g₂ = 0; rw [h1, h2]; decide
-      simp [antipodalSMul, h1, h2, h12]
+      simp only [antipodalSMul, h12, ↓reduceIte, h1, h2]
     · have h12 : Multiplicative.toAdd (g₁ * g₂) = 1 := by
         change Multiplicative.toAdd g₁ + Multiplicative.toAdd g₂ = 1; rw [h1, h2]; decide
-      simp [antipodalSMul, h1, h2, h12]
+      simp only [antipodalSMul, h12, one_ne_zero, ↓reduceIte, h1, h2]
       rfl
     · have h12 : Multiplicative.toAdd (g₁ * g₂) = 1 := by
         change Multiplicative.toAdd g₁ + Multiplicative.toAdd g₂ = 1; rw [h1, h2]; decide
-      simp [antipodalSMul, h1, h2, h12]
+      simp only [antipodalSMul, h12, one_ne_zero, ↓reduceIte, h1, h2]
       rfl
     · have h12 : Multiplicative.toAdd (g₁ * g₂) = 0 := by
         change Multiplicative.toAdd g₁ + Multiplicative.toAdd g₂ = 0; rw [h1, h2]; decide
       apply Subtype.ext
-      simp [antipodalSMul, h1, h2, h12]
+      simp only [antipodalSMul, h12, ↓reduceIte, h1, one_ne_zero, h2, neg_neg]
 
 /-- The antipodal involution `x ↦ -x` on `S^∞`. -/
 def negMap (x : InfiniteSphere) : InfiniteSphere :=
@@ -1997,12 +2014,12 @@ theorem isQuotientCoveringMap_mk :
     · have hfun : (fun x : InfiniteSphere ↦ g • x) = id := by
         funext x
         change InfiniteSphere.antipodalSMul g x = x
-        simp [InfiniteSphere.antipodalSMul, hg]
+        simp only [InfiniteSphere.antipodalSMul, hg, ↓reduceIte]
       rw [hfun]; exact continuous_id
     · have hfun : (fun x : InfiniteSphere ↦ g • x) = InfiniteSphere.negMap := by
         funext x
         change InfiniteSphere.antipodalSMul g x = _
-        simp [InfiniteSphere.antipodalSMul, hg, InfiniteSphere.negMap]
+        simp only [InfiniteSphere.antipodalSMul, hg, one_ne_zero, ↓reduceIte, InfiniteSphere.negMap]
         rfl
       rw [hfun]; exact InfiniteSphere.continuous_negMap
   apply_eq_iff_mem_orbit := fun {e₁ e₂} ↦ by
@@ -2014,7 +2031,7 @@ theorem isQuotientCoveringMap_mk :
     have he0 : e.val ≠ 0 := by
       intro h
       have := e.property
-      simp [h, infSphereNormSq] at this
+      simp only [infSphereNormSq, h, Finsupp.sum_zero_index, zero_ne_one] at this
     obtain ⟨k, hk⟩ : ∃ k : ℕ, e.val k ≠ 0 := by
       by_contra! H
       exact he0 (Finsupp.ext H)
@@ -2028,11 +2045,11 @@ theorem isQuotientCoveringMap_mk :
     · exfalso
       have hsmul : (g • x).val = -x.val := by
         change (InfiniteSphere.antipodalSMul g x).val = -x.val
-        simp [InfiniteSphere.antipodalSMul, h1]
+        simp only [InfiniteSphere.antipodalSMul, h1, one_ne_zero, ↓reduceIte]
       have hyx : y.val k = -x.val k := by
         have := congrArg (fun z : InfiniteSphere ↦ z.val k) hgx
         rw [hsmul] at this
-        simpa using this.symm
+        simpa only [Finsupp.coe_neg, Pi.neg_apply] using this.symm
       have hx' : 0 < e.val k * x.val k := hx
       have hy' : 0 < e.val k * y.val k := hy
       rw [hyx, mul_neg] at hy'
@@ -2113,7 +2130,7 @@ theorem rationallyAcyclic_of_finite_quotientCovering {E B G : Type} [Topological
     refine Fintype.sum_equiv (Equiv.mulRight h₀) _ _ fun g ↦ ?_
     congr 1
     ext z
-    simp [mul_smul]
+    simp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, Equiv.coe_mulRight, mul_smul]
   let transfer (k : ℕ) : ConcreteChain ℚ B k →ₗ[ℚ] ConcreteChain ℚ E k :=
     Finsupp.lsum ℚ fun s ↦ LinearMap.smulRight LinearMap.id (trSimp k (liftSimplex hq k s).choose)
   have transfer_single (k : ℕ) (l : Simp E k) :
@@ -2125,10 +2142,11 @@ theorem rationallyAcyclic_of_finite_quotientCovering {E B G : Type} [Topological
   have map_transfer (k : ℕ) (c : ConcreteChain ℚ B k) :
       concreteMapChain ℚ qC k (transfer k c) = c := by
     induction c using Finsupp.induction_linear with
-    | zero => simp
+    | zero => simp only [map_zero]
     | add a b ha hb => rw [map_add, map_add, ha, hb]
     | single s r =>
-      have hsr : Finsupp.single s r = r • Finsupp.single s (1 : ℚ) := by simp
+      have hsr : Finsupp.single s r = r • Finsupp.single s (1 : ℚ) := by simp only [
+          Finsupp.smul_single, smul_eq_mul, mul_one]
       rw [hsr, map_smul, map_smul]
       congr 1
       obtain ⟨l, rfl⟩ := liftSimplex hq k s
@@ -2147,10 +2165,11 @@ theorem rationallyAcyclic_of_finite_quotientCovering {E B G : Type} [Topological
   have d_transfer (k : ℕ) (c : ConcreteChain ℚ B (k + 1)) :
       concreteBoundary ℚ E k (transfer (k + 1) c) = transfer k (concreteBoundary ℚ B k c) := by
     induction c using Finsupp.induction_linear with
-    | zero => simp
+    | zero => simp only [map_zero]
     | add a b ha hb => rw [map_add, map_add, map_add, map_add, ha, hb]
     | single s r =>
-      have hsr : Finsupp.single s r = r • Finsupp.single s (1 : ℚ) := by simp
+      have hsr : Finsupp.single s r = r • Finsupp.single s (1 : ℚ) := by simp only [
+          Finsupp.smul_single, smul_eq_mul, mul_one]
       rw [hsr, map_smul, map_smul, map_smul, map_smul]
       congr 1
       obtain ⟨l, rfl⟩ := liftSimplex hq (k + 1) s
@@ -2223,7 +2242,8 @@ theorem cardinalityContinuum : Cardinal.mk InfiniteRealProjectiveSpace = 𝔠 :=
       rcases zmod2_eq_zero_or_one (Multiplicative.toAdd g) with h0 | h1
       · have hsmul : (g • p b).val 0 = b.val := by
           change (InfiniteSphere.antipodalSMul g (p b)).val 0 = b.val
-          simp [InfiniteSphere.antipodalSMul, h0, p, Finsupp.single_eq_of_ne Nat.zero_ne_one]
+          simp only [InfiniteSphere.antipodalSMul, h0, ↓reduceIte, Finsupp.coe_add, Pi.add_apply,
+              Finsupp.single_eq_same, Finsupp.single_eq_of_ne Nat.zero_ne_one, add_zero, p]
         have hval := congrArg (fun z : InfiniteSphere ↦ z.val 0) hg
         rw [hsmul] at hval
         simp only [p, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
@@ -2232,7 +2252,10 @@ theorem cardinalityContinuum : Cardinal.mk InfiniteRealProjectiveSpace = 𝔠 :=
       · exfalso
         have hsmul : (g • p b).val 0 = -b.val := by
           change (InfiniteSphere.antipodalSMul g (p b)).val 0 = -b.val
-          simp [InfiniteSphere.antipodalSMul, h1, p, Finsupp.single_eq_of_ne Nat.zero_ne_one]
+          simp only [InfiniteSphere.antipodalSMul, h1, one_ne_zero, ↓reduceIte, neg_add_rev,
+              Finsupp.coe_add, Finsupp.coe_neg, Pi.add_apply, Pi.neg_apply,
+              Finsupp.single_eq_of_ne Nat.zero_ne_one, neg_zero, Finsupp.single_eq_same, zero_add,
+              p]
         have hval := congrArg (fun z : InfiniteSphere ↦ z.val 0) hg
         rw [hsmul] at hval
         simp only [p, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
@@ -2341,7 +2364,7 @@ theorem contractibleSpace_of_exists_bot {A : Set Space} (b : A) (hb : ∀ x : A,
             ext ⟨t, x⟩
             simp only [mem_preimage, mem_univ, iff_true]
             by_cases ht : t = 1
-            · simp [ht, hbW]
+            · simp only [ht, ↓reduceIte, hbW]
             · simp only [ht, ↓reduceIte]
               exact hWup (hb x) hbW
           rw [hpre]
@@ -2351,14 +2374,14 @@ theorem contractibleSpace_of_exists_bot {A : Set Space} (b : A) (hb : ∀ x : A,
             ext ⟨t, x⟩
             simp only [mem_preimage, mem_prod, mem_Iio]
             by_cases ht : t = 1
-            · simp [ht, hbW]
+            · simp only [ht, ↓reduceIte, hbW, lt_self_iff_false, false_and]
             · have hlt : t < 1 := lt_of_le_of_ne t.property.2 ht
-              simp [ht, hlt]
+              simp only [ht, ↓reduceIte, hlt, true_and]
           rw [hpre]
           exact isOpen_Iio.prod (hWo.preimage continuous_subtypeVal)
       map_zero_left := fun x ↦ by
         have : (0 : I) ≠ 1 := zero_ne_one
-        simp [this]
+        simp only [this, ↓reduceIte, ContinuousMap.id_apply]
       map_one_left := fun x ↦ by simp }
   exact ⟨⟨ContinuousMap.const A (), ContinuousMap.const Unit b, ⟨H.symm⟩,
     ContinuousMap.Homotopic.refl _⟩⟩
@@ -2368,7 +2391,7 @@ subspace. -/
 theorem joined_of_le {A : Set Space} {x y : A} (hxy : x.val ≤ y.val) : Joined x y := by
   refine ⟨{ toFun := fun t ↦ if t = 0 then x else y
             continuous_toFun := ?_
-            source' := by simp
+            source' := by simp only [↓reduceIte]
             target' := by
               have : (1 : I) ≠ 0 := one_ne_zero
               simp [this] }⟩
@@ -2386,9 +2409,9 @@ theorem joined_of_le {A : Set Space} {x y : A} (hxy : x.val ≤ y.val) : Joined 
         ext t
         simp only [mem_preimage, mem_Ioi]
         by_cases ht : t = 0
-        · simp [ht, hxW]
+        · simp only [ht, ↓reduceIte, hxW, lt_self_iff_false]
         · have hgt : 0 < t := lt_of_le_of_ne t.property.1 (Ne.symm ht)
-          simp [ht, hyW, hgt]
+          simp only [ht, ↓reduceIte, hyW, hgt]
       rw [hpre]; exact isOpen_Ioi
     · have hpre : (fun t : I ↦ if t = 0 then x else y) ⁻¹' (Subtype.val ⁻¹' W) = ∅ := by
         ext t; by_cases ht : t = 0 <;> simp [ht, hxW, hyW]
@@ -2593,7 +2616,9 @@ def eqInterHomeomorphBool : (eqConeFalse ∩ eqConeTrue : Set Equator) ≃ₜ Bo
             · exact absurd h (show ¬ (1 : Fin 3) < 1 by decide)
         · rfl
       subst hl2
-      simp
+      simp only [Fin.isValue, mem_preimage, ofPred_eq_eq_singleton, preimage_iUnion, mem_iUnion,
+          Function.comp_apply, mem_singleton_iff, Space.mk.injEq, true_and, exists_prop,
+          exists_eq_right']
     rw [hpre]
     exact (isOpen_biUnion fun b _ ↦ hopen b).preimage
       (continuous_subtypeVal.comp continuous_subtypeVal)
@@ -2670,10 +2695,11 @@ theorem torsionFreeHomologySpace : TorsionFreeHomologySpace Space where
       apply h0Equiv.injective
       have h : (k : ℤ) * h0Equiv x = 0 := by
         have := congrArg h0Equiv hkx
-        simpa [map_nsmul, map_zero] using this
+        simpa only [mul_eq_zero, Int.natCast_eq_zero, EmbeddingLike.map_eq_zero_iff, map_nsmul,
+            Int.nsmul_eq_mul, map_zero] using this
       rcases mul_eq_zero.mp h with hk0 | hx0
       · exact absurd (Nat.cast_eq_zero.mp hk0) hk
-      · simpa [map_zero] using hx0
+      · simpa only [map_zero, EmbeddingLike.map_eq_zero_iff] using hx0
     | 1 =>
       have : Subsingleton (SingularHomology ℤ Space 1) := h1_subsingleton
       exact Subsingleton.elim x 0
@@ -2681,10 +2707,11 @@ theorem torsionFreeHomologySpace : TorsionFreeHomologySpace Space where
       apply h2Equiv.injective
       have h : (k : ℤ) * h2Equiv x = 0 := by
         have := congrArg h2Equiv hkx
-        simpa [map_nsmul, map_zero] using this
+        simpa only [mul_eq_zero, Int.natCast_eq_zero, EmbeddingLike.map_eq_zero_iff, map_nsmul,
+            Int.nsmul_eq_mul, map_zero] using this
       rcases mul_eq_zero.mp h with hk0 | hx0
       · exact absurd (Nat.cast_eq_zero.mp hk0) hk
-      · simpa [map_zero] using hx0
+      · simpa only [map_zero, EmbeddingLike.map_eq_zero_iff] using hx0
     | m + 3 =>
       have : Subsingleton (SingularHomology ℤ Space (m + 3)) := hGe3_subsingleton (by omega)
       exact Subsingleton.elim x 0
@@ -2748,7 +2775,7 @@ theorem simplyConnectedSpace_of_contractible_open_cover {X : Type*} [Topological
       have hmap_pa : paW.map continuous_subtypeVal = p a := by ext t; rfl
       have hmap_pb : pbW.map continuous_subtypeVal = p b := by ext t; rfl
       have hmap_γ : γW.map continuous_subtypeVal = γ := by ext t; rfl
-      simpa [Path.map_trans, hmap_pa, hmap_pb, hmap_γ] using h1
+      simpa only [ContinuousMap.coe_mk, Path.map_trans, hmap_pa, hmap_γ, hmap_pb] using h1
     have hcomp : arrow (p a) ≫ arrow γ = arrow (p b) :=
       Quotient.sound hhomX
     have hcancel : arrow (p a).symm ≫ arrow (p a) = 𝟙 (FundamentalGroupoid.mk a) :=
@@ -2833,7 +2860,8 @@ theorem not_t1Space : ¬ T1Space Space := by
   have hopen2 : IsOpen ({(⟨2, false⟩ : Space)}ᶜ : Set Space) :=
     (isClosed_singleton).isOpen_compl
   have hmem2 : (⟨0, false⟩ : Space) ∈ ({(⟨2, false⟩ : Space)}ᶜ : Set Space) := by
-    simp
+    simp only [Fin.isValue, mem_compl_iff, mem_singleton_iff, Space.mk.injEq, Fin.reduceEq,
+        and_true, not_false_eq_true]
   exact isOpen_iff.mp hopen2 (Or.inr (by decide) : (⟨0, false⟩ : Space) ≤ ⟨2, false⟩) hmem2 rfl
 
 /-- McCord's six-point two-sphere is a `k₂`-space (compactly generated), being finite and hence
@@ -2864,7 +2892,9 @@ theorem not_k3Space : ¬ CompactTests.KThree Space := by
     have : DiscreteTopology K := Finite.instDiscreteTopology
     exact isClosed_discrete _
   have hopen : IsOpen ({(⟨2, false⟩ : Space)}ᶜ : Set Space) := hclosed.isOpen_compl
-  have hmem : (⟨0, false⟩ : Space) ∈ ({(⟨2, false⟩ : Space)}ᶜ : Set Space) := by simp
+  have hmem : (⟨0, false⟩ : Space) ∈ ({(⟨2, false⟩ : Space)}ᶜ : Set Space) := by simp only [
+      Fin.isValue, mem_compl_iff, mem_singleton_iff, Space.mk.injEq, Fin.reduceEq, and_true,
+      not_false_eq_true]
   exact isOpen_iff.mp hopen (Or.inr (by decide) : (⟨0, false⟩ : Space) ≤ ⟨2, false⟩) hmem rfl
 
 end TopologyByExample.McCordSixPointTwoSphere

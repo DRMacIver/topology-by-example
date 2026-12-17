@@ -455,8 +455,10 @@ lemma nonempty_homeomorph_onePoint_psi (A : Set (Set ℕ)) :
   have hrange : range ((↑) : Psi A → OnePoint (Psi A)) = {x : OnePoint (Psi A) | x ≠ ∞} := by
     ext x
     cases x with
-    | infty => simp
-    | coe y => simp
+    | infty => simp only [mem_range, coe_ne_infty, exists_false, ne_eq, mem_ofPred_eq,
+        not_true_eq_false]
+    | coe y => simp only [mem_range, some_eq_iff, exists_eq, ne_eq, mem_ofPred_eq, coe_ne_infty,
+        not_false_eq_true]
   let e0 : (ℕ ⊕ A) ≃ₜ Psi A :=
     { toFun := Psi.mk
       invFun := Psi.toSum
@@ -474,7 +476,7 @@ lemma isClopen_singleton_natPt {A : Set (Set ℕ)} (n : ℕ) :
     IsClopen ({natPt A n} : Set (OnePoint (Psi A))) := by
   have hEq : ({natPt A n} : Set (OnePoint (Psi A))) =
       ((↑) : Psi A → OnePoint (Psi A)) '' ({Psi.inl n} : Set (Psi A)) := by
-    simp [natPt]
+    simp only [natPt, image_singleton]
   rw [hEq]
   exact ⟨OnePoint.isClosed_image_coe.mpr ⟨isClosed_singleton_inl n, isCompact_singleton⟩,
     OnePoint.isOpen_image_coe.mpr (isOpen_singleton_inl n)⟩
@@ -552,7 +554,7 @@ noncomputable def clopenInd {K : Type} [TopologicalSpace K]
     intro x
     by_cases hx : x ∈ U
     · filter_upwards [hU.2.mem_nhds hx] with y hy
-      simp [hx, hy]
+      simp only [hy, indicator_of_mem, hx]
     · filter_upwards [hU.1.isOpen_compl.mem_nhds hx] with y hy
       have hy' : y ∉ U := hy
       simp [hx, hy']⟩
@@ -584,8 +586,9 @@ lemma indicator_mem_range_restrictNat {A : Set (Set ℕ)}
     · intro hnB
       exact ⟨Psi.inl n, Or.inr ⟨n, ⟨hnB, by simp⟩, rfl⟩, rfl⟩
   by_cases hn : n ∈ B
-  · simp [restrictNat, hmem.mpr hn, hn]
-  · simp [restrictNat, show natPt A n ∉ clopenAd b ∅ from mt hmem.mp hn, hn]
+  · simp only [restrictNat, clopenInd_apply, hmem.mpr hn, indicator_of_mem, hn]
+  · simp only [restrictNat, clopenInd_apply, show natPt A n ∉ clopenAd b ∅ from mt hmem.mp hn,
+      not_false_eq_true, indicator_of_notMem, hn]
 
 lemma indicator_notMem_range_restrictNat {A₀ X : Set (Set ℕ)}
     (hA₀ : CardinalCharacteristics.IsAlmostDisjointFamily A₀) (hXA₀ : X ⊆ A₀) (hXinf : X.Infinite)
@@ -630,7 +633,7 @@ lemma indicator_notMem_range_restrictNat {A₀ X : Set (Set ℕ)}
   have _ : Infinite X := Set.infinite_coe_iff.mpr hXinf
   obtain ⟨a, -, haNotD⟩ := (Set.infinite_univ.sdiff hfinD).nonempty
   have haV : ((Psi.inr a : Psi X) : OnePoint (Psi X)) ∈ V := by
-    simpa using haNotD
+    simpa only [mem_compl_iff, mem_preimage, mem_ofPred_eq, Decidable.not_not] using haNotD
   have hpreV : IsOpen (((↑) : Psi X → OnePoint (Psi X)) ⁻¹' V) :=
     hVo.preimage OnePoint.continuous_coe
   obtain ⟨F, hF⟩ := isOpen_psi_iff.mp hpreV a haV
@@ -683,7 +686,8 @@ lemma map_zero (φ : BoundedFunctional K) : φ.toFun 0 = 0 := by
 lemma map_sub (φ : BoundedFunctional K) (f g : C(K, ℝ)) :
     φ.toFun (f - g) = φ.toFun f - φ.toFun g := by
   have h : f - g = f + (-1 : ℝ) • g := by
-    ext x; simp [sub_eq_add_neg]
+    ext x; simp only [sub_eq_add_neg, ContinuousMap.add_apply, ContinuousMap.neg_apply, neg_smul,
+        one_smul]
   rw [h, φ.map_add', φ.map_smul']
   ring
 
@@ -691,7 +695,7 @@ lemma map_finset_sum {ι : Type*} (φ : BoundedFunctional K) (s : Finset ι) (f 
     φ.toFun (∑ i ∈ s, f i) = ∑ i ∈ s, φ.toFun (f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [φ.map_zero]
+  | empty => simp only [Finset.sum_empty, φ.map_zero]
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, φ.map_add', ih, Finset.sum_insert ha]
 
@@ -710,10 +714,12 @@ lemma clopenInd_union_of_disjoint {U V : Set K} (hU : IsClopen U) (hV : IsClopen
   simp only [clopenInd_apply, ContinuousMap.coe_add, Pi.add_apply]
   by_cases hxU : x ∈ U
   · have hxV : x ∉ V := disjoint_left.mp hdisj hxU
-    simp [hxU, hxV]
+    simp only [mem_union, hxU, hxV, or_false, indicator_of_mem, not_false_eq_true,
+        indicator_of_notMem, add_zero]
   · by_cases hxV : x ∈ V
-    · simp [hxU, hxV]
-    · simp [hxU, hxV]
+    · simp only [mem_union, hxU, hxV, or_true, indicator_of_mem, not_false_eq_true,
+        indicator_of_notMem, zero_add]
+    · simp only [mem_union, hxU, hxV, or_self, not_false_eq_true, indicator_of_notMem, add_zero]
 
 lemma mu_union_of_disjoint (φ : BoundedFunctional K) {U V : Set K}
     (hU : IsClopen U) (hV : IsClopen V) (hdisj : Disjoint U V) :
@@ -725,7 +731,7 @@ lemma mu_compl (φ : BoundedFunctional K) {U : Set K} (hU : IsClopen U) :
     φ.mu U hU + φ.mu Uᶜ hU.compl = φ.mu univ isClopen_univ := by
   have h := φ.mu_union_of_disjoint hU hU.compl disjoint_compl_right
   have hu : U ∪ Uᶜ = univ := union_compl_self U
-  simpa [mu, hu] using h.symm
+  simpa only [mu, hu] using h.symm
 
 lemma clopenInd_biUnion_eq_sum {ι : Type*} (s : Finset ι) {U : ι → Set K}
     (hU : ∀ i, IsClopen (U i)) (hpd : (s : Set ι).PairwiseDisjoint U) :
@@ -745,7 +751,7 @@ lemma clopenInd_biUnion_eq_sum {ι : Type*} (s : Finset ι) {U : ι → Set K}
       exact Set.indicator_of_notMem hxj (fun _ => (1 : ℝ))
     · intro h; exact (h hi₀s).elim
   · have hmem : x ∉ ⋃ i ∈ s, U i := by
-      simpa [mem_iUnion₂] using hx
+      simpa only [mem_iUnion, exists_prop, not_exists, not_and] using hx
     rw [Set.indicator_of_notMem hmem (fun _ => (1 : ℝ))]
     push Not at hx
     symm
@@ -827,8 +833,8 @@ lemma summable_indicator_atom (φ : BoundedFunctional (OnePoint (Psi A))) (S : S
     Summable (S.indicator φ.atom) := by
   refine Summable.of_norm_bounded (summable_indicator_abs_atom φ S) (fun n => ?_)
   by_cases hn : n ∈ S
-  · simp [hn]
-  · simp [hn]
+  · simp only [hn, indicator_of_mem, Real.norm_eq_abs, Std.le_refl]
+  · simp only [hn, not_false_eq_true, indicator_of_notMem, norm_zero, Std.le_refl]
 
 /-- Residual mass of `φ` at the point `Psi.inr a` after subtracting the `ℕ`-atoms in `a`. -/
 noncomputable def weight (hA : CardinalCharacteristics.IsAlmostDisjointFamily A)
@@ -880,18 +886,21 @@ lemma mu_clopenAd_eq (hA : CardinalCharacteristics.IsAlmostDisjointFamily A)
       (isClopen_finset_biUnion F' (fun n => isClopen_singleton_natPt n)) hdisj
     have h2 := φ.mu_biUnion_of_pairwiseDisjoint F' (fun n => isClopen_singleton_natPt n) hpd_nat
     rw [h2] at h1
-    simpa [mu, hunion, atom] using h1
+    simpa only [mu, hunion, atom] using h1
   have hind_split : ∀ n : ℕ, a.val.indicator φ.atom n =
       (a.val \ (F : Set ℕ)).indicator φ.atom n + (F' : Set ℕ).indicator φ.atom n := by
     intro n
     by_cases hna : n ∈ a.val
     · by_cases hnF : n ∈ F
       · have hnF' : n ∈ F' := Finset.mem_filter.mpr ⟨hnF, hna⟩
-        simp [hna, hnF, hnF']
+        simp only [hna, indicator_of_mem, Set.mem_sdiff, SetLike.mem_coe, hnF, not_true_eq_false,
+            and_false, not_false_eq_true, indicator_of_notMem, hnF', zero_add]
       · have hnF' : n ∉ F' := fun h => hnF (Finset.mem_filter.mp h).1
-        simp [hna, hnF, hnF']
+        simp only [hna, indicator_of_mem, Set.mem_sdiff, SetLike.mem_coe, hnF, not_false_eq_true,
+            and_self, hnF', indicator_of_notMem, add_zero]
     · have hnF' : n ∉ F' := fun h => hna (Finset.mem_filter.mp h).2
-      simp [hna, hnF']
+      simp only [hna, not_false_eq_true, indicator_of_notMem, Set.mem_sdiff, SetLike.mem_coe,
+          false_and, hnF', add_zero]
   have htsum_F' : ∑' n : ℕ, (F' : Set ℕ).indicator φ.atom n = ∑ n ∈ F', φ.atom n := by
     rw [tsum_eq_sum (s := F')]
     · refine Finset.sum_congr rfl fun n hn => Set.indicator_of_mem hn _
@@ -999,7 +1008,7 @@ lemma countable_support_weight (hA : CardinalCharacteristics.IsAlmostDisjointFam
               (summable_indicator_abs_atom φ _) (summable_indicator_abs_atom φ _)
             by_cases hn : n ∈ a.val \ (F a : Set ℕ)
             · have hnG : n ∉ (G : Set ℕ) := fun h => hn.2 (Finset.mem_union_left _ h)
-              simp [hn, hnG]
+              simp only [hn, indicator_of_mem, mem_compl_iff, hnG, not_false_eq_true, Std.le_refl]
             · simp only [Set.indicator_of_notMem hn]
               exact Set.indicator_nonneg (fun _ _ => abs_nonneg _) n
     have htail_lt : |∑' n : ℕ, (a.val \ (F a : Set ℕ)).indicator φ.atom n| < ε / 2 :=
@@ -1039,14 +1048,15 @@ lemma mu_eq_of_data_eq (hA : CardinalCharacteristics.IsAlmostDisjointFamily A)
     have hVeq_img : V = ((↑) : Psi A → OnePoint (Psi A)) '' V' := by
       ext x
       cases x with
-      | infty => simp [hinf]
-      | coe y => simp [V']
+      | infty => simp only [hinf, mem_image, coe_ne_infty, and_false, exists_false]
+      | coe y => simp only [mem_image, mem_preimage, some_eq_iff, exists_eq_right, V']
     have hVeq : V = (⋃ a ∈ S, clopenAd a (F a)) ∪
         (⋃ n ∈ E, ({natPt A n} : Set (OnePoint (Psi A)))) := by
       rw [hVeq_img, hV'eq, image_union, image_iUnion₂]
       congr 1
       ext x
-      simp [natPt, eq_comm]
+      simp only [mem_image, SetLike.mem_coe, eq_comm, ↓existsAndEq, and_true, natPt, mem_iUnion,
+          mem_singleton_iff, exists_prop]
     have hpd_ad : (S : Set A).PairwiseDisjoint (fun a => clopenAd a (F a)) := by
       intro a ha b hb hab
       exact (hpd_psi ha hb hab).image OnePoint.coe_injective.injOn (subset_univ _) (subset_univ _)
@@ -1064,7 +1074,8 @@ lemma mu_eq_of_data_eq (hA : CardinalCharacteristics.IsAlmostDisjointFamily A)
         rw [image_iUnion₂]; rfl
       have h2 : (⋃ n ∈ E, ({natPt A n} : Set (OnePoint (Psi A)))) =
           ((↑) : Psi A → OnePoint (Psi A)) '' (Psi.inl '' (E : Set ℕ)) := by
-        ext x; simp [natPt, eq_comm]
+        ext x; simp only [natPt, mem_iUnion, mem_singleton_iff, exists_prop, mem_image,
+            SetLike.mem_coe, eq_comm, ↓existsAndEq, and_true]
       rw [h1, h2]
       exact hdisj_psi.image OnePoint.coe_injective.injOn (subset_univ _) (subset_univ _)
     have hformula : ∀ φ : BoundedFunctional (OnePoint (Psi A)),
@@ -1081,7 +1092,7 @@ lemma mu_eq_of_data_eq (hA : CardinalCharacteristics.IsAlmostDisjointFamily A)
       have hVmu : φ.mu V hV =
           (∑ a ∈ S, φ.mu (clopenAd a (F a)) (isClopen_clopenAd hA a (F a))) +
             ∑ n ∈ E, φ.atom n := by
-        simpa [mu, hVeq, atom] using h1
+        simpa only [mu, hVeq, iUnion_coe_set, atom] using h1
       rw [hVmu]
       congr 1
       exact Finset.sum_congr rfl fun a _ => φ.mu_clopenAd_eq hA a (F a)
@@ -1125,7 +1136,7 @@ lemma eq_of_mu_eq (hA : CardinalCharacteristics.IsAlmostDisjointFamily A)
       have hcont : Continuous (fun y : OnePoint (Psi A) => |f y - f x|) :=
         (f.continuous.sub continuous_const).abs
       exact isOpen_Iio.preimage hcont
-    have hxU : x ∈ U := by simp [U, hε]
+    have hxU : x ∈ U := by simp only [mem_ofPred_eq, sub_self, abs_zero, hε, U]
     exact exists_clopen_subset_of_mem_open hA hxU hUo
   choose W hWcl hxW hWosc using hnbhd
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover W (fun x => (hWcl x).2)
@@ -1543,7 +1554,7 @@ private theorem nonneg_lift {t : ℝ} (ht : 0 ≤ t) : ∃ x : X, value x = t �
     refine ⟨Int.ofNat ⌊scale n * t⌋₊, ?_⟩
     change _ = scale n * approx t n
     rw [approx, mul_comm (scale n) (_ / _), div_mul_cancel₀ _ (scale_pos n).ne']
-    simp
+    simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
   refine ⟨⟨f, hf⟩, rfl, (ContinuousMap.norm_le _ ht).mpr ?_⟩
   intro p
   induction p using OnePoint.rec with
@@ -1669,7 +1680,8 @@ instance : WellFoundedLT Label := WellOrderingRel.isWellOrder.wf
 instance : Uncountable Label := by
   rw [← Cardinal.aleph0_lt_mk_iff]
   change Cardinal.aleph0 < Cardinal.mk (Set ℕ)
-  simpa using Cardinal.cantor Cardinal.aleph0
+  simpa only [Cardinal.mk_set, Cardinal.mk_eq_aleph0,
+      Cardinal.two_power_aleph0] using Cardinal.cantor Cardinal.aleph0
 
 /-- Countably many labelled levels and a tip. The parameter chooses the metric. -/
 inductive Point (ordered : Bool) where
@@ -1740,13 +1752,13 @@ theorem distance_le_sum {b : Bool} (x y : Point b) :
 
 noncomputable instance (b : Bool) : MetricSpace (Point b) where
   dist := distance
-  dist_self x := by simp [distance]
+  dist_self x := by simp only [distance, ↓reduceIte]
   dist_comm := distance_comm
   dist_triangle x z y := by
     by_cases hx : x = z
-    · subst z; simp [distance]
+    · subst z; simp only [distance, ↓reduceIte, zero_add, Std.le_refl]
     by_cases hy : y = z
-    · subst z; simp [distance]
+    · subst z; simp only [distance, ↓reduceIte, add_zero, Std.le_refl]
     exact (distance_le_sum x y).trans (add_le_add (height_le_distance hx)
       ((height_le_distance hy).trans_eq (distance_comm y z)))
   eq_of_dist_eq_zero {x y} h := by
@@ -1803,7 +1815,7 @@ theorem stronglyZeroDimensional (b : Bool) : StronglyZeroDimensional (Point b) :
   let V (j : Fin k) := {x : Point b | (if x ∈ S then i tip else i x) = j}
   refine ⟨k, V, fun j ↦ ⟨?_, j, ?_⟩, ?_⟩
   · have htip : tip ∈ S := hi tip
-    have ht : tip ∈ V j ↔ i tip = j := by simp [V, htip]
+    have ht : tip ∈ V j ↔ i tip = j := by simp only [mem_ofPred_eq, htip, ↓reduceIte, V]
     obtain ⟨r, hr, hS⟩ := open_iff_tip.mp hopen htip
     constructor
     · apply isOpen_compl_iff.mp (open_iff_tip.mpr ?_)
@@ -1875,7 +1887,7 @@ theorem dist_plain {x y : Point false} (hne : x ≠ y) :
     dist x y = height x + height y := by
   change distance x y = _
   have h (p q : Point false) : ¬ link p q := by cases p <;> cases q <;> simp [link]
-  simp [distance, hne, h]
+  simp only [distance, hne, ↓reduceIte, h, or_self]
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4517
 
@@ -2011,7 +2023,7 @@ private lemma one_mem_basicNhd (F : Finset ℕ) (a : ℕ → ℕ → ℤ) :
     (1 : CounterGroup) ∈ basicNhd F a := by
   intro n _
   left
-  simp
+  simp only [toFinsupp_one, Finsupp.coe_zero, Pi.zero_apply]
 
 private lemma mul_mem_basicNhd {F : Finset ℕ} {a : ℕ → ℕ → ℤ}
     (ha : ∀ n ∈ F, PosCone (a n)) {g₁ g₂ : CounterGroup}
@@ -2019,9 +2031,9 @@ private lemma mul_mem_basicNhd {F : Finset ℕ} {a : ℕ → ℕ → ℤ}
     g₁ * g₂ ∈ basicNhd F a := by
   intro n hn
   rcases hg₁ n hn with h1 | h1 <;> rcases hg₂ n hn with h2 | h2
-  · left; simp [h1, h2]
-  · right; simpa [h1] using h2
-  · right; simpa [h2] using h1
+  · left; simp only [toFinsupp_mul, Finsupp.coe_add, Pi.add_apply, h1, h2, add_zero]
+  · right; simpa only [toFinsupp_mul, Finsupp.coe_add, Pi.add_apply, h1, zero_add] using h2
+  · right; simpa only [toFinsupp_mul, Finsupp.coe_add, Pi.add_apply, h2, add_zero] using h1
   · right
     have hsum := posCone_add (posCone_add h1 h2) (ha n hn)
     convert hsum using 1
@@ -2114,7 +2126,7 @@ private lemma t1Space_counterGroup : T1Space CounterGroup := by
     intro h
     apply hxy
     have := congrArg (x * ·) h
-    simpa using this.symm
+    simpa only [mul_one, mul_inv_cancel_left] using this.symm
   have hneF : (x⁻¹ * y).toFinsupp ≠ 0 := fun h => hne (CounterGroup.ext h)
   have hex : ∃ n₀ : ℕ, (x⁻¹ * y).toFinsupp n₀ ≠ 0 := by
     by_contra hall
@@ -2149,7 +2161,7 @@ private lemma open_inter_nonempty {W₁ W₂ : Set CounterGroup}
   have hz_eval : ∀ n ∈ F, z.toFinsupp n = fun k =>
       1 + max (x₁.toFinsupp n k + a₁ n k) (x₂.toFinsupp n k + a₂ n k) := fun n hn => by
     change f n = _
-    simp [f, hn]
+    simp only [hn, ↓reduceIte, f]
   have hz₁ : x₁⁻¹ * z ∈ basicNhd F₁ a₁ := fun n hn => by
     right
     refine ⟨0, fun k _ => ?_⟩
@@ -2169,8 +2181,8 @@ private lemma open_inter_nonempty {W₁ W₂ : Set CounterGroup}
         max (x₁.toFinsupp n k + a₁ n k) (x₂.toFinsupp n k + a₂ n k) := le_max_right _ _
     omega
   refine ⟨z, ?_, ?_⟩
-  · simpa [mul_inv_cancel_left] using hsub₁ (x₁⁻¹ * z) hz₁
-  · simpa [mul_inv_cancel_left] using hsub₂ (x₂⁻¹ * z) hz₂
+  · simpa only [mul_inv_cancel_left] using hsub₁ (x₁⁻¹ * z) hz₁
+  · simpa only [mul_inv_cancel_left] using hsub₂ (x₂⁻¹ * z) hz₂
 
 private lemma isMeagre_univ_counterGroup : IsMeagre (univ : Set CounterGroup) := by
   let e : ℕ → ℤ := fun _ => 1
@@ -2235,7 +2247,7 @@ private lemma not_leftMeager_counterGroup :
   have hu : x₀⁻¹ * gA ∈ basicNhd F a := by
     intro n hn
     right
-    have hzn : z.toFinsupp n = b n := by change f n = b n; simp [f, hn]
+    have hzn : z.toFinsupp n = b n := by change f n = b n; simp only [hn, ↓reduceIte, f]
     have hgA_eq : gA = z * c⁻¹ := by rw [hzeq]; group
     have hdom' := hdom n c hc
     convert hdom' using 1
@@ -2368,7 +2380,8 @@ def IsCountableSupp (b : ℝ → ℝ) : Prop :=
   {r : ℝ | b r ≠ 0}.Countable
 
 lemma isCountableSupp_zero : IsCountableSupp (0 : ℝ → ℝ) := by
-  simp [IsCountableSupp]
+  simp only [IsCountableSupp, Pi.zero_apply, ne_eq, not_true_eq_false, ofPred_false,
+      countable_empty]
 
 lemma isCountableSupp_add {b₁ b₂ : ℝ → ℝ}
     (h₁ : IsCountableSupp b₁) (h₂ : IsCountableSupp b₂) : IsCountableSupp (b₁ + b₂) := by
@@ -2413,13 +2426,13 @@ instance : CommGroup KSub where
     rcases a₂.prop with ⟨q₂, b₂, hb₂, h₂⟩
     refine ⟨q₁ + q₂, b₁ + b₂, isCountableSupp_add hb₁ hb₂, ?_⟩
     ext r
-    simp [h₁, h₂]
+    simp only [h₁, h₂, Pi.add_apply, Rat.cast_add]
     ring⟩
   inv a := ⟨-a.val, by
     rcases a.prop with ⟨q, b, hb, h⟩
     refine ⟨-q, -b, isCountableSupp_neg hb, ?_⟩
     ext r
-    simp [h]
+    simp only [h, Pi.neg_apply, neg_add_rev, Rat.cast_neg]
     ring⟩
   mul_assoc a b c := KSub.ext (add_assoc _ _ _)
   one_mul a := KSub.ext (zero_add _)
@@ -2461,13 +2474,13 @@ instance : CommGroup TSub where
     rcases t₂.prop with ⟨s₂, b₂, hb₂, h₂⟩
     refine ⟨s₁ + s₂, b₁ + b₂, isCountableSupp_add hb₁ hb₂, ?_⟩
     ext r
-    simp [h₁, h₂]
+    simp only [h₁, h₂, Pi.add_apply]
     ring⟩
   inv t := ⟨-t.val, by
     rcases t.prop with ⟨s, b, hb, h⟩
     refine ⟨-s, -b, isCountableSupp_neg hb, ?_⟩
     ext r
-    simp [h]
+    simp only [h, Pi.neg_apply, neg_add_rev]
     ring⟩
   mul_assoc a b c := TSub.ext (add_assoc _ _ _)
   one_mul a := TSub.ext (zero_add _)
@@ -2553,7 +2566,7 @@ private lemma isOpenMap_projHom : IsOpenMap projHom := by
     · rintro ⟨u, hu, hgu⟩
       refine ⟨⟨g⁻¹ * u, ?_⟩, ?_⟩
       · rw [map_mul, map_inv, hgu, inv_mul_cancel]
-      · simpa [mul_inv_cancel_left] using hu
+      · simpa only [mul_inv_cancel_left] using hu
     · rintro ⟨⟨k, hk⟩, hgk⟩
       exact ⟨g * k, hgk, by rw [map_mul, hk, mul_one]⟩
   rw [heq]
@@ -2606,7 +2619,7 @@ private lemma one_mem_domBox {ε : ℝ} (hε : 0 < ε) (F : Finset ℝ) :
     (1 : DomG) ∈ domBox ε F := by
   refine ⟨⟨le_rfl, hε⟩, ⟨le_rfl, hε⟩, fun r _ => ?_⟩
   change |(0 : ℝ)| < ε
-  simpa using hε
+  simpa only [abs_zero] using hε
 
 private lemma isOpen_domBox {ε : ℝ} (F : Finset ℝ) : IsOpen (domBox ε F) := by
   have h1 : IsOpen {g : DomG | 0 ≤ g.1.val ∧ g.1.val < ε} :=
@@ -2615,7 +2628,7 @@ private lemma isOpen_domBox {ε : ℝ} (F : Finset ℝ) : IsOpen (domBox ε F) :
     (isOpen_Ico_sorg 0 ε).preimage (continuous_fst.comp continuous_snd)
   have h3 : IsOpen {g : DomG | ∀ r ∈ F, |g.2.2.val r| < ε} := by
     have heq : {g : DomG | ∀ r ∈ F, |g.2.2.val r| < ε} =
-        ⋂ r ∈ F, {g : DomG | |g.2.2.val r| < ε} := by ext g; simp
+        ⋂ r ∈ F, {g : DomG | |g.2.2.val r| < ε} := by ext g; simp only [mem_ofPred_eq, mem_iInter]
     rw [heq]
     exact isOpen_biInter_finset fun r _ =>
       isOpen_lt (continuous_abs.comp ((continuous_ksub_eval r).comp
@@ -2640,7 +2653,7 @@ private lemma exists_domBox_subset {U : Set DomG} (hUo : IsOpen U) (hU1 : (1 : D
     refine ⟨δ, hδpos, fun y hy => hball ?_⟩
     rw [Metric.mem_ball, Real.dist_eq]
     change |y - 0| < δ
-    simpa using hy
+    simpa only [sub_zero] using hy
   choose δ hδpos hδsub using hδ
   let εK : ℝ := if hne : F.Nonempty then F.inf' hne δ else 1
   have hεK_pos : 0 < εK := by
@@ -2684,7 +2697,8 @@ private lemma hausdorffNumber_domG_le : hausdorffNumber DomG ≤ ℵ₀ := by
       (isOpen_Ico_sorg 0 _).preimage (continuous_fst.comp continuous_snd)
     have h3 : IsOpen {g : DomG | ∀ r ∈ F, |g.2.2.val r| < ε / 2} := by
       have heq : {g : DomG | ∀ r ∈ F, |g.2.2.val r| < ε / 2} =
-          ⋂ r ∈ F, {g : DomG | |g.2.2.val r| < ε / 2} := by ext g; simp
+          ⋂ r ∈ F, {g : DomG | |g.2.2.val r| < ε / 2} := by ext g; simp only [mem_ofPred_eq,
+              mem_iInter]
       rw [heq]
       exact isOpen_biInter_finset fun r _ =>
         isOpen_lt (continuous_abs.comp ((continuous_ksub_eval r).comp
@@ -2751,7 +2765,7 @@ private lemma sqrt_two_ne_rat (q : ℚ) : Real.sqrt 2 ≠ (q : ℝ) := by
   have hqsq : (q : ℚ) ^ 2 = 2 := by exact_mod_cast hsq.symm
   have hnum : (q.num : ℤ) ^ 2 = 2 * (q.den : ℤ) ^ 2 := by
     have hqeq : ((q.num : ℚ) / (q.den : ℚ)) ^ 2 = 2 := by
-      simpa [Rat.num_div_den] using hqsq
+      simpa only [Rat.num_div_den] using hqsq
     have hden0 : (q.den : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr q.den_nz
     have hq2 : (q.num : ℚ) ^ 2 = 2 * (q.den : ℚ) ^ 2 := by
       rw [div_pow, div_eq_iff (pow_ne_zero 2 hden0)] at hqeq
@@ -2761,7 +2775,8 @@ private lemma sqrt_two_ne_rat (q : ℚ) : Real.sqrt 2 ≠ (q : ℝ) := by
     have h2sq : (2 : ℤ) ∣ q.num ^ 2 := ⟨(q.den : ℤ) ^ 2, hnum⟩
     have hnat : (2 : ℕ) ∣ q.num.natAbs ^ 2 := by
       have : ((2 : ℕ) : ℤ) ∣ (((q.num.natAbs ^ 2 : ℕ) : ℤ)) := by
-        simpa [sq_abs, Int.natAbs_sq] using h2sq
+        simpa only [Nat.cast_ofNat, Nat.cast_pow, Nat.cast_natAbs, Int.cast_abs, Int.cast_eq,
+            sq_abs] using h2sq
       exact Int.ofNat_dvd.mp this
     exact Nat.Prime.dvd_of_dvd_pow Nat.prime_two hnat
   have h2dvd_num : (2 : ℤ) ∣ q.num := Int.ofNat_dvd_left.mpr hnat2
@@ -2867,7 +2882,7 @@ private lemma not_hausdorffNumber_codH_le_aleph0 : ¬ hausdorffNumber CodH ≤ �
         ⟨le_max_right _ _, max_lt (by linarith [(abs_lt.mp hxabs).1]) (hεV V')⟩, fun r hr => ?_⟩
       have hrF : r ∈ F := mem_iUnion.mpr ⟨V', hr⟩
       change |(q : ℝ) + bStar r| < εV V'
-      have hb : bStar r = -Real.sqrt 2 := by simp [bStar, hrF]
+      have hb : bStar r = -Real.sqrt 2 := by simp only [hrF, ↓reduceIte, bStar]
       rw [hb]
       rw [abs_lt]
       exact ⟨by linarith, by linarith⟩
@@ -2875,7 +2890,7 @@ private lemma not_hausdorffNumber_codH_le_aleph0 : ¬ hausdorffNumber CodH ≤ �
       refine ⟨⟨le_max_right _ _, max_lt (by linarith [(abs_lt.mp hxabs).1]) (hεV V')⟩,
         ⟨le_max_right _ _, max_lt (abs_lt.mp hxabs).2 (hεV V')⟩, fun r _ => ?_⟩
       change |(0 : ℝ)| < εV V'
-      simpa using hεV V'
+      simpa only [abs_zero] using hεV V'
     refine ⟨projHom g₁, hBV V' hg₁, projHom g₂, hBV V' hg₂, ?_⟩
     rw [← map_inv, ← map_mul]
     have hmax : max x 0 - max (-x) 0 = x := by
@@ -2961,10 +2976,10 @@ def pre (c : ℕ → Bool) (n : ℕ) : List Bool :=
   List.ofFn fun i : Fin n => c i
 
 @[simp] theorem length_pre (c : ℕ → Bool) (n : ℕ) : (pre c n).length = n := by
-  simp [pre]
+  simp only [pre, List.length_ofFn]
 
 theorem isPre_pre_iff {c d : ℕ → Bool} {n : ℕ} : IsPre (pre c n) d ↔ ∀ i < n, d i = c i := by
-  simp [IsPre, pre]
+  simp only [IsPre, pre, List.length_ofFn, List.getElem_ofFn]
 
 theorem isPre_pre (c : ℕ → Bool) (n : ℕ) : IsPre (pre c n) c :=
   isPre_pre_iff.2 fun _ _ => rfl
@@ -3123,8 +3138,10 @@ theorem isOpen_K : IsOpen K := rayR_p ▸ isOpen_rayR _
 theorem isOpen_compl_K : IsOpen Kᶜ := by
   have h : Kᶜ = rayL .p ∪ rayL (.br fun _ => false) := by
     ext (_ | s | c)
-    · simp
-    · simp
+    · simp only [mem_compl_iff, p_notMem_K, not_false_eq_true, mem_union, p_notMem_rayL_p,
+        p_mem_rayL_br, or_true]
+    · simp only [mem_compl_iff, str_notMem_K, not_false_eq_true, mem_union, str_mem_rayL_p,
+        str_mem_rayL_br, true_or]
     · simp only [mem_compl_iff, br_mem_K, not_true_eq_false, mem_union, br_notMem_rayL_p,
         br_mem_rayL_br, false_or, false_iff]
       exact not_lt.2 (Pi.toLex_monotone (β := fun _ : ℕ => Bool) fun _ => Bool.false_le _)
@@ -3571,7 +3588,7 @@ theorem menger_of_productivelyLindelof_of_mk_le_aleph_one {X : Type} [Topologica
   -- an order on `X` with countable initial segments
   obtain ⟨e⟩ : Nonempty (X ↪ (ℵ₁ : Cardinal.{0}).ord.ToType) := by
     rw [← Cardinal.le_def]
-    simpa using hcard
+    simpa only [ord_aleph, mk_toType, Ordinal.card_omega] using hcard
   have hIio : ∀ x, {x' | e x' < e x}.Countable := by
     intro x
     have hc : (Iio (e x)).Countable := by
@@ -3628,7 +3645,7 @@ theorem menger_of_productivelyLindelof_of_mk_le_aleph_one {X : Type} [Topologica
   have hcinj : Function.Injective fun (σ : ℕ → ℕ) (n : ℕ) => (σ n : ℕ∞) := by
     intro σ τ hστ
     funext n
-    simpa using congrFun hστ n
+    simpa only [Nat.cast_inj] using congrFun hστ n
   have hScount : (range s).Countable := by
     refine ((hA.image MichaelSpace.val).preimage hcinj).mono ?_
     rintro σ hσ
@@ -4020,7 +4037,8 @@ theorem isOpen_setOf_lt_at (b : ℕ → Bool) (i : ℕ) :
       (⋂ j ∈ Iio i, (fun c : ℕ → Bool => c j) ⁻¹' {b j}) ∩
         (fun c : ℕ → Bool => c i) ⁻¹' {v | v < b i} := by
     ext c
-    simp [mem_ofPred_eq]
+    simp only [mem_ofPred_eq, mem_Iio, preimage_ofPred_eq, mem_inter_iff, mem_iInter, mem_preimage,
+        mem_singleton_iff]
   rw [h]
   exact ((finite_Iio i).isOpen_biInter fun j _ =>
     (isOpen_discrete _).preimage (continuous_apply j)).inter
@@ -4065,21 +4083,26 @@ theorem isOpen_lexGt (b : ℕ → Bool) : IsOpen {c : ℕ → Bool | toLex b < t
 /-- The preimage of a left ray under `Pt.br` is open. -/
 theorem isOpen_preimage_br_rayL (x : Pt) : IsOpen (Pt.br ⁻¹' rayL x) := by
   rcases x with _ | s | b
-  · have h : Pt.br ⁻¹' rayL .p = ∅ := by ext c; simp
+  · have h : Pt.br ⁻¹' rayL .p = ∅ := by ext c; simp only [mem_preimage, br_notMem_rayL_p,
+      mem_empty_iff_false]
     rw [h]; exact isOpen_empty
-  · have h : Pt.br ⁻¹' rayL (.str s) = {c | IsPre s c} := by ext c; simp
+  · have h : Pt.br ⁻¹' rayL (.str s) = {c | IsPre s c} := by ext c; simp only [mem_preimage,
+      br_mem_rayL_str, mem_ofPred_eq]
     rw [h]; exact (isClopen_setOf_isPre s).isOpen
-  · have h : Pt.br ⁻¹' rayL (.br b) = {c | toLex c < toLex b} := by ext c; simp
+  · have h : Pt.br ⁻¹' rayL (.br b) = {c | toLex c < toLex b} := by ext c; simp only [mem_preimage,
+      br_mem_rayL_br, mem_ofPred_eq]
     rw [h]; exact isOpen_lexLt b
 
 /-- The preimage of a right ray under `Pt.br` is open. -/
 theorem isOpen_preimage_br_rayR (x : Pt) : IsOpen (Pt.br ⁻¹' rayR x) := by
   rcases x with _ | s | b
-  · have h : Pt.br ⁻¹' rayR .p = univ := by ext c; simp
+  · have h : Pt.br ⁻¹' rayR .p = univ := by ext c; simp only [mem_preimage, br_mem_rayR_p, mem_univ]
     rw [h]; exact isOpen_univ
-  · have h : Pt.br ⁻¹' rayR (.str s) = {c | IsPre s c}ᶜ := by ext c; simp
+  · have h : Pt.br ⁻¹' rayR (.str s) = {c | IsPre s c}ᶜ := by ext c; simp only [mem_preimage,
+      br_mem_rayR_str, mem_compl_iff, mem_ofPred_eq]
     rw [h]; exact (isClopen_setOf_isPre s).compl.isOpen
-  · have h : Pt.br ⁻¹' rayR (.br b) = {c | toLex b < toLex c} := by ext c; simp
+  · have h : Pt.br ⁻¹' rayR (.br b) = {c | toLex b < toLex c} := by ext c; simp only [mem_preimage,
+      br_mem_rayR_br, mem_ofPred_eq]
     rw [h]; exact isOpen_lexGt b
 
 /-- The inclusion of the Cantor space `ℕ → Bool` (product topology) into `Pt` is continuous. -/

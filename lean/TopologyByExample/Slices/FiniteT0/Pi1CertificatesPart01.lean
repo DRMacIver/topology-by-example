@@ -132,13 +132,25 @@ theorem freeAbelian2_torsionFree : TorsionFree freeAbelian2.Group := by
   simp only [map_pow, map_mul, map_zpow, map_one, e0, e1, ZRep.hom_elem] at ha hb
   have ha' : (k : ℤ) * m = 0 := by
     have := congrArg Multiplicative.toAdd ha
-    simpa [ZRep.wordWeight, ZRep.weight, freeAbelian2Z] using this
+    simpa only [mul_eq_zero, Int.natCast_eq_zero, ZRep.wordWeight, freeAbelian2Z, List.map_cons,
+        ZRep.weight, Nat.zero_div, List.length_cons, List.length_nil, zero_add, Nat.reduceAdd,
+        Order.lt_two_iff, zero_le, ↓reduceIte, Nat.zero_mod, List.getD_eq_getElem?_getD,
+        getElem?_pos, List.getElem_cons_zero, Option.getD_some, List.map_nil, List.sum_cons,
+        List.sum_nil, add_zero, Nat.div_self, Std.le_refl, Nat.mod_self, List.getElem_cons_succ,
+        ofAdd_zero, one_zpow, mul_one, toAdd_pow, toAdd_zpow, toAdd_ofAdd, Int.zsmul_eq_mul,
+        Int.nsmul_eq_mul, toAdd_one] using this
   have hb' : (k : ℤ) * n = 0 := by
     have := congrArg Multiplicative.toAdd hb
-    simpa [ZRep.wordWeight, ZRep.weight, freeAbelian2Z'] using this
+    simpa only [mul_eq_zero, Int.natCast_eq_zero, ZRep.wordWeight, freeAbelian2Z', List.map_cons,
+        ZRep.weight, Nat.zero_div, List.length_cons, List.length_nil, zero_add, Nat.reduceAdd,
+        Order.lt_two_iff, zero_le, ↓reduceIte, Nat.zero_mod, List.getD_eq_getElem?_getD,
+        getElem?_pos, List.getElem_cons_zero, Option.getD_some, List.map_nil, List.sum_cons,
+        List.sum_nil, add_zero, ofAdd_zero, one_zpow, Nat.div_self, Std.le_refl, Nat.mod_self,
+        List.getElem_cons_succ, one_mul, toAdd_pow, toAdd_zpow, toAdd_ofAdd, Int.zsmul_eq_mul,
+        mul_one, Int.nsmul_eq_mul, toAdd_one] using this
   have hk' : (k : ℤ) ≠ 0 := by exact_mod_cast hk
   rw [(mul_eq_zero.1 ha').resolve_left hk', (mul_eq_zero.1 hb').resolve_left hk']
-  simp
+  simp only [Fin.isValue, zpow_ofNat, pow_zero, mul_one]
 
 end FreeAbelian2
 
@@ -202,7 +214,9 @@ theorem kleinGens_rel : FreeGroup.lift kleinGens (evalWord klein.gens [2, 0, 3, 
   simp only [evalWord_cons, evalWord_nil, letter_inv, letter_two_mul h1, letter_two_mul h0,
     mul_one, map_mul, map_inv, FreeGroup.lift_apply_of]
   ext x
-  simp [kleinGens, Equiv.Perm.mul_apply, Equiv.Perm.inv_def]
+  simp only [kleinGens, one_ne_zero, ↓reduceIte, Equiv.Perm.inv_def, Equiv.neg_symm,
+      Equiv.Perm.mul_apply, Equiv.coe_addRight, Equiv.neg_apply, neg_add_rev, Int.reduceNeg,
+      neg_add_cancel_comm, neg_neg, Equiv.Perm.coe_one, id_eq]
 
 /-- The action of the Klein-bottle group on `ℤ`: `a` translates and `b` negates. -/
 def kleinAction : klein.Group →* Equiv.Perm ℤ :=
@@ -214,7 +228,7 @@ def kleinAction : klein.Group →* Equiv.Perm ℤ :=
 
 theorem addRight_one_zpow_apply (m x : ℤ) : (Equiv.addRight (1 : ℤ) ^ m) x = x + m := by
   induction m using Int.induction_on generalizing x with
-  | zero => simp
+  | zero => simp only [zpow_ofNat, pow_zero, Equiv.Perm.coe_one, id_eq, add_zero]
   | succ m ih => rw [zpow_add_one, Equiv.Perm.mul_apply, ih]; simp; omega
   | pred m ih =>
     rw [zpow_sub_one, Equiv.Perm.mul_apply, ih]
@@ -240,14 +254,21 @@ theorem klein_torsionFree : TorsionFree klein.Group := by
   simp only [map_pow, map_mul, map_zpow, map_one, e0, e1, ZRep.hom_elem] at hz
   have hn : (k : ℤ) * n = 0 := by
     have := congrArg Multiplicative.toAdd hz
-    simpa [ZRep.wordWeight, ZRep.weight, kleinZ] using this
+    simpa only [mul_eq_zero, Int.natCast_eq_zero, ZRep.wordWeight, kleinZ, List.map_cons,
+        ZRep.weight, Nat.zero_div, List.length_cons, List.length_nil, zero_add, Nat.reduceAdd,
+        Order.lt_two_iff, zero_le, ↓reduceIte, Nat.zero_mod, List.getD_eq_getElem?_getD,
+        getElem?_pos, List.getElem_cons_zero, Option.getD_some, List.map_nil, List.sum_cons,
+        List.sum_nil, add_zero, ofAdd_zero, one_zpow, Nat.div_self, Std.le_refl, Nat.mod_self,
+        List.getElem_cons_succ, one_mul, toAdd_pow, toAdd_zpow, toAdd_ofAdd, Int.zsmul_eq_mul,
+        mul_one, Int.nsmul_eq_mul, toAdd_one] using this
   rw [(mul_eq_zero.1 hn).resolve_left hk'] at hg ⊢
   -- then the `a`-exponent vanishes
   simp only [zpow_zero, mul_one] at hg ⊢
   rw [← zpow_natCast, ← zpow_mul] at hg
   have := kleinAction_apply_zero (m * k) 0
   rw [zpow_zero, mul_one, hg, map_one] at this
-  have hm : m * k = 0 := by simpa using this.symm
+  have hm : m * k = 0 := by simpa only [mul_eq_zero, Int.natCast_eq_zero, Equiv.Perm.coe_one,
+      id_eq] using this.symm
   rw [(mul_eq_zero.1 hm).resolve_right hk', zpow_zero]
 
 /-- The Klein-bottle group in the presentation `⟨x, y | x² y²⟩` is torsion-free. -/
@@ -333,7 +354,7 @@ instance : Infinite higmanPres.Group :=
 theorem higmanPres_exists_mul_ne_mul : ∃ g h : higmanPres.Group, g * h ≠ h * g := by
   obtain ⟨g, h, hgh⟩ := HigmanGroup.exists_mul_ne_mul
   refine ⟨higmanPresEquiv.symm g, higmanPresEquiv.symm h, fun he => hgh ?_⟩
-  simpa using congrArg higmanPresEquiv he
+  simpa only [map_mul, MulEquiv.apply_symm_apply] using congrArg higmanPresEquiv he
 
 instance : Group.IsPerfect higmanPres.Group :=
   Group.IsPerfect.ofSurjective (f := higmanPresEquiv.symm.toMonoidHom)
@@ -550,7 +571,7 @@ noncomputable def parentPoint (h : t.check c = true) (x : c.Space) : c.Space :=
 theorem parentPoint_val (h : t.check c = true) (x : c.Space) (hx : x ≠ rootPoint h) :
     (parentPoint h x).val = t.par x.val := by
   have hx' : x.val ≠ t.root := fun e ↦ hx (Code.Space.ext e)
-  simp [parentPoint, hx']
+  simp only [parentPoint, hx', ↓reduceDIte]
 
 /-- The rooted tree of a valid tree datum. -/
 noncomputable def tree (h : t.check c = true) : RootedTree (rootPoint h) where
@@ -598,7 +619,8 @@ variable {c}
 
 theorem evalWord_gen {k i : ℕ} (hi : i < k) :
     evalWord k [2 * i] = FreeGroup.of ⟨i, hi⟩ := by
-  simp [evalWord, letter_two_mul hi]
+  simp only [evalWord, List.map_cons, letter_two_mul hi, List.map_nil, List.prod_cons,
+      List.prod_nil, mul_one]
 
 theorem evalWord_triple {k i j l : ℕ} (hi : i < k) (hj : j < k) (hl : l < k) :
     evalWord k [2 * i, 2 * j, 2 * l + 1] =
@@ -642,12 +664,12 @@ def IdxTable.checkFrom (tb : IdxTable) (n : ℕ) : ℕ → List (ℕ × ℕ) →
 theorem IdxTable.look_of_checkFrom (tb : IdxTable) (n : ℕ) :
     ∀ (i : ℕ) (E : List (ℕ × ℕ)), tb.checkFrom n i E = true → ∀ (j : ℕ) (h : j < E.length),
       tb.look n E[j].1 E[j].2 = i + j
-  | _, [], _ => by simp
+  | _, [], _ => by simp only [List.length_nil, not_lt_zero, IsEmpty.forall_iff, implies_true]
   | i, e :: es, h => by
     simp only [checkFrom, Bool.and_eq_true, Nat.beq_eq] at h
     intro j hj
     cases j with
-    | zero => simpa using h.1
+    | zero => simpa only [List.getElem_cons_zero, add_zero] using h.1
     | succ j =>
       have := look_of_checkFrom tb n (i + 1) es h.2 j (by simpa using hj)
       simp only [List.getElem_cons_succ]
@@ -685,13 +707,13 @@ theorem edgePres_eq_edgePresT {E : List (ℕ × ℕ)} (hE : edgeList c = E) {tb 
     simp only [TreeData.nodeOk, Bool.and_eq_true, Bool.or_eq_true] at hok
     cases hb : ltb c (t.par v) v
     · rw [look_eq_gidx htb (hok.1.resolve_left (by simp [hb]))]
-      simp [treeWord, hb]
+      simp only [treeWord, hb, cond_eq_ite, Bool.false_eq_true, ↓reduceIte]
     · rw [look_eq_gidx htb hb]
-      simp [treeWord, hb]
+      simp only [treeWord, hb, cond_eq_ite, ↓reduceIte]
 
 theorem freeGroupCongr_of (e : Edge c.Space) :
     FreeGroup.freeGroupCongr edgeEquiv (FreeGroup.of e) = FreeGroup.of (edgeEquiv e) := by
-  simp [FreeGroup.freeGroupCongr_apply]
+  simp only [FreeGroup.freeGroupCongr_apply, FreeGroup.map.of]
 
 theorem image_triangle (t : TreeData) (r : Triangle c.Space) :
     FreeGroup.freeGroupCongr edgeEquiv (triangleRelator r) ∈ (edgePres c t).relSet := by
@@ -722,14 +744,14 @@ theorem treeWord_eq (t : TreeData) (h : t.check c = true) (v : c.Space)
     refine (evalWord_gen (k := (edgeList c).length) (gidx_lt hb')).trans ?_
     congr 1
     apply Fin.ext
-    simp [hp]
+    simp only [edgeEquiv_apply, hp]
   · have hlt : (TreeData.tree h).parent v < v := by
       rw [lt_iff_ltb, hp, hb]
     simp only [RootedTree.edge, hlt, ↓reduceDIte, treeWord, hb, Bool.cond_true]
     refine (evalWord_gen (k := (edgeList c).length) (gidx_lt hb)).trans ?_
     congr 1
     apply Fin.ext
-    simp [hp]
+    simp only [edgeEquiv_apply, hp]
 
 theorem image_relators_eq_relSet (t : TreeData) (h : t.check c = true) :
     FreeGroup.freeGroupCongr edgeEquiv '' (TreeData.tree h).relators =
@@ -2879,14 +2901,14 @@ def equivOf (h : C.rep.check P = true) (l : ℕ) : Equiv.Perm (Fin C.rep.deg × 
   left_inv p := by
     refine Prod.ext (Fin.ext (PermRep.act_inv_act h l p.1.isLt)) ?_
     change p.2 + C.step l p.1.val + C.step (inv l) (C.rep.act l p.1.val) = p.2
-    rw [step_inv h l p.1.isLt]; simp
+    rw [step_inv h l p.1.isLt]; simp only [add_neg_cancel_right]
   right_inv p := by
     refine Prod.ext (Fin.ext ?_) ?_
     · simpa only [PermRep.permOf_apply, inv_inv] using PermRep.act_inv_act h (inv l) p.1.isLt
     · change p.2 + C.step (inv l) p.1.val + C.step l (C.rep.act (inv l) p.1.val) = p.2
       rw [show C.step l (C.rep.act (inv l) p.1.val) = -C.step (inv l) p.1.val by
         simpa only [inv_inv] using step_inv h (inv l) p.1.isLt]
-      simp
+      simp only [add_neg_cancel_right]
 
 theorem equivOf_inv (h : C.rep.check P = true) (l : ℕ) :
     (equivOf h l)⁻¹ = equivOf h (inv l) := Equiv.ext fun _ => rfl
@@ -2905,13 +2927,17 @@ theorem lift_letter (h : C.rep.check P = true) (l : ℕ) :
       congr 1; unfold inv; omega
   · simp only [hl, dite_false, map_one]
     ext p : 1
-    simp [equivOf, PermRep.permOf, PermRep.act, step, show ¬ l / 2 < C.rep.fwd.length by omega]
+    simp only [Equiv.Perm.coe_one, id_eq, equivOf, PermRep.permOf, PermRep.act,
+        List.getD_eq_getElem?_getD, show ¬l / 2 < C.rep.fwd.length by omega, not_false_eq_true,
+        getElem?_neg, Option.getD_none, cond_eq_ite, Nat.beq_eq, Nat.blt_eq, ↓reduceIte, Fin.eta,
+        Equiv.coe_fn_mk, step, add_zero, Prod.mk.eta]
 
 theorem lift_word (h : C.rep.check P = true) (w : List ℕ) (p : Fin C.rep.deg × ℤ) :
     let v := FreeGroup.lift (fun s : Fin P.gens => equivOf h (2 * s.val)) (evalWord P.gens w) p
     v.1.val = C.rep.trace w p.1.val ∧ v.2 = p.2 + C.wordWeight w p.1.val := by
   induction w with
-  | nil => simp [PermRep.trace, wordWeight]
+  | nil => simp only [evalWord_nil, map_one, Equiv.Perm.coe_one, id_eq, PermRep.trace,
+      List.foldr_nil, wordWeight, add_zero, and_self]
   | cons l w ih =>
     simp only [evalWord_cons, map_mul, Equiv.Perm.mul_apply, lift_letter h]
     change (C.rep.act l _ = C.rep.act l (C.rep.trace w p.1.val)) ∧
@@ -2947,7 +2973,7 @@ theorem not_isOfFinOrder (h : C.rep.check P = true) (hw : C.check P = true) {w :
       (hom_elem h hw w (j, z)).2
   have hp (n : ℕ) : (f (P.elem w) ^ n) (j, 0) = (j, (n : ℤ) * v) := by
     induction n with
-    | zero => simp
+    | zero => simp only [pow_zero, Equiv.Perm.coe_one, id_eq, CharP.cast_eq_zero, zero_mul]
     | succ n ih =>
       rw [pow_succ', Equiv.Perm.mul_apply, ih, happly, Nat.cast_succ, add_mul, one_mul]
   intro hf

@@ -154,7 +154,7 @@ private theorem cSet_step {A : Set BetaNatRemainder} (hA : IsNowhereDense A)
       ∀ γ (hγ : γ < α), (E ∩ (prev γ hγ).val).Finite := by
     rcases isEmpty_or_nonempty Prev with hEmpty | hNE
     · refine ⟨S, ?_, Subset.rfl, fun γ hγ => (IsEmpty.false (⟨γ, hγ⟩ : Prev)).elim⟩
-      simpa using hdiff_inf ∅
+      simpa only [Finset.notMem_empty, iUnion_of_empty, sdiff_empty] using hdiff_inf ∅
     · have hPrevCnt : (Iio α).Countable :=
         (OmegaOne.countable_Iic α).mono Iio_subset_Iic_self
       have : Countable Prev := hPrevCnt.to_subtype
@@ -625,7 +625,7 @@ theorem op0394_iff_op0191 :
           apply hXY
           ext n
           have h := congrFun heq n
-          simpa using h
+          simpa only [decide_eq_decide] using h
         have hfin := prefixCode_almostDisjoint hst
         refine (hfin.image (Nat.nth (· ∈ pickB Y))).subset ?_
         rintro z ⟨⟨k, rfl⟩, ⟨l, hzl⟩⟩
@@ -1119,7 +1119,7 @@ theorem not_banakhProtasovStrictInequalitiesDualSigmaHatDeltaHat_of_ch
       have heq : (univ : Set ℝ) = ⋃ M ∈ ℱ, M := by rw [← sUnion_eq_biUnion, hℱcov]
       rw [heq]
       exact isMeagre_biUnion hℱcnt hℱm
-    have hres : (∅ : Set ℝ) ∈ residual ℝ := by simpa [IsMeagre] using huniv
+    have hres : (∅ : Set ℝ) ∈ residual ℝ := by simpa only [IsMeagre, compl_univ] using huniv
     exact (dense_of_mem_residual hres).nonempty.ne_empty rfl
   have hle_r : deltaHatCoarseCard ≤ ℵ₁ :=
     h3.trans ((min_le_right _ _).trans ((min_le_left _ _).trans
@@ -1280,7 +1280,7 @@ private theorem zero_mem_closure_cpUnitOpen :
   have hgcont : Continuous gfun := by
     refine (continuous_const.mul ((continuous_tent 0 δ).comp continuous_subtypeVal)).add ?_
     induction (Finset.range (m + 1)).attach using Finset.induction with
-    | empty => simpa using continuous_const
+    | empty => simpa only [Finset.sum_empty] using continuous_const
     | @insert a s ha ih =>
       simp only [Finset.sum_insert ha]
       exact (continuous_const.mul ((continuous_tent _ δ).comp continuous_subtypeVal)).add ih
@@ -1677,7 +1677,8 @@ private theorem exists_seq_inj_image {P : Set ℕ} {f : ℕ → ℕ} (hfin : (f 
         exact ih hlt
       · simp only [hprefS]
         rw [List.getElem_append_right (by rw [hlen m])]
-        simp [hlen m]
+        simp only [List.coe_toFinset, List.mem_map, mem_ofPred_eq, not_exists, not_and, hlen m,
+            tsub_self, List.getElem_cons_zero]
   refine ⟨fun m => (hnext ((pref m).map f).toFinset).choose,
     fun m => (hnext ((pref m).map f).toFinset).choose_spec.1, fun a b hab => ?_⟩
   by_contra hne
@@ -1871,7 +1872,7 @@ private def initPart (k : ℕ) : Set ℕ := range fun m : ℕ => Nat.pair k m
 private theorem initPart_infinite (k : ℕ) : (initPart k).Infinite :=
   infinite_range_of_injective fun a b h => by
     have := congrArg (fun n => (Nat.unpair n).2) h
-    simpa [Nat.unpair_pair] using this
+    simpa only [Nat.unpair_pair] using this
 
 private theorem initPart_disjoint {k l : ℕ} (hkl : k ≠ l) : Disjoint (initPart k) (initPart l) :=
   disjoint_left.mpr (by
@@ -1932,7 +1933,7 @@ private theorem exists_strong_mad_step (prev : Set (Set ℕ)) (hcnt : prev.Count
       infinite_range_of_injective fun a b h => by
         have h1 := hx_inj (Nat.pair n a) (Nat.pair n b) h
         have h2 := congrArg (fun m => (Nat.unpair m).2) h1
-        simpa [Nat.unpair_pair] using h2
+        simpa only [Nat.unpair_pair] using h2
     refine hinf_n.mono ?_
     rintro _ ⟨j, rfl⟩
     refine ⟨⟨Nat.pair n j, rfl⟩, ?_⟩
@@ -2091,7 +2092,7 @@ private theorem existsCohenIndestructibleMadFamily_of_stronglyMAD
       obtain ⟨n, hnA, ⟨r, hrIoo, rfl⟩⟩ := (hAinf k).nonempty
       have hrp : r ∈ Ioo a b := by
         have hp : (e k).val = (a, b) := congrArg Subtype.val hk
-        simpa [hp] using hrIoo
+        simpa only [mem_Ioo, hp] using hrIoo
       exact ⟨r, hab_sub hrp, hnA⟩
     rw [IsNowhereDense, hdense.closure_eq, interior_univ]
     exact univ_nonempty.ne_empty
@@ -2111,7 +2112,8 @@ private theorem existsCohenIndestructibleMadFamily_of_stronglyMAD
         (∀ x ∈ S, IsNowhereDense (g x)) → IsNowhereDense (⋃ x ∈ S, g x) := by
       intro α S hS g hg
       induction S, hS using Set.Finite.induction_on with
-      | empty => simp [IsNowhereDense]
+      | empty => simp only [IsNowhereDense, mem_empty_iff_false, iUnion_of_empty, iUnion_empty,
+          finite_empty, Finite.isClosed, IsClosed.closure_eq, interior_empty]
       | @insert x s _ _ ih =>
         rw [biUnion_insert]
         exact (hg x (mem_insert x s)).union (ih fun y hy => hg y (mem_insert_of_mem x hy))
@@ -2164,8 +2166,9 @@ private theorem cyl_of_mem_open {U : Set (ℕ → Bool)} (hU : IsOpen U) {x : �
     rw [dite_eq_left hne]
     exact Nat.lt_succ_of_le (Finset.le_max' F i hiF)
   have hyi : y i = x i := by
-    have hlen : i < (List.ofFn fun j : Fin L => x j).length := by simpa using hiL
-    simpa using hy i hlen
+    have hlen : i < (List.ofFn fun j : Fin L => x j).length := by simpa only [
+        List.length_ofFn] using hiL
+    simpa only [List.getElem_ofFn] using hy i hlen
   rw [hyi]
   exact (hu i hiF).2
 
@@ -2217,7 +2220,8 @@ private theorem cantor_embedding_of_dense_cyl (f : (ℕ → Bool) → (ℕ → B
     dsimp only [nextNode]
     have h := (hstep (prev.val ++ [b]) (prev.property.trans (List.prefix_append prev.val [b]))
       (prev.val.length + 1)).choose_spec.2.1
-    simpa using h
+    simpa only [List.length_append, List.length_cons, List.length_nil, zero_add, ge_iff_le,
+        Order.add_one_le_iff, gt_iff_lt] using h
   have hnext_witness : ∀ prev b, ∃ n ≥ prev.val.length + 1, n ∈ A ∧
       ∀ x ∈ cyl (nextNode prev b).val, f x n = true := fun prev b =>
     (hstep (prev.val ++ [b]) (prev.property.trans (List.prefix_append prev.val [b]))
@@ -3165,13 +3169,13 @@ theorem rudinD10PPointImpliesChainOfLengthContinuumPoint_of_ch
     obtain ⟨B, hBu, hBsub, hBdiff⟩ := split_infinite_in_ultrafilter hu.1 hB₀u
     refine ⟨B, hBu, ?_, fun β hβ => ⟨?_, ?_⟩⟩
     · obtain ⟨n, hn⟩ := hg none
-      have h1 : (B₀ \ (e α).val).Finite := by simpa [fam, hn] using hB₀fin n
+      have h1 : (B₀ \ (e α).val).Finite := by simpa only [hn] using hB₀fin n
       exact h1.subset (Set.sdiff_subset_sdiff_left hBsub)
     · obtain ⟨n, hn⟩ := hg (some ⟨β, hβ⟩)
-      have h1 : (B₀ \ (prev β hβ).val).Finite := by simpa [fam, hn] using hB₀fin n
+      have h1 : (B₀ \ (prev β hβ).val).Finite := by simpa only [hn] using hB₀fin n
       exact h1.subset (Set.sdiff_subset_sdiff_left hBsub)
     · obtain ⟨n, hn⟩ := hg (some ⟨β, hβ⟩)
-      have h1 : (B₀ \ (prev β hβ).val).Finite := by simpa [fam, hn] using hB₀fin n
+      have h1 : (B₀ \ (prev β hβ).val).Finite := by simpa only [hn] using hB₀fin n
       have hsub : (B₀ \ B) \ (B₀ \ (prev β hβ).val) ⊆ (prev β hβ).val \ B := by
         rintro x ⟨⟨hx0, hxB⟩, hnot⟩
         refine ⟨?_, hxB⟩

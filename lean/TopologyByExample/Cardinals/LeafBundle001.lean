@@ -395,7 +395,8 @@ theorem almostDisjoint_piWeight : 𝔠 ≤ piWeight AlmostDisjointNoetherianNat 
     obtain ⟨j, hj⟩ := exists_ne i
     have h := not_branch_subset_of_not_mem (F := ∅) finite_empty
       (S := {i}) (g := j) (by simpa using hj)
-    have hn : ¬branch j ⊆ branch i := by simpa using h
+    have hn : ¬branch j ⊆ branch i := by simpa only [Finset.mem_singleton, iUnion_iUnion_eq_left,
+        empty_subset, sup_of_le_right] using h
     obtain ⟨x, -, hx⟩ := not_subset.mp hn
     exact ⟨x, hx⟩
   rintro V hv ⟨x, hx⟩
@@ -412,7 +413,8 @@ theorem noetherianMAD_piWeight : 𝔠 ≤ piWeight Space := by
     have he := mk_range_eq_of_injective injective_binaryBranch
     simp only [lift_id] at he
     rw [binaryBranchFamily, he] at h
-    simpa [two_power_aleph0] using h
+    simpa only [ge_iff_le, mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const,
+        lift_eq_id, id_eq, mk_eq_aleph0, two_power_aleph0] using h
   refine hm.trans (mk_le_piWeight_of_omitted (fun A ↦ piece (.inl A)) ?_ ?_)
   · intro A
     refine ⟨isClosed_piece _, point, ?_⟩
@@ -500,7 +502,7 @@ theorem branch_piWeight : piWeight Point = ℵ₀ := by
   · rintro _ ⟨⟨q, F⟩, rfl⟩
     obtain ⟨j, hj, hk⟩ := fresh (q - 1) 0 ∅ F
     refine ⟨isOpen_basic _ _ _, ⟨q - 1, 0, j⟩, ?_, hj, hk⟩
-    simp [height]
+    simp only [height, Rat.cast_sub, Rat.cast_one, sub_lt_self_iff, zero_lt_one]
   rintro V ho ⟨x, hx⟩
   obtain ⟨_, ⟨a, s, F, rfl⟩, -, hs⟩ := basis.exists_subset_of_mem_open hx ho
   obtain ⟨b, hb⟩ := (s.finite_toSet.image cut).bddBelow
@@ -715,7 +717,7 @@ private theorem row_thresholds {U : Set X} (ho : IsOpen U) (hn : U.Nonempty) :
   intro i hi
   have hxy : x.val ≤ (y j).val := ⟨le_rfl, Or.inr (by simp [y]; omega)⟩
   have he : (⟨⟨i, j⟩⟩ : X) = shift (y j) (i - x.val.i).toNat 0 := by
-    simp [X.ext_iff, GapGrid.X.ext_iff, shift, y]
+    simp only [shift, Int.ofNat_toNat, add_zero, X.ext_iff, GapGrid.X.ext_iff, and_true, y]
     omega
   rw [he]
   exact (hf j hxy _ (by omega)).1
@@ -732,7 +734,8 @@ theorem sparse_piWeight : dominatingNumber ≤ piWeight X := by
   filter_upwards [hf b] with j hj
   by_contra hn
   have h := hs (hj (2 * j + g j) (by omega))
-  simp [avoidGraph] at h
+  simp only [avoidGraph, ne_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, mem_ofPred_eq,
+      Int.toNat_natCast, not_true_eq_false] at h
 
 assert_standard_axioms sparse_character
 assert_standard_axioms sparse_piWeight
@@ -844,7 +847,7 @@ def centres (C : Code X) (x : X) : Code X where
 theorem subset_centres (C : Code X) (x : X) (f : ℕ → ℕ → ℕ) :
     ∃ g, assemble x (fun n ↦ C.value (f n)) ⊆ (centres C x).value g := by
   refine ⟨fun i ↦ f i.unpair.1 i.unpair.2, ?_⟩
-  simp [centres]
+  simp only [centres, Nat.unpair_pair, Std.le_refl]
 
 end CompactCodes
 
@@ -1282,7 +1285,7 @@ theorem size_eq : #ForkPower = ℵ₁ := by
   intro i j h
   by_contra he
   have hn := congrArg (fun x : ForkPower ↦ x.val i) h
-  simp [overwrite, origin, he] at hn
+  simp only [overwrite, origin, ↓reduceIte, he, Option.some.injEq, Bool.true_eq_false] at hn
 
 theorem piCharacter_lower : ℵ₁ ≤ piCharacter ForkPower := by
   rw [aleph_one_le_iff, lt_iff_not_ge]
@@ -1299,9 +1302,9 @@ theorem piCharacter_lower : ℵ₁ ≤ piCharacter ForkPower := by
     apply hs b
     intro j hj _
     have hji : j ≠ i := ((ha (mem_iUnion.mpr ⟨b, hj⟩)).trans_lt hi).ne
-    simp [overwrite, hji]
+    simp only [overwrite, hji, ↓reduceIte]
   have h := hU hm i (mem_singleton _) (by simp [origin])
-  simp [overwrite, origin] at h
+  simp only [overwrite, ↓reduceIte, origin, Option.some.injEq, Bool.true_eq_false] at h
 
 private def based (C : Set OmegaOne) := {x | support x ⊆ C}
 
@@ -1350,7 +1353,7 @@ theorem lindelof : lindelofDegree ForkPower ≤ ℵ₀ := by
     exact hi (by simp [x, hn])
   refine mem_sUnion.mpr ⟨V x, mem_image_of_mem _ hx, hs x ?_⟩
   intro i hi _
-  simp [x, h _ hx hi]
+  simp only [h _ hx hi, ↓reduceIte, x]
 
 assert_standard_axioms lindelof
 assert_standard_axioms piCharacter_lower
@@ -2278,7 +2281,9 @@ theorem cellularity_scatteredInterval : 𝔠 ≤ cellularity ScatteredOmegaOneIn
   rw [← mk_unitInterval]
   refine mk_le_cellularity_of_isolated (f := fun t ↦ (⟨t, ⊥⟩ : ScatteredOmegaOneInterval))
     (fun _ _ h ↦ congrArg ScatteredOmegaOneInterval.coord h) fun t ↦ ?_
-  simpa using ScatteredOmegaOneInterval.isOpen_singleton_union_lt t ⊥
+  simpa only [not_lt_bot, ofPred_false, subset_singleton_iff, mem_empty_iff_false,
+      IsEmpty.forall_iff, implies_true,
+      sup_of_le_left] using ScatteredOmegaOneInterval.isOpen_singleton_union_lt t ⊥
 
 theorem lindelofDegree_scatteredInterval : lindelofDegree ScatteredOmegaOneInterval ≤ ℵ₁ := by
   rw [lindelofDegree_le_iff aleph0_lt_aleph_one.le]
@@ -2461,7 +2466,8 @@ theorem exists_independent_family (X : Type u) [Infinite X] :
   by_contra hn
   have hc := h {A} {B} (Finset.disjoint_singleton.mpr hn)
   apply (aleph0_pos.trans_le (aleph0_le_mk X)).ne
-  simpa [he] using hc
+  simpa only [Finset.mem_singleton, iInter_iInter_eq_left, he, inf_compl_self, bot_eq_empty,
+      mk_eq_zero] using hc
 
 /-- Character is preserved under the Pixley–Roy construction on finite sets. -/
 theorem PixleyRoy.character_eq (X : Type u) [TopologicalSpace X] :
@@ -2514,7 +2520,8 @@ theorem PixleyRoy.character_eq (X : Type u) [TopologicalSpace X] :
   intro y hy
   have hg : (⟨{x, y}⟩ : PixleyRoy X) ∈ interval (single x).toFinset (V j) := by
     refine ⟨?_, ?_⟩
-    · simp [single]
+    · simp only [single, Finset.singleton_subset_iff, Finset.mem_insert, Finset.mem_singleton,
+        true_or]
     simp only [Finset.coe_insert, Finset.coe_singleton]
     exact insert_subset (hx j (Finset.mem_singleton_self _)) (singleton_subset_iff.mpr hy)
   exact (hsub (hs j hg)).2 (show y ∈ ({x, y} : Finset X) by simp)
@@ -2573,7 +2580,7 @@ theorem fitzpatrickZhou_size :
   refine le_antisymm ?_ ?_
   · have he : Carrier = ⋃ a, tailClass (scale a) := by
       ext x
-      simp [Carrier, tailClass]
+      simp only [Carrier, mem_ofPred_eq, tailClass, mem_iUnion]
     rw [he]
     have hk := aleph0_lt_aleph_one.le
     exact (mk_iUnion_le _).trans ((mul_le_mul' mk_omegaOne.le

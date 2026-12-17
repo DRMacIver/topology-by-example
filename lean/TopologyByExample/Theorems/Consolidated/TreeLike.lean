@@ -533,7 +533,7 @@ theorem windowSum_limit {ι : Type*} {l : Filter ι} [l.NeBot] {bs : ι → ℕ 
     have : ∀ᶠ i in l, ∀ t ∈ Finset.range L, bs i t = b t :=
       (Finset.eventually_all (Finset.range L)).mpr fun t _ ↦ hconv t
     filter_upwards [this] with i hi
-    exact windowSum_congr fun t ht ↦ by simpa using hi t (Finset.mem_range.mpr ht)
+    exact windowSum_congr fun t ht ↦ by simpa only [zero_add] using hi t (Finset.mem_range.mpr ht)
   obtain ⟨i, hi1, hi2⟩ := (hwin.and (eventually_floor_eq ha hα L)).exists
   rw [← hi1, ← hi2]
   exact hbs i L
@@ -711,7 +711,7 @@ theorem exists_chain (h : IsTreeCover G U) {a b : ι} (w : G.Walk a b) :
     · simp only [Fin.castSucc_zero, Fin.cons_zero, Fin.succ_zero_eq_one, Fin.cons_one]
       rw [hp0]
       exact (h.adj_iff u v hadj.ne).mp hadj
-    · simpa [← Fin.succ_castSucc] using hp r
+    · simpa only [Fin.castSucc_succ, Fin.cons_succ] using hp r
 
 end IsTreeCover
 
@@ -958,7 +958,7 @@ theorem N_add (j d : ℕ) : N (j + d) = N j * Nrel j d := by
     rw [← add_assoc, N, ih, Nrel, Nrel, Finset.prod_range_succ, mul_assoc]
 
 theorem N_eq_Nrel (i : ℕ) : N i = Nrel 0 i := by
-  simpa [N] using N_add 0 i
+  simpa only [zero_add, N, one_mul] using N_add 0 i
 
 /-- The `i`-th bonding map, from level `i + 1` to level `i`. -/
 def bond (i : ℕ) : C(unitInterval, unitInterval) := gfold (deg i)
@@ -996,7 +996,7 @@ theorem coord_eq_gfold_Nrel (x : Base) (j d : ℕ) :
 
 /-- Coordinate `0` of a thread is the fold of total degree of coordinate `i`. -/
 theorem coord_zero_eq_gfold (x : Base) (i : ℕ) : x.val 0 = gfold (N i) (x.val i) := by
-  simpa [N_eq_Nrel] using coord_eq_gfold_Nrel x 0 i
+  simpa only [N_eq_Nrel, zero_add] using coord_eq_gfold_Nrel x 0 i
 
 /-- The threads with coordinate `0` equal to `0`. -/
 def E : Set Base := {x | (x.val 0 : ℝ) = 0}
@@ -1153,7 +1153,7 @@ def stairTopHomeomorph (n : ℕ) : stairTop c n ≃ₜ T where
     funext j
     induction j using Fin.lastCases with
     | last => simp only [Fin.snoc_last]
-    | cast j => simpa using (v.property j).symm
+    | cast j => simpa only [Fin.snoc_castSucc] using (v.property j).symm
   right_inv t := by simp only [Fin.snoc_last]
   continuous_toFun := (continuous_apply _).comp continuous_subtypeVal
   continuous_invFun :=
@@ -1427,11 +1427,13 @@ theorem segPoint_apply (a b : V) (t : ℝ) (u : V) :
 
 /-- The coordinate of `segPoint a b t` at `a` is `1 - t`. -/
 theorem segPoint_apply_left {a b : V} (hab : a ≠ b) (t : ℝ) : segPoint a b t a = 1 - t := by
-  simp [segPoint_apply, hab]
+  simp only [segPoint_apply, Pi.single_eq_same, mul_one, ne_eq, hab, not_false_eq_true,
+      Pi.single_eq_of_ne, mul_zero, add_zero]
 
 /-- The coordinate of `segPoint a b t` at `b` is `t`. -/
 theorem segPoint_apply_right {a b : V} (hab : a ≠ b) (t : ℝ) : segPoint a b t b = t := by
-  simp [segPoint_apply, hab.symm]
+  simp only [segPoint_apply, ne_eq, hab.symm, not_false_eq_true, Pi.single_eq_of_ne, mul_zero,
+      Pi.single_eq_same, mul_one, zero_add]
 
 /-- The coordinates of `segPoint a b t` away from `a` and `b` vanish. -/
 theorem segPoint_apply_of_ne {a b u : V} (hua : u ≠ a) (hub : u ≠ b) (t : ℝ) :
@@ -1551,7 +1553,8 @@ theorem vertex_injective : Injective (vertex G) := by
   intro a b h
   have h' := congrFun (congrArg Subtype.val h) a
   by_contra hab
-  simp [vertex, Ne.symm hab] at h'
+  simp only [vertex, Pi.single_eq_same, ne_eq, Ne.symm hab, not_false_eq_true, Pi.single_eq_of_ne',
+      one_ne_zero] at h'
 
 end Points
 
@@ -1823,7 +1826,8 @@ theorem node_zero (e : OEdge G) : node K e 0 = .inl e.src := by
 
 /-- The interior nodes of a subdivided edge are its pieces. -/
 theorem node_succ (e : OEdge G) (i : Fin K) : node K e (i + 1) = .inr (e, i) := by
-  simp [node, Nat.succ_le_of_lt i.isLt]
+  simp only [node, Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceDIte,
+      Nat.succ_le_of_lt i.isLt, add_tsub_cancel_right, Fin.eta]
 
 /-- The interior nodes of a subdivided edge are its pieces (natural-number index). -/
 theorem node_succ' (e : OEdge G) {i : ℕ} (hi : i < K) : node K e (i + 1) = .inr (e, ⟨i, hi⟩) :=
@@ -1831,7 +1835,8 @@ theorem node_succ' (e : OEdge G) {i : ℕ} (hi : i < K) : node K e (i + 1) = .in
 
 /-- The last node of a subdivided edge is its larger endpoint. -/
 theorem node_last (e : OEdge G) : node K e (K + 1) = .inl e.tgt := by
-  simp [node]
+  simp only [node, Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceDIte,
+      add_le_iff_nonpos_right, nonpos_iff_eq_zero]
 
 /-- A node index is the first, an interior, or the last index. -/
 theorem node_index_cases {m : ℕ} (hm : m ≤ K + 1) :
@@ -1863,7 +1868,8 @@ theorem node_ne_succ (hK : 1 ≤ K) (e : OEdge G) {m : ℕ} (hm : m ≤ K) :
   · rw [node_zero, node_succ' e hK]; simp only [ne_eq, reduceCtorEq, not_false_eq_true]
   · rw [node_succ]
     by_cases hi : (i : ℕ) + 1 < K
-    · rw [node_succ' e hi]; simp [Fin.ext_iff]
+    · rw [node_succ' e hi]; simp only [ne_eq, Sum.inr.injEq, Prod.mk.injEq, Fin.ext_iff,
+        Nat.left_eq_add, one_ne_zero, and_false, not_false_eq_true]
     · rw [show (i : ℕ) + 1 + 1 = K + 1 by omega, node_last]; simp only [ne_eq, reduceCtorEq,
         not_false_eq_true]
   · omega
@@ -2883,7 +2889,7 @@ private theorem fold_natCast_of_two_dvd {k : ℕ} (hk : 2 ∣ k) : fold k = 0 :=
   obtain ⟨j, rfl⟩ := hk
   have h := fold_add_two_mul_int 0 j
   push_cast at h ⊢
-  simpa [fold_zero] using h
+  simpa only [zero_add, fold_zero] using h
 
 /-- The centre `1 / (2 N i)` of the first lap lies in the unit interval. -/
 theorem a0_mem (i : ℕ) : (1 / (2 * N i) : ℝ) ∈ unitInterval := by
@@ -2961,7 +2967,8 @@ theorem eEnd_eq_e_iff {a : A} : eEnd a = e ↔ a = a0 := by
     apply Subtype.ext
     rw [eEnd_coord, lapIdx_a0]
     change lapPoint (N i) 0 0 = 0
-    simp [lapPoint]
+    simp only [lapPoint, CharP.cast_eq_zero, one_div, zero_add, pow_zero, zero_sub, mul_neg,
+        one_mul, add_neg_cancel, zero_div]
 
 /-- An end other than `e`. -/
 theorem eEnd_ne_e {a : A} (ha : a ≠ a0) : eEnd a ≠ e := fun h ↦ ha (eEnd_eq_e_iff.mp h)
@@ -3358,7 +3365,8 @@ theorem eventually_le_i0 (n : ℕ) : ∀ᶠ a in 𝓝 a0, a ≠ a0 → n ≤ i0 
   rw [le_i0_iff (eEnd_ne_e hne)]
   rintro k hk ⟨h0, -⟩
   rw [eEnd_coord, hb k (Finset.mem_range.mpr (by omega)), lapIdx_a0] at h0
-  simp [lapPoint] at h0
+  simp only [lapPoint, CharP.cast_eq_zero, one_div, zero_add, pow_zero, zero_sub, mul_neg, one_mul,
+      add_neg_cancel, zero_div, lt_self_iff_false] at h0
 
 end TopologyByExample.TreeLike.PeriodicPointFree
 
@@ -3510,8 +3518,8 @@ theorem eq_zero_or_one_of_fold_two_mul {t : ℝ} (ht : t ∈ unitInterval) (h : 
   have h0' : 0 ≤ k := by exact_mod_cast h0
   have h1' : k ≤ 1 := by exact_mod_cast h1
   rcases (show k = 0 ∨ k = 1 by omega) with rfl | rfl
-  · left; simpa using htk
-  · right; simpa using htk
+  · left; simpa only [Int.cast_zero] using htk
+  · right; simpa only [Int.cast_one] using htk
 
 /-- A thread all of whose coordinates from some level on vanish is `e`. -/
 theorem eq_e_of_coord_eq_zero {x : Base} (L : ℕ) (h : ∀ j, L ≤ j → (x.val j : ℝ) = 0) :
@@ -3536,7 +3544,7 @@ theorem gmap_eq_e_iff (x : Base) : gmap x = e ↔ x = e := by
     rcases h01 (j + 1) with h | h
     · rw [h, mul_zero, fold_zero]
     · rw [h, mul_one]
-      simpa using fold_natCast_mul_intCast_of_even hev 1
+      simpa only [Int.cast_one, mul_one] using fold_natCast_mul_intCast_of_even hev 1
   · rintro rfl
     apply Subtype.ext
     funext i
@@ -3551,7 +3559,8 @@ theorem iterate_gmap_apply (k : ℕ) (x : Base) (i : ℕ) :
   induction k with
   | zero =>
     apply Subtype.ext
-    simp [fold_of_mem (x.val i).property]
+    simp only [Function.iterate_zero, id_eq, pow_zero, coe_gfold, Nat.cast_one, one_mul,
+        fold_of_mem (x.val i).property]
   | succ k ih =>
     rw [Function.iterate_succ_apply', gmap_apply, ih, gfold_comp, pow_succ']
 
@@ -3613,7 +3622,7 @@ theorem eq_e_of_iterate_gmap_eq {k : ℕ} (hk : 0 < k) {x : Base} (hx : gmap^[k]
     x = e := by
   have hfix : ∀ i, fold (2 ^ k * (x.val i : ℝ)) = x.val i := fun i ↦ by
     have := congrArg (fun y : Base ↦ (y.val i : ℝ)) hx
-    simpa [iterate_gmap_apply] using this
+    simpa only [iterate_gmap_apply, coe_gfold, Nat.cast_pow, Nat.cast_ofNat] using this
   refine eq_e_of_coord_eq_zero (4 ^ k) fun j hj ↦ ?_
   obtain ⟨c, hc⟩ := four_pow_sub_one_dvd_Nrel hk hj
   obtain ⟨m, hm⟩ := exists_mul_eq_of_fold_two_pow (x.val (j + (4 ^ k - 1))).property
@@ -3925,7 +3934,7 @@ theorem hasTreeCovers_of_homeomorph {X Y : Type*} [TopologicalSpace X] [Topologi
     hT.preimage e.symm.continuous e.symm.surjective, fun j ↦ ?_⟩
   obtain ⟨i, hi⟩ := hR j
   refine ⟨i, fun y hy ↦ ?_⟩
-  simpa using hi hy
+  simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hi hy
 
 /-! ### Combinatorics of nerves -/
 

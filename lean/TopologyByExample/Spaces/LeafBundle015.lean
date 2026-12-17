@@ -77,7 +77,8 @@ instance : TopologicalSpace Point where
   isOpen_sUnion F hF := by
     refine ⟨fun n b ↦ ?_, ?_⟩
     · have : {x : RigidSubtree n | piece n b x ∈ ⋃₀ F} =
-          ⋃ U ∈ F, {x : RigidSubtree n | piece n b x ∈ U} := by ext; simp
+          ⋃ U ∈ F, {x : RigidSubtree n | piece n b x ∈ U} := by ext; simp only [mem_sUnion,
+              mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [this]
       exact isOpen_biUnion fun U hU ↦ (hF U hU).1 n b
     · rintro ⟨U, hUF, ha⟩
@@ -94,18 +95,22 @@ instance nontrivial : Nontrivial Point :=
 private theorem isOpen_hood (N : ℕ) : IsOpen (hood N) := by
   refine ⟨fun n b ↦ ?_, fun _ ↦ ⟨N, Subset.rfl⟩⟩
   by_cases h : N ≤ n
-  · have heq : {x : RigidSubtree n | piece n b x ∈ hood N} = univ := by ext x; simp [hood, h]
+  · have heq : {x : RigidSubtree n | piece n b x ∈ hood N} = univ := by ext x; simp only [hood,
+      mem_ofPred_eq, h, ofPred_true, mem_univ]
     rw [heq]; exact isOpen_univ
-  · have heq : {x : RigidSubtree n | piece n b x ∈ hood N} = ∅ := by ext x; simp [hood, h]
+  · have heq : {x : RigidSubtree n | piece n b x ∈ hood N} = ∅ := by ext x; simp only [hood,
+      mem_ofPred_eq, h, ofPred_false, mem_empty_iff_false]
     rw [heq]; exact isOpen_empty
 
 private theorem isClosed_hood (N : ℕ) : IsClosed (hood N) := by
   rw [← isOpen_compl_iff]
   refine ⟨fun n b ↦ ?_, fun h ↦ (h trivial).elim⟩
   by_cases h : N ≤ n
-  · have heq : {x : RigidSubtree n | piece n b x ∈ (hood N)ᶜ} = ∅ := by ext x; simp [hood, h]
+  · have heq : {x : RigidSubtree n | piece n b x ∈ (hood N)ᶜ} = ∅ := by ext x; simp only [hood,
+      mem_compl_iff, mem_ofPred_eq, h, not_true_eq_false, ofPred_false, mem_empty_iff_false]
     rw [heq]; exact isOpen_empty
-  · have heq : {x : RigidSubtree n | piece n b x ∈ (hood N)ᶜ} = univ := by ext x; simp [hood, h]
+  · have heq : {x : RigidSubtree n | piece n b x ∈ (hood N)ᶜ} = univ := by ext x; simp only [hood,
+      mem_compl_iff, mem_ofPred_eq, h, not_false_eq_true, ofPred_true, mem_univ]
     rw [heq]; exact isOpen_univ
 
 private theorem isOpen_piece_image (n : ℕ) (b : Bool) {V : Set (RigidSubtree n)} (hV : IsOpen V) :
@@ -116,13 +121,16 @@ private theorem isOpen_piece_image (n : ℕ) (b : Bool) {V : Set (RigidSubtree n
     by_cases hc : c = b
     · subst hc
       have heq : {x : RigidSubtree m | piece m c x ∈ piece m c '' V} = V := by
-        ext x; simp [piece.injEq]
+        ext x; simp only [mem_image, piece.injEq, heq_eq_eq, true_and, exists_eq_right,
+            ofPred_mem_eq]
       rw [heq]; exact hV
     · have heq : {x : RigidSubtree m | piece m c x ∈ piece m b '' V} = ∅ := by
-        ext x; simp [piece.injEq, Ne.symm hc]
+        ext x; simp only [mem_image, piece.injEq, Ne.symm hc, heq_eq_eq, false_and, and_false,
+            exists_const, ofPred_false, mem_empty_iff_false]
       rw [heq]; exact isOpen_empty
   · have heq : {x : RigidSubtree m | piece m c x ∈ piece n b '' V} = ∅ := by
-      ext x; simp [piece.injEq, Ne.symm hm]
+      ext x; simp only [mem_image, piece.injEq, Ne.symm hm, false_and, and_false, exists_const,
+          ofPred_false, mem_empty_iff_false]
     rw [heq]; exact isOpen_empty
 
 private theorem continuous_piece (n : ℕ) (b : Bool) : Continuous (piece n b) := by
@@ -237,13 +245,17 @@ private theorem connectedComponent_piece (n : ℕ) (b : Bool) (x : RigidSubtree 
           by_cases hc : c = b
           · subst hc
             have heq : {z : RigidSubtree m | piece m c z ∈ (piece m c '' univ)ᶜ} = ∅ := by
-              ext z; simp [piece.injEq]
+              ext z; simp only [image_univ, mem_compl_iff, mem_range, piece.injEq, heq_eq_eq,
+                  true_and, exists_eq, not_true_eq_false, ofPred_false, mem_empty_iff_false]
             rw [heq]; exact isOpen_empty
           · have heq : {z : RigidSubtree m | piece m c z ∈ (piece m b '' univ)ᶜ} = univ := by
-              ext z; simp [piece.injEq, Ne.symm hc]
+              ext z; simp only [image_univ, mem_compl_iff, mem_range, piece.injEq, Ne.symm hc,
+                  heq_eq_eq, false_and, and_false, exists_const, not_false_eq_true, ofPred_true,
+                  mem_univ]
             rw [heq]; exact isOpen_univ
         · have heq : {z : RigidSubtree m | piece m c z ∈ (piece n b '' univ)ᶜ} = univ := by
-            ext z; simp [piece.injEq, Ne.symm hm]
+            ext z; simp only [image_univ, mem_compl_iff, mem_range, piece.injEq, Ne.symm hm,
+                false_and, exists_const, not_false_eq_true, ofPred_true, mem_univ]
           rw [heq]; exact isOpen_univ
       · rintro (_ | ⟨m, c, z⟩) hp ⟨_, -, heq⟩
         · cases heq
@@ -310,7 +322,7 @@ private theorem homeomorph_piece_action (h : Point ≃ₜ Point) (n : ℕ) (b : 
     have hid : e = Homeomorph.refl (RigidSubtree n) := (RigidSubtree.rigidSpace n).out e
     refine ⟨c, fun x ↦ ?_⟩
     have hfx : f x = x := congrArg (fun k : RigidSubtree n ≃ₜ RigidSubtree n ↦ k x) hid
-    simpa [hfx] using hf x
+    simpa only [hfx] using hf x
 
 private theorem homeomorph_involutive (h : Point ≃ₜ Point) : ∀ p : Point, h (h p) = p := by
   intro p
@@ -440,7 +452,7 @@ private theorem exists_shift : ∃ e : StoneCech ℝ ≃ₜ StoneCech ℝ,
     continuous_stoneCechUnit.comp (continuous_id.sub continuous_const)
   have hi : stoneCechExtend k ∘ (fun x : ℝ ↦ stoneCechUnit (x + 1)) = stoneCechUnit := by
     funext x
-    simp
+    simp only [Function.comp_apply, stoneCechExtend_stoneCechUnit, add_sub_cancel_right]
   exact ⟨StoneCechConstruction.homeomorphOfExtension h hd (continuous_stoneCechExtend k) hi,
     stoneCechExtend_stoneCechUnit h⟩
 
@@ -466,7 +478,7 @@ private theorem shift_preserves_deletion (e : StoneCech ℝ ≃ₜ StoneCech ℝ
     · rintro ⟨hc, hr⟩
       exact ⟨hc, by rintro ⟨n, rfl⟩; exact hr ⟨n, rfl⟩⟩
   have hs (n : ℕ) : e (lambdaNat n) = lambdaNat (n + 1) := by
-    simp [lambdaNat, he]
+    simp only [lambdaNat, he, Nat.cast_add, Nat.cast_one]
   have hA : range lambdaNat = insert (lambdaNat 0) (e '' range lambdaNat) := by
     ext p
     constructor
@@ -491,7 +503,8 @@ private theorem shift_ne (e : StoneCech ℝ ≃ₜ StoneCech ℝ)
   have h : F ∘ e = fun z ↦ F z * Circle.exp Real.pi := by
     apply stoneCech_hom_ext (hF.comp e.continuous) (hF.mul continuous_const)
     funext x
-    simp [F, he, add_mul]
+    simp only [Function.comp_apply, he, stoneCechExtend_stoneCechUnit, add_mul, one_mul,
+        Circle.exp_add, Pi.mul_apply, F]
   intro hp
   have h' : F p = F p * Circle.exp Real.pi := by
     simpa only [Function.comp_apply, hp] using congrFun h p
@@ -553,7 +566,8 @@ theorem isolated_of_cozero {X : Type*} [TopologicalSpace X] [Nonempty X] [Separa
   have ho : IsOpen ({node 0 0} : Set (Space X)) := by
     convert open_tail (X := X) 0 0 using 1
     ext z
-    simp [Fin.eq_zero]
+    simp only [Fin.eq_zero, Fin.isValue, mem_singleton_iff, Nat.reduceAdd, Ici_zero_eq_univ,
+        univ_nonempty, Nonempty.image_const]
   obtain ⟨_, rfl, hmem⟩ := hc.inter_open_nonempty _ ho (singleton_nonempty _)
   have hn : node 0 0 ∈ V := hmem.resolve_left fun hn ↦ hn (show retract (node 0 0) = p from rfl)
   have hp : includeBase p ∈ V := by
@@ -625,7 +639,7 @@ structure Space where
 theorem size : #Balogh.Space ≤ #I := by
   have h : Function.Injective (fun x : Balogh.Space ↦ (x.index, x.height)) := by
     rintro ⟨a, n⟩ ⟨b, m⟩ he
-    simpa using he
+    simpa only [ne_eq, Balogh.Layers.mk.injEq, Prod.mk.injEq] using he
   refine (mk_le_of_injective h).trans ?_
   rw [mk_prod, lift_id, lift_id, mk_nat, show #Balogh.Index = 𝔠 from mk_set_nat]
   exact (mul_lt_of_lt ((aleph0_le_continuum.trans (cantor _).le).trans huge.le)
@@ -641,7 +655,7 @@ private theorem large' (x : Space) : ℵ₀ < label x := large _
 
 private theorem unique : Function.Injective label := by
   rintro ⟨a, v⟩ ⟨b, w⟩ h
-  simpa using inj h
+  simpa only [Space.mk.injEq, List.cons.injEq, EmbeddingLike.apply_eq_iff_eq] using inj h
 
 /-- Include a point as a root. -/
 def root (d : Balogh.Space) : Space := ⟨d, []⟩
@@ -656,7 +670,8 @@ instance : TopologicalSpace Space where
   IsOpen U := IsOpen (root ⁻¹' U) ∧ ∀ x ∈ U, #(omitted x U) < label x
   isOpen_univ := by
     refine ⟨by simp, fun x _ ↦ ?_⟩
-    simpa [omitted] using (aleph0_pos.trans (large' x))
+    simpa only [omitted, mem_univ, not_true_eq_false, ofPred_false,
+        mk_eq_zero] using (aleph0_pos.trans (large' x))
   isOpen_inter U V hu hv := by
     refine ⟨hu.1.inter hv.1, fun x hx ↦ ?_⟩
     have he : omitted x (U ∩ V) ⊆ omitted x U ∪ omitted x V := by
@@ -675,7 +690,7 @@ instance : TopologicalSpace Space where
 private theorem no_omissions (x : Space) {U : Set Space} (h : ∀ i, child x i ∈ U) :
     #(omitted x U) < label x := by
   have he : omitted x U = ∅ := eq_empty_of_forall_notMem fun i hi ↦ hi (h i)
-  simpa [he] using (aleph0_pos.trans (large' x))
+  simpa only [he, mk_eq_zero, gt_iff_lt] using (aleph0_pos.trans (large' x))
 
 private theorem closed_root : IsClosedEmbedding root := by
   have hr : Continuous root := continuous_def.mpr fun _ h ↦ h.1
@@ -705,7 +720,8 @@ instance : T1Space Space where
       intro i hi j hj
       have hei : child x i = y := not_not.mp hi
       have hej : child x j = y := not_not.mp hj
-      simpa [child] using hei.trans hej.symm
+      simpa only [child, Space.mk.injEq, List.cons.injEq, and_true,
+          true_and] using hei.trans hej.symm
 
 private def extend (A B : Set Space) (U : Set Balogh.Space) (d : Balogh.Space) : List I → Prop
   | [] => d ∈ U
@@ -752,7 +768,7 @@ private theorem accumulate (x : Space) :
   refine ⟨child x '' T, mk_image_le.trans ht.le, ?_, ?_⟩
   · rintro ⟨i, _, he⟩
     have h := congrArg (fun z ↦ z.word.length) he
-    simp [child] at h
+    simp only [child, List.length_cons, Nat.add_eq_left, one_ne_zero] at h
   · rw [mem_closure_iff]
     intro U hu hx
     by_contra h
@@ -795,7 +811,7 @@ private theorem label_le (e : Space ≃ₜ Space) (x : Space) (h : e x ∈ crown
     label (e x) ≤ label x := by
   obtain ⟨S, hs, hn, hc⟩ := accumulate x
   refine (lower (S := e '' S) h ?_ ?_).trans (mk_image_le.trans hs)
-  · simpa using hn
+  · simpa only [mem_image, EmbeddingLike.apply_eq_iff_eq, exists_eq_right] using hn
   · rw [← e.image_closure]
     exact mem_image_of_mem e hc
 
@@ -1050,7 +1066,8 @@ private theorem isOpen_starNbhd (j : ℕ) (c : Fin 3) : IsOpen (starNbhd j c) :=
             · exact hc2 h2
           rw [hpre]; exact isOpen_empty
     · have hpre : Point.branch j' c' m' ⁻¹' starNbhd j c = ∅ := by
-        ext x; simp [starNbhd, hj]
+        ext x; simp only [starNbhd, ne_eq, one_div, preimage_ofPred_eq, hj, false_and,
+            ofPred_false, mem_empty_iff_false]
       rw [hpre]; exact isOpen_empty
   · rintro j' c' ⟨rfl, rfl⟩
     exact ⟨⟨1 / 4, by norm_num, fun m x hx ↦ ⟨rfl, Or.inl ⟨rfl, hx⟩⟩⟩,
@@ -1066,9 +1083,9 @@ private theorem isOpen_hood (n : ℕ) : IsOpen (hood n) := by
       constructor
       · rintro (⟨j', hj', hx⟩ | ⟨j', hj', hx⟩)
         · have hjj : j = j' := hx.1
-          subst hjj; left; simp [hj', hx]
+          subst hjj; left; simp only [hj', ↓reduceIte, Fin.isValue, mem_preimage, hx]
         · have hjj : j = j' := hx.1
-          subst hjj; right; simp [hj', hx]
+          subst hjj; right; simp only [hj', ↓reduceIte, Fin.isValue, mem_preimage, hx]
       · rintro (h | h)
         · split_ifs at h with hj
           · exact Or.inl ⟨j, hj, h⟩
@@ -1104,9 +1121,11 @@ private theorem isOpen_comp (j : ℕ) : IsOpen (comp j) := by
   refine ⟨fun j' c' m' ↦ ?_, fun j' c' h ↦ ?_, fun h ↦ h.elim⟩
   · by_cases hj : j' = j
     · subst j'
-      have hpre : Point.branch j c' m' ⁻¹' comp j = univ := by ext x; simp [comp]
+      have hpre : Point.branch j c' m' ⁻¹' comp j = univ := by ext x; simp only [comp,
+          preimage_ofPred_eq, ofPred_true, mem_univ]
       rw [hpre]; exact isOpen_univ
-    · have hpre : Point.branch j' c' m' ⁻¹' comp j = ∅ := by ext x; simp [comp, hj]
+    · have hpre : Point.branch j' c' m' ⁻¹' comp j = ∅ := by ext x; simp only [comp,
+        preimage_ofPred_eq, hj, ofPred_false, mem_empty_iff_false]
       rw [hpre]; exact isOpen_empty
   · change j' = j at h; subst j'
     exact ⟨⟨1, zero_lt_one, fun _ _ _ ↦ rfl⟩, ⟨0, fun _ _ _ _ ↦ rfl⟩⟩
@@ -1134,9 +1153,11 @@ private theorem isClosed_comp (j : ℕ) : IsClosed (comp j) := by
     fun _ ↦ ⟨j + 1, (hood_disjoint_comp j).subset_compl_right⟩⟩
   · by_cases hj : j' = j
     · subst j'
-      have hpre : Point.branch j c' m' ⁻¹' (comp j)ᶜ = ∅ := by ext x; simp [comp]
+      have hpre : Point.branch j c' m' ⁻¹' (comp j)ᶜ = ∅ := by ext x; simp only [comp,
+          preimage_compl, preimage_ofPred_eq, ofPred_true, compl_univ, mem_empty_iff_false]
       rw [hpre]; exact isOpen_empty
-    · have hpre : Point.branch j' c' m' ⁻¹' (comp j)ᶜ = univ := by ext x; simp [comp, hj]
+    · have hpre : Point.branch j' c' m' ⁻¹' (comp j)ᶜ = univ := by ext x; simp only [comp,
+        preimage_compl, preimage_ofPred_eq, hj, ofPred_false, compl_empty, mem_univ]
       rw [hpre]; exact isOpen_univ
   · change j' ≠ j at h
     exact ⟨⟨1, zero_lt_one, fun _ _ _ ↦ h⟩, ⟨0, fun _ _ _ _ ↦ h⟩⟩
@@ -1219,7 +1240,9 @@ theorem t2Space : T2Space Point := by
                   · exact hc1 h1
                   · exact hc2 h2
                 rw [hpre]; exact isOpen_empty
-          · have hpre : Point.branch j' c' m' ⁻¹' U = ∅ := by ext x; simp [U, hj]
+          · have hpre : Point.branch j' c' m' ⁻¹' U = ∅ := by ext x; simp only [ne_eq, ge_iff_le,
+              Order.add_one_le_iff, preimage_ofPred_eq, hj, false_and, ofPred_false,
+              mem_empty_iff_false, U]
             rw [hpre]; exact isOpen_empty
         · rintro j' c' ⟨rfl, rfl⟩
           exact ⟨⟨δ, hδ, fun m x hx ↦ ⟨rfl, Or.inl ⟨rfl, hx⟩⟩⟩,
@@ -1300,7 +1323,9 @@ theorem t2Space : T2Space Point := by
                   · exact hc1 h1
                   · exact hc2 h2
                 rw [hpre]; exact isOpen_empty
-          · have hpre : Point.branch j' c' m' ⁻¹' U = ∅ := by ext x; simp [U, hj]
+          · have hpre : Point.branch j' c' m' ⁻¹' U = ∅ := by ext x; simp only [ne_eq, ge_iff_le,
+              Order.add_one_le_iff, preimage_ofPred_eq, hj, false_and, ofPred_false,
+              mem_empty_iff_false, U]
             rw [hpre]; exact isOpen_empty
         · rintro j' c' ⟨rfl, rfl⟩
           exact ⟨⟨δ, hδ, fun m x hx ↦ ⟨rfl, Or.inl ⟨rfl, hx⟩⟩⟩,
@@ -1348,7 +1373,7 @@ noncomputable def incl (j : ℕ) (c : Fin 3) (m : ℕ) (z : RigidSubtree (Nat.pa
 
 private theorem incl_root (j : ℕ) (c : Fin 3) (m : ℕ) :
     incl j c m (RigidSubtree.root _) = .hub j c := by
-  simp [incl]
+  simp only [incl, ↓reduceDIte]
 
 private theorem incl_injective (j : ℕ) (c : Fin 3) (m : ℕ) : Injective (incl j c m) := by
   intro a b hab
@@ -1379,7 +1404,8 @@ private theorem continuous_incl (j : ℕ) (c : Fin 3) (m : ℕ) : Continuous (in
     · subst hx0; rwa [incl_root]
     · simp only [incl, hx0, ↓reduceDIte]
       exact h1 m ⟨x, hx0⟩ hx
-  · have hzW' : Point.branch j c m ⟨z, hz⟩ ∈ W := by simpa [incl, hz] using hzW
+  · have hzW' : Point.branch j c m ⟨z, hz⟩ ∈ W := by simpa only [ne_eq, incl, hz,
+      ↓reduceDIte] using hzW
     have hpre_open : IsOpen (Point.branch j c m ⁻¹' W) := hWo.1 j c m
     have hsub_open : IsOpen
         ((Subtype.val : BranchPt (Nat.pair j m) → RigidSubtree (Nat.pair j m)) ''
@@ -1408,7 +1434,7 @@ private theorem tendsto_tip_hub (j : ℕ) (c : Fin 3) :
     (RigidSubtree.stemRatio_pos_iff _ _).1 (by rw [hratio]; norm_num)
   have h1 := hN m hm ⟨_, hne⟩ (by rw [hratio]; norm_num)
   simp only [prev3_next3] at h1
-  simpa [incl, hne] using h1
+  simpa only [incl, ne_eq, mem_preimage, hne, ↓reduceDIte] using h1
 
 private theorem isPreconnected_comp (j : ℕ) : IsPreconnected (comp j) := by
   let W (c : Fin 3) : Set Point := ⋃ m : ℕ, incl j c m '' univ
@@ -1621,7 +1647,7 @@ private theorem homeomorph_hub (h : Point ≃ₜ Point) (j : ℕ) (c : Fin 3) :
     refine ⟨h.symm '' K, ?_, hKcomp.image h.symm.continuous⟩
     have hpre : h.symm '' K = h ⁻¹' K := by
       ext p; constructor
-      · rintro ⟨q, hq, rfl⟩; simpa using hq
+      · rintro ⟨q, hq, rfl⟩; simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hq
       · intro hp; exact ⟨h p, hp, h.symm_apply_apply p⟩
     rw [hpre]
     exact h.continuous.continuousAt.preimage_mem_nhds (hval.symm ▸ hKnhds)
@@ -1692,7 +1718,7 @@ private theorem homeomorph_branch_action (h : Point ≃ₜ Point) (j : ℕ) (c :
       rintro _ ⟨_, _, rfl⟩ hWc
       obtain ⟨⟨jj, cc, mm⟩, hp⟩ := mem_iUnion.1 hWc
       by_cases heq : (jj, cc, mm) = (j', c', m')
-      · simp [heq] at hp
+      · simp only [heq, ↓reduceIte, mem_empty_iff_false] at hp
       · simp only [heq, ↓reduceIte] at hp
         rcases hp with ⟨_, _, hab⟩
         injection hab with hj hc hm
@@ -1743,7 +1769,7 @@ private theorem homeomorph_branch_action (h : Point ≃ₜ Point) (j : ℕ) (c :
         rintro _ ⟨_, _, rfl⟩ hBc
         obtain ⟨⟨jj, cc, mm⟩, hp⟩ := mem_iUnion.1 hBc
         by_cases heq : (jj, cc, mm) = (j, c, m)
-        · simp [heq] at hp
+        · simp only [heq, ↓reduceIte, mem_empty_iff_false] at hp
         · simp only [heq, ↓reduceIte] at hp
           rcases hp with ⟨_, _, hab⟩
           injection hab with hj hc hm
@@ -1799,15 +1825,15 @@ private theorem homeomorph_branch_action (h : Point ≃ₜ Point) (j : ℕ) (c :
     have hpair : Nat.pair j m = Nat.pair j' m' := RigidSubtree.homeomorph_eq e
     have hjj : j = j' := by
       have := congrArg (fun k ↦ (Nat.unpair k).1) hpair
-      simpa using this
+      simpa only [Nat.unpair_pair] using this
     have hmm : m = m' := by
       have := congrArg (fun k ↦ (Nat.unpair k).2) hpair
-      simpa using this
+      simpa only [Nat.unpair_pair] using this
     subst hjj hmm
     have hid : e = Homeomorph.refl _ := RigidSubtree.rigidSpace _ |>.out e
     refine ⟨c', fun z ↦ ?_⟩
     have hfz : f z = z := congrArg (fun k : RigidSubtree _ ≃ₜ RigidSubtree _ ↦ k z) hid
-    simpa [hfz] using hf z
+    simpa only [hfz] using hf z
 
 private theorem homeomorph_classification (h : Point ≃ₜ Point) :
     ∃ (r : ℕ → Fin 3), (∃ N : ℕ, ∀ j ≥ N, r j = 0) ∧
@@ -1818,15 +1844,15 @@ private theorem homeomorph_classification (h : Point ≃ₜ Point) :
     intro j c
     obtain ⟨c0, hc0⟩ := homeomorph_branch_action h j c 0
     have hhub : h (.hub j c) = .hub j c0 := by
-      simpa [incl_root] using hc0 (RigidSubtree.root _)
+      simpa only [incl_root] using hc0 (RigidSubtree.root _)
     refine ⟨c0, hhub, fun m x ↦ ?_⟩
     obtain ⟨cm, hcm⟩ := homeomorph_branch_action h j c m
     have hhubm : h (.hub j c) = .hub j cm := by
-      simpa [incl_root] using hcm (RigidSubtree.root _)
+      simpa only [incl_root] using hcm (RigidSubtree.root _)
     have hc_eq : cm = c0 := by
       have := hhubm.symm.trans hhub; injection this
     subst hc_eq
-    simpa [incl, x.property] using hcm x.val
+    simpa only [incl, ne_eq, x.property, ↓reduceDIte, Subtype.coe_eta] using hcm x.val
   let π (j : ℕ) (c : Fin 3) : Fin 3 := (hπ_ex j c).choose
   have hπ_hub : ∀ j c, h (.hub j c) = .hub j (π j c) := fun j c ↦ (hπ_ex j c).choose_spec.1
   have hπ_br : ∀ j c m x, h (.branch j c m x) = .branch j (π j c) m x :=
@@ -1918,7 +1944,7 @@ theorem torsionHomeomorphismGroup : TorsionHomeomorphismGroup Point := by
   funext p
   change h (h (h p)) = p
   cases p with
-  | apex => simp [homeomorph_apex h]
+  | apex => simp only [homeomorph_apex h]
   | hub j c => rw [hhub, hhub, hhub, add3_three]
   | branch j c m x => rw [hbr, hbr, hbr, add3_three]
 
@@ -1930,7 +1956,7 @@ theorem abelianHomeomorphismGroup : AbelianHomeomorphismGroup Point := by
   apply Homeomorph.ext
   intro p
   cases p with
-  | apex => simp [Homeomorph.trans_apply, homeomorph_apex]
+  | apex => simp only [Homeomorph.trans_apply, homeomorph_apex]
   | hub j c =>
     simp only [Homeomorph.trans_apply, hhub₁, hhub₂, add3_assoc]
     rw [add3_comm (r₁ j) (r₂ j)]
@@ -2033,21 +2059,23 @@ private theorem continuous_rotFun (j : ℕ) : Continuous (rotFun j) := by
     · subst j'
       have hpre : Point.branch j c' m' ⁻¹' (rotFun j ⁻¹' U) =
           Point.branch j (next3 c') m' ⁻¹' U := by
-        ext x; simp [rotFun]
+        ext x; simp only [mem_preimage, rotFun, ↓reduceIte]
       rw [hpre]; exact hUo.1 j (next3 c') m'
     · have hpre : Point.branch j' c' m' ⁻¹' (rotFun j ⁻¹' U) = Point.branch j' c' m' ⁻¹' U := by
-        ext x; simp [rotFun, hj]
+        ext x; simp only [mem_preimage, rotFun, hj, ↓reduceIte]
       rw [hpre]; exact hUo.1 j' c' m'
   · by_cases hj : j' = j
     · subst j'
-      have hU' : Point.hub j (next3 c') ∈ U := by simpa [rotFun] using hU
+      have hU' : Point.hub j (next3 c') ∈ U := by simpa only [mem_preimage, rotFun,
+          ↓reduceIte] using hU
       obtain ⟨⟨δ, hδ, h1⟩, ⟨N, h2⟩⟩ := hUo.2.1 j (next3 c') hU'
       refine ⟨⟨δ, hδ, fun m x hx ↦ ?_⟩, ⟨N, fun m hm x hx ↦ ?_⟩⟩
-      · simpa [rotFun] using h1 m x hx
+      · simpa only [mem_preimage, rotFun, ↓reduceIte] using h1 m x hx
       · have := h2 m hm x hx
         rw [prev3_next3] at this
-        simpa [rotFun, next3_prev3] using this
-    · have hU' : Point.hub j' c' ∈ U := by simpa [rotFun, hj] using hU
+        simpa only [mem_preimage, rotFun, ↓reduceIte, next3_prev3] using this
+    · have hU' : Point.hub j' c' ∈ U := by simpa only [mem_preimage, rotFun, hj,
+        ↓reduceIte] using hU
       obtain ⟨⟨δ, hδ, h1⟩, ⟨N, h2⟩⟩ := hUo.2.1 j' c' hU'
       exact ⟨⟨δ, hδ, fun m x hx ↦ by simpa [rotFun, hj] using h1 m x hx⟩,
         ⟨N, fun m hm x hx ↦ by simpa [rotFun, hj] using h2 m hm x hx⟩⟩
@@ -2058,8 +2086,8 @@ private theorem continuous_rotFun (j : ℕ) : Continuous (rotFun j) := by
     have hfix : rotFun j p = p := by
       cases p with
       | apex => rfl
-      | hub j' c => simp [rotFun, show j' ≠ j from hdisj]
-      | branch j' c m x => simp [rotFun, show j' ≠ j from hdisj]
+      | hub j' c => simp only [rotFun, show j' ≠ j from hdisj, ↓reduceIte]
+      | branch j' c m x => simp only [rotFun, show j' ≠ j from hdisj, ↓reduceIte]
     exact hN (by rw [hfix]; exact hood_anti (le_max_left N (j + 1)) hp)
 
 private theorem continuous_rotInvFun (j : ℕ) : Continuous (rotInvFun j) := by
@@ -2070,21 +2098,23 @@ private theorem continuous_rotInvFun (j : ℕ) : Continuous (rotInvFun j) := by
     · subst j'
       have hpre : Point.branch j c' m' ⁻¹' (rotInvFun j ⁻¹' U) =
           Point.branch j (prev3 c') m' ⁻¹' U := by
-        ext x; simp [rotInvFun]
+        ext x; simp only [mem_preimage, rotInvFun, ↓reduceIte]
       rw [hpre]; exact hUo.1 j (prev3 c') m'
     · have hpre : Point.branch j' c' m' ⁻¹' (rotInvFun j ⁻¹' U) =
           Point.branch j' c' m' ⁻¹' U := by
-        ext x; simp [rotInvFun, hj]
+        ext x; simp only [mem_preimage, rotInvFun, hj, ↓reduceIte]
       rw [hpre]; exact hUo.1 j' c' m'
   · by_cases hj : j' = j
     · subst j'
-      have hU' : Point.hub j (prev3 c') ∈ U := by simpa [rotInvFun] using hU
+      have hU' : Point.hub j (prev3 c') ∈ U := by simpa only [mem_preimage, rotInvFun,
+          ↓reduceIte] using hU
       obtain ⟨⟨δ, hδ, h1⟩, ⟨N, h2⟩⟩ := hUo.2.1 j (prev3 c') hU'
       refine ⟨⟨δ, hδ, fun m x hx ↦ ?_⟩, ⟨N, fun m hm x hx ↦ ?_⟩⟩
-      · simpa [rotInvFun] using h1 m x hx
+      · simpa only [mem_preimage, rotInvFun, ↓reduceIte] using h1 m x hx
       · have := h2 m hm x hx
-        simpa [rotInvFun] using this
-    · have hU' : Point.hub j' c' ∈ U := by simpa [rotInvFun, hj] using hU
+        simpa only [mem_preimage, rotInvFun, ↓reduceIte] using this
+    · have hU' : Point.hub j' c' ∈ U := by simpa only [mem_preimage, rotInvFun, hj,
+        ↓reduceIte] using hU
       obtain ⟨⟨δ, hδ, h1⟩, ⟨N, h2⟩⟩ := hUo.2.1 j' c' hU'
       exact ⟨⟨δ, hδ, fun m x hx ↦ by simpa [rotInvFun, hj] using h1 m x hx⟩,
         ⟨N, fun m hm x hx ↦ by simpa [rotInvFun, hj] using h2 m hm x hx⟩⟩
@@ -2095,8 +2125,8 @@ private theorem continuous_rotInvFun (j : ℕ) : Continuous (rotInvFun j) := by
     have hfix : rotInvFun j p = p := by
       cases p with
       | apex => rfl
-      | hub j' c => simp [rotInvFun, show j' ≠ j from hdisj]
-      | branch j' c m x => simp [rotInvFun, show j' ≠ j from hdisj]
+      | hub j' c => simp only [rotInvFun, show j' ≠ j from hdisj, ↓reduceIte]
+      | branch j' c m x => simp only [rotInvFun, show j' ≠ j from hdisj, ↓reduceIte]
     exact hN (by rw [hfix]; exact hood_anti (le_max_left N (j + 1)) hp)
 
 private def rot (j : ℕ) : Point ≃ₜ Point where
@@ -2180,14 +2210,14 @@ private theorem step_tendsto_refl :
             | hub _ _ => exact hxc.symm.trans h1.1
             | branch _ _ _ _ => exact hxc.symm.trans h1.1
           subst hjj
-          have : (Nat.unpair j).1 = n := by simp [j]
+          have : (Nat.unpair j).1 = n := by simp only [Nat.unpair_pair, j]
           omega
       exact hN (Or.inr (Or.inr ⟨j, by simpa [j] using hn, rotFun_maps_starNbhd0 j hxstar0⟩))
     · have hfix : rotFun j x = x := by
         cases x with
         | apex => rfl
-        | hub j' c => simp [rotFun, show j' ≠ j from hxc]
-        | branch j' c m z => simp [rotFun, show j' ≠ j from hxc]
+        | hub j' c => simp only [rotFun, show j' ≠ j from hxc, ↓reduceIte]
+        | branch j' c m z => simp only [rotFun, show j' ≠ j from hxc, ↓reduceIte]
       change rotFun j x ∈ U
       rw [hfix]
       exact hKU hx
@@ -2201,8 +2231,8 @@ private theorem step_tendsto_refl :
     have hfix : rotFun j x = x := by
       cases x with
       | apex => rfl
-      | hub j' c => simp [rotFun, show j' ≠ j from hxc]
-      | branch j' c m z => simp [rotFun, show j' ≠ j from hxc]
+      | hub j' c => simp only [rotFun, show j' ≠ j from hxc, ↓reduceIte]
+      | branch j' c m z => simp only [rotFun, show j' ≠ j from hxc, ↓reduceIte]
     change rotFun j x ∈ U
     rw [hfix]
     exact hKU hx

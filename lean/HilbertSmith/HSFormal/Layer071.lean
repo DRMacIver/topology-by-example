@@ -124,7 +124,7 @@ lemma isZero_cone_X [HasBinaryBiproducts V] {B D : ChainComplex V ℤ} (j : B �
     (hB : IsZero (B.X (i - 1))) (hD : IsZero (D.X i)) : IsZero ((cone j).X i) := by
   rw [IsZero.iff_id_eq_zero, cone.id_X j i (i - 1) (by simp),
     hB.eq_of_src (inlX j (i - 1) i _) 0, hD.eq_of_src (inrX j i) 0]
-  simp
+  simp only [homotopyCofiber_X, comp_zero, add_zero]
 
 /-! ### Zero-truncation -/
 
@@ -159,19 +159,19 @@ variable {C lo hi}
 @[reassoc (attr := simp)]
 lemma cutOut_cutIn (r : ℤ) : cutOut C lo hi r ≫ cutIn C lo hi r = 𝟙 _ := by
   by_cases h : lo ≤ r ∧ r ≤ hi
-  · simp [cutOut, cutIn, h]
+  · simp only [cutOut, h, and_self, ↓reduceDIte, cutIn, eqToHom_trans, eqToHom_refl]
   · exact (isZero_cutX h).eq_of_src _ _
 
 @[reassoc]
 lemma cutIn_cutOut_of_mem {r : ℤ} (h : lo ≤ r ∧ r ≤ hi) :
     cutIn C lo hi r ≫ cutOut C lo hi r = 𝟙 _ := by
-  simp [cutOut, cutIn, h]
+  simp only [cutIn, h, and_self, ↓reduceDIte, cutOut, eqToHom_trans, eqToHom_refl]
 
 lemma cutIn_of_not_mem {r : ℤ} (h : ¬ (lo ≤ r ∧ r ≤ hi)) : cutIn C lo hi r = 0 := by
-  simp [cutIn, h]
+  simp only [cutIn, h, ↓reduceDIte]
 
 lemma cutOut_of_not_mem {r : ℤ} (h : ¬ (lo ≤ r ∧ r ≤ hi)) : cutOut C lo hi r = 0 := by
-  simp [cutOut, h]
+  simp only [cutOut, h, ↓reduceDIte]
 
 variable (C lo hi)
 
@@ -239,34 +239,36 @@ lemma p_f_idem (r : ℤ) : p.f r ≫ p.f r = p.f r := by rw [← comp_f, hp]
 
 @[reassoc (attr := simp)]
 lemma cutTo_cutFrom : cutTo hs ≫ cutFrom hs = p := by
-  ext r; simp [p_cutIn_cutOut_assoc hs, p_f_idem hp]
+  ext r; simp only [comp_f, cutCx_X, cutTo_f, cutFrom_f, assoc, p_cutIn_cutOut_assoc hs,
+      p_f_idem hp]
 
 @[reassoc (attr := simp)]
 lemma cutFrom_cutTo : cutFrom hs ≫ cutTo hs = cutP hs := by
-  ext r; simp [p_f_idem_assoc hp]
+  ext r; simp only [cutCx_X, comp_f, cutFrom_f, cutTo_f, assoc, p_f_idem_assoc hp, cutP_f]
 
 @[reassoc]
 lemma cutTo_cutP : cutTo hs ≫ cutP hs = cutTo hs := by
-  ext r; simp [p_cutIn_cutOut_assoc hs, p_f_idem_assoc hp]
+  ext r; simp only [cutCx_X, comp_f, cutTo_f, cutP_f, assoc, p_cutIn_cutOut_assoc hs,
+      p_f_idem_assoc hp]
 
 @[reassoc]
 lemma cutP_cutFrom : cutP hs ≫ cutFrom hs = cutFrom hs := by
-  ext r; simp [p_cutIn_cutOut_assoc hs, p_f_idem hp]
+  ext r; simp only [cutCx_X, comp_f, cutP_f, cutFrom_f, assoc, p_cutIn_cutOut_assoc hs, p_f_idem hp]
 
 @[reassoc]
 lemma p_cutTo : p ≫ cutTo hs = cutTo hs := by
-  ext r; simp [p_f_idem_assoc hp]
+  ext r; simp only [cutCx_X, comp_f, cutTo_f, p_f_idem_assoc hp]
 
 @[reassoc]
 lemma cutFrom_p : cutFrom hs ≫ p = cutFrom hs := by
-  ext r; simp [p_f_idem hp]
+  ext r; simp only [cutCx_X, comp_f, cutFrom_f, assoc, p_f_idem hp]
 
 lemma cutP_idem : cutP hs ≫ cutP hs = cutP hs := by
-  ext r; simp [cutIn_cutOut_p_assoc hs, p_f_idem_assoc hp]
+  ext r; simp only [cutCx_X, comp_f, cutP_f, assoc, cutIn_cutOut_p_assoc hs, p_f_idem_assoc hp]
 
 omit hp in
 lemma supportedIn_cutP : SupportedIn (cutP hs) lo hi := fun r hr ↦ by
-  simp [hs r hr]
+  simp only [cutCx_X, cutP_f, hs r hr, zero_comp, comp_zero]
 
 /-- **`(C, p) ≅ (cut C, p)`** strictly in `Kar`. -/
 @[simps]
@@ -382,17 +384,17 @@ def refl (he : e ≫ e = e) : KarIso e e :=
   ⟨e, e, he, he, he, he, he, he⟩
 
 lemma inv_eq_zero (α : KarIso e e') (h : e = 0) : α.inv = 0 := by
-  subst h; simpa using α.inv_e.symm
+  subst h; simpa only [comp_zero] using α.inv_e.symm
 
 /-- Composition. -/
 @[simps]
 def trans (α : KarIso e e') (β : KarIso e' e'') : KarIso e e'' where
   hom := α.hom ≫ β.hom
   inv := β.inv ≫ α.inv
-  e_hom := by simp
-  hom_e := by simp
-  e_inv := by simp
-  inv_e := by simp
+  e_hom := by simp only [e_hom_assoc]
+  hom_e := by simp only [assoc, hom_e]
+  e_inv := by simp only [e_inv_assoc]
+  inv_e := by simp only [assoc, inv_e]
   hom_inv := by rw [assoc, β.hom_inv_assoc, α.hom_e_assoc, α.hom_inv]
   inv_hom := by rw [assoc, α.inv_hom_assoc, β.e_hom, β.inv_hom]
 
@@ -414,12 +416,24 @@ def sum {X' Y' : V} {f : X' ⟶ X'} {f' : Y' ⟶ Y'} (α : KarIso e e') (β : Ka
     KarIso (b.fst ≫ e ≫ b.inl + b.snd ≫ f ≫ b.inr) (c.fst ≫ e' ≫ c.inl + c.snd ≫ f' ≫ c.inr) where
   hom := b.fst ≫ α.hom ≫ c.inl + b.snd ≫ β.hom ≫ c.inr
   inv := c.fst ≫ α.inv ≫ b.inl + c.snd ≫ β.inv ≫ b.inr
-  e_hom := by simp [add_comp, comp_add]
-  hom_e := by simp [add_comp, comp_add]
-  e_inv := by simp [add_comp, comp_add]
-  inv_e := by simp [add_comp, comp_add]
-  hom_inv := by simp [add_comp, comp_add]
-  inv_hom := by simp [add_comp, comp_add]
+  e_hom := by simp only [comp_add, add_comp, assoc, BinaryBicone.inl_fst_assoc, e_hom_assoc,
+      BinaryBicone.inr_fst_assoc, zero_comp, comp_zero, add_zero, BinaryBicone.inl_snd_assoc,
+      BinaryBicone.inr_snd_assoc, zero_add]
+  hom_e := by simp only [comp_add, add_comp, assoc, BinaryBicone.inl_fst_assoc, hom_e_assoc,
+      BinaryBicone.inr_fst_assoc, zero_comp, comp_zero, add_zero, BinaryBicone.inl_snd_assoc,
+      BinaryBicone.inr_snd_assoc, zero_add]
+  e_inv := by simp only [comp_add, add_comp, assoc, BinaryBicone.inl_fst_assoc, e_inv_assoc,
+      BinaryBicone.inr_fst_assoc, zero_comp, comp_zero, add_zero, BinaryBicone.inl_snd_assoc,
+      BinaryBicone.inr_snd_assoc, zero_add]
+  inv_e := by simp only [comp_add, add_comp, assoc, BinaryBicone.inl_fst_assoc, inv_e_assoc,
+      BinaryBicone.inr_fst_assoc, zero_comp, comp_zero, add_zero, BinaryBicone.inl_snd_assoc,
+      BinaryBicone.inr_snd_assoc, zero_add]
+  hom_inv := by simp only [comp_add, add_comp, assoc, BinaryBicone.inl_fst_assoc, hom_inv_assoc,
+      BinaryBicone.inr_fst_assoc, zero_comp, comp_zero, add_zero, BinaryBicone.inl_snd_assoc,
+      BinaryBicone.inr_snd_assoc, zero_add]
+  inv_hom := by simp only [comp_add, add_comp, assoc, BinaryBicone.inl_fst_assoc, inv_hom_assoc,
+      BinaryBicone.inr_fst_assoc, zero_comp, comp_zero, add_zero, BinaryBicone.inl_snd_assoc,
+      BinaryBicone.inr_snd_assoc, zero_add]
 
 /-- `(X, e) ⊕ (X', 0) ≅ (Y, e')`. -/
 @[simps]
@@ -427,12 +441,13 @@ def sumZero {X' : V} (α : KarIso e e') (b : BinaryBicone X X') :
     KarIso (b.fst ≫ e ≫ b.inl + b.snd ≫ 0 ≫ b.inr) e' where
   hom := b.fst ≫ α.hom
   inv := α.inv ≫ b.inl
-  e_hom := by simp
-  hom_e := by simp
-  e_inv := by simp
-  inv_e := by simp
-  hom_inv := by simp
-  inv_hom := by simp
+  e_hom := by simp only [zero_comp, comp_zero, add_zero, assoc, BinaryBicone.inl_fst_assoc, e_hom]
+  hom_e := by simp only [assoc, hom_e]
+  e_inv := by simp only [e_inv_assoc]
+  inv_e := by simp only [zero_comp, comp_zero, add_zero, assoc, BinaryBicone.inl_fst_assoc,
+      inv_e_assoc]
+  hom_inv := by simp only [assoc, hom_inv_assoc, zero_comp, comp_zero, add_zero]
+  inv_hom := by simp only [assoc, BinaryBicone.inl_fst_assoc, inv_hom]
 
 variable [HasBinaryBiproducts V]
 
@@ -473,20 +488,24 @@ def absorbSum {M F F' F'' : V} {e : M ⟶ M} (he : e ≫ e = e) {u : M ⊞ F ⟶
       v ≫ biprod.fst ≫ e ≫ biprod.inl ≫ h + v ≫ biprod.snd ≫ biprod.inr ≫ h = v ≫ h := by
     have hv : v ≫ biprod.map e (𝟙 F) = v := (ofStablyFree huv hvu).inv_e
     conv_rhs => rw [← hv]
-    simp [biprod.map_eq, add_comp, comp_add]
+    simp only [biprod.map_eq, id_comp, comp_add, add_comp, assoc]
   refine
     { hom := (b.fst ≫ e ≫ biprod.inl + b.snd ≫ c.fst ≫ biprod.inr) ≫ u ≫ biprod.inl +
         b.snd ≫ c.snd ≫ biprod.inr
       inv := biprod.fst ≫ v ≫ (biprod.fst ≫ e ≫ b.inl + biprod.snd ≫ c.inl ≫ b.inr) +
         biprod.snd ≫ c.inr ≫ b.inr
       e_hom := ?_
-      hom_e := by simp
-      e_inv := by simp
+      hom_e := by simp only [add_comp, assoc, comp_id]
+      e_inv := by simp only [comp_add, id_comp]
       inv_e := ?_
       hom_inv := ?_
       inv_hom := ?_ }
-  · simp [add_comp, comp_add, he']
-  · simp [add_comp, comp_add, he', add_assoc]
+  · simp only [add_comp, assoc, comp_add, BinaryBicone.inl_fst_assoc, he',
+      BinaryBicone.inr_fst_assoc, zero_comp, comp_zero, add_zero, BinaryBicone.inl_snd_assoc,
+      BinaryBicone.inr_snd_assoc, zero_add]
+  · simp only [comp_add, add_assoc, add_comp, assoc, BinaryBicone.inl_fst_assoc, he',
+      BinaryBicone.inr_fst_assoc, zero_comp, comp_zero, add_zero, BinaryBicone.inl_snd_assoc,
+      BinaryBicone.inr_snd_assoc, zero_add]
   · simp only [add_comp, comp_add, assoc, BinaryBicone.inl_fst_assoc, BinaryBicone.inl_snd_assoc,
       BinaryBicone.inr_fst_assoc, BinaryBicone.inr_snd_assoc, zero_comp, comp_zero, add_zero,
       zero_add, huv', biprod.map_eq, he', id_comp]
@@ -496,7 +515,9 @@ def absorbSum {M F F' F'' : V} {e : M ⟶ M} (he : e ≫ e = e) {u : M ⊞ F ⟶
         BinaryBicone.inl_snd_assoc, BinaryBicone.inr_fst_assoc, BinaryBicone.inr_snd_assoc,
         zero_comp, comp_zero, add_zero, zero_add, he', comp_id]
       rw [hv', reassoc_of% hvu]
-    · simp [add_comp, comp_add]
+    · simp only [comp_add, add_comp, assoc, BinaryBicone.inl_fst_assoc, BinaryBicone.inr_fst_assoc,
+        zero_comp, comp_zero, add_zero, BinaryBicone.inl_snd_assoc, BinaryBicone.inr_snd_assoc,
+        zero_add, comp_id]
 
 end KarIso
 
@@ -566,7 +587,8 @@ lemma karFree_sumElem_of_karFree [HasBinaryBiproducts V] {X F G : V} {e : X ⟶ 
   · refine ⟨G ⊞ F, ⟨(KarIso.sum α (KarIso.refl (id_comp (𝟙 F))) b
       (BinaryBiproduct.bicone G F)).congr ?_ ?_⟩⟩
     · rw [elemIdem_f, ite_eq_left hr]
-    · simp [biprod.total]
+    · simp only [BinaryBiproduct.bicone_fst, BinaryBiproduct.bicone_inl, id_comp,
+        BinaryBiproduct.bicone_snd, BinaryBiproduct.bicone_inr, biprod.total]
   · refine ⟨G, ⟨(KarIso.sumZero α b).congr ?_ rfl⟩⟩
     rw [elemIdem_f, ite_eq_right hr]
 
@@ -598,8 +620,8 @@ def ofNullHomotopic (C : ChainComplex V ℤ) (p : C ⟶ C) (hp : p ≫ p = p)
   p_idem := hp
   support := hs
   φ := 0
-  φ_kar := by simp
-  symm := by simp [IsStrictSymm, transposeHom_zero]
+  φ_kar := by simp only [zero_comp, comp_zero]
+  symm := by simp only [IsStrictSymm, transposeHom_zero]
   poincare := ⟨0, by simp, ⟨homotopyCongr H.symm (by simp) rfl⟩,
     ⟨homotopyCongr (dualHomotopy J N H).symm (by simp [dualHom_zero]) rfl⟩⟩
 
@@ -610,7 +632,7 @@ abbrev elem (F : V) {s : ℤ} (h₁ : 1 ≤ s) (h₂ : s ≤ N) : SymPoincare J 
 
 lemma sum_p_f (P Q : SymPoincare J N) (b : ∀ r, BinaryBicone (P.C.X r) (Q.C.X r)) (r : ℤ) :
     (P.sum Q b).p.f r = (b r).fst ≫ P.p.f r ≫ (b r).inl + (b r).snd ≫ Q.p.f r ≫ (b r).inr := by
-  simp
+  simp only [sumComplex_X, add_f_apply, comp_f, sumFst_f, sumInl_f, sumSnd_f, sumInr_f]
 
 /-- **Adding a summand with zero structure** does not change the homotopy isometry class: if
 `E.φ = 0`, Poincaré duality forces `E.p ≃ 0`, and `P ⊂ P ⊕ E` is a homotopy isometry. -/
@@ -635,7 +657,7 @@ variable {C : ChainComplex V ℤ} (p : C ⟶ C) {X : ℤ → V} {q : ∀ r, X r 
 def transportComplex : ChainComplex V ℤ where
   X := X
   d i j := (α i).inv ≫ C.d i j ≫ (α j).hom
-  shape i j h := by simp [C.shape i j h]
+  shape i j h := by simp only [C.shape i j h, zero_comp, comp_zero]
   d_comp_d' i j k _ _ := by
     simp only [assoc, KarIso.hom_inv_assoc]
     rw [← p.comm_assoc, C.d_comp_d_assoc, zero_comp, comp_zero, comp_zero]
@@ -658,29 +680,30 @@ def transportInv : transportComplex p α ⟶ C where
 
 @[reassoc (attr := simp)]
 lemma transportHom_transportInv : transportHom p α ≫ transportInv p α = p := by
-  ext r; simp
+  ext r; simp only [comp_f, transportComplex_X, transportHom_f, transportInv_f, KarIso.hom_inv]
 
 @[reassoc (attr := simp)]
 lemma p_transportHom : p ≫ transportHom p α = transportHom p α := by
-  ext r; simp
+  ext r; simp only [transportComplex_X, comp_f, transportHom_f, KarIso.e_hom]
 
 @[reassoc (attr := simp)]
 lemma transportInv_p : transportInv p α ≫ p = transportInv p α := by
-  ext r; simp
+  ext r; simp only [transportComplex_X, comp_f, transportInv_f, KarIso.inv_e]
 
 /-- The transported idempotent `α⁻¹ α`, which is `q` degreewise. -/
 abbrev transportIdem : transportComplex p α ⟶ transportComplex p α :=
   transportInv p α ≫ transportHom p α
 
 lemma transportIdem_f (r : ℤ) : (transportIdem p α).f r = q r := by
-  simp
+  simp only [transportComplex_X, comp_f, transportInv_f, transportHom_f, KarIso.inv_hom]
 
 lemma transportIdem_idem : transportIdem p α ≫ transportIdem p α = transportIdem p α := by
-  simp
+  simp only [assoc, transportHom_transportInv_assoc, p_transportHom]
 
 lemma transportIdem_support {lo hi : ℤ} (hs : SupportedIn p lo hi) :
     SupportedIn (transportIdem p α) lo hi := fun r hr ↦ by
-  simp [(α r).inv_eq_zero (hs r hr)]
+  simp only [transportComplex_X, comp_f, transportInv_f, (α r).inv_eq_zero (hs r hr),
+      transportHom_f, zero_comp]
 
 @[reassoc (attr := simp)]
 lemma dualHom_transportInv_dualHom_transportHom :
@@ -703,11 +726,12 @@ def strictTransport : SymPoincare J N where
   p_idem := transportIdem_idem P.p β
   support := transportIdem_support P.p β P.support
   φ := dualHom J N (transportHom P.p β) ≫ P.φ ≫ transportHom P.p β
-  φ_kar := by simp
+  φ_kar := by simp only [dualHom_comp, assoc, transportHom_transportInv_assoc, p_transportHom,
+      dualHom_transportInv_dualHom_transportHom_assoc, SymPoincare.dualHom_p_comp_φ_assoc]
   symm := P.symm.conj _
   poincare := by
     obtain ⟨ψ, hψ, ⟨H₁⟩, ⟨H₂⟩⟩ := P.poincare
-    have hψ' : P.p ≫ ψ = ψ := by rw [← hψ]; simp
+    have hψ' : P.p ≫ ψ = ψ := by rw [← hψ]; simp only [SymPoincare.p_idem_assoc]
     refine ⟨transportInv P.p β ≫ ψ ≫ dualHom J N (transportInv P.p β), ?_,
       ⟨homotopyCongr ((H₁.compLeft (transportInv P.p β)).compRight (transportHom P.p β))
         (by simp) (by simp)⟩,
@@ -834,8 +858,8 @@ def shiftedZero (F : V) : SymComplex J (0 + 1) where
     simp only [comp_f, singleIdem_f]
     split_ifs <;> simp
   φ := 0
-  φ_kar := by simp
-  symm := by simp [IsStrictSymm, transposeHom_zero]
+  φ_kar := by simp only [Int.reduceAdd, zero_comp, comp_zero]
+  symm := by simp only [IsStrictSymm, Int.reduceAdd, transposeHom_zero]
 
 omit [HasBinaryBiproducts V] in
 lemma shiftedZero_support (F : V) : SupportedIn (shiftedZero J F).p 1 (0 + 1) := fun r hr ↦ by
@@ -935,26 +959,31 @@ include hpD
 
 lemma sumElemIdem_idem :
     sumElemIdem pD F s b ≫ sumElemIdem pD F s b = sumElemIdem pD F s b := by
-  simp [add_comp, comp_add, reassoc_of% hpD, reassoc_of% (elemIdem_idem F s)]
+  simp only [comp_add, add_comp, assoc, sumInl_sumFst_assoc, reassoc_of% hpD, sumInr_sumFst_assoc,
+      zero_comp, comp_zero, add_zero, sumInl_sumSnd_assoc, sumInr_sumSnd_assoc,
+      reassoc_of% (elemIdem_idem F s), zero_add]
 
 omit hpD in
 lemma sumElemIdem_f (r : ℤ) : (sumElemIdem pD F s b).f r =
     (b r).fst ≫ pD.f r ≫ (b r).inl + (b r).snd ≫ (elemIdem F s).f r ≫ (b r).inr := by
-  simp
+  simp only [sumComplex_X, elemComplex_X, add_f_apply, comp_f, sumFst_f, sumInl_f, sumSnd_f,
+      elemIdem_f, sumInr_f]
 
 omit hpD in
 lemma sumElemIdem_support {M : ℤ} (hs : SupportedIn pD 0 M) (h₁ : 1 ≤ s) (h₂ : s ≤ M) :
     SupportedIn (sumElemIdem pD F s b) 0 M := fun r hr ↦ by
   rw [sumElemIdem_f, hs r hr, elemIdem_support F (by omega) h₂ r hr]
-  simp
+  simp only [sumComplex_X, elemComplex_X, zero_comp, comp_zero, add_zero]
 
 /-- `(D, p) ≃ (D ⊕ E, p ⊕ e)` in `Kar`: the elementary piece is contractible. -/
 def karHtpyEquivSumElem : KarHtpyEquiv pD (sumElemIdem pD F s b) where
   f := pD ≫ sumInl b
   g := sumFst b ≫ pD
   pf := by rw [reassoc_of% hpD]
-  fp := by simp [comp_add, reassoc_of% hpD]
-  pg := by simp [add_comp, hpD]
+  fp := by simp only [comp_add, assoc, sumInl_sumFst_assoc, reassoc_of% hpD, sumInl_sumSnd_assoc,
+      zero_comp, comp_zero, add_zero]
+  pg := by simp only [add_comp, assoc, sumInl_sumFst_assoc, hpD, sumInr_sumFst_assoc, zero_comp,
+      comp_zero, add_zero]
   gp := by rw [assoc, hpD]
   fg := .ofEq (by simp [hpD])
   gf := homotopyCongr ((Homotopy.refl (sumFst b ≫ pD ≫ sumInl b)).add
@@ -974,8 +1003,8 @@ def transportKarHtpyEquiv : KarHtpyEquiv p (transportIdem p α) where
   f := transportHom p α
   g := transportInv p α
   pf := p_transportHom p α
-  fp := by simp
-  pg := by simp
+  fp := by simp only [transportHom_transportInv_assoc, p_transportHom]
+  pg := by simp only [assoc, transportHom_transportInv, transportInv_p]
   gp := transportInv_p p α
   fg := .ofEq (transportHom_transportInv p α)
   gf := Homotopy.refl _

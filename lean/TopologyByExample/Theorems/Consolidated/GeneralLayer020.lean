@@ -148,12 +148,12 @@ private def Raw (i : d.Cut) (z : X) (b : Option Bool) : Prop :=
 private theorem bit {i : d.Cut} {z : X} {b : Bool} (h : d.Raw i z (some b)) :
     d.label i z = some b := by
   obtain ⟨hx, hy, hc⟩ := h
-  simp [label, hx, hy, hc]
+  simp only [label, ne_eq, hx, ↓reduceIte, hy, hc, Option.getD_some, ite_self]
 
 private theorem boundary {i : d.Cut} {z : X} (hz : z ∉ i.val.1) (h : d.Raw i z none) :
     d.label i z = none := by
   obtain ⟨hx, hy, hc⟩ := h
-  simp [label, hx, hy, hz, hc]
+  simp only [label, ne_eq, hx, ↓reduceIte, hy, hz, hc]
 
 private theorem realize {S : Set X} (hS : S ∈ d.F) (E : Finset Index) (v : Index → Option Bool)
     (K : Finset d.Cut) (w : d.Cut → Option Bool) (hk : ∀ t ∈ K, d.key t ∉ E) :
@@ -213,9 +213,9 @@ public theorem exists_cuts :
   · intro S hS x y hxy
     let i : d.Cut := ⟨(S, x, y), hS, hxy⟩
     refine ⟨i, ?_, ?_, fun z hz ↦ ?_⟩
-    · simp [Data.label, i]
-    · simp [Data.label, i, hxy.symm]
-    · simp [Data.label, i, hz]
+    · simp only [Data.label, ↓reduceIte, i]
+    · simp only [Data.label, hxy.symm, ↓reduceIte, i]
+    · simp only [Data.label, hz, ↓reduceIte, ne_eq, i]
       split_ifs <;> rfl
 
 end TopologyByExample.FilterCuts
@@ -274,7 +274,7 @@ private lemma mem_neighbors {v w : V} (h : Adj v w) : w ∈ neighbors v := by
     | none =>
       change k = 0 at h
       subst k
-      simp [neighbors]
+      simp only [neighbors, List.mem_cons, reduceCtorEq, List.not_mem_nil, or_self, or_false]
     | some w =>
       obtain ⟨j, l⟩ := w
       obtain ⟨rfl, hh⟩ := h
@@ -296,7 +296,8 @@ private theorem word_mem (f : ℕ → V) {k : ℕ} (hk : k ≤ 8)
     (hci : ∀ i ≤ 8, ∀ j ≤ 8, f i = f j → color i = color j) :
     word f k ∈ walks (f 0) k := by
   induction k with
-  | zero => simp [word, walks]
+  | zero => simp only [walks, word, zero_add, List.range_one, List.map_cons, List.map_nil,
+      List.mem_cons, List.not_mem_nil, or_false]
   | succ k ih =>
     have hk' : k < 8 := by omega
     apply List.mem_flatMap.2 ⟨_, ih (by omega), ?_⟩
@@ -304,16 +305,20 @@ private theorem word_mem (f : ℕ → V) {k : ℕ} (hk : k ≤ 8)
     · apply List.mem_filter.2
       constructor
       · have hlast : (word f k).getLastD none = f k := by
-          simp [word, List.range_succ]
+          simp only [word, List.range_succ, List.map_append, List.map_cons, List.map_nil,
+              List.getLastD_eq_getLast?, List.getLast?_append, List.getLast?_singleton,
+              List.getLast?_map, Option.some_or, Option.getD_some]
         rw [hlast]
         exact mem_neighbors (hadj _ hk')
       · simp only [List.all_eq_true, List.mem_range, decide_eq_true_eq]
         intro i hi
         have hplen : (word f k).length = k + 1 := by simp [word]
         rw [hplen] at hi ⊢
-        have hh : (word f k)[i]! = f i := by simp [word, hi]
+        have hh : (word f k)[i]! = f i := by simp only [word, List.length_map, List.length_range,
+            hi, getElem!_pos, List.getElem_map, List.getElem_range]
         exact or_iff_not_imp_left.2 fun h ↦ hci i (by omega) _ (by omega) (by simpa [hh] using h)
-    · simp [word, List.range_succ]
+    · simp only [word, List.range_succ, List.map_append, List.map_cons, List.map_nil,
+        List.append_assoc, List.cons_append, List.nil_append]
 
 /-- The color collision and radial ordering implications restricted to two legs, with the
 first leg carrying the greater radial marks. -/
@@ -349,11 +354,11 @@ private def safe (t : ℕ) (v : V) := t = 0 ∨ t < depth v
 
 private lemma depth_step {v w : V} (h : Adj v w) : depth v ≤ depth w + 1 := by
   cases v with
-  | none => simp [depth]
+  | none => simp only [depth, le_add_iff_nonneg_left, zero_le]
   | some v =>
     obtain ⟨i, k⟩ := v
     cases w with
-    | none => simpa [Adj, depth] using h
+    | none => simpa only [depth, zero_add, add_le_iff_nonpos_left, nonpos_iff_eq_zero, Adj] using h
     | some w =>
       obtain ⟨j, l⟩ := w
       obtain ⟨_, hh⟩ := h
@@ -367,13 +372,13 @@ private theorem shift_adj {t : ℕ} {v w : V} (h : Adj v w) (hv : safe t v) (hw 
     obtain _ | ⟨i, k⟩ := w
     · exact h
     · change k = 0 at h
-      simp [shift, h, Adj]
+      simp only [Adj, shift, h, zero_tsub]
   | some v =>
     obtain ⟨i, k⟩ := v
     cases w with
     | none =>
       change k = 0 at h
-      simp [shift, h, Adj]
+      simp only [Adj, shift, h, zero_tsub]
     | some w =>
       obtain ⟨j, l⟩ := w
       obtain ⟨rfl, hh⟩ := h
@@ -388,7 +393,7 @@ private theorem shift_inj {t : ℕ} {v w : V} (hv : safe t v) (hw : safe t w) :
   | some v =>
     obtain ⟨i, k⟩ := v
     cases w with
-    | none => simp [shift]
+    | none => simp only [shift, reduceCtorEq, imp_self]
     | some w =>
       obtain ⟨j, l⟩ := w
       simp only [shift, Option.some.injEq, Prod.mk.injEq, and_imp]
@@ -415,7 +420,7 @@ theorem no_four_walks (r : V) (f : Fin 4 → ℕ → V) (hr : ∀ i, f i 0 = r)
   let g (i : Fin 4) (k : ℕ) := shift t (f i k)
   have hbound (i : Fin 4) {k : ℕ} (hk : k ≤ 8) : depth r ≤ depth (f i k) + k := by
     induction k with
-    | zero => simp [hr]
+    | zero => simp only [hr, add_zero, Std.le_refl]
     | succ k ih =>
       have := ih (by omega)
       have := depth_step (he i k (by omega))
@@ -438,12 +443,14 @@ theorem no_four_walks (r : V) (f : Fin 4 → ℕ → V) (hr : ∀ i, f i 0 = r)
           (shift_inj (hs i (by omega)) (hs j (by omega)) (not_not.mp heq)) :
           g i p ≠ g j q ∨ color p = color q)
     · intro p hp
-      have hp' : p = 2 ∨ p = 4 ∨ p = 6 := by simpa using hp
+      have hp' : p = 2 ∨ p = 4 ∨ p = 6 := by simpa only [List.mem_cons, List.not_mem_nil,
+          or_false] using hp
       have hp₁ : p < 9 := by omega
       have hp₂ : p - 1 < 9 := by omega
       have hp₃ : p + 1 < 9 := by omega
       have ev (F : ℕ → V) {k : ℕ} (hk : k < 9) : (word F 8)[k]! = F k := by
-        simp [word, hk]
+        simp only [word, Nat.reduceAdd, List.length_map, List.length_range, hk, getElem!_pos,
+            List.getElem_map, List.getElem_range]
       rw [ev _ hp₁, ev _ hp₁, ev _ hp₂, ev _ hp₃]
       rcases ht i j hij p hp with h | h | h
       · exact Or.inl (fun heq ↦ h (shift_inj (hs i (by omega)) (hs j (by omega)) heq))
@@ -455,10 +462,11 @@ theorem no_four_walks (r : V) (f : Fin 4 → ℕ → V) (hr : ∀ i, f i 0 = r)
     at hcheck
   specialize hcheck _ (hgmem 0) _ (hgmem 1)
   rcases hcheck with hh | hh
-  · simp [compat (i := 0) (j := 1) (by decide)] at hh
+  · simp only [Fin.isValue, compat (i := 0) (j := 1) (by decide), Bool.true_eq_false] at hh
   specialize hh _ (hgmem 2)
   rcases hh with hh | hh
-  · simp [compat (i := 0) (j := 2) (by decide), compat (i := 1) (j := 2) (by decide)] at hh
+  · simp only [Fin.isValue, compat (i := 0) (j := 2) (by decide),
+      compat (i := 1) (j := 2) (by decide), Bool.and_self, Bool.true_eq_false] at hh
   specialize hh _ (hgmem 3)
   simp [compat (i := 0) (j := 3) (by decide), compat (i := 1) (j := 3) (by decide),
     compat (i := 2) (j := 3) (by decide)] at hh
@@ -531,7 +539,8 @@ theorem no_triod_cover {δ : ℝ} (hδ : δ ≤ 1 / 3) :
   · intro i j hij p hp
     by_contra! hn
     obtain ⟨heq, hhub, hstraight⟩ := hn
-    have hp' : p = 2 ∨ p = 4 ∨ p = 6 := by simpa using hp
+    have hp' : p = 2 ∨ p = 4 ∨ p = 6 := by simpa only [List.mem_cons, List.not_mem_nil,
+        or_false] using hp
     have hlt : (i.val : ℝ) + 1 ≤ j.val := by exact_mod_cast (show i.val + 1 ≤ j.val from hij)
     have hle : (j.val : ℝ) ≤ 3 := by exact_mod_cast (show j.val ≤ 3 by omega)
     have h₁ : sourceAdj (atLeg j (p - 1)) (atLeg j p) := by
@@ -542,7 +551,8 @@ theorem no_triod_cover {δ : ℝ} (hδ : δ ≤ 1 / 3) :
     have hxz : atLeg j (p - 1) ≠ atLeg j (p + 1) := by
       rcases hp' with rfl | rfl | rfl <;> norm_num [atLeg]
     have hdiff {k : ℕ} (hk : k ≠ 0) : atLeg i p ≠ atLeg j k := by
-      simp [atLeg, hj.2.1, hk, ne_of_lt hij]
+      simp only [atLeg, hj.2.1, ↓reduceIte, hk, ne_eq, Option.some.injEq, Prod.mk.injEq,
+          ne_of_lt hij, Fin.mk.injEq, false_and, not_false_eq_true]
     have hd := F.radial _ _ _ _ h₁ h₂ hxz (hdiff hj.1) (hdiff hj.2.1) (hdiff hj.2.2)
       hstraight heq hhub _ _ _ (by linarith : 0 ≤ 1 - (j.val : ℝ) / 3)
       (by linarith : 1 - (j.val : ℝ) / 3 < 1 - i.val / 3)
@@ -587,7 +597,7 @@ theorem coc_a_left_zero (x : G) (i : I) (hr : i.1 ∉ rows x) :
   apply Finset.sum_eq_zero
   intro j hj
   have hne : i.1 ≠ j.1 := fun he => hr (Finset.mem_image.mpr ⟨j, hj, he.symm⟩)
-  simp [triangular, hne]
+  simp only [Pi.add_apply, triangular, hne, false_and, ↓reduceIte, add_zero, smul_eq_mul, mul_zero]
 
 theorem coc_a_right_zero (x : G) (i : I) (hr : i.1 ∉ rows x)
     (ht : i.2 ∉ (x.p.2 i.1).support) : coc x.p (a i).p = 0 := by
@@ -598,7 +608,7 @@ theorem coc_a_right_zero (x : G) (i : I) (hr : i.1 ∉ rows x)
   apply Finset.sum_eq_zero
   intro j hj
   have hne : j.1 ≠ i.1 := fun he => hr (Finset.mem_image.mpr ⟨j, hj, he⟩)
-  simp [triangular, hne]
+  simp only [Pi.smul_apply, triangular, hne, false_and, ↓reduceIte, smul_eq_mul, mul_zero]
 
 theorem fresh (F : Finset G) : ∃ b ∈ A, b * b = 1 ∧ b ∉ F ∧ ∀ g ∈ F, Commute b g := by
   classical
@@ -608,11 +618,12 @@ theorem fresh (F : Finset G) : ∃ b ∈ A, b * b = 1 ∧ b ∉ F ∧ ∀ g ∈ 
   refine ⟨a (n, j), ⟨(n, j), rfl⟩, a_invol _, ?_, ?_⟩
   · intro h
     apply hr _ h
-    simp [rows, a]
+    simp only [rows, a, ne_eq, one_ne_zero, not_false_eq_true, Finsupp.support_single,
+        Finset.image_singleton, Finset.mem_singleton]
   · intro g hg
     have ht : j ∉ (g.p.2 n).support := fun h => hj (Finset.mem_biUnion.mpr ⟨g, hg, h⟩)
     apply G.ext
-    · simp [add_comm]
+    · simp only [mul_p, add_comm]
     · rw [mul_z, mul_z, coc_a_left_zero _ _ (hr _ hg), coc_a_right_zero _ _ (hr _ hg) ht]; abel
 
 end
@@ -728,9 +739,9 @@ theorem spread_of_small (h0 : ∀ n k, 0 ≤ x n k) (h2 : ∀ n k, x n k ≤ 2)
   induction j with
   | zero =>
     intro k hk
-    have : k = k₀ := by simpa [sub_eq_zero] using hk
+    have : k = k₀ := by simpa only [CharP.cast_eq_zero, abs_nonpos_iff, sub_eq_zero] using hk
     subst this
-    simpa using hs
+    simpa only [mul_zero, add_zero, pow_zero, div_one, ge_iff_le] using hs
   | succ j ih =>
     intro k hk
     obtain ⟨k', hk'₀, hkk'⟩ : ∃ k', |k' - k₀| ≤ j ∧ |k - k'| ≤ 1 := by
@@ -802,7 +813,7 @@ theorem thomLength_le (hℓ : IsThomLength ℓ) (ρ : FreeGroup (Fin 2) →* H) 
   have := spread_of_small (x := x) (fun _ _ => hℓ.nonneg _) (fun _ _ => hℓ.le_two _)
     (fun n k => thomLength_rec hℓ ρ n k) hs j 0 (by
       rw [zero_sub, abs_neg, Nat.abs_cast]; exact_mod_cast hmq.trans hj)
-  simpa [x] using this
+  simpa only [ge_iff_le, zero_add] using this
 
 end Group
 
@@ -843,7 +854,7 @@ private theorem label_some {u : ℕ → ℝ} {x : ℝ} {n : ℕ} :
   classical
   unfold label
   split_ifs with h
-  · simp [Nat.find_eq_iff]
+  · simp only [Option.some.injEq, Nat.find_eq_iff, not_lt]
   · simp only [false_iff, not_and]
     exact fun hx ↦ (h ⟨n, hx⟩).elim
 
@@ -854,7 +865,7 @@ private theorem label_none {u : ℕ → ℝ} {a x : ℝ} (hu : StrictMono u)
   unfold label
   split_ifs with h
   · obtain ⟨n, hn⟩ := h
-    simp [(hn.trans_le (hle n)).not_ge]
+    simp only [(hn.trans_le (hle n)).not_ge]
   · simp only [true_iff]
     exact le_of_tendsto' ha fun n ↦ le_of_not_gt fun hn ↦ h ⟨n, hn⟩
 
@@ -942,7 +953,7 @@ theorem exists_match_strips {u v : ℕ → ℝ} {a b : ℝ} (hu : StrictMono u)
     change (f (label u p.1)).e (p.1, -p.2) =
       (((f (label u p.1)).e p).1, -((f (label u p.1)).e p).2)
     cases label u p.1 with
-    | none => simp [f, stretch]
+    | none => simp only [stretch, one_mul, inv_one, MeasurableEquiv.coe_mk, Equiv.coe_fn_mk, f]
     | some n => cases n <;> simp [f, stretch]
   · intro p n
     rw [label_cut hu, label_cut hv, he]
@@ -1066,14 +1077,18 @@ theorem isOpenMap_of_continuous_surjective {H : Type*} [Group H] [TopologicalSpa
     set c : ℂ := -2 * ((g.r : ℂ)⁻¹ * g.z) with hc
     have hkey : g⁻¹ * (rot (-1) * g * (rot (-1))⁻¹) = trans c := by
       ext
-      · simp [hc]
+      · simp only [mul_z, inv_z, inv_r, Circle.coe_inv, rot_z, rot_r, Circle.coe_neg,
+          Circle.coe_one, neg_mul, one_mul, zero_add, mul_r, inv_neg, inv_one, mul_zero, neg_zero,
+          add_zero, mul_neg, hc, trans_z]
         ring
-      · simp
+      · simp only [mul_r, inv_r, rot_r, neg_mul, one_mul, inv_neg, inv_one, mul_neg, mul_one,
+          neg_neg, inv_mul_cancel, Circle.coe_one, trans_r]
     have hcS : φ (trans c) ∈ {h : H | ∀ t : Circle, ψ t * h * (ψ t)⁻¹ ∈ V₁} := by
       rw [← hkey, map_mul, map_inv]
       refine hV₃S (Set.mul_mem_mul ha.2 ?_)
-      simpa [hψdef, map_mul, map_inv] using hb.1
-    have hcnorm : ‖c‖ = 2 * ‖g.z‖ := by simp [hc]
+      simpa only [map_mul, map_inv, hψdef] using hb.1
+    have hcnorm : ‖c‖ = 2 * ‖g.z‖ := by simp only [hc, neg_mul, norm_neg, Complex.norm_mul,
+        Complex.norm_ofNat, norm_inv, Circle.norm_coe, inv_one, one_mul]
     have hc0 : c ≠ 0 := by
       intro h0
       rw [h0, norm_zero] at hcnorm
@@ -1096,7 +1111,7 @@ theorem isOpenMap_of_continuous_surjective {H : Type*} [Group H] [TopologicalSpa
     have := hconj t 1
     rw [mul_one] at this
     rw [this, h1]
-    simp
+    simp only [mul_one, mul_inv_cancel]
   have hdisc : ∀ v : ℂ, ‖v‖ ≤ 2 → φ (trans v) = 1 := by
     intro v hv
     obtain ⟨t, u, rfl⟩ := exists_circle_add_eq v hv
@@ -1553,7 +1568,8 @@ def colSet (β : OmegaOne) (T : Set OmegaOne) : Set Pt :=
 /-- Membership of a cell in a row set. -/
 theorem cell_mem_rowSet {α a b : OmegaOne} {T : Set OmegaOne} :
     cell a b ∈ rowSet α T ↔ a = α ∧ b ∈ T := by
-  simp [rowSet, and_comm]
+  simp only [rowSet, mem_ofPred_eq, reduceCtorEq, cell.injEq, and_comm, ↓existsAndEq, true_and,
+      false_or]
 
 /-- Membership of a cell in a column set. -/
 theorem cell_mem_colSet {β a b : OmegaOne} {T : Set OmegaOne} :
@@ -1581,10 +1597,12 @@ theorem isClopen_rowSet {α : OmegaOne} {T : Set OmegaOne} (hT : T ∈ 𝓝[<] �
   · intro x hx
     cases x with
     | row a =>
-      have ha : a = α := by simpa [rowSet] using hx
+      have ha : a = α := by simpa only [rowSet, mem_ofPred_eq, row.injEq, reduceCtorEq, and_false,
+          exists_const, or_false] using hx
       subst ha
       exact Eventually.mono (p := fun β ↦ β ∈ T) hT fun β hβ ↦ cell_mem_rowSet.2 ⟨rfl, hβ⟩
-    | col b => simp [rowSet] at hx
+    | col b => simp only [rowSet, mem_ofPred_eq, reduceCtorEq, and_false, exists_const,
+        or_self] at hx
     | cell _ _ => trivial
 
 /-- A column set over a final segment is clopen. -/
@@ -1602,9 +1620,11 @@ theorem isClopen_colSet {β : OmegaOne} {T : Set OmegaOne} (hT : T ∈ atTop) :
     | cell _ _ => trivial
   · intro x hx
     cases x with
-    | row a => simp [colSet] at hx
+    | row a => simp only [colSet, mem_ofPred_eq, reduceCtorEq, and_false, exists_const,
+        or_self] at hx
     | col b =>
-      have hb : b = β := by simpa [colSet] using hx
+      have hb : b = β := by simpa only [colSet, mem_ofPred_eq, col.injEq, reduceCtorEq, and_false,
+          exists_const, or_false] using hx
       subst hb
       exact Eventually.mono (p := fun a ↦ a ∈ T) hT fun a ha ↦ cell_mem_colSet.2 ⟨rfl, ha⟩
     | cell _ _ => trivial
@@ -1860,7 +1880,8 @@ private theorem partition_of_dense {A D I : Type*} [TopologicalSpace D] [Preconn
     let W := ⋂ i : I, {v : D | dist (g i v) (g i z) < r i / 2}
     have hW : IsOpen W := isOpen_iInter_of_finite fun i ↦
       isOpen_lt ((hg i).dist continuous_const) continuous_const
-    have hzW : z ∈ W := mem_iInter.mpr fun i ↦ by simpa using half_pos (hr i)
+    have hzW : z ∈ W := mem_iInter.mpr fun i ↦ by simpa only [mem_ofPred_eq, dist_self,
+        Nat.ofNat_pos, div_pos_iff_of_pos_right] using half_pos (hr i)
     obtain ⟨_, hxW, x, hxP, rfl⟩ := mem_closure_iff.mp hzL W hW hzW
     obtain ⟨_, hyW, y, hyP, rfl⟩ := mem_closure_iff.mp hzR W hW hzW
     apply hyP ((hcrit x y ?_).mp hxP)

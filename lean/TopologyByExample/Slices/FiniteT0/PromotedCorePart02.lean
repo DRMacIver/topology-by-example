@@ -352,7 +352,7 @@ def orderedFrom : ℕ → List ℕ → Bool
 theorem orderedFrom_sound {lo : ℕ} {ws : List ℕ} (h : orderedFrom lo ws = true) :
     ws.Nodup ∧ ∀ w ∈ ws, lo ≤ orderKey w := by
   induction ws generalizing lo with
-  | nil => simp
+  | nil => simp only [List.nodup_nil, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_self]
   | cons x xs ih =>
     rw [orderedFrom, Bool.and_eq_true, Nat.ble_eq] at h
     obtain ⟨nd, upper⟩ := ih h.2
@@ -542,7 +542,7 @@ private theorem flip_ok (x : X) : PreservesOrder (flip x) := by
       by_cases h : y = z
       · subst z
         split <;> simp
-      · simp [h]
+      · simp only [h, false_and]
 
 theorem not_rigid [Nonempty X] : ¬ OrderRigid (Space X) := by
   intro h
@@ -754,7 +754,8 @@ def sum (n : Model) : Model where
   points := m.points.map Sum.inl ++ n.points.map Sum.inr
   nodup := by
     refine List.nodup_append.mpr ⟨m.nodup.map Sum.inl_injective, n.nodup.map Sum.inr_injective, ?_⟩
-    simp
+    simp only [List.mem_map, ne_eq, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂,
+        reduceCtorEq, not_false_eq_true, implies_true]
   complete x := by cases x <;> simp [m.complete, n.complete]
   maxDec
     | .inl x => by
@@ -763,13 +764,13 @@ def sum (n : Model) : Model where
         Sum.inl_le_inl_iff.mp (h (Sum.inl_le_inl_iff.mpr hy))⟩
       rintro h (y | y) hy
       · exact Sum.inl_le_inl_iff.mpr (h (Sum.inl_le_inl_iff.mp hy))
-      · simp at hy
+      · simp only [Sum.not_inl_le_inr] at hy
     | .inr x => by
       letI := n.maxDec x
       refine decidable_of_iff (IsMax x) ⟨?_, fun h _ hy ↦
         Sum.inr_le_inr_iff.mp (h (Sum.inr_le_inr_iff.mpr hy))⟩
       rintro h (y | y) hy
-      · simp at hy
+      · simp only [Sum.not_inr_le_inl] at hy
       · exact Sum.inr_le_inr_iff.mpr (h (Sum.inr_le_inr_iff.mp hy))
   compareLE
     | .inl x, .inl y => decidable_of_iff (x ≤ y) Sum.inl_le_inl_iff.symm
@@ -805,7 +806,8 @@ def decorate (S : Set m.carrier) (d : DecidablePred (· ∈ S)) : Model :=
     nodup := by
       have hyn : ys.Nodup := List.nodup_attachWith.mpr (m.nodup.filter _)
       refine List.nodup_append.mpr ⟨m.nodup.map of_injective, hyn.map (fun _ _ ↦ top.inj), ?_⟩
-      simp
+      simp only [List.mem_map, Subtype.exists, ne_eq, forall_exists_index, and_imp, ↓forallImpEq,
+          forall_const, forall_apply_eq_imp_iff₂, reduceCtorEq, not_false_eq_true, implies_true]
     complete := by
       intro x
       cases x with
@@ -1085,7 +1087,7 @@ private def Marking.add (m : Marking X b s) (t : List (Set X))
     obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hu
     cases x with
     | of x => simpa only [extend_of, of_injective.mem_set_image] using m.keeps v (ht v hv) x
-    | top u => simp [Set.mem_image]
+    | top u => simp only [extend_top, mem_image, reduceCtorEq, and_false, exists_false]
   orbit := by
     intro g hg hfix
     obtain ⟨f, hf, ho, hu⟩ := restrict keep hg
@@ -1119,7 +1121,7 @@ def Marking.semi (m : Marking X b []) (hb : ∀ x : X, IsMax x → ¬ IsDownBeat
   order := fun x y ↦ m.order y x
   twice := m.twice
   fixed := m.fixed
-  keeps := by simp
+  keeps := by simp only [List.not_mem_nil, OrderDual.forall, IsEmpty.forall_iff, implies_true]
   orbit := fun f hf _ ↦ m.orbit f (fun x y ↦ hf y x) (by simp)
 
 /-- Marking one member of each pair forces the extended order to be rigid.
@@ -1212,11 +1214,13 @@ private theorem mark {A : Type} [PartialOrder A] (n : ℕ) (p : Model) (ts : Lis
     exact ⟨ha, ⟨m⟩⟩
   | succ n ih =>
     cases ts with
-    | nil => simp at hs
+    | nil => simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero,
+        and_false] at hs
     | cons a ts =>
       let U := {x : p.carrier | IsMax x ∨ x ∈ a.set}
       have hm : ∀ x, IsMax x → x ∈ U := fun _ hx ↦ Or.inl hx
-      have len : (ts.map (Tag.lift U)).length = n := by simpa using hs
+      have len : (ts.map (Tag.lift U)).length = n := by simpa only [List.length_map,
+          List.length_cons, Nat.add_right_cancel_iff] using hs
       refine ih (layer p a) (ts.map (Tag.lift U)) len (ha.add U) ?_ ?_
       · intro t ht x hx
         change t ∈ (ts.map (Tag.lift U)).map Tag.set at ht
@@ -1239,7 +1243,7 @@ private theorem mark {A : Type} [PartialOrder A] (n : ℕ) (p : Model) (ts : Lis
         by_cases hx : IsMax x
         · exact iff_of_false (fun hh ↦ hn a.set (by simp) _ hh
             ((isMax_apply_iff_of_preservesOrder hf _).mpr hx)) (fun hh ↦ hn a.set (by simp) x hh hx)
-        simpa [hx] using h
+        simpa only [hx, false_or] using h
       · exact hfix t ht x
 
 /-- A point and its image under the involution share the smaller of their labels. -/
@@ -1263,7 +1267,7 @@ theorem marked_spec (p : Model) (e : Equiv.Perm p.carrier)
   have inv : ∀ u ∈ s, ∀ x, e x ∈ u ↔ x ∈ u := by
     intro u hu x
     obtain ⟨i, _, rfl⟩ := List.mem_map.mp hu
-    simp [bit, label, ht, min_comm]
+    simp only [mem_ofPred_eq, ht, min_comm, bit, label]
   have orbit : ∀ f : Equiv.Perm p.carrier, PreservesOrder f →
       (∀ t ∈ s, ∀ x, f x ∈ t ↔ x ∈ t) → ∀ x, f x = x ∨ f x = e x := by
     intro f _ hfix x
@@ -1287,7 +1291,8 @@ theorem marked_spec (p : Model) (e : Equiv.Perm p.carrier)
     · exact Or.inl (e.injective (inj eq))
   let m : Marking p.carrier b s := ⟨e, he, ht, hb, inv, orbit⟩
   unfold marked
-  have len : ((tags p e).map (Tag.lift univ)).length = Nat.size p.width := by simp [tags]
+  have len : ((tags p e).map (Tag.lift univ)).length = Nat.size p.width := by simp only [tags,
+      List.map_map, List.length_map, List.length_range]
   refine mark _ _ _ len (Steps.refl.add univ) ?_ ?_
   · intro t ht x hx
     change t ∈ ((tags p e).map (Tag.lift univ)).map Tag.set at ht
@@ -2079,7 +2084,8 @@ def model (p : Model) (t : Walk p.carrier n) : Model where
     refine List.nodup_append.mpr ⟨p.nodup.map (fun _ _ e ↦ old.inj e),
       List.nodup_append.mpr ⟨(List.nodup_finRange _).map (fun _ _ e ↦ low.inj e),
         (List.nodup_finRange _).map (fun _ _ e ↦ high.inj e), ?_⟩, ?_⟩
-    · simp
+    · simp only [List.mem_map, List.mem_finRange, true_and, ne_eq, forall_exists_index,
+        forall_apply_eq_imp_iff, reduceCtorEq, not_false_eq_true, implies_true]
     · simp only [List.mem_map, List.mem_append, List.mem_finRange, true_and, ne_eq,
         forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
       rintro a _ b (⟨i, rfl⟩ | ⟨i, rfl⟩) <;> simp
@@ -2237,10 +2243,10 @@ noncomputable def eps (i z : X) : G :=
 
 @[simp]
 theorem eps_self (i : X) : eps L i i = 1 := by
-  simp [eps]
+  simp only [eps, lt_self_iff_false, ↓reduceDIte]
 
 theorem eps_of_lt {i z : X} (h : i < z) : eps L i z = L ⟨(i, z), h⟩ := by
-  simp [eps, h]
+  simp only [eps, h, ↓reduceDIte]
 
 theorem map_eps {H : Type*} [Group H] (f : G →* H) (i z : X) :
     f (eps L i z) = eps (fun e ↦ f (L e)) i z := by
@@ -2252,9 +2258,9 @@ variable {L}
 theorem eps_mul (hL : IsCocycle L) {i w z : X} (hiw : i ≤ w) (hwz : w ≤ z) :
     eps L i w * eps L w z = eps L i z := by
   rcases hiw.eq_or_lt with rfl | hiw
-  · simp
+  · simp only [eps_self, one_mul]
   rcases hwz.eq_or_lt with rfl | hwz
-  · simp
+  · simp only [eps_self, mul_one]
   rw [eps_of_lt L hiw, eps_of_lt L hwz, eps_of_lt L (hiw.trans hwz)]
   exact hL _ _ _ hiw hwz
 
@@ -2378,7 +2384,7 @@ theorem holonomy_map_fromPath (hL : IsCocycle L) {x y : X} (γ : Path x y) (i : 
   have : DiscreteTopology G := ⟨rfl⟩
   rw [holonomy, DiscreteTransitionSystem.holonomy_of_range_subset_chart _ γ i hγ]
   change (eps L y y * (eps L i y)⁻¹) * (eps L i x * (eps L x x)⁻¹) = _
-  simp
+  simp only [eps_self, one_mul, inv_one, mul_one]
 
 theorem holonomy_map_chartArrow (hL : IsCocycle L) (i : X) {x y : X} (hx : i ≤ x)
     (hy : i ≤ y) :
@@ -2588,7 +2594,7 @@ theorem edgeLoop_eps {i z : X} (h : i ≤ z) :
   rcases h.eq_or_lt with rfl | h
   · rw [eps_self, chartArrow_self]
     apply End.ext
-    simp
+    simp only [End.one_asHom, Category.id_comp, IsIso.hom_inv_id]
   · rw [eps_of_lt _ h]
     rfl
 
@@ -2608,9 +2614,11 @@ theorem edgeLoop_edge (v : X) (hv : v ≠ x₀) : edgeLoop T (T.edge v hv) = 1 :
   unfold RootedTree.step RootedTree.base at hs
   split_ifs with h
   · simp only [h, ite_true] at hs
-    simp [edgeLoop, hs, chartArrow_comp_assoc, chartArrow_self]
+    simp only [edgeLoop, hs, Category.assoc, chartArrow_comp_assoc, chartArrow_self,
+        Category.id_comp, IsIso.hom_inv_id, End.one_asHom]
   · simp only [h, ite_false] at hs
-    simp [edgeLoop, hs]
+    simp only [edgeLoop, hs, IsIso.inv_comp, IsIso.hom_inv_id_assoc, IsIso.hom_inv_id,
+        End.one_asHom]
 
 /-- The map from the edge-path group to the fundamental group. -/
 noncomputable def toFundamentalGroup : EdgePathGroup T →* FundamentalGroup X x₀ :=
@@ -2649,9 +2657,9 @@ theorem holonomy_route (v : X) : ((holonomy (isCocycle_gen T)).map (T.route v) :
     unfold RootedTree.base
     split_ifs with h
     · simp only [h, ↓reduceDIte] at he
-      simp [eps_of_lt _ h, he]
+      simp only [eps_of_lt _ h, he, inv_one, eps_self, mul_one]
     · simp only [h, ↓reduceDIte] at he
-      simp [eps_of_lt _ ((T.comparable v hv).resolve_left h), he]
+      simp only [eps_self, inv_one, eps_of_lt _ ((T.comparable v hv).resolve_left h), he, mul_one]
 
 theorem ofFundamentalGroup_toFundamentalGroup :
     (ofFundamentalGroup T).comp (toFundamentalGroup T) = MonoidHom.id _ := by
@@ -2665,7 +2673,7 @@ theorem ofFundamentalGroup_toFundamentalGroup :
     SingleObj.comp_as_mul, SingleObj.inv_as_inv, holonomy_route, holonomy_route,
     holonomy_map_chartArrow, eps_self, eps_of_lt _ h]
   change (1 : EdgePathGroup T) * gen T ⟨(a, b), h⟩ * 1 = gen T ⟨(a, b), h⟩
-  simp
+  simp only [one_mul, mul_one]
 
 /-- Conjugation by the tree routes, as a functor to the fundamental group. -/
 noncomputable def routeConj : FundamentalGroupoid X ⥤ SingleObj (FundamentalGroup X x₀) where
@@ -2678,7 +2686,7 @@ noncomputable def routeConj : FundamentalGroupoid X ⥤ SingleObj (FundamentalGr
   map_comp f g := by
     apply End.ext
     rw [SingleObj.comp_as_mul, End.mul_asHom]
-    simp
+    simp only [Category.assoc, IsIso.inv_hom_id_assoc]
 
 theorem toFundamentalGroup_ofFundamentalGroup :
     (toFundamentalGroup T).comp (ofFundamentalGroup T) = MonoidHom.id _ := by
@@ -2698,7 +2706,8 @@ theorem toFundamentalGroup_ofFundamentalGroup :
       T.route x ≫ FundamentalGroupoid.fromPath (Path.Homotopic.Quotient.mk γ) ≫
         inv (T.route y)
     rw [fromPath_eq_chartArrow i γ hγ, Groupoid.inv_eq_inv]
-    simp [inv_chartArrow, chartArrow_comp_assoc]
+    simp only [IsIso.inv_comp, IsIso.inv_inv, inv_chartArrow, Category.assoc,
+        IsIso.inv_hom_id_assoc, chartArrow_comp_assoc]
   refine MonoidHom.ext fun g ↦ ?_
   have h := congrArg (fun F ↦ (F.map g.asHom : FundamentalGroup X x₀)) hF
   change toFundamentalGroup T ((holonomy (isCocycle_gen T)).map g.asHom) =
@@ -2707,7 +2716,7 @@ theorem toFundamentalGroup_ofFundamentalGroup :
   change toFundamentalGroup T ((holonomy (isCocycle_gen T)).map g.asHom) = g
   rw [h]
   apply End.ext
-  simp [RootedTree.route_root]
+  simp only [RootedTree.route_root, IsIso.inv_id, Category.comp_id, Category.id_comp]
 
 /-- **Edge-path presentation of the fundamental group.** The fundamental group of a partial
 order with the upper set topology is the edge-path group of a rooted spanning tree. -/
@@ -2879,14 +2888,14 @@ theorem blt_false {a b : ℕ} (h : ¬ a < b) : Nat.blt a b = false := by
   · rfl
   · simp only [Nat.blt_eq] at h'; omega
 
-theorem blt_true {a b : ℕ} (h : a < b) : Nat.blt a b = true := by simpa [Nat.blt_eq] using h
+theorem blt_true {a b : ℕ} (h : a < b) : Nat.blt a b = true := by simpa only [Nat.blt_eq] using h
 
 theorem beq_false {a b : ℕ} (h : a ≠ b) : Nat.beq a b = false := by
   cases h' : Nat.beq a b
   · rfl
   · simp only [Nat.beq_eq] at h'; omega
 
-theorem beq_true {a b : ℕ} (h : a = b) : Nat.beq a b = true := by simpa [Nat.beq_eq] using h
+theorem beq_true {a b : ℕ} (h : a = b) : Nat.beq a b = true := by simpa only [Nat.beq_eq] using h
 
 /-! ### Letters and words -/
 
@@ -2909,16 +2918,16 @@ theorem letter_inv (k l : ℕ) : letter k (inv l) = (letter k l)⁻¹ := by
   by_cases h : l / 2 < k
   · rcases Nat.mod_two_eq_zero_or_one l with h2 | h2
     · have : inv l % 2 = 1 := by unfold inv; omega
-      simp [h, h2, this]
+      simp only [h, ↓reduceDIte, this, one_ne_zero, ↓reduceIte, h2]
     · have : inv l % 2 = 0 := by unfold inv; omega
-      simp [h, h2, this]
-  · simp [h]
+      simp only [h, ↓reduceDIte, this, ↓reduceIte, h2, one_ne_zero, _root_.inv_inv]
+  · simp only [h, ↓reduceDIte, inv_one]
 
 theorem letter_two_mul {k s : ℕ} (hs : s < k) : letter k (2 * s) = FreeGroup.of ⟨s, hs⟩ := by
   unfold letter
   have h1 : 2 * s / 2 = s := by omega
   simp only [h1, hs, dite_true]
-  simp
+  simp only [Nat.mul_mod_right, ↓reduceIte]
 
 /-- The element of the free group named by a word. -/
 def evalWord (k : ℕ) (w : List ℕ) : FreeGroup (Fin k) := (w.map (letter k)).prod
@@ -2927,11 +2936,11 @@ def evalWord (k : ℕ) (w : List ℕ) : FreeGroup (Fin k) := (w.map (letter k)).
 
 @[simp] theorem evalWord_cons (k l : ℕ) (w : List ℕ) :
     evalWord k (l :: w) = letter k l * evalWord k w := by
-  simp [evalWord]
+  simp only [evalWord, List.map_cons, List.prod_cons]
 
 @[simp] theorem evalWord_append (k : ℕ) (u v : List ℕ) :
     evalWord k (u ++ v) = evalWord k u * evalWord k v := by
-  simp [evalWord]
+  simp only [evalWord, List.map_append, List.prod_append]
 
 /-- The inverse of a word. -/
 def invWord (w : List ℕ) : List ℕ := (w.map inv).reverse
@@ -2943,7 +2952,7 @@ def invWord (w : List ℕ) : List ℕ := (w.map inv).reverse
   | cons a w ih =>
     simp only [invWord, List.map_cons, List.reverse_cons, evalWord_append] at ih ⊢
     rw [ih]
-    simp [letter_inv]
+    simp only [evalWord_cons, letter_inv, evalWord_nil, mul_one, mul_inv_rev]
 
 /-- The word `w` repeated `n` times. -/
 def powWord (w : List ℕ) : ℕ → List ℕ
@@ -2954,7 +2963,7 @@ def powWord (w : List ℕ) : ℕ → List ℕ
     evalWord k (powWord w n) = evalWord k w ^ n := by
   induction n with
   | zero => rfl
-  | succ n ih => simp [powWord, ih, pow_succ', ]
+  | succ n ih => simp only [powWord, evalWord_append, ih, pow_succ']
 
 /-- Equality of words, as a Boolean. -/
 def wordBeq : List ℕ → List ℕ → Bool
@@ -2967,8 +2976,8 @@ theorem eq_of_wordBeq : ∀ {u v : List ℕ}, wordBeq u v = true → u = v
   | a :: u, b :: v, h => by
     simp only [wordBeq, Bool.and_eq_true, Nat.beq_eq] at h
     rw [h.1, eq_of_wordBeq h.2]
-  | [], _ :: _, h => by simp [wordBeq] at h
-  | _ :: _, [], h => by simp [wordBeq] at h
+  | [], _ :: _, h => by simp only [wordBeq, Bool.false_eq_true] at h
+  | _ :: _, [], h => by simp only [wordBeq, Bool.false_eq_true] at h
 
 /-! ### Free reduction on a stack -/
 
@@ -2985,19 +2994,21 @@ def evalStack (k : ℕ) (s : List ℕ) : FreeGroup (Fin k) := evalWord k s.rever
 
 theorem evalStack_cons (k a : ℕ) (t : List ℕ) :
     evalStack k (a :: t) = evalStack k t * letter k a := by
-  simp [evalStack]
+  simp only [evalStack, List.reverse_cons, evalWord_append, evalWord_cons, evalWord_nil, mul_one]
 
 theorem evalStack_push (k : ℕ) (s : List ℕ) (l : ℕ) :
     evalStack k (push s l) = evalStack k s * letter k l := by
   cases s with
-  | nil => simp [push, evalStack]
+  | nil => simp only [evalStack, push, List.reverse_cons, List.reverse_nil, List.nil_append,
+      evalWord_cons, evalWord_nil, mul_one, one_mul]
   | cons a t =>
     simp only [push]
     cases h : Nat.beq (inv a) l
-    · simp [evalStack_cons]
+    · simp only [cond_eq_ite, Bool.false_eq_true, ↓reduceIte, evalStack_cons]
     · simp only [Nat.beq_eq] at h
       subst h
-      simp [evalStack_cons, letter_inv, mul_assoc]
+      simp only [cond_eq_ite, ↓reduceIte, evalStack_cons, letter_inv, mul_assoc, mul_inv_cancel,
+          mul_one]
 
 /-- Push every letter of a word. -/
 def pushWord (s w : List ℕ) : List ℕ := w.foldl push s
@@ -3005,11 +3016,11 @@ def pushWord (s w : List ℕ) : List ℕ := w.foldl push s
 theorem evalStack_pushWord (k : ℕ) (s w : List ℕ) :
     evalStack k (pushWord s w) = evalStack k s * evalWord k w := by
   induction w generalizing s with
-  | nil => simp [pushWord]
+  | nil => simp only [pushWord, List.foldl_nil, evalWord_nil, mul_one]
   | cons a w ih =>
     simp only [pushWord, List.foldl_cons] at ih ⊢
     rw [ih, evalStack_push]
-    simp [mul_assoc]
+    simp only [mul_assoc, evalWord_cons]
 
 /-- Push the inverse of a word. -/
 def pushInvWord (s w : List ℕ) : List ℕ := w.foldr (fun l t => push t (inv l)) s
@@ -3017,11 +3028,11 @@ def pushInvWord (s w : List ℕ) : List ℕ := w.foldr (fun l t => push t (inv l
 theorem evalStack_pushInvWord (k : ℕ) (s w : List ℕ) :
     evalStack k (pushInvWord s w) = evalStack k s * (evalWord k w)⁻¹ := by
   induction w with
-  | nil => simp [pushInvWord]
+  | nil => simp only [pushInvWord, List.foldr_nil, evalWord_nil, inv_one, mul_one]
   | cons a w ih =>
     simp only [pushInvWord, List.foldr_cons] at ih ⊢
     rw [evalStack_push, ih, letter_inv]
-    simp [mul_assoc]
+    simp only [mul_assoc, evalWord_cons, mul_inv_rev]
 
 /-! ### Products of conjugates -/
 
@@ -3071,7 +3082,7 @@ theorem evalStack_foldl_pushFactor_mem (k : ℕ) (look : ℕ → List ℕ)
     (hfs : ∀ f ∈ fs, evalWord k (look f.src) ∈ N) :
     ∀ s : List ℕ, evalStack k s ∈ N → evalStack k (fs.foldl (pushFactor look) s) ∈ N := by
   induction fs with
-  | nil => simp
+  | nil => simp only [List.foldl_nil, imp_self, implies_true]
   | cons f fs ih =>
     intro s hs
     simp only [List.foldl_cons]
@@ -3100,7 +3111,7 @@ def checkFrom (look : ℕ → List ℕ) : ℕ → List (List Factor) → Bool
 theorem mem_of_checkFrom (k : ℕ) (look : ℕ → List ℕ) (N : Subgroup (FreeGroup (Fin k)))
     [N.Normal] : ∀ (i : ℕ) (L : List (List Factor)), checkFrom look i L = true →
       (∀ j < i, evalWord k (look j) ∈ N) → ∀ j < i + L.length, evalWord k (look j) ∈ N
-  | i, [], _, hi => by simpa using hi
+  | i, [], _, hi => by simpa only [List.length_nil, add_zero] using hi
   | i, fs :: rest, h, hi => by
     simp only [checkFrom, Bool.and_eq_true] at h
     have hi' : ∀ j < i + 1, evalWord k (look j) ∈ N := by
@@ -3120,15 +3131,19 @@ def matchFrom (look : ℕ → List ℕ) : ℕ → List (List ℕ) → Bool
 theorem look_eq_of_matchFrom (look : ℕ → List ℕ) :
     ∀ (i : ℕ) (rs : List (List ℕ)), matchFrom look i rs = true →
       ∀ j < rs.length, look (i + j) = rs.getD j []
-  | _, [], _ => by simp
+  | _, [], _ => by simp only [List.length_nil, not_lt_zero, List.getD_eq_getElem?_getD,
+      not_false_eq_true, getElem?_neg, Option.getD_none, IsEmpty.forall_iff, implies_true]
   | i, r :: rs, h => by
     simp only [matchFrom, Bool.and_eq_true] at h
     intro j hj
     cases j with
-    | zero => simpa using eq_of_wordBeq h.1
+    | zero => simpa only [add_zero, List.getD_eq_getElem?_getD, List.length_cons,
+        lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le, getElem?_pos, List.getElem_cons_zero,
+        Option.getD_some] using eq_of_wordBeq h.1
     | succ j =>
       have := look_eq_of_matchFrom look (i + 1) rs h.2 j (by simpa using hj)
-      simpa [Nat.add_assoc, Nat.add_comm 1 j] using this
+      simpa only [List.getD_eq_getElem?_getD, List.getElem?_cons_succ, Nat.add_assoc,
+          Nat.add_comm 1 j] using this
 
 /-! ### Presentations -/
 
@@ -3154,21 +3169,21 @@ def elem (P : Pres) (w : List ℕ) : P.Group := PresentedGroup.mk P.relSet (eval
 @[simp] theorem elem_nil (P : Pres) : P.elem [] = 1 := by simp [elem]
 
 theorem elem_append (P : Pres) (u v : List ℕ) : P.elem (u ++ v) = P.elem u * P.elem v := by
-  simp [elem]
+  simp only [elem, evalWord_append, map_mul]
 
 theorem elem_cons (P : Pres) (l : ℕ) (w : List ℕ) :
     P.elem (l :: w) = P.elem [l] * P.elem w := by
   rw [← elem_append]; rfl
 
 theorem elem_invWord (P : Pres) (w : List ℕ) : P.elem (invWord w) = (P.elem w)⁻¹ := by
-  simp [elem]
+  simp only [elem, evalWord_invWord, map_inv]
 
 theorem elem_powWord (P : Pres) (w : List ℕ) (n : ℕ) : P.elem (powWord w n) = P.elem w ^ n := by
-  simp [elem]
+  simp only [elem, evalWord_powWord, map_pow]
 
 theorem elem_gen (P : Pres) {s : ℕ} (hs : s < P.gens) :
     P.elem [2 * s] = PresentedGroup.of ⟨s, hs⟩ := by
-  simp [elem, letter_two_mul hs, PresentedGroup.of]
+  simp only [elem, evalWord_cons, letter_two_mul hs, evalWord_nil, mul_one, PresentedGroup.of]
 
 theorem elem_gen_inv (P : Pres) {s : ℕ} (hs : s < P.gens) :
     P.elem [2 * s + 1] = (PresentedGroup.of ⟨s, hs⟩)⁻¹ := by
@@ -3231,7 +3246,8 @@ theorem mem_of_check {P : Pres} {D : Derivation} (hD : D.check P = true) :
     simp only [Nat.zero_add] at this
     apply Subgroup.subset_normalClosure
     refine ⟨P.rels.getD j [], ?_, by rw [this]⟩
-    simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj]
+    simp only [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj, Option.getD_some,
+        List.getElem_mem]
   exact mem_of_checkFrom P.gens D.look _ _ _ hD.2 hrel
 
 theorem mem_of_proves {P : Pres} {D : Derivation} (hD : D.check P = true) {w : List ℕ}
@@ -3302,15 +3318,15 @@ def allIdx {α : Type*} (p : ℕ → α → Bool) : ℕ → List α → Bool
 theorem allIdx_spec {α : Type*} (p : ℕ → α → Bool) :
     ∀ (i : ℕ) (L : List α), allIdx p i L = true → ∀ (j : ℕ) (h : j < L.length),
       p (i + j) L[j] = true
-  | _, [], _ => by simp
+  | _, [], _ => by simp only [List.length_nil, not_lt_zero, IsEmpty.forall_iff, implies_true]
   | i, a :: as, h => by
     simp only [allIdx, Bool.and_eq_true] at h
     intro j hj
     cases j with
-    | zero => simpa using h.1
+    | zero => simpa only [add_zero, List.getElem_cons_zero] using h.1
     | succ j =>
       have := allIdx_spec p (i + 1) as h.2 j (by simpa using hj)
-      simpa [Nat.add_assoc, Nat.add_comm 1 j] using this
+      simpa only [List.getElem_cons_succ, Nat.add_assoc, Nat.add_comm 1 j] using this
 
 namespace Pres
 
@@ -3333,13 +3349,14 @@ theorem elem_letter (l : ℕ) :
       rw [← elem_gen_inv P h]
       exact congrArg (fun m => P.elem [m]) this
   · right
-    simp [elem, evalWord, letter, h]
+    simp only [elem, evalWord, List.map_cons, letter, h, ↓reduceDIte, List.map_nil, List.prod_cons,
+        List.prod_nil, mul_one, map_one]
 
 /-- Induction over words, one letter at a time on the left. -/
 theorem elem_induction {Q : P.Group → Prop} (h1 : Q 1)
     (hl : ∀ l w, Q (P.elem w) → Q (P.elem [l] * P.elem w)) (w : List ℕ) : Q (P.elem w) := by
   induction w with
-  | nil => simpa using h1
+  | nil => simpa only [elem_nil] using h1
   | cons l w ih => rw [elem_cons]; exact hl l w ih
 
 /-- If every generator is trivial, so is every element. -/
@@ -3495,9 +3512,10 @@ theorem mem_of_testBit_orMask_aux :
 
 theorem mem_of_orMask {L : List ℕ} {n : ℕ} (h : orMask L = 2 ^ n - 1) {j : ℕ} (hj : j < n) :
     j ∈ L := by
-  have : (orMask L).testBit j = true := by rw [h]; simpa using hj
+  have : (orMask L).testBit j = true := by rw [h]; simpa only [Nat.testBit_two_pow_sub_one,
+      decide_eq_true_eq] using hj
   rcases mem_of_testBit_orMask_aux L 0 j this with h | h
-  · simp at h
+  · simp only [Nat.zero_testBit, Bool.false_eq_true] at h
   · exact h
 
 /-- A coset table for the trivial subgroup: words `reps` (the first empty) and for each word and
@@ -3538,8 +3556,11 @@ theorem rowsCheck_spec {P : Pres} {D : Derivation} (hD : D.check P = true)
       rowsCheck P D reps ws rows = true → ∀ i (hi : i < ws.length) (hr : i < rows.length)
         (s : ℕ), s < P.gens → ∃ j, j < reps.length ∧ (rows[i].getD s (0, [])).1 = j ∧
           P.elem ws[i] * P.elem [2 * s] = P.elem (reps.getD j [])
-  | [], _, _ => by simp
-  | _ :: _, [], _ => by simp
+  | [], _, _ => by simp only [List.length_nil, not_lt_zero, ↓existsAndEq,
+      List.getD_eq_getElem?_getD, true_and, IsEmpty.forall_iff, implies_true]
+  | _ :: _, [], _ => by simp only [List.length_cons, Order.lt_add_one_iff, List.length_nil,
+      not_lt_zero, ↓existsAndEq, List.getD_eq_getElem?_getD, true_and, IsEmpty.forall_iff,
+      implies_true]
   | w :: ws, row :: rows, h => by
     simp only [rowsCheck, Bool.and_eq_true] at h
     intro i hi hr s hs
@@ -3554,7 +3575,7 @@ theorem rowsCheck_spec {P : Pres} {D : Derivation} (hD : D.check P = true)
       rw [show w ++ 2 * s :: invWord (reps.getD row[s].1 []) =
         (w ++ [2 * s]) ++ invWord (reps.getD row[s].1 []) by simp,
         Pres.elem_append, Pres.elem_invWord, mul_inv_eq_one, Pres.elem_append] at e
-      simpa using e
+      simpa only [List.getElem_cons_zero, List.getD_eq_getElem?_getD] using e
     | succ i =>
       exact rowsCheck_spec hD reps ws rows h.2 i (by simpa using hi) (by simpa using hr) s hs
 
@@ -3567,7 +3588,8 @@ theorem closed {P : Pres} {D : Derivation} (hD : D.check P = true) {T : CosetTab
   obtain ⟨⟨⟨_, hlen⟩, hrows⟩, hcols⟩ := hT
   have hrow := rowsCheck_spec hD T.reps T.reps T.edges hrows
   have hrep : ∀ i (hi : i < T.reps.length), T.reps.getD i [] = T.reps[i] := by
-    intro i hi; simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi]
+    intro i hi; simp only [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi,
+        Option.getD_some]
   rcases P.elem_letter l with ⟨s, hs | hs⟩ | hs
   · obtain ⟨j, hj, -, e⟩ := hrow i hi (by omega) s s.isLt
     refine ⟨j, hj, ?_⟩
@@ -3582,7 +3604,7 @@ theorem closed {P : Pres} {D : Derivation} (hD : D.check P = true) {T : CosetTab
     rw [hrow_eq] at hj_eq
     subst hj_eq
     rw [hs, ← Pres.elem_gen P s.isLt, hrep i' (by omega), ← e]
-    simp [mul_assoc]
+    simp only [mul_assoc, mul_inv_cancel, mul_one]
   · exact ⟨i, hi, by rw [hs, mul_one]⟩
 
 /-- Every element of the group is represented. -/
@@ -3593,12 +3615,15 @@ theorem exists_rep {P : Pres} {D : Derivation} (hD : D.check P = true) {T : Cose
     simp only [check, Bool.and_eq_true] at hT; exact hT.1.1.1
   have hpos : 0 < T.reps.length := by
     cases h : T.reps with
-    | nil => rw [h] at h0; simp at h0
-    | cons _ _ => simp
+    | nil => rw [h] at h0; simp only [List.headD_eq_head?_getD, List.head?_nil, Option.getD_none,
+        List.isEmpty_cons, Bool.false_eq_true] at h0
+    | cons _ _ => simp only [List.length_cons, lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le]
   have hr0 : T.reps.getD 0 [] = [] := by
     cases h : T.reps with
     | nil => rfl
-    | cons a _ => rw [h] at h0; simpa using h0
+    | cons a _ => rw [h] at h0; simpa only [List.getD_eq_getElem?_getD, List.length_cons,
+        lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le, getElem?_pos, List.getElem_cons_zero,
+        Option.getD_some, List.headD_eq_head?_getD, List.head?_cons, List.isEmpty_iff] using h0
   have key : ∀ w i, i < T.reps.length →
       ∃ j < T.reps.length, P.elem (T.reps.getD i []) * P.elem w = P.elem (T.reps.getD j []) := by
     intro w
@@ -3639,7 +3664,8 @@ theorem lift_evalWord (P Q : Pres) (imgs : List (List ℕ)) (hlen : imgs.length 
     FreeGroup.lift (fun s : Fin P.gens => Q.elem (imgs.getD s.val [])) (evalWord P.gens w) =
       Q.elem (subst imgs w) := by
   induction w with
-  | nil => simp [subst]
+  | nil => simp only [List.getD_eq_getElem?_getD, evalWord_nil, map_one, subst, cond_eq_ite,
+      Nat.beq_eq, Nat.blt_eq, List.flatMap_nil, Pres.elem_nil]
   | cons l w ih =>
     rw [evalWord_cons, map_mul, ih, show subst imgs (l :: w) = subst imgs [l] ++ subst imgs w by
       simp [subst], Pres.elem_append]
@@ -3648,10 +3674,17 @@ theorem lift_evalWord (P Q : Pres) (imgs : List (List ℕ)) (hlen : imgs.length 
     by_cases h : l / 2 < P.gens
     · have h' : l / 2 < imgs.length := by omega
       rcases Nat.mod_two_eq_zero_or_one l with h2 | h2
-      · simp [h, h2, h', FreeGroup.lift_apply_of]
-      · simp [h, h2, h', FreeGroup.lift_apply_of, Pres.elem_invWord]
+      · simp only [List.getD_eq_getElem?_getD, h, ↓reduceDIte, h2, ↓reduceIte,
+          FreeGroup.lift_apply_of, h', getElem?_pos, Option.getD_some, cond_eq_ite, Nat.beq_eq,
+          Nat.blt_eq, List.flatMap_cons, List.flatMap_nil, List.append_nil]
+      · simp only [List.getD_eq_getElem?_getD, h, ↓reduceDIte, h2, one_ne_zero, ↓reduceIte,
+          map_inv, FreeGroup.lift_apply_of, h', getElem?_pos, Option.getD_some, cond_eq_ite,
+          Nat.beq_eq, Nat.blt_eq, List.flatMap_cons, List.flatMap_nil, List.append_nil,
+          Pres.elem_invWord]
     · have h' : ¬ l / 2 < imgs.length := by omega
-      simp [h, h']
+      simp only [List.getD_eq_getElem?_getD, h, ↓reduceDIte, map_one, cond_eq_ite, Nat.beq_eq,
+          Nat.blt_eq, List.flatMap_cons, h', ↓reduceIte, List.flatMap_nil, List.append_nil,
+          Pres.elem_nil]
 
 /-- The homomorphism determined by images of the generators of `P` as words of `Q`, given that
 the images of the relators of `P` are trivial. -/

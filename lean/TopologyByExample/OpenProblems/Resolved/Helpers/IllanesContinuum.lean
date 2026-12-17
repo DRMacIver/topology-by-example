@@ -174,7 +174,7 @@ theorem not_int_of_mem_Ioo {x : ℝ} (h0 : 0 < x) (h1 : x < 1) (n : ℤ) : x ≠
 /-- The norm of a real number on the circle is at most its absolute value. -/
 theorem norm_coe_le_abs (d : ℝ) : ‖(d : Circ)‖ ≤ |d| := by
   rw [UnitAddCircle.norm_eq]
-  simpa using round_le d 0
+  simpa only [Int.cast_zero, sub_zero] using round_le d 0
 
 /-- Any two points of the circle are joined by a lift of length the distance between them. -/
 theorem exists_short_lift (x y : Circ) : ∃ d : ℝ, |d| = ‖y - x‖ ∧ x + (d : Circ) = y := by
@@ -258,7 +258,7 @@ theorem add_coe_ne_of_mem {c : Circ} {y₁ y₂ t : ℝ} (h₁ : 0 < y₁) (h₂
     (ht : t ∈ Icc y₁ y₂) : c + (t : Circ) ≠ c := by
   intro h
   have h0 : ((t : ℝ) : Circ) = ((0 : ℝ) : Circ) := by
-    rw [AddCircle.coe_zero]; simpa using h
+    rw [AddCircle.coe_zero]; simpa only [QuotientAddGroup.eq_zero_iff, add_eq_left] using h
   obtain ⟨n, hn⟩ := exists_int_of_coe_eq h0
   exact not_int_of_mem_Ioo (x := t) (by linarith [ht.1]) (by linarith [ht.2]) (-n)
     (by push_cast; linarith)
@@ -301,7 +301,7 @@ theorem eq_univ_of_oneSide {A : Set Circ} {u v : Circ} (huv : u ≠ v) (hu : One
     exact huv (by simp)
   have hδc : ‖u - (u + (c : Circ))‖ ≤ c := by
     rw [sub_add_cancel_left, norm_neg]
-    simpa [abs_of_pos hcpos] using norm_coe_le_abs c
+    simpa only [abs_of_pos hcpos] using norm_coe_le_abs c
   have hδc' : ‖u - (u + (c : Circ))‖ ≤ 1 - c := by
     rw [sub_add_cancel_left, norm_neg]
     have : ((c : ℝ) : Circ) = ((c - 1 : ℝ) : Circ) := by
@@ -655,7 +655,7 @@ theorem X_cases (x : X) : (∃ θ, x.val = σE θ) ∨ ∃ n s, 0 ≤ s ∧ x.va
 
 /-- For `s ≥ 0`, `PX n s` is the point `P n s` of `E`. -/
 theorem PX_val (n : ℕ) {s : ℝ} (hs : 0 ≤ s) : (PX n s).val = P n s := by
-  simp [PX, max_eq_left hs]
+  simp only [PX, max_eq_left hs]
 
 /-- Membership in the `n`-th ray, in terms of the parametrization in `E`. -/
 theorem mem_RX_iff {n : ℕ} {x : X} : x ∈ RX n ↔ ∃ s, 0 ≤ s ∧ x.val = P n s := by
@@ -668,7 +668,7 @@ theorem mem_RX_iff {n : ℕ} {x : X} : x ∈ RX n ↔ ∃ s, 0 ≤ s ∧ x.val =
 /-- Every point of `XSet` has nonnegative height, and third coordinate at most its height. -/
 theorem XSet_subset : XSet ⊆ {q : E | 0 ≤ q.2.1 ∧ |q.2.2| ≤ q.2.1} := by
   rintro q (⟨θ, rfl⟩ | hq)
-  · simp [σE]
+  · simp only [σE, mem_ofPred_eq, Std.le_refl, abs_zero, and_self]
   · obtain ⟨n, s, hs, rfl⟩ := mem_iUnion.1 hq
     have h := hgt_pos n (s := s) hs
     simp only [P, mem_ofPred_eq]
@@ -730,7 +730,7 @@ theorem isCompact_XSet : IsCompact XSet :=
     obtain ⟨h0, h1⟩ := XSet_subset hq
     have h2 : q.2.1 ≤ 1 := by
       rcases hq with ⟨θ, rfl⟩ | hq
-      · simp [σE]
+      · simp only [σE, zero_le_one]
       · obtain ⟨n, s, hs, rfl⟩ := mem_iUnion.1 hq
         have hs : 0 ≤ s := hs
         exact (hgt_le n hs).trans (by
@@ -755,7 +755,8 @@ theorem continuous_θX : Continuous θX := continuous_fst.comp continuous_subtyp
 
 /-- The distance between two points of `S` is their angular distance. -/
 theorem dist_σ (a b : Circ) : dist (σ a) (σ b) = ‖a - b‖ := by
-  simp [σ, σE, Subtype.dist_eq, dist_eq_norm]
+  simp only [σ, σE, Subtype.dist_eq, dist_eq_norm, Prod.mk_sub_mk, sub_self, Prod.norm_mk,
+      norm_zero, norm_nonneg, sup_of_le_left]
 
 /-- The distance from a point of the circle to any point is at least the angular distance. -/
 theorem norm_sub_θX_le_dist (a : Circ) (x : X) : ‖a - θX x‖ ≤ dist (σ a) x := by
@@ -799,7 +800,7 @@ theorem continuous_PX (n : ℕ) : Continuous (PX n) := (continuous_P_max n).subt
 
 /-- The angle of the point of the `n`-th ray at parameter `s`. -/
 theorem θX_PX (n : ℕ) {s : ℝ} (hs : 0 ≤ s) : θX (PX n s) = z n + ((tri s : ℝ) : Circ) := by
-  simp [θX, PX_val n hs, P]
+  simp only [θX, PX_val n hs, P]
 
 /-- The distance from a point of a ray to a point of the circle. -/
 theorem dist_PX_σ (n : ℕ) {s : ℝ} (hs : 0 ≤ s) (θ : Circ) :
@@ -885,7 +886,8 @@ theorem RX_eq (n : ℕ) : RX n = {x : X | |x.val.2.2 - x.val.2.1 / ((n : ℝ) + 
     positivity
   · intro hx
     rcases X_cases x with ⟨θ, hθ⟩ | ⟨m, s, hs, hx'⟩
-    · simp [hθ, σE] at hx
+    · simp only [hθ, σE, zero_div, sub_self, abs_zero, one_div, mul_inv_rev, zero_mul,
+        lt_self_iff_false] at hx
     · rcases eq_or_ne m n with rfl | hmn
       · exact mem_RX_iff.2 ⟨s, hs, hx'⟩
       · exfalso
@@ -1085,7 +1087,7 @@ theorem norm_coe_le_abs_sub_int (r : ℝ) (m : ℤ) : ‖(r : Circ)‖ ≤ |r - 
 theorem abs_lt_of_norm_coe_lt {r ε : ℝ} (h : ‖(r : Circ)‖ < ε) (hr : |r| < 1 - ε) : |r| < ε := by
   rw [UnitAddCircle.norm_eq] at h
   by_cases h0 : round r = 0
-  · simpa [h0] using h
+  · simpa only [h0, Int.cast_zero, sub_zero] using h
   · have h1 : (1 : ℝ) ≤ |((round r : ℤ) : ℝ)| := by
       exact_mod_cast Int.one_le_abs h0
     have := abs_sub_abs_le_abs_sub ((round r : ℤ) : ℝ) r
@@ -1166,7 +1168,7 @@ theorem chart_bounds (N : ℕ) (c₀ : Circ) {e : ℝ} {a b : ℝ} (hab : a ≤ 
       simp only [Y, mul_sub, AddCircle.coe_add, AddCircle.coe_sub, hy']; abel
     rw [this]; exact hz t ht
   have hb : b ∈ Icc a b := ⟨hab, le_rfl⟩
-  have hYb : Y b = y := by simp [Y]
+  have hYb : Y b = y := by simp only [sub_self, mul_zero, add_zero, Y]
   intro t ht
   have hsub : uIcc t b ⊆ Icc a b := uIcc_subset_Icc ht hb
   have hval : ∀ v : ℤ, (v : ℝ) ∈ uIcc (Y t) (Y b) → False := by
@@ -1296,7 +1298,7 @@ theorem approx (n : ℕ) {y₁ y₂ : ℝ} (h₀ : 0 ≤ y₁) (h₁₂ : y₁ �
     have hs : (0 : ℝ) ≤ 2 * k + y := by positivity
     have htri : tri (2 * k + y) = y := by
       have := tri_even (k : ℤ) hy0 (hy₂.trans h₂)
-      simpa using this
+      simpa only [Int.cast_natCast] using this
     rw [dist_PX_σ n hs, htri, sub_self, norm_zero, max_eq_right (hgt_pos n hs).le]
     refine lt_of_le_of_lt (hgt_le n hs) ?_
     rw [div_lt_iff₀ (by positivity)]
@@ -1312,7 +1314,7 @@ theorem approx (n : ℕ) {y₁ y₂ : ℝ} (h₀ : 0 ≤ y₁) (h₁₂ : y₁ �
     refine ⟨σ (z n + ((t - 2 * k : ℝ) : Circ)), ⟨_, ⟨t - 2 * k, ⟨by linarith, by linarith⟩, rfl⟩,
       rfl⟩, ?_⟩
     have := key (t - 2 * k) ⟨by linarith, by linarith⟩
-    simpa using this
+    simpa only [QuotientAddGroup.mk_sub, gt_iff_lt, add_sub_cancel] using this
   · rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
     rw [mem_thickening_iff]
     exact ⟨_, ⟨2 * k + y, ⟨by linarith [hy.1], by linarith [hy.2]⟩, rfl⟩,
@@ -1740,7 +1742,7 @@ theorem mem_of_mapClusterPt {α : Type*} [TopologicalSpace α] {s : Set α} (hs 
 
 /-- The map `σ` is injective. -/
 theorem σ_injective : Function.Injective σ := fun a b h => by
-  simpa using congrArg θX h
+  simpa only [θX_σ] using congrArg θX h
 
 /-- A nonempty compact set inside the circle and containing it is the circle. -/
 theorem eq_Snc_of_subset {K : NonemptyCompacts X} (h₁ : (K : Set X) ⊆ SX) (h₂ : SX ⊆ K) :
@@ -1825,7 +1827,7 @@ theorem tendsto_J : Tendsto J atTop (𝓝 Snc) := by
     refine (tendsto_one_div_add_atTop_nhds_zero_nat.comp (tendsto_add_atTop_nat 2)).const_mul 2
       |>.congr fun j => ?_
     simp only [Function.comp, Nat.cast_add]; norm_num; ring
-  simpa [div_eq_mul_inv] using this
+  simpa only [div_eq_mul_inv, one_mul, mul_zero] using this
 
 end Main
 
@@ -1909,11 +1911,11 @@ theorem exists_w (hG : IsSurj g) (q₀ : Circ) (n : ℕ) :
   have hqR : ∀ m, q m ∈ RX n := fun m =>
     ⟨_, by simp only [mem_Ici]; positivity, rfl⟩
   have hgR : ∀ m, (g (p m) : Set X) ⊆ RX n := fun m => by
-    rw [hp m]; simpa using hqR m
+    rw [hp m]; simpa only [NonemptyCompacts.coe_singleton, singleton_subset_iff] using hqR m
   have hpS : ∀ m, ¬ (g (p m) : Set X) ⊆ SX := fun m h => by
     rw [hp m] at h
     exact Set.disjoint_left.1 (disjoint_RX_SX n) (hqR m) (h (by simp))
-  have hgw : (g w : Set X) = {σ q₀} := by rw [hw]; simp
+  have hgw : (g w : Set X) = {σ q₀} := by rw [hw]; simp only [NonemptyCompacts.coe_singleton]
   have hc : σ (q₀ + ((1 / 2 : ℝ) : Circ)) ∉ (g w : Set X) := by
     rw [hgw]; exact σ_add_half_ne q₀
   obtain ⟨hwS, δ, hδ, hδ'⟩ :=
@@ -1955,7 +1957,7 @@ theorem exists_w (hG : IsSurj g) (q₀ : Circ) (n : ℕ) :
     have h1 : ε ≤ ‖a‖ := by
       by_contra h
       exact hball (mem_ball.2 (by rw [dist_zero_right]; exact not_le.1 h)) ha
-    have h2 : ‖z N₀‖ < ε / 2 := by simpa using hN₁ N₀ hN
+    have h2 : ‖z N₀‖ < ε / 2 := by simpa only [dist_zero_right] using hN₁ N₀ hN
     have := norm_sub_norm_le a (z N₀)
     linarith
 
@@ -2109,9 +2111,9 @@ theorem no_surjection : ¬ ∃ g : X → NonemptyCompacts X, IsSurj g := by
     have hσn : σ (κ + (tn : Circ)) = w n := by rw [htn', σ_θX (hwS n)]
     have hσr : σ (κ + (tr : Circ)) = w r := by rw [htr', σ_θX (hwS r)]
     have hbn : (g (σ (κ + (tn : Circ))) : Set X) ⊆ SX := by
-      rw [hσn, hw n]; simp [SX]
+      rw [hσn, hw n]; simp only [SX, singleton_subset_iff, mem_range, exists_apply_eq_apply]
     have hbr : (g (σ (κ + (tr : Circ))) : Set X) ⊆ SX := by
-      rw [hσr, hw r]; simp [SX]
+      rw [hσr, hw r]; simp only [SX, singleton_subset_iff, mem_range, exists_apply_eq_apply]
     have han : Acc g n (σ (κ + (tn : Circ))) (ζ n) := by rw [hσn]; exact hacc n
     have har : Acc g r (σ (κ + (tr : Circ))) (ζ r) := by rw [hσr]; exact hacc r
     rcases hside with ⟨hsn, hsr⟩ | ⟨hsn, hsr⟩

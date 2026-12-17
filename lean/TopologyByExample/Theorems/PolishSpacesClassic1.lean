@@ -347,7 +347,7 @@ private theorem onePoint_real_dimAtMostOne : DimAtMostOneSpace (OnePoint ℝ) :=
     rcases hx with hxW | hxJ
     · by_cases h : i = i₀
       · subst h; exact hW₀sub (by simpa using hxW)
-      · simp [h] at hxW
+      · simp only [h, ↓reduceIte, mem_empty_iff_false] at hxW
     · obtain ⟨k, rfl, t, ht, rfl⟩ := by simpa only [mem_iUnion, exists_prop] using hxJ
       exact hc k ht
   · ext x
@@ -373,7 +373,7 @@ private theorem onePoint_real_dimAtMostOne : DimAtMostOneSpace (OnePoint ℝ) :=
         rcases hi with hW | hJ
         · by_cases h : i = i₀
           · exact h
-          · simp [h] at hW
+          · simp only [h, ↓reduceIte, mem_empty_iff_false] at hW
         · obtain ⟨_, _, _, _, hEq⟩ := by simpa only [mem_iUnion, exists_prop] using hJ
           exact (OnePoint.coe_ne_infty _ hEq).elim
       exact (ncard_le_ncard hsub (toFinite _)).trans (by simp)
@@ -388,7 +388,7 @@ private theorem onePoint_real_dimAtMostOne : DimAtMostOneSpace (OnePoint ℝ) :=
             rcases hi with hW | hJ
             · by_cases h : i = i₀
               · exact Or.inl h
-              · simp [h] at hW
+              · simp only [h, ↓reduceIte, mem_empty_iff_false] at hW
             · obtain ⟨k, rfl, u, hu, hEq⟩ := by simpa only [mem_iUnion, exists_prop] using hJ
               have hut : u = t := OnePoint.coe_injective hEq
               subst hut
@@ -406,7 +406,7 @@ private theorem onePoint_real_dimAtMostOne : DimAtMostOneSpace (OnePoint ℝ) :=
             rcases hi with hW | hJ
             · by_cases h : i = i₀
               · exact Or.inl h
-              · simp [h] at hW
+              · simp only [h, ↓reduceIte, mem_empty_iff_false] at hW
             · obtain ⟨k, rfl, u, hu, hEq⟩ := by simpa only [mem_iUnion, exists_prop] using hJ
               have hut : u = t := OnePoint.coe_injective hEq
               subst hut
@@ -426,7 +426,7 @@ private theorem onePoint_real_dimAtMostOne : DimAtMostOneSpace (OnePoint ℝ) :=
           rcases hi with hW | hJ
           · by_cases h : i = i₀
             · subst h; exact (htW (by simpa using hW)).elim
-            · simp [h] at hW
+            · simp only [h, ↓reduceIte, mem_empty_iff_false] at hW
           · obtain ⟨k, rfl, u, hu, hEq⟩ := by simpa only [mem_iUnion, exists_prop] using hJ
             exact ⟨k, OnePoint.coe_injective hEq ▸ hu, rfl⟩
         exact (ncard_le_ncard hsubV (toFinite _)).trans ((ncard_image_le (toFinite _)).trans
@@ -498,8 +498,10 @@ theorem circle_countableDenseHomogeneous : CountableDenseHomogeneousSpace Circle
   let q₀ : Circle := e₀ ∞
   let e₁ : OnePoint ℝ ≃ₜ Circle := e₀.trans (Homeomorph.mulLeft (p₁ * q₀⁻¹))
   let e₂ : OnePoint ℝ ≃ₜ Circle := e₀.trans (Homeomorph.mulLeft (p₂ * q₀⁻¹))
-  have he₁_inf : e₁ ∞ = p₁ := by simp [e₁, q₀]
-  have he₂_inf : e₂ ∞ = p₂ := by simp [e₂, q₀]
+  have he₁_inf : e₁ ∞ = p₁ := by simp only [Homeomorph.trans_apply, Homeomorph.coe_mulLeft,
+      inv_mul_cancel_right, e₁, q₀]
+  have he₂_inf : e₂ ∞ = p₂ := by simp only [Homeomorph.trans_apply, Homeomorph.coe_mulLeft,
+      inv_mul_cancel_right, e₂, q₀]
   let f₁ : ℝ → Circle := fun r ↦ e₁ r
   let f₂ : ℝ → Circle := fun r ↦ e₂ r
   have hf₁_open : Topology.IsOpenEmbedding f₁ :=
@@ -539,16 +541,17 @@ theorem circle_countableDenseHomogeneous : CountableDenseHomogeneousSpace Circle
         rw [← hw', e₁.apply_symm_apply]
         exact hw
       have hhrE₂ : h r ∈ E₂ := hh ▸ ⟨r, hrE₁, rfl⟩
-      simpa [E₂, f₂] using hhrE₂
+      simpa only [Homeomorph.onePointCongr_apply, OnePoint.map_some, mem_preimage, E₂,
+          f₂] using hhrE₂
   · intro hz
     cases hz' : e₂.symm z using OnePoint.rec with
     | infty =>
       refine ⟨p₁, hp₁, ?_⟩
       have hzeq : z = p₂ := by
         have := congrArg e₂ hz'
-        simpa [he₂_inf] using this
+        simpa only [Homeomorph.apply_symm_apply, he₂_inf] using this
       rw [← he₁_inf, e₁.symm_apply_apply]
-      simpa [he₂_inf] using hzeq.symm
+      simpa only [Homeomorph.onePointCongr_apply, OnePoint.map_infty, he₂_inf] using hzeq.symm
     | coe s =>
       have hsE₂ : s ∈ E₂ := by
         change e₂ s ∈ D₂
@@ -559,7 +562,8 @@ theorem circle_countableDenseHomogeneous : CountableDenseHomogeneousSpace Circle
       refine ⟨e₁ r, hrE₁, ?_⟩
       rw [e₁.symm_apply_apply]
       have := congrArg e₂ hz'
-      simpa using this.symm
+      simpa only [Homeomorph.onePointCongr_apply, OnePoint.map_some,
+          Homeomorph.apply_symm_apply] using this.symm
 
 /-! ### 2. The Torus (`Circle × Circle`) -/
 
@@ -581,7 +585,7 @@ private theorem circle_not_countable : ¬(univ : Set Circle).Countable := by
   obtain ⟨e⟩ := Circle.nonempty_onePoint_real_homeomorph
   have hR : (univ : Set ℝ).Countable := by
     have hpre := hc.preimage (e.injective.comp OnePoint.coe_injective)
-    simpa [preimage_univ] using hpre
+    simpa only [preimage_univ] using hpre
   exact RealLine.not_countable hR
 
 /-- The torus has no countable dispersion set. -/
@@ -853,7 +857,7 @@ private theorem realLinePlusPoint_not_homeomorph_orderTopology {X : Type*} [Topo
     change a * x₁ + b * x₂ < a * y₁ + b * y₂
     by_cases ha0 : a = 0
     · have hb1 : b = 1 := by linarith
-      rw [ha0, hb1]; simpa using h2'
+      rw [ha0, hb1]; simpa only [zero_mul, one_mul, zero_add, gt_iff_lt] using h2'
     · have hapos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
       nlinarith
   have hΔconn : IsPreconnected Δ := hΔconv.isPreconnected
@@ -1034,7 +1038,7 @@ theorem realLineTimesNat_linearlyOrderable :
   let φ : ℝ × ℕ → ℕ ×ₗ ℝ := fun p ↦ toLex (p.2, p.1)
   have hφ : Injective φ := fun ⟨x₁, n₁⟩ ⟨x₂, n₂⟩ h ↦ by
     have h' : (n₁, x₁) = (n₂, x₂) := by
-      simpa [φ] using congrArg ofLex h
+      simpa only [Prod.mk.injEq, ofLex_toLex, φ] using congrArg ofLex h
     exact Prod.ext (congrArg Prod.snd h') (congrArg Prod.fst h')
   refine linearlyOrderable_of_inj φ hφ ?_ ?_
   · intro q
@@ -1059,8 +1063,10 @@ theorem realLineTimesNat_linearlyOrderable :
     obtain ⟨A, B, hAo, _, hxA, hnB, hAB⟩ := isOpen_prod_iff.1 hUo x n hxn
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hAo x hxA
     refine Or.inl ⟨(x - ε, n), (x + ε, n), ?_, ?_, ?_⟩
-    · simp [φ, Prod.Lex.lt_iff, hε]
-    · simp [φ, Prod.Lex.lt_iff, hε]
+    · simp only [Prod.Lex.lt_iff, ofLex_toLex, lt_self_iff_false, sub_lt_self_iff, hε, and_self,
+        or_true, φ]
+    · simp only [Prod.Lex.lt_iff, ofLex_toLex, lt_self_iff_false, lt_add_iff_pos_right, hε,
+        and_self, or_true, φ]
     · rintro ⟨y, k⟩ h1 h2
       simp only [φ, Prod.Lex.lt_iff, ofLex_toLex] at h1 h2
       have hkn : k = n := by
@@ -1202,8 +1208,8 @@ theorem realLineTimesNat_countableDenseHomogeneous :
   let H : ℝ × ℕ ≃ₜ ℝ × ℕ :=
     { toFun := fun p ↦ (h p.2 p.1, p.2)
       invFun := fun p ↦ ((h p.2).symm p.1, p.2)
-      left_inv := fun ⟨x, n⟩ ↦ by simp
-      right_inv := fun ⟨x, n⟩ ↦ by simp
+      left_inv := fun ⟨x, n⟩ ↦ by simp only [Homeomorph.symm_apply_apply]
+      right_inv := fun ⟨x, n⟩ ↦ by simp only [Homeomorph.apply_symm_apply]
       continuous_toFun := by
         rw [continuous_iff_continuousAt]
         intro ⟨x, n⟩
@@ -1212,7 +1218,7 @@ theorem realLineTimesNat_countableDenseHomogeneous :
           filter_upwards [(isOpen_univ.prod (isOpen_discrete {n})).mem_nhds ⟨trivial, rfl⟩]
             with p hp
           have hpn : p.2 = n := hp.2
-          simp [hpn]
+          simp only [hpn]
         exact (((h n).continuous.comp continuous_fst).prodMk continuous_const).continuousAt.congr
           heq.symm
       continuous_invFun := by
@@ -1223,7 +1229,7 @@ theorem realLineTimesNat_countableDenseHomogeneous :
           filter_upwards [(isOpen_univ.prod (isOpen_discrete {n})).mem_nhds ⟨trivial, rfl⟩]
             with p hp
           have hpn : p.2 = n := hp.2
-          simp [hpn]
+          simp only [hpn]
         exact (((h n).symm.continuous.comp continuous_fst).prodMk
           continuous_const).continuousAt.congr heq.symm }
   refine ⟨H, ?_⟩
@@ -1259,16 +1265,24 @@ theorem puncturedOpenInterval_linearlyOrderable :
         have heq : φ ⁻¹' Ioi (φ (Sum.inl a)) = (Sum.inl '' Ioi a) ∪ range Sum.inr := by
           ext z
           cases z with
-          | inl x => simp [φ, Prod.Lex.lt_iff]
-          | inr y => simp [φ, Prod.Lex.lt_iff]
+          | inl x => simp only [mem_preimage, mem_Ioi, Prod.Lex.lt_iff, ofLex_toLex,
+              lt_self_iff_false, true_and, false_or, mem_union, mem_image, Sum.inl.injEq,
+              exists_eq_right, mem_range, reduceCtorEq, exists_const, or_false, φ]
+          | inr y => simp only [mem_preimage, mem_Ioi, Prod.Lex.lt_iff, ofLex_toLex,
+              Bool.false_lt_true, Bool.false_eq_true, false_and, or_false, mem_union, mem_image,
+              reduceCtorEq, and_false, exists_const, mem_range, Sum.inr.injEq, exists_eq, or_true,
+              φ]
         rw [heq]
         exact (Topology.IsOpenEmbedding.inl.isOpenMap _ isOpen_Ioi).union isOpen_range_inr
       | inr b =>
         have heq : φ ⁻¹' Ioi (φ (Sum.inr b)) = Sum.inr '' Ioi b := by
           ext z
           cases z with
-          | inl x => simp [φ, Prod.Lex.lt_iff]
-          | inr y => simp [φ, Prod.Lex.lt_iff]
+          | inl x => simp only [mem_preimage, mem_Ioi, Prod.Lex.lt_iff, ofLex_toLex,
+              Bool.true_eq_false, false_and, or_false, mem_image, reduceCtorEq, and_false,
+              exists_const, iff_false, not_lt, Bool.le_true, φ]
+          | inr y => simp only [mem_preimage, mem_Ioi, Prod.Lex.lt_iff, ofLex_toLex,
+              lt_self_iff_false, true_and, false_or, mem_image, Sum.inr.injEq, exists_eq_right, φ]
         rw [heq]
         exact Topology.IsOpenEmbedding.inr.isOpenMap _ isOpen_Ioi
     · cases q with
@@ -1276,16 +1290,23 @@ theorem puncturedOpenInterval_linearlyOrderable :
         have heq : φ ⁻¹' Iio (φ (Sum.inl a)) = Sum.inl '' Iio a := by
           ext z
           cases z with
-          | inl x => simp [φ, Prod.Lex.lt_iff]
-          | inr y => simp [φ, Prod.Lex.lt_iff]
+          | inl x => simp only [mem_preimage, mem_Iio, Prod.Lex.lt_iff, ofLex_toLex,
+              lt_self_iff_false, true_and, false_or, mem_image, Sum.inl.injEq, exists_eq_right, φ]
+          | inr y => simp only [mem_preimage, mem_Iio, Prod.Lex.lt_iff, ofLex_toLex,
+              Bool.true_eq_false, false_and, or_false, mem_image, reduceCtorEq, and_false,
+              exists_const, iff_false, not_lt, Bool.le_true, φ]
         rw [heq]
         exact Topology.IsOpenEmbedding.inl.isOpenMap _ isOpen_Iio
       | inr b =>
         have heq : φ ⁻¹' Iio (φ (Sum.inr b)) = range Sum.inl ∪ (Sum.inr '' Iio b) := by
           ext z
           cases z with
-          | inl x => simp [φ, Prod.Lex.lt_iff]
-          | inr y => simp [φ, Prod.Lex.lt_iff]
+          | inl x => simp only [mem_preimage, mem_Iio, Prod.Lex.lt_iff, ofLex_toLex,
+              Bool.false_lt_true, Bool.false_eq_true, false_and, or_false, mem_union, mem_range,
+              Sum.inl.injEq, exists_eq, mem_image, reduceCtorEq, and_false, exists_const, φ]
+          | inr y => simp only [mem_preimage, mem_Iio, Prod.Lex.lt_iff, ofLex_toLex,
+              lt_self_iff_false, true_and, false_or, mem_union, mem_range, reduceCtorEq,
+              exists_const, mem_image, Sum.inr.injEq, exists_eq_right, φ]
         rw [heq]
         exact isOpen_range_inl.union (Topology.IsOpenEmbedding.inr.isOpenMap _ isOpen_Iio)
   · intro U hUo z hzU
@@ -1330,14 +1351,14 @@ theorem puncturedOpenInterval_admitsTopologicalGroupStructure :
             filter_upwards [((isOpen_discrete {false}).prod isOpen_univ).mem_nhds ⟨rfl, trivial⟩]
               with p hp
             have hpb : p.1 = false := hp.1
-            simp [hpb]
+            simp only [hpb, Bool.false_eq_true, ↓reduceIte]
           exact (continuous_inl.comp continuous_snd).continuousAt.congr heq.symm
         · have heq : (fun p : Bool × ℝ ↦ if p.1 then Sum.inr p.2 else Sum.inl p.2) =ᶠ[𝓝 (true, x)]
               (fun p : Bool × ℝ ↦ Sum.inr p.2) := by
             filter_upwards [((isOpen_discrete {true}).prod isOpen_univ).mem_nhds ⟨rfl, trivial⟩]
               with p hp
             have hpb : p.1 = true := hp.1
-            simp [hpb]
+            simp only [hpb, ↓reduceIte]
           exact (continuous_inr.comp continuous_snd).continuousAt.congr heq.symm
       continuous_invFun := continuous_sum_dom.2
         ⟨continuous_const.prodMk continuous_id, continuous_const.prodMk continuous_id⟩ }
@@ -1436,16 +1457,25 @@ theorem reciprocalSeqAndInterval_linearlyOrderable :
         have heq : φ ⁻¹' Ioi (φ (Sum.inr t)) = (Sum.inr '' Ioi t) ∪ range Sum.inl := by
           ext z
           cases z with
-          | inl n => simp [φ, Prod.Lex.lt_iff]
-          | inr u => simp [φ, Prod.Lex.lt_iff]
+          | inl n => simp only [mem_preimage, mem_Ioi, Prod.Lex.lt_iff, ofLex_toLex,
+              Bool.false_lt_true, Bool.false_eq_true, false_and, or_false, mem_union, mem_image,
+              reduceCtorEq, and_false, exists_const, mem_range, Sum.inl.injEq, exists_eq, or_true,
+              φ]
+          | inr u => simp only [mem_preimage, mem_Ioi, Prod.Lex.lt_iff, ofLex_toLex,
+              lt_self_iff_false, Subtype.coe_lt_coe, true_and, false_or, mem_union, mem_image,
+              Sum.inr.injEq, exists_eq_right, mem_range, reduceCtorEq, exists_const, or_false, φ]
         rw [heq]
         exact (Topology.IsOpenEmbedding.inr.isOpenMap _ isOpen_Ioi).union isOpen_range_inl
       | inl n =>
         have heq : φ ⁻¹' Ioi (φ (Sum.inl n)) = Sum.inl '' Ioi n := by
           ext z
           cases z with
-          | inl m => simp [φ, Prod.Lex.lt_iff]
-          | inr u => simp [φ, Prod.Lex.lt_iff]
+          | inl m => simp only [mem_preimage, mem_Ioi, Prod.Lex.lt_iff, ofLex_toLex,
+              lt_self_iff_false, Nat.cast_lt, true_and, false_or, mem_image, Sum.inl.injEq,
+              exists_eq_right, φ]
+          | inr u => simp only [mem_preimage, mem_Ioi, Prod.Lex.lt_iff, ofLex_toLex,
+              Bool.true_eq_false, false_and, or_false, mem_image, reduceCtorEq, and_false,
+              exists_const, iff_false, not_lt, Bool.le_true, φ]
         rw [heq]
         exact Topology.IsOpenEmbedding.inl.isOpenMap _ (isOpen_discrete _)
     · cases q with
@@ -1453,16 +1483,24 @@ theorem reciprocalSeqAndInterval_linearlyOrderable :
         have heq : φ ⁻¹' Iio (φ (Sum.inr t)) = Sum.inr '' Iio t := by
           ext z
           cases z with
-          | inl n => simp [φ, Prod.Lex.lt_iff]
-          | inr u => simp [φ, Prod.Lex.lt_iff]
+          | inl n => simp only [mem_preimage, mem_Iio, Prod.Lex.lt_iff, ofLex_toLex,
+              Bool.true_eq_false, false_and, or_false, mem_image, reduceCtorEq, and_false,
+              exists_const, iff_false, not_lt, Bool.le_true, φ]
+          | inr u => simp only [mem_preimage, mem_Iio, Prod.Lex.lt_iff, ofLex_toLex,
+              lt_self_iff_false, Subtype.coe_lt_coe, true_and, false_or, mem_image, Sum.inr.injEq,
+              exists_eq_right, φ]
         rw [heq]
         exact Topology.IsOpenEmbedding.inr.isOpenMap _ isOpen_Iio
       | inl n =>
         have heq : φ ⁻¹' Iio (φ (Sum.inl n)) = range Sum.inr ∪ (Sum.inl '' Iio n) := by
           ext z
           cases z with
-          | inl m => simp [φ, Prod.Lex.lt_iff]
-          | inr u => simp [φ, Prod.Lex.lt_iff]
+          | inl m => simp only [mem_preimage, mem_Iio, Prod.Lex.lt_iff, ofLex_toLex,
+              lt_self_iff_false, Nat.cast_lt, true_and, false_or, mem_union, mem_range,
+              reduceCtorEq, exists_const, mem_image, Sum.inl.injEq, exists_eq_right, φ]
+          | inr u => simp only [mem_preimage, mem_Iio, Prod.Lex.lt_iff, ofLex_toLex,
+              Bool.false_lt_true, Bool.false_eq_true, false_and, or_false, mem_union, mem_range,
+              Sum.inr.injEq, exists_eq, mem_image, reduceCtorEq, and_false, exists_const, φ]
         rw [heq]
         exact isOpen_range_inr.union (Topology.IsOpenEmbedding.inl.isOpenMap _ (isOpen_discrete _))
   · intro U hUo z hzU
@@ -1596,7 +1634,7 @@ private theorem earring_circle0_ne_zero_isOpen :
   have hinv_cont : ContinuousAt (fun q : ℝ × ℝ ↦ (Earring.inversion q).1) p.val :=
     continuous_fst.continuousAt.comp (Earring.continuousAt_inversion hpne)
   have hinv_val : (Earring.inversion p.val).1 = 1 / 2 := by
-    simpa using Earring.inversion_fst hp0 hpne
+    simpa only [one_div, CharP.cast_eq_zero, zero_add] using Earring.inversion_fst hp0 hpne
   have hnhds : {q : ℝ × ℝ | q ≠ (0, 0)} ∩ {q : ℝ × ℝ | (Earring.inversion q).1 < 3 / 4} ∈
       𝓝 p.val :=
     inter_mem (isOpen_ne.mem_nhds hpne)
@@ -1649,7 +1687,7 @@ private def earringRetract : C(HawaiianEarring, Circle) :=
         intro p hp
         simp only [B, mem_compl_iff, mem_ofPred_eq, not_and_or, not_not] at hp
         rcases hp with hnot | hp0
-        · simp [earringRetractFun, hnot]
+        · simp only [earringRetractFun, hnot, ↓reduceDIte]
         · exact earringRetract_eq_neg_one_of_zero hp0
       exact continuousOn_const.congr hconst
     have hcontU : ContinuousOn earringRetractFun (A ∪ B) :=
@@ -1894,7 +1932,7 @@ private theorem unitInterval_not_countable : ¬(univ : Set I).Countable := by
     rw [← hinveq x₁, ← hinveq x₂, hq]
   have hR : (univ : Set ℝ).Countable := by
     have hpre := hc.preimage hf
-    simpa [preimage_univ] using hpre
+    simpa only [preimage_univ] using hpre
   exact RealLine.not_countable hR
 
 /-- The Hilbert cube `ℕ → unitInterval` has no countable dispersion set. -/
@@ -1909,7 +1947,7 @@ theorem hilbertCube_not_hasCountableDispersionSet : ¬HasCountableDispersionSet 
   let γ : I → (ℕ → I) := fun t n ↦ if n = 0 then a else t
   have hγ_cont : Continuous γ := continuous_pi fun n ↦ by
     by_cases hn : n = 0
-    · simpa [γ, hn] using continuous_const
+    · simpa only [hn, ↓reduceIte, γ] using continuous_const
     · simp only [γ, hn, ↓reduceIte]
       exact continuous_id
   have hsub : range γ ⊆ Dᶜ := by
@@ -1918,7 +1956,7 @@ theorem hilbertCube_not_hasCountableDispersionSet : ¬HasCountableDispersionSet 
   have hconn : IsPreconnected (range γ) := isPreconnected_range hγ_cont
   have h01 : γ 0 = γ 1 := hDtd (range γ) hsub hconn ⟨0, rfl⟩ ⟨1, rfl⟩
   have := congrFun h01 1
-  simp [γ] at this
+  simp only [one_ne_zero, ↓reduceIte, zero_ne_one, γ] at this
 
 /-- The Hilbert cube `ℕ → unitInterval` does not embed into `ℝ`. -/
 theorem hilbertCube_not_embeddableInRealLine : ¬EmbeddableInRealLine (ℕ → I) := fun _ ↦
@@ -1930,14 +1968,15 @@ theorem hilbertCube_not_rigid : ¬RigidSpace (ℕ → I) := by
   let sw : (ℕ → I) ≃ₜ (ℕ → I) :=
     { toFun := fun f n ↦ f (Equiv.swap 0 1 n)
       invFun := fun f n ↦ f (Equiv.swap 0 1 n)
-      left_inv := fun f ↦ by ext n; simp
-      right_inv := fun f ↦ by ext n; simp
+      left_inv := fun f ↦ by ext n; simp only [Equiv.swap_apply_self]
+      right_inv := fun f ↦ by ext n; simp only [Equiv.swap_apply_self]
       continuous_toFun := continuous_pi fun n ↦ continuous_apply (Equiv.swap 0 1 n)
       continuous_invFun := continuous_pi fun n ↦ continuous_apply (Equiv.swap 0 1 n) }
   let f₀ : ℕ → I := fun n ↦ if n = 0 then 1 else 0
   have hfix : sw f₀ = f₀ := by rw [hrig sw]; rfl
   have h0 := congrFun hfix 0
-  simp [sw, f₀] at h0
+  simp only [Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, Equiv.swap_apply_left, one_ne_zero,
+      ↓reduceIte, zero_ne_one, sw, f₀] at h0
 
 /-- The real power `ℕ → ℝ` is contractible. -/
 theorem realPower_contractible : ContractibleSpace (ℕ → ℝ) := inferInstance
@@ -1979,7 +2018,7 @@ theorem realPower_not_hasCountableDispersionSet : ¬HasCountableDispersionSet (�
   let γ : ℝ → (ℕ → ℝ) := fun t n ↦ if n = 0 then a else t
   have hγ_cont : Continuous γ := continuous_pi fun n ↦ by
     by_cases hn : n = 0
-    · simpa [γ, hn] using continuous_const
+    · simpa only [hn, ↓reduceIte, γ] using continuous_const
     · simp only [γ, hn, ↓reduceIte]
       exact continuous_id
   have hsub : range γ ⊆ Dᶜ := by
@@ -1988,7 +2027,7 @@ theorem realPower_not_hasCountableDispersionSet : ¬HasCountableDispersionSet (�
   have hconn : IsPreconnected (range γ) := isPreconnected_range hγ_cont
   have h01 : γ 0 = γ 1 := hDtd (range γ) hsub hconn ⟨0, rfl⟩ ⟨1, rfl⟩
   have := congrFun h01 1
-  simp [γ] at this
+  simp only [one_ne_zero, ↓reduceIte, zero_ne_one, γ] at this
 
 /-- The real power `ℕ → ℝ` does not embed into `ℝ`. -/
 theorem realPower_not_embeddableInRealLine : ¬EmbeddableInRealLine (ℕ → ℝ) := fun _ ↦
@@ -2040,7 +2079,7 @@ private theorem solenoidFiberElem_injective : Injective solenoidFiberElem := by
       have hbj : b₁ j = b₂ j := by
         by_contra hne'
         exact Nat.find_min hex hjlt hne'
-      simp [solenoidFiberAngle, ih hjlt.le, hbj]
+      simp only [solenoidFiberAngle, ih hjlt.le, hbj]
   have hm_ang := hagree m le_rfl
   have hcoord : (solenoidFiberElem b₁).val (m + 1) = (solenoidFiberElem b₂).val (m + 1) :=
     congrArg (fun z : DyadicSolenoid.Space ↦ z.val (m + 1)) hEq
@@ -2099,7 +2138,7 @@ theorem dyadicSolenoid_not_hasCountableDispersionSet :
       apply Circle.exp_injOn_Icc (a := 0) (b := 1)
         (by linarith [Real.two_le_pi]) t₁.property t₂.property
       have h0' : Circle.exp ((t₁ : ℝ) / (2 : ℝ) ^ 0) = Circle.exp ((t₂ : ℝ) / (2 : ℝ) ^ 0) := h0
-      simpa using h0'
+      simpa only [pow_zero, div_one] using h0'
     subst ht
     exact solenoidFiberElem_injective (mul_right_cancel hEq)
   let bad : Set (ℕ → Bool) :=

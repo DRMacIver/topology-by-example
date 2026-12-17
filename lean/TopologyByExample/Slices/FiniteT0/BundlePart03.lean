@@ -204,10 +204,12 @@ theorem testBit_buildState_block {n : ℕ} (F : ℕ → ℕ) {x i : ℕ} (hi : i
       testBit_full, decide_eq_true hi, Bool.and_true]
     by_cases h : x = k
     · subst h
-      simp
+      simp only [lt_self_iff_false, decide_false, Bool.false_and, decide_true, Bool.true_and,
+          Bool.false_or, lt_add_iff_pos_right, Order.lt_one_iff]
     · by_cases h' : x < k
-      · simp [h, h', Nat.lt_succ_of_lt h']
-      · simp [h, h', show ¬x < k + 1 by omega]
+      · simp only [h', decide_true, Bool.true_and, h, decide_false, Bool.false_and, Bool.or_false,
+          Nat.lt_succ_of_lt h']
+      · simp only [h', decide_false, Bool.false_and, h, Bool.or_self, show ¬x < k + 1 by omega]
 
 theorem testBit_blk_buildState (n : ℕ) (F : ℕ → ℕ) (k x b : ℕ) :
     (blk n (buildState n F k) x).testBit b =
@@ -236,7 +238,7 @@ theorem eq_zero_of_testBit_one {j : ℕ} (h : (1 : ℕ).testBit j = true) : j = 
 
 theorem mod_eq_zero_of_testBit_ones {n p : ℕ} (h : (ones n).testBit p = true) : p % n = 0 := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
-  · simp [ones, buildState] at h
+  · simp only [ones, buildState, Nat.zero_testBit, Bool.false_eq_true] at h
   · have hb := testBit_buildState_block (n := n) (fun _ ↦ 1) (x := p / n) (Nat.mod_lt p hn) n
     rw [Nat.div_add_mod'] at hb
     unfold ones at h
@@ -268,8 +270,8 @@ theorem mul_split {n m c : ℕ} (hm : m < 2 ^ n) (hc : ∀ p, c.testBit p = true
   · conv_lhs => rw [← Nat.div_add_mod c (2 ^ n)]
     rw [Nat.add_mul, Nat.mul_assoc]
   · rcases h01 with h | h <;> rw [h]
-    · simp
-    · simpa using hm
+    · simp only [zero_mul, Order.lt_two_iff, zero_le, pow_pos]
+    · simpa only [one_mul] using hm
 
 /-- Multiplying a number whose bits are at multiples of `n` by `m < 2 ^ n` puts a copy of `m`
 in each block whose lowest bit is set. -/
@@ -355,7 +357,7 @@ theorem testBit_mulOr {n y i : ℕ} (hy : y < n) (hi : i < n) :
     ∀ (k A B acc : ℕ), (mulOr n (ones n) k A B acc).testBit (y * n + i) = true ↔
       acc.testBit (y * n + i) = true ∨
         ∃ v < 4 * k, A.testBit (y * n + v) = true ∧ B.testBit (v * n + i) = true
-  | 0, A, B, acc => by simp [mulOr]
+  | 0, A, B, acc => by simp only [mulOr, mul_zero, not_lt_zero, false_and, exists_const, or_false]
   | k + 1, A, B, acc => by
     change (mulOr n (ones n) k (A >>> 4) (B >>> (4 * n))
       (colOr4 n (ones n) A (B &&& full (4 * n)) acc)).testBit (y * n + i) = true ↔ _
@@ -509,10 +511,10 @@ def getMap : List (List ℕ) → ℕ → Option (List ℕ)
   | _ :: l, j + 1 => getMap l j
 
 theorem mem_of_getMap : ∀ {l : List (List ℕ)} {j : ℕ} {a : List ℕ}, getMap l j = some a → a ∈ l
-  | [], _, _, h => by simp [getMap] at h
+  | [], _, _, h => by simp only [getMap, reduceCtorEq] at h
   | b :: _, 0, a, h => by
     simp only [getMap, Option.some.injEq] at h
-    simp [h]
+    simp only [h, List.mem_cons, true_or]
   | _ :: l, j + 1, a, h => List.mem_cons_of_mem _ (mem_of_getMap (l := l) (j := j) h)
 
 /-- Entry `i` of a list, `0` past its end. -/
@@ -531,7 +533,7 @@ def encodeFrom (n : ℕ) : ℕ → List ℕ → ℕ
 theorem eq_of_testBit_encodeFrom {n b : ℕ} (hb : b < n) :
     ∀ (l : List ℕ) (x j : ℕ), (encodeFrom n x l).testBit (j * n + b) = true →
       x ≤ j ∧ getL l (j - x) = b
-  | [], _, _, h => by simp [encodeFrom] at h
+  | [], _, _, h => by simp only [encodeFrom, Nat.zero_testBit, Bool.false_eq_true] at h
   | a :: l, x, j, h => by
     change ((((1 <<< a) &&& full n) <<< (x * n)) ||| encodeFrom n (x + 1) l).testBit _ = true
       at h
@@ -783,7 +785,7 @@ theorem sat_strictStep (hs : P.strict = true) {S : ℕ} (hS : Sat P.n S f) :
   rw [singleBlocks, testBit_blk_buildState, decide_eq_true hx, Bool.and_true] at hb
   cases h : isSingle (blk P.n S x)
   · rw [h] at hb
-    simp at hb
+    simp only [cond_eq_ite, Bool.false_eq_true, ↓reduceIte, Nat.zero_testBit, Bool.and_false] at hb
   unfold isSingle at h
   rw [Bool.and_eq_true, Nat.beq_eq] at h
   exact eq_of_land_pred_eq_zero h.2 hw.1 (hS x hx)
@@ -809,8 +811,8 @@ theorem sat_propagate (p : ℕ → Bool) :
 /-- A checked certificate covers every admissible map in its starting state. -/
 theorem check_sound : ∀ (k S : ℕ) (tokens rest : List ℕ), P.check k S tokens = some rest →
     Sat P.n S f → ∃ g ∈ P.accepted, Sat P.n (encodeMap P.n g) f
-  | 0, _, _, _, h, _ => by simp [check] at h
-  | _ + 1, _, [], _, h, _ => by simp [check] at h
+  | 0, _, _, _, h, _ => by simp only [check, reduceCtorEq] at h
+  | _ + 1, _, [], _, h, _ => by simp only [check, reduceCtorEq] at h
   | k + 1, S, t :: rest, rest₀, h, hS => by
     have hE (p : ℕ → Bool) := sat_propagate hwf hups hf p P.fuel hS
     unfold check at h
@@ -1174,20 +1176,20 @@ theorem exists_retract_of_isBeatPointIn {s : Finset α} {x : α} (h : IsBeatPoin
       · simp only [hax, ↓reduceIte]
         exact Finset.mem_erase.2 ⟨hax, ha⟩
     · intro a ha
-      simp [(Finset.mem_erase.1 ha).1]
+      simp only [(Finset.mem_erase.1 ha).1, ↓reduceIte]
     · intro a ha b hb hab
       by_cases hax : a = x <;> by_cases hbx : b = x
-      · simp [hax, hbx]
+      · simp only [hax, ↓reduceIte, hbx, Std.le_refl]
       · subst hax
-        simpa [hbx] using hyx.le.trans hab
+        simpa only [↓reduceIte, hbx] using hyx.le.trans hab
       · subst hbx
-        simpa [hax] using hmax a ha (lt_of_le_of_ne hab hax)
-      · simpa [hax, hbx] using hab
+        simpa only [hax, ↓reduceIte] using hmax a ha (lt_of_le_of_ne hab hax)
+      · simpa only [hax, ↓reduceIte, hbx] using hab
     · intro a _
       by_cases hax : a = x
       · simp only [hax, ↓reduceIte]
         exact hyx.le
-      · simp [hax]
+      · simp only [hax, ↓reduceIte, Std.le_refl]
   · refine ⟨fun a ↦ if a = x then y else a, ?_, ?_, ?_, Or.inr ?_⟩
     · intro a ha
       by_cases hax : a = x
@@ -1196,20 +1198,20 @@ theorem exists_retract_of_isBeatPointIn {s : Finset α} {x : α} (h : IsBeatPoin
       · simp only [hax, ↓reduceIte]
         exact Finset.mem_erase.2 ⟨hax, ha⟩
     · intro a ha
-      simp [(Finset.mem_erase.1 ha).1]
+      simp only [(Finset.mem_erase.1 ha).1, ↓reduceIte]
     · intro a ha b hb hab
       by_cases hax : a = x <;> by_cases hbx : b = x
-      · simp [hax, hbx]
+      · simp only [hax, ↓reduceIte, hbx, Std.le_refl]
       · subst hax
-        simpa [hbx] using hmin b hb (lt_of_le_of_ne hab (Ne.symm hbx))
+        simpa only [↓reduceIte, hbx] using hmin b hb (lt_of_le_of_ne hab (Ne.symm hbx))
       · subst hbx
-        simpa [hax] using hab.trans hxy.le
-      · simpa [hax, hbx] using hab
+        simpa only [hax, ↓reduceIte] using hab.trans hxy.le
+      · simpa only [hax, ↓reduceIte, hbx] using hab
     · intro a _
       by_cases hax : a = x
       · simp only [hax, ↓reduceIte]
         exact hxy.le
-      · simp [hax]
+      · simp only [hax, ↓reduceIte, Std.le_refl]
 
 /-- Removing a beat point preserves the order fixed-point property. -/
 theorem orderFixedPointProperty_erase_iff {s : Finset α} {x : α} (h : IsBeatPointIn s x) :
@@ -1334,8 +1336,8 @@ theorem homotopicRel_of_le {X Y : Type*} [TopologicalSpace X] [TopologicalSpace 
       (g.continuous.comp continuous_snd)
       (fun p ↦ Topology.IsUpperSet.specializes_iff_le.2 (h p.2))
   refine ⟨⟨⟨⟨_, hcont⟩, fun x ↦ ?_, fun x ↦ ?_⟩, fun t x hx ↦ ?_⟩⟩
-  · simp [S, Set.piecewise]
-  · simp [S, Set.piecewise]
+  · simp only [Set.piecewise, Set.mem_preimage, Set.mem_singleton_iff, zero_ne_one, ↓reduceIte, S]
+  · simp only [Set.piecewise, Set.mem_preimage, Set.mem_singleton_iff, ↓reduceIte, S]
   · change S.piecewise (fun p ↦ f p.2) (fun p ↦ g p.2) (t, x) = g x
     by_cases ht : (t, x) ∈ S
     · rw [Set.piecewise_eq_of_mem _ _ _ ht]
@@ -1394,7 +1396,8 @@ theorem Dismantles.homotopicRel {s t : Finset α} (h : Dismantles s t) :
         exact Subtype.ext (hfix a ha).symm
     have h2 : (i1.comp r1).HomotopicRel (i1.comp (((finsetInclusion hsub).comp r').comp r1))
         (r1 ⁻¹' {a | (a : α) ∈ t}) := by
-      simpa using (hH'.comp_continuousMap i1).precomp r1
+      simpa only [comp_assoc, Set.preimage_ofPred_eq,
+          comp_id] using (hH'.comp_continuousMap i1).precomp r1
     refine ⟨r'.comp r1, fun a ↦ ?_, ?_⟩
     · have : r1 (finsetInclusion (hsub.trans (Finset.erase_subset x s)) a) =
           finsetInclusion hsub a := Subtype.ext (hfix a (hsub a.property))
@@ -1659,16 +1662,20 @@ theorem not_isMin_top (x : S) : ¬ IsMin (top x : Decoration P S) :=
 theorem minimalBelow_of (p : P) : minimalBelow (of p : Decoration P S) = of '' minimalBelow p := by
   ext y
   cases y with
-  | of q => simp [minimalBelow, of_injective.eq_iff]
-  | top y => simp [minimalBelow, not_isMin_top]
+  | of q => simp only [minimalBelow, mem_ofPred_eq, isMin_of, of_le_of, mem_image,
+      of_injective.eq_iff, exists_eq_right]
+  | top y => simp only [minimalBelow, mem_ofPred_eq, not_isMin_top, not_top_le_of, and_self,
+      mem_image, reduceCtorEq, and_false, exists_false]
 
 /-- The minimal points below a new point are those below the point it is attached to. -/
 theorem minimalBelow_top (x : S) :
     minimalBelow (top x : Decoration P S) = of '' minimalBelow (x : P) := by
   ext y
   cases y with
-  | of q => simp [minimalBelow, of_injective.eq_iff]
-  | top y => simp [minimalBelow, not_isMin_top]
+  | of q => simp only [minimalBelow, mem_ofPred_eq, isMin_of, of_le_top, mem_image,
+      of_injective.eq_iff, exists_eq_right]
+  | top y => simp only [minimalBelow, mem_ofPred_eq, not_isMin_top, top_le_top, false_and,
+      mem_image, reduceCtorEq, and_false, exists_false]
 
 /-- Adjoining a new point above every non-maximal point and above no maximal point satisfies the
 order test for semiregularity. -/
@@ -1901,16 +1908,20 @@ theorem minimalBelow_inl (a : α) :
     minimalBelow (inl a : α ⊕ β) = inl '' minimalBelow a := by
   ext x
   rcases x with b | b
-  · simp [minimalBelow]
-  · simp [minimalBelow, not_inr_le_inl]
+  · simp only [minimalBelow, mem_ofPred_eq, isMin_inl_iff, inl_le_inl_iff, mem_image, inl.injEq,
+      exists_eq_right]
+  · simp only [minimalBelow, mem_ofPred_eq, isMin_inr_iff, not_inr_le_inl, and_false, mem_image,
+      reduceCtorEq, exists_false]
 
 /-- The minimal points below a point of the right summand. -/
 theorem minimalBelow_inr (b : β) :
     minimalBelow (inr b : α ⊕ β) = inr '' minimalBelow b := by
   ext x
   rcases x with a | a
-  · simp [minimalBelow, not_inl_le_inr]
-  · simp [minimalBelow]
+  · simp only [minimalBelow, mem_ofPred_eq, isMin_inl_iff, not_inl_le_inr, and_false, mem_image,
+      reduceCtorEq, exists_false]
+  · simp only [minimalBelow, mem_ofPred_eq, isMin_inr_iff, inr_le_inr_iff, mem_image, inr.injEq,
+      exists_eq_right]
 
 /-- Comparable points of a sum lie in the same summand. -/
 theorem isLeft_eq_of_le {x y : α ⊕ β} (h : x ≤ y) : x.isLeft = y.isLeft := by
@@ -2135,7 +2146,7 @@ theorem not_rigidSpace_sum_self [TopologicalSpace α] [Nonempty α] : ¬ RigidSp
   intro h
   obtain ⟨a⟩ := ‹Nonempty α›
   have := DFunLike.congr_fun (h.out (Homeomorph.sumComm α α)) (inl a)
-  simp at this
+  simp only [Homeomorph.coe_sumComm, swap_inl, Homeomorph.refl_apply, id_eq, reduceCtorEq] at this
 
 variable [PartialOrder α] [PartialOrder β] [TopologicalSpace α] [TopologicalSpace β]
   [Topology.IsUpperSet α] [Topology.IsUpperSet β]
@@ -2446,7 +2457,7 @@ theorem not_normalSpace [Finite V] : ¬ NormalSpace (Suspension V) := by
   intro h
   have := h (of v₀) (bot false) (bot true) (isMin_iff.2 ⟨_, rfl⟩) (isMin_iff.2 ⟨_, rfl⟩)
     (bot_le_of _ _) (bot_le_of _ _)
-  simp at this
+  simp only [bot.injEq, Bool.false_eq_true] at this
 
 omit [Nonempty V] in
 /-- The suspension of a finite poset is not ultraconnected: it has two closed points. -/
@@ -2454,7 +2465,7 @@ theorem not_ultraconnectedSpace [Finite V] : ¬ UltraconnectedSpace (Suspension 
   rw [FiniteT0.ultraconnectedSpace_iff_minima_subsingleton]
   intro h
   have := h (isMin_iff.2 ⟨false, rfl⟩) (isMin_iff.2 ⟨true, rfl⟩)
-  simp at this
+  simp only [bot.injEq, Bool.false_eq_true] at this
 
 /-- The suspension of a nonempty poset is not semiregular: every open set containing a new point
 is dense. -/
@@ -2466,7 +2477,7 @@ theorem not_semiregularSpace : ¬ SemiregularSpace (Suspension V) := by
     cases z with
     | bot b => exact ⟨of v₀, bot_le_of _ _, bot_le_of _ _⟩
     | of u => exact ⟨of u, bot_le_of _ _, le_rfl⟩
-  simp at this
+  simp only [bot_le_bot, Bool.true_eq_false] at this
 
 /-- The suspension of a nonempty poset is not discrete. -/
 theorem not_discreteTopology : ¬ DiscreteTopology (Suspension V) := by
@@ -2552,7 +2563,9 @@ private theorem mapSmallChain_comm (R : Type) [CommRing R] (f : C(X, Y)) (U V : 
   intro t
   apply LinearMap.ext
   intro r
-  simp [smallChainIncl, mapSmallChain, mapSmallSimplex]
+  simp only [smallChainIncl, mapSmallChain, LinearMap.coe_comp, Function.comp_apply,
+      Finsupp.lsingle_apply, Finsupp.lmapDomain_apply, mapSmallSimplex, Finsupp.mapDomain_single,
+      concreteMapChain_single]
 
 private def mapSmallComplex (R : Type) [CommRing R] (f : C(X, Y)) (U V : Set Y) :
     smallSingularChainComplex R (f ⁻¹' U) (f ⁻¹' V) ⟶ smallSingularChainComplex R U V where
@@ -2671,7 +2684,9 @@ def mapMayerVietorisShortComplex (R : Type) [CommRing R] (f : C(X, Y)) (U V : Se
         intro t
         apply LinearMap.ext
         intro r
-        simp [mapSmallChain, mapSmallSimplex, smallMapFromU]
+        simp only [mapSmallChain, smallMapFromU, LinearMap.coe_comp, Function.comp_apply,
+            Finsupp.lsingle_apply, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single,
+            mapSmallSimplex, concreteMapChain_single]
         congr 1]
       rfl
     · change ((mapSmallChain R f U V n).comp (smallMapFromV R (f ⁻¹' U) (f ⁻¹' V) n)) b = _
@@ -2681,7 +2696,9 @@ def mapMayerVietorisShortComplex (R : Type) [CommRing R] (f : C(X, Y)) (U V : Se
         intro t
         apply LinearMap.ext
         intro r
-        simp [mapSmallChain, mapSmallSimplex, smallMapFromV]
+        simp only [mapSmallChain, smallMapFromV, LinearMap.coe_comp, Function.comp_apply,
+            Finsupp.lsingle_apply, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single,
+            mapSmallSimplex, concreteMapChain_single]
         congr 1]
       rfl
 
@@ -3003,7 +3020,8 @@ theorem mapChainSpace_comp {Q R : Type u} [PartialOrder Q] [PartialOrder R] (f :
     (g : Q ↪o R) (k : ℕ) :
     mapChainSpace g k ∘ₗ mapChainSpace f k = mapChainSpace (f.trans g) k := by
   refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
-  simp [mapChainSpace_single, Chain.map_map]
+  simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply, mapChainSpace_single,
+      Chain.map_map]
 
 theorem mapChainSpace_injective {Q : Type u} [PartialOrder Q] (f : P ↪o Q) (k : ℕ) :
     Function.Injective (mapChainSpace f k) :=
@@ -3159,7 +3177,8 @@ theorem compareChain_naturality {Q : Type u} [PartialOrder Q] [TopologicalSpace 
     compareChain Q n ∘ₗ mapChainSpace f (n + 1) =
       concreteMapChain ℚ ⟨f, hf⟩ n ∘ₗ compareChain P n := by
   refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
-  simp [compareChain_single, mapChainSpace_single, concreteMapChain_single, comp_simplex f hf]
+  simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply, mapChainSpace_single,
+      compareChain_single, concreteMapChain_single, comp_simplex f hf]
 
 theorem continuous_orderEmbedding {Q : Type u} [PartialOrder Q] [TopologicalSpace Q]
     [Topology.IsUpperSet Q] (f : P ↪o Q) : Continuous f :=
@@ -3186,7 +3205,9 @@ def smallCompareChain (n : ℕ) : ChainSpace P (n + 1) →ₗ[ℚ] SmallChain �
 theorem smallChainIncl_comp_smallCompareChain (n : ℕ) :
     smallChainIncl ℚ U V n ∘ₗ smallCompareChain U V hcov n = compareChain P n := by
   refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
-  simp [smallChainIncl, smallCompareChain, compareChain_single]
+  simp only [smallChainIncl, smallCompareChain, LinearMap.coe_comp, Function.comp_apply,
+      Finsupp.lsingle_apply, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single,
+      compareChain_single]
 
 /-- The comparison chain map into `{U, V}`-small singular chains. -/
 def smallComparison : orderChainComplex P ⟶ smallSingularChainComplex ℚ U V :=
@@ -3499,7 +3520,7 @@ theorem single_sub_single_mem_range {x y : P} (hxy : x ≤ y) :
     rw [sign_eq_rankIn]
     unfold rankIn
     rw [Finset.card_eq_one.mpr ⟨x, ?_⟩]
-    · simp
+    · simp only [pow_one]
     · ext z
       simp only [Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton]
       constructor
@@ -3540,7 +3561,7 @@ theorem ker_boundary_zero_le_range [PreconnectedSpace P] :
   have key (w : ChainSpace P 1) :
       w - augmentation _ w • Finsupp.single (pointChain x₀) 1 ∈ R := by
     induction w using Finsupp.induction_linear with
-    | zero => simp
+    | zero => simp only [map_zero, zero_smul, sub_self, zero_mem]
     | add w w' hw hw' =>
       rw [map_add, add_smul, add_sub_add_comm]
       exact R.add_mem hw hw'
@@ -3566,7 +3587,8 @@ theorem boundary_one_single (e : Chain P 2) :
     Chain.rank_vertex, Chain.rank_vertex, show e.carrier.erase (e.vertex 0) = (e.face 0).carrier
     from rfl, show e.carrier.erase (e.vertex 1) = (e.face 1).carrier from rfl, vec_eq_single,
     vec_eq_single]
-  simp [sub_eq_add_neg]
+  simp only [Nat.reduceAdd, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, pow_zero, one_smul,
+      Nat.mod_succ, pow_one, neg_smul, sub_eq_add_neg]
 
 /-- **A partial order with connected order complex is connected**: if every reduced `0`-cycle of
 the order complex is a boundary, the upper-set topology is preconnected. -/
@@ -3635,7 +3657,7 @@ theorem specializationOrderComplexAcyclic_of_rationallyAcyclic [h : RationallyAc
     rw [map_smul, boundary_zero_single]
     refine Finsupp.ext fun s ↦ ?_
     rw [Subsingleton.elim s default]
-    simp
+    simp only [Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.single_eq_same]
   · rintro (_ | m)
     · exact ker_boundary_zero_le_range
     · have hex : (orderChainComplex X).ExactAt (m + 1) :=
@@ -3663,7 +3685,7 @@ theorem rationallyAcyclicSpace_of_specializationOrderComplexAcyclic
     obtain ⟨w, hw⟩ := h'.surjective_boundary_zero (Finsupp.single default 1)
     rw [show w = 0 from Finsupp.ext fun s ↦ isEmptyElim (s.vertex 0), map_zero] at hw
     have := congr($hw default)
-    simp at this
+    simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.single_eq_same, zero_ne_one] at this
   have : PreconnectedSpace X := preconnectedSpace_of_ker_boundary_zero_le_range (h'.ker_le_range 0)
   have : PathPreconnectedSpace X := pathPreconnectedSpace_iff_preconnectedSpace.mpr inferInstance
   refine ⟨PathPreconnectedSpace.pathConnectedSpace, fun n hn ↦ ?_⟩
@@ -3754,7 +3776,7 @@ theorem compactSpace_realization : CompactSpace (Realization α) := by
         ⋂ a, ⋂ b, {w | 0 < w a → 0 < w b → a ≤ b ∨ b ≤ a} by ext; simp]
       refine isClosed_iInter fun a ↦ isClosed_iInter fun b ↦ ?_
       by_cases hab : a ≤ b ∨ b ≤ a
-      · simp [hab]
+      · simp only [hab, implies_true, ofPred_true, isClosed_univ]
       · have ha : IsOpen {w : α → ℝ | 0 < w a} :=
           isOpen_lt continuous_const (continuous_apply a)
         have hb : IsOpen {w : α → ℝ | 0 < w b} :=
@@ -3847,10 +3869,10 @@ def vertex (a : α) : Realization α := by
   refine ⟨fun b ↦ if b = a then 1 else 0, ?_, ?_, ?_⟩
   · intro b
     by_cases h : b = a <;> simp [h]
-  · simp
+  · simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
   · intro b c hb hc
-    have hb' : b = a := by by_contra h; simp [h] at hb
-    have hc' : c = a := by by_contra h; simp [h] at hc
+    have hb' : b = a := by by_contra h; simp only [h, ↓reduceIte, lt_self_iff_false] at hb
+    have hc' : c = a := by by_contra h; simp only [h, ↓reduceIte, lt_self_iff_false] at hc
     subst b
     subst c
     exact Or.inl le_rfl
@@ -3860,8 +3882,8 @@ theorem vertex_weight (a b : α) [DecidableEq α] :
     (vertex a).weight b = if b = a then 1 else 0 := by
   by_cases h : b = a
   · subst b
-    simp [vertex, weight]
-  · simp [vertex, weight, h]
+    simp only [weight, vertex, ↓reduceIte]
+  · simp only [weight, vertex, h, ↓reduceIte]
 
 @[simp]
 theorem comparison_vertex (a : α) : comparison (vertex a) = WithUpperSet.toUpperSet a := by
@@ -3870,7 +3892,7 @@ theorem comparison_vertex (a : α) : comparison (vertex a) = WithUpperSet.toUppe
   rw [vertex_weight] at ha
   have h : (vertex a).greatestVertex = a := by
     by_contra h
-    simp [h] at ha
+    simp only [h, ↓reduceIte, lt_self_iff_false] at ha
   exact congrArg WithUpperSet.toUpperSet h
 
 /-- The comparison map hits every vertex of the finite space. -/
@@ -3894,7 +3916,7 @@ private theorem continuous_onSet (s : Set α) (a : α) :
     Continuous (fun w : Realization α ↦ onSet s w a) := by
   classical
   by_cases ha : a ∈ s
-  · simpa [onSet, ha] using continuous_weight a
+  · simpa only [onSet, ha, ↓reduceIte] using continuous_weight a
   · simpa [onSet, ha] using (continuous_const (y := (0 : ℝ)) :
       Continuous (fun _ : Realization α ↦ (0 : ℝ)))
 
@@ -3904,7 +3926,7 @@ private noncomputable def mass (s : Set α) (w : Realization α) : ℝ :=
 private theorem mass_pos {s : Set α} (w : OpenFiber s) : 0 < mass s w.val := by
   classical
   have h : 0 < onSet s w.val w.val.greatestVertex := by
-    simpa [onSet, w.property] using w.val.weight_greatestVertex_pos
+    simpa only [onSet, w.property, ↓reduceIte] using w.val.weight_greatestVertex_pos
   apply h.trans_le
   apply Finset.single_le_sum (fun a _ ↦ onSet_nonneg s w.val a) (Finset.mem_univ _)
 
@@ -3931,7 +3953,7 @@ private noncomputable def normalize {s : Set α} (w : OpenFiber s) : Realization
         classical
         by_cases hm : c ∈ s
         · simpa only [onSet, ite_eq_left hm, div_pos_iff_of_pos_right (mass_pos w)] using hc
-        · simp [onSet, hm] at hc
+        · simp only [onSet, hm, ↓reduceIte, zero_div, lt_self_iff_false] at hc
       exact w.val.weight_comparable (hpos a ha) (hpos b hb)⟩
 
 private theorem normalize_support {s : Set α} (w : OpenFiber s) {a : α}
@@ -3941,7 +3963,7 @@ private theorem normalize_support {s : Set α} (w : OpenFiber s) {a : α}
   by_cases hm : a ∈ s
   · refine ⟨hm, ?_⟩
     simpa only [onSet, ite_eq_left hm, div_pos_iff_of_pos_right (mass_pos w)] using ha
-  · simp [onSet, hm] at ha
+  · simp only [onSet, hm, ↓reduceIte, zero_div, lt_self_iff_false] at ha
 
 private theorem continuous_normalize (s : Set α) :
     Continuous (normalize : OpenFiber s → Realization α) := by
@@ -3966,7 +3988,7 @@ private theorem mix_pos_support (t : I) (w z : Realization α) {a : α}
   by_contra! hn
   have hw : w.weight a = 0 := le_antisymm hn.1 (w.weight_nonneg a)
   have hz : z.weight a = 0 := le_antisymm hn.2 (z.weight_nonneg a)
-  simp [hw, hz] at ha
+  simp only [hw, mul_zero, hz, add_zero, lt_self_iff_false] at ha
 
 private noncomputable def mix (t : I) (w z : Realization α) (h : JointChain w z) :
     Realization α :=
@@ -3988,13 +4010,13 @@ private theorem mix_zero (w z : Realization α) (h : JointChain w z) : mix 0 w z
   apply Subtype.ext
   funext a
   change (1 - ((0 : I) : ℝ)) * w.weight a + ((0 : I) : ℝ) * z.weight a = w.weight a
-  simp
+  simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
 
 private theorem mix_one (w z : Realization α) (h : JointChain w z) : mix 1 w z h = z := by
   apply Subtype.ext
   funext a
   change (1 - ((1 : I) : ℝ)) * w.weight a + ((1 : I) : ℝ) * z.weight a = z.weight a
-  simp
+  simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add]
 
 private theorem continuous_mix {X : Type*} [TopologicalSpace X]
     {t : X → I} {w z : X → Realization α} (ht : Continuous t)
@@ -4056,7 +4078,7 @@ theorem contractibleSpace_openFiber_Ici (a : α) : ContractibleSpace (OpenFiber 
     rw [vertex_weight] at hd
     have hd' : d = a := by
       by_contra h
-      simp [h] at hd
+      simp only [h, ↓reduceIte, lt_self_iff_false] at hd
     subst d
     exact Or.inr (normalize_support w hc).1
   exact (contractible_iff_id_nullhomotopic _).2 ⟨b, h₁.trans h₂⟩

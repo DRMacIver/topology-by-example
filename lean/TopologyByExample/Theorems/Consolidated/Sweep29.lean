@@ -80,7 +80,8 @@ theorem infinite_compl_half : (halfᶜ : Set Point).Infinite := by
 /-- The half grid minus a finite set is infinite. -/
 theorem infinite_half_diff (F : Set Point) (hF : F.Finite) : (half \ F).Infinite := by
   have : Set.Infinite (range fun k : ℕ ↦ cell 0 (k : ℤ)) :=
-    infinite_range_of_injective fun a b h ↦ by simpa using h
+    infinite_range_of_injective fun a b h ↦ by simpa only [cell.injEq, Nat.cast_inj,
+        true_and] using h
   have hsub : range (fun k : ℕ ↦ cell 0 (k : ℤ)) ⊆ half := by
     rintro _ ⟨k, rfl⟩
     change (0 : ℤ) ≤ k
@@ -144,7 +145,7 @@ theorem continuous_of_equiv (e : Point ≃ Point) (ha : e apex = apex) (hi : e i
     (hfin : {x | x ∈ half ∧ e x ∉ half}.Finite) : Continuous e := by
   refine continuous_def.2 fun U hU ↦ ⟨fun hiU ↦ ?_, fun haU ↦ ?_⟩
   · have := (hU.1 (by simpa [hi] using hiU)).preimage e.injective.injOn
-    simpa [preimage_compl] using this
+    simpa only [preimage_compl] using this
   · have h1 := (hU.2 (by simpa [ha] using haU)).preimage e.injective.injOn
     refine (h1.union hfin).subset fun x ⟨hxh, hxU⟩ ↦ ?_
     by_cases hex : e x ∈ half
@@ -199,8 +200,8 @@ theorem rowShift_zero (x : Point) : rowShift 0 x = x := by
 def rowEquiv : Point ≃ Point where
   toFun := rowShift 1
   invFun := rowShift (-1)
-  left_inv x := by simp [rowShift_rowShift, rowShift_zero]
-  right_inv x := by simp [rowShift_rowShift, rowShift_zero]
+  left_inv x := by simp only [Int.reduceNeg, rowShift_rowShift, add_neg_cancel, rowShift_zero]
+  right_inv x := by simp only [Int.reduceNeg, rowShift_rowShift, neg_add_cancel, rowShift_zero]
 
 /-- A row translation moves only finitely many points of the half grid out of it. -/
 theorem finite_rowShift (d : ℤ) : {x | x ∈ half ∧ rowShift d x ∉ half}.Finite := by
@@ -229,7 +230,8 @@ theorem iterate_motion (k : ℕ) : (motion : Point → Point)^[k] (cell 0 0) = c
   | zero => rfl
   | succ k ih =>
     rw [Function.iterate_succ_apply', ih]
-    simp [motion, rowEquiv, rowShift]
+    simp only [motion, rowEquiv, Int.reduceNeg, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+        rowShift, ↓reduceIte, Nat.cast_add, Nat.cast_one]
 
 end TopologyByExample.OpenProblems.Solutions.Sweep29ACompactT1
 
@@ -365,8 +367,8 @@ theorem compactOpenHomeoGroup_sum_left [hco : CompactOpenHomeoGroup (X ⊕ Y)] :
     refine IsOpen.inter ((ContinuousMap.isOpen_setOfPred_mapsTo hK₁
       (hU.preimage continuous_inl)).preimage continuous_induced_dom) ?_
     by_cases h : MapsTo (id : Y → Y) (Sum.inr ⁻¹' K) (Sum.inr ⁻¹' U)
-    · simp [h]
-    · simp [h]
+    · simp only [h, ofPred_true, isOpen_univ]
+    · simp only [h, ofPred_false, isOpen_empty]
   -- the map `A : f ↦ inl ∘ f` is inducing and factors through `ι`
   let inl' : C(X, X ⊕ Y) := ⟨Sum.inl, continuous_inl⟩
   let A : (X ≃ₜ X) → C(X, X ⊕ Y) := fun f ↦ inl'.comp f.toContinuousMap
@@ -631,7 +633,7 @@ theorem tendsto_indicator_singleton :
 
 /-- The indicator functions of singletons in `ℕ → Bool` differ from the constant `false`. -/
 theorem indicator_singleton_ne (n : ℕ) : (fun k : ℕ ↦ decide (k = n)) ≠ fun _ ↦ false :=
-  fun h ↦ by simpa using congrFun h n
+  fun h ↦ by simpa only [decide_true, Bool.true_eq_false] using congrFun h n
 
 open TopologyByExample.OpenProblems.Solutions.RegularNotCompletelyRegular.SquareCorkscrew in
 /-- The sequentially compact Tychonoff corkscrew is not totally separated: a clopen set separating
@@ -639,7 +641,8 @@ its two ends would give a continuous real function taking different values at th
 theorem seqCompactTychonoffCorkscrew_not_totallySeparatedSpace :
     ¬TotallySeparatedSpace SeqCompactTychonoffCorkscrew := by
   intro h
-  have hne : (TopologyByExample.DoubleJones.Space.neg : Corkscrew) ≠ .pos := by simp
+  have hne : (TopologyByExample.DoubleJones.Space.neg : Corkscrew) ≠ .pos := by simp only [ne_eq,
+      reduceCtorEq, not_false_eq_true]
   obtain ⟨u, v, hu, hv, hneg, hpos, huv, hd⟩ :=
     h.isTotallySeparated_univ (Set.mem_univ _) (Set.mem_univ _) hne
   have hcl : IsClopen u := by
@@ -657,7 +660,7 @@ theorem seqCompactTychonoffCorkscrew_not_totallySeparatedSpace :
   have := ideal_values_eq (LocallyConstant.charFn ℝ hcl).continuous
   rw [LocallyConstant.coe_charFn] at this
   have hpu : DoubleJones.Space.pos ∉ u := fun h' ↦ Set.disjoint_left.mp hd h' hpos
-  simp [Set.indicator, hneg, hpu] at this
+  simp only [Set.indicator, hneg, ↓reduceIte, Pi.one_apply, hpu, one_ne_zero] at this
 
 /-- The sequentially compact Tychonoff corkscrew is nonempty. -/
 theorem seqCompactTychonoffCorkscrew_nonempty : Nonempty SeqCompactTychonoffCorkscrew :=
@@ -1084,8 +1087,8 @@ theorem totallyPathDisconnected_sum [TotallyPathDisconnectedSpace X]
     have hφ : Continuous φ := continuous_id.sumElim continuous_const
     have := TotallyPathDisconnectedSpace.eq_of_joined x x' ⟨(γ.map hφ).cast rfl rfl⟩
     rw [this]
-  · simp at hb
-  · simp at hb
+  · simp only [Sum.isLeft_inr, Sum.isLeft_inl, Bool.false_eq_true] at hb
+  · simp only [Sum.isLeft_inl, Sum.isLeft_inr, Bool.true_eq_false] at hb
   · let φ : X ⊕ Y → Y := Sum.elim (fun _ ↦ y) id
     have hφ : Continuous φ := continuous_const.sumElim continuous_id
     have := TotallyPathDisconnectedSpace.eq_of_joined y y' ⟨(γ.map hφ).cast rfl rfl⟩
@@ -1274,12 +1277,13 @@ private theorem bump_eq_zero {ε x : ℝ} (hε : 0 < ε) (hx : ε ≤ |x - 1 / 2
   rw [sub_nonpos, le_div_iff₀ hε]; linarith
 
 private theorem tent_of_far {ε s x : ℝ} (hε : 0 < ε) (hx : ε ≤ |x - 1 / 2|) : tent ε s x = x := by
-  simp [tent, bump_eq_zero hε hx]
+  simp only [tent, bump_eq_zero hε hx, mul_zero, add_zero]
 
 private theorem tent_half (ε s : ℝ) : tent ε s (1 / 2) = 1 / 2 + s := by
-  simp [tent, bump]
+  simp only [tent, one_div, bump, sub_self, abs_zero, zero_div, sub_zero, zero_le_one,
+      sup_of_le_right, mul_one]
 
-private theorem tent_zero_left (ε x : ℝ) : tent ε 0 x = x := by simp [tent]
+private theorem tent_zero_left (ε x : ℝ) : tent ε 0 x = x := by simp only [tent, zero_mul, add_zero]
 
 private theorem tent_zero {ε s : ℝ} (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) : tent ε s 0 = 0 :=
   tent_of_far hε (by rw [zero_sub, abs_neg, abs_of_pos (by norm_num : (0:ℝ) < 1 / 2)]; exact hε2)
@@ -1303,7 +1307,7 @@ private theorem tentI_val {ε s : ℝ} (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (hs 
     rw [← tent_zero (s := s) hε hε2]; exact hm.monotone x.property.1
   have h1 : tent ε s x ≤ 1 := by
     rw [← tent_one (s := s) hε hε2]; exact hm.monotone x.property.2
-  simp [tentI, projIcc, h0, h1]
+  simp only [tentI, projIcc, h1, inf_of_le_right, h0, sup_of_le_right]
 
 private theorem bijective_tentI {ε s : ℝ} (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (hs : |s| < ε) :
     Function.Bijective (tentI ε s) := by
@@ -1348,12 +1352,12 @@ private theorem bijective_coordShear {ε : ℝ} (hε : 0 < ε) (hε2 : ε ≤ 1 
     Function.Bijective (coordShear ε i sg) := by
   refine ⟨fun z w hzw ↦ ?_, fun w ↦ ?_⟩
   · have hj : ∀ j, j ≠ i → z j = w j := fun j hj ↦ by
-      simpa [coordShear, Function.update_of_ne hj] using congrFun hzw j
+      simpa only [coordShear, Function.update_of_ne hj] using congrFun hzw j
     have hzw' : Function.update z i (w i) = w := by
       ext1 j
       by_cases h : j = i
-      · subst h; simp
-      · simp [Function.update_of_ne h, hj j h]
+      · subst h; simp only [Function.update_self]
+      · simp only [Function.update_of_ne h, hj j h]
     have hsgzw : sg z = sg w := by rw [← hsgi z (w i), hzw']
     have hi := congrFun hzw i
     simp only [coordShear, Function.update_self, hsgzw] at hi
@@ -1378,7 +1382,7 @@ private theorem continuous_tailShear (N : ℕ) {μ : (ℕ → I) → I} {Φ : I 
     (hΦ : Continuous Φ) : Continuous (tailShear N μ Φ) := by
   refine continuous_pi fun k ↦ ?_
   by_cases hk : k < N
-  · simpa [tailShear, hk] using continuous_apply k
+  · simpa only [tailShear, hk, ↓reduceIte] using continuous_apply k
   · simp only [tailShear, hk, ite_false]
     exact (continuous_apply _).comp
       (hΦ.comp (hμ.prodMk (continuous_pi fun j ↦ continuous_apply (N + j))))
@@ -1389,13 +1393,14 @@ private theorem bijective_tailShear (N : ℕ) {μ : (ℕ → I) → I} {Φ : I �
     Function.Bijective (tailShear N μ Φ) := by
   refine ⟨fun z w hzw ↦ ?_, fun w ↦ ?_⟩
   · have hlow : ∀ k < N, z k = w k := fun k hk ↦ by
-      simpa [tailShear, hk] using congrFun hzw k
+      simpa only [tailShear, hk, ↓reduceIte] using congrFun hzw k
     have hμzw := hμ z w hlow
     have htail : (fun j ↦ z (N + j)) = fun j ↦ w (N + j) := by
       apply (hΦ (μ w)).1
       ext1 j
       have := congrFun hzw (N + j)
-      simpa [tailShear, hμzw] using this
+      simpa only [tailShear, add_lt_iff_neg_left, not_lt_zero, ↓reduceIte, hμzw,
+          add_tsub_cancel_left] using this
     ext1 k
     by_cases hk : k < N
     · exact hlow k hk
@@ -1403,13 +1408,13 @@ private theorem bijective_tailShear (N : ℕ) {μ : (ℕ → I) → I} {Φ : I �
       rwa [Nat.add_sub_cancel' (not_lt.1 hk)] at this
   · obtain ⟨u, hu⟩ := (hΦ (μ w)).2 fun j ↦ w (N + j)
     let z : (ℕ → I) := fun k ↦ if k < N then w k else u (k - N)
-    have hμz : μ z = μ w := hμ z w fun k hk ↦ by simp [z, hk]
+    have hμz : μ z = μ w := hμ z w fun k hk ↦ by simp only [hk, ↓reduceIte, z]
     have hshift : (fun j ↦ z (N + j)) = u := by
-      ext1 j; simp [z]
+      ext1 j; simp only [add_lt_iff_neg_left, not_lt_zero, ↓reduceIte, add_tsub_cancel_left, z]
     refine ⟨z, ?_⟩
     ext1 k
     by_cases hk : k < N
-    · simp [tailShear, hk, z]
+    · simp only [tailShear, hk, ↓reduceIte, z]
     · simp only [tailShear, hk, ite_false, hμz, hshift, hu]
       rw [Nat.add_sub_cancel' (not_lt.1 hk)]
 
@@ -1453,7 +1458,7 @@ private theorem exists_isotopy (y : ℕ → I) : ∃ Φ : I × (ℕ → I) → (
       rw [tentI_val (by norm_num) le_rfl (by simp)]
       simp [tent])
     simp only [hP0]
-    simpa [hF0] using hGF 0 z
+    simpa only [hF0] using hGF 0 z
   · have hP1 : P (1, fun _ ↦ half) = y' := funext fun k ↦ Subtype.ext (by
       rw [tentI_val (by norm_num) le_rfl (by simpa using hs 1 k)]
       change tent (1 / 2) (((1 : I) : ℝ) * ((y' k : ℝ) - 1 / 2)) (1 / 2) = y' k
@@ -1513,7 +1518,7 @@ private theorem localBump_center (U : Set (ℕ → I)) (hU : IsOpen U) (hc : (fu
   obtain ⟨N, ε, hε, hε2, hbox⟩ := exists_box hU hc
   let V : Set (ℕ → I) := {z | ∀ j < N, |(z j : ℝ) - 1 / 2| < ε / 2}
   have hVeq : V = ⋂ j ∈ Finset.range N, {z : ℕ → I | |(z j : ℝ) - 1 / 2| < ε / 2} := by
-    ext z; simp [V]
+    ext z; simp only [one_div, mem_ofPred_eq, Finset.mem_range, mem_iInter, V]
   have hVo : IsOpen V := by
     rw [hVeq]
     exact isOpen_biInter_finset fun j _ ↦ isOpen_lt
@@ -1570,9 +1575,9 @@ private theorem localBump_center (U : Set (ℕ → I)) (hU : IsOpen U) (hc : (fu
         have hμ1 : μ (fun _ ↦ half) = 1 := by
           simp only [μ]
           rw [Finset.prod_eq_one fun j _ ↦ cut_eq_one hε hh0]
-          simp
+          simp only [projIcc_right, Icc.mk_one]
         by_cases hk : k < N
-        · simp [tailShear, hk]
+        · simp only [tailShear, hk, ↓reduceIte, zero_le, and_self]
         · simp only [tailShear, hk, ite_false, hμ1, hΦ1, and_false]
           rw [Nat.add_sub_cancel' (not_lt.1 hk)]
       | succ n ih =>
@@ -1584,7 +1589,7 @@ private theorem localBump_center (U : Set (ℕ → I)) (hU : IsOpen U) (hc : (fu
         simp only [S, hnN, dite_true]
         change coordShear ε n (sg n) (H n (fun _ ↦ half)) k = _
         set p := H n (fun _ ↦ half)
-        have hpn : p n = half := by simpa [hnN] using ih' n
+        have hpn : p n = half := by simpa only [Std.le_refl, hnN, and_self, ↓reduceIte] using ih' n
         have hsgp : sg n p = (y n : ℝ) - 1 / 2 := by
           simp only [sg]
           rw [Finset.prod_eq_one fun j hj ↦ cut_eq_one hε ?_, mul_one]
@@ -1608,7 +1613,7 @@ private theorem localBump_center (U : Set (ℕ → I)) (hU : IsOpen U) (hc : (fu
           · rintro ⟨h1, h2⟩; exact ⟨Nat.le_of_succ_le h1, h2⟩
     funext k
     rw [key N le_rfl k]
-    simp
+    simp only [ite_eq_right_iff, isEmpty_Prop, not_and, not_lt, imp_self, IsEmpty.forall_iff]
   · -- points outside the box are fixed
     have hzB : ∃ j < N, ε ≤ |(z j : ℝ) - 1 / 2| := by
       by_contra hne
@@ -1619,11 +1624,11 @@ private theorem localBump_center (U : Set (ℕ → I)) (hU : IsOpen U) (hc : (fu
       have hμ0 : μ z = 0 := by
         simp only [μ]
         rw [Finset.prod_eq_zero (Finset.mem_range.2 hjN) (cut_eq_zero hε hj)]
-        simp
+        simp only [projIcc_left, Icc.mk_zero]
       funext k
       change tailShear N μ Φ z k = z k
       by_cases hk : k < N
-      · simp [tailShear, hk]
+      · simp only [tailShear, hk, ↓reduceIte]
       · simp only [tailShear, hk, ite_false, hμ0, hΦ0]
         rw [Nat.add_sub_cancel' (not_lt.1 hk)]
     have hfixS : ∀ i, S i z = z := fun i ↦ by
@@ -1643,7 +1648,7 @@ private theorem localBump_center (U : Set (ℕ → I)) (hU : IsOpen U) (hc : (fu
           rw [hsg0, Function.update_eq_self_iff]
           apply Subtype.ext
           rw [tentI_val hε hε2 (by simpa using hε), tent_zero_left]
-      · simp [S, hi]
+      · simp only [hi, ↓reduceDIte, Homeomorph.refl_apply, id_eq, S]
     have : ∀ n, H n z = z := fun n ↦ by
       induction n with
       | zero => exact hfixT
@@ -1685,14 +1690,14 @@ theorem hilbertCube_isPreconnected_compl_singleton (p : ℕ → I) :
       constructor
       · intro h i
         by_cases hi : i = kv.val.1
-        · subst hi; simp [h]
-        · simp [Function.update_of_ne hi]
-      · intro h; simpa using h kv.val.1
+        · subst hi; simp only [ne_eq, Function.update_self, h, mem_singleton_iff]
+        · simp only [ne_eq, Function.update_of_ne hi, mem_univ]
+      · intro h; simpa only [ne_eq, Function.update_self, mem_singleton_iff] using h kv.val.1
     rw [this]
     exact isPreconnected_univ_pi fun i ↦ by
       by_cases hi : i = kv.val.1
-      · subst hi; simpa using isPreconnected_singleton
-      · simpa [Function.update_of_ne hi] using isPreconnected_univ
+      · subst hi; simpa only [ne_eq, Function.update_self] using isPreconnected_singleton
+      · simpa only [ne_eq, Function.update_of_ne hi] using isPreconnected_univ
   have hU : (⋃ kv, s kv) = {p}ᶜ := by
     ext z
     simp only [mem_iUnion, mem_compl_singleton_iff, s, mem_ofPred_eq]
@@ -1706,8 +1711,8 @@ theorem hilbertCube_isPreconnected_compl_singleton (p : ℕ → I) :
   have hmeet : ∀ a b : ι, a.val.1 ≠ b.val.1 → (s a ∩ s b).Nonempty := fun a b hab ↦ by
     classical
     refine ⟨Function.update (fun _ ↦ b.val.2) a.val.1 a.val.2, ?_, ?_⟩
-    · simp [s]
-    · simp [s, Function.update_of_ne hab.symm]
+    · simp only [ne_eq, mem_ofPred_eq, Function.update_self, s]
+    · simp only [ne_eq, mem_ofPred_eq, Function.update_of_ne hab.symm, s]
   rw [← hU]
   refine IsPreconnected.iUnion_of_reflTransGen hs fun a b ↦ ?_
   let l : ℕ := a.val.1 + b.val.1 + 1
@@ -2225,7 +2230,9 @@ theorem not_rigid : ¬RigidSpace Sp := by
   intro h
   have := congrArg (fun k : Sp ≃ₜ Sp ↦ k (Sum.inr true))
     (h.out (sumMapRight (discreteHomeomorph (Equiv.swap true false))))
-  simp [discreteHomeomorph] at this
+  simp only [discreteHomeomorph, sumMapRight_inr, Homeomorph.homeomorph_mk_coe,
+      Equiv.swap_apply_left, Homeomorph.refl_apply, id_eq, Sum.inr.injEq,
+      Bool.false_eq_true] at this
 
 /-- `OpenRigidDendrite ⊕ Bool` is not compact. -/
 theorem not_compact : ¬CompactSpace Sp := fun _ ↦

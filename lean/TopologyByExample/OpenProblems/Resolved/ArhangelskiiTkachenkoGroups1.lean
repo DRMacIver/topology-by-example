@@ -126,7 +126,7 @@ noncomputable def avoids (x : Avoid I) (f : I → ℤ) : Bool :=
 
 /-- `avoids x f` holds exactly when `x` avoids `f` at every coordinate. -/
 theorem avoids_eq_true {x : Avoid I} {f : I → ℤ} : avoids x f = true ↔ ∀ i, x i ≠ f i := by
-  simp [avoids]
+  simp only [avoids, ne_eq, decide_eq_true_eq]
 
 /-- Two values of `avoids` agree when the corresponding conditions are equivalent. -/
 theorem avoids_eq_iff {x y : Avoid I} {f g : I → ℤ} :
@@ -168,7 +168,7 @@ theorem continuous_avoids (f : I → ℤ) : Continuous (fun x : Avoid I => avoid
 theorem isOpen_bset (f : I → ℤ) : IsOpen (bset f) := by
   have : bset f = (fun x : Avoid I => avoids x f) ⁻¹' {true} := by
     ext x
-    simp [bset, avoids_eq_true]
+    simp only [bset, ne_eq, mem_ofPred_eq, mem_preimage, mem_singleton_iff, avoids_eq_true]
   rw [this]
   exact (isOpen_discrete _).preimage (continuous_avoids f)
 
@@ -225,19 +225,19 @@ theorem exists_basic {U : Set (Avoid I)} {p : Avoid I} (hU : U ∈ 𝓝 p) :
     fun x hxF hxS => htU (ht ⟨hsub₁ fun i hi => ?_, hsub₂ fun f hf => ?_⟩)⟩
   · have hx : x i = p i := hxF i (Finset.mem_union_left _ (hF₁.mem_toFinset.2 hi))
     have := mem_of_mem_nhds (hu₁ i)
-    simpa [embed, hx] using this
+    simpa only [embed, coords_apply, hx] using this
   · have hpf := mem_of_mem_nhds (hu₂ f)
     have : avoids x f = avoids p f := by
       by_cases hp : ∀ i, p i ≠ f i
       · refine avoids_eq_iff.2 ⟨fun _ => hp, fun _ => hxS f ?_⟩
         exact Finset.mem_filter.2 ⟨hS₀.mem_toFinset.2 hf, hp⟩
       · push Not at hp
-        have hi : hp.choose ∈ w f := by simp [w, hp]
+        have hi : hp.choose ∈ w f := by simp only [hp, ↓reduceDIte, Finset.mem_singleton, w]
         have hx : x hp.choose = p hp.choose :=
           hxF _ (Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨f, hS₀.mem_toFinset.2 hf, hi⟩))
         refine avoids_eq_iff.2 ⟨fun h => absurd hp.choose_spec (hx ▸ h _), fun h => ?_⟩
         exact absurd hp.choose_spec (h _)
-    simpa [embed, this] using hpf
+    simpa only [embed, this] using hpf
 
 /-- `Avoid ℕ` is not left `ω`-narrow: no countable family of translates of `B(1)` covers it. -/
 theorem not_isLeftKappaNarrow : ¬ IsLeftKappaNarrow (Avoid ℕ) ℵ₀ := by
@@ -442,7 +442,7 @@ theorem isClosed_nb (x : Cone I) (F : Finset I) (m : ℕ) : IsClosed (nb x F m) 
   have : nb x F m = ⋂ i, (fun y : Cone I => coord y i) ⁻¹'
       {c | (i ∈ F → c = coord x i) ∧ (c = coord x i ∨ coord x i + (m + 1) ≤ c)} := by
     ext y
-    simp [nb]
+    simp only [nb, mem_ofPred_eq, preimage_ofPred_eq, mem_iInter]
   rw [this]
   exact isClosed_iInter fun i => (isClosed_discrete _).preimage (continuous_coord i)
 
@@ -688,7 +688,7 @@ private theorem generates (K : Subgroup (P X)) (hd : ((diag (X := X)) : Set (P X
   let u : Copy X := z.1
   have h₁ : (z.1, u) ∈ K := hd rfl
   have h₂ : ((1 : X), u⁻¹ * z.2) ∈ K := ha rfl
-  simpa using K.mul_mem h₁ h₂
+  simpa only [Prod.mk_mul_mk, mul_one, mul_inv_cancel_left, Prod.mk.eta] using K.mul_mem h₁ h₂
 
 private def firstEmbedding : X → P X := fun x => (x,1)
 
@@ -743,7 +743,8 @@ private def bounded : Subgroup T where
   mul_mem' := by
     rintro x y ⟨a, ha⟩ ⟨b, hb⟩
     refine ⟨max a b, fun i hi => ?_⟩
-    simp [ha i ((le_max_left a b).trans_lt hi), hb i ((le_max_right a b).trans_lt hi)]
+    simp only [Pi.mul_apply, ha i ((le_max_left a b).trans_lt hi),
+        hb i ((le_max_right a b).trans_lt hi), mul_one]
   inv_mem' := by
     rintro x ⟨a, ha⟩
     exact ⟨a, fun i hi => by simp [ha i hi]⟩
@@ -807,7 +808,7 @@ private theorem not_subpara : ¬ IsSubparacompact (P S) := by
   have hbound : j n i ≤ a := ha (mem_iUnion.mpr ⟨n, mem_image_of_mem _ ⟨b, hi⟩⟩)
   have hcontr := hj n i hi
   change (if j n i < b then mark else 1) ≠ mark at hcontr
-  simp [hbound.trans_lt hab] at hcontr
+  simp only [hbound.trans_lt hab, ↓reduceIte, ne_eq, not_true_eq_false] at hcontr
 
 /-- Even in the abelian case, two discrete generating subgroups do not force subparacompactness. -/
 theorem abelian_subparacompact_disproved :
@@ -882,7 +883,7 @@ theorem tendsto_e : Tendsto e cofinite (𝓝 e₀) := by
     refine tendsto_const_nhds.congr' ?_
     filter_upwards [(Set.finite_singleton s).compl_mem_cofinite] with t ht
     have hts : s ≠ t := fun h => ht (h ▸ rfl)
-    simp [hts]
+    simp only [Pi.zero_apply, ne_eq, hts, not_false_eq_true, Pi.single_eq_of_ne]
   exact h
 
 theorem isCompact_F : IsCompact F := tendsto_e.isCompact_insert_range_of_cofinite
@@ -932,13 +933,13 @@ theorem W_inter (t : ℝ) : W t ∩ generatedSubsemigroup F = {e t} := by
   constructor
   · rintro ⟨⟨hd, ht⟩, hg⟩
     rcases (generatedSubsemigroup_subset hg).2 hd with rfl | ⟨s, rfl⟩
-    · simp [e₀] at ht
+    · simp only [e₀, toAdd_ofAdd, Pi.zero_apply, zero_ne_one] at ht
     · have : s = t := by
         by_contra hst
         simp only [e, toAdd_ofAdd, ne_eq, Ne.symm hst, not_false_eq_true,
           Pi.single_eq_of_ne] at ht
         exact zero_ne_one ht
-      simp [this]
+      simp only [this, mem_singleton_iff]
   · rintro rfl
     exact ⟨⟨rfl, by simp only [e, toAdd_ofAdd, Pi.single_eq_same]⟩,
       F_subset_generatedSubsemigroup (Or.inr ⟨t, rfl⟩)⟩
@@ -1040,7 +1041,7 @@ private theorem tends (z : ℤ) : Tendsto (fun i => spike i z) cofinite (𝓝 (0
   apply tendsto_const_nhds.congr'
   filter_upwards [eventually_cofinite_ne j] with i hi
   change (0 : ℤ) = (Finsupp.single i z) j
-  simp [hi]
+  simp only [ne_eq, hi, not_false_eq_true, Finsupp.single_eq_of_ne']
 private theorem sigmaV : SigmaCompactSpace V := by
   classical
   let K : Set V := ⋃ z : ℤ, insert 0 (range fun i => spike i z)
@@ -1082,14 +1083,16 @@ private theorem dot_add_right (u v w : V) : dot u (v + w) = dot u v + dot u w :=
 private theorem dot_comm (u v : V) : dot u v = dot v u := by
   classical
   induction u using Finsupp.induction with
-  | zero => simp [dot]
+  | zero => simp only [dot, Finsupp.sum_zero_index, Finsupp.coe_zero, Pi.zero_apply, mul_zero,
+      Finsupp.sum_fun_zero]
   | single_add i z u _ _ ih =>
     rw [dot_add_left, dot_add_right, ih]
     congr 1
     unfold dot
     rw [Finsupp.sum_single_index (by simp)]
     by_cases hi : i ∈ v.support
-    · simp [Finsupp.sum, Finsupp.single_apply, hi, mul_comm]
+    · simp only [Finsupp.sum, Finsupp.single_apply, mul_comm, ite_mul, zero_mul, Finset.sum_ite_eq,
+        hi, ↓reduceIte]
     · simp [Finsupp.sum, Finsupp.single_apply, hi,
         Finsupp.notMem_support_iff.mp hi]
 
@@ -1130,7 +1133,7 @@ private instance : Group H where
   mul_one p := by cases p; simp [mul_eq, show (1 : H) = ⟨0, 0, 0⟩ from rfl, dot]
   inv_mul_cancel p := by
     have hc : dot (-p.x) p.y + dot p.x p.y = 0 := by
-      rw [← dot_add_left, neg_add_cancel]; simp [dot]
+      rw [← dot_add_left, neg_add_cancel]; simp only [dot, Finsupp.sum_zero_index]
     change H.mk (-p.x + p.x) (-p.y + p.y) ((-p.z + dot p.x p.y) + p.z + dot (-p.x) p.y)
       = H.mk 0 0 0
     simp only [neg_add_cancel, H.mk.injEq, true_and]
@@ -1162,7 +1165,8 @@ private theorem vert_tends : Tendsto vert cofinite (𝓝 1) := by
 private theorem central_conj (i : ℝ) : (hor i * vert i * (hor i)⁻¹).z = 1 := by
   change (0 + 0 + dot (spike i 1) (spike i 1)) + (-0 + dot (spike i 1) 0) +
     dot (spike i 1 + 0) (-0) = 1
-  simp [dot, spike, Finsupp.sum_single_index]
+  simp only [add_zero, dot, spike, Finsupp.single_eq_same, mul_one, Finsupp.sum_single_index,
+      zero_add, neg_zero, Finsupp.coe_zero, Pi.zero_apply, mul_zero, Finsupp.sum_fun_zero]
 
 private theorem not_balanced : ¬ ArhangelskiiTkachenkoGroups1.IsOmegaBalancedGroup H := by
   intro bal
@@ -1235,8 +1239,8 @@ theorem isOpenMap_add : IsOpenMap (fun p : ℝₗ × ℝₗ => p.1 + p.2) := by
   obtain ⟨u, v, hu, hv, hxu, hyv, huv⟩ := isOpen_prod_iff.1 hU x y hxy
   obtain ⟨w, hxw, hw⟩ := SorgenfreyLine.isOpen_iff.1 hu x hxu
   refine ⟨w + y, by simpa using hxw, fun z hz => ⟨(z - y, y), huv ⟨hw ⟨?_, ?_⟩, hyv⟩, by simp⟩⟩
-  · simpa [le_sub_iff_add_le] using hz.1
-  · simpa [sub_lt_iff_lt_add] using hz.2
+  · simpa only [le_sub_iff_add_le] using hz.1
+  · simpa only [sub_lt_iff_lt_add] using hz.2
 
 /-- Every subset of an antidiagonal of the Sorgenfrey plane is discrete in the subspace
 topology. -/
@@ -1455,7 +1459,8 @@ private theorem support_value (t : Tag) (p : Par t) : {i | value t p i ≠ 0}.Co
     refine ⟨trivial, ?_⟩
     by_contra hn
     have hne : j ≠ t.2 := fun he => hn he.le
-    simp [value, hne, show ¬ j ≤ t.2 from hn] at h
+    simp only [value, ne_eq, mem_ofPred_eq, hne, ↓reduceIte, show ¬j ≤ t.2 from hn, ↓reduceDIte,
+        ite_self, not_true_eq_false] at h
 
 private def encode {I : Type} (e : I ≃ J) (t : Tag) (p : Par t) : SigmaProduct I ℝ 0 :=
   ⟨fun i => value t p (e i), (support_value t p).preimage e.injective⟩
@@ -1475,7 +1480,8 @@ private theorem cont_encode {I : Type} (e : I ≃ J) (t : Tag) : Continuous (enc
     · by_cases h' : j ≤ t.2 <;> simp only [value, ite_eq_right h, h', ↓reduceDIte] <;> fun_prop
 
 private theorem eval_encode {I : Type} (e : I ≃ J) (t : Tag) (p : Par t) (j : J) :
-    (encode e t p).val (e.symm j) = value t p j := by simp [encode]
+    (encode e t p).val (e.symm j) = value t p j := by simp only [ne_eq, encode,
+        Equiv.apply_symm_apply]
 
 private def F {I : Type} (e : I ≃ J) (p : D) : SigmaProduct I ℝ 0 := encode e p.1 p.2
 
@@ -1596,7 +1602,7 @@ private theorem sum_range {I : Type} (e : I ≃ J) (g : SigmaProduct I ℝ 0) :
   funext i
   change value (false, α) p (e i) + value (true, α) q (e i) = g.val i
   generalize h : e i = t
-  have he : e.symm t = i := by simp [← h]
+  have he : e.symm t = i := by simp only [← h, Equiv.symm_apply_apply]
   rw [← he]
   cases t with
   | none =>
@@ -1743,11 +1749,12 @@ private theorem add_cont : Continuous (fun p : G × G ↦ p.1 + p.2) := by
     change z.1 i + z.2 i < 0 ↔ x i + y i < 0
     by_cases hi : i ∈ s
     · rw [hx i hi, hy i hi]
-    · have ⟨h₁, h₂⟩ : i ∉ x.support ∧ i ∉ y.support := by simpa [s] using hi
+    · have ⟨h₁, h₂⟩ : i ∉ x.support ∧ i ∉ y.support := by simpa only [Finsupp.mem_support_iff,
+        ne_eq, Decidable.not_not, Finset.mem_union, not_or, s] using hi
       have hz₁ := nonneg_off hnx h₁
       have hz₂ := nonneg_off hny h₂
       rw [Finsupp.notMem_support_iff.mp h₁, Finsupp.notMem_support_iff.mp h₂]
-      simp [not_lt.mpr (add_nonneg hz₁ hz₂)]
+      simp only [not_lt.mpr (add_nonneg hz₁ hz₂), add_zero, lt_self_iff_false]
 
 private def lower : G →+ ℝₗ := SorgenfreyLine.toReal.symm.toAddMonoidHom.comp total
 
@@ -1755,10 +1762,11 @@ private theorem local_lower (x : G) : ∀ᶠ y in 𝓝 x, total x ≤ total y :=
   filter_upwards [agree_event x x.support, neg_event x] with y hy hn
   have hpos (i) : 0 ≤ (y - x) i := by
     by_cases hi : i ∈ x.support
-    · simp [hy i hi]
-    · simpa [Finsupp.notMem_support_iff.mp hi] using nonneg_off hn hi
+    · simp only [Finsupp.coe_sub, Pi.sub_apply, hy i hi, sub_self, Std.le_refl]
+    · simpa only [Finsupp.coe_sub, Pi.sub_apply, Finsupp.notMem_support_iff.mp hi,
+        sub_zero] using nonneg_off hn hi
   have : 0 ≤ total (y-x) := Finset.sum_nonneg fun i _ ↦ hpos i
-  simpa using this
+  simpa only [ge_iff_le, map_sub, sub_nonneg] using this
 
 private theorem continuous_lower : Continuous lower := by
   apply continuous_iff_continuousAt.mpr
@@ -1782,7 +1790,7 @@ private theorem spike_lim : Tendsto spike domain (𝓝 0) := by
     simp only [spike_total, map_zero]
     have ht : Tendsto (fun z : ℕ × ℝₗ ↦ SorgenfreyLine.toReal z.2) domain (𝓝 0) :=
       SorgenfreyLine.continuous_toReal.continuousAt.tendsto.comp tendsto_snd
-    simpa using (tendsto_const_nhds (x := (0 : ℝ))).max ht
+    simpa only [max_self] using (tendsto_const_nhds (x := (0 : ℝ))).max ht
   apply Filter.Tendsto.prodMk_nhds
   · apply tendsto_pi_nhds.mpr
     intro i
@@ -1798,8 +1806,10 @@ private theorem spike_lim : Tendsto spike domain (𝓝 0) := by
     ext i
     by_cases hi : i = z.1
     · subst i
-      simp [negs, spike, not_lt.mpr (le_max_left ..)]
-    · simp [negs, spike, Finsupp.single_eq_of_ne hi]
+      simp only [negs, spike, mem_ofPred_eq, Finsupp.single_eq_same, not_lt.mpr (le_max_left ..),
+          Finsupp.coe_zero, Pi.zero_apply, lt_self_iff_false, ofPred_false, mem_empty_iff_false]
+    · simp only [negs, spike, mem_ofPred_eq, Finsupp.single_eq_of_ne hi, lt_self_iff_false,
+        Finsupp.coe_zero, Pi.zero_apply, ofPred_false, mem_empty_iff_false]
 
 private theorem open_lower : IsOpenMap lower := by
   intro U hU
@@ -1907,7 +1917,7 @@ private def a (i : ℕ) : ℤ := sign i * size i
 
 private theorem qdvd (i : ℕ) : (q i : ℤ) ∣ (q (i + 1) : ℤ) := by
   refine ⟨(size i : ℤ)^2 * ((size i : ℤ)^4 - (size i : ℤ)^2 + 1), ?_⟩
-  simp [q, size]
+  simp only [q, size, Nat.cast_add, Nat.cast_pow]
   ring
 
 private theorem qdvd_of_le {i j : ℕ} (h : i ≤ j) : (q i : ℤ) ∣ (q j : ℤ) := by
@@ -1918,15 +1928,17 @@ private theorem qdvd_of_le {i j : ℕ} (h : i ≤ j) : (q i : ℤ) ∣ (q j : �
 private theorem adiff (i : ℕ) : (q i : ℤ) ∣ a (i + 1) - a i := by
   by_cases h : Even i
   · refine ⟨-1, ?_⟩
-    simp [a, sign, h, Nat.even_add_one, size, q]
+    simp only [a, sign, Nat.even_add_one, h, not_true_eq_false, ↓reduceIte, Int.reduceNeg, size,
+        Nat.cast_pow, neg_mul, one_mul, q, Nat.cast_add, mul_neg, mul_one, neg_add_rev]
     ring
   · refine ⟨1, ?_⟩
-    simp [a, sign, h, Nat.even_add_one, size, q]
+    simp only [a, sign, Nat.even_add_one, h, not_false_eq_true, ↓reduceIte, size, Nat.cast_pow,
+        one_mul, Int.reduceNeg, neg_mul, sub_neg_eq_add, q, Nat.cast_add, mul_one]
     ring
 
 private theorem congrA {i j : ℕ} (h : i ≤ j) : (q i : ℤ) ∣ a j - a i := by
   induction j, h using Nat.le_induction with
-  | base => simp
+  | base => simp only [sub_self, dvd_zero]
   | succ j hj ih =>
     have H := dvd_add ((qdvd_of_le hj).trans (adiff j)) ih
     convert H using 1
@@ -1960,7 +1972,7 @@ private theorem basis (x : A) : (𝓝 x).HasBasis (fun _ : ℕ => True) (B x) :=
   suffices 𝓝 x = N x by rw [this]; exact basisN x
   apply TopologicalSpace.nhds_mkOfNhds_of_hasBasis basisN
   · intro a i _ j
-    simp
+    simp only [sub_self, ZMod.val_zero, mul_zero, zero_le]
   · intro a i _
     apply (basisN a).eventually_iff.mpr
     refine ⟨2 * i, trivial, fun y hy => (basisN y).mem_iff.mpr ⟨2 * i, trivial, ?_⟩⟩
@@ -2013,15 +2025,16 @@ private theorem contAdd : ContinuousAdd A := by
 
 private def embedZ : ℤ →+ A where
   toFun z i := ((-sign i * z : ℤ) : ZMod (q i))
-  map_zero' := by ext i; simp
-  map_add' x y := by ext i; simp [mul_add]
+  map_zero' := by ext i; simp only [mul_zero, Int.cast_zero, Pi.zero_apply]
+  map_add' x y := by ext i; simp only [mul_add, neg_mul, Int.cast_add, Int.cast_neg, Int.cast_mul,
+      Pi.add_apply]
 
 private theorem far_mod (i : ℕ) (z : ℤ) (hn : z < 0) (hb : -2 * z < (q i : ℤ)) :
     ¬ 2 * (z : ZMod (q i)).val ≤ q i := by
   intro hl
   have hp : (0 : ℤ) < q i := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (q i))
   have heq : z % (q i : ℤ) = z + q i := by
-    calc z % (q i : ℤ) = (z + q i) % (q i : ℤ) := by simp
+    calc z % (q i : ℤ) = (z + q i) % (q i : ℤ) := by simp only [Int.add_emod_right]
          _ = _ := Int.emod_eq_of_lt (by omega) (by omega)
   have hh : (2:ℤ) * ((z : ZMod (q i)).val : ℤ) ≤ q i := by exact_mod_cast hl
   rw [ZMod.val_intCast, heq] at hh
@@ -2034,28 +2047,29 @@ private theorem isolated (k : ℤ) (hk : k ≠ 0) : ¬ (embedZ k) ∈ B 0 2 := b
     unfold q
     exact_mod_cast (show i + 2 ≤ size i + size i ^ 3 by omega)
   have coord (i : ℕ) : 2 * (((-sign i * k : ℤ) : ZMod (q i))).val ≤ q i := by
-    simpa [embedZ] using h i
+    simpa only [neg_mul, Int.cast_neg, Int.cast_mul, embedZ, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
+        Pi.zero_apply, sub_zero] using h i
   let j := 2 * k.natAbs
   rcases lt_or_gt_of_ne hk with hn | hn
   · let i := 2 * j + 1
-    have hs : sign i = -1 := by simp [i, sign]
+    have hs : sign i = -1 := by simp only [sign, Nat.not_even_bit1, ↓reduceIte, Int.reduceNeg, i]
     have hj : (i:ℤ) = 4 * k.natAbs + 1 := by dsimp [i, j]; push_cast; ring
     have ha : (k.natAbs : ℤ) = -k := by
       rw [← Int.natAbs_neg, Int.natAbs_of_nonneg (neg_nonneg.mpr hn.le)]
     apply far_mod i k hn (by have := pos i; omega)
-    simpa [hs] using coord i
+    simpa only [hs, Int.reduceNeg, neg_neg, one_mul] using coord i
   · let i := 2 * j
-    have hs : sign i = 1 := by simp [i, sign]
+    have hs : sign i = 1 := by simp only [sign, even_two, Even.mul_right, ↓reduceIte, i]
     have hj : (i:ℤ) = 4 * k.natAbs := by dsimp [i, j]; push_cast; ring
     have ha : (k.natAbs : ℤ) = k := Int.natAbs_of_nonneg hn.le
     apply far_mod i (-k) (by omega) (by have := pos i; omega)
-    simpa [hs] using coord i
+    simpa only [Int.cast_neg, hs, Int.reduceNeg, neg_mul, one_mul] using coord i
 
 private theorem ball_isolates (k j : ℤ) (h : embedZ k ∈ B (embedZ j) 2) : k = j := by
   by_contra! hn
   apply isolated (k - j) (sub_ne_zero.mpr hn)
   intro i
-  simpa using h i
+  simpa only [map_sub, Pi.sub_apply, Pi.zero_apply, sub_zero] using h i
 
 private theorem embedding : IsEmbedding embedZ := by
   have hi : Injective embedZ := fun a b he =>
@@ -2086,7 +2100,7 @@ private theorem close (k n : ℕ) (hn : n ≤ k) : embedZ (a k) ∈ B p n := by
       dsimp [z]
       rw [←e i]
       ring
-    simp [(ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr hd]
+    simp only [(ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr hd, ZMod.val_zero, mul_zero, zero_le]
   · have hs := monoSize (show k < i by omega)
     have bound : - (size k : ℤ) ≤ sign i * a k ∧ sign i * a k ≤ size k := by
       by_cases h₁ : Even i <;> by_cases h₂ : Even k <;> simp [a, sign, h₁,h₂]
@@ -2127,7 +2141,7 @@ theorem exists_discrete_nonclosed_cyclic :
   let : T3Space A := t3
   let g : ℤ × ℤ →+ A := {
     toFun := fun x => embedZ x.1 + x.2 • p
-    map_zero' := by simp
+    map_zero' := by simp only [Prod.fst_zero, map_zero, Prod.snd_zero, zero_smul, add_zero]
     map_add' := by intro x y; simp [add_mul]; abel }
   let H := g.range
   have hg (n : ℤ) : embedZ n ∈ H := ⟨(n, 0), by simp [g]⟩
@@ -2235,7 +2249,7 @@ private theorem emb_inc (ι : ℤ →+ H) (hi : IsEmbedding ι) : IsEmbedding (i
   obtain ⟨V,hV,he⟩ := hi.isInducing.isOpen_iff.mp (isOpen_discrete ({0} : Set ℤ))
   have h0 : (0 : H) ∈ V := by
     have hm : (0 : ℤ) ∈ ι ⁻¹' V := he.symm ▸ mem_singleton 0
-    simpa using hm
+    simpa only [mem_preimage, map_zero] using hm
   constructor
   · constructor
     apply le_antisymm hc.le_induced
@@ -2781,7 +2795,7 @@ def permFilterBasis (X : Type) : GroupFilterBasis (Equiv.Perm X) where
     rintro x₀ _ ⟨A, rfl⟩
     refine ⟨_, ⟨A.map x₀.symm.toEmbedding, rfl⟩, fun h hh a ha => ?_⟩
     have := hh (x₀.symm a) (Finset.mem_map_of_mem _ ha)
-    simp [Equiv.Perm.mul_apply, Equiv.Perm.inv_def, this]
+    simp only [Equiv.Perm.inv_def, Equiv.Perm.mul_apply, this, Equiv.apply_symm_apply]
 
 /-- The topology of pointwise convergence on `Equiv.Perm X`. -/
 abbrev permTopology (X : Type) : TopologicalSpace (Equiv.Perm X) :=
@@ -2858,11 +2872,13 @@ theorem exists_stab_mul_mem [DecidableEq X] {A C : Finset X} (hAC : Disjoint A C
         have hab : a ≠ b := by
           rintro rfl
           apply haW
-          simp [hu₀, Equiv.swap_apply_left, Finset.mem_union_right _ hcC]
+          simp only [hu₀, Equiv.Perm.coe_mul, Function.comp_apply, Equiv.swap_apply_left,
+              Finset.mem_union_right _ hcC]
         have hga : g a ≠ g b := fun h => hab (g.injective h)
         have hgc : g a ≠ c := fun h => hcg (h ▸ Finset.mem_image_of_mem _ ha)
         have : (u₀ * g) a = g a := by
-          simp [hu₀, Equiv.swap_apply_of_ne_of_ne hga hgc]
+          simp only [hu₀, Equiv.Perm.coe_mul, Function.comp_apply,
+              Equiv.swap_apply_of_ne_of_ne hga hgc]
         rw [this] at haW
         exact (Finset.mem_insert.1 (hg a ha haW)).resolve_left hab
       exact ⟨u * u₀, (stab A).mul_mem hu hu₀A, fun a ha => hu' a ha⟩
@@ -3416,10 +3432,12 @@ lemma basic_inter_nonempty {x y : UpZ} {F : Finset ℝ} (m m' : ℕ) (h : ∀ i 
   classical
   refine ⟨fun i => if i ∈ F then x i else max (x i + m) (y i + m'), fun i => ?_, fun i => ?_⟩
   · by_cases hi : i ∈ F
-    · simp [hi]
+    · simp only [hi, ↓reduceIte, imp_self, add_le_iff_nonpos_right, Int.natCast_nonpos_iff,
+        true_or, and_self]
     · simp only [hi, ite_false, false_implies, true_and]; right; omega
   · by_cases hi : i ∈ F
-    · simp [hi, h i hi]
+    · simp only [hi, ↓reduceIte, h i hi, imp_self, add_le_iff_nonpos_right, Int.natCast_nonpos_iff,
+        true_or, and_self]
     · simp only [hi, ite_false, false_implies, true_and]; right; omega
 
 /-- No metric on `UpZ` induces a topology coarser than that of `UpZ`. -/
@@ -3588,9 +3606,9 @@ theorem exists_accPt_of_pseudocompact {X : Type*} [TopologicalSpace X]
     obtain ⟨f, hf, hf0, hf1⟩ :=
       CompletelyRegularSpace.completely_regular_isOpen (b n) (B n) (hBo n) (hb n)
     refine ⟨⟨fun x => 1 - (f x : ℝ), by fun_prop⟩, fun x => ?_, ?_, fun x hx => ?_⟩
-    · simpa using unitInterval.le_one (f x)
-    · simp [hf0]
-    · simp [hf1 hx]
+    · simpa only [ContinuousMap.coe_mk, sub_nonneg] using unitInterval.le_one (f x)
+    · simp only [ContinuousMap.coe_mk, hf0, Icc.coe_zero, sub_zero]
+    · simp only [ContinuousMap.coe_mk, hf1 hx, Pi.one_apply, Icc.coe_one, sub_self]
   choose f hf0 hf1 hfB using bump
   set g : ℕ → X → ℝ := fun n x => n * f n x with hg
   have hsupp : ∀ n, Function.support (g n) ⊆ B n := by
@@ -3607,7 +3625,7 @@ theorem exists_accPt_of_pseudocompact {X : Type*} [TopologicalSpace X]
   have h1 : g n (b n) ≤ ∑ᶠ m, g m (b n) :=
     single_le_finsum n hfin fun m => mul_nonneg (Nat.cast_nonneg m) (hf0 m _)
   have h2 : ∑ᶠ m, g m (b n) ≤ M := hM ⟨b n, rfl⟩
-  have h3 : g n (b n) = n := by simp [hg, hf1]
+  have h3 : g n (b n) = n := by simp only [hg, hf1, mul_one]
   linarith
 
 variable {G : Type*} [Group G] [TopologicalSpace G]
@@ -3647,7 +3665,7 @@ theorem exists_open_inv_mul_subset [ContinuousMul G] [CompletelyRegularSpace G] 
     have ha'D := htD ((closure_minimal interior_subset htc) ha')
     apply hb'.2
     have := hVC _ ha'D.2 _ hV'
-    simpa [mul_assoc] using this
+    simpa only [mem_ofPred_eq, mul_assoc, mul_inv_cancel_left] using this
   choose T B hTo hTn hBo hBn hBS hTS hTB using step
   -- the nested sequence
   let Tn : {S : Set G // IsOpen S ∧ S.Nonempty} → Set G := fun S =>
@@ -3703,15 +3721,16 @@ theorem isTopologicalGroup_of_locallyPseudocompact [ContinuousMul G] [Completely
       exact this (hWo.mem_nhds hw)
     refine mem_map.2 <| mem_of_superset hN fun x hx => hCU ?_
     have := hW _ hx _ hw
-    simpa [mul_inv_rev] using this
+    simpa only [mul_inv_rev, inv_mul_cancel_right] using this
   refine { toContinuousMul := ‹_›, toContinuousInv := ⟨continuous_iff_continuousAt.2 fun y => ?_⟩ }
   have hy : 𝓝 y = map (fun z => y * z) (𝓝 1) := by
-    simpa using ((Homeomorph.mulLeft y).map_nhds_eq (1 : G)).symm
+    simpa only [Homeomorph.coe_mulLeft,
+        mul_one] using ((Homeomorph.mulLeft y).map_nhds_eq (1 : G)).symm
   rw [ContinuousAt, hy, tendsto_map'_iff]
   have hr : Tendsto (fun z : G => z * y⁻¹) (𝓝 1) (𝓝 y⁻¹) := by
     exact (continuous_mul_const y⁻¹).tendsto' 1 y⁻¹ (by simp)
   refine (hr.comp hinv1).congr fun z => ?_
-  simp [Function.comp, mul_inv_rev]
+  simp only [Function.comp, mul_inv_rev]
 
 /-- **TBE-OP-1118** holds: every locally pseudocompact paratopological group is a topological
 group. -/
@@ -3764,7 +3783,7 @@ private theorem capture (hG : IsPrecompactGroup G) (p : Ultrafilter G)
   refine ⟨g * x⁻¹, ?_⟩
   filter_upwards [hg] with a ha
   obtain ⟨v, hv, rfl⟩ := ha
-  simpa [mul_assoc] using (show x * v ∈ O from hv)
+  simpa only [mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel_left] using (show x * v ∈ O from hv)
 
 private theorem right_small (hG : IsPrecompactGroup G) (p : Ultrafilter G)
     {W : Set G} (hw : W ∈ 𝓝 (1 : G)) :
@@ -3776,7 +3795,7 @@ private theorem right_small (hG : IsPrecompactGroup G) (p : Ultrafilter G)
   let A := {a : G | c⁻¹ * a⁻¹ ∈ U ∩ V}
   refine ⟨A, hh, fun a ha b hb => ?_⟩
   have h := hUV (a := (c⁻¹ * a⁻¹, c⁻¹ * b⁻¹)) ⟨ha.1, hb.2⟩
-  simpa [mul_assoc] using h
+  simpa only [mem_preimage, mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left] using h
 
 /-- At each point of this open set, the ultrafilter of translates of a given real
 function is bounded on some neighborhood. -/
@@ -3793,7 +3812,7 @@ theorem dense_boundedRegion (hG : IsPrecompactGroup G) (p : Ultrafilter G)
     exact ⟨x⁻¹, by simpa using hx⟩)
   have hy' : ∀ᶠ a in p, a⁻¹ * y ∈ O := by
     filter_upwards [hy] with a ha
-    simpa using ha
+    simpa only [inv_preimage, Set.mem_inv, mul_inv_rev, inv_inv] using ha
   let M := |f y| + 1
   have ht : Continuous (fun v : G × G => |f (v.1 * v.2)|) := (hf.comp continuous_mul).abs
   have hnhood : {v : G × G | |f (v.1 * v.2)| < M} ∈ 𝓝 (1, y) :=
@@ -3910,7 +3929,7 @@ theorem not_homeomorph_group (H : Type) [Group H] [TopologicalSpace H] [IsTopolo
   have : LocallyCompactSpace H := e.symm.isOpenEmbedding.locallyCompactSpace
   have hH : IsLindelof (univ : Set H) := isLindelof_univ
   apply not_isLindelof_univ
-  simpa using hH.image e.symm.continuous
+  simpa only [image_univ, EquivLike.range_eq_univ] using hH.image e.symm.continuous
 
 /-- Open Problem 1.4.1 of Arhangel'skii–Tkachenko has a negative answer: the cube `(ℤ/2)^ℝ` is a
 nontrivial zero-dimensional Hausdorff topological group whose punctured space is not homeomorphic
@@ -4038,7 +4057,7 @@ theorem isIdempotentUltrafilter_iff : p * p = p ↔ IsIdempotentUltrafilter p :=
 theorem isOpen_preimage_mul_left {U : Set G} (hU : @IsOpen G (τ p) U) (g : G) :
     @IsOpen G (τ p) { x | g * x ∈ U } := by
   intro x hx
-  simpa [mul_assoc] using hU _ hx
+  simpa only [mem_ofPred_eq, mul_assoc] using hU _ hx
 
 /-- In `τ p`, left translations are continuous. -/
 theorem continuous_mul_left' (g : G) : @Continuous G G (τ p) (τ p) (g * ·) :=
@@ -4054,7 +4073,7 @@ theorem isOpen_subgroup {H : Subgroup G} (hH : (H : Set G) ∈ p) :
 /-- An open subgroup belongs to `p`. -/
 theorem mem_of_isOpen_subgroup {H : Subgroup G} (hH : @IsOpen G (τ p) (H : Set G)) :
     (H : Set G) ∈ p := by
-  simpa using hH 1 H.one_mem
+  simpa only [one_mul, SetLike.mem_coe, SetLike.setOfPred_mem_eq] using hH 1 H.one_mem
 
 /-- If every element `x ≠ 1` lies outside some subgroup belonging to `p`, then `τ p` is
 Hausdorff. -/
@@ -4070,7 +4089,7 @@ theorem t2Space (hsep : ∀ x : G, x ≠ 1 → ∃ H : Subgroup G, (H : Set G) �
     by simp, by simp, ?_⟩
   refine Set.disjoint_left.2 fun y hya hyb => hx ?_
   have := H.mul_mem hya (H.inv_mem hyb)
-  simpa [mul_assoc] using this
+  simpa only [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left] using this
 
 /-- If `p` contains, for each `f`, the involutions commuting with `f`, then `τ p` is a
 quasitopological group. -/
@@ -4108,7 +4127,7 @@ theorem translate_star_mem (hp : p * p = p) {A : Set G} {g : G} (hg : g ∈ star
     { h | g * h ∈ star p A } ∈ p := by
   have h1 : { h | g * h ∈ A } ∈ p * p := by rw [hp]; exact hg.2
   have h2 : { h | { k | g * h * k ∈ A } ∈ p } ∈ p :=
-    mem_of_superset (mem_mul_iff.1 h1) fun h hh => by simpa [mul_assoc] using hh
+    mem_of_superset (mem_mul_iff.1 h1) fun h hh => by simpa only [mul_assoc, mem_ofPred_eq] using hh
   have h3 := inter_mem hg.2 h2
   exact h3
 
@@ -4152,7 +4171,7 @@ theorem extremallyDisconnected (hp : p * p = p) : @ExtremallyDisconnected G (τ 
   · have h1 : { h | y * h ∈ U } ∈ p * p := by rw [hp]; exact hy
     refine mem_of_superset (mem_mul_iff.1 h1) fun h hh => Or.inr ?_
     change { k | y * h * k ∈ U } ∈ p
-    simpa [mul_assoc] using hh
+    simpa only [mul_assoc, mem_ofPred_eq] using hh
 
 end Generic
 
@@ -4161,7 +4180,8 @@ end Generic
 /-- The subgroup of permutations of `ℕ` moving only finitely many points. -/
 def finitary : Subgroup (Equiv.Perm ℕ) where
   carrier := { f | { a | f a ≠ a }.Finite }
-  one_mem' := by simp
+  one_mem' := by simp only [ne_eq, mem_ofPred_eq, Equiv.Perm.coe_one, id_eq, not_true_eq_false,
+      ofPred_false, finite_empty]
   mul_mem' {f g} hf hg := by
     refine (Set.Finite.union hf hg).subset fun a ha => ?_
     by_contra h
@@ -4182,7 +4202,7 @@ theorem finite_support (g : FinPerm) : { a | (g : Equiv.Perm ℕ) a ≠ a }.Fini
 def supp (g : FinPerm) : Finset ℕ := (finite_support g).toFinset
 
 theorem mem_supp {g : FinPerm} {a : ℕ} : a ∈ supp g ↔ (g : Equiv.Perm ℕ) a ≠ a := by
-  simp [supp]
+  simp only [supp, ne_eq, Finite.mem_toFinset, mem_ofPred_eq]
 
 theorem mul_apply' (g h : FinPerm) (a : ℕ) :
     ((g * h : FinPerm) : Equiv.Perm ℕ) a = (g : Equiv.Perm ℕ) ((h : Equiv.Perm ℕ) a) := rfl
@@ -4235,7 +4255,7 @@ theorem Sparse.mono {A B : Set FinPerm} (hAB : A ⊆ B) (hA : Sparse A) : Sparse
 
 theorem not_sparse_empty : ¬ Sparse ∅ := by
   rintro ⟨x, hx⟩
-  simp at hx
+  simp only [image_empty, finite_empty, Set.Finite.not_infinite] at hx
 
 theorem not_sparse_union {A B : Set FinPerm} (hA : ¬ Sparse A) (hB : ¬ Sparse B) :
     ¬ Sparse (A ∪ B) := by
@@ -4333,7 +4353,7 @@ instance : φ.NeBot := by
 theorem K_nonempty : K.Nonempty := by
   refine ⟨Ultrafilter.of φ, fun F => Ultrafilter.of_le φ ⟨F, by simpa using not_sparse_empty⟩,
     fun A hA => Ultrafilter.of_le φ ⟨∅, fun h => hA (h.mono fun g hg => ?_)⟩⟩
-  simpa using hg.2
+  simpa only [mem_compl_iff, not_not] using hg.2
 
 theorem mul_mem_K {p q : Ultrafilter FinPerm} (hp : p ∈ K) (hq : q ∈ K) : p * q ∈ K := by
   refine ⟨fun F => mem_mul_iff.2 (mem_of_superset (hp.1 F) fun g hg => ?_), fun A hA => ?_⟩

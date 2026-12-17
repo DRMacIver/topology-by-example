@@ -1216,7 +1216,9 @@ theorem sum_faces {M : Type*} [AddCommGroup M] (G : ℕ → M) (l : List ℕ)
     ((faces l).map fun p ↦ p.2 • G p.1).sum =
       ∑ x ∈ l.toFinset, ((-1 : ℤ) ^ (l.filter (· < x)).length) • G (tmask (l.erase x)) := by
   induction l generalizing G with
-  | nil => simp [faces_nil]
+  | nil => simp only [faces_nil, List.map_nil, List.sum_nil, List.toFinset_nil, Int.reduceNeg,
+      List.filter_nil, List.length_nil, pow_zero, List.erase_nil, one_smul, Finset.sum_const,
+      Finset.card_empty, zero_nsmul]
   | cons a t ih =>
     obtain ⟨hat, ht⟩ := List.pairwise_cons.mp hl
     have hnot : a ∉ t := fun h ↦ lt_irrefl a (hat a h)
@@ -1228,10 +1230,10 @@ theorem sum_faces {M : Type*} [AddCommGroup M] (G : ℕ → M) (l : List ℕ)
     · have hf : (a :: t).filter (· < a) = t := by
         rw [List.filter_cons_of_neg (by simp), List.filter_eq_self.mpr]
         intro x hx
-        simpa using hat x hx
+        simpa only [decide_eq_true_eq, gt_iff_lt] using hat x hx
       rw [hf, List.erase_cons_head]
     · refine Finset.sum_congr rfl fun x hx ↦ ?_
-      have hx : x ∈ t := by simpa using hx
+      have hx : x ∈ t := by simpa only [List.mem_toFinset] using hx
       have hxa : x < a := hat x hx
       rw [List.filter_cons_of_neg (by simp; omega),
         List.erase_cons_tail (by simp; omega), tmask_cons, Nat.lor_comm]
@@ -1302,7 +1304,7 @@ theorem sum_eq_zero_of_isZero {s : List (ℕ × ℤ)} (h : isZero s = true) :
     (s.map fun p ↦ p.2 • G p.1).sum = 0 := by
   have := treeVal_addInto G s .leaf
   rw [treeVal_eq_zero_of_all G _ h] at this
-  simpa [treeVal, Tree.sum] using this.symm
+  simpa only [treeVal, Tree.sum, zero_add] using this.symm
 
 end Trees
 
@@ -1502,7 +1504,8 @@ theorem OrderComplexAcyclic.of_homotopy (h : ∀ k, ChainSpace R α k →ₗ[R] 
     refine ⟨h (k + 1) x, ?_⟩
     have := congr($(hsucc k) x)
     rw [LinearMap.mem_ker] at hx
-    simpa [hx] using this
+    simpa only [LinearMap.add_apply, LinearMap.coe_comp, Function.comp_apply, hx, map_zero,
+        add_zero, LinearMap.id_coe, id_eq] using this
 
 /-! ### Degree zero -/
 
@@ -1528,7 +1531,8 @@ theorem boundary_zero_apply (x : ChainSpace R α 1) :
       LinearMap.toSpanSingleton R (ChainSpace R α 0) (Finsupp.single default 1) ∘ₗ
         augmentation R (Chain α 1) := by
     refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
-    simp [boundary_zero_single, augmentation_single]
+    simp only [Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
+        boundary_zero_single, augmentation_single, LinearMap.toSpanSingleton_apply, one_smul]
   exact congr($this x)
 
 /-- A `0`-chain lies in the kernel of the augmentation map exactly when its coefficients sum to
@@ -1538,7 +1542,8 @@ theorem boundary_zero_eq_zero_iff (x : ChainSpace R α 1) :
   rw [boundary_zero_apply]
   constructor
   · intro h
-    simpa using congr($h default)
+    simpa only [Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.single_eq_same,
+        Finsupp.coe_zero, Pi.zero_apply] using congr($h default)
   · intro h
     rw [h, zero_smul]
 
@@ -1593,12 +1598,14 @@ theorem boundary_mapChainSpace (f : α ↪o β) (k : ℕ) (x : ChainSpace R α (
 theorem mapChainSpace_comp {γ : Type u} [PartialOrder γ] (f : α ↪o β) (g : β ↪o γ) (k : ℕ) :
     mapChainSpace R g k ∘ₗ mapChainSpace R f k = mapChainSpace R (f.trans g) k := by
   refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
-  simp [mapChainSpace_single, Chain.map_map]
+  simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply, mapChainSpace_single,
+      Chain.map_map]
 
 theorem mapChainSpace_refl (k : ℕ) :
     mapChainSpace R (RelEmbedding.refl (α := α) (· ≤ ·)) k = LinearMap.id := by
   refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
-  simp [mapChainSpace_single, Chain.map_refl]
+  simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply, mapChainSpace_single,
+      Chain.map_refl, LinearMap.id_comp]
 
 theorem mapChainSpace_injective (f : α ↪o β) (k : ℕ) :
     Function.Injective (mapChainSpace R f k) :=
@@ -1608,7 +1615,8 @@ theorem augmentation_mapChainSpace (f : α ↪o β) {k : ℕ} (x : ChainSpace R 
     augmentation R _ (mapChainSpace R f k x) = augmentation R _ x := by
   have : augmentation R (Chain β k) ∘ₗ mapChainSpace R f k = augmentation R _ := by
     refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
-    simp [mapChainSpace_single, augmentation_single]
+    simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
+        mapChainSpace_single, augmentation_single]
   exact congr($this x)
 
 /-- A chain-module vector comes from `U` exactly when all the chains in its support lie in `U`. -/
@@ -1897,7 +1905,7 @@ theorem cm_maskSet {m : ℕ} (hm : ∀ j, m.testBit j = true → j < c.n) : cm (
   · simpa [h] using ⟨⟨j, hm j h⟩, h, rfl⟩
   · have h' : ¬ ∃ x ∈ c.maskSet m, x.val = j := fun ⟨x, hx, he⟩ ↦ h (he ▸ mem_maskSet.mp hx)
     rw [decide_eq_false h']
-    simpa using h
+    simpa only [Bool.false_eq, Bool.not_eq_true] using h
 
 theorem testBit_tmask_lt {l : List ℕ} (hlt : ∀ x ∈ l, x < c.n) :
     ∀ j, (tmask l).testBit j = true → j < c.n := fun j hj ↦ hlt j (by simpa using hj)
@@ -2580,7 +2588,8 @@ end Digits
 /-! ### Fields, signs and supports -/
 
 theorem tb_eq (m j : ℕ) : tb m j = m.testBit j := by
-  simp [tb, Nat.testBit, Nat.and_one_is_mod]
+  simp only [tb, Nat.shiftRight_eq', Nat.land_eq, Nat.and_one_is_mod, Nat.testBit,
+      Nat.one_and_eq_mod_two, Nat.mod_two_bne_zero]
   rfl
 
 theorem natAbs_sgnF (n : ℕ) : (sgnF n).natAbs = 1 := by
@@ -2635,7 +2644,7 @@ theorem ev_eq_fsum (W : ℕ) (s : List (ℕ × ℤ)) : ev W s = fsum (unitv W) s
 theorem fsum_map_mul (a : ℤ) (s : List (ℕ × ℤ)) :
     fsum G (s.map fun q ↦ (q.1, a * q.2)) = a • fsum G s := by
   have := fsum_scale G a s
-  simpa [scale] using this
+  simpa only [scale, lmap_eq] using this
 
 theorem fsum_map_fst (f : ℕ → ℕ) (s : List (ℕ × ℤ)) :
     fsum G (s.map fun p ↦ (f p.1, p.2)) = fsum (fun j ↦ G (f j)) s := by
@@ -2667,7 +2676,8 @@ theorem rowEv_eq (W : ℕ) (lvP lv lvN : FLevel) (L i : ℕ) :
       else 0) = lv.cells.map fun C ↦ C.φ i • fsum (unitv W) C.z := by
     refine List.map_congr_left fun C _ ↦ ?_
     cases h : tb C.supp i
-    · simp [FCell.φ_of_not_tb h]
+    · simp only [FCell.φ_of_not_tb h, Int.mul_def, zero_mul, cond_eq_ite, Bool.false_eq_true,
+        ↓reduceIte, Int.zsmul_eq_mul]
     · rfl
   rw [this]
   change unitv W i - fsum _ _ - fsum _ _ - _ = _
@@ -2683,7 +2693,7 @@ theorem l1_map_mul (a : ℤ) (s : List (ℕ × ℤ)) :
   simp only [l1_eq, List.map_map, Function.comp_def, Int.natAbs_mul, List.sum_map_mul_left]
 
 theorem l1_scale (a : ℤ) (s : List (ℕ × ℤ)) : l1 (scale a s) = a.natAbs * l1 s := by
-  simpa [scale] using l1_map_mul a s
+  simpa only [scale, lmap_eq] using l1_map_mul a s
 
 theorem l1_flatMap {α : Type} (f : α → List (ℕ × ℤ)) (l : List α) :
     l1 (l.flatMap f) = (l.map fun a ↦ l1 (f a)).sum := by
@@ -2928,7 +2938,7 @@ theorem Tables.idxOf_maskAt {i : ℕ} (hi : i < (F.lvl L).nl) :
   · rw [← tupAt_eq (hT.lt_length hi), hT.mask i hi]
     simp only [BEq.rfl]
   · rw [← tupAt_eq (hT.lt_length (by omega)), hT.mask j (by omega)]
-    simpa using (hT.lt j i hj hi).ne
+    simpa only [beq_eq_false_iff_ne, ne_eq] using (hT.lt j i hj hi).ne
 
 variable {M : Type*} [AddCommGroup M] (G : ℕ → M)
 
@@ -3014,11 +3024,16 @@ theorem flatMap_range {α : Type} (g : ℕ → List α) (L : ℕ) (hg : ∀ M, M
     by_cases h₁ : T = L
     · subst h₁
       by_cases h₀ : 0 < T
-      · simp [h₀, show T - 1 < T by omega, show T - 1 < T + 1 by omega]
-      · simp [h₀]
+      · simp only [h₀, show T - 1 < T by omega, and_self, ↓reduceIte, lt_self_iff_false,
+          List.append_nil, show T - 1 < T + 1 by omega, lt_add_iff_pos_right, Order.lt_one_iff]
+      · simp only [h₀, tsub_lt_self_iff, Order.lt_one_iff, and_true, and_self, ↓reduceIte,
+          lt_self_iff_false, List.append_nil, List.nil_append, Order.lt_add_one_iff,
+          tsub_le_iff_right, le_add_iff_nonneg_right, zero_le, lt_add_iff_pos_right]
     · by_cases h₂ : T + 1 = L
       · subst h₂
-        simp
+        simp only [lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le, add_tsub_cancel_right,
+            lt_self_iff_false, and_false, ↓reduceIte, add_lt_iff_neg_left, not_lt_zero,
+            List.append_nil, List.nil_append, lt_add_iff_pos_right, Order.lt_one_iff, and_self]
       · rw [hg T h₁ h₂, List.append_nil]
         congr 1
         · congr 1
@@ -3090,7 +3105,8 @@ theorem FCert.cls_toCert {L : ℕ} (hL : L < F.levels.length) :
   rw [hA]
   by_cases h0 : L = 0
   · subst h0
-    simp [F.bcells_zero_of_ok hF]
+    simp only [lt_self_iff_false, zero_tsub, false_and, ↓reduceIte, List.nil_append,
+        F.bcells_zero_of_ok hF, List.map_nil]
   · obtain ⟨K, rfl⟩ : ∃ K, L = K + 1 := ⟨L - 1, by omega⟩
     have hK := (F.cells_facts_of_ok hF (by omega : K < F.levels.length)).2.2.2.1
     have hB : ((F.lvl K).pairs.zip (F.lvl (K + 1)).bcells).map (fun x ↦ x.2.toCell c (K + 1)) =
@@ -3546,7 +3562,11 @@ theorem augmentation_concreteBoundary_zero {X : Type u} [TopologicalSpace X]
     (c : ConcreteChain R X 1) : augmentation R _ (concreteBoundary R X 0 c) = 0 := by
   have : augmentation R _ ∘ₗ concreteBoundary R X 0 = 0 := by
     refine Finsupp.lhom_ext' fun σ ↦ LinearMap.ext_ring ?_
-    simp [concreteBoundary_single, augmentation_single, Fin.sum_univ_two]
+    simp only [Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
+        concreteBoundary_single, Finsupp.smul_single, smul_eq_mul, mul_one, Fin.sum_univ_two,
+        Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, pow_zero, Nat.mod_succ, pow_one,
+        Finsupp.single_neg, map_add, augmentation_single, map_neg, add_neg_cancel,
+        LinearMap.zero_comp, LinearMap.zero_apply]
   exact congr($this c)
 
 theorem exactAt_concreteSingularChainComplex {X : Type u} [TopologicalSpace X] (n : ℕ)
@@ -3561,7 +3581,8 @@ theorem augmentation_compareChain_zero (x : ChainSpace R P 1) :
     augmentation R _ (compareChain R P 0 x) = augmentation R _ x := by
   have : augmentation R _ ∘ₗ compareChain R P 0 = augmentation R _ := by
     refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
-    simp [compareChain_single, augmentation_single]
+    simp only [Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
+        compareChain_single, augmentation_single]
   exact congr($this x)
 
 /-- **Base case.** For a partial order with a least element, carrying the upper-set topology, the
@@ -3751,7 +3772,9 @@ def smallCompareChain (n : ℕ) : ChainSpace R P (n + 1) →ₗ[R] SmallChain R 
 theorem smallChainIncl_comp_smallCompareChain (n : ℕ) :
     smallChainIncl R U V n ∘ₗ smallCompareChain R U V hcov n = compareChain R P n := by
   refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext_ring ?_
-  simp [smallChainIncl, smallCompareChain, compareChain_single]
+  simp only [smallChainIncl, smallCompareChain, LinearMap.coe_comp, Function.comp_apply,
+      Finsupp.lsingle_apply, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single,
+      compareChain_single]
 
 /-- The comparison chain map into `{U, V}`-small singular chains. -/
 def smallComparison : orderChainComplex R P ⟶ smallSingularChainComplex R U V :=

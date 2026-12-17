@@ -381,7 +381,7 @@ theorem largeInductiveDimLe_zero_iff : LargeInductiveDimLe 0 X ↔
     obtain ⟨C, hC, hFC, hCU⟩ := h F Uᶜ hF hU.isClosed_compl
       (subset_compl_iff_disjoint_right.1 (by rwa [compl_compl]))
     refine ⟨C, hC.isOpen, hFC, ?_, hC.frontier_eq⟩
-    simpa using subset_compl_iff_disjoint_right.2 hCU
+    simpa only [compl_compl] using subset_compl_iff_disjoint_right.2 hCU
 
 /-- A Lindelöf zero-dimensional space has `Ind ≤ 0`. -/
 theorem largeInductiveDimLe_zero_of_lindelof [LindelofSpace X] [ZeroDimensionalSpace X] :
@@ -597,7 +597,7 @@ theorem coveringDimLe_of_homeomorph {n : ℕ} {Z₁ : Type v} {Z₂ : Type w}
     fun y ↦ hord (e.symm y)⟩
   · obtain ⟨i, hi⟩ := (hV j).2
     refine ⟨i, fun y hy ↦ ?_⟩
-    simpa using hi hy
+    simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hi hy
   · rw [← preimage_iUnion, hVc, preimage_univ]
 
 /-- `dim ≤ n` is invariant under homeomorphisms. -/
@@ -1085,14 +1085,14 @@ theorem exists_swelling_aux [NormalSpace Y] {k : ℕ} (H U : Fin k → Set Y)
       normal_exists_closure_subset (hH a) ((hU a).inter hAc.isOpen_compl) hHA
     refine ⟨Function.update E a (closure G), fun i ↦ ?_, fun i ↦ ?_, fun i ↦ ?_, ?_, ?_⟩
     · by_cases hi : i = a
-      · subst hi; simp
-      · simp [hi, hEc i]
+      · subst hi; simp only [Function.update_self, isClosed_closure]
+      · simp only [ne_eq, hi, not_false_eq_true, Function.update_of_ne, hEc i]
     · by_cases hi : i = a
-      · subst hi; simpa using hHG.trans subset_closure
-      · simp [hi, hHE i]
+      · subst hi; simpa only [Function.update_self] using hHG.trans subset_closure
+      · simp only [ne_eq, hi, not_false_eq_true, Function.update_of_ne, hHE i]
     · by_cases hi : i = a
-      · subst hi; simpa using hGcl.trans inter_subset_left
-      · simp [hi, hEU i]
+      · subst hi; simpa only [Function.update_self] using hGcl.trans inter_subset_left
+      · simp only [ne_eq, hi, not_false_eq_true, Function.update_of_ne, hEU i]
     · intro i hi
       by_cases hia : i = a
       · subst hia
@@ -1104,16 +1104,16 @@ theorem exists_swelling_aux [NormalSpace Y] {k : ℕ} (H U : Fin k → Set Y)
       by_cases haJ : a ∈ J
       · refine eq_empty_of_forall_notMem fun y hy ↦ ?_
         have hya : y ∈ closure G := by
-          simpa using mem_iInter₂.1 hy a haJ
+          simpa only [Function.update_self] using mem_iInter₂.1 hy a haJ
         have hyA : y ∈ A := by
           refine mem_iUnion₂.2 ⟨J, ⟨haJ, hJ⟩, mem_iInter₂.2 fun j hj ↦ ?_⟩
           have hja := (Finset.mem_erase.1 hj).1
-          simpa [Function.update_of_ne hja] using mem_iInter₂.1 hy j (Finset.mem_erase.1 hj).2
+          simpa only [Function.update_of_ne hja] using mem_iInter₂.1 hy j (Finset.mem_erase.1 hj).2
         exact (hGcl hya).2 hyA
       · have heq : (⋂ j ∈ J, Function.update E a (closure G) j) = ⋂ j ∈ J, E j := by
           refine iInter₂_congr fun j hj ↦ ?_
           have hja : j ≠ a := fun h ↦ haJ (h ▸ hj)
-          simp [Function.update_of_ne hja]
+          simp only [Function.update_of_ne hja]
         rw [heq]
         exact hEn J hJ
 
@@ -1151,7 +1151,7 @@ theorem exists_closed_shrink_rel [NormalSpace Y] {n : ℕ}
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · refine ⟨fun _ ↦ ∅, fun _ ↦ isClosed_empty, fun _ ↦ empty_subset _, ?_, fun x ↦ by simp⟩
     intro x hx
-    simpa using hRW hx
+    simpa only [iUnion_of_empty, mem_empty_iff_false] using hRW hx
   · have hcov : (⋃ i, (W i ∪ Rᶜ)) = univ := by
       refine eq_univ_of_forall fun x ↦ ?_
       by_cases hx : x ∈ R
@@ -1677,21 +1677,23 @@ instance : Countable RatCircleIdx := by
 
 /-- The real part of the centre. -/
 @[simp] theorem RatCircleIdx.centre_re (c : RatCircleIdx) : c.centre.re = c.p := by
-  simp [RatCircleIdx.centre]
+  simp only [centre, add_re, ratCast_re, mul_re, I_re, mul_zero, ratCast_im, I_im, mul_one,
+      sub_self, add_zero]
 
 /-- The imaginary part of the centre. -/
 @[simp] theorem RatCircleIdx.centre_im (c : RatCircleIdx) : c.centre.im = c.q := by
-  simp [RatCircleIdx.centre]
+  simp only [centre, add_im, ratCast_im, mul_im, ratCast_re, I_im, mul_one, I_re, mul_zero,
+      add_zero, zero_add]
 
 /-- The radius is positive. -/
 theorem RatCircleIdx.radius_pos (c : RatCircleIdx) : 0 < c.radius := by
-  simpa [RatCircleIdx.radius] using c.r_pos
+  simpa only [radius, Rat.cast_pos] using c.r_pos
 
 /-- Two indices with the same centre and radius are equal. -/
 theorem RatCircleIdx.eq_of_centre_radius {c d : RatCircleIdx} (h1 : c.centre = d.centre)
     (h2 : c.radius = d.radius) : c = d := by
-  have hp : (c.p : ℝ) = d.p := by simpa using congrArg Complex.re h1
-  have hq : (c.q : ℝ) = d.q := by simpa using congrArg Complex.im h1
+  have hp : (c.p : ℝ) = d.p := by simpa only [Rat.cast_inj, centre_re] using congrArg Complex.re h1
+  have hq : (c.q : ℝ) = d.q := by simpa only [Rat.cast_inj, centre_im] using congrArg Complex.im h1
   have hr : (c.r : ℝ) = d.r := h2
   obtain ⟨p, q, r, _⟩ := c
   obtain ⟨p', q', r', _⟩ := d
@@ -1762,7 +1764,7 @@ theorem ratCircle_inter_finite {c d : RatCircleIdx} (hcd : c ≠ d) :
     set v := u * (starRingEnd ℂ) e
     have hvre : v.re = k := by simp only [k]; linarith
     have hvn : v.re ^ 2 + v.im ^ 2 = r ^ 2 * normSq e := by
-      have : normSq v = normSq u * normSq e := by simp [v, normSq_mul]
+      have : normSq v = normSq u * normSq e := by simp only [normSq_mul, normSq_conj, v]
       rw [hu, normSq_apply] at this
       nlinarith
     have hvim : v.im = β ∨ v.im = -β := by
@@ -1807,7 +1809,7 @@ theorem mem_Q_of_rat {c : RatCircleIdx} {z : ℂ} (hz : z ∈ ratCircle c) {a b 
     apply Complex.ext <;> simp [d, RatCircleIdx.centre]
   rw [this, norm_neg, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by
     have := c.r_pos; positivity)]
-  simp [d, RatCircleIdx.radius]
+  simp only [Rat.cast_add, Rat.cast_one, RatCircleIdx.radius, d]
 
 /-! ### Density of `Q` on each rational circle -/
 
@@ -1935,7 +1937,7 @@ theorem exists_ratCircleIdx_ball (z : ℂ) {ε : ℝ} (hε : 0 < ε) :
     exact_mod_cast this
   let d : RatCircleIdx := ⟨p, q, ρ, hρ⟩
   have hc : d.centre = (((0 : ℝ) + p : ℝ) : ℂ) + (((0 : ℝ) + q : ℝ) : ℂ) * I := by
-    simp [d, RatCircleIdx.centre]
+    simp only [RatCircleIdx.centre, zero_add, ofReal_ratCast, d]
   have hrad : d.radius = ρ := rfl
   refine ⟨d, ?_, ?_, ?_⟩
   · rw [mem_ball, hc, hrad]
@@ -2024,12 +2026,14 @@ def squareMap (c : ℂ) (L δ : ℝ) (x : Fin 2 → unitInterval) : ℂ :=
 /-- Real part of `squareMap`. -/
 theorem squareMap_re (c : ℂ) (L δ : ℝ) (x : Fin 2 → unitInterval) :
     (squareMap c L δ x).re = c.re + (x 0 : ℝ) * L := by
-  simp [squareMap]
+  simp only [squareMap, Fin.isValue, ofReal_mul, add_re, mul_re, ofReal_re, ofReal_im, mul_zero,
+      sub_zero, I_re, mul_im, zero_mul, add_zero, I_im, mul_one, sub_self]
 
 /-- Imaginary part of `squareMap`. -/
 theorem squareMap_im (c : ℂ) (L δ : ℝ) (x : Fin 2 → unitInterval) :
     (squareMap c L δ x).im = c.im + (x 1 : ℝ) * δ := by
-  simp [squareMap]
+  simp only [squareMap, Fin.isValue, ofReal_mul, add_im, mul_im, ofReal_re, ofReal_im, mul_zero,
+      zero_mul, add_zero, mul_re, sub_zero, I_im, mul_one, I_re]
 
 /-- `squareMap` is continuous. -/
 theorem continuous_squareMap (c : ℂ) (L δ : ℝ) : Continuous (squareMap c L δ) := by
@@ -2244,7 +2248,8 @@ theorem subset_treeCl (R : List ℕ → Set X) (v u : List ℕ) : R (v ++ u) ⊆
 theorem treeCl_cons_subset (R : List ℕ → Set X) (n : ℕ) (u : List ℕ) :
     treeCl R (n :: u) ⊆ treeCl R u := by
   refine closure_mono (iUnion_subset fun v => ?_)
-  have : v ++ n :: u = (v ++ [n]) ++ u := by simp
+  have : v ++ n :: u = (v ++ [n]) ++ u := by simp only [List.append_assoc, List.cons_append,
+      List.nil_append]
   rw [this]
   exact subset_iUnion (fun v => R (v ++ u)) _
 
@@ -2252,7 +2257,7 @@ theorem treeCl_cons_subset (R : List ℕ → Set X) (n : ℕ) (u : List ℕ) :
 theorem treeCl_append_subset (R : List ℕ → Set X) (v u : List ℕ) :
     treeCl R (v ++ u) ⊆ treeCl R u := by
   induction v with
-  | nil => simp
+  | nil => simp only [List.nil_append, Std.le_refl]
   | cons n v ih => exact (treeCl_cons_subset R n (v ++ u)).trans ih
 
 omit [TopologicalSpace X] in
@@ -2260,7 +2265,7 @@ omit [TopologicalSpace X] in
 theorem bound_append_subset {B : List ℕ → Set X} (hBB : ∀ u n, B (n :: u) ⊆ B u)
     (v u : List ℕ) : B (v ++ u) ⊆ B u := by
   induction v with
-  | nil => simp
+  | nil => simp only [List.nil_append, Std.le_refl]
   | cons n v ih => exact (hBB (v ++ u) n).trans ih
 
 /-- The closure over the descendants of `u` lies in a closed bound `B u` when the bounds are
@@ -2284,7 +2289,8 @@ theorem treeCl_eq [RegularSpace X] {R B : List ℕ → Set X} (hR : ∀ u, IsClo
     · exact subset_union_left
     · refine Subset.trans ?_ ((subset_iUnion (fun n => treeCl R (n :: u)) n).trans
         subset_union_right)
-      have : v'.concat n ++ u = v' ++ n :: u := by simp
+      have : v'.concat n ++ u = v' ++ n :: u := by simp only [List.concat_eq_append,
+          List.append_assoc, List.cons_append, List.nil_append]
       rw [this]
       exact subset_treeCl R v' (n :: u)
   · refine isClosed_union_iUnion_of_eventually (hR u) (fun n => isClosed_treeCl R _) ?_
@@ -2343,7 +2349,7 @@ theorem tendsto_one_div_a (ha : StrictMono a) :
     Tendsto (fun k => 1 / (a k : ℝ)) atTop (𝓝 0) := by
   have h1 : Tendsto (fun k => (a k : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp ha.tendsto_atTop
-  simpa [one_div, Function.comp_def] using tendsto_inv_atTop_zero.comp h1
+  simpa only [one_div, Function.comp_def] using tendsto_inv_atTop_zero.comp h1
 
 end Annuli
 
@@ -2363,7 +2369,7 @@ def mid (t : List ℕ) : ℝ := lft t + (1 / 2 : ℝ) ^ (t.length + 1)
 
 /-- The interval `I t` has length `2 ^ (-|t|)`. -/
 theorem rgt_sub_lft (t : List ℕ) : rgt t - lft t = (1 / 2 : ℝ) ^ t.length := by
-  simp [rgt]
+  simp only [rgt, one_div, inv_pow, add_sub_cancel_left]
 
 /-- Halving a power of `1 / 2`. -/
 theorem pow_succ_half (k : ℕ) : (1 / 2 : ℝ) ^ (k + 1) = (1 / 2 : ℝ) ^ k / 2 := by
@@ -2387,7 +2393,7 @@ theorem mid_le_rgt (t : List ℕ) : mid t ≤ rgt t := (mid_lt_rgt t).le
 
 /-- An even child carries the upper half: its left endpoint is the midpoint. -/
 theorem lft_cons_even {n : ℕ} (hn : Even n) (t : List ℕ) : lft (n :: t) = mid t := by
-  simp [lft, hn, mid]
+  simp only [lft, hn, ↓reduceIte, one_div, inv_pow, mid]
 
 /-- An even child carries the upper half: same right endpoint. -/
 theorem rgt_cons_even {n : ℕ} (hn : Even n) (t : List ℕ) : rgt (n :: t) = rgt t := by
@@ -2396,11 +2402,11 @@ theorem rgt_cons_even {n : ℕ} (hn : Even n) (t : List ℕ) : rgt (n :: t) = rg
 
 /-- An odd child carries the lower half: same left endpoint. -/
 theorem lft_cons_odd {n : ℕ} (hn : ¬ Even n) (t : List ℕ) : lft (n :: t) = lft t := by
-  simp [lft, hn]
+  simp only [lft, hn, ↓reduceIte]
 
 /-- An odd child carries the lower half: its right endpoint is the midpoint. -/
 theorem rgt_cons_odd {n : ℕ} (hn : ¬ Even n) (t : List ℕ) : rgt (n :: t) = mid t := by
-  simp [rgt, lft, hn, mid]
+  simp only [rgt, lft, hn, ↓reduceIte, one_div, List.length_cons, inv_pow, mid]
 
 /-- The interval of a child lies in the interval of its parent. -/
 theorem Icc_cons_subset (t : List ℕ) (n : ℕ) :
@@ -2414,7 +2420,7 @@ theorem Icc_cons_subset (t : List ℕ) (n : ℕ) :
 /-- All intervals lie in `[0, 1]`. -/
 theorem Icc_subset_unit (t : List ℕ) : Icc (lft t) (rgt t) ⊆ Icc 0 1 := by
   induction t with
-  | nil => simp [lft, rgt]
+  | nil => simp only [lft, rgt, one_div, List.length_nil, pow_zero, zero_add, Std.le_refl]
   | cons n t ih => exact (Icc_cons_subset t n).trans ih
 
 /-! ### Trees of discs -/
@@ -2498,7 +2504,7 @@ def E : Set ℂ := closure (range T.d)
 
 /-- `E` is the closure over the whole tree. -/
 theorem E_eq_Ebar_nil : T.E = T.Ebar [] := by
-  simp [E, Ebar, treeCl, range]
+  simp only [E, range, Ebar, treeCl, List.append_nil, iUnion_singleton_eq_range]
 
 /-- The sets `Ebar u` are closed. -/
 theorem isClosed_Ebar (u : List ℕ) : IsClosed (T.Ebar u) := isClosed_treeCl _ _
@@ -2588,7 +2594,8 @@ theorem suffix_of_d_mem_Ebar (u : List ℕ) : ∀ t : List ℕ, T.d t ∈ T.Ebar
     rcases List.eq_nil_or_concat v with rfl | ⟨v', j, rfl⟩
     · exact absurd h (T.notMem_Ebar_cons k u)
     · have hj : T.d (v' ++ j :: u) ∈ T.Ebar (j :: u) := T.d_mem_Ebar v' (j :: u)
-      have heq : v'.concat j ++ u = v' ++ j :: u := by simp
+      have heq : v'.concat j ++ u = v' ++ j :: u := by simp only [List.concat_eq_append,
+          List.append_assoc, List.cons_append, List.nil_append]
       rw [heq] at h ⊢
       by_cases hjk : j = k
       · subst hjk; exact ⟨v', rfl⟩
@@ -2603,7 +2610,7 @@ theorem d_injective : Function.Injective T.d := by
   have hl' := congrArg List.length hw
   simp only [List.length_append] at hl hl'
   have : v = [] := List.eq_nil_of_length_eq_zero (by omega)
-  simpa [this] using hv
+  simpa only [this, List.nil_append] using hv
 
 /-- A point of `E` which is not a point of the tree lies in some `Ebar u` of every level. -/
 theorem exists_level (z : ℂ) (hz : z ∈ T.E) (hzd : z ∉ range T.d) :
@@ -2743,7 +2750,8 @@ theorem eq_of_d_mem_F {t w : List ℕ} (h : T.d w ∈ T.F t) : w = t := by
   obtain ⟨v, rfl⟩ := T.suffix_of_d_mem_Ebar t w hE
   rcases List.eq_nil_or_concat v with rfl | ⟨v', n, rfl⟩
   · rfl
-  · have heq : v'.concat n ++ t = v' ++ n :: t := by simp
+  · have heq : v'.concat n ++ t = v' ++ n :: t := by simp only [List.concat_eq_append,
+      List.append_assoc, List.cons_append, List.nil_append]
     rw [heq] at h
     exact absurd (T.Ebar_cons_subset_ball n t (T.d_mem_Ebar v' (n :: t)))
       (T.notMem_ball_child_of_mem_F h n)
@@ -3130,7 +3138,7 @@ theorem exists_cozero {Y : Type*} [TopologicalSpace Y] [MetrizableSpace Y] {O : 
   · refine ⟨fun x ↦ Metric.infDist x Oᶜ, Metric.continuous_infDist_pt _, fun x ↦ ?_⟩
     rw [← Metric.infDist_pos_iff_notMem_closure h, hO.isClosed_compl.closure_eq,
       mem_compl_iff, not_not]
-  · have hO' : O = univ := by simpa [not_nonempty_iff_eq_empty] using h
+  · have hO' : O = univ := by simpa only [not_nonempty_iff_eq_empty, compl_empty_iff] using h
     exact ⟨fun _ ↦ 1, continuous_const, fun x ↦ by simp [hO']⟩
 
 /-- Exhaustion of a decreasing sequence of metrizable topologies by nested sets. Given
@@ -3423,7 +3431,8 @@ def codeSeq (x : ℕ → Bool) : ℕ → ℕ
 theorem codeSeq_bounds (x : ℕ → Bool) (n : ℕ) :
     2 ^ n ≤ codeSeq x n ∧ codeSeq x n < 2 ^ (n + 1) := by
   induction n with
-  | zero => simp [codeSeq]
+  | zero => simp only [pow_zero, codeSeq, Std.le_refl, zero_add, pow_one, Order.lt_two_iff,
+      and_self]
   | succ n ih =>
     have hb := Bool.toNat_le (x n)
     have h1 : 2 ^ (n + 1) = 2 * 2 ^ n := by ring
@@ -3519,7 +3528,7 @@ theorem code_injective : Function.Injective code := by
   have key : ∀ n, (basisEnum n ∩ L₁.val).Nonempty ↔ (basisEnum n ∩ L₂.val).Nonempty := by
     intro n
     have := congrFun h n
-    simpa [code] using this
+    simpa only [code, decide_eq_decide] using this
   apply Subtype.ext
   exact Subset.antisymm (subset_of_meets L₂.property.1.isClosed fun n ↦ (key n).1)
     (subset_of_meets L₁.property.1.isClosed fun n ↦ (key n).2)
@@ -3806,7 +3815,7 @@ theorem countable_diff_interior_tauJ {J : Set ι} {G : Set ℂ} (hG : IsOpen[tau
 theorem succ_le_of_strictMono {b : ℕ → ℕ} (hb : StrictMono b) (h0 : 1 ≤ b 0) (m : ℕ) :
     m + 1 ≤ b m := by
   induction m with
-  | zero => simpa using h0
+  | zero => simpa only [zero_add] using h0
   | succ m ih => have := hb (lt_add_one m); omega
 
 /-- Two annuli around the same point that meet have the same index value. -/
@@ -4003,8 +4012,10 @@ theorem Cgrid_dense : Dense Cgrid := by
   refine ⟨((x₀ + p : ℝ) : ℂ) + ((y₀ + q : ℝ) : ℂ) * I, ?_, ⟨p, ?_⟩, ⟨q, ?_⟩⟩
   · rw [mem_ball, dist_comm]
     exact h
-  · simp
-  · simp
+  · simp only [ofReal_add, ofReal_ratCast, add_re, ofReal_re, ratCast_re, mul_re, I_re, mul_zero,
+      add_im, ofReal_im, ratCast_im, add_zero, I_im, mul_one, sub_self]
+  · simp only [ofReal_add, ofReal_ratCast, add_im, ofReal_im, ratCast_im, add_zero, mul_im, add_re,
+      ofReal_re, ratCast_re, I_im, mul_one, I_re, mul_zero, zero_add]
 
 /-- The grid misses `P`. -/
 theorem Cgrid_disjoint_P : Disjoint Cgrid P := by
@@ -4265,8 +4276,8 @@ def toDiscTree : DiscTree K C a where
   ρ_pos t := (G.node t).property.2
   ρ_le t := by
     cases t with
-    | nil => simp [node]
-    | cons n t => simpa using (G.node_cons_spec t n).1
+    | nil => simp only [node, one_div, List.length_nil, pow_zero, Std.le_refl]
+    | cons n t => simpa only [one_div, List.length_cons, inv_pow] using (G.node_cons_spec t n).1
   d_mem t := G.good_mem _ (G.node t).property.1
   child_ann t n := (G.node_cons_spec t n).2.1
   ann_small t := G.offset_spec t
@@ -4275,7 +4286,8 @@ def toDiscTree : DiscTree K C a where
     obtain ⟨i, rfl⟩ := G.C_subset hz
     refine ⟨i + 1, fun t ht => ?_⟩
     cases t with
-    | nil => simp at ht
+    | nil => simp only [List.length_nil, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero,
+        and_false] at ht
     | cons n t =>
       exact (G.node_cons_spec t n).2.2.2 i (by simp at ht; omega) hz
 

@@ -188,12 +188,12 @@ noncomputable def collapseTo (S : Set P) {p : P} (hp : p ∈ S) (x : P) : S := b
 omit [Preorder P] in
 theorem collapseTo_of_mem {S : Set P} {p : P} (hp : p ∈ S) {x : P} (hx : x ∈ S) :
     collapseTo S hp x = ⟨x, hx⟩ := by
-  simp [collapseTo, hx]
+  simp only [collapseTo, hx, ↓reduceDIte]
 
 omit [Preorder P] in
 theorem collapseTo_of_notMem {S : Set P} {p : P} (hp : p ∈ S) {x : P} (hx : x ∉ S) :
     collapseTo S hp x = ⟨p, hp⟩ := by
-  simp [collapseTo, hx]
+  simp only [collapseTo, hx, ↓reduceDIte]
 
 /-- Collapsing everything outside `S` to `p` is monotone when every comparison between a point
 of `S` and a point outside `S` passes through `p`. -/
@@ -298,7 +298,7 @@ theorem not_orderFixedPointProperty_of_isEmpty [IsEmpty V] :
       | of v => exact isEmptyElim v
       | bot b =>
         rw [bot_le_bot] at hxy
-        simp [hxy]
+        simp only [hxy, Std.le_refl]
   · cases x with
     | of v => exact isEmptyElim v
     | bot b => cases b <;> simp
@@ -321,7 +321,7 @@ theorem not_orderFixedPointProperty_of_split {U : Set V} (hup : IsUpperSet U)
       cases y with
       | bot b =>
         rw [bot_le_bot] at hxy
-        simp [hxy]
+        simp only [hxy, Std.le_refl]
       | of y => exact bot_le_of _ _
     | of x =>
       cases y with
@@ -332,8 +332,8 @@ theorem not_orderFixedPointProperty_of_split {U : Set V} (hup : IsUpperSet U)
         change (of (g x) : Suspension V) ≤ of (g y)
         rw [of_le_of]
         by_cases hx : x ∈ U
-        · simp [g, hx, hiff.1 hx]
-        · simp [g, hx, mt hiff.2 hx]
+        · simp only [hx, ↓reduceIte, hiff.1 hx, Std.le_refl, g]
+        · simp only [hx, ↓reduceIte, mt hiff.2 hx, Std.le_refl, g]
   · cases x with
     | bot b => cases b <;> simp
     | of x =>
@@ -418,23 +418,23 @@ theorem not_orderFixedPointProperty_of_split_overlap {m n a b : P} (hm : IsMin m
   · by_cases hy : y ∈ C
     · simp only [f, hy, ite_true]
       by_cases hxC : x ∈ C
-      · simp [hxC]
+      · simp only [hxC, ↓reduceIte, Std.le_refl]
       by_cases hxM : M x
-      · simp [hxC, hxM, hnb]
+      · simp only [hxC, ↓reduceIte, hxM, hnb]
       by_cases hxN : N x
-      · simp [hxC, hxM, hxN, hmb]
+      · simp only [hxC, ↓reduceIte, hxM, hxN, hmb]
       · exact absurd (hbelowC hxy hy hxM hxN) hxC
     have hxC : x ∉ C := fun hx ↦ hy (hCup x hx y hxy)
     by_cases hyM : M y
     · have hxM := hM_anti hxy hyM
-      simp [f, hy, hyM, hxC, hxM]
+      simp only [hxC, ↓reduceIte, hxM, hy, hyM, Std.le_refl, f]
     by_cases hyN : N y
     · have hxN := hN_anti hxy hyN
       by_cases hxM : M x
       · -- `x` has a minimal point below it, which is both `m` and `n`.
         obtain ⟨k, hk, hkx⟩ := exists_isMin_le x
         exact absurd ((hxM k hk hkx).symm.trans (hxN k hk hkx)) hmn
-      · simp [f, hy, hyM, hyN, hxC, hxM, hxN]
+      · simp only [hxC, ↓reduceIte, hxM, hxN, hy, hyM, hyN, Std.le_refl, f]
     · simp only [f, hy, hyM, hyN, hxC, ite_false]
       split_ifs
       · exact hna
@@ -556,7 +556,8 @@ theorem boundary_one_single (e : Chain P 2) :
     Chain.rank_vertex, Chain.rank_vertex, show e.carrier.erase (e.vertex 0) = (e.face 0).carrier
     from rfl, show e.carrier.erase (e.vertex 1) = (e.face 1).carrier from rfl, vec_eq_single,
     vec_eq_single]
-  simp [sub_eq_add_neg]
+  simp only [Nat.reduceAdd, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, pow_zero, one_smul,
+      Nat.mod_succ, pow_one, neg_smul, sub_eq_add_neg]
 
 variable [TopologicalSpace P] [Topology.IsUpperSet P]
 
@@ -586,7 +587,7 @@ theorem ker_boundary_zero_le_range [PreconnectedSpace P] :
   have key (w : ChainSpace R P 1) :
       w - augmentation R _ w • Finsupp.single (pointChain x₀) 1 ∈ B := by
     induction w using Finsupp.induction_linear with
-    | zero => simp
+    | zero => simp only [map_zero, zero_smul, sub_self, zero_mem]
     | add w w' hw hw' =>
       rw [map_add, add_smul, add_sub_add_comm]
       exact B.add_mem hw hw'
@@ -684,7 +685,7 @@ theorem acyclicOver_iff_orderComplexAcyclic [Nontrivial R] :
       rw [map_smul, boundary_zero_single]
       refine Finsupp.ext fun s ↦ ?_
       rw [Subsingleton.elim s default]
-      simp
+      simp only [Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.single_eq_same]
     · rintro (_ | m)
       · exact ker_boundary_zero_le_range R
       · exact (subsingleton_singularHomology_succ_iff R m).mp (hvan (m + 1) (by omega))
@@ -695,7 +696,7 @@ theorem acyclicOver_iff_orderComplexAcyclic [Nontrivial R] :
       obtain ⟨w, hw⟩ := h.surjective_boundary_zero (Finsupp.single default 1)
       rw [show w = 0 from Finsupp.ext fun s ↦ isEmptyElim (s.vertex 0), map_zero] at hw
       have := congr($hw default)
-      simp at this
+      simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.single_eq_same, zero_ne_one] at this
     have : PreconnectedSpace P :=
       preconnectedSpace_of_ker_boundary_zero_le_range R (h.ker_le_range 0)
     have : PathPreconnectedSpace P := pathPreconnectedSpace_iff_preconnectedSpace.mpr inferInstance
@@ -845,7 +846,8 @@ theorem Block.sound_pair {L : ℕ} {v : ℤ} {a b : Cell} (h : Block.Sound c (.p
 theorem cochain_boundary_zero {φ : ℕ → ℤ} {M : ℕ} (h : CochainSound c φ 0 (fun _ ↦ 0) M)
     (y : ChainSpace R c.Space (M + 1)) : cochain R φ M (boundary R c.Space M y) = 0 := by
   have := congr($(cochain_comp_boundary (R := R) h) y)
-  simpa using this
+  simpa only [LinearMap.coe_comp, Function.comp_apply, Int.cast_zero, zero_smul,
+      LinearMap.zero_apply] using this
 
 /-! ### Cycles that are boundaries -/
 
@@ -867,7 +869,7 @@ theorem cellTerm_mem_range {C : Cert} (hb : ∀ B ∈ C.blocks, Block.Sound c B)
   | free M a' =>
     simp only [Block.cellsAt] at ha
     cases hML : Nat.beq M L
-    · simp [hML] at ha
+    · simp only [hML, cond_eq_ite, Bool.false_eq_true, ↓reduceIte, List.not_mem_nil] at ha
     · simp only [hML, Bool.cond_true, List.mem_singleton] at ha
       subst ha
       rw [Nat.eq_of_beq_eq_true hML] at hB
@@ -878,7 +880,7 @@ theorem cellTerm_mem_range {C : Cert} (hb : ∀ B ∈ C.blocks, Block.Sound c B)
     simp only [Block.cellsAt] at ha
     cases hML : Nat.beq M L
     · cases hML' : Nat.beq (M + 1) L
-      · simp [hML, hML'] at ha
+      · simp only [hML, hML', cond_eq_ite, Bool.false_eq_true, ↓reduceIte, List.not_mem_nil] at ha
       · simp only [hML, hML', Bool.cond_false, Bool.cond_true, List.mem_singleton] at ha
         subst ha
         rw [hlow M v a' a hB (Nat.eq_of_beq_eq_true hML'), zero_smul]
@@ -1082,7 +1084,7 @@ theorem not_acyclicSpace_of_pair {C : Cert} {T : ℕ} (h : C.Sound c T) {L : ℕ
     ¬AcyclicSpace c.Space := fun hac ↦ by
   have hac := (acyclicOver_iff_orderComplexAcyclic ℤ (P := c.Space)).mp
     ⟨hac.pathConnected, hac.vanish⟩
-  have hu : ¬IsUnit (v : ℤ) := by simpa [Int.isUnit_iff] using hv
+  have hu : ¬IsUnit (v : ℤ) := by simpa only [Int.isUnit_iff, Int.reduceNeg, not_or] using hv
   cases L with
   | zero =>
     have hb := h.blocks
@@ -1143,7 +1145,7 @@ def Block.badAt (L : ℕ) : Block → Bool
 theorem no_free {C : Cert} (h : lall (fun B ↦ !Block.isFree B) C.blocks = true) :
     ∀ L a, Block.free L a ∉ C.blocks := fun L a ha ↦ by
   simp only [lall_eq, List.all_eq_true] at h
-  simpa [Block.isFree] using h _ ha
+  simpa only [Block.isFree, Bool.not_true, Bool.false_eq_true] using h _ ha
 
 theorem units {C : Cert} (h : lall Block.unitZ C.blocks = true) :
     ∀ L v a b, Block.pair L v a b ∈ C.blocks → v = 1 ∨ v = -1 := fun L v a b hB ↦ by
@@ -1157,7 +1159,7 @@ theorem exists_free {C : Cert} (h : C.blocks.any Block.isFree = true) :
   obtain ⟨B, hB, hf⟩ := List.any_eq_true.mp h
   cases B with
   | free L a => exact ⟨L, a, hB⟩
-  | pair => simp [Block.isFree] at hf
+  | pair => simp only [Block.isFree, Bool.false_eq_true] at hf
 
 theorem exists_bad {C : Cert} {L : ℕ} (h : C.blocks.any (Block.badAt L) = true) :
     (∃ a, Block.free L a ∈ C.blocks) ∨
@@ -1282,7 +1284,7 @@ theorem not_torsionFreeHomologySpace_of_cert {C : Cert} {T : ℕ} (h : C.Sound c
     (hv : ¬(v = 1 ∨ v = -1)) : ¬TorsionFreeHomologySpace c.Space := fun htf ↦ by
   obtain ⟨hz, hzb, hunit⟩ := not_mem_range_of_pair (R := ℤ) h hB
   have hzb' : boundary ℤ c.Space (k + 2) (cycle ℤ (k + 3) b.z) = v • cycle ℤ (k + 2) a.z := by
-    simpa using hzb
+    simpa only [Int.cast_eq] using hzb
   let K := orderChainComplex ℤ c.Space
   let w : LinearMap.ker (K.sc' (k + 2) (k + 1) k).g.hom := ⟨cycle ℤ (k + 2) a.z, mem_ker_sc' hz⟩
   let x := (homologyEquiv (c := c) k).symm (Submodule.Quotient.mk w)
@@ -1408,7 +1410,7 @@ theorem projectivePlane_two_torsion :
   obtain ⟨B, hB, hf⟩ := List.any_eq_true.mp
     (show ProjectivePlane.cert.blocks.any (pairWith 2 2) = true by decide +kernel)
   cases B with
-  | free => simp [pairWith] at hf
+  | free => simp only [pairWith, Bool.false_eq_true] at hf
   | pair M v a b =>
     simp only [pairWith, Bool.and_eq_true, Bool.or_eq_true, isz_iff, sub_eq_zero] at hf
     obtain ⟨hM, hv⟩ := hf
@@ -1423,14 +1425,14 @@ theorem projectivePlane_two_torsion :
       · obtain rfl : v = -2 := by omega
         refine ⟨-cycle ℤ 3 b.z, ?_⟩
         rw [map_neg, hzb]
-        simp
+        simp only [Nat.reduceAdd, Int.reduceNeg, Int.cast_neg, Int.cast_ofNat, neg_smul, neg_neg]
 
 theorem projectivePlane_not_torsionFreeHomology :
     ¬TorsionFreeHomologySpace ProjectivePlane.code.Space := by
   obtain ⟨B, hB, hf⟩ := List.any_eq_true.mp
     (show ProjectivePlane.cert.blocks.any (pairWith 2 2) = true by decide +kernel)
   cases B with
-  | free => simp [pairWith] at hf
+  | free => simp only [pairWith, Bool.false_eq_true] at hf
   | pair M v a b =>
     simp only [pairWith, Bool.and_eq_true, Bool.or_eq_true, isz_iff, sub_eq_zero] at hf
     obtain rfl := Nat.eq_of_beq_eq_true hf.1
@@ -1530,7 +1532,7 @@ theorem exists_nonunit_of {C : Cert} (h : lall Block.unitZ C.blocks = false) :
   simp only [lall_eq, List.all_eq_false] at h
   obtain ⟨B, hB, hu⟩ := h
   cases B with
-  | free => simp [Block.unitZ] at hu
+  | free => simp only [Block.unitZ, not_true_eq_false] at hu
   | pair L v a b =>
     refine ⟨L, v, a, b, hB, fun hv ↦ ?_⟩
     rcases hv with rfl | rfl <;> simp [Block.unitZ] at hu

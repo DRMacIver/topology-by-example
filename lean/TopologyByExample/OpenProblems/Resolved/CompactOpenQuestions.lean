@@ -806,7 +806,7 @@ def extHomeo (Θ : Bool × KInner ≃ₜ Bool × KInner) (hab : a ≠ b)
       · rw [h, ext_petal_of_ne ha hb]
   { toFun := ext Θ a b
     invFun := ext Θ.symm a b
-    left_inv := fun x ↦ by simpa using key Θ.symm x
+    left_inv := fun x ↦ by simpa only [Homeomorph.symm_symm] using key Θ.symm x
     right_inv := key Θ
     continuous_toFun := continuous_ext hab Θ.continuous hdist hbase
     continuous_invFun := continuous_ext hab Θ.symm.continuous hdist' hbase' }
@@ -1288,7 +1288,7 @@ theorem image_lineMap_eq {p : ℂ} (hp : p ≠ 0) (J : Set ℝ) :
   · rintro ⟨t, ht, rfl⟩
     change ((t : ℂ) * p / p).im = 0 ∧ ((t : ℂ) * p / p).re ∈ J
     rw [mul_div_cancel_right₀ _ hp]
-    simpa using ht
+    simpa only [Complex.ofReal_im, Complex.ofReal_re, true_and] using ht
   · rintro ⟨him, hre⟩
     refine ⟨_, hre, ?_⟩
     change toRI (((toC z / p).re : ℂ) * p) = z
@@ -1316,13 +1316,14 @@ theorem isOpen_image_lineMap {p : ℂ} (hp : p ≠ 0) {J : Set ℝ} (hJ : IsOpen
   by_cases h : (u / p).im = 0
   · convert hJ.preimage (continuous_id.mul (continuous_const (y := (u / p).re))) using 1
     ext t
-    simp [hre, him, h]
+    simp only [preimage_ofPred_eq, him, h, mul_zero, hre, true_and, mem_ofPred_eq, mem_preimage,
+        Pi.mul_apply, id_eq]
   · convert isOpen_empty (X := ℝ) using 1
     ext t
     simp only [mem_preimage, mem_ofPred_eq, him, hre, mul_eq_zero, h, or_false,
       mem_empty_iff_false, iff_false, not_and]
     rintro rfl
-    simpa using h0
+    simpa only [zero_mul] using h0
 
 /-- The segment from the origin to `p`. -/
 def seg (p : ℂ) : Set RadialInterval := lineMap p '' Icc 0 1
@@ -1368,9 +1369,9 @@ theorem arc_eq_seg {p : ℂ} (hp : p ≠ 0) : arc o (toRI p) = seg p := by
   rintro _ ⟨c, hc, rfl⟩
   refine mem_sInter.mpr fun C ⟨hC, h0, h1⟩ ↦ ?_
   rcases hc.1.eq_or_lt with rfl | hc0
-  · simpa [lineMap, o] using h0
+  · simpa only [lineMap, Complex.ofReal_zero, zero_mul, o] using h0
   rcases hc.2.eq_or_lt with rfl | hc1
-  · simpa [lineMap] using h1
+  · simpa only [lineMap, Complex.ofReal_one, one_mul] using h1
   by_contra hz
   have hA := isOpen_image_lineMap hp isOpen_Ioi (lt_irrefl 0 <| hc0.trans ·)
   have hB := (isClosed_image_lineMap hp (isClosed_Ici (a := c))).isOpen_compl
@@ -1456,7 +1457,7 @@ continuous, whatever `G` is. -/
 theorem continuous_radial (G : ℂ → ℝ) :
     Continuous fun z : RadialInterval ↦ G (toC z / ‖toC z‖) * ‖toC z‖ := by
   refine continuous_of_lineMap fun u hu ↦ ?_
-  have hu' : (‖u‖ : ℂ) ≠ 0 := by simpa using hu
+  have hu' : (‖u‖ : ℂ) ≠ 0 := by simpa only [ne_eq, Complex.ofReal_eq_zero, norm_eq_zero] using hu
   have : (fun z : RadialInterval ↦ G (toC z / ‖toC z‖) * ‖toC z‖) ∘ lineMap u =
       fun t : ℝ ↦ G (u / ‖u‖) * ‖u‖ * max t 0 + G (-u / ‖u‖) * ‖u‖ * max (-t) 0 := by
     funext t
@@ -1519,7 +1520,8 @@ theorem exists_cover {K : Set RadialInterval} (hK : IsCompact K) :
   · refine mem_iUnion₂.mpr ⟨M, Finset.mem_insert_self _ _, mem_seg.mpr ⟨0, ?_, ?_⟩⟩
     · exact ⟨le_rfl, zero_le_one⟩
     · simp only [Complex.ofReal_zero, zero_mul, h0]
-  have hn : (‖toC z‖ : ℂ) ≠ 0 := by simpa using h0
+  have hn : (‖toC z‖ : ℂ) ≠ 0 := by simpa only [ne_eq, Complex.ofReal_eq_zero,
+      norm_eq_zero] using h0
   refine mem_iUnion₂.mpr ⟨M * (toC z / ‖toC z‖), Finset.mem_insert_of_mem
     (Finset.mem_image.mpr ⟨_, hD.mem_toFinset.mpr ⟨z, hz, h0, rfl⟩, rfl⟩),
     mem_seg.mpr ⟨‖toC z‖ / M, ⟨by positivity, ?_⟩, ?_⟩⟩
@@ -2762,7 +2764,7 @@ noncomputable def lift (hf : FixedOff φ A B) (hA : 1 ≤ A) (hB : 0 < B) :
   left_inv := liftFun_symm_liftFun hf hA
   right_inv p := by
     have := liftFun_symm_liftFun (φ := φ.symm) hf.symm hA p
-    simpa using this
+    simpa only [Homeomorph.symm_symm] using this
   continuous_toFun := continuous_liftFun hf hA hB
   continuous_invFun := continuous_liftFun hf.symm hA hB
 
@@ -2951,7 +2953,7 @@ theorem op6010 : ¬ CompactOpenQuestions.CompactOpenGroupTopologistsSineCurve :=
           hδK y hyK (by rw [hyt]; exact (hinv t (by linarith)).1)
         have hy2 : y.val.2 = sin t := by
           have := congrArg Prod.snd (val_eq_pt hy)
-          simpa [pt] using this
+          simpa only [pt, inv_inv] using this
         rw [hy2, abs_sin_sub t (n + 1), ← hT] at hsmall
         have hlow := half_lt_sin hκ (θ := t - T) (by linarith) (by linarith)
         rw [abs_of_pos (by linarith)] at hsmall
@@ -3420,7 +3422,7 @@ def rowHomeo (Θ : Bool × Z ≃ₜ Bool × Z) (hab : a ≠ b)
   { toHomeo :=
       { toFun := onRows Θ a b
         invFun := onRows Θ.symm a b
-        left_inv := fun x ↦ by simpa using key Θ.symm x
+        left_inv := fun x ↦ by simpa only [Homeomorph.symm_symm] using key Θ.symm x
         right_inv := key Θ
         continuous_toFun := continuous_onRows Θ.continuous
         continuous_invFun := continuous_onRows Θ.symm.continuous }
@@ -3534,7 +3536,7 @@ theorem continuous_lift (s : PortHomeo) : Continuous (lift (B := B) s) := by
 def liftHomeo (s : PortHomeo) : BiconnectedBridgeTree B ≃ₜ BiconnectedBridgeTree B where
   toFun := lift s
   invFun := lift s.symm
-  left_inv v := by simpa [PortHomeo.symm] using lift_symm_lift s.symm v
+  left_inv v := by simpa only [PortHomeo.symm, Homeomorph.symm_symm] using lift_symm_lift s.symm v
   right_inv := lift_symm_lift s
   continuous_toFun := continuous_lift s
   continuous_invFun := continuous_lift s.symm
@@ -3919,7 +3921,7 @@ theorem not_compactOpenHomeoGroup (B : Type) [TopologicalSpace B] :
     tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
   have hlim : Tendsto c atTop (𝓝 c₀) := by
     refine tendsto_subtype_rng.2 (Tendsto.prodMk_nhds ?_ tendsto_const_nhds)
-    simpa using hpow.mul_const (1 / 4 : ℝ)
+    simpa only [one_div, inv_pow, zero_mul] using hpow.mul_const (1 / 4 : ℝ)
   let f0 : Z → BiconnectedBridgeTree B := fun z ↦ copy root (slice 0 z)
   have hf0 : Continuous f0 :=
     (continuous_copy _).comp (BiconnectedBridge.continuous_slice 0)
@@ -4186,7 +4188,7 @@ theorem infinite_tychonoffCorkscrew : Infinite TopologyByExample.TychonoffCorksc
   exact Infinite.of_injective
     (fun y : TopologyByExample.DeletedTychonoffPlank ↦
       (TopologyByExample.DoubleJones.Space.point 0 y : TopologyByExample.TychonoffCorkscrew.Space))
-    fun _ _ h ↦ by simpa using h
+    fun _ _ h ↦ by simpa only [DoubleJones.Space.point.injEq, true_and] using h
 
 /-- The deleted Tychonoff corkscrew is infinite, as the complement of a point. -/
 theorem infinite_deletedTychonoffCorkscrew :

@@ -220,7 +220,7 @@ private instance : Uncountable Ind := by
   obtain ⟨f, hf⟩ := exists_surjective_nat Ind
   obtain ⟨n, hn⟩ := hf (fun k ↦ !(f k k))
   have := congrFun hn n
-  simp at this
+  simp only [Bool.eq_not_self] at this
 
 private theorem row_limit (z : T) :
     ∃ x : Row, Tendsto (fun n ↦ (x n).val) atTop (𝓝 z) := by
@@ -438,15 +438,15 @@ private def shift (D : Type) [Group D] : D →* MulAut (D → Circle) where
   toFun g := {
     toFun := fun f i => f (i * g)
     invFun := fun f i => f (i * g⁻¹)
-    left_inv := fun f => by funext i; simp
-    right_inv := fun f => by funext i; simp
+    left_inv := fun f => by funext i; simp only [inv_mul_cancel_right]
+    right_inv := fun f => by funext i; simp only [mul_inv_cancel_right]
     map_mul' := fun _ _ => rfl }
   map_one' := by
     apply MulEquiv.ext
     intro f
     funext i
     change f (i * 1) = f i
-    simp
+    simp only [mul_one]
   map_mul' g h := by
     apply MulEquiv.ext
     intro f
@@ -513,7 +513,8 @@ private theorem cont_pulse (i : D) : Continuous (pulse i) := by
   by_cases h : j = i
   · simp only [pulse, ite_eq_left h]
     exact continuous_id
-  · simpa [pulse, h] using (continuous_const : Continuous (fun _ : Circle => (1 : Circle)))
+  · simpa only [pulse, h,
+      ↓reduceIte] using (continuous_const : Continuous (fun _ : Circle => (1 : Circle)))
 
 omit [DiscreteTopology D] in
 private theorem not_totallyDisconnected : ¬ TotallyDisconnectedSpace (W D) := by
@@ -549,7 +550,7 @@ private theorem noQuotient [IsSimpleGroup D] [Infinite D] (hD : 𝔠 < #D) :
     have hsh : shift D d (pulse d a) = pulse 1 a := by
       funext i
       change pulse d a (i * d) = pulse 1 a i
-      simp [pulse]
+      simp only [pulse, _root_.mul_eq_right]
     change f (inl (pulse d a)) = f (inl (pulse 1 a))
     rw [← hsh, SemidirectProduct.inl_aut, map_mul, map_mul, killR, killR, one_mul, mul_one]
   have killP (d : D) (a : Circle) : g (pulse d a) = 1 := by
@@ -558,7 +559,7 @@ private theorem noQuotient [IsSimpleGroup D] [Infinite D] (hD : 𝔠 < #D) :
       intro i
       apply tendsto_const_nhds.congr'
       filter_upwards [eventually_cofinite_ne i] with j hj
-      simp [pulse, Ne.symm hj]
+      simp only [Pi.one_apply, pulse, Ne.symm hj, ↓reduceIte]
     rw [same d a]
     apply tendsto_nhds_unique (f := fun j : D => g (pulse j a)) (l := cofinite)
     · exact tendsto_const_nhds.congr' (Eventually.of_forall fun j => (same j a).symm)
@@ -568,21 +569,24 @@ private theorem noQuotient [IsSimpleGroup D] [Infinite D] (hD : 𝔠 < #D) :
     have hz (F : Finset D) : g (y F) = 1 := by
       induction F using Finset.induction_on with
       | empty =>
-        have he : y ∅ = 1 := by funext i; simp [y]
+        have he : y ∅ = 1 := by funext i; simp only [Finset.notMem_empty, ↓reduceIte, Pi.one_apply,
+            y]
         rw [he, map_one]
       | @insert i F hi ih =>
         have he : y (insert i F) = pulse i (x i) * y F := by
           funext j
           by_cases h : j = i
-          · subst j; simp [y, pulse, hi]
-          · simp [y, pulse, h]
+          · subst j; simp only [Finset.mem_insert, hi, or_false, ↓reduceIte, Pi.mul_apply, pulse,
+              mul_one, y]
+          · simp only [Finset.mem_insert, h, false_or, Pi.mul_apply, pulse, ↓reduceIte, mul_ite,
+              one_mul, mul_one, y]
         rw [he, map_mul, killP, ih, mul_one]
     have ht : Tendsto y atTop (𝓝 x) := by
       apply tendsto_pi_nhds.mpr
       intro i
       apply tendsto_const_nhds.congr'
       filter_upwards [eventually_ge_atTop ({i} : Finset D)] with F hF
-      simp [y, Finset.singleton_subset_iff.mp hF]
+      simp only [Finset.singleton_subset_iff.mp hF, ↓reduceIte, y]
     apply tendsto_nhds_unique (hg.continuousAt.tendsto.comp ht)
     exact tendsto_const_nhds.congr' (Eventually.of_forall fun F => (hz F).symm)
   obtain ⟨a, ha⟩ := exists_ne (1 : H)
@@ -755,8 +759,10 @@ instance (q : BetaNatRemainder) : T2Space (Fiber q) := by
     let A : {s : Set ℕ // s ∈ q.val} :=
       ⟨{n}ᶜ, q.property ((finite_singleton n).compl_mem_cofinite)⟩
     have h := congrArg (fun f ↦ (f A : ℕ →₀ ℤ) n) hxy
-    have hmem : n ∉ A.val := by simp [A]
-    simpa [views, Finsupp.filter, hmem] using h
+    have hmem : n ∉ A.val := by simp only [mem_compl_iff, mem_singleton_iff, not_true_eq_false,
+        not_false_eq_true, A]
+    simpa only [views, Finsupp.filter, ite_not, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
+        Finsupp.coe_mk, hmem, ↓reduceIte] using h
   exact he.t2Space
 
 /-- The nth coordinate generator in the group associated to q. -/
@@ -765,7 +771,7 @@ def point (q : BetaNatRemainder) (n : ℕ) : Fiber q := Finsupp.single n 1
 /-- The generators differ from the identity. -/
 theorem point_ne_zero (q : BetaNatRemainder) (n : ℕ) : point q n ≠ 0 := by
   change Finsupp.single n (1 : ℤ) ≠ 0
-  simp
+  simp only [ne_eq, Finsupp.single_eq_zero, one_ne_zero, not_false_eq_true]
 
 open Classical in
 private theorem view_point (q : BetaNatRemainder) (A : {s : Set ℕ // s ∈ q.val}) (n : ℕ) :
@@ -787,7 +793,7 @@ theorem tendsto_point (q : BetaNatRemainder) : Tendsto (point q) q.val (𝓝 0) 
   intro A
   apply tendsto_const_nhds.congr'
   filter_upwards [A.property] with n hn
-  simp [Function.comp_apply, view_point, hn]
+  simp only [map_zero, Pi.zero_apply, Function.comp_apply, view_point, hn, ↓reduceIte]
 
 /-- If a sequence of generators has a p-limit and is not p-almost constant, its indices push
 p forward to the ultrafilter defining the group. -/
@@ -902,7 +908,8 @@ lemma chi_injective : Injective χ := by
   by_contra hn
   have hh := DFunLike.congr_fun h (Pi.single i (1 : B))
   change (Pi.single i 1 : E) i = (Pi.single i 1 : E) j at hh
-  simp [hn] at hh
+  simp only [Pi.single_eq_same, ne_eq, hn, not_false_eq_true, Pi.single_eq_of_ne',
+      one_ne_zero] at hh
 
 end TopologyByExample.OpenProblems.Solutions.TransversalHeisenberg
 
@@ -1424,14 +1431,15 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp2874
 /-- The subgroup of elements with countable support in the product of the ultrafilter groups. -/
 def sigmaGroup : AddSubgroup (∀ q, Fiber q) where
   carrier := {v | {q | v q ≠ 0}.Countable}
-  zero_mem' := by simp
+  zero_mem' := by simp only [ne_eq, mem_ofPred_eq, Pi.zero_apply, not_true_eq_false, ofPred_false,
+      countable_empty]
   add_mem' := by
     intro x y hx hy
     exact (hx.union hy).mono fun q hq ↦ by
       by_contra h
       apply hq
       simp_all
-  neg_mem' := by intro x hx; simpa using hx
+  neg_mem' := by intro x hx; simpa only [ne_eq, mem_ofPred_eq, Pi.neg_apply, neg_eq_zero] using hx
 
 private theorem tight : CountablyTightSpace sigmaGroup :=
   countable_tightness IsInducing.subtypeVal 0 (fun x ↦ x.property)
@@ -1675,14 +1683,15 @@ private theorem not_closed_image {Y : Type} [Group Y] (e : G ≃* Y) :
     ¬ IsClosed[zariskiTopology Y] (e.symm ⁻¹' A) := by
   classical
   apply Words.not_closed_of_fresh
-  · simpa using one_not_mem
+  · simpa only [mem_preimage, map_one] using one_not_mem
   · intro S
     obtain ⟨a, ha, ha2, haS, hc⟩ := fresh (S.image e.symm)
     refine ⟨e a, by simpa using ha, by simp [← map_mul, ha2], ?_, ?_⟩
     · intro hS
       exact haS (Finset.mem_image.mpr ⟨e a, hS, e.symm_apply_apply a⟩)
     · intro g hg
-      simpa using (hc (e.symm g) (Finset.mem_image_of_mem _ hg)).map e
+      simpa only [
+          MulEquiv.apply_symm_apply] using (hc (e.symm g) (Finset.mem_image_of_mem _ hg)).map e
 
 private theorem witness_infinite : Infinite G := by
   classical
@@ -1941,7 +1950,7 @@ theorem proved : ProtasovNoInvolutionCountableGroupResolvable := by
     refine hnd (discreteTopology_of_isOpen_singleton_one ?_)
     have : ((y * ·) ⁻¹' W : Set G) = {1} := by
       ext z
-      simp [hW1]
+      simp only [hW1, preimage_mul_left_singleton, inv_mul_cancel, mem_singleton_iff]
     rw [← this]
     exact hW.preimage (by fun_prop)
   exact isResolvableSpace_of_split hiso fun P hP x hx =>
@@ -2307,13 +2316,15 @@ private theorem closedEmbedding_sum [RealcompactSpace X] [NormalSpace X]
     rw [map_sum, Finset.sum_apply, Finset.sum_eq_single i]
     · have hi : u i (x.val i) = 1 := hu1 i (hx i)
       change ((a i • realEvaluation (x.val i)) (u i * g)) / (a i : ℝ) = _
-      simp [realEvaluation, hi, ha i]
+      simp only [Pi.smul_apply, realEvaluation, ContinuousMap.mul_apply, hi, one_mul, zsmul_eq_mul,
+          ne_eq, Int.cast_eq_zero, ha i, not_false_eq_true, mul_div_cancel_left₀]
     · intro j _ hji
       have hj : u i (x.val j) = 0 := hu0 i (show x.val j ∈ (U i)ᶜ from
         fun hi ↦ disjoint_left.mp (hU hji) (hFU j (hx j)) hi)
       change ((a j • realEvaluation (x.val j)) (u i * g)) = 0
-      simp [realEvaluation, hj]
-    · simp
+      simp only [Pi.smul_apply, realEvaluation, ContinuousMap.mul_apply, hj, zero_mul, smul_zero]
+    · simp only [Finset.mem_univ, not_true_eq_false, map_smul, Submodule.subtype_apply,
+        Pi.smul_apply, zsmul_eq_mul, mul_eq_zero, Int.cast_eq_zero, IsEmpty.forall_iff]
   have hclosed : IsClosedEmbedding (r ∘ s) := by
     rw [rs]
     exact (IsClosedEmbedding.piMap fun _ ↦ RealcompactSpace.isClosedEmbedding_realEvaluation).comp
@@ -2594,7 +2605,8 @@ theorem single_mem_basic {n : ℕ} {α : Ω} {F : Finset Ω}
     exact this.symm ▸ hn
   · intro β hβ
     rw [test_single, weight, ite_eq_right (not_lt.mpr (hF β hβ))]
-    simp [dot]
+    simp only [dot, Prod.fst_zero, mul_zero, Prod.snd_zero, add_zero, AddMonoidHom.coe_mk,
+        ZeroHom.coe_mk]
 
 theorem not_tight_square (hc : RowPattern d c) :
     letI := (rowBasis d c).topology
@@ -2626,8 +2638,10 @@ theorem not_tight_square (hc : RowPattern d c) :
   have h₁ : test c β (Finsupp.single α (1, 0)) = 0 := hp.2 _ (Finset.mem_singleton_self _)
   have h₂ : test c β (Finsupp.single α (0, 1)) = 0 := hq.2 _ (Finset.mem_singleton_self _)
   refine (c α β).property (Prod.ext ?_ ?_)
-  · simpa [test_single, weight, hlt, dot] using h₁
-  · simpa [test_single, weight, hlt, dot] using h₂
+  · simpa only [ne_eq, Prod.fst_zero, test_single, dot, weight, hlt, ↓reduceIte,
+      AddMonoidHom.coe_mk, ZeroHom.coe_mk, one_mul, zero_mul, add_zero] using h₁
+  · simpa only [ne_eq, Prod.snd_zero, test_single, dot, weight, hlt, ↓reduceIte,
+      AddMonoidHom.coe_mk, ZeroHom.coe_mk, zero_mul, one_mul, zero_add] using h₂
 
 /-- A coloring with the row degree property gives the required Hausdorff topological
 group. We use multiplicative notation only at the interface with the question. -/
@@ -3109,7 +3123,8 @@ theorem simultaneous_selection (p : Y → ℝ) (B : Stage → Set Y) (hb : ∀ i
     by_cases hi : t i < t m
     · simpa [fill, u, hi] using ht i
     · have hti := (hmax i (Finset.mem_univ i)).eq_or_lt.resolve_right hi
-      simp [fill, u, hti, ← ht i]
+      simp only [fill, hti, lt_self_iff_false, ↓reduceDIte, Option.map_none, Option.elim_none,
+          ← ht i, u]
   rw [← heq]
   exact (hz (t m)).2.1 ⟨j, ha.trans_le (hmax a (Finset.mem_univ _))⟩ u
     ⟨m, by simp [u]⟩
@@ -3181,7 +3196,7 @@ theorem exists_rich_avoidsPairs : ∃ S : Set (ℝ × ℝ), Rich S ∧ AvoidsPai
     (fun i ↦ (B i).prop) (fun i ↦ (T i).2.2.prop.2)
   refine ⟨S, fun C hC hc ↦ ?_, ?_⟩
   · obtain ⟨i, hi⟩ := hb ⟨⟨C, hC⟩, hc⟩
-    simpa [hi] using hB i
+    simpa only [hi] using hB i
   · intro n A hA f hf hp
     let := Fintype.ofFinite A
     let e := (Fintype.equivFin A).symm
@@ -3381,7 +3396,7 @@ private theorem total_strict (u : Fin k → Option (ℝ × ℝ)) (hu : ∃ i, u 
   obtain ⟨i, hi⟩ := hu
   refine Finset.sum_lt_sum (fun j _ ↦ ?_) ⟨i, Finset.mem_univ _, ?_⟩
   · cases h : u j <;> simp [fill, h, hab.le]
-  · simpa [fill, hi] using hab
+  · simpa only [fill, hi, Option.elim_none] using hab
 
 private theorem total_eq (u : Fin k → Option (ℝ × ℝ)) (p : ℝ × ℝ) :
     total (fill u (p.1, 0)) = total (fill u p) := by
@@ -3507,7 +3522,8 @@ private theorem finite_correction [Finite J] :
   classical
   let E := ⋃ i, P.E i
   have hE : IsCompact E := by
-    simpa [E] using (finite_univ (α := J)).isCompact_biUnion (fun i _ ↦ P.compact i)
+    simpa only [mem_univ,
+        iUnion_true] using (finite_univ (α := J)).isCompact_biUnion (fun i _ ↦ P.compact i)
   obtain ⟨w, hw⟩ := extension hE P.horizontal
   let v : Option J → ℝ × ℝ → ℝ
     | none => fun z ↦ if z.1 ∈ Prod.fst '' E then 0 else z.2 - w z.1
@@ -4021,7 +4037,8 @@ private theorem level (hu : x ∈ A.U u) (hv : x ∈ A.U v)
   | nil => exact (List.length_eq_zero_iff.mp hl.symm).symm
   | cons i u ih =>
     cases v with
-    | nil => simp at hl
+    | nil => simp only [List.length_cons, List.length_nil, Nat.add_eq_zero_iff,
+        List.length_eq_zero_iff, one_ne_zero, and_false] at hl
     | cons j v =>
       obtain rfl := ih (A.sub _ _ hu) (A.sub _ _ hv) (by simpa using hl)
       obtain rfl : i = j := by_contra fun hn ↦ disjoint_left.mp (A.siblings _ hn) hu hv
@@ -4064,8 +4081,8 @@ private theorem limit_mem (hc : IsCompact A.E) (h : ¬ ∃ t, A.Stops x t) :
   intro ε hε
   obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one hε (show (1 / 2 : ℝ) < 1 by norm_num)
   obtain ⟨_ | ⟨n, t⟩, hx, ht⟩ := A.long h (m + 1)
-  · simp at ht
-  simp at ht
+  · simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero, and_false] at ht
+  simp only [List.length_cons, Nat.add_right_cancel_iff] at ht
   exact ⟨_, mem_image_of_mem _ (A.subset_E (n :: t)),
     lt_trans (mem_ball.mp (A.narrow t n hx)) (ht.symm ▸ hm)⟩
 
@@ -4109,8 +4126,8 @@ theorem horizontal : InjOn Prod.fst A.E := by
   obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one (half_pos (dist_pos.mpr hn))
     (show (1 / 2 : ℝ) < 1 by norm_num)
   obtain ⟨_ | ⟨n, t⟩, hx, ht⟩ := A.long h (m + 1)
-  · simp at ht
-  simp at ht
+  · simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero, and_false] at ht
+  simp only [List.length_cons, Nat.add_right_cancel_iff] at ht
   subst m
   have hb := treeCl_subset A.closed
     (fun s ↦ singleton_subset_iff.mpr (A.center s)) A.nested (n :: t)
@@ -4303,12 +4320,12 @@ theorem segments {S : Set (ℝ × ℝ)} (hs : ∀ t, A.d t ∈ S) :
   · rintro _ ⟨t, rfl⟩ n he
     rw [hi'] at he
     have := congrArg List.length (hi he)
-    simp at this
+    simp only [List.length_cons, Nat.add_eq_left, one_ne_zero] at this
   · rintro _ ⟨t, rfl⟩ n
     have he : Even (2 * n) := even_two_mul _
     simp only [comp_apply, hi', hm, lft_cons_even he, rgt_cons_even he, and_self]
   · rintro _ ⟨t, rfl⟩ n
-    have ho : ¬ Even (2 * n + 1) := by simp
+    have ho : ¬ Even (2 * n + 1) := by simp only [Nat.not_even_bit1, not_false_eq_true]
     simp only [comp_apply, hi', hm, lft_cons_odd ho, rgt_cons_odd ho, and_self]
   · rintro _ ⟨t, rfl⟩
     rw [hi', IsInducing.subtypeVal.tendsto_nhds_iff]

@@ -606,7 +606,7 @@ theorem hereditary {X : Type} [TopologicalSpace X]
   have px : U i ⊆ P := (side i ⟨x, hx.1, hi⟩ ⟨x, hx.2, hi⟩).resolve_right
     (fun h => disjoint_left.mp hd' (hp ⟨hx, hxs⟩) (h hi))
   have ny : ¬ U j ⊆ P := fun h => disjoint_left.mp hd' (h hj) (hq ⟨hy, hyt⟩)
-  simp [c, px, ny, wa] at wb
+  simp only [wa, px, ↓reduceIte, ny, add_zero, add_eq_left, one_ne_zero, c] at wb
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0250
 
@@ -887,8 +887,8 @@ private theorem choose_vertex [Finite ι] (v : ι → Fin m → ℝ) (a b : Fin 
   · intro S hs he
     have hh : z.1 • ((1 : ℝ), w) = z := by
       ext i
-      · simp
-      · simp [w, mul_div_cancel₀ _ hz.ne']
+      · simp only [Prod.smul_mk, smul_eq_mul, mul_one]
+      · simp only [Prod.smul_mk, smul_eq_mul, mul_one, Pi.smul_apply, mul_div_cancel₀ _ hz.ne', w]
     apply hav S hs
     exact hh ▸ (Submodule.span ℝ _).smul_mem z.1 he
 
@@ -1044,7 +1044,7 @@ theorem approximate_small_fibers (hd : CoveringDimLe n X) (hm : 2 * n + 1 ≤ m)
   have hbound (t : Fin k) :
       |ρ t x * (v t i - (f x i : ℝ))| ≤ ρ t x * (2 * δ) := by
     by_cases hz : ρ t x = 0
-    · simp [hz]
+    · simp only [hz, zero_mul, abs_zero, Std.le_refl]
     have hx : x ∈ V t := hρ t (subset_tsupport _ hz)
     have hf : |(f x i : ℝ) - u t i| < δ := (dist_pi_lt_iff hδ).mp (hclose t x hx) i
     have hl := (le_max_right _ _).trans_lt (hv t (mem_univ _) i).1
@@ -1134,7 +1134,8 @@ theorem isClosed_doubleSine : IsClosed doubleSine := by
     rw [← isOpen_compl_iff]
     have : {p : ℝ × ℝ | 0 < p.1 → p.2 = u p.1}ᶜ =
         {p : ℝ × ℝ | 0 < p.1} ∩ (fun p : ℝ × ℝ => p.2 - u p.1) ⁻¹' {0}ᶜ := by
-      ext p; simp [sub_eq_zero]
+      ext p; simp only [mem_compl_iff, mem_ofPred_eq, not_imp, preimage_compl, mem_inter_iff,
+          mem_preimage, mem_singleton_iff, sub_eq_zero]
     rw [this]
     refine ContinuousOn.isOpen_inter_preimage ?_ (isOpen_lt continuous_const continuous_fst)
       isOpen_compl_singleton
@@ -1145,7 +1146,8 @@ theorem isClosed_doubleSine : IsClosed doubleSine := by
     rw [← isOpen_compl_iff]
     have : {p : ℝ × ℝ | p.1 < 0 → p.2 = -u (-p.1)}ᶜ =
         {p : ℝ × ℝ | p.1 < 0} ∩ (fun p : ℝ × ℝ => p.2 + u (-p.1)) ⁻¹' {0}ᶜ := by
-      ext p; simp [add_eq_zero_iff_eq_neg]
+      ext p; simp only [mem_compl_iff, mem_ofPred_eq, not_imp, preimage_compl, mem_inter_iff,
+          mem_preimage, mem_singleton_iff, add_eq_zero_iff_eq_neg]
     rw [this]
     refine ContinuousOn.isOpen_inter_preimage ?_ (isOpen_lt continuous_fst continuous_const)
       isOpen_compl_singleton
@@ -1211,7 +1213,7 @@ theorem isPreconnected_leftPart :
   refine mem_closure_of_tendsto (f := fun n => (-t n, -u (t n))) (b := atTop) ?_
     (Eventually.of_forall fun n => ⟨t n, (htu n).1, rfl⟩)
   simp only [fun n => (htu n).2, neg_neg]
-  simpa using ht.neg.prodMk_nhds tendsto_const_nhds
+  simpa only [neg_zero] using ht.neg.prodMk_nhds tendsto_const_nhds
 
 theorem doubleSine_eq : doubleSine = (rightBranch ∪ (fun y => ((0 : ℝ), y)) '' Icc 0 1) ∪
     (leftBranch ∪ (fun y => ((0 : ℝ), y)) '' Icc (-1) 0) := by
@@ -1221,7 +1223,7 @@ theorem doubleSine_eq : doubleSine = (rightBranch ∪ (fun y => ((0 : ℝ), y)) 
     simp only at hx0 hx1 hy0 hy1 hR hL
     rcases lt_trichotomy x 0 with hx | rfl | hx
     · refine Or.inr (Or.inl ⟨-x, ⟨by linarith, by linarith⟩, ?_⟩)
-      simp [hL hx]
+      simp only [neg_neg, hL hx]
     · rcases le_total 0 y with hy | hy
       · exact Or.inl (Or.inr ⟨y, ⟨hy, hy1⟩, rfl⟩)
       · exact Or.inr (Or.inr ⟨y, ⟨hy0, hy⟩, rfl⟩)
@@ -1405,7 +1407,7 @@ theorem exists_epsMap (ε : ℝ) (hε : 0 < ε) :
           linarith
         have hy : a.val.2 = b.val.2 := by
           rw [ha'.2.2.1 (by linarith), hb'.2.2.1 (by linarith), hx]
-        rw [hx, hy]; simpa using hε
+        rw [hx, hy]; simpa only [sub_self, abs_zero, max_self, gt_iff_lt] using hε
       · rcases lt_or_ge b.val.1 (-δ) with h3 | h3
         · linarith [(hleft _ hb' h3).2.1]
         · linarith [hmid _ hb' h3 h2, hb'.2.1.2]
@@ -1420,7 +1422,7 @@ theorem exists_epsMap (ε : ℝ) (hε : 0 < ε) :
           linarith
         have hy : a.val.2 = b.val.2 := by
           rw [ha'.2.2.2 (by linarith), hb'.2.2.2 (by linarith), hx]
-        rw [hx, hy]; simpa using hε
+        rw [hx, hy]; simpa only [sub_self, abs_zero, max_self, gt_iff_lt] using hε
       · rcases lt_or_ge δ b.val.1 with h3 | h3
         · linarith [(hright _ hb' h3).2.1]
         · linarith [hmid _ hb' h2 h3, hb'.2.1.1]
@@ -1790,7 +1792,7 @@ theorem tent_iterate_surj (n : ℕ) : ∀ j : ℕ, j < 2 ^ n → ∀ z : ℝ, 0 
   induction n with
   | zero =>
     intro j hj z hz0 hz1
-    obtain rfl : j = 0 := by simpa using hj
+    obtain rfl : j = 0 := by simpa only [pow_zero, Order.lt_one_iff] using hj
     exact ⟨z, by simpa using hz0, by simpa using hz1, rfl⟩
   | succ n ih =>
     intro j hj z hz0 hz1
@@ -1965,9 +1967,9 @@ variable {X : Type*} [MetricSpace X]
 theorem hereditary (hX : IsDendroid X) : HereditarilyUnicoherentSpace X := by
   intro A B hA ha hB hb
   rcases A.eq_empty_or_nonempty with rfl | h
-  · simpa using ha
+  · simpa only [empty_subset, inf_of_le_left] using ha
   rcases B.eq_empty_or_nonempty with rfl | k
-  · simpa using hb
+  · simpa only [empty_subset, inf_of_le_right] using hb
   exact hX.2.2.2 A B ⟨hA, h, ha⟩ ⟨hB, k, hb⟩
 
 /-- A compact connected subset of a dendroid contains every arc between its points. -/
@@ -2158,12 +2160,12 @@ private theorem fine_chains (hp : IsChainableContinuum X) {ε : ℝ} (he : 0 < �
     dsimp only at hlo hhi
     constructor
     · split_ifs at hlo with h
-      · rw [h]; simpa using hlo
+      · rw [h]; simpa only [CharP.cast_eq_zero, zero_sub] using hlo
       · rw [Nat.cast_sub (by omega : 1 ≤ j.val)] at hlo
         push_cast at hlo
         linarith
     · split_ifs at hhi with h
-      · rw [h]; simpa using hhi
+      · rw [h]; simpa only [Nat.add_one_sub_one, Nat.cast_add, Nat.cast_one] using hhi
       · push_cast at hhi
         linarith
   exact ⟨C, fun j x hx y hy ↦ hm x y (abs_le.mpr (by
@@ -2212,7 +2214,7 @@ private theorem start_at (hNest : HasNestedSubcontinua X)
   · by_cases hpM : p ∈ E.link ⟨E.length - 1, by omega⟩
     · have hrev_len : E.rev.length = E.length := rfl
       refine finish E.rev (by omega) (TautCoverChain.rev_hasMesh hEmesh) ?_ (by rwa [E.tipLast_rev])
-      simpa [TautCoverChain.rev] using hpM
+      simpa only [TautCoverChain.rev, tsub_zero] using hpM
     · have hE3 : 3 ≤ E.length := by
         obtain ⟨i, hi⟩ := E.exists_mem p
         have h0 : i.val ≠ 0 := fun h ↦ hp0 ((Fin.ext h : i = ⟨0, by omega⟩) ▸ hi)
@@ -2245,7 +2247,7 @@ private theorem start_at (hNest : HasNestedSubcontinua X)
         exact finish F hF2 (hFmesh ε hEmesh) hpF (hWM.mono hFtip)
       · have hrev_len : E.rev.length = E.length := rfl
         have hErev_cl : closure V_M ⊆ E.rev.link ⟨0, by omega⟩ := by
-          simpa [TautCoverChain.rev] using hclVM.trans sdiff_subset
+          simpa only [TautCoverChain.rev, tsub_zero] using hclVM.trans sdiff_subset
         obtain ⟨F, hF2, hFmesh, hpF, _, hFtip⟩ := unfold_from_disjoint_tip
           hNest E.rev (by omega) (by rwa [E.tipZero_rev])
           (by rwa [E.tipLast_rev]) hVMo (by rwa [E.tipZero_rev]) hErev_cl
@@ -2364,7 +2366,8 @@ private theorem endpoints (hNest : HasNestedSubcontinua X)
       exact hy (mem_iUnion₂.mpr ⟨⟨j.val + 1, by have := j.isLt; omega⟩, by dsimp only; omega, hyj⟩)
   by_cases hqM : q ∈ E'.link ⟨E'.length - 1, by omega⟩
   · have hE'rev_len : E'.rev.length = E'.length := rfl
-    have hq_rev0 : q ∈ E'.rev.link ⟨0, by omega⟩ := by simpa [TautCoverChain.rev] using hqM
+    have hq_rev0 : q ∈ E'.rev.link ⟨0, by omega⟩ := by simpa only [TautCoverChain.rev,
+        tsub_zero] using hqM
     obtain ⟨R, hRlen, hRsub, _, hRq⟩ := E'.rev.make_exclusive_zero (by omega) hq_rev0
     have hRrev_len : R.rev.length = R.length := rfl
     refine ⟨R.rev, by omega, TautCoverChain.rev_hasMesh (fun i x hx y hy ↦
@@ -2376,7 +2379,7 @@ private theorem endpoints (hNest : HasNestedSubcontinua X)
         have h1 : p ∈ R.link ⟨R.length - 1 - s.val, by omega⟩ := hs
         have h2 := hRsub ⟨R.length - 1 - s.val, by omega⟩ h1
         have hidx : E'.length - 1 - (R.length - 1 - s.val) = s.val := by omega
-        simpa [TautCoverChain.rev, hidx] using h2
+        simpa only [TautCoverChain.rev, hidx] using h2
       by_contra hs0
       have h0s := (E'.inter_nonempty ⟨0, by omega⟩ ⟨s.val, hsLt⟩).mp ⟨p, hp_E'0, hs_old⟩
       have hs1 : s.val = 1 := by dsimp only at h0s; omega
@@ -2420,7 +2423,7 @@ private theorem endpoints (hNest : HasNestedSubcontinua X)
     have hE''rev_len : E''.rev.length = E''.length := rfl
     have hclVM_rev : closure V_M ⊆ E''.rev.link ⟨0, by omega⟩ := by
       have : E''.rev.link ⟨0, by omega⟩ = E'.link ⟨E'.length - 1, by omega⟩ := by
-        simpa [TautCoverChain.rev] using hE''last
+        simpa only [TautCoverChain.rev, tsub_zero] using hE''last
       rw [this]; exact hclVM.trans sdiff_subset
     obtain ⟨F, hF2, hFmesh, hqF, hFexcl, _⟩ := unfold_from_disjoint_tip
       hNest E''.rev (by omega)
@@ -2551,12 +2554,12 @@ private theorem match_chains {Y Z : Type*} [MetricSpace Y] [CompactSpace Y]
   have hDref' : ∀ m (j : Fin (D (m + 1)).length),
       closure ((D (m + 1)).link j) ⊆ (D m).link (r' m j) := fun m j ↦ by
     have h := hDref m (finCongr (hlen (m + 1)).symm j)
-    simpa [r'] using h
+    simpa only [finCongr_apply, ge_iff_le, Fin.cast_cast, Fin.cast_eq_self, r'] using h
   have hCref' : ∀ m (j : Fin (D (m + 1)).length),
       closure ((C (m + 1)).link (finCongr (hlen (m + 1)).symm j)) ⊆
         (C m).link (finCongr (hlen m).symm (r' m j)) := fun m j ↦ by
     have h := hCref m (finCongr (hlen (m + 1)).symm j)
-    simpa [r'] using h
+    simpa only [finCongr_apply, Fin.cast_cast, Fin.cast_eq_self, ge_iff_le, r'] using h
   obtain ⟨g, hg_cont, hg_mem, hg_uniq⟩ :=
     map_chains D C (fun m ↦ (hlen m).symm) hCmesh r' hDref' hCref'
   have hgf : ∀ x, g (f x) = x := fun x ↦ by
@@ -2565,14 +2568,16 @@ private theorem match_chains {Y Z : Type*} [MetricSpace Y] [CompactSpace Y]
     intro m
     obtain ⟨j, hxj, hfj⟩ := mem_iUnion₂.mp (hf_mem (m + 1) x)
     refine mem_iUnion₂.mpr ⟨finCongr (hlen m) (r m j), hDref m j hfj, ?_⟩
-    simpa using subset_closure (hCref m j (subset_closure hxj))
+    simpa only [finCongr_apply, Fin.cast_cast,
+        Fin.cast_eq_self] using subset_closure (hCref m j (subset_closure hxj))
   have hfg : ∀ y, f (g y) = y := fun y ↦ by
     symm
     apply hf_uniq (g y) y
     intro m
     obtain ⟨j, hyj, hgj⟩ := mem_iUnion₂.mp (hg_mem (m + 1) y)
     refine mem_iUnion₂.mpr ⟨finCongr (hlen m).symm (r' m j), hCref' m j hgj, ?_⟩
-    simpa using subset_closure (hDref' m j (subset_closure hyj))
+    simpa only [finCongr_apply, Fin.cast_cast,
+        Fin.cast_eq_self] using subset_closure (hDref' m j (subset_closure hyj))
   let h : Y ≃ₜ Z :=
     { toFun := f
       invFun := g
@@ -2640,10 +2645,12 @@ private theorem initial (hNest : HasNestedSubcontinua X)
   refine ⟨⟨C, D, by omega, by omega, ?_, ?_, hCp, hCq, hDp, hDq⟩⟩
   · intro i x hx y hy
     have h1 := hC0m _ x (hCsub i (subset_closure hx)) y (hCsub i (subset_closure hy))
-    simpa using h1
+    simpa only [CharP.cast_eq_zero, zero_add, ne_eq, one_ne_zero, not_false_eq_true, div_self,
+        gt_iff_lt] using h1
   · intro i x hx y hy
     have h1 := hD0m _ x (hDsub i (subset_closure hx)) y (hDsub i (subset_closure hy))
-    simpa using h1
+    simpa only [CharP.cast_eq_zero, zero_add, ne_eq, one_ne_zero, not_false_eq_true, div_self,
+        gt_iff_lt] using h1
 
 /-- Inductive step (`m → m + 1`) of the back-and-forth construction: refine `C`, realize in `D`,
 then refine `D'`, realize in `C'`. -/
@@ -3040,7 +3047,7 @@ private theorem Cut.neighborhood (cf : Continuous f) (ch : Continuous h) (u : Cu
         fun h ↦ ⟨h.1, dj.notMem_of_mem_left h.2⟩⟩
     refine ⟨T ∩ U, ⟨inter_subset_left, eq ▸ ct.sdiff hv, ?_, ?_⟩,
       fun _ hx ↦ ⟨hst (u.sub hx), hcu hx⟩, ?_⟩
-    · simpa [sdiff_inter_self_eq_sdiff, inter_comm] using ct.sdiff hu
+    · simpa only [inter_comm, sdiff_inf_self_right] using ct.sdiff hu
     · intro x y hx hy heq hle
       exact ⟨hy, (ht hy).resolve_right fun hyv ↦
         he (show (x, y) ∈ U ×ˢ V from ⟨hx.2, hyv⟩) ⟨heq, hle⟩⟩
@@ -3207,7 +3214,7 @@ theorem exists_strong (cf : Continuous f) (ch : Continuous h) (cs : IsClosed S)
           · exact Or.inl hyc
           · exact Or.inr (v.down (hxy.resolve_left
               (fun hx ↦ hyc (u.down hx hy he hl))) ⟨hy, hyc⟩ he hl)
-      simpa [hac, hbc] using eq _ w
+      simpa only [mem_union, hac, false_or, hbc] using eq _ w
     have ht := hm (y := T \ C) ⟨u.d, ⟨hat, hac⟩, ⟨hbt, hbc⟩, e⟩ sdiff_subset
     exact ((ht (u.sub hx)).2 hx).elim
 
@@ -3229,7 +3236,7 @@ private theorem Strong.neg (st : Strong f h S) : Strong f (-h) S := by
   by_contra hn
   have v : Cut f h S (S \ C) := by
     refine ⟨sdiff_subset, u.d, ?_, ?_⟩
-    · simpa [sdiff_sdiff_right_self, inter_eq_self_of_subset_right u.sub] using u.c
+    · simpa only [sdiff_sdiff_right_self, inter_eq_self_of_subset_right u.sub] using u.c
     · exact fun a b ha hb he hle ↦ ⟨hb, fun h ↦ ha.2 (u.down h ha.1 he.symm (neg_le_neg hle))⟩
   exact (st.all v ⟨y, hy, hn⟩ (u.sub hx)).2 hx
 
@@ -3634,10 +3641,10 @@ private theorem short_lift (hst : s ≤ t) (h : q s < q t)
   refine ⟨g, by unfold g; fun_prop, ?_, ?_, ?_⟩
   · intro x hx
     have he : a x = 0 := ha hx
-    simp [g, he]
+    simp only [he, zero_mul, add_zero, g]
   · intro x hx
     have he : a x = 1 := hb hx
-    simp [g, he]
+    simp only [he, one_mul, add_sub_cancel, g]
   · intro x hx
     refine (hsmall (g x) ?_ _ hx).trans hη.le
     dsimp [g]
@@ -3752,8 +3759,10 @@ theorem approximate_lift (hn : HasNestedSubcontinua X)
   let γ := (PathConnectedSpace.joined s t).somePath
   let q : ℝ → ℝ := fun x ↦ b (γ.extend x)
   have hq : Continuous q := continuous_subtypeVal.comp (b.continuous.comp γ.continuous_extend)
-  have hq₀ : q 0 = 0 := by simp [q, hs]
-  have hq₁ : q 1 = 1 := by simp [q, ht]
+  have hq₀ : q 0 = 0 := by simp only [mem_Icc, Std.le_refl, zero_le_one, and_self,
+      Path.extend_apply, Icc.mk_zero, Path.source, hs, Icc.coe_zero, q]
+  have hq₁ : q 1 = 1 := by simp only [mem_Icc, zero_le_one, Std.le_refl, and_self,
+      Path.extend_apply, Icc.mk_one, Path.target, ht, Icc.coe_one, q]
   let ε := η / 2
   have hε : 0 < ε := half_pos hη
   obtain ⟨δ, hδ, hu⟩ := Metric.uniformContinuousOn_iff.mp
@@ -3763,7 +3772,7 @@ theorem approximate_lift (hn : HasNestedSubcontinua X)
   let a (k : ℕ) := (k : ℝ) / (N + 1 : ℝ)
   have ha : Monotone a :=
     fun _ _ h ↦ div_le_div_of_nonneg_right (Nat.cast_le.mpr h) (by positivity)
-  have ha₀ : a 0 = 0 := by simp [a]
+  have ha₀ : a 0 = 0 := by simp only [CharP.cast_eq_zero, zero_div, a]
   have ha₁ : a (N + 1) = 1 := by
     unfold a
     rw [Nat.cast_succ, div_self (by positivity)]
@@ -3850,7 +3859,7 @@ theorem isOpen_nearDiag : IsOpen nearDiag :=
 theorem diag_subset_nearDiag :
     {p : doubleSine × doubleSine | p.1 = p.2} ⊆ nearDiag := by
   rintro ⟨a, b⟩ (rfl : a = b)
-  simp [nearDiag]
+  simp only [nearDiag, one_div, mem_ofPred_eq, sub_self, abs_zero, inv_pos, Nat.ofNat_pos]
 
 /-- Pairs whose first point lies over `[-1/n, -1/(n+1)]` and second over `[1/(n+1), 1/n]`. -/
 def box (n : ℕ) : Set (doubleSine × doubleSine) :=
@@ -3917,7 +3926,7 @@ theorem not_exists_connected_nhdsSet :
   have hT : Tendsto (fun n => ((⟨_, hmemL n⟩ : doubleSine), (⟨_, hmemR n⟩ : doubleSine)))
       atTop (𝓝 (o, o)) := by
     refine Tendsto.prodMk_nhds (tendsto_subtype_rng.2 ?_) (tendsto_subtype_rng.2 ?_)
-    · simpa using hs.neg.prodMk_nhds tendsto_const_nhds
+    · simpa only [neg_zero] using hs.neg.prodMk_nhds tendsto_const_nhds
     · exact hs.prodMk_nhds tendsto_const_nhds
   obtain ⟨n, hn⟩ := (hT.eventually hVo).exists
   have hsn : s n ∈ Ioo (1 / (((n + 1 : ℕ) : ℝ) + 1)) (1 / ((n + 1 : ℕ) : ℝ)) := by

@@ -101,7 +101,8 @@ lemma upperPair_δφ_eq : dualHom A.cz.inv N ((truncEquiv S hp hN).g ≫ D.jPlus
       (truncEquiv S hp hN).g ≫ D.jPlus =
     dualHom A.cz.inv N ((truncEquiv S hp hN).g ≫ D.jPlus) ≫ (cutBd S hp hN).neg.φ ≫
       (truncEquiv S hp hN).g ≫ D.jPlus := by
-  simp [SymPoincare.neg, cutBd_φ]
+  simp only [dualHom_comp, neg_comp, comp_neg, assoc, SymPoincare.neg, lowerPair_bd_C,
+      lowerPair_bd_p, cutBd_φ]
 
 /-- The relative structure of the upper pair, as a relative structure on `-∂`. -/
 def upperOnδφ : Homotopy (dualHom A.cz.inv N ((truncEquiv S hp hN).g ≫ D.jPlus) ≫
@@ -114,7 +115,9 @@ lemma relDuality_upperOnδφ :
   simp only [relDuality_f]
   have h₁ : relTop (upperOnδφ S hp hN) r = relTop (upperPair S hp hN).δφ r := rfl
   have h₂ : (cutBd S hp hN).neg.φ.f r = (upperPair S hp hN).bd.φ.f r := by
-    simp [SymPoincare.neg, cutBd_φ, upperPair_bd_φ]
+    simp only [SymPoincare.neg, lowerPair_bd_C, lowerPair_bd_p, cutBd_φ, dualComplex_X, desusp_X,
+        thom_C, thom_φ, homotopyCofiber_X, neg_f_apply, comp_f, dualHom_f, upperPair_bd_φ,
+        neg_comp, comp_neg]
   rw [h₁, h₂]
   rfl
 
@@ -123,7 +126,7 @@ lemma relDuality_upperOnδφ :
 def upperOn : PairOn (cutBd S hp hN).neg where
   D := D.subC
   pD := 𝟙 _
-  pD_idem := by simp
+  pD_idem := by simp only [comp_id]
   support := (upperPair S hp hN).support
   j := (truncEquiv S hp hN).g ≫ D.jPlus
   j_kar := (upperPair S hp hN).j_kar
@@ -201,7 +204,12 @@ lemma upper_bdW_hom (i k : ℤ) : ((D.rawUpperPair hp).bdW (truncEquiv S hp hN))
     -((D.thom.rawBoundaryPair D.pT_support).bdW (truncEquiv S hp hN)).hom i k := by
   simp only [RawPair.bdW, symmHomotopy_hom, RawPair.bdW₀, transposeHomFamily, Pi.smul_apply,
     Pi.add_apply, karHomotopy_hom, homotopyCongr, conjHomotopy_refl_hom]
-  simp [rawUpperPair, StrictInvolution.star_add, StrictInvolution.star_neg, smul_add, smul_neg]
+  simp only [rawUpperPair, desusp_X, thom_C, thom_φ, homotopyCofiber_X, one_div, dualHom_f,
+      dualComplex_X, desuspMap_f, thom_p, dualHomotopy_hom, neg_f_apply, comp_f, neg_comp,
+      comp_neg, Linear.units_smul_comp, add_comp, assoc, comp_add, Linear.comp_units_smul,
+      StrictInvolution.star_add, StrictInvolution.star_neg, StrictInvolution.star_units_smul,
+      bidual_hom_f, smul_add, smul_neg, SymComplex.rawBoundaryPair_C_X,
+      SymComplex.rawBoundaryPair_p, SymComplex.rawBoundaryPair_φ, neg_add_rev]
   abel
 
 end Comparison
@@ -217,12 +225,12 @@ lemma claimA_t1 {a b c d : ℤ} (h₁ : a = b) (h₂ : b = c) (h₃ : c = d) {Z 
     (P.C.XIsoOfEq h₁).hom ≫ (P.C.XIsoOfEq h₂).hom ≫ (D.σ c).πE ≫ (D.thom.C.XIsoOfEq h₃).hom ≫
       (D.σ d).ιE ≫ Y = (P.C.XIsoOfEq (h₁.trans (h₂.trans h₃))).hom ≫ (D.σ d).πE ≫
         (D.σ d).ιE ≫ Y := by
-  subst h₁ h₂ h₃; simp
+  subst h₁ h₂ h₃; simp only [XIsoOfEq_rfl, Iso.refl_hom, thom_C, SplitCx.quot_X, id_comp]
 
 lemma πE_castT_ιE_cast {b z w : ℤ} (h₂ : b = z) (h₃ : z = w) :
     (D.σ b).πE ≫ (D.thom.C.XIsoOfEq h₂).hom ≫ (D.σ z).ιE ≫ (P.C.XIsoOfEq h₃).hom =
       (P.C.XIsoOfEq (h₂.trans h₃)).hom ≫ (D.σ w).πE ≫ (D.σ w).ιE := by
-  subst h₂ h₃; simp
+  subst h₂ h₃; simp only [thom_C, SplitCx.quot_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp]
 
 lemma claimA_t2 {a x z w : ℤ} (h₁ : a = x) (h₂ : N + 1 - x = z) (h₃ : z = w) :
     (P.C.XIsoOfEq h₁).hom ≫ (D.σ x).πU ≫ (D.σ x).ιU ≫ A.cz.inv.star (P.φ.f x) ≫
@@ -231,14 +239,15 @@ lemma claimA_t2 {a x z w : ℤ} (h₁ : a = x) (h₂ : N + 1 - x = z) (h₃ : z 
       (P.C.XIsoOfEq (by omega : a = N + 1 - w)).hom ≫ P.φ.f w ≫ (D.σ w).πE ≫ (D.σ w).ιE) := by
   rw [πE_castT_ιE_cast h₂ h₃, star_φ_cast_assoc P x w (h₂.trans h₃)]
   subst h₁
-  simp
+  simp only [XIsoOfEq_rfl, Iso.refl_hom, Linear.units_smul_comp, assoc, Linear.comp_units_smul,
+      id_comp]
 
 lemma claimA_t3 {a x m w : ℤ} (h₁ : a = x) (h₂ : x = N + 1 - m) (h₃ : m = w) {Z : A.cz}
     (Y : P.C.X w ⟶ Z) :
     (P.C.XIsoOfEq h₁).hom ≫ (D.σ x).πU ≫ (D.σ x).ιU ≫ (P.C.XIsoOfEq h₂).hom ≫ P.φ.f m ≫
       (P.C.XIsoOfEq h₃).hom ≫ Y = (D.σ a).πU ≫ (D.σ a).ιU ≫
         (P.C.XIsoOfEq (by omega : a = N + 1 - w)).hom ≫ P.φ.f w ≫ Y := by
-  subst h₁ h₃; simp
+  subst h₁ h₃; simp only [XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 /-- **The raw union family of the cut is `(-1)^N φ`**: the three terms are the `E`-columns, the
 `(U, E)`-block and the `(U, U)`-block of `φ`. -/
@@ -318,7 +327,9 @@ abbrev cutS : ChainComplex A.cz ℤ := Glue.S (lowerPair S hp hN).toPairOn (uppe
 abbrev rawU : D.thom.bdC ⟶ cutS S hp hN := D.thom.bdJ ≫ sumInl _ + D.jPlus ≫ sumInr _
 
 lemma rawU_cmpα : rawU S hp hN ≫ cmpα S hp hN = D.thom.bdJ ≫ D.φq + D.jPlus ≫ (-D.inclS) := by
-  simp [cmpα, add_comp, comp_add]
+  simp only [cmpα, comp_neg, comp_add, add_comp, thom_C, assoc, sumInl_sumFst_assoc,
+      sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero, sumInl_sumSnd_assoc,
+      sumInr_sumSnd_assoc, zero_add]
 
 /-- The raw comparison map `Cone(u) ⟶ C`. -/
 def rawCmp : cone (rawU S hp hN) ⟶ P.C :=
@@ -338,8 +349,10 @@ lemma cutCmp_eq : cutCmp S hp hN =
   ext n : 1
   apply ext_from_X (Glue.u (σU _) (lowerPair S hp hN).toPairOn (upperOn S hp hN)) (n - 1) n
     (by simp)
-  · simp [cutCmp, rawCmp, cmpHd]
-  · simp [cutCmp, rawCmp]
+  · simp only [lowerPair_bd_C, desusp_X, thom_C, thom_φ, homotopyCofiber_X, cutCmp, cmpHd,
+      inlX_desc_f, homotopyCongr_hom, Homotopy.compLeft_hom, rawCmp, comp_f, inlX_coneMap_f_assoc]
+  · simp only [sumComplex_X, lowerPair_bd_C, cutCmp, inrX_desc_f, rawCmp, thom_C, comp_f,
+      homotopyCofiber_X, inrX_coneMap_f_assoc, id_f, id_comp]
 
 lemma lowerPair_pD : (lowerPair S hp hN).pD = 𝟙 _ := by
   change dualHom A.cz.inv (N + 1) D.thom.p = 𝟙 _
@@ -381,7 +394,8 @@ abbrev rawI : D.subC ⟶ cone (rawU S hp hN) :=
   sumInr (Glue.bS (lowerPair S hp hN).toPairOn (upperOn S hp hN)) ≫ inr (rawU S hp hN)
 
 lemma rawU_sumFst : rawU S hp hN ≫ sumFst _ = D.thom.bdJ := by
-  simp [rawU, add_comp]
+  simp only [rawU, thom_C, add_comp, assoc, sumInl_sumFst, comp_id, sumInr_sumFst, comp_zero,
+      add_zero]
 
 /-- `Cone(u) ⟶ Cone(j⁻)`, forgetting `S`. -/
 abbrev rawN : cone (rawU S hp hN) ⟶ cone D.thom.bdJ :=
@@ -392,14 +406,28 @@ def rawSplit : DegreewiseSplit (rawI S hp hN) (rawN S hp hN) where
   t n := sndX (rawU S hp hN) n ≫ (sumSnd _).f n
   s n := fstX D.thom.bdJ n (n - 1) (by simp) ≫ inlX (rawU S hp hN) (n - 1) n (by simp) +
     sndX D.thom.bdJ n ≫ (sumInl _).f n ≫ inrX (rawU S hp hN) n
-  it n := by simp [Glue.bS]
+  it n := by simp only [SplitCx.sub_X, homotopyCofiber_X, comp_f, sumComplex_X, Glue.bS, sumInr_f,
+      BinaryBiproduct.bicone_inr, inr_f, sumSnd_f, BinaryBiproduct.bicone_snd, assoc,
+      inrX_sndX_assoc, BinaryBicone.inr_snd]
   sq n := by
     apply ext_from_X D.thom.bdJ (n - 1) n (by simp)
-    · simp [inlX_coneMap_f]
-    · simp [Glue.bS]
+    · simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, dualComplex_X, SplitCx.quot_X,
+        sumComplex_X, sumInl_f, BinaryBiproduct.bicone_inl, add_comp, assoc, inlX_coneMap_f, id_f,
+        id_comp, inrX_coneMap_f, sumFst_f, BinaryBiproduct.bicone_fst, BinaryBicone.inl_fst_assoc,
+        comp_add, inlX_fstX_assoc, inlX_sndX_assoc, zero_comp, add_zero, comp_id]
+    · simp only [thom_C, dualComplex_X, SplitCx.quot_X, homotopyCofiber_X, desusp_X, thom_φ,
+        sumComplex_X, Glue.bS, sumInl_f, BinaryBiproduct.bicone_inl, add_comp, assoc,
+        inlX_coneMap_f, id_f, id_comp, inrX_coneMap_f, sumFst_f, BinaryBiproduct.bicone_fst,
+        BinaryBicone.inl_fst_assoc, comp_add, inrX_fstX_assoc, zero_comp, inrX_sndX_assoc,
+        zero_add, comp_id]
   total n := by
     apply ext_from_X (rawU S hp hN) (n - 1) n (by simp)
-    · simp
+    · simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, SplitCx.sub_X, sumComplex_X,
+        sumSnd_f, BinaryBiproduct.bicone_snd, comp_f, sumInr_f, BinaryBiproduct.bicone_inr, inr_f,
+        assoc, dualComplex_X, SplitCx.quot_X, sumInl_f, BinaryBiproduct.bicone_inl, comp_add,
+        coneMap_f_fstX_assoc, id_f, id_comp, coneMap_f_sndX_assoc, sumFst_f,
+        BinaryBiproduct.bicone_fst, inlX_sndX_assoc, zero_comp, inlX_fstX_assoc, add_zero,
+        zero_add, comp_id]
     · simp only [Glue.bS, comp_add, inrX_sndX_assoc, comp_f, sumInr_f, inr_f, assoc,
         inrX_coneMap_f_assoc, sumFst_f, inrX_fstX_assoc, zero_comp, inrX_sndX_assoc, comp_zero,
         zero_add, sumSnd_f, sumInl_f]
@@ -423,8 +451,10 @@ include hp in
 lemma thom_coneIdem : D.thom.coneIdem = 𝟙 _ := by
   ext n : 1
   apply ext_from_X D.thom.bdJ (n - 1) n (by simp)
-  · simp [inlX_coneMap_f, D.bdP_eq_id hp]
-  · simp [D.pT_eq_id hp]
+  · simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, inlX_coneMap_f, D.bdP_eq_id hp, id_f,
+      id_comp, comp_id]
+  · simp only [thom_C, dualComplex_X, SplitCx.quot_X, homotopyCofiber_X, inrX_coneMap_f, thom_p,
+      D.pT_eq_id hp, dualHom_id, id_f, id_comp, comp_id]
 
 /-- `Cone(j⁻) ≃ T` via `-π`. -/
 def coneπEquiv : HomotopyEquiv (cone D.thom.bdJ) D.thomC where
@@ -437,7 +467,7 @@ def coneπEquiv : HomotopyEquiv (cone D.thom.bdJ) D.thomC where
 @[reassoc]
 lemma ιE_cast_πE' {a b : ℤ} (h : a = b) :
     (D.σ a).ιE ≫ (P.C.XIsoOfEq h).hom ≫ (D.σ b).πE = (D.thomC.XIsoOfEq h).hom := by
-  subst h; simp [Splitting.ιE_πE]
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, id_comp, Splitting.ιE_πE, SplitCx.quot_X]
 
 lemma rawN_coneπ : rawN S hp hN ≫ (coneπEquiv hp).hom = rawCmp S hp hN ≫ D.q := by
   ext n : 1
@@ -446,7 +476,13 @@ lemma rawN_coneπ : rawN S hp hN ≫ (coneπEquiv hp).hom = rawCmp S hp hN ≫ D
       D.glueHomotopy_hom (by simp : (ComplexShape.down ℤ).Rel n (n - 1)), glueHom]
     rw [ιE_cast_πE']
   · have := (D.σ n).ιU_πE
-    simp [coneπEquiv, rawCmp, cmpα, Glue.bS]
+    simp only [sumComplex_X, Glue.bS, SplitCx.quot_X, thom_C, coneπEquiv, comp_neg, neg_f_apply,
+        homotopyCofiber_X, comp_f, SymComplex.coneπ_f, desusp_X, thom_φ, dualComplex_X, dualHom_f,
+        SplitCx.toQuot_f, star_σ_πE, comp_sub, coneMap_f_fstX_assoc, id_f, id_comp,
+        coneMap_f_sndX_assoc, sumFst_f, BinaryBiproduct.bicone_fst, neg_sub, inrX_sndX_assoc,
+        inrX_fstX_assoc, zero_comp, sub_zero, rawCmp, cmpα, inrX_desc_f_assoc, add_f_apply,
+        SplitCx.sub_X, sumSnd_f, BinaryBiproduct.bicone_snd, SplitCx.fromSub_f, add_comp, assoc,
+        neg_comp, left_eq_add, neg_eq_zero]
     erw [this, comp_zero]
 
 /-- The raw comparison `Cone(u) ⟶ C` is a homotopy equivalence (two-out-of-three on the ladder
@@ -475,8 +511,10 @@ lemma cutCmp_kar : (cutUnion' S hp hN).p ≫ cutCmp S hp hN ≫ P.p = cutCmp S h
     (by simp)
   · have e : (truncIdem S).f (n - 1) ≫ (truncEquiv S hp hN).g.f (n - 1) =
         (truncEquiv S hp hN).g.f (n - 1) := by rw [← comp_f, (truncEquiv S hp hN).pg]
-    simp [inlX_coneMap_f, reassoc_of% e]
-  · simp [cut_pS S hp hN]
+    simp only [lowerPair_bd_C, desusp_X, thom_C, thom_φ, homotopyCofiber_X, comp_f,
+        inlX_coneMap_f_assoc, lowerPair_bd_p, inlX_coneMap_f, reassoc_of% e]
+  · simp only [sumComplex_X, homotopyCofiber_X, lowerPair_bd_C, comp_f, inrX_coneMap_f_assoc,
+      cut_pS S hp hN, id_f, inrX_coneMap_f, id_comp]
 
 end KarEquiv
 
@@ -514,10 +552,10 @@ theorem cls_cutUnion :
   rcases Int.even_or_odd N with h | h
   · obtain ⟨e⟩ := nonempty_cutUnion_isometry_of_even S hp hN h
     rw [Lconc.cls_eq_of_isometry e, Int.negOnePow_even N h]
-    simp
+    simp only [Units.val_one, one_smul]
   · obtain ⟨e⟩ := nonempty_cutUnion_isometry_of_odd S hp hN h
     rw [Lconc.cls_eq_of_isometry e, Int.negOnePow_odd N h, Lconc.cls_neg]
-    simp
+    simp only [Units.val_neg, Units.val_one, Int.reduceNeg, neg_smul, one_smul]
 
 end Main
 
@@ -619,11 +657,12 @@ theorem liftingPairNull (F : KaroubiFiltration A) : F.LiftingPairNull := by
   let Z : PairOn ((L.sym D).map Φ) := ((L.freePairOn Y).toPair.map Φ).toPairOn
   have hbd : NullCobordant (LiftingPair.bd P) :=
     LiftingPair.nullCobordant_bd P Z (fun r _ _ ↦ by
-      dsimp [Z, SymPair.toPairOn]; simp
+      dsimp [Z, SymPair.toPairOn]; simp only [SymPair.map_pD, PairOn.toPair_pD,
+          LineData.freePairOn_pD]
       exact congrArg (fun f ↦ HomologicalComplex.Hom.f f r)
         ((Φ.F.mapHomologicalComplex (ComplexShape.down ℤ)).map_id _)) (by omega)
   have h0 : LiftingPair.bdCls P = 0 := Lconc.cls_eq_zero hbd
-  simp [LiftingPairAt.bdClsAt, h0]
+  simp only [InvCat.czIter_succ, LiftingPairAt.bdClsAt, czIter_succ, h0, map_zero]
 
 end KaroubiFiltration
 
