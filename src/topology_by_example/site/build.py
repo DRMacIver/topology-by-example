@@ -4228,6 +4228,10 @@ class Site:
     def latest_bounds_snapshot(self):
         return self.bounds_history[-1] if self.bounds_history else None
 
+    @functools.cached_property
+    def bounty_by_id(self):
+        return {b.id: b for b in self.bounties}
+
     @property
     def open_bounties(self):
         return [b for b in self.bounties if b.status in ("open", "half_claimed")]

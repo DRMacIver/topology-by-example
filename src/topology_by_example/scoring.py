@@ -132,7 +132,7 @@ def bounty_multiplier(tier: str | None, *, priority: bool) -> int:
     return 1
 
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-_BOUNTY_ID_RE = re.compile(r"^TBE-BNT-\d{4,}$")
+_BOUNTY_ID_RE = re.compile(r"^TBE-OP-\d{4,}$")
 _ROW_AWARD_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{1,80}$")
 
 BOUNTY_STATUSES = frozenset({"open", "half_claimed", "claimed", "retired"})
@@ -813,7 +813,7 @@ def parse_bounty(raw: Any, *, source: str, expected_id: str) -> ObstructionBount
         raise ValueError(f"{source}: unknown keys {sorted(extra)}")
     bid = str(raw.get("id", ""))
     if bid != expected_id or not _BOUNTY_ID_RE.match(bid):
-        raise ValueError(f"{source}: id {bid!r} must match filename {expected_id!r} (TBE-BNT-NNNN)")
+        raise ValueError(f"{source}: id {bid!r} must match filename {expected_id!r} (TBE-OP-NNNN)")
     status = str(raw.get("status", ""))
     if status not in BOUNTY_STATUSES:
         raise ValueError(f"{source}: status must be one of {sorted(BOUNTY_STATUSES)}, got {status!r}")

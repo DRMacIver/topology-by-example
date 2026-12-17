@@ -98,7 +98,7 @@
 
 <section class="op-section" id="bounties" aria-labelledby="bounties-h">
   <h2 id="bounties-h">Flagship obstruction bounties</h2>
-  <p>Every open problem in the catalogue whose formal Lean statement is an exact property-tuple obstruction is linked 1-to-1 as a bounty (with priority/tier multipliers and no double-counting against base open-problem points), alongside standalone bounties for major study-sink obstructions not yet in the catalogue.</p>
+  <p>Every open problem in the catalogue whose formal Lean statement is an exact property-tuple obstruction carries a linked obstruction bounty (with tier/priority multipliers and no double-counting against base open-problem points). Click any ID to open its full problem page and formal Lean statement.</p>
   {% if featured %}
   <div class="op-table-wrap">
     <table class="op-table bounds-table bounds-bounties-table">
@@ -114,7 +114,7 @@
         <tr>
           <td class="bounty-id-cell">
             {% if b.page_path %}<a href="{{ root }}{{ b.page_path }}"><code>{{ b.id }}</code></a>{% else %}<code>{{ b.id }}</code>{% endif %}
-            {% if b.tier %}<span class="bounty-badge">{{ b.tier }}</span>{% elif b.is_standalone %}<span class="bounty-badge">sink</span>{% endif %}
+            {% if b.tier %}<span class="bounty-badge">{{ b.tier }}</span>{% endif %}
             {% if b.status == "half_claimed" %}<br><span class="bounty-half">half claimed</span>{% endif %}
           </td>
           <td>

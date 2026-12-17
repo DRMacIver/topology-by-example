@@ -130,7 +130,7 @@ def test_seven_day_cooldown_and_spillover_rules():
 def test_bounty_and_row_award_validation_and_unified_leaderboard(tmp_path: Path):
     """Parsing, cooldown enforcement, waived baseline row awards, and leaderboard aggregation."""
     b_raw = {
-        "id": "TBE-BNT-9999",
+        "id": "TBE-OP-9999",
         "title": "Test obstruction",
         "status": "half_claimed",
         "literals": ["compact", "t2", "~sequentially-compact"],
@@ -153,7 +153,7 @@ def test_bounty_and_row_award_validation_and_unified_leaderboard(tmp_path: Path)
             }
         ],
     }
-    bounty = parse_bounty(b_raw, source="test.yaml", expected_id="TBE-BNT-9999")
+    bounty = parse_bounty(b_raw, source="test.yaml", expected_id="TBE-OP-9999")
     assert bounty.paid_points == 5000
     assert bounty.remaining_points == 5000
 
@@ -161,7 +161,7 @@ def test_bounty_and_row_award_validation_and_unified_leaderboard(tmp_path: Path)
     b_raw_bad = dict(b_raw)
     b_raw_bad["claims"] = [dict(b_raw["claims"][0], points=12000)]
     with pytest.raises(ValueError, match="exceed bounty points"):
-        parse_bounty(b_raw_bad, source="bad.yaml", expected_id="TBE-BNT-9999")
+        parse_bounty(b_raw_bad, source="bad.yaml", expected_id="TBE-OP-9999")
 
     # Waived row award must have 0 points
     ra_ok = parse_row_award(

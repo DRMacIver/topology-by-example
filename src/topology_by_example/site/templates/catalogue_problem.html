@@ -5,6 +5,7 @@
 {% set prev_e, next_e = site.catalogue_neighbours(p) %}
 {% set parent_e = site.catalogue.follow_up_parent(p) %}
 {% set follow_ups = site.catalogue.follow_ups(p.id) %}
+{% set bounty = site.bounty_by_id.get(p.id) %}
 {% block title %}{{ p.id }} · {{ p.title|notation_text }}{% endblock %}
 {% block main %}
 <nav class="crumb" aria-label="Breadcrumb">
@@ -22,6 +23,7 @@
     <span class="op-pill op-pill-tier op-tier-{{ p.tier|lower }}">Importance {{ p.tier }}</span>
     <span class="op-pill">Difficulty {{ p.difficulty if p.difficulty != "unknown" else "unrated" }}</span>
     <a class="op-pill" href="{{ root }}problems/faq.html#ratings">{% if p.points_waived %}Points waived{% elif p.is_half_solved %}{{ p.points }} points remaining (rated {{ p.rating }}){% else %}{{ p.points }} points{% if p.is_solved and p.legacy_points is not none %} (original award){% endif %}{% endif %}</a>
+    {% if bounty and bounty.status in ("open", "half_claimed") %}<a class="op-pill op-pill-bounty" href="{{ root }}problems/bounds.html#bounties">Obstruction bounty: {{ "{:,}".format(bounty.remaining_points) }} pts{% if bounty.multiplier > 1 %} ({{ bounty.multiplier }}×){% endif %}</a>{% endif %}
     <span class="op-pill op-pill-type">{{ p.logical_type }}</span>
     <span class="op-pill op-pill-prov">{{ p.provenance_label }}</span>
   </div>
