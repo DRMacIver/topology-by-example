@@ -112,6 +112,16 @@ jobs:
           git fetch --no-tags --depth=1 origin "$base"
           uv run tools/check_solution_points.py --base "$base"
 
+      - name: Validate journal manifests and release PDFs
+        run: uv run python journal/build.py --check
+
+      - name: Check journal release immutability and version bumps
+        if: github.event_name == 'pull_request'
+        run: |
+          base=$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -n 1)
+          git fetch --no-tags --depth=1 origin "$base"
+          uv run python journal/build.py --check-releases --base "$base"
+
   lean-plan:
     name: Lean plan
     runs-on: ubuntu-latest
@@ -194,6 +204,7 @@ jobs:
         id: mode
         env:
           BUILD: ${{ steps.scope.outputs.build }}
+          BASE: ${{ steps.scope.outputs.base }}
           PREFIX: ${{ steps.keys.outputs.prefix }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -206,6 +217,24 @@ jobs:
             echo "cold=true" >> "$GITHUB_OUTPUT"
             echo "Clean build requested -> cold parallel sharded mode."
             exit 0
+          fi
+          # Large Lean refactors (>= 80 changed .lean files) are much faster in parallel cold
+          # sharded mode than rebuilding most of the library on a single runner.
+          if [ -n "$BASE" ]; then
+            if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+              git fetch --no-tags --depth=1 origin "$BASE" 2>/dev/null || true
+            fi
+            if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+              changed_lean=$(git diff --no-renames --name-only "$BASE" HEAD -- 'lean/' \
+                | grep -E '\.lean$' \
+                | grep -Ev '^lean/Textbooks/' \
+                | wc -l)
+              if [ "${changed_lean:-0}" -ge 80 ]; then
+                echo "cold=true" >> "$GITHUB_OUTPUT"
+                echo "Large Lean diff ($changed_lean changed .lean files >= 80) -> cold parallel sharded mode."
+                exit 0
+              fi
+            fi
           fi
           # Use warm incremental mode whenever any matching build cache exists; fall back to
           # cold parallel sharded mode on a full build-cache miss (e.g., toolchain/manifest bump).

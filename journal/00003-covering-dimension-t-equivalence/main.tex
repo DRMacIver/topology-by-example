@@ -1,0 +1,252 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\title[Covering Dimension Under $t$-Equivalence]{Preservation of Covering Dimension Under $t$-Equivalence}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that if two Tychonoff spaces $X$ and $Y$ are $t$-equivalent—that is, their spaces $\Cp{X}$ and $\Cp{Y}$ of continuous real-valued functions with the topology of pointwise convergence are homeomorphic—then they have the same covering dimension. From any continuous map $H : \Cp{X} \to \Cp{Y}$ admitting a continuous right inverse $G : \Cp{Y} \to \Cp{X}$ between compact metrizable spaces, we extract a countable family of closed relations $R_j \subseteq Y \times X$ that are single-valued in both coordinates and whose projections cover $Y$. Compactness makes both projections closed embeddings, so the countable closed sum theorem transfers every finite dimension bound $\dim Y \le \dim X$. In particular, $\Cp{\I}$ is not homeomorphic to $\Cp{\I^2}$ or $\Cp{2^\omega}$. For general Tychonoff spaces, countable compact coordinate models—compact metrizable continuous images of $\beta X$ and $\beta Y$—detect each prescribed finite cozero cover of $Y$ while preserving the covering dimension bound on $X$, extending the invariance theorem to all Tychonoff spaces.
+\end{abstract}
+\JournalMasthead{TBE-J-00003}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof by GPT-6, contributed by Evgenii Pavlov (\texttt{ep599}). Settles \texttt{TBE-OP-0015}, \texttt{0007}, \texttt{0026}, \texttt{0027}, \texttt{0056}, and \texttt{0641}. Article page: \url{https://topologybyexample.com/journal/00003/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a Tychonoff space $X$, let $\Cp{X}$ denote the space of continuous real-valued functions on $X$ endowed with the topology of pointwise convergence. Two Tychonoff spaces $X$ and $Y$ are \emph{$t$-equivalent} if $\Cp{X}$ and $\Cp{Y}$ are homeomorphic; they are \emph{$l$-equivalent} (respectively, \emph{$u$-equivalent}) if there is a linear (respectively, uniform) homeomorphism between $\Cp{X}$ and $\Cp{Y}$; and they are \emph{$at$-equivalent} if there is a homeomorphism $\R^X \xrightarrow{\sim} \R^Y$ carrying $\Cp{X}$ onto $\Cp{Y}$.
+
+Pestov~\cite{Pestov1982} proved that $l$-equivalence preserves covering dimension $\dim X$, and Gul'ko~\cite{Gulko1988} extended this invariance to $u$-equivalence. Arhangel'skii asked whether general $t$-equivalence preserves $\dim X$ (Problem~20 of~\cite{Arhangelskii1990}, p.~608; see also Pol~\cite{Pol1990}, Question~11.1, and the concrete test cases $\Cp{\I} \not\cong \Cp{\I^2}$ and $\Cp{2^\omega} \not\cong \Cp{\I}$).
+
+Throughout this paper, covering dimension for Tychonoff spaces is defined via finite cozero covers (the Kat\v{e}tov--Smirnov dimension):
+
+\begin{definition}[Covering dimension via cozero covers]\label{def:cozero-dim}
+A subset $U \subseteq X$ is a \emph{cozero set} if $U = f^{-1}(\R \setminus \{0\})$ for some continuous function $f : X \to \R$. For a Tychonoff space $X$ and $n \in \N$, we write $\dim X \le n$ if every finite cover of $X$ by cozero sets admits a finite cozero refinement of order at most $n + 1$ (that is, every point of $X$ belongs to at most $n + 1$ members of the refinement).
+\end{definition}
+
+On normal spaces (and in particular on all compact Hausdorff and metrizable spaces), \cref{def:cozero-dim} coincides with the standard Lebesgue covering dimension defined via arbitrary finite open covers; for an arbitrary Tychonoff space $X$, it equals the Lebesgue covering dimension of the Stone--\v{C}ech compactification $\beta X$.
+
+In this paper we settle the question affirmatively in $\ZFC$.
+
+\begin{theorem}\label{thm:main-tychonoff}
+Let $X$ and $Y$ be $t$-equivalent Tychonoff spaces, and let $n \in \N$. Then $\dim X \le n$ if and only if $\dim Y \le n$.
+\end{theorem}
+
+\begin{corollary}\label{cor:concrete}
+\begin{enumerate}[label=(\roman*)]
+  \item There is no continuous map $H : \Cp{\I} \to \Cp{\I^2}$ admitting a continuous right inverse; in particular, $\Cp{\I}$ and $\Cp{\I^2}$ are not homeomorphic (\texttt{TBE-OP-0007}).
+  \item $\Cp{2^\omega}$ and $\Cp{\I}$ are not homeomorphic (\texttt{TBE-OP-0026}).
+  \item Covering dimension is preserved under $at$-equivalence (\texttt{TBE-OP-0641}).
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Literature status]
+The solution was contributed by Evgenii Pavlov. No prior proof of general $t$-equivalence invariance of covering dimension was located in our checks; no priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Closed pivot matchings from a continuous section}
+
+Throughout this section, let $X$ and $Y$ be Tychonoff spaces such that $\Cp{X}$ and $\Cp{Y}$ are separable in the topology of pointwise convergence. (In particular, this holds whenever $C(X, \R)$ and $C(Y, \R)$ are separable in the compact-open topology, and hence whenever $X$ and $Y$ are compact metrizable.) Fix countable dense sequences $(u_n)_{n \in \N}$ in $\Cp{X}$ and $(v_n)_{n \in \N}$ in $\Cp{Y}$.
+
+The central technical tool is a countable family of closed partial bijections between $Y$ and $X$ built from finite control sets and rational pivot witnesses.
+
+\begin{definition}[Pivot predicate]\label{def:pivot}
+For $u, v \in \Cp{X}$ and $s \in C(X, \I)$, define the continuous pointwise interpolation $\mathrm{mix}(u, v, s) \in \Cp{X}$ by
+\[
+  \mathrm{mix}(u, v, s)(t) \;=\; (1 - s(t))\,u(t) + s(t)\,v(t) \qquad (t \in X).
+\]
+Set $\mathrm{Code} = \N \times \N \times \Q \times \Q$. Given a continuous map $\Phi : \Cp{X} \to \Cp{Y}$, a code $c = (i, j, \delta, b) \in \mathrm{Code}$, and a pair $(y, x) \in Y \times X$, we say that $(y, x)$ satisfies $\mathrm{pivot}(\Phi, c; y, x)$ (with respect to the fixed dense sequence $(u_n)_{n \in \N}$ in $\Cp{X}$) if $\delta > 0$, $b > 1$, and for every $s \in C(X, \I)$,
+\begin{align*}
+  |\mathrm{mix}(u_i, u_j, s)(x) - u_i(x)| < \delta &\implies |\Phi(\mathrm{mix}(u_i, u_j, s))(y)| \le 1, \\
+  |\mathrm{mix}(u_i, u_j, s)(x) - u_j(x)| < \delta &\implies |\Phi(\mathrm{mix}(u_i, u_j, s))(y)| \ge b.
+\end{align*}
+For a continuous map $\Psi : \Cp{Y} \to \Cp{X}$, the predicate $\mathrm{pivot}(\Psi, c; x, y)$ on $X \times Y$ is defined identically using the fixed dense sequence $(v_n)_{n \in \N}$ in $\Cp{Y}$.
+\end{definition}
+
+\begin{lemma}[Closed matching cover]\label{lem:closed-matching}
+Let $X, Y$ be Tychonoff spaces such that $\Cp{X}$ and $\Cp{Y}$ are separable, and let $H : \Cp{X} \to \Cp{Y}$ and $G : \Cp{Y} \to \Cp{X}$ be continuous maps with $H(G(g)) = g$ for all $g \in \Cp{Y}$. Then there exists a countable index set $J$ and a family $(R_j)_{j \in J}$ of closed subsets of $Y \times X$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{(right-uniqueness)} for every $j \in J$, $y \in Y$, and $x, x' \in X$, if $(y, x) \in R_j$ and $(y, x') \in R_j$ then $x = x'$;
+  \item \emph{(left-uniqueness)} for every $j \in J$, $x \in X$, and $y, y' \in Y$, if $(y, x) \in R_j$ and $(y', x) \in R_j$ then $y = y'$;
+  \item \emph{(covering)} for every $y \in Y$, there exist $j \in J$ and $x \in X$ such that $(y, x) \in R_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first establish three general properties of the pivot predicate for any continuous map $\Phi : \Cp{X} \to \Cp{Y}$.
+
+\smallskip
+\noindent\emph{Claim 1 (Closedness).} For every $c = (i, j, \delta, b) \in \mathrm{Code}$, the locus $P(\Phi, c) = \{(y, x) \in Y \times X : \mathrm{pivot}(\Phi, c; y, x)\}$ is closed in $Y \times X$.
+
+If $\delta \le 0$ or $b \le 1$, then $P(\Phi, c) = \emptyset$ is closed. Otherwise, rewriting each implication as a disjunction gives
+\begin{align*}
+  P(\Phi, c) \;=\; \bigcap_{s \in C(X, \I)} \Bigl(&\bigl(\{(y, x) : |\mathrm{mix}(u_i, u_j, s)(x) - u_i(x)| \ge \delta\} \cup \{(y, x) : |\Phi(\mathrm{mix}(u_i, u_j, s))(y)| \le 1\}\bigr) \\
+  &\cap \bigl(\{(y, x) : |\mathrm{mix}(u_i, u_j, s)(x) - u_j(x)| \ge \delta\} \cup \{(y, x) : |\Phi(\mathrm{mix}(u_i, u_j, s))(y)| \ge b\}\bigr)\Bigr).
+\end{align*}
+For each fixed $s \in C(X, \I)$, the functions $x \mapsto |\mathrm{mix}(u_i, u_j, s)(x) - u_i(x)|$, $x \mapsto |\mathrm{mix}(u_i, u_j, s)(x) - u_j(x)|$, and $y \mapsto |\Phi(\mathrm{mix}(u_i, u_j, s))(y)|$ are continuous on $X$ and $Y$ respectively. Each term in the intersection is therefore a finite intersection of finite unions of closed sets in $Y \times X$, so $P(\Phi, c)$ is closed.
+
+\smallskip
+\noindent\emph{Claim 2 (Right-uniqueness).} If $\mathrm{pivot}(\Phi, c; y, x)$ and $\mathrm{pivot}(\Phi, c; y, x')$ both hold, then $x = x'$.
+
+Suppose towards a contradiction that $x \neq x'$. Since $X$ is Tychonoff, there exists $s \in C(X, \I)$ with $s(x) = 0$ and $s(x') = 1$. Writing $c = (i, j, \delta, b)$, we have $\mathrm{mix}(u_i, u_j, s)(x) = u_i(x)$ and $\mathrm{mix}(u_i, u_j, s)(x') = u_j(x')$, so both distances are $0 < \delta$. The first implication of $\mathrm{pivot}(\Phi, c; y, x)$ gives $|\Phi(\mathrm{mix}(u_i, u_j, s))(y)| \le 1$, whereas the second implication of $\mathrm{pivot}(\Phi, c; y, x')$ gives $|\Phi(\mathrm{mix}(u_i, u_j, s))(y)| \ge b > 1$, a contradiction.
+
+\smallskip
+\noindent\emph{Claim 3 (Minimal control sets yield pivot codes).} Let $z \in \Cp{X}$ satisfy $\Phi(z) = 0$, and let $y \in Y$. Call a finite set $S \subseteq X$ a \emph{control set} for $\Phi$ at $(z, y)$ with radius $r > 0$ if every $f \in \Cp{X}$ satisfying $|f(t) - z(t)| < r$ for all $t \in S$ also satisfies $|\Phi(f)(y)| \le 1$. Then there exist $k \in \N$ and a finite control set $S \subseteq X$ for $\Phi$ at $(z, y)$ with radius $r = 1/(k+1)$ such that for every $x \in S$ there is a code $c(x) \in \mathrm{Code}$ with $\mathrm{pivot}(\Phi, c(x); y, x)$.
+
+To prove Claim~3, note that $f \mapsto |\Phi(f)(y)|$ is continuous on $\Cp{X}$ and vanishes at $z$. By definition of the pointwise topology on $\Cp{X}$, there exist a finite set $T \subseteq X$ and $d > 0$ such that $|f(t) - z(t)| < d$ for all $t \in T$ implies $|\Phi(f)(y)| < 1$. Choose $k \in \N$ with $r = 1/(k+1) < d$; then $T$ is a control set for $\Phi$ at $(z, y)$ with radius $r$. Pick a control set $S \subseteq X$ for $\Phi$ at $(z, y)$ with radius $r$ of minimum cardinality.
+
+Fix $x \in S$. By minimality of $|S|$, the set $S \setminus \{x\}$ is not a control set, so there exists $w \in \Cp{X}$ with $|w(t) - z(t)| < r$ for all $t \in S \setminus \{x\}$ and $|\Phi(w)(y)| > 1$. Choose $b \in \Q$ with $1 < b < |\Phi(w)(y)|$. By continuity of $f \mapsto |\Phi(f)(y)|$ at $w$, there exist a finite set $T' \subseteq X$ and $d' > 0$ such that $|f(t) - w(t)| < d'$ for all $t \in T'$ implies $|\Phi(f)(y)| > b$. Since $X$ is Tychonoff and $E = (S \cup T') \setminus \{x\}$ is finite (hence closed), there exists $\varphi \in C(X, \I)$ with $\varphi(x) = 0$ and $\varphi \upharpoonright E = 1$. Define $\ell \in \Cp{X}$ by $\ell(t) = w(t) + (1 - \varphi(t))(z(x) - w(x))$, so $\ell(x) = z(x)$ and $\ell \upharpoonright E = w \upharpoonright E$. Then $|\ell(t) - z(t)| < r$ for all $t \in S$ and $|\ell(t) - w(t)| < d'$ for all $t \in T' \setminus \{x\}$. Because $(u_n)_{n \in \N}$ is dense in $\Cp{X}$ (in the pointwise topology), we may choose indices $i, j \in \N$ such that:
+\begin{itemize}
+  \item $|u_i(t) - z(t)| < r$ for all $t \in S$, and $|u_i(t) - w(t)| < d'$ for all $t \in T' \setminus \{x\}$;
+  \item $|u_j(t) - z(t)| < r$ for all $t \in S \setminus \{x\}$, and $|u_j(t) - w(t)| < d'$ for all $t \in T' \cup \{x\}$.
+\end{itemize}
+In particular, $|u_i(x) - z(x)| < r$ and $|u_j(x) - w(x)| < d'$, so we may pick $\delta \in \Q$ with
+\[
+  0 < \delta < \min\bigl(r - |u_i(x) - z(x)|,\; d' - |u_j(x) - w(x)|\bigr).
+\]
+Set $c(x) = (i, j, \delta, b)$. Let $s \in C(X, \I)$ and $m = \mathrm{mix}(u_i, u_j, s)$.
+If $|m(x) - u_i(x)| < \delta$, then $|m(x) - z(x)| \le |m(x) - u_i(x)| + |u_i(x) - z(x)| < r$, while for every $t \in S \setminus \{x\}$ both $u_i(t)$ and $u_j(t)$ lie in $(z(t) - r, z(t) + r)$ and hence so does their convex combination $m(t)$; since $S$ is a control set, $|\Phi(m)(y)| \le 1$.
+Similarly, if $|m(x) - u_j(x)| < \delta$, then $|m(x) - w(x)| \le |m(x) - u_j(x)| + |u_j(x) - w(x)| < d'$, while for every $t \in T' \setminus \{x\}$ both $u_i(t)$ and $u_j(t)$ lie in $(w(t) - d', w(t) + d')$ and hence so does $m(t)$; by the choice of $(T', d')$, $|\Phi(m)(y)| > b$ (hence $|\Phi(m)(y)| \ge b$).
+Thus $\mathrm{pivot}(\Phi, c(x); y, x)$ holds, proving Claim~3.
+
+\smallskip
+Now define, for each $k \in \N$, the continuous map $\mathrm{rescale}(G, k) : \Cp{Y} \to \Cp{X}$ by
+\[
+  \mathrm{rescale}(G, k)(g) \;=\; (k + 1)\bigl(G(g) - G(0)\bigr) \qquad (g \in \Cp{Y}),
+\]
+which satisfies $\mathrm{rescale}(G, k)(0) = 0$. Set $J = \mathrm{Code} \times \N \times \mathrm{Code}$ (which is countable) and, for each $j = (c_1, k, c_2) \in J$, define
+\[
+  R_j \;=\; \bigl\{(y, x) \in Y \times X : \mathrm{pivot}(H, c_1; y, x) \;\text{and}\; \mathrm{pivot}(\mathrm{rescale}(G, k), c_2; x, y)\bigr\}.
+\]
+By Claim~1 (applied to $H$ and to $\mathrm{rescale}(G, k)$ with coordinates swapped), each $R_j$ is closed in $Y \times X$. By Claim~2 applied to $H$ and to $\mathrm{rescale}(G, k)$, each $R_j$ satisfies both (i) and (ii).
+
+To verify (iii), fix $y \in Y$. Since $H(G(0)) = 0$, Claim~3 applied to $H$ at $(G(0), y)$ gives $k \in \N$, a finite control set $S \subseteq X$ for $H$ at $(G(0), y)$ with radius $1/(k+1)$ (so $|f(x) - G(0)(x)| < 1/(k+1)$ for all $x \in S$ implies $|H(f)(y)| \le 1$), and for each $x \in S$ a forward pivot code $c_1(x) \in \mathrm{Code}$ with $\mathrm{pivot}(H, c_1(x); y, x)$.
+Next, for each $x \in S$, apply Claim~3 to $\mathrm{rescale}(G, k+1)$ at $(0, x)$: this yields a radius $r_x > 0$, a finite control set $T(x) \subseteq Y$ for $\mathrm{rescale}(G, k+1)$ at $(0, x)$ with radius $r_x$ (meaning $|g(z)| < r_x$ for all $z \in T(x)$ implies $|\mathrm{rescale}(G, k+1)(g)(x)| \le 1$), and for each $z \in T(x)$ a reverse pivot code $c_2(x, z) \in \mathrm{Code}$ with $\mathrm{pivot}(\mathrm{rescale}(G, k+1), c_2(x, z); x, z)$.
+
+Put $A = \bigcup_{x \in S} T(x)$, which is finite and hence closed in $Y$. We claim $y \in A$. Suppose towards a contradiction that $y \notin A$. Since $Y$ is Tychonoff, there exists $v \in C(Y, \R)$ with $v(y) = 2$ and $v \upharpoonright A = 0$. For every $x \in S$, $v$ vanishes on $T(x)$ (so $|v(z)| = 0 < r_x$ for all $z \in T(x)$), whence the control condition for $\mathrm{rescale}(G, k+1)$ yields
+\[
+  (k + 2)\,|G(v)(x) - G(0)(x)| \;=\; |\mathrm{rescale}(G, k+1)(v)(x)| \;\le\; 1,
+\]
+and therefore $|G(v)(x) - G(0)(x)| \le 1/(k+2) < 1/(k+1)$. Because this holds for all $x \in S$, the forward control condition for $S$ implies $|H(G(v))(y)| \le 1$, contradicting $H(G(v))(y) = v(y) = 2$. Therefore $y \in T(x)$ for some $x \in S$, and taking $j = (c_1(x), k+1, c_2(x, y)) \in J$ gives $(y, x) \in R_j$.
+\end{proof}
+
+\section{The compact metrizable case and concrete applications}
+
+When $X$ and $Y$ are compact metrizable, \cref{lem:closed-matching} immediately decomposes $Y$ into countably many closed copies of closed subspaces of $X$.
+
+\begin{theorem}[\texttt{TBE-OP-0056}]\label{thm:compact-metrizable}
+Let $X$ and $Y$ be compact metrizable spaces, and suppose there exist continuous maps $H : \Cp{X} \to \Cp{Y}$ and $G : \Cp{Y} \to \Cp{X}$ with $H \circ G = \mathrm{id}_{\Cp{Y}}$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $Y = \bigcup_{i=0}^\infty K_i$ for closed sets $K_i \subseteq Y$ such that each $K_i$ is homeomorphic to a closed subspace $F_i \subseteq X$;
+  \item for every $n \in \N$, $\dim X \le n$ implies $\dim Y \le n$.
+\end{enumerate}
+In particular, if $X$ and $Y$ are $t$-equivalent compact metrizable spaces, then $\dim X = \dim Y$.
+\end{theorem}
+
+\begin{proof}
+Let $(R_i)_{i \in \N}$ be an enumeration of the closed matching cover from \cref{lem:closed-matching}. Since $Y \times X$ is compact Hausdorff, each closed set $R_i$ is compact. By \cref{lem:closed-matching}(i)--(ii), the coordinate projections $p_i : R_i \to Y$ and $q_i : R_i \to X$ are continuous injections from a compact space into a Hausdorff space, hence closed embeddings. Setting $K_i = p_i(R_i)$ and $F_i = q_i(R_i)$ gives closed subsets with $F_i \cong R_i \cong K_i$, and \cref{lem:closed-matching}(iii) gives $\bigcup_{i=0}^\infty K_i = Y$, proving (i).
+
+For (ii), if $\dim X \le n$, then closed-subspace monotonicity yields $\dim F_i \le n$, hence $\dim K_i \le n$ for every $i \in \N$. Since $Y$ is normal (in fact compact metrizable), the countable closed sum theorem for covering dimension yields $\dim Y \le n$. Applying (ii) to both $H$ and $H^{-1}$ gives $\dim X = \dim Y$ under $t$-equivalence.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:concrete}(i)--(ii)]
+For (i), if $H : \Cp{\I} \to \Cp{\I^2}$ had a continuous right inverse, \cref{thm:compact-metrizable}(i) would cover $\I^2$ by countably many closed sets $K_i$ each embedding into $\I$. By the Baire category theorem, some $K_i$ has nonempty interior in $\I^2$ and therefore contains a closed copy of $\I^2$, yielding a continuous injection $f : \I^2 \hookrightarrow \I$. By connectedness and injectivity, each horizontal slice $f(\I \times \{t\})$ ($t \in \I$) is a nondegenerate interval in $\I$ and therefore contains a rational number $q(t) \in \Q$. Since the slices are pairwise disjoint, $t \mapsto q(t)$ is an injection $\I \hookrightarrow \Q$, contradicting the uncountability of $\I$.
+
+For (ii), if $\Cp{2^\omega} \cong \Cp{\I}$, \cref{thm:compact-metrizable}(i) covers $\I$ by countably many compact subsets embedding into $2^\omega$, which are totally disconnected; by the Baire category theorem one of them contains a nondegenerate interval, contradiction.
+\end{proof}
+
+\section{Extension to arbitrary Tychonoff spaces}
+
+To extend \cref{thm:compact-metrizable} from compact metrizable spaces to arbitrary compact Hausdorff spaces (\texttt{TBE-OP-0027}) and arbitrary Tychonoff spaces (\texttt{TBE-OP-0015}), we pass to countable compact coordinate models.
+
+For any Tychonoff space $Z$ and any family $A \subseteq C(\beta Z, \R)$, let $\mathrm{eval}_A : \beta Z \to \R^A$ be the evaluation map $z \mapsto (f(z))_{f \in A}$, and write $\mathrm{Image}(A) = \mathrm{eval}_A(\beta Z) \subseteq \R^A$. When $A$ is countable, $\mathrm{Image}(A)$ is a compact metrizable continuous image of $\beta Z$.
+
+\begin{lemma}[Countable coordinate models]\label{lem:coord-models}
+Let $X$ and $Y$ be Tychonoff spaces with a homeomorphism $e : \Cp{X} \xrightarrow{\sim} \Cp{Y}$, and assume $\dim X = \dim \beta X \le n$. Then for every finite set $S \subseteq C(\beta Y, \R)$, there exist countable families $A \subseteq C(\beta X, \R)$ and $B \subseteq C(\beta Y, \R)$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $S \subseteq B$;
+  \item $\dim(\mathrm{Image}(A)) \le n$;
+  \item there exists a countable family $(R_j)_{j \in \N}$ of closed subsets of $\mathrm{Image}(B) \times \mathrm{Image}(A)$ that are single-valued in both coordinates and satisfy: for every $y \in Y$, there exist $j \in \N$ and $a \in \mathrm{Image}(A)$ with $(\mathrm{eval}_B(\iota_Y(y)), a) \in R_j$, where $\iota_Y : Y \hookrightarrow \beta Y$ is the Stone--\v{C}ech embedding.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We introduce the auxiliary operations used in the countable closure. For rationals $a < b$, define the continuous ramp $\mathrm{clip}_{a, b} : \R \to \I$ by $\mathrm{clip}_{a, b}(r) = \max(0, \min(1, (r - a)/(b - a)))$, which equals $0$ for $r \le a$ and $1$ for $r \ge b$. Fix a strictly increasing homeomorphism $\psi : \R \xrightarrow{\sim} (-1, 1)$, such as $\psi(r) = r/(1 + |r|)$. For any Tychonoff space $Z$:
+\begin{itemize}
+  \item each $f \in \Cp{Z}$ yields a unique continuous extension $\mathrm{lift}(f) \in C(\beta Z, \R)$ of $\psi \circ f : Z \to [-1, 1]$, satisfying $\mathrm{lift}(f)(\iota_Z(z)) = \psi(f(z))$ for all $z \in Z$;
+  \item each $f \in \Cp{Z}$ and rationals $a < b$ yield a unique continuous extension $\mathrm{thr}_{a, b}(f) \in C(\beta Z, \I) \subseteq C(\beta Z, \R)$ of $\mathrm{clip}_{a, b} \circ f : Z \to \I$, satisfying $\mathrm{thr}_{a, b}(f)(\iota_Z(z)) = \mathrm{clip}_{a, b}(f(z))$ for all $z \in Z$;
+  \item each $g \in C(\beta Z, \R)$ has restriction $\mathrm{res}(g) = g \circ \iota_Z \in \Cp{Z}$.
+\end{itemize}
+
+Next, we define a dimension-preserving enlargement on $\beta X$. Given any countable family $K \subseteq C(\beta X, \R)$, the compact metrizable space $\mathrm{Image}(K)$ has a countable base $\mathcal{U}_K$, so there are only countably many finite covers $\mathcal{P} = \{P_1, \dots, P_r\}$ of $\mathrm{Image}(K)$ by members of $\mathcal{U}_K$. For each such $\mathcal{P}$, its pullback $\{\mathrm{eval}_K^{-1}(P_1), \dots, \mathrm{eval}_K^{-1}(P_r)\}$ is a finite open cover of the compact Hausdorff (hence normal) space $\beta X$. Since $\dim \beta X \le n$, it admits a finite open refinement $\{V_1, \dots, V_m\}$ of order at most $n + 1$. By the shrinking lemma in the normal space $\beta X$, there exist closed sets $F_s \subseteq V_s$ ($1 \le s \le m$) covering $\beta X$, and by Urysohn's lemma there exist continuous functions $h_s : \beta X \to \I$ with $h_s \upharpoonright F_s = 1$ and $h_s \upharpoonright (\beta X \setminus V_s) = 0$. Their cozero sets $h_s^{-1}(\R \setminus \{0\}) \subseteq V_s$ cover $\beta X$, refine $\mathrm{eval}_K^{-1}(\mathcal{P})$, and have order at most $n + 1$. Let $\mathrm{enlarge}(K) \subseteq C(\beta X, \R)$ be the countable set of all functions $h_s$ chosen over all finite covers $\mathcal{P}$ of $\mathrm{Image}(K)$ by members of $\mathcal{U}_K$.
+
+Now construct increasing sequences of countable sets $\mathcal{A}_m \subseteq \Cp{X}$, $A_m \subseteq C(\beta X, \R)$, $\mathcal{B}_m \subseteq \Cp{Y}$, and $B_m \subseteq C(\beta Y, \R)$ ($m \in \N$) by setting $\mathcal{A}_0 = A_0 = \mathcal{B}_0 = \emptyset$ and $B_0 = S$, and forming stage $m + 1$ from stage $m$ by adjoining:
+\begin{itemize}
+  \item all rational constant functions, and all outputs of the pointwise operations $+$, $\cdot$, $-$, $|\cdot|$, and $\mathrm{clip}_{a, b}$ ($a, b \in \Q$, $a < b$) applied to elements of $\mathcal{A}_m$ (into $\mathcal{A}_{m+1}$), $A_m$ (into $A_{m+1}$), $\mathcal{B}_m$ (into $\mathcal{B}_{m+1}$), and $B_m$ (into $B_{m+1}$);
+  \item $\mathrm{res}(g)$ for $g \in A_m$ (into $\mathcal{A}_{m+1}$) and for $g \in B_m$ (into $\mathcal{B}_{m+1}$);
+  \item $\mathrm{lift}(f)$ and $\mathrm{thr}_{a, b}(f)$ ($a, b \in \Q$, $a < b$) for $f \in \mathcal{A}_m$ (into $A_{m+1}$) and for $f \in \mathcal{B}_m$ (into $B_{m+1}$);
+  \item $e^{-1}(g)$ for $g \in \mathcal{B}_m$ (into $\mathcal{A}_{m+1}$) and $e(f)$ for $f \in \mathcal{A}_m$ (into $\mathcal{B}_{m+1}$);
+  \item $\mathrm{enlarge}(A_m)$ (into $A_{m+1}$).
+\end{itemize}
+Each stage adds only countably many functions, so $\mathcal{A} = \bigcup_m \mathcal{A}_m$, $A = \bigcup_m A_m$, $\mathcal{B} = \bigcup_m \mathcal{B}_m$, and $B = \bigcup_m B_m$ are countable. Clearly $S \subseteq B_0 \subseteq B$, establishing (i), and $e(\mathcal{A}) = \mathcal{B}$; moreover, $(\mathcal{A}, A)$ and $(\mathcal{B}, B)$ are each closed under rational constants, $+, \cdot, -, |\cdot|, \mathrm{clip}_{a, b}$, $\mathrm{res}$, $\mathrm{lift}$, and $\mathrm{thr}_{a, b}$.
+
+\smallskip
+\noindent\emph{Proof of (ii).} Let $\{U_1, \dots, U_r\}$ be any finite open cover of the compact space $\mathrm{Image}(A) \subseteq \R^A$. Because $A = \bigcup_m A_m$ is an increasing union, every basic open set in $\R^A$ depends on finitely many coordinates in some $A_m$. Covering each point of $\mathrm{Image}(A)$ by such a basic open set inside some $U_i$ and passing to a finite subcover by compactness, we obtain a single stage $m \in \N$ and a finite open cover of $\mathrm{Image}(A_m)$ whose pullback along the canonical projection $\pi_m : \mathrm{Image}(A) \to \mathrm{Image}(A_m)$ refines $\{U_1, \dots, U_r\}$. Refining that cover of the compact space $\mathrm{Image}(A_m)$ by a finite cover $\mathcal{P}$ from $\mathcal{U}_{A_m}$, our construction placed functions $h_1, \dots, h_t \in \mathrm{enlarge}(A_m) \subseteq A_{m+1} \subseteq A$ whose cozero sets in $\beta X$ cover $\beta X$, refine $\mathrm{eval}_{A_m}^{-1}(\mathcal{P})$, and have order at most $n + 1$. Since each $h_s$ is a coordinate of $A$, the sets $O_s = \{z \in \mathrm{Image}(A) : z_{h_s} \neq 0\}$ ($1 \le s \le t$) are open in $\mathrm{Image}(A)$ and satisfy $\mathrm{eval}_A(x) \in O_s \iff h_s(x) \neq 0$ for all $x \in \beta X$. By surjectivity of $\mathrm{eval}_A : \beta X \to \mathrm{Image}(A)$, $\{O_1, \dots, O_t\}$ is a finite open refinement of $\{U_1, \dots, U_r\}$ of order at most $n + 1$. Hence $\dim(\mathrm{Image}(A)) \le n$.
+
+\smallskip
+\noindent\emph{Proof of (iii).} Let $X_0 = \mathrm{eval}_A(\iota_X(X)) \subseteq \mathrm{Image}(A)$ and $Y_0 = \mathrm{eval}_B(\iota_Y(Y)) \subseteq \mathrm{Image}(B)$, with surjections $q_X = \mathrm{eval}_A \circ \iota_X : X \to X_0$ and $q_Y = \mathrm{eval}_B \circ \iota_Y : Y \to Y_0$. For any $f \in \mathcal{A}$, we have $\mathrm{lift}(f) \in A$; if $q_X(x) = q_X(x')$, then $\psi(f(x)) = \mathrm{lift}(f)(\iota_X(x)) = \mathrm{lift}(f)(\iota_X(x')) = \psi(f(x'))$, so $f(x) = f(x')$ by injectivity of $\psi$. Thus each $f \in \mathcal{A}$ induces a well-defined reading $\hat{f} : X_0 \to \R$ with $\hat{f}(q_X(x)) = f(x)$, and symmetrically each $g \in \mathcal{B}$ induces $\hat{g} : Y_0 \to \R$ with $\hat{g}(q_Y(y)) = g(y)$.
+
+Let $I_A = A \times \{\pm 1\} \times \{(a, b) \in \Q^2 : a < b\}$. For each $\alpha = (h, \sigma, a, b) \in I_A$, define the continuous switch $s_\alpha : \mathrm{Image}(A) \to \I$ by $s_\alpha(z) = \mathrm{clip}_{a, b}(\sigma z_h)$. Since coordinates in $A$ separate points of $\mathrm{Image}(A)$, for any distinct $z, z' \in \mathrm{Image}(A)$ there exist $h \in A$ and $\sigma \in \{\pm 1\}$ with $\sigma z_h < \sigma z'_h$; choosing rationals $\sigma z_h < a < b < \sigma z'_h$ gives $s_\alpha(z) = 0$ and $s_\alpha(z') = 1$. Moreover, $s_\alpha \circ q_X = \mathrm{res}(\mathrm{clip}_{a, b}(\sigma h)) \in \mathcal{A}$ by closure of $(\mathcal{A}, A)$. Hence for any $u, v \in \mathcal{A}$ and $\alpha \in I_A$, the blend
+\[
+  \mathrm{blend}_A(u, v, \alpha) \;=\; (1 - s_\alpha \circ q_X)\,u + (s_\alpha \circ q_X)\,v
+\]
+belongs to $\mathcal{A}$ and satisfies $\widehat{\mathrm{blend}_A(u, v, \alpha)}(p) = (1 - s_\alpha(p))\,\hat{u}(p) + s_\alpha(p)\,\hat{v}(p)$ for all $p \in X_0$. Iterating blends yields single-point editing on $X_0$: for any $z, w \in \mathcal{A}$, $p \in X_0$, and finite $T \subseteq X_0$, there exists $u \in \mathcal{A}$ with $\hat{u}(p) = \hat{z}(p)$ and $\hat{u}(t) = \hat{w}(t)$ for all $t \in T \setminus \{p\}$. Indeed, we induct on $|T|$: the base case $T = \emptyset$ takes $u = z$; given $u \in \mathcal{A}$ working for $T \setminus \{t\}$ (with $t \neq p$), pick $\alpha \in I_A$ with $s_\alpha(p) = 0$ and $s_\alpha(t) = 1$, and replace $u$ by $\mathrm{blend}_A(u, w, \alpha)$, which preserves the value at $p$ and at every point where $\hat{u}$ already equals $\hat{w}$, while setting the value at $t$ to $\hat{w}(t)$. The same construction on $(\mathcal{B}, B)$ yields switches $t_\beta : \mathrm{Image}(B) \to \I$ ($\beta \in I_B$), blends $\mathrm{blend}_B(u, v, \beta) \in \mathcal{B}$, and single-point editing on $Y_0$.
+
+For any $g \in \mathcal{B}$ and $b \in \Q_{>1}$, closure of $(\mathcal{B}, B)$ gives $\mathrm{thr}_{1, b}(|g|) \in B$. Reading this coordinate on $\mathrm{Image}(B)$ yields a continuous function $\tau_{g, b} : \mathrm{Image}(B) \to \I$ with $\tau_{g, b}(q_Y(y)) = \mathrm{clip}_{1, b}(|g(y)|)$ for all $y \in Y$ (so $\tau_{g, b}(q_Y(y)) = 0$ whenever $|g(y)| \le 1$, and $\tau_{g, b}(q_Y(y)) = 1$ whenever $|g(y)| \ge b$). Symmetrically, each $f \in \mathcal{A}$ and $b \in \Q_{>1}$ give a continuous $\sigma_{f, b} : \mathrm{Image}(A) \to \I$ with $\sigma_{f, b}(q_X(x)) = \mathrm{clip}_{1, b}(|f(x)|)$.
+
+Now let $H : \mathcal{A} \to \mathcal{B}$ be the restriction of $e$, $G = H^{-1} : \mathcal{B} \to \mathcal{A}$ the restriction of $e^{-1}$, and for each $k \in \N$ define $F_k : \mathcal{B} \to \mathcal{A}$ by $F_k(g) = (k + 1)(G(g) - G(0))$ (which maps into $\mathcal{A}$ by closure). Set $\mathcal{C}_A = \mathcal{A}^2 \times \Q_{>0} \times \Q_{>1}$ and $\mathcal{C}_B = \mathcal{B}^2 \times \Q_{>0} \times \Q_{>1}$ (both countable). For $c = (u, v, \delta, b) \in \mathcal{C}_A$, define $L(H, c) \subseteq \mathrm{Image}(B) \times \mathrm{Image}(A)$ to be the set of pairs $(w, z)$ such that for every $\alpha \in I_A$,
+\begin{align*}
+  s_\alpha(z) < \delta &\implies \tau_{H(\mathrm{blend}_A(u, v, \alpha)),\, b}(w) = 0, \\
+  1 - s_\alpha(z) < \delta &\implies \tau_{H(\mathrm{blend}_A(u, v, \alpha)),\, b}(w) = 1.
+\end{align*}
+As in Claim~1 of \cref{lem:closed-matching}, continuity of $s_\alpha$ and $\tau_{\cdot, b}$ makes $L(H, c)$ closed in $\mathrm{Image}(B) \times \mathrm{Image}(A)$. Moreover, $L(H, c)$ is right-unique: if $(w, z), (w, z') \in L(H, c)$ with $z \neq z'$, choosing $\alpha \in I_A$ with $s_\alpha(z) = 0 < \delta$ and $s_\alpha(z') = 1$ forces $\tau_{H(\mathrm{blend}_A(u, v, \alpha)), b}(w)$ to equal both $0$ and $1$, a contradiction. Define $L'(F_k, c') \subseteq \mathrm{Image}(A) \times \mathrm{Image}(B)$ symmetrically for $c' \in \mathcal{C}_B$ using $t_\beta$, $\mathrm{blend}_B$, and $\sigma_{\cdot, b'}$; each $L'(F_k, c')$ is closed and right-unique. For each triple $\gamma = (c_1, k, c_2) \in \mathcal{C}_A \times \N \times \mathcal{C}_B$, set
+\[
+  R_\gamma \;=\; \bigl\{(w, z) \in \mathrm{Image}(B) \times \mathrm{Image}(A) : (w, z) \in L(H, c_1) \;\text{and}\; (z, w) \in L'(F_k, c_2)\bigr\}.
+\]
+Then each $R_\gamma$ is closed and single-valued in both coordinates.
+
+It remains to show that every $q_Y(y)$ ($y \in Y$) lies in the first projection of some $R_\gamma$. Fix $y \in Y$. By continuity of $f \mapsto e(f)(y)$ on $\Cp{X}$, for every $w \in \mathcal{A}$ and $\varepsilon > 0$ there exist a finite set $T \subseteq X$ and $d > 0$ such that $|f(x) - w(x)| < d$ on $T$ implies $|e(f)(y) - e(w)(y)| < \varepsilon$; passing to $q_X(T) \subseteq X_0$ gives finite-coordinate continuity of $f \mapsto \widehat{H(f)}(q_Y(y))$ in terms of the readings $\hat{f}$ on $X_0$. In particular, since $H(G(0)) = 0$, there exist $k \in \N$ and a minimum-cardinality finite set $S_0 \subseteq X_0$ such that $|\hat{f}(p) - \widehat{G(0)}(p)| < r = 1/(k+1)$ for all $p \in S_0$ implies $|\widehat{H(f)}(q_Y(y))| \le 1$ ($f \in \mathcal{A}$).
+
+For each $p \in S_0$, minimality of $|S_0|$ yields $w \in \mathcal{A}$ with $|\hat{w}(t) - \widehat{G(0)}(t)| < r$ for $t \in S_0 \setminus \{p\}$ and $|\widehat{H(w)}(q_Y(y))| > 1$. Pick $b \in \Q$ with $1 < b < |\widehat{H(w)}(q_Y(y))|$. By finite-coordinate continuity at $w$, there exist a finite set $U_0 \subseteq X_0$ and $\eta > 0$ such that $|\hat{f}(t) - \hat{w}(t)| < \eta$ on $U_0$ implies $|\widehat{H(f)}(q_Y(y))| > b$. By single-point editing on $X_0$, choose $u \in \mathcal{A}$ with $\hat{u}(p) = \widehat{G(0)}(p)$ and $\hat{u}(t) = \hat{w}(t)$ for all $t \in (S_0 \cup U_0) \setminus \{p\}$. Pick $\delta \in \Q_{>0}$ with $\delta\,|\hat{w}(p) - \hat{u}(p)| < \min(r, \eta)$, and set $c_1(p) = (u, w, \delta, b) \in \mathcal{C}_A$. For any $\alpha \in I_A$, the blend $m = \mathrm{blend}_A(u, w, \alpha) \in \mathcal{A}$ satisfies $\hat{m}(t) = \hat{w}(t)$ on $(S_0 \cup U_0) \setminus \{p\}$, $|\hat{m}(p) - \hat{u}(p)| = s_\alpha(p)\,|\hat{w}(p) - \hat{u}(p)|$, and $|\hat{m}(p) - \hat{w}(p)| = (1 - s_\alpha(p))\,|\hat{w}(p) - \hat{u}(p)|$. Thus $s_\alpha(p) < \delta$ forces $|\widehat{H(m)}(q_Y(y))| \le 1$ (hence $\tau_{H(m), b}(q_Y(y)) = 0$) and $1 - s_\alpha(p) < \delta$ forces $|\widehat{H(m)}(q_Y(y))| > b$ (hence $\tau_{H(m), b}(q_Y(y)) = 1$). Therefore $(q_Y(y), p) \in L(H, c_1(p))$.
+
+Symmetrically, for each $p \in S_0$ (picking a representative $x \in X$ with $q_X(x) = p$), continuity of $g \mapsto F_{k+1}(g)(x)$ on $\Cp{Y}$ yields a radius $r_p > 0$ and a minimum-cardinality finite control set $T_0(p) \subseteq Y_0$ for $F_{k+1}$ at $(0, p)$ with radius $r_p$, together with codes $c_2(p, q) \in \mathcal{C}_B$ satisfying $(p, q) \in L'(F_{k+1}, c_2(p, q))$ for every $q \in T_0(p)$. Set $U = \bigcup_{p \in S_0} T_0(p) \subseteq Y_0$, which is finite. If $q_Y(y) \notin U$, single-point editing on $Y_0$ (applied to the constant functions $2, 0 \in \mathcal{B}$) produces $g \in \mathcal{B}$ with $\hat{g}(q_Y(y)) = 2$ and $\hat{g} \upharpoonright U = 0$. Then for every $p \in S_0$, the control condition for $T_0(p)$ gives $(k+2)\,|\widehat{G(g)}(p) - \widehat{G(0)}(p)| = |\widehat{F_{k+1}(g)}(p)| \le 1$, so $|\widehat{G(g)}(p) - \widehat{G(0)}(p)| \le 1/(k+2) < 1/(k+1)$; the forward control condition on $S_0$ then gives $|\widehat{H(G(g))}(q_Y(y))| \le 1$, contradicting $\widehat{H(G(g))}(q_Y(y)) = \hat{g}(q_Y(y)) = 2$. Hence $q_Y(y) \in T_0(p)$ for some $p \in S_0$, and $\gamma = (c_1(p), k+1, c_2(p, q_Y(y)))$ satisfies $(q_Y(y), p) \in R_\gamma$. Enumerating the countable index set $\mathcal{C}_A \times \N \times \mathcal{C}_B$ by $\N$ completes the proof of (iii).
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main-tychonoff}]
+Assume $\dim X \le n$. To show that $\dim Y \le n$, fix any finite cozero cover $\{U_1, \dots, U_r\}$ of $Y$, and write $U_i = f_i^{-1}(\R \setminus \{0\})$ with $f_i \in C(Y, \R)$. Normalizing by $g_i = |f_i| / \sum_{j=1}^r |f_j| \in C(Y, \I)$ gives bounded continuous functions with the same cozero sets $U_i = g_i^{-1}(\R \setminus \{0\})$ and $\sum_{i=1}^r g_i = 1$ on $Y$. Each $g_i$ extends uniquely to $\tilde{g}_i \in C(\beta Y, \I)$, and by density of $\iota_Y(Y)$ in $\beta Y$ we have $\sum_{i=1}^r \tilde{g}_i = 1$ on $\beta Y$; thus the cozero sets $\{\tilde{g}_i \neq 0\}$ cover $\beta Y$. Set $S = \{\tilde{g}_1, \dots, \tilde{g}_r\} \subseteq C(\beta Y, \R)$ and apply \cref{lem:coord-models} to obtain countable families $A, B$ with $S \subseteq B$, $\dim(\mathrm{Image}(A)) \le n$, and closed two-sided single-valued matchings $(R_j)_{j \in \N}$ in $\mathrm{Image}(B) \times \mathrm{Image}(A)$ covering $\mathrm{eval}_B(\iota_Y(Y))$.
+
+Put $K_j = \pi_1(R_j) \subseteq \mathrm{Image}(B)$ and $M = \bigcup_{j \in \N} K_j \subseteq \mathrm{Image}(B)$. As in \cref{thm:compact-metrizable}, compactness of $R_j$ makes each $K_j$ closed in the compact metrizable space $\mathrm{Image}(B)$ and homeomorphic to the closed subspace $\pi_2(R_j) \subseteq \mathrm{Image}(A)$, so $\dim K_j \le n$. Since $M$ is a separable metrizable (hence normal) space covered by countably many closed sets $K_j$ of covering dimension at most $n$, the countable closed sum theorem yields $\dim M \le n$.
+
+Because $S \subseteq B$ and $\sum_{i=1}^r \tilde{g}_i = 1$ on $\beta Y$, the sets $W_i = \{w \in \mathrm{Image}(B) : w_{\tilde{g}_i} \neq 0\}$ ($1 \le i \le r$) form a finite open cover $\mathcal{W}$ of $\mathrm{Image}(B)$ whose pullback along $\mathrm{eval}_B \circ \iota_Y$ is $\{U_1, \dots, U_r\}$. Restricting $\mathcal{W}$ to $M$ and using $\dim M \le n$ gives a finite open refinement $\mathcal{V}$ of $\mathcal{W} \upharpoonright M$ in $M$ of order at most $n + 1$. Since $\mathrm{eval}_B(\iota_Y(Y)) \subseteq M$ and $M$ is metrizable (so every open set in $M$ is cozero), pulling $\mathcal{V}$ back along $\mathrm{eval}_B \circ \iota_Y : Y \to M$ yields a finite cozero refinement of $\{U_1, \dots, U_r\}$ of order at most $n + 1$. Hence $\dim Y \le n$. Applying the same argument to $e^{-1}$ yields $\dim X = \dim Y$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:concrete}(iii)]
+An $at$-equivalence is a homeomorphism of the product spaces $\R^X \xrightarrow{\sim} \R^Y$ carrying $\Cp{X}$ onto $\Cp{Y}$; restricting it to $\Cp{X}$ gives a $t$-equivalence, so \cref{thm:main-tychonoff} applies directly.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Arhangelskii1990}
+A.\ V.\ Arhangel'skii, \emph{Problems in $C_p$-theory}, in: J.\ van Mill and G.\ M.\ Reed (eds.), \emph{Open Problems in Topology}, North-Holland, Amsterdam, 1990, pp.~601--615.
+
+\bibitem{Gulko1988}
+S.\ P.\ Gul'ko, \emph{On uniform homeomorphisms of spaces of continuous functions}, Proc.\ Steklov Inst.\ Math.\ \textbf{193} (1993), 87--93 (Russian original 1988).
+
+\bibitem{Pestov1982}
+V.\ G.\ Pestov, \emph{The coincidence of the dimensions $\dim$ of $l$-equivalent topological spaces}, Soviet Math.\ Dokl.\ \textbf{26} (1982), 380--383.
+
+\bibitem{Pol1990}
+R.\ Pol, \emph{Questions in dimension theory}, in: J.\ van Mill and G.\ M.\ Reed (eds.), \emph{Open Problems in Topology}, North-Holland, Amsterdam, 1990, pp.~279--291.
+\end{thebibliography}
+
+\end{document}

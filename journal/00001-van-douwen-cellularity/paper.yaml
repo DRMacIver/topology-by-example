@@ -1,0 +1,56 @@
+id: TBE-J-00001
+slug: van-douwen-cellularity
+title: "Compact Hausdorff Homogeneous Spaces of Arbitrarily Large Cellularity"
+short_title: "Compact homogeneous spaces of arbitrary cellularity"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Set-Theoretic Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra, directed by David R. MacIver"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the solution and formalisation"
+open_problems:
+  - TBE-OP-0021
+  - TBE-OP-0241
+  - TBE-OP-0291
+spaces: []
+lean_declarations:
+  - TopologyByExample.HomogeneousCellularity.exists_homogeneous_compact_cellularity
+  - TopologyByExample.OpenProblems.Solutions.HomogeneousCellularity.not_vanDouwenHomogeneousCellularity
+  - TopologyByExample.OpenProblems.Solutions.HomogeneousCellularity.comfortCompactHomogeneousCellularityAboveContinuum
+  - TopologyByExample.OpenProblems.Solutions.HomogeneousCellularity.not_vanMillHomogeneousCompactCellularityBound
+abstract: >-
+  For every infinite cardinal $\kappa$, we construct in $\mathsf{ZFC}$ a
+  zero-dimensional, compact Hausdorff, strongly $2$-homogeneous space $X_\kappa$
+  of cellularity $c(X_\kappa) = \kappa$ and weight $w(X_\kappa) = 2^\kappa$. The
+  space is a closed subspace of $D_\kappa^R$, where $D_\kappa$ is the one-point
+  compactification of a discrete set of size $\kappa$ and $R$ is a $\kappa^+$-level
+  transfinite hierarchy of indexed coordinates (rows) gated by disjunctive normal
+  form clopen formulas over earlier levels, with each gate family repeated $2^\kappa$
+  times. Cellularity is bounded above by $\kappa$ via the finite $\Delta$-system
+  lemma applied to finite support-closed witnesses, and homogeneity is established
+  by a transfinite back-and-forth construction of pointed partial isomorphisms of
+  length $2^\kappa$. Taking $\kappa = \mathfrak{c}^+$ refutes van Douwen's
+  conjecture that every compact Hausdorff homogeneous space has cellularity at most
+  the continuum, and taking $\kappa$ arbitrarily large shows that no cardinal bounds
+  the cellularity of homogeneous compacta.
+novelty_note: >-
+  This result settles van Douwen's cellularity problem for compact homogeneous spaces
+  (TBE-OP-0021; *Open Problems in Topology II*, 2007), Comfort's question on
+  cellularity above the continuum (TBE-OP-0241), and van Mill's question on the
+  existence of any cardinal bound (TBE-OP-0291) in $\mathsf{ZFC}$. The original
+  informal construction was produced by GPT-6.3 Astra, and the verification and
+  Lean 4 formalisation were carried out by Gemini 4 Neon under the direction of
+  David R. MacIver. No prior $\mathsf{ZFC}$ construction of a compact Hausdorff
+  homogeneous space with cellularity exceeding the continuum was located in our
+  literature checks; as always, no priority claim is made beyond the checked
+  references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00001-v1.0.0.pdf"

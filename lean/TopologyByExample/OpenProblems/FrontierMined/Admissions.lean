@@ -23,6 +23,10 @@ public import TopologyByExample.Spaces.TinyBundle019
 public import TopologyByExample.Spaces.TinyBundle016
 public import TopologyByExample.Spaces.TinyBundle013
 public import TopologyByExample.Spaces.TightNovak
+public import TopologyByExample.Theorems.BabelCubeBrouwer
+public import TopologyByExample.Theorems.BabelCubeRefinement
+public import TopologyByExample.Spaces.BabelCube
+public import TopologyByExample.Theorems.FinitePosetRefinement.Components
 
 /-!
 # Newly admitted frontier questions
@@ -120,5 +124,26 @@ def TightNovakCountablePseudocharacter : Prop :=
   ∀ f, TopologyByExample.Cardinals.Standard.NovakSelection f →
     let X := ↥(TopologyByExample.NovakAccumulation.principals ∪ Set.range f)
     TopologyByExample.Cardinals.pseudocharacter (TopologyByExample.CountableModification X) = ℵ₀
+
+/-- Single compact open finite-factor splitting for disconnected second-countable spectral spaces
+[Topology by Example, Babel cube Brouwer-type characterisation; Type A (ZFC)]. Let X be a nonempty
+second-countable spectral space in which every single compact open subset depends on a finite T0
+direct factor of X. Must every finite family of compact open subsets of X depend on a single
+finite T0 direct factor (equivalently, must X be homeomorphic to a countable product of nonempty
+finite T0 spaces)? -/
+def SingleCompactOpenFactorSplitting : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [Nonempty X] [SecondCountableTopology X] [SpectralSpace X],
+      TopologyByExample.BabelCubeRefinement.DependsOnSingleFiniteFactor X →
+      TopologyByExample.BabelCubeBrouwer.DependsOnFiniteFactor X
+
+/-- Single compact open characterisation of the Babel cube [Topology by Example, Babel cube
+Brouwer-type characterisation; Type A (ZFC)]. Let X be a nonempty second-countable spectral space
+in which every single compact open subset depends on a finite T0 direct factor of X and every
+nonempty finite T0 space is a direct factor of X. Must X be homeomorphic to the Babel cube? -/
+def BabelCubeSingleFactorCharacterisation : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [Nonempty X] [SecondCountableTopology X] [SpectralSpace X],
+      TopologyByExample.BabelCubeRefinement.DependsOnSingleFiniteFactor X →
+      TopologyByExample.FinitePoset.Refinement.AllFactors X →
+      Nonempty (X ≃ₜ TopologyByExample.BabelCube)
 
 end TopologyByExample.OpenProblems.FrontierMined
