@@ -178,6 +178,27 @@ and whether a countable semiregular biconnected T₀ space must be
 completely normal (342 candidates). The arguments above do not settle
 these questions. Neither has been checked against the literature here.
 
+## Sequential Noetherian example at `ea523f6b4`
+
+The first question above has a negative answer, even for T₁ spaces in
+which every subset is compact. In the [space with almost disjoint blocks
+and binary branches](../../../../content/spaces/branch-mad/index.md)
+the naturals are dense. Maximal almost disjointness prevents a sequence
+of naturals from converging to the extra point. Attaching branches to
+the blocks gives intermediate limits from which the extra point can
+be reached by a second sequence. The [sequentiality proof](../../../../content/spaces/branch-mad/sequential.md)
+also treats arbitrary sequentially closed subsets.
+
+All 68 main properties follow from the six recorded facts. The same
+search on 15,892 candidates gave 313 complete rows initially, 719 after
+bounded closure and partners (30,018 evaluations in the two rounds),
+3,891 after sums and **4,028** after extensions. All 3,754 previous rows
+remain witnessed. Every one of the 274 additional recipes uses the new
+space. Of the 866 candidates for the target triple, 226 now have
+witnesses, including 20 connected examples. That leaves 640 candidates
+for this triple and 11,864 unresolved rows overall. The 565 remaining
+minimal triple gaps cover 6,375 of those rows.
+
 ## Method and scope
 
 The [script](../../../../tools/countable_t0.py) uses the unconditional

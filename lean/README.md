@@ -743,6 +743,7 @@ and have a non-Menger square.
   two-point indiscrete space.
 - `TopologyByExample/Spaces/InterlockingInterval.lean`: the interlocking interval topology.
 - `TopologyByExample/Spaces/BinaryPrefix.lean` gives the upper set topology on finite binary words.
+- `TopologyByExample/Spaces/BranchMAD.lean` constructs a countable sequential Noetherian T₁ space failing Fréchet–Urysohn, using the tree lemma in `TopologyByExample/Theorems/PrefixEscape.lean`.
 - `TopologyByExample/Spaces/UltrafilterFaces.lean` separates local connectedness from local path connectedness on a countable semiregular scattered space.
 - `TopologyByExample/Spaces/CountableSupports.lean` gives separation and size results for finite support extensions.
 - `TopologyByExample/Theorems/CountableKernels.lean` constructs closed discrete kernels in countable submetacompact T₀ spaces.
