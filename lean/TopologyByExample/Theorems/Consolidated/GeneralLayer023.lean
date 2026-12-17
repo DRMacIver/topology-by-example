@@ -5,6 +5,7 @@ Authors: David R. MacIver, Evgenii Pavlov, Lucas Wiman
 -/
 module
 
+public import Mathlib.Analysis.CStarAlgebra.Matrix
 import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer015
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer016

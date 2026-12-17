@@ -74,9 +74,11 @@ def coneMapHomotopy (Hm : Homotopy m m') (Hn : Homotopy n n')
     else 0
   zero i i' hi := dite_eq_right hi
   comm i := by
-    have h₁ : (ComplexShape.down ℤ).Rel i (i - 1) := by simp
-    have h₂ : (ComplexShape.down ℤ).Rel (i - 1) (i - 1 - 1) := by simp
-    have h₃ : (ComplexShape.down ℤ).Rel (i + 1) i := by simp
+    have h₁ : (ComplexShape.down ℤ).Rel i (i - 1) := by simp only [ComplexShape.down_Rel,
+        sub_add_cancel]
+    have h₂ : (ComplexShape.down ℤ).Rel (i - 1) (i - 1 - 1) := by simp only [ComplexShape.down_Rel,
+        sub_add_cancel]
+    have h₃ : (ComplexShape.down ℤ).Rel (i + 1) i := by simp only [ComplexShape.down_Rel]
     rw [dNext_eq _ h₁, prevD_eq _ h₃, dite_eq_left h₁, dite_eq_left h₃]
     have em := Hm.comm (i - 1)
     have en := Hn.comm i
@@ -118,7 +120,7 @@ lemma coneMap_congr {V : Type*} [Category V] [Preadditive V] [HasBinaryBiproduct
 
 
 lemma negOnePow_sub_one' (r : ℤ) : (r - 1).negOnePow = -r.negOnePow := by
-  rw [show r = r - 1 + 1 by ring, Int.negOnePow_succ]; simp
+  rw [show r = r - 1 + 1 by ring, Int.negOnePow_succ]; simp only [sub_add_cancel, neg_neg]
 
 @[simp]
 lemma units_smul_units_smul_self {V : Type*} [Category V] [Preadditive V] {X Y : V} (u : ℤˣ)
@@ -129,22 +131,22 @@ lemma units_smul_units_smul_self {V : Type*} [Category V] [Preadditive V] {X Y :
 lemma XIsoOfEq_comp_star_d {V : Type*} [Category V] [Preadditive V] (J : StrictInvolution V)
     (K : ChainComplex V ℤ) (a : ℤ) {b b' : ℤ} (h : b = b') :
     (K.XIsoOfEq h).hom ≫ J.star (K.d a b') = J.star (K.d a b) := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 
 @[simp]
 lemma star_XIsoOfEq_hom {V : Type*} [Category V] [Preadditive V] (J : StrictInvolution V)
     (K : ChainComplex V ℤ) {a b : ℤ} (h : a = b) : J.star (K.XIsoOfEq h).hom = (K.XIsoOfEq h).inv := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, StrictInvolution.star_id, Iso.refl_inv]
 
 @[simp]
 lemma star_XIsoOfEq_inv {V : Type*} [Category V] [Preadditive V] (J : StrictInvolution V)
     (K : ChainComplex V ℤ) {a b : ℤ} (h : a = b) : J.star (K.XIsoOfEq h).inv = (K.XIsoOfEq h).hom := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_inv, StrictInvolution.star_id, Iso.refl_hom]
 
 lemma XIsoOfEq_inv_eq {V : Type*} [Category V] [Preadditive V]
     (K : ChainComplex V ℤ) {a b : ℤ} (h : a = b) : (K.XIsoOfEq h).inv = (K.XIsoOfEq h.symm).hom := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_inv, Iso.refl_hom]
 
 section ConeIdx
 
@@ -157,7 +159,7 @@ lemma inlX_fstX' {i k k' : ℤ} (h : (ComplexShape.down ℤ).Rel i k)
     inlX φ k i h ≫ fstX φ i k' h' =
       (K.XIsoOfEq (by simp only [ComplexShape.down_Rel] at h h'; omega)).hom := by
   obtain rfl : k' = k := by simp only [ComplexShape.down_Rel] at h h'; omega
-  simp
+  simp only [inlX_fstX, XIsoOfEq_rfl, Iso.refl_hom]
 
 /-- `inlX_d` with the next index fixed to `j - 1`. -/
 @[reassoc]
@@ -189,7 +191,7 @@ lemma ext_to_star {i k : ℤ} (h : (ComplexShape.down ℤ).Rel i k) {Z : V}
   have e (x : Z ⟶ (homotopyCofiber φ).X i) : x = x ≫ J.star (inlX φ k i h) ≫
       J.star (fstX φ i k h) + x ≫ J.star (inrX φ i) ≫ J.star (sndX φ i) := by
     rw [← J.star_comp, ← J.star_comp, ← comp_add, ← J.star_add, ← cone.id_X]
-    simp
+    simp only [homotopyCofiber_X, StrictInvolution.star_id, comp_id]
   rw [e f, e g, reassoc_of% h₁, reassoc_of% h₂]
 
 end ConeIdx
@@ -203,7 +205,7 @@ variable {V : Type*} [Category V] [Preadditive V] [HasBinaryBiproducts V]
 @[reassoc]
 lemma inrX_eqToHom' {i i' : ℤ} (h : i = i') :
     inrX φ i ≫ eqToHom (congrArg (homotopyCofiber φ).X h) = (L'.XIsoOfEq h).hom ≫ inrX φ i' := by
-  subst h; simp
+  subst h; simp only [homotopyCofiber_X, eqToHom_refl, comp_id, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 @[reassoc]
 lemma inlX_eqToHom' {k i i' : ℤ} (hk : (ComplexShape.down ℤ).Rel i k) (h : i = i') :
@@ -212,7 +214,7 @@ lemma inlX_eqToHom' {k i i' : ℤ} (hk : (ComplexShape.down ℤ).Rel i k) (h : i
         inlX φ (i' - 1) i' (by simp) := by
   subst h
   obtain rfl : k = i - 1 := by simp only [ComplexShape.down_Rel] at hk; omega
-  simp
+  simp only [homotopyCofiber_X, eqToHom_refl, comp_id, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 end ConeEqToHom
 
@@ -343,25 +345,29 @@ def htpy {C D : ChainComplex A ℤ} {f f' : C ⟶ D} (H : Homotopy f f') :
 lemma s_hom_XIsoOfEq (C : ChainComplex A ℤ) {a b : ℤ} (h : a = b) :
     L.s.iso.hom.app (C.X a) ≫ ((L.Δ.mapC C).XIsoOfEq h).hom =
       ((L.Δ.mapC C).XIsoOfEq h).hom ≫ L.s.iso.hom.app (C.X b) := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id,
+      id_comp]
 
 @[reassoc]
 lemma s_inv_XIsoOfEq (C : ChainComplex A ℤ) {a b : ℤ} (h : a = b) :
     L.s.iso.inv.app (C.X a) ≫ ((L.Δ.mapC C).XIsoOfEq h).hom =
       ((L.Δ.mapC C).XIsoOfEq h).hom ≫ L.s.iso.inv.app (C.X b) := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id,
+      id_comp]
 
 @[reassoc]
 lemma s_hom_XIsoOfEq_inv (C : ChainComplex A ℤ) {a b : ℤ} (h : b = a) :
     L.s.iso.hom.app (C.X a) ≫ ((L.Δ.mapC C).XIsoOfEq h).inv =
       ((L.Δ.mapC C).XIsoOfEq h).inv ≫ L.s.iso.hom.app (C.X b) := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_inv, comp_id,
+      id_comp]
 
 @[reassoc]
 lemma s_inv_XIsoOfEq_inv (C : ChainComplex A ℤ) {a b : ℤ} (h : b = a) :
     L.s.iso.inv.app (C.X a) ≫ ((L.Δ.mapC C).XIsoOfEq h).inv =
       ((L.Δ.mapC C).XIsoOfEq h).inv ≫ L.s.iso.inv.app (C.X b) := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_inv, comp_id,
+      id_comp]
 
 @[reassoc]
 lemma s_hom_map {X Y : A} (f : X ⟶ Y) :
@@ -387,25 +393,29 @@ lemma s_inv_star_map {X Y : A} (f : X ⟶ Y) :
 lemma XIsoOfEq_map {C D : ChainComplex A ℤ} (f : C ⟶ D) {a b : ℤ} (h : a = b) :
     ((L.Δ.mapC C).XIsoOfEq h).hom ≫ L.Δ.F.map (f.f b) =
       L.Δ.F.map (f.f a) ≫ ((L.Δ.mapC D).XIsoOfEq h).hom := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, id_comp,
+      comp_id]
 
 @[reassoc]
 lemma XIsoOfEq_star_map {C D : ChainComplex A ℤ} (f : C ⟶ D) {a b : ℤ} (h : a = b) :
     ((L.Δ.mapC D).XIsoOfEq h).hom ≫ B.inv.star (L.Δ.F.map (f.f b)) =
       B.inv.star (L.Δ.F.map (f.f a)) ≫ ((L.Δ.mapC C).XIsoOfEq h).hom := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, id_comp,
+      comp_id]
 
 @[reassoc]
 lemma XIsoOfEq_inv_star_map {C D : ChainComplex A ℤ} (f : C ⟶ D) {a b : ℤ} (h : b = a) :
     ((L.Δ.mapC D).XIsoOfEq h).inv ≫ B.inv.star (L.Δ.F.map (f.f b)) =
       B.inv.star (L.Δ.F.map (f.f a)) ≫ ((L.Δ.mapC C).XIsoOfEq h).inv := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_inv, id_comp,
+      comp_id]
 
 @[reassoc]
 lemma XIsoOfEq_inv_map {C D : ChainComplex A ℤ} (f : C ⟶ D) {a b : ℤ} (h : b = a) :
     ((L.Δ.mapC C).XIsoOfEq h).inv ≫ L.Δ.F.map (f.f b) =
       L.Δ.F.map (f.f a) ≫ ((L.Δ.mapC D).XIsoOfEq h).inv := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_inv, id_comp,
+      comp_id]
 
 variable {L} in
 @[reassoc]
@@ -426,27 +436,27 @@ lemma star_sndX_star_map {C D : ChainComplex A ℤ} (f : C ⟶ D) (i : ℤ) :
 lemma XIsoOfEq_map_fam {C D : ChainComplex A ℤ} (F : ∀ i j, C.X i ⟶ D.X j) {a a' : ℤ}
     (h : a = a') (b : ℤ) :
     ((L.Δ.mapC C).XIsoOfEq h).hom ≫ L.Δ.F.map (F a' b) = L.Δ.F.map (F a b) := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 @[reassoc]
 lemma map_fam_XIsoOfEq {C D : ChainComplex A ℤ} (F : ∀ i j, C.X i ⟶ D.X j) (a : ℤ) {b b' : ℤ}
     (h : b = b') :
     L.Δ.F.map (F a b) ≫ ((L.Δ.mapC D).XIsoOfEq h).hom = L.Δ.F.map (F a b') := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id]
 
 @[reassoc]
 lemma XIsoOfEq_star_map_fam {C D : ChainComplex A ℤ} (F : ∀ i j, C.X i ⟶ D.X j) {b b' : ℤ}
     (h : b = b') (a : ℤ) :
     ((L.Δ.mapC D).XIsoOfEq h).hom ≫ B.inv.star (L.Δ.F.map (F a b')) =
       B.inv.star (L.Δ.F.map (F a b)) := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 @[reassoc]
 lemma star_map_fam_XIsoOfEq {C D : ChainComplex A ℤ} (F : ∀ i j, C.X i ⟶ D.X j) (b : ℤ)
     {a a' : ℤ} (h : a = a') :
     B.inv.star (L.Δ.F.map (F a b)) ≫ ((L.Δ.mapC C).XIsoOfEq h).hom =
       B.inv.star (L.Δ.F.map (F a' b)) := by
-  subst h; simp
+  subst h; simp only [Functor.mapHomologicalComplex_obj_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id]
 
 
 lemma mapC_dual_XIsoOfEq (C : ChainComplex A ℤ) {a b : ℤ} (h : a = b) :
@@ -503,7 +513,8 @@ def θ (C : ChainComplex A ℤ) :
     obtain rfl : r' = r - 1 := by simp only [ComplexShape.down_Rel] at h; omega
     have h₁ : (ComplexShape.down ℤ).Rel (M + 1 - (r - 1)) (M + 1 - r) := by
       simp only [ComplexShape.down_Rel]; omega
-    have h₂ : (ComplexShape.down ℤ).Rel (r - 1) (r - 1 - 1) := by simp
+    have h₂ : (ComplexShape.down ℤ).Rel (r - 1) (r - 1 - 1) := by simp only [ComplexShape.down_Rel,
+        sub_add_cancel]
     apply cone.ext_star (J := B.inv) (L.g C) _ _ (down_rel_sub M r)
     all_goals apply ext_to_X (L.g (dualComplex A.inv M C)) (r - 1) (r - 1 - 1) h₂
     all_goals simp only [comp_add, add_comp, assoc, Linear.comp_units_smul,
@@ -543,8 +554,9 @@ def θHtpy (C : ChainComplex A ℤ) : Homotopy (L.θ a b M C) (L.θ (a + b) 0 M 
     else 0
   zero r r' hr := dite_eq_right hr
   comm r := by
-    have h₀ : (ComplexShape.down ℤ).Rel r (r - 1) := by simp
-    have h₃ : (ComplexShape.down ℤ).Rel (r + 1) r := by simp
+    have h₀ : (ComplexShape.down ℤ).Rel r (r - 1) := by simp only [ComplexShape.down_Rel,
+        sub_add_cancel]
+    have h₃ : (ComplexShape.down ℤ).Rel (r + 1) r := by simp only [ComplexShape.down_Rel]
     have h₁ : (ComplexShape.down ℤ).Rel (M + 1 - (r - 1)) (M + 1 - r) := by
       simp only [ComplexShape.down_Rel]; omega
     have h₁' : (ComplexShape.down ℤ).Rel (M + 1 - r) (M + 1 - (r + 1)) := by
@@ -848,7 +860,8 @@ lemma propLE_shiftMat (k : ℤ) (X : A) : PropLE (shiftMat k X) k.natAbs := fun 
   rw [ite_eq_right]
   intro hw
   subst hw
-  simp at h
+  simp only [Nat.cast_natAbs, Int.cast_abs, Int.cast_eq, add_sub_cancel_left,
+      lt_self_iff_false] at h
 
 /-- The shift by `k` positions. -/
 def constShift (k : ℤ) (X : A) : constObj A X ⟶ constObj A X :=
@@ -866,7 +879,7 @@ lemma shift_zero (X : A) : constShift 0 X = 𝟙 _ := by
   ext w v
   rw [shift_apply, id_mat, matId, diagMat]
   by_cases h : v = w
-  · subst h; simp
+  · subst h; simp only [add_zero, ↓reduceIte, ↓reduceDIte, eqToHom_refl, comp_id]
   · rw [ite_eq_right (by omega), dite_eq_right h]
 
 @[reassoc]

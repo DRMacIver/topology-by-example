@@ -211,7 +211,7 @@ uv run tools/lean_cache.py build [lake args]           # lake build --wfail shar
 ```
 
 Continuous integration runs full `uv run pytest` (including content validation, study replay and strict/draft site builds), `lake build --wfail` and `lake lint`; on a pull request the Lean
-job builds and lints only when Lean inputs change, waiting for main's cached build of the base commit
+job builds and lints only when Lean inputs change, restoring the newest matching cached build on main
 (`docs/agents/lean.md`). Pages builds its
 deployment artifact with `site build --strict` (`.github/workflows/`). The test suite is described
 in `docs/agents/tools.md`. The textbook Lake package (`lean/Textbooks`) is built by a separate

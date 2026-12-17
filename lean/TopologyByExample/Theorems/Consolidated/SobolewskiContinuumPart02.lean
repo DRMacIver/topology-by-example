@@ -304,7 +304,7 @@ theorem chainPos_wP (m : ℕ) {n : ℕ} (hn : 1 ≤ n) :
   rw [chainPos, abs_wP, nIdx_wP]
   by_cases h : n ≤ 2 * m + 1
   · rw [ite_eq_right (by rw [far_iff hn]; omega), ite_eq_left h]
-    simp [wP_pos n]
+    simp only [wP_pos n, true_iff]
   · rw [ite_eq_left (by rw [far_iff hn]; omega), ite_eq_right h, ite_eq_left (wP_pos n)]
 
 /-- The position of the page `-1 - 1/n`. -/
@@ -489,7 +489,7 @@ theorem chainH_surj {m : ℕ} (hm : 1 ≤ m) {v : ℝ} (hv : v ∈ Icc (0 : ℝ)
   · refine ⟨(p, w), ⟨hp, hw⟩, ?_⟩
     simp only [chainH, chainGr, hwj, he, ite_true, hpu]; ring
   · refine ⟨(mirror p, w), ⟨mirror_mem hp, hw⟩, ?_⟩
-    have hmm : mirror (mirror p) = p := by simp [mirror]
+    have hmm : mirror (mirror p) = p := by simp only [mirror, sub_sub_cancel, Prod.mk.eta]
     simp only [chainH, chainGr, hwj, he, ite_false, hmm, hpu]; ring
 
 end TopologyByExample.OpenProblems.Solutions.SobolewskiContinuum
@@ -1000,7 +1000,8 @@ private theorem continuous_armDp : Continuous armDp := by unfold armDp; fun_prop
 
 private theorem continuous_armBp : Continuous armBp := by unfold armBp; fun_prop
 
-private theorem armV_zero (c : ℝ) : armV c 0 = ptO := by simp [armV, ptO]
+private theorem armV_zero (c : ℝ) : armV c 0 = ptO := by simp only [armV, mul_zero, add_zero,
+    zero_le_one, inf_of_le_right, ptO]
 
 private theorem armDp_zero : armDp 0 = ptO := by norm_num [armDp, ptO]
 
@@ -1241,9 +1242,10 @@ private theorem continuous_tauD : Continuous tauD := by unfold tauD; fun_prop
 private theorem continuous_tauB : Continuous tauB := by unfold tauB; fun_prop
 
 private theorem viaO_zero (p : ℝ → E4) : viaO p 0 = pt 0 2 := by
-  simp [viaO, armV_one]
+  simp only [viaO, one_div, inv_nonneg, Nat.ofNat_nonneg, ↓reduceIte, mul_zero, sub_zero, armV_one]
 
-private theorem pathQ_zero : pathQ 0 = pt 0 2 := by simp [pathQ]
+private theorem pathQ_zero : pathQ 0 = pt 0 2 := by simp only [pathQ, one_div, inv_nonneg,
+    Nat.ofNat_nonneg, ↓reduceIte, mul_zero]
 
 private theorem GarmA_O : GarmA ptO = pt 0 2 := by
   rw [GarmA, show tauV ptO = 0 by norm_num [tauV, ptO], viaO_zero]
@@ -1292,15 +1294,15 @@ private theorem armD_armB_inter {y : E4} (h1 : y ∈ armDp '' Icc 0 1)
   obtain ⟨t', ht', h⟩ := h2
   rw [(armDp_armBp ht.1 ht'.1 h.symm).1, armDp_zero]
 
-private theorem GP_armA {y : E4} (h : y ∈ armA) : GP y = GarmA y := by simp [GP, h]
+private theorem GP_armA {y : E4} (h : y ∈ armA) : GP y = GarmA y := by simp only [GP, h, ↓reduceIte]
 
 private theorem GP_armC {y : E4} (h : y ∈ armC) : GP y = GarmC y := by
   by_cases hA : y ∈ armA
   · have hO : y = ptO := by
       rw [armA_eq] at hA; rw [armC_eq] at h; exact armV_inter (by norm_num) hA h
     subst hO
-    simp [GP, hA, GarmA_O, GarmC_O]
-  · simp [GP, hA, h]
+    simp only [GP, hA, ↓reduceIte, GarmA_O, GarmC_O]
+  · simp only [GP, hA, ↓reduceIte, h]
 
 private theorem GP_armQ {y : E4} (h : y ∈ armQ) : GP y = GarmQ y := by
   have h' := h
@@ -1308,12 +1310,12 @@ private theorem GP_armQ {y : E4} (h : y ∈ armQ) : GP y = GarmQ y := by
   by_cases hA : y ∈ armA
   · have hO : y = ptO := by rw [armA_eq] at hA; exact armV_inter (by norm_num) hA h'
     subst hO
-    simp [GP, hA, GarmA_O, GarmQ_O]
+    simp only [GP, hA, ↓reduceIte, GarmA_O, GarmQ_O]
   by_cases hC : y ∈ armC
   · have hO : y = ptO := by rw [armC_eq] at hC; exact armV_inter (by norm_num) hC h'
     subst hO
-    simp [GP, hA, hC, GarmC_O, GarmQ_O]
-  simp [GP, hA, hC, h]
+    simp only [GP, hA, ↓reduceIte, hC, GarmC_O, GarmQ_O]
+  simp only [GP, hA, ↓reduceIte, hC, h]
 
 private theorem GP_armD {y : E4} (h : y ∈ armD) : GP y = GarmD y := by
   have h' := h
@@ -1321,16 +1323,16 @@ private theorem GP_armD {y : E4} (h : y ∈ armD) : GP y = GarmD y := by
   by_cases hA : y ∈ armA
   · have hO : y = ptO := by rw [armA_eq] at hA; exact armV_armD_inter hA h'
     subst hO
-    simp [GP, hA, GarmA_O, GarmD_O]
+    simp only [GP, hA, ↓reduceIte, GarmA_O, GarmD_O]
   by_cases hC : y ∈ armC
   · have hO : y = ptO := by rw [armC_eq] at hC; exact armV_armD_inter hC h'
     subst hO
-    simp [GP, hA, hC, GarmC_O, GarmD_O]
+    simp only [GP, hA, ↓reduceIte, hC, GarmC_O, GarmD_O]
   by_cases hQ : y ∈ armQ
   · have hO : y = ptO := by rw [armQ_eq] at hQ; exact armV_armD_inter hQ h'
     subst hO
-    simp [GP, hA, hC, hQ, GarmQ_O, GarmD_O]
-  simp [GP, hA, hC, hQ, h]
+    simp only [GP, hA, ↓reduceIte, hC, hQ, GarmQ_O, GarmD_O]
+  simp only [GP, hA, ↓reduceIte, hC, hQ, h]
 
 private theorem GP_armB {y : E4} (h : y ∈ armB) : GP y = GarmB y := by
   have h' := h
@@ -1338,20 +1340,20 @@ private theorem GP_armB {y : E4} (h : y ∈ armB) : GP y = GarmB y := by
   by_cases hA : y ∈ armA
   · have hO : y = ptO := by rw [armA_eq] at hA; exact armV_armB_inter hA h'
     subst hO
-    simp [GP, hA, GarmA_O, GarmB_O]
+    simp only [GP, hA, ↓reduceIte, GarmA_O, GarmB_O]
   by_cases hC : y ∈ armC
   · have hO : y = ptO := by rw [armC_eq] at hC; exact armV_armB_inter hC h'
     subst hO
-    simp [GP, hA, hC, GarmC_O, GarmB_O]
+    simp only [GP, hA, ↓reduceIte, hC, GarmC_O, GarmB_O]
   by_cases hQ : y ∈ armQ
   · have hO : y = ptO := by rw [armQ_eq] at hQ; exact armV_armB_inter hQ h'
     subst hO
-    simp [GP, hA, hC, hQ, GarmQ_O, GarmB_O]
+    simp only [GP, hA, ↓reduceIte, hC, hQ, GarmQ_O, GarmB_O]
   by_cases hD : y ∈ armD
   · have hO : y = ptO := by rw [armD_eq] at hD; exact armD_armB_inter hD h'
     subst hO
-    simp [GP, hA, hC, hQ, hD, GarmD_O, GarmB_O]
-  simp [GP, hA, hC, hQ, hD]
+    simp only [GP, hA, ↓reduceIte, hC, hQ, hD, GarmD_O, GarmB_O]
+  simp only [GP, hA, ↓reduceIte, hC, hQ, hD]
 
 /-! ### Continuity on the 5-od -/
 
@@ -2030,16 +2032,16 @@ private theorem fiveOd_not_pieceBe {y : E4} (h1 : y ∈ fiveOd) (h2 : y ∈ piec
 private theorem fiveOd_not_pieceBo {y : E4} (h1 : y ∈ fiveOd) (h2 : y ∈ pieceBo) : False := by
   have := fiveOd_snd h1; rw [pieceBo_snd h2] at this; norm_num at this
 
-private theorem G_fiveOd {y : E4} (h : y ∈ fiveOd) : G y = GP y := by simp [G, h]
+private theorem G_fiveOd {y : E4} (h : y ∈ fiveOd) : G y = GP y := by simp only [G, h, ↓reduceIte]
 
 private theorem G_pieceBe {y : E4} (h : y ∈ pieceBe) : G y = GBe y := by
   have h0 : y ∉ fiveOd := fun h' ↦ fiveOd_not_pieceBe h' h
-  simp [G, h0, h]
+  simp only [G, h0, ↓reduceIte, h]
 
 private theorem G_pieceBo {y : E4} (h : y ∈ pieceBo) : G y = GBo y := by
   have h0 : y ∉ fiveOd := fun h' ↦ fiveOd_not_pieceBo h' h
   have h1 : y ∉ pieceBe := fun h' ↦ pieceBe_pieceBo h' h
-  simp [G, h0, h1, h]
+  simp only [G, h0, ↓reduceIte, h1, h]
 
 private theorem G_pieceF {y : E4} (h : y ∈ pieceF) : G y = G1 y := by
   by_cases h0 : y ∈ fiveOd
@@ -2048,7 +2050,7 @@ private theorem G_pieceF {y : E4} (h : y ∈ pieceF) : G y = G1 y := by
   · rw [G_pieceBe h1, GBe_eq_G1 h1 h]
   by_cases h2 : y ∈ pieceBo
   · rw [G_pieceBo h2, GBo_eq_G1 h2 h]
-  simp [G, h0, h1, h2]
+  simp only [G, h0, ↓reduceIte, h1, h2]
 
 /-- The union of the four pieces. -/
 noncomputable def pieces : Set E4 := fiveOd ∪ pieceBe ∪ pieceBo ∪ pieceF

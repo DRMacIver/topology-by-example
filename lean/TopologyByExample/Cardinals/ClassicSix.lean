@@ -515,8 +515,6 @@ def dense6List : List Rank6 :=
               let s : Rank6 := ⟨c, d, w, L, chi, card⟩
               if Rank6.isDenseFast s then some s else none
 
-theorem dense6List_length : dense6List.length = 384 := by decide +kernel
-
 theorem mem_dense6List_of_valid (s : Rank6)
     (hc : s.c < 7) (hd : s.d < 7) (hw : s.w < 7) (hL : s.L < 7) (hchi : s.chi < 7)
     (hcard : s.card < 7) (hcd : s.c ≤ s.d) (hdcard : s.d ≤ s.card) (hLcard : s.L ≤ s.card)
@@ -560,14 +558,81 @@ def chCandidates : List Rank8 :=
 def gchCandidates : List Rank8 :=
   zfcCandidates.filter Rank8.isGchRule
 
-/-- Joint summary of all 5 exact candidate counts, checked in a single kernel reduction pass. -/
-theorem candidates_counts :
+private def countRank8s : List Rank8 → Nat × Nat × Nat × Nat × Nat
+  | [] => (0, 0, 0, 0, 0)
+  | r :: rs =>
+    match countRank8s rs with
+    | (n, c, g, nc, ng) =>
+      (n + 1,
+        c + (if r.isChRule then 1 else 0),
+        g + (if r.isGchRule then 1 else 0),
+        nc + (if !r.isChRule then 1 else 0),
+        ng + (if !r.isGchRule then 1 else 0))
+
+private theorem countRank8s_eq (l : List Rank8) :
+    countRank8s l = (l.length, (l.filter Rank8.isChRule).length,
+      (l.filter Rank8.isGchRule).length,
+      (l.filter fun r ↦ !r.isChRule).length,
+      (l.filter fun r ↦ !r.isGchRule).length) := by
+  induction l with
+  | nil => rfl
+  | cons r rs ih =>
+    simp only [countRank8s, ih, List.length_cons, List.filter_cons]
+    cases r.isChRule <;> cases r.isGchRule <;> simp
+
+private def countAllFromDense6 (f : Rank6 → List Rank8) :
+    List Rank6 → Nat × Nat × Nat × Nat × Nat × Nat
+  | [] => (0, 0, 0, 0, 0, 0)
+  | s :: ss =>
+    match countRank8s (f s), countAllFromDense6 f ss with
+    | (n, c, g, nc, ng), (d, n', c', g', nc', ng') =>
+      (d + 1, n + n', c + c', g + g', nc + nc', ng + ng')
+
+private theorem countAllFromDense6_eq (f : Rank6 → List Rank8) (ss : List Rank6) :
+    countAllFromDense6 f ss =
+      (ss.length, (ss.flatMap f).length,
+        ((ss.flatMap f).filter Rank8.isChRule).length,
+        ((ss.flatMap f).filter Rank8.isGchRule).length,
+        ((ss.flatMap f).filter fun r ↦ !r.isChRule).length,
+        ((ss.flatMap f).filter fun r ↦ !r.isGchRule).length) := by
+  induction ss with
+  | nil => rfl
+  | cons s ss ih =>
+    simp only [countAllFromDense6, countRank8s_eq, ih, List.length_cons, List.flatMap_cons,
+      List.length_append, List.filter_append]
+
+private theorem dense6_and_candidates_counts :
+    dense6List.length = 384 ∧
     zfcCandidates.length = 2854 ∧
     chCandidates.length = 699 ∧
     gchCandidates.length = 304 ∧
     (zfcCandidates.filter fun r ↦ !r.isChRule).length = 2155 ∧
     (zfcCandidates.filter fun r ↦ !r.isGchRule).length = 2550 := by
-  decide +kernel
+  let f : Rank6 → List Rank8 := fun s ↦
+    let m := s.maxVal
+    let shared := (List.range m).filterMap fun i ↦
+      let r := s.insertShared (i + 1)
+      if r.isZfcCore then some r else none
+    let unique := (List.range (m + 1)).filterMap fun k ↦
+      let r := s.insertUnique k
+      if r.isZfcCore then some r else none
+    shared ++ unique
+  have h : countAllFromDense6 f dense6List = (384, 2854, 699, 304, 2155, 2550) := by
+    decide +kernel
+  rw [countAllFromDense6_eq] at h
+  simp only [Prod.mk.injEq] at h
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
+
+theorem dense6List_length : dense6List.length = 384 := dense6_and_candidates_counts.1
+
+/-- Joint summary of all 5 exact candidate counts, from one kernel pass over `dense6List`. -/
+theorem candidates_counts :
+    zfcCandidates.length = 2854 ∧
+    chCandidates.length = 699 ∧
+    gchCandidates.length = 304 ∧
+    (zfcCandidates.filter fun r ↦ !r.isChRule).length = 2155 ∧
+    (zfcCandidates.filter fun r ↦ !r.isGchRule).length = 2550 :=
+  dense6_and_candidates_counts.2
 
 /-- Exact count of ZFC-valid Classic Six profiles: `2854`. -/
 theorem zfcCandidates_length : zfcCandidates.length = 2854 := candidates_counts.1

@@ -162,7 +162,7 @@ private theorem res_padNat (m : ℕ) : ∀ r < 2 ^ m, res m (padNat r) = r := by
       refine Finset.sum_congr rfl fun k hk ↦ ?_
       have hkm : k < m := Finset.mem_range.mp hk
       have hbit : Nat.testBit r k = Nat.testBit (r % 2 ^ m) k := by
-        simp [Nat.testBit_mod_two_pow, hkm]
+        simp only [Nat.testBit_mod_two_pow, hkm, decide_true, Bool.true_and]
       simp only [padNat, hbit]
       rfl
     rw [hagree, ih (r % 2 ^ m) hmod]
@@ -211,7 +211,7 @@ private def encodeBits : ℕ → (ℕ → Bool) → ℕ
 
 private theorem encodeBits_lt (N : ℕ) (f : ℕ → Bool) : encodeBits N f < 2 ^ N := by
   induction N with
-  | zero => simp [encodeBits]
+  | zero => simp only [encodeBits, pow_zero, Order.lt_one_iff]
   | succ n ih =>
     simp only [encodeBits, pow_succ]
     cases f n <;> simp <;> omega
@@ -227,7 +227,7 @@ private theorem testBit_encodeBits (N : ℕ) (f : ℕ → Bool) :
     rcases Nat.lt_succ_iff_lt_or_eq.mp hr with hlt_r | rfl
     · rw [← ih r hlt_r]
       cases f n
-      · simp
+      · simp only [Bool.false_eq_true, ↓reduceIte, add_zero]
       · simp only [↓reduceIte, Nat.testBit, Nat.shiftRight_eq_div_pow]
         have hpow : 2 ^ n = 2 ^ r * 2 ^ (n - r) := by
           rw [← pow_add]; congr 1; omega
@@ -237,7 +237,7 @@ private theorem testBit_encodeBits (N : ℕ) (f : ℕ → Bool) :
         have heven : 2 ∣ 2 ^ (n - r) := dvd_pow_self 2 (by omega)
         obtain ⟨q, hq⟩ := heven
         rw [hdiv, hq]
-        simp
+        simp only [Nat.one_and_eq_mod_two, Nat.add_mul_mod_self_left, Nat.mod_two_bne_zero]
     · simp only [Nat.testBit, Nat.shiftRight_eq_div_pow]
       cases f r
       · simp only [Bool.false_eq_true, ↓reduceIte, add_zero]
@@ -509,7 +509,7 @@ def evalTestMap (p : TestParam) (x : Cantor) : K :=
 
 theorem evalTestMap_self (p : TestParam) : evalTestMap p (pZ p) = pK p := by
   classical
-  simp [evalTestMap]
+  simp only [evalTestMap, ↓reduceDIte]
 
 theorem evalTestMap_of_mem_uWord (p : TestParam) {x : Cantor} {n : ℕ}
     (hx : x ∈ cylinder (uWord (pZ p) n)) :
@@ -557,7 +557,8 @@ def GoodTestParam (M₀ : Set K) : Set TestParam :=
 private theorem analyticSet_inter_test {s t : Set TestParam}
     (hs : AnalyticSet s) (ht : AnalyticSet t) : AnalyticSet (s ∩ t) := by
   have hEq : s ∩ t = ⋂ b : Bool, if b then s else t := by
-    ext x; simp [Bool.forall_bool, and_comm]
+    ext x; simp only [mem_inter_iff, mem_iInter, Bool.forall_bool, Bool.false_eq_true, ↓reduceIte,
+        and_comm]
   rw [hEq]
   exact AnalyticSet.iInter fun b ↦ by cases b <;> assumption
 
@@ -601,17 +602,20 @@ private theorem measurableSet_goodTest_cond2_6 :
   have h2 : MeasurableSet {p : TestParam | pZ p ∈ BSet 0 ↔ pK p ∈ D} := by
     have hB : MeasurableSet {p : TestParam | pZ p ∈ BSet 0} := by
       have hEq : {p : TestParam | pZ p ∈ BSet 0} = ⋃ m : ℕ, pZ ⁻¹' {bPt 0 m} := by
-        ext p; simp [BSet, mem_range, eq_comm]
+        ext p; simp only [BSet, mem_range, mem_ofPred_eq, mem_iUnion, mem_preimage,
+            mem_singleton_iff, eq_comm]
       rw [hEq]
       exact MeasurableSet.iUnion fun m ↦ (isClosed_singleton.preimage continuous_pZ).measurableSet
     have hD : MeasurableSet {p : TestParam | pK p ∈ D} := by
       have hEq : {p : TestParam | pK p ∈ D} = ⋃ r : ℕ, pK ⁻¹' {markedPt r} := by
-        ext p; simp [D, mem_range, eq_comm]
+        ext p; simp only [D, mem_range, mem_ofPred_eq, mem_iUnion, mem_preimage, mem_singleton_iff,
+            eq_comm]
       rw [hEq]
       exact MeasurableSet.iUnion fun r ↦ (isClosed_singleton.preimage continuous_pK).measurableSet
     have hEq : {p : TestParam | pZ p ∈ BSet 0 ↔ pK p ∈ D} =
         ({p | pZ p ∈ BSet 0} ∩ {p | pK p ∈ D}) ∪ ({p | pZ p ∈ BSet 0}ᶜ ∩ {p | pK p ∈ D}ᶜ) := by
-      ext p; simp [iff_iff_and_or_not_and_not]
+      ext p; simp only [iff_iff_and_or_not_and_not, mem_ofPred_eq, mem_union, mem_inter_iff,
+          mem_compl_iff]
     rw [hEq]
     exact (hB.inter hD).union (hB.compl.inter hD.compl)
   have h3 : MeasurableSet {p : TestParam | ∀ n m : ℕ,
@@ -623,7 +627,7 @@ private theorem measurableSet_goodTest_cond2_6 :
         ⋂ n : ℕ, ⋂ m : ℕ,
           {p | evalCantor (pBeta p n) (evalCantor (pAlpha p n) (padNat m)) = padNat m} ∩
           {p | evalCantor (pAlpha p n) (evalCantor (pBeta p n) (padNat m)) = padNat m} := by
-      ext p; simp
+      ext p; simp only [mem_ofPred_eq, mem_iInter, mem_inter_iff]
     rw [hEq]
     refine MeasurableSet.iInter fun n ↦ MeasurableSet.iInter fun m ↦ ?_
     have hc1 : Continuous (fun p : TestParam ↦
@@ -644,7 +648,7 @@ private theorem measurableSet_goodTest_cond2_6 :
           1 / ((n : ℝ) + 1)} =
         ⋂ n : ℕ, ⋂ m : ℕ,
           {p | distK (openChart (prependWord (pV p n) (padNat m), pQReal p n)) (pK p) ≤
-            1 / ((n : ℝ) + 1)} := by ext p; simp
+            1 / ((n : ℝ) + 1)} := by ext p; simp only [one_div, mem_ofPred_eq, mem_iInter]
     rw [hEq]
     exact MeasurableSet.iInter fun n ↦ MeasurableSet.iInter fun m ↦
       (isClosed_le (continuous_distK.comp ((hraw n m).prodMk continuous_pK))
@@ -658,7 +662,7 @@ private theorem measurableSet_goodTest_cond2_6 :
         ⋂ n : ℕ, ⋃ r : ℕ, ⋂ m : ℕ,
           {p | 1 / ((r : ℝ) + 1) ≤
             distK (openChart (prependWord (pV p n) (padNat m), pQReal p n)) (pK p)} := by
-      ext p; simp
+      ext p; simp only [one_div, mem_ofPred_eq, mem_iInter, mem_iUnion]
     rw [hEq]
     exact MeasurableSet.iInter fun n ↦ MeasurableSet.iUnion fun r ↦ MeasurableSet.iInter fun m ↦
       (isClosed_le continuous_const
@@ -669,7 +673,7 @@ private theorem measurableSet_goodTest_cond2_6 :
         pQ p n₁ ≠ pQ p n₂ ∨ Disjoint (cylinder (pV p n₁)) (cylinder (pV p n₂))} =
         ⋂ n₁ : ℕ, ⋂ n₂ : ℕ, {p | n₁ ≠ n₂ →
           pQ p n₁ ≠ pQ p n₂ ∨ Disjoint (cylinder (pV p n₁)) (cylinder (pV p n₂))} := by
-      ext p; simp
+      ext p; simp only [ne_eq, mem_ofPred_eq, mem_iInter]
     rw [hEq]
     refine MeasurableSet.iInter fun n₁ ↦ MeasurableSet.iInter fun n₂ ↦ ?_
     by_cases hne : n₁ = n₂
@@ -679,7 +683,8 @@ private theorem measurableSet_goodTest_cond2_6 :
           (fun p : TestParam ↦ ((p.2.2.1 n₁, p.2.2.1 n₂), (p.2.2.2.1 n₁, p.2.2.2.1 n₂))) ⁻¹'
             {q | (enumTask q.1.1).1 ≠ (enumTask q.1.2).1 ∨
               Disjoint (cylinder (enumWord q.2.1)) (cylinder (enumWord q.2.2))} := by
-        ext p; simp [hne, pQ, pV]
+        ext p; simp only [ne_eq, hne, not_false_eq_true, pQ, pV, forall_const, mem_ofPred_eq,
+            preimage_ofPred_eq]
       rw [hS]
       have hc : Continuous (fun p : TestParam ↦
           ((p.2.2.1 n₁, p.2.2.1 n₂), (p.2.2.2.1 n₁, p.2.2.2.1 n₂))) :=
@@ -723,7 +728,8 @@ private theorem measurableSet_goodTest_cond7_8 :
   have h7 : MeasurableSet {p : TestParam |
       ∀ m : ℕ, evalTestMap p (bPt 0 m) = markedPt (pEll p m)} := by
     have hEq0 : {p : TestParam | ∀ m : ℕ, evalTestMap p (bPt 0 m) = markedPt (pEll p m)} =
-        ⋂ m : ℕ, {p | evalTestMap p (bPt 0 m) = markedPt (pEll p m)} := by ext p; simp
+        ⋂ m : ℕ, {p | evalTestMap p (bPt 0 m) = markedPt (pEll p m)} := by ext p; simp only [
+            mem_ofPred_eq, mem_iInter]
     rw [hEq0]
     refine MeasurableSet.iInter fun m ↦ ?_
     have hEq : {p : TestParam | evalTestMap p (bPt 0 m) = markedPt (pEll p m)} =
@@ -767,7 +773,8 @@ private theorem measurableSet_goodTest_cond7_8 :
         markedHeight r = pQReal p n → pickPt r ∈ cylinder (pV p n) →
         ∃ m : ℕ, bPt 0 m ∈ cylinder (uWord (pZ p) n) ∧ pEll p m = r} =
         ⋂ n : ℕ, ⋂ r : ℕ, {p | markedHeight r = pQReal p n → pickPt r ∈ cylinder (pV p n) →
-          ∃ m : ℕ, bPt 0 m ∈ cylinder (uWord (pZ p) n) ∧ pEll p m = r} := by ext p; simp
+          ∃ m : ℕ, bPt 0 m ∈ cylinder (uWord (pZ p) n) ∧ pEll p m = r} := by ext p; simp only [
+              mem_ofPred_eq, mem_iInter]
     rw [hEq0]
     refine MeasurableSet.iInter fun n ↦ MeasurableSet.iInter fun r ↦ ?_
     have hhyp : MeasurableSet {p : TestParam |
@@ -778,7 +785,7 @@ private theorem measurableSet_goodTest_cond7_8 :
               ⟨(enumTask q.1).1.val, (enumTask q.1).1.property.1,
                 (enumTask q.1).1.property.2.1⟩ ∧
               pickPt r ∈ cylinder (enumWord q.2)} := by
-        ext p; simp [pQReal, pQ, pV]
+        ext p; simp only [pQReal, pQ, pV, mem_ofPred_eq, preimage_ofPred_eq]
       rw [hS]
       exact ((isOpen_discrete _).preimage
         ((continuous_pQidx n).prodMk (continuous_pVidx n))).measurableSet
@@ -786,7 +793,7 @@ private theorem measurableSet_goodTest_cond7_8 :
         ∃ m : ℕ, bPt 0 m ∈ cylinder (uWord (pZ p) n) ∧ pEll p m = r} := by
       have hEq : {p : TestParam | ∃ m : ℕ, bPt 0 m ∈ cylinder (uWord (pZ p) n) ∧ pEll p m = r} =
           ⋃ m : ℕ, {p | bPt 0 m ∈ cylinder (uWord (pZ p) n)} ∩ {p | pEll p m = r} := by
-        ext p; simp
+        ext p; simp only [mem_ofPred_eq, mem_iUnion, mem_inter_iff]
       rw [hEq]
       exact MeasurableSet.iUnion fun m ↦
         (isOpen_bPt_mem_uWord m n).measurableSet.inter
@@ -859,11 +866,11 @@ private theorem piece_dist_le_of_good {M₀ : Set K} {p : TestParam} (hp : p ∈
       intro i
       by_cases hi : i < (pV p n).length
       · have hEq : (fun y : Cantor ↦ prependWord (pV p n) y i) = fun _ ↦ (pV p n)[i]'hi := by
-          ext y; simp [prependWord, hi]
+          ext y; simp only [prependWord, hi, ↓reduceDIte]
         rw [hEq]; exact continuous_const
       · have hEq : (fun y : Cantor ↦ prependWord (pV p n) y i) =
             fun y ↦ y (i - (pV p n).length) := by
-          ext y; simp [prependWord, hi]
+          ext y; simp only [prependWord, hi, ↓reduceDIte]
         rw [hEq]; exact continuous_apply _
     exact continuous_distK.comp
       ((isOpenEmbedding_openChart.continuous.comp (hprep.prodMk continuous_const)).prodMk
@@ -890,11 +897,11 @@ private theorem piece_omits_k_of_good {M₀ : Set K} {p : TestParam} (hp : p ∈
       intro i
       by_cases hi : i < (pV p n).length
       · have hEq : (fun y : Cantor ↦ prependWord (pV p n) y i) = fun _ ↦ (pV p n)[i]'hi := by
-          ext y; simp [prependWord, hi]
+          ext y; simp only [prependWord, hi, ↓reduceDIte]
         rw [hEq]; exact continuous_const
       · have hEq : (fun y : Cantor ↦ prependWord (pV p n) y i) =
             fun y ↦ y (i - (pV p n).length) := by
-          ext y; simp [prependWord, hi]
+          ext y; simp only [prependWord, hi, ↓reduceDIte]
         rw [hEq]; exact continuous_apply _
     exact continuous_distK.comp
       ((isOpenEmbedding_openChart.continuous.comp (hprep.prodMk continuous_const)).prodMk
@@ -1002,7 +1009,8 @@ theorem continuous_evalTestMap_comp {α : Type*} [TopologicalSpace α] {M₀ : S
       {q | (∀ i : Fin n, q.2 i.val = pZ (g q.1) i.val) ∧ q.2 n ≠ pZ (g q.1) n}
     have hUo : IsOpen U := by
       have hEqU : U = (⋂ i : Fin n, {q : α × Cantor | q.2 i.val = pZ (g q.1) i.val}) ∩
-          {q : α × Cantor | q.2 n ≠ pZ (g q.1) n} := by ext q; simp [U]
+          {q : α × Cantor | q.2 n ≠ pZ (g q.1) n} := by ext q; simp only [ne_eq, mem_ofPred_eq,
+              mem_inter_iff, mem_iInter, U]
       rw [hEqU]
       refine (isOpen_iInter_of_finite fun i ↦ ?_).inter ?_
       · have h1 : Continuous (fun q : α × Cantor ↦ (q.2 i.val, pZ (g q.1) i.val)) :=
@@ -1223,7 +1231,7 @@ private theorem exists_piece_homeo_matching (z : Cantor) (n r₀ : ℕ) (V : Lis
       have h1 : bPt 0 m ((uWord z n).length + i) = (uWord z n ++ w)[(uWord z n).length + i]'hi' :=
         hb_mem ⟨(uWord z n).length + i, hi'⟩
       have h2 : (uWord z n ++ w)[(uWord z n).length + i]'hi' = w[i]'hi := by
-        rw [List.getElem_append_right (by omega)]; simp
+        rw [List.getElem_append_right (by omega)]; simp only [add_tsub_cancel_left]
       rw [h2] at h1
       simpa only [t', tailFrom, length_uWord, Fin.getElem_fin] using h1
     have ht'_A : t' ∈ A := by
@@ -1261,7 +1269,7 @@ private theorem exists_piece_homeo_matching (z : Cantor) (n r₀ : ℕ) (V : Lis
       have h1 : pickPt r (V.length + i) = (V ++ w)[V.length + i]'hi' :=
         hpick_mem ⟨V.length + i, hi'⟩
       have h2 : (V ++ w)[V.length + i]'hi' = w[i]'hi := by
-        rw [List.getElem_append_right (by omega)]; simp
+        rw [List.getElem_append_right (by omega)]; simp only [add_tsub_cancel_left]
       rw [h2] at h1
       exact h1
     have hprep_eq : prependWord V t' = pickPt r := by

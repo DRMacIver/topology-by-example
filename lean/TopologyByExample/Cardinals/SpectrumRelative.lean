@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Cardinals.GchBaseConsistency
 public import TopologyByExample.Cardinals.LargePowerSingularRecipes
 public import TopologyByExample.Forcing.Layer038
 

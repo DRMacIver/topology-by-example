@@ -197,14 +197,14 @@ theorem isClosed_isChainDown : IsClosed { f : T → Bool | IsChainDown f } := by
       (⋂ s : T, ⋂ t : T, { f : T → Bool | f s = true → f t = true → s ≤ t ∨ t ≤ s }) ∩
       (⋂ s : T, ⋂ t : T, { f : T → Bool | f t = true → s ≤ t → f s = true }) := by
     ext f
-    simp [IsChainDown]
+    simp only [IsChainDown, mem_ofPred_eq, mem_inter_iff, mem_iInter]
   rw [heq]
   refine (isClosed_iInter fun s ↦ isClosed_iInter fun t ↦ ?_).inter
     (isClosed_iInter fun s ↦ isClosed_iInter fun t ↦ ?_)
   · by_cases h : s ≤ t ∨ t ≤ s
     · have hset : { f : T → Bool | f s = true → f t = true → s ≤ t ∨ t ≤ s } = Set.univ := by
         ext f
-        simp [h]
+        simp only [h, implies_true, ofPred_true, mem_univ]
       rw [hset]
       exact isClosed_univ
     · have hset : { f : T → Bool | f s = true → f t = true → s ≤ t ∨ t ≤ s } =
@@ -234,7 +234,7 @@ theorem isClosed_isChainDown : IsClosed { f : T → Bool | IsChainDown f } := by
       exact (ho1.inter ho2).isClosed_compl
     · have hset : { f : T → Bool | f t = true → s ≤ t → f s = true } = Set.univ := by
         ext f
-        simp [h]
+        simp only [h, IsEmpty.forall_iff, implies_true, ofPred_true, mem_univ]
       rw [hset]
       exact isClosed_univ
 
@@ -261,7 +261,7 @@ def strictPrincipal (t : T) : Space := by
 /-- Evaluating `principal t` at `s`. -/
 theorem principal_apply (t s : T) : (principal t).val s = true ↔ s ≤ t := by
   classical
-  simp [principal]
+  simp only [principal, decide_eq_true_eq]
 
 /-- Evaluating `strictPrincipal t` at `s`. -/
 theorem strictPrincipal_apply (t s : T) : (strictPrincipal t).val s = true ↔ s ≤ t ∧ s ≠ t := by
@@ -286,7 +286,7 @@ private def cyl (x : Space) (S : Finset T) : Set Space :=
 private theorem isOpen_cyl (x : Space) (S : Finset T) : IsOpen (cyl x S) := by
   have heq : cyl x S = ⋂ t ∈ S, { y : Space | y.val t = x.val t } := by
     ext y
-    simp [cyl]
+    simp only [cyl, mem_ofPred_eq, mem_iInter]
   rw [heq]
   refine isOpen_biInter_finset fun t _ ↦ ?_
   have heval : Continuous (fun y : Space ↦ y.val t) :=
@@ -621,12 +621,12 @@ lemma edge_mem (t : T) (r : Set.Icc (0 : ℝ) 1) :
   · by_cases hs : s ≤ t
     · by_cases hu : u ≤ t
       · exact Or.inr (Or.inr (tree_comparable hs hu))
-      · right; left; simp [vertex, principal_apply, hu, ne_of_not_le hu]
-    · left; simp [vertex, principal_apply, hs, ne_of_not_le hs]
+      · right; left; simp only [ne_of_not_le hu, ↓reduceIte, vertex, principal_apply, hu]
+    · left; simp only [ne_of_not_le hs, ↓reduceIte, vertex, principal_apply, hs]
   · by_cases hu : u ≤ t
     · have hs := h.trans_le hu
-      simp [vertex, principal_apply, hs.le, hs.ne]
-    · simp [vertex, principal_apply, hu, ne_of_not_le hu]
+      simp only [vertex, principal_apply, hs.ne, ↓reduceIte, hs.le, or_true]
+    · simp only [ne_of_not_le hu, ↓reduceIte, vertex, principal_apply, hu, true_or]
 
 open Classical in
 /-- The edge between the two principal chains at a node. -/
@@ -637,14 +637,15 @@ theorem edge_cont (t : T) : Continuous (edge t) := by
   refine Continuous.subtype_mk (continuous_pi fun s ↦ ?_) _
   by_cases h : s = t
   · simpa [h] using (continuous_subtypeVal : Continuous (@Subtype.val ℝ (· ∈ Icc 0 1)))
-  · simp [h, continuous_const]
+  · simp only [h, ↓reduceIte, continuous_const]
 
 private abbrev I := Set.Icc (0 : ℝ) 1
 
-private theorem edge_self (t : T) (r : I) : (edge t r).val t = r.val := by simp [edge]
+private theorem edge_self (t : T) (r : I) : (edge t r).val t = r.val := by simp only [edge,
+    ↓reduceIte]
 
 private theorem edge_other {s t : T} (h : s ≠ t) (r : I) :
-    (edge t r).val s = (vertex (principal t)).val s := by simp [edge, h]
+    (edge t r).val s = (vertex (principal t)).val s := by simp only [edge, h, ↓reduceIte]
 
 private theorem edge_zero (t : T) : edge t 0 = vertex (strictPrincipal t) := by
   ext s
@@ -652,13 +653,13 @@ private theorem edge_zero (t : T) : edge t 0 = vertex (strictPrincipal t) := by
   · subst s
     simp [edge_self, vertex, strictPrincipal_apply]
   · rw [edge_other h]
-    simp [vertex, principal_eq_strictPrincipal_of_ne h]
+    simp only [vertex, principal_eq_strictPrincipal_of_ne h]
 
 private theorem edge_one (t : T) : edge t 1 = vertex (principal t) := by
   ext s
   by_cases h : s = t
   · subst s
-    simp [edge_self, vertex, principal_apply]
+    simp only [edge_self, Icc.coe_one, vertex, principal_apply, Std.le_refl, ↓reduceIte]
   · exact edge_other h _
 
 private def arc (t : T) : Set Tree := {x | x.val t ≠ 0 ∧ x.val t ≠ 1}
@@ -681,7 +682,7 @@ private theorem on_arc {x : Tree} {t : T} (h : x ∈ arc t) :
       by_contra hn
       have hts := (((x.property.2.1 s t).resolve_left hn).resolve_left h.1).resolve_left hs
       exact h.2 ((x.property.2.2 t s (lt_of_le_of_ne hts (Ne.symm he))).resolve_left hn)
-    simp [vertex, principal_apply, hs, hz]
+    simp only [hz, vertex, principal_apply, hs, ↓reduceIte]
 
 private def roundVertex (x : Tree) : Space := by
   classical
@@ -939,7 +940,8 @@ private theorem active_finite (O : Set S) (ho : IsOpen O)
     obtain ⟨F, u, hu, hsub⟩ := isOpen_pi_iff.mp hb x.val.val hxb
     let N := {y : S | ∀ i ∈ F, y.val.val i ∈ u i}
     have hn : N ∈ 𝓝 x := by
-      have heq : N = ⋂ i ∈ F, {y : S | y.val.val i ∈ u i} := by ext; simp [N]
+      have heq : N = ⋂ i ∈ F, {y : S | y.val.val i ∈ u i} := by ext; simp only [mem_ofPred_eq,
+          mem_iInter, N]
       rw [heq]
       exact (biInter_mem F.finite_toSet).mpr fun i hi ↦
         ((continuous_apply i).comp (continuous_subtypeVal.comp continuous_subtypeVal)).continuousAt
@@ -1013,18 +1015,19 @@ private theorem separates (x : Tree) :
       rcases v_cases b with hb | ⟨t, hb⟩ | ⟨p, hp⟩
       · refine ⟨{base}, finite_singleton _, ?_, fun u _ _ ↦ ⟨base, rfl, root_le u⟩⟩
         rintro _ rfl
-        simp [D, hb, blank]
+        simp only [hb, blank, Bool.false_eq_true, ofPred_false, mem_empty_iff_false,
+            not_false_eq_true, D]
       · refine ⟨{leftChild t, rightChild t}, (finite_singleton _).insert _, ?_, ?_⟩
         · rintro s (rfl | rfl)
           · simpa [D, hb, principal_apply] using (lt_leftChild t).not_ge
           · simpa [D, hb, principal_apply] using (lt_rightChild t).not_ge
         intro u hu h
-        have ht : t ∈ D := by simp [D, hb, principal_apply]
+        have ht : t ∈ D := by simp only [hb, principal_apply, mem_ofPred_eq, Std.le_refl, D]
         rcases lt_imp_left_or_right_le (lt_of_le_of_ne (h t ht) (by rintro rfl; exact hu ht))
           with hl | hr
         · exact ⟨_, Or.inl rfl, hl⟩
         · exact ⟨_, Or.inr rfl, hr⟩
-      · have hdp (t : T) : t ∈ D ↔ p.val t = true := by simp [D, hp, path]
+      · have hdp (t : T) : t ∈ D ↔ p.val t = true := by simp only [hp, path, mem_ofPred_eq, D]
         by_cases hu : ∃ u, ∀ t ∈ D, t ≤ u
         · obtain ⟨u, hu⟩ := hu
           obtain ⟨w, hw, hw', he, hle⟩ := exists_lub_of_upperBound (x := p)
@@ -1039,7 +1042,7 @@ private theorem separates (x : Tree) :
     have hval (t) : x.val t = if t ∈ D then 1 else 0 := by
       have hxb : x = vertex b := hx
       rw [hxb]
-      simp [vertex, D]
+      simp only [vertex, mem_ofPred_eq, D]
     refine ⟨D ∪ E, hd.union hf.countable, fun y h ↦ ?_⟩
     ext u
     by_cases hu : u ∈ D
@@ -1048,7 +1051,7 @@ private theorem separates (x : Tree) :
     by_contra hn
     have hub (t) (ht : t ∈ D) : t ≤ u := by
       have hty : y.val t = 1 := by rw [h t (.inl ht), hval, ite_eq_left ht]
-      have hne : y.val t ≠ 0 := by simp [hty]
+      have hne : y.val t ≠ 0 := by simp only [hty, ne_eq, one_ne_zero, not_false_eq_true]
       exact (((y.property.2.1 t u).resolve_left hne).resolve_left hn).resolve_right
         fun hle ↦ hu (b.property.2 _ _ ht hle)
     obtain ⟨s, hs, hsu⟩ := hcut u hu hub
@@ -1281,7 +1284,7 @@ private theorem tent_step (a : ℕ → ℕ) (j n : ℕ) :
   apply div_le_div_of_nonneg_right _ (by positivity)
   refine (abs_abs_sub_abs_le _ _).trans ?_
   rw [sub_sub_sub_cancel_right, Nat.cast_add, Nat.cast_one]
-  simp
+  simp only [sub_add_cancel_left, abs_neg, abs_one, Std.le_refl]
 
 private theorem no_increasing {a : ℕ → ℕ} (ha : StrictMono a) {x : Space}
     (ht : Tendsto (ray ∘ a) atTop (𝓝 x)) : False := by
@@ -1875,7 +1878,7 @@ theorem radial_of_expansion (he : CompactExpansion X) (hl : CountableSampleLimit
     exact mem_iUnion.mpr ⟨⟨a, ha⟩, subset_closure hy⟩
   have hinf : ℵ₀ < #s := lt_of_not_ge (fun hle ↦ hunc (le_aleph0_iff_set_countable.mp hle))
   let I := (#s).ord.ToType
-  have hi : #I = #s := by simp [I]
+  have hi : #I = #s := by simp only [mk_toType, card_ord, I]
   have : Nonempty I := Cardinal.mk_ne_zero_iff.mp (hi ▸ (aleph0_pos.trans hinf).ne')
   let e : I ≃ s := Classical.choice (Cardinal.eq.mp hi)
   have small (i : I) : #(Iic i) < #s := by

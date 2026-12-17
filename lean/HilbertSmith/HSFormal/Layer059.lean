@@ -98,14 +98,14 @@ attribute [reassoc (attr := simp)] p_idem
 
 @[reassoc (attr := simp)]
 lemma φ_comp_p : X.φ ≫ X.p = X.φ := by
-  rw [← X.φ_kar]; simp
+  rw [← X.φ_kar]; simp only [assoc, p_idem]
 
 @[reassoc (attr := simp)]
 lemma dualHom_p_comp_φ : dualHom J N X.p ≫ X.φ = X.φ := by
   conv_lhs => rw [← X.φ_kar]
   rw [← assoc, ← dualHom_comp, X.p_idem, X.φ_kar]
 
-lemma comm : dualHom J N X.p ≫ X.φ = X.φ ≫ X.p := by simp
+lemma comm : dualHom J N X.p ≫ X.φ = X.φ ≫ X.p := by simp only [dualHom_p_comp_φ, φ_comp_p]
 
 @[reassoc (attr := simp)]
 lemma star_p_f_comp_φ_f (k : ℤ) : J.star (X.p.f (N - k)) ≫ X.φ.f k = X.φ.f k := by
@@ -138,24 +138,24 @@ namespace BoundaryConstruction
 variable {J N} in
 lemma dualComplex_XIsoOfEq_hom (K : ChainComplex V ℤ) {a b : ℤ} (h : a = b) :
     ((dualComplex J N K).XIsoOfEq h).hom = (K.XIsoOfEq (by omega : N - a = N - b)).hom := by
-  subst h; simp
+  subst h; simp only [dualComplex_X, XIsoOfEq_rfl, Iso.refl_hom]
 
 variable {J} in
 @[simp]
 lemma star_XIsoOfEq_hom (K : ChainComplex V ℤ) {a b : ℤ} (h : a = b) :
     J.star (K.XIsoOfEq h).hom = (K.XIsoOfEq h.symm).hom := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, StrictInvolution.star_id]
 
 variable {J} in
 @[reassoc (attr := simp)]
 lemma XIsoOfEq_hom_star_d (K : ChainComplex V ℤ) {b b' : ℤ} (h : b = b') (a : ℤ) :
     (K.XIsoOfEq h).hom ≫ J.star (K.d a b') = J.star (K.d a b) := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 @[reassoc (attr := simp)]
 lemma XIsoOfEq_comp_f_comp_XIsoOfEq {K L : ChainComplex V ℤ} (f : K ⟶ L) {n n' : ℤ} (h : n = n')
     (h' : n' = n) : (K.XIsoOfEq h).hom ≫ f.f n' ≫ (L.XIsoOfEq h').hom = f.f n := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp]
 
 section ConeStar
 
@@ -178,20 +178,21 @@ lemma star_d_star_inlX (i j k : ℤ) (hij : (ComplexShape.down ℤ).Rel i j)
 lemma eqToHom_desusp_fstX {a b : ℤ} (h : a = b) (k : ℤ) (hk : (ComplexShape.down ℤ).Rel (b + 1) k) :
     eqToHom (congrArg (desusp (cone f)).X h) ≫ fstX f (b + 1) k hk =
       fstX f (a + 1) k (by simp at hk ⊢; omega) := by
-  subst h; simp
+  subst h; simp only [desusp_X, homotopyCofiber_X, eqToHom_refl, id_comp]
 
 @[reassoc (attr := simp)]
 lemma eqToHom_desusp_sndX {a b : ℤ} (h : a = b) :
     eqToHom (congrArg (desusp (cone f)).X h) ≫ sndX f (b + 1) =
       sndX f (a + 1) ≫ (B.XIsoOfEq (by rw [h])).hom := by
-  subst h; simp
+  subst h; simp only [desusp_X, homotopyCofiber_X, eqToHom_refl, id_comp, XIsoOfEq_rfl,
+      Iso.refl_hom, comp_id]
 
 @[reassoc (attr := simp)]
 lemma inlX_fstX_of_rel {a b c : ℤ} (h : (ComplexShape.down ℤ).Rel c a)
     (h' : (ComplexShape.down ℤ).Rel c b) :
     inlX f a c h ≫ fstX f c b h' = (A.XIsoOfEq (by simp at h h'; omega : a = b)).hom := by
   obtain rfl : b = a := by simp at h h'; omega
-  simp
+  simp only [inlX_fstX, XIsoOfEq_rfl, Iso.refl_hom]
 
 variable {B' D' : ChainComplex V ℤ} {j : A ⟶ B} {j' : D' ⟶ B'} {m : A ⟶ D'} {n : B ⟶ B'}
   (hmn : m ≫ j' = j ≫ n)
@@ -224,7 +225,7 @@ lemma isPoincare_comp_of_isIso {C : ChainComplex V ℤ} {p : C ⟶ C} (hp : p �
     rw [← cancel_epi φ, IsIso.hom_inv_id_assoc, ← reassoc_of% h, IsIso.hom_inv_id, comp_id]
   refine ⟨p ≫ inv φ ≫ dualHom J N p, by simp [reassoc_of% hp, hp'], ⟨Homotopy.ofEq ?_⟩,
     ⟨Homotopy.ofEq ?_⟩⟩
-  · simp [reassoc_of% h, hp]
+  · simp only [assoc, reassoc_of% h, hp, IsIso.inv_hom_id_assoc]
   · rw [assoc, reassoc_of% hp, reassoc_of% hi, IsIso.hom_inv_id_assoc, hp']
 
 namespace SymComplex
@@ -404,7 +405,7 @@ lemma bdJ_f (n : ℤ) :
     X.bdJ.f n = fstX X.φ (n + 1) n (down_rel_succ n) ≫ (dualHom J (N + 1) X.p).f n := rfl
 
 lemma bdJ_kar : X.bdP ≫ X.bdJ ≫ dualHom J (N + 1) X.p = X.bdJ := by
-  simp [bdJ, X.bdP_comp_coneFst_assoc]
+  simp only [bdJ, assoc, dualHom_p_idem, X.bdP_comp_coneFst_assoc]
 
 lemma bdJ_rel : dualHom J N X.bdJ ≫ X.bdφ ≫ X.bdJ = 0 := by
   rw [bdJ, bdφ, dualHom_comp]
@@ -452,7 +453,7 @@ lemma coneι_coneπ : X.coneι ≫ X.coneπ = 𝟙 X.C := by
   ext s; simp
 
 lemma bdP_comp_bdJ : X.bdP ≫ X.bdJ = X.bdJ ≫ dualHom J (N + 1) X.p := by
-  simp [bdJ, X.bdP_comp_coneFst_assoc]
+  simp only [bdJ, X.bdP_comp_coneFst_assoc, dualHom_p_idem, assoc]
 
 /-- The Kar idempotent `p_∂ ⊕ p^*` of `Cone(j)`. -/
 abbrev coneIdem : cone X.bdJ ⟶ cone X.bdJ := coneMap X.bdP (dualHom J (N + 1) X.p) X.bdP_comp_bdJ
@@ -489,19 +490,20 @@ def coneHomotopy : Homotopy X.coneIdem (X.coneIdem ≫ X.coneπ ≫ X.coneι) :=
 
 @[simp]
 lemma relTop_bdRel (r : ℤ) : relTop X.bdRel r = 0 := by
-  simp [relTop, bdRel, Homotopy.ofEq]
+  simp only [dualComplex_X, relTop, bdRel, Homotopy.ofEq, Pi.zero_apply, comp_zero]
 
 @[reassoc]
 lemma star_fstX_star_coneι (s k : ℤ) (h : (ComplexShape.down ℤ).Rel s k) :
     J.star (fstX X.bdJ s k h) ≫ J.star (X.coneι.f s) =
       J.star (inrX X.φ (k + 1)) ≫ (X.C.XIsoOfEq (by simp at h; omega : k + 1 = s)).hom := by
   obtain rfl : k = s - 1 := by simp at h; omega
-  simp [← J.star_comp]
-  simp [J.star_comp]
+  simp only [desusp_X, homotopyCofiber_X, coneι_f, ← J.star_comp, assoc, inlX_fstX, comp_id]
+  simp only [J.star_comp, star_XIsoOfEq_hom]
 
 @[reassoc]
 lemma star_sndX_star_coneι (s : ℤ) : J.star (sndX X.bdJ s) ≫ J.star (X.coneι.f s) = 0 := by
-  simp [← J.star_comp]
+  simp only [dualComplex_X, coneι_f, ← J.star_comp, assoc, inlX_sndX, comp_zero,
+      StrictInvolution.star_zero]
 
 /-- The relative duality map of the boundary pair is `(-1)^{N+1} (p ι)^*`. -/
 lemma relDuality_bdRel :
@@ -631,12 +633,14 @@ namespace BoundaryConstruction
 
 lemma supportedIn_map {C : ChainComplex V ℤ} {p : C ⟶ C} {lo hi : ℤ} (h : SupportedIn p lo hi) :
     SupportedIn (Φ.mapH p) lo hi :=
-  fun r hr ↦ by simp [h r hr]
+  fun r hr ↦ by simp only [Functor.mapHomologicalComplex_obj_X,
+      Functor.mapHomologicalComplex_map_f, h r hr, Functor.map_zero]
 
 @[simp]
 lemma map_XIsoOfEq_hom (K : ChainComplex V ℤ) {a b : ℤ} (h : a = b) :
     Φ.F.map (K.XIsoOfEq h).hom = ((Φ.mapC K).XIsoOfEq h).hom := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, CategoryTheory.Functor.map_id,
+      Functor.mapHomologicalComplex_obj_X]
 
 @[simp]
 lemma map_units_smul {A B : V} (u : ℤˣ) (f : A ⟶ B) :
@@ -747,7 +751,8 @@ lemma star_fstX_star_mapBdIsoX (s : ℤ) :
 lemma star_sndX_star_mapBdIsoX (s : ℤ) :
     J'.star (sndX (X.map Φ).φ (s + 1)) ≫ J'.star (X.mapBdIsoX Φ s).hom =
       Φ.F.map (J.star (sndX X.φ (s + 1))) := by
-  rw [← J'.star_comp, Φ.map_star]; congr 1; simp
+  rw [← J'.star_comp, Φ.map_star]; congr 1; simp only [Functor.mapHomologicalComplex_obj_X,
+      desusp_X, homotopyCofiber_X, map_C, mapBdIsoX_sndX]
 
 lemma mapBdIso_hom_comp_bdP :
     (X.mapBdIso Φ).hom ≫ (X.map Φ).bdP = Φ.mapH X.bdP ≫ (X.mapBdIso Φ).hom := by
@@ -965,8 +970,9 @@ variable (e) in
 @[reducible] def karCx (he : e ≫ e = e) : ChainComplex (Karoubi V) ℤ where
   X r := ⟨X.X r, e.f r, idem_f he r⟩
   d r r' := ⟨e.f r ≫ X.d r r', by simp [e.comm_assoc, he]⟩
-  shape r r' h := by ext; simp [X.shape r r' h]
-  d_comp_d' r r' r'' _ _ := by ext; simp [e.comm_assoc]
+  shape r r' h := by ext; simp only [X.shape r r' h, comp_zero, zero_def]
+  d_comp_d' r r' r'' _ _ := by ext; simp only [Hom.comm, Karoubi.comp_f, assoc, e.comm_assoc,
+      d_comp_d_assoc, zero_comp, zero_def]
 
 @[simp]
 lemma karCx_X_p (he : e ≫ e = e) (r : ℤ) : ((karCx e he).X r).p = e.f r := rfl
@@ -1032,7 +1038,7 @@ lemma karMap_ofKar (g : karCx e he ⟶ karCx e' he') :
 def karHomotopy' {f g : X ⟶ Y} (hf : e ≫ f ≫ e' = f) (hg : e ≫ g ≫ e' = g) (H : Homotopy f g) :
     Homotopy (karMap he he' f hf) (karMap he he' g hg) where
   hom i j := ⟨e.f i ≫ H.hom i j ≫ e'.f j, by simp [he, he']⟩
-  zero i j h := by ext; simp [H.zero i j h]
+  zero i j h := by ext; simp only [H.zero i j h, zero_comp, comp_zero, zero_def]
   comm i := by
     have h := H.comm i
     rw [dNext_eq _ (down_rel_pred i), prevD_eq _ (down_rel_succ i)] at h ⊢
@@ -1188,8 +1194,9 @@ lemma isKarEquiv_bidual {X : ChainComplex V ℤ} {e : X ⟶ X} (he : e ≫ e = e
       (bidual J N X).hom := by
   refine ⟨e ≫ (bidual J N X).inv, ?_, ⟨Homotopy.ofEq ?_⟩, ⟨Homotopy.ofEq ?_⟩⟩
   · rw [← cancel_mono (bidual J N X).hom]
-    simp [dualHom_dualHom_comp_bidual_hom, he]
-  · simp
+    simp only [assoc, dualHom_dualHom_comp_bidual_hom, Iso.inv_hom_id_assoc, he, Iso.inv_hom_id,
+        comp_id]
+  · simp only [assoc, Iso.inv_hom_id, comp_id]
   · rw [← assoc, ← dualHom_dualHom_comp_bidual_hom, assoc, Iso.hom_inv_id, comp_id]
 
 /-- The transpose of a Kar equivalence `φ : (C^{N-*}, e^*) ⟶ (D, e')` is a Kar equivalence

@@ -192,10 +192,10 @@ variable {K L : ChainComplex V ℤ}
 @[reassoc (attr := simp)]
 lemma XIsoOfEq_hom_comp_star_d (K : ChainComplex V ℤ) {b b' : ℤ} (h : b = b') (a : ℤ) :
     (K.XIsoOfEq h).hom ≫ J.star (K.d a b') = J.star (K.d a b) := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 lemma negOnePow_sub_one (r : ℤ) : (r - 1).negOnePow = -r.negOnePow := by
-  rw [Int.negOnePow_sub, Int.negOnePow_one]; simp
+  rw [Int.negOnePow_sub, Int.negOnePow_one]; simp only [mul_neg, mul_one]
 
 /-- `f^* d^* = d^* f^*` for a chain map `f`. -/
 @[reassoc]
@@ -206,7 +206,7 @@ lemma star_f_star_d (f : K ⟶ L) (a b : ℤ) :
 @[simp]
 lemma star_XIsoOfEq_hom' (K : ChainComplex V ℤ) {a b : ℤ} (h : a = b) :
     J.star (K.XIsoOfEq h).hom = (K.XIsoOfEq h.symm).hom := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, StrictInvolution.star_id]
 
 /-- Strict symmetry with general indices: `φ_a^* = ± φ_s` for `a + s = N`. -/
 lemma star_φ_f_eq {C : ChainComplex V ℤ} {φ : dualComplex J N C ⟶ C} (hφ : IsStrictSymm J N φ)
@@ -224,7 +224,7 @@ lemma star_φ_f_eq {C : ChainComplex V ℤ} {φ : dualComplex J N C ⟶ C} (hφ 
 @[reassoc]
 lemma XIsoOfEq_comp_f_comp_eqToHom (f : K ⟶ L) {n n' : ℤ} (h : n = n') (h' : L.X n' = L.X n) :
     (K.XIsoOfEq h).hom ≫ f.f n' ≫ eqToHom h' = f.f n := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, eqToHom_refl, comp_id, id_comp]
 
 end CastLemmas
 
@@ -311,7 +311,7 @@ lemma star_pD_comp_relTop (r : ℤ) :
 
 @[reassoc (attr := simp)]
 lemma relTop_comp_pD (r : ℤ) : relTop X.δφ r ≫ X.pD.f r = relTop X.δφ r := by
-  simp [relTop, X.δφ_hom_comp_pD]
+  simp only [relTop, assoc, X.δφ_hom_comp_pD]
 
 variable [HasBinaryBiproducts V]
 
@@ -655,11 +655,12 @@ variable [HasBinaryBiproducts V]
 @[simps]
 def coneZeroSnd (B D : ChainComplex V ℤ) : cone (0 : B ⟶ D) ⟶ D where
   f n := sndX (0 : B ⟶ D) n
-  comm' n n' h := by simp [d_sndX (0 : B ⟶ D) n n' h]
+  comm' n n' h := by simp only [homotopyCofiber_X, homotopyCofiber_d, d_sndX (0 : B ⟶ D) n n' h,
+      zero_f, comp_zero, zero_add]
 
 @[reassoc (attr := simp)]
 lemma inr_comp_coneZeroSnd (B D : ChainComplex V ℤ) : inr (0 : B ⟶ D) ≫ coneZeroSnd B D = 𝟙 D := by
-  ext n; simp
+  ext n; simp only [comp_f, homotopyCofiber_X, inr_f, coneZeroSnd_f, inrX_sndX, id_f]
 
 /-- For the cone of a zero map, the Kar idempotent `0 ⊕ p` factors through `D`. -/
 lemma coneMap_zero_eq {B D : ChainComplex V ℤ} (p : D ⟶ D) :
@@ -667,7 +668,8 @@ lemma coneMap_zero_eq {B D : ChainComplex V ℤ} (p : D ⟶ D) :
       coneZeroSnd B D ≫ p ≫ inr (0 : B ⟶ D) := by
   ext n
   rw [coneMap_f _ n (n - 1) (down_rel_pred n)]
-  simp
+  simp only [homotopyCofiber_X, zero_f, zero_comp, comp_zero, zero_add, comp_f, coneZeroSnd_f,
+      inr_f]
 
 /-- `inr : (D, p) ⟶ (Cone(0 : B ⟶ D), 0 ⊕ p)` is a Kar isomorphism. -/
 lemma isKarEquiv_inr_zero {B D : ChainComplex V ℤ} {p : D ⟶ D} (hp : p ≫ p = p) :
@@ -676,8 +678,8 @@ lemma isKarEquiv_inr_zero {B D : ChainComplex V ℤ} {p : D ⟶ D} (hp : p ≫ p
   rw [coneMap_zero_eq]
   have hp' : p ≫ p ≫ inr (0 : B ⟶ D) = p ≫ inr (0 : B ⟶ D) := by rw [reassoc_of% hp]
   refine ⟨coneZeroSnd B D ≫ p, by simp [hp], ⟨Homotopy.ofEq ?_⟩, ⟨Homotopy.ofEq ?_⟩⟩
-  · simp [hp']
-  · simp [hp]
+  · simp only [assoc, hp']
+  · simp only [assoc, inr_comp_coneZeroSnd_assoc, hp]
 
 variable {P : SymPoincare J N}
 
@@ -693,12 +695,13 @@ def cylinder (X : PairData P) : TriadOn X X where
   pE_idem := X.pD_idem
   support := X.support.mono le_rfl (by omega)
   i₀ := X.pD
-  i₀_kar := by simp
+  i₀_kar := by simp only [PairData.pD_idem]
   i₁ := X.pD
-  i₁_kar := by simp
+  i₁_kar := by simp only [PairData.pD_idem]
   comm := rfl
   δφ := Homotopy.ofEq (by ext r; simp [triadCycle_f])
-  δφ_kar r r' := by simp [Homotopy.ofEq]
+  δφ_kar r r' := by simp only [dualComplex_X, dualHom_f, Homotopy.ofEq, Pi.zero_apply, zero_comp,
+      comp_zero]
   symm := by
     rw [IsSymmHomotopy, transposeHomotopy_hom]
     funext r r'
@@ -729,12 +732,13 @@ boundary is the pair `(∂₀₁C ⟶ ∂₀C)` (the input shape of the relative
 def zero (P : SymPoincare J N) : PairData P where
   D := P.C
   pD := 0
-  pD_idem := by simp
+  pD_idem := by simp only [comp_zero]
   support _ _ := rfl
   j := 0
-  j_kar := by simp
+  j_kar := by simp only [comp_zero]
   δφ := Homotopy.ofEq (by simp)
-  δφ_kar r r' := by simp [Homotopy.ofEq]
+  δφ_kar r r' := by simp only [dualComplex_X, dualHom_zero, zero_f, Homotopy.ofEq, Pi.zero_apply,
+      comp_zero]
   symm := by
     rw [IsSymmHomotopy, transposeHomotopy_hom]
     funext r r'
@@ -743,7 +747,7 @@ def zero (P : SymPoincare J N) : PairData P where
 omit [HasBinaryBiproducts V] in
 @[simp]
 lemma relTop_zero_δφ (r : ℤ) : relTop (zero P).δφ r = 0 := by
-  simp [relTop, Homotopy.ofEq]
+  simp only [zero_D, relTop, zero_j, zero_δφ, Homotopy.ofEq, Pi.zero_apply, comp_zero]
 
 /-- The empty face on a boundary with `p = 0` is a Poincaré pair. -/
 lemma zero_isPoincare (hP : P.p = 0) : (zero P).IsPoincare := by
@@ -788,8 +792,8 @@ def ofRel (pE : E ⟶ E) (hpE : pE ≫ pE = pE) (hs : SupportedIn pE 0 (N + 1 + 
   i₀ := i
   i₀_kar := hi_kar
   i₁ := 0
-  i₁_kar := by simp
-  comm := by simp [hi]
+  i₁_kar := by simp only [PairData.zero_D, PairData.zero_pD, zero_comp, comp_zero]
+  comm := by simp only [hi, PairData.zero_D, PairData.zero_j, comp_zero]
   δφ :=
     { hom := H
       zero := H_shape
@@ -833,7 +837,7 @@ omit [HasBinaryBiproducts V] in
 lemma star_φ_f_XIsoOfEq {M : ℤ} {C : ChainComplex V ℤ} (φ : dualComplex J M C ⟶ C) {a a' : ℤ}
     (h : a = a') (h' : M - a = M - a') :
     J.star (φ.f a) ≫ (C.XIsoOfEq h').hom = (C.XIsoOfEq h).hom ≫ J.star (φ.f a') := by
-  subst h; simp
+  subst h; simp only [dualComplex_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp]
 
 omit [HasBinaryBiproducts V] in
 lemma closedHom_symm (Q : SymPoincare J (N + 1)) :
@@ -864,7 +868,7 @@ def ofClosed (Q : SymPoincare J (N + 1)) : PairData (SymPoincare.zero (J := J) (
   pD_idem := Q.p_idem
   support := Q.support
   j := 0
-  j_kar := by simp
+  j_kar := by simp only [SymPoincare.zero_p, zero_comp, comp_zero]
   δφ :=
     { hom := closedHom Q
       zero i k h := closedHom_eq_zero Q i k (by simp only [ComplexShape.down_Rel] at h; omega)
@@ -881,7 +885,7 @@ def ofClosed (Q : SymPoincare J (N + 1)) : PairData (SymPoincare.zero (J := J) (
     by_cases h : r + 1 = k
     · simp only [closedHom_eq Q r k h, dualHom_f, assoc, star_f_XIsoOfEq_assoc]
       rw [← assoc (J.star _), ← dualHom_f, ← comp_f, Q.dualHom_p_comp_φ, ← comp_f, Q.φ_comp_p]
-    · simp [closedHom_eq_zero Q r k h]
+    · simp only [dualComplex_X, dualHom_f, closedHom_eq_zero Q r k h, zero_comp, comp_zero]
   symm := by
     rw [IsSymmHomotopy, transposeHomotopy_hom]
     exact closedHom_symm Q
@@ -892,7 +896,7 @@ lemma relTop_ofClosed (Q : SymPoincare J (N + 1)) (r : ℤ) :
     relTop (ofClosed Q).δφ r = Q.φ.f r := by
   change (Q.C.XIsoOfEq (by omega : N + 1 - r = N - (r - 1))).hom ≫ closedHom Q (r - 1) r = _
   rw [closedHom_eq Q (r - 1) r (by omega)]
-  simp
+  simp only [XIsoOfEq_hom_comp_XIsoOfEq_hom_assoc, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 lemma relDuality_ofClosed (Q : SymPoincare J (N + 1)) :
     relDuality (ofClosed Q).δφ = dualHom J (N + 1) (inr (0 : Q.C ⟶ Q.C)) ≫ Q.φ := by
@@ -929,8 +933,9 @@ def ofPair (Y : SymPair J (N + 1)) :
   i₀ := Y.j
   i₀_kar := Y.j_kar
   i₁ := 0
-  i₁_kar := by simp
-  comm := by simp
+  i₁_kar := by simp only [PairData.zero_D, PairData.zero_pD, zero_comp, comp_zero]
+  comm := by simp only [PairData.ofClosed_D, PairData.ofClosed_j, zero_comp, PairData.zero_D,
+      PairData.zero_j, comp_zero]
   δφ := homotopyCongr Y.δφ (by ext r; simp [triadCycle_f]) rfl
   δφ_kar := Y.δφ_kar
   symm := Y.symm
@@ -1054,7 +1059,8 @@ lemma lift_poincare : IsKarEquiv (dualHom (subInv J U) (N + 1)
     simp only [α, Iso.symm_inv, Iso.symm_hom, Iso.trans_hom, Iso.trans_inv, dualIso_hom,
       dualIso_inv, asIso_hom, asIso_inv, assoc]
     have key {P Q R R' : ChainComplex V ℤ} (m : P ≅ Q) (f : Q ⟶ R) (g₁ : R ⟶ R') (g₂ : R' ⟶ Q) :
-        f ≫ g₁ ≫ g₂ = m.inv ≫ ((m.hom ≫ f) ≫ g₁ ≫ g₂ ≫ m.inv) ≫ m.hom := by simp
+        f ≫ g₁ ≫ g₂ = m.inv ≫ ((m.hom ≫ f) ≫ g₁ ≫ g₂ ≫ m.inv) ≫ m.hom := by simp only [assoc,
+            Iso.inv_hom_id, comp_id, Iso.inv_hom_id_assoc]
     exact key _ _ _ _
   · rfl
   · apply heq_of_eq

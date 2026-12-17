@@ -8,6 +8,7 @@ module
 import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 public import Mathlib.Analysis.Real.OfDigits
 import Mathlib.Data.Fintype.Order
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
 import Mathlib.Topology.Algebra.SeparationQuotient.Basic
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2

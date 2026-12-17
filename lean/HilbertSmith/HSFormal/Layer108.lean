@@ -260,13 +260,13 @@ def neg : RawSym J N where
   p := P.p
   p_idem := P.p_idem
   φ := -P.φ
-  φ_kar := by simp [P.φ_kar]
+  φ_kar := by simp only [neg_comp, comp_neg, P.φ_kar]
   symm := P.symm.neg
   poincare := P.poincare.neg
 
 @[reassoc (attr := simp)]
 lemma φ_comp_p : P.φ ≫ P.p = P.φ := by
-  rw [← P.φ_kar]; simp
+  rw [← P.φ_kar]; simp only [assoc, p_idem]
 
 @[reassoc (attr := simp)]
 lemma dualHom_p_comp_φ : dualHom J N P.p ≫ P.φ = P.φ := by
@@ -358,7 +358,8 @@ def topHom : dualComplex J (N + 1) X.D ⟶ X.D where
 @[simps]
 def coneSnd : cone X.j ⟶ X.D where
   f i := sndX X.j i
-  comm' i i' h := by simp [d_sndX X.j i i' h, X.j_f_eq_zero hZ]
+  comm' i i' h := by simp only [homotopyCofiber_X, homotopyCofiber_d, d_sndX X.j i i' h,
+      X.j_f_eq_zero hZ, comp_zero, zero_add]
 
 /-- With vanishing boundary, `inr : D ⟶ Cone(j)` is an isomorphism. -/
 @[simps]
@@ -369,8 +370,8 @@ def coneIso : cone X.j ≅ X.D where
     ext i
     have h : fstX X.j i (i - 1) (by simp) = 0 := (hZ _).eq_of_tgt _ _
     rw [comp_f, id_f, cone.id_X X.j i (i - 1) (by simp), h]
-    simp
-  inv_hom_id := by ext; simp
+    simp only [homotopyCofiber_X, coneSnd_f, inr_f, zero_comp, zero_add]
+  inv_hom_id := by ext; simp only [comp_f, homotopyCofiber_X, inr_f, coneSnd_f, inrX_sndX, id_f]
 
 lemma relDuality_eq_of_isZero : relDuality X.δφ = dualHom J (N + 1) (inr X.j) ≫ X.topHom hZ := by
   ext r
@@ -379,7 +380,7 @@ lemma relDuality_eq_of_isZero : relDuality X.δφ = dualHom J (N + 1) (inr X.j) 
 lemma inr_comp_coneIdem_comp_coneSnd :
     inr X.j ≫ coneMap P.p X.pD (comm_of_kar P.p_idem X.pD_idem X.j_kar) ≫ X.coneSnd hZ =
       X.pD := by
-  ext; simp
+  ext; simp only [comp_f, homotopyCofiber_X, inr_f, coneSnd_f, coneMap_f_sndX, inrX_sndX_assoc]
 
 omit hZ in
 lemma dualHom_pD_comp_δφ_hom (r r' : ℤ) :
@@ -435,8 +436,8 @@ lemma zcone_fstX_inlX (n k : ℤ) (h : (ComplexShape.down ℤ).Rel n k) :
       𝟙 _ := by
   have h0 : sndX (0 : K ⟶ HomologicalComplex.zero) n = 0 := (isZero_zero V).eq_of_tgt _ _
   apply ext_to_X _ n k h
-  · simp
-  · simp [h0]
+  · simp only [assoc, inlX_fstX, comp_id, id_comp]
+  · simp only [h0, comp_zero]
 
 /-- `K ≅ Σ⁻¹ Cone(K ⟶ 0)`, `x ↦ (x, 0)`. -/
 @[simps]
@@ -447,8 +448,9 @@ def zconeIso : K ≅ desusp (zcone K) where
         obtain rfl : r = r' + 1 := by simp at h; omega
         simp [inlX_d _ (r' + 1 + 1) (r' + 1) r' (down_rel_succ _) (down_rel_succ _)] }
   inv := coneFst (0 : K ⟶ HomologicalComplex.zero)
-  hom_inv_id := by ext; simp [coneFst]
-  inv_hom_id := by ext n; simp [coneFst]
+  hom_inv_id := by ext; simp only [coneFst, comp_f, desusp_X, homotopyCofiber_X, inlX_fstX, id_f]
+  inv_hom_id := by ext n; simp only [desusp_X, homotopyCofiber_X, coneFst, comp_f, zcone_fstX_inlX,
+      id_f]
 
 variable (J : StrictInvolution V) (M : ℤ)
 
@@ -479,7 +481,7 @@ def zconeDualIso : dualComplex J (M + 1) (zcone K) ≅ dualComplex J M K :=
         assoc, cone.star_fstX_inlX' _ (by simp; omega : (ComplexShape.down ℤ).Rel
           (M + 1 - r') (M + 1 - (r' + 1))) (down_rel_sub M r'), smul_neg, star_d_XIsoOfEq]
       rw [Int.negOnePow_succ]
-      simp
+      simp only [mul_neg, neg_mul, Int.units_mul_self, neg_neg, one_smul, Units.neg_smul]
     · exact (isZero_zero V).eq_of_src _ _
 
 @[simp]

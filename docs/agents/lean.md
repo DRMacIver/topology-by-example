@@ -52,11 +52,7 @@ After the build the job checks these inputs against the compiled declarations.
 When only the Counterexamples test's inputs change (`content/`,
 `data/`, `notes/open-problems-survey/`, the Python package outside `site/`, the exporter,
 `pyproject.toml`, `uv.lock`), the job restores main's build of the base commit and runs that test
-without compiling or linting. Theory discovery is not run in CI. Otherwise the job's steps are skipped and the required check still passes. Before
-restoring, a pull request waits up to 30 minutes for main's build of the base commit when a Checks run
-on main for that commit is still running its Lean job (a merge just before the PR's push would
-otherwise force a rebuild of everything it changed), then restores that commit's entry, or failing
-that the newest. Main needs no wait: its runs are serialized, so the parent's build is already saved.
+without compiling or linting. Theory discovery is not run in CI. Otherwise the job's steps are skipped and the required check still passes. On the warm path, a pull request immediately restores main's cached build of the base commit if present, or failing that the newest matching cache on main, without waiting for an in-flight main run.
 
 The cache prefix depends on the toolchain, manifest and lakefile. A run re-elaborates and
 kernel-checks every changed module, and a dependent
