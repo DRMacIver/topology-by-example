@@ -1,0 +1,74 @@
+id: TBE-J-00016
+slug: analytic-embedding-cp-sigma-compact
+title: "$\\sigma$-Compactness of $X$ When $C_p(X)$ Embeds into an Analytic Space"
+short_title: "Sigma-compactness when $C_p(X)$ embeds in an analytic space"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 solution"
+open_problems:
+  - TBE-OP-0306
+  - TBE-OP-0158
+  - TBE-OP-1097
+spaces:
+  - baire-space
+lean_declarations:
+  - TopologyByExample.OpenProblems.AnalyticHost.sigmaCompact_of_analytic_host
+  - TopologyByExample.OpenProblems.AnalyticHost.no_cp_irrationals_host
+  - TopologyByExample.OpenProblems.AnalyticHost.no_iterated_cp_irrationals_host
+  - TopologyByExample.OpenProblems.AnalyticHost.resolution
+  - TopologyByExample.OpenProblems.AnalyticHost.sigma_image
+  - TopologyByExample.OpenProblems.AnalyticHost.sigma_of_resolution
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that if $X$ is a Tychonoff space whose pointwise
+  function space $C_p(X)$ embeds topologically into an analytic Tychonoff space
+  (a continuous image of the Baire space $\mathbb{N}^{\mathbb{N}}$), then $X$ is
+  $\sigma$-compact. This answers in the affirmative Open Problem 4.1.1 of
+  Tkachuk's *A $C_p$-Theory Problem Book*, Vol. 2 (2014), attributed to
+  Arhangel'skii and Calbrix, and simultaneously yields negative answers to Open
+  Problems 4.1.2 and 4.1.3: neither $C_p(\mathbb{N}^{\mathbb{N}})$ nor the
+  iterated function space $C_p(C_p(\mathbb{N}^{\mathbb{N}}))$ embeds into any
+  analytic Tychonoff space. Without assuming that $C_p(X)$ is itself analytic or
+  that evaluation functionals extend to the ambient space, we combine host-level
+  separation functions, a countable family of continuous cutoffs on $X$, and a
+  simultaneous oscillation lemma to construct a monotone pointwise-bounding
+  resolution $B : \mathbb{N}^{\mathbb{N}} \to \mathbb{N}^X$ cofinal for all
+  continuous real-valued functions on $X$. Such a resolution forces every
+  continuous image of $X$ in a second-countable metrizable space to be
+  $\sigma$-compact via a cofinal monotone closed-family $G_\delta$ criterion.
+  Finally, a countable diagonal argument over a tree of compact subsets in
+  $\mathbb{R}^{\mathbb{N}}$ lifts $\sigma$-compactness from these metrizable
+  images back to $X$.
+novelty_note: >-
+  This settles Open Problems 4.1.1 (TBE-OP-0306), 4.1.2 (TBE-OP-0158), and
+  4.1.3 (TBE-OP-1097) of V. V. Tkachuk, *A $C_p$-Theory Problem Book: Special
+  Features of Function Spaces*, Vol. 2 (Springer, 2014, p. 540), attributed to
+  A. V. Arhangel'skii and J. Calbrix. Classical theorems of Christensen (1974)
+  and Calbrix (1985) establish that if $C_p(X)$ is itself analytic then $X$ is
+  $\sigma$-compact, and Arhangel'skii and Calbrix (1999) characterized
+  $\sigma$-compactness of a cosmic space $X$ via subspaces of $\mathbb{R}^X$
+  containing $C_p(X)$. The second and third stages of the present proof—deducing
+  $\sigma$-compactness of metrizable images from a monotone pointwise-bounding
+  resolution and lifting $\sigma$-compactness back to $X$—follow the circle of
+  ideas of Okunev (1993, Theorem 1.5) and Ferrando, Kąkol, and Śliwa (2021,
+  Theorems 13 and 15); the key new step is constructing the resolution directly
+  from an arbitrary topological embedding of $C_p(X)$ into an analytic Tychonoff
+  host, without requiring the host to sit inside $\mathbb{R}^X$ or evaluation
+  functionals to extend. Literature searches through 2026 (including work of
+  Christensen, Talagrand, Calbrix, Okunev, Arhangel'skii–Calbrix, Dobrowolski–
+  Marciszewski, Tkachuk, and Ferrando–Kąkol–Śliwa) located no prior published
+  resolution of Open Problems 4.1.1–4.1.3; as always, no priority claim is made
+  beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00016-v1.0.0.pdf"

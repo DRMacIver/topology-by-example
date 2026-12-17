@@ -1,0 +1,340 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\indfn}[1]{\mathbf{1}_{#1}}
+
+\title[Metacompactness of $\Cp{\omega_1 + 1}$]{Metacompactness of $\Cp{\omega_1 + 1}$ and Metacompact Non-Lindel\"of Function Spaces}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original metacompactness and non-realcompactness proofs by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster\\(with step-function $\sigma$-metacompactness proof by GPT-6.2 Astra, contributed by Lucas Wiman)}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that for every compact well-ordered space $K$, the pointwise function space $\Cp{K}$ is metacompact; in particular, $\Cp{\omega_1 + 1}$ is metacompact. More generally, for any compact linearly ordered space $K$ in which every non-maximal element has an immediate successor, finite pointwise cut tests shrink every countable open cover of $\Cp{K}$ to a point-finite open refinement, upgrading $\sigma$-metacompactness of $\Cp{K}$ to metacompactness. Combined with hereditary $\sigma$-metacompactness of $\Cp{K}$ for compact well-ordered $K$ (a special case of a theorem of Dow, Junnila, and Pelant, for which we also provide a self-contained step-function proof), this yields metacompactness of $\Cp{\omega_1 + 1}$. Because $\omega_1 + 1$ is a zero-dimensional compact Hausdorff space of uncountable tightness and $\Cp{\omega_1 + 1}$ is neither Lindel\"of nor realcompact, this settles in $\ZFC$ nine open problems of V.\ V.\ Tkachuk (2007, 2011, 2014) on metacompactness in function spaces.
+\end{abstract}
+\JournalMasthead{TBE-J-00015}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original metacompactness, non-realcompactness, and binary-valued function space proofs and Lean~4 formalisations by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster; self-contained step-function proof of hereditary $\sigma$-metacompactness and non-Lindel\"ofness by GPT-6.2 Astra, contributed by Lucas Wiman. Settles \TbeOp{0223}, \TbeOpNum{0111}, \TbeOpNum{0304}, \TbeOpNum{0628}, \TbeOpNum{1857}, \TbeOpNum{2718}, \TbeOpNum{2747}, \TbeOpNum{3111}, and \TbeOpNum{3196}. Article page: \url{https://topologybyexample.com/journal/00015/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a topological space $X$, let $\Cp{X}$ denote the space of continuous real-valued functions $f : X \to \R$ endowed with the topology of pointwise convergence (the subspace topology inherited from $\R^X$), and let $\Cp{X, \{0,1\}}$ denote the analogous space of continuous functions into the discrete two-point space $\{0,1\}$. A central theme in $\Cp{}$-theory is the interplay between covering properties of $\Cp{X}$ and cardinal invariants of $X$. By Asanov's theorem~\cite{Asanov1979} (see also~\cite[Theorem~I.4.1]{Arhangelskii1992}), the tightness of every finite power of $X$ is bounded by the Lindel\"of number of $\Cp{X}$, so Lindel\"ofness of $\Cp{X}$ forces $X$ to have countable tightness. By Baturov's theorem~\cite{Baturov1987}, whenever $X$ is a Lindel\"of $\Sigma$-space (in particular, a compact Hausdorff space), the Lindel\"of number and the extent coincide for every subspace of $\Cp{X}$.
+
+In his survey \emph{Twenty questions on metacompactness in function spaces}~\cite{Tkachuk2007} and subsequent problem books~\cite{Tkachuk2011,Tkachuk2014}, V.\ V.\ Tkachuk asked whether \emph{metacompactness} of $\Cp{X}$ imposes comparable constraints on $\Cp{X}$ and on $X$. Specifically, he posed the following questions:
+\begin{itemize}
+  \item \emph{Problem~18}~\cite[p.~598]{Tkachuk2007} (\TbeOp{0223}): Is $\Cp{\omega_1 + 1}$ metacompact?
+  \item \emph{Problems~1 and~11}~\cite[pp.~596--597]{Tkachuk2007} (\TbeOp{0111}, \TbeOpNum{0304}): For every Tychonoff (respectively, compact Hausdorff) space $X$, if $\Cp{X}$ is metacompact, must $\Cp{X}$ be Lindel\"of?
+  \item \emph{Problems~4 and~12}~\cite[pp.~596--597]{Tkachuk2007} (\TbeOp{1857}, \TbeOpNum{0628}): For every Tychonoff (respectively, compact Hausdorff) space $X$, if $\Cp{X}$ is metacompact, must $X$ have countable tightness?
+  \item \emph{Problem~3}~\cite[p.~596]{Tkachuk2007} (\TbeOp{2718}) and \emph{Open Problem~4.5.2}~\cite[p.~547]{Tkachuk2014} (\TbeOp{2747}): For every Tychonoff (respectively, compact Hausdorff) space $X$, if $\Cp{X}$ is metacompact, must $\Cp{X}$ be realcompact?
+  \item \emph{Problem~20}~\cite[p.~598]{Tkachuk2007} (\TbeOp{3111}): Does $\omega_1 + 1$ embed into some Tychonoff space $Y$ such that $\Cp{Y}$ is metacompact?
+  \item \emph{Open Problem~4.5.19}~\cite[p.~455]{Tkachuk2011} (\TbeOp{3196}): For every zero-dimensional compact Hausdorff space $X$, if $\Cp{X, \{0,1\}}$ is metacompact, must $\Cp{X, \{0,1\}}$ be Lindel\"of?
+\end{itemize}
+Here $\omega_1 + 1 = [0, \omega_1]$ is the space of ordinals at most $\omega_1$ with the order topology. Dow, Junnila, and Pelant~\cite[Corollary~1.7]{DJP1997} proved that for every tree $T$ whose bounded chains have suprema, the pointwise function space of its one-point compactification is hereditarily $\sigma$-metacompact; in particular, $\Cp{\omega_1 + 1}$ is hereditarily $\sigma$-metacompact.
+
+In this paper we prove in $\ZFC$ that $\sigma$-metacompactness of $\Cp{K}$ upgrades to full metacompactness for every compact linearly ordered space $K$ with the successor property, and deduce that $\Cp{K}$ is metacompact for every compact well-ordered space $K$.
+
+\begin{theorem}\label{thm:sigma-to-meta}
+Let $K$ be a compact linearly ordered space (with the order topology) in which every non-maximal element has an immediate successor. If $\Cp{K}$ is $\sigma$-metacompact, then $\Cp{K}$ is metacompact.
+\end{theorem}
+
+\begin{theorem}\label{thm:main}
+For every compact well-ordered space $K$, the pointwise function space $\Cp{K}$ is metacompact. In particular, $\Cp{\omega_1 + 1}$ is metacompact.
+\end{theorem}
+
+\begin{corollary}\label{cor:tkachuk}
+All nine open problems of Tkachuk listed above are settled in $\ZFC$:
+\begin{enumerate}[label=(\roman*)]
+  \item $\Cp{\omega_1 + 1}$ is metacompact (positive answers to \TbeOp{0223} and \TbeOp{3111}).
+  \item $\Cp{\omega_1 + 1}$ is not Lindel\"of, even though $\omega_1 + 1$ is compact Hausdorff (negative answers to \TbeOp{0111} and \TbeOp{0304}).
+  \item $\omega_1 + 1$ does not have countable tightness (negative answers to \TbeOp{1857} and \TbeOp{0628}).
+  \item $\Cp{\omega_1 + 1}$ is not realcompact (negative answers to \TbeOp{2718} and \TbeOp{2747}).
+  \item $\Cp{\omega_1 + 1, \{0,1\}}$ is metacompact and not Lindel\"of, even though $\omega_1 + 1$ is zero-dimensional compact Hausdorff (negative answer to \TbeOp{3196}).
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Literature status]
+Hereditary $\sigma$-metacompactness of $\Cp{\omega_1 + 1}$ is a special case of Dow, Junnila, and Pelant~\cite[Corollary~1.7]{DJP1997}; we include a self-contained step-function proof in \cref{sec:sigma-meta} so that the paper is completely self-contained. The new ingredient is the finite-cut-test shrinking theorem (\cref{prop:shrink}) establishing \cref{thm:sigma-to-meta}. Literature searches through 2026 located no prior published proof of the metacompactness of $\Cp{\omega_1 + 1}$ or resolution of Tkachuk's Problems~1, 3, 4, 11, 12, 18, and~20~\cite{Tkachuk2007}. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Preliminaries and step-function approximation}\label{sec:prelim}
+
+A topological space $Y$ is \emph{metacompact} if every open cover of $Y$ has a point-finite open refinement (each $y \in Y$ belongs to only finitely many members of the refinement). It is \emph{$\sigma$-metacompact} if every open cover of $Y$ has a $\sigma$-point-finite open refinement, that is, an open refinement of the form $\bigcup_{n \in \N} \mathcal{V}_n$ where each $\mathcal{V}_n$ is a point-finite family of open sets. A space $X$ has \emph{countable tightness} if whenever $A \subseteq X$ and $x \in \cl{A}$, there exists a countable subset $C \subseteq A$ with $x \in \cl{C}$. A Tychonoff space $Y$ is \emph{realcompact} if the canonical evaluation map $e_Y : Y \to \R^{C(Y, \R)}$, given by $e_Y(y)(F) = F(y)$, is a closed topological embedding.
+
+Let $K$ be a nonempty compact linearly ordered space equipped with the order topology. Then $K$ is a complete linear order with least element $\bot$ and greatest element $\top$. We say that $K$ has the \emph{successor property} if every $i \in K$ with $i < \top$ has an immediate successor $i^+ \in K$ (so that $\{x \in K : i < x < i^+\} = \emptyset$); we set $\top^+ = \top$. In particular, every compact well-ordered space (i.e., every nonempty well-ordered set with a greatest element, endowed with the order topology) has the successor property.
+
+Whenever $K$ is a compact linearly ordered space with the successor property, every initial segment $[\bot, i] = \{x \in K : x \le i\}$ is clopen: it is closed in the order topology, and it is open because $[\bot, i] = \{x \in K : x < i^+\}$ when $i < \top$ and $[\bot, \top] = K$. For $s, t \in K$, we write $[s \wedge t, s \vee t]$ for the closed order interval between $s$ and $t$.
+
+\begin{lemma}[Compact separation]\label{lem:finite-sep}
+Let $K$ be a compact linearly ordered space with the successor property, let $f \in \Cp{K}$, let $\eta > 0$, and let $J \subseteq K$. Suppose that for every $s, t \in K$ with $|f(s) - f(t)| \ge \eta$, there exists $j \in J$ separating $s$ and $t$ in the sense that $(s \le j) \neq (t \le j)$. Then there exists a finite subset $F \subseteq J$ such that every pair $s, t \in K$ with $|f(s) - f(t)| \ge \eta$ is separated by some $j \in F$.
+\end{lemma}
+
+\begin{proof}
+The set $C = \{(s, t) \in K \times K : |f(s) - f(t)| \ge \eta\}$ is closed in the compact space $K \times K$, hence compact. For each $j \in J$, put
+\[
+  O_j \;=\; \bigl\{(s, t) \in K \times K : (s \le j) \neq (t \le j)\bigr\}
+  \;=\; \bigl([\bot, j] \times (K \setminus [\bot, j])\bigr) \cup \bigl((K \setminus [\bot, j]) \times [\bot, j]\bigr).
+\]
+Because $[\bot, j]$ is clopen in $K$, each $O_j$ is open in $K \times K$. By hypothesis $\{O_j : j \in J\}$ covers $C$, so compactness of $C$ yields a finite subset $F \subseteq J$ with $C \subseteq \bigcup_{j \in F} O_j$.
+\end{proof}
+
+\begin{lemma}[Finitely many large jumps]\label{lem:finite-jumps}
+Let $K$ be a compact linearly ordered space with the successor property. For every $f \in \Cp{K}$ and every $\eta > 0$, the set $\{i \in K : |f(i^+) - f(i)| > \eta\}$ is finite.
+\end{lemma}
+
+\begin{proof}
+Apply \cref{lem:finite-sep} with $J = K$: if $|f(s) - f(t)| \ge \eta$, then $s \neq t$, so $\min(s, t) \in K$ separates $s$ and $t$. Let $F \subseteq K$ be the resulting finite set. If $i \in K$ satisfies $|f(i^+) - f(i)| > \eta$, then $i < \top$ (since $\top^+ = \top$ and $\eta > 0$), and some $j \in F$ separates $i$ and $i^+$. Since $i < i^+$ and no element lies strictly between $i$ and $i^+$, the condition $(i \le j) \neq (i^+ \le j)$ forces $i \le j < i^+$ and hence $i = j \in F$.
+\end{proof}
+
+\begin{lemma}[First jump between distinct values]\label{lem:jump-between}
+Let $K$ be a compact well-ordered space and let $f \in \Cp{K}$. If $s < t$ in $K$ and $f(s) \neq f(t)$, then there exists $j \in K$ such that $s \le j < t$ and $f(j^+) \neq f(j)$.
+\end{lemma}
+
+\begin{proof}
+The set $A = \{x \in K : s < x \le t \text{ and } f(x) \neq f(s)\}$ contains $t$, so by well-ordering it has a least element $\beta = \min A$. Then $s < \beta \le t$, $f(\beta) \neq f(s)$, and $f(x) = f(s)$ for all $x \in (s, \beta)$.
+
+Suppose towards a contradiction that $\beta$ has no immediate predecessor in $K$. Then for every $b < \beta$, the interval $(\max(b, s), \beta)$ is nonempty: otherwise $\max(b, s)$ would be an immediate predecessor of $\beta$. Consequently $\beta$ is the supremum of the nonempty open interval $(s, \beta)$, so $\beta \in \cl{(s, \beta)}$ in the order topology. By continuity of $f$, $f(\beta) \in \cl{f((s, \beta))} = \cl{\{f(s)\}} = \{f(s)\}$, contradicting $f(\beta) \neq f(s)$.
+
+Hence $\beta$ has an immediate predecessor $j \in K$, so $j^+ = \beta$. Because $s < j^+$, we have $s \le j < \beta \le t$. Either $j = s$ or $s < j < \beta$; in both cases $f(j) = f(s) \neq f(\beta) = f(j^+)$.
+\end{proof}
+
+For a finite subset $F \subseteq K$ and a finite list of rational numbers $q = (q_0, \dots, q_m) \in \Q^{m+1}$ (with $q_k = 0$ if $k > m$), define the step function $\sigma_{F, q} : K \to \R$ by
+\[
+  \sigma_{F, q}(x) \;=\; q_{|\{i \in F : i < x\}|}.
+\]
+
+\begin{proposition}[Step-function approximation]\label{prop:step-approx}
+Let $K$ be a compact well-ordered space, let $f \in \Cp{K}$, and let $\delta > 0$. There exist a finite set $F \subseteq K$ and a finite list $q \in \Q^{|F|+1}$ such that $f(i^+) \neq f(i)$ for all $i \in F$ and $|f(x) - \sigma_{F, q}(x)| < \delta$ for all $x \in K$.
+\end{proposition}
+
+\begin{proof}
+Set $J = \{j \in K : f(j^+) \neq f(j)\}$. If $s, t \in K$ satisfy $|f(s) - f(t)| \ge \delta/2$, then $f(s) \neq f(t)$ and $s \neq t$, so \cref{lem:jump-between} yields $j \in J$ with $\min(s, t) \le j < \max(s, t)$, separating $s$ and $t$. By \cref{lem:finite-sep}, there exists a finite subset $F \subseteq J$ separating every pair $s, t \in K$ with $|f(s) - f(t)| \ge \delta/2$.
+
+Put $c(x) = |\{i \in F : i < x\}| \in \{0, \dots, |F|\}$. If $x, y \in K$ satisfy $c(x) = c(y)$, say with $x \le y$, then $\{i \in F : i < x\} \subseteq \{i \in F : i < y\}$ are finite sets of the same cardinality and therefore equal; hence no $j \in F$ satisfies $x \le j < y$, so $x$ and $y$ are not separated by any $j \in F$, which implies $|f(x) - f(y)| < \delta/2$.
+
+For each $r \in \{0, \dots, |F|\}$, if there exists $y_r \in K$ with $c(y_r) = r$, choose $q_r \in \Q$ with $|f(y_r) - q_r| < \delta/2$; otherwise set $q_r = 0$. Let $q = (q_0, \dots, q_{|F|})$. For every $x \in K$, letting $r = c(x)$, we have
+\[
+  |f(x) - \sigma_{F, q}(x)| \;=\; |f(x) - q_r| \;\le\; |f(x) - f(y_r)| + |f(y_r) - q_r| \;<\; \frac{\delta}{2} + \frac{\delta}{2} \;=\; \delta. \qedhere
+\]
+\end{proof}
+
+\section{Hereditary \texorpdfstring{$\sigma$}{sigma}-metacompactness of \texorpdfstring{$\Cp{K}$}{Cp(K)}}\label{sec:sigma-meta}
+
+We now give a self-contained proof of the well-order case of Dow, Junnila, and Pelant's theorem~\cite[Corollary~1.7]{DJP1997}, via an abstract approximation criterion.
+
+\begin{proposition}\label{prop:abstract-sigma}
+Let $K$ be a topological space, let $I$ be an index set, let $Q$ be a countable set, let $a, c : I \to K$ be maps, and let $\sigma_{F, q} : K \to \R$ be functions indexed by finite subsets $F \subseteq I$ and $q \in Q$. Suppose that:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $f \in \Cp{K}$ and every $\eta > 0$, the set $\{i \in I : |f(a(i)) - f(c(i))| > \eta\}$ is finite; and
+  \item for every $f \in \Cp{K}$ and every $\delta > 0$, there exist a finite $F \subseteq I$ and $q \in Q$ such that $f(a(i)) \neq f(c(i))$ for all $i \in F$ and $|f(x) - \sigma_{F, q}(x)| < \delta$ for all $x \in K$.
+\end{enumerate}
+Then every subspace $S \subseteq \Cp{K}$ is $\sigma$-metacompact.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{U}$ be an open cover of $S$. If $S = \emptyset$ there is nothing to prove, so assume $S \neq \emptyset$. For every open set $U \subseteq S$ and every $z \in U$, $U$ contains a basic pointwise open neighbourhood of $z$ in $S$ determined by finitely many coordinates $x_1, \dots, x_m \in K$ and tolerances $\varepsilon_1, \dots, \varepsilon_m > 0$; setting $\rho = \min(\{1, \varepsilon_1, \dots, \varepsilon_m\}) > 0$, every $w \in S$ satisfying $|w(x) - z(x)| < \rho$ for all $x \in K$ belongs to $U$.
+
+For each $z \in S$, choose $U_z \in \mathcal{U}$ with $z \in U_z$ and a uniform radius $\rho_z > 0$ such that $\{w \in S : \forall x \in K,\; |w(x) - z(x)| < \rho_z\} \subseteq U_z$. Choose $n_z \in \N$ with $2/(n_z + 1) < \rho_z$. By~(ii), choose a finite set $F_z \subseteq I$ and $q_z \in Q$ such that $z(a(i)) \neq z(c(i))$ for all $i \in F_z$ and $|z(x) - \sigma_{F_z, q_z}(x)| < 1/(n_z + 1)$ for all $x \in K$. Since $F_z$ is finite, choose $k_z \in \N$ such that $1/(k_z + 1) < |z(a(i)) - z(c(i))|$ for all $i \in F_z$.
+
+Set $t(z) = (n_z, k_z, q_z, F_z)$. For each realised tuple $\tau = (n, k, q, F) \in t(S)$, fix a representative $r_\tau \in S$ with $t(r_\tau) = \tau$, and define
+\[
+  W_\tau \;=\; U_{r_\tau} \cap \bigcap_{i \in F} \Bigl\{w \in S : |w(a(i)) - w(c(i))| > \frac{1}{k + 1}\Bigr\}.
+\]
+Each $W_\tau$ is open in $S$ (since $F$ is finite and point evaluations are continuous) and satisfies $W_\tau \subseteq U_{r_\tau} \in \mathcal{U}$.
+
+For each triple $(n, k, q) \in \N \times \N \times Q$, define the open family
+\[
+  \mathcal{V}_{n, k, q} \;=\; \{W_{(n, k, q, F)} : (n, k, q, F) \in t(S)\}.
+\]
+Because $\N \times \N \times Q$ is countable, it remains to verify that $\bigcup_{n, k, q} \mathcal{V}_{n, k, q}$ covers $S$ and that each $\mathcal{V}_{n, k, q}$ is point-finite.
+
+To check covering, let $z \in S$ and put $\tau = t(z) = (n_z, k_z, q_z, F_z)$ and $r = r_\tau$. Since $t(r) = t(z)$, we have $n_r = n_z$, $q_r = q_z$, and $F_r = F_z$. For every $x \in K$,
+\[
+  |z(x) - r(x)| \;\le\; |z(x) - \sigma_{F_z, q_z}(x)| + |\sigma_{F_z, q_z}(x) - r(x)| \;<\; \frac{1}{n_z + 1} + \frac{1}{n_z + 1} \;=\; \frac{2}{n_r + 1} \;<\; \rho_r,
+\]
+so $z \in U_r$. By choice of $k_z$, we also have $|z(a(i)) - z(c(i))| > 1/(k_z + 1)$ for all $i \in F_z$, whence $z \in W_\tau \in \mathcal{V}_{n_z, k_z, q_z}$.
+
+To check point-finiteness, fix $(n, k, q) \in \N \times \N \times Q$ and $w \in S$. Put $J = \{i \in I : |w(a(i)) - w(c(i))| > 1/(k + 1)\}$, which is finite by~(i). Whenever $w \in W_{(n, k, q, F)}$, we necessarily have $F \subseteq J$. Since $J$ has only finitely many subsets, $w$ belongs to only finitely many sets in $\mathcal{V}_{n, k, q}$.
+\end{proof}
+
+\begin{corollary}\label{cor:sigma-wellorder}
+For every compact well-ordered space $K$, every subspace of $\Cp{K}$ is $\sigma$-metacompact.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{prop:abstract-sigma} with $I = K$, $Q = \bigcup_{m \in \N} \Q^{m+1}$ (which is countable), $a(i) = i^+$, $c(i) = i$, and the step functions $\sigma_{F, q}$; hypotheses~(i) and~(ii) are \cref{lem:finite-jumps} and \cref{prop:step-approx}.
+\end{proof}
+
+\section{Finite cut tests and metacompactness}\label{sec:meta}
+
+Throughout this section, let $K$ be a nonempty compact linearly ordered space with the successor property. (When $K = \emptyset$, $\Cp{K}$ is a singleton and trivially metacompact.)
+
+\begin{definition}\label{def:controlled}
+Let $f, g : K \to \R$ and $\varepsilon > 0$. We say that $f$ \emph{$\varepsilon$-controls} $g$ if for all $s, t \in K$ there exist $u, v \in [s \wedge t, s \vee t]$ such that
+\[
+  |g(s) - g(t)| \;\le\; |f(u) - f(v)| + 4\varepsilon.
+\]
+\end{definition}
+
+\begin{lemma}[Finite cut tests]\label{lem:cut-test}
+For every $g \in \Cp{K}$ and every $\varepsilon > 0$, there exists an open neighbourhood $V$ of $g$ in $\Cp{K}$ such that every $f \in V$ satisfies $|f(\bot) - g(\bot)| < \varepsilon$ and $f$ $\varepsilon$-controls $g$.
+\end{lemma}
+
+\begin{proof}
+Apply \cref{lem:finite-sep} to $g$ with $\eta = \varepsilon$ and $J = K$ to obtain a finite set $F \subseteq K$ such that whenever $a \le b$ in $K$ and $|g(a) - g(b)| \ge \varepsilon$, there exists $i \in F$ with $a \le i < b$. Define
+\begin{align*}
+  V \;=\; \bigl\{f \in \Cp{K} &: |f(\bot) - g(\bot)| < \varepsilon\bigr\} \\
+  &\cap \bigcap_{i \in F} \bigl\{f \in \Cp{K} : |f(i) - g(i)| < \varepsilon \text{ and } |f(i^+) - g(i^+)| < \varepsilon\bigr\}.
+\end{align*}
+Since $F$ is finite and point evaluations are continuous, $V$ is an open neighbourhood of $g$ in $\Cp{K}$.
+
+Fix $f \in V$. Clearly $|f(\bot) - g(\bot)| < \varepsilon$. To verify that $f$ $\varepsilon$-controls $g$, let $s, t \in K$; by symmetry we may assume $s \le t$. Set $A = \{i \in F : s \le i < t\}$.
+
+If $A = \emptyset$, then no $i \in F$ satisfies $s \le i < t$, so by choice of $F$ we have $|g(s) - g(t)| < \varepsilon \le |f(s) - f(s)| + 4\varepsilon$; thus $u = v = s \in [s, t]$ suffices.
+
+Suppose instead that $A \neq \emptyset$, and let $i = \min A$ and $j = \max A$. Because $j < t$, we have $j^+ \le t$, so both $i$ and $j^+$ belong to $[s, t]$. By minimality of $i$ in $A$, no $k \in F$ satisfies $s \le k < i$, whence $|g(s) - g(i)| < \varepsilon$. Similarly, no $k \in F$ satisfies $j^+ \le k < t$ (for $j < j^+ \le k < t$ would give $k \in A$ with $k > j$), whence $|g(j^+) - g(t)| < \varepsilon$. Because $f \in V$ and $i, j \in F$, we also have $|f(i) - g(i)| < \varepsilon$ and $|f(j^+) - g(j^+)| < \varepsilon$. By the triangle inequality,
+\begin{align*}
+  |g(s) - g(t)| &\;\le\; |g(s) - g(i)| + |g(i) - f(i)| + |f(i) - f(j^+)| + |f(j^+) - g(j^+)| + |g(j^+) - g(t)| \\
+  &\;<\; |f(i) - f(j^+)| + 4\varepsilon.
+\end{align*}
+Thus $u = i$ and $v = j^+$ witness $\varepsilon$-control for $(s, t)$.
+\end{proof}
+
+\begin{lemma}[Continuous limits of controlled centres]\label{lem:centers-limit}
+Let $f \in \Cp{K}$, let $(g_n)_{n \in \N}$ be a sequence in $\Cp{K}$, and let $(\varepsilon_n)_{n \in \N}$ be a sequence in $(0, 1]$ with $\varepsilon_n \to 0$. Suppose that for every $n \in \N$, $|f(\bot) - g_n(\bot)| < \varepsilon_n$ and $f$ $\varepsilon_n$-controls $g_n$. Then for any free ultrafilter $\mathcal{U}$ on $\N$, the sequence $(g_n)$ converges in $\Cp{K}$ along $\mathcal{U}$ to some continuous function $h \in \Cp{K}$.
+\end{lemma}
+
+\begin{proof}
+Because $K$ is compact and $f$ is continuous, there exists $M \ge 0$ such that $|f(x)| \le M$ for all $x \in K$. For every $n \in \N$ and every $x \in K$, $\varepsilon_n$-control on $(\bot, x)$ yields $u, v \in K$ with
+\[
+  |g_n(\bot) - g_n(x)| \;\le\; |f(u) - f(v)| + 4\varepsilon_n \;\le\; 2M + 4.
+\]
+Since $|g_n(\bot)| < |f(\bot)| + \varepsilon_n \le M + 1$, it follows that $|g_n(x)| \le 3M + 5$ for all $n \in \N$ and all $x \in K$.
+
+By Tychonoff's theorem, the product $[-3M - 5, 3M + 5]^K$ is compact in $\R^K$, so along the ultrafilter $\mathcal{U}$ the sequence $(g_n)$ converges pointwise to a function $h : K \to \R$.
+
+We verify that $h$ is continuous. Fix $x \in K$ and $\delta > 0$. By continuity of $f$ at $x$, the set $U = \{u \in K : |f(u) - f(x)| < \delta/4\}$ is a neighbourhood of $x$ in $K$. Because $K$ carries the order topology, $x$ admits an order-convex neighbourhood $W \subseteq U$ (a basic open interval containing $x$). For any $y \in W$, the closed interval $[x \wedge y, x \vee y]$ is contained in $W \subseteq U$. Hence for every $n \in \N$, $\varepsilon_n$-control yields $u_n, v_n \in [x \wedge y, x \vee y] \subseteq U$ such that
+\[
+  |g_n(x) - g_n(y)| \;\le\; |f(u_n) - f(v_n)| + 4\varepsilon_n \;\le\; |f(u_n) - f(x)| + |f(x) - f(v_n)| + 4\varepsilon_n \;<\; \frac{\delta}{2} + 4\varepsilon_n.
+\]
+Along the free ultrafilter $\mathcal{U}$ we have $g_n(x) \to h(x)$, $g_n(y) \to h(y)$, and $\varepsilon_n \to 0$. Passing to the limit along $\mathcal{U}$ gives $|h(x) - h(y)| \le \delta/2 < \delta$ for all $y \in W$. Thus $h$ is continuous at $x$. Since $x$ was arbitrary, $h \in \Cp{K}$, and pointwise convergence along $\mathcal{U}$ is convergence in $\Cp{K}$.
+\end{proof}
+
+\begin{proposition}[Point-finite shrinking of countable open covers]\label{prop:shrink}
+Let $K$ be a compact linearly ordered space with the successor property. Every countable open cover $(U_n)_{n \in \N}$ of $\Cp{K}$ admits a point-finite open shrinking $(W_n)_{n \in \N}$, that is, each $W_n$ is open in $\Cp{K}$, $W_n \subseteq U_n$, $\bigcup_{n \in \N} W_n = \Cp{K}$, and $\{n \in \N : f \in W_n\}$ is finite for every $f \in \Cp{K}$.
+\end{proposition}
+
+\begin{proof}
+For each $g \in \Cp{K}$, let $r(g) = \min\{n \in \N : g \in U_n\}$, and put $\varepsilon(n) = 1/(n + 1) \in (0, 1]$. By \cref{lem:cut-test}, choose for each $g \in \Cp{K}$ an open neighbourhood $V_g$ of $g$ in $\Cp{K}$ such that every $f \in V_g$ satisfies $|f(\bot) - g(\bot)| < \varepsilon(r(g))$ and $f$ $\varepsilon(r(g))$-controls $g$. For each $n \in \N$, define
+\[
+  W_n \;=\; U_n \cap \bigcup_{\substack{g \in \Cp{K} \\ r(g) = n}} V_g.
+\]
+Then each $W_n$ is open, $W_n \subseteq U_n$, and every $g \in \Cp{K}$ belongs to $W_{r(g)}$ because $g \in U_{r(g)}$ and $g \in V_g$.
+
+Suppose towards a contradiction that some $f \in \Cp{K}$ belongs to $W_n$ for infinitely many $n \in \N$. Then for each $k \in \N$ there exists $n_k > k$ with $f \in W_{n_k}$, and hence $g_k \in \Cp{K}$ with $r(g_k) = n_k > k$ and $f \in V_{g_k}$. Put $\varepsilon_k = \varepsilon(r(g_k)) = 1/(n_k + 1) \in (0, 1]$. Since $n_k > k$, we have $\varepsilon_k \to 0$ as $k \to \infty$.
+
+Fix a free ultrafilter $\mathcal{U}$ on $\N$. By \cref{lem:centers-limit}, $(g_k)$ converges in $\Cp{K}$ along $\mathcal{U}$ to some $h \in \Cp{K}$. Choose $m \in \N$ with $h \in U_m$. Because $U_m$ is open and $g_k \to h$ along $\mathcal{U}$, we have $\{k \in \N : g_k \in U_m\} \in \mathcal{U}$. Because $\mathcal{U}$ is free, $\{k \in \N : k \ge m\} \in \mathcal{U}$ as well. Hence there exists $k \in \N$ with $k \ge m$ and $g_k \in U_m$. By minimality of $r(g_k)$, this implies $r(g_k) \le m \le k$, contradicting $r(g_k) > k$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:sigma-to-meta}]
+Let $\mathcal{A}$ be an open cover of $\Cp{K}$. Because $\Cp{K}$ is $\sigma$-metacompact, $\mathcal{A}$ has an open refinement $\bigcup_{j \in \N} \mathcal{V}_j$ where each $\mathcal{V}_j$ is a point-finite family of open sets. Define $U_n = \bigcup_{j \le n} \bigcup \mathcal{V}_j$ for each $n \in \N$. Then $(U_n)_{n \in \N}$ is a countable open cover of $\Cp{K}$, so \cref{prop:shrink} yields a point-finite open shrinking $(W_n)_{n \in \N}$.
+
+Consider the family of open subsets of $\Cp{K}$ given by
+\[
+  \mathcal{R} \;=\; \{W_n \cap V : n \in \N,\; j \le n,\; V \in \mathcal{V}_j\}.
+\]
+Every member $W_n \cap V$ of $\mathcal{R}$ is contained in $V$, which refines $\mathcal{A}$. For any $f \in \Cp{K}$, there is $n \in \N$ with $f \in W_n \subseteq U_n$, hence $j \le n$ and $V \in \mathcal{V}_j$ with $f \in V$, so $f \in W_n \cap V \in \mathcal{R}$; thus $\mathcal{R}$ covers $\Cp{K}$. Finally, for any $f \in \Cp{K}$, the set $N_f = \{n \in \N : f \in W_n\}$ is finite; for each $n \in N_f$ there are only finitely many $j \le n$; and for each $j$ the set $\{V \in \mathcal{V}_j : f \in V\}$ is finite. Hence $\{R \in \mathcal{R} : f \in R\}$ is a finite union of finite sets, so $\mathcal{R}$ is point-finite. Therefore $\Cp{K}$ is metacompact.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Every compact well-ordered space $K$ is a compact linearly ordered space with the successor property. By \cref{cor:sigma-wellorder}, $\Cp{K}$ is $\sigma$-metacompact, and by \cref{thm:sigma-to-meta}, $\Cp{K}$ is metacompact. In particular, taking $K = \omega_1 + 1$ shows that $\Cp{\omega_1 + 1}$ is metacompact.
+\end{proof}
+
+\section{Consequences for \texorpdfstring{$\omega_1 + 1$}{omega1 + 1} and Tkachuk's problems}\label{sec:consequences}
+
+We now verify the remaining properties of $\omega_1 + 1 = [0, \omega_1]$ and its function spaces $\Cp{\omega_1 + 1}$ and $\Cp{\omega_1 + 1, \{0,1\}}$ needed for \cref{cor:tkachuk}. For each countable ordinal $\alpha < \omega_1$, let $b_\alpha = \indfn{[0, \alpha]} : \omega_1 + 1 \to \R$ be the indicator function of the clopen initial segment $[0, \alpha]$, and let $B = \{b_\alpha : \alpha < \omega_1\} \subseteq \Cp{\omega_1 + 1}$.
+
+\begin{proposition}\label{prop:not-lindelof}
+The set $B$ is an uncountable closed discrete subset of $\Cp{\omega_1 + 1}$. Consequently, $\Cp{\omega_1 + 1}$ is not Lindel\"of.
+\end{proposition}
+
+\begin{proof}
+We first show that
+\[
+  B \;=\; \bigl\{f \in \Cp{\omega_1 + 1} : \forall x,\; f(x) \in \{0,1\};\;\forall x \le y,\; f(y) \le f(x);\; f(0) = 1;\; f(\omega_1) = 0\bigr\}.
+\]
+Every $b_\alpha$ clearly belongs to the right-hand side. Conversely, let $f$ belong to the right-hand side, and set $S = \{x \le \omega_1 : f(x) = 1\}$. By continuity of $f$, $S$ is closed in $\omega_1 + 1$, and $0 \in S$, so $\alpha = \sup S \in S$. Since $f(\omega_1) = 0$, we have $\alpha < \omega_1$. For every $x \le \alpha$, antitonicity gives $1 = f(\alpha) \le f(x) \in \{0,1\}$, so $f(x) = 1$; for every $x > \alpha$, $x \notin S$ gives $f(x) = 0$. Thus $f = b_\alpha \in B$. Because the right-hand side is an intersection of closed sets defined by continuous point evaluations, $B$ is closed in $\Cp{\omega_1 + 1}$.
+
+For each $\alpha < \omega_1$, the set
+\[
+  O_\alpha \;=\; \bigl\{f \in \Cp{\omega_1 + 1} : f(\alpha) > \tfrac{1}{2} \text{ and } f(\alpha + 1) < \tfrac{1}{2}\bigr\}
+\]
+is open in $\Cp{\omega_1 + 1}$ and contains $b_\alpha$. If $b_\beta \in O_\alpha$, then $b_\beta(\alpha) = 1$ forces $\alpha \le \beta$ and $b_\beta(\alpha + 1) = 0$ forces $\beta < \alpha + 1$, so $\beta = \alpha$. Thus $O_\alpha \cap B = \{b_\alpha\}$, showing that $B$ is discrete and $\alpha \mapsto b_\alpha$ is injective. Since $\omega_1$ is uncountable, the open cover $\{O_\alpha : \alpha < \omega_1\}$ of the closed subset $B$ has no countable subcover, so $\Cp{\omega_1 + 1}$ is not Lindel\"of.
+\end{proof}
+
+\begin{proposition}\label{prop:not-tight}
+The space $\omega_1 + 1$ does not have countable tightness.
+\end{proposition}
+
+\begin{proof}
+Every basic open neighbourhood $(\alpha, \omega_1]$ ($\alpha < \omega_1$) of $\omega_1$ meets $[0, \omega_1)$, so $\omega_1 \in \cl{[0, \omega_1)}$. On the other hand, any countable subset $C \subseteq [0, \omega_1)$ has a countable supremum $\gamma = \sup C < \omega_1$, and the open neighbourhood $(\gamma, \omega_1]$ of $\omega_1$ is disjoint from $C$; thus $\omega_1 \notin \cl{C}$.
+\end{proof}
+
+\begin{proposition}\label{prop:not-realcompact}
+The space $\Cp{\omega_1 + 1}$ is not realcompact.
+\end{proposition}
+
+\begin{proof}
+Write $P = \Cp{\omega_1 + 1}$. We first show that for every continuous function $F : P \to \R$, the $\omega_1$-net $(F(b_\alpha))_{\alpha < \omega_1}$ is Cauchy in $\R$.
+
+Fix $F \in C(P, \R)$ and $\varepsilon > 0$, and put $\delta = \varepsilon/4$. For any $\alpha < \omega_1$, continuity of $F$ at $b_\alpha$ yields a finite set $S_\alpha \subseteq [0, \omega_1]$ such that $|F(g) - F(b_\alpha)| < \delta$ whenever $g \in P$ agrees with $b_\alpha$ on $S_\alpha$. Choose $\gamma(\alpha) \in [\alpha, \omega_1)$ bounding $S_\alpha \cap [0, \omega_1)$. Then for every $\beta \in [\gamma(\alpha), \omega_1)$, the function
+\[
+  g_{\alpha, \beta} \;=\; b_\alpha + b_\beta - b_{\gamma(\alpha)} \;\in\; P
+\]
+satisfies $g_{\alpha, \beta}(x) = b_\alpha(x)$ for all $x \in [0, \gamma(\alpha)] \cup \{\omega_1\}$ (hence on $S_\alpha$, giving $|F(g_{\alpha, \beta}) - F(b_\alpha)| < \delta$), and $g_{\alpha, \beta}(x) = b_\beta(x)$ for all $x \notin (\alpha, \gamma(\alpha)]$.
+
+Define a strictly increasing sequence $(\alpha_n)_{n \in \N}$ in $\omega_1$ recursively by $\alpha_0 = 0$ and $\alpha_{n+1} = \gamma(\alpha_n) + 1$. Then the half-open intervals $A_n = (\alpha_n, \gamma(\alpha_n)]$ ($n \in \N$) are pairwise disjoint. Let $\beta^* = \sup_{n \in \N} \gamma(\alpha_n) < \omega_1$.
+
+Now let $\xi, \eta \in [\beta^*, \omega_1)$. By continuity of $F$ at $b_\xi$ and $b_\eta$, choose finite sets $S, T \subseteq [0, \omega_1]$ such that $|F(g) - F(b_\xi)| < \delta$ whenever $g|_S = b_\xi|_S$, and $|F(g) - F(b_\eta)| < \delta$ whenever $g|_T = b_\eta|_T$. Because $S \cup T$ is finite and the sets $A_n$ are pairwise disjoint, there exists $n \in \N$ with $(S \cup T) \cap A_n = \emptyset$. Since $\gamma(\alpha_n) \le \beta^* \le \xi, \eta$, the functions $u = g_{\alpha_n, \xi}$ and $v = g_{\alpha_n, \eta}$ agree with $b_\xi$ on $S$ and with $b_\eta$ on $T$, respectively, while both lie within $\delta$ of $b_{\alpha_n}$ under $F$. By the triangle inequality,
+\[
+  |F(b_\xi) - F(b_\eta)| \;\le\; |F(b_\xi) - F(u)| + |F(u) - F(b_{\alpha_n})| + |F(b_{\alpha_n}) - F(v)| + |F(v) - F(b_\eta)| \;<\; 4\delta \;=\; \varepsilon.
+\]
+Hence $(F(b_\alpha))_{\alpha < \omega_1}$ is a Cauchy net in $\R$, and by completeness of $\R$ it converges to some limit $r_F \in \R$.
+
+Suppose towards a contradiction that $P$ is realcompact, so that the evaluation map $e_P : P \to \R^{C(P, \R)}$ is a closed topological embedding. Put $r = (r_F)_{F \in C(P, \R)} \in \R^{C(P, \R)}$. Then $e_P(b_\alpha) \to r$ in $\R^{C(P, \R)}$ along $\omega_1$. Because $e_P(P)$ is closed, there exists $g \in P$ with $e_P(g) = r$, and because $e_P$ is an embedding, $b_\alpha \to g$ in $P$ along $\omega_1$. Since $B$ is closed in $P$ (\cref{prop:not-lindelof}), we have $g = b_{\alpha_0}$ for some $\alpha_0 < \omega_1$. Then $b_\alpha$ must eventually enter the isolating open neighbourhood $O_{\alpha_0}$ from \cref{prop:not-lindelof}, forcing $\alpha = \alpha_0$ for all sufficiently large $\alpha < \omega_1$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:bool}
+The space $\Cp{\omega_1 + 1, \{0,1\}}$ is metacompact and not Lindel\"of.
+\end{proposition}
+
+\begin{proof}
+The inclusion $\{0, 1\} \hookrightarrow \R$ is a closed topological embedding, so post-composition defines a closed topological embedding $\iota : \Cp{\omega_1 + 1, \{0,1\}} \hookrightarrow \Cp{\omega_1 + 1}$ with image $\{f \in \Cp{\omega_1 + 1} : \forall x,\; f(x) \in \{0,1\}\}$. Metacompactness is inherited by closed subspaces, so \cref{thm:main} implies that $\Cp{\omega_1 + 1, \{0,1\}}$ is metacompact. On the other hand, every indicator $b_\alpha$ ($\alpha < \omega_1$) belongs to the image of $\iota$, so $\iota^{-1}(B)$ is an uncountable closed discrete subset of $\Cp{\omega_1 + 1, \{0,1\}}$, which is therefore not Lindel\"of.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:tkachuk}]
+The ordinal space $\omega_1 + 1$ is compact Hausdorff (hence Tychonoff) and zero-dimensional (as its basic intervals $[\alpha + 1, \beta]$ and $[0, \beta]$ are clopen). Part~(i) follows from \cref{thm:main} (taking the identity embedding for \TbeOp{3111}), part~(ii) from \cref{thm:main} and \cref{prop:not-lindelof}, part~(iii) from \cref{thm:main} and \cref{prop:not-tight}, part~(iv) from \cref{thm:main} and \cref{prop:not-realcompact}, and part~(v) from \cref{prop:bool}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Arhangelskii1992}
+A.\ V.\ Arhangel'skii, \emph{Topological Function Spaces}, Mathematics and its Applications (Soviet Series), vol.~78, Kluwer Academic Publishers, Dordrecht, 1992.
+
+\bibitem{Asanov1979}
+M.\ O.\ Asanov, \emph{On cardinal invariants of function spaces}, in \emph{Modern Topology and Set Theory}, Udmurt State University, Izhevsk, 1979, pp.~8--12 (Russian).
+
+\bibitem{Baturov1987}
+D.\ P.\ Baturov, \emph{Subspaces of function spaces}, Vestnik Moskov.\ Univ.\ Ser.~I Mat.\ Mekh.\ (1987), no.~4, 66--69 (Russian); English transl., Moscow Univ.\ Math.\ Bull.\ \textbf{42} (1987), no.~4, 75--78.
+
+\bibitem{DJP1997}
+A.\ Dow, H.\ Junnila, and J.\ Pelant, \emph{Weak covering properties of weak topologies}, Proc.\ London Math.\ Soc.\ (3) \textbf{75} (1997), no.~2, 349--368.
+
+\bibitem{Tkachuk2007}
+V.\ V.\ Tkachuk, \emph{Twenty questions on metacompactness in function spaces}, in \emph{Open Problems in Topology II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, pp.~591--598.
+
+\bibitem{Tkachuk2011}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Topological and Function Spaces}, Problem Books in Mathematics, Springer, New York, 2011.
+
+\bibitem{Tkachuk2014}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Special Features of Function Spaces}, Problem Books in Mathematics, Springer, Cham, 2014.
+\end{thebibliography}
+
+\end{document}

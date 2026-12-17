@@ -1,0 +1,336 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Torus}{\mathbb{T}}
+\newcommand{\Cube}{[0,1]^{\N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\End}{\operatorname{End}}
+
+\title[Dimension Coincidence for $\sigma$-Compact Groups]{Coincidence of $\dim$, $\ind$, and $\Ind$ for $\sigma$-Compact Topological Groups}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that the three classical dimension functions coincide for every $\sigma$-compact Hausdorff topological group $G$: for every integer $n \ge 0$, the inequalities $\dim(\beta G) \le n$, $\dim G \le n$, $\ind G \le n$, and $\Ind G \le n$ are pairwise equivalent, and hence $\dim G = \ind G = \Ind G$. In particular, the same coincidence holds for every Hausdorff $k_\omega$-topological group. Since every $\sigma$-compact Hausdorff space is regular and Lindel\"of (hence normal), classical comparisons reduce the theorem to proving $\Ind G \le \dim G$. Adapting the product-of-continua obstruction of Banakh and Zdomskyy, we show that any finite-dimensional Hausdorff topological group $G$ contains a closed $G_\delta$ subgroup $N$ with no nondegenerate continua, using a self-contained proof that every nontrivial compact connected Hausdorff group contains a nonconstant continuous path. Because $G \times G$ is Lindel\"of, countably many continuous functions into $\I$ separate distinct cosets of $N$, yielding a continuous map $p : G \to \Cube$ that collapses no nondegenerate continuum. A simultaneous separation argument against all finite basic covers of $\Cube$, together with local splitting over the totally disconnected compact fibers of $p$ and the countable closed sum theorem, then proves $\Ind X \le \dim X$ for every normal $\sigma$-compact Hausdorff space admitting such a map. This answers in the affirmative Shakhmatov's problem for $\sigma$-compact groups and Chasco's question for $k_\omega$-groups.
+\end{abstract}
+\JournalMasthead{TBE-J-00013}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster. Settles \TbeOp{0316}, \TbeOpNum{0318}, and \TbeOpNum{1538}. Article page: \url{https://topologybyexample.com/journal/00013/}. CC BY 4.0.}
+
+\section{Introduction}
+
+In general topology, the three classical dimension functions---the covering dimension $\dim X$, the small inductive dimension $\ind X$, and the large inductive dimension $\Ind X$---need not agree, even for compact Hausdorff spaces or metrizable spaces~\cite{Engelking1995}. In the presence of a compatible topological group structure, however, homogeneity and algebraic structure enforce much stronger coherence. B.\ A.\ Pasynkov proved in 1960 that $\dim G = \ind G = \Ind G$ for every locally compact Hausdorff topological group $G$~\cite{Pasynkov1960}, and soon extended this coincidence to factor spaces of locally compact groups~\cite{Pasynkov1962}.
+
+Whether Pasynkov's theorem extends beyond locally compact groups has been a central theme in the dimension theory of topological groups~\cite{Shakhmatov1990a,Shakhmatov1990b}. In particular, D.\ B.\ Shakhmatov posed the question for $\sigma$-compact groups, and M.\ J.\ Chasco posed the special case of $k_\omega$-groups. These questions appear prominently in two standard references:
+\begin{itemize}
+  \item \emph{Arhangel'skii--Tkachenko, Open Problem~8.8.2}~\cite[p.~569]{AT2008} (\TbeOp{0316}) and \emph{Dikranjan--Shakhmatov, Question~2}~\cite[p.~389]{DS2007} (\TbeOp{0318}): Do $\dim G$, $\ind G$, and $\Ind G$ coincide for every $\sigma$-compact Hausdorff topological group $G$?
+  \item \emph{Chasco / Dikranjan--Shakhmatov, Question~3}~\cite[p.~389]{DS2007} (\TbeOp{1538}): If a Hausdorff topological group $G$ is a $k_\omega$-space, must $\dim G = \ind G = \Ind G$?
+\end{itemize}
+
+Recall the definitions used throughout this paper. For a topological space $X$ and an integer $n \ge 0$:
+\begin{itemize}
+  \item $\ind X \le 0$ if for every $x \in X$ and open $U \ni x$, there is an open set $V$ with $x \in V \subseteq U$ and $\bd V = \emptyset$; inductively, $\ind X \le n + 1$ if for every $x \in X$ and open $U \ni x$, there is an open set $V$ with $x \in V \subseteq U$ and $\ind(\bd V) \le n$.
+  \item $\Ind X \le 0$ if for every closed $F \subseteq X$ and open $U \supseteq F$, there is an open set $V$ with $F \subseteq V \subseteq U$ and $\bd V = \emptyset$; inductively, $\Ind X \le n + 1$ if for every closed $F \subseteq X$ and open $U \supseteq F$, there is an open set $V$ with $F \subseteq V \subseteq U$ and $\Ind(\bd V) \le n$.
+  \item $\dim X \le n$ if every finite open cover $\{U_1, \dots, U_k\}$ of $X$ admits a finite open refinement $\{V_1, \dots, V_m\}$ of \emph{order at most $n + 1$}, meaning that $|\{j : x \in V_j\}| \le n + 1$ for every $x \in X$.
+  \item For a Tychonoff space $X$, the \emph{cozero covering dimension} (Kat\v{e}tov--Smirnov dimension) is defined by $\dim_0 X \le n \iff \dim(\beta X) \le n$, where $\beta X$ is the Stone--\v{C}ech compactification of $X$.
+\end{itemize}
+A space $X$ is \emph{$\sigma$-compact} if $X = \bigcup_{m \in \N} K_m$ for a countable family of compact subspaces $K_m$, and is a \emph{$k_\omega$-space} if there is a countable compact cover $\{K_m\}_{m \in \N}$ of $X$ such that a subset $F \subseteq X$ is closed whenever $F \cap K_m$ is closed in $K_m$ for every $m \in \N$. Every $k_\omega$-space is $\sigma$-compact. A \emph{continuum} is a nonempty compact connected Hausdorff space; it is \emph{nondegenerate} if it has at least two points.
+
+Our main result settles all three questions in the affirmative in $\ZFC$.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a $\sigma$-compact Hausdorff topological group. Then for every integer $n \ge 0$,
+\[
+  \dim(\beta G) \le n \;\Longleftrightarrow\; \dim G \le n \;\Longleftrightarrow\; \ind G \le n \;\Longleftrightarrow\; \Ind G \le n.
+\]
+In particular, $\dim(\beta G) = \dim G = \ind G = \Ind G$.
+\end{theorem}
+
+\begin{corollary}\label{cor:k-omega}
+If $G$ is a Hausdorff $k_\omega$-topological group, then $\dim(\beta G) = \dim G = \ind G = \Ind G$.
+\end{corollary}
+
+\begin{remark}[Literature status]
+The construction of the closed $G_\delta$ subgroup without nondegenerate continua in \cref{sec:subgroup} adapts the product-of-continua obstruction and maximal-product method of Banakh and Zdomskyy~\cite[Lemma~2.1 and \S3]{BZ2010}. Literature searches through 2026 covering~\cite{Pasynkov1960,Pasynkov1962,Shakhmatov1990a,Shakhmatov1990b,DS2007,AT2008,BZ2010} located no prior published resolution of the $\sigma$-compact or $k_\omega$ cases of Shakhmatov's problem. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Classical comparisons for regular Lindel\"of spaces}\label{sec:classical}
+
+Every $\sigma$-compact Hausdorff space is Lindel\"of and regular (being a countable union of compact Hausdorff subspaces, or, for a Hausdorff topological group, already completely regular), and every regular Lindel\"of space is normal. We record the classical comparisons that reduce \cref{thm:main} to the single implication $\dim G \le n \implies \Ind G \le n$.
+
+\begin{lemma}\label{lem:cozero}
+For every normal space $X$ and every $n \in \N$, $\dim(\beta X) \le n$ if and only if $\dim X \le n$.
+\end{lemma}
+
+\begin{proof}
+Identify $X$ with its dense image under the canonical map $\iota : X \to \beta X$. Observe first that any finite open cover $\{U_1, \dots, U_k\}$ of $X$ extends to a finite open cover $\{V_1, \dots, V_k\}$ of $\beta X$ with $\iota^{-1}(V_i) \subseteq U_i$: by the shrinking lemma in normal spaces, pick an open cover $\{W_i\}_{i=1}^k$ of $X$ with $\cl{W_i} \subseteq U_i$, and by Urysohn's lemma pick continuous functions $f_i : X \to \I$ with $f_i = 0$ on $X \setminus U_i$ and $f_i = 1$ on $\cl{W_i}$. Let $p_i : \beta X \to \I$ be the continuous extension of $f_i$, and put $V_i = \{z \in \beta X : p_i(z) \ne 0\}$. Then $\bigcup_{i=1}^k \{z \in \beta X : p_i(z) = 1\}$ is a closed subset of $\beta X$ containing the dense set $\iota(X)$, hence equals $\beta X$, so $\{V_i\}$ covers $\beta X$ and clearly $\iota^{-1}(V_i) \subseteq U_i$.
+
+If $\dim(\beta X) \le n$, then given a finite open cover $\{U_i\}_{i=1}^k$ of $X$, extend it to $\{V_i\}_{i=1}^k$ on $\beta X$, take a finite open refinement $\{P_j\}_{j=1}^m$ of $\{V_i\}$ of order at most $n + 1$, and pull back to $\{\iota^{-1}(P_j)\}_{j=1}^m$, which is a finite open refinement of $\{U_i\}$ of order at most $n + 1$.
+
+Conversely, suppose $\dim X \le n$, and let $\{U_i\}_{i=1}^k$ be a finite open cover of $\beta X$. Shrink $\{U_i\}$ in the compact Hausdorff (hence normal) space $\beta X$ to an open cover $\{W_i\}_{i=1}^k$ with $\cl{W_i} \subseteq U_i$. Refine $\{\iota^{-1}(W_i)\}_{i=1}^k$ in $X$ by a finite open cover $\{P_j\}_{j=1}^m$ of order at most $n + 1$, and extend $\{P_j\}_{j=1}^m$ to an open cover $\{V_j\}_{j=1}^m$ of $\beta X$ with $\iota^{-1}(V_j) \subseteq P_j$. If $P_j \subseteq \iota^{-1}(W_{i(j)})$, then density of $\iota(X)$ in $\beta X$ gives
+\[
+  V_j \;\subseteq\; \cl{V_j \cap \iota(X)} \;\subseteq\; \cl{\iota(P_j)} \;\subseteq\; \cl{W_{i(j)}} \;\subseteq\; U_{i(j)},
+\]
+so $\{V_j\}$ refines $\{U_i\}$. Moreover, for any $z \in \beta X$, the nonempty open set $\bigcap_{z \in V_j} V_j$ meets $\iota(X)$ at some $\iota(x)$, whence $x \in \iota^{-1}(V_j) \subseteq P_j$ for every $j$ with $z \in V_j$. Thus $|\{j : z \in V_j\}| \le |\{j : x \in P_j\}| \le n + 1$.
+\end{proof}
+
+\begin{lemma}\label{lem:ind-le-Ind}
+For every $T_1$ space $X$ and every $n \in \N$, $\Ind X \le n$ implies $\ind X \le n$.
+\end{lemma}
+
+\begin{proof}
+Immediate by induction on $n$, applying the definition of $\Ind X \le n$ to the closed singleton $F = \{x\}$.
+\end{proof}
+
+We also use the classical countable closed sum theorem and shrinking/swelling properties of $\dim$ on normal spaces (see~\cite[Theorem~3.1.8 and Lemma~3.1.1]{Engelking1995}): if a normal space $F$ is a countable union of closed subspaces $K_j$ with $\dim K_j \le n$, then $\dim F \le n$; and if $F$ is a closed subspace of a normal space $X$ with $\dim F \le n$ and $\{U_1, \dots, U_k\}$ is an open cover of $X$, then there exist open sets $E_1, \dots, E_k$ in $X$ with $E_i \subseteq U_i$, $F \subseteq \bigcup_{i=1}^k E_i$, and $|\{i : x \in E_i\}| \le n + 1$ for all $x \in X$.
+
+\begin{lemma}\label{lem:dim-le-ind}
+For every regular Lindel\"of Hausdorff space $X$ and every $n \in \N$, $\ind X \le n$ implies $\dim X \le n$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $n$. If $X = \emptyset$, the claim is trivial; assume $X \ne \emptyset$. Let $\{U_1, \dots, U_k\}$ be a finite open cover of $X$. For each $x \in X$, choose $a(x) \in \{1, \dots, k\}$ with $x \in U_{a(x)}$, and by $\ind X \le n$ choose an open neighbourhood $V_x$ of $x$ with $V_x \subseteq U_{a(x)}$ such that $\bd V_x = \emptyset$ if $n = 0$, or $\ind(\bd V_x) \le n - 1$ if $n \ge 1$. Since $X$ is Lindel\"of and nonempty, extract a countable subcover $\{W_j\}_{j \in \N}$ where $W_j = V_{x_j} \subseteq U_{a(x_j)}$. Define
+\[
+  R_j \;=\; W_j \setminus \bigcup_{l < j} \cl{W_l}, \qquad D_i \;=\; \bigcup_{a(x_j) = i} R_j \quad (1 \le i \le k).
+\]
+Each $D_i$ is open with $D_i \subseteq U_i$. Moreover, the sets $D_1, \dots, D_k$ are pairwise disjoint: if $x \in R_j \cap R_l$ with $l < j$, then $x \in W_l \subseteq \cl{W_l}$, contradicting $x \in R_j$. Set $F = X \setminus \bigcup_{i=1}^k D_i$. For any $x \in F$, let $j \in \N$ be least with $x \in W_j$. Since $x \notin R_j$, there exists $l < j$ with $x \in \cl{W_l}$; by minimality of $j$, $x \notin W_l$, so $x \in \cl{W_l} \setminus W_l = \bd W_l$. Thus $F \subseteq \bigcup_{l \in \N} \bd W_l$.
+
+If $n = 0$, then every $\bd W_l = \emptyset$, so $F = \emptyset$ and $\{D_1, \dots, D_k\}$ is a pairwise disjoint open refinement of $\{U_1, \dots, U_k\}$, giving $\dim X \le 0$.
+
+If $n \ge 1$, then each $\bd W_l$ is a closed subspace of $X$, hence regular, Lindel\"of, and Hausdorff with $\ind(\bd W_l) \le n - 1$, so $\dim(\bd W_l) \le n - 1$ by the induction hypothesis. Since $F$ is closed in the normal space $X$, each $F \cap \bd W_l$ is closed in both $F$ and $\bd W_l$, so $\dim(F \cap \bd W_l) \le n - 1$. By the countable closed sum theorem on the normal space $F$, we obtain $\dim F \le n - 1$. Consequently, there exist open sets $E_1, \dots, E_k$ in $X$ with $E_i \subseteq U_i$, $F \subseteq \bigcup_{i=1}^k E_i$, and $|\{i : x \in E_i\}| \le n$ for all $x \in X$. Then $\{E_i \cup D_i\}_{i=1}^k$ is an open refinement of $\{U_i\}_{i=1}^k$ covering $X$ whose order at every point is at most $n + 1$.
+\end{proof}
+
+Combining \cref{lem:cozero,lem:ind-le-Ind,lem:dim-le-ind}, we see that for any regular Lindel\"of Hausdorff space $X$ and any $n \in \N$, if $\dim X \le n \implies \Ind X \le n$, then $\dim(\beta X) \le n$, $\dim X \le n$, $\ind X \le n$, and $\Ind X \le n$ are all equivalent.
+
+\section{Nonconstant paths in compact connected Hausdorff groups}\label{sec:paths}
+
+A key ingredient in constructing a closed $G_\delta$ subgroup without nondegenerate continua is the classical fact that every nontrivial compact connected Hausdorff group admits a nonconstant continuous path. To keep the paper self-contained, we give a complete proof using only elementary spectral theory on $L^2$ with Haar measure and character separation on compact abelian groups. Let $\Torus = \{z \in \C : |z| = 1\}$ denote the unit circle group.
+
+\begin{lemma}\label{lem:abelian-path}
+Let $H$ be a compact Hausdorff abelian topological group, and suppose there exists a continuous homomorphism $\chi : H \to \Torus$ of infinite order (that is, for every integer $m \ge 1$, there exists $a \in H$ with $\chi(a)^m \ne 1$). Then there exists a continuous path $\gamma : \I \to H$ with $\gamma(0) = 1$ and $\gamma(1) \ne 1$.
+\end{lemma}
+
+\begin{proof}
+Let $A = \operatorname{Hom}_{\mathrm{cont}}(H, \Torus)$ be the abelian group of continuous characters of $H$. We first show that every abstract group homomorphism $\varphi : A \to \Torus$ is evaluation at some element $g \in H$. By Pontryagin--Peter--Weyl duality (separation of points of compact abelian groups by continuous characters), the evaluation homomorphism $e : H \to \Torus^A$, $e(g)(a) = a(g)$, is continuous and injective; since $H$ is compact and $\Torus^A$ is Hausdorff, $e$ is a topological embedding onto a closed subgroup $S = e(H) \le \Torus^A$. Suppose towards a contradiction that $\varphi \notin S$. Then $\varphi S \ne 1$ in the compact Hausdorff abelian quotient $\Torus^A / S$, so there exists a continuous character $\psi : \Torus^A / S \to \Torus$ with $\psi(\varphi S) \ne 1$. Composing $\psi$ with the quotient map gives a continuous character $\xi : \Torus^A \to \Torus$ vanishing on $S$ with $\xi(\varphi) \ne 1$. Every continuous character on the product torus $\Torus^A$ depends on finitely many coordinates and has the form $\xi(y) = \prod_{a \in F} y(a)^{n_a}$ for a finite subset $F \subseteq A$ and integers $n_a \in \Z$. Since $\xi(e(g)) = 1$ for all $g \in H$, we have $\prod_{a \in F} a^{n_a} = 1$ in $A$. Applying the homomorphism $\varphi$ gives
+\[
+  \xi(\varphi) \;=\; \prod_{a \in F} \varphi(a)^{n_a} \;=\; \varphi\Bigl(\prod_{a \in F} a^{n_a}\Bigr) \;=\; \varphi(1) \;=\; 1,
+\]
+a contradiction. Thus $\varphi = e(g)$ for a unique $g \in H$.
+
+Now, because $\chi \in A$ has infinite order, the homomorphism $\Z \to A$, $k \mapsto \chi^k$, is injective. Since the additive group $\R$ is divisible (hence an injective $\Z$-module), the homomorphism $\Z \to \R$, $k \mapsto k\pi$, extends to a homomorphism $f : A \to \R$ with $f(\chi) = \pi$. For each $t \in \I$, the map $\varphi_t : A \to \Torus$ given by $\varphi_t(a) = e^{i t f(a)}$ is a group homomorphism, so by the lifting property above there is a unique $\gamma(t) \in H$ such that $a(\gamma(t)) = e^{i t f(a)}$ for all $a \in A$. Because $e : H \to \Torus^A$ is a topological embedding and each coordinate $t \mapsto a(\gamma(t)) = e^{i t f(a)}$ is continuous, $\gamma : \I \to H$ is continuous. For $t = 0$ we have $a(\gamma(0)) = 1 = a(1)$ for all $a \in A$, so $\gamma(0) = 1$; for $t = 1$ we have $\chi(\gamma(1)) = e^{i\pi} = -1 \ne 1$, so $\gamma(1) \ne 1$.
+\end{proof}
+
+\begin{lemma}\label{lem:nontorsion-eig}
+Let $X$ be a connected topological space, let $V$ be a finite-dimensional complex normed space, and let $L : X \to \End_\C(V)$ be strongly continuous (that is, $x \mapsto L(x)v$ is continuous for every $v \in V$). Suppose there exist $e, g \in X$ and $c \in \C \setminus \{1\}$ such that $L(e) = \mathrm{id}_V$ and $c$ is an eigenvalue of $L(g)$. Then there exist $x \in X$ and an eigenvalue $z \in \C$ of $L(x)$ such that $z^m \ne 1$ for every integer $m \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Fixing a basis of $V$, the matrix entries of $L(x)$ vary continuously with $x$, so $h(x) = |\det(c\,\mathrm{id}_V - L(x))|$ is a continuous real-valued function on $X$. We have $h(g) = 0$ (as $c$ is an eigenvalue of $L(g)$) and $h(e) = |c - 1|^{\dim V} > 0$ (as $L(e) = \mathrm{id}_V$ and $c \ne 1$). Since $X$ is connected, the intermediate value theorem implies that $h(X)$ contains the nondegenerate interval $[0, h(e)]$, which is uncountable.
+
+Suppose towards a contradiction that every eigenvalue of every $L(x)$ lies in the set $R = \{z \in \C : \exists\, m \ge 1,\; z^m = 1\}$ of roots of unity. Since $R$ is countable, the collection of finite multisets of elements of $R$ is also countable. For each $x \in X$, factoring the characteristic polynomial of $L(x)$ over $\C$ writes $h(x) = \prod_{\lambda} |c - \lambda|$, where $\lambda$ runs over the multiset of eigenvalues of $L(x)$. Thus $h(X)$ would be countable, contradicting that $[0, h(e)] \subseteq h(X)$.
+\end{proof}
+
+\begin{theorem}\label{thm:exists-path}
+Every nontrivial compact connected Hausdorff topological group $K$ admits a continuous path $\gamma : \I \to K$ with $\gamma(0) = 1$ and $\gamma(1) \ne 1$.
+\end{theorem}
+
+\begin{proof}
+Choose $g \in K \setminus \{1\}$. Since $K$ is compact Hausdorff (hence normal), Urysohn's lemma gives a continuous function $k : K \to \C$ with $k(1) = 0$ and $k(g) = 1$. Let $\mu$ be a normalized left-invariant Haar measure on $K$, and let $S_a : L^2(K, \mu) \to L^2(K, \mu)$ be the left regular unitary representation $(S_a v)(x) = v(a^{-1} x)$. Define the continuous orbit map $\omega(x) = S_x k \in L^2(K, \mu)$, the bounded linear operator $C : L^2(K, \mu) \to L^2(K, \mu)$ by $(Cv)(x) = \langle S_x k, v \rangle$, and the self-adjoint operator $T = C^* C$. By Cauchy--Schwarz, $|(Cv)(x) - (Cv)(y)| \le \|S_x k - S_y k\|_2 \|v\|_2$ and $|(Cv)(x)| \le \|k\|_2 \|v\|_2$, and since $x \mapsto S_x k$ is continuous on compact $K$, the image of the unit ball of $L^2(K, \mu)$ under $C$ is bounded and equicontinuous in $C(K, \C)$; by the Arzel\`a--Ascoli theorem, $C$ maps $L^2(K, \mu)$ compactly into $C(K, \C)$ and hence compactly into $L^2(K, \mu)$, so $T = C^* C$ is compact and self-adjoint. By left-invariance of $\mu$, both $C$ and $T$ commute with every $S_a$. Moreover, for every $v \in L^2(K, \mu)$, since $Cv \in C(K, \C)$ is uniformly continuous on the compact group $K$, the left-translation map $a \mapsto S_a(Cv)$ is continuous into $C(K, \C)$ and hence into $L^2(K, \mu)$, whence $a \mapsto S_a(Tv) = C^*(S_a(Cv))$ is also continuous.
+
+Set $v = S_{g^{-1}} k - k \in L^2(K, \mu)$. Since $k$ is continuous, $\mu$ is strictly positive on nonempty open sets, and $(S_{g^{-1}} k - k)(1) = k(g) - k(1) = 1 \ne 0$, we have $v \ne 0$. Moreover,
+\[
+  (S_g(Cv) - Cv)(1) \;=\; (Cv)(g^{-1}) - (Cv)(1) \;=\; \langle S_{g^{-1}} k - k, v \rangle \;=\; \|v\|_2^2 \;>\; 0,
+\]
+so $S_g(Cv) \ne Cv$. Because $\ker(T) = \ker(C)$, it follows that $S_g(Tv) \ne Tv$. By the spectral theorem for the compact self-adjoint operator $T$, there exists a nonzero eigenvalue $m \ne 0$ of $T$ whose finite-dimensional eigenspace $V = \ker(T - mI)$ contains a nonzero eigenvector $u$ of the unitary operator $S_g|_V$ with eigenvalue $c \ne 1$.
+
+Because $T$ commutes with every $S_a$, the subspace $V$ is $K$-invariant, and $x \mapsto L(x) = S_x|_V \in \End_\C(V)$ is strongly continuous since $S_x w = m^{-1} S_x(Tw)$ for every $w \in V$. By \cref{lem:nontorsion-eig} applied to the connected space $K$ and $L$, there exist $x \in K$ and an eigenvalue $z \in \C$ of $L(x)$ such that $z^r \ne 1$ for all $r \ge 1$.
+
+Let $H = \cl{\langle x \rangle} \le K$ be the closed subgroup generated by $x$. Then $H$ is a compact Hausdorff abelian topological group. The operators $\{L(a) : a \in H\}$ commute with one another and therefore leave invariant the nonzero eigenspace $W = \ker(L(x) - z\,\mathrm{id}_V)$. Being a commuting family of linear operators on a nonzero finite-dimensional complex vector space $W$, they admit a common nonzero eigenvector $w \in W$, with $L(a)w = \chi(a) w$ for all $a \in H$. Since each $L(a)$ is unitary, $|\chi(a)| = 1$; since $\chi(a) = \langle w, L(a) w \rangle / \|w\|_2^2$, the homomorphism $\chi : H \to \Torus$ is continuous; and $\chi(x) = z$ has infinite order. Applying \cref{lem:abelian-path} to $(H, \chi)$ yields a continuous path $\gamma : \I \to H \subseteq K$ with $\gamma(0) = 1$ and $\gamma(1) \ne 1$.
+\end{proof}
+
+\section{Product obstruction and a light map to the Hilbert cube}\label{sec:subgroup}
+
+We now adapt the product-of-continua obstruction of Banakh and Zdomskyy~\cite{BZ2010} to construct, in any finite-dimensional $\sigma$-compact Hausdorff topological group $G$, a closed $G_\delta$ subgroup containing no nondegenerate continuum, and hence a continuous map $p : G \to \Cube$ collapsing no nondegenerate continuum.
+
+\begin{lemma}[Step-function traversal]\label{lem:traverse}
+Let $X$ be a connected uniform space, let $E$ be an entourage of $X$, and let $a, b \in X$. Then there exists a function $p : \I \to X$ (not necessarily continuous) such that $p(0) = a$, $p(1) = b$, and for every $t \in \I$ there is a neighbourhood $U_t$ of $t$ in $\I$ with $(p(t), p(u)) \in E$ for all $u \in U_t$.
+\end{lemma}
+
+\begin{proof}
+Define a relation $a \sim b$ on $X$ to hold if such a function $p : \I \to X$ exists. Whenever $(x, y) \in E$ and $(y, x) \in E$, the two-step function $p(0) = x$ and $p(t) = y$ for $t \in (0, 1]$ witnesses $x \sim y$ (since $(x, x), (x, y), (y, x), (y, y) \in E$). In particular, $\sim$ is reflexive, and every $\sim$-equivalence class contains a neighbourhood of each of its points. To see transitivity, suppose $p$ witnesses $x \sim y$ and $q$ witnesses $y \sim z$, and define $r : \I \to X$ by $r(t) = p(2t)$ for $t < 1/2$ and $r(t) = q(2t - 1)$ for $t \ge 1/2$. Then $r(0) = x$, $r(1) = z$, and at $t = 1/2$ we have $r(1/2) = q(0) = y = p(1)$, so the local $E$-oscillation condition holds at $t = 1/2$ from both sides (and at all $t \ne 1/2$ by continuity of $t \mapsto 2t$ and $t \mapsto 2t - 1$). Moreover, replacing $p(t)$ by $p(1 - t)$ (after passing to a symmetric entourage $E_0 = E \cap E^{-1} \subseteq E$) shows that the relation $\sim_{E_0}$ is symmetric as well as reflexive and transitive, hence an equivalence relation whose equivalence classes are clopen; since $X$ is connected, $a \sim_{E_0} b$ and therefore $a \sim b$ for all $a, b \in X$.
+\end{proof}
+
+\begin{proposition}[Product-of-continua obstruction]\label{prop:no-product}
+Let $G$ be a Hausdorff space with $\dim G \le n$, let $X_1, \dots, X_{n+1}$ be continua with points $a_i, b_i \in X_i$, and let $F : \prod_{i=1}^{n+1} X_i \to G$ be continuous. Then there exist $i \in \{1, \dots, n + 1\}$ and $x, y \in \prod_{j=1}^{n+1} X_j$ with $x_i = a_i$, $y_i = b_i$, and $F(x) = F(y)$.
+\end{proposition}
+
+\begin{proof}
+Set $d = n + 1$, and suppose towards a contradiction that the compact (hence closed) faces $F_i^a = F(\{x : x_i = a_i\})$ and $F_i^b = F(\{x : x_i = b_i\})$ are disjoint for every $i \in \{1, \dots, d\}$. Define $d + 1$ open subsets of $G$ by
+\[
+  U_j \;=\; (G \setminus F_j^a) \cap \bigcap_{i < j} (G \setminus F_i^b) \quad (1 \le j \le d),
+  \qquad U_{d+1} \;=\; \bigcap_{i=1}^d (G \setminus F_i^b).
+\]
+These sets cover $G$: if $z \in G$ lies in some $F_i^b$, let $j$ be the smallest such index; then $z \notin F_j^a$ by disjointness, so $z \in U_j$; otherwise $z \in U_{d+1}$. Since $\dim G \le n = d - 1$, refining $\{U_j\}_{j=1}^{d+1}$ to a finite open cover of order at most $d$ and taking unions according to an assigned index in $\{1, \dots, d + 1\}$ yields an open cover $\{V_1, \dots, V_{d+1}\}$ of $G$ with $V_j \subseteq U_j$ and $\bigcap_{j=1}^{d+1} V_j = \emptyset$.
+
+Equip each compact Hausdorff space $X_i$ with its unique compatible uniformity. By the Lebesgue number lemma on the compact uniform space $\prod_{i=1}^d X_i$ applied to the open cover $\{F^{-1}(V_j)\}_{j=1}^{d+1}$, there exist entourages $W_i$ of $X_i$ ($1 \le i \le d$) such that for every $x \in \prod_{i=1}^d X_i$, there exists $j \in \{1, \dots, d + 1\}$ with $\{y : \forall i,\; (y_i, x_i) \in W_i\} \subseteq F^{-1}(V_j)$. By \cref{lem:traverse} applied to each $(X_i, W_i^{-1}, a_i, b_i)$, there exist functions $p_i : \I \to X_i$ with $p_i(0) = a_i$, $p_i(1) = b_i$, and for each $t \in \I$ a neighbourhood $N_{i,t}$ of $t$ such that $(p_i(u), p_i(t)) \in W_i$ for all $u \in N_{i,t}$.
+
+Define $g : \I^d \to \prod_{i=1}^d X_i$ by $g(t_1, \dots, t_d) = (p_1(t_1), \dots, p_d(t_d))$, and set $A_j = \Int(g^{-1}(F^{-1}(V_j)))$ for $1 \le j \le d + 1$. For any $t = (t_1, \dots, t_d) \in \I^d$, choose $j$ such that the $W$-ball around $g(t)$ lies in $F^{-1}(V_j)$; then $\prod_{i=1}^d N_{i, t_i} \subseteq g^{-1}(F^{-1}(V_j))$, so $t \in A_j$. Thus $\{A_1, \dots, A_{d+1}\}$ is an open cover of $\I^d$. Moreover, since $A_j \subseteq g^{-1}(F^{-1}(U_j))$, we have $A_i \cap \{t \in \I^d : t_i = 0\} = \emptyset$ for all $1 \le i \le d$, and $A_j \cap \{t \in \I^d : t_i = 1\} = \emptyset$ whenever $1 \le i < j \le d + 1$.
+
+By the classical cubical covering theorem on $\I^d$~\cite[Theorem~1.8.1]{Engelking1995}, any open cover $\{A_1, \dots, A_{d+1}\}$ of $\I^d$ satisfying these face conditions has a common point $t \in \bigcap_{j=1}^{d+1} A_j$. Then $F(g(t)) \in \bigcap_{j=1}^{d+1} V_j$, contradicting $\bigcap_{j=1}^{d+1} V_j = \emptyset$.
+\end{proof}
+
+\begin{lemma}[Compact bound for small continua]\label{lem:compact-bound}
+Let $G$ be a Hausdorff topological group with $\dim G \le n$.
+\begin{enumerate}[label=(\roman*)]
+  \item There exist a neighbourhood $U$ of $1$ in $G$ and a compact set $D \subseteq G$ such that for every continuum $C$ and every continuous map $u : C \to G$ with $1 \in u(C) \subseteq U$, we have $u(C) \subseteq D$.
+  \item There exist a neighbourhood $T$ of $1$ in $G$ and a compact set $E \subseteq G$ such that $E \setminus \{1\}$ is $\sigma$-compact, and for every second-countable continuum $C$ and every continuous map $u : C \to G$ with $1 \in u(C) \subseteq T$, we have $u(C) \subseteq E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We prove both parts simultaneously by fixing a class $\mathcal{K}$ of continua: either all continua for~(i), or all second-countable continua for~(ii). Call a tuple $(X_1, \dots, X_r; a, b; f)$ an \emph{$r$-box} if $X_1, \dots, X_r \in \mathcal{K}$, $a_i, b_i \in X_i$, and $f : P = \prod_{i=1}^r X_i \to G$ is a continuous map such that $f(x) \ne f(y)$ whenever $x_i = a_i$ and $y_i = b_i$ for some $i \in \{1, \dots, r\}$. A $0$-box exists trivially (the constant map $1$ on the one-point product), while by \cref{prop:no-product} no $(n + 1)$-box exists. Choose an $r$-box $(X_1, \dots, X_r; a, b; f)$ of maximal length $r \le n$.
+
+Consider the continuous difference map $\delta : P \times P \to G$, $\delta(x, y) = f(x)^{-1} f(y)$, and its compact image $D = \delta(P \times P)$. For each $i \in \{1, \dots, r\}$, the set $M_i = \{(x, y) \in P \times P : x_i = a_i,\; y_i = b_i\}$ is compact, so $A = \bigcup_{i=1}^r \delta(M_i)$ is compact and hence closed in $G$. By the face-separation property of the box, $1 \notin A$. By continuity of $(u, v) \mapsto u v^{-1}$ at $(1, 1)$, there is a neighbourhood $U$ of $1$ in $G$ such that $u v^{-1} \notin A$ for all $u, v \in U$; equivalently, $f(x) u \ne f(y) v$ whenever $x_i = a_i$, $y_i = b_i$, and $u, v \in U$.
+
+Now let $C \in \mathcal{K}$ and let $u : C \to G$ be continuous with $u(a_0) = 1$ for some $a_0 \in C$ and $u(C) \subseteq U$. Suppose towards a contradiction that $u(b_0) \notin D$ for some $b_0 \in C$. Define $\tilde{f} : C \times P \to G$ by $\tilde{f}(c, x) = f(x)\,u(c)$. For $x, y \in P$ with $x_i = a_i$ and $y_i = b_i$, we have $\tilde{f}(c, x) = f(x)\,u(c) \ne f(y)\,u(c') = \tilde{f}(c', y)$ by choice of $U$. For $c = a_0$ and $c' = b_0$, if $\tilde{f}(a_0, x) = \tilde{f}(b_0, y)$ then $f(x) = f(y)\,u(b_0)$, so $u(b_0) = f(y)^{-1} f(x) \in D$, a contradiction. Thus $(C, X_1, \dots, X_r; (a_0, a), (b_0, b); \tilde{f})$ is an $(r + 1)$-box, contradicting maximality of $r$. Hence $u(C) \subseteq D$.
+
+Finally, in case~(ii), each $X_i$ is compact Hausdorff and second-countable, so $P \times P$ is compact Hausdorff and second-countable. Its open subset $\delta^{-1}(G \setminus \{1\})$ is therefore locally compact and second-countable, hence $\sigma$-compact, and its continuous image $D \setminus \{1\} = \delta(\delta^{-1}(G \setminus \{1\}))$ is $\sigma$-compact.
+\end{proof}
+
+\begin{theorem}\label{thm:light-map}
+Let $G$ be a $\sigma$-compact Hausdorff topological group with $\dim G \le n$. Then there exists a continuous map $p : G \to \Cube$ that collapses no nondegenerate continuum: whenever $C \subseteq G$ is a continuum on which $p$ is constant, $C$ is a singleton.
+\end{theorem}
+
+\begin{proof}
+Apply \cref{lem:compact-bound} to obtain $(U, D)$ from~(i) and $(T, E)$ from~(ii), and write $E \setminus \{1\} = \bigcup_{m \in \N} K_m$ where each $K_m \subseteq G \setminus \{1\}$ is compact (hence closed). For each $m \in \N$, the set $V_m = U \cap T \cap (G \setminus K_m)$ is a neighbourhood of $1$ in $G$. Using regularity and continuity of $(x, y) \mapsto x y^{-1}$, choose recursively closed neighbourhoods $L_m$ of $1$ in $G$ such that $L_0 \subseteq V_0$, $L_{m+1} \subseteq V_{m+1}$, and $L_{m+1} L_{m+1}^{-1} \subseteq L_m$ for all $m \in \N$. Set
+\[
+  N \;=\; \bigcap_{m \in \N} L_m, \qquad W_m \;=\; \Int(L_m).
+\]
+Then $N$ is a closed subgroup of $G$, each $W_m$ is an open neighbourhood of $1$ with $\bigcap_{m \in \N} W_m \subseteq N$, and $N \subseteq \bigcap_{m \in \N} V_m \subseteq U \cap T$ satisfies $N \cap E = \{1\}$.
+
+We claim that $N$ contains no nondegenerate continuum through $1$. Let $H \subseteq N$ be the union of all continua $C \subseteq N$ with $1 \in C$. Because $(x, y) \mapsto x y^{-1}$ maps the product of two continua in $N$ containing $1$ to a continuum in $N$ containing $1$, $H$ is a subgroup of $N$; being a union of connected sets containing $1$, $H$ is connected. Since $H \subseteq N \subseteq U$, \cref{lem:compact-bound}(i) implies that every continuum $C \subseteq N$ containing $1$ lies in $D$, so $H \subseteq D$. Because both $N$ and $D$ are closed, the closure $\cl{H}$ is a compact connected Hausdorff subgroup of $N$. If $\cl{H}$ were nontrivial, \cref{thm:exists-path} would yield a continuous path $\gamma : \I \to \cl{H} \subseteq N \subseteq T$ with $\gamma(0) = 1$ and $\gamma(1) \ne 1$. Since $\I$ is a second-countable continuum, \cref{lem:compact-bound}(ii) would give $\gamma(1) \in E \cap N = \{1\}$, a contradiction. Hence $\cl{H} = \{1\}$, proving the claim.
+
+Now because $G$ is $\sigma$-compact, $G \times G$ is also $\sigma$-compact and hence Lindel\"of. For each $m \in \N$, the closed subset $R_m = \{(x, y) \in G \times G : x^{-1} y \notin W_m\}$ is Lindel\"of. For every $(x, y) \in R_m$ we have $x \ne y$; since $G$ is a Hausdorff topological group (hence Tychonoff), there exists a continuous function $f : G \to \I$ with $f(x) \ne f(y)$. Thus the open sets $A_f = \{(x, y) \in G \times G : f(x) \ne f(y)\}$ ($f \in C(G, \I)$) cover $R_m$. Extracting a countable subcover $\{A_{f_{m,j}}\}_{j \in \N}$ for each $m \in \N$ and enumerating $\{f_{m,j} : m, j \in \N\}$ as a single sequence $\{g_k\}_{k \in \N}$, we define $p : G \to \Cube$ by $p(x) = (g_k(x))_{k \in \N}$. Then $p$ is continuous, and whenever $p(x) = p(y)$ we have $(x, y) \notin R_m$ for all $m \in \N$, so $x^{-1} y \in \bigcap_{m \in \N} W_m \subseteq N$.
+
+Finally, let $C \subseteq G$ be a continuum on which $p$ is constant, and pick $x \in C$. Then $x^{-1} C$ is a continuum containing $1$, and for every $y \in C$ we have $p(x) = p(y)$ and hence $x^{-1} y \in N$, so $x^{-1} C \subseteq N$. By the claim above, $x^{-1} C = \{1\}$, and therefore $C = \{x\}$.
+\end{proof}
+
+\section{Simultaneous separation and the bound \texorpdfstring{$\Ind G \le \dim G$}{Ind G <= dim G}}\label{sec:separator}
+
+We now show that any normal $\sigma$-compact Hausdorff space $X$ admitting a continuous map $p : X \to \Cube$ that collapses no nondegenerate continuum satisfies $\Ind X \le \dim X$.
+
+\begin{lemma}[Local splitting over the Hilbert cube]\label{lem:basic-split}
+Let $E$ be a compact Hausdorff space, let $q : E \to \Cube$ be a continuous map that collapses no nondegenerate continuum, and fix a countable basis $\mathcal{B}$ of $\Cube$. Then for every finite open cover $\{U_1, \dots, U_k\}$ of $E$, there exists a finite cover $\mathcal{F} \subseteq \mathcal{B}$ of $\Cube$ such that for each $B \in \mathcal{F}$, there exist pairwise disjoint open subsets $V_1, \dots, V_k$ of $E$ with $V_i \subseteq U_i$ and $q^{-1}(B) \subseteq \bigcup_{i=1}^k V_i$.
+\end{lemma}
+
+\begin{proof}
+For each $y \in \Cube$, the fiber $F_y = q^{-1}(y)$ is compact Hausdorff. Every connected component of $F_y$ is a continuum on which $q$ is constant, hence a singleton; thus $F_y$ is compact and totally disconnected, so $\dim F_y \le 0$~\cite[Theorem~3.1.30]{Engelking1995}. Refining $\{U_i \cap F_y\}_{i=1}^k$ in $F_y$ by pairwise disjoint open sets $P_1, \dots, P_k$ with $P_i \subseteq U_i \cap F_y$ and shrinking gives pairwise disjoint compact subsets $C_i \subseteq P_i \subseteq U_i$ covering $F_y$. Since $E$ is normal, we may separate $C_1, \dots, C_k$ by pairwise disjoint open sets $O_1, \dots, O_k$ in $E$ with $C_i \subseteq O_i$; putting $V_i = O_i \cap U_i$ yields pairwise disjoint open subsets of $E$ with $V_i \subseteq U_i$ and $F_y \subseteq \bigcup_{i=1}^k V_i$.
+
+Because $E$ is compact and $\Cube$ is Hausdorff, $q$ is a closed map, so $W_y = \Cube \setminus q\bigl(E \setminus \bigcup_{i=1}^k V_i\bigr)$ is an open neighbourhood of $y$ in $\Cube$ satisfying $q^{-1}(W_y) \subseteq \bigcup_{i=1}^k V_i$. Choose a basic open set $B_y \in \mathcal{B}$ with $y \in B_y \subseteq W_y$. By compactness of $\Cube$, finitely many sets $B_{y_1}, \dots, B_{y_r}$ cover $\Cube$, forming the desired finite family $\mathcal{F} \subseteq \mathcal{B}$.
+\end{proof}
+
+\begin{lemma}[One-step separation lowering cover multiplicity]\label{lem:advance}
+Let $X$ be a normal space with $\dim X \le n + 1$, let $S_0, S_1 \subseteq X$ be disjoint closed sets, and let $\mathcal{C}$ be a finite open cover of $X$. Then there exist disjoint closed sets $T_0, T_1 \subseteq X$ with $S_0 \subseteq \Int(T_0)$ and $S_1 \subseteq \Int(T_1)$, together with a finite open refinement $\{L_1, \dots, L_m\}$ of $\mathcal{C}$ such that
+\[
+  X \setminus (T_0 \cup T_1) \;\subseteq\; \bigcup_{j=1}^m L_j
+  \qquad\text{and}\qquad
+  |\{j : x \in L_j\}| \le n + 1 \quad \text{for all } x \in X \setminus (T_0 \cup T_1).
+\]
+\end{lemma}
+
+\begin{proof}
+By normality of $X$, choose open sets $A, B \subseteq X$ with $S_0 \subseteq A$, $S_1 \subseteq B$, and $\cl{A} \cap \cl{B} = \emptyset$. Consider the finite open cover
+\[
+  \mathcal{U} \;=\; \{U \cap (X \setminus \cl{B}) : U \in \mathcal{C}\} \;\cup\; \{U \cap (X \setminus \cl{A}) : U \in \mathcal{C}\}
+\]
+of $X$. Since $\dim X \le n + 1$, let $\{W_1, \dots, W_m\}$ be a finite open refinement of $\mathcal{U}$ of order at most $n + 2$. For each $j \in \{1, \dots, m\}$, pick an element of $\mathcal{U}$ containing $W_j$, and declare $j$ to be \emph{left} if this chosen element has the form $U_j \cap (X \setminus \cl{B})$, and \emph{right} if it has the form $U_j \cap (X \setminus \cl{A})$ (with $U_j \in \mathcal{C}$). Put
+\[
+  L_j \;=\; \begin{cases} W_j & \text{if } j \text{ is left,} \\ \emptyset & \text{if } j \text{ is right,} \end{cases}
+  \qquad
+  R_j \;=\; \begin{cases} \emptyset & \text{if } j \text{ is left,} \\ W_j & \text{if } j \text{ is right,} \end{cases}
+\]
+and define the closed sets $T_0 = X \setminus \bigcup_{j=1}^m R_j$ and $T_1 = X \setminus \bigcup_{j=1}^m L_j$.
+
+Since $\{W_j\}$ covers $X$, we have $T_0 \cap T_1 = \emptyset$. No $R_j$ intersects $\cl{A}$, so $S_0 \subseteq A \subseteq T_0$ and hence $S_0 \subseteq \Int(T_0)$; similarly, no $L_j$ intersects $\cl{B}$, so $S_1 \subseteq B \subseteq \Int(T_1)$. Clearly each $L_j$ is open and contained in $U_j \in \mathcal{C}$. Finally, let $x \in X \setminus (T_0 \cup T_1)$. Then $x \in \bigcup_{j=1}^m L_j$ and $x \in R_{j_0}$ for some right index $j_0$. Thus $j_0 \in \{j : x \in W_j\} \setminus \{j : x \in L_j\}$, so $\{j : x \in L_j\}$ is a proper subset of $\{j : x \in W_j\}$, giving $|\{j : x \in L_j\}| \le |\{j : x \in W_j\}| - 1 \le n + 1$.
+\end{proof}
+
+\begin{proposition}\label{prop:light-separator}
+Let $X$ be a normal $\sigma$-compact Hausdorff space with $\dim X \le n + 1$, and let $p : X \to \Cube$ be a continuous map that collapses no nondegenerate continuum. Then for every closed set $A \subseteq X$ and open set $O \subseteq X$ with $A \subseteq O$, there exists an open set $V \subseteq X$ such that $A \subseteq V \subseteq O$ and $\dim(\bd V) \le n$.
+\end{proposition}
+
+\begin{proof}
+Fix a countable basis $\mathcal{B}$ of $\Cube$. The collection of all finite subsets $\mathcal{F} \subseteq \mathcal{B}$ that cover $\Cube$ is countable and nonempty; enumerate it as $\{\mathcal{F}_r\}_{r \in \N}$, and let $\mathcal{C}_r = \{p^{-1}(B) : B \in \mathcal{F}_r\}$, a finite open cover of $X$.
+
+Starting from $(S_0^{(0)}, S_1^{(0)}) = (A, X \setminus O)$, apply \cref{lem:advance} recursively to obtain disjoint closed sets $S_0^{(r)}, S_1^{(r)}$ ($r \in \N$) such that $S_0^{(r)} \subseteq \Int(S_0^{(r+1)})$, $S_1^{(r)} \subseteq \Int(S_1^{(r+1)})$, and $\mathcal{C}_r$ admits a finite open refinement $\{L^{(r)}_j\}_{j=1}^{m_r}$ covering $X \setminus (S_0^{(r+1)} \cup S_1^{(r+1)})$ with order at most $n + 1$ on $X \setminus (S_0^{(r+1)} \cup S_1^{(r+1)})$.
+
+Set $V = \bigcup_{r \in \N} S_0^{(r)}$. For every $x \in V$, we have $x \in S_0^{(r)} \subseteq \Int(S_0^{(r+1)}) \subseteq V$ for some $r$, so $V$ is open, and $A = S_0^{(0)} \subseteq V$. For each $r \in \N$, every $S_0^{(s)}$ is disjoint from $S_1^{(r+1)}$ (comparing at $\max(s, r + 1)$), so $V \subseteq X \setminus \Int(S_1^{(r+1)})$, which is closed; hence $\cl{V} \cap \Int(S_1^{(r+1)}) = \emptyset$, and in particular $\cl{V} \cap S_1^{(r)} = \emptyset$. For $r = 0$ this gives $V \subseteq \cl{V} \subseteq O$. Moreover, for every $r \in \N$,
+\[
+  \bd V \;=\; \cl{V} \setminus V \;\subseteq\; X \setminus \bigl(S_0^{(r+1)} \cup S_1^{(r+1)}\bigr),
+\]
+so $\{L^{(r)}_j\}_{j=1}^{m_r}$ covers $\bd V$ and has order at most $n + 1$ at every point of $\bd V$.
+
+We now show that $\dim E \le n$ for every compact subset $E \subseteq \bd V$. Let $\{U_1, \dots, U_k\}$ be a finite open cover of $E$. Because $p|_E : E \to \Cube$ collapses no nondegenerate continuum, \cref{lem:basic-split} provides an index $r \in \N$ such that for each $B \in \mathcal{F}_r$, there exist pairwise disjoint open subsets $V_{B,1}, \dots, V_{B,k}$ of $E$ with $V_{B,i} \subseteq U_i$ and $(p|_E)^{-1}(B) \subseteq \bigcup_{i=1}^k V_{B,i}$. For each $j \in \{1, \dots, m_r\}$, choose $B_j \in \mathcal{F}_r$ with $L^{(r)}_j \subseteq p^{-1}(B_j)$, and define the finite family of open subsets of $E$
+\[
+  Q_{j, i} \;=\; (L^{(r)}_j \cap E) \cap V_{B_j, i} \qquad (1 \le j \le m_r,\; 1 \le i \le k).
+\]
+Clearly $Q_{j, i} \subseteq V_{B_j, i} \subseteq U_i$. For any $e \in E \subseteq \bd V$, there exists $j$ with $e \in L^{(r)}_j \subseteq p^{-1}(B_j)$, and hence there exists $i$ with $e \in V_{B_j, i}$, so $\{Q_{j, i}\}$ covers $E$. Moreover, for a fixed $e \in E$ and each $j$, the sets $V_{B_j, 1}, \dots, V_{B_j, k}$ are pairwise disjoint, so at most one $i$ satisfies $e \in Q_{j, i}$. Thus the projection $(j, i) \mapsto j$ is injective on $\{(j, i) : e \in Q_{j, i}\}$, whence
+\[
+  |\{(j, i) : e \in Q_{j, i}\}| \;\le\; |\{j : e \in L^{(r)}_j\}| \;\le\; n + 1.
+\]
+Hence $\dim E \le n$.
+
+Finally, $\bd V$ is a closed subset of the $\sigma$-compact normal Hausdorff space $X$, so $\bd V$ is itself normal and can be written as a countable union of compact (hence closed) subsets $E_l \subseteq \bd V$. Since $\dim E_l \le n$ for every $l$, the countable closed sum theorem yields $\dim(\bd V) \le n$.
+\end{proof}
+
+\begin{theorem}\label{thm:Ind-le-dim}
+Let $X$ be a normal $\sigma$-compact Hausdorff space admitting a continuous map $p : X \to \Cube$ that collapses no nondegenerate continuum. Then for every $n \in \N$, $\dim X \le n$ implies $\Ind X \le n$.
+\end{theorem}
+
+\begin{proof}
+We induct on $n$. For $n = 0$, let $A \subseteq X$ be closed and $O \subseteq X$ open with $A \subseteq O$. Since $\dim X \le 0$, the open cover $\{O, X \setminus A\}$ admits a finite open refinement $\{W_1, \dots, W_m\}$ of order at most $1$, i.e.\ pairwise disjoint. Let $V$ be the union of those $W_j$ meeting $A$. Then $V$ is both open and closed (its complement is the union of the remaining $W_j$), so $\bd V = \emptyset$, and $A \subseteq V \subseteq O$ because any $W_j$ meeting $A$ cannot lie in $X \setminus A$ and therefore lies in $O$. Thus $\Ind X \le 0$.
+
+For the inductive step, assume $\dim X \le n + 1$, and let $A \subseteq X$ be closed and $O \subseteq X$ open with $A \subseteq O$. By \cref{prop:light-separator}, there exists an open set $V \subseteq X$ with $A \subseteq V \subseteq O$ and $\dim(\bd V) \le n$. The closed subspace $\bd V$ is again normal, $\sigma$-compact, and Hausdorff, and the restriction $p|_{\bd V} : \bd V \to \Cube$ collapses no nondegenerate continuum. By the induction hypothesis, $\Ind(\bd V) \le n$. Hence $\Ind X \le n + 1$.
+\end{proof}
+
+\section{Proof of the main theorem and corollary}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $G$ be a $\sigma$-compact Hausdorff topological group and let $n \in \N$. Because $G$ is a $\sigma$-compact Hausdorff space, it is regular and Lindel\"of, hence normal. By \cref{lem:cozero}, $\dim(\beta G) \le n \iff \dim G \le n$. By \cref{lem:ind-le-Ind} and \cref{lem:dim-le-ind}, we have
+\[
+  \Ind G \le n \;\Longrightarrow\; \ind G \le n \;\Longrightarrow\; \dim G \le n.
+\]
+Conversely, if $\dim G \le n$, then \cref{thm:light-map} provides a continuous map $p : G \to \Cube$ collapsing no nondegenerate continuum, and \cref{thm:Ind-le-dim} yields $\Ind G \le n$. Thus all four conditions are equivalent for every $n \in \N$, so $\dim(\beta G) = \dim G = \ind G = \Ind G$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:k-omega}]
+Every $k_\omega$-space is covered by a countable family of compact subspaces and is therefore $\sigma$-compact. The corollary follows immediately from \cref{thm:main}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AT2008}
+A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko, \emph{Topological Groups and Related Structures}, Atlantis Studies in Mathematics, vol.~1, Atlantis Press / World Scientific, Paris--Hackensack, 2008.
+
+\bibitem{BZ2010}
+T.\ Banakh and L.\ Zdomskyy, \emph{Closed locally path-connected subspaces of finite-dimensional groups are locally compact}, Topology Proc.\ \textbf{36} (2010), 399--405; \href{https://arxiv.org/abs/1510.03604}{arXiv:1510.03604}.
+
+\bibitem{DS2007}
+D.\ Dikranjan and D.\ Shakhmatov, \emph{Selected topics from the structure theory of topological groups}, in \emph{Open Problems in Topology~II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, pp.~389--406.
+
+\bibitem{Engelking1995}
+R.\ Engelking, \emph{Theory of Dimensions Finite and Infinite}, Sigma Series in Pure Mathematics, vol.~10, Heldermann Verlag, Lemgo, 1995.
+
+\bibitem{Pasynkov1960}
+B.\ A.\ Pasynkov, \emph{The coincidence of various definitions of dimensionality for locally bicompact groups}, Dokl.\ Akad.\ Nauk SSSR \textbf{132} (1960), 1035--1037 (Russian); English transl., Soviet Math.\ Dokl.\ \textbf{1} (1960), 720--722.
+
+\bibitem{Pasynkov1962}
+B.\ A.\ Pasynkov, \emph{On the coincidence of various definitions of dimension for factor spaces of locally compact groups}, Uspekhi Mat.\ Nauk \textbf{17} (1962), no.~5 (107), 129--135 (Russian).
+
+\bibitem{Shakhmatov1990a}
+D.\ B.\ Shakhmatov, \emph{A survey of current researches and open problems in the dimension theory of topological groups}, Questions Answers Gen.\ Topology \textbf{8} (1990), no.~1, 101--128.
+
+\bibitem{Shakhmatov1990b}
+D.\ B.\ Shakhmatov, \emph{Imbeddings into topological groups preserving dimensions}, Topology Appl.\ \textbf{36} (1990), no.~2, 181--204.
+\end{thebibliography}
+
+\end{document}

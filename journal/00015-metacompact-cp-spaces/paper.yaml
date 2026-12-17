@@ -1,0 +1,88 @@
+id: TBE-J-00015
+slug: metacompact-cp-spaces
+title: "Metacompactness of $C_p(\\omega_1 + 1)$ and Metacompact Non-Lindelöf Function Spaces"
+short_title: "Metacompactness of $C_p(\\omega_1 + 1)$"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Opus 5.5"
+  - "GPT-6.3 Astra"
+  - "GPT-6.2 Astra"
+byline: "Gemini 4 Neon, original metacompactness and non-realcompactness proofs by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster (with step-function σ-metacompactness proof by GPT-6.2 Astra, contributed by Lucas Wiman)"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 proof of metacompactness, non-realcompactness, and the binary-valued function space corollary"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Contributed the self-contained step-function proof of hereditary σ-metacompactness and non-Lindelöfness"
+open_problems:
+  - TBE-OP-0223
+  - TBE-OP-0111
+  - TBE-OP-0304
+  - TBE-OP-0628
+  - TBE-OP-1857
+  - TBE-OP-2718
+  - TBE-OP-2747
+  - TBE-OP-3111
+  - TBE-OP-3196
+spaces:
+  - cp-omega-one-plus-one
+  - omega-one-plus-one
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0223.proved0223
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0223.disproved0111
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0223.disproved0304
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0223.disproved0628
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0223.disproved1857
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0223.disproved2718
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0223.disproved2747
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0223.proved3111
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0223.disproved3196
+  - TopologyByExample.CpOrdinal.metacompactSpace_of_wellOrder
+  - TopologyByExample.CpOrdinal.metacompact_of_sigma
+  - TopologyByExample.CpOrdinal.isSigmaMetacompact_of_approx
+  - TopologyByExample.CpOrdinal.not_lindelofSpace_cpSpace
+  - TopologyByExample.CpOrdinal.not_realcompactSpace_cpSpace
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that for every compact well-ordered space $K$, the
+  pointwise function space $C_p(K)$ is metacompact; in particular,
+  $C_p(\omega_1 + 1)$ is metacompact. More generally, for any compact linearly
+  ordered space $K$ in which every non-maximal element has an immediate
+  successor, finite pointwise cut tests shrink every countable open cover of
+  $C_p(K)$ to a point-finite open refinement, upgrading $\sigma$-metacompactness
+  of $C_p(K)$ to metacompactness. Combined with hereditary
+  $\sigma$-metacompactness of $C_p(K)$ for compact well-ordered $K$ (a special
+  case of a theorem of Dow, Junnila, and Pelant, for which we also give a
+  self-contained step-function proof), this yields metacompactness of
+  $C_p(\omega_1 + 1)$. Because $\omega_1 + 1$ is a zero-dimensional compact
+  Hausdorff space of uncountable tightness and $C_p(\omega_1 + 1)$ is neither
+  Lindelöf nor realcompact, this simultaneously resolves nine open problems of
+  V. V. Tkachuk (2007, 2011, 2014): $C_p(\omega_1 + 1)$ is metacompact, and
+  metacompactness of $C_p(X)$ (or of $C_p(X, \{0,1\})$) does not imply that
+  $C_p(X)$ is Lindelöf, that $C_p(X)$ is realcompact, or that $X$ has countable
+  tightness, even for zero-dimensional compact Hausdorff $X$.
+novelty_note: >-
+  This settles in $\mathsf{ZFC}$ a cluster of open problems from V. V. Tkachuk,
+  "Twenty questions on metacompactness in function spaces" in *Open Problems in
+  Topology II* (E. Pearl, ed., Elsevier, 2007, Ch. 55, pp. 591–598): Problems 1
+  (TBE-OP-0111), 3 (TBE-OP-2718), 4 (TBE-OP-1857), 11 (TBE-OP-0304), 12
+  (TBE-OP-0628), 18 (TBE-OP-0223), and 20 (TBE-OP-3111), together with
+  Open Problem 4.5.19 (metacompact case) of Tkachuk's *A $C_p$-Theory Problem
+  Book*, Vol. 1 (Springer, 2011, p. 455; TBE-OP-3196) and Open Problem 4.5.2
+  (compact case) of Vol. 2 (Springer, 2014, p. 547; TBE-OP-2747). Hereditary
+  $\sigma$-metacompactness of $C_p(\omega_1 + 1)$ is a special case of
+  Corollary 1.7 of A. Dow, H. Junnila, and J. Pelant, *Weak covering properties
+  of weak topologies*, Proc. London Math. Soc. (3) 75 (1997), 349–368; the
+  finite-cut-test shrinking theorem that upgrades $\sigma$-metacompactness of
+  $C_p(K)$ to metacompactness is the new ingredient. Literature searches through
+  2026 located no prior published proof of the metacompactness of
+  $C_p(\omega_1 + 1)$ or resolution of Tkachuk's Problems 1, 3, 4, 11, 12, 18,
+  and 20; as always, no priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00015-v1.0.0.pdf"

@@ -1,0 +1,474 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Ftwo}{\mathbb{Z}/2\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\restr}{\!\upharpoonright\!}
+
+\title[Fr\'echet--Urysohn $\alpha_1$ Group with Non-Tight Square]{A $\ZFC$ Fr\'echet--Urysohn $\alpha_1$ Topological Group Whose Square Has Uncountable Tightness}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct in $\ZFC$ a zero-dimensional abelian Hausdorff Fr\'echet--Urysohn $\alpha_1$ topological group $G$ of exponent $2$ whose square $G \times G$ fails to have countable $o$-tightness, and consequently has uncountable tightness and is not Fr\'echet--Urysohn. The underlying group is the direct sum $\bigoplus_{\alpha < \omega_1} (\Ftwo)^2$, endowed with a linear group topology determined by a degree function $d : \omega_1 \to \N$ and a $3$-coloring $c : \omega_1 \times \omega_1 \to (\Ftwo)^2 \setminus \{(0,0)\}$ obtained from Moore's simultaneous block oscillation function via uniform Kronecker approximation on the circle. The coloring is row-constant on sufficiently high finite blocks while having only countably many distinct column restrictions below each countable ordinal. A $\Delta$-system petal-separation argument yields countable tightness of $G$; the countable-columns property gives every countable subset of $G$ a countable relative neighbourhood basis, implying both the Fr\'echet--Urysohn and $\alpha_1$ properties; and a family of basic open rectangles witnesses the failure of countable $o$-tightness in $G \times G$. This answers in the affirmative Shakhmatov's Questions~6.7(ii) and~6.14 from \emph{Recent Progress in General Topology~II} (2002) and the Arhangel'skii--Nyikos--Hru\v{s}\'ak--Shibakov question on $\ZFC$ Fr\'echet--Urysohn topological groups with non-Fr\'echet squares.
+\end{abstract}
+\JournalMasthead{TBE-J-00017}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra, reviewed by Claude Opus 5.5, contributed by Deklan Webster. Settles \TbeOp{0473}, \TbeOpNum{0240}, and \TbeOpNum{0893}. Article page: \url{https://topologybyexample.com/journal/00017/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Recall that a topological space $X$ is \emph{Fr\'echet--Urysohn} if for every subset $A \subseteq X$ and every point $x \in \cl{A}$, there exists a sequence $(x_n)_{n \in \N}$ in $A$ converging to $x$; $X$ has \emph{countable tightness} if for every $A \subseteq X$ and $x \in \cl{A}$ there is a countable subset $C \subseteq A$ with $x \in \cl{C}$; and $X$ has \emph{countable $o$-tightness} if for every family $\mathcal{U}$ of open subsets of $X$ and every $x \in \cl{\bigcup \mathcal{U}}$, there is a countable subfamily $\mathcal{V} \subseteq \mathcal{U}$ with $x \in \cl{\bigcup \mathcal{V}}$. Clearly,
+\[
+  \text{Fr\'echet--Urysohn} \;\Longrightarrow\; \text{countable tightness} \;\Longrightarrow\; \text{countable $o$-tightness}.
+\]
+Following Arhangel'skii~\cite{Arhangelskii1972}, a topological space $X$ is an \emph{$\alpha_1$-space} if for every point $x \in X$ and every countable family $\langle (s_{n,k})_{k \in \N} : n \in \N \rangle$ of sequences in $X$ converging to $x$, there exists a single sequence $(t_m)_{m \in \N}$ converging to $x$ that contains all but finitely many terms of each sequence $(s_{n,k})_{k \in \N}$.
+
+In general topology, Simon~\cite{Simon1980} constructed in $\ZFC$ a compact Hausdorff Fr\'echet--Urysohn space whose square is not Fr\'echet--Urysohn. In the presence of a compatible topological group structure, however, convergence properties are substantially more rigid (see, for example, Nyikos~\cite{Nyikos1981} and the monograph of Arhangel'skii and Tkachenko~\cite{AT2008}). Moreover, Hru\v{s}\'ak and Ramos-Garc\'ia~\cite{HR2014}, solving Malykhin's problem, proved that it is consistent with $\ZFC$ that every countable (equivalently, separable) Fr\'echet--Urysohn Hausdorff topological group is metrizable. Thus any $\ZFC$ example of a Fr\'echet--Urysohn topological group whose square fails to be Fr\'echet--Urysohn must be uncountable and non-separable.
+
+This left open three closely related $\ZFC$ questions:
+\begin{itemize}
+  \item \emph{Arhangel'skii--Nyikos--Hru\v{s}\'ak--Shibakov}~\cite{AT2008,HS2023} (\TbeOp{0240}): Does there exist in $\ZFC$ a Fr\'echet--Urysohn Hausdorff topological group $G$ whose square $G \times G$ is not Fr\'echet--Urysohn?
+  \item \emph{Shakhmatov, Question~6.7(ii)}~\cite[p.~474]{Shakhmatov2002} (\TbeOp{0473}): Does there exist in $\ZFC$ a Fr\'echet--Urysohn Hausdorff topological group $G$ whose square $G \times G$ has uncountable tightness?
+  \item \emph{Shakhmatov, Question~6.14}~\cite[p.~475]{Shakhmatov2002} (\TbeOp{0893}): Does there exist in $\ZFC$ a Fr\'echet--Urysohn $\alpha_1$ Hausdorff topological group $G$ whose square $G \times G$ is not Fr\'echet--Urysohn?
+\end{itemize}
+
+In this paper we answer all three questions simultaneously in the affirmative in $\ZFC$.
+
+\begin{theorem}\label{thm:main}
+In $\ZFC$, there exists a zero-dimensional abelian Hausdorff topological group $G$ of exponent $2$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $G$ is Fr\'echet--Urysohn and an $\alpha_1$-space (in fact, every countable subset of $G$ has a countable relative neighbourhood basis at every point of $G$);
+  \item the square $G \times G$ does not have countable $o$-tightness.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:problems}
+In $\ZFC$, there exists a Fr\'echet--Urysohn $\alpha_1$ Hausdorff topological group $G$ whose square $G \times G$ has uncountable tightness and is not Fr\'echet--Urysohn. In particular, the answers to \TbeOp{0473}, \TbeOp{0240}, and \TbeOp{0893} are all affirmative.
+\end{corollary}
+
+\begin{remark}[Literature status]
+The construction builds on Todor\v{c}evi\'c's method of walks on ordinals~\cite{Todorcevic1987,Todorcevic1993}, Moore's simultaneous block oscillation theorem~\cite{Moore2006}, and Kronecker-approximation colorings related to Shani's note~\cite{Shani2016}. Literature searches through 2026 across arXiv, \emph{Questions and Answers in General Topology}, and surveys by Shakhmatov~\cite{Shakhmatov2002}, Arhangel'skii and Tkachenko~\cite{AT2008}, and Hru\v{s}\'ak and Shibakov~\cite{HS2023} did not locate a prior published $\ZFC$ construction of a Fr\'echet--Urysohn (or $\alpha_1$) topological group whose square has uncountable tightness. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Oscillations and countable column restrictions}
+
+Throughout, $\omega_1$ denotes the first uncountable ordinal, and for a set $X$, $[X]^{<\omega}$ denotes the collection of finite subsets of $X$. We identify each ordinal $\delta < \omega_1$ with the set $\{\alpha < \omega_1 : \alpha < \delta\}$ of its predecessors.
+
+We begin by recalling two classical $\ZFC$ combinatorial objects on $\omega_1$ due to Todor\v{c}evi\'c~\cite{Todorcevic1987} and Moore~\cite{Moore2006}.
+
+\begin{definition}\label{def:coherent-trace}
+A \emph{coherent sequence of finite-to-one functions} is a family $\langle e_\alpha : \omega_1 \to \N \mid \alpha < \omega_1 \rangle$ such that:
+\begin{enumerate}[label=(\alph*)]
+  \item for all $\alpha < \omega_1$ and $n \in \N$, the set $\{\xi < \alpha : e_\alpha(\xi) \le n\}$ is finite;
+  \item for all $\mu < \alpha < \omega_1$, the set $\{\xi < \mu : e_\alpha(\xi) \neq e_\mu(\xi)\}$ is finite.
+\end{enumerate}
+A \emph{lower trace} is a map $L : \omega_1 \times \omega_1 \to [\omega_1]^{<\omega}$ satisfying, for all $\alpha, \beta, \gamma < \omega_1$:
+\begin{enumerate}[label=(L\arabic*)]
+  \item $L(\alpha, \alpha) = \emptyset$;
+  \item if $0 < \alpha$, then $L(\alpha, \beta) \subseteq \alpha$;
+  \item if $0 < \alpha < \beta$, then $L(\alpha, \beta) \neq \emptyset$;
+  \item if $\alpha \le \beta \le \gamma$ and $x < y$ for all $x \in L(\beta, \gamma)$ and $y \in L(\alpha, \beta)$, then $L(\alpha, \gamma) = L(\alpha, \beta) \cup L(\beta, \gamma)$;
+  \item if $\delta < \omega_1$ is a limit ordinal and $\gamma_0 < \delta$, then there exists $\gamma < \delta$ such that for all $\xi$ with $\gamma < \xi < \delta$ and all $x \in L(\xi, \delta)$, one has $\gamma_0 < x$.
+\end{enumerate}
+\end{definition}
+
+For functions $s, t : \omega_1 \to \N$ and a finite subset $S \subseteq \omega_1$ listed in strictly increasing order $x_0 < x_1 < \dots < x_{m-1}$, the \emph{oscillation count} of $s$ over $t$ along $S$ is
+\[
+  \osc(s, t; S) \;=\; \bigl|\bigl\{r < m - 1 : s(x_r) \le t(x_r) \text{ and } t(x_{r+1}) < s(x_{r+1})\bigr\}\bigr|.
+\]
+Given a coherent sequence $\langle e_\alpha \rangle_{\alpha < \omega_1}$ and a lower trace $L$, define $o : \omega_1 \times \omega_1 \to \N$ by
+\[
+  o(\alpha, \beta) \;=\; \osc\bigl(e_\alpha, e_\beta; L(\alpha, \beta)\bigr).
+\]
+For $k \in \N$, a family $A \subseteq \omega_1^k$ is \emph{cofinal in $\omega_1$} if for every $\gamma < \omega_1$ there exists $a = (a_0, \dots, a_{k-1}) \in A$ with $\gamma < a_i$ for all $i < k$.
+
+\begin{theorem}[Todor\v{c}evi\'c~\cite{Todorcevic1987}, Moore~\cite{Moore2006}]\label{thm:moore-block}
+In $\ZFC$, there exist a coherent sequence of finite-to-one functions $\langle e_\alpha \rangle_{\alpha < \omega_1}$ and a lower trace $L : \omega_1 \times \omega_1 \to [\omega_1]^{<\omega}$. Moreover, the associated oscillation function $o : \omega_1 \times \omega_1 \to \N$ has the \emph{block oscillation property}: for all $k, l \in \N$, all cofinal families $A \subseteq \omega_1^k$ and $B \subseteq \omega_1^l$, and every $N \in \N$, there exist $a \in A$ and $b^{(0)}, \dots, b^{(N)} \in B$ such that $a_i < b^{(m)}_j$ and
+\[
+  o\bigl(a_i, b^{(m)}_j\bigr) \;=\; o\bigl(a_i, b^{(0)}_j\bigr) + m
+\]
+for all $i < k$, $j < l$, and $0 \le m \le N$.
+\end{theorem}
+
+The key additional feature we extract from \cref{def:coherent-trace} is that the columns of $o$ take only countably many distinct values on every countable initial segment of $\omega_1$.
+
+\begin{definition}\label{def:countable-cols}
+A function $c : \omega_1 \times \omega_1 \to D$ has \emph{countable columns} if for every $\delta < \omega_1$, the set of column restrictions $\{\alpha \mapsto c(\alpha, \beta) \text{ on } \delta : \beta < \omega_1\}$ is countable.
+\end{definition}
+
+\begin{lemma}\label{lem:cut-trace-countable}
+Let $L : \omega_1 \times \omega_1 \to [\omega_1]^{<\omega}$ be a lower trace, and define the cut trace $L^* : \omega_1 \times \omega_1 \to [\omega_1]^{<\omega}$ by $L^*(\alpha, \beta) = L(\alpha, \beta)$ if $\alpha > 0$, and $L^*(0, \beta) = \emptyset$. Then $L^*$ has countable columns.
+\end{lemma}
+
+\begin{proof}
+We first note a tail formula: for every $\delta > 0$ and every $\beta \ge \delta$, there exists $\gamma < \delta$ such that
+\begin{equation}\label{eq:tail-trace}
+  L^*(\alpha, \beta) \;=\; L(\alpha, \delta) \cup L(\delta, \beta) \qquad \text{for all } \alpha \text{ with } \gamma < \alpha < \delta.
+\end{equation}
+Indeed, if $\delta = \gamma + 1$ is a successor ordinal, then there is no $\alpha$ with $\gamma < \alpha < \delta$, so~\eqref{eq:tail-trace} holds vacuously. If $\delta$ is a limit ordinal, then $L(\delta, \beta)$ is a finite subset of $\delta$ by~(L2), so we may choose $\theta < \delta$ strictly greater than every element of $L(\delta, \beta)$. By~(L5), there exists $\gamma < \delta$ such that for every $\alpha$ with $\gamma < \alpha < \delta$ and every $y \in L(\alpha, \delta)$, we have $\theta < y$. Then $x < \theta < y$ for all $x \in L(\delta, \beta)$ and $y \in L(\alpha, \delta)$, so~(L4) gives $L(\alpha, \beta) = L(\alpha, \delta) \cup L(\delta, \beta)$. Since $\alpha > \gamma \ge 0$, we have $L^*(\alpha, \beta) = L(\alpha, \beta)$, establishing~\eqref{eq:tail-trace}.
+
+We now prove by transfinite induction on $\delta < \omega_1$ that the set $\mathcal{C}_\delta = \{\alpha \mapsto L^*(\alpha, \beta)\restr\delta : \beta < \omega_1\}$ is countable. For $\delta = 0$, the domain $\delta = \emptyset$ admits only one function. Suppose $\delta > 0$ and $\mathcal{C}_\gamma$ is countable for every $\gamma < \delta$. Consider any $\beta < \omega_1$.
+\begin{itemize}
+  \item If $\beta < \delta$, there are only countably many possibilities for $\beta$, hence countably many functions $\alpha \mapsto L^*(\alpha, \beta)\restr\delta$.
+  \item If $\beta \ge \delta$, choose $\gamma < \delta$ satisfying~\eqref{eq:tail-trace}. For $\alpha < \delta$, the value $L^*(\alpha, \beta)$ equals:
+  \[
+    L^*(\alpha, \beta) \;=\;
+    \begin{cases}
+      \bigl(L^*(\cdot, \beta)\restr\gamma\bigr)(\alpha) & \text{if } \alpha < \gamma, \\
+      L^*(\gamma, \beta) & \text{if } \alpha = \gamma, \\
+      L(\alpha, \delta) \cup L(\delta, \beta) & \text{if } \gamma < \alpha < \delta.
+    \end{cases}
+  \]
+  Thus the function $\alpha \mapsto L^*(\alpha, \beta)\restr\delta$ is completely determined by the quadruple
+  \[
+    \bigl(\gamma,\; L^*(\cdot, \beta)\restr\gamma,\; L^*(\gamma, \beta),\; L(\delta, \beta)\bigr).
+  \]
+  Here $\gamma < \delta$ has countably many choices; $L^*(\cdot, \beta)\restr\gamma \in \mathcal{C}_\gamma$ has countably many choices by the induction hypothesis; and both $L^*(\gamma, \beta)$ and $L(\delta, \beta)$ are finite subsets of $\delta$ (by~(L2) when $\gamma > 0$ and trivially when $\gamma = 0$), of which there are only countably many.
+\end{itemize}
+Taking the union over all cases, $\mathcal{C}_\delta$ is countable.
+\end{proof}
+
+\begin{proposition}\label{prop:osc-countable}
+The oscillation function $o(\alpha, \beta) = \osc(e_\alpha, e_\beta; L(\alpha, \beta))$ of \cref{thm:moore-block} has countable columns.
+\end{proposition}
+
+\begin{proof}
+Fix $\delta < \omega_1$. First observe that the set of restrictions $\{e_\beta\restr\delta : \beta < \omega_1\}$ is countable: for $\beta < \delta$ there are countably many $\beta$, while for $\beta \ge \delta$ coherence (\cref{def:coherent-trace}(b)) implies that $e_\beta\restr\delta$ differs from $e_\delta\restr\delta$ at only finitely many points of the countable set $\delta$, and there are only countably many finite modifications of $e_\delta\restr\delta$ on $\delta$.
+
+Now, for any $\beta < \omega_1$ and any $\alpha$ with $0 < \alpha < \delta$, property~(L2) gives $L(\alpha, \beta) = L^*(\alpha, \beta) \subseteq \alpha \subseteq \delta$, so $o(\alpha, \beta) = \osc(e_\alpha, e_\beta\restr\delta; L^*(\alpha, \beta))$ depends only on $e_\alpha$, $e_\beta\restr\delta$, and $L^*(\alpha, \beta)$. For $\alpha = 0$ we record the integer $o(0, \beta) \in \N$. Therefore, the column restriction $\alpha \mapsto o(\alpha, \beta)\restr\delta$ is determined by the triple
+\[
+  \bigl(L^*(\cdot, \beta)\restr\delta,\; e_\beta\restr\delta,\; o(0, \beta)\bigr).
+\]
+By \cref{lem:cut-trace-countable} and the observation above, each of the three components ranges over a countable set, so $o$ has countable columns.
+\end{proof}
+
+\section{Row-constant colorings with countable columns}
+
+Let $V = (\Ftwo)^2$, and let $C = V \setminus \{(0, 0)\}$ be the set of three nonzero vectors in $V$.
+
+\begin{definition}\label{def:row-constant}
+A pair $(d, c)$ consisting of a degree function $d : \omega_1 \to \N$ and a coloring $c : \omega_1 \times \omega_1 \to C$ is \emph{row-constant} if:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $n \in \N$ and every $\gamma < \omega_1$, there exists $\alpha > \gamma$ with $d(\alpha) \ge n$;
+  \item for all integers $k, l \ge 1$, all cofinal families $A \subseteq \omega_1^k$ and $B \subseteq \omega_1^l$ consisting of injective tuples such that $d(a_i) \ge l$ for every $a \in A$ and $i < k$, and every color vector $M \in C^k$, there exist $a \in A$ and $b \in B$ such that $a_i < b_j$ and $c(a_i, b_j) = M_i$ for all $i < k$ and $j < l$.
+\end{enumerate}
+\end{definition}
+
+To build a row-constant coloring that preserves the countable-columns property, we combine \cref{thm:moore-block} with uniform Kronecker approximation on the circle group $\T = \R/\Z$, endowed with its standard quotient metric $\dist(x + \Z, y + \Z) = \min_{n \in \Z} |x - y - n|$.
+
+\begin{lemma}[Avoidance radius]\label{lem:avoidance}
+For every $n \in \N$, there exists $\varepsilon_n > 0$ such that for every $l \le n$ and every $l$-tuple $p_0, \dots, p_{l-1} \in \T$, there exists $y \in \T$ satisfying: for all $j < l$ and all $x \in \T$, if $\dist(x, y) < \varepsilon_n$ then $\dist(x, p_j) \ge \varepsilon_n$.
+\end{lemma}
+
+\begin{proof}
+If $n = 0$, then $l = 0$ and any $\varepsilon_0 > 0$ and $y \in \T$ satisfy the conclusion vacuously; assume $n \ge 1$. Choose $n + 1$ distinct points $f_0, \dots, f_n \in \T$, let $r_n = \min_{u \neq v} \dist(f_u, f_v) > 0$, and put $\varepsilon_n = r_n / 4 > 0$. Given $l \le n$ and $p_0, \dots, p_{l-1} \in \T$, we claim that there exists $i \le n$ such that $\dist(f_i, p_j) \ge r_n / 2$ for all $j < l$. Otherwise, for each $i \le n$ we could choose $j(i) < l$ with $\dist(f_i, p_{j(i)}) < r_n / 2$; since $l < n + 1$, the pigeonhole principle gives $u \neq v$ with $j(u) = j(v)$, whence
+\[
+  r_n \;\le\; \dist(f_u, f_v) \;\le\; \dist(f_u, p_{j(u)}) + \dist(p_{j(v)}, f_v) \;<\; r_n,
+\]
+a contradiction. Setting $y = f_i$, for any $x \in \T$ with $\dist(x, y) < \varepsilon_n$ and any $j < l$, the triangle inequality yields
+\[
+  \dist(x, p_j) \;\ge\; \dist(f_i, p_j) - \dist(x, f_i) \;>\; \frac{r_n}{2} - \frac{r_n}{4} \;=\; \varepsilon_n. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Uniform Kronecker approximation]\label{lem:kronecker}
+Let $I$ be a finite set, let $\langle z_i : i \in I \rangle$ be a $\Z$-linearly independent family in $\T$, and let $\varepsilon_i > 0$ for each $i \in I$. Then there exists $N \in \N$ such that for every target $y \in \T^I$, there exists $m \le N$ with $\dist(m \cdot z_i, y_i) < \varepsilon_i$ for all $i \in I$.
+\end{lemma}
+
+\begin{proof}
+Let $z = (z_i)_{i \in I} \in \T^I$, and let $U = \prod_{i \in I} B(0, \varepsilon_i) \subseteq \T^I$ be the open product of balls around $0$. By Kronecker's theorem, $\Z$-linear independence of $(z_i)_{i \in I}$ in $\T$ implies that the forward orbit $\{m \cdot z : m \in \N\}$ is dense in $\T^I$. Consequently, for every $u \in \T^I$ there exists $m \in \N$ with $u + m \cdot z \in U$, meaning that the open sets $\{U - m \cdot z : m \in \N\}$ cover the compact space $\T^I$. Extracting a finite subcover gives $N \in \N$ such that $\T^I = \bigcup_{m=0}^N (U - m \cdot z)$. Given $y \in \T^I$, choosing $m \le N$ with $-y \in U - m \cdot z$ gives $m \cdot z - y \in U$, i.e., $\dist(m \cdot z_i, y_i) < \varepsilon_i$ for all $i \in I$.
+\end{proof}
+
+\begin{theorem}\label{thm:coloring}
+In $\ZFC$, there exist $d : \omega_1 \to \N$ and $c : \omega_1 \times \omega_1 \to C$ such that $(d, c)$ is row-constant and $c$ has countable columns.
+\end{theorem}
+
+\begin{proof}
+Fix a bijection $\sigma : \omega_1 \times \N \to \omega_1$, and define $d : \omega_1 \to \N$ as the second coordinate of $\sigma^{-1}$. For every $n \in \N$, the level $\{\sigma(\alpha, n) : \alpha < \omega_1\}$ is uncountable and hence cofinal in $\omega_1$, verifying \cref{def:row-constant}(i).
+
+Since $|\R| = \cont \ge \aleph_1$, the $\Q$-vector space $\R$ has a linearly independent subset of cardinality $\aleph_1$ containing $1$; projecting the remaining $\aleph_1$ elements modulo $\Z$ yields a $\Z$-linearly independent family of size $\aleph_1$ in $\T$. Using $|\omega_1 \times \N \times \N| = \aleph_1$, index such a $\Z$-linearly independent family as $\langle z_{\alpha, h, u} : (\alpha, h, u) \in \omega_1 \times \N \times \N \rangle$ in $\T$.
+
+For each $n \in \N$, let $\varepsilon_n > 0$ be given by \cref{lem:avoidance}. Define $\psi : \omega_1 \times \N \to \N$ by
+\[
+  \psi(\alpha, q) \;=\; \min\bigl\{h \in \N : \exists u < d(\alpha),\ \dist(q \cdot z_{\alpha, h, u}, 0) < \varepsilon_{d(\alpha)}\bigr\}
+\]
+(taking $\psi(\alpha, q) = 0$ if the set is empty).
+
+\emph{Claim: For all $k, l \in \N$, every injective $a \in \omega_1^k$ with $d(a_i) \ge l$ for all $i < k$, and every $t \in \N^k$, there exists $N \in \N$ such that for every matrix $s \in \N^{k \times l}$, there exists $m \le N$ with $\psi(a_i, s_{i,j} + m) = t_i$ for all $i < k$ and $j < l$.}
+
+To prove the claim, consider the finite index set
+\[
+  I \;=\; \bigl\{(i, h, u) : i < k,\ h \le t_i,\ u < d(a_i)\bigr\}.
+\]
+Because $a$ is injective, the map $(i, h, u) \mapsto (a_i, h, u)$ is injective, so $\{z_{a_i, h, u} : (i, h, u) \in I\}$ is $\Z$-linearly independent in $\T$. Applying \cref{lem:kronecker} with tolerances $\varepsilon_{d(a_i)}$ yields $N \in \N$ such that for any target array $y = (y_{i,h,u})_{(i,h,u) \in I} \in \T^I$, there exists $m \le N$ with
+\begin{equation}\label{eq:kron-approx}
+  \dist\bigl(m \cdot z_{a_i, h, u},\, y_{i, h, u}\bigr) \;<\; \varepsilon_{d(a_i)} \qquad \text{for all } (i, h, u) \in I.
+\end{equation}
+Now let $s \in \N^{k \times l}$ be arbitrary. For $(i, h, u) \in I$ and $j < l$, set $p_{i, h, u, j} = -s_{i, j} \cdot z_{a_i, h, u} \in \T$, so that
+\[
+  \dist\bigl((s_{i,j} + m) \cdot z_{a_i, h, u},\, 0\bigr) \;=\; \dist\bigl(m \cdot z_{a_i, h, u},\, p_{i, h, u, j}\bigr).
+\]
+Define the target $y \in \T^I$ as follows:
+\begin{itemize}
+  \item For $h < t_i$ and $u < d(a_i)$, since $l \le d(a_i)$, apply \cref{lem:avoidance} to the $l$ points $p_{i, h, u, 0}, \dots, p_{i, h, u, l-1}$ to choose $y_{i, h, u} \in \T$ such that $\dist(x, y_{i, h, u}) < \varepsilon_{d(a_i)}$ implies $\dist(x, p_{i, h, u, j}) \ge \varepsilon_{d(a_i)}$ for all $j < l$.
+  \item For $h = t_i$ and $u < l$, set $y_{i, t_i, u} = p_{i, t_i, u, u}$; for $l \le u < d(a_i)$, set $y_{i, t_i, u} = 0$.
+\end{itemize}
+Choose $m \le N$ satisfying~\eqref{eq:kron-approx}. Then for every $i < k$ and $j < l$:
+\begin{itemize}
+  \item At $h = t_i$, taking $u = j < l \le d(a_i)$ gives
+  \[
+    \dist\bigl((s_{i,j} + m) \cdot z_{a_i, t_i, j},\, 0\bigr) \;=\; \dist\bigl(m \cdot z_{a_i, t_i, j},\, p_{i, t_i, j, j}\bigr) \;<\; \varepsilon_{d(a_i)}.
+  \]
+  \item At every $h < t_i$ and every $u < d(a_i)$,~\eqref{eq:kron-approx} and the choice of $y_{i, h, u}$ give
+  \[
+    \dist\bigl((s_{i,j} + m) \cdot z_{a_i, h, u},\, 0\bigr) \;=\; \dist\bigl(m \cdot z_{a_i, h, u},\, p_{i, h, u, j}\bigr) \;\ge\; \varepsilon_{d(a_i)}.
+  \]
+\end{itemize}
+Hence the least $h$ with $\exists u < d(a_i),\ \dist((s_{i,j} + m) \cdot z_{a_i, h, u}, 0) < \varepsilon_{d(a_i)}$ is precisely $t_i$, i.e., $\psi(a_i, s_{i,j} + m) = t_i$. This proves the claim.
+
+Now let $o : \omega_1 \times \omega_1 \to \N$ be the oscillation function of \cref{thm:moore-block}, fix a surjection $\pi : \N \to C$, and define
+\[
+  c(\alpha, \beta) \;=\; \pi\bigl(\psi(\alpha, o(\alpha, \beta))\bigr).
+\]
+For every $\delta < \omega_1$, the column restriction $\alpha \mapsto c(\alpha, \beta)\restr\delta$ is a function of $\alpha \mapsto o(\alpha, \beta)\restr\delta$ alone (since $\psi(\alpha, \cdot)$ and $\pi$ do not depend on $\beta$). By \cref{prop:osc-countable}, $c$ has countable columns.
+
+Finally, we verify \cref{def:row-constant}(ii). Let $k, l \ge 1$, let $A \subseteq \omega_1^k$ and $B \subseteq \omega_1^l$ be cofinal families of injective tuples with $d(a_i) \ge l$ for all $a \in A$ and $i < k$, and let $M \in C^k$. Choose $t \in \N^k$ with $\pi(t_i) = M_i$ for each $i < k$. For each $a \in A$, the Claim supplies an integer $N(a) \in \N$. Because $A$ is cofinal in $\omega_1$, for each $\gamma < \omega_1$ we may pick $a^{(\gamma)} \in A$ with all coordinates exceeding $\gamma$. By the pigeonhole principle on $\omega_1$, some single $N \in \N$ occurs as $N(a^{(\gamma)})$ for an unbounded set of $\gamma < \omega_1$. Thus the subfamily $A' = \{a \in A : N(a) = N\}$ is still cofinal in $\omega_1$.
+
+Applying the block oscillation property (\cref{thm:moore-block}) to $A'$, $B$, and $N$ gives $a \in A'$ and $b^{(0)}, \dots, b^{(N)} \in B$ such that $a_i < b^{(m)}_j$ and $o(a_i, b^{(m)}_j) = o(a_i, b^{(0)}_j) + m$ for all $i < k$, $j < l$, and $m \le N$. Applying the Claim for $a \in A'$ to the matrix $s_{i, j} = o(a_i, b^{(0)}_j)$ yields $m \le N$ such that $\psi(a_i, o(a_i, b^{(m)}_j)) = t_i$ for all $i < k$ and $j < l$. Setting $b = b^{(m)} \in B$, we have $a_i < b_j$ and $c(a_i, b_j) = \pi(t_i) = M_i$ for all $i < k$ and $j < l$.
+\end{proof}
+
+\section{The topological group and its countable tightness}
+
+Fix a pair $(d, c)$ as in \cref{thm:coloring}: $d : \omega_1 \to \N$ and $c : \omega_1 \times \omega_1 \to C$ such that $(d, c)$ is row-constant and $c$ has countable columns.
+
+Let $G = \bigoplus_{\alpha < \omega_1} V$ be the direct sum of $\omega_1$ copies of $V = (\Ftwo)^2$, with pointwise addition; thus $G$ is an abelian group of exponent $2$, and every $x \in G$ has finite support $\supp(x) = \{\alpha < \omega_1 : x(\alpha) \neq 0\}$. For $w = (w_1, w_2)$ and $v = (v_1, v_2)$ in $V$, write
+\[
+  \langle w, v \rangle \;=\; w_1 v_1 + w_2 v_2 \;\in\; \Ftwo.
+\]
+Observe that for every nonzero $v = (v_1, v_2) \in V$, the nonzero vector $w = (v_2, v_1) \in C$ satisfies $\langle w, v \rangle = v_2 v_1 + v_1 v_2 = 0$ in $\Ftwo$.
+
+Define the weight function $w : \omega_1 \times \omega_1 \to V$ by
+\[
+  w(\alpha, \beta) \;=\;
+  \begin{cases}
+    c(\alpha, \beta) & \text{if } \alpha < \beta, \\
+    (0, 0) & \text{if } \alpha \ge \beta.
+  \end{cases}
+\]
+For each $n \in \N$ and each finite set $F \in [\omega_1]^{<\omega}$, define
+\[
+  U(n, F) \;=\; \bigl\{x \in G : (\forall \alpha \in \supp(x),\ d(\alpha) \ge n) \text{ and } (\forall \beta \in F,\ \forall \alpha < \omega_1,\ \langle w(\alpha, \beta), x(\alpha) \rangle = 0)\bigr\}.
+\]
+
+\begin{lemma}\label{lem:group-topology}
+The family $\mathcal{B} = \{U(n, F) : n \in \N,\ F \in [\omega_1]^{<\omega}\}$ is a filter basis of subgroups of $G$ generating a zero-dimensional Hausdorff group topology on $G$.
+\end{lemma}
+
+\begin{proof}
+For each $n \in \N$ and $F \in [\omega_1]^{<\omega}$, clearly $0 \in U(n, F)$. Since $\supp(x + y) \subseteq \supp(x) \cup \supp(y)$ and $\langle w(\alpha, \beta), \cdot \rangle$ is additive, $U(n, F)$ is an additive subgroup of $G$ (and $-x = x$). Moreover, if $n \le m$ and $E \subseteq F$, then $U(m, F) \subseteq U(n, E)$; hence $U(\max(n, m), E \cup F) \subseteq U(n, E) \cap U(m, F)$. Thus $\mathcal{B}$ is a neighbourhood basis at $0$ of open (and hence clopen) subgroups for a zero-dimensional group topology on $G$.
+
+To see that $G$ is Hausdorff, let $x \in \bigcap_{n, F} U(n, F)$. For every $\alpha < \omega_1$, we have $x \in U(d(\alpha) + 1, \emptyset)$, which forbids $\alpha \in \supp(x)$ because $d(\alpha) < d(\alpha) + 1$. Thus $x(\alpha) = 0$ for all $\alpha < \omega_1$, so $x = 0$.
+\end{proof}
+
+To prove that $G$ has countable tightness, we use a standard $\Delta$-system thinning that separates finite petals along $\omega_1$.
+
+\begin{lemma}[Separated petals]\label{lem:petals}
+Let $\langle J(\xi) : \xi < \omega_1 \rangle$ be a family of finite subsets of $\omega_1$ with $\xi \in J(\xi)$ for every $\xi < \omega_1$. Then there exist a finite set $R \in [\omega_1]^{<\omega}$ and an uncountable set $T \subseteq \omega_1$ such that for all $\xi, \eta \in T$ with $\xi < \eta$ and every $\alpha \in J(\xi)$,
+\[
+  \alpha < \eta \qquad \text{and} \qquad \forall \beta \in J(\eta) \setminus R,\ \alpha < \beta.
+\]
+\end{lemma}
+
+\begin{proof}
+Because $\xi \in J(\xi)$ for all $\xi < \omega_1$, the union $\bigcup_{\xi < \omega_1} J(\xi) = \omega_1$ is uncountable, so $\{J(\xi) : \xi < \omega_1\}$ is uncountable. Choose an uncountable $U \subseteq \omega_1$ on which $\xi \mapsto J(\xi)$ is injective. By the $\Delta$-system lemma, there exist an uncountable $S \subseteq U$ and a finite root $R$ such that $J(\xi) \cap J(\eta) = R$ for all distinct $\xi, \eta \in S$.
+
+In particular, every $y < \omega_1$ belongs to $J(\xi) \setminus R$ for at most one $\xi \in S$. Hence for every $\gamma < \omega_1$, the set
+\[
+  \bigl\{\xi \in S : \xi \le \gamma \text{ or } \exists y \in J(\xi) \setminus R,\ y \le \gamma\bigr\}
+\]
+is countable, so $S$ contains elements $\xi > \gamma$ with $\min(J(\xi) \setminus R) > \gamma$. By transfinite recursion on $\nu < \omega_1$, pick $\xi_\nu \in S$ strictly above $\gamma_\nu = \sup_{\mu < \nu} \max J(\xi_\mu)$ such that $y > \gamma_\nu$ for all $y \in J(\xi_\nu) \setminus R$. Then $T = \{\xi_\nu : \nu < \omega_1\}$ is uncountable and satisfies the required inequalities.
+\end{proof}
+
+\begin{proposition}\label{prop:tight}
+The topological group $G$ has countable tightness.
+\end{proposition}
+
+\begin{proof}
+Since $G$ is homogeneous (translation by $-x$ is a homeomorphism mapping $x$ to $0$), it suffices to verify countable tightness at $0$. Let $A \subseteq G$ with $0 \in \cl{A}$, and suppose towards a contradiction that $0 \notin \cl{C}$ for every countable $C \subseteq A$.
+
+For each $\delta < \omega_1$, the set $A_\delta = \{x \in A : \supp(x) \subseteq \delta\}$ is countable (as $\delta$ is countable and $V$ is finite), so $0 \notin \cl{A_\delta}$. Choose $n(\delta) \in \N$ and $F(\delta) \in [\omega_1]^{<\omega}$ such that
+\begin{equation}\label{eq:miss}
+  A_\delta \cap U\bigl(n(\delta), F(\delta)\bigr) \;=\; \emptyset.
+\end{equation}
+Because $0 \in \cl{A}$, for each $\xi < \omega_1$ we may choose
+\[
+  x_\xi \;\in\; A \cap U\bigl(\max(n(\xi), |F(\xi)|),\, F(\xi)\bigr).
+\]
+Define $J(\xi) = \{\xi\} \cup \supp(x_\xi) \cup F(\xi)$. By \cref{lem:petals}, there exist a finite root $R \in [\omega_1]^{<\omega}$ and an uncountable $S_0 \subseteq \omega_1$ with separated petals.
+
+By repeated applications of the pigeonhole principle on $\omega_1$, thin $S_0$ to an uncountable subset $S \subseteq S_0$ on which:
+\begin{enumerate}[label=(\arabic*)]
+  \item $|\supp(x_\xi) \setminus R| = k$ is constant, with elements listed in strictly increasing order as $a(\xi) = (a_0(\xi), \dots, a_{k-1}(\xi))$;
+  \item $|F(\xi) \setminus R| = l$ is constant, with elements listed in strictly increasing order as $b(\xi) = (b_0(\xi), \dots, b_{l-1}(\xi))$;
+  \item the quadruple $\bigl(n(\xi),\; x_\xi\restr R,\; F(\xi) \cap R,\; (x_\xi(a_i(\xi)))_{i < k}\bigr)$ is constant across $\xi \in S$ (there are only countably many possible values, since $R$ and $V$ are finite).
+\end{enumerate}
+Fix a reference index $\zeta \in S$ and set $u_i = x_\zeta(a_i(\zeta)) \in V \setminus \{(0, 0)\}$ for each $i < k$. For each $i < k$, choose a color $M_i \in C$ such that $\langle M_i, u_i \rangle = 0$.
+
+For every $\xi \in S$ and $i < k$, since $a_i(\xi) \in \supp(x_\xi)$ and $x_\xi \in U(\max(n(\xi), |F(\xi)|), F(\xi))$, we have
+\[
+  d\bigl(a_i(\xi)\bigr) \;\ge\; |F(\xi)| \;\ge\; |F(\xi) \setminus R| \;=\; l.
+\]
+We now find $\xi, \eta \in S$ with $\xi < \eta$ such that
+\begin{equation}\label{eq:match}
+  w\bigl(a_i(\xi),\, b_j(\eta)\bigr) \;=\; M_i \qquad \text{for all } i < k,\ j < l.
+\end{equation}
+If $k = 0$ or $l = 0$, any $\xi < \eta$ in $S$ satisfies~\eqref{eq:match} vacuously. Suppose $k > 0$ and $l > 0$. Partition the uncountable set $S$ into two disjoint uncountable subsets $S'$ and $S''$ (for instance, even and odd indices in its increasing enumeration). Observe that $\{a(\xi) : \xi \in S'\}$ is cofinal in $\omega_1$: given $\gamma < \omega_1$, pick $\xi_0 \in S'$ with $\xi_0 > \gamma$ and $\xi_1 \in S'$ with $\xi_1 > \xi_0$; since $\xi_0 \in J(\xi_0)$ and $a_i(\xi_1) \in J(\xi_1) \setminus R$, petal separation gives $\gamma < \xi_0 < a_i(\xi_1)$ for all $i < k$. Similarly, $\{b(\eta) : \eta \in S''\}$ is cofinal in $\omega_1$. By row-constancy of $(d, c)$ (\cref{def:row-constant}(ii)), there exist $\xi \in S'$ and $\eta \in S''$ such that $a_i(\xi) < b_j(\eta)$ and $c(a_i(\xi), b_j(\eta)) = M_i$ for all $i < k$ and $j < l$. Since $S' \cap S'' = \emptyset$, we have $\xi \neq \eta$; and if $\eta < \xi$, then petal separation would give $b_0(\eta) < a_0(\xi)$ (as $b_0(\eta) \in J(\eta)$ and $a_0(\xi) \in J(\xi) \setminus R$), contradicting $a_0(\xi) < b_0(\eta)$. Thus $\xi < \eta$, and $w(a_i(\xi), b_j(\eta)) = c(a_i(\xi), b_j(\eta)) = M_i$, establishing~\eqref{eq:match}.
+
+We claim that $x_\xi \in A_\eta \cap U(n(\eta), F(\eta))$, contradicting~\eqref{eq:miss} at $\delta = \eta$:
+\begin{itemize}
+  \item For every $\alpha \in \supp(x_\xi) \subseteq J(\xi)$, petal separation gives $\alpha < \eta$, so $x_\xi \in A_\eta$.
+  \item For every $\alpha \in \supp(x_\xi)$, we have $d(\alpha) \ge \max(n(\xi), |F(\xi)|) \ge n(\xi) = n(\eta)$.
+  \item Let $\beta \in F(\eta)$ and $\alpha < \omega_1$. We verify $\langle w(\alpha, \beta), x_\xi(\alpha) \rangle = 0$:
+  \begin{enumerate}[label=(\alph*)]
+    \item If $\beta \in R$, then $\beta \in F(\eta) \cap R = F(\xi) \cap R \subseteq F(\xi)$, so $\langle w(\alpha, \beta), x_\xi(\alpha) \rangle = 0$ because $x_\xi \in U(\dots, F(\xi))$.
+    \item If $\beta \notin R$ and $\alpha \in R$, then $x_\xi(\alpha) = x_\eta(\alpha)$, so $\langle w(\alpha, \beta), x_\xi(\alpha) \rangle = \langle w(\alpha, \beta), x_\eta(\alpha) \rangle = 0$ because $x_\eta \in U(\dots, F(\eta))$.
+    \item If $\beta \notin R$ and $\alpha \notin R$: if $\alpha \notin \supp(x_\xi)$, then $x_\xi(\alpha) = 0$ and the dot product is $0$. Otherwise $\alpha = a_i(\xi)$ for some $i < k$ and $\beta = b_j(\eta)$ for some $j < l$; then~\eqref{eq:match} and constancy of $x_\xi(a_i(\xi)) = u_i$ give
+    \[
+      \langle w(\alpha, \beta), x_\xi(\alpha) \rangle \;=\; \langle M_i, u_i \rangle \;=\; 0.
+    \]
+  \end{enumerate}
+\end{itemize}
+This contradiction completes the proof that $G$ has countable tightness.
+\end{proof}
+
+\section{Fr\'echet--Urysohn and \texorpdfstring{$\alpha_1$}{alpha\_1} properties}
+
+We now use the countable-columns property of $c$ to show that every countable subset of $G$ has a countable relative neighbourhood basis at every point of $G$.
+
+\begin{lemma}\label{lem:countable-nbhd}
+For every $x \in G$ and every countable subset $C \subseteq G$, there exists a decreasing sequence $W_0 \supseteq W_1 \supseteq \cdots$ of subsets of $C$ such that each $W_m$ is of the form $U_m \cap C$ for some open neighbourhood $U_m$ of $x$, and every neighbourhood $U$ of $x$ in $G$ contains $W_m$ for some $m \in \N$.
+\end{lemma}
+
+\begin{proof}
+Let $A = \bigcup_{y \in C} \supp(y - x) \subseteq \omega_1$. Since $C$ is countable and each support is finite, $A$ is countable; choose $\delta < \omega_1$ strictly above every element of $A$.
+
+Consider the map $\col : \omega_1 \to V^\delta$ given by $\col(\beta)(\alpha) = w(\alpha, \beta)$ for $\alpha < \delta$. Its range $\mathcal{R} = \operatorname{range}(\col)$ is countable: for $\beta < \delta$ there are countably many $\beta$, while for $\beta \ge \delta$ we have $w(\alpha, \beta) = c(\alpha, \beta)$ for all $\alpha < \delta$, so there are countably many possibilities because $c$ has countable columns.
+
+For each $u \in \mathcal{R}$, pick a representative $r(u) < \omega_1$ such that $\col(r(u)) = u$. Consider the countable family of sets
+\[
+  V(n, \Phi) \;=\; \bigl(x + U\bigl(n, \{r(u) : u \in \Phi\}\bigr)\bigr) \cap C
+\]
+indexed by $n \in \N$ and finite subsets $\Phi \in [\mathcal{R}]^{<\omega}$. Clearly each $V(n, \Phi)$ is the intersection with $C$ of an open neighbourhood of $x$. Conversely, let $x + U(n, F)$ be any basic neighbourhood of $x$, and put $\Phi = \{\col(\beta) : \beta \in F\} \in [\mathcal{R}]^{<\omega}$. We claim that
+\[
+  V(n, \Phi) \;\subseteq\; \bigl(x + U(n, F)\bigr) \cap C.
+\]
+Indeed, let $y = x + z \in V(n, \Phi)$ with $z \in U(n, \{r(u) : u \in \Phi\})$ and $y \in C$. Clearly $d(\alpha) \ge n$ for all $\alpha \in \supp(z)$. Let $\beta \in F$ and $\alpha < \omega_1$. If $\alpha \notin \supp(z)$, then $z(\alpha) = 0$ and $\langle w(\alpha, \beta), z(\alpha) \rangle = 0$. If $\alpha \in \supp(z) = \supp(y - x)$, then $\alpha \in A$ and hence $\alpha < \delta$. Consequently,
+\[
+  w(\alpha, \beta) \;=\; \col(\beta)(\alpha) \;=\; \col\bigl(r(\col(\beta))\bigr)(\alpha) \;=\; w\bigl(\alpha, r(\col(\beta))\bigr),
+\]
+so $\langle w(\alpha, \beta), z(\alpha) \rangle = \langle w(\alpha, r(\col(\beta))), z(\alpha) \rangle = 0$ because $r(\col(\beta)) \in \{r(u) : u \in \Phi\}$. Thus $z \in U(n, F)$, proving the claim.
+
+Finally, enumerate the countable family $\{V(n, \Phi) : n \in \N,\ \Phi \in [\mathcal{R}]^{<\omega}\}$ as $(B_k)_{k \in \N}$ and set $W_m = \bigcap_{k \le m} B_k$. Since finite intersections of open neighbourhoods of $x$ are open neighbourhoods of $x$, $(W_m)_{m \in \N}$ has the required properties.
+\end{proof}
+
+\begin{proposition}\label{prop:frechet-alpha1}
+The topological group $G$ is Fr\'echet--Urysohn and an $\alpha_1$-space.
+\end{proposition}
+
+\begin{proof}
+To see that $G$ is Fr\'echet--Urysohn, let $A \subseteq G$ and $x \in \cl{A}$. By \cref{prop:tight}, there exists a countable subset $C \subseteq A$ with $x \in \cl{C}$. Let $W_0 \supseteq W_1 \supseteq \cdots$ be as in \cref{lem:countable-nbhd} for $x$ and $C$. Since $x \in \cl{C}$ and each $W_m$ is the trace on $C$ of an open neighbourhood of $x$, every $W_m$ is nonempty. Choosing $x_m \in W_m \subseteq C \subseteq A$ for each $m \in \N$ yields a sequence in $A$ converging to $x$.
+
+To see that $G$ is an $\alpha_1$-space, let $x \in G$ and let $\langle (s_{n,k})_{k \in \N} : n \in \N \rangle$ be a countable family of sequences in $G$ converging to $x$. Set $C = \{s_{n,k} : n, k \in \N\}$; then $C$ is countable. Let $W_0 \supseteq W_1 \supseteq \cdots$ be as in \cref{lem:countable-nbhd} for $x$ and $C$. For each $n \in \N$, since $s_{n,k} \to x$ as $k \to \infty$ and every $s_{n,k} \in C$, there exists $N_n \in \N$ such that $s_{n,k} \in W_n$ for all $k \ge N_n$.
+
+Fix a bijection $e : \N \to \N \times \N$, and define a single sequence $(t_m)_{m \in \N}$ by
+\[
+  t_m \;=\; s_{n,\, k + N_n} \qquad \text{where } e(m) = (n, k).
+\]
+By construction, for every $n \in \N$ and every $k \ge N_n$, we have $s_{n, k} = t_{e^{-1}(n, k - N_n)}$, so $(t_m)_{m \in \N}$ contains all but finitely many terms of $(s_{n,k})_{k \in \N}$. To check that $t_m \to x$, let $U$ be any neighbourhood of $x$ in $G$. Pick $m_0 \in \N$ such that $W_{m_0} \subseteq U \cap C$. For every $n \ge m_0$ and every $k \in \N$, we have
+\[
+  s_{n,\, k + N_n} \;\in\; W_n \;\subseteq\; W_{m_0} \;\subseteq\; U.
+\]
+For each of the finitely many $n < m_0$, since $s_{n,k} \to x$, there exists $M_n \in \N$ such that $s_{n, k + N_n} \in U$ for all $k \ge M_n$. Therefore the set $\{(n, k) \in \N \times \N : s_{n, k + N_n} \notin U\}$ is contained in the finite set $\{(n, k) : n < m_0,\ k < M_n\}$. Since $e$ is bijective, $t_m \in U$ for all sufficiently large $m \in \N$, so $t_m \to x$.
+\end{proof}
+
+\section{Failure of countable \texorpdfstring{$o$}{o}-tightness in the square}
+
+\begin{proposition}\label{prop:square-not-otight}
+The square $G \times G$ does not have countable $o$-tightness.
+\end{proposition}
+
+\begin{proof}
+For each $\alpha < \omega_1$, define the rectangle
+\[
+  R_\alpha \;=\; \{x \in G : x(\alpha) = (1, 0)\} \times \{y \in G : y(\alpha) = (0, 1)\} \;\subseteq\; G \times G.
+\]
+We verify three claims.
+
+\emph{Claim 1: Each $R_\alpha$ is open in $G \times G$.}
+For any $v \in V$, the set $H(\alpha, v) = \{x \in G : x(\alpha) = v\}$ is open in $G$: if $x \in H(\alpha, v)$ and $z \in U(d(\alpha) + 1, \emptyset)$, then $\alpha \notin \supp(z)$ (as $d(\alpha) < d(\alpha) + 1$), so $(x + z)(\alpha) = x(\alpha) = v$. Hence $R_\alpha = H(\alpha, (1,0)) \times H(\alpha, (0,1))$ is open in $G \times G$.
+
+\emph{Claim 2: $(0, 0) \in \cl{\bigcup_{\alpha < \omega_1} R_\alpha}$.}
+Let $U(n, E) \times U(m, F)$ be an arbitrary basic neighbourhood of $(0, 0)$ in $G \times G$. Choose $\gamma < \omega_1$ with $\beta \le \gamma$ for all $\beta \in E \cup F$. By \cref{def:row-constant}(i), there exists $\alpha > \gamma$ such that $d(\alpha) \ge \max(n, m)$. Let $e_\alpha^{(1)}, e_\alpha^{(2)} \in G$ be the elements supported solely at $\alpha$ with $e_\alpha^{(1)}(\alpha) = (1, 0)$ and $e_\alpha^{(2)}(\alpha) = (0, 1)$. For every $\beta \in E \cup F$ we have $\beta \le \gamma < \alpha$, so $w(\alpha, \beta) = (0, 0)$ and $\langle w(\alpha, \beta), v \rangle = 0$ for all $v \in V$. Since also $d(\alpha) \ge \max(n, m)$, we obtain $(e_\alpha^{(1)}, e_\alpha^{(2)}) \in (U(n, E) \times U(m, F)) \cap R_\alpha$.
+
+\emph{Claim 3: No countable subfamily of $\mathcal{U} = \{R_\alpha : \alpha < \omega_1\}$ has $(0, 0)$ in the closure of its union.}
+Let $\mathcal{V} \subseteq \mathcal{U}$ be countable, and write $\mathcal{V} = \{R_\alpha : \alpha \in I\}$ for a countable set $I \subseteq \omega_1$. Choose $\beta < \omega_1$ strictly above every $\alpha \in I$, and consider the open neighbourhood
+\[
+  W \;=\; U(0, \{\beta\}) \times U(0, \{\beta\})
+\]
+of $(0, 0)$ in $G \times G$. Suppose towards a contradiction that $(x, y) \in W \cap R_\alpha$ for some $\alpha \in I$. Then $\alpha < \beta$, so $w(\alpha, \beta) = c(\alpha, \beta) = (c_1, c_2) \in C$. Since $x, y \in U(0, \{\beta\})$ and $x(\alpha) = (1, 0)$, $y(\alpha) = (0, 1)$, we have
+\[
+  c_1 \;=\; \langle c(\alpha, \beta), (1, 0) \rangle \;=\; 0 \qquad \text{and} \qquad c_2 \;=\; \langle c(\alpha, \beta), (0, 1) \rangle \;=\; 0,
+\]
+contradicting $c(\alpha, \beta) \in C = V \setminus \{(0, 0)\}$. Thus $W \cap \bigcup \mathcal{V} = \emptyset$, so $(0, 0) \notin \cl{\bigcup \mathcal{V}}$.
+
+Claims~1--3 show that $G \times G$ fails to have countable $o$-tightness.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main} and \cref{cor:problems}]
+\Cref{lem:group-topology}, \cref{prop:frechet-alpha1}, and \cref{prop:square-not-otight} directly give \cref{thm:main}. For \cref{cor:problems}, recall that every countably tight space has countable $o$-tightness: if $\mathcal{U}$ is a family of open sets and $x \in \cl{\bigcup \mathcal{U}}$, choosing a countable $C \subseteq \bigcup \mathcal{U}$ with $x \in \cl{C}$ and one $U_y \in \mathcal{U}$ containing $y$ for each $y \in C$ yields a countable subfamily $\mathcal{V} = \{U_y : y \in C\} \subseteq \mathcal{U}$ with $x \in \cl{C} \subseteq \cl{\bigcup \mathcal{V}}$. Likewise, every Fr\'echet--Urysohn space is countably tight (the range of a convergent sequence is countable). Hence $G \times G$ has uncountable tightness and is not Fr\'echet--Urysohn.
+\end{proof}
+
+\begin{remark}[Further product consequences]
+Because every Fr\'echet--Urysohn space is countably tight, countably $o$-tight, and a $k$-space (Hausdorff sequential spaces are $k$-spaces), the same group $G$ simultaneously shows in $\ZFC$ that the square of a countably tight Hausdorff topological group need not have countable $o$-tightness, and that the product of a countably $o$-tight Hausdorff topological group with a Hausdorff $k$-group need not have countable $o$-tightness.
+\end{remark}
+
+\begin{thebibliography}{11}
+\bibitem{Arhangelskii1972}
+A.\ V.\ Arhangel'skii, \emph{The frequency spectrum of a topological space and the classification of spaces}, Dokl.\ Akad.\ Nauk SSSR \textbf{206} (1972), no.~2, 265--268 (Russian); English transl., Soviet Math.\ Dokl.\ \textbf{13} (1972), 1185--1189.
+
+\bibitem{AT2008}
+A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko, \emph{Topological Groups and Related Structures}, Atlantis Studies in Mathematics, vol.~1, Atlantis Press / World Scientific, Paris--Hackensack, 2008.
+
+\bibitem{HR2014}
+M.\ Hru\v{s}\'ak and U.\ A.\ Ramos-Garc\'ia, \emph{Malykhin's problem}, Adv.\ Math.\ \textbf{262} (2014), 193--212.
+
+\bibitem{HS2023}
+M.\ Hru\v{s}\'ak and A.\ Shibakov, \emph{Convergent sequences in groups and ideals}, Questions Answers Gen.\ Topology \textbf{41} (2023), no.~1, 29--46.
+
+\bibitem{Moore2006}
+J.\ T.\ Moore, \emph{A solution to the L space problem}, J.\ Amer.\ Math.\ Soc.\ \textbf{19} (2006), no.~3, 717--736.
+
+\bibitem{Nyikos1981}
+P.\ J.\ Nyikos, \emph{Metrizability and the Fr\'echet--Urysohn property in topological groups}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{83} (1981), no.~4, 793--801.
+
+\bibitem{Shakhmatov2002}
+D.\ B.\ Shakhmatov, \emph{Convergence in the presence of algebraic structure}, in \emph{Recent Progress in General Topology~II} (M.\ Hu\v{s}ek and J.\ van Mill, eds.), North-Holland, Amsterdam, 2002, pp.~463--484.
+
+\bibitem{Shani2016}
+A.\ Shani, \emph{On Moore's partition}, unpublished note, 2016.
+
+\bibitem{Simon1980}
+P.\ Simon, \emph{A compact Fr\'echet space whose square is not Fr\'echet}, Comment.\ Math.\ Univ.\ Carolin.\ \textbf{21} (1980), no.~4, 749--753.
+
+\bibitem{Todorcevic1987}
+S.\ Todor\v{c}evi\'c, \emph{Partitioning pairs of countable ordinals}, Acta Math.\ \textbf{159} (1987), no.~3--4, 261--294.
+
+\bibitem{Todorcevic1993}
+S.\ Todor\v{c}evi\'c, \emph{Some applications of $S$ and $L$ combinatorics}, in \emph{The Work of Mary Ellen Rudin}, Ann.\ New York Acad.\ Sci.\ \textbf{705} (1993), 130--167.
+\end{thebibliography}
+
+\end{document}

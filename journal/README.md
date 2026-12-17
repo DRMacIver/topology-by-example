@@ -20,6 +20,9 @@ the journal is machine-checked in Lean 4.
 - **High bar for standalone spaces ("look at this weird space"):** Only if the space has an
   *extremely* interesting property whose broad relevance can be justified directly from the
   literature (answering a longstanding open question being the canonical example).
+- **Internal citation ordering:** When one article builds on or cites another result from
+  our program, publish the cited result first. Being cited by multiple subsequent articles
+  also counts strongly in favour of publishing a result in its own right.
 
 Borderline cases are decided case by case, and this guidance will evolve as the journal
 grows.

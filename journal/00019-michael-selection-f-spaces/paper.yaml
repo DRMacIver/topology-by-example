@@ -1,0 +1,79 @@
+id: TBE-J-00019
+slug: michael-selection-f-spaces
+title: "Failure of Michael's Selection Theorem in Every Non-Locally-Convex F-Space"
+short_title: "Failure of Michael's selection theorem in non-locally-convex F-spaces"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Functional Analysis & Selection Theory"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Opus 5.5"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the solution and Lean 4 formalisation"
+open_problems:
+  - TBE-OP-0770
+  - TBE-OP-0771
+  - TBE-OP-0801
+  - TBE-OP-1001
+  - TBE-OP-1379
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.SelectionObstruction.counterexample
+  - TopologyByExample.OpenProblems.Solutions.SelectionObstruction.hits_target
+  - TopologyByExample.OpenProblems.Solutions.SelectionObstruction.Half.no_convex_nhds
+  - TopologyByExample.OpenProblems.Solutions.SelectionObstruction.disproved0770
+  - TopologyByExample.OpenProblems.Solutions.SelectionObstruction.disproved0771
+  - TopologyByExample.OpenProblems.Solutions.SelectionObstruction.disproved0801
+  - TopologyByExample.OpenProblems.Solutions.SelectionObstruction.disproved1001
+  - TopologyByExample.OpenProblems.Solutions.SelectionObstruction.disproved1379
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that Michael's convex selection theorem fails in
+  every non-locally-convex metrizable Hausdorff real topological vector space
+  $E$, even without completeness and even over a compact metrizable domain.
+  Specifically, given an open neighbourhood $U$ of $0$ in $E$ containing no open
+  convex neighbourhood of $0$, we extract a sequence of finite affinely
+  independent simplices whose vertices converge uniformly to $0$ while each
+  simplex contains a point outside $U$. Taking the compact metrizable product
+  $X = \mathbb{N}^+ \times \prod_{n=0}^{\infty} \Delta_{I_n}$ of the one-point
+  compactification of $\mathbb{N}$ with the corresponding standard simplices,
+  we define a lower semicontinuous multivalued map $F : X \to 2^E$ with nonempty
+  compact convex values that assigns $\{0\}$ at the limit level $\infty$ and
+  the support face of the $n$-th simplex at each isolated level $n$. A
+  Brouwer fixed-point argument forces every continuous selection to hit the
+  escaping point at every level $n$, contradicting continuity at the limit
+  level. Combined with Michael's theorem for Fréchet spaces, this characterizes
+  local convexity among $F$-spaces by the convex selection property, and
+  settles in the negative Michael's Question 3.4 (1990), Dobrowolski's problem
+  on $\ell^{1/2}$, and the Repovš–Semenov question on non-locally-convex
+  $F$-space absolute selectors.
+novelty_note: >-
+  This settles in the negative three closely linked open problems in selection
+  theory (along with their compact-metric variants): Michael's Question 3.4
+  in Open Problems in Topology (1990, Ch. 17, p. 276; TBE-OP-0801 and
+  TBE-OP-1379), Dobrowolski's problem on whether $\ell^{1/2}$ is an absolute
+  selector in Repovš and Semenov's survey in Recent Progress in General
+  Topology III (2014, Problem 3.1, p. 716; arXiv:1401.2257; TBE-OP-0770 and
+  TBE-OP-1001), and the general question of Repovš and Semenov (2014, Sec. 3,
+  p. 716; TBE-OP-0771) on whether any non-locally-convex $F$-space is an
+  absolute selector. The simplex-face obstruction is inspired by V. V.
+  Filippov's counterexample (Comment. Math. Univ. Carolin. 45 (2004), 735–737)
+  to Michael's Question 3.3 on convex $G_\delta$ subsets of Hilbert spaces,
+  here adapted to finite affinely independent simplices inside any
+  non-locally-convex metrizable topological vector space so that every value is
+  compact. The original proof and Lean 4 formalisation were produced by
+  GPT-6.3 Astra and reviewed by Claude Opus 5.5 under the direction of Deklan
+  Webster; the present exposition was written by Gemini 4 Neon. Literature
+  searches through 2026 covering Michael (1956, 1990), Roberts (1977), Kalton,
+  Peck, and Roberts (1984), Repovš and Semenov (1998, 2014), Filippov (2004),
+  and subsequent work on selection theorems in non-locally-convex $F$-spaces
+  located no prior published resolution of these problems; as always, no
+  priority claim is made beyond the checked literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00019-v1.0.0.pdf"

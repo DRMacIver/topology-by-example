@@ -1,0 +1,309 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Nplus}{\mathbb{N}^+}
+\newcommand{\lhalf}{\ell^{1/2}}
+
+\title[Failure of Michael's Selection Theorem in Non-Locally-Convex $F$-Spaces]{Failure of Michael's Selection Theorem in Every Non-Locally-Convex $F$-Space}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that Michael's convex selection theorem fails in every non-locally-convex metrizable Hausdorff real topological vector space $E$, without assuming completeness and already over a compact metrizable domain. Given an open neighbourhood $U$ of $0$ in $E$ containing no open convex neighbourhood of $0$, we extract a sequence of finite affinely independent simplices whose vertices converge uniformly to $0$ while each simplex contains a point outside $U$. Over the compact metrizable product $X = \Nplus \times \prod_{n=0}^{\infty} \Delta_{I_n}$ of the one-point compactification of $\N$ with the corresponding standard simplices, we define a lower semicontinuous multivalued mapping $F : X \to 2^E$ with nonempty compact convex values that equals $\{0\}$ at the limit level $\infty$ and the support face of the $n$-th simplex at each isolated level $n$. A Brouwer fixed-point argument forces every continuous selection to hit the escaping point at every level $n$, contradicting continuity at the limit level. Combined with Michael's theorem for Fr\'echet spaces, this characterizes local convexity among $F$-spaces by the convex selection property, and settles in the negative Michael's Question~3.4 (1990), Dobrowolski's problem on $\lhalf$, and the Repov\v{s}--Semenov question on non-locally-convex $F$-space absolute selectors.
+\end{abstract}
+\JournalMasthead{TBE-J-00019}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra, reviewed by Claude Opus 5.5, directed by Deklan Webster. Settles \TbeOp{0770}, \TbeOpNum{0771}, \TbeOpNum{0801}, \TbeOpNum{1001}, and \TbeOpNum{1379}. Article page: \url{https://topologybyexample.com/journal/00019/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $X$ and $E$ be topological spaces. A multivalued mapping $F : X \to 2^E$ is \emph{lower semicontinuous} (l.s.c.) if for every open set $V \subseteq E$ the set $\{x \in X : F(x) \cap V \neq \emptyset\}$ is open in $X$. A \emph{continuous selection} of $F$ is a continuous map $f : X \to E$ such that $f(x) \in F(x)$ for all $x \in X$. By E.\ A.\ Michael's classical selection theorem~\cite{Michael1956}, if $X$ is a paracompact Hausdorff space and $E$ is a Banach space---or more generally a Fr\'echet space (a locally convex completely metrizable real topological vector space)---then every l.s.c.\ multivalued mapping $F : X \to 2^E$ with nonempty, closed, convex values admits a continuous selection.
+
+Recall that an \emph{$F$-space} is a completely metrizable (Hausdorff) real topological vector space, not assumed to be locally convex~\cite{KPR1984}. Classical non-locally-convex examples include the spaces $L^p[0,1]$ and $\ell^p$ for $0 < p < 1$, which display striking convex-geometric phenomena such as Roberts's compact convex sets with no extreme points~\cite{Roberts1977}. Following Repov\v{s} and Semenov~\cite{RS1998,RS2014}, we say that a real topological vector space $E$ is an \emph{absolute selector} for a class $\mathcal{C}$ of topological spaces if every l.s.c.\ mapping $F : X \to 2^E$ with nonempty closed convex values from any $X \in \mathcal{C}$ admits a continuous selection. Three closely connected open problems asked whether local convexity can be dropped from Michael's theorem:
+\begin{itemize}
+  \item \emph{Michael's Question~3.4}~\cite[Ch.~17, p.~276]{Michael1990} (\TbeOp{0801}; compact metrizable case, Remark~3.5, \TbeOp{1379}): Does Michael's selection theorem remain true for l.s.c.\ mappings $F : X \to 2^K$ with nonempty closed convex values if $E$ is only a complete metrizable (not necessarily locally convex) real topological vector space and $K \subseteq E$ is a closed convex subset?
+  \item \emph{Dobrowolski's Problem}~\cite[Problem~3.1, p.~716]{RS2014} (\TbeOp{0770}; compact metrizable case, \TbeOp{1001}): Is the non-locally-convex $F$-space $\lhalf$ an absolute selector for paracompact Hausdorff (or compact metrizable) spaces?
+  \item \emph{Repov\v{s}--Semenov Question}~\cite[Sec.~3, p.~716]{RS2014} (\TbeOp{0771}): Does there exist any non-locally-convex $F$-space that is an absolute selector for paracompact Hausdorff spaces?
+\end{itemize}
+
+In this paper we answer all of these questions in the negative in $\ZFC$. Neither completeness of $E$ nor non-metrizability of the domain plays any role: failure of local convexity alone produces a compact metrizable counterexample whose multivalued map takes nonempty \emph{compact} convex values.
+
+\begin{theorem}\label{thm:main}
+Let $E$ be a metrizable Hausdorff real topological vector space that is not locally convex. Then there exist a compact metrizable space $X$ and a lower semicontinuous multivalued mapping $F : X \to 2^E$ whose values $F(x)$ are nonempty, compact, and convex, such that $F$ admits no continuous selection.
+\end{theorem}
+
+\begin{corollary}\label{cor:f-space}
+Let $E$ be an $F$-space. The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $E$ is locally convex (that is, $E$ is a Fr\'echet space);
+  \item $E$ is an absolute selector for paracompact Hausdorff spaces;
+  \item $E$ is an absolute selector for compact metrizable spaces.
+\end{enumerate}
+In particular, the answers to Michael's Question~3.4 (\TbeOp{0801}, \TbeOpNum{1379}), Dobrowolski's problem on $\lhalf$ (\TbeOp{0770}, \TbeOpNum{1001}), and the Repov\v{s}--Semenov question (\TbeOp{0771}) are all negative.
+\end{corollary}
+
+\begin{remark}[Relation to Filippov's example and literature status]
+The simplex-face mechanism of \cref{sec:simplex,sec:test} is inspired by V.\ V.\ Filippov's counterexample~\cite{Filippov2004} to Michael's Question~3.3 on convex $G_\delta$ subsets of a Hilbert space. Whereas Filippov's construction uses a missing boundary point of a $G_\delta$ set, here the absence of local convexity directly supplies shrinking finite affinely independent simplices whose barycentres escape a fixed neighbourhood of~$0$, so every value of $F$ is a finite-dimensional compact simplex face. Literature searches through 2026 covering~\cite{Michael1956,Michael1990,Roberts1977,KPR1984,RS1998,Filippov2004,RS2014} and subsequent work on continuous selections in non-locally-convex $F$-spaces located no prior published resolution of these problems. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Face-preserving self-maps of a finite simplex}\label{sec:simplex}
+
+For any finite set $I$, define the \emph{standard simplex} on $I$ by
+\[
+  \Delta_I \;=\; \Bigl\{ x \in \R^I : x_i \ge 0 \text{ for all } i \in I \text{ and } \sum_{i \in I} x_i = 1 \Bigr\},
+\]
+equipped with the subspace topology inherited from $\R^I$. Clearly $0 \le x_i \le 1$ for every $x \in \Delta_I$ and $i \in I$, and $\Delta_I$ is a closed subset of the compact metrizable cube $[0,1]^I$, so $\Delta_I$ is compact and metrizable. Note that $\Delta_I$ is nonempty if and only if $I$ is nonempty.
+
+\begin{lemma}\label{lem:simplex-fixed}
+Let $I$ be a nonempty finite set. Every continuous map $g : \Delta_I \to \Delta_I$ has a fixed point.
+\end{lemma}
+
+\begin{proof}
+Fix any point $b \in \Delta_I$. For $p \in [0,1]^I$ and $i \in I$, set
+\[
+  w_i(p) \;=\; p_i + \max\!\Bigl(0,\; 1 - \sum_{j \in I} p_j\Bigr)\, b_i.
+\]
+Then $w_i(p) \ge 0$ for every $i \in I$, and since $\sum_{i \in I} b_i = 1$,
+\[
+  \sum_{i \in I} w_i(p) \;=\; \sum_{i \in I} p_i + \max\!\Bigl(0,\; 1 - \sum_{j \in I} p_j\Bigr) \;\ge\; 1.
+\]
+Hence the normalization $r : [0,1]^I \to \Delta_I$ given by
+\[
+  r(p)_i \;=\; \frac{w_i(p)}{\sum_{j \in I} w_j(p)} \qquad (i \in I)
+\]
+is well defined and continuous. Moreover, for $x \in \Delta_I$ we have $\sum_{j \in I} x_j = 1$, so $w_i(x) = x_i$ and therefore $r(x) = x$. By Brouwer's fixed-point theorem on the cube $[0,1]^I$, the continuous composition $g \circ r : [0,1]^I \to \Delta_I \subseteq [0,1]^I$ has a fixed point $p \in [0,1]^I$. Setting $x = r(p) \in \Delta_I$ gives $g(x) = g(r(p)) = p$, whence $x = r(p) = r(g(x)) = g(x)$.
+\end{proof}
+
+\begin{proposition}\label{prop:hits-target}
+Let $I$ be a finite set and let $f : \Delta_I \to \Delta_I$ be a continuous map that preserves faces, in the sense that
+\[
+  x_i = 0 \;\implies\; f(x)_i = 0 \qquad \text{for all } x \in \Delta_I \text{ and all } i \in I.
+\]
+Then $f$ is surjective: for every $b \in \Delta_I$ there exists $x \in \Delta_I$ such that $f(x) = b$.
+\end{proposition}
+
+\begin{proof}
+Fix $b \in \Delta_I$ (in particular $I$ is nonempty). For each $x \in \Delta_I$ and $i \in I$, define
+\[
+  w_i(x) \;=\; \max\bigl(0,\; x_i + b_i - f(x)_i\bigr) \;\ge\; 0.
+\]
+Since $x, b, f(x) \in \Delta_I$, we have
+\[
+  \sum_{i \in I} w_i(x) \;\ge\; \sum_{i \in I} \bigl(x_i + b_i - f(x)_i\bigr) \;=\; 1 + 1 - 1 \;=\; 1.
+\]
+Consequently, the map $g : \Delta_I \to \Delta_I$ defined by
+\[
+  g(x)_i \;=\; \frac{w_i(x)}{\sum_{j \in I} w_j(x)} \qquad (i \in I)
+\]
+is well defined and continuous. By \cref{lem:simplex-fixed}, there exists $x \in \Delta_I$ with $g(x) = x$.
+
+We claim that $f(x)_i \le b_i$ for every $i \in I$. Fix $i \in I$.
+\begin{itemize}
+  \item If $x_i = 0$, then $f(x)_i = 0 \le b_i$ by face preservation.
+  \item If $x_i > 0$, then from $g(x)_i = x_i$ and $\sum_{j \in I} w_j(x) \ge 1$ we obtain
+  \[
+    w_i(x) \;=\; x_i \sum_{j \in I} w_j(x) \;\ge\; x_i \;>\; 0.
+  \]
+  Because $w_i(x) = \max(0, x_i + b_i - f(x)_i) > 0$, we must have $w_i(x) = x_i + b_i - f(x)_i$, and therefore $x_i \le x_i + b_i - f(x)_i$, which yields $f(x)_i \le b_i$.
+\end{itemize}
+Thus $b_i - f(x)_i \ge 0$ for all $i \in I$. Since $\sum_{i \in I} (b_i - f(x)_i) = 1 - 1 = 0$, every term vanishes, so $f(x)_i = b_i$ for all $i \in I$, that is, $f(x) = b$.
+\end{proof}
+
+\section{Affine simplex stages and the compact selection test}\label{sec:test}
+
+Let $E$ be a real vector space. Recall that a family $v : I \to E$ indexed by a finite set $I$ is \emph{affinely independent} if whenever $(c_i)_{i \in I} \in \R^I$ satisfies $\sum_{i \in I} c_i = 0$ and $\sum_{i \in I} c_i v_i = 0$, we have $c_i = 0$ for all $i \in I$. Equivalently, the barycentric evaluation map $\Delta_I \to E$, $x \mapsto \sum_{i \in I} x_i v_i$, is injective.
+
+\begin{definition}
+An \emph{affine simplex stage} in $E$ is a triple $s = (I, v, b)$ consisting of a finite set $I$, an affinely independent family $v : I \to E$, and a target vector $b \in \Delta_I$. Its \emph{barycentric map} $\beta_s : \Delta_I \to E$ is defined by
+\[
+  \beta_s(x) \;=\; \sum_{i \in I} x_i v_i \qquad (x \in \Delta_I),
+\]
+and for each $x \in \Delta_I$ its \emph{support face} is
+\[
+  \Phi_s(x) \;=\; \beta_s(K_x), \qquad \text{where } K_x \;=\; \{ y \in \Delta_I : \forall i \in I,\; x_i = 0 \implies y_i = 0 \}.
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:stage-props}
+Let $E$ be a Hausdorff real topological vector space and let $s = (I, v, b)$ be an affine simplex stage in $E$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item For every $x \in \Delta_I$, there exists $i \in I$ such that $v_i \in \Phi_s(x)$; in particular, $\Phi_s(x)$ is nonempty.
+  \item For every $x \in \Delta_I$, $\Phi_s(x)$ is compact (hence closed) and convex in $E$.
+  \item For every $x \in \Delta_I$, there is an open neighbourhood $W$ of $x$ in $\Delta_I$ such that $\Phi_s(x) \subseteq \Phi_s(y)$ for all $y \in W$.
+  \item Every continuous map $f : \Delta_I \to E$ satisfying $f(x) \in \Phi_s(x)$ for all $x \in \Delta_I$ satisfies $f(x) = \beta_s(b)$ for some $x \in \Delta_I$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $\sum_{i \in I} x_i = 1$, there is an index $i \in I$ with $x_i \neq 0$. The standard basis vector $e^{(i)} \in \Delta_I$ (defined by $e^{(i)}_i = 1$ and $e^{(i)}_j = 0$ for $j \neq i$) belongs to $K_x$, so $v_i = \beta_s(e^{(i)}) \in \Phi_s(x)$.
+
+(ii) The map $\beta_s : \Delta_I \to E$ is a finite sum of continuous scalar multiplications, hence continuous. For each $x \in \Delta_I$, the set $K_x = \bigcap_{i : x_i = 0} \{y \in \Delta_I : y_i = 0\}$ is closed in the compact space $\Delta_I$, hence compact. Therefore $\Phi_s(x) = \beta_s(K_x)$ is compact in the Hausdorff space $E$, and hence closed. Moreover, if $y, z \in K_x$ and $a, c \ge 0$ with $a + c = 1$, then $a y + c z \in K_x$ and $\beta_s(a y + c z) = a \beta_s(y) + c \beta_s(z)$, so $\Phi_s(x)$ is convex.
+
+(iii) Set $W = \{ y \in \Delta_I : \forall i \in I,\; x_i \neq 0 \implies y_i \neq 0 \}$. Since $I$ is finite and each coordinate projection $\Delta_I \to \R$ is continuous, $W$ is an open neighbourhood of $x$ in $\Delta_I$. For every $y \in W$, the contrapositive gives $y_i = 0 \implies x_i = 0$ for all $i \in I$, whence $K_x \subseteq K_y$ and therefore $\Phi_s(x) \subseteq \Phi_s(y)$.
+
+(iv) By affine independence of $v$, $\beta_s : \Delta_I \to E$ is injective; since $\Delta_I$ is compact and $E$ is Hausdorff, $\beta_s$ is a closed topological embedding. Because $f(x) \in \Phi_s(x) = \beta_s(K_x)$ for each $x \in \Delta_I$, there is a unique $g(x) \in K_x \subseteq \Delta_I$ such that $\beta_s(g(x)) = f(x)$. Since $\beta_s$ is an embedding and $\beta_s \circ g = f$ is continuous, the map $g : \Delta_I \to \Delta_I$ is continuous. Furthermore, $g(x) \in K_x$ says precisely that $x_i = 0 \implies g(x)_i = 0$ for all $i \in I$. By \cref{prop:hits-target}, there exists $x \in \Delta_I$ with $g(x) = b$, and hence $f(x) = \beta_s(g(x)) = \beta_s(b)$.
+\end{proof}
+
+Now let $(s_n)_{n \in \N}$ be a sequence of affine simplex stages $s_n = (I_n, v^{(n)}, b^{(n)})$ in a Hausdorff real topological vector space $E$. Let $\Nplus = \N \cup \{\infty\}$ denote the one-point compactification of the discrete space $\N$ (so each singleton $\{n\}$ with $n \in \N$ is open, and a basic neighbourhood of $\infty$ is $\{n \in \N : n \ge N\} \cup \{\infty\}$). Form the product space
+\[
+  B \;=\; \prod_{n=0}^{\infty} \Delta_{I_n}, \qquad X \;=\; \Nplus \times B.
+\]
+Since $\Nplus$ is compact and metrizable and $B$ is a countable product of compact metrizable spaces, $X$ is compact and metrizable. Define a multivalued mapping $F : X \to 2^E$ by
+\[
+  F(\infty, x) \;=\; \{0\}, \qquad F(n, x) \;=\; \Phi_{s_n}(x_n) \qquad (n \in \N,\; x = (x_k)_{k \in \N} \in B).
+\]
+
+\begin{proposition}\label{prop:test-space}
+Let $E$ be a Hausdorff real topological vector space, let $U \subseteq E$ be an open neighbourhood of $0$, and let $(s_n)_{n \in \N}$ be a sequence of affine simplex stages in $E$ satisfying:
+\begin{enumerate}[label=(\alph*)]
+  \item for every neighbourhood $W$ of $0$ in $E$, there exists $N \in \N$ such that $v^{(n)}_i \in W$ for all $n \ge N$ and all $i \in I_n$;
+  \item $\beta_{s_n}(b^{(n)}) \notin U$ for every $n \in \N$.
+\end{enumerate}
+Then the multivalued mapping $F : X \to 2^E$ defined above is lower semicontinuous, has nonempty compact convex values, and admits no continuous selection.
+\end{proposition}
+
+\begin{proof}
+At any point $(\infty, x)$, the value $F(\infty, x) = \{0\}$ is nonempty, compact, and convex; at any point $(n, x)$, the value $F(n, x) = \Phi_{s_n}(x_n)$ is nonempty, compact, and convex by \cref{lem:stage-props}(i)--(ii).
+
+To verify lower semicontinuity, let $V \subseteq E$ be open and let $p \in X$ satisfy $F(p) \cap V \neq \emptyset$.
+\begin{itemize}
+  \item Suppose $p = (\infty, x)$. Then $0 \in V$, so $V$ is a neighbourhood of $0$ in $E$. By hypothesis~(a), there exists $N \in \N$ such that $v^{(n)}_i \in V$ for all $n \ge N$ and all $i \in I_n$. Consider the open neighbourhood
+  \[
+    O \;=\; \bigl(\{n \in \N : n \ge N\} \cup \{\infty\}\bigr) \times B
+  \]
+  of $(\infty, x)$ in $X$. For any $(a, y) \in O$, if $a = \infty$ then $0 \in F(\infty, y) \cap V$; if $a = n \ge N$, then \cref{lem:stage-props}(i) provides an index $i \in I_n$ with $v^{(n)}_i \in \Phi_{s_n}(y_n) = F(n, y)$, and $v^{(n)}_i \in V$ by choice of $N$. Thus $F(q) \cap V \neq \emptyset$ for all $q \in O$.
+  \item Suppose $p = (n, x)$ with $n \in \N$, and choose $z \in \Phi_{s_n}(x_n) \cap V$. By \cref{lem:stage-props}(iii), there is an open neighbourhood $W$ of $x_n$ in $\Delta_{I_n}$ such that $\Phi_{s_n}(x_n) \subseteq \Phi_{s_n}(u)$ for all $u \in W$. Then
+  \[
+    O \;=\; \{n\} \times \{y \in B : y_n \in W\}
+  \]
+  is an open neighbourhood of $(n, x)$ in $X$, and for every $(n, y) \in O$ we have $z \in \Phi_{s_n}(x_n) \subseteq \Phi_{s_n}(y_n) = F(n, y)$, hence $F(n, y) \cap V \neq \emptyset$.
+\end{itemize}
+Therefore $\{p \in X : F(p) \cap V \neq \emptyset\}$ is open, so $F$ is lower semicontinuous.
+
+Finally, suppose towards a contradiction that $f : X \to E$ is a continuous selection of $F$. Fix the base point $b = (b^{(k)})_{k \in \N} \in B$. For each $n \in \N$, define the continuous map $\kappa_n : \Delta_{I_n} \to B$ by setting the $n$-th coordinate of $\kappa_n(u)$ to $u$ and all other coordinates $k \neq n$ to $b^{(k)}$. Then $u \mapsto f(n, \kappa_n(u))$ is a continuous map from $\Delta_{I_n}$ to $E$, and for every $u \in \Delta_{I_n}$,
+\[
+  f(n, \kappa_n(u)) \;\in\; F(n, \kappa_n(u)) \;=\; \Phi_{s_n}\bigl(\kappa_n(u)_n\bigr) \;=\; \Phi_{s_n}(u).
+\]
+By \cref{lem:stage-props}(iv), there exists $u_n \in \Delta_{I_n}$ such that $f(n, \kappa_n(u_n)) = \beta_{s_n}(b^{(n)})$. Setting $y^{(n)} = \kappa_n(u_n) \in B$, hypothesis~(b) gives
+\[
+  f(n, y^{(n)}) \;=\; \beta_{s_n}(b^{(n)}) \;\notin\; U \qquad \text{for every } n \in \N.
+\]
+Since $B$ is compact and metrizable, the sequence $(y^{(n)})_{n \in \N}$ admits a strictly increasing subsequence $(n_k)_{k \in \N}$ such that $y^{(n_k)} \to x$ in $B$ for some $x \in B$. Because $n_k \to \infty$ in $\Nplus$, we have $(n_k, y^{(n_k)}) \to (\infty, x)$ in $X$. By continuity of $f$,
+\[
+  f(n_k, y^{(n_k)}) \;\longrightarrow\; f(\infty, x) \;\in\; F(\infty, x) \;=\; \{0\},
+\]
+so $f(n_k, y^{(n_k)}) \to 0$ in $E$. Since $U$ is an open neighbourhood of $0$, it follows that $f(n_k, y^{(n_k)}) \in U$ for all sufficiently large $k$, contradicting $f(n_k, y^{(n_k)}) \notin U$.
+\end{proof}
+
+\section{Proof of the main theorem and application to \texorpdfstring{$\lhalf$}{l\textasciicircum(1/2)}}\label{sec:proofs}
+
+To construct the stages in \cref{thm:main}, we record two elementary facts about convex hulls.
+
+\begin{lemma}\label{lem:open-hull}
+In any real topological vector space $E$, the convex hull $\conv(V)$ of an open set $V \subseteq E$ is open.
+\end{lemma}
+
+\begin{proof}
+Let $w \in \conv(V)$. Then $w = \sum_{j=1}^m \lambda_j v_j$ for some $m \ge 1$, $v_1, \dots, v_m \in V$, and $\lambda_1, \dots, \lambda_m > 0$ with $\sum_{j=1}^m \lambda_j = 1$. Since scalar multiplication by $\lambda_1 \neq 0$ and vector translation are homeomorphisms of $E$, the set
+\[
+  W \;=\; \lambda_1 V + \sum_{j=2}^m \lambda_j v_j
+\]
+is an open neighbourhood of $w$ in $E$, and every element of $W$ is a convex combination of points of $V$, so $W \subseteq \conv(V)$.
+\end{proof}
+
+\begin{lemma}\label{lem:aff-indep-hull}
+Let $S$ be a subset of a real vector space $E$ and let $w \in \conv(S)$. Then there exists an affine simplex stage $s = (I, v, b)$ in $E$ with $v_i \in S$ for all $i \in I$ and $\beta_s(b) = w$.
+\end{lemma}
+
+\begin{proof}
+Among all representations $w = \sum_{i \in I} b_i v_i$ with $I$ finite, $v_i \in S$, $b_i > 0$ for all $i \in I$, and $\sum_{i \in I} b_i = 1$, choose one minimizing $|I|$. We claim that $v : I \to E$ is affinely independent. Otherwise, there exists a nonzero family $(c_i)_{i \in I} \in \R^I$ with $\sum_{i \in I} c_i = 0$ and $\sum_{i \in I} c_i v_i = 0$. Replacing $c$ by $-c$ if necessary, the set $I_+ = \{i \in I : c_i > 0\}$ is nonempty. Put
+\[
+  t \;=\; \min_{i \in I_+} \frac{b_i}{c_i} \;>\; 0,
+\]
+attained at some $i_0 \in I_+$, and set $b'_i = b_i - t c_i$ for $i \in I$. Then $b'_i \ge 0$ for all $i \in I$, $b'_{i_0} = 0$, $\sum_{i \in I} b'_i = 1$, and $\sum_{i \in I} b'_i v_i = w$. Dropping all indices with $b'_i = 0$ yields a representation of $w$ with strictly fewer than $|I|$ terms, contradicting the minimality of $|I|$. Thus $s = (I, v, b)$ is the required affine simplex stage.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $d$ be a compatible metric on $E$. Because $E$ is not locally convex, there exists an open neighbourhood $U$ of $0$ in $E$ that contains no open convex neighbourhood of $0$. For each $n \in \N$, consider the open metric ball
+\[
+  V_n \;=\; \Bigl\{ z \in E : d(z, 0) < \frac{1}{n + 1} \Bigr\}.
+\]
+Then $V_n$ is open and $0 \in V_n$, so by \cref{lem:open-hull} its convex hull $\conv(V_n)$ is an open convex neighbourhood of $0$. By choice of $U$, we have $\conv(V_n) \not\subseteq U$, so we may pick a point $w_n \in \conv(V_n) \setminus U$. Applying \cref{lem:aff-indep-hull} to $S = V_n$ and $w_n$ produces an affine simplex stage $s_n = (I_n, v^{(n)}, b^{(n)})$ in $E$ such that $v^{(n)}_i \in V_n$ for all $i \in I_n$ and $\beta_{s_n}(b^{(n)}) = w_n \notin U$.
+
+To check hypothesis~(a) of \cref{prop:test-space}, let $W$ be any neighbourhood of $0$ in $E$. Choose $\varepsilon > 0$ such that $\{z \in E : d(z, 0) < \varepsilon\} \subseteq W$, and pick $N \in \N$ with $1/(N+1) < \varepsilon$. Then for all $n \ge N$ and all $i \in I_n$ we have $d(v^{(n)}_i, 0) < 1/(n+1) \le 1/(N+1) < \varepsilon$, hence $v^{(n)}_i \in W$. Hypothesis~(b) holds by construction. Therefore \cref{prop:test-space} supplies a compact metrizable space $X$ and a lower semicontinuous multivalued mapping $F : X \to 2^E$ with nonempty compact convex values admitting no continuous selection.
+\end{proof}
+
+We now verify the concrete properties of the half-summable sequence space $\lhalf$. Define
+\[
+  \lhalf \;=\; \Bigl\{ x = (x_k)_{k \in \N} \in \R^{\N} : \sup_{m \in \N} \sum_{k=0}^{m-1} \sqrt{|x_k|} < \infty \Bigr\},
+\]
+with coordinatewise addition and scalar multiplication, and for $x \in \lhalf$ set
+\[
+  \rho(x) \;=\; \sup_{m \in \N} \sum_{k=0}^{m-1} \sqrt{|x_k|}, \qquad d(x, y) \;=\; \rho(x - y).
+\]
+
+\begin{proposition}\label{prop:lhalf}
+The space $(\lhalf, d)$ is a non-locally-convex $F$-space: specifically, $d$ is a complete metric making $\lhalf$ a real topological vector space, and no open convex neighbourhood of $0$ is contained in the open unit ball $B_d(0, 1) = \{x \in \lhalf : d(x, 0) < 1\}$.
+\end{proposition}
+
+\begin{proof}
+For any $a, b \in \R$, the inequality $\sqrt{|a+b|} \le \sqrt{|a|} + \sqrt{|b|}$ (obtained by squaring both sides) and the identity $\sqrt{|ra|} = \sqrt{|r|}\sqrt{|a|}$ show that $\lhalf$ is a linear subspace of $\R^{\N}$, with
+\[
+  \rho(x + y) \le \rho(x) + \rho(y), \qquad \rho(-x) = \rho(x), \qquad \rho(r x) = \sqrt{|r|}\,\rho(x)
+\]
+for all $x, y \in \lhalf$ and $r \in \R$. Since $\sqrt{|x_k|} \le \rho(x)$ for every $k \in \N$, $\rho(x) = 0$ implies $x = 0$; thus $d(x, y) = \rho(x - y)$ is a translation-invariant metric on $\lhalf$. Continuity of addition, negation, and scalar multiplication follows directly from
+\begin{align*}
+  d(x + y,\, x' + y') &\;\le\; d(x, x') + d(y, y'), \\
+  d(-x, -x') &\;=\; d(x, x'), \\
+  d(r x,\, s y) &\;\le\; d(r x,\, r y) + d(r y,\, s y) \;=\; \sqrt{|r|}\,d(x, y) + \sqrt{|r - s|}\,\rho(y).
+\end{align*}
+
+To check completeness, let $(u^{(n)})_{n \in \N}$ be a Cauchy sequence in $(\lhalf, d)$. For each coordinate $k \in \N$, the bound $\sqrt{|u^{(n)}_k - u^{(j)}_k|} \le d(u^{(n)}, u^{(j)})$ implies that $(u^{(n)}_k)_{n \in \N}$ is a Cauchy sequence in $\R$, so it converges to some $v_k \in \R$. Given $\varepsilon > 0$, choose $N \in \N$ such that $d(u^{(n)}, u^{(j)}) < \varepsilon$ for all $n, j \ge N$. For any fixed $m \in \N$ and $n \ge N$, passing to the limit as $j \to \infty$ in the finite sum $\sum_{k=0}^{m-1} \sqrt{|u^{(n)}_k - u^{(j)}_k|} \le \varepsilon$ yields
+\[
+  \sum_{k=0}^{m-1} \sqrt{|u^{(n)}_k - v_k|} \;\le\; \varepsilon.
+\]
+Taking $\varepsilon = 1$ and $n = N$ shows that $u^{(N)} - v \in \lhalf$, hence $v = u^{(N)} - (u^{(N)} - v) \in \lhalf$. Taking the supremum over $m \in \N$ for arbitrary $\varepsilon > 0$ gives $d(u^{(n)}, v) \le \varepsilon$ for all $n \ge N$, so $u^{(n)} \to v$ in $(\lhalf, d)$.
+
+Finally, suppose $V \subseteq \lhalf$ is an open convex neighbourhood of $0$. Pick $\varepsilon > 0$ such that $B_d(0, \varepsilon) \subseteq V$, and choose $n \in \N$ such that $c = 1/(n + 1) < \varepsilon^2$. For each $0 \le i \le n$, let $a^{(i)} \in \lhalf$ be the sequence with $a^{(i)}_i = c$ and $a^{(i)}_k = 0$ for $k \neq i$. Then $d(a^{(i)}, 0) = \sqrt{c} < \varepsilon$, so $a^{(i)} \in V$. Since $V$ is convex and $\sum_{i=0}^{n} c = (n+1)c = 1$, the convex combination
+\[
+  z \;=\; \sum_{i=0}^{n} c\, a^{(i)}
+\]
+belongs to $V$. Because $z_k = c^2$ for $0 \le k \le n$ and $z_k = 0$ for $k > n$, we have
+\[
+  d(z, 0) \;=\; \sum_{k=0}^{n} \sqrt{c^2} \;=\; (n + 1) c \;=\; 1,
+\]
+so $z \notin B_d(0, 1)$, proving $V \not\subseteq B_d(0, 1)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:f-space}]
+The implication (i)$\implies$(ii) is Michael's classical selection theorem~\cite{Michael1956} (see also~\cite{RS1998}). The implication (ii)$\implies$(iii) holds because every compact metrizable space is paracompact and Hausdorff. The implication (iii)$\implies$(i) is the contrapositive of \cref{thm:main}, since every $F$-space is a metrizable Hausdorff real topological vector space.
+
+Thus no non-locally-convex $F$-space is an absolute selector for paracompact Hausdorff (or even compact metrizable) spaces, answering the Repov\v{s}--Semenov question (\TbeOp{0771}) in the negative. By \cref{prop:lhalf}, $\lhalf$ is a non-locally-convex $F$-space, so \cref{thm:main} refutes Dobrowolski's problem in both the compact metrizable and paracompact Hausdorff forms (\TbeOp{1001} and \TbeOp{0770}). Taking $E = \lhalf$ and the closed convex subset $K = \lhalf$ likewise refutes Michael's Question~3.4 in both forms (\TbeOp{1379} and \TbeOp{0801}).
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Filippov2004}
+V.\ V.\ Filippov, \emph{On a question of E.\ A.\ Michael}, Comment.\ Math.\ Univ.\ Carolin.\ \textbf{45} (2004), no.~4, 735--737.
+
+\bibitem{KPR1984}
+N.\ J.\ Kalton, N.\ T.\ Peck, and J.\ W.\ Roberts, \emph{An $F$-Space Sampler}, London Mathematical Society Lecture Note Series, vol.~89, Cambridge University Press, Cambridge, 1984.
+
+\bibitem{Michael1956}
+E.\ Michael, \emph{Continuous selections.~I}, Ann.\ of Math.\ (2) \textbf{63} (1956), no.~2, 361--382.
+
+\bibitem{Michael1990}
+E.\ Michael, \emph{Some problems}, in \emph{Open Problems in Topology} (J.\ van Mill and G.\ M.\ Reed, eds.), North-Holland, Amsterdam, 1990, pp.~271--278.
+
+\bibitem{RS1998}
+D.\ Repov\v{s} and P.\ V.\ Semenov, \emph{Continuous Selections of Multivalued Mappings}, Mathematics and Its Applications, vol.~455, Kluwer Academic Publishers, Dordrecht, 1998.
+
+\bibitem{RS2014}
+D.\ Repov\v{s} and P.\ V.\ Semenov, \emph{Continuous selections of multivalued mappings}, in \emph{Recent Progress in General Topology~III} (K.\ P.\ Hart, J.\ van Mill, and P.\ Simon, eds.), Atlantis Press, Paris, 2014, pp.~711--749; \href{https://arxiv.org/abs/1401.2257}{arXiv:1401.2257}.
+
+\bibitem{Roberts1977}
+J.\ W.\ Roberts, \emph{A compact convex set with no extreme points}, Studia Math.\ \textbf{60} (1977), no.~3, 255--266.
+\end{thebibliography}
+
+\end{document}
