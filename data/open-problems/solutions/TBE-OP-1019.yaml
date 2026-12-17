@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1019
+resolution: literature_resolution
+side: consistent
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCardinalAndEfimov.tbe_op_1019"
+forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+notes: "Surfaced by the topological space query engine after fixing axiom-sweep pre-filtering and cardinal-bridge separation scoring; witnessed by the compact Suslin interval under a binary Souslin tree."
+points: 30
