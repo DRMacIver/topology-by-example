@@ -1469,6 +1469,7 @@ public import TopologyByExample.Theorems.CorsonPerfectlyNormal
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableClopenSeparation
 public import TopologyByExample.Theorems.CountableClosed
+public import TopologyByExample.Theorems.CountableCompactScattered
 public import TopologyByExample.Theorems.CountableDeletionTransfer
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableKernels
@@ -1686,6 +1687,7 @@ public import TopologyByExample.Theorems.LiphamBouquet
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
 public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LiphamZfcHarvest
+public import TopologyByExample.Theorems.LocalExtremal
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalOrderCover
 public import TopologyByExample.Theorems.LocalOrderHomology
@@ -1765,6 +1767,7 @@ public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.NonRealcompactMeasurable
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.NormalDimension
+public import TopologyByExample.Theorems.NormalLocalBase
 public import TopologyByExample.Theorems.NormalParacompactScattered
 public import TopologyByExample.Theorems.NotT1BiconnectedNoDispersion
 public import TopologyByExample.Theorems.NumberOfOpenSets.CountablePower
@@ -1848,6 +1851,7 @@ public import TopologyByExample.Theorems.PromotedGroupTheoryHigman
 public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
 public import TopologyByExample.Theorems.ProximalCovers
 public import TopologyByExample.Theorems.PrueferPart02
+public import TopologyByExample.Theorems.PseudoExtremal
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PseudocompactBaire
 public import TopologyByExample.Theorems.PunctiformActions

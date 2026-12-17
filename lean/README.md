@@ -746,6 +746,9 @@ and have a non-Menger square.
 - `TopologyByExample/Spaces/UltrafilterFaces.lean` separates local connectedness from local path connectedness on a countable semiregular scattered space.
 - `TopologyByExample/Spaces/CountableSupports.lean` gives separation and size results for finite support extensions.
 - `TopologyByExample/Theorems/CountableKernels.lean` constructs closed discrete kernels in countable submetacompact T₀ spaces.
+- `TopologyByExample/Theorems/NormalLocalBase.lean` gives principal neighbourhoods and countable local bases under complete normality.
+- `TopologyByExample/Theorems/CountableCompactScattered.lean` proves scatteredness for countable totally disconnected spaces with compact neighbourhoods.
+- `TopologyByExample/Theorems/LocalExtremal.lean` and `PseudoExtremal.lean` give two criteria for local connectedness of extremally disconnected spaces.
 - `TopologyByExample/Spaces/KhalimskyLine.lean`: the Khalimsky (digital) line.
 - `TopologyByExample/Spaces/LongRay.lean`, `TopologyByExample/Spaces/LongLine.lean`: the long ray,
   the open long ray, the closed long ray (`OnePoint LongRay`) and the long line.

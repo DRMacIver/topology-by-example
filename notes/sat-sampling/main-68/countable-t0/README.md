@@ -136,6 +136,48 @@ of sequentiality with semiregularity and local connectedness. The 601
 remaining gaps cover 8,522 unresolved rows. The largest asks for a
 locally connected semiregular space failing coherence (1,587 candidates).
 
+## Obstruction pass at `2af8d9383`
+
+The inventory at `9419b83ea` had 218 minimal missing triples supported by
+more than 100 rows. Grouping by the exact set of supporting main rows
+gave 81 groups. The search prioritised short proofs and set aside cases
+where an example looked plausible. All the implications below hold
+without the ambient T₀ assumption.
+
+The counts are successive differences, in the order shown. For each
+step add the indicated rule to the previous SAT theory and project again
+onto the 68 main properties with countability and T₀ fixed.
+
+| Added implication | Further rows excluded | Remaining |
+| --- | ---: | ---: |
+| Starting theory |  | 17,545 |
+| [Countable completely normal locally compact spaces are first countable](../../../../content/theorems/countable-completely-normal-locally-compact-implies-first-countable.md) | 320 | 17,225 |
+| [Countable completely normal locally connected spaces are C-spaces](../../../../content/theorems/countable-completely-normal-locally-connected-implies-c-space.md) | 776 | 16,449 |
+| [Countable totally disconnected weakly locally compact spaces are scattered](../../../../content/theorems/countable-totally-disconnected-weakly-locally-compact-implies-scattered.md) | 156 | 16,293 |
+| [Countable extremally disconnected weakly locally compact spaces are locally connected](../../../../content/theorems/countable-extremally-disconnected-weakly-locally-compact-implies-locally-connected.md) | 186 | 16,107 |
+| [Countable extremally disconnected pseudocompact spaces are locally connected](../../../../content/theorems/countable-extremally-disconnected-pseudocompact-implies-locally-connected.md) | 108 | 15,999 |
+| [Nonempty Baire hyperconnected countable-dimensional spaces have a generic point](../../../../content/theorems/baire-hyperconnected-countable-dimensional-dense-singleton.md) | 107 | 15,892 |
+
+The second step excludes 738 rows failing local compactness and 38
+locally compact first countable rows failing local path connectedness.
+The last step uses an existing proof previously recorded as a general
+theorem. Making its conclusion available to deduction eliminates the
+hyperconnected second-category cases failing local path connectedness.
+
+Comparing the two inventories by the full tuple of 68 signs gives
+**1,653 exclusions**. All 3,754 witnessed rows remain witnessed.
+Of the original 218 triples, 29 have no surviving rows and another
+16 now have at most 100. Six smaller gaps also disappeared. This leaves
+12,138 unwitnessed rows, of which 6,869 meet at least one of the 566
+remaining minimal triple gaps. The closure search made 30,041 evaluations
+in its two bounded rounds.
+
+Two questions worth revisiting are whether a countable locally compact
+sequential T₀ space must be Fréchet–Urysohn (866 candidates for failure)
+and whether a countable semiregular biconnected T₀ space must be
+completely normal (342 candidates). The arguments above do not settle
+these questions. Neither has been checked against the literature here.
+
 ## Method and scope
 
 The [script](../../../../tools/countable_t0.py) uses the unconditional
