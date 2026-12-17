@@ -64,6 +64,7 @@ public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Operators.ApexWedge
 public import TopologyByExample.Operators.ApexWedgeCover
 public import TopologyByExample.Operators.BernsteinBouquet
+public import TopologyByExample.Operators.ColimitPower
 public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.ConsolidatedPart03
@@ -71,6 +72,7 @@ public import TopologyByExample.Operators.ConsolidatedPart04
 public import TopologyByExample.Operators.ConsolidatedPart05
 public import TopologyByExample.Operators.ErdosFan
 public import TopologyByExample.Operators.FenceEnvelope
+public import TopologyByExample.Operators.HairyColimit
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.SeparableProduct
 public import TopologyByExample.Operators.Sum
@@ -226,6 +228,7 @@ public import TopologyByExample.Spaces.FuzzySlalom
 public import TopologyByExample.Spaces.FuzzyTower
 public import TopologyByExample.Spaces.GatedAmbient
 public import TopologyByExample.Spaces.GatedBeta
+public import TopologyByExample.Spaces.GatedBetaFan
 public import TopologyByExample.Spaces.GatedContinuum
 public import TopologyByExample.Spaces.GatedControl
 public import TopologyByExample.Spaces.GatedData
@@ -280,6 +283,7 @@ public import TopologyByExample.Spaces.GroupsAndActions.Bundle05
 public import TopologyByExample.Spaces.GroupsAndActions.Bundle06
 public import TopologyByExample.Spaces.GroupsAndActions.Bundle07
 public import TopologyByExample.Spaces.GroupsAndActions.Bundle08
+public import TopologyByExample.Spaces.HairyColimitSpaces
 public import TopologyByExample.Spaces.HalfOpenLexCube
 public import TopologyByExample.Spaces.HighDimDispersionPartition
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace

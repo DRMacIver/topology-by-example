@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,685 |
+| Unconditional witness | 6,728 |
 | Excluded in ZFC | 1,117 |
 | Excluded under a consistency assumption | 407 |
 | Assigned to a declared open problem | 1,099 |
-| Unresolved | 635 |
+| Unresolved | 592 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and nine under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 635
+## Progress from 784 to 592
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -93,6 +93,28 @@ the PFA cases retain the stronger consistency assumption described in the README
      query-engine + closure harvesting across all three new spaces yielded **51** newly witnessed
      rows (`686 → 635`). Full ledger replay passes:
      `6685 witnessed, 1524 excluded, 1099 open, 635 remaining`.
+7. **Colimit powers and iterated hairy colimits (`ColimitPower`, `GatedBetaFan`, `HairyColimit`, `HairyColimitSpaces`).**
+   - Formalised [ColimitPower](../../../../lean/TopologyByExample/Operators/ColimitPower.lean)
+     ($\varinjlim_{n} X^n$ for compact Hausdorff pointed $(X, x_0)$) and
+     [GatedBetaFan](../../../../lean/TopologyByExample/Spaces/GatedBetaFan.lean), constructing
+     [gated-beta-fan](../../../../content/spaces/gated-beta-fan/index.md),
+     [colimit-gated-continuum](../../../../content/spaces/colimit-gated-continuum/index.md), and
+     [colimit-gated-beta-fan](../../../../content/spaces/colimit-gated-beta-fan/index.md).
+   - Formalised [HairyColimit](../../../../lean/TopologyByExample/Operators/HairyColimit.lean)
+     (iterated hairy compactum direct limit preserving $T_5$, normality, connectedness, local
+     connectedness, arc connectedness, total path disconnectedness, and sequential discreteness
+     while yielding meagre non-ccc $\sigma$-compact spaces) and
+     [HairyColimitSpaces](../../../../lean/TopologyByExample/Spaces/HairyColimitSpaces.lean),
+     registering
+     [hairy-colimit-long-ray](../../../../content/spaces/hairy-colimit-long-ray/index.md),
+     [hairy-colimit-long-lex](../../../../content/spaces/hairy-colimit-long-lex/index.md), and
+     [hairy-colimit-gated](../../../../content/spaces/hairy-colimit-gated/index.md).
+   - All 4 new Lean modules pass `lake build --wfail TopologyByExample` and `lake lint`; all 89
+     claims across the 6 new spaces pass `topology_by_example.catalogue` and `content check`.
+   - Query-engine + closure harvesting yielded **43** newly witnessed rows (`635 → 592`), including
+     Rows `4421`, `3142`, `3154`, `3121`, `3131`, `2947`–`2950`, `698`, `700`, `6933`–`6934`,
+     `6937`–`6938`, and 27 additional meagre $\sigma$-compact closure rows. Full ledger replay
+     passes: `6728 witnessed, 1524 excluded, 1099 open, 592 remaining` (`285 direct, 307 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 
