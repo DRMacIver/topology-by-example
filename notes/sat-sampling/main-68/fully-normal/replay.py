@@ -72,6 +72,12 @@ def main():
     core = problems["TBE-OP-5151"]
     assert core.state == "open" and core.lean_name.endswith(
         ".OtherPropertiesRowMUA4x001RegularAndCompletelyNormalAndNotPerfectlyNormalHD66C26")
+    t6_tight = problems["TBE-OP-8958"]
+    assert t6_tight.state == "open" and t6_tight.lean_name.endswith(
+        ".Curated100Frontier8958")
+    rudin = problems["TBE-OP-0399"]
+    assert rudin.state == "open" and rudin.lean_name.endswith(
+        ".RudinLocallyConnectedPerfectCompactumMetrizable")
     open_cases = Counter()
     witnessed = 0
     exclusions = defaultdict(list)
@@ -112,6 +118,23 @@ def main():
                          ("paracompact", True)} <= target)
                 assert theory.solver.solve(assumptions=theory.encode(target)), i
                 open_cases[core.id] += 1
+            elif exclusion == t6_tight.id:
+                # DispersionTightness gives a clopen separable perfectly normal subspace
+                # failing countable tightness.
+                assert {("perfectly-normal", True), ("countable-tightness", False),
+                        ("locally-connected", True), ("has-countable-dispersion-set", True),
+                        ("t1", True)} <= target
+                assert theory.solver.solve(assumptions=theory.encode(target)), i
+                open_cases[t6_tight.id] += 1
+            elif exclusion == rudin.id:
+                # SigmaCompactPathlessRudin gives a compact Hausdorff locally connected
+                # perfectly normal non-metrizable space.
+                assert {("sigma-compact", True), ("t2", True), ("second-category", True),
+                        ("perfectly-normal", True), ("connected", True),
+                        ("locally-connected", True), ("totally-path-disconnected", True),
+                        ("discrete", False)} <= target
+                assert theory.solver.solve(assumptions=theory.encode(target)), i
+                open_cases[rudin.id] += 1
             elif exclusion == g4.id:
                 assert {("completely-normal", True), ("t2", True),
                         ("countable-chain-condition", True), ("first-countable", True)} <= target

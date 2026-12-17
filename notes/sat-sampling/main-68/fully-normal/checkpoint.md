@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,815 |
+| Unconditional witness | 6,821 |
 | Excluded in ZFC | 1,117 |
 | Excluded under a consistency assumption | 412 |
-| Assigned to a declared open problem | 1,099 |
-| Unresolved | 500 |
+| Assigned to a declared open problem | 1,112 |
+| Unresolved | 481 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 500
+## Progress from 784 to 481
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -197,6 +197,25 @@ the PFA cases retain the stronger consistency assumption described in the README
       3421, 3423, 3425, 5046, 5066, 5222, 5725, 5822–5823, 6003–6005, 7525, 7529, 7548, 7619, 7626,
       7628, 9278, 9296, 9665, 9667`. Full ledger replay passes:
       `6815 witnessed, 1529 excluded, 1099 open, 500 remaining` (`272 direct, 228 conditional, 0 cyclic`).
+12. **Comb Fort space with rigid tree branches and two open-problem reductions (`CombFortRigid`, `DispersionTightness`, `SigmaCompactPathlessRudin`).**
+    - Formalised [CombFortRigid](../../../../lean/TopologyByExample/Spaces/CombFortRigid.lean)
+      (replacing each isolated point of `comb-fort-one` with a clopen copy of `rigid-tree-layer`),
+      registered as [comb-fort-rigid-branches](../../../../content/spaces/comb-fort-rigid-branches/index.md)
+      (12 claims verified via `topology_by_example.catalogue`, `lake lint` clean). Directly witnesses
+      Row `9915` and 5 closure rows (`9739, 9805, 9821, 9894, 9910`).
+    - Formalised [DispersionTightness](../../../../lean/TopologyByExample/Theorems/DispersionTightness.lean),
+      showing that failure of countable tightness in a locally connected $T_1$ perfectly normal space
+      with a countable dispersion set passes to the clopen separable subspace $\overline{D}$,
+      reducing 9 rows (`1062, 1064, 1072, 3399, 3401, 3409, 5986, 5988, 5996`) to `TBE-OP-8958`.
+    - Formalised [SigmaCompactPathlessRudin](../../../../lean/TopologyByExample/Theorems/SigmaCompactPathlessRudin.lean),
+      showing that any nontrivial $\sigma$-compact Hausdorff second-category connected locally
+      connected totally path-disconnected perfectly normal space yields a non-metrizable compact
+      Hausdorff locally connected perfectly normal space via the one-point compactification of a
+      connected open subset of a compact piece with nonempty interior, reducing 4 rows
+      (`7263, 7267, 7360, 7430`) to Rudin's question `TBE-OP-0399`.
+    - `lake build --wfail TopologyByExample`, `lake lint` on all three modules, `content check`,
+      and full ledger replay pass: `6821 witnessed, 1529 excluded, 1112 open, 481 remaining`
+      (`268 direct, 213 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 

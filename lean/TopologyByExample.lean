@@ -159,6 +159,7 @@ public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle08
 public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle09
 public import TopologyByExample.Spaces.CollapsedBernsteinProducts
 public import TopologyByExample.Spaces.CombFort
+public import TopologyByExample.Spaces.CombFortRigid
 public import TopologyByExample.Spaces.CompactChainSpaces
 public import TopologyByExample.Spaces.CompactDoublePowerStar
 public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
@@ -634,6 +635,7 @@ public import TopologyByExample.Theorems.DenseGraphLindelof
 public import TopologyByExample.Theorems.DenseGraphPaths
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DispersionCore
+public import TopologyByExample.Theorems.DispersionTightness
 public import TopologyByExample.Theorems.DispersionDensity
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionNetwork
@@ -819,6 +821,7 @@ public import TopologyByExample.Theorems.SetTheoretic.Bundle12
 public import TopologyByExample.Theorems.SetTheoretic.Bundle13
 public import TopologyByExample.Theorems.SigmaCompactDispersion
 public import TopologyByExample.Theorems.SigmaCompactHereditarySeparable
+public import TopologyByExample.Theorems.SigmaCompactPathlessRudin
 public import TopologyByExample.Theorems.SigmaDispersion
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SmallClasses

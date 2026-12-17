@@ -1061,9 +1061,9 @@ row,witness,exclusion
 1059,"sum(sum(metric-fan, discrete-supercontinuum), fortissimo-two-to-c)",
 1060,"sum(sum(metric-fan, discrete-supercontinuum), rigid-tree-root-layer)",
 1061,,TBE-OP-5151
-1062,,
+1062,,TBE-OP-8958
 1063,,TBE-OP-5151
-1064,,
+1064,,TBE-OP-8958
 1065,"sum(closed-ordinal-c-plus, sum(circle, discrete-supercontinuum))",
 1066,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-supercontinuum), closed-ordinal-c-plus)",
 1067,"sum(discrete-supercontinuum, lexicographic-cube-kappa)",
@@ -1071,7 +1071,7 @@ row,witness,exclusion
 1069,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 1070,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 1071,,TBE-OP-5151
-1072,,
+1072,,TBE-OP-8958
 1073,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 1074,"sum(rational-grid, product(discrete-three, rational-bouquet-cocountable-large))",
 1075,"sum(circle, sum(compactification-discrete-supercontinuum, fortissimo-two-to-c))",
@@ -3398,9 +3398,9 @@ row,witness,exclusion
 3396,"sum(fortissimo-two-to-c, real-cofinite-fan)",
 3397,"sum(sum(metric-fan, discrete-power-set-reals), rigid-tree-root-layer)",
 3398,,TBE-OP-5151
-3399,,
+3399,,TBE-OP-8958
 3400,,TBE-OP-5151
-3401,,
+3401,,TBE-OP-8958
 3402,"sum(sum(closed-ordinal-c-plus, unit-interval), discrete-reals)",
 3403,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-reals), closed-ordinal-c-plus)",
 3404,"sum(lexicographic-cube-kappa, discrete-reals)",
@@ -3408,7 +3408,7 @@ row,witness,exclusion
 3406,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 3407,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 3408,,TBE-OP-5151
-3409,,
+3409,,TBE-OP-8958
 3410,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 3411,"sum(rational-grid, product(discrete-three, rational-bouquet-cocountable-power))",
 3412,"sum(circle, fortissimo-two-to-c)",
@@ -5985,9 +5985,9 @@ row,witness,exclusion
 5983,"sum(cantor-set, large-rigid-tree-continuum)",
 5984,"sum(metric-fan, rigid-tree-root-layer)",
 5985,,TBE-OP-5151
-5986,,
+5986,,TBE-OP-8958
 5987,,TBE-OP-5151
-5988,,
+5988,,TBE-OP-8958
 5989,"sum(sum(discrete-ordinal-limit-successors, open-rigid-dendrite), sum(cantor-set, omega-one-plus-one))",
 5990,"sum(sum(arcless-hereditarily-decomposable-continuum, discrete-reals), sum(cantor-set, omega-one-plus-one))",
 5991,"sum(sum(cantor-set, omega-one-plus-one), discrete-reals)",
@@ -5995,7 +5995,7 @@ row,witness,exclusion
 5993,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 5994,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 5995,,TBE-OP-5151
-5996,,
+5996,,TBE-OP-8958
 5997,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 5998,"sum(rational-grid, product(discrete-three, rational-bouquet-cocountable-continuum))",
 5999,"sum(arcless-dense-comb, product(discrete-three, rational-bouquet-cocountable-continuum))",
@@ -7262,11 +7262,11 @@ row,witness,exclusion
 7260,"wedge(product(arcless-dense-comb, arcless-hereditarily-decomposable-continuum), pathless-graph(rigid-tree-layer))",
 7261,"wedge(sine-continuum-network-square, pathless-graph(rigid-tree-layer))",
 7262,"wedge(pseudo-arc, pathless-graph(rigid-tree-layer))",
-7263,,
+7263,,TBE-OP-0399
 7264,"wedge(arcless-dense-comb, wedge(network-comb, sine-continuum-network-square))",
 7265,"wedge(network-comb, sine-continuum-network-square)",
 7266,"wedge(pseudo-arc, network-comb)",
-7267,,
+7267,,TBE-OP-0399
 7268,,lindelof-ccc-complete-normality
 7269,,lindelof-ccc-complete-normality
 7270,,lindelof-ccc-complete-normality
@@ -7359,7 +7359,7 @@ row,witness,exclusion
 7357,"wedge(peng-wu-bernstein-space, bernstein-sine-network)",
 7358,"wedge(collapsed-bernstein-set, bernstein-sine-network)",
 7359,"wedge(sine-continuum-network-square, countable-star)",
-7360,,
+7360,,TBE-OP-0399
 7361,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7362,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7363,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
@@ -7429,7 +7429,7 @@ row,witness,exclusion
 7427,,TBE-OP-2949
 7428,"wedge(van-mill-boolean-group, pathless-graph(double-arrow))",
 7429,"wedge(sine-continuum-network, butterfly-space)",
-7430,,
+7430,,TBE-OP-0399
 7431,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7432,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7433,"wedge(uniform-cone(double-arrow), punctured-arcless-comb)",
@@ -9738,7 +9738,7 @@ row,witness,exclusion
 9736,,extremally-disconnected-complete-normality
 9737,,extremally-disconnected-complete-normality
 9738,,regular-lindelof-scattered-extremally-disconnected-implies-separable
-9739,,
+9739,"sum(comb-fort-rigid-branches, sum(product(appert-space, rigid-tree-layer), product(discrete-supercontinuum, rigid-tree-layer)))",
 9740,,extremally-disconnected-complete-normality
 9741,"sum(product(appert-space, rigid-tree-layer), product(discrete-supercontinuum, rigid-tree-layer))",
 9742,"product(discrete-supercontinuum, rigid-tree-layer)",
@@ -9804,7 +9804,7 @@ row,witness,exclusion
 9802,,pfa-lindelof-countable-tightness-weight
 9803,,
 9804,,normal-regular-extremally-disconnected-countably-tight-completely-normal
-9805,,
+9805,"sum(comb-fort-rigid-branches, large-rigid-tree-2-to-c)",
 9806,"sum(large-rigid-tree-2-to-c, product(rigid-tree-layer, appert-space))",
 9807,"sum(large-rigid-tree-2-to-c, fortissimo-two-to-c)",
 9808,"sum(appert-space, large-rigid-tree-2-to-c)",
@@ -9820,7 +9820,7 @@ row,witness,exclusion
 9818,,extremally-disconnected-complete-normality
 9819,,extremally-disconnected-complete-normality
 9820,,regular-lindelof-scattered-extremally-disconnected-implies-separable
-9821,,
+9821,"sum(comb-fort-rigid-branches, sum(product(appert-space, rigid-tree-layer), product(discrete-power-set-reals, rigid-tree-layer)))",
 9822,,extremally-disconnected-complete-normality
 9823,"sum(product(appert-space, rigid-tree-layer), product(discrete-power-set-reals, rigid-tree-layer))",
 9824,"product(discrete-power-set-reals, rigid-tree-layer)",
@@ -9893,7 +9893,7 @@ row,witness,exclusion
 9891,ultrafilter-sequence,
 9892,cofinal-flips,
 9893,,normal-regular-extremally-disconnected-countably-tight-completely-normal
-9894,,
+9894,"sum(comb-fort-rigid-branches, large-rigid-tree-continuum)",
 9895,"sum(large-rigid-tree-continuum, product(rigid-tree-layer, appert-space))",
 9896,"sum(large-rigid-tree-continuum, fortissimo-uncountable)",
 9897,"sum(appert-space, large-rigid-tree-continuum)",
@@ -9909,12 +9909,12 @@ row,witness,exclusion
 9907,,extremally-disconnected-complete-normality
 9908,,extremally-disconnected-complete-normality
 9909,,regular-lindelof-scattered-extremally-disconnected-implies-separable
-9910,,
+9910,"sum(comb-fort-rigid-branches, sum(product(appert-space, rigid-tree-layer), product(discrete-reals, rigid-tree-layer)))",
 9911,"sum(rigid-tree-layer, sum(comb-fort-one, discrete-reals))",
 9912,"sum(comb-fort-one, discrete-reals)",
 9913,"sum(product(appert-space, rigid-tree-layer), product(discrete-reals, rigid-tree-layer))",
 9914,"sum(discrete-reals, product(rigid-tree-layer, appert-space))",
-9915,,
+9915,comb-fort-rigid-branches,
 9916,"sum(rigid-tree-layer, comb-fort-one)",
 9917,comb-fort-one,
 9918,,extremally-disconnected-complete-normality
