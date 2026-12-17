@@ -6,11 +6,11 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,602 |
+| Unconditional witness | 6,634 |
 | Excluded in ZFC | 1,117 |
 | Excluded under a consistency assumption | 407 |
 | Assigned to a declared open problem | 1,099 |
-| Unresolved | 718 |
+| Unresolved | 686 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
@@ -57,6 +57,21 @@ the PFA cases retain the stronger consistency assumption described in the README
    - 25,080 `product` combinations with compact and σ-compact ledger representatives.
    No further blanks were matched. Full ledger replay (`replay.py`) passes with
    all 68 signs verified: `6602 witnessed, 1524 excluded, 1099 open, 718 remaining`.
+
+5. **Meagre Peng–Wu vector space (`PengWuVec`).**
+   Formalised [PengWuVec](../../../../lean/TopologyByExample/Spaces/PengWuVec.lean):
+   extended the oscillation and rational-independence hereditary-Lindelöf argument
+   of the Peng–Wu group from $\mathbb{Z}$-combinations to the real linear span
+   $V \subseteq \mathbb{R}^{\omega_1}$ of the Peng–Wu generators, and formed the
+   product $V \times \mathbb{R}^{\mathbb{N}} \times c_{00}$.
+   Registered [peng-wu-meagre-vector-space](../../../../content/spaces/peng-wu-meagre-vector-space/index.md)
+   (all 13 Lean claims verified via `topology_by_example.catalogue`, `lake lint` clean).
+   This directly witnesses Row `9593` (perfectly normal, Lindelöf, ccc, non-separable,
+   Fréchet–Urysohn, non-first-countable, arc-connected, locally arc-connected, meagre,
+   non-$\sigma$-compact, cardinality $\mathfrak{c}$, no countable dispersion set), and
+   sum/wedge/product closure via the Rust query engine harvested **32** rows total
+   (`718 → 686`). Full ledger replay passes:
+   `6634 witnessed, 1524 excluded, 1099 open, 686 remaining`.
 
 ## What the query engine added previously
 

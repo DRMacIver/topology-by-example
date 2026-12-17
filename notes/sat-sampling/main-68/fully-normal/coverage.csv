@@ -6513,10 +6513,10 @@ row,witness,exclusion
 6511,,lindelof-ccc-complete-normality
 6512,,lindelof-ccc-complete-normality
 6513,,lindelof-ccc-complete-normality
-6514,,
-6515,,
-6516,,
-6517,,
+6514,"sum(peng-wu-meagre-vector-space, collapsed-bernstein-square)",
+6515,"sum(peng-wu-meagre-vector-space, sum(weak-hilbert-space, bernstein-sine-network))",
+6516,"sum(peng-wu-meagre-vector-space, network-comb)",
+6517,"sum(peng-wu-meagre-vector-space, sum(real-direct-sum, bernstein-sine-network))",
 6518,,
 6519,,
 6520,,
@@ -6545,10 +6545,10 @@ row,witness,exclusion
 6543,,lindelof-ccc-complete-normality
 6544,,lindelof-ccc-complete-normality
 6545,,lindelof-ccc-complete-normality
-6546,,
-6547,,
-6548,,
-6549,,
+6546,"sum(peng-wu-meagre-vector-space, weak-hilbert-space)",
+6547,"sum(peng-wu-meagre-vector-space, ultrafilter-graph)",
+6548,"sum(peng-wu-meagre-vector-space, grid-comb)",
+6549,"sum(peng-wu-meagre-vector-space, weak-comb)",
 6550,"sum(weak-hilbert-space, rational-grid-with-diagonal)",
 6551,"sum(real-power, weak-hilbert-space)",
 6552,"sum(real-direct-sum, rational-grid-with-diagonal)",
@@ -6706,12 +6706,12 @@ row,witness,exclusion
 6704,,lindelof-ccc-complete-normality
 6705,,lindelof-ccc-complete-normality
 6706,,lindelof-ccc-complete-normality
-6707,,
+6707,"sum(peng-wu-meagre-vector-space, bernstein-connected-set)",
 6708,,
 6709,"sum(collapsed-bernstein-set, rational-grid)",
 6710,"sum(sine-continuum-network-square, grid-bouquet)",
 6711,"sum(network-bouquet, sine-continuum-network-square)",
-6712,,
+6712,"sum(peng-wu-meagre-vector-space, bernstein-sine-network)",
 6713,,
 6714,"sum(collapsed-bernstein-set, discrete-three)",
 6715,"sum(sine-continuum-network-square, countable-star)",
@@ -6724,10 +6724,10 @@ row,witness,exclusion
 6722,,lindelof-ccc-complete-normality
 6723,,lindelof-ccc-complete-normality
 6724,,lindelof-ccc-complete-normality
-6725,,
+6725,"sum(peng-wu-meagre-vector-space, finite-support-sequences)",
 6726,"sum(finite-support-sequences, wedge(grid-bouquet, rational-grid-with-diagonal))",
 6727,"sum(finite-support-sequences, grid-bouquet)",
-6728,,
+6728,"sum(peng-wu-meagre-vector-space, butterfly-space)",
 6729,"sum(plane, countable-star)",
 6730,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 6731,,lindelof-ccc-complete-normality
@@ -7220,13 +7220,13 @@ row,witness,exclusion
 7218,,lindelof-ccc-complete-normality
 7219,,lindelof-ccc-complete-normality
 7220,"wedge(moore-rational-fan, weak-hilbert-space)",
-7221,,
+7221,"wedge(peng-wu-meagre-vector-space, collapsed-bernstein-square)",
 7222,"wedge(moore-rational-fan, wedge(torus, weak-hilbert-space))",
-7223,,
+7223,"wedge(peng-wu-meagre-vector-space, wedge(weak-hilbert-space, bernstein-sine-network))",
 7224,"wedge(moore-rational-fan, real-direct-sum)",
-7225,,
+7225,"wedge(peng-wu-meagre-vector-space, network-comb)",
 7226,"wedge(moore-rational-fan, wedge(plane, real-direct-sum))",
-7227,,
+7227,"wedge(peng-wu-meagre-vector-space, wedge(real-direct-sum, bernstein-sine-network))",
 7228,"wedge(moore-rational-fan, collapsed-bernstein-square)",
 7229,,
 7230,"wedge(moore-rational-fan, wedge(erdos-star, collapsed-bernstein-square))",
@@ -7350,12 +7350,12 @@ row,witness,exclusion
 7348,,lindelof-ccc-complete-normality
 7349,,lindelof-ccc-complete-normality
 7350,,lindelof-ccc-complete-normality
-7351,,
+7351,"wedge(peng-wu-meagre-vector-space, bernstein-connected-set)",
 7352,,
 7353,"wedge(collapsed-bernstein-set, rational-grid)",
 7354,"wedge(wedge(grid-bouquet, product(rational-grid, unit-interval)), sine-continuum-network)",
 7355,"wedge(network-bouquet, sine-continuum-network-square)",
-7356,,
+7356,"wedge(peng-wu-meagre-vector-space, bernstein-sine-network)",
 7357,,
 7358,"wedge(collapsed-bernstein-set, bernstein-sine-network)",
 7359,"wedge(sine-continuum-network-square, countable-star)",
@@ -9501,13 +9501,13 @@ row,witness,exclusion
 9499,,lindelof-ccc-complete-normality
 9500,,lindelof-ccc-complete-normality
 9501,"wedge(weak-hilbert-space, uniform-cone(wedge(grid-comb, moore-rational-fan)))",
-9502,,
+9502,"wedge(peng-wu-meagre-vector-space, wedge(uniform-cone(bernstein-connected-set), weak-hilbert-space))",
 9503,"wedge(ultrafilter-graph, uniform-cone(wedge(grid-comb, moore-rational-fan)))",
-9504,,
+9504,"wedge(peng-wu-meagre-vector-space, wedge(wedge(dense-segment-fan, complete-q-branching-tree), weak-hilbert-space))",
 9505,"uniform-cone(wedge(grid-comb, moore-rational-fan))",
-9506,,
+9506,"wedge(peng-wu-meagre-vector-space, wedge(uniform-cone(bernstein-connected-set), real-direct-sum))",
 9507,"wedge(plane, uniform-cone(wedge(grid-comb, moore-rational-fan)))",
-9508,,
+9508,"wedge(peng-wu-meagre-vector-space, wedge(wedge(dense-segment-fan, complete-q-branching-tree), real-direct-sum))",
 9509,"wedge(weak-hilbert-space, uniform-cone(erdos-space))",
 9510,"wedge(uniform-cone(bernstein-connected-set), weak-hilbert-space)",
 9511,"wedge(uniform-cone(baire-space), weak-hilbert-space)",
@@ -9532,12 +9532,12 @@ row,witness,exclusion
 9530,,lindelof-ccc-complete-normality
 9531,,lindelof-ccc-complete-normality
 9532,,lindelof-ccc-complete-normality
-9533,,
+9533,"wedge(peng-wu-meagre-vector-space, weak-hilbert-space)",
 9534,"wedge(weak-hilbert-space, rational-grid-with-diagonal)",
-9535,,
+9535,"wedge(peng-wu-meagre-vector-space, grid-comb)",
 9536,"wedge(real-direct-sum, rational-grid-with-diagonal)",
-9537,,
-9538,,
+9537,"wedge(peng-wu-meagre-vector-space, ultrafilter-graph)",
+9538,"wedge(peng-wu-meagre-vector-space, weak-comb)",
 9539,"wedge(real-power, weak-hilbert-space)",
 9540,"wedge(real-power, real-direct-sum)",
 9541,"wedge(torus, weak-hilbert-space)",
@@ -9574,10 +9574,10 @@ row,witness,exclusion
 9572,,lindelof-ccc-complete-normality
 9573,,lindelof-ccc-complete-normality
 9574,,lindelof-ccc-complete-normality
-9575,,
-9576,,
-9577,,
-9578,,
+9575,"wedge(peng-wu-meagre-vector-space, wedge(uniform-cone(erdos-space), grid-bouquet))",
+9576,"wedge(peng-wu-meagre-vector-space, dense-segment-fan)",
+9577,"wedge(peng-wu-meagre-vector-space, closed-infinite-broom)",
+9578,"wedge(peng-wu-meagre-vector-space, wedge(uniform-cone(bernstein-connected-set), countable-star))",
 9579,"wedge(uniform-cone(erdos-space), grid-bouquet)",
 9580,"wedge(wedge(wedge(grid-bouquet, product(rational-grid, unit-interval)), dense-segment-fan), rational-grid-with-diagonal)",
 9581,"wedge(uniform-cone(baire-space), countable-star)",
@@ -9592,10 +9592,10 @@ row,witness,exclusion
 9590,,lindelof-ccc-complete-normality
 9591,,lindelof-ccc-complete-normality
 9592,,lindelof-ccc-complete-normality
-9593,,
+9593,peng-wu-meagre-vector-space,
 9594,"wedge(wedge(grid-bouquet, product(rational-grid, unit-interval)), rational-grid-with-diagonal)",
 9595,"wedge(grid-bouquet, product(rational-grid, unit-interval))",
-9596,,
+9596,"wedge(peng-wu-meagre-vector-space, butterfly-space)",
 9597,"wedge(plane, countable-star)",
 9598,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 9599,"wedge(uniform-cone(rationals), wedge(grid-bouquet, rational-grid-with-diagonal))",
