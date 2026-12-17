@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,634 |
+| Unconditional witness | 6,685 |
 | Excluded in ZFC | 1,117 |
 | Excluded under a consistency assumption | 407 |
 | Assigned to a declared open problem | 1,099 |
-| Unresolved | 686 |
+| Unresolved | 635 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and nine under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 718
+## Progress from 784 to 635
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -72,6 +72,27 @@ the PFA cases retain the stronger consistency assumption described in the README
    sum/wedge/product closure via the Rust query engine harvested **32** rows total
    (`718 → 686`). Full ledger replay passes:
    `6634 witnessed, 1524 excluded, 1099 open, 686 remaining`.
+6. **Bernstein subset of the meagre Peng–Wu vector space (`PengWuBernstein`) and fuzzy compacta (`FuzzyTower`, `FuzzySlalom`).**
+   - Formalised [PengWuBernstein](../../../../lean/TopologyByExample/Spaces/PengWuBernstein.lean),
+     a Bernstein subset of `PengWuVec.Meagre` meeting every continuum-sized closed set in at least
+     $\aleph_1$ points and omitting at least one point of each, registered as
+     [peng-wu-bernstein-space](../../../../content/spaces/peng-wu-bernstein-space/index.md)
+     (15 Lean claims verified, `lake lint` clean). Directly witnesses Row `7352` and 11 closure
+     rows (**12 rows**).
+   - Formalised [FuzzyTower](../../../../lean/TopologyByExample/Spaces/FuzzyTower.lean) and
+     [FuzzySlalom](../../../../lean/TopologyByExample/Spaces/FuzzySlalom.lean), compact Hausdorff
+     arc-connected, locally arc-connected, sequentially compact spaces of cardinality $\mathfrak{c}$
+     built by closing finitely supported functions with tower suprema (separable, non-countably
+     tight, non-completely normal) and fuzzy small slaloms with chain infima (ccc, non-separable),
+     registered as [fuzzy-tower-compactum](../../../../content/spaces/fuzzy-tower-compactum/index.md)
+     (11 claims verified) and
+     [fuzzy-slalom-compactum](../../../../content/spaces/fuzzy-slalom-compactum/index.md)
+     (10 claims verified), both `lake lint` clean.
+   - `fuzzy-tower-compactum` directly witnesses Row `9662`,
+     `product(fuzzy-tower-compactum, fuzzy-slalom-compactum)` directly witnesses Row `9661`, and
+     query-engine + closure harvesting across all three new spaces yielded **51** newly witnessed
+     rows (`686 → 635`). Full ledger replay passes:
+     `6685 witnessed, 1524 excluded, 1099 open, 635 remaining`.
 
 ## What the query engine added previously
 

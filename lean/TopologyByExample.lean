@@ -222,6 +222,8 @@ public import TopologyByExample.Spaces.FranklinTriangles
 public import TopologyByExample.Spaces.FranklinTrianglesLocal
 public import TopologyByExample.Spaces.FranklinTrianglesMap
 public import TopologyByExample.Spaces.FranklinTrianglesSize
+public import TopologyByExample.Spaces.FuzzySlalom
+public import TopologyByExample.Spaces.FuzzyTower
 public import TopologyByExample.Spaces.GatedAmbient
 public import TopologyByExample.Spaces.GatedBeta
 public import TopologyByExample.Spaces.GatedContinuum
@@ -330,6 +332,8 @@ public import TopologyByExample.Spaces.PathlessLimit
 public import TopologyByExample.Spaces.PathlessPuncture
 public import TopologyByExample.Spaces.PathlessSplit
 public import TopologyByExample.Spaces.PathlessStage
+public import TopologyByExample.Spaces.PengWuBernstein
+public import TopologyByExample.Spaces.PengWuVec
 public import TopologyByExample.Spaces.PointAttachment
 public import TopologyByExample.Spaces.Polish.Bundle01
 public import TopologyByExample.Spaces.Polish.Bundle02
@@ -785,7 +789,6 @@ public import TopologyByExample.Theorems.SequentialBridgeCylinder
 public import TopologyByExample.Theorems.SequentialCube
 public import TopologyByExample.Theorems.SequentialProduct
 public import TopologyByExample.Theorems.SetTheoretic.Bundle01
-public import TopologyByExample.Spaces.PengWuVec
 public import TopologyByExample.Theorems.SharpBouquet
 public import TopologyByExample.Theorems.SetTheoretic.Bundle02
 public import TopologyByExample.Theorems.SetTheoretic.Bundle03
