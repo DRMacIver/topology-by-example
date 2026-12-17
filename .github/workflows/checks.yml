@@ -65,7 +65,7 @@ jobs:
         run: uv sync --locked
 
       - name: Rust unit tests
-        run: cargo test --manifest-path rust/Cargo.toml -p tbe-query-core
+        run: cargo test --manifest-path rust/Cargo.toml -p tbe-query-core -p tbe-kernels
 
       # The importer test reproduces the committed pi-Base snapshot from a clone at the snapshot's
       # commit (it skips without one). Only that commit is fetched; nothing in it is executed.

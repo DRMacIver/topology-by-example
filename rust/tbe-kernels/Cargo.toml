@@ -1,0 +1,8 @@
+[package]
+name = "tbe-kernels"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Hot inner loops of the Topology by Example Python tooling (derivation propagation, page scanning)."
+
+[dependencies]

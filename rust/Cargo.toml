@@ -1,6 +1,7 @@
 [workspace]
 resolver = "2"
 members = [
+    "tbe-kernels",
     "tbe-query-core",
     "tbe-query-py",
     "tbe-query-wasm",

@@ -9,12 +9,16 @@ the site directory (links to Lean sources in the checkout): those must name exis
 
 from __future__ import annotations
 
+import html.parser
 import os
 import re
 from dataclasses import dataclass, field
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+from .. import _query
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 #: elements whose end tag HTML lets you omit; we always close them, so treat them like the rest
@@ -155,7 +159,7 @@ class PageScan:
 
 def scan_page(path: Path, resources: bool = False) -> PageScan:
     """The :class:`PageScan` of a page file (with what it loads if ``resources``)."""
-    return PageScan.of(parse_page(path, _PageAndResources if resources else None))
+    return scan_text(path.read_text(encoding="utf-8"), resources)
 
 
 def scan_text(html: str, resources: bool = False) -> PageScan:
@@ -163,7 +167,69 @@ def scan_text(html: str, resources: bool = False) -> PageScan:
     carriage returns become line feeds)."""
     if "\r" in html:
         html = html.replace("\r\n", "\n").replace("\r", "\n")
-    return PageScan.of(_parse(html, _PageAndResources if resources else None))
+    page = _native_parse(html, resources) if NATIVE_SCAN else None
+    if page is None:
+        page = _parse(html, _PageAndResources if resources else None)
+    return PageScan.of(page)
+
+
+#: Whether :func:`scan_text` scans with the Rust scanner (``_query.scan_html``), which gives the
+#: same scan as :class:`_PageAndResources` (with ``html.parser``, its reference implementation)
+#: and hands any page it does not model exactly back to it. ``tests/test_site_scan.py`` and
+#: ``tests/test_site_data.py`` compare the two.
+NATIVE_SCAN = True
+
+#: how ``html.parser`` decodes the character references of attribute values (3.14 does not decode
+#: what looks like a named reference without a semicolon followed by ``=`` or a letter)
+_UNESCAPE_ATTR = getattr(html.parser, "_unescape_attrvalue", unescape)
+_SCRIPT_URL = re.compile(r"""(?:https?:)?//[A-Za-z0-9.-]+\.[A-Za-z]{2,}[^\s'"]*""")
+
+
+class _NativePage:
+    """A page as :func:`_native_parse` scanned it: what :class:`PageScan` reads of a
+    :class:`_PageAndResources`."""
+
+    __slots__ = ("ids", "links", "problems", "landmarks", "text", "found", "local", "_line")
+
+    def getpos(self) -> tuple[int, int]:
+        return self._line, 0
+
+
+def _native_parse(text: str, resources: bool) -> _NativePage | None:
+    """The scan of the Rust scanner, or None if it leaves the page to ``html.parser``."""
+    r = _query.scan_html(text, resources, unescape, _UNESCAPE_ATTR)
+    if r is None:
+        return None
+    ids, links, problems, landmarks, joined, res = r
+    p = _NativePage()
+    p.ids = set(ids)
+    p.links = links
+    p.landmarks = landmarks
+    p.text = [joined]
+    p.found = []
+    p.local = []
+    out = []
+    for kind, line, *rest in problems:
+        if kind == "duplicate":
+            out.append(f"line {line}: duplicate id {rest[0]!r}")
+        elif kind == "nothing-open":
+            out.append(f"line {line}: </{rest[0]}> with nothing open")
+        elif kind == "mismatch":
+            out.append(f"line {line}: </{rest[0]}> closes <{rest[1]}> opened at line {rest[2]}")
+        else:
+            out.append(f"line {line}: <{rest[0]}> is never closed")
+    p.problems = out
+    for kind, line, *rest in res:
+        p._line = line
+        if kind == "url":
+            _Resources._url(p, rest[0], rest[1])
+        elif kind == "css":
+            for m in _CSS_URL.finditer(rest[0]):
+                _Resources._url(p, m.group(1) or m.group(2), rest[1])
+        else:
+            for m in _SCRIPT_URL.finditer(rest[0]):
+                p.found.append((line, f"URL in an inline script {m.group(0)!r}"))
+    return p
 
 
 def landmark_problems(page: _Page) -> list[str]:
@@ -365,7 +431,7 @@ class _Resources(HTMLParser):
             for m in _CSS_URL.finditer(data):
                 self._url(m.group(1) or m.group(2), "<style>")
         if self._script:
-            for m in re.finditer(r"""(?:https?:)?//[A-Za-z0-9.-]+\.[A-Za-z]{2,}[^\s'"]*""", data):
+            for m in _SCRIPT_URL.finditer(data):
                 self.found.append((self.getpos()[0], f"URL in an inline script {m.group(0)!r}"))
 
 

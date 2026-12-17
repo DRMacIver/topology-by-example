@@ -32,7 +32,7 @@ from typing import Any, Iterable, Mapping, Sequence
 
 import yaml
 
-from . import REPO_ROOT, SOURCES_DIR
+from . import REPO_ROOT, SOURCES_DIR, _query
 from .yaml_load import safe_load_yaml
 
 CONTENT_DIR = REPO_ROOT / "content"
@@ -2961,6 +2961,9 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
         len(c.theorems), len(c.properties), axioms, operator, tuple(arg_roles),
         est_r_key, est_args_key, induced, excluded,
     )
+    native = NATIVE_PROPAGATION
+    if not native:
+        cache_key += ("python",)
     entry = c._combine_cache.get(cache_key)
     if entry is None:
         theorems = c.implications(axioms)
@@ -2969,30 +2972,21 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
         clauses = _implication_ground_with_est(theorems, "_r", est_r)
         if operator is not None:
             clauses += _transfer_ground_with_est(c.transfers(operator, axioms), "_r", arg_roles, est_by_role)
-        # Entries differ in a few clauses only (those with conditions), so the clauses, their
-        # literals and the occurrence pairs are shared between entries through one pool.
+        # Entries differ in a few clauses only (those with conditions), so the clauses and their
+        # literals are shared between entries through one pool.
         intern = c._combine_pool.setdefault
         clauses = [intern(cl, cl) for cl in clauses]
-        occurs = {intern(k, k): [intern(at, at) for at in ats] for k, ats in _occurrences(clauses).items()}
-        clause_lens = [len(cl[2]) for cl in clauses]
-        packed_lits = []
-        for cl in clauses:
-            packed = tuple(((s, p), v) for s, p, v in cl[2])
-            packed_lits.append(intern(packed, packed))
-        secondary = frozenset(c.secondary_properties)
         deferred = frozenset(t.id for t in c.theorems.values() if t.kind == "characterisation")
-        position = {p: i for i, p in enumerate(c.property_order)}
-        phase_blocked = {}
-        for level in STATUS_RANK:
-            threshold = STATUS_RANK[level]
-            for phase in (0, 1):
-                phase_blocked[(level, phase)] = [
-                    not (cl[1] in STATUS_RANK and STATUS_RANK[cl[1]] >= threshold
-                         and (phase or cl[0] not in deferred))
-                    for cl in clauses
-                ]
-        entry = (clauses, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position)
+        if native:
+            roles = ("_r", *dict.fromkeys(r for r in arg_roles if r != "_r"))
+            entry = (clauses, roles, *_native_clause_set(clauses, roles, frozenset(c.secondary_properties),
+                                                         c.property_order, deferred))
+        else:
+            entry = (clauses, *_python_clause_set(c, clauses, deferred))
         c._combine_cache[cache_key] = entry
+    if native:
+        clauses, roles, cs, keys, key_index = entry
+        return _combine_native(subject, facts, subj_of, clauses, roles, cs, keys, key_index)
     clauses, occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position = entry
     known, problems = _unit_propagate(
         facts, clauses, occurs, clause_lens=clause_lens, subj_of=subj_of, packed_lits=packed_lits,
@@ -3005,6 +2999,116 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
     for (s, p), d in known.items():
         if s == "_r":
             row.derivations[p] = best.get((s, p), d)
+    row.contradictions = problems
+    return row
+
+
+#: Whether :func:`_combine` propagates with the Rust kernel (``_query.ClauseSet``) rather than
+#: :func:`_unit_propagate` and :func:`_preferred_derivations`, its reference implementation. The
+#: two give the same rows (``tests/test_native_propagation.py`` compares them on the real content).
+NATIVE_PROPAGATION = True
+
+
+def _python_clause_set(c: Content, clauses: list[GroundClause], deferred: frozenset[str]) -> tuple:
+    """The structures the reference implementation uses for these clauses."""
+    intern = c._combine_pool.setdefault
+    occurs = {intern(k, k): [intern(at, at) for at in ats] for k, ats in _occurrences(clauses).items()}
+    clause_lens = [len(cl[2]) for cl in clauses]
+    packed_lits = []
+    for cl in clauses:
+        packed = tuple(((s, p), v) for s, p, v in cl[2])
+        packed_lits.append(intern(packed, packed))
+    secondary = frozenset(c.secondary_properties)
+    position = {p: i for i, p in enumerate(c.property_order)}
+    phase_blocked = {}
+    for level in STATUS_RANK:
+        threshold = STATUS_RANK[level]
+        for phase in (0, 1):
+            phase_blocked[(level, phase)] = [
+                not (cl[1] in STATUS_RANK and STATUS_RANK[cl[1]] >= threshold
+                     and (phase or cl[0] not in deferred))
+                for cl in clauses
+            ]
+    return occurs, clause_lens, packed_lits, phase_blocked, secondary, deferred, position
+
+
+def _native_clause_set(clauses: Sequence[GroundClause], roles: Sequence[str], secondary: frozenset[str],
+                       property_order: Sequence[str], deferred: frozenset[str]) -> tuple:
+    """``(clause set, keys, key index)``: the clauses numbered for the Rust kernel, whose keys are
+    the (role, property) pairs they mention, in order of first mention."""
+    if len(STATUSES) != 3:
+        raise AssertionError("the propagation kernel assumes three statuses")
+    key_index: dict[tuple[str, str], int] = {}
+    lit_key: list[int] = []
+    lit_val: list[bool] = []
+    clause_start = [0]
+    for _, _, lits in clauses:
+        for s, p, v in lits:
+            k = (s, p)
+            i = key_index.get(k)
+            if i is None:
+                i = key_index[k] = len(key_index)
+            lit_key.append(i)
+            lit_val.append(v)
+        clause_start.append(len(lit_key))
+    keys = list(key_index)
+    position = {p: i for i, p in enumerate(property_order)}
+    n_pos = len(position)
+    prop_rank = {p: i for i, p in enumerate(sorted({p for _, p in keys}))}
+    tid_rank = {t: i for i, t in enumerate(sorted({cl[0] for cl in clauses}))}
+    role_index = {r: i for i, r in enumerate(roles)}
+    cs = _query.ClauseSet(
+        len(keys),
+        [p in secondary for _, p in keys],
+        [position.get(p, n_pos) for _, p in keys],
+        [prop_rank[p] for _, p in keys],
+        [role_index[s] for s, _ in keys],
+        clause_start,
+        lit_key,
+        lit_val,
+        [STATUS_RANK.get(cl[1], -1) for cl in clauses],
+        [tid_rank[cl[0]] for cl in clauses],
+        [cl[0] in deferred for cl in clauses],
+        bool(deferred),
+    )
+    return cs, keys, key_index
+
+
+def _combine_native(subject: str, facts: Mapping[tuple[str, str], Derivation], subj_of: Mapping[str, str],
+                    clauses: list[GroundClause], roles: tuple[str, ...], cs: Any,
+                    keys: list[tuple[str, str]], key_index: Mapping[tuple[str, str], int]) -> Row:
+    """The row :func:`_combine` derives, by the Rust kernel (same values, derivations and order)."""
+    fact_keys: list[int] = []
+    fact_vals: list[bool] = []
+    fact_status: list[int] = []
+    row = Row(subject)
+    derivations = row.derivations
+    for k, d in facts.items():
+        i = key_index.get(k)
+        if i is not None:
+            fact_keys.append(i)
+            fact_vals.append(d.value)
+            fact_status.append(STATUS_RANK.get(d.status, -1))
+        if k[0] == "_r":
+            derivations[k[1]] = d
+    names = [subj_of[r] for r in roles]
+    rank = {n: i for i, n in enumerate(sorted(names))}
+    derived, violations = cs.propagate(fact_keys, fact_vals, fact_status, [rank[n] for n in names])
+    for ki, v, st, j in derived:
+        s, p = keys[ki]
+        if s != "_r":
+            continue
+        tid, _, lits = clauses[j]
+        derivations[p] = Derivation(
+            v, STATUSES[st], tid,
+            tuple((subj_of[a], b, not w) for a, b, w in lits if a != s or b != p or w != v),
+        )
+    problems: list[str] = []
+    for j in violations:
+        tid, _, lits = clauses[j]
+        msg = f"{tid} is violated by " + ", ".join(f"{subj_of[a]}:{literal_str((b, not w))}" for a, b, w in lits)
+        if msg not in problems:
+            problems.append(msg)
     row.contradictions = problems
     return row
 

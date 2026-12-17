@@ -281,6 +281,31 @@ before seed pruning, respecting its explicitly assumed axioms. The evaluator
 alone is not an expression validator. Tests cover malformed recipes, conditional
 named constructions, unknown values, caps and canonical re-evaluation.
 
+## Rust kernels
+
+Two hot inner loops of the Python package run in Rust (`rust/tbe-kernels`, a pure Rust crate,
+exposed through the PyO3 module `topology_by_example._query` built from `rust/tbe-query-py`; `uv
+sync` rebuilds it when a Rust source changes, by `[tool.uv] cache-keys` in `pyproject.toml`). Each
+reproduces a Python reference implementation exactly, which stays in the package, is selected by
+a module flag, and is what the tests compare the kernel with:
+
+- **Derivation propagation** (`content._combine`, flag `content.NATIVE_PROPAGATION`;
+  reference `_unit_propagate` and `_preferred_derivations`). Each `_combine_cache` entry numbers
+  its clauses once into a `_query.ClauseSet` (picklable, for spawned render workers); a call
+  passes the facts and gets back each derived value's status and clause in unit-propagation order,
+  from which Python builds the `Derivation`s of the row. `tests/test_native_propagation.py`
+  compares the two on random clause sets made to tie often, on the toy content and (integration)
+  on every row of the real content.
+- **Page scan for the site check** (`site/check.scan_text`, flag `check.NATIVE_SCAN`; reference
+  `html.parser` with `check._PageAndResources`). The scanner covers a conservative subset of
+  HTML and returns None (the page is parsed by `html.parser`) wherever `html.parser`'s behaviour is
+  subtle or differs between Python versions; character references are decoded by Python's own
+  functions. `tests/test_site_scan.py` compares the two on snippets and random markup, and
+  `tests/test_site_data.py` on a sample of the real site's pages (none may be handed back).
+
+A change to either must keep the reference and the kernel in step (`cargo test -p tbe-kernels`
+for the Rust unit tests).
+
 ## Tests
 
 Use focused files or cases during development. `uv run pytest -m 'not integration'`

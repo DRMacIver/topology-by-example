@@ -55,6 +55,11 @@ nothing names shows only its docstrings and index. Measured on 2026-12-05 this t
 published output from 292 MB to 253 MB (`ContentCheck` 9.3 → 3.2 MB, `SliceCheck` 8.4 → 2.8 MB,
 the conditional shard `…04` 7.7 → 0.76 MB, `…Core` 1.5 → 0.22 MB); `build --full-lean-pages` (`SiteConfig.full_lean_pages`) restores the full pages.
 
+**Page scan.** Each rendered page is scanned for the check (ids, links, landmarks, nesting, and
+with `scan_resources` what it loads) by the Rust scanner `_query.scan_html` (`check.scan_text`),
+which gives the scan `html.parser` and `check._PageAndResources` give and hands any page it does
+not model exactly back to them ("Rust kernels" in `docs/agents/tools.md`).
+
 **Parallel build.** `build_site(..., jobs=N)` / `site build --jobs N` renders the pages and
 parses each one for the check in N processes (`site/parallel.py`). Each page is written to a
 staging directory beside the output as soon as it is rendered, and only its scan (ids and links)
@@ -79,7 +84,9 @@ each spawned render worker holds a copy. What keeps it there:
   of expressions (one per example of every study) are trimmed after each study is computed and
   capped at `EXPRESSION_ROWS_KEPT` afterwards. Rendering derives again the few it shows.
 - *Grounded clauses are pooled.* The entries of `Content._combine_cache` differ in a few clauses
-  only, so they share their clauses through `Content._combine_pool`.
+  only, so they share their clauses through `Content._combine_pool`. Each entry also holds the
+  clauses numbered for the Rust propagation kernel (`_query.ClauseSet`, in Rust's memory; see
+  "Rust kernels" in `docs/agents/tools.md`).
 - *Lean sources are read again, not held.* A module read from a file keeps its path and SHA-256,
   not its bytes; the download of a certificate module is copied from the file, which must still
   have that digest (`Module.raw_bytes`). After the site is computed each ordinary module releases
