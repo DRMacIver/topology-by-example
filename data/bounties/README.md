@@ -1,40 +1,35 @@
-# Curated Obstruction Bounties
+# Obstruction Bounties
 
-Each file `<ID>.yaml` in this directory defines a curated **obstruction bounty**
-targeting a specific minimal tuple of properties identified as blocking progress
-on the combinatorial classification of topological spaces.
+This directory holds **obstruction bounties** targeting minimal property tuples
+that block progress on the combinatorial classification of topological spaces:
 
-## Policy
+1. **Catalogue-linked bounties (`catalogue-bounties.yaml`):**
+   Generated mechanically by `uv run tools/scoring.py sync-bounties` from the
+   compiled Lean open-problems catalogue (`notes/open-problems-survey/catalogue.json`)
+   via `topology_by_example.problem_terms`. Every open or half-solved problem
+   whose formal Lean statement is an exact conjunction of canonical properties
+   (including De Morgan flattening and verified Lean aliases) automatically
+   becomes a unified obstruction bounty linked 1-to-1 to its `TBE-OP-*` record:
+   - **No double-counting:** solving `TBE-OP-*` via `data/open-problems/solutions/`
+     automatically claims the bounty; the leaderboard counts the base rating
+     under Open Problems plus only the priority/tier multiplier uplift under
+     Bounties (for awards dated on or after `bounty_since`), on top of any
+     logarithmic row-resolution bits closed on `main`.
+   - **Multipliers:** Tier S = `5×`; Tier A = `4×` in priority studies or `main`
+     (`3×` otherwise); Tier B = `2×` in priority studies or `main` (`1×`
+     otherwise); Tier C = `1×`.
 
-- **Primary scoring vs. bounties:** Full property-assignment rows are the primary
-  scored object (telescoping logarithmic bits at `20,000` points per effective
-  bit on `main`, with a 7-day cooldown on newly added properties). Obstruction
-  bounties award curated bonus points on top for cracking specific hard
-  bottlenecks—especially those surfaced as large condensation-DAG sinks in
-  priority studies.
+2. **Standalone curated bounties (`TBE-BNT-NNNN.yaml`):**
+   Per-bounty YAML files for high-impact condensation-DAG sinks (such as
+   Moore–Mrówka in `weak-separation` or core-compact non-locally-compact $T_D$
+   spaces in `non-hausdorff-domain-theory`) that do not yet have a dedicated
+   `TBE-OP-*` entry in `catalogue.json`.
+
+## Rules
+
 - **No bounties on newly added properties:** Every property in `literals` must
   be past the 7-day new-property cooldown at `created_date`.
-- **Half claims:** Just like open problems, proving one direction consistent
-  with ZFC (`consistent` or `consistent_not`) earns half the bounty (`points // 2`)
-  and moves the bounty to `half_claimed`; completing the resolution earns the
-  remaining balance (`points - paid_points`).
-- **Immutability:** Once a claim is recorded under `claims:`, its pinned `points`
-  value is never reduced or rewritten.
-
-## Schema
-
-```yaml
-id: TBE-BNT-0001
-title: "Short mathematical description"
-status: open                 # open | half_claimed | claimed | retired
-literals: [compact, t2, "~sequentially-compact", "~contains-beta-nat"]
-study: compact-hausdorff     # optional slice id
-priority_study: true         # true for priority studies (higher bounty weight)
-points: 15000
-blocked_rows_at_creation: 90
-created_date: "2026-12-17"
-rationale: >-
-  Mathematical explanation of why this obstruction blocks progress.
-related_open_problems: []    # optional TBE-OP-* ids
-claims: []                   # filled when resolved or half-resolved in Lean
-```
+- **Half claims:** Proving one direction consistent with ZFC earns half the
+  bounty and leaves the remaining half open.
+- **Immutability:** Once a claim is recorded, its pinned points are never
+  reduced or rewritten.

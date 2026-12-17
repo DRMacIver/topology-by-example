@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% set latest = site.latest_bounds_snapshot %}
 {% set open_bounties = site.open_bounties %}
+{% set featured = site.featured_bounties %}
+{% set study_groups = site.bounty_summary_by_study %}
 {% block title %}Combinatorial bounds &amp; obstruction bounties{% endblock %}
 {% block main %}
 <nav class="crumb" aria-label="Breadcrumb">
@@ -19,14 +21,15 @@
   <li><strong>{{ "{:,.0f}".format(mb.u_zfc_eff) }}</strong><span>SCC-reduced upper bound ({{ "%.2f"|format(mb.log2_u_zfc_eff) }} bits)</span></li>
   <li><strong>{{ "{:,}".format(mb.l_zfc_eff) }}</strong><span>ZFC witness closure ({{ "%.2f"|format(mb.log2_l_zfc) }} bits)</span></li>
   <li><strong>{{ "%.2f"|format(mb.remaining_bits) }}</strong><span>remaining effective bits ({{ mb.n_props }} main props)</span></li>
-  <li><strong>{{ open_bounties|length }}</strong><span>open obstruction bounties</span></li>
+  <li><strong>{{ "{:,}".format(open_bounties|length) }}</strong><span>open obstruction bounties ({{ featured|length }} flagship)</span></li>
   <li><strong>{{ "{:,}".format(site.total_open_bounty_points) }}</strong><span>open bounty points</span></li>
 </ul>
 {% endif %}
 
 <div class="op-actions">
   <a class="op-btn" href="{{ root }}problems/leaderboard.html">Leaderboard</a>
-  <a class="op-btn" href="#bounties">Obstruction bounties</a>
+  <a class="op-btn" href="#bounties">Flagship bounties ({{ featured|length }})</a>
+  <a class="op-btn" href="#bounties-by-study">All bounties by study ({{ "{:,}".format(open_bounties|length) }})</a>
   <a class="op-btn" href="#studies-bounds">Study bounds</a>
   <a class="op-btn" href="#scoring-policy">How row scoring works</a>
 </div>
@@ -47,27 +50,29 @@
 {% endif %}
 
 <section class="op-section" id="bounties" aria-labelledby="bounties-h">
-  <h2 id="bounties-h">Curated obstruction bounties</h2>
-  <p>Full property-assignment rows are the primary scored object. On top of row-resolution points, we mint curated bonus bounties on minimal property tuples identified as key bottlenecks—especially large condensation-DAG sinks in priority studies. Proving one direction consistent with ZFC earns half the bounty and leaves the remaining half open.</p>
-  {% if site.bounties %}
+  <h2 id="bounties-h">Flagship &amp; priority obstruction bounties</h2>
+  <p>Full property-assignment rows are the primary scored object. Every open problem in the catalogue whose formal Lean statement is an exact property-tuple obstruction automatically becomes a unified obstruction bounty linked 1-to-1 to its problem page (no double-counting: solving it earns its row-resolution bits plus its boosted bounty rating, with multipliers of <strong>5×</strong> for Tier S, <strong>4× / 3×</strong> for Tier A, and <strong>2×</strong> for Tier B in priority studies or <code>main</code>), alongside standalone bounties for major study-sink obstructions not yet in the catalogue.</p>
+  {% if featured %}
   <div class="op-table-wrap">
     <table class="op-table">
       <thead>
         <tr>
           <th scope="col">ID</th>
-          <th scope="col">Obstruction tuple &amp; rationale</th>
-          <th scope="col">Study</th>
-          <th scope="col">Blocked rows</th>
+          <th scope="col">Obstruction tuple &amp; problem</th>
+          <th scope="col">Scope</th>
           <th scope="col">Bounty</th>
           <th scope="col">Status</th>
         </tr>
       </thead>
       <tbody>
-      {% for b in site.bounties %}
+      {% for b in featured %}
         <tr>
-          <td><code>{{ b.id }}</code></td>
           <td>
-            <strong>{{ b.title }}</strong>
+            {% if b.page_path %}<a href="{{ root }}{{ b.page_path }}"><code>{{ b.id }}</code></a>{% else %}<code>{{ b.id }}</code>{% endif %}
+            {% if b.tier %}<span class="bounty-badge">Tier {{ b.tier }}</span>{% elif b.is_standalone %}<span class="bounty-badge">sink</span>{% endif %}
+          </td>
+          <td>
+            <strong>{% if b.page_path %}<a href="{{ root }}{{ b.page_path }}">{{ b.title|notation }}</a>{% else %}{{ b.title }}{% endif %}</strong>
             <div class="bounty-literals">
               {% for lit in b.literals %}
                 {% set neg = lit.startswith("~") %}
@@ -75,18 +80,22 @@
                 <span class="bounty-lit">{% if neg %}¬{% endif %}{% if pid in site.c.properties %}{{ site.link("property", pid, root) }}{% else %}<code>{{ pid }}</code>{% endif %}</span>{% if not loop.last %} ∧ {% endif %}
               {% endfor %}
             </div>
-            <p class="bounty-rationale">{{ b.rationale }}</p>
+            {% if b.is_standalone %}<p class="bounty-rationale">{{ b.rationale }}</p>{% endif %}
           </td>
           <td>
             {% if b.study and b.study in site.c.slices %}
               {{ site.link("slice", b.study, root) }}
               {% if b.priority_study %}<span class="bounty-badge">priority</span>{% endif %}
+            {% elif b.in_main %}
+              <span class="muted">Main properties</span>
             {% else %}
-              <span class="muted">Global (main)</span>
+              <span class="muted">All properties</span>
             {% endif %}
           </td>
-          <td>{{ "{:,}".format(b.blocked_rows_at_creation) if b.blocked_rows_at_creation is not none else "—" }}</td>
-          <td><strong>{{ "{:,}".format(b.remaining_points if b.status in ("open", "half_claimed") else b.points) }}</strong></td>
+          <td>
+            <strong>{{ "{:,}".format(b.remaining_points) }}</strong>
+            {% if b.multiplier > 1 and b.base_points %}<br><span class="muted">{{ "{:,}".format(b.base_points) }} × {{ b.multiplier }}×</span>{% endif %}
+          </td>
           <td><code>{{ b.status }}</code></td>
         </tr>
       {% endfor %}
@@ -94,9 +103,76 @@
     </table>
   </div>
   {% else %}
-  <p class="muted">No obstruction bounties are currently listed.</p>
+  <p class="muted">No flagship obstruction bounties are currently open.</p>
   {% endif %}
 </section>
+
+{% if study_groups %}
+<section class="op-section" id="bounties-by-study" aria-labelledby="bounties-study-h">
+  <h2 id="bounties-study-h">All {{ "{:,}".format(open_bounties|length) }} open obstruction bounties by study</h2>
+  <p>Every exact property-tuple open problem in the repository is grouped below by the tightest study slice containing its properties (or <em>Main properties</em> / <em>All properties</em> when it spans outside individual studies).</p>
+  <div class="op-table-wrap">
+    <table class="op-table">
+      <thead>
+        <tr>
+          <th scope="col">Study / scope</th>
+          <th scope="col">Open bounties</th>
+          <th scope="col">Flagship (S/A/sink)</th>
+          <th scope="col">Total bounty points</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for g in study_groups %}
+        <tr>
+          <td>
+            {% if g.study and g.study in site.c.slices %}
+              {{ site.link("slice", g.study, root) }}
+              {% if g.priority %}<span class="bounty-badge">priority</span>{% endif %}
+            {% elif g.key == "__main__" %}
+              <strong>Main properties (cross-study)</strong>
+            {% else %}
+              <span class="muted">All properties (cross-study)</span>
+            {% endif %}
+          </td>
+          <td>{{ "{:,}".format(g.count) }}</td>
+          <td>{{ g.tier_sa + g.standalone }}</td>
+          <td><strong>{{ "{:,}".format(g.points) }}</strong></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% for g in study_groups %}
+  <details class="bounty-group-details">
+    <summary>
+      {% if g.study and g.study in site.c.slices %}{{ site.plain("slice", g.study) }}{% elif g.key == "__main__" %}Main properties (cross-study){% else %}All properties (cross-study){% endif %}
+      — {{ "{:,}".format(g.count) }} open bounties ({{ "{:,}".format(g.points) }} pts)
+    </summary>
+    <div class="op-table-wrap">
+      <table class="op-table">
+        <thead>
+          <tr><th scope="col">ID</th><th scope="col">Title &amp; tuple</th><th scope="col">Bounty</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+        {% for b in g.bounties %}
+          <tr>
+            <td>{% if b.page_path %}<a href="{{ root }}{{ b.page_path }}"><code>{{ b.id }}</code></a>{% else %}<code>{{ b.id }}</code>{% endif %}{% if b.tier %} <span class="muted">({{ b.tier }})</span>{% endif %}</td>
+            <td>
+              {% if b.page_path %}<a href="{{ root }}{{ b.page_path }}">{{ b.title|notation }}</a>{% else %}{{ b.title }}{% endif %}
+              <div class="bounty-literals">{% for lit in b.literals %}<code>{{ lit }}</code>{% if not loop.last %} ∧ {% endif %}{% endfor %}</div>
+            </td>
+            <td><strong>{{ "{:,}".format(b.remaining_points) }}</strong>{% if b.multiplier > 1 %} <span class="muted">({{ b.multiplier }}×)</span>{% endif %}</td>
+            <td><code>{{ b.status }}</code></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {% endfor %}
+</section>
+{% endif %}
 
 {% if latest and latest.studies %}
 <section class="op-section" id="studies-bounds" aria-labelledby="studies-bounds-h">

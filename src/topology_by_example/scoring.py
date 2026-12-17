@@ -94,7 +94,38 @@ NEW_PROPERTY_COOLDOWN_DAYS: int = 7
 #: Default repository data paths (relative to repo root).
 DEFAULT_SNAPSHOTS_REL = Path("data/bounds-history/snapshots.yaml")
 DEFAULT_BOUNTIES_REL = Path("data/bounties")
+DEFAULT_CATALOGUE_BOUNTIES_REL = Path("data/bounties/catalogue-bounties.yaml")
 DEFAULT_ROW_AWARDS_REL = Path("data/row-awards")
+
+#: Core priority studies receiving higher bounty multipliers.
+PRIORITY_STUDIES: frozenset[str] = frozenset(
+    {
+        "compact-hausdorff",
+        "weak-separation",
+        "non-hausdorff-domain-theory",
+        "metrizability-normality-compactness",
+        "countability-and-compactness",
+        "connectedness-separation-covering",
+        "other-properties",
+    }
+)
+
+
+def bounty_multiplier(tier: str | None, *, priority: bool) -> int:
+    """Multiplier applied to catalogue-linked obstruction bounties.
+
+    - Tier S: ``5x`` (flagship classical obstructions such as Efimov, van Douwen, Nyikos #1)
+    - Tier A: ``4x`` if in a priority study or ``main``, else ``3x``
+    - Tier B: ``2x`` if in a priority study or ``main``, else ``1x``
+    - Tier C / other: ``1x``
+    """
+    if tier == "S":
+        return 5
+    if tier == "A":
+        return 4 if priority else 3
+    if tier == "B":
+        return 2 if priority else 1
+    return 1
 
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _BOUNTY_ID_RE = re.compile(r"^TBE-BNT-\d{4,}$")
@@ -706,7 +737,12 @@ class BountyClaim:
 
 @dataclass(frozen=True)
 class ObstructionBounty:
-    """A curated obstruction bounty targeting a minimal blocking property tuple."""
+    """An obstruction bounty targeting a minimal blocking property tuple.
+
+    May be either a standalone curated bounty (``data/bounties/TBE-BNT-*.yaml``)
+    or a catalogue-linked bounty hydrated live from ``catalogue.json`` via
+    ``data/bounties/catalogue-bounties.yaml`` (``catalogue_problem_id`` set).
+    """
 
     id: str
     title: str
@@ -720,6 +756,18 @@ class ObstructionBounty:
     blocked_rows_at_creation: int | None = None
     related_open_problems: tuple[str, ...] = ()
     claims: tuple[BountyClaim, ...] = ()
+    #: When linked 1-to-1 to an open problem in ``catalogue.json``, holds its ``TBE-OP-*`` id.
+    catalogue_problem_id: str | None = None
+    tier: str | None = None
+    multiplier: int = 1
+    base_points: int | None = None
+    in_main: bool = False
+    page_path: str | None = None
+    bounty_since: str | None = None
+
+    @property
+    def is_standalone(self) -> bool:
+        return self.catalogue_problem_id is None
 
     @property
     def paid_points(self) -> int:
@@ -836,7 +884,7 @@ def parse_bounty(raw: Any, *, source: str, expected_id: str) -> ObstructionBount
 
 
 def load_bounties(path: Path | str | None) -> list[ObstructionBounty]:
-    """Load all curated obstruction bounties from ``data/bounties/<ID>.yaml``."""
+    """Load standalone curated obstruction bounties from ``data/bounties/TBE-BNT-*.yaml``."""
     if path is None:
         return []
     p = Path(path)
@@ -844,8 +892,322 @@ def load_bounties(path: Path | str | None) -> list[ObstructionBounty]:
         return []
     out: list[ObstructionBounty] = []
     for f in sorted(p.glob("*.yaml")):
+        if f.name == DEFAULT_CATALOGUE_BOUNTIES_REL.name:
+            continue
         raw = yaml.safe_load(f.read_text(encoding="utf-8"))
         out.append(parse_bounty(raw, source=str(f), expected_id=f.stem))
+    return out
+
+
+@dataclass(frozen=True)
+class CatalogueBountyEntry:
+    """Compact index entry linking an exact-shape ``TBE-OP-*`` problem to its property tuple."""
+
+    problem_id: str
+    literals: tuple[str, ...]
+    universal: bool
+    study: str | None
+    in_main: bool
+    priority_study: bool
+    multiplier: int
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {
+            "id": self.problem_id,
+            "literals": list(self.literals),
+            "universal": self.universal,
+            "in_main": self.in_main,
+            "priority": self.priority_study,
+            "multiplier": self.multiplier,
+        }
+        if self.study is not None:
+            out["study"] = self.study
+        return out
+
+    @classmethod
+    def from_dict(cls, raw: Mapping[str, Any]) -> CatalogueBountyEntry:
+        return cls(
+            problem_id=str(raw["id"]),
+            literals=tuple(str(x) for x in raw["literals"]),
+            universal=bool(raw.get("universal", False)),
+            study=str(raw["study"]) if raw.get("study") else None,
+            in_main=bool(raw.get("in_main", False)),
+            priority_study=bool(raw.get("priority", False)),
+            multiplier=int(raw.get("multiplier", 1)),
+        )
+
+
+def load_catalogue_bounties(
+    path: Path | str | None,
+) -> tuple[str | None, list[CatalogueBountyEntry]]:
+    """Load ``(bounty_since, entries)`` from ``data/bounties/catalogue-bounties.yaml``."""
+    if path is None:
+        return None, []
+    p = Path(path)
+    if not p.exists():
+        return None, []
+    raw = yaml.safe_load(p.read_text(encoding="utf-8"))
+    if not raw or not isinstance(raw, dict):
+        return None, []
+    since = str(raw["bounty_since"]) if raw.get("bounty_since") else None
+    if since is not None:
+        _parse_iso_date(since, field_name="catalogue-bounties.bounty_since")
+    entries = [CatalogueBountyEntry.from_dict(x) for x in raw.get("bounties") or []]
+    return since, entries
+
+
+def save_catalogue_bounties(
+    entries: Sequence[CatalogueBountyEntry],
+    path: Path | str,
+    *,
+    bounty_since: str,
+) -> None:
+    """Write ``data/bounties/catalogue-bounties.yaml``."""
+    _parse_iso_date(bounty_since, field_name="bounty_since")
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "schema_version": 1,
+        "bounty_since": bounty_since,
+        "count": len(entries),
+        "bounties": [e.to_dict() for e in entries],
+    }
+    p.write_text(
+        yaml.safe_dump(payload, sort_keys=False, allow_unicode=True, width=120),
+        encoding="utf-8",
+    )
+
+
+def extract_catalogue_bounties(
+    c: Content,
+    catalogue: OpenProblemsCatalogue,
+    *,
+    include_ids: Iterable[str] = (),
+) -> list[CatalogueBountyEntry]:
+    """Extract all exact property-tuple open/half-solved problems from the compiled Lean library.
+
+    Uses :mod:`topology_by_example.problem_terms` with De Morgan flattening
+    (``¬(A ∨ B) ↔ ¬A ∧ ¬B``) and verified Lean predicate aliases (matching
+    :mod:`topology_by_example.problem_dictionary` plus ``Infinite``, ``Nonempty``,
+    ``ConnectedSpace``, ``IsDSpace := VanDouwenDSpace``, ``IsCollectionwiseNormal``,
+    ``IsParaLindelof``, ``IsMooreSpace``, and ``IsMengerSpace``).
+    """
+    from .problem_terms import Dictionary, extract, fingerprint, head, lower, space_body
+
+    keep_extra = set(include_ids)
+    targets = [p for p in catalogue.problems if (not p.is_solved) or (p.id in keep_extra)]
+    records = {p.id: {"lean_name": p.lean_name} for p in targets}
+    values, probes = extract(c, records)
+    d = Dictionary(probes)
+
+    op = "TopologyByExample.OpenProblems."
+    aliases: dict[str, tuple[tuple[str, bool], ...]] = {
+        "@Infinite": (("finite", False),),
+        "@Nonempty": (("empty-space-property", False),),
+        "@Nontrivial": (("nondegenerate", True),),
+        "@ConnectedSpace": (("connected", True), ("empty-space-property", False)),
+        "@T35Space": (("completely-regular", True), ("t1", True)),
+        "@" + op + "IsHomogeneousSpace": (("homogeneous", True),),
+        "@" + op + "IsCountablyDenseHomogeneous": (
+            ("separable", True),
+            ("countable-dense-homogeneous", True),
+        ),
+        "@" + op + "IsDowkerSpace": (
+            ("normal", True),
+            ("t1", True),
+            ("countably-paracompact", False),
+        ),
+        "@TopologyByExample.CardinalityAtMostContinuum": (("cardinality-at-most-c", True),),
+        "@" + op + "IsMetricContinuum": (
+            ("nondegenerate", True),
+            ("compact", True),
+            ("connected", True),
+            ("t2", True),
+            ("metrizable", True),
+        ),
+        "@" + op + "IsDSpace": (("van-douwen-d-space", True),),
+        "@" + op + "IsCollectionwiseNormal": (("collectionwise-normal", True),),
+        "@" + op + "IsParaLindelof": (("para-lindelof", True),),
+        "@" + op + "IsMooreSpace": (("moore-space", True),),
+        "@" + op + "IsMengerSpace": (("menger", True),),
+    }
+
+    def _extract_conj(term: Any, sign: bool, out: list[tuple[str, bool]]) -> bool:
+        key = fingerprint(term)
+        if key in d.properties:
+            out.append((d.properties[key], sign))
+            return True
+        h = head(term)
+        if h == "Not":
+            return _extract_conj(term[1], not sign, out)
+        if sign and h == "And":
+            return _extract_conj(term[1], True, out) and _extract_conj(term[2], True, out)
+        if (not sign) and h == "Or":
+            return _extract_conj(term[1], False, out) and _extract_conj(term[2], False, out)
+        if (not sign) and h == "all":
+            try:
+                rest = lower(term[2], 1)
+            except ValueError:
+                return False
+            return _extract_conj(term[1], True, out) and _extract_conj(rest, False, out)
+        if isinstance(term, list) and isinstance(term[0], str) and term[1:] in ([1, 0], [1]):
+            atom = "@" + term[0]
+            if atom in aliases:
+                facts = aliases[atom]
+                if sign:
+                    out.extend(facts)
+                    return True
+                if len(facts) == 1:
+                    prop_k, prop_s = facts[0]
+                    out.append((prop_k, not prop_s))
+                    return True
+                return False
+        return False
+
+    main_set = {pid for pid, p in c.properties.items() if p.main}
+    slice_prop_sets = {
+        sid: (set(s.properties) | {a.lstrip("~") for a in s.ambient})
+        for sid, s in c.slices.items()
+    }
+
+    def _best_study(pkeys: set[str]) -> str | None:
+        cands = [
+            (0 if sid in PRIORITY_STUDIES else 1, len(c.slices[sid].properties), sid)
+            for sid, s_all in slice_prop_sets.items()
+            if pkeys <= s_all
+        ]
+        cands.sort()
+        return cands[0][2] if cands else None
+
+    entries: list[CatalogueBountyEntry] = []
+    for p in targets:
+        term = values.get(p.id)
+        if term is None:
+            continue
+        body = space_body(term)
+        if body is None:
+            continue
+        universal = head(term) == "all"
+        raw_lits: list[tuple[str, bool]] = []
+        if not _extract_conj(body, not universal, raw_lits) or not raw_lits:
+            continue
+        seen: dict[str, bool] = {}
+        dedup: list[tuple[str, bool]] = []
+        contradiction = False
+        for k, v in raw_lits:
+            if k not in c.properties:
+                contradiction = True
+                break
+            if k in seen:
+                if seen[k] != v:
+                    contradiction = True
+                    break
+                continue
+            seen[k] = v
+            dedup.append((k, v))
+        if contradiction or not dedup:
+            continue
+        pkeys = set(seen)
+        study = _best_study(pkeys)
+        in_main = pkeys <= main_set
+        prio = (study in PRIORITY_STUDIES) or in_main
+        mult = bounty_multiplier(p.tier, priority=prio)
+        lit_strs = tuple(k if v else f"~{k}" for k, v in dedup)
+        entries.append(
+            CatalogueBountyEntry(
+                problem_id=p.id,
+                literals=lit_strs,
+                universal=universal,
+                study=study,
+                in_main=in_main,
+                priority_study=prio,
+                multiplier=mult,
+            )
+        )
+
+    entries.sort(key=lambda e: e.problem_id)
+    return entries
+
+
+def resolve_all_bounties(
+    catalogue: OpenProblemsCatalogue | None,
+    standalone_bounties: Sequence[ObstructionBounty],
+    catalogue_bounties: Sequence[CatalogueBountyEntry],
+    *,
+    bounty_since: str | None = None,
+) -> list[ObstructionBounty]:
+    """Combine standalone curated bounties with live-hydrated catalogue-linked bounties."""
+    out: list[ObstructionBounty] = list(standalone_bounties)
+    if catalogue is not None:
+        for cb in catalogue_bounties:
+            entry = catalogue.by_id.get(cb.problem_id)
+            if entry is None:
+                continue
+            mult = max(1, cb.multiplier)
+            base_pts = entry.nominal_points
+            total_pts = base_pts * mult
+            if entry.is_solved:
+                status = "claimed"
+            elif entry.is_half_solved:
+                status = "half_claimed"
+            else:
+                status = "open"
+            claims: list[BountyClaim] = []
+            for aw in entry.awards:
+                # Historical awards before bounty_since keep 1x; awards on/after bounty_since get mult
+                aw_mult = mult if (bounty_since is None or (aw.date and aw.date >= bounty_since)) else 1
+                claims.append(
+                    BountyClaim(
+                        contributor=aw.contributor,
+                        date=aw.date or (bounty_since or "2026-12-17"),
+                        resolution=aw.resolution,
+                        points=aw.points * aw_mult,
+                        lean_declaration=aw.lean_declaration or "",
+                        github=aw.github,
+                        agent=aw.agent,
+                        model=aw.model,
+                        side=aw.side,
+                        notes=aw.notes or "",
+                    )
+                )
+            # Adjust total_pts cleanly if an older pre-bounty half award already paid 1x on one half
+            paid_so_far = sum(cl.points for cl in claims)
+            rem_total = entry.remaining_points * mult
+            effective_total = paid_so_far + rem_total if status != "claimed" else max(total_pts, paid_so_far)
+            rationale = (entry.statement_prose or entry.title).strip()
+            out.append(
+                ObstructionBounty(
+                    id=entry.id,
+                    title=entry.title,
+                    status=status,
+                    literals=cb.literals,
+                    points=effective_total,
+                    created_date=bounty_since or "2026-12-17",
+                    rationale=rationale,
+                    study=cb.study,
+                    priority_study=cb.priority_study,
+                    related_open_problems=(entry.id,),
+                    claims=tuple(claims),
+                    catalogue_problem_id=entry.id,
+                    tier=entry.tier,
+                    multiplier=mult,
+                    base_points=base_pts,
+                    in_main=cb.in_main,
+                    page_path=entry.page_path,
+                    bounty_since=bounty_since,
+                )
+            )
+    # Sort: standalone priority first, then highest remaining/total points, then tier, then id
+    tier_ord = {"S": 0, "A": 1, "B": 2, "C": 3, None: 0}
+    out.sort(
+        key=lambda b: (
+            0 if b.status in ("open", "half_claimed") else 1,
+            -b.remaining_points,
+            -b.points,
+            tier_ord.get(b.tier, 4),
+            b.id,
+        )
+    )
     return out
 
 
@@ -1037,11 +1399,24 @@ def compute_unified_leaderboard(
             acc = by_name[cl.contributor]
             if cl.github and not acc["github"]:
                 acc["github"] = cl.github
-            acc["bounty_points"] += cl.points
-            acc["bounties_claimed"] += 1
-            _bump_date(acc, cl.date)
-            if cl.model:
-                acc["models"].add(cl.model)
+            if b.catalogue_problem_id is not None:
+                # Base open-problem award is already included in open_problem_points via Catalogue;
+                # add ONLY the extra multiplier uplift for awards on/after bounty_since (no double-counting).
+                if b.multiplier > 1 and (b.bounty_since is None or cl.date >= b.bounty_since):
+                    base_part = cl.points // b.multiplier
+                    uplift = max(0, cl.points - base_part)
+                    if uplift > 0:
+                        acc["bounty_points"] += uplift
+                        acc["bounties_claimed"] += 1
+                        _bump_date(acc, cl.date)
+                        if cl.model:
+                            acc["models"].add(cl.model)
+            else:
+                acc["bounty_points"] += cl.points
+                acc["bounties_claimed"] += 1
+                _bump_date(acc, cl.date)
+                if cl.model:
+                    acc["models"].add(cl.model)
 
     unsorted: list[tuple[str, dict[str, Any], int]] = []
     for name, acc in by_name.items():

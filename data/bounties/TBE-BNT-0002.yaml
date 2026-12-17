@@ -1,19 +1,18 @@
 id: TBE-BNT-0002
-title: "Small non-sequentially-compact compact Hausdorff obstruction (Booth's lemma frontier)"
+title: "Core-compact non-locally-compact T_D obstruction"
 status: open
-literals: [compact, t2, cardinality-at-most-c, "~sequentially-compact"]
-study: compact-hausdorff
+literals: [t0, core-compact, t-d, "~locally-compact"]
+study: non-hausdorff-domain-theory
 priority_study: true
-points: 15000
-blocked_rows_at_creation: 87
+points: 10000
+blocked_rows_at_creation: 20
 created_date: "2026-12-17"
 rationale: >-
-  Second-largest condensation-DAG sink in the Compact Hausdorff study (87
-  profiles in compact-hausdorff; 432 unresolved profiles in main[compact, t2]).
-  Under MA + ¬CH / Booth's lemma every compact Hausdorff space of cardinality
-  at most c (or weight < 𝔭) behaves far more sequentially, whereas CH/splitting-
-  number models yield small non-sequentially-compact compacta. Formalising
-  sharp ZFC/independence bounds here unlocks a major chunk of the compact
-  Hausdorff frontier.
+  Top condensation-DAG sink in the Non-Hausdorff Topology and Domain Theory
+  study, blocking 20 unresolved profiles. Every sober core-compact space is
+  locally compact (Hofmann-Lawson), whereas non-sober core-compact non-locally-
+  compact spaces exist; determining the exact interaction with T_D separation
+  (every point is the intersection of an open and a closed set) resolves the
+  main remaining sink of the domain-theory study.
 related_open_problems: []
 claims: []

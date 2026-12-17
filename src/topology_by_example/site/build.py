@@ -689,15 +689,22 @@ class Site:
         )
         from ..scoring import (
             DEFAULT_BOUNTIES_REL,
+            DEFAULT_CATALOGUE_BOUNTIES_REL,
             DEFAULT_ROW_AWARDS_REL,
             DEFAULT_SNAPSHOTS_REL,
             load_bounties,
             load_bounds_history,
+            load_catalogue_bounties,
             load_row_awards,
+            resolve_all_bounties,
         )
         if self.catalogue is not None:
             self.bounds_history = load_bounds_history(self.repo_root / DEFAULT_SNAPSHOTS_REL)
-            self.bounties = load_bounties(self.repo_root / DEFAULT_BOUNTIES_REL)
+            standalone_b = load_bounties(self.repo_root / DEFAULT_BOUNTIES_REL)
+            b_since, cat_b = load_catalogue_bounties(self.repo_root / DEFAULT_CATALOGUE_BOUNTIES_REL)
+            self.bounties = resolve_all_bounties(
+                self.catalogue, standalone_b, cat_b, bounty_since=b_since
+            )
             self.row_awards = load_row_awards(self.repo_root / DEFAULT_ROW_AWARDS_REL)
         else:
             self.bounds_history = []
@@ -4224,6 +4231,43 @@ class Site:
     @property
     def open_bounties(self):
         return [b for b in self.bounties if b.status in ("open", "half_claimed")]
+
+    @property
+    def featured_bounties(self):
+        """Standalone study-sink bounties plus all open/half-claimed Tier S & Tier A bounties."""
+        return [
+            b
+            for b in self.open_bounties
+            if b.is_standalone or b.tier in ("S", "A")
+        ]
+
+    @property
+    def bounty_summary_by_study(self):
+        """Aggregate open/half-claimed bounties by study slice (plus main-68 / other)."""
+        groups: dict[str, dict[str, Any]] = {}
+        for b in self.open_bounties:
+            key = b.study if b.study else ("__main__" if b.in_main else "__other__")
+            g = groups.setdefault(
+                key,
+                {
+                    "key": key,
+                    "study": b.study,
+                    "priority": b.priority_study,
+                    "count": 0,
+                    "points": 0,
+                    "tier_sa": 0,
+                    "standalone": 0,
+                    "bounties": [],
+                },
+            )
+            g["count"] += 1
+            g["points"] += b.remaining_points
+            if b.tier in ("S", "A"):
+                g["tier_sa"] += 1
+            if b.is_standalone:
+                g["standalone"] += 1
+            g["bounties"].append(b)
+        return sorted(groups.values(), key=lambda g: (-g["points"], -g["count"], g["key"]))
 
     @property
     def total_open_bounty_points(self) -> int:

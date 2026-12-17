@@ -1103,3 +1103,5 @@ table.op-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule
   color: var(--muted); vertical-align: middle; }
 .study-bounds { margin: 1.4rem 0; }
 .study-bounty-list { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.bounty-group-details { margin: 0.6rem 0; border: 1px solid var(--rule); border-radius: 6px; padding: 0.5rem 0.8rem; background: var(--surface); }
+.bounty-group-details summary { cursor: pointer; font-family: var(--sans); font-weight: 600; font-size: 0.94rem; }

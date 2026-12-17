@@ -8,26 +8,33 @@ from pathlib import Path
 import pytest
 
 from topology_by_example.content import load_content
+from topology_by_example.open_problems import load_open_problems_catalogue
 from topology_by_example.scoring import (
     DEFAULT_BOUNTIES_REL,
+    DEFAULT_CATALOGUE_BOUNTIES_REL,
     DEFAULT_ROW_AWARDS_REL,
     DEFAULT_SNAPSHOTS_REL,
     NEW_PROPERTY_COOLDOWN_DAYS,
     POINTS_PER_BIT_MAIN,
     BoundsSnapshot,
     BountyClaim,
+    CatalogueBountyEntry,
     ObstructionBounty,
     RowAward,
     ScopeBounds,
+    bounty_multiplier,
     compute_unified_leaderboard,
     load_bounties,
     load_bounds_history,
+    load_catalogue_bounties,
     load_row_awards,
     parse_bounty,
     parse_row_award,
     property_cooldown_weight,
     render_bounds_svg,
+    resolve_all_bounties,
     save_bounds_history,
+    save_catalogue_bounties,
     score_bounds_delta,
     validate_bounties,
 )
@@ -229,17 +236,88 @@ def test_bounty_and_row_award_validation_and_unified_leaderboard(tmp_path: Path)
     assert "<svg " in svg_2 and "<polyline " in svg_2 and "<polygon " in svg_2
 
 
+def test_catalogue_bounty_multiplier_and_no_double_counting(tmp_path: Path):
+    """Multipliers scale cleanly and unified leaderboard adds only uplift on/after bounty_since."""
+    assert bounty_multiplier("S", priority=False) == 5
+    assert bounty_multiplier("A", priority=True) == 4
+    assert bounty_multiplier("A", priority=False) == 3
+    assert bounty_multiplier("B", priority=True) == 2
+    assert bounty_multiplier("B", priority=False) == 1
+    assert bounty_multiplier("C", priority=True) == 1
+
+    # Round-trip catalogue-bounties.yaml
+    entry = CatalogueBountyEntry(
+        problem_id="TBE-OP-0001",
+        literals=("~finite", "compact", "t2", "~has-nontrivial-convergent-sequence", "~contains-beta-nat"),
+        universal=False,
+        study="compact-hausdorff",
+        in_main=False,
+        priority_study=True,
+        multiplier=5,
+    )
+    out_p = tmp_path / "catalogue-bounties.yaml"
+    save_catalogue_bounties([entry], out_p, bounty_since="2026-12-17")
+    since, loaded = load_catalogue_bounties(out_p)
+    assert since == "2026-12-17"
+    assert loaded == [entry]
+
+    # Catalogue-linked bounty with an award BEFORE bounty_since gets 0 extra uplift;
+    # award ON/AFTER bounty_since gets ONLY (mult - 1) * base_part uplift (no double-counting).
+    b_old = ObstructionBounty(
+        id="TBE-OP-9001",
+        title="Old half claim",
+        status="half_claimed",
+        literals=("t2",),
+        points=1000,
+        created_date="2026-12-17",
+        rationale="r",
+        catalogue_problem_id="TBE-OP-9001",
+        tier="S",
+        multiplier=5,
+        base_points=200,
+        bounty_since="2026-12-17",
+        claims=(
+            BountyClaim(
+                contributor="Early Solver",
+                date="2026-12-10",
+                resolution="consistent",
+                points=100,
+                lean_declaration="D1",
+            ),
+            BountyClaim(
+                contributor="New Solver",
+                date="2026-12-18",
+                resolution="consistent_not",
+                points=500,  # 100 base * 5x -> uplift = 400
+                lean_declaration="D2",
+            ),
+        ),
+    )
+    rows = compute_unified_leaderboard(None, bounties=[b_old])
+    by_name = {r.contributor: r for r in rows}
+    assert by_name["Early Solver"].bounty_points == 0
+    assert by_name["New Solver"].bounty_points == 400
+
+
 @pytest.mark.integration
 def test_repository_scoring_data_integrity():
     """Validate tracked bounds snapshots, obstruction bounties, and row awards against content/."""
     c = load_content()
+    cat = load_open_problems_catalogue(
+        Path("notes/open-problems-survey/catalogue.json"),
+        Path("data/open-problems/solutions"),
+    )
     snaps = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
     assert len(snaps) >= 1
     snap_ids = {s.id for s in snaps}
     assert len(snap_ids) == len(snaps)
 
-    bounties = load_bounties(DEFAULT_BOUNTIES_REL)
-    assert len(bounties) >= 1
+    standalone = load_bounties(DEFAULT_BOUNTIES_REL)
+    since, cat_entries = load_catalogue_bounties(DEFAULT_CATALOGUE_BOUNTIES_REL)
+    assert len(cat_entries) >= 900
+    for ce in cat_entries:
+        assert ce.problem_id in cat.by_id
+    bounties = resolve_all_bounties(cat, standalone, cat_entries, bounty_since=since)
     errs = validate_bounties(bounties, c)
     assert errs == [], f"Bounty validation errors: {errs}"
 

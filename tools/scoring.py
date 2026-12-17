@@ -28,15 +28,20 @@ from topology_by_example.profile_dag import (
 )
 from topology_by_example.scoring import (
     DEFAULT_BOUNTIES_REL,
+    DEFAULT_CATALOGUE_BOUNTIES_REL,
     DEFAULT_ROW_AWARDS_REL,
     DEFAULT_SNAPSHOTS_REL,
     POINTS_PER_BIT_MAIN,
     capture_bounds_snapshot,
     compute_unified_leaderboard,
+    extract_catalogue_bounties,
     load_bounties,
     load_bounds_history,
+    load_catalogue_bounties,
     load_row_awards,
+    resolve_all_bounties,
     save_bounds_history,
+    save_catalogue_bounties,
     score_bounds_delta,
     validate_bounties,
 )
@@ -50,8 +55,15 @@ def _git_head_short() -> str:
         return "unknown"
 
 
+def _load_cat():
+    cat_path = Path("notes/open-problems-survey/catalogue.json")
+    sol_path = Path("data/open-problems/solutions")
+    return load_open_problems_catalogue(cat_path, sol_path) if cat_path.exists() else None
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     c = load_content()
+    cat = _load_cat()
     errors: list[str] = []
 
     snaps = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
@@ -59,7 +71,13 @@ def cmd_check(args: argparse.Namespace) -> int:
     if len(snap_ids) != len(set(snap_ids)):
         errors.append("Duplicate snapshot IDs in data/bounds-history/snapshots.yaml")
 
-    bounties = load_bounties(DEFAULT_BOUNTIES_REL)
+    standalone = load_bounties(DEFAULT_BOUNTIES_REL)
+    since, cat_entries = load_catalogue_bounties(DEFAULT_CATALOGUE_BOUNTIES_REL)
+    if cat is not None:
+        for ce in cat_entries:
+            if ce.problem_id not in cat.by_id:
+                errors.append(f"catalogue bounty {ce.problem_id}: not found in catalogue.json")
+    bounties = resolve_all_bounties(cat, standalone, cat_entries, bounty_since=since)
     errors.extend(validate_bounties(bounties, c))
 
     row_awards = load_row_awards(DEFAULT_ROW_AWARDS_REL)
@@ -75,20 +93,43 @@ def cmd_check(args: argparse.Namespace) -> int:
             print(f"ERROR: {e}", file=sys.stderr)
         return 1
 
+    open_b = [b for b in bounties if b.status in ("open", "half_claimed")]
     print(
         f"Scoring data OK: {len(snaps)} bounds snapshot(s), "
-        f"{len(bounties)} obstruction bounty/bounties "
-        f"({sum(1 for b in bounties if b.status == 'open')} open), "
+        f"{len(bounties)} obstruction bounties ({len(standalone)} standalone + "
+        f"{len(cat_entries)} catalogue-linked; {len(open_b)} open/half-claimed, "
+        f"{sum(b.remaining_points for b in open_b):,} pts pool), "
         f"{len(row_awards)} row award(s)."
     )
     return 0
 
 
+def cmd_sync_bounties(args: argparse.Namespace) -> int:
+    c = load_content()
+    cat = _load_cat()
+    if cat is None:
+        print("ERROR: notes/open-problems-survey/catalogue.json not found", file=sys.stderr)
+        return 1
+    prev_since, prev_entries = load_catalogue_bounties(DEFAULT_CATALOGUE_BOUNTIES_REL)
+    since = args.since or prev_since or dt.date.today().isoformat()
+    entries = extract_catalogue_bounties(c, cat, include_ids=(e.problem_id for e in prev_entries))
+    save_catalogue_bounties(entries, DEFAULT_CATALOGUE_BOUNTIES_REL, bounty_since=since)
+    standalone = load_bounties(DEFAULT_BOUNTIES_REL)
+    all_b = resolve_all_bounties(cat, standalone, entries, bounty_since=since)
+    open_b = [b for b in all_b if b.status in ("open", "half_claimed")]
+    print(
+        f"Synced {len(entries)} catalogue-linked obstruction bounties to {DEFAULT_CATALOGUE_BOUNTIES_REL} "
+        f"(bounty_since={since}; total open/half pool with {len(standalone)} standalone: "
+        f"{sum(b.remaining_points for b in open_b):,} pts)."
+    )
+    return 0
+
+
 def cmd_leaderboard(args: argparse.Namespace) -> int:
-    cat_path = Path("notes/open-problems-survey/catalogue.json")
-    sol_path = Path("data/open-problems/solutions")
-    cat = load_open_problems_catalogue(cat_path, sol_path) if cat_path.exists() else None
-    bounties = load_bounties(DEFAULT_BOUNTIES_REL)
+    cat = _load_cat()
+    standalone = load_bounties(DEFAULT_BOUNTIES_REL)
+    since, cat_entries = load_catalogue_bounties(DEFAULT_CATALOGUE_BOUNTIES_REL)
+    bounties = resolve_all_bounties(cat, standalone, cat_entries, bounty_since=since)
     row_awards = load_row_awards(DEFAULT_ROW_AWARDS_REL)
     rows = compute_unified_leaderboard(cat, row_awards=row_awards, bounties=bounties)
 
@@ -257,6 +298,10 @@ def main() -> int:
     p_sug.add_argument("--slice", default=None)
     p_sug.add_argument("--top", type=int, default=3)
     p_sug.set_defaults(func=cmd_suggest_bounties)
+
+    p_sync = sub.add_parser("sync-bounties", help="Extract all exact-shape open problems into catalogue-bounties.yaml.")
+    p_sync.add_argument("--since", default=None, help="ISO date YYYY-MM-DD when bounty multipliers take effect.")
+    p_sync.set_defaults(func=cmd_sync_bounties)
 
     args = parser.parse_args()
     return args.func(args)
