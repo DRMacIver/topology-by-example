@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11254
+resolution: proved
+date: '2026-12-17'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FinitePowerJumps.cube_jump
+notes: >-
+  Generalising Deklan Webster's construction for TBE-OP-0677, use n-bit words in the
+  pattern matrix of TBE-J-00027. Fewer than n additive bit observations can be matched
+  simultaneously. The n projections separate every nonzero word. A compact Boolean
+  cube equalises the lower tightness values. Taking n = 3 gives the required group.
+points: 120
