@@ -763,7 +763,7 @@ theorem stage_arcConnected {Y F : Type} [TopologicalSpace Y] [TopologicalSpace F
 
 theorem stage_totallyPathDisconnected {Y F : Type} [TopologicalSpace Y] [TopologicalSpace F]
     [TotallyPathDisconnectedSpace Y] [TotallyPathDisconnectedSpace F]
-    [T2Space Y] [T2Space F] (f₀ : F) (N : ℕ) :
+    (f₀ : F) (N : ℕ) :
     TotallyPathDisconnectedSpace (Stage Y F f₀ N) := by
   induction N with
   | zero =>
@@ -778,7 +778,7 @@ theorem stage_totallyPathDisconnected {Y F : Type} [TopologicalSpace Y] [Topolog
 
 theorem stage_sequentiallyDiscrete {Y F : Type} [TopologicalSpace Y] [TopologicalSpace F]
     [SequentiallyDiscreteSpace Y] [SequentiallyDiscreteSpace F]
-    [T2Space Y] [T2Space F] (f₀ : F) (N : ℕ) :
+    (f₀ : F) (N : ℕ) :
     SequentiallyDiscreteSpace (Stage Y F f₀ N) := by
   induction N with
   | zero =>

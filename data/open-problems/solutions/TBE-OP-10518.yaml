@@ -1,13 +1,28 @@
 problem_id: TBE-OP-10518
-resolution: literature_resolution
-side: consistent_not
-date: '2026-12-15'
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op10518_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable sequentially discrete space is T1 and hence metacompact.
+awards:
+- resolution: literature_resolution
+  side: consistent_not
+  date: '2026-12-15'
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op10518_of_ch
+  forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+  points: 5
+  notes: >-
+    Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable sequentially discrete space is T1 and hence metacompact.
+- resolution: consistent
+  side: consistent
+  date: "2026-12-17"
+  contributor: "David R. MacIver"
+  github: "DRMacIver"
+  agent: "Antigravity"
+  model: "Gemini"
+  lean_declaration: "TopologyByExample.OpenProblems.Resolved.FullyNormalQueryResolutions.tbe_op_10518"
+  forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+  points: 5
+  notes: >-
+    Completes independence alongside Evgenii Pavlov's CH refutation. Under ¬CH,
+    `ClubFan ℕ` has cardinality ℵ₁ < 𝔠, is a T₁ P-space (hence sequentially
+    discrete), and is not countably metacompact (hence not metacompact).

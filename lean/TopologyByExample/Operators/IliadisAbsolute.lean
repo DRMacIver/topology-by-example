@@ -54,13 +54,15 @@ open Cardinal hiding univ
 
 namespace TopologyByExample.IliadisAbsolute
 
+universe u
+
 /-- Regular open subsets of a topological space `Y`. -/
-abbrev RO (Y : Type) [TopologicalSpace Y] : Type :=
+abbrev RO (Y : Type u) [TopologicalSpace Y] : Type u :=
   {U : Set Y // IsRegularOpen U}
 
 section RO
 
-variable {Y : Type} [TopologicalSpace Y]
+variable {Y : Type u} [TopologicalSpace Y]
 
 /-- Regularisation `int(cl(s))` of any subset is regular open. -/
 theorem isRegularOpen_interior_closure (s : Set Y) : IsRegularOpen (interior (closure s)) := by
@@ -121,7 +123,7 @@ theorem dense_union_roCompl (a : RO Y) : Dense (a.val ∪ (roCompl a).val) := by
 end RO
 
 /-- The Stone space of `RO Y`, realised as Boolean homomorphisms `RO Y → Bool`. -/
-abbrev StoneRO (Y : Type) [TopologicalSpace Y] : Type :=
+abbrev StoneRO (Y : Type u) [TopologicalSpace Y] : Type u :=
   {u : RO Y → Bool //
     u roBot = false ∧
     u roTop = true ∧
@@ -130,7 +132,7 @@ abbrev StoneRO (Y : Type) [TopologicalSpace Y] : Type :=
 
 section StoneRO
 
-variable {Y : Type} [TopologicalSpace Y]
+variable {Y : Type u} [TopologicalSpace Y]
 
 theorem isClosed_stoneRO_set :
     IsClosed {u : RO Y → Bool |
@@ -336,12 +338,12 @@ end StoneRO
 
 /-- The Iliadis absolute (Gleason cover) `E(Y)` of a space `Y`: convergent ultrafilters on
 `RO(Y)`, realised as a closed subspace of `Y × StoneRO Y`. -/
-abbrev Space (Y : Type) [TopologicalSpace Y] : Type :=
+abbrev Space (Y : Type u) [TopologicalSpace Y] : Type u :=
   {p : Y × StoneRO Y // ∀ a : RO Y, p.1 ∈ a.val → p.2.val a = true}
 
 section Space
 
-variable {Y : Type} [TopologicalSpace Y]
+variable {Y : Type u} [TopologicalSpace Y]
 
 /-- The canonical projection `E(Y) → Y`. -/
 def proj (p : Space Y) : Y := p.val.1
@@ -753,9 +755,10 @@ theorem card_le_two_to_c [T2Space Y]
         (add_le_of_le aleph0_le_continuum le_rfl (one_le_aleph0.trans aleph0_le_continuum))
     have h2 : #(ℕ → Option B) ≤ 𝔠 := by
       rw [Cardinal.mk_arrow, Cardinal.mk_nat]
-      simp only [Cardinal.lift_id]
+      simp only [Cardinal.lift_uzero, Cardinal.lift_aleph0]
       calc
-        #(Option B) ^ ℵ₀ ≤ 𝔠 ^ ℵ₀ := Cardinal.power_le_power_right hopt
+        #(Option B) ^ (ℵ₀ : Cardinal.{u}) ≤ (𝔠 : Cardinal.{u}) ^ (ℵ₀ : Cardinal.{u}) :=
+          Cardinal.power_le_power_right hopt
         _ = 𝔠 := by
           rw [← Cardinal.two_power_aleph0, ← Cardinal.power_mul, Cardinal.aleph0_mul_aleph0]
     exact h1.trans h2
@@ -763,11 +766,13 @@ theorem card_le_two_to_c [T2Space Y]
     Cardinal.mk_le_of_injective (Subtype.val_injective.comp toStone_injective)
   calc
     #(Space Y) ≤ #(RO Y → Bool) := hSpace_le
-    _ = 2 ^ #(RO Y) := by rw [Cardinal.mk_arrow, Cardinal.mk_bool]; simp only [Cardinal.lift_id]
+    _ = 2 ^ #(RO Y) := by
+      rw [Cardinal.mk_arrow, Cardinal.mk_bool]
+      simp only [Cardinal.lift_uzero, Cardinal.lift_ofNat]
     _ ≤ 2 ^ 𝔠 := Cardinal.power_le_power_left (by norm_num) hRO_le
 
 /-- One inductive step for extracting a discrete sequence with disjoint open neighbourhoods. -/
-private structure DisjointStep (X : Type) [TopologicalSpace X] where
+private structure DisjointStep (X : Type u) [TopologicalSpace X] where
   openSet : Set X
   subSet : Set X
   isOpen_openSet : IsOpen openSet
@@ -776,7 +781,7 @@ private structure DisjointStep (X : Type) [TopologicalSpace X] where
 
 /-- Helper: in a regular Hausdorff space `X`, any infinite subset `C` admits a sequence of points
 in `C` separated by pairwise disjoint open sets in `X`. -/
-private theorem exists_disjoint_open_seq_in_subset {X : Type} [TopologicalSpace X]
+private theorem exists_disjoint_open_seq_in_subset {X : Type u} [TopologicalSpace X]
     [T2Space X] [RegularSpace X] {C : Set X} (hC : C.Infinite) :
     ∃ (x : ℕ → X) (W : ℕ → Set X),
       (∀ n, x n ∈ C) ∧ (∀ n, IsOpen (W n)) ∧ (∀ n, x n ∈ W n) ∧
@@ -837,7 +842,7 @@ private theorem exists_disjoint_open_seq_in_subset {X : Type} [TopologicalSpace 
 
 /-- Every extremally disconnected regular Hausdorff space containing an infinite compact subset
 contains a copy of `βℕ`. -/
-theorem containsBetaNat_of_infinite_compact {X : Type} [TopologicalSpace X]
+theorem containsBetaNat_of_infinite_compact {X : Type u} [TopologicalSpace X]
     [T2Space X] [RegularSpace X] [ExtremallyDisconnected X]
     {C : Set X} (hCc : IsCompact C) (hCinf : C.Infinite) :
     ContainsBetaNat X := ⟨by
