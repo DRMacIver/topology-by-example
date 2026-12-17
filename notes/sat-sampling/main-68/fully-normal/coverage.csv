@@ -2257,8 +2257,8 @@ row,witness,exclusion
 2255,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2256,"sum(large-rigid-tree-2-to-c, stone-cech-rigid-branches)",
 2257,"sum(large-rigid-tree-2-to-c, stone-cech-naturals)",
-2258,,
-2259,,
+2258,,ch-lindelof-extremally-disconnected-cardinality-at-most-2-to-c-implies-ccc
+2259,,ch-lindelof-extremally-disconnected-cardinality-at-most-2-to-c-implies-ccc
 2260,,ch-sigma-compact-extremally-disconnected-cardinality-at-most-2-to-c-implies-ccc
 2261,,ch-sigma-compact-extremally-disconnected-cardinality-at-most-2-to-c-implies-ccc
 2262,,ch-sigma-compact-extremally-disconnected-cardinality-at-most-2-to-c-implies-ccc
@@ -7913,7 +7913,7 @@ row,witness,exclusion
 7911,"decorated-sharp-uniform-metric-bridge-bouquet(sum(alexandroff-duplicate-cantor, discrete-supercontinuum))",
 7912,"decorated-sharp-uniform-metric-bridge-bouquet(sum(double-arrow, discrete-supercontinuum))",
 7913,"sharp-countable-metric-bridge-bouquet(sum(alexandroff-duplicate-cantor, discrete-supercontinuum))",
-7914,,
+7914,"tilted-knaster-bouquet(sum(discrete-supercontinuum, michael-line))",
 7915,"sharp-countable-metric-bridge-bouquet(sum(double-arrow, discrete-supercontinuum))",
 7916,sheet-perfect-wedge-double-powerset-reals,
 7917,"decorated-sharp-countable-metric-bridge-bouquet(sum(alexandroff-duplicate-cantor, discrete-supercontinuum))",
@@ -8135,7 +8135,7 @@ row,witness,exclusion
 8133,"decorated-sharp-uniform-metric-bridge-bouquet(sum(alexandroff-duplicate-cantor, discrete-power-set-reals))",
 8134,"decorated-sharp-uniform-metric-bridge-bouquet(sum(double-arrow, discrete-power-set-reals))",
 8135,"sharp-countable-metric-bridge-bouquet(sum(alexandroff-duplicate-cantor, discrete-power-set-reals))",
-8136,,
+8136,"tilted-knaster-bouquet(sum(discrete-power-set-reals, michael-line))",
 8137,"sharp-countable-metric-bridge-bouquet(sum(double-arrow, discrete-power-set-reals))",
 8138,sheet-perfect-wedge-powerset-reals,
 8139,"decorated-sharp-countable-metric-bridge-bouquet(sum(alexandroff-duplicate-cantor, discrete-power-set-reals))",
@@ -8360,7 +8360,7 @@ row,witness,exclusion
 8358,,
 8359,,
 8360,sharp-countable-metric-bridge-bouquet(alexandroff-duplicate-cantor),
-8361,,
+8361,tilted-knaster-bouquet(michael-line),
 8362,sharp-countable-metric-bridge-bouquet(double-arrow),
 8363,sheet-perfect-wedge-reals,
 8364,decorated-sharp-countable-metric-bridge-bouquet(alexandroff-duplicate-cantor),
@@ -9770,7 +9770,7 @@ row,witness,exclusion
 9768,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9769,"product(fortissimo-two-to-c, rigid-tree-layer)",
 9770,"product(comb-fort-two, rigid-tree-layer)",
-9771,,
+9771,,ch-lindelof-extremally-disconnected-cardinality-at-most-2-to-c-implies-ccc
 9772,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9773,"sum(large-rigid-tree-2-to-c, product(comb-fort-one, arens-fort-space))",
 9774,"sum(product(comb-fort-two, arens-fort-space), sum(rigid-tree-layer, discrete-reals))",
@@ -9778,7 +9778,7 @@ row,witness,exclusion
 9776,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9777,"sum(sum(fortissimo-two-to-c, rigid-tree-layer), product(comb-fort-one, arens-fort-space))",
 9778,"sum(rigid-tree-layer, product(comb-fort-two, arens-fort-space))",
-9779,,
+9779,,ch-lindelof-extremally-disconnected-cardinality-at-most-2-to-c-implies-ccc
 9780,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9781,"sum(sum(product(comb-fort-two, arens-fort-space), fortissimo-uncountable), discrete-reals)",
 9782,"sum(product(comb-fort-two, arens-fort-space), discrete-reals)",

@@ -78,6 +78,7 @@ public import TopologyByExample.Operators.IliadisAbsolute
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.SeparableProduct
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Operators.TiltedKnasterBouquet
 public import TopologyByExample.Operators.UniformAttachment
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Prelude

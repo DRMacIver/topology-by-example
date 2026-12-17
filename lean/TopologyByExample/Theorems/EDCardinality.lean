@@ -26,6 +26,11 @@ This module extends `CompactEDCardinality` in two directions under the continuum
   condition. Indexing an uncountable disjoint open family by the binary tree `⋃ α < ω₁, α → Bool`
   (which has size `ℵ₁` under CH), each of the `2 ^ ℵ₁ = 2 ^ 𝔠` branches acquires a complete
   accumulation point separated from every other branch by disjoint open closures.
+* `ccc_of_ch_lindelof_extremallyDisconnected_cardinality_2_to_c`: under CH, the same conclusion
+  holds for every Lindelöf extremally disconnected space of cardinality at most `2 ^ 𝔠`. Using a
+  countably independent family of `2 ^ ℵ₁ = 2 ^ 𝔠` subsets of a size-`ℵ₁` index set, each sign
+  pattern gives a nonempty intersection of closures of unions of disjoint open sets, and extremal
+  disconnectedness separates all `2 ^ (2 ^ 𝔠)` points.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -228,5 +233,181 @@ theorem ccc_of_ch_lindelof_extremallyDisconnected_cardinality_c {X : Type u} [To
       simp
     exact (hl ▸ hcard_le).trans hX
   exact (cantor (𝔠 : Cardinal.{u})).not_ge hcontra
+
+private abbrev CountableSub (α : Type) := {C : Set α // C.Countable}
+
+private theorem mk_countableSub_le_aleph_one {α : Type} (hα : #α ≤ ℵ₁)
+    (ch : continuum.{0} = aleph.{0} 1) : #(CountableSub α) ≤ ℵ₁ := by
+  classical
+  have hsur : ∀ C : CountableSub α, ∃ f : ℕ → Option α, C.val = {a | some a ∈ range f} := by
+    intro C
+    rcases C.val.eq_empty_or_nonempty with h | hne
+    · refine ⟨fun _ ↦ none, ?_⟩
+      ext a; simp [h]
+    · obtain ⟨g, hg⟩ := C.property.exists_eq_range hne
+      refine ⟨fun n ↦ some (g n), ?_⟩
+      ext a; simp [hg]
+  choose enc henc using hsur
+  have hinj : Function.Injective enc := fun C₁ C₂ h ↦ Subtype.ext (by rw [henc C₁, henc C₂, h])
+  have hopt : #(Option α) ≤ ℵ₁ := by
+    rw [mk_option]
+    exact (add_le_add hα le_rfl).trans (add_one_eq (aleph0_le_aleph 1)).le
+  calc #(CountableSub α) ≤ #(ℕ → Option α) := mk_le_of_injective hinj
+    _ = #(Option α) ^ (ℵ₀ : Cardinal.{0}) := by rw [mk_arrow, mk_nat]; simp
+    _ ≤ ℵ₁ ^ (ℵ₀ : Cardinal.{0}) := power_le_power_right hopt
+    _ = (2 ^ (ℵ₀ : Cardinal.{0})) ^ (ℵ₀ : Cardinal.{0}) := by rw [← ch, two_power_aleph0]
+    _ = 2 ^ ((ℵ₀ : Cardinal.{0}) * ℵ₀) := by rw [← power_mul]
+    _ = 2 ^ (ℵ₀ : Cardinal.{0}) := by rw [aleph0_mul_aleph0]
+    _ = ℵ₁ := by rw [two_power_aleph0, ch]
+
+private abbrev IndIndex :=
+  Σ (C : CountableSub OmegaOne) (F : CountableSub (C.val → Bool)), (F.val → Bool)
+
+private theorem mk_indIndex_le_aleph_one (ch : continuum.{0} = aleph.{0} 1) :
+    #IndIndex ≤ ℵ₁ := by
+  have hC : #(CountableSub OmegaOne) ≤ ℵ₁ :=
+    mk_countableSub_le_aleph_one (by rw [OrdinalCardinalities.omegaOne]) ch
+  have hF (C : CountableSub OmegaOne) : #(CountableSub (C.val → Bool)) ≤ ℵ₁ := by
+    apply mk_countableSub_le_aleph_one _ ch
+    rw [mk_arrow, mk_bool]; simp only [lift_id]
+    have hcnt : #C.val ≤ ℵ₀ := mk_le_aleph0_iff.mpr C.property.to_subtype
+    calc (2 : Cardinal.{0}) ^ #C.val ≤ 2 ^ ℵ₀ := power_le_power_left two_ne_zero hcnt
+      _ = ℵ₁ := by rw [two_power_aleph0, ch]
+  have hphi (C : CountableSub OmegaOne) (F : CountableSub (C.val → Bool)) :
+      #(F.val → Bool) ≤ ℵ₁ := by
+    rw [mk_arrow, mk_bool]; simp only [lift_id]
+    have hcnt : #F.val ≤ ℵ₀ := mk_le_aleph0_iff.mpr F.property.to_subtype
+    calc (2 : Cardinal.{0}) ^ #F.val ≤ 2 ^ ℵ₀ := power_le_power_left two_ne_zero hcnt
+      _ = ℵ₁ := by rw [two_power_aleph0, ch]
+  rw [mk_sigma]
+  refine (Cardinal.sum_le_sum _ (fun _ ↦ ℵ₁) fun C ↦ ?_).trans ?_
+  · rw [mk_sigma]
+    refine (Cardinal.sum_le_sum _ (fun _ ↦ ℵ₁) fun F ↦ hphi C F).trans ?_
+    rw [Cardinal.sum_const]
+    simp only [lift_id]
+    exact mul_le_of_le (aleph0_le_aleph 1) (hF C) le_rfl
+  · rw [Cardinal.sum_const]
+    simp only [lift_id]
+    exact mul_le_of_le (aleph0_le_aleph 1) hC le_rfl
+
+private def indMem (g : OmegaOne → Bool) : Set IndIndex :=
+  {s | ∃ h : (fun c : s.1.val ↦ g c.val) ∈ s.2.1.val, s.2.2 ⟨_, h⟩ = true}
+
+private theorem exists_indIndex_match (G : Set (OmegaOne → Bool)) (hG : G.Countable)
+    (ε : (OmegaOne → Bool) → Bool) :
+    ∃ s : IndIndex, ∀ g ∈ G, s ∈ indMem g ↔ ε g = true := by
+  classical
+  let P := {p : G × G // p.1 ≠ p.2}
+  have hPcnt : Countable P := by
+    have : Countable G := hG.to_subtype
+    infer_instance
+  let sepCoord (p : P) : OmegaOne :=
+    (Function.ne_iff.mp (Subtype.coe_ne_coe.mpr p.property)).choose
+  have hsepCoord (p : P) : p.val.1.val (sepCoord p) ≠ p.val.2.val (sepCoord p) :=
+    (Function.ne_iff.mp (Subtype.coe_ne_coe.mpr p.property)).choose_spec
+  let C : CountableSub OmegaOne := ⟨range sepCoord, countable_range sepCoord⟩
+  let res (g : OmegaOne → Bool) : C.val → Bool := fun c ↦ g c.val
+  have hres_inj : InjOn res G := by
+    intro g₁ hg₁ g₂ hg₂ heq
+    by_contra hne
+    let p : P := ⟨(⟨g₁, hg₁⟩, ⟨g₂, hg₂⟩), fun h ↦ hne (congrArg Subtype.val h)⟩
+    have := congrFun heq ⟨sepCoord p, mem_range_self p⟩
+    exact hsepCoord p this
+  let F : CountableSub (C.val → Bool) := ⟨res '' G, hG.image res⟩
+  let φ (f : F.val) : Bool := ε f.property.choose
+  refine ⟨⟨C, F, φ⟩, fun g hg ↦ ?_⟩
+  have hmem : res g ∈ F.val := ⟨g, hg, rfl⟩
+  have hchoose : hmem.choose = g := hres_inj hmem.choose_spec.1 hg hmem.choose_spec.2
+  simp only [indMem, mem_ofPred_eq]
+  constructor
+  · rintro ⟨h, htrue⟩
+    have : φ ⟨res g, h⟩ = ε g := by change ε h.choose = ε g; rw [hchoose]
+    exact this ▸ htrue
+  · intro htrue
+    refine ⟨hmem, ?_⟩
+    change ε hmem.choose = true
+    rwa [hchoose]
+
+/-- Under CH, every Lindelöf extremally disconnected space of size at most `2 ^ 𝔠` satisfies the
+countable chain condition. -/
+theorem ccc_of_ch_lindelof_extremallyDisconnected_cardinality_2_to_c {X : Type u}
+    [TopologicalSpace X] [LindelofSpace X] [ExtremallyDisconnected X]
+    (ch : continuum.{0} = aleph.{0} 1) (hX : #X ≤ 2 ^ 𝔠) :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  classical
+  intro S ho hd
+  by_contra hunc
+  have hS_ge : Cardinal.lift.{u} (ℵ₁ : Cardinal.{0}) ≤ #S := by
+    have : ℵ₁ ≤ #S :=
+      aleph_one_le_iff.mpr (by rwa [← not_le, mk_le_aleph0_iff, countable_coe_iff])
+    simpa using this
+  have hIS : Cardinal.lift.{u} #IndIndex ≤ #S :=
+    (Cardinal.lift_le.mpr (mk_indIndex_le_aleph_one ch)).trans hS_ge
+  obtain ⟨emb⟩ := (Cardinal.le_def _ _).mp hIS
+  let U : IndIndex → Set X := fun s ↦ (emb (ULift.up s)).val
+  have hUo : ∀ s, IsOpen (U s) := fun s ↦ (ho _ (emb (ULift.up s)).property).1
+  have hUne : ∀ s, (U s).Nonempty := fun s ↦ (ho _ (emb (ULift.up s)).property).2
+  have hUdisj : ∀ s₁ s₂, s₁ ≠ s₂ → Disjoint (U s₁) (U s₂) := fun s₁ s₂ hne ↦ by
+    have hne' : U s₁ ≠ U s₂ := fun h ↦ hne (ULift.up.inj (emb.injective (Subtype.ext h)))
+    exact hd (emb (ULift.up s₁)).property (emb (ULift.up s₂)).property hne'
+  choose x hx using hUne
+  let I := OmegaOne → Bool
+  let B (ε : I → Bool) (g : I) : Set IndIndex := if ε g = true then indMem g else (indMem g)ᶜ
+  let W (ε : I → Bool) (g : I) : Set X := ⋃ s ∈ B ε g, U s
+  have hWo (ε : I → Bool) (g : I) : IsOpen (W ε g) :=
+    isOpen_iUnion fun _ ↦ isOpen_iUnion fun _ ↦ hUo _
+  have hne_inter : ∀ ε : I → Bool, (⋂ g : I, closure (W ε g)).Nonempty := fun ε ↦ by
+    by_contra hempty
+    have hcov : (Set.univ : Set X) ⊆ ⋃ g : I, (closure (W ε g))ᶜ := by
+      intro z _
+      by_contra hnot
+      exact hempty ⟨z, mem_iInter.mpr fun g ↦ by_contra fun hn ↦ hnot (mem_iUnion.mpr ⟨g, hn⟩)⟩
+    obtain ⟨G, hGcnt, hGcov⟩ := isLindelof_univ.elim_countable_subcover
+      (fun g ↦ (closure (W ε g))ᶜ) (fun _ ↦ isClosed_closure.isOpen_compl) hcov
+    obtain ⟨s, hs⟩ := exists_indIndex_match G hGcnt ε
+    obtain ⟨g, hgG, hzg⟩ := mem_iUnion₂.mp (hGcov (mem_univ (x s)))
+    have hsB : s ∈ B ε g := by
+      dsimp only [B]
+      split_ifs with h
+      · exact (hs g hgG).mpr h
+      · exact fun hm ↦ h ((hs g hgG).mp hm)
+    exact hzg (subset_closure (mem_iUnion₂.mpr ⟨s, hsB, hx s⟩))
+  choose pt hpt using hne_inter
+  have hpt_inj : Function.Injective pt := fun ε₁ ε₂ heq ↦ by
+    by_contra hne
+    obtain ⟨g, hg⟩ := Function.ne_iff.mp hne
+    have hBdisj : Disjoint (B ε₁ g) (B ε₂ g) := by
+      dsimp only [B]
+      cases h1 : ε₁ g <;> cases h2 : ε₂ g
+      · exact absurd (h1.trans h2.symm) hg
+      · exact disjoint_compl_left
+      · exact disjoint_compl_right
+      · exact absurd (h1.trans h2.symm) hg
+    have hWdisj : Disjoint (W ε₁ g) (W ε₂ g) := by
+      rw [Set.disjoint_left]
+      intro z hz1 hz2
+      obtain ⟨s₁, hs₁, hzs₁⟩ := mem_iUnion₂.mp hz1
+      obtain ⟨s₂, hs₂, hzs₂⟩ := mem_iUnion₂.mp hz2
+      have hne_s : s₁ ≠ s₂ := fun h ↦ Set.disjoint_left.mp hBdisj hs₁ (h ▸ hs₂)
+      exact Set.disjoint_left.mp (hUdisj s₁ s₂ hne_s) hzs₁ hzs₂
+    exact Set.disjoint_left.mp
+      (ExtremallyDisconnected.disjoint_closure_of_disjoint_isOpen hWdisj (hWo ε₁ g) (hWo ε₂ g))
+      (mem_iInter.mp (hpt ε₁) g) (heq ▸ mem_iInter.mp (hpt ε₂) g)
+  have hcard_le : Cardinal.lift.{u} #(I → Bool) ≤ #X :=
+    (Cardinal.le_def _ _).mpr ⟨⟨fun ε ↦ pt ε.down, fun a b h ↦ by
+      cases a; cases b; exact congrArg ULift.up (hpt_inj h)⟩⟩
+  have hpow : #(I → Bool) = (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ 𝔠) := by
+    have hI : #I = (2 : Cardinal.{0}) ^ 𝔠 := by
+      rw [mk_arrow, mk_bool, OrdinalCardinalities.omegaOne, ← ch]
+      simp only [lift_id]
+    rw [mk_arrow, mk_bool, hI]
+    simp only [lift_id]
+  rw [hpow] at hcard_le
+  have hcontra : (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ (𝔠 : Cardinal.{u})) ≤ 2 ^ 𝔠 := by
+    have hl : Cardinal.lift.{u} ((2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ 𝔠)) =
+        (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ (𝔠 : Cardinal.{u})) := by
+      simp
+    exact (hl ▸ hcard_le).trans hX
+  exact (cantor ((2 : Cardinal.{u}) ^ (𝔠 : Cardinal.{u}))).not_ge hcontra
 
 end TopologyByExample

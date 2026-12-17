@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,999 |
+| Unconditional witness | 7,002 |
 | Excluded in ZFC | 1,121 |
-| Excluded under a consistency assumption | 412 |
+| Excluded under a consistency assumption | 416 |
 | Assigned to a declared open problem | 1,112 |
-| Unresolved | 299 |
+| Unresolved | 292 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
-`continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
+`continuum-power-aleph-one`, 100 under PFA and 18 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 299
+## Progress from 784 to 292
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -443,6 +443,26 @@ the PFA cases retain the stronger consistency assumption described in the README
     - Harvesting witnessed **7** rows (`306 → 299`): `8608, 8609, 8960, 8961, 9366, 9367, 9883`.
       Full ledger replay passes: `6999 witnessed, 1533 excluded, 1112 open, 299 remaining`
       (`219 direct, 80 conditional, 0 cyclic`).
+24. **Batch 6B: CH Lindelöf ED cardinality upgrade and tilted Knaster–Kuratowski bouquet (`EDCardinality`, `TiltedKnasterBouquet`; `299 → 292`).**
+    - Added `ccc_of_ch_lindelof_extremallyDisconnected_cardinality_2_to_c` to
+      [EDCardinality](../../../../lean/TopologyByExample/Theorems/EDCardinality.lean), proving
+      via a countably independent family of $2^{\aleph_1} = 2^{\mathfrak c}$ subsets on a
+      size-$\aleph_1$ index set under CH that every Lindelöf extremally disconnected space of
+      cardinality $\le 2^{\mathfrak c}$ satisfies ccc, and registered
+      [ch-lindelof-extremally-disconnected-cardinality-at-most-2-to-c-implies-ccc](../../../../content/theorems/ch-lindelof-extremally-disconnected-cardinality-at-most-2-to-c-implies-ccc.md).
+      This CH-excludes **4** rows: `2258, 2259, 9771, 9779`.
+    - Formalised the unary operator [TiltedKnasterBouquet](../../../../lean/TopologyByExample/Operators/TiltedKnasterBouquet.lean),
+      taking bounded rational sheets $(y, q \cdot h(y))$ ($q \in \mathbb{Q} \cap [0, 1]$) over
+      `KnasterDowkerBouquet D` with height vanishing on the spine $\{a\} \cup D$, and registered
+      [tilted-knaster-bouquet](../../../../content/operators/tilted-knaster-bouquet.md) with
+      four transfer theorems (`separation`, `covering`, `dispersion`, `size`). Applying it to
+      `michael-line` and its sums with `discrete-power-set-reals` and `discrete-supercontinuum`
+      witnessed **3** rows: `7914, 8136, 8361`.
+    - `lake build --wfail TopologyByExample`, `runLinter` on both modules,
+      `topology_by_example.catalogue theorems` (5,791 claims, 0 failures), `content check`, and
+      `tools/check_no_wip_imports.py` all pass. Full ledger replay passes:
+      `7002 witnessed, 1537 excluded, 1112 open, 292 remaining`
+      (`219 direct, 73 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 
