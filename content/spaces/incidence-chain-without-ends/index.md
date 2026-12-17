@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CutChain.Core
-  module: TopologyByExample.Spaces.General.Bundle29
+  module: TopologyByExample.Spaces.LeafBundle010
 forms:
   subject: the incidence chain without its ends
 ---

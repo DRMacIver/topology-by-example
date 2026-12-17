@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ThomasCorkscrew.Space
-  module: TopologyByExample.Spaces.General.Bundle20
+  module: TopologyByExample.Spaces.ThomasCorkscrew
 forms:
   subject: the Thomas corkscrew
 references:

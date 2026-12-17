@@ -8,7 +8,7 @@ conditions:
     lean: TopologyByExample.UpperSetSupercontinuumOrdinal.nonempty
 lean:
   type: TopologyByExample.UpperSetSupercontinuumOrdinal.Space
-  module: TopologyByExample.Theorems.General.Bundle23
+  module: TopologyByExample.Theorems.PairDensity
 forms:
   subject: the upper-set topology on the successor of the continuum
 ---

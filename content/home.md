@@ -48,23 +48,25 @@ inspiration for this site. [π-Base's topology database](https://topology.pi-bas
 is another modern incarnation of this idea.
 
 The big novelty of "Topology by Example" is the way it is structured and developed.
-We are essentially building large tables of assignments, where we take some set of
-preconditions (for example finite $T_0$ spaces, compact Hausdorff spaces) and some set
-of properties of interest, and try to determine the full set of possible combinations
-of those properties given those conditions. Typically what we find is that most of the
-table is trivial to resolve, or requires only moderately clever reasoning, but often
-we are left with a hard core of remaining conjectures, leading to a supply of interesting
-new [open problems](problems/index.md).
+We build large tables of assignments, taking a set of preconditions (for example finite $T_0$
+spaces, compact Hausdorff spaces, or Polish spaces) and a set of properties or cardinal functions
+of interest, and trying to determine the full set of possible combinations given those conditions.
+Typically most of the table is straightforward or requires only moderately clever reasoning,
+leaving a hard core of remaining conjectures — a systematic way to surface genuinely new
+[open problems](problems/index.md), and a foundation for interactive tools (such as the site's
+first-order **Find & query** engine) that let mathematicians explore what is possible and discover
+new research directions.
 
-Our approach is built heavily on a core formalisation in Lean (every theorem or example on the
-site has been formally verified), and most of it has been automated by LLMs. Much of
-this is through formalisation of the existing literature, and we make sure to give
-credit where that's the case (please [file an issue or open a pull request](https://github.com/DRMacIver/topology-by-example)
-if you spot somewhere we've missed a citation). Some of it is novel discovery by LLMs,
-through some mix of solving pre-existing open problems and asking questions nobody
-bothered to ask before.
+Our approach is built on a core formalisation in Lean (every formal theorem and example on the
+site is checked by the Lean 4 kernel), and most of it has been produced by LLMs working under
+human direction. Much of the work formalises existing literature, and we aim to credit it
+accurately (please [file an issue or open a pull request](https://github.com/DRMacIver/topology-by-example)
+if you spot a missing citation or a formalisation that does not faithfully match its source).
+Some of it is novel discovery by LLMs — through both working through pre-existing open problems
+and asking questions nobody bothered to ask before — with standalone, human-readable proofs of
+flagship results published in the site's **Journal**.
 
-If you want to contribute, the easiest way is to start by trying to pick off [some of
-our open problems](problems/index.md). You can either just point your agent of choice
-at it, or browse for a problem you find interesting and would like to have a crack at.
-Suggestions, new features or monographs, etc. are all also very welcome.
+If you want to contribute, you can browse or point an agent at the
+[open problems](problems/index.md), audit formal statements or citations, or explore the
+possibility space with **Find & query**. Suggestions, corrections, new features, and monographs
+are all welcome.

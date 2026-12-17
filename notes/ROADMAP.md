@@ -1,26 +1,26 @@
 # Roadmap: current state and outstanding work
 
-Maintained 13 December 2026. Cardinal functions updated 15 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For monograph-series
+Maintained 17 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For monograph-series
 strategy and future volume prospectuses, see
 [the monograph series roadmap](monograph-series-roadmap.md).
 
 ## Current verified state
 
-The project has evolved from its initial counterexample catalogue into an integrated,
-Lean 4-verified library spanning focused-category monographs, machine-checked forcing models,
-cardinal functions, an open-problems desk, and two formalised foundational textbooks.
+The project has evolved from its initial counterexample catalogue into a Lean 4-verified library,
+interactive query toolset, monograph series, standalone journal, open-problems desk, and internal
+Tier-2 textbook lemma pool.
 
 | Component | Current verified scale |
 | --- | --- |
-| Canonical spaces at the Volume 4 audit | **949** entries (898 individual spaces and 51 members of 13 parameterised families) |
-| Canonical properties | **302** (68 main, 234 supporting) |
-| Canonical theorems | **3,250** (all Lean-verified) |
-| Operators / axioms / consistency regimes | **16** operators / **21** set-theoretic axioms / **16** certified joint-consistency regimes |
-| Monographs | **13** (4 numbered volumes, 1 companion work, 8 WIP monographs) |
-| Pinned source differences | **86** (Steen & Seebach 2e and π-Base) |
-| Open problems desk | **6,600** formalized Lean 4 problems across 10 domains (**1,678** recorded solutions) |
-| Lean 4 library (`TopologyByExample`) | **5,817** files, **~2.68M** lines (`Forcing/`: 187k, `Cardinals/`: 22.7k, `OpenProblems/`: 639k, `Slices/`: 921k, `Spaces/`: 299k, `Theorems/`: 340k, `Generated/`: 234k), plus imported proof subpackages (`HilbertSmith/`: 106k, `Vaught/`: 215k, `OAI/`: 12.8k) |
-| Tier-2 formalised textbooks (`lean/Textbooks/`) | **Engelking** (87 files, 159k lines, 8,636 decls) + **Halbeisen** (67 files, 96k lines, 3,318 decls), 0 `sorry`/axioms |
+| Canonical spaces | **1,124** individual spaces and **14** parameterised families |
+| Canonical properties | **305** |
+| Canonical theorems | **5,482** (all Lean-checked) |
+| Operators / axioms / consistency regimes | **24** operators / **23** set-theoretic axioms / **16** certified joint-consistency regimes |
+| Monographs & Journal | **13** monographs (4 numbered volumes, 1 companion work, 8 WIP monographs) + **3** inaugural standalone papers in `journal/` |
+| Interactive query engine | Browser/WASM & CLI first-order engine (`rust/tbe-query-core/`, `find.html`) over the verified library |
+| Open problems desk | **11,188** formalised entries (**4,888** literature-sourced, **6,289** classification-frontier conjectures, **11** classification study questions); **6,691** recorded resolutions (**1,243** literature-sourced, **5,448** frontier/classification) |
+| Lean 4 library (`TopologyByExample`) | **1,529** files, **~3.16M** lines, plus imported proof subpackages (`HilbertSmith/`, `Vaught/`, `OAI/`: 95 files, ~332k lines) |
+| Experimental Tier-2 textbook formalisations (`lean/Textbooks/`) | **Engelking** Ch. 1–8 (88 files, ~159k lines, 8,636 decls; 0/29 bridges proved) + **Halbeisen** (68 files, ~96k lines, 3,318 decls; 1,113 of 1,898 items, unbridged), 0 `sorry`/axioms, not independently statement-audited |
 
 The [theorem pipeline](../docs/theory-pipeline.md) checks potential implications
 and named-space facts, recomputes the study and catalogue consequences and
@@ -52,7 +52,7 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 5. **Companion Work — *Set Theory by Example*** (`monographs/companions/set-theory-by-example/`, `v0.5.0`):
    - Backed by `lean/TopologyByExample/Forcing/` (51 files, 187,380 lines) and `lean/TopologyByExample/Axioms/` (15 files, 6,507 lines).
    - Covers 22 set-theoretic axioms + supercompact cardinals, van Douwen's diagram, $\Delta$-system lemma, $\diamondsuit$-to-Souslin, $\mathsf{MA}$, Ketonen's $P$-point theorem, Luzin sets, internal $H(\theta)$, Axiom A, Laver forcing, countable-support iterated proper forcing with Shelah's preservation theorem and $\aleph_2$-p.i.c., and internal ultrapowers with Laver's diamond.
-   - Constructs **15 flagship countable transitive models of ZFC** (including Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV model, the Laver model, and Baumgartner's full $\mathsf{PFA}$ model from a supercompact cardinal), verifies **257 / 330** simultaneous-satisfiability cells, proves syntactic ZFC independence for **19 core axioms** plus syntactic relative consistency of $\mathsf{PFA}$ from a supercompact cardinal, and certifies **16 / 16 (100%)** of `content/consistency.yaml`.
+   - Constructs **15 countable transitive models of ZFC** (within Lean's universe hierarchy, including Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV model, the Laver model, and Baumgartner's $\mathsf{PFA}$ model from a supercompact cardinal), verifies **257 / 330** simultaneous-satisfiability cells, proves unprovability in the library's first-order ZFC calculus (proved sound for transitive models) for **19 core axiom sentences** plus relative consistency of $\mathsf{PFA}$ from a supercompact cardinal, and certifies **16 / 16 (100%)** of `content/consistency.yaml` (see `Forcing/Bridge/Basic.lean` for the exact scope of these certificates).
 6. **Work-in-progress monographs (`monographs/wip/`):**
    - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, `v0.7.1`, `ambient: [t0]`): 23 properties of $T_0$ spaces, **1,426 / 1,510 (94.4%)** witnessed in ZFC with **0** unresolved pairs and 6 complete layers (Hausdorff, Alexandroff, algebraic domains, continuous domains, spectral spaces, stably compact spaces), plus formalisations of Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC, Day–Kelly, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
    - ***Polish Spaces*** (`polish-spaces`, `v0.5.1`, `ambient: [completely-metrizable, separable]`): 31 properties, **2,660** candidates, **262** ZFC witnesses across all 6 dimension strata (closing discrete, scattered, zero-dimensional, linearly orderable and real-embeddable strata), formalising Herrlich, Brouwer, Alexandroff–Urysohn, Hurewicz–Tumarkin, Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's Hilbert cube homogeneity, Bing's pseudo-arc homogeneity, Rubin–Schori–Walsh, and Pol's compactum.
@@ -101,8 +101,8 @@ witnesses are computed and have no Lean certificates.
 
 ### Open problems desk & literature infrastructure
 
-- **Open Problems desk (`notes/open-problems-survey/`, `lean/TopologyByExample/OpenProblems/`, `data/open-problems/solutions/`):** 6,600 formalized open problems across 10 domains, with 1,678 recorded resolutions (420 literature formalisations, 778 proofs, 450 disproofs and 30 independence results), public leaderboard, Agent FAQ, and `tools/pick_problem.py` sampler.
-- **Tier-2 Textbooks (`lean/Textbooks/`):** Consolidated Engelking (*General Topology*, Chapters 1–8) and Halbeisen (*Combinatorial Set Theory*, Chapters 1–29), built with `--wfail` in `.github/workflows/textbooks.yml` and indexed by `tools/lean_index.py`.
+- **Open Problems desk & Journal (`notes/open-problems-survey/`, `lean/TopologyByExample/OpenProblems/`, `data/open-problems/solutions/`, `journal/`):** 11,188 formalised entries across 10 domains (4,888 literature-sourced, 6,289 classification-frontier conjectures, 11 classification study questions), 6,691 recorded resolutions (1,243 literature-sourced, 5,448 frontier/classification), public leaderboard, Agent FAQ, `tools/pick_problem.py` sampler, and standalone human-readable papers for flagship resolutions in `journal/`.
+- **Experimental Tier-2 Textbooks (`lean/Textbooks/`):** Consolidated bulk AI formalisations of Engelking (*General Topology*, Chapters 1–8; 0/29 bridges proved) and Halbeisen (*Combinatorial Set Theory*, 1,113 of 1,898 items; unbridged), built with `--wfail` in `.github/workflows/textbooks.yml` and indexed by `tools/lean_index.py` (not independently statement-audited).
 - **Reference indexes:** The 2,828-entry textbook index (`notes/literature-index/README.md`) and wider 39,435-entry reference index across 47 sources (`notes/reference-index/README.md`; query via `uv run tools/reference_index.py find --text 'TERMS'`).
 
 ## Active priorities & next milestones
@@ -151,5 +151,4 @@ One full finishing gate covers each substantial integrated batch: `uv run pytest
 ---
 
 This note was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
-and Gemini (Google's AI model), working under the direction of David R. MacIver, who reviews it
-and is responsible for it.
+and Gemini (Google's AI model), working under the direction of David R. MacIver.

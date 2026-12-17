@@ -5,41 +5,13 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.LocallyCompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import Mathlib.Topology.Separation.PerfectlyNormal
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Operators.ConsolidatedPart01
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.ConsolidatedPart02
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Operators.WedgeAt
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle02
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle12
-public import TopologyByExample.Spaces.General.Bundle06
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
-public import TopologyByExample.Spaces.SetTheoretic.Bundle02
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.DomainTheory.Bundle01
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Connectedness.Bundle01
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.Indiscrete
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle04
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.General.Bundle04
+public import TopologyByExample.Spaces.CofiniteNat
+public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
+public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
+public import TopologyByExample.Spaces.TinyBundle004
+public import TopologyByExample.Theorems.RightOrderOmegaOneTail
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep30Part02`

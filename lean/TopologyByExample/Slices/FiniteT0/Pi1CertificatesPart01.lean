@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
 public import Mathlib.GroupTheory.Perm.Basic
-public import Mathlib.Tactic.Group
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.BundlePart01
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart02
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
-public import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
-public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.PromotedGroupTheoryHigman
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01`

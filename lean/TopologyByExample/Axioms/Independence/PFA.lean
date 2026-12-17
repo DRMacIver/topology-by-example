@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.ConsolidatedPart04
-public import TopologyByExample.Axioms.ConsolidatedPart03
-public import TopologyByExample.Forcing.ConsolidatedPart06
+public import TopologyByExample.Axioms.Independence.OCA
+public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Forcing.Examples.PFAModel
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Proper Forcing Axiom (`PFA`): faithfulness and relative consistency from a supercompact cardinal

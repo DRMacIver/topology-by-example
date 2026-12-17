@@ -3,7 +3,7 @@ name: 'Countable tightness modification of Novák’s space'
 construction: base
 lean:
   type: TopologyByExample.TightNovak.Space
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle04
+  module: TopologyByExample.Spaces.TightNovak
 forms:
   subject: 'the countable tightness modification of Novák’s space'
 ---

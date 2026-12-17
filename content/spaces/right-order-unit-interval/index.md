@@ -26,7 +26,7 @@ cross_ids:
   pi-base: S000159
 construction: base
 lean:
-  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+  module: TopologyByExample.Theorems.RightOrderSourceRepresentatives
 forms:
   subject: the right order topology on closed real interval $[0,1]$
 ---

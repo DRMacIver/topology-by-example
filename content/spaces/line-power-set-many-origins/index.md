@@ -14,7 +14,7 @@ cross_ids:
   pi-base: S000085
 construction: base
 lean:
-  module: TopologyByExample.Theorems.SetTheoretic.Bundle02
+  module: TopologyByExample.Theorems.ManyOriginsCardinality
 forms:
   subject: the line with $2^{\mathfrak c}$ origins
 ---

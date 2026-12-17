@@ -26,11 +26,15 @@ structure Award where
   forcing : String
   other : String
   negated : Bool
-  deriving FromJson
+  deriving FromJson, Inhabited
 
-private def standard (n : Name) : MetaM Unit := do
-  let bad := (← collectAxioms n).filter (· ∉ [``propext, ``Classical.choice, ``Quot.sound])
+private def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+
+private def standard (verified : IO.Ref (Std.HashSet Name)) (n : Name) : MetaM Unit := do
+  if (← verified.get).contains n then return
+  let bad := (← collectAxioms n).filter (· ∉ standardAxioms)
   unless bad.isEmpty do throwError "{n} depends on {bad}"
+  verified.modify (·.insert n)
 
 private def bundle (form : Name) (p : Expr) :=
   mkApp (mkConst (`TopologyByExample.Forcing ++ form)) p
@@ -67,17 +71,25 @@ private def matchesSide (r : Award) (ty p : Expr) : MetaM Bool := do
     isDefEq cert (bundle `IndependentOfZFC q) <&&> isDefEq h (mkNot q)
   | _ => throwError "unknown award side {r.side}"
 
-private def checkAward (r : Award) : MetaM Unit := do
+private def checkAward (verified : IO.Ref (Std.HashSet Name)) (r : Award) : MetaM Unit := do
   let p ← mkConstWithFreshMVarLevels r.statement.toName
   unless ← isProp p do throwError "expected a proposition"
   let ty ← inferType (← mkConstWithFreshMVarLevels r.declaration.toName)
   if r.side == "independent" && r.forcing.isEmpty then throwError "missing forcing proof"
   unless r.forcing.isEmpty do
     discard <| getConstInfo r.forcing.toName
-    if r.side.startsWith "consistent" then standard r.forcing.toName
+    if r.side.startsWith "consistent" then standard verified r.forcing.toName
   unless ← matchesSide r ty p do
     throwError "{r.declaration} has type {ty}, incompatible with {r.side} for {p}"
-  standard r.declaration.toName
+  standard verified r.declaration.toName
+
+private def checkChunk (awards : Array Award) : MetaM Unit := do
+  let verified ← IO.mkRef (∅ : Std.HashSet Name)
+  for award in awards do
+    try
+      withNewMCtxDepth <| checkAward verified award
+    catch e =>
+      throwError "{award.label}: {e.toMessageData}"
 
 unsafe def main : IO Unit := do
   let input ← (← IO.getStdin).readToEnd
@@ -87,11 +99,20 @@ unsafe def main : IO Unit := do
   enableInitializersExecution
   -- Load the exported axiom summaries once for the entire batch.
   let env ← importModules (modules.map fun m => { module := m.toName }) {} (loadExts := true)
-  let check : MetaM Unit := do
-    for award in awards do
-      try
-        withNewMCtxDepth <| checkAward award
-      catch e =>
-        throwError "{award.label}: {e.toMessageData}"
-  discard <| check.toIO { fileName := "<awards>", fileMap := default, maxHeartbeats := 0 } { env }
+  let ctx : Core.Context := { fileName := "<awards>", fileMap := default, maxHeartbeats := 0 }
+  if awards.size >= 32 then
+    let nWorkers := 4
+    let mut buckets : Array (Array Award) := Array.replicate nWorkers #[]
+    for i in [:awards.size] do
+      let b := i % nWorkers
+      buckets := buckets.set! b (buckets[b]!.push awards[i]!)
+    let mut tasks : Array (Task (Except IO.Error Unit)) := #[]
+    for chunk in buckets do
+      let t ← IO.asTask (prio := .dedicated) do
+        discard <| (checkChunk chunk).toIO ctx { env }
+      tasks := tasks.push t
+    for t in tasks do
+      IO.ofExcept t.get
+  else
+    discard <| (checkChunk awards).toIO ctx { env }
   IO.println s!"Checked {awards.size} solution awards"

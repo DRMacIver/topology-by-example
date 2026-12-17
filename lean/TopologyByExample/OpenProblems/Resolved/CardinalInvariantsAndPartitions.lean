@@ -7,14 +7,16 @@ module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010
 public import TopologyByExample.Spaces.MooreLSpace.Space
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.Consolidated.GeneralPart12
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer024
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.NumberOfOpenSets.Bundle01
-public import TopologyByExample.Theorems.Compactness.Bundle03
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+public import TopologyByExample.Theorems.NumberOfOpenSets.CountablePower
+public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound
+public import TopologyByExample.Theorems.ParacompactScattered
+public import TopologyByExample.Theorems.TinyBundle013
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CardinalInvariantsAndPartitions`

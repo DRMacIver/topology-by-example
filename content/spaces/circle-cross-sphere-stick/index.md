@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CircleSphereStick
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.CWThetaProductsTubes
 forms:
   subject: the product of the circle and the sphere with an attached interval
 ---

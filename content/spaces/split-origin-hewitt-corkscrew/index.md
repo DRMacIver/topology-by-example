@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SplitOriginHewittCorkscrew.Space
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle09
+  module: TopologyByExample.Spaces.SparseTwin041
 forms:
   subject: the split-origin Hewitt condensed Bernstein–Niemytzki corkscrew
 ---

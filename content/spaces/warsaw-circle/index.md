@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.WarsawCircle"
-  module: TopologyByExample.Spaces.Polish.Bundle02
+  module: TopologyByExample.Spaces.SparseTwin005
 forms:
   subject: the Warsaw circle
 ---

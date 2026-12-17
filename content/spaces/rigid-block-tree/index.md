@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.different
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
+  module: TopologyByExample.Spaces.BlockTrees
 forms:
   subject: the rigid tree of hyperconnected blocks
 ---

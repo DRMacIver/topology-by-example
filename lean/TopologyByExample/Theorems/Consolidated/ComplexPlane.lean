@@ -5,22 +5,12 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-public import Mathlib.Analysis.Normed.Module.Connected
-public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import Mathlib.LinearAlgebra.Projectivization.Action
-public import Mathlib.LinearAlgebra.Trace
-public import Mathlib.Topology.Algebra.Projectivization
 public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
-public import Mathlib.Topology.Compactification.OnePoint.Sphere
-public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.CWCompact1D
-public import TopologyByExample.Theorems.CWComplexes.Bundle01
 public import TopologyByExample.Theorems.Consolidated.AsphericalCW
 public import TopologyByExample.Theorems.Consolidated.HSpaceObstruction
 import all TopologyByExample.Theorems.Consolidated.HSpaceObstruction
 public import TopologyByExample.Theorems.Consolidated.LefschetzPart02
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.ComplexPlane`

@@ -8,7 +8,7 @@ construction:
   args: [indiscrete-pair]
 lean:
   type: "TopologyByExample.ClosedExtension (WithTopology Bool ⊤)"
-  module: TopologyByExample.Operators.ConsolidatedPart01
+  module: TopologyByExample.Operators.SparseTwin001
 ---
 ## Definition
 

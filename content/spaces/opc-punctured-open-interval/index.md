@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: OnePoint (ℝ ⊕ ℝ)
-  module: TopologyByExample.Operators.ConsolidatedPart02
+  module: TopologyByExample.Operators.CoreOnePointTransfers
 forms:
   subject: the one-point compactification of the punctured open interval
 ---

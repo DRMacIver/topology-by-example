@@ -7,7 +7,7 @@ construction:
   args: [unit-interval, finite-discrete]
 lean:
   type: TopologyByExample.IntervalTwoPoints.Space
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle04
+  module: TopologyByExample.Spaces.SparseTwin038
 references:
   - {source: steen-seebach-2e, locator: 'Example 32, item 8, p. 61'}
 forms:

@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.DeletedCorkscrewBernsteinSpace
-  module: TopologyByExample.Spaces.Polish.Bundle13
+  module: TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 forms:
   subject: the complete Bernstein space over the deleted Tychonoff corkscrew
 ---

@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.DyadicSolenoid.Space
-  module: TopologyByExample.Spaces.General.Bundle17
+  module: TopologyByExample.Spaces.IndecomposableExamples
 references:
 - source: nadler-continuum-theory
   locator: 2.8 and 2.16, pp. 21–25

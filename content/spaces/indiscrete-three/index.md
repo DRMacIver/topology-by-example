@@ -18,7 +18,7 @@ cross_ids:
   pi-base: S000190
 construction: base
 lean:
-  module: TopologyByExample.Theorems.MetricAndDimension.Bundle01
+  module: TopologyByExample.Theorems.LeafBundle019
 forms:
   subject: the three-point indiscrete space
 ---

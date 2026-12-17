@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Wild.WTubeP
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.LeafBundle002
 forms:
   subject: the product of the circle and the real projective plane with an oscillating mapping cylinder
 ---

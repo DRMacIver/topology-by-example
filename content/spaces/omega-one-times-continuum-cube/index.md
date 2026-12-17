@@ -10,7 +10,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube"
-  module: TopologyByExample.Spaces.General.Bundle19
+  module: TopologyByExample.Spaces.ContinuumCubeProducts
 forms:
   subject: the ordinal product with the continuum cube
 references:

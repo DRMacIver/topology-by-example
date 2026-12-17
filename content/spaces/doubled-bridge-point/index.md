@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.DoubledBridgePoint
-  module: TopologyByExample.Spaces.General.Bundle28
+  module: TopologyByExample.Spaces.DoubledBridgePoint
 forms:
   subject: the ultrafilter bridge tree with a doubled point
 ---

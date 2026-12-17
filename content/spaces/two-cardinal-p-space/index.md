@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.OmegaOneOmegaTwoPSpace.pt⟩"}
 lean:
   type: TopologyByExample.OmegaOneOmegaTwoPSpace
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
+  module: TopologyByExample.Spaces.OmegaOneOmegaTwoPSpace
 forms:
   subject: the two-cardinal $P$-space
 ---

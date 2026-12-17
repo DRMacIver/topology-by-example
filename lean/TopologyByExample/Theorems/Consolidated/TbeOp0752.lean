@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
-public import Mathlib.Topology.MetricSpace.PiNat
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0752`

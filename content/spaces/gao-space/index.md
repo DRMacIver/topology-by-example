@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Gao.Space
-  module: TopologyByExample.Spaces.General.Bundle19
+  module: TopologyByExample.Spaces.Gao
 forms:
   subject: Gao's space of binary functions
 references:

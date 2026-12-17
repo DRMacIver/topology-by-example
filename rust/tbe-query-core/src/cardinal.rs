@@ -74,6 +74,14 @@ pub enum CardReason {
     },
     /// Arithmetic law (`κ < 2^κ`, `κ < κ⁺`, `a ≤ max(a, b)`, etc.).
     Arithmetic { desc: String, lean: String },
+    /// Parametric family cardinality identity (`|discrete-spaces(κ)| = κ`, etc.).
+    FamilySize {
+        space_id: usize,
+        arg: CardExpr,
+        desc: String,
+    },
+    /// For any space with `ℵ₀ < card(X)`, `card(X) ≤ |X|` (since `card(X) = max ℵ₀ |X|`).
+    UncountableCardEqSize { space_id: usize },
     /// Combined `a ≤ b` and `a ≠ b` into `a < b`.
     NeqUpgrade { desc: String },
     /// Cardinal bound/identity for a topological construction (`X^κ`, `ℕ → X`, `X × Y`, `X ⊕ Y`).
@@ -162,7 +170,9 @@ impl CardinalGraph {
                 true,
                 CardReason::BuiltinOrder {
                     desc: format!("{n} < ℵ₀"),
-                    lean: format!("Cardinal.nat_lt_aleph0 {n}"),
+                    lean: format!(
+                        "(by exact_mod_cast Cardinal.natCast_lt_aleph0 (n := {n}) : ({n} : Cardinal.{{0}}) < Cardinal.aleph0)"
+                    ),
                 },
             );
             let existing_nats: Vec<(usize, u64)> = self
@@ -307,15 +317,47 @@ impl CardinalGraph {
             self.intern(CardKey::Nat(n));
         }
         let strict_pairs = [
-            ("aleph0", "aleph1", "Cardinal.aleph0_lt_aleph_one"),
-            ("aleph1", "aleph2", "Order.lt_succ Cardinal.aleph_one"),
-            ("aleph2", "alephOmega", "Cardinal.aleph_lt_aleph.mpr (Ordinal.nat_lt_omega0 2)"),
-            ("c", "succC", "Order.lt_succ Cardinal.continuum"),
-            ("aleph0", "c", "Cardinal.aleph0_lt_continuum"),
-            ("aleph1", "powerOne", "Cardinal.cantor _"),
-            ("c", "power", "Cardinal.cantor _"),
-            ("powerOne", "doublePowerOne", "Cardinal.cantor _"),
-            ("power", "doublePower", "Cardinal.cantor _"),
+            (
+                "aleph0",
+                "aleph1",
+                "(Cardinal.aleph0_lt_aleph_one.{0} : (Cardinal.aleph0 : Cardinal.{0}) < Cardinal.aleph 1)",
+            ),
+            (
+                "aleph1",
+                "aleph2",
+                "(Cardinal.aleph_lt_aleph.{0}.mpr (by norm_num) : (Cardinal.aleph 1 : Cardinal.{0}) < Cardinal.aleph 2)",
+            ),
+            (
+                "aleph2",
+                "alephOmega",
+                "(Cardinal.aleph_lt_aleph.{0}.mpr (Ordinal.nat_lt_omega0 2) : (Cardinal.aleph 2 : Cardinal.{0}) < Cardinal.aleph Ordinal.omega0)",
+            ),
+            ("c", "succC", "Order.lt_succ (Cardinal.continuum : Cardinal.{0})"),
+            (
+                "aleph0",
+                "c",
+                "(Cardinal.aleph0_lt_continuum.{0} : (Cardinal.aleph0 : Cardinal.{0}) < Cardinal.continuum)",
+            ),
+            (
+                "aleph1",
+                "powerOne",
+                "Cardinal.cantor (Cardinal.aleph 1 : Cardinal.{0})",
+            ),
+            (
+                "c",
+                "power",
+                "Cardinal.cantor (Cardinal.continuum : Cardinal.{0})",
+            ),
+            (
+                "powerOne",
+                "doublePowerOne",
+                "Cardinal.cantor ((2 : Cardinal.{0}) ^ Cardinal.aleph 1)",
+            ),
+            (
+                "power",
+                "doublePower",
+                "Cardinal.cantor ((2 : Cardinal.{0}) ^ Cardinal.continuum)",
+            ),
         ];
         for (a, b, lean) in strict_pairs {
             let u = self.intern(CardKey::Const(a.to_string()));
@@ -340,7 +382,7 @@ impl CardinalGraph {
                 false,
                 CardReason::BuiltinOrder {
                     desc: "ℵ₁ ≤ 𝔠".to_string(),
-                    lean: "Cardinal.aleph_one_le_continuum".to_string(),
+                    lean: "(Cardinal.aleph_one_le_continuum.{0} : (Cardinal.aleph 1 : Cardinal.{0}) ≤ Cardinal.continuum)".to_string(),
                 },
             );
         }
@@ -1049,9 +1091,11 @@ impl CardinalGraph {
             size,
             card,
             false,
-            CardReason::BuiltinOrder {
+            CardReason::GeneralRule {
+                space_id: sid,
                 desc: "|X| ≤ max(ℵ₀, |X|)".to_string(),
                 lean: "TopologyByExample.Cardinals.mk_le_card".to_string(),
+                guards: Vec::new(),
             },
         );
         let floored = [
@@ -1077,9 +1121,11 @@ impl CardinalGraph {
                 aleph0,
                 fn_node,
                 false,
-                CardReason::BuiltinOrder {
+                CardReason::GeneralRule {
+                    space_id: sid,
                     desc: format!("ℵ₀ ≤ {f}"),
                     lean: format!("TopologyByExample.Cardinals.aleph0_le_{f}"),
+                    guards: Vec::new(),
                 },
             );
         }
@@ -1208,10 +1254,7 @@ impl CardinalGraph {
                     card,
                     size,
                     false,
-                    CardReason::Arithmetic {
-                        desc: "uncountable card equals |X|".to_string(),
-                        lean: "TopologyByExample.Cardinals.card".to_string(),
-                    },
+                    CardReason::UncountableCardEqSize { space_id: sid },
                 )? {
                     changed = true;
                 }

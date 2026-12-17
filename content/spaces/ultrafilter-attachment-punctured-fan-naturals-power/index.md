@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.UltrafilterCap.fanPower
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle10
+  module: TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 forms:
   subject: the ultrafilter attachment to the punctured Knaster–Kuratowski fan and a power of the naturals
 ---

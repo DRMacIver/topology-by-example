@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Zorn
-public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.SetTheory.Ordinal.Arithmetic
 public import TopologyByExample.Cardinals.Basic
 
 /-!

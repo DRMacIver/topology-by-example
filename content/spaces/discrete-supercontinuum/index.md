@@ -14,7 +14,7 @@ example: the double power set $\mathcal{P}(\mathcal{P}(\mathbb{R}))$
 example_name: discrete double power set of the reals
 construction: base
 lean:
-  module: TopologyByExample.Theorems.General.Bundle13
+  module: TopologyByExample.Theorems.SizeTwoGapResolutions
 forms:
   subject: the discrete double power set of the reals
 ---

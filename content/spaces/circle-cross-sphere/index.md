@@ -5,7 +5,7 @@ construction:
   args: [circle, sphere]
 lean:
   type: "Circle × TopologyByExample.EuclSphere 2"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.CWThetaProductsTubes
 forms:
   subject: the product of the circle and the sphere
 ---

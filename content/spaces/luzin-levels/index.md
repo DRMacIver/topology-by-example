@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LuzinLevels.Space required_pos_diamond
-  module: TopologyByExample.Spaces.Polish.Bundle11
+  module: TopologyByExample.Spaces.LeafBundle021
 forms:
   subject: the space of Luzin levels with diamond sequences
 references:

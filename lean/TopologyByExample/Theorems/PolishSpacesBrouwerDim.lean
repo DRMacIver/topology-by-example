@@ -9,9 +9,9 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Theorems.PolishSpacesProperties
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Set.Card
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.Linter.Style
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Brouwer's fixed-point theorem, covering dimension of cubes, and strong infinite-dimensionality

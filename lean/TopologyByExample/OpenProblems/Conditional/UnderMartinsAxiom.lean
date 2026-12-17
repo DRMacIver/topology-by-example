@@ -6,8 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
-public import TopologyByExample.Theorems.Separation.Bundle05
-public import TopologyByExample.Theorems.Compactness.Bundle04
+public import TopologyByExample.Theorems.CompactPerfectlyNormalSeparable
+public import TopologyByExample.Theorems.WeissCountablyCompact
 
 /-!
 # Twelve perfectly normal frontier problems fail under `MA(ℵ₁)`

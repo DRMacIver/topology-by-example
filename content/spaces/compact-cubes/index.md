@@ -12,7 +12,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.CompactCubes
-  module: TopologyByExample.Spaces.General.Bundle13
+  module: TopologyByExample.Spaces.DisjointCubes
 forms:
   subject: the one-point compactification of disjoint finite cubes
 ---

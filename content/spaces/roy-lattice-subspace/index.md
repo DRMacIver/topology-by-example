@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RoyLattice.Point
-  module: TopologyByExample.Spaces.General.Bundle08
+  module: TopologyByExample.Spaces.RoyLattice
 forms:
   subject: "Roy's lattice subspace"
 references:

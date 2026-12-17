@@ -3,7 +3,7 @@ name: The dyadic ℓ²-group
 construction: base
 lean:
   type: TopologyByExample.DyadicL2Group
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle03
+  module: TopologyByExample.Spaces.DyadicL2Group
 forms:
   subject: the dyadic ℓ²-group
 ---

@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.KhalimskyHedgehogOmegaOne
-  module: TopologyByExample.Spaces.DomainTheory.Bundle01
+  module: TopologyByExample.Spaces.LeafBundle007
 forms:
   subject: 'the Khalimsky hedgehog $H_{\omega_1}$'
 ---

@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CompactUltrafilterTopology
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+  module: TopologyByExample.Spaces.CompactUltrafilterSpaces
 forms:
   subject: the compactified free ultrafilter topology on ℕ
 ---

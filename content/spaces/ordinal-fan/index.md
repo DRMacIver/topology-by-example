@@ -3,7 +3,7 @@ name: 'Ordinal fan'
 construction: base
 lean:
   type: TopologyByExample.OrdinalFan
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
+  module: TopologyByExample.Spaces.OrdinalFan
 forms:
   subject: 'the ordinal fan'
 ---

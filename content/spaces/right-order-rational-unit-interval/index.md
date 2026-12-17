@@ -27,7 +27,7 @@ cross_ids:
   pi-base: S000151
 construction: base
 lean:
-  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+  module: TopologyByExample.Theorems.RightOrderSourceRepresentatives
 forms:
   subject: the right order topology on rational interval $[0,1]\cap\mathbb{Q}$
 ---

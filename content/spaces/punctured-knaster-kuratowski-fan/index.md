@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.PuncturedKnasterKuratowskiFan"
-  module: TopologyByExample.Spaces.Polish.Bundle02
+  module: TopologyByExample.Spaces.KnasterKuratowskiFan
 forms:
   subject: the punctured Knaster–Kuratowski fan
 ---

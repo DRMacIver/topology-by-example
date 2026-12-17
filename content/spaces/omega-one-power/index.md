@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "ℕ → TopologyByExample.OmegaOne"
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+  module: TopologyByExample.Spaces.OmegaOnePower
 forms:
   subject: the countable power of the first uncountable ordinal
 ---

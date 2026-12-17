@@ -11,7 +11,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: OnePoint TopologyByExample.OpenLongRay
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+  module: TopologyByExample.Spaces.LongCircle
 forms:
   subject: the long circle
 ---

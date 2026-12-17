@@ -7,7 +7,7 @@ module
 
 public import Mathlib.GroupTheory.HNNExtension
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
-public import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
+public import TopologyByExample.Theorems.PromotedGroupTheoryHigman
 import Mathlib.Tactic.Group
 
 /-!

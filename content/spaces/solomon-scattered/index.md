@@ -5,7 +5,7 @@ cross_ids: {pi-base: S000180}
 construction: base
 lean:
   type: TopologyByExample.SolomonScattered
-  module: TopologyByExample.Spaces.General.Bundle12
+  module: TopologyByExample.Spaces.SolomonScattered
 conditions:
 - {condition: nonempty, status: lean, lean: instance}
 - {condition: nontrivial, status: lean, lean: instance}

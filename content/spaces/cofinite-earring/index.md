@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofiniteEarring.Space
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle09
+  module: TopologyByExample.Spaces.LeafBundle004
 forms:
   subject: the bouquet of four-point circles with cofinite open neighbourhoods
 ---

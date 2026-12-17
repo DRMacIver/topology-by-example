@@ -6,41 +6,15 @@ Authors: Lucas Alves de Almeida, David R. MacIver
 module
 
 public import Mathlib.Algebra.Order.Floor.Semifield
-public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
-public import Mathlib.Data.Set.Card
 public import Mathlib.Order.CountableDenseLinearOrder
 public import Mathlib.Order.Interval.Set.IsoIoo
-public import Mathlib.Order.Zorn
 public import Mathlib.Topology.Algebra.Module.Cardinality
 public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.GDelta.Basic
-public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.MetricSpace.Basic
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Mathlib.Topology.MetricSpace.Thickening
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Order.MonotoneContinuity
-public import Mathlib.Topology.Order.ProjIcc
-public import Mathlib.Topology.Path
-public import Mathlib.Topology.Piecewise
-public import Mathlib.Topology.Semicontinuity.Basic
-public import Mathlib.Topology.Separation.Regular
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.DoubleMidset`

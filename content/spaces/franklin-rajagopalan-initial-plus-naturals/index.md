@@ -6,7 +6,7 @@ construction:
   args: [franklin-rajagopalan-initial, discrete-naturals]
 lean:
   type: "TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ"
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle05
+  module: TopologyByExample.Spaces.FranklinRajagopalanSums
 forms:
   subject: the sum of the initial part of the Franklin–Rajagopalan space and the countably infinite discrete space
 ---

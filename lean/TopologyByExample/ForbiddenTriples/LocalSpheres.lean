@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-import Mathlib.Topology.Piecewise
 
 /-!
 # Weak contractibility in degree zero

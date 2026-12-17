@@ -650,17 +650,27 @@ pub fn proof_from_contradiction(
                     let k = step_counter;
                     step_counter += 1;
                     let mut lean_lines = Vec::new();
-                    if let Some(ref pterm) = cond.implied_by_proof {
+                    if prop_id == "empty-space-property" && !*positive && cond_id == "nonempty" {
+                        lean_lines.push(format!(
+                            "have _cimp{k} : ({}) → ({}) := not_isEmpty_iff.mp",
+                            prop_lean_at(kb, prop_id, &sp_lean, *positive),
+                            cond_lean_at(kb, cond_id, &sp_lean)
+                        ));
+                    } else if let Some(ref pterm) = cond.implied_by_proof {
                         lean_lines.push(format!(
                             "have _cimp{k} : ({}) → ({}) := by",
                             prop_lean_at(kb, prop_id, &sp_lean, *positive),
                             cond_lean_at(kb, cond_id, &sp_lean)
                         ));
-                        lean_lines.push("  intro h1".to_string());
-                        if is_prop_class(kb, prop_id, *positive) {
-                            lean_lines.push("  let := h1".to_string());
+                        if pterm.trim_start().starts_with("fun ") {
+                            lean_lines.push(format!("  exact ({pterm})"));
+                        } else {
+                            lean_lines.push("  intro h1".to_string());
+                            if is_prop_class(kb, prop_id, *positive) {
+                                lean_lines.push("  let := h1".to_string());
+                            }
+                            lean_lines.push(format!("  exact ({pterm})"));
                         }
-                        lean_lines.push(format!("  exact ({pterm})"));
                     }
                     steps.push(ProofStep {
                         english: format!(
@@ -1144,15 +1154,20 @@ pub fn proof_from_contradiction(
                 });
             }
             ClauseLabel::CardinalBridge {
+                space_expr,
                 prop_id,
                 value,
                 lean,
                 ..
             } => {
+                collect_space_imports(space_expr, kb, &mut imports);
+                let sp_lean = render_space_lean(space_expr, kb);
+                let lean_lines =
+                    cardinal_bridge_lean_lines(lean, &sp_lean, &mut step_counter, &mut imports);
                 let pred = property_phrase(kb, prop_id, *value);
                 steps.push(ProofStep {
                     english: format!("Cardinal bounds imply the space {pred} ({lean})."),
-                    lean_lines: Vec::new(),
+                    lean_lines,
                     theorem_id: None,
                     space_id: None,
                 });
@@ -1178,7 +1193,7 @@ pub fn proof_from_contradiction(
             match reason {
                 CardReason::BuiltinOrder { desc, lean } => {
                     if lean.contains("CardinalCharacteristics") || lean.contains("towerNumber") {
-                        imports.insert("TopologyByExample.Axioms.ConsolidatedPart02".to_string());
+                        imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
                     }
                     let lean_lines = if !lean.contains(" _")
                         && !lean.starts_with("by ")
@@ -1202,6 +1217,64 @@ pub fn proof_from_contradiction(
                     steps.push(ProofStep {
                         english: format!("Cardinal order: {desc}."),
                         lean_lines: vec![format!("-- {lean}")],
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+                CardReason::FamilySize {
+                    space_id,
+                    arg,
+                    desc,
+                } => {
+                    let mut lean_lines = Vec::new();
+                    if let Some(sp_expr) = c.space_exprs.get(*space_id) {
+                        collect_space_imports(sp_expr, kb, &mut imports);
+                        let sp_lean = render_space_lean(sp_expr, kb);
+                        let arg_lean = render_card_lean(arg, kb);
+                        let proof_term = family_size_proof_term(sp_expr, arg, kb);
+                        let k = step_counter;
+                        step_counter += 1;
+                        lean_lines.push(format!(
+                            "have _ord{k} : Cardinal.mk ({sp_lean}) = ({arg_lean}) := {proof_term}"
+                        ));
+                    }
+                    steps.push(ProofStep {
+                        english: format!("Cardinal order: {desc}."),
+                        lean_lines,
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                }
+                CardReason::UncountableCardEqSize { space_id } => {
+                    let mut lean_lines = Vec::new();
+                    if let Some(sp_expr) = c.space_exprs.get(*space_id) {
+                        collect_space_imports(sp_expr, kb, &mut imports);
+                        let sp_lean = render_space_lean(sp_expr, kb);
+                        let k = step_counter;
+                        step_counter += 1;
+                        lean_lines.push(format!(
+                            "have _ord{k} : (Cardinal.aleph0 : Cardinal.{{0}}) < TopologyByExample.Cardinals.card ({sp_lean}) → TopologyByExample.Cardinals.card ({sp_lean}) ≤ Cardinal.mk ({sp_lean}) := fun h ↦ (le_total (Cardinal.aleph0 : Cardinal.{{0}}) (Cardinal.mk ({sp_lean}))).elim (fun hle ↦ max_le hle le_rfl) (fun hle ↦ False.elim (lt_irrefl _ (by rw [TopologyByExample.Cardinals.card, max_eq_left hle] at h; exact h)))"
+                        ));
+                        let k2 = step_counter;
+                        step_counter += 1;
+                        lean_lines.push(format!(
+                            "have _ord{k2} := TopologyByExample.Cardinals.mk_le_card ({sp_lean})"
+                        ));
+                        let k3 = step_counter;
+                        step_counter += 1;
+                        lean_lines.push(format!("have _ord{k3} := Cardinal.aleph0_lt_aleph_one.{{0}}"));
+                        for other_expr in &c.space_exprs {
+                            let o_lean = render_space_lean(other_expr, kb);
+                            let ko = step_counter;
+                            step_counter += 1;
+                            lean_lines.push(format!(
+                                "have _ord{ko} := TopologyByExample.Cardinals.aleph0_le_weight ({o_lean})"
+                            ));
+                        }
+                    }
+                    steps.push(ProofStep {
+                        english: "Cardinal order: uncountable card equals |X|.".to_string(),
+                        lean_lines,
                         theorem_id: None,
                         space_id: None,
                     });
@@ -1241,13 +1314,23 @@ pub fn proof_from_contradiction(
                     });
                 }
                 CardReason::Bridge {
+                    space_id,
                     space_name,
                     property,
                     positive,
                     lean,
-                    ..
                 } => {
                     let mut lean_lines = Vec::new();
+                    if let Some(sp_expr) = c.space_exprs.get(*space_id) {
+                        collect_space_imports(sp_expr, kb, &mut imports);
+                        let sp_lean = render_space_lean(sp_expr, kb);
+                        lean_lines.extend(cardinal_bridge_lean_lines(
+                            lean,
+                            &sp_lean,
+                            &mut step_counter,
+                            &mut imports,
+                        ));
+                    }
                     if let Some(sid) = space_name {
                         if emitted_bridge_facts.insert((sid.clone(), property.clone(), *positive)) {
                             if let Some(&si) = kb.space_idx.get(sid) {
@@ -1298,10 +1381,29 @@ pub fn proof_from_contradiction(
                         space_id: None,
                     });
                 }
-                CardReason::GeneralRule { desc, lean, .. } => {
+                CardReason::GeneralRule {
+                    space_id,
+                    desc,
+                    lean,
+                    guards,
+                } => {
+                    let mut lean_lines = Vec::new();
+                    if let Some(sp_expr) = c.space_exprs.get(*space_id) {
+                        collect_space_imports(sp_expr, kb, &mut imports);
+                        let sp_lean = render_space_lean(sp_expr, kb);
+                        lean_lines.extend(cardinal_general_rule_lean_lines(
+                            lean,
+                            guards,
+                            sp_expr,
+                            &sp_lean,
+                            kb,
+                            &mut step_counter,
+                            &mut imports,
+                        ));
+                    }
                     steps.push(ProofStep {
                         english: format!("Cardinal inequality: {desc} ({lean})."),
-                        lean_lines: Vec::new(),
+                        lean_lines,
                         theorem_id: None,
                         space_id: None,
                     });
@@ -1623,7 +1725,7 @@ fn collect_card_imports(expr: &CardExpr, kb: &KbIndex, imports: &mut BTreeSet<St
                 id.as_str(),
                 "bounding" | "dominating" | "splitting" | "tower" | "pseudoIntersection"
             ) {
-                imports.insert("TopologyByExample.Axioms.ConsolidatedPart02".to_string());
+                imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
             }
         }
         CardExpr::Nat { .. } | CardExpr::Var { .. } => {}
@@ -1780,7 +1882,10 @@ pub fn render_space_lean(expr: &SpaceExpr, kb: &KbIndex) -> String {
                 match fam.parametric_kind.as_deref() {
                     Some("discrete") => {
                         if let Some(k) = args.first() {
-                            return format!("Discrete ({})", render_card_carrier_lean(k, kb));
+                            return format!(
+                                "WithDiscreteTopology ({})",
+                                render_card_carrier_lean(k, kb)
+                            );
                         }
                     }
                     Some("indiscrete") => {
@@ -1841,14 +1946,195 @@ pub fn render_space_lean(expr: &SpaceExpr, kb: &KbIndex) -> String {
     }
 }
 
-fn render_card_carrier_lean(c: &CardExpr, kb: &KbIndex) -> String {
+fn cardinal_bridge_lean_lines(
+    lean: &str,
+    sp_lean: &str,
+    step_counter: &mut usize,
+    imports: &mut BTreeSet<String>,
+) -> Vec<String> {
+    if lean.is_empty() || lean == "Iff.rfl" {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    let k = *step_counter;
+    match lean {
+        "Cardinal.mk_le_aleph0_iff"
+        | "Cardinal.mk_lt_aleph0_iff"
+        | "Cardinal.mk_eq_zero_iff"
+        | "Cardinal.le_one_iff_subsingleton" => {
+            *step_counter += 1;
+            out.push(format!("have _cb{k} := @{lean} ({sp_lean})"));
+        }
+        "TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff" => {
+            imports.insert("TopologyByExample.Cardinals.Basic".to_string());
+            *step_counter += 1;
+            out.push(format!(
+                "have _cb{k} := fun (h : T1Space ({sp_lean})) ↦ by let := h; exact {lean} (X := {sp_lean})"
+            ));
+            let k2 = *step_counter;
+            *step_counter += 1;
+            out.push(format!(
+                "have _cb{k2} := TopologyByExample.Cardinals.aleph0_le_pseudocharacter ({sp_lean})"
+            ));
+        }
+        _ if lean.starts_with("TopologyByExample.Cardinals.") => {
+            imports.insert("TopologyByExample.Cardinals.Basic".to_string());
+            if lean.contains("hereditaryDensity_countable")
+                || lean.contains("hereditaryLindelof_countable")
+            {
+                imports.insert("TopologyByExample.Cardinals.SparseTwin002".to_string());
+            }
+            *step_counter += 1;
+            out.push(format!("have _cb{k} := {lean} (X := {sp_lean})"));
+            if let Some(func) = lean
+                .strip_prefix("TopologyByExample.Cardinals.")
+                .and_then(|s| s.strip_suffix("_eq_aleph0_iff"))
+            {
+                let k2 = *step_counter;
+                *step_counter += 1;
+                out.push(format!(
+                    "have _cb{k2} := TopologyByExample.Cardinals.aleph0_le_{func} ({sp_lean})"
+                ));
+            }
+        }
+        _ => {}
+    }
+    out
+}
+
+fn family_size_proof_term(sp_expr: &SpaceExpr, arg: &CardExpr, kb: &KbIndex) -> String {
+    let inner = match arg {
+        CardExpr::Nat { .. } => "Cardinal.mk_fin _".to_string(),
+        CardExpr::Const { id } if id == "zero" => "Cardinal.mk_eq_zero _".to_string(),
+        CardExpr::Const { id } if id == "one" => "Cardinal.mk_punit".to_string(),
+        CardExpr::Const { id } if id == "aleph0" => "Cardinal.mk_denumerable ℕ".to_string(),
+        CardExpr::Const { id } if id == "c" => "Cardinal.mk_real".to_string(),
+        CardExpr::Pow { base, exp }
+            if matches!(base.as_ref(), CardExpr::Nat { value: 2 })
+                && matches!(exp.as_ref(), CardExpr::Func { func, .. } if func == "size") =>
+        {
+            "Cardinal.mk_set".to_string()
+        }
+        other => format!(
+            "Cardinal.mk_out (({}) : Cardinal.{{0}})",
+            render_card_lean(other, kb)
+        ),
+    };
+    if let SpaceExpr::Family { family, .. } = sp_expr {
+        if let Some(&fi) = kb.family_idx.get(family) {
+            if kb.kb.families[fi].parametric_kind.as_deref() == Some("discrete") {
+                return format!("(Cardinal.mk_congr (WithTopology.equiv _ ⊥)).trans ({inner})");
+            }
+        }
+    }
+    inner
+}
+
+fn cardinal_general_rule_lean_lines(
+    lean: &str,
+    guards: &[String],
+    _sp_expr: &SpaceExpr,
+    sp_lean: &str,
+    _kb: &KbIndex,
+    step_counter: &mut usize,
+    imports: &mut BTreeSet<String>,
+) -> Vec<String> {
+    let mut out = Vec::new();
+    let has_discrete_inst = sp_lean.starts_with("WithDiscreteTopology ");
+    if lean == "TopologyByExample.Cardinals.weight_le_of_card_character" {
+        imports.insert("TopologyByExample.Cardinals.Basic".to_string());
+        imports.insert("TopologyByExample.Cardinals.Inequalities".to_string());
+        let k = *step_counter;
+        *step_counter += 1;
+        out.push(format!(
+            "have _cr{k} := TopologyByExample.Cardinals.weight_le_max_card_character ({sp_lean})"
+        ));
+        let k2 = *step_counter;
+        *step_counter += 1;
+        out.push(format!(
+            "have _cr{k2} := TopologyByExample.Cardinals.aleph0_le_card ({sp_lean})"
+        ));
+        let k3 = *step_counter;
+        *step_counter += 1;
+        out.push(format!(
+            "have _cr{k3} := TopologyByExample.Cardinals.mk_le_card ({sp_lean})"
+        ));
+        if has_discrete_inst {
+            let k4 = *step_counter;
+            *step_counter += 1;
+            out.push(format!(
+                "have _cr{k4} : TopologyByExample.Cardinals.character ({sp_lean}) = Cardinal.aleph0 := TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr inferInstance"
+            ));
+        }
+        return out;
+    }
+    if lean == "TopologyByExample.Cardinals.card_le_cellularity_of_discrete"
+        || lean == "TopologyByExample.Cardinals.card_le_extent_of_discrete"
+    {
+        imports.insert("TopologyByExample.Cardinals.SparseTwin002".to_string());
+        let k = *step_counter;
+        *step_counter += 1;
+        if has_discrete_inst {
+            out.push(format!("have _cr{k} := {lean} ({sp_lean})"));
+        } else {
+            out.push(format!(
+                "have _cr{k} := fun (h : DiscreteTopology ({sp_lean})) ↦ by let := h; exact {lean} ({sp_lean})"
+            ));
+        }
+        return out;
+    }
+    if !guards.is_empty() {
+        return out;
+    }
+    let Some(suffix) = lean.strip_prefix("TopologyByExample.Cardinals.") else {
+        return out;
+    };
+    let is_basic_or_ineq = suffix.starts_with("aleph0_le_")
+        || matches!(
+            suffix,
+            "mk_le_card"
+                | "cellularity_le_density"
+                | "density_le_piWeight"
+                | "piWeight_le_weight"
+                | "density_le_networkWeight"
+                | "networkWeight_le_weight"
+                | "networkWeight_le_card"
+                | "lindelofDegree_le_networkWeight"
+                | "character_le_weight"
+                | "piCharacter_le_character"
+                | "piCharacter_le_piWeight"
+                | "tightness_le_character"
+                | "spread_le_hereditaryDensity"
+                | "spread_le_hereditaryLindelof"
+                | "extent_le_spread"
+                | "extent_le_lindelofDegree"
+                | "density_le_hereditaryDensity"
+                | "lindelofDegree_le_hereditaryLindelof"
+                | "cellularity_le_spread"
+                | "hereditaryDensity_le_networkWeight"
+                | "hereditaryLindelof_le_networkWeight"
+        );
+    if !is_basic_or_ineq {
+        return out;
+    }
+    imports.insert("TopologyByExample.Cardinals.Basic".to_string());
+    imports.insert("TopologyByExample.Cardinals.Inequalities".to_string());
+    let k = *step_counter;
+    *step_counter += 1;
+    out.push(format!("have _cr{k} := {lean} ({sp_lean})"));
+    out
+}
+
+pub(crate) fn render_card_carrier_lean(c: &CardExpr, kb: &KbIndex) -> String {
     match c {
         CardExpr::Nat { value } => format!("Fin {value}"),
         CardExpr::Const { id } if id == "zero" => "Empty".to_string(),
         CardExpr::Const { id } if id == "one" => "Unit".to_string(),
         CardExpr::Const { id } if id == "aleph0" => "ℕ".to_string(),
         CardExpr::Const { id } if id == "c" => "ℝ".to_string(),
-        CardExpr::Const { id } if id == "aleph1" => "Ordinal.Iio Cardinal.aleph_one.ord".to_string(),
+        CardExpr::Const { id } if id == "aleph1" => {
+            "Quotient.out ((Cardinal.aleph 1) : Cardinal.{0})".to_string()
+        }
         CardExpr::Pow { base, exp } => {
             if matches!(base.as_ref(), CardExpr::Nat { value: 2 }) {
                 if let CardExpr::Func { func, space } = exp.as_ref() {
@@ -1857,9 +2143,12 @@ fn render_card_carrier_lean(c: &CardExpr, kb: &KbIndex) -> String {
                     }
                 }
             }
-            format!("Quotient.out ({})", render_card_lean(c, kb))
+            format!("Quotient.out (({}) : Cardinal.{{0}})", render_card_lean(c, kb))
         }
-        other => format!("Quotient.out ({})", render_card_lean(other, kb)),
+        other => format!(
+            "Quotient.out (({}) : Cardinal.{{0}})",
+            render_card_lean(other, kb)
+        ),
     }
 }
 

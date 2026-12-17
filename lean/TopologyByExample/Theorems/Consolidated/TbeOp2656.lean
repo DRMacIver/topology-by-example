@@ -5,17 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Algebra.Group.Subgroup.Pointwise
-public import Mathlib.Algebra.Polynomial.Roots
-public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Complex.Cardinality
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Separation.Hausdorff
-public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.SparseTwin023
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp2656`

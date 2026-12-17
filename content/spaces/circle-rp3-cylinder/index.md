@@ -5,7 +5,7 @@ construction:
   args: [circle-cross-rp3, unit-interval]
 lean:
   type: "(Circle × TopologyByExample.RealProjectiveThreeSpace) × unitInterval"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.LeafBundle003
 forms:
   subject: the cylinder on the product of the circle and the real projective three-space
 ---

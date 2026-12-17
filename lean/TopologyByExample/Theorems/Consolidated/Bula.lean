@@ -5,11 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Finset.Powerset
-public import Mathlib.Topology.Compactness.Paracompact
 public import Mathlib.Topology.EMetricSpace.Paracompact
-public import Mathlib.Topology.LocallyFinite
 public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Topology.UrysohnsLemma
 

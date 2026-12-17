@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RigidTreeExtensions.SplitTree
-  module: TopologyByExample.Spaces.GroupsAndActions.Bundle05
+  module: TopologyByExample.Spaces.RigidTreeWithApex
 forms:
   subject: the rigid tree layer with an apex
 ---

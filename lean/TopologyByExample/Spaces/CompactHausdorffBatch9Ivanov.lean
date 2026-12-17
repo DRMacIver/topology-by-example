@@ -5,24 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.Separation.Basic
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle02
-public import TopologyByExample.Theorems.CompactHausdorffCore
+public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
+public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
 public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.SetTheoretic.Bundle04
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Theorems.DiamondLadders
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Ivanov-type diamond compacta with hereditarily separable squares

@@ -13,7 +13,7 @@ cross_ids:
   pi-base: S000002
 construction: base
 lean:
-  module: TopologyByExample.Spaces.General.Bundle01
+  module: TopologyByExample.Spaces.SparseTwin001
 references:
   - {source: steen-seebach-2e, locator: "Example 2", note: "the discrete topology on a countably infinite set"}
 forms:

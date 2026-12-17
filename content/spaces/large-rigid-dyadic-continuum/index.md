@@ -4,7 +4,7 @@ aliases: []
 construction: base
 lean:
   type: TopologyByExample.RigidCubeQuotient.Continuum
-  module: TopologyByExample.Spaces.RigidCubeQuotient.Bundle01
+  module: TopologyByExample.Spaces.RigidCubeQuotient.Properties
 forms:
   subject: the large rigid dyadic continuum
 ---

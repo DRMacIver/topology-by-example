@@ -5,20 +5,12 @@ Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Module.Projective
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Data.Finsupp.Pointwise
 import Mathlib.LinearAlgebra.Trace
-import Mathlib.RingTheory.Ideal.Int
-import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.Topology.Homeomorph.TransferInstance
-public import Mathlib.Topology.Homotopy.HSpaces
-import Mathlib.Topology.MetricSpace.PiNat
-public import TopologyByExample.Theorems.CWComplexes.Bundle01
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.CWCompactTheorems
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.HSpaceObstruction`

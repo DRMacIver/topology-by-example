@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Connectedness
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.Separation.Hausdorff
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Arc connectedness and injective path connectedness

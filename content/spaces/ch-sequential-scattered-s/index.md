@@ -14,7 +14,7 @@ conditions:
   lean_proof: TopologyByExample.ChSequentialScatteredS.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.ChSequentialScatteredS.Space required_pos_ch
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle08
+  module: TopologyByExample.Spaces.CompactHausdorffBatch8ChSequentialS
 references:
 - source: todorcevic-1989-partition
   locator: Section 7

@@ -13,7 +13,7 @@ public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.OpenProblems.QagtPartQ1
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle02
+public import TopologyByExample.Theorems.SparseTwin038
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.QagtPartQ1`

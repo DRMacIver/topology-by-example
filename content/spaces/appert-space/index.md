@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.Appert.not_extremallyDisconnected)"}
 lean:
   type: TopologyByExample.Appert
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle05
+  module: TopologyByExample.Spaces.SparseTwin003
 references:
   - {source: steen-seebach-2e, locator: "Example 98, pp. 117–118", note: "on the positive integers, with $1$ as the special point"}
 forms:

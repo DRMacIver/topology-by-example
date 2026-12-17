@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Slices.FiniteT0.BundlePart03
 public import TopologyByExample.Slices.FiniteT0.BundlePart02
-public import TopologyByExample.Theorems.CWComplexes.Bundle02
+public import TopologyByExample.Theorems.SparseTwin031
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Crosswalk.AssertDecl
 

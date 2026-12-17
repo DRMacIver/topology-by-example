@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.RigidTreeLayer.X
-  module: TopologyByExample.Spaces.GroupsAndActions.Bundle05
+  module: TopologyByExample.Spaces.RigidTreeLayer
 forms:
   subject: the rigid tree layer
 ---

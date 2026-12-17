@@ -5,7 +5,7 @@ construction:
   args: [discrete-naturals, antipodal-sign-triples]
 lean:
   type: "ℕ × TopologyByExample.SignTriples.Space"
-  module: TopologyByExample.Theorems.AlgebraicTopology.Bundle04
+  module: TopologyByExample.Theorems.SignSphereHomotopy
 forms:
   subject: the countable sum of antipodal sign spaces
 ---

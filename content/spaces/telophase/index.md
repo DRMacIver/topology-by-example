@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.Telophase"
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle01
+  module: TopologyByExample.Spaces.Telophase
 forms:
   subject: the telophase space
 ---

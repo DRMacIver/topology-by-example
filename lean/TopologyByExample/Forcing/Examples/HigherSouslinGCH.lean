@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
+public import TopologyByExample.Forcing.Examples.SigmaCentredPart1
 public import TopologyByExample.Forcing.Internal.HTheta
+import Mathlib.Tactic.Lemma
 
 /-!
 # Consistency of `GCH` with Normal Binary `κ⁺`-Souslin Trees at `κ ∈ {ℵ₁, ℵ₂, ℵ₃}`

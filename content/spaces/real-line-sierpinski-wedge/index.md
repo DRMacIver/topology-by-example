@@ -6,7 +6,7 @@ construction:
   args: [real-line, sierpinski-space]
 lean:
   type: TopologyByExample.ClosedPointWedge ℝ Prop
-  module: TopologyByExample.Operators.ConsolidatedPart03
+  module: TopologyByExample.Operators.Wedge
 ---
 ## Definition
 

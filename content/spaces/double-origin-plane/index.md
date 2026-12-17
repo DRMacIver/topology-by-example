@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.DoubleOriginPlane"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle01
+  module: TopologyByExample.Spaces.DoubleOriginPlane
 forms:
   subject: the double origin plane
 ---

@@ -8,7 +8,7 @@ conditions:
 - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree
-  module: TopologyByExample.Spaces.Polish.Bundle09
+  module: TopologyByExample.Spaces.SuslinCantorCone
 forms: {subject: the Cantor cone with Suslin height}
 references:
 - source: handbook-set-theoretic-topology

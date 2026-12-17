@@ -11,7 +11,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne"
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+  module: TopologyByExample.Spaces.OmegaOneTimesSuccessor
 forms:
   subject: '$\omega_1 \times [0, \omega_1]$'
 ---

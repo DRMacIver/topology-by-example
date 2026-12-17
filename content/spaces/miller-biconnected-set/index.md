@@ -17,7 +17,7 @@ conditions:
     lean_proof: TopologyByExample.MillerBiconnectedSet.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.MillerBiconnectedSet
-  module: TopologyByExample.Spaces.Polish.Bundle12
+  module: TopologyByExample.Spaces.MillerBiconnectedSet
 references:
   - {source: pi-base, locator: S000128}
   - {source: steen-seebach-2e, locator: "Example 131, pp. 148–150"}

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.ConsolidatedPart06
-public import TopologyByExample.Cardinals.ConsolidatedPart10
+public import TopologyByExample.Cardinals.GchConsistency
+public import TopologyByExample.Cardinals.LargePowerBranchClassification
 public import TopologyByExample.OpenProblems.FrontierMined.Admissions
 
 /-!

@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.SwingleArensLocal.nontrivial}
 lean:
   type: TopologyByExample.SwingleArensLocal
-  module: TopologyByExample.Spaces.General.Bundle25
+  module: TopologyByExample.Spaces.SwingleProfiles
 forms:
   subject: the local Swingle expansion with an Arens square summand
 ---

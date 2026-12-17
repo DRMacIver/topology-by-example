@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.EvaluationLevels.Space
-  module: TopologyByExample.Spaces.General.Bundle30
+  module: TopologyByExample.Spaces.LeafBundle012
 forms:
   subject: the space of evaluation levels
 ---

@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.McCordSixPointTwoSphere.Space
-  module: TopologyByExample.Spaces.CWComplexes.Bundle08
+  module: TopologyByExample.Spaces.LeafBundle003
 forms:
   subject: "McCord's six-point two-sphere"
 ---

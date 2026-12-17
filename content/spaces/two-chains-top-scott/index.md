@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.TwoChainsTopScottSpace
-  module: TopologyByExample.Spaces.DomainTheory.Bundle03
+  module: TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 forms:
   subject: the two parallel chains with a top point under the Scott topology
 ---

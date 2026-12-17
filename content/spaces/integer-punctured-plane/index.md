@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.IntegerPuncturedPlane.Space
-  module: TopologyByExample.Theorems.MetricAndDimension.Bundle09
+  module: TopologyByExample.Theorems.PuncturedPlane
 forms:
   subject: the integer-punctured plane
 ---

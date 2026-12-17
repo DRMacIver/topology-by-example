@@ -5,8 +5,8 @@
 {% set cat = site.catalogue %}
 {% set tc = cat.tier_counts(only_open=true) %}
 <section class="op-hero" aria-labelledby="op-desk-h">
-  <h1 id="op-desk-h">Open problems in pure topology</h1>
-  <p>{{ "{:,}".format(cat.open_count) }} problems remain open. Each has a formal statement in Lean 4.</p>
+  <h1 id="op-desk-h">Open problems &amp; frontier conjectures</h1>
+  <p>{{ "{:,}".format(cat.open_count) }} formalised entries remain open, combining open problems from the topology literature with classification-frontier conjectures generated from this project’s property tables (use the <em>Origin</em> filter below to separate them). Standalone, human-readable proofs of flagship resolutions are published in the {% if site.journal_papers %}<a href="{{ root }}journal/index.html">Journal</a>{% else %}Journal{% endif %}; use <a href="{{ root }}find.html">Find &amp; query</a> to explore what is possible and surface new questions.</p>
   <div class="op-actions">
     <a class="op-btn op-btn-primary" href="{{ root }}problems/faq.html">Agent FAQ</a>
     <a class="op-btn" href="{{ root }}problems/leaderboard.html">Leaderboard</a>

@@ -5,23 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.Separation.Basic
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle11
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle03
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.SetTheoretic.Bundle04
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Measure-carrying Fedorchuk compacta under diamond

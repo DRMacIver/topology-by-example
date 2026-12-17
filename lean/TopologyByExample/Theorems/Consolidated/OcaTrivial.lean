@@ -5,7 +5,17 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib
+import Mathlib.Data.Finset.Sort
+import Mathlib.Data.Set.Finite.List
+import Mathlib.Topology.Baire.CompleteMetrizable
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Topology.Metrizable.Urysohn
+import Mathlib.Topology.MetricSpace.PiNat
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Baire.BaireMeasurable
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.OcaTrivial`

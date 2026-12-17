@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.NonseparableRigidCW.Space
-  module: TopologyByExample.Spaces.GroupsAndActions.Bundle07
+  module: TopologyByExample.Spaces.NonseparableRigidCW
 forms:
   subject: the nonseparable rigid CW complex
 ---

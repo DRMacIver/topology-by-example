@@ -13,7 +13,7 @@ conditions:
   lean_proof: "TopologyByExample.RigidCW.Data.component_nontrivial TopologyByExample.NonseparableRigidCW.cellData TopologyByExample.NonseparableRigidCW.root"
 lean:
   type: TopologyByExample.NonseparableRigidCW.RootComponent
-  module: TopologyByExample.Spaces.GroupsAndActions.Bundle07
+  module: TopologyByExample.Spaces.NonseparableRigidCW
 forms:
   subject: the component of the nonseparable rigid CW complex
 ---

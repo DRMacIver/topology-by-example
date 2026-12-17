@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Lucas Wiman, David R. MacIver, Evgenii Pavlov, Deklan Webster
 -/
@@ -21,13 +21,14 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp3216
 public import TopologyByExample.OpenProblems.Resolved.Opit1GeneralContinuaAlgCp
 import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.Wallace.Bundle02
+public import TopologyByExample.Spaces.Wallace.FullTopologyMain
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Consolidated.CantorOrbit
 public import TopologyByExample.Theorems.Consolidated.DoubleMidset
-public import TopologyByExample.Theorems.Consolidated.General
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer001
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer012
 public import TopologyByExample.Theorems.Consolidated.TbeOp0051
-public import TopologyByExample.Theorems.Polish.Bundle05
+public import TopologyByExample.Theorems.PolishSpacesOperators
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit1GeneralContinuaAlgCpPart02`

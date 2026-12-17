@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: OnePoint TopologyByExample.CofiniteWithDiscreteTail
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle01
+  module: TopologyByExample.Spaces.CofiniteWithDiscreteTail
 forms:
   subject: the one-point compactification of the cofinite space with a discrete tail
 ---

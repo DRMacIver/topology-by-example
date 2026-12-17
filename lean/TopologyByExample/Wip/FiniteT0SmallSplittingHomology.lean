@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Slices.FiniteT0.BundlePart01
 public import TopologyByExample.Slices.FiniteT0.BundlePart02
 public import TopologyByExample.Wip.FiniteT0SmallSplittingSharp
-public import TopologyByExample.Theorems.AlgebraicTopology.Hurewicz
+public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

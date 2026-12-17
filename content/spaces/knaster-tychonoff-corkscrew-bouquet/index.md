@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.KnasterTychonoffCorkscrewBouquet
-  module: TopologyByExample.Spaces.Polish.Bundle13
+  module: TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
 forms:
   subject: the Knaster–Kuratowski bouquet over the Tychonoff corkscrew
 references:

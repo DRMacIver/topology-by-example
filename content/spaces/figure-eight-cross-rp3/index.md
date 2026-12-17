@@ -5,7 +5,7 @@ construction:
   args: [figure-eight, real-projective-three-space]
 lean:
   type: "TopologyByExample.FigureEight × TopologyByExample.RealProjectiveThreeSpace"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.CWGraphProducts
 forms:
   subject: the product of the figure-eight and the real projective three-space
 ---

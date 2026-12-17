@@ -15,7 +15,7 @@ conditions:
   lean_proof: TopologyByExample.S2MillerRefinements.MillerTodorcevicStrongS.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.S2MillerRefinements.MillerTodorcevicStrongS required_pos_ch
-  module: TopologyByExample.Spaces.General.Bundle22
+  module: TopologyByExample.Spaces.BingPart02
 forms:
   subject: the Miller attachment of Todorčević’s strong S-space
 references:

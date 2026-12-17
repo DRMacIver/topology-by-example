@@ -1,0 +1,288 @@
+"""Tests for the persistent multi-wave Lean CI DAG sharder (tools/lean_ci_shards.py)."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import urllib.request
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SHARDS_PATH = REPO_ROOT / "tools" / "lean_ci_shards.py"
+
+
+def _load_shards_module():
+    spec = importlib.util.spec_from_file_location("lean_ci_shards", SHARDS_PATH)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["lean_ci_shards"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_live_plan_is_complete_disjoint_and_topologically_valid():
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
+    plan = shards.compute_plan(lean_dir, workers=19, max_waves=9)
+
+    assert plan["schema_version"] == 3
+    assert plan["total_modules"] > 2000
+    assert 2 <= plan["num_waves"] <= 9
+    assert len(plan["workers"]) == 19
+    assert len(plan["waves"]) == plan["num_waves"]
+    assert plan["merge"]["modules"]
+    assert plan["wave0_planned_cpu"]
+
+    # 19 persistent workers + 1 pipelined Merge+Lint job = 20 concurrent runners.
+    assert len(plan["workers"]) + 1 <= 20
+    for wi, shard_ids in enumerate(plan["waves"]):
+        assert 1 <= len(shard_ids) <= 19
+        for sid in shard_ids:
+            assert plan["shards"][sid]["wave_index"] == wi
+            # Workers do zero linting; Merge lints all waves (w0..W-2 pipelined, W-1 in merge).
+            assert plan["shards"][sid]["lint_modules"] == []
+
+    # Total uploaded + merge modules must equal total_modules with zero overlap.
+    owned: set[str] = set()
+    for s in plan["shards"].values():
+        ups = set(s["upload_modules"])
+        assert not (owned & ups)
+        owned |= ups
+    merge_mods = set(plan["merge"]["modules"])
+    assert not (owned & merge_mods)
+    owned |= merge_mods
+    assert len(owned) == plan["total_modules"]
+
+    # Every TopologyByExample.* module must be linted exactly once across wave_lint + merge.
+    lint_seen: set[str] = set()
+    for mods in plan["wave_lint"].values():
+        assert not (lint_seen & set(mods))
+        lint_seen |= set(mods)
+    assert not (lint_seen & set(plan["merge"]["lint_modules"]))
+    lint_seen |= set(plan["merge"]["lint_modules"])
+    expected_lint = {m for m in owned if m.startswith("TopologyByExample.")}
+    assert lint_seen == expected_lint
+
+
+def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: Path):
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
+    plan_path = tmp_path / "plan.json"
+    init_plan = shards.compute_plan(lean_dir, workers=17, max_waves=9)
+    plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
+
+    # Simulate a 2x VM speed spread (0.74x fastest .. 1.44x slowest).
+    speeds = [
+        0.89, 1.00, 1.07, 0.74, 1.28, 0.99, 0.99, 1.30, 0.94,
+        1.31, 0.94, 0.99, 1.44, 0.99, 1.05, 1.00, 1.02,
+    ]
+    build_dir = tmp_path / "build"
+    speeds_dir = build_dir / "_ci_speeds"
+    speeds_dir.mkdir(parents=True)
+    for idx, ratio in enumerate(speeds):
+        (speeds_dir / f"w0-{idx:02d}.json").write_text(
+            json.dumps({"worker": f"{idx:02d}", "wave_index": 0, "speed_ratio": ratio}),
+            encoding="utf-8",
+        )
+
+    out1 = tmp_path / "rebalanced1.json"
+    out2 = tmp_path / "rebalanced2.json"
+    p1 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out1, after_wave=0)
+    p2 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out2, after_wave=0)
+
+    # Bit-for-bit identical across independent invocations (workers + Merge).
+    assert out1.read_text(encoding="utf-8") == out2.read_text(encoding="utf-8")
+    assert p1["rebalanced"] is True
+    assert p1["waves"][0] == init_plan["waves"][0]
+
+    # Across Waves 1..W-1, the fastest VM (03, 0.74x) should do significantly more total CPU
+    # than the slowest VM (12, 1.44x), while keeping effective wave wall times tightly balanced.
+    fast_tot = sum(
+        s["est_cpu_s"] for s in p1["shards"].values() if s["wave_index"] >= 1 and s["worker"] == "03"
+    )
+    slow_tot = sum(
+        s["est_cpu_s"] for s in p1["shards"].values() if s["wave_index"] >= 1 and s["worker"] == "12"
+    )
+    assert fast_tot > slow_tot * 1.5
+    w1_walls = [p1["shards"][sid]["est_wall_s"] for sid in p1["waves"][1]]
+    assert max(w1_walls) - min(w1_walls) < 25.0
+
+    # Wave 1 full-load speed files (w1-*.json) must override w0-*.json and preserve Waves 0..1.
+    w1_speeds = [round(1.0 + (0.20 if idx == 3 else -0.20 if idx == 12 else 0.0), 3) for idx in range(17)]
+    for idx, ratio in enumerate(w1_speeds):
+        (speeds_dir / f"w1-{idx:02d}.json").write_text(
+            json.dumps({"worker": f"{idx:02d}", "wave_index": 1, "speed_ratio": ratio}),
+            encoding="utf-8",
+        )
+    out3 = tmp_path / "rebalanced_w1.json"
+    p3 = shards.rebalance_plan(out1, lean_dir, build_dir, out3, after_wave=1)
+    assert p3["waves"][0] == p1["waves"][0]
+    assert p3["waves"][1] == p1["waves"][1]
+    assert abs(p3["worker_speeds"]["03"] - 1.2) < 1e-3
+    assert abs(p3["worker_speeds"]["12"] - 0.8) < 1e-3
+
+
+def test_record_speed_parses_lake_build_log(tmp_path: Path):
+    shards = _load_shards_module()
+    plan_path = tmp_path / "plan.json"
+    plan_path.write_text(
+        json.dumps({
+            "wave0_planned_cpu": {
+                "TopologyByExample.A": 4.0,
+                "TopologyByExample.B": 6.0,
+                "TopologyByExample.C": 10.0,
+                "TopologyByExample.Tiny": 0.5,
+            },
+            "shards": {
+                "w0-03": {"worker": "03", "wave_index": 0, "est_wall_s": 20.0},
+                "w1-03": {"worker": "03", "wave_index": 1, "est_wall_s": 50.0},
+                "w2-03": {"worker": "03", "wave_index": 2, "est_wall_s": 50.0},
+            },
+        }),
+        encoding="utf-8",
+    )
+    log_path = tmp_path / "w0.log"
+    log_path.write_text(
+        "\n".join([
+            "✔ [1/4] Built TopologyByExample.A (3.0s)",
+            "✔ [2/4] Built TopologyByExample.B (4.5s)",
+            "✔ [3/4] Built TopologyByExample.C (7.5s)",
+            "✔ [4/4] Built TopologyByExample.Tiny (800ms)",
+        ]),
+        encoding="utf-8",
+    )
+    build_dir = tmp_path / "build"
+    rec0 = shards.record_speed(
+        plan_path, "w0-03", log_path, build_dir, wave_idx=0, wall_s=15.0, timings_path=None
+    )
+    assert rec0["method"] == "w0_shrunk_median"
+    assert rec0["samples"] == 3
+    assert abs(rec0["raw_ratio"] - 0.75) < 1e-3
+    # Bayesian shrinkage with prior weight 8 toward 1.0: (3*0.75 + 8*1.0)/11 = 0.9318.
+    assert abs(rec0["speed_ratio"] - (3 * 0.75 + 8.0) / 11.0) < 1e-3
+    assert (build_dir / "_ci_speeds" / "w0-03.json").is_file()
+
+    # Wave 1 records full-load module ratios; Wave 2 accumulates Wave 1 + Wave 2 ratios.
+    timings_path = tmp_path / "timings.json"
+    timings_path.write_text(
+        json.dumps({f"TopologyByExample.M{i}": 5.0 for i in range(12)}),
+        encoding="utf-8",
+    )
+    w1_log = tmp_path / "w1.log"
+    w1_log.write_text(
+        "\n".join(f"✔ [{i+1}/6] Built TopologyByExample.M{i} (6.0s)" for i in range(6)),
+        encoding="utf-8",
+    )
+    rec1 = shards.record_speed(
+        plan_path, "w1-03", w1_log, build_dir, wave_idx=1, wall_s=40.0, timings_path=timings_path
+    )
+    assert rec1["method"] == "full_load_shrunk_median"
+    assert rec1["samples"] == 6
+    assert abs(rec1["raw_ratio"] - 1.2) < 1e-3
+    assert (build_dir / "_ci_speeds" / "w1-03.json").is_file()
+
+    w2_log = tmp_path / "w2.log"
+    w2_log.write_text(
+        "\n".join(f"✔ [{i+1}/6] Built TopologyByExample.M{i+6} (6.0s)" for i in range(6)),
+        encoding="utf-8",
+    )
+    rec2 = shards.record_speed(
+        plan_path, "w2-03", w2_log, build_dir, wave_idx=2, wall_s=40.0, timings_path=timings_path
+    )
+    assert rec2["method"] == "full_load_median"
+    assert rec2["samples"] == 12
+    assert abs(rec2["speed_ratio"] - 1.2) < 1e-3
+    assert (build_dir / "_ci_speeds" / "w2-03.json").is_file()
+
+
+def test_synthetic_dag_partition(tmp_path: Path):
+    shards = _load_shards_module()
+    lean_dir = tmp_path / "lean"
+    (lean_dir / "TopologyByExample" / "Spaces").mkdir(parents=True)
+    (lean_dir / "TopologyByExample" / "Forcing").mkdir(parents=True)
+    (lean_dir / "HilbertSmith" / "HSFormal").mkdir(parents=True)
+
+    (lean_dir / "lakefile.toml").write_text(
+        """
+name = "TopologyByExample"
+defaultTargets = ["TopologyByExample"]
+
+[[lean_lib]]
+name = "TopologyByExample"
+globs = ["TopologyByExample", "TopologyByExample.Spaces.+"]
+
+[[lean_lib]]
+name = "HSFormal"
+srcDir = "HilbertSmith"
+globs = ["HSFormal.+"]
+""".lstrip(),
+        encoding="utf-8",
+    )
+    (lean_dir / "TopologyByExample" / "Prelude.lean").write_text("module\n", encoding="utf-8")
+    (lean_dir / "TopologyByExample" / "Forcing" / "Base.lean").write_text(
+        "module\npublic import TopologyByExample.Prelude\n", encoding="utf-8"
+    )
+    (lean_dir / "HilbertSmith" / "HSFormal" / "A.lean").write_text("module\n", encoding="utf-8")
+    (lean_dir / "TopologyByExample" / "Spaces" / "S1.lean").write_text(
+        "module\npublic import TopologyByExample.Prelude\n", encoding="utf-8"
+    )
+    (lean_dir / "TopologyByExample" / "Spaces" / "S2.lean").write_text(
+        "module\npublic import TopologyByExample.Forcing.Base\npublic import HSFormal.A\n",
+        encoding="utf-8",
+    )
+    (lean_dir / "TopologyByExample.lean").write_text(
+        "module\npublic import TopologyByExample.Spaces.S1\npublic import TopologyByExample.Spaces.S2\n",
+        encoding="utf-8",
+    )
+
+    plan = shards.compute_plan(lean_dir, workers=2, max_waves=4, timings_path=None)
+    assert plan["total_modules"] == 6
+    assert plan["num_waves"] == 1
+    assert "TopologyByExample" in plan["merge"]["modules"]
+    w0_mods = {
+        m for sid in plan["waves"][0] for m in plan["shards"][sid]["upload_modules"]
+    }
+    assert w0_mods == {
+        "TopologyByExample.Prelude",
+        "TopologyByExample.Forcing.Base",
+        "HSFormal.A",
+        "TopologyByExample.Spaces.S1",
+        "TopologyByExample.Spaces.S2",
+    }
+
+
+def test_module_build_files_skips_setup_json(tmp_path: Path):
+    shards = _load_shards_module()
+    build = tmp_path / "build"
+    (build / "lib" / "lean" / "Foo").mkdir(parents=True)
+    (build / "ir" / "Foo").mkdir(parents=True)
+    for name in ("Bar.olean", "Bar.olean.hash", "Bar.trace", "Bar.ilean"):
+        (build / "lib" / "lean" / "Foo" / name).write_text("x", encoding="utf-8")
+    for name in ("Bar.c", "Bar.c.hash", "Bar.setup.json"):
+        (build / "ir" / "Foo" / name).write_text("x", encoding="utf-8")
+
+    files = shards._module_build_files(build, "Foo.Bar")
+    assert "lib/lean/Foo/Bar.olean" in files
+    assert "ir/Foo/Bar.c" in files
+    assert "ir/Foo/Bar.c.hash" in files
+    assert "ir/Foo/Bar.setup.json" not in files
+
+
+def test_cross_host_redirect_strips_authorization():
+    shards = _load_shards_module()
+    handler = shards._NoAuthCrossHostRedirect()
+    req = urllib.request.Request(
+        "https://api.github.com/repos/o/r/actions/artifacts/1/zip",
+        headers={"Authorization": "Bearer secret", "Accept": "*/*"},
+    )
+    redirected = handler.redirect_request(
+        req, None, 302, "Found", {}, "https://pipelines.actions.githubusercontent.com/blob"
+    )
+    assert redirected is not None
+    assert not redirected.has_header("Authorization")
+    same_host = handler.redirect_request(
+        req, None, 302, "Found", {}, "https://api.github.com/other"
+    )
+    assert same_host is not None
+    assert same_host.has_header("Authorization")

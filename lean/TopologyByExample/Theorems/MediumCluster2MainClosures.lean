@@ -5,28 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
-public import TopologyByExample.Spaces.RealAndMetric.Bundle10
-public import TopologyByExample.Spaces.DomainTheory.Bundle05
-public import TopologyByExample.Spaces.SetTheoretic.Bundle08
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle07
-public import TopologyByExample.Spaces.General.Bundle21
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle07
-public import TopologyByExample.Spaces.RealAndMetric.Bundle02
-public import TopologyByExample.Spaces.SetTheoretic.Bundle05
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.ParaDirected
+
+public import TopologyByExample.Spaces.DeletedFortCube
+public import TopologyByExample.Spaces.HeDcpo
+public import TopologyByExample.Spaces.HewittTelophase
+public import TopologyByExample.Spaces.PuncturedFedorchuk
+public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Theorems.MediumCluster1MainClosures
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for medium-cluster-2 base spaces

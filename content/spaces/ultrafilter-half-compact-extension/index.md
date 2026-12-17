@@ -12,7 +12,7 @@ conditions:
     lean_proof: "TopologyByExample.UltrafilterHalfCompactExtension.nontrivial"
 lean:
   type: TopologyByExample.UltrafilterHalfCompactExtension
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
+  module: TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 forms:
   subject: the half-compactified free ultrafilter topology on $\mathbb{N}$
 ---

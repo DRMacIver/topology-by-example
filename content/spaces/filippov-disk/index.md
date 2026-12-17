@@ -15,7 +15,7 @@ conditions:
   lean_proof: TopologyByExample.FilippovDisk.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.FilippovDisk required_pos_ch
-  module: TopologyByExample.Spaces.General.Bundle21
+  module: TopologyByExample.Spaces.FilippovDisk
 forms:
   subject: Filippov’s blown-up disk
 references:

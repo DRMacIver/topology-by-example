@@ -14,7 +14,7 @@ cross_ids:
   pi-base: S000009
 construction: base
 lean:
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle04
+  module: TopologyByExample.Spaces.DiscreteReals
 forms:
   subject: the uncountable particular point topology
 ---

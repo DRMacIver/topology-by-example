@@ -5,7 +5,9 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.KappaDowker.Bundle01
+public import TopologyByExample.Theorems.KappaDowker.Closed
+public import TopologyByExample.Theorems.KappaDowker.Normal
+public import TopologyByExample.Theorems.SparseTwin071
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0019`

@@ -6,7 +6,7 @@ construction:
   args: [fortissimo-uncountable, countable-successor-ordinal]
 lean:
   type: "TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})"
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
+  module: TopologyByExample.Spaces.DieudonnePlank
 forms:
   subject: the Dieudonné plank on the reals
 ---

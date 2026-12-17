@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.OpcHewittCondensedComb.nontrivial}
 lean:
   type: TopologyByExample.OpcHewittCondensedComb
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle09
+  module: TopologyByExample.Spaces.OpcHewittCondensations
 forms:
   subject: the one-point compactification of the Hewitt condensation over the comb space
 ---

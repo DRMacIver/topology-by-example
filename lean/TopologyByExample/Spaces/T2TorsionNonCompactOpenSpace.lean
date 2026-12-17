@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.RigidAttachments
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Nat.Pairing
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Order.Filter.Curry
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Hausdorff torsion homeomorphism group spaces failing compact-open continuity

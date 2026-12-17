@@ -5,31 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Data.Nat.Nth
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Separation.Basic
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle04
-public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle10
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle11
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle03
-public import TopologyByExample.Spaces.General.Bundle01
-public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle02
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
+public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
+public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Efimov compacta diversity under diamond: stalk duplicates, Parovičenko, and sums

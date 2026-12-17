@@ -11,7 +11,7 @@ conditions:
     lean: instance
 lean:
   type: TopologyByExample.KannanLimits.Space
-  module: TopologyByExample.Theorems.AlgebraicTopology.Bundle02
+  module: TopologyByExample.Theorems.LeafBundle002
 forms:
   subject: the space of two Kannan–Rajagopalan–Hart copies with common limits
 ---

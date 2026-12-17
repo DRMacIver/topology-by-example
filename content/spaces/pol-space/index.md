@@ -6,7 +6,7 @@ cross_ids:
 construction: base
 lean:
   type: TopologyByExample.Pol.Space
-  module: TopologyByExample.Spaces.General.Bundle03
+  module: TopologyByExample.Spaces.PolSpace
 references:
   - {source: pi-base, locator: S000174}
 forms:

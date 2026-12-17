@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 David R. MacIver and contributors. All rights reserved.
+Copyright (c) 2026 David R. MacIver, contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Evgenii Pavlov, Deklan Webster, Lucas Wiman, David R. MacIver
 -/
@@ -13,9 +13,9 @@ public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
-public import TopologyByExample.Theorems.Separation.Bundle01
-public import TopologyByExample.Theorems.SetTheoretic.Bundle04
+import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.DiamondLadders
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.CpTheoryAndFunctionSpaces`

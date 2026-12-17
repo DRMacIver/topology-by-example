@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.RigidTreeRefinement.X"
-  module: TopologyByExample.Spaces.GroupsAndActions.Bundle05
+  module: TopologyByExample.Spaces.RigidTreeRefinement
 forms:
   subject: "the rigid tree layer with a closed first level"
 ---

@@ -5,15 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Data.List.Infix
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Logic.Equiv.List
-public import Mathlib.Order.Basic
-public import Mathlib.Order.Bounds.Basic
-public import Mathlib.Order.Directed
 public import Mathlib.Order.Preorder.Finite
-public import Mathlib.Order.SuccPred.Archimedean
 public import Mathlib.Order.SuccPred.Nat
 
 /-!

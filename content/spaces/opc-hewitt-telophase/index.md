@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.OpcHewittTelophase.nontrivial}
 lean:
   type: TopologyByExample.OpcHewittTelophase
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle09
+  module: TopologyByExample.Spaces.OpcHewittCondensations
 forms:
   subject: the one-point compactification of the Hewitt star condensation over the telophase space
 ---

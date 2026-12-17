@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.IntervalFan (TopologyByExample.MarkedBalogh.Space)
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle14
+  module: TopologyByExample.Spaces.IntervalFan
 forms:
   subject: the interval fan over the marked Balogh space
 ---

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Polish.Bundle03
+public import TopologyByExample.Theorems.CompactBiconnectedObstructions
 
 /-!
 # Ordered pairs of countable separators

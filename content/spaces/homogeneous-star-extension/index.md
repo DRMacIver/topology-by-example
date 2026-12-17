@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RigidStarTree.Example.Space
-  module: TopologyByExample.Spaces.General.Bundle31
+  module: TopologyByExample.Spaces.LeafBundle008
 forms:
   subject: the uniquely homogeneous extension of four spaces
 ---

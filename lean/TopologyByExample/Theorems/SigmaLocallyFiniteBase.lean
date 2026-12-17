@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.LocallyFinite
 public import Mathlib.Topology.Homeomorph.Lemmas
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Sigma-locally finite bases

@@ -7,24 +7,13 @@ module
 
 public import Mathlib.Data.Nat.Nth
 public import Mathlib.Order.PiLex
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.Homeomorph.Lemmas
-public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.MetricSpace.CantorScheme
 public import Mathlib.Topology.MetricSpace.Perfect
-public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.MetricSpace.Polish
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
-public import Mathlib.Topology.Semicontinuity.Basic
-public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.Consolidated.FreeBoolean
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Dimension`
