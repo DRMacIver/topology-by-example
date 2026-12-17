@@ -1,23 +1,64 @@
-# Fully normal search checkpoint, 16 December 2026
+# Fully normal search checkpoint, 17 December 2026
 
-The [ledger](coverage.csv) at `64423c5ca` partitions the 9,943 original
-targets as follows. Row numbers start at zero. See the [replay instructions](README.md)
-for the assumptions and the distinction between open problems and exclusions.
+The [ledger](coverage.csv) partitions the 9,943 original targets as follows.
+Row numbers start at zero. See the [replay instructions](README.md) for the
+assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,536 |
+| Unconditional witness | 6,602 |
 | Excluded in ZFC | 1,117 |
 | Excluded under a consistency assumption | 407 |
 | Assigned to a declared open problem | 1,099 |
-| Unresolved | 784 |
+| Unresolved | 718 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and nine under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## What the query engine added
+## Progress from 784 to 718
+
+1. **Merge with `main` (module consolidation).** Ported the branch's additions
+   to the eleven consolidated Lean modules into their target bundles, rewrote
+   stale imports, and verified `lake build --wfail TopologyByExample`.
+2. **Discrete-label metric bridge bouquets (`MetricBridge` and `MetricBouquet`).**
+   Registered [countable-metric-bridge-tree](../../../../content/spaces/countable-metric-bridge-tree/index.md),
+   [uniform-metric-bridge-tree](../../../../content/spaces/uniform-metric-bridge-tree/index.md),
+   the four discrete-label bouquet operators (`countable-`, `decorated-countable-`,
+   `uniform-`, and `decorated-uniform-metric-bridge-bouquet`), and 20 transfer
+   theorems. All 42 Lean claims verified via `topology_by_example.catalogue`.
+   This directly witnessed **10** of the 12 perfectly normal, non-first-countable,
+   non-Lindelöf Fréchet–Urysohn Lipham targets (784 → 774).
+3. **Nondiscrete-label sharp and loose bouquets (`SharpBouquet`).**
+   Formalised [SharpBouquet](../../../../lean/TopologyByExample/Theorems/SharpBouquet.lean),
+   generalising the port bouquet construction to arbitrary first-countable,
+   totally disconnected, paracompact Hausdorff label spaces $B$:
+   - Each non-apex copy $Y \setminus P$ is open and homeomorphic to the model;
+   - Spine points $b \in B$ carry product collar neighbourhoods $V \times U$ around the distinguished apex $p_0$;
+   - Remaining shared apexes carry uniform tube neighbourhoods $B \times U$ (`sharp` mode, preserving and reflecting first countability), or with one designated shared apex $p_1$ given arbitrary star neighbourhoods (`loose` mode, yielding Fréchet–Urysohn non-first-countable spaces for infinite first-countable $B$).
+   - Proved $T_1$, $T_2$, paracompactness, normality, complete normality (iff), perfect normality (iff), metrizability reflection, biconnectedness, dispersion-set behaviour, Baire category, non-Lindelöfness, cardinality bounds, and subspace obstructions.
+   Registered the 8 new operators (`{sharp,decorated-sharp,loose,decorated-loose}-{countable,uniform}-metric-bridge-bouquet`)
+   and 40 transfer theorems; all 72 metric-bridge-bouquet Lean claims pass
+   `topology_by_example.catalogue` and `lake lint`.
+   Applying them to `double-arrow` ($T_6$), `alexandroff-duplicate-cantor` ($T_5 \setminus T_6$),
+   `double-arrow-square` ($T_4\text{+para} \setminus T_5$), and their disjoint sums with
+   `discrete-power-set-reals` and `discrete-supercontinuum` directly witnessed
+   **50** more targets in the 72-row family (774 → 724), bringing the family to
+   **60 / 72** solved.
+4. **Query engine and closure search.**
+   Sum/wedge closure from the 60 new Lipham witnesses unlocked **6** additional
+   non-biconnected wedge targets (rows 1880, 1884, 4217, 4221, 7140, 7144; 724 → **718**).
+   Rebuilt the Rust query engine KB snapshot from the updated catalogue and ran:
+   - unary chains to depth 3 (2,147 verified profiles, 664,064 evaluated),
+   - all operators to depth 2 (11,793 verified profiles, 691,712 evaluated),
+   - all 55 unary operators on all 66 metric-bridge witnesses,
+   - all 12 metric-bridge-bouquet operators over all 95 distinct totally disconnected paracompact Hausdorff ledger profiles,
+   - 25,080 `product` combinations with compact and σ-compact ledger representatives.
+   No further blanks were matched. Full ledger replay (`replay.py`) passes with
+   all 68 signs verified: `6602 witnessed, 1524 excluded, 1099 open, 718 remaining`.
+
+## What the query engine added previously
 
 Starting from the 855 blanks at `3ea3793a7`, profile enumeration and batch
 construction search supplied 71 additional recipes. For example, row 431
@@ -37,11 +78,9 @@ existence. Keep the recipe for each hit.
 For acceptance, check that each leaf has Lean evidence and no extra
 assumptions. Recompute the construction with the branch's canonical rules
 and require every signed property of the target. Run the full ledger replay
-after updating the recipes. This last check is independent of the experimental
-engine and its caches. The exact 71 recipes can be recovered with
-`git diff 3ea3793a7 64423c5ca -- notes/sat-sampling/main-68/fully-normal/coverage.csv`.
+after updating the recipes.
 
-## How the existing Lipham constructions fit together
+## How the Lipham constructions fit together
 
 The key invariant is that every nontrivial connected subset meets a large
 set of apexes for the same free ultrafilter. Two such sets have a common
@@ -59,87 +98,30 @@ from the argument for biconnectedness.
 | Shared ports in a product | Use compact labels and a closed quotient for Lindelöf examples | 22 at `56a47724b` |
 | Pruned fan tree | Restrict labels and tests to control cardinality | 12 at `f1cd7ae9d` |
 | Countable apex tree and bouquets | Change the index ultrafilter to obtain a countable dispersion set | 18 at `3ea3793a7` |
-
-The [small cube proof](../../../../lean/TopologyByExample/Theorems/SmallBridgeCube.lean)
-restricts supports to a σ-algebra. It retains the evaluation and ultrafilter
-tests as well as enough measurable sets to separate coordinates. The
-[pruned tree](../../../../lean/TopologyByExample/Theorems/SmallFanTree.lean)
-retains the tests whose terms and limit all survive. With countably many
-apexes, deleting the apex set destroys every nontrivial connected subset.
-Deleting any one point still leaves a connected family over the other roots.
-With a uniform ultrafilter on the uncountable index, countably many roots
-can be omitted at once.
+| Metric bridge discrete bouquets | Restrict tests to the small cube for metrizability; discrete spine gives Fréchet–Urysohn | 10 at `6ea1ff8b6` |
+| Sharp and loose metric bridge bouquets | Product collars on spine + uniform tubes (or one loose star port) for nondiscrete $T_6$/$T_5$/$T_4$ labels | 50 + 6 wedges |
 
 ## Where to resume
 
-Among the blanks, 286 are biconnected without a dispersion point. Of these,
-72 are Fréchet–Urysohn and fail to be Lindelöf. The 72 split by the following
-choices, with one row per combination.
+Among the 718 remaining blanks, **226** are biconnected without a dispersion point:
 
-* Countable dispersion set or none.
-* First countable or not.
-* Cardinality continuum, two to the continuum, or larger.
-* Perfectly normal, completely normal but not perfectly normal, or not completely normal.
-* Meagre or of second category.
+- **12** remain in the Fréchet–Urysohn non-Lindelöf family (down from 72):
+  rows 8201, 8203, 8213, 8215, 8336, 8337, 8338, 8339, 8354, 8355, 8356, 8357.
+  Every one of these 12 has `has-countable-dispersion-set = 0` and `cardinality-c = 1`
+  (varying over `first-countable` ∈ {0, 1}, `(T5, T6)` ∈ {(0, 0), (1, 0), (1, 1)},
+  and `second-category` ∈ {0, 1}). The uniform metric bridge tree embeds $\mathcal{P}(\omega_1)$
+  of cardinality $2^{\aleph_1}$, so in ZFC it only achieves cardinality $\le 2^{\mathfrak c}$
+  (yielding cardinality $\mathfrak c$ under $2^{\aleph_1} = \mathfrak c$, but not unconditionally).
+  Settling these 12 in ZFC requires a continuum-sized metrizable (or Fréchet–Urysohn)
+  non-Lindelöf biconnected model without a countable dispersion set.
+- **20** are non-Lindelöf, non-Fréchet–Urysohn Lipham rows: 8 sequentially discrete
+  (`~countable-tightness`, `~completely-normal`) and 12 continuum-sized uniform
+  (`has-countable-dispersion-set = 0`, `cardinality-c = 1`, `countable-tightness = 1`).
+- **194** are Lindelöf Lipham rows (48 `~ct`, 36 `ct & ~seq`, 46 `seq & ~fu`,
+  46 `fu & ~fc`, 18 `fc`).
+- Outside the Lipham family, `generators.py` identifies 295 direct targets generating
+  423 conditional rows under sums and wedges, led by rows 9593 (32 rows), 9371 (30),
+  9661 (25), 3198 (20), 9677 (14), 2634 (14), 2632 (14), and 9936 (13).
 
-The following count uses the two CSV files in this directory.
-
-```python
-import csv
-from collections import Counter
-
-with open("rows.csv") as f, open("coverage.csv") as g:
-    rows = [r for r, c in zip(csv.DictReader(f), csv.DictReader(g), strict=True)
-            if not c["exclusion"] and not c["witness"]]
-lipham = [r for r in rows if r["biconnected"] == "1" and r["has-dispersion-point"] == "0"]
-target = [r for r in lipham if r["frechet-urysohn"] == "1" and r["lindelof"] == "0"]
-keys = ("has-countable-dispersion-set", "first-countable", "cardinality-c",
-        "cardinality-at-most-2-to-c", "completely-normal", "perfectly-normal", "second-category")
-profiles = Counter(tuple(r[k] for k in keys) for r in target)
-print(len(rows), len(lipham), len(target), len(profiles), max(profiles.values()))
-```
-
-### Proved in Lean, awaiting catalogue integration
-
-[MetricBridge](../../../../lean/TopologyByExample/Theorems/MetricBridge.lean)
-restricts the metric fan bridge tree to labels, sequences and limits in the
-small cube. The retained rows still let a clopen test follow a convergent
-sequence through the feet. The small cube argument then reaches a large set
-of apexes. The subspace inherits metrizability. Bounded ranks give a meagre
-cover, and a closed discrete family indexed by the power set of the index
-type rules out Lindelöfness.
-
-The countable index gives a countable dispersion set and size continuum.
-The uniform index rules out countable dispersion sets and gives an **upper
-bound** of two to the continuum. Both models obstruct dispersion points
-even in spaces containing an embedded copy. A marked row is available for
-the second-category decoration.
-
-[MetricBouquet](../../../../lean/TopologyByExample/Theorems/MetricBouquet.lean)
-proves two general transfer results for discrete labels. Closure is the union
-of the closures on individual copies, because the extra points in a copy
-lie among closed discrete ports. This preserves the Fréchet–Urysohn property.
-At a shared port approached by nonports, a proposed countable neighbourhood
-basis would let us select one nonport per neighbourhood on distinct copies.
-The selected set is closed on every copy and misses the port, a contradiction.
-
-### Proposed next steps
-
-Start with the 12 perfectly normal targets lacking first countability.
-Apply the two transfers above to the plain and decorated models. Check the
-shared port hypothesis and prove the decorated case Fréchet–Urysohn by the
-finite closed cover. Use discrete labels to set the size. The uniform model's
-upper bound suffices for labels of size at least two to the continuum, leaving
-its two continuum-sized targets uncertain. Register the constructions and
-replay all 68 signs before counting any gains. None are included above.
-
-For the remaining targets, investigate labels with a nondiscrete topology.
-One possible construction gives product neighbourhoods along the ports and
-separate open copies away from them, then identifies each port fibre except
-one. Compact labels might give countable bases at the identifications by a
-tube argument. Test the double arrow, the Alexandroff duplicate of the Cantor
-space and the double arrow square. Preservation of the separation properties,
-the connectedness argument and size control still need proofs.
-
-This note was written by Codex (OpenAI's AI model) working under the direction
+This note was written by Codex (OpenAI's AI model) and Gemini (Google's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

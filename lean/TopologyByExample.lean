@@ -785,6 +785,7 @@ public import TopologyByExample.Theorems.SequentialBridgeCylinder
 public import TopologyByExample.Theorems.SequentialCube
 public import TopologyByExample.Theorems.SequentialProduct
 public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.SharpBouquet
 public import TopologyByExample.Theorems.SetTheoretic.Bundle02
 public import TopologyByExample.Theorems.SetTheoretic.Bundle03
 public import TopologyByExample.Theorems.SetTheoretic.Bundle04
