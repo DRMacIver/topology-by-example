@@ -509,6 +509,7 @@ def test_real_content_kb_queries() -> None:
     r_efimov = engine.run(
         "forall(x, ~finite(x) & compact(x) & t2(x) -> has-nontrivial-convergent-sequence(x) | contains-beta-nat(x))",
         sweep_axioms=True,
+        timeout_ms=3000,
     )
     assert r_efimov["status"] == "unknown"
     assert any(p["id"] == "TBE-OP-0001" for p in r_efimov["impact"]["if_yes"])
@@ -1261,6 +1262,7 @@ def test_real_kb_bugfix_regressions() -> None:
     r_wedge = engine.run(
         "exists(x, noetherian(x) & rigid(x) & ~locally-path-connected(x))",
         sweep_axioms=False,
+        timeout_ms=3000,
     )
     assert r_wedge["status"] == "yes"
     assert "(X1 : Type _)" not in r_wedge["proof"]["lean"]

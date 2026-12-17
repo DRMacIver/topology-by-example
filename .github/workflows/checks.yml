@@ -102,15 +102,18 @@ jobs:
           git diff --exit-code -- '*.lean'
           test -z "$(git ls-files --others --exclude-standard -- '*.lean')"
 
-      # Open-problem awards are pinned when a problem is solved: no existing award may change,
-      # and a new solution pins the rating of the base catalogue (data/open-problems/solutions/).
-      - name: Solution awards pinned against the base
+      # Open-problem awards, bonuses, and row awards are pinned when granted: no existing award
+      # may change, and a new solution pins the rating of the base catalogue.
+      - name: Solution awards, bonuses, and row awards pinned against the base
         if: github.event_name == 'pull_request'
         run: |
           # The checkout is the shallow merge commit; its first parent is the base branch tip.
           base=$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -n 1)
           git fetch --no-tags --depth=1 origin "$base"
           uv run tools/check_solution_points.py --base "$base"
+
+      - name: Validate bounds history and scoring ledgers
+        run: uv run tools/scoring.py check
 
       - name: Validate journal manifests and release PDFs
         run: uv run python journal/build.py --check

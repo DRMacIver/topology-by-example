@@ -1,0 +1,130 @@
+# Capture a fresh exact-#SAT combinatorial bounds snapshot (Python 3.13 + pyganak).
+#
+# Does not require a ruleset bypass on `main`: uploads the updated
+# `data/bounds-history/snapshots.yaml` as a workflow artifact and opens/updates a
+# pull request on `bot/bounds-snapshot` when repository settings allow GitHub
+# Actions to create pull requests.
+
+name: Bounds snapshot
+
+on:
+  schedule:
+    # Nightly at 04:17 UTC (skips cleanly if content/ and solutions/ are unchanged since latest snapshot)
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Capture even if content/ has not changed since the latest snapshot"
+        type: boolean
+        default: false
+      label:
+        description: "Optional human-readable label for the snapshot"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: bounds-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Check whether content changed since latest snapshot
+        id: check
+        env:
+          FORCE_CAPTURE: ${{ inputs.force == true }}
+        run: |
+          if [ "$FORCE_CAPTURE" = "true" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          last_commit=$(uv run --no-project --with pyyaml python -c "
+          import yaml
+          raw = yaml.safe_load(open('data/bounds-history/snapshots.yaml')) or {}
+          snaps = raw.get('snapshots', [])
+          print(snaps[-1].get('commit', '') if snaps else '')
+          ")
+          if [ -z "$last_commit" ] || ! git cat-file -e "${last_commit}^{commit}" 2>/dev/null; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --quiet "$last_commit" HEAD -- content/ data/open-problems/solutions/; then
+            echo "No changes in content/ or data/open-problems/solutions/ since $last_commit; skipping."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Detected changes since $last_commit; capturing new snapshot."
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Capture live bounds snapshot with pyganak (Python 3.13)
+        if: steps.check.outputs.run == 'true'
+        env:
+          CUSTOM_LABEL: ${{ inputs.label }}
+        run: |
+          head_short=$(git rev-parse --short HEAD)
+          ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          date_str=${ts:0:10}
+          hhmm=$(date -u +%H%M)
+          snap_id="${date_str}-${hhmm}-${head_short}"
+          label="${CUSTOM_LABEL:-${date_str} ${ts:11:5} UTC (${head_short})}"
+          PYTHONPATH=src uv run --no-project --python 3.13 \
+            --with pyganak --with python-sat --with pyyaml --with jinja2 --with markdown --with latex2mathml \
+            python tools/scoring.py snapshot \
+            --id "$snap_id" \
+            --date "$date_str" \
+            --timestamp "$ts" \
+            --commit "$head_short" \
+            --label "$label" \
+            --append
+          PYTHONPATH=src uv run --no-project --python 3.13 \
+            --with pyyaml --with python-sat --with jinja2 --with markdown --with latex2mathml \
+            python tools/scoring.py check
+
+      - name: Upload updated snapshots.yaml artifact
+        if: steps.check.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bounds-snapshots
+          path: data/bounds-history/snapshots.yaml
+          retention-days: 30
+
+      - name: Push branch and open/update PR (best effort)
+        if: steps.check.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet data/bounds-history/snapshots.yaml; then
+            echo "No diff in data/bounds-history/snapshots.yaml."
+            exit 0
+          fi
+          branch="bot/bounds-snapshot"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add data/bounds-history/snapshots.yaml
+          ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          git commit -m "Update combinatorial bounds snapshot ($ts)"
+          git push --force-with-lease origin "$branch"
+          existing=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number' || true)
+          if [ -n "$existing" ]; then
+            echo "Updated existing PR #$existing on $branch."
+          else
+            gh pr create \
+              --base main \
+              --head "$branch" \
+              --title "Update combinatorial bounds snapshot (${ts:0:10})" \
+              --body "Automated exact-#SAT bounds snapshot captured at \`$ts\` (commit \`$(git rev-parse --short HEAD~1)\`)." \
+              || echo "PR creation not enabled for GITHUB_TOKEN; updated snapshots.yaml is available in the workflow artifact and on branch $branch."
+          fi

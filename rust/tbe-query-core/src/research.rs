@@ -1879,14 +1879,31 @@ fn backward_search_with_avail(
     } else {
         budget.max_construction_nodes.min(256)
     };
+    let empty_pi = kb.prop_idx.get("empty-space-property").copied();
+    let target_requires_nonempty = empty_pi.is_some_and(|pi| has_bit(req_neg, pi));
     for &op_id in &viable_unary {
         deadline.check()?;
-        // Quick pruning: check unconditional properties of `op` (empty arg bits); if already contradicted, skip!
-        let empty_p = vec![0u64; kb.prop_words];
-        let empty_n = vec![0u64; kb.prop_words];
-        let uncond = eval_operator_bits(kb, op_id, &[(&empty_p, &empty_n, 0)], axioms);
-        if !bits_compatible(&uncond.pos, &uncond.neg, req_pos, req_neg) {
-            continue;
+        // O(1) ZFC unconditional pruning (precomputed once in KbIndex): skip immediately if
+        // unconditional output or nonempty-input output (for empty-preserving ops) contradicts target.
+        if let Some((upos, uneg)) = kb.op_zfc_uncond.get(op_id) {
+            if !bits_compatible(upos, uneg, req_pos, req_neg) {
+                continue;
+            }
+        }
+        if target_requires_nonempty {
+            if let Some((upos, uneg)) = kb.op_zfc_uncond_ne.get(op_id) {
+                if !bits_compatible(upos, uneg, req_pos, req_neg) {
+                    continue;
+                }
+            }
+        }
+        if !axioms.is_empty() {
+            let empty_p = vec![0u64; kb.prop_words];
+            let empty_n = vec![0u64; kb.prop_words];
+            let uncond = eval_operator_bits(kb, op_id, &[(&empty_p, &empty_n, 0)], axioms);
+            if !bits_compatible(&uncond.pos, &uncond.neg, req_pos, req_neg) {
+                continue;
+            }
         }
 
         // Backward sufficient conditions tell us WHICH argument profiles to search for!
