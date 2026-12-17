@@ -26,6 +26,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Schauder.localFiniteRank_of_localVanishing
   - TopologyByExample.OpenProblems.Schauder.localVanishing_of_squareVanishing
   - TopologyByExample.OpenProblems.Schauder.Tate.Complex.exists_splits
+summary: >-
+  Proves Schauder's fixed-point conjecture for arbitrary Hausdorff real
+  topological vector spaces: every continuous self-map of a nonempty compact
+  convex subset has a fixed point.
 abstract: >-
   We prove Schauder's fixed-point conjecture for arbitrary Hausdorff real
   topological vector spaces: every continuous self-map of a nonempty compact

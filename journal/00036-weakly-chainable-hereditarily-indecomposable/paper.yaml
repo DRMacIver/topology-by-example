@@ -23,6 +23,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.TierS.Op0088.approximate_selection
   - TopologyByExample.OpenProblems.TierS.Op0088.Vertical.Strong.order
   - TopologyByExample.OpenProblems.TierS.Op0088.bing
+summary: >-
+  Proves in ZFC that every nondegenerate weakly chainable hereditarily
+  indecomposable metric continuum is chainable and hence homeomorphic to the
+  pseudo-arc, settling Question 2 of Lewis (2007).
 abstract: >-
   We prove in $\mathsf{ZFC}$ that every nondegenerate weakly chainable
   hereditarily indecomposable metric continuum $X$ is chainable, and hence

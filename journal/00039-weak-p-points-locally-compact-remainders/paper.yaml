@@ -23,6 +23,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0281.disproved
   - TopologyByExample.OpenProblems.Solutions.TbeOp0281.ccc_disproved
   - TopologyByExample.OpenProblems.Solutions.TbeOp0281.sigma_proved
+summary: >-
+  Proves in ZFC that the Stone–Čech remainder $\beta X \setminus X$ of a
+  locally compact non-compact Tychonoff space need not contain a weak
+  $P$-point, settling questions of van Mill and Porter–Woods.
 abstract: >-
   We determine when the Stone–Čech remainder $\beta X \setminus X$ of a locally
   compact non-compact Tychonoff space $X$ must contain a weak $P$-point (a point

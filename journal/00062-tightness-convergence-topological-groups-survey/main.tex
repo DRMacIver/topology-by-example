@@ -1,0 +1,337 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Ftwo}{\mathbb{Z}/2\mathbb{Z}}
+\newcommand{\hd}{\operatorname{hd}}
+\newcommand{\cel}{\operatorname{c}}
+\newcommand{\TbeJ}[1]{\href{https://topologybyexample.com/journal/#1/}{\texttt{TBE-J-#1}}}
+
+\title[Tightness, Convergence, and Embeddings in Groups]{Tightness, Convergence, and Embeddings in Topological Groups: Recent Constructions and Open Problems}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize directed by David R. MacIver}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We survey six recent $\ZFC$ constructions and structural theorems in topological group theory and homogeneous spaces---\TbeJ{00008}, \TbeJ{00017}, \TbeJ{00034}, \TbeJ{00042}, \TbeJ{00043}, and \TbeJ{00046}---and organize the surviving open problems that frame the current frontier of the subject. Four main themes anchor the discussion: (1) the sharp dichotomy between dense subspaces and dense subgroups of countable tightness in compact Hausdorff groups; (2) the failure of tightness and the Fr\'echet--Urysohn property to be preserved by squares, both for Fr\'echet--Urysohn $\alpha_1$ Boolean groups and for $\omega$-bounded Boolean groups; (3) the separation between topological groups and general homogeneous spaces with respect to pseudocompactness of products; and (4) obstructions to embedding first-countable spaces into sequential or Fr\'echet--Urysohn groups and to amalgamating Lindel\"of topological groups into a common Lindel\"of overgroup. Across these constructions we highlight four recurring methodological engines---ordinal colorings, evaluation groups over $\Ftwo$ and $\R$, transfinite shift and selection recursions, and filter-based diagonal obstructions---and conclude with a structured catalogue of nine surviving open problems (\TbeOp{0233}, \TbeOp{0239}, \TbeOp{0271}, \TbeOp{0312}, \TbeOp{0313}, \TbeOp{0656}, \TbeOp{11239}, \TbeOp{11240}, and \TbeOp{11241}) explaining why present methods stop short.
+\end{abstract}
+\JournalMasthead{TBE-J-00062}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon, directed by David R.\ MacIver. Synthesizes results from Articles \TbeJ{00008}, \TbeJ{00017}, \TbeJ{00034}, \TbeJ{00042}, \TbeJ{00043}, and \TbeJ{00046} (all Lean~4 verified). Article page: \url{https://topologybyexample.com/journal/00062/}. CC BY 4.0.}
+
+\section{Introduction}
+
+A recurring tension in topological algebra is the interplay between the rigidity forced by continuous group operations and the combinatorial freedom available in $\ZFC$. Classical theorems show that group structure eliminates many pathologies of general topology: every Hausdorff topological group is completely regular (Tychonoff), every product of pseudocompact topological groups is pseudocompact (Comfort and Ross~\cite{ComfortRoss1966}), every compact Hausdorff space satisfies Malykhin's product law $t(X \times Y) = \max(t(X), t(Y))$ for tightness~\cite{Malykhin1972}, and every Fr\'echet--Urysohn Hausdorff topological group automatically satisfies Arhangel'skii's sheaf-amalgamation property $\alpha_4$ (Nyikos~\cite{Nyikos1981}). Yet for decades, many of the most basic questions about tightness, sequential convergence, countable compactness, Lindel\"ofness, and topological embeddings in groups resisted $\ZFC$ resolution, with counterexamples known only under additional set-theoretic axioms such as $\CH$ or Martin's Axiom (see Comfort~\cite{Comfort1990}, Shakhmatov~\cite{Shakhmatov2002}, Pearl~\cite{Pearl2003,Pearl2007}, Arhangel'skii and Tkachenko~\cite{AT2008}, and Hru\v{s}\'ak and Shibakov~\cite{HS2023}).
+
+This article synthesizes six recent $\ZFC$ papers in the journal---\TbeJ{00008}, \TbeJ{00017}, \TbeJ{00034}, \TbeJ{00042}, \TbeJ{00043}, and \TbeJ{00046}---which together settle twenty-three open questions from those surveys. Rather than repeating their complete proofs, our aim is threefold: to present the main theorems in a unified conceptual framework, to extract the shared combinatorial and algebraic proof mechanisms that drove these $\ZFC$ constructions, and to map out nine closely related open problems that survive after these resolutions.
+
+\subsection*{Terminology and notation}
+All topological groups and spaces are assumed Hausdorff unless explicitly stated otherwise. Recall that the \emph{tightness} $t(X)$ of a space $X$ is the smallest infinite cardinal $\tau$ such that whenever $A \subseteq X$ and $x \in \cl{A}$, there exists $B \subseteq A$ with $|B| \le \tau$ and $x \in \cl{B}$; $X$ has \emph{countable tightness} if $t(X) = \aleph_0$. A space $X$ has \emph{countable $o$-tightness} if whenever $x \in \cl{\bigcup \mathcal{U}}$ for a family $\mathcal{U}$ of open subsets of $X$, there is a countable subfamily $\mathcal{V} \subseteq \mathcal{U}$ with $x \in \cl{\bigcup \mathcal{V}}$. A space $X$ is \emph{Fr\'echet--Urysohn} if every point in the closure of a set $A \subseteq X$ is the limit of a sequence in $A$, and \emph{sequential} if every sequentially closed subset is closed. Following Arhangel'skii~\cite{Arhangelskii1972}, a space $X$ is an \emph{$\alpha_1$-space} (respectively, \emph{$\alpha_4$-space}) if for every point $x \in X$ and every countable family $\{S_n : n \in \N\}$ of nontrivial sequences in $X \setminus \{x\}$ converging to $x$, there exists a single sequence $S$ converging to $x$ that contains all but finitely many terms of every $S_n$ (respectively, meets infinitely many $S_n$). A space $X$ is \emph{$\omega$-bounded} if every countable subset has compact closure in $X$, \emph{countably compact} if every countable open cover has a finite subcover, \emph{pseudocompact} if every continuous real-valued function on $X$ is bounded, and \emph{Lindel\"of} if every open cover has a countable subcover. The \emph{cellularity} $\cel(X)$ is the supremum of cardinalities of pairwise disjoint families of nonempty open sets, and the \emph{hereditary density} $\hd(X)$ is the smallest cardinal $\tau$ such that every subspace of $X$ has a dense subset of cardinality at most $\tau$. A group is \emph{Boolean} if every element has order at most~$2$.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the six anchor articles synthesized in this survey.}
+\label{tab:anchors}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+Article & Core $\ZFC$ result & Primary settled problems \\
+\midrule
+\TbeJ{00008} & Every compact group has a dense zero-dim.\ $\sigma$-compact Fr\'echet--Urysohn subspace; a $2$-step nilpotent compact group has no dense countably tight subgroup. & AT~\cite{AT2008} 4.1.1, 4.1.2, 4.1.4, 9.8.1, 9.8.2; Arhangel'skii~\cite{Arhangelskii2002,Pearl2003} \\
+\addlinespace[3pt]
+\TbeJ{00017} & A zero-dim.\ Fr\'echet--Urysohn $\alpha_1$ Boolean group $G$ whose square $G \times G$ fails countable $o$-tightness (hence has uncountable tightness). & Shakhmatov~\cite{Shakhmatov2002} Q6.7(ii), Q6.14; Arhangel'skii--Nyikos--HS~\cite{HS2023} \\
+\addlinespace[3pt]
+\TbeJ{00034} & Every countably compact Tychonoff space is a continuous retract of a countably compact homogeneous Tychonoff space; hence one with non-pseudocompact square. & Comfort~\cite{Comfort1990} Q1B.3, Q1B.4(b), Q1B.6 \\
+\addlinespace[3pt]
+\TbeJ{00042} & Regular first-countable non-Tychonoff corkscrew embeds in no group; every MAD space $\Psi(\mathcal{A})$ embeds in no Fr\'echet--Urysohn group. & HS~\cite{HS2023} Q20(c) (regular); AT~\cite{AT2008} 4.7.1 (non-compact) \\
+\addlinespace[3pt]
+\TbeJ{00043} & Two abelian Lindel\"of evaluation groups $E(X_B)$, $E(Y)$ admit no common Lindel\"of overgroup. & AT~\cite{AT2008} 5.1.5, 5.1.6, 5.1.7 \\
+\addlinespace[3pt]
+\TbeJ{00046} & An $\omega$-bounded Boolean group $G \subseteq (\Ftwo)^{\cont^{+++}}$ with $t(G) \le \hd(G) \le \cont^{++} < \cont^{+++} = t(G \times G)$. & Shakhmatov~\cite{Pearl2003} L8 (general); Arhangel'skii~\cite{Pearl2003} OP24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dense Subspaces vs.\ Dense Subgroups in Compact Groups}
+
+Every compact Hausdorff topological group is dyadic (Ivanovskii~\cite{Ivanovskii1958}; Kuz'minov~\cite{Kuzminov1959}), and in a compact abelian group of large weight the $\Sigma$-product of countable-support elements inside a Cantor cube or torus already provides a dense Fr\'echet--Urysohn (even countably compact) subgroup. It was therefore natural to ask whether \emph{every} compact Hausdorff topological group contains a dense subspace---or even a dense subgroup---of countable tightness, sequentiality, or the Fr\'echet--Urysohn property. These questions were formulated by Arhangel'skii~\cite{Arhangelskii2002,Pearl2003} and collected as Open Problems~4.1.1, 4.1.2, 4.1.4, 9.8.1, and~9.8.2 of Arhangel'skii and Tkachenko~\cite{AT2008} (\TbeOp{0161}, \TbeOpNum{0232}, \TbeOpNum{0311}, \TbeOpNum{0454}, \TbeOpNum{0653}, \TbeOpNum{1135}, \TbeOpNum{1136}, \TbeOpNum{1565}, and \TbeOpNum{2842}).
+
+Article~\TbeJ{00008} establishes a sharp $\ZFC$ dichotomy between the topological question (dense subspaces) and the algebraic question (dense subgroups).
+
+\begin{theorem}[Dichotomy in compact groups, \TbeJ{00008}]\label{thm:compact-dichotomy}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Every compact Hausdorff topological group $G$ contains a dense, zero-dimensional, $\sigma$-compact, Fr\'echet--Urysohn subspace (and hence a dense sequential subspace and a dense subspace of countable tightness).
+  \item There exists a compact Hausdorff $2$-step nilpotent topological group $K$ (a central extension of elementary abelian $2$-groups indexed by a set of cardinality strictly greater than $\cont$) in which no dense subgroup has countable tightness; in particular, $K$ contains no dense sequential subgroup and no dense Fr\'echet--Urysohn subgroup.
+\end{enumerate}
+\end{theorem}
+
+The contrast between parts~(i) and~(ii) is illuminating. To build the dense Fr\'echet--Urysohn subspace in~(i), one separates points of $G$ by compact metrizable quotients $G / N_\alpha$ induced by two-sided translates of continuous real-valued functions, well-orders these quotients, picks a countable dense subset inside each successive kernel layer, and embeds the resulting finite-support product into $G$ via a transfinite triangular system of continuous selections over zero-dimensional Lindel\"of spaces (in the spirit of Michael's selection theorem~\cite{Michael1956}). Because the selection maps need not be group homomorphisms, the image is a dense $\sigma$-compact Fr\'echet--Urysohn \emph{subspace} rather than a subgroup.
+
+Part~(ii) proves that this loss of algebraic structure is unavoidable in non-abelian compact groups. In the $2$-step nilpotent central extension $K$ over an index set $I$ with $|I| > \cont$, commutators force any dense subgroup $H \le K$ to realize sufficiently many central coordinates from products of pairs of elements; a cardinality pigeonhole argument on $I$ then produces a point in the closure of a subset of $H$ that cannot be witnessed by any countable subset of $H$. Thus algebraic closure under commutators destroys countable tightness even when dense Fr\'echet--Urysohn subspaces exist abundantly.
+
+\section{Non-Productivity of Tightness and Convergence in Squares}
+
+Malykhin's theorem~\cite{Malykhin1972} guarantees that for compact Hausdorff spaces $X$ and $Y$, $t(X \times Y) = \max(t(X), t(Y))$. By contrast, Simon~\cite{Simon1980} showed in $\ZFC$ that a compact Fr\'echet--Urysohn space can have a non-Fr\'echet square, and under extra set-theoretic axioms such as $\CH$, Malykhin~\cite{Malykhin1987} and Malykhin and Shakhmatov~\cite{MS1992} constructed Fr\'echet--Urysohn topological groups whose squares have uncountable tightness. In $\ZFC$, Todor\v{c}evi\'c~\cite{Todorcevic1993} built regular non-compact spaces whose tightness jumps on squaring, and Hru\v{s}\'ak and Ramos-Garc\'ia~\cite{HR2014} proved that it is consistent with $\ZFC$ that every \emph{countable} Fr\'echet--Urysohn topological group is metrizable---showing that any $\ZFC$ counterexample for Fr\'echet--Urysohn groups must be uncountable.
+
+Two anchor articles settle the $\ZFC$ product problems for uncountable topological groups in two complementary regimes: strong convergence (Fr\'echet--Urysohn $\alpha_1$) and strong compactness ($\omega$-boundedness).
+
+\begin{theorem}[Fr\'echet--Urysohn $\alpha_1$ group with non-tight square, \TbeJ{00017}]\label{thm:fu-square}
+There exists in $\ZFC$ a zero-dimensional abelian Hausdorff Fr\'echet--Urysohn $\alpha_1$ topological group $G$ of exponent~$2$ whose square $G \times G$ fails to have countable $o$-tightness, and consequently has uncountable tightness and is not Fr\'echet--Urysohn.
+\end{theorem}
+
+\Cref{thm:fu-square} resolves in $\ZFC$ Shakhmatov's Questions~6.7(ii) and~6.14~\cite{Shakhmatov2002} (\TbeOp{0473}, \TbeOp{0893}) and the question of Arhangel'skii, Nyikos, Hru\v{s}\'ak, and Shibakov~\cite{AT2008,HS2023} (\TbeOp{0240}). The underlying group is the direct sum $\bigoplus_{\alpha < \omega_1} (\Ftwo)^2$ equipped with a linear group topology built from a degree function $d : \omega_1 \to \N$ and a $3$-coloring $c : \omega_1 \times \omega_1 \to (\Ftwo)^2 \setminus \{(0,0)\}$ combining Moore's simultaneous block oscillation function~\cite{Moore2006} (rooted in Todor\v{c}evi\'c's walks on ordinals~\cite{Todorcevic1987}) with uniform Kronecker approximation on the circle (cf.\ Shani~\cite{Shani2016}). Two structural properties of $c$ balance each other: row-constancy on high finite blocks permits a $\Delta$-system petal-separation proof of countable tightness, while the existence of only countably many distinct column restrictions below each $\gamma < \omega_1$ yields a countable relative neighbourhood basis for every countable subset of $G$---simultaneously establishing the Fr\'echet--Urysohn and $\alpha_1$ properties. In $G \times G$, however, the two coordinates of the $3$-coloring interact to produce a family of basic open rectangles witnessing the failure of countable $o$-tightness.
+
+In the orthogonal direction, Shakhmatov's Problem~L8 (\TbeOp{0677}) and Arhangel'skii's Open Problem~24 (\TbeOp{2104}) in~\cite{Pearl2003} asked whether \emph{countable compactness} restores Malykhin's product law $t(X \times X) = t(X)$ for Tychonoff spaces or topological groups. Article~\TbeJ{00046} answers both in the negative in $\ZFC$ with an $\omega$-bounded Boolean group.
+
+\begin{theorem}[$\omega$-bounded group with tightness jump on squaring, \TbeJ{00046}]\label{thm:cc-tightness-square}
+There exists in $\ZFC$ an $\omega$-bounded, zero-dimensional, Hausdorff Boolean topological group $G \subseteq (\Ftwo)^{\cont^{+++}}$ such that
+\[
+  t(G) \;\le\; \hd(G) \;\le\; \cont^{++} \;<\; \cont^{+++} \;=\; t(G \times G).
+\]
+\end{theorem}
+
+Here the combinatorial input is a Shelah-style pattern matrix $c : \lambda \times \lambda \to [0,1]$ on $\lambda = \cont^{+++}$ (established in \TbeJ{00027} from Shelah's ordinal-walk colorings~\cite{Shelah1997}), decoded above the diagonal into the three nonzero bit pairs of $(\Ftwo)^2$. Defining $G$ as the union of evaluations of countably-supported additive functionals on $((\Ftwo)^2)^\lambda$ decomposes $G$ into compact pieces $K(S)$ indexed by countable subsets $S \subseteq \lambda$, giving $\omega$-boundedness automatically. A characteristic-two column-replacement lemma then matches earlier points to later points on countable test sets via the pattern matrix, ruling out left-separated sequences of length $\lambda$ and forcing $t(G) \le \hd(G) \le \cont^{++}$. Meanwhile, paired row evaluations accumulate at $(0,0)$ in $G \times G$ while every subfamily of size at most $\cont^{++}$ is separated from $(0,0)$ at a single coordinate above its indices, giving $t(G \times G) = \cont^{+++}$.
+
+Notice the exact gap left between \cref{thm:fu-square,thm:cc-tightness-square}: \cref{thm:fu-square} has countable tightness (even Fr\'echet--Urysohn $\alpha_1$) but is not countably compact, whereas \cref{thm:cc-tightness-square} is $\omega$-bounded (hence countably compact) but only separates $\cont^{++}$ from $\cont^{+++}$. Combining countable compactness with countable tightness remains open (\TbeOp{11239} in \cref{sec:open-problems}).
+
+\section{Homogeneity, Countable Compactness, and Group vs.\ Non-Group Products}
+
+While \cref{thm:cc-tightness-square} shows that countable compactness does not preserve tightness in squares of topological groups, it is a classical question how countable compactness and pseudocompactness themselves behave under products. For arbitrary spaces, Nov\'ak~\cite{Novak1953} and Terasaka~\cite{Terasaka1952} showed in $\ZFC$ that two countably compact Tychonoff spaces (and even a single countably compact Tychonoff space, via Nov\'ak's construction) can have a non-pseudocompact product. For topological groups, however, the Comfort--Ross theorem~\cite{ComfortRoss1966} proves in $\ZFC$ that \emph{every} product of pseudocompact topological groups is pseudocompact. (For \emph{countable compactness} of products of topological groups, counterexamples are known under Martin's Axiom and $\mathsf{MA}_{\mathrm{countable}}$ by van Douwen~\cite{vanDouwen1980} and Hart and van Mill~\cite{HartVanMill1991}, while a $\ZFC$ counterexample remains open.)
+
+Comfort~\cite{Comfort1990} asked whether the Comfort--Ross phenomenon extends from topological groups to \emph{homogeneous} spaces (Questions~1B.3, 1B.4(b), and~1B.6; \TbeOp{0897}, \TbeOp{0781}, and \TbeOp{3985}; cf.\ Comfort and van Mill~\cite{ComfortVanMill1985}). Article~\TbeJ{00034} answers all three questions in $\ZFC$ by establishing a general homogeneous retract theorem.
+
+\begin{theorem}[Homogeneous retracts and squares, \TbeJ{00034}]\label{thm:homog-retract}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Every nonempty countably compact Tychonoff space $Y$ is a continuous retract of a countably compact homogeneous Tychonoff space $X$.
+  \item Consequently, there exists in $\ZFC$ a countably compact (hence pseudocompact) homogeneous Tychonoff space $X$ whose square $X \times X$ is not pseudocompact (and hence not countably compact).
+\end{enumerate}
+\end{theorem}
+
+The proof of~(i) constructs, by transfinite recursion along $\omega_1$, a labelling $f : F \to Y$ of a free group $F$ whose left-translation orbit $X = \{x \mapsto f(gx) : g \in F\} \subseteq Y^F$ is homogeneous under shifts and retracts onto $Y$ via evaluation at the identity. Maintaining a pairwise finite-avoidance condition across columns of the Cayley table allows countable compactness of $Y$ to supply a simultaneous free-ultrafilter limit for every sequence of rows, which is adjoined as a new free generator at the next countable ordinal stage. Applying~(i) to Nov\'ak's countably compact Tychonoff space $Y$ whose square is not pseudocompact yields~(ii), because pseudocompactness is preserved by continuous surjections and hence by retractions onto $Y \times Y$. Together with Comfort--Ross~\cite{ComfortRoss1966}, \cref{thm:homog-retract} draws a sharp line in $\ZFC$: homogeneity alone never forces pseudocompactness of squares, so the space $X$ of~(ii) admits no compatible topological group structure.
+
+\section{Embeddings into Sequential, Fr\'echet--Urysohn, and Lindel\"of Groups}
+
+A complementary line of inquiry asks which topological spaces embed as subspaces of topological groups with prescribed convergence or covering properties, and when two topological groups with a covering property can be simultaneously embedded as subgroups of a larger group with the same property.
+
+\subsection{First-countable spaces and convergence groups}
+Every first-countable space is Fr\'echet--Urysohn and sequential, and every Tychonoff space embeds into a topological group (for instance, its free topological group). Yet free topological groups over non-discrete spaces typically fail to be sequential or Fr\'echet--Urysohn. Two natural questions therefore arose: Hru\v{s}\'ak and Shibakov~\cite[Question~20(c)]{HS2023} (\TbeOp{0891}) asked whether there exists in $\ZFC$ a first-countable (regular, or normal) space that does not embed into any sequential Hausdorff topological group, and Arhangel'skii and Tkachenko~\cite[Open Problem~4.7.1]{AT2008} (\TbeOp{0857}) asked whether every first-countable Tychonoff space embeds into a Fr\'echet--Urysohn Hausdorff topological group. Article~\TbeJ{00042} provides two $\ZFC$ obstructions.
+
+\begin{theorem}[Embedding obstructions, \TbeJ{00042}]\label{thm:embed-obs}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item There exists in $\ZFC$ a first-countable, separable, regular $T_1$ space (the deleted rational Bernstein--Niemytzki corkscrew) that is not completely regular, and therefore embeds into no topological group (in particular, into no sequential Hausdorff topological group).
+  \item For every infinite maximal almost-disjoint family $\mathcal{A}$ on $\N$, the Mr\'owka--Isbell space $\Psi(\mathcal{A})$ is first-countable, locally compact, and zero-dimensional (hence Tychonoff), yet does not embed into any Hausdorff Fr\'echet--Urysohn topological group.
+\end{enumerate}
+\end{theorem}
+
+Part~(i) settles the regular $T_1$ formulation of Hru\v{s}\'ak and Shibakov's Question~20(c) as printed, using a corkscrew construction in the tradition of Jones~\cite{Jones1958}, Mysior~\cite{Mysior1981}, and Hart~\cite{Hart2025}. Because the obstruction is purely the failure of complete regularity, it immediately highlights the genuine Tychonoff and normal variants (\TbeOp{11240} and \TbeOp{11241}) as open. Part~(ii) rules out embeddings of $\Psi(\mathcal{A})$ (Mr\'owka~\cite{Mrowka1954}; Gillman and Jerison~\cite{GJ1960}) into any Hausdorff Fr\'echet--Urysohn group by adapting Nyikos's diagonal proof~\cite{Nyikos1981} that every Fr\'echet--Urysohn group has property $\alpha_4$: the countable sheaf of sequences along the almost-disjoint family forces an accumulation point that contradicts the closed discreteness of the attached points of $\Psi(\mathcal{A})$. Because $\Psi(\mathcal{A})$ is locally compact but not compact, the compact case of Open Problem~4.7.1 (\TbeOp{0656}) remains open.
+
+\subsection{Amalgamating Lindel\"of topological groups}
+For Lindel\"of topological groups, products can fail to be Lindel\"of even in $\ZFC$, and Arhangel'skii and Tkachenko~\cite[Open Problems~5.1.5--5.1.7]{AT2008} (\TbeOp{0658}, \TbeOp{0860}, \TbeOp{1926}, and \TbeOp{2347}; cf.\ Tkachenko~\cite{Tkachenko2019} and Reznichenko~\cite{Reznichenko2024}) asked whether any two (or countably many) Lindel\"of Hausdorff topological groups can be embedded as topological subgroups (or closed subgroups) of a single Lindel\"of topological group. Article~\TbeJ{00043} answers all of these questions in the negative in $\ZFC$.
+
+\begin{theorem}[No common Lindel\"of overgroup, \TbeJ{00043}]\label{thm:lindelof-pair}
+There exist in $\ZFC$ two abelian Lindel\"of Hausdorff topological groups $G_1$ and $G_2$ such that no Lindel\"of topological group $G$ (even without assuming Hausdorffness or commutativity) contains both $G_1$ and $G_2$ as topological subgroups.
+\end{theorem}
+
+The construction builds an uncountable subset $B$ of the Cantor space $C = \{0,1\}^\N$ by a transfinite recursion of length $\cont$ (following Lawrence~\cite{Lawrence1992} and Okunev~\cite{Okunev1996}) so that every finite power of the space $X_B$---obtained from $C$ by isolating all points of $B$---is Lindel\"of. Letting $Y = B$ with its usual second-countable subspace topology, both $X_B$ and $Y$ have Lindel\"of finite powers, so their point-evaluation subgroups $G_1 = E(X_B) \subseteq \R^{C(X_B, \R)}$ and $G_2 = E(Y) \subseteq \R^{C(Y, \R)}$ are abelian Lindel\"of Hausdorff topological groups. If both embedded into a common Lindel\"of group $G$, the cocountable filter on $B$ would yield an ultrafilter $\mathcal{F}$ along which $t \in B$ converges in $C$ to some $a \in C$ ($t \neq a$ eventually) while the product of the embedded evaluations converges in $G$. Whether $a \in B$ or $a \notin B$, one factor converges directly in $G$ and the group operations force the other factor to converge too; yet on the complementary space the reciprocal distance to $a$ defines a continuous real-valued function tending to $+\infty$ along $\mathcal{F}$, violating the Cauchy condition in $G$ without requiring either subgroup to be closed.
+
+\section{Recurring Proof Mechanisms}
+
+Viewing the six anchor articles side by side reveals four reusable methodological engines that account for their $\ZFC$ strength:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Ordinal colorings with asymmetric block control (\TbeJ{00017}, \TbeJ{00046}).}
+  Both $\ZFC$ non-productivity theorems encode a $3$-coloring into $(\Ftwo)^2 \setminus \{(0,0)\}$: \TbeJ{00017} uses Moore's simultaneous block oscillation on $\omega_1$ paired with Kronecker approximation, whereas \TbeJ{00046} uses a Shelah-style pattern matrix on $\cont^{+++}$. In each case, the single group $G$ sees only one linear combination at a time (tamed by $\Delta$-system petal separation or characteristic-two column replacement), while the square $G \times G$ exposes both coordinates simultaneously and breaks the upper bound on tightness.
+
+  \item \textbf{Evaluation groups and algebraic duals (\TbeJ{00017}, \TbeJ{00043}, \TbeJ{00046}).}
+  Realizing a topological group as a subgroup of $\R^{C(Z,\R)}$ or $(\Ftwo)^\lambda$ generated by point evaluations or countably-supported additive functionals cleanly separates algebraic structure from topology. In \TbeJ{00043}, Lindel\"ofness of all finite powers of $Z$ passes directly to the evaluation group $E(Z)$; in \TbeJ{00046}, restricting supports to countable sets decomposes $G$ into compact pieces $K(S)$ and gives $\omega$-boundedness for free.
+
+  \item \textbf{Transfinite recursions for shifts and selections (\TbeJ{00008}, \TbeJ{00034}, \TbeJ{00043}).}
+  Where an explicit finite formula is unavailable, transfinite recursion constructs either the ambient space or the embedded subspace: continuous selections along a well-ordering of metrizable quotients build the dense Fr\'echet--Urysohn subspace of a compact group (\TbeJ{00008}), an $\omega_1$-recursion adjoining free-group generators builds the homogeneous countably compact envelope (\TbeJ{00034}), and a $\cont$-recursion on the Cantor set builds the Okunev--Lawrence subset $B$ (\TbeJ{00043}).
+
+  \item \textbf{Filter, Cauchy, and diagonal convergence obstructions (\TbeJ{00008}, \TbeJ{00042}, \TbeJ{00043}).}
+  The negative theorems all exploit the uniformity of a topological group: commutator pigeonhole forces uncountable tightness in dense subgroups of $2$-step nilpotent compact groups (\TbeJ{00008}), Nyikos's $\alpha_4$ diagonal argument turns a countable sheaf of sequences into a limit point contradicting closed discreteness in $\Psi(\mathcal{A})$ (\TbeJ{00042}), and group multiplication in a putative common Lindel\"of overgroup converts a cocountable-filter convergence into a Cauchy contradiction against an unbounded continuous function (\TbeJ{00043}).
+\end{enumerate}
+
+\section{Surviving Open Problems}\label{sec:open-problems}
+
+The six anchor articles settle twenty-three problems in $\ZFC$, but they also sharpen the boundary of what current techniques can reach. We organize nine surviving open problems into three natural clusters, noting for each what is known and what obstruction keeps present methods from resolving it.
+
+\subsection{Tightness, convergence, and products}
+
+\begin{openproblem}[Shakhmatov~\cite{Pearl2003}, Problem~L8; \TbeOp{11239}]
+If $G$ is a countably compact Hausdorff topological group with countable tightness ($t(G) \le \aleph_0$), must $G \times G$ also have countable tightness?
+\end{openproblem}
+
+This is the countable-tightness half of Shakhmatov's Problem~L8 left open by \cref{thm:cc-tightness-square} (\TbeJ{00046}). The Shelah-style pattern matrix in \TbeJ{00046} lives on $\cont^{+++} \times \cont^{+++}$ and only bounds $t(G)$ by $\cont^{++}$, whereas the $\omega_1$-coloring in \TbeJ{00017} achieves $t(G) = \aleph_0$ only in a non-countably-compact direct sum. Reconciling countable compactness with $t(G) = \aleph_0$ and $t(G \times G) > \aleph_0$ in $\ZFC$ requires a new mechanism that keeps countable sets inside compact (or countably compact) pieces while maintaining countable tightness.
+
+\begin{openproblem}[Hru\v{s}\'ak--Shibakov~\cite{HS2023}, Question~7; \TbeOp{0239}]
+Does there exist (even consistently) a countable non-Fr\'echet sequential Hausdorff topological group $G$ whose square $G \times G$ is not sequential?
+\end{openproblem}
+
+While \cref{thm:fu-square} (\TbeJ{00017}) produces an \emph{uncountable} Fr\'echet--Urysohn group with non-sequential square in $\ZFC$, the countable case is far more rigid: under the Invariant Ideal Axiom of Hru\v{s}\'ak and Shibakov~\cite{HS2023} (and in forcing models ruling out non-metrizable countable Fr\'echet--Urysohn groups~\cite{HR2014}), countable sequential groups exhibit strong structural dichotomies (such as being metrizable or $k_\omega$). Even a consistent example of a countable non-Fr\'echet sequential group whose square fails to be sequential remains open.
+
+\begin{openproblem}[Vaughan--Hru\v{s}\'ak~\cite{Pearl2007}, Ch.~29, Problem~6.1; \TbeOp{0271}]
+Is every product of sequentially compact Hausdorff topological groups countably compact?
+\end{openproblem}
+
+The general Scarborough--Stone problem~\cite{ScarboroughStone1966} asks whether every product of sequentially compact spaces is countably compact. For topological groups, consistent counterexamples exist under $\CH$ or Martin's Axiom (building on van Douwen~\cite{vanDouwen1980}, Hart and van Mill~\cite{HartVanMill1991}, and work of Tomita), while \cref{thm:homog-retract} (\TbeJ{00034}) only constructs a \emph{homogeneous} countably compact space with non-pseudocompact square. A $\ZFC$ counterexample within the class of sequentially compact (or even countably compact) topological groups remains elusive, in part because the Comfort--Ross theorem~\cite{ComfortRoss1966} prevents using non-pseudocompactness as a witness.
+
+\begin{openproblem}[Arhangel'skii--Tkachenko~\cite{AT2008}, Problem~4.2.1; \TbeOp{0312}]
+Does there exist in $\ZFC$ a hereditarily normal ($T_5$) countably compact non-compact Hausdorff topological group?
+\end{openproblem}
+
+Consistent examples are known under extra set-theoretic axioms, whereas standard $\ZFC$ countably compact non-compact groups (such as $\Sigma$-products in uncountable Cantor cubes or the $\omega$-bounded group of \TbeJ{00046}) fail to be hereditarily normal because they contain non-normal subspaces. Building a $\ZFC$ countably compact non-compact group that avoids every non-normal obstruction remains open.
+
+\subsection{Embeddings into sequential and Fr\'echet--Urysohn groups}
+
+\begin{openproblem}[Arhangel'skii--Tkachenko~\cite{AT2008}, Problem~4.7.1, compact case; \TbeOp{0656}]
+Can every first-countable compact Hausdorff space $X$ be topologically embedded into a Fr\'echet--Urysohn Hausdorff topological group?
+\end{openproblem}
+
+\Cref{thm:embed-obs}(ii) (\TbeJ{00042}) refutes the non-compact Tychonoff formulation of Open Problem~4.7.1 using Mr\'owka--Isbell spaces $\Psi(\mathcal{A})$, where the attached points form an infinite closed discrete set. In a \emph{compact} first-countable Hausdorff space, no infinite closed discrete set exists, so Nyikos's $\alpha_4$ diagonal argument no longer yields an immediate contradiction; deciding whether every first-countable compactum embeds into a Fr\'echet--Urysohn group remains open in $\ZFC$.
+
+\begin{openproblem}[Hru\v{s}\'ak--Shibakov~\cite{HS2023}, Question~20(c), Tychonoff case; \TbeOp{11240}]
+Does there exist in $\ZFC$ a first-countable Tychonoff space that does not embed into any sequential Hausdorff topological group?
+\end{openproblem}
+
+\begin{openproblem}[Hru\v{s}\'ak--Shibakov~\cite{HS2023}, Question~20(c), normal case; \TbeOp{11241}]
+Does there exist in $\ZFC$ a first-countable normal $T_1$ space that does not embed into any sequential Hausdorff topological group?
+\end{openproblem}
+
+Both \TbeOp{11240} and \TbeOp{11241} arise directly from \cref{thm:embed-obs}(i) of \TbeJ{00042}. Once complete regularity (or normality) is imposed, the group-theoretic Tychonoff obstruction disappears, and unlike Fr\'echet--Urysohn groups, sequential topological groups need not satisfy Nyikos's $\alpha_4$ property. Ruling out embeddings into \emph{every} sequential Hausdorff group in $\ZFC$ therefore requires a genuinely sequential invariant of topological groups that fails in some first-countable Tychonoff (or normal) space.
+
+\subsection{Structure of Lindel\"of topological groups}
+
+\begin{openproblem}[Arhangel'skii--Tkachenko~\cite{AT2008}, Problem~4.4.2; \TbeOp{0233}]
+Does every abelian group $G$ admit a Hausdorff topological group topology making $G$ Lindel\"of?
+\end{openproblem}
+
+Every abelian group admits a precompact Hausdorff group topology (via characters into the circle), and many large abelian groups admit Lindel\"of group topologies (for instance, $\sigma$-products or evaluation groups as in \TbeJ{00043}). Yet whether an \emph{arbitrary} abelian group---regardless of its cardinality and algebraic structure---can always be endowed with a Hausdorff Lindel\"of group topology remains open in $\ZFC$.
+
+\begin{openproblem}[Arhangel'skii--Tkachenko~\cite{AT2008}, Problem~5.4.2; \TbeOp{0313}]
+Does every Lindel\"of Hausdorff topological group of countable tightness have countable cellularity?
+\end{openproblem}
+
+Without countable tightness, Lindel\"of Hausdorff topological groups can have cellularity~$\cont$ (see Arhangel'skii and Tkachenko~\cite[Problem~5.4.E]{AT2008}). Conversely, compact groups and $\sigma$-compact groups always have countable cellularity, and \TbeJ{00043} shows how fragile Lindel\"ofness is under amalgamation of subgroups. Whether adding countable tightness to Lindel\"ofness suffices to force $\cel(G) \le \aleph_0$ in $\ZFC$ remains an intriguing test of how tightness constrains global covering and chain conditions in topological groups.
+
+\begin{thebibliography}{25}
+
+\bibitem{Arhangelskii1972}
+A.\ V.\ Arhangel'skii, \emph{The frequency spectrum of a topological space and the classification of spaces}, Dokl.\ Akad.\ Nauk SSSR \textbf{206} (1972), no.~2, 265--268 (Russian); English transl., Soviet Math.\ Dokl.\ \textbf{13} (1972), 1185--1189.
+
+\bibitem{Arhangelskii2002}
+A.\ V.\ Arhangel'skii, \emph{Topological invariants in algebraic environment}, in: M.\ Hu\v{s}ek and J.\ van Mill (eds.), \emph{Recent Progress in General Topology~II}, North-Holland / Elsevier, Amsterdam, 2002, pp.~1--57.
+
+\bibitem{AT2008}
+A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko, \emph{Topological Groups and Related Structures}, Atlantis Studies in Mathematics, vol.~1, Atlantis Press / World Scientific, Paris--Hackensack, 2008.
+
+\bibitem{Comfort1990}
+W.\ W.\ Comfort, \emph{Problems on topological groups and other homogeneous spaces}, in: J.\ van Mill and G.\ M.\ Reed (eds.), \emph{Open Problems in Topology}, North-Holland, Amsterdam, 1990, pp.~311--347.
+
+\bibitem{ComfortRoss1966}
+W.\ W.\ Comfort and K.\ A.\ Ross, \emph{Pseudocompactness and uniform continuity in topological groups}, Pacific J.\ Math.\ \textbf{16} (1966), no.~3, 483--496.
+
+\bibitem{ComfortVanMill1985}
+W.\ W.\ Comfort and J.\ van Mill, \emph{On the product of homogeneous spaces}, Topology Appl.\ \textbf{21} (1985), no.~3, 297--308.
+
+\bibitem{vanDouwen1980}
+E.\ K.\ van Douwen, \emph{The product of two countably compact topological groups}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{262} (1980), no.~2, 417--427.
+
+\bibitem{GJ1960}
+L.\ Gillman and M.\ Jerison, \emph{Rings of Continuous Functions}, The University Series in Higher Mathematics, D.\ Van Nostrand Co., Princeton, NJ, 1960.
+
+\bibitem{Hart2025}
+K.\ P.\ Hart, \emph{An infinite library}, preprint, 2025; \href{https://arxiv.org/abs/2508.13325}{arXiv:2508.13325}.
+
+\bibitem{HartVanMill1991}
+K.\ P.\ Hart and J.\ van Mill, \emph{A countably compact topological group $H$ such that $H \times H$ is not countably compact}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{323} (1991), no.~2, 811--821.
+
+\bibitem{HR2014}
+M.\ Hru\v{s}\'ak and U.\ A.\ Ramos-Garc\'ia, \emph{Malykhin's problem}, Adv.\ Math.\ \textbf{262} (2014), 193--212.
+
+\bibitem{HS2023}
+M.\ Hru\v{s}\'ak and A.\ Shibakov, \emph{Convergent sequences in groups and ideals}, Questions Answers Gen.\ Topology \textbf{41} (2023), no.~1, 29--46.
+
+\bibitem{Ivanovskii1958}
+L.\ N.\ Ivanovskii, \emph{On a conjecture of P.\ S.\ Aleksandrov} (Russian), Dokl.\ Akad.\ Nauk SSSR \textbf{123} (1958), no.~5, 785--786.
+
+\bibitem{Jones1958}
+F.\ B.\ Jones, \emph{Moore spaces and uniform spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{9} (1958), no.~3, 483--486.
+
+\bibitem{Kuzminov1959}
+V.\ I.\ Kuz'minov, \emph{On a conjecture of P.\ S.\ Aleksandrov in the theory of topological groups} (Russian), Dokl.\ Akad.\ Nauk SSSR \textbf{125} (1959), no.~4, 727--729.
+
+\bibitem{Lawrence1992}
+L.\ B.\ Lawrence, \emph{Lindel\"of spaces concentrated on Bernstein subsets of the real line}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{114} (1992), no.~1, 211--215.
+
+\bibitem{Malykhin1972}
+V.\ I.\ Malykhin, \emph{On tightness and the Suslin number in $\exp X$ and in a product of spaces}, Dokl.\ Akad.\ Nauk SSSR \textbf{203} (1972), no.~5, 1001--1003 (Russian); English transl., Soviet Math.\ Dokl.\ \textbf{13} (1972), 496--499.
+
+\bibitem{Malykhin1987}
+V.\ I.\ Malykhin, \emph{Nonpreservation of properties of topological groups on taking their square}, Sibirsk.\ Mat.\ Zh.\ \textbf{28} (1987), no.~4, 154--161 (Russian); English transl., Siberian Math.\ J.\ \textbf{28} (1987), 639--645.
+
+\bibitem{MS1992}
+V.\ I.\ Malykhin and D.\ B.\ Shakhmatov, \emph{Cartesian products of Fr\'echet topological groups and function spaces}, Acta Math.\ Hungar.\ \textbf{60} (1992), no.~3--4, 207--215.
+
+\bibitem{Michael1956}
+E.\ Michael, \emph{Continuous selections.~I}, Ann.\ of Math.\ (2) \textbf{63} (1956), no.~2, 361--382.
+
+\bibitem{Moore2006}
+J.\ T.\ Moore, \emph{A solution to the L space problem}, J.\ Amer.\ Math.\ Soc.\ \textbf{19} (2006), no.~3, 717--736.
+
+\bibitem{Mrowka1954}
+S.\ Mr\'owka, \emph{On completely regular spaces}, Fund.\ Math.\ \textbf{41} (1954), 105--106.
+
+\bibitem{Mysior1981}
+A.\ Mysior, \emph{A regular space which is not completely regular}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{81} (1981), no.~4, 652--653.
+
+\bibitem{Novak1953}
+J.\ Nov\'ak, \emph{On the Cartesian product of two compact spaces}, Fund.\ Math.\ \textbf{40} (1953), 106--112.
+
+\bibitem{Nyikos1981}
+P.\ J.\ Nyikos, \emph{Metrizability and the Fr\'echet--Urysohn property in topological groups}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{83} (1981), no.~4, 793--801.
+
+\bibitem{Okunev1996}
+O.\ Okunev, \emph{A remark on the tightness of products}, Comment.\ Math.\ Univ.\ Carolin.\ \textbf{37} (1996), no.~2, 397--399.
+
+\bibitem{Pearl2003}
+E.\ Pearl (ed.), \emph{Problems from Topology Proceedings}, Topology Atlas, 2003; \href{https://arxiv.org/abs/math/0312456}{\texttt{arXiv:math/0312456}}.
+
+\bibitem{Pearl2007}
+E.\ Pearl (ed.), \emph{Open Problems in Topology~II}, Elsevier, Amsterdam, 2007.
+
+\bibitem{Reznichenko2024}
+E.\ Reznichenko, \emph{The product of Lindel\"of groups and $\R$-factorizability}, Topology Appl.\ \textbf{345} (2024), 108837; \href{https://arxiv.org/abs/2303.06369}{arXiv:2303.06369}.
+
+\bibitem{ScarboroughStone1966}
+C.\ T.\ Scarborough and A.\ H.\ Stone, \emph{Products of nearly compact spaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{124} (1966), no.~1, 131--147.
+
+\bibitem{Shakhmatov2002}
+D.\ B.\ Shakhmatov, \emph{Convergence in the presence of algebraic structure}, in: M.\ Hu\v{s}ek and J.\ van Mill (eds.), \emph{Recent Progress in General Topology~II}, North-Holland, Amsterdam, 2002, pp.~463--484.
+
+\bibitem{Shani2016}
+A.\ Shani, \emph{On Moore's partition}, unpublished note, 2016.
+
+\bibitem{Shelah1997}
+S.\ Shelah, \emph{Colouring and non-productivity of $\aleph_2$-c.c.}, Ann.\ Pure Appl.\ Logic \textbf{84} (1997), no.~2, 153--174; \href{https://arxiv.org/abs/math/9609218}{arXiv:math/9609218}.
+
+\bibitem{Simon1980}
+P.\ Simon, \emph{A compact Fr\'echet space whose square is not Fr\'echet}, Comment.\ Math.\ Univ.\ Carolin.\ \textbf{21} (1980), no.~4, 749--753.
+
+\bibitem{Terasaka1952}
+H.\ Terasaka, \emph{On Cartesian product of compact spaces}, Osaka Math.\ J.\ \textbf{4} (1952), no.~1, 11--15.
+
+\bibitem{Tkachenko2019}
+M.\ Tkachenko, \emph{Report on solutions to open problems from the book ``Topological groups and related structures''}, Questions Answers Gen.\ Topology \textbf{37} (2019), no.~1, 47--64.
+
+\bibitem{Todorcevic1987}
+S.\ Todor\v{c}evi\'c, \emph{Partitioning pairs of countable ordinals}, Acta Math.\ \textbf{159} (1987), no.~3--4, 261--294.
+
+\bibitem{Todorcevic1993}
+S.\ Todor\v{c}evi\'c, \emph{Some applications of $S$ and $L$ combinatorics}, in: F.\ D.\ Tall (ed.), \emph{The Work of Mary Ellen Rudin}, Ann.\ New York Acad.\ Sci., vol.~705, New York Academy of Sciences, New York, 1993, pp.~130--167.
+
+\end{thebibliography}
+
+\end{document}

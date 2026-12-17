@@ -25,6 +25,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0659.not_at536TychonoffClosedImageOfGroup
   - TopologyByExample.OpenProblems.Solutions.TbeOp0659.not_at536RegularClosedImageOfGroup
   - TopologyByExample.OpenProblems.Solutions.TbeOp0659.not_at536HausdorffClosedImageOfGroup
+summary: >-
+  Proves in ZFC that the one-point compactification of any uncountable
+  discrete space is not a closed continuous image of any topological group,
+  refuting Open Problem 5.3.6 of Arhangel'skii and Tkachenko.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that the one-point compactification $D^*$ of any
   uncountable discrete space $D$ cannot be represented as the image of any

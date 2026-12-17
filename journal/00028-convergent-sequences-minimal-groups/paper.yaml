@@ -22,6 +22,11 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.MinimalSequence.op0242
   - TopologyByExample.OpenProblems.Solutions.MinimalSequence.op1576
   - TopologyByExample.OpenProblems.Solutions.MinimalSequence.bounded_kernel
+summary: >-
+  Proves in ZFC that every infinite precompact—and in particular every
+  infinite countably compact—minimal Hausdorff topological group contains a
+  nontrivial convergent sequence, settling questions of Dikranjan,
+  Shakhmatov, and Megrelishvili.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that every infinite precompact minimal Hausdorff
   topological group—that is, every infinite minimal Hausdorff topological group

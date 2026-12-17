@@ -23,6 +23,10 @@ lean_declarations:
   - TopologyByExample.BranchGame.select_play
   - TopologyByExample.BranchGame.no_open
   - TopologyByExample.BranchGame.no_point
+summary: >-
+  Constructs in ZFC a countable Hausdorff space in which the Berner–Juhász
+  point-picking game $G_\omega^P(X)$ is undetermined, answering Juhász's
+  Problem Y1.
 abstract: >-
   We construct in $\mathsf{ZFC}$ a countable Hausdorff space $X$ in which
   neither player has a winning strategy in the Berner–Juhász open-point

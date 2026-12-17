@@ -33,6 +33,12 @@ lean_declarations:
   - TopologyByExample.Sapirovskii.exists_isDyadicSystem_of_le_topPiCharacterAt
   - TopologyByExample.Sapirovskii.exists_isEmbedding_betaNatRemainder_or_topPiCharacterAt_le_aleph0
   - TopologyByExample.Sapirovskii.le_topPiCharacterAt_cantorCube
+summary: >-
+  Proves in ZFC that the dichotomy asserting every infinite compact
+  Hausdorff space has a point of countable $\pi$-character or contains
+  $\beta\mathbb{N} \setminus \mathbb{N}$ is equivalent to $\mathsf{CH}$,
+  settling Nyikos's Classic Problem I, Related Problem (2) and Smirnov's
+  Problem B3.
 abstract: >-
   We give a complete, self-contained proof in $\mathsf{ZFC}$ that the dichotomy
   asserting that every infinite (equivalently, every nonempty) compact Hausdorff

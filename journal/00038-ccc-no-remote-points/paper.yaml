@@ -26,6 +26,9 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0382.not_remote_of_open_ccc
   - TopologyByExample.OpenProblems.Solutions.TbeOp0382.dow_conditional_iff_not_ch
   - TopologyByExample.OpenProblems.Solutions.TbeOp0985.independent
+summary: >-
+  Constructs in ZFC a ccc non-pseudocompact Tychonoff space with no remote
+  points, answering questions of van Douwen, Dow, and Porter–Woods.
 abstract: >-
   We construct in $\mathsf{ZFC}$ a nonempty compact Hausdorff space $K$ such that
   the countable disjoint union $X = \mathbb{N} \times K$ (with $\mathbb{N}$

@@ -26,6 +26,9 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0587.not_isOpenFunctor
   - TopologyByExample.OpenProblems.Solutions.TbeOp0587.isOpenMap_act_unit
   - TopologyByExample.OpenProblems.Solutions.TbeOp0587.not_isOpenBicommutativeFunctor
+summary: >-
+  Constructs in ZFC a normal bicommutative endofunctor on compact Hausdorff
+  spaces that is not open, answering Shchepin's problem in the negative.
 abstract: >-
   For every finite nonempty label set $D$, we define a covariant endofunctor
   $F_D$ on the category of compact Hausdorff spaces by assigning to each compact

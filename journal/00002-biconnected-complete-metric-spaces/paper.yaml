@@ -28,6 +28,11 @@ lean_declarations:
   - TopologyByExample.Conj5Complete.isTotallyDisconnected_of_isSeparable
   - TopologyByExample.PolishBiconnectedVL.Space.biconnectedSpace
   - TopologyByExample.PolishBiconnectedVL.Space.not_hasDispersionPoint
+summary: >-
+  Proves in ZFC that every Polish biconnected space has a countable
+  dispersion set, and constructs dispersion-free completely metrizable
+  (under $\mathsf{CH}$) and Polish (under $V = L$) biconnected spaces
+  addressing Lipham's question.
 abstract: >-
   We study the existence of completely metrizable and Polish biconnected spaces
   without a dispersion point, addressing questions of D. S. Lipham (2016, 2018).

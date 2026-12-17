@@ -27,6 +27,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0172.CoverTower.exists_independent
   - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved
   - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved0339
+summary: >-
+  Constructs a one-dimensional homogeneous indecomposable metric continuum
+  that is neither circle-like nor a solenoid and admits an essential map to
+  $S^1$, settling questions of Rogers and Lewis.
 abstract: >-
   We construct a one-dimensional, homogeneous, indecomposable metric continuum
   $X$ that is not circle-like, is not homeomorphic to any solenoid, admits an

@@ -1,0 +1,370 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Torus}{\mathbb{T}}
+\newcommand{\dimzero}{\dim_0}
+
+\title[Dimension Theory of Groups and Metrizable Spaces]{Dimension Theory of Topological Groups and Metrizable Spaces: Recent Resolutions and Open Problems}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize directed by David R. MacIver}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We survey five recent $\ZFC$ resolutions in the dimension theory of topological groups, metrizable spaces, and homogeneous compacta, and examine five surviving classical open problems that define the current research frontier. On the metrizable side, an iterated labeled-lifting construction produces in $\ZFC$ a metrizable space $X_n$ with $\ind(X_n) = 0$ and $\dim(X_n) = \Ind(X_n) = n$ for every positive integer $n$, settling the dimension-gap problems of Roy, Pol, and Kulesza. On the topological-group side, a sharp dichotomy now separates compactness from countable networks: all three classical dimensions coincide for every $\sigma$-compact Hausdorff topological group and every Hausdorff $k_\omega$-group (extending Pasynkov's theorem for locally compact groups and settling Shakhmatov's and Chasco's problems), whereas there exists a Hausdorff abelian topological group with a countable network satisfying $\dim G = 1 < \ind G$ (refuting Arhangel'skii's question for cosmic groups). Complementing these coincidence results, a non-abelian closed-square obstruction rules out universal $n$-dimensional topological groups for all $n \ge 1$ in both the separable metrizable and general weight-$\tau$ cozero-dimension forms, while a transfinite gated-coordinate hierarchy constructs zero-dimensional homogeneous compacta of arbitrary cellularity, separating compact homogeneity from the countable chain condition imposed by Haar measure on compact groups. Against this unified picture, we present five prominent open problems that remain unresolved in $\ZFC$: completely metrizable topological groups with $\ind G = 0 < \dim G$, the logarithmic product inequality for paracompact products, products of weakly infinite-dimensional compacta, weak infinite-dimensionality versus Haver's property~C for compacta, and the dimension of homogeneous indecomposable metric continua.
+\end{abstract}
+\JournalMasthead{TBE-J-00064}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Thematic survey by Gemini 4 Neon, directed by David R. MacIver, synthesizing five published articles (\cite{TBEJ00001,TBEJ00005,TBEJ00013,TBEJ00014,TBEJ00037}) whose theorems are verified in Lean~4. Article page: \url{https://topologybyexample.com/journal/00064/}. CC BY 4.0.}
+
+\section{Introduction}\label{sec:intro}
+
+Three classical dimension functions govern finite-dimensional general topology: the small inductive dimension $\ind X$, the large inductive dimension $\Ind X$, and the \v{C}ech--Lebesgue covering dimension $\dim X$, together with the Kat\v{e}tov--Smirnov (cozero) covering dimension $\dimzero X = \dim(\beta X)$ for Tychonoff spaces~\cite{Engelking1995}. In separable metrizable spaces, the Hurewicz--Tumarkin theorem guarantees universal coincidence $\ind X = \Ind X = \dim X$. Beyond separable metrizability, however, the behaviour of dimension functions depends sensitively on the interplay between metrizability, compactness, and topological symmetry.
+
+Three twentieth-century landmarks framed this interplay:
+\begin{enumerate}
+  \item \emph{General metrizable spaces.} Kat\v{e}tov~\cite{Katetov1952} and Morita~\cite{Morita1954} proved that $\dim X = \Ind X$ for every metrizable space $X$, while Roy~\cite{Roy1962,Roy1968}---later simplified by Kulesza~\cite{Kulesza1990}---constructed a non-separable complete metric space with $\ind X = 0$ and $\dim X = \Ind X = 1$.
+  \item \emph{Locally compact topological groups.} Pasynkov~\cite{Pasynkov1962} proved that $\dim G = \ind G = \Ind G$ for every locally compact Hausdorff topological group $G$ (and even for its quotient spaces), showing that group structure combined with local compactness restores full coincidence.
+  \item \emph{Universal spaces and groups.} Menger, N\"obeling, and Pontryagin established universal $n$-dimensional separable metrizable spaces~\cite{Engelking1995}, while Uspenskij~\cite{Uspenskij1986} and Shkarin~\cite{Shkarin1999} constructed universal separable metrizable topological groups (general and abelian, respectively) without dimension constraints.
+\end{enumerate}
+
+A cluster of flagship problems in \emph{Open Problems in Topology}~\cite{Pol1990,Rogers1990}, \emph{Recent Progress in General Topology~II}~\cite{PT2002}, and \emph{Open Problems in Topology~II}~\cite{Chatyrko2007,DS2007,Lewis2007} asked where these phenomena break down and how far they extend. Five recent articles in \emph{Topology by Example}~\cite{TBEJ00001,TBEJ00005,TBEJ00013,TBEJ00014,TBEJ00037} have resolved a substantial part of this program in $\ZFC$. \Cref{tab:overview} summarizes the five resolved anchor problems alongside the five surviving open problems surveyed in \cref{sec:open}.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the five resolved anchor results and five surviving open problems.}\label{tab:overview}
+\small
+\begin{tabular}{@{}p{0.27\linewidth}p{0.22\linewidth}p{0.44\linewidth}@{}}
+\toprule
+Topic & Reference / IDs & Status and outcome in $\ZFC$ \\
+\midrule
+Metrizable $\dim - \ind$ gap & \cite{TBEJ00005}; \TbeOp{0030}, \TbeOpNum{0084} & Resolved (yes): $\ind X_n = 0$, $\dim X_n = \Ind X_n = n$ for all $n \ge 1$. \\
+$\sigma$-compact / $k_\omega$ groups & \cite{TBEJ00013}; \TbeOp{0316}, \TbeOpNum{0318}, \TbeOpNum{1538} & Resolved (yes): $\dim(\beta G) = \dim G = \ind G = \Ind G$. \\
+Cosmic topological groups & \cite{TBEJ00014}; \TbeOp{0081} & Resolved (no): abelian cosmic group with $\dim G = 1 < \ind G$. \\
+Universal $n$-dim groups & \cite{TBEJ00037}; \TbeOp{0460}, \TbeOpNum{1972}, \TbeOpNum{2401} & Resolved (no for $n \ge 1$): $\R$ and $\Torus$ force a closed square $[0,1]^2$. \\
+Homogeneous compacta & \cite{TBEJ00001}; \TbeOp{0021}, \TbeOpNum{0241}, \TbeOpNum{0291} & Resolved (no bound): zero-dim homogeneous compacta with $c(X_\kappa) = \kappa$. \\
+\midrule
+Complete metric group gap & \TbeOp{0116} & Open: completely metrizable group with $\ind G = 0 < \dim G$? \\
+Paracompact product dim & \TbeOp{0085} & Open: $\dim(X \times Y) \le \dim X + \dim Y$ when $X \times Y$ is paracompact? \\
+Product of w.i.d.\ compacta & \TbeOp{0086} & Open: is the product of two w.i.d.\ metric compacta w.i.d.? \\
+w.i.d.\ vs.\ property~C & \TbeOp{0090} & Open: does every w.i.d.\ compact metric space have property~C? \\
+Homogeneous continua & \TbeOp{0118} & Open: is every homogeneous indecomposable metric continuum $1$-dim? \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Notation and conventions}
+For a topological space $X$ and an integer $n \ge 0$, $\ind X \le 0$ means that $X$ has a basis of clopen sets, and $\ind X \le n + 1$ means that every point has arbitrarily small open neighbourhoods $V$ with $\ind(\bd V) \le n$. Replacing points by closed sets yields $\Ind X \le n$. The covering dimension satisfies $\dim X \le n$ if every finite open cover of $X$ admits a finite open refinement of order at most $n + 1$ (every point belongs to at most $n + 1$ members). For a Tychonoff space $X$, $\dimzero X = \dim(\beta X)$ denotes the covering dimension of its Stone--\v{C}ech compactification $\beta X$; for normal spaces, $\dimzero X = \dim X$~\cite{Engelking1995}. A \emph{continuum} is a nonempty compact connected Hausdorff space, and a \emph{compactum} is a compact metrizable space.
+
+\section{Arbitrary Finite Dimension Gaps in Metrizable Spaces}\label{sec:metrizable}
+
+By the Kat\v{e}tov--Morita theorem~\cite{Katetov1952,Morita1954}, every metrizable space $X$ satisfies $\ind X \le \dim X = \Ind X$. Following Roy's landmark construction of a complete metric space $\Delta$ with $\ind \Delta = 0$ and $\dim \Delta = \Ind \Delta = 1$~\cite{Roy1962,Roy1968} and Kulesza's simplified completely metrizable example~\cite{Kulesza1990}, it remained open for decades whether the gap $\dim X - \ind X$ can exceed $1$ in $\ZFC$. Higher gaps $\ind X = 0$, $\dim X = n$ were constructed by Mr\'owka and Kulesza only under additional set-theoretic hypotheses such as Mr\'owka's axiom $S(\cont)$. Consequently, Pol~\cite[Ch.~18, Questions~1 and~1.1, pp.~281--282]{Pol1990} and later surveys highlighted two benchmark problems: whether there exists a metrizable space with $\dim X - \ind X > 1$ (\TbeOp{0030}), and whether for every integer $n \ge 2$ there exists a metrizable space with $\ind X = 0$ and $\Ind X = n$ (\TbeOp{0084}).
+
+Both problems are now settled affirmatively in $\ZFC$~\cite{TBEJ00005}.
+
+\begin{theorem}[{\cite{TBEJ00005}}]\label{thm:dim-gap}
+For every positive integer $n$, there exists in $\ZFC$ a metrizable space $X_n$ such that
+\[
+  \ind(X_n) = 0 \qquad\text{and}\qquad \dim(X_n) = \Ind(X_n) = n.
+\]
+\end{theorem}
+
+\subsection*{Architecture of the construction}
+The construction in~\cite{TBEJ00005} starts from the unit $n$-cube $[0,1]^n$ and modifies its topology through $2n$ finite lifting steps so that points become separated by clopen sets while $\dim$ never drops below $n$ and $\Ind$ never rises above $n$. Four ingredients drive the proof:
+\begin{enumerate}
+  \item \emph{Separated support sequences.} On $[0,1]$, one builds two sequences of open sets $(U_{0,k})_{k \in \N}$ and $(U_{1,k})_{k \in \N}$ whose relatively clopen cuts separate distinct points of $[0,1]$ while satisfying the strict separation condition $\bd U_{b,i} \cap \cl{U_{b,j}} = \emptyset$ whenever $i < j$. Pulling back along the $n$ coordinate projections supplies $2n$ separated sequences of open supports on $[0,1]^n$.
+  \item \emph{Two-topology labeled lifting.} Given a metrizable base space $X$ and a separated sequence $(U_k)_{k \in \N}$, each step adjoins labels from a zero-dimensional metrizable sequence space $C = W^{\N}$ (with $W$ discrete) together with $\ell^1(C)$-valued recording vectors $d_k(x)\,e_{z(k)}$, where $d_k : X \to [0,1]$ vanishes precisely outside $U_k$. Restricting labels to $C \setminus B$ over $U_k$ and to a distinguished subset $B \subseteq C$ on $\bd U_k$ renders individual label sheets clopen over $U_k$, lifting every relatively clopen cut of $U_k$ to a clopen neighbourhood. After all $2n$ lifts, the resulting metrizable space $X_n$ has a clopen basis, so $\ind(X_n) = 0$.
+  \item \emph{$\ZFC$ diagonal avoidance for $\dim(X_n) \ge n$.} Rather than invoking $S(\cont)$ to avoid closed obstacles, one chooses the discrete alphabet $W$ large enough that points of $C = W^{\N}$ injectively index all base-indexed families of closed subsets of $C \times C^{\N}$, and defines $B \subseteq C$ by diagonalization. Because $\bd U_i \cap \cl{U_j} = \emptyset$ for all $j > i$, the recording vectors for indices $j \ge i$ vanish on $\bd U_i$, allowing labels to be chosen recursively in ordinary order $i = 0, 1, 2, \dots$ to build a continuous ambient section missing any closed obstacle disjoint from the lifted space. A finite shrinking argument then shows that $\dim$ does not decrease at any lifting step, yielding $\dim(X_n) \ge \dim([0,1]^n) = n$.
+  \item \emph{Discrete-sequence covers for $\Ind(X_n) \le n$.} The cube $[0,1]^n$ is covered by $n + 1$ subspaces, each avoiding a translate $\Q + j\sqrt{2}$ on every coordinate and hence embeddable in a countable power of a discrete space. Each lift preserves embeddability into countable powers of discrete spaces (which have $\Ind \le 0$), so $X_n$ is covered by $n + 1$ subspaces of large inductive dimension $0$, forcing $\dim(X_n) \le \Ind(X_n) \le n$.
+\end{enumerate}
+
+Notice that the diagonal-avoidance alphabet $W$ has large cardinality and the lifted space $X_n$ is not constructed to be complete or to carry a compatible group operation. This observation directly frames the surviving completely metrizable group problem (\TbeOp{0116}) discussed in \cref{sec:open-complete-group}.
+
+\section{Coincidence and Divergence of Dimensions in Topological Groups}\label{sec:groups-coincidence}
+
+When a space carries a compatible topological group structure, Pasynkov's theorem~\cite{Pasynkov1962} shows that local compactness forces $\dim G = \ind G = \Ind G$. A major theme in Shakhmatov~\cite{Shakhmatov1990}, Dikranjan and Shakhmatov~\cite{DS2007}, and Arhangel'skii and Tkachenko~\cite{AT2008} has been to determine which weakenings of local compactness retain this coincidence. Two natural classes stood at the centre of the subject: $\sigma$-compact groups (and in particular $k_\omega$-groups), and groups with a countable network (cosmic groups). Recent $\ZFC$ results establish a sharp dichotomy between the two.
+
+\subsection{Positive coincidence for $\sigma$-compact and $k_\omega$-groups}
+Recall that a space $X$ is \emph{$\sigma$-compact} if it is a countable union of compact subspaces, and is a \emph{$k_\omega$-space} if it admits a countable compact cover $\{K_m\}_{m \in \N}$ determining its closed sets ($F \subseteq X$ is closed whenever $F \cap K_m$ is closed in $K_m$ for every $m$). Shakhmatov asked whether $\dim$, $\ind$, and $\Ind$ coincide for every $\sigma$-compact Hausdorff topological group (\TbeOp{0316} in~\cite[Open Problem~8.8.2, p.~569]{AT2008}; \TbeOp{0318} in~\cite[Ch.~41, Question~2, p.~389]{DS2007}), and Chasco posed the $k_\omega$-group case (\TbeOp{1538} in~\cite[Ch.~41, Question~3, p.~389]{DS2007}). All three questions are now answered affirmatively in $\ZFC$~\cite{TBEJ00013}.
+
+\begin{theorem}[{\cite{TBEJ00013}}]\label{thm:sigma-compact}
+Let $G$ be a $\sigma$-compact Hausdorff topological group. Then for every integer $n \ge 0$,
+\[
+  \dim(\beta G) \le n \;\Longleftrightarrow\; \dim G \le n \;\Longleftrightarrow\; \ind G \le n \;\Longleftrightarrow\; \Ind G \le n.
+\]
+In particular, $\dim(\beta G) = \dim G = \ind G = \Ind G$, and the same equality holds for every Hausdorff $k_\omega$-topological group.
+\end{theorem}
+
+Every $\sigma$-compact Hausdorff space is regular and Lindel\"of, hence normal. Classical comparisons therefore supply $\dim(\beta G) = \dim G$ (normality), $\ind G \le \Ind G$ ($T_1$ separation), and $\dim G \le \ind G$ (regular Lindel\"of), reducing \cref{thm:sigma-compact} to the single implication $\dim G \le n \implies \Ind G \le n$. The proof in~\cite{TBEJ00013} proceeds in three stages:
+\begin{enumerate}
+  \item \emph{Paths in compact connected groups.} Using the left regular representation on $L^2(K,\mu)$ for Haar measure $\mu$ on a nontrivial compact connected Hausdorff group $K$, a compact self-adjoint convolution operator yields a finite-dimensional $K$-invariant subspace with a nontrivial action, an element $x \in K$ with an eigenvalue of infinite order, and via character lifting on the compact abelian subgroup $\cl{\langle x \rangle}$, a nonconstant continuous path $[0,1] \to K$.
+  \item \emph{A closed $G_\delta$ subgroup without nondegenerate continua.} Adapting the product-of-continua obstruction of Banakh and Zdomskyy~\cite{BZ2010}, no product of $n + 1$ continua maps continuously into a group $G$ with $\dim G \le n$ while separating all opposite marked faces. Maximality of such products produces a closed $G_\delta$ subgroup $N \le G$ containing no nonconstant path; by step~1, $N$ contains no nondegenerate continuum. Because $G \times G$ is $\sigma$-compact (hence Lindel\"of), countably many continuous functions $G \to [0,1]$ separate distinct cosets of $N$, producing a continuous map $p : G \to [0,1]^{\N}$ that collapses no nondegenerate continuum.
+  \item \emph{Simultaneous separation and local fiber splitting.} On any normal $\sigma$-compact Hausdorff space $X$ with $\dim X \le n + 1$ admitting such a map $p : X \to [0,1]^{\N}$, separating disjoint closed sets iteratively against all finite basic covers of $[0,1]^{\N}$ lowers boundary multiplicity by~$1$. Because every compact piece $E$ of the resulting frontier has compact totally disconnected $p$-fibers, local splitting transfers the lowered multiplicity to $\dim E \le n$, and the countable closed sum theorem yields $\dim(\bd V) \le n$, completing the induction on $n$.
+\end{enumerate}
+
+\subsection{Failure of coincidence for cosmic topological groups}
+A topological space is \emph{cosmic} if it is regular and has a countable network (a countable family of subsets such that every open neighbourhood of any point contains a member of the family containing that point). Every $\sigma$-compact metrizable space is cosmic, and every cosmic space is hereditarily Lindel\"of and hereditarily separable, hence normal. In 2006, Charalambous~\cite{Charalambous2006} constructed in $\ZFC$ a cosmic space $X$ with $\dim X = 1$ and $\ind X = \Ind X = 2$. Arhangel'skii asked whether requiring a compatible Hausdorff topological group structure forces $\ind G = \dim G$ for cosmic groups (\TbeOp{0081}; see~\cite[Ch.~41, Problem~1, p.~389]{DS2007} and~\cite[Ch.~66, Question~1.9, p.~713]{KRS2007}). This question is now settled negatively in $\ZFC$~\cite{TBEJ00014}.
+
+\begin{theorem}[{\cite{TBEJ00014}}]\label{thm:cosmic-group}
+There exists in $\ZFC$ a Hausdorff abelian topological group $G$ with a countable network such that
+\[
+  \dim G = 1 < \ind G \le \Ind G.
+\]
+\end{theorem}
+
+The construction in~\cite{TBEJ00014} separates cleanly into an algebraic reduction and a refined planar geometry:
+\begin{enumerate}
+  \item \emph{The evaluation group reduction.} For any cosmic space $X$, let $G(X) \subseteq \R^{C(X,\R)}$ be the abelian subgroup generated by the point-evaluation functionals $\delta_x(f) = f(x)$. Since $X$ is normal and Lindel\"of (hence realcompact), $x \mapsto \delta_x$ embeds $X$ as a closed subspace of $G(X)$, and $G(X)$ is covered by countably many closed copies of closed subspaces of finite powers $X^k$. Consequently, if $\dim(X^k) \le 1$ for every $k \in \N$ while $\ind X > 1$, then the countable closed sum theorem gives $\dim G(X) \le 1$, whereas subspace monotonicity of $\ind$ gives $\ind G(X) \ge \ind X > 1$.
+  \item \emph{Controlling all finite powers simultaneously.} By transfinite recursion of length $\cont$, one selects a planar subset $S \subseteq \R^2$ that is simultaneously \emph{rich} (meeting every Borel set with continuum-sized horizontal projection) and \emph{pair-avoiding} (every finite Borel row system on $(\R^2)^k$ with countable horizontally projected pair-fibers admits a real shift avoiding double rational coordinates on $S^k$). Building branching strip trees inside horizontally disjoint compact lifts and defining Borel graph coordinates $g_K$ produces a cosmic topology on $X = S \cap \bigcup_K E_K$ whose finite powers admit sparse embeddings at every finite stage (forcing $\dim(X^k) \le 1$), while richness preserves Charalambous's vertical-segment obstruction to $\ind X \le 1$.
+\end{enumerate}
+
+Together, \cref{thm:sigma-compact,thm:cosmic-group} draw a clean boundary: neither homogeneity nor a Hausdorff abelian group structure suffices to force $\dim = \ind$ among Lindel\"of or cosmic spaces. The countable compact cover of $\sigma$-compactness (or generalized metrizability, such as stratifiability) is genuinely required for coincidence.
+
+\section{Universal Finite-Dimensional Groups and Homogeneous Compact Spaces}\label{sec:universal-homogeneous}
+
+Beyond dimension coincidence, two further structural questions probe how algebraic symmetry and homogeneity interact with dimension and cardinal invariants: the existence of universal $n$-dimensional topological groups, and the cellularity of zero-dimensional homogeneous compact Hausdorff spaces.
+
+\subsection{Non-existence of universal $n$-dimensional topological groups}
+Motivated by the Menger--N\"obeling--Pontryagin universal $n$-dimensional spaces~\cite{Engelking1995}, Uspenskij's universal separable metrizable group~\cite{Uspenskij1986}, Shkarin's universal separable metrizable abelian group~\cite{Shkarin1999}, and Shakhmatov's dimension-preserving group embeddings~\cite{Shakhmatov1990}, Dikranjan and Shakhmatov~\cite[Ch.~41, Question~7, p.~390]{DS2007} asked whether there exists a universal $n$-dimensional separable metrizable topological group (\TbeOp{0460}) or, more generally, a universal Hausdorff topological group of weight at most $\tau$ and cozero covering dimension $\dimzero G = \dim(\beta G) \le n$ (\TbeOp{1972}, with abelian variant \TbeOp{2401}). Both questions are refuted in $\ZFC$ for every $n \ge 1$~\cite{TBEJ00037}.
+
+\begin{theorem}[{\cite{TBEJ00037}}]\label{thm:no-universal}
+Let $H$ be a (not necessarily abelian) Hausdorff topological group containing both the additive real line $(\R, +)$ and the circle group $\Torus$ as topological subgroups. Then $H$ contains a closed topological copy of $[0,1]^2$, and the canonical map $H \to \beta H$ embeds $[0,1]^2$ as a closed subspace of $\beta H$. Consequently, neither $\dim H \le 1$ nor $\dim(\beta H) \le 1$ can hold.
+\end{theorem}
+
+The obstruction is remarkably direct: if $\varphi : \R \to H$ and $\psi : \Torus \to H$ are topological group embeddings, then $\varphi(\R)$ is locally compact and hence closed in $H$. Its intersection with the compact subgroup $\psi(\Torus)$ pulls back to a compact subgroup of $(\R, +)$, forcing $\varphi(\R) \cap \psi(\Torus) = \{e_H\}$. Without invoking commutativity, the identity
+\[
+  \varphi(s_1)\,\psi(e^{i\pi t_1}) = \varphi(s_2)\,\psi(e^{i\pi t_2})
+  \;\Longrightarrow\;
+  \varphi(s_1 - s_2) = \psi(e^{i\pi(t_2 - t_1)}) \in \varphi(\R) \cap \psi(\Torus) = \{e_H\}
+\]
+shows that $(s, t) \mapsto \varphi(s)\,\psi(e^{i\pi t})$ is a continuous injection from the compact space $[0,1]^2$ into the Hausdorff space $H$, hence a closed embedding into $H$ (and, via complete regularity of Hausdorff groups, into $\beta H$). Replacing $\R$ by $\R^n$ similarly produces a closed copy of $[0,1]^{n+1}$ and rules out universal $n$-dimensional groups for every $n \ge 1$. This echoes Kulesza's earlier embedding obstructions for finite-dimensional groups~\cite{Kulesza1993} and leaves only the zero-dimensional case $n = 0$ open.
+
+\subsection{Zero-dimensional homogeneous compact Hausdorff spaces of arbitrary cellularity}
+Every compact Hausdorff topological group carries a finite Haar probability measure and therefore satisfies the countable chain condition $c(G) \le \aleph_0$ (every family of pairwise disjoint nonempty open sets is countable). It was long asked whether mere homogeneity of a compact Hausdorff space still bounds its cellularity: van Douwen asked whether $c(X) \le \cont$ for every homogeneous compact Hausdorff space (\TbeOp{0021}), Comfort asked for a homogeneous compact Hausdorff space with $c(X) > \cont$ (\TbeOp{0241}), and van Mill asked whether any cardinal bound exists at all (\TbeOp{0291}). All three questions are settled in $\ZFC$ already in dimension zero~\cite{TBEJ00001}.
+
+\begin{theorem}[{\cite{TBEJ00001}}]\label{thm:homogeneous-cellularity}
+For every infinite cardinal $\kappa$, there exists in $\ZFC$ a zero-dimensional, compact Hausdorff, strongly $2$-homogeneous space $X_\kappa$ with cellularity $c(X_\kappa) = \kappa$ and weight $w(X_\kappa) = 2^\kappa$.
+\end{theorem}
+
+The space $X_\kappa$ is built as a closed subspace of $D_\kappa^R$, where $D_\kappa = \{\bot\} \cup \kappa$ is the one-point compactification of a discrete set of size $\kappa$ and $R = \bigcup_{\alpha < \kappa^+} R_\alpha$ is a $\kappa^+$-level hierarchy of indexed coordinates. Each coordinate $r \in R_\alpha$ carries a $\kappa$-tuple of disjunctive normal form clopen gate formulas over earlier levels $R_{<\alpha}$ (with every possible gate family repeated $2^\kappa$ times), permitting $x(r) = i \in \kappa$ only when $x$ satisfies the corresponding gate while always permitting the blank value $\bot$. Cellularity is bounded by $\kappa$ using the finite $\Delta$-system lemma at $\kappa^+$ applied to downward-closed finite supports, while strong $2$-homogeneity is obtained by a transfinite back-and-forth construction of length $2^\kappa$ extending pointed partial homeomorphisms across dependency-closed row sets of size less than $2^\kappa$.
+
+From the perspective of dimension theory, \cref{thm:homogeneous-cellularity} establishes a sharp contrast with compact groups and with connected homogeneous continua (\cref{sec:open-continua}): in dimension zero, compact homogeneity imposes no cellularity restriction whatsoever.
+
+\section{Surviving Open Problems and the Research Frontier}\label{sec:open}
+
+The five resolutions above clarify the behaviour of dimension functions in metrizable spaces, $\sigma$-compact groups, cosmic groups, universal groups, and zero-dimensional homogeneous compact Hausdorff spaces, while throwing into sharp relief five classical problems that remain open in $\ZFC$.
+
+\subsection{Completely metrizable topological groups with $\ind G = 0 < \dim G$}\label{sec:open-complete-group}
+
+\begin{openproblem}[Sipacheva, Shakhmatov, Moscow Topology Seminar~\cite{KRS2007}; \TbeOp{0116}]\label{op:0116}
+Does there exist a completely metrizable Hausdorff topological group $G$ with $\ind G = 0$ and $\dim G > 0$?
+\end{openproblem}
+
+This question sits directly at the intersection of \cref{sec:metrizable,sec:groups-coincidence}. On the metric side, Roy's space~\cite{Roy1962,Roy1968} and Kulesza's space~\cite{Kulesza1990} are completely metrizable with $\ind = 0$ and $\dim = 1$, and \cref{thm:dim-gap} realizes arbitrary finite gaps $\ind X_n = 0$, $\dim X_n = n$ in metrizable spaces. On the topological-group side, Shakhmatov~\cite{Shakhmatov1990} constructed a non-complete metrizable abelian topological group with $\ind G = 0$ and $\dim G = 1$, and \cref{thm:cosmic-group} produces a cosmic abelian group with $\dim G = 1 < \ind G$. Conversely, \cref{thm:sigma-compact} shows that $\sigma$-compactness enforces $\ind G = \dim G$.
+
+Why do existing techniques fail to reach \cref{op:0116}? The evaluation-group construction $G(X) \subseteq \R^{C(X,\R)}$ of \cref{thm:cosmic-group} destroys metrizability (and yields $\dim < \ind$ rather than $\ind < \dim$). Free abelian topological groups and Graev metrics over non-separable metrizable spaces such as Roy's or Kulesza's spaces are typically not completely metrizable; passing to the Ra\u{\i}kov completion restores completeness, but controlling $\ind$ under completion is notoriously delicate because clopen bases need not survive completion without raising $\ind$ or collapsing $\dim$. Resolving \cref{op:0116}---either by finding a complete metric group topology preserving a zero-dimensional basis while keeping $\dim > 0$, or by proving that Baire-category completeness in a metrizable group forces $\ind G = \dim G$---remains one of the central problems of topological group dimension theory.
+
+\subsection{The logarithmic product inequality for paracompact products}\label{sec:open-product-dim}
+
+\begin{openproblem}[Pasynkov, Chatyrko~{\cite[Ch.~57, Question~14, p.~630]{Chatyrko2007}}; \TbeOp{0085}]\label{op:0085}
+If $X$ and $Y$ are nonempty Hausdorff spaces whose product $X \times Y$ is paracompact, must the logarithmic product inequality
+\[
+  \dim(X \times Y) \le \dim X + \dim Y
+\]
+hold?
+\end{openproblem}
+
+The inequality $\dim(X \times Y) \le \dim X + \dim Y$ holds whenever $X$ and $Y$ are compact Hausdorff, whenever both are metrizable, and more generally whenever $X \times Y$ is normal and \emph{piecewise rectangular} in the sense of Pasynkov (see~\cite{Engelking1995}). Without paracompactness, however, normality of the product does not suffice: Wage~\cite{Wage1978} (under $\CH$) and Przymusi\'nski~\cite{Przymusinski1979} (in $\ZFC$) constructed normal spaces $X$ and $Y$ with $\dim X = \dim Y = 0$ whose product $X \times Y$ is normal (indeed Lindel\"of in one factor, though not paracompact in the product) yet satisfies $\dim(X \times Y) > 0$.
+
+Paracompactness of $X \times Y$ rules out the Dowker-type and Wage--Przymusi\'nski pathologies, because every open cover of $X \times Y$ admits a locally finite open refinement. Yet paracompact products need not be rectangular (i.e., finite cozero covers of $X \times Y$ need not be refinable by $\sigma$-locally finite covers of cozero rectangles $U \times V$). Whether every paracompact product is nevertheless sufficiently close to rectangular to preserve $\dim(X \times Y) \le \dim X + \dim Y$, or whether a subtle paracompact counterexample exists, remains open in $\ZFC$.
+
+\subsection{Products of weakly infinite-dimensional compacta and Haver's property~C}\label{sec:open-wid}
+
+Moving from finite-dimensional to infinite-dimensional compacta, two deeply linked problems dominate the theory. Recall the definitions for a compact metrizable space $X$~\cite{Engelking1995}:
+\begin{itemize}
+  \item $X$ is \emph{weakly infinite-dimensional} (w.i.d.) if for every sequence of pairs $(A_k, B_k)_{k \in \N}$ of disjoint closed subsets of $X$, there exist closed partitions $L_k$ separating $A_k$ from $B_k$ in $X$ such that $\bigcap_{k \in \N} L_k = \emptyset$.
+  \item $X$ has \emph{Haver's property~C} (is a \emph{C-space})~\cite{Haver1974} if for every sequence $(\mathcal{U}_k)_{k \in \N}$ of open covers of $X$, there exists a sequence $(\mathcal{V}_k)_{k \in \N}$ of pairwise disjoint open families in $X$ such that each $\mathcal{V}_k$ refines $\mathcal{U}_k$ and $\bigcup_{k \in \N} \mathcal{V}_k$ covers $X$.
+\end{itemize}
+Every countable-dimensional compactum (a countable union of $0$-dimensional subspaces) has property~C, and every compactum with property~C is weakly infinite-dimensional~\cite{Engelking1995}. In a celebrated paper, Pol~\cite{Pol1981} constructed a weakly infinite-dimensional compactum that is not countable-dimensional, shattering the conjecture that those two classes coincide. Two flagship questions immediately survived Pol's example.
+
+\begin{openproblem}[Alexandroff, Pol~{\cite[Ch.~18, Question~7.2, p.~285]{Pol1990}}; Chatyrko~{\cite[Ch.~57, Question~22, p.~633]{Chatyrko2007}}; \TbeOp{0086}]\label{op:0086}
+Is the product $X \times Y$ of two weakly infinite-dimensional compact metrizable spaces necessarily weakly infinite-dimensional?
+\end{openproblem}
+
+\begin{openproblem}[Pol, Toru\'nczyk~{\cite[Ch.~15, \S3A, p.~398]{PT2002}}; Haver~\cite{Haver1974}; \TbeOp{0090}]\label{op:0090}
+Must every weakly infinite-dimensional compact metric space have Haver's property~C?
+\end{openproblem}
+
+The two problems are tightly coupled. It is a classical theorem that the product of a weakly infinite-dimensional compactum with a C-compactum is always weakly infinite-dimensional~\cite{Engelking1995}. Consequently, an affirmative answer to \cref{op:0090} immediately implies an affirmative answer to \cref{op:0086}. Conversely, a negative answer to \cref{op:0086} would simultaneously produce a weakly infinite-dimensional compactum lacking property~C, refuting \cref{op:0090}. Despite decades of effort (see Pol~\cite{Pol1990}), no weakly infinite-dimensional metrizable space without property~C is known, and both questions remain open in $\ZFC$.
+
+\subsection{Dimension of homogeneous indecomposable metric continua}\label{sec:open-continua}
+
+Finally, returning to the theme of topological homogeneity from \cref{thm:homogeneous-cellularity}, consider connected compact metrizable spaces (metric continua). A continuum $X$ is \emph{indecomposable} if it cannot be written as the union of two proper subcontinua, and \emph{hereditarily indecomposable} if every subcontinuum is indecomposable.
+
+\begin{openproblem}[Rogers~{\cite[Ch.~20, Question~30, p.~309]{Rogers1990}}; Lewis~{\cite[Ch.~34, Question~8, p.~305]{Lewis2007}}; \TbeOp{0118}]\label{op:0118}
+Is every nondegenerate homogeneous indecomposable metric continuum one-dimensional?
+\end{openproblem}
+
+In contrast to the zero-dimensional setting of \cref{thm:homogeneous-cellularity}, where homogeneity allows arbitrary cellularity and weight, combining homogeneity with indecomposability in metric continua appears extraordinarily rigid. Every known nondegenerate homogeneous indecomposable metric continuum---the solenoids, the pseudo-arc, and the pseudo-solenoids---has covering dimension $1$. Bing constructed higher-dimensional (even infinite-dimensional) hereditarily indecomposable metric continua, but none of Bing's examples is homogeneous. Whether homogeneity forces every indecomposable metric continuum to be $1$-dimensional, or whether a higher-dimensional homogeneous indecomposable continuum can be constructed by a new inverse-limit or quotient method, remains open in $\ZFC$.
+
+\begin{thebibliography}{99}
+
+\bibitem{AT2008}
+A.~V. Arhangel'skii and M.~Tkachenko,
+\emph{Topological Groups and Related Structures},
+Atlantis Studies in Mathematics, vol.~1, Atlantis Press, Paris, 2008.
+
+\bibitem{BZ2010}
+T.~Banakh and L.~Zdomskyy,
+\emph{Closed locally path-connected subspaces of finite-dimensional groups are locally compact},
+Topology Proc.\ \textbf{36} (2010), 399--405.
+
+\bibitem{Charalambous2006}
+M.~G. Charalambous,
+\emph{Resolving a question of Arkhangel'ski\u{\i}'s},
+Fund.\ Math.\ \textbf{192} (2006), 67--76.
+
+\bibitem{Chatyrko2007}
+V.~A. Chatyrko,
+\emph{Classical dimension theory},
+in \emph{Open Problems in Topology~II} (E.~Pearl, ed.),
+Elsevier, Amsterdam, 2007, Ch.~57, pp.~625--638.
+
+\bibitem{DS2007}
+D.~Dikranjan and D.~Shakhmatov,
+\emph{Selected topics from the structure theory of topological groups},
+in \emph{Open Problems in Topology~II} (E.~Pearl, ed.),
+Elsevier, Amsterdam, 2007, Ch.~41, pp.~389--406.
+
+\bibitem{Engelking1995}
+R.~Engelking,
+\emph{Theory of Dimensions: Finite and Infinite},
+Sigma Series in Pure Mathematics, vol.~10, Heldermann Verlag, Lemgo, 1995.
+
+\bibitem{TBEJ00001}
+Gemini 4 Neon and GPT-6.3 Astra (directed by D.~R. MacIver),
+\emph{Compact Hausdorff homogeneous spaces of arbitrarily large cellularity},
+Topology by Example, Article TBE-J-00001, v1.0.0 (2026).
+
+\bibitem{TBEJ00005}
+Gemini 4 Neon and GPT-6 (contributed by L.~Wiman),
+\emph{Metrizable spaces with $\ind(X) = 0$ and arbitrary finite $\dim(X) = \Ind(X) = n$},
+Topology by Example, Article TBE-J-00005, v1.0.0 (2026).
+
+\bibitem{TBEJ00013}
+Gemini 4 Neon, Claude Opus 5.5, and GPT-6.3 Astra (contributed by D.~Webster),
+\emph{Coincidence of $\dim$, $\ind$, and $\Ind$ for $\sigma$-compact topological groups},
+Topology by Example, Article TBE-J-00013, v1.0.0 (2026).
+
+\bibitem{TBEJ00014}
+Gemini 4 Neon and GPT-6.3 Astra (contributed by D.~Webster),
+\emph{Failure of $\ind = \dim$ for topological groups with a countable network},
+Topology by Example, Article TBE-J-00014, v1.0.0 (2026).
+
+\bibitem{TBEJ00037}
+Gemini 4 Neon (directed by D.~R. MacIver),
+\emph{Non-existence of universal $n$-dimensional topological groups},
+Topology by Example, Article TBE-J-00037, v1.0.0 (2026).
+
+\bibitem{Haver1974}
+W.~E. Haver,
+\emph{A covering property for metric spaces},
+in \emph{Topology Conference} (Virginia Polytechnic Inst.\ and State Univ., 1973),
+Lecture Notes in Math., vol.~375, Springer, Berlin, 1974, pp.~108--113.
+
+\bibitem{Katetov1952}
+M.~Kat\v{e}tov,
+\emph{On the dimension of non-separable spaces.~I} (Russian),
+Czechoslovak Math.\ J.\ \textbf{2} (77) (1952), 333--368.
+
+\bibitem{KRS2007}
+K.~L. Kozlov, E.~A. Reznichenko, and O.~V. Sipacheva,
+\emph{Moscow Topology Seminar},
+in \emph{Open Problems in Topology~II} (E.~Pearl, ed.),
+Elsevier, Amsterdam, 2007, Ch.~66, pp.~709--722.
+
+\bibitem{Kulesza1990}
+J.~S. Kulesza,
+\emph{An example in the dimension theory of metrizable spaces},
+Topology Appl.\ \textbf{35} (1990), 109--120.
+
+\bibitem{Kulesza1993}
+J.~S. Kulesza,
+\emph{Spaces which do not embed in topological groups of the same dimension},
+Topology Appl.\ \textbf{50} (1993), 139--145.
+
+\bibitem{Lewis2007}
+W.~Lewis,
+\emph{Indecomposable continua},
+in \emph{Open Problems in Topology~II} (E.~Pearl, ed.),
+Elsevier, Amsterdam, 2007, Ch.~34, pp.~303--318.
+
+\bibitem{Morita1954}
+K.~Morita,
+\emph{Normal families and dimension theory for metric spaces},
+Math.\ Ann.\ \textbf{128} (1954), 350--362.
+
+\bibitem{Pasynkov1962}
+B.~A. Pasynkov,
+\emph{On the coincidence of various definitions of dimensionality for factor spaces of locally bicompact groups} (Russian),
+Uspekhi Mat.\ Nauk \textbf{17}:5(107) (1962), 129--135.
+
+\bibitem{Pol1981}
+R.~Pol,
+\emph{A weakly infinite-dimensional compactum which is not countable-dimensional},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{82} (1981), 634--636.
+
+\bibitem{Pol1990}
+R.~Pol,
+\emph{Problems in dimension theory},
+in \emph{Open Problems in Topology} (J.~van Mill and G.~M. Reed, eds.),
+North-Holland, Amsterdam, 1990, Ch.~18, pp.~279--291.
+
+\bibitem{PT2002}
+R.~Pol and H.~Toru\'nczyk,
+\emph{Infinite-dimensional topology},
+in \emph{Recent Progress in General Topology~II} (M.~Hu\v{s}ek and J.~van Mill, eds.),
+Elsevier, Amsterdam, 2002, Ch.~15, pp.~391--420.
+
+\bibitem{Przymusinski1979}
+T.~C. Przymusi\'nski,
+\emph{On the dimension of product spaces and an example of M.~Wage},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{76} (1979), 315--321.
+
+\bibitem{Rogers1990}
+J.~T. Rogers, Jr.,
+\emph{Homogeneous continua},
+in \emph{Open Problems in Topology} (J.~van Mill and G.~M. Reed, eds.),
+North-Holland, Amsterdam, 1990, Ch.~20, pp.~301--312.
+
+\bibitem{Roy1962}
+P.~Roy,
+\emph{Failure of equivalence of dimension concepts for metric spaces},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{68} (1962), 609--613.
+
+\bibitem{Roy1968}
+P.~Roy,
+\emph{Nonequality of dimensions for metric spaces},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{134} (1968), 117--132.
+
+\bibitem{Shakhmatov1990}
+D.~B. Shakhmatov,
+\emph{Imbeddings into topological groups preserving dimensions},
+Topology Appl.\ \textbf{36} (1990), 181--204.
+
+\bibitem{Shkarin1999}
+S.~A. Shkarin,
+\emph{On universal Abelian topological groups},
+Mat.\ Sb.\ \textbf{190} (1999), no.~7, 127--144.
+
+\bibitem{Uspenskij1986}
+V.~V. Uspenskij,
+\emph{A universal topological group with a countable base},
+Funct.\ Anal.\ Appl.\ \textbf{20} (1986), 160--161.
+
+\bibitem{Wage1978}
+M.~L. Wage,
+\emph{The dimension of product spaces},
+Proc.\ Natl.\ Acad.\ Sci.\ U.S.A.\ \textbf{75} (1978), 4671--4672.
+
+\end{thebibliography}
+\end{document}

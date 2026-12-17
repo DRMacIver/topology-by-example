@@ -2,7 +2,7 @@ id: TBE-J-00045
 slug: chu-quasi-dual-non-density
 title: "Failure of Density of a Topological Group in Its Chu Quasi-Dual"
 short_title: "Failure of density in the Chu quasi-dual"
-version: "1.0.0"
+version: "1.1.0"
 date: "2026-12-17"
 domain: "Topological Groups"
 models:
@@ -21,6 +21,11 @@ spaces: []
 lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0464.not_poguntkeEvaluationDenseInChuQuasiDual
   - TopologyByExample.OpenProblems.Solutions.TbeOp1151.not_wuBohrCompactificationOfChuQuasiDual
+summary: >-
+  Constructs in ZFC a discrete maximally almost periodic group whose
+  evaluation image is neither dense in its Chu quasi-dual nor induces an
+  isomorphism of Bohr compactifications, refuting Questions 3 and 4 of
+  Galindo, Hernández, and Wu.
 abstract: >-
   We construct in $\mathsf{ZFC}$ a discrete maximally almost periodic (MAP)
   topological group $G$ for which the image of the canonical evaluation map
@@ -64,6 +69,14 @@ novelty_note: >-
   searches through 2026 located no prior published resolution of Questions 3 and
   4; as always, no priority claim is made beyond the checked references.
 versions:
+  - version: "1.1.0"
+    date: "2026-12-17"
+    summary: "Added Open questions section linking TBE-OP-11244, TBE-OP-11249, and TBE-OP-11250."
+    pdf: "releases/TBE-J-00045-v1.1.0.pdf"
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Added link to follow-up open problem TBE-OP-11244 (countable discrete MAP group case)."
+    pdf: "releases/TBE-J-00045-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

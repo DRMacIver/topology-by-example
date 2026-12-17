@@ -2,7 +2,7 @@ id: TBE-J-00054
 slug: cvid-countable-connected-filter-space
 title: "A Countable Connected Hausdorff Space Whose Nondegenerate Connected Subsets Form a Filter"
 short_title: "Countable connected Hausdorff filter space"
-version: "1.0.0"
+version: "1.1.0"
 date: "2026-12-17"
 domain: "General Topology"
 models:
@@ -20,6 +20,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.ConnectedFilter.op0622
   - TopologyByExample.FilterCuts.exists_cuts
   - TopologyByExample.FilterCuts.topology_of_cuts
+summary: >-
+  Constructs in ZFC a countably infinite connected Hausdorff space whose
+  nondegenerate connected subsets form a filter, answering Cvid's problem
+  recorded by Watson (2003).
 abstract: >-
   We construct in $\mathsf{ZFC}$ a countably infinite connected Hausdorff space $X$
   in which the family of nondegenerate connected subsets (connected subsets of
@@ -55,6 +59,14 @@ novelty_note: >-
   filter question; we make no priority claim and present this self-contained
   construction as an independently verified proof.
 versions:
+  - version: "1.1.0"
+    date: "2026-12-17"
+    summary: "Added Open questions section linking TBE-OP-11245, TBE-OP-11251, and TBE-OP-11252."
+    pdf: "releases/TBE-J-00054-v1.1.0.pdf"
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Added link to follow-up open problem TBE-OP-11245 (countable connected Urysohn filter space)."
+    pdf: "releases/TBE-J-00054-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

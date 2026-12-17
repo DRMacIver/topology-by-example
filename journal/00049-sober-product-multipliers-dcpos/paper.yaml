@@ -2,7 +2,7 @@ id: TBE-J-00049
 slug: sober-product-multipliers-dcpos
 title: "Sober-Product Multipliers Among Dcpos Need Not Be Core-Compact"
 short_title: "Sober-product multipliers among dcpos"
-version: "1.0.0"
+version: "1.1.0"
 date: "2026-12-17"
 domain: "General & Ordered Topology"
 models:
@@ -22,6 +22,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.sober
   - TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.not_coreCompactSpace
   - TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.scottTopologySpace
+summary: >-
+  Constructs in ZFC a non-core-compact sober dcpo whose product with every
+  sober poset has a sober Scott space, answering negatively Problem 11 of
+  Zhao (2022).
 abstract: >-
   We answer in the negative a problem of D. Zhao (2022, Problem 11) asking
   whether every sober dcpo $P$ whose coordinatewise product $P \times Q$ has
@@ -55,6 +59,10 @@ novelty_note: >-
   through 2026 located no prior published resolution of Zhao's Problem 11; as
   always, no priority claim is made beyond the checked references.
 versions:
+  - version: "1.1.0"
+    date: "2026-12-17"
+    summary: "Added Open questions section linking TBE-OP-11247 and TBE-OP-11248."
+    pdf: "releases/TBE-J-00049-v1.1.0.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

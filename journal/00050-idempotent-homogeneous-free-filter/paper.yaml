@@ -2,7 +2,7 @@ id: TBE-J-00050
 slug: idempotent-homogeneous-free-filter
 title: "An Idempotent Homogeneous Free Filter on $\\mathbb{N}$"
 short_title: "An idempotent homogeneous free filter"
-version: "1.0.0"
+version: "1.1.0"
 date: "2026-12-17"
 domain: "Set-Theoretic Topology"
 models:
@@ -19,6 +19,9 @@ spaces: []
 lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.PositiveEmbedding.op0738
   - TopologyByExample.IdempotentHomogeneousFilter.exists_filter
+summary: >-
+  Constructs in ZFC an idempotent homogeneous free filter on $\mathbb{N}$,
+  answering Question 1.3 of Steprāns (1990).
 abstract: >-
   We construct in $\mathsf{ZFC}$ a proper free filter $\mathcal{F}$ on $\mathbb{N}$
   that is both idempotent (isomorphic to its Fubini square $\mathcal{F}^2$ on
@@ -52,6 +55,10 @@ novelty_note: >-
   self-contained proof of Question 1.3; we make no priority claim and record the
   present elementary construction as a complete, independently verified proof.
 versions:
+  - version: "1.1.0"
+    date: "2026-12-17"
+    summary: "Added Open questions section linking TBE-OP-11258."
+    pdf: "releases/TBE-J-00050-v1.1.0.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

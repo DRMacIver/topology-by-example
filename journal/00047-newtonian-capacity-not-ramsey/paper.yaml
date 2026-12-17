@@ -20,6 +20,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0768.not_ramsey
   - TopologyByExample.OpenProblems.Solutions.TbeOp0768.euclidean_not_ramsey
   - TopologyByExample.OpenProblems.Solutions.TbeOp0768.not_ramsey_of_coordinates
+summary: >-
+  Proves in ZFC that Newtonian capacity restricted to the closed unit ball
+  of $\mathbb{R}^3$ is not a Ramsey capacity, settling Question 7.3.5 of
+  Zapletal (2008).
 abstract: >-
   We prove in $\mathsf{ZFC}$ that Newtonian capacity restricted to the closed
   unit ball of $\mathbb{R}^3$ is not a Ramsey capacity in the sense of Zapletal,

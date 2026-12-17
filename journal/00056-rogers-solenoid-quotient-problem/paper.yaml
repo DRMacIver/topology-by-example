@@ -2,7 +2,7 @@ id: TBE-J-00056
 slug: rogers-solenoid-quotient-problem
 title: "A Negative Answer to Rogers's Solenoid-Quotient Problem for Cyclic Indecomposable Homogeneous Curves"
 short_title: "Rogers's solenoid-quotient problem for cyclic indecomposable homogeneous curves"
-version: "1.0.0"
+version: "1.1.0"
 date: "2026-12-17"
 domain: "Continua & Dimension Theory"
 models:
@@ -29,6 +29,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0172.CoverTower.no_solenoid_decompositions
   - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved0721
   - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved1225
+summary: >-
+  Refutes in ZFC Rogers's solenoid-quotient dichotomy for cyclic
+  indecomposable homogeneous metric curves, settling Lewis's Problem 91 and
+  Pearl's Problem F21.
 abstract: >-
   We give a negative answer in ZFC to J. T. Rogers, Jr.'s solenoid-quotient
   problem for cyclic indecomposable homogeneous curves (Problem 91 in Lewis's
@@ -69,6 +73,10 @@ novelty_note: >-
   through 2026 located no prior negative resolution of TBE-OP-0721 or
   TBE-OP-1225; no priority claim is made beyond the checked references.
 versions:
+  - version: "1.1.0"
+    date: "2026-12-17"
+    summary: "Added Open questions section linking TBE-OP-11257."
+    pdf: "releases/TBE-J-00056-v1.1.0.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

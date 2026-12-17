@@ -24,6 +24,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0809.normal_iff_metrizable
   - TopologyByExample.OpenProblems.Solutions.TbeOp0809.uniformly_discrete
   - TopologyByExample.OpenProblems.Solutions.TbeOp0809.no_net
+summary: >-
+  Proves in ZFC that the Wijsman hyperspace of a metric space $(X, d)$ is
+  normal if and only if it is metrizable (equivalently, $X$ is separable),
+  settling questions of Di Maio, Meccariello, and Cao.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that for every metric space $(X, d)$, the Wijsman
   hyperspace $(\mathrm{CL}(X), \tau_W(d))$ of all nonempty closed subsets of $X$
