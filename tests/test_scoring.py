@@ -221,13 +221,16 @@ def test_bounty_and_row_award_validation_and_unified_leaderboard(tmp_path: Path)
         main=ScopeBounds(n_props=68, u_zfc=13_000_000, u_zfc_reduced=13_000_000, u_cons=7_700_000, l_zfc_named=395, l_zfc_closure=117_000),
     )
     s2 = BoundsSnapshot(
-        id="s2", date="2026-12-17", commit="def", label="After blowups",
+        id="s2", date="2026-12-17", timestamp="2026-12-17T14:30:00Z", commit="def", label="After blowups",
         main=ScopeBounds(n_props=68, u_zfc=13_000_000, u_zfc_reduced=11_900_000, u_cons=7_700_000, l_zfc_named=395, l_zfc_closure=139_000),
     )
     snap_file = tmp_path / "snapshots.yaml"
     save_bounds_history([s1, s2], snap_file)
     reloaded = load_bounds_history(snap_file)
     assert len(reloaded) == 2
+    assert reloaded[0].effective_timestamp == "2026-12-16T00:00:00Z"
+    assert reloaded[1].timestamp == "2026-12-17T14:30:00Z"
+    assert reloaded[1].effective_timestamp == "2026-12-17T14:30:00Z"
     assert reloaded[1].main.u_zfc_reduced == 11_900_000
 
     svg_1 = render_bounds_svg([(s1.date, s1.label, s1.main)], title="Single")

@@ -205,12 +205,17 @@ def cmd_diff(args: argparse.Namespace) -> int:
 
 def cmd_snapshot(args: argparse.Namespace) -> int:
     c = load_content()
-    date_str = args.date or dt.date.today().isoformat()
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    date_str = args.date or now_utc.date().isoformat()
+    ts_str = args.timestamp or (
+        now_utc.strftime("%Y-%m-%dT%H:%M:%SZ") if not args.date else f"{date_str}T00:00:00Z"
+    )
     commit = args.commit or _git_head_short()
     snap = capture_bounds_snapshot(
         c,
         snapshot_id=args.id,
         date=date_str,
+        timestamp=ts_str,
         commit=commit,
         label=args.label or args.id,
         include_all=not args.no_all,
@@ -288,6 +293,7 @@ def main() -> int:
     p_snap.add_argument("--id", required=True)
     p_snap.add_argument("--label", default=None)
     p_snap.add_argument("--date", default=None)
+    p_snap.add_argument("--timestamp", default=None, help="ISO-8601 UTC timestamp (default: current UTC time).")
     p_snap.add_argument("--commit", default=None)
     p_snap.add_argument("--notes", default="")
     p_snap.add_argument("--no-all", action="store_true")

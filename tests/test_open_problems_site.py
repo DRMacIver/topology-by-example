@@ -788,6 +788,14 @@ def test_site_js_open_problems_helpers():
     if (p2 !== "[1,2,3,null,20]") throw new Error("paginationItems start failed: " + p2);
     const p3 = JSON.stringify(s.paginationItems(10, 20));
     if (p3 !== "[1,null,8,9,10,11,12,null,20]") throw new Error("paginationItems mid failed: " + p3);
+    const yt = s.boundsNiceTicks(23.6, 68.5, 6);
+    if (yt.min !== 20 || yt.max !== 70 || yt.ticks.length < 4) throw new Error("boundsNiceTicks failed");
+    const t0 = Date.parse("2026-12-17T00:00:00Z");
+    const t1 = Date.parse("2026-12-17T18:30:00Z");
+    const rng = s.boundsFormatUtcRange(t0, t1);
+    if (!rng.includes("2026-12-17") || !rng.includes("UTC")) throw new Error("boundsFormatUtcRange failed: " + rng);
+    const tks = s.boundsUtcTicks(t0, t1);
+    if (tks.length < 3 || !tks[0].label.includes(":")) throw new Error("boundsUtcTicks intraday failed");
     console.log("OK");
     """
     res = subprocess.run([node_bin, "-e", script], check=True, capture_output=True, text=True)

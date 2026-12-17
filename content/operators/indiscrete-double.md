@@ -25,4 +25,4 @@ cardinality classes, and has a
 and only if $X$ is [countable](../properties/countable.md). Whenever $X$ has at
 least two points, $X \times I_2$ is never
 [biconnected](../properties/biconnected.md), and it is
-[arc connected](../properties/arc-connected.md) if $X$ is arc connected.
+[injectively path connected](../properties/injectively-path-connected.md) if $X$ is injectively path connected.

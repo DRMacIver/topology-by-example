@@ -72,6 +72,7 @@ from .profile_dag import (
     TheoryCNF,
     assess_global_bounds,
     build_profile_dag,
+    count_study_distinct_profiles,
     discover_symbolic_reductions,
     exact_sum_semilattice_count,
     extract_theory_cnf,
@@ -232,13 +233,14 @@ class ScopeBounds:
     def u_zfc_eff(self) -> float:
         """Best verified ZFC upper bound (using meta-DAG or symbolic SCC reduction)."""
         l_z = self.l_zfc_eff
+        cap = float(self.u_zfc)
         if self.effective_independent_rows is not None:
-            return max(float(l_z), float(l_z) + float(self.effective_independent_rows))
+            return max(float(l_z), min(cap, float(l_z) + float(self.effective_independent_rows)))
         if self.scc_count is not None:
-            return max(float(l_z), float(l_z) + float(self.scc_count))
+            return max(float(l_z), min(cap, float(l_z) + float(self.scc_count)))
         if self.u_zfc_reduced is not None:
-            return max(float(l_z), float(self.u_zfc_reduced))
-        return max(float(l_z), float(self.u_zfc))
+            return max(float(l_z), min(cap, float(self.u_zfc_reduced)))
+        return max(float(l_z), cap)
 
     @property
     def u_cons_eff(self) -> float:
@@ -372,15 +374,23 @@ class BoundsSnapshot:
     all_props: ScopeBounds | None = None
     studies: dict[str, ScopeBounds] = field(default_factory=dict)
     notes: str = ""
+    timestamp: str | None = None
+
+    @property
+    def effective_timestamp(self) -> str:
+        """ISO-8601 UTC timestamp for this snapshot (falls back to ``date`` at 00:00:00Z)."""
+        return self.timestamp or f"{self.date}T00:00:00Z"
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
             "id": self.id,
             "date": self.date,
-            "commit": self.commit,
-            "label": self.label,
-            "main": self.main.to_dict(),
         }
+        if self.timestamp:
+            out["timestamp"] = self.timestamp
+        out["commit"] = self.commit
+        out["label"] = self.label
+        out["main"] = self.main.to_dict()
         if self.all_props is not None:
             out["all"] = self.all_props.to_dict()
         if self.studies:
@@ -393,9 +403,11 @@ class BoundsSnapshot:
     def from_dict(cls, raw: Mapping[str, Any]) -> BoundsSnapshot:
         _parse_iso_date(str(raw["date"]), field_name=f"snapshot {raw.get('id')}.date")
         studies_raw = raw.get("studies") or {}
+        ts_raw = raw.get("timestamp")
         return cls(
             id=str(raw["id"]),
             date=str(raw["date"]),
+            timestamp=str(ts_raw) if ts_raw else None,
             commit=str(raw.get("commit", "")),
             label=str(raw.get("label", raw["id"])),
             main=ScopeBounds.from_dict(raw["main"]),
@@ -440,6 +452,7 @@ def capture_bounds_snapshot(
     date: str,
     commit: str,
     label: str,
+    timestamp: str | None = None,
     include_all: bool = True,
     include_closure: bool = True,
     include_studies: bool = True,
@@ -561,19 +574,54 @@ def capture_bounds_snapshot(
                     u_cons_s_red, _ = th.count_all_conditional_union(
                         s.properties, ambient=s.ambient, extra_clauses=blocks
                     )
+                # Account for provably pairwise-distinct partial-profile spaces in the study
+                # (e.g. biconnected-polish-spaces where several ZFC spaces have partial profiles).
+                # When complete rows are enumerated, seed with all complete witnessed rows so
+                # extra partial spaces are only added if provably incompatible with every one.
+                if not dag_rep.truncated:
+                    all_enum, _ = th.enumerate_models(s.properties, s.ambient, limit=2500)
+                    unres_set = set(dag_rep.unresolved_zfc_rows)
+                    comp_zfc_bits = [b for b in all_enum if b not in unres_set]
+                else:
+                    comp_zfc_bits = []
+                l_zfc_named_p, l_zfc_total_p, _l_cons_named_p, l_cons_total_p = (
+                    count_study_distinct_profiles(
+                        s.properties,
+                        s.ambient,
+                        rows_cache,
+                        complete_zfc_bits=comp_zfc_bits,
+                        complete_cons_bits=comp_zfc_bits,
+                    )
+                )
+                l_zfc_named_eff = max(dag_rep.witnessed_zfc_named, l_zfc_named_p)
+                l_zfc_clos_eff = max(dag_rep.witnessed_zfc_closure, l_zfc_total_p)
+                l_cons_clos_eff = max(
+                    dag_rep.witnessed_zfc_closure + dag_rep.witnessed_cons_extra,
+                    l_cons_total_p,
+                    l_zfc_clos_eff,
+                )
+                extra_partial = max(0, l_zfc_clos_eff - dag_rep.witnessed_zfc_closure)
+                adj_scc = (
+                    max(0, dag_rep.scc_count - extra_partial)
+                    if not dag_rep.truncated
+                    else None
+                )
+                adj_eff_ind = (
+                    max(0.0, dag_rep.effective_independent_rows - extra_partial)
+                    if (not dag_rep.truncated and dag_rep.effective_independent_rows is not None)
+                    else None
+                )
                 studies[sid] = ScopeBounds(
                     n_props=len(s.properties),
                     u_zfc=dag_rep.u_zfc,
                     u_zfc_reduced=u_red,
                     u_cons=dag_rep.u_cons,
                     u_cons_reduced=u_cons_s_red,
-                    l_zfc_named=dag_rep.witnessed_zfc_named,
-                    l_zfc_closure=dag_rep.witnessed_zfc_closure,
-                    l_cons_closure=dag_rep.witnessed_zfc_closure + dag_rep.witnessed_cons_extra,
-                    scc_count=dag_rep.scc_count if not dag_rep.truncated else None,
-                    effective_independent_rows=(
-                        dag_rep.effective_independent_rows if not dag_rep.truncated else None
-                    ),
+                    l_zfc_named=l_zfc_named_eff,
+                    l_zfc_closure=l_zfc_clos_eff,
+                    l_cons_closure=l_cons_clos_eff,
+                    scc_count=adj_scc,
+                    effective_independent_rows=adj_eff_ind,
                     collapsed_rows=(
                         dag_rep.scc_collapsed_rows
                         if not dag_rep.truncated
@@ -585,6 +633,7 @@ def capture_bounds_snapshot(
     return BoundsSnapshot(
         id=snapshot_id,
         date=date,
+        timestamp=timestamp,
         commit=commit,
         label=label,
         main=main_bounds,

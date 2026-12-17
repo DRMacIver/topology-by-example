@@ -150,21 +150,146 @@ class TheoryCNF:
         allowed_contexts: Iterable[tuple[str, ...]] | None = None,
         extra_clauses: Sequence[Clause] = (),
     ) -> tuple[int, str]:
-        """Count assignments surviving ZFC plus conditional clauses from allowed contexts.
+        """Count assignments surviving ZFC in every allowed conditional axiom context.
 
-        Exact when ``target_props is None`` (no auxiliary variables outside the
-        projected set); for projected subsets where conditional theorems use
-        auxiliary variables, this is a fast lower-or-equal approximation to
-        per-context exclusion (exact whenever conditional clauses only mention
-        ``target_props`` or when checked per context on enumerated rows).
+        When ``target_props is None``, there are no auxiliary variables outside
+        the counted coordinates, so surviving every context is identical to
+        satisfying the conjunction of all allowed conditional clauses.
+
+        When ``target_props`` is a projected subset, each conditional context
+        that references auxiliary variables outside ``target_props`` receives
+        its own disjoint copy of the auxiliary variables while sharing the
+        projected ``target_props`` variables. This computes the exact projected
+        intersection ``∩_c {x : ∃y (ZFC ∧ amb ∧ extra ∧ C_c)(x, y)}`` without
+        spurious cross-context contradictions (e.g. ``CH`` vs ``~CH``) on
+        unprojected auxiliary properties.
         """
-        clauses = list(self.zfc_clauses) + self.ambient_units(ambient) + list(extra_clauses)
+        base_clauses = list(self.zfc_clauses) + self.ambient_units(ambient) + list(extra_clauses)
         allowed = None if allowed_contexts is None else set(allowed_contexts)
-        for ctx, c_list in self.conditional_clauses.items():
-            if allowed is None or ctx in allowed:
+        active_ctxs = [
+            c_list
+            for ctx, c_list in self.conditional_clauses.items()
+            if (allowed is None or ctx in allowed) and c_list
+        ]
+        if target_props is None:
+            clauses = list(base_clauses)
+            for c_list in active_ctxs:
                 clauses.extend(c_list)
-        proj = None if target_props is None else [self.var[p] for p in target_props]
-        return exact_model_count(self.nvars, clauses, proj)
+            return exact_model_count(self.nvars, clauses, None)
+
+        proj = [self.var[p] for p in target_props]
+        proj_set = set(proj)
+        if not active_ctxs:
+            return exact_model_count(self.nvars, base_clauses, proj)
+
+        # Fast exact path for enumerable slices (all studies <= 6000 rows): enumerate
+        # ZFC models and check each conditional context separately in Glucose4.
+        if len(proj) <= 35:
+            rows, truncated = self.enumerate_models(
+                target_props, ambient, limit=6000, extra_clauses=extra_clauses
+            )
+            if not truncated:
+                allowed_map = {
+                    ctx: cls
+                    for ctx, cls in self.conditional_clauses.items()
+                    if (allowed is None or ctx in allowed) and cls
+                }
+                excluded: set[ProfileBits] = set()
+                if rows and allowed_map:
+                    amb_units = self.ambient_units(ambient)
+                    base_with_extra = list(self.zfc_clauses) + amb_units + list(extra_clauses)
+                    for extra_cls in allowed_map.values():
+                        with Solver(
+                            name="g4",
+                            bootstrap_with=[list(cl) for cl in (*base_with_extra, *extra_cls)],
+                        ) as solver:
+                            for bits in rows:
+                                if bits in excluded:
+                                    continue
+                                assumps = [
+                                    proj[i] if ((bits >> i) & 1) else -proj[i]
+                                    for i in range(len(proj))
+                                ]
+                                if not solver.solve(assumptions=assumps):
+                                    excluded.add(bits)
+                return len(rows) - len(excluded), "exact-enum"
+
+        # Compute pure-polarity auxiliary literals in base_clauses: if an auxiliary
+        # variable v not in proj_set never appears as +v (resp. -v) in remaining
+        # base_clauses, setting v=False (resp. v=True) satisfies every clause
+        # containing -v (resp. +v) without ever falsifying base_clauses.
+        rem_base = list(base_clauses)
+        pure_sat_lits: set[int] = set()
+        while True:
+            pos_seen: set[int] = set()
+            neg_seen: set[int] = set()
+            for cl in rem_base:
+                for l in cl:
+                    av = abs(l)
+                    if av not in proj_set:
+                        if l > 0:
+                            pos_seen.add(av)
+                        else:
+                            neg_seen.add(av)
+            new_sat: set[int] = set()
+            for v in range(1, self.nvars + 1):
+                if v in proj_set or v in pure_sat_lits or -v in pure_sat_lits:
+                    continue
+                if v not in pos_seen:
+                    new_sat.add(-v)
+                elif v not in neg_seen:
+                    new_sat.add(v)
+            if not new_sat:
+                break
+            pure_sat_lits |= new_sat
+            rem_base = [cl for cl in rem_base if not any(l in pure_sat_lits for l in cl)]
+
+        # Clause-level split: clauses fully inside proj_set need no auxiliary copy;
+        # clauses satisfied by a pure auxiliary literal whose negation does not
+        # appear in the same context are always satisfiable and can be dropped.
+        shared_cond: list[Clause] = []
+        aux_ctxs: list[list[Clause]] = []
+        for c_list in active_ctxs:
+            ctx_lits = {lit for cl in c_list for lit in cl}
+            ctx_safe_pure = {lit for lit in pure_sat_lits if -lit not in ctx_lits}
+            cur_aux: list[Clause] = []
+            for cl in c_list:
+                if all(abs(lit) in proj_set for lit in cl):
+                    shared_cond.append(cl)
+                elif any(lit in ctx_safe_pure for lit in cl):
+                    continue
+                else:
+                    cur_aux.append(cl)
+            if cur_aux:
+                aux_ctxs.append(cur_aux)
+
+        if not aux_ctxs:
+            return exact_model_count(self.nvars, base_clauses + shared_cond, proj)
+
+        # Copy 0 reuses original variable ids 1..self.nvars; copies 1..k-1 allocate
+        # fresh ids ONLY for auxiliary variables not in proj_set (duplicating only
+        # clauses that actually touch auxiliary variables).
+        aux_base_clauses = [cl for cl in base_clauses if any(abs(l) not in proj_set for l in cl)]
+        all_clauses: list[Clause] = list(base_clauses) + shared_cond + list(aux_ctxs[0])
+        next_var = self.nvars + 1
+        for c_list in aux_ctxs[1:]:
+            remap: dict[int, int] = {}
+            for v in range(1, self.nvars + 1):
+                if v in proj_set:
+                    remap[v] = v
+                else:
+                    remap[v] = next_var
+                    next_var += 1
+
+            def _map_cl(cl: Clause, _rm: Mapping[int, int] = remap) -> Clause:
+                return tuple(_rm[l] if l > 0 else -_rm[-l] for l in cl)
+
+            for cl in aux_base_clauses:
+                all_clauses.append(_map_cl(cl))
+            for cl in c_list:
+                all_clauses.append(_map_cl(cl))
+
+        return exact_model_count(next_var - 1, all_clauses, proj)
 
     def enumerate_models(
         self,
@@ -190,7 +315,7 @@ class TheoryCNF:
                 bits = 0
                 block: list[int] = []
                 for i, v in enumerate(t_vars):
-                    if model[v - 1] > 0:
+                    if v - 1 < len(model) and model[v - 1] > 0:
                         bits |= 1 << i
                         block.append(-v)
                     else:
@@ -1045,15 +1170,15 @@ def discover_symbolic_reductions(
             (("countable", True),),
             (("countable", False), ("has-countable-dispersion-set", False)),
         ],
-        "arc-connected": [
+        "injectively-path-connected": [
             (("path-connected", False),),
-            (("arc-connected", True),),
-            (("arc-connected", False),),
+            (("injectively-path-connected", True),),
+            (("injectively-path-connected", False),),
         ],
-        "locally-arc-connected": [
+        "locally-injectively-path-connected": [
             (("locally-path-connected", False),),
-            (("locally-arc-connected", True),),
-            (("locally-arc-connected", False),),
+            (("locally-injectively-path-connected", True),),
+            (("locally-injectively-path-connected", False),),
         ],
         "countable": [(("countable", True),)],
         "cardinality-less-than-c": [(("countable", True),)],
@@ -1254,11 +1379,15 @@ def discover_symbolic_reductions(
         ("indiscrete-super-prod", "single-point-super-blowup", [("cardinality-at-most-2-to-c", False)]),
     ]
     arc_branches: list[list[tuple[str, bool]]] = [[]]
-    if "arc-connected" in t_set or "locally-arc-connected" in t_set:
-        arc_opts = [[("arc-connected", True)], [("path-connected", False)]] if "arc-connected" in t_set else [[]]
+    if "injectively-path-connected" in t_set or "locally-injectively-path-connected" in t_set:
+        arc_opts = (
+            [[("injectively-path-connected", True)], [("path-connected", False)]]
+            if "injectively-path-connected" in t_set
+            else [[]]
+        )
         larc_opts = (
-            [[("locally-arc-connected", True)], [("locally-path-connected", False)]]
-            if "locally-arc-connected" in t_set
+            [[("locally-injectively-path-connected", True)], [("locally-path-connected", False)]]
+            if "locally-injectively-path-connected" in t_set
             else [[]]
         )
         arc_branches = [a + b for a in arc_opts for b in larc_opts]
@@ -1549,38 +1678,101 @@ def exact_sum_semilattice_count(
 
     best_cnt = 0
     best_info: dict[str, int] = {"ao_props": n_ao, "uniq_seeds": 0, "sum_semilattice": 0}
+    seen_reduced_instances: set[tuple[int, tuple[int, ...]]] = set()
     for mask in cand_masks:
         sub = [ao_props[i] for i in range(n_ao) if (mask >> i) & 1]
         if not sub:
             continue
-        seed_set: set[tuple[bool, ...]] = set()
+        is_or = [rule_of[p] == "OR" for p in sub]
+        raw_masks: set[int] = set()
         for vals, mm in zip(zfc_nonempty, miss_masks):
             if (mm & mask) == 0:
-                seed_set.add(tuple(bool(vals[p]) for p in sub))
-        seeds = sorted(seed_set)
-        m = len(seeds)
-        k = len(sub)
-        if m == 0:
+                # Normalize every coordinate to AND by flipping OR coordinates.
+                b = 0
+                for j, p in enumerate(sub):
+                    v = bool(vals[p])
+                    if not is_or[j]:
+                        if v:
+                            b |= 1 << j
+                    else:
+                        if not v:
+                            b |= 1 << j
+                raw_masks.add(b)
+        if not raw_masks:
             continue
+
+        # 1. Exact column pruning: drop constant columns and duplicate columns
+        #    (two coordinates with the exact same zero-set across all seeds
+        #    are identically equal on every nonempty meet).
+        seeds_sorted = sorted(raw_masks)
+        m_raw = len(seeds_sorted)
+        k_raw = len(sub)
+        seen_zero_sigs: set[int] = set()
+        kept_cols: list[int] = []
+        full_seed_mask = (1 << m_raw) - 1
+        for j in range(k_raw):
+            z_sig = 0
+            for idx, sm in enumerate(seeds_sorted):
+                if not ((sm >> j) & 1):
+                    z_sig |= 1 << idx
+            if z_sig == 0 or z_sig == full_seed_mask:
+                continue
+            if z_sig not in seen_zero_sigs:
+                seen_zero_sigs.add(z_sig)
+                kept_cols.append(j)
+
+        if not kept_cols:
+            if best_cnt < 1:
+                best_cnt = 1
+                best_info = {"ao_props": k_raw, "uniq_seeds": m_raw, "sum_semilattice": 1}
+            continue
+
+        # Re-encode seeds onto kept_cols (unique bitmasks)
+        k = len(kept_cols)
+        proj_masks_set: set[int] = set()
+        for sm in seeds_sorted:
+            nb = 0
+            for nj, oj in enumerate(kept_cols):
+                if (sm >> oj) & 1:
+                    nb |= 1 << nj
+            proj_masks_set.add(nb)
+
+        # 2. Exact meet-irreducible pruning: drop any seed x that equals the
+        #    nonempty bitwise AND of strictly larger seeds {t in S : t > x}.
+        #    By induction on decreasing popcount, the remaining meet-irreducible
+        #    generators produce the exact same nonempty meet-semilattice.
+        all_ones = (1 << k) - 1
+        by_pop_desc = sorted(proj_masks_set, key=lambda x: (-x.bit_count(), x))
+        irreducible: list[int] = []
+        for x in by_pop_desc:
+            acc = all_ones
+            found_sup = False
+            for t in irreducible:
+                if (t & x) == x:
+                    acc &= t
+                    found_sup = True
+                    if acc == x:
+                        break
+            if not (found_sup and acc == x):
+                irreducible.append(x)
+
+        irreducible.sort()
+        m = len(irreducible)
+        inst_key = (k, tuple(irreducible))
+        if inst_key in seen_reduced_instances:
+            continue
+        seen_reduced_instances.add(inst_key)
+
         clauses: list[Clause] = [tuple(k + 1 + i for i in range(m))]
-        for j, p in enumerate(sub):
+        for j in range(k):
             yv = j + 1
-            if rule_of[p] == "AND":
-                zeros = [k + 1 + i for i in range(m) if not seeds[i][j]]
-                if not zeros:
-                    clauses.append((yv,))
-                else:
-                    for sv in zeros:
-                        clauses.append((-yv, -sv))
-                    clauses.append(tuple(zeros + [yv]))
+            zeros = [k + 1 + i for i in range(m) if not ((irreducible[i] >> j) & 1)]
+            if not zeros:
+                clauses.append((yv,))
             else:
-                ones = [k + 1 + i for i in range(m) if seeds[i][j]]
-                if not ones:
-                    clauses.append((-yv,))
-                else:
-                    for sv in ones:
-                        clauses.append((-sv, yv))
-                    clauses.append(tuple([-yv] + ones))
+                for sv in zeros:
+                    clauses.append((-yv, -sv))
+                clauses.append(tuple(zeros + [yv]))
 
         cnt, _backend = exact_model_count(
             k + m, clauses, sampling_set=list(range(1, k + 1))
@@ -1588,8 +1780,10 @@ def exact_sum_semilattice_count(
         if int(cnt) > best_cnt:
             best_cnt = int(cnt)
             best_info = {
-                "ao_props": k,
-                "uniq_seeds": m,
+                "ao_props": k_raw,
+                "uniq_seeds": m_raw,
+                "irreducible_seeds": m,
+                "active_cols": k,
                 "sum_semilattice": best_cnt,
             }
 
@@ -1676,8 +1870,8 @@ def compile_bitwise_unary(
     )
     # Known cross-property correspondences to check before falling back to small LUTs
     cross_sources: dict[str, tuple[str, ...]] = {
-        "arc-connected": ("path-connected",),
-        "locally-arc-connected": ("locally-path-connected",),
+        "injectively-path-connected": ("path-connected",),
+        "locally-injectively-path-connected": ("locally-path-connected",),
         "has-countable-dispersion-set": ("countable",),
         "t1": ("r0",),
         "t2": ("r1",),
@@ -1723,9 +1917,9 @@ def compile_bitwise_unary(
             dep_cands.append(card_cluster)
             if "has-countable-dispersion-set" in idx_of and idx_of["has-countable-dispersion-set"] not in card_cluster:
                 dep_cands.append(card_cluster + (idx_of["has-countable-dispersion-set"],))
-        elif p == "arc-connected" and "path-connected" in idx_of:
+        elif p == "injectively-path-connected" and "path-connected" in idx_of:
             dep_cands.append((i, idx_of["path-connected"]))
-        elif p == "locally-arc-connected" and "locally-path-connected" in idx_of:
+        elif p == "locally-injectively-path-connected" and "locally-path-connected" in idx_of:
             dep_cands.append((i, idx_of["locally-path-connected"]))
         elif p in ("limit-point-compact", "anticompact"):
             deps_l = [idx_of[q] for q in (p, "anticompact", "compact", "countable") if q in idx_of]
@@ -2687,13 +2881,59 @@ class GlobalBoundsReport:
         }
 
 
-def _greedy_distinct_count(profiles: Sequence[Mapping[str, bool]]) -> int:
+def _greedy_distinct_count(
+    profiles: Sequence[Mapping[str, bool]],
+    *,
+    seed_profiles: Sequence[Mapping[str, bool]] = (),
+) -> int:
+    """Count provably pairwise-distinct profiles, optionally seeded by complete profiles.
+
+    Every kept profile disagrees with every earlier kept profile on at least one
+    shared settled property, guaranteeing a sound lower bound on the number of
+    distinct complete profiles realised.
+    """
+    distinct: list[Mapping[str, bool]] = list(seed_profiles)
     ordered = sorted(profiles, key=len, reverse=True)
-    distinct: list[Mapping[str, bool]] = []
     for prof in ordered:
+        if not prof:
+            continue
         if all(any(p in other and other[p] != v for p, v in prof.items()) for other in distinct):
             distinct.append(prof)
     return len(distinct)
+
+
+def count_study_distinct_profiles(
+    target_props: Sequence[str],
+    ambient: Sequence[str],
+    space_rows: SpaceRowCache,
+    *,
+    complete_zfc_bits: Iterable[ProfileBits] = (),
+    complete_cons_bits: Iterable[ProfileBits] = (),
+) -> tuple[int, int, int, int]:
+    """Compute pairwise-distinct named & closure lower bounds on a study (including partial spaces).
+
+    Returns ``(l_zfc_named_distinct, l_zfc_total, l_cons_named_distinct, l_cons_total)``.
+    """
+    amb_req = [(a[1:], False) if a.startswith("~") else (a, True) for a in ambient]
+    zfc_partials: list[dict[str, bool]] = []
+    all_partials: list[dict[str, bool]] = []
+    for _sid, is_zfc, vals in space_rows:
+        if any(vals.get(ap) is not aval for ap, aval in amb_req):
+            continue
+        sub = {p: vals[p] for p in target_props if p in vals}
+        if not sub:
+            continue
+        all_partials.append(sub)
+        if is_zfc:
+            zfc_partials.append(sub)
+
+    zfc_seed = [decode_profile(b, target_props) for b in complete_zfc_bits]
+    cons_seed = [decode_profile(b, target_props) for b in complete_cons_bits]
+    l_zfc_named = _greedy_distinct_count(zfc_partials)
+    l_cons_named = _greedy_distinct_count(all_partials)
+    l_zfc_total = _greedy_distinct_count(zfc_partials, seed_profiles=zfc_seed)
+    l_cons_total = _greedy_distinct_count(all_partials, seed_profiles=cons_seed)
+    return l_zfc_named, l_zfc_total, l_cons_named, l_cons_total
 
 
 def assess_global_bounds(

@@ -1,9 +1,9 @@
 ---
-name: The indiscrete double of a nontrivial arc-connected space is arc connected
+name: The indiscrete double of a nontrivial injectively-path-connected space is injectively path connected
 kind: transfer
 operator: indiscrete-double
 clauses:
-  - [~arg1.arc-connected, result.arc-connected]
+  - [~arg1.injectively-path-connected, result.injectively-path-connected]
 conditions: [arg1.nontrivial]
 status: lean
 lean: TopologyByExample.IndiscreteDouble.injectivelyPathConnectedSpace_of
@@ -11,7 +11,7 @@ lean_proof: "fun _ ↦ TopologyByExample.IndiscreteDouble.injectivelyPathConnect
 ---
 ## Statement
 
-If $X$ has at least two points and is [arc connected](../properties/arc-connected.md), then its [indiscrete double](../operators/indiscrete-double.md) $X \times I_2$ is arc connected.
+If $X$ has at least two points and is [injectively path connected](../properties/injectively-path-connected.md), then its [indiscrete double](../operators/indiscrete-double.md) $X \times I_2$ is injectively path connected.
 
 ## Proof
 

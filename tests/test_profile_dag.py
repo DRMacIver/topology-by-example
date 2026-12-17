@@ -9,12 +9,14 @@ from topology_by_example.content import load_content
 from topology_by_example.profile_dag import (
     OperatorEngine,
     ProfileDAGReport,
+    TheoryCNF,
     analyze_obstructions,
     build_profile_dag,
     compile_bitwise_sum,
     compute_cones,
     condense_dag,
     count_dag_worlds,
+    count_study_distinct_profiles,
     decode_profile,
     discover_symbolic_reductions,
     encode_profile,
@@ -152,6 +154,50 @@ def test_analyze_obstructions_cone_invariants_and_excluding_tuples():
     assert sinks[0].minimal_excluding_tuples == ((("c", True),),)
     assert len(sources) == 1
     assert sources[0].cone_rows == 3
+
+
+def test_count_all_conditional_union_avoids_aux_contradiction():
+    """Projected conditional counting gives each axiom context its own auxiliary variable copy."""
+    # target=1, aux=2. Under CH: target -> aux (-1, 2). Under ~CH: target -> ~aux (-1, -2).
+    # Projected onto target alone, target=True survives CH (with aux=True) AND survives ~CH
+    # (with aux=False), so BOTH assignments to target survive (count == 2), whereas naively
+    # conjoining CH and ~CH on the shared aux variable would falsely exclude target=True!
+    th = TheoryCNF(
+        all_props=("target", "aux"),
+        var={"target": 1, "aux": 2},
+        zfc_clauses=(),
+        conditional_clauses={
+            ("ch",): ((-1, 2),),
+            ("~ch",): ((-1, -2),),
+        },
+    )
+    u_proj, _ = th.count_all_conditional_union(target_props=("target",))
+    assert u_proj == 2
+    # Unprojected (full 2-prop space): (target=True, aux=True) is refuted by ~CH and
+    # (target=True, aux=False) is refuted by CH, so only the 2 target=False rows survive.
+    u_full, _ = th.count_all_conditional_union(target_props=None)
+    assert u_full == 2
+
+
+def test_count_study_distinct_profiles_includes_incompatible_partials():
+    """Partial-profile spaces incompatible with complete witnesses count toward study lower bounds."""
+    props = ("a", "b", "c")
+    rows = [
+        ("complete-1", True, {"amb": True, "a": True, "b": True, "c": True}),
+        ("partial-2", True, {"amb": True, "a": True, "b": False}),
+        ("partial-3", True, {"amb": True, "a": False}),
+        ("partial-dup", True, {"amb": True, "a": True}),  # compatible with complete-1 and partial-2
+        ("cond-4", False, {"amb": True, "a": False, "c": False}),
+        ("outside", True, {"amb": False, "a": False, "b": False, "c": False}),
+    ]
+    comp_bits = [encode_profile({"a": True, "b": True, "c": True}, props)]
+    lzn, lzt, lcn, lct = count_study_distinct_profiles(
+        props, ("amb",), rows, complete_zfc_bits=comp_bits, complete_cons_bits=comp_bits
+    )
+    assert lzn == 3
+    assert lzt == 3
+    assert lcn >= 3
+    assert lct >= 3
 
 
 @pytest.mark.integration

@@ -4416,9 +4416,23 @@ class Site:
             return Markup(f"{val:,.0f}")
         return Markup(f"{int(round(val)):,}")
 
+    @staticmethod
+    def _compact_plain(n: float | int) -> str:
+        val = float(n)
+        if val >= 1e12:
+            mant, exp = f"{val:.2e}".split("e")
+            return f"{mant} × 10^{int(exp)}"
+        if val >= 1e9:
+            return f"{val / 1e9:.2f}B"
+        if val >= 1e6:
+            return f"{val / 1e6:.2f}M"
+        if val >= 1e4:
+            return f"{val:,.0f}"
+        return f"{int(round(val)):,}"
+
     def bounds_svg(self, scope: str = "all", title: str | None = None) -> Markup:
         from ..scoring import render_bounds_svg
-        pts = []
+        snaps_sb: list[tuple[Any, Any]] = []
         for snap in self.bounds_history:
             if scope == "main":
                 sb = snap.main
@@ -4427,9 +4441,10 @@ class Site:
             else:
                 sb = snap.studies.get(scope)
             if sb is not None:
-                pts.append((snap.date, f"{snap.date} ({snap.label})", sb))
-        if not pts:
+                snaps_sb.append((snap, sb))
+        if not snaps_sb:
             return Markup("")
+        pts = [(snap.date, f"{snap.date} ({snap.label})", sb) for snap, sb in snaps_sb]
         chart_title = title or (
             "All tracked properties — combinatorial bounds over time"
             if scope == "all"
@@ -4437,7 +4452,56 @@ class Site:
                   else f"{self.plain('slice', scope)} — bounds over time")
         )
         h = 330 if scope in ("main", "all") else 260
-        return Markup(render_bounds_svg(pts, title=chart_title, width=820, height=h))
+        svg_html = render_bounds_svg(pts, title=chart_title, width=820, height=h)
+        if len(snaps_sb) < 2:
+            return Markup(svg_html)
+
+        target_n_props = max(sb.n_props for _, sb in snaps_sb)
+        js_points = []
+        for snap, sb in snaps_sb:
+            pad = max(0, target_n_props - sb.n_props)
+            js_points.append(
+                {
+                    "ts": snap.effective_timestamp,
+                    "label": snap.label,
+                    "n": sb.n_props,
+                    "pad": pad,
+                    "uZfc": round(sb.log2_u_zfc + pad, 4),
+                    "uEff": round(sb.log2_u_zfc_eff + pad, 4),
+                    "uCons": round(sb.log2_u_cons_eff + pad, 4),
+                    "lZfc": round(sb.log2_l_zfc, 4),
+                    "uRaw": self._compact_plain(sb.u_zfc_eff),
+                    "lRaw": self._compact_plain(sb.l_zfc_eff),
+                    "gap": round(max(0.0, (sb.log2_u_zfc_eff + pad) - sb.log2_l_zfc), 4),
+                }
+            )
+        payload = {
+            "title": chart_title,
+            "width": 820,
+            "height": h,
+            "targetN": target_n_props,
+            "points": js_points,
+        }
+        json_str = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
+        return Markup(
+            '<div class="bounds-interactive" data-bounds-chart>'
+            '<div class="bounds-toolbar" hidden>'
+            '<div class="bounds-presets" role="group" aria-label="Time range">'
+            '<button type="button" data-range="all" class="is-active">All</button>'
+            '<button type="button" data-range="7d">7d</button>'
+            '<button type="button" data-range="48h">48h</button>'
+            '<button type="button" data-range="24h">24h</button>'
+            '</div>'
+            '<span class="bounds-range-label">Drag on chart to zoom · UTC</span>'
+            '<button type="button" class="bounds-reset" hidden>Reset zoom</button>'
+            '</div>'
+            '<div class="bounds-stage">'
+            f'{svg_html}'
+            '<div class="bounds-tooltip" hidden></div>'
+            '</div>'
+            f'<script type="application/json" class="bounds-chart-data">{json_str}</script>'
+            '</div>'
+        )
 
     def catalogue_domains(self) -> list[tuple[str, str, int, int, int, int]]:
         """Each domain in ``self.catalogue`` as ``(slug, label, total, open, solved, tier_s)``,
