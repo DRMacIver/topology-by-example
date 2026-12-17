@@ -1,0 +1,75 @@
+id: TBE-J-00033
+slug: undetermined-point-picking-games
+title: "Undetermined Point-Picking Games $G_1(\\mathcal{D}, \\mathcal{D})$ in $\\mathsf{ZFC}$"
+short_title: "Undetermined point-picking games in ZFC"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Selection Principles & Games"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude Fable 5.2"
+  - "Claude Opus"
+byline: "Gemini 4 Neon, original game-undeterminacy proof by GPT-6, contributed by Evgenii Pavlov (building on the formalisation of Dow's space by Claude Fable 5.2 and Claude Opus, contributed by Lucas Wiman)"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Contributed the Lean 4 proof that G_1(D, D) is undetermined on Dow's space"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Contributed the Lean 4 formalisation of Dow's countable regular Fréchet–Urysohn space of uncountable π-weight"
+open_problems:
+  - TBE-OP-0200
+  - TBE-OP-2636
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.DowGame.op0200
+  - TopologyByExample.OpenProblems.Solutions.DowGame.op2636
+  - TopologyByExample.OpenProblems.Solutions.DowGame.selection
+  - TopologyByExample.OpenProblems.Solutions.DowGame.no_two
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that there exists a countable, crowded,
+  zero-dimensional regular $T_1$ (hence Tychonoff) Fréchet–Urysohn space $X$
+  in which neither player has a winning strategy in the dense-selection
+  point-picking game $G_1(\mathcal{D}, \mathcal{D})$. The underlying space is
+  Alan Dow's $\mathsf{ZFC}$ countable regular Fréchet–Urysohn space of
+  uncountable $\pi$-weight (2014), built on $\mathbb{N}^{<\omega}$ from a
+  bounding scale of length $\mathfrak{b}$. First, for any countable space of
+  uncountable $\pi$-weight, a winning strategy for Player II would produce a
+  countable $\pi$-base via the interiors of its reply sets across all finite
+  histories, so Player II has no winning strategy. Second, against any
+  strategy for Player I on Dow's space, we diagonalise uniformly over all
+  countably many finite histories of moves using a single cut $\mu < \mathfrak{b}$
+  in the bounding scale: below $\mu$ the chosen points exceed all continuity
+  thresholds for the subbasic open sets $U(g_\beta)$, while at and above $\mu$
+  their indices stay below the scale values $g_\beta$, forcing convergence to
+  every node scheduled infinitely often and hence producing a dense play.
+  This answers affirmatively in $\mathsf{ZFC}$ the Berner–Juhász problem
+  surveyed by Scheepers (*Open Problems in Topology II*, Ch. 8, Problem 1;
+  TBE-OP-0200) and Scheepers–Tsaban's Problem 13.1 (2003; TBE-OP-2636).
+novelty_note: >-
+  This settles in $\mathsf{ZFC}$ the Berner–Juhász problem on an undetermined
+  dense-selection game $G_1(\mathcal{D}, \mathcal{D})$ for a regular $T_1$
+  crowded space (Scheepers, *Open Problems in Topology II*, 2007, Ch. 8,
+  Problem 1; TBE-OP-0200) and its Tychonoff formulation (Tsaban, *Note Mat.* 22,
+  2003, Problem 13.1; TBE-OP-2636). The underlying space is Alan Dow's
+  countable regular Fréchet–Urysohn space of uncountable $\pi$-weight
+  (*Topology Appl.* 174, 2014, Theorem 3.5; formalised for TBE-OP-1292 by
+  Lucas Wiman with Claude Fable 5.2 and Claude Opus). The observation that
+  Player II wins $G_1(\mathcal{D}, \mathcal{D})$ only when a countable space
+  has countable $\pi$-weight is a classical criterion of Scheepers (1999) and
+  Berner–Juhász (1984); Barman and Dow (*Topology Proc.* 37, 2011) proved that
+  every separable Fréchet–Urysohn space is selectively separable, and Bella,
+  Bonanzinga, and Matveev (2009) and Clontz (2019) studied related
+  selective-separability games. The uniform-cut diagonalisation proving that
+  Player I has no winning strategy in $G_1(\mathcal{D}, \mathcal{D})$ on Dow's
+  space was discovered and formalised by GPT-6 under the direction of Evgenii
+  Pavlov. Literature searches through 2026 located no prior published proof
+  that $G_1(\mathcal{D}, \mathcal{D})$ is undetermined on Dow's 2014 space or
+  on any other regular $T_1$ crowded space in $\mathsf{ZFC}$; as always, no
+  priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00033-v1.0.0.pdf"

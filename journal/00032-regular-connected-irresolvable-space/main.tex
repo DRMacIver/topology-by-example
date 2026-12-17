@@ -1,0 +1,399 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\used}{\operatorname{used}}
+\newcommand{\Real}{\operatorname{Real}}
+\newcommand{\Seeds}{\operatorname{Seeds}}
+\newcommand{\Core}{\operatorname{Core}}
+\newcommand{\zero}{\mathbf{0}}
+
+\title[An Infinite Regular Connected Irresolvable Space]{An Infinite Regular Connected Irresolvable Space in $\ZFC$}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct in $\ZFC$ an infinite Tychonoff (in particular, regular $T_1$) connected irresolvable topological space, answering Question~1 of Pavlov (2007) and the corresponding Tychonoff question of Comfort and Garc\'ia-Ferreira (1996). The space is obtained as a dense subspace $X$ of the Tychonoff cube $\I^{2^{\cont}}$ of cardinality at most $\cont$. Starting from a countably independent matrix of entries in $\I$ indexed by a continuum-sized set of rows and $2^{\cont}$ labels, a transfinite recursion over all two-colourings of the rows adapts Lipin's coordinate modification: at each stage $\alpha < 2^{\cont}$, a fresh label is chosen and selectively zeroed on one colour inside a nonempty basic open region so that an open subset of the cube separates the two colours, while simultaneously attaching full vertical intervals to a finitely supported connected auxiliary set. Because closures of open subsets of a Tychonoff cube depend on at most countably many coordinates, any subspace reproducing all countable projections of a dense connected subset of $\I^{2^{\cont}}$ is itself dense and connected; the transfinite invariants ensure that $X$ reproduces every countable projection of the final connected auxiliary set.
+\end{abstract}
+\JournalMasthead{TBE-J-00032}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra, contributed by Deklan Webster. Settles \TbeOp{0075}. Article page: \url{https://topologybyexample.com/journal/00032/}. CC BY 4.0.}
+
+\section{Introduction}
+
+A topological space $X$ is \emph{resolvable} if it contains two disjoint dense subsets, and \emph{irresolvable} otherwise. Resolvability was introduced by Hewitt~\cite{Hewitt1943}, who proved that many familiar spaces without isolated points---including locally compact Hausdorff spaces and first-countable spaces---are resolvable, and constructed crowded irresolvable topologies via maximal expansions. Ten years later, Padmavally~\cite{Padmavally1953} constructed an infinite connected irresolvable Hausdorff space, and Ceder and Pearson~\cite{CederPearson1967} initiated the systematic study of maximal resolvability and its interaction with products and separation axioms.
+
+A longstanding question in general topology asks whether connectedness and regularity (or complete regularity) together force resolvability. Comfort and Garc\'ia-Ferreira~\cite{CGF1996} asked whether there exists an infinite Tychonoff connected irresolvable space, and Pavlov~\cite[Ch.~7, Question~1, p.~52]{Pavlov2007} highlighted the regular version as the opening question of his survey in \emph{Open Problems in Topology~II} (\TbeOp{0075}):
+\begin{quote}
+  \emph{Does there exist an infinite regular $T_1$ connected irresolvable topological space?}
+\end{quote}
+Costantini~\cite{Costantini2005} proved that every crowded regular \emph{locally} connected space is $\omega$-resolvable, so no regular connected irresolvable example can be locally connected. More recently, Lipin~\cite{Lipin2024} developed a coordinate-modification technique in Tychonoff cubes to construct, under cardinal-arithmetic hypotheses, Tychonoff and regular pseudocompact connected spaces that are not $\kappa^+$-resolvable.
+
+In this paper we adapt Lipin's coordinate modification to prove in $\ZFC$ that an infinite Tychonoff connected irresolvable space exists, settling Pavlov's Question~1 and Comfort and Garc\'ia-Ferreira's Tychonoff question simultaneously.
+
+\begin{theorem}\label{thm:main}
+In $\ZFC$, there exists an infinite dense connected irresolvable subspace $X$ of the Tychonoff cube $\I^{2^{\cont}}$ of cardinality at most $\cont$. In particular, $X$ is an infinite Tychonoff (hence regular and $T_1$) connected irresolvable topological space.
+\end{theorem}
+
+\begin{remark}[Literature status]
+The coordinate-zeroing step in \cref{sec:recursion} adapts the modification method in Theorem~3.3 of Lipin~\cite{Lipin2024}, replacing higher resolvability and pseudocompactness requirements by an inductive connected auxiliary set of finitely supported points in $\I^{2^{\cont}}$ so that no extra set-theoretic assumptions are needed. Literature searches through 2026 for regular or Tychonoff connected irresolvable spaces in $\ZFC$ located no prior verified proof of \cref{thm:main}. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Connectedness from countable projections in a cube}\label{sec:cube}
+
+Throughout this section, let $I$ be an arbitrary index set and let $Y = \I^I$ be the Tychonoff cube equipped with the product topology. For a subset $J \subseteq I$ and $y \in Y$, we define the \emph{patching map} $\Phi_{J,y} : Y \to Y$ by
+\[
+  \Phi_{J,y}(x)(i) \;=\; \begin{cases}
+    x(i) & \text{if } i \in J,\\
+    y(i) & \text{if } i \notin J.
+  \end{cases}
+\]
+Each coordinate of $\Phi_{J,y}$ is either a coordinate projection or a constant map, so $\Phi_{J,y}$ is continuous.
+
+\begin{definition}\label{def:depends}
+Let $J \subseteq I$ and $A \subseteq Y$. We say that $A$ \emph{depends only on $J$} if for all $x, y \in Y$, whenever $x|_J = y|_J$ and $x \in A$, we have $y \in A$.
+\end{definition}
+
+Every basic open set in $Y$ depends only on a finite subset of $I$. We first record the classical countable chain condition for Tychonoff cubes (cf.~\cite{RossStone1964}) with a short self-contained proof.
+
+\begin{lemma}[Countable chain condition for $\I^I$]\label{lem:ccc}
+Every pairwise disjoint family of nonempty open subsets of $Y = \I^I$ is countable.
+\end{lemma}
+
+\begin{proof}
+Since $\I$ has a countable base $\mathcal{B}_0$ of nonempty open sets (for instance, open intervals with rational endpoints intersected with $\I$), every nonempty open subset of $Y$ contains a basic open box of the form
+\[
+  B(F, u) \;=\; \{x \in Y : x(i) \in u(i) \text{ for all } i \in F\},
+\]
+where $F \subseteq I$ is finite and $u : F \to \mathcal{B}_0$. Thus it suffices to show that no uncountable pairwise disjoint family $\mathcal{U}$ of such basic boxes exists.
+
+Suppose towards a contradiction that such an uncountable family exists. By the pigeonhole principle, some $n \in \N$ occurs as $|F|$ for uncountably many boxes in the family; let $n \in \N$ be minimal such that there exists an uncountable pairwise disjoint family $\mathcal{U}$ of basic boxes $B(F_U, u_U)$ with $|F_U| \le n$ for all $U \in \mathcal{U}$. Clearly $n \ge 1$, because any box with $F_U = \emptyset$ is all of $Y$.
+
+By Zorn's lemma, choose a maximal subfamily $\mathcal{M} \subseteq \mathcal{U}$ whose supports $\{F_U : U \in \mathcal{M}\}$ are pairwise disjoint. If $U, V \in \mathcal{M}$ are distinct, then $F_U \cap F_V = \emptyset$ implies $U \cap V \neq \emptyset$, contradicting that $\mathcal{U}$ is pairwise disjoint. Hence $|\mathcal{M}| \le 1$, so $S = \bigcup_{U \in \mathcal{M}} F_U$ is finite (in particular, countable). By maximality of $\mathcal{M}$, every $U \in \mathcal{U}$ satisfies $F_U \cap S \neq \emptyset$. Since $S \times \mathcal{B}_0$ is countable, the pigeonhole principle yields an index $i_0 \in S$, a basic open set $B_0 \in \mathcal{B}_0$, and an uncountable subfamily $\mathcal{U}' \subseteq \mathcal{U}$ such that $i_0 \in F_U$ and $u_U(i_0) = B_0$ for every $U \in \mathcal{U}'$.
+
+For each $U = B(F_U, u_U) \in \mathcal{U}'$, let $U^* = B(F_U \setminus \{i_0\}, u_U|_{F_U \setminus \{i_0\}})$. If $U, V \in \mathcal{U}'$ are distinct and $x \in U^* \cap V^*$, then choosing any $t \in B_0$ and modifying $x$ at coordinate $i_0$ to $t$ produces a point in $U \cap V$, a contradiction. Therefore $\{U^* : U \in \mathcal{U}'\}$ is an uncountable pairwise disjoint family of basic boxes of support size at most $n - 1$, contradicting the minimality of $n$.
+\end{proof}
+
+\begin{lemma}\label{lem:closure-depends}
+If $A \subseteq Y$ depends only on $J \subseteq I$, then $\cl{A}$ depends only on $J$.
+\end{lemma}
+
+\begin{proof}
+Let $x, y \in Y$ satisfy $x|_J = y|_J$ and $x \in \cl{A}$. For every $z \in A$, we have $\Phi_{J,y}(z)|_J = z|_J$, so $\Phi_{J,y}(z) \in A$ because $A$ depends only on $J$. Thus $\Phi_{J,y}(A) \subseteq A$. By continuity of $\Phi_{J,y}$, it follows that $\Phi_{J,y}(\cl{A}) \subseteq \cl{A}$. Since $x|_J = y|_J$, we have $\Phi_{J,y}(x) = y$, and hence $y \in \cl{A}$.
+\end{proof}
+
+\begin{lemma}\label{lem:countable-closure}
+For every open subset $U \subseteq Y$, there exists a countable subset $J \subseteq I$ such that $\cl{U}$ depends only on $J$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{F}$ be the collection of all nonempty open subsets $V \subseteq U$ that depend only on some finite subset of $I$. By Zorn's lemma, let $\mathcal{M} \subseteq \mathcal{F}$ be a maximal pairwise disjoint subfamily. By \cref{lem:ccc}, $\mathcal{M}$ is countable.
+
+We claim that $\cl{U} = \cl{\bigcup \mathcal{M}}$. Since $\bigcup \mathcal{M} \subseteq U$, we have $\cl{\bigcup \mathcal{M}} \subseteq \cl{U}$. Conversely, let $x \in U$ and let $W$ be any open neighbourhood of $x$ in $Y$. Then $W \cap U$ is an open neighbourhood of $x$, so there exists $V \in \mathcal{F}$ with $x \in V \subseteq W \cap U$. If $W \cap \bigcup \mathcal{M} = \emptyset$, then $V$ would be disjoint from every member of $\mathcal{M}$, so $\mathcal{M} \cup \{V\}$ would strictly extend $\mathcal{M}$ (as $x \in V$ implies $V \notin \mathcal{M}$), contradicting maximality. Hence $W \cap \bigcup \mathcal{M} \neq \emptyset$, showing $x \in \cl{\bigcup \mathcal{M}}$. Thus $U \subseteq \cl{\bigcup \mathcal{M}}$, whence $\cl{U} = \cl{\bigcup \mathcal{M}}$.
+
+For each $V \in \mathcal{M}$, choose a finite subset $F_V \subseteq I$ on which $V$ depends, and put $J = \bigcup_{V \in \mathcal{M}} F_V$. Then $J$ is countable and $\bigcup \mathcal{M}$ depends only on $J$. By \cref{lem:closure-depends}, $\cl{U} = \cl{\bigcup \mathcal{M}}$ also depends only on $J$.
+\end{proof}
+
+\begin{proposition}\label{prop:connected-proj}
+Let $C, X \subseteq Y = \I^I$ be subsets such that $C$ is dense and connected in $Y$. Suppose that for every $p \in C$ and every countable subset $J \subseteq I$, there exists $x \in X$ with $x|_J = p|_J$. Then $X$ is dense and connected in $Y$.
+\end{proposition}
+
+\begin{proof}
+We first check that $X$ is dense in $Y$. Let $U \subseteq Y$ be nonempty and open. Since $C$ is dense, there exists $p \in C \cap U$. Choose a basic open set $V \subseteq U$ with $p \in V$ that depends only on a finite subset $J \subseteq I$. By hypothesis, there exists $x \in X$ with $x|_J = p|_J$, so $x \in V \subseteq U$. Thus $X$ is dense in $Y$ (and in particular nonempty).
+
+To prove that $X$ is connected, suppose $U, V \subseteq Y$ are open sets such that $X \subseteq U \cup V$ and both $X \cap U$ and $X \cap V$ are nonempty; we must show that $X \cap U \cap V \neq \emptyset$. Suppose towards a contradiction that $X \cap U \cap V = \emptyset$. Since $X$ is dense in $Y$ and $U \cap V$ is open, we have $U \cap V = \emptyset$. It follows that $U \subseteq Y \setminus \cl{V}$ and $V \subseteq Y \setminus \cl{U}$.
+
+By \cref{lem:countable-closure}, choose countable subsets $J, K \subseteq I$ such that $\cl{U}$ depends only on $J$ and $\cl{V}$ depends only on $K$. We claim that
+\[
+  C \;\subseteq\; (Y \setminus \cl{V}) \cup (Y \setminus \cl{U}).
+\]
+Indeed, let $p \in C$. Since $J \cup K$ is countable, there exists $x \in X$ with $x|_{J \cup K} = p|_{J \cup K}$. Because $X \subseteq U \cup V$, either $x \in U \subseteq Y \setminus \cl{V}$ or $x \in V \subseteq Y \setminus \cl{U}$. In the first case, $x \notin \cl{V}$ and $x|_K = p|_K$ imply $p \notin \cl{V}$ because $\cl{V}$ depends only on $K$; in the second case, $x \notin \cl{U}$ and $x|_J = p|_J$ imply $p \notin \cl{U}$ because $\cl{U}$ depends only on $J$.
+
+Since $U$ and $V$ are nonempty open sets and $C$ is dense in $Y$, there exist $a \in C \cap U \subseteq C \cap (Y \setminus \cl{V})$ and $b \in C \cap V \subseteq C \cap (Y \setminus \cl{U})$. Because $C$ is connected and $Y \setminus \cl{V}$ and $Y \setminus \cl{U}$ are open sets covering $C$ that both meet $C$, their intersection $(Y \setminus \cl{V}) \cap (Y \setminus \cl{U})$ is a nonempty open subset of $Y$. By density of $X$, there exists $y \in X \cap (Y \setminus \cl{V}) \cap (Y \setminus \cl{U})$. Since $U \subseteq \cl{U}$ and $V \subseteq \cl{V}$, we have $y \notin U \cup V$, contradicting $X \subseteq U \cup V$.
+\end{proof}
+
+\section{A countably independent raw matrix}\label{sec:raw}
+
+Set $\Lambda = \pow{\R}$ (the set of \emph{labels}) and
+\[
+  R \;=\; \R^{\N} \times \bigl(\pow{\N} \times \I\bigr)^{\N}
+\]
+(the set of \emph{rows}). Since $|\R| = |\pow{\N}| = |\I| = \cont$ and $\cont^{\aleph_0} = \cont$, we have
+\[
+  |R| \;=\; \cont^{\aleph_0} \cdot (\cont \cdot \cont)^{\aleph_0} \;=\; \cont,
+\]
+and therefore $|\pow{R}| = 2^{\cont} = |\Lambda|$. Let $\kappa$ be the initial ordinal of cardinality $2^{\cont}$, and fix a surjection
+\[
+  f : \kappa \longrightarrow \pow{R}
+\]
+enumerating all subsets (two-colourings) of $R$.
+
+We define a \emph{raw matrix} $\rho : R \times \Lambda \to \I$ as follows. Given a row $r = (b, (t_n, v_n)_{n \in \N}) \in R$ and a label $s \in \Lambda$, if there exists $n \in \N$ with $t_n = b^{-1}(s)$, let $n(r, s)$ be the least such $n$ and set $\rho(r, s) = v_{n(r, s)}$; otherwise set $\rho(r, s) = v_0$.
+
+\begin{lemma}[Countable independence]\label{lem:raw-indep}
+For every countable subset $K \subseteq \Lambda$ and every function $z : \Lambda \to \I$, there exists $r \in R$ such that $\rho(r, s) = z(s)$ for all $s \in K$.
+\end{lemma}
+
+\begin{proof}
+If $K = \emptyset$, any row $r \in R$ works. Suppose $K \neq \emptyset$, and choose a surjection $a : \N \to K$. For each pair $(i, j) \in \N \times \N$, if $a(i) \neq a(j)$ choose a real number $d(i, j)$ in the symmetric difference $a(i) \triangle a(j)$; if $a(i) = a(j)$ set $d(i, j) = 0$. The image $\{d(i, j) : i, j \in \N\}$ is countable and nonempty, so we may choose a sequence $b : \N \to \R$ whose range is $\{d(i, j) : i, j \in \N\}$.
+
+For each $n \in \N$, put $t_n = b^{-1}(a(n)) \subseteq \N$. Observe that if $t_i = t_j$, then $a(i) = a(j)$: indeed, if $a(i) \neq a(j)$, then $d(i, j) = b(k)$ for some $k \in \N$, and $d(i, j) \in a(i) \triangle a(j)$ means $k \in t_i \iff k \notin t_j$, contradicting $t_i = t_j$.
+
+Now define $r = (b, (t_n, z(a(n)))_{n \in \N}) \in R$. For any $s \in K$, write $s = a(i)$ with $i \in \N$. Then $b^{-1}(s) = t_i$, so the least index $m = n(r, s)$ satisfies $t_m = t_i$. By the observation above, $a(m) = a(i) = s$, and hence $\rho(r, s) = z(a(m)) = z(s)$.
+\end{proof}
+
+\section{Transfinite construction of the modified array}\label{sec:recursion}
+
+From now on we work in the Tychonoff cube $Y = \I^{\kappa}$, where $\kappa$ is the initial ordinal of cardinality $2^{\cont}$. For each $\alpha < \kappa$, write $I_\alpha = \{\gamma < \kappa : \gamma < \alpha\}$ and $\overline{I}_\alpha = \{\gamma < \kappa : \gamma \le \alpha\}$. For any point $p \in Y$, let $\supp(p) = \{\alpha < \kappa : p(\alpha) \neq 0\}$ denote its support, and for $\alpha < \kappa$ and $t \in \I$, let $p[\alpha \mapsto t] \in Y$ denote the point equal to $t$ at coordinate $\alpha$ and equal to $p(\gamma)$ for all $\gamma \neq \alpha$. Let $\zero \in Y$ be the identically zero point.
+
+\begin{definition}\label{def:column}
+A \emph{column} is a triple $c = (\lambda_c, S_c, \varphi_c)$ consisting of a label $\lambda_c \in \Lambda$, a set of \emph{spent labels} $S_c \subseteq \Lambda$ with $\lambda_c \in S_c$, and a coordinate function $\varphi_c : R \to \I$ satisfying the \emph{zero-preservation condition}
+\[
+  \rho(r, \lambda_c) = 0 \implies \varphi_c(r) = 0 \qquad \text{for all } r \in R.
+\]
+\end{definition}
+
+Given a family of columns $g = (g_\alpha)_{\alpha < \kappa}$, we define the point map $\pi_g : R \to Y$ by $\pi_g(r)(\alpha) = \varphi_{g_\alpha}(r)$, and for each subset $I \subseteq \kappa$ we set
+\[
+  \used_g(I) \;=\; \bigcup_{\alpha \in I} S_{g_\alpha} \;\subseteq\; \Lambda.
+\]
+Clearly $\lambda_{g_\alpha} \in \used_g(I)$ for every $\alpha \in I$, and $\used_g(I) \subseteq \used_g(L)$ whenever $I \subseteq L$.
+
+\begin{definition}\label{def:realizes}
+Let $g = (g_\alpha)_{\alpha < \kappa}$ be a family of columns, $I \subseteq \kappa$, $T \subseteq \Lambda$, $A \subseteq R$, and $p \in Y$. We write $\Real_g(I, T, A, p)$ if for every countable $J \subseteq I$, every countable $K \subseteq \Lambda \setminus T$, and every function $z : \Lambda \to \I$, there exists $r \in A$ such that
+\[
+  \pi_g(r)|_J = p|_J \qquad\text{and}\qquad \rho(r, \cdot)|_K = z|_K.
+\]
+\end{definition}
+
+Notice that $\Real_g(I, T, A, p)$ is monotone in $T$: if $T \subseteq T'$ and $\Real_g(I, T, A, p)$ holds, then $\Real_g(I, T', A, p)$ holds. Moreover, $\Real_g(I, T, A, p)$ depends only on the restriction of $g$ to $I$.
+
+\begin{definition}\label{def:seeds-core}
+For $I \subseteq \kappa$, define the set of \emph{seeds}
+\[
+  \Seeds_g(I) \;=\; \bigl\{p \in Y : \supp(p) \text{ is finite},\; \supp(p) \subseteq I,\; \text{and } \Real_g\bigl(I, \used_g(I), R, p\bigr)\bigr\},
+\]
+and let $\Core_g(I)$ be the connected component of $\zero$ in the subspace $\Seeds_g(I)$ of $Y$.
+\end{definition}
+
+Note that $\zero \in \Seeds_g(\emptyset)$ (hence $\zero \in \Core_g(\emptyset)$) directly by \cref{lem:raw-indep}, and both $\Seeds_g(I)$ and $\Core_g(I)$ depend only on $(g_\alpha)_{\alpha \in I}$.
+
+\begin{lemma}[Monotonicity of $\Core_g$]\label{lem:core-mono}
+Let $I \subseteq L \subseteq \kappa$. If $\lambda_{g_\alpha} \notin \used_g(I)$ for every $\alpha \in L \setminus I$, then $\Seeds_g(I) \subseteq \Seeds_g(L)$ and hence $\Core_g(I) \subseteq \Core_g(L)$.
+\end{lemma}
+
+\begin{proof}
+Let $p \in \Seeds_g(I)$. Then $\supp(p)$ is finite and $\supp(p) \subseteq I \subseteq L$. To verify $\Real_g(L, \used_g(L), R, p)$, let $J \subseteq L$ and $K \subseteq \Lambda \setminus \used_g(L)$ be countable, and let $z : \Lambda \to \I$. Set $D = \{\lambda_{g_\alpha} : \alpha \in J \setminus I\}$. Then $D$ is countable, and $K \cup D$ is disjoint from $\used_g(I)$: $K$ is disjoint from $\used_g(L) \supseteq \used_g(I)$, and $D$ is disjoint from $\used_g(I)$ by hypothesis. Define $z' : \Lambda \to \I$ by $z'(s) = z(s)$ for $s \in K$ and $z'(s) = 0$ for $s \notin K$.
+
+Applying $\Real_g(I, \used_g(I), R, p)$ to the countable sets $J \cap I \subseteq I$ and $K \cup D \subseteq \Lambda \setminus \used_g(I)$ with $z'$ yields $r \in R$ such that $\pi_g(r)|_{J \cap I} = p|_{J \cap I}$ and $\rho(r, \cdot)|_{K \cup D} = z'|_{K \cup D}$. Then $\rho(r, \cdot)|_K = z|_K$. For $\alpha \in J \cap I$, we have $\pi_g(r)(\alpha) = p(\alpha)$. For $\alpha \in J \setminus I$, we have $\lambda_{g_\alpha} \in \used_g(L)$ and hence $\lambda_{g_\alpha} \notin K$, so $\rho(r, \lambda_{g_\alpha}) = z'(\lambda_{g_\alpha}) = 0$; by zero-preservation of $g_\alpha$, $\pi_g(r)(\alpha) = 0 = p(\alpha)$ (since $\supp(p) \subseteq I$). Thus $p \in \Seeds_g(L)$. Since $\Seeds_g(I) \subseteq \Seeds_g(L)$, the connected component of $\zero$ in $\Seeds_g(I)$ is contained in that of $\Seeds_g(L)$.
+\end{proof}
+
+To keep fresh labels available throughout the recursion, put $\beta(I) = \max(\cont, |I|)$ for each $I \subseteq \kappa$. Since $\kappa$ is the initial ordinal of cardinality $2^{\cont}$, for every $\alpha < \kappa$ we have $|I_\alpha| < 2^{\cont}$ and $\cont < 2^{\cont}$, whence
+\begin{equation}\label{eq:bound-lt}
+  \beta(I_\alpha) \;<\; 2^{\cont} \;=\; |\Lambda|.
+\end{equation}
+
+\begin{lemma}[Cardinal bounds]\label{lem:card-bounds}
+Let $I \subseteq \kappa$.
+\begin{enumerate}[label=(\roman*)]
+  \item $|\Core_g(I)| \le \beta(I)$.
+  \item If $I$ is downward closed in $\kappa$ and $|S_{g_\alpha}| \le \beta(I_\alpha)$ for all $\alpha \in I$, then $|\used_g(I)| \le \beta(I)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Every $p \in \Core_g(I) \subseteq \Seeds_g(I)$ has finite support contained in $I$, so $p$ is uniquely determined by the finite subset $\{(\alpha, p(\alpha)) : \alpha \in \supp(p)\} \subseteq I \times \I$. Since $|I \times \I| = |I| \cdot \cont \le \beta(I)$ and $\beta(I) \ge \cont > \aleph_0$, the set of all finite subsets of $I \times \I$ has cardinality at most $\beta(I)$.
+
+(ii) Since $I$ is downward closed, $I_\alpha \subseteq I$ and hence $|S_{g_\alpha}| \le \beta(I_\alpha) \le \beta(I)$ for every $\alpha \in I$. Therefore $|\used_g(I)| = \bigl|\bigcup_{\alpha \in I} S_{g_\alpha}\bigr| \le |I| \cdot \beta(I) \le \beta(I) \cdot \beta(I) = \beta(I)$.
+\end{proof}
+
+\begin{lemma}[Colour selection]\label{lem:choose-colour}
+Let $I \subseteq \kappa$, $T \subseteq \Lambda$, $p \in Y$, and $A \subseteq R$. If $\Real_g(I, T, R, p)$ holds, then there exists a countable subset $B \subseteq \Lambda$ such that either $\Real_g(I, T \cup B, A, p)$ or $\Real_g(I, T \cup B, R \setminus A, p)$ holds.
+\end{lemma}
+
+\begin{proof}
+If $\Real_g(I, T, A, p)$ holds, take $B = \emptyset$. Otherwise, $\Real_g(I, T, A, p)$ fails, so there exist countable sets $J \subseteq I$ and $K \subseteq \Lambda \setminus T$, together with a function $z : \Lambda \to \I$, such that no $r \in A$ satisfies both $\pi_g(r)|_J = p|_J$ and $\rho(r, \cdot)|_K = z|_K$.
+
+Put $B = K$. We verify $\Real_g(I, T \cup K, R \setminus A, p)$. Let $L \subseteq I$ and $D \subseteq \Lambda \setminus (T \cup K)$ be countable, and let $y : \Lambda \to \I$. Since $K \cap D = \emptyset$, define $w : \Lambda \to \I$ to agree with $z$ on $K$ and with $y$ outside $K$. Applying $\Real_g(I, T, R, p)$ to the countable sets $J \cup L \subseteq I$ and $K \cup D \subseteq \Lambda \setminus T$ with $w$, we obtain $r \in R$ such that $\pi_g(r)|_{J \cup L} = p|_{J \cup L}$ and $\rho(r, \cdot)|_{K \cup D} = w|_{K \cup D}$. In particular, $\pi_g(r)|_J = p|_J$ and $\rho(r, \cdot)|_K = z|_K$, which forces $r \notin A$ by the choice of $(J, K, z)$. Moreover, $\pi_g(r)|_L = p|_L$ and $\rho(r, \cdot)|_D = y|_D$.
+\end{proof}
+
+\begin{lemma}[Stage preparation]\label{lem:prepare}
+Let $\alpha < \kappa$ and $A \subseteq R$, and suppose $|\used_g(I_\alpha)| \le \beta(I_\alpha)$. Then there exists $T \subseteq \Lambda$ with $\used_g(I_\alpha) \subseteq T$ and $|T| \le \beta(I_\alpha)$ such that for every $p \in \Core_g(I_\alpha)$, either $\Real_g(I_\alpha, T, A, p)$ or $\Real_g(I_\alpha, T, R \setminus A, p)$ holds.
+\end{lemma}
+
+\begin{proof}
+For each $p \in \Core_g(I_\alpha) \subseteq \Seeds_g(I_\alpha)$, we have $\Real_g(I_\alpha, \used_g(I_\alpha), R, p)$, so \cref{lem:choose-colour} yields a countable set $B_p \subseteq \Lambda$ such that either $\Real_g(I_\alpha, \used_g(I_\alpha) \cup B_p, A, p)$ or $\Real_g(I_\alpha, \used_g(I_\alpha) \cup B_p, R \setminus A, p)$ holds. Put
+\[
+  T \;=\; \used_g(I_\alpha) \cup \bigcup_{p \in \Core_g(I_\alpha)} B_p.
+\]
+By \cref{lem:card-bounds}(i), $|\Core_g(I_\alpha)| \le \beta(I_\alpha)$, so $|T| \le \beta(I_\alpha) + \beta(I_\alpha) \cdot \aleph_0 = \beta(I_\alpha)$. By monotonicity of $\Real_g$ in its label-avoidance set, every $p \in \Core_g(I_\alpha)$ satisfies $\Real_g(I_\alpha, T, A, p)$ or $\Real_g(I_\alpha, T, R \setminus A, p)$.
+\end{proof}
+
+\begin{definition}\label{def:dense-on}
+For $I \subseteq \kappa$ and $P \subseteq Y$, we say that $P$ is \emph{dense on $I$} if the cylinder set
+\[
+  \{x \in Y : \exists p \in P,\; x|_I = p|_I\}
+\]
+is dense in $Y$.
+\end{definition}
+
+Clearly, if $P \subseteq Q$ and $P$ is dense on $I$, then $Q$ is dense on $I$. Moreover, $P$ is dense on $\kappa$ if and only if $P$ is dense in $Y$.
+
+\begin{lemma}[Limit density]\label{lem:prefix-dense}
+Let $I \subseteq \kappa$ be downward closed. Suppose that for every $\alpha \in I$, we have $\lambda_{g_\alpha} \notin \used_g(I_\alpha)$ and $\Core_g(\overline{I}_\alpha)$ is dense on $\overline{I}_\alpha$. Then $\Core_g(I)$ is dense on $I$.
+\end{lemma}
+
+\begin{proof}
+Let $U \subseteq Y$ be nonempty and open. Pick $x \in U$ and a basic open box $V \subseteq U$ containing $x$ that depends only on a finite set $F \subseteq \kappa$. We seek $w \in V$ and $p \in \Core_g(I)$ such that $w|_I = p|_I$.
+
+If $F \cap I = \emptyset$, then since $\used_g(\emptyset) = \emptyset$, \cref{lem:core-mono} gives $\zero \in \Core_g(\emptyset) \subseteq \Core_g(I)$. Putting $w = \Phi_{I,x}(\zero)$ gives $w|_I = \zero|_I$ and $w|_F = x|_F$, hence $w \in V \subseteq U$.
+
+Suppose instead that $F \cap I \neq \emptyset$, and let $\alpha = \max(F \cap I) \in I$. Then $F \cap I \subseteq \overline{I}_\alpha \subseteq I$. For every $\gamma \in I \setminus \overline{I}_\alpha$, we have $\alpha < \gamma$, so $\overline{I}_\alpha \subseteq I_\gamma$ and thus $\lambda_{g_\gamma} \notin \used_g(I_\gamma) \supseteq \used_g(\overline{I}_\alpha)$. By \cref{lem:core-mono}, $\Core_g(\overline{I}_\alpha) \subseteq \Core_g(I)$. Since $\Core_g(\overline{I}_\alpha)$ is dense on $\overline{I}_\alpha$, there exist $y \in V$ and $p \in \Core_g(\overline{I}_\alpha) \subseteq \Core_g(I)$ such that $y|_{\overline{I}_\alpha} = p|_{\overline{I}_\alpha}$. Now put $w = \Phi_{I,y}(p)$. Then $w|_I = p|_I$; furthermore, for every $\gamma \in F \cap I \subseteq \overline{I}_\alpha$ we have $w(\gamma) = p(\gamma) = y(\gamma)$, while for $\gamma \in F \setminus I$ we have $w(\gamma) = y(\gamma)$. Hence $w|_F = y|_F$, so $w \in V \subseteq U$.
+\end{proof}
+
+\begin{lemma}[Region selection]\label{lem:choose-region}
+Let $I \subseteq \kappa$, $T \subseteq \Lambda$, and $A \subseteq R$. Suppose $\Core_g(I)$ is dense on $I$, and every $p \in \Core_g(I)$ satisfies $\Real_g(I, T, A, p)$ or $\Real_g(I, T, R \setminus A, p)$. Then there exist $B \in \{A, R \setminus A\}$, a nonempty open set $V \subseteq Y$, and a finite subset $F \subseteq I$ such that $V$ depends only on $F$ and the set
+\[
+  \bigl\{p \in \Core_g(I) : p \in V \implies \Real_g(I, T, B, p)\bigr\}
+\]
+is dense on $I$.
+\end{lemma}
+
+\begin{proof}
+Let $P_A = \{p \in \Core_g(I) : \Real_g(I, T, A, p)\}$. If $P_A$ is dense on $I$, take $B = A$, $V = Y$, and $F = \emptyset$.
+
+Suppose $P_A$ is not dense on $I$, so the cylinder set $Q = \{y \in Y : \exists p \in P_A,\; y|_I = p|_I\}$ is not dense in $Y$. Choose $x \in Y \setminus \cl{Q}$ and a basic open neighbourhood $W \subseteq Y \setminus \cl{Q}$ of $x$ that depends only on a finite set $J \subseteq \kappa$. Set $V = \Phi_{I,x}^{-1}(W)$ and $F = J \cap I$. By continuity of $\Phi_{I,x}$, $V$ is open in $Y$; since $\Phi_{I,x}(x) = x \in W$, we have $x \in V$, so $V$ is nonempty. If $y, z \in Y$ satisfy $y|_F = z|_F$, then $\Phi_{I,x}(y)|_J = \Phi_{I,x}(z)|_J$, so $y \in V \iff z \in V$; thus $V$ depends only on the finite set $F \subseteq I$.
+
+Moreover, $P_A \cap V = \emptyset$: if $p \in P_A \cap V$, then $\Phi_{I,x}(p) \in W$ and $\Phi_{I,x}(p)|_I = p|_I$, so $\Phi_{I,x}(p) \in W \cap Q$, contradicting $W \subseteq Y \setminus \cl{Q}$. Consequently, for every $p \in \Core_g(I)$, if $p \in V$ then $p \notin P_A$, and hence $\Real_g(I, T, R \setminus A, p)$ holds. Taking $B = R \setminus A$, the set $\{p \in \Core_g(I) : p \in V \implies \Real_g(I, T, B, p)\}$ is all of $\Core_g(I)$, which is dense on $I$.
+\end{proof}
+
+\begin{lemma}[Attaching vertical intervals]\label{lem:attach}
+Let $\alpha < \kappa$, $B \subseteq R$, $T \subseteq \Lambda$, $V \subseteq Y$ be open, and $F \subseteq I_\alpha$ be countable. Suppose that:
+\begin{enumerate}[label=(\alph*)]
+  \item $V$ depends only on $F$;
+  \item $\used_g(I_\alpha) \subseteq T \subseteq S_{g_\alpha}$ and $\lambda_{g_\alpha} \notin T$;
+  \item for every $r \in R$, if $(\pi_g(r) \in V \implies r \in B)$, then $\varphi_{g_\alpha}(r) = \rho(r, \lambda_{g_\alpha})$.
+\end{enumerate}
+Then:
+\begin{enumerate}[label=(\roman*)]
+  \item For every $p \in \Core_g(I_\alpha)$ satisfying $(p \in V \implies \Real_g(I_\alpha, T, B, p))$ and every $t \in \I$, we have $p[\alpha \mapsto t] \in \Seeds_g(\overline{I}_\alpha)$.
+  \item If $\{p \in \Core_g(I_\alpha) : p \in V \implies \Real_g(I_\alpha, T, B, p)\}$ is dense on $I_\alpha$, then $\Core_g(\overline{I}_\alpha)$ is dense on $\overline{I}_\alpha$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $p \in \Core_g(I_\alpha) \subseteq \Seeds_g(I_\alpha)$, its support $\supp(p)$ is finite and contained in $I_\alpha$. Hence $\supp(p[\alpha \mapsto t]) \subseteq \supp(p) \cup \{\alpha\}$ is finite and contained in $\overline{I}_\alpha$.
+
+To verify $\Real_g(\overline{I}_\alpha, \used_g(\overline{I}_\alpha), R, p[\alpha \mapsto t])$, let $J \subseteq \overline{I}_\alpha$ and $K \subseteq \Lambda \setminus \used_g(\overline{I}_\alpha)$ be countable, and let $z : \Lambda \to \I$. Since $T \subseteq S_{g_\alpha} \subseteq \used_g(\overline{I}_\alpha)$, the set $K$ is disjoint from $T$, and by~(b) we have $\lambda_{g_\alpha} \notin T$; thus the countable set $K' = K \cup \{\lambda_{g_\alpha}\}$ is disjoint from $T$. Also $J' = (J \cap I_\alpha) \cup F$ is a countable subset of $I_\alpha$. Define $z' : \Lambda \to \I$ by setting $z'(\lambda_{g_\alpha}) = t$ and $z'(s) = z(s)$ for all $s \neq \lambda_{g_\alpha}$.
+
+Let $A' = B$ if $p \in V$, and $A' = R$ if $p \notin V$. In either case, $\Real_g(I_\alpha, T, A', p)$ holds (using the hypothesis when $p \in V$, and $\Real_g(I_\alpha, \used_g(I_\alpha), R, p)$ together with $\used_g(I_\alpha) \subseteq T$ when $p \notin V$). Therefore there exists $r \in A'$ such that
+\[
+  \pi_g(r)|_{J'} = p|_{J'} \qquad\text{and}\qquad \rho(r, \cdot)|_{K'} = z'|_{K'}.
+\]
+If $\pi_g(r) \in V$, then because $F \subseteq J'$ and $V$ depends only on $F$, we have $p \in V$, whence $r \in A' = B$. Thus $(\pi_g(r) \in V \implies r \in B)$ holds, and condition~(c) gives
+\[
+  \pi_g(r)(\alpha) \;=\; \varphi_{g_\alpha}(r) \;=\; \rho(r, \lambda_{g_\alpha}) \;=\; z'(\lambda_{g_\alpha}) \;=\; t.
+\]
+For every $\gamma \in J \cap I_\alpha \subseteq J'$, we have $\pi_g(r)(\gamma) = p(\gamma) = p[\alpha \mapsto t](\gamma)$; for $\gamma = \alpha$ (when $\alpha \in J$), $\pi_g(r)(\alpha) = t = p[\alpha \mapsto t](\alpha)$. Finally, for every $s \in K$, since $\lambda_{g_\alpha} \in S_{g_\alpha} \subseteq \used_g(\overline{I}_\alpha)$ and $K \cap \used_g(\overline{I}_\alpha) = \emptyset$, we have $s \neq \lambda_{g_\alpha}$, so $\rho(r, s) = z'(s) = z(s)$. Thus $p[\alpha \mapsto t] \in \Seeds_g(\overline{I}_\alpha)$.
+
+(ii) By~(b), $\lambda_{g_\alpha} \notin \used_g(I_\alpha)$, so \cref{lem:core-mono} yields $\Core_g(I_\alpha) \subseteq \Core_g(\overline{I}_\alpha)$. Let $W \subseteq Y$ be nonempty and open. By hypothesis, there exist $y \in W$ and $p \in \Core_g(I_\alpha)$ such that $(p \in V \implies \Real_g(I_\alpha, T, B, p))$ and $y|_{I_\alpha} = p|_{I_\alpha}$. Consider the continuous path $\gamma : \I \to Y$ defined by $\gamma(t) = p[\alpha \mapsto t]$. By~(i), $\gamma(\I) \subseteq \Seeds_g(\overline{I}_\alpha)$. Since $\gamma(\I)$ is connected and contains $\gamma(p(\alpha)) = p \in \Core_g(I_\alpha) \subseteq \Core_g(\overline{I}_\alpha)$, the entire image $\gamma(\I)$ lies in the connected component $\Core_g(\overline{I}_\alpha)$ of $\zero$ in $\Seeds_g(\overline{I}_\alpha)$. In particular, $q = \gamma(y(\alpha)) \in \Core_g(\overline{I}_\alpha)$ satisfies $y|_{\overline{I}_\alpha} = q|_{\overline{I}_\alpha}$, witnessing that $W$ meets the cylinder set of $\Core_g(\overline{I}_\alpha)$ over $\overline{I}_\alpha$.
+\end{proof}
+
+We now perform the transfinite construction of the columns $(g_\alpha)_{\alpha < \kappa}$.
+
+\begin{proposition}\label{prop:build}
+There exists a family of columns $g = (g_\alpha)_{\alpha < \kappa}$ such that for every $\alpha < \kappa$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\lambda_{g_\alpha} \notin \used_g(I_\alpha)$;
+  \item $|S_{g_\alpha}| \le \beta(I_\alpha)$;
+  \item $\Core_g(\overline{I}_\alpha)$ is dense on $\overline{I}_\alpha$;
+  \item there exist a nonempty open set $W_\alpha \subseteq Y$ and $B_\alpha \in \{f(\alpha), R \setminus f(\alpha)\}$ such that $\pi_g(r) \in W_\alpha \implies r \in B_\alpha$ for all $r \in R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We construct $g_\alpha$ by transfinite recursion on $\alpha < \kappa$ so that properties (1)--(4) hold at stage $\alpha$ (for any completion of the columns beyond $\alpha$; note that (1)--(3) depend only on $(g_\gamma)_{\gamma \le \alpha}$, and in our construction $W_\alpha$ will also depend only on $\overline{I}_\alpha$).
+
+Fix $\alpha < \kappa$ and suppose columns $(g_\gamma)_{\gamma < \alpha}$ have been defined satisfying (1)--(4) for all $\gamma < \alpha$. Extend $(g_\gamma)_{\gamma < \alpha}$ arbitrarily beyond $I_\alpha$ solely to evaluate quantities depending only on $I_\alpha$.
+\begin{itemize}
+  \item By \cref{lem:prefix-dense} applied to the downward-closed set $I_\alpha$, using (1) and (3) for all $\gamma < \alpha$, the set $\Core_g(I_\alpha)$ is dense on $I_\alpha$.
+  \item By \cref{lem:card-bounds}(ii) and (2) for all $\gamma < \alpha$, we have $|\used_g(I_\alpha)| \le \beta(I_\alpha)$.
+  \item Applying \cref{lem:prepare} to $A = f(\alpha)$, choose $T \subseteq \Lambda$ with $\used_g(I_\alpha) \subseteq T$ and $|T| \le \beta(I_\alpha)$ such that every $p \in \Core_g(I_\alpha)$ satisfies $\Real_g(I_\alpha, T, f(\alpha), p)$ or $\Real_g(I_\alpha, T, R \setminus f(\alpha), p)$.
+  \item Applying \cref{lem:choose-region}, choose $B_\alpha \in \{f(\alpha), R \setminus f(\alpha)\}$, a nonempty open set $V \subseteq Y$, and a finite subset $F \subseteq I_\alpha$ such that $V$ depends only on $F$ and $\{p \in \Core_g(I_\alpha) : p \in V \implies \Real_g(I_\alpha, T, B_\alpha, p)\}$ is dense on $I_\alpha$.
+  \item By~\eqref{eq:bound-lt}, $|T| \le \beta(I_\alpha) < |\Lambda|$, so we may choose a fresh label $s \in \Lambda \setminus T$.
+\end{itemize}
+Because $V$ depends only on $F \subseteq I_\alpha$, the truth value of $\pi_g(r) \in V$ depends only on $(g_\gamma)_{\gamma < \alpha}$. Define the column $g_\alpha = (\lambda_{g_\alpha}, S_{g_\alpha}, \varphi_{g_\alpha})$ by
+\[
+  \lambda_{g_\alpha} = s, \qquad S_{g_\alpha} = T \cup \{s\}, \qquad
+  \varphi_{g_\alpha}(r) \;=\; \begin{cases}
+    0 & \text{if } \pi_g(r) \in V \text{ and } r \notin B_\alpha,\\
+    \rho(r, s) & \text{otherwise.}
+  \end{cases}
+\]
+This is a valid column: $s \in S_{g_\alpha}$, and if $\rho(r, s) = 0$ then $\varphi_{g_\alpha}(r) = 0$ in both branches. We verify (1)--(4) for any extension of $(g_\gamma)_{\gamma \le \alpha}$ to $\kappa$:
+\begin{enumerate}[label=(\arabic*)]
+  \item Since $s \notin T$ and $\used_g(I_\alpha) \subseteq T$, we have $\lambda_{g_\alpha} \notin \used_g(I_\alpha)$.
+  \item $|S_{g_\alpha}| = |T \cup \{s\}| \le \beta(I_\alpha) + 1 = \beta(I_\alpha)$.
+  \item If $r \in R$ satisfies $(\pi_g(r) \in V \implies r \in B_\alpha)$, then the first branch in the definition of $\varphi_{g_\alpha}(r)$ does not occur, so $\varphi_{g_\alpha}(r) = \rho(r, s)$. All hypotheses of \cref{lem:attach} are therefore met, and \cref{lem:attach}(ii) yields that $\Core_g(\overline{I}_\alpha)$ is dense on $\overline{I}_\alpha$.
+  \item Put $W_\alpha = V \cap \{x \in Y : x(\alpha) \neq 0\}$. Clearly $W_\alpha$ is open in $Y$. To see that $W_\alpha$ is nonempty, pick any $x \in V$; since $V$ depends only on $F \subseteq I_\alpha$ and $\alpha \notin F$, the point $x[\alpha \mapsto 1]$ lies in $V$ and has $\alpha$-th coordinate $1 \neq 0$, so $x[\alpha \mapsto 1] \in W_\alpha$. Finally, if $r \in R$ satisfies $\pi_g(r) \in W_\alpha$, then $\pi_g(r) \in V$ and $\varphi_{g_\alpha}(r) = \pi_g(r)(\alpha) \neq 0$, which by definition of $\varphi_{g_\alpha}$ forces $r \in B_\alpha$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:main}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $g = (g_\alpha)_{\alpha < \kappa}$ be the family of columns constructed in \cref{prop:build}, and let
+\[
+  X \;=\; \pi_g(R) \;\subseteq\; Y \;=\; \I^{\kappa},
+\]
+equipped with the subspace topology. Since $Y = \I^{\kappa}$ is a Tychonoff cube, $X$ is Tychonoff (in particular, regular and $T_1$). Moreover, $|X| \le |R| = \cont$.
+
+\emph{Connectedness, density, and infinitude.}
+Set $C = \Core_g(\kappa) \subseteq Y$. By definition, $C$ is a connected component of $\Seeds_g(\kappa)$ and is therefore connected. Applying \cref{lem:prefix-dense} to the downward-closed set $I = \kappa$, using properties~(1) and~(3) of \cref{prop:build}, we conclude that $C$ is dense on $\kappa$, which means $C$ is dense in $Y$.
+
+For any $p \in C \subseteq \Seeds_g(\kappa)$ and any countable $J \subseteq \kappa$, applying $\Real_g(\kappa, \used_g(\kappa), R, p)$ with $K = \emptyset$ produces a row $r \in R$ with $\pi_g(r)|_J = p|_J$, so $x = \pi_g(r) \in X$ agrees with $p$ on $J$. By \cref{prop:connected-proj}, $X$ is dense and connected in $Y$. Because $\kappa = 2^{\cont} \ge 1$, the cube $Y = \I^{\kappa}$ contains infinitely many pairwise disjoint nonempty open sets (for instance, preimages of pairwise disjoint open intervals in $\I$ under the $0$-th coordinate projection), so the dense subspace $X$ is infinite.
+
+\emph{Irresolvability.}
+Suppose towards a contradiction that $X$ has two disjoint dense subsets $D_1, D_2 \subseteq X$. Consider the preimage
+\[
+  A \;=\; \{r \in R : \pi_g(r) \in D_1\} \;\subseteq\; R.
+\]
+Since $f : \kappa \to \pow{R}$ is surjective, there exists $\alpha < \kappa$ with $f(\alpha) = A$. By property~(4) of \cref{prop:build}, there exist a nonempty open set $W_\alpha \subseteq Y$ and $B_\alpha \in \{A, R \setminus A\}$ such that $\pi_g(r) \in W_\alpha \implies r \in B_\alpha$ for all $r \in R$. Because $X$ is dense in $Y$, the open subset $W_\alpha \cap X$ of $X$ is nonempty.
+\begin{itemize}
+  \item If $B_\alpha = A$, then because $D_2$ is dense in $X$, there exists $x \in D_2 \cap W_\alpha \cap X$. Write $x = \pi_g(r)$ with $r \in R$. Then $\pi_g(r) \in W_\alpha$ implies $r \in B_\alpha = A$, so $x = \pi_g(r) \in D_1$, contradicting $D_1 \cap D_2 = \emptyset$.
+  \item If $B_\alpha = R \setminus A$, then because $D_1$ is dense in $X$, there exists $x = \pi_g(r) \in D_1 \cap W_\alpha \cap X$. Then $\pi_g(r) \in W_\alpha$ implies $r \in B_\alpha = R \setminus A$, contradicting $\pi_g(r) \in D_1$.
+\end{itemize}
+Hence $X$ has no pair of disjoint dense subsets, i.e., $X$ is irresolvable.
+\end{proof}
+
+\begin{remark}[Related open questions]
+By Costantini's theorem~\cite{Costantini2005}, the space $X$ of \cref{thm:main} cannot be locally connected. Several stronger variants of Pavlov's Question~1 remain open in $\ZFC$, including whether there exists an infinite regular $T_1$ connected irresolvable space that is Lindel\"of (\cite[Ch.~7, Question~2]{Pavlov2007}; \TbeOp{2664}), an MI-space (\cite[Ch.~7, Question~3]{Pavlov2007}; \TbeOp{1372}), or feebly compact or pseudocompact (\TbeOp{2232}, \TbeOpNum{1390}).
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{CederPearson1967}
+J.\ G.\ Ceder and T.\ L.\ Pearson, \emph{On products of maximally resolvable spaces}, Pacific J.\ Math.\ \textbf{22} (1967), no.~1, 31--45.
+
+\bibitem{CGF1996}
+W.\ W.\ Comfort and S.\ Garc\'ia-Ferreira, \emph{Resolvability: a selective survey and some new results}, Topology Appl.\ \textbf{74} (1996), no.~1--3, 149--167.
+
+\bibitem{Costantini2005}
+C.\ Costantini, \emph{On the resolvability of locally connected spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{133} (2005), no.~6, 1861--1864.
+
+\bibitem{Hewitt1943}
+E.\ Hewitt, \emph{A problem of set-theoretic topology}, Duke Math.\ J.\ \textbf{10} (1943), no.~2, 309--333.
+
+\bibitem{Lipin2024}
+A.\ E.\ Lipin, \emph{On resolvability, connectedness and pseudocompactness}, Acta Math.\ Hungar.\ \textbf{172} (2024), no.~2, 519--528; \href{https://arxiv.org/abs/2308.01259}{arXiv:2308.01259}.
+
+\bibitem{Padmavally1953}
+K.\ Padmavally, \emph{An example of a connected irresolvable Hausdorff space}, Duke Math.\ J.\ \textbf{20} (1953), 513--520.
+
+\bibitem{Pavlov2007}
+O.\ I.\ Pavlov, \emph{Problems on (ir)resolvability}, in \emph{Open Problems in Topology~II} (E.\ M.\ Pearl, ed.), Elsevier, Amsterdam, 2007, pp.~51--59.
+
+\bibitem{RossStone1964}
+K.\ A.\ Ross and A.\ H.\ Stone, \emph{Products of separable spaces}, Amer.\ Math.\ Monthly \textbf{71} (1964), 398--403.
+\end{thebibliography}
+
+\end{document}

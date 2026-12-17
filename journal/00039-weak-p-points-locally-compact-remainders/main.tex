@@ -1,0 +1,249 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Cantor}{\{0,1\}^{\N}}
+\newcommand{\Cube}{\{0,1\}^{\R}}
+\newcommand{\Nstar}{\N^*}
+
+\title[Weak $P$-Points in Locally Compact Remainders]{Failure of Weak $P$-Points in Stone--\v{C}ech Remainders of Locally Compact Non-Compact Spaces}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proofs by Claude Opus 5.5 and GPT-6.3 Astra, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We determine when the Stone--\v{C}ech remainder $\beta X \setminus X$ of a locally compact, non-compact Tychonoff space $X$ must contain a weak $P$-point (a point not in the closure of any countable subset of the remainder that omits it). First, we construct in $\ZFC$ a separable (hence ccc), locally compact, non-compact, pseudocompact Tychonoff space $X$ whose Stone--\v{C}ech remainder is homeomorphic to the Cantor set $\Cantor$, and therefore contains no weak $P$-points. Explicitly, we take $X = (\Cube \setminus \{o\}) \times \Cantor$, where $o$ is the constant-$0$ point, and give a direct single-coordinate retraction argument showing that every continuous function $f : X \to \R$ extends continuously to $\Cube \times \Cantor$. This refutes both the general locally compact question (\TbeOp{0281}) and its countable-cellularity strengthening (\TbeOp{2601}). By contrast, we give a complete proof in $\ZFC$ of the complementary positive theorem (\TbeOp{1310}): for every locally compact, $\sigma$-compact, non-compact Tychonoff space $X$ of arbitrary weight, $\beta X \setminus X$ contains a weak $P$-point, obtained by lifting a weak $P$-point of $\Nstar$ along a closed discrete escaping sequence via a compact exhaustion.
+\end{abstract}
+\JournalMasthead{TBE-J-00039}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proofs and Lean~4 formalisations by Claude Opus 5.5 and GPT-6.3 Astra, contributed by Deklan Webster. Settles \TbeOp{0281}, \TbeOpNum{2601}, and \TbeOpNum{1310}. Article page: \url{https://topologybyexample.com/journal/00039/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $Y$ be a topological space. A point $p \in Y$ is called a \emph{weak $P$-point} if $p \notin \cl{E}$ for every countable subset $E \subseteq Y \setminus \{p\}$. In any $T_1$ space, every ordinary $P$-point (a point at which every countable intersection of neighbourhoods is a neighbourhood) is a weak $P$-point, and in the Stone--\v{C}ech remainder $\Nstar = \beta\N \setminus \N$ of the discrete space $\N$, the existence of $P$-points is independent of $\ZFC$. By contrast, Kenneth Kunen~\cite{Kunen1978} proved in $\ZFC$ that $\Nstar$ contains $2^{\cont}$ weak $P$-points that are not $P$-points.
+
+Subsequent work by van Mill~\cite{vanMill1982,vanMill1984} and Dow~\cite{Dow1982} investigated when Stone--\v{C}ech remainders $\beta X \setminus X$ of more general locally compact, non-compact Tychonoff spaces $X$ contain weak $P$-points. Three natural formulations appear as \TbeOp{0281}, \TbeOp{2601}, and \TbeOp{1310}:
+\begin{itemize}
+  \item \emph{General locally compact spaces} (\TbeOp{0281}): For every locally compact, non-compact Tychonoff space $X$, must $\beta X \setminus X$ contain a weak $P$-point?
+  \item \emph{Countable cellularity} (\TbeOp{2601}): Must $\beta X \setminus X$ contain a weak $P$-point if $X$ is also assumed to have countable cellularity (the countable chain condition, ccc)?
+  \item \emph{$\sigma$-compact spaces of arbitrary weight} (\TbeOp{1310}): Must $\beta X \setminus X$ contain a weak $P$-point if $X$ is locally compact, $\sigma$-compact, and non-compact?
+\end{itemize}
+In this paper we settle all three questions in $\ZFC$, establishing a sharp boundary between countable cellularity and $\sigma$-compactness.
+
+\begin{theorem}\label{thm:counterexample}
+There exists a separable (hence ccc), locally compact, non-compact, pseudocompact Tychonoff space $X$ whose Stone--\v{C}ech remainder $\beta X \setminus X$ is homeomorphic to the Cantor set $\Cantor$. In particular, $\beta X \setminus X$ contains no weak $P$-points.
+\end{theorem}
+
+\begin{theorem}\label{thm:sigma-compact}
+For every locally compact, $\sigma$-compact, non-compact Tychonoff space $X$ (of arbitrary weight), the Stone--\v{C}ech remainder $\beta X \setminus X$ contains a weak $P$-point.
+\end{theorem}
+
+\Cref{thm:counterexample} refutes both \TbeOp{2601} and \TbeOp{0281}, while \cref{thm:sigma-compact} proves \TbeOp{1310}.
+
+\begin{remark}[Literature status]
+Note that the related exercises in Porter and Woods~\cite[Exercises~6AC--6AD and notes on p.~773]{PorterWoods1988} concern ordinary $P$-points rather than weak $P$-points; the weak $P$-point variants addressed here are classical. Literature searches through 2026 confirm that \cref{thm:sigma-compact} is due to van Mill~\cite[p.~658 and Lemma~2.1]{vanMill1982}, using Kunen's weak $P$-point theorem~\cite{Kunen1978}, and that the $C$-embedding phenomenon for deleted uncountable products underlying \cref{thm:counterexample} goes back to Glicksberg~\cite{Glicksberg1959} and the Hewitt--Marczewski--Pondiczery theorem~\cite[Theorem~2.3.15]{Engelking1989} (see also~\cite{Dow1982,vanMill1984}). No priority claim is made; our aim is a self-contained, elementary presentation of both halves of the dichotomy.
+\end{remark}
+
+Throughout, every Tychonoff space $X$ is Hausdorff and completely regular, and we write $\iota : X \to \beta X$ for its canonical Stone--\v{C}ech embedding into the compact Hausdorff space $\beta X$ (identifying $X$ with $\iota(X)$ when convenient, while keeping $\iota$ explicit in the proofs). A space $X$ satisfies the \emph{countable chain condition} (ccc) if every pairwise disjoint family of nonempty open subsets of $X$ is countable.
+
+\section{A deleted Cantor fibre with Cantor-set remainder}\label{sec:counterexample}
+
+Equip $\{0,1\}$ with the discrete topology and form the compact Hausdorff product
+\[
+  K \;=\; \Cube \times \Cantor,
+\]
+where both factors carry the product topology. Let $o \in \Cube$ denote the constant-$0$ function ($o(r) = 0$ for all $r \in \R$), and define the subspace
+\[
+  X \;=\; \{(u, v) \in K : u \neq o\} \;=\; \bigl(\Cube \setminus \{o\}\bigr) \times \Cantor.
+\]
+We first record the basic topological properties of $X$.
+
+\begin{lemma}\label{lem:separable}
+The space $X$ is open in $K$, locally compact, Tychonoff, separable, and satisfies the countable chain condition.
+\end{lemma}
+
+\begin{proof}
+Because $\{0,1\}$ is Hausdorff, the product $\Cube$ is Hausdorff, so $\{o\}$ is closed in $\Cube$. The first projection $\pi_1 : K \to \Cube$ is continuous, whence $X = \pi_1^{-1}(\Cube \setminus \{o\})$ is open in the compact Hausdorff space $K$. Every open subspace of a compact Hausdorff space is locally compact and Tychonoff.
+
+We verify directly that $\Cube$ is separable (the countable case of the Hewitt--Marczewski--Pondiczery theorem~\cite[Theorem~2.3.15]{Engelking1989}). Let $\mathcal{U}$ be the collection of all finite unions (including the empty union) of open intervals $(p, q)$ with $p, q \in \Q$ and $p < q$; then $\mathcal{U}$ is countable. For each $U \in \mathcal{U}$, let $\chi_U \in \Cube$ be its indicator function. Given any nonempty basic open set $W = \{u \in \Cube : u(t_k) = \varepsilon_k \text{ for } k = 1, \dots, m\}$ with distinct points $t_1, \dots, t_m \in \R$ and $\varepsilon_k \in \{0,1\}$, choose pairwise disjoint open rational intervals $I_1, \dots, I_m$ with $t_k \in I_k$, and put $U = \bigcup \{I_k : \varepsilon_k = 1\} \in \mathcal{U}$. Then $\chi_U(t_k) = \varepsilon_k$ for every $k$, so $\chi_U \in W$. Hence $\{\chi_U : U \in \mathcal{U}\}$ is a countable dense subset of $\Cube$.
+
+The Cantor set $\Cantor$ is also separable (the set of sequences that are eventually $0$ is countable and dense), so the product $K = \Cube \times \Cantor$ has a countable dense subset $D_K$. Because $X$ is open in $K$, the intersection $D_K \cap X$ is countable and dense in $X$: any nonempty open subset $U$ of $X$ is open in $K$ and therefore meets $D_K$. Thus $X$ is separable.
+
+Finally, any separable space satisfies the countable chain condition: if $\mathcal{V}$ is a pairwise disjoint family of nonempty open subsets of $X$, choosing a point of $V \cap (D_K \cap X)$ for each $V \in \mathcal{V}$ injects $\mathcal{V}$ into the countable set $D_K \cap X$.
+\end{proof}
+
+For each $i \in \R$, define the coordinate-flipping map $\tau_i : K \to X$ by
+\[
+  \tau_i(u, v) \;=\; \bigl(u^{[i \mapsto 1]},\, v\bigr),
+\]
+where $u^{[i \mapsto 1]}(i) = 1$ and $u^{[i \mapsto 1]}(j) = u(j)$ for all $j \in \R \setminus \{i\}$. Note that $u^{[i \mapsto 1]}(i) = 1 \neq 0 = o(i)$, so $\tau_i$ indeed maps $K$ into $X$.
+
+\begin{lemma}\label{lem:turn}
+For every $i \in \R$, the map $\tau_i : K \to X$ is continuous. Moreover, for every $x \in K$, the family $i \mapsto \tau_i(x)$ converges to $x$ in $K$ along the cofinite filter on $\R$; that is, for every neighbourhood $W$ of $x$ in $K$, the set $\{i \in \R : \tau_i(x) \notin W\}$ is finite. Consequently, $X$ is dense in $K$ and is not compact.
+\end{lemma}
+
+\begin{proof}
+Each coordinate of $\tau_i : K \to K$ is either constant (at coordinate $i$ of the first factor) or a coordinate projection (at all other coordinates), so $\tau_i$ is continuous into $K$ and hence into the subspace $X$.
+
+Fix $x = (u, v) \in K$ and a neighbourhood $W$ of $x$ in $K$. By definition of the product topology, there exist finite sets $F \subseteq \R$ and $G \subseteq \N$ such that every $(u', v') \in K$ agreeing with $u$ on $F$ and with $v$ on $G$ belongs to $W$. For every $i \in \R \setminus F$, the point $\tau_i(x) = (u^{[i \mapsto 1]}, v)$ agrees with $u$ on $F$ and with $v$ everywhere, so $\tau_i(x) \in W$. Thus $\{i \in \R : \tau_i(x) \notin W\} \subseteq F$ is finite.
+
+In particular, since $\R$ is infinite, every neighbourhood $W$ of $x \in K$ contains $\tau_i(x) \in X$ for all but finitely many $i \in \R$, so $X$ is dense in $K$. If $X$ were compact, it would be closed in the Hausdorff space $K$, giving $X = \cl{X} = K$, which contradicts $(o, \mathbf{0}) \in K \setminus X$ (where $\mathbf{0} \in \Cantor$ is the constant-$0$ sequence).
+\end{proof}
+
+We next show that $X$ is $C$-embedded in $K$, via a direct single-coordinate retraction argument.
+
+\begin{proposition}\label{prop:c-embedded}
+Every continuous function $f : X \to \R$ extends to a continuous function $g : K \to \R$ with $g|_X = f$. In particular, $X$ is pseudocompact.
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:separable}, let $D \subseteq X$ be a countable dense subset of $X$. For each $x \in X$, define the exceptional coordinate set
+\[
+  B(x) \;=\; \{i \in \R : f(\tau_i(x)) \neq f(x)\}.
+\]
+We claim that $B(x)$ is countable for every $x \in X$. Indeed, by \cref{lem:turn}, $\tau_i(x) \to x$ in $K$ (and hence in the subspace $X$) along the cofinite filter on $\R$. By continuity of $f$ at $x$, for every integer $n \ge 1$ the preimage of the neighbourhood $(f(x) - 1/n,\, f(x) + 1/n)$ under $i \mapsto f(\tau_i(x))$ is cofinite in $\R$; equivalently,
+\[
+  B_n(x) \;=\; \bigl\{i \in \R : |f(\tau_i(x)) - f(x)| \ge 1/n\bigr\}
+\]
+is finite. Therefore $B(x) = \bigcup_{n=1}^{\infty} B_n(x)$ is countable.
+
+Because $D$ is countable, the union $\bigcup_{x \in D} B(x)$ is countable. Since $\R$ is uncountable, we may choose a coordinate
+\[
+  i_0 \;\in\; \R \setminus \bigcup_{x \in D} B(x).
+\]
+Define $g : K \to \R$ by $g = f \circ \tau_{i_0}$. Then $g$ is continuous by \cref{lem:turn}. For every $x \in D$, we have $i_0 \notin B(x)$ and therefore $g(x) = f(\tau_{i_0}(x)) = f(x)$. Since $g|_X$ and $f$ are continuous functions from $X$ into the Hausdorff space $\R$ that agree on the dense subset $D$, it follows that $g|_X = f$. Because $K$ is compact, $g(K)$ is bounded, so $f(X) \subseteq g(K)$ is bounded; hence $X$ is pseudocompact.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:counterexample}]
+By \cref{lem:separable,lem:turn,prop:c-embedded}, the space $X$ is separable (hence ccc), locally compact, non-compact, pseudocompact, and Tychonoff. Let $j : X \hookrightarrow K$ be the inclusion map and $\iota : X \to \beta X$ the Stone--\v{C}ech embedding. By the universal property of $\beta X$, there exists a continuous map $\pi : \beta X \to K$ such that $\pi \circ \iota = j$.
+
+We show that $\pi$ is a homeomorphism. First, $\pi(\beta X)$ is compact and hence closed in the Hausdorff space $K$, and it contains $\pi(\iota(X)) = X$, which is dense in $K$ by \cref{lem:turn}; therefore $\pi(\beta X) = K$, so $\pi$ is surjective. Second, suppose $p, q \in \beta X$ are distinct. Since $\beta X$ is compact Hausdorff (hence normal), Urysohn's lemma yields a continuous function $f : \beta X \to [0,1]$ with $f(p) = 0$ and $f(q) = 1$. Applying \cref{prop:c-embedded} to the continuous function $f \circ \iota : X \to \R$, we obtain a continuous $g : K \to \R$ with $g|_X = f \circ \iota$. Then $g \circ \pi$ and $f$ are continuous functions from $\beta X$ to $\R$ that agree on the dense subset $\iota(X)$: for every $x \in X$,
+\[
+  (g \circ \pi)(\iota(x)) \;=\; g(j(x)) \;=\; f(\iota(x)).
+\]
+Hence $g \circ \pi = f$, which gives $g(\pi(p)) = 0 \neq 1 = g(\pi(q))$ and thus $\pi(p) \neq \pi(q)$. So $\pi$ is a continuous bijection from the compact space $\beta X$ onto the Hausdorff space $K$, and is therefore a homeomorphism.
+
+Under $\pi$, the subspace $\iota(X)$ maps onto $X \subseteq K$, so $\pi$ restricts to a homeomorphism from the remainder $\beta X \setminus \iota(X)$ onto
+\[
+  K \setminus X \;=\; \{o\} \times \Cantor \;\cong\; \Cantor.
+\]
+Finally, let $p \in \beta X \setminus \iota(X)$ be arbitrary, and write $\pi(p) = (o, v)$ with $v \in \Cantor$. For each $n \in \N$, define $v_n \in \Cantor$ by
+\[
+  v_n(n) \;=\; 1 - v(n), \qquad v_n(k) \;=\; v(k) \quad (k \neq n),
+\]
+and set $q_n = \pi^{-1}(o, v_n) \in \beta X \setminus \iota(X)$. Then $q_n \neq p$ for all $n \in \N$ (as $v_n(n) \neq v(n)$). Moreover, every basic neighbourhood of $(o, v)$ in $K$ constrains only finitely many coordinates of $v$, so $(o, v_n) \to (o, v)$ in $K$ as $n \to \infty$; by continuity of $\pi^{-1}$, we have $q_n \to p$ in $\beta X \setminus \iota(X)$. Consequently, $E = \{q_n : n \in \N\}$ is a countable subset of $(\beta X \setminus \iota(X)) \setminus \{p\}$ with $p \in \cl{E}$, proving that $p$ is not a weak $P$-point.
+\end{proof}
+
+\section{Weak $P$-points in remainders of locally compact $\sigma$-compact spaces}\label{sec:sigma-compact}
+
+The counterexample of \cref{sec:counterexample} is pseudocompact. We now prove \cref{thm:sigma-compact}, showing that $\sigma$-compactness restores the existence of weak $P$-points in $\beta X \setminus X$ without any restriction on the weight of $X$, following van Mill~\cite[p.~658 and Lemma~2.1]{vanMill1982} and Kunen's theorem~\cite{Kunen1978}.
+
+Throughout this section, let $X$ be a locally compact, $\sigma$-compact, non-compact Tychonoff space, with Stone--\v{C}ech embedding $\iota : X \to \beta X$.
+
+\begin{lemma}[Compact exhaustion and locally finite families]\label{lem:exhaustion}
+The space $X$ admits a \emph{compact exhaustion}: an increasing sequence of compact subsets $K_0 \subseteq K_1 \subseteq K_2 \subseteq \cdots$ such that $X = \bigcup_{n=0}^{\infty} K_n$ and $K_n \subseteq \Int(K_{n+1})$ for all $n \in \N$. Moreover:
+\begin{enumerate}[label=(\roman*)]
+  \item Every compact subset of $X$ is contained in $K_n$ for some $n \in \N$, and every point $x \in X$ has some $K_n$ as a neighbourhood.
+  \item If $\{F_\alpha\}_{\alpha \in I}$ is a family of subsets of $X$ and $i : I \to \N$ is an injection such that $F_\alpha \cap K_{i(\alpha)} = \emptyset$ for all $\alpha \in I$, then $\{F_\alpha\}_{\alpha \in I}$ is locally finite in $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $X = \bigcup_{n=0}^{\infty} C_n$ with each $C_n$ compact. Put $K_0 = C_0$. Given a compact set $K_n$, each point of the compact set $K_n \cup C_{n+1}$ has an open neighbourhood in $X$ with compact closure (by local compactness and Hausdorffness). Covering $K_n \cup C_{n+1}$ by finitely many such open sets and taking $K_{n+1}$ to be the union of their compact closures gives a compact set with $K_n \cup C_{n+1} \subseteq \Int(K_{n+1}) \subseteq K_{n+1}$. Then $\bigcup_{n=0}^{\infty} K_n = X$.
+
+For~(i), the open sets $\Int(K_{n+1})$ ($n \in \N$) form an increasing open cover of $X$, so any compact subset of $X$ is covered by finitely many of them and hence lies in some $K_n$; similarly, any $x \in X$ lies in some $K_m \subseteq \Int(K_{m+1})$, so $K_{m+1}$ is a neighbourhood of $x$.
+
+For~(ii), let $x \in X$ and choose $n \in \N$ so that $K_n$ is a neighbourhood of $x$. If $\alpha \in I$ satisfies $F_\alpha \cap K_n \neq \emptyset$, then we cannot have $n \le i(\alpha)$ (since $K_n \subseteq K_{i(\alpha)}$ is disjoint from $F_\alpha$), so $i(\alpha) < n$. Because $i$ is injective, $\{\alpha \in I : i(\alpha) < n\}$ is finite. Hence $K_n$ meets only finitely many members of $\{F_\alpha\}_{\alpha \in I}$.
+\end{proof}
+
+Fix a compact exhaustion $\{K_n\}_{n \in \N}$ of $X$.
+
+\begin{lemma}[Escaping closed discrete sequence]\label{lem:escaping}
+There exists an injective sequence $d : \N \to X$ such that $d(A)$ is closed in $X$ for every subset $A \subseteq \N$.
+\end{lemma}
+
+\begin{proof}
+Because $X$ is not compact, $K_n \neq X$ for every $n \in \N$, so we may pick $x_n \in X \setminus K_n$. The range $R = \{x_n : n \in \N\}$ must be infinite: if $R$ were finite, it would be compact and hence contained in some $K_m$ by \cref{lem:exhaustion}(i), contradicting $x_m \notin K_m$. Let $d : \N \to X$ be an enumeration of $R$ without repetition, so $d$ is injective and $d(\N) = R$.
+
+For any subset $A \subseteq \N$, write $F_n = \{x_n\} \cap d(A)$ for each $n \in \N$. Then $d(A) = \bigcup_{n=0}^{\infty} F_n$. Each $F_n$ is finite and hence closed in the Hausdorff space $X$, and $F_n \cap K_n = \emptyset$ because $x_n \notin K_n$. By \cref{lem:exhaustion}(ii) with the identity injection $\mathrm{id} : \N \to \N$, the family $\{F_n\}_{n \in \N}$ is locally finite in $X$. The union of a locally finite family of closed sets is closed, so $d(A)$ is closed in $X$.
+\end{proof}
+
+\begin{lemma}[Separation of traces and countable remainder sets]\label{lem:countable-sep}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item For any disjoint closed subsets $A, B \subseteq X$, we have $\cl{\iota(A)}^{\beta X} \cap \cl{\iota(B)}^{\beta X} = \emptyset$.
+  \item Let $A \subseteq X$ be closed and let $E \subseteq \beta X \setminus \iota(X)$ be a countable subset of the remainder such that $E \cap \cl{\iota(A)}^{\beta X} = \emptyset$. Then $\cl{\iota(A)}^{\beta X} \cap \cl{E}^{\beta X} = \emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), every $\sigma$-compact space is Lindel\"of, and every regular Lindel\"of space is normal~\cite[Theorem~3.8.2]{Engelking1989}. By Urysohn's lemma, there is a continuous function $f : X \to [0,1]$ with $f(A) \subseteq \{0\}$ and $f(B) \subseteq \{1\}$. Extending $f$ to a continuous function $\tilde{f} : \beta X \to [0,1]$ with $\tilde{f} \circ \iota = f$, we obtain $\cl{\iota(A)}^{\beta X} \subseteq \tilde{f}^{-1}(\{0\})$ and $\cl{\iota(B)}^{\beta X} \subseteq \tilde{f}^{-1}(\{1\})$, which are disjoint.
+
+For~(ii) (van Mill~\cite[Lemma~2.1]{vanMill1982}), fix an injection $i : E \to \N$. For each $y \in E$, the set $\iota(K_{i(y)})$ is compact and hence closed in the Hausdorff space $\beta X$, and $y \notin \iota(K_{i(y)})$ because $y \notin \iota(X)$. Since $y \notin \cl{\iota(A)}^{\beta X}$ by hypothesis, the set
+\[
+  W_y \;=\; \beta X \setminus \bigl(\cl{\iota(A)}^{\beta X} \cup \iota(K_{i(y)})\bigr)
+\]
+is an open neighbourhood of $y$ in the compact Hausdorff (hence regular) space $\beta X$. Choose a closed neighbourhood $V_y$ of $y$ in $\beta X$ such that $V_y \subseteq W_y$, and set $F_y = \iota^{-1}(V_y) \subseteq X$.
+
+Each $F_y$ is closed in $X$ and disjoint from $K_{i(y)}$ (if $z \in F_y \cap K_{i(y)}$, then $\iota(z) \in V_y \cap \iota(K_{i(y)}) = \emptyset$). By \cref{lem:exhaustion}(ii), the family $\{F_y\}_{y \in E}$ is locally finite in $X$, so its union $B = \bigcup_{y \in E} F_y$ is closed in $X$. Moreover, $A \cap B = \emptyset$, since $z \in A \cap F_y$ would imply $\iota(z) \in \cl{\iota(A)}^{\beta X} \cap V_y = \emptyset$. By~(i), we have
+\[
+  \cl{\iota(A)}^{\beta X} \cap \cl{\iota(B)}^{\beta X} \;=\; \emptyset.
+\]
+It remains to check that $E \subseteq \cl{\iota(B)}^{\beta X}$. Given $y \in E$ and any neighbourhood $U$ of $y$ in $\beta X$, the intersection $U \cap V_y$ is a neighbourhood of $y$ in $\beta X$. Since $\iota(X)$ is dense in $\beta X$, there exists $z \in X$ with $\iota(z) \in U \cap V_y$. Then $z \in F_y \subseteq B$ and $\iota(z) \in U \cap \iota(B)$. Thus $E \subseteq \cl{\iota(B)}^{\beta X}$, hence $\cl{E}^{\beta X} \subseteq \cl{\iota(B)}^{\beta X}$, and therefore $\cl{\iota(A)}^{\beta X} \cap \cl{E}^{\beta X} = \emptyset$.
+\end{proof}
+
+We now identify $\beta\N$ with the compact Hausdorff space of ultrafilters on $\N$, with basic clopen sets $\widehat{A} = \{q \in \beta\N : A \in q\}$ ($A \subseteq \N$), where each $n \in \N$ is identified with the principal ultrafilter $\mathrm{pure}(n) = \{A \subseteq \N : n \in A\}$, and $\Nstar = \beta\N \setminus \N$ is the subspace of free ultrafilters.
+
+\begin{proof}[Proof of \cref{thm:sigma-compact}]
+Let $d : \N \to X$ be the escaping sequence from \cref{lem:escaping}, and let $\varphi : \beta\N \to \beta X$ be the unique continuous extension of $\iota \circ d : \N \to \beta X$ (sending each ultrafilter $q$ on $\N$ to the unique limit of $\iota \circ d$ along $q$ in the compact Hausdorff space $\beta X$). For every $q \in \beta\N$ and every $A \in q$, we have $\varphi(q) \in \cl{\iota(d(A))}^{\beta X}$.
+
+We verify two properties of $\varphi$:
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{$\varphi$ is injective.} If $p, q \in \beta\N$ are distinct, there exists $A \in q$ with $\N \setminus A \in p$. Then $\varphi(p) \in \cl{\iota(d(\N \setminus A))}^{\beta X}$ and $\varphi(q) \in \cl{\iota(d(A))}^{\beta X}$. Because $d$ is injective, $d(\N \setminus A)$ and $d(A)$ are disjoint closed subsets of $X$, so their closures in $\beta X$ are disjoint by \cref{lem:countable-sep}(i); hence $\varphi(p) \neq \varphi(q)$.
+  \item \emph{$\varphi(\Nstar) \subseteq \beta X \setminus \iota(X)$.} Suppose towards a contradiction that $q \in \Nstar$ satisfies $\varphi(q) = \iota(y)$ for some $y \in X$. Since $\N \in q$, we have $\iota(y) = \varphi(q) \in \cl{\iota(d(\N))}^{\beta X}$. Because $\iota : X \to \beta X$ is a topological embedding and $d(\N)$ is closed in $X$, it follows that $y \in \cl{d(\N)}^{X} = d(\N)$, so $y = d(n)$ for some $n \in \N$. Then $\varphi(q) = \iota(d(n)) = \varphi(\mathrm{pure}(n))$, contradicting injectivity of $\varphi$ since $q$ is free.
+\end{enumerate}
+
+By Kunen's theorem~\cite{Kunen1978}, there exists a weak $P$-point $p \in \Nstar$. By~(b), we have $\varphi(p) \in \beta X \setminus \iota(X)$. We claim that $\varphi(p)$ is a weak $P$-point of $\beta X \setminus \iota(X)$.
+
+Let $E \subseteq \beta X \setminus \iota(X)$ be any countable subset with $\varphi(p) \notin E$, and put
+\[
+  T \;=\; \{q \in \Nstar : \varphi(q) \in E\}.
+\]
+Since $\varphi$ is injective, $T$ is a countable subset of $\Nstar$ with $p \notin T$. Because $p$ is a weak $P$-point of $\Nstar$, we have $p \notin \cl{T}^{\Nstar}$. Therefore there exists a basic clopen neighbourhood $\widehat{A} \cap \Nstar$ of $p$ in $\Nstar$ (with $A \in p$) such that $(\widehat{A} \cap \Nstar) \cap \cl{T}^{\Nstar} = \emptyset$, and in particular $(\widehat{A} \cap \Nstar) \cap T = \emptyset$.
+
+Because $\widehat{A}$ is compact in $\beta\N$ and $\varphi$ is continuous, $\varphi(\widehat{A})$ is compact and hence closed in $\beta X$. Moreover, for every $n \in A$ we have $\mathrm{pure}(n) \in \widehat{A}$ and $\varphi(\mathrm{pure}(n)) = \iota(d(n))$, so $\iota(d(A)) \subseteq \varphi(\widehat{A})$, which implies
+\[
+  \cl{\iota(d(A))}^{\beta X} \;\subseteq\; \varphi(\widehat{A}).
+\]
+We claim that $E \cap \cl{\iota(d(A))}^{\beta X} = \emptyset$. Indeed, if $y \in E \cap \cl{\iota(d(A))}^{\beta X}$, then $y = \varphi(q)$ for some $q \in \widehat{A}$. Since $y \in E \subseteq \beta X \setminus \iota(X)$ while $\varphi(\mathrm{pure}(n)) = \iota(d(n)) \in \iota(X)$ for every $n \in \N$, the ultrafilter $q$ cannot be principal; hence $q \in \widehat{A} \cap \Nstar$. On the other hand, $\varphi(q) = y \in E$ means $q \in T$, contradicting $(\widehat{A} \cap \Nstar) \cap T = \emptyset$.
+
+Applying \cref{lem:countable-sep}(ii) to the closed set $d(A) \subseteq X$ and the countable remainder subset $E$, we conclude that
+\[
+  \cl{\iota(d(A))}^{\beta X} \cap \cl{E}^{\beta X} \;=\; \emptyset.
+\]
+Since $A \in p$, we have $\varphi(p) \in \cl{\iota(d(A))}^{\beta X}$, and hence $\varphi(p) \notin \cl{E}^{\beta X}$. A fortiori, $\varphi(p)$ does not belong to the closure of $E$ in the subspace $\beta X \setminus \iota(X)$. Thus $\varphi(p)$ is a weak $P$-point of $\beta X \setminus \iota(X)$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Dow1982}
+A.\ Dow, \emph{Weak $P$-points in compact ccc $F$-spaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{269} (1982), no.~2, 557--565.
+
+\bibitem{Engelking1989}
+R.\ Engelking, \emph{General Topology}, revised and completed ed., Sigma Series in Pure Mathematics, vol.~6, Heldermann Verlag, Berlin, 1989.
+
+\bibitem{Glicksberg1959}
+I.\ Glicksberg, \emph{Stone--\v{C}ech compactifications of products}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{90} (1959), 369--382.
+
+\bibitem{Kunen1978}
+K.\ Kunen, \emph{Weak $P$-points in $\N^*$}, in \emph{Topology (Proc.\ Fourth Colloq., Budapest, 1978)}, Vol.~II, Colloq.\ Math.\ Soc.\ J\'anos Bolyai, vol.~23, North-Holland, Amsterdam--New York, 1980, pp.~741--749.
+
+\bibitem{PorterWoods1988}
+J.\ R.\ Porter and R.\ G.\ Woods, \emph{Extensions and Absolutes of Hausdorff Spaces}, Springer-Verlag, New York, 1988.
+
+\bibitem{vanMill1982}
+J.\ van Mill, \emph{Weak $P$-points in \v{C}ech--Stone compactifications}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{273} (1982), no.~2, 657--678.
+
+\bibitem{vanMill1984}
+J.\ van Mill, \emph{An introduction to $\beta\omega$}, in \emph{Handbook of Set-Theoretic Topology} (K.\ Kunen and J.\ E.\ Vaughan, eds.), North-Holland, Amsterdam, 1984, pp.~503--567.
+\end{thebibliography}
+
+\end{document}

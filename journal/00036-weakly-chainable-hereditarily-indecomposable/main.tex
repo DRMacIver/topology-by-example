@@ -1,0 +1,337 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Reach}{\operatorname{R}}
+
+\title[Weakly Chainable Hereditarily Indecomposable Continua]{Weakly Chainable Hereditarily Indecomposable Continua Are Chainable}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that every nondegenerate weakly chainable hereditarily indecomposable metric continuum $X$ is chainable, and hence homeomorphic to the pseudo-arc by Bing's characterization theorem. This answers in the affirmative Question~2 of W.\ Lewis in \emph{Open Problems in Topology II} (2007, Ch.~34, p.~303), without any planarity assumption. The core of the argument is an approximate continuous selection theorem: given a continuous surjection $p : P \to X$ from a continuum $P$ onto a hereditarily indecomposable continuum $X$ and a continuous map $k : P \to [0,1]$, every open neighbourhood in $X \times [0,1]$ of $\{(p(y), k(y)) : y \in P\}$ contains the graph of a continuous function $r : X \to [0,1]$. The selection is constructed from a vertical order principle for fibrewise downward-closed clopen cuts in closed subsets of $X \times [-1, 2]$, combined with a partition of unity. Applying this selection theorem to arbitrarily fine $\delta$-maps from a chainable continuum mapping onto $X$ yields arbitrarily fine $\varepsilon$-maps from $X$ onto $[0,1]$.
+\end{abstract}
+\JournalMasthead{TBE-J-00036}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra, contributed by Deklan Webster. Settles \TbeOp{0088}. Article page: \url{https://topologybyexample.com/journal/00036/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Throughout this paper, a \emph{continuum} is a nonempty compact connected Hausdorff space, and a \emph{metric continuum} is a metrizable continuum. A continuum is \emph{nondegenerate} if it has at least two points, \emph{indecomposable} if it cannot be written as the union of two proper subcontinua, and \emph{hereditarily indecomposable} if every nondegenerate subcontinuum is indecomposable.
+
+A metric continuum $(X, d)$ is \emph{chainable} (or \emph{arc-like}) if for every $\varepsilon > 0$ there exists a continuous surjection $f : X \to [0, 1]$ whose fibres $f^{-1}(\{t\})$ all have diameter strictly less than $\varepsilon$ (equivalently, for nondegenerate $X$, $X$ admits finite open $\varepsilon$-chain covers for every $\varepsilon > 0$). By Bing's classical uniqueness theorem~\cite{Bing1951}, all nondegenerate chainable hereditarily indecomposable metric continua are homeomorphic; this unique space is the \emph{pseudo-arc} (see~\cite{Lewis1999} for a comprehensive survey).
+
+A metric continuum $X$ is \emph{weakly chainable} if it is a continuous image of a chainable metric continuum. Lelek~\cite{Lelek1962} and Fearnley~\cite{Fearnley1964} independently proved that a metric continuum is weakly chainable if and only if it is a continuous image of the pseudo-arc. By a theorem of Cook~\cite{Cook1967}, every continuous surjection from a continuum onto a hereditarily indecomposable continuum is confluent, and by McLean's theorem~\cite{McLean1972}, every confluent image of a tree-like continuum is tree-like; consequently, every weakly chainable hereditarily indecomposable metric continuum is tree-like. The interplay between weak chainability, zero span, and chainability has been studied extensively (see, for example, Oversteegen and Tymchatyn~\cite{OT1984}). In Chapter~34 of \emph{Open Problems in Topology II}~\cite[Question~2, p.~303]{Lewis2007}, W.\ Lewis asked whether weak chainability already forces chainability in the hereditarily indecomposable setting (\TbeOp{0088}):
+\begin{quote}
+\emph{Is the pseudo-arc the only nondegenerate hereditarily indecomposable weakly chainable metric continuum?}
+\end{quote}
+Equivalently, is every nondegenerate hereditarily indecomposable continuous image of the pseudo-arc homeomorphic to the pseudo-arc?
+
+In this paper we answer Lewis's question in the affirmative in $\ZFC$, with no planarity hypothesis.
+
+\begin{theorem}\label{thm:chainable}
+Every nondegenerate weakly chainable hereditarily indecomposable metric continuum is chainable.
+\end{theorem}
+
+\begin{corollary}\label{cor:pseudo-arc}
+Every nondegenerate weakly chainable hereditarily indecomposable metric continuum is homeomorphic to the pseudo-arc.
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:chainable}, any such continuum is nondegenerate, chainable, and hereditarily indecomposable, and is therefore homeomorphic to the pseudo-arc by Bing's characterization theorem~\cite{Bing1951}.
+\end{proof}
+
+\begin{remark}[Literature status]
+\Cref{cor:pseudo-arc} settles Question~2 of W.\ Lewis~\cite[Ch.~34, p.~303]{Lewis2007} (\TbeOp{0088}) in $\ZFC$. Literature searches through 2026 located no prior published resolution of this question in full generality. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Nested subcontinua, boundary bumping, and lifting}
+
+We begin by recording the characteristic nesting property of hereditarily indecomposable continua and a sharp trapping criterion derived from boundary bumping.
+
+\begin{definition}\label{def:nested}
+A Hausdorff space $X$ has the \emph{nested-subcontinua property} if whenever $U, V \subseteq X$ are subcontinua with $U \cap V \neq \emptyset$, either $U \subseteq V$ or $V \subseteq U$.
+\end{definition}
+
+\begin{lemma}\label{lem:nested}
+Every hereditarily indecomposable continuum $X$ has the nested-subcontinua property.
+\end{lemma}
+
+\begin{proof}
+Suppose $U, V \subseteq X$ are subcontinua with $U \cap V \neq \emptyset$, and assume towards a contradiction that $U \not\subseteq V$ and $V \not\subseteq U$. Choose $x \in U \setminus V$ and $y \in V \setminus U$. Then $K = U \cup V$ is compact, connected (since $U \cap V \neq \emptyset$), and nondegenerate (since $x \neq y$). Yet $U$ and $V$ are proper subcontinua of $K$ with $K = U \cup V$, contradicting hereditary indecomposability of $X$.
+\end{proof}
+
+\begin{lemma}[Boundary bumping]\label{lem:bump}
+Let $S$ be a compact connected Hausdorff space, let $W \subseteq S$ be a nonempty open subset, and let $a \in S \setminus W$. Then the connected component $F$ of $a$ in $S \setminus W$ intersects $\cl{W}$.
+\end{lemma}
+
+\begin{proof}
+Put $K = S \setminus W$, which is compact Hausdorff. In any compact Hausdorff space, the connected component $F$ of $a$ in $K$ coincides with its quasicomponent, the intersection of all relatively clopen subsets of $K$ containing $a$. Suppose towards a contradiction that $F \cap \cl{W} = \emptyset$. Since the family of relatively clopen subsets of $K$ containing $a$ is closed under finite intersections and $K \cap \cl{W}$ is compact, there exists a relatively clopen subset $C$ of $K$ with $a \in C$ and $C \cap \cl{W} = \emptyset$. Then $C$ is closed in $S$, and $S \setminus C = (K \setminus C) \cup \cl{W}$ is also closed in $S$. Since $a \in C$ and $\emptyset \neq W \subseteq S \setminus C$, the sets $C$ and $S \setminus C$ disconnect $S$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Trapping lemma]\label{lem:covering}
+Let $A$ and $X$ be compact Hausdorff spaces, let $f : A \to X$ be continuous, let $s \subseteq A$ be a subcontinuum, let $K \subseteq f(s)$, let $E \subseteq A$ be closed, and let $a \in s \cap E$. Suppose that every subcontinuum $u \subseteq s$ containing $a$ with $K \not\subseteq f(u)$ satisfies $u \subseteq E$. Then there exists a subcontinuum $u \subseteq s \cap E$ containing $a$ such that $K \subseteq f(u)$.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be the connected component of $a$ in $s \cap E$. Since $s \cap E$ is closed in the compact Hausdorff space $A$, $C$ is a subcontinuum of $s \cap E$ containing $a$. Suppose towards a contradiction that $K \not\subseteq f(C)$, and pick $y \in K \setminus f(C)$. Since $K \subseteq f(s)$, pick $z \in s$ with $f(z) = y$. As $f(C)$ is compact and $X$ is Hausdorff, there exist disjoint open sets $U, V \subseteq X$ with $f(C) \subseteq U$ and $y \in V$. Then $a \in s \setminus f^{-1}(V)$ (since $f(a) \in f(C) \subseteq U$) and $z \in s \cap f^{-1}(V)$.
+
+Applying \cref{lem:bump} to the compact connected Hausdorff space $s$ and the nonempty open subset $s \cap f^{-1}(V)$ yields a point $b \in F \cap \cl{f^{-1}(V)}$, where $F$ is the connected component of $a$ in $s \setminus f^{-1}(V)$. Since $F \cap f^{-1}(V) = \emptyset$, we have $y \notin f(F)$ and hence $K \not\subseteq f(F)$. By hypothesis, $F \subseteq E$, so $F$ is a connected subset of $s \cap E$ containing $a$, whence $F \subseteq C$. Thus $f(b) \in f(C) \subseteq U$. On the other hand, continuity of $f$ and $b \in \cl{f^{-1}(V)}$ imply $f(b) \in \cl{V}$, contradicting $U \cap \cl{V} = \emptyset$.
+\end{proof}
+
+\begin{corollary}[Confluent lifting through a point]\label{cor:lift}
+Let $A$ and $X$ be compact Hausdorff spaces, and suppose $X$ has the nested-subcontinua property. Let $f : A \to X$ be continuous, let $s \subseteq A$ be a subcontinuum, let $K \subseteq f(s)$ be a subcontinuum, and let $a \in s$ satisfy $f(a) \in K$. Then there exists a subcontinuum $u \subseteq s$ containing $a$ such that $f(u) = K$.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{lem:covering} with $E = f^{-1}(K)$. If $v \subseteq s$ is a subcontinuum containing $a$ with $K \not\subseteq f(v)$, then the subcontinua $f(v)$ and $K$ meet at $f(a)$, so the nested-subcontinua property forces $f(v) \subseteq K$, i.e., $v \subseteq E$. \Cref{lem:covering} therefore yields a subcontinuum $u \subseteq s \cap f^{-1}(K)$ containing $a$ with $K \subseteq f(u)$; since $u \subseteq f^{-1}(K)$ gives $f(u) \subseteq K$, we obtain $f(u) = K$.
+\end{proof}
+
+\section{Downward cuts, strong sets, and the vertical order principle}
+
+In this section we develop the machinery of fibrewise downward-closed clopen cuts and prove the vertical order principle (\cref{thm:order}), which is the engine behind our approximate selection theorem.
+
+Throughout this section, let $A$ and $X$ be compact Hausdorff spaces, and let $f : A \to X$ and $h : A \to \R$ be continuous maps.
+
+\begin{definition}\label{def:cut-strong}
+Let $S \subseteq A$ be closed.
+\begin{enumerate}[label=(\roman*)]
+  \item A subset $C \subseteq S$ is a \emph{downward cut} (or simply a \emph{cut}) of $S$ with respect to $(f, h)$ if both $C$ and $S \setminus C$ are closed in $A$ and $C$ is fibrewise downward closed in $S$: whenever $a \in C$, $b \in S$, $f(a) = f(b)$, and $h(b) \le h(a)$, we have $b \in C$.
+  \item The closed set $S$ is \emph{strong} with respect to $(f, h)$ if it admits no proper nonempty cut: whenever $C$ is a cut of $S$ and $C \neq \emptyset$, we have $C = S$.
+  \item For $a \in S$, the \emph{reachable set} of $a$ in $S$ is
+  \[
+    \Reach_S(a) \;=\; \bigcap \{ C \subseteq S : C \text{ is a cut of } S \text{ with } a \in C \}.
+  \]
+\end{enumerate}
+\end{definition}
+
+We record the elementary closure properties of cuts and reachable sets, each immediate from the definitions:
+\begin{itemize}
+  \item $S$ is a cut of $S$; if $C$ is a cut of $S$ and $T \subseteq S$ is closed, then $T \cap C$ is a cut of $T$; if $C$ is a cut of $S$ and $D$ is a cut of $C$, then $D$ is a cut of $S$; if $C$ and $D$ are cuts of $S$, then $C \cap D$ is a cut of $S$.
+  \item $S$ is strong with respect to $(f, h)$ if and only if $S$ is strong with respect to $(f, -h)$, since $C$ is a cut of $S$ for $(f, -h)$ if and only if $S \setminus C$ is a cut of $S$ for $(f, h)$.
+  \item For $a \in S$, the set $\Reach_S(a)$ is closed, satisfies $a \in \Reach_S(a) \subseteq S$, is fibrewise downward closed in $S$, and satisfies $\Reach_S(b) \subseteq \Reach_S(a)$ whenever $b \in \Reach_S(a)$.
+  \item Since finite intersections of cuts of $S$ containing $a$ are cuts of $S$ containing $a$, compactness of $A$ implies that for every open set $U \subseteq A$ with $\Reach_S(a) \subseteq U$, there exists a cut $C$ of $S$ such that $a \in C \subseteq U$.
+\end{itemize}
+
+\begin{lemma}[Cut extension to a neighbourhood]\label{lem:cut-nbhd}
+Let $S \subseteq A$ be closed and let $C$ be a cut of $S$. Then there exists an open neighbourhood $W$ of $S$ in $A$ such that for every closed set $T \subseteq A$ with $S \subseteq T \subseteq W$, there is a cut $D$ of $T$ satisfying $C \subseteq D$ and $S \cap D = C$.
+\end{lemma}
+
+\begin{proof}
+Define
+\[
+  E \;=\; \{ (x, y) \in A \times A : f(x) = f(y) \text{ and } h(y) \le h(x) \}.
+\]
+Because $X$ is Hausdorff and $f, h$ are continuous, $E$ is closed in $A \times A$. Since $C$ is a cut of $S$, the compact product $C \times (S \setminus C)$ is disjoint from $E$. By Wallace's tube lemma, there exist open sets $U, V \subseteq A$ with $C \subseteq U$, $S \setminus C \subseteq V$, and $(U \times V) \cap E = \emptyset$. In particular, $U \cap V = \emptyset$, because $(x, x) \in E$ for every $x \in A$.
+
+Set $W = U \cup V$, which is an open neighbourhood of $S$. Let $T \subseteq A$ be closed with $S \subseteq T \subseteq W$, and put $D = T \cap U$. Since $T \subseteq U \cup V$ and $U \cap V = \emptyset$, we have $D = T \setminus V$ and $T \setminus D = T \setminus U$, so both $D$ and $T \setminus D$ are closed. Clearly $C \subseteq S \cap U \subseteq D$, and $S \cap D \subseteq C$ because $(S \setminus C) \cap U \subseteq V \cap U = \emptyset$. Finally, if $x \in D$, $y \in T$, $f(x) = f(y)$, and $h(y) \le h(x)$, then $(x, y) \in E$; since $x \in U$ and $(U \times V) \cap E = \emptyset$, we have $y \notin V$, so $y \in T \setminus V = D$. Thus $D$ is a cut of $T$.
+\end{proof}
+
+\begin{lemma}[Stability and connected projections of reachable sets]\label{lem:reach-basic}
+Let $S \subseteq A$ be closed and let $a \in S$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $C$ is a cut of $\Reach_S(a)$ with $a \in C$, then $C = \Reach_S(a)$.
+  \item The image $f(\Reach_S(a))$ is connected in $X$.
+  \item If $S$ is strong and nonempty, then $\Reach_S(a) = S$ for every $a \in S$, and $f(S)$ is a subcontinuum of $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), apply \cref{lem:cut-nbhd} to the cut $C$ of $\Reach_S(a)$ to obtain an open neighbourhood $W$ of $\Reach_S(a)$. By compactness, choose a cut $T$ of $S$ with $a \in T \subseteq W$. Since $\Reach_S(a) \subseteq T \subseteq W$, \cref{lem:cut-nbhd} yields a cut $D$ of $T$ with $C \subseteq D$ and $\Reach_S(a) \cap D = C$. By transitivity of cuts, $D$ is a cut of $S$ containing $a$, so $\Reach_S(a) \subseteq D$, and hence $\Reach_S(a) = \Reach_S(a) \cap D = C$.
+
+For~(ii), put $F = \Reach_S(a)$, and suppose $f(F) \subseteq P \cup Q$ where $P, Q \subseteq X$ are disjoint closed sets. Without loss of generality $f(a) \in P$. Then $C = F \cap f^{-1}(P)$ is closed, $F \setminus C = F \cap f^{-1}(Q)$ is closed, and $C$ is trivially fibrewise downward closed in $F$ because membership depends only on $f(x)$. Thus $C$ is a cut of $F$ containing $a$, so $C = F$ by~(i), whence $f(F) \subseteq P$. Therefore $f(F)$ is connected.
+
+For~(iii), if $S$ is strong and $a \in S$, then every cut of $S$ containing $a$ equals $S$, so $\Reach_S(a) = S$; thus $f(S)$ is nonempty, compact, and connected by~(ii).
+\end{proof}
+
+\begin{lemma}[Existence and intersections of strong sets]\label{lem:exists-strong}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Let $S \subseteq A$ be closed and let $a, b \in S$. If no cut of $S$ separates $a$ and $b$ (that is, $a \in C \iff b \in C$ for every cut $C$ of $S$), then there exists a strong subset $T \subseteq S$ containing both $a$ and $b$.
+  \item If $\{K_i\}_{i \in I}$ is a nonempty downward-directed family of strong subsets of $A$, then $\bigcap_{i \in I} K_i$ is strong.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), let $\mathcal{P}$ be the family of closed subsets $T \subseteq S$ such that $a, b \in T$ and no cut of $T$ separates $a$ and $b$. Then $S \in \mathcal{P}$. Let $\mathcal{C} \subseteq \mathcal{P}$ be a nonempty chain ordered by inclusion, and put $K = \bigcap \mathcal{C}$. Clearly $K$ is closed and $a, b \in K$. If $C$ is a cut of $K$, \cref{lem:cut-nbhd} provides an open neighbourhood $W$ of $K$; by compactness, some $T \in \mathcal{C}$ satisfies $T \subseteq W$, and \cref{lem:cut-nbhd} yields a cut $D$ of $T$ with $K \cap D = C$. Since $a, b \in K$, we have $a \in C \iff a \in D \iff b \in D \iff b \in C$. Thus $K \in \mathcal{P}$.
+
+By Zorn's lemma, $\mathcal{P}$ has a minimal element $T$. Let $C$ be a nonempty cut of $T$. If $a \in C$, then $b \in C$; since every cut of $C$ is a cut of $T$, we have $C \in \mathcal{P}$, and minimality yields $C = T$. If $a \notin C$, then $b \notin C$. For any cut $D$ of $T \setminus C$, we claim that $C \cup D$ is a cut of $T$: both $C \cup D$ and $T \setminus (C \cup D) = (T \setminus C) \setminus D$ are closed, and if $x \in C \cup D$, $y \in T$, $f(x) = f(y)$, and $h(y) \le h(x)$, then either $y \in C$, or else $y \notin C$, which forces $x \notin C$ (by downward closure of $C$), hence $x \in D$ and $y \in T \setminus C$, giving $y \in D$. Since $a, b \notin C$, it follows that $a \in D \iff a \in C \cup D \iff b \in C \cup D \iff b \in D$. Thus $T \setminus C \in \mathcal{P}$, contradicting minimality of $T$ because $C \neq \emptyset$. Therefore $T$ is strong.
+
+For~(ii), put $K = \bigcap_{i \in I} K_i$ and let $C$ be a nonempty cut of $K$. By \cref{lem:cut-nbhd}, choose an open $W \supseteq K$. Since $\{K_i\}$ is downward directed and each $K_i$ is closed, compactness yields $i \in I$ with $K_i \subseteq W$, and \cref{lem:cut-nbhd} gives a cut $D$ of $K_i$ with $C \subseteq D$ and $K \cap D = C$. Since $D \supseteq C$ is nonempty and $K_i$ is strong, $D = K_i$, so $K = K \cap K_i = K \cap D = C$.
+\end{proof}
+
+Next we establish boundary bumping and lifting properties for strong sets when the base space $X$ has the nested-subcontinua property. Call a point $a \in S$ a \emph{fibre minimum} of $S$ if $h(a) \le h(b)$ for all $b \in S$ with $f(b) = f(a)$. Since $S \cap f^{-1}(\{x\})$ is compact, every $x \in f(S)$ has a fibre minimum $a \in S$ with $f(a) = x$.
+
+\begin{lemma}[Boundary bumping and lifting for strong sets]\label{lem:strong-lift}
+Assume that $X$ has the nested-subcontinua property and that $S \subseteq A$ is strong.
+\begin{enumerate}[label=(\roman*)]
+  \item If $V \subseteq X$ is open with $f(S) \cap V \neq \emptyset$ and $a \in S \setminus f^{-1}(V)$, then
+  \[
+    f\bigl(\Reach_{S \setminus f^{-1}(V)}(a)\bigr) \cap \cl{V} \;\neq\; \emptyset.
+  \]
+  \item If $K \subseteq f(S)$ is a subcontinuum and $a \in S \cap f^{-1}(K)$, then $f(\Reach_{S \cap f^{-1}(K)}(a)) = K$.
+  \item If $a \in S$ is a fibre minimum of $S$, $K \subseteq f(S)$ is a subcontinuum, and $f(a) \in K$, then $\Reach_{S \cap f^{-1}(K)}(a)$ is strong.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), put $S' = S \setminus f^{-1}(V)$, and suppose towards a contradiction that $\Reach_{S'}(a) \subseteq f^{-1}(X \setminus \cl{V})$. By compactness, there is a cut $C$ of $S'$ with $a \in C \subseteq f^{-1}(X \setminus \cl{V})$. Then $C$ is closed, and $S \setminus C = (S' \setminus C) \cup (S \cap f^{-1}(\cl{V}))$ is also closed. Moreover, if $x \in C$, $y \in S$, $f(x) = f(y)$, and $h(y) \le h(x)$, then $f(y) = f(x) \notin V$, so $y \in S'$, and hence $y \in C$. Thus $C$ is a nonempty cut of $S$, forcing $C = S$ by strongness, which contradicts $f(S) \cap V \neq \emptyset$.
+
+For~(ii), put $T = S \cap f^{-1}(K)$ and $F = \Reach_T(a)$. Clearly $f(F) \subseteq K$. Suppose towards a contradiction that there exists $x \in K \setminus f(F)$. Choose disjoint open sets $U, V \subseteq X$ with $f(F) \subseteq U$ and $x \in V$. Then $a \in S \setminus f^{-1}(V)$. Put $G = \Reach_{S \setminus f^{-1}(V)}(a)$. By \cref{lem:reach-basic}(ii), $f(G)$ is a subcontinuum of $X$ meeting $K$ at $f(a)$, and $x \notin f(G)$ since $G \cap f^{-1}(V) = \emptyset$. By the nested-subcontinua property, $f(G) \subseteq K$, so $G \subseteq T$. For every cut $C$ of $T$ containing $a$, the intersection $G \cap C$ is a cut of $G$ containing $a$, so $G \cap C = G$ by \cref{lem:reach-basic}(i). Therefore $G \subseteq F$, whence $f(G) \subseteq f(F) \subseteq U$. On the other hand,~(i) gives $f(G) \cap \cl{V} \neq \emptyset$, contradicting $U \cap \cl{V} = \emptyset$.
+
+For~(iii), put $T = S \cap f^{-1}(K)$ and $U = \Reach_T(a)$, and let $C$ be a nonempty cut of $U$. Pick $b \in C \subseteq T$. By~(ii) applied to $b$, we have $f(\Reach_T(b)) = K$. Since $f(a) \in K$, there exists $c \in \Reach_T(b)$ with $f(c) = f(a)$. Because $a$ is a fibre minimum of $S$ and $c \in T \subseteq S$, we have $h(a) \le h(c)$; as $\Reach_T(b)$ is fibrewise downward closed in $T$, it follows that $a \in \Reach_T(b)$. By transitivity of reachability, $\Reach_T(b) \subseteq \Reach_T(a) = U$, so $\Reach_T(b) \cap C$ is a cut of $\Reach_T(b)$ containing $b$, which forces $\Reach_T(b) \subseteq C$ by \cref{lem:reach-basic}(i). Hence $a \in C$, and applying \cref{lem:reach-basic}(i) once more to the cut $C$ of $U = \Reach_T(a)$ yields $C = U$.
+\end{proof}
+
+We can now prove the vertical order principle.
+
+\begin{theorem}[Vertical order principle]\label{thm:order}
+Let $A$, $B$, and $X$ be compact Hausdorff spaces, and assume that $X$ has the nested-subcontinua property. Let $f : A \to X$, $g : B \to X$, $h : A \to \R$, and $k : B \to \R$ be continuous. Suppose $s \subseteq A$ is strong with respect to $(f, h)$, $t \subseteq B$ is a subcontinuum, $f(s) = g(t)$, and
+\[
+  h(a) \;\neq\; k(b) \qquad \text{whenever } a \in s,\; b \in t,\text{ and } f(a) = g(b).
+\]
+If there exist $a_0 \in s$ and $b_0 \in t$ with $f(a_0) = g(b_0)$ and $h(a_0) < k(b_0)$, then $h(a) < k(b)$ for all $a \in s$ and $b \in t$ with $f(a) = g(b)$.
+\end{theorem}
+
+\begin{proof}
+Call a pair $(u, v)$ of subsets $u \subseteq A$ and $v \subseteq B$ \emph{mixed} (for $(h, k)$) if:
+\begin{enumerate}[label=(\alph*)]
+  \item $u$ is strong with respect to $(f, h)$ and $v$ is a subcontinuum of $B$;
+  \item $f(u) = g(v)$;
+  \item there exist $(a_1, b_1) \in u \times v$ with $f(a_1) = g(b_1)$ and $h(a_1) \le k(b_1)$, and $(a_2, b_2) \in u \times v$ with $f(a_2) = g(b_2)$ and $k(b_2) \le h(a_2)$.
+\end{enumerate}
+Assume towards a contradiction that there exist $x \in s$ and $y \in t$ with $f(x) = g(y)$ and $k(y) \le h(x)$. Then $(s, t)$ is mixed.
+
+\emph{Step 1: Minimal mixed pair.}
+We claim that the intersection $(\bigcap_{i \in I} u_i, \bigcap_{i \in I} v_i)$ of any nonempty downward-directed family $\{(u_i, v_i)\}_{i \in I}$ of mixed pairs is mixed. Indeed, $\bigcap u_i$ is strong by \cref{lem:exists-strong}(ii), and $\bigcap v_i$ is a subcontinuum of $B$ (in a compact Hausdorff space, the intersection of a downward-directed family of nonempty compact connected sets is nonempty, compact, and connected). By compactness, $f(\bigcap u_i) = \bigcap f(u_i) = \bigcap g(v_i) = g(\bigcap v_i)$, and the closed relations $\{(a, b) \in A \times B : f(a) = g(b),\; h(a) \le k(b)\}$ and $\{(a, b) \in A \times B : f(a) = g(b),\; k(b) \le h(a)\}$ meet $\bigcap (u_i \times v_i) = (\bigcap u_i) \times (\bigcap v_i)$ because they meet every $u_i \times v_i$. By Zorn's lemma, there exists a minimal mixed pair $(u, v)$ with $u \subseteq s$ and $v \subseteq t$. Renaming $(u, v)$ to $(s, t)$, we assume henceforth that $(s, t)$ is a minimal mixed pair satisfying $h(a) \neq k(b)$ whenever $a \in s$, $b \in t$, and $f(a) = g(b)$. Note that $(s, t)$ is equally a minimal mixed pair for $(-h, -k)$.
+
+\emph{Step 2: Every point of $t$ has a lower match in $s$.}
+We show that for every $b \in t$ there exists $a \in s$ with $f(a) = g(b)$ and $h(a) \le k(b)$. Define
+\begin{align*}
+  R_B &\;=\; \{ b \in B : \exists a \in s,\; f(a) = g(b) \text{ and } h(a) \le k(b) \}, \\
+  L_B &\;=\; \{ b \in B : \exists a \in s,\; f(a) = g(b) \text{ and } k(b) \le h(a) \}.
+\end{align*}
+Since $s$ is compact, the projection of a closed subset of $s \times B$ onto $B$ is closed, so $R_B$ and $L_B$ are closed in $B$. Since $f(s) = g(t)$, we have $t \subseteq R_B \cup L_B$, and since $(s, t)$ is mixed, both $t \cap R_B$ and $t \cap L_B$ are nonempty. By connectedness of $t$, there exists $b \in t \cap R_B \cap L_B$; pick $a, a' \in s$ with $f(a) = f(a') = g(b)$ and $h(a) \le k(b) \le h(a')$. Let $x \in s$ be a fibre minimum of $s$ in $f^{-1}(\{g(b)\})$, so $f(x) = g(b)$ and $h(x) \le h(a) \le k(b)$.
+
+Let $v \subseteq t$ be any subcontinuum containing $b$ with $g(t) \not\subseteq g(v)$. Put $K = g(v) \subseteq f(s)$ and $U = \Reach_{s \cap f^{-1}(K)}(x)$. By \cref{lem:strong-lift}(ii)--(iii), $U$ is strong and $f(U) = K = g(v)$. For any $y \in v$, pick $z \in U$ with $f(z) = g(y)$. If $k(y) < h(z)$, then $(U, v)$ is mixed (witnessed by $(x, b)$ and $(z, y)$), so minimality of $(s, t)$ forces $v = t$, contradicting $g(t) \not\subseteq g(v)$. Thus $h(z) \le k(y)$, proving $y \in R_B$. Hence $v \subseteq R_B$.
+
+Applying \cref{lem:covering} to $g : B \to X$, the subcontinuum $t$, target $g(t)$, closed set $R_B$, and basepoint $b \in t \cap R_B$ produces a subcontinuum $v \subseteq t \cap R_B$ containing $b$ with $g(v) = g(t) = f(s)$. Then $(s, v)$ is mixed (witnessed by $(a, b)$ and $(a', b)$), so minimality of $(s, t)$ yields $v = t$. Thus $t \subseteq R_B$, completing Step~2.
+
+\emph{Step 3: Contradiction via a proper cut of $s$.}
+Define the closed subsets of $A$:
+\begin{align*}
+  R &\;=\; \{ x \in s : \exists b \in t,\; f(x) = g(b) \text{ and } h(x) \le k(b) \}, \\
+  L &\;=\; \{ x \in A : \exists b \in t,\; f(x) = g(b) \text{ and } k(b) \le h(x) \}.
+\end{align*}
+We verify five properties of $R$ and $L$:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{$R$ is fibrewise downward closed in $s$}: if $x \in R$, $y \in s$, $f(x) = f(y)$, and $h(y) \le h(x)$, then the same $b \in t$ witnessing $x \in R$ witnesses $y \in R$.
+  \item \emph{Every fibre minimum $x$ of $s$ lies in $R \setminus L$}: if $x \in L$, pick $b \in t$ with $f(x) = g(b)$ and $k(b) \le h(x)$. By Step~2, there exists $z \in s$ with $f(z) = g(b) = f(x)$ and $h(z) \le k(b)$. Since $x$ is a fibre minimum of $s$, $h(x) \le h(z) \le k(b) \le h(x)$, so $h(x) = k(b)$, contradicting $h \neq k$ on the fibre product. Thus $x \notin L$. Moreover, every $x \in s \setminus L$ lies in $R$ (as $f(s) = g(t)$).
+  \item \emph{$s \not\subseteq R$}: suppose towards a contradiction that $s \subseteq R$. Since $s$ is compact and nonempty, choose $x \in s$ maximizing $h$ on $s$, and pick $b \in t$ with $f(x) = g(b)$ and $h(x) \le k(b)$. Applying Step~2 to the dual minimal mixed pair $(s, t)$ for $(-h, -k)$ yields $y \in s$ with $f(y) = g(b)$ and $k(b) \le h(y)$. Then $h(x) \le k(b) \le h(y) \le h(x)$, giving $h(x) = k(b)$, a contradiction.
+  \item \emph{Purity of proper strong subsets}: if $a$ is a fibre minimum of $s$ and $U \subsetneq s$ is a proper strong subset containing $a$, then $U \cap L = \emptyset$. Indeed, suppose $z \in U \cap L$, and pick $b \in t$ with $f(z) = g(b)$ and $k(b) \le h(z)$. By \cref{lem:reach-basic}(iii), $f(U)$ is a subcontinuum of $f(s) = g(t)$ containing $g(b)$, so \cref{cor:lift} yields a subcontinuum $v \subseteq t$ containing $b$ with $g(v) = f(U)$. Pick $b' \in v$ with $g(b') = f(a)$; since $a \notin L$ by~(2), we have $h(a) \le k(b')$. Then $(U, v)$ is mixed (witnessed by $(a, b')$ and $(z, b)$), contradicting minimality of $(s, t)$ because $U \subsetneq s$.
+  \item \emph{Every nonempty cut $C$ of $R$ satisfies $f(s) \subseteq f(C)$}: pick $x \in C$ and let $a \in s$ be a fibre minimum in $f^{-1}(\{f(x)\})$. By~(2), $a \in R$, and since $h(a) \le h(x)$ and $C$ is a cut of $R$, we have $a \in C$. Set $D = f(s)$, which is a subcontinuum of $X$ by \cref{lem:reach-basic}(iii). If $K \subsetneq D$ is a proper subcontinuum containing $f(a)$, put $U = \Reach_{s \cap f^{-1}(K)}(a)$. By \cref{lem:strong-lift}(ii)--(iii), $U$ is strong, $a \in U$, and $f(U) = K \subsetneq f(s)$, so $U \subsetneq s$. By~(4), $U \cap L = \emptyset$, and hence $U \subseteq R$ by~(2). Then $U \cap C$ is a nonempty cut of $U$ (containing $a$), so $U \subseteq C$ by strongness of $U$, whence $K = f(U) \subseteq f(C)$. Applying \cref{lem:covering} to $\operatorname{id}_X$ on $D$ with closed set $f(C)$ and basepoint $f(a)$ yields $f(s) = D \subseteq f(C)$.
+\end{enumerate}
+
+Now fix any fibre minimum $a$ of $s$, so $a \in R$ by~(2). For every nonempty cut $C$ of $R$, property~(5) yields $z \in C$ with $f(z) = f(a)$; since $h(a) \le h(z)$, downward closure of $C$ forces $a \in C$. Let $F = \Reach_R(a) \subseteq R$. We claim that $F$ is strong. Indeed, let $C$ be a nonempty cut of $F$. By \cref{lem:cut-nbhd} and compactness, choose an open neighbourhood $W \supseteq F$, a cut $T$ of $R$ with $a \in T \subseteq W$, and a cut $D$ of $T$ with $C \subseteq D$ and $F \cap D = C$. By transitivity of cuts, $D$ is a nonempty cut of $R$, so $a \in D$ by the observation above; hence $a \in F \cap D = C$, and \cref{lem:reach-basic}(i) forces $C = F$.
+
+Since $F \subseteq R \subsetneq s$ by~(3), property~(4) gives $F \cap L = \emptyset$, i.e., $F \subseteq A \setminus L$. By compactness, there exists a cut $C$ of $R$ with $a \in C \subseteq A \setminus L$. Finally, we check that $C$ is a cut of $s$: since $C \cap L = \emptyset$ and $s \setminus L \subseteq R$ by~(2), we have
+\[
+  s \setminus C \;=\; (R \setminus C) \cup (s \cap L),
+\]
+which is closed; and $C$ is fibrewise downward closed in $s$ by~(1) and downward closure of $C$ in $R$. Since $a \in C$ and $s$ is strong, $s = C \subseteq R$, contradicting~(3).
+\end{proof}
+
+\section{Approximate continuous selections and chainability}
+
+We now apply \cref{thm:order} to construct continuous selections in a vertical strip over a hereditarily indecomposable continuum, and deduce \cref{thm:chainable}. Throughout this section, put $J = [-1, 2] \subseteq \R$, and write $\pi_1 : X \times J \to X$ and $\pi_2 : X \times J \to \R$ for the coordinate projections $\pi_1(x, t) = x$ and $\pi_2(x, t) = t$.
+
+\begin{lemma}[Existence of a separating cut]\label{lem:exists-cut}
+Let $X$ and $P$ be continua, and assume that $X$ has the nested-subcontinua property. Let $p : P \to X$ be a continuous surjection, let $k : P \to [0, 1]$ be continuous, and let $S \subseteq X \times J$ be a closed subset such that $X \times \{-1, 2\} \subseteq S$ and $t \neq k(y)$ whenever $(p(y), t) \in S$. Then there exists a cut $C$ of $S$ with respect to $(\pi_1, \pi_2)$ such that $X \times \{-1\} \subseteq C$ and $(X \times \{2\}) \cap C = \emptyset$.
+\end{lemma}
+
+\begin{proof}
+Fix $x_0 \in X$. We first show that there exists a cut $C$ of $S$ with $(x_0, -1) \in C$ and $(x_0, 2) \notin C$. Suppose not. Since every cut $C$ of $S$ containing $(x_0, 2)$ automatically contains $(x_0, -1)$ by downward closure, no cut of $S$ separates $(x_0, -1)$ and $(x_0, 2)$. By \cref{lem:exists-strong}(i), there exists a strong subset $T \subseteq S$ containing both $(x_0, -1)$ and $(x_0, 2)$. By \cref{lem:reach-basic}(iii), $\pi_1(T)$ is a subcontinuum of $X$ containing $x_0$. Choose $y_0 \in P$ with $p(y_0) = x_0$. By \cref{cor:lift}, there exists a subcontinuum $V \subseteq P$ containing $y_0$ with $p(V) = \pi_1(T)$. Since $-1 < 0 \le k(y_0)$, \cref{thm:order} applied to $(T, V)$ with $(\pi_1, p, \pi_2, k)$ implies $t < k(y)$ for all $(x, t) \in T$ and $y \in V$ with $x = p(y)$. Evaluating at $(x_0, 2) \in T$ and $y_0 \in V$ gives $2 < k(y_0) \le 1$, a contradiction.
+
+Now let $C$ be a cut of $S$ with $(x_0, -1) \in C$ and $(x_0, 2) \notin C$. For each $j \in \{-1, 2\}$, the slice $X \times \{j\}$ is connected and contained in the disjoint union of the closed sets $C$ and $S \setminus C$, so it is contained either in $C$ or in $S \setminus C$. As $(x_0, -1) \in C$ and $(x_0, 2) \notin C$, it follows that $X \times \{-1\} \subseteq C$ and $(X \times \{2\}) \cap C = \emptyset$.
+\end{proof}
+
+\begin{lemma}[Continuous interpolation]\label{lem:interpolate}
+Let $X$ be a compact Hausdorff space, and let $C, D \subseteq X \times J$ be closed subsets such that $X \times \{-1\} \subseteq C$, $X \times \{2\} \subseteq D$, and $t_1 < t_2$ whenever $(x, t_1) \in C$ and $(x, t_2) \in D$. Then there exists a continuous function $q : X \to J$ such that $(x, q(x)) \notin C \cup D$ for all $x \in X$.
+\end{lemma}
+
+\begin{proof}
+For each $x \in X$, the compact slices $\{t \in J : (x, t) \in C\}$ and $\{t \in J : (x, t) \in D\}$ are nonempty (containing $-1$ and $2$, respectively), so we may set
+\[
+  m_C(x) \;=\; \max \{ t \in J : (x, t) \in C \} \;<\; \min \{ t \in J : (x, t) \in D \} \;=\; m_D(x).
+\]
+Choose $t_x \in (m_C(x), m_D(x))$. Since $J$ is compact, the projections
+\[
+  L_x \;=\; \pi_1\bigl(C \cap (X \times [t_x, 2])\bigr) \qquad\text{and}\qquad U_x \;=\; \pi_1\bigl(D \cap (X \times [-1, t_x])\bigr)
+\]
+are closed in $X$ and do not contain $x$. Thus $W_x = X \setminus (L_x \cup U_x)$ is an open neighbourhood of $x$ such that $m_C(y) < t_x < m_D(y)$ for every $y \in W_x$.
+
+Since $X$ is compact Hausdorff (hence normal), the open cover $\{W_x : x \in X\}$ admits a finite subcover $\{W_{x_1}, \dots, W_{x_n}\}$ and a continuous partition of unity $\varphi_1, \dots, \varphi_n : X \to [0, 1]$ subordinate to it (so $\{y \in X : \varphi_i(y) > 0\} \subseteq W_{x_i}$ and $\sum_{i=1}^n \varphi_i(y) = 1$ for all $y \in X$). Define $q(y) = \sum_{i=1}^n \varphi_i(y)\,t_{x_i}$. For every $y \in X$, $q(y)$ is a convex combination of those $t_{x_i}$ with $y \in W_{x_i}$, each lying in the open interval $(m_C(y), m_D(y)) \subseteq (-1, 2) \subseteq J$. Therefore $q : X \to J$ is continuous and satisfies $m_C(y) < q(y) < m_D(y)$, whence $(y, q(y)) \notin C \cup D$.
+\end{proof}
+
+\begin{theorem}[Approximate continuous selection]\label{thm:selection}
+Let $X$ and $P$ be continua, and assume that $X$ has the nested-subcontinua property. Let $p : P \to X$ be a continuous surjection, let $k : P \to [0, 1]$ be continuous, and let $U \subseteq X \times [0, 1]$ be an open set containing $\{(p(y), k(y)) : y \in P\}$. Then there exists a continuous function $r : X \to [0, 1]$ such that $(x, r(x)) \in U$ for all $x \in X$.
+\end{theorem}
+
+\begin{proof}
+Let $v : J \to [0, 1]$ be the retraction $v(t) = \min(1, \max(0, t))$, and define the continuous map $w : X \times J \to X \times [0, 1]$ by $w(x, t) = (x, v(t))$. Set
+\[
+  S \;=\; \bigl((X \times J) \setminus w^{-1}(U)\bigr) \cup \bigl(X \times \{-1, 2\}\bigr).
+\]
+Then $S$ is closed in $X \times J$ and contains $X \times \{-1, 2\}$. Moreover, if $(p(y), t) \in S$ for some $y \in P$, then $t \neq k(y)$: indeed, $k(y) \in [0, 1]$ rules out $t \in \{-1, 2\}$, while $w(p(y), k(y)) = (p(y), k(y)) \in U$ rules out $(p(y), k(y)) \notin w^{-1}(U)$.
+
+By \cref{lem:exists-cut}, there exists a cut $C$ of $S$ with $X \times \{-1\} \subseteq C$ and $(X \times \{2\}) \cap C = \emptyset$. Put $D = S \setminus C$. Then $C$ and $D$ are closed, $X \times \{-1\} \subseteq C$, and $X \times \{2\} \subseteq D$. Whenever $(x, t_1) \in C$ and $(x, t_2) \in D$, we must have $t_1 < t_2$, for otherwise $t_2 \le t_1$ and downward closure of $C$ would force $(x, t_2) \in C$, contradicting $C \cap D = \emptyset$. By \cref{lem:interpolate}, there exists a continuous map $q : X \to J$ with $(x, q(x)) \notin C \cup D = S$ for all $x \in X$. Setting $r = v \circ q : X \to [0, 1]$, we obtain a continuous map satisfying $(x, r(x)) = w(x, q(x)) \in U$ for every $x \in X$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:chainable}]
+Let $(X, d)$ be a nondegenerate weakly chainable hereditarily indecomposable metric continuum. By \cref{lem:nested}, $X$ has the nested-subcontinua property. Since $X$ is weakly chainable, there exist a chainable metric continuum $(Q, d_Q)$ and a continuous surjection $p : Q \to X$. Fix distinct points $a, b \in X$ and let $\varepsilon > 0$. Put $\varepsilon' = \min(\varepsilon, d(a, b)) > 0$.
+
+Because $Q$ is compact, $p$ is uniformly continuous, so there exists $\delta > 0$ such that $d_Q(y_1, y_2) < \delta$ implies $d(p(y_1), p(y_2)) < \varepsilon'/2$. Because $Q$ is chainable, there exists a continuous surjection $k : Q \to [0, 1]$ such that $d_Q(y_1, y_2) < \delta$ whenever $k(y_1) = k(y_2)$.
+
+Consider the closed subset of $(X \times [0, 1]) \times Q$ given by
+\[
+  F \;=\; \bigl\{ ((x, t), y) \in (X \times [0, 1]) \times Q : t = k(y) \text{ and } d(x, p(y)) \ge \varepsilon'/2 \bigr\},
+\]
+and let $U = (X \times [0, 1]) \setminus \pi(F)$, where $\pi((x, t), y) = (x, t)$. Since $Q$ is compact, $\pi$ is a closed map, so $U$ is open in $X \times [0, 1]$. For every $y_0 \in Q$, we have $(p(y_0), k(y_0)) \in U$: if $y \in Q$ satisfies $k(y) = k(y_0)$, then $d_Q(y_0, y) < \delta$ and hence $d(p(y_0), p(y)) < \varepsilon'/2$.
+
+Applying \cref{thm:selection} yields a continuous function $r : X \to [0, 1]$ such that $(x, r(x)) \in U$ for all $x \in X$; that is, $d(x, p(y)) < \varepsilon'/2$ whenever $r(x) = k(y)$. For any $x_1, x_2 \in X$ with $r(x_1) = r(x_2)$, surjectivity of $k$ provides $z \in Q$ with $k(z) = r(x_1) = r(x_2)$, so the triangle inequality gives
+\[
+  d(x_1, x_2) \;\le\; d(x_1, p(z)) + d(p(z), x_2) \;<\; \frac{\varepsilon'}{2} + \frac{\varepsilon'}{2} \;=\; \varepsilon' \;\le\; \varepsilon.
+\]
+In particular, since $d(a, b) \ge \varepsilon'$, we have $r(a) \neq r(b)$. As $X$ is compact and connected, $r(X)$ is a nondegenerate closed interval $[m, M] \subseteq [0, 1]$ with $m < M$. Defining $g : X \to [0, 1]$ by
+\[
+  g(x) \;=\; \frac{r(x) - m}{M - m},
+\]
+we obtain a continuous surjection $g : X \to [0, 1]$ with the same fibres as $r$; thus every fibre $g^{-1}(\{t\})$ is compact, so its diameter is attained and is strictly less than $\varepsilon$. Since $\varepsilon > 0$ was arbitrary, $X$ is chainable.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Bing1951}
+R.\ H.\ Bing, \emph{Concerning hereditarily indecomposable continua}, Pacific J.\ Math.\ \textbf{1} (1951), no.~1, 43--51.
+
+\bibitem{Cook1967}
+H.\ Cook, \emph{Continua which admit only the identity mapping onto non-degenerate subcontinua}, Fund.\ Math.\ \textbf{60} (1967), 241--249.
+
+\bibitem{Fearnley1964}
+L.\ Fearnley, \emph{Characterizations of the continuous images of the pseudo-arc}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{111} (1964), 380--399.
+
+\bibitem{Lelek1962}
+A.\ Lelek, \emph{On weakly chainable continua}, Fund.\ Math.\ \textbf{51} (1962), 271--282.
+
+\bibitem{Lewis1999}
+W.\ Lewis, \emph{The pseudo-arc}, Bol.\ Soc.\ Mat.\ Mexicana (3) \textbf{5} (1999), no.~1, 25--77.
+
+\bibitem{Lewis2007}
+W.\ Lewis, \emph{Indecomposable continua}, in \emph{Open Problems in Topology II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, Ch.~34, pp.~303--317.
+
+\bibitem{McLean1972}
+T.\ B.\ McLean, \emph{Confluent images of tree-like curves are tree-like}, Duke Math.\ J.\ \textbf{39} (1972), no.~3, 465--473.
+
+\bibitem{OT1984}
+L.\ G.\ Oversteegen and E.\ D.\ Tymchatyn, \emph{On span and weakly chainable continua}, Fund.\ Math.\ \textbf{122} (1984), 159--174.
+\end{thebibliography}
+
+\end{document}
