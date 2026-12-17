@@ -506,10 +506,12 @@ def test_open_problems_site_fixture_build(tmp_path):
     )
     # Every page renders with valid HTML and zero broken internal links/anchors.
 
-    # The sidebar counts open problems. Secondary links belong to the problems section.
+    # The sidebar puts Progress (Bounds & bounties, Leaderboard, Open problems, Resolved log, FAQ) top-level.
     home = (out_dir / "index.html").read_text(encoding="utf-8")
+    assert '<p class="nav-heading" id="nav-progress">Progress</p>' in home
     assert 'Open problems <span class="nav-count">2</span>' in home
-    assert 'href="problems/leaderboard.html"' not in home
+    assert 'href="problems/bounds.html"' in home
+    assert 'href="problems/leaderboard.html"' in home
 
     # Solved problem page displays verified resolution banner, credit, and labels pre-resolution notes.
     p3 = (out_dir / "problems" / "tbe-op-0003.html").read_text(encoding="utf-8")

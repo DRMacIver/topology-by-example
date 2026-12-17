@@ -167,9 +167,13 @@ NAV_GROUPS = (
     ("Explore", (("grid.html", "The grid", None), ("implications/index.html", "Implications", None),
                  ("find.html", "Find & query", None),
                  ("query-guide/index.html", "Query handbook", None))),
+    ("Progress", (("problems/bounds.html", "Bounds & bounties", "bounds"),
+                  ("problems/leaderboard.html", "Leaderboard", "leaderboard"),
+                  ("problems/index.html", "Open problems", "problem"),
+                  ("problems/resolved/index.html", "Resolved log", "resolved"),
+                  ("problems/faq.html", "Agent FAQ", "faq"))),
     ("Research", (("journal/index.html", "Journal", "journal"),
                   ("monographs/index.html", "Monographs", "slice"),
-                  ("problems/index.html", "Open problems", "problem"),
                   ("axioms/index.html", "Axioms beyond ZFC", "axiom"), ("lean/index.html", "The Lean library", None))),
     ("About", (("about.html", "About this site", None), ("bibliography.html", "Bibliography", "bibliography"),
                ("errata.html", "Errata", None))),
@@ -3902,12 +3906,30 @@ class Site:
                 "operator": self.c.operators, "axiom": self.c.axioms, "slice": self.c.slices,
                 "problem": self.c.open_problems, "family": self.c.families}[kind]
 
+    @staticmethod
+    def nav_is_here(item: dict[str, Any], page_path: str) -> bool:
+        """True when ``page_path`` belongs to sidebar item ``item``."""
+        path = item["path"]
+        kind = item.get("kind")
+        if kind in ("bounds", "leaderboard", "faq"):
+            return page_path == path
+        if kind == "resolved":
+            return page_path.startswith("problems/resolved/")
+        if kind == "problem":
+            if not page_path.startswith("problems/"):
+                return False
+            if page_path in ("problems/bounds.html", "problems/leaderboard.html", "problems/faq.html"):
+                return False
+            return not page_path.startswith("problems/resolved/")
+        return page_path.split("/")[0] == item["section"]
+
     @functools.cached_property
     def nav_groups(self) -> list[tuple[str, list[dict]]]:
         """The sidebar (``NAV_GROUPS``): per group, its destinations, each with its page, label,
         section (the first component of the pages that belong to it), count and, for the studies,
         each study as a child (page, name)."""
         out = []
+        catalogue_only = {"bounds", "leaderboard", "resolved", "faq"}
         for heading, items in NAV_GROUPS:
             xs = []
             for path, label, kind in items:
@@ -3917,6 +3939,8 @@ class Site:
                     continue
                 if kind == "journal" and not self.journal_papers:
                     continue
+                if kind in catalogue_only and self.catalogue is None:
+                    continue
                 if kind == "journal":
                     children = [(p.page_href, f"{p.id}: {p.short_title}") for p in self.journal_papers_newest_first]
                 elif kind == "slice":
@@ -3925,13 +3949,6 @@ class Site:
                     else:
                         children = [(self.href("slice", s), self.name("slice", s))
                                     for s in self.study_order(self.c.slices)]
-                elif kind == "problem" and self.catalogue is not None:
-                    children = [
-                        ("problems/leaderboard.html", "Leaderboard"),
-                        ("problems/bounds.html", "Bounds & bounties"),
-                        ("problems/resolved/index.html", "Resolved log"),
-                        ("problems/faq.html", "Agent FAQ"),
-                    ]
                 elif path == "query-guide/index.html":
                     children = [
                         ("query-guide/tutorial.html", "1. Tutorial"),
@@ -3941,15 +3958,26 @@ class Site:
                     ]
                 else:
                     children = []
-                count = (len(self.journal_papers) if kind == "journal" else
-                         (len(self.monographs) if self.monographs else len(self.c.slices))
-                         if kind == "slice" else
-                         (self.catalogue.open_count if kind == "problem" and self.catalogue is not None
-                          else (len(self.src.bibliography) if kind == "bibliography" and self.src.bibliography
-                                else (len(self._table(kind)) if kind and kind != "bibliography" else None))))
-                xs.append({"path": path, "label": label, "section": path.split("/")[0],
+                if kind == "journal":
+                    count = len(self.journal_papers)
+                elif kind == "slice":
+                    count = len(self.monographs) if self.monographs else len(self.c.slices)
+                elif kind == "problem":
+                    count = self.catalogue.open_count if self.catalogue is not None else len(self._table(kind))
+                elif kind == "resolved":
+                    count = self.catalogue.solved_count if self.catalogue is not None else None
+                elif kind in ("bounds", "leaderboard", "faq"):
+                    count = None
+                elif kind == "bibliography":
+                    count = len(self.src.bibliography) if self.src.bibliography else None
+                elif kind:
+                    count = len(self._table(kind))
+                else:
+                    count = None
+                xs.append({"path": path, "label": label, "kind": kind, "section": path.split("/")[0],
                            "count": count, "children": children})
-            out.append((heading, xs))
+            if xs:
+                out.append((heading, xs))
         return out
 
     @functools.cached_property
