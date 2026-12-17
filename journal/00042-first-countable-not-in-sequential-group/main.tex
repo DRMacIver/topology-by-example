@@ -1,0 +1,378 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\title[First-Countable Spaces and Convergence Groups]{First-Countable Spaces Not Embeddable in Sequential or Fr\'echet--Urysohn Topological Groups}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proofs by GPT-6.3 Astra, Claude Fable 5.2, and Claude Opus 5.5, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We establish two $\ZFC$ obstructions to embedding first-countable spaces into topological groups with sequential convergence properties. First, we construct the deleted rational Bernstein--Niemytzki corkscrew---obtained by gluing integer-indexed copies of the rational upper half-plane of the Niemytzki plane alternately along a Bernstein set of the real line and its complement, adjoining two ideal endpoints, and deleting the lower endpoint---and prove that it is a first-countable, separable, regular $T_1$ space that is not completely regular. Since every topological group is completely regular and complete regularity is hereditary, this space embeds into no topological group, and in particular into no sequential Hausdorff topological group; this answers in the affirmative the regular first-countable variant of Question~20(c) of Hru\v{s}\'ak and Shibakov (2023) as stated. Second, once complete regularity is imposed, we prove that for every infinite maximal almost-disjoint family $\mathcal{A}$ on $\N$, the Mr\'owka--Isbell space $\Psi(\mathcal{A})$---which is first-countable, locally compact, and zero-dimensional, hence Tychonoff---does not embed into any Hausdorff Fr\'echet--Urysohn topological group. The argument adapts Nyikos's diagonal technique for the $\alpha_4$ property in Fr\'echet--Urysohn groups to contradict the closed discreteness of the attached points of $\Psi(\mathcal{A})$, answering in the negative the general (non-compact) case of Open Problem~4.7.1 of Arhangel'skii and Tkachenko (2008).
+\end{abstract}
+\JournalMasthead{TBE-J-00042}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation for \TbeOp{0891} by GPT-6.3 Astra and Claude Opus 5.5, and for \TbeOp{0857} by Claude Fable 5.2 and Claude Opus 5.5, both contributed by Deklan Webster. Article page: \url{https://topologybyexample.com/journal/00042/}. CC BY 4.0.}
+
+\section{Introduction}
+
+By the Birkhoff--Kakutani theorem, every first-countable Hausdorff topological group is metrizable. Consequently, a non-metrizable first-countable space can embed in a Hausdorff topological group only if the ambient group fails to be first-countable. It is therefore natural to ask whether first-countable spaces can always be embedded into topological groups satisfying weaker sequential convergence properties---specifically, sequential groups or Fr\'echet--Urysohn groups. Recall that a topological space $G$ is \emph{Fr\'echet--Urysohn} if whenever $x \in \cl{S}$ for a subset $S \subseteq G$, there is a sequence in $S$ converging to $x$, and \emph{sequential} if every sequentially closed subset of $G$ is closed.
+
+Two open problems in the literature test this boundary:
+\begin{itemize}
+  \item \emph{Question~20(c) of Hru\v{s}\'ak and Shibakov}~\cite[p.~41]{HS2023} (\TbeOp{0891}): Does there exist in $\ZFC$ a first-countable regular $T_1$ space that does not embed into any sequential Hausdorff topological group?
+  \item \emph{Open Problem~4.7.1 (general case) of Arhangel'skii and Tkachenko}~\cite[Sec.~4.7, p.~281]{AT2008} (\TbeOp{0857}): Can every first-countable Tychonoff space be topologically embedded into a Fr\'echet--Urysohn Hausdorff topological group?
+\end{itemize}
+
+In this paper we present complete, self-contained $\ZFC$ resolutions of both questions. The two results operate at different levels of the separation hierarchy:
+
+\begin{theorem}\label{thm:corkscrew}
+There exists in $\ZFC$ a first-countable, separable, regular $T_1$ space $X$ that is not completely regular, and therefore admits no topological embedding into any topological group (in particular, into no sequential Hausdorff topological group).
+\end{theorem}
+
+\begin{theorem}\label{thm:psi}
+For every infinite maximal almost-disjoint family $\mathcal{A}$ on $\N$, the Mr\'owka--Isbell space $\Psi(\mathcal{A})$ is first-countable, locally compact, and zero-dimensional (hence Tychonoff), and admits no topological embedding into any Hausdorff Fr\'echet--Urysohn topological group.
+\end{theorem}
+
+Since infinite maximal almost-disjoint families exist in $\ZFC$, \cref{thm:psi} immediately yields:
+
+\begin{corollary}\label{cor:at471}
+Not every first-countable Tychonoff space embeds into a Hausdorff Fr\'echet--Urysohn topological group.
+\end{corollary}
+
+\begin{remark}[Scope and literature context]
+\Cref{thm:corkscrew} settles the regular first-countable variant of Question~20(c) of~\cite{HS2023} (\TbeOp{0891}) as printed, by exhibiting a space that fails complete regularity; the normal first-countable variant of the same question remains separate and open. First-countable regular spaces that fail to be completely regular go back to F.\ B.\ Jones~\cite{Jones1958} and A.\ Mysior~\cite{Mysior1981}; a related Niemytzki-plane corkscrew was recently analysed by K.\ P.\ Hart~\cite{Hart2025}.
+
+\Cref{thm:psi} and \cref{cor:at471} settle the general Tychonoff case of Open Problem~4.7.1 of~\cite{AT2008} (\TbeOp{0857}), while leaving the compact case (whether every first-countable compact Hausdorff space embeds into a Fr\'echet--Urysohn Hausdorff topological group) open. The diagonal argument in \cref{sec:psi} follows P.\ J.\ Nyikos's proof~\cite{Nyikos1981} that every Fr\'echet--Urysohn topological group has Arhangel'skii's property $\alpha_4$. Literature searches through 2026 located no prior published resolution of the compact case of Open Problem~4.7.1 or the normal variant of Question~20(c); no priority claim is made beyond the checked references, and no novelty is claimed for the observation that Nyikos's $\alpha_4$ method excludes Mr\'owka--Isbell spaces.
+\end{remark}
+
+\section{The deleted rational Bernstein--Niemytzki corkscrew}\label{sec:corkscrew}
+
+In this section we prove \cref{thm:corkscrew}. Throughout, $\R$ carries its usual Euclidean topology unless stated otherwise, and we write $\Q_{>0} = \{q \in \Q : q > 0\}$.
+
+\subsection{The rational Niemytzki half-plane and Baire propagation}
+
+Let $Y = (\R \times \{0\}) \cup (\Q \times \Q_{>0})$ be the subspace of the Niemytzki (Moore) plane consisting of the entire $x$-axis together with all rational points of the open upper half-plane. Explicitly, the topology on $Y$ has a base consisting of:
+\begin{itemize}
+  \item for each upper point $p = (q_1, q_2) \in \Q \times \Q_{>0}$ and each $r \in (0, q_2)$, the Euclidean open disc
+  \[
+    U_r(p) \;=\; \bigl\{(x, y) \in \Q \times \Q_{>0} : (x - q_1)^2 + (y - q_2)^2 < r^2\bigr\};
+  \]
+  \item for each axis point $(x, 0) \in \R \times \{0\}$ and each $r > 0$, the tangent disc
+  \[
+    D_r(x) \;=\; \{(x, 0)\} \cup \bigl\{(q_1, q_2) \in \Q \times \Q_{>0} : (q_1 - x)^2 + q_2^2 < 2 r q_2\bigr\}.
+  \]
+\end{itemize}
+Note that $(q_1 - x)^2 + q_2^2 < 2 r q_2$ is equivalent to $(q_1 - x)^2 + (q_2 - r)^2 < r^2$, so $D_r(x) \setminus \{(x,0)\}$ is the rational part of the open disc of radius $r$ tangent to the $x$-axis at $(x, 0)$.
+
+\begin{lemma}\label{lem:rat-niemytzki-basic}
+The space $Y$ is first-countable, regular, Hausdorff, and separable. Moreover, the $x$-axis $L = \R \times \{0\}$ is closed and discrete in $Y$, so every subset of $L$ is closed in $Y$.
+\end{lemma}
+
+\begin{proof}
+At an upper point $p = (q_1, q_2)$, the discs $U_{1/(k+1)}(p)$ with $\frac{1}{k+1} < q_2$ form a countable neighbourhood base; at an axis point $(x, 0)$, the tangent discs $D_{1/(k+1)}(x)$ ($k \in \N$) form a countable neighbourhood base. Hence $Y$ is first-countable. The countable set $\Q \times \Q_{>0}$ meets every nonempty basic open set, so $Y$ is separable.
+
+For any $x \in \R$, $D_1(x) \cap L = \{(x, 0)\}$, so $L$ is discrete; its complement $\Q \times \Q_{>0}$ is a union of basic open sets $U_r(p)$ and hence open, so $L$ is closed. Consequently every subset of $L$ is closed in $Y$.
+
+To verify Hausdorffness and regularity, observe that the topology of $Y$ is finer than the Euclidean subspace topology on $Y \subseteq \R^2$, so $Y$ is Hausdorff. For regularity, at an upper point $p = (q_1, q_2)$, every disc $U_r(p)$ ($0 < r < q_2$) contains the Euclidean closed disc of radius $r/2$ around $p$, which is closed in $Y$ and contains $U_{r/2}(p)$. At an axis point $(x, 0)$ and any $r > 0$, consider $C = \{(x, 0)\} \cup \{(q_1, q_2) \in \Q \times \Q_{>0} : (q_1 - x)^2 + q_2^2 \le r q_2\}$. Clearly $D_{r/2}(x) \subseteq C \subseteq D_r(x)$. We check that $C$ is closed in $Y$:
+\begin{itemize}
+  \item Every point of $(\Q \times \Q_{>0}) \setminus C$ lies in the Euclidean open set $\{(u, v) : v > 0 \text{ and } (u - x)^2 + v^2 > r v\}$, which is open in $Y$ and disjoint from $C$.
+  \item For any $x' \neq x$, let $\rho = \min\bigl(1, \frac{(x' - x)^2}{4(r + 2)}\bigr) > 0$. If $(q_1, q_2) \in D_\rho(x') \cap C$, then $q_2 < 2\rho$, so $(q_1 - x')^2 < 2\rho q_2 < 4\rho^2$ and $(q_1 - x)^2 \le r q_2 < 2 r \rho$. By the triangle inequality,
+  \[
+    |x' - x| \;\le\; |q_1 - x'| + |q_1 - x| \;<\; 2\rho + \sqrt{2 r \rho} \;\le\; \sqrt{4\rho} + \sqrt{2 r \rho},
+  \]
+  whence $(x' - x)^2 < 2(4 + 2r)\rho = 4(r + 2)\rho \le (x' - x)^2$, a contradiction. Thus $D_\rho(x') \cap C = \emptyset$.
+\end{itemize}
+Hence $\cl{D_{r/2}(x)} \subseteq C \subseteq D_r(x)$, proving that $Y$ is regular.
+\end{proof}
+
+\begin{lemma}[Baire propagation on $Y$]\label{lem:baire-prop}
+Let $g : Y \to \R$ be continuous, let $a \in \R$, and let $S \subseteq \R$ be dense in $\R$ such that $g(x, 0) \le a$ for all $x \in S$. Then there exists a sequence $(U_n)_{n \in \N}$ of dense open subsets of $\R$ such that
+\[
+  \bigcap_{n \in \N} U_n \;\subseteq\; \{x \in \R : g(x, 0) \le a\}.
+\]
+\end{lemma}
+
+\begin{proof}
+For each pair $m, k \in \N$, define
+\[
+  E_{m,k} \;=\; \Bigl\{x \in \R : \forall p \in D_{1/(k+1)}(x) \cap (\Q \times \Q_{>0}),\; g(p) > a + \frac{1}{m+1}\Bigr\}.
+\]
+First, if $x \in \R$ satisfies $g(x, 0) > a$, choose $m \in \N$ with $\frac{1}{m+1} < g(x, 0) - a$. By continuity of $g$ at $(x, 0)$, there exists $r > 0$ such that $g(p) > a + \frac{1}{m+1}$ for all $p \in D_r(x)$. Choosing $k \in \N$ with $\frac{1}{k+1} < r$ gives $D_{1/(k+1)}(x) \subseteq D_r(x)$ and hence $x \in E_{m,k}$. Thus
+\[
+  \{x \in \R : g(x, 0) > a\} \;\subseteq\; \bigcup_{m, k \in \N} E_{m,k}.
+\]
+
+We next show that every $E_{m,k}$ is nowhere dense in $\R$, i.e., $\Int(\cl{E_{m,k}}) = \emptyset$. Suppose towards a contradiction that there exists a nonempty open interval $(u, v) \subseteq \cl{E_{m,k}}$. Put
+\[
+  u' \;=\; \frac{2u + v}{3}, \qquad v' \;=\; \frac{u + 2v}{3}, \qquad r \;=\; \frac{1}{k+1},
+\]
+so $u < u' < v' < v$ and $r > 0$.
+
+\emph{Step 1:} We claim that $g(q_1, q_2) > a + \frac{1}{m+1}$ for every $(q_1, q_2) \in \Q \times \Q_{>0}$ with $q_1 \in (u', v')$ and $0 < q_2 < r$. Given such $p = (q_1, q_2)$, put
+\[
+  \delta \;=\; \min\Bigl(q_1 - u,\; v - q_1,\; 1,\; \frac{r q_2}{2}\Bigr) \;>\; 0.
+\]
+Since $q_1 \in (u, v) \subseteq \cl{E_{m,k}}$, there exists $x \in E_{m,k}$ with $|q_1 - x| < \delta$. Then $|q_1 - x| \le 1$ and $|q_1 - x| < \frac{r q_2}{2}$, so $(q_1 - x)^2 \le |q_1 - x| < r q_2$. Together with $q_2^2 < r q_2$ (as $0 < q_2 < r$), this yields $(q_1 - x)^2 + q_2^2 < 2 r q_2$, so $p \in D_r(x)$. Because $x \in E_{m,k}$, we obtain $g(p) > a + \frac{1}{m+1}$.
+
+\emph{Step 2:} Since $S$ is dense in $\R$, choose $s \in S \cap (u', v')$. Then $g(s, 0) \le a < a + \frac{1}{m+1}$. By continuity of $g$ at $(s, 0)$, there exists $\rho > 0$ such that $g(p) < a + \frac{1}{m+1}$ for every $p \in D_\rho(s)$. Choose a rational number $q_2$ satisfying $0 < q_2 < \min(r/2, \rho)$, and set
+\[
+  \eta \;=\; \min\Bigl(s - u',\; v' - s,\; 1,\; \frac{q_2 \rho}{2}\Bigr) \;>\; 0.
+\]
+Choose a rational number $q_1 \in (s - \eta, s + \eta)$ and let $p = (q_1, q_2) \in \Q \times \Q_{>0}$. Then $q_1 \in (u', v')$ and $0 < q_2 < r$, so Step~1 gives $g(p) > a + \frac{1}{m+1}$. On the other hand, $|q_1 - s| < \eta \le \min(1, q_2 \rho / 2)$ implies $(q_1 - s)^2 < q_2 \rho$, and $q_2 < \rho$ implies $q_2^2 < q_2 \rho$, whence $(q_1 - s)^2 + q_2^2 < 2 \rho q_2$. Thus $p \in D_\rho(s)$, which forces $g(p) < a + \frac{1}{m+1}$, a contradiction.
+
+Therefore each $V_{m,k} = \R \setminus \cl{E_{m,k}}$ is dense and open in $\R$. Enumerating the countable family $\{V_{m,k} : m, k \in \N\}$ as $(U_n)_{n \in \N}$ gives $\bigcap_{n \in \N} U_n \subseteq \R \setminus \bigcup_{m,k} E_{m,k} \subseteq \{x \in \R : g(x, 0) \le a\}$.
+\end{proof}
+
+\subsection{The double-Jones corkscrew and its deleted subspace}
+
+Recall that a \emph{Bernstein set} is a subset $B \subseteq \R$ such that both $B$ and $\R \setminus B$ intersect every uncountable closed subset of $\R$; such sets exist in $\ZFC$ by a transfinite recursion of length $\cont$ enumerating the $\cont$ uncountable closed subsets of $\R$.
+
+\begin{lemma}\label{lem:bernstein-dense}
+If $B \subseteq \R$ is a Bernstein set and $(U_j)_{j \in \N}$ is a sequence of dense open subsets of $\R$, then both $\bigl(\bigcap_{j \in \N} U_j\bigr) \cap B$ and $\bigl(\bigcap_{j \in \N} U_j\bigr) \cap (\R \setminus B)$ are dense in $\R$.
+\end{lemma}
+
+\begin{proof}
+Let $I \subseteq \R$ be any nonempty open interval, and put $G = \bigcap_{j \in \N} U_j$. We construct a Cantor scheme of nondegenerate closed intervals inside $G \cap I$: choose disjoint nondegenerate closed intervals $J_0, J_1 \subseteq I \cap U_0$ of length at most $1/2$, and inductively, given $J_s$ for $s \in \{0, 1\}^n$ ($n \ge 1$), choose disjoint nondegenerate closed intervals $J_{s0}, J_{s1} \subseteq \Int(J_s) \cap U_n$ of length at most $2^{-(n+1)}$. Then
+\[
+  C \;=\; \bigcap_{n=1}^{\infty} \bigcup_{s \in \{0, 1\}^n} J_s
+\]
+is a closed subset of $\R$ homeomorphic to $\{0, 1\}^\N$ (hence uncountable) contained in $G \cap I$. Since $B$ is a Bernstein set, $C$ meets both $B$ and $\R \setminus B$, so $G \cap B$ and $G \cap (\R \setminus B)$ both meet $I$.
+\end{proof}
+
+Fix a Bernstein set $B \subseteq \R$, and set
+\[
+  H \;=\; B \times \{0\} \;\subseteq\; Y, \qquad K \;=\; (\R \setminus B) \times \{0\} \;\subseteq\; Y.
+\]
+By \cref{lem:rat-niemytzki-basic}, $H$ and $K$ are disjoint closed subsets of $Y$.
+
+\begin{construction}[Rational Bernstein--Niemytzki corkscrew]\label{con:corkscrew}
+Form the two-ended disjoint sum
+\[
+  \widetilde{Z} \;=\; \{-\infty, +\infty\} \;\sqcup\; (\Z \times Y),
+\]
+topologised by declaring a subset $W \subseteq \widetilde{Z}$ to be open if and only if:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $n \in \Z$, $\{y \in Y : (n, y) \in W\}$ is open in $Y$;
+  \item if $-\infty \in W$, there exists $N \in \Z$ such that $L_N \subseteq W$, where $L_N = \{-\infty\} \cup \bigcup_{n \le N} (\{n\} \times Y)$;
+  \item if $+\infty \in W$, there exists $N \in \Z$ such that $R_N \subseteq W$, where $R_N = \{+\infty\} \cup \bigcup_{n \ge N} (\{n\} \times Y)$.
+\end{enumerate}
+Let $\sim$ be the equivalence relation on $\widetilde{Z}$ generated by the identifications
+\begin{align*}
+  (n, y) &\sim (n + 1, y) \qquad \text{for even } n \in \Z \text{ and } y \in H, \\
+  (n, y) &\sim (n + 1, y) \qquad \text{for odd } n \in \Z \text{ and } y \in K.
+\end{align*}
+Because $H$ and $K$ are disjoint, no point participates in two identifications, so every equivalence class has cardinality at most $2$: $\{-\infty\}$, $\{+\infty\}$, singletons $\{(n, y)\}$ for $y \notin H \cup K$, and pairs $\{(n, y), (n+1, y)\}$ where either $n$ is even and $y \in H$ or $n$ is odd and $y \in K$.
+
+Let $Z = \widetilde{Z} / {\sim}$ carry the quotient topology, let $q : \widetilde{Z} \to Z$ be the quotient map, and define the \emph{deleted rational Bernstein--Niemytzki corkscrew} to be the subspace
+\[
+  X \;=\; Z \setminus \{q(-\infty)\}.
+\]
+\end{construction}
+
+\begin{proposition}\label{prop:corkscrew-props}
+Both $Z$ and $X$ are first-countable, separable, regular, and $T_1$.
+\end{proposition}
+
+\begin{proof}
+In $\widetilde{Z}$, each layer $\{n\} \times Y$ is clopen and homeomorphic to $Y$, and each tail $L_N$ ($N \in \Z$) and $R_N$ ($N \in \Z$) is clopen, forming countable neighbourhood bases at $-\infty$ and $+\infty$ respectively. By \cref{lem:rat-niemytzki-basic}, $\widetilde{Z}$ is first-countable, separable (with countable dense set $\Z \times (\Q \times \Q_{>0})$), regular, and $T_1$.
+
+We claim that the quotient map $q : \widetilde{Z} \to Z$ is a closed map. Let $F \subseteq \widetilde{Z}$ be closed, and consider its saturation $\widehat{F} = q^{-1}(q(F))$. For each $m \in \Z$, the slice $F_m = \{y \in Y : (m, y) \in F\}$ is closed in $Y$, and
+\[
+  \{y \in Y : (m, y) \in \widehat{F}\} \;=\;
+  \begin{cases}
+    F_m \cup (F_{m+1} \cap H) \cup (F_{m-1} \cap K) & \text{if } m \text{ is even,} \\
+    F_m \cup (F_{m+1} \cap K) \cup (F_{m-1} \cap H) & \text{if } m \text{ is odd.}
+  \end{cases}
+\]
+Since $H$ and $K$ are closed in $Y$, this slice is closed in $Y$ for every $m \in \Z$. Moreover, if $-\infty \notin \widehat{F}$ (equivalently $-\infty \notin F$), then $F \cap L_N = \emptyset$ for some $N \in \Z$, whence $\widehat{F} \cap L_{N-1} = \emptyset$. Similarly, if $+\infty \notin \widehat{F}$, then $\widehat{F} \cap R_{N+1} = \emptyset$ for some $N \in \Z$. Thus $\widetilde{Z} \setminus \widehat{F}$ is open in $\widetilde{Z}$, so $\widehat{F}$ is closed in $\widetilde{Z}$, proving that $q(F)$ is closed in $Z$.
+
+We now verify the four properties for $Z$:
+\begin{itemize}
+  \item \emph{Separability:} $Z$ is a continuous image of the separable space $\widetilde{Z}$, hence separable.
+  \item \emph{$T_1$:} Every fibre $q^{-1}(z)$ is finite (of size at most $2$), hence closed in the $T_1$ space $\widetilde{Z}$; since $q$ is a closed map, $\{z\} = q(q^{-1}(z))$ is closed in $Z$.
+  \item \emph{First-countability:} Fix $z \in Z$ and write $q^{-1}(z) = \{w_1, \dots, w_k\}$ ($k \in \{1, 2\}$). For each $i \in \{1, \dots, k\}$, let $\{B_{i,n} : n \in \N\}$ be a countable open neighbourhood base at $w_i$ in $\widetilde{Z}$. For any tuple $\mathbf{n} = (n_1, \dots, n_k) \in \N^k$, set
+  \[
+    W_{\mathbf{n}} \;=\; Z \setminus q\Bigl(\widetilde{Z} \setminus \bigcup_{i=1}^k B_{i, n_i}\Bigr).
+  \]
+  Because $q$ is closed, $W_{\mathbf{n}}$ is an open neighbourhood of $z$ in $Z$. If $U \subseteq Z$ is any open neighbourhood of $z$, then $q^{-1}(U)$ is an open neighbourhood of each $w_i$, so there exists $\mathbf{n} \in \N^k$ with $\bigcup_{i=1}^k B_{i, n_i} \subseteq q^{-1}(U)$, which implies $W_{\mathbf{n}} \subseteq U$. Thus $\{W_{\mathbf{n}} : \mathbf{n} \in \N^k\}$ is a countable neighbourhood base at $z$.
+  \item \emph{Regularity:} Let $z \in Z$ and let $F \subseteq Z$ be closed with $z \notin F$. Then $q^{-1}(z) = \{w_1, \dots, w_k\}$ is finite and disjoint from the closed set $q^{-1}(F)$. By regularity of $\widetilde{Z}$, each $w_i$ has an open neighbourhood $V_i \subseteq \widetilde{Z}$ with $\cl{V_i} \cap q^{-1}(F) = \emptyset$. Putting $V = \bigcup_{i=1}^k V_i$, we have $\cl{V} = \bigcup_{i=1}^k \cl{V_i}$ disjoint from $q^{-1}(F)$. Since $q$ is closed, the sets
+  \[
+    U_1 \;=\; Z \setminus q(\widetilde{Z} \setminus V) \qquad \text{and} \qquad U_2 \;=\; Z \setminus q(\cl{V})
+  \]
+  are open in $Z$, contain $z$ and $F$ respectively, and are disjoint (since $q^{-1}(U_1) \subseteq V \subseteq \cl{V}$ while $q^{-1}(U_2) \cap \cl{V} = \emptyset$).
+\end{itemize}
+Finally, $X = Z \setminus \{q(-\infty)\}$ is an open subspace of $Z$ (as $Z$ is $T_1$) containing the dense set $q(\Z \times (\Q \times \Q_{>0}))$. First-countability, regularity, and the $T_1$ property are hereditary, and $X$ inherits separability from the dense subset $q(\Z \times (\Q \times \Q_{>0})) \subseteq X$.
+\end{proof}
+
+\begin{proposition}\label{prop:not-cr}
+Every continuous function $f : Z \to \R$ satisfies $f(q(-\infty)) = f(q(+\infty))$. Consequently, $X$ is not completely regular.
+\end{proposition}
+
+\begin{proof}
+We first show that $f(q(+\infty)) \le f(q(-\infty))$ for every continuous $f : Z \to \R$. Suppose towards a contradiction that $f(q(-\infty)) < f(q(+\infty))$, and set
+\[
+  c \;=\; \frac{f(q(-\infty)) + f(q(+\infty))}{2}.
+\]
+By continuity of $f \circ q$ at $-\infty$ and $+\infty$, there exist $N_1, N_2 \in \Z$ such that
+\begin{align*}
+  f(q(n, y)) &< c \qquad \text{for all } n \le N_1 \text{ and } y \in Y, \\
+  f(q(n, y)) &> c \qquad \text{for all } n \ge N_2 \text{ and } y \in Y.
+\end{align*}
+We prove by induction on $k \in \N$ that there exists a sequence $(U^{(k)}_j)_{j \in \N}$ of dense open subsets of $\R$ such that
+\[
+  \bigcap_{j \in \N} U^{(k)}_j \;\subseteq\; \bigl\{x \in \R : f(q(N_1 + k, (x, 0))) \le c\bigr\}.
+\]
+For $k = 0$, take $U^{(0)}_j = \R$ for all $j$; this works because $f(q(N_1, (x, 0))) < c$ for all $x \in \R$. For the inductive step $k \to k + 1$, let $G = \bigcap_{j \in \N} U^{(k)}_j$ and consider the continuous function $g : Y \to \R$ defined by $g(y) = f(q(N_1 + k + 1, y))$.
+\begin{itemize}
+  \item If $N_1 + k$ is even, put $S = G \cap B$. By \cref{lem:bernstein-dense}, $S$ is dense in $\R$. For every $x \in S$, we have $(x, 0) \in H$, so $q(N_1 + k + 1, (x, 0)) = q(N_1 + k, (x, 0))$, and hence $g(x, 0) = f(q(N_1 + k, (x, 0))) \le c$ by the inductive hypothesis.
+  \item If $N_1 + k$ is odd, put $S = G \cap (\R \setminus B)$. Again $S$ is dense in $\R$ by \cref{lem:bernstein-dense}, and for every $x \in S$ we have $(x, 0) \in K$, so $q(N_1 + k + 1, (x, 0)) = q(N_1 + k, (x, 0))$ and $g(x, 0) \le c$.
+\end{itemize}
+In either case, \cref{lem:baire-prop} applied to $g$, $c$, and $S$ yields a sequence $(U^{(k+1)}_j)_{j \in \N}$ of dense open subsets of $\R$ whose intersection is contained in $\{x \in \R : g(x, 0) \le c\}$, completing the induction.
+
+Now take $k = \max(0, N_2 - N_1) \in \N$, so $N_1 + k \ge N_2$. By \cref{lem:bernstein-dense}, the intersection $\bigcap_{j \in \N} U^{(k)}_j$ is nonempty; picking any $x$ in it gives $c < f(q(N_1 + k, (x, 0))) \le c$, a contradiction. Thus $f(q(+\infty)) \le f(q(-\infty))$. Applying the same inequality to $-f$ gives $f(q(-\infty)) \le f(q(+\infty))$, whence $f(q(-\infty)) = f(q(+\infty))$.
+
+To deduce that $X = Z \setminus \{q(-\infty)\}$ is not completely regular, observe that $L_0$ is closed in $\widetilde{Z}$, so $q(L_0)$ is closed in $Z$ (as $q$ is a closed map) and does not contain $q(+\infty)$. Thus $F = q(L_0) \cap X$ is a closed subset of $X$ with $q(+\infty) \notin F$. Suppose towards a contradiction that there exists a continuous function $f : X \to [0, 1]$ with $f(q(+\infty)) = 1$ and $f(z) = 0$ for all $z \in F$. Define $\tilde{f} : Z \to \R$ by
+\[
+  \tilde{f}(z) \;=\;
+  \begin{cases}
+    f(z) & \text{if } z \in X, \\
+    0 & \text{if } z = q(-\infty).
+  \end{cases}
+\]
+Because $X$ is open in $Z$, $\tilde{f}$ is continuous at every point of $X$. Moreover, $R_0$ is closed in $\widetilde{Z}$, so $V = Z \setminus q(R_0)$ is an open neighbourhood of $q(-\infty)$ in $Z$. Since $\widetilde{Z} = L_0 \cup R_0$, every point of $V$ lies in $q(L_0) = \{q(-\infty)\} \cup F$, where $\tilde{f}$ is identically $0$. Hence $\tilde{f}$ is also continuous at $q(-\infty)$. Therefore $\tilde{f} : Z \to \R$ is continuous with $\tilde{f}(q(-\infty)) = 0 \neq 1 = \tilde{f}(q(+\infty))$, contradicting the first part of the proposition.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:corkscrew}]
+Let $X$ be the deleted rational Bernstein--Niemytzki corkscrew of \cref{con:corkscrew}. By \cref{prop:corkscrew-props} and \cref{prop:not-cr}, $X$ is first-countable, separable, regular, $T_1$, and not completely regular.
+
+Every topological group $G$ is completely regular: given any closed set $F \subseteq G$ and $g_0 \in G \setminus F$, the open neighbourhood $U_0 = g_0^{-1}(G \setminus F)$ of the identity $1 \in G$ allows us to choose inductively symmetric open neighbourhoods $U_n$ of $1$ with $U_{n+1}^2 \subseteq U_n$ ($n \in \N$). The standard Birkhoff--Kakutani construction produces a continuous pseudometric $d$ on $G$ (invariant under left translation) such that $d(1, g) = 1$ whenever $g \notin U_0$ (see~\cite[Theorem~3.3.12]{AT2008}); then $g \mapsto \min(1, d(g_0, g))$ is a continuous function on $G$ taking the value $0$ at $g_0$ and $1$ on $F$. Since complete regularity is hereditary, every subspace of a topological group is completely regular. Therefore $X$ cannot embed into any topological group, and in particular into no sequential Hausdorff topological group.
+\end{proof}
+
+\section{Mr\'owka--Isbell spaces and Fr\'echet--Urysohn groups}\label{sec:psi}
+
+We now turn to \cref{thm:psi}, where the embedded space is first-countable and Tychonoff and the obstruction arises from the Fr\'echet--Urysohn property of the ambient topological group.
+
+\subsection{Mr\'owka--Isbell spaces}
+
+A family $\mathcal{A}$ of subsets of $\N$ is \emph{almost disjoint} if every $A \in \mathcal{A}$ is infinite and $A \cap B$ is finite whenever $A, B \in \mathcal{A}$ are distinct. It is a \emph{maximal almost-disjoint (MAD) family} if it is almost disjoint and every infinite subset of $\N$ has infinite intersection with some member of $\mathcal{A}$. Infinite MAD families exist in $\ZFC$: identifying finite binary strings $\{0, 1\}^{<\omega}$ with $\N$, the sets of initial segments along branches of $\{0, 1\}^\N$ form an almost-disjoint family of cardinality $\cont$, which extends by Zorn's lemma to an infinite MAD family on $\N$.
+
+Given an almost-disjoint family $\mathcal{A}$ on $\N$, the \emph{Mr\'owka--Isbell space} $\Psi(\mathcal{A})$ (introduced by Mr\'owka~\cite{Mrowka1954} and Isbell; see~\cite[5I]{GJ1960}) is the disjoint union $\N \sqcup \{p_A : A \in \mathcal{A}\}$ endowed with the topology in which:
+\begin{itemize}
+  \item each singleton $\{n\}$ ($n \in \N$) is open;
+  \item for each $A \in \mathcal{A}$, the sets $B(A, F) = \{p_A\} \cup (A \setminus F)$, as $F$ ranges over finite subsets of $\N$, form an open neighbourhood base at $p_A$.
+\end{itemize}
+
+\begin{lemma}\label{lem:psi-basic}
+For any almost-disjoint family $\mathcal{A}$ on $\N$, the space $\Psi(\mathcal{A})$ is first-countable, Hausdorff, locally compact, and zero-dimensional (hence Tychonoff). Each basic set $B(A, F)$ is compact and clopen, and the set $\{p_A : A \in \mathcal{A}\}$ is closed and discrete in $\Psi(\mathcal{A})$.
+\end{lemma}
+
+\begin{proof}
+At $n \in \N$, $\{\{n\}\}$ is a neighbourhood base; at $p_A$, $\{B(A, \{0, \dots, k\}) : k \in \N\}$ is a countable neighbourhood base. Hence $\Psi(\mathcal{A})$ is first-countable.
+
+For any $A \in \mathcal{A}$ and finite $F \subseteq \N$, the set $B(A, F)$ is open by definition. Its complement is also open: every $n \in \N \setminus B(A, F)$ has the open neighbourhood $\{n\}$ disjoint from $B(A, F)$, and every $p_B$ with $B \neq A$ has the open neighbourhood $B(B, A \cap B)$ disjoint from $B(A, F)$ because $A \cap B$ is finite. Thus each $B(A, F)$ is clopen, showing that $\Psi(\mathcal{A})$ is Hausdorff and zero-dimensional (hence Tychonoff). Any open cover of $B(A, F)$ contains an open set covering $p_A$, which contains $B(A, F')$ for some finite $F' \subseteq \N$ and therefore misses at most finitely many elements of $A \setminus F$; hence $B(A, F)$ is compact, so $\Psi(\mathcal{A})$ is locally compact. Finally, $B(A, \emptyset) \cap \{p_B : B \in \mathcal{A}\} = \{p_A\}$ and $\N = \bigcup_{n \in \N} \{n\}$ is open, so $\{p_A : A \in \mathcal{A}\}$ is closed and discrete.
+\end{proof}
+
+\begin{lemma}\label{lem:psi-cluster}
+Let $\mathcal{A}$ be a MAD family on $\N$. Every sequence $(n_j)_{j \in \N}$ in $\N$ has a cluster point in $\Psi(\mathcal{A})$.
+\end{lemma}
+
+\begin{proof}
+If there exists $m \in \N$ such that $n_j = m$ for infinitely many $j \in \N$, then $m$ is a cluster point of $(n_j)$ in $\Psi(\mathcal{A})$. Otherwise, every $m \in \N$ occurs only finitely often in $(n_j)$, so the set $R = \{n_j : j \in \N\}$ is infinite and for every finite $F \subseteq \N$ we have $n_j \notin F$ for all sufficiently large $j$. By maximality of $\mathcal{A}$, there exists $A \in \mathcal{A}$ such that $A \cap R$ is infinite. Then $n_j \in A$ for infinitely many $j$ (otherwise $A \cap R$ would be contained in the finite set $\{n_j : j < j_0\}$ for some $j_0$). For any finite $F \subseteq \N$, since $n_j \notin F$ eventually and $n_j \in A$ infinitely often, we have $n_j \in A \setminus F \subseteq B(A, F)$ for infinitely many $j$. Hence $p_A$ is a cluster point of $(n_j)$.
+\end{proof}
+
+\subsection{Translated tails and the diagonal obstruction}
+
+Let $\mathcal{A}$ be an infinite MAD family on $\N$, let $G$ be a Hausdorff Fr\'echet--Urysohn topological group with identity $1$, and suppose $e : \Psi(\mathcal{A}) \to G$ is a topological embedding. For $A \in \mathcal{A}$ and $t \in G$, define the \emph{translated tail}
+\[
+  S(A, t) \;=\; \bigl\{g \in G : g \neq 1 \text{ and } \exists n \in A,\; g = t\,e(p_A)^{-1}\,e(n)\bigr\}.
+\]
+
+\begin{lemma}\label{lem:tail-closure}
+Let $A \in \mathcal{A}$ and $t \in G \setminus \{1\}$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $t \in \cl{S(A, t)}$;
+  \item $1 \notin \cl{S(A, t)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), note that as $n$ runs through the infinite set $A$ along the cofinite filter on $A$, we have $n \to p_A$ in $\Psi(\mathcal{A})$, so $e(n) \to e(p_A)$ in $G$ by continuity of $e$, and therefore $t\,e(p_A)^{-1}\,e(n) \to t$ in $G$. Because $G$ is Hausdorff (hence $T_1$) and $t \neq 1$, the open neighbourhood $G \setminus \{1\}$ of $t$ contains $t\,e(p_A)^{-1}\,e(n)$ for all but finitely many $n \in A$. For every such $n$, $t\,e(p_A)^{-1}\,e(n) \in S(A, t)$, whence $t \in \cl{S(A, t)}$.
+
+For~(ii), suppose towards a contradiction that $1 \in \cl{S(A, t)}$, and put $q = e(p_A)\,t^{-1} \in G$ and
+\[
+  T \;=\; \{x \in B(A, \emptyset) : e(x) \neq q\} \;\subseteq\; \Psi(\mathcal{A}).
+\]
+If $g = t\,e(p_A)^{-1}\,e(n) \in S(A, t)$ with $n \in A$, then $q g = e(n)$, and $e(n) \neq q$ because $g \neq 1$; hence $n \in T$ and left multiplication by $q$ maps $S(A, t)$ into $e(T)$. By continuity of left multiplication, $1 \in \cl{S(A, t)}$ implies $q = q \cdot 1 \in \cl{e(T)}$.
+
+By \cref{lem:psi-basic}, $B(A, \emptyset)$ is compact, so its continuous image $e(B(A, \emptyset))$ is compact and therefore closed in the Hausdorff space $G$. Since $T \subseteq B(A, \emptyset)$, it follows that $q \in \cl{e(T)} \subseteq e(B(A, \emptyset))$, so $q = e(x)$ for some $x \in B(A, \emptyset)$. Because $e$ is a topological embedding, $e(x) \in \cl{e(T)}$ implies $x \in \cl{T}$ in $\Psi(\mathcal{A})$.
+\begin{itemize}
+  \item If $x = m \in \N$, then $\{m\}$ is open in $\Psi(\mathcal{A})$, so $m \in \cl{T}$ forces $m \in T$, contradicting $e(m) = q$.
+  \item If $x = p_B$ for some $B \in \mathcal{A}$, then $p_B \in B(A, \emptyset)$ forces $B = A$. Hence $e(p_A)\,t^{-1} = q = e(p_A)$, which implies $t = 1$, contradicting $t \neq 1$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:nontrivial-seq}
+There exists a sequence $(t_i)_{i \in \N}$ in $G \setminus \{1\}$ converging to $1$.
+\end{lemma}
+
+\begin{proof}
+Pick any $A \in \mathcal{A}$. As $n$ runs through the infinite set $A$ along the cofinite filter on $A$, we have $e(p_A)^{-1}\,e(n) \to 1$ in $G$. By injectivity of $e$, $e(p_A)^{-1}\,e(n) \neq 1$ for every $n \in A$ (since $n \neq p_A$). Thus $1 \in \cl{G \setminus \{1\}}$. Because $G$ is Fr\'echet--Urysohn, there is a sequence $(t_i)_{i \in \N}$ in $G \setminus \{1\}$ converging to $1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:psi}]
+By \cref{lem:psi-basic}, $\Psi(\mathcal{A})$ is first-countable, locally compact, and zero-dimensional, hence Tychonoff. Suppose towards a contradiction that $e : \Psi(\mathcal{A}) \to G$ is a topological embedding into a Hausdorff Fr\'echet--Urysohn topological group $G$.
+
+Since $\mathcal{A}$ is infinite, choose a sequence $(A_i)_{i \in \N}$ of pairwise distinct members of $\mathcal{A}$. By \cref{lem:nontrivial-seq}, choose a sequence $(t_i)_{i \in \N}$ in $G \setminus \{1\}$ converging to $1$, and set
+\[
+  S \;=\; \bigcup_{i \in \N} S(A_i, t_i) \;\subseteq\; G.
+\]
+By \cref{lem:tail-closure}(i), $t_i \in \cl{S(A_i, t_i)} \subseteq \cl{S}$ for every $i \in \N$. Since $t_i \to 1$ and $\cl{S}$ is closed, we have $1 \in \cl{S}$. By the Fr\'echet--Urysohn property of $G$, there exists a sequence $(g_j)_{j \in \N}$ in $S$ converging to $1$. For each $j \in \N$, choose $i_j \in \N$ and $n_j \in A_{i_j}$ such that
+\[
+  g_j \;=\; t_{i_j}\,e(p_{A_{i_j}})^{-1}\,e(n_j).
+\]
+
+We claim that $i_j \to \infty$ as $j \to \infty$. Indeed, for any fixed $m \in \N$, \cref{lem:tail-closure}(ii) gives $1 \notin \cl{S(A_m, t_m)}$, so $G \setminus \cl{S(A_m, t_m)}$ is an open neighbourhood of $1$. Since $g_j \to 1$, there exists $J_m \in \N$ such that $g_j \notin S(A_m, t_m)$ for all $j \ge J_m$, which forces $i_j \neq m$ for all $j \ge J_m$. Given any $b \in \N$, taking $J = \max_{m < b} J_m$ gives $i_j \ge b$ for all $j \ge J$. Thus $i_j \to \infty$.
+
+It follows that $t_{i_j} \to 1$ as $j \to \infty$, and hence by continuity of inversion and multiplication in $G$,
+\[
+  e(p_{A_{i_j}})^{-1}\,e(n_j) \;=\; t_{i_j}^{-1}\,g_j \;\longrightarrow\; 1 \qquad (j \to \infty).
+\]
+
+By \cref{lem:psi-cluster}, the sequence $(n_j)_{j \in \N}$ has a cluster point $x \in \Psi(\mathcal{A})$. Let $\mathcal{U}$ be an ultrafilter on $\N$ refining the cofinite filter (so every cofinite subset of $\N$ belongs to $\mathcal{U}$) such that $n_j \to x$ along $\mathcal{U}$ in $\Psi(\mathcal{A})$. By continuity of $e$, $e(n_j) \to e(x)$ along $\mathcal{U}$ in $G$. Since $e(p_{A_{i_j}})^{-1}\,e(n_j) \to 1$ along the cofinite filter and hence along $\mathcal{U}$, continuity of multiplication and inversion yields
+\[
+  e(p_{A_{i_j}}) \;=\; e(n_j)\,\bigl(e(p_{A_{i_j}})^{-1}\,e(n_j)\bigr)^{-1} \;\longrightarrow\; e(x)
+\]
+along $\mathcal{U}$ in $G$. Because $e$ is a topological embedding, this forces $p_{A_{i_j}} \to x$ along $\mathcal{U}$ in $\Psi(\mathcal{A})$. We now reach a contradiction in both cases for $x$:
+\begin{itemize}
+  \item If $x = m \in \N$, then $\{m\}$ is an open neighbourhood of $x$ in $\Psi(\mathcal{A})$, so $\{j \in \N : p_{A_{i_j}} = m\} \in \mathcal{U}$, which is impossible as this set is empty.
+  \item If $x = p_A$ for some $A \in \mathcal{A}$, then $B(A, \emptyset)$ is an open neighbourhood of $x$, so $\{j \in \N : p_{A_{i_j}} \in B(A, \emptyset)\} = \{j \in \N : A_{i_j} = A\} \in \mathcal{U}$. However, the sets $A_i$ are pairwise distinct, so $A_i = A$ holds for at most one index $i \in \N$. Since $i_j \to \infty$, the set $\{j \in \N : A_{i_j} = A\}$ is finite, contradicting that $\mathcal{U}$ refines the cofinite filter. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AT2008}
+A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko, \emph{Topological Groups and Related Structures}, Atlantis Studies in Mathematics, vol.~1, Atlantis Press / World Scientific, Paris--Hackensack, 2008.
+
+\bibitem{GJ1960}
+L.\ Gillman and M.\ Jerison, \emph{Rings of Continuous Functions}, The University Series in Higher Mathematics, D.\ Van Nostrand Co., Princeton, NJ, 1960.
+
+\bibitem{Hart2025}
+K.\ P.\ Hart, \emph{An infinite library}, preprint, 2025; \href{https://arxiv.org/abs/2508.13325}{arXiv:2508.13325}.
+
+\bibitem{HS2023}
+M.\ Hru\v{s}\'ak and A.\ Shibakov, \emph{Convergent sequences in groups and ideals}, Questions Answers Gen.\ Topology \textbf{41} (2023), no.~1, 29--46.
+
+\bibitem{Jones1958}
+F.\ B.\ Jones, \emph{Moore spaces and uniform spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{9} (1958), no.~3, 483--486.
+
+\bibitem{Mrowka1954}
+S.\ Mr\'owka, \emph{On completely regular spaces}, Fund.\ Math.\ \textbf{41} (1954), 105--106.
+
+\bibitem{Mysior1981}
+A.\ Mysior, \emph{A regular space which is not completely regular}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{81} (1981), no.~4, 652--653.
+
+\bibitem{Nyikos1981}
+P.\ J.\ Nyikos, \emph{Metrizability and the Fr\'echet--Urysohn property in topological groups}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{83} (1981), no.~4, 793--801.
+\end{thebibliography}
+
+\end{document}
