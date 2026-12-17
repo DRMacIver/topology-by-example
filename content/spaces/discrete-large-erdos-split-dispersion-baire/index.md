@@ -12,7 +12,7 @@ forms:
 ---
 ## Definition
 
-Let $K$ be the discrete space $K$ of cardinality $2^{2^{\mathfrak{c}}}$, let $B$ be the [sequence-split complete Erdős space](../split-iter-complete-erdos/index.md) with its continuous norm function $\nu : B \to [0, \infty)$ pulled back from complete Erdős space, and form the product $P = K \times B$ with $\tilde{\nu}(k, b) = \nu(b)$.
+Let $K$ be the discrete space $K$ of cardinality $2^{2^{\mathfrak{c}}}$, let $B$ be the sequence-split modification of [complete Erdős space](../complete-erdos-space/index.md) with its continuous norm function $\nu : B \to [0, \infty)$ pulled back from complete Erdős space, and form the product $P = K \times B$ with $\tilde{\nu}(k, b) = \nu(b)$.
 
 Adjoin a single point $\infty$ to $P$, setting $Y = P \cup \{\infty\}$. Declare $U \subseteq Y$ to be open if $U \cap P$ is open in $P$ and, whenever $\infty \in U$, there exists a closed set $F \subseteq \mathbb{R}$ of finite Lebesgue measure such that $P \setminus U \subseteq \tilde{\nu}^{-1}(F)$.
 

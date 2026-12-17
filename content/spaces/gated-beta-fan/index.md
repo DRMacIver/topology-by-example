@@ -13,7 +13,7 @@ forms:
 ## Definition
 
 Let $G$ be the [gated continuum](../gated-continuum/index.md), fix a basepoint $o \in G$, and
-let $\beta\mathbb{N}$ be the [Stone–Čech compactification of the natural numbers](../stone-cech-compactification-of-the-integers/index.md).
+let $\beta\mathbb{N}$ be the [Stone–Čech compactification of the natural numbers](../stone-cech-naturals/index.md).
 The **gated $\beta\mathbb{N}$-fan** is the quotient space
 $$
 X = (G \times \beta\mathbb{N}) / (\{o\} \times \beta\mathbb{N})

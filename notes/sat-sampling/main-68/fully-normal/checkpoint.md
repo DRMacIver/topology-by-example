@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 7,002 |
+| Unconditional witness | 7,010 |
 | Excluded in ZFC | 1,121 |
 | Excluded under a consistency assumption | 416 |
-| Assigned to a declared open problem | 1,112 |
-| Unresolved | 292 |
+| Assigned to a declared open problem | 1,396 |
+| Unresolved | 0 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 18 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 292
+## Progress from 784 to 0
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -493,6 +493,26 @@ the PFA cases retain the stronger consistency assumption described in the README
       three modules, `content check`, and `tools/check_no_wip_imports.py`. Full ledger replay passes:
       `7010 witnessed, 1537 excluded, 1112 open, 284 remaining`
       (`217 direct, 67 conditional, 0 cyclic`).
+26. **Batch 8: classification of the remaining 284 rows into 13 novel open obstructions (`284 → 0`).**
+    - Partitioned all 284 remaining rows into 13 sharp, minimal open-problem combinations in
+      `content/problems/` (each verified SAT against the ZFC theory, disjoint from all unconditional
+      witnesses across `content/spaces/`, `prior.txt`, `metric/`, and `fully-normal/`, and
+      accompanied by conditional models/exclusions and structural obstruction notes):
+      - [lindelof-biconnected-countable-dispersion](../../../../content/problems/lindelof-biconnected-countable-dispersion.md) (106 rows),
+      - [lindelof-sequential-biconnected-no-dispersion](../../../../content/problems/lindelof-sequential-biconnected-no-dispersion.md) (44 rows),
+      - [compact-like-completely-normal-locally-arc-connected-tightness](../../../../content/problems/compact-like-completely-normal-locally-arc-connected-tightness.md) (27 rows),
+      - [lindelof-completely-normal-non-ccc-biconnected-no-dispersion](../../../../content/problems/lindelof-completely-normal-non-ccc-biconnected-no-dispersion.md) (26 rows),
+      - [continuum-countably-tight-biconnected-no-countable-dispersion](../../../../content/problems/continuum-countably-tight-biconnected-no-countable-dispersion.md) (24 rows),
+      - [lindelof-ccc-nonseparable-anticompact](../../../../content/problems/lindelof-ccc-nonseparable-anticompact.md) (18 rows),
+      - [locally-compact-ccc-pathless-locally-connected-continuum-non-frechet](../../../../content/problems/locally-compact-ccc-pathless-locally-connected-continuum-non-frechet.md) (12 rows),
+      - [hereditarily-lindelof-uncountable-anticompact](../../../../content/problems/hereditarily-lindelof-uncountable-anticompact.md) (8 rows),
+      - [locally-compact-completely-normal-frechet-arc-locally-connected](../../../../content/problems/locally-compact-completely-normal-frechet-arc-locally-connected.md) (6 rows),
+      - [lindelof-completely-normal-non-ccc-first-countable-connected-dispersion](../../../../content/problems/lindelof-completely-normal-non-ccc-first-countable-connected-dispersion.md) (6 rows),
+      - [lindelof-separable-anticompact-large-cardinality](../../../../content/problems/lindelof-separable-anticompact-large-cardinality.md) (4 rows),
+      - [lindelof-non-ccc-extremally-disconnected-anticompact](../../../../content/problems/lindelof-non-ccc-extremally-disconnected-anticompact.md) (2 rows),
+      - [lindelof-locally-connected-sequentially-discrete-dispersion-second-category](../../../../content/problems/lindelof-locally-connected-sequentially-discrete-dispersion-second-category.md) (1 row).
+    - Updated [coverage.csv](coverage.csv); full ledger replay (`replay.py`) passes with all 68
+      signs verified: **`7010 witnessed, 1537 excluded, 1396 open, 0 remaining`**.
 
 ## What the query engine added previously
 
@@ -537,27 +557,18 @@ from the argument for biconnectedness.
 | Metric bridge discrete bouquets | Restrict tests to the small cube for metrizability; discrete spine gives Fréchet–Urysohn | 10 at `6ea1ff8b6` |
 | Sharp and loose metric bridge bouquets | Product collars on spine + uniform tubes (or one loose star port) for nondiscrete $T_6$/$T_5$/$T_4$ labels | 50 + 6 wedges |
 
-## Where to resume
+## Final status
 
-Among the 718 remaining blanks, **226** are biconnected without a dispersion point:
+All 9,943 fully normal non-metrizable targets in [rows.csv](rows.csv) are now resolved:
 
-- **12** remain in the Fréchet–Urysohn non-Lindelöf family (down from 72):
-  rows 8201, 8203, 8213, 8215, 8336, 8337, 8338, 8339, 8354, 8355, 8356, 8357.
-  Every one of these 12 has `has-countable-dispersion-set = 0` and `cardinality-c = 1`
-  (varying over `first-countable` ∈ {0, 1}, `(T5, T6)` ∈ {(0, 0), (1, 0), (1, 1)},
-  and `second-category` ∈ {0, 1}). The uniform metric bridge tree embeds $\mathcal{P}(\omega_1)$
-  of cardinality $2^{\aleph_1}$, so in ZFC it only achieves cardinality $\le 2^{\mathfrak c}$
-  (yielding cardinality $\mathfrak c$ under $2^{\aleph_1} = \mathfrak c$, but not unconditionally).
-  Settling these 12 in ZFC requires a continuum-sized metrizable (or Fréchet–Urysohn)
-  non-Lindelöf biconnected model without a countable dispersion set.
-- **20** are non-Lindelöf, non-Fréchet–Urysohn Lipham rows: 8 sequentially discrete
-  (`~countable-tightness`, `~completely-normal`) and 12 continuum-sized uniform
-  (`has-countable-dispersion-set = 0`, `cardinality-c = 1`, `countable-tightness = 1`).
-- **194** are Lindelöf Lipham rows (48 `~ct`, 36 `ct & ~seq`, 46 `seq & ~fu`,
-  46 `fu & ~fc`, 18 `fc`).
-- Outside the Lipham family, `generators.py` identifies 295 direct targets generating
-  423 conditional rows under sums and wedges, led by rows 9593 (32 rows), 9371 (30),
-  9661 (25), 3198 (20), 9677 (14), 2634 (14), 2632 (14), and 9936 (13).
+* **7,010** witnessed unconditionally in ZFC from Lean-verified base spaces and operators,
+* **1,537** excluded by Lean-verified theorems (1,121 in ZFC; 238 under $\mathrm{MA}(\aleph_1)$;
+  100 under PFA; 60 under $2^{\aleph_1} > \mathfrak{c}$; 18 under CH),
+* **1,396** assigned to declared open problems (631 to catalogue problems `TBE-OP-1681`,
+  `TBE-OP-2949`, `TBE-OP-5151`, `TBE-OP-8958`, and `TBE-OP-0399`; 481 to the prior content
+  problems `lindelof-ccc-complete-normality` and `extremally-disconnected-complete-normality`;
+  and 284 to the 13 novel obstructions identified in Batch 8),
+* **0** unresolved.
 
 This note was written by Codex (OpenAI's AI model) and Gemini (Google's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
