@@ -933,7 +933,7 @@ private def realCoord : CofiniteRealChain → ℝ
   | .glue _ => 0
   | .link _ r => r
 
-/-- `CofiniteRealChain` is arc connected. -/
+/-- `CofiniteRealChain` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CofiniteRealChain := by
   refine ⟨fun x y hxy ↦ ?_⟩
   wlog hle : linkIdx x ≤ linkIdx y generalizing x y
@@ -1089,8 +1089,8 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CofiniteRe
     rw [q.source] at hst
     exact ⟨hpx_inj (hst.trans px.target.symm), rfl⟩
 
-/-- Every open neighbourhood of `glue n` in `CofiniteRealChain` contains an open arc-connected
-neighbourhood. -/
+/-- Every open neighbourhood of `glue n` in `CofiniteRealChain` contains an open injectively path
+connected neighbourhood. -/
 private theorem exists_open_injectivelyPathConnected_glue (n : ℤ) (U : Set CofiniteRealChain)
     (hUo : IsOpen U) (hxU : glue n ∈ U) :
     ∃ V : Set CofiniteRealChain, IsOpen V ∧ glue n ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V
@@ -1262,7 +1262,7 @@ private theorem exists_open_injectivelyPathConnected_glue (n : ℤ) (U : Set Cof
         unitInterval.symm_symm s ▸ unitInterval.symm_symm t ▸ congrArg unitInterval.symm (hp h)⟩
     · obtain ⟨p, hp, -⟩ := hside2 a b hab (Or.inr ha2) (Or.inr hb2); exact ⟨p, hp⟩
 
-/-- `CofiniteRealChain` is locally arc connected. -/
+/-- `CofiniteRealChain` is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
     CofiniteRealChain := by
   refine ⟨fun x U hUo hxU ↦ ?_⟩

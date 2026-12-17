@@ -81,7 +81,7 @@ theorem completelyNormalSpace : CompletelyNormalSpace OpenNatBernsteinIndiscrete
     hind.completelyNormalSpace
   exact inferInstance
 
-/-- `OpenNatBernsteinIndiscrete` is not arc connected. -/
+/-- `OpenNatBernsteinIndiscrete` is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
     OpenNatBernsteinIndiscrete := by
   let _ : TotallyPathDisconnectedSpace BernsteinPlane.carrier :=

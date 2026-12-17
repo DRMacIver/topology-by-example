@@ -48,7 +48,7 @@ theorem scatteredSpace : ScatteredSpace ReverseNatExtensionOmegaOne := by
   let _ : ScatteredSpace OmegaOne := OmegaOne.scatteredSpace
   exact inferInstance
 
-/-- `ReverseNatExtensionOmegaOne` is not arc connected. -/
+/-- `ReverseNatExtensionOmegaOne` is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
     ReverseNatExtensionOmegaOne :=
   ReverseNatExtension.not_injectivelyPathConnectedSpace

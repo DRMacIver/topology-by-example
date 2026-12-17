@@ -210,7 +210,7 @@ theorem exists_injective_path_true_false [Nontrivial X] [InjectivelyPathConnecte
       rw [abs_of_nonpos (by linarith), abs_of_nonpos (by linarith)] at h3
       linarith
 
-/-- If `X` is a nontrivial arc connected space, then so is `X × Prop`. -/
+/-- If `X` is a nontrivial injectively path connected space, then so is `X × Prop`. -/
 theorem injectivelyPathConnectedSpace [Nontrivial X] [InjectivelyPathConnectedSpace X] :
     InjectivelyPathConnectedSpace (X × Prop) := by
   refine ⟨fun ⟨a, p⟩ ⟨b, q⟩ hne ↦ ?_⟩

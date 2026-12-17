@@ -361,7 +361,8 @@ theorem locallyPathConnectedSpace_iff :
     · exact hWS (hW.2.2 ⟨n, hzW⟩ b)
     · exact hWS (hW.2.1 n k hw hzW)
 
-/-- If `B` is not locally arc connected, then `OpenNatExtension B` is not locally arc connected. -/
+/-- If `B` is not locally injectively path connected, then `OpenNatExtension B` is not locally
+injectively path connected. -/
 theorem not_locallyInjectivelyPathConnectedSpace_of_not
     (h : ¬LocallyInjectivelyPathConnectedSpace B) :
     ¬LocallyInjectivelyPathConnectedSpace (OpenNatExtension B) := by
@@ -485,7 +486,8 @@ private theorem exists_injective_path_inl_inr [Nontrivial B] [InjectivelyPathCon
             source' := by simp [g, α.source]
             target' := by simp [g] }, hg_inj⟩
 
-/-- `OpenNatExtension B` is arc connected whenever `B` is nontrivial and arc connected. -/
+/-- `OpenNatExtension B` is injectively path connected whenever `B` is nontrivial and injectively
+path connected. -/
 instance injectivelyPathConnectedSpace [Nontrivial B] [InjectivelyPathConnectedSpace B] :
     InjectivelyPathConnectedSpace (OpenNatExtension B) := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
@@ -582,7 +584,7 @@ instance injectivelyPathConnectedSpace [Nontrivial B] [InjectivelyPathConnectedS
              target' := by simp [g]; rfl }, hg_inj⟩
 
 /-- If `B` admits a continuous map with countable fibres into a totally path-disconnected space,
-then `OpenNatExtension B` is not arc connected. -/
+then `OpenNatExtension B` is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace_of_tpd_map {T : Type*} [TopologicalSpace T]
     [TotallyPathDisconnectedSpace T] (f : B → T) (hf : Continuous f)
     (hcnt : ∀ t : T, (f ⁻¹' {t}).Countable) :

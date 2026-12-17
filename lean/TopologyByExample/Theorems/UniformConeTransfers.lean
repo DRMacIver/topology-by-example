@@ -447,11 +447,11 @@ theorem exists_injective_path_height_le (z w : UniformCone X) (hzw : z ≠ w) :
               _ = q.2.val := one_mul _
               _ ≤ max (height (of p)) (height (of q)) := le_max_right _ _
 
-/-- The uniform-height cone over any space is arc connected. -/
+/-- The uniform-height cone over any space is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_any : InjectivelyPathConnectedSpace (UniformCone X) :=
   ⟨fun z w hzw ↦ let ⟨γ, hγ, _⟩ := exists_injective_path_height_le z w hzw; ⟨γ, hγ⟩⟩
 
-/-- Every open strip `{z | height z < ε}` is arc connected. -/
+/-- Every open strip `{z | height z < ε}` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_strip {ε : ℝ} :
     InjectivelyPathConnectedSpace {z : UniformCone X | height z < ε} := by
   refine ⟨fun ⟨z, hz⟩ ⟨w, hw⟩ hzw ↦ ?_⟩
@@ -489,7 +489,7 @@ theorem locallyPathConnectedSpace [LocallyPathConnectedSpace X] :
     exact ⟨of '' V, isOpenEmbedding_of.isOpenMap.image_mem_nhds hVn,
       hVpc.image continuous_of, (image_subset_iff.mpr hVW).trans hWU⟩
 
-/-- Local arc connectedness passes to the uniform-height cone. -/
+/-- Local injective path connectedness passes to the uniform-height cone. -/
 theorem locallyInjectivelyPathConnectedSpace [LocallyInjectivelyPathConnectedSpace X] :
     LocallyInjectivelyPathConnectedSpace (UniformCone X) := by
   have : LocallyInjectivelyPathConnectedSpace ConeHeight := by

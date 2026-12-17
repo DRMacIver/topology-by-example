@@ -199,7 +199,7 @@ connected by embedded arcs (no embedded arc can cross `[0.9 · p_n, 2.1 · p_n]`
 ## Main results
 
 * `IntervalAbsorbingTails.semiHausdorffSpace`, `.not_t2Space`
-* `IntervalAbsorbingTails.arcConnectedSpace`, `.locallyArcConnectedSpace`
+* `IntervalAbsorbingTails.injectivelyPathConnectedSpace`, `.locallyInjectivelyPathConnectedSpace`
 * `IntervalAbsorbingTails.not_embeddedArcConnected`, `.not_locallyEmbeddedArcConnected`
 
 This file was written by Gemini (Google's AI model) working under the direction of
@@ -936,7 +936,7 @@ private theorem exists_straight_path_in {V : Set IntervalAbsorbingTails}
   · exact (hxy' (by linarith)).elim
 
 /-- The space is injectively path connected via straight Euclidean segments. -/
-instance arcConnectedSpace : InjectivelyPathConnectedSpace IntervalAbsorbingTails := by
+instance injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace IntervalAbsorbingTails := by
   refine ⟨fun x y hxy ↦ ?_⟩
   have hconv :
       Convex ℝ ((fun t : Base ↦ t.val) '' (toX ⁻¹' (univ : Set IntervalAbsorbingTails))) := by
@@ -1335,7 +1335,7 @@ private theorem locallyArc_other {x : IntervalAbsorbingTails} {U : Set IntervalA
     ⟨fun a b hab ↦ exists_straight_path_in hVconv hab⟩⟩
 
 /-- The space is locally injectively path connected. -/
-instance locallyArcConnectedSpace :
+instance locallyInjectivelyPathConnectedSpace :
     LocallyInjectivelyPathConnectedSpace IntervalAbsorbingTails := by
   classical
   constructor

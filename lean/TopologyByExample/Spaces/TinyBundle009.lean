@@ -446,7 +446,7 @@ instance : InjectivelyPathConnectedSpace WheelWithoutHub := by
     exact ⟨hk (he.trans (hpt.trans k.target.symm)), hp (hpt.trans p.source.symm)⟩
   exact ⟨k.trans p, injective_path_trans k p hk hp hmeet⟩
 
-/-- Collars over arc-connected parts of the rim are arc connected. -/
+/-- Collars over injectively path connected parts of the rim are injectively path connected. -/
 theorem injectivelyPathConnectedSpace_collar {a : ℝ} (ha : 0 ≤ a) (ha1 : a < 1)
     {V : Set Circle} [InjectivelyPathConnectedSpace V] : InjectivelyPathConnectedSpace (collar a V)
         := by
@@ -494,7 +494,7 @@ theorem injectivelyPathConnectedSpace_collar {a : ℝ} (ha : 0 ≤ a) (ha1 : a <
     change direction (radius (direction x.val) _) = direction x.val
     exact direction_radius _ _
 
-/-- Interior points have arbitrarily small open arc-connected radial neighborhoods. -/
+/-- Interior points have arbitrarily small open injectively path connected radial neighborhoods. -/
 theorem exists_injectivelyPathConnected_nhds_interior {z : WheelWithoutHub} (hz : ‖val z‖ < 1)
     {U : Set WheelWithoutHub} (hU : IsOpen U) (hzU : z ∈ U) :
     ∃ W : Set WheelWithoutHub, IsOpen W ∧ z ∈ W ∧ W ⊆ U ∧ InjectivelyPathConnectedSpace W := by
@@ -514,7 +514,7 @@ theorem exists_injectivelyPathConnected_nhds_interior {z : WheelWithoutHub} (hz 
   exact ⟨radiusOpen (direction z) '' W, isOpenMap_radiusOpen _ W hWo, ⟨r, hrW, he⟩,
     image_subset_iff.mpr hWU, injectivelyPathConnectedSpace_image (continuous_radiusOpen _) hinj W⟩
 
-/-- Rim points have arbitrarily small open arc-connected collars. -/
+/-- Rim points have arbitrarily small open injectively path connected collars. -/
 theorem exists_injectivelyPathConnected_nhds_rim {z : WheelWithoutHub} (hz : ‖val z‖ = 1)
     {U : Set WheelWithoutHub} (hU : IsOpen U) (hzU : z ∈ U) :
     ∃ W : Set WheelWithoutHub, IsOpen W ∧ z ∈ W ∧ W ⊆ U ∧ InjectivelyPathConnectedSpace W := by

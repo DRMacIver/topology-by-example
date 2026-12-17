@@ -1,12 +1,18 @@
 ---
-value: true
+value: false
 status: lean
-lean: TopologyByExample.WithOrigins.injectivelyPathConnectedSpace_circle
+lean: TopologyByExample.EmbeddedArcs.circle
 ---
-## Proof
+Suppose an embedded arc joins the two origins. Disjoint relative open
+neighbourhoods of its endpoints lift to open neighbourhoods in the
+space. The latter meet, so some point is missing from the arc. Its
+projection is missing from the projected path, since the only point
+of the circle with multiple preimages is the split point, and both
+of its preimages lie on the arc.
 
-Let $x, y \in X$ be distinct points. Each map $\varphi_k : S^1 \to X$ ($k \in \{0, 1\}$) is continuous and injective, with image $X \setminus \{b\}$ for $k = 0$ and $X \setminus \{a\}$ for $k = 1$.
-
-If $\{x, y\} \ne \{a, b\}$, then both $x$ and $y$ lie in the image of $\varphi_k$ for at least one $k \in \{0, 1\}$. Since the [circle is arc connected](../circle/arc-connected.md), their preimages under $\varphi_k$ are joined by an injective continuous map $[0, 1] \to S^1$, and composing with $\varphi_k$ joins $x$ to $y$ by an injective continuous map $[0, 1] \to X$.
-
-It remains to join the two origins $a$ and $b$. Define $\gamma : [0, 1] \to X$ by $\gamma(t) = \varphi_0(e^{2\pi i t})$ for $0 \le t < 1$ and $\gamma(1) = b$. On $[0, 1)$, $\gamma$ agrees with the continuous map $t \mapsto \varphi_0(e^{2\pi i t})$, while on $(0, 1]$, $\gamma$ agrees with the continuous map $t \mapsto \varphi_1(e^{2\pi i t})$ (since $\varphi_0(z) = \varphi_1(z)$ for $z \ne 1$ and $\varphi_1(e^{2\pi i}) = \varphi_1(1) = b$). Hence $\gamma$ is continuous on $[0, 1]$. It is injective because $t \mapsto e^{2\pi i t}$ is injective on $[0, 1)$ and $b \notin \varphi_0(S^1)$. Reversing $\gamma$ (replacing $t$ by $1 - t$) joins $b$ to $a$. $\blacksquare$
+Identify the circle minus the missing point with the real line.
+Projection now gives a continuous real function on $[0,1]$ with
+equal endpoint values. At any interior parameter $t$ the value
+differs from the endpoint value, since the arc is injective. A
+value strictly between these two must be attained on both sides of
+$t$. It corresponds to an unsplit point, contradicting injectivity. $\blacksquare$

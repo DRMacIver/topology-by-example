@@ -1,13 +1,13 @@
 ---
-name: Multiplying a point in a space with a continuous injection into the line obstructs arc connectedness
+name: Multiplying a point in a space with a continuous injection into the line obstructs injective path connectedness
 kind: general
-concerns: {properties: [arc-connected, t1]}
+concerns: {properties: [injectively-path-connected, t1]}
 status: lean
 lean: TopologyByExample.WithOrigins.not_injectivelyPathConnectedSpace
 ---
 ## Statement
 
-Let $X$ be a [T₁](../properties/t1.md) space, let $p \in X$, and let $f : X \to \mathbb{R}$ be continuous and injective. Form the quotient $Q$ of a disjoint sum of at least two copies of $X$ by identifying the copies of each point $x \ne p$. Then $Q$ is not [arc connected](../properties/arc-connected.md).
+Let $X$ be a [T₁](../properties/t1.md) space, let $p \in X$, and let $f : X \to \mathbb{R}$ be continuous and injective. Form the quotient $Q$ of a disjoint sum of at least two copies of $X$ by identifying the copies of each point $x \ne p$. Then $Q$ is not [injectively path connected](../properties/injectively-path-connected.md).
 
 ## Proof
 

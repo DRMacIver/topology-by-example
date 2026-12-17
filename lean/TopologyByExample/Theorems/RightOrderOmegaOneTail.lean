@@ -579,7 +579,8 @@ private theorem exists_injective_path_inr_inr [InjectivelyPathConnectedSpace X] 
   · exact Or.inr (Or.inr rfl)
   · exact Or.inl ⟨q t, rfl⟩
 
-/-- Every basic open set `upTo α` is arc connected when `X` is arc connected and nontrivial. -/
+/-- Every basic open set `upTo α` is injectively path connected when `X` is injectively path
+connected and nontrivial. -/
 theorem injectivelyPathConnectedSpace_upTo [InjectivelyPathConnectedSpace X] [Nontrivial X]
     (α : OmegaOne) :
     InjectivelyPathConnectedSpace (upTo (X := X) α) := by
@@ -616,7 +617,8 @@ theorem injectivelyPathConnectedSpace_upTo [InjectivelyPathConnectedSpace X] [No
     · rw [hy]; exact h₁
     · rw [hy]; exact h₂
 
-/-- `RightOrderOmegaOneTail X` is arc connected whenever `X` is arc connected and nontrivial. -/
+/-- `RightOrderOmegaOneTail X` is injectively path connected whenever `X` is injectively path
+connected and nontrivial. -/
 instance injectivelyPathConnectedSpace [InjectivelyPathConnectedSpace X] [Nontrivial X] :
     InjectivelyPathConnectedSpace (RightOrderOmegaOneTail X) := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
@@ -632,8 +634,8 @@ instance injectivelyPathConnectedSpace [InjectivelyPathConnectedSpace X] [Nontri
     obtain ⟨p, hp, _⟩ := exists_injective_path_inr_inr (X := X) hα
     exact ⟨p, hp⟩
 
-/-- `RightOrderOmegaOneTail X` is locally arc connected whenever `X` is locally arc connected,
-arc connected, and nontrivial. -/
+/-- `RightOrderOmegaOneTail X` is locally injectively path connected whenever `X` is locally
+injectively path connected, injectively path connected, and nontrivial. -/
 instance locallyInjectivelyPathConnectedSpace [LocallyInjectivelyPathConnectedSpace X]
     [InjectivelyPathConnectedSpace X]
     [Nontrivial X] : LocallyInjectivelyPathConnectedSpace (RightOrderOmegaOneTail X) := by
@@ -661,7 +663,7 @@ instance locallyInjectivelyPathConnectedSpace [LocallyInjectivelyPathConnectedSp
     · exact hU.2.2 ⟨α, hz⟩ x
     · exact hU.2.1 α β hw hz
 
-/-- Local arc connectedness reflects to the open subspace `X`. -/
+/-- Local injective path connectedness reflects to the open subspace `X`. -/
 theorem not_locallyInjectivelyPathConnectedSpace_of_not
     (h : ¬LocallyInjectivelyPathConnectedSpace X) :
     ¬LocallyInjectivelyPathConnectedSpace (RightOrderOmegaOneTail X) := fun hLA ↦ by
@@ -732,7 +734,7 @@ private theorem exists_injective_continuous_unitInterval_of_injectivelyPathConne
     rw [hf 0, hs0, γ.source]
   exact ⟨f, hf_cont, hf_inj, hf0⟩
 
-/-- If `X` has an isolated point, `RightOrderOmegaOneTail X` is not arc connected. -/
+/-- If `X` has an isolated point, `RightOrderOmegaOneTail X` is not injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace_of_hasIsolatedPoint (h : HasIsolatedPoint X) :
     ¬InjectivelyPathConnectedSpace (RightOrderOmegaOneTail X) := fun _ ↦ by
   obtain ⟨x, hx⟩ := h
@@ -749,7 +751,7 @@ theorem not_injectivelyPathConnectedSpace_of_hasIsolatedPoint (h : HasIsolatedPo
   exact one_ne_zero h1
 
 /-- If `X` is nonempty of cardinality strictly below continuum, `RightOrderOmegaOneTail X` is not
-arc connected. -/
+injectively path connected. -/
 theorem not_injectivelyPathConnectedSpace_of_cardinalityLessThanContinuum [Nonempty X]
     (h : CardinalityLessThanContinuum X) :
     ¬InjectivelyPathConnectedSpace (RightOrderOmegaOneTail X) := fun _ ↦ by

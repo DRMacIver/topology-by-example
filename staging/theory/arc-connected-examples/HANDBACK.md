@@ -1,12 +1,12 @@
-# Arc-connected examples
+# Injectively path connected examples
 
-`Wip/ArcConnectedExamples.lean` imports the integrated arc-connectedness module and
-proves: convex subsets of real topological vector spaces are arc connected; such
-vector spaces themselves are arc connected; real normed spaces are locally arc
-connected; countable arc-connected spaces are subsingletons; the unit interval is
-arc connected. No Hausdorff assumption is needed for the straight-path theorem.
+`Wip/ArcConnectedExamples.lean` imports the integrated injective path connectedness module and
+proves: convex subsets of real topological vector spaces are injectively path connected; such
+vector spaces themselves are injectively path connected; real normed spaces are locally arc
+connected; countable injectively path connected spaces are subsingletons; the unit interval is
+injectively path connected. No Hausdorff assumption is needed for the straight-path theorem.
 
-Staged records: one implication (countable and arc connected implies subsingleton),
+Staged records: one implication (countable and injectively path connected implies subsingleton),
 real-line arc and local arc values, and unit-interval arc value. General vector-space
 and convex-set results can support many further values. The contrapositive of the
 countability implication supplies negative values on all known nontrivial countable

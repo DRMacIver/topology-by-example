@@ -611,12 +611,12 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Space := by
   let _ : PathConnectedSpace Niemytzki := PathPreconnectedSpace.pathConnectedSpace
   exact gluing.locallyPathConnectedSpace gluing_H_nonempty gluing_K_nonempty
 
-/-- The Bernstein–Niemytzki corkscrew is arc connected. -/
+/-- The Bernstein–Niemytzki corkscrew is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space := by
   let _ := pathConnectedSpace
   exact injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
-/-- The Bernstein–Niemytzki corkscrew is locally arc connected. -/
+/-- The Bernstein–Niemytzki corkscrew is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   let _ := locallyPathConnectedSpace
   exact locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
@@ -670,12 +670,12 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Deleted := by
   exact DoubleJones.Data.DeletedSpace.locallyPathConnectedSpace gluing
     gluing_H_nonempty gluing_K_nonempty
 
-/-- The deleted Bernstein–Niemytzki corkscrew is arc connected. -/
+/-- The deleted Bernstein–Niemytzki corkscrew is injectively path connected. -/
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Deleted := by
   let _ := pathConnectedSpace
   exact injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
-/-- The deleted Bernstein–Niemytzki corkscrew is locally arc connected. -/
+/-- The deleted Bernstein–Niemytzki corkscrew is locally injectively path connected. -/
 theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Deleted := by
   let _ := locallyPathConnectedSpace
   exact locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected

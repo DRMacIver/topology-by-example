@@ -27,8 +27,8 @@ arbitrary unions preserve it because any union meeting $D$ has a member meeting 
 
 ## Description
 
-The space is [connected by embedded arcs](embedded-arc-connected.md) (hence
-[T₁](../../theorems/embedded-arc-connected-implies-t1.md)) and [semiregular](semiregular.md).
+The space is [arc connected](arc-connected.md) (hence
+[T₁](../../theorems/arc-connected-implies-t1.md)) and [semiregular](semiregular.md).
 Because $D$ carries the cofinite subspace topology, it is [not weak Hausdorff](weak-hausdorff.md)
 (hence [not CGWH](../../theorems/cgwh-implies-weak-hausdorff.md),
 [not KC](../../theorems/kc-space-implies-weak-hausdorff.md),
