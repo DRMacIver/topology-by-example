@@ -27,6 +27,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.DowGame.op2636
   - TopologyByExample.OpenProblems.Solutions.DowGame.selection
   - TopologyByExample.OpenProblems.Solutions.DowGame.no_two
+summary: >-
+  Constructs in ZFC a countable crowded zero-dimensional Fréchet–Urysohn
+  space in which the dense-selection game $G_1(\mathcal{D}, \mathcal{D})$ is
+  undetermined, settling questions of Scheepers and Clontz.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that there exists a countable, crowded,
   zero-dimensional regular $T_1$ (hence Tychonoff) Fréchet–Urysohn space $X$

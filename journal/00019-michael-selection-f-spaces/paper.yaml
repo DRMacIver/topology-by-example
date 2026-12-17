@@ -30,6 +30,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.SelectionObstruction.disproved0801
   - TopologyByExample.OpenProblems.Solutions.SelectionObstruction.disproved1001
   - TopologyByExample.OpenProblems.Solutions.SelectionObstruction.disproved1379
+summary: >-
+  Proves in ZFC that Michael's convex selection theorem fails in every non-
+  locally-convex metrizable real topological vector space, settling five
+  open problems on selections in $F$-spaces.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that Michael's convex selection theorem fails in
   every non-locally-convex metrizable Hausdorff real topological vector space

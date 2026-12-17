@@ -26,6 +26,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0857.not_at471FirstCountableTychonoffEmbedsInFrechetGroup
   - TopologyByExample.PsiSpace.not_isEmbedding_frechetUrysohnGroup
   - TopologyByExample.S2MillerRefinements.DeletedRatNiemytzkiCorkscrew.not_completelyRegularSpace
+summary: >-
+  Establishes two ZFC obstructions to embedding first-countable spaces into
+  convergence groups, settling Hrušák–Shibakov Question 20(c) (regular case)
+  and Arhangel'skii–Tkachenko Open Problem 4.7.1 (general Tychonoff case).
 abstract: >-
   We establish two $\mathsf{ZFC}$ obstructions to embedding first-countable
   spaces into topological groups with strong convergence properties. First, we

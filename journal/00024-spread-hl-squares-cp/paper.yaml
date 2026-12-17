@@ -30,6 +30,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0442.spread_square
   - TopologyByExample.OpenProblems.Solutions.TbeOp0442.hit_of_matrix
   - TopologyByExample.OpenProblems.Solutions.TbeOp0442.hL_le_of_hit
+summary: >-
+  Constructs in ZFC a Tychonoff space $X$ whose spread and hereditary
+  Lindelöf degree of $C_p(X)$ jump from $\aleph_1$ to $\aleph_2$ upon
+  squaring, settling four problems of Tkachuk and Arhangel'skii.
 abstract: >-
   We construct in $\mathsf{ZFC}$ a nonempty Tychonoff space $X$ whose space
   $C_p(X)$ of continuous real-valued functions with the topology of pointwise

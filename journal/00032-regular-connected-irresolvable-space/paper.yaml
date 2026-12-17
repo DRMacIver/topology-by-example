@@ -19,6 +19,10 @@ spaces: []
 lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0075.pavlovRegularConnectedIrresolvable
   - TopologyByExample.OpenProblems.Solutions.TbeOp0075.connected_dense_of_countable_projections
+summary: >-
+  Constructs in ZFC an infinite Tychonoff (hence regular $T_1$) connected
+  irresolvable space, answering Question 1 of Pavlov (2007) and
+  Comfort–García-Ferreira (1996).
 abstract: >-
   We construct in $\mathsf{ZFC}$ an infinite Tychonoff (in particular, regular
   $T_1$) connected irresolvable topological space, answering Question 1 of

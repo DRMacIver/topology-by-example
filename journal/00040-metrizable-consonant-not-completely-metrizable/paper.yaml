@@ -23,6 +23,9 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0224.compact_generator
   - TopologyByExample.OpenProblems.Solutions.TbeOp0224.nested_steps
   - TopologyByExample.OpenProblems.Solutions.TbeOp0224.preperfect_ladders
+summary: >-
+  Constructs in ZFC a metrizable consonant space that is not completely
+  metrizable, answering Problem 11 of Georgiou, Iliadis, and Mynard.
 abstract: >-
   We construct in $\mathsf{ZFC}$ a metrizable consonant topological space that
   is not completely metrizable, answering Problem 11 of Georgiou, Iliadis, and

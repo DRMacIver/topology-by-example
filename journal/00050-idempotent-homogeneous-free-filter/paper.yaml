@@ -19,6 +19,9 @@ spaces: []
 lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.PositiveEmbedding.op0738
   - TopologyByExample.IdempotentHomogeneousFilter.exists_filter
+summary: >-
+  Constructs in ZFC an idempotent homogeneous free filter on $\mathbb{N}$,
+  answering Question 1.3 of Steprāns (1990).
 abstract: >-
   We construct in $\mathsf{ZFC}$ a proper free filter $\mathcal{F}$ on $\mathbb{N}$
   that is both idempotent (isomorphic to its Fubini square $\mathcal{F}^2$ on

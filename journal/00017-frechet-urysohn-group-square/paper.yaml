@@ -24,6 +24,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0473.square_uncountable_tightness
   - TopologyByExample.OpenProblems.Solutions.TbeOp0473.nonfrechet_square
   - TopologyByExample.OpenProblems.Solutions.TbeOp0473.alpha1_nonfrechet_square
+summary: >-
+  Constructs in ZFC a zero-dimensional abelian Fréchet–Urysohn $\alpha_1$
+  topological group whose square has uncountable tightness, settling
+  questions of Nyikos and Arhangel'skii.
 abstract: >-
   We construct in $\mathsf{ZFC}$ a zero-dimensional abelian Hausdorff
   Fréchet–Urysohn $\alpha_1$ topological group $G$ of exponent $2$ whose square

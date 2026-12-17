@@ -29,6 +29,11 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0322.not_retract_rp
   - TopologyByExample.OpenProblems.Solutions.TbeOp0322.not_lie_retract
   - TopologyByExample.OpenProblems.Solutions.TbeOp0322.not_lie_retract_lie
+summary: >-
+  Proves in ZFC that the universal covering group
+  $\widetilde{\mathrm{SL}}_2(\mathbb{R})$ embeds into no locally compact
+  minimal Hausdorff group, refuting five universality questions of Dikranjan
+  and Megrelishvili.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that the universal covering group
   $\widetilde{\mathrm{SL}}_2(\mathbb{R})$ of $\mathrm{SL}_2(\mathbb{R})$—a

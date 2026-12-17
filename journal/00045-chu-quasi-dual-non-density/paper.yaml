@@ -21,6 +21,11 @@ spaces: []
 lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0464.not_poguntkeEvaluationDenseInChuQuasiDual
   - TopologyByExample.OpenProblems.Solutions.TbeOp1151.not_wuBohrCompactificationOfChuQuasiDual
+summary: >-
+  Constructs in ZFC a discrete maximally almost periodic group whose
+  evaluation image is neither dense in its Chu quasi-dual nor induces an
+  isomorphism of Bohr compactifications, refuting Questions 3 and 4 of
+  Galindo, Hernández, and Wu.
 abstract: >-
   We construct in $\mathsf{ZFC}$ a discrete maximally almost periodic (MAP)
   topological group $G$ for which the image of the canonical evaluation map

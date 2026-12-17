@@ -26,6 +26,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0316.exists_path
   - TopologyByExample.OpenProblems.Solutions.TbeOp0316.light_map
   - TopologyByExample.OpenProblems.Solutions.TbeOp0316.large_of_countable_map
+summary: >-
+  Proves in ZFC that $\dim$, $\operatorname{ind}$, and $\operatorname{Ind}$
+  coincide for every $\sigma$-compact Hausdorff topological group and every
+  Hausdorff $k_\omega$-group, settling Shakhmatov's coincidence problem.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that the three classical dimension functions coincide
   for every $\sigma$-compact Hausdorff topological group $G$: for every integer

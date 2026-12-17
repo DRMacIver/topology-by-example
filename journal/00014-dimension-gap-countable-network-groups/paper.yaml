@@ -31,6 +31,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.TierS.Op0081.not_smallInductiveDimLe_of_plane
   - TopologyByExample.OpenProblems.TierS.Op0081.exists_reserves
   - TopologyByExample.OpenProblems.TierS.Op0081.disproof_of_reserves
+summary: >-
+  Constructs in ZFC a Hausdorff abelian topological group with a countable
+  network satisfying $\dim G = 1 < \operatorname{ind} G$, refuting
+  Arhangel'skii's coincidence question for cosmic groups.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that small inductive dimension and covering
   dimension need not coincide for Hausdorff topological groups with a countable

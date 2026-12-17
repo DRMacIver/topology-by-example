@@ -41,6 +41,11 @@ lean_declarations:
   - TopologyByExample.countablyParacompactSpace_iff_exists_open_iInter_closure_eq_empty
   - TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
   - TopologyByExample.countablyParacompactSpace_of_normal_countablyMetacompact
+summary: >-
+  Maps the ZFC implication lattice and $\mathsf{CH}$ collapse for six
+  covering properties of the countable box product
+  $\square\mathbb{R}^\omega$, framing four intermediate open problems
+  alongside normality and paracompactness.
 abstract: >-
   The countable box product $\square\mathbb{R}^\omega$ of copies of the real
   line sits at the centre of the classical box-product problem: it is unknown

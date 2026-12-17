@@ -27,6 +27,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.LindelofPair.op2347
   - TopologyByExample.OpenProblems.Solutions.TbeOp0677.not_group_tightness_square
   - TopologyByExample.OpenProblems.Solutions.TbeOp0677.square_tightness
+summary: >-
+  Surveys six recent ZFC constructions in topological group theory on
+  tightness, convergence, countably compact squares, and first-countable
+  embeddings, alongside nine surviving open problems.
 abstract: >-
   We survey six recent $\mathsf{ZFC}$ constructions and structural theorems in
   topological group theory and homogeneous spaces—published as Articles

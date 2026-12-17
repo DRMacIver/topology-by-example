@@ -37,6 +37,10 @@ lean_declarations:
   - TopologyByExample.CompactHausdorff.seqCompact_of_pfa_tower_coloring
   - TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5795
   - TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5796
+summary: >-
+  Establishes equivalences and conditional splits across the ZFC boundary of
+  compact Hausdorff spaces, organizing ten surviving ZFC open problems that
+  are already realised under extra set-theoretic axioms.
 abstract: >-
   In the theory of compact Hausdorff spaces, many natural combinations of
   convergence, separation, and cardinal-invariant properties lie directly on the

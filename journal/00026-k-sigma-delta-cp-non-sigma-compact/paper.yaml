@@ -23,6 +23,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.CodedFans.cp_isKSigmaDelta
   - TopologyByExample.OpenProblems.Solutions.CodedFans.not_isSigmaBounded_XSpace
   - TopologyByExample.OpenProblems.Solutions.CodedFans.not_sigmaCompactSpace_XSpace
+summary: >-
+  Constructs in ZFC a non-$\sigma$-compact Tychonoff space $X$ whose
+  pointwise function space $C_p(X)$ is $K_{\sigma\delta}$, answering
+  negatively questions of Tkachuk.
 abstract: >-
   We construct in $\mathsf{ZFC}$ a zero-dimensional Lindelöf Tychonoff space
   $X$ with a single non-isolated point such that $X$ is not $\sigma$-bounded

@@ -46,6 +46,10 @@ lean_declarations:
   - TopologyByExample.CpOrdinal.isSigmaMetacompact_of_approx
   - TopologyByExample.CpOrdinal.not_lindelofSpace_cpSpace
   - TopologyByExample.CpOrdinal.not_realcompactSpace_cpSpace
+summary: >-
+  Proves in ZFC that $C_p(K)$ is metacompact for every compact well-ordered
+  space $K$—in particular $C_p(\omega_1 + 1)$ is metacompact and non-
+  Lindelöf—settling nine open problems of Tkachuk.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that for every compact well-ordered space $K$, the
   pointwise function space $C_p(K)$ is metacompact; in particular,

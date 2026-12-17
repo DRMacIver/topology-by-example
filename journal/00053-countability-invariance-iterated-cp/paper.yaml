@@ -26,6 +26,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0843.character_stratum
   - TopologyByExample.OpenProblems.Solutions.TbeOp0843.sigma_of_homeo
   - TopologyByExample.OpenProblems.Solutions.TbeOp0843.finite_of_sigma
+summary: >-
+  Proves in ZFC that a homeomorphism $C_p(C_p(X)) \cong C_p(C_p(Y))$
+  preserves countability and every infinite cardinality, settling Open
+  Problems 4.6.7 and 4.5.11 of Tkachuk.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that if $X$ and $Y$ are Tychonoff spaces whose
   iterated pointwise function spaces $C_p(C_p(X))$ and $C_p(C_p(Y))$ are

@@ -26,6 +26,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0769.inseparable
   - TopologyByExample.OpenProblems.Solutions.TbeOp0769.separator
   - TopologyByExample.OpenProblems.Solutions.TbeOp0769.splits
+summary: >-
+  Surveys recent ZFC counterexamples to Ramsey capacities and properness of
+  $\sigma$-ideal joins in Zapletal's idealized forcing program, together
+  with seven surviving open problems.
 abstract: >-
   We survey recent $\mathsf{ZFC}$ counterexamples and surviving open problems in
   idealized forcing over Borel-generated $\sigma$-ideals on Polish spaces,

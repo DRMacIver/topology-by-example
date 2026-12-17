@@ -30,6 +30,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0607.disproved1792
   - TopologyByExample.OpenProblems.Solutions.TbeOp0607.line_cdh
   - TopologyByExample.OpenProblems.Solutions.TbeOp0607.compact_cdh
+summary: >-
+  Constructs in ZFC countably dense homogeneous Hattori spaces outside all
+  seven classical types of Chatyrko and Karassev, refuting their
+  classification conjecture.
 abstract: >-
   For a subset $A \subseteq \mathbb{R}$, the Hattori space $H(A)$ is the real line
   endowed with Euclidean neighbourhoods at points of $A$ and Sorgenfrey half-open

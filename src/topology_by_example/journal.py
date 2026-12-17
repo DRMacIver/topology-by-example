@@ -54,6 +54,7 @@ class JournalPaper:
     spaces: tuple[str, ...]
     lean_declarations: tuple[str, ...]
     abstract: str
+    summary: str
     novelty_note: str
     versions: tuple[JournalRelease, ...]
     source_dir: Path
@@ -227,6 +228,7 @@ def load_journal_paper(yml_path: Path, *, require_pdfs: bool = False) -> Journal
     abstract = str(raw.get("abstract", "")).strip()
     if not abstract:
         raise JournalError(f"{yml_path}: missing abstract")
+    summary = str(raw.get("summary", "")).strip() or abstract
     novelty_note = str(raw.get("novelty_note", "")).strip()
 
     versions_raw = raw.get("versions") or []
@@ -292,6 +294,7 @@ def load_journal_paper(yml_path: Path, *, require_pdfs: bool = False) -> Journal
         spaces=spaces,
         lean_declarations=lean_declarations,
         abstract=abstract,
+        summary=summary,
         novelty_note=novelty_note,
         versions=tuple(releases),
         source_dir=pdir,

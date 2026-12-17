@@ -31,6 +31,11 @@ lean_declarations:
   - TopologyByExample.Cardinals.Layers.Point.density_eq
   - TopologyByExample.Cardinals.Layers.Point.weight_eq
   - TopologyByExample.Cardinals.Layers.Point.card_eq
+summary: >-
+  Constructs under $\mathsf{GCH}$ (and sharp cardinal arithmetic) a first-
+  countable Hausdorff space of cardinality $\mathfrak{c}^+$ with cellularity
+  and Lindelöf degree $\mathfrak{c}$, establishing the consistent positive
+  side of TBE-OP-11191.
 abstract: >-
   For a first-countable Hausdorff space $X$, both Arhangel'skii's inequality
   $|X| \le 2^{L(X)\chi(X)}$ and the Hajnal–Juhász inequality

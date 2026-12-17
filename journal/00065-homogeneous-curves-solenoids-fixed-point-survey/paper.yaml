@@ -29,6 +29,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.TierS.Op0088.lewis
   - TopologyByExample.OpenProblems.TierS.Op0088.chainable
   - TopologyByExample.OpenProblems.TierS.Op0088.bing
+summary: >-
+  Surveys recent ZFC progress on homogeneous indecomposable curves, solenoid
+  decompositions, weakly chainable continua, and dendroids, together with
+  seven surviving open problems.
 abstract: >-
   We survey recent progress across three interconnected fronts of
   one-dimensional continuum theory—homogeneous indecomposable curves and

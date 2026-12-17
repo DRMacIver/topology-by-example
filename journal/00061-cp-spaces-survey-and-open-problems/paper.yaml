@@ -22,6 +22,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.Averages.not_lInvariant
   - TopologyByExample.OpenProblems.Solutions.TbeOp0442.exists_example
   - TopologyByExample.OpenProblems.Solutions.TbeOp0843.cardinality
+summary: >-
+  Surveys twelve recent ZFC results in $C_p$-theory covering squares, $l$-
+  and $t$-equivalence, convergence, and iterated function spaces, and maps
+  ten surviving open problems.
 abstract: >-
   We survey twelve recent $\mathsf{ZFC}$ theorems in $C_p$-theory—covering
   covering and convergence properties of pointwise function spaces $C_p(X)$,

@@ -81,7 +81,7 @@ journal/
   preamble.tex       shared amsart / arXiv-style LaTeX preamble
   build.py           PDF compiler, metadata validator, and release-immutability guard
   00001-<slug>/
-    paper.yaml       structured metadata (id, version, models, contributors, Lean decls, versions)
+    paper.yaml       structured metadata (id, version, models, contributors, Lean decls, summary, versions)
     article.md       short contextualising web essay rendered at /journal/00001/
     main.tex         full mathematical paper source
     references.bib   optional BibTeX bibliography

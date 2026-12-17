@@ -26,6 +26,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.ConnectedFilter.op0622
   - TopologyByExample.FilterCuts.exists_cuts
   - TopologyByExample.FilterCuts.topology_of_cuts
+summary: >-
+  Surveys recent constructions of biconnected, regular connected
+  irresolvable, and countable connected filter spaces, and maps eight
+  surviving open problems at their boundary.
 abstract: >-
   We survey recent constructions and structural theorems for three closely
   related classes of connected topological spaces that resist decomposition:

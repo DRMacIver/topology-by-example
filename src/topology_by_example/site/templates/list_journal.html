@@ -16,7 +16,7 @@
     <p class="study-props">
       {{ site.journal_inline(paper.display_byline, paper.id ~ " byline") }}
     </p>
-    <p>{{ site.journal_inline(paper.abstract, paper.id ~ " abstract", root) }}</p>
+    <p>{{ site.journal_inline(paper.summary, paper.id ~ " summary", root) }}</p>
     {% if paper.open_problems %}
     <p class="study-links">
       {{ site.journal_problems_heading(paper) }}:

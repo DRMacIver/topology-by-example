@@ -20,6 +20,10 @@ spaces: []
 lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0077.proved
   - TopologyByExample.OpenProblems.Solutions.TbeOp0229.proved
+summary: >-
+  Proves in ZFC that $t$-equivalence of Tychonoff spaces preserves the
+  Lindelöf property and Lindelöf degree, settling Arhangel'skii's questions
+  on Lindelöf invariance under $C_p(X)$ homeomorphisms.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that $t$-equivalence of Tychonoff spaces—the
   existence of a homeomorphism between their spaces $C_p(X)$ and $C_p(Y)$ of

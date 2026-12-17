@@ -32,6 +32,10 @@ lean_declarations:
   - TopologyByExample.CodedCylinderSpace.not_coherentSpace
   - TopologyByExample.CodedCylinderSpace.exists_counterexample
   - TopologyByExample.CodedCylinderSpace.exists_variants
+summary: >-
+  Proves in ZFC that countable and first-countable coherent core-compact
+  $d$-spaces are locally compact, exhibits a sharp non-coherent
+  counterexample, and charts the resulting twenty-one-problem open frontier.
 abstract: >-
   In non-Hausdorff topology and domain theory, every locally compact space is
   core-compact, and the converse holds for sober spaces (Hofmann and Lawson,

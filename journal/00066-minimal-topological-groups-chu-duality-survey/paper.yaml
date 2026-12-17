@@ -30,6 +30,9 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp1151.not_wuBohrCompactificationOfChuQuasiDual
   - TopologyByExample.OpenProblems.Solutions.ComponentQuotient.op0681
   - TopologyByExample.OpenProblems.Solutions.ModCompact.op0887
+summary: >-
+  Surveys five recent ZFC theorems on minimal topological groups and Chu
+  quasi-duality, alongside five central surviving open problems.
 abstract: >-
   We survey five recent theorems in the structure theory of
   minimal topological groups and unitary duality (TBE-J-00028, TBE-J-00029,

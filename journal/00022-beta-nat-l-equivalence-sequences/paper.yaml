@@ -22,6 +22,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0446.not_compactLEquivToCompactWithConvergentSeq
   - TopologyByExample.CpLinear.not_lEquivalent_betaNat
   - TopologyByExample.Phillips.not_exists_biorthogonal
+summary: >-
+  Proves in ZFC that $\beta\mathbb{N}$ is not $l$-equivalent to any compact
+  Hausdorff space containing a nontrivial convergent sequence, answering a
+  question of Tkachuk.
 abstract: >-
   We give a self-contained proof in $\mathsf{ZFC}$ that the Stone–Čech
   compactification $\beta\mathbb{N}$ of the discrete natural numbers is not

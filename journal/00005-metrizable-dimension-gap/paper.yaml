@@ -23,6 +23,11 @@ lean_declarations:
   - TopologyByExample.OpenProblems.DimensionGap.proved_0084
   - TopologyByExample.OpenProblems.DimensionGap.exists_alphabet_embedding
   - TopologyByExample.OpenProblems.DimensionGap.coveringDimLe_of_sections
+summary: >-
+  Constructs in ZFC, for every positive integer $n$, a metrizable space
+  $X_n$ with $\operatorname{ind}(X_n) = 0$ and $\dim(X_n) =
+  \operatorname{Ind}(X_n) = n$, resolving the dimension-gap problems of Roy,
+  Pol, and Kulesza.
 abstract: >-
   For every positive integer $n$, we construct in $\mathsf{ZFC}$ a metrizable
   space $X_n$ with small inductive dimension $\operatorname{ind}(X_n) = 0$ and

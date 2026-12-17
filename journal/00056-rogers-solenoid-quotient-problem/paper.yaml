@@ -29,6 +29,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0172.CoverTower.no_solenoid_decompositions
   - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved0721
   - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved1225
+summary: >-
+  Refutes in ZFC Rogers's solenoid-quotient dichotomy for cyclic
+  indecomposable homogeneous metric curves, settling Lewis's Problem 91 and
+  Pearl's Problem F21.
 abstract: >-
   We give a negative answer in ZFC to J. T. Rogers, Jr.'s solenoid-quotient
   problem for cyclic indecomposable homogeneous curves (Problem 91 in Lewis's

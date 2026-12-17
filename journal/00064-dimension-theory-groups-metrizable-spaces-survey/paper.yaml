@@ -23,6 +23,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.TierS.Op0081.not_arhangelskiiCountableNetworkGroupIndEqDim
   - TopologyByExample.OpenProblems.Solutions.TbeOp0460.not_arhangelskiiUniversalSeparableMetricGroupDimN
   - TopologyByExample.OpenProblems.Solutions.TbeOp1972And2401.not_dikranjanShakhmatovUniversalGroupWeightTauDimN
+summary: >-
+  Surveys five recent ZFC results in the dimension theory of metrizable
+  spaces, topological groups, and homogeneous compact Hausdorff spaces, and
+  highlights five surviving classical open problems.
 abstract: >-
   We survey five recent $\mathsf{ZFC}$ resolutions in the dimension theory of
   topological groups, metrizable spaces, and homogeneous compact Hausdorff spaces, and map the

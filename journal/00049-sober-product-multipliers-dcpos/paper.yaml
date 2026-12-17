@@ -22,6 +22,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.sober
   - TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.not_coreCompactSpace
   - TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.scottTopologySpace
+summary: >-
+  Constructs in ZFC a non-core-compact sober dcpo whose product with every
+  sober poset has a sober Scott space, answering negatively Problem 11 of
+  Zhao (2022).
 abstract: >-
   We answer in the negative a problem of D. Zhao (2022, Problem 11) asking
   whether every sober dcpo $P$ whose coordinatewise product $P \times Q$ has

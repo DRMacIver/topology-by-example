@@ -35,6 +35,11 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0454.not_denseCountablyCompactMonolithicTightSubgroup
   - TopologyByExample.OpenProblems.Solutions.TbeOp0454.not_denseCountablyCompactCountablyTightSubgroup
   - TopologyByExample.OpenProblems.Solutions.TbeOp0454.not_denseCountablyCompactSequentialSubgroup
+summary: >-
+  Establishes a ZFC dichotomy for compact Hausdorff topological groups:
+  every compact group contains a dense countably compact subspace of
+  countable tightness, yet need not contain a dense subgroup of countable
+  tightness.
 abstract: >-
   We establish a sharp dichotomy in $\mathsf{ZFC}$ between dense subspaces and
   dense subgroups of compact Hausdorff topological groups with respect to

@@ -29,6 +29,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.TbeOp0677.match_points
   - TopologyByExample.OpenProblems.Solutions.TbeOp0677.square_large
   - TopologyByExample.OpenProblems.Solutions.TbeOp0677.square_tightness
+summary: >-
+  Constructs in ZFC an $\omega$-bounded Boolean topological group whose
+  tightness strictly increases upon squaring, answering negatively
+  Shakhmatov's Problem L8 and Arhangel'skii's Open Problem 24.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that tightness need not be preserved when squaring
   a countably compact Hausdorff topological group, answering in the negative

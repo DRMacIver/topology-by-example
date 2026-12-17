@@ -20,6 +20,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.ConnectedFilter.op0622
   - TopologyByExample.FilterCuts.exists_cuts
   - TopologyByExample.FilterCuts.topology_of_cuts
+summary: >-
+  Constructs in ZFC a countably infinite connected Hausdorff space whose
+  nondegenerate connected subsets form a filter, answering Cvid's problem
+  recorded by Watson (2003).
 abstract: >-
   We construct in $\mathsf{ZFC}$ a countably infinite connected Hausdorff space $X$
   in which the family of nondegenerate connected subsets (connected subsets of

@@ -28,6 +28,10 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.SorgenfreyProducts.op0230
   - TopologyByExample.OpenProblems.Solutions.SorgenfreyProducts.op0231
   - TopologyByExample.OpenProblems.Solutions.TbeOp0688.one_sided
+summary: >-
+  Proves in ZFC that the Sorgenfrey line cannot be embedded as a closed
+  subspace of any normal Hausdorff topological group, answering questions of
+  Arhangel'skii and Tkachenko.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that the Sorgenfrey line $\mathbb{S}$ cannot be
   embedded as a closed subspace of any normal Hausdorff topological group $G$.
