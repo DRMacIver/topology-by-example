@@ -115,7 +115,7 @@ RELEASED = _ReleasedProof()
 DEFINITION_KINDS = ("def", "abbrev", "opaque")
 
 
-@dataclass
+@dataclass(slots=True)
 class Decl:
     kind: str
     name: str | None  # fully qualified; None for an example or an anonymous instance
@@ -143,7 +143,7 @@ class Decl:
         return self.name.rsplit(".", 1)[-1] if self.name else None
 
 
-@dataclass
+@dataclass(slots=True)
 class Item:
     kind: str  # "doc" (a module docstring), "decl", "context" (variable, notation, ...)
     text: str = ""

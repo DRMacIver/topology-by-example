@@ -75,41 +75,62 @@ impl Host for PyHost {
     }
 }
 
-/// Render, write and scan every Lean module page; returns `(path, scan)` for each, in the order
-/// of the modules. `site_error` is the build's error class, raised with the native message.
-#[pyfunction]
-pub fn render_lean_pages(
-    py: Python<'_>,
-    data: &str,
-    templates: PathBuf,
-    out: PathBuf,
-    resources: bool,
-    host: Py<PyAny>,
-    site_error: Bound<'_, PyAny>,
-) -> PyResult<Vec<(String, Option<ScanTuple>)>> {
-    let site: tbe_site::lean::LeanSite = py
-        .detach(|| serde_json::from_str(data))
-        .map_err(|e| pyo3::exceptions::PyValueError::new_err(format!("Lean page data: {e}")))?;
-    let table = std::sync::RwLock::new(tbe_kernels::leanhl::CharTable::default());
-    let chars: String = tbe_site::lean::non_ascii_chars(&site).into_iter().collect();
-    learn_chars(py, &table, [chars.as_str()])?;
-    let chars = table.into_inner().unwrap();
-    let host = Arc::new(PyHost {
-        obj: host,
-        lock: Mutex::new(()),
-        error: Mutex::new(None),
-    });
-    let h: Arc<dyn Host> = host.clone();
-    let result = py.detach(|| tbe_site::lean::render(site, &templates, &out, resources, chars, h));
-    if let Some(e) = host.error.lock().unwrap().take() {
-        return Err(e);
+/// The Lean module pages' data, parsed from the builder's JSON (`LeanPages(data)`), so that the
+/// JSON text can be freed before the pages are rendered (`render`, once).
+#[pyclass(name = "LeanPages")]
+pub struct PyLeanPages {
+    site: Mutex<Option<tbe_site::lean::LeanSite>>,
+}
+
+#[pymethods]
+impl PyLeanPages {
+    #[new]
+    fn new(py: Python<'_>, data: &str) -> PyResult<Self> {
+        let site: tbe_site::lean::LeanSite = py
+            .detach(|| serde_json::from_str(data))
+            .map_err(|e| pyo3::exceptions::PyValueError::new_err(format!("Lean page data: {e}")))?;
+        Ok(PyLeanPages {
+            site: Mutex::new(Some(site)),
+        })
     }
-    match result {
-        Ok(written) => written
-            .into_iter()
-            .map(|w| Ok((w.path, w.scan.map(|s| scan_to_py(py, s)).transpose()?)))
-            .collect(),
-        Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
-        Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+
+    /// Render, write and scan every Lean module page; returns `(path, scan)` for each, in the
+    /// order of the modules. `site_error` is the build's error class, raised with the native
+    /// message.
+    fn render(
+        &self,
+        py: Python<'_>,
+        templates: PathBuf,
+        out: PathBuf,
+        resources: bool,
+        host: Py<PyAny>,
+        site_error: Bound<'_, PyAny>,
+    ) -> PyResult<Vec<(String, Option<ScanTuple>)>> {
+        let site = self.site.lock().unwrap().take().ok_or_else(|| {
+            pyo3::exceptions::PyRuntimeError::new_err("the Lean pages were rendered already")
+        })?;
+        let table = std::sync::RwLock::new(tbe_kernels::leanhl::CharTable::default());
+        let chars: String = tbe_site::lean::non_ascii_chars(&site).into_iter().collect();
+        learn_chars(py, &table, [chars.as_str()])?;
+        let chars = table.into_inner().unwrap();
+        let host = Arc::new(PyHost {
+            obj: host,
+            lock: Mutex::new(()),
+            error: Mutex::new(None),
+        });
+        let h: Arc<dyn Host> = host.clone();
+        let result =
+            py.detach(|| tbe_site::lean::render(site, &templates, &out, resources, chars, h));
+        if let Some(e) = host.error.lock().unwrap().take() {
+            return Err(e);
+        }
+        match result {
+            Ok(written) => written
+                .into_iter()
+                .map(|w| Ok((w.path, w.scan.map(|s| scan_to_py(py, s)).transpose()?)))
+                .collect(),
+            Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
+            Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+        }
     }
 }

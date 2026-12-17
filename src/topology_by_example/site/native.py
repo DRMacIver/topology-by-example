@@ -136,7 +136,9 @@ def lean_data(site: Site, proofs: list[list[str | None]]) -> str:
         "title_plain": {m.title: site.lean_doc_plain(m.title) for m in site.lean_modules},
         "modules": modules,
     }
-    return json.dumps(data, ensure_ascii=False)
+    # ASCII: Lean's text has characters beyond U+FFFF, which would make the string 4 bytes a
+    # character
+    return json.dumps(data)
 
 
 def render_lean_pages(site: Site, out: Path, resources: bool) -> dict[str, PageScan | None]:
@@ -146,5 +148,7 @@ def render_lean_pages(site: Site, out: Path, resources: bool) -> dict[str, PageS
     if proofs is None:
         raise SiteError("the Lean modules' proofs were released before the native renderer had them")
     data = lean_data(site, proofs)
-    written = _query.render_lean_pages(data, TEMPLATES, out, resources, _Host(site), SiteError)
+    pages = _query.LeanPages(data)
+    del data  # parsed: only the native copy is needed while rendering
+    written = pages.render(TEMPLATES, out, resources, _Host(site), SiteError)
     return {path: None if scan is None else PageScan.of(native_page(scan)) for path, scan in written}

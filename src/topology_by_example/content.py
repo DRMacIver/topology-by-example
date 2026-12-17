@@ -33,6 +33,7 @@ from typing import Any, Iterable, Mapping, Sequence
 import yaml
 
 from . import REPO_ROOT, SOURCES_DIR, _query
+from .records import compact
 from .yaml_load import safe_load_yaml
 
 CONTENT_DIR = REPO_ROOT / "content"
@@ -2225,7 +2226,8 @@ def _load_results(c: Content, sp: Space, d: Path) -> None:
 # Unit propagation with derivations
 
 
-@dataclass(frozen=True)
+@compact
+@dataclass(frozen=True, slots=True)
 class Derivation:
     """How a value was obtained: asserted (``theorem`` None) or by a theorem from premises."""
 
@@ -4509,7 +4511,7 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
     return answer
 
 
-@dataclass
+@dataclass(slots=True)
 class Cell:
     space: str
     property: str

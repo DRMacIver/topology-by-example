@@ -86,7 +86,12 @@ _WORKER: dict[str, Any] = {}
 
 def _init_worker(site: Site | bytes) -> None:
     if isinstance(site, bytes):
-        site = pickle.loads(site)
+        # millions of new objects, none garbage: collecting while they are made only costs time
+        gc.disable()
+        try:
+            site = pickle.loads(site)
+        finally:
+            gc.enable()
     # The site is read, never freed: keep the collector from walking it again and again.
     gc.freeze()
     ex = site.exclusions
