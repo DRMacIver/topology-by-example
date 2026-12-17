@@ -7,7 +7,7 @@
 <p>This tutorial walks through the query language in eight short steps. Click <strong>Run in Query Engine →</strong> on any example to inspect its English proof, Lean&nbsp;4 proof, and linked catalogue entries.</p>
 
 <h2>Step 1: Asking whether a space exists</h2>
-<p>To ask whether there is a topological space satisfying a combination of properties, introduce a space variable with <code>exists(x, ...)</code> and combine predicates with <code>&amp;</code> (or <code>and</code>), <code>|</code> (or <code>or</code>), and <code>~</code> (or <code>not</code>):</p>
+<p>To ask whether there is a topological space satisfying a combination of properties, introduce a space variable with <code>exists(x, ...)</code> and combine predicates with <code>&amp;</code> (or <code>and</code>), <code>|</code> (or <code>or</code>), and <code>~</code> (or <code>!</code>, <code>not</code>):</p>
 
 {{ try_example(
   "exists(x, connected(x) & compact(x))",
@@ -62,7 +62,7 @@
 <p>Note the infix prepositions: write <code>x embeds in y</code> (or <code>x embeds closed in y</code>), <code>x surjects onto y</code> (or <code>x surjects open onto y</code>), <code>x contains dense y</code>, and <code>x is continuous image of y</code> (or <code>x ~= y</code> for homeomorphism).</p>
 
 <h2>Step 4: Named spaces, constructions, and families</h2>
-<p>Any named space from the catalogue can appear directly in a query — including short aliases such as <code>R</code>, <code>Q</code>, <code>N</code>, <code>Z</code>, <code>I</code>, <code>S1</code>, <code>omega_1</code>, <code>beta-nat</code>, and <code>cantor-set</code>. You can build spaces with products <code>x * y</code>, disjoint sums <code>x + y</code>, powers <code>x^aleph_0</code>, and named operators such as <code>alexandroff-duplicate(x)</code>, <code>vietoris(x)</code>, <code>cp(x)</code>, and <code>ck(x)</code>:</p>
+<p>Any named space from the catalogue can appear directly in a query — including short aliases such as <code>R</code> (real line), <code>I</code> (unit interval <code>[0, 1]</code>), <code>Q</code> (rationals), <code>N</code> (countable discrete space), <code>S1</code> (circle), <code>omega_1</code>, <code>beta-nat</code>, and <code>cantor-set</code> (see the <a href="{{ root }}query-guide/syntax.html#named-spaces">full list of named spaces and shorthands</a>). You can build spaces with products <code>x * y</code>, disjoint sums <code>x + y</code>, powers <code>x^aleph_0</code>, and named operators such as <code>alexandroff-duplicate(x)</code>, <code>vietoris(x)</code>, <code>cp(x)</code>, and <code>ck(x)</code>:</p>
 
 {{ try_example(
   "exists(x, ~compact(x) & compact(one-point-compactification(x)))",

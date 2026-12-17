@@ -5066,6 +5066,34 @@ class Site:
             html = html.replace(marker, text)
         return html
 
+    def query_space_shorthands(self) -> list[dict[str, Any]]:
+        """Built-in shorthand space aliases accepted by the query engine, for the language reference."""
+        entries = [
+            (("R", "ℝ", "reals"), "real-line"),
+            (("I",), "unit-interval"),
+            (("Q", "ℚ", "rationals"), "rationals"),
+            (("N", "ℕ", "nat"), "discrete-naturals"),
+            (("R2",), "plane"),
+            (("S1",), "circle"),
+            (("S2",), "sphere"),
+            (("S3",), "three-sphere"),
+            (("RP2",), "real-projective-plane"),
+            (("cantor",), "cantor-set"),
+            (("sierpinski",), "sierpinski-space"),
+            (("sorgenfrey",), "sorgenfrey-line"),
+            (("beta-nat", "beta-n", "betan"), "stone-cech-naturals"),
+            (("omega_1", "omega1", "w1"), "omega-one"),
+            (("omega_1_plus_1",), "omega-one-plus-one"),
+            (("long-line", "alexandroff-line"), "long-line"),
+            (("point", "singleton"), "one-point-space"),
+            (("empty-space",), "empty-space"),
+        ]
+        out: list[dict[str, Any]] = []
+        for aliases, sid in entries:
+            if sid in self.c.spaces:
+                out.append({"aliases": aliases, "id": sid})
+        return out
+
     def page_specs(self) -> list[tuple[str, str, Any]]:
         """Every page, in the order the build renders them: (path, template, a function giving the
         template's arguments). The arguments are computed when the page is rendered (the front
@@ -5082,7 +5110,11 @@ class Site:
             ("query.html", "query.html", dict),
             ("query-guide/index.html", "query_guide_index.html", dict),
             ("query-guide/tutorial.html", "query_guide_tutorial.html", dict),
-            ("query-guide/syntax.html", "query_guide_syntax.html", dict),
+            ("query-guide/syntax.html", "query_guide_syntax.html",
+             lambda: {
+                 "space_shorthands": self.query_space_shorthands(),
+                 "named_space_ids": sorted(self.c.spaces),
+             }),
             ("query-guide/axioms-and-models.html", "query_guide_axioms.html", dict),
             ("query-guide/examples.html", "query_guide_examples.html", dict),
             ("errata.html", "errata.html", dict),

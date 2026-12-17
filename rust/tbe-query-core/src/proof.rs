@@ -2363,6 +2363,26 @@ pub fn render_proof(
     }
 }
 
+fn proof_contains_witness(node: &ProofNode) -> bool {
+    match node {
+        ProofNode::ExistsSpace { .. }
+        | ProofNode::ExistsCard { .. }
+        | ProofNode::ExistsNat { .. }
+        | ProofNode::ExistsConstFamily { .. } => true,
+        ProofNode::ForallIntro { body, .. } | ProofNode::WithLemmas { body, .. } => {
+            proof_contains_witness(body)
+        }
+        ProofNode::OrIntro { inner, .. } | ProofNode::OrGuarded { inner, .. } => {
+            proof_contains_witness(inner)
+        }
+        ProofNode::AndIntro { items } => items.iter().any(proof_contains_witness),
+        ProofNode::Trivial
+        | ProofNode::FamilyProductPreservation { .. }
+        | ProofNode::DirectAtom { .. }
+        | ProofNode::ByContradiction { .. } => false,
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 fn emit_proof(
     node: &ProofNode,
@@ -2404,7 +2424,9 @@ fn emit_proof(
             lean.push(format!("{pad}trivial"));
         }
         ProofNode::ForallIntro { var, sort, body } => {
-            english.push(format!("{epad}Let `{var}` be an arbitrary {sort}."));
+            if proof_contains_witness(body) {
+                english.push(format!("{epad}For any {sort} `{var}`:"));
+            }
             let next_surface = match surface {
                 Formula::Quant { body: b, .. } => b.as_ref(),
                 other => other,
