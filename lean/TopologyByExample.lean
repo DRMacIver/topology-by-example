@@ -408,6 +408,7 @@ public import TopologyByExample.Spaces.SeparableLevelsTails
 public import TopologyByExample.Spaces.SeqBridge
 public import TopologyByExample.Spaces.SeqDispersionFamily
 public import TopologyByExample.Spaces.SeqThinFamily
+public import TopologyByExample.Spaces.SeqUniformBridgeTree
 public import TopologyByExample.Spaces.SequentialBernstein
 public import TopologyByExample.Spaces.SequentialBridgeTree
 public import TopologyByExample.Spaces.SequentialBridgeTreeLabels

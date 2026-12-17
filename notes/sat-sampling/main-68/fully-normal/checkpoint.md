@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,988 |
+| Unconditional witness | 6,992 |
 | Excluded in ZFC | 1,121 |
 | Excluded under a consistency assumption | 412 |
 | Assigned to a declared open problem | 1,112 |
-| Unresolved | 310 |
+| Unresolved | 306 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 310
+## Progress from 784 to 306
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -404,6 +404,26 @@ the PFA cases retain the stronger consistency assumption described in the README
       disconnected sums `77, 2199, 2672, 2683`. Full ledger replay passes:
       `6988 witnessed, 1533 excluded, 1112 open, 310 remaining`
       (`224 direct, 86 conditional, 0 cyclic`).
+22. **Batch 5C-6: sequentially discrete uniform bridge trees (`SeqUniformBridgeTree`; `310 → 306`).**
+    - Formalised [SeqUniformBridgeTree](../../../../lean/TopologyByExample/Spaces/SeqUniformBridgeTree.lean),
+      building the uniform bridge tree `Tree` over `ErdosNormSplit.Space` (using the uniform ultrafilter
+      on $\omega_1 \times \mathbb{N}$), its Baire pushout `Rich` gluing `ErdosRim.Space` along
+      $\{o_0\} \times \mathbb{N}$, and their `PortProduct` large-cardinality extensions `BigMeagre`
+      and `BigBaire` (with discrete label set $\mathcal{P}(\mathcal{P}(\mathbb{R}))$), proving
+      collectionwise normality, paracompactness (via $\sigma$-locally-finite refinement grouped by
+      $(i_2, m) \in \mathbb{N}^2$), connectedness, biconnectedness, sequential discreteness, absence
+      of a countable dispersion set, non-Lindelöfness, $\beta\mathbb{N}$-containment, Baire category,
+      and cardinality bounds.
+    - Registered [seq-uniform-bridge-tree](../../../../content/spaces/seq-uniform-bridge-tree/index.md),
+      [seq-uniform-bridge-tree-baire](../../../../content/spaces/seq-uniform-bridge-tree-baire/index.md),
+      [seq-uniform-bridge-tree-large](../../../../content/spaces/seq-uniform-bridge-tree-large/index.md),
+      and [seq-uniform-bridge-tree-baire-large](../../../../content/spaces/seq-uniform-bridge-tree-baire-large/index.md).
+      `lake build --wfail TopologyByExample`, `runLinter` on `SeqUniformBridgeTree`,
+      `topology_by_example.catalogue spaces` (16,852 claims, 0 failures), `content check`, and
+      `tools/check_no_wip_imports.py` all pass.
+    - Harvesting witnessed **4** rows (`310 → 306`): `7745, 7747, 7949, 7951`. Full ledger replay
+      passes: `6992 witnessed, 1533 excluded, 1112 open, 306 remaining`
+      (`220 direct, 86 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 
