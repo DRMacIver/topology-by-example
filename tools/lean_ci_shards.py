@@ -51,9 +51,8 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-IMPORT_RE = re.compile(
-    r"^\s*(?:public\s+|meta\s+)*(?:import\s+(?:all\s+)?)([A-Za-z0-9_.]+)",
-    re.MULTILINE,
+IMPORT_LINE_RE = re.compile(
+    rb"^\s*(?:public\s+|meta\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)"
 )
 
 BUILT_TIME_RE = re.compile(
@@ -68,12 +67,13 @@ MERGE_SEED_EXACT = frozenset({
 
 DEFAULT_TIMINGS_PATH = Path(__file__).resolve().with_name("lean_ci_timings.json")
 EFF_CORES_PER_RUNNER = 2.95
-WAVE0_BUDGET_S = 22.0
+WAVE0_BUDGET_S = 26.0
 WAVE0_MAX_DUP_S = 16.0
-SYNC_OVERHEAD_S = 14.0
+SYNC_OVERHEAD_S = 18.0
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
 SILO_PREFIXES = ("HilbertSmith.", "HSFormal.", "TauCeti.", "OAI.")
+SILO_EXTRA_PREFIXES = ("VaughtConjecture.", "InfinitaryLogic.", "PalomarProof.", "Palomar.")
 
 
 def _load_lake_libs(lean_dir: Path) -> tuple[list[dict], list[str]]:
@@ -135,21 +135,62 @@ def _discover_modules(lean_dir: Path) -> tuple[dict[str, Path], set[str]]:
     return mod_to_path, root_globs
 
 
+def _scan_header_imports(raw: bytes) -> tuple[set[str], bool]:
+    """Extract top-of-file imports from raw Lean bytes; return ``(imports, finished_header)``."""
+    ds: set[str] = set()
+    in_block = 0
+    for line in raw.splitlines():
+        st = line.strip()
+        if not st:
+            continue
+        if in_block:
+            in_block += st.count(b"/-") - st.count(b"-/")
+            if in_block < 0:
+                in_block = 0
+            continue
+        if st.startswith(b"--"):
+            continue
+        if st.startswith(b"/-"):
+            in_block = st.count(b"/-") - st.count(b"-/")
+            if in_block < 0:
+                in_block = 0
+            continue
+        if st == b"module" or st == b"prelude":
+            continue
+        m = IMPORT_LINE_RE.match(line)
+        if m:
+            ds.add(m.group(1).decode("ascii"))
+            continue
+        return ds, True
+    return ds, False
+
+
 def _build_graph(
-    mod_to_path: dict[str, Path], root_globs: set[str]
+    mod_to_path: dict[str, Path],
+    root_globs: set[str],
+    known_timings: dict[str, float] | None = None,
 ) -> tuple[set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]]:
     """Return reachable modules, forward deps, reverse deps, and line counts."""
     raw_deps: dict[str, set[str]] = {}
     lines_map: dict[str, int] = {}
+    timings = known_timings or {}
 
     for m, p in mod_to_path.items():
-        text = p.read_text(encoding="utf-8", errors="ignore")
-        lines_map[m] = text.count("\n") + 1
-        ds: set[str] = set()
-        for imp in IMPORT_RE.findall(text):
-            if imp in mod_to_path and imp != m:
-                ds.add(imp)
-        raw_deps[m] = ds
+        if m in timings:
+            with p.open("rb") as f:
+                chunk = f.read(8192)
+            imps, done = _scan_header_imports(chunk)
+            if not done and len(chunk) == 8192:
+                raw = chunk + p.open("rb").read()[8192:]
+                imps, _ = _scan_header_imports(raw)
+                lines_map[m] = raw.count(b"\n") + 1
+            else:
+                lines_map[m] = chunk.count(b"\n") + 1
+        else:
+            raw = p.read_bytes()
+            imps, _ = _scan_header_imports(raw)
+            lines_map[m] = raw.count(b"\n") + 1
+        raw_deps[m] = {imp for imp in imps if imp in mod_to_path and imp != m}
 
     reachable: set[str] = set()
     stack = [m for m in root_globs if m in raw_deps]
@@ -230,25 +271,46 @@ def _topo_order(nodes: set[str], deps: dict[str, set[str]]) -> list[str]:
 
 
 def _sim_4cpu(
-    nodes: set[str], deps: dict[str, set[str]], cpu: dict[str, float]
+    nodes: set[str],
+    deps: dict[str, set[str]],
+    cpu: dict[str, float],
+    topo_rank: dict[str, int] | None = None,
 ) -> tuple[float, float, float]:
     """Simulate 4-core list scheduling on ``nodes`` -> ``(total_cpu, cp, wall)``."""
     if not nodes:
         return 0.0, 0.0, 0.0
     indeg: dict[str, int] = {}
-    children: dict[str, list[str]] = defaultdict(list)
+    children: dict[str, list[str]] = {}
+    tot = 0.0
+    heavy = 0.0
     for u in nodes:
+        cu = cpu[u]
+        tot += cu
+        if cu >= 25.0:
+            heavy += cu
         d = 0
         for v in deps[u]:
             if v in nodes:
                 d += 1
-                children[v].append(u)
+                lst = children.get(v)
+                if lst is None:
+                    children[v] = [u]
+                else:
+                    lst.append(u)
         indeg[u] = d
 
-    order = _topo_order(nodes, deps)
+    if topo_rank is not None:
+        order = sorted(nodes, key=topo_rank.__getitem__)
+    else:
+        order = _topo_order(nodes, deps)
     rcp: dict[str, float] = {}
+    mcp = 0.0
     for u in reversed(order):
-        rcp[u] = cpu[u] + max((rcp[w] for w in children[u]), default=0.0)
+        ch = children.get(u)
+        val = cpu[u] + (max(rcp[w] for w in ch) if ch else 0.0)
+        rcp[u] = val
+        if val > mcp:
+            mcp = val
 
     ready: list[tuple[float, str]] = [(-rcp[u], u) for u in nodes if indeg[u] == 0]
     heapq.heapify(ready)
@@ -270,14 +332,14 @@ def _sim_4cpu(
             _, u2 = heapq.heappop(running)
             done_now.append(u2)
         for du in done_now:
-            for w in children[du]:
-                indeg[w] -= 1
-                if indeg[w] == 0:
-                    heapq.heappush(ready, (-rcp[w], w))
+            ch = children.get(du)
+            if ch:
+                for w in ch:
+                    nd = indeg[w] - 1
+                    indeg[w] = nd
+                    if nd == 0:
+                        heapq.heappush(ready, (-rcp[w], w))
 
-    tot = sum(cpu[u] for u in nodes)
-    heavy = sum(cpu[u] for u in nodes if cpu[u] >= 25.0)
-    mcp = max(rcp.values(), default=0.0)
     wall = max(mcp, (tot + 0.18 * heavy) / EFF_CORES_PER_RUNNER, max_t)
     return tot, mcp, wall
 
@@ -313,6 +375,8 @@ def _compute_silo_set(
     rdeps: dict[str, set[str]],
     cpu: dict[str, float],
     num_workers: int,
+    *,
+    prefixes: tuple[str, ...] = SILO_PREFIXES,
 ) -> tuple[set[str], set[str]]:
     """Identify an isolated barrier-free silo (e.g. ``HSFormal + TauCeti``) if viable.
 
@@ -322,7 +386,7 @@ def _compute_silo_set(
     """
     if num_workers < 6:
         return set(), set(base_merge_set)
-    silo_cand = {m for m in main_pool if m.startswith(SILO_PREFIXES)}
+    silo_cand = {m for m in main_pool if m.startswith(prefixes)}
     if len(silo_cand) < 20:
         return set(), set(base_merge_set)
     ext_deps = {v for m in silo_cand for v in deps[m] if v not in silo_cand}
@@ -436,8 +500,11 @@ def _pack_wave_cp_first(
     budget: float,
     max_dup: float,
     eff_cores: float = EFF_CORES_PER_RUNNER,
+    topo_rank: dict[str, int] | None = None,
 ) -> tuple[list[set[str]], set[str]]:
     """Pack one wave using critical-path-first bounded-overlap scheduling."""
+    if topo_rank is None:
+        topo_rank = {u: idx for idx, u in enumerate(_topo_order(rem, deps))}
     k = len(speeds)
     wnodes: list[set[str]] = [set() for _ in range(k)]
     wcpu: list[float] = [0.0] * k
@@ -475,7 +542,7 @@ def _pack_wave_cp_first(
                     continue
                 if ((wcpu[i] + dup_cost + cpu[u]) / eff_cores) * speeds[i] > budget:
                     continue
-                _, _, est_w = _sim_4cpu(wnodes[i] | missing | {u}, deps, cpu)
+                _, _, est_w = _sim_4cpu(wnodes[i] | missing | {u}, deps, cpu, topo_rank)
                 est_w *= speeds[i]
                 if est_w <= budget:
                     sc = (dup_cost * speeds[i], est_w, i)
@@ -484,7 +551,7 @@ def _pack_wave_cp_first(
             if best_cand is None:
                 continue
             _, i, missing = best_cand
-            for x in _topo_order(missing | {u}, deps):
+            for x in sorted(missing | {u}, key=topo_rank.__getitem__):
                 if x not in wnodes[i]:
                     wnodes[i].add(x)
                     wcpu[i] += cpu[x]
@@ -516,8 +583,8 @@ def _pack_wave_cp_first(
                 nw = max(ncp, ncpu / eff_cores) * speeds[i]
                 if nw <= budget:
                     # Near budget cap, verify exact 4-CPU schedule to prevent chain-shape stragglers.
-                    if nw > budget * 0.78 and len(wnodes[i]) >= 4:
-                        _, _, sim_w = _sim_4cpu(wnodes[i] | {u}, deps, cpu)
+                    if nw > budget * 0.85 and len(wnodes[i]) >= 4:
+                        _, _, sim_w = _sim_4cpu(wnodes[i] | {u}, deps, cpu, topo_rank)
                         if sim_w * speeds[i] > budget:
                             continue
                     chosen = (i, uf, ncp, ncpu)
@@ -659,11 +726,11 @@ def _plan_remaining_waves(
         leftover = rem0 - wd
         return [(wn, wd)], leftover, {"mode": "single_tail", "budget_s": 0.0, "md1": 45.0, "md": 45.0}
 
-    # Compact, fast auto-tune grid (~2.5s total on 2,700 modules).
+    # Fast 3-combo auto-tune grid (~3s total on 2,900 modules).
     best: tuple | None = None
-    for b_base in (52.0, 56.0, 60.0, 64.0, 68.0):
+    for b_base in (52.0, 58.0, 64.0):
         budget = round(b_base * avg_s, 1)
-        for md1, md in ((25.0, 38.0), (35.0, 50.0)):
+        for md1, md in ((25.0, 38.0),):
             rem = set(rem0)
             done = set(done0)
             waves_out: list[tuple[list[set[str]], set[str]]] = []
@@ -919,8 +986,8 @@ def compute_plan(
 ) -> dict:
     """Compute a complete, verified persistent multi-wave shard plan."""
     mod_to_path, root_globs = _discover_modules(lean_dir)
-    all_mods, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs)
     timings = _load_timings(timings_path)
+    all_mods, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs, timings)
     cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
 
     main_pool, base_merge_set = _compute_merge_set(all_mods, rdeps)
@@ -1190,14 +1257,12 @@ def rebalance_plan(
     speeds, measured_count = _load_worker_speeds(build_dir, worker_ids, after_wave)
 
     mod_to_path, root_globs = _discover_modules(lean_dir)
-    all_mods, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs)
     timings = _load_timings(timings_path)
+    all_mods, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs, timings)
     cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
     main_pool, base_merge_set = _compute_merge_set(all_mods, rdeps)
-    silo_mods, eff_merge_set = _compute_silo_set(
-        main_pool, base_merge_set, deps, rdeps, cpu, len(worker_ids)
-    )
-    pool0 = main_pool - (eff_merge_set - base_merge_set)
+    old_params = old_plan.get("chosen_params") or {}
+    silo_expanded = bool(old_params.get("silo_expanded", False)) if after_wave >= 1 else False
 
     preserved_waves: list[list[dict]] = []
     already_owned: set[str] = set()
@@ -1210,6 +1275,51 @@ def rebalance_plan(
             if wi == 0:
                 w0_owned.update(s["upload_modules"])
 
+    speed_by_w = {worker_ids[i]: speeds[i] for i in range(len(worker_ids))}
+
+    silo_prefixes = SILO_PREFIXES + SILO_EXTRA_PREFIXES if silo_expanded else SILO_PREFIXES
+    silo_mods, eff_merge_set = _compute_silo_set(
+        main_pool, base_merge_set, deps, rdeps, cpu, len(worker_ids), prefixes=silo_prefixes
+    )
+
+    # At after_wave == 0, if the fastest VM can absorb the independent VaughtConjecture
+    # subtree alongside HSFormal/TauCeti/OAI with comfortable margin before waves end,
+    # expand the barrier-free silo so the fastest VM doesn't sit idle for ~3 minutes.
+    if after_wave == 0 and silo_mods and SILO_EXTRA_PREFIXES:
+        exp_mods, exp_merge = _compute_silo_set(
+            main_pool,
+            base_merge_set,
+            deps,
+            rdeps,
+            cpu,
+            len(worker_ids),
+            prefixes=SILO_PREFIXES + SILO_EXTRA_PREFIXES,
+        )
+        exp_extra = exp_mods - silo_mods
+        # Only expand if none of the newly added merge consumers were already built in Wave 0.
+        new_merge = exp_merge - eff_merge_set
+        if exp_extra and not (new_merge & w0_owned):
+            exp_rem = exp_mods - w0_owned
+            exp_pool0 = main_pool - (exp_merge - base_merge_set)
+            exp_wave_rem = exp_pool0 - already_owned - exp_rem
+            _, _, exp_1x = _sim_4cpu(exp_rem, deps, cpu)
+            n_wave = max(1, len(worker_ids) - 1)
+            avg_s = sum(speeds) / max(len(worker_ids), 1)
+            est_waves = (
+                (sum(cpu[m] for m in exp_wave_rem) * 1.18)
+                / (n_wave * EFF_CORES_PER_RUNNER)
+                * avg_s
+                + 5.0 * SYNC_OVERHEAD_S
+            )
+            # Barrier-free silo runs 300+ modules continuously across all 4 vCPUs (~3.7x
+            # effective cores vs 2.95x in _sim_4cpu, i.e. ~0.80x of _sim_4cpu wall).
+            if exp_1x * 0.80 * min(speeds) <= est_waves - 30.0:
+                silo_mods = exp_mods
+                eff_merge_set = exp_merge
+                silo_expanded = True
+
+    pool0 = main_pool - (eff_merge_set - base_merge_set)
+
     silo_rem = silo_mods - w0_owned
     rem = pool0 - already_owned - silo_rem
     order = _topo_order(rem, deps)
@@ -1217,7 +1327,6 @@ def rebalance_plan(
     for u in reversed(order):
         rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in rem), default=0.0)
 
-    speed_by_w = {worker_ids[i]: speeds[i] for i in range(len(worker_ids))}
     silo_record: dict | None = None
     rem_worker_ids = list(worker_ids)
     rem_speeds = list(speeds)
@@ -1225,6 +1334,8 @@ def rebalance_plan(
         old_silo = old_plan.get("silo")
         if after_wave >= 1 and isinstance(old_silo, dict) and old_silo.get("worker") in speed_by_w:
             silo_w = str(old_silo["worker"])
+        elif silo_expanded:
+            silo_w = min(worker_ids, key=lambda w: (speed_by_w[w], w))
         else:
             silo_w = _pick_silo_worker(
                 worker_ids, speed_by_w, silo_rem, sum(cpu[m] for m in rem), deps, cpu
@@ -1252,6 +1363,8 @@ def rebalance_plan(
     chosen_params["measured_workers"] = measured_count
     chosen_params["speed_min"] = round(min(speeds), 3)
     chosen_params["speed_max"] = round(max(speeds), 3)
+    if silo_expanded:
+        chosen_params["silo_expanded"] = True
     if silo_record is not None:
         chosen_params["silo_worker"] = silo_record["worker"]
 

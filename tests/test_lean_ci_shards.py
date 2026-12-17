@@ -388,3 +388,40 @@ def test_pack_and_unpack_wave_roundtrip(tmp_path: Path):
     assert not (dst_build / "lib" / "lean" / "Foo" / "A.olean").exists()
     assert (dst_build / "lib" / "lean" / "Foo" / "B.olean").read_text(encoding="utf-8") == "bbb"
     assert not dl_dir.exists()
+
+
+def test_dynamic_silo_expansion_persists_across_rebalances(tmp_path: Path):
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
+    plan_path = tmp_path / "plan.json"
+    init_plan = shards.compute_plan(lean_dir, workers=17, max_waves=9)
+    plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
+
+    # Fast 0.60x VM triggers dynamic VaughtConjecture silo spillover at after_wave=0.
+    speeds = [
+        0.60, 0.85, 0.90, 0.95, 0.98, 1.00, 1.02, 1.05, 1.08,
+        1.10, 1.12, 1.15, 1.18, 1.20, 1.22, 1.25, 1.30,
+    ]
+    build_dir = tmp_path / "build"
+    speeds_dir = build_dir / "_ci_speeds"
+    speeds_dir.mkdir(parents=True)
+    for idx, ratio in enumerate(speeds):
+        (speeds_dir / f"w0-{idx:02d}.json").write_text(
+            json.dumps({"worker": f"{idx:02d}", "wave_index": 0, "speed_ratio": ratio}),
+            encoding="utf-8",
+        )
+
+    out0 = tmp_path / "r0.json"
+    p0 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out0, after_wave=0)
+    assert p0["chosen_params"].get("silo_expanded") is True
+    silo_sid = p0["silo"]["shard_id"]
+    silo_mods = set(p0["shards"][silo_sid]["upload_modules"])
+    assert any(m.startswith("VaughtConjecture.") for m in silo_mods)
+    assert any(m.startswith("HSFormal.") for m in silo_mods)
+
+    # Wave 1 rebalance must keep the exact same expanded silo and worker.
+    out1 = tmp_path / "r1.json"
+    p1 = shards.rebalance_plan(out0, lean_dir, build_dir, out1, after_wave=1)
+    assert p1["chosen_params"].get("silo_expanded") is True
+    assert p1["silo"]["shard_id"] == silo_sid
+    assert set(p1["shards"][silo_sid]["upload_modules"]) == silo_mods

@@ -173,9 +173,9 @@ jobs:
           git fetch --no-tags --depth=1 origin "$base"
           changed=$(git diff --no-renames --name-only "$base" HEAD)
           build_paths='^(lean/|tests/test_compiled_claims\.py$|content/|data/(open-problems|crosswalks|cardinal)|notes/open-problems-survey/catalogue\.json$|src/topology_by_example/[^/]+\.py$|tools/((prune_lean_cache|lean_solution_lint|lean_ci_shards|check_awards)\.py|(check_awards|check_catalogue|lint_modules|study_inputs|RankExport)\.lean)$|\.github/workflows/checks\.yml$|\.github/actions/restore-lean-deps/)'
-          not_build='^lean/(Textbooks/|.*\.md$)'
+          not_build='^(lean/(Textbooks/|.*\.md$)|src/topology_by_example/(journal|monograph_bib|field_guides|textbook_import|export)\.py$)'
           library_paths='^(content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/lean_env_export\.lean$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
-          not_library='^src/topology_by_example/site/'
+          not_library='^src/topology_by_example/(site/|(journal|monograph_bib|field_guides|textbook_import|export)\.py$)'
           if grep -Ev "$not_build" <<< "$changed" | grep -Eq "$build_paths"; then
             echo "build=true" >> "$GITHUB_OUTPUT"
             echo "library=true" >> "$GITHUB_OUTPUT"
@@ -219,34 +219,48 @@ jobs:
             echo "Clean build requested -> cold parallel sharded mode."
             exit 0
           fi
-          # Large Lean refactors (>= 80 changed .lean files) are much faster in parallel cold
-          # sharded mode than rebuilding most of the library on a single runner.
-          if [ -n "$BASE" ]; then
-            if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
-              git fetch --no-tags --depth=1 origin "$BASE" 2>/dev/null || true
+          # Look up the newest matching build cache (if none exists, cold parallel sharded mode).
+          latest_key=$(gh api "repos/$GH_REPO/actions/caches?key=$PREFIX&sort=created_at&direction=desc&per_page=1" \
+            --jq '.actions_caches[0].key // ""' 2>/dev/null || echo "__api_error__")
+          if [ -z "$latest_key" ]; then
+            echo "cold=true" >> "$GITHUB_OUTPUT"
+            echo "No matching build cache for prefix $PREFIX -> cold parallel sharded mode."
+            exit 0
+          fi
+          # Compare HEAD against the newest cached commit (falling back to $BASE) so that if
+          # >= 80 .lean files changed since the actual cache we would restore (e.g. right after
+          # a large Lean PR merges to main before its cache finishes saving), we fan out to
+          # parallel cold shards instead of rebuilding hundreds of files on a single runner.
+          diff_ref="$BASE"
+          if [ "$latest_key" != "__api_error__" ]; then
+            rest="${latest_key#"$PREFIX"}"
+            cand_sha="${rest%%-*}"
+            if [[ "$cand_sha" =~ ^[0-9a-f]{40}$ ]]; then
+              diff_ref="$cand_sha"
             fi
-            if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
-              changed_lean=$(git diff --no-renames --name-only "$BASE" HEAD -- 'lean/' \
+          fi
+          if [ -n "$diff_ref" ]; then
+            if ! git cat-file -e "$diff_ref^{commit}" 2>/dev/null; then
+              git fetch --no-tags --depth=1 origin "$diff_ref" 2>/dev/null || true
+            fi
+            if ! git cat-file -e "$diff_ref^{commit}" 2>/dev/null && [ -n "$BASE" ] && [ "$diff_ref" != "$BASE" ]; then
+              diff_ref="$BASE"
+              git fetch --no-tags --depth=1 origin "$diff_ref" 2>/dev/null || true
+            fi
+            if git cat-file -e "$diff_ref^{commit}" 2>/dev/null; then
+              changed_lean=$(git diff --no-renames --name-only "$diff_ref" HEAD -- 'lean/' \
                 | grep -E '\.lean$' \
                 | grep -Ev '^lean/Textbooks/' \
                 | wc -l)
               if [ "${changed_lean:-0}" -ge 80 ]; then
                 echo "cold=true" >> "$GITHUB_OUTPUT"
-                echo "Large Lean diff ($changed_lean changed .lean files >= 80) -> cold parallel sharded mode."
+                echo "Large Lean diff vs $diff_ref ($changed_lean changed .lean files >= 80) -> cold parallel sharded mode."
                 exit 0
               fi
             fi
           fi
-          # Use warm incremental mode whenever any matching build cache exists; fall back to
-          # cold parallel sharded mode on a full build-cache miss (e.g., toolchain/manifest bump).
-          cached=$(gh api "repos/$GH_REPO/actions/caches?key=$PREFIX" --jq '.total_count' 2>/dev/null || echo 1)
-          if [ "${cached:-0}" -gt 0 ]; then
-            echo "cold=false" >> "$GITHUB_OUTPUT"
-            echo "Found $cached matching build cache(s) -> warm single-runner incremental mode."
-          else
-            echo "cold=true" >> "$GITHUB_OUTPUT"
-            echo "No matching build cache for prefix $PREFIX -> cold parallel sharded mode."
-          fi
+          echo "cold=false" >> "$GITHUB_OUTPUT"
+          echo "Found matching build cache ($latest_key) -> warm single-runner incremental mode."
 
       # On a cold sharded run, ensure the SquashFS dependencies cache exists BEFORE fanning out
       # to 18 parallel runners, so every shard gets an instant cache hit.
@@ -275,12 +289,23 @@ jobs:
             --workers "$workers" --max-waves 9 \
             --github-output "$GITHUB_OUTPUT"
 
+      - name: Upload shard plan & worker source bundle
+        if: steps.mode.outputs.cold == 'true'
+        run: |
+          tar --exclude='lean/.lake' --exclude='lean/Textbooks' \
+            --exclude='lean/TopologyByExample/Wip' --exclude='tools/__pycache__' \
+            -cf - lean tools .github/actions \
+            | zstd -1 -T0 -q -o /tmp/lean-src.tar.zst
+          ls -lh /tmp/lean-src.tar.zst
+
       - name: Upload shard plan
         if: steps.mode.outputs.cold == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: lean-shard-plan
-          path: /tmp/lean-shard-plan.json
+          path: |
+            /tmp/lean-shard-plan.json
+            /tmp/lean-src.tar.zst
           compression-level: 0
           retention-days: 1
           overwrite: true
@@ -299,20 +324,17 @@ jobs:
       matrix:
         worker: ${{ fromJSON(needs.lean-plan.outputs.workers_matrix) }}
     steps:
-      - uses: actions/checkout@v7
-        with:
-          filter: blob:none
-          sparse-checkout: |
-            lean
-            tools
-            .github/actions
-      - uses: ./.github/actions/restore-lean-deps
-      - uses: actions/download-artifact@v4
+      - name: Download shard plan & source bundle
+        uses: actions/download-artifact@v4
         with:
           name: lean-shard-plan
           path: /tmp
-      - name: Prepare build directory
-        run: mkdir -p lean/.lake/build /tmp/out
+      - name: Unpack worker source bundle
+        run: |
+          tar --use-compress-program="zstd -d -T0" -xf /tmp/lean-src.tar.zst
+          rm -f /tmp/lean-src.tar.zst
+          mkdir -p lean/.lake/build /tmp/out
+      - uses: ./.github/actions/restore-lean-deps
 
       - name: Wave 0 build, measure VM speed & pack
         id: w0
@@ -567,15 +589,7 @@ jobs:
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 3 \
               && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
             targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
-            t0=$SECONDS
-            (cd lean && lake build --wfail --fail-fast $targets) 2>&1 | tee /tmp/w3-build.log
-            w3_wall=$((SECONDS - t0))
-            python3 tools/lean_ci_shards.py record-speed \
-              --plan /tmp/lean-shard-plan.json \
-              --shard "$shard" \
-              --wave 3 \
-              --log /tmp/w3-build.log \
-              --wall-s "$w3_wall"
+            (cd lean && lake build --wfail --fail-fast $targets)
             python3 tools/lean_ci_shards.py pack \
               --plan /tmp/lean-shard-plan.json \
               --shard "$shard" \
@@ -614,7 +628,7 @@ jobs:
           pattern: lean-out-w3-*
           path: /tmp/wave-3
 
-      - name: Wave 4 unpack, rebalance, build & pack
+      - name: Wave 4 unpack, build & pack
         id: w4
         if: steps.r0.outputs.is_silo != 'true' && steps.w3.outputs.has_next == 'true'
         env:
@@ -627,25 +641,11 @@ jobs:
             --dir /tmp/wave-3 \
             --build-dir lean/.lake/build \
             --skip-shard "w3-${{ matrix.worker }}"
-          python3 tools/lean_ci_shards.py rebalance \
-            --plan /tmp/lean-shard-plan.json \
-            --lean-dir lean \
-            --build-dir lean/.lake/build \
-            --after-wave 3 \
-            --out /tmp/lean-shard-plan.json
           shard="w4-${{ matrix.worker }}"
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 4 \
               && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
             targets=$(python3 tools/lean_ci_shards.py targets --plan /tmp/lean-shard-plan.json --shard "$shard")
-            t0=$SECONDS
-            (cd lean && lake build --wfail --fail-fast $targets) 2>&1 | tee /tmp/w4-build.log
-            w4_wall=$((SECONDS - t0))
-            python3 tools/lean_ci_shards.py record-speed \
-              --plan /tmp/lean-shard-plan.json \
-              --shard "$shard" \
-              --wave 4 \
-              --log /tmp/w4-build.log \
-              --wall-s "$w4_wall"
+            (cd lean && lake build --wfail --fail-fast $targets)
             python3 tools/lean_ci_shards.py pack \
               --plan /tmp/lean-shard-plan.json \
               --shard "$shard" \
@@ -684,7 +684,7 @@ jobs:
           pattern: lean-out-w4-*
           path: /tmp/wave-4
 
-      - name: Wave 5 unpack, rebalance, build & pack
+      - name: Wave 5 unpack, build & pack
         id: w5
         if: steps.r0.outputs.is_silo != 'true' && steps.w4.outputs.has_next == 'true'
         env:
@@ -697,12 +697,6 @@ jobs:
             --dir /tmp/wave-4 \
             --build-dir lean/.lake/build \
             --skip-shard "w4-${{ matrix.worker }}"
-          python3 tools/lean_ci_shards.py rebalance \
-            --plan /tmp/lean-shard-plan.json \
-            --lean-dir lean \
-            --build-dir lean/.lake/build \
-            --after-wave 4 \
-            --out /tmp/lean-shard-plan.json
           shard="w5-${{ matrix.worker }}"
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 5 \
               && python3 tools/lean_ci_shards.py has-shard --plan /tmp/lean-shard-plan.json --shard "$shard"; then
@@ -1172,7 +1166,7 @@ jobs:
           pattern: lean-out-w3-*
           path: /tmp/wave-3
 
-      - name: Unpack & rebalance & lint wave 3
+      - name: Unpack & lint wave 3
         id: m_w3
         if: env.COLD == 'true' && steps.m_w2.outputs.has_next == 'true'
         env:
@@ -1184,14 +1178,6 @@ jobs:
             --wave 3 \
             --dir /tmp/wave-3 \
             --build-dir lean/.lake/build
-          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 4; then
-            python3 tools/lean_ci_shards.py rebalance \
-              --plan /tmp/lean-shard-plan.json \
-              --lean-dir lean \
-              --build-dir lean/.lake/build \
-              --after-wave 3 \
-              --out /tmp/lean-shard-plan.json
-          fi
           python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 3 > /tmp/wave-3-lint.txt
           if [ -s /tmp/wave-3-lint.txt ]; then
             echo "Linting wave 3 ($(wc -l < /tmp/wave-3-lint.txt) modules)..."
@@ -1223,7 +1209,7 @@ jobs:
           pattern: lean-out-w4-*
           path: /tmp/wave-4
 
-      - name: Unpack & rebalance & lint wave 4
+      - name: Unpack & lint wave 4
         id: m_w4
         if: env.COLD == 'true' && steps.m_w3.outputs.has_next == 'true'
         env:
@@ -1235,14 +1221,6 @@ jobs:
             --wave 4 \
             --dir /tmp/wave-4 \
             --build-dir lean/.lake/build
-          if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 5; then
-            python3 tools/lean_ci_shards.py rebalance \
-              --plan /tmp/lean-shard-plan.json \
-              --lean-dir lean \
-              --build-dir lean/.lake/build \
-              --after-wave 4 \
-              --out /tmp/lean-shard-plan.json
-          fi
           python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 4 > /tmp/wave-4-lint.txt
           if [ -s /tmp/wave-4-lint.txt ]; then
             echo "Linting wave 4 ($(wc -l < /tmp/wave-4-lint.txt) modules)..."
@@ -1470,10 +1448,10 @@ jobs:
         working-directory: lean
         run: lake build --wfail --fail-fast
 
-      # Run post-build checks across 3 balanced parallel buckets (~22-30s wall):
-      # bucket A = catalogue (~28s)
-      # bucket B = awards + rank-export fallback + compiled-claims fallback (~22s)
-      # bucket C = merge-lint (final wave + merge roots, ~12s on cold runs)
+      # Run post-build checks across 2 balanced parallel buckets (~35-39s wall on 4 vCPUs;
+      # 3 concurrent Lean processes thrashed the 4-vCPU runner in benchmarks):
+      # bucket A = catalogue (~30s)
+      # bucket B = awards + merge-lint (cold) + rank-export/compiled-claims fallbacks (~32s)
       - name: Check claims, awards, and rank data
         if: env.BUILD == 'true'
         run: |
@@ -1490,6 +1468,13 @@ jobs:
             set -euo pipefail
             echo "=== Running awards ==="
             .venv/bin/python tools/check_awards.py
+            if [ "$COLD" = "true" ]; then
+              echo "=== Running merge lint (final wave + merge roots) ==="
+              python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge > /tmp/merge-lint.txt
+              if [ -s /tmp/merge-lint.txt ]; then
+                (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
+              fi
+            fi
             if [ ! -f /tmp/rank-export-done ]; then
               echo "=== Running rank-export ==="
               (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
@@ -1501,26 +1486,12 @@ jobs:
           ) > /tmp/check-worker-b.log 2>&1 &
           pid_b=$!
 
-          pid_c=""
-          if [ "$COLD" = "true" ]; then
-            (
-              set -euo pipefail
-              echo "=== Running merge lint (final wave + merge roots) ==="
-              python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge > /tmp/merge-lint.txt
-              if [ -s /tmp/merge-lint.txt ]; then
-                (cd lean && lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-lint.txt)
-              fi
-            ) > /tmp/check-worker-c.log 2>&1 &
-            pid_c=$!
-          fi
-
           failed=0
-          for entry in "A:$pid_a:/tmp/check-worker-a.log" "B:$pid_b:/tmp/check-worker-b.log" "C:$pid_c:/tmp/check-worker-c.log"; do
+          for entry in "A:$pid_a:/tmp/check-worker-a.log" "B:$pid_b:/tmp/check-worker-b.log"; do
             label=${entry%%:*}
             rest=${entry#*:}
             pid=${rest%%:*}
             log=${rest#*:}
-            [ -n "$pid" ] || continue
             if ! wait "$pid"; then
               echo "::error::Post-build check worker $label failed:"
               cat "$log"
