@@ -86,7 +86,7 @@ row,witness,exclusion
 84,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 85,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 86,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-87,,
+87,"sum(tower-seq-graph, sum(dense-graph(double-arrow-square), sum(discrete-supercontinuum, ultrafilter-graph)))",
 88,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 89,"sum(rational-grid, product(stone-cech-uncountable, erdos-space))",
 90,"sum(fourteen-set-complement, stone-cech-uncountable)",
@@ -2206,7 +2206,7 @@ row,witness,exclusion
 2204,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 2205,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 2206,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-2207,,
+2207,"sum(tower-seq-graph, sum(dense-graph(double-arrow-square), sum(discrete-power-set-reals, ultrafilter-graph)))",
 2208,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 2209,"sum(rational-grid, product(stone-cech-remainder, erdos-space))",
 2210,"sum(fourteen-set-complement, stone-cech-remainder)",
@@ -2701,12 +2701,12 @@ row,witness,exclusion
 2699,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 2700,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2701,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-2702,,
-2703,,
+2702,,t2-separable-locally-path-connected-countable-dispersion-implies-cardinality-at-most-c
+2703,,t2-separable-locally-path-connected-countable-dispersion-implies-cardinality-at-most-c
 2704,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-2705,,
+2705,,t2-separable-locally-path-connected-countable-dispersion-implies-cardinality-at-most-c
 2706,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-2707,,
+2707,,t2-separable-locally-path-connected-countable-dispersion-implies-cardinality-at-most-c
 2708,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2709,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 2710,"sum(iliadis-measure-rationals, cofinal-flips-rigid-branches)",
@@ -4519,7 +4519,7 @@ row,witness,exclusion
 4517,"sum(sum(franklin-compact, omega-one-plus-one), discrete-reals)",
 4518,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 4519,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-4520,,
+4520,"sum(tower-seq-graph, sum(dense-graph(double-arrow-square), sum(discrete-reals, ultrafilter-graph)))",
 4521,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 4522,"sum(rational-grid, product(sum(cantor-set, omega-one-plus-one), erdos-space))",
 4523,"sum(arcless-dense-comb, product(sum(cantor-set, omega-one-plus-one), erdos-space))",
@@ -4969,12 +4969,12 @@ row,witness,exclusion
 4967,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 4968,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 4969,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-4970,,
-4971,,
+4970,"sum(rational-cross(tower-seq-graph), sum(rational-cross(dense-graph(double-arrow-square)), rational-cross(wedge(complete-q-branching-tree, ultrafilter-graph))))",
+4971,"sum(rational-cross(tower-seq-graph), rational-cross(dense-graph(double-arrow-square)))",
 4972,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-4973,,
+4973,"sum(tower-seq-graph, sum(rational-cross(dense-graph(double-arrow-square)), rational-cross(wedge(complete-q-branching-tree, ultrafilter-graph))))",
 4974,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-4975,,
+4975,"sum(tower-seq-graph, sum(rational-cross(ultrafilter-graph), rational-cross(dense-graph(double-arrow-square))))",
 4976,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 4977,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
 4978,"sum(sum(rigid-tree-layer, erdos-space), finite-support-real-continuum)",

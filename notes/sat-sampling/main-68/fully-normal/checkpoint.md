@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,936 |
-| Excluded in ZFC | 1,117 |
+| Unconditional witness | 6,943 |
+| Excluded in ZFC | 1,121 |
 | Excluded under a consistency assumption | 412 |
 | Assigned to a declared open problem | 1,112 |
-| Unresolved | 366 |
+| Unresolved | 355 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 366
+## Progress from 784 to 355
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -314,6 +314,23 @@ the PFA cases retain the stronger consistency assumption described in the README
       `uniform-dispersion-marked-double-arrow-sq`. Full ledger replay passes:
       `6936 witnessed, 1529 excluded, 1112 open, 366 remaining`
       (`247 direct, 119 conditional, 0 cyclic`).
+18. **Locally path-connected countable-dispersion cardinality bound and sequentially approached tower graph (`LocalPathDispersionCard`, `TowerSeqGraph`).**
+    - Formalised [LocalPathDispersionCard](../../../../lean/TopologyByExample/Theorems/LocalPathDispersionCard.lean),
+      proving in ZFC that every Hausdorff, separable, locally path-connected space with a countable
+      dispersion set has cardinality at most $\mathfrak{c}$ (registered as
+      [t2-separable-locally-path-connected-countable-dispersion-implies-cardinality-at-most-c](../../../../content/theorems/t2-separable-locally-path-connected-countable-dispersion-implies-cardinality-at-most-c.md),
+      1 claim verified), excluding Rows `2702, 2703, 2705, 2707`.
+    - Formalised [TowerSeqGraph](../../../../lean/TopologyByExample/Spaces/TowerSeqGraph.lean):
+      the dense graph on `OnePoint (FranklinRajagopalanInitial ⊕ ℕ)` over the countable
+      sequentially dense seed of natural-number points, registered as
+      [tower-seq-graph](../../../../content/spaces/tower-seq-graph/index.md) (13 claims verified).
+      Harvesting and `rational-cross` sums witnessed Rows `87, 2207, 4520, 4970, 4971, 4973, 4975`.
+    - Both modules pass `lake build --wfail TopologyByExample`, `runLinter`, `content check`, and
+      `tools/check_no_wip_imports.py`.
+    - Total resolved: **11** rows (`366 → 355`), clearing the entire remaining `larc=1, cdisp=1,
+      ~ct` family. Full ledger replay passes:
+      `6943 witnessed, 1533 excluded, 1112 open, 355 remaining`
+      (`245 direct, 110 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 

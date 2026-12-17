@@ -433,6 +433,7 @@ public import TopologyByExample.Spaces.TallFortRigid
 public import TopologyByExample.Spaces.ThinBridgeTree
 public import TopologyByExample.Spaces.ThinRim
 public import TopologyByExample.Spaces.Torus
+public import TopologyByExample.Spaces.TowerSeqGraph
 public import TopologyByExample.Spaces.TsabanDSpace.Bundle01
 public import TopologyByExample.Spaces.UltrafilterChain
 public import TopologyByExample.Spaces.UltrafilterCubeExtension
@@ -719,6 +720,7 @@ public import TopologyByExample.Theorems.Lawrence.Bundle01
 public import TopologyByExample.Theorems.LindelofTightPFA
 public import TopologyByExample.Theorems.LiphamBouquet
 public import TopologyByExample.Theorems.LocalOrderCover
+public import TopologyByExample.Theorems.LocalPathDispersionCard
 public import TopologyByExample.Theorems.LocalPathlessCompactness
 public import TopologyByExample.Theorems.LocallyCompactCategory
 public import TopologyByExample.Theorems.LocallyCompactMA
