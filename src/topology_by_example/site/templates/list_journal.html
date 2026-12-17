@@ -19,7 +19,7 @@
     <p>{{ site.journal_inline(paper.abstract, paper.id ~ " abstract", root) }}</p>
     {% if paper.open_problems %}
     <p class="study-links">
-      Open problems:
+      {{ site.journal_problems_heading(paper) }}:
       {% for pid in paper.open_problems %}{% set pe = site.journal_problem_entry(pid) %}{% if pe %}<a href="{{ root }}{{ pe.page_path }}">{{ pid }}</a>{% else %}{{ pid }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}
     </p>
     {% endif %}

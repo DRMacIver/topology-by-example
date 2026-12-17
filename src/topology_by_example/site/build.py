@@ -3210,6 +3210,16 @@ class Site:
             return None
         return self.catalogue.by_id.get(problem_id)
 
+    def journal_problems_heading(self, paper: JournalPaper) -> str:
+        noun = "open problems" if len(paper.open_problems) != 1 else "open problem"
+        entries = [
+            pe for pid in paper.open_problems
+            if (pe := self.journal_problem_entry(pid)) is not None
+        ]
+        if entries and any(pe.state in ("open", "half") for pe in entries):
+            return f"Partially resolves {noun}"
+        return f"Resolves {noun}"
+
     def _theorem_highlight_card(self, entry, root: str) -> dict[str, Any] | None:
         """Render one curated theorem highlight, or ``None`` if the theorem is not published."""
         t = self.c.theorems.get(entry.theorem)

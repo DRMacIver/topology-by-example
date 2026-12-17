@@ -1,0 +1,528 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\code}{\operatorname{code}}
+\newcommand{\nxt}{\operatorname{nxt}}
+\newcommand{\lab}{\operatorname{lab}}
+\newcommand{\dec}{\operatorname{dec}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\fillmap}{\operatorname{fill}}
+\newcommand{\indfn}{\mathbf{1}}
+
+\title[Function Spaces \texorpdfstring{$\Cp{X}$}{Cp(X)} Without Dense Zero-Dimensional Subspaces]{Function Spaces \texorpdfstring{$\Cp{X}$}{Cp(X)} Without Dense Zero-Dimensional Subspaces}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that there exists a Tychonoff space $X$ whose pointwise function space $\Cp{X}$ contains no dense zero-dimensional subspace, answering in the negative a problem of A.\ V.\ Arhangel'skii (Tkachuk, 2011, Open Problem~4.3.1). Setting $\lambda = \cont^{+++}$, we construct a matrix $x : \lambda \times \lambda \to \I$ and let $X \subseteq \I^\lambda$ be the subspace formed by its rows. Below the diagonal, the rows realize every countable partial specification in $\I^\lambda$, so every continuous real-valued function on $X$ extends continuously to $\I^\lambda$ with countable support; above the diagonal, a strong coloring built from ordinal walks following Shelah (1997) realizes every prescribed countable $\I$-valued cross matrix between the petals of any full-size family of countable supports. If $\Cp{X}$ admitted a dense zero-dimensional subspace $D$, then for each $i < \lambda$, a clopen separation in $D$ along a connected cube of single-row perturbations would produce a countable projection omitted by $D$. Thinning these $\lambda$ obstructions to a common combinatorial and functional type and applying the strong coloring yields indices $i < j$ whose functions agree on the entire support of the $i$-th obstruction, a contradiction.
+\end{abstract}
+\JournalMasthead{TBE-J-00027}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra and Claude Opus 5.5, directed and contributed by Deklan Webster. Settles \TbeOp{0838}. Article page: \url{https://topologybyexample.com/journal/00027/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a Tychonoff space $X$, let $\Cp{X}$ denote the space of all continuous real-valued functions on $X$ endowed with the topology of pointwise convergence, i.e., the subspace topology inherited from $\R^X$. A topological space is \emph{zero-dimensional} if it has a base of clopen sets. Although $\Cp{X}$ is always connected (being a real topological vector space), it frequently contains dense zero-dimensional subspaces---for instance whenever $X$ is zero-dimensional, or whenever $\Cp{X}$ is separable. In \emph{A $C_p$-Theory Problem Book}, Vol.~1~\cite[Open Problem~4.3.1, p.~450]{Tkachuk2011}, V.\ V.\ Tkachuk recorded the following question of A.\ V.\ Arhangel'skii (\TbeOp{0838}):
+\begin{quote}
+  \emph{Does every function space $\Cp{X}$ over a Tychonoff space $X$ contain a dense zero-dimensional subspace?}
+\end{quote}
+Earlier, K.\ Ciesielski~\cite{Ciesielski1993} answered a related question of Arhangel'skii by constructing a linear subspace of $\R^\R$ containing no dense totally disconnected subset, without realizing the space as $\Cp{X}$ for a Tychonoff space $X$.
+
+In this paper we answer Arhangel'skii's question in the negative in $\ZFC$.
+
+\begin{theorem}\label{thm:main}
+There exists a Tychonoff subspace $X$ of the cube $\I^{\cont^{+++}}$ such that the function space $\Cp{X}$ contains no dense zero-dimensional subspace.
+\end{theorem}
+
+The construction rests on two pillars. First, adapting the maximum-rank and minimal-walk colorings of Shelah~\cite[\S\S1, 4]{Shelah1997} (see also~\cite{Todorcevic2007} for the general theory of walks on ordinals) to the three successive cardinals $\kappa = \cont^+$, $\mu = \cont^{++}$, and $\lambda = \cont^{+++}$, we obtain a coloring $c : \lambda \times \lambda \to \I$ that realizes every prescribed countable $\I$-valued matrix between the disjoint petals of any $\lambda$-sized family of countable supports (\cref{thm:patterns}). Second, we combine $c$ above the diagonal with an enumeration of all countable partial specifications below the diagonal to build a matrix $x : \lambda \times \lambda \to \I$ whose row set $X \subseteq \I^\lambda$ has full countable projections and arbitrarily high pairs of distinct rows agreeing on any given initial segment (\cref{prop:rows}). A general countable-control theorem for continuous real-valued maps on dense subspaces of products of second-countable spaces (\cref{prop:controls}) then plays a dual role: on $X \subseteq \I^\lambda$, it extends every member of $\Cp{X}$ to $\I^\lambda$ with countable support; on a hypothetical dense zero-dimensional subspace $D \subseteq \Cp{X} \subseteq \R^X$, it forces any connected family crossing a clopen separation to omit a countable projection (\cref{prop:missing}). Varying a single row of $x$ across the connected cube $\I^\lambda$ produces $\lambda$ incompatible tests, which the strong coloring matches to yield a contradiction.
+
+\begin{remark}[Literature status]
+\Cref{thm:main} settles Open Problem~4.3.1 (\TbeOp{0838}) of Tkachuk~\cite[p.~450]{Tkachuk2011} in $\ZFC$. Literature searches through 2026 located no prior published resolution of this problem. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Cardinal arithmetic and stationary-set preliminaries}
+
+Throughout this paper we identify each cardinal with its initial ordinal, and we fix the three successive cardinals above the continuum $\cont = 2^{\aleph_0}$:
+\[
+  \kappa \;=\; \cont^+, \qquad \mu \;=\; \cont^{++}, \qquad \lambda \;=\; \cont^{+++}.
+\]
+Each of $\kappa$, $\mu$, and $\lambda$ is an uncountable regular successor cardinal, and $\aleph_0 < \cont < \kappa < \mu < \lambda$. For a set $S$, let $[S]^{\le \aleph_0}$ denote the family of countable subsets of $S$ and $[S]^{<\omega}$ the family of finite subsets of $S$.
+
+\begin{lemma}\label{lem:powers}
+We have $\kappa^{\aleph_0} = \kappa$, $\mu^{\aleph_0} = \mu$, and $\lambda^{\aleph_0} = \lambda$. More generally, if $\theta \ge \aleph_0$ satisfies $\theta^{\aleph_0} = \theta$, then $(\theta^+)^{\aleph_0} = \theta^+$ and $|[S]^{\le \aleph_0}| \le \theta$ for every set $S$ with $|S| \le \theta$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\theta \ge \aleph_0$ and $\theta^{\aleph_0} = \theta$. Since $\theta^+$ is regular and uncountable, every sequence $\omega \to \theta^+$ is bounded below some $\alpha < \theta^+$. Thus $(\theta^+)^\omega = \bigcup_{\alpha < \theta^+} \alpha^\omega$, where $|\alpha| \le \theta$ for every $\alpha < \theta^+$. Hence
+\[
+  \theta^+ \;\le\; (\theta^+)^{\aleph_0} \;\le\; \sum_{\alpha < \theta^+} |\alpha|^{\aleph_0} \;\le\; \theta^+ \cdot \theta^{\aleph_0} \;=\; \theta^+ \cdot \theta \;=\; \theta^+.
+\]
+Starting from $\cont^{\aleph_0} = \cont$, three applications give $\kappa^{\aleph_0} = \kappa$, $\mu^{\aleph_0} = \mu$, and $\lambda^{\aleph_0} = \lambda$. Finally, if $|S| \le \theta$, then every nonempty countable subset of $S$ is the range of a map $\omega \to S$, so $|[S]^{\le \aleph_0}| \le 1 + |S|^{\aleph_0} \le 1 + \theta^{\aleph_0} = \theta$.
+\end{proof}
+
+For any uncountable regular cardinal $\theta$, set
+\[
+  E(\theta) \;=\; \{\delta < \theta^+ : \cf(\delta) = \theta\}.
+\]
+We record four standard stationary-set tools for $E(\theta)$. Recall that a subset $C \subseteq \tau$ of a regular uncountable cardinal $\tau$ is a \emph{club} if it is unbounded in $\tau$ and closed under suprema of nonempty bounded subsets, and $S \subseteq \tau$ is \emph{stationary} if $S \cap C \neq \emptyset$ for every club $C \subseteq \tau$. Every stationary subset of $\tau$ has cardinality $\tau$, the intersection of fewer than $\tau$ clubs is a club, and if $f : \tau \to \tau$, then $\{\delta < \tau : \forall \xi < \delta,\, f(\xi) < \delta\}$ is a club. Moreover, $E(\theta)$ is stationary in $\theta^+$: for any club $C \subseteq \theta^+$, its increasing enumeration $e : \theta^+ \to C$ is continuous, so $e(\theta) \in C$ has cofinality $\cf(\theta) = \theta$.
+
+\begin{lemma}[Stationary labelling]\label{lem:labels}
+Let $\theta$ be an uncountable regular cardinal and let $D$ be a nonempty set with $|D| \le \theta^+$. Then there exists a function $h : \theta^+ \to D$ such that $E(\theta) \cap h^{-1}(\{d\})$ is stationary in $\theta^+$ for every $d \in D$.
+\end{lemma}
+
+\begin{proof}
+For each $y < \theta^+$, since $|y| \le \theta$, choose an injection $\code_y : y \to \theta$. For each $x < \theta^+$, the set $E(\theta) \cap (x, \theta^+)$ is stationary in $\theta^+$, and $y \mapsto \code_y(x)$ maps it into $\theta$. Since $\theta < \theta^+$ and $\theta^+$ is regular, there exists $g(x) < \theta$ such that
+\[
+  \{y \in E(\theta) : x < y \text{ and } \code_y(x) = g(x)\}
+\]
+is stationary in $\theta^+$. Applying the same pigeonhole principle to $g : E(\theta) \to \theta$, there exists $k < \theta$ such that $A = \{x \in E(\theta) : g(x) = k\}$ is stationary, and hence $|A| = \theta^+$.
+
+Since $|D| \le \theta^+ = |A|$, fix an injection $d \mapsto b_d$ from $D$ into $A$, and put
+\[
+  C_d \;=\; \{y \in E(\theta) : b_d < y \text{ and } \code_y(b_d) = k\} \qquad (d \in D).
+\]
+Each $C_d$ is stationary in $\theta^+$. Moreover, the sets $C_d$ are pairwise disjoint: if $y \in C_d \cap C_{d'}$, then $b_d, b_{d'} < y$ and $\code_y(b_d) = k = \code_y(b_{d'})$, so $b_d = b_{d'}$ by injectivity of $\code_y$, whence $d = d'$. Fix $d_0 \in D$ and define $h(y) = d$ if $y \in C_d$, and $h(y) = d_0$ otherwise. Then $C_d \subseteq E(\theta) \cap h^{-1}(\{d\})$ for every $d \in D$.
+\end{proof}
+
+\begin{lemma}[Stationary root lemma]\label{lem:root}
+Let $\theta$ be an uncountable regular cardinal with $\theta^{\aleph_0} = \theta$, let $F : \theta^+ \to [\theta^+]^{\le \aleph_0}$, and let $S \subseteq E(\theta)$ be stationary in $\theta^+$. Then there exist a stationary subset $T \subseteq S$ and a countable set $R \subseteq \theta^+$ such that $F(i) \cap i = R$ for all $i \in T$.
+\end{lemma}
+
+\begin{proof}
+For each $i \in S$, since $i \in E(\theta)$ and $F(i) \cap i$ is countable ($< \theta$), there exists $f(i) < i$ with $F(i) \cap i \subseteq f(i)$. By Fodor's pressing-down lemma, there exists $b < \theta^+$ such that $S' = \{i \in S : f(i) = b\}$ is stationary in $\theta^+$. Since $|b| \le \theta$ and $\theta^{\aleph_0} = \theta$, \cref{lem:powers} gives $|[b]^{\le \aleph_0}| \le \theta < \theta^+$. Therefore the map $i \mapsto F(i) \cap i \in [b]^{\le \aleph_0}$ on $S'$ is constant with some value $R \in [b]^{\le \aleph_0}$ on a stationary subset $T \subseteq S'$.
+\end{proof}
+
+\begin{lemma}[Closed limit member]\label{lem:closed-member}
+Let $\tau$ be a regular uncountable cardinal, let $S \subseteq \tau$ be stationary, and let $F : \tau \to [\tau]^{\le \aleph_0}$. Then there exists $j \in S$ such that $F(i) \subseteq j$ for all $i < j$ and $S \cap j$ is cofinal in $j$.
+\end{lemma}
+
+\begin{proof}
+For each $i < \tau$, since $F(i)$ is countable and $\tau$ is regular uncountable, choose $f(i) < \tau$ with $F(i) \subseteq f(i)$. For each $x < \tau$, since $S$ is unbounded in $\tau$, choose $g(x) \in S$ with $x < g(x)$. The intersection of the two clubs $\{\delta < \tau : \forall \xi < \delta,\, f(\xi) < \delta\}$ and $\{\delta < \tau : \forall \xi < \delta,\, g(\xi) < \delta\}$ meets $S$ at some $j$, which has the desired properties.
+\end{proof}
+
+\section{A strong coloring via ordinal walks}
+
+In this section we construct the $\I$-valued matrix coloring on $\lambda = \cont^{+++}$ needed for our space, adapting Shelah's maximum-rank and minimal-walk arguments~\cite[\S\S1, 4]{Shelah1997} to the cardinal levels $\kappa < \mu < \lambda$.
+
+\subsection{Coloring finite subsets of \texorpdfstring{$\mu$}{mu}}
+
+\begin{lemma}\label{lem:rank}
+There exists a rank function $r : \mu \times \mu \to \kappa$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $r(x, y) \le r(z, y)$ whenever $x \le z < y$;
+  \item $r(x, y) = r(y, y)$ whenever $y \le x$;
+  \item for every $j \in E(\kappa)$ and every $\varepsilon < \kappa$, there exists $b < j$ such that $\varepsilon < r(i, j)$ for all $i$ with $b < i < j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each $j \in E(\kappa)$, since $\cf(j) = \kappa$, fix a cofinal function $f_j : \kappa \to j$ (not required to be monotone). Define $r : \mu \times \mu \to \kappa$ by
+\[
+  r(x, y) \;=\; \begin{cases}
+    \min\{t < \kappa : x \le f_y(t)\} & \text{if } y \in E(\kappa) \text{ and } x < y, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+Property~(i) holds because $x \le z < y$ implies $\{t < \kappa : z \le f_y(t)\} \subseteq \{t < \kappa : x \le f_y(t)\}$, and property~(ii) holds because both sides equal $0$ when $y \le x$. For~(iii), let $j \in E(\kappa)$ and $\varepsilon < \kappa$, and put $t = \varepsilon + 1 < \kappa$. Then the image $\{f_j(s) : s < t\} \subseteq j$ has cardinality at most $|t| < \kappa = \cf(j)$, so there exists $b < j$ with $f_j(s) < b$ for all $s < t$. If $b < i < j$, then $f_j(s) < b < i$ for all $s \le \varepsilon$, whence $r(i, j) > \varepsilon$.
+\end{proof}
+
+\begin{proposition}\label{prop:fin-color}
+There exists a coloring $c_{\mathrm{fin}} : [\mu]^{<\omega} \to \mu$ such that for every family $F : \mu \to [\mu]^{\le \aleph_0}$ with $i \in F(i)$ for all $i < \mu$ and every $\gamma < \mu$, there exist $i < j < \mu$ such that $c_{\mathrm{fin}}(t) = \gamma$ for every finite $t \subseteq F(i) \cup F(j)$ containing both $i$ and $j$.
+\end{proposition}
+
+\begin{proof}
+Let $r : \mu \times \mu \to \kappa$ be as in \cref{lem:rank}, and let $h : \mu \to \mu$ be a stationary labelling on $E(\kappa)$ from \cref{lem:labels}. For each nonempty finite $t \subseteq \mu$, choose a pair $(p_1(t), p_2(t)) \in t \times t$ maximizing $r(x, y)$ over $(x, y) \in t \times t$, and define $c_{\mathrm{fin}}(t) = h(p_2(t))$ (with $c_{\mathrm{fin}}(\emptyset) = 0$).
+
+Let $F : \mu \to [\mu]^{\le \aleph_0}$ satisfy $i \in F(i)$ for all $i < \mu$, and fix $\gamma < \mu$. By \cref{lem:labels}, $S_0 = E(\kappa) \cap h^{-1}(\{\gamma\})$ is stationary in $\mu$. Applying \cref{lem:root} (using $\kappa^{\aleph_0} = \kappa$) yields a stationary $S \subseteq S_0$ and a countable set $R \subseteq \mu$ such that $F(i) \cap i = R$ for all $i \in S$.
+
+For each $i < \mu$, since $F(i) \times F(i)$ is countable and $\kappa$ is regular uncountable, pick $e(i) < \kappa$ such that $r(x, y) < e(i)$ for all $x, y \in F(i)$. Since $\kappa < \mu$, there exists $\varepsilon < \kappa$ such that $T = \{i \in S : e(i) = \varepsilon\}$ is stationary in $\mu$. By \cref{lem:closed-member}, choose $j \in T$ such that $F(i) \subseteq j$ for all $i < j$ and $T \cap j$ is cofinal in $j$. Because $j \in E(\kappa)$, \cref{lem:rank}(iii) gives $b < j$ such that $\varepsilon < r(i, j)$ for all $b < i < j$. Pick $i \in T$ with $b < i < j$.
+
+We claim that whenever $x, y \in F(i) \cup F(j)$ satisfy $\varepsilon < r(x, y)$, we must have $y = j$. Observe first that $x < y$: otherwise $y \le x$, so \cref{lem:rank}(ii) gives $r(x, y) = r(y, y) < \varepsilon$ (since either $y \in F(i)$ or $y \in F(j)$, and $e(i) = e(j) = \varepsilon$). Now compare $y$ with $j$:
+\begin{itemize}
+  \item If $y < j$, then any element $z \in F(j)$ with $z < j$ lies in $F(j) \cap j = R = F(i) \cap i \subseteq F(i)$. Since $x < y < j$, both $x$ and $y$ lie in $F(i)$, contradicting $r(x, y) > \varepsilon = e(i)$.
+  \item If $j < y$, then $y \notin F(i)$ because $F(i) \subseteq j$, so $y \in F(j)$. If $x \in F(j)$, then $r(x, y) < \varepsilon$, a contradiction. If $x \in F(i)$, then $x < j < y$, so \cref{lem:rank}(i) gives $r(x, y) \le r(j, y) < \varepsilon$ (as $j, y \in F(j)$), again a contradiction.
+\end{itemize}
+Thus $y = j$. Now let $t \subseteq F(i) \cup F(j)$ be finite with $i, j \in t$. Then $p_1(t), p_2(t) \in F(i) \cup F(j)$ and
+\[
+  \varepsilon \;<\; r(i, j) \;\le\; r\bigl(p_1(t), p_2(t)\bigr),
+\]
+so $p_2(t) = j$. Hence $c_{\mathrm{fin}}(t) = h(p_2(t)) = h(j) = \gamma$.
+\end{proof}
+
+\subsection{Minimal walks on \texorpdfstring{$\lambda$}{lambda} and block coloring}
+
+For each $\eta < \lambda$, since $|\eta| \le \mu$, fix an injection $\code_\eta : \eta \to \mu$. For $\xi, \eta < \lambda$, define the step function
+\[
+  \nxt(\xi, \eta) \;=\; \begin{cases}
+    \text{the unique } y \in [\xi, \eta) \text{ minimizing } \code_\eta(y) & \text{if } \xi < \eta, \\
+    \eta & \text{if } \eta \le \xi.
+  \end{cases}
+\]
+Clearly $\xi \le \nxt(\xi, \eta) < \eta$ whenever $\xi < \eta$.
+
+\begin{lemma}[Step stability]\label{lem:nxt-stable}
+If $\delta \in E(\mu)$ and $\delta < \eta < \lambda$, then there exists $\gamma < \delta$ such that $\nxt(\xi, \eta) = \nxt(\delta, \eta)$ for all $\xi$ with $\gamma < \xi \le \delta$.
+\end{lemma}
+
+\begin{proof}
+Put $y_0 = \nxt(\delta, \eta) \in [\delta, \eta)$ and $S = \{y < \eta : \code_\eta(y) < \code_\eta(y_0)\}$. Because $\code_\eta$ is injective and $\code_\eta(y_0) < \mu$, we have $|S| \le |\code_\eta(y_0)| < \mu$. By minimality of $\code_\eta(y_0)$ on $[\delta, \eta)$, every $y \in S$ satisfies $y < \delta$. Since $\cf(\delta) = \mu$, there exists $\gamma < \delta$ with $S \subseteq \gamma$. For any $\xi \in (\gamma, \delta]$, we have $y_0 \in [\delta, \eta) \subseteq [\xi, \eta)$, and no $y \in [\xi, \eta)$ can belong to $S$; hence $y_0$ minimizes $\code_\eta$ on $[\xi, \eta)$, giving $\nxt(\xi, \eta) = y_0$.
+\end{proof}
+
+Given a labelling $h : \lambda \to \mu$, define for each $x, y < \lambda$ the finite set of labels $\lab_h(x, y) \in [\mu]^{<\omega}$ by well-founded recursion on $y$:
+\[
+  \lab_h(x, y) \;=\; \begin{cases}
+    \{h(y)\} \cup \lab_h\bigl(x, \nxt(x, y)\bigr) & \text{if } x < y, \\
+    \emptyset & \text{if } y \le x.
+  \end{cases}
+\]
+Note that $h(y) \in \lab_h(x, y)$ whenever $x < y$.
+
+\begin{lemma}[Factoring walks]\label{lem:walk-factor}
+Let $h : \lambda \to \mu$ and $\delta \in E(\mu)$.
+\begin{enumerate}[label=(\roman*)]
+  \item For every $y < \lambda$ with $\delta \le y$, there exists $\gamma < \delta$ such that
+  \[
+    \lab_h(x, y) \;=\; \lab_h(x, \delta) \cup \lab_h(\delta, y)
+  \]
+  for all $x$ with $\gamma < x < \delta$.
+  \item For every countable set $B \subseteq (\delta, \lambda)$, there exists $\theta < \delta$ such that $\lab_h(x, y) = \lab_h(x, \delta) \cup \lab_h(\delta, y)$ for all $x \in (\theta, \delta)$ and all $y \in B$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We prove~(i) by well-founded induction on $y \ge \delta$. If $y = \delta$, then $\lab_h(\delta, \delta) = \emptyset$, so any $\gamma < \delta$ works (such $\gamma$ exists as $\cf(\delta) = \mu > 0$). If $\delta < y$, apply \cref{lem:nxt-stable} to obtain $s < \delta$ such that $\nxt(x, y) = \nxt(\delta, y)$ for all $x \in (s, \delta)$. Since $\delta \le \nxt(\delta, y) < y$, the induction hypothesis gives $t < \delta$ such that $\lab_h(x, \nxt(\delta, y)) = \lab_h(x, \delta) \cup \lab_h(\delta, \nxt(\delta, y))$ for all $x \in (t, \delta)$. Put $\gamma = \max(s, t) < \delta$. For any $x \in (\gamma, \delta)$,
+\begin{align*}
+  \lab_h(x, y) &= \{h(y)\} \cup \lab_h\bigl(x, \nxt(x, y)\bigr)
+  = \{h(y)\} \cup \lab_h\bigl(x, \nxt(\delta, y)\bigr) \\
+  &= \{h(y)\} \cup \lab_h(x, \delta) \cup \lab_h\bigl(\delta, \nxt(\delta, y)\bigr)
+  = \lab_h(x, \delta) \cup \lab_h(\delta, y).
+\end{align*}
+For~(ii), apply~(i) to each $y \in B$ to get $\gamma_y < \delta$. Since $B$ is countable and $\cf(\delta) = \mu > \aleph_0$, there exists $\theta < \delta$ above $\{\gamma_y : y \in B\}$, which works for all $y \in B$ simultaneously.
+\end{proof}
+
+\begin{proposition}[Block coloring]\label{prop:block-color}
+There exists a coloring $c_{\mathrm{blk}} : \lambda \times \lambda \to \mu$ such that for every family $\mathcal{R} \subseteq [\lambda]^{\le \aleph_0}$ that is unbounded in $\lambda$ (i.e., for every $\xi < \lambda$ there exists $B \in \mathcal{R}$ with $B \subseteq (\xi, \lambda)$) and every $\gamma < \mu$, there exist $A, B \in \mathcal{R}$ such that $x < y$ and $c_{\mathrm{blk}}(x, y) = \gamma$ for all $x \in A$ and $y \in B$.
+\end{proposition}
+
+\begin{proof}
+Fix a stationary labelling $h : \lambda \to \mu$ on $E(\mu)$ from \cref{lem:labels} and a finite-subset coloring $c_{\mathrm{fin}} : [\mu]^{<\omega} \to \mu$ from \cref{prop:fin-color}. Define
+\[
+  c_{\mathrm{blk}}(x, y) \;=\; c_{\mathrm{fin}}\bigl(\lab_h(x, y)\bigr) \qquad (x, y < \lambda).
+\]
+Let $\mathcal{R} \subseteq [\lambda]^{\le \aleph_0}$ be unbounded in $\lambda$, and fix $\gamma < \mu$.
+
+Call an ordinal $\delta < \lambda$ \emph{$\mathcal{R}$-rich} if for every $\xi < \delta$ there exists $B \in \mathcal{R}$ with $B \subseteq (\xi, \delta)$. For each $\xi < \lambda$, choose $B_\xi \in \mathcal{R}$ with $B_\xi \subseteq (\xi, \lambda)$, and choose an upper bound $f(\xi) < \lambda$ for $B_\xi$. Then the club $C = \{\delta < \lambda : \forall \xi < \delta,\, f(\xi) < \delta\}$ consists of $\mathcal{R}$-rich ordinals.
+
+Fix $i < \mu$. The set $S_i = E(\mu) \cap h^{-1}(\{i\}) \cap C$ is stationary in $\lambda$. For each $\eta \in S_i$, since $B_\eta \subseteq (\eta, \lambda)$ is countable, \cref{lem:walk-factor}(ii) gives $\varphi_i(\eta) < \eta$ such that $\lab_h(x, y) = \lab_h(x, \eta) \cup \lab_h(\eta, y)$ for all $x \in (\varphi_i(\eta), \eta)$ and $y \in B_\eta$. By Fodor's lemma, there exists $\theta_i < \lambda$ such that $T_i = \{\eta \in S_i : \varphi_i(\eta) = \theta_i\}$ is stationary (hence unbounded) in $\lambda$. Thus for every $\xi < \lambda$ we may choose $g_i(\xi) \in T_i$ with $\xi < g_i(\xi)$; for $\eta = g_i(\xi)$ we have $\eta \in E(\mu)$, $h(\eta) = i$, $\eta$ is $\mathcal{R}$-rich, and for all $y \in B_\eta$ and all $x \in (\theta_i, \eta)$,
+\[
+  i \;=\; h(\eta) \;\in\; \lab_h(x, \eta) \;\subseteq\; \lab_h(x, y).
+\]
+
+Now choose $b < \lambda$ above $\{\theta_i : i < \mu\}$ (possible as $\mu < \lambda$ and $\lambda$ is regular). Since $\mu < \lambda$, the intersection of the $\mu$ clubs $\{\delta < \lambda : \forall \xi < \delta,\, g_i(\xi) < \delta\}$ ($i < \mu$) is a club in $\lambda$, so it meets $E(\mu) \cap (b, \lambda)$ at some ordinal $\delta$. This splitting point $\delta \in E(\mu)$ has two properties:
+\begin{enumerate}[label=(\alph*)]
+  \item For every $i < \mu$, taking $\eta = g_i(\delta) > \delta$ yields a block $B_i = B_\eta \in \mathcal{R}$ with $B_i \subseteq (\delta, \lambda)$ such that $i \in \lab_h(\delta, y)$ for all $y \in B_i$ (because $\theta_i < b < \delta < \eta$).
+  \item For every $j < \mu$ and every $\xi < \delta$, putting $\eta = g_j(\xi)$ gives $\xi < \eta < \delta$ with $\eta \in E(\mu)$, $h(\eta) = j$, and $\eta$ $\mathcal{R}$-rich. By \cref{lem:walk-factor}(i) applied at $\eta$ to $y = \delta$, there is $s < \eta$ such that $\lab_h(x, \delta) = \lab_h(x, \eta) \cup \lab_h(\eta, \delta)$ for all $x \in (s, \eta)$. By $\mathcal{R}$-richness of $\eta$, pick $A \in \mathcal{R}$ with $A \subseteq (\max(\xi, s), \eta)$; then for every $x \in A$, we have $\xi < x < \delta$ and $j = h(\eta) \in \lab_h(x, \eta) \subseteq \lab_h(x, \delta)$.
+\end{enumerate}
+
+Apply \cref{lem:walk-factor}(ii) at $\delta \in E(\mu)$ to each $B_i$ ($i < \mu$) to obtain $\nu_i < \delta$ such that $\lab_h(x, y) = \lab_h(x, \delta) \cup \lab_h(\delta, y)$ for all $x \in (\nu_i, \delta)$ and all $y \in B_i$. For each $j < \mu$, since $|j| < \mu = \cf(\delta)$, pick $\xi_j < \delta$ above $\{\nu_i : i < j\}$, and apply~(b) to choose $A_j \in \mathcal{R}$ with $A_j \subseteq (\xi_j, \delta)$ such that $j \in \lab_h(x, \delta)$ for all $x \in A_j$.
+
+For each $i < \mu$, define the countable support
+\[
+  F(i) \;=\; \{i\} \cup \bigcup_{x \in A_i} \lab_h(x, \delta) \cup \bigcup_{y \in B_i} \lab_h(\delta, y) \;\in\; [\mu]^{\le \aleph_0}.
+\]
+Applying \cref{prop:fin-color} to $F$ and $\gamma$ produces $i < j < \mu$ such that $c_{\mathrm{fin}}(t) = \gamma$ for every finite $t \subseteq F(i) \cup F(j)$ with $i, j \in t$. Take $A = A_j \in \mathcal{R}$ and $B = B_i \in \mathcal{R}$. For every $x \in A_j$ and $y \in B_i$, we have $\nu_i < \xi_j < x < \delta < y$, so
+\[
+  \lab_h(x, y) \;=\; \lab_h(x, \delta) \cup \lab_h(\delta, y) \;\subseteq\; F(j) \cup F(i),
+\]
+with $j \in \lab_h(x, \delta)$ and $i \in \lab_h(\delta, y)$. Therefore $c_{\mathrm{blk}}(x, y) = c_{\mathrm{fin}}(\lab_h(x, y)) = \gamma$.
+\end{proof}
+
+\subsection{Realizing countable \texorpdfstring{$\I$}{[0,1]}-valued cross matrices}
+
+\begin{lemma}[Matrix realization]\label{lem:matrix}
+There exists a coloring $c : \lambda \times \lambda \to \I$ such that for every countable nonempty set $P$, every $S \subseteq \lambda$ with $|S| = \lambda$, every family of injections $a_i : P \to \lambda$ ($i \in S$) satisfying $i \le a_i(s)$ for all $s \in P$, and every matrix $m : P \times P \to \I$, there exist $i, j \in S$ with $i < j$ such that $a_i(s) < a_j(t)$ and $c(a_i(s), a_j(t)) = m(s, t)$ for all $s, t \in P$.
+\end{lemma}
+
+\begin{proof}
+Since $\lambda = \mu^+ \le 2^\mu$, fix an injection $z : \lambda \to \{0, 1\}^\mu$. Set
+\[
+  \mathrm{Bits} \;=\; \{0, 1\}^{\omega \times \omega}, \qquad
+  \mathrm{Scheme} \;=\; \mu^{\omega \times \omega} \times \mathrm{Bits}^\omega, \qquad
+  \mathrm{Table} \;=\; \mathrm{Scheme} \times \I^{\omega \times \omega}.
+\]
+By \cref{lem:powers} we have $\mu^{\aleph_0} = \mu$, and $\cont < \mu$, so
+\[
+  |\mathrm{Bits}| = \cont \le \mu, \qquad
+  |\mathrm{Scheme}| \le \mu^{\aleph_0} \cdot \mu^{\aleph_0} = \mu, \qquad
+  |\mathrm{Table}| \le \mu \cdot \cont^{\aleph_0} = \mu.
+\]
+Fix an injection $e : \mathrm{Table} \to \mu$. For a scheme $q = (u, w) \in \mathrm{Scheme}$ and $x < \lambda$, define $\bits(q, x) \in \mathrm{Bits}$ by $\bits(q, x)(k, \ell) = z(x)(u(k, \ell))$, and define $\dec(q, x) \in \omega$ to be the least $n \in \omega$ with $w(n) = \bits(q, x)$ if such $n$ exists, and $0$ otherwise.
+
+Let $c_{\mathrm{blk}} : \lambda \times \lambda \to \mu$ be the block coloring from \cref{prop:block-color}. Define $c : \lambda \times \lambda \to \I$ by setting
+\[
+  c(x, y) \;=\; M\bigl(\dec(q, x),\, \dec(q, y)\bigr)
+\]
+whenever $c_{\mathrm{blk}}(x, y) = e(q, M)$ for some $(q, M) \in \mathrm{Table}$, and $c(x, y) = 0$ otherwise.
+
+Now let $P$ be countable and nonempty, let $S \subseteq \lambda$ satisfy $|S| = \lambda$, let $a_i : P \to \lambda$ ($i \in S$) be injections with $i \le a_i(s)$, and let $m : P \times P \to \I$. Fix a surjection $p : \omega \to P$. For each $i \in S$, because $z \circ a_i : P \to \{0, 1\}^\mu$ is injective, for each $(k, \ell) \in \omega \times \omega$ with $p(k) \neq p(\ell)$ choose $u_i(k, \ell) < \mu$ such that $z(a_i(p(k)))(u_i(k, \ell)) \neq z(a_i(p(\ell)))(u_i(k, \ell))$ (and set $u_i(k, \ell) = 0$ when $p(k) = p(\ell)$). Define $w_i : \omega \to \mathrm{Bits}$ by $w_i(n)(k, \ell) = z(a_i(p(n)))(u_i(k, \ell))$, and put $q_i = (u_i, w_i) \in \mathrm{Scheme}$. By construction, $s \mapsto \bits(q_i, a_i(s))$ is injective on $P$, and $w_i(n) = \bits(q_i, a_i(p(n)))$ for all $n \in \omega$. Hence for every $s \in P$, writing $s = p(n)$ shows that $\bits(q_i, a_i(s))$ occurs in the range of $w_i$, so
+\[
+  \bits\bigl(q_i, a_i(p(\dec(q_i, a_i(s))))\bigr) \;=\; w_i\bigl(\dec(q_i, a_i(s))\bigr) \;=\; \bits\bigl(q_i, a_i(s)\bigr),
+\]
+whence $p(\dec(q_i, a_i(s))) = s$ by injectivity.
+
+Since $|\mathrm{Scheme}| \le \mu < \lambda$ and $\lambda$ is regular, there exist $q \in \mathrm{Scheme}$ and $T \subseteq S$ with $|T| = \lambda$ such that $q_i = q$ for all $i \in T$. Define $\tau = (q, M) \in \mathrm{Table}$ by $M(k, \ell) = m(p(k), p(\ell))$, and consider the family of countable sets
+\[
+  \mathcal{R} \;=\; \bigl\{\{i\} \cup a_i(P) : i \in T\bigr\} \;\subseteq\; [\lambda]^{\le \aleph_0}.
+\]
+Because $|T| = \lambda$, $T$ is unbounded in $\lambda$, and since $i \le a_i(s)$ for all $s \in P$, the family $\mathcal{R}$ is unbounded in $\lambda$. Applying \cref{prop:block-color} to $\mathcal{R}$ and the color $e(\tau) < \mu$ yields $i, j \in T$ such that $x < y$ and $c_{\mathrm{blk}}(x, y) = e(\tau)$ for all $x \in \{i\} \cup a_i(P)$ and $y \in \{j\} \cup a_j(P)$. In particular $i < j$, and for all $s, t \in P$ we have $a_i(s) < a_j(t)$ and
+\begin{align*}
+  c\bigl(a_i(s), a_j(t)\bigr)
+  &\;=\; M\bigl(\dec(q, a_i(s)),\, \dec(q, a_j(t))\bigr) \\
+  &\;=\; m\bigl(p(\dec(q, a_i(s))),\, p(\dec(q, a_j(t)))\bigr) \;=\; m(s, t). \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Patterns theorem]\label{thm:patterns}
+There exists a coloring $c : \lambda \times \lambda \to \I$ such that for every family $U : \lambda \to [\lambda]^{\le \aleph_0}$ with $i \in U(i)$ for all $i < \lambda$, there exist $T \subseteq \lambda$ with $|T| = \lambda$, a countable root $R \subseteq \lambda$, a countable nonempty set $P$, and injections $a_i : P \to \lambda$ ($i \in T$) such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $R \subseteq i$ for all $i \in T$;
+  \item $U(i) = R \cup a_i(P)$ and $i \le a_i(s)$ for all $i \in T$ and $s \in P$;
+  \item for every $S \subseteq T$ with $|S| = \lambda$ and every $m : P \times P \to \I$, there exist $i, j \in S$ with $i < j$ such that $a_i(s) < a_j(t)$ and $c(a_i(s), a_j(t)) = m(s, t)$ for all $s, t \in P$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $c : \lambda \times \lambda \to \I$ be given by \cref{lem:matrix}, and let $U : \lambda \to [\lambda]^{\le \aleph_0}$ satisfy $i \in U(i)$ for all $i < \lambda$. Applying \cref{lem:root} to $E(\mu)$ (using $\mu^{\aleph_0} = \mu$) yields a stationary set $S_0 \subseteq E(\mu)$ (hence $|S_0| = \lambda$) and a countable set $R \subseteq \lambda$ such that $U(i) \cap i = R$ for all $i \in S_0$.
+
+For each $i \in S_0$, the set $U(i) \setminus i$ is countable and contains $i$, so there exists a nonempty subset $P_i \subseteq \omega$ in bijection with $U(i) \setminus i$. Since $|\pow{\omega}| = \cont < \lambda$ and $\lambda$ is regular, there exist a nonempty countable set $P \subseteq \omega$ and $T \subseteq S_0$ with $|T| = \lambda$ such that $P_i = P$ for all $i \in T$. For each $i \in T$, let $a_i : P \to U(i) \setminus i$ be a bijection. Then~(i) and~(ii) hold by construction, and~(iii) follows immediately from \cref{lem:matrix}.
+\end{proof}
+
+\section{The counterexample space \texorpdfstring{$X \subseteq \I^\lambda$}{X in [0,1]\^{}lambda}}
+
+We now assemble the matrix $x : \lambda \times \lambda \to \I$, identifying each row $x_r = (x(r, k))_{k < \lambda}$ with a point of the Tychonoff cube $\I^\lambda$.
+
+\begin{proposition}\label{prop:rows}
+There exists a matrix $x : \lambda \times \lambda \to \I$ with rows $x_r \in \I^\lambda$ ($r < \lambda$) such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $x$ satisfies the conclusion of \cref{thm:patterns};
+  \item for every countable $S \subseteq \lambda$ and every $z \in \I^\lambda$, there exists $r < \lambda$ with $x_r|_S = z|_S$;
+  \item for every $i < \lambda$, there exist $a, b < \lambda$ with $i \le a$, $x_a \neq x_b$, and $x_a|_i = x_b|_i$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $c : \lambda \times \lambda \to \I$ be the coloring from \cref{thm:patterns}. By \cref{lem:powers} and $\cont < \lambda$,
+\[
+  \bigl|(\lambda \times \I)^\omega\bigr| \;=\; (\lambda \cdot \cont)^{\aleph_0} \;=\; \lambda^{\aleph_0} \;=\; \lambda,
+\]
+so $|(\lambda \times \I)^\omega \times \lambda| = \lambda$. Fix an injection $e : (\lambda \times \I)^\omega \times \lambda \to \lambda$, and define $u : \lambda \to (\lambda \times \I)^\omega$ by setting $u(e(f, j)) = f$ on the range of $e$, and assigning an arbitrary constant sequence elsewhere. For every $f \in (\lambda \times \I)^\omega$ and every $i < \lambda$, the set $\{e(f, j) : j < \lambda\}$ has cardinality $\lambda$ and hence cannot be contained in $i + 1$; thus there exists $a > i$ with $u(a) = f$.
+
+For any $f = (f_1, f_2) \in (\lambda \times \I)^\omega$, define $\dec(f) \in \I^\lambda$ by
+\[
+  \dec(f)(k) \;=\; \begin{cases}
+    f_2(n) & \text{where } n \in \omega \text{ is least with } f_1(n) = k, \text{ if such } n \text{ exists}, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+Given any countable $S \subseteq \lambda$ and $z \in \I^\lambda$, if $S = \emptyset$ then any $f$ satisfies $\dec(f)|_S = z|_S$; if $S \neq \emptyset$, pick a surjection $g : \omega \to S$ and put $f(n) = (g(n), z(g(n)))$, which yields $\dec(f)(k) = z(k)$ for all $k \in S$.
+
+Now define the matrix $x : \lambda \times \lambda \to \I$ by
+\[
+  x(r, k) \;=\; \begin{cases}
+    c(r, k) & \text{if } r < k, \\
+    \dec(u(r))(k) & \text{if } k < r, \\
+    1 & \text{if } r = k.
+  \end{cases}
+\]
+We verify~(i)--(iii):
+\begin{itemize}
+  \item For~(i), in \cref{thm:patterns}(iii) every cross pair satisfies $a_i(s) < a_j(t)$, where $x(a_i(s), a_j(t)) = c(a_i(s), a_j(t))$.
+  \item For~(ii), given countable $S \subseteq \lambda$ and $z \in \I^\lambda$, choose $f \in (\lambda \times \I)^\omega$ with $\dec(f)|_S = z|_S$. Since $S$ is countable and $\lambda$ is regular uncountable, pick $i < \lambda$ with $S \subseteq i$, and choose $r > i$ with $u(r) = f$. Then $k < r$ for every $k \in S$, so $x(r, k) = \dec(f)(k) = z(k)$.
+  \item For~(iii), fix $i < \lambda$ and let $f \in (\lambda \times \I)^\omega$ be the constant sequence $f(n) = (i, 0)$, so that $\dec(f)(k) = 0$ for every $k < \lambda$. Choose $a > i$ with $u(a) = f$, and then $b > a$ with $u(b) = f$. Then $i \le a$, and at coordinate $a$ we have $x_a(a) = 1 \neq 0 = \dec(f)(a) = x_b(a)$ (since $a < b$), so $x_a \neq x_b$. On the other hand, for every $k < i$ we have $k < a < b$, so $x_a(k) = \dec(f)(k) = 0 = x_b(k)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Countable control and missing projections}
+
+We now establish the general topological lemmas on countable support for dense subspaces of products of second-countable spaces. Throughout this section, $J$ is an arbitrary index set and $A$ is a second-countable topological space. For a subset $D \subseteq J$, we write $\pi_D : A^J \to A^D$ for the coordinate projection.
+
+\begin{lemma}[Countable closure support for open sets]\label{lem:open-support}
+For every open set $O \subseteq A^J$, there exists a countable set $D \subseteq J$ such that whenever $y \in O$ and $z \in A^J$ satisfy $z|_D = y|_D$, we have $z \in \cl{O}$.
+\end{lemma}
+
+\begin{proof}
+We first claim that for any countable $D_0 \subseteq J$, there exists a countable $B \subseteq J$ with $D_0 \subseteq B$ such that for every $y \in O$, every finite $F \subseteq D_0$, and every family of open sets $U_j \subseteq A$ ($j \in F$) with $y(j) \in U_j$, there exists $v \in O$ satisfying $v(j) \in U_j$ for all $j \in F$ and such that every $w \in A^J$ agreeing with $v$ on $B$ belongs to $O$.
+
+Indeed, since $D_0$ is countable and $A$ is second-countable, the product $A^{D_0}$ is second-countable, so the subspace $\pi_{D_0}(O) \subseteq A^{D_0}$ has a countable dense subset $E$. For each $e \in E$, pick $v_e \in O$ with $\pi_{D_0}(v_e) = e$, and choose a basic open neighbourhood $\prod_{j \in G_e} V_{e, j} \times \prod_{j \notin G_e} A \subseteq O$ of $v_e$, where $G_e \subseteq J$ is finite. Set $B = D_0 \cup \bigcup_{e \in E} G_e$, which is countable and contains $D_0$. Given $y \in O$, finite $F \subseteq D_0$, and open sets $U_j \ni y(j)$ ($j \in F$), the set $\{p \in A^{D_0} : \forall j \in F,\, p(j) \in U_j\}$ is an open neighbourhood of $\pi_{D_0}(y)$ in $A^{D_0}$, so it contains some $e \in E$. Then $v = v_e$ satisfies $v(j) = e(j) \in U_j$ for all $j \in F$, and any $w \in A^J$ with $w|_B = v|_B$ agrees with $v_e$ on $G_e$ and hence lies in $O$.
+
+Starting from $D_0 = \emptyset$, recursively choose countable sets $D_0 \subseteq D_1 \subseteq D_2 \subseteq \cdots$ by applying the claim to obtain $D_{n+1}$ from $D_n$, and set $D = \bigcup_{n < \omega} D_n$. Clearly $D$ is countable. Let $y \in O$ and $z \in A^J$ satisfy $z|_D = y|_D$, and let $W \subseteq A^J$ be an open neighbourhood of $z$. Choose a finite set $G \subseteq J$ and open sets $U_j \subseteq A$ ($j \in G$) with $z(j) \in U_j$ such that $\prod_{j \in G} U_j \times \prod_{j \notin G} A \subseteq W$. Since $G \cap D$ is finite, there exists $n < \omega$ with $G \cap D \subseteq D_n$. For each $j \in G \cap D$ we have $y(j) = z(j) \in U_j$, so by the choice of $D_{n+1}$ there exists $v \in O$ with $v(j) \in U_j$ for all $j \in G \cap D$ such that every point agreeing with $v$ on $D_{n+1}$ belongs to $O$. Define $w \in A^J$ by $w(j) = v(j)$ for $j \in D$ and $w(j) = z(j)$ for $j \notin D$. Then $w(j) \in U_j$ for every $j \in G$, so $w \in W$; and $w|_{D_{n+1}} = v|_{D_{n+1}}$ (as $D_{n+1} \subseteq D$), so $w \in O$. Thus $W \cap O \neq \emptyset$, showing $z \in \cl{O}$.
+\end{proof}
+
+\begin{definition}
+Let $E \subseteq A^J$ be a subspace and let $u : E \to \R$ be a function. A subset $D \subseteq J$ \emph{controls} $u$ if for every $x \in E$ and every neighbourhood $U$ of $u(x)$ in $\R$, there exists an open set $V \subseteq A^J$ with $x \in V$ such that for all $y \in E$ and $z \in V$, if $y|_D = z|_D$, then $u(y) \in U$.
+\end{definition}
+
+\begin{proposition}[Countable control]\label{prop:controls}
+Let $E \subseteq A^J$ be a dense subspace and let $u : E \to \R$ be continuous.
+\begin{enumerate}[label=(\roman*)]
+  \item There exists a countable set $D \subseteq J$ that controls $u$.
+  \item If $D \subseteq J$ controls $u$, then $u(x) = u(y)$ whenever $x, y \in E$ satisfy $x|_D = y|_D$.
+  \item If $D \subseteq J$ controls $u$, $T$ is a topological space, $z : T \to A^J$ is continuous, and $v : T \to E$ is any (not necessarily continuous) map such that $v(t)|_D = z(t)|_D$ for all $t \in T$, then $u \circ v : T \to \R$ is continuous.
+  \item If in addition $\pi_S(E) = A^S$ for every countable $S \subseteq J$, then there exist a countable $F \subseteq J$ and a continuous extension $H : A^J \to \R$ of $u$ such that $H(z_1) = H(z_2)$ whenever $z_1|_F = z_2|_F$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), fix a countable open base $\mathcal{B}$ of $\R$. For each $B \in \mathcal{B}$, choose an open set $V_B \subseteq A^J$ with $V_B \cap E = u^{-1}(B)$, and apply \cref{lem:open-support} to obtain a countable $S_B \subseteq J$ such that agreement with a point of $V_B$ on $S_B$ implies membership in $\cl{V_B}$. Put $D = \bigcup_{B \in \mathcal{B}} S_B$, which is countable. Let $x \in E$ and let $U$ be a neighbourhood of $u(x)$ in $\R$. Choose a closed neighbourhood $W \subseteq U$ of $u(x)$ and $B \in \mathcal{B}$ with $u(x) \in B \subseteq W$. Then $x \in V_B$. Suppose $y \in E$ and $z \in V_B$ satisfy $y|_D = z|_D$. Since $S_B \subseteq D$, we obtain $y \in \cl{V_B}$. If $u(y) \notin W$, choose an open $P \subseteq A^J$ with $P \cap E = u^{-1}(\R \setminus W)$; then $y \in P \cap \cl{V_B}$, so $P \cap V_B$ is a nonempty open subset of $A^J$. By density of $E$, there exists $t \in E \cap P \cap V_B$. Then $u(t) \in B \subseteq W$ and $u(t) \notin W$, a contradiction. Thus $u(y) \in W \subseteq U$.
+
+For~(ii), suppose $x, y \in E$ satisfy $x|_D = y|_D$ and $u(x) \neq u(y)$. Applying control at $y$ to the neighbourhood $U = \R \setminus \{u(x)\}$ yields an open $V \ni y$ in $A^J$; taking $z = y \in V$ gives $u(x) \in U$, a contradiction.
+
+For~(iii), fix $t_0 \in T$ and a neighbourhood $U$ of $u(v(t_0))$ in $\R$. Choose an open $V \subseteq A^J$ with $v(t_0) \in V$ witnessing control of $u$ on $D$. Define $g : T \to A^J$ by $g(t)(j) = z(t)(j)$ for $j \in D$ and $g(t)(j) = v(t_0)(j)$ for $j \notin D$. Each coordinate of $g$ is either a coordinate of $z$ or constant, so $g$ is continuous, and $g(t_0) = v(t_0) \in V$ because $z(t_0)|_D = v(t_0)|_D$. Hence $g^{-1}(V)$ is a neighbourhood of $t_0$ in $T$, and for every $t \in g^{-1}(V)$ we have $g(t) \in V$ and $v(t)|_D = z(t)|_D = g(t)|_D$, whence $u(v(t)) \in U$.
+
+For~(iv), take a countable $F \subseteq J$ controlling $u$ by~(i). For each $z \in A^J$, pick $v(z) \in E$ with $v(z)|_F = z|_F$, and put $H = u \circ v$. By~(iii) applied with $T = A^J$ and $z = \mathrm{id}_{A^J}$, $H$ is continuous. By~(ii), $H(x) = u(v(x)) = u(x)$ for all $x \in E$, and $H(z_1) = H(z_2)$ whenever $z_1|_F = z_2|_F$.
+\end{proof}
+
+\begin{proposition}[Missing countable projection]\label{prop:missing}
+Let $E \subseteq \R^J$ be a dense zero-dimensional subspace, let $T$ be a connected topological space, and let $G : T \to \R^J$ be continuous. Suppose there exist $f \in E$, $p \in J$, and $a, b \in T$ such that $f(p) < 1$, $G(a) = f$, and $G(b)(p) > 1$. Then there exist a countable set $A \subseteq J$ and a point $t \in T$ such that no $g \in E$ satisfies $g|_A = G(t)|_A$.
+\end{proposition}
+
+\begin{proof}
+Because $E$ is zero-dimensional and $\{y \in E : y(p) < 1\}$ is an open neighbourhood of $f$ in $E$, there exists a clopen set $C \subseteq E$ with $f \in C$ and $y(p) < 1$ for all $y \in C$. Its indicator function $u = \indfn_C : E \to \R$ is continuous. By \cref{prop:controls}(i), there exists a countable set $D \subseteq J$ controlling $u$. Set $A = D \cup \{p\}$, which is countable.
+
+Suppose towards a contradiction that for every $t \in T$ there exists $v(t) \in E$ with $v(t)|_A = G(t)|_A$. Then $v(t)|_D = G(t)|_D$ for all $t \in T$, so $u \circ v : T \to \R$ is continuous by \cref{prop:controls}(iii). Consequently,
+\[
+  W \;=\; v^{-1}(C) \;=\; (u \circ v)^{-1}(\{1\}) \;=\; (u \circ v)^{-1}(\R \setminus \{0\})
+\]
+is clopen in $T$. Moreover, $v(a)|_D = G(a)|_D = f|_D$, so \cref{prop:controls}(ii) gives $u(v(a)) = u(f) = 1$, whence $a \in W$. Since $T$ is connected, $W = T$, and in particular $b \in W$, meaning $v(b) \in C$. Thus $G(b)(p) = v(b)(p) < 1$, contradicting $G(b)(p) > 1$.
+\end{proof}
+
+\section{Proof of the main theorem}
+
+Let $x : \lambda \times \lambda \to \I$ be the matrix constructed in \cref{prop:rows}, and let
+\[
+  X \;=\; \{x_r : r < \lambda\} \;\subseteq\; \I^\lambda
+\]
+with the subspace topology. As a subspace of the Tychonoff cube $\I^\lambda$, $X$ is Tychonoff.
+
+\begin{lemma}\label{lem:cp-dense}
+$\Cp{X}$ is dense in $\R^X$, and every $f \in \Cp{X}$ extends to a continuous function $H : \I^\lambda \to \R$ depending only on a countable set of coordinates.
+\end{lemma}
+
+\begin{proof}
+For density, let $F \subseteq X$ be finite and let $z : X \to \R$. Since $F$ is a finite discrete closed subspace of the compact Hausdorff (hence normal) space $\I^\lambda$, the Tietze extension theorem yields a continuous function $g : \I^\lambda \to \R$ agreeing with $z$ on $F$; then $g|_X \in \Cp{X}$ agrees with $z$ on $F$. Hence $\Cp{X}$ meets every basic open set of $\R^X$.
+
+For extension, \cref{prop:rows}(ii) says precisely that $\pi_S(X) = \I^S$ for every countable $S \subseteq \lambda$; in particular $X$ is dense in $\I^\lambda$, so \cref{prop:controls}(iv) applies directly.
+\end{proof}
+
+We package the data of an obstruction at an ordinal $i < \lambda$ as follows.
+
+\begin{definition}\label{def:test}
+For $i < \lambda$, a \emph{test at $i$} is a triple $(U, H, y)$ consisting of a countable set $U \subseteq \lambda$, a continuous function $H : \I^\lambda \to \R$, and a map $y : \lambda \to \I^\lambda$ such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $i \in U$;
+  \item $H(u) = H(v)$ whenever $u, v \in \I^\lambda$ satisfy $u|_U = v|_U$;
+  \item $y(k) = x_k$ for all $k < i$;
+  \item $y(k)|_i = x_k|_i$ for all $k < \lambda$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Incompatible tests from a dense zero-dimensional subspace]\label{lem:incompatible}
+Suppose $\Cp{X}$ contains a dense zero-dimensional subspace $D$. Then there exists a family of tests $\bigl((U_i, H_i, y_i)\bigr)_{i < \lambda}$ such that for all $i, j < \lambda$, there is some $k \in U_i$ with $H_j(x_k) \neq H_i(y_i(k))$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:cp-dense}, $D$ is a dense zero-dimensional subspace of $\R^X$. Fix $i < \lambda$. By \cref{prop:rows}(iii), choose $a, b < \lambda$ with $i \le a$, $x_a \neq x_b$, and $x_a|_i = x_b|_i$. Because $D$ is dense in $\R^X$ and $x_a \neq x_b$, there exists $f_i \in D$ with $f_i(x_a) < 1 < f_i(x_b)$. By \cref{lem:cp-dense}, choose a countable $F_i \subseteq \lambda$ and a continuous extension $H_i : \I^\lambda \to \R$ of $f_i$ depending only on coordinates in $F_i$.
+
+Define a continuous map $r : \I^\lambda \to \I^\lambda$ by fixing coordinates below $i$ at $x_a$:
+\[
+  r(t)(k) \;=\; \begin{cases}
+    x_a(k) & \text{if } k < i, \\
+    t(k) & \text{if } k \ge i.
+  \end{cases}
+\]
+Then $r(x_a) = x_a$, and because $x_a|_i = x_b|_i$, we also have $r(x_b) = x_b$. Now define $G : \I^\lambda \to \R^X$ by modifying only the coordinate at $x_a$:
+\[
+  G(t)(p) \;=\; \begin{cases}
+    H_i(r(t)) & \text{if } p = x_a, \\
+    f_i(p) & \text{if } p \neq x_a.
+  \end{cases}
+\]
+Since each coordinate map $t \mapsto G(t)(p)$ is either $H_i \circ r$ or constant, $G$ is continuous. Moreover, $\I^\lambda$ is connected, $G(x_a) = f_i$, $f_i(x_a) < 1$, and $G(x_b)(x_a) = H_i(x_b) = f_i(x_b) > 1$. Applying \cref{prop:missing} to $D \subseteq \R^X$ and $G$ yields a countable set $A_i \subseteq X$ and a point $t_i \in \I^\lambda$ such that no $g \in D$ satisfies $g|_{A_i} = G(t_i)|_{A_i}$.
+
+Choose a section $\sigma : X \to \lambda$ (so $x_{\sigma(p)} = p$ for all $p \in X$) with $\sigma(x_a) = a$. Define $y_i : \lambda \to \I^\lambda$ by setting $y_i(a) = r(t_i)$ and $y_i(k) = x_k$ for all $k \neq a$, and set
+\[
+  U_i \;=\; \{i\} \cup F_i \cup \sigma(A_i) \;\subseteq\; \lambda.
+\]
+Clearly $U_i$ is countable and $i \in U_i$. Since $F_i \subseteq U_i$, $H_i$ depends only on coordinates in $U_i$. Since $a \ge i$, we have $y_i(k) = x_k$ for all $k < i$, and since $r(t_i)|_i = x_a|_i$, we have $y_i(k)|_i = x_k|_i$ for all $k < \lambda$. Thus $(U_i, H_i, y_i)$ is a test at $i$.
+
+We claim that no $g \in D$ satisfies $g(x_k) = H_i(y_i(k))$ for all $k \in U_i$. Indeed, suppose $g \in D$ did, and let $p \in A_i$. Putting $k = \sigma(p) \in U_i$, we have $x_k = p$. If $p = x_a$, then $k = a$, so $g(p) = H_i(y_i(a)) = H_i(r(t_i)) = G(t_i)(p)$. If $p \neq x_a$, then $k \neq a$ (since $x_k = p \neq x_a$), so $g(p) = H_i(x_k) = f_i(p) = G(t_i)(p)$. Thus $g|_{A_i} = G(t_i)|_{A_i}$, contradicting the choice of $(A_i, t_i)$.
+
+Finally, for any $i, j < \lambda$, since $H_j(x_k) = f_j(x_k)$ for all $k < \lambda$ and $f_j \in D$, there must exist $k \in U_i$ with $H_j(x_k) \neq H_i(y_i(k))$.
+\end{proof}
+
+\begin{lemma}[Matching two tests]\label{lem:match}
+For every family of tests $\bigl((U_i, H_i, y_i)\bigr)_{i < \lambda}$, there exist $i, j < \lambda$ such that $H_j(x_k) = H_i(y_i(k))$ for all $k \in U_i$.
+\end{lemma}
+
+\begin{proof}
+Apply \cref{prop:rows}(i) (i.e., \cref{thm:patterns}) to the family $(U_i)_{i < \lambda}$ to obtain $T \subseteq \lambda$ with $|T| = \lambda$, a countable root $R \subseteq \lambda$, a countable nonempty set $P$, and injections $a_i : P \to \lambda$ ($i \in T$) such that $R \subseteq i$, $U_i = R \cup a_i(P)$, and $i \le a_i(s)$ for all $i \in T$ and $s \in P$.
+
+Let $Q = R \sqcup P$ (the disjoint union, which is countable). For each $i \in T$, since $R \subseteq i$ and $a_i(P) \subseteq [i, \lambda)$ with $a_i$ injective, the combined map $b_i : Q \to U_i$ acting as the inclusion on $R$ and as $a_i$ on $P$ is a bijection. Define the continuous embedding $\fillmap_i : \I^Q \to \I^\lambda$ by setting $\fillmap_i(w)(b_i(q)) = w(q)$ for $q \in Q$ and $\fillmap_i(w)(k) = 0$ for $k \notin U_i$, and put
+\[
+  \widetilde{H}_i \;=\; H_i \circ \fillmap_i : \I^Q \longrightarrow \R.
+\]
+Each $\widetilde{H}_i$ is continuous. Moreover, for every $z \in \I^\lambda$, $\fillmap_i(z \circ b_i)$ agrees with $z$ on $U_i$, so property~(2) of \cref{def:test} gives
+\[
+  \widetilde{H}_i(z \circ b_i) \;=\; H_i(z) \qquad (i \in T,\; z \in \I^\lambda).
+\]
+
+We now thin $T$ in three steps, using regularity of $\lambda$ and $\cont < \lambda$:
+\begin{enumerate}[label=\arabic*.]
+  \item Since $Q$ is countable, the cube $\I^Q$ is separable; fix a countable dense sequence $(d_n)_{n < \omega}$ in $\I^Q$. A continuous function $\I^Q \to \R$ is uniquely determined by its restriction to $\{d_n : n < \omega\}$, so there are at most $\cont^{\aleph_0} = \cont < \lambda$ continuous functions $\I^Q \to \R$. Hence there exists $S_1 \subseteq T$ with $|S_1| = \lambda$ such that $\widetilde{H}_i = \widetilde{H}_j$ for all $i, j \in S_1$.
+  \item Since $|\R^R| \le \cont^{\aleph_0} = \cont < \lambda$, there exists $S_2 \subseteq S_1$ with $|S_2| = \lambda$ such that the map $r \mapsto H_i(x_r)$ ($r \in R$) is the same for all $i \in S_2$.
+  \item Since $|\I^{P \times P}| \le \cont^{\aleph_0} = \cont < \lambda$, there exist $S_3 \subseteq S_2$ with $|S_3| = \lambda$ and a matrix $m : P \times P \to \I$ such that $y_i(a_i(s))(a_i(t)) = m(s, t)$ for all $i \in S_3$ and all $s, t \in P$.
+\end{enumerate}
+
+By \cref{thm:patterns}(iii) applied to $S_3 \subseteq T$ and $m$, there exist $i, j \in S_3$ with $i < j$ such that for all $s, t \in P$,
+\[
+  a_i(s) < a_j(t) \qquad \text{and} \qquad x\bigl(a_i(s), a_j(t)\bigr) = m(s, t).
+\]
+We verify that $H_j(x_k) = H_i(y_i(k))$ for every $k \in U_i = R \cup a_i(P)$:
+\begin{itemize}
+  \item If $k \in R$, then $k < i$, so $y_i(k) = x_k$ by \cref{def:test}(3), and step~2 gives $H_j(x_k) = H_i(x_k) = H_i(y_i(k))$.
+  \item If $k = a_i(s)$ for some $s \in P$, then using $\widetilde{H}_j = \widetilde{H}_i$ (step~1) we have
+  \[
+    H_j(x_{a_i(s)}) \;=\; \widetilde{H}_j(x_{a_i(s)} \circ b_j) \;=\; \widetilde{H}_i(x_{a_i(s)} \circ b_j)
+  \]
+  and $H_i(y_i(a_i(s))) = \widetilde{H}_i(y_i(a_i(s)) \circ b_i)$. We check that $x_{a_i(s)} \circ b_j = y_i(a_i(s)) \circ b_i$ pointwise on $Q = R \sqcup P$:
+  \begin{itemize}
+    \item for $r \in R$, we have $r < i$, so \cref{def:test}(4) gives $y_i(a_i(s))(r) = x_{a_i(s)}(r)$;
+    \item for $t \in P$, step~3 and our choice of $i, j$ give
+    \[
+      x_{a_i(s)}\bigl(a_j(t)\bigr) \;=\; x\bigl(a_i(s), a_j(t)\bigr) \;=\; m(s, t) \;=\; y_i\bigl(a_i(s)\bigr)\bigl(a_i(t)\bigr).
+    \]
+  \end{itemize}
+  Hence $H_j(x_{a_i(s)}) = H_i(y_i(a_i(s)))$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+If $\Cp{X}$ contained a dense zero-dimensional subspace, then \cref{lem:incompatible} would yield a family of tests contradicting \cref{lem:match}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Ciesielski1993}
+K.\ Ciesielski, \emph{Linear subspace of $\R^\R$ without dense totally disconnected subsets}, Fund.\ Math.\ \textbf{142} (1993), no.~1, 85--88.
+
+\bibitem{Shelah1997}
+S.\ Shelah, \emph{Colouring and non-productivity of $\aleph_2$-c.c.}, Ann.\ Pure Appl.\ Logic \textbf{84} (1997), no.~2, 153--174; \href{https://arxiv.org/abs/math/9609218}{arXiv:math/9609218}.
+
+\bibitem{Tkachuk2011}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Topological and Function Spaces}, Problem Books in Mathematics, Springer, New York, 2011.
+
+\bibitem{Todorcevic2007}
+S.\ Todorcevic, \emph{Walks on Ordinals and Their Characteristics}, Progress in Mathematics, vol.~263, Birkh\"auser, Basel, 2007.
+\end{thebibliography}
+
+\end{document}
