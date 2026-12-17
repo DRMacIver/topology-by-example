@@ -27,7 +27,7 @@ from urllib.parse import urlsplit
 from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError, select_autoescape
 from markupsafe import Markup, escape
 
-from .. import REPO_ROOT, SOURCES_DIR
+from .. import REPO_ROOT, SOURCES_DIR, _query
 from ..content import space_requirements
 from ..content import (
     BOOKS,
@@ -76,12 +76,22 @@ from .check import PageScan, check_output, scan_text
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
+from . import native
+from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS
 from .lean_pages import (COMPACT_PREFIX, LIBRARY, ROLES, Decl, Module, compact_module,
                          fragment, highlight, is_content_check_module, load_library, write_certificate_sources)
 from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
                       witness_awaiting, witness_verified)
 from .render import EXCLUDED, Renderer, SiteError, math_html, notation_html, notation_text, plain_text
 from ..yaml_load import safe_load_yaml
+
+#: Highlight Lean code with the Rust port of :func:`.lean_pages.highlight`'s fast path (the Python
+#: one is kept as its reference: ``tests/test_native_site.py`` compares the two).
+NATIVE_HIGHLIGHT = True
+
+#: Whether the Rust renderer renders the Lean module pages (:mod:`.native`), which
+#: ``tests/test_site_data.py`` compares with the pages Jinja renders. Read when the site is made.
+NATIVE_LEAN_PAGES = True
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
 PIBASE_SITE = "https://topology.pi-base.org"
@@ -700,7 +710,10 @@ class Site:
         self._resolve_lean_links()
         if not config.full_lean_pages:
             self._compact_lean_modules()
-        # Only a module's own page shows its proofs: each is read again when that page renders.
+        # Only a module's own page shows its proofs: each is read again when that page renders
+        # (the native renderer keeps them, for it renders the module pages here).
+        if NATIVE_LEAN_PAGES and self.lean_modules:
+            self._native_lean_proofs = native.lean_proofs(self)
         for m in self.lean_modules:
             m.release_proofs()
 
@@ -729,7 +742,8 @@ class Site:
         template environment, which :meth:`__setstate__` makes afresh."""
         state = dict(self.__dict__)
         for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
-                  "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache"):
+                  "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
+                  "_native_lean_proofs", "_native_highlighter"):
             state.pop(k, None)
         return state
 
@@ -1396,9 +1410,15 @@ class Site:
 
     def spaces_with_fact(self, pid: str, value: bool) -> list[Cell]:
         """The listed spaces whose Facts section lists the secondary property ``pid`` with ``value``."""
-        want = "true" if value else "false"
-        return [x for sid in self.space_order for x in self.listed_facts.get(sid, [])
-                if x.property == pid and x.value == want]
+        return self._spaces_with_fact.get((pid, "true" if value else "false"), [])
+
+    @functools.cached_property
+    def _spaces_with_fact(self) -> dict[tuple[str, str], list[Cell]]:
+        out: dict[tuple[str, str], list[Cell]] = {}
+        for sid in self.space_order:
+            for x in self.listed_facts.get(sid, []):
+                out.setdefault((x.property, x.value), []).append(x)
+        return out
 
     @staticmethod
     def _space_order(c: Content) -> list[str]:
@@ -2299,13 +2319,17 @@ class Site:
         return ([self._item("condition", cid, True) for _, cid in t.conditions]
                 + [self._item("property", p, v) for p, v in t.hypotheses])
 
+    @functools.cached_property
+    def _characterisations(self) -> list[Theorem]:
+        return [t for t in self.sorted_theorems() if t.kind == "characterisation"]
+
     def characterisations_of(self, sid: str, root: str) -> list[tuple[str, Markup]]:
         """The characterisations this build shows that list the space, each as (theorem id, a
         sentence: "Every space that has at most one point is homeomorphic to this space or to the
         empty space")."""
         out = []
-        for t in self.sorted_theorems():
-            if t.kind != "characterisation" or sid not in t.spaces:
+        for t in self._characterisations:
+            if sid not in t.spaces:
                 continue
             others = [Markup("this space")] + [self.space_subject_link(s, root) for s in t.spaces if s != sid]
             out.append((t.id, Markup("Every space that {} is homeomorphic to {}.").format(
@@ -2977,7 +3001,23 @@ class Site:
         return res
 
     def lean_code(self, code: str, root: str, namespace: str, opens: tuple[str, ...], self_href: str | None = None) -> Markup:
+        if NATIVE_HIGHLIGHT:
+            out = self._native_highlighter.highlight(code, root, namespace, list(opens), self_href)
+            if out is not None:
+                return Markup(out)
         return highlight(code, self.lean_resolver(root), namespace, opens, self_href)
+
+    @functools.cached_property
+    def _native_highlighter(self):
+        """The Rust port of :func:`highlight`'s fast path, with :meth:`_lean_lookup`'s tables:
+        each of our declarations' page and fragment, and each Mathlib declaration's URL."""
+        decls = {name: m.page + "#" + fragment(d.anchor) for name, (m, d) in self.lean_decl.items()}
+        mathlib = {}
+        for name, hit in self.mathlib_decls.items():
+            url = self.mathlib_module_url(hit.module)
+            if url:
+                mathlib[name] = url
+        return _query.LeanHighlighter(sorted(_FAST_WORD_KWS), sorted(_FAST_ERR_KWS), list(FAST_OPS), decls, mathlib)
 
     def lean_doc(self, text: str, root: str, namespace: str = "", opens: tuple[str, ...] = (), top: bool = False) -> Markup:
         """A Lean docstring as prose: Markdown, mathematics typeset, identifiers in code linked.
@@ -3920,6 +3960,20 @@ class Site:
         """The listed spaces built from others by a construction, in the order of the spaces list."""
         return [s for s in self.space_order if self.c.spaces[s].operator]
 
+    @functools.cached_property
+    def _near_spaces(self) -> dict[str, list[tuple[int, str]]]:
+        """For each listed space with every main value known, the listed spaces (as (position in
+        the spaces list, id)) whose main values differ from its in at most ``SIMILAR_MAX_DIFF``
+        properties: the candidates :meth:`similar_spaces` examines."""
+        order = self.space_order
+        codes: dict[str, int] = {}
+        rows = []
+        for s in order:
+            vals = [self.cell[(s, p)].value for p in self.property_order]
+            rows.append(None if "unknown" in vals else bytes(codes.setdefault(v, len(codes)) for v in vals))
+        near = _query.near_rows(rows, SIMILAR_MAX_DIFF)
+        return {s: [(j, order[j]) for j, _ in near[i]] for i, s in enumerate(order) if rows[i] is not None}
+
     def similar_spaces(self, sid: str) -> list[tuple[str, list[tuple[str, str]]]]:
         """The spaces most like ``sid``: those whose values of the main properties differ from its
         values in at most ``SIMILAR_MAX_DIFF`` properties, fewest differences first (then in the
@@ -3932,7 +3986,10 @@ class Site:
             return []
         out = []
         siblings = set(self.siblings(sid))  # compared on the family's page already
-        for i, o in enumerate(self.space_order):
+        near = self._near_spaces.get(sid)
+        if near is None:  # not in the spaces list: compare with every listed space
+            near = list(enumerate(self.space_order))
+        for i, o in near:
             if o == sid or o in siblings:
                 continue
             if any(self.cell[(o, p)].value == "unknown" for p in props):
@@ -4336,9 +4393,23 @@ class Site:
         return [s for s in sorted(self.c.slices.values(), key=lambda s: s.id) if pid in s.properties]
 
     def theorems_for_property(self, pid: str) -> list[Theorem]:
-        return [t for t in self.sorted_theorems() if pid in t.properties()]
+        return self._theorems_by_property.get(pid, [])
+
+    @functools.cached_property
+    def _theorems_by_property(self) -> dict[str, list[Theorem]]:
+        out: dict[str, list[Theorem]] = {}
+        for t in self.sorted_theorems():
+            for p in t.properties():
+                out.setdefault(p, []).append(t)
+        return out
 
     def sorted_theorems(self) -> list[Theorem]:
+        """Every theorem: the implications first, then by operator and id (one list, shared:
+        not to be changed)."""
+        return self._sorted_theorems
+
+    @functools.cached_property
+    def _sorted_theorems(self) -> list[Theorem]:
         return sorted(self.c.theorems.values(), key=lambda t: (t.kind != "implication", t.operator or "", t.id))
 
     @functools.cached_property
@@ -5145,9 +5216,29 @@ class Site:
                 specs.append((mod.page, "lean_module.html", functools.partial(dict, module=mod)))
         return specs
 
+    def python_page_specs(self) -> list[tuple[str, str, Any]]:
+        """The pages Jinja renders here: :meth:`page_specs` but those of :meth:`build_native_pages`."""
+        specs = self.page_specs()
+        if self.__dict__.get("_native_lean_proofs") is not None:
+            specs = [s for s in specs if s[1] != "lean_module.html"]
+        return specs
+
+    def build_native_pages(self) -> None:
+        """Render, write and scan the pages the Rust renderer renders (:mod:`.native`)."""
+        if self.__dict__.get("_native_lean_proofs") is None:
+            return
+        assert self._staging is not None, "prepare_output() comes before rendering"
+        for path, scan in native.render_lean_pages(self, self._staging, self._scan_resources).items():
+            if path in self.scans:
+                raise SiteError(f"two pages at {path}")
+            if scan is None:
+                scan = scan_text((self._staging / path).read_text(encoding="utf-8"), self._scan_resources)
+            self.scans[path] = scan
+
     def build_pages(self) -> None:
-        for path, template, args in self.page_specs():
+        for path, template, args in self.python_page_specs():
             self.render(path, template, **args())
+        self.build_native_pages()
 
     def prepare_output(self, scan_resources: bool = False) -> None:
         """Check that the output directory may be replaced, and start a fresh staging directory
@@ -5382,6 +5473,7 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             site.build_pages()
         else:
             parallel.render_pages(site, jobs)
+            site.build_native_pages()
         pages = site.write()
     except BaseException:
         site.discard_output()

@@ -90,7 +90,7 @@ def _init_worker(site: Site | bytes) -> None:
     # The site is read, never freed: keep the collector from walking it again and again.
     gc.freeze()
     ex = site.exclusions
-    _WORKER.update(site=site, specs=site.page_specs(),
+    _WORKER.update(site=site, specs=site.python_page_specs(),
                    base={f.name: list(getattr(ex, f.name)) for f in dataclasses.fields(ex)})
 
 
@@ -126,7 +126,7 @@ def render_pages(site: Site, jobs: int, method: str | None = None) -> None:
     """Render and write every page of ``site`` (as :meth:`.Site.build_pages` does) with ``jobs``
     worker processes, recording each page's scan for the site check in ``site.scans``. Raises
     what the serial build would raise first. ``method`` overrides :func:`start_method`."""
-    specs = site.page_specs()
+    specs = site.python_page_specs()
     seen: set[str] = set()
     stop = len(specs)  # the serial build stops at a second page with the same path
     for i, (path, _, _) in enumerate(specs):

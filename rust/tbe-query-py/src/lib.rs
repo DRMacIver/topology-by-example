@@ -1,6 +1,7 @@
 //! PyO3 Python bindings (`topology_by_example._query`) for `tbe-query-core`.
 
 mod kernels;
+mod site;
 
 use pyo3::exceptions::{PyTimeoutError, PyValueError};
 use pyo3::prelude::*;
@@ -292,6 +293,10 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyEngine>()?;
     m.add_class::<kernels::PyClauseSet>()?;
     m.add_function(wrap_pyfunction!(kernels::scan_html, m)?)?;
+    m.add_class::<kernels::PyLeanHighlighter>()?;
+    m.add_function(wrap_pyfunction!(kernels::near_rows, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::markdown, m)?)?;
+    m.add_function(wrap_pyfunction!(site::render_lean_pages, m)?)?;
     m.add("KB_VERSION", tbe_query_core::KB_VERSION)?;
     Ok(())
 }

@@ -1,0 +1,115 @@
+//! Binding of the native page renderer (`tbe_site`): the Python builder hands over a page type's
+//! data as JSON and a host object that answers what the native code leaves to Python.
+
+use std::path::PathBuf;
+use std::sync::{Arc, Mutex};
+
+use pyo3::prelude::*;
+use tbe_site::{Host, RenderError};
+
+use crate::kernels::{learn_chars, scan_to_py, ScanTuple};
+
+/// The Python host: an object with `markdown`, `highlight`, `lint_tex`, `unescape` and
+/// `unescape_attr`. The first Python error is kept, and raised once rendering stops.
+struct PyHost {
+    obj: Py<PyAny>,
+    /// Python's objects (the Markdown converter above all) are not used by two threads at once:
+    /// the GIL alone would interleave them. Taken before the GIL, which the rendering threads
+    /// take only here (and the calling thread has let go of).
+    lock: Mutex<()>,
+    error: Mutex<Option<PyErr>>,
+}
+
+impl PyHost {
+    fn call<T: for<'a, 'py> FromPyObjectOwned<'py>>(
+        &self,
+        f: impl for<'py> FnOnce(&Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>>,
+    ) -> Result<T, String> {
+        let _serial = self.lock.lock().unwrap_or_else(|e| e.into_inner());
+        Python::attach(|py| {
+            let r = f(self.obj.bind(py)).and_then(|v| v.extract::<T>().map_err(Into::into));
+            r.map_err(|e| {
+                let msg = e.to_string();
+                self.error.lock().unwrap().get_or_insert(e);
+                msg
+            })
+        })
+    }
+}
+
+impl Host for PyHost {
+    fn markdown(&self, text: &str) -> Result<String, String> {
+        self.call(|o| o.call_method1("markdown", (text,)))
+    }
+    fn highlight(
+        &self,
+        code: &str,
+        root: &str,
+        namespace: &str,
+        opens: &[String],
+        self_href: Option<&str>,
+    ) -> Result<String, String> {
+        self.call(|o| {
+            o.call_method1(
+                "highlight",
+                (code, root, namespace, opens.to_vec(), self_href),
+            )
+        })
+    }
+    fn lint_tex(&self, latex: &str, place: &str) -> Result<(), String> {
+        self.call::<Option<bool>>(|o| o.call_method1("lint_tex", (latex, place)))
+            .map(|_| ())
+    }
+    fn lean_doc(
+        &self,
+        text: &str,
+        root: &str,
+        namespace: &str,
+        opens: &[String],
+        top: bool,
+    ) -> Result<String, String> {
+        self.call(|o| o.call_method1("lean_doc", (text, root, namespace, opens.to_vec(), top)))
+    }
+    fn unescape(&self, s: &str, attr: bool) -> Result<String, String> {
+        self.call(|o| o.call_method1(if attr { "unescape_attr" } else { "unescape" }, (s,)))
+    }
+}
+
+/// Render, write and scan every Lean module page; returns `(path, scan)` for each, in the order
+/// of the modules. `site_error` is the build's error class, raised with the native message.
+#[pyfunction]
+pub fn render_lean_pages(
+    py: Python<'_>,
+    data: &str,
+    templates: PathBuf,
+    out: PathBuf,
+    resources: bool,
+    host: Py<PyAny>,
+    site_error: Bound<'_, PyAny>,
+) -> PyResult<Vec<(String, Option<ScanTuple>)>> {
+    let site: tbe_site::lean::LeanSite = py
+        .detach(|| serde_json::from_str(data))
+        .map_err(|e| pyo3::exceptions::PyValueError::new_err(format!("Lean page data: {e}")))?;
+    let table = std::sync::RwLock::new(tbe_kernels::leanhl::CharTable::default());
+    let chars: String = tbe_site::lean::non_ascii_chars(&site).into_iter().collect();
+    learn_chars(py, &table, [chars.as_str()])?;
+    let chars = table.into_inner().unwrap();
+    let host = Arc::new(PyHost {
+        obj: host,
+        lock: Mutex::new(()),
+        error: Mutex::new(None),
+    });
+    let h: Arc<dyn Host> = host.clone();
+    let result = py.detach(|| tbe_site::lean::render(site, &templates, &out, resources, chars, h));
+    if let Some(e) = host.error.lock().unwrap().take() {
+        return Err(e);
+    }
+    match result {
+        Ok(written) => written
+            .into_iter()
+            .map(|w| Ok((w.path, w.scan.map(|s| scan_to_py(py, s)).transpose()?)))
+            .collect(),
+        Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
+        Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+    }
+}

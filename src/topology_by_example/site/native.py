@@ -1,0 +1,148 @@
+"""The pages the Rust renderer (``rust/tbe-site``, through ``_query``) renders for the builder.
+
+The Rust renderer renders the same templates with MiniJinja, byte for byte as Jinja renders them
+here, in parallel threads, and writes and scans each page for the site check as it goes. This
+module hands it the data the templates read (as JSON) and a host object that answers what the
+native code leaves to Python: Markdown outside its subset, code the fast highlighter leaves to
+Pygments, the TeX lint and unusual character references. ``tests/test_site_data.py`` compares the
+pages with the ones Jinja renders.
+
+Only the Lean library's module pages are rendered natively so far.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from html import unescape
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+from markupsafe import Markup
+
+from .. import _query
+from .check import PageScan, _UNESCAPE_ATTR, native_page
+from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS, fragment
+from .render import SiteError, lint_tex
+
+if TYPE_CHECKING:
+    from .build import Site
+
+#: the templates directory
+TEMPLATES = Path(__file__).parent / "templates"
+#: the root of the site, in fragments Python renders for the native renderer
+ROOT_SENTINEL = "\x01"
+
+
+def _text(x: Any) -> dict[str, str]:
+    return {"h": str(x)} if isinstance(x, Markup) else {"s": x}
+
+
+class _Host:
+    """What the native renderer asks of Python (see the ``Host`` trait of ``tbe-site``)."""
+
+    def __init__(self, site: Site) -> None:
+        self.site = site
+
+    def markdown(self, text: str) -> str:
+        md = self.site.renderer._md_plain
+        md.reset()
+        return md.convert(text)
+
+    def highlight(self, code: str, root: str, namespace: str, opens: list[str], self_href: str | None) -> str:
+        from .lean_pages import highlight
+
+        return str(highlight(code, self.site.lean_resolver(root), namespace, tuple(opens), self_href))
+
+    def lean_doc(self, text: str, root: str, namespace: str, opens: list[str], top: bool) -> str:
+        return str(self.site.lean_doc(text, root, namespace, tuple(opens), top=top))
+
+    @staticmethod
+    def lint_tex(latex: str, where: str) -> None:
+        lint_tex(latex, where)
+
+    @staticmethod
+    def unescape(s: str) -> str:
+        return unescape(s)
+
+    @staticmethod
+    def unescape_attr(s: str) -> str:
+        return _UNESCAPE_ATTR(s)
+
+
+def lean_proofs(site: Site) -> list[list[str | None]]:
+    """Each module's declarations' proofs, before :meth:`.Module.release_proofs` drops them."""
+    return [[d.proof for d in m.decls] for m in site.lean_modules]
+
+
+def lean_data(site: Site, proofs: list[list[str | None]]) -> str:
+    """What the Lean module pages read, as JSON (see ``tbe_site::lean::LeanSite``)."""
+    from .build import _KIND_WORD, _is_url, mathjax_config
+
+    cfg = site.config
+    src, integrity = cfg.mathjax
+    vendored = not _is_url(src)
+    decls = {name: m.page + "#" + fragment(d.anchor) for name, (m, d) in site.lean_decl.items()}
+    mathlib = {}
+    for name, hit in site.mathlib_decls.items():
+        url = site.mathlib_module_url(hit.module)
+        if url:
+            mathlib[name] = url
+    modules = []
+    for m, mproofs in zip(site.lean_modules, proofs, strict=True):
+        index = {id(d): k for k, d in enumerate(m.decls)}
+        out_decls = []
+        for d, proof in zip(m.decls, mproofs, strict=True):
+            out_decls.append({
+                "kind": d.kind, "name": d.name, "anchor": d.anchor, "line": d.line,
+                "namespace": d.namespace, "opens": list(d.opens), "doc": d.doc,
+                "statement": d.statement, "proof": proof, "label": d.label,
+                "heading": None if d.subject is None else str(site.decl_heading(m, d, ROOT_SENTINEL)),
+            })
+        modules.append({
+            "name": m.name, "path": m.path, "page": m.page, "raw_page": m.raw_page, "title": m.title,
+            "compact": m.compact, "certificate_mode": m.certificate_mode,
+            "endpoint_names": sorted(x for x in m.endpoint_names if x is not None),
+            "endpoint_anchors": sorted(m.endpoint_anchors),
+            "imports": list(m.imports),
+            "items": [{"kind": i.kind, "text": i.text, "namespace": i.namespace, "opens": list(i.opens),
+                       "decl": None if i.decl is None else index[id(i.decl)]} for i in m.items],
+            "decls": out_decls,
+        })
+    source_rel = {}
+    if not cfg.source_base_url:
+        for m in site.lean_modules:
+            source_rel[m.path] = Path(os.path.relpath(site.repo_root / m.path, site.out)).as_posix()
+    data = {
+        "title": cfg.title,
+        "source_base_url": cfg.source_base_url or None,
+        "source_rel": source_rel,
+        "drafts": bool(site.drafts),
+        "nav_groups": [[heading, [{"path": x["path"], "label": _text(x["label"]), "section": x["section"],
+                                   "count": x["count"], "children": [[h, _text(n)] for h, n in x["children"]]}
+                                  for x in items]] for heading, items in site.nav_groups],
+        "mathjax": {"config_script": mathjax_config(vendored), "src": src, "vendored": vendored,
+                    "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
+        "kind_word": _KIND_WORD,
+        "mathlib_repo": site.mathlib_repo,
+        "mathlib_commit": site.src.mathlib_snapshot.get("commit") or None,
+        "module_pages": {name: m.page for name, m in site.lean_module.items()},
+        "word_kws": sorted(_FAST_WORD_KWS), "err_kws": sorted(_FAST_ERR_KWS), "ops": list(FAST_OPS),
+        "decls": decls, "mathlib_decls": mathlib,
+        "uses": [[[page, anchor], [[_text(label), href] for label, href in uses]]
+                 for (page, anchor), uses in site.decl_uses.items()],
+        "title_plain": {m.title: site.lean_doc_plain(m.title) for m in site.lean_modules},
+        "modules": modules,
+    }
+    return json.dumps(data, ensure_ascii=False)
+
+
+def render_lean_pages(site: Site, out: Path, resources: bool) -> dict[str, PageScan | None]:
+    """Render, write (below ``out``) and scan every Lean module page; the scan of each page, or
+    None where the native scanner leaves it to ``html.parser`` (the check reads it back)."""
+    proofs = site.__dict__.get("_native_lean_proofs")
+    if proofs is None:
+        raise SiteError("the Lean modules' proofs were released before the native renderer had them")
+    data = lean_data(site, proofs)
+    written = _query.render_lean_pages(data, TEMPLATES, out, resources, _Host(site), SiteError)
+    return {path: None if scan is None else PageScan.of(native_page(scan)) for path, scan in written}

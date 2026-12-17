@@ -198,8 +198,11 @@ class _NativePage:
 def _native_parse(text: str, resources: bool) -> _NativePage | None:
     """The scan of the Rust scanner, or None if it leaves the page to ``html.parser``."""
     r = _query.scan_html(text, resources, unescape, _UNESCAPE_ATTR)
-    if r is None:
-        return None
+    return None if r is None else native_page(r)
+
+
+def native_page(r: tuple) -> _NativePage:
+    """A page from the tuple of the Rust scanner (``_query.scan_html``, or the native renderer)."""
     ids, links, problems, landmarks, joined, res = r
     p = _NativePage()
     p.ids = set(ids)

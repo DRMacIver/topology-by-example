@@ -63,6 +63,23 @@ def test_native_scan_matches_html_parser(built):
 
 
 @pytest.mark.integration
+def test_native_pages_match_python(built, monkeypatch):
+    """Pages the build rendered with its Rust kernels are byte for byte the pages the Python
+    reference implementations render (a sample of every kind of page, and of the Lean pages)."""
+    from topology_by_example.site import render
+
+    site = built.site
+    monkeypatch.setattr(site_build, "NATIVE_HIGHLIGHT", False)
+    monkeypatch.setattr(render, "NATIVE_MARKDOWN", False)
+    monkeypatch.setattr(site.renderer, "_inline_cache", {}, raising=False)
+    specs = site.page_specs()
+    sample = specs[::40] + [s for s in specs if s[1] == "lean_module.html"][::25]
+    assert len(sample) > 400
+    for path, template, args in sample:
+        assert (built.out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
+
+
+@pytest.mark.integration
 def test_links_resolve(built):
     # The builder checked every page of this output (it fails on any problem).
     assert built.checked_pages == sum(1 for _ in built.out.rglob("*.html")) > 1000
