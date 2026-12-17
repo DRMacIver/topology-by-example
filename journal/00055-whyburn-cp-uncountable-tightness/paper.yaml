@@ -1,0 +1,62 @@
+id: TBE-J-00055
+slug: whyburn-cp-uncountable-tightness
+title: "A Whyburn Function Space $C_p(X)$ of Uncountable Tightness"
+short_title: "Whyburn $C_p(X)$ of uncountable tightness"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the proof and Lean 4 formalisation"
+open_problems:
+  - TBE-OP-0639
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0639.disproof
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0639.whyburn
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0639.not_countablyTight
+abstract: >-
+  We construct in $\mathsf{ZFC}$ a Tychonoff space $X$ whose pointwise function
+  space $C_p(X)$ is a Whyburn (AP) space yet fails to have countable tightness.
+  This answers in the negative Question 4.4 of Bella and Yaschenko (1999),
+  reprinted as Open Problem 4.2.1 in Volume 2 of Tkachuk's $C_p$-theory problem
+  book (2014). The space $X$ is built from a bounding scale
+  $\{h_\alpha : \alpha < \mathfrak{b}\}$ of strictly increasing functions
+  $\mathbb{N} \to \mathbb{N}$: it consists of a countable grid
+  $\mathbb{N} \times \mathbb{N}$ of isolated cells, a limit point $t(n)$ for
+  each column, and an ordinal spine of levels $\ell(\alpha)$ for
+  $\alpha < \mathfrak{b}$, with the coarsest topology making each cell, each
+  column with its limit, and each initial segment of levels together with the
+  cells on or below its graph clopen. The levels witness that $X$ is not
+  Lindelöf, so $C_p(X)$ has uncountable tightness by the Arhangel'skii–Pytkeev
+  theorem. To establish the Whyburn property for $C_p(X)$, we approximate any
+  function $z \in \overline{A} \setminus A$ by a countable union of closed
+  subsets $B_k \subseteq A$ that control $z$ on growing finite parts of the grid
+  and its column limits while covering all $k$-tuples of levels. Unboundedness
+  of the scale forces any open neighbourhood of a tail of levels to capture
+  almost all column limits in its closure, allowing us to thin families of
+  approximations onto separated transition intervals so that each stage $B_k$
+  is closed and no extraneous accumulation point survives outside $B$.
+novelty_note: >-
+  This resolves in $\mathsf{ZFC}$ Question 4.4 of A. Bella and I. V. Yaschenko,
+  *On AP and WAP spaces*, Comment. Math. Univ. Carolin. 40 (1999), no. 3,
+  531–536, reprinted as Open Problem 4.2.1 (TBE-OP-0639) in V. V. Tkachuk,
+  *A $C_p$-Theory Problem Book: Special Features of Function Spaces* (Springer,
+  2014, p. 541). The Whyburn property was introduced as the AP property by
+  Pultr and Tozzi (1993) and studied by Simon (1994), Bella and Yaschenko
+  (1999), Pelant, Tkachenko, Tkachuk, and Wilson (2003), and Murtinová (2008).
+  Literature searches through 2026 located no prior published resolution of
+  Question 4.4 of Bella and Yaschenko (1999); we make no priority claim beyond
+  the literature checked and present this self-contained $\mathsf{ZFC}$
+  construction and proof.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00055-v1.0.0.pdf"
