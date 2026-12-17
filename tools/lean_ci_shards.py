@@ -1,67 +1,66 @@
-"""Dynamic 3-wave DAG sharder and artifact packer for parallel cold Lean CI builds.
+"""Dynamic persistent multi-wave DAG sharder and artifact sync for cold Lean CI.
 
-Reads ``lean/lakefile.toml`` and the live ``lean/`` import graph to partition the
-default Lean build into disjointly owned shards across:
+Reads ``lean/lakefile.toml``, the live ``lean/`` import graph, and optional measured
+per-module timings (``tools/lean_ci_timings.json``) to partition the default Lean
+build into ``W`` sequential waves (auto-tuned across 5..7 waves) executed by ``N``
+persistent worker runners (default 19) alongside 1 pipelined Merge+Lint runner
+(20 concurrent jobs total, matching GitHub Actions' public-repo runner limit):
 
-- ``silos``: independent heavy sub-libraries (HSFormal+TauCeti, Vaught+OAI) that
-  run from t=0 in parallel with Waves 0, 1, and 2.
-- ``w0``: Wave 0 (shared high-fanout / critical-path foundation) running from t=0.
-- ``w1``: Wave 1 (mid-level cones) starting as soon as ``w0`` finishes.
-- ``w2``: Wave 2 (remaining non-silo-dependent modules) starting as soon as
-  ``w1`` finishes.
-- ``w0_lint`` / ``w1_lint``: parallel lint-only jobs that lint ``w0`` modules while
-  ``w1`` builds and ``w1`` modules while ``w2`` builds, keeping linting off the
-  critical path of intermediate build waves.
-- ``merge``: small root/leaf aggregators (plus the tiny bridge modules that depend
-  on ``silos``) built in the final Merge job.
+- Persistent workers (``00`` .. ``18``) boot once at ``t=0``, restore the Lean/Mathlib
+  SquashFS cache once, and execute waves ``0 .. W-1`` in order, syncing only newly
+  produced wave artifacts between waves via the GitHub Actions REST API.
+- The Merge job (``Lean (lake build --wfail, lake lint)``) boots in parallel with
+  Wave 0, streams each completed wave as it arrives, lints intermediate waves
+  ``0 .. W-2`` on its own CPUs while workers compile waves ``1 .. W-1``, and after
+  the final wave builds only the tiny root aggregators (~6 modules) before running
+  post-build verification checks in parallel.
+- Final-wave linting is distributed across final-wave workers inversely proportional
+  to each worker's build load, and runs before final-wave upload, so completion of
+  all final-wave artifacts guarantees every build and worker lint passed.
 
-Every buildable module has exactly one canonical upload owner shard, and every
-``TopologyByExample`` module has exactly one canonical lint owner, so archives
-never overwrite each other and every module is linted exactly once.
+Every buildable module has exactly one canonical upload owner, and every
+``TopologyByExample.*`` module has exactly one canonical lint owner.
 
-Stdlib-only (Python 3.11+) so CI planning needs no virtual environment.
+Stdlib-only (Python 3.11+) so CI planning and artifact sync need no virtual env.
 """
 
 from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import heapq
+import io
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+import sys
+import time
 import tomllib
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
 
 IMPORT_RE = re.compile(
     r"^\s*(?:public\s+|meta\s+)*(?:import\s+(?:all\s+)?)([A-Za-z0-9_.]+)",
     re.MULTILINE,
 )
 
-# Root/high-fanin aggregators left for the final Merge job (small own cost,
-# huge transitive cones). Any module importing one of these (or importing a silo)
-# is also placed in Merge to preserve upward closure and eliminate a w2-silo wave.
+# Minimal set of tiny high-fanin root aggregators left for the final Merge job.
 MERGE_SEED_EXACT = frozenset({
     "TopologyByExample",
-    "TopologyByExample.Core",
-    "TopologyByExample.Spaces",
-    "TopologyByExample.Theorems",
-    "TopologyByExample.Operators",
-    "TopologyByExample.Axioms",
-    "TopologyByExample.Forcing",
-    "TopologyByExample.Cardinals",
-    "TopologyByExample.Cardinals.FiniteProfileTables",
     "TopologyByExample.OpenProblems",
     "TopologyByExample.OpenProblems.Solutions",
-    "TopologyByExample.OpenProblems.Links",
-    "TopologyByExample.OpenProblems.Resolved.TheoryEngineBatch",
-    "TopologyByExample.ForbiddenTriples.Generated.Sharpness",
+    "TopologyByExample.OpenProblems.Resolved.MultiCatLayer045",
+    "TopologyByExample.OpenProblems.Resolved.MultiCatLayer023",
     "TopologyByExample.StudyCertificates",
-    "TopologyByExample.StudyCertificates.SmallEfimov",
-    "TopologyByExample.StudyCertificates.CompactExtraProfiles",
-    "TopologyByExample.StudyCertificates.LargeSequentialProfiles",
-    "TopologyByExample.StudyCertificates.SmallTightProfiles",
 })
+
+DEFAULT_TIMINGS_PATH = Path(__file__).resolve().with_name("lean_ci_timings.json")
+EFF_CORES_PER_RUNNER = 3.2
 
 
 def _load_lake_libs(lean_dir: Path) -> tuple[list[dict], list[str]]:
@@ -83,45 +82,38 @@ def _discover_modules(lean_dir: Path) -> tuple[dict[str, Path], set[str]]:
             seen_dirs.add(sd)
             src_dirs.append(sd)
 
-    lean_resolved = lean_dir.resolve()
-    non_root_dirs = [d for d in src_dirs if d != lean_resolved]
     mod_to_path: dict[str, Path] = {}
-
-    for sd in non_root_dirs:
+    for sd in src_dirs:
         if not sd.is_dir():
             continue
         for p in sorted(sd.rglob("*.lean")):
             rel = p.relative_to(sd)
-            if any(part.startswith(".") or part == "Wip" for part in rel.parts):
+            parts = list(rel.with_suffix("").parts)
+            if not parts or parts[0].startswith(".") or "Wip" in parts:
                 continue
-            mod = ".".join(rel.with_suffix("").parts)
-            mod_to_path[mod] = p
+            mod = ".".join(parts)
+            mod_to_path.setdefault(mod, p)
 
-    for p in sorted(lean_resolved.rglob("*.lean")):
-        rel = p.relative_to(lean_resolved)
-        if any(part.startswith(".") or part in ("Textbooks", "Wip") for part in rel.parts):
-            continue
-        if any(p.resolve().is_relative_to(nrd) for nrd in non_root_dirs):
-            continue
-        mod = ".".join(rel.with_suffix("").parts)
-        mod_to_path[mod] = p
-
-    root_globs: set[str] = set()
     default_set = set(default_targets)
+    root_globs: set[str] = set()
     for lib in libs:
         if lib.get("name") not in default_set:
             continue
-        globs = lib.get("globs") or [lib["name"]]
+        globs = lib.get("globs")
+        if not globs:
+            globs = [lib["name"]]
         for g in globs:
             if g.endswith(".+"):
-                prefix = g[:-1]
+                prefix = g[:-2]
+                prefix_dot = prefix + "."
                 for m in mod_to_path:
-                    if m.startswith(prefix):
+                    if m == prefix or m.startswith(prefix_dot):
                         root_globs.add(m)
             elif g.endswith(".*"):
-                prefix = g[:-1]
+                prefix = g[:-2]
+                prefix_dot = prefix + "."
                 for m in mod_to_path:
-                    if m == g[:-2] or m.startswith(prefix):
+                    if m.startswith(prefix_dot) and "." not in m[len(prefix_dot):]:
                         root_globs.add(m)
             else:
                 if g in mod_to_path:
@@ -133,147 +125,147 @@ def _discover_modules(lean_dir: Path) -> tuple[dict[str, Path], set[str]]:
 def _build_graph(
     mod_to_path: dict[str, Path], root_globs: set[str]
 ) -> tuple[set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]]:
-    """Parse imports and restrict to the transitive closure of ``root_globs``."""
+    """Return reachable modules, forward deps, reverse deps, and line counts."""
     raw_deps: dict[str, set[str]] = {}
     lines_map: dict[str, int] = {}
 
-    reachable: set[str] = set()
-    stack = list(root_globs)
-    while stack:
-        m = stack.pop()
-        if m in reachable or m not in mod_to_path:
-            continue
-        reachable.add(m)
-        txt = mod_to_path[m].read_text(encoding="utf-8")
-        lines_map[m] = len(txt.splitlines())
+    for m, p in mod_to_path.items():
+        text = p.read_text(encoding="utf-8", errors="ignore")
+        lines_map[m] = text.count("\n") + 1
         ds: set[str] = set()
-        for match in IMPORT_RE.finditer(txt):
-            t = match.group(1)
-            if t in mod_to_path and t != m:
-                ds.add(t)
-                if t not in reachable:
-                    stack.append(t)
+        for imp in IMPORT_RE.findall(text):
+            if imp in mod_to_path and imp != m:
+                ds.add(imp)
         raw_deps[m] = ds
 
-    rdeps: dict[str, set[str]] = {m: set() for m in reachable}
-    for m, ds in raw_deps.items():
-        for d in ds:
-            rdeps[d].add(m)
+    reachable: set[str] = set()
+    stack = [m for m in root_globs if m in raw_deps]
+    while stack:
+        u = stack.pop()
+        if u in reachable:
+            continue
+        reachable.add(u)
+        for v in raw_deps[u]:
+            if v not in reachable:
+                stack.append(v)
 
-    return reachable, raw_deps, rdeps, lines_map
-
-
-def _estimate_cpu(mod: str, lines: int) -> float:
-    """Calibrated CI CPU-seconds estimate per module (4-CPU ubuntu-latest)."""
-    if mod.startswith(("HSFormal", "TauCeti")):
-        return 0.8 + lines * 0.0105
-    if mod.startswith(("VaughtConjecture", "Palomar", "InfinitaryLogic", "OAI")):
-        return 0.9 + lines * 0.0030
-    if mod.startswith("TopologyByExample.Forcing"):
-        return 0.8 + lines * 0.0038
-    if mod.startswith("TopologyByExample.Cardinals"):
-        return 1.0 + lines * 0.0073
-    if mod.startswith("TopologyByExample.Slices.FiniteT0"):
-        return 2.0 + lines * 0.0048
-    if mod.startswith("TopologyByExample.OpenProblems.FrontierMined"):
-        return 1.2 + lines * 0.0012
-    if mod.startswith("TopologyByExample.OpenProblems.Resolved"):
-        return 0.8 + lines * 0.0061
-    if mod.startswith("TopologyByExample.ForbiddenTriples"):
-        return 1.4 + lines * 0.0012
-    if mod.startswith("TopologyByExample.Theorems.PolishSpaces"):
-        return 1.0 + lines * 0.0105
-    if mod.startswith("TopologyByExample.Theorems.Consolidated"):
-        return 1.0 + lines * 0.0078
-    if mod.startswith("TopologyByExample.Theorems"):
-        return 0.75 + lines * 0.0056
-    if mod.startswith("TopologyByExample.Spaces"):
-        return 1.0 + lines * 0.0050
-    return 0.9 + lines * 0.0042
+    deps = {u: raw_deps[u] & reachable for u in reachable}
+    rdeps: dict[str, set[str]] = {u: set() for u in reachable}
+    for u, ds in deps.items():
+        for v in ds:
+            rdeps[v].add(u)
+    return reachable, deps, rdeps, {u: lines_map[u] for u in reachable}
 
 
-def _topo_order(nodes: set[str], deps: dict[str, set[str]]) -> list[str]:
-    """Return a deterministic topological order (dependencies before dependents)."""
-    indeg = {u: sum(1 for v in deps[u] if v in nodes) for u in nodes}
-    rdeps_local: dict[str, list[str]] = defaultdict(list)
-    for u in nodes:
-        for v in deps[u]:
-            if v in nodes:
-                rdeps_local[v].append(u)
-    heap = [u for u in nodes if indeg[u] == 0]
-    heapq.heapify(heap)
-    order: list[str] = []
-    while heap:
-        u = heapq.heappop(heap)
-        order.append(u)
-        for w in rdeps_local[u]:
-            indeg[w] -= 1
-            if indeg[w] == 0:
-                heapq.heappush(heap, w)
-    return order
+def _load_timings(timings_path: Path | None) -> dict[str, float]:
+    if timings_path is None or not timings_path.is_file():
+        return {}
+    try:
+        data = json.loads(timings_path.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            return {str(k): max(0.2, float(v)) for k, v in data.items()}
+    except Exception:
+        pass
+    return {}
+
+
+def _estimate_cpu(mod: str, lines: int, timings: dict[str, float]) -> float:
+    """Estimated compile time in CI seconds (measured when known, else heuristic)."""
+    if mod in timings:
+        return timings[mod]
+    if "TinyBundle" in mod:
+        return max(2.0, 2.0 + lines * 0.006)
+    return max(0.5, 0.8 + lines * 0.0061)
 
 
 def _closure(
     seeds: set[str], deps: dict[str, set[str]], universe: set[str] | None = None
 ) -> set[str]:
-    res: set[str] = set()
-    st = list(seeds)
+    out: set[str] = set()
+    st = [s for s in seeds if universe is None or s in universe]
     while st:
         u = st.pop()
-        if u in res:
+        if u in out:
             continue
-        if universe is not None and u not in universe:
-            continue
-        res.add(u)
+        out.add(u)
         for v in deps[u]:
-            st.append(v)
-    return res
+            if v not in out and (universe is None or v in universe):
+                st.append(v)
+    return out
+
+
+def _topo_order(nodes: set[str], deps: dict[str, set[str]]) -> list[str]:
+    indeg = {u: sum(1 for v in deps[u] if v in nodes) for u in nodes}
+    rev: dict[str, list[str]] = defaultdict(list)
+    for u in nodes:
+        for v in deps[u]:
+            if v in nodes:
+                rev[v].append(u)
+    q = sorted(u for u, d in indeg.items() if d == 0)
+    heapq.heapify(q)
+    order: list[str] = []
+    while q:
+        u = heapq.heappop(q)
+        order.append(u)
+        for w in rev[u]:
+            indeg[w] -= 1
+            if indeg[w] == 0:
+                heapq.heappush(q, w)
+    if len(order) != len(nodes):
+        raise ValueError("Cycle detected in Lean module import graph")
+    return order
 
 
 def _sim_4cpu(
     nodes: set[str], deps: dict[str, set[str]], cpu: dict[str, float]
 ) -> tuple[float, float, float]:
-    """Simulate exact 4-CPU critical-path list scheduling on ``nodes``.
-
-    Returns ``(total_cpu, critical_path, est_wall_4cpu)``.
-    """
+    """Simulate 4-core list scheduling on ``nodes`` -> ``(total_cpu, cp, wall)``."""
     if not nodes:
         return 0.0, 0.0, 0.0
-    tot = sum(cpu[m] for m in nodes)
-    rdeps_l: dict[str, list[str]] = defaultdict(list)
-    indeg: dict[str, int] = {m: 0 for m in nodes}
+    indeg: dict[str, int] = {}
+    children: dict[str, list[str]] = defaultdict(list)
     for u in nodes:
+        d = 0
         for v in deps[u]:
             if v in nodes:
-                rdeps_l[v].append(u)
-                indeg[u] += 1
-    outdeg = {u: len(rdeps_l[u]) for u in nodes}
+                d += 1
+                children[v].append(u)
+        indeg[u] = d
+
+    order = _topo_order(nodes, deps)
     rcp: dict[str, float] = {}
-    q = [u for u in nodes if outdeg[u] == 0]
-    while q:
-        u = q.pop()
-        rcp[u] = cpu[u] + max((rcp[w] for w in rdeps_l[u]), default=0.0)
-        for v in deps[u]:
-            if v in nodes:
-                outdeg[v] -= 1
-                if outdeg[v] == 0:
-                    q.append(v)
-    mcp = max(rcp.values())
-    ready = [(-rcp[u], u) for u in nodes if indeg[u] == 0]
+    for u in reversed(order):
+        rcp[u] = cpu[u] + max((rcp[w] for w in children[u]), default=0.0)
+
+    ready: list[tuple[float, str]] = [(-rcp[u], u) for u in nodes if indeg[u] == 0]
     heapq.heapify(ready)
     running: list[tuple[float, str]] = []
-    now = 0.0
+    t = 0.0
+    max_t = 0.0
     while ready or running:
-        while len(running) < 4 and ready:
+        while ready and len(running) < 4:
             _, u = heapq.heappop(ready)
-            heapq.heappush(running, (now + cpu[u], u))
-        if running:
-            now, u = heapq.heappop(running)
-            for w in rdeps_l[u]:
+            fin = t + cpu[u]
+            heapq.heappush(running, (fin, u))
+            if fin > max_t:
+                max_t = fin
+        if not running:
+            break
+        t, u = heapq.heappop(running)
+        done_now = [u]
+        while running and running[0][0] <= t + 1e-9:
+            _, u2 = heapq.heappop(running)
+            done_now.append(u2)
+        for du in done_now:
+            for w in children[du]:
                 indeg[w] -= 1
                 if indeg[w] == 0:
                     heapq.heappush(ready, (-rcp[w], w))
-    return tot, mcp, now
+
+    tot = sum(cpu[u] for u in nodes)
+    mcp = max(rcp.values(), default=0.0)
+    wall = max(mcp, tot / EFF_CORES_PER_RUNNER, max_t)
+    return tot, mcp, wall
 
 
 def _cone_cpu_in(
@@ -301,14 +293,10 @@ def _pack_wave_balanced(
     rdeps: dict[str, set[str]],
     cpu: dict[str, float],
     *,
-    alpha: float = 5.0,
-    refine_steps: int = 20,
+    alpha: float = 14.0,
+    refine_steps: int = 24,
 ) -> tuple[list[tuple[list[str], set[str]]], float]:
-    """Pack ``wave_set`` into ``<= k`` balanced, overlap-aware shards.
-
-    Uses farthest-point seeding, overlap-biased assignment against a soft target
-    cap, and local-search sink moves minimizing simulated 4-CPU wall time.
-    """
+    """Pack ``wave_set`` into ``<= k`` balanced, overlap-aware shards."""
     if not wave_set or k <= 0:
         return [], 0.0
 
@@ -317,9 +305,9 @@ def _pack_wave_balanced(
     ccpu = {u: sum(cpu[x] for x in cones[u]) for u in sinks}
     uniq_cpu = sum(cpu[x] for x in wave_set)
     num_shards = min(k, len(sinks))
-    target = (uniq_cpu / num_shards) * 1.12
+    target = (uniq_cpu / num_shards) * 1.15
 
-    # 1. Farthest-point seeding: pick sinks with largest marginal new CPU.
+    # 1. Overlap-penalized farthest-point seeding.
     seeds: list[str] = []
     covered: set[str] = set()
     remaining = sorted(sinks, key=lambda u: (-ccpu[u], u))
@@ -327,11 +315,14 @@ def _pack_wave_balanced(
         if i == 0:
             best_u = remaining[0]
         else:
-            cands = remaining[:80]
-            best_u = max(
-                cands,
-                key=lambda u: (sum(cpu[x] for x in (cones[u] - covered)), u),
-            )
+            cands = remaining[:100]
+
+            def _seed_key(u: str) -> tuple[float, float, str]:
+                marg = sum(cpu[x] for x in (cones[u] - covered))
+                ov = ccpu[u] - marg
+                return (marg - 1.5 * ov, marg, u)
+
+            best_u = max(cands, key=_seed_key)
         seeds.append(best_u)
         covered |= cones[best_u]
         remaining.remove(best_u)
@@ -350,7 +341,7 @@ def _pack_wave_balanced(
             add_cpu = sum(cpu[x] for x in added)
             new_cpu = shard_cpu[i] + add_cpu
             over = max(0.0, new_cpu - target)
-            sc = over * 6.0 + new_cpu * 0.4 + add_cpu * alpha
+            sc = over * 8.0 + new_cpu * 0.35 + add_cpu * alpha
             if sc < best_sc:
                 best_sc = sc
                 best_i = i
@@ -358,14 +349,14 @@ def _pack_wave_balanced(
         shard_nodes[best_i] |= cu
         shard_cpu[best_i] = sum(cpu[x] for x in shard_nodes[best_i])
 
-    # 3. Local-search refinement minimizing actual simulated 4-CPU wall time.
+    # 3. Local-search refinement minimizing simulated runner wall time.
     times = [_sim_4cpu(shard_nodes[i], deps, cpu)[2] for i in range(num_shards)]
     for _ in range(refine_steps):
         hi = max(range(num_shards), key=lambda i: times[i])
         if len(shard_sinks[hi]) <= 1:
             break
         cur_max = times[hi]
-        cands = sorted(range(num_shards), key=lambda j: times[j])[:6]
+        cands = sorted(range(num_shards), key=lambda j: times[j])[:7]
         best_move = None
         for u in list(shard_sinks[hi]):
             nhc: set[str] = set()
@@ -375,7 +366,7 @@ def _pack_wave_balanced(
             if len(nhc) == len(shard_nodes[hi]):
                 continue
             nht = _sim_4cpu(nhc, deps, cpu)[2]
-            if nht >= cur_max - 1.0:
+            if nht >= cur_max - 0.5:
                 continue
             for j in cands:
                 if j == hi:
@@ -383,7 +374,7 @@ def _pack_wave_balanced(
                 njc = shard_nodes[j] | cones[u]
                 njt = _sim_4cpu(njc, deps, cpu)[2]
                 new_pair = max(nht, njt)
-                if new_pair < cur_max - 1.0 and (
+                if new_pair < cur_max - 0.5 and (
                     best_move is None or new_pair < best_move[0]
                 ):
                     best_move = (new_pair, u, j, nhc, nht, njc, njt)
@@ -411,8 +402,6 @@ def _assign_disjoint_owners(
     shards: list[dict],
     already_owned: set[str],
     cpu: dict[str, float],
-    *,
-    assign_lint: bool = True,
 ) -> set[str]:
     """Assign each newly built module in ``shards`` to one canonical upload owner."""
     owned = set(already_owned)
@@ -439,93 +428,111 @@ def _assign_disjoint_owners(
         ups = sorted(shard_uploads[s["id"]])
         s["upload_modules"] = ups
         s["upload_count"] = len(ups)
-        if assign_lint:
-            s["lint_modules"] = [m for m in ups if m.startswith("TopologyByExample.")]
-        else:
-            s["lint_modules"] = []
-        s["lint_count"] = len(s["lint_modules"])
+        s["lint_modules"] = []
+        s["lint_count"] = 0
 
     return owned
 
 
-def _split_lint_shards(
-    wave_prefix: str,
-    mods: list[str],
-    count: int,
-    cpu: dict[str, float],
-) -> list[dict]:
-    """Partition ``TopologyByExample.*`` modules across ``count`` balanced lint-only jobs."""
+def _assign_final_wave_lint(shards: list[dict], cpu: dict[str, float]) -> None:
+    """Assign final-wave ``TopologyByExample.*`` lints inversely to build wall time."""
+    if not shards:
+        return
     tbe_mods = sorted(
-        (m for m in mods if m.startswith("TopologyByExample.")),
+        (
+            m
+            for s in shards
+            for m in s["upload_modules"]
+            if m.startswith("TopologyByExample.")
+        ),
         key=lambda m: (-cpu[m], m),
     )
-    if not tbe_mods or count <= 0:
-        return []
-    k = min(count, len(tbe_mods))
-    buckets: list[list[str]] = [[] for _ in range(k)]
-    loads: list[float] = [0.0] * k
+    if not tbe_mods:
+        return
+    # Note: a worker can lint any module in the final wave only if that module is
+    # ALREADY present in its local .lake/build (which means it built it!).
+    # So each module m must be linted by one of the shards that built m (i.e. m in _nodes).
+    builders: dict[str, list[dict]] = defaultdict(list)
+    for s in shards:
+        for m in s["_nodes"]:
+            if m.startswith("TopologyByExample."):
+                builders[m].append(s)
+
+    # Estimate total wall = est_wall_s + lint_time (~0.15s per module).
+    load: dict[str, float] = {s["id"]: float(s["est_wall_s"]) for s in shards}
+    lint_map: dict[str, list[str]] = {s["id"]: [] for s in shards}
     for m in tbe_mods:
-        i = min(range(k), key=lambda idx: (loads[idx], idx))
-        buckets[i].append(m)
-        loads[i] += cpu[m]
-    out: list[dict] = []
-    for i, b in enumerate(buckets):
-        if b:
-            b.sort()
-            out.append({
-                "id": f"{wave_prefix}-lint-{i:02d}",
-                "wave": f"{wave_prefix}_lint",
-                "lint_modules": b,
-                "lint_count": len(b),
-                "est_cpu_s": round(loads[i], 1),
-            })
-    return out
+        cands = builders.get(m) or shards
+        chosen = min(cands, key=lambda s: (load[s["id"]], s["id"]))
+        lint_map[chosen["id"]].append(m)
+        load[chosen["id"]] += max(0.08, min(0.6, cpu[m] * 0.04))
+
+    for s in shards:
+        lm = sorted(lint_map[s["id"]])
+        s["lint_modules"] = lm
+        s["lint_count"] = len(lm)
+
+
+def _peel_waves(
+    main_pool: set[str],
+    workers: int,
+    wave_specs: list[tuple[float, float]],
+    deps: dict[str, set[str]],
+    rdeps: dict[str, set[str]],
+    cpu: dict[str, float],
+    *,
+    alpha: float = 14.0,
+    refine_steps: int = 16,
+) -> tuple[list[tuple[set[str], list[tuple[list[str], set[str]]], float]], float]:
+    """Peel downward-closed waves from ``main_pool`` and pack each onto ``workers``."""
+    rem = set(main_pool)
+    results: list[tuple[set[str], list[tuple[list[str], set[str]]], float]] = []
+    total_build = 0.0
+
+    for h_k, c_k in wave_specs:
+        if not rem:
+            break
+        order = _topo_order(rem, deps)
+        fcp: dict[str, float] = {}
+        for u in order:
+            fcp[u] = cpu[u] + max((fcp[v] for v in deps[u] if v in rem), default=0.0)
+        _, cone_c = _cone_cpu_in(rem, order, deps, cpu)
+        wk = {u for u in rem if fcp[u] <= h_k and cone_c[u] <= c_k}
+        if not wk:
+            wk = {u for u in rem if not (deps[u] & rem)}
+        packed, wall = _pack_wave_balanced(
+            wk, workers, deps, rdeps, cpu, alpha=alpha, refine_steps=refine_steps
+        )
+        results.append((wk, packed, wall))
+        total_build += wall
+        rem -= wk
+
+    if rem:
+        packed, wall = _pack_wave_balanced(
+            rem, workers, deps, rdeps, cpu, alpha=alpha, refine_steps=refine_steps + 6
+        )
+        results.append((rem, packed, wall))
+        total_build += wall
+
+    sync_cost = max(0, len(results) - 1) * 9.0
+    return results, total_build + sync_cost
 
 
 def compute_plan(
     lean_dir: Path,
     *,
-    w0_shards: int = 18,
-    w1_shards: int = 17,
-    w2_shards: int = 18,
-    w0_lint_shards: int = 1,
-    w1_lint_shards: int = 1,
+    workers: int = 19,
+    max_waves: int = 7,
+    timings_path: Path | None = DEFAULT_TIMINGS_PATH,
 ) -> dict:
-    """Compute a complete, verified 3-wave shard plan for ``lean_dir``."""
+    """Compute a complete, verified persistent multi-wave shard plan."""
     mod_to_path, root_globs = _discover_modules(lean_dir)
     all_mods, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs)
-    cpu = {m: _estimate_cpu(m, lines_map[m]) for m in all_mods}
+    timings = _load_timings(timings_path)
+    cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
 
-    # 1. Silos (independent heavy sub-libraries running from t=0).
-    hs_mods = _closure(
-        {m for m in all_mods if m.startswith(("HSFormal", "TauCeti"))}, deps
-    )
-    vaught_mods = _closure(
-        {
-            m
-            for m in all_mods
-            if m.startswith(("VaughtConjecture", "Palomar", "InfinitaryLogic", "OAI"))
-        },
-        deps,
-    )
-    silo_specs = [
-        ("silo-hs", hs_mods),
-        ("silo-vaught", vaught_mods),
-    ]
-    silo_all = hs_mods | vaught_mods
-
-    # 2. Merge set: root/leaf aggregators + any module that depends on silos
-    #    (only 4 tiny External* bridge files), plus upward closure.
-    merge_seeds = {
-        m
-        for m in all_mods
-        if m in MERGE_SEED_EXACT
-        or m.startswith("TopologyByExample.StudyCertificates.")
-    }
-    for m in all_mods - silo_all:
-        if deps[m] & silo_all:
-            merge_seeds.add(m)
-
+    # 1. Minimal merge set: tiny root/leaf aggregators + upward closure.
+    merge_seeds = {m for m in all_mods if m in MERGE_SEED_EXACT}
     merge_set: set[str] = set()
     st = list(merge_seeds)
     while st:
@@ -534,182 +541,208 @@ def compute_plan(
             continue
         merge_set.add(u)
         for w in rdeps[u]:
-            if w not in silo_all:
-                st.append(w)
+            st.append(w)
 
-    main_pool = all_mods - silo_all - merge_set
+    main_pool = all_mods - merge_set
+    if not main_pool:
+        # Degenerate tiny test graph where every module is a merge seed.
+        main_pool = set(all_mods)
+        merge_set = set()
 
-    # 3. Compute fcp, rcp, descendants, and cone CPU on main_pool.
     order = _topo_order(main_pool, deps)
     fcp: dict[str, float] = {}
     for u in order:
         fcp[u] = cpu[u] + max((fcp[v] for v in deps[u] if v in main_pool), default=0.0)
-    rcp: dict[str, float] = {}
-    desc: dict[str, set[str]] = {}
-    for u in reversed(order):
-        rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in main_pool), default=0.0)
-        d: set[str] = set()
-        for w in rdeps[u]:
-            if w in main_pool:
-                d.add(w)
-                d |= desc[w]
-        desc[u] = d
-
-    _, c0_cpu = _cone_cpu_in(main_pool, order, deps, cpu)
     max_cp = max(fcp.values(), default=0.0)
 
-    # 4. Auto-tune 3-wave (W0, W1, W2) slicing on a compact candidate grid.
-    #    For tiny synthetic graphs, place everything in W0 cleanly.
+    # 2. Auto-tune persistent wave slicing.
     if len(main_pool) <= 30 or max_cp <= 20.0:
-        w0_set = set(main_pool)
-        w1_set: set[str] = set()
-        w2_set: set[str] = set()
-        w0_packed, w0_wall = _pack_wave_balanced(w0_set, w0_shards, deps, rdeps, cpu, refine_steps=5)
-        w1_packed, w1_wall = [], 0.0
-        w2_packed, w2_wall = [], 0.0
-        chosen_params = {"mode": "small"}
+        packed0, wall0 = _pack_wave_balanced(
+            main_pool, workers, deps, rdeps, cpu, refine_steps=5
+        )
+        wave_results = [(set(main_pool), packed0, wall0)]
+        chosen_params: dict = {"mode": "small", "num_waves": 1}
     else:
-        f0 = max_cp * 0.36
-        f1 = max_cp * 0.68
-        r0 = max_cp * 0.56
-        r1 = max_cp * 0.32
-        grid = [
-            (260.0, 60, 320.0, 8),
-            (300.0, 60, 380.0, 6),
-            (340.0, 50, 420.0, 6),
-            (280.0, 80, 360.0, 12),
-            (360.0, 40, 440.0, 4),
+        # Scale candidate wave heights proportionally to max_cp (reference ~360s).
+        s = max(0.4, max_cp / 360.0)
+        candidates: list[tuple[str, list[tuple[float, float]], float]] = [
+            (
+                "5W-balanced",
+                [(26 * s, 68 * s), (60 * s, 170 * s), (86 * s, 255 * s), (116 * s, 370 * s)],
+                14.0,
+            ),
+            (
+                "6W-balanced",
+                [
+                    (22 * s, 55 * s),
+                    (50 * s, 140 * s),
+                    (66 * s, 185 * s),
+                    (82 * s, 235 * s),
+                    (104 * s, 315 * s),
+                ],
+                14.0,
+            ),
+            (
+                "6W-shallow",
+                [
+                    (19 * s, 46 * s),
+                    (46 * s, 125 * s),
+                    (64 * s, 180 * s),
+                    (82 * s, 240 * s),
+                    (106 * s, 330 * s),
+                ],
+                16.0,
+            ),
+            (
+                "6W-wide",
+                [
+                    (25 * s, 65 * s),
+                    (54 * s, 150 * s),
+                    (72 * s, 205 * s),
+                    (90 * s, 265 * s),
+                    (112 * s, 350 * s),
+                ],
+                14.0,
+            ),
+            (
+                "7W-balanced",
+                [
+                    (17 * s, 40 * s),
+                    (39 * s, 102 * s),
+                    (55 * s, 152 * s),
+                    (69 * s, 198 * s),
+                    (84 * s, 250 * s),
+                    (104 * s, 325 * s),
+                ],
+                15.0,
+            ),
         ]
-        best_total = float("inf")
-        best_cfg = None
-        for c0, d0, c1, d1 in grid:
-            w0_cand = _closure(
-                {
-                    u
-                    for u in main_pool
-                    if fcp[u] <= f0
-                    and ((c0_cpu[u] <= c0 and len(desc[u]) >= d0) or rcp[u] >= r0)
-                },
-                deps,
+        # Filter candidates that fit within max_waves.
+        candidates = [c for c in candidates if len(c[1]) + 1 <= max_waves]
+        best_score = float("inf")
+        best_res = None
+        best_name = ""
+        for cname, specs, alpha in candidates:
+            res, score = _peel_waves(
                 main_pool,
-            )
-            rem1 = main_pool - w0_cand
-            _, c1_cpu = _cone_cpu_in(rem1, order, deps, cpu)
-            w1_cand = _closure(
-                {
-                    u
-                    for u in rem1
-                    if fcp[u] <= f1
-                    and ((c1_cpu[u] <= c1 and len(desc[u]) >= d1) or rcp[u] >= r1)
-                },
+                workers,
+                specs,
                 deps,
-                rem1,
+                rdeps,
+                cpu,
+                alpha=alpha,
+                refine_steps=8,
             )
-            w2_cand = rem1 - w1_cand
-            p0, t0 = _pack_wave_balanced(w0_cand, w0_shards, deps, rdeps, cpu, refine_steps=15)
-            p1, t1 = _pack_wave_balanced(w1_cand, w1_shards, deps, rdeps, cpu, refine_steps=15)
-            p2, t2 = _pack_wave_balanced(w2_cand, w2_shards, deps, rdeps, cpu, refine_steps=15)
-            score = (t0 + 36.0) + (t1 + 44.0) + (t2 + 44.0)
-            if score < best_total:
-                best_total = score
-                best_cfg = (
-                    {"c0": c0, "d0": d0, "c1": c1, "d1": d1},
-                    w0_cand,
-                    w1_cand,
-                    w2_cand,
-                    p0,
-                    t0,
-                    p1,
-                    t1,
-                    p2,
-                    t2,
-                )
-        assert best_cfg is not None
-        chosen_params, w0_set, w1_set, w2_set, w0_packed, w0_wall, w1_packed, w1_wall, w2_packed, w2_wall = best_cfg
+            if score < best_score:
+                best_score = score
+                best_res = res
+                best_name = cname
+        assert best_res is not None
+        # Final polish pass on the winning wave partition with extra refinement steps.
+        wave_results = []
+        for wk, _, _ in best_res:
+            pk, wl = _pack_wave_balanced(
+                wk, workers, deps, rdeps, cpu, alpha=14.0, refine_steps=24
+            )
+            wave_results.append((wk, pk, wl))
+        chosen_params = {
+            "mode": best_name,
+            "num_waves": len(wave_results),
+            "max_cp_s": round(max_cp, 1),
+            "est_waves_plus_sync_s": round(best_score, 1),
+        }
 
-    def _mk_shard(sid: str, wave: str, targets: list[str], nodes: set[str]) -> dict:
-        tot, mcp, w4 = _sim_4cpu(nodes, deps, cpu)
+    num_waves = len(wave_results)
+    worker_ids = [f"{i:02d}" for i in range(workers)]
+
+    def _mk_shard(sid: str, wave_idx: int, worker_id: str, targets: list[str], nodes: set[str]) -> dict:
+        tot, mcp, wall = _sim_4cpu(nodes, deps, cpu)
         return {
             "id": sid,
-            "wave": wave,
+            "wave": f"w{wave_idx}",
+            "wave_index": wave_idx,
+            "worker": worker_id,
             "targets": targets,
             "build_count": len(nodes),
             "est_cpu_s": round(tot, 1),
             "est_cp_s": round(mcp, 1),
-            "est_wall_s": round(w4, 1),
+            "est_wall_s": round(wall, 1),
             "_nodes": nodes,
         }
 
-    silo_records: list[dict] = []
-    for sid, smods in silo_specs:
-        if not smods:
-            continue
-        sinks = sorted(m for m in smods if not (rdeps[m] & smods))
-        silo_records.append(_mk_shard(sid, "silos", sinks, set(smods)))
-
-    w0_records = [
-        _mk_shard(f"w0-{i:02d}", "w0", targs, nodes)
-        for i, (targs, nodes) in enumerate(w0_packed)
-    ]
-    w1_records = [
-        _mk_shard(f"w1-{i:02d}", "w1", targs, nodes)
-        for i, (targs, nodes) in enumerate(w1_packed)
-    ]
-    w2_records = [
-        _mk_shard(f"w2-{i:02d}", "w2", targs, nodes)
-        for i, (targs, nodes) in enumerate(w2_packed)
-    ]
-
-    # Assign disjoint upload ownership in wave order.
-    # Intermediate waves (w0, w1) defer linting to parallel w0_lint/w1_lint jobs.
     owned: set[str] = set()
-    owned = _assign_disjoint_owners(silo_records, owned, cpu, assign_lint=True)
-    owned = _assign_disjoint_owners(w0_records, owned, cpu, assign_lint=False)
-    owned = _assign_disjoint_owners(w1_records, owned, cpu, assign_lint=False)
-    owned = _assign_disjoint_owners(w2_records, owned, cpu, assign_lint=True)
+    all_shards: list[dict] = []
+    waves_map: list[list[str]] = []
+    wave_lint: dict[str, list[str]] = {}
+    wave_summaries: list[dict] = []
 
-    w0_uploaded = [m for s in w0_records for m in s["upload_modules"]]
-    w1_uploaded = [m for s in w1_records for m in s["upload_modules"]]
-    w0_lint_records = _split_lint_shards("w0", w0_uploaded, w0_lint_shards, cpu)
-    w1_lint_records = _split_lint_shards("w1", w1_uploaded, w1_lint_shards, cpu)
+    for wi, (wk, packed, _) in enumerate(wave_results):
+        # Sort shards in wave by descending wall so worker 00..K-1 assignment is deterministic.
+        packed_sorted = sorted(
+            packed,
+            key=lambda item: (-_sim_4cpu(item[1], deps, cpu)[2], item[0]),
+        )
+        w_records = [
+            _mk_shard(f"w{wi}-{worker_ids[i]}", wi, worker_ids[i], targs, nodes)
+            for i, (targs, nodes) in enumerate(packed_sorted)
+        ]
+        owned = _assign_disjoint_owners(w_records, owned, cpu)
+
+        if wi < num_waves - 1:
+            # Intermediate wave: pipelined Merge lints these modules during wave wi+1.
+            wave_lint[f"w{wi}"] = sorted(
+                m
+                for s in w_records
+                for m in s["upload_modules"]
+                if m.startswith("TopologyByExample.")
+            )
+        else:
+            # Final wave: workers lint inversely proportional to their build wall.
+            _assign_final_wave_lint(w_records, cpu)
+            wave_lint[f"w{wi}"] = []
+
+        w_walls = [s["est_wall_s"] for s in w_records]
+        w_comp = sum(s["est_cpu_s"] for s in w_records)
+        w_uniq = sum(cpu[m] for m in wk)
+        wave_summaries.append({
+            "wave": f"w{wi}",
+            "shards": len(w_records),
+            "modules": len(wk),
+            "min_wall_s": round(min(w_walls, default=0.0), 1),
+            "max_wall_s": round(max(w_walls, default=0.0), 1),
+            "dup": round(w_comp / max(w_uniq, 1e-6), 2),
+        })
+        waves_map.append([s["id"] for s in w_records])
+        all_shards.extend(w_records)
 
     merge_mods = sorted(all_mods - owned)
     merge_lint = [m for m in merge_mods if m.startswith("TopologyByExample.")]
     m_tot, m_cp, m_wall = _sim_4cpu(set(merge_mods), deps, cpu)
 
-    all_shards = silo_records + w0_records + w1_records + w2_records
     for s in all_shards:
         del s["_nodes"]
 
-    all_lint_shards = w0_lint_records + w1_lint_records
+    total_build_wall = sum(ws["max_wall_s"] for ws in wave_summaries)
+    total_sync = max(0, num_waves - 1) * 9.0
 
     plan = {
+        "schema_version": 2,
         "total_modules": len(all_mods),
+        "workers": worker_ids,
+        "num_waves": num_waves,
         "chosen_params": chosen_params,
         "summary": {
-            "silos_count": len(silo_records),
-            "silos_max_wall_s": max((s["est_wall_s"] for s in silo_records), default=0.0),
-            "w0_count": len(w0_records),
-            "w0_max_wall_s": max((s["est_wall_s"] for s in w0_records), default=0.0),
-            "w1_count": len(w1_records),
-            "w1_max_wall_s": max((s["est_wall_s"] for s in w1_records), default=0.0),
-            "w2_count": len(w2_records),
-            "w2_max_wall_s": max((s["est_wall_s"] for s in w2_records), default=0.0),
-            "w0_lint_count": len(w0_lint_records),
-            "w1_lint_count": len(w1_lint_records),
+            "workers": workers,
+            "num_waves": num_waves,
+            "waves_build_wall_s": round(total_build_wall, 1),
+            "waves_sync_s": round(total_sync, 1),
             "merge_count": len(merge_mods),
             "merge_est_wall_s": round(m_wall, 1),
+            "per_wave": wave_summaries,
         },
-        "waves": {
-            "silos": [s["id"] for s in silo_records],
-            "w0": [s["id"] for s in w0_records],
-            "w1": [s["id"] for s in w1_records],
-            "w2": [s["id"] for s in w2_records],
-            "w0_lint": [s["id"] for s in w0_lint_records],
-            "w1_lint": [s["id"] for s in w1_lint_records],
-        },
+        "waves": waves_map,
+        "wave_lint": wave_lint,
         "shards": {s["id"]: s for s in all_shards},
-        "lint_shards": {s["id"]: s for s in all_lint_shards},
         "merge": {
             "modules": merge_mods,
             "lint_modules": merge_lint,
@@ -726,23 +759,26 @@ def compute_plan(
 def verify_plan(
     plan: dict, all_mods: set[str], deps: dict[str, set[str]]
 ) -> None:
-    """Assert partition completeness, disjointness, lint coverage, and wave order."""
+    """Assert partition completeness, disjointness, lint coverage, and wave closure."""
     seen: dict[str, str] = {}
-    wave_mods: dict[str, set[str]] = defaultdict(set)
+    num_waves = int(plan["num_waves"])
+    wave_mods: list[set[str]] = [set() for _ in range(num_waves)]
 
-    for sid, s in plan["shards"].items():
-        w = s["wave"]
-        for m in s["upload_modules"]:
-            if m in seen:
-                raise AssertionError(f"Module {m} owned by both {seen[m]} and {sid}")
-            seen[m] = sid
-            wave_mods[w].add(m)
+    for wi, shard_ids in enumerate(plan["waves"]):
+        for sid in shard_ids:
+            s = plan["shards"][sid]
+            if s["wave_index"] != wi:
+                raise AssertionError(f"Shard {sid} wave_index mismatch ({s['wave_index']} != {wi})")
+            for m in s["upload_modules"]:
+                if m in seen:
+                    raise AssertionError(f"Module {m} owned by both {seen[m]} and {sid}")
+                seen[m] = sid
+                wave_mods[wi].add(m)
 
     for m in plan["merge"]["modules"]:
         if m in seen:
             raise AssertionError(f"Module {m} owned by both {seen[m]} and merge")
         seen[m] = "merge"
-        wave_mods["merge"].add(m)
 
     missing = all_mods - set(seen)
     extra = set(seen) - all_mods
@@ -751,37 +787,25 @@ def verify_plan(
             f"Partition mismatch: {len(missing)} missing, {len(extra)} extra"
         )
 
-    # Verify strict topological wave closure.
-    for m in wave_mods["silos"]:
-        bad = deps[m] - wave_mods["silos"]
-        if bad:
-            raise AssertionError(f"Silo module {m} depends outside silos: {sorted(bad)[:5]}")
+    # Verify strict topological closure wave-by-wave.
+    cum: set[str] = set()
+    for wi in range(num_waves):
+        cum |= wave_mods[wi]
+        for m in wave_mods[wi]:
+            bad = deps[m] - cum
+            if bad:
+                raise AssertionError(
+                    f"Wave {wi} module {m} depends outside waves 0..{wi}: {sorted(bad)[:5]}"
+                )
 
-    for m in wave_mods["w0"]:
-        bad = deps[m] - wave_mods["w0"]
-        if bad:
-            raise AssertionError(f"W0 module {m} depends outside W0: {sorted(bad)[:5]}")
-
-    w01 = wave_mods["w0"] | wave_mods["w1"]
-    for m in wave_mods["w1"]:
-        bad = deps[m] - w01
-        if bad:
-            raise AssertionError(f"W1 module {m} depends outside W0|W1: {sorted(bad)[:5]}")
-
-    w012 = w01 | wave_mods["w2"]
-    for m in wave_mods["w2"]:
-        bad = deps[m] - w012
-        if bad:
-            raise AssertionError(f"W2 module {m} depends outside W0|W1|W2: {sorted(bad)[:5]}")
-
-    # Verify every TopologyByExample module is linted exactly once.
+    # Verify every TopologyByExample.* module is linted exactly once.
     lint_seen: dict[str, str] = {}
-    for sid, s in plan["shards"].items():
-        for m in s["lint_modules"]:
+    for wname, mods in plan["wave_lint"].items():
+        for m in mods:
             if m in lint_seen:
-                raise AssertionError(f"Module {m} linted by both {lint_seen[m]} and {sid}")
-            lint_seen[m] = sid
-    for sid, s in plan["lint_shards"].items():
+                raise AssertionError(f"Module {m} linted by both {lint_seen[m]} and {wname}")
+            lint_seen[m] = f"wave_lint:{wname}"
+    for sid, s in plan["shards"].items():
         for m in s["lint_modules"]:
             if m in lint_seen:
                 raise AssertionError(f"Module {m} linted by both {lint_seen[m]} and {sid}")
@@ -868,64 +892,346 @@ def pack_shard(plan_path: Path, shard_id: str, build_dir: Path, out_path: Path) 
     return len(rel_files)
 
 
+# ---------------------------------------------------------------------------
+# GitHub Actions REST API artifact sync for persistent workers & Merge stream
+# ---------------------------------------------------------------------------
+
+
+class _NoAuthCrossHostRedirect(urllib.request.HTTPRedirectHandler):
+    """Strip Authorization when GitHub redirects artifact downloads to Azure Blob."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new_req is None:
+            return None
+        old_host = urllib.parse.urlparse(req.full_url).netloc
+        new_host = urllib.parse.urlparse(new_req.full_url).netloc
+        if old_host != new_host:
+            new_req.remove_header("Authorization")
+        return new_req
+
+
+_HTTP_OPENER = urllib.request.build_opener(_NoAuthCrossHostRedirect())
+
+
+def _api_headers(token: str) -> dict[str, str]:
+    return {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "topology-by-example-lean-ci",
+    }
+
+
+def _github_api_json(url: str, token: str, retries: int = 4) -> dict:
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        req = urllib.request.Request(url, headers=_api_headers(token))
+        try:
+            with _HTTP_OPENER.open(req, timeout=30) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:
+            last_err = exc
+            if attempt + 1 < retries:
+                time.sleep(min(8.0, 0.75 * (2**attempt)))
+    raise RuntimeError(f"GitHub API GET failed for {url}: {last_err}")
+
+
+def _list_run_artifacts(repo: str, run_id: str, token: str) -> dict[str, int]:
+    """Return ``{artifact_name: artifact_id}`` for all non-expired artifacts in run."""
+    out: dict[str, int] = {}
+    page = 1
+    while True:
+        url = (
+            f"https://api.github.com/repos/{repo}/actions/runs/{run_id}"
+            f"/artifacts?per_page=100&page={page}"
+        )
+        data = _github_api_json(url, token)
+        arts = data.get("artifacts", [])
+        for a in arts:
+            if not a.get("expired", False):
+                out[str(a["name"])] = int(a["id"])
+        if len(arts) < 100:
+            break
+        page += 1
+    return out
+
+
+def _check_worker_failures(repo: str, run_id: str, token: str) -> None:
+    """Abort fast if any persistent Lean worker job has failed/cancelled."""
+    page = 1
+    failed: list[str] = []
+    while True:
+        url = (
+            f"https://api.github.com/repos/{repo}/actions/runs/{run_id}"
+            f"/jobs?per_page=100&page={page}"
+        )
+        data = _github_api_json(url, token)
+        jobs = data.get("jobs", [])
+        for j in jobs:
+            name = str(j.get("name", ""))
+            concl = j.get("conclusion")
+            if name.startswith("Lean worker ") and concl in (
+                "failure",
+                "cancelled",
+                "timed_out",
+            ):
+                failed.append(f"{name} ({concl})")
+        if len(jobs) < 100:
+            break
+        page += 1
+    if failed:
+        raise RuntimeError(f"Sibling worker job(s) failed: {', '.join(failed)}")
+
+
+def _download_and_unpack_artifact(
+    repo: str,
+    artifact_id: int,
+    artifact_name: str,
+    token: str,
+    build_dir: Path,
+    retries: int = 4,
+) -> int:
+    """Download one GitHub artifact zip and extract its ``.tar.zst`` into ``build_dir``."""
+    url = f"https://api.github.com/repos/{repo}/actions/artifacts/{artifact_id}/zip"
+    zip_bytes: bytes | None = None
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        req = urllib.request.Request(url, headers=_api_headers(token))
+        try:
+            with _HTTP_OPENER.open(req, timeout=120) as resp:
+                zip_bytes = resp.read()
+            break
+        except Exception as exc:
+            last_err = exc
+            if attempt + 1 < retries:
+                time.sleep(min(8.0, 1.0 * (2**attempt)))
+    if zip_bytes is None:
+        raise RuntimeError(
+            f"Failed downloading artifact {artifact_name} (id={artifact_id}): {last_err}"
+        )
+
+    tar_flags = ["--skip-old-files"] if sys.platform != "darwin" else ["-k"]
+    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
+        entries = [n for n in zf.namelist() if n.endswith(".tar.zst")]
+        if not entries:
+            raise RuntimeError(f"Artifact {artifact_name} contains no .tar.zst archive")
+        for entry in entries:
+            raw_zst = zf.read(entry)
+            zstd_proc = subprocess.Popen(
+                ["zstd", "-dc", "-q"],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+            )
+            tar_proc = subprocess.Popen(
+                ["tar", "-C", str(build_dir), *tar_flags, "-xf", "-"],
+                stdin=zstd_proc.stdout,
+            )
+            assert zstd_proc.stdout is not None
+            zstd_proc.stdout.close()
+            assert zstd_proc.stdin is not None
+            zstd_proc.stdin.write(raw_zst)
+            zstd_proc.stdin.close()
+            trc = tar_proc.wait()
+            zrc = zstd_proc.wait()
+            if zrc != 0 or (trc != 0 and sys.platform != "darwin"):
+                raise RuntimeError(
+                    f"Unpack failed for {artifact_name}/{entry} (zstd={zrc}, tar={trc})"
+                )
+    return len(zip_bytes)
+
+
+def sync_wave(
+    plan_path: Path,
+    wave_idx: int,
+    build_dir: Path,
+    *,
+    skip_shard: str | None = None,
+    timeout_s: int = 1500,
+    max_workers: int = 6,
+) -> float:
+    """Wait for all wave ``wave_idx`` artifacts and unpack them in parallel."""
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    shard_ids: list[str] = plan["waves"][wave_idx]
+    expected = {f"lean-out-{sid}": sid for sid in shard_ids}
+    if not expected:
+        return 0.0
+
+    repo = os.environ["GITHUB_REPOSITORY"]
+    run_id = os.environ["GITHUB_RUN_ID"]
+    token = os.environ["GH_TOKEN"]
+    build_dir.mkdir(parents=True, exist_ok=True)
+
+    t0 = time.monotonic()
+    deadline = t0 + timeout_s
+    last_job_check = t0
+    found: dict[str, int] = {}
+
+    while True:
+        arts = _list_run_artifacts(repo, run_id, token)
+        found = {name: arts[name] for name in expected if name in arts}
+        if len(found) == len(expected):
+            break
+        now = time.monotonic()
+        if now >= deadline:
+            missing = sorted(set(expected) - set(found))
+            raise TimeoutError(
+                f"Timed out waiting for wave {wave_idx} artifacts: {missing[:5]}"
+            )
+        if now - last_job_check >= 15.0:
+            _check_worker_failures(repo, run_id, token)
+            last_job_check = now
+        time.sleep(2.0)
+
+    wait_s = time.monotonic() - t0
+    to_fetch = [
+        (name, aid)
+        for name, aid in sorted(found.items())
+        if expected[name] != skip_shard
+    ]
+    t_dl = time.monotonic()
+    total_bytes = 0
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futs = [
+            pool.submit(
+                _download_and_unpack_artifact, repo, aid, name, token, build_dir
+            )
+            for name, aid in to_fetch
+        ]
+        for fut in as_completed(futs):
+            total_bytes += fut.result()
+
+    dl_s = time.monotonic() - t_dl
+    print(
+        f"Synced wave {wave_idx}: {len(to_fetch)}/{len(expected)} archives "
+        f"({total_bytes / (1024 * 1024):.1f} MiB) in wait={wait_s:.1f}s + dl/unpack={dl_s:.1f}s",
+        flush=True,
+    )
+    return time.monotonic() - t0
+
+
+def merge_stream(
+    plan_path: Path,
+    lean_dir: Path,
+    *,
+    timeout_s: int = 1500,
+) -> None:
+    """Stream all waves into ``lean_dir/.lake/build`` and lint waves 0..W-2 in parallel."""
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    num_waves = int(plan["num_waves"])
+    build_dir = lean_dir / ".lake" / "build"
+    build_dir.mkdir(parents=True, exist_ok=True)
+
+    for wi in range(num_waves):
+        sync_wave(plan_path, wi, build_dir, timeout_s=timeout_s)
+        lint_mods = plan["wave_lint"].get(f"w{wi}", [])
+        if lint_mods:
+            t_lint = time.monotonic()
+            lst_path = Path(f"/tmp/wave-{wi}-lint.txt")
+            lst_path.write_text("\n".join(lint_mods) + "\n", encoding="utf-8")
+            print(
+                f"Linting wave {wi} ({len(lint_mods)} modules) while wave {wi + 1} builds...",
+                flush=True,
+            )
+            proc = subprocess.run(
+                [
+                    "lake",
+                    "env",
+                    "python3",
+                    "../tools/lean_solution_lint.py",
+                    "--only",
+                    "--from-file",
+                    str(lst_path),
+                ],
+                cwd=str(lean_dir),
+            )
+            if proc.returncode != 0:
+                raise RuntimeError(f"Wave {wi} lint failed with exit code {proc.returncode}")
+            print(
+                f"Wave {wi} lint passed in {time.monotonic() - t_lint:.1f}s",
+                flush=True,
+            )
+
+    repo = os.environ["GITHUB_REPOSITORY"]
+    run_id = os.environ["GITHUB_RUN_ID"]
+    token = os.environ["GH_TOKEN"]
+    _check_worker_failures(repo, run_id, token)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p_plan = sub.add_parser("plan", help="Compute 3-wave shard plan JSON from lean/")
+    p_plan = sub.add_parser("plan", help="Compute persistent multi-wave shard plan JSON")
     p_plan.add_argument("--lean-dir", type=Path, default=Path("lean"))
     p_plan.add_argument("--out", type=Path, required=True)
     p_plan.add_argument("--github-output", type=Path, default=None)
-    p_plan.add_argument("--w0", type=int, default=18)
-    p_plan.add_argument("--w1", type=int, default=17)
-    p_plan.add_argument("--w2", type=int, default=18)
-    p_plan.add_argument("--w0-lint", type=int, default=1)
-    p_plan.add_argument("--w1-lint", type=int, default=1)
+    p_plan.add_argument("--workers", type=int, default=19)
+    p_plan.add_argument("--max-waves", type=int, default=7)
+    p_plan.add_argument("--timings", type=Path, default=DEFAULT_TIMINGS_PATH)
+
+    p_has = sub.add_parser("has-shard", help="Exit 0 iff shard exists in plan")
+    p_has.add_argument("--plan", type=Path, required=True)
+    p_has.add_argument("--shard", required=True)
 
     p_targ = sub.add_parser("targets", help="Print Lake build targets for a shard")
     p_targ.add_argument("--plan", type=Path, required=True)
     p_targ.add_argument("--shard", required=True)
 
-    p_lint = sub.add_parser(
-        "lint-targets", help="Print owned lint modules for a shard, lint shard, or 'merge'"
-    )
+    p_lint = sub.add_parser("lint-targets", help="Print owned lint modules for a shard or 'merge'")
     p_lint.add_argument("--plan", type=Path, required=True)
     p_lint.add_argument("--shard", required=True)
 
-    p_pack = sub.add_parser("pack", help="Pack a shard's owned build outputs into .tar.zst")
+    p_pack = sub.add_parser("pack", help="Pack a shard's owned outputs into .tar.zst")
     p_pack.add_argument("--plan", type=Path, required=True)
     p_pack.add_argument("--shard", required=True)
     p_pack.add_argument("--build-dir", type=Path, default=Path("lean/.lake/build"))
     p_pack.add_argument("--out", type=Path, required=True)
+
+    p_sync = sub.add_parser("sync-wave", help="Wait for and unpack a completed wave's artifacts")
+    p_sync.add_argument("--plan", type=Path, required=True)
+    p_sync.add_argument("--wave", type=int, required=True)
+    p_sync.add_argument("--build-dir", type=Path, default=Path("lean/.lake/build"))
+    p_sync.add_argument("--skip-shard", default=None)
+    p_sync.add_argument("--timeout", type=int, default=1500)
+
+    p_merge = sub.add_parser(
+        "merge-stream", help="Stream all waves into lean/.lake/build and lint waves 0..W-2"
+    )
+    p_merge.add_argument("--plan", type=Path, required=True)
+    p_merge.add_argument("--lean-dir", type=Path, default=Path("lean"))
+    p_merge.add_argument("--timeout", type=int, default=1500)
 
     args = ap.parse_args(argv)
 
     if args.cmd == "plan":
         plan = compute_plan(
             args.lean_dir,
-            w0_shards=args.w0,
-            w1_shards=args.w1,
-            w2_shards=args.w2,
-            w0_lint_shards=args.w0_lint,
-            w1_lint_shards=args.w1_lint,
+            workers=args.workers,
+            max_waves=args.max_waves,
+            timings_path=args.timings,
         )
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
         s = plan["summary"]
+        per_w = " + ".join(
+            f"{ws['wave']}:{ws['max_wall_s']}s({ws['min_wall_s']}..{ws['max_wall_s']},{ws['dup']}x)"
+            for ws in s["per_wave"]
+        )
         print(
             f"Planned {plan['total_modules']} modules ({plan['chosen_params']}): "
-            f"silos={s['silos_count']} (max {s['silos_max_wall_s']}s), "
-            f"w0={s['w0_count']} (max {s['w0_max_wall_s']}s), "
-            f"w1={s['w1_count']} (max {s['w1_max_wall_s']}s), "
-            f"w2={s['w2_count']} (max {s['w2_max_wall_s']}s), "
-            f"w0_lint={s['w0_lint_count']}, w1_lint={s['w1_lint_count']}, "
-            f"merge={s['merge_count']} ({s['merge_est_wall_s']}s)"
+            f"workers={s['workers']}, waves={s['num_waves']} ({s['waves_build_wall_s']}s + {s['waves_sync_s']}s sync), "
+            f"merge={s['merge_count']} ({s['merge_est_wall_s']}s)\n  {per_w}"
         )
         if args.github_output is not None:
             with args.github_output.open("a", encoding="utf-8") as f:
-                for wave_name in ("silos", "w0", "w1", "w2", "w0_lint", "w1_lint"):
-                    f.write(f"{wave_name}_matrix={json.dumps(plan['waves'][wave_name])}\n")
+                f.write(f"workers_matrix={json.dumps(plan['workers'])}\n")
+                f.write(f"num_waves={plan['num_waves']}\n")
         return 0
+
+    if args.cmd == "has-shard":
+        plan = json.loads(args.plan.read_text(encoding="utf-8"))
+        return 0 if args.shard in plan["shards"] else 1
 
     if args.cmd == "targets":
         plan = json.loads(args.plan.read_text(encoding="utf-8"))
@@ -936,8 +1242,6 @@ def main(argv: list[str] | None = None) -> int:
         plan = json.loads(args.plan.read_text(encoding="utf-8"))
         if args.shard == "merge":
             mods = plan["merge"]["lint_modules"]
-        elif args.shard in plan.get("lint_shards", {}):
-            mods = plan["lint_shards"][args.shard]["lint_modules"]
         else:
             mods = plan["shards"][args.shard]["lint_modules"]
         for m in mods:
@@ -948,6 +1252,20 @@ def main(argv: list[str] | None = None) -> int:
         n = pack_shard(args.plan, args.shard, args.build_dir, args.out)
         size_mb = args.out.stat().st_size / (1024 * 1024)
         print(f"Packed {args.shard}: {n} files -> {args.out} ({size_mb:.1f} MiB)")
+        return 0
+
+    if args.cmd == "sync-wave":
+        sync_wave(
+            args.plan,
+            args.wave,
+            args.build_dir,
+            skip_shard=args.skip_shard,
+            timeout_s=args.timeout,
+        )
+        return 0
+
+    if args.cmd == "merge-stream":
+        merge_stream(args.plan, args.lean_dir, timeout_s=args.timeout)
         return 0
 
     return 2

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.CofiniteTopology

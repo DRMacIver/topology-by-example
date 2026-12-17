@@ -5,6 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
+public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.TinyBundle021
 public import TopologyByExample.Theorems.SparseTwin041
 import Mathlib.Tactic.TypeStar

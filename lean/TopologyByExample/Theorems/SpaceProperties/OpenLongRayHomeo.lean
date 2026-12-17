@@ -5,6 +5,7 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
+public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.Topology.CWComplex.Classical.Finite

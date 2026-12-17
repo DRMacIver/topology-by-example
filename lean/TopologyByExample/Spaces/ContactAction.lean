@@ -5,6 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
+public import TopologyByExample.Theorems.PolishSpacesCore
 import all TopologyByExample.Spaces.IncidenceActions
 public import TopologyByExample.Spaces.IncidenceExamples
 import all TopologyByExample.Spaces.SparseTwin037

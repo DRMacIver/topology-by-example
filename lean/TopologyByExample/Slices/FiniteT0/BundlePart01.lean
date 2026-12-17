@@ -11,7 +11,7 @@ public import Mathlib.Data.Nat.Bitwise
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Spaces.CWCircleBase
-public import TopologyByExample.Spaces.CWWedgeBase
+public import TopologyByExample.Spaces.BouquetCore
 public import TopologyByExample.Theorems.TinyBundle048
 import Mathlib.Tactic.TypeStar
 

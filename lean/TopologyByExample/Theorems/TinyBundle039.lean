@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.PathToArc
