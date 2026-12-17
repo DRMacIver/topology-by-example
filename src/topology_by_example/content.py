@@ -32,7 +32,11 @@ from typing import Any, Iterable, Mapping, Sequence
 
 import yaml
 
-from . import REPO_ROOT, SOURCES_DIR, _query
+try:
+    from . import _query
+except ImportError:  # standalone runs (e.g. Python 3.13 + pyganak) without the Rust extension
+    _query = None  # type: ignore[assignment]
+from . import REPO_ROOT, SOURCES_DIR
 from .records import compact
 from .yaml_load import safe_load_yaml
 
@@ -3014,7 +3018,7 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
 #: Whether :func:`_combine` propagates with the Rust kernel (``_query.ClauseSet``) rather than
 #: :func:`_unit_propagate` and :func:`_preferred_derivations`, its reference implementation. The
 #: two give the same rows (``tests/test_native_propagation.py`` compares them on the real content).
-NATIVE_PROPAGATION = True
+NATIVE_PROPAGATION = hasattr(_query, "ClauseSet")
 
 
 def _python_clause_set(c: Content, clauses: list[GroundClause], deferred: frozenset[str]) -> tuple:
