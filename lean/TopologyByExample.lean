@@ -323,6 +323,7 @@ public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.BoundedHedgehog
 public import TopologyByExample.Spaces.BoxRealPower
+public import TopologyByExample.Spaces.BranchMAD
 public import TopologyByExample.Spaces.BranchSpace
 public import TopologyByExample.Spaces.BranchingChains
 public import TopologyByExample.Spaces.ButterflySpace
@@ -1846,6 +1847,7 @@ public import TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 public import TopologyByExample.Theorems.PortAdjunctionCover
 public import TopologyByExample.Theorems.PortProduct
+public import TopologyByExample.Theorems.PrefixEscape
 public import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen
 public import TopologyByExample.Theorems.PromotedGroupTheoryHigman
 public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
