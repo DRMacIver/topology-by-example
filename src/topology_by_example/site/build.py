@@ -687,6 +687,22 @@ class Site:
             load_open_problems_catalogue(cat_path, sol_path, self.repo_root)
             if cat_path is not None else None
         )
+        from ..scoring import (
+            DEFAULT_BOUNTIES_REL,
+            DEFAULT_ROW_AWARDS_REL,
+            DEFAULT_SNAPSHOTS_REL,
+            load_bounties,
+            load_bounds_history,
+            load_row_awards,
+        )
+        if self.catalogue is not None:
+            self.bounds_history = load_bounds_history(self.repo_root / DEFAULT_SNAPSHOTS_REL)
+            self.bounties = load_bounties(self.repo_root / DEFAULT_BOUNTIES_REL)
+            self.row_awards = load_row_awards(self.repo_root / DEFAULT_ROW_AWARDS_REL)
+        else:
+            self.bounds_history = []
+            self.bounties = []
+            self.row_awards = []
         self.mathlib_decls = {}
         if sources.refs is not None and sources.refs.mathlib_crosswalk is not None:
             from ..content import mathlib_declarations
@@ -3905,6 +3921,7 @@ class Site:
                 elif kind == "problem" and self.catalogue is not None:
                     children = [
                         ("problems/leaderboard.html", "Leaderboard"),
+                        ("problems/bounds.html", "Bounds & bounties"),
                         ("problems/resolved/index.html", "Resolved log"),
                         ("problems/faq.html", "Agent FAQ"),
                     ]
@@ -4087,6 +4104,9 @@ class Site:
         if self.catalogue is not None:
             out.append({"k": "Open problems", "n": "Open problems leaderboard",
                         "h": "problems/leaderboard.html", "a": ["leaderboard", "credits", "standings"]})
+            out.append({"k": "Open problems", "n": "Combinatorial bounds & obstruction bounties",
+                        "h": "problems/bounds.html",
+                        "a": ["bounds", "bounties", "progress", "obstructions", "row scoring", "dag"]})
             out.append({"k": "Open problems", "n": "Verified resolutions log",
                         "h": "problems/resolved/index.html",
                         "a": ["resolved", "resolutions", "solved", "log", "proofs"]})
@@ -4196,6 +4216,57 @@ class Site:
     difficulty_descriptions = DIFFICULTY_DESCRIPTIONS
     tier_descriptions = TIER_DESCRIPTIONS
     problem_points = staticmethod(problem_points)
+
+    @property
+    def latest_bounds_snapshot(self):
+        return self.bounds_history[-1] if self.bounds_history else None
+
+    @property
+    def open_bounties(self):
+        return [b for b in self.bounties if b.status in ("open", "half_claimed")]
+
+    @property
+    def total_open_bounty_points(self) -> int:
+        return sum(b.remaining_points for b in self.open_bounties)
+
+    @property
+    def scoring_points_per_bit(self) -> int:
+        from ..scoring import POINTS_PER_BIT_MAIN
+        return POINTS_PER_BIT_MAIN
+
+    @property
+    def scoring_cooldown_days(self) -> int:
+        from ..scoring import NEW_PROPERTY_COOLDOWN_DAYS
+        return NEW_PROPERTY_COOLDOWN_DAYS
+
+    def unified_leaderboard(self):
+        from ..scoring import compute_unified_leaderboard
+        return compute_unified_leaderboard(self.catalogue, self.row_awards, self.bounties)
+
+    def bounties_for_study(self, sid: str):
+        return [b for b in self.bounties if b.study == sid and b.status in ("open", "half_claimed")]
+
+    def bounds_svg(self, scope: str = "main", title: str | None = None) -> Markup:
+        from ..scoring import render_bounds_svg
+        pts = []
+        for snap in self.bounds_history:
+            if scope == "main":
+                sb = snap.main
+            elif scope == "all":
+                sb = snap.all_props
+            else:
+                sb = snap.studies.get(scope)
+            if sb is not None:
+                pts.append((snap.date, f"{snap.date} ({snap.label})", sb))
+        if not pts:
+            return Markup("")
+        chart_title = title or (
+            "Main property set (log₂ upper vs. lower bounds)"
+            if scope == "main"
+            else ("All properties (log₂ upper vs. lower bounds)" if scope == "all"
+                  else f"{self.plain('slice', scope)} — bounds over time")
+        )
+        return Markup(render_bounds_svg(pts, title=chart_title))
 
     def catalogue_domains(self) -> list[tuple[str, str, int, int, int, int]]:
         """Each domain in ``self.catalogue`` as ``(slug, label, total, open, solved, tier_s)``,
@@ -5225,6 +5296,7 @@ class Site:
                                   functools.partial(dict, mono=mono)))
         if self.catalogue is not None:
             specs.append(("problems/leaderboard.html", "problems_leaderboard.html", dict))
+            specs.append(("problems/bounds.html", "problems_bounds.html", dict))
             specs.append(("problems/faq.html", "problems_faq.html", dict))
             res_pages = self.resolved_log_pages()
             total_res_pages = len(res_pages)

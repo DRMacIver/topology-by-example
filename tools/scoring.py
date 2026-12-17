@@ -1,0 +1,266 @@
+"""CLI for bounds snapshots, logarithmic row-resolution scoring, and obstruction bounties.
+
+Usage:
+    uv run tools/scoring.py check
+    uv run tools/scoring.py leaderboard [--json]
+    uv run tools/scoring.py diff --base <SNAP-ID> --head <SNAP-ID> [--date YYYY-MM-DD]
+    uv run tools/scoring.py snapshot --id <ID> --label <LABEL> [--date YYYY-MM-DD] [--append]
+    uv run tools/scoring.py suggest-bounties [--slice <SLICE>] [--top N]
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from topology_by_example.content import load_content
+from topology_by_example.open_problems import load_open_problems_catalogue
+from topology_by_example.profile_dag import (
+    OperatorEngine,
+    analyze_obstructions,
+    build_profile_dag,
+    extract_theory_cnf,
+    precompute_space_rows,
+)
+from topology_by_example.scoring import (
+    DEFAULT_BOUNTIES_REL,
+    DEFAULT_ROW_AWARDS_REL,
+    DEFAULT_SNAPSHOTS_REL,
+    POINTS_PER_BIT_MAIN,
+    capture_bounds_snapshot,
+    compute_unified_leaderboard,
+    load_bounties,
+    load_bounds_history,
+    load_row_awards,
+    save_bounds_history,
+    score_bounds_delta,
+    validate_bounties,
+)
+
+
+def _git_head_short() -> str:
+    try:
+        out = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+        return out
+    except Exception:
+        return "unknown"
+
+
+def cmd_check(args: argparse.Namespace) -> int:
+    c = load_content()
+    errors: list[str] = []
+
+    snaps = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
+    snap_ids = [s.id for s in snaps]
+    if len(snap_ids) != len(set(snap_ids)):
+        errors.append("Duplicate snapshot IDs in data/bounds-history/snapshots.yaml")
+
+    bounties = load_bounties(DEFAULT_BOUNTIES_REL)
+    errors.extend(validate_bounties(bounties, c))
+
+    row_awards = load_row_awards(DEFAULT_ROW_AWARDS_REL)
+    snap_id_set = set(snap_ids)
+    for ra in row_awards:
+        if ra.base_snapshot and ra.base_snapshot not in snap_id_set:
+            errors.append(f"row award {ra.id}: unknown base_snapshot {ra.base_snapshot!r}")
+        if ra.head_snapshot and ra.head_snapshot not in snap_id_set:
+            errors.append(f"row award {ra.id}: unknown head_snapshot {ra.head_snapshot!r}")
+
+    if errors:
+        for e in errors:
+            print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+
+    print(
+        f"Scoring data OK: {len(snaps)} bounds snapshot(s), "
+        f"{len(bounties)} obstruction bounty/bounties "
+        f"({sum(1 for b in bounties if b.status == 'open')} open), "
+        f"{len(row_awards)} row award(s)."
+    )
+    return 0
+
+
+def cmd_leaderboard(args: argparse.Namespace) -> int:
+    cat_path = Path("notes/open-problems-survey/catalogue.json")
+    sol_path = Path("data/open-problems/solutions")
+    cat = load_open_problems_catalogue(cat_path, sol_path) if cat_path.exists() else None
+    bounties = load_bounties(DEFAULT_BOUNTIES_REL)
+    row_awards = load_row_awards(DEFAULT_ROW_AWARDS_REL)
+    rows = compute_unified_leaderboard(cat, row_awards=row_awards, bounties=bounties)
+
+    if args.json:
+        print(
+            json.dumps(
+                [
+                    {
+                        "rank": r.rank,
+                        "contributor": r.contributor,
+                        "github": r.github,
+                        "total_points": r.total_points,
+                        "open_problem_points": r.open_problem_points,
+                        "row_points": r.row_points,
+                        "bounty_points": r.bounty_points,
+                        "bonus_points": r.bonus_points,
+                        "solved_problems": r.solved_problems,
+                        "row_bits": round(r.row_bits, 4),
+                        "bounties_claimed": r.bounties_claimed,
+                        "latest_date": r.latest_date,
+                    }
+                    for r in rows
+                ],
+                indent=2,
+            )
+        )
+        return 0
+
+    print(
+        f"{'Rank':<5} {'Contributor':<26} {'Total':>9} {'OpenProb':>9} "
+        f"{'Rows':>8} {'Bounty':>8} {'Bonus':>7}"
+    )
+    print("-" * 78)
+    for r in rows:
+        print(
+            f"#{r.rank:<4} {r.contributor:<26} {r.total_points:>9,} "
+            f"{r.open_problem_points:>9,} {r.row_points:>8,} "
+            f"{r.bounty_points:>8,} {r.bonus_points:>7,}"
+        )
+    return 0
+
+
+def cmd_diff(args: argparse.Namespace) -> int:
+    snaps = {s.id: s for s in load_bounds_history(DEFAULT_SNAPSHOTS_REL)}
+    if args.base not in snaps:
+        print(f"Unknown base snapshot {args.base!r}", file=sys.stderr)
+        return 1
+    if args.head not in snaps:
+        print(f"Unknown head snapshot {args.head!r}", file=sys.stderr)
+        return 1
+    s_base = snaps[args.base]
+    s_head = snaps[args.head]
+    eval_date = args.date or s_head.date
+    rep = score_bounds_delta(
+        s_base.main,
+        s_head.main,
+        eval_date=eval_date,
+        points_per_bit=POINTS_PER_BIT_MAIN,
+    )
+    if args.json:
+        print(json.dumps(rep.to_dict(), indent=2))
+    else:
+        print(f"Diff {s_base.id} -> {s_head.id} (eval_date={eval_date}, rate={rep.points_per_bit:,} pts/bit):")
+        print(f"  Base remaining eff. bits : {rep.base_remaining_bits:.4f}")
+        print(f"  Head remaining eff. bits : {rep.head_remaining_bits:.4f}")
+        print(f"  Delta eff. bits          : {rep.effective_delta_bits:+.4f}")
+        print(f"  Raw score                : {rep.points:,} pts")
+    return 0
+
+
+def cmd_snapshot(args: argparse.Namespace) -> int:
+    c = load_content()
+    date_str = args.date or dt.date.today().isoformat()
+    commit = args.commit or _git_head_short()
+    snap = capture_bounds_snapshot(
+        c,
+        snapshot_id=args.id,
+        date=date_str,
+        commit=commit,
+        label=args.label or args.id,
+        include_all=not args.no_all,
+        include_closure=not args.no_closure,
+        include_studies=not args.no_studies,
+        closure_cap=args.closure_cap,
+        notes=args.notes or "",
+    )
+    if args.append:
+        history = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
+        history = [h for h in history if h.id != snap.id]
+        history.append(snap)
+        save_bounds_history(history, DEFAULT_SNAPSHOTS_REL)
+        print(f"Saved snapshot {snap.id!r} to {DEFAULT_SNAPSHOTS_REL} ({len(history)} total).")
+    else:
+        print(json.dumps(snap.to_dict(), indent=2))
+    return 0
+
+
+def cmd_suggest_bounties(args: argparse.Namespace) -> int:
+    c = load_content()
+    th = extract_theory_cnf(c)
+    rows_cache = precompute_space_rows(c)
+    slice_ids = [args.slice] if args.slice else sorted(c.slices)
+    with OperatorEngine(c, th) as eng:
+        for sid in slice_ids:
+            s = c.slices[sid]
+            rep = build_profile_dag(
+                c,
+                s.properties,
+                s.ambient,
+                label=f"slice:{sid}",
+                theory=th,
+                engine=eng,
+                space_rows=rows_cache,
+                max_rows=8000,
+            )
+            if rep.unresolved_count == 0:
+                continue
+            sinks, _ = analyze_obstructions(rep, c=c, top_k=args.top)
+            if not sinks:
+                continue
+            print(f"\n=== Study: {sid} ({rep.unresolved_count} unresolved / {rep.scc_count} SCCs) ===")
+            for sk in sinks:
+                tuples_str = [
+                    " & ".join(p if v else f"~{p}" for p, v in t)
+                    for t in sk.minimal_excluding_tuples[:3]
+                ]
+                print(
+                    f"  Sink #{sk.rank}: down-cone={sk.cone_rows} rows ({sk.cone_sccs} SCCs) | "
+                    f"minimal blocking tuples: {tuples_str}"
+                )
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Bounds snapshots, logarithmic scoring, and obstruction bounties.")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_check = sub.add_parser("check", help="Validate snapshots, bounties, and row awards.")
+    p_check.set_defaults(func=cmd_check)
+
+    p_lb = sub.add_parser("leaderboard", help="Show unified contributor leaderboard.")
+    p_lb.add_argument("--json", action="store_true")
+    p_lb.set_defaults(func=cmd_leaderboard)
+
+    p_diff = sub.add_parser("diff", help="Compute logarithmic score delta between two snapshots.")
+    p_diff.add_argument("--base", required=True)
+    p_diff.add_argument("--head", required=True)
+    p_diff.add_argument("--date", default=None)
+    p_diff.add_argument("--json", action="store_true")
+    p_diff.set_defaults(func=cmd_diff)
+
+    p_snap = sub.add_parser("snapshot", help="Capture a live bounds snapshot.")
+    p_snap.add_argument("--id", required=True)
+    p_snap.add_argument("--label", default=None)
+    p_snap.add_argument("--date", default=None)
+    p_snap.add_argument("--commit", default=None)
+    p_snap.add_argument("--notes", default="")
+    p_snap.add_argument("--no-all", action="store_true")
+    p_snap.add_argument("--no-closure", action="store_true")
+    p_snap.add_argument("--no-studies", action="store_true")
+    p_snap.add_argument("--closure-cap", type=int, default=300_000)
+    p_snap.add_argument("--append", action="store_true")
+    p_snap.set_defaults(func=cmd_snapshot)
+
+    p_sug = sub.add_parser("suggest-bounties", help="Surface candidate obstruction tuples from open study sinks.")
+    p_sug.add_argument("--slice", default=None)
+    p_sug.add_argument("--top", type=int, default=3)
+    p_sug.set_defaults(func=cmd_suggest_bounties)
+
+    args = parser.parse_args()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

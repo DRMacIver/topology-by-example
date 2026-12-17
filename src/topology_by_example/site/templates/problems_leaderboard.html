@@ -26,6 +26,7 @@
 </ul>
 
 <div class="op-actions">
+  <a class="op-btn" href="{{ root }}problems/bounds.html">Bounds &amp; obstruction bounties{% if site.open_bounties %} ({{ site.open_bounties|length }} open){% endif %}</a>
   <a class="op-btn" href="{{ root }}problems/resolved/index.html">Verified resolutions log ({{ "{:,}".format(cat.solved_count) }})</a>
   <a class="op-btn" href="#claim-credit">How to claim credit</a>
   <a class="op-btn" href="{{ root }}problems/index.html">Open problems desk</a>
@@ -33,8 +34,43 @@
 
 <section class="op-section" aria-labelledby="contrib-h">
   <h2 id="contrib-h">Contributors</h2>
-  <p>Both tables sum every award and bonus. A problem is solved when its statement is proved or refuted in ZFC or shown independent; showing one direction consistent earns half its rating and leaves it open (a <em>half</em> award), and whatever completes it earns its current rating minus what was already paid. Showing a problem equivalent to another open problem closes the lower-rated of the two for its rating. Ties go to more solutions, then more Tier S solutions. Existing awards retain their original points. A resolution whose points were waived counts as solved but adds no points. <a href="{{ root }}problems/faq.html#ratings">How points are awarded</a>.</p>
-  {% if contribs %}
+  <p>Both tables sum every verified open-problem award, row-resolution award, obstruction bounty claim, and bonus. A problem is solved when its statement is proved or refuted in ZFC or shown independent; showing one direction consistent earns half its rating and leaves it open (a <em>half</em> award), and whatever completes it earns its current rating minus what was already paid. Showing a problem equivalent to another open problem closes the lower-rated of the two for its rating. Ties go to more solutions, then more Tier S solutions. Existing awards retain their original points. A resolution whose points were waived counts as solved but adds no points. See <a href="{{ root }}problems/faq.html#ratings">open-problem ratings</a> and <a href="{{ root }}problems/bounds.html#scoring-policy">row-resolution &amp; bounty scoring</a>.</p>
+  {% set unified = site.unified_leaderboard() %}
+  {% set has_row_or_bounty = unified|selectattr("row_points")|list or unified|selectattr("bounty_points")|list %}
+  {% if has_row_or_bounty %}
+  <div class="op-table-wrap">
+    <table class="op-table">
+      <thead>
+        <tr>
+          <th scope="col">Rank</th>
+          <th scope="col">Contributor</th>
+          <th scope="col">Total</th>
+          <th scope="col">Open problems</th>
+          <th scope="col">Row bits</th>
+          <th scope="col">Bounties</th>
+          <th scope="col">Bonuses</th>
+          <th scope="col">Models</th>
+          <th scope="col">Latest</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in unified %}
+        <tr>
+          <td>#{{ r.rank }}</td>
+          <td><strong>{{ r.contributor }}</strong>{% if r.github %} <span class="muted">(<code>@{{ r.github }}</code>)</span>{% endif %}</td>
+          <td><strong>{{ "{:,}".format(r.total_points) }}</strong></td>
+          <td>{{ "{:,}".format(r.open_problem_points) }} <span class="muted">({{ r.solved_problems }})</span></td>
+          <td>{{ "{:,}".format(r.row_points) }}{% if r.row_bits %} <span class="muted">({{ "%.2f"|format(r.row_bits) }}b)</span>{% endif %}</td>
+          <td>{{ "{:,}".format(r.bounty_points) }}{% if r.bounties_claimed %} <span class="muted">({{ r.bounties_claimed }})</span>{% endif %}</td>
+          <td>{{ "{:,}".format(r.bonus_points) }}</td>
+          <td>{{ r.models|join(", ") if r.models else "—" }}</td>
+          <td>{{ r.latest_date or "—" }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% elif contribs %}
   <div class="op-table-wrap">
     <table class="op-table">
       <thead>

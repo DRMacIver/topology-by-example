@@ -148,6 +148,7 @@ class TheoryCNF:
         ambient: Iterable[str] = (),
         *,
         allowed_contexts: Iterable[tuple[str, ...]] | None = None,
+        extra_clauses: Sequence[Clause] = (),
     ) -> tuple[int, str]:
         """Count assignments surviving ZFC plus conditional clauses from allowed contexts.
 
@@ -157,7 +158,7 @@ class TheoryCNF:
         per-context exclusion (exact whenever conditional clauses only mention
         ``target_props`` or when checked per context on enumerated rows).
         """
-        clauses = list(self.zfc_clauses) + self.ambient_units(ambient)
+        clauses = list(self.zfc_clauses) + self.ambient_units(ambient) + list(extra_clauses)
         allowed = None if allowed_contexts is None else set(allowed_contexts)
         for ctx, c_list in self.conditional_clauses.items():
             if allowed is None or ctx in allowed:
@@ -1635,8 +1636,8 @@ def fast_global_closure(
     space_rows: SpaceRowCache | None = None,
     closure_cap: int = 500_000,
     max_sum_rounds: int = 8,
-    max_unary_eval: int = 12_000,
-    max_product_seeds: int = 60,
+    max_unary_eval: int = 300,
+    max_product_seeds: int = 25,
 ) -> tuple[set[ProfileBits], dict[str, int]]:
     """Compute a fast, Lean-verified multi-operator ZFC witness closure on ``target_props``.
 

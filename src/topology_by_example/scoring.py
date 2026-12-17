@@ -1,0 +1,1284 @@
+"""Logarithmic row-resolution scoring, bounds history snapshots, and obstruction bounties.
+
+This module implements the combinatorial bounds-and-scoring infrastructure for
+*Topology by Example*:
+
+1. **Logarithmic telescoping bounds (`ScopeBounds`, `BoundsSnapshot`)**:
+   For any property set ``S``, tracks exact ``#SAT`` upper bounds (``u_zfc``,
+   ``u_zfc_reduced`` after SAT-verified symbolic SCC/disjunctive collapses, and
+   ``u_cons``), operator-closure lower bounds (``l_zfc``, ``l_cons``), and (on
+   enumerable slices) exact meta-``#SAT`` effective independent rows capturing
+   partial credit for one-way directed DAG edges.
+
+   The remaining log-gap potential is
+
+       G(S) = max(0, u_eff(S) - l_eff(S))
+
+   where
+
+       u_eff = 0.5 * log2(U_ZFC_eff) + 0.5 * log2(U_cons_eff)
+       l_eff = 0.5 * log2(L_ZFC_eff) + 0.5 * log2(L_cons_eff).
+
+   Consequently:
+   - A ZFC impossibility theorem or ZFC witness construction moves both sides
+     and earns **100% credit** (``ΔG`` bits).
+   - A one-sided consistency exclusion or conditional space moves only the
+     consistency side and earns **50% (half) credit**.
+   - A two-sided SCC collapse / symbolic reduction reduces ``U_ZFC_eff`` and
+     ``U_cons_eff`` and earns full credit for the collapsed rows.
+   - A one-way directed implication ``A -> B`` between two unresolved rows
+     reduces the meta-``#SAT`` world count from ``2^2 = 4`` to ``3``, earning
+     ``2 - log2(3) ≈ 0.415`` of an SCC collapse (fan-out proof and telescoping
+     to 1.0 when the reverse edge closes the SCC).
+
+2. **7-day new-property cooldown & zero self-credit (`score_bounds_delta`)**:
+   - In the pull request that adds a new property ``p``, rows split by ``p``
+     earn **0 points**: the PR is scored strictly on the projection onto
+     pre-existing properties ``P_old``, so spillover resolutions on old
+     properties automatically earn 100% credit.
+   - For ``0 <= age < 7`` days after a property's ``added_date``, extra bit
+     gains attributable to that young property are linearly damped by
+     ``age / 7``. After 7 days, properties carry full weight.
+   - Curated obstruction bounties cannot target properties younger than 7 days.
+
+3. **Curated Obstruction Bounties (`data/bounties/<ID>.yaml`)** and
+   **Row-Resolution Awards (`data/row-awards/<ID>.yaml`)**:
+   Immutable per-item YAML ledgers (conflict-free across concurrent PRs) that
+   aggregate cleanly with the existing open-problems leaderboard.
+
+4. **Static inline SVG logarithmic progress charts (`render_bounds_svg`)**:
+   Zero-JavaScript, accessible, light/dark-theme SVG plots of upper vs lower
+   bounds over time for global scopes and individual studies.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import html
+import math
+import re
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Iterable, Mapping, Sequence
+
+import yaml
+
+from .content import Content
+from .open_problems import OpenProblemsCatalogue
+from .profile_dag import (
+    OperatorEngine,
+    SpaceRowCache,
+    TheoryCNF,
+    assess_global_bounds,
+    build_profile_dag,
+    discover_symbolic_reductions,
+    extract_theory_cnf,
+    precompute_space_rows,
+)
+
+# ---------------------------------------------------------------------------
+# Scoring policy constants
+# ---------------------------------------------------------------------------
+
+#: Points per effective bit closed on the primary ``main`` property set.
+#: Calibrated against the remaining ~6.04 effective bits on main-68 so that
+#: clearing the entire remaining set on its own yields ~120,800 points —
+#: comfortably but not unassailably ahead of the top open-problems standings,
+#: while reserving major headline awards for curated obstruction bounties.
+POINTS_PER_BIT_MAIN: int = 20_000
+
+#: Cooldown window (in calendar days) for newly added properties.
+NEW_PROPERTY_COOLDOWN_DAYS: int = 7
+
+#: Default repository data paths (relative to repo root).
+DEFAULT_SNAPSHOTS_REL = Path("data/bounds-history/snapshots.yaml")
+DEFAULT_BOUNTIES_REL = Path("data/bounties")
+DEFAULT_ROW_AWARDS_REL = Path("data/row-awards")
+
+_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_BOUNTY_ID_RE = re.compile(r"^TBE-BNT-\d{4,}$")
+_ROW_AWARD_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{1,80}$")
+
+BOUNTY_STATUSES = frozenset({"open", "half_claimed", "claimed", "retired"})
+BOUNTY_CLAIM_RESOLUTIONS = frozenset(
+    {"proved", "disproved", "consistent", "consistent_not", "independent", "literature_resolution"}
+)
+
+BOUNTY_KEYS = frozenset(
+    {
+        "id",
+        "title",
+        "status",
+        "literals",
+        "study",
+        "priority_study",
+        "points",
+        "blocked_rows_at_creation",
+        "created_date",
+        "rationale",
+        "related_open_problems",
+        "claims",
+    }
+)
+BOUNTY_CLAIM_KEYS = frozenset(
+    {
+        "contributor",
+        "github",
+        "agent",
+        "model",
+        "date",
+        "resolution",
+        "side",
+        "points",
+        "lean_declaration",
+        "forcing_declaration",
+        "notes",
+    }
+)
+ROW_AWARD_KEYS = frozenset(
+    {
+        "id",
+        "date",
+        "contributor",
+        "github",
+        "agent",
+        "model",
+        "scope",
+        "base_snapshot",
+        "head_snapshot",
+        "delta_bits_mature",
+        "delta_bits_cooldown",
+        "points",
+        "waived",
+        "pr",
+        "commit",
+        "notes",
+    }
+)
+
+
+def _safe_log2(n: float | int | None) -> float:
+    if n is None or n <= 0:
+        return 0.0
+    return math.log2(float(n))
+
+
+def _parse_iso_date(text: str, *, field_name: str = "date") -> dt.date:
+    if not isinstance(text, str) or not _DATE_RE.match(text):
+        raise ValueError(f"{field_name} must be YYYY-MM-DD, got {text!r}")
+    return dt.date.fromisoformat(text)
+
+
+# ---------------------------------------------------------------------------
+# 1. Bounds Snapshots
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class ScopeBounds:
+    """Exact combinatorial upper and lower bounds for one property scope or study."""
+
+    n_props: int
+    u_zfc: int
+    u_cons: int
+    l_zfc_named: int
+    u_zfc_reduced: int | None = None
+    u_cons_reduced: int | None = None
+    l_zfc_closure: int | None = None
+    l_cons_named: int | None = None
+    l_cons_closure: int | None = None
+    scc_count: int | None = None
+    effective_independent_rows: float | None = None
+    collapsed_rows: int = 0
+    backend: str = "unknown"
+
+    @property
+    def u_zfc_eff(self) -> float:
+        """Best verified ZFC upper bound (using meta-DAG or symbolic SCC reduction)."""
+        l_z = self.l_zfc_eff
+        if self.effective_independent_rows is not None:
+            return max(float(l_z), float(l_z) + float(self.effective_independent_rows))
+        if self.scc_count is not None:
+            return max(float(l_z), float(l_z) + float(self.scc_count))
+        if self.u_zfc_reduced is not None:
+            return max(float(l_z), float(self.u_zfc_reduced))
+        return max(float(l_z), float(self.u_zfc))
+
+    @property
+    def u_cons_eff(self) -> float:
+        """Best verified consistency upper bound (incorporating symbolic reductions)."""
+        l_c = self.l_cons_eff
+        base = float(self.u_cons_reduced if self.u_cons_reduced is not None else self.u_cons)
+        # Never exceed u_zfc_eff (consistent rows are a subset of ZFC-consistent rows)
+        return max(float(l_c), min(base, self.u_zfc_eff))
+
+    @property
+    def l_zfc_eff(self) -> int:
+        return max(1, self.l_zfc_closure if self.l_zfc_closure is not None else self.l_zfc_named)
+
+    @property
+    def l_cons_eff(self) -> int:
+        cands = [self.l_zfc_eff]
+        if self.l_cons_named is not None:
+            cands.append(self.l_cons_named)
+        if self.l_cons_closure is not None:
+            cands.append(self.l_cons_closure)
+        return max(cands)
+
+    @property
+    def log2_u_zfc(self) -> float:
+        return _safe_log2(self.u_zfc)
+
+    @property
+    def log2_u_zfc_reduced(self) -> float:
+        return _safe_log2(self.u_zfc_reduced if self.u_zfc_reduced is not None else self.u_zfc)
+
+    @property
+    def log2_u_zfc_eff(self) -> float:
+        return _safe_log2(self.u_zfc_eff)
+
+    @property
+    def log2_u_cons(self) -> float:
+        return _safe_log2(self.u_cons)
+
+    @property
+    def log2_u_cons_eff(self) -> float:
+        return _safe_log2(self.u_cons_eff)
+
+    @property
+    def log2_l_zfc(self) -> float:
+        return _safe_log2(self.l_zfc_eff)
+
+    @property
+    def log2_l_cons(self) -> float:
+        return _safe_log2(self.l_cons_eff)
+
+    @property
+    def effective_upper_bits(self) -> float:
+        """Blended upper bound in bits: 0.5 * log2(U_ZFC_eff) + 0.5 * log2(U_cons_eff)."""
+        return 0.5 * self.log2_u_zfc_eff + 0.5 * self.log2_u_cons_eff
+
+    @property
+    def effective_lower_bits(self) -> float:
+        """Blended lower bound in bits: 0.5 * log2(L_ZFC_eff) + 0.5 * log2(L_cons_eff)."""
+        return 0.5 * self.log2_l_zfc + 0.5 * self.log2_l_cons
+
+    @property
+    def remaining_bits(self) -> float:
+        """Telescoping remaining gap in bits (gives 50% credit to one-sided consistency)."""
+        return max(0.0, self.effective_upper_bits - self.effective_lower_bits)
+
+    @property
+    def remaining_bits_zfc(self) -> float:
+        """Pure ZFC remaining gap: log2(U_ZFC_eff) - log2(L_ZFC_eff)."""
+        return max(0.0, self.log2_u_zfc_eff - self.log2_l_zfc)
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {
+            "n_props": self.n_props,
+            "u_zfc": self.u_zfc,
+            "u_cons": self.u_cons,
+            "l_zfc_named": self.l_zfc_named,
+        }
+        if self.u_zfc_reduced is not None:
+            out["u_zfc_reduced"] = self.u_zfc_reduced
+        if self.u_cons_reduced is not None:
+            out["u_cons_reduced"] = self.u_cons_reduced
+        if self.l_zfc_closure is not None:
+            out["l_zfc_closure"] = self.l_zfc_closure
+        if self.l_cons_named is not None:
+            out["l_cons_named"] = self.l_cons_named
+        if self.l_cons_closure is not None:
+            out["l_cons_closure"] = self.l_cons_closure
+        if self.scc_count is not None:
+            out["scc_count"] = self.scc_count
+        if self.effective_independent_rows is not None:
+            out["effective_independent_rows"] = round(self.effective_independent_rows, 4)
+        if self.collapsed_rows:
+            out["collapsed_rows"] = self.collapsed_rows
+        out["backend"] = self.backend
+        out["remaining_bits"] = round(self.remaining_bits, 4)
+        out["remaining_bits_zfc"] = round(self.remaining_bits_zfc, 4)
+        return out
+
+    @classmethod
+    def from_dict(cls, raw: Mapping[str, Any]) -> ScopeBounds:
+        return cls(
+            n_props=int(raw["n_props"]),
+            u_zfc=int(raw["u_zfc"]),
+            u_cons=int(raw["u_cons"]),
+            l_zfc_named=int(raw["l_zfc_named"]),
+            u_zfc_reduced=int(raw["u_zfc_reduced"]) if raw.get("u_zfc_reduced") is not None else None,
+            u_cons_reduced=int(raw["u_cons_reduced"]) if raw.get("u_cons_reduced") is not None else None,
+            l_zfc_closure=int(raw["l_zfc_closure"]) if raw.get("l_zfc_closure") is not None else None,
+            l_cons_named=int(raw["l_cons_named"]) if raw.get("l_cons_named") is not None else None,
+            l_cons_closure=int(raw["l_cons_closure"]) if raw.get("l_cons_closure") is not None else None,
+            scc_count=int(raw["scc_count"]) if raw.get("scc_count") is not None else None,
+            effective_independent_rows=(
+                float(raw["effective_independent_rows"])
+                if raw.get("effective_independent_rows") is not None
+                else None
+            ),
+            collapsed_rows=int(raw.get("collapsed_rows", 0)),
+            backend=str(raw.get("backend", "unknown")),
+        )
+
+
+@dataclass(frozen=True)
+class BoundsSnapshot:
+    """One dated checkpoint in ``data/bounds-history/snapshots.yaml``."""
+
+    id: str
+    date: str
+    commit: str
+    label: str
+    main: ScopeBounds
+    all_props: ScopeBounds | None = None
+    studies: dict[str, ScopeBounds] = field(default_factory=dict)
+    notes: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {
+            "id": self.id,
+            "date": self.date,
+            "commit": self.commit,
+            "label": self.label,
+            "main": self.main.to_dict(),
+        }
+        if self.all_props is not None:
+            out["all"] = self.all_props.to_dict()
+        if self.studies:
+            out["studies"] = {sid: sb.to_dict() for sid, sb in sorted(self.studies.items())}
+        if self.notes:
+            out["notes"] = self.notes
+        return out
+
+    @classmethod
+    def from_dict(cls, raw: Mapping[str, Any]) -> BoundsSnapshot:
+        _parse_iso_date(str(raw["date"]), field_name=f"snapshot {raw.get('id')}.date")
+        studies_raw = raw.get("studies") or {}
+        return cls(
+            id=str(raw["id"]),
+            date=str(raw["date"]),
+            commit=str(raw.get("commit", "")),
+            label=str(raw.get("label", raw["id"])),
+            main=ScopeBounds.from_dict(raw["main"]),
+            all_props=ScopeBounds.from_dict(raw["all"]) if raw.get("all") else None,
+            studies={sid: ScopeBounds.from_dict(sraw) for sid, sraw in studies_raw.items()},
+            notes=str(raw.get("notes", "")),
+        )
+
+
+def load_bounds_history(path: Path | str) -> list[BoundsSnapshot]:
+    """Load ordered bounds snapshots from ``data/bounds-history/snapshots.yaml``."""
+    p = Path(path)
+    if not p.exists():
+        return []
+    raw = yaml.safe_load(p.read_text(encoding="utf-8"))
+    if not raw:
+        return []
+    snaps_raw = raw.get("snapshots", []) if isinstance(raw, dict) else raw
+    return [BoundsSnapshot.from_dict(item) for item in snaps_raw]
+
+
+def save_bounds_history(snapshots: Sequence[BoundsSnapshot], path: Path | str) -> None:
+    """Write bounds snapshots cleanly to YAML."""
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "schema_version": 1,
+        "points_per_bit_main": POINTS_PER_BIT_MAIN,
+        "new_property_cooldown_days": NEW_PROPERTY_COOLDOWN_DAYS,
+        "snapshots": [s.to_dict() for s in snapshots],
+    }
+    p.write_text(
+        yaml.safe_dump(payload, sort_keys=False, allow_unicode=True, width=100),
+        encoding="utf-8",
+    )
+
+
+def capture_bounds_snapshot(
+    c: Content,
+    *,
+    snapshot_id: str,
+    date: str,
+    commit: str,
+    label: str,
+    include_all: bool = True,
+    include_closure: bool = True,
+    include_studies: bool = True,
+    closure_cap: int = 300_000,
+    notes: str = "",
+) -> BoundsSnapshot:
+    """Compute a live, Lean-verified bounds snapshot directly from ``content/``."""
+    _parse_iso_date(date, field_name="snapshot.date")
+    th = extract_theory_cnf(c)
+    rows_cache: SpaceRowCache = precompute_space_rows(c)
+    with OperatorEngine(c, th) as eng:
+        main_props = tuple(sorted(pid for pid, p in c.properties.items() if p.main))
+        main_rep = assess_global_bounds(
+            c,
+            main_props,
+            scope="main-68" if len(main_props) == 68 else f"main-{len(main_props)}",
+            theory=th,
+            engine=eng,
+            space_rows=rows_cache,
+            run_symbolic_reductions=True,
+            run_unary_and_sum_closure=include_closure,
+            closure_cap=closure_cap,
+        )
+        main_collapsed = (
+            main_rep.u_zfc - main_rep.u_zfc_reduced
+            if main_rep.u_zfc_reduced is not None
+            else 0
+        )
+        # Also compute U_cons_reduced using the exact same verified blocking clauses
+        main_blocks = [r.blocking_clause for r in main_rep.symbolic_reductions]
+        if main_blocks:
+            u_cons_red, _ = th.count_all_conditional_union(main_props, extra_clauses=main_blocks)
+        else:
+            u_cons_red = main_rep.u_cons
+
+        main_bounds = ScopeBounds(
+            n_props=main_rep.n_props,
+            u_zfc=main_rep.u_zfc,
+            u_zfc_reduced=main_rep.u_zfc_reduced,
+            u_cons=main_rep.u_cons,
+            u_cons_reduced=u_cons_red,
+            l_zfc_named=max(main_rep.l_named_complete_zfc, main_rep.l_named_distinct_zfc),
+            l_zfc_closure=main_rep.l_closure_zfc,
+            l_cons_named=max(main_rep.l_named_complete_cons, main_rep.l_named_distinct_cons),
+            collapsed_rows=main_collapsed,
+            backend=main_rep.backend,
+        )
+
+        all_bounds: ScopeBounds | None = None
+        if include_all:
+            all_props_list = tuple(sorted(c.properties))
+            all_rep = assess_global_bounds(
+                c,
+                all_props_list,
+                scope=f"all-{len(all_props_list)}",
+                theory=th,
+                engine=eng,
+                space_rows=rows_cache,
+                run_symbolic_reductions=True,
+                run_unary_and_sum_closure=False,
+            )
+            all_collapsed = (
+                all_rep.u_zfc - all_rep.u_zfc_reduced
+                if all_rep.u_zfc_reduced is not None
+                else 0
+            )
+            all_bounds = ScopeBounds(
+                n_props=all_rep.n_props,
+                u_zfc=all_rep.u_zfc,
+                u_zfc_reduced=all_rep.u_zfc_reduced,
+                u_cons=all_rep.u_cons,
+                l_zfc_named=max(all_rep.l_named_complete_zfc, all_rep.l_named_distinct_zfc),
+                l_cons_named=max(all_rep.l_named_complete_cons, all_rep.l_named_distinct_cons),
+                collapsed_rows=all_collapsed,
+                backend=all_rep.backend,
+            )
+
+        studies: dict[str, ScopeBounds] = {}
+        if include_studies:
+            for sid in sorted(c.slices):
+                s = c.slices[sid]
+                dag_rep = build_profile_dag(
+                    c,
+                    s.properties,
+                    s.ambient,
+                    label=f"slice:{sid}",
+                    theory=th,
+                    engine=eng,
+                    space_rows=rows_cache,
+                    max_rows=2500,
+                    binary_section_ops=("sum",),
+                    max_section_spaces=10,
+                )
+                reds = discover_symbolic_reductions(
+                    eng, s.properties, s.ambient, count_collapsed=False
+                )
+                u_red = dag_rep.u_zfc
+                u_cons_s_red = dag_rep.u_cons
+                if reds:
+                    blocks = [r.blocking_clause for r in reds]
+                    u_red, _ = th.count_zfc(s.properties, ambient=s.ambient, extra_clauses=blocks)
+                    u_cons_s_red, _ = th.count_all_conditional_union(
+                        s.properties, ambient=s.ambient, extra_clauses=blocks
+                    )
+                studies[sid] = ScopeBounds(
+                    n_props=len(s.properties),
+                    u_zfc=dag_rep.u_zfc,
+                    u_zfc_reduced=u_red,
+                    u_cons=dag_rep.u_cons,
+                    u_cons_reduced=u_cons_s_red,
+                    l_zfc_named=dag_rep.witnessed_zfc_named,
+                    l_zfc_closure=dag_rep.witnessed_zfc_closure,
+                    l_cons_closure=dag_rep.witnessed_zfc_closure + dag_rep.witnessed_cons_extra,
+                    scc_count=dag_rep.scc_count if not dag_rep.truncated else None,
+                    effective_independent_rows=(
+                        dag_rep.effective_independent_rows if not dag_rep.truncated else None
+                    ),
+                    collapsed_rows=(
+                        dag_rep.scc_collapsed_rows
+                        if not dag_rep.truncated
+                        else max(0, dag_rep.u_zfc - u_red)
+                    ),
+                    backend=dag_rep.meta_backend if not dag_rep.truncated else main_rep.backend,
+                )
+
+    return BoundsSnapshot(
+        id=snapshot_id,
+        date=date,
+        commit=commit,
+        label=label,
+        main=main_bounds,
+        all_props=all_bounds,
+        studies=studies,
+        notes=notes,
+    )
+
+
+# ---------------------------------------------------------------------------
+# 2. Telescoping Logarithmic Scoring + 7-Day New-Property Cooldown
+# ---------------------------------------------------------------------------
+
+
+def property_cooldown_weight(
+    added_date: str | None,
+    eval_date: str | dt.date,
+    *,
+    added_in_this_pr: bool = False,
+    cooldown_days: int = NEW_PROPERTY_COOLDOWN_DAYS,
+) -> float:
+    """Return the scoring weight in ``[0.0, 1.0]`` for a property at ``eval_date``.
+
+    - Properties added in the same PR always have weight ``0.0`` (zero self-credit;
+      only spillover resolutions projected onto pre-existing properties score).
+    - Properties without an ``added_date`` are treated as mature (weight ``1.0``).
+    - Properties with ``0 <= age_days < cooldown_days`` ramp linearly: ``age_days / cooldown_days``.
+    - Properties with ``age_days >= cooldown_days`` have full weight ``1.0``.
+    """
+    if added_in_this_pr:
+        return 0.0
+    if added_date is None:
+        return 1.0
+    d_add = _parse_iso_date(added_date, field_name="property.added_date")
+    d_eval = eval_date if isinstance(eval_date, dt.date) else _parse_iso_date(eval_date)
+    age = (d_eval - d_add).days
+    if age <= 0:
+        return 0.0
+    if age >= cooldown_days:
+        return 1.0
+    return age / float(cooldown_days)
+
+
+@dataclass(frozen=True)
+class ScoreDeltaReport:
+    """Exact telescoping score breakdown between a base state and head state."""
+
+    eval_date: str
+    points_per_bit: int
+    base_remaining_bits: float
+    head_remaining_bits: float
+    delta_bits_total_old_props: float
+    delta_bits_mature: float
+    delta_bits_cooldown: float
+    cooldown_multiplier: float
+    effective_delta_bits: float
+    points: int
+    added_properties_excluded: tuple[str, ...] = ()
+    cooling_properties: tuple[tuple[str, float], ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "eval_date": self.eval_date,
+            "points_per_bit": self.points_per_bit,
+            "base_remaining_bits": round(self.base_remaining_bits, 6),
+            "head_remaining_bits": round(self.head_remaining_bits, 6),
+            "delta_bits_total_old_props": round(self.delta_bits_total_old_props, 6),
+            "delta_bits_mature": round(self.delta_bits_mature, 6),
+            "delta_bits_cooldown": round(self.delta_bits_cooldown, 6),
+            "cooldown_multiplier": round(self.cooldown_multiplier, 4),
+            "effective_delta_bits": round(self.effective_delta_bits, 6),
+            "points": self.points,
+            "added_properties_excluded": list(self.added_properties_excluded),
+            "cooling_properties": [
+                {"property": p, "weight": round(w, 4)} for p, w in self.cooling_properties
+            ],
+        }
+
+
+def score_bounds_delta(
+    base_old: ScopeBounds,
+    head_old: ScopeBounds,
+    *,
+    eval_date: str,
+    base_mature: ScopeBounds | None = None,
+    head_mature: ScopeBounds | None = None,
+    added_properties: Sequence[str] = (),
+    cooling_property_weights: Mapping[str, float] | None = None,
+    points_per_bit: int = POINTS_PER_BIT_MAIN,
+) -> ScoreDeltaReport:
+    """Compute telescoping logarithmic points from ``base_old -> head_old``.
+
+    Both ``base_old`` and ``head_old`` MUST be projected onto the pre-existing
+    property set ``P_old`` (excluding ``added_properties`` added in the same PR).
+    This automatically grants **100% credit** for any spillover resolutions that a
+    new property exposes on ``P_old``, while granting **0 points** for rows split
+    purely by ``added_properties``.
+
+    When any property in ``P_old`` is still inside the 7-day cooldown window,
+    pass ``base_mature`` / ``head_mature`` (projected onto ``P_mature``) and
+    ``cooling_property_weights`` so mature bits receive weight ``1.0`` and extra
+    bits attributable to cooling properties are damped by their cooldown weight.
+    """
+    _parse_iso_date(eval_date, field_name="eval_date")
+    base_rem = base_old.remaining_bits
+    head_rem = head_old.remaining_bits
+    delta_old = max(0.0, base_rem - head_rem)
+
+    cool_items = sorted(
+        ((p, float(w)) for p, w in (cooling_property_weights or {}).items() if w < 1.0),
+        key=lambda kv: kv[0],
+    )
+    if cool_items and base_mature is not None and head_mature is not None:
+        delta_mature = max(0.0, base_mature.remaining_bits - head_mature.remaining_bits)
+        delta_mature = min(delta_mature, delta_old)
+        delta_cool = max(0.0, delta_old - delta_mature)
+        # Conservative multiplier: minimum weight among active cooling properties
+        cool_mult = min(w for _, w in cool_items)
+    else:
+        delta_mature = delta_old
+        delta_cool = 0.0
+        cool_mult = 1.0
+
+    eff_bits = delta_mature + cool_mult * delta_cool
+    pts = int(math.floor(eff_bits * points_per_bit + 1e-12))
+
+    return ScoreDeltaReport(
+        eval_date=eval_date,
+        points_per_bit=points_per_bit,
+        base_remaining_bits=base_rem,
+        head_remaining_bits=head_rem,
+        delta_bits_total_old_props=delta_old,
+        delta_bits_mature=delta_mature,
+        delta_bits_cooldown=delta_cool,
+        cooldown_multiplier=cool_mult,
+        effective_delta_bits=eff_bits,
+        points=max(0, pts),
+        added_properties_excluded=tuple(sorted(added_properties)),
+        cooling_properties=tuple(cool_items),
+    )
+
+
+# ---------------------------------------------------------------------------
+# 3. Curated Obstruction Bounties (data/bounties/<ID>.yaml)
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class BountyClaim:
+    """One verified claim against a curated obstruction bounty."""
+
+    contributor: str
+    date: str
+    resolution: str
+    points: int
+    lean_declaration: str
+    github: str | None = None
+    agent: str | None = None
+    model: str | None = None
+    side: str | None = None
+    forcing_declaration: str | None = None
+    notes: str = ""
+
+    @property
+    def is_half(self) -> bool:
+        return self.resolution in ("consistent", "consistent_not") or self.side in (
+            "consistent",
+            "consistent_not",
+        )
+
+
+@dataclass(frozen=True)
+class ObstructionBounty:
+    """A curated obstruction bounty targeting a minimal blocking property tuple."""
+
+    id: str
+    title: str
+    status: str
+    literals: tuple[str, ...]
+    points: int
+    created_date: str
+    rationale: str
+    study: str | None = None
+    priority_study: bool = False
+    blocked_rows_at_creation: int | None = None
+    related_open_problems: tuple[str, ...] = ()
+    claims: tuple[BountyClaim, ...] = ()
+
+    @property
+    def paid_points(self) -> int:
+        return sum(cl.points for cl in self.claims)
+
+    @property
+    def remaining_points(self) -> int:
+        if self.status in ("claimed", "retired"):
+            return 0
+        return max(0, self.points - self.paid_points)
+
+    @property
+    def property_ids(self) -> tuple[str, ...]:
+        return tuple(lit[1:] if lit.startswith("~") else lit for lit in self.literals)
+
+
+def parse_bounty(raw: Any, *, source: str, expected_id: str) -> ObstructionBounty:
+    if not isinstance(raw, dict):
+        raise ValueError(f"{source}: expected YAML mapping")
+    extra = set(raw) - BOUNTY_KEYS
+    if extra:
+        raise ValueError(f"{source}: unknown keys {sorted(extra)}")
+    bid = str(raw.get("id", ""))
+    if bid != expected_id or not _BOUNTY_ID_RE.match(bid):
+        raise ValueError(f"{source}: id {bid!r} must match filename {expected_id!r} (TBE-BNT-NNNN)")
+    status = str(raw.get("status", ""))
+    if status not in BOUNTY_STATUSES:
+        raise ValueError(f"{source}: status must be one of {sorted(BOUNTY_STATUSES)}, got {status!r}")
+    title = str(raw.get("title", "")).strip()
+    if not title:
+        raise ValueError(f"{source}: title must be non-empty")
+    lits = raw.get("literals")
+    if not isinstance(lits, list) or not lits or not all(isinstance(x, str) and x.strip() for x in lits):
+        raise ValueError(f"{source}: literals must be a non-empty list of property literals")
+    points = raw.get("points")
+    if not isinstance(points, int) or isinstance(points, bool) or points <= 0:
+        raise ValueError(f"{source}: points must be a positive integer")
+    created_date = str(raw.get("created_date", ""))
+    _parse_iso_date(created_date, field_name=f"{source}.created_date")
+    rationale = str(raw.get("rationale", "")).strip()
+    if not rationale:
+        raise ValueError(f"{source}: rationale must be non-empty")
+    study = raw.get("study")
+    if study is not None and not isinstance(study, str):
+        raise ValueError(f"{source}: study must be a string")
+    priority_study = bool(raw.get("priority_study", False))
+    blocked = raw.get("blocked_rows_at_creation")
+    if blocked is not None and (not isinstance(blocked, int) or isinstance(blocked, bool) or blocked < 0):
+        raise ValueError(f"{source}: blocked_rows_at_creation must be a non-negative integer")
+    rel_ops = raw.get("related_open_problems") or []
+    if not isinstance(rel_ops, list) or not all(isinstance(x, str) for x in rel_ops):
+        raise ValueError(f"{source}: related_open_problems must be a list of strings")
+
+    claims_out: list[BountyClaim] = []
+    for idx, craw in enumerate(raw.get("claims") or []):
+        if not isinstance(craw, dict):
+            raise ValueError(f"{source}: claim #{idx} must be a mapping")
+        cextra = set(craw) - BOUNTY_CLAIM_KEYS
+        if cextra:
+            raise ValueError(f"{source}: claim #{idx} unknown keys {sorted(cextra)}")
+        c_pts = craw.get("points")
+        if not isinstance(c_pts, int) or isinstance(c_pts, bool) or c_pts < 0:
+            raise ValueError(f"{source}: claim #{idx} points must be a non-negative integer")
+        c_res = str(craw.get("resolution", ""))
+        if c_res not in BOUNTY_CLAIM_RESOLUTIONS:
+            raise ValueError(f"{source}: claim #{idx} invalid resolution {c_res!r}")
+        c_date = str(craw.get("date", ""))
+        _parse_iso_date(c_date, field_name=f"{source}.claims[{idx}].date")
+        c_contrib = str(craw.get("contributor", "")).strip()
+        if not c_contrib:
+            raise ValueError(f"{source}: claim #{idx} missing contributor")
+        c_decl = str(craw.get("lean_declaration", "")).strip()
+        if not c_decl:
+            raise ValueError(f"{source}: claim #{idx} missing lean_declaration")
+        claims_out.append(
+            BountyClaim(
+                contributor=c_contrib,
+                date=c_date,
+                resolution=c_res,
+                points=c_pts,
+                lean_declaration=c_decl,
+                github=str(craw["github"]) if craw.get("github") else None,
+                agent=str(craw["agent"]) if craw.get("agent") else None,
+                model=str(craw["model"]) if craw.get("model") else None,
+                side=str(craw["side"]) if craw.get("side") else None,
+                forcing_declaration=(
+                    str(craw["forcing_declaration"]) if craw.get("forcing_declaration") else None
+                ),
+                notes=str(craw.get("notes", "")),
+            )
+        )
+
+    bounty = ObstructionBounty(
+        id=bid,
+        title=title,
+        status=status,
+        literals=tuple(lits),
+        points=points,
+        created_date=created_date,
+        rationale=rationale,
+        study=study,
+        priority_study=priority_study,
+        blocked_rows_at_creation=blocked,
+        related_open_problems=tuple(rel_ops),
+        claims=tuple(claims_out),
+    )
+    if bounty.paid_points > bounty.points:
+        raise ValueError(f"{source}: paid claim points ({bounty.paid_points}) exceed bounty points ({bounty.points})")
+    if bounty.status == "open" and bounty.claims:
+        raise ValueError(f"{source}: open bounty cannot have claims (use half_claimed or claimed)")
+    if bounty.status in ("half_claimed", "claimed") and not bounty.claims:
+        raise ValueError(f"{source}: status={bounty.status!r} requires at least one claim")
+    return bounty
+
+
+def load_bounties(path: Path | str | None) -> list[ObstructionBounty]:
+    """Load all curated obstruction bounties from ``data/bounties/<ID>.yaml``."""
+    if path is None:
+        return []
+    p = Path(path)
+    if not p.exists():
+        return []
+    out: list[ObstructionBounty] = []
+    for f in sorted(p.glob("*.yaml")):
+        raw = yaml.safe_load(f.read_text(encoding="utf-8"))
+        out.append(parse_bounty(raw, source=str(f), expected_id=f.stem))
+    return out
+
+
+def validate_bounties(bounties: Sequence[ObstructionBounty], c: Content) -> list[str]:
+    """Validate obstruction bounties against ``content/`` (properties, studies, 7-day cooldown)."""
+    errors: list[str] = []
+    seen_ids: set[str] = set()
+    for b in bounties:
+        if b.id in seen_ids:
+            errors.append(f"duplicate bounty id {b.id}")
+        seen_ids.add(b.id)
+        if b.study is not None and b.study not in c.slices:
+            errors.append(f"{b.id}: unknown study slice {b.study!r}")
+        for pid in b.property_ids:
+            if pid not in c.properties:
+                errors.append(f"{b.id}: unknown property {pid!r} in literals")
+                continue
+            prop = c.properties[pid]
+            # Policy: do not mint bounties on newly added properties within the 7-day cooldown
+            w = property_cooldown_weight(prop.added_date, b.created_date)
+            if w < 1.0:
+                errors.append(
+                    f"{b.id}: property {pid!r} (added_date={prop.added_date}) is still within "
+                    f"the {NEW_PROPERTY_COOLDOWN_DAYS}-day cooldown at created_date={b.created_date}"
+                )
+    return errors
+
+
+# ---------------------------------------------------------------------------
+# 4. Row-Resolution Awards Ledger (data/row-awards/<ID>.yaml)
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class RowAward:
+    """One pinned, immutable row-resolution award entry from ``data/row-awards/<ID>.yaml``."""
+
+    id: str
+    date: str
+    contributor: str
+    scope: str
+    base_snapshot: str
+    head_snapshot: str
+    delta_bits_mature: float
+    delta_bits_cooldown: float
+    points: int
+    waived: bool = False
+    github: str | None = None
+    agent: str | None = None
+    model: str | None = None
+    pr: int | None = None
+    commit: str | None = None
+    notes: str = ""
+
+
+def parse_row_award(raw: Any, *, source: str, expected_id: str) -> RowAward:
+    if not isinstance(raw, dict):
+        raise ValueError(f"{source}: expected YAML mapping")
+    extra = set(raw) - ROW_AWARD_KEYS
+    if extra:
+        raise ValueError(f"{source}: unknown keys {sorted(extra)}")
+    rid = str(raw.get("id", ""))
+    if rid != expected_id or not _ROW_AWARD_ID_RE.match(rid):
+        raise ValueError(f"{source}: id {rid!r} must match filename {expected_id!r}")
+    date = str(raw.get("date", ""))
+    _parse_iso_date(date, field_name=f"{source}.date")
+    contrib = str(raw.get("contributor", "")).strip()
+    if not contrib:
+        raise ValueError(f"{source}: contributor must be non-empty")
+    points = raw.get("points")
+    if not isinstance(points, int) or isinstance(points, bool) or points < 0:
+        raise ValueError(f"{source}: points must be a non-negative integer")
+    waived = bool(raw.get("waived", False))
+    if waived and points != 0:
+        raise ValueError(f"{source}: waived row award must have points: 0")
+    return RowAward(
+        id=rid,
+        date=date,
+        contributor=contrib,
+        scope=str(raw.get("scope", "main")),
+        base_snapshot=str(raw.get("base_snapshot", "")),
+        head_snapshot=str(raw.get("head_snapshot", "")),
+        delta_bits_mature=float(raw.get("delta_bits_mature", 0.0)),
+        delta_bits_cooldown=float(raw.get("delta_bits_cooldown", 0.0)),
+        points=points,
+        waived=waived,
+        github=str(raw["github"]) if raw.get("github") else None,
+        agent=str(raw["agent"]) if raw.get("agent") else None,
+        model=str(raw["model"]) if raw.get("model") else None,
+        pr=int(raw["pr"]) if raw.get("pr") is not None else None,
+        commit=str(raw["commit"]) if raw.get("commit") else None,
+        notes=str(raw.get("notes", "")),
+    )
+
+
+def load_row_awards(path: Path | str | None) -> list[RowAward]:
+    """Load all pinned row-resolution awards from ``data/row-awards/<ID>.yaml``."""
+    if path is None:
+        return []
+    p = Path(path)
+    if not p.exists():
+        return []
+    out: list[RowAward] = []
+    for f in sorted(p.glob("*.yaml")):
+        raw = yaml.safe_load(f.read_text(encoding="utf-8"))
+        out.append(parse_row_award(raw, source=str(f), expected_id=f.stem))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 5. Unified Leaderboard Aggregation
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class UnifiedLeaderboardRow:
+    """Contributor standing combining open problems, row resolutions, bounties, and bonuses."""
+
+    rank: int
+    contributor: str
+    github: str | None
+    total_points: int
+    open_problem_points: int
+    row_points: int
+    bounty_points: int
+    bonus_points: int
+    solved_problems: int
+    half_problems: int
+    row_bits: float
+    bounties_claimed: int
+    latest_date: str | None
+    models: tuple[str, ...]
+
+
+def compute_unified_leaderboard(
+    catalogue: OpenProblemsCatalogue | None,
+    row_awards: Sequence[RowAward] = (),
+    bounties: Sequence[ObstructionBounty] = (),
+) -> list[UnifiedLeaderboardRow]:
+    """Aggregate contributor points across open problems, row resolutions, and bounties."""
+    by_name: dict[str, dict[str, Any]] = defaultdict(
+        lambda: {
+            "github": None,
+            "open_problem_points": 0,
+            "row_points": 0,
+            "bounty_points": 0,
+            "bonus_points": 0,
+            "solved_problems": 0,
+            "half_problems": 0,
+            "row_bits": 0.0,
+            "bounties_claimed": 0,
+            "latest_date": None,
+            "models": set(),
+        }
+    )
+
+    def _bump_date(acc: dict[str, Any], d: str | None) -> None:
+        if d and (acc["latest_date"] is None or d > acc["latest_date"]):
+            acc["latest_date"] = d
+
+    if catalogue is not None:
+        for r in catalogue.contributor_leaderboard():
+            acc = by_name[r.contributor]
+            if r.github:
+                acc["github"] = r.github
+            acc["open_problem_points"] += r.points - r.bonus
+            acc["bonus_points"] += r.bonus
+            acc["solved_problems"] += r.solved
+            acc["half_problems"] += r.half
+            _bump_date(acc, r.latest_date)
+            for a in r.agents:
+                if a:
+                    acc["models"].add(a)
+
+    for ra in row_awards:
+        if ra.waived and ra.points == 0:
+            continue
+        acc = by_name[ra.contributor]
+        if ra.github and not acc["github"]:
+            acc["github"] = ra.github
+        acc["row_points"] += ra.points
+        acc["row_bits"] += ra.delta_bits_mature + ra.delta_bits_cooldown
+        _bump_date(acc, ra.date)
+        if ra.model:
+            acc["models"].add(ra.model)
+
+    for b in bounties:
+        for cl in b.claims:
+            acc = by_name[cl.contributor]
+            if cl.github and not acc["github"]:
+                acc["github"] = cl.github
+            acc["bounty_points"] += cl.points
+            acc["bounties_claimed"] += 1
+            _bump_date(acc, cl.date)
+            if cl.model:
+                acc["models"].add(cl.model)
+
+    unsorted: list[tuple[str, dict[str, Any], int]] = []
+    for name, acc in by_name.items():
+        tot = (
+            acc["open_problem_points"]
+            + acc["row_points"]
+            + acc["bounty_points"]
+            + acc["bonus_points"]
+        )
+        unsorted.append((name, acc, tot))
+
+    unsorted.sort(
+        key=lambda item: (
+            -item[2],
+            -item[1]["solved_problems"],
+            -item[1]["bounties_claimed"],
+            item[0].lower(),
+        )
+    )
+
+    out: list[UnifiedLeaderboardRow] = []
+    for idx, (name, acc, tot) in enumerate(unsorted, start=1):
+        out.append(
+            UnifiedLeaderboardRow(
+                rank=idx,
+                contributor=name,
+                github=acc["github"],
+                total_points=tot,
+                open_problem_points=acc["open_problem_points"],
+                row_points=acc["row_points"],
+                bounty_points=acc["bounty_points"],
+                bonus_points=acc["bonus_points"],
+                solved_problems=acc["solved_problems"],
+                half_problems=acc["half_problems"],
+                row_bits=acc["row_bits"],
+                bounties_claimed=acc["bounties_claimed"],
+                latest_date=acc["latest_date"],
+                models=tuple(sorted(acc["models"])),
+            )
+        )
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 6. Static Inline SVG Logarithmic Bounds Progress Chart
+# ---------------------------------------------------------------------------
+
+
+def render_bounds_svg(
+    points: Sequence[tuple[str, str, ScopeBounds]],
+    *,
+    title: str,
+    width: int = 760,
+    height: int = 290,
+) -> str:
+    """Render an accessible, zero-JS inline SVG logarithmic progress chart.
+
+    ``points`` is an ordered sequence of ``(date_or_label, tooltip_label, ScopeBounds)``.
+    Plots ``log2(U_ZFC)``, ``log2(U_ZFC_eff)`` (when distinct), ``log2(U_cons)``,
+    and ``log2(L_ZFC)`` over time with a shaded remaining-gap region.
+    """
+    if not points:
+        return ""
+
+    ml, mr, mt, mb = 60, 26, 34, 54
+    pw = width - ml - mr
+    ph = height - mt - mb
+
+    u_zfc_vals = [b.log2_u_zfc for _, _, b in points]
+    u_eff_vals = [b.log2_u_zfc_eff for _, _, b in points]
+    u_cons_vals = [b.log2_u_cons for _, _, b in points]
+    l_zfc_vals = [b.log2_l_zfc for _, _, b in points]
+
+    all_y = u_zfc_vals + u_eff_vals + u_cons_vals + l_zfc_vals
+    y_min_raw = min(all_y)
+    y_max_raw = max(all_y)
+    span = max(1.0, y_max_raw - y_min_raw)
+    y_min = max(0.0, math.floor(y_min_raw - 0.12 * span))
+    y_max = math.ceil(y_max_raw + 0.12 * span)
+    if y_max <= y_min:
+        y_max = y_min + 1.0
+
+    n = len(points)
+
+    def x_of(i: int) -> float:
+        if n == 1:
+            return ml + pw * 0.5
+        return ml + (pw * i) / (n - 1)
+
+    def y_of(v: float) -> float:
+        return mt + ph * (1.0 - (v - y_min) / (y_max - y_min))
+
+    def polyline_pts(vals: Sequence[float]) -> str:
+        return " ".join(f"{x_of(i):.1f},{y_of(v):.1f}" for i, v in enumerate(vals))
+
+    # Shaded gap polygon between u_eff_vals (top) and l_zfc_vals (bottom)
+    gap_poly = ""
+    if n >= 2:
+        top_pts = [f"{x_of(i):.1f},{y_of(v):.1f}" for i, v in enumerate(u_eff_vals)]
+        bot_pts = [f"{x_of(i):.1f},{y_of(v):.1f}" for i, v in reversed(list(enumerate(l_zfc_vals)))]
+        gap_poly = (
+            f'<polygon points="{" ".join(top_pts + bot_pts)}" '
+            f'fill="currentColor" fill-opacity="0.08" stroke="none"/>'
+        )
+    elif n == 1:
+        x0 = x_of(0)
+        y_top = y_of(u_eff_vals[0])
+        y_bot = y_of(l_zfc_vals[0])
+        gap_poly = (
+            f'<rect x="{x0 - 18:.1f}" y="{y_top:.1f}" width="36" '
+            f'height="{max(1.0, y_bot - y_top):.1f}" '
+            f'fill="currentColor" fill-opacity="0.10" rx="3"/>'
+        )
+
+    # Grid lines (4 to 5 ticks)
+    n_ticks = 4
+    grid_parts: list[str] = []
+    for k in range(n_ticks + 1):
+        val = y_min + (y_max - y_min) * k / n_ticks
+        yp = y_of(val)
+        grid_parts.append(
+            f'<line x1="{ml}" y1="{yp:.1f}" x2="{width - mr}" y2="{yp:.1f}" '
+            f'stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="2,3"/>'
+        )
+        grid_parts.append(
+            f'<text x="{ml - 8}" y="{yp + 4:.1f}" text-anchor="end" '
+            f'font-size="11" fill="currentColor" opacity="0.72">{val:.1f}</text>'
+        )
+
+    # X-axis labels (up to 6 evenly spaced)
+    x_labels: list[str] = []
+    step = max(1, (n - 1) // 5) if n > 1 else 1
+    shown_idxs = list(range(0, n, step))
+    if (n - 1) not in shown_idxs:
+        shown_idxs.append(n - 1)
+    for i in shown_idxs:
+        lbl = html.escape(points[i][0])
+        xp = x_of(i)
+        x_labels.append(
+            f'<text x="{xp:.1f}" y="{height - mb + 18}" text-anchor="middle" '
+            f'font-size="11" fill="currentColor" opacity="0.75">{lbl}</text>'
+        )
+
+    # Series lines + markers
+    show_u_eff = any(abs(a - b) > 1e-4 for a, b in zip(u_zfc_vals, u_eff_vals))
+    show_u_cons = any(abs(a - b) > 1e-4 for a, b in zip(u_zfc_vals, u_cons_vals))
+
+    lines_parts: list[str] = []
+    if n >= 2:
+        lines_parts.append(
+            f'<polyline fill="none" stroke="#c0392b" stroke-width="2.2" '
+            f'points="{polyline_pts(u_zfc_vals)}"/>'
+        )
+        if show_u_eff:
+            lines_parts.append(
+                f'<polyline fill="none" stroke="#d97706" stroke-width="2.0" '
+                f'stroke-dasharray="6,3" points="{polyline_pts(u_eff_vals)}"/>'
+            )
+        if show_u_cons:
+            lines_parts.append(
+                f'<polyline fill="none" stroke="#7c3aed" stroke-width="1.8" '
+                f'stroke-dasharray="2,3" points="{polyline_pts(u_cons_vals)}"/>'
+            )
+        lines_parts.append(
+            f'<polyline fill="none" stroke="#0f766e" stroke-width="2.4" '
+            f'points="{polyline_pts(l_zfc_vals)}"/>'
+        )
+
+    dots_parts: list[str] = []
+    for i, (_x_lbl, tip_lbl, sb) in enumerate(points):
+        xp = x_of(i)
+        esc_tip = html.escape(tip_lbl)
+        dots_parts.append(
+            f'<circle cx="{xp:.1f}" cy="{y_of(u_zfc_vals[i]):.1f}" r="3.6" fill="#c0392b">'
+            f"<title>{esc_tip}: U_ZFC = {sb.u_zfc:,} ({sb.log2_u_zfc:.2f} bits)</title></circle>"
+        )
+        if show_u_eff:
+            dots_parts.append(
+                f'<circle cx="{xp:.1f}" cy="{y_of(u_eff_vals[i]):.1f}" r="3.2" fill="#d97706">'
+                f"<title>{esc_tip}: U_ZFC,eff = {sb.u_zfc_eff:,.0f} ({sb.log2_u_zfc_eff:.2f} bits)</title></circle>"
+            )
+        if show_u_cons:
+            dots_parts.append(
+                f'<circle cx="{xp:.1f}" cy="{y_of(u_cons_vals[i]):.1f}" r="3.0" fill="#7c3aed">'
+                f"<title>{esc_tip}: U_cons = {sb.u_cons:,} ({sb.log2_u_cons:.2f} bits)</title></circle>"
+            )
+        dots_parts.append(
+            f'<circle cx="{xp:.1f}" cy="{y_of(l_zfc_vals[i]):.1f}" r="3.8" fill="#0f766e">'
+            f"<title>{esc_tip}: L_ZFC = {sb.l_zfc_eff:,} ({sb.log2_l_zfc:.2f} bits)</title></circle>"
+        )
+
+    # Legend at bottom
+    leg_y = height - 12
+    legend_items = [
+        ("#c0392b", "solid", "log₂ U_ZFC"),
+    ]
+    if show_u_eff:
+        legend_items.append(("#d97706", "6,3", "log₂ U_ZFC,eff (SCC-reduced)"))
+    if show_u_cons:
+        legend_items.append(("#7c3aed", "2,3", "log₂ U_cons"))
+    legend_items.append(("#0f766e", "solid", "log₂ L_ZFC (witness closure)"))
+
+    legend_parts: list[str] = []
+    lx = ml
+    for color, dash, text in legend_items:
+        da = "" if dash == "solid" else f' stroke-dasharray="{dash}"'
+        legend_parts.append(
+            f'<line x1="{lx}" y1="{leg_y - 4}" x2="{lx + 18}" y2="{leg_y - 4}" '
+            f'stroke="{color}" stroke-width="2.2"{da}/>'
+        )
+        legend_parts.append(
+            f'<text x="{lx + 23}" y="{leg_y}" font-size="11" fill="currentColor" opacity="0.85">'
+            f"{html.escape(text)}</text>"
+        )
+        lx += 28 + len(text) * 6.4
+
+    esc_title = html.escape(title)
+    latest = points[-1][2]
+    subtitle = f"Latest remaining gap: {latest.remaining_bits:.2f} eff. bits ({latest.remaining_bits_zfc:.2f} ZFC bits)"
+
+    return (
+        f'<svg class="bounds-chart" viewBox="0 0 {width} {height}" '
+        f'role="img" aria-label="{esc_title} — {html.escape(subtitle)}" '
+        f'xmlns="http://www.w3.org/2000/svg">\n'
+        f"  <title>{esc_title}</title>\n"
+        f'  <text x="{ml}" y="20" font-size="13" font-weight="600" fill="currentColor">{esc_title}</text>\n'
+        f'  <text x="{width - mr}" y="20" text-anchor="end" font-size="11" fill="currentColor" opacity="0.72">'
+        f"{html.escape(subtitle)}</text>\n"
+        f'  <text x="16" y="{mt + ph / 2:.1f}" transform="rotate(-90 16 {mt + ph / 2:.1f})" '
+        f'text-anchor="middle" font-size="11" fill="currentColor" opacity="0.72">log₂ (rows)</text>\n'
+        f'  <line x1="{ml}" y1="{mt}" x2="{ml}" y2="{height - mb}" stroke="currentColor" stroke-opacity="0.35"/>\n'
+        f'  <line x1="{ml}" y1="{height - mb}" x2="{width - mr}" y2="{height - mb}" stroke="currentColor" stroke-opacity="0.35"/>\n'
+        f"  {''.join(grid_parts)}\n"
+        f"  {gap_poly}\n"
+        f"  {''.join(lines_parts)}\n"
+        f"  {''.join(dots_parts)}\n"
+        f"  {''.join(x_labels)}\n"
+        f"  {''.join(legend_parts)}\n"
+        f"</svg>"
+    )

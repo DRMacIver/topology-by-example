@@ -1089,3 +1089,17 @@ table.op-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule
 .qg-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
 .qg-pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1rem;
   border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.92rem; }
+
+/* Bounds progress charts & obstruction bounties */
+.bounds-chart-wrap { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0.75rem 0.9rem; margin: 0.9rem 0 1.2rem; overflow-x: auto; }
+.bounds-chart { display: block; width: 100%; max-width: 760px; height: auto; font-family: var(--sans); }
+.bounty-literals { margin: 0.3rem 0; font-family: var(--sans); font-size: 0.9rem; }
+.bounty-lit { white-space: nowrap; }
+.bounty-rationale { margin: 0.35rem 0 0; font-size: 0.88rem; color: var(--muted); }
+.bounty-badge { display: inline-block; margin-left: 0.35rem; padding: 0.08rem 0.4rem;
+  border-radius: 999px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; background: var(--surface); border: 1px solid var(--rule-strong);
+  color: var(--muted); vertical-align: middle; }
+.study-bounds { margin: 1.4rem 0; }
+.study-bounty-list { margin: 0.4rem 0 0; padding-left: 1.2rem; }

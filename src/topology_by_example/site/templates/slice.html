@@ -39,6 +39,25 @@
 {{ m.study_summary(rid) }}
 <p class="algorithm-line">{{ m.algorithm(rid) }}</p>
 
+{% set study_svg = site.bounds_svg(rid) %}
+{% set study_bounties = site.bounties_for_study(rid) %}
+{% if study_svg or study_bounties %}
+<section class="study-bounds" aria-labelledby="bounds-{{ rid }}-h">
+  <h2 id="bounds-{{ rid }}-h">Combinatorial bounds over time</h2>
+  {% if study_svg %}
+  <div class="bounds-chart-wrap">{{ study_svg }}</div>
+  {% endif %}
+  {% if study_bounties %}
+  <p><strong>Open obstruction bounties in this study:</strong></p>
+  <ul class="study-bounty-list">
+    {% for b in study_bounties %}
+    <li><a href="{{ root }}problems/bounds.html#bounties"><code>{{ b.id }}</code></a> — {{ b.title }} (<strong>{{ "{:,}".format(b.remaining_points) }} pts</strong>)</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endif %}
+
 {{ m.hierarchy(rid) }}
 
 {{ m.study(rid, h=2) }}

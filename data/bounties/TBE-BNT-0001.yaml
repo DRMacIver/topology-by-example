@@ -1,0 +1,18 @@
+id: TBE-BNT-0001
+title: "Efimov-type compact Hausdorff obstruction"
+status: open
+literals: [compact, t2, "~sequentially-compact", "~contains-beta-nat"]
+study: compact-hausdorff
+priority_study: true
+points: 20000
+blocked_rows_at_creation: 90
+created_date: "2026-12-17"
+rationale: >-
+  Top condensation-DAG sink in the Compact Hausdorff study, blocking 90
+  unresolved profiles in its down-cone. Asks whether there exists a compact
+  Hausdorff space that is neither sequentially compact nor contains a copy of
+  βℕ (closely linked to Efimov's problem and Fedorchuk's consistent
+  constructions). A ZFC proof/refutation or forcing independence result clears
+  or splits the largest unresolved cluster in compact-hausdorff.
+related_open_problems: []
+claims: []

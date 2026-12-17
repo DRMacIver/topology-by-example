@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% set latest = site.latest_bounds_snapshot %}
+{% set open_bounties = site.open_bounties %}
+{% block title %}Combinatorial bounds &amp; obstruction bounties{% endblock %}
+{% block main %}
+<nav class="crumb" aria-label="Breadcrumb">
+  <a href="{{ root }}problems/index.html">Open problems</a>
+  <span aria-hidden="true"> / </span>
+  <span>Bounds &amp; bounties</span>
+</nav>
+
+<h1>Combinatorial bounds &amp; obstruction bounties</h1>
+<p class="lede">The underlying goal of <em>Topology by Example</em> is to map out the exact combinatorial structure of topological space properties: for a collection of $N$ binary properties, which truth assignments are realised by topological spaces and which are ruled out. We track two Lean-verified counting problems over time: an exact <code>#SAT</code> upper bound (tightened by theorems and SAT-verified symbolic equivalence reductions) and a multi-operator witness-closure lower bound.</p>
+
+{% if latest %}
+{% set mb = latest.main %}
+<ul class="op-metrics" aria-label="Current main-property bounds">
+  <li><strong>{{ "{:,}".format(mb.u_zfc) }}</strong><span>ZFC SAT upper bound ({{ "%.2f"|format(mb.log2_u_zfc) }} bits)</span></li>
+  <li><strong>{{ "{:,.0f}".format(mb.u_zfc_eff) }}</strong><span>SCC-reduced upper bound ({{ "%.2f"|format(mb.log2_u_zfc_eff) }} bits)</span></li>
+  <li><strong>{{ "{:,}".format(mb.l_zfc_eff) }}</strong><span>ZFC witness closure ({{ "%.2f"|format(mb.log2_l_zfc) }} bits)</span></li>
+  <li><strong>{{ "%.2f"|format(mb.remaining_bits) }}</strong><span>remaining effective bits ({{ mb.n_props }} main props)</span></li>
+  <li><strong>{{ open_bounties|length }}</strong><span>open obstruction bounties</span></li>
+  <li><strong>{{ "{:,}".format(site.total_open_bounty_points) }}</strong><span>open bounty points</span></li>
+</ul>
+{% endif %}
+
+<div class="op-actions">
+  <a class="op-btn" href="{{ root }}problems/leaderboard.html">Leaderboard</a>
+  <a class="op-btn" href="#bounties">Obstruction bounties</a>
+  <a class="op-btn" href="#studies-bounds">Study bounds</a>
+  <a class="op-btn" href="#scoring-policy">How row scoring works</a>
+</div>
+
+{% if latest %}
+<section class="op-section" aria-labelledby="global-charts-h">
+  <h2 id="global-charts-h">Logarithmic bounds over time</h2>
+  <p>Each curve plots $\log_2$ of the row count so that cutting the remaining search space in half is always a uniform vertical step of $1.0$ bit, and adding a new property unlocks at most $1.0$ bit. The shaded band between the effective upper bound and the ZFC witness closure represents the remaining combinatorial gap.</p>
+  <div class="bounds-chart-wrap">
+    {{ site.bounds_svg("main") }}
+  </div>
+  {% if latest.all_props %}
+  <div class="bounds-chart-wrap">
+    {{ site.bounds_svg("all") }}
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="op-section" id="bounties" aria-labelledby="bounties-h">
+  <h2 id="bounties-h">Curated obstruction bounties</h2>
+  <p>Full property-assignment rows are the primary scored object. On top of row-resolution points, we mint curated bonus bounties on minimal property tuples identified as key bottlenecks—especially large condensation-DAG sinks in priority studies. Proving one direction consistent with ZFC earns half the bounty and leaves the remaining half open.</p>
+  {% if site.bounties %}
+  <div class="op-table-wrap">
+    <table class="op-table">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Obstruction tuple &amp; rationale</th>
+          <th scope="col">Study</th>
+          <th scope="col">Blocked rows</th>
+          <th scope="col">Bounty</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for b in site.bounties %}
+        <tr>
+          <td><code>{{ b.id }}</code></td>
+          <td>
+            <strong>{{ b.title }}</strong>
+            <div class="bounty-literals">
+              {% for lit in b.literals %}
+                {% set neg = lit.startswith("~") %}
+                {% set pid = lit[1:] if neg else lit %}
+                <span class="bounty-lit">{% if neg %}¬{% endif %}{% if pid in site.c.properties %}{{ site.link("property", pid, root) }}{% else %}<code>{{ pid }}</code>{% endif %}</span>{% if not loop.last %} ∧ {% endif %}
+              {% endfor %}
+            </div>
+            <p class="bounty-rationale">{{ b.rationale }}</p>
+          </td>
+          <td>
+            {% if b.study and b.study in site.c.slices %}
+              {{ site.link("slice", b.study, root) }}
+              {% if b.priority_study %}<span class="bounty-badge">priority</span>{% endif %}
+            {% else %}
+              <span class="muted">Global (main)</span>
+            {% endif %}
+          </td>
+          <td>{{ "{:,}".format(b.blocked_rows_at_creation) if b.blocked_rows_at_creation is not none else "—" }}</td>
+          <td><strong>{{ "{:,}".format(b.remaining_points if b.status in ("open", "half_claimed") else b.points) }}</strong></td>
+          <td><code>{{ b.status }}</code></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No obstruction bounties are currently listed.</p>
+  {% endif %}
+</section>
+
+{% if latest and latest.studies %}
+<section class="op-section" id="studies-bounds" aria-labelledby="studies-bounds-h">
+  <h2 id="studies-bounds-h">Study bounds snapshot</h2>
+  <p>Each study is a focused slice of the main combinatorial space; click any study to view its monograph, witness recipes, and logarithmic progress chart over time.</p>
+  <div class="op-table-wrap">
+    <table class="op-table">
+      <thead>
+        <tr>
+          <th scope="col">Study</th>
+          <th scope="col">Props</th>
+          <th scope="col">U<sub>ZFC</sub></th>
+          <th scope="col">U<sub>ZFC,eff</sub></th>
+          <th scope="col">L<sub>ZFC</sub></th>
+          <th scope="col">SCCs</th>
+          <th scope="col">Remaining bits</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for sid in site.study_order(site.c.slices) %}
+        {% if sid in latest.studies %}
+        {% set sb = latest.studies[sid] %}
+        <tr>
+          <td>{{ site.link("slice", sid, root) }}</td>
+          <td>{{ sb.n_props }}</td>
+          <td>{{ "{:,}".format(sb.u_zfc) }}</td>
+          <td>{{ "{:,.1f}".format(sb.u_zfc_eff) if sb.effective_independent_rows is not none else "{:,}".format(sb.u_zfc_eff|int) }}</td>
+          <td>{{ "{:,}".format(sb.l_zfc_eff) }}</td>
+          <td>{{ "{:,}".format(sb.scc_count) if sb.scc_count is not none else "—" }}</td>
+          <td><strong>{{ "%.3f"|format(sb.remaining_bits) }}</strong></td>
+        </tr>
+        {% endif %}
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+<section class="op-section" id="scoring-policy" aria-labelledby="scoring-policy-h">
+  <h2 id="scoring-policy-h">How row-resolution scoring works</h2>
+  <ul>
+    <li><strong>Logarithmic &amp; telescoping ({{ "{:,}".format(site.scoring_points_per_bit) }} points / bit on <code>main</code>):</strong> The remaining gap potential is $G = \max(0,\; u_{\mathrm{eff}} - l_{\mathrm{eff}})$ where $u_{\mathrm{eff}} = \tfrac{1}{2}\log_2 U_{\mathrm{ZFC,eff}} + \tfrac{1}{2}\log_2 U_{\mathrm{cons,eff}}$ and $l_{\mathrm{eff}} = \tfrac{1}{2}\log_2 L_{\mathrm{ZFC,eff}} + \tfrac{1}{2}\log_2 L_{\mathrm{cons,eff}}$. Every verified step earns $\lfloor \Delta G \times {{ "{:,}".format(site.scoring_points_per_bit) }} \rfloor$ points; telescoping guarantees the total points available for any property set are strictly bounded regardless of how work is split across pull requests.</li>
+    <li><strong>Full vs. half credit:</strong> A ZFC theorem or ZFC space construction moves both the ZFC and consistency bounds and earns <strong>100% credit</strong>. A one-sided consistency exclusion or conditional construction moves only the consistency bound and earns <strong>50% credit</strong>.</li>
+    <li><strong>Equivalent rows &amp; directed edges:</strong> A Lean-verified operator equivalence (an SCC collapse or symbolic reduction) earns the same credit as resolving all but one row of each strongly connected component. A one-way existence implication $A \to B$ between unresolved rows reduces the meta-<code>#SAT</code> upper-set count from $2^2 = 4$ to $3$ ($\approx 41.5\%$ of an SCC collapse), with the remaining $\approx 58.5\%$ awarded when the reverse edge closes the cycle.</li>
+    <li><strong>{{ site.scoring_cooldown_days }}-day new-property cooldown:</strong> Adding a new property earns <strong>0 points</strong> on rows split by that property in the PR that adds it; however, the PR is still evaluated projected onto pre-existing properties, so any spillover implications that resolve old rows earn <strong>100% credit</strong>. For the first {{ site.scoring_cooldown_days }} days after a property’s <code>added_date</code>, extra bits attributable to that young property are linearly damped by $\mathrm{age}/{{ site.scoring_cooldown_days }}$, and no obstruction bounties may be minted on properties still in cooldown.</li>
+  </ul>
+</section>
+{% endblock %}

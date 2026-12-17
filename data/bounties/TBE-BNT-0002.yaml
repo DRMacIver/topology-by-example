@@ -1,0 +1,19 @@
+id: TBE-BNT-0002
+title: "Small non-sequentially-compact compact Hausdorff obstruction (Booth's lemma frontier)"
+status: open
+literals: [compact, t2, cardinality-at-most-c, "~sequentially-compact"]
+study: compact-hausdorff
+priority_study: true
+points: 15000
+blocked_rows_at_creation: 87
+created_date: "2026-12-17"
+rationale: >-
+  Second-largest condensation-DAG sink in the Compact Hausdorff study (87
+  profiles in compact-hausdorff; 432 unresolved profiles in main[compact, t2]).
+  Under MA + ¬CH / Booth's lemma every compact Hausdorff space of cardinality
+  at most c (or weight < 𝔭) behaves far more sequentially, whereas CH/splitting-
+  number models yield small non-sequentially-compact compacta. Formalising
+  sharp ZFC/independence bounds here unlocks a major chunk of the compact
+  Hausdorff frontier.
+related_open_problems: []
+claims: []

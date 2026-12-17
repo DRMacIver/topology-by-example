@@ -1,0 +1,474 @@
+schema_version: 1
+points_per_bit_main: 20000
+new_property_cooldown_days: 7
+snapshots:
+- id: 2026-12-17-baseline-pre-blowup
+  date: '2026-12-16'
+  commit: 2904de8ef
+  label: Pre-blowup baseline (main)
+  main:
+    n_props: 68
+    u_zfc: 13232229
+    u_cons: 7759279
+    l_zfc_named: 594
+    u_zfc_reduced: 13232229
+    u_cons_reduced: 7759279
+    l_zfc_closure: 117394
+    l_cons_named: 671
+    backend: pyganak
+    remaining_bits: 6.4315
+    remaining_bits_zfc: 6.8166
+  all:
+    n_props: 305
+    u_zfc: 430175847440591697197
+    u_cons: 262583741044238387515
+    l_zfc_named: 786
+    u_zfc_reduced: 430175847440591697197
+    l_cons_named: 887
+    backend: pyganak
+    remaining_bits: 58.4818
+    remaining_bits_zfc: 58.9251
+  studies:
+    biconnected-polish-spaces:
+      n_props: 12
+      u_zfc: 125
+      u_cons: 125
+      l_zfc_named: 1
+      u_zfc_reduced: 125
+      u_cons_reduced: 125
+      l_zfc_closure: 1
+      l_cons_closure: 1
+      backend: analytic
+      remaining_bits: 6.9658
+      remaining_bits_zfc: 6.9658
+    compact-connected-cw-complexes:
+      n_props: 19
+      u_zfc: 453
+      u_cons: 453
+      l_zfc_named: 87
+      u_zfc_reduced: 453
+      u_cons_reduced: 453
+      l_zfc_closure: 87
+      l_cons_closure: 87
+      backend: analytic
+      remaining_bits: 2.3804
+      remaining_bits_zfc: 2.3804
+    compact-hausdorff:
+      n_props: 28
+      u_zfc: 598
+      u_cons: 428
+      l_zfc_named: 47
+      u_zfc_reduced: 598
+      u_cons_reduced: 428
+      l_zfc_closure: 47
+      l_cons_closure: 47
+      backend: pyganak
+      remaining_bits: 3.4281
+      remaining_bits_zfc: 3.6694
+    compactness:
+      n_props: 7
+      u_zfc: 22
+      u_cons: 22
+      l_zfc_named: 21
+      u_zfc_reduced: 22
+      u_cons_reduced: 22
+      l_zfc_closure: 21
+      l_cons_closure: 21
+      backend: trivial
+      remaining_bits: 0.0671
+      remaining_bits_zfc: 0.0671
+    connectedness:
+      n_props: 10
+      u_zfc: 41
+      u_cons: 41
+      l_zfc_named: 35
+      u_zfc_reduced: 41
+      u_cons_reduced: 41
+      l_zfc_closure: 35
+      l_cons_closure: 35
+      backend: trivial
+      remaining_bits: 0.2283
+      remaining_bits_zfc: 0.2283
+    connectedness-separation-covering:
+      n_props: 30
+      u_zfc: 1467
+      u_cons: 1467
+      l_zfc_named: 328
+      u_zfc_reduced: 1467
+      u_cons_reduced: 1467
+      l_zfc_closure: 328
+      l_cons_closure: 328
+      backend: pyganak
+      remaining_bits: 2.1611
+      remaining_bits_zfc: 2.1611
+    countability-and-compactness:
+      n_props: 11
+      u_zfc: 88
+      u_cons: 88
+      l_zfc_named: 70
+      u_zfc_reduced: 88
+      u_cons_reduced: 88
+      l_zfc_closure: 70
+      l_cons_closure: 70
+      backend: analytic
+      remaining_bits: 0.3301
+      remaining_bits_zfc: 0.3301
+    homeomorphism-groups:
+      n_props: 23
+      u_zfc: 3163
+      u_cons: 3163
+      l_zfc_named: 65
+      u_zfc_reduced: 3163
+      u_cons_reduced: 3163
+      l_zfc_closure: 65
+      l_cons_closure: 65
+      backend: pyganak
+      remaining_bits: 5.6047
+      remaining_bits_zfc: 5.6047
+    lipham-spaces:
+      n_props: 19
+      u_zfc: 871
+      u_cons: 827
+      l_zfc_named: 24
+      u_zfc_reduced: 871
+      u_cons_reduced: 827
+      l_zfc_closure: 24
+      l_cons_closure: 24
+      backend: analytic
+      remaining_bits: 5.1442
+      remaining_bits_zfc: 5.1816
+    metrizability-normality-compactness:
+      n_props: 11
+      u_zfc: 122
+      u_cons: 122
+      l_zfc_named: 75
+      u_zfc_reduced: 122
+      u_cons_reduced: 122
+      l_zfc_closure: 75
+      l_cons_closure: 75
+      backend: pyganak
+      remaining_bits: 0.7019
+      remaining_bits_zfc: 0.7019
+    non-hausdorff-domain-theory:
+      n_props: 23
+      u_zfc: 1510
+      u_cons: 1510
+      l_zfc_named: 139
+      u_zfc_reduced: 1510
+      u_cons_reduced: 1510
+      l_zfc_closure: 139
+      l_cons_closure: 139
+      backend: pyganak
+      remaining_bits: 3.4414
+      remaining_bits_zfc: 3.4414
+    other-properties:
+      n_props: 26
+      u_zfc: 5226
+      u_cons: 5226
+      l_zfc_named: 163
+      u_zfc_reduced: 5226
+      u_cons_reduced: 5226
+      l_zfc_closure: 163
+      l_cons_closure: 163
+      backend: pyganak
+      remaining_bits: 5.0028
+      remaining_bits_zfc: 5.0028
+    polish-spaces:
+      n_props: 31
+      u_zfc: 2660
+      u_cons: 2660
+      l_zfc_named: 60
+      u_zfc_reduced: 2660
+      u_cons_reduced: 2660
+      l_zfc_closure: 60
+      l_cons_closure: 60
+      backend: pyganak
+      remaining_bits: 5.4703
+      remaining_bits_zfc: 5.4703
+    s1:
+      n_props: 6
+      u_zfc: 20
+      u_cons: 20
+      l_zfc_named: 20
+      u_zfc_reduced: 20
+      u_cons_reduced: 20
+      l_zfc_closure: 20
+      l_cons_closure: 20
+      backend: trivial
+      remaining_bits: 0.0
+      remaining_bits_zfc: 0.0
+    separation:
+      n_props: 9
+      u_zfc: 19
+      u_cons: 19
+      l_zfc_named: 17
+      u_zfc_reduced: 19
+      u_cons_reduced: 19
+      l_zfc_closure: 17
+      l_cons_closure: 17
+      backend: trivial
+      remaining_bits: 0.1605
+      remaining_bits_zfc: 0.1605
+    weak-separation:
+      n_props: 15
+      u_zfc: 249
+      u_cons: 239
+      l_zfc_named: 95
+      u_zfc_reduced: 249
+      u_cons_reduced: 239
+      l_zfc_closure: 95
+      l_cons_closure: 95
+      backend: pyganak
+      remaining_bits: 1.3606
+      remaining_bits_zfc: 1.3901
+  notes: Baseline before adding symbolic Kolmogorov reductions and cardinal blow-up operators (0 points).
+- id: 2026-12-17-kolmogorov-blowups
+  date: '2026-12-17'
+  commit: d96386651
+  label: Kolmogorov blow-ups & bitwise closure
+  main:
+    n_props: 68
+    u_zfc: 13232229
+    u_cons: 7759279
+    l_zfc_named: 594
+    u_zfc_reduced: 11951050
+    u_cons_reduced: 6937768
+    l_zfc_closure: 139508
+    l_cons_named: 671
+    collapsed_rows: 1281179
+    backend: pyganak
+    remaining_bits: 6.0283
+    remaining_bits_zfc: 6.4206
+  all:
+    n_props: 305
+    u_zfc: 430175847440591697197
+    u_cons: 262583741044238387515
+    l_zfc_named: 786
+    u_zfc_reduced: 430175847440591697197
+    l_cons_named: 887
+    backend: pyganak
+    remaining_bits: 58.4818
+    remaining_bits_zfc: 58.9251
+  studies:
+    biconnected-polish-spaces:
+      n_props: 12
+      u_zfc: 125
+      u_cons: 125
+      l_zfc_named: 1
+      u_zfc_reduced: 125
+      u_cons_reduced: 125
+      l_zfc_closure: 1
+      l_cons_closure: 1
+      scc_count: 124
+      effective_independent_rows: 124.0
+      backend: analytic
+      remaining_bits: 6.9658
+      remaining_bits_zfc: 6.9658
+    compact-connected-cw-complexes:
+      n_props: 19
+      u_zfc: 453
+      u_cons: 453
+      l_zfc_named: 87
+      u_zfc_reduced: 453
+      u_cons_reduced: 453
+      l_zfc_closure: 87
+      l_cons_closure: 87
+      scc_count: 366
+      effective_independent_rows: 366.0
+      backend: analytic
+      remaining_bits: 2.3804
+      remaining_bits_zfc: 2.3804
+    compact-hausdorff:
+      n_props: 28
+      u_zfc: 598
+      u_cons: 428
+      l_zfc_named: 47
+      u_zfc_reduced: 598
+      u_cons_reduced: 428
+      l_zfc_closure: 179
+      l_cons_closure: 214
+      scc_count: 419
+      effective_independent_rows: 297.4515
+      backend: pyganak
+      remaining_bits: 1.2062
+      remaining_bits_zfc: 1.4124
+    compactness:
+      n_props: 7
+      u_zfc: 22
+      u_cons: 22
+      l_zfc_named: 21
+      u_zfc_reduced: 22
+      u_cons_reduced: 22
+      l_zfc_closure: 22
+      l_cons_closure: 22
+      scc_count: 0
+      effective_independent_rows: 0.0
+      backend: trivial
+      remaining_bits: 0.0
+      remaining_bits_zfc: 0.0
+    connectedness:
+      n_props: 10
+      u_zfc: 41
+      u_cons: 41
+      l_zfc_named: 35
+      u_zfc_reduced: 30
+      u_cons_reduced: 30
+      l_zfc_closure: 41
+      l_cons_closure: 41
+      scc_count: 0
+      effective_independent_rows: 0.0
+      backend: trivial
+      remaining_bits: 0.0
+      remaining_bits_zfc: 0.0
+    connectedness-separation-covering:
+      n_props: 30
+      u_zfc: 1467
+      u_cons: 1467
+      l_zfc_named: 328
+      u_zfc_reduced: 1334
+      u_cons_reduced: 1313
+      l_zfc_closure: 1448
+      l_cons_closure: 1454
+      scc_count: 19
+      effective_independent_rows: 14.0403
+      backend: pyganak
+      remaining_bits: 0.007
+      remaining_bits_zfc: 0.0139
+    countability-and-compactness:
+      n_props: 11
+      u_zfc: 88
+      u_cons: 88
+      l_zfc_named: 70
+      u_zfc_reduced: 88
+      u_cons_reduced: 73
+      l_zfc_closure: 82
+      l_cons_closure: 84
+      scc_count: 6
+      effective_independent_rows: 5.1699
+      backend: analytic
+      remaining_bits: 0.0441
+      remaining_bits_zfc: 0.0882
+    homeomorphism-groups:
+      n_props: 23
+      u_zfc: 3163
+      u_cons: 3163
+      l_zfc_named: 65
+      u_zfc_reduced: 3163
+      u_cons_reduced: 3163
+      l_zfc_closure: 183
+      l_cons_closure: 183
+      backend: pyganak
+      remaining_bits: 4.1114
+      remaining_bits_zfc: 4.1114
+    lipham-spaces:
+      n_props: 19
+      u_zfc: 871
+      u_cons: 827
+      l_zfc_named: 24
+      u_zfc_reduced: 871
+      u_cons_reduced: 827
+      l_zfc_closure: 24
+      l_cons_closure: 29
+      scc_count: 847
+      effective_independent_rows: 847.0
+      backend: analytic
+      remaining_bits: 5.0077
+      remaining_bits_zfc: 5.1816
+    metrizability-normality-compactness:
+      n_props: 11
+      u_zfc: 122
+      u_cons: 122
+      l_zfc_named: 75
+      u_zfc_reduced: 90
+      u_cons_reduced: 79
+      l_zfc_closure: 110
+      l_cons_closure: 112
+      scc_count: 8
+      effective_independent_rows: 6.0
+      collapsed_rows: 4
+      backend: pyganak
+      remaining_bits: 0.0383
+      remaining_bits_zfc: 0.0766
+    non-hausdorff-domain-theory:
+      n_props: 23
+      u_zfc: 1510
+      u_cons: 1510
+      l_zfc_named: 139
+      u_zfc_reduced: 1510
+      u_cons_reduced: 1510
+      l_zfc_closure: 1426
+      l_cons_closure: 1426
+      scc_count: 84
+      effective_independent_rows: 71.0017
+      backend: pyganak
+      remaining_bits: 0.0701
+      remaining_bits_zfc: 0.0701
+    other-properties:
+      n_props: 26
+      u_zfc: 5226
+      u_cons: 5226
+      l_zfc_named: 163
+      u_zfc_reduced: 3036
+      u_cons_reduced: 2343
+      l_zfc_closure: 1478
+      l_cons_closure: 1500
+      collapsed_rows: 2190
+      backend: pyganak
+      remaining_bits: 0.841
+      remaining_bits_zfc: 1.0385
+    polish-spaces:
+      n_props: 31
+      u_zfc: 2660
+      u_cons: 2660
+      l_zfc_named: 60
+      u_zfc_reduced: 2660
+      u_cons_reduced: 2660
+      l_zfc_closure: 259
+      l_cons_closure: 259
+      backend: pyganak
+      remaining_bits: 3.3604
+      remaining_bits_zfc: 3.3604
+    s1:
+      n_props: 6
+      u_zfc: 20
+      u_cons: 20
+      l_zfc_named: 20
+      u_zfc_reduced: 20
+      u_cons_reduced: 17
+      l_zfc_closure: 20
+      l_cons_closure: 20
+      scc_count: 0
+      effective_independent_rows: 0.0
+      backend: trivial
+      remaining_bits: 0.0
+      remaining_bits_zfc: 0.0
+    separation:
+      n_props: 9
+      u_zfc: 19
+      u_cons: 19
+      l_zfc_named: 17
+      u_zfc_reduced: 11
+      u_cons_reduced: 11
+      l_zfc_closure: 19
+      l_cons_closure: 19
+      scc_count: 0
+      effective_independent_rows: 0.0
+      backend: trivial
+      remaining_bits: 0.0
+      remaining_bits_zfc: 0.0
+    weak-separation:
+      n_props: 15
+      u_zfc: 249
+      u_cons: 239
+      l_zfc_named: 95
+      u_zfc_reduced: 249
+      u_cons_reduced: 239
+      l_zfc_closure: 218
+      l_cons_closure: 221
+      scc_count: 31
+      effective_independent_rows: 24.7207
+      backend: pyganak
+      remaining_bits: 0.134
+      remaining_bits_zfc: 0.155
+  notes: Includes 10 Kolmogorov inverse operators, 20 SAT-verified symbolic reductions, and 35-operator
+    bitwise closure.
