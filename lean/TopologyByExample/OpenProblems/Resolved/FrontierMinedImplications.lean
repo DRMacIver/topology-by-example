@@ -7,53 +7,30 @@ module
 
 import Mathlib.Order.Zorn
 public import TopologyByExample.OpenProblems.FrontierMined.Implications
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Rigid
-import TopologyByExample.Spaces.SparseTwin025
-import TopologyByExample.Spaces.SparseTwin024
 public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
+public import TopologyByExample.Spaces.SparseTwin045
+public import TopologyByExample.Theorems.EngelkingIntegration
+public import TopologyByExample.Theorems.SpaceProperties.DeletedPlankRadial
+public import TopologyByExample.Theorems.SpaceProperties.LineTwoOriginsPowerArc
+public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
+public import TopologyByExample.Theorems.SparseTwin075
+public import TopologyByExample.Theorems.TinyBundle025
+public import TopologyByExample.Theorems.TinyBundle030
+public import TopologyByExample.Theorems.TinyBundle058
 import TopologyByExample.Spaces.DeletedFortCube
-import TopologyByExample.Spaces.DeletedTychonoffPlank
 import TopologyByExample.Spaces.DyadicL2Group
 import TopologyByExample.Spaces.HighDimDispersionPolishSpace
-public import TopologyByExample.Spaces.SparseTwin008
-public import TopologyByExample.Spaces.SparseTwin045
-import TopologyByExample.Spaces.LongRay
-import TopologyByExample.Spaces.SparseTwin051
 import TopologyByExample.Spaces.NovakCofiniteExtension
-public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Spaces.PseudoArc
-import TopologyByExample.Spaces.SparseTwin037
 import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
-import TopologyByExample.Spaces.TopologistsSineCurveChain
-import TopologyByExample.Spaces.SparseTwin055
-import TopologyByExample.Spaces.SorgenfreyPlane
-import TopologyByExample.Spaces.WilanskyUltrafilterSpace
-public import TopologyByExample.Theorems.SparseTwin015
-public import TopologyByExample.Theorems.TinyBundle030
-import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer006
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer012
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer013
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
-import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
-import TopologyByExample.Theorems.HomeomorphismGroupExamples
-import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Theorems.TinyBundle058
-public import TopologyByExample.Theorems.TinyBundle012
-public import TopologyByExample.Theorems.SpaceProperties.LineTwoOriginsPowerArc
-public import TopologyByExample.Theorems.TinyBundle016
-public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
-public import TopologyByExample.Theorems.TinyBundle025
-public import TopologyByExample.Theorems.SparseTwin075
-public import TopologyByExample.Theorems.SpaceProperties.DeletedPlankRadial
-import TopologyByExample.Theorems.MultipleOriginArcs
 import TopologyByExample.Spaces.SigmaProductCantorCube
-import TopologyByExample.Theorems.LeafBundle031
+import TopologyByExample.Spaces.SparseTwin025
+import TopologyByExample.Spaces.SparseTwin037
+import TopologyByExample.Spaces.SparseTwin055
+import TopologyByExample.Spaces.TopologistsSineCurveChain
+import TopologyByExample.Spaces.VanMillPolBaire.Product
+import TopologyByExample.Spaces.WilanskyUltrafilterSpace
+import TopologyByExample.Theorems.MultipleOriginArcs
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedImplications`

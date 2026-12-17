@@ -6,6 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import OAI.Analysis.Part03
+import Mathlib.Analysis.Normed.Module.DoubleDual
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 
 /-!

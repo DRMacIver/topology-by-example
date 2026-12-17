@@ -13,24 +13,11 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Piecewise
 import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Subpath
-public import TopologyByExample.OpenProblems.HoustonAndNadlerContinua
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer009
-public import TopologyByExample.Spaces.SparseTwin001
+public import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.TinyBundle011
-public import TopologyByExample.Theorems.TinyBundle053
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer029
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer019
 public import TopologyByExample.Theorems.Consolidated.SobolewskiContinuumPart02
-public import TopologyByExample.Theorems.Consolidated.TbeOp4000
-public import TopologyByExample.Theorems.Consolidated.TbeOp4000Part02
-public import TopologyByExample.Theorems.Consolidated.TbeOp4204
-import TopologyByExample.Theorems.TinyBundle047
-public import TopologyByExample.Theorems.ForcingBaseTwin092
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer009
 public import TopologyByExample.OpenProblems.Resolved.HoustonAndNadlerContinuaPart01
 public import TopologyByExample.OpenProblems.Resolved.HoustonAndNadlerContinuaPart03
 

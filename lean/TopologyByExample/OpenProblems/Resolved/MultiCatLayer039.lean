@@ -5,13 +5,9 @@ Authors: Deklan Webster, Evgenii Pavlov, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
-public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
-public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
-public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
-public import TopologyByExample.OpenProblems.FrontierMined.Domains
-public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
+public import Mathlib.SetTheory.ZFC.Basic
+public import TopologyByExample.Theorems.CorsonPerfectlyNormal
+import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer004
 public import TopologyByExample.OpenProblems.Resolved.Helpers.KelleySpiral
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer038
@@ -21,12 +17,6 @@ public import TopologyByExample.OpenProblems.Resolved.PearlTopologyProceedings1P
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ3Part03
 public import TopologyByExample.OpenProblems.Resolved.SelectionAndRealsPart03
 public import TopologyByExample.OpenProblems.Resolved.SpmAndArxivSurveysPart02
-public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
-public import TopologyByExample.Theorems.Consolidated.TreeLikePart02
-public import TopologyByExample.Theorems.CorsonPerfectlyNormal
-import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
-import TopologyByExample.Theorems.HereditarySeparability
-import TopologyByExample.Theorems.SparseTwin006
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer039`

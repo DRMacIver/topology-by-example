@@ -6,6 +6,9 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer007
+public import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.Analysis.Normed.Operator.NormedSpace
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.AffineRotations`

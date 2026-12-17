@@ -6,6 +6,13 @@ Authors: Lucas Wiman, Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer073
+public import Mathlib.Topology.Algebra.Group.Quotient
+public import Mathlib.Topology.UnitInterval
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.Instances.AddCircle.Defs
+import Mathlib.Topology.Instances.ZMultiples
+import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer074`

@@ -7,13 +7,11 @@ module
 
 public import TopologyByExample.OpenProblems.DomainProfiles
 import TopologyByExample.Spaces.ChenDcpo
+import TopologyByExample.Spaces.ChenScott
 import TopologyByExample.Spaces.DiscreteReals
 import TopologyByExample.Spaces.DomainTheorySpaces
-import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.EngelkingIntegration
-import TopologyByExample.Theorems.SparseTwin047
-import TopologyByExample.Spaces.ChenScott
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.DomainProfilesPart02`

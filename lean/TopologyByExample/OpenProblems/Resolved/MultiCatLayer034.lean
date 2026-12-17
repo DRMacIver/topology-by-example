@@ -7,12 +7,10 @@ module
 
 public import Mathlib.Algebra.Group.MinimalAxioms
 public import Mathlib.Topology.Instances.ZMod
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
-public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer033
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer035
-public import TopologyByExample.Theorems.Consolidated.TbeOp0201
+public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer033
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer034`

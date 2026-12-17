@@ -15,6 +15,8 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer005
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
+public import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.Order.Ring.Star
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer036

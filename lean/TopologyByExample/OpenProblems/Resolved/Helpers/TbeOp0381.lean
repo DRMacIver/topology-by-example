@@ -12,7 +12,6 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Separation.Regular
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Theorems.Consolidated.TbeOp0019
 public import TopologyByExample.Theorems.Consolidated.TbeOp0381
 import TopologyByExample.Theorems.SparseTwin070
 

@@ -7,8 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.Topology.Connected.LocallyPathConnected
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Axioms.OCAReduction
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
@@ -27,45 +25,22 @@ public import TopologyByExample.OpenProblems.FrontierMined.NamedTUVWXYZ
 public import TopologyByExample.OpenProblems.Opit2Ch01To17
 public import TopologyByExample.OpenProblems.Opit2Ch18To37
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
-public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
+public import TopologyByExample.OpenProblems.SetTheoreticFlagship
+public import TopologyByExample.Spaces.ClubFan
+public import TopologyByExample.Spaces.StationaryStaircase
+public import TopologyByExample.Spaces.TsabanDSpace
+public import TopologyByExample.Theorems.Consolidated.OcaTrivial
+public import TopologyByExample.Theorems.FewerThanContinuum
+public import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
+public import TopologyByExample.Theorems.TinyBundle060
+import TopologyByExample.Spaces.CccComplexSpace
+import TopologyByExample.Spaces.FranklinRajagopalanPower
+import TopologyByExample.Theorems.DyadicCardinalCriteria
+import TopologyByExample.Theorems.FixedMore
 import TopologyByExample.OpenProblems.Resolved.GeneralAndOrdered
 public import TopologyByExample.OpenProblems.Resolved.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2
-public import TopologyByExample.OpenProblems.SetTheoreticFlagship
-public import TopologyByExample.Spaces.ClubFan
-import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
-import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-import TopologyByExample.Spaces.DiscreteReals
-import TopologyByExample.Spaces.FranklinRajagopalanPower
-public import TopologyByExample.Spaces.StationaryStaircase
-public import TopologyByExample.Spaces.TsabanDSpace
-public import TopologyByExample.Theorems.TinyBundle012
-import TopologyByExample.Theorems.TinyBundle044
-import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-import TopologyByExample.Theorems.CompactHausdorffTransfers
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Consolidated.OcaTrivial
 public import TopologyByExample.Theorems.CorsonCcc.Independence
-public import TopologyByExample.Theorems.TinyBundle060
-public import TopologyByExample.Theorems.CuratedPruningPass1
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DomainTheoryCore
-import TopologyByExample.Theorems.DyadicCardinalCriteria
-public import TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Theorems.FewerThanContinuum
-import TopologyByExample.Theorems.FixedMore
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.TinyBundle004
-import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.TinyBundle005
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
-public import TopologyByExample.Theorems.SparseTwin044
-public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer035`

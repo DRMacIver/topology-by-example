@@ -6,40 +6,12 @@ Authors: Lucas Wiman, Evgenii Pavlov, David R. MacIver
 module
 
 public import Mathlib.Topology.Algebra.Group.Subgroup
+import Mathlib.Analysis.CStarAlgebra.Classes
 public import TopologyByExample.OpenProblems.FrontierMined.Polish
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
-import TopologyByExample.Operators.WedgeBlowUpCovering
-public import TopologyByExample.Spaces.ClopenTransversalSeed
-public import TopologyByExample.Spaces.SparseTwin001
-public import TopologyByExample.Spaces.TinyBundle014
-public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
-import TopologyByExample.Spaces.CompleteQBranchingTree.FixedPoint
-import TopologyByExample.Spaces.CompleteQBranchingTree.Noncompact
-public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Spaces.RSWPol
-public import TopologyByExample.Spaces.RigidAttachments
-public import TopologyByExample.Spaces.RigidCompactCombAttachment
-public import TopologyByExample.Spaces.RigidDendrite
-public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
-public import TopologyByExample.Spaces.SparseTwin005
-public import TopologyByExample.Theorems.SparseTwin013
-public import TopologyByExample.Theorems.SparseTwin045
-import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.Consolidated.Deep
 public import TopologyByExample.Theorems.Consolidated.Sweep29
-public import TopologyByExample.Theorems.Consolidated.Sweep30Part03
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part04
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.OpenProblemSpaceProperties
-public import TopologyByExample.Theorems.PolishSpacesAtlasBase
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesClassic1
-public import TopologyByExample.Theorems.PolishSpacesClassic2
-public import TopologyByExample.Theorems.PolishSpacesExamples
-public import TopologyByExample.Theorems.PolishSpacesDimDecomp
-public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.PolishSpacesSphereRP2
-public import TopologyByExample.Theorems.TinyBundle029
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedPolishPart02`

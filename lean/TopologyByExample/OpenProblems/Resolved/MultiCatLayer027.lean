@@ -7,15 +7,16 @@ module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.MetricSpace.Gluing
+public import Mathlib.Topology.Algebra.Nonarchimedean.Basic
 public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 public import TopologyByExample.OpenProblems.GeneralAndOrdered
 public import TopologyByExample.OpenProblems.Opit2Ch01To17
 public import TopologyByExample.OpenProblems.Opit2Ch57To70
 public import TopologyByExample.OpenProblems.QagtPartQ3
-public import TopologyByExample.OpenProblems.Resolved.CpTheoryAndFunctionSpaces
-public import TopologyByExample.OpenProblems.Resolved.Helpers.Dimension
 public import TopologyByExample.OpenProblems.TkachukCpVol4
 public import TopologyByExample.OpenProblems.TopologicalGroups
+public import TopologyByExample.OpenProblems.Resolved.CpTheoryAndFunctionSpaces
+public import TopologyByExample.OpenProblems.Resolved.Helpers.Dimension
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer027`

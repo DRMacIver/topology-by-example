@@ -5,7 +5,6 @@ Authors: David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
@@ -13,45 +12,16 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-public import TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard01
-public import TopologyByExample.Spaces.DiscreteErdosStars
 public import TopologyByExample.Spaces.RigidCubeQuotient.Puncture
 public import TopologyByExample.Spaces.RigidTreeProperties
-import TopologyByExample.Theorems.BinaryCW
-import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.CompactHausdorffClasses
-import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.Theorems.CompactHausdorffTransfers
-import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.CuratedPruningPass1
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DomainTheoryCore
-import TopologyByExample.Theorems.EngelkingIntegration
-import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.HomeomorphismGroupBoost
-import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.MetricRealcompactness
-import TopologyByExample.Theorems.PSpaces
-import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.PathToArc
-public import TopologyByExample.Theorems.PolishSpacesCore
-import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SizeThreeGapResolutions
-import TopologyByExample.Theorems.SizeTwoGapResolutions
-public import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.Theorems.SparseTwin009
+import TopologyByExample.Theorems.BinaryCW
+import TopologyByExample.Theorems.EngelkingIntegration
 import TopologyByExample.Theorems.SparseTwin016
-import TopologyByExample.Theorems.SparseTwin059
-import TopologyByExample.Theorems.SparseTwin085
+import TopologyByExample.Theorems.TinyBundle015
 import TopologyByExample.Theorems.TriageBatch2Theorems
 import TopologyByExample.Theorems.TriageBatch4Theorems
-public import TopologyByExample.Theorems.UniqueSequentialLimits
-import TopologyByExample.Theorems.TinyBundle015
-import TopologyByExample.Theorems.TinyBundle067
+public import TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard01
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer001`

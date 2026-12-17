@@ -9,6 +9,8 @@ import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.ShrinkingLemma
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
+public import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.GDelta.MetrizableSpace
 public import TopologyByExample.Theorems.Consolidated.DimensionGap
 
 /-!

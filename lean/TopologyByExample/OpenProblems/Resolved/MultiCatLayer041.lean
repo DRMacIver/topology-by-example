@@ -5,8 +5,9 @@ Authors: Deklan Webster, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
-public import TopologyByExample.Forcing.Layer012
+public import Mathlib.SetTheory.ZFC.Ordinal
+public import Mathlib.Topology.Defs.Basic
+import Mathlib.Order.Bounds.OrderIso
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer040
 
 /-!

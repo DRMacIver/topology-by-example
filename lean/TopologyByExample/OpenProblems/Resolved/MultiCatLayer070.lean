@@ -5,16 +5,23 @@ Authors: Evgenii Pavlov, Lucas Wiman (adapted portions), Deklan Webster, Lucas W
 -/
 module
 
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1
-public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
-public import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
-public import TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin
+public import Mathlib.SetTheory.Cardinal.Defs
+public import Mathlib.Topology.Defs.Sequences
+public import Mathlib.Topology.UnitInterval
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.MetricSpace.Polish
+import Mathlib.Topology.Metrizable.Urysohn
+import Mathlib.Topology.NoetherianSpace
+import Mathlib.Topology.Separation.Connected
+import Mathlib.Topology.UniformSpace.Uniformizable
+import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer067
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer068
-import TopologyByExample.Theorems.TinyBundle009
-import TopologyByExample.Theorems.CollectionwiseNormal
-import TopologyByExample.Theorems.Consolidated.GeneralLayer011
-public import TopologyByExample.Theorems.TinyBundle020
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer070`

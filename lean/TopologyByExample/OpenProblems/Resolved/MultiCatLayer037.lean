@@ -5,24 +5,13 @@ Authors: Lucas Wiman, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.BinarySouslinTree
-public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.SigmaCentred
+import Mathlib.Data.List.GetD
 public import TopologyByExample.OpenProblems.CompactaAndHomogeneity
-public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
-public import TopologyByExample.OpenProblems.Opit1SetTheoretic
-public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
+public import TopologyByExample.Theorems.Consolidated.PerfectNormalPart02
+public import TopologyByExample.Theorems.TowerUltrafilterPoints
 import TopologyByExample.OpenProblems.Resolved.GeneralAndOrdered
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer036
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch01To17
-public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
-public import TopologyByExample.Spaces.CompactHausdorffBatch7GruenhageNyikos
-public import TopologyByExample.Spaces.CompactSuslinInterval
-public import TopologyByExample.Spaces.SparseTwin014
-public import TopologyByExample.Theorems.Consolidated.PerfectNormal
-public import TopologyByExample.Theorems.Consolidated.PerfectNormalPart02
-public import TopologyByExample.Theorems.SparseTwin059
-public import TopologyByExample.Theorems.TowerUltrafilterPoints
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer037`

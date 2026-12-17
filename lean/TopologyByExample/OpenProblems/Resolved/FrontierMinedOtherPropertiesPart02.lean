@@ -19,7 +19,6 @@ public import TopologyByExample.Theorems.Consolidated.Sweep30Part02
 public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
 public import TopologyByExample.Theorems.TinyBundle032
 public import TopologyByExample.Theorems.WedgeAndTailProperties
-import TopologyByExample.Operators.WedgeBlowUpCovering
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedOtherPropertiesPart02`

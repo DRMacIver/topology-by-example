@@ -17,6 +17,7 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0172
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp3216
 public import TopologyByExample.OpenProblems.Resolved.Opit1GeneralContinuaAlgCp
+import Mathlib.Analysis.CStarAlgebra.Classes
 public import TopologyByExample.Theorems.Consolidated.CantorOrbit
 public import TopologyByExample.Theorems.Consolidated.DoubleMidset
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer001

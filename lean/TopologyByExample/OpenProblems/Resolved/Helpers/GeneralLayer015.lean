@@ -6,6 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer014
+public import Mathlib.Topology.UnitInterval
+import Mathlib.Order.CompletePartialOrder
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer015`

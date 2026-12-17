@@ -12,6 +12,7 @@ public import Mathlib.Topology.ContinuousMap.T0Sierpinski
 public import Mathlib.Topology.Order
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.Separation.AlexandrovDiscrete
+import Mathlib.Topology.Algebra.Projectivization
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
@@ -19,35 +20,14 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
+public import TopologyByExample.Theorems.EngelkingIntegration
+public import TopologyByExample.Theorems.SparseTwin016
+public import TopologyByExample.Theorems.TightnessNetworkBounds
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedABC
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedJKLM
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedNamedRS
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedPolish
-public import TopologyByExample.Operators.Product
-import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Spaces.ColumnRefinement
-public import TopologyByExample.Spaces.TinyBundle005
-public import TopologyByExample.Spaces.TinyBundle004
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffTransfers
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
-public import TopologyByExample.Theorems.Consolidated.Sweep30
-public import TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.HewittBaseCondensation
-public import TopologyByExample.Theorems.HomeomorphismGroupOperators
-public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.PolishSpacesSphereRP2
-public import TopologyByExample.Theorems.SparseTwin016
-public import TopologyByExample.Theorems.SparseTwin047
-public import TopologyByExample.Theorems.TightnessNetworkBounds
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer013`

@@ -7,12 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 import TopologyByExample.Spaces.VanMill.Main
-import TopologyByExample.Theorems.TinyBundle063
-import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.HomeomorphismGroupCore
 import TopologyByExample.Theorems.HomeomorphismGroupExamples
-import TopologyByExample.Theorems.HomeomorphismGroupOperators
-import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.TinyBundle055
 
 /-!

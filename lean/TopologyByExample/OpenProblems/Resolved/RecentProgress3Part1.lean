@@ -22,25 +22,21 @@ public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.ShrinkingLemma
+import Mathlib.Analysis.CStarAlgebra.Classes
 public import TopologyByExample.OpenProblems.RecentProgress3Part1
+public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
+public import TopologyByExample.Spaces.SparseTwin017
+public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+public import TopologyByExample.Theorems.Consolidated.TbeOp0149
+import TopologyByExample.Theorems.CompactHausdorffExamples
+import TopologyByExample.Theorems.Consolidated.GeneralLayer035
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer006
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer005
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
-public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.SparseTwin017
-import TopologyByExample.Theorems.CompactHausdorffExamples
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-import TopologyByExample.Theorems.Consolidated.GeneralLayer030
-public import TopologyByExample.Theorems.Consolidated.TbeOp0149
-import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.TinyBundle033
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.GroupTheory.SemidirectProduct
 import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer010
-import TopologyByExample.Theorems.Consolidated.GeneralLayer038
-import TopologyByExample.Theorems.Consolidated.GeneralLayer035
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1`

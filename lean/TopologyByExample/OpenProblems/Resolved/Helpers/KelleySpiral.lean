@@ -7,6 +7,10 @@ module
 
 public import Mathlib.Analysis.Normed.Group.AddCircle
 public import TopologyByExample.OpenProblems.Resolved.Helpers.WijsmanBaire
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.GDelta.MetrizableSpace
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.KelleySpiral`

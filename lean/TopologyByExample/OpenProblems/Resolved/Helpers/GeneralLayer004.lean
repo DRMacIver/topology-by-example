@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Sequences
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer003
+import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.Algebra.Order.Ring.Star
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer004`

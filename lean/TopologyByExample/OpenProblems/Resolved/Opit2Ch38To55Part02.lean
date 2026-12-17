@@ -20,25 +20,25 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Separation.Connected
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.OpenProblems.Opit2Ch38To55
-public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.Quaternion
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Theorems.Consolidated.Bohr
 public import TopologyByExample.Theorems.Consolidated.FreeBoolean
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer037
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer012
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer028
-import TopologyByExample.Theorems.Consolidated.GeneralLayer017
-import TopologyByExample.Theorems.Consolidated.GeneralLayer020
-import TopologyByExample.Theorems.Consolidated.GeneralLayer021
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer037
 public import TopologyByExample.Theorems.Consolidated.Glasner
 public import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
 public import TopologyByExample.Theorems.Consolidated.TbeOp1003
 import TopologyByExample.Spaces.CWManifoldLandmarks
+import TopologyByExample.Theorems.Consolidated.GeneralLayer017
+import TopologyByExample.Theorems.Consolidated.GeneralLayer020
+import TopologyByExample.Theorems.Consolidated.GeneralLayer021
+public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part02`

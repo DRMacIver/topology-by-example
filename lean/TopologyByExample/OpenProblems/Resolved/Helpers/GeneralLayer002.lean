@@ -6,9 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer018
-public import TopologyByExample.Theorems.TinyBundle021
 public import TopologyByExample.Theorems.LuzinSets
 
 /-!

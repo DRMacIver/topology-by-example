@@ -12,7 +12,6 @@ public import Mathlib.SetTheory.Cardinal.Pigeonhole
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer007
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer008
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer017
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer037
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer009`

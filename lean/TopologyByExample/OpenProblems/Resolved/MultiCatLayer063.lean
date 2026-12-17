@@ -7,14 +7,15 @@ module
 
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.Algebra.Order.Group.End
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
-public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer060
-public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer062
-public import TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblems
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer032
 public import TopologyByExample.Theorems.Consolidated.TreeLikePart02
 public import TopologyByExample.Theorems.PolishSpacesOperators
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
+public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer060
+public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer062
+public import TopologyByExample.OpenProblems.Resolved.TkachukCpOpenProblems
 import TopologyByExample.OpenProblems.Resolved.Opit2Ch57To70
 
 /-!

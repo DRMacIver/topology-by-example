@@ -8,10 +8,26 @@ module
 import Mathlib.GroupTheory.FreeGroup.Reduce
 public import Mathlib.Order.Disjointed
 public import Mathlib.Topology.Maps.Proper.Basic
-public import TopologyByExample.OpenProblems.Opit1SetTheoretic
-public import TopologyByExample.OpenProblems.Opit2Ch18To37
-public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
-public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Topology.Instances.ZMod
+public import Mathlib.Topology.UnitInterval
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Tactic.LinearCombination.Lemmas
+import Mathlib.Topology.AlexandrovDiscrete
+import Mathlib.Topology.Algebra.Group.Torsor
+import Mathlib.Topology.Compactness.CountablyCompact
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.NoetherianSpace
+import Mathlib.Topology.Path
+import Mathlib.Topology.Separation.Connected
+import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups2Part02
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer009
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer030
@@ -23,12 +39,6 @@ public import TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37Part02
 public import TopologyByExample.OpenProblems.Resolved.QagtPartQ2Part05
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1
 public import TopologyByExample.OpenProblems.Resolved.TkachukCpVol4
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer013
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer022
-import TopologyByExample.Theorems.Consolidated.GeneralLayer030
-public import TopologyByExample.Theorems.SparseTwin003
-public import TopologyByExample.Theorems.SparseTwin006
-import TopologyByExample.Theorems.SparseTwin007
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.MultiCatLayer066`

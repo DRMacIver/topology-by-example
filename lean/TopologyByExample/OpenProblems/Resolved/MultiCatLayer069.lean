@@ -7,8 +7,13 @@ module
 
 public import Mathlib.Topology.Compactification.StoneCech
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.OpenProblems.Opit2Ch38To55
-public import TopologyByExample.OpenProblems.QagtPartQ3
+public import Mathlib.Topology.MetricSpace.Closeds
+public import Mathlib.Topology.Path
+import Mathlib.Analysis.Complex.Circle
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.GDelta.MetrizableSpace
+import Mathlib.Topology.UniformSpace.Uniformizable
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0696
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer067
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer068

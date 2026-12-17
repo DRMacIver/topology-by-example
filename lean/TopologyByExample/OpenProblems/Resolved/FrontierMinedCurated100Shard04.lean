@@ -21,63 +21,40 @@ import Mathlib.Topology.Instances.Discrete
 public import Mathlib.Topology.Instances.ZMod
 public import Mathlib.Topology.NatEmbedding
 public import Mathlib.Topology.Sequences
-import TopologyByExample.ForbiddenTriples.Cardinals
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
-public import TopologyByExample.Spaces.RationalSlopeFan
-public import TopologyByExample.Spaces.SparseTwin017
 public import TopologyByExample.Spaces.CantorBranchRefinement
 public import TopologyByExample.Spaces.CountableClosureRefinement
-public import TopologyByExample.Spaces.SeparableRigidCW
-public import TopologyByExample.Spaces.SparseTwin014
-public import TopologyByExample.Spaces.EventuallyConstantOmegaOneENat
-public import TopologyByExample.Spaces.LabelledOmegaOne
 public import TopologyByExample.Spaces.IntervalSuspension
-public import TopologyByExample.Spaces.SparseTwin039
 public import TopologyByExample.Spaces.KnasterKuratowskiSheets
+public import TopologyByExample.Spaces.LabelledOmegaOne
+public import TopologyByExample.Spaces.RationalSlopeFan
 public import TopologyByExample.Spaces.RemovableRefinement
 public import TopologyByExample.Spaces.SectionIdeal
+public import TopologyByExample.Spaces.SeparableRigidCW
 public import TopologyByExample.Spaces.SparseTwin015
-public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Spaces.SparseTwin017
+public import TopologyByExample.Spaces.SparseTwin039
 public import TopologyByExample.Spaces.Strands
 public import TopologyByExample.Spaces.ThinDeletedReal
 public import TopologyByExample.Spaces.UpperNatRigidSum
-public import TopologyByExample.Theorems.TinyBundle011
-public import TopologyByExample.Theorems.ArcPathTools
-public import TopologyByExample.Theorems.SparseTwin014
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.TinyBundle020
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.SparseTwin056
-public import TopologyByExample.Theorems.SparseTwin060
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
-public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EventuallyConstantFunctionallyHausdorff
 public import TopologyByExample.Theorems.HairyDendrite
-public import TopologyByExample.Theorems.SparseTwin012
-public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.KnasterDowkerBouquet
-public import TopologyByExample.Theorems.TinyBundle028
-public import TopologyByExample.Theorems.SparseTwin058
-public import TopologyByExample.Theorems.SparseTwin074
 public import TopologyByExample.Theorems.LutzerGDeltaDiagonal
-import TopologyByExample.Theorems.PairDensity
-public import TopologyByExample.Theorems.PolishSpacesExamples
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.RealPowerNotCompletelyNormal
-public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.RigidT0
-import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
-import TopologyByExample.Theorems.SigmaCompactPerfectlyNormalWeight
 public import TopologyByExample.Theorems.SmallSetTopology
+public import TopologyByExample.Theorems.SparseTwin060
 public import TopologyByExample.Theorems.StronglyConnectedPower
 public import TopologyByExample.Theorems.TinyBundle031
 public import TopologyByExample.Theorems.UltrafilterCorkscrewTree
-public import TopologyByExample.Theorems.UniqueSequentialLimits
-import TopologyByExample.Theorems.UniqueSequentialPaths
-public import TopologyByExample.Theorems.SparseTwin009
+import TopologyByExample.ForbiddenTriples.Cardinals
 import TopologyByExample.Theorems.GDeltaProperties
+import TopologyByExample.Theorems.PairDensity
+import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
+import TopologyByExample.Theorems.SigmaCompactPerfectlyNormalWeight
+import TopologyByExample.Theorems.SparseTwin056
+import TopologyByExample.Theorems.UniqueSequentialPaths
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard04`

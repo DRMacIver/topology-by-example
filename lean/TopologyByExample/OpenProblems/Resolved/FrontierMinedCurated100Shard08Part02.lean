@@ -19,10 +19,7 @@ import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.NoetherianSpace
 import Mathlib.Topology.Sober
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Slices.FiniteT0.BundlePart03
-public import TopologyByExample.Slices.FiniteT0.BundlePart04
-public import TopologyByExample.Slices.FiniteT0.BundlePart05
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 public import TopologyByExample.Spaces.BernsteinMichaelLine
 public import TopologyByExample.Spaces.BetaNatClusterClosure
 public import TopologyByExample.Spaces.CWManifoldLandmarks
@@ -31,50 +28,30 @@ public import TopologyByExample.Spaces.CountableExceptionHedgehog
 public import TopologyByExample.Spaces.FiniteModificationPower
 public import TopologyByExample.Spaces.HewittCondensedBernsteinNiemytzki
 public import TopologyByExample.Spaces.IsolatedRationalsLine
-public import TopologyByExample.Spaces.RealDirectSumWedge
-public import TopologyByExample.Spaces.SparseTwin042
 public import TopologyByExample.Spaces.LexicographicPlaneGroup
 public import TopologyByExample.Spaces.MadNoetherian
-public import TopologyByExample.Spaces.SierpinskiSum
 public import TopologyByExample.Spaces.MichaelLine
-import TopologyByExample.Spaces.QuasicomponentPairs
 public import TopologyByExample.Spaces.RationalComb
-public import TopologyByExample.Spaces.RealDirectSum
+public import TopologyByExample.Spaces.RealDirectSumWedge
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.ShrinkingBouquet
-public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Spaces.TraceCodeSpace
-public import TopologyByExample.Spaces.SparseTwin048
+public import TopologyByExample.Spaces.SierpinskiSum
 public import TopologyByExample.Spaces.SparseTwin035
+public import TopologyByExample.Spaces.SparseTwin042
+public import TopologyByExample.Spaces.SparseTwin048
+public import TopologyByExample.Spaces.TraceCodeSpace
 public import TopologyByExample.Spaces.UnitIntervalUpperENat
 public import TopologyByExample.Spaces.UpperUnitIntervalHalf
-public import TopologyByExample.Theorems.TinyBundle011
-public import TopologyByExample.Theorems.SparseTwin011
-public import TopologyByExample.Theorems.SparseTwin021
-public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWDispersion
-public import TopologyByExample.Theorems.SparseTwin031
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
-import TopologyByExample.Theorems.CompactHausdorffProperties
-import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.SparseTwin015
-import TopologyByExample.Theorems.Consolidated.KorovinOrbits
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.TinyBundle015
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.SparseTwin004
-import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.NoetherianLocallyPathConnected
-public import TopologyByExample.Theorems.SparseTwin051
 public import TopologyByExample.Theorems.HyperconnectedDispersion
-public import TopologyByExample.Theorems.SparseTwin008
-public import TopologyByExample.Theorems.PathToArc
+public import TopologyByExample.Theorems.NoetherianLocallyPathConnected
 public import TopologyByExample.Theorems.SierpinskiProduct
-public import TopologyByExample.Theorems.SparseTwin005
 public import TopologyByExample.Theorems.SparseTwin074
-import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SubmetrizableCccCard
-public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
+public import TopologyByExample.Theorems.TinyBundle015
+import TopologyByExample.Spaces.QuasicomponentPairs
+import TopologyByExample.Theorems.Consolidated.KorovinOrbits
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedCurated100Shard08Part02`

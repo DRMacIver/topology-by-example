@@ -12,7 +12,6 @@ import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 import TopologyByExample.Spaces.VanMill.Main
 import TopologyByExample.Theorems.TinyBundle063
-import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart03`

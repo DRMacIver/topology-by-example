@@ -6,15 +6,13 @@ Authors: Lucas Wiman, Deklan Webster
 module
 
 public import Mathlib.Tactic.Group
-public import TopologyByExample.OpenProblems.RecentProgress3Part1
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer027
+public import TopologyByExample.Theorems.Consolidated.TbeOp2656
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer012
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0322
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1Part02
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer027
-public import TopologyByExample.Theorems.Consolidated.TbeOp0322
-public import TopologyByExample.Theorems.Consolidated.TbeOp2656
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1Part03`

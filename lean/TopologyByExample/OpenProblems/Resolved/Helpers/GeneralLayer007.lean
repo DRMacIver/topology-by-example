@@ -12,18 +12,14 @@ public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.ConcentricCircles
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer012
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer014
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer030
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer017
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer007`

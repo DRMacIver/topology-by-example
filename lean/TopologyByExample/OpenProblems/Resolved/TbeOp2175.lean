@@ -5,12 +5,9 @@ Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GammaSets
 public import TopologyByExample.OpenProblems.SelectionAndReals
-import TopologyByExample.Theorems.Consolidated.GeneralLayer029
-public import TopologyByExample.Theorems.Consolidated.TbeOp1003
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GammaSets
 
 /-!
 # `TBE-OP-2175` (extracted from `SelectionAndRealsPart02`)

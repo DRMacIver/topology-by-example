@@ -6,30 +6,18 @@ Authors: Evgenii Pavlov, Lucas Wiman, Deklan Webster, David R. MacIver
 module
 
 public import Mathlib.SetTheory.Cardinal.Regular
-public import TopologyByExample.Axioms.Independence.BinarySouslinTree
-public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.Independence.CH
-public import TopologyByExample.Axioms.Independence.Diamond
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer012
-public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0381
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
 public import TopologyByExample.Spaces.CompactSuslinInterval
-public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Theorems.Consolidated.GeneralLayer037
-import TopologyByExample.Theorems.Consolidated.GeneralLayer021
-public import TopologyByExample.Theorems.Consolidated.Morita
 public import TopologyByExample.Theorems.Consolidated.TbeOp0555
-public import TopologyByExample.Theorems.SparseTwin044
 public import TopologyByExample.Theorems.DowkerAlephTwo.Space
-import TopologyByExample.Theorems.SparseTwin009
 public import TopologyByExample.Theorems.KappaDowker
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.SmallDiagonalReflection
 import TopologyByExample.Theorems.Morita.ConjecturesBC
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer012
+public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0381
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.SetTheoreticFlagship`

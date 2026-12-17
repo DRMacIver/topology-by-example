@@ -26,29 +26,15 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242Part02
 public import TopologyByExample.OpenProblems.TopologicalGroups
 public import TopologyByExample.Spaces.SigmaProduct.PerfectGroup
-public import TopologyByExample.Theorems.SparseTwin022
-public import TopologyByExample.Theorems.SparseTwin007
-public import TopologyByExample.Theorems.SparseTwin049
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer034
-import TopologyByExample.Theorems.Consolidated.GeneralLayer032
-import TopologyByExample.Theorems.Consolidated.GeneralLayer036
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer012
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer030
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer033
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer017
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer020
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer021
-public import TopologyByExample.Theorems.Consolidated.GeneralLayer026
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer024
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer026
 public import TopologyByExample.Theorems.Consolidated.TbeOp0051
 public import TopologyByExample.Theorems.Consolidated.TbeOp0326
 public import TopologyByExample.Theorems.Consolidated.TbeOp3311
 public import TopologyByExample.Theorems.DeLaVega
 public import TopologyByExample.Theorems.EngelkingIntegration
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic1
-import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.TopologicalGroups`
