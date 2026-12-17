@@ -12,7 +12,7 @@
   <tbody>
     <tr><td><strong><code>YES</code></strong></td><td>Provably true in every model satisfying your base assumptions (ZFC by default). Accompanied by an English proof, a Lean&nbsp;4 proof, and witness assignments for top-level existentials.</td></tr>
     <tr><td><strong><code>NO</code></strong></td><td>Provably false in every model satisfying your base assumptions. Accompanied by a refutation proof (or a counterexample witness for a universal query).</td></tr>
-    <tr><td><strong><code>INDEPENDENT</code></strong></td><td>Provably neither a theorem nor a refutation of your base assumptions: the engine found two certified consistent extensions of ZFC (one yielding <code>YES</code> and one yielding <code>NO</code>), and displays both branches with proofs.</td></tr>
+    <tr><td><strong><code>INDEPENDENT</code></strong></td><td>Decided oppositely in two certified consistent extensions of ZFC: the engine found one certified extension yielding <code>YES</code> and another yielding <code>NO</code>, and displays both branches with proofs (see <a href="{{ root }}about.html#forcing-scope">forcing certificate boundaries</a>).</td></tr>
     <tr><td><strong><code>UNKNOWN</code></strong></td><td>Neither proved nor refuted from the current verified library. When one direction is proved in a certified consistent extension, the verdict is highlighted as <strong><code>UNKNOWN — PARTIAL ANSWER (CONSISTENT YES)</code></strong> or <strong><code>(CONSISTENT NO)</code></strong>, keeping the question honestly open while surfacing the verified consistency witness.</td></tr>
   </tbody>
 </table>

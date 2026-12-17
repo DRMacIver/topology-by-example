@@ -61,5 +61,4 @@ future revision of the scoring system.
 ---
 
 This document was written by Antigravity (Google's AI model) and updated by Codex
-(OpenAI's AI model) working under the direction of David R. MacIver, who reviews it
-and is responsible for it.
+(OpenAI's AI model) working under the direction of David R. MacIver.

@@ -1,9 +1,11 @@
 # Two-Tier Bulk Textbook Imports & Book-Formalization Guide
 
-Bulk formalizations of whole textbooks (such as Engelking's *General Topology*, already
-imported under `lean/Textbooks/Engelking/`) are imported **raw**, kernel-checked once,
-and connected to the canonical library through a thin semantic shim—rather than rewritten
-upfront to Mathlib polish.
+Bulk AI-generated formalizations of textbooks (such as Engelking's *General Topology* and
+Halbeisen's *Combinatorial Set Theory*, imported under `lean/Textbooks/`) are imported **raw**,
+kernel-checked once (with zero `sorry` and zero extra axioms, outside Mathlib's standard linter
+set and without independent line-by-line statement audits against the printed books), and
+connected to the canonical library on demand through a thin semantic shim — rather than rewritten
+upfront to Mathlib polish or presented as audited textbook editions.
 
 ---
 
