@@ -1,0 +1,196 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\title[Tychonoff Spaces Not Closed Images of Groups]{Tychonoff Spaces That Are Not Closed Continuous Images of Any Topological Group}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (Lean 4 proof reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that the one-point compactification $D^*$ of any uncountable discrete space $D$ cannot be represented as the image of any topological group $G$ (not assumed Hausdorff or abelian) under a continuous closed surjection. Given a continuous closed surjection $f : G \to D^*$ and a section $s : D \to G$ choosing one lift of each isolated point, a maximality argument using Zorn's lemma and closedness of $f$ shows that for every identity neighbourhood $V$ of $G$ there is a finite colouring of $D$ in which same-coloured lifts $s(j), s(k)$ satisfy both $s(j)^{-1} s(k) \in V$ and $s(j) s(k)^{-1} \in V$. Applying this to an identity neighbourhood adapted to each open fibre $f^{-1}(\{i\})$ and invoking the infinite Ramsey theorem for pairs on a subset of $D$ with uniform palette size produces distinct points $a, b \in D$ and a point $k \in D$ such that $s(a)\,s(k)^{-1}\,s(b)$ lies simultaneously in $f^{-1}(\{a\})$ and $f^{-1}(\{b\})$, a contradiction. Taking $D$ to be the discrete real line yields a compact, zero-dimensional, hereditarily paracompact Hausdorff space answering all three cases (Tychonoff, regular $T_1$, and Hausdorff) of Open Problem~5.3.6 of Arhangel'skii and Tkachenko (2008) in the negative.
+\end{abstract}
+\JournalMasthead{TBE-J-00044}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (Lean~4 proof reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0659}, \TbeOpNum{1128}, and \TbeOpNum{1933}. Article page: \url{https://topologybyexample.com/journal/00044/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Understanding which topological spaces arise as continuous images of topological groups under special classes of mappings is a central theme in topological algebra; see, for instance, Arhangel'skii's survey~\cite{Arhangelskii1987} and Jan van Mill's study of closed images of topological groups~\cite{vanMill1985}. In their monograph \emph{Topological Groups and Related Structures}~\cite[Sec.~5.3, p.~316]{AT2008}, A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko posed the following three-part question:
+\begin{itemize}
+  \item \emph{Open Problem~5.3.6 (Tychonoff case, \TbeOp{0659})}: Can every nonempty Tychonoff space be represented as the image of a Hausdorff topological group under a closed continuous mapping?
+  \item \emph{Open Problem~5.3.6 (regular case, \TbeOp{1128})}: Can every nonempty regular $T_1$ space be represented as the image of a Hausdorff topological group under a closed continuous mapping?
+  \item \emph{Open Problem~5.3.6 (Hausdorff case, \TbeOp{1933})}: Can every nonempty Hausdorff space be represented as the image of a Hausdorff topological group under a closed continuous mapping?
+\end{itemize}
+
+Recall that for any discrete topological space $D$, its \emph{one-point compactification} (or \emph{Fort space} on $D$; see~\cite[Space~24]{SS1978}) is the space $D^* = D \cup \{\infty\}$ (where $\infty \notin D$) whose open sets are all subsets of $D$ together with all subsets $U \subseteq D^*$ containing $\infty$ such that $D^* \setminus U$ is finite. Equivalently, every point $i \in D$ is isolated in $D^*$, and the neighbourhoods of $\infty$ are precisely the cofinite subsets of $D^*$ containing $\infty$. The space $D^*$ is always compact and Hausdorff (hence normal, Tychonoff, and regular $T_1$).
+
+In this paper we show in $\ZFC$ that whenever $D$ is uncountable, $D^*$ cannot be obtained as a closed continuous image of any topological group.
+
+\begin{theorem}\label{thm:main}
+Let $D$ be an uncountable discrete topological space and let $G$ be any topological group (not assumed Hausdorff or abelian). There is no continuous, closed surjection $f : G \to D^*$.
+\end{theorem}
+
+\begin{corollary}\label{cor:at536}
+All three cases of Open Problem~5.3.6 of~\cite{AT2008} have a negative answer in $\ZFC$:
+\begin{enumerate}[label=(\roman*)]
+  \item Not every nonempty Tychonoff space is a closed continuous image of a Hausdorff topological group (\TbeOp{0659}).
+  \item Not every nonempty regular $T_1$ space is a closed continuous image of a Hausdorff topological group (\TbeOp{1128}).
+  \item Not every nonempty Hausdorff space is a closed continuous image of a Hausdorff topological group (\TbeOp{1933}).
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Literature status]
+Literature searches through 2026 covering the literature on closed continuous images of topological groups---including Arhangel'skii~\cite{Arhangelskii1987}, van Mill~\cite{vanMill1985}, and Arhangel'skii and Tkachenko~\cite{AT2008}---located no prior published resolution of Open Problem~5.3.6. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Finite colourings from closed mappings}
+
+The first half of the proof extracts a strong two-sided total boundedness property for any section of a continuous closed map onto a Fort space $D^*$. We begin with a general topological lemma that requires no group structure.
+
+\begin{lemma}[Finite centres]\label{lem:finite-centres}
+Let $X$ be a topological space, let $D$ be a discrete space, and let $f : X \to D^*$ be a continuous closed mapping. Suppose $s : D \to X$ satisfies $f(s(i)) = i$ for every $i \in D$, and let $R \subseteq X \times X$ be a relation such that for every $g \in X$, the set $R$ is a neighbourhood of $(g, g)$ in $X \times X$. Then there exists a finite subset $T \subseteq D$ such that for every $i \in D$, there is $j \in T$ with
+\[
+  (s(i), s(j)) \in R \qquad\text{and}\qquad (s(j), s(i)) \in R.
+\]
+\end{lemma}
+
+\begin{proof}
+Define a symmetric relation $\perp$ on $D$ by setting
+\[
+  i \perp j \;\Longleftrightarrow\; \neg\bigl((s(i), s(j)) \in R \;\text{ and }\; (s(j), s(i)) \in R\bigr).
+\]
+Consider the collection $\mathcal{A}$ of all subsets $A \subseteq D$ whose distinct elements are pairwise $\perp$-related, that is, $i \perp j$ for all $i, j \in A$ with $i \neq j$, ordered by inclusion. If $\mathcal{C} \subseteq \mathcal{A}$ is a chain, then any two distinct elements of $\bigcup \mathcal{C}$ belong to a common member of $\mathcal{C}$ and are therefore $\perp$-related, so $\bigcup \mathcal{C} \in \mathcal{A}$. By Zorn's lemma, $\mathcal{A}$ has a maximal element $T \subseteq D$.
+
+We first prove that $\infty \notin f(\cl{s(T)})$. Suppose towards a contradiction that there exists $g \in \cl{s(T)}$ with $f(g) = \infty$. Since $R$ is a neighbourhood of $(g, g)$ in $X \times X$, there exists an open neighbourhood $U$ of $g$ in $X$ such that $U \times U \subseteq R$. Because $g \in \cl{s(T)}$ and $U$ is an open neighbourhood of $g$, there exists $i \in T$ with $s(i) \in U$. Now $\{i\}$ is closed in $D^*$ (its complement $D^* \setminus \{i\}$ contains $\infty$ and has finite complement $\{i\}$, so it is open), and $f(g) = \infty \neq i$. By continuity of $f$, the set
+\[
+  U' \;=\; U \cap f^{-1}\bigl(D^* \setminus \{i\}\bigr)
+\]
+is an open neighbourhood of $g$ in $X$. Again because $g \in \cl{s(T)}$, there exists $j \in T$ with $s(j) \in U'$. Then $f(s(j)) = j \neq i$, so $i \neq j$. On the other hand, both $s(i)$ and $s(j)$ lie in $U$, so $(s(i), s(j)) \in U \times U \subseteq R$ and $(s(j), s(i)) \in U \times U \subseteq R$, contradicting $i \perp j$ for distinct $i, j \in T$.
+
+Thus $\infty \notin f(\cl{s(T)})$. Since $f$ is a closed map, $f(\cl{s(T)})$ is closed in $D^*$, so $D^* \setminus f(\cl{s(T)})$ is an open neighbourhood of $\infty$ in $D^*$. By the definition of the topology on $D^*$, the complement $f(\cl{s(T)})$ is finite. For every $i \in T$ we have $s(i) \in s(T) \subseteq \cl{s(T)}$ and hence $i = f(s(i)) \in f(\cl{s(T)})$, so $T \subseteq f(\cl{s(T)})$; consequently $T$ is finite.
+
+Finally, let $i \in D$ be arbitrary, and suppose towards a contradiction that no $j \in T$ satisfies both $(s(i), s(j)) \in R$ and $(s(j), s(i)) \in R$. Then $i \perp j$ and $j \perp i$ for every $j \in T$, which implies that $T \cup \{i\} \in \mathcal{A}$. By maximality of $T$, we must have $i \in T$. However, $R$ is a neighbourhood of $(s(i), s(i))$ in $X \times X$, so $(s(i), s(i)) \in R$, and therefore $j = i \in T$ satisfies both $(s(i), s(j)) \in R$ and $(s(j), s(i)) \in R$, a contradiction.
+\end{proof}
+
+Specialising \cref{lem:finite-centres} to a topological group yields simultaneous left- and right-uniform total boundedness of the lifts $s(i)$.
+
+\begin{lemma}[Simultaneous two-sided finite colouring]\label{lem:finite-colouring}
+Let $G$ be a topological group with identity element $1$, let $D$ be a discrete space, let $f : G \to D^*$ be a continuous closed mapping, and let $s : D \to G$ satisfy $f(s(i)) = i$ for every $i \in D$. For every neighbourhood $V$ of $1$ in $G$, there exist $n \in \N$ and a colouring $c : D \to \{1, \dots, n\}$ such that for all $i, j \in D$, if $c(i) = c(j)$ then
+\[
+  s(i)^{-1}\,s(j) \in V \qquad\text{and}\qquad s(i)\,s(j)^{-1} \in V.
+\]
+\end{lemma}
+
+\begin{proof}
+By continuity of multiplication at $(1, 1)$, choose a neighbourhood $W$ of $1$ in $G$ such that $W \cdot W \subseteq V$. Define $R \subseteq G \times G$ by
+\[
+  (x, y) \in R \;\Longleftrightarrow\; x^{-1} y \in W \;\text{ and }\; x y^{-1} \in W.
+\]
+For each $g \in G$, both maps $(x, y) \mapsto x^{-1} y$ and $(x, y) \mapsto x y^{-1}$ are continuous on $G \times G$ and send $(g, g)$ to $1 \in W$; hence $R$ is a neighbourhood of $(g, g)$ in $G \times G$.
+
+By \cref{lem:finite-centres}, there exists a finite subset $T \subseteq D$ such that for every $i \in D$ we may pick $k(i) \in T$ satisfying both $(s(i), s(k(i))) \in R$ and $(s(k(i)), s(i)) \in R$. Let $n = \card{T}$, fix a bijection $\beta : T \to \{1, \dots, n\}$, and define $c : D \to \{1, \dots, n\}$ by $c(i) = \beta(k(i))$.
+
+Suppose $i, j \in D$ satisfy $c(i) = c(j)$. Then $k(i) = k(j)$; denote this common element of $T$ by $\ell$. From $(s(i), s(\ell)) \in R$ we have $s(i)^{-1} s(\ell) \in W$ and $s(i) s(\ell)^{-1} \in W$, while from $(s(\ell), s(j)) \in R$ we have $s(\ell)^{-1} s(j) \in W$ and $s(\ell) s(j)^{-1} \in W$. Multiplying yields
+\[
+  s(i)^{-1}\,s(j) \;=\; \bigl(s(i)^{-1}\,s(\ell)\bigr)\bigl(s(\ell)^{-1}\,s(j)\bigr) \;\in\; W \cdot W \;\subseteq\; V
+\]
+and
+\[
+  s(i)\,s(j)^{-1} \;=\; \bigl(s(i)\,s(\ell)^{-1}\bigr)\bigl(s(\ell)\,s(j)^{-1}\bigr) \;\in\; W \cdot W \;\subseteq\; V. \qedhere
+\]
+\end{proof}
+
+\section{Ramsey triangles and proof of the main theorem}
+
+To keep the paper self-contained, we include the short proof of the infinite Ramsey theorem for pairs~\cite{Ramsey1930}.
+
+\begin{lemma}[Infinite Ramsey theorem for pairs]\label{lem:ramsey}
+Let $K$ be a finite set and let $\chi : \N \times \N \to K$ be any function. There exist a strictly increasing function $\varphi : \N \to \N$ and an element $\kappa \in K$ such that $\chi(\varphi(r), \varphi(s)) = \kappa$ for all $r, s \in \N$ with $r < s$.
+\end{lemma}
+
+\begin{proof}
+We construct inductively a nested sequence of infinite subsets $\N = A_0 \supseteq A_1 \supseteq A_2 \supseteq \cdots$, elements $a_m \in A_m$, and colours $\kappa_m \in K$. Given an infinite set $A_m \subseteq \N$, let $a_m = \min A_m$. Since $A_m \setminus \{a_m\}$ is infinite and $K$ is finite, the pigeonhole principle provides a colour $\kappa_m \in K$ for which the set
+\[
+  A_{m+1} \;=\; \{b \in A_m : b > a_m \text{ and } \chi(a_m, b) = \kappa_m\}
+\]
+is infinite. By construction, $a_0 < a_1 < a_2 < \cdots$, and for all $m < m'$ we have $a_{m'} \in A_{m'} \subseteq A_{m+1}$, whence $\chi(a_m, a_{m'}) = \kappa_m$.
+
+Because $K$ is finite, there exists $\kappa \in K$ such that the set $M = \{m \in \N : \kappa_m = \kappa\}$ is infinite. Enumerating $M$ in strictly increasing order as $m_0 < m_1 < m_2 < \cdots$ and setting $\varphi(r) = a_{m_r}$ yields a strictly increasing sequence $\varphi : \N \to \N$ such that for all $r < s$,
+\[
+  \chi(\varphi(r), \varphi(s)) \;=\; \chi(a_{m_r}, a_{m_s}) \;=\; \kappa_{m_r} \;=\; \kappa. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Directed colouring triangle]\label{lem:triangle}
+Let $I$ be an uncountable set. Suppose that for each $i \in I$ we are given a natural number $n_i \in \N$ and a colouring $c_i : I \to \{1, \dots, n_i\}$. Then there exist $a, k, b \in I$ with $a \neq b$ such that
+\[
+  c_a(k) = c_a(b) \qquad\text{and}\qquad c_b(a) = c_b(k).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $I = \bigcup_{m \in \N} \{i \in I : n_i = m\}$ is uncountable, there exists $m \in \N$ such that the set $I_m = \{i \in I : n_i = m\}$ is infinite. Choose an injective sequence $e : \N \to I_m$, and define a colouring $\chi : \N \times \N \to \{1, \dots, m\}^2$ by
+\[
+  \chi(p, q) \;=\; \bigl(c_{e(p)}(e(q)),\, c_{e(q)}(e(p))\bigr).
+\]
+Because $\{1, \dots, m\}^2$ is finite, \cref{lem:ramsey} yields a strictly increasing sequence $\varphi : \N \to \N$ and a pair $(\kappa_1, \kappa_2) \in \{1, \dots, m\}^2$ such that $\chi(\varphi(r), \varphi(s)) = (\kappa_1, \kappa_2)$ for all $r < s$.
+
+Set $a = e(\varphi(0))$, $k = e(\varphi(1))$, and $b = e(\varphi(2))$. Since both $e$ and $\varphi$ are injective, we have $a \neq b$. Evaluating $\chi$ on the ordered pairs $(\varphi(0), \varphi(1))$, $(\varphi(0), \varphi(2))$, and $(\varphi(1), \varphi(2))$ gives
+\[
+  c_a(k) = \kappa_1 = c_a(b) \qquad\text{and}\qquad c_b(a) = \kappa_2 = c_b(k). \qedhere
+\]
+\end{proof}
+
+We now assemble the proof of \cref{thm:main} and \cref{cor:at536}.
+
+\begin{proof}[Proof of \cref{thm:main}]
+Suppose towards a contradiction that $f : G \to D^*$ is a continuous, closed surjection from a topological group $G$ onto the one-point compactification $D^*$ of an uncountable discrete space $D$. Since $f$ is surjective, we may choose a section $s : D \to G$ with $f(s(i)) = i$ for every $i \in D$.
+
+For each $i \in D$, the singleton $\{i\}$ is open in $D^*$, so its preimage $O_i = f^{-1}(\{i\})$ is an open subset of $G$ containing $s(i)$. Because left multiplication $g \mapsto s(i)\,g$ and right multiplication $g \mapsto g\,s(i)$ are continuous on $G$ and map $1$ to $s(i) \in O_i$, the set
+\[
+  V_i \;=\; \{g \in G : s(i)\,g \in O_i \text{ and } g\,s(i) \in O_i\}
+\]
+is an open neighbourhood of $1$ in $G$. Applying \cref{lem:finite-colouring} to $V_i$, we obtain a natural number $n_i \in \N$ and a colouring $c_i : D \to \{1, \dots, n_i\}$ such that for all $j, \ell \in D$, if $c_i(j) = c_i(\ell)$ then $s(j)^{-1}\,s(\ell) \in V_i$ and $s(j)\,s(\ell)^{-1} \in V_i$; in particular,
+\begin{equation}\label{eq:fibre}
+  f\bigl(s(i)\,(s(j)^{-1}\,s(\ell))\bigr) = i \qquad\text{and}\qquad f\bigl((s(j)\,s(\ell)^{-1})\,s(i)\bigr) = i.
+\end{equation}
+
+Because $D$ is uncountable, \cref{lem:triangle} applied to the family $(c_i)_{i \in D}$ produces elements $a, k, b \in D$ with $a \neq b$ such that $c_a(k) = c_a(b)$ and $c_b(a) = c_b(k)$. Applying the first identity in~\eqref{eq:fibre} with $(i, j, \ell) = (a, k, b)$ yields
+\[
+  f\bigl(s(a)\,(s(k)^{-1}\,s(b))\bigr) \;=\; a.
+\]
+Applying the second identity in~\eqref{eq:fibre} with $(i, j, \ell) = (b, a, k)$ yields
+\[
+  f\bigl((s(a)\,s(k)^{-1})\,s(b)\bigr) \;=\; b.
+\]
+By associativity of multiplication in $G$, we have $s(a)\,(s(k)^{-1}\,s(b)) = (s(a)\,s(k)^{-1})\,s(b)$, whence $a = b$, contradicting $a \neq b$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:at536}]
+Let $D$ be the set $\R$ endowed with the discrete topology. Then $D$ is uncountable, and its one-point compactification $D^*$ is a nonempty compact Hausdorff space. Every compact Hausdorff space is Tychonoff, hence regular $T_1$, hence Hausdorff. By \cref{thm:main}, $D^*$ is not the image of any topological group (in particular, of any Hausdorff topological group) under a continuous closed surjection. This simultaneously establishes~(i), (ii), and~(iii).
+\end{proof}
+
+\begin{remark}[Stronger properties of the counterexample and sharpness of uncountability]
+The uncountable Fort space $D^*$ is not only compact and Hausdorff, but also zero-dimensional, scattered, and hereditarily paracompact (every subspace of $D^*$ is either discrete or a Fort space). Thus Open Problem~5.3.6 remains answered in the negative even when restricted to compact, zero-dimensional, hereditarily paracompact Hausdorff spaces, and even when the domain topological group is not required to be Hausdorff.
+
+On the other hand, the hypothesis that $D$ be uncountable in \cref{thm:main} is sharp. For a countable discrete space $D = \N$, the one-point compactification $\N^*$ is a closed continuous image of the compact Hausdorff topological group $2^\omega = (\Z/2\Z)^\N$ with the product topology: the map $g : 2^\omega \to \N^*$ sending the constant-zero sequence $0^\omega$ to $\infty$ and every nonzero sequence $x \in 2^\omega$ to $\min\{n \in \N : x_n = 1\}$ is surjective and continuous (each fibre $g^{-1}(\{n\})$ is a clopen cylinder, and preimages of cofinite neighbourhoods of $\infty$ are complements of finite unions of such cylinders), and hence closed because $2^\omega$ is compact and $\N^*$ is Hausdorff.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Arhangelskii1987}
+A.\ V.\ Arhangel'skii, \emph{Topological homogeneity. Topological groups and their continuous images}, Uspekhi Mat.\ Nauk \textbf{42} (1987), no.~2 (254), 69--105 (Russian); English transl., Russian Math.\ Surveys \textbf{42} (1987), no.~2, 83--131.
+
+\bibitem{AT2008}
+A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko, \emph{Topological Groups and Related Structures}, Atlantis Studies in Mathematics, vol.~1, Atlantis Press / World Scientific, Paris--Hackensack, 2008.
+
+\bibitem{Ramsey1930}
+F.\ P.\ Ramsey, \emph{On a problem of formal logic}, Proc.\ London Math.\ Soc.\ (2) \textbf{30} (1930), 264--286.
+
+\bibitem{SS1978}
+L.\ A.\ Steen and J.\ A.\ Seebach, Jr., \emph{Counterexamples in Topology}, 2nd ed., Springer-Verlag, New York, 1978.
+
+\bibitem{vanMill1985}
+J.\ van Mill, \emph{Closed images of topological groups}, in \emph{Topology (Eger, 1983)}, Colloq.\ Math.\ Soc.\ J\'anos Bolyai, vol.~41, North-Holland, Amsterdam, 1985, pp.~419--426.
+\end{thebibliography}
+
+\end{document}
