@@ -139,9 +139,9 @@ row,witness,exclusion
 137,"sum(large-rigid-tree-2-to-2-to-c, stone-cech-rigid-branches)",
 138,"sum(large-rigid-tree-2-to-c, stone-cech-uncountable)",
 139,"sum(stone-cech-uncountable, discrete-reals)",
-140,,
+140,"sum(iliadis-beta-uncountable-rationals, cofinal-flips-rigid-branches)",
 141,"sum(stone-cech-uncountable, cofinal-flips)",
-142,,
+142,iliadis-beta-uncountable-rationals,
 143,"sum(stone-cech-uncountable, rigid-tree-layer)",
 144,"sum(stone-cech-uncountable, discrete-naturals)",
 145,"sum(sigma-product-cantor-cube-powerset-reals, wedge(bernstein-bouquet(discrete-supercontinuum), weak-hilbert-space))",
@@ -512,9 +512,9 @@ row,witness,exclusion
 510,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 511,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 512,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
-513,,
+513,"sum(iliadis-measure-two-to-c-rationals, cofinal-flips-rigid-branches)",
 514,"sum(measure-algebra-two-to-c, cofinal-flips)",
-515,,
+515,iliadis-measure-two-to-c-rationals,
 516,"sum(measure-algebra-two-to-c, rigid-tree-layer)",
 517,"sum(measure-algebra-two-to-c, discrete-naturals)",
 518,"sum(sum(rigid-tree-layer, erdos-space), finite-support-real-large)",
@@ -705,7 +705,7 @@ row,witness,exclusion
 703,"wedge(wedge(closed-long-ray, real-line), tychonoff-cube-two-to-c)",
 704,"wedge(beta-half-line-high-weight-remainder, punctured-arcless-comb)",
 705,"wedge(wedge(punctured-pathless-porcupine-product, gated-continuum), lex-cube-wedge-large)",
-706,,
+706,"product(chain-gated-continuum, beta-half-line-high-weight-remainder)",
 707,,
 708,"wedge(wedge(erdos-fan(product(discrete-supercontinuum, rationals)), wheel-detached-spokes), bridge-tree-plank)",
 709,"wedge(wedge(circle, double-power-set-erdos-star), bridge-tree-plank)",
@@ -2172,7 +2172,7 @@ row,witness,exclusion
 2170,"sum(stone-cech-remainder, punctured-pseudo-arc-square)",
 2171,"sum(sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-naturals), connected-lexicographic-cube-kappa)",
 2172,"sum(beta-half-line-identified-pair, discrete-naturals)",
-2173,,
+2173,"sum(chain-gated-continuum, chain-hairy-gated)",
 2174,"product(sum(compact-uncountable-star, continuum-cube), rational-grid-with-diagonal)",
 2175,"sum(sum(compact-uncountable-star, continuum-cube), real-power)",
 2176,"product(sum(compact-uncountable-star, continuum-cube), rational-grid)",
@@ -2259,9 +2259,9 @@ row,witness,exclusion
 2257,"sum(large-rigid-tree-2-to-c, stone-cech-naturals)",
 2258,,
 2259,,
-2260,,
-2261,,
-2262,,
+2260,,ch-sigma-compact-extremally-disconnected-cardinality-at-most-2-to-c-implies-ccc
+2261,,ch-sigma-compact-extremally-disconnected-cardinality-at-most-2-to-c-implies-ccc
+2262,,ch-sigma-compact-extremally-disconnected-cardinality-at-most-2-to-c-implies-ccc
 2263,"sum(sigma-product-cantor-cube-powerset-reals, wedge(real-direct-sum, bridge-tree-point))",
 2264,"sum(bernstein-bouquet(discrete-power-set-reals), wedge(product(bernstein-connected-set, helly-space), weak-hilbert-space))",
 2265,"sum(uniform-cone(fort-two-to-c), bridge-tree-point)",
@@ -2709,11 +2709,11 @@ row,witness,exclusion
 2707,,
 2708,,locally-connected-lindelof-t1-countable-dispersion-implies-separable
 2709,,locally-compact-locally-connected-t2-countable-dispersion-implies-locally-metrizable
-2710,,
+2710,"sum(iliadis-measure-rationals, cofinal-flips-rigid-branches)",
 2711,"sum(measure-algebra-stone-space, cofinal-flips)",
 2712,"sum(cofinal-flips-rigid-branches, stone-cech-rigid-branches)",
 2713,"sum(stone-cech-naturals, cofinal-flips)",
-2714,,
+2714,iliadis-measure-rationals,
 2715,"sum(measure-algebra-stone-space, rigid-tree-layer)",
 2716,stone-cech-rigid-branches,
 2717,"sum(stone-cech-naturals, rigid-tree-layer)",
@@ -2954,8 +2954,8 @@ row,witness,exclusion
 2952,"wedge(wedge(closed-long-ray, continuum-cube), plane)",
 2953,"wedge(beta-half-line-identified-pair, punctured-arcless-comb)",
 2954,"wedge(punctured-pathless-porcupine-product, gated-continuum)",
-2955,,
-2956,,
+2955,"product(chain-gated-beta-fan, chain-hairy-gated)",
+2956,chain-hairy-gated,
 2957,"wedge(wedge(erdos-fan(product(rationals, discrete-power-set-reals)), wheel-detached-spokes), bridge-tree-plank)",
 2958,"wedge(wedge(circle, power-set-erdos-star), bridge-tree-plank)",
 2959,"wedge(erdos-fan(product(rationals, discrete-power-set-reals)), bridge-tree-plank)",
@@ -3158,13 +3158,13 @@ row,witness,exclusion
 3156,,
 3157,,
 3158,"product(gated-continuum, punctured-arcless-comb)",
-3159,,
+3159,chain-gated-beta-fan,
 3160,"wedge(fuzzy-slalom-compactum, wedge(wedge(continuum-cube, real-line), pathless-circle-limit-cube))",
 3161,"wedge(wedge(continuum-cube, real-line), pathless-circle-limit-cube)",
 3162,,
 3163,"wedge(punctured-pathless-circle-limit-power, gated-continuum)",
 3164,,
-3165,,
+3165,chain-gated-continuum,
 3166,"wedge(rational-grid, knaster-quotient(product(measure-algebra-stone-space, rationals)))",
 3167,"wedge(circle, knaster-quotient(measure-algebra-stone-space))",
 3168,"wedge(rational-grid, knaster-quotient(product(stone-cech-naturals, rationals)))",
@@ -9855,7 +9855,7 @@ row,witness,exclusion
 9853,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9854,"product(fortissimo-uncountable, rigid-tree-layer)",
 9855,"product(comb-fort-one, rigid-tree-layer)",
-9856,,
+9856,,ch-lindelof-extremally-disconnected-cardinality-at-most-c-implies-ccc
 9857,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9858,"sum(large-rigid-tree-continuum, product(comb-fort-one, arens-fort-space))",
 9859,"sum(product(comb-fort-one, arens-fort-space), sum(rigid-tree-layer, discrete-reals))",
@@ -9863,7 +9863,7 @@ row,witness,exclusion
 9861,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9862,"sum(rigid-tree-layer, sum(product(comb-fort-one, arens-fort-space), fortissimo-uncountable))",
 9863,"sum(rigid-tree-layer, product(comb-fort-one, arens-fort-space))",
-9864,,
+9864,,ch-lindelof-extremally-disconnected-cardinality-at-most-c-implies-ccc
 9865,,normal-regular-extremally-disconnected-countably-tight-completely-normal
 9866,"sum(sum(product(comb-fort-one, arens-fort-space), fortissimo-uncountable), discrete-reals)",
 9867,"sum(product(comb-fort-one, arens-fort-space), discrete-reals)",

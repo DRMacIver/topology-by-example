@@ -65,6 +65,7 @@ public import TopologyByExample.Operators.ApexWedge
 public import TopologyByExample.Operators.ApexWedgeCover
 public import TopologyByExample.Operators.BernsteinBouquet
 public import TopologyByExample.Operators.ColimitPower
+public import TopologyByExample.Operators.CompactChain
 public import TopologyByExample.Operators.ConsolidatedPart01
 public import TopologyByExample.Operators.ConsolidatedPart02
 public import TopologyByExample.Operators.ConsolidatedPart03
@@ -73,6 +74,7 @@ public import TopologyByExample.Operators.ConsolidatedPart05
 public import TopologyByExample.Operators.ErdosFan
 public import TopologyByExample.Operators.FenceEnvelope
 public import TopologyByExample.Operators.HairyColimit
+public import TopologyByExample.Operators.IliadisAbsolute
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.SeparableProduct
 public import TopologyByExample.Operators.Sum
@@ -157,6 +159,7 @@ public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle08
 public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle09
 public import TopologyByExample.Spaces.CollapsedBernsteinProducts
 public import TopologyByExample.Spaces.CombFort
+public import TopologyByExample.Spaces.CompactChainSpaces
 public import TopologyByExample.Spaces.CompactDoublePowerStar
 public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
 public import TopologyByExample.Spaces.CompactHausdorff.Bundle02
@@ -290,6 +293,7 @@ public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.HomogeneousCellularity.Bundle01
 public import TopologyByExample.Spaces.HorizontalSineNetwork
 public import TopologyByExample.Spaces.HyperconnectedTelophase
+public import TopologyByExample.Spaces.IliadisSpaces
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.Kulesza.Bundle01
 public import TopologyByExample.Spaces.LayeredWedge
@@ -638,6 +642,7 @@ public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.DomainTheoryMainClosures
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DowkerAlephTwo.Bundle01
+public import TopologyByExample.Theorems.EDCardinality
 public import TopologyByExample.Theorems.EvaluationSpan
 public import TopologyByExample.Theorems.ExtremallyDisconnectedTightness
 public import TopologyByExample.Theorems.FanDecoration

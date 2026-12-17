@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,728 |
+| Unconditional witness | 6,740 |
 | Excluded in ZFC | 1,117 |
-| Excluded under a consistency assumption | 407 |
+| Excluded under a consistency assumption | 412 |
 | Assigned to a declared open problem | 1,099 |
-| Unresolved | 592 |
+| Unresolved | 575 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
-`continuum-power-aleph-one`, 100 under PFA and nine under CH. In particular,
+`continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 592
+## Progress from 784 to 575
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -115,6 +115,35 @@ the PFA cases retain the stronger consistency assumption described in the README
      Rows `4421`, `3142`, `3154`, `3121`, `3131`, `2947`–`2950`, `698`, `700`, `6933`–`6934`,
      `6937`–`6938`, and 27 additional meagre $\sigma$-compact closure rows. Full ledger replay
      passes: `6728 witnessed, 1524 excluded, 1099 open, 592 remaining` (`285 direct, 307 conditional, 0 cyclic`).
+8. **Countable compact chains, Iliadis absolutes, and CH extremally disconnected cardinality exclusions (`CompactChain`, `CompactChainSpaces`, `IliadisAbsolute`, `IliadisSpaces`, `EDCardinality`).**
+   - Formalised [CompactChain](../../../../lean/TopologyByExample/Operators/CompactChain.lean)
+     (end-to-end countable chains of compact Hausdorff spaces preserving local compactness,
+     $\sigma$-compactness, connectedness, local connectedness, sequential discreteness, and
+     copies of $\beta\mathbb{N}$) and
+     [CompactChainSpaces](../../../../lean/TopologyByExample/Spaces/CompactChainSpaces.lean),
+     registering [chain-gated-continuum](../../../../content/spaces/chain-gated-continuum/index.md),
+     [chain-gated-beta-fan](../../../../content/spaces/chain-gated-beta-fan/index.md), and
+     [chain-hairy-gated](../../../../content/spaces/chain-hairy-gated/index.md).
+   - Formalised [IliadisAbsolute](../../../../lean/TopologyByExample/Operators/IliadisAbsolute.lean)
+     (the Gleason/Iliadis cover $E(Y) \subseteq Y \times \operatorname{Stone}(\operatorname{RO}(Y))$
+     with perfect irreducible projection onto $Y$) and
+     [IliadisSpaces](../../../../lean/TopologyByExample/Spaces/IliadisSpaces.lean) on
+     $K \times \mathbb{Q}$ for $K \in \{\text{MeasureAlgebraStoneSpace}, \text{MeasureAlgebraTwoToC}, \beta D(\mathfrak{c})\}$,
+     registering
+     [iliadis-measure-rationals](../../../../content/spaces/iliadis-measure-rationals/index.md),
+     [iliadis-measure-two-to-c-rationals](../../../../content/spaces/iliadis-measure-two-to-c-rationals/index.md), and
+     [iliadis-beta-uncountable-rationals](../../../../content/spaces/iliadis-beta-uncountable-rationals/index.md).
+   - Formalised [EDCardinality](../../../../lean/TopologyByExample/Theorems/EDCardinality.lean),
+     proving under CH that every $\sigma$-compact extremally disconnected space of cardinality
+     $\le 2^{\mathfrak{c}}$ satisfies ccc and every Lindelöf extremally disconnected space of
+     cardinality $\le \mathfrak{c}$ satisfies ccc, excluding Rows `2260`, `2261`, `2262`,
+     `9856`, and `9864` under CH.
+   - All 5 new Lean modules pass `lake build --wfail TopologyByExample` and `lake lint`; all
+     claims pass `topology_by_example.catalogue` and `content check`.
+   - Harvesting + CH exclusions resolved **17** more rows (`592 → 575`): witnessed Rows
+     `140, 142, 513, 515, 706, 2173, 2710, 2714, 2955, 2956, 3159, 3165` and CH-excluded Rows
+     `2260, 2261, 2262, 9856, 9864`. Full ledger replay passes:
+     `6740 witnessed, 1529 excluded, 1099 open, 575 remaining` (`280 direct, 295 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 
