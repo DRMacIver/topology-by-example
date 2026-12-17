@@ -681,19 +681,19 @@ private theorem mem_carrier_of_shared_coord {z₀ : OmegaOne → SplitIter.BitBl
     rw [hxM k (lt_of_lt_of_le hk (le_max_left _ _))]
     exact hx₁0 k hk
 
-/-- `ErdosNormSplit.Space` is not totally separated: the shared-coordinate points above
-`(ofErdos 0, 0)` and `(point, 0)` belong to the same clopen sets. -/
-theorem not_totallySeparatedSpace : ¬ TotallySeparatedSpace Space := by
+/-- Existence of two distinct points in `ErdosNormSplit.Space` that belong to the exact same
+clopen sets. -/
+theorem exists_shared_pair :
+    ∃ p q : Space, p ≠ q ∧ ∀ {A : Set Space}, IsClopen A → p ∈ A → q ∈ A := by
   obtain ⟨z₀, hz₀⟩ := exists_shared_coord
   obtain ⟨ha_mem, hb_mem⟩ := mem_carrier_of_shared_coord hz₀
-  let aPt : Space := ⟨((ErdosNormExtension.ofErdos 0, (0 : ℚ)), z₀), ha_mem⟩
-  let bPt : Space := ⟨((ErdosNormExtension.point, (0 : ℚ)), z₀), hb_mem⟩
-  have hne : aPt ≠ bPt := fun h ↦
-    ErdosNormExtension.ofErdos_ne_point 0 (congrArg (fun p : Space ↦ p.val.1.1) h)
-  intro hts
-  let := hts
-  obtain ⟨A, hAcl, hbA, haA⟩ := exists_isClopen_of_totally_separated hne.symm
-  -- Basic neighbourhoods of `aPt` in `Aᶜ` and `bPt` in `A`
+  let qPt : Space := ⟨((ErdosNormExtension.ofErdos 0, (0 : ℚ)), z₀), ha_mem⟩
+  let pPt : Space := ⟨((ErdosNormExtension.point, (0 : ℚ)), z₀), hb_mem⟩
+  refine ⟨pPt, qPt, fun h ↦
+    ErdosNormExtension.ofErdos_ne_point 0 (congrArg (fun p : Space ↦ p.val.1.1) h).symm, ?_⟩
+  intro A hAcl hbA
+  by_contra haA
+  -- Basic neighbourhoods of `qPt` in `Aᶜ` and `pPt` in `A`
   obtain ⟨Ua, Fa, hUa_open, haUa, hUa_sub⟩ := SplitIter.exists_basic_nhds targetBasis coordMap
     hAcl.isClosed.isOpen_compl haA
   obtain ⟨Ub, Fb, hUb_open, hbUb, hUb_sub⟩ := SplitIter.exists_basic_nhds targetBasis coordMap
@@ -862,6 +862,15 @@ theorem not_totallySeparatedSpace : ¬ TotallySeparatedSpace Space := by
   rw [heq]
   linarith [norm_sub_le (φ z).val (p.val + ErdosSplit.evenTail M M' a),
     norm_add_le p.val (ErdosSplit.evenTail M M' a), ErdosSplit.norm_evenTail_le M M' a]
+
+/-- `ErdosNormSplit.Space` is not totally separated: the shared-coordinate points above
+`(ofErdos 0, 0)` and `(point, 0)` belong to the same clopen sets. -/
+theorem not_totallySeparatedSpace : ¬ TotallySeparatedSpace Space := by
+  obtain ⟨pPt, qPt, hne, hcl⟩ := exists_shared_pair
+  intro hts
+  let := hts
+  obtain ⟨A, hAcl, hpA, hqA⟩ := exists_isClopen_of_totally_separated hne
+  exact hqA (hcl hAcl hpA)
 
 end Space
 

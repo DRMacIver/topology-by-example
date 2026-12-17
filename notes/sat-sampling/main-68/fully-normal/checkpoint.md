@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,943 |
+| Unconditional witness | 6,983 |
 | Excluded in ZFC | 1,121 |
 | Excluded under a consistency assumption | 412 |
 | Assigned to a declared open problem | 1,112 |
-| Unresolved | 355 |
+| Unresolved | 315 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 355
+## Progress from 784 to 315
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -356,6 +356,30 @@ the PFA cases retain the stronger consistency assumption described in the README
       2962, 2971, 2972, 3182, 3183, 3184, 3185`). Full ledger replay passes:
       `6969 witnessed, 1533 excluded, 1112 open, 329 remaining`
       (`241 direct, 88 conditional, 0 cyclic`).
+20. **Batch 5C-4: sequentially discrete thin bridge/rim trees and shared-port products (`SeqBridge`, `ErdosRim`, `SeqThinFamily`; `329 → 315`).**
+    - Formalised [SeqBridge](../../../../lean/TopologyByExample/Spaces/SeqBridge.lean)
+      (sequentially discrete ultrafilter bridge over `ErdosNormSplit.Space` and sequentially
+      discrete bridge tree `SeqBridgeTree B` with full normality and sequential discreteness
+      proofs) and [ErdosRim](../../../../lean/TopologyByExample/Spaces/ErdosRim.lean)
+      (countable closed tame-ball rim over `ErdosSplit.CompleteErdos`, preserving Baireness
+      and forcing every nonempty clopen set to hit the rim via $\ell^2$-Pythagoras and radial
+      measure avoidance).
+    - Formalised [SeqThinFamily](../../../../lean/TopologyByExample/Spaces/SeqThinFamily.lean):
+      built `ThinMeagre.Space` (Row `8031`), `ThinBaire.Space` (Row `8033`), and 12 shared-port
+      products (`PortProduct.Space`) over `Unit ⊕ MeasureAlgebraStoneSpace.Space`,
+      `Unit ⊕ MeasureAlgebraTwoToC.Space`, `OnePointLindelof OmegaOne`,
+      `OnePointLindelof (Set (Set ℝ))`, `DiscreteSpace OmegaOne`, and
+      `DiscreteSpace (Set (Set ℝ))` (with slicewise paracompactness for discrete labels).
+    - Registered all 14 new spaces under `content/spaces/` (`seq-thin-bridge-tree`,
+      `seq-thin-rim-tree`, and 12 `seq-thin-{bridge,rim}-product-*` spaces).
+      `lake build --wfail TopologyByExample`, `runLinter` on all five touched/new modules,
+      `topology_by_example.catalogue spaces` (16,795 claims, 0 failures), `content check`,
+      and `tools/check_no_wip_imports.py` all pass.
+    - Harvesting witnessed **14** rows (`329 → 315`), clearing all 14 `has-countable-dispersion-set`,
+      `sequentially-discrete`, `biconnected`, `¬has-dispersion-point` rows (`7757, 7759, 7761,
+      7763, 7815, 7817, 7961, 7963, 7965, 7967, 8027, 8029, 8031, 8033`). Full ledger replay
+      passes: `6983 witnessed, 1533 excluded, 1112 open, 315 remaining`
+      (`227 direct, 88 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 

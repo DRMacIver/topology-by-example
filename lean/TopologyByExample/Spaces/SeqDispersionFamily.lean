@@ -291,26 +291,30 @@ end DiscreteSpace
 
 /-! ### 2. Cardinality and sequential discreteness helpers for measure-algebra Stone spaces -/
 
-private theorem measureStone_card_le : #MeasureAlgebraStoneSpace.Space ≤ 2 ^ 𝔠 := by
+/-- Cardinality upper bound `#MeasureAlgebraStoneSpace.Space ≤ 2^𝔠`. -/
+theorem measureStone_card_le : #MeasureAlgebraStoneSpace.Space ≤ 2 ^ 𝔠 := by
   have hsub : #MeasureAlgebraStoneSpace.Space ≤ #(MeasureAlgebraStoneSpace.MeasureAlg → Bool) :=
     Cardinal.mk_le_of_injective Subtype.val_injective
   rw [Cardinal.mk_arrow, Cardinal.mk_bool, Cardinal.lift_id, Cardinal.lift_id] at hsub
   exact hsub.trans (Cardinal.power_le_power_left (by norm_num)
     MeasureAlgebraStoneSpace.MeasureAlg.card_le_continuum)
 
-private theorem measureStone_seqDiscrete :
+/-- `MeasureAlgebraStoneSpace.Space` is sequentially discrete. -/
+theorem measureStone_seqDiscrete :
     SequentiallyDiscreteSpace MeasureAlgebraStoneSpace.Space :=
   have : T2Space MeasureAlgebraStoneSpace.Space := MeasureAlgebraStoneSpace.t2Space
   CompactHausdorff.not_hasNontrivialConvergentSequence_t1_sequentiallyDiscrete
     MeasureAlgebraStoneSpace.not_hasNontrivialConvergentSequence
 
-private theorem measureTwoToC_seqDiscrete :
+/-- `MeasureAlgebraTwoToC.Space` is sequentially discrete. -/
+theorem measureTwoToC_seqDiscrete :
     SequentiallyDiscreteSpace MeasureAlgebraTwoToC.Space :=
   have : T2Space MeasureAlgebraTwoToC.Space := MeasureAlgebraTwoToC.t2Space
   CompactHausdorff.not_hasNontrivialConvergentSequence_t1_sequentiallyDiscrete
     MeasureAlgebraTwoToC.not_hasNontrivialConvergentSequence
 
-private theorem measureTwoToC_not_card_le_two_to_c :
+/-- `MeasureAlgebraTwoToC.Space` has cardinality strictly greater than `2^𝔠`. -/
+theorem measureTwoToC_not_card_le_two_to_c :
     ¬ (#MeasureAlgebraTwoToC.Space ≤ 2 ^ 𝔠) := by
   classical
   have : CompactSpace MeasureAlgebraTwoToC.Space := MeasureAlgebraTwoToC.compactSpace

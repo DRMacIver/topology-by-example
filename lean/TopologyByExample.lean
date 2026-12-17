@@ -202,6 +202,7 @@ public import TopologyByExample.Spaces.DomainTheory.Bundle06
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DowVanMillEDDowker.Bundle01
 public import TopologyByExample.Spaces.ErdosNormSplit
+public import TopologyByExample.Spaces.ErdosRim
 public import TopologyByExample.Spaces.ErdosSplit
 public import TopologyByExample.Spaces.ExceptionWedge
 public import TopologyByExample.Spaces.FanBridgeTree
@@ -404,7 +405,9 @@ public import TopologyByExample.Spaces.SeparableLevelsMatrix
 public import TopologyByExample.Spaces.SeparableLevelsRows
 public import TopologyByExample.Spaces.SeparableLevelsSpace
 public import TopologyByExample.Spaces.SeparableLevelsTails
+public import TopologyByExample.Spaces.SeqBridge
 public import TopologyByExample.Spaces.SeqDispersionFamily
+public import TopologyByExample.Spaces.SeqThinFamily
 public import TopologyByExample.Spaces.SequentialBernstein
 public import TopologyByExample.Spaces.SequentialBridgeTree
 public import TopologyByExample.Spaces.SequentialBridgeTreeLabels
