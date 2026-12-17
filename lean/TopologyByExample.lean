@@ -474,6 +474,7 @@ public import TopologyByExample.Spaces.CountableExceptionHedgehog
 public import TopologyByExample.Spaces.CountableScottLattice
 public import TopologyByExample.Spaces.CountableSpectrum
 public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
+public import TopologyByExample.Spaces.CountableSupports
 public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
 public import TopologyByExample.Spaces.CrossFan
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
@@ -1467,6 +1468,7 @@ public import TopologyByExample.Theorems.CountableClopenSeparation
 public import TopologyByExample.Theorems.CountableClosed
 public import TopologyByExample.Theorems.CountableDeletionTransfer
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CountableKernels
 public import TopologyByExample.Theorems.CountableLocalOrder
 public import TopologyByExample.Theorems.CountableMapsPairs
 public import TopologyByExample.Theorems.CountableObstructions
