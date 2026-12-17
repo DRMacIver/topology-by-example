@@ -215,6 +215,8 @@ impl<'a> ProverState<'a> {
                     match f {
                         Formula::Atom(Atom::NatCmp { .. }) => true,
                         Formula::Atom(Atom::Surjects { .. }) => true,
+                        Formula::Atom(Atom::Embeds { .. }) => true,
+                        Formula::And(_) => true,
                         _ => false,
                     }
                 };
@@ -1281,6 +1283,290 @@ impl<'a> ProverState<'a> {
 
     /// Prove `left ~= right` via reflexivity, structural power identities (`X^0 ≃ₜ 1`, `X^1 ≃ₜ X`,
     /// `X^2 ≃ₜ X × X`, `X^aleph_0 ≃ₜ (ℕ → X)`), or an assumed homeomorphism in `env.rels.homeos`.
+    fn prove_universal_relation(
+        &self,
+        env: &DpllEnv,
+        relation: &str,
+        embed_quals: EmbedQuals,
+        map_quals: MapQuals,
+        universal_expr: &SpaceExpr,
+        target_expr: &SpaceExpr,
+    ) -> Option<ProofNode> {
+        use crate::kb::UniversalSpacePattern;
+
+        fn base_matches(expr: &SpaceExpr, spec: &str) -> bool {
+            if let Some(id) = spec.strip_prefix("named:") {
+                matches!(expr, SpaceExpr::Named { id: eid } if eid == id)
+            } else if spec == "discrete:2" {
+                matches!(
+                    expr,
+                    SpaceExpr::Family { family, args }
+                        if family == "discrete-spaces"
+                            && args.len() == 1
+                            && matches!(args[0], CardExpr::Nat { value: 2 })
+                )
+            } else {
+                false
+            }
+        }
+
+        for law in &self.kb.kb.universal_relations {
+            if law.relation != relation {
+                continue;
+            }
+            if relation == "embeds" && !law.embed_quals.entails(embed_quals) {
+                continue;
+            }
+            if relation == "surjects" && !law.map_quals.close().entails(map_quals.close()) {
+                continue;
+            }
+
+            let exp_opt: Option<CardExpr> = match &law.universal_space {
+                UniversalSpacePattern::Named { id } => {
+                    if !matches!(universal_expr, SpaceExpr::Named { id: uid } if uid == id) {
+                        continue;
+                    }
+                    None
+                }
+                UniversalSpacePattern::Power { base } => match universal_expr {
+                    SpaceExpr::Power { base: b, exp } if base_matches(b, base) => {
+                        Some((**exp).clone())
+                    }
+                    _ => continue,
+                },
+                UniversalSpacePattern::CountablePower { base } => match universal_expr {
+                    SpaceExpr::Op { op, args }
+                        if op == "countable-power"
+                            && args.len() == 1
+                            && base_matches(&args[0], base) =>
+                    {
+                        None
+                    }
+                    _ => continue,
+                },
+                UniversalSpacePattern::DiscreteParam => match universal_expr {
+                    SpaceExpr::Family { family, args }
+                        if family == "discrete-spaces" && args.len() == 1 =>
+                    {
+                        Some(args[0].clone())
+                    }
+                    _ => continue,
+                },
+            };
+
+            // Fast bitset reject when `target_expr` is a concrete named space.
+            if let SpaceExpr::Named { id } = target_expr {
+                if let Some(&si) = self.kb.space_idx.get(id) {
+                    let mut fast_ok = true;
+                    for p in &law.required_props {
+                        if let Some(&pi) = self.kb.prop_idx.get(p) {
+                            if (self.kb.space_pos_bits[si][pi / 64] & (1u64 << (pi % 64))) == 0 {
+                                fast_ok = false;
+                                break;
+                            }
+                        } else {
+                            fast_ok = false;
+                            break;
+                        }
+                    }
+                    if !fast_ok {
+                        continue;
+                    }
+                }
+            }
+
+            let mut probe = env.clone();
+            let t_id = probe.intern_space(target_expr, self.kb);
+            let Ok(known) = probe.check_consistency(self.kb) else {
+                continue;
+            };
+            if !law.required_props.iter().all(|p| known[t_id].contains(p)) {
+                continue;
+            }
+
+            // Fast cardinal check before proving individual sub-lemmas.
+            let card_goal: Option<Formula> = if let (Some(ref func), Some(ref bound_spec)) =
+                (&law.card_func, &law.card_bound)
+            {
+                let bound_expr = if bound_spec == "exp" {
+                    let Some(ref e) = exp_opt else {
+                        continue;
+                    };
+                    e.clone()
+                } else {
+                    CardExpr::Const {
+                        id: bound_spec.clone(),
+                    }
+                };
+                let lhs_expr = CardExpr::Func {
+                    func: func.clone(),
+                    space: Box::new(target_expr.clone()),
+                };
+                let nl = probe.intern_card_expr(&lhs_expr, self.kb);
+                let nr = probe.intern_card_expr(&bound_expr, self.kb);
+                if !probe.cards.is_le(nl, nr) {
+                    continue;
+                }
+                Some(Formula::Atom(Atom::CardCmp {
+                    left: lhs_expr,
+                    op: CmpOp::Le,
+                    right: bound_expr,
+                }))
+            } else {
+                None
+            };
+
+            let mut lemmas: Vec<LocalLemma> = Vec::new();
+            let mut all_proved = true;
+            for p in &law.required_props {
+                let f = Formula::Atom(Atom::Prop {
+                    prop: p.clone(),
+                    space: target_expr.clone(),
+                });
+                let is_class = self
+                    .kb
+                    .prop_idx
+                    .get(p)
+                    .is_some_and(|&pi| self.kb.kb.properties[pi].is_class);
+                if let Some(pf) = self.prove_qf_by_dpll(&probe, &f) {
+                    lemmas.push(LocalLemma {
+                        formula: f,
+                        is_class,
+                        proof: pf,
+                    });
+                } else {
+                    all_proved = false;
+                    break;
+                }
+            }
+            if !all_proved {
+                continue;
+            }
+            for c in &law.required_conds {
+                let f = Formula::Atom(Atom::Cond {
+                    cond: c.clone(),
+                    space: target_expr.clone(),
+                });
+                let is_class = self
+                    .kb
+                    .cond_idx
+                    .get(c)
+                    .is_some_and(|&ci| self.kb.kb.conditions[ci].is_class);
+                // When proving `nonempty`, prefer direct `~empty-space-property` -> `not_isEmpty_iff.mp`
+                // so we never take a multi-theorem detour when `~empty-space-property` is already known!
+                let direct_nonempty = if c == "nonempty" {
+                    let f_not_empty = Formula::Not(Box::new(Formula::Atom(Atom::Prop {
+                        prop: "empty-space-property".to_string(),
+                        space: target_expr.clone(),
+                    })));
+                    self.prove_qf_by_dpll(&probe, &f_not_empty).map(|pf_ne| {
+                        ProofNode::WithLemmas {
+                            lemmas: vec![LocalLemma {
+                                formula: f_not_empty,
+                                is_class: false,
+                                proof: pf_ne,
+                            }],
+                            body: Box::new(ProofNode::DirectAtom {
+                                atom: format!("nonempty({target_expr})"),
+                                english: format!(
+                                    "{} is nonempty (not empty).",
+                                    render_space_english(target_expr, self.kb)
+                                ),
+                                lean_term: "not_isEmpty_iff.mp _lem0".to_string(),
+                                imports: Vec::new(),
+                                cited_theorems: Vec::new(),
+                                cited_spaces: Vec::new(),
+                            }),
+                        }
+                    })
+                } else {
+                    None
+                };
+                if let Some(pf) = direct_nonempty.or_else(|| self.prove_qf_by_dpll(&probe, &f)) {
+                    lemmas.push(LocalLemma {
+                        formula: f,
+                        is_class,
+                        proof: pf,
+                    });
+                } else {
+                    all_proved = false;
+                    break;
+                }
+            }
+            if !all_proved {
+                continue;
+            }
+
+            let mut card_lem_idx: Option<usize> = None;
+            if let Some(f_card) = card_goal {
+                if let Some(pf) = self.prove_qf_by_dpll(&probe, &f_card) {
+                    card_lem_idx = Some(lemmas.len());
+                    lemmas.push(LocalLemma {
+                        formula: f_card,
+                        is_class: false,
+                        proof: pf,
+                    });
+                } else {
+                    continue;
+                }
+            }
+
+            let target_lean = crate::proof::render_space_lean(target_expr, self.kb);
+            let mut lean_term = law.lean_term.replace("{target}", &target_lean);
+            if let Some(ref e) = exp_opt {
+                let exp_lean = crate::proof::render_card_lean(e, self.kb);
+                let exp_carrier = crate::proof::render_card_carrier_lean(e, self.kb);
+                lean_term = lean_term
+                    .replace("{exp}", &exp_lean)
+                    .replace("{exp_carrier}", &exp_carrier);
+            }
+            if let Some(idx) = card_lem_idx {
+                lean_term = lean_term
+                    .replace("{hcard}", &format!("exact _lem{idx}"))
+                    .replace("{hcard_ident}", &format!("_lem{idx}"));
+            }
+
+            let mut imports = Vec::new();
+            if !law.lean_module.is_empty() {
+                imports.push(law.lean_module.clone());
+            }
+            let mut cited_theorems = Vec::new();
+            if let Some(ref tid) = law.theorem_id {
+                cited_theorems.push(tid.clone());
+            }
+            let mut cited_spaces = Vec::new();
+            if let SpaceExpr::Named { id } = universal_expr {
+                cited_spaces.push(id.clone());
+            }
+            let atom = if relation == "embeds" {
+                format!("{target_expr} embeds in {universal_expr}")
+            } else {
+                format!("{target_expr} is continuous image of {universal_expr}")
+            };
+            let english = format!(
+                "By universality ({}): {}.",
+                render_space_english(universal_expr, self.kb),
+                law.desc
+            );
+            let body = ProofNode::DirectAtom {
+                atom,
+                english,
+                lean_term,
+                imports,
+                cited_theorems,
+                cited_spaces,
+            };
+            if lemmas.is_empty() {
+                return Some(body);
+            }
+            return Some(ProofNode::WithLemmas {
+                lemmas,
+                body: Box::new(body),
+            });
+        }
+        None
+    }
+
     fn prove_homeo(
         &self,
         env: &DpllEnv,
@@ -1699,6 +1985,18 @@ impl<'a> ProverState<'a> {
             }
         }
 
+        // 4b. Declarative universal-space embedding theorems (`kb.universal_relations`, e.g. Alexandroff/Tychonoff/Hilbert/Cantor cubes).
+        if let Some(p) = self.prove_universal_relation(
+            env,
+            "embeds",
+            quals,
+            MapQuals::CONTINUOUS,
+            target,
+            source,
+        ) {
+            return Some(p);
+        }
+
         // 5. Already proved/assumed inside `env.rels` (only check when `env` has relations or ops!).
         if !env.rels.embeds.is_empty()
             || !env.rels.homeos.is_empty()
@@ -1895,87 +2193,16 @@ impl<'a> ProverState<'a> {
             }
         }
 
-        // 4. Universal Cantor-set surjection: every nonempty compact metrizable space is a continuous image of `cantor-set`!
-        if matches!(source, SpaceExpr::Named { id } if id == "cantor-set")
-            && quals == MapQuals::CONTINUOUS
-        {
-            let fast_reject = if let SpaceExpr::Named { id } = target {
-                if let (Some(&si), Some(&ci), Some(&mi)) = (
-                    self.kb.space_idx.get(id),
-                    self.kb.prop_idx.get("compact"),
-                    self.kb.prop_idx.get("metrizable"),
-                ) {
-                    let c_ok = (self.kb.space_pos_bits[si][ci / 64] & (1u64 << (ci % 64))) != 0;
-                    let m_ok = (self.kb.space_pos_bits[si][mi / 64] & (1u64 << (mi % 64))) != 0;
-                    !(c_ok && m_ok)
-                } else {
-                    true
-                }
-            } else {
-                false
-            };
-            if !fast_reject {
-                let mut probe = env.clone();
-                let t_id = probe.intern_space(target, self.kb);
-                if let Ok(known) = probe.check_consistency(self.kb) {
-                    let is_compact = known[t_id].contains("compact");
-                    let is_metrizable = known[t_id].contains("metrizable");
-                    let f_compact = Formula::Atom(Atom::Prop {
-                        prop: "compact".to_string(),
-                        space: target.clone(),
-                    });
-                    let f_metrizable = Formula::Atom(Atom::Prop {
-                        prop: "metrizable".to_string(),
-                        space: target.clone(),
-                    });
-                    let f_nonempty = Formula::Atom(Atom::Cond {
-                        cond: "nonempty".to_string(),
-                        space: target.clone(),
-                    });
-                    if is_compact && is_metrizable {
-                        if let (Some(p_c), Some(p_m), Some(p_ne)) = (
-                            self.prove_qf_by_dpll(&probe, &f_compact),
-                            self.prove_qf_by_dpll(&probe, &f_metrizable),
-                            self.prove_qf_by_dpll(&probe, &f_nonempty),
-                        ) {
-                            let body = ProofNode::DirectAtom {
-                                atom: format!("{target} is continuous image of cantor-set"),
-                                english: format!(
-                                    "Every nonempty compact metrizable space ({}) is a continuous image of the Cantor set (Alexandroff–Hausdorff).",
-                                    render_space_english(target, self.kb)
-                                ),
-                                lean_term: format!(
-                                    "TopologyByExample.CantorSet.exists_continuous_surjective_of_compactSpace ({})",
-                                    crate::proof::render_space_lean(target, self.kb)
-                                ),
-                                imports: vec!["TopologyByExample.Spaces.CantorSet".to_string()],
-                                cited_theorems: vec!["cantor-set-surjects-compact-metrizable".to_string()],
-                                cited_spaces: vec!["cantor-set".to_string()],
-                            };
-                            return Some(ProofNode::WithLemmas {
-                                lemmas: vec![
-                                    LocalLemma {
-                                        formula: f_compact,
-                                        is_class: true,
-                                        proof: p_c,
-                                    },
-                                    LocalLemma {
-                                        formula: f_metrizable,
-                                        is_class: true,
-                                        proof: p_m,
-                                    },
-                                    LocalLemma {
-                                        formula: f_nonempty,
-                                        is_class: true,
-                                        proof: p_ne,
-                                    },
-                                ],
-                                body: Box::new(body),
-                            });
-                        }
-                    }
-                }
-            }
+        // 4. Declarative universal-space surjection theorems (`kb.universal_relations`, e.g. Cantor set, βℕ, Baire space, discrete(κ)).
+        if let Some(p) = self.prove_universal_relation(
+            env,
+            "surjects",
+            EmbedQuals::BARE,
+            quals,
+            source,
+            target,
+        ) {
+            return Some(p);
         }
 
         // 5. Already proved/assumed inside `env.rels` (only check when `env` has relations!).

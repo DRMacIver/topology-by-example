@@ -212,8 +212,8 @@ fn core_props(engine: &QueryEngine) -> Vec<String> {
 
 /// Draw an arbitrary well-typed atomic predicate over `vars` (`["x"]` or `["x", "y"]`).
 fn draw_atom(tc: &TestCase, vars: &[&str], props: &[String]) -> String {
-    let use_rel = vars.len() == 2 && tc.draw(gs::integers::<u8>().min_value(0).max_value(3)) == 0;
-    if use_rel {
+    let pick = tc.draw(gs::integers::<u8>().min_value(0).max_value(7));
+    if vars.len() == 2 && pick == 0 {
         let rel_kind = tc.draw(gs::integers::<u8>().min_value(0).max_value(5));
         let (a, b) = if tc.draw(gs::booleans()) {
             (vars[0], vars[1])
@@ -228,6 +228,28 @@ fn draw_atom(tc: &TestCase, vars: &[&str], props: &[String]) -> String {
             4 => format!("surjects(open, {a}, {b})"),
             _ => format!("homeo({a}, {b})"),
         }
+    } else if pick == 1 {
+        let v_idx = tc.draw(gs::integers::<usize>().min_value(0).max_value(vars.len() - 1));
+        let v = vars[v_idx];
+        let fn_kind = tc.draw(gs::integers::<u8>().min_value(0).max_value(2));
+        let func = match fn_kind {
+            0 => format!("weight({v})"),
+            1 => format!("density({v})"),
+            _ => format!("|{v}|"),
+        };
+        let op = match tc.draw(gs::integers::<u8>().min_value(0).max_value(3)) {
+            0 => "<=",
+            1 => "<",
+            2 => ">=",
+            _ => ">",
+        };
+        let bound = match tc.draw(gs::integers::<u8>().min_value(0).max_value(3)) {
+            0 => "aleph_0",
+            1 => "aleph_1",
+            2 => "c",
+            _ => "2^aleph_0",
+        };
+        format!("{func} {op} {bound}")
     } else {
         let v_idx = tc.draw(gs::integers::<usize>().min_value(0).max_value(vars.len() - 1));
         let p_idx = tc.draw(gs::integers::<usize>().min_value(0).max_value(props.len() - 1));
@@ -357,7 +379,7 @@ fn hegel_satisfiable_queries_found_and_lean_compiles(tc: TestCase) {
         }
     }
 
-    let mode = tc.draw(gs::integers::<u8>().min_value(0).max_value(2));
+    let mode = tc.draw(gs::integers::<u8>().min_value(0).max_value(4));
     let query = match mode {
         // Single-space satisfiable query: `exists(x, lit1(x) & ...)`
         0 => {
@@ -386,7 +408,7 @@ fn hegel_satisfiable_queries_found_and_lean_compiles(tc: TestCase) {
             )
         }
         // Two-space surjection or homeomorphism query satisfied by `x = y = sp`!
-        _ => {
+        2 => {
             let (p1, v1) = &chosen[0];
             let (p2, v2) = chosen.last().unwrap();
             let rel = if tc.draw(gs::booleans()) {
@@ -399,6 +421,60 @@ fn hegel_satisfiable_queries_found_and_lean_compiles(tc: TestCase) {
                 format_lit(p1, *v1, "x"),
                 format_lit(p2, *v2, "y")
             )
+        }
+        // By-construction satisfiable universality embedding query (`exists(x, forall(y, ... -> embeds(y, x)))`)!
+        3 => {
+            let extra_prop = match tc.draw(gs::integers::<u8>().min_value(0).max_value(3)) {
+                0 => "",
+                1 => " & compact(y)",
+                2 => " & connected(y)",
+                _ => " & separable(y)",
+            };
+            let cmp = if tc.draw(gs::booleans()) { "<=" } else { "<" };
+            let bound = match tc.draw(gs::integers::<u8>().min_value(0).max_value(2)) {
+                0 => "aleph_1",
+                1 => "c",
+                _ => "2^aleph_0",
+            };
+            match tc.draw(gs::integers::<u8>().min_value(0).max_value(4)) {
+                0 => format!(
+                    "exists(x, compact(x) & t0(x) & forall(y, (t0(y) & weight(y) {cmp} {bound}{extra_prop}) -> embeds(y, x)))"
+                ),
+                1 => format!(
+                    "exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) {cmp} {bound}{extra_prop}) -> embeds(y, x)))"
+                ),
+                2 => format!(
+                    "exists(x, compact(x) & metrizable(x) & forall(y, (tychonoff-space(y) & second-countable(y){extra_prop}) -> embeds(y, x)))"
+                ),
+                3 => format!(
+                    "exists(x, compact(x) & t2(x) & forall(y, (zero-dimensional(y) & t0(y) & weight(y) {cmp} {bound}{extra_prop}) -> embeds(y, x)))"
+                ),
+                _ => format!(
+                    "forall(k : card, exists(x, compact(x) & t0(x) & forall(y, (t0(y) & weight(y) <= k{extra_prop}) -> embeds(y, x))))"
+                ),
+            }
+        }
+        // By-construction satisfiable universality surjection query (`exists(x, forall(y, ... -> surjects(x, y)))`)!
+        _ => {
+            let extra_prop = match tc.draw(gs::integers::<u8>().min_value(0).max_value(2)) {
+                0 => "",
+                1 => " & connected(y)",
+                _ => " & t2(y)",
+            };
+            match tc.draw(gs::integers::<u8>().min_value(0).max_value(3)) {
+                0 => format!(
+                    "exists(x, compact(x) & metrizable(x) & forall(y, (compact(y) & metrizable(y) & ~empty-space-property(y){extra_prop}) -> surjects(x, y)))"
+                ),
+                1 => format!(
+                    "exists(x, compact(x) & t2(x) & forall(y, (compact(y) & t2(y) & separable(y) & ~empty-space-property(y){extra_prop}) -> surjects(x, y)))"
+                ),
+                2 => format!(
+                    "exists(x, polish(x) & forall(y, (polish(y) & ~empty-space-property(y){extra_prop}) -> surjects(x, y)))"
+                ),
+                _ => format!(
+                    "forall(k : card, exists(x, forall(y, (|y| <= k & ~empty-space-property(y){extra_prop}) -> surjects(x, y))))"
+                ),
+            }
         }
     };
 
@@ -455,7 +531,7 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
         .map(|(i, _)| i)
         .collect();
 
-    let mode = tc.draw(gs::integers::<u8>().min_value(0).max_value(2));
+    let mode = tc.draw(gs::integers::<u8>().min_value(0).max_value(3));
     let query = match mode {
         // Kind A: Negate a verified ZFC implication `H1 & ... & Hk & ~C` + 0..=2 random extra literals!
         0 => {
@@ -517,7 +593,7 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
             }
         }
         // Kind C: Negated universal theorem `~forall(x, H1 & ... -> C)`!
-        _ => {
+        2 => {
             let ti = zfc_imps[tc.draw(
                 gs::integers::<usize>()
                     .min_value(0)
@@ -535,6 +611,33 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
                 None => "false".to_string(),
             };
             format!("~forall(x, ({hyps}) -> {concl})")
+        }
+        // Kind D: Impossible constrained universality claim (hereditary property or cardinal bound on `x` violated by a space in `y`'s class)!
+        _ => {
+            let bound = match tc.draw(gs::integers::<u8>().min_value(0).max_value(2)) {
+                0 => "aleph_1",
+                1 => "c",
+                _ => "2^aleph_0",
+            };
+            match tc.draw(gs::integers::<u8>().min_value(0).max_value(5)) {
+                0 => format!(
+                    "exists(x, second-countable(x) & forall(y, (t0(y) & weight(y) <= {bound}) -> embeds(y, x)))"
+                ),
+                1 => format!(
+                    "exists(x, countable(x) & forall(y, (t0(y) & weight(y) <= {bound}) -> embeds(y, x)))"
+                ),
+                2 => format!(
+                    "exists(x, t2(x) & forall(y, (t0(y) & weight(y) <= {bound}) -> embeds(y, x)))"
+                ),
+                3 => format!(
+                    "exists(x, metrizable(x) & forall(y, (t0(y) & weight(y) <= {bound}) -> embeds(y, x)))"
+                ),
+                4 => format!(
+                    "exists(x, weight(x) < {bound} & forall(y, (t0(y) & weight(y) <= {bound}) -> embeds(y, x)))"
+                ),
+                _ => "exists(x, weight(x) <= aleph_0 & forall(y, (t0(y) & weight(y) <= aleph_1) -> embeds(y, x)))"
+                    .to_string(),
+            }
         }
     };
 

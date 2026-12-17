@@ -1186,6 +1186,210 @@ def _discover_operator_relations(
     return out
 
 
+def _universal_relations(content: Content) -> list[dict[str, Any]]:
+    """Declarative universality theorems (`embeds(Y, U)` and `surjects(U, Y)`) backed by Lean."""
+    raw = [
+        # --- Universal embeddings into named spaces (prefer simpler named spaces before powers!) ---
+        {
+            "id": "universal-hilbert-cube",
+            "relation": "embeds",
+            "embed_quals": {"closed": False, "open": False, "dense": False},
+            "map_quals": {},
+            "universal_space": {"kind": "named", "id": "hilbert-cube"},
+            "required_props": ["completely-regular", "t0", "second-countable"],
+            "required_conds": [],
+            "card_func": None,
+            "card_bound": None,
+            "lean_term": "TopologyByExample.UniversalSpaces.exists_isEmbedding_hilbertCube (X := {target})",
+            "lean_module": "TopologyByExample.Theorems.UniversalSpaces",
+            "theorem_id": None,
+            "desc": "every second-countable Tychonoff space embeds in the Hilbert cube [0, 1]^ℕ",
+        },
+        {
+            "id": "universal-cantor-set-embedding",
+            "relation": "embeds",
+            "embed_quals": {"closed": False, "open": False, "dense": False},
+            "map_quals": {},
+            "universal_space": {"kind": "named", "id": "cantor-set"},
+            "required_props": ["zero-dimensional", "t0", "second-countable"],
+            "required_conds": [],
+            "card_func": None,
+            "card_bound": None,
+            "lean_term": "TopologyByExample.UniversalSpaces.exists_isEmbedding_cantorSet (X := {target})",
+            "lean_module": "TopologyByExample.Theorems.UniversalSpaces",
+            "theorem_id": None,
+            "desc": "every second-countable zero-dimensional T₀ space embeds in the Cantor set {0, 1}^ℕ",
+        },
+        {
+            "id": "universal-cantor-cube-continuum",
+            "relation": "embeds",
+            "embed_quals": {"closed": False, "open": False, "dense": False},
+            "map_quals": {},
+            "universal_space": {"kind": "named", "id": "cantor-cube-continuum"},
+            "required_props": ["zero-dimensional", "t0"],
+            "required_conds": [],
+            "card_func": "weight",
+            "card_bound": "c",
+            "lean_term": "TopologyByExample.UniversalSpaces.exists_isEmbedding_cantorCube_bool (X := {target}) (I := ℝ) (by rw [Cardinal.mk_real]; {hcard})",
+            "lean_module": "TopologyByExample.Theorems.UniversalSpaces",
+            "theorem_id": None,
+            "desc": "every zero-dimensional T₀ space of weight ≤ 𝔠 embeds in the Cantor cube {0, 1}^𝔠",
+        },
+        {
+            "id": "universal-cantor-cube-two-to-c",
+            "relation": "embeds",
+            "embed_quals": {"closed": False, "open": False, "dense": False},
+            "map_quals": {},
+            "universal_space": {"kind": "named", "id": "cantor-cube-two-to-c"},
+            "required_props": ["zero-dimensional", "t0"],
+            "required_conds": [],
+            "card_func": "weight",
+            "card_bound": "power",
+            "lean_term": "TopologyByExample.UniversalSpaces.exists_isEmbedding_cantorCube_bool (X := {target}) (I := Set ℝ) (by rw [Cardinal.mk_set, Cardinal.mk_real]; {hcard})",
+            "lean_module": "TopologyByExample.Theorems.UniversalSpaces",
+            "theorem_id": None,
+            "desc": "every zero-dimensional T₀ space of weight ≤ 2^𝔠 embeds in the Cantor cube {0, 1}^{2^𝔠}",
+        },
+        # --- Universal embeddings into parametric powers ---
+        {
+            "id": "universal-alexandroff-cube-nat",
+            "relation": "embeds",
+            "embed_quals": {"closed": False, "open": False, "dense": False},
+            "map_quals": {},
+            "universal_space": {"kind": "countable_power", "base": "named:sierpinski-space"},
+            "required_props": ["t0", "second-countable"],
+            "required_conds": [],
+            "card_func": None,
+            "card_bound": None,
+            "lean_term": "TopologyByExample.UniversalSpaces.exists_isEmbedding_alexandroffCube_nat (X := {target})",
+            "lean_module": "TopologyByExample.Theorems.UniversalSpaces",
+            "theorem_id": None,
+            "desc": "every second-countable T₀ space embeds in the countable Alexandroff cube S^ℕ",
+        },
+        {
+            "id": "universal-alexandroff-cube",
+            "relation": "embeds",
+            "embed_quals": {"closed": False, "open": False, "dense": False},
+            "map_quals": {},
+            "universal_space": {"kind": "power", "base": "named:sierpinski-space"},
+            "required_props": ["t0"],
+            "required_conds": [],
+            "card_func": "weight",
+            "card_bound": "exp",
+            "lean_term": "TopologyByExample.UniversalSpaces.exists_isEmbedding_alexandroffCube (X := {target}) (I := Quotient.out (({exp}) : Cardinal.{0})) (by rw [Cardinal.mk_out]; {hcard})",
+            "lean_module": "TopologyByExample.Theorems.UniversalSpaces",
+            "theorem_id": None,
+            "desc": "every T₀ space of weight ≤ κ embeds in the Alexandroff cube (sierpinski-space)^κ",
+        },
+        {
+            "id": "universal-tychonoff-cube",
+            "relation": "embeds",
+            "embed_quals": {"closed": False, "open": False, "dense": False},
+            "map_quals": {},
+            "universal_space": {"kind": "power", "base": "named:unit-interval"},
+            "required_props": ["completely-regular", "t0"],
+            "required_conds": [],
+            "card_func": "weight",
+            "card_bound": "exp",
+            "lean_term": "TopologyByExample.UniversalSpaces.exists_isEmbedding_tychonoffCube (X := {target}) (I := Quotient.out (({exp}) : Cardinal.{0})) (by rw [Cardinal.mk_out]; {hcard})",
+            "lean_module": "TopologyByExample.Theorems.UniversalSpaces",
+            "theorem_id": None,
+            "desc": "every Tychonoff space of weight ≤ κ embeds in the Tychonoff cube [0, 1]^κ",
+        },
+        {
+            "id": "universal-cantor-cube",
+            "relation": "embeds",
+            "embed_quals": {"closed": False, "open": False, "dense": False},
+            "map_quals": {},
+            "universal_space": {"kind": "power", "base": "discrete:2"},
+            "required_props": ["zero-dimensional", "t0"],
+            "required_conds": [],
+            "card_func": "weight",
+            "card_bound": "exp",
+            "lean_term": "TopologyByExample.UniversalSpaces.exists_isEmbedding_cantorCube (X := {target}) (I := Quotient.out (({exp}) : Cardinal.{0})) (by rw [Cardinal.mk_out]; {hcard})",
+            "lean_module": "TopologyByExample.Theorems.UniversalSpaces",
+            "theorem_id": None,
+            "desc": "every zero-dimensional T₀ space of weight ≤ κ embeds in the Cantor cube 2^κ",
+        },
+        # --- Universal continuous surjections ---
+        {
+            "id": "cantor-set-surjects-compact-metrizable",
+            "relation": "surjects",
+            "embed_quals": {"closed": False, "open": False, "dense": False},
+            "map_quals": {"open": False, "closed": False, "quotient": False, "perfect": False},
+            "universal_space": {"kind": "named", "id": "cantor-set"},
+            "required_props": ["compact", "metrizable"],
+            "required_conds": ["nonempty"],
+            "card_func": None,
+            "card_bound": None,
+            "lean_term": "TopologyByExample.CantorSet.exists_continuous_surjective_of_compactSpace ({target})",
+            "lean_module": "TopologyByExample.Spaces.CantorSet",
+            "theorem_id": "cantor-set-surjects-compact-metrizable",
+            "desc": "every nonempty compact metrizable space is a continuous image of the Cantor set (Alexandroff–Hausdorff)",
+        },
+        {
+            "id": "universal-stone-cech-nat-surjection",
+            "relation": "surjects",
+            "embed_quals": {"closed": False, "open": False, "dense": False},
+            "map_quals": {"open": False, "closed": False, "quotient": False, "perfect": False},
+            "universal_space": {"kind": "named", "id": "stone-cech-naturals"},
+            "required_props": ["compact", "t2", "separable"],
+            "required_conds": ["nonempty"],
+            "card_func": None,
+            "card_bound": None,
+            "lean_term": "TopologyByExample.UniversalSpaces.exists_continuous_surjective_stoneCechNat (X := {target})",
+            "lean_module": "TopologyByExample.Theorems.UniversalSpaces",
+            "theorem_id": None,
+            "desc": "every nonempty separable compact Hausdorff space is a continuous image of βℕ",
+        },
+        {
+            "id": "universal-baire-space-surjection",
+            "relation": "surjects",
+            "embed_quals": {"closed": False, "open": False, "dense": False},
+            "map_quals": {"open": False, "closed": False, "quotient": False, "perfect": False},
+            "universal_space": {"kind": "named", "id": "baire-space"},
+            "required_props": ["separable", "completely-metrizable"],
+            "required_conds": ["nonempty"],
+            "card_func": None,
+            "card_bound": None,
+            "lean_term": "TopologyByExample.UniversalSpaces.exists_continuous_surjective_baireSpace (X := {target})",
+            "lean_module": "TopologyByExample.Theorems.UniversalSpaces",
+            "theorem_id": None,
+            "desc": "every nonempty Polish space is a continuous image of Baire space ℕ^ℕ",
+        },
+        {
+            "id": "universal-discrete-surjection",
+            "relation": "surjects",
+            "embed_quals": {"closed": False, "open": False, "dense": False},
+            "map_quals": {"open": False, "closed": False, "quotient": False, "perfect": False},
+            "universal_space": {"kind": "discrete_param"},
+            "required_props": [],
+            "required_conds": ["nonempty"],
+            "card_func": "size",
+            "card_bound": "exp",
+            "lean_term": "TopologyByExample.UniversalSpaces.exists_continuous_surjective_discrete (X := {target}) (I := {exp_carrier}) (by simpa [Cardinal.mk_out, Cardinal.mk_real, Cardinal.mk_nat, Cardinal.mk_fintype, Fintype.card_fin] using {hcard_ident})",
+            "lean_module": "TopologyByExample.Theorems.UniversalSpaces",
+            "theorem_id": None,
+            "desc": "every nonempty space of cardinality ≤ κ is a continuous image of discrete(κ)",
+        },
+    ]
+    out: list[dict[str, Any]] = []
+    for entry in raw:
+        us = entry["universal_space"]
+        if us["kind"] == "named" and us["id"] not in content.spaces:
+            continue
+        if us["kind"] in ("power", "countable_power"):
+            base = us["base"]
+            if base.startswith("named:") and base.removeprefix("named:") not in content.spaces:
+                continue
+        if any(p not in content.properties for p in entry["required_props"]):
+            continue
+        if any(c not in content.conditions for c in entry["required_conds"]):
+            continue
+        out.append(entry)
+    return out
+
+
 def compile_kb(
     content: Content | None = None,
     *,
@@ -1630,6 +1834,7 @@ def compile_kb(
     rel_transfers = _merge_discovered_relational_transfers(content, rel_transfers, decl_to_mods)
 
     operator_relations = _discover_operator_relations(content, decl_to_mods)
+    universal_relations = _universal_relations(content)
 
     construction_cardinal_laws = []
     for law in card_mod.CONSTRUCTION_LAWS:
@@ -1696,6 +1901,7 @@ def compile_kb(
         "construction_cardinal_laws": construction_cardinal_laws,
         "relational_cardinal_laws": relational_cardinal_laws,
         "operator_relations": operator_relations,
+        "universal_relations": universal_relations,
         "relational_transfers": rel_transfers,
         "concrete_relations": concrete_rels,
         "open_problems": open_problems,

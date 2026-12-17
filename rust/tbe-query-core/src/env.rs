@@ -631,9 +631,10 @@ impl DpllEnv {
                         size_node,
                         CmpOp::Eq,
                         param_node,
-                        CardReason::Arithmetic {
+                        CardReason::FamilySize {
+                            space_id: sid,
+                            arg: arg0.clone(),
                             desc: format!("|{family_id}({arg0})| = {arg0}"),
-                            lean: "Cardinal.mk_eq".to_string(),
                         },
                     ) {
                         self.set_card_conflict(c);
@@ -1421,8 +1422,13 @@ impl DpllEnv {
     /// Run DPLL(T) fixed-point propagation across SAT, Relations, and Cardinals.
     /// Returns `Err(Contradiction)` if unsatisfiable, or `Ok(known_props_per_space)` if consistent!
     pub fn check_consistency(&mut self, kb: &KbIndex) -> Result<Vec<HashSet<String>>, Contradiction> {
-        if let Some(ref c) = self.eager_conflict {
-            return Err(c.clone());
+        if let Some(c) = self.eager_conflict.clone() {
+            if c.labels.is_empty() {
+                if let Some(cc) = c.cardinal_conflict {
+                    return Err(self.card_conflict_contradiction(cc, kb));
+                }
+            }
+            return Err(c);
         }
 
         let mut known_true: Vec<HashSet<String>> = vec![HashSet::new(); self.spaces.len()];
@@ -1826,6 +1832,8 @@ impl DpllEnv {
     fn minimize_core_preferring_facts(&mut self, mut core: Vec<Lit>) -> Vec<Lit> {
         let drop_priority = |env: &DpllEnv, l: &Lit| -> u8 {
             match env.label_for(*l) {
+                Some(ClauseLabel::ConditionImpliedBy { prop_id, .. })
+                    if prop_id == "empty-space-property" => 1,
                 Some(ClauseLabel::Implication { .. })
                 | Some(ClauseLabel::Transfer { .. })
                 | Some(ClauseLabel::RelationalTransfer { .. })

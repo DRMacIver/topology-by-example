@@ -7,7 +7,7 @@
 //! 4. Parametric family instantiations (`discrete(κ)`, `ordinal(α)`, etc.)
 //! 5. Antichain-pruned operator construction search (`product`, `sum`, `countable-power`, etc.)
 
-use crate::ast::{Atom, CardExpr, Formula, Quantifier, SpaceExpr};
+use crate::ast::{Atom, CardExpr, CmpOp, Formula, Quantifier, Sort, SpaceExpr};
 use crate::env::DpllEnv;
 use crate::kb::KbIndex;
 use std::collections::{HashMap, HashSet};
@@ -584,6 +584,22 @@ pub fn generate_space_candidates(
         }
     }
 
+    // 0b. Universal-space candidate synthesis for queries like
+    //     `exists(x, ... & forall(y, P(y) & weight(y) < K -> embeds(y, x)))`
+    //     or `exists(x, ... & forall(y, P(y) -> surjects(x, y)))`.
+    for ucand in extract_universal_role_candidates(
+        env,
+        var,
+        body,
+        &req_pos,
+        &req_neg,
+        bound_space_vars,
+        bound_card_vars,
+        kb,
+    ) {
+        push_cand(&mut candidates, &mut seen, ucand);
+    }
+
     // 1. Relational / structural parametric candidates first!
     for hint in &rel_hints {
         match hint {
@@ -672,6 +688,99 @@ pub fn generate_space_candidates(
             }
             RelHint::NotEmbedsIn(sup) => {
                 if all_vars_in_scope(sup, bound_space_vars, bound_card_vars) {
+                    // Prioritize concrete spaces that violate a hereditary property forced on `sup`
+                    // (e.g. `second-countable(x)` => try `~second-countable` spaces like `discrete-reals` / `omega-one`
+                    // BEFORE hitting the named-space candidate cap!).
+                    if let Some(&sup_sid) = env.space_by_expr.get(sup) {
+                        let mut probe_env = env.clone();
+                        if let Some((sup_pos, _)) = probe_env.forced_bitmasks(sup_sid, kb) {
+                            let mut violated_props: Vec<usize> = Vec::new();
+                            for tr in &kb.kb.relational_transfers {
+                                if tr.relation == "embeds"
+                                    && tr.embed_quals.is_bare()
+                                    && tr.guards.is_empty()
+                                {
+                                    if let (Some(&pi), Some(&ci)) = (
+                                        kb.prop_idx.get(&tr.premise_prop),
+                                        kb.prop_idx.get(&tr.conclusion_prop),
+                                    ) {
+                                        if (sup_pos[pi / 64] & (1u64 << (pi % 64))) != 0
+                                            && !violated_props.contains(&ci)
+                                        {
+                                            violated_props.push(ci);
+                                        }
+                                    }
+                                }
+                            }
+                            if !violated_props.is_empty() {
+                                let mut scored: Vec<(usize, u32)> = Vec::new();
+                                for (si, sp) in kb.kb.spaces.iter().enumerate() {
+                                    if !sp.requires.iter().all(|r| env.axioms.contains(r)) {
+                                        continue;
+                                    }
+                                    if !bits_match(
+                                        &kb.space_pos_bits[si],
+                                        &kb.space_neg_bits[si],
+                                        &req_pos,
+                                        &req_neg,
+                                        false,
+                                    ) {
+                                        continue;
+                                    }
+                                    if violated_props.iter().any(|&ci| {
+                                        (kb.space_neg_bits[si][ci / 64] & (1u64 << (ci % 64))) != 0
+                                    }) {
+                                        scored.push((si, sp.simplicity_rank));
+                                    }
+                                }
+                                scored.sort_by_key(|&(si, rank)| (rank, &kb.kb.spaces[si].id));
+                                for (si, _) in scored.into_iter().take(8) {
+                                    push_cand(
+                                        &mut candidates,
+                                        &mut seen,
+                                        SpaceExpr::Named {
+                                            id: kb.kb.spaces[si].id.clone(),
+                                        },
+                                    );
+                                }
+                            }
+                        }
+                    }
+                    // Also synthesize discrete spaces realizing any cardinal upper bound on `var`
+                    // in `body` (e.g. `weight(y) <= c` or `weight(y) <= k` -> `discrete-reals` /
+                    // `discrete-spaces(k)` to refute `weight(x) < c` or `weight(x) < k` via
+                    // subspace monotonicity of weight/size!).
+                    let mut upper_bounds: Vec<CardExpr> = Vec::new();
+                    collect_card_upper_bounds_for_var(body, var, &mut upper_bounds);
+                    for bound in upper_bounds {
+                        if !card_vars_in_scope(&bound, bound_space_vars, bound_card_vars) {
+                            continue;
+                        }
+                        let is_c = matches!(&bound, CardExpr::Const { id } if id == "c")
+                            || matches!(
+                                &bound,
+                                CardExpr::Pow { base, exp }
+                                    if matches!(base.as_ref(), CardExpr::Nat { value: 2 })
+                                        && matches!(exp.as_ref(), CardExpr::Const { id } if id == "aleph0")
+                            );
+                        if is_c && kb.space_idx.contains_key("discrete-reals") {
+                            push_cand(
+                                &mut candidates,
+                                &mut seen,
+                                SpaceExpr::Named {
+                                    id: "discrete-reals".to_string(),
+                                },
+                            );
+                        }
+                        push_cand(
+                            &mut candidates,
+                            &mut seen,
+                            SpaceExpr::Family {
+                                family: "discrete-spaces".to_string(),
+                                args: vec![bound],
+                            },
+                        );
+                    }
                     push_cand(
                         &mut candidates,
                         &mut seen,
@@ -1190,6 +1299,34 @@ pub fn generate_card_candidates(bound_card_vars: &[String], bound_space_vars: &[
     out
 }
 
+fn collect_card_upper_bounds_for_var(formula: &Formula, var: &str, out: &mut Vec<CardExpr>) {
+    match formula {
+        Formula::And(fs) | Formula::Or(fs) => {
+            for f in fs {
+                collect_card_upper_bounds_for_var(f, var, out);
+            }
+        }
+        Formula::Atom(Atom::CardCmp { left, op, right }) => {
+            let is_var_func = |c: &CardExpr| {
+                matches!(
+                    c,
+                    CardExpr::Func { space, .. }
+                        if matches!(space.as_ref(), SpaceExpr::Var { name } if name == var)
+                )
+            };
+            if is_var_func(left) && matches!(op, CmpOp::Le | CmpOp::Eq) && !out.contains(right) {
+                out.push(right.clone());
+            } else if is_var_func(right)
+                && matches!(op, CmpOp::Ge | CmpOp::Eq)
+                && !out.contains(left)
+            {
+                out.push(left.clone());
+            }
+        }
+        _ => {}
+    }
+}
+
 fn all_vars_in_scope(
     expr: &SpaceExpr,
     bound_space_vars: &[String],
@@ -1395,4 +1532,331 @@ fn extract_op_var_targets(
     }
     visit(var, body, kb, &mut map);
     map
+}
+
+/// Synthesize universal-space candidates when `var` plays a universal role in a clause like
+/// `forall(y, Antecedent(y) -> embeds(y, var))` or `forall(y, Antecedent(y) -> surjects(var, y))`.
+#[allow(clippy::too_many_arguments)]
+fn extract_universal_role_candidates(
+    env: &DpllEnv,
+    var: &str,
+    body: &Formula,
+    req_pos: &[u64],
+    req_neg: &[u64],
+    bound_space_vars: &[String],
+    bound_card_vars: &[String],
+    kb: &KbIndex,
+) -> Vec<SpaceExpr> {
+    use crate::kb::UniversalSpacePattern;
+
+    fn flatten_or<'a>(f: &'a Formula, out: &mut Vec<&'a Formula>) {
+        match f {
+            Formula::Or(items) => {
+                for it in items {
+                    flatten_or(it, out);
+                }
+            }
+            other => out.push(other),
+        }
+    }
+
+    fn collect_conjuncts<'a>(f: &'a Formula, out: &mut Vec<&'a Formula>) {
+        match f {
+            Formula::And(items) => {
+                for it in items {
+                    collect_conjuncts(it, out);
+                }
+            }
+            other => out.push(other),
+        }
+    }
+
+    fn collect_card_upper_bounds(
+        y_var: &str,
+        f: &Formula,
+        bound_space_vars: &[String],
+        bound_card_vars: &[String],
+        out: &mut HashMap<String, Vec<(CardExpr, bool)>>,
+    ) {
+        match f {
+            Formula::And(items) => {
+                for it in items {
+                    collect_card_upper_bounds(y_var, it, bound_space_vars, bound_card_vars, out);
+                }
+            }
+            Formula::Atom(Atom::CardCmp { left, op, right }) => {
+                let record = |func: &str, bound: &CardExpr, strict: bool, out: &mut HashMap<String, Vec<(CardExpr, bool)>>| {
+                    if card_vars_in_scope(bound, bound_space_vars, bound_card_vars) {
+                        out.entry(func.to_string()).or_default().push((bound.clone(), strict));
+                    }
+                };
+                match (left, *op, right) {
+                    (CardExpr::Func { func, space }, CmpOp::Le | CmpOp::Eq, bound)
+                        if matches!(space.as_ref(), SpaceExpr::Var { name } if name == y_var) =>
+                    {
+                        record(func, bound, false, out);
+                    }
+                    (CardExpr::Func { func, space }, CmpOp::Lt, bound)
+                        if matches!(space.as_ref(), SpaceExpr::Var { name } if name == y_var) =>
+                    {
+                        record(func, bound, true, out);
+                    }
+                    (bound, CmpOp::Ge | CmpOp::Eq, CardExpr::Func { func, space })
+                        if matches!(space.as_ref(), SpaceExpr::Var { name } if name == y_var) =>
+                    {
+                        record(func, bound, false, out);
+                    }
+                    (bound, CmpOp::Gt, CardExpr::Func { func, space })
+                        if matches!(space.as_ref(), SpaceExpr::Var { name } if name == y_var) =>
+                    {
+                        record(func, bound, true, out);
+                    }
+                    _ => {}
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn base_expr_from_spec(spec: &str) -> Option<SpaceExpr> {
+        if let Some(id) = spec.strip_prefix("named:") {
+            Some(SpaceExpr::Named { id: id.to_string() })
+        } else if spec == "discrete:2" {
+            Some(SpaceExpr::Family {
+                family: "discrete-spaces".to_string(),
+                args: vec![CardExpr::Nat { value: 2 }],
+            })
+        } else {
+            None
+        }
+    }
+
+    fn is_continuum_expr(c: &CardExpr) -> bool {
+        matches!(c, CardExpr::Const { id } if id == "c")
+            || matches!(
+                c,
+                CardExpr::Pow { base, exp }
+                    if matches!(base.as_ref(), CardExpr::Nat { value: 2 })
+                        && matches!(exp.as_ref(), CardExpr::Const { id } if id == "aleph0")
+            )
+    }
+
+    fn is_power_c_expr(c: &CardExpr) -> bool {
+        matches!(c, CardExpr::Const { id } if id == "power")
+            || matches!(
+                c,
+                CardExpr::Pow { base, exp }
+                    if matches!(base.as_ref(), CardExpr::Nat { value: 2 })
+                        && is_continuum_expr(exp)
+            )
+    }
+
+    let mut conjuncts = Vec::new();
+    collect_conjuncts(body, &mut conjuncts);
+
+    let mut out = Vec::new();
+    let mut seen: HashSet<SpaceExpr> = HashSet::new();
+
+    for conj in conjuncts {
+        let Formula::Quant {
+            quant: Quantifier::Forall,
+            var: y_var,
+            sort: Sort::Space,
+            body: inner,
+        } = conj
+        else {
+            continue;
+        };
+
+        let mut disjuncts = Vec::new();
+        flatten_or(inner, &mut disjuncts);
+
+        for (idx, d) in disjuncts.iter().enumerate() {
+            let role = match d {
+                Formula::Atom(Atom::Embeds {
+                    source,
+                    target,
+                    quals,
+                }) if matches!(source, SpaceExpr::Var { name } if name == y_var)
+                    && matches!(target, SpaceExpr::Var { name } if name == var) =>
+                {
+                    Some(("embeds", *quals, crate::ast::MapQuals::CONTINUOUS))
+                }
+                Formula::Atom(Atom::Surjects {
+                    source,
+                    target,
+                    quals,
+                }) if matches!(source, SpaceExpr::Var { name } if name == var)
+                    && matches!(target, SpaceExpr::Var { name } if name == y_var) =>
+                {
+                    Some(("surjects", crate::ast::EmbedQuals::BARE, *quals))
+                }
+                _ => None,
+            };
+            let Some((rel, eq, mq)) = role else {
+                continue;
+            };
+
+            let ant_items: Vec<Formula> = disjuncts
+                .iter()
+                .enumerate()
+                .filter(|&(j, _)| j != idx)
+                .map(|(_, f)| f.negate_nnf())
+                .collect();
+            let ant = Formula::And(ant_items);
+
+            let (y_pos, _, _, _, _) = extract_var_hints(env, y_var, &ant, kb);
+            let mut card_bounds: HashMap<String, Vec<(CardExpr, bool)>> = HashMap::new();
+            collect_card_upper_bounds(y_var, &ant, bound_space_vars, bound_card_vars, &mut card_bounds);
+
+            // Implied countable cardinal bounds from binary properties on `y_var`.
+            let y_has = |prop: &str| -> bool {
+                kb.prop_idx
+                    .get(prop)
+                    .is_some_and(|&pi| (y_pos[pi / 64] & (1u64 << (pi % 64))) != 0)
+            };
+            if y_has("second-countable") {
+                card_bounds
+                    .entry("weight".to_string())
+                    .or_default()
+                    .push((CardExpr::Const { id: "aleph0".to_string() }, false));
+            }
+            if y_has("separable") {
+                card_bounds
+                    .entry("density".to_string())
+                    .or_default()
+                    .push((CardExpr::Const { id: "aleph0".to_string() }, false));
+            }
+            if y_has("countable") {
+                card_bounds
+                    .entry("size".to_string())
+                    .or_default()
+                    .push((CardExpr::Const { id: "aleph0".to_string() }, false));
+            }
+
+            // Evaluate each registered universal relation law in KB order (named spaces first, then powers).
+            for law in &kb.kb.universal_relations {
+                if law.relation != rel {
+                    continue;
+                }
+                if rel == "embeds" && !law.embed_quals.entails(eq) {
+                    continue;
+                }
+                if rel == "surjects" && !law.map_quals.close().entails(mq.close()) {
+                    continue;
+                }
+                if !law.required_props.iter().all(|p| y_has(p)) {
+                    continue;
+                }
+
+                match &law.universal_space {
+                    UniversalSpacePattern::Named { id } => {
+                        if let Some(&si) = kb.space_idx.get(id) {
+                            if !kb.kb.spaces[si]
+                                .requires
+                                .iter()
+                                .all(|r| env.axioms.contains(r))
+                                || !bits_match(
+                                    &kb.space_pos_bits[si],
+                                    &kb.space_neg_bits[si],
+                                    req_pos,
+                                    req_neg,
+                                    false,
+                                )
+                            {
+                                continue;
+                            }
+                        }
+                        if let (Some(ref cf), Some(ref cb)) = (&law.card_func, &law.card_bound) {
+                            let bounds = card_bounds.get(cf).map(|v| v.as_slice()).unwrap_or(&[]);
+                            let bound_ok = bounds.iter().any(|(b, _)| match cb.as_str() {
+                                "aleph0" => matches!(b, CardExpr::Const { id } if id == "aleph0"),
+                                "aleph1" => matches!(b, CardExpr::Const { id } if id == "aleph0" || id == "aleph1"),
+                                "c" => {
+                                    matches!(b, CardExpr::Const { id } if id == "aleph0" || id == "aleph1")
+                                        || is_continuum_expr(b)
+                                }
+                                "power" => {
+                                    matches!(b, CardExpr::Const { id } if id == "aleph0" || id == "aleph1")
+                                        || is_continuum_expr(b)
+                                        || is_power_c_expr(b)
+                                }
+                                _ => false,
+                            });
+                            if !bound_ok {
+                                continue;
+                            }
+                        }
+                        let expr = SpaceExpr::Named { id: id.clone() };
+                        if seen.insert(expr.clone()) {
+                            out.push(expr);
+                        }
+                    }
+                    UniversalSpacePattern::CountablePower { base } => {
+                        if let Some(base_expr) = base_expr_from_spec(base) {
+                            let expr = SpaceExpr::Op {
+                                op: "countable-power".to_string(),
+                                args: vec![base_expr],
+                            };
+                            if seen.insert(expr.clone()) {
+                                out.push(expr);
+                            }
+                        }
+                    }
+                    UniversalSpacePattern::Power { base } => {
+                        let Some(base_expr) = base_expr_from_spec(base) else {
+                            continue;
+                        };
+                        let Some(ref cf) = law.card_func else {
+                            continue;
+                        };
+                        let Some(bounds) = card_bounds.get(cf) else {
+                            continue;
+                        };
+                        for (b, strict) in bounds {
+                            // Under CH, a strict bound `< c` / `< 2^aleph_0` collapses to `<= aleph_0`:
+                            // try the tighter exponent `aleph_0` first!
+                            if *strict && is_continuum_expr(b) && env.axioms.contains("ch") {
+                                let tight = SpaceExpr::Power {
+                                    base: Box::new(base_expr.clone()),
+                                    exp: Box::new(CardExpr::Const {
+                                        id: "aleph0".to_string(),
+                                    }),
+                                };
+                                if seen.insert(tight.clone()) {
+                                    out.push(tight);
+                                }
+                            }
+                            let expr = SpaceExpr::Power {
+                                base: Box::new(base_expr.clone()),
+                                exp: Box::new(b.clone()),
+                            };
+                            if seen.insert(expr.clone()) {
+                                out.push(expr);
+                            }
+                        }
+                    }
+                    UniversalSpacePattern::DiscreteParam => {
+                        let Some(ref cf) = law.card_func else {
+                            continue;
+                        };
+                        let Some(bounds) = card_bounds.get(cf) else {
+                            continue;
+                        };
+                        for (b, _) in bounds {
+                            let expr = SpaceExpr::Family {
+                                family: "discrete-spaces".to_string(),
+                                args: vec![b.clone()],
+                            };
+                            if seen.insert(expr.clone()) {
+                                out.push(expr);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    out
 }
