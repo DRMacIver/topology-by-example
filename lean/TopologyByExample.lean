@@ -201,6 +201,8 @@ public import TopologyByExample.Spaces.DomainTheory.Bundle05
 public import TopologyByExample.Spaces.DomainTheory.Bundle06
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DowVanMillEDDowker.Bundle01
+public import TopologyByExample.Spaces.ErdosNormSplit
+public import TopologyByExample.Spaces.ErdosSplit
 public import TopologyByExample.Spaces.ExceptionWedge
 public import TopologyByExample.Spaces.FanBridgeTree
 public import TopologyByExample.Spaces.FanBridgeTreeBase
@@ -323,6 +325,7 @@ public import TopologyByExample.Spaces.NetworkAttachment
 public import TopologyByExample.Spaces.NetworkPorcupine
 public import TopologyByExample.Spaces.NetworkWedge
 public import TopologyByExample.Spaces.NiemytzkiPlane
+public import TopologyByExample.Spaces.NormDispersion
 public import TopologyByExample.Spaces.NovakInvolution
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
@@ -421,6 +424,7 @@ public import TopologyByExample.Spaces.SlalomChain
 public import TopologyByExample.Spaces.SlalomCompactum
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SpecialWalkTree.Bundle01
+public import TopologyByExample.Spaces.SplitIter
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.TallFortRigid

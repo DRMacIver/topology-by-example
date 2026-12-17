@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,847 |
+| Unconditional witness | 6,901 |
 | Excluded in ZFC | 1,117 |
 | Excluded under a consistency assumption | 412 |
 | Assigned to a declared open problem | 1,112 |
-| Unresolved | 455 |
+| Unresolved | 401 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 455
+## Progress from 784 to 401
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -242,6 +242,37 @@ the PFA cases retain the stronger consistency assumption described in the README
       `lake build --wfail TopologyByExample`, `runLinter` on all 4 new modules, `content check`,
       and full ledger replay pass: `6847 witnessed, 1529 excluded, 1112 open, 455 remaining`
       (`253 direct, 202 conditional, 0 cyclic`).
+14. **Batch 5B: transfinite zero-dimensional sequence splitting and norm-shell dispersion extensions (`SplitIter`, `NormDispersion`, `ErdosSplit`, `ErdosNormSplit`; `455 → 401`).**
+    - Formalised [SplitIter](../../../../lean/TopologyByExample/Spaces/SplitIter.lean):
+      generic transfinite binary sequence-splitting engine over any second-countable regular
+      Hausdorff space $B$ with uncountable nonempty open sets and a finite-to-one continuous map
+      $f : B \to C$ into a zero-dimensional second-countable $T_2$ space $C$, proving properness of
+      $\pi : X \to B$, Lindelöfness, regularity, paracompactness, normality, total disconnectedness /
+      total separatedness, separability, sequential discreteness, $\beta\mathbb{N}$-containment,
+      $|X| \le 2^{\mathfrak{c}}$, meagreness transfer, Baireness for completely metrizable $B$, and
+      clopen factorisation off a countable subset of $C$.
+    - Formalised [NormDispersion](../../../../lean/TopologyByExample/Spaces/NormDispersion.lean):
+      generic finite-Lebesgue-measure norm-shell one-point dispersion extension $X \cup \{\infty\}$
+      for a continuous nonnegative $\nu : X \to \mathbb{R}$, proving $T_2$, regularity,
+      Lindelöfness, paracompactness, normality, separability, sequential discreteness, meagreness /
+      Baireness, non-$\sigma$-compactness, non-local-connectedness, connectedness, and dispersion
+      point whenever no nonempty clopen subset of $X$ maps into a closed set of finite measure.
+    - Formalised [ErdosSplit](../../../../lean/TopologyByExample/Spaces/ErdosSplit.lean)
+      (`Erdos`, `CompleteErdos`, `DispersionMeagre`, `DispersionBaire`) and
+      [ErdosNormSplit](../../../../lean/TopologyByExample/Spaces/ErdosNormSplit.lean)
+      (`Space`, over `ErdosNormExtension × ℚ`), registered as
+      [split-iter-erdos](../../../../content/spaces/split-iter-erdos/index.md),
+      [split-iter-erdos-norm-extension-rat](../../../../content/spaces/split-iter-erdos-norm-extension-rat/index.md),
+      [erdos-split-dispersion-meagre](../../../../content/spaces/erdos-split-dispersion-meagre/index.md), and
+      [erdos-split-dispersion-baire](../../../../content/spaces/erdos-split-dispersion-baire/index.md).
+    - All 55 Lean claims across the 4 new spaces pass `topology_by_example.catalogue`,
+      `lake build --wfail TopologyByExample`, `runLinter` on all 4 new modules, `content check`,
+      and `tools/check_no_wip_imports.py`.
+    - Harvesting witnessed **54** rows (`455 → 401`), clearing all 28 sequentially discrete
+      `ts/~zd` and `td/~ts` rows (Rows `2634`, `2632` and siblings) and 26 sequentially discrete
+      dispersion / wedge / sum rows (Rows `8032`, `8034` and siblings). Full ledger replay passes:
+      `6901 witnessed, 1529 excluded, 1112 open, 401 remaining`
+      (`249 direct, 152 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 
