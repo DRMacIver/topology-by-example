@@ -17,8 +17,8 @@ This survey synthesizes three recent articles—TBE-J-00002, TBE-J-00032, and TB
 
 Although the three anchor papers settle Pavlov's Question 1 and Cvid's filter question in $\mathsf{ZFC}$ and realize Polish dispersion-free biconnectedness in $V = L$, each construction hits a sharp structural boundary. Eight central open problems remain:
 
-- **Dispersion-free biconnected metric spaces:** $\mathsf{ZFC}$ existence of a metrizable (or completely metrizable) biconnected space without a dispersion point (TBE-OP-0700) and of a Polish example in $\mathsf{ZFC}$ or under $\mathsf{CH}$ (TBE-OP-0169).
-- **Stronger connected irresolvable spaces:** infinite connected irresolvable spaces that are normal $T_1$ (TBE-OP-11246), regular Lindelöf (TBE-OP-2664), regular MI-spaces (TBE-OP-1372), regular feebly compact (TBE-OP-2232), or Tychonoff pseudocompact (TBE-OP-1390).
-- **Stronger separation for countable filter spaces:** a countable connected Urysohn ($T_{2.5}$) space whose nondegenerate connected subsets form a filter in $\mathsf{ZFC}$ (TBE-OP-11245)—the sharpest possible separation strengthening, since every countably infinite regular $T_1$ space is zero-dimensional and disconnected.
+- **Dispersion-free biconnected metric spaces:** $\mathsf{ZFC}$ existence of a metrizable (or completely metrizable) biconnected space without a dispersion point (Miller–Rudin; TBE-OP-0700) and of a Polish example in $\mathsf{ZFC}$ or under $\mathsf{CH}$ (Lipham; TBE-OP-0169).
+- **Stronger connected irresolvable spaces:** infinite connected irresolvable spaces that are normal $T_1$ (TBE-OP-11246, new), regular Lindelöf (Pavlov; TBE-OP-2664), regular MI-spaces (Arhangel'skii–Collins; TBE-OP-1372), regular feebly compact (Pavlov; TBE-OP-2232), or Tychonoff pseudocompact (Comfort–García-Ferreira–Pavlov; TBE-OP-1390).
+- **Stronger separation for countable filter spaces:** a countable connected Urysohn ($T_{2.5}$) space whose nondegenerate connected subsets form a filter in $\mathsf{ZFC}$ (TBE-OP-11245, new)—the sharpest possible separation strengthening, since every countably infinite regular $T_1$ space is zero-dimensional and disconnected.
 
 The accompanying PDF develops the mathematical connections among these three classes, reviews the key theorems and proof mechanisms in unified notation, and presents a detailed roadmap of the eight open problems.

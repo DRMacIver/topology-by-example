@@ -1,15 +1,15 @@
 Endow the set $\mathbb{R}^\omega$ of real sequences with the box topology, whose basic open sets are arbitrary Cartesian products $\prod_{n \in \omega} U_n$ of open subsets of $\mathbb{R}$. The resulting space $\square\mathbb{R}^\omega$ is one of the most notorious objects in general topology. Elementary arguments show that it is a completely regular, submetrizable (hence Hausdorff and $T_1$) topological abelian group and a Baire space, yet it fails to be first-countable, locally compact, locally connected, or even completely normal.
 
-What remains stubbornly open in $\mathsf{ZFC}$ is where $\square\mathbb{R}^\omega$ sits in the classical hierarchy of normality and covering properties. The two flagship questions of the box-product problem ask whether $\square\mathbb{R}^\omega$ is normal (TBE-OP-0062) and whether it is paracompact (TBE-OP-0095). In 1972, Mary Ellen Rudin proved that the Continuum Hypothesis ($\mathsf{CH}$) makes $\square\mathbb{R}^\omega$ paracompact, and subsequent work by Kenneth Kunen, Eric K. van Douwen, Judith Roitman, Scott W. Williams, and L. Brian Lawrence showed that paracompactness also follows from weaker cardinal-characteristic assumptions such as $\mathfrak{d} = \mathfrak{c}$ (and $\mathfrak{b} = \mathfrak{d}$). Yet no model of $\mathsf{ZFC}$ is known in which $\square\mathbb{R}^\omega$ fails to be normal, let alone fails to satisfy weaker covering properties.
+What remains stubbornly open in $\mathsf{ZFC}$ is where $\square\mathbb{R}^\omega$ sits in the classical hierarchy of normality and covering properties. The two flagship questions of the box-product problem ask whether $\square\mathbb{R}^\omega$ is normal (Rudin–van Douwen; TBE-OP-0062) and whether it is paracompact (Rudin; TBE-OP-0095). In 1972, Mary Ellen Rudin proved that the Continuum Hypothesis ($\mathsf{CH}$) makes $\square\mathbb{R}^\omega$ paracompact, and subsequent work by Kenneth Kunen, Eric K. van Douwen, Judith Roitman, Scott W. Williams, and L. Brian Lawrence showed that paracompactness also follows from weaker cardinal-characteristic assumptions such as $\mathfrak{d} = \mathfrak{c}$ (and $\mathfrak{b} = \mathfrak{d}$). Yet no model of $\mathsf{ZFC}$ is known in which $\square\mathbb{R}^\omega$ fails to be normal, let alone fails to satisfy weaker covering properties.
 
 ### Four intermediate covering questions
 
 Between paracompactness at the top and the weakest countable covering condition at the bottom sit four natural questions about $\square\mathbb{R}^\omega$:
 
-- **Full normality** (TBE-OP-4880): does every open cover of $\square\mathbb{R}^\omega$ admit an open point-star refinement?
-- **Metacompactness** (TBE-OP-4942): does every open cover admit a point-finite open refinement?
-- **Countable paracompactness** (TBE-OP-4943): does every countable open cover admit a locally finite open refinement?
-- **Countable metacompactness** (TBE-OP-4881): does every countable open cover admit a point-finite open refinement?
+- **Full normality** (Williams–Roitman; TBE-OP-4880): does every open cover of $\square\mathbb{R}^\omega$ admit an open point-star refinement?
+- **Metacompactness** (TBE-OP-4942, new): does every open cover admit a point-finite open refinement?
+- **Countable paracompactness** (TBE-OP-4943, new): does every countable open cover admit a locally finite open refinement?
+- **Countable metacompactness** (Williams–Roitman; TBE-OP-4881): does every countable open cover admit a point-finite open refinement?
 
 Leaving a stronger property undecided in $\mathsf{ZFC}$ does not automatically leave a weaker property undecided: in principle, one could hope to prove countable metacompactness, countable paracompactness, or metacompactness of $\square\mathbb{R}^\omega$ in $\mathsf{ZFC}$ even without settling paracompactness or normality. Conversely, a consistent countermodel to any weaker property would immediately refute paracompactness in that model.
 

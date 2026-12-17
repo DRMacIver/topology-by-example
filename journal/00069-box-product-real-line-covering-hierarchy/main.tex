@@ -14,7 +14,7 @@
 
 \begin{document}
 \begin{abstract}
-The countable box product $\boxR$ of copies of the real line stands at the centre of the classical box-product problem: it is unknown in $\ZFC$ whether $\boxR$ is normal (\TbeOp{0062}) or paracompact (\TbeOp{0095}), whereas M.~E.\ Rudin proved in 1972 that the Continuum Hypothesis ($\CH$) makes it paracompact. Between paracompactness and the bottom of the covering hierarchy lie four natural intermediate properties---full normality (\TbeOp{4880}), metacompactness (\TbeOp{4942}), countable paracompactness (\TbeOp{4943}), and countable metacompactness (\TbeOp{4881})---none of which is currently decided in $\ZFC$ for $\boxR$. We give a self-contained account of the complete $\ZFC$ implication lattice linking these six properties, including a separation-free proof of A.~H.\ Stone's theorem that every fully $T_4$ space is paracompact, its converse for normal paracompact spaces, Ishikawa's decreasing-closed-sequence characterization of countable paracompactness, and C.~H.\ Dowker's theorem that every normal countably metacompact space is countably paracompact. On the submetrizable space $\boxR$, Stone's theorem collapses paracompactness and full normality into a single $\ZFC$ equivalence class, while Dowker's theorem couples normality and countable metacompactness to countable paracompactness. Alongside $\ZFC$ proofs that $\boxR$ is a completely regular Baire space that fails to be perfectly normal or completely normal, we present a complete proof of Rudin's $\CH$ paracompactness theorem via the closed Lindel\"of-fibre nabla quotient $\nablaR$, and clarify how $\CH$ and $\dnum = \cont$ collapse the top of the lattice while leaving all six problems open in $\ZFC$.
+The countable box product $\boxR$ of copies of the real line stands at the centre of the classical box-product problem: it is unknown in $\ZFC$ whether $\boxR$ is normal (Rudin--van Douwen; \TbeOp{0062}) or paracompact (Rudin; \TbeOp{0095}), whereas M.~E.\ Rudin proved in 1972 that the Continuum Hypothesis ($\CH$) makes it paracompact. Between paracompactness and the bottom of the covering hierarchy lie four natural intermediate properties---full normality (Williams--Roitman; \TbeOp{4880}), metacompactness (\TbeOp{4942}, new), countable paracompactness (\TbeOp{4943}, new), and countable metacompactness (Williams--Roitman; \TbeOp{4881})---none of which is currently decided in $\ZFC$ for $\boxR$. We give a self-contained account of the complete $\ZFC$ implication lattice linking these six properties, including a separation-free proof of A.~H.\ Stone's theorem that every fully $T_4$ space is paracompact, its converse for normal paracompact spaces, Ishikawa's decreasing-closed-sequence characterization of countable paracompactness, and C.~H.\ Dowker's theorem that every normal countably metacompact space is countably paracompact. On the submetrizable space $\boxR$, Stone's theorem collapses paracompactness and full normality into a single $\ZFC$ equivalence class, while Dowker's theorem couples normality and countable metacompactness to countable paracompactness. Alongside $\ZFC$ proofs that $\boxR$ is a completely regular Baire space that fails to be perfectly normal or completely normal, we present a complete proof of Rudin's $\CH$ paracompactness theorem via the closed Lindel\"of-fibre nabla quotient $\nablaR$, and clarify how $\CH$ and $\dnum = \cont$ collapse the top of the lattice while leaving all six problems open in $\ZFC$.
 \end{abstract}
 \JournalMasthead{TBE-J-00069}{1.0.0}{2026-12-17}
 \maketitle
@@ -28,10 +28,10 @@ The central open problem in the theory of box products---raised in the wake of A
 
 Between paracompactness and the weakest countable covering condition sit four intermediate properties of $\boxR$:
 \begin{enumerate}
-  \item \emph{full normality} (\TbeOp{4880}),
-  \item \emph{metacompactness} (\TbeOp{4942}),
-  \item \emph{countable paracompactness} (\TbeOp{4943}), and
-  \item \emph{countable metacompactness} (\TbeOp{4881}).
+  \item \emph{full normality} (Williams--Roitman~\cite{Williams1984,RoitmanWilliams2015}; \TbeOp{4880}),
+  \item \emph{metacompactness} (\TbeOp{4942}, new),
+  \item \emph{countable paracompactness} (\TbeOp{4943}, new), and
+  \item \emph{countable metacompactness} (Williams--Roitman~\cite{Williams1984,RoitmanWilliams2015}; \TbeOp{4881}).
 \end{enumerate}
 Because leaving a stronger property unresolved in $\ZFC$ does not by itself leave a weaker one unresolved, each of these four properties represents a distinct test of how far $\ZFC$ methods can reach on $\boxR$---and, conversely, any consistent failure of a weaker property would immediately yield a consistent non-paracompact (or non-normal) model.
 
@@ -205,16 +205,16 @@ The resulting $\ZFC$ implication lattice for any Hausdorff space is summarized i
 \begin{table}[ht]
 \centering
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.6cm}l@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
 \toprule
 Property & $\ZFC$ implications (Hausdorff $X$) & Open problem \\
 \midrule
-Paracompact & $\iff$ Fully normal ($\iff$ Fully $T_4$); $\implies$ Normal, MC, CP & \TbeOp{0095} \\
-Fully normal & $\iff$ Paracompact (\cref{cor:t2-equiv}) & \TbeOp{4880} \\
-Normal & $+$ CM $\implies$ CP (\cref{thm:dowker}) & \TbeOp{0062} \\
-Metacompact (MC) & $\implies$ CM; $+$ Normal $\implies$ CP & \TbeOp{4942} \\
-Countably paracompact (CP) & $\implies$ CM & \TbeOp{4943} \\
-Countably metacompact (CM) & $+$ Normal $\implies$ CP (\cref{thm:dowker}) & \TbeOp{4881} \\
+Paracompact & $\iff$ Fully normal ($\iff$ Fully $T_4$); $\implies$ Normal, MC, CP & \TbeOp{0095} (Rudin) \\
+Fully normal & $\iff$ Paracompact (\cref{cor:t2-equiv}) & \TbeOp{4880} (Williams--Roitman) \\
+Normal & $+$ CM $\implies$ CP (\cref{thm:dowker}) & \TbeOp{0062} (Rudin--van Douwen) \\
+Metacompact (MC) & $\implies$ CM; $+$ Normal $\implies$ CP & \TbeOp{4942} (new) \\
+Countably paracompact (CP) & $\implies$ CM & \TbeOp{4943} (new) \\
+Countably metacompact (CM) & $+$ Normal $\implies$ CP (\cref{thm:dowker}) & \TbeOp{4881} (Williams--Roitman) \\
 \bottomrule
 \end{tabular}
 \vspace{4pt}
@@ -351,23 +351,23 @@ The only place where $\CH$ enters the proof of \cref{thm:rudin-ch} is in showing
 We conclude by recording the six open problems in the covering hierarchy of $\boxR$, organized by their $\ZFC$ equivalence classes from \cref{thm:summary} and \Cref{tab:lattice}.
 
 \begin{openproblem}[Top of the lattice: paracompactness and full normality]\label{oq:top}
-Is $\boxR$ paracompact in $\ZFC$ (\TbeOp{0095})? Equivalently, by \cref{cor:t2-equiv}, is $\boxR$ fully normal in $\ZFC$ (\TbeOp{4880})?
+Is $\boxR$ paracompact in $\ZFC$ (Rudin~\cite{Rudin1972}; \TbeOp{0095})? Equivalently, by \cref{cor:t2-equiv}, is $\boxR$ fully normal in $\ZFC$ (Williams--Roitman~\cite{Williams1984,RoitmanWilliams2015}; \TbeOp{4880})?
 \end{openproblem}
 
 \begin{openproblem}[Normality]\label{oq:normal}
-Is $\boxR$ normal in $\ZFC$ (\TbeOp{0062})?
+Is $\boxR$ normal in $\ZFC$ (Rudin~\cite{Rudin1972}, van Douwen~\cite{vanDouwen1975}; \TbeOp{0062})?
 \end{openproblem}
 
-\begin{openproblem}[Metacompactness]\label{oq:mc}
-Is $\boxR$ metacompact in $\ZFC$ (\TbeOp{4942})?
+\begin{openproblem}[Metacompactness; new]\label{oq:mc}
+Is $\boxR$ metacompact in $\ZFC$ (\TbeOp{4942}, new)?
 \end{openproblem}
 
-\begin{openproblem}[Countable paracompactness]\label{oq:cp}
-Is $\boxR$ countably paracompact in $\ZFC$ (\TbeOp{4943})?
+\begin{openproblem}[Countable paracompactness; new]\label{oq:cp}
+Is $\boxR$ countably paracompact in $\ZFC$ (\TbeOp{4943}, new)?
 \end{openproblem}
 
 \begin{openproblem}[Bottom of the lattice: countable metacompactness]\label{oq:cm}
-Is $\boxR$ countably metacompact in $\ZFC$ (\TbeOp{4881})?
+Is $\boxR$ countably metacompact in $\ZFC$ (Williams--Roitman~\cite{Williams1984,RoitmanWilliams2015}; \TbeOp{4881})?
 \end{openproblem}
 
 Two structural observations highlight the interplay among these problems:

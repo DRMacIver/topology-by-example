@@ -18,9 +18,9 @@ A close look at the proof mechanisms explains why ten classic problems resist th
 
 The full PDF paper presents precise definitions, known partial and consistent results, and literature context for ten open problems that define the current frontier:
 
-- **Squares of Lindelöf and normal function spaces:** If $C_p(X)$ is Lindelöf, must $C_p(X) \times C_p(X)$ be Lindelöf, for general Tychonoff $X$ (TBE-OP-0076) or for compact Hausdorff $X$ (TBE-OP-0157)? If $C_p(X)$ is normal, must $C_p(X) \times C_p(X)$ be normal, for general Tychonoff $X$ (TBE-OP-0112) or for compact Hausdorff $X$ (TBE-OP-0222)?
-- **Countable hereditary invariants of squares:** If $C_p(X)$ is hereditarily Lindelöf (TBE-OP-11242) or has countable spread (TBE-OP-11243), must $C_p(X) \times C_p(X)$ inherit the same property in $\mathsf{ZFC}$?
-- **Products of Fréchet–Urysohn function spaces:** Is it consistent with $\mathsf{ZFC}$ that $C_p(X) \times C_p(Y)$ is Fréchet–Urysohn whenever both factors are—equivalently, that the disjoint union of two $\gamma$-spaces is always a $\gamma$-space (TBE-OP-0228)?
-- **Compacta in $C_p(X)$ for Lindelöf $X$:** Must every compact subspace $K \subseteq C_p(X)$ have countable tightness when $X$ is Lindelöf Tychonoff (TBE-OP-0156)?
-- **Tightness under $t$-equivalence:** If $X$ is compact Hausdorff and $Y$ is a Tychonoff space $t$-equivalent to $X$, must $t(X) = t(Y)$ (TBE-OP-0225)?
-- **Compact metrizable mutual $l$-embeddings:** If two compact metrizable spaces each $l$-embed into the other, must they be $l$-equivalent (TBE-OP-0307)?
+- **Squares of Lindelöf and normal function spaces:** If $C_p(X)$ is Lindelöf, must $C_p(X) \times C_p(X)$ be Lindelöf, for general Tychonoff $X$ (Arhangel'skii; TBE-OP-0076) or for compact Hausdorff $X$ (Arhangel'skii; TBE-OP-0157)? If $C_p(X)$ is normal, must $C_p(X) \times C_p(X)$ be normal, for general Tychonoff $X$ (Arhangel'skii; TBE-OP-0112) or for compact Hausdorff $X$ (Arhangel'skii; TBE-OP-0222)?
+- **Countable hereditary invariants of squares:** If $C_p(X)$ is hereditarily Lindelöf (Arhangel'skii; TBE-OP-11242) or has countable spread (Arhangel'skii; TBE-OP-11243), must $C_p(X) \times C_p(X)$ inherit the same property in $\mathsf{ZFC}$?
+- **Products of Fréchet–Urysohn function spaces:** Is it consistent with $\mathsf{ZFC}$ that $C_p(X) \times C_p(Y)$ is Fréchet–Urysohn whenever both factors are—equivalently, that the disjoint union of two $\gamma$-spaces is always a $\gamma$-space (Arhangel'skii; TBE-OP-0228)?
+- **Compacta in $C_p(X)$ for Lindelöf $X$:** Must every compact subspace $K \subseteq C_p(X)$ have countable tightness when $X$ is Lindelöf Tychonoff (Arhangel'skii; TBE-OP-0156)?
+- **Tightness under $t$-equivalence:** If $X$ is compact Hausdorff and $Y$ is a Tychonoff space $t$-equivalent to $X$, must $t(X) = t(Y)$ (Okunev; TBE-OP-0225)?
+- **Compact metrizable mutual $l$-embeddings:** If two compact metrizable spaces each $l$-embed into the other, must they be $l$-equivalent (Arhangel'skii; TBE-OP-0307)?

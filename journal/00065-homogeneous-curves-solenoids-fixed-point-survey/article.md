@@ -30,10 +30,10 @@ Two further anchor articles complete the internal approximation and symmetric-pr
 
 Despite this progress, the central structural and fixed-point conjectures of continuum theory remain wide open. The survey organizes seven flagship surviving problems around the exact technical barriers exposed by the five anchor papers:
 
-- **Dimension of homogeneous indecomposable continua (TBE-OP-0118):** Must every nondegenerate homogeneous indecomposable metric continuum be one-dimensional?
-- **Type 2 homogeneous curves (TBE-OP-0249):** Is every aposyndetic, non-locally-connected homogeneous curve a locally trivial Cantor-set fiber bundle over the Menger universal curve?
-- **The Bing–Borsuk conjecture (TBE-OP-0057):** Is every homogeneous finite-dimensional compact metrizable ANR a topological manifold? (Open in dimensions $n \ge 3$.)
-- **Hereditarily equivalent continua (TBE-OP-0017):** Is every nondegenerate hereditarily equivalent metric continuum homeomorphic to $[0, 1]$ or the pseudo-arc?
-- **The Plane Fixed-Point Problem (TBE-OP-0004):** Does every nonseparating plane continuum have the fixed-point property?
-- **Self-homeomorphisms of nonseparating plane continua (TBE-OP-0031):** Does every self-homeomorphism of a nonseparating plane continuum (not assumed to extend to $\mathbb{R}^2$) have a fixed point?
-- **Planar tree-like continua (TBE-OP-0055):** Does every planar tree-like continuum have the fixed-point property?
+- **Dimension of homogeneous indecomposable continua (Lewis–Rogers; TBE-OP-0118):** Must every nondegenerate homogeneous indecomposable metric continuum be one-dimensional?
+- **Type 2 homogeneous curves (Rogers; TBE-OP-0249):** Is every aposyndetic, non-locally-connected homogeneous curve a locally trivial Cantor-set fiber bundle over the Menger universal curve?
+- **The Bing–Borsuk conjecture (Bing–Borsuk; TBE-OP-0057):** Is every homogeneous finite-dimensional compact metrizable ANR a topological manifold? (Open in dimensions $n \ge 3$.)
+- **Hereditarily equivalent continua (Mazurkiewicz–Cook–Lewis; TBE-OP-0017):** Is every nondegenerate hereditarily equivalent metric continuum homeomorphic to $[0, 1]$ or the pseudo-arc?
+- **The Plane Fixed-Point Problem (Sternbach–Bing; TBE-OP-0004):** Does every nonseparating plane continuum have the fixed-point property?
+- **Self-homeomorphisms of nonseparating plane continua (Cartwright–Littlewood–Bell; TBE-OP-0031):** Does every self-homeomorphism of a nonseparating plane continuum (not assumed to extend to $\mathbb{R}^2$) have a fixed point?
+- **Planar tree-like continua (Bing–Rogers; TBE-OP-0055):** Does every planar tree-like continuum have the fixed-point property?

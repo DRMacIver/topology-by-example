@@ -14,7 +14,7 @@ This thematic survey brings together five recent articles in *Topology by Exampl
 
 Together, these five results sharpen the landscape around five prominent questions that remain open in $\mathsf{ZFC}$:
 
-- **Countable discrete MAP groups in Chu quasi-duality (TBE-OP-11244):** Does every *countable* discrete MAP group have dense evaluation image in its Chu quasi-dual? The counterexample $C_0(S^3, S^3)$ of TBE-J-00045 has cardinality $\mathfrak{c}$, leaving the countable case open.
+- **Countable discrete MAP groups in Chu quasi-duality (TBE-OP-11244, new):** Does every *countable* discrete MAP group have dense evaluation image in its Chu quasi-dual? The counterexample $C_0(S^3, S^3)$ of TBE-J-00045 has cardinality $\mathfrak{c}$, leaving the countable case open.
 - **Posets of group topologies on abelian groups (TBE-OP-2013 and TBE-OP-1970):** If two infinite abelian groups have order-isomorphic posets of all Hausdorff group topologies (TBE-OP-2013) or of all precompact Hausdorff group topologies (TBE-OP-1970), must the two groups be algebraically isomorphic? (Dikranjan and Shakhmatov, 2007, Question 59.)
 - **Glasner's problem on extreme amenability (TBE-OP-0078 and TBE-OP-0079):** Must every minimally almost periodic abelian Hausdorff topological group be extremely amenable (TBE-OP-0078; Glasner, 1998; Arhangel'skii and Tkachenko, 2008, Problem 10.2.1), or does there exist a monothetic minimally almost periodic group that is not extremely amenable (TBE-OP-0079; Pestov, 2007, Question 1)?
 
