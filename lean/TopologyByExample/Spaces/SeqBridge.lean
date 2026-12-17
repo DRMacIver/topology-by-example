@@ -7,7 +7,16 @@ module
 
 public import TopologyByExample.Spaces.ErdosNormSplit
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.LeafBundle028
+public import TopologyByExample.Theorems.MengerNotHurewicz
+public import TopologyByExample.Theorems.MillerStageCurves
+public import TopologyByExample.Theorems.SparseTwin001
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin023
+public import TopologyByExample.Theorems.SparseTwin025
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle004
 public import TopologyByExample.Theorems.SeqDiscreteTransfers
 public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
 

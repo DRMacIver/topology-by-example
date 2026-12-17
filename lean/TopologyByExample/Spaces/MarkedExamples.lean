@@ -10,7 +10,15 @@ public import TopologyByExample.Spaces.MarkedBranchesChain
 public import TopologyByExample.Spaces.MarkedBranchesLocal
 public import TopologyByExample.Spaces.PathlessConstruction
 public import TopologyByExample.Spaces.UnitInterval
-public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin042
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle013
+public import TopologyByExample.Theorems.TinyBundle020
+public import TopologyByExample.Theorems.TinyBundle029
+public import TopologyByExample.Theorems.TreeIncidenceRealisation
 public import Mathlib.Topology.InductiveDimension.Functions
 
 /-!

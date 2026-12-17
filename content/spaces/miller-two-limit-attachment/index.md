@@ -14,7 +14,7 @@ conditions:
     lean_proof: TopologyByExample.T1NonLocallyConnectedBiconnected.MillerTwoLimit.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.T1NonLocallyConnectedBiconnected.MillerTwoLimit required_pos_ch
-  module: TopologyByExample.Spaces.Polish.Bundle14
+  module: TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 forms:
   subject: the Miller attachment of the convergent sequence with two limits
 references:

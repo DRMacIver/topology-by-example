@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.TodorcevicStrongSProdSeq.nontrivial
 lean:
   type: TopologyByExample.TodorcevicStrongSProdSeq.Space
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle10
+  module: TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 references:
   - source: todorcevic-1989-partition
     locator: Chapter 0 and §6

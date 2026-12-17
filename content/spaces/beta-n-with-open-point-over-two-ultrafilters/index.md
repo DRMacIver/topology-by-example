@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BetaNWithOpenPoint
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle02
+  module: TopologyByExample.Spaces.BetaNWithOpenPointOverTwoUltrafilters
 forms:
   subject: 'the Stone–Čech compactification of $\mathbb{N}$ with an open point over two ultrafilters'
 ---

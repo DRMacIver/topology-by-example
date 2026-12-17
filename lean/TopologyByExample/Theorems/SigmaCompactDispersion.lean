@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.Connectedness.Bundle03
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle029
 
 /-!
 # Dispersion sets in connected σ-compact spaces

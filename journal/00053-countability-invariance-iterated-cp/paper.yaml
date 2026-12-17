@@ -1,0 +1,75 @@
+id: TBE-J-00053
+slug: countability-invariance-iterated-cp
+title: "Countability and Infinite Cardinality Are Preserved by Homeomorphisms of $C_p(C_p(X))$"
+short_title: "Countability and cardinality from $C_p(C_p(X))$"
+version: "1.1.0"
+date: "2026-12-17"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the proof and Lean 4 formalisation"
+open_problems:
+  - TBE-OP-0843
+  - TBE-OP-1475
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0843.countability
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0843.cardinality
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0843.mk_le_of_homeo
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0843.finite_of_homeo
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0843.character_stratum
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0843.sigma_of_homeo
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0843.finite_of_sigma
+summary: >-
+  Proves in ZFC that a homeomorphism $C_p(C_p(X)) \cong C_p(C_p(Y))$
+  preserves countability and every infinite cardinality, settling Open
+  Problems 4.6.7 and 4.5.11 of Tkachuk.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that if $X$ and $Y$ are Tychonoff spaces whose
+  iterated pointwise function spaces $C_p(C_p(X))$ and $C_p(C_p(Y))$ are
+  homeomorphic, then $|X| \le \max(|Y|, \aleph_0)$ and, moreover, $X$ is finite
+  if and only if $Y$ is finite. Consequently, a homeomorphism between
+  $C_p(C_p(X))$ and $C_p(C_p(Y))$ preserves countability and preserves every
+  infinite cardinality $\kappa \ge \aleph_0$. The proof develops a
+  finite-witness stratification of a homeomorphism $C_p(B) \cong C_p(A)$
+  following the method of Okunev and Krupski: stratifying $A = C_p(X)$ by the
+  least size of a finite coordinate witness at tolerance $1/(m+1)$ produces a
+  countable cover of $C_p(X)$ whose members each have subspace character at most
+  $\max(|Y|, \aleph_0)$. Applying the Baire category theorem in the uniform
+  metric space $C_b(X)$ of bounded continuous functions forces one stratum to
+  detect every single-coordinate perturbation of $X$, yielding
+  $|X| \le \max(|Y|, \aleph_0)$. To separate finite from infinite spaces, the
+  same finite-witness method gives a self-contained ultrafilter proof that
+  $\sigma$-compactness transfers between $C_p(X)$ and $C_p(Y)$, combined with a
+  Baire-category proof of Velichko's theorem that $C_p(Y)$ is $\sigma$-compact
+  only when $Y$ is finite. This answers in the affirmative Open Problem 4.6.7
+  (countability case) of Tkachuk (2011) and Open Problem 4.5.11 (infinite
+  cardinality case) of Tkachuk (2016), both attributed to Arhangel'skii.
+novelty_note: >-
+  This settles two open problems attributed to A. V. Arhangel'skii and recorded
+  in V. V. Tkachuk, *A $C_p$-Theory Problem Book*, Vol. 1 (Springer, 2011, Open
+  Problem 4.6.7, p. 457; TBE-OP-0843) and Vol. 4 (Springer, 2016, Open Problem
+  4.5.11, p. 659; TBE-OP-1475). The finite-witness decomposition draws on
+  O. G. Okunev's method for $t$-equivalence (Math. Notes 46, 1989; Topology
+  Appl. 158, 2011) as presented in M. Krupski, *On the $t$-equivalence relation*
+  (Topology Appl. 160, 2013; arXiv:1207.6699, Section 2), while the separation
+  of finite and infinite domains uses N. V. Velichko's characterization of
+  $\sigma$-compact $C_p(X)$ (Math. Notes 30, 1981). Literature searches through
+  2026 located no published solution to these iterated $C_p(C_p(X))$
+  homeomorphism questions; we make no priority claim and present a complete,
+  self-contained proof.
+versions:
+  - version: "1.1.0"
+    date: "2026-12-17"
+    summary: "Added Open questions section linking TBE-OP-11255 and TBE-OP-11256."
+    pdf: "releases/TBE-J-00053-v1.1.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00053-v1.0.0.pdf"

@@ -6,9 +6,17 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+public import TopologyByExample.Spaces.CofiniteNat
+public import TopologyByExample.Spaces.MadIdeal
+public import TopologyByExample.Spaces.SparseTwin003
+public import TopologyByExample.Spaces.SparseTwin022
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.RearrangementNumber.Bundle01
+public import TopologyByExample.Theorems.LeafBundle030
+public import TopologyByExample.Theorems.RearrangementNumber.Catalogue
+public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.RearrangementNumber.RiemannBaire
+public import TopologyByExample.Theorems.SparseTwin005
+public import TopologyByExample.Theorems.SparseTwin087
 public import Mathlib.Topology.Compactness.Lindelof
 
 /-!

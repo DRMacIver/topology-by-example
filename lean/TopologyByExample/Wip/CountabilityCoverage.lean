@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.General.Bundle05
-public import TopologyByExample.Spaces.RealAndMetric.Bundle08
-public import TopologyByExample.Spaces.General.Bundle14
-public import TopologyByExample.Spaces.RealAndMetric.Bundle09
-public import TopologyByExample.Spaces.General.Bundle07
+public import TopologyByExample.Spaces.IndiscretePair
+public import TopologyByExample.Spaces.NestedIntervalContinuum
+public import TopologyByExample.Spaces.OddEven
+public import TopologyByExample.Spaces.OpcRationalsSquare
+public import TopologyByExample.Spaces.LeafBundle010
 
 /-!
 # Countability of existing spaces

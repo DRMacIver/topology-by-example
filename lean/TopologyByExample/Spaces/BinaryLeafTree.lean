@@ -5,11 +5,23 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.RealAndMetric.Bundle03
+public import TopologyByExample.Spaces.RealExtensions
+public import TopologyByExample.Spaces.SparseTwin001
+public import TopologyByExample.Spaces.SparseTwin011
+public import TopologyByExample.Spaces.SparseTwin016
+public import TopologyByExample.Spaces.SparseTwin017
+public import TopologyByExample.Spaces.SparseTwin046
+public import TopologyByExample.Spaces.SparseTwin052
+public import TopologyByExample.Spaces.SparseTwin055
+public import TopologyByExample.Spaces.UpperSetFinsetReal
+public import TopologyByExample.Spaces.UpperUnitIntervalHalf
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Connectedness.Bundle07
+public import TopologyByExample.Theorems.CompleteArcSpace
+public import TopologyByExample.Theorems.DoubleJonesConnected
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.PathToArc
 
 /-!
 # A binary tree with countable deletions at its leaves

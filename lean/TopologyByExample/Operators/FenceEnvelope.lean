@@ -7,7 +7,21 @@ module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.CrookedPlaneRefinement
+public import TopologyByExample.Theorems.EllentuckCountableMetacompactness
+public import TopologyByExample.Theorems.LeafBundle005
+public import TopologyByExample.Theorems.LeafBundle006
+public import TopologyByExample.Theorems.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.SparseTwin061
+public import TopologyByExample.Theorems.TinyBundle001
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle004
+public import TopologyByExample.Theorems.TinyBundle018
+public import TopologyByExample.Theorems.TinyBundle027
+public import TopologyByExample.Theorems.TinyBundle031
 
 /-!
 # A strongly connected envelope built from an infinite fence

@@ -5,7 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SpaceProperties.Bundle01
+public import TopologyByExample.Theorems.SpaceProperties.LineTwoOriginsPowerArc
+public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
+public import TopologyByExample.Theorems.SparseTwin075
+public import TopologyByExample.Theorems.TinyBundle012
+public import TopologyByExample.Theorems.TinyBundle016
+public import TopologyByExample.Theorems.TinyBundle025
+public import TopologyByExample.Theorems.TinyBundle058
 public import TopologyByExample.Theorems.PathlessPlacement
 
 /-!

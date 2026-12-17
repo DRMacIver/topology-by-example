@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.WeakHilbert.Space
-  module: TopologyByExample.Spaces.General.Bundle11
+  module: TopologyByExample.Spaces.WeakHilbert
 forms:
   subject: the weak topology on separable Hilbert space
 references:
@@ -38,8 +38,8 @@ The closed norm balls of $H$ are [weakly compact](results/compact-balls.md)
 interior, so the space is [meagre (not of second category)](second-category.md).
 It is [regular](regular.md), [separable](separable.md),
 [hereditarily Lindelöf](hereditarily-lindelof.md),
-[submetrizable](submetrizable.md), [arc connected](arc-connected.md) and
-[locally arc connected](locally-arc-connected.md), and has
+[submetrizable](submetrizable.md), [injectively path connected](injectively-path-connected.md) and
+[locally injectively path connected](locally-injectively-path-connected.md), and has
 [cardinality $\mathfrak{c}$](cardinality-c.md). It is
 [not sequential](sequential.md) (and therefore
 [not linearly orderable](linearly-orderable.md)), which distinguishes the

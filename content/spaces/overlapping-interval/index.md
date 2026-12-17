@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.OverlappingInterval"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle02
+  module: TopologyByExample.Spaces.SparseTwin005
 references:
   - {source: steen-seebach-2e, locator: "Example 53, p. 77", note: "definition"}
 forms:
@@ -38,7 +38,7 @@ $0$, is dense: the space is a [Baire space](baire.md).
 
 The topology is [coarser than the Euclidean topology](results/coarser-than-euclidean.md)
 of $[-1, 1]$, so the space is [compact](compact.md), and every nonempty open set is an
-interval, so straight segments make it [locally arc connected](locally-arc-connected.md).
+interval, so straight segments make it [locally injectively path connected](locally-injectively-path-connected.md).
 The generating intervals with rational endpoints generate the same topology, so it is
 [second countable](second-countable.md).
 
@@ -51,4 +51,4 @@ Being hyperconnected, it is strongly connected, since
 [hyperconnected spaces are strongly connected](../../theorems/hyperconnected-implies-strongly-connected.md),
 so it is not normal, since
 [normal strongly connected spaces are ultraconnected](../../theorems/normal-strongly-connected-implies-ultraconnected.md).
-So a compact, second countable, locally arc connected T₀ space need not be normal.
+So a compact, second countable, locally injectively path connected T₀ space need not be normal.

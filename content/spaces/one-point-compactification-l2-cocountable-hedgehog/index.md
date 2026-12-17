@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SatW2CocountableHedgehog.Space
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle13
+  module: TopologyByExample.Spaces.LeafBundle005
 forms:
   subject: 'the one-point compactification of $\mathbb{R}^{\mathbb{N}}$ times the cocountable hedgehog of $\omega_1$ spines'
 ---
@@ -22,4 +22,4 @@ Equip $\mathbb{R}^{\mathbb{N}}$ with the product topology and form the [one-poin
 
 ## Description
 
-The space $X^*$ is [compact](compact.md) and [$k_2$-Hausdorff](k2-hausdorff.md)—hence has [unique sequential limits](../../theorems/k2-hausdorff-implies-unique-sequential-limits.md)—but [not Hausdorff](t2.md) and [not KC](kc-space.md). Because coordinate rays in $\mathbb{R}^{\mathbb{N}}$ escape every compact subset of $\mathbb{R}^{\mathbb{N}} \times S$ and converge to $\infty$, the space is [arc connected](arc-connected.md) and [locally arc connected](locally-arc-connected.md), hence [path connected](../../theorems/arc-connected-implies-path-connected.md) and [locally path connected](../../theorems/locally-arc-connected-implies-locally-path-connected.md).
+The space $X^*$ is [compact](compact.md) and [$k_2$-Hausdorff](k2-hausdorff.md)—hence has [unique sequential limits](../../theorems/k2-hausdorff-implies-unique-sequential-limits.md)—but [not Hausdorff](t2.md) and [not KC](kc-space.md). Because coordinate rays in $\mathbb{R}^{\mathbb{N}}$ escape every compact subset of $\mathbb{R}^{\mathbb{N}} \times S$ and converge to $\infty$, the space is [injectively path connected](injectively-path-connected.md) and [locally injectively path connected](locally-injectively-path-connected.md), hence [path connected](../../theorems/injectively-path-connected-implies-path-connected.md) and [locally path connected](../../theorems/locally-injectively-path-connected-implies-locally-path-connected.md).

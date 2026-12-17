@@ -5,51 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Module.LinearMap.Rat
-public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Data.Finsupp.Pointwise
 public import Mathlib.Analysis.Convex.GaugeRescale
-public import Mathlib.Analysis.SpecialFunctions.Exp
-public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
-public import Mathlib.Data.Finset.Basic
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Fintype.Basic
-public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Nat.Bitwise
-public import Mathlib.Data.Nat.Choose.Sum
-public import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
-public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
-public import Mathlib.GroupTheory.FreeGroup.Reduce
-public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.LinearAlgebra.Dimension.Constructions
-public import Mathlib.LinearAlgebra.DirectSum.Finsupp
-public import Mathlib.Order.Basic
-public import Mathlib.RepresentationTheory.Coinvariants
-public import Mathlib.RepresentationTheory.Homological.GroupHomology.Basic
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree
-public import Mathlib.RepresentationTheory.Rep.Iso
-public import Mathlib.RingTheory.Noetherian.Orzech
-public import Mathlib.SetTheory.Cardinal.Finite
-public import Mathlib.SetTheory.Cardinal.NatCard
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
-public import Mathlib.Topology.Compactification.OnePoint.Sphere
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Homotopy.HomotopyGroup
-public import Mathlib.Topology.Homotopy.Lifting
-public import Mathlib.Topology.Order.UpperLowerSetTopology
-public import Mathlib.Topology.Piecewise
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.CWCompact1D
-public import TopologyByExample.Theorems.CWComplexExclusions
-public import TopologyByExample.Theorems.CWComplexes.Bundle02
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle04
-public import TopologyByExample.Theorems.General.Bundle13
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
-public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Spaces.CWCircleBase
+public import TopologyByExample.Spaces.BouquetCore
+public import TopologyByExample.Theorems.TinyBundle048
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.BundlePart01`

@@ -1,0 +1,409 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\title[Complete Metric and Polish Biconnected Spaces]{Complete Metric and Polish Biconnected Spaces Without a Dispersion Point}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proofs by Claude Opus and GPT-6.3 Astra, directed by David R.\ MacIver and Vinicius de Oliveira Rodrigues}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We investigate the existence of completely metrizable and Polish biconnected spaces without a dispersion point, addressing questions of D.\ S.\ Lipham (2016, 2018). First, we prove in $\ZFC$ that every Polish biconnected space has a countable dispersion set---a countable subset whose complement is totally disconnected. Second, we present a unified complete-metric gluing construction that attaches a family of totally disconnected Polish spaces, each with a closed discrete set of boundary points, along a common countable discrete subset so that distinct identified points lie at distance $1$. Applying this construction under $\CH$ to a transfinite family of Cantor sets inside the Knaster bucket-handle continuum yields a non-separable completely metrizable biconnected space that remains connected after deleting any finite set and whose every separable subspace is totally disconnected. Applying the same construction instead to an analytic subset of the $2$-adic odometer suspension built via Vidny\'anszky's coanalytic induction principle (which holds in $\VL$) allows the attached family to be parametrised continuously by a zero-dimensional Polish space, yielding a Polish biconnected space without a dispersion point.
+\end{abstract}
+\JournalMasthead{TBE-J-00002}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; $\CH$ construction and formalisation by Claude Opus and Gemini 4 Neon (directed by David R.\ MacIver); $\VL$ Polish construction by GPT-6.3 Astra (directed by Vinicius de Oliveira Rodrigues) and formalised by Gemini 4 Neon. Related problems: \texttt{TBE-OP-0169}, \texttt{0700}. Article page: \url{https://topologybyexample.com/journal/00002/}. CC BY 4.0.}
+
+\section{Introduction}
+
+A connected topological space $X$ with $|X| \ge 2$ is \emph{biconnected} if it cannot be written as the union of two disjoint nondegenerate connected subsets. A point $p \in X$ is a \emph{dispersion point} if $X \setminus \{p\}$ is totally disconnected; more generally, a subset $D \subseteq X$ is a \emph{dispersion set} if $X \setminus D$ is totally disconnected.
+
+Knaster and Kuratowski~\cite{KnasterKuratowski1921} introduced biconnected spaces via their celebrated fan, which has a dispersion point. Miller~\cite{Miller1937} constructed under $\CH$ a planar biconnected space with no dispersion point (indeed, remaining connected after deleting any finite set), and Rudin~\cite{Rudin1958} gave an alternative planar construction, but neither space is completely metrizable. Later, Lipham~\cite{Lipham2018} constructed a completely metrizable widely-connected plane set (failing biconnectedness) and a planar completely metrizable biconnected space \emph{with} a dispersion point~\cite{Lipham2020}, while posing two questions:
+\begin{itemize}
+  \item Does there exist a completely metrizable biconnected space without a dispersion point? (Lipham~\cite{Lipham2016}, \S 2.2, Question~1; \texttt{TBE-OP-0700}.)
+  \item Does there exist a \emph{Polish} (separable, completely metrizable) biconnected space without a dispersion point? (Lipham~\cite{Lipham2018}, \S 7, Question~1; \texttt{TBE-OP-0169}.)
+\end{itemize}
+
+In this paper we present three results that fit together into a single picture:
+
+\begin{theorem}[$\ZFC$]\label{thm:zfc-dispersion}
+Every Polish biconnected space has a countable dispersion set.
+\end{theorem}
+
+\begin{theorem}[$\CH$]\label{thm:ch-space}
+Under $\CH$, there exists a nondegenerate completely metrizable biconnected space $X_{\CH}$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $X_{\CH} \setminus E$ is connected for every finite set $E \subseteq X_{\CH}$ (in particular, $X_{\CH}$ has no dispersion point);
+  \item $X_{\CH}$ has a countable dispersion set;
+  \item every separable subspace of $X_{\CH}$ is totally disconnected (in particular, $X_{\CH}$ is not separable).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Vidny\'anszky's coanalytic induction / $\VL$]\label{thm:vl-space}
+Assuming Vidny\'anszky's coanalytic induction principle (which holds in $\VL$), there exists a nondegenerate Polish biconnected space $X_L$ whose complement after any finite deletion remains connected (in particular, $X_L$ has no dispersion point) and which has a countable dispersion set.
+\end{theorem}
+
+\section{Countable dispersion sets in Polish biconnected spaces}
+
+Why do both \cref{thm:ch-space,thm:vl-space} glue totally disconnected pieces along a \emph{countable} core $D$? \Cref{thm:zfc-dispersion} shows that in the Polish setting this architecture is forced in $\ZFC$.
+
+\begin{lemma}\label{lem:countable-separator}
+Every nondegenerate Polish biconnected space $X$ admits a countable closed separator, i.e.\ a countable closed set $S \subseteq X$ such that $X \setminus S = U \sqcup V$ for disjoint nonempty open sets $U, V \subseteq X$.
+\end{lemma}
+
+\begin{proof}
+If $X$ has a dispersion point $p$, then $X \setminus \{p\}$ is totally disconnected and infinite (since $X$ is $T_1$, connected, and nondegenerate), hence disconnected. Write $X \setminus \{p\} = A \cup B$ as a union of two nonempty separated sets. Because $X$ is metrizable and therefore completely normal, there exist disjoint open sets $U_0 \supseteq A$ and $V_0 \supseteq B$ in $X$; then $U = U_0 \setminus \{p\}$ and $V = V_0 \setminus \{p\}$ are disjoint nonempty open sets with $U \cup V = X \setminus \{p\}$, so $S = \{p\}$ is a countable closed separator.
+
+Assume now that $X$ has no dispersion point. By Miller's theorem~\cite{Miller1937}, removing any finite subset of a nondegenerate $T_1$ biconnected space without a dispersion point leaves a connected space; hence every closed separator of $X$ is infinite. Suppose for contradiction that the family $\mathcal{F}$ of countable closed separators of $X$ is countable (possibly empty). Since $X$ is infinite, pick two disjoint $2$-point subsets $A'_0, B'_0 \subseteq X$; enumerating $\mathcal{F}$ (if nonempty) as $\{S_n : n < N\}$ ($N \le \omega$) and choosing inductively two distinct previously unused points $a_n, b_n \in S_n$ (possible because each $S_n$ is infinite), we obtain disjoint countable nondegenerate sets $A_0 = A'_0 \cup \{a_n : n < N\}$ and $B_0 = B'_0 \cup \{b_n : n < N\}$ that each intersect every $S \in \mathcal{F}$.
+
+Let $\mathcal{G}$ be the family of uncountable closed separators of $X$. Because $X$ is Polish (second-countable), $X$ has at most $\cont$ closed subsets, so $|\mathcal{G}| \le \cont$; by the Cantor--Bendixson theorem for Polish spaces, every $S \in \mathcal{G}$ has cardinality $\cont$. Enumerating $\mathcal{G} = \{S_\alpha : \alpha < \lambda\}$ with $\lambda \le \cont$, transfinite recursion chooses at each stage $\alpha < \lambda$ two distinct points $a_\alpha, b_\alpha \in S_\alpha$ outside $A_0 \cup B_0 \cup \{a_\beta, b_\beta : \beta < \alpha\}$ (possible because fewer than $\cont$ points have been chosen so far). Putting $A = A_0 \cup \{a_\alpha : \alpha < \lambda\}$ and $B = B_0 \cup \{b_\alpha : \alpha < \lambda\}$ yields disjoint nondegenerate sets $A, B \subseteq X$ that each intersect every closed separator of $X$.
+
+We claim that $A$ and $B$ are connected. Indeed, if a subset $E \subseteq X$ is disconnected, write $E = E_1 \cup E_2$ as a union of nonempty separated sets; by complete normality of $X$, there exist disjoint open sets $U \supseteq E_1$ and $V \supseteq E_2$ in $X$, and then $S = X \setminus (U \cup V)$ is a closed separator disjoint from $E$. Thus $A$ and $B$ are disjoint nondegenerate connected subsets of $X$, contradicting biconnectedness.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:zfc-dispersion}]
+Let $X$ be a Polish biconnected space, and suppose for contradiction that $X$ has no countable dispersion set. Let $\mathcal{I}$ denote the family of countable subsets of $X$.
+
+For each $A \in \mathcal{I}$, the complement $X \setminus A$ is not totally disconnected, so it contains a nondegenerate connected component $C(A)$. Because $X$ is biconnected, any nondegenerate connected subset $E \subseteq X \setminus A$ must intersect $C(A)$ and therefore satisfies $E \subseteq C(A)$. In particular, $C(A)$ is the unique nondegenerate connected component of $X \setminus A$, and $A \subseteq B$ implies $C(B) \subseteq C(A)$. Moreover, $C(A)$ is closed in $X \setminus A$ while $X \setminus A = \bigcap_{a \in A} (X \setminus \{a\})$ is $G_\delta$ in $X$, so $C(A)$ is a $G_\delta$ subset of $X$ and hence Polish; it is also biconnected, because any two disjoint nondegenerate connected subsets of $C(A)$ would be disjoint nondegenerate connected subsets of $X$.
+
+Since $X$ is second-countable (and therefore hereditarily Lindel\"of), the open cover $\{X \setminus \cl{C(A)} : A \in \mathcal{I}\}$ of its union has a countable subcover $\{X \setminus \cl{C(A_n)} : n \in \N\}$. Set $A^* = \bigcup_{n \in \N} A_n \in \mathcal{I}$. For every $B \in \mathcal{I}$ and every $x \notin \cl{C(B)}$, there exists $n \in \N$ with $x \notin \cl{C(A_n)}$; since $A_n \subseteq A^*$ implies $C(A^*) \subseteq C(A_n)$, it follows that $x \notin \cl{C(A^*)}$. Consequently,
+\[
+  \cl{C(A^*)} \;\subseteq\; \cl{C(B)} \qquad\text{for all } B \in \mathcal{I}.
+\]
+
+Applying \cref{lem:countable-separator} to the nondegenerate Polish biconnected space $C(A^*)$ yields a countable closed separator $S \subseteq C(A^*)$ with $C(A^*) \setminus S = U \sqcup V$ for disjoint nonempty relatively open sets $U, V \subseteq C(A^*)$. Let $B^* = A^* \cup S \in \mathcal{I}$. Then $C(B^*) \subseteq C(A^*) \setminus S = U \sqcup V$. Since $C(B^*)$ is connected, it lies entirely in $U$ or entirely in $V$; without loss of generality $C(B^*) \subseteq U$, so $C(B^*) \cap V = \emptyset$. Choose an open set $O \subseteq X$ such that $V = O \cap C(A^*)$. Because $C(B^*) \subseteq C(A^*)$ is disjoint from $V$, we have $C(B^*) \subseteq X \setminus O$, hence $\cl{C(B^*)} \subseteq X \setminus O$. On the other hand, $V$ is nonempty; picking $x \in V$ gives $x \in O$ and $x \in C(A^*) \subseteq \cl{C(A^*)} \subseteq \cl{C(B^*)}$, a contradiction.
+\end{proof}
+
+\section{The jump-strip and metric-identification engine}
+
+Both \cref{thm:ch-space,thm:vl-space} rely on the same two-stage mechanism: first build a carrier $M$ inside a compact metrizable space $K$ with a countable dense core $D = \{d_n : n \in \N\} \subseteq M$, and then replace $M$ by a complete metric amalgam of totally disconnected Polish \emph{jump strips} fibred over Cantor sets in $M$.
+
+Throughout, let $C \subseteq [0,1]$ denote the middle-thirds Cantor set, equipped with its subspace topology and linear order from $\R$ (canonically homeomorphic to $\{0,1\}^\N$ via ternary expansion).
+
+\begin{construction}[Totally disconnected Polish jump strip]\label{const:strip}
+Fix an enumeration $(q_m)_{m \in \N}$ of $\Q$, a bijection $j \mapsto (m(j), k(j))$ of $\N$ with $\N \times \N$, and a sequence $(b_j)_{j \in \N}$ of pairwise distinct points of $C$ (avoiding the endpoints of the deleted middle-third intervals, so each $b_j$ is a two-sided accumulation point of $C$) such that for every $m \in \N$, the set $\{b_j : m(j) = m\}$ is dense in $C$. Put $w_j = 2^{-j}/64$, so $\sum_{j=0}^\infty w_j = 1/32$. Adapting Dijkstra and Lipham~\cite[\S 5.1]{DijkstraLipham2021}, define the strictly increasing continuous tilt $g : C \to [-1/32, 1/32]$ by
+\[
+  g(c) \;=\; \sum_{j=0}^\infty w_j \bigl(\sqrt{\max(c - b_j, 0)} - \sqrt{\max(b_j - c, 0)}\bigr),
+\]
+put $z_j = (b_j, z_{j,2})$ where $z_{j,2} = q_{m(j)} + g(b_j)$, and define the height transform $F : C \times \R \to \R$ by
+\[
+  F(c, t) \;=\; t + \sum_{j=0}^\infty w_j \psi_j(c, t), \qquad
+  \psi_j(c, t) \;=\;
+  \begin{cases}
+    \dfrac{t - z_{j,2}}{|c - b_j| + |t - z_{j,2}|} & \text{if } (c, t) \neq z_j, \\[2ex]
+    0 & \text{if } (c, t) = z_j.
+  \end{cases}
+\]
+For each $m \in \N$ and $c \in C$, define the lower and upper completed row heights $L_m(c) \le U_m(c)$ by setting $L_m(c) = U_m(c) = F(c, q_m + g(c))$ if $c \notin \{b_j : m(j) = m\}$, and
+\[
+  L_m(b_j) \;=\; F(z_j) - w_j, \qquad U_m(b_j) \;=\; F(z_j) + w_j
+\]
+when $m(j) = m$. Let $D_m = \{(c, y) \in C \times \R : L_m(c) \le y \le U_m(c)\}$ be the $m$-th completed row and $M_m = \{(b_j, F(z_j)) : m(j) = m\} \subseteq D_m$ be its set of jump midpoints. Put
+\[
+  Y_0 \;=\; (C \times \R) \setminus \bigcup_{m=0}^\infty (D_m \setminus M_m).
+\]
+Fix the boundary row $D_0$, let $\Omega = \{(c, y) \in C \times \R : y > U_0(c)\}$ be its open upper side, let $P^* = M_0 = \{e_k : k \in \N\}$ be its set of \emph{ports} (enumerated by $k(j) = k$ for $m(j) = 0$), and let $B_0 = \operatorname{proj}_C(P^*) = \{b_j : m(j) = 0\} \subseteq C$. Thin out all non-port points on the vertical fibres over $B_0$ to obtain
+\[
+  Z \;=\; P^* \cup \bigl((Y_0 \cap \Omega) \setminus (B_0 \times \R)\bigr) \;\subseteq\; C \times \R,
+\]
+with the subspace topology and the continuous coordinate projection $\operatorname{proj}_Z : Z \to C$.
+\end{construction}
+
+\begin{proposition}\label{prop:strip-props}
+In \cref{const:strip}, the space $Z$ is totally disconnected and Polish, $P^*$ is closed discrete in $Z$, and $\operatorname{proj}_Z : Z \to C$ is surjective with singleton fibres over $B_0$ mapping $P^*$ bijectively onto $B_0$. Moreover:
+\begin{enumerate}[label=(\alph*)]
+  \item for every finite set $E \subseteq Z$, every continuous $2$-colouring $f : Z \setminus E \to \{0,1\}$ takes the same set of values on $P^* \setminus E$ as on $Z \setminus E$ (in particular, $f$ is constant if it is constant on $P^* \setminus E$);
+  \item for every $2$-colouring $\chi : B_0 \to \{0,1\}$ admitting a point $r \in C$ where either $r \in C \setminus B_0$ is a limit of both colour classes or $r \in B_0$ is a limit of points of $B_0$ of the opposite colour, there exists a homeomorphism $\tau : C \to C$ with $\tau(B_0) = B_0$ such that no continuous $2$-colouring of $Z$ agrees with $\chi \circ \tau \circ \operatorname{proj}_Z$ on $P^*$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $\sum_{j=0}^\infty w_j = 1/32 < \infty$, the series for $F$ converges uniformly on compact subsets of $(C \times \R) \setminus \{z_j : j \in \N\}$. Since each $\psi_j(c, t)$ is continuous away from $z_j$ and takes values in $[-1,1]$ with $\liminf_{(c,t) \to z_j} \psi_j(c,t) = -1$ and $\limsup_{(c,t) \to z_j} \psi_j(c,t) = 1$, each $L_m$ is lower semicontinuous and each $U_m$ is upper semicontinuous; hence each $D_m$ is compact. Because $F(c, t)$ is strictly increasing in $t$ (every $\psi_j$ is nondecreasing in $t$), the rows $D_m$ are pairwise disjoint, and their vertical oscillation satisfies $\sup_{(c,y),(c',y') \in D_m} |y - y'| \le 2 \cdot \frac{1}{32} + 2 \cdot \frac{1}{32} < 1$. Moreover, since $\{q_m + g(c) : m \in \N\}$ is dense in $\R$ for each $c \in C$, the union $\bigcup_{m=0}^\infty D_m$ meets every nondegenerate vertical interval $\{c\} \times (a,b)$.
+
+For each $m$, every point $(b_j, F(z_j)) \in M_m$ lies in the open vertical interval $(L_m(b_j), U_m(b_j))$ and is therefore isolated in $M_m$ (as $L_m$ is lower semicontinuous and $U_m$ is upper semicontinuous, $M_m$ is discrete in $D_m$, hence $G_\delta$ in $D_m$). Thus each $D_m \setminus M_m$ is $F_\sigma$, so $Y_0$ is $G_\delta$ in $C \times \R$ and hence Polish. Since $U_0$ is upper semicontinuous, $\Omega$ is open in $C \times \R$, and $Y_0 \cap \Omega$ is open in $Y_0$. Deleting the $F_\sigma$ set $B_0 \times \R$ from $Y_0 \cap \Omega$ and adjoining the closed discrete set $P^* = M_0$ (which is closed in $(Y_0 \cap \Omega) \cup M_0$) yields a $G_\delta$ subset $Z$ of $C \times \R$, so $Z$ is Polish and $P^*$ is closed discrete in $Z$.
+
+To see that $Y_0$ (and hence $Z$) is totally disconnected, note that any connected subset of $Y_0$ projects to a point $c \in C$. If $\{c\} \times [a,b] \subseteq Y_0$ with $a < b$, then by vertical density it meets some $D_m$; it cannot meet $D_m \setminus M_m$, so it must meet $M_m$ at an interior point $(b_j, F(z_j))$, whose deleted open jump interval $(F(z_j) - w_j, F(z_j) + w_j) \setminus \{F(z_j)\}$ surrounds it above and below, a contradiction. By construction $\operatorname{proj}_Z$ maps $P^*$ bijectively onto $B_0$ with singleton fibres over $B_0$. For $c \in C \setminus B_0$, take any closed vertical interval $I \subseteq \{c\} \times (U_0(c), \infty)$ of length $> 1$; its intersections with the disjoint compact rows $D_m$ are disjoint closed intervals of length $\le 1$, so by Sierpi\'nski's theorem on countable closed partitions of a continuum, $I \setminus \bigcup_{m=0}^\infty D_m$ is uncountable. Thus $\operatorname{proj}_Z$ is surjective.
+
+Crucially, at each jump centre $z_j = (b_j, q_{m(j)} + g(b_j))$, the tilt satisfies $g(c) - g(b_j) \ge w_j \sqrt{c - b_j}$ for $c > b_j$ and $g(c) - g(b_j) \le -w_j \sqrt{b_j - c}$ for $c < b_j$. Consequently, as $c \to b_j^+$ along $C$,
+\[
+  \frac{g(c) - g(b_j)}{|c - b_j| + |g(c) - g(b_j)|} \;\to\; +1,
+\]
+while as $c \to b_j^-$, the same quotient tends to $-1$; all other terms of $F(c, q_{m(j)} + g(c))$ are continuous at $b_j$. Hence $F(c, q_{m(j)} + g(c)) \to F(z_j) - w_j$ as $c \to b_j^-$ and $F(c, q_{m(j)} + g(c)) \to F(z_j) + w_j$ as $c \to b_j^+$. In particular, for $m(j) = 0$, points $(c, y) \in \Omega$ with $c < b_j$ and $y$ near $F(z_j)$ approach the port $(b_j, F(z_j))$ from the left.
+
+Now fix a finite set $E \subseteq Z$ and a continuous $2$-colouring $f : Z \setminus E \to \{0,1\}$. Let $G = C \setminus (\{b_j : j \in \N\} \cup \operatorname{proj}_Z(E))$. Each \emph{generic upper ray} $R_c = (\{c\} \times \R) \cap (Z \setminus E)$ ($c \in G$) is dense in $\{c\} \times (U_0(c), \infty)$ (every $D_m$ meets $\{c\} \times \R$ in a single point, so only countably many points are removed), and $\bigcup_{c \in G} R_c$ is dense in $Z \setminus E$ (every port $(b_j, F(z_j)) \in P^* \setminus E$ is approached from the left by points in $\bigcup_{c \in G} R_c$).
+
+We claim that $f$ is constant on every generic ray $R_c$ ($c \in G$). Suppose otherwise, and let $A_0, A_1$ be the two colour classes in $Z \setminus E$. Set $H = \cl{A_0}^{\Omega} \cap \cl{A_1}^{\Omega} \cap (G \times \R)$, where closures are taken in $\Omega$. Because $R_c$ is dense in the connected ray $\{c\} \times (U_0(c), \infty)$, $H$ is a nonempty closed subset of the Polish space $\Omega \cap (G \times \R)$. Since $f$ is continuous on $Z \setminus E$, $H$ is disjoint from $Z \setminus E$; by choice of $G$, $H \subseteq \bigcup_{m=1}^\infty D_m$. By the Baire category theorem, there exist an open rectangle $R = I_C \times (y_1, y_2) \subseteq \Omega$ and $m \ge 1$ such that $\emptyset \neq H \cap R \subseteq D_m$. Pick $(c_0, t_0) \in H \cap R$; since $c_0 \in G$, $D_m$ is continuous at $c_0$. On nearby generic fibres $c \in G \cap I_C$, the segments above and below $D_m$ inside $R$ avoid $H$ and are therefore monochromatic; they must carry opposite colours (if both carried the same colour, openness at two fixed heights above and below $t_0$ would force all nearby generic points, and hence all points of $Z \setminus E$ in a smaller rectangle around $(c_0, t_0)$, to carry that colour, contradicting $(c_0, t_0) \in H$). Shrinking $I_C$, the colours above and below $D_m$ are uniform across $c \in G \cap I_C$. Choose a midpoint $(b_j, F(z_j)) \in M_m \setminus E$ with $b_j \in I_C$ and $[F(z_j) - w_j, F(z_j) + w_j] \subseteq (y_1, y_2)$ (possible because $\{b_j : m(j) = m\}$ is dense in $C$ and $w_j \to 0$). Since $F(c, q_m + g(c))$ approaches $F(z_j) - w_j$ from the left and $F(z_j) + w_j$ from the right, $(b_j, F(z_j))$ is approached from the left by generic points above $D_m$ and from the right by generic points below $D_m$, which have opposite colours, contradicting continuity of $f$ at $(b_j, F(z_j)) \in Z \setminus E$.
+
+From generic-ray constancy, (a) follows immediately: if $f(z) = i$ for some $z \in Z \setminus E$, choose a monochromatic open rectangle around $z$; by density of $\bigcup_{c \in G} R_c$ it meets a generic ray, so it colours an open horizontal band of generic rays with colour $i$, and every surviving port $e_k \in P^* \setminus E$ in that band is a left-hand limit of those rays, hence satisfies $f(e_k) = i$.
+
+Applying the same argument with $E = \emptyset$ to any continuous $f : Z \to \{0,1\}$ gives two trace restrictions on the induced colouring $\tilde{f}(b_j) = f(b_j, F(z_j))$ of $B_0$:
+\begin{enumerate}[label=(\arabic*)]
+  \item at every $c \in C \setminus B_0$, picking $z \in \operatorname{proj}_Z^{-1}(c)$ and a monochromatic open rectangle around $z$ colours all generic rays in a neighbourhood of $c$, hence all ports in that neighbourhood, so $\tilde{f}$ is locally constant at $c$;
+  \item at every $b_j \in B_0$, picking a monochromatic open rectangle around $(b_j, F(z_j))$ vertically contained in $(F(z_j) - w_j, F(z_j) + w_j)$ meets all generic rays immediately to the left of $b_j$, hence colours all ports immediately to the left of $b_j$ with $\tilde{f}(b_j)$, so $\tilde{f}$ is left-locally constant at $b_j$.
+\end{enumerate}
+For (b), recall that any homeomorphism $h_0 : K_0 \to K_1$ between closed nowhere-dense subsets of $C$ carrying $B_0 \cap K_0$ onto $B_0 \cap K_1$ extends to a homeomorphism $\tau : C \to C$ with $\tau(B_0) = B_0$ (by a standard back-and-forth on shrinking finite clopen partitions of $C$ matching the enumerations of $B_0$ outside $K_0, K_1$). If $r \in C \setminus B_0$ is a two-colour limit of $\chi$, pick $c \in C \setminus B_0$ and extend $c \mapsto r$ to $\tau$; then $\chi \circ \tau$ is not locally constant at $c$, violating (1). If $r \in B_0$ is a limit of an opposite-coloured sequence $(a_n)$ in $B_0$, pick $b_j \in B_0$ and a sequence $c_n \to b_j^-$ in $B_0$ from the left, and extend $b_j \mapsto r$, $c_n \mapsto a_n$ to $\tau$; then $\chi \circ \tau$ is not left-locally constant at $b_j$, violating (2).
+\end{proof}
+
+\begin{construction}[Quotient chain metric along a countable core]\label{const:amalgam}
+Let $K$ be a metrizable space with metric $\rho_K \le 1$, and let $D = \{d_n : n \in \N\} \subseteq K$ be a countably infinite subset. Let $\Lambda$ be a zero-dimensional Polish (or discrete) index space equipped with a jointly continuous family of maps $h_\lambda : C \to K$ ($\lambda \in \Lambda$) and label maps $\ell_\lambda : \N \to \N$ such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item for each $m \in \N$, the map $\lambda \mapsto \ell_\lambda(m)$ is locally constant on $\Lambda$ (equivalently, continuous into discrete $\N$);
+  \item for every $\lambda \in \Lambda$, $h_\lambda^{-1}(D) = B_0$ and $h_\lambda(\operatorname{proj}_Z(e_m)) = d_{\ell_\lambda(m)}$ for all $m \in \N$;
+  \item every $d \in \N$ occurs as $\ell_\lambda(m)$ for some $\lambda \in \Lambda$ and $m \in \N$.
+\end{enumerate}
+Put $Y = \Lambda \times Z$ and $A = \Lambda \times P^*$, partitioned into pairwise disjoint nonempty sets
+\[
+  A_d \;=\; \{(\lambda, e_m) \in A : \ell_\lambda(m) = d\} \qquad (d \in \N).
+\]
+Fix a compatible complete metric $\delta_0$ on $Y$, and set $u(\lambda, z) = h_\lambda(\operatorname{proj}_Z(z))$. Define $v_d : Y \to [0,1]$ by
+\[
+  v_d(y) \;=\; \max\!\left(0,\, \frac{\dist_{\delta_0}(y, A \setminus A_d) - 2\dist_{\delta_0}(y, A_d)}{\dist_{\delta_0}(y, A \setminus A_d) + \dist_{\delta_0}(y, A_d)}\right),
+\]
+and equip $Y$ with the metric
+\[
+  \delta(y_1, y_2) \;=\; \min\!\Bigl(1,\; \delta_0(y_1, y_2) + \rho_K(u(y_1), u(y_2)) + \sup_{d \in \N} |v_d(y_1) - v_d(y_2)|\Bigr).
+\]
+Collapsing each $A_d$ to a single point $p_d$ yields $X = (Y \setminus A) \sqcup D_X$ ($D_X = \{p_d : d \in \N\}$) with the quotient chain metric
+\[
+  d_X(x_1, x_2) \;=\;
+  \begin{cases}
+    0 & x_1 = x_2, \\
+    1 & x_1 = p_{d_1},\, x_2 = p_{d_2},\, d_1 \neq d_2, \\
+    a_d(y) & \{x_1, x_2\} = \{y, p_d\},\, y \in Y \setminus A, \\
+    \min\!\bigl(\delta(y_1, y_2),\, \inf_{d \in \N}(a_d(y_1) + a_d(y_2))\bigr) & x_1 = y_1,\, x_2 = y_2 \in Y \setminus A,
+  \end{cases}
+\]
+where $a_d(y) = \inf_{z \in A_d} \delta(y, z)$.
+\end{construction}
+
+\begin{proposition}\label{prop:amalgam-props}
+In \cref{const:amalgam}:
+\begin{enumerate}[label=(\roman*)]
+  \item $\delta$ is a compatible complete metric on $Y$ assigning distance $1$ between distinct classes $A_{d_1}, A_{d_2}$;
+  \item $d_X$ is a complete metric on $X$, and $X$ is separable (hence Polish) whenever $\Lambda$ is separable;
+  \item the natural projection $\pi : X \to K$ induced by $u$ is $1$-Lipschitz (with respect to $\rho_K$) and maps $D_X$ bijectively onto $D$ with singleton fibres over $D$;
+  \item $X \setminus D_X$ is homeomorphic to the open subspace $Y \setminus A$ of $\Lambda \times Z$, and is therefore totally disconnected (so $D_X$ is a countable dispersion set).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $P^*$ is closed in $Z$, $A = \Lambda \times P^*$ is closed in $Y$. Each $A_d = A \cap u^{-1}(\{d_d\})$ is closed in $Y$ because $u$ is continuous. Each $A \setminus A_d$ is also closed in $Y$: given $y = (\lambda, e_m) \in A_d$, discreteness of $P^*$ gives an open $U_Z \ni e_m$ with $U_Z \cap P^* = \{e_m\}$, and local constancy of $\lambda \mapsto \ell_\lambda(m)$ gives an open $U_\Lambda \ni \lambda$ on which $\ell_{\lambda'}(m) = d$; then $U_\Lambda \times U_Z$ is a neighbourhood of $y$ disjoint from $A \setminus A_d$. By hypothesis (3) and infinitude of $D$, both $A_d$ and $A \setminus A_d$ are nonempty. Hence $\dist_{\delta_0}(y, A_d) + \dist_{\delta_0}(y, A \setminus A_d) > 0$ everywhere on $Y$, so each $v_d : Y \to [0,1]$ is well-defined and continuous, with $v_d \equiv 1$ on $A_d$ and $v_d \equiv 0$ on $A \setminus A_d$.
+
+At any $y \in Y$, at most one $v_d(y)$ is strictly positive: if $v_{d_1}(y) > 0$ and $v_{d_2}(y) > 0$ for $d_1 \neq d_2$, then using $A_{d_2} \subseteq A \setminus A_{d_1}$ and $A_{d_1} \subseteq A \setminus A_{d_2}$ gives
+\[
+  \dist_{\delta_0}(y, A_{d_2}) \ge \dist_{\delta_0}(y, A \setminus A_{d_1}) > 2\dist_{\delta_0}(y, A_{d_1}) \ge 2\dist_{\delta_0}(y, A \setminus A_{d_2}) > 4\dist_{\delta_0}(y, A_{d_2}),
+\]
+a contradiction. Set $v(y_1, y_2) = \sup_{d \in \N} |v_d(y_1) - v_d(y_2)|$. Clearly $\delta$ is a metric bounded by $1$ with $\delta(z_1, z_2) = 1$ for $z_1 \in A_{d_1}$, $z_2 \in A_{d_2}$ ($d_1 \neq d_2$), and $\delta_0(y_1, y_2) \le \delta(y_1, y_2)$ whenever $\delta(y_1, y_2) < 1$. To see that $\delta$ induces the same topology as $\delta_0$, it suffices to show $v(y, y_0) \to 0$ as $y \to y_0$ in $Y$. If $v_{d_0}(y_0) > 0$ for some $d_0$, then on the open neighbourhood $\{y : v_{d_0}(y) > 0\}$ all other $v_d$ vanish identically, so $v(y, y_0) = |v_{d_0}(y) - v_{d_0}(y_0)| \to 0$. Otherwise $v_d(y_0) = 0$ for all $d$, so $y_0 \notin A$ and $s_0 = \dist_{\delta_0}(y_0, A) > 0$. For $\delta_0(y, y_0) < r < s_0/4$ and every $d \in \N$, we have $\dist_{\delta_0}(y_0, A \setminus A_d) \le 2\dist_{\delta_0}(y_0, A_d)$, and $1$-Lipschitzness of $\dist_{\delta_0}(\cdot, S)$ gives $\dist_{\delta_0}(y, A \setminus A_d) - 2\dist_{\delta_0}(y, A_d) \le 3r$ while $\dist_{\delta_0}(y, A_d) \ge s_0 - r$, so $v_d(y) \le 3r/(s_0 - r) \to 0$ uniformly in $d$. Finally, any $\delta$-Cauchy sequence is $\delta_0$-Cauchy and thus converges in $Y$, so $(Y, \delta)$ is complete.
+
+(ii) Nonnegativity, symmetry, and $d_X(x,x) = 0$ are immediate. For $y \in Y \setminus A$, put $r(y) = \min(1/2, \dist_{\delta_0}(y, A)) > 0$; since $\delta \ge \min(1, \delta_0)$, we have $a_d(y) \ge r(y)$ for all $d \in \N$. Thus $d_X(y, p_d) \ge r(y) > 0$, and whenever $d_X(y_1, y_2) < r(y_1)$ we have $\inf_d(a_d(y_1) + a_d(y_2)) \ge r(y_1)$ and therefore the \emph{short-chain identity} $d_X(y_1, y_2) = \delta(y_1, y_2)$. In particular, $d_X(x_1, x_2) = 0 \implies x_1 = x_2$. For the triangle inequality, note that $a_d(y) \in [0,1]$, $a_d(y_1) \le \delta(y_1, y_2) + a_d(y_2)$, and for $d_1 \neq d_2$,
+\[
+  a_{d_1}(y) + a_{d_2}(y) \;=\; \inf_{z_1 \in A_{d_1},\, z_2 \in A_{d_2}} \bigl(\delta(y, z_1) + \delta(y, z_2)\bigr) \;\ge\; 1
+\]
+because $\delta(z_1, z_2) = 1$. Checking all combinations of points in $Y \setminus A$ and $D_X$ is now direct: for instance, for $y_1, y_2, y_3 \in Y \setminus A$ and any $d_1, d_2 \in \N$, if $d_1 = d_2$ then $a_{d_1}(y_1) + a_{d_1}(y_3) \le (a_{d_1}(y_1) + a_{d_1}(y_2)) + (a_{d_1}(y_2) + a_{d_1}(y_3))$, while if $d_1 \neq d_2$ then $\delta(y_1, y_3) \le 1 \le a_{d_1}(y_2) + a_{d_2}(y_2) \le (a_{d_1}(y_1) + a_{d_1}(y_2)) + (a_{d_2}(y_2) + a_{d_2}(y_3))$; the mixed cases involving $\delta$ use $a_d(y_1) \le \delta(y_1, y_2) + a_d(y_2)$.
+
+To prove completeness of $(X, d_X)$, let $(x_n)$ be a $d_X$-Cauchy sequence.
+\begin{itemize}
+  \item If $\liminf_{n \to \infty} d_X(x_n, D_X) = 0$, then since $(x_n)$ is Cauchy, $\lim_{n \to \infty} d_X(x_n, D_X) = 0$. Pick $N_0$ so that $d_X(x_m, x_n) < 1/4$ and $d_X(x_n, D_X) < 1/4$ for all $m, n \ge N_0$, and choose $p_{d_0} \in D_X$ with $d_X(x_{N_0}, p_{d_0}) < 1/4$. For every $n \ge N_0$, any $p_d \in D_X$ with $d_X(x_n, p_d) < 1/4$ satisfies $d_X(p_d, p_{d_0}) < 3/4 < 1$, forcing $d = d_0$; hence $d_X(x_n, p_{d_0}) = d_X(x_n, D_X) \to 0$, so $x_n \to p_{d_0}$.
+  \item If $\liminf_{n \to \infty} d_X(x_n, D_X) > 0$, choose $\varepsilon_0 > 0$ and $N_1$ such that $d_X(x_n, D_X) \ge \varepsilon_0$ for all $n \ge N_1$. Then $x_n \in Y \setminus A$ for $n \ge N_1$. Whenever $d_X(x_m, x_n) < \varepsilon_0$, the short-chain identity gives $d_X(x_m, x_n) = \delta(x_m, x_n)$. Hence $(x_n)_{n \ge N_1}$ is $\delta$-Cauchy in $Y$, so it converges to some $y \in Y$ by (i). Since the quotient map $q : (Y, \delta) \to (X, d_X)$ is $1$-Lipschitz, $x_n = q(x_n) \to q(y)$ in $X$.
+\end{itemize}
+Because $q : Y \to X$ is continuous and surjective, $X$ is separable whenever $Y = \Lambda \times Z$ is separable.
+
+(iii) By definition of $\delta$, $\rho_K(u(y_1), u(y_2)) \le \delta(y_1, y_2)$, and $u$ is constant with value $d_d$ on $A_d$. Hence $u$ descends to $\pi : X \to K$ with $\pi(p_d) = d_d$, which is $1$-Lipschitz for $\rho_K$ by the triangle inequality. Since $h_\lambda^{-1}(D) = B_0$ and $\operatorname{proj}_Z^{-1}(B_0) = P^*$, we have $u^{-1}(D) = A$, so $\pi^{-1}(\{d_d\}) = \{p_d\}$.
+
+(iv) The short-chain identity shows that $q|_{Y \setminus A} : Y \setminus A \to X \setminus D_X$ is a local isometry (hence an open continuous bijection, i.e.\ a homeomorphism). Since $\Lambda$ and $Z$ are totally disconnected, so is $Y \setminus A \subseteq \Lambda \times Z$.
+\end{proof}
+
+\section{The \texorpdfstring{$\CH$}{CH} non-separable construction}
+
+To prove \cref{thm:ch-space}, take $K \subseteq \R^2$ to be Knaster's standard planar \emph{bucket-handle continuum}~\cite{Miller1937,Lipham2018}, a nondegenerate indecomposable planar continuum containing a central vertical product strip $S_0 = C \times [a,b] \subseteq K$ whose vertical segments $\{c\} \times [a,b]$ lie in single composants of $K$ (away from at most countably many exceptional turning composants).
+
+Recall that the \emph{composant} of $x \in K$ is the union of all proper subcontinua of $K$ containing $x$. Let $R \subseteq K \times K$ be the same-composant equivalence relation. Choosing a countable base $\{U_n\}_{n \in \N}$ of nonempty open sets in $K$ and letting $R_n \subseteq K \times K$ be the relation of lying in the same connected component of $K \setminus U_n$, each $R_n$ is closed and symmetric (in the compact Hausdorff space $K \setminus U_n$, components coincide with quasicomponents), every section $R_n[x]$ is a proper subcontinuum of $K$ and hence nowhere dense (by indecomposability), and $R = \bigcup_{n \in \N} R_n$ is $F_\sigma$. A subset $P \subseteq K$ is \emph{composant-independent} (or \emph{$R$-independent}) if distinct points of $P$ lie in distinct composants of $K$.
+
+Fix a countable dense composant-independent set $D = \{d_n : n \in \N\} \subseteq K$ avoiding the exceptional composants of $S_0$ (chosen inductively, one point in each basic open set outside the countably many previously used composants, which are meagre).
+
+\begin{lemma}[Relative Cantor extension]\label{lem:cantor-ext}
+Let $T \subseteq D \cup \{r\}$ be a countable compact $R$-independent subset of $K$ (where, if $r \notin D$, then $r$ is not $R$-related to any point of $D$), let $B = \bigcup_{i=0}^\infty B_i$ be a meagre $F_\sigma$ subset of $K$ (each $B_i$ closed nowhere dense) with $T \cap B \subseteq D$, and let $U \subseteq K$ be an open neighbourhood of $T$. Then there exists a Cantor set $P \subseteq U$ such that $T \subseteq P$, $D \cap P$ is dense in $P$, $P$ is $R$-independent, $P \setminus D$ is disjoint from $B$, and each $R_n[P]$ is nowhere dense in $K$ (so the saturation $R[P]$ is meagre $F_\sigma$).
+\end{lemma}
+
+\begin{proof}
+Write $R \setminus \Delta_K = \bigcup_{j=0}^\infty Q_j$ with each $Q_j$ compact (e.g.\ $Q_{(n,m)} = R_n \cap \{(x,y) : d(x,y) \ge 1/m\}$), and enumerate all pairs $(n, V)$ with $n \in \N$ and $V$ in a countable base of nonempty open sets of $K$. For any countable compact $S \subseteq K$, $R_n[S]$ is the projection of the compact set $R_n \cap (S \times K)$, hence compact, and is a countable union of nowhere-dense sections, hence nowhere dense by Baire category. Moreover, if $S$ is compact and $R$-independent, $(S \times S) \cap Q_j = \emptyset$, so an open neighbourhood $O \supseteq S$ satisfies $(O \times O) \cap Q_j = \emptyset$.
+
+We construct by recursion on $j \in \N$ finite families $\mathcal{C}_j$ of pairwise disjoint compact cells inside $U$ with nonempty interiors, diameters $< 2^{-j}$, and unions $K_j = \bigcup \mathcal{C}_j$, together with increasing finite sets $A_j \subseteq D$ (putting $S_j = T \cup A_j \subseteq \Int(K_j)$), so that every cell in $\mathcal{C}_j$ has at least two children in $\mathcal{C}_{j+1}$ inside its interior and contains a new point of $A_{j+1}$. At stage $j$:
+\begin{enumerate}[label=(\arabic*)]
+  \item inside each cell of $\mathcal{C}_{j-1}$ (or inside $U$ at $j=0$), pick two distinct points of $D$ outside $\bigcup_{i \le j} B_i \cup S_{j-1}$ (possible since $K$ is perfect and $S_{j-1}$ is countable compact, hence nowhere dense), and add them to $A_j$;
+  \item for the $j$-th pair $(n, V)$, pick a nonempty open $W$ with $\cl{W} \subseteq V \setminus R_n[S_j]$; by symmetry, $S_j$ avoids the compact set $R_n[\cl{W}]$;
+  \item choose an open neighbourhood $O$ of $S_j$ inside $\Int(K_{j-1})$ (or $U$) avoiding $R_n[\cl{W}]$ and all previously forbidden $R_{n'}[\cl{W'}]$, such that $(O \times O) \cap Q_i = \emptyset$ for all $i \le j$, and for each $i \le j$ we have $O \cap B_i \subseteq N_{2^{-j}}(T \cup A_i)$ (possible because every point of $A_j \setminus A_i$ was chosen outside $B_i$, so it has a neighbourhood disjoint from $B_i$, while $T \cup A_i$ is covered by $N_{2^{-j}}(T \cup A_i)$);
+  \item since the countable compact metric space $S_j$ is zero-dimensional, partition $S_j$ into finitely many relatively clopen sets of diameter $< 2^{-j-1}$ respecting $\mathcal{C}_{j-1}$ and separating the new pairs in (1), and thicken them to pairwise disjoint compact cells inside $O$ of diameter $< 2^{-j}$ to form $\mathcal{C}_j$.
+\end{enumerate}
+Set $P = \bigcap_{j=0}^\infty K_j$. By binary splitting and shrinking diameters, $P$ is a Cantor set containing $T$ with $D \cap P$ dense in $P$. Avoiding $Q_j$ on $K_j \times K_j$ makes $P$ $R$-independent; the $2^{-j}$-neighbourhood bounds give $P \cap B_i \subseteq T \cup A_i$, whence $(P \setminus D) \cap B = \emptyset$ (as $r \notin B_i$ if $r \notin D$); and avoiding $R_n[\cl{W}]$ forces $R_n[P]$ to miss $W \subseteq V$ for every basic open $V$, making each compact set $R_n[P]$ nowhere dense.
+\end{proof}
+
+In the central strip $S_0 = C \times [a,b] \subseteq K$, a \emph{local graph curve} is a compact set $J \subseteq \R^2$ formed by the union of the graphs of two continuous functions $g_0 < g_1 : C_0 \to (a,b)$ over a clopen Cantor sub-rectangle $C_0 \times [a_0, b_0] \subseteq S_0$ together with two vertical boundary segments at horizontal coordinates outside $C$ (so those caps miss $K$), enclosing a nonempty open region $W_J \subseteq \R^2$ that separates $K \cap W_J$ from $K \setminus \cl{W_J}$ in $K$.
+
+\begin{lemma}[Local graph curves avoiding compact obstacles]\label{lem:graph-curve}
+Let $C_0 \times (a_0, b_0) \subseteq S_0$ be an open strip rectangle, let $\delta \subseteq D$ be dense in $C_0 \times (a_0, b_0)$, and let $(E_j)_{j \in \N}$ be compact subsets of $S_0$ whose vertical sections are nowhere dense in $[a,b]$. Then there exists a local graph curve $J$ over $C_0$ whose lower and upper graphs each have dense intersection with $\delta$ and satisfy $J \cap E_j \subseteq \delta$ (in fact finite) for every $j \in \N$, and $J \cap (D \setminus \delta) = \emptyset$.
+\end{lemma}
+
+\begin{proof}
+First, if $E \subseteq C_0 \times \R$ is compact with nowhere-dense vertical sections, $g : C_0 \to \R$ is continuous, and $\varepsilon > 0$, then for each $x \in C_0$ there is $y_x \notin E_x$ with $|y_x - g(x)| < \varepsilon/3$; refining the resulting open cover of $C_0$ by a finite clopen partition gives a locally constant $h$ with $\|h - g\|_\infty < \varepsilon$ and $\operatorname{graph}(h) \cap E = \emptyset$. Given a finite set $P \subseteq C_0$, applying this on a decreasing clopen annular partition of $C_0 \setminus P$ with errors tending to $0$ yields continuous $h$ with $\|h - g\|_\infty < \varepsilon$, $h|_P = g|_P$, and $\operatorname{graph}(h) \cap E \subseteq \{(x, g(x)) : x \in P\}$.
+
+Adjoin the singletons of $D \setminus \delta$ to the list $(E_j)$, and split $(a_0, b_0)$ into two disjoint open subintervals $I_0, I_1$ separated by a positive gap. In each $I_s$ ($s \in \{0,1\}$), build a uniformly convergent sequence of continuous graphs $g_{s,n} : C_0 \to I_s$ with a finite growing set $F_n \subseteq \delta$ of exact interpolation points (on distinct bases $P_n \subseteq C_0$): at stage $n$, pick a new point of $\delta$ in the $n$-th basic clopen set of $C_0$ close to $g_{s,n-1}$ and outside $\bigcup_{j \le n} E_j$, interpolate it on a small clopen neighbourhood, and apply relative avoidance to $\bigcup_{j \le n} E_j$ fixing $P_n$. When $E_j$ is first handled, freeze its allowed finite intersection $G_j \subseteq F_j$ (base $P_j^*$); at stage $n$, protect the compact sets $K_{j,m} = \{x \in C_0 : d(x, P_j^*) \ge 1/m\}$ ($j, m \le n$) by taking the tail budget $\eta_n$ smaller than half the distance from $\operatorname{graph}(g_{s,n}|_{K_{j,m}})$ to $E_j$ and requiring $\|g_{s,n+1} - g_{s,n}\|_\infty < \eta_n/4$. The uniform limits $g_0 < g_1$ have dense $\delta$-intersections, meet each $E_j$ only in $G_j \subseteq \delta$, and avoid $D \setminus \delta$. Adding vertical caps outside $C$ gives $J$.
+\end{proof}
+
+\begin{proposition}[$\CH$ carrier]\label{prop:ch-carrier}
+Under $\CH$, there exists a family of composant-independent Cantor sets $(C_\alpha)_{\alpha < \omega_1}$ in $K$ such that, setting $M = D \cup \bigcup_{\alpha < \omega_1} C_\alpha$:
+\begin{enumerate}[label=(\roman*)]
+  \item $M$ is connected, every nondegenerate connected subset of $M$ is dense in $K$, and any two nondegenerate connected subsets of $M$ intersect in $D$;
+  \item for every finite $P \subseteq D$ and every non-constant $2$-colouring $\chi : D \setminus P \to \{0,1\}$, there is $\alpha < \omega_1$ with $C_\alpha \subseteq M \setminus P$, $D \cap C_\alpha$ dense in $C_\alpha$, and a point $r \in C_\alpha$ witnessing discontinuity of $\chi|_{D \cap C_\alpha}$ (either $r \in C_\alpha \setminus D$ is a limit of both colour classes or $r \in D \cap C_\alpha$ is a limit of the opposite colour class).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Under $\CH$, enumerate in $\omega_1$ stages all pairs $(P_\alpha, \chi_\alpha)$ with $P_\alpha \subseteq D$ finite and $\chi_\alpha : D \setminus P_\alpha \to \{0,1\}$ non-constant, and all subsets $\delta_\alpha \subseteq D$ that are dense in some open rectangle of $S_0$. By transfinite recursion on $\alpha < \omega_1$, we build composant-independent Cantor sets $C_\alpha \subseteq K$ with $D \cap C_\alpha$ dense in $C_\alpha$ and meagre $F_\sigma$ saturation $R[C_\alpha]$, together with local graph curves $J_\alpha$ for $\delta_\alpha$, maintaining that for all $\beta < \alpha$: $(C_\alpha \setminus D) \cap (R[C_\beta] \cup J_\beta) = \emptyset$, and $J_\beta \cap C_\alpha \subseteq \delta_\beta$.
+
+At stage $\alpha$, let $A_\alpha$ be the union of all earlier saturations $R[C_\beta]$ ($\beta < \alpha$), all composants of points in $D$, and the exceptional composants of $S_0$; since $\alpha$ is countable, $A_\alpha$ is a meagre $F_\sigma$ union of composants. We claim that the residual set
+\[
+  H_\alpha \;=\; (D \setminus P_\alpha) \cup \Bigl(K \setminus \Bigl(A_\alpha \cup \bigcup_{\beta < \alpha} J_\beta\Bigr)\Bigr)
+\]
+is connected. By Miller's planar separator criterion~\cite{Miller1937}, it suffices to show that every closed connected planar separator $B$ of $K$ meets $H_\alpha$. If $B$ meets $D \setminus P_\alpha$, this is immediate. Otherwise $B \cap D \subseteq P_\alpha$. Then for each $\beta < \alpha$, the horizontal projection of $B \cap J_\beta$ in $C$ is nowhere dense (an open Cantor set inside it would contain infinitely many points of $\delta_\beta \subseteq D$ on $J_\beta$, contradicting $B \cap D \subseteq P_\alpha$), and each vertical fibre meets $J_\beta$ in at most two points. Pick a composant $L$ outside $A_\alpha$; since $L$ is connected and dense in $K$, it meets $B$ at some $p$. If $p \notin S_0$, then $p$ already avoids every $J_\beta$. If $p \in S_0$, then the local subcontinuum of $B$ at $p$ either contains a nondegenerate vertical segment in $L$ (which lies outside $A_\alpha$ and contains points avoiding the countably many finite sections of $J_\beta$) or projects onto a subset of $C$ with nonempty interior; in the latter case, the horizontal projection of $A_\alpha \cap S_0$ is meagre $F_\sigma$ in $C$ (as $A_\alpha$ is saturated and meagre), so by Baire category there is a horizontal coordinate avoiding $A_\alpha$ and all projections of $B \cap J_\beta$, yielding a point of $B \cap H_\alpha$.
+
+Since $D \setminus P_\alpha$ is dense in the connected space $H_\alpha$, the closures in $H_\alpha$ of the two $\chi_\alpha$-colour classes meet at a point $r_\alpha \in H_\alpha$. Choosing a convergent sequence of the opposite colour (if $r_\alpha \in D \setminus P_\alpha$) or two convergent sequences of opposite colours (if $r_\alpha \notin D$) gives a countable compact $R$-independent set $T_\alpha \subseteq (D \setminus P_\alpha) \cup \{r_\alpha\}$. Applying \cref{lem:cantor-ext} inside $K \setminus P_\alpha$ with forbidden set $A_\alpha \cup \bigcup_{\beta < \alpha} J_\beta$ produces $C_\alpha$. Next, each $C_\beta$ ($\beta \le \alpha$) is composant-independent and therefore meets each vertical fibre of $S_0$ in at most one point; applying \cref{lem:graph-curve} to $\delta_\alpha$ and the compact obstacles $\{C_\beta \cap S_0 : \beta \le \alpha\}$ yields $J_\alpha$, closing the recursion.
+
+For (i), each composant of $K$ meets $M$ in at most one point (within each $C_\alpha$ by $R$-independence, and across stages because non-$D$ points use fresh composants). Hence every nondegenerate connected subset $E \subseteq M$ is dense in $K$ (otherwise $\cl{E}^K$ would be a proper subcontinuum of $K$, forcing $E$ into a single composant). Connectedness of $M$ follows from (ii), as any nontrivial clopen partition of $M$ would restrict to a non-constant colouring of $D$ contradicted on its witness $C_\alpha$. Finally, if $E, F \subseteq M$ are nondegenerate connected subsets with $(E \cap D) \cap (F \cap D) = \emptyset$, partition $D$ into two colours separating $E \cap D$ from $F \cap D$. By Baire category on $S_0$, one colour class $\delta$ is dense in some open rectangle of $S_0$, so $\delta = \delta_\alpha$ for some $\alpha < \omega_1$. Then $J_\alpha \cap M \subseteq \delta_\alpha$; the connected set ($E$ or $F$) of the opposite colour misses $J_\alpha$ yet is dense in $K$ and hence meets both open sides of $J_\alpha$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:ch-space}]
+Let $M = D \cup \bigcup_{\alpha < \omega_1} C_\alpha$ be the carrier of \cref{prop:ch-carrier}. For each $\alpha < \omega_1$, let $(P_\alpha, \chi_\alpha)$ be the colouring requirement witnessed by $C_\alpha$. Using a homeomorphism $C \xrightarrow{\sim} C_\alpha$ carrying $B_0$ onto $D \cap C_\alpha$ and precomposing with the homeomorphism $\tau$ from \cref{prop:strip-props}(b), we obtain an embedding $h_\alpha : C \hookrightarrow C_\alpha \subseteq M$ with $h_\alpha^{-1}(D) = B_0$ and label map $\ell_\alpha : \N \to \N$ ($h_\alpha(\operatorname{proj}_Z(e_m)) = d_{\ell_\alpha(m)}$) such that no continuous $2$-colouring of $Z$ agrees with $\chi_\alpha \circ \ell_\alpha$ on $P^*$. Repeat each $(\alpha)$ over $\R$ by setting $\Lambda = \omega_1 \times \R$ with the discrete topology, $h_{(\alpha, t)} = h_\alpha$, and $\ell_{(\alpha, t)} = \ell_\alpha$. Hypothesis (1) of \cref{const:amalgam} holds trivially since $\Lambda$ is discrete, and hypothesis (3) holds because for every $d \in \N$, testing the indicator colouring of $\{d\}$ on $D$ forces the corresponding witness $C_\alpha$ to contain $d_d$. Applying \cref{const:amalgam} yields a complete metric space $X_{\CH}$ with countable dispersion set $D_X$ (\cref{prop:amalgam-props}).
+
+\emph{Finite-puncture connectedness.} Let $E \subseteq X_{\CH}$ be finite and suppose $f : X_{\CH} \setminus E \to \{0,1\}$ is continuous. If $f$ were non-constant on $D_X \setminus E$, then $(P_\alpha, \chi_\alpha)$ with $P_\alpha = \pi(E \cap D_X)$ and $\chi_\alpha(\pi(p_d)) = f(p_d)$ would occur at some stage $\alpha < \omega_1$. Since $\alpha$ is repeated across uncountably many copies $\{(\alpha, t) : t \in \R\}$, some copy avoids the finite set $E$; restricting $f$ to that copy of $Z$ contradicts our choice of $h_\alpha$. Hence $f$ is constant on $D_X \setminus E$, and by \cref{prop:strip-props}(a) every punctured strip is monochromatic with the same colour, so $f$ is constant.
+
+\emph{Biconnectedness.} If $S_1, S_2 \subseteq X_{\CH}$ are nondegenerate connected subsets, then each meets $D_X$ (since $X_{\CH} \setminus D_X$ is totally disconnected). Every fibre of $\pi$ over $K \setminus D$ is a topological disjoint sum of subsets of the open bulks $\{\lambda\} \times (Z \setminus P^*)$ and is therefore totally disconnected, while fibres over $D$ are singletons; hence $\pi(S_1)$ and $\pi(S_2)$ are nondegenerate connected subsets of $M$. By \cref{prop:ch-carrier}(i), $\pi(S_1) \cap \pi(S_2)$ contains a point of $D$, whose unique preimage in $D_X$ lies in $S_1 \cap S_2$.
+
+\emph{Total disconnectedness of separable subspaces.} Let $S \subseteq X_{\CH}$ be a separable connected subset. The open bulks $\{\lambda\} \times (Z \setminus P^*)$ ($\lambda \in \Lambda$) are pairwise disjoint nonempty open subsets of $X_{\CH}$, so $S \cap (Y \setminus A)$ can meet only countably many of them, say for $\lambda \in \Lambda_0$. Hence $\pi(S)$ is contained in the $\sigma$-compact subset $H = D \cup \bigcup_{(\alpha, t) \in \Lambda_0} C_\alpha \subseteq M$. Because each singleton $\{d\}$ ($d \in D$) and each Cantor set $C_\alpha$ is compact and zero-dimensional (hence closed and zero-dimensional in $H$), the countable sum theorem for zero-dimensional metrizable spaces implies that $H$ is zero-dimensional and hence totally disconnected. Thus $\pi(S)$ is a singleton $\{q\}$. Since $\pi^{-1}(q)$ is totally disconnected, $S$ is a singleton.
+\end{proof}
+
+\section{The \texorpdfstring{$\VL$}{V=L} Polish construction}
+
+The obstruction in \cref{thm:ch-space}(iii) is sharp: to obtain a \emph{Polish} space from \cref{const:amalgam}, the index space $\Lambda$ must be separable Polish rather than discrete uncountable, which requires a jointly continuous Polish parametrisation of Cantor embeddings into the carrier $M_0$. Such a parametrisation exists whenever $M_0$ is \emph{analytic} ($\boldsymbol{\Sigma}^1_1$).
+
+Let $K$ be the suspension of the $2$-adic odometer $T : C \to C$ (adding $1$ with carry on $\{0,1\}^\N$), obtained from $C \times [0,1]$ by identifying $(x, 1) \sim (T(x), 0)$, with the open chart $C \times (0,1) \hookrightarrow K$. Every path component (\emph{leaf}) of $K$ is dense in $K$, and every connected subset of $K$ meeting two distinct leaves is dense in $K$. Let $\mathcal{D} = \{k/2^n \in (0,1) : n \ge 1,\, 0 < k < 2^n\}$ be the set of dyadic rationals in $(0,1)$. Fix a countable dense set $D = \{d_n : n \in \N\} \subseteq C \times \mathcal{D} \subseteq K$ lying on pairwise distinct leaves such that $D \cap (C \times \{q\})$ is dense in the horizontal Cantor slice $C \times \{q\}$ for every $q \in \mathcal{D}$. An \emph{admissible pair} is the union $J = \operatorname{graph}(g_0) \cup \operatorname{graph}(g_1) \subseteq C \times (0,1) \subseteq K$ of two disjoint continuous graphs $g_0 < g_1 : U \to (0,1)$ over a basic clopen cylinder $U \subseteq C$ such that $D$ is dense in each graph and every point of $J \setminus D$ has irrational height.
+
+Recall \emph{Vidny\'anszky's coanalytic induction principle}~\cite[Theorem~1.3]{Vidnyanszky2014}, which follows from $\VL$: for every uncountable Polish space $P$ and every coanalytic relation $R \subseteq (\N \to \{0,1\} \times C) \times P \times C$ that is \emph{cofinal}---meaning that for every $A : \N \to \{0,1\} \times C$, every $p \in P$, and every $r \in C$, there exists $a \in C$ with $(A, p, a) \in R$ containing $r$ as a periodic subsequence ($a(kn + m) = r(n)$ for some $k > 0$, $m \in \N$, and all $n \in \N$)---there exist a coanalytic set $S \subseteq C$, a linearly ordered set $(\iota, <)$, a surjection $p : \iota \to P$, and a map $a : \iota \to C$ with range $S$ such that for every $\alpha \in \iota$ there exists $A : \N \to \{0,1\} \times C$ whose $1$-labelled entries $\{v : \exists n,\, A(n) = (1, v)\}$ are exactly $\{a(\beta) : \beta < \alpha\}$ and which satisfies $(A, p(\alpha), a(\alpha)) \in R$.
+
+\begin{proposition}[Analytic carrier from Vidny\'anszky's principle]\label{prop:analytic-carrier}
+Assume Vidny\'anszky's coanalytic induction principle. Then there exists an analytic set $M_0 \subseteq K$ containing all dyadic horizontal Cantor slices $C \times \{q\}$ ($q \in \mathcal{D}$) such that:
+\begin{enumerate}[label=(\roman*)]
+  \item for every finite $F \subseteq \N$ and every $2$-colouring $c : \N \to \{0,1\}$ non-constant outside $F$, the closures of $\{d_m : m \notin F,\, c(m) = 0\}$ and $\{d_n : n \notin F,\, c(n) = 1\}$ meet at a point of $M_0 \setminus \{d_i : i \in F\}$;
+  \item for every $c : \N \to \{0,1\}$, there is an admissible pair $J$ with $J \cap M_0 = J \cap D$ on which $c$ is constant.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: Height-coded monochromatic admissible pairs.}
+Given any $2$-colouring $c : \N \to \{0,1\}$ and any code $a \in C = \{0,1\}^\N$, either colour $0$ is dense in some open box $U \times (s_0, s_1) \subseteq C \times (0,1)$, or colour $1$ is dense in every open box; in either case there exist a basic clopen cylinder $U \subseteq C$, two disjoint open dyadic subintervals $I_0 < I_1 \subseteq (0,1)$, and a colour $b(c) \in \{0,1\}$ whose points in $D$ are dense in $U \times I_0$ and $U \times I_1$. Splitting $U$ recursively into a Cantor tree of clopen subcylinders, we construct continuous graphs $g_0 : U \to I_0$ and $g_1 : U \to I_1$ such that each finite stage interpolates a $b(c)$-coloured point of $D$ at a dyadic height, while along every infinite branch (corresponding to a point $x \in U$ with $(x, g_s(x)) \notin D$) the binary expansion of the height $g_s(x)$ appends the successive bits of $a$ separated by zero-runs of strictly increasing length. Thus:
+\begin{itemize}
+  \item $J(a, c) = \operatorname{graph}(g_0) \cup \operatorname{graph}(g_1)$ is an admissible pair monochromatic for $c$ on $D$;
+  \item there is a fixed countable family of partial Borel decoders $b_j : \operatorname{dom}(b_j) \subseteq \R \to C$ ($j \in \N$) reading the encoded bits after a finite prefix, such that for every $(x, t) \in J(a, c) \setminus D$ there exists $j \in \N$ with $t \in \operatorname{dom}(b_j)$ and $b_j(t) = a$;
+  \item the membership relation $\{(a, c, u) \in C \times \{0,1\}^\N \times K : u \in J(a, c)\}$ is Borel.
+\end{itemize}
+
+\emph{Step 2: The Borel induction relation.}
+Let $P = \{(F, c) \in [\N]^{<\omega} \times \{0,1\}^\N : c \text{ is non-constant on } \N \setminus F\}$, an uncountable open subset of a Polish space and hence uncountable Polish. Fix a Borel surjection $\Phi = (\Phi_P, \Phi_K) : C \to P \times K$, and for $a \in C$ set $(p(a), k(a)) = \Phi(a_{\mathrm{even}})$ where $a_{\mathrm{even}}(n) = a(2n)$, writing $p(a) = (F(a), c(a))$. For $u \in K$, let $L(u) = \{b_j(\operatorname{ht}(u)) : j \in \N,\, \operatorname{ht}(u) \in \operatorname{dom}(b_j)\} \subseteq C$ if $u \in C \times (0,1)$ and $L(u) = \emptyset$ otherwise; each $L(u)$ is countable, and $\{(a, u) : a \in L(u)\}$ is Borel. Define the Borel (hence coanalytic) relation $R \subseteq (\N \to \{0,1\} \times C) \times P \times C$ by $(A, p, a) \in R$ iff, writing $p = (F, c)$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $p(a) = p$;
+  \item $k(a) \notin \{d_i : i \in F\}$ and $k(a) \in \cl{\{d_m : m \notin F,\, c(m) = 0\}} \cap \cl{\{d_n : n \notin F,\, c(n) = 1\}}$;
+  \item for every $m \in \N$ with $A(m) = (1, v)$, $k(a) \notin J(v, c(v)) \setminus D$;
+  \item $a \notin L(k(a))$ and $a \notin L(k(v))$ for every $m \in \N$ with $A(m) = (1, v)$.
+\end{enumerate}
+
+\emph{Step 3: Cofinality of $R$.}
+Given $A$, $p = (F, c) \in P$, and $r \in C$, let $C_i = \{d_m : m \notin F,\, c(m) = i\}$ ($i = 0, 1$) and $H = \cl{C_0} \cap \cl{C_1}$. We first find $k \in H$ outside $F' = \{d_i : i \in F\}$ and outside every $J_m \setminus D$ (where $J_m = J(v_m, c(v_m))$ for $A(m) = (1, v_m)$). If $H$ meets $D \setminus F'$, pick $k \in H \cap (D \setminus F')$. Otherwise $H \cap D \subseteq F'$, so $U_0 = K \setminus \cl{C_1}$ and $U_1 = K \setminus \cl{C_0}$ are disjoint nonempty open sets covering $K \setminus H$. Because every leaf of $K$ is connected and dense in $K$, every leaf meets $H$. For each graph $g$ of each $J_m$, the horizontal projection of $g \cap H$ is closed and nowhere dense in $C$ (an open cylinder inside it would contain infinitely many points of $D$ on $g$, contradicting $H \cap D \subseteq F'$). Since the odometer $T$ is a homeomorphism, the countable union of all $T$-orbits of these nowhere-dense projections and the finite set $F'$ is meagre in $C$. By the Baire category theorem, some $x \in C$ has its leaf disjoint from $F'$ and from every $J_m \cap H$; any $k$ in that leaf's intersection with $H$ satisfies (2) and (3).
+
+Now choose $e \in C$ with $\Phi(e) = (p, k)$. For $w \in C$, define $a_w \in C$ by $a_w(2n) = e(n)$, $a_w(4n+1) = r(n)$, and $a_w(4n+3) = w(n)$. Since $w \mapsto a_w$ is injective and $L(k) \cup \bigcup_m L(k(v_m))$ is countable, there exists $w \in C$ with $a_w$ outside this countable set; then $(A, p, a_w) \in R$ and $a_w(4n+1) = r(n)$ for all $n$.
+
+\emph{Step 4: Verification of $M_0$.}
+Applying Vidny\'anszky's principle to $P$ and $R$ yields a coanalytic set $S \subseteq C$, a linear order $(\iota, <)$, a surjection $p : \iota \to P$, and $a : \iota \to C$ with range $S$. Put
+\[
+  M_0 \;=\; K \setminus \bigcup_{a \in S} \bigl(J(a, c(a)) \setminus D\bigr).
+\]
+Then $u \in M_0$ iff either $u \notin C \times (0,1)$, or $u \in D$, or for every $j \in \N$, either $\operatorname{ht}(u) \notin \operatorname{dom}(b_j)$ or $b_j(\operatorname{ht}(u)) \notin S$ or $u \notin J(b_j(\operatorname{ht}(u)), c(b_j(\operatorname{ht}(u))))$. Since $S^c$ is analytic and analytic sets are closed under Borel preimages, finite unions, and countable intersections, $M_0$ is analytic. Because every point of $J(a, c(a)) \setminus D$ has irrational height, $M_0$ contains every dyadic horizontal slice $C \times \{q\}$ ($q \in \mathcal{D}$).
+
+For (i), given $(F, c) \in P$, pick $\alpha \in \iota$ with $p(\alpha) = (F, c)$ and set $k = k(a(\alpha))$. By (2), $k \notin \{d_i : i \in F\}$ lies in both closures. If $k \in J(a(\beta), c(a(\beta))) \setminus D$ for some $\beta \in \iota$, then $\beta < \alpha$ is ruled out by (3) at stage $\alpha$, while $\beta \ge \alpha$ implies $a(\beta) \in L(k) = L(k(a(\alpha)))$, ruled out by (4) at stage $\beta$. Thus $k \in M_0$.
+
+For (ii), given $c : \N \to \{0,1\}$, if $c$ is non-constant choose $\alpha \in \iota$ with $p(\alpha) = (\emptyset, c)$ and take $J = J(a(\alpha), c)$; if $c$ is constant, pick any $\alpha \in \iota$ and take $J = J(a(\alpha), c(a(\alpha)))$. In either case $a(\alpha) \in S$ forces $J \cap M_0 = J \cap D$, and $c$ is constant on $J \cap D$.
+\end{proof}
+
+\begin{proposition}[Polish test family]\label{prop:polish-family}
+Given the analytic set $M_0 \subseteq K$ of \cref{prop:analytic-carrier}, there exist a zero-dimensional Polish space $\Lambda = \N^\N \times \N$, a jointly continuous family of embeddings $h_\lambda : C \hookrightarrow M_0$ ($\lambda \in \Lambda$), and label maps $\ell_\lambda : \N \to \N$ with $\lambda \mapsto \ell_\lambda(m)$ locally constant for each $m \in \N$, such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item for every $\lambda \in \Lambda$, $h_\lambda^{-1}(D) = B_0$ and $h_\lambda(\operatorname{proj}_Z(e_m)) = d_{\ell_\lambda(m)}$ for all $m \in \N$;
+  \item for every finite $F \subseteq \N$ and every $2$-colouring $c : \N \to \{0,1\}$ non-constant outside $F$, there are infinitely many $\lambda \in \Lambda$ with $\ell_\lambda(\N) \cap F = \emptyset$ such that no continuous $2$-colouring of $Z$ agrees with $c \circ \ell_\lambda$ on $P^*$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Identify $C$ with $\{0,1\}^\N$ and write $b_m = \operatorname{proj}_Z(e_m) \in B_0$. For $z \in C$ and $n \in \N$, let $U_n(z) \subseteq C$ be the clopen cylinder of sequences agreeing with $z$ on coordinates $< n$ and differing at $n$, so $C \setminus \{z\} = \bigsqcup_{n \in \N} U_n(z)$ and each $U_n(z)$ is canonically homeomorphic to $C$ by deleting the first $n+1$ bits. Consider the Polish product space $\mathcal{T}$ of tuples
+\[
+  p \;=\; \bigl(z,\, k,\, (q_n)_{n \in \N},\, (V_n)_{n \in \N},\, (\alpha_n, \beta_n)_{n \in \N},\, \ell\bigr),
+\]
+where $z \in C$, $k \in K$, $q_n \in \mathcal{D}$, each $V_n$ is a basic clopen cylinder of $C$ (with the discrete topology on $\mathcal{D}$ and on cylinders), $\alpha_n, \beta_n \in C(C, C)$ (in the uniform Polish topology on continuous self-maps of $C$), and $\ell \in \N^\N$. Each $p \in \mathcal{T}$ defines $h_p : C \to K$ by $h_p(z) = k$ and $h_p(x) = (\text{prepend } V_n \text{ to } \alpha_n(\text{tail}_n(x)),\, q_n) \in C \times \{q_n\}$ for $x \in U_n(z)$.
+
+Let $\mathcal{G} \subseteq \mathcal{T}$ consist of all $p$ satisfying: (a) $k \in M_0$ and ($z \in B_0 \iff k \in D$); (b) $\alpha_n$ and $\beta_n$ are mutual inverses on $C$ (tested on a countable dense subset of $C$); (c) for each $n$, the image of $V_n \times \{q_n\}$ lies within distance $1/(n+1)$ of $k$ and is bounded away from $k$ by some $1/(r+1)$; (d) the pieces $V_n \times \{q_n\}$ are pairwise disjoint; (e) $h_p(b_m) = d_{\ell(m)}$ for all $m \in \N$, and every $d_r \in V_n \times \{q_n\}$ equals $d_{\ell(m)}$ for some $b_m \in U_n(z)$. Conditions (b)--(e) quantify only over $\N$ and countable dense subsets, so they are Borel, while (a) is analytic because $M_0$ is analytic; hence $\mathcal{G}$ is an analytic subset of $\mathcal{T}$. For every $p \in \mathcal{G}$, $h_p$ is an embedding of $C$ into $M_0$ (as $C \times \mathcal{D} \subseteq M_0$ and $k \in M_0$) with $h_p^{-1}(D) = B_0$, the map $(p, x) \mapsto h_p(x)$ is jointly continuous on $\mathcal{G} \times C$ (by the uniform $1/(n+1)$ bound near $z$), and each $p \mapsto \ell_p(m)$ is continuous into discrete $\N$.
+
+Given any finite $F \subseteq \N$ and $c : \N \to \{0,1\}$ non-constant outside $F$, \cref{prop:analytic-carrier}(i) gives $k \in M_0 \setminus \{d_i : i \in F\}$ in the closure of both colour classes. Choose a sequence $(r_n)$ in $\N \setminus F$ with $0 < d_K(d_{r_n}, k) < 1/(2(n+1))$ and $d_K(d_{r_{n+1}}, k) < d_K(d_{r_n}, k)/2$, taking $c(r_n) \neq c(r^*)$ if $k = d_{r^*} \in D$ and alternating $c(r_n) = n \bmod 2$ if $k \notin D$. Choose pairwise disjoint dyadic cylinders $V_n \times \{q_n\} \ni d_{r_n}$ avoiding $\{d_i : i \in F\}$ and lying within $d_K(d_{r_n}, k)/4$ of $d_{r_n}$. Put $z = b_0$ if $k \in D$ and $z = 0^\infty \notin B_0$ if $k \notin D$; using countable dense homogeneity of $C$, pick homeomorphisms $\alpha_n$ mapping $U_n(z) \cap B_0$ onto $(V_n \times \{q_n\}) \cap D$. The resulting $p \in \mathcal{G}$ satisfies $\ell_p(\N) \cap F = \emptyset$. If $k \in D$, then since $b_0$ has a sequence of $b_m$ approaching it from the left across arbitrarily late $U_n(b_0)$ (all carrying the opposite colour to $c(r^*)$), no continuous $2$-colouring of $Z$ can match $c \circ \ell_p$ on $P^*$ by trace restriction (2) in the proof of \cref{prop:strip-props}; if $k \notin D$, both colours accumulate at $z = 0^\infty \notin B_0$, contradicting trace restriction (1).
+
+Since $\mathcal{G}$ is a nonempty analytic subset of a Polish space, there exists a continuous surjection $g : \N^\N \to \mathcal{G}$. Setting $\Lambda = \N^\N \times \N$, $h_{(\sigma, j)} = h_{g(\sigma)}$, and $\ell_{(\sigma, j)} = \ell_{g(\sigma)}$ repeats every $p \in \mathcal{G}$ infinitely many times while preserving joint continuity of $(\lambda, x) \mapsto h_\lambda(x)$ and local constancy of $\lambda \mapsto \ell_\lambda(m)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:vl-space}]
+Apply \cref{const:amalgam} to $(\Lambda, h_\lambda, \ell_\lambda)$ from \cref{prop:polish-family}; hypothesis (3) of \cref{const:amalgam} holds because testing the indicator colouring of $\{d\}$ in \cref{prop:polish-family}(2) forces some $\lambda$ to hit $d$. Because $\Lambda = \N^\N \times \N$ is Polish, \cref{prop:amalgam-props} shows that $X_L$ is \emph{Polish} with countable dispersion set $D_X$.
+
+\emph{Finite-puncture connectedness.} For any finite $E \subseteq X_L$ and continuous $f : X_L \setminus E \to \{0,1\}$, if $f$ were non-constant on $D_X \setminus E$, then \cref{prop:polish-family}(2) supplies infinitely many obstructing indices $\lambda \in \Lambda$ avoiding $\pi(E \cap D_X)$, at least one of which misses $E$ entirely, contradicting continuity of $f$ on that strip. Hence $f$ is constant on $D_X \setminus E$, and therefore constant on all of $X_L \setminus E$ by \cref{prop:strip-props}(a).
+
+\emph{Biconnectedness.} We first show that every nondegenerate connected subset $S \subseteq X_L$ meets $D_X$ in at least two points. Since $X_L \setminus D_X$ is totally disconnected, $S \cap D_X \neq \emptyset$. Suppose for contradiction that $S \cap D_X = \{p_d\}$. Pick $w_0 \in S \setminus \{p_d\}$; then $w_0 = (\lambda, z_0) \in Y \setminus A$. Put $x_0 = \operatorname{proj}_Z(z_0)$. Since $\pi^{-1}(\{d_d\}) = \{p_d\}$, we have $h_\lambda(x_0) = \pi(w_0) \neq d_d$. Choose a clopen cylinder $C_0 \subseteq C$ containing $x_0$ with $d_d \notin h_\lambda(C_0)$. Because $h_\lambda : C \hookrightarrow K$ is an embedding, $A_1 = h_\lambda(C_0)$ and $A_2 = \{d_d\} \cup h_\lambda(C \setminus C_0)$ are disjoint compact subsets of $K$. Pick an open neighbourhood $O \subseteq K$ of $A_1$ with $\cl{O} \cap A_2 = \emptyset$; then $h_\lambda(C) \cap \bd O = \emptyset$. By the tube lemma (as $C$ is compact and $(\mu, x) \mapsto h_\mu(x)$ is jointly continuous) and zero-dimensionality of $\Lambda$, there is a clopen neighbourhood $N \subseteq \Lambda$ of $\lambda$ such that $h_\mu(C) \cap \bd O = \emptyset$ for all $\mu \in N$. Then
+\[
+  U_1 \;=\; \bigl((N \times Z) \setminus A\bigr) \cap \pi^{-1}(O), \qquad
+  U_2 \;=\; \bigl(((\Lambda \setminus N) \times Z) \setminus A\bigr) \cup \pi^{-1}(K \setminus \cl{O})
+\]
+are disjoint open subsets of $X_L$ covering $S$ (every point of $S \cap ((N \times Z) \setminus A)$ projects into $K \setminus \bd O = O \cup (K \setminus \cl{O})$, while $p_d \in \pi^{-1}(K \setminus \cl{O})$), with $w_0 \in S \cap U_1$ and $p_d \in S \cap U_2$, contradicting connectedness of $S$.
+
+Now suppose for contradiction that $S_1, S_2 \subseteq X_L$ are disjoint nondegenerate connected subsets. Since each meets $D_X$ in at least two points and distinct points of $D$ lie on distinct leaves of $K$, both $\pi(S_1)$ and $\pi(S_2)$ are connected subsets of $M_0$ meeting two distinct leaves, hence both are dense in $K$. Define $c : \N \to \{0,1\}$ by $c(d) = 1 \iff p_d \in S_1$. By \cref{prop:analytic-carrier}(ii), there is an admissible pair $J = \operatorname{graph}(g_0) \cup \operatorname{graph}(g_1)$ over a clopen cylinder $U \subseteq C$ with $J \cap M_0 = J \cap D$ on which $c$ is constant. Because $J$ separates the nonempty open region $W_J = \{(x, t) \in U \times (0,1) : g_0(x) < t < g_1(x)\}$ from $K \setminus \cl{W_J}$ in $K$, every dense connected subset of $M_0$ meets both open sides and therefore meets $\bd W_J \subseteq J$, hence meets $J \cap M_0 = J \cap D$. Applying this to $\pi(S_1)$ and $\pi(S_2)$ and using that $\pi$ has singleton fibres over $D$, we obtain $p_{r_1} \in S_1$ and $p_{r_2} \in S_2$ with $d_{r_1}, d_{r_2} \in J \cap D$. Since $S_1 \cap S_2 = \emptyset$, we have $c(r_1) = 1 \neq 0 = c(r_2)$, contradicting constancy of $c$ on $J \cap D$.
+\end{proof}
+
+\section{Open questions}
+
+Two natural questions remain open:
+\begin{openproblem}
+Does there exist a Polish biconnected space without a dispersion point under $\CH$ alone (without $\VL$ or Vidny\'anszky's coanalytic induction)?
+\end{openproblem}
+
+\begin{openproblem}
+Does there exist a completely metrizable (or Polish) biconnected space without a dispersion point in $\ZFC$?
+\end{openproblem}
+
+\begin{thebibliography}{9}
+\bibitem{DijkstraLipham2021}
+J.\ J.\ Dijkstra and D.\ S.\ Lipham, \emph{On cohesive almost zero-dimensional spaces}, Canad.\ Math.\ Bull.\ \textbf{64} (2021), no.~2, 429--441.
+
+\bibitem{KnasterKuratowski1921}
+B.\ Knaster and C.\ Kuratowski, \emph{Sur les ensembles connexes}, Fund.\ Math.\ \textbf{2} (1921), 206--255.
+
+\bibitem{Lipham2016}
+D.\ S.\ Lipham, \emph{Connectedness and Compactifications}, Ph.D.\ dissertation, Auburn University, 2016.
+
+\bibitem{Lipham2018}
+D.\ S.\ Lipham, \emph{Widely-connected sets in the bucket-handle continuum}, Fund.\ Math.\ \textbf{240} (2018), 161--174.
+
+\bibitem{Lipham2020}
+D.\ S.\ Lipham, \emph{Dispersion points and rational curves}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{148} (2020), 4065--4074.
+
+\bibitem{Miller1937}
+E.\ W.\ Miller, \emph{Concerning biconnected sets}, Fund.\ Math.\ \textbf{29} (1937), 123--135.
+
+\bibitem{Rudin1958}
+M.\ E.\ Rudin, \emph{A connected subset of the plane}, Fund.\ Math.\ \textbf{46} (1958), 15--24.
+
+\bibitem{Vidnyanszky2014}
+Z.\ Vidny\'anszky, \emph{Transfinite inductions producing coanalytic sets}, Fund.\ Math.\ \textbf{224} (2014), 155--174.
+\end{thebibliography}
+
+\end{document}

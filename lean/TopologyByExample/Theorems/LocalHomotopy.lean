@@ -4,13 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 module
-import Mathlib.Topology.Subpath
 public import Mathlib.Topology.Homotopy.LocallyContractible
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.General.Bundle14
+public import TopologyByExample.Theorems.GenericPoints
+import Mathlib.Tactic.TypeStar
 
 
 /-!

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
+public import TopologyByExample.Spaces.ThomasPlank
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 

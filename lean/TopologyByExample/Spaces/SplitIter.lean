@@ -10,8 +10,18 @@ public import TopologyByExample.Spaces.GatedBeta
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.General.Bundle12
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Theorems.LeafBundle016
+public import TopologyByExample.Theorems.LeafBundle033
+public import TopologyByExample.Theorems.SineResolutionSelectedSets
+public import TopologyByExample.Theorems.TinyBundle006
+public import TopologyByExample.Theorems.TinyBundle012
+public import TopologyByExample.Theorems.TinyBundle033
+public import TopologyByExample.Theorems.TinyBundle043
+public import TopologyByExample.Theorems.TinyBundle045
+public import TopologyByExample.Theorems.TinyBundle047
+public import TopologyByExample.Theorems.LeafBundle021
+public import TopologyByExample.Theorems.LeafBundle028
+public import TopologyByExample.Theorems.OrdinalCardinalities
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Maps.Proper.Basic
 

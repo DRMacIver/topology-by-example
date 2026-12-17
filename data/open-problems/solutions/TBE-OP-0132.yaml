@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0132
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op0132
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
+  The countable open initial segments of the ordinal construction witness local
+  countability. Every uncountable closed set contains a final segment, so every open set
+  is countable or cocountable. Diamond implies CH, so the implication has a genuine
+  witness.

@@ -12,7 +12,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.SierpinskiCube
-  module: TopologyByExample.Spaces.GroupsAndActions.Bundle04
+  module: TopologyByExample.Spaces.HomeomorphismGroupSpaces
 forms:
   subject: the Sierpiński cube
 ---

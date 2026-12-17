@@ -6,8 +6,21 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import TopologyByExample.Theorems.Connectedness.Bundle02
-public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.SparseTwin001
+public import TopologyByExample.Theorems.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.BlockWords
+public import TopologyByExample.Theorems.LeafBundle016
+public import TopologyByExample.Theorems.Networks
+public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.PointAttachment
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle019
+public import TopologyByExample.Theorems.TinyBundle028
 public import TopologyByExample.Theorems.GridProperties
 
 /-!

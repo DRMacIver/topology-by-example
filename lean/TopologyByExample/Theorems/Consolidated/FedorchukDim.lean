@@ -7,7 +7,7 @@ module
 
 public import Mathlib.SetTheory.Ordinal.Arithmetic
 public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.ContinuousOn
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.FedorchukDim`

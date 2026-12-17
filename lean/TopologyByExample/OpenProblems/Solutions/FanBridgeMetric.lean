@@ -6,9 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Questions
-public import TopologyByExample.Spaces.FanBridgeTreeBase
+public import TopologyByExample.Spaces.TinyBundle022
 public import TopologyByExample.Spaces.FanBridgeTreeLabels
-public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.BlockWords
+public import TopologyByExample.Theorems.TinyBundle004
+public import TopologyByExample.Theorems.TinyBundle019
 
 /-!
 # A metrizable biconnected space without a dispersion point

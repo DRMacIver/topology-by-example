@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.RationalTangentDisc"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle02
+  module: TopologyByExample.Spaces.RationalTangentDisc
 references:
   - {source: steen-seebach-2e, locator: "Example 83", note: "defined for any countable set of points of the axis; here the rational points"}
 forms:
@@ -38,5 +38,5 @@ Of the points of the axis, $X$ keeps only the countably many rational ones, and 
 [Niemytzki plane](../niemytzki-plane/index.md), which is
 [not normal](../../theorems/jones-lemma-implies-not-normal.md). It is
 [σ-compact](sigma-compact.md), [path connected](path-connected.md) and
-[locally arc connected](locally-arc-connected.md), but
+[locally injectively path connected](locally-injectively-path-connected.md), but
 [no point of the axis has a compact neighbourhood](weakly-locally-compact.md).

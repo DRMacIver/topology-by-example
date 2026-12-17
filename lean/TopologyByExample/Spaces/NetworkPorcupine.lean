@@ -7,8 +7,23 @@ module
 
 public import TopologyByExample.Spaces.SineContinuumNetwork
 public import TopologyByExample.Theorems.LocalPathlessCompactness
-public import TopologyByExample.Theorems.Compactness.Bundle01
-public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.CrookedPlaneRefinement
+public import TopologyByExample.Theorems.LeafBundle005
+public import TopologyByExample.Theorems.LindelofCharacterBound
+public import TopologyByExample.Theorems.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle004
+public import TopologyByExample.Theorems.TinyBundle014
+public import TopologyByExample.Theorems.CorkscrewDispersionTree
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.SparseTwin003
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin038
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle013
 
 /-!
 # A porcupine of sine continuum networks

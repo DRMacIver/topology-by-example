@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.NaturalsContinuumPower
-  module: TopologyByExample.Spaces.General.Bundle20
+  module: TopologyByExample.Spaces.NaturalsContinuumPower
 forms:
   subject: the continuum power of the discrete naturals
 references:

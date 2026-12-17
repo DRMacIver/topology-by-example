@@ -11,7 +11,7 @@ conditions:
   lean: TopologyByExample.OpenNatCantorIndiscrete.nontrivial
 lean:
   type: TopologyByExample.OpenNatCantorIndiscrete
-  module: TopologyByExample.Spaces.Polish.Bundle06
+  module: TopologyByExample.Spaces.OpenNatCantorIndiscrete
 forms:
   subject: the open-natural extension of the Cantor set times the two-point indiscrete space
 ---
@@ -28,4 +28,4 @@ These sets form a topology on $Y$: $\emptyset = \iota_1(\emptyset)$ and $Y$ sati
 
 ## Description
 
-The open-natural extension of the Cantor set times the two-point indiscrete space is [not T₀](t0.md), [ultraconnected](ultraconnected.md), and [completely normal](completely-normal.md), while it is [not arc connected](arc-connected.md), [not locally connected](locally-connected.md), [not biconnected](biconnected.md), and [not countably metacompact](countably-metacompact.md). Because it is ultraconnected, it is normal (since [ultraconnected spaces are normal](../../theorems/ultraconnected-implies-normal.md)), strongly connected (since [ultraconnected spaces are strongly connected](../../theorems/ultraconnected-implies-strongly-connected.md)), and path connected (since [ultraconnected spaces are path connected](../../theorems/ultraconnected-implies-path-connected.md)). Being not T₀, it is not scattered (since [scattered spaces are T₀](../../theorems/scattered-implies-t0.md)).
+The open-natural extension of the Cantor set times the two-point indiscrete space is [not T₀](t0.md), [ultraconnected](ultraconnected.md), and [completely normal](completely-normal.md), while it is [not injectively path connected](injectively-path-connected.md), [not locally connected](locally-connected.md), [not biconnected](biconnected.md), and [not countably metacompact](countably-metacompact.md). Because it is ultraconnected, it is normal (since [ultraconnected spaces are normal](../../theorems/ultraconnected-implies-normal.md)), strongly connected (since [ultraconnected spaces are strongly connected](../../theorems/ultraconnected-implies-strongly-connected.md)), and path connected (since [ultraconnected spaces are path connected](../../theorems/ultraconnected-implies-path-connected.md)). Being not T₀, it is not scattered (since [scattered spaces are T₀](../../theorems/scattered-implies-t0.md)).

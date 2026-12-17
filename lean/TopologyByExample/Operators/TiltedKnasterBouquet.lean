@@ -5,12 +5,47 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.KnasterDowkerBouquet
+public import TopologyByExample.Theorems.LeafBundle031
+public import TopologyByExample.Theorems.SparseTwin004
+public import TopologyByExample.Theorems.SparseTwin005
+public import TopologyByExample.Theorems.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.SparseTwin059
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle012
 public import TopologyByExample.Theorems.BouquetTransfers
 public import TopologyByExample.Theorems.BouquetSequences
-public import TopologyByExample.Theorems.General.Bundle10
-public import TopologyByExample.Spaces.Polish.Bundle06
-import TopologyByExample.Theorems.Polish.Bundle07
+public import TopologyByExample.Theorems.BooleanIncidenceFactor
+public import TopologyByExample.Theorems.BouquetClassical
+public import TopologyByExample.Theorems.LeafBundle013
+public import TopologyByExample.Theorems.LeafBundle014
+public import TopologyByExample.Theorems.LeafBundle016
+public import TopologyByExample.Theorems.LeafBundle028
+public import TopologyByExample.Theorems.MengerNotHurewicz
+public import TopologyByExample.Theorems.SequentialInverseLimit
+public import TopologyByExample.Theorems.SparseTwin023
+public import TopologyByExample.Theorems.SparseTwin048
+public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
+public import TopologyByExample.Spaces.KnasterKuratowskiSheets
+public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
+public import TopologyByExample.Spaces.ParacompactCantorChains
+public import TopologyByExample.Spaces.PositiveDispersionCantor
+import TopologyByExample.Theorems.BiconnectedBridge
+import TopologyByExample.Theorems.BiconnectedBridgeParacompact
+import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
+import TopologyByExample.Theorems.MillerPlaneContinuum
+import TopologyByExample.Theorems.SparseTwin025
 
 /-!
 # Rationally tilted Knaster–Kuratowski bouquets

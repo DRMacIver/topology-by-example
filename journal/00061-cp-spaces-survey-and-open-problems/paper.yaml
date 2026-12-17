@@ -1,0 +1,66 @@
+id: TBE-J-00061
+slug: cp-spaces-survey-and-open-problems
+title: "Function Spaces $C_p(X)$: Squares, $l$- and $t$-Equivalence, and Open Problems"
+short_title: "Function spaces $C_p(X)$: survey and open problems"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Function Spaces (Cp-Theory)"
+models:
+  - "Gemini 4 Neon"
+byline: "Gemini 4 Neon, directed by David R. MacIver"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the project"
+    bib_role: "director"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0077.proved
+  - TopologyByExample.CpOrdinal.metacompactSpace_of_wellOrder
+  - TopologyByExample.OpenProblems.AnalyticHost.sigmaCompact_of_analytic_host
+  - TopologyByExample.OpenProblems.Solutions.Averages.not_lInvariant
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0442.exists_example
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0843.cardinality
+summary: >-
+  Surveys twelve recent ZFC results in $C_p$-theory covering squares, $l$-
+  and $t$-equivalence, convergence, and iterated function spaces, and maps
+  ten surviving open problems.
+abstract: >-
+  We survey twelve recent $\mathsf{ZFC}$ theorems in $C_p$-theory—covering
+  covering and convergence properties of pointwise function spaces $C_p(X)$,
+  cardinal invariants of squares $C_p(X) \times C_p(X)$, analytic and
+  $K_{\sigma\delta}$ complexity, weak duals $L_p(X)$, and linear ($l$-) and
+  topological ($t$-) equivalence—and map the frontier of ten major open
+  problems that survive them. Alongside a unified summary of the twelve anchor
+  results and their underlying proof mechanisms (compact-remainder switch
+  selection, finite pointwise cut tests, monotone bounding resolutions,
+  averaging extension operators, Phillips-style biorthogonal obstructions,
+  Fredholm shifts on rigid graphs, Shelah–Moore matrix colorings, nonlinear
+  minimax permutations, predecessor-coded fans, Okunev–Krupski finite-witness
+  stratifications, and bounding-scale thinning), we analyze precisely where
+  these methods stop short. We then give self-contained statements, exact
+  definitions, and known partial or consistent results for ten surviving open
+  problems: productivity of the Lindelöf property and normality for $C_p(X)^2$
+  in the general and compact cases (TBE-OP-0076, TBE-OP-0157, TBE-OP-0112,
+  TBE-OP-0222), countable hereditary Lindelöfness and countable spread of
+  $C_p(X)^2$ (TBE-OP-11242, TBE-OP-11243), products of Fréchet–Urysohn
+  function spaces (TBE-OP-0228), countable tightness of compact subspaces of
+  $C_p(X)$ for Lindelöf $X$ (TBE-OP-0156), tightness under $t$-equivalence
+  with a compactum (TBE-OP-0225), and the compact metrizable
+  Schröder–Bernstein problem for mutual $l$-embeddings (TBE-OP-0307).
+novelty_note: >-
+  This is a curated thematic survey and open-problems article synthesizing
+  twelve published $C_p$-theory papers (TBE-J-00006, TBE-J-00015, TBE-J-00016,
+  TBE-J-00018, TBE-J-00022, TBE-J-00023, TBE-J-00024, TBE-J-00025, TBE-J-00026,
+  TBE-J-00027, TBE-J-00053, and TBE-J-00055) together with classical
+  foundational results of Arhangel'skii, Zenor, Velichko, Gerlits and Nagy,
+  Galvin and Miller, Baturov, Bouziad, Okunev, Marciszewski, Krupski,
+  Reznichenko, and Tkachuk. No new theorems are claimed; the contribution is a
+  unified structural map of the twelve proof mechanisms and a precise
+  statement of the ten surviving open problems.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00061-v1.0.0.pdf"

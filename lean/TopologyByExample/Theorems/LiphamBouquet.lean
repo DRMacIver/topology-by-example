@@ -5,7 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.General.Bundle19
+public import TopologyByExample.Theorems.HewittTPDCondensation
+public import TopologyByExample.Theorems.LeafBundle014
+public import TopologyByExample.Theorems.LeafBundle016
+public import TopologyByExample.Theorems.RadialMore
+public import TopologyByExample.Theorems.TinyBundle070
+public import TopologyByExample.Theorems.TinyBundle071
+public import TopologyByExample.Theorems.TinyBundle072
 public import TopologyByExample.Theorems.PortAdjunctionCover
 public import TopologyByExample.Theorems.UniformBridgeProfile
 public import TopologyByExample.Theorems.MediumCluster10MainClosures

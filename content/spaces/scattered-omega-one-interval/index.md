@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ScatteredOmegaOneInterval
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
+  module: TopologyByExample.Spaces.ScatteredOmegaOneInterval
 forms:
   subject: 'the scattered product of $[0, 1]$ and $\omega_1$'
 ---

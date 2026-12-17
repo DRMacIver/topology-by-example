@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.Spaces.Incidence.Periodic.System.inhabitedSum, lean_proof: "TopologyByExample.Spaces.Incidence.Periodic.System.inhabitedSum TopologyByExample.Spaces.Incidence.Periodic.spectrum"}
 lean:
   type: TopologyByExample.Spaces.Incidence.Periodic.spectrum.total
-  module: TopologyByExample.Spaces.General.Bundle04
+  module: TopologyByExample.Spaces.PeriodicSpectrum
 forms:
   subject: the Boolean incidence sum
 ---

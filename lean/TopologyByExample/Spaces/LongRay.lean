@@ -7,9 +7,10 @@ module
 
 public import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.General.Bundle02
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
-import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.OrderIntervals
+import TopologyByExample.Theorems.SparseTwin004
+import TopologyByExample.Theorems.SparseTwin083
 
 /-!
 # The long ray, the open long ray and the closed long ray

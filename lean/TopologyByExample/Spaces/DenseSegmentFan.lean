@@ -7,7 +7,10 @@ module
 
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Connectedness.Bundle03
+public import TopologyByExample.Theorems.ForcingBaseTwin092
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.TinyBundle011
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Topology.Algebra.Module.LocallyConvex

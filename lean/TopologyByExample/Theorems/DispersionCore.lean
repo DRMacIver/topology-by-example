@@ -6,8 +6,16 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.DispersionDensity
-public import TopologyByExample.Theorems.General.Bundle22
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle04
+public import TopologyByExample.Theorems.BridgeClassicalProfiles
+public import TopologyByExample.Theorems.ConvergentFreeSequence
+public import TopologyByExample.Theorems.HereditarySeparability
+public import TopologyByExample.Theorems.LeafBundle028
+public import TopologyByExample.Theorems.TinyBundle068
+public import TopologyByExample.Theorems.SparseTwin006
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle045
+public import TopologyByExample.Theorems.TinyBundle047
+public import TopologyByExample.Theorems.TinyBundle050
 
 /-!
 # The separable part of a locally connected space with a countable dispersion set

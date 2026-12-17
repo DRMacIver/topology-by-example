@@ -5,8 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Spaces.ConeLexicographicSquare
+public import TopologyByExample.Spaces.LeafBundle018
+public import TopologyByExample.Spaces.LeafBundle019
+public import TopologyByExample.Spaces.LongLexicographicOrdinals
+public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
+public import TopologyByExample.Spaces.TinyBundle009
+public import TopologyByExample.Theorems.LeafBundle021
+public import TopologyByExample.Theorems.OrdinalCardinalities
 
 /-!
 # The closed long lexicographic ray

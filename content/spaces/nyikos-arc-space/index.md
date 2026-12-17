@@ -12,7 +12,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.NyikosArcSpace required_pos_diamond
-  module: TopologyByExample.Spaces.General.Bundle21
+  module: TopologyByExample.Spaces.NyikosPart03
 forms:
   subject: the complete arc space over Nyikos’s diamond Dowker space
 references:
@@ -64,8 +64,8 @@ Under [the diamond principle](../../axioms/diamond.md), the complete arc space o
 diamond Dowker space is [Hausdorff](t2.md), [completely normal](completely-normal.md),
 [connected](connected.md), and [locally path connected](locally-path-connected.md). It is therefore
 path connected (since [connected locally path connected spaces are path connected](../../theorems/connected-locally-path-connected-implies-path-connected.md)),
-arc connected (since [Hausdorff path connected spaces are arc connected](../../theorems/hausdorff-path-connected-implies-arc-connected.md)),
-and locally arc connected (since [Hausdorff locally path connected spaces are locally arc connected](../../theorems/hausdorff-locally-path-connected-implies-locally-arc-connected.md)).
+injectively path connected (since [Hausdorff path connected spaces are injectively path connected](../../theorems/hausdorff-path-connected-implies-injectively-path-connected.md)),
+and locally injectively path connected (since [Hausdorff locally path connected spaces are locally injectively path connected](../../theorems/hausdorff-locally-path-connected-implies-locally-injectively-path-connected.md)).
 Because Nyikos’s diamond Dowker space embeds as a closed subspace, $A(X)$ is
 [not countably metacompact](countably-metacompact.md), hence neither countably paracompact (since
 [countably paracompact spaces are countably metacompact](../../theorems/countably-paracompact-implies-countably-metacompact.md))

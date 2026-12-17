@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.MetricFan"
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+  module: TopologyByExample.Spaces.SparseTwin003
 forms:
   subject: the metric fan
 ---

@@ -5,7 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Spaces.ContinuumFan
+public import TopologyByExample.Spaces.FenceFanProperties
+public import TopologyByExample.Spaces.LexicographicHilbertCube
+public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
+public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.OmegaAxes
+public import TopologyByExample.Spaces.RigidTreeProperties
+public import TopologyByExample.Spaces.SparseTwin003
+public import TopologyByExample.Spaces.SparseTwin045
 public import TopologyByExample.Theorems.CountableChainCondition
 
 /-!

@@ -7,8 +7,23 @@ module
 
 public import TopologyByExample.Spaces.PathlessStage
 public import TopologyByExample.Spaces.Circle
-public import TopologyByExample.Theorems.Polish.Bundle01
-public import TopologyByExample.Theorems.Compactness.Bundle03
+public import TopologyByExample.Theorems.MengerNotHurewicz
+public import TopologyByExample.Theorems.SparseTwin001
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin022
+public import TopologyByExample.Theorems.SparseTwin023
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.LeafBundle006
+public import TopologyByExample.Theorems.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.SparseTwin059
+public import TopologyByExample.Theorems.TinyBundle005
+public import TopologyByExample.Theorems.TinyBundle006
+public import TopologyByExample.Theorems.TinyBundle007
+public import TopologyByExample.Theorems.TinyBundle014
+public import TopologyByExample.Theorems.TinyBundle021
+public import TopologyByExample.Theorems.TreeIncidenceRealisation
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.UrysohnsLemma
 

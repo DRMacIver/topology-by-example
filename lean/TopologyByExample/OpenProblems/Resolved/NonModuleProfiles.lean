@@ -16,10 +16,10 @@ import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
 import TopologyByExample.OpenProblems.QagtPartQ1
 import TopologyByExample.OpenProblems.TkachukCpOpenProblems
-import TopologyByExample.Spaces.RealAndMetric.Bundle02
+import TopologyByExample.Spaces.SparseTwin039
 import TopologyByExample.Theorems.BiconnectedObstructions
 import TopologyByExample.Theorems.CompactHausdorffProperties
-import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+import TopologyByExample.Theorems.CpOmegaOneIsolatedTopRealcompact
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.NonModuleProfiles`
@@ -145,7 +145,7 @@ private theorem countablyCompactSpace_of_biconnected_of_limitPointCompact {X : T
         exact hpts_out j (hWmono (hidx_strict.monotone hge) hzWr)
       exact ⟨pts j, hzO, ⟨j, ⟨hjk, hjr⟩, rfl⟩, hzy⟩
     have hcl_eq : closure F = ⋃ z ∈ F, closure ({z} : Set X) := by
-      have hFeq : F = ⋃ z ∈ F, ({z} : Set X) := by ext w; simp
+      have hFeq : F = ⋃ z ∈ F, ({z} : Set X) := by ext w; simp only [biUnion_of_singleton]
       conv_lhs => rw [hFeq]
       exact hFfin.closure_biUnion (fun z ↦ ({z} : Set X))
     rw [hcl_eq] at hyF
@@ -639,7 +639,8 @@ lemma weightAtMostContinuum_cone {X : Type} [TopologicalSpace X]
         rintro _ ⟨⟨x', t'⟩, ⟨hx'B, ht'V, -⟩, rfl⟩
         exact hGH ⟨hBG hx'B, hVH ht'V⟩
   · have h1 : #(range f₁) ≤ 𝔠 := by
-      have hprod : #(ℬ × ℬI) = #ℬ * #ℬI := by simp [Cardinal.mk_prod]
+      have hprod : #(ℬ × ℬI) = #ℬ * #ℬI := by simp only [Cardinal.mk_prod, Cardinal.lift_eq_id,
+          id_eq]
       calc #(range f₁) ≤ #(ℬ × ℬI) := Cardinal.mk_range_le
         _ = #ℬ * #ℬI := hprod
         _ ≤ 𝔠 * ℵ₀ := mul_le_mul' hℬcard (Cardinal.le_aleph0_iff_set_countable.mpr hℬIcnt)
@@ -1658,10 +1659,12 @@ private lemma ccc_cone
       (fun U V h ↦ Subtype.ext (hinj U.prop V.prop (congrArg Subtype.val h)))
     exact Set.to_countable _
   have huniv : (univ : Set S) = ⋃ B₀ : ℬI, {U : S | B U = B₀} := by
-    ext U; simp
+    ext U; simp only [mem_univ, iUnion_coe_set, mem_iUnion, mem_ofPred_eq,
+        exists_eq_subtype_mk_iff, exists_eq']
   have hSsub_cnt : (univ : Set S).Countable := by
     rw [huniv]; exact countable_iUnion hScnt_B
-  have hrange : S = range (Subtype.val : S → Set (Cone X)) := by ext U; simp
+  have hrange : S = range (Subtype.val : S → Set (Cone X)) := by ext U; simp only [
+      Subtype.range_coe_subtype, ofPred_mem_eq]
   rw [hrange]
   have : Countable S := countable_univ_iff.mp hSsub_cnt
   exact countable_range _
@@ -1997,12 +2000,12 @@ private lemma t0Space_sum [T0Space X] [T0Space Y] : T0Space (X ⊕ Y) := by
       simpa using h
     | inr y =>
       have := (hab.mem_open_iff (isOpenMap_inl univ isOpen_univ)).mp ⟨x, trivial, rfl⟩
-      simp at this
+      simp only [image_univ, mem_range, reduceCtorEq, exists_false] at this
   | inr y =>
     cases b with
     | inl x =>
       have := (hab.mem_open_iff (isOpenMap_inr univ isOpen_univ)).mp ⟨y, trivial, rfl⟩
-      simp at this
+      simp only [image_univ, mem_range, reduceCtorEq, exists_false] at this
     | inr y' =>
       congr 1
       apply Inseparable.eq
@@ -2103,9 +2106,9 @@ private lemma tdSpace_sum_iff : TDSpace (X ⊕ Y) ↔ TDSpace X ∧ TDSpace Y :=
   · intro hTD
     refine ⟨⟨fun x ↦ ?_⟩, ⟨fun y ↦ ?_⟩⟩
     · have := (hTD.isLocallyClosed_singleton (Sum.inl x)).preimage continuous_inl
-      convert this using 1; ext a; simp
+      convert this using 1; ext a; simp only [mem_singleton_iff, mem_preimage, Sum.inl.injEq]
     · have := (hTD.isLocallyClosed_singleton (Sum.inr y)).preimage continuous_inr
-      convert this using 1; ext b; simp
+      convert this using 1; ext b; simp only [mem_singleton_iff, mem_preimage, Sum.inr.injEq]
   · rintro ⟨hX, hY⟩
     refine ⟨fun z ↦ ?_⟩
     cases z with
@@ -2114,7 +2117,8 @@ private lemma tdSpace_sum_iff : TDSpace (X ⊕ Y) ↔ TDSpace X ∧ TDSpace Y :=
       refine ⟨Sum.inl '' U, Sum.inl '' F, isOpenMap_inl U hUo, isClosedMap_inl (Y := Y) F hFc, ?_⟩
       ext w
       cases w with
-      | inr _ => simp
+      | inr _ => simp only [mem_singleton_iff, reduceCtorEq, mem_inter_iff, mem_image, and_false,
+          exists_false, and_self]
       | inl a =>
         have ha : a = x ↔ a ∈ U ∧ a ∈ F := by
           simpa [Set.ext_iff] using congrFun (congrArg Membership.mem hEq) a
@@ -2124,7 +2128,8 @@ private lemma tdSpace_sum_iff : TDSpace (X ⊕ Y) ↔ TDSpace X ∧ TDSpace Y :=
       refine ⟨Sum.inr '' U, Sum.inr '' F, isOpenMap_inr U hUo, isClosedMap_inr (X := X) F hFc, ?_⟩
       ext w
       cases w with
-      | inl _ => simp
+      | inl _ => simp only [mem_singleton_iff, reduceCtorEq, mem_inter_iff, mem_image, and_false,
+          exists_false, and_self]
       | inr b =>
         have hb : b = y ↔ b ∈ U ∧ b ∈ F := by
           simpa [Set.ext_iff] using congrFun (congrArg Membership.mem hEq) b
@@ -2246,7 +2251,8 @@ private lemma scottTopology_left_of_sum (hS : ScottTopologySpace (X ⊕ Y)) :
     · rintro ⟨hUsat, hUdir⟩
       have hsat : IsSaturated (Sum.inl '' U : Set (X ⊕ Y)) := by
         refine isSaturated_sum_iff.mpr ⟨by rwa [preimage_image_eq _ Sum.inl_injective], ?_⟩
-        have : (Sum.inr ⁻¹' (Sum.inl '' U : Set (X ⊕ Y))) = ∅ := by ext y; simp
+        have : (Sum.inr ⁻¹' (Sum.inl '' U : Set (X ⊕ Y))) = ∅ := by ext y; simp only [
+            preimage_inr_image_inl, mem_empty_iff_false]
         rw [this]; exact isOpen_empty.isSaturated
       refine ⟨hsat, fun D hDne hDdir s hsLUB hsW ↦ ?_⟩
       obtain ⟨s₀, hs₀U, rfl⟩ := hsW
@@ -2388,7 +2394,8 @@ private lemma wellFiltered_left_of_sum (hWF : WellFilteredSpace (X ⊕ Y)) : Wel
       refine ⟨(h𝒦cs K hK).1.image continuous_inl, ?_⟩
       refine isSaturated_sum_iff.mpr
         ⟨by rw [preimage_image_eq _ Sum.inl_injective]; exact (h𝒦cs K hK).2, ?_⟩
-      have : (Sum.inr ⁻¹' (Sum.inl '' K : Set (X ⊕ Y))) = ∅ := by ext y; simp
+      have : (Sum.inr ⁻¹' (Sum.inl '' K : Set (X ⊕ Y))) = ∅ := by ext y; simp only [
+          preimage_inr_image_inl, mem_empty_iff_false]
       rw [this]; exact isOpen_empty.isSaturated)
     (Sum.inl '' U) (isOpenMap_inl U hUo)
     (by
@@ -2473,7 +2480,8 @@ private lemma isOpen_preimage_coe {U : Set (TopExt X)} (hU : IsOpen U) :
 
 private lemma isOpen_singleton_top : IsOpen ({(top : TopExt X)} : Set (TopExt X)) :=
   Or.inr ⟨rfl, by
-    have : (coe : X → TopExt X) ⁻¹' {top} = ∅ := by ext x; simp
+    have : (coe : X → TopExt X) ⁻¹' {top} = ∅ := by ext x; simp only [mem_preimage,
+        mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
     rw [this]; exact isOpen_empty⟩
 
 private lemma isClosedEmbedding_coe : IsClosedEmbedding (coe : X → TopExt X) := by
@@ -2865,9 +2873,9 @@ private lemma coreCompact_te (hCC : CoreCompactSpace X) : CoreCompactSpace (TopE
 private lemma coherentSpace_te (hC : CoherentSpace X) : CoherentSpace (TopExt X) := by
   refine ⟨fun K₁ K₂ hc1 hs1 hc2 hs2 ↦ ?_⟩
   rcases isSaturated_te_iff.mp hs1 with rfl | ⟨_, hsat1⟩
-  · simp
+  · simp only [empty_subset, inf_of_le_left, finite_empty, Finite.isCompact]
   · rcases isSaturated_te_iff.mp hs2 with rfl | ⟨_, hsat2⟩
-    · simp
+    · simp only [empty_subset, inf_of_le_right, finite_empty, Finite.isCompact]
     · exact isCompact_te_iff.mpr (hC.isCompact_inter _ _ (isCompact_te_iff.mp hc1) hsat1
         (isCompact_te_iff.mp hc2) hsat2)
 
@@ -3193,11 +3201,11 @@ private def connectedComponentsHomeomorph {A B : Type*} [TopologicalSpace A] [To
   left_inv c := by
     obtain ⟨a, rfl⟩ := ConnectedComponents.surjective_coe c
     change ConnectedComponents.mk (h.symm (h a)) = ConnectedComponents.mk a
-    simp
+    simp only [Homeomorph.symm_apply_apply]
   right_inv c := by
     obtain ⟨b, rfl⟩ := ConnectedComponents.surjective_coe c
     change ConnectedComponents.mk (h (h.symm b)) = ConnectedComponents.mk b
-    simp
+    simp only [Homeomorph.apply_symm_apply]
   continuous_toFun := continuous_quot_lift _ (ConnectedComponents.continuous_coe.comp h.continuous)
   continuous_invFun :=
     continuous_quot_lift _ (ConnectedComponents.continuous_coe.comp h.symm.continuous)
@@ -3709,7 +3717,7 @@ def instTopBetaNatCocountableTail : TopologicalSpace BetaNatCocountableTail wher
       rw [preimage_sUnion]
       refine isOpen_biUnion fun V hVS ↦ ?_
       rcases hS V hVS with rfl | ⟨hVl, _⟩
-      · simp
+      · simp only [preimage_empty, isOpen_empty]
       · exact hVl
 
 attribute [local instance] instTopBetaNatCocountableTail
@@ -3733,7 +3741,7 @@ lemma containsBetaNat_tail : ContainsBetaNat BetaNatCocountableTail := by
     · ext p
       simp
   · rintro ⟨U, rfl | ⟨hUl, _⟩, rfl⟩
-    · simp
+    · simp only [preimage_empty, isOpen_empty]
     · exact hUl
 
 /-- `BetaNatCocountableTail` is preirreducible: any two nonempty open sets meet in `ℝ`. -/
@@ -3768,9 +3776,11 @@ lemma sequentiallyDiscrete_tail : SequentiallyDiscreteSpace BetaNatCocountableTa
       exact (countable_range _).mono hsub
     let U : Set BetaNatCocountableTail := Sum.inr '' Cᶜ
     have hUo : IsOpen U := Or.inr ⟨by
-      have : Sum.inl ⁻¹' U = ∅ := by ext p; simp [U]
+      have : Sum.inl ⁻¹' U = ∅ := by ext p; simp only [preimage_inl_image_inr, mem_empty_iff_false,
+          U]
       rw [this]; exact isOpen_empty, by
-      have : (Sum.inr ⁻¹' U)ᶜ = C := by ext s; simp [U]
+      have : (Sum.inr ⁻¹' U)ᶜ = C := by ext s; simp only [mem_compl_iff, mem_preimage, mem_image,
+          Sum.inr.injEq, exists_eq_right, not_not, U]
       rw [this]; exact hCcnt⟩
     have hrU : Sum.inr r ∈ U := ⟨r, fun h ↦ h.1 rfl, rfl⟩
     have hev : ∀ᶠ n in atTop, u n ∈ U := hux (hUo.mem_nhds hrU)
@@ -3788,11 +3798,14 @@ lemma sequentiallyDiscrete_tail : SequentiallyDiscreteSpace BetaNatCocountableTa
       exact (countable_range _).mono hsub
     let U : Set BetaNatCocountableTail := (Sum.inr '' C)ᶜ
     have hUo : IsOpen U := Or.inr ⟨by
-      have : Sum.inl ⁻¹' U = univ := by ext q; simp [U]
+      have : Sum.inl ⁻¹' U = univ := by ext q; simp only [preimage_compl, preimage_inl_image_inr,
+          compl_empty, mem_univ, U]
       rw [this]; exact isOpen_univ, by
-      have : (Sum.inr ⁻¹' U)ᶜ = C := by ext s; simp [U]
+      have : (Sum.inr ⁻¹' U)ᶜ = C := by ext s; simp only [preimage_compl, compl_compl,
+          mem_preimage, mem_image, Sum.inr.injEq, exists_eq_right, U]
       rw [this]; exact hCcnt⟩
-    have hpU : Sum.inl p ∈ U := by simp [U]
+    have hpU : Sum.inl p ∈ U := by simp only [mem_compl_iff, mem_image, reduceCtorEq, and_false,
+        exists_const, not_false_eq_true, U]
     obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp (hux (hUo.mem_nhds hpU))
     have hinl : ∀ n ≥ N, ∃ q : Ultrafilter ℕ, u n = Sum.inl q := by
       intro n hn
@@ -3805,7 +3818,7 @@ lemma sequentiallyDiscrete_tail : SequentiallyDiscreteSpace BetaNatCocountableTa
       | Sum.inr _ => p
     have hv_eq : ∀ n, u (N + n) = Sum.inl (v n) := fun n ↦ by
       obtain ⟨q, hq⟩ := hinl (N + n) (Nat.le_add_right N n)
-      simp [v, hq]
+      simp only [hq, v]
     have hvp : Tendsto v atTop (𝓝 p) := by
       rw [tendsto_nhds]
       intro W hWo hpW
@@ -3958,10 +3971,10 @@ private lemma aleph0_le_κ₁ : Cardinal.aleph0 ≤ κ₁ := aleph0_lt_κ₁.le
 private lemma aleph0_le_κ₂ : Cardinal.aleph0 ≤ κ₂ := aleph0_le_κ₁.trans κ₁_lt_κ₂.le
 
 private lemma mk_omegaOneIdx : #OmegaOneIdx = κ₁ := by
-  simp [OmegaOneIdx]
+  simp only [OmegaOneIdx, succ_aleph0, ord_aleph, mk_toType, Ordinal.card_omega]
 
 private lemma mk_omegaTwoIdx : #OmegaTwoIdx = κ₂ := by
-  simp [OmegaTwoIdx]
+  simp only [OmegaTwoIdx, mk_toType, card_ord]
 
 private lemma omegaOneIdx_nonempty : Nonempty OmegaOneIdx := by
   rw [Ordinal.nonempty_toType_iff]
@@ -3988,7 +4001,7 @@ private lemma mk_Iic_omegaOneIdx_le (α : OmegaOneIdx) :
     rwa [Ordinal.card_type] at h
   have hle0 : #(Set.Iio α) ≤ Cardinal.aleph0 := Order.le_of_lt_succ hcard
   have heq : Set.Iic α = insert α (Set.Iio α) := by
-    ext x; simp [le_iff_eq_or_lt]
+    ext x; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio]
   rw [heq]
   calc #(insert α (Set.Iio α) : Set OmegaOneIdx)
       ≤ #(Set.Iio α) + 1 := Cardinal.mk_insert_le
@@ -4006,7 +4019,7 @@ private lemma mk_Iic_omegaTwoIdx_le (β : OmegaTwoIdx) :
     rwa [Ordinal.card_type] at h
   have hle1 : #(Set.Iio β) ≤ κ₁ := Order.le_of_lt_succ hcard
   have heq : Set.Iic β = insert β (Set.Iio β) := by
-    ext x; simp [le_iff_eq_or_lt]
+    ext x; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio]
   rw [heq]
   calc #(insert β (Set.Iio β) : Set OmegaTwoIdx)
       ≤ #(Set.Iio β) + 1 := Cardinal.mk_insert_le
@@ -4104,7 +4117,7 @@ private abbrev BoundedOmegaOneUltrafilters : Type := boundedSet
 private lemma isOpen_boundedSet : IsOpen boundedSet := by
   have heq : boundedSet =
       ⋃ α : OmegaOneIdx, { u : Ultrafilter OmegaOneIdx | Set.Iic α ∈ u } := by
-    ext u; simp [boundedSet]
+    ext u; simp only [boundedSet, mem_ofPred_eq, mem_iUnion]
   rw [heq]
   exact isOpen_iUnion fun α => ultrafilter_isOpen_basic (Set.Iic α)
 

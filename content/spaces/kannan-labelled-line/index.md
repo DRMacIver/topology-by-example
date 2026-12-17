@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.KannanRamp.Space
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle02
+  module: TopologyByExample.Spaces.LeafBundle027
 forms:
   subject: the real line with Kannan–Rajagopalan–Hart labels
 ---

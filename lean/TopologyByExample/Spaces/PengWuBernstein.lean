@@ -9,8 +9,25 @@ public import Mathlib.Order.CompleteLattice.Basic
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Spaces.PengWuVec
-public import TopologyByExample.Theorems.Compactness.Bundle01
-public import TopologyByExample.Theorems.Polish.Bundle01
+public import TopologyByExample.Theorems.CrookedPlaneRefinement
+public import TopologyByExample.Theorems.EllentuckCountableMetacompactness
+public import TopologyByExample.Theorems.LeafBundle006
+public import TopologyByExample.Theorems.LindelofCharacterBound
+public import TopologyByExample.Theorems.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin011
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.LeafBundle028
+public import TopologyByExample.Theorems.MengerNotHurewicz
+public import TopologyByExample.Theorems.MillerStageCurves
+public import TopologyByExample.Theorems.SparseTwin001
+public import TopologyByExample.Theorems.SparseTwin004
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin022
+public import TopologyByExample.Theorems.SparseTwin023
 
 /-!
 # A Bernstein subspace of the meagre Peng–Wu vector space

@@ -8,7 +8,10 @@ module
 public import TopologyByExample.Spaces.ExceptionWedge
 public import TopologyByExample.Spaces.SineContinuumNetwork
 public import TopologyByExample.Theorems.LocalPathlessCompactness
-public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.LeafBundle005
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle014
 
 /-!
 # Wedges of the sine continuum network

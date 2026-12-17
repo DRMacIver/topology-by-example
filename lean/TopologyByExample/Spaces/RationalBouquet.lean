@@ -6,8 +6,22 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.Rationals
-public import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Spaces.TinyBundle004
+public import TopologyByExample.Theorems.KnasterDowkerBouquet
+public import TopologyByExample.Theorems.LeafBundle031
+public import TopologyByExample.Theorems.SparseTwin005
+public import TopologyByExample.Theorems.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.SparseTwin059
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle012
+public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import Mathlib.Order.Filter.Cocardinal
 public import Mathlib.Topology.Separation.GDelta

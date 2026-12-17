@@ -6,10 +6,30 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.DenseGraph
-public import TopologyByExample.Theorems.Connectedness.Bundle10
-public import TopologyByExample.Theorems.General.Bundle26
-public import TopologyByExample.Theorems.General.Bundle08
-public import TopologyByExample.Spaces.Polish.Bundle06
+public import TopologyByExample.Theorems.DendriteArcAttachments
+public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.TinyBundle066
+public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.FactorTransfers
+public import TopologyByExample.Theorems.BlockWords
+public import TopologyByExample.Theorems.LeafBundle015
+public import TopologyByExample.Theorems.Networks
+public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.PointAttachment
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle004
+public import TopologyByExample.Theorems.TinyBundle019
+public import TopologyByExample.Theorems.TinyBundle028
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
+public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
+public import TopologyByExample.Spaces.ParacompactCantorChains
+public import TopologyByExample.Spaces.PositiveDispersionCantor
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 
 /-!

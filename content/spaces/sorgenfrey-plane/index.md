@@ -9,7 +9,7 @@ construction:
   args: [sorgenfrey-line, sorgenfrey-line]
 lean:
   type: TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle06
+  module: TopologyByExample.Spaces.SorgenfreyPlane
 forms:
   subject: the Sorgenfrey plane
 ---

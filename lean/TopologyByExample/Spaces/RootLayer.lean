@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle03
+public import TopologyByExample.Spaces.ContactAction
+public import TopologyByExample.Spaces.LargeRigidTree
+public import TopologyByExample.Spaces.SparseTwin053
+public import TopologyByExample.Spaces.TinyBundle016
 public import TopologyByExample.Theorems.SmallClasses
 
 /-!

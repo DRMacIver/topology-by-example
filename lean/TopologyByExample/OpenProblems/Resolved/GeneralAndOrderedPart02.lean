@@ -9,9 +9,9 @@ import Mathlib.Topology.Separation.DisjointCover
 import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.OpenProblems.GeneralAndOrdered
 public import TopologyByExample.OpenProblems.Resolved.GeneralAndOrdered
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
-import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
-import TopologyByExample.Theorems.Consolidated.GeneralPart05
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer016
+import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer013
+import TopologyByExample.Theorems.Consolidated.GeneralLayer014
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.GeneralAndOrderedPart02`

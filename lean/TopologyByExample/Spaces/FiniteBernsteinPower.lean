@@ -6,8 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FinitePointedPower
-public import TopologyByExample.Spaces.Polish.Bundle06
-public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SparseTwin001
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.SetTheory.Cardinal.Finsupp
 public import Mathlib.Algebra.Group.TransferInstance

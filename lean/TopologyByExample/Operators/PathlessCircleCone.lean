@@ -6,14 +6,40 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.PathlessConstruction
-public import TopologyByExample.Theorems.Connectedness.Bundle01
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
-public import TopologyByExample.Theorems.General.Bundle08
-public import TopologyByExample.Theorems.General.Bundle26
+public import TopologyByExample.Theorems.CorkscrewDispersionTree
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin038
+public import TopologyByExample.Theorems.TinyBundle001
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle013
+public import TopologyByExample.Theorems.TinyBundle014
+public import TopologyByExample.Theorems.TinyBundle029
+public import TopologyByExample.Theorems.TreeIncidenceRealisation
+public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
+public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+public import TopologyByExample.Theorems.BlockWords
+public import TopologyByExample.Theorems.LeafBundle016
+public import TopologyByExample.Theorems.Networks
+public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.PointAttachment
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle004
+public import TopologyByExample.Theorems.TinyBundle019
+public import TopologyByExample.Theorems.TinyBundle028
+public import TopologyByExample.Theorems.TinyBundle036
+public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 public import TopologyByExample.Theorems.SequentialProduct
 public import TopologyByExample.Operators.SeparableProduct
-public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SparseTwin001
+public import TopologyByExample.Operators.SparseTwin002
 
 /-!
 # Cone over the pathless circle limit

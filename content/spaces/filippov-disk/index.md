@@ -15,7 +15,7 @@ conditions:
   lean_proof: TopologyByExample.FilippovDisk.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.FilippovDisk required_pos_ch
-  module: TopologyByExample.Spaces.General.Bundle21
+  module: TopologyByExample.Spaces.FilippovDisk
 forms:
   subject: Filippov’s blown-up disk
 references:
@@ -64,10 +64,10 @@ Because it is compact, it is paracompact (by
 [compact spaces are paracompact](../../theorems/compact-implies-paracompact.md)). Because it is
 connected, Hausdorff, and locally path connected, it is path connected (by
 [connected locally path connected spaces are path connected](../../theorems/connected-locally-path-connected-implies-path-connected.md)),
-arc connected (by
-[Hausdorff path connected spaces are arc connected](../../theorems/hausdorff-path-connected-implies-arc-connected.md)),
-and locally arc connected (by
-[Hausdorff locally path connected spaces are locally arc connected](../../theorems/hausdorff-locally-path-connected-implies-locally-arc-connected.md)).
+injectively path connected (by
+[Hausdorff path connected spaces are injectively path connected](../../theorems/hausdorff-path-connected-implies-injectively-path-connected.md)),
+and locally injectively path connected (by
+[Hausdorff locally path connected spaces are locally injectively path connected](../../theorems/hausdorff-locally-path-connected-implies-locally-injectively-path-connected.md)).
 Being perfectly normal, it is countably paracompact (by
 [perfectly normal spaces are countably paracompact](../../theorems/perfectly-normal-implies-countably-paracompact.md))
 and hence countably metacompact (by

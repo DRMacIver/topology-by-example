@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SierpinskiPower.Space
-  module: TopologyByExample.Theorems.DomainTheory.Bundle06
+  module: TopologyByExample.Theorems.ScottPairs
 forms:
   subject: the continuum power of the Sierpiński space
 ---

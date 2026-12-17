@@ -5,7 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.General.Bundle12
+public import TopologyByExample.Theorems.ArcLikeStages
+public import TopologyByExample.Theorems.LeafBundle033
+public import TopologyByExample.Theorems.SparseTwin017
+public import TopologyByExample.Theorems.TinyBundle012
+public import TopologyByExample.Theorems.TinyBundle043
+public import TopologyByExample.Theorems.TinyBundle045
+public import TopologyByExample.Theorems.TinyBundle047
 public import TopologyByExample.Theorems.GridProperties
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Topology.UnitInterval

@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.VaughanSpace.pt ⊥ 0⟩"}
 lean:
   type: TopologyByExample.VaughanSpace
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle03
+  module: TopologyByExample.Spaces.VaughanSpace
 references:
   - {source: vaughan-1979, locator: "p. 339", note: "the space's properties, and earlier examples under additional axioms"}
   - {source: vaughan-1979, locator: "pp. 340–341", note: "the construction by recursion on the countable ordinals, which the definition here follows, making the choice of a clopen partition at each limit explicit"}

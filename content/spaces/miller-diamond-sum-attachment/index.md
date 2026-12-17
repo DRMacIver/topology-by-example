@@ -14,7 +14,7 @@ conditions:
     lean_proof: TopologyByExample.S2MillerRefinements.MillerDiamondSum.nontrivial required_pos_diamond
 lean:
   type: TopologyByExample.S2MillerRefinements.MillerDiamondSum required_pos_diamond
-  module: TopologyByExample.Spaces.General.Bundle28
+  module: TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
 forms:
   subject: the Miller attachment of the diamond scattered sum
 references:

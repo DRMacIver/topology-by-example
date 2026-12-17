@@ -13,7 +13,7 @@ public import Mathlib.Topology.ShrinkingLemma
 public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.OpenProblems.Opit2Ch18To37
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer015
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0172
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0250
 public import TopologyByExample.OpenProblems.Resolved.Helpers.UniformlyPathConnected
@@ -23,7 +23,7 @@ public import TopologyByExample.Theorems.Consolidated.TbeOp0172
 public import TopologyByExample.Theorems.Consolidated.TbeOp0932
 import TopologyByExample.Theorems.Consolidated.TbeOp2900
 public import TopologyByExample.Theorems.Consolidated.UniformlyPathConnected
-public import TopologyByExample.Theorems.Connectedness.Bundle05
+public import TopologyByExample.Theorems.TinyBundle043
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37Part02`

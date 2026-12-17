@@ -15,7 +15,7 @@ cross_ids:
   pi-base: S000016
 construction: base
 lean:
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle05
+  module: TopologyByExample.Spaces.CofiniteReal
 references:
   - {source: steen-seebach-2e, locator: "Example 19", note: "as the finite complement topology on an uncountable set"}
 forms:
@@ -34,11 +34,11 @@ endpoints of an injection of $[0, 1]$ into $U$, and such a map is continuous, si
 [every injective map from a T₁ space into the space is continuous](../../families/cofinite-topology/results/injective-maps-continuous.md).
 So [every nonempty open set is path connected](../../families/cofinite-topology/results/open-sets-path-connected.md),
 and the space is
-[arc connected](../../families/cofinite-topology/values/arc-connected.md) and
-[locally arc connected](../../families/cofinite-topology/values/locally-arc-connected.md).
+[injectively path connected](../../families/cofinite-topology/values/injectively-path-connected.md) and
+[locally injectively path connected](../../families/cofinite-topology/values/locally-injectively-path-connected.md).
 It is [compact](../../families/cofinite-topology/values/compact.md) and
 [T₁](../../families/cofinite-topology/values/t1.md) but
 [not Hausdorff](../../families/cofinite-topology/values/not-hausdorff.md), and, $X$ being
 uncountable, [not first countable](../../families/cofinite-topology/values/not-first-countable.md).
-So a compact, arc connected, locally arc connected T₁ space need be neither
+So a compact, injectively path connected, locally injectively path connected T₁ space need be neither
 Hausdorff nor first countable.

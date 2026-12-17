@@ -5,7 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PiBase.Bundle02
+public import TopologyByExample.Theorems.LeafBundle022
+public import TopologyByExample.Theorems.LeafBundle023
+public import TopologyByExample.Theorems.LeafBundle024
+public import TopologyByExample.Theorems.LeafBundle025
+public import TopologyByExample.Theorems.LeafBundle026
+public import TopologyByExample.Theorems.LeafBundle027
 public import TopologyByExample.Theorems.Disconnectedness
 
 /-!

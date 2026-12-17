@@ -5,11 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.RealAndMetric.Bundle07
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
-public import TopologyByExample.Theorems.DomainTheory.Bundle05
-public import TopologyByExample.Theorems.General.Bundle13
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Spaces.DiagonalSequenceLine
+public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
+public import TopologyByExample.Theorems.DomainTheorySeedValues
+public import TopologyByExample.Theorems.SizeTwoGapResolutions
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Attaching an ultrafilter along a subset of a totally disconnected space

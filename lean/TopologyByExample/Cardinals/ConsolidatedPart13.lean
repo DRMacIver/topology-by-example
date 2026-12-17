@@ -5,17 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Cardinals.ClassicSixWitnesses
-public import TopologyByExample.Cardinals.ConsolidatedPart01
-public import TopologyByExample.Cardinals.ConsolidatedPart08
-public import TopologyByExample.Cardinals.ConsolidatedPart09
-public import TopologyByExample.Cardinals.ConsolidatedPart10
-import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.ConsolidatedPart09
-public import TopologyByExample.Forcing.ConsolidatedPart10
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
-public import TopologyByExample.Spaces.CWComplexes.Bundle08
+public import TopologyByExample.Cardinals.LargePowerPeak
+public import TopologyByExample.Cardinals.LargePowerPeakApex
+public import TopologyByExample.Cardinals.LargePowerPeakCone
+public import TopologyByExample.Cardinals.SparseTwin004
+public import TopologyByExample.Cardinals.LargePowerPlateauRecipes
+public import TopologyByExample.Cardinals.SpectrumRelative
+public import TopologyByExample.Cardinals.StandardOrdinals
+public import TopologyByExample.Forcing.Layer039
+public import TopologyByExample.Spaces.CohenModifiedPlank
+public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
 
 /-!
 # `TopologyByExample.Cardinals.ConsolidatedPart13`
@@ -434,13 +433,257 @@ theorem gapRanks_length : gapRanks.length = 1012 := by
     condWitnessRanks_length, gapSums_length, hc, branchGaps_length, successorGaps_length,
     topGaps_length, he]
 
+/-- Fuel-free structural merge helper (pure `List.rec`, no well-founded recursion). -/
+private def fastMergeGo (x : Nat) (xs : List Nat) (cont : List Nat → List Nat) :
+    List Nat → List Nat
+  | [] => x :: xs
+  | y :: ys => if Nat.ble x y then x :: cont (y :: ys) else y :: fastMergeGo x xs cont ys
+
+/-- Fuel-free structural merge of two lists of natural numbers. -/
+private def fastMerge : List Nat → List Nat → List Nat
+  | [], ys => ys
+  | x :: xs, ys => fastMergeGo x xs (fastMerge xs) ys
+
+private theorem fastMergeGo_perm (x : Nat) (xs : List Nat) (cont : List Nat → List Nat)
+    (hcont : ∀ ys, (cont ys).Perm (xs ++ ys)) :
+    ∀ ys, (fastMergeGo x xs cont ys).Perm (x :: xs ++ ys)
+  | [] => by simp [fastMergeGo]
+  | y :: ys => by
+    unfold fastMergeGo
+    split
+    · exact (hcont (y :: ys)).cons x
+    · exact List.perm_cons_append_cons y (fastMergeGo_perm x xs cont hcont ys)
+
+private theorem fastMerge_perm : ∀ (xs ys : List Nat), (fastMerge xs ys).Perm (xs ++ ys)
+  | [], _ => List.Perm.refl _
+  | x :: xs, ys => fastMergeGo_perm x xs (fastMerge xs) (fastMerge_perm xs) ys
+
+/-- Fast strict-ascending check using primitive kernel `Nat.blt`. -/
+private def isStrictlySortedNat : List Nat → Bool
+  | [] => true
+  | [_] => true
+  | a :: b :: l => Nat.blt a b && isStrictlySortedNat (b :: l)
+
+private theorem isStrictlySortedNat_eq : ∀ l : List Nat,
+    isStrictlySortedNat l = isStrictlySorted l
+  | [] => rfl
+  | [_] => rfl
+  | a :: b :: l => by
+    simp only [isStrictlySortedNat, isStrictlySorted, isStrictlySortedNat_eq (b :: l)]
+
+/-- Balanced merge of a list of lists, reducing pass depth to `⌈log₂ k⌉`. -/
+private def mergePairs : List (List Nat) → List (List Nat)
+  | [] => []
+  | [xs] => [xs]
+  | xs :: ys :: rest => fastMerge xs ys :: mergePairs rest
+
+private theorem mergePairs_perm : ∀ xss : List (List Nat),
+    (mergePairs xss).flatten.Perm xss.flatten
+  | [] => List.Perm.refl _
+  | [xs] => List.Perm.refl _
+  | xs :: ys :: rest => by
+    simp only [mergePairs, List.flatten_cons]
+    rw [← List.append_assoc]
+    exact (fastMerge_perm xs ys).append (mergePairs_perm rest)
+
+private def mergeBalanced : Nat → List (List Nat) → List Nat
+  | _, [] => []
+  | _, [xs] => xs
+  | 0, xss => xss.flatten
+  | n + 1, xss => mergeBalanced n (mergePairs xss)
+
+private theorem mergeBalanced_perm : ∀ (n : Nat) (xss : List (List Nat)),
+    (mergeBalanced n xss).Perm xss.flatten
+  | _, [] => by simp [mergeBalanced]
+  | _, [xs] => by simp [mergeBalanced]
+  | 0, xss => by
+    cases xss with
+    | nil => simp [mergeBalanced]
+    | cons a t =>
+      cases t with
+      | nil => simp [mergeBalanced]
+      | cons b rest => exact List.Perm.refl _
+  | n + 1, xss => by
+    cases xss with
+    | nil => simp [mergeBalanced]
+    | cons a t =>
+      cases t with
+      | nil => simp [mergeBalanced]
+      | cons b rest =>
+        exact (mergeBalanced_perm n (mergePairs (a :: b :: rest))).trans
+          (mergePairs_perm (a :: b :: rest))
+
+/-- Balanced bottom-up `O(n log n)` merge-sort of a list of `Nat`s (handles up to `2^11 = 2048`). -/
+private def sortNatList (xs : List Nat) : List Nat :=
+  mergeBalanced 11 (xs.map fun x ↦ [x])
+
+private theorem sortNatList_perm (xs : List Nat) : (sortNatList xs).Perm xs := by
+  have hflat : (xs.map fun x ↦ [x]).flatten = xs := by
+    induction xs with
+    | nil => rfl
+    | cons a l ih => simp [ih]
+  exact (mergeBalanced_perm 11 (xs.map fun x ↦ [x])).trans (by rw [hflat])
+
+private def violatesSchFast (r : Rank8) : Bool :=
+  Nat.beq r.chi r.a0 && Nat.blt r.cont r.d && Nat.blt (r.d + 1) r.card
+
+private theorem violatesSchFast_eq (r : Rank8) : violatesSchFast r = r.violatesSch := by
+  apply Bool.eq_iff_iff.mpr
+  simp [violatesSchFast, Rank8.violatesSch, Nat.blt_eq, and_assoc]
+
+/-- Extract `Rank8.key` and verify `!violatesSchFast` in a single kernel pass. -/
+private def keysIfNoSch : List Rank8 → Option (List Nat)
+  | [] => some []
+  | r :: rs =>
+    if violatesSchFast r then none
+    else match keysIfNoSch rs with
+      | none => none
+      | some ks => some (r.key :: ks)
+
+private theorem keysIfNoSch_eq_some : ∀ (rs : List Rank8) (ks : List Nat),
+    keysIfNoSch rs = some ks →
+      ks = rs.map Rank8.key ∧ (rs.all fun r ↦ !violatesSchFast r) = true
+  | [], _, h => by
+    simp only [keysIfNoSch, Option.some.injEq] at h
+    exact ⟨h.symm, rfl⟩
+  | r :: rs, ks, h => by
+    simp only [keysIfNoSch] at h
+    cases hv : violatesSchFast r with
+    | true => simp [hv] at h
+    | false =>
+      simp only [hv, Bool.false_eq_true, ↓reduceIte] at h
+      cases hrec : keysIfNoSch rs with
+      | none => simp [hrec] at h
+      | some ks' =>
+        simp only [hrec, Option.some.injEq] at h
+        obtain ⟨hm, ha⟩ := keysIfNoSch_eq_some rs ks' hrec
+        exact ⟨by simp [← h, hm], by simp [hv, ha]⟩
+
+private def collectKeysIfNoSch : List (Bool × List Rank8) → Option (List (List Nat))
+  | [] => some []
+  | (doSort, rs) :: rest =>
+    match keysIfNoSch rs with
+    | none => none
+    | some ks =>
+      match collectKeysIfNoSch rest with
+      | none => none
+      | some kss => some ((if doSort then sortNatList ks else ks) :: kss)
+
+private theorem collectKeysIfNoSch_eq_some : ∀ (xss : List (Bool × List Rank8))
+    (kss : List (List Nat)),
+    collectKeysIfNoSch xss = some kss →
+      kss.flatten.Perm ((xss.map Prod.snd).map (List.map Rank8.key)).flatten ∧
+        ((xss.map Prod.snd).flatten.all fun r ↦ !violatesSchFast r) = true
+  | [], _, h => by
+    simp only [collectKeysIfNoSch, Option.some.injEq] at h
+    exact ⟨by simp [← h], rfl⟩
+  | (doSort, rs) :: rest, kss, h => by
+    simp only [collectKeysIfNoSch] at h
+    cases hk : keysIfNoSch rs with
+    | none => simp [hk] at h
+    | some ks =>
+      simp only [hk] at h
+      cases hr : collectKeysIfNoSch rest with
+      | none => simp [hr] at h
+      | some kss' =>
+        simp only [hr, Option.some.injEq] at h
+        obtain ⟨hm, ha⟩ := keysIfNoSch_eq_some rs ks hk
+        obtain ⟨hperm, hall⟩ := collectKeysIfNoSch_eq_some rest kss' hr
+        have hhead : (if doSort then sortNatList ks else ks).Perm (rs.map Rank8.key) := by
+          cases doSort
+          · simp [hm]
+          · simpa [hm] using sortNatList_perm ks
+        refine ⟨?_, ?_⟩
+        · simp only [← h, List.flatten_cons, List.map_cons]
+          exact hhead.append hperm
+        · simp only [List.map_cons, List.flatten_cons, List.all_append, Bool.and_eq_true]
+          exact ⟨ha, hall⟩
+
+private def checkAllKeysAndSch (xss : List (Bool × List Rank8)) : Bool :=
+  match collectKeysIfNoSch xss with
+  | none => false
+  | some kss => isStrictlySortedNat (mergeBalanced 5 kss)
+
+private theorem checkAllKeysAndSch_sound (xss : List (Bool × List Rank8))
+    (h : checkAllKeysAndSch xss = true) :
+    ((xss.map Prod.snd).map (List.map Rank8.key)).flatten.Nodup ∧
+      ((xss.map Prod.snd).flatten.all fun r ↦ !violatesSchFast r) = true := by
+  unfold checkAllKeysAndSch at h
+  cases hc : collectKeysIfNoSch xss with
+  | none => simp [hc] at h
+  | some kss =>
+    simp only [hc] at h
+    obtain ⟨hperm, hall⟩ := collectKeysIfNoSch_eq_some xss kss hc
+    refine ⟨?_, hall⟩
+    apply hperm.nodup_iff.mp
+    apply (mergeBalanced_perm 5 kss).nodup
+    apply nodup_of_isStrictlySorted
+    rw [← isStrictlySortedNat_eq]
+    exact h
+
+/-- Single kernel verification that all 19 witness lists have pairwise distinct keys
+and satisfy the countable power test. -/
+private theorem all19_keys_nodup_and_sch :
+    ([zfcWitnessRanks, Coverage.newRanks, peakChRanks, plateauChRanks, largePowerRanks,
+      peakGapRanks, plateauGapRanks, mixedPowerRanks, condWitnessRanks, gapSums,
+      RankedCube.gaps, branchGaps, successorGaps, topGaps, IndependentCube.gaps,
+      [Coverage.smallDegree], peakApexRanks, peakConeRanks, Coverage.singularGaps].map
+        (List.map Rank8.key)).flatten.Nodup ∧
+    ([zfcWitnessRanks, Coverage.newRanks, peakChRanks, plateauChRanks, largePowerRanks,
+      peakGapRanks, plateauGapRanks, mixedPowerRanks, condWitnessRanks, gapSums,
+      RankedCube.gaps, branchGaps, successorGaps, topGaps, IndependentCube.gaps,
+      [Coverage.smallDegree], peakApexRanks, peakConeRanks, Coverage.singularGaps].flatten.all
+        fun r ↦ !violatesSchFast r) = true := by
+  have h : checkAllKeysAndSch [
+      (false, zfcWitnessRanks), (true, Coverage.newRanks),
+      (false, peakChRanks), (false, plateauChRanks), (false, largePowerRanks),
+      (false, peakGapRanks), (false, plateauGapRanks), (false, mixedPowerRanks),
+      (false, condWitnessRanks), (false, gapSums), (false, RankedCube.gaps),
+      (false, branchGaps), (false, successorGaps), (false, topGaps),
+      (false, IndependentCube.gaps), (false, [Coverage.smallDegree]),
+      (true, peakApexRanks), (true, peakConeRanks), (true, Coverage.singularGaps)] = true := by
+    decide +kernel
+  simpa only [List.map_cons, List.map_nil] using checkAllKeysAndSch_sound _ h
+
+private theorem all19_keys_nodup :
+    ([zfcWitnessRanks, Coverage.newRanks, peakChRanks, plateauChRanks, largePowerRanks,
+      peakGapRanks, plateauGapRanks, mixedPowerRanks, condWitnessRanks, gapSums,
+      RankedCube.gaps, branchGaps, successorGaps, topGaps, IndependentCube.gaps,
+      [Coverage.smallDegree], peakApexRanks, peakConeRanks, Coverage.singularGaps].map
+        (List.map Rank8.key)).flatten.Nodup :=
+  all19_keys_nodup_and_sch.1
+
+private theorem all19_no_sch :
+    ([zfcWitnessRanks, Coverage.newRanks, peakChRanks, plateauChRanks, largePowerRanks,
+      peakGapRanks, plateauGapRanks, mixedPowerRanks, condWitnessRanks, gapSums,
+      RankedCube.gaps, branchGaps, successorGaps, topGaps, IndependentCube.gaps,
+      [Coverage.smallDegree], peakApexRanks, peakConeRanks, Coverage.singularGaps].flatten.all
+        fun r ↦ !violatesSchFast r) = true :=
+  all19_keys_nodup_and_sch.2
+
+private theorem all19_nodup :
+    [zfcWitnessRanks, Coverage.newRanks, peakChRanks, plateauChRanks, largePowerRanks,
+      peakGapRanks, plateauGapRanks, mixedPowerRanks, condWitnessRanks, gapSums,
+      RankedCube.gaps, branchGaps, successorGaps, topGaps, IndependentCube.gaps,
+      [Coverage.smallDegree], peakApexRanks, peakConeRanks,
+      Coverage.singularGaps].flatten.Nodup := by
+  apply List.Nodup.of_map Rank8.key
+  rw [List.map_flatten]
+  exact all19_keys_nodup
+
 /-- The additional profiles with two gaps are distinct from all the earlier ones. -/
 theorem mixed_append_gapRanks_nodup : (mixedPowerRanks ++ gapRanks).Nodup := by
-  apply List.Nodup.of_map Rank8.key
-  rw [gapRanks, ← List.flatten_cons, List.map_flatten]
-  apply (mergeLists_perm 1219 _).nodup
-  apply nodup_of_isStrictlySorted
-  decide +kernel
+  have h := all19_nodup
+  have hsplit : [zfcWitnessRanks, Coverage.newRanks, peakChRanks, plateauChRanks, largePowerRanks,
+      peakGapRanks, plateauGapRanks, mixedPowerRanks, condWitnessRanks, gapSums,
+      RankedCube.gaps, branchGaps, successorGaps, topGaps, IndependentCube.gaps,
+      [Coverage.smallDegree], peakApexRanks, peakConeRanks, Coverage.singularGaps].flatten =
+      (zfcWitnessRanks ++ Coverage.newRanks ++ peakChRanks ++ plateauChRanks ++ largePowerRanks ++
+        peakGapRanks ++ plateauGapRanks) ++ ((mixedPowerRanks ++ gapRanks) ++
+        ([Coverage.smallDegree] ++ peakApexRanks ++ peakConeRanks ++ Coverage.singularGaps)) := by
+    simp only [gapRanks, List.flatten_cons, List.flatten_nil, List.append_nil, List.append_assoc]
+  rw [hsplit] at h
+  exact h.of_append_right.of_append_left
 
 /-- Every profile occurs just once in the combined list. -/
 theorem gapRanks_nodup : gapRanks.Nodup :=
@@ -771,48 +1014,21 @@ def plateauRankSplit {r : Rank8} (hr : r ∈ additional) :
     have hf := (List.mem_append.mp hr).elim peakRanks_not_gch plateauRanks_not_gch
     exact nonGchProfile_not_realised_of_gch h hf X he
 
-private theorem no_middle_nodup :
-    (peakChRanks ++ (plateauChRanks ++ largePowerRanks)).Nodup := by
-  apply List.Nodup.of_map Rank8.key
-  rw [show peakChRanks ++ (plateauChRanks ++ largePowerRanks) =
-    [peakChRanks, plateauChRanks, largePowerRanks].flatten by simp, List.map_flatten]
-  apply (mergeLists_perm 345 _).nodup
-  apply nodup_of_isStrictlySorted
-  decide +kernel
-
-set_option maxHeartbeats 1600000 in
--- The kernel merges and compares 2111 keys across ten sorted lists.
-private theorem with_middle_nodup :
-    (peakGapRanks ++ (plateauGapRanks ++ (mixedPowerRanks ++ gapRanks))).Nodup := by
-  apply List.Nodup.of_map Rank8.key
-  rw [gapRanks, ← List.flatten_cons, ← List.flatten_cons, ← List.flatten_cons, List.map_flatten]
-  apply (mergeLists_perm 2111 _).nodup
-  apply nodup_of_isStrictlySorted
-  decide +kernel
-
 /-- All orders witnessed under the common hypothesis. -/
 def plateauList := (zfc ++ (peakChRanks ++ (plateauChRanks ++ largePowerRanks))) ++
   (peakGapRanks ++ (plateauGapRanks ++ (mixedPowerRanks ++ gapRanks)))
 
 theorem plateauList_nodup : plateauList.Nodup := by
-  have hn :
-      (zfc ++ (peakChRanks ++ (plateauChRanks ++ largePowerRanks))).Nodup := by
-    refine List.nodup_append.mpr ⟨zfc_nodup, no_middle_nodup, ?_⟩
-    rintro r hz _ hr rfl
-    have hf := (List.mem_append.mp hr).elim (fun h ↦ (peakChRanks_rules h).2) (fun h ↦
-      (List.mem_append.mp h).elim (fun h ↦ (plateauChRanks_rules h).2)
-        (fun h ↦ (largePowerRanks_rules h).2))
-    exact Bool.noConfusion ((zfc_isGchRule hz).symm.trans hf)
-  refine List.nodup_append.mpr ⟨hn, with_middle_nodup, ?_⟩
-  rintro r ha _ hb rfl
-  have ht := (List.mem_append.mp ha).elim zfc_isChRule (fun h ↦
-    (List.mem_append.mp h).elim (fun h ↦ (peakChRanks_rules h).1) (fun h ↦
-      (List.mem_append.mp h).elim (fun h ↦ (plateauChRanks_rules h).1)
-        (fun h ↦ (largePowerRanks_rules h).1)))
-  have hf := (List.mem_append.mp hb).elim peakGapRanks_not_ch (fun h ↦
-    (List.mem_append.mp h).elim plateauGapRanks_not_ch (fun h ↦
-      (List.mem_append.mp h).elim mixedPowerRanks_not_ch gapRanks_not_ch))
-  exact Bool.noConfusion (ht.symm.trans hf)
+  have h := all19_nodup
+  have hsplit : [zfcWitnessRanks, newRanks, peakChRanks, plateauChRanks, largePowerRanks,
+      peakGapRanks, plateauGapRanks, mixedPowerRanks, condWitnessRanks, gapSums,
+      RankedCube.gaps, branchGaps, successorGaps, topGaps, IndependentCube.gaps,
+      [smallDegree], peakApexRanks, peakConeRanks, singularGaps].flatten =
+      plateauList ++ ([smallDegree] ++ peakApexRanks ++ peakConeRanks ++ singularGaps) := by
+    simp only [plateauList, zfc, gapRanks, List.flatten_cons, List.flatten_nil,
+      List.append_nil, List.cons_append, List.nil_append, List.append_assoc]
+  rw [hsplit] at h
+  exact h.of_append_left
 
 theorem plateauList_length : plateauList.length = 2759 := by
   simp only [plateauList, List.length_append, zfc_length, peakChRanks_length,
@@ -860,7 +1076,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 open Cardinal
 open scoped Ordinal
@@ -878,25 +1094,29 @@ theorem spectrum_length : spectrum.length = 2822 := by
     List.length_append, List.length_append, peakApexRanks_length, peakConeRanks_length,
     singularGaps_length]
 
-set_option maxHeartbeats 3200000 in
--- Compare the 2759 earlier keys against the 63 new keys in the kernel.
-private theorem disjoint_check :
-    (plateauList.all fun r ↦ !((smallDegree :: further).map Rank8.key).contains r.key) = true := by
-  decide +kernel
+private theorem spectrum_keys_nodup : (spectrum.map Rank8.key).Nodup := by
+  have hflat : spectrum = [zfcWitnessRanks, newRanks, peakChRanks, plateauChRanks,
+      largePowerRanks, peakGapRanks, plateauGapRanks, mixedPowerRanks, condWitnessRanks, gapSums,
+      RankedCube.gaps, branchGaps, successorGaps, topGaps, IndependentCube.gaps,
+      [smallDegree], peakApexRanks, peakConeRanks, singularGaps].flatten := by
+    simp only [spectrum, plateauList, zfc, further, gapRanks, List.flatten_cons, List.flatten_nil,
+      List.append_nil, List.cons_append, List.nil_append, List.append_assoc]
+  rw [hflat, List.map_flatten]
+  exact all19_keys_nodup
 
-theorem spectrum_nodup : spectrum.Nodup := by
-  have ht : ((smallDegree :: further).map Rank8.key).Nodup := by decide +kernel
-  refine List.nodup_append.mpr ⟨plateauList_nodup, List.Nodup.of_map _ ht, ?_⟩
-  rintro x hx _ hy rfl
-  have hn := List.all_eq_true.mp disjoint_check x hx
-  have hmem : ((smallDegree :: further).map Rank8.key).contains x.key = true :=
-    List.contains_iff_mem.mpr (List.mem_map_of_mem (f := Rank8.key) hy)
-  rw [hmem] at hn
-  contradiction
+theorem spectrum_nodup : spectrum.Nodup :=
+  List.Nodup.of_map Rank8.key spectrum_keys_nodup
 
-set_option maxHeartbeats 1600000 in
--- Evaluate the countable power test on all 2822 keys.
-theorem spectrum_test : (spectrum.all fun r ↦ !r.violatesSch) = true := by decide +kernel
+-- Derive the countable power test on all 2822 keys directly from `all19_no_sch`.
+theorem spectrum_test : (spectrum.all fun r ↦ !r.violatesSch) = true := by
+  have hflat : spectrum = [zfcWitnessRanks, newRanks, peakChRanks, plateauChRanks,
+      largePowerRanks, peakGapRanks, plateauGapRanks, mixedPowerRanks, condWitnessRanks, gapSums,
+      RankedCube.gaps, branchGaps, successorGaps, topGaps, IndependentCube.gaps,
+      [smallDegree], peakApexRanks, peakConeRanks, singularGaps].flatten := by
+    simp only [spectrum, plateauList, zfc, further, gapRanks, List.flatten_cons, List.flatten_nil,
+      List.append_nil, List.cons_append, List.nil_append, List.append_assoc]
+  rw [hflat]
+  simpa only [violatesSchFast_eq] using all19_no_sch
 
 assert_standard_axioms spectrum_nodup
 assert_standard_axioms spectrum_test

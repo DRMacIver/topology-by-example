@@ -13,7 +13,7 @@ cross_ids:
   pi-base: S000022
 construction: base
 lean:
-  module: TopologyByExample.Theorems.SetTheoretic.Bundle02
+  module: TopologyByExample.Theorems.SparseTwin046
 forms:
   subject: the fortissimo space on an uncountable set
 ---

@@ -6,7 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.NetworkWedge
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
+public import TopologyByExample.Spaces.FenceFanProperties
+public import TopologyByExample.Spaces.LexicographicHilbertCube
+public import TopologyByExample.Spaces.OmegaAxes
+public import TopologyByExample.Spaces.RigidTreeProperties
+public import TopologyByExample.Spaces.SparseTwin003
 public import Mathlib.Topology.Order.T5
 
 /-!

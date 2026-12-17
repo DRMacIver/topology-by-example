@@ -13,7 +13,7 @@ conditions:
     lean: TopologyByExample.AlexandroffDuplicateCantor.nontrivial
 lean:
   type: TopologyByExample.AlexandroffDuplicateCantor.Space
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle07
+  module: TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 forms:
   subject: the Alexandroff duplicate of the Cantor set
 ---

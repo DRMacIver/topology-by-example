@@ -5,48 +5,25 @@ Authors: Lucas Wiman
 -/
 module
 
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Topology.Algebra.Monoid
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.LocallyConstant.Algebra
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.ProjIcc
-public import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.General.Bundle17
-public import TopologyByExample.Spaces.RealAndMetric.Bundle05
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle07
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle01
-import all TopologyByExample.Spaces.GroupsAndActions.Bundle01
-public import TopologyByExample.Spaces.General.Bundle13
+public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
+public import TopologyByExample.Spaces.SparseTwin025
+import all TopologyByExample.Spaces.SparseTwin025
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle04
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.General.Bundle26
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle06
-public import TopologyByExample.Spaces.Polish.Bundle08
-public import TopologyByExample.Spaces.DomainTheory.Bundle01
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.SetTheoretic.Bundle02
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle05
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle03
-public import TopologyByExample.Theorems.General.Bundle23
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.Polish.Bundle08
-public import TopologyByExample.Theorems.Polish.Bundle13
-public import TopologyByExample.Theorems.Polish.Bundle04
-public import TopologyByExample.Theorems.Polish.Bundle14
-public import TopologyByExample.Theorems.Polish.Bundle05
-public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
-public import TopologyByExample.Theorems.General.Bundle04
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.RigidCompactCombAttachment
+public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
+public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.PolishSpacesAtlasBase
+public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesGlue
+public import TopologyByExample.Theorems.PolishSpacesKeller
+public import TopologyByExample.Theorems.PolishSpacesOperators2
+public import TopologyByExample.Theorems.SparseTwin091
+public import TopologyByExample.Theorems.TinyBundle017
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep29`

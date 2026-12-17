@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LexicographicHilbertCube
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+  module: TopologyByExample.Spaces.LexicographicHilbertCube
 forms:
   subject: the lexicographically ordered Hilbert cube
 references:

@@ -5,30 +5,14 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-public import Mathlib.Algebra.Order.Floor.Ring
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Int.Interval
 public import Mathlib.Data.List.GetD
 public import Mathlib.Data.Nat.ChineseRemainder
 public import Mathlib.Data.Nat.Nth
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Data.Nat.Prime.Basic
-public import Mathlib.Data.Nat.Prime.Infinite
 public import Mathlib.Data.Rat.Denumerable
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-public import Mathlib.Order.Filter.AtTopBot.Basic
-public import Mathlib.Order.Interval.Set.Basic
 public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp1003`

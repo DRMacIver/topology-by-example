@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.SequentialBridgeTreeLabels
-public import TopologyByExample.Theorems.Polish.Bundle07
+public import TopologyByExample.Theorems.BiconnectedBridge
+public import TopologyByExample.Theorems.BiconnectedBridgeTreeBasic
+public import TopologyByExample.Theorems.LeafBundle028
 
 /-!
 # Testing convergence with punctured fans

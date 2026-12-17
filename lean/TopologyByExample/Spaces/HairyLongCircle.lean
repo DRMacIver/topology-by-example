@@ -6,14 +6,47 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.HairyColimit
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
+public import TopologyByExample.Spaces.AlteredLongRay
+public import TopologyByExample.Spaces.ClubFan
+public import TopologyByExample.Spaces.ConeLexicographicSquare
+public import TopologyByExample.Spaces.IntegerBroom
+public import TopologyByExample.Spaces.LeafBundle019
+public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.OmegaOnePower
+public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
+public import TopologyByExample.Spaces.TinyBundle007
+public import TopologyByExample.Theorems.BetaPairs
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
+public import TopologyByExample.Theorems.CorsonPerfectlyNormal
+public import TopologyByExample.Theorems.DyadicCardinalCriteria
+public import TopologyByExample.Theorems.LeafBundle033
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Connectedness.Bundle01
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle06
-public import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Theorems.CorkscrewDispersionTree
+public import TopologyByExample.Theorems.LeafBundle007
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin014
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle013
+public import TopologyByExample.Theorems.TinyBundle021
+public import TopologyByExample.Theorems.TinyBundle032
+public import TopologyByExample.Theorems.ClosedRayTopologies
+public import TopologyByExample.Theorems.LeafBundle021
+public import TopologyByExample.Theorems.RayExtensions
+public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.SparseTwin015
+public import TopologyByExample.Theorems.SparseTwin074
+public import TopologyByExample.Theorems.KnasterDowkerBouquet
+public import TopologyByExample.Theorems.LeafBundle031
+public import TopologyByExample.Theorems.SparseTwin005
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.SparseTwin059
+public import TopologyByExample.Theorems.TinyBundle012
 
 /-!
 # Iterated hairy colimit of the long circle

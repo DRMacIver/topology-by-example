@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.OpcHewittCondensedComb.nontrivial}
 lean:
   type: TopologyByExample.OpcHewittCondensedComb
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle09
+  module: TopologyByExample.Spaces.OpcHewittCondensations
 forms:
   subject: the one-point compactification of the Hewitt condensation over the comb space
 ---
@@ -19,4 +19,4 @@ Let $Y$ be the [Hewitt base condensation over the comb space](../hewitt-condense
 
 ## Description
 
-This space is [strongly connected](strongly-connected.md) and [arc connected](arc-connected.md). From its construction as a one-point compactification of a T₁, non-locally-connected space, it is compact, T₁, paracompact, countably metacompact, and not locally connected; being compact, nontrivial, and strongly connected, it is not Hausdorff. Being nontrivial and arc connected, it is path connected, connected, and neither biconnected, scattered, nor totally path disconnected.
+This space is [strongly connected](strongly-connected.md) and [injectively path connected](injectively-path-connected.md). From its construction as a one-point compactification of a T₁, non-locally-connected space, it is compact, T₁, paracompact, countably metacompact, and not locally connected; being compact, nontrivial, and strongly connected, it is not Hausdorff. Being nontrivial and injectively path connected, it is path connected, connected, and neither biconnected, scattered, nor totally path disconnected.

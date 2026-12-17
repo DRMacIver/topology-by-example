@@ -4,8 +4,8 @@ status: series
 volume: 3
 title: Finite T0 Spaces
 subtitle: Order, Homotopy, and a Complete Classification of Thirty-Two Properties of Finite Spaces
-version: "0.2.1"
-date: "2026-12-15"
+version: "0.2.2"
+date: "2026-12-17"
 summary: >-
   Volume 3 of the Topology by Example series, giving a complete, unconditional,
   Lean 4-certified classification of finite T0 topological spaces (equivalently,

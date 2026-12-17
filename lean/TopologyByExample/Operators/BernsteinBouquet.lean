@@ -6,7 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.MetricSpace.UniformConvergence
-public import TopologyByExample.Spaces.Polish.Bundle06
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
+public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
 
 /-!
 # Uniform bouquets of metric spaces

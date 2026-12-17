@@ -5,10 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle09
+public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
+public import TopologyByExample.Theorems.CompactHausdorffBatch9Exclusions
 import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.General.Bundle02
-import all TopologyByExample.Theorems.CompactHausdorff.Bundle07
+import TopologyByExample.Theorems.LinesWithOrigins
+import TopologyByExample.Theorems.SparseTwin001
+import TopologyByExample.Theorems.SparseTwin003
+import TopologyByExample.Theorems.SparseTwin007
+import TopologyByExample.Theorems.SparseTwin008
+import TopologyByExample.Theorems.SparseTwin009
+import TopologyByExample.Theorems.SparseTwin010
+import TopologyByExample.Theorems.SparseTwin012
+import TopologyByExample.Theorems.SparseTwin013
+import TopologyByExample.Theorems.SparseTwin023
+import TopologyByExample.Theorems.SparseTwin062
+import TopologyByExample.Theorems.TinyBundle004
+import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 
 /-!
 # Local compactness and separability under Martin's axiom

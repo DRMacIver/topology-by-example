@@ -1,0 +1,272 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Sinf}{S_\infty}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\Loo}{\mathcal{L}_{\omega_1,\omega}}
+\newcommand{\WTVC}{\mathsf{WTVC}}
+
+\title[Independence of the Weak Topological Vaught Conjecture]{Independence of the Weak Topological Vaught Conjecture}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that the Weak Topological Vaught Conjecture ($\WTVC$) is equivalent to the Continuum Hypothesis ($\CH$), and is therefore independent of $\ZFC$. The conjecture asks whether every continuous action of a Polish group $G$ on a Polish space $X$ has either at most countably many orbits or at least $\cont = 2^{\aleph_0}$ orbits. Assuming $\CH$, choosing orbit representatives establishes $\WTVC$ immediately. For the converse, we combine Theorem~4.36 of Ackerman, Freer, and Knight (2026)---an $\Loo$-sentence over a countable relational signature with exactly $\aleph_1$ isomorphism classes of countable models---with a self-contained equivariant Polish topology refinement on the space of relation tables on $\N$. This refinement makes the set of models of the sentence clopen, and hence Polish, while preserving joint continuity of the relabelling action of the infinite symmetric group $\Sinf$, yielding a continuous Polish group action on a Polish space with exactly $\aleph_1$ orbits. Applying $\WTVC$ to this action forces $\cont \le \aleph_1$, and hence $\CH$.
+\end{abstract}
+\JournalMasthead{TBE-J-00021}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0140}. Article page: \url{https://topologybyexample.com/journal/00021/}. CC BY 4.0.}
+
+\section{Introduction}
+
+In his landmark 1961 paper~\cite{Vaught1961}, R.\ L.\ Vaught asked whether every complete first-order theory in a countable language has either at most countably many or $2^{\aleph_0}$ non-isomorphic countable models, without assuming the Continuum Hypothesis ($\CH$). By L\'opez-Escobar's theorem~\cite{LopezEscobar1965}, the models on $\N$ of a sentence in the infinitary logic $\Loo$ form an invariant Borel subset of the space of structures under the logic action of the infinite symmetric group $\Sinf$. Following the foundational work of D.\ E.\ Miller~\cite{Miller1977}, R.\ L.\ Sami~\cite{Sami1994}, H.\ Becker~\cite{Becker1994}, and H.\ Becker and A.\ S.\ Kechris~\cite{BK1996} (see also the monographs of S.\ M.\ Srivastava~\cite{Srivastava1998} and S.\ Gao~\cite{Gao2009}), Vaught's question was generalised to arbitrary continuous actions of Polish groups on Polish spaces in two standard forms.
+
+Recall that a \emph{Polish space} is a separable, completely metrizable topological space, and a \emph{Polish group} is a topological group whose underlying topology is Polish. Given a continuous action $(g, x) \mapsto g \cdot x$ of a Polish group $G$ on a Polish space $X$, let $E_G^X$ denote the orbit equivalence relation on $X$, defined by $x \mathrel{E_G^X} y$ if and only if there exists $g \in G$ such that $g \cdot x = y$.
+
+\begin{itemize}
+  \item \emph{The Topological Vaught Conjecture} (TVC; \TbeOp{0022}, and \TbeOpNum{0023}, \TbeOpNum{0036} for its $\Sinf$ and Borel-reduction forms): for every continuous action of a Polish group $G$ on a Polish space $X$, either $E_G^X$ has at most countably many orbits, or there exists a nonempty perfect (equivalently, Cantor) subset of $X$ whose elements lie in pairwise distinct orbits.
+  \item \emph{The Weak Topological Vaught Conjecture} ($\WTVC$; \TbeOp{0140}, see~\cite[Sec.~5.13, p.~239]{Srivastava1998}): for every continuous action of a Polish group $G$ on a Polish space $X$, either $E_G^X$ has at most countably many orbits (that is, there is a countable set $C \subseteq X$ meeting every orbit), or there exists a subset $T \subseteq X$ of cardinality $\cont = 2^{\aleph_0}$ whose elements lie in pairwise distinct orbits.
+\end{itemize}
+
+Whereas TVC demands a topological witness (a perfect set of pairwise inequivalent points) and is unaffected by $\CH$, $\WTVC$ asks purely for the cardinality dichotomy $|X/G| \le \aleph_0$ or $|X/G| \ge \cont$ (equivalently $|X/G| = \cont$, since every Polish space has cardinality at most $\cont$). As Srivastava notes~\cite[p.~239]{Srivastava1998}, $\WTVC$ holds trivially under $\CH$; the open question was whether it can be proved in $\ZFC$.
+
+In October 2026, N.\ L.\ Ackerman, C.\ E.\ Freer, and R.\ W.\ Knight~\cite[Theorem~4.36]{AFK2026} constructed a sentence $\varphi$ of $\Loo$ over a countable relational signature whose countable models fall into \emph{exactly} $\aleph_1$ isomorphism classes and admit no perfect set of pairwise non-isomorphic models. While the absence of a perfect set refutes TVC outright in $\ZFC$, the exact cardinality $\aleph_1$ of isomorphism classes determines the set-theoretic status of $\WTVC$ completely.
+
+\begin{theorem}\label{thm:main}
+In $\ZFC$, the Weak Topological Vaught Conjecture is equivalent to the Continuum Hypothesis:
+\[
+  \WTVC \;\Longleftrightarrow\; \cont = \aleph_1.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:indep}
+Assuming $\ZFC$ is consistent, the Weak Topological Vaught Conjecture (\TbeOp{0140}) is independent of $\ZFC$: it holds in every model of $\ZFC + \CH$ and fails in every model of $\ZFC + \neg\CH$.
+\end{corollary}
+
+\begin{remark}[Literature status]
+The forward implication $\CH \implies \WTVC$ is classical~\cite[p.~239]{Srivastava1998}. The converse depends on Theorem~4.36 of Ackerman, Freer, and Knight~\cite{AFK2026}, combined with the equivariant change-of-topology method for Polish group actions~\cite{BK1996,Sami1994}. Literature searches through 2026 checked~\cite{Vaught1961,LopezEscobar1965,Miller1977,Sami1994,Becker1994,BK1996,Srivastava1998,Gao2009,AFK2026}; no claim of priority is made beyond these checked references.
+\end{remark}
+
+\section{The forward implication from the Continuum Hypothesis}
+
+The implication $\CH \implies \WTVC$ uses neither the Polish topology nor the continuity of the action, only the Axiom of Choice.
+
+\begin{proposition}\label{prop:ch-implies-wtvc}
+Assume $\CH$ ($\cont = \aleph_1$). Then $\WTVC$ holds.
+\end{proposition}
+
+\begin{proof}
+Let $G$ be a Polish group acting continuously on a Polish space $X$, let $E = E_G^X$ be the orbit equivalence relation on $X$, and let $Q = X/E$ be the set of orbits. By the Axiom of Choice, fix a selector $r : Q \to X$ with $r(q) \in q$ for every $q \in Q$. Because distinct equivalence classes are disjoint, $r$ is injective.
+
+If $Q$ is countable, then $C = r(Q) \subseteq X$ is countable and meets every orbit: for every $x \in X$, $r([x]_E) \in C$ lies in the same orbit as $x$.
+
+Suppose instead that $Q$ is uncountable. Then $\aleph_1 \le |Q|$. Since $\cont = \aleph_1$, it follows that $|\R| = \cont \le |Q|$, so there exists an injection $\iota : \R \to Q$. Put $f = r \circ \iota : \R \to X$ and $T = f(\R) \subseteq X$. Since both $r$ and $\iota$ are injective, $f$ is injective and therefore $|T| = |\R| = \cont$. Moreover, for any distinct $x = f(s)$ and $y = f(t)$ in $T$, we have $s \neq t$, hence $[x]_E = \iota(s) \neq \iota(t) = [y]_E$, so $\neg(x \mathrel{E} y)$.
+\end{proof}
+
+\section{Equivariant Polish topology refinements}
+
+To turn the model class of an $\Loo$-sentence into a continuous action of $\Sinf$ on a Polish space, we give a self-contained proof of the equivariant change-of-topology theorem needed for our proof of $\WTVC \implies \CH$.
+
+Throughout this section, if $\tau$ and $\sigma$ are topologies on a set $X$, we say that $\sigma$ is \emph{finer} than $\tau$ if every $\tau$-open set is $\sigma$-open. For a topological space $G$ and a map $\alpha : G \times X \to X$, we say that $\alpha$ is \emph{jointly continuous for $\tau$} if $\alpha : G \times (X, \tau) \to (X, \tau)$ is continuous.
+
+\begin{lemma}[Countable supremum of Polish refinements]\label{lem:combine}
+Let $G$ be a topological space, let $(X, \tau)$ be a Polish space, and let $\alpha : G \times X \to X$ be jointly continuous for $\tau$. Let $I$ be a countable set, and for each $i \in I$ let $\tau_i$ be a Polish topology on $X$ finer than $\tau$ such that $\alpha$ is jointly continuous for $\tau_i$. Then the supremum topology $\sigma = \tau \vee \bigvee_{i \in I} \tau_i$ (the coarsest topology on $X$ finer than $\tau$ and every $\tau_i$) is Polish, finer than $\tau$ and every $\tau_i$, and makes $\alpha$ jointly continuous.
+\end{lemma}
+
+\begin{proof}
+Set $J = \{*\} \sqcup I$, with $\tau_* = \tau$. Consider the countable product
+\[
+  P \;=\; \prod_{j \in J} (X, \tau_j),
+\]
+which is a Polish space as a countable product of Polish spaces. Define the diagonal map $\Delta : (X, \sigma) \to P$ by $\Delta(x)_j = x$ for all $j \in J$. By definition of the product topology and of the supremum topology $\sigma$, the map $\Delta$ is a topological embedding onto its image $D = \Delta(X) \subseteq P$.
+
+We verify that $D$ is closed in $P$. Suppose $y = (y_j)_{j \in J} \in P \setminus D$. Then there exist $j_1, j_2 \in J$ with $y_{j_1} \neq y_{j_2}$. Because $(X, \tau)$ is Polish and hence Hausdorff, there exist disjoint $\tau$-open sets $U, V \subseteq X$ with $y_{j_1} \in U$ and $y_{j_2} \in V$. Since each $\tau_j$ is finer than $\tau$, the set $U$ is $\tau_{j_1}$-open and $V$ is $\tau_{j_2}$-open. Hence $\{z \in P : z_{j_1} \in U \text{ and } z_{j_2} \in V\}$ is an open neighbourhood of $y$ in $P$ disjoint from $D$. Thus $D$ is closed in $P$, so $D$---and therefore $(X, \sigma)$---is Polish.
+
+To see that $\alpha : G \times (X, \sigma) \to (X, \sigma)$ is continuous, it suffices by definition of $\sigma$ to check that $\alpha : G \times (X, \sigma) \to (X, \tau_j)$ is continuous for every $j \in J$. For each $j \in J$, the identity map $\mathrm{id}_X : (X, \sigma) \to (X, \tau_j)$ is continuous because $\sigma$ is finer than $\tau_j$; composing $\mathrm{id}_G \times \mathrm{id}_X : G \times (X, \sigma) \to G \times (X, \tau_j)$ with the continuous map $\alpha : G \times (X, \tau_j) \to (X, \tau_j)$ yields the desired continuity.
+\end{proof}
+
+\begin{lemma}[Splitting along a closed set]\label{lem:split}
+Let $(X, \tau)$ be a Polish space and let $F \subseteq X$ be $\tau$-closed. Then there exists a Polish topology $\tau_F$ on $X$ finer than $\tau$ in which $F$ is clopen, with the following universal property: for any topological space $Z$ and any map $f : Z \to X$, if $f : Z \to (X, \tau)$ is continuous and $f^{-1}(F)$ is clopen in $Z$, then $f : Z \to (X, \tau_F)$ is continuous.
+\end{lemma}
+
+\begin{proof}
+Because $F$ is closed and $X \setminus F$ is open in the Polish space $(X, \tau)$, both subspaces $F$ and $X \setminus F$ are Polish (as closed and open subspaces of a Polish space are $G_\delta$, hence Polish). Transport the disjoint-union topology on $F \sqcup (X \setminus F)$ to $X$ along the canonical bijection $F \sqcup (X \setminus F) \to X$, and call this topology $\tau_F$.
+
+A subset $W \subseteq X$ is $\tau_F$-open if and only if $W \cap F$ is open in $F$ and $W \setminus F$ is open in $X \setminus F$, i.e., there exist $\tau$-open sets $U_1, U_2 \subseteq X$ such that $W = (U_1 \cap F) \cup (U_2 \cap (X \setminus F))$. In particular, every $\tau$-open set $U$ equals $(U \cap F) \cup (U \cap (X \setminus F))$, so $\tau_F$ is finer than $\tau$. Since $F \sqcup (X \setminus F)$ is the disjoint union of two Polish spaces, $(X, \tau_F)$ is Polish, and both $F$ and $X \setminus F$ are $\tau_F$-open, so $F$ is $\tau_F$-clopen.
+
+For the universal property, let $f : Z \to (X, \tau)$ be continuous with $f^{-1}(F)$ clopen in $Z$, and let $W = (U_1 \cap F) \cup (U_2 \cap (X \setminus F))$ be $\tau_F$-open with $U_1, U_2 \in \tau$. Then
+\[
+  f^{-1}(W) \;=\; \bigl(f^{-1}(U_1) \cap f^{-1}(F)\bigr) \;\cup\; \bigl(f^{-1}(U_2) \cap (Z \setminus f^{-1}(F))\bigr),
+\]
+which is open in $Z$ because $f^{-1}(U_1), f^{-1}(U_2)$ are open and $f^{-1}(F)$ is clopen.
+\end{proof}
+
+\begin{proposition}[Equivariant Polish refinement of closed families]\label{prop:refine-closed}
+Let $G$ be a topological space, let $(X, \tau)$ be a Polish space, and let $\alpha : G \times X \to X$ be jointly continuous for $\tau$. Let $I$ be a countable set, let $(F_i)_{i \in I}$ be a family of $\tau$-closed subsets of $X$, and let $\mu : G \times I \to I$ be a map satisfying:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $g \in G$ and $i \in I$, there exists an open neighbourhood $U$ of $g$ in $G$ such that $\mu(g', i) = \mu(g, i)$ for all $g' \in U$; and
+  \item for all $g \in G$, $i \in I$, and $x \in X$, $\alpha(g, x) \in F_i$ if and only if $x \in F_{\mu(g, i)}$.
+\end{enumerate}
+Then there exists a Polish topology $\sigma$ on $X$ finer than $\tau$ such that $\alpha$ is jointly continuous for $\sigma$ and every $F_i$ ($i \in I$) is $\sigma$-clopen.
+\end{proposition}
+
+\begin{proof}
+For each $i \in I$, apply \cref{lem:split} to $F_i$ to obtain a Polish topology $\tau_i$ on $X$ finer than $\tau$ making $F_i$ clopen. Define $\sigma = \tau \vee \bigvee_{i \in I} \tau_i$. By the exact same closed-diagonal argument as in \cref{lem:combine}, $(X, \sigma)$ is a Polish space, $\sigma$ is finer than $\tau$ and every $\tau_i$, and hence every $F_i$ is $\sigma$-clopen.
+
+It remains to verify that $\alpha : G \times (X, \sigma) \to (X, \sigma)$ is continuous. By definition of $\sigma$, it suffices to show that $\alpha$ is continuous from $G \times (X, \sigma)$ into $(X, \tau)$ and into each $(X, \tau_i)$. Continuity into $(X, \tau)$ is immediate because $\sigma$ is finer than $\tau$ and $\alpha : G \times (X, \tau) \to (X, \tau)$ is continuous.
+
+Fix $i \in I$. By the universal property in \cref{lem:split}, to show that $\alpha : G \times (X, \sigma) \to (X, \tau_i)$ is continuous it suffices to check that $\alpha^{-1}(F_i)$ is clopen in $G \times (X, \sigma)$. For openness, let $(g, x) \in \alpha^{-1}(F_i)$. By~(ii), $x \in F_{\mu(g, i)}$. By~(i), choose an open neighbourhood $U \subseteq G$ of $g$ such that $\mu(g', i) = \mu(g, i)$ for all $g' \in U$. Since $F_{\mu(g, i)}$ is $\sigma$-open, $U \times F_{\mu(g, i)}$ is an open neighbourhood of $(g, x)$ in $G \times (X, \sigma)$. For every $(g', y) \in U \times F_{\mu(g, i)}$, we have $y \in F_{\mu(g, i)} = F_{\mu(g', i)}$, so $\alpha(g', y) \in F_i$ by~(ii). Thus $\alpha^{-1}(F_i)$ is open in $G \times (X, \sigma)$.
+
+The same argument applied to the family of $\sigma$-open complements $(X \setminus F_j)_{j \in I}$---which also satisfies $\alpha(g, x) \in X \setminus F_i \iff x \in X \setminus F_{\mu(g, i)}$---shows that $\alpha^{-1}(X \setminus F_i) = (G \times X) \setminus \alpha^{-1}(F_i)$ is open in $G \times (X, \sigma)$. Hence $\alpha^{-1}(F_i)$ is clopen, completing the proof.
+\end{proof}
+
+\section{The logic action and infinitary model spaces}
+
+Let $\Sinf = \operatorname{Sym}(\N)$ be the group of all bijections $\N \to \N$, equipped with the subspace topology inherited from the Baire space $\N^\N$ (the countable product of discrete copies of $\N$, i.e., the topology of pointwise convergence).
+
+\begin{lemma}\label{lem:sinf-polish}
+$\Sinf$ is a Polish group.
+\end{lemma}
+
+\begin{proof}
+As a subset of the Polish space $\N^\N$, $\Sinf$ is the countable intersection
+\[
+  \Sinf \;=\; \Bigl(\bigcap_{\substack{m, n \in \N \\ m \neq n}} \{f \in \N^\N : f(m) \neq f(n)\}\Bigr)
+    \;\cap\; \Bigl(\bigcap_{m \in \N} \bigcup_{k \in \N} \{f \in \N^\N : f(k) = m\}\Bigr).
+\]
+Each set $\{f \in \N^\N : f(m) \neq f(n)\}$ and $\{f \in \N^\N : f(k) = m\}$ is open in $\N^\N$, so $\Sinf$ is a $G_\delta$ subset of $\N^\N$ and therefore a Polish space.
+
+To check that $\Sinf$ is a topological group, let $g, h \in \Sinf$ and fix a subbasic open neighbourhood of $g \circ h$ specifying its value at $n \in \N$, say $\{k \in \Sinf : k(n) = g(h(n))\}$. If $h'(n) = h(n)$ and $g'(h(n)) = g(h(n))$, then $(g' \circ h')(n) = g(h(n))$, so composition is continuous. For inversion, if $g^{-1}(n) = m$ then $g(m) = n$, and every $g' \in \Sinf$ satisfying $g'(m) = n$ satisfies $(g')^{-1}(n) = m$, so inversion is continuous.
+\end{proof}
+
+Now let $\mathcal{R} = (R_k)_{k \in \N}$ be a \emph{countable relational signature}, meaning that $R_k$ is the set of $k$-ary relation symbols and the disjoint union $\bigsqcup_{k \in \N} R_k$ is countable. Define the countable set of atomic queries
+\[
+  Q(\mathcal{R}) \;=\; \bigsqcup_{k \in \N} \bigl(R_k \times \N^k\bigr),
+\]
+and let $\Mod(\mathcal{R}) = \{0, 1\}^{Q(\mathcal{R})}$ be the space of \emph{relation tables} on $\N$, endowed with the product topology of the discrete space $\{0, 1\}$. Since $Q(\mathcal{R})$ is countable, $\Mod(\mathcal{R})$ is a Polish space. Each $c \in \Mod(\mathcal{R})$ codes an $\mathcal{R}$-structure on $\N$ in which a $k$-ary relation symbol $r \in R_k$ holds on $a \in \N^k$ if and only if $c(r, a) = 1$.
+
+The group $\Sinf$ acts on $\Mod(\mathcal{R})$ by \emph{relabelling}: for $g \in \Sinf$ and $c \in \Mod(\mathcal{R})$, define $g \cdot c \in \Mod(\mathcal{R})$ by
+\[
+  (g \cdot c)(r, a) \;=\; c(r, g^{-1} \circ a) \qquad (r \in R_k,\; a \in \N^k).
+\]
+
+\begin{lemma}\label{lem:relabel}
+Relabelling is a jointly continuous group action of $\Sinf$ on $\Mod(\mathcal{R})$, and two relation tables $c, d \in \Mod(\mathcal{R})$ lie in the same $\Sinf$-orbit if and only if their associated $\mathcal{R}$-structures on $\N$ are isomorphic.
+\end{lemma}
+
+\begin{proof}
+Clearly $1 \cdot c = c$ and $((g \circ h) \cdot c)(r, a) = c(r, h^{-1} \circ g^{-1} \circ a) = (g \cdot (h \cdot c))(r, a)$, so relabelling is a group action.
+
+For any $n \in \N$, $g \in \Sinf$, and $a = (a_0, \dots, a_{n-1}) \in \N^n$, the set
+\[
+  U_{g, a} \;=\; \{h \in \Sinf : h(g^{-1}(a_i)) = a_i \text{ for all } i < n\}
+\]
+is an open neighbourhood of $g$ in $\Sinf$, and for every $h \in U_{g, a}$ we have $h^{-1} \circ a = g^{-1} \circ a$. Hence $h \mapsto h^{-1} \circ a$ is locally constant on $\Sinf$. Consequently, for each coordinate $(r, a) \in Q(\mathcal{R})$ and each $(g, c) \in \Sinf \times \Mod(\mathcal{R})$, on the open neighbourhood $U_{g, a} \times \{d \in \Mod(\mathcal{R}) : d(r, g^{-1} \circ a) = c(r, g^{-1} \circ a)\}$ we have $(h \cdot d)(r, a) = d(r, g^{-1} \circ a) = (g \cdot c)(r, a)$, proving joint continuity of $(g, c) \mapsto g \cdot c$.
+
+Finally, if $g \cdot c = d$, then for every $r \in R_k$ and $b \in \N^k$, $d(r, g \circ b) = (g \cdot c)(r, g \circ b) = c(r, b)$, so $g : \N \to \N$ is an isomorphism from $c$ to $d$. Conversely, if $e : \N \to \N$ is an isomorphism from $c$ to $d$, then $d(r, e \circ b) = c(r, b)$ for all $r, b$; substituting $b = e^{-1} \circ a$ gives $d(r, a) = c(r, e^{-1} \circ a) = (e \cdot c)(r, a)$, so $e \cdot c = d$.
+\end{proof}
+
+Recall that the formulas of the infinitary logic $\Loo(\mathcal{R})$ in free variables $v_0, \dots, v_{n-1}$ are built inductively from $\bot$, atomic equality $v_i = v_j$ ($i, j < n$), and atomic relational formulas $r(v_{i_1}, \dots, v_{i_k})$ ($r \in R_k$, $i_1, \dots, i_k < n$) using implication $\psi_1 \to \psi_2$ (and hence negation $\neg\psi = (\psi \to \bot)$), universal quantification $\forall v_n\, \psi(v_0, \dots, v_n)$, countable conjunction $\bigwedge_{m \in \N} \psi_m$, and countable disjunction $\bigvee_{m \in \N} \psi_m$. A \emph{sentence} is a formula with $n = 0$ free variables.
+
+\begin{definition}\label{def:admissible}
+Let $n \in \N$. A predicate $P \subseteq \N^n \times \Mod(\mathcal{R})$ is \emph{admissible} if:
+\begin{enumerate}[label=(\roman*)]
+  \item $P(a, g \cdot c) \iff P(g^{-1} \circ a, c)$ for all $g \in \Sinf$, $a \in \N^n$, and $c \in \Mod(\mathcal{R})$; and
+  \item there exists a Polish topology $u$ on $\Mod(\mathcal{R})$ finer than the product topology such that the relabelling action is jointly continuous for $u$ and the truth set $\{c \in \Mod(\mathcal{R}) : P(a, c)\}$ is $u$-clopen for every $a \in \N^n$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}\label{prop:admissible-realize}
+For every $\Loo(\mathcal{R})$-formula $\psi$ in $n$ free variables, the satisfaction predicate $P_\psi(a, c) \iff c \models \psi(a)$ is admissible.
+\end{proposition}
+
+\begin{proof}
+We proceed by structural induction on $\psi$. Notice first that the product topology on $\Mod(\mathcal{R})$ is Polish and makes relabelling jointly continuous by \cref{lem:relabel}.
+
+\emph{Atomic cases.} For $\psi = \bot$, each truth set is $\emptyset$, which is clopen in the product topology and trivially equivariant. For $\psi = (v_i = v_j)$, we have $a_i = a_j \iff g^{-1}(a_i) = g^{-1}(a_j)$ because $g^{-1}$ is injective, and each truth set is either $\emptyset$ or $\Mod(\mathcal{R})$, hence clopen. For $\psi = r(v_{i_1}, \dots, v_{i_k})$, we have $(g \cdot c)(r, (a_{i_1}, \dots, a_{i_k})) = c(r, (g^{-1}(a_{i_1}), \dots, g^{-1}(a_{i_k})))$ by definition of relabelling, and each truth set $\{c : c(r, (a_{i_1}, \dots, a_{i_k})) = 1\}$ is a basic clopen cylinder in the product topology.
+
+\emph{Negation and implication.} If $P$ is admissible with refinement $u$, then $\neg P$ is admissible with the same refinement $u$, since complements of clopen sets are clopen. If $P$ and $Q$ are admissible with refinements $u_1$ and $u_2$, then by \cref{lem:combine} there is a common Polish refinement $u$ finer than $u_1$ and $u_2$ preserving joint continuity of relabelling; in $u$, $\{c : P(a, c) \to Q(a, c)\} = \{c : \neg P(a, c)\} \cup \{c : Q(a, c)\}$ is clopen, and equivariance is preserved.
+
+\emph{Universal quantification.} Suppose $P \subseteq \N^{n+1} \times \Mod(\mathcal{R})$ is admissible with refinement $u$, and let $Q(a, c)$ be $\forall m \in \N,\, P((a, m), c)$ for $a \in \N^n$. For any $g \in \Sinf$, $a \in \N^n$, and $c \in \Mod(\mathcal{R})$, reindexing $m$ by $g^{-1}(m)$ gives
+\[
+  Q(a, g \cdot c) \;\Longleftrightarrow\; \forall m \in \N,\; P\bigl((g^{-1} \circ a, g^{-1}(m)), c\bigr) \;\Longleftrightarrow\; Q(g^{-1} \circ a, c).
+\]
+For each $a \in \N^n$, the set $F_a = \{c : Q(a, c)\} = \bigcap_{m \in \N} \{c : P((a, m), c)\}$ is $u$-closed as an intersection of $u$-clopen sets. The index set $I = \N^n$ is countable, and the map $\mu(g, a) = g^{-1} \circ a$ is locally constant in $g$ (as shown in the proof of \cref{lem:relabel}) and satisfies $g \cdot c \in F_a \iff c \in F_{\mu(g, a)}$. Applying \cref{prop:refine-closed} to $(\Mod(\mathcal{R}), u)$ and $(F_a)_{a \in \N^n}$ yields a Polish topology $\sigma$ finer than $u$ (hence finer than the product topology) preserving joint continuity of relabelling and making every $F_a$ clopen. Thus $Q$ is admissible.
+
+\emph{Countable conjunction and disjunction.} Suppose $(P_m)_{m \in \N}$ is a sequence of admissible predicates on $\N^n \times \Mod(\mathcal{R})$ with refinements $(u_m)_{m \in \N}$. By \cref{lem:combine}, there is a common Polish refinement $u$ finer than all $u_m$ preserving joint continuity of relabelling. For $Q(a, c) \iff \forall m \in \N,\, P_m(a, c)$, equivariance holds componentwise, and each set $F_a = \{c : Q(a, c)\} = \bigcap_{m \in \N} \{c : P_m(a, c)\}$ is $u$-closed. Applying \cref{prop:refine-closed} with $I = \N^n$ and $\mu(g, a) = g^{-1} \circ a$ yields a Polish refinement making every $F_a$ clopen, so $Q$ is admissible. Finally, countable disjunction $\exists m \in \N,\, P_m(a, c)$ is equivalent to $\neg\forall m \in \N,\, \neg P_m(a, c)$, hence admissible by negation and countable conjunction.
+\end{proof}
+
+\section{Proof of the main theorem and corollary}
+
+We now combine \cref{prop:admissible-realize} with the counterexample of Ackerman, Freer, and Knight~\cite[Theorem~4.36]{AFK2026}.
+
+\begin{theorem}[Ackerman--Freer--Knight~{\cite[Theorem~4.36]{AFK2026}}]\label{thm:afk}
+There exist a countable relational signature $\mathcal{R}$ and an $\Loo(\mathcal{R})$-sentence $\varphi$ whose models on $\N$ fall into exactly $\aleph_1$ isomorphism classes (and admit no perfect set of pairwise non-isomorphic models).
+\end{theorem}
+
+\begin{proof}[Proof of \cref{thm:main}]
+The implication $\CH \implies \WTVC$ is \cref{prop:ch-implies-wtvc}.
+
+Conversely, assume $\WTVC$. Let $\mathcal{R}$ and $\varphi$ be the countable relational signature and $\Loo(\mathcal{R})$-sentence given by \cref{thm:afk}, and let $\Iso(\varphi)$ denote the set of isomorphism classes of $\mathcal{R}$-structures on $\N$ satisfying $\varphi$, so that $|\Iso(\varphi)| = \aleph_1$.
+
+By \cref{prop:admissible-realize} applied to the sentence $\varphi$ ($n = 0$), there exists a Polish topology $u$ on $\Mod(\mathcal{R})$ finer than the product topology such that the relabelling action of $\Sinf$ on $(\Mod(\mathcal{R}), u)$ is jointly continuous and the model set
+\[
+  X \;=\; \{c \in \Mod(\mathcal{R}) : c \models \varphi\}
+\]
+is $u$-clopen. In particular, $X$ is a closed subspace of the Polish space $(\Mod(\mathcal{R}), u)$, hence $X$ is itself a Polish space. By equivariance of $P_\varphi$ (for $n = 0$, the unique empty tuple is fixed by every $g^{-1}$), $X$ is $\Sinf$-invariant, so relabelling restricts to a continuous action of the Polish group $\Sinf$ (\cref{lem:sinf-polish}) on the Polish space $X$.
+
+Let $q : X \to \Iso(\varphi)$ be the canonical surjection sending each model $c \in X$ to its isomorphism class. By \cref{lem:relabel}, two elements $x, y \in X$ lie in the same $\Sinf$-orbit if and only if $q(x) = q(y)$.
+
+Apply $\WTVC$ to the continuous action of $\Sinf$ on $X$:
+\begin{itemize}
+  \item Suppose first that there exists a countable subset $C \subseteq X$ meeting every $\Sinf$-orbit. Then the restriction $q|_C : C \to \Iso(\varphi)$ is surjective: for every $y \in \Iso(\varphi)$, pick $x \in X$ with $q(x) = y$ and $c \in C$ in the same orbit as $x$, so $q(c) = q(x) = y$. This implies $\aleph_1 = |\Iso(\varphi)| \le |C| \le \aleph_0$, contradicting $\aleph_0 < \aleph_1$.
+  \item Therefore, the second alternative of $\WTVC$ holds: there exists a subset $T \subseteq X$ with $|T| = \cont$ whose elements lie in pairwise distinct $\Sinf$-orbits. Then $q|_T : T \to \Iso(\varphi)$ is injective, for if $x, y \in T$ satisfy $q(x) = q(y)$, then $x$ and $y$ lie in the same $\Sinf$-orbit and hence $x = y$. Thus
+  \[
+    \cont \;=\; |T| \;\le\; |\Iso(\varphi)| \;=\; \aleph_1.
+  \]
+\end{itemize}
+Since $\aleph_1 \le \cont$ in $\ZFC$, it follows that $\cont = \aleph_1$, establishing $\CH$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:indep}]
+By the classical independence results of G\"odel~\cite{Godel1940} and Cohen~\cite{Cohen1963}, assuming $\ZFC$ is consistent, $\CH$ holds in some model of $\ZFC$ and fails in another. Since \cref{thm:main} proves $\WTVC \leftrightarrow \CH$ in $\ZFC$, $\WTVC$ holds in every model of $\ZFC + \CH$ and fails in every model of $\ZFC + \neg\CH$.
+\end{proof}
+
+\begin{thebibliography}{11}
+\bibitem{AFK2026}
+N.\ L.\ Ackerman, C.\ E.\ Freer, and R.\ W.\ Knight, \emph{A counterexample to Vaught's Conjecture for $\mathcal{L}_{\omega_1,\omega}$}, arXiv preprint, 2026; \href{https://arxiv.org/abs/2610.15217}{arXiv:2610.15217}.
+
+\bibitem{Becker1994}
+H.\ Becker, \emph{The topological Vaught's conjecture and minimal counterexamples}, J.\ Symbolic Logic \textbf{59} (1994), no.~3, 757--784.
+
+\bibitem{BK1996}
+H.\ Becker and A.\ S.\ Kechris, \emph{The Descriptive Set Theory of Polish Group Actions}, London Mathematical Society Lecture Note Series, vol.~232, Cambridge University Press, Cambridge, 1996.
+
+\bibitem{Cohen1963}
+P.\ J.\ Cohen, \emph{The independence of the continuum hypothesis}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{50} (1963), no.~6, 1143--1148; and \emph{The independence of the continuum hypothesis, II}, ibid.\ \textbf{51} (1964), no.~1, 105--110.
+
+\bibitem{Gao2009}
+S.\ Gao, \emph{Invariant Descriptive Set Theory}, Pure and Applied Mathematics, Chapman \& Hall/CRC, Boca Raton, FL, 2009.
+
+\bibitem{Godel1940}
+K.\ G\"odel, \emph{The Consistency of the Continuum Hypothesis}, Annals of Mathematics Studies, no.~3, Princeton University Press, Princeton, NJ, 1940.
+
+\bibitem{LopezEscobar1965}
+E.\ G.\ K.\ L\'opez-Escobar, \emph{An interpolation theorem for denumerably long formulas}, Fund.\ Math.\ \textbf{57} (1965), no.~3, 253--272.
+
+\bibitem{Miller1977}
+D.\ E.\ Miller, \emph{On the measurability of orbits in Borel actions}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{63} (1977), no.~1, 165--170.
+
+\bibitem{Sami1994}
+R.\ L.\ Sami, \emph{Polish group actions and the Vaught conjecture}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{341} (1994), no.~1, 33--79.
+
+\bibitem{Srivastava1998}
+S.\ M.\ Srivastava, \emph{A Course on Borel Sets}, Graduate Texts in Mathematics, vol.~180, Springer-Verlag, New York, 1998.
+
+\bibitem{Vaught1961}
+R.\ L.\ Vaught, \emph{Denumerable models of complete theories}, in \emph{Infinitistic Methods} (Proc.\ Sympos.\ Foundations of Math., Warsaw, 1959), Pergamon Press / PWN, 1961, pp.~303--321.
+\end{thebibliography}
+
+\end{document}

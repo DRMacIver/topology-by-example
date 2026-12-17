@@ -7,12 +7,35 @@ module
 
 public import TopologyByExample.Theorems.LocalPathlessCompactness
 
-public import TopologyByExample.Theorems.Polish.Bundle03
+public import TopologyByExample.Theorems.LeafBundle029
+public import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.LocalProperties
 public import Mathlib.Topology.Connected.LocallyConnected
-public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.CrookedPlaneRefinement
+public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
+public import TopologyByExample.Theorems.LeafBundle005
+public import TopologyByExample.Theorems.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle029
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Cardinals.ConsolidatedPart11
+public import TopologyByExample.Cardinals.LeafBundle001
+public import TopologyByExample.Cardinals.LeafBundle002
+public import TopologyByExample.Cardinals.LeafBundle003
+public import TopologyByExample.Cardinals.StandardCubeValues
+public import TopologyByExample.Cardinals.StandardFanReduction
+public import TopologyByExample.Cardinals.StandardLoopCube
+public import TopologyByExample.Cardinals.StandardMixedProducts
+public import TopologyByExample.Cardinals.StandardNovakDouble
+public import TopologyByExample.Cardinals.StandardQualitative
+public import TopologyByExample.Cardinals.StandardSequentialFan
+public import TopologyByExample.Cardinals.TinyBundle005
+public import TopologyByExample.Cardinals.TinyBundle006
+public import TopologyByExample.Cardinals.TinyBundle007
+public import TopologyByExample.Cardinals.TinyBundle008
+public import TopologyByExample.Cardinals.TinyBundle009
 
 /-!
 # Countable dispersion sets and compact neighbourhoods

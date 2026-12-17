@@ -6,11 +6,23 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.PengWuVec
-public import TopologyByExample.Spaces.Rationals
+public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.Theorems.Polish.Bundle08
-public import TopologyByExample.Theorems.General.Bundle03
-public import TopologyByExample.Theorems.SetTheoretic.Bundle08
+public import TopologyByExample.Theorems.LeafBundle028
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.SuslinTreeCompletion
+public import TopologyByExample.Theorems.CrookedPlaneRefinement
+public import TopologyByExample.Theorems.PrueferPart01
+public import TopologyByExample.Theorems.SparseTwin005
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.SparseTwin011
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin045
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle013
+public import TopologyByExample.Theorems.TreeIncidenceRealisation
+public import TopologyByExample.Theorems.LeafBundle032
+public import TopologyByExample.Theorems.MillerPlaneContinuum
 public import Mathlib.Topology.InductiveDimension.Functions
 
 /-!

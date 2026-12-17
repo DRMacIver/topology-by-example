@@ -7,10 +7,13 @@ module
 
 public import Mathlib.Topology.Instances.Rat
 public import TopologyByExample.Operators.IliadisAbsolute
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle02
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle06
+public import TopologyByExample.Spaces.BetaNWithOpenPointOverTwoUltrafilters
+public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
+public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
+public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
-public import TopologyByExample.Theorems.SetTheoretic.Bundle12
+public import TopologyByExample.Theorems.LeafBundle033
+public import TopologyByExample.Theorems.SwingleMillerMainClosures
 
 /-!
 # Iliadis absolutes of products with the rationals

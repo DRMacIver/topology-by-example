@@ -7,7 +7,12 @@ module
 
 public import TopologyByExample.Spaces.PointAttachment
 public import TopologyByExample.Spaces.SineContinuumNetwork
-public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.BlockWords
+public import TopologyByExample.Theorems.Networks
+public import TopologyByExample.Theorems.PointAttachment
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle019
+public import TopologyByExample.Theorems.TinyBundle028
 
 /-!
 # Countable attachments of sine continuum networks

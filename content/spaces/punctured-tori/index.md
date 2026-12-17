@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: TopologyByExample.PuncturedTori.nontrivial}
 lean:
   type: TopologyByExample.PuncturedTori.Space
-  module: TopologyByExample.Spaces.General.Bundle26
+  module: TopologyByExample.Spaces.LeafBundle012
 forms:
   subject: the sum of finitely punctured tori
 ---

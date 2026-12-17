@@ -7,9 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.Proper.Laver
-public import TopologyByExample.Forcing.ConsolidatedPart07
-public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-public import TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
 # Model 11: The Laver Model (Pure `Con(ZFC)`)

@@ -6,7 +6,17 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UniformBridgeTreeCover
-public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.CorkscrewDispersionTree
+public import TopologyByExample.Theorems.LeafBundle008
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.SparseTwin003
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin038
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle014
+public import TopologyByExample.Theorems.TreeIncidenceRealisation
 
 /-!
 # Cardinality and category of the uniform bridge tree

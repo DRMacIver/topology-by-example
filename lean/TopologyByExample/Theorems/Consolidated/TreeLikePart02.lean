@@ -5,12 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.ZMod.Units
-public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.Separation.Basic
 public import TopologyByExample.Theorems.Consolidated.TreeLike
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TreeLikePart02`

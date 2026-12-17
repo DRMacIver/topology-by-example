@@ -6,8 +6,20 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.GatedLimit
-import TopologyByExample.Theorems.CompactAbelian.Bundle01
-import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+import TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable
+import TopologyByExample.Theorems.CompactAbelian.L2ConvolutionCompact
+import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
+import TopologyByExample.Theorems.CompactAbelian.SeparableQuotient
+import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientOnto
+import TopologyByExample.Theorems.SparseTwin007
+import TopologyByExample.Theorems.SparseTwin008
+import TopologyByExample.Theorems.SparseTwin009
+import TopologyByExample.Theorems.SparseTwin010
+import TopologyByExample.Theorems.SparseTwin012
+import TopologyByExample.Theorems.SparseTwin013
+import TopologyByExample.Theorems.SparseTwin049
+import TopologyByExample.Theorems.LeafBundle021
+import TopologyByExample.Theorems.OrdinalCardinalities
 
 /-!
 # Coordinates of the ambient cube

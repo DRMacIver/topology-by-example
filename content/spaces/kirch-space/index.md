@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.KirchSpace"
-  module: TopologyByExample.Spaces.General.Bundle05
+  module: TopologyByExample.Spaces.SparseTwin034
 forms:
   subject: the Kirch space
 ---

@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.OpcHewittCondensedBernsteinCone.nontrivial}
 lean:
   type: TopologyByExample.OpcHewittCondensedBernsteinCone
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle09
+  module: TopologyByExample.Spaces.OpcHewittCondensations
 forms:
   subject: the one-point compactification of the Hewitt condensation over the Bernstein cone
 ---
@@ -19,4 +19,4 @@ Let $Y$ be the [Hewitt base condensation over the uniform cone of Bernstein's co
 
 ## Description
 
-This space is [strongly connected](strongly-connected.md), [arc connected](arc-connected.md), and [locally connected](locally-connected.md). From its construction as a one-point compactification of a T₁, non-locally-path-connected space, it is compact, T₁, paracompact, countably metacompact, and not locally path connected (hence not locally arc connected); being compact, nontrivial, and strongly connected, it is not Hausdorff. Being nontrivial and arc connected, it is path connected, connected, and neither biconnected, scattered, nor totally path disconnected.
+This space is [strongly connected](strongly-connected.md), [injectively path connected](injectively-path-connected.md), and [locally connected](locally-connected.md). From its construction as a one-point compactification of a T₁, non-locally-path-connected space, it is compact, T₁, paracompact, countably metacompact, and not locally path connected (hence not locally injectively path connected); being compact, nontrivial, and strongly connected, it is not Hausdorff. Being nontrivial and injectively path connected, it is path connected, connected, and neither biconnected, scattered, nor totally path disconnected.

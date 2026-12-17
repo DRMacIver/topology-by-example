@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SplitIntervalPseudoArc.Space
-  module: TopologyByExample.Spaces.Polish.Bundle08
+  module: TopologyByExample.Spaces.SplitIntervalPseudoArc
 forms:
   subject: the bouquet of pseudo-arcs over the split interval
 ---

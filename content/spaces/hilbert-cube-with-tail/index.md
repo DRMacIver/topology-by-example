@@ -13,7 +13,7 @@ conditions:
   lean: TopologyByExample.HilbertCubeWithTail.nontrivial
 lean:
   type: TopologyByExample.HilbertCubeWithTail
-  module: TopologyByExample.Theorems.Polish.Bundle14
+  module: TopologyByExample.Theorems.PolishSpacesCDHAndTail
 forms:
   subject: the Hilbert cube with an attached interval
 ---

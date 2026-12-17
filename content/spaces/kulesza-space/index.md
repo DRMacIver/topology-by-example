@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_not_weaklyLocallyCompact)"}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace
-  module: TopologyByExample.Spaces.General.Bundle26
+  module: TopologyByExample.Spaces.OpenProblemFrontierSpaces
 forms:
   subject: Kulesza's space
 ---

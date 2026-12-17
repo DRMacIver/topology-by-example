@@ -6,13 +6,28 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.BouquetSequences
-public import TopologyByExample.Theorems.Connectedness.Bundle01
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
+public import TopologyByExample.Theorems.CorkscrewDispersionTree
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin038
+public import TopologyByExample.Theorems.TinyBundle001
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle014
+public import TopologyByExample.Theorems.TinyBundle029
+public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
+public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 public import TopologyByExample.Theorems.SequentialProduct
 public import TopologyByExample.Theorems.LocallyCompactCategory
 public import TopologyByExample.Operators.SeparableProduct
-public import TopologyByExample.Operators.ConsolidatedPart02
-public import TopologyByExample.Theorems.General.Bundle26
+public import TopologyByExample.Operators.PointwiseFunctionSpace
+public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SparseTwin001
+public import TopologyByExample.Operators.SparseTwin002
+public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 
 /-!

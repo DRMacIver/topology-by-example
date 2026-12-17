@@ -5,10 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle05
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
+public import TopologyByExample.Spaces.CompactHausdorffBatch9LuzinCompactS
+public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
+public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
+public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
+public import TopologyByExample.Spaces.ContinuumFan
+public import TopologyByExample.Spaces.LabelledOmegaOne
+public import TopologyByExample.Spaces.LexicographicHilbertCube
+public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
+public import TopologyByExample.Spaces.OmegaAxes
+public import TopologyByExample.Spaces.RigidTreeProperties
+public import TopologyByExample.Spaces.SparseTwin003
+public import TopologyByExample.Spaces.SparseTwin045
 public import TopologyByExample.Theorems.SequentialProduct
-public import TopologyByExample.Theorems.General.Bundle26
+public import TopologyByExample.Theorems.ClosedCoverTransfers
+public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.FactorTransfers
 
 /-!
 # Lexicographic squares over Franklin's compactum

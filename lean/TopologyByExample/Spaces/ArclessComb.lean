@@ -5,11 +5,32 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SpaceProperties.Bundle01
+public import TopologyByExample.Theorems.SpaceProperties.LineTwoOriginsPowerArc
+public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
+public import TopologyByExample.Theorems.SparseTwin075
+public import TopologyByExample.Theorems.TinyBundle012
+public import TopologyByExample.Theorems.TinyBundle016
+public import TopologyByExample.Theorems.TinyBundle025
+public import TopologyByExample.Theorems.TinyBundle058
 public import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Topology.Separation.Connected
-import TopologyByExample.Theorems.Polish.Bundle01
-import TopologyByExample.Spaces.General.Bundle24
+import TopologyByExample.Theorems.LeafBundle028
+import TopologyByExample.Theorems.MengerNotHurewicz
+import TopologyByExample.Theorems.MillerStageCurves
+import TopologyByExample.Theorems.SparseTwin001
+import TopologyByExample.Theorems.SparseTwin010
+import TopologyByExample.Theorems.SparseTwin012
+import TopologyByExample.Theorems.SparseTwin023
+import TopologyByExample.Theorems.TinyBundle002
+import TopologyByExample.Theorems.TinyBundle004
+import TopologyByExample.Spaces.ArclessDecomposableProperties
+import TopologyByExample.Spaces.CollapsedSpine
+import TopologyByExample.Spaces.CountableDeletionApex
+import TopologyByExample.Spaces.DoorPairs
+import TopologyByExample.Spaces.FewMapsLimits
+import TopologyByExample.Spaces.LeafBundle012
+import TopologyByExample.Spaces.LeafBundle013
+import TopologyByExample.Spaces.OscillatoryGraph
 
 /-!
 # Three combs made from an arcless continuum

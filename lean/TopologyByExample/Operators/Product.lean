@@ -7,12 +7,11 @@ module
 
 public import TopologyByExample.Operators.Sum
 import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Separation axioms and connectedness properties of binary products

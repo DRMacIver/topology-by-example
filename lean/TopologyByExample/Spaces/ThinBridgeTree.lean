@@ -5,10 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.General.Bundle22
-public import TopologyByExample.Theorems.Polish.Bundle18
-public import TopologyByExample.Theorems.Polish.Bundle03
-public import TopologyByExample.Theorems.General.Bundle26
+public import TopologyByExample.Theorems.BridgeClassical
+public import TopologyByExample.Theorems.BridgeClassicalProfiles
+public import TopologyByExample.Theorems.ConvergentFreeSequence
+public import TopologyByExample.Theorems.HereditarySeparability
+public import TopologyByExample.Theorems.LeafBundle028
+public import TopologyByExample.Theorems.TinyBundle059
+public import TopologyByExample.Theorems.TinyBundle068
+public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
+public import TopologyByExample.Theorems.FrechetCWBaire
+public import TopologyByExample.Theorems.LeafBundle022
+public import TopologyByExample.Theorems.TinyBundle010
+public import TopologyByExample.Theorems.ClosedCoverTransfers
+public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.FactorTransfers
 
 /-!
 # A separable Lindelöf biconnected space without a dispersion point

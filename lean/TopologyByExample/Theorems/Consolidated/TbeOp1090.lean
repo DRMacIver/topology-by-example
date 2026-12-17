@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.General.Bundle22
+public import TopologyByExample.Theorems.ConvergentFreeSequence
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp1090`

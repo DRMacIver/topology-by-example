@@ -9,7 +9,9 @@ public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Order.Filter.Ultrafilter.Cardinality
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Theorems.LeafBundle021
+public import TopologyByExample.Theorems.LeafBundle028
+public import TopologyByExample.Theorems.OrdinalCardinalities
 
 /-!
 # Cellularity and cardinality of σ-compact and Lindelöf extremally disconnected spaces under CH

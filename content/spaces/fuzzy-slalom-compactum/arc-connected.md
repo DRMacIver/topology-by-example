@@ -2,6 +2,7 @@
 value: true
 status: lean
 lean: TopologyByExample.FuzzySlalom.arcConnected
+lean_proof: "@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ TopologyByExample.FuzzySlalom.arcConnected inferInstance"
 ---
 For fuzzy small slaloms $f, g$ and $t \in [0, 1]$, both $\min(f, g)$ and
 $\min(g, \min(1, f + t))$ remain supported in the bounding small slalom of $f$ or $g$ and commute

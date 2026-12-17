@@ -5,12 +5,34 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.General.Bundle02
+public import TopologyByExample.Theorems.IncidenceAxes
+public import TopologyByExample.Theorems.LinesWithOrigins
+public import TopologyByExample.Theorems.SparseTwin001
+public import TopologyByExample.Theorems.SparseTwin003
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin011
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin023
+public import TopologyByExample.Theorems.SparseTwin051
+public import TopologyByExample.Theorems.SparseTwin062
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Sapirovskii.Bundle01
-public import TopologyByExample.Theorems.CompactAbelian.Bundle01
+public import TopologyByExample.Theorems.Sapirovskii.Basic
+public import TopologyByExample.Theorems.Sapirovskii.Dyadic
+public import TopologyByExample.Theorems.Sapirovskii.Mapping
+public import TopologyByExample.Theorems.Sapirovskii.Splitting
+public import TopologyByExample.Theorems.SparseTwin088
+public import TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable
+public import TopologyByExample.Theorems.CompactAbelian.L2ConvolutionCompact
+public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
+public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotient
+public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientOnto
+public import TopologyByExample.Theorems.SparseTwin049
 public import TopologyByExample.Theorems.Separation
 public import Mathlib.Topology.Compactness.Lindelof
 

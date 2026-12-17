@@ -7,12 +7,38 @@ module
 
 public import Mathlib.Topology.Sequences
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle02
+public import TopologyByExample.Spaces.FranklinRajagopalan
+public import TopologyByExample.Spaces.FranklinRajagopalanInitial
+public import TopologyByExample.Spaces.FranklinRajagopalanPoint
+public import TopologyByExample.Spaces.InjectiveMADCompact
+public import TopologyByExample.Spaces.TinyBundle007
+public import TopologyByExample.Spaces.OrderedTree
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Connectedness.Bundle01
-public import TopologyByExample.Theorems.General.Bundle08
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Theorems.ArcPathTools
+public import TopologyByExample.Theorems.CorkscrewDispersionTree
+public import TopologyByExample.Theorems.LeafBundle007
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.SparseTwin003
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin011
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin038
+public import TopologyByExample.Theorems.TinyBundle001
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle013
+public import TopologyByExample.Theorems.TinyBundle032
+public import TopologyByExample.Theorems.TreeIncidenceRealisation
+public import TopologyByExample.Theorems.LeafBundle015
+public import TopologyByExample.Theorems.Networks
+public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.PointAttachment
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle019
+public import TopologyByExample.Theorems.SparseTwin004
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin012
 
 /-!
 # The fuzzy tower compactum

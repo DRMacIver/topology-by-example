@@ -1,0 +1,21 @@
+problem_id: TBE-OP-6011
+resolution: disproved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CorkscrewBernsteinCompactOpen.op6011
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/896
+notes: 'No: composition is not continuous. A homeomorphism of the base X lifts to the complete Bernstein
+  space B over X by moving vertices and the ends of every edge, keeping the position along the edge. A
+  compact set K of B involves only a compact set of vertices, and near a point x0 of X the points of K
+  attached to other vertices lie on edges whose ends both lie in any prescribed neighbourhood of x0. At
+  the upper end x0 of the Tychonoff corkscrew, which has no compact neighbourhood and is the limit of
+  isolated points (dense in the corkscrew), take a basic identity neighbourhood controlled by K and an
+  open set V around the vertex x0. The lift of the transposition of an isolated point u near x0 with an
+  isolated point b near x0 that is not a vertex of K moves points of K only inside V, the lift of the
+  transposition of b with an isolated point c far away that is not a vertex of K fixes K, and their composite
+  sends the vertex u to the vertex c outside a fixed open set. The general criterion is CorkscrewBernsteinCompactOpen.not_compactOpenHomeoGroup.
+  The proof uses no hypothesis beyond ZFC. Not checked by a human. Not claimed as new.'
+points: 20

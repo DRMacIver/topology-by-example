@@ -5,7 +5,7 @@ construction:
   args: [nat-upper-alexandrov]
 lean:
   type: "TopologyByExample.ClosedExtension TopologyByExample.NatUpperSpace"
-  module: TopologyByExample.Spaces.DomainTheory.Bundle03
+  module: TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 forms:
   subject: the closed extension of the upper-set natural numbers
 ---

@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ListDispersion.Space
-  module: TopologyByExample.Spaces.General.Bundle02
+  module: TopologyByExample.Spaces.SparseTwin047
 forms:
   subject: the countable list space with a dispersion point
 ---

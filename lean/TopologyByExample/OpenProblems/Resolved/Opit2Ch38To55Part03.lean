@@ -21,16 +21,16 @@ import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.Topology.UniformSpace.OfCompactT2
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Axioms.ConsolidatedPart02
+public import TopologyByExample.Axioms.Independence.CH
+public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.OpenProblems.Opit2Ch38To55
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart02
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer005
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch38To55Part02
-public import TopologyByExample.Theorems.CompactAbelian.Bundle01
-public import TopologyByExample.Theorems.Consolidated.GeneralPart07
-public import TopologyByExample.Theorems.Consolidated.GeneralPart10
-public import TopologyByExample.Theorems.Consolidated.GeneralPart11
+public import TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer017
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer015
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer023
 public import TopologyByExample.Theorems.Consolidated.ReflexiveRepresentability
 public import TopologyByExample.Theorems.Consolidated.TbeOp0879
 
@@ -212,7 +212,7 @@ theorem displacement_of_continuous (act : UnitarySOT H → X → X)
   have h : {1} ×ˢ (univ : Set X) ⊆ U := by
     rintro ⟨g, x⟩ ⟨hg, _⟩
     change g = 1 at hg
-    simp [U, hg, ho, hη]
+    simp only [hg, mem_ofPred_eq, ho, dist_self, hη, U]
   obtain ⟨u, v, hu, _, h₁, hv, huv⟩ :=
     generalized_tube_lemma isCompact_singleton isCompact_univ hU h
   have hmem : u ∈ 𝓝 (1 : UnitarySOT H) := hu.mem_nhds (h₁ rfl)
@@ -625,14 +625,14 @@ theorem obstruction {X : Type*} (a' b' : Fin 3 → Perm X) (o : X)
     intro v hv
     induction hv using Subgroup.closure_induction with
     | mem x hx => obtain ⟨j, rfl⟩ := hx; exact fun i => hcomm i j
-    | one => simp
+    | one => simp only [mul_one, one_mul, implies_true]
     | mul x y _ _ hx hy => intro i; rw [← mul_assoc, hx i, mul_assoc, hy i, mul_assoc]
     | inv x _ hx => intro i; rw [mul_inv_eq_iff_eq_mul, mul_assoc, hx i, inv_mul_cancel_left]
   have hΛ : ∀ w ∈ Λ, ∀ v ∈ Ρ, w * v = v * w := by
     intro w hw
     induction hw using Subgroup.closure_induction with
     | mem x hx => obtain ⟨i, rfl⟩ := hx; exact fun v hv => hΡ v hv i
-    | one => simp
+    | one => simp only [one_mul, mul_one, implies_true]
     | mul x y _ _ hx hy =>
       intro v hv; rw [mul_assoc, hy v hv, ← mul_assoc, hx v hv, mul_assoc]
     | inv x _ hx =>
@@ -654,7 +654,7 @@ theorem obstruction {X : Type*} (a' b' : Fin 3 → Perm X) (o : X)
       obtain ⟨v, hv, hxv⟩ := ih
       refine ⟨v⁻¹, inv_mem hv, Perm.inv_eq_iff_eq.2 ?_⟩
       rw [← Perm.mul_apply, hΛ x hx _ (inv_mem hv), Perm.mul_apply, hxv]
-      simp
+      simp only [Perm.coe_inv, symm_apply_apply]
   have hfix : ∀ r ∈ Λ, r o = o → ∀ y ∈ MulAction.orbit Λ o, r y = y := by
     rintro r hr hro _ ⟨w, rfl⟩
     obtain ⟨v, hv, hwv⟩ := horb w w.property
@@ -722,13 +722,13 @@ theorem not_hasKirchbergProperty :
     have h := ha' i (ι x) (List.mem_toFinset.2 (List.mem_map_of_mem hx))
     rw [Perm.mul_apply, Perm.inv_eq_iff_eq] at h
     rw [h]
-    simp [a, Equiv.permCongr_apply]
+    simp only [permCongr_apply, symm_apply_apply, coe_mulLeft, a]
   have hB : ∀ j, ∀ x ∈ P, b' j (ι x) = ι (x * (s j)⁻¹) := by
     intro j x hx
     have h := hb' j (ι x) (List.mem_toFinset.2 (List.mem_map_of_mem hx))
     rw [Perm.mul_apply, Perm.inv_eq_iff_eq] at h
     rw [h]
-    simp [b, Equiv.permCongr_apply]
+    simp only [permCongr_apply, symm_apply_apply, coe_mulRight, b]
   have hAinv : ∀ i x, (s i)⁻¹ * x ∈ P → (a' i)⁻¹ (ι x) = ι ((s i)⁻¹ * x) := by
     intro i x hx
     rw [Perm.inv_eq_iff_eq, hA i _ hx, mul_inv_cancel_left]
@@ -850,7 +850,7 @@ theorem l1_eq_zero {x : ExpL1Group S} (hx : l1 x = 0) : x = 0 := by
     (Finsupp.mem_support_iff.2 h)))
 
 theorem l1_single (s : S) (a : ℝ) : l1 (equiv (Finsupp.single s a)) = |a| := by
-  simp [l1]
+  simp only [l1, LinearEquiv.symm_apply_apply, abs_zero, Finsupp.sum_single_index]
 
 /-- The positive definite function `exp (-‖x‖₁)`. -/
 noncomputable def expL1 (S : Type*) : PosDefFun (ExpL1Group S) :=
@@ -874,7 +874,7 @@ theorem normFun_eq (x : ExpL1Group S) :
 /-- The invariant norm of `ExpL1Group S`, as an additive group norm. -/
 noncomputable def addGroupNorm : AddGroupNorm (ExpL1Group S) where
   toFun := normFun
-  map_zero' := by simp [normFun]
+  map_zero' := by simp only [normFun, l1_zero, neg_zero, exp_zero, sub_self, mul_zero, sqrt_zero]
   add_le' x y := by
     rw [normFun_eq, normFun_eq, normFun_eq]
     calc ‖gnsVec (expL1 S) (x + y) - gnsVec (expL1 S) 0‖
@@ -1041,7 +1041,7 @@ private def twice (A : Sq n) : Sq (n * n) := fun i j ↦
 
 private theorem twice_apply (A : Sq n) (a b : Fin n × Fin n) :
     twice A (finProdFinEquiv a) (finProdFinEquiv b) = A a.1 b.1 * A a.2 b.2 := by
-  simp [twice]
+  simp only [twice, Equiv.symm_apply_apply]
 
 private theorem twice_id : twice (matId n) = matId (n * n) := by
   funext i j
@@ -1065,7 +1065,7 @@ private def tensorSquare (π : FinUnitaryRep G n) : FinUnitaryRep G (n * n) :=
   ⟨⟨fun g ↦ ⟨twice (π.val g).val, by
       have ha (A : Sq n) : adj (twice A) = twice (adj A) := by
         funext i j
-        simp [twice, adj, star_mul']
+        simp only [adj, twice, finProdFinEquiv_symm_apply, star_mul', RCLike.star_def]
       have hu : matMul (twice (π.val g).val) (adj (twice (π.val g).val)) = matId (n * n) := by
         rw [ha, ← twice_mul, unitary_adj, twice_id]
       exact fun i j ↦ congrFun (congrFun hu i) j⟩, continuous_of_discreteTopology⟩,
@@ -1133,13 +1133,13 @@ private theorem plusTriv_apply (p : ChuQuasiDual G) (π : FinUnitaryRep G n) :
     (fun g ↦ by
       refine ⟨fun i j ↦ ?_, fun i j ↦ ?_, fun i j ↦ ?_, fun i j ↦ ?_⟩
       · change pad (π.val g).val i.castSucc j.castSucc = _
-        simp [pad]
+        simp only [pad, RCLike.star_def, Fin.lastCases_castSucc]
       · fin_cases i; fin_cases j
         change pad (π.val g).val (Fin.last n) (Fin.last n) = 1
-        simp [pad]
+        simp only [pad, RCLike.star_def, Fin.lastCases_last]
       · fin_cases j
         change pad (π.val g).val i.castSucc (Fin.last n) = 0
-        simp [pad]
+        simp only [pad, RCLike.star_def, Fin.lastCases_castSucc, Fin.lastCases_last]
       · fin_cases i
         change pad (π.val g).val (Fin.last n) j.castSucc = 0
         simp [pad])
@@ -1295,7 +1295,7 @@ private lemma pushAway_avoids_ray (u : ThreeSphere) (t : ℝ) (x : ThreeSphere)
     Real.norm_of_nonneg (add_nonneg ha hc)] at hr
   rw [← hr, one_smul] at hx
   have hu : x = u := Subtype.ext hx
-  simp [c, hu] at hr
+  simp only [hu, dist_self, zero_mul, sub_zero, zero_le_one, sup_of_le_right, mul_one, c] at hr
   linarith
 
 private lemma pushAway_ne_zero (u : ThreeSphere) (t : ℝ) (x : ThreeSphere) :
@@ -1935,7 +1935,7 @@ theorem isBoundedGroup : IsBoundedGroup IntervalGroup := by
     induction j with
     | zero =>
       have : t 0 = 0 := Subtype.ext (by simp [t])
-      simp [this, chain_zero]
+      simp only [this, chain_zero, inv_one, CharP.cast_eq_zero, add_zero, Std.le_refl]
     | succ j ih =>
       have hstep : ((chain g (t j))⁻¹)⁻¹ * (chain g (t (j + 1)))⁻¹ ∈ U := by
         rw [inv_inv]
@@ -2051,7 +2051,8 @@ theorem not_isBoundedFSINGroup : ¬ IsBoundedFSINGroup IntervalGroup := by
     ⟨1, fun g => by
       have := (g half).property; simp only [mem_Icc] at this; rw [abs_le]; constructor <;> linarith⟩
     (fun ε hε => ⟨_, isOpen_ball ε, one_mem_ball hε, fun x y hxy => by
-      have hx : x half = (x * y⁻¹) (y half) := by simp
+      have hx : x half = (x * y⁻¹) (y half) := by simp only [IntervalGroup.mul_apply,
+          inv_apply_self]
       rw [hx]
       exact (abs_sub_le_dist _ _).trans_lt hxy⟩)
   obtain ⟨V, hV, h1, hVf⟩ := key (1 / 2) (by norm_num)
@@ -2185,7 +2186,7 @@ private def flip (s : Set ℕ) : ℕ ⊕ ℕ → ℕ ⊕ ℕ := by
 
 private theorem flip_code (s : Set ℕ) (n : ℕ) : flip s (.inr (code s n)) = .inl n := by
   have h : code s n ∈ range (code s) := mem_range_self n
-  simp [flip, h, (code_eq h.choose_spec).1]
+  simp only [flip, mem_range, Sum.elim_inr, h, ↓reduceDIte, (code_eq h.choose_spec).1]
 
 private theorem invol (s : Set ℕ) : Function.Involutive (flip s) := by
   rintro (n | m)
@@ -2193,7 +2194,7 @@ private theorem invol (s : Set ℕ) : Function.Involutive (flip s) := by
   · by_cases h : m ∈ range (code s)
     · obtain ⟨n, rfl⟩ := h
       rw [flip_code]; rfl
-    · simp [flip, h]
+    · simp only [flip, mem_range, Sum.elim_inr, h, ↓reduceDIte]
 
 private theorem throw (s t : Set ℕ) (k : ℕ) (hk : ¬(k ∈ s ↔ k ∈ t)) (n : ℕ) :
     (flip s (flip t (.inl n)) = .inl n ∧ n ≤ k) ∨
@@ -2472,7 +2473,8 @@ noncomputable def LinIsoOp.toCLM (T : LinIsoOp V) : V →L[ℝ] V :=
   LinearMap.mkContinuous
     { toFun := T.val
       map_add' := T.property.1
-      map_smul' := T.property.2.1 } 1 fun x => by simp [T.property.2.2.2 x]
+      map_smul' := T.property.2.1 } 1 fun x => by simp only [LinearMap.coe_mk, AddHom.coe_mk,
+          T.property.2.2.2 x, one_mul, Std.le_refl]
 
 @[simp] theorem LinIsoOp.toCLM_apply (T : LinIsoOp V) (x : V) : LinIsoOp.toCLM T x = T.val x :=
   rfl
@@ -2495,7 +2497,8 @@ theorem exists_mem_nhds_shuffle_of_isReflexivelyRep {G : Type} [Group G] [Topolo
     exact ⟨v, ContinuousLinearMap.ext fun φ => (hv φ).symm⟩
   let ρ : G →* (V →L[ℝ] V) :=
     { toFun := fun g => LinIsoOp.toCLM (h g)
-      map_one' := ContinuousLinearMap.ext fun x => by simp [hone]
+      map_one' := ContinuousLinearMap.ext fun x => by simp only [LinIsoOp.toCLM_apply, hone,
+          one_apply_eq_self]
       map_mul' := fun g₁ g₂ => ContinuousLinearMap.ext fun x => by simp [hmul] }
   have hρ : ∀ g x, ρ g x = (h g).val x := fun _ _ => rfl
   have hiso : ∀ g x, ‖ρ g x‖ = ‖x‖ := fun g x => (h g).property.2.2.2 x
@@ -2524,11 +2527,12 @@ theorem exists_mem_nhds_shuffle_of_isReflexivelyRep {G : Type} [Group G] [Topolo
 theorem wordProd_append {M : Type*} [Monoid M] (w₁ w₂ : List (ℕ → M)) (ns : List ℕ) :
     wordProd (w₁ ++ w₂) ns = wordProd w₁ ns * wordProd w₂ (ns.drop w₁.length) := by
   induction w₁ generalizing ns with
-  | nil => simp
+  | nil => simp only [List.nil_append, wordProd_nil, List.length_nil, List.drop_zero, one_mul]
   | cons s w ih =>
     cases ns with
     | nil => simp [wordProd]
-    | cons n ns => simp [ih, mul_assoc]
+    | cons n ns => simp only [List.cons_append, wordProd_cons_cons, ih, List.length_cons,
+        List.drop_succ_cons, mul_assoc]
 
 /-- **Criterion for non-representability.** Let `G` embed topologically and additively into
 `C(K, ℝ)`, `K` compact. Suppose that `fₙ : K → [0, 1]` is increasing in `n`, that for `m < l`
@@ -2569,10 +2573,12 @@ theorem not_isReflexivelyRep_of_continuousMap {G : Type} [Group G] [TopologicalS
   have hkpos : (0 : ℝ) < k := by positivity
   have hcpos : 0 < c := inv_pos.2 hkpos
   have hcr : c < r := by
-    calc c = 1 / ((k₀ : ℝ) + 1) := by simp [hc, hk]
+    calc c = 1 / ((k₀ : ℝ) + 1) := by simp only [hc, hk, Nat.cast_add, Nat.cast_one, one_div]
       _ < r := hk₀
-  have hia : ∀ n x, ι (a k n) x = c * f n x := fun n x => by simp [a, hγ, hc]
-  have hib : ∀ n x, ι (b k n) x = -(c * f n x) := fun n x => by simp [b, hιinv, hγ, hc]
+  have hia : ∀ n x, ι (a k n) x = c * f n x := fun n x => by simp only [hγ, ContinuousMap.coe_smul,
+      Pi.smul_apply, smul_eq_mul, hc, a]
+  have hib : ∀ n x, ι (b k n) x = -(c * f n x) := fun n x => by simp only [hιinv, hγ,
+      ContinuousMap.neg_apply, ContinuousMap.coe_smul, Pi.smul_apply, smul_eq_mul, hc, b]
   -- alternating products are small
   have halt_bound : ∀ (x : K) (j : ℕ) (ns : List ℕ) (M : ℕ), ns.length = 2 * j →
       ns.Pairwise (· < ·) → (∀ n ∈ ns, M ≤ n) →
@@ -2653,13 +2659,13 @@ theorem not_isReflexivelyRep_of_continuousMap {G : Type} [Group G] [TopologicalS
       List.take_of_length_le hlslen.le]
     have hs1 : (ms.map fun n => -(c * f n x)).sum = 0 := by
       rw [List.map_congr_left (g := fun _ => (0 : ℝ)) fun n hn => by simp [hms0 n hn]]
-      simp
+      simp only [List.map_const', List.sum_replicate, nsmul_zero]
     have hs2 : (ls.map fun n => c * f n x).sum = k * c := by
       rw [List.map_congr_left (g := fun _ => c) fun n hn => by simp [hls1 n hn]]
-      simp [hlslen]
+      simp only [List.map_const', hlslen, List.sum_replicate, nsmul_eq_mul]
     rw [hs1, hs2, hc]
     field_simp
-    simp
+    simp only [zero_add]
   have := ContinuousMap.norm_coe_le_norm (ι (wordProd (blockWord (b k) (a k) k) ns)) x
   rw [hval] at this
   have h' : ‖ι (wordProd (blockWord (b k) (a k) k) ns)‖ < 1 := by
@@ -3011,7 +3017,7 @@ theorem dist_mark_side (x y : Pt) (n : ℕ) (s : Bool) (k : ℕ) :
     dist (Pt.fan x y n (.mark s k)) (side s x y) = (2⁻¹ : ℝ) ^ (k + 1) := by
   have := dist_par (fan_ne_root x y n (.mark s k))
   rw [show par (Pt.fan x y n (.mark s k)) = side s x y from rfl] at this
-  rw [this]; simp [wt]
+  rw [this]; simp only [wt, inv_pow, NNReal.coe_inv, NNReal.coe_pow, NNReal.coe_ofNat]
 
 theorem dist_slot_neg (x y : Pt) (n : ℕ) (s : Bool) (k J : ℕ) :
     dist (Pt.fan x y n (.slot s k (-(J : ℤ)))) (Pt.fan x y n (.mark s k)) =
@@ -3031,7 +3037,7 @@ theorem dist_slot_pos (x y : Pt) (n : ℕ) (s : Bool) (k J : ℕ) :
   rw [hp] at this
   rw [this, wt_slot]
   have : ((J : ℤ) + 1).natAbs = J + 1 := by omega
-  simp [this]
+  simp only [inv_pow, this, NNReal.coe_mul, NNReal.coe_inv, NNReal.coe_pow, NNReal.coe_ofNat]
 
 theorem tendsto_slot_neg (x y : Pt) (n : ℕ) (s : Bool) (k : ℕ) :
     Tendsto (fun J : ℕ => Pt.fan x y n (.slot s k (-(J : ℤ)))) atTop
@@ -3319,7 +3325,7 @@ private theorem match_maps {M : Type} [AddCommGroup M] [Module ℂ M] [FiniteDim
   refine ⟨w, fun x => (hw (f.rangeRestrict x)).trans ?_⟩
   change g (r (f.rangeRestrict x)) = g x
   rw [← sub_eq_zero, ← map_sub, ← norm_eq_zero, ← h, map_sub, he]
-  simp
+  simp only [LinearMap.codRestrict_apply, sub_self, norm_zero]
 
 private theorem match_pair (e j f k : V →ₗᵢ[ℂ] H)
     (h : ∀ x y, inner ℂ (e x) (j y) = inner ℂ (f x) (k y)) :
@@ -3340,7 +3346,7 @@ private theorem defect (T : V →L[ℂ] V) (ht : ∀ x, ‖T x‖ ≤ ‖x‖) :
   have : CompleteSpace V := FiniteDimensional.completeSpace ℂ V
   let P := 1 - star T * T
   have hp (x : V) : inner ℂ (P x) x = ((‖x‖ ^ 2 - ‖T x‖ ^ 2 : ℝ) : ℂ) := by
-    simp [P, inner_sub_left, ContinuousLinearMap.star_eq_adjoint,
+    simp [P, ContinuousLinearMap.star_eq_adjoint, inner_sub_left,
       ContinuousLinearMap.adjoint_inner_left, inner_self_eq_norm_sq_to_K]
   have hP : 0 ≤ P := by
     rw [ContinuousLinearMap.nonneg_iff_isPositive, ContinuousLinearMap.isPositive_iff_complex]
@@ -3491,7 +3497,7 @@ private theorem unit_ball (E : Submodule ℂ H) [FiniteDimensional ℂ E]
   have ha : {1} ×ˢ S ⊆ U := by
     rintro ⟨g, x⟩ ⟨hg, _⟩
     change g = 1 at hg
-    simp [U, hg, UnitarySOT.one_apply, hδ]
+    simp only [hg, mem_ofPred_eq, UnitarySOT.one_apply, sub_self, norm_zero, hδ, U]
   obtain ⟨u, v, h₁, _, h₂, h₃, h₄⟩ :=
     generalized_tube_lemma isCompact_singleton (isCompact_sphere _ _) hu ha
   filter_upwards [h₁.mem_nhds (h₂ (mem_singleton (1 : UnitarySOT H)))] with g hg
@@ -3501,7 +3507,8 @@ private theorem unit_ball (E : Submodule ℂ H) [FiniteDimensional ℂ E]
     simp [show g 0 = 0 from map_zero (toLIE g)]
   have hn := norm_pos_iff.mpr hx
   let a := (‖x‖ : ℂ)⁻¹
-  have he : ‖a‖ = ‖x‖⁻¹ := by simp [a]
+  have he : ‖a‖ = ‖x‖⁻¹ := by simp only [← Submodule.norm_coe, norm_inv, Complex.norm_real,
+      norm_norm, a]
   have hy : a • x ∈ S := by
     rw [Metric.mem_sphere, dist_zero_right, norm_smul, he, inv_mul_cancel₀ hn.ne']
   have hb : ‖toLIE g (a • (x : H)) - a • (x : H)‖ < δ :=
@@ -3705,7 +3712,7 @@ theorem not_isReflexivelyRep_of_cZero {G : Type} [Group G] [TopologicalSpace G]
     induction x using OnePoint.rec <;> simp; split_ifs <;> norm_num
   · intro x m n hmn
     induction x using OnePoint.rec with
-    | infty => simp
+    | infty => simp only [cZeroIndicator_infty, Std.le_refl]
     | coe i =>
       simp only [cZeroIndicator_some]
       split_ifs with h1 h2 <;> norm_num
@@ -3752,8 +3759,8 @@ theorem not_isReflexivelyRep_of_continuousMap_unitInterval {G : Type} [Group G]
     (hmul : ∀ x y, ι (x * y) = ι x + ι y) (hsurj : Surjective ι) :
     ¬ IsReflexivelyRep G := by
   refine not_isReflexivelyRep_of_continuousMap ι hι hmul unitIntervalRamp ?_ ?_ ?_ ?_ ?_
-  · intro n x; simp
-  · intro n x; simp
+  · intro n x; simp only [unitIntervalRamp_apply, le_inf_iff, zero_le_one, le_sup_left, and_self]
+  · intro n x; simp only [unitIntervalRamp_apply, inf_le_left]
   · intro x m n hmn
     have hx : (0 : ℝ) ≤ x := x.property.1
     have hpow : (2 : ℝ) ^ (m + 1) ≤ 2 ^ (n + 1) :=
@@ -3839,7 +3846,7 @@ theorem norm_mul_sub_self (a b : Matrix.unitaryGroup (Fin n) ℂ) :
 
 /-- The identity has length `0`. -/
 theorem uLen_one : uLen (1 : Matrix.unitaryGroup (Fin n) ℂ) = 0 := by
-  simp [uLen]
+  simp only [uLen, OneMemClass.coe_one, sub_self, norm_zero]
 
 /-- `uLen u > 0` exactly when `u ≠ 1`. -/
 theorem uLen_pos {u : Matrix.unitaryGroup (Fin n) ℂ} (hu : u ≠ 1) : 0 < uLen u := by
@@ -4027,7 +4034,8 @@ theorem uLen_tail_le {n : ℕ} (π : FinUnitaryRep G n) (w : ℕ → G) (S : Set
       ∑ j ∈ Finset.Ico M N, uLen (repHom π (factor w S j)) := by
   intro N hN
   induction N, hN using Nat.le_induction with
-  | base => simp [uLen_one]
+  | base => simp only [inv_mul_cancel, map_one, uLen_one, Std.le_refl, Finset.Ico_eq_empty_of_le,
+      Finset.sum_empty]
   | succ N hMN ih =>
     rw [partProd, ← mul_assoc, map_mul, Finset.sum_Ico_succ_top hMN]
     exact (isThomLength_uLen.mul_le _ _).trans (by linarith)
@@ -4062,8 +4070,10 @@ theorem chuElem_ne {w : ℕ → G} (hw : Decays w) {S T : Set ℕ} {i : ℕ}
     intro N hN
     obtain ⟨a, haS⟩ : ∃ a, partProd w S i = a := ⟨_, rfl⟩
     have hTa : partProd w T i = a := (partProd_eq_of_agree w hST i le_rfl).symm.trans haS
-    have hS1 : partProd w S (i + 1) = a * w i := by simp [partProd, factor, hiS, haS]
-    have hT1 : partProd w T (i + 1) = a := by simp [partProd, factor, hiT, hTa]
+    have hS1 : partProd w S (i + 1) = a * w i := by simp only [partProd, haS, factor, hiS,
+        ↓reduceIte]
+    have hT1 : partProd w T (i + 1) = a := by simp only [partProd, hTa, factor, hiT, ↓reduceIte,
+        mul_one]
     obtain ⟨tS, eS', htS⟩ : ∃ t, partProd w S N = partProd w S (i + 1) * t ∧
         t = (partProd w S (i + 1))⁻¹ * partProd w S N := ⟨_, by group, rfl⟩
     obtain ⟨tT, eT', htT⟩ : ∃ t, partProd w T N = partProd w T (i + 1) * t ∧
@@ -4278,7 +4288,7 @@ theorem value_one (π : FinUnitaryRep G n) : value 1 π = 1 := by
   change Matrix.of (π.val 1).val = _
   rw [π.property.1]
   ext i j
-  simp [matId, Matrix.one_apply]
+  simp only [Matrix.of_apply, matId, Matrix.one_apply]
 
 /-- Multiplication is pointwise. -/
 theorem value_mul (a b : D) (π : FinUnitaryRep G n) :

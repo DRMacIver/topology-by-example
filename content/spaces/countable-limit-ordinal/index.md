@@ -16,7 +16,7 @@ cross_ids:
   pi-base: S000033
 construction: base
 lean:
-  module: TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+  module: TopologyByExample.Theorems.SparseTwin015
 forms:
   subject: 'the ordinal space of a countable limit ordinal above $\omega$'
 ---

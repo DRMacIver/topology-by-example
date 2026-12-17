@@ -7,8 +7,10 @@ module
 
 public import TopologyByExample.Theorems.PortProduct
 public import TopologyByExample.Operators.SeparableProduct
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle12
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle06
+public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
+public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
+public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
+public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 
 /-!
 # Products over thin bridge trees

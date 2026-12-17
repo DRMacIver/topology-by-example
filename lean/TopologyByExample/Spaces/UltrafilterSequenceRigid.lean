@@ -5,12 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle05
+public import TopologyByExample.Spaces.LeafBundle016
+public import TopologyByExample.Spaces.RigidTreeAttachment
+public import TopologyByExample.Spaces.RigidTreeLayer
+public import TopologyByExample.Spaces.RigidTreeRefinement
 public import TopologyByExample.Spaces.UltrafilterSequence
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Separation.Bundle04
+public import TopologyByExample.Theorems.LeafBundle031
+public import TopologyByExample.Theorems.SeparationMore
 public import Mathlib.Topology.Baire.Lemmas
 
 /-!

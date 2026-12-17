@@ -13,11 +13,19 @@ from topology_by_example.construction_queries import parse_recipe
 from topology_by_example.content import load_content
 
 HERE = Path(__file__).resolve().parent
+RENAMED = {
+    "arc-connected": "injectively-path-connected",
+    "locally-arc-connected": "locally-injectively-path-connected",
+}
 
 
 def read(filename):
     with (HERE / filename).open() as f:
         return list(csv.DictReader(f))
+
+
+def normalize_row(row):
+    return {RENAMED.get(k, k): v for k, v in row.items()}
 
 
 def leaves(expr):
@@ -45,7 +53,7 @@ def models(cnf, names):
 def metric_models(theory):
     """Independently check the restricted projection and the final DIMACS file."""
     cnf = CNF(from_file=str(HERE.parent / "quadruples/resolutions/search.cnf"))
-    names = [line.split()[2] for line in cnf.comments]
+    names = [RENAMED.get(line.split()[2], line.split()[2]) for line in cnf.comments]
     assert len(names) == len(set(names)) == cnf.nv == 68
     cnf.append([1 + names.index("metrizable")])
     initial = models(cnf, names)
@@ -60,7 +68,7 @@ def metric_models(theory):
 
 
 def main():
-    rows = read("rows.csv")
+    rows = [normalize_row(row) for row in read("rows.csv")]
     ledger = read("coverage.csv")
     assert len(rows) == len(ledger) == 297
     assert len({tuple(row.items()) for row in rows}) == len(rows)

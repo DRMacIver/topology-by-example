@@ -5,17 +5,11 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Algebra.Order.Floor.Ring
-public import Mathlib.Order.Filter.Pi
-public import Mathlib.Order.WellFounded
-public import Mathlib.SetTheory.Ordinal.Family
-public import Mathlib.Topology.Algebra.Monoid
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.Separation.Basic
 public import TopologyByExample.Spaces.SorgenfreyLine
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0219`

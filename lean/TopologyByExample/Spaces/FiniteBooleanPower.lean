@@ -5,7 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.General.Bundle26
+public import TopologyByExample.Spaces.ColumnRefinement
+public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
+public import TopologyByExample.Spaces.LeafBundle010
+public import TopologyByExample.Spaces.LeafBundle012
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 
 /-!
 # Finite subsets in the Cantor cube

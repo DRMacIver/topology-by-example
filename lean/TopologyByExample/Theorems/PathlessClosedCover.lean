@@ -9,7 +9,16 @@ public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Algebra.Module.Cardinality
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import TopologyByExample.Theorems.Connectedness.Bundle02
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.LeafBundle033
+public import TopologyByExample.Theorems.SparseTwin001
+public import TopologyByExample.Theorems.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle020
 public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.Disconnectedness
 

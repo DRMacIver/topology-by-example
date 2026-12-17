@@ -8,11 +8,12 @@ module
 public import TopologyByExample.OpenProblems.HoustonAndNadlerContinua
 public import TopologyByExample.OpenProblems.Resolved.Helpers.JonesTContinuous
 public import TopologyByExample.OpenProblems.Resolved.HoustonAndNadlerContinua
-public import TopologyByExample.Theorems.Connectedness.Bundle01
-public import TopologyByExample.Theorems.Consolidated.GeneralPart12
+public import TopologyByExample.Theorems.SparseTwin014
+public import TopologyByExample.Theorems.TinyBundle020
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer027
 public import TopologyByExample.Theorems.Consolidated.SobolewskiContinuum
 public import TopologyByExample.Theorems.Consolidated.SobolewskiContinuumPart02
-public import TopologyByExample.Theorems.Connectedness.Bundle03
+public import TopologyByExample.Theorems.TinyBundle032
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HoustonAndNadlerContinuaPart02`
@@ -274,7 +275,7 @@ end Uac
 
 open Uac
 
-/-- The model of Sobolewski's continuum is arc-connected. -/
+/-- The model of Sobolewski's continuum is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_SobX : InjectivelyPathConnectedSpace SobX := by
   have h := injectivelyPathConnectedSpace_iUnion_of_monotone stage_mono (fun n ↦ (good_stage n).2)
   unfold SobX

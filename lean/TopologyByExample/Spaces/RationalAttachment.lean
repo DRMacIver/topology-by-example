@@ -6,8 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import TopologyByExample.Spaces.RealAndMetric.Bundle05
-public import TopologyByExample.Spaces.Rationals
+public import TopologyByExample.Spaces.ArensFort
+public import TopologyByExample.Spaces.SparseTwin006
+public import TopologyByExample.Spaces.TinyBundle006
+public import TopologyByExample.Spaces.TinyBundle012
+public import TopologyByExample.Spaces.TinyBundle004
 
 /-!
 # Rational lines attached to Arens space

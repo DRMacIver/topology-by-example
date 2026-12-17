@@ -6,8 +6,25 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FanWedge
-public import TopologyByExample.Spaces.General.Bundle09
-public import TopologyByExample.Theorems.General.Bundle10
+public import TopologyByExample.Spaces.RigidTreeProperties
+public import TopologyByExample.Spaces.SmallSetLTwo
+public import TopologyByExample.Spaces.Strands
+public import TopologyByExample.Spaces.ThetaSpace
+public import TopologyByExample.Spaces.TinyBundle003
+public import TopologyByExample.Spaces.TinyBundle005
+public import TopologyByExample.Spaces.TraceCodeSpace
+public import TopologyByExample.Spaces.UncountablePetalBouquet
+public import TopologyByExample.Theorems.BooleanIncidenceFactor
+public import TopologyByExample.Theorems.BouquetClassical
+public import TopologyByExample.Theorems.LeafBundle013
+public import TopologyByExample.Theorems.LeafBundle014
+public import TopologyByExample.Theorems.LeafBundle016
+public import TopologyByExample.Theorems.LeafBundle028
+public import TopologyByExample.Theorems.MengerNotHurewicz
+public import TopologyByExample.Theorems.SparseTwin023
+public import TopologyByExample.Theorems.SparseTwin048
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle014
 public import TopologyByExample.Theorems.CountableChainCondition
 
 /-!

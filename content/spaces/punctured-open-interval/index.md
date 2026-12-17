@@ -7,7 +7,7 @@ construction:
   args: [real-line, real-line]
 lean:
   type: ℝ ⊕ ℝ
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle04
+  module: TopologyByExample.Spaces.SparseTwin038
 references:
   - {source: steen-seebach-2e, locator: 'Example 32, item 5, p. 61'}
 forms:
@@ -28,7 +28,7 @@ As the disjoint sum of two copies of the [real line](../real-line/index.md), the
 punctured open interval is
 [completely metrizable](../../theorems/sum-completely-metrizable.md),
 [second countable](../../theorems/sum-second-countable.md),
-[locally arc connected](../../theorems/sum-locally-arc-connected.md) and
+[locally injectively path connected](../../theorems/sum-locally-injectively-path-connected.md) and
 [weakly locally compact](../../theorems/sum-weakly-locally-compact.md), yet
 [not connected](../../theorems/sum-not-connected.md) and
 [not compact](../../theorems/sum-compact.md).

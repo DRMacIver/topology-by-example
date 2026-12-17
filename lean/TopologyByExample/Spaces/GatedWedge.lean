@@ -8,7 +8,9 @@ module
 public import TopologyByExample.Spaces.GatedBetaFan
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Theorems.LeafBundle021
+public import TopologyByExample.Theorems.LeafBundle028
+public import TopologyByExample.Theorems.OrdinalCardinalities
 
 /-!
 # Uncountable quotient wedge of the gated colimit power

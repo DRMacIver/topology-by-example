@@ -4,7 +4,7 @@
 {% block main %}
 <h1>Query language handbook</h1>
 <div class="prose">
-<p>The <a href="{{ root }}find.html">Find &amp; query</a> engine answers first-order questions about topological spaces, cardinal invariants, covering dimensions, constructions, qualified embeddings and continuous surjections, and set-theoretic axioms. Every answer — whether an example space, a refutation, or a pair of models witnessing independence — is built from the Lean-verified library.</p>
+<p>The <a href="{{ root }}find.html">Find &amp; query</a> engine lets mathematicians explore what is possible across topological spaces, cardinal invariants, covering dimensions, constructions, qualified embeddings and continuous surjections, and set-theoretic axioms — testing conjectures, searching for counterexamples, and surfacing unresolved questions that point to new research directions. Every answer — whether an example space, a refutation, or a split across certified consistent axiom extensions — is built from the Lean-verified library.</p>
 
 <p>This handbook is organised into four chapters. Every query shown here has a <strong>Run in Query Engine</strong> button that opens it pre-filled and executes it live in your browser.</p>
 
@@ -48,8 +48,8 @@
 <h2>Core design rules</h2>
 <ul>
   <li><strong>Explicit variables everywhere.</strong> Write <code>exists(x, connected(x) &amp; compact(x))</code> rather than bare <code>connected &amp; compact</code>. This keeps multi-space and alternating-quantifier queries unambiguous.</li>
-  <li><strong>Every answer is sound.</strong> A <code>YES</code> or <code>NO</code> answer is backed by a verified proof chain; when the current verified library does not settle a question, the engine reports <code>UNKNOWN</code> honestly rather than guessing.</li>
-  <li><strong>Ambient set-theoretic model.</strong> By default, queries are evaluated in ZFC. If a query is unknown in ZFC and axiom-extension checking is enabled, the engine automatically searches certified consistent extensions of ZFC and reports independence or one-sided consistency when found.</li>
+  <li><strong>Answers track the verified library.</strong> A <code>YES</code> or <code>NO</code> answer is backed by a proof chain from the Lean-verified library (subject to the engine’s translation and deduction rules); when the current verified library does not settle a question, the engine reports <code>UNKNOWN</code> honestly rather than guessing, and flags any open problems that settling it would affect.</li>
+  <li><strong>Ambient set-theoretic model.</strong> By default, queries are evaluated in ZFC. If a query is unknown in ZFC and axiom-extension checking is enabled, the engine searches certified consistent axiom extensions of ZFC and reports opposing outcomes or one-sided consistency when found (see <a href="{{ root }}about.html#forcing-scope">forcing certificate boundaries</a>).</li>
 </ul>
 
 <nav class="qg-pager" aria-label="Handbook navigation">

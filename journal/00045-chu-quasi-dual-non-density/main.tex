@@ -1,0 +1,442 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Quat}{\mathbb{H}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Chu}[1]{#1^{\times\times}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rowone}{\operatorname{row}_1}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\triv}{\mathbf{1}}
+
+\title[Failure of Density in the Chu Quasi-Dual]{Failure of Density of a Topological Group in Its Chu Quasi-Dual}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that there exists a discrete maximally almost periodic (MAP) topological group $G$ for which the image of the canonical evaluation homomorphism $\varepsilon : G \to \Chu{G}$ is not dense in the Chu quasi-dual $\Chu{G}$ equipped with its compact-open topology, and for which $\varepsilon$ does not yield a topological group isomorphism between the Bohr compactifications $bG$ and $b(\Chu{G})$. Specifically, let $G$ be the discrete group of null-homotopic continuous self-maps of the unit three-sphere $S^3$ under pointwise quaternion multiplication. We show that every finite-dimensional unitary representation $\pi$ of $G$ has only finitely many exceptional points on $S^3$ where every neighbourhood fails to have abelian image, and kills all sufficiently small maps supported inside an open set with abelian image via a local two-commutator factorisation. Modifying the identity map of $S^3$ inside a small admissible ball produces a null-homotopic map whose image under $\pi$ is independent of the choice of ball; assembling these values yields a continuous quasi-representation $p \in \Chu{G}$ whose restriction to the compact family of two-dimensional point-evaluation representations recovers $\id_{S^3}$. Since every null-homotopic self-map of $S^3$ sends some point to its antipode and this condition is closed in $C(S^3, S^3)$, $p$ lies outside $\cl{\varepsilon(G)}$. Moreover, preservation of the alternating line in the tensor square of each point-evaluation representation forces restriction to define a continuous homomorphism $\tau : \Chu{G} \to C(S^3, S^3)$, and a continuous circle character on the discrete abelian quotient $C(S^3, S^3)/G$ detects $\id_{S^3}$ while vanishing on $G$, obstructing any compatible isomorphism $bG \cong b(\Chu{G})$. This answers in the negative Questions~3 and~4 of Galindo, Hern\'andez, and Wu (2007), attributed to Poguntke and Wu respectively.
+\end{abstract}
+\JournalMasthead{TBE-J-00045}{1.1.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0464} and \TbeOpNum{1151}. Article page: \url{https://topologybyexample.com/journal/00045/}. CC BY 4.0.}
+
+\section{Introduction}
+
+In~\cite{Chu1966}, H.\ Chu introduced a unitary duality theory for locally compact topological groups generalising both Pontryagin duality for locally compact abelian groups and Tannaka--Krein duality for compact groups; the theory was further developed by Heyer~\cite{Heyer1970,Heyer1973} and Poguntke~\cite{Poguntke1976}. Given a topological group $G$, one associates to each integer $n \in \N$ the space $\Rep_n(G)$ of continuous $n$-dimensional unitary representations of $G$ with the compact-open topology, and forms the \emph{Chu quasi-dual} $\Chu{G}$ consisting of continuous families $p = (p_n)_{n \in \N}$ of maps $p_n : \Rep_n(G) \to U(n)$ preserving unitary equivalence, direct sums, and tensor products, endowed with pointwise multiplication and the product of the compact-open topologies.
+
+Each element $g \in G$ determines an evaluation quasi-representation $\varepsilon(g) \in \Chu{G}$ by $\varepsilon(g)_n(\pi) = \pi(g)$. The homomorphism $\varepsilon : G \to \Chu{G}$ is injective precisely when $G$ is \emph{maximally almost periodic} (MAP), i.e., its continuous finite-dimensional unitary representations separate points, and $G$ satisfies \emph{Chu duality} if $\varepsilon$ is a topological group isomorphism. Later work of Hern\'andez and Wu~\cite{HW2006}, Thom~\cite{Thom2013} (who proved that the discrete free group $F_2$ fails to satisfy Chu duality, answering Question~5 of~\cite{GHW2007}, \TbeOp{0163}), and Ferrer and Hern\'andez~\cite{FH2024} explored the failure of Chu duality and its relation to the Bohr compactification $bG$.
+
+In their survey in \emph{Open Problems in Topology~II}~\cite[Ch.~42, p.~413]{GHW2007}, J.\ Galindo, S.\ Hern\'andez, and T.-S.\ Wu posed two closely connected questions on the position of a locally compact Hausdorff MAP group inside its Chu quasi-dual:
+\begin{itemize}
+  \item \emph{Question~3} (D.\ Poguntke; \TbeOp{0464}): For every locally compact Hausdorff MAP topological group $G$, is $\varepsilon(G)$ dense in $\Chu{G}$?
+  \item \emph{Question~4} (T.-S.\ Wu; \TbeOp{1151}): For every locally compact Hausdorff MAP topological group $G$, does $\varepsilon : G \to \Chu{G}$ yield a topological group isomorphism between the Bohr compactifications $bG$ and $b(\Chu{G})$?
+\end{itemize}
+
+In this paper we answer both questions in the negative in $\ZFC$ by means of a single discrete (hence locally compact Hausdorff) MAP group. Let $S^3$ denote the compact group of unit quaternions, and let $G$ be the subgroup of $C(S^3, S^3)$ consisting of all continuous self-maps of $S^3$ homotopic to the constant map~$1$, equipped with pointwise multiplication and the \emph{discrete} topology.
+
+\begin{theorem}\label{thm:non-density}
+The discrete topological group $G$ of null-homotopic continuous self-maps of $S^3$ is maximally almost periodic, yet the image $\varepsilon(G)$ of the canonical evaluation homomorphism $\varepsilon : G \to \Chu{G}$ is not dense in $\Chu{G}$. Consequently, the answer to Question~3 of~\cite{GHW2007} (\TbeOp{0464}) is negative.
+\end{theorem}
+
+\begin{theorem}\label{thm:bohr}
+For the same discrete MAP group $G$, there is no topological group isomorphism $\Psi : bG \xrightarrow{\sim} b(\Chu{G})$ between Bohr compactifications $(bG, j_G)$ and $(b(\Chu{G}), j_{\Chu{G}})$ satisfying $\Psi \circ j_G = j_{\Chu{G}} \circ \varepsilon$. Consequently, the answer to Question~4 of~\cite{GHW2007} (\TbeOp{1151}) is negative.
+\end{theorem}
+
+\begin{remark}[Literature status]
+Literature searches through 2026 covering Chu~\cite{Chu1966}, Heyer~\cite{Heyer1970,Heyer1973}, Poguntke~\cite{Poguntke1976}, Hern\'andez and Wu~\cite{HW2006}, Galindo, Hern\'andez, and Wu~\cite{GHW2007}, Thom~\cite{Thom2013}, and Ferrer and Hern\'andez~\cite{FH2024} located no prior published resolution of Questions~3 and~4 of~\cite{GHW2007}. No priority claim is made beyond the checked references. Since the discrete MAP group $G = C_0(S^3, S^3)$ has cardinality $\cont$, the countable-group variant of Question~3---whether $\varepsilon(G)$ is dense in $\Chu{G}$ for every countable discrete MAP group $G$ (\TbeOp{11244})---remains open.
+\end{remark}
+
+\section{Preliminaries on the Chu quasi-dual}
+
+Let $n \in \N$ (with $\N = \{0, 1, 2, \dots\}$; when $n = 0$, $U(0)$ is the trivial one-element group). We denote by $M_n(\C)$ the algebra of $n \times n$ complex matrices, by $I_n \in M_n(\C)$ the identity matrix, and by $U(n) = \{A \in M_n(\C) : A A^* = I_n\}$ the compact group of $n \times n$ unitary matrices with its subspace topology from $M_n(\C) \cong \C^{n^2}$, where $A^*$ is the conjugate transpose of $A$.
+
+For a topological group $G$, let $\Rep_n(G)$ be the space of all continuous group homomorphisms $\pi : G \to U(n)$, endowed with the compact-open topology inherited from $C(G, U(n))$. When $G$ is discrete, compact subsets of $G$ are finite, so the compact-open topology on $\Rep_n(G)$ coincides with the topology of pointwise convergence. A topological group $G$ is \emph{maximally almost periodic} (MAP) if for every $g \in G \setminus \{1\}$ there exist $n \in \N$ and $\pi \in \Rep_n(G)$ such that $\pi(g) \neq I_n$.
+
+\begin{definition}[Chu quasi-dual]
+The \emph{Chu quasi-dual} $\Chu{G}$ of a topological group $G$ is the set of all sequences $p = (p_n)_{n \in \N}$ of continuous maps $p_n : \Rep_n(G) \to U(n)$ satisfying the following three coherence axioms:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Unitary equivalence:} Whenever $U \in U(n)$ and $\pi_1, \pi_2 \in \Rep_n(G)$ satisfy $\pi_2(g)\,U = U\,\pi_1(g)$ for all $g \in G$, we have $p_n(\pi_2)\,U = U\,p_n(\pi_1)$.
+  \item \emph{Direct sums:} Whenever $m, n \in \N$, $e : \{1,\dots,m\} \sqcup \{1,\dots,n\} \xrightarrow{\sim} \{1,\dots,m+n\}$ is a bijection, and $\pi_1 \in \Rep_m(G)$, $\pi_2 \in \Rep_n(G)$, $\pi \in \Rep_{m+n}(G)$ satisfy that $\pi(g)$ is the block-diagonal matrix $\pi_1(g) \oplus \pi_2(g)$ under the indexing $e$ for every $g \in G$, then $p_{m+n}(\pi)$ is the block-diagonal matrix $p_m(\pi_1) \oplus p_n(\pi_2)$ under $e$.
+  \item \emph{Tensor products:} Whenever $m, n \in \N$, $e : \{1,\dots,m\} \times \{1,\dots,n\} \xrightarrow{\sim} \{1,\dots,mn\}$ is a bijection, and $\pi_1 \in \Rep_m(G)$, $\pi_2 \in \Rep_n(G)$, $\pi \in \Rep_{mn}(G)$ satisfy $\pi(g)_{e(a_1,a_2),\,e(b_1,b_2)} = \pi_1(g)_{a_1,b_1}\,\pi_2(g)_{a_2,b_2}$ for all $g \in G$ and all $(a_1,a_2),(b_1,b_2)$, then $p_{mn}(\pi)_{e(a_1,a_2),\,e(b_1,b_2)} = p_m(\pi_1)_{a_1,b_1}\,p_n(\pi_2)_{a_2,b_2}$.
+\end{enumerate}
+We endow $\Chu{G}$ with the subspace topology inherited from $\prod_{n \in \N} C(\Rep_n(G), U(n))$, where each factor $C(\Rep_n(G), U(n))$ carries the compact-open topology.
+\end{definition}
+
+\begin{proposition}\label{prop:chu-group}
+With pointwise matrix multiplication $(pq)_n(\pi) = p_n(\pi)\,q_n(\pi)$, pointwise conjugate transpose $(p^{-1})_n(\pi) = p_n(\pi)^*$, and identity $1_n(\pi) = I_n$, the Chu quasi-dual $\Chu{G}$ is a topological group, and the evaluation map $\varepsilon : G \to \Chu{G}$ defined by $\varepsilon(g)_n(\pi) = \pi(g)$ is a group homomorphism.
+\end{proposition}
+
+\begin{proof}
+Matrix multiplication $\mu_n : U(n) \times U(n) \to U(n)$ and conjugate transpose $\iota_n : U(n) \to U(n)$ are continuous. Hence for $p, q \in \Chu{G}$, the maps $\pi \mapsto p_n(\pi)q_n(\pi)$ and $\pi \mapsto p_n(\pi)^*$ are continuous from $\Rep_n(G)$ to $U(n)$. Standard matrix algebra verifies that both operations preserve axioms~(i)--(iii): for example, if $BU = UA$ and $DU = UC$, then $(BD)U = U(AC)$, and multiplying $BU = UA$ on the left by $B^*$ and on the right by $A^*$ gives $U A^* = B^* U$; block-diagonal matrices and Kronecker products are likewise preserved under multiplication and conjugate transpose. Thus $\Chu{G}$ is a group.
+
+For continuity of multiplication on $\Chu{G}$, it suffices to check continuity of each $n$-th coordinate $\Chu{G} \times \Chu{G} \to C(\Rep_n(G), U(n))$, which factors as the pairing $(p, q) \mapsto (p_n, q_n)$ into $C(\Rep_n(G), U(n) \times U(n))$ followed by postcomposition with $\mu_n$; both maps are continuous in the compact-open topology (since $\Rep_n(G)$ is Hausdorff, inherited from $C(G, U(n))$). Similarly, inversion in coordinate~$n$ is postcomposition with $\iota_n$, hence continuous. Finally, for each $g \in G$, $\pi \mapsto \pi(g)$ is continuous on $\Rep_n(G)$ and satisfies~(i)--(iii) trivially, so $\varepsilon(g) \in \Chu{G}$, and $\varepsilon(gh)_n(\pi) = \pi(gh) = \pi(g)\pi(h) = (\varepsilon(g)\varepsilon(h))_n(\pi)$.
+\end{proof}
+
+Recall that a \emph{Bohr compactification} of a topological group $H$ is a pair $(bH, j_H)$ consisting of a compact Hausdorff topological group $bH$ and a continuous homomorphism $j_H : H \to bH$ with dense image such that for every compact Hausdorff topological group $K$ and every continuous homomorphism $f : H \to K$, there exists a unique continuous homomorphism $F : bH \to K$ satisfying $F \circ j_H = f$.
+
+\section{The null-homotopic mapping group and the antipode obstruction}
+
+Let $\Quat$ denote the real algebra of quaternions with standard basis $1, i, j, k$, real part $\RePart(q)$, conjugate $\bar{q}$, and Euclidean norm $\norm{q} = \sqrt{q\bar{q}}$. The unit three-sphere
+\[
+  S^3 \;=\; \{q \in \Quat : \norm{q} = 1\}
+\]
+is a compact, path-connected, non-contractible topological group under quaternion multiplication, with metric $d(x, y) = \norm{x - y}$. Let $C(S^3, S^3)$ denote the group of continuous self-maps of $S^3$ under pointwise multiplication, equipped with the compact-open topology.
+
+We write $f \simeq h$ to mean that $f, h \in C(S^3, S^3)$ are homotopic, and we denote the constant map with value $1 \in S^3$ simply by $1$.
+
+\begin{lemma}[Straight-line homotopy]\label{lem:straight-line}
+If $f, h \in C(S^3, S^3)$ satisfy $f(x) \neq -h(x)$ for all $x \in S^3$, then $f \simeq h$.
+\end{lemma}
+
+\begin{proof}
+Define $v : [0,1] \times S^3 \to \Quat$ by $v(t, x) = (1 - t)f(x) + t h(x)$. Suppose $v(t, x) = 0$ for some $(t, x) \in [0,1] \times S^3$. Then $(1 - t)f(x) = -t h(x)$. Taking norms yields $1 - t = t$, so $t = 1/2 \neq 0$, whence $f(x) = -h(x)$, a contradiction. Thus $v$ is nowhere zero, and $H(t, x) = v(t, x)/\norm{v(t, x)}$ defines a continuous homotopy from $f$ to $h$.
+\end{proof}
+
+\begin{definition}[The discrete group $G$]
+Let
+\[
+  G \;=\; \{f \in C(S^3, S^3) : f \simeq 1\}
+\]
+be the set of null-homotopic continuous self-maps of $S^3$. Since pointwise multiplication and inversion preserve homotopies to $1$ (if $H$ and $K$ are homotopies to $1$, then $(t,x) \mapsto H(t,x)K(t,x)$ and $(t,x) \mapsto H(t,x)^{-1}$ are homotopies to $1$), $G$ is a subgroup of $C(S^3, S^3)$. We endow $G$ with the \emph{discrete topology}, making $G$ a locally compact Hausdorff topological group.
+\end{definition}
+
+To relate $G$ to $2$-dimensional unitary representations, define $\Phi : S^3 \to U(2)$ by sending $q = a + bi + cj + dk \in S^3$ to
+\[
+  \Phi(q) \;=\; \begin{pmatrix} a + bi & c + di \\ -c + di & a - bi \end{pmatrix},
+\]
+and define $\rowone : U(2) \to S^3$ by reading the first row $(z_1, z_2)$ of $A \in U(2)$ as the unit quaternion
+\[
+  \rowone(A) \;=\; \RePart(z_1) + \ImPart(z_1)\,i + \RePart(z_2)\,j + \ImPart(z_2)\,k.
+\]
+Direct computation shows that $\Phi$ is a continuous group homomorphism with $\Phi(1) = I_2$ and $\det(\Phi(q)) = |a+bi|^2 + |c+di|^2 = \norm{q}^2 = 1$, and that $\rowone : U(2) \to S^3$ is continuous and satisfies $\rowone(\Phi(q)) = q$ for all $q \in S^3$.
+
+For each $x \in S^3$, define $\rho_x \in \Rep_2(G)$ by
+\[
+  \rho_x(g) \;=\; \Phi(g(x)) \qquad (g \in G).
+\]
+Continuity of $\rho_x : G \to U(2)$ is automatic because $G$ is discrete. Moreover, the map $x \mapsto \rho_x$ from $S^3$ to $\Rep_2(G)$ is continuous: because $G$ is discrete, $\Rep_2(G)$ has the topology of pointwise convergence, and for each fixed $g \in G$ the map $x \mapsto \Phi(g(x))$ is continuous on $S^3$.
+
+\begin{lemma}\label{lem:G-MAP}
+The discrete topological group $G$ is maximally almost periodic.
+\end{lemma}
+
+\begin{proof}
+Let $g \in G$ with $g \neq 1$. Choose $x \in S^3$ such that $g(x) \neq 1$. If $\rho_x(g) = I_2 = \Phi(1)$, then applying $\rowone$ gives $g(x) = \rowone(\Phi(g(x))) = \rowone(\Phi(1)) = 1$, a contradiction. Thus $\rho_x(g) \neq I_2$.
+\end{proof}
+
+\begin{definition}[Trace map and antipode locus]
+Define the \emph{trace map} $\tau : \Chu{G} \to C(S^3, S^3)$ by
+\[
+  \tau(p)(x) \;=\; \rowone\bigl(p_2(\rho_x)\bigr) \qquad (p \in \Chu{G},\; x \in S^3),
+\]
+and define the \emph{antipode locus} in $C(S^3, S^3)$ by
+\[
+  \mathcal{A} \;=\; \{f \in C(S^3, S^3) : \exists\, x \in S^3,\; f(x) = -x\}.
+\]
+\end{definition}
+
+\begin{proposition}[Antipode obstruction]\label{prop:antipode}
+The map $\tau : \Chu{G} \to C(S^3, S^3)$ is continuous and satisfies $\tau(\varepsilon(g)) = g$ for all $g \in G$. The set $\mathcal{A}$ is closed in $C(S^3, S^3)$, contains $G$, and does not contain $\id_{S^3}$. Consequently, if there exists $p \in \Chu{G}$ with $\tau(p) = \id_{S^3}$, then $\varepsilon(G)$ is not dense in $\Chu{G}$.
+\end{proposition}
+
+\begin{proof}
+For continuity of $\tau$, observe that $p \mapsto p_2$ is continuous from $\Chu{G}$ to $C(\Rep_2(G), U(2))$; precomposition with the continuous map $x \mapsto \rho_x$ is continuous into $C(S^3, U(2))$; and postcomposition with the continuous map $\rowone : U(2) \to S^3$ is continuous into $C(S^3, S^3)$, all with their compact-open topologies. For any $g \in G$ and $x \in S^3$,
+\[
+  \tau(\varepsilon(g))(x) \;=\; \rowone\bigl(\rho_x(g)\bigr) \;=\; \rowone\bigl(\Phi(g(x))\bigr) \;=\; g(x),
+\]
+so $\tau(\varepsilon(g)) = g$.
+
+Because $S^3$ is locally compact Hausdorff, evaluation $(f, x) \mapsto f(x)$ is continuous on $C(S^3, S^3) \times S^3$, so $E = \{(f, x) \in C(S^3, S^3) \times S^3 : f(x) = -x\}$ is closed. Since $S^3$ is compact, the first projection $C(S^3, S^3) \times S^3 \to C(S^3, S^3)$ is a closed map, whence $\mathcal{A} = \operatorname{pr}_1(E)$ is closed in $C(S^3, S^3)$.
+
+Every $g \in G$ belongs to $\mathcal{A}$: if $g(x) \neq -x$ for all $x \in S^3$, then \cref{lem:straight-line} would give $g \simeq \id_{S^3}$, and hence $\id_{S^3} \simeq g \simeq 1$, contradicting the non-contractibility of $S^3$. On the other hand, $\id_{S^3} \notin \mathcal{A}$, because $x = -x$ implies $2x = 0$, impossible for $\norm{x} = 1$.
+
+Finally, if $p \in \Chu{G}$ satisfies $\tau(p) = \id_{S^3}$ and $\varepsilon(G)$ were dense in $\Chu{G}$, then continuity of $\tau$ and closedness of $\mathcal{A}$ would give
+\[
+  \id_{S^3} \;=\; \tau(p) \;\in\; \tau\bigl(\cl{\varepsilon(G)}\bigr) \;\subseteq\; \cl{\tau(\varepsilon(G))} \;=\; \cl{G} \;\subseteq\; \mathcal{A},
+\]
+a contradiction.
+\end{proof}
+
+\section{Exceptional points, local commutators, and moving modifications}
+
+In this section we develop the local rigidity of finite-dimensional unitary representations of $G$ needed to construct $p \in \Chu{G}$ with $\tau(p) = \id_{S^3}$.
+
+\begin{definition}[Support, good sets, and exceptional points]
+A map $g \in G$ is \emph{supported in} a subset $U \subseteq S^3$ if $g(x) = 1$ for all $x \notin U$. Given $\pi \in \Rep_n(G)$, a subset $U \subseteq S^3$ is \emph{good for $\pi$} if $\pi(ab) = \pi(ba)$ for all $a, b \in G$ supported in $U$. The \emph{exceptional set} of $\pi$ is
+\[
+  E(\pi) \;=\; \{x \in S^3 : \text{no open neighbourhood of } x \text{ is good for } \pi\}.
+\]
+A pair $(u, r) \in S^3 \times (0, 1)$ is \emph{admissible for $\pi$} if there exists an open set $U \subseteq S^3$ that is good for $\pi$ and contains the closed ball $\cl{B}(u, r) = \{x \in S^3 : d(x, u) \le r\}$.
+\end{definition}
+
+\begin{lemma}[Finitely many exceptional points]\label{lem:finite-exceptional}
+Let $\pi \in \Rep_n(G)$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $U_1, \dots, U_k \subseteq S^3$ are pairwise disjoint subsets with $k > n^2$, then at least one $U_r$ is good for $\pi$.
+  \item The exceptional set $E(\pi)$ is finite (in fact $|E(\pi)| \le n^2$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First note that if $a, b \in G$ are supported in disjoint sets $U, V \subseteq S^3$, then $ab = ba$ pointwise: at every $x \in S^3$, at least one of $a(x), b(x)$ equals $1$.
+
+For~(i), suppose towards a contradiction that no $U_r$ ($1 \le r \le k$) is good for $\pi$. For each $r$, choose $a_r, b_r \in G$ supported in $U_r$ such that $\pi(a_r b_r) \neq \pi(b_r a_r)$, and set $A_r = \pi(a_r), B_r = \pi(b_r) \in M_n(\C)$. Then $A_r B_r \neq B_r A_r$ for every $r$, whereas for $r \neq s$ the disjointness of $U_r$ and $U_s$ gives $a_r b_s = b_s a_r$ and hence $A_r B_s = B_s A_r$. We claim that $A_1, \dots, A_k$ are linearly independent over $\C$: if $\sum_{r=1}^k w_r A_r = 0$ with $w_r \in \C$, then for each $s \in \{1,\dots,k\}$ we have
+\[
+  0 \;=\; \Bigl(\sum_{r=1}^k w_r A_r\Bigr) B_s - B_s \Bigl(\sum_{r=1}^k w_r A_r\Bigr) \;=\; w_s (A_s B_s - B_s A_s),
+\]
+so $w_s = 0$. This yields $k \le \dim_\C M_n(\C) = n^2$, contradicting $k > n^2$.
+
+For~(ii), if $|E(\pi)| > n^2$, we could choose $n^2 + 1$ distinct points $x_1, \dots, x_{n^2+1} \in E(\pi)$. Since $S^3$ is Hausdorff, these points admit pairwise disjoint open neighbourhoods $U_1, \dots, U_{n^2+1}$. By~(i), some $U_r$ is good for $\pi$, contradicting $x_r \in E(\pi)$.
+\end{proof}
+
+Next we show that every representation kills small maps supported in a good open set, via a continuous local two-commutator factorisation in the open hemisphere $W = \{q \in S^3 : \RePart(q) > 0\}$. Write $[a, b] = ab(ba)^{-1}$ for the commutator in $G$.
+
+\begin{lemma}[Supported commutator factorisation]\label{lem:comm-factor}
+Let $U \subseteq S^3$ be open and let $h \in G$ satisfy $\cl{\{x \in S^3 : h(x) \neq 1\}} \subseteq U$ and $\RePart(h(x)) > 0$ for all $x \in S^3$. Then there exist $a, b, c, d \in G$, all supported in $U$, such that
+\[
+  h \;=\; [a, b]\,[c, d].
+\]
+Consequently, if $U$ is good for $\pi \in \Rep_n(G)$, then $\pi(h) = I_n$.
+\end{lemma}
+
+\begin{proof}
+We first establish a general axis-commutator step. Let $s = \cl{\{x \in S^3 : h(x) \neq 1\}} \subseteq U$, let $y \in S^3$ be a fixed unit quaternion, and suppose $f : S^3 \to S^3$ is a continuous map such that $\RePart(f(x)) > 0$ for all $x \in S^3$, $f(x) = 1$ for all $x \notin s$, and $f(x)\,y = y\,\overline{f(x)}$ for all $x \in S^3$. We claim that $f = [a, b]$ for some $a, b \in G$ supported in $U$.
+
+Indeed, since $\RePart(1 + f(x)) = 1 + \RePart(f(x)) > 1 > 0$, the vector $1 + f(x) \in \Quat$ is nowhere zero, so we may define a continuous map $a : S^3 \to S^3$ by $a(x) = (1 + f(x))/\norm{1 + f(x)}$. Then $\RePart(a(x)) > 0$ everywhere, so $a(x) \neq -1$ for all $x \in S^3$; by \cref{lem:straight-line}, $a \in G$. For $x \notin s$ we have $f(x) = 1$, hence $a(x) = 2/\norm{2} = 1$, so $a$ is supported in $s \subseteq U$.
+
+To construct $b$, apply Urysohn's lemma on the compact metric space $S^3$ to the disjoint closed sets $S^3 \setminus U$ and $s$ to obtain a continuous function $t : S^3 \to [0, 1]$ with $t = 0$ on $S^3 \setminus U$ and $t = 1$ on $s$. Since $S^3$ is path-connected, fix a continuous path $\gamma : [0, 1] \to S^3$ with $\gamma(0) = 1$ and $\gamma(1) = y$, and define $b(x) = \gamma(t(x))$. Then $b \in G$ via the homotopy $H(\lambda, x) = \gamma((1 - \lambda)t(x))$, $b$ is supported in $U$, and $b(x) = y$ for every $x \in s$.
+
+For any $q \in S^3$ with $qy = y\bar{q}$, using $\bar{q}q = 1$ we compute
+\[
+  (1 + q)y \;=\; y + qy \;=\; (y\bar{q})q + qy \;=\; (qy)q + qy \;=\; q(y(1 + q)).
+\]
+Dividing by $\norm{1 + q}$ when $\RePart(q) > 0$ gives $a(x)b(x) = f(x)b(x)a(x)$ for every $x \in s$ (where $b(x) = y$). For $x \notin s$, we have $a(x) = 1$ and $f(x) = 1$, so $a(x)b(x) = b(x) = f(x)b(x)a(x)$ holds trivially. Therefore $f = ab(ba)^{-1} = [a, b]$ in $G$.
+
+Now decompose $h$ into two such factors. For $q = q_0 + q_1 i + q_2 j + q_3 k \in \Quat$ with $q_0 > 0$, let $\operatorname{pl}(q) = q_0 + q_1 i \neq 0$, set $\phi(q) = \operatorname{pl}(q)/\norm{\operatorname{pl}(q)} \in S^3$, and set $r(q) = q\,\overline{\phi(q)} \in S^3$. Then $\phi(1) = r(1) = 1$, and $q = r(q)\phi(q)$ because $\overline{\phi(q)}\phi(q) = 1$. Moreover:
+\begin{itemize}
+  \item $\RePart(\phi(q)) = q_0 / \sqrt{q_0^2 + q_1^2} > 0$, and $\phi(q)$ has zero $j$- and $k$-components, so $\phi(q)\,j = j\,\overline{\phi(q)}$.
+  \item $\RePart(r(q)) = (q_0^2 + q_1^2) / \sqrt{q_0^2 + q_1^2} = \sqrt{q_0^2 + q_1^2} > 0$, and the $i$-component of $r(q)$ is $(q_1 q_0 - q_0 q_1)/\sqrt{q_0^2 + q_1^2} = 0$, so $r(q)\,i = i\,\overline{r(q)}$.
+\end{itemize}
+Applying the axis-commutator step to $f_1(x) = r(h(x))$ with $y = i$ and to $f_2(x) = \phi(h(x))$ with $y = j$ yields $a, b, c, d \in G$ supported in $U$ with $f_1 = [a, b]$ and $f_2 = [c, d]$, hence $h = f_1 f_2 = [a, b][c, d]$.
+
+Finally, if $U$ is good for $\pi$, then $\pi(ab) = \pi(ba)$ and $\pi(cd) = \pi(dc)$, so $\pi([a, b]) = \pi([c, d]) = I_n$ and hence $\pi(h) = I_n$.
+\end{proof}
+
+We now define a continuous family of null-homotopic local modifications of $\id_{S^3}$. For $u \in S^3$, $r \in (0, 1)$, and $x \in S^3$, put
+\[
+  \psi_{u,r}(x) \;=\; x - 2\max\bigl(0,\, 1 - d(x, u)/r\bigr)\,u \;\in\; \Quat.
+\]
+
+\begin{lemma}[Local modifications of the identity]\label{lem:bump}
+For every $u \in S^3$ and $r \in (0, 1)$:
+\begin{enumerate}[label=(\roman*)]
+  \item $\psi_{u,r}(x)$ never lies on the closed ray $\{\alpha u : \alpha \ge 0\}$ (in particular $\psi_{u,r}(x) \neq 0$).
+  \item The normalised map $b_{u,r}(x) = \psi_{u,r}(x)/\norm{\psi_{u,r}(x)}$ belongs to $G$, avoids $u$, and satisfies $b_{u,r}(x) = x$ for every $x \notin \cl{B}(u, r)$.
+  \item The map $((u, r), x) \mapsto b_{u,r}(x)$ is jointly continuous on $(S^3 \times (0, 1)) \times S^3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), suppose $\psi_{u,r}(x) = \alpha u$ with $\alpha \ge 0$, and put $c = 2\max(0, 1 - d(x, u)/r) \ge 0$. Then $x = (\alpha + c)u$. Taking norms gives $1 = \alpha + c$, so $x = u$. But then $d(x, u) = 0$, so $c = 2$ and $\alpha + c \ge 2 > 1$, a contradiction.
+
+For~(ii), part~(i) ensures $b_{u,r} \in C(S^3, S^3)$ is well-defined and $b_{u,r}(x) \neq u = -(-u)$ for all $x \in S^3$. By \cref{lem:straight-line}, $b_{u,r}$ is homotopic to the constant map $-u$, which is homotopic to $1$ because $S^3$ is path-connected; thus $b_{u,r} \in G$. If $x \notin \cl{B}(u, r)$, then $d(x, u) > r$, so $1 - d(x, u)/r < 0$, $\psi_{u,r}(x) = x$, and $b_{u,r}(x) = x$. Part~(iii) is immediate from the continuity of $\psi_{u,r}$ and $\norm{\psi_{u,r}} > 0$.
+\end{proof}
+
+\begin{proposition}[Independence of the admissible ball]\label{prop:move}
+Let $\pi \in \Rep_n(G)$. If $(u, r)$ and $(v, s)$ are both admissible for $\pi$, then
+\[
+  \pi(b_{u,r}) \;=\; \pi(b_{v,s}).
+\]
+\end{proposition}
+
+\begin{proof}
+We first prove \emph{local constancy}: if $(u, r) \in S^3 \times (0, 1)$ is admissible for $\pi$, witnessed by an open good set $U \supseteq \cl{B}(u, r)$, then there is an open neighbourhood $N$ of $(u, r)$ in $S^3 \times (0, 1)$ such that every $(v, s) \in N$ is admissible for $\pi$ and satisfies $\pi(b_{v,s}) = \pi(b_{u,r})$.
+
+Indeed, since $S^3 \setminus U$ is compact and $d(x, u) > r$ for all $x \in S^3 \setminus U$, there is a neighbourhood $N_1$ of $(u, r)$ in $S^3 \times (0, 1)$ such that $d(x, v) > s$ for all $(v, s) \in N_1$ and all $x \in S^3 \setminus U$, i.e., $\cl{B}(v, s) \subseteq U$ (so $(v, s)$ is admissible for $\pi$). Likewise, since $S^3$ is compact and the jointly continuous function $((v, s), x) \mapsto \RePart((b_{u,r}^{-1} b_{v,s})(x))$ equals $1 > 0$ at $((u, r), x)$ for every $x \in S^3$, there is a neighbourhood $N_2$ of $(u, r)$ in $S^3 \times (0, 1)$ such that $\RePart((b_{u,r}^{-1} b_{v,s})(x)) > 0$ for all $(v, s) \in N_2$ and all $x \in S^3$. Let $N = N_1 \cap N_2$ and $(v, s) \in N$. By \cref{lem:bump}(ii), $b_{u,r}(x) = x = b_{v,s}(x)$ whenever $x \notin \cl{B}(u, r) \cup \cl{B}(v, s)$, so
+\[
+  \cl{\{x \in S^3 : (b_{u,r}^{-1} b_{v,s})(x) \neq 1\}} \;\subseteq\; \cl{B}(u, r) \cup \cl{B}(v, s) \;\subseteq\; U.
+\]
+By \cref{lem:comm-factor}, $\pi(b_{u,r}^{-1} b_{v,s}) = I_n$, whence $\pi(b_{v,s}) = \pi(b_{u,r})$.
+
+Second, fix $u \in S^3$. The set $R_u = \{t \in (0, 1) : (u, t) \text{ is admissible for } \pi\}$ is order-convex (hence connected): if $t_1 \le t \le t_2$ with $t_1, t_2 \in R_u$, then $\cl{B}(u, t) \subseteq \cl{B}(u, t_2)$, so any open good set containing $\cl{B}(u, t_2)$ also witnesses $t \in R_u$. By local constancy, $t \mapsto \pi(b_{u,t})$ is locally constant on the connected set $R_u$, hence constant on $R_u$.
+
+Third, consider $X = S^3 \setminus E(\pi)$. By \cref{lem:finite-exceptional}(ii), $E(\pi)$ is finite. We claim that $X$ is connected: if $E(\pi) = \emptyset$, then $X = S^3$ is connected; if $u_0 \in E(\pi)$, then stereographic projection $S^3 \setminus \{u_0\} \xrightarrow{\sim} \R^3$ maps $X$ homeomorphically onto the complement of a finite set in $\R^3$, which is connected because $\dim \R^3 = 3 > 1$.
+
+For every $x \in X$, there exists an open good neighbourhood $U_x$ of $x$, and hence some admissible radius $r(x) \in (0, 1)$ with $\cl{B}(x, r(x)) \subseteq U_x$. Define $F : X \to U(n)$ by $F(x) = \pi(b_{x, r(x)})$. For any $x \in X$, local constancy at $(x, r(x))$ provides a neighbourhood $V \subseteq X$ of $x$ such that for all $y \in V$, $(y, r(x))$ is admissible for $\pi$ and $\pi(b_{y, r(x)}) = \pi(b_{x, r(x)})$. By the second step at center $y$, $F(y) = \pi(b_{y, r(y)}) = \pi(b_{y, r(x)}) = F(x)$. Thus $F$ is locally constant on the connected space $X$, hence constant. For any two admissible pairs $(u, r)$ and $(v, s)$, we have $u, v \in X$, and therefore
+\[
+  \pi(b_{u,r}) \;=\; F(u) \;=\; F(v) \;=\; \pi(b_{v,s}). \qedhere
+\]
+\end{proof}
+
+\section{Construction of the quasi-representation and non-density}
+
+\begin{lemma}[Common admissible ball]\label{lem:common-ball}
+For any three representations $\pi_1 \in \Rep_{n_1}(G)$, $\pi_2 \in \Rep_{n_2}(G)$, and $\pi_3 \in \Rep_{n_3}(G)$, there exists a pair $(u, r) \in S^3 \times (0, 1)$ that is simultaneously admissible for $\pi_1$, $\pi_2$, and $\pi_3$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:finite-exceptional}(ii), the union $E(\pi_1) \cup E(\pi_2) \cup E(\pi_3)$ is finite, whereas $S^3$ is infinite (being a nontrivial connected space). Pick $u \in S^3 \setminus (E(\pi_1) \cup E(\pi_2) \cup E(\pi_3))$. For each $j \in \{1, 2, 3\}$, pick an open neighbourhood $U_j$ of $u$ that is good for $\pi_j$. Then $U_1 \cap U_2 \cap U_3$ is an open neighbourhood of $u$, so there exists $r \in (0, 1)$ with $\cl{B}(u, r) \subseteq U_1 \cap U_2 \cap U_3$. Then $(u, r)$ is admissible for $\pi_1$, $\pi_2$, and $\pi_3$.
+\end{proof}
+
+By \cref{lem:common-ball} and \cref{prop:move}, for every $n \in \N$ and every $\pi \in \Rep_n(G)$ we may unambiguously define
+\[
+  p_n(\pi) \;=\; \pi(b_{u,r}) \;\in\; U(n),
+\]
+where $(u, r) \in S^3 \times (0, 1)$ is any pair admissible for $\pi$.
+
+\begin{proposition}\label{prop:patch}
+The sequence $p = (p_n)_{n \in \N}$ belongs to $\Chu{G}$ and satisfies $\tau(p) = \id_{S^3}$.
+\end{proposition}
+
+\begin{proof}
+We first verify continuity of $p_n : \Rep_n(G) \to U(n)$ for each fixed $n \in \N$. Choose $n^2 + 1$ distinct points $x_1, \dots, x_{n^2+1} \in S^3$ and pairwise disjoint open neighbourhoods $U_1, \dots, U_{n^2+1}$ of them. For each $k \in \{1, \dots, n^2+1\}$, choose $r_k \in (0, 1)$ such that $\cl{B}(x_k, r_k) \subseteq U_k$, and set
+\[
+  F_k \;=\; \{\pi \in \Rep_n(G) : U_k \text{ is good for } \pi\}.
+\]
+For every $g \in G$, the evaluation map $\pi \mapsto \pi(g)$ is continuous on $\Rep_n(G)$; hence
+\[
+  F_k \;=\; \bigcap_{\substack{a, b \in G \\ \text{supported in } U_k}} \{\pi \in \Rep_n(G) : \pi(ab) = \pi(ba)\}
+\]
+is closed in $\Rep_n(G)$ (as $U(n)$ is Hausdorff). By \cref{lem:finite-exceptional}(i), $\Rep_n(G) = \bigcup_{k=1}^{n^2+1} F_k$. On each closed set $F_k$, the pair $(x_k, r_k)$ is admissible for every $\pi \in F_k$, so $p_n(\pi) = \pi(b_{x_k, r_k})$ agrees on $F_k$ with the continuous map $\pi \mapsto \pi(b_{x_k, r_k})$. By the pasting lemma for a finite closed cover, $p_n$ is continuous.
+
+Next we verify the three coherence axioms for $p = (p_n)_{n \in \N}$. Given any unitary equivalence $\pi_2(g)U = U\pi_1(g)$, any direct sum $\pi = \pi_1 \oplus \pi_2$, or any tensor product $\pi = \pi_1 \otimes \pi_2$, \cref{lem:common-ball} yields a single pair $(u, r)$ admissible for all representations involved. Setting $g = b_{u,r} \in G$, the map $p$ agrees with evaluation at $g$ on all of them simultaneously, so axioms~(i)--(iii) follow immediately from the corresponding relations for $g$. Hence $p \in \Chu{G}$.
+
+Finally, fix $x \in S^3$. Choose any $u \in S^3 \setminus \{x\}$ and $r \in (0, 1)$ with $\cl{B}(u, r) \subseteq S^3 \setminus \{x\}$. The open set $S^3 \setminus \{x\}$ is good for $\rho_x$: every $a \in G$ supported in $S^3 \setminus \{x\}$ satisfies $a(x) = 1$, hence $\rho_x(a) = \Phi(1) = I_2$, so $\rho_x(ab) = \rho_x(b) = \rho_x(ba)$ for all $a, b$ supported in $S^3 \setminus \{x\}$. Therefore $(u, r)$ is admissible for $\rho_x$. Since $x \notin \cl{B}(u, r)$, \cref{lem:bump}(ii) gives $b_{u,r}(x) = x$, and hence
+\[
+  p_2(\rho_x) \;=\; \rho_x(b_{u,r}) \;=\; \Phi(b_{u,r}(x)) \;=\; \Phi(x).
+\]
+Applying $\rowone$ yields $\tau(p)(x) = \rowone(\Phi(x)) = x$ for every $x \in S^3$, i.e., $\tau(p) = \id_{S^3}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:non-density}]
+By \cref{lem:G-MAP}, $G$ is a discrete (hence locally compact Hausdorff) MAP topological group. By \cref{prop:patch}, there exists $p \in \Chu{G}$ with $\tau(p) = \id_{S^3}$. By \cref{prop:antipode}, $\varepsilon(G)$ is not dense in $\Chu{G}$.
+\end{proof}
+
+\section{Obstruction to Bohr compactification equivalence}
+
+We now show that the same discrete MAP group $G$ and quasi-representation $p \in \Chu{G}$ also answer Question~4 of~\cite{GHW2007} (\TbeOp{1151}) in the negative. The first step is to upgrade $\tau : \Chu{G} \to C(S^3, S^3)$ from a continuous map to a continuous group homomorphism.
+
+\begin{lemma}[Determinant-one rigidity]\label{lem:det-one}
+For every $q \in \Chu{G}$ and every $x \in S^3$, we have $\det(q_2(\rho_x)) = 1$ and $q_2(\rho_x) = \Phi(\tau(q)(x))$. Consequently, $\tau : \Chu{G} \to C(S^3, S^3)$ is a continuous group homomorphism.
+\end{lemma}
+
+\begin{proof}
+Let $\triv \in \Rep_1(G)$ denote the trivial $1$-dimensional representation $\triv(g) = (1)$. Since $\triv \otimes \triv = \triv$, the tensor-product axiom gives $q_1(\triv) = q_1(\triv)^2$ in $U(1)$, whence $q_1(\triv) = (1)$.
+
+Fix $x \in S^3$, and consider the $5$-dimensional representation $\sigma_x = (\rho_x \otimes \rho_x) \oplus \triv \in \Rep_5(G)$. Explicitly, for any $A = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in M_2(\C)$, write
+\[
+  S(A) \;=\; (A \otimes A) \oplus (1) \;=\;
+  \begin{pmatrix}
+    a^2 & ab & ba & b^2 & 0 \\
+    ac & ad & bc & bd & 0 \\
+    ca & cb & da & db & 0 \\
+    c^2 & cd & dc & d^2 & 0 \\
+    0 & 0 & 0 & 0 & 1
+  \end{pmatrix},
+\]
+so that $\sigma_x(g) = S(\rho_x(g))$ for all $g \in G$. By the direct-sum and tensor-product axioms for $q$ together with $q_1(\triv) = (1)$, we have $q_5(\sigma_x) = S(q_2(\rho_x))$.
+
+Set $\zeta = (1 + i)/2 \in \C$ (so $|\zeta|^2 = 1/2$ and $\zeta \neq 0$), and define the $5 \times 5$ matrix
+\[
+  U \;=\;
+  \begin{pmatrix}
+    1 & 0 & 0 & 0 & 0 \\
+    0 & 1/2 & 1/2 & 0 & \zeta \\
+    0 & 1/2 & 1/2 & 0 & -\zeta \\
+    0 & 0 & 0 & 1 & 0 \\
+    0 & \zeta & -\zeta & 0 & 0
+  \end{pmatrix}.
+\]
+Direct calculation shows $U U^* = I_5$, so $U \in U(5)$. (Geometrically, $U$ fixes the symmetric subspace of $\C^2 \otimes \C^2$ and exchanges the alternating unit vector $\frac{1}{\sqrt{2}}(e_1 \otimes e_2 - e_2 \otimes e_1)$ with the fifth basis vector up to the phase factor $\sqrt{2}\zeta$.) For any $A = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in M_2(\C)$, direct matrix multiplication shows that $S(A)\,U = U\,S(A)$ holds whenever $\det(A) = ad - bc = 1$; conversely, comparing the $(2, 5)$ entries of $S(A)\,U$ and $U\,S(A)$ yields $\zeta(ad - bc) = \zeta$, which forces $\det(A) = 1$.
+
+Since $\det(\rho_x(g)) = \det(\Phi(g(x))) = 1$ for every $g \in G$, we have $\sigma_x(g)\,U = U\,\sigma_x(g)$ for all $g \in G$. By the unitary-equivalence axiom for $q$, it follows that $S(q_2(\rho_x))\,U = q_5(\sigma_x)\,U = U\,q_5(\sigma_x) = U\,S(q_2(\rho_x))$, and hence $\det(q_2(\rho_x)) = 1$.
+
+Now let $A = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in U(2)$ satisfy $\det(A) = ad - bc = 1$. The unitarity equations $a\bar{a} + b\bar{b} = 1$ and $c\bar{a} + d\bar{b} = 0$ yield
+\begin{align*}
+  c &= c(a\bar{a} + b\bar{b}) - a(c\bar{a} + d\bar{b}) = -\bar{b}(ad - bc) = -\bar{b}, \\
+  d &= d(a\bar{a} + b\bar{b}) - b(c\bar{a} + d\bar{b}) = \bar{a}(ad - bc) = \bar{a},
+\end{align*}
+which says precisely that $A = \Phi(\rowone(A))$. Applying this to $A = q_2(\rho_x)$ gives $q_2(\rho_x) = \Phi(\tau(q)(x))$.
+
+Finally, we already know from \cref{prop:antipode} that $\tau$ is continuous and $\tau(1) = \tau(\varepsilon(1)) = 1$. For any $q_1, q_2 \in \Chu{G}$ and $x \in S^3$,
+\[
+  \Phi\bigl(\tau(q_1 q_2)(x)\bigr) \;=\; (q_1 q_2)_2(\rho_x) \;=\; (q_1)_2(\rho_x)\,(q_2)_2(\rho_x) \;=\; \Phi\bigl(\tau(q_1)(x)\,\tau(q_2)(x)\bigr),
+\]
+and applying $\rowone$ yields $\tau(q_1 q_2) = \tau(q_1)\tau(q_2)$.
+\end{proof}
+
+Next we construct a continuous homomorphism from $C(S^3, S^3)$ into the compact Hausdorff multiplicative circle group $\T = \{z \in \C : |z| = 1\}$ that kills $G$ and detects $\id_{S^3}$.
+
+\begin{lemma}[A continuous character detecting $\id_{S^3}$]\label{lem:character}
+There exists a continuous group homomorphism $\chi : C(S^3, S^3) \to \T$ such that $\chi(g) = 1$ for every $g \in G$ and $\chi(\id_{S^3}) \neq 1$.
+\end{lemma}
+
+\begin{proof}
+First observe that $G$ is a normal subgroup of $C(S^3, S^3)$: if $H$ is a homotopy from $f \in G$ to $1$ and $h \in C(S^3, S^3)$, then $(t, x) \mapsto h(x)\,H(t, x)\,h(x)^{-1}$ is a homotopy from $hfh^{-1}$ to $1$. Let $Q = C(S^3, S^3)/G$ be the quotient group, with canonical homomorphism $\pi_Q : C(S^3, S^3) \to Q$. Note that $f \simeq h$ implies $f^{-1}h \simeq 1$ and hence $\pi_Q(f) = \pi_Q(h)$; in particular, every constant map lies in $G$ (as $S^3$ is path-connected) and is sent to $1 \in Q$.
+
+We claim that $Q$ is \emph{abelian}. For $x \in S^3$, set $v_N(x) = 1 + \max(0, -2\RePart(x))\,x \in \Quat$. We check that $v_N(x) \neq -\alpha x$ for every $\alpha \ge 0$ (and in particular $v_N(x) \neq 0$): writing $a = \max(0, -2\RePart(x)) \ge 0$, the equality $1 + ax = -\alpha x$ gives $1 = -(\alpha + a)x$, so taking norms yields $\alpha + a = 1$ and $x = -1$; then $a = -2\RePart(-1) = 2$, contradicting $\alpha + a = 1$. Hence $N(x) = v_N(x)/\norm{v_N(x)}$ defines a continuous map $N \in C(S^3, S^3)$ satisfying $N(x) = 1$ whenever $\RePart(x) \ge 0$ and $N(x) \neq -x$ for all $x \in S^3$. By \cref{lem:straight-line}, $N \simeq \id_{S^3}$. Similarly, $S(x) = -N(-x)$ defines $S \in C(S^3, S^3)$ satisfying $S(x) = -1$ whenever $\RePart(x) \le 0$ and $S \simeq \id_{S^3}$.
+
+Given any $f, h \in C(S^3, S^3)$, define $\tilde{f}(x) = f(N(x))\,f(1)^{-1}$ and $\tilde{h}(x) = h(S(x))\,h(-1)^{-1}$. Because $N \simeq \id_{S^3}$, $S \simeq \id_{S^3}$, and constant maps lie in $G$, we have $\pi_Q(\tilde{f}) = \pi_Q(f)$ and $\pi_Q(\tilde{h}) = \pi_Q(h)$. On the other hand, $\tilde{f}(x) = 1$ whenever $\RePart(x) \ge 0$, and $\tilde{h}(x) = 1$ whenever $\RePart(x) \le 0$, so $\tilde{f}\tilde{h} = \tilde{h}\tilde{f}$ pointwise on $S^3$. Applying $\pi_Q$ yields $\pi_Q(f)\pi_Q(h) = \pi_Q(h)\pi_Q(f)$, proving that $Q$ is abelian.
+
+Next, $\pi_Q : C(S^3, S^3) \to Q$ is \emph{locally constant} (hence continuous into $Q$ equipped with the discrete topology): for any $f \in C(S^3, S^3)$, compactness of $S^3$ and continuity of evaluation imply that $V_f = \{h \in C(S^3, S^3) : \forall x \in S^3,\; h(x) \neq -f(x)\}$ is an open neighbourhood of $f$ in $C(S^3, S^3)$, and every $h \in V_f$ satisfies $h \simeq f$ by \cref{lem:straight-line}, so $\pi_Q(h) = \pi_Q(f)$.
+
+Because $S^3$ is not contractible, $\id_{S^3} \notin G$, so $q_0 = \pi_Q(\id_{S^3})$ is a non-identity element of the abelian group $Q$. On the cyclic subgroup $\langle q_0 \rangle \subseteq Q$, define a homomorphism $\psi_0 : \langle q_0 \rangle \to \T$ with $\psi_0(q_0) \neq 1$ (if $q_0$ has finite order $m > 1$, send $q_0$ to $e^{2\pi i/m}$; if $q_0$ has infinite order, send $q_0$ to $-1$). Because $\T$ is a divisible abelian group, Zorn's lemma extends $\psi_0$ to a group homomorphism $\psi : Q \to \T$ with $\psi(q_0) \neq 1$. Setting $\chi = \psi \circ \pi_Q : C(S^3, S^3) \to \T$ yields a locally constant (hence continuous) homomorphism with $\chi(g) = \psi(1) = 1$ for all $g \in G$ and $\chi(\id_{S^3}) = \psi(q_0) \neq 1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:bohr}]
+Suppose towards a contradiction that $(bG, j_G)$ and $(b(\Chu{G}), j_{\Chu{G}})$ are Bohr compactifications of $G$ and $\Chu{G}$, respectively, and that $\Psi : bG \xrightarrow{\sim} b(\Chu{G})$ is a topological group isomorphism satisfying $\Psi \circ j_G = j_{\Chu{G}} \circ \varepsilon$.
+
+Let $\chi : C(S^3, S^3) \to \T$ be the continuous homomorphism from \cref{lem:character}. By \cref{lem:det-one}, $\chi \circ \tau : \Chu{G} \to \T$ is a continuous homomorphism into the compact Hausdorff group $\T$. By the universal property of the Bohr compactification $b(\Chu{G})$, there exists a continuous homomorphism $F : b(\Chu{G}) \to \T$ such that $F \circ j_{\Chu{G}} = \chi \circ \tau$.
+
+For every $g \in G$, using $\Psi \circ j_G = j_{\Chu{G}} \circ \varepsilon$, \cref{prop:antipode}, and \cref{lem:character}, we have
+\[
+  (F \circ \Psi)(j_G(g)) \;=\; F\bigl(j_{\Chu{G}}(\varepsilon(g))\bigr) \;=\; \chi\bigl(\tau(\varepsilon(g))\bigr) \;=\; \chi(g) \;=\; 1.
+\]
+Since $j_G(G)$ is dense in $bG$, $F \circ \Psi$ is continuous, and $\T$ is Hausdorff, it follows that $F(\Psi(z)) = 1$ for every $z \in bG$. Since $\Psi$ is surjective, $F(w) = 1$ for every $w \in b(\Chu{G})$. Evaluating at $w = j_{\Chu{G}}(p)$ for the quasi-representation $p \in \Chu{G}$ of \cref{prop:patch} gives
+\[
+  1 \;=\; F\bigl(j_{\Chu{G}}(p)\bigr) \;=\; \chi(\tau(p)) \;=\; \chi(\id_{S^3}) \;\neq\; 1,
+\]
+a contradiction.
+\end{proof}
+
+\section{Open questions}
+
+The mapping-group obstruction proved above raises several natural questions about Chu quasi-duality for discrete and locally compact MAP groups:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Countable and finitely generated discrete MAP groups} (\TbeOp{11244}, \TbeOpNum{11249}): Since $G = C_0(S^3, S^3)$ has cardinality $\cont$, does $\varepsilon(G)$ remain dense in $\Chu{G}$ for every countable discrete MAP group, or for every finitely generated discrete MAP group?
+  \item \emph{Separating Poguntke's density question from Wu's Bohr-compactification question} (\TbeOp{11250}): Does there exist a locally compact Hausdorff MAP group $G$ whose evaluation image $\varepsilon(G)$ is not dense in $\Chu{G}$, yet every continuous homomorphism from $\Chu{G}$ into a compact Hausdorff group is uniquely determined by its restriction to $G$ (so $bG \cong b(\Chu{G})$)?
+  \item \emph{Other mapping groups and the quotient $\Chu{G}/\cl{\varepsilon(G)}$}: For which compact manifolds $M$ and compact Lie groups $K$ does the discrete null-homotopic mapping group $C_0(M, K)$ fail evaluation density in its Chu quasi-dual, and how large is the quotient $\Chu{G}/\cl{\varepsilon(G)}$ for $G = C_0(S^3, S^3)$?
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{Chu1966}
+H.\ Chu, \emph{Compactification and duality of topological groups}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{123} (1966), 310--324.
+
+\bibitem{FH2024}
+M.\ V.\ Ferrer and S.\ Hern\'andez, \emph{Bohr compactification and Chu duality of non-abelian locally compact groups}, \href{https://arxiv.org/abs/2405.02627}{arXiv:2405.02627} (2024).
+
+\bibitem{GHW2007}
+J.\ Galindo, S.\ Hern\'andez, and T.-S.\ Wu, \emph{Recent results and open questions relating Chu duality and Bohr compactifications of locally compact groups}, in \emph{Open Problems in Topology~II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, pp.~407--422.
+
+\bibitem{HW2006}
+S.\ Hern\'andez and T.-S.\ Wu, \emph{Some new results on the Chu duality of discrete groups}, Monatsh.\ Math.\ \textbf{149} (2006), no.~3, 215--232; \href{https://arxiv.org/abs/math/0509467}{arXiv:math/0509467}.
+
+\bibitem{Heyer1970}
+H.\ Heyer, \emph{Dualit\"at lokalkompakter Gruppen}, Lecture Notes in Mathematics, vol.~150, Springer, Berlin--Heidelberg--New York, 1970.
+
+\bibitem{Heyer1973}
+H.\ Heyer, \emph{Groups with Chu duality}, in \emph{Probability and Information Theory,~II}, Lecture Notes in Mathematics, vol.~296, Springer, Berlin--Heidelberg--New York, 1973, pp.~181--215.
+
+\bibitem{Poguntke1976}
+D.\ Poguntke, \emph{Chu-Dualit\"at und zwei Klassen maximal fastperiodischer Gruppen}, Monatsh.\ Math.\ \textbf{82} (1976), no.~1, 31--50.
+
+\bibitem{Thom2013}
+A.\ Thom, \emph{Convergent sequences in discrete groups}, Canad.\ Math.\ Bull.\ \textbf{56} (2013), no.~2, 424--433; \href{https://arxiv.org/abs/1003.4093}{arXiv:1003.4093}.
+\end{thebibliography}
+
+\end{document}

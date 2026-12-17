@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.CompactOpen
 public import TopologyByExample.Prelude
 public import TopologyByExample.Theorems.HomeomorphInvariance
 

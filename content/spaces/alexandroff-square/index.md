@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.AlexandroffSquare"
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle01
+  module: TopologyByExample.Spaces.SparseTwin001
 ---
 ## Definition
 
@@ -38,8 +38,8 @@ $\{x\} \times [0, 1]$ ($x \ne s$) removed, where $U$ is an open neighbourhood of
 
 The space is [Hausdorff](t2.md), [compact](compact.md) and [sequentially compact](sequentially-compact.md).
 The [vertical lines](results/arcs.md) and [the diagonal](results/diagonal-arc.md) are arcs, so it is
-[arc connected](arc-connected.md) and hence path connected, since
-[arc-connected spaces are path connected](../../theorems/arc-connected-implies-path-connected.md).
+[injectively path connected](injectively-path-connected.md) and hence path connected, since
+[injectively path connected spaces are path connected](../../theorems/injectively-path-connected-implies-path-connected.md).
 Along each horizontal line, the points
 [converge to the diagonal point of the line](results/horizontal-convergence.md), so the space is
 [not first countable](first-countable.md). It is [not locally connected](locally-connected.md),

@@ -7,7 +7,16 @@ module
 
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+public import TopologyByExample.Spaces.CocountableLeafSpace
+public import TopologyByExample.Spaces.CofiniteChains
+public import TopologyByExample.Spaces.CofiniteNat
+public import TopologyByExample.Spaces.CompactUltrafilterSpaces
+public import TopologyByExample.Spaces.FreeUltrafilterTopology
+public import TopologyByExample.Spaces.MadIdeal
+public import TopologyByExample.Spaces.SparseTwin003
+public import TopologyByExample.Spaces.SparseTwin021
+public import TopologyByExample.Spaces.SparseTwin022
+public import TopologyByExample.Spaces.SparseTwin026
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Analysis.Real.Cardinality

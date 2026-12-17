@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.CircleHalfPlaneCluster.Space"
-  module: TopologyByExample.Spaces.RealAndMetric.Bundle13
+  module: TopologyByExample.Spaces.LeafBundle024
 ---
 ## Definition
 
@@ -26,8 +26,8 @@ $D$.
 
 ## Description
 
-The space is [connected by embedded arcs](embedded-arc-connected.md) (hence
-[T₁](../../theorems/embedded-arc-connected-implies-t1.md)) and [semiregular](semiregular.md).
+The space is [arc connected](arc-connected.md) (hence
+[T₁](../../theorems/arc-connected-implies-t1.md)) and [semiregular](semiregular.md).
 Because the subspace topology on $D$ is cofinite, it is [not weak Hausdorff](weak-hausdorff.md)
 (hence [not CGWH](../../theorems/cgwh-implies-weak-hausdorff.md),
 [not KC](../../theorems/kc-space-implies-weak-hausdorff.md),

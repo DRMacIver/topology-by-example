@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.OpenProblemLiteratureSpaces.fitzpatrickZhou_not_completelyMetrizable)"}
 lean:
   type: TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric
-  module: TopologyByExample.Spaces.General.Bundle20
+  module: TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 forms:
   subject: the Hernández-Gutiérrez–Hrušák–van Mill non-Polish CDH metric space
 ---

@@ -9,7 +9,21 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import TopologyByExample.Spaces.SlalomChain
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.ArcPathTools
+public import TopologyByExample.Theorems.CorkscrewDispersionTree
+public import TopologyByExample.Theorems.LeafBundle008
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.SparseTwin003
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin011
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin038
+public import TopologyByExample.Theorems.TinyBundle001
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle013
+public import TopologyByExample.Theorems.TinyBundle032
+public import TopologyByExample.Theorems.TreeIncidenceRealisation
 public import TopologyByExample.Theorems.CountableChainCondition
 
 /-!

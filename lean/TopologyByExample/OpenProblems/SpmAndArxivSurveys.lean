@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DomainTheory.Bundle02
+public import TopologyByExample.Theorems.TinyBundle020
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle

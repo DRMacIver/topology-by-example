@@ -2,7 +2,6 @@
 value: true
 status: lean
 lean: TopologyByExample.PengWuVec.meagre_locallyArcConnected
-lean_proof: "@TopologyByExample.LocallyArcConnectedSpace.locallyInjectivelyPathConnectedSpace _ _ TopologyByExample.PengWuVec.meagre_locallyArcConnected"
 ---
 In any real linear subspace of a product of copies of $\mathbb{R}$, the basic open boxes
 determined by open intervals on finitely many coordinates are convex. Hence any two distinct

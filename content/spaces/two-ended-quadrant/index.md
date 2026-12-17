@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.TwoEndedQuadrant"
-  module: TopologyByExample.Spaces.General.Bundle25
+  module: TopologyByExample.Spaces.TwoEndedQuadrant
 ---
 ## Definition
 
@@ -25,7 +25,7 @@ form neighbourhood bases at $c$ and at $r$.
 
 ## Description
 
-The space is [contractible](contractible.md), [embedded-arc connected](embedded-arc-connected.md),
+The space is [contractible](contractible.md), [arc connected](arc-connected.md),
 [first countable](first-countable.md), [locally Hausdorff](locally-hausdorff.md),
 [semiregular](semiregular.md), and [sober](sober.md). From contractibility it follows that $Q$ is
 acyclic (since [contractible spaces are acyclic](../../theorems/contractible-implies-acyclic.md)),

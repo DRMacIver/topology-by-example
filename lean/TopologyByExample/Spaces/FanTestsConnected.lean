@@ -6,7 +6,16 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FanTests
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.SeparationMore
+public import TopologyByExample.Theorems.SparseTwin004
+public import TopologyByExample.Theorems.SparseTwin005
+public import TopologyByExample.Theorems.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.TinyBundle033
 
 /-!
 # Connected subtrees in the tree of fan tests

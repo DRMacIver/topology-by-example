@@ -6,11 +6,14 @@ Authors: David R. MacIver, Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.FiniteRealCategory
-public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SparseTwin001
+public import TopologyByExample.Operators.SparseTwin002
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.SetTheory.Cardinal.Finsupp
 
-import all TopologyByExample.Theorems.Consolidated.General
+import all TopologyByExample.Theorems.Consolidated.GeneralLayer001
 
 /-!
 # Finite-support powers of pointed spaces

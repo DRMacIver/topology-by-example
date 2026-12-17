@@ -5,7 +5,20 @@ Authors: Lucas Wiman
 -/
 module
 
-public import HSFormal.Core.Part02
+public import HSFormal.Layer003
+public import HSFormal.Layer004
+public import HSFormal.Layer006
+public import HSFormal.Layer007
+public import HSFormal.Layer009
+public import HSFormal.Layer010
+public import HSFormal.Layer012
+public import HSFormal.Layer014
+public import HSFormal.Layer018
+public import HSFormal.Layer021
+public import HSFormal.Layer022
+public import HSFormal.Layer023
+public import HSFormal.Layer025
+public import HSFormal.Layer027
 public import TopologyByExample.OpenProblems.Resolved.EncyclopediaAndHandbook
 public import TopologyByExample.Theorems.Consolidated.ExternalHilbertSmith
 

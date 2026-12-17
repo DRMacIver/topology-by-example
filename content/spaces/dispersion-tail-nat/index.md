@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.DispersionTailNat
-  module: TopologyByExample.Spaces.Polish.Bundle13
+  module: TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
 forms:
   subject: the dispersion tail over the discrete naturals
 ---

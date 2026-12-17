@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SequenceLinePreimageInBetaD
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle03
+  module: TopologyByExample.Spaces.SequenceLinePreimageInBetaD
 forms:
   subject: 'the preimage of the diagonal sequence line in $\beta D$'
 ---

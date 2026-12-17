@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.InfiniteSimplexWeak
-  module: TopologyByExample.Spaces.General.Bundle29
+  module: TopologyByExample.Spaces.LeafBundle009
 forms:
   subject: 'the infinite simplex with absorbing weak topology'
 ---
@@ -17,4 +17,4 @@ This family is a topology coarser than the weak topology: finite intersections p
 
 ## Description
 
-The space is [nondegenerate](nondegenerate.md), [connected by embedded arcs](embedded-arc-connected.md), [strategically Rothberger](strategically-rothberger.md), [separable](separable.md) and [hemicompact](hemicompact.md), hence [T₁](../../theorems/embedded-arc-connected-implies-t1.md), [arc connected](../../theorems/embedded-arc-connected-implies-arc-connected.md), [Rothberger](../../theorems/strategically-rothberger-implies-rothberger.md) and [σ-compact](../../theorems/hemicompact-implies-sigma-compact.md). It is [not compact](compact.md), [not locally Hausdorff](locally-hausdorff.md) and [not extremally disconnected](extremally-disconnected.md).
+The space is [nondegenerate](nondegenerate.md), [arc connected](arc-connected.md), [strategically Rothberger](strategically-rothberger.md), [separable](separable.md) and [hemicompact](hemicompact.md), hence [T₁](../../theorems/arc-connected-implies-t1.md), [injectively path connected](../../theorems/arc-connected-implies-injectively-path-connected.md), [Rothberger](../../theorems/strategically-rothberger-implies-rothberger.md) and [σ-compact](../../theorems/hemicompact-implies-sigma-compact.md). It is [not compact](compact.md), [not locally Hausdorff](locally-hausdorff.md) and [not extremally disconnected](extremally-disconnected.md).

@@ -6,7 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.NetworkPorcupine
-public import TopologyByExample.Spaces.General.Bundle07
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.FiniteSupportSequences
+public import TopologyByExample.Spaces.GillmanJerisonLambda
+public import TopologyByExample.Spaces.InfiniteCage
+public import TopologyByExample.Spaces.LeafBundle010
+public import TopologyByExample.Spaces.LeafBundle013
+public import TopologyByExample.Spaces.LeafBundle014
+public import TopologyByExample.Spaces.SparseTwin029
+public import TopologyByExample.Spaces.TinyBundle005
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Theorems.Compactness
 

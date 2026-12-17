@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.UniversalDendriteConstruction.Space
-  module: TopologyByExample.Spaces.General.Bundle30
+  module: TopologyByExample.Spaces.UniversalDendrite
 references:
   - {source: nadler-continuum-theory, locator: "10.37, pp. 181–185; characterization on p. 185"}
 forms:
@@ -73,6 +73,6 @@ countable set meeting
 and every branch point has
 [countably infinite neighbourhood-boundary order](results/branch-point-order.md).
 
-The space is [arc connected](arc-connected.md) and
-[locally arc connected](locally-arc-connected.md), and it is
+The space is [injectively path connected](injectively-path-connected.md) and
+[locally injectively path connected](locally-injectively-path-connected.md), and it is
 [not biconnected](biconnected.md).

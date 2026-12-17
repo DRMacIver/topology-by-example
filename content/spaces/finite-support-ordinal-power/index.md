@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FiniteSupportOrdinalPower.Space
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
+  module: TopologyByExample.Spaces.FiniteSupportOrdinalPower
 forms:
   subject: the finite-support power of the closed ordinal interval
 references:

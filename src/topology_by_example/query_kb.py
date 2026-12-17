@@ -1054,7 +1054,7 @@ def _discover_operator_relations(
         "map_quals": {},
         "lean_embed_expr": "TopologyByExample.isEmbedding_const_pi_nat",
         "lean_bare_proof": "⟨fun x _ ↦ x, TopologyByExample.isEmbedding_const_pi_nat⟩",
-        "lean_module": "TopologyByExample.Operators.ConsolidatedPart01",
+        "lean_module": "TopologyByExample.Operators.CountablePower",
         "desc": "diagonal embedding into its countable power",
     })
     add({
@@ -1080,7 +1080,7 @@ def _discover_operator_relations(
         "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.isClosedEmbedding_base",
         "lean_closed_proof": "TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding",
         "lean_bare_proof": "let ⟨f, hf⟩ := TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding; ⟨f, hf.isEmbedding⟩",
-        "lean_module": "TopologyByExample.Spaces.General.Bundle01",
+        "lean_module": "TopologyByExample.Spaces.ConcentricCircles",
         "desc": "closed embedding into its Alexandroff duplicate",
     })
     add({
@@ -1092,7 +1092,7 @@ def _discover_operator_relations(
         "map_quals": {"open": False, "closed": False, "quotient": False, "perfect": False},
         "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.continuous_proj",
         "lean_bare_proof": "⟨TopologyByExample.AlexandroffDuplicate.proj, TopologyByExample.AlexandroffDuplicate.continuous_proj, TopologyByExample.AlexandroffDuplicate.surjective_proj⟩",
-        "lean_module": "TopologyByExample.Spaces.General.Bundle01",
+        "lean_module": "TopologyByExample.Spaces.ConcentricCircles",
         "desc": "continuous projection from its Alexandroff duplicate",
     })
     add({
@@ -1105,7 +1105,7 @@ def _discover_operator_relations(
         "lean_embed_expr": "TopologyByExample.UniformCone.isClosedEmbedding_base",
         "lean_closed_proof": "⟨TopologyByExample.UniformCone.base, TopologyByExample.UniformCone.isClosedEmbedding_base⟩",
         "lean_bare_proof": "⟨TopologyByExample.UniformCone.base, TopologyByExample.UniformCone.isClosedEmbedding_base.isEmbedding⟩",
-        "lean_module": "TopologyByExample.Theorems.MetricAndDimension.Bundle01",
+        "lean_module": "TopologyByExample.Theorems.SparseTwin013",
         "desc": "closed embedding into its uniform cone",
     })
 
@@ -1341,6 +1341,21 @@ def _universal_relations(content: Content) -> list[dict[str, Any]]:
             "lean_module": "TopologyByExample.Theorems.UniversalSpaces",
             "theorem_id": None,
             "desc": "every nonempty separable compact Hausdorff space is a continuous image of βℕ",
+        },
+        {
+            "id": "universal-stone-cech-two-to-c-surjection",
+            "relation": "surjects",
+            "embed_quals": {"closed": False, "open": False, "dense": False},
+            "map_quals": {"open": False, "closed": False, "quotient": False, "perfect": False},
+            "universal_space": {"kind": "named", "id": "stone-cech-two-to-c"},
+            "required_props": ["compact", "t2"],
+            "required_conds": ["nonempty"],
+            "card_func": "density",
+            "card_bound": "power",
+            "lean_term": "TopologyByExample.UniversalSpaces.exists_continuous_surjective_ultrafilter (X := {target}) (I := Set ℝ) (by rw [Cardinal.mk_set, Cardinal.mk_real]; {hcard})",
+            "lean_module": "TopologyByExample.Theorems.UniversalSpaces",
+            "theorem_id": None,
+            "desc": "every nonempty compact Hausdorff space of density ≤ 2^𝔠 is a continuous image of β(2^𝔠)",
         },
         {
             "id": "universal-baire-space-surjection",

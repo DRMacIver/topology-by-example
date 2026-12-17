@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.FanBridgeTreeBase
-public import TopologyByExample.Spaces.FanBridgeTreeConnected
+public import TopologyByExample.Spaces.TinyBundle022
 public import TopologyByExample.Spaces.FanTestsLabels
+public import TopologyByExample.Spaces.SequentialBridgeTreeLabels
 
 /-!
 # Separating vertices after deleting a large family of apexes

@@ -7,7 +7,12 @@ module
 
 public import TopologyByExample.Spaces.MarkedFanWedge
 public import TopologyByExample.Theorems.KnasterQuotientLindelof
-public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.BlockWords
+public import TopologyByExample.Theorems.LeafBundle016
+public import TopologyByExample.Theorems.Networks
+public import TopologyByExample.Theorems.PointAttachment
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle019
 
 /-!
 # A marked wedge of quotient fans with rational labels

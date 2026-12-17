@@ -6,11 +6,35 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.DenseGraph
-public import TopologyByExample.Theorems.General.Bundle26
+public import TopologyByExample.Theorems.ClosedCoverTransfers
+public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.LocalPathlessCompactness
-public import TopologyByExample.Theorems.Compactness.Bundle01
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.CrookedPlaneRefinement
+public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
+public import TopologyByExample.Theorems.LeafBundle005
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle004
+public import TopologyByExample.Theorems.TinyBundle014
+public import TopologyByExample.Theorems.TinyBundle029
+public import TopologyByExample.Theorems.TinyBundle031
+public import TopologyByExample.Theorems.CoverMorePara
+public import TopologyByExample.Theorems.SeparationMore
+public import TopologyByExample.Theorems.SparseTwin002
+public import TopologyByExample.Theorems.SparseTwin003
+public import TopologyByExample.Theorems.SparseTwin004
+public import TopologyByExample.Theorems.SparseTwin005
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin022
+public import TopologyByExample.Theorems.TinyBundle045
 public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.SineContinuumNetwork
 

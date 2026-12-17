@@ -5,49 +5,53 @@ Authors: Lucas Wiman, David R. MacIver, Deklan Webster
 -/
 module
 
-public import TopologyByExample.Axioms.ConsolidatedPart03
+public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
 public import TopologyByExample.OpenProblems.Resolved.FrontierMinedOtherPropertiesPart02
-public import TopologyByExample.Operators.ConsolidatedPart01
-public import TopologyByExample.Operators.ConsolidatedPart02
+public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.WedgeAt
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
-public import TopologyByExample.Spaces.General.Bundle01
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle01
-public import TopologyByExample.Spaces.General.Bundle06
-public import TopologyByExample.Spaces.General.Bundle19
-public import TopologyByExample.Spaces.General.Bundle28
-public import TopologyByExample.Spaces.SetTheoretic.Bundle02
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Spaces.SparseTwin001
+public import TopologyByExample.Spaces.ButterflySpace
+public import TopologyByExample.Spaces.ContinuumCube
+public import TopologyByExample.Spaces.Gao
+public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
+public import TopologyByExample.Spaces.Helly
+public import TopologyByExample.Spaces.LeftRay
+public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.TinyBundle009
 public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.Polish.Bundle07
-public import TopologyByExample.Spaces.RealAndMetric.Bundle03
-public import TopologyByExample.Spaces.DomainTheory.Bundle01
-public import TopologyByExample.Spaces.Polish.Bundle02
-public import TopologyByExample.Spaces.Polish.Bundle08
-public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Spaces.PseudoArc
+public import TopologyByExample.Spaces.SparseTwin011
+public import TopologyByExample.Spaces.TinyBundle004
+public import TopologyByExample.Spaces.SparseTwin005
+public import TopologyByExample.Spaces.TopologistsSineCurveChain
+public import TopologyByExample.Theorems.TinyBundle021
 public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
+public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Consolidated.General
-public import TopologyByExample.Theorems.Consolidated.GeneralPart07
-public import TopologyByExample.Theorems.Consolidated.GeneralPart10
-import TopologyByExample.Theorems.Consolidated.GeneralPart11
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer013
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer031
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer005
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer019
+import TopologyByExample.Theorems.Consolidated.GeneralLayer022
 public import TopologyByExample.Theorems.Consolidated.Sweep30Part02
-public import TopologyByExample.Theorems.DomainTheory.Bundle03
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle01
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.ForcingBaseTwin092
+public import TopologyByExample.Theorems.SparseTwin003
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Polish.Bundle08
+public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesCore
-public import TopologyByExample.Theorems.Compactness.Bundle03
-public import TopologyByExample.Theorems.Compactness.Bundle08
-public import TopologyByExample.Theorems.AlgebraicTopology.Bundle02
-public import TopologyByExample.Theorems.General.Bundle04
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.UniformConeCovering
+public import TopologyByExample.Theorems.WedgeAndTailProperties
+public import TopologyByExample.Theorems.SparseTwin010
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedOtherPropertiesPart03`

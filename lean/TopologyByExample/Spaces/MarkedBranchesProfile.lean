@@ -6,7 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.MarkedBranches
-public import TopologyByExample.Theorems.Compactness.Bundle02
+public import TopologyByExample.Theorems.LeafBundle028
+public import TopologyByExample.Theorems.LindelofCharacterBound
+public import TopologyByExample.Theorems.PSpaceParacompact
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin023
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle019
+public import TopologyByExample.Theorems.TinyBundle030
 public import Mathlib.Topology.Baire.BaireMeasurable
 
 /-!

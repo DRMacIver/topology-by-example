@@ -10,7 +10,7 @@ conditions:
   lean: TopologyByExample.HellyModDoubleArrow.nontrivial
 lean:
   type: TopologyByExample.HellyModDoubleArrow.Space
-  module: TopologyByExample.Spaces.CompactHausdorff.Bundle12
+  module: TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 references:
 - source: steen-seebach-2e
   locator: Space 107 (Helly space)

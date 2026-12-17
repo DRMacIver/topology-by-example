@@ -5,18 +5,10 @@ Authors: Evgenii Pavlov
 -/
 module
 
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.Sigma
 import Mathlib.Data.Nat.GCD.BigOperators
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.NumberTheory.Bertrand
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 public import TopologyByExample.Theorems.Consolidated.Bohr
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.BohrPart02`

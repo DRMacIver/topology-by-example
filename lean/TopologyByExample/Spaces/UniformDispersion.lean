@@ -7,9 +7,25 @@ module
 
 public import TopologyByExample.Spaces.MarkedExamples
 public import TopologyByExample.Spaces.SheetQuotient
-public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.CorkscrewDispersionTree
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.SparseTwin003
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin042
+public import TopologyByExample.Theorems.TinyBundle001
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle013
+public import TopologyByExample.Theorems.TinyBundle014
+public import TopologyByExample.Theorems.TinyBundle020
+public import TopologyByExample.Theorems.TinyBundle029
 public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.Networks
+public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.PointAttachment
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle019
 public import Mathlib.Topology.Compactness.Paracompact
 
 /-!

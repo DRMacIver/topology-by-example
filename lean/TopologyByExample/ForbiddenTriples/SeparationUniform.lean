@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.General.Bundle15
-public import TopologyByExample.Theorems.Compactness.Bundle03
-import Mathlib.Topology.UniformSpace.Uniformizable
+public import TopologyByExample.Theorems.CompleteProperties
 
 /-!
 # Completeness and pseudocompactness

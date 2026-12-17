@@ -1,0 +1,71 @@
+id: TBE-J-00010
+slug: sorgenfrey-line-normal-groups
+title: "No Closed Embedding of the Sorgenfrey Line into a Normal Topological Group"
+short_title: "No closed Sorgenfrey line in a normal group"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.2 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6 (using the one-sided ultrafilter lemma by GPT-6.2 Astra), contributed by Evgenii Pavlov and Lucas Wiman"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Contributed the Lean 4 solution for normal and paracompact groups"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Contributed the one-sided ultrafilter lemma and Lindelöf group solution"
+open_problems:
+  - TBE-OP-0230
+  - TBE-OP-0231
+  - TBE-OP-0310
+spaces:
+  - sorgenfrey-line
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.SorgenfreyProducts.op0310
+  - TopologyByExample.OpenProblems.Solutions.SorgenfreyProducts.op0230
+  - TopologyByExample.OpenProblems.Solutions.SorgenfreyProducts.op0231
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0688.one_sided
+summary: >-
+  Proves in ZFC that the Sorgenfrey line cannot be embedded as a closed
+  subspace of any normal Hausdorff topological group, answering questions of
+  Arhangel'skii and Tkachenko.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that the Sorgenfrey line $\mathbb{S}$ cannot be
+  embedded as a closed subspace of any normal Hausdorff topological group $G$.
+  Given any closed embedding $e : \mathbb{S} \to G$ into a topological group,
+  a one-sided ultrafilter lemma shows that the anti-diagonal product map
+  $f(t) = e(t)e(-t)$ on $[0,1]$ can converge only along principal ultrafilters.
+  When $G$ is Hausdorff, it follows that $D = \{e(t)e(-t) : t \in [0,1]\}$ is a
+  closed discrete subset of $G$ of cardinality $\mathfrak{c}$. On the other hand,
+  $D$ lies in the continuous image of the separable space $\mathbb{S} \times \mathbb{S}$
+  under $(x, y) \mapsto e(x)e(y)$, and hence in a closed separable subspace of $G$,
+  contradicting Jones's lemma when $G$ is normal. Because $\mathbb{S}$ is itself
+  paracompact and perfectly normal, this simultaneously answers in the negative
+  three open problems of Arhangel'skii and Tkachenko (2008): whether the Sorgenfrey
+  line embeds as a closed subspace of a normal Hausdorff topological group, whether
+  every normal $T_1$ space embeds as a closed subspace of a normal Hausdorff
+  topological group, and whether every paracompact Hausdorff space embeds as a
+  closed subspace of a paracompact Hausdorff topological group.
+novelty_note: >-
+  This settles Open Problems 1.9.1 (TBE-OP-0230), 1.9.2 (normal case,
+  TBE-OP-0310), and 1.9.3 (TBE-OP-0231) of Arhangel'skii and Tkachenko,
+  *Topological Groups and Related Structures* (2008, Sec. 1.9, p. 87), in
+  $\mathsf{ZFC}$. The argument builds on the one-sided ultrafilter lemma from
+  Lucas Wiman's solution (with GPT-6.2 Astra) to the Lindelöf group case
+  (Arhangel'skii 1988, Problem 24; Comfort 1990, Question 1B.1(b) = TBE-OP-0688),
+  extended to arbitrary normal Hausdorff groups by Evgenii Pavlov (with GPT-6).
+  In related published work, Banakh, Guran, and Ravsky (2018; arXiv:1901.10727)
+  proved that any topological group containing a copy of the Sorgenfrey line
+  contains a discrete subspace of cardinality $\mathfrak{c}$; under the closed
+  embedding hypothesis, the present proof upgrades this to a closed discrete
+  subset of size $\mathfrak{c}$ inside a separable closed subspace. Literature
+  searches through 2026 located no prior published resolution of Open Problems
+  1.9.1–1.9.3; as always, no priority claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00010-v1.0.0.pdf"

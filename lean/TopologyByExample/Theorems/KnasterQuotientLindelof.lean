@@ -6,8 +6,18 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.KnasterQuotientExtras
-public import TopologyByExample.Theorems.Connectedness.Bundle07
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.DoubleJonesConnected
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.TinyBundle044
+public import TopologyByExample.Theorems.SeparationMore
+public import TopologyByExample.Theorems.SparseTwin002
+public import TopologyByExample.Theorems.SparseTwin005
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.TinyBundle001
 
 /-!
 # Quotient fans over Lindelöf spaces

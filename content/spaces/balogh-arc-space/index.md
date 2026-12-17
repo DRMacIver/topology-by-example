@@ -10,7 +10,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.Balogh.Arcs
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle05
+  module: TopologyByExample.Spaces.BaloghSpaces
 forms:
   subject: the complete arc space over Balogh’s Dowker space
 ---

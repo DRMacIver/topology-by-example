@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Helly.Space
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle02
+  module: TopologyByExample.Spaces.Helly
 forms:
   subject: Helly space
 references:
@@ -23,4 +23,4 @@ Let $I = [0, 1]$. **Helly space** $H$ consists of all nondecreasing functions $f
 
 ## Description
 
-Helly space is [compact](compact.md), [Hausdorff](t2.md), [first countable](first-countable.md), [separable](separable.md) and of [cardinality continuum](cardinality-c.md). Because the value a nondecreasing function takes at a jump discontinuity can be chosen independently, assigning an intermediate value at a single moving jump produces a [discrete subspace of cardinality continuum](results/discrete-jumps.md); consequently Helly space is [not completely normal](completely-normal.md). Straight line segments in $I^I$ show that it is [arc connected](arc-connected.md) and [locally arc connected](locally-arc-connected.md).
+Helly space is [compact](compact.md), [Hausdorff](t2.md), [first countable](first-countable.md), [separable](separable.md) and of [cardinality continuum](cardinality-c.md). Because the value a nondecreasing function takes at a jump discontinuity can be chosen independently, assigning an intermediate value at a single moving jump produces a [discrete subspace of cardinality continuum](results/discrete-jumps.md); consequently Helly space is [not completely normal](completely-normal.md). Straight line segments in $I^I$ show that it is [injectively path connected](injectively-path-connected.md) and [locally injectively path connected](locally-injectively-path-connected.md).

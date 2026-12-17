@@ -5,7 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
+public import TopologyByExample.Theorems.CrookedPlaneRefinement
+public import TopologyByExample.Theorems.LeafBundle019
+public import TopologyByExample.Theorems.LeafBundle020
+public import TopologyByExample.Theorems.SparseTwin004
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin023
+public import TopologyByExample.Theorems.SparseTwin085
+public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.GridProperties
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Analysis.Real.Cardinality

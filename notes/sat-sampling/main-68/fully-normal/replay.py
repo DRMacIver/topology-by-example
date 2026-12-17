@@ -14,11 +14,19 @@ from topology_by_example.content import axiom_closure, consistency_covered, load
 from topology_by_example.open_problems import load_open_problems_catalogue
 
 HERE = Path(__file__).resolve().parent
+RENAMED = {
+    "arc-connected": "injectively-path-connected",
+    "locally-arc-connected": "locally-injectively-path-connected",
+}
 
 
 def read(filename):
     with (HERE / filename).open() as f:
         return list(csv.DictReader(f))
+
+
+def normalize_row(row):
+    return {RENAMED.get(k, k): v for k, v in row.items()}
 
 
 def leaves(expr):
@@ -32,7 +40,7 @@ def leaves(expr):
 def frozen_models():
     """Recover the fully normal part of the search after the metric batch."""
     cnf = CNF(from_file=str(HERE.parent / "quadruples/resolutions/search.cnf"))
-    names = [line.split()[2] for line in cnf.comments]
+    names = [RENAMED.get(line.split()[2], line.split()[2]) for line in cnf.comments]
     assert len(names) == len(set(names)) == cnf.nv == 68
     cnf.append([1 + names.index("fully-normal")])
     with Solver(bootstrap_with=cnf.clauses) as solver:
@@ -41,7 +49,7 @@ def frozen_models():
 
 
 def main():
-    rows = read("rows.csv")
+    rows = [normalize_row(row) for row in read("rows.csv")]
     ledger = read("coverage.csv")
     assert len(rows) == len(ledger) == 9943
     assert len({tuple(row.items()) for row in rows}) == len(rows)
@@ -67,16 +75,16 @@ def main():
     assert g4.state == "half" and g4.lean_name.endswith(
         ".TallFirstCountableT5CccNotHereditarilySeparableZfc")
     a8 = problems["TBE-OP-1681"]
-    assert a8.state == "open" and a8.lean_name.endswith(
+    assert a8.state == "half" and a8.lean_name.endswith(
         ".RudinA8HereditarilyNormalCccCountablyTightCardLeC")
     core = problems["TBE-OP-5151"]
-    assert core.state == "open" and core.lean_name.endswith(
+    assert core.state == "half" and core.lean_name.endswith(
         ".OtherPropertiesRowMUA4x001RegularAndCompletelyNormalAndNotPerfectlyNormalHD66C26")
     t6_tight = problems["TBE-OP-8958"]
     assert t6_tight.state == "open" and t6_tight.lean_name.endswith(
         ".Curated100Frontier8958")
     rudin = problems["TBE-OP-0399"]
-    assert rudin.state == "open" and rudin.lean_name.endswith(
+    assert rudin.state == "half" and rudin.lean_name.endswith(
         ".RudinLocallyConnectedPerfectCompactumMetrizable")
     open_cases = Counter()
     witnessed = 0
@@ -103,9 +111,10 @@ def main():
                 witnessed += 1
             elif exclusion in c.open_problems:
                 problem = c.open_problems[exclusion]
-                assert problem.status == "open" and any(
-                    set(pattern) <= target for pattern in problem.combinations), (i, exclusion)
                 assert theory.solver.solve(assumptions=theory.encode(target)), i
+                closed = theory.consequences(target)
+                assert problem.status == "open" and any(
+                    set(pattern) <= closed for pattern in problem.combinations), (i, exclusion)
                 open_cases[exclusion] += 1
             elif exclusion == core.id:
                 # Both reductions give a separable, regular, completely

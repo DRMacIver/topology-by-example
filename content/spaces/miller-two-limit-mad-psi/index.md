@@ -14,7 +14,7 @@ conditions:
     lean_proof: TopologyByExample.MillerTwoLimitMadPsi.nontrivial required_pos_ch
 lean:
   type: TopologyByExample.MillerTwoLimitMadPsi required_pos_ch
-  module: TopologyByExample.Spaces.Polish.Bundle13
+  module: TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
 forms:
   subject: the Miller attachment of the two-limit sequence and Mrówka–Isbell space
 references:

@@ -6,7 +6,24 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ErdosSplit
-public import TopologyByExample.Spaces.Polish.Bundle03
+public import TopologyByExample.Spaces.CantorDoubledFinitePoints
+public import TopologyByExample.Spaces.CantorPlusCofinitePoint
+public import TopologyByExample.Spaces.CollapsedErdosInfinity
+public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
+public import TopologyByExample.Spaces.CompleteErdosSpaceSwaps
+public import TopologyByExample.Spaces.ErdosInfinity
+public import TopologyByExample.Spaces.ErdosNormExtension
+public import TopologyByExample.Spaces.ErdosNormExtensionHomeomorphisms
+public import TopologyByExample.Spaces.ErdosProfile
+public import TopologyByExample.Spaces.LeafBundle020
+public import TopologyByExample.Spaces.SparseTwin002
+public import TopologyByExample.Spaces.SparseTwin006
+public import TopologyByExample.Spaces.TinyBundle005
+public import TopologyByExample.Spaces.TinyBundle006
+public import TopologyByExample.Spaces.TinyBundle010
+public import TopologyByExample.Spaces.TinyBundle012
+public import TopologyByExample.Spaces.TinyBundle013
+public import TopologyByExample.Spaces.TinyBundle014
 
 /-!
 # Transfinite binary splitting of the Erdős norm-graph extension times ℚ

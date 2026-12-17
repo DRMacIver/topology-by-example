@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.KannanBranches.Space
-  module: TopologyByExample.Spaces.SetTheoretic.Bundle10
+  module: TopologyByExample.Spaces.LeafBundle027
 forms:
   subject: the Kannan–Rajagopalan–Hart space with a branching fan of roots
 ---

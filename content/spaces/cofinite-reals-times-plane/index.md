@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: CofiniteTopology ℝ × ℝ × ℝ
-  module: TopologyByExample.Spaces.General.Bundle16
+  module: TopologyByExample.Spaces.LeafBundle014
 forms:
   subject: the product of the cofinite real line with the Euclidean plane
 ---
@@ -20,8 +20,8 @@ and form its product with the [Euclidean plane](../plane/index.md).
 ## Description
 
 The plane coordinate allows points to be joined by embedded arcs,
-both [globally](embedded-arc-connected.md) and
-[locally](locally-embedded-arc-connected.md).
+both [globally](arc-connected.md) and
+[locally](locally-arc-connected.md).
 It also [obstructs coherence](../../theorems/product-coherence-sequences.md).
 Indeed, in the cofinite factor any injective sequence converges to
 every point, and the plane has a nontrivial convergent sequence.

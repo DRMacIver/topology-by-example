@@ -5,8 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.Rationals
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle04
+public import TopologyByExample.Spaces.TinyBundle004
+public import TopologyByExample.Spaces.PointedCofiniteLeftRayOmegaOne
+public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Spaces.SparseTwin045
+public import TopologyByExample.Spaces.SparseTwin053
+public import TopologyByExample.Spaces.TreeIncidence
+public import TopologyByExample.Spaces.UltrafilterLimitFan
 
 /-!
 # The rational fan

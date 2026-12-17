@@ -7,12 +7,14 @@ module
 
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Spaces.CWWedgeLandmarks
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle06
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle01
-public import TopologyByExample.Spaces.Polish.Bundle03
-public import TopologyByExample.Spaces.DomainTheory.Bundle02
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
-public import TopologyByExample.Spaces.General.Bundle18
+public import TopologyByExample.Spaces.TinyBundle012
+public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+public import TopologyByExample.Spaces.DispersionDouble
+public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Spaces.ErdosNormExtension
+public import TopologyByExample.Spaces.FortissimoSierpinski
+public import TopologyByExample.Spaces.FranklinRajagopalan
+public import TopologyByExample.Spaces.SolomonVariantDouble
 
 /-!
 # Named spaces with initials DEF

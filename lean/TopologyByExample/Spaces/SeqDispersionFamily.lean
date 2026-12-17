@@ -5,17 +5,33 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle02
+public import TopologyByExample.Spaces.BetaNWithOpenPointOverTwoUltrafilters
+public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.ErdosSplit
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.General.Bundle10
+public import TopologyByExample.Theorems.BooleanIncidenceFactor
+public import TopologyByExample.Theorems.BouquetClassical
+public import TopologyByExample.Theorems.LeafBundle013
+public import TopologyByExample.Theorems.LeafBundle014
+public import TopologyByExample.Theorems.LeafBundle016
+public import TopologyByExample.Theorems.LeafBundle018
+public import TopologyByExample.Theorems.LeafBundle028
+public import TopologyByExample.Theorems.MengerNotHurewicz
+public import TopologyByExample.Theorems.SequentialInverseLimit
+public import TopologyByExample.Theorems.SparseTwin023
+public import TopologyByExample.Theorems.SparseTwin048
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle014
+public import TopologyByExample.Theorems.TinyBundle027
+public import TopologyByExample.Theorems.TinyBundle029
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SeqDiscreteTransfers
-public import TopologyByExample.Theorems.SetTheoretic.Bundle12
+public import TopologyByExample.Theorems.CountableMapsPairs
+public import TopologyByExample.Theorems.SwingleMillerMainClosures
 
 /-!
 # Sequentially discrete dispersion-point and countable-dispersion-set family

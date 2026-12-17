@@ -1,0 +1,83 @@
+id: TBE-J-00056
+slug: rogers-solenoid-quotient-problem
+title: "A Negative Answer to Rogers's Solenoid-Quotient Problem for Cyclic Indecomposable Homogeneous Curves"
+short_title: "Rogers's solenoid-quotient problem for cyclic indecomposable homogeneous curves"
+version: "1.1.0"
+date: "2026-12-17"
+domain: "Continua & Dimension Theory"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, directed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the solution and formalisation"
+open_problems:
+  - TBE-OP-0721
+  - TBE-OP-1225
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.tree_cover_lift
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.lift_through
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.Solenoid.relation
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.dependent_of_solenoid
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.dependent_of_pullback
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.angle_of_null
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.CoverTower.no_decomposition
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.CoverTower.no_solenoid_decompositions
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved0721
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved1225
+summary: >-
+  Refutes in ZFC Rogers's solenoid-quotient dichotomy for cyclic
+  indecomposable homogeneous metric curves, settling Lewis's Problem 91 and
+  Pearl's Problem F21.
+abstract: >-
+  We give a negative answer in ZFC to J. T. Rogers, Jr.'s solenoid-quotient
+  problem for cyclic indecomposable homogeneous curves (Problem 91 in Lewis's
+  Continuum Theory Problems list, TBE-OP-0721) and to its non-tree-like
+  formulation without fiber homogeneity (Contributed Problem F21 in Problems
+  from Topology Proceedings, TBE-OP-1225). Specifically, we prove a general
+  obstruction theorem: if a compact Hausdorff space $X$ admits two continuous
+  maps $g_0, g_1 : X \to S^1$ satisfying no nontrivial integral relation
+  $g_0^a g_1^b = \exp \circ F$ with $(a, b) \in \mathbb{Z}^2 \setminus \{(0, 0)\}$
+  and continuous $F : X \to \mathbb{R}$, then $X$ admits an essential continuous
+  map onto $S^1$, is not tree-like, is not homeomorphic to any solenoid, and
+  admits no continuous, open, closed surjection onto a solenoid whose fibers
+  are all tree-like continua. The proof proceeds through three self-contained
+  steps: lifting circle maps on tree-like continua via spanning-tree alignment
+  on fine nerves, factoring circle maps through continuous decompositions with
+  tree-like fibers by fiberwise minimum normalization, and establishing
+  pairwise integral dependence of circle maps on every solenoid by passage to a
+  finite coordinate stage along a continuous real winding path. Combining this
+  obstruction with the homogeneous indecomposable metric curve constructed in
+  companion article TBE-J-00009 refutes both TBE-OP-0721 and TBE-OP-1225.
+novelty_note: >-
+  This paper resolves two formulations of J. T. Rogers, Jr.'s solenoid-quotient
+  problem for cyclic indecomposable homogeneous curves from Elliott Pearl's
+  compilation Problems from Topology Proceedings (2003, arXiv:math/0312456):
+  Problem 91 of Wayne Lewis's Continuum Theory Problems (originally Topology
+  Proceedings 8, 1983, pp. 361-394; Pearl 2003, p. 175, with commentary by
+  Rogers on pp. 207-208; catalogued as TBE-OP-0721) and Contributed Problem F21
+  (Pearl 2003, p. 28; catalogued as TBE-OP-1225). Earlier partial progress by
+  P. Krupski and J. T. Rogers, Jr. (Proceedings of the American Mathematical
+  Society 113:4, 1991, pp. 1173-1177) established a positive answer for
+  finitely cyclic homogeneous curves (inverse limits of graphs of bounded
+  genus), complementing Rogers's decomposition theorems (1982, 1990) and
+  Hagopian's characterization of solenoids (1977). The original proof and
+  Lean 4 formalisation were produced by GPT-6.3 Astra and reviewed by Claude
+  Opus 5.5 under the direction of Deklan Webster, building directly on the
+  homogeneous indecomposable metric curve constructed in companion article
+  TBE-J-00009 (which settled TBE-OP-0172 and TBE-OP-0339). Literature searches
+  through 2026 located no prior negative resolution of TBE-OP-0721 or
+  TBE-OP-1225; no priority claim is made beyond the checked references.
+versions:
+  - version: "1.1.0"
+    date: "2026-12-17"
+    summary: "Added Open questions section linking TBE-OP-11257."
+    pdf: "releases/TBE-J-00056-v1.1.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00056-v1.0.0.pdf"

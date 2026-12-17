@@ -5,25 +5,10 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Algebra.Group.Int.Units
-public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.Data.ZMod.Basic
-public import Mathlib.GroupTheory.GroupAction.Defs
-public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.Tactic.Abel
-public import Mathlib.Topology.Algebra.ConstMulAction
-public import Mathlib.Topology.Basic
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Covering.Basic
-public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.Topology.Homotopy.Lifting
-public import Mathlib.Topology.Subpath
 public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.CWComplexes.Bundle01
-public import TopologyByExample.Theorems.CWComplexExclusions
+public import TopologyByExample.Theorems.CWCompactTheorems
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.AsphericalCW`

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.FivePresentation.nontrivial}
 lean:
   type: TopologyByExample.Presentation.Five.Space
-  module: TopologyByExample.Spaces.CWComplexes.Bundle08
+  module: TopologyByExample.Spaces.LeafBundle001
 forms:
   subject: the acyclic presentation complex with a five-sheeted cover
 ---

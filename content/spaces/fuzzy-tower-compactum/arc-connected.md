@@ -2,6 +2,7 @@
 value: true
 status: lean
 lean: TopologyByExample.FuzzyTower.arcConnected
+lean_proof: "@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ TopologyByExample.FuzzyTower.arcConnected inferInstance"
 ---
 For finitely supported functions $f, g : \mathbb{N} \to [0, 1]$ and $t \in [0, 1]$, pointwise
 maximum and the operation $h(n) = \max(f(n), \max(0, g(n) - t))$ commute with taking suprema over

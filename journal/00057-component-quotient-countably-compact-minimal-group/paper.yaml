@@ -1,0 +1,64 @@
+id: TBE-J-00057
+slug: component-quotient-countably-compact-minimal-group
+title: "A Countably Compact Minimal Group Whose Quotient by the Identity Component Fails Minimality"
+short_title: "Nonminimal component quotient of a countably compact minimal group"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Gemini 4 Neon, original proof by GPT-6, contributed by Evgenii Pavlov"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Contributed the proof and Lean 4 formalisation"
+open_problems:
+  - TBE-OP-0681
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.ComponentQuotient.op0681
+summary: >-
+  Constructs in ZFC a non-abelian countably compact minimal Hausdorff
+  topological group whose quotient by its identity component fails to be
+  minimal, refuting Question 5.10 of Dikranjan, He, and Peng (2024).
+abstract: >-
+  We construct in $\mathsf{ZFC}$ a non-abelian countably compact minimal
+  Hausdorff topological group $W$ whose connected component of the identity
+  $c(W)$ is compact, yet whose quotient $W / c(W)$ is not minimal. This
+  answers in the negative Question 5.10 of Dikranjan, He, and Peng (2024),
+  showing that commutativity cannot be dropped from the theorem that $G / c(G)$
+  is minimal for every countably compact minimal abelian group $G$. The group
+  $W$ is the semidirect product $A \rtimes B$, where $B$ is the countable-support
+  subgroup (the $\Sigma$-product) of the Boolean cube $F^{\mathbb{R}}$ with
+  $F = \{1, -1\}$ discrete, and $B$ acts on the compact connected torus
+  $A = (\mathbb{T}^{F})^{\mathbb{R}}$ by swapping the two circle coordinates
+  at each index in the support. Every sequence in $W$ lies in a compact
+  subspace obtained by truncating $F^{\mathbb{R}}$ to the countable union of
+  the supports, giving countable compactness; conjugation of a single fixed
+  element of $A$ recovers every coordinate of $B$ continuously in any coarser
+  Hausdorff group topology, forcing minimality of $W$; the identity component
+  of $W$ is $A$; and the quotient $B$ fails minimality because it is dense in
+  $F^{\mathbb{R}}$ yet intersects the nontrivial closed diagonal subgroup
+  trivially.
+novelty_note: >-
+  This settles in the negative in $\mathsf{ZFC}$ Question 5.10 of D. Dikranjan,
+  W. He, and D. Peng, *Open questions on products of minimal groups*
+  (*Questions and Answers in General Topology* 42 (2024), no. 2, 75–112, p. 98;
+  TBE-OP-0681), which asked whether commutativity can be omitted from the
+  theorem that the quotient $G / c(G)$ of a countably compact minimal abelian
+  group $G$ by its identity component is minimal. The construction uses a
+  semidirect product of a compact connected torus by the $\Sigma$-product of
+  the two-element group over $\mathbb{R}$, combining the standard essentiality
+  obstruction to minimality (Stephenson 1971; Banaschewski 1974) with a
+  conjugation-recovery argument for minimality of the semidirect product.
+  Literature searches through 2026 across the survey of Dikranjan, He, and Peng
+  (2024) and related works on minimal and countably compact topological groups
+  by Dikranjan, Megrelishvili, Prodanov, Shakhmatov, and Stoyanov located no
+  prior published resolution of Question 5.10; as always, no priority claim is
+  made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00057-v1.0.0.pdf"

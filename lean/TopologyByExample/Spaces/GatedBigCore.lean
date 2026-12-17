@@ -13,7 +13,14 @@ public import Mathlib.Topology.UnitInterval
 public import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.Spaces.GatedMarkers
 public import TopologyByExample.Spaces.GatedStage
-public import TopologyByExample.Theorems.General.Bundle12
+public import TopologyByExample.Theorems.ArcLikeStages
+public import TopologyByExample.Theorems.LeafBundle016
+public import TopologyByExample.Theorems.LeafBundle033
+public import TopologyByExample.Theorems.SparseTwin017
+public import TopologyByExample.Theorems.TinyBundle006
+public import TopologyByExample.Theorems.TinyBundle012
+public import TopologyByExample.Theorems.TinyBundle045
+public import TopologyByExample.Theorems.TinyBundle047
 
 /-!
 # Large-index gated interval constraints and successor stages

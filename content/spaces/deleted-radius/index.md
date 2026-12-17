@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.DeletedRadius"
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle01
+  module: TopologyByExample.Spaces.SparseTwin027
 ---
 ## Definition
 
@@ -32,8 +32,8 @@ The topology is [finer than the Euclidean one](results/finer-than-euclidean.md),
 [submetrizable](submetrizable.md). It is [separable](separable.md),
 [first countable](first-countable.md) and a [Baire space](baire.md); lines that are not horizontal
 [are continuous](results/non-horizontal-lines.md), which makes the space
-[path connected](path-connected.md) and [locally arc connected](locally-arc-connected.md) (hence
-[locally path connected](../../theorems/locally-arc-connected-implies-locally-path-connected.md)).
+[path connected](path-connected.md) and [locally injectively path connected](locally-injectively-path-connected.md) (hence
+[locally path connected](../../theorems/locally-injectively-path-connected-implies-locally-path-connected.md)).
 
 A basic neighbourhood of a point meets the horizontal line through it only in the point and points
 to its left. The space is [hereditarily Lindelöf](hereditarily-lindelof.md) but

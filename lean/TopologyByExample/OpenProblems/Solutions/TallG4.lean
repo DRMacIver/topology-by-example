@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
+public import TopologyByExample.Spaces.SuslinLine
+public import TopologyByExample.Spaces.SuslinProperties
 import TopologyByExample.Theorems.CompactHausdorffCore
 
 /-!

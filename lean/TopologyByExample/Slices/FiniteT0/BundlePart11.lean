@@ -5,15 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.BundlePart03
-public import TopologyByExample.Slices.FiniteT0.BundlePart04
 public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart01
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
-public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
-public import TopologyByExample.Theorems.CWComplexes.Bundle01
-public import TopologyByExample.Theorems.CWComplexes.Bundle02
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.CWComplexOfClosed
+public import TopologyByExample.Theorems.CWDispersion
+public import TopologyByExample.Theorems.CWLefschetz
+public import TopologyByExample.Theorems.CWMonotoneNormal
+public import TopologyByExample.Theorems.CWNormal
+public import TopologyByExample.Theorems.CWTorsion
+public import TopologyByExample.Theorems.SparseTwin030
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `TopologyByExample.Slices.FiniteT0.BundlePart11`

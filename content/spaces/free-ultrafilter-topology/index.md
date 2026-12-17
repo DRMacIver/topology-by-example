@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.UltrafilterTopology.not_weaklyLocallyCompactSpace_hyperfilter)"}
 lean:
   type: "TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)"
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+  module: TopologyByExample.Spaces.FreeUltrafilterTopology
 forms:
   subject: the free ultrafilter topology
 ---

@@ -6,8 +6,19 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CollapsedBernsteinProducts
-public import TopologyByExample.Theorems.General.Bundle08
-public import TopologyByExample.Theorems.Connectedness.Bundle10
+public import TopologyByExample.Theorems.LeafBundle015
+public import TopologyByExample.Theorems.LeafBundle016
+public import TopologyByExample.Theorems.NetworkValues
+public import TopologyByExample.Theorems.Networks
+public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle004
+public import TopologyByExample.Theorems.TinyBundle019
+public import TopologyByExample.Theorems.TinyBundle028
+public import TopologyByExample.Theorems.DendriteArcAttachments
+public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.TinyBundle066
 import all TopologyByExample.Spaces.CollapsedBernsteinProducts
 
 /-!

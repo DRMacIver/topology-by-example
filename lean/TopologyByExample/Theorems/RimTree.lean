@@ -5,10 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Polish.Bundle18
+public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
+public import TopologyByExample.Theorems.LeafBundle002
+public import TopologyByExample.Theorems.LeafBundle022
+public import TopologyByExample.Theorems.LeafBundle028
 public import TopologyByExample.Theorems.BridgePort
-public import TopologyByExample.Theorems.General.Bundle26
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle03
+public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.FactorTransfers
+public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Theorems.SparseTwin013
 
 /-!
 # Bridge trees of second category

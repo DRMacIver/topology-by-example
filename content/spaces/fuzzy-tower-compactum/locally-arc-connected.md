@@ -2,6 +2,7 @@
 value: true
 status: lean
 lean: TopologyByExample.FuzzyTower.locallyArcConnected
+lean_proof: "@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ TopologyByExample.FuzzyTower.locallyArcConnected inferInstance"
 ---
 Every basic open neighbourhood of a point in $[0, 1]^{\mathbb{N} \sqcup \omega_1}$ contains an
 open coordinate box $B = \{y : \forall p \in F,\, a_p < y(p) < b_p\}$. Whenever $u, v \in B$,

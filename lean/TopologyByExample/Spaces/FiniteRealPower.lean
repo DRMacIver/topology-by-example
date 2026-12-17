@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.SigmaProduct.Bundle01
+public import TopologyByExample.Spaces.SigmaProduct.LargeIndex
+public import TopologyByExample.Spaces.SparseTwin017
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Algebra.Notation.Support
-import all TopologyByExample.Theorems.Consolidated.General
+import all TopologyByExample.Theorems.Consolidated.GeneralLayer001
 
 /-!
 # Finitely supported real families

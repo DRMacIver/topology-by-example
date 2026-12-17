@@ -7,7 +7,7 @@ conditions:
 lean:
   binders: "(X : Type u)"
   space: TopologyByExample.Fortissimo X
-  module: TopologyByExample.Theorems.SetTheoretic.Bundle02
+  module: TopologyByExample.Theorems.SparseTwin046
 references:
   - {source: steen-seebach-2e, locator: "Example 25, p. 53", note: "on an uncountable set, as a topology on $X$ with a particular point"}
 forms:

@@ -6,7 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle04
+public import TopologyByExample.Spaces.FranklinRajagopalan
+public import TopologyByExample.Spaces.FranklinRajagopalanInitial
+public import TopologyByExample.Spaces.FranklinRajagopalanPoint
+public import TopologyByExample.Spaces.InjectiveMADCompact
+public import TopologyByExample.Spaces.TinyBundle007
 public import TopologyByExample.Theorems.DenseGraphPaths
 
 /-!

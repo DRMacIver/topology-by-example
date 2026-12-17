@@ -42,6 +42,27 @@ declaration names are indexed in \cref{app:lean-index}).
 \end{enumerate}
 \end{theorem}
 
+\begin{remark}[Scope of the formal certificates]
+\label{rem:certificate-scope}
+Three metamathematical boundaries govern the formal certificates in \cref{thm:all-independent}
+(matching the interface documentation of \texttt{Forcing/Bridge/Basic.lean}):
+\begin{enumerate}
+  \item \emph{Ambient strength:} the existence of countable transitive models of $\ZFC$ is proved
+    inside Lean's type-theoretic universe hierarchy, which is strictly stronger than $\ZFC$.
+  \item \emph{Soundness without completeness:} the unprovability theorems
+    $\ZFC \nvdash \varphi$ and $\ZFC \nvdash \neg\varphi$ refer to the library's Hilbert-style
+    first-order calculus \texttt{Provable zfcTheory}, which is proved sound for transitive models
+    but has no formalised completeness theorem.
+  \item \emph{Faithfulness and downstream implications:} faithfulness of a sentence $\varphi$ to a
+    Lean proposition $H$ is proved in the ambient set universe $\mathrm{ZFSet}.\{0\}$. A Lean
+    proof of $H \to P$ is a theorem of Lean's type theory rather than a syntactic derivation of a
+    first-order sentence expressing $P$ from $\ZFC + \varphi$; hence pairing a consistency bundle
+    for $H$ with a Lean implication $H \to P$ certifies that $P$ follows in Lean from a
+    ZFC-consistent hypothesis rather than giving a mechanised syntactic ZFC-consistency proof of
+    $P$ itself.
+\end{enumerate}
+\end{remark}
+
 \begin{table}[htbp]
 \centering
 \caption{Syntactic independence, consistency, and relative consistency status

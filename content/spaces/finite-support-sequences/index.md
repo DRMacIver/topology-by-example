@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FiniteSupportSequences
-  module: TopologyByExample.Spaces.General.Bundle07
+  module: TopologyByExample.Spaces.FiniteSupportSequences
 forms:
   subject: the space of eventually-zero real sequences
 ---
@@ -17,8 +17,8 @@ The space of **eventually-zero real sequences** is the linear subspace $E$ of $\
 
 ## Description
 
-The space is [metrizable](metrizable.md), [arc connected](arc-connected.md) and
-[locally arc connected](locally-arc-connected.md). It is also
+The space is [metrizable](metrizable.md), [injectively path connected](injectively-path-connected.md) and
+[locally injectively path connected](locally-injectively-path-connected.md). It is also
 [σ-compact](sigma-compact.md), but
 [meagre in itself](second-category.md). Since it is nonempty, the
 [Baire category implication](../../theorems/baire-nonempty-implies-second-category.md)

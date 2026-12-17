@@ -28,6 +28,7 @@ from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError, s
 from markupsafe import Markup, escape
 
 from .. import REPO_ROOT, SOURCES_DIR
+from ..journal import JournalPaper, discover_journal_papers
 from ..content import space_requirements
 from ..content import (
     BOOKS,
@@ -166,7 +167,9 @@ NAV_GROUPS = (
     ("Explore", (("grid.html", "The grid", None), ("implications/index.html", "Implications", None),
                  ("find.html", "Find & query", None),
                  ("query-guide/index.html", "Query handbook", None))),
-    ("Research", (("monographs/index.html", "Monographs", "slice"), ("problems/index.html", "Open problems", "problem"),
+    ("Research", (("journal/index.html", "Journal", "journal"),
+                  ("monographs/index.html", "Monographs", "slice"),
+                  ("problems/index.html", "Open problems", "problem"),
                   ("axioms/index.html", "Axioms beyond ZFC", "axiom"), ("lean/index.html", "The Lean library", None))),
     ("About", (("about.html", "About this site", None), ("bibliography.html", "Bibliography", "bibliography"),
                ("errata.html", "Errata", None))),
@@ -284,6 +287,9 @@ class SiteConfig:
     #: directory holding monograph source metadata (``monographs/*/monograph.yaml`` and ``wip/*/``);
     #: ``"auto"`` uses ``repo_root / "monographs"`` when ``monographs_dir`` is set
     monographs_source_dir: Path | str | None = "auto"
+    #: directory holding journal articles (``journal/<NNNNN>-<slug>/paper.yaml``);
+    #: ``"auto"`` uses ``repo_root / "journal"`` for the repository's own ``content/``
+    journal_dir: Path | str | None = "auto"
     #: path to the formalized open-problems catalogue JSON (``"auto"`` loads
     #: ``notes/open-problems-survey/catalogue.json`` for the repository's own ``content/``)
     open_problems_catalogue: Path | str | None = "auto"
@@ -572,6 +578,17 @@ class Site:
         self.monograph_by_slice: dict[str, MonographEntry] = {}
         self.monograph_by_id: dict[str, MonographEntry] = {}
         self.standalone_monographs: list[MonographEntry] = []
+        self.journal_papers: list[JournalPaper] = []
+        j_dir_cfg = config.journal_dir
+        if j_dir_cfg == "auto":
+            candidate_j = repo_root.resolve() / "journal"
+            j_dir = candidate_j if (c.root.resolve() == CONTENT_DIR.resolve() and candidate_j.is_dir()) else None
+        else:
+            j_dir = Path(j_dir_cfg).resolve() if j_dir_cfg is not None else None
+            if j_dir is not None and not j_dir.is_dir():
+                raise SiteError(f"journal directory not found: {j_dir_cfg}")
+        if j_dir is not None:
+            self.journal_papers = discover_journal_papers(j_dir, require_pdfs=False)
         pdf_dir: Path | None = None
         if config.monographs_dir is not None:
             pdf_dir = Path(config.monographs_dir).resolve()
@@ -3143,6 +3160,105 @@ class Site:
             return None
         return f"{self.config.source_base_url.rstrip('/')}/{rel}"
 
+    @property
+    def journal_papers_newest_first(self) -> list[JournalPaper]:
+        return sorted(self.journal_papers, key=lambda p: (p.date, int(p.number)), reverse=True)
+
+    def _link_open_problems(self, rendered: Markup, root: str) -> Markup:
+        if self.catalogue is None or "TBE-OP-" not in rendered:
+            return rendered
+        parts = re.split(r"(<a\b[^>]*>.*?</a>|<[^>]+>)", str(rendered), flags=re.DOTALL | re.IGNORECASE)
+        for i in range(0, len(parts), 2):
+            if "TBE-OP-" in parts[i]:
+                parts[i] = re.sub(
+                    r"\bTBE-OP-\d{4,5}\b",
+                    lambda m: (
+                        f'<a href="{escape(root + pe.page_path)}">{m.group(0)}</a>'
+                        if (pe := self.journal_problem_entry(m.group(0))) is not None
+                        else m.group(0)
+                    ),
+                    parts[i],
+                )
+        return Markup("".join(parts))
+
+    def journal_article_body(self, paper: JournalPaper, root: str) -> Markup:
+        text = paper.article_md.read_text(encoding="utf-8")
+        return self._link_open_problems(self.body(text, paper.article_md, root), root)
+
+    def journal_inline(self, text: str, ctx: str = "journal", root: str | None = None) -> Markup:
+        rendered = self.renderer.inline(text, ctx)
+        return self._link_open_problems(rendered, root) if root is not None else rendered
+
+    def journal_source_url(self, paper: JournalPaper) -> str | None:
+        if not self.config.source_base_url:
+            return None
+        try:
+            rel = paper.tex_main.resolve().relative_to(self.repo_root.resolve()).as_posix()
+        except ValueError:
+            return None
+        return f"{self.config.source_base_url.rstrip('/')}/{rel}"
+
+    def journal_lean_href(self, decl_name: str, root: str) -> str | None:
+        target = self.lean_decl.get(decl_name)
+        if target is None:
+            return None
+        m, d = target
+        return root + m.page + "#" + fragment(d.anchor)
+
+    def journal_problem_entry(self, problem_id: str) -> OpenProblemEntry | None:
+        if self.catalogue is None:
+            return None
+        return self.catalogue.by_id.get(problem_id)
+
+    def journal_problems_heading(self, paper: JournalPaper) -> str:
+        noun = "open problems" if len(paper.open_problems) != 1 else "open problem"
+        entries = [
+            pe for pid in paper.open_problems
+            if (pe := self.journal_problem_entry(pid)) is not None
+        ]
+        if entries and any(pe.state in ("open", "half") for pe in entries):
+            return f"Partially resolves {noun}"
+        return f"Resolves {noun}"
+
+    @staticmethod
+    def _short_surname(name: str) -> str:
+        clean = re.sub(r",?\s+Jr\.?$", "", name.strip()).strip()
+        parts = clean.split()
+        if not parts:
+            return clean
+        if len(parts) >= 2 and parts[-2].lower() in {"van", "von", "de", "di", "da", "del", "la", "le"}:
+            return f"{parts[-2]} {parts[-1]}"
+        return parts[-1]
+
+    def journal_problem_origin(self, pe: OpenProblemEntry) -> str:
+        if pe.provenance in ("frontier-mined", "classification") or any(
+            a.startswith("Topology by Example") for a in pe.origin_authors
+        ):
+            return "new"
+        surnames: list[str] = []
+        for a in pe.origin_authors:
+            s = self._short_surname(a)
+            if s and s not in surnames:
+                surnames.append(s)
+        if not surnames:
+            return ""
+        if len(surnames) == 1:
+            return surnames[0]
+        if len(surnames) == 2:
+            return f"{surnames[0]} & {surnames[1]}"
+        if len(surnames) == 3:
+            return f"{surnames[0]}, {surnames[1]} & {surnames[2]}"
+        return f"{surnames[0]} et al."
+
+    def journal_problem_citation(self, pe: OpenProblemEntry) -> str:
+        origin = self.journal_problem_origin(pe)
+        if origin == "new":
+            return "new"
+        loc = pe.locator.strip()
+        if origin and loc:
+            return f"{origin}; {loc}"
+        return origin or loc
+
     def _theorem_highlight_card(self, entry, root: str) -> dict[str, Any] | None:
         """Render one curated theorem highlight, or ``None`` if the theorem is not published."""
         t = self.c.theorems.get(entry.theorem)
@@ -3825,7 +3941,11 @@ class Site:
                     continue
                 if path.startswith("lean/") and not self.lean_modules:
                     continue
-                if kind == "slice":
+                if kind == "journal" and not self.journal_papers:
+                    continue
+                if kind == "journal":
+                    children = [(p.page_href, f"{p.id}: {p.short_title}") for p in self.journal_papers_newest_first]
+                elif kind == "slice":
                     if self.monographs:
                         children = [(m.page_href, m.short_title) for m in self.monographs if m.page_href]
                     else:
@@ -3846,7 +3966,8 @@ class Site:
                     ]
                 else:
                     children = []
-                count = ((len(self.monographs) if self.monographs else len(self.c.slices))
+                count = (len(self.journal_papers) if kind == "journal" else
+                         (len(self.monographs) if self.monographs else len(self.c.slices))
                          if kind == "slice" else
                          (self.catalogue.open_count if kind == "problem" and self.catalogue is not None
                           else (len(self.src.bibliography) if kind == "bibliography" and self.src.bibliography
@@ -3870,6 +3991,7 @@ class Site:
                 "theorems": len(self.c.theorems),
                 "studies": len(self.c.slices),
                 "monographs": len(self.monographs) if self.monographs else len(self.c.slices),
+                "journal_papers": len(self.journal_papers),
                 "constructions": len(self.c.operators),
                 "axioms": len(self.c.axioms),
                 "open_problems": (self.catalogue.open_count if self.catalogue is not None
@@ -4007,6 +4129,10 @@ class Site:
             if mono.page_href:
                 out.append({"k": "Monograph", "n": mono.full_title, "h": mono.page_href,
                             "a": [mono.title, mono.short_title, mono.id]})
+        for paper in self.journal_papers:
+            out.append({"k": f"Journal ({paper.id})", "n": paper.title, "h": paper.page_href,
+                        "a": [paper.id, paper.short_title, paper.slug, paper.domain,
+                              *paper.open_problems, *(c.name for c in paper.contributors)]})
         if self.catalogue is not None:
             out.append({"k": "Open problems", "n": "Open problems leaderboard",
                         "h": "problems/leaderboard.html", "a": ["leaderboard", "credits", "standings"]})
@@ -5136,6 +5262,10 @@ class Site:
                 if kind == "space" and table[rid].family is not None:
                     continue  # a member of a family is a section of the family's page
                 specs.append((self.page_path(kind, rid), tmpl, functools.partial(dict, rid=rid, rec=table[rid])))
+        if self.journal_papers:
+            specs.append(("journal/index.html", "list_journal.html", dict))
+            for paper in self.journal_papers:
+                specs.append((paper.page_href, "journal_paper.html", functools.partial(dict, paper=paper)))
         for mono in self.standalone_monographs:
             if mono.page_href:
                 specs.append((mono.page_href, "monograph.html", functools.partial(dict, mono=mono)))
@@ -5243,6 +5373,28 @@ class Site:
                     shutil.copy2(m.pdf_src, out / m.pdf_href)
                     if m.id == "04-cardinal-functions":
                         shutil.copy2(m.pdf_src, mono_out / "cardinal-invariants.pdf")
+        if self.journal_papers:
+            all_bib_parts: list[str] = []
+            for paper in self.journal_papers:
+                bib_dst = out / paper.bib_href
+                bib_dst.parent.mkdir(parents=True, exist_ok=True)
+                latest_bib = paper.bibtex()
+                bib_dst.write_text(latest_bib, encoding="utf-8")
+                all_bib_parts.append(latest_bib)
+                for rel in paper.versions:
+                    rel_bib_dst = out / rel.bib_href
+                    rel_bib_dst.parent.mkdir(parents=True, exist_ok=True)
+                    rel_bib_dst.write_text(
+                        paper.bibtex(version=rel.version, date=rel.date),
+                        encoding="utf-8",
+                    )
+                    if rel.pdf_src is not None:
+                        dst = out / rel.pdf_href
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(rel.pdf_src, dst)
+            (out / "journal" / "topology-by-example.bib").write_text(
+                "\n".join(all_bib_parts), encoding="utf-8"
+            )
         if final.exists():
             shutil.rmtree(final)
         out.rename(final)
@@ -5381,7 +5533,8 @@ class BuildResult:
 
 def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, config: SiteConfig | None = None,
                sources: Sources | None = None, with_sources: bool = True, jobs: int | None = None,
-               scan_resources: bool = False) -> BuildResult:
+               scan_resources: bool = False, *, incremental: bool = False,
+               cache_dir: Path | str | None = None) -> BuildResult:
     """Build the site into ``out_dir``. ``sources`` defaults to the real source layers (or none,
     with ``with_sources=False``, e.g. for a synthetic fixture). The result's ``exclusions`` says
     what was left out as not yet verified in Lean.
@@ -5389,20 +5542,41 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
     ``jobs`` processes render and check the pages (:mod:`.parallel`; the output is the same for
     any number). By default, :func:`.parallel.default_jobs`, for a site of at least
     :data:`.parallel.PARALLEL_MIN_PAGES` pages; ``jobs=1`` renders in this process. With
-    ``scan_resources``, the result also has ``external_resources`` of the output."""
+    ``scan_resources``, the result also has ``external_resources`` of the output.
+
+    When ``incremental`` is true and ``sources`` is not overridden, the build caches the computed
+    :class:`Site` model, per-page link-check scans, and input fingerprints under ``cache_dir``
+    (defaulting to ``work/site-cache/<key>/``) so edits to journal articles, templates, or static
+    assets re-render only the affected pages."""
+    from . import incremental as inc_mod
     from . import parallel
 
     if jobs is not None and jobs < 1:
         raise SiteError(f"jobs must be at least 1 (got {jobs})")
     config = config or SiteConfig()
-    c = load_content(content_dir)
+    out_path = Path(out_dir)
+    content_path = Path(content_dir)
+    use_cache = incremental and sources is None
+    resolved_cache: Path | None = None
+    if use_cache:
+        resolved_cache = (
+            Path(cache_dir).resolve() if cache_dir is not None
+            else inc_mod.default_cache_dir(out_path, content_path, config, with_sources)
+        )
+        hit = inc_mod.try_incremental_build(
+            out_path, content_path, config, with_sources, jobs, scan_resources,
+            cache_dir=resolved_cache,
+        )
+        if hit is not None:
+            return hit
+    c = load_content(content_path)
     if sources is None:
         sources = load_sources() if with_sources else Sources()
     problems = validate_content(c, sources.refs)
     if problems:
         raise SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
                         + "\n  ".join(problems))
-    site = Site(c, Path(out_dir), config, sources)
+    site = Site(c, out_path, config, sources)
     if config.strict and site.exclusions.unverified:
         raise SiteError("--strict: rows or cells are not verified in Lean:\n  "
                         + "\n  ".join(site.exclusions.lines()))
@@ -5422,6 +5596,9 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
     check = check_output(site.out, site.scans, scan_resources)
     if check.problems:
         raise SiteError(f"{len(check.problems)} problem(s) in the built site:\n  " + "\n  ".join(check.problems[:50]))
+    if use_cache and resolved_cache is not None:
+        fps = inc_mod.compute_fingerprints(content_path, config, with_sources)
+        inc_mod.save_cache(resolved_cache, site, fps)
     return BuildResult(site.out, pages, site, check.pages,
                        None if check.resources is None else tuple(check.resources))
 

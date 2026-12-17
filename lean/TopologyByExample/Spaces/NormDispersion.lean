@@ -6,10 +6,27 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.Connectedness.Bundle01
+public import TopologyByExample.Theorems.CorkscrewDispersionTree
+public import TopologyByExample.Theorems.LeafBundle007
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.SparseTwin003
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin011
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin038
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle013
+public import TopologyByExample.Theorems.TinyBundle029
+public import TopologyByExample.Theorems.TreeIncidenceRealisation
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.General.Bundle12
+public import TopologyByExample.Theorems.LeafBundle033
+public import TopologyByExample.Theorems.TinyBundle006
+public import TopologyByExample.Theorems.TinyBundle012
+public import TopologyByExample.Theorems.TinyBundle033
+public import TopologyByExample.Theorems.TinyBundle043
+public import TopologyByExample.Theorems.TinyBundle047
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!

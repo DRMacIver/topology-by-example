@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.PairedPlane.Space
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle14
+  module: TopologyByExample.Spaces.LeafBundle019
 forms:
   subject: the plane with blocks attached to pairs of rational points
 ---

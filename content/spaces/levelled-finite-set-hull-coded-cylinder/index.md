@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.SatSQ.LevelledHullCodedCylinder"
-  module: TopologyByExample.Spaces.General.Bundle29
+  module: TopologyByExample.Spaces.LeafBundle011
 ---
 ## Definition
 

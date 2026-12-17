@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.S1ClusterCT2NonUrysohnCM.nontrivial}
 lean:
   type: TopologyByExample.S1ClusterCT2NonUrysohnCM
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle11
+  module: TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohn
 forms:
   subject: the Tychonoff corkscrew dispersion tree over the countable non-Urysohn space
 ---

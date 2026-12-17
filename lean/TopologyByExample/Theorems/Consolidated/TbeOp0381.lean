@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Data.Finset.Lattice.Basic
 public import Mathlib.Data.Set.Countable
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.TbeOp0381`

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Theorems.HomeomorphismGroups.Bundle01
+public import TopologyByExample.Theorems.SparseTwin005
 
 /-!
 # Extended Pure-Topology Definitions for Exhaustive Open-Problem Formalizations

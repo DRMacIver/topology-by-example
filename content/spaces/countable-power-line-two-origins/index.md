@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → TopologyByExample.LineWithOrigins Bool"
-  module: TopologyByExample.Theorems.General.Bundle23
+  module: TopologyByExample.Theorems.OpenProblemSpaceProperties
 forms:
   subject: the countable power of the line with two origins
 ---
@@ -17,4 +17,4 @@ The [countable power](../../operators/countable-power.md) $L^{\mathbb{N}}$ of th
 
 ## Description
 
-Although the line with two origins is not arc-connected (there is no injective continuous path between its two origins), its countable power is arc-connected, showing that countable powers do not reflect arc-connectedness.
+Although the line with two origins is not injectively path connected (there is no injective continuous path between its two origins), its countable power is injectively path connected, showing that countable powers do not reflect injective path connectedness.

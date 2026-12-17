@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CofiniteAndFilter.Bundle02
+public import TopologyByExample.Spaces.FreeUltrafilterTopology
+public import TopologyByExample.Spaces.MadFamilyKCSpace
+public import TopologyByExample.Spaces.MadIdeal
+public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Theorems.DenseGraphPaths
 public import TopologyByExample.Theorems.DenseGraphLindelof
 

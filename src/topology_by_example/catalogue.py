@@ -8,6 +8,7 @@ fields. Derived cases and study projections belong to the Python tests.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import subprocess
 from pathlib import Path
@@ -632,12 +633,18 @@ def main():
     if args.json:
         print(json.dumps(checks, ensure_ascii=False))
         return
-    run_checks(checks, modules(cw))
     if not args.sections and not args.only:
-        snapshots = subprocess.check_output(
-            ["lake", "env", "lean", "--run", "../tools/study_inputs.lean"], cwd=LEAN_DIR
-        )
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            fut_snap = pool.submit(
+                subprocess.check_output,
+                ["lake", "env", "lean", "--run", "../tools/study_inputs.lean"],
+                cwd=LEAN_DIR,
+            )
+            run_checks(checks, modules(cw))
+            snapshots = fut_snap.result()
         check_dense(c, json.loads(snapshots))
+    else:
+        run_checks(checks, modules(cw))
 
 
 if __name__ == "__main__":

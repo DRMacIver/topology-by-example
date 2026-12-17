@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2685
+resolution: disproved
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.MarginalDescent.op2685
+points: 60
+notes: >-
+  In a three-level Alexandrov space remove the diagonal convergences in one copy
+  and restrict the middle-to-bottom convergences in auxiliary copies. A free
+  diagonal ultrafilter has no joint lift with a limit over the bottom point.
+  Its marginals still lift by independent re-pairing off the diagonal.

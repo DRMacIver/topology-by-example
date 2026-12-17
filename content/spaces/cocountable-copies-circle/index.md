@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CocountableCopies (Circle)
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle09
+  module: TopologyByExample.Spaces.CocountableCopies
 forms:
   subject: the space of cocountable copies of the circle
 ---

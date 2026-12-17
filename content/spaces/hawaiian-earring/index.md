@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.HawaiianEarring"
-  module: TopologyByExample.Spaces.General.Bundle01
+  module: TopologyByExample.Spaces.SparseTwin018
 forms:
   subject: the Hawaiian earring
 ---
@@ -29,7 +29,7 @@ The Hawaiian earring is a union of countably many circles with the point $o$ in 
 circles shrink to $o$: [every neighbourhood of $o$ contains all but finitely many of
 them](results/circles-converge.md). It is [compact](compact.md), [metrizable](metrizable.md) and
 [infinite](finite.md). It is [path connected](path-connected.md), since every circle passes
-through $o$, and [locally arc connected](locally-arc-connected.md). At $o$ the small arc-connected
+through $o$, and [locally injectively path connected](locally-injectively-path-connected.md). At $o$ the small injectively path connected
 neighbourhoods are the parts of the earring to the left of a vertical line $x = \delta$, each a
 union of whole small circles and arcs of the large ones; away from $o$, since
 [inversion carries each circle onto a straight line](results/inversion.md), small neighbourhoods

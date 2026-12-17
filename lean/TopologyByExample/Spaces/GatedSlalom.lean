@@ -13,7 +13,10 @@ public import TopologyByExample.Spaces.GatedAmbient
 public import TopologyByExample.Spaces.GatedBeta
 public import TopologyByExample.Spaces.GatedRealise
 public import TopologyByExample.Spaces.GatedSuccessor
-import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+import TopologyByExample.Theorems.LeafBundle021
+import TopologyByExample.Theorems.LeafBundle028
+import TopologyByExample.Theorems.OrdinalCardinalities
+import TopologyByExample.Theorems.WellOrderUpperSets
 
 /-!
 # Gated slalom continuum, its colimit power, and its countable chain

@@ -6,7 +6,7 @@ construction:
   args: [reciprocal-deletion, one-point-space]
 lean:
   type: "TopologyByExample.PolishLineGap.Space ⊕ Unit"
-  module: TopologyByExample.Spaces.Polish.Bundle02
+  module: TopologyByExample.Spaces.LeafBundle021
 forms:
   subject: the unit-fraction complement with an isolated point
 ---

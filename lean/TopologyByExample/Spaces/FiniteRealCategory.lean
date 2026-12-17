@@ -6,7 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FiniteRealPower
-public import TopologyByExample.Theorems.General.Bundle08
+public import TopologyByExample.Theorems.LeafBundle016
+public import TopologyByExample.Theorems.Networks
+public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.PointAttachment
+public import TopologyByExample.Theorems.SparseTwin058
+public import TopologyByExample.Theorems.TinyBundle019
+public import TopologyByExample.Theorems.TinyBundle028
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Data.Set.Card
 

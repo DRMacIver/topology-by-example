@@ -5,7 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Connectedness.Bundle02
+public import TopologyByExample.Theorems.LeafBundle007
+public import TopologyByExample.Theorems.LeafBundle008
+public import TopologyByExample.Theorems.LeafBundle009
+public import TopologyByExample.Theorems.MillerPlaneContinuum
+public import TopologyByExample.Theorems.MultipleOriginArcs
+public import TopologyByExample.Theorems.SparseTwin001
+public import TopologyByExample.Theorems.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin011
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle005
+public import TopologyByExample.Theorems.TinyBundle033
 
 /-!
 # A hyperconnected extension of the telophase space

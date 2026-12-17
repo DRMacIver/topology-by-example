@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Basic
-public import TopologyByExample.Theorems.General.Bundle18
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
+public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
+public import TopologyByExample.Theorems.BelowMeasurable
+public import TopologyByExample.Theorems.OrdinalCardinalities
 
 /-!
 # Sequentially continuous two-valued maps on cubes

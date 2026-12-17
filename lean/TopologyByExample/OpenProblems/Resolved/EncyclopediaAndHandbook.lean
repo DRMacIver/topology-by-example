@@ -29,18 +29,16 @@ public import Mathlib.Topology.Instances.Shrink
 public import Mathlib.Topology.Instances.ZMod
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Perfect
-public import TopologyByExample.Axioms.ConsolidatedPart04
+public import TopologyByExample.Axioms.Independence.DiamondStatGch
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.Compactness.Bundle01
+public import TopologyByExample.Theorems.SparseTwin049
 public import TopologyByExample.Theorems.Consolidated.DoubleMidsetPart03
-public import TopologyByExample.Theorems.Consolidated.General
-public import TopologyByExample.Theorems.Consolidated.GeneralPart02
-public import TopologyByExample.Theorems.Consolidated.GeneralPart03
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
 public import TopologyByExample.Theorems.Consolidated.TbeOp0568
 public import TopologyByExample.Theorems.Consolidated.TbeOp2150
-public import TopologyByExample.Theorems.Separation.Bundle05
-public import TopologyByExample.Theorems.Compactness.Bundle04
+public import TopologyByExample.Theorems.FirstCountableNormalCwhSingular
+public import TopologyByExample.Theorems.SigmaDiscreteBase
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.EncyclopediaAndHandbook`

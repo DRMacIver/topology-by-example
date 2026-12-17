@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Finsupp.Basic
-public import Mathlib.Topology.Compactness.CountablyCompact
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 

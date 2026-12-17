@@ -12,7 +12,7 @@ construction:
   - one-point-space
 lean:
   type: TopologyByExample.ClosedRealRaySums.Space ⊕ Unit
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
+  module: TopologyByExample.Spaces.ClosedRealRayProperties
 references:
 - source: steen-seebach-2e
   locator: Example 32, item 9, pp. 61–62, Figure 12
@@ -23,6 +23,6 @@ The **sum of two closed rays, a closed interval and an isolated point** is the t
 
 ## Description
 
-As a disjoint sum of the [sum of two closed rays and a closed interval](../two-closed-rays-and-interval/index.md) and the [one-point space](../one-point-space/index.md), the space is [completely metrizable](../../theorems/sum-completely-metrizable.md), [second countable](../../theorems/sum-second-countable.md), [$\sigma$-compact](../../theorems/sum-sigma-compact.md), and [locally arc connected](../../theorems/sum-locally-arc-connected.md), while it is [not compact](../../theorems/sum-compact.md) and [not connected](../../theorems/sum-not-connected.md).
+As a disjoint sum of the [sum of two closed rays and a closed interval](../two-closed-rays-and-interval/index.md) and the [one-point space](../one-point-space/index.md), the space is [completely metrizable](../../theorems/sum-completely-metrizable.md), [second countable](../../theorems/sum-second-countable.md), [$\sigma$-compact](../../theorems/sum-sigma-compact.md), and [locally injectively path connected](../../theorems/sum-locally-injectively-path-connected.md), while it is [not compact](../../theorems/sum-compact.md) and [not connected](../../theorems/sum-not-connected.md).
 
 In the construction of [fourteen closure–complement sets](../../theorems/fourteen-closure-complement-sets.md) from a single subset $A \subseteq \mathbb{R}$, the subspace [$\mathbb{R} \setminus \operatorname{int}(A)$](results/real-subset.md) is homeomorphic to this sum.

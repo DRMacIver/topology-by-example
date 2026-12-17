@@ -28,8 +28,8 @@ the height intervals and taking the union of the exceptional sets.
 
 ## Description
 
-The tree is [connected by embedded arcs](embedded-arc-connected.md)
-and [locally connected by embedded arcs](locally-embedded-arc-connected.md).
+The tree is [arc connected](arc-connected.md)
+and [locally arc connected](locally-arc-connected.md).
 The points at rational heights below one form a
 [countable dispersion set](has-countable-dispersion-set.md)
 that is also [dense](separable.md). The tree is

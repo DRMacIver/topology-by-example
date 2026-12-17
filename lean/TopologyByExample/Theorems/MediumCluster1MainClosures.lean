@@ -5,26 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle04
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle03
-public import TopologyByExample.Spaces.Polish.Bundle11
-public import TopologyByExample.Spaces.SetTheoretic.Bundle06
-public import TopologyByExample.Spaces.SetTheoretic.Bundle07
-public import TopologyByExample.Spaces.SetTheoretic.Bundle05
-public import TopologyByExample.Spaces.RealAndMetric.Bundle10
-public import TopologyByExample.Spaces.General.Bundle12
-public import TopologyByExample.Theorems.SetTheoretic.Bundle13
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
-public import Mathlib.Analysis.Real.Cardinality
+public import TopologyByExample.Spaces.CrossFan
+public import TopologyByExample.Spaces.MillerCorkscrewAttachments
+public import TopologyByExample.Spaces.MillerPowerBlowUps
+public import TopologyByExample.Spaces.CHScatteredQuotients
+public import TopologyByExample.Spaces.DiamondScatteredInterval
+public import TopologyByExample.Spaces.StationaryGraphQuotients
+public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for medium cluster 1 base spaces

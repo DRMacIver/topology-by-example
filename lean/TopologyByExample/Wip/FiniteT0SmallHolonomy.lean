@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0SmallCircles
 public import TopologyByExample.Wip.AsphericalUnionCode
-public import TopologyByExample.Theorems.AlgebraicTopology.AsphericalGroups
+public import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

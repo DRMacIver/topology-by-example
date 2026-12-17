@@ -28,7 +28,7 @@ Subsequent volumes and drafts therefore target **focused categories of spaces** 
 6. **Later / deferred volumes:**
    - *Topological Groups* — lower personal priority for now (pulls in substantial algebraic/group-theoretic machinery), though a natural later or contributed volume.
 
-In parallel, two consolidated Tier-2 textbook formalisations are now live under `lean/Textbooks/` — Engelking's *General Topology* (87 files, 8,636 declarations) and Halbeisen's *Combinatorial Set Theory* (67 files, 3,318 declarations), both with zero `sorry`/axioms — supplying a verified mathematical substrate alongside `TopologyByExample/Forcing/`.
+In parallel, two consolidated experimental Tier-2 textbook formalisations are live under `lean/Textbooks/` — Engelking's *General Topology* (Ch. 1–8; 88 files, 8,636 declarations, 0/29 glossary bridges proved) and Halbeisen's *Combinatorial Set Theory* (1,113 of 1,898 items; 68 files, 3,318 declarations, unbridged), both with zero `sorry`/axioms and not independently statement-audited — supplying an internal searchable lemma pool alongside `TopologyByExample/Forcing/`.
 
 ---
 
@@ -91,7 +91,7 @@ First-class **`ambient` hypotheses** are now implemented across `content/slices/
 Both layers of the two-layer architecture are now implemented and verified in Lean 4:
 
 1. **Layer 1 — Native-Lean Axiom Poset (`TopologyByExample/Axioms/`):** Consolidates 21+ set-theoretic axioms and cardinal-characteristic hypotheses ($\mathsf{CH}$, $\diamondsuit$, $\diamondsuit_{\mathrm{stat}}$, $\mathsf{MA}_{\omega_1}$, $\mathsf{MA}(\sigma\text{-centred})$, $\mathsf{PFA}$, $\mathsf{OCA}$, $\mathsf{ST}$, $\mathfrak{p} = \mathfrak{c}$, $\mathfrak{t} = \aleph_1$, $\mathfrak{b} = \aleph_1$, $\mathfrak{s} = \aleph_1$, $\mathsf{NSV}$, $\mathsf{NSV}_\sigma$, etc.) with ZFC implications proved natively in Lean `Type u`.
-2. **Layer 2 — Formalised Combinatorial Set Theory and Forcing (`lean/Textbooks/Halbeisen/` and `TopologyByExample/Forcing/`):** Halbeisen's *Combinatorial Set Theory* (all 29 chapters) has been formalised and consolidated under `lean/Textbooks/Halbeisen/`, and `TopologyByExample/Forcing/` (49 files, 171k LOC) builds a complete countable-transitive-model forcing framework covering 15 flagship models (including Gödel's $L$, Laver, NSV, and Baumgartner's $\mathsf{PFA}$ model from a supercompact cardinal), 19/19 syntactic ZFC independence theorems, and 15/15 joint-consistency certificates — presented in the companion work *Set Theory by Example* (`v0.5.0`).
+2. **Layer 2 — Experimental Tier-2 Combinatorial Set Theory and CTM Forcing (`lean/Textbooks/Halbeisen/` and `TopologyByExample/Forcing/`):** 1,113 of 1,898 items of Halbeisen's *Combinatorial Set Theory* have been bulk-formalised and consolidated under `lean/Textbooks/Halbeisen/` (Tier 2, unbridged and unaudited), and `TopologyByExample/Forcing/` builds a countable-transitive-model forcing framework inside Lean's universe hierarchy covering 15 models (including Gödel's $L$, Laver, NSV, and Baumgartner's $\mathsf{PFA}$ model from a supercompact cardinal), unprovability in the library's first-order ZFC calculus (proved sound for transitive models) for 19 core axiom sentences, and joint-consistency certificates — presented in the companion work *Set Theory by Example* (see `Forcing/Bridge/Basic.lean` for the exact scope of these certificates).
 
 ---
 
@@ -117,4 +117,4 @@ The long-term aim is not merely to catalogue known counterexamples, but to use t
 
 ---
 
-This note was written by Antigravity (Google's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
+This note was written by Antigravity (Google's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

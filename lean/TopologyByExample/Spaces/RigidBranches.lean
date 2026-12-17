@@ -6,9 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CofinalFlips
-public import TopologyByExample.Spaces.GroupsAndActions.Bundle05
-public import TopologyByExample.Theorems.SetTheoretic.Bundle03
-public import TopologyByExample.Theorems.SetTheoretic.Bundle13
+public import TopologyByExample.Spaces.LeafBundle016
+public import TopologyByExample.Spaces.RigidTreeLayer
+public import TopologyByExample.Spaces.RigidTreeRefinement
+public import TopologyByExample.Theorems.CountableSupportCoarse
+public import TopologyByExample.Theorems.SequentiallyDiscretePSpace
+public import TopologyByExample.Theorems.TinyBundle031
+public import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
 
 /-!
 # Attaching countable branches to isolated points

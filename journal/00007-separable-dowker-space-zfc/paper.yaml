@@ -1,0 +1,79 @@
+id: TBE-J-00007
+slug: separable-dowker-space-zfc
+title: "A Separable Dowker Space in ZFC"
+short_title: "A separable Dowker space in ZFC"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Set-Theoretic Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Fable 5.2"
+  - "Claude Opus"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra, contributed by Deklan Webster; walk-space core formalised by Lucas Wiman"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the separable Dowker space construction and Lean 4 solution"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Formalised the Carvalho–Rodrigues walk-space core of cardinality at most $\\aleph_2$"
+open_problems:
+  - TBE-OP-0067
+spaces: []
+lean_declarations:
+  - TopologyByExample.SeparableDowker.proved
+  - TopologyByExample.SeparableDowker.of_separators
+  - TopologyByExample.SeparableDowker.Trace.of_ch
+  - TopologyByExample.SeparableDowker.of_aleph_two_le
+  - TopologyByExample.DowkerAlephTwo.isDowkerSpace_core
+summary: >-
+  Constructs a separable Dowker space in ZFC—a separable, normal $T_1$ space
+  that is not countably paracompact—answering a longstanding question of M.
+  E. Rudin.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that there exists a separable Dowker space—a
+  separable, normal $T_1$ space that is not countably paracompact—answering a
+  long-standing question of M. E. Rudin and P. Szeptycki. The argument has two
+  ingredients. First, we establish a general extension theorem: whenever a $T_1$,
+  non-countably-paracompact space $X$ admits a family of at most $\mathfrak{c}$
+  subsets such that every pair of disjoint closed sets in $X$ is separated on one
+  side by a clopen member of the family, one can adjoin a countable dense set of
+  isolated points indexed by finite binary patterns to obtain a separable Dowker
+  space containing $X$ as a closed subspace. Second, we supply such a base space
+  and clopen separating family in $\mathsf{ZFC}$ by splitting on the Continuum
+  Hypothesis, building on two constructions of R. R. Carvalho and V. de O.
+  Rodrigues (December 2026). When $\mathfrak{c} = \aleph_1$, an ordinal trace
+  construction on $\omega_1 \times \mathbb{N}$ yields a non-countably-paracompact
+  space in which every pair of disjoint closed sets is separated on one side by a
+  countable clopen set. When $\mathfrak{c} \ge \aleph_2$, the closed core of the
+  minimal-walk space on $\omega_2 \times \mathbb{Z}$ is a non-countably-paracompact
+  space in which every pair of disjoint closed sets is separated on one side by a
+  countable union of basic clopen sets drawn from a base of size $\aleph_2 \le
+  \mathfrak{c}$.
+novelty_note: >-
+  The existence of a separable Dowker space in $\mathsf{ZFC}$ was asked by
+  M. E. Rudin and P. Szeptycki (recorded in *Open Problems in Topology*, 1990,
+  Ch. 4, Problem 50, and *Open Problems in Topology II*, 2007, Ch. 27, Problem 3
+  = TBE-OP-0067). Under $\mathsf{CH}$, Juhász, Kunen, and Rudin (1976)
+  constructed a first-countable, hereditarily separable Dowker space of size
+  $\aleph_1$. Our $\mathsf{ZFC}$ proof builds directly on the unrefereed
+  preprint of R. R. Carvalho and V. de O. Rodrigues, *A Dowker P-space of
+  cardinality $\aleph_2$ in $\mathsf{ZFC}$* (arXiv:2612.09821v1, 6 December
+  2026), whose Theorem D constructs a non-separable Dowker $P$-space of size
+  $\aleph_2$ via minimal walks on $\omega_2$ and whose earlier sections develop
+  an ordinal trace method under $\mathsf{CH}$. The separable extension lemma
+  adjoining a countable dense set of isolated points via a continuum-sized
+  family of clopen separators, together with its verification on both the
+  $\mathsf{CH}$ trace space and the $\neg\mathsf{CH}$ walk-space core, was
+  contributed by Deklan Webster (with GPT-6.3 Astra), building on Lucas Wiman's
+  formalisation of the Carvalho–Rodrigues walk-space core (with Claude Fable 5.2
+  and Claude Opus). Literature searches did not locate a prior $\mathsf{ZFC}$
+  construction of a separable Dowker space; no priority claim is made beyond
+  the checked references, and the dependence on the unrefereed Carvalho–Rodrigues
+  preprint is noted explicitly.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00007-v1.0.0.pdf"

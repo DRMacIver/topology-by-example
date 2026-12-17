@@ -1,0 +1,448 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\nxt}{\operatorname{nxt}}
+\newcommand{\code}{\operatorname{code}}
+
+\title[A Separable Dowker Space in \texorpdfstring{$\ZFC$}{ZFC}]{A Separable Dowker Space in \texorpdfstring{$\ZFC$}{ZFC}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra, contributed by Deklan Webster; walk-space core formalised by Lucas Wiman}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that there exists a separable Dowker space---a separable, normal $T_1$ space that is not countably paracompact---answering a long-standing question of M.\ E.\ Rudin and P.\ Szeptycki. First, we establish a general extension theorem: whenever a $T_1$, non-countably-paracompact space $X$ admits a family of at most $\cont$ subsets such that every pair of disjoint closed sets in $X$ is separated on one side by a clopen member of the family, one can adjoin a countable dense set of isolated points indexed by finite binary patterns to obtain a separable Dowker space containing $X$ as a closed subspace. Second, we supply such a base space and clopen separating family in $\ZFC$ by splitting on the Continuum Hypothesis, building on two constructions of R.\ R.\ Carvalho and V.\ de O.\ Rodrigues (December 2026). When $\cont = \aleph_1$, an ordinal trace construction on $\omega_1 \times \N$ yields a non-countably-paracompact space in which every pair of disjoint closed sets is separated on one side by a countable clopen set. When $\cont \ge \aleph_2$, the closed core of the minimal-walk space on $\omega_2 \times \Z$ is a non-countably-paracompact space in which every pair of disjoint closed sets is separated on one side by a countable union of basic clopen sets drawn from a base of size $\aleph_2 \le \cont$.
+\end{abstract}
+\JournalMasthead{TBE-J-00007}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; separable Dowker space proof and Lean~4 formalisation by GPT-6.3 Astra, contributed by Deklan Webster; walk-space core formalised by Lucas Wiman (with Claude Fable 5.2 and Claude Opus). Settles \TbeOp{0067}. Article page: \url{https://topologybyexample.com/journal/00007/}. CC BY 4.0.}
+
+\section{Introduction}
+
+A topological space $X$ is a \emph{Dowker space} if it is normal and $T_1$, yet not countably paracompact. In his seminal 1951 paper~\cite{Dowker1951}, C.\ H.\ Dowker proved that for a normal $T_1$ space $X$, countable paracompactness is equivalent to countable metacompactness, to the normality of $X \times [0,1]$, and to the property that every decreasing sequence $(F_n)_{n \in \N}$ of closed subsets of $X$ with $\bigcap_{n \in \N} F_n = \emptyset$ admits open supersets $U_n \supseteq F_n$ with $\bigcap_{n \in \N} U_n = \emptyset$. The first $\ZFC$ example of a Dowker space was constructed by M.\ E.\ Rudin~\cite{Rudin1971}; it had cardinality $\aleph_\omega^{\aleph_0}$.
+
+Subsequent work sought ``small'' Dowker spaces in $\ZFC$, obeying cardinal bounds or countability properties. Under $\CH$, I.\ Juh\'asz, K.\ Kunen, and M.\ E.\ Rudin~\cite{JKR1976} constructed a first-countable, hereditarily separable Dowker space of cardinality $\aleph_1$. In $\ZFC$, Z.\ T.\ Balogh~\cite{Balogh1996} constructed a hereditarily normal Dowker space of cardinality $\cont$. However, the question of whether $\ZFC$ proves the existence of a \emph{separable} Dowker space---posed by M.\ E.\ Rudin and P.\ Szeptycki and recorded in~\cite[Ch.~4, Problem~50]{Watson1990} and~\cite[Ch.~27, Problem~3]{Szeptycki2007} (\TbeOp{0067})---remained open.
+
+In December 2026, R.\ R.\ Carvalho and V.\ de O.\ Rodrigues~\cite{CarvalhoRodrigues2026} (unrefereed preprint) constructed in $\ZFC$ a locally Lindel\"of Dowker $P$-space of cardinality $\aleph_2$ using Todor\v{c}evi\'c's minimal walks on $\omega_2$~\cite{Todorcevic2007}, together with an ordinal trace construction under $\CH$. Because every countable subset of a $T_1$ $P$-space is closed, their $\ZFC$ space is not separable. In this paper we prove:
+
+\begin{theorem}\label{thm:main}
+In $\ZFC$, there exists a separable Dowker space.
+\end{theorem}
+
+Our proof has three parts. In \cref{sec:extension}, we show that any $T_1$, non-countably-paracompact space $X$ possessing a family of at most $\cont$ subsets that separates every pair of disjoint closed sets on one side by a clopen member embeds as a closed subspace of a separable Dowker space obtained by adjoining a countable dense set of isolated points. In \cref{sec:ch}, assuming $\cont = \aleph_1$, we adapt the ordinal trace construction of Carvalho and Rodrigues~\cite[\S\S3--4]{CarvalhoRodrigues2026} on $\omega_1 \times \N$ and construct a countable clopen separator for the countable side of every disjoint closed pair. In \cref{sec:negch}, assuming $\cont \ge \aleph_2$, we present a self-contained account of the closed core of the walk space on $\omega_2 \times \Z$ from~\cite[\S6]{CarvalhoRodrigues2026} (using least-code step choices) and show that every pair of disjoint closed sets is separated on its bounded side by a countable union of basic clopen sets drawn from a base of size $\aleph_2 \le \cont$. Combining the two cases in \cref{sec:proof} establishes \cref{thm:main}.
+
+\begin{remark}[Literature status]
+Literature searches did not locate a prior $\ZFC$ construction of a separable Dowker space. Our proof builds directly on the unrefereed preprint~\cite{CarvalhoRodrigues2026}; no priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Adjoining a countable dense set of isolated points}\label{sec:extension}
+
+For any set $S$, let $[S]^{<\omega}$ denote the family of finite subsets of $S$. Define the countable set of \emph{codes}
+\[
+  C \;=\; [\N]^{<\omega} \times \bigl[[\N]^{<\omega}\bigr]^{<\omega} \times \N.
+\]
+For a subset $s \subseteq \N$ and a code $c = (t, \mathcal{F}, m) \in C$, we write $\mathrm{reads}(s, c)$ for the relation $s \cap t \in \mathcal{F}$.
+
+\begin{lemma}[Pattern realization]\label{lem:realize}
+Let $I$ be a set, let $e : I \hookrightarrow \pow{\N}$ be an injection, let $S \subseteq I$ be finite, let $P \subseteq S$, and let $n \in \N$. Then there exists a code $c = (t, \mathcal{F}, m) \in C$ such that $m \ge n$ and
+\[
+  \forall i \in S, \qquad \mathrm{reads}(e(i), c) \iff i \in P.
+\]
+\end{lemma}
+
+\begin{proof}
+For each pair $(i, j) \in I \times I$, if $i \neq j$ then injectivity of $e$ yields an integer $k(i, j) \in \N$ belonging to the symmetric difference $e(i) \triangle e(j)$; if $i = j$, set $k(i, i) = 0$. Define the finite sets
+\[
+  t \;=\; \{k(i, j) : i, j \in S\} \;\in\; [\N]^{<\omega}, \qquad
+  \mathcal{F} \;=\; \{e(i) \cap t : i \in P\} \;\in\; \bigl[[\N]^{<\omega}\bigr]^{<\omega},
+\]
+and set $c = (t, \mathcal{F}, n) \in C$. Clearly $m = n \ge n$. If $i \in P$, then $e(i) \cap t \in \mathcal{F}$, so $\mathrm{reads}(e(i), c)$ holds. Conversely, suppose $i \in S$ and $\mathrm{reads}(e(i), c)$ holds; then $e(i) \cap t = e(j) \cap t$ for some $j \in P$. Since $k(j, i) \in t$, we have $k(j, i) \in e(i) \iff k(j, i) \in e(j)$, which by choice of $k(j, i)$ forces $j = i$, and therefore $i \in P$.
+\end{proof}
+
+\begin{construction}[The separable extension $X^*$]\label{const:extension}
+Let $X$ be a topological space, let $(U_i)_{i \in I}$ be a family of subsets of $X$, and let $e : I \hookrightarrow \pow{\N}$ be an injection. Set $X^* = X \sqcup C$ (disjoint union). Call a subset $A \subseteq X^*$ \emph{open} if:
+\begin{enumerate}[label=(\roman*)]
+  \item $A \cap X$ is open in $X$; and
+  \item for every $x \in A \cap X$, there exist a finite set $S \subseteq I$ and an integer $n \in \N$ such that every code $c = (t, \mathcal{F}, m) \in C$ with $m \ge n$ and $(\forall i \in S,\; \mathrm{reads}(e(i), c) \iff x \in U_i)$ belongs to $A$.
+\end{enumerate}
+For each $i \in I$, define the \emph{extended cut}
+\[
+  Q_i \;=\; U_i \;\sqcup\; \{c \in C : \mathrm{reads}(e(i), c)\} \;\subseteq\; X^*.
+\]
+\end{construction}
+
+\begin{proposition}\label{prop:extension-props}
+In the setting of \cref{const:extension}:
+\begin{enumerate}[label=(\arabic*)]
+  \item The declared open sets form a topology on $X^*$ in which every subset of $C$ is open.
+  \item The inclusion $X \hookrightarrow X^*$ is a closed embedding.
+  \item If $X$ is $T_1$, then $X^*$ is $T_1$.
+  \item $C$ is a countable dense subset of $X^*$; in particular, $X^*$ is separable.
+  \item For every $i \in I$, if $U_i$ is clopen in $X$, then $Q_i$ is clopen in $X^*$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Both $\emptyset$ and $X^*$ trivially satisfy (i) and (ii). If $A, B \subseteq X^*$ are open, then $(A \cap B) \cap X = (A \cap X) \cap (B \cap X)$ is open in $X$, and for $x \in (A \cap B) \cap X$, witnesses $(S_A, n_A)$ for $A$ and $(S_B, n_B)$ for $B$ combine to the witness $(S_A \cup S_B, \max(n_A, n_B))$ for $A \cap B$. For an arbitrary family $\mathcal{D}$ of open sets, $(\bigcup \mathcal{D}) \cap X = \bigcup_{A \in \mathcal{D}} (A \cap X)$ is open in $X$, and any $x \in (\bigcup \mathcal{D}) \cap X$ belongs to some $A \in \mathcal{D}$ whose witness $(S, n)$ also witnesses (ii) for $\bigcup \mathcal{D}$. If $A \subseteq C$, then $A \cap X = \emptyset$ is open in $X$ and (ii) holds vacuously, so $A$ is open.
+
+(2) The inclusion $\iota : X \hookrightarrow X^*$ is injective and continuous by (i). If $F \subseteq X$ is closed in $X$, then $(X^* \setminus F) \cap X = X \setminus F$ is open in $X$, and since $C \subseteq X^* \setminus F$, every $x \in X \setminus F$ satisfies (ii) with $S = \emptyset$ and $n = 0$. Thus $X^* \setminus F$ is open in $X^*$, so $F$ is closed in $X^*$. Hence $\iota$ is a closed embedding.
+
+(3) Suppose $X$ is $T_1$. For $x \in X$, $\{x\}$ is closed in $X$ and therefore closed in $X^*$ by (2). For $c = (t, \mathcal{F}, m) \in C$, we have $(X^* \setminus \{c\}) \cap X = X$ (open in $X$), and for every $x \in X$, taking $S = \emptyset$ and $n = m + 1$ ensures that every $d = (t', \mathcal{F}', m') \in C$ with $m' \ge m + 1$ differs from $c$ and thus lies in $X^* \setminus \{c\}$. Hence $\{c\}$ is closed in $X^*$.
+
+(4) $C$ is countable as a product of three countable sets. Let $A \subseteq X^*$ be nonempty and open. If $A$ meets $C$, we are done. Otherwise $A$ contains some $x \in X$; by (ii), there exist a finite $S \subseteq I$ and $n \in \N$ witnessing openness at $x$. Applying \cref{lem:realize} to $S$, $P = \{i \in S : x \in U_i\}$, and $n$ yields $c \in C$ with $c \in A$. Hence $C$ is dense in $X^*$.
+
+(5) Suppose $U_i$ is clopen in $X$. Then $Q_i \cap X = U_i$ is open in $X$, and for any $x \in U_i$, taking $S = \{i\}$ and $n = 0$ ensures that every $c \in C$ satisfying $(\mathrm{reads}(e(i), c) \iff x \in U_i)$ satisfies $\mathrm{reads}(e(i), c)$ and hence lies in $Q_i$. Thus $Q_i$ is open. Similarly, $(X^* \setminus Q_i) \cap X = X \setminus U_i$ is open in $X$, and for any $x \in X \setminus U_i$, taking $S = \{i\}$ and $n = 0$ ensures that every $c \in C$ satisfying $(\mathrm{reads}(e(i), c) \iff x \in U_i)$ fails $\mathrm{reads}(e(i), c)$ and hence lies in $X^* \setminus Q_i$. Thus $Q_i$ is closed as well.
+\end{proof}
+
+\begin{theorem}[Extension from clopen separators]\label{thm:of-separators}
+Let $X$ be a $T_1$ space that is not countably paracompact, and let $(U_i)_{i \in I}$ be a family of subsets of $X$ with $|I| \le \cont$ such that for every pair of disjoint closed subsets $A, B \subseteq X$, there exists $i \in I$ with $U_i$ clopen in $X$ and either
+\[
+  \bigl(A \subseteq U_i \text{ and } U_i \cap B = \emptyset\bigr)
+  \qquad\text{or}\qquad
+  \bigl(B \subseteq U_i \text{ and } U_i \cap A = \emptyset\bigr).
+\]
+Then there exists a separable Dowker space.
+\end{theorem}
+
+\begin{proof}
+Since $|I| \le \cont = |\pow{\N}|$, fix an injection $e : I \hookrightarrow \pow{\N}$ and form the space $X^* = X \sqcup C$ of \cref{const:extension}. By \cref{prop:extension-props}, $X^*$ is $T_1$ and separable, and $X$ embeds as a closed subspace of $X^*$. Because countable paracompactness is inherited by closed subspaces, $X^*$ is not countably paracompact.
+
+It remains to verify that $X^*$ is normal. Let $A, B \subseteq X^*$ be disjoint closed sets. Then $A \cap X$ and $B \cap X$ are disjoint closed subsets of $X$. By hypothesis (interchanging the roles of $A$ and $B$ if necessary), there exists $i \in I$ such that $U_i$ is clopen in $X$, $A \cap X \subseteq U_i$, and $U_i \cap (B \cap X) = \emptyset$. By \cref{prop:extension-props}(5), the extended cut $Q = Q_i$ is clopen in $X^*$. Define
+\[
+  V \;=\; (Q \setminus B) \cup (A \cap C), \qquad
+  W \;=\; \bigl((X^* \setminus Q) \setminus A\bigr) \cup (B \cap C).
+\]
+By \cref{prop:extension-props}(1), $A \cap C$ and $B \cap C$ are open in $X^*$; since $Q$ and $X^* \setminus Q$ are open and $A, B$ are closed, both $V$ and $W$ are open in $X^*$.
+
+If $z \in A$, then either $z \in C$ (so $z \in A \cap C \subseteq V$) or $z \in A \cap X \subseteq U_i \subseteq Q$ and $z \notin B$ (so $z \in Q \setminus B \subseteq V$); hence $A \subseteq V$. Symmetrically, if $z \in B$, then either $z \in C$ (so $z \in B \cap C \subseteq W$) or $z \in B \cap X$, whence $z \notin U_i$, so $z \in X^* \setminus Q$ and $z \notin A$, giving $z \in W$; hence $B \subseteq W$. Finally, $V \cap W = \emptyset$:
+\begin{itemize}
+  \item $(Q \setminus B) \cap ((X^* \setminus Q) \setminus A) \subseteq Q \cap (X^* \setminus Q) = \emptyset$;
+  \item $(Q \setminus B) \cap (B \cap C) = \emptyset$;
+  \item $(A \cap C) \cap ((X^* \setminus Q) \setminus A) = \emptyset$;
+  \item $(A \cap C) \cap (B \cap C) \subseteq A \cap B = \emptyset$.
+\end{itemize}
+Therefore $X^*$ is normal, and hence a separable Dowker space.
+\end{proof}
+
+\section{The case \texorpdfstring{$\cont = \aleph_1$}{c = aleph\_1}: an ordinal trace space}\label{sec:ch}
+
+In this section we assume $\cont = \aleph_1$ and adapt the ordinal trace construction of Carvalho and Rodrigues~\cite[\S\S3--4]{CarvalhoRodrigues2026}.
+
+\begin{definition}[Trace system]\label{def:trace-system}
+For a family $A = (A_\delta)_{\delta < \omega_1}$ of subsets of $\omega_1$, an ordinal $\delta < \omega_1$, and a set $U \subseteq \omega_1$, we write $\mathrm{Hits}(A, \delta, U)$ if for every $\theta < \delta$ and every finite set $F \subseteq (\delta, \omega_1)$, there exists $\xi \in U \cap A_\delta$ such that $\theta < \xi$ and $\xi \notin A_\eta$ for all $\eta \in F$.
+
+A \emph{trace system} is a family $A = (A_\delta)_{\delta < \omega_1}$ of subsets of $\omega_1$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $A_\delta \subseteq \delta$ for every $\delta < \omega_1$; and
+  \item for every pair of unbounded subsets $U, V \subseteq \omega_1$ and every $b < \omega_1$, there exists $\delta > b$ such that $\mathrm{Hits}(A, \delta, U)$ and $\mathrm{Hits}(A, \delta, V)$ both hold.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Splitting countably many infinite sets]\label{lem:split-tests}
+For every countable family $\mathcal{T}$ of subsets of $\omega_1$ and every $\delta < \omega_1$, there exists $A \subseteq \delta$ such that for every infinite $S \in \mathcal{T}$ with $S \subseteq \delta$, both $S \cap A$ and $S \setminus A$ are infinite.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{I} = \{S \in \mathcal{T} : S \subseteq \delta \text{ and } S \text{ is infinite}\}$. Then $\mathcal{I} \times \{0, 1\} \times \N$ is countable, so we may enumerate it (or inject it into $\N$). Recursively along this enumeration, at each triple $(S, k, n)$ choose a point $f(S, k, n) \in S$ distinct from the finitely many points chosen at earlier triples (possible because $S$ is infinite). Then $f : \mathcal{I} \times \{0, 1\} \times \N \to \delta$ is injective. Setting
+\[
+  A \;=\; \{f(S, 1, n) : S \in \mathcal{I},\; n \in \N\} \;\subseteq\; \delta,
+\]
+for every $S \in \mathcal{I}$ the infinite set $\{f(S, 1, n) : n \in \N\}$ lies in $S \cap A$ while the infinite set $\{f(S, 0, n) : n \in \N\}$ lies in $S \setminus A$ (by injectivity of $f$).
+\end{proof}
+
+\begin{proposition}\label{prop:trace-exists}
+Assuming $\cont = \aleph_1$, there exists a trace system $(A_\delta)_{\delta < \omega_1}$.
+\end{proposition}
+
+\begin{proof}
+Since the number of countable subsets of $\omega_1$ is at most $\aleph_1^{\aleph_0} \le \cont^{\aleph_0} = \cont = \aleph_1$, fix a map $B : \omega_1 \to \pow{\omega_1}$ whose image is the set of all countable subsets of $\omega_1$.
+
+By transfinite recursion on $\delta < \omega_1$, construct a countable family $\mathcal{T}_\delta \subseteq \pow{\omega_1}$ and a set $A_\delta \subseteq \delta$ as follows. Given $(\mathcal{T}_\eta, A_\eta)$ for all $\eta < \delta$, set
+\[
+  \mathcal{T}_\delta \;=\; \{B(\iota) : \iota < \delta\} \;\cup\;
+  \bigcup_{\eta < \delta} \bigl(\{S \cap A_\eta : S \in \mathcal{T}_\eta\} \cup \{S \setminus A_\eta : S \in \mathcal{T}_\eta\}\bigr).
+\]
+Since $\delta$ is countable and each $\mathcal{T}_\eta$ ($\eta < \delta$) is countable, $\mathcal{T}_\delta$ is countable. Apply \cref{lem:split-tests} to $(\mathcal{T}_\delta, \delta)$ to obtain $A_\delta \subseteq \delta$ such that $S \cap A_\delta$ and $S \setminus A_\delta$ are infinite for every infinite $S \in \mathcal{T}_\delta$ with $S \subseteq \delta$.
+
+We claim that whenever $\iota < \delta < \omega_1$, $B(\iota) \subseteq \delta$, $B(\iota)$ is infinite, and $F \subseteq (\delta, \omega_1)$ is finite, there exists an infinite set $S \subseteq B(\iota) \cap A_\delta$ such that $S \cap A_\eta = \emptyset$ for all $\eta \in F$, and $S \in \mathcal{T}_\zeta$ for every $\zeta < \omega_1$ satisfying $\zeta > \delta$ and $\zeta > \eta$ for all $\eta \in F$. We prove this by induction on $|F|$:
+\begin{itemize}
+  \item For $F = \emptyset$, since $\iota < \delta$ we have $B(\iota) \in \mathcal{T}_\delta$. By choice of $A_\delta$, $S = B(\iota) \cap A_\delta$ is infinite, and for every $\zeta > \delta$ we have $S \in \mathcal{T}_\zeta$ by definition of $\mathcal{T}_\zeta$.
+  \item For nonempty $F$, let $\eta = \max F$ and $F' = F \setminus \{\eta\}$. By the induction hypothesis applied to $F'$, there is an infinite $S' \subseteq B(\iota) \cap A_\delta$ disjoint from $A_\nu$ for all $\nu \in F'$ with $S' \in \mathcal{T}_\eta$ (as $\eta > \delta$ and $\eta > \nu$ for all $\nu \in F'$). Since $S' \subseteq B(\iota) \subseteq \delta < \eta$, the choice of $A_\eta$ makes $S = S' \setminus A_\eta$ infinite. Then $S \subseteq B(\iota) \cap A_\delta$ is disjoint from $A_\nu$ for all $\nu \in F$, and $S \in \mathcal{T}_\zeta$ for every $\zeta > \eta$.
+\end{itemize}
+
+To verify condition (ii) of \cref{def:trace-system}, let $U, V \subseteq \omega_1$ be unbounded and let $b < \omega_1$. For each $\theta < \omega_1$, the set $U \cap (\theta, \omega_1)$ is infinite, so it contains a countably infinite subset, which equals $B(i(\theta))$ for some $i(\theta) < \omega_1$; similarly pick $j(\theta) < \omega_1$ such that $B(j(\theta)) \subseteq V \cap (\theta, \omega_1)$ is infinite. Define the countable set
+\[
+  T(\theta) \;=\; \{i(\theta)\} \cup B(i(\theta)) \cup \{j(\theta)\} \cup B(j(\theta)) \qquad (\theta < \omega_1).
+\]
+Recursively define ordinals $t_0 < t_1 < \cdots$ in $\omega_1$ with $t_0 = b$ and $T(\theta) \subseteq t_{n+1}$ for all $\theta \le t_n$ (possible because $\bigcup_{\theta \le t_n} T(\theta)$ is countable and hence bounded in $\omega_1$). Set $\delta = \sup_{n \in \N} t_n < \omega_1$. Then $\delta > b$, and for every $\theta < \delta$ we have $\theta < t_n$ for some $n$, whence $T(\theta) \subseteq t_{n+1} \le \delta$.
+
+Now fix $\theta < \delta$ and a finite $F \subseteq (\delta, \omega_1)$. Since $i(\theta) < \delta$, $B(i(\theta)) \subseteq \delta$, and $B(i(\theta))$ is infinite, the survival claim above produces an infinite (hence nonempty) subset $S \subseteq B(i(\theta)) \cap A_\delta$ disjoint from $\bigcup_{\eta \in F} A_\eta$. Any $\xi \in S$ belongs to $U \cap A_\delta$, satisfies $\theta < \xi$, and avoids $A_\eta$ for all $\eta \in F$. Thus $\mathrm{Hits}(A, \delta, U)$ holds, and by the same argument with $j(\theta)$ so does $\mathrm{Hits}(A, \delta, V)$.
+\end{proof}
+
+Fix a trace system $A = (A_\delta)_{\delta < \omega_1}$. For $\delta < \omega_1$ and a property $P(\xi)$ of ordinals $\xi < \omega_1$, write $\mathrm{Near}(\delta, P)$ to mean:
+\[
+  \delta > 0 \implies \exists \theta < \delta,\; \exists F \in [(\delta, \omega_1)]^{<\omega},\;
+  \forall \xi \in A_\delta,\; \bigl(\theta < \xi \text{ and } \forall \eta \in F,\; \xi \notin A_\eta\bigr) \implies P(\xi).
+\]
+Observe that $\mathrm{Near}(\delta, \cdot)$ is monotone and closed under finite conjunctions (taking $\max(\theta_1, \theta_2)$ and $F_1 \cup F_2$). Moreover:
+\begin{itemize}
+  \item $\mathrm{Near}(\delta, \xi \in A_\delta)$ holds trivially (take $\theta = 0$ and $F = \emptyset$);
+  \item if $\eta < \delta$, then $\mathrm{Near}(\delta, \xi > \eta)$ holds (take $\theta = \eta$ and $F = \emptyset$);
+  \item if $\eta \neq \delta$, then $\mathrm{Near}(\delta, \xi \notin A_\eta)$ holds (if $\eta < \delta$, use $\xi > \eta$ together with $A_\eta \subseteq \eta$; if $\eta > \delta$, take $\theta = 0$ and $F = \{\eta\}$).
+\end{itemize}
+Consequently, for any finite set $T \subseteq \omega_1$ with $\delta \notin T$, $\mathrm{Near}(\delta, \forall \eta \in T,\; \xi \notin A_\eta)$ holds.
+
+\begin{construction}[The layered trace space $Z$]\label{const:layered}
+Let $Z = \omega_1 \times \N$. Declare a subset $U \subseteq Z$ to be \emph{open} if for every $(\delta, n+1) \in U$,
+\[
+  \mathrm{Near}\bigl(\delta,\; (\xi, n) \in U\bigr)
+\]
+holds. (Points at level $0$ impose no condition.)
+\end{construction}
+
+\begin{lemma}\label{lem:layered-props}
+The space $Z$ of \cref{const:layered} has the following properties:
+\begin{enumerate}[label=(\arabic*)]
+  \item The declared open sets form a $T_1$ topology on $Z$.
+  \item Of any two disjoint closed subsets $F, G \subseteq Z$, at least one is countable.
+  \item $Z$ is not countably paracompact.
+  \item Whenever $F, G \subseteq Z$ are disjoint closed sets and $F$ is countable, there exists a countable clopen set $C \subseteq Z$ with $F \subseteq C$ and $C \cap G = \emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) That the declared open sets form a topology follows immediately from monotonicity and closure under finite conjunctions of $\mathrm{Near}(\delta, \cdot)$. To check $T_1$, fix $(\alpha, k) \in Z$ and consider any $(\delta, n+1) \in Z \setminus \{(\alpha, k)\}$. If $\alpha < \delta$, then $\mathrm{Near}(\delta, \xi > \alpha)$ implies $\mathrm{Near}(\delta, (\xi, n) \neq (\alpha, k))$. If $\delta \le \alpha$, then $\mathrm{Near}(\delta, \xi \in A_\delta)$ yields $\xi < \delta \le \alpha$, so again $\mathrm{Near}(\delta, (\xi, n) \neq (\alpha, k))$. Hence $Z \setminus \{(\alpha, k)\}$ is open.
+
+(2) For any closed set $F \subseteq Z$ and $n \in \N$, write $F_n = \{\xi < \omega_1 : (\xi, n) \in F\}$. If $\delta > 0$ and $\mathrm{Hits}(A, \delta, F_n)$ holds, then $(\delta, n+1) \in F$: otherwise $Z \setminus F$ is open and contains $(\delta, n+1)$, giving $\theta < \delta$ and a finite $F' \subseteq (\delta, \omega_1)$ such that $(\xi, n) \notin F$ for all $\xi \in A_\delta$ with $\xi > \theta$ and $\xi \notin \bigcup_{\eta \in F'} A_\eta$, directly contradicting $\mathrm{Hits}(A, \delta, F_n)$.
+
+It follows by induction on $m \ge n$ that if $F_n$ is unbounded in $\omega_1$, then $F_m$ is unbounded for every $m \ge n$: given $F_m$ unbounded and $b < \omega_1$, property (ii) of \cref{def:trace-system} applied to $(F_m, F_m)$ yields $\delta > b$ (so $\delta > 0$) with $\mathrm{Hits}(A, \delta, F_m)$, whence $\delta \in F_{m+1}$.
+
+Now suppose towards a contradiction that $F, G \subseteq Z$ are disjoint uncountable closed sets. Since $\omega_1$ is regular and uncountable, an uncountable subset of $\omega_1 \times \N$ must have at least one unbounded level: there exist $m, n \in \N$ such that $F_m$ and $G_n$ are unbounded in $\omega_1$. Putting $k = \max(m, n)$, both $F_k$ and $G_k$ are unbounded. Applying \cref{def:trace-system}(ii) with $b = 0$ yields $\delta > 0$ such that $\mathrm{Hits}(A, \delta, F_k)$ and $\mathrm{Hits}(A, \delta, G_k)$ both hold, forcing $(\delta, k+1) \in F \cap G$, a contradiction.
+
+(3) For each $n \in \N$, set $T_n = \{(\xi, m) \in Z : m > n\}$. Its complement $\{(\xi, m) \in Z : m \le n\}$ is open in $Z$ (if $m + 1 \le n$ then $m \le n$, so $\mathrm{Near}(\delta, (\xi, m) \notin T_n)$ holds trivially). Thus $(T_n)_{n \in \N}$ is a decreasing sequence of closed subsets of $Z$ with $\bigcap_{n \in \N} T_n = \emptyset$. Suppose $Z$ were countably paracompact (hence countably metacompact). Then there would exist open sets $U_n \supseteq T_n$ with $\bigcap_{n \in \N} U_n = \emptyset$. For each $n \in \N$, $T_n$ is uncountable (it contains $\omega_1 \times \{n+1\}$) and disjoint from the closed set $Z \setminus U_n$, so (2) implies that $Z \setminus U_n$ is countable. Hence $Z = \bigcup_{n \in \N} (Z \setminus U_n)$ is countable, contradicting that $Z$ is uncountable.
+
+(4) Suppose $F, G \subseteq Z$ are disjoint closed sets and $F$ is countable. Choose $\beta < \omega_1$ such that $\xi \le \beta$ for every $(\xi, n) \in F$. Since $[0, \beta]$ is countable, fix an injection $r : [0, \beta] \hookrightarrow \N$, and define a binary relation $R$ on $\omega_1$ by
+\[
+  R(\delta, \xi) \iff \delta \le \beta \;\land\; \xi \in A_\delta \;\land\; \forall \eta \le \beta,\; \bigl(r(\eta) < r(\delta) \implies \xi \notin A_\eta\bigr).
+\]
+This relation has three key properties:
+\begin{itemize}
+  \item For every $\delta \le \beta$, the set $T(\delta) = \{\eta \le \beta : r(\eta) < r(\delta)\}$ is finite (as $r$ is injective) and does not contain $\delta$, so $\mathrm{Near}(\delta, R(\delta, \xi))$ holds.
+  \item $R(\delta, \xi)$ implies $\xi \in A_\delta \subseteq \delta$, hence $\xi < \delta$.
+  \item Unique parentage: if $R(\delta, \xi)$ and $R(\eta, \xi)$, then $\delta = \eta$ (for if $r(\delta) < r(\eta)$ then $R(\eta, \xi)$ forbids $\xi \in A_\delta$, and symmetrically if $r(\eta) < r(\delta)$; hence $r(\delta) = r(\eta)$ and $\delta = \eta$ by injectivity of $r$).
+\end{itemize}
+Define $C \subseteq Z$ inductively as the smallest subset of $Z$ such that:
+\begin{enumerate}[label=(\alph*)]
+  \item $F \subseteq C$; and
+  \item whenever $(\delta, n+1) \in C$, $R(\delta, \xi)$ holds, and $(\xi, n) \notin G$, we have $(\xi, n) \in C$.
+\end{enumerate}
+By induction on the definition of $C$, every $(\xi, n) \in C$ satisfies $\xi \le \beta$ (since $\xi < \delta \le \beta$ at each descent step) and $(\xi, n) \notin G$ (using $F \cap G = \emptyset$ at the base). Thus $C \subseteq [0, \beta] \times \N$ is countable, $F \subseteq C$, and $C \cap G = \emptyset$.
+
+To see that $C$ is open, let $(\delta, n+1) \in C$. Then $\delta \le \beta$ and $(\delta, n+1) \notin G$. Since $Z \setminus G$ is open, $\mathrm{Near}(\delta, (\xi, n) \notin G)$ holds, and combining it with $\mathrm{Near}(\delta, R(\delta, \xi))$ gives $\mathrm{Near}(\delta, (\xi, n) \in C)$ by rule (b).
+
+To see that $Z \setminus C$ is open, let $(\delta, n+1) \notin C$. If $\delta > \beta$, then $\mathrm{Near}(\delta, \xi > \beta)$ implies $\mathrm{Near}(\delta, (\xi, n) \notin C)$ because every element of $C$ has ordinal coordinate at most $\beta$. If $\delta \le \beta$, then $(\delta, n+1) \notin F$ (as $F \subseteq C$), so $Z \setminus F$ is open at $(\delta, n+1)$ and therefore $\mathrm{Near}(\delta, R(\delta, \xi) \land (\xi, n) \notin F)$ holds. For any $\xi$ satisfying $R(\delta, \xi)$ and $(\xi, n) \notin F$, we must have $(\xi, n) \notin C$: otherwise, since $(\xi, n) \notin F$, it must have entered $C$ via rule (b) from some $\eta$ with $R(\eta, \xi)$ and $(\eta, n+1) \in C$, whence $\eta = \delta$ by unique parentage, contradicting $(\delta, n+1) \notin C$. Therefore $C$ is clopen.
+\end{proof}
+
+\begin{corollary}\label{cor:ch}
+Assuming $\cont = \aleph_1$, there exists a separable Dowker space.
+\end{corollary}
+
+\begin{proof}
+By \cref{prop:trace-exists}, there exists a trace system $A = (A_\delta)_{\delta < \omega_1}$, yielding the space $Z$ of \cref{const:layered}. Let $I$ be the set of all countable subsets of $Z$, with $U_C = C$ for $C \in I$. Since $|Z| = |\omega_1 \times \N| = \aleph_1 \le \cont$, we have $|I| \le \cont^{\aleph_0} = \cont$. By \cref{lem:layered-props}(1)--(4), $Z$ is $T_1$ and not countably paracompact, and every pair of disjoint closed sets in $Z$ is separated on its countable side by a clopen member of $I$. Applying \cref{thm:of-separators} yields a separable Dowker space.
+\end{proof}
+
+\section{The case \texorpdfstring{$\cont \ge \aleph_2$}{c >= aleph\_2}: the walk space on \texorpdfstring{$\omega_2 \times \Z$}{omega\_2 x Z}}\label{sec:negch}
+
+In this section we assume $\cont \ge \aleph_2$. We present a self-contained construction of the closed core of the walk space on $\omega_2 \times \Z$ due to Carvalho and Rodrigues~\cite[\S6]{CarvalhoRodrigues2026} (using least-code step choices in place of a $C$-sequence of clubs avoiding points of cofinality $\omega_1$), and extract a continuum-sized family of clopen separators.
+
+\subsection{Minimal-walk step counts on \texorpdfstring{$\omega_2$}{omega\_2}}
+
+Let $E = \{\delta < \omega_2 : \cf(\delta) = \omega_1\}$. Every $\delta \in E$ strictly bounds every countable subset of $\delta$, whereas every $\beta \in \omega_2 \setminus E$ admits a countable cofinal subset of $\beta$. Moreover, $E$ is stationary in $\omega_2$: if $C \subseteq \omega_2$ is closed and unbounded with increasing enumeration $(c_\alpha)_{\alpha < \omega_2}$, then $c_{\omega_1} \in C \cap E$. By Fodor's pressing-down lemma, every regressive function $h : E \to \omega_2$ (satisfying $h(\delta) < \delta$ for all $\delta \in E$) is constant on an unbounded subset of $E$.
+
+For each $\eta < \omega_2$, since $|\eta| \le \aleph_1$, fix an injection $\code_\eta : \eta \hookrightarrow \omega_1$. For $\xi < \eta < \omega_2$, define $\nxt(\xi, \eta)$ to be the unique ordinal $y \in [\xi, \eta)$ minimizing $\code_\eta(y)$; thus $\xi \le \nxt(\xi, \eta) < \eta$.
+
+\begin{lemma}[Left-stability of $\nxt$]\label{lem:nxt-stable}
+For every $\delta \in E$ and $\eta < \omega_2$ with $\delta < \eta$, there exists $\gamma < \delta$ such that $\nxt(\xi, \eta) = \nxt(\delta, \eta)$ for all $\xi \in (\gamma, \delta]$.
+\end{lemma}
+
+\begin{proof}
+Let $y_0 = \nxt(\delta, \eta) \in [\delta, \eta)$, and set $S = \{y < \eta : \code_\eta(y) < \code_\eta(y_0)\}$. Because $\code_\eta$ is injective and initial segments of $\omega_1$ are countable, $S$ is countable. By minimality of $\code_\eta(y_0)$ on $[\delta, \eta)$, we have $S \subseteq \delta$. Since $\delta \in E$, choose $\gamma < \delta$ with $S \subseteq \gamma$. Then for every $\xi \in (\gamma, \delta]$, we have $y_0 \in [\xi, \eta)$ and no $y \in [\xi, \eta)$ lies in $S$, so $\code_\eta(y_0) \le \code_\eta(y)$ for all $y \in [\xi, \eta)$; hence $\nxt(\xi, \eta) = y_0$.
+\end{proof}
+
+Define the number-of-steps function $\rho_2 : \omega_2 \times \omega_2 \to \N$ by well-founded recursion on the second argument:
+\[
+  \rho_2(\xi, \eta) \;=\;
+  \begin{cases}
+    1 + \rho_2\bigl(\xi, \nxt(\xi, \eta)\bigr) & \text{if } \xi < \eta, \\
+    0 & \text{if } \eta \le \xi.
+  \end{cases}
+\]
+Note that $\rho_2(\xi, \eta) \ge 1$ whenever $\xi < \eta$, and $\rho_2(\xi, \xi) = 0$.
+
+\begin{lemma}[Additivity of $\rho_2$ near $E$]\label{lem:rho2-add}
+For every $\delta \in E$ and $\eta < \omega_2$ with $\delta \le \eta$, there exists $\gamma < \delta$ such that
+\[
+  \rho_2(\xi, \eta) \;=\; \rho_2(\delta, \eta) + \rho_2(\xi, \delta)
+\]
+for all $\xi \in (\gamma, \delta]$.
+\end{lemma}
+
+\begin{proof}
+We proceed by well-founded induction on $\eta \ge \delta$. If $\eta = \delta$, any $\gamma < \delta$ works since $\rho_2(\delta, \delta) = 0$. If $\delta < \eta$, \cref{lem:nxt-stable} gives $\gamma_1 < \delta$ such that $\nxt(\xi, \eta) = \nxt(\delta, \eta)$ for all $\xi \in (\gamma_1, \delta]$. Since $\delta \le \nxt(\delta, \eta) < \eta$, the induction hypothesis gives $\gamma_0 < \delta$ such that $\rho_2(\xi, \nxt(\delta, \eta)) = \rho_2(\delta, \nxt(\delta, \eta)) + \rho_2(\xi, \delta)$ for all $\xi \in (\gamma_0, \delta]$. Setting $\gamma = \max(\gamma_0, \gamma_1) < \delta$, for every $\xi \in (\gamma, \delta)$ we have
+\begin{align*}
+  \rho_2(\xi, \eta)
+  &\;=\; 1 + \rho_2\bigl(\xi, \nxt(\xi, \eta)\bigr)
+   \;=\; 1 + \rho_2\bigl(\xi, \nxt(\delta, \eta)\bigr) \\
+  &\;=\; 1 + \rho_2\bigl(\delta, \nxt(\delta, \eta)\bigr) + \rho_2(\xi, \delta)
+   \;=\; \rho_2(\delta, \eta) + \rho_2(\xi, \delta),
+\end{align*}
+while for $\xi = \delta$ the equality is trivial.
+\end{proof}
+
+\subsection{The walk topology on \texorpdfstring{$\omega_2 \times \Z$}{omega\_2 x Z}}
+
+\begin{construction}[The walk space $W$]\label{const:walk}
+Let $W = \omega_2 \times \Z$. Declare a subset $U \subseteq W$ to be \emph{open} if for every $(\delta, j) \in U$ with $\delta \in E$, there exists $\gamma < \delta$ such that $(\xi, j + \rho_2(\xi, \delta)) \in U$ for all $\xi \in (\gamma, \delta)$. For $\delta < \omega_2$, $j \in \Z$, and $\gamma < \delta$, define
+\[
+  G(\delta, j, \gamma) \;=\; \{(\delta, j)\} \;\cup\; \bigl\{(\xi, j + \rho_2(\xi, \delta)) : \gamma < \xi < \delta\bigr\}.
+\]
+For $\beta < \omega_2$, write $L_\beta = \{(\xi, j) \in W : \xi \le \beta\}$.
+\end{construction}
+
+\begin{lemma}\label{lem:walk-basic}
+In the space $W$ of \cref{const:walk}:
+\begin{enumerate}[label=(\arabic*)]
+  \item The declared open sets form a $T_1$ topology on $W$, and every point $(\beta, j)$ with $\beta \notin E$ is isolated.
+  \item For all $\delta < \omega_2$, $j \in \Z$, and $\gamma < \delta$, the set $G(\delta, j, \gamma)$ is clopen in $W$.
+  \item Every countable union of clopen subsets of $W$ is clopen in $W$.
+  \item For every $\beta < \omega_2$, the initial piece $L_\beta$ is Lindel\"of.
+  \item For every $n \in \Z$, the set $\{(\xi, j) \in W : j < n\}$ is closed in $W$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Closure under finite intersections (taking $\max(\gamma_1, \gamma_2)$) and arbitrary unions is immediate, as is openness of $\{(\beta, j)\}$ when $\beta \notin E$. For $T_1$, fix $(\alpha, k) \in W$ and consider $(\delta, j) \neq (\alpha, k)$ with $\delta \in E$. If $\alpha < \delta$, then taking $\gamma = \alpha$ avoids $(\alpha, k)$; if $\delta \le \alpha$, then any $\gamma < \delta$ avoids $(\alpha, k)$ since $\xi < \delta \le \alpha$.
+
+(2) \emph{Openness of $G(\delta, j, \gamma)$:} At $(\delta, j)$, $\gamma$ itself witnesses openness. At $(\xi', j + \rho_2(\xi', \delta))$ with $\gamma < \xi' < \delta$ and $\xi' \in E$, \cref{lem:rho2-add} gives $\theta < \xi'$ such that $\rho_2(\xi, \delta) = \rho_2(\xi', \delta) + \rho_2(\xi, \xi')$ for all $\xi \in (\theta, \xi']$; then for $\max(\gamma, \theta) < \xi < \xi'$, we have $\gamma < \xi < \delta$ and $(j + \rho_2(\xi', \delta)) + \rho_2(\xi, \xi') = j + \rho_2(\xi, \delta)$, so $(\xi, j + \rho_2(\xi', \delta) + \rho_2(\xi, \xi')) \in G(\delta, j, \gamma)$.
+
+\emph{Closedness of $G(\delta, j, \gamma)$:} Let $p = (\alpha, k) \in W \setminus G(\delta, j, \gamma)$ with $\alpha \in E$. If $\alpha > \delta$, take $\gamma' = \delta$: every $\xi \in (\delta, \alpha)$ exceeds $\delta$, so $(\xi, k + \rho_2(\xi, \alpha)) \notin G(\delta, j, \gamma)$. If $\alpha \le \gamma$, take any $\gamma' < \alpha$: every $\xi < \alpha \le \gamma$ fails $\gamma < \xi$. If $\gamma < \alpha \le \delta$, \cref{lem:rho2-add} gives $\theta < \alpha$ such that $\rho_2(\xi, \delta) = \rho_2(\alpha, \delta) + \rho_2(\xi, \alpha)$ for all $\xi \in (\theta, \alpha]$. Set $\gamma' = \max(\gamma, \theta) < \alpha$. If some $\xi \in (\gamma', \alpha)$ satisfied $(\xi, k + \rho_2(\xi, \alpha)) \in G(\delta, j, \gamma)$, then since $\xi < \alpha \le \delta$ we would have $k + \rho_2(\xi, \alpha) = j + \rho_2(\xi, \delta) = j + \rho_2(\alpha, \delta) + \rho_2(\xi, \alpha)$, whence $k = j + \rho_2(\alpha, \delta)$; this forces $p = (\alpha, k) \in G(\delta, j, \gamma)$ (both when $\alpha < \delta$ and when $\alpha = \delta$, since $\rho_2(\delta, \delta) = 0$), contradicting $p \notin G(\delta, j, \gamma)$.
+
+(3) Let $(U_n)_{n \in \N}$ be clopen subsets of $W$; their union $U = \bigcup_{n \in \N} U_n$ is open. To check closedness, let $(\delta, j) \notin U$ with $\delta \in E$. Since each $W \setminus U_n$ is open, choose $\gamma_n < \delta$ such that $(\xi, j + \rho_2(\xi, \delta)) \notin U_n$ for all $\xi \in (\gamma_n, \delta)$. Since $\delta \in E$, there exists $\gamma < \delta$ with $\gamma_n < \gamma$ for all $n \in \N$; then $(\xi, j + \rho_2(\xi, \delta)) \notin U$ for all $\xi \in (\gamma, \delta)$.
+
+(4) We prove that $L_\beta$ is Lindel\"of by transfinite induction on $\beta < \omega_2$. If $\beta \notin E$, choose a countable cofinal subset $S \subseteq \beta$. Then $L_\beta = (\{\beta\} \times \Z) \cup \bigcup_{s \in S} L_s$ is a countable union of Lindel\"of subspaces (by the induction hypothesis), hence Lindel\"of. If $\beta \in E$, let $\mathcal{U}$ be an open cover of $L_\beta$. For each $j \in \Z$, pick $U_j \in \mathcal{U}$ containing $(\beta, j)$ and $\gamma_j < \beta$ such that $(\xi, j + \rho_2(\xi, \beta)) \in U_j$ for all $\xi \in (\gamma_j, \beta)$. Since $\beta \in E$, choose $\gamma < \beta$ strictly above every $\gamma_j$ ($j \in \Z$). By the induction hypothesis, $L_\gamma$ is covered by a countable subfamily $\mathcal{U}_0 \subseteq \mathcal{U}$. For every $(\xi, k) \in L_\beta$ with $\gamma < \xi < \beta$, putting $j = k - \rho_2(\xi, \beta)$ gives $\gamma_j < \gamma < \xi < \beta$ and hence $(\xi, k) = (\xi, j + \rho_2(\xi, \beta)) \in U_j$. Thus $\mathcal{U}_0 \cup \{U_j : j \in \Z\}$ is a countable subcover of $L_\beta$.
+
+(5) The complement $\{(\xi, j) \in W : j \ge n\}$ is open: if $(\delta, j)$ has $j \ge n$ and $\delta \in E$, then for any $\gamma < \delta$ and $\xi \in (\gamma, \delta)$ we have $j + \rho_2(\xi, \delta) \ge j \ge n$.
+\end{proof}
+
+\subsection{Big closed sets and the core}
+
+Call a subset $A \subseteq W$ \emph{big} if $\{\xi < \omega_2 : \exists j \in \Z,\; (\xi, j) \in A\}$ is unbounded in $\omega_2$. Equivalently, $A$ is not big if and only if $A \subseteq L_\beta$ for some $\beta < \omega_2$.
+
+\begin{lemma}[Absorption]\label{lem:absorption}
+For every countable family $(F_i)_{i \in I}$ of closed subsets of $W$, there exist $\gamma < \omega_2$ and an unbounded subset $E' \subseteq E$ such that for all $i \in I$, all $\eta \in E'$, all $\xi \in [\gamma, \eta)$, and all $j \in \Z$,
+\[
+  (\xi, j) \in F_i \implies \bigl(\eta, j - \rho_2(\xi, \eta)\bigr) \in F_i.
+\]
+\end{lemma}
+
+\begin{proof}
+For each $\eta \in E$, $i \in I$, and $k \in \Z$, pick $c(\eta, i, k) < \eta$ such that whenever $(\eta, k) \notin F_i$, we have $(\xi, k + \rho_2(\xi, \eta)) \notin F_i$ for all $\xi \in (c(\eta, i, k), \eta)$ (using openness of $W \setminus F_i$ when $(\eta, k) \notin F_i$, and any ordinal below $\eta$ otherwise). Since $I \times \Z$ is countable and $\eta \in E$, there exists $b(\eta) < \eta$ strictly above $c(\eta, i, k)$ for all $(i, k) \in I \times \Z$. By Fodor's pressing-down lemma on $E$, there exist $\gamma < \omega_2$ and an unbounded set $E' \subseteq E$ on which $b(\eta) = \gamma$. Now suppose $\eta \in E'$, $\gamma \le \xi < \eta$, and $(\xi, j) \in F_i$. Set $k = j - \rho_2(\xi, \eta)$. Then $c(\eta, i, k) < b(\eta) = \gamma \le \xi < \eta$ and $(\xi, k + \rho_2(\xi, \eta)) = (\xi, j) \in F_i$, which forces $(\eta, k) \in F_i$.
+\end{proof}
+
+\begin{lemma}[Pigeonhole triple]\label{lem:triple}
+For every unbounded subset $E' \subseteq E$, there exists $d \in \N$ (with $d \ge 1$) such that for every $\theta < \omega_2$, there exist $\alpha, \beta, \gamma \in E'$ with $\theta < \alpha < \beta < \gamma$, $\rho_2(\alpha, \beta) = \rho_2(\alpha, \gamma)$, and $\rho_2(\beta, \gamma) = d$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that for each $d \in \N$ there exists $\theta_d < \omega_2$ admitting no such triple above $\theta_d$. Since $\omega_2$ is regular and uncountable, pick $\theta^* < \omega_2$ strictly above every $\theta_d$ ($d \in \N$), and pick $\alpha \in E'$ with $\alpha > \theta^*$. The set $S = E' \cap (\alpha, \omega_2)$ is unbounded in $\omega_2$ and hence uncountable, so the map $y \mapsto \rho_2(\alpha, y) \in \N$ cannot be injective on $S$. Thus there exist $\beta, \gamma \in S$ with $\beta < \gamma$ and $\rho_2(\alpha, \beta) = \rho_2(\alpha, \gamma)$. Setting $d = \rho_2(\beta, \gamma)$ yields a triple $(\alpha, \beta, \gamma)$ above $\theta_d$, a contradiction. Finally, $d = \rho_2(\beta, \gamma) \ge 1$ since $\beta < \gamma$.
+\end{proof}
+
+\begin{lemma}[Existence of a core]\label{lem:core}
+There is a finite upper bound on the size of families of pairwise disjoint big closed subsets of $W$. Consequently, there exists a big closed set $Y \subseteq W$ containing no two disjoint big closed subsets.
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that for every $n \in \N$ there exists a family $(F_{n, u})_{u < n}$ of $n$ pairwise disjoint big closed subsets of $W$. Apply \cref{lem:absorption} to the countable collection $\{F_{n, u} : n \in \N,\; u < n\}$ to obtain $\gamma < \omega_2$ and an unbounded $E' \subseteq E$, and apply \cref{lem:triple} to $E'$ to obtain $d \ge 1$. Write $F_u = F_{d+1, u}$ for $u \in \{0, \dots, d\}$.
+
+We first show by induction on $m \in \N$ that for all distinct $u, v \in \{0, \dots, d\}$, all $\eta \in E'$ with $\gamma \le \eta$, and all $h, k \in \Z$, it is impossible that $(\eta, h) \in F_u$, $(\eta, k) \in F_v$, and $h - k = m d$:
+\begin{itemize}
+  \item For $m = 0$, $h = k$ gives $(\eta, h) \in F_u \cap F_v$, contradicting disjointness.
+  \item For $m + 1$, \cref{lem:triple} yields $\alpha < \beta < \gamma'$ in $E'$ with $\eta < \alpha$, $\rho_2(\alpha, \beta) = \rho_2(\alpha, \gamma')$, and $\rho_2(\beta, \gamma') = d$. Applying \cref{lem:absorption} along $\eta \to \alpha \to \beta \to \gamma'$ to $(\eta, h) \in F_u$ yields $(\gamma', h') \in F_u$ where
+  \[
+    h' \;=\; h - \rho_2(\eta, \alpha) - \rho_2(\alpha, \beta) - d,
+  \]
+  while applying \cref{lem:absorption} along $\eta \to \alpha \to \gamma'$ to $(\eta, k) \in F_v$ yields $(\gamma', k') \in F_v$ where
+  \[
+    k' \;=\; k - \rho_2(\eta, \alpha) - \rho_2(\alpha, \gamma').
+  \]
+  Since $\rho_2(\alpha, \beta) = \rho_2(\alpha, \gamma')$, we have $h' - k' = (h - k) - d = m d$, contradicting the induction hypothesis at $\gamma' \in E'$.
+\end{itemize}
+
+Now for each $u \in \{0, \dots, d\}$, since $F_u$ is big, pick $(\xi_u, j_u) \in F_u$ with $\gamma < \xi_u$. Choose $\eta_0 \in E'$ strictly above all $\xi_u$ ($0 \le u \le d$). By \cref{lem:absorption}, $(\eta_0, x_u) \in F_u$ where $x_u = j_u - \rho_2(\xi_u, \eta_0)$. By the pigeonhole principle modulo $d$, there exist distinct $u, v \in \{0, \dots, d\}$ with $x_u \equiv x_v \pmod d$. Swapping $u$ and $v$ if necessary so that $x_u \ge x_v$, we obtain $x_u - x_v = m d$ for some $m \in \N$, contradicting the claim above.
+
+Thus the set of $m \in \N$ for which no $m$ pairwise disjoint big closed subsets of $W$ exist is nonempty; let $m$ be its least element. Since $W$ itself is a big closed set, $m \ge 2$. Write $m = n + 1$ with $n \ge 1$, and fix pairwise disjoint big closed sets $F_0, \dots, F_{n-1}$. Then $Y = F_0$ is a big closed set with no two disjoint big closed subsets $H, K \subseteq Y$: otherwise $H, K, F_1, \dots, F_{n-1}$ would form $n + 1 = m$ pairwise disjoint big closed subsets of $W$.
+\end{proof}
+
+Fix a core $Y \subseteq W$ from \cref{lem:core}, equipped with the subspace topology from $W$.
+
+\begin{lemma}\label{lem:core-props}
+The core $Y$ satisfies:
+\begin{enumerate}[label=(\arabic*)]
+  \item For every $n \in \Z$, the set $Y \cap \{(\xi, j) \in W : j < n\}$ is big.
+  \item $Y$ is $T_1$ and not countably paracompact.
+  \item Let $\mathcal{B}$ be the collection consisting of $\emptyset$, all singletons $\{p\}$ ($p \in W$), and all sets $G(\delta, j, \gamma)$ ($\delta < \omega_2$, $j \in \Z$, $\gamma < \delta$). For every pair of disjoint closed subsets $A, B \subseteq Y$, there exists a sequence $(V_n)_{n \in \N}$ in $\mathcal{B}$ such that $U = Y \cap \bigcup_{n \in \N} V_n$ is clopen in $Y$ and separates $A$ and $B$ (either $A \subseteq U$ and $U \cap B = \emptyset$, or $B \subseteq U$ and $U \cap A = \emptyset$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Apply \cref{lem:absorption} to the single closed set $Y$ to obtain $\gamma < \omega_2$ and an unbounded $E' \subseteq E$, and pick $p_0 = (\xi_0, j_0) \in Y$ with $\gamma < \xi_0$. Note that whenever $(\xi, j) \in Y$ with $\gamma \le \xi$ and $\theta < \omega_2$, choosing $\eta \in E'$ with $\eta > \max(\xi, \theta)$ gives $(\eta, j - \rho_2(\xi, \eta)) \in Y$ with $\eta > \theta$, $\eta \ge \gamma$, and $j - \rho_2(\xi, \eta) \le j - 1$ (since $\rho_2(\xi, \eta) \ge 1$). By induction on $r \in \N$, for every $r \in \N$ and every $\theta < \omega_2$ there exists $(\eta, j) \in Y$ with $\eta > \theta$, $\eta \ge \gamma$, and $j \le j_0 - r$. Taking $r = \max(0, j_0 - n + 1)$ yields $(\eta, j) \in Y$ with $\eta > \theta$ and $j < n$.
+
+(2) $Y$ inherits $T_1$ from $W$. For each $n \in \N$, set $F_n = \{(\xi, j) \in Y : j < -n\}$. By \cref{lem:walk-basic}(5), $(F_n)_{n \in \N}$ is a decreasing sequence of closed subsets of $Y$ with $\bigcap_{n \in \N} F_n = \emptyset$, and each $F_n$ is big by (1). Suppose $Y$ were countably paracompact (hence countably metacompact). Then there would exist open subsets $U_n \supseteq F_n$ of $Y$ with $\bigcap_{n \in \N} U_n = \emptyset$. For each $n$, $Y \setminus U_n$ is closed in $Y$ (hence closed in $W$, as $Y$ is closed in $W$) and disjoint from the big closed set $F_n$; by the core property, $Y \setminus U_n$ is not big, so $Y \setminus U_n \subseteq L_{\beta_n}$ for some $\beta_n < \omega_2$. Choosing $b < \omega_2$ strictly above all $\beta_n$ ($n \in \N$), we have $Y = \bigcup_{n \in \N} (Y \setminus U_n) \subseteq L_b$, contradicting that $Y$ is big.
+
+(3) Since $Y$ is closed in $W$, $A$ and $B$ are disjoint closed subsets of $W$ contained in $Y$. By the core property, at least one of $A, B$ is not big; without loss of generality, $A$ is not big, so $A \subseteq L_\beta$ for some $\beta < \omega_2$. By \cref{lem:walk-basic}(4), $L_\beta$ is Lindel\"of, and hence its closed subset $A$ is Lindel\"of. For each $p = (\delta, j) \in A$, we have $p \notin B$: if $\delta \in E$, openness of $W \setminus B$ yields $\gamma_p < \delta$ such that $V_p = G(\delta, j, \gamma_p) \in \mathcal{B}$ is disjoint from $B$; if $\delta \notin E$, set $V_p = \{p\} \in \mathcal{B}$. In both cases $V_p$ is clopen in $W$ by \cref{lem:walk-basic}(1)--(2), contains $p$, and is disjoint from $B$. Since $A$ is Lindel\"of, countably many of these sets $V_{p_0}, V_{p_1}, \dots$ cover $A$ (if $A = \emptyset$, take $V_n = \emptyset \in \mathcal{B}$ for all $n$). By \cref{lem:walk-basic}(3), $\bigcup_{n \in \N} V_{p_n}$ is clopen in $W$, covers $A$, and is disjoint from $B$; intersecting with $Y$ yields the required clopen separator $U$.
+\end{proof}
+
+\begin{corollary}\label{cor:negch}
+Assuming $\cont \ge \aleph_2$, there exists a separable Dowker space.
+\end{corollary}
+
+\begin{proof}
+The family $\mathcal{B}$ of \cref{lem:core-props}(3) has cardinality at most $1 + |W| + |W \times \omega_2| = \aleph_2 \le \cont$. Hence the set $I = \mathcal{B}^\N$ of all sequences in $\mathcal{B}$ has cardinality at most $\cont^{\aleph_0} = \cont$. Assigning $U_{(V_n)} = Y \cap \bigcup_{n \in \N} V_n$ for each $(V_n)_{n \in \N} \in I$, \cref{lem:core-props}(2)--(3) shows that $Y$ and $(U_i)_{i \in I}$ satisfy the hypotheses of \cref{thm:of-separators}, yielding a separable Dowker space.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+In $\ZFC$, since $\aleph_1 \le \cont$, either $\cont = \aleph_1$ or $\cont \ge \aleph_2$. In the first case a separable Dowker space exists by \cref{cor:ch}; in the second case one exists by \cref{cor:negch}.
+\end{proof}
+
+\begin{remark}
+The space $X^*$ produced by \cref{thm:of-separators} contains a countable dense set of isolated points and has cardinality $\aleph_1$ when $\cont = \aleph_1$ and $\aleph_2$ when $\cont \ge \aleph_2$. It is neither first-countable nor hereditarily separable (since its closed subspace $X$ is neither first-countable nor separable). Whether $\ZFC$ proves the existence of a first-countable, locally compact, or hereditarily separable Dowker space remains open~\cite{Szeptycki2007}.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Balogh1996}
+Z.\ T.\ Balogh, \emph{A small Dowker space in $\ZFC$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{124} (1996), no.~8, 2555--2560.
+
+\bibitem{CarvalhoRodrigues2026}
+R.\ R.\ Carvalho and V.\ de O.\ Rodrigues, \emph{A Dowker $P$-space of cardinality $\aleph_2$ in $\ZFC$}, preprint, arXiv:2612.09821v1 (6 December 2026).
+
+\bibitem{Dowker1951}
+C.\ H.\ Dowker, \emph{On countably paracompact spaces}, Canad.\ J.\ Math.\ \textbf{3} (1951), 219--224.
+
+\bibitem{JKR1976}
+I.\ Juh\'asz, K.\ Kunen, and M.\ E.\ Rudin, \emph{Two more hereditarily separable non-Lindel\"of spaces}, Canad.\ J.\ Math.\ \textbf{28} (1976), no.~5, 998--1005.
+
+\bibitem{Rudin1971}
+M.\ E.\ Rudin, \emph{A normal space $X$ for which $X \times I$ is not normal}, Fund.\ Math.\ \textbf{73} (1971), no.~2, 179--186.
+
+\bibitem{Szeptycki2007}
+P.\ J.\ Szeptycki, \emph{Small Dowker spaces}, in: E.\ Pearl (ed.), \emph{Open Problems in Topology~II}, Elsevier, Amsterdam, 2007, pp.~233--239.
+
+\bibitem{Todorcevic2007}
+S.\ Todor\v{c}evi\'c, \emph{Walks on Ordinals and Their Characteristics}, Progress in Mathematics, vol.~263, Birkh\"auser, Basel, 2007.
+
+\bibitem{Watson1990}
+S.\ Watson, \emph{Problems I wish I could solve}, in: J.\ van Mill and G.\ M.\ Reed (eds.), \emph{Open Problems in Topology}, North-Holland, Amsterdam, 1990, pp.~37--76.
+\end{thebibliography}
+
+\end{document}

@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.Separation.Bundle05
-public import TopologyByExample.Theorems.General.Bundle22
+public import TopologyByExample.Theorems.CompactPerfectlyNormalSeparable
+public import TopologyByExample.Theorems.LeafBundle031
+public import TopologyByExample.Theorems.ConvergentFreeSequence
+public import TopologyByExample.Theorems.HereditarySeparability
 
 /-!
 # Hereditary separability of perfectly normal σ-compact spaces under Martin's axiom

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Connectedness
-public import Mathlib.Topology.Homeomorph.Lemmas
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Biconnected spaces and dispersion points

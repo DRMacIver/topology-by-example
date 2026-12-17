@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CantorCofiniteArcs
-  module: TopologyByExample.Spaces.Polish.Bundle01
+  module: TopologyByExample.Spaces.LeafBundle020
 forms:
   subject: 'the Cantor set with cofinite arcs across dyadic gaps'
 ---
@@ -25,4 +25,4 @@ These conditions are preserved by arbitrary unions and finite intersections and 
 
 ## Description
 
-The identity map $I \to X$ is a continuous bijection, so $X$ is [compact](compact.md) and [arc connected](arc-connected.md), hence [path connected](../../theorems/arc-connected-implies-path-connected.md) and [connected](../../theorems/path-connected-implies-connected.md). It has a [compact open basis](compact-open-basis.md), is [locally arc connected](locally-arc-connected.md) (hence [locally path connected](../../theorems/locally-arc-connected-implies-locally-path-connected.md)), is [T₀](t0.md) and [not T₁](t1.md), and is of [second category](second-category.md). The Cantor function $f$ remains continuous on $X$ because it is constant on each gap, and pulling back oscillating functions along $f$ shows that $X$ is [not an F-space](f-space.md), hence [not an F-space in the zero-set sense](../../theorems/zero-set-f-space-implies-f-space.md) and [not basically disconnected](../../theorems/basically-disconnected-implies-zero-set-f-space.md).
+The identity map $I \to X$ is a continuous bijection, so $X$ is [compact](compact.md) and [injectively path connected](injectively-path-connected.md), hence [path connected](../../theorems/injectively-path-connected-implies-path-connected.md) and [connected](../../theorems/path-connected-implies-connected.md). It has a [compact open basis](compact-open-basis.md), is [locally injectively path connected](locally-injectively-path-connected.md) (hence [locally path connected](../../theorems/locally-injectively-path-connected-implies-locally-path-connected.md)), is [T₀](t0.md) and [not T₁](t1.md), and is of [second category](second-category.md). The Cantor function $f$ remains continuous on $X$ because it is constant on each gap, and pulling back oscillating functions along $f$ shows that $X$ is [not an F-space](f-space.md), hence [not an F-space in the zero-set sense](../../theorems/zero-set-f-space-implies-f-space.md) and [not basically disconnected](../../theorems/basically-disconnected-implies-zero-set-f-space.md).

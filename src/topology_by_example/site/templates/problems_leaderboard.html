@@ -12,7 +12,7 @@
 </nav>
 
 <h1>Open problems leaderboard</h1>
-<p class="lede">Every award below corresponds to a result mechanically verified by the Lean 4 kernel with zero <code>sorry</code> and no unproven axioms, aggregated from per-problem files in <code>data/open-problems/solutions/</code>, together with the bonus events in <code>data/open-problems/bonuses/</code>.</p>
+<p class="lede">Every award below corresponds to a proof or refutation of the formal Lean 4 statement as written, checked mechanically by the Lean 4 kernel with zero <code>sorry</code> and no unproven axioms, aggregated from per-problem files in <code>data/open-problems/solutions/</code> together with the bonus events in <code>data/open-problems/bonuses/</code>. Totals combine both literature-sourced problems and project-generated classification-frontier conjectures, as well as formalisations of known published results; see the {% if site.journal_papers %}<a href="{{ root }}journal/index.html">Journal</a>{% else %}Journal{% endif %} for standalone human-readable proofs of flagship results and <a href="{{ root }}about.html#authorship">verification boundaries</a> for what kernel checking does and does not establish.</p>
 {% set half = cat.half_solved_entries() %}
 
 <ul class="op-metrics" aria-label="Leaderboard summary">

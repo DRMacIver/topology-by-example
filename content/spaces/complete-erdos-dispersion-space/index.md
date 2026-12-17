@@ -7,7 +7,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.CompleteErdosInfinity
-  module: TopologyByExample.Spaces.Polish.Bundle03
+  module: TopologyByExample.Spaces.CompleteErdosInfinityProperties
 forms:
   subject: the complete Erdős dispersion space
 ---

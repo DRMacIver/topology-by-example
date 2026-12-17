@@ -12,7 +12,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.DisjointCubes
-  module: TopologyByExample.Spaces.General.Bundle13
+  module: TopologyByExample.Spaces.DisjointCubes
 forms:
   subject: the disjoint union of finite cubes
 ---

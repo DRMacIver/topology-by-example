@@ -7,8 +7,12 @@ module
 
 public import TopologyByExample.Operators.CompactChain
 public import TopologyByExample.Operators.PathlessCircleCone
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle05
-public import TopologyByExample.Theorems.CompactHausdorff.Bundle05
+public import TopologyByExample.Spaces.CompactHausdorffBatch9LuzinCompactS
+public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
+public import TopologyByExample.Theorems.BetaPairs
+public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
+public import TopologyByExample.Theorems.LeafBundle004
+public import TopologyByExample.Theorems.LeafBundle033
 public import TopologyByExample.Spaces.SlalomCompactum
 
 /-!

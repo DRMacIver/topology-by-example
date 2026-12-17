@@ -7,12 +7,12 @@ module
 
 public import Mathlib.Tactic.Group
 public import TopologyByExample.OpenProblems.RecentProgress3Part1
-public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralPart04
+public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer012
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0322
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1
 public import TopologyByExample.OpenProblems.Resolved.RecentProgress3Part1Part02
-public import TopologyByExample.Theorems.Consolidated.GeneralPart07
-public import TopologyByExample.Theorems.Consolidated.GeneralPart11
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer036
+public import TopologyByExample.Theorems.Consolidated.GeneralLayer027
 public import TopologyByExample.Theorems.Consolidated.TbeOp0322
 public import TopologyByExample.Theorems.Consolidated.TbeOp2656
 
@@ -321,7 +321,7 @@ variable {G : Type} [Group G]
 theorem length_pow {f : G → ℝ} (h1 : f 1 = 0) (hm : ∀ x y, f (x * y) ≤ f x + f y)
     (x : G) (n : ℕ) : f (x ^ n) ≤ n * f x := by
   induction n with
-  | zero => simp [h1]
+  | zero => simp only [pow_zero, h1, CharP.cast_eq_zero, zero_mul, Std.le_refl]
   | succ n ih =>
     rw [pow_succ]
     apply (hm _ _).trans
@@ -404,7 +404,8 @@ private theorem len_conj [T2Space G] (hu : U ∈ 𝓝 1) (h : Small U)
   refine ⟨2 / r, by positivity, fun g hg x ↦ ?_⟩
   by_cases hx : x = 1
   · subst x
-    simp [len, wordNorm_one (nonneg (mem_of_mem_nhds hu))]
+    simp only [len, mul_one, mul_inv_cancel, wordNorm_one (nonneg (mem_of_mem_nhds hu)), mul_zero,
+        Std.le_refl]
   have hx' := len_pos h x hx
   let n := ⌊(r / 2) / len U x⌋₊
   have hun : (n : ℝ) * len U x ≤ r / 2 :=
@@ -555,7 +556,7 @@ private theorem tests_from_vector [MeasurableSpace G] [BorelSpace G]
         translation μ w⁻¹ (translation μ (w * g⁻¹ * w⁻¹) v - v) := by
       unfold η
       rw [map_sub, ← mul_apply_eq_comp, ← map_mul, ← mul_apply_eq_comp, ← map_mul]
-      simp [mul_assoc]
+      simp only [map_mul, mul_apply_eq_comp, mul_assoc, inv_mul_cancel_left]
     rw [heq, translation_norm]
     exact (hb _).trans (mul_le_mul_of_nonneg_left (by simpa [L.inv] using hd w hw g⁻¹) hB.le)
   refine ⟨f, ?_, ?_, ?_⟩
@@ -594,7 +595,8 @@ theorem hasTests [T2Space G] [LocallyCompactSpace G] (L : EscapeLength G) :
   have hn : U ∈ 𝓝 (1 : G) :=
     inter_mem (mem_interior_iff_mem_nhds.mp h1)
       (inv_mem_nhds_one _ (mem_interior_iff_mem_nhds.mp h1))
-  have hs : U⁻¹ = U := by ext; simp [U, and_comm]
+  have hs : U⁻¹ = U := by ext; simp only [inter_inv, inv_inv, mem_inter_iff, Set.mem_inv, and_comm,
+      U]
   have hsub : U ^ 4 ⊆ W := by
     have h : U ⊆ S := inter_subset_left.trans (hKV.trans hVS)
     rw [pow_succ, pow_succ, sq]
@@ -677,7 +679,7 @@ private theorem small_powers {C c δ : ℝ} (hc : 0 < c) (hδ : 0 < δ)
   have h0 : f 0 = ⟪v, w⟫ := by simp [f]
   have h1 : f 1 - f 0 = ⟪translation μ g v - v, w⟫ := by
     rw [inner_sub_left, h0]
-    simp [f]
+    simp only [map_pow, pow_one, f]
   have he : ‖f n - f 0‖ ≤ C * δ := by
     rw [h0, show f n = _ from translation_inner μ (g ^ n) v w, ← inner_sub_right]
     exact (norm_inner_le_norm _ _).trans
@@ -1002,7 +1004,7 @@ def cnt (f g : ℕ → ℕ) (B : ℕ) : ℕ :=
   ((Finset.range B).filter (IsUp f g)).card
 
 theorem cnt_zero (f g : ℕ → ℕ) : cnt f g 0 = 0 := by
-  simp [cnt]
+  simp only [cnt, Finset.range_zero, Finset.filter_empty, Finset.card_empty]
 
 theorem cnt_succ (f g : ℕ → ℕ) (B : ℕ) :
     cnt f g (B + 1) = cnt f g B + if IsUp f g B then 1 else 0 := by
@@ -1010,7 +1012,7 @@ theorem cnt_succ (f g : ℕ → ℕ) (B : ℕ) :
   rw [Finset.range_add_one, Finset.filter_insert]
   split_ifs with h
   · rw [Finset.card_insert_of_notMem (by simp)]
-  · simp
+  · simp only [add_zero]
 
 theorem cnt_succ_of_isUp {f g : ℕ → ℕ} {B : ℕ} (h : IsUp f g B) :
     cnt f g (B + 1) = cnt f g B + 1 := by
@@ -1089,7 +1091,8 @@ theorem exists_isTodChain (F₀ : OmegaOne → ℕ → ℕ)
     rw [hF, hF, Finset.sum_range_succ]
   have hc : ∀ α m, c α m < F α m := fun α m ↦ by
     cases m with
-    | zero => simp [hF]
+    | zero => simp only [hF, zero_add, Finset.range_one, Finset.sum_singleton,
+        lt_add_iff_pos_right, Order.lt_one_iff]
     | succ m => rw [hsucc]; omega
   have hmono : ∀ α, StrictMono (F α) := fun α ↦
     strictMono_nat_of_lt_succ fun m ↦ by rw [hsucc]; omega
@@ -1193,14 +1196,14 @@ theorem length_extend (τ : Fin n → List ℕ) (j i : Fin n) (v : ℕ) :
   unfold extend
   split_ifs with h
   · subst h; simp
-  · simp [Function.update_of_ne h]
+  · simp only [Function.update_of_ne h]
 
 /-- Each sequence of `τ` is a prefix of the corresponding sequence of `extend τ j v`. -/
 theorem prefix_extend (τ : Fin n → List ℕ) (j i : Fin n) (v : ℕ) : τ i <+: extend τ j v i := by
   unfold extend
   by_cases h : i = j
-  · subst h; simp
-  · simp [Function.update_of_ne h]
+  · subst h; simp only [Function.update_self, List.prefix_append]
+  · simp only [Function.update_of_ne h, List.prefix_rfl]
 
 /-- If `f` extends `t`, it extends `t` followed by the next value of `f`. -/
 theorem extends_append {f : ℕ → ℕ} {t : List ℕ} (h : Extends f t) :
@@ -1209,7 +1212,7 @@ theorem extends_append {f : ℕ → ℕ} {t : List ℕ} (h : Extends f t) :
   simp only [List.length_append, List.length_singleton] at hi
   rcases Nat.lt_succ_iff_lt_or_eq.1 hi with hi | rfl
   · rw [List.getElem_append_left hi]; exact h i hi
-  · simp
+  · simp only [Std.le_refl, List.getElem_append_right, tsub_self, List.getElem_cons_zero]
 
 /-- Extending a tuple adds one to the total length. -/
 theorem sum_length_extend (τ : Fin n → List ℕ) (j : Fin n) (v : ℕ) :
@@ -1559,7 +1562,8 @@ private theorem le_radius {x : G} {n j : ℕ} {δ : ℝ} (hx : n * L x ≤ δ)
 theorem commute_power (z x : G) (n : ℕ) (hx : n * L x ≤ D.r) :
     L (z * x ^ n * z⁻¹ * (x ^ n)⁻¹) ≤ n * (D.K * L (z * x * z⁻¹ * x⁻¹)) := by
   induction n with
-  | zero => simp [L.one]
+  | zero => simp only [pow_zero, mul_one, mul_inv_cancel, inv_one, L.one, CharP.cast_eq_zero,
+      zero_mul, Std.le_refl]
   | succ n ih =>
     have hle : (n : ℝ) * L x ≤ D.r :=
       (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (Nat.le_succ n)) (L.nonneg x)).trans hx
@@ -1576,7 +1580,7 @@ theorem product_power (x a : G) (n : ℕ) {δ : ℝ} (hd : δ ≤ D.r)
     (hx : n * L x ≤ δ) (ha : n * L a ≤ δ) :
     L ((x * a) ^ n * (x ^ n * a ^ n)⁻¹) ≤ n * (D.K * (D.C * δ * L x)) := by
   induction n with
-  | zero => simp [L.one]
+  | zero => simp only [pow_zero, mul_one, inv_one, L.one, CharP.cast_eq_zero, zero_mul, Std.le_refl]
   | succ n ih =>
     have hn (y : G) : (n : ℝ) * L y ≤ (↑(n + 1) : ℝ) * L y :=
       mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (Nat.le_succ n)) (L.nonneg y)
@@ -1653,7 +1657,7 @@ namespace TodDensity
 /-! ## Finite sequences -/
 
 theorem length_pre (h : ℕ → ℕ) (P : ℕ) : (pre h P).length = P := by
-  simp [pre]
+  simp only [pre, List.length_ofFn]
 
 theorem extends_of_prefix {f : ℕ → ℕ} {t t' : List ℕ} (h : t <+: t') (hf : Extends f t') :
     Extends f t := by
@@ -3008,8 +3012,8 @@ theorem eq_of_updates [DecidableEq I] {N : Type} [TopologicalSpace N] [T2Space G
       have hu : t (insert i u) = update (t u) i (z i) := by
         funext j
         by_cases hji : j = i
-        · simp [t, hji]
-        · simp [t, hji]
+        · simp only [hji, Finset.mem_insert, true_or, ↓reduceIte, update_self, t]
+        · simp only [Finset.mem_insert, hji, false_or, ne_eq, not_false_eq_true, update_of_ne, t]
       rw [hu]
       exact step _ ih _ _
   have ht : Tendsto t atTop (𝓝 z) := by
@@ -3120,7 +3124,7 @@ def tag (x : pattern ε J) (j : J) : Label := (ε (x.val (loop j))).1
 theorem label_edge (x : pattern ε J) (i : Edge J) :
     ε (x.val i) = (tag x i.val.1, tag x i.val.2) := by
   obtain ⟨s, hs⟩ := x.property
-  simp [tag, hs, loop]
+  simp only [hs, tag, loop]
 
 variable [TopologicalSpace G]
 

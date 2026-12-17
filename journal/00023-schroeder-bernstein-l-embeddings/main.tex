@@ -1,0 +1,525 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Nstar}{\N^*}
+\newcommand{\betaN}{\beta\N}
+\newcommand{\linf}{\ell^\infty}
+\newcommand{\Cb}[1]{C_b(#1)}
+\newcommand{\Reads}{\operatorname{Reads}}
+\newcommand{\eval}{\operatorname{eval}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\id}{\operatorname{id}}
+
+\title[Failure of Schr\"oder--Bernstein for Mutual $l$-Embeddings]{Failure of the Schr\"oder--Bernstein Property for Mutual \texorpdfstring{$l$}{l}-Embeddings}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct in $\ZFC$ two Tychonoff spaces $X$ and $Y$ such that each admits an $l$-embedding into the other---a closed topological embedding together with a continuous linear extension operator between the pointwise function spaces $\Cp{X}$ and $\Cp{Y}$---yet $X$ and $Y$ are not $l$-equivalent. This answers in the negative the general Tychonoff case of Arhangel'skii's Schr\"oder--Bernstein problem for mutual $l$-embeddings (Tkachuk, \emph{A $C_p$-Theory Problem Book}, Vol.~4, Open Problem~4.4.6). Each space is built from two sequences of copies of two rigid graphs over $[0,1]$ whose free-ultrafilter limits over each label are identified in a common remainder $\Nstar \times [0,1]$, with one branch offset by a single extra initial sheet in $X$ and aligned in $Y$. Simple index-shift retractions provide mutual $l$-embeddings. Conversely, any linear homeomorphism between $\Cp{X}$ and $\Cp{Y}$ acts via finitely supported rows; continuous-selection and rigidity arguments isolate a label at which the two branches decouple into invertible operators on $\linf$. Padding by zero on the extra sheet yields an injective non-surjective operator whose difference from the bijective operator on the other branch is compact, contradicting the Fredholm alternative.
+\end{abstract}
+\JournalMasthead{TBE-J-00023}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0449}. Article page: \url{https://topologybyexample.com/journal/00023/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a Tychonoff space $X$, let $\Cp{X}$ denote the real vector space of all continuous real-valued functions $f : X \to \R$ endowed with the topology of pointwise convergence (the subspace topology inherited from $\R^X$). Following Arhangel'skii~\cite{Arhangelskii1992}, two Tychonoff spaces $X$ and $Y$ are called \emph{$l$-equivalent} if there exists a linear homeomorphism (a continuous linear bijection with continuous inverse) $T : \Cp{X} \to \Cp{Y}$. A Tychonoff space $Y$ admits an \emph{$l$-embedding} into a Tychonoff space $X$ if there exist a closed topological embedding $j : Y \to X$ and a continuous linear extension operator $\varphi : \Cp{Y} \to \Cp{X}$ satisfying $\varphi(f)(j(y)) = f(y)$ for all $f \in \Cp{Y}$ and $y \in Y$.
+
+In 1991, A.\ V.\ Arhangel'skii posed the Schr\"oder--Bernstein problem for mutual $l$-embeddings, recorded as Open Problem~4.4.6 in V.\ V.\ Tkachuk's monograph \emph{A $C_p$-Theory Problem Book: Functional Equivalencies}~\cite[p.~656]{Tkachuk2016}:
+\begin{quote}
+\emph{Suppose $X$ and $Y$ are Tychonoff spaces and each admits an $l$-embedding into the other. Must $X$ and $Y$ be $l$-equivalent?}
+\end{quote}
+In Banach space theory, the analogous Schr\"oder--Bernstein question---whether two Banach spaces that are each isomorphic to a complemented subspace of the other must be isomorphic---was resolved negatively by W.\ T.\ Gowers~\cite{Gowers1996}, and later within the class of $C(K)$ Banach spaces by P.\ Koszmider~\cite{Koszmider2012}. In this paper we settle the general Tychonoff case of Arhangel'skii's question (\TbeOp{0449}) in the negative in $\ZFC$.
+
+\begin{theorem}\label{thm:main}
+There exist Tychonoff spaces $X$ and $Y$ such that $X$ admits an $l$-embedding into $Y$ and $Y$ admits an $l$-embedding into $X$, yet $X$ and $Y$ are not $l$-equivalent.
+\end{theorem}
+
+The paired-branch and shift architecture of our spaces is inspired by Koszmider~\cite[\S\S3, 6]{Koszmider2012}. In the pointwise topology, however, every continuous linear operator $\Cp{X} \to \Cp{Y}$ acts via finitely supported rows rather than general Radon measures, which allows us to replace Banach-space few-operator constructions with a direct $\ZFC$ transfinite construction of two rigid graphs over $\I$, a continuous-selection argument on support strata, a thinning lemma for free ultrafilters, and an application of the Fredholm alternative on $\linf$.
+
+\begin{remark}[Literature status and open compact metrizable case]
+Our spaces $X$ and $Y$ contain copies of the Stone--\v{C}ech remainder $\Nstar = \betaN \setminus \N$ and are therefore neither compact nor metrizable. Consequently, the compact metrizable case of Open Problem~4.4.6 of~\cite{Tkachuk2016} (\TbeOp{0307}) remains open. Literature searches through 2026 located no prior published resolution of the general Tychonoff case (\TbeOp{0449}). No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{A rigid pair of graphs in \texorpdfstring{$[0,1]^2$}{[0,1]\texttwosuperior}}
+
+Throughout the paper, write $I = \I$ and $Z = I \times I$ with their usual Euclidean topologies, and let $\pi_1, \pi_2 : Z \to I$ denote the first and second coordinate projections. For $b \in \{0, 1\}$, we write $\bar{b} = 1 - b$ for the opposite index. Given a pair of functions $d = (d_0, d_1)$ with $d_b : I \to I$, define the graph map $\gamma_b : I \to Z$ by $\gamma_b(r) = (r, d_b(r))$, and let $\Gamma_b = \gamma_b(I) \subseteq Z$ carry the subspace topology from $Z$.
+
+The goal of this section is to construct a pair $d = (d_0, d_1)$ whose graphs resist every countable family of partial continuous maps on $Z$.
+
+\begin{proposition}\label{prop:rigid}
+There exist functions $d_0, d_1 : I \to I$ such that for every countable family $\{f_i : S_i \to Z\}_{i \in \iota}$ of continuous maps defined on arbitrary subsets $S_i \subseteq Z$, there exists $r \in I$ satisfying:
+\begin{enumerate}[label=(\roman*)]
+  \item $\gamma_0(r) \neq \gamma_1(r)$;
+  \item for every $i \in \iota$ and $b \in \{0, 1\}$, if $\gamma_b(r) \in S_i$, then $f_i(\gamma_b(r)) \neq \gamma_{\bar{b}}(r)$;
+  \item for all $i, j \in \iota$, $b, c \in \{0, 1\}$, and $t \in I$, if $\gamma_b(r) \in S_i$, $\gamma_c(t) \in S_j$, $f_i(\gamma_b(r)) = \gamma_c(t)$, and $f_j(\gamma_c(t)) = \gamma_b(r)$, then $b = c$ and $r = t$.
+\end{enumerate}
+\end{proposition}
+
+To handle partial continuous maps on arbitrary subsets of $Z$ without enumerating all subsets of $Z$, we code each partial map by the closure of its graph.
+
+\begin{definition}\label{def:code}
+A \emph{code} is a closed subset $q \subseteq Z \times Z$; let $\mathcal{C}$ denote the set of all codes. For $q \in \mathcal{C}$ and $x, y \in Z$, we say that $q$ \emph{reads} $(x, y)$, written $\Reads(q, x, y)$, if $(x, y) \in q$ and every $z \in Z$ with $(x, z) \in q$ satisfies $z = y$. Define a total function $\eval_q : Z \to Z$ by choosing for each $x \in Z$ some $y \in Z$ with $(x, y) \in q$ if one exists, and setting $\eval_q(x) = (0, 0)$ otherwise.
+\end{definition}
+
+Clearly, if $\Reads(q, x, y)$ holds, then $\eval_q(x) = y$. For any subset $S \subseteq Z$ and any map $f : S \to Z$, define the code
+\[
+  q_f \;=\; \cl{\{(x, f(x)) : x \in S\}} \;\subseteq\; Z \times Z.
+\]
+
+\begin{lemma}\label{lem:reads-code}
+If $S \subseteq Z$ and $f : S \to Z$ is continuous, then $\Reads(q_f, x, f(x))$ holds for every $x \in S$.
+\end{lemma}
+
+\begin{proof}
+Certainly $(x, f(x)) \in q_f$. Suppose $(x, y) \in q_f$ with $y \neq f(x)$. Since $Z$ is Hausdorff, choose disjoint open sets $U, V \subseteq Z$ with $f(x) \in U$ and $y \in V$. By continuity of $f$, there is an open set $W \subseteq Z$ such that $W \cap S = f^{-1}(U)$; in particular $x \in W$. Then $W \times V$ is an open neighbourhood of $(x, y)$ in $Z \times Z$. Because $(x, y) \in q_f$, there exists $z \in S$ with $(z, f(z)) \in W \times V$. Thus $z \in W \cap S = f^{-1}(U)$, whence $f(z) \in U \cap V$, contradicting $U \cap V = \emptyset$.
+\end{proof}
+
+\begin{lemma}\label{lem:enum-codes}
+There exists a surjection $\alpha \mapsto Q_\alpha = (Q_{\alpha, n})_{n \in \N}$ from the initial ordinal $\cont$ onto $\mathcal{C}^\N$.
+\end{lemma}
+
+\begin{proof}
+Fix a countable basis $\mathcal{B}$ for $Z \times Z$. Every closed set $q \subseteq Z \times Z$ is uniquely determined by the subset $\{U \in \mathcal{B} : U \subseteq (Z \times Z) \setminus q\} \subseteq \mathcal{B}$, because $(Z \times Z) \setminus q$ is the union of all basic open sets it contains. Hence $|\mathcal{C}| \le |\pow{\mathcal{B}}| = 2^{\aleph_0} = \cont$. Consequently $|\mathcal{C}^\N| \le \cont^{\aleph_0} = \cont$, so $\mathcal{C}^\N$ is a surjective image of the initial ordinal $\cont$.
+\end{proof}
+
+For $r \in I$, $z = (z_0, z_1) \in Z$, and $b \in \{0, 1\}$, set $p(r, z, b) = (r, z_b) \in Z$.
+
+\begin{lemma}\label{lem:choose-heights}
+For every $r \in I$ and every sequence $(q_n)_{n \in \N}$ in $\mathcal{C}$, there exists $z \in Z$ such that $\neg \Reads(q_n, p(r, z, b), p(r, z, \bar{b}))$ for all $n \in \N$ and $b \in \{0, 1\}$.
+\end{lemma}
+
+\begin{proof}
+For each $q \in \mathcal{C}$ and $b \in \{0, 1\}$, put
+\[
+  B(r, q, b) \;=\; \{z \in Z : \Reads(q, p(r, z, b), p(r, z, \bar{b}))\}.
+\]
+We claim that $B(r, q, b)$ is nowhere dense in $Z$. Consider the continuous map $g : Z \to Z \times Z$ given by $g(z) = (p(r, z, b), p(r, z, \bar{b}))$. Since $B(r, q, b) \subseteq g^{-1}(q)$ and $g^{-1}(q)$ is closed, we have $\cl{B(r, q, b)} \subseteq g^{-1}(q)$. Suppose towards a contradiction that $\cl{B(r, q, b)}$ has nonempty interior $W$. Since $W$ is open and meets $\cl{B(r, q, b)}$, there exists $z = (z_0, z_1) \in W \cap B(r, q, b)$, so $\cl{B(r, q, b)}$ is a neighbourhood of $z$. Put $a = z_{\bar{b}} \in I$, and define the continuous map $\psi : I \to Z$ by $\psi(t) = (z_0, t)$ if $b = 0$ and $\psi(t) = (t, z_1)$ if $b = 1$. Then $\psi(a) = z$ and $g(\psi(t)) = (p(r, z, b), (r, t))$ for all $t \in I$. Since $\psi^{-1}(\cl{B(r, q, b)})$ is a neighbourhood of $a$ in $I$ and $a$ is not isolated in $I$, there exists $t \in I \setminus \{a\}$ with $\psi(t) \in \cl{B(r, q, b)} \subseteq g^{-1}(q)$. Thus $(p(r, z, b), (r, t)) \in q$. Because $z \in B(r, q, b)$, we have $\Reads(q, p(r, z, b), (r, a))$, so uniqueness forces $(r, t) = (r, a)$ and hence $t = a$, a contradiction.
+
+Each $Z \setminus \cl{B(r, q_n, b)}$ is therefore dense and open in the compact metric space $Z$. By the Baire category theorem, the countable intersection
+\[
+  \bigcap_{n \in \N,\, b \in \{0,1\}} \bigl(Z \setminus \cl{B(r, q_n, b)}\bigr)
+\]
+is dense and hence nonempty. Any $z$ in this intersection satisfies the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:graph-tests}
+There exist functions $d_0, d_1 : I \to I$ such that for every sequence $T = (T_n)_{n \in \N}$ of codes in $\mathcal{C}$, there exists $r \in I$ satisfying:
+\begin{enumerate}[label=(\roman*)]
+  \item $\neg \Reads(T_n, \gamma_b(r), \gamma_{\bar{b}}(r))$ for all $n \in \N$ and $b \in \{0, 1\}$;
+  \item for all $n, m \in \N$, $b, c \in \{0, 1\}$, and $t \in I$, whenever both $\Reads(T_n, \gamma_b(r), \gamma_c(t))$ and $\Reads(T_m, \gamma_c(t), \gamma_b(r))$ hold, we have $r = t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix a surjection $\alpha \mapsto Q_\alpha = (Q_{\alpha, n})_{n \in \N}$ from the initial ordinal $\cont$ onto $\mathcal{C}^\N$ by \cref{lem:enum-codes}. By transfinite recursion on $\alpha < \cont$, we choose a triple $v_\alpha = (r_\alpha, z_\alpha, u_\alpha) \in I \times Z \times I$. Given $v_\beta$ for all $\beta < \alpha$, write $p_{\beta, b} = p(r_\beta, z_\beta, b) = (r_\beta, z_{\beta, b})$ and define:
+\begin{itemize}
+  \item the stage-$\beta$ height function $h_\beta : \{0, 1\} \times I \to I$ by $h_\beta(b, t) = z_{\beta, b}$ if $t = r_\beta$ and $h_\beta(b, t) = u_\beta$ if $t \neq r_\beta$;
+  \item the covered label set $C_\beta = \{r_\beta\} \cup \{\pi_1(\eval_{Q_{\beta, n}}(p_{\beta, b})) : n \in \N,\, b \in \{0, 1\}\}$;
+  \item the forbidden label set
+  \[
+    F(\beta, \alpha) \;=\; C_\beta \;\cup\; \bigl\{\pi_1\bigl(\eval_{Q_{\alpha, n}}(t, h_\beta(b, t))\bigr) : t \in C_\beta,\, n \in \N,\, b \in \{0, 1\}\bigr\}.
+  \]
+\end{itemize}
+Each $C_\beta$ is countable, so each $F(\beta, \alpha)$ is countable. Since $|\alpha| < \cont$, the union $\bigcup_{\beta < \alpha} F(\beta, \alpha)$ has cardinality at most $|\alpha| \cdot \aleph_0 < \cont = |I|$, so we may pick $r_\alpha \in I \setminus \bigcup_{\beta < \alpha} F(\beta, \alpha)$. Next, \cref{lem:choose-heights} yields $z_\alpha \in Z$ such that $\neg \Reads(Q_{\alpha, n}, p_{\alpha, b}, p_{\alpha, \bar{b}})$ for all $n \in \N$ and $b \in \{0, 1\}$. Finally, since $\{\pi_2(\eval_{Q_{\alpha, n}}(p_{\alpha, b})) : n \in \N,\, b \in \{0, 1\}\}$ is countable and $|I| = \cont$, choose $u_\alpha \in I$ outside this set.
+
+Now define $d_0, d_1 : I \to I$ by assigning each label at the first stage that covers it: for each $t \in I$, let $S(t) = \{\alpha < \cont : t \in C_\alpha\}$, and set
+\[
+  d_b(t) \;=\; \begin{cases}
+    h_{\min S(t)}(b, t) & \text{if } S(t) \neq \emptyset, \\
+    0 & \text{if } S(t) = \emptyset.
+  \end{cases}
+\]
+
+Given any sequence $T = (T_n)_{n \in \N}$ in $\mathcal{C}$, pick $\alpha < \cont$ with $Q_\alpha = T$, and put $r = r_\alpha$. Since $r_\alpha \in C_\alpha$, the set $S(r_\alpha)$ is nonempty and $\beta_0 = \min S(r_\alpha) \le \alpha$. If $\beta_0 < \alpha$, then $r_\alpha \in C_{\beta_0} \subseteq F(\beta_0, \alpha)$, contradicting the choice of $r_\alpha$. Thus $\beta_0 = \alpha$, so $d_b(r_\alpha) = h_\alpha(b, r_\alpha) = z_{\alpha, b}$ and $\gamma_b(r_\alpha) = p_{\alpha, b}$ for both $b \in \{0, 1\}$. Property~(i) now follows directly from the choice of $z_\alpha$.
+
+For~(ii), suppose $\Reads(T_n, \gamma_b(r_\alpha), \gamma_c(t))$ and $\Reads(T_m, \gamma_c(t), \gamma_b(r_\alpha))$ for some $n, m \in \N$, $b, c \in \{0, 1\}$, and $t \in I$. From the first relation, $\eval_{Q_{\alpha, n}}(p_{\alpha, b}) = \gamma_c(t) = (t, d_c(t))$, so $t \in C_\alpha$. Hence $\beta = \min S(t) \le \alpha$, $t \in C_\beta$, and $d_c(t) = h_\beta(c, t)$.
+\begin{itemize}
+  \item If $\beta = \alpha$ and $t \neq r_\alpha$, then $d_c(t) = h_\alpha(c, t) = u_\alpha$, whence $\pi_2(\eval_{Q_{\alpha, n}}(p_{\alpha, b})) = u_\alpha$, contradicting the choice of $u_\alpha$.
+  \item If $\beta < \alpha$, then $\gamma_c(t) = (t, h_\beta(c, t))$, so the second relation yields $\eval_{Q_{\alpha, m}}(t, h_\beta(c, t)) = \gamma_b(r_\alpha)$ and hence
+  \[
+    r_\alpha \;=\; \pi_1\bigl(\eval_{Q_{\alpha, m}}(t, h_\beta(c, t))\bigr) \;\in\; F(\beta, \alpha),
+  \]
+  contradicting the choice of $r_\alpha$.
+\end{itemize}
+Therefore $t = r_\alpha$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:rigid}]
+Let $d = (d_0, d_1)$ be given by \cref{lem:graph-tests}. Given a countable family $\{f_i : S_i \to Z\}_{i \in \iota}$ of continuous partial maps, let $\Delta_Z = \{(z, z) : z \in Z\} \in \mathcal{C}$ be the diagonal. The set $\{\Delta_Z\} \cup \{q_{f_i} : i \in \iota\}$ is countable and nonempty, so we may enumerate it as a sequence $T = (T_n)_{n \in \N}$ in $\mathcal{C}$. Let $r \in I$ be given by \cref{lem:graph-tests} for $T$.
+
+For~(i), if $\gamma_0(r) = \gamma_1(r)$, then $\Reads(\Delta_Z, \gamma_0(r), \gamma_1(r))$ holds, contradicting \cref{lem:graph-tests}(i) for the index $n$ with $T_n = \Delta_Z$. For~(ii), if $\gamma_b(r) \in S_i$ and $f_i(\gamma_b(r)) = \gamma_{\bar{b}}(r)$, then \cref{lem:reads-code} yields $\Reads(q_{f_i}, \gamma_b(r), \gamma_{\bar{b}}(r))$, contradicting \cref{lem:graph-tests}(i). For~(iii), suppose $\gamma_b(r) \in S_i$, $\gamma_c(t) \in S_j$, $f_i(\gamma_b(r)) = \gamma_c(t)$, and $f_j(\gamma_c(t)) = \gamma_b(r)$. By \cref{lem:reads-code}, both $\Reads(q_{f_i}, \gamma_b(r), \gamma_c(t))$ and $\Reads(q_{f_j}, \gamma_c(t), \gamma_b(r))$ hold, so \cref{lem:graph-tests}(ii) gives $r = t$. If $b \neq c$, then $c = \bar{b}$ and $f_i(\gamma_b(r)) = \gamma_{\bar{b}}(r)$, contradicting~(ii). Thus $b = c$ and $r = t$.
+\end{proof}
+
+\section{Paired-sheet spaces and mutual \texorpdfstring{$l$}{l}-embeddings}
+
+Let $\betaN$ denote the Stone--\v{C}ech compactification of the discrete space $\N$ (identified with the space of all ultrafilters on $\N$, where $n \in \N$ corresponds to the principal ultrafilter generated by $\{n\}$), and let $\Nstar = \betaN \setminus \N$ be the set of free ultrafilters on $\N$.
+
+Fix a pair of functions $d = (d_0, d_1)$ from $I$ to $I$ (later chosen via \cref{prop:rigid}). For any offset function $\delta : \{0, 1\} \to \N$, we construct a Tychonoff space $X_\delta$ whose underlying set is the disjoint union
+\[
+  X_\delta \;=\; \bigl(\{0, 1\} \times \N \times I\bigr) \;\sqcup\; \bigl(\Nstar \times I\bigr).
+\]
+To distinguish elements of the two summands from points of $Z = I \times I$, we denote the sheet points by $\nu(b, n, r)$ ($b \in \{0, 1\}$, $n \in \N$, $r \in I$) and the remainder points by $\rho(u, r)$ ($u \in \Nstar$, $r \in I$).
+
+For each $b \in \{0, 1\}$ and $n \in \N$, define the $n$-th \emph{sheet map} $s^\delta_{b, n} : \Gamma_b \to X_\delta$ by
+\[
+  s^\delta_{b, n}(r, d_b(r)) \;=\; \nu(b, n, r).
+\]
+For each $b \in \{0, 1\}$ and $r \in I$, define the shifted sequence $\xi^\delta_{b, r} : \N \to X_\delta$ by
+\[
+  \xi^\delta_{b, r}(n) \;=\; \nu(b, n + \delta(b), r).
+\]
+Call a function $f : X_\delta \to \R$ \emph{admissible} if:
+\begin{enumerate}[label=(\alph*)]
+  \item $f \circ s^\delta_{b, n} : \Gamma_b \to \R$ is continuous for every $b \in \{0, 1\}$ and $n \in \N$; and
+  \item for every $b \in \{0, 1\}$, $r \in I$, and $u \in \Nstar$, the sequence $n \mapsto f(\xi^\delta_{b, r}(n))$ converges to $f(\rho(u, r))$ along the ultrafilter $u$.
+\end{enumerate}
+Let $\mathcal{A}_\delta$ be the set of all admissible functions $X_\delta \to \R$. We endow $X_\delta$ with the coarsest topology making every $f \in \mathcal{A}_\delta$ continuous (that is, the initial topology with respect to the evaluation map $e_\delta : X_\delta \to \R^{\mathcal{A}_\delta}$, $e_\delta(x)(f) = f(x)$).
+
+\begin{proposition}\label{prop:space-basics}
+For every offset $\delta : \{0, 1\} \to \N$, the space $X_\delta$ has the following properties:
+\begin{enumerate}[label=(\roman*)]
+  \item Each sheet map $s^\delta_{b, n} : \Gamma_b \to X_\delta$ is a topological embedding, and for every $b \in \{0, 1\}$, $r \in I$, and $u \in \Nstar$, the sequence $\xi^\delta_{b, r}$ converges to $\rho(u, r)$ along $u$ in $X_\delta$.
+  \item A function $f : X_\delta \to \R$ is continuous if and only if it is admissible. A map $g : W \to X_\delta$ from any topological space $W$ is continuous if and only if $f \circ g$ is continuous for every $f \in \Cp{X_\delta}$.
+  \item The label map $\lambda : X_\delta \to I$, given by $\lambda(\nu(b, n, r)) = r$ and $\lambda(\rho(u, r)) = r$, is continuous.
+  \item The index map $\iota : X_\delta \to \betaN$, given by $\iota(\nu(b, n, r)) = \max(n - \delta(b), 0) \in \N$ and $\iota(\rho(u, r)) = u \in \Nstar$, is continuous.
+  \item The space $X_\delta$ is Tychonoff.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By definition of the initial topology, a map $g : W \to X_\delta$ is continuous if and only if $f \circ g$ is continuous for every $f \in \mathcal{A}_\delta$, and a net or filter converges in $X_\delta$ if and only if its image under every $f \in \mathcal{A}_\delta$ converges in $\R$. In particular, every $s^\delta_{b, n}$ is continuous by~(a), and $\xi^\delta_{b, r} \to \rho(u, r)$ along $u$ by~(b). Consequently, every continuous function $f : X_\delta \to \R$ satisfies~(a) and~(b) and is therefore admissible; conversely every admissible function is continuous by definition. This proves~(ii).
+
+For~(iii), $\lambda \circ s^\delta_{b, n} = \pi_1|_{\Gamma_b}$ is continuous and $\lambda(\xi^\delta_{b, r}(n)) = r$ is constant, so $\lambda$ is admissible and hence continuous. For~(iv), since $\betaN$ is compact Hausdorff, the evaluation map $\betaN \to \R^{C(\betaN, \R)}$ is a closed topological embedding; thus $\iota$ is continuous if and only if $h \circ \iota$ is continuous for every $h \in C(\betaN, \R)$. For any such $h$, $h \circ \iota$ is constant on each sheet, and $(h \circ \iota)(\xi^\delta_{b, r}(n)) = h(n) \to h(u) = (h \circ \iota)(\rho(u, r))$ along $u$ because $n \to u$ in $\betaN$. Hence $h \circ \iota$ is admissible, proving~(iv).
+
+Next, for any $b \in \{0, 1\}$, $n \in \N$, and continuous $F : Z \to \R$, define the \emph{tile function} $\tau_{b, n, F} : X_\delta \to \R$ by $\tau_{b, n, F}(\nu(b, n, r)) = F(r, d_b(r))$ and $\tau_{b, n, F}(x) = 0$ for all other $x \in X_\delta$. Then $\tau_{b, n, F} \circ s^\delta_{b, n} = F|_{\Gamma_b}$ is continuous, $\tau_{b, n, F} \circ s^\delta_{c, m} \equiv 0$ for $(c, m) \neq (b, n)$, and for every $c \in \{0, 1\}$, $r \in I$, and $u \in \Nstar$, the cofinite set $\{m \in \N : m + \delta(c) > n\}$ belongs to $u$ and on it $\tau_{b, n, F}(\xi^\delta_{c, r}(m)) = 0 = \tau_{b, n, F}(\rho(u, r))$. Thus $\tau_{b, n, F}$ is admissible and hence continuous.
+
+To finish~(i), consider the continuous map $\Phi : X_\delta \to I \times \R$ defined by $\Phi(x) = (\lambda(x), \tau_{b, n, \pi_2}(x))$. Then $\Phi \circ s^\delta_{b, n} : \Gamma_b \to I \times \R$ is simply the inclusion $\Gamma_b \hookrightarrow I \times \R$, which is a topological embedding. Since $s^\delta_{b, n}$ and $\Phi$ are continuous and their composition is a topological embedding, $s^\delta_{b, n}$ is a topological embedding.
+
+For~(v), it suffices to show that $e_\delta : X_\delta \to \R^{\mathcal{A}_\delta}$ is injective, for then $X_\delta$ embeds into a product of copies of $\R$ and is therefore Tychonoff. Suppose $x, y \in X_\delta$ satisfy $f(x) = f(y)$ for all $f \in \Cp{X_\delta}$. Testing with $\lambda$ gives $\lambda(x) = \lambda(y)$. If $x = \nu(b, n, r)$, testing with $\tau_{b, n, 1}$ forces $y = \nu(b, n, r)$ as well. If $x = \rho(u, r)$ and $y = \rho(v, r)$ with $u \neq v$ in $\Nstar$, then by Urysohn's lemma on the compact Hausdorff space $\betaN$ there exists $h \in C(\betaN, \R)$ with $h(u) = 0$ and $h(v) = 1$, contradicting $(h \circ \iota)(x) = (h \circ \iota)(y)$. Hence $x = y$.
+\end{proof}
+
+We now record four analytical and topological properties of $X_\delta$.
+
+\begin{lemma}\label{lem:limits}
+Let $\delta : \{0, 1\} \to \N$ be an offset.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{(Asymptotic coupling)} For every $f \in \Cp{X_\delta}$ and $r \in I$,
+  \[
+    \lim_{n \to \infty} \bigl(f(\nu(0, n + \delta(0), r)) - f(\nu(1, n + \delta(1), r))\bigr) \;=\; 0.
+  \]
+  \item \emph{(Boundedness along branches)} For every $f \in \Cp{X_\delta}$, $b \in \{0, 1\}$, and $r \in I$, the sequence $(f(\nu(b, n, r)))_{n \in \N}$ is bounded.
+  \item \emph{(Shared continuous tests)} For any sequence of continuous functions $F_n : I \to [-1, 1]$ ($n \in \N$), there exists $f \in \Cp{X_\delta}$ such that
+  \[
+    f(\nu(b, n, t)) \;=\; \begin{cases}
+      F_{n - \delta(b)}(t) & \text{if } n \ge \delta(b), \\
+      0 & \text{if } n < \delta(b),
+    \end{cases}
+  \]
+  and whenever $u \in \Nstar$, $t \in I$, and $a \in \R$ satisfy $\{n \in \N : F_n(t) = a\} \in u$, we have $f(\rho(u, t)) = a$.
+  \item \emph{(Countable intersection with the remainder)} If $P$ is a second-countable space and $g : P \to X_\delta$ is continuous, then $g(P) \cap (\Nstar \times I)$ is countable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For every free ultrafilter $u \in \Nstar$, both $f(\xi^\delta_{0, r}(n))$ and $f(\xi^\delta_{1, r}(n))$ converge to $f(\rho(u, r))$ along $u$, so their difference converges to $0$ along every free ultrafilter on $\N$, and hence as $n \to \infty$.
+
+(ii) It suffices to show that $(|f(\xi^\delta_{b, r}(n))|)_{n \in \N}$ is bounded, since only finitely many indices satisfy $n < \delta(b)$. Suppose otherwise. Then for each $k \in \N$ there exists $m_k \ge k$ with $|f(\xi^\delta_{b, r}(m_k))| > k$. Fix any $u \in \Nstar$; since $m_k \to \infty$ as $k \to \infty$, the pushforward ultrafilter $v = m_*(u)$ belongs to $\Nstar$. Along $v$, the sequence $|f(\xi^\delta_{b, r}(n))|$ converges to $|f(\rho(v, r))|$, so $\{k \in \N : |f(\xi^\delta_{b, r}(m_k))| < |f(\rho(v, r))| + 1\} \in u$. Intersecting with the cofinite set $\{k \in \N : k > |f(\rho(v, r))| + 1\} \in u$ yields an index $k$ with $k < |f(\xi^\delta_{b, r}(m_k))| < |f(\rho(v, r))| + 1 < k$, a contradiction.
+
+(iii) Since $[-1, 1]$ is compact, for each $u \in \Nstar$ and $t \in I$ the sequence $(F_n(t))_{n \in \N}$ converges along $u$ to a unique limit $a(u, t) \in [-1, 1]$. Defining $f(\nu(b, n, t))$ by the displayed formula and $f(\rho(u, t)) = a(u, t)$ makes $f$ admissible (as $t \mapsto F_{n - \delta(b)}(t)$ is continuous on $I$, hence on $\Gamma_b$, and $f(\xi^\delta_{b, t}(n)) = F_n(t) \to a(u, t)$ along $u$), so $f \in \Cp{X_\delta}$. The final clause holds by uniqueness of limits along $u$.
+
+(iv) Let $A = \{p \in P : g(p) \in \Nstar \times I\}$ with the subspace topology, and set $h = g|_A : A \to X_\delta$. Because $P$ is second-countable, $A$ is second-countable, hence first-countable and Lindel\"of. We show that $h$ is locally constant on $A$. Fix $p \in A$, say $h(p) = \rho(u, r)$.
+
+First, $\iota \circ h : A \to \betaN$ is continuous. Recall that $\betaN$ is extremally disconnected (the closure of every open set is open), and therefore every convergent sequence $(x_k)$ in $\betaN$ is eventually constant: indeed, if $x_k \to x$ were not eventually equal to $x$, we could extract a subsequence of pairwise distinct points $x_{k_j} \neq x$, choose pairwise disjoint clopen neighbourhoods $U_j$ of $x_{k_j}$ not containing $x$, and observe that the disjoint open sets $U = \bigcup_{j \text{ even}} U_j$ and $V = \bigcup_{j \text{ odd}} U_j$ would both have $x$ in their closures, contradicting $\cl{U} \cap \cl{V} = \emptyset$. Since $A$ is first-countable and $\iota \circ h$ is continuous, it follows that $\iota \circ h$ is constant with value $u$ on some neighbourhood $W_1$ of $p$ in $A$.
+
+Second, apply~(iii) to the continuous functions $F_n(t) = \max(0, 1 - n |t - r|)$ ($n \in \N$), which take values in $[0, 1]$. For every $v \in \Nstar$, we have $F_n(r) = 1$ for all $n$, while for $t \neq r$ we have $F_n(t) = 0$ for all $n \ge 1/|t - r|$ and hence for $v$-almost all $n$. Thus~(iii) produces $f \in \Cp{X_\delta}$ satisfying $f(\rho(v, t)) = 1$ if $t = r$ and $f(\rho(v, t)) = 0$ if $t \neq r$. Since $(f \circ h)(p) = 1 > 0$ and $f \circ h$ is continuous, there is a neighbourhood $W_2$ of $p$ in $A$ on which $f \circ h > 0$, forcing $\lambda(h(q)) = r$ for all $q \in W_2$.
+
+On the neighbourhood $W_1 \cap W_2$ of $p$ in $A$, we have $h(q) = \rho(u, r) = h(p)$. Thus $A$ is covered by open sets on each of which $h$ is constant. Because $A$ is Lindel\"of, countably many of these open sets cover $A$, so $h(A) = g(P) \cap (\Nstar \times I)$ is countable.
+\end{proof}
+
+We now show that compatible shifts of the branch offsets induce continuous retractions, and hence $l$-embeddings.
+
+\begin{proposition}\label{prop:shift-embed}
+Let $\delta, \varepsilon, \eta : \{0, 1\} \to \N$ and $k \in \N$ satisfy $\delta(b) + \eta(b) = k + \varepsilon(b)$ for both $b \in \{0, 1\}$. Then $X_\delta$ admits an $l$-embedding into $X_\varepsilon$.
+\end{proposition}
+
+\begin{proof}
+Observe first that whenever $i : W_1 \to W_2$ and $p : W_2 \to W_1$ are continuous maps into a Hausdorff space $W_2$ with $p \circ i = \id_{W_1}$, the map $i$ is a closed topological embedding (its image $\{y \in W_2 : i(p(y)) = y\}$ is closed in the Hausdorff space $W_2$, and $p|_{i(W_1)}$ is a continuous inverse to $i$), and the pullback $\varphi(f) = f \circ p$ is a continuous linear extension operator $\Cp{W_1} \to \Cp{W_2}$ satisfying $\varphi(f)(i(x)) = f(p(i(x))) = f(x)$. Thus it suffices to construct continuous maps $i : X_\delta \to X_\varepsilon$ and $p : X_\varepsilon \to X_\delta$ with $p \circ i = \id_{X_\delta}$.
+
+In general, let $\sigma_0, \sigma_1, \tau : \N \to \N$ be functions such that $\tau(n) \to \infty$ as $n \to \infty$ and $\sigma_b(n + \delta(b)) = \tau(n) + \varepsilon(b)$ for all sufficiently large $n$ (for both $b \in \{0, 1\}$). For each $u \in \Nstar$, the pushforward ultrafilter $\tau_*(u)$ lies in $\Nstar$ because $\tau(n) \to \infty$. Define $\Phi : X_\delta \to X_\varepsilon$ by
+\[
+  \Phi(\nu(b, n, r)) \;=\; \nu(b, \sigma_b(n), r), \qquad \Phi(\rho(u, r)) \;=\; \rho(\tau_*(u), r).
+\]
+We check that $\Phi$ is continuous using \cref{prop:space-basics}(ii). Let $f \in \Cp{X_\varepsilon}$. On each sheet, $(f \circ \Phi) \circ s^\delta_{b, n} = f \circ s^\varepsilon_{b, \sigma_b(n)}$ is continuous. For any $b \in \{0, 1\}$, $r \in I$, and $u \in \Nstar$, the relation $\sigma_b(n + \delta(b)) = \tau(n) + \varepsilon(b)$ holds on a cofinite set (hence in $u$), so $(f \circ \Phi)(\xi^\delta_{b, r}(n)) = f(\xi^\varepsilon_{b, r}(\tau(n)))$ for $u$-almost all $n$; since $f \circ \xi^\varepsilon_{b, r}$ converges to $f(\rho(\tau_*(u), r))$ along $\tau_*(u)$, it follows that $(f \circ \Phi) \circ \xi^\delta_{b, r}$ converges to $(f \circ \Phi)(\rho(u, r))$ along $u$. Thus $f \circ \Phi$ is admissible, so $\Phi$ is continuous.
+
+Now define $i : X_\delta \to X_\varepsilon$ using $\sigma_b(n) = n + \eta(b)$ and $\tau(n) = n + k$, which satisfy $(n + \delta(b)) + \eta(b) = (n + k) + \varepsilon(b)$ for all $n \in \N$. Define $p : X_\varepsilon \to X_\delta$ using truncated subtraction $\sigma'_b(n) = \max(n - \eta(b), 0)$ and $\tau'(n) = \max(n - k, 0)$; for all $n \ge k$, we have $n + \varepsilon(b) \ge k + \varepsilon(b) = \delta(b) + \eta(b) \ge \eta(b)$ and $(n + \varepsilon(b)) - \eta(b) = (n - k) + \delta(b)$, so $p$ is continuous as well. Finally, for every $n \in \N$, $\max((n + \eta(b)) - \eta(b), 0) = n$ and $\max((n + k) - k, 0) = n$, whence $\tau'_*(\tau_*(u)) = u$ for all $u \in \Nstar$ and therefore $p \circ i = \id_{X_\delta}$.
+\end{proof}
+
+Define the two offset functions $\delta_{\mathrm{off}}, \delta_{\mathrm{flat}} : \{0, 1\} \to \N$ by
+\[
+  \delta_{\mathrm{off}}(0) = 1,\quad \delta_{\mathrm{off}}(1) = 0, \qquad\text{and}\qquad \delta_{\mathrm{flat}}(0) = 0,\quad \delta_{\mathrm{flat}}(1) = 0.
+\]
+Set $X = X_{\delta_{\mathrm{off}}}$ and $Y = X_{\delta_{\mathrm{flat}}}$.
+
+\begin{corollary}\label{cor:mutual}
+For every pair of functions $d = (d_0, d_1)$, the Tychonoff spaces $X$ and $Y$ each admit an $l$-embedding into the other.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{prop:shift-embed} to $X \to Y$ with $\eta(0) = 0$, $\eta(1) = 1$, and $k = 1$ (checking $1 + 0 = 1 + 0$ and $0 + 1 = 1 + 0$), and to $Y \to X$ with $\eta = \delta_{\mathrm{off}}$ and $k = 0$ (checking $0 + \delta_{\mathrm{off}}(b) = 0 + \delta_{\mathrm{off}}(b)$).
+\end{proof}
+
+\section{Finite-support rows, continuous selections, and label isolation}
+
+We next recall the standard finite-support representation of continuous linear maps between pointwise function spaces and prove that their supports admit countable continuous selections along second-countable slices. For a set $W$, write $\R^{(W)}$ for the space of finitely supported functions $b : W \to \R$, with finite support $\supp(b) = \{w \in W : b(w) \neq 0\}$.
+
+\begin{lemma}\label{lem:has-rows}
+Let $W_1, W_2$ be Tychonoff spaces and let $T : \Cp{W_1} \to \Cp{W_2}$ be a continuous linear map.
+\begin{enumerate}[label=(\roman*)]
+  \item There exists a map $a : W_2 \to \R^{(W_1)}$, $y \mapsto a_y$, such that
+  \[
+    (Tf)(y) \;=\; \sum_{x \in \supp(a_y)} a_y(x)\, f(x) \qquad \text{for all } f \in \Cp{W_1},\; y \in W_2.
+  \]
+  \item If $(u_i)_{i \in \iota}$ is a family of points in $W_2$ such that $\sup_{i \in \iota} |g(u_i)| < \infty$ for every $g \in \Cp{W_2}$, then
+  \[
+    \sup_{i \in \iota} \sum_{x \in \supp(a_{u_i})} |a_{u_i}(x)| \;<\; \infty.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Note first that for any finite set $F \subseteq W_1$, because $W_1$ is Tychonoff, for each $x \in F$ there exists $g_x \in \Cp{W_1}$ with $g_x(x) = 1$ and $g_x(x') = 0$ for all $x' \in F \setminus \{x\}$.
+
+(i) Fix $y \in W_2$. By continuity of $T$ at $0$ in the pointwise topology, there exist a finite set $F \subseteq W_1$ and $\varepsilon > 0$ such that $|(Tf)(y)| < 1$ whenever $f \in \Cp{W_1}$ satisfies $|f(x)| < \varepsilon$ for all $x \in F$. If $f, g \in \Cp{W_1}$ agree on $F$, then $(Tf)(y) = (Tg)(y)$: otherwise scaling $f - g$ by $c = ((Tf)(y) - (Tg)(y))^{-1}$ would give a function vanishing on $F$ with $|(T(c(f - g)))(y)| = 1$, a contradiction. Choose interpolating functions $\{g_x : x \in F\}$ as above. For every $f \in \Cp{W_1}$, the linear combination $\sum_{x \in F} f(x) g_x$ agrees with $f$ on $F$, so
+\[
+  (Tf)(y) \;=\; \Bigl(T\Bigl(\sum_{x \in F} f(x) g_x\Bigr)\Bigr)(y) \;=\; \sum_{x \in F} (Tg_x)(y)\, f(x).
+\]
+Setting $a_y(x) = (Tg_x)(y)$ for $x \in F$ and $a_y(x) = 0$ for $x \notin F$ gives~(i).
+
+(ii) Consider the Banach space $\Cb{W_1}$ of bounded continuous real-valued functions on $W_1$ with the supremum norm $\|\cdot\|_\infty$. For each $i \in \iota$, define the bounded linear functional $\Lambda_i \in \Cb{W_1}^*$ by $\Lambda_i(v) = \sum_{x \in \supp(a_{u_i})} a_{u_i}(x) v(x) = (Tv)(u_i)$. For every $v \in \Cb{W_1}$, we have $Tv \in \Cp{W_2}$ and hence $\sup_{i \in \iota} |\Lambda_i(v)| = \sup_{i \in \iota} |(Tv)(u_i)| < \infty$. By the Banach--Steinhaus uniform boundedness principle, $C = \sup_{i \in \iota} \|\Lambda_i\| < \infty$. For each $i \in \iota$, choose $v \in \Cp{W_1}$ interpolating $\sgn(a_{u_i}(x)) \in \{-1, 1\}$ on the finite set $\supp(a_{u_i})$, and set $w = \max(-1, \min(1, v)) \in \Cb{W_1}$. Then $\|w\|_\infty \le 1$ and $w(x) = \sgn(a_{u_i}(x))$ for all $x \in \supp(a_{u_i})$, whence
+\[
+  \sum_{x \in \supp(a_{u_i})} |a_{u_i}(x)| \;=\; \Lambda_i(w) \;\le\; \|\Lambda_i\|\,\|w\|_\infty \;\le\; C. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Continuous selections of supports]\label{lem:selections}
+Let $P$ be a second-countable space, let $W_1, W_2$ be Tychonoff spaces, let $T : \Cp{W_1} \to \Cp{W_2}$ be a continuous linear map with row representation $a : W_2 \to \R^{(W_1)}$, and let $g : P \to W_2$ be continuous. Then there exist subsets $S_k \subseteq P$ and continuous maps $f_k : S_k \to W_1$ ($k \in \N$) such that for every $p \in P$ and every $x \in \supp(a_{g(p)})$, there exists $k \in \N$ with $p \in S_k$ and $f_k(p) = x$.
+\end{lemma}
+
+\begin{proof}
+Write $F(p) = \supp(a_{g(p)})$ for $p \in P$. First, for every open set $U \subseteq W_1$, we claim that the hit set $H(U) = \{p \in P : F(p) \cap U \neq \emptyset\}$ is open in $P$. Indeed, if $p \in H(U)$ and $x \in F(p) \cap U$, then $K = (W_1 \setminus U) \cup (F(p) \setminus \{x\})$ is closed in $W_1$ and avoids $x$. Since $W_1$ is Tychonoff, there exists $f \in \Cp{W_1}$ with $f(x) = 1$ and $f|_K \equiv 0$. Then $(Tf)(g(p)) = a_{g(p)}(x) \neq 0$, and the open set $\{q \in P : (Tf)(g(q)) \neq 0\}$ contains $p$ and is contained in $H(U)$ (since any $q$ with $F(q) \cap U = \emptyset$ has $F(q) \subseteq K$ and hence $(Tf)(g(q)) = 0$).
+
+Second, since $W_1$ is Hausdorff, for each $p \in P$ we can choose pairwise disjoint open neighbourhoods $\{U_{p, x} : x \in F(p)\}$ of the points of $F(p)$ in $W_1$. For each $m \in \N$, consider the stratum $P_m = \{p \in P : |F(p)| = m\}$. For every $p \in P_m$, the finite intersection $V_p = \bigcap_{x \in F(p)} H(U_{p, x})$ is an open neighbourhood of $p$ in $P$. Because $P$ is second-countable, the subspace $P_m$ is Lindel\"of, so there exists a countable subset $C_m \subseteq P_m$ with $P_m \subseteq \bigcup_{p \in C_m} V_p$.
+
+The family $\mathcal{W} = \{\emptyset\} \cup \{U_{p, x} : m \in \N,\, p \in C_m,\, x \in F(p)\}$ is countable and consists of open subsets of $W_1$; enumerate it as $(W_k)_{k \in \N}$. Given any $q \in P$ and $x \in F(q)$, let $m = |F(q)|$ and pick $p \in C_m$ with $q \in V_p$. Then each of the $m$ pairwise disjoint open sets $U_{p, y}$ ($y \in F(p)$) intersects the $m$-element set $F(q)$. By the pigeonhole principle, each $U_{p, y}$ intersects $F(q)$ in a unique point, and these $m$ points exhaust $F(q)$; hence there is $k \in \N$ with $F(q) \cap W_k = \{x\}$.
+
+Now define $S_k = \{p \in P : |F(p) \cap W_k| = 1\}$ and let $f_k(p)$ be the unique element of $F(p) \cap W_k$ for $p \in S_k$. For any open $V \subseteq W_1$, we have
+\[
+  f_k^{-1}(V) \;=\; \{p \in S_k : F(p) \cap (W_k \cap V) \neq \emptyset\} \;=\; S_k \cap H(W_k \cap V),
+\]
+which is open in $S_k$. Thus each $f_k$ is continuous, and the preceding paragraph shows that the $f_k$ cover every pair $(p, x)$ with $x \in F(p)$.
+\end{proof}
+
+Now choose $d = (d_0, d_1)$ by \cref{prop:rigid}, and consider two offsets $\delta, \eta : \{0, 1\} \to \N$ and continuous linear maps $T : \Cp{X_\delta} \to \Cp{X_\eta}$ and $S : \Cp{X_\eta} \to \Cp{X_\delta}$ with row representations $a : X_\eta \to \R^{(X_\delta)}$ and $c : X_\delta \to \R^{(X_\eta)}$.
+
+\begin{proposition}[Label isolation]\label{prop:matching}
+With $d = (d_0, d_1)$ as in \cref{prop:rigid}, there exists a label $r \in I$ satisfying all three of the following conditions:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{(Branch separation)} For all $b \in \{0, 1\}$ and $n, m \in \N$, $\nu(\bar{b}, m, r) \notin \supp(a_{\nu(b, n, r)})$.
+  \item \emph{(No feedback for $T, S$)} For all $b \in \{0, 1\}$, $n, m \in \N$, and $x \in X_\delta$, if $x \in \supp(a_{\nu(b, n, r)})$ and $\nu(b, m, r) \in \supp(c_x)$, then $x = \nu(b, k, r)$ for some $k \in \N$.
+  \item \emph{(No feedback for $S, T$)} For all $b \in \{0, 1\}$, $n, m \in \N$, and $y \in X_\eta$, if $y \in \supp(c_{\nu(b, n, r)})$ and $\nu(b, m, r) \in \supp(a_y)$, then $y = \nu(b, k, r)$ for some $k \in \N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For each $b \in \{0, 1\}$ and $n \in \N$, the graph $\Gamma_b \subseteq Z$ is second-countable and $s^\eta_{b, n} : \Gamma_b \to X_\eta$ is continuous. Applying \cref{lem:selections} to $T$ and $s^\eta_{b, n}$ yields subsets $S_{b, n, k} \subseteq \Gamma_b$ and continuous maps $f_{b, n, k} : S_{b, n, k} \to X_\delta$ ($k \in \N$) covering every point in $\supp(a_{\nu(b, n, r)})$ as $(r, d_b(r))$ varies over $\Gamma_b$.
+
+For each tuple $(b, n, k, c, m) \in \{0, 1\} \times \N \times \N \times \{0, 1\} \times \N$, put
+\[
+  D_{b, n, k, c, m} \;=\; \{z \in S_{b, n, k} : f_{b, n, k}(z) \in s^\delta_{c, m}(\Gamma_c)\} \;\subseteq\; Z.
+\]
+Since $s^\delta_{c, m} : \Gamma_c \to X_\delta$ is a topological embedding by \cref{prop:space-basics}(i), the composition $q_{b, n, k, c, m} = (s^\delta_{c, m})^{-1} \circ f_{b, n, k}|_{D_{b, n, k, c, m}} : D_{b, n, k, c, m} \to Z$ is continuous. Let $\mathcal{P}$ be the countable collection of all such partial continuous maps $q_{b, n, k, c, m}$. Whenever $\nu(c, m, t) \in \supp(a_{\nu(b, n, r)})$, there exists $q \in \mathcal{P}$ with $\gamma_b(r) \in \dom(q)$ and $q(\gamma_b(r)) = \gamma_c(t)$.
+
+Furthermore, by \cref{lem:limits}(iv), for each $(b, n, k)$ the set $f_{b, n, k}(S_{b, n, k}) \cap (\Nstar \times I)$ is countable. Hence the union
+\[
+  A \;=\; \bigcup_{b \in \{0,1\}}\; \bigcup_{n, k \in \N} \bigl(f_{b, n, k}(S_{b, n, k}) \cap (\Nstar \times I)\bigr)
+\]
+is countable and contains every remainder point $\rho(u, t)$ that lies in $\supp(a_{\nu(b, n, r)})$ for any $b, n, r$.
+
+Perform the symmetric construction for $S$, obtaining a countable family $\mathcal{Q}$ of partial continuous maps on $Z$ recording every node-to-node support step of $S$, and a countable subset $B \subseteq \Nstar \times I$ containing every remainder point in $\supp(c_{\nu(b, n, r)})$ for any $b, n, r$.
+
+To rule out two-step paths through the remainder, define the families of constant maps $Z \to Z$
+\begin{align*}
+  \mathcal{E}_1 &\;=\; \{z \mapsto \gamma_b(\lambda(y)) : x \in A,\; y \in \supp(c_x),\; b \in \{0, 1\}\}, \\
+  \mathcal{E}_2 &\;=\; \{z \mapsto \gamma_b(\lambda(x)) : y \in B,\; x \in \supp(a_y),\; b \in \{0, 1\}\}.
+\end{align*}
+Since $A$ and $B$ are countable and every support $\supp(c_x)$, $\supp(a_y)$ is finite, both $\mathcal{E}_1$ and $\mathcal{E}_2$ are countable.
+
+Apply \cref{prop:rigid} to the countable family $\mathcal{U} = \mathcal{P} \cup \mathcal{Q} \cup \mathcal{E}_1 \cup \mathcal{E}_2$ to obtain a label $r \in I$. We verify~(i)--(iii):
+\begin{itemize}
+  \item \emph{(i)} If $\nu(\bar{b}, m, r) \in \supp(a_{\nu(b, n, r)})$, then some $q \in \mathcal{P} \subseteq \mathcal{U}$ sends $\gamma_b(r)$ to $\gamma_{\bar{b}}(r)$, contradicting \cref{prop:rigid}(ii).
+  \item \emph{(ii)} Suppose $x \in \supp(a_{\nu(b, n, r)})$ and $\nu(b, m, r) \in \supp(c_x)$. If $x = \nu(c, k, t)$, then some $q \in \mathcal{P}$ satisfies $q(\gamma_b(r)) = \gamma_c(t)$ and some $p \in \mathcal{Q}$ satisfies $p(\gamma_c(t)) = \gamma_b(r)$; \cref{prop:rigid}(iii) then gives $c = b$ and $t = r$, so $x = \nu(b, k, r)$. If instead $x = \rho(u, t)$, then $x \in A$ and $y = \nu(b, m, r) \in \supp(c_x)$ has $\lambda(y) = r$, so the constant map $z \mapsto \gamma_{\bar{b}}(r)$ belongs to $\mathcal{E}_1 \subseteq \mathcal{U}$ and sends $\gamma_b(r)$ to $\gamma_{\bar{b}}(r)$, contradicting \cref{prop:rigid}(ii).
+  \item \emph{(iii)} Identical to~(ii), interchanging $T, S, \mathcal{P}, \mathcal{Q}, A, \mathcal{E}_1$ with $S, T, \mathcal{Q}, \mathcal{P}, B, \mathcal{E}_2$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Branch operators, asymptotic agreement, and the Fredholm obstruction}
+
+Let $\linf$ denote the Banach space of bounded real sequences $v : \N \to \R$ with the supremum norm $\|v\|_\infty = \sup_{n \in \N} |v(n)|$. Any row-finite matrix $(m_{n, k})_{n, k \in \N}$ with uniformly bounded absolute row sums $\sup_{n \in \N} \sum_{k \in \N} |m_{n, k}| \le C < \infty$ defines a bounded linear operator $M : \linf \to \linf$ of norm at most $C$ by $(Mv)(n) = \sum_{k \in \N} m_{n, k} v(k)$.
+
+Throughout this section, fix $d = (d_0, d_1)$ from \cref{prop:rigid}, let $X = X_{\delta_{\mathrm{off}}}$ and $Y = X_{\delta_{\mathrm{flat}}}$, and suppose towards a contradiction that $T : \Cp{X} \to \Cp{Y}$ is a linear homeomorphism with inverse $S = T^{-1} : \Cp{Y} \to \Cp{X}$. Let $a : Y \to \R^{(X)}$ and $c : X \to \R^{(Y)}$ be their finite-support row representations from \cref{lem:has-rows}(i), and let $r \in I$ be the rigid label given by \cref{prop:matching}.
+
+\begin{lemma}[Invertible branch operators]\label{lem:branch-inv}
+For each $b \in \{0, 1\}$, the matrices
+\[
+  \bigl(a_{\nu(b, n, r)}(\nu(b, k, r))\bigr)_{n, k \in \N} \qquad\text{and}\qquad \bigl(c_{\nu(b, n, r)}(\nu(b, k, r))\bigr)_{n, k \in \N}
+\]
+define mutually inverse bounded linear operators $P_b, Q_b : \linf \to \linf$. In particular, each $P_b$ is bijective.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:limits}(ii) and \cref{lem:has-rows}(ii), the $\ell^1$-norms of the rows $a_{\nu(b, n, r)}$ ($n \in \N$) are uniformly bounded, and hence so are the sums $\sum_{k \in \N} |a_{\nu(b, n, r)}(\nu(b, k, r))|$. Thus $P_b : \linf \to \linf$ is a well-defined bounded linear operator, and symmetrically so is $Q_b$.
+
+We verify $P_b Q_b v = v$ for every $v \in \linf$ (the proof of $Q_b P_b v = v$ is symmetric, using \cref{prop:matching}(iii)). Fix $v \in \linf$ and $n \in \N$, and put $y = \nu(b, n, r) \in Y$. Define $\tilde{v} : Y \to \R$ by $\tilde{v}(\nu(b, m, r)) = v(m)$ for $m \in \N$ and $\tilde{v}(z) = 0$ otherwise. The set
+\[
+  F \;=\; \{y\} \;\cup\; \bigcup_{x \in \supp(a_y)} \supp(c_x) \;\subseteq\; Y
+\]
+is finite. Because $Y$ is Tychonoff, there exists $f \in \Cp{Y}$ agreeing with $\tilde{v}$ on $F$. Since $T(Sf) = f$, we obtain
+\[
+  v(n) \;=\; f(y) \;=\; (T(Sf))(y) \;=\; \sum_{x \in \supp(a_y)} a_y(x) \sum_{z \in \supp(c_x)} c_x(z)\, \tilde{v}(z).
+\]
+For each $x \in \supp(a_y)$: if $x = \nu(b, k, r)$ for some $k \in \N$, the inner sum equals $(Q_b v)(k)$; if $x$ is not of the form $\nu(b, k, r)$, then by \cref{prop:matching}(ii) no point $z \in \supp(c_x)$ is of the form $\nu(b, m, r)$, so $\tilde{v}(z) = 0$ for all $z \in \supp(c_x)$ and the inner sum vanishes. Hence
+\[
+  v(n) \;=\; \sum_{k \in \N} a_y(\nu(b, k, r))\, (Q_b v)(k) \;=\; (P_b Q_b v)(n). \qedhere
+\]
+\end{proof}
+
+Next we need a thinning lemma to avoid countably many free ultrafilters simultaneously.
+
+\begin{lemma}[Ultrafilter thinning]\label{lem:thinning}
+For every countable subset $\mathcal{U} \subseteq \Nstar$, there exists an infinite set $E \subseteq \N$ such that $\N \setminus E \in u$ for all $u \in \mathcal{U}$.
+\end{lemma}
+
+\begin{proof}
+Let $(q_k)_{k \in \N}$ be an enumeration of $\Q$ and let $\langle j, k \rangle \in \N$ be a pairing bijection $\N \times \N \to \N$ satisfying $j \le \langle j, k \rangle$ for all $j, k \in \N$ (for instance, the Cantor pairing function). Define $\psi : \N \to \R$ by $\psi(\langle j, k \rangle) = q_k$. Each $u \in \mathcal{U}$ admits at most one real number $L(u)$ to which $\psi$ converges along $u$. Because $\mathcal{U}$ is countable and $\R$ is uncountable, there exists $r_0 \in \R$ such that $\psi$ does not converge to $r_0$ along any $u \in \mathcal{U}$. Choose a sequence $(k_j)_{j \in \N}$ in $\N$ with $q_{k_j} \to r_0$, and set $E = \{\langle j, k_j \rangle : j \in \N\}$. Since $j \le \langle j, k_j \rangle$, the set $E$ is infinite.
+
+Suppose for contradiction that $E \in u$ for some $u \in \mathcal{U}$. Given any neighbourhood $V$ of $r_0$ in $\R$, pick $b \in \N$ such that $q_{k_j} \in V$ for all $j \ge b$. Because $u$ is free, the finite set $B = \{\langle j, k_j \rangle : j < b\}$ satisfies $\N \setminus B \in u$, so $E \setminus B \in u$. For every $n = \langle j, k_j \rangle \in E \setminus B$, we have $j \ge b$ and hence $\psi(n) = q_{k_j} \in V$. Thus $\psi \to r_0$ along $u$, contradicting the choice of $r_0$. Therefore $\N \setminus E \in u$ for all $u \in \mathcal{U}$.
+\end{proof}
+
+Now define the padding operators $\Pi_0, \Pi_1 : \linf \to \linf$ by
+\[
+  (\Pi_0 v)(0) = 0,\quad (\Pi_0 v)(n + 1) = v(n), \qquad\text{and}\qquad \Pi_1 v = v,
+\]
+so that $(\Pi_b v)(n) = v(n - \delta_{\mathrm{off}}(b))$ for $n \ge \delta_{\mathrm{off}}(b)$ and $0$ otherwise. Clearly $\Pi_0$ is injective and not surjective (every vector in its range vanishes at $0$), whereas $\Pi_1 = \id_{\linf}$ is bijective. Set
+\[
+  A_0 \;=\; P_0 \circ \Pi_0, \qquad A_1 \;=\; P_1 \circ \Pi_1 \;=\; P_1.
+\]
+By \cref{lem:branch-inv}, $A_0$ is injective and not surjective, while $A_1$ is bijective.
+
+\begin{proposition}[Asymptotic agreement on tails]\label{prop:agreement}
+For every $\varepsilon > 0$, there exists $M \in \N$ such that for every $v \in \linf$ with $\|v\|_\infty \le 1$ and $v(j) = 0$ for all $j < M$, we have
+\[
+  |(A_0 v)(n) - (A_1 v)(n)| \;\le\; \varepsilon \qquad \text{for all } n \in \N.
+\]
+\end{proposition}
+
+\begin{proof}
+For any function $f : X \to \R$ and $n \in \N$, define the row discrepancy
+\[
+  \Delta_n(f) \;=\; \sum_{x \in \supp(a_{\nu(0, n, r)})} a_{\nu(0, n, r)}(x)\, f(x) \;-\; \sum_{x \in \supp(a_{\nu(1, n, r)})} a_{\nu(1, n, r)}(x)\, f(x),
+\]
+and let $R_n = \supp(a_{\nu(0, n, r)}) \cup \supp(a_{\nu(1, n, r)})$. For every $f \in \Cp{X}$, \cref{lem:limits}(i) applied to $Tf \in \Cp{Y}$ gives $\Delta_n(f) = (Tf)(\nu(0, n, r)) - (Tf)(\nu(1, n, r)) \to 0$ as $n \to \infty$. Define $\pos : X \to \N$ by $\pos(\nu(b, a, t)) = \max(a - \delta_{\mathrm{off}}(b), 0)$ and $\pos(\rho(u, t)) = 0$.
+
+Suppose towards a contradiction that there exists $\varepsilon > 0$ for which the conclusion fails. We construct by recursion a strictly increasing sequence $0 = M_0 < M_1 < M_2 < \cdots$ in $\N$, together with output rows $n_i \ge M_i$ and families of continuous functions $F^{(i)}_j : I \to [-1, 1]$ ($j \in \N$) such that for every $i \in \N$:
+\begin{enumerate}[label=(\alph*)]
+  \item $\pos(x) < M_{i+1}$ for all $x \in R_{n_i}$;
+  \item $F^{(i)}_j \equiv 0$ whenever $j < M_i$ or $j \ge M_{i+1}$;
+  \item $|\Delta_{n_i}(\widetilde{F}^{(i)})| > \varepsilon$, where $\widetilde{F}^{(i)} : X \to \R$ is defined by $\widetilde{F}^{(i)}(\nu(b, a, t)) = F^{(i)}_{a - \delta_{\mathrm{off}}(b)}(t)$ if $a \ge \delta_{\mathrm{off}}(b)$ and $0$ otherwise (including on $\Nstar \times I$).
+\end{enumerate}
+
+Given $M_i$, since $\bigcup_{n \le M_i} R_n$ is finite, choose $k > M_i$ such that $\pos(x) < k$ for all $n \le M_i$ and all $x \in R_n$. By failure of the proposition at $M = k$, there exist $v \in \linf$ with $\|v\|_\infty \le 1$, $v(j) = 0$ for all $j < k$, and $n_i \in \N$ such that $|(A_0 v)(n_i) - (A_1 v)(n_i)| > \varepsilon$. We must have $n_i \ge M_i$: indeed, if $n_i < M_i$, then every $x = \nu(b, a, r) \in R_{n_i}$ satisfies $\max(a - \delta_{\mathrm{off}}(b), 0) = \pos(x) < k$, so $(\Pi_b v)(a) = 0$ and thus $(A_0 v)(n_i) = (A_1 v)(n_i) = 0$, contradiction.
+
+Next, pick $M_{i+1} > \max(n_i, \max_{x \in R_{n_i}} \pos(x))$, so $M_{i+1} > M_i$ and~(a) holds. Because $\lambda(R_{n_i}) \subseteq I$ is finite, choose a continuous function $g : I \to [0, 1]$ with $g(r) = 1$ and $g(t) = 0$ for all $t \in \lambda(R_{n_i}) \setminus \{r\}$. Set $F^{(i)}_j(t) = v(j)\, g(t)$ for $j < M_{i+1}$ and $F^{(i)}_j \equiv 0$ for $j \ge M_{i+1}$. Clearly $|F^{(i)}_j(t)| \le 1$, and~(b) holds since $v(j) = 0$ for $j < M_i < k$. We claim that for each $b \in \{0, 1\}$,
+\[
+  (A_b v)(n_i) \;=\; \sum_{x \in \supp(a_{\nu(b, n_i, r)})} a_{\nu(b, n_i, r)}(x)\, \widetilde{F}^{(i)}(x).
+\]
+Indeed, compare the terms for each $x \in \supp(a_{\nu(b, n_i, r)})$:
+\begin{itemize}
+  \item If $x = \rho(u, t)$, it does not contribute to $(A_b v)(n_i)$ and $\widetilde{F}^{(i)}(x) = 0$.
+  \item If $x = \nu(c, a, t)$ with $t \neq r$, it does not contribute to $(A_b v)(n_i)$, and $t \in \lambda(R_{n_i}) \setminus \{r\}$ gives $g(t) = 0$, hence $\widetilde{F}^{(i)}(x) = 0$.
+  \item If $x = \nu(c, a, r)$, then \cref{prop:matching}(i) forces $c = b$. Moreover $\max(a - \delta_{\mathrm{off}}(b), 0) = \pos(x) < M_{i+1}$, so $\widetilde{F}^{(i)}(\nu(b, a, r)) = (\Pi_b v)(a)\, g(r) = (\Pi_b v)(a)$.
+\end{itemize}
+Thus $\Delta_{n_i}(\widetilde{F}^{(i)}) = (A_0 v)(n_i) - (A_1 v)(n_i)$, verifying~(c) and completing the inductive construction.
+
+Now define $q : \N \to \N$ by letting $q(m)$ be the unique $i \in \N$ with $M_i \le m < M_{i+1}$; clearly $q(m) \to \infty$ as $m \to \infty$. The set of remainder points appearing in $\bigcup_{n \in \N} R_n$ is countable, so $\{q_*(u) : \exists n, t,\, \rho(u, t) \in R_n\}$ is a countable subset of $\Nstar$. By \cref{lem:thinning}, there exists an infinite set $E \subseteq \N$ such that whenever $\rho(u, t) \in R_n$, we have $\{m \in \N : q(m) \notin E\} \in u$.
+
+Write $D_{i, j} = \Delta_{n_i}(\widetilde{F}^{(j)})$, so $|D_{i, i}| > \varepsilon$ for all $i \in \N$ by~(c). Define weights $w_i \in \{0, 1\}$ recursively by
+\[
+  w_i \;=\; \begin{cases}
+    1 & \text{if } i \in E \text{ and } \bigl|\sum_{j < i} w_j D_{i, j}\bigr| < \varepsilon / 2, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+Then $w_i = 0$ for all $i \notin E$, and for every $i \in E$ we have $\bigl|\sum_{j=0}^i w_j D_{i, j}\bigr| \ge \varepsilon / 2$: if $\bigl|\sum_{j < i} w_j D_{i, j}\bigr| \ge \varepsilon / 2$ then $w_i = 0$ leaves the sum unchanged, whereas otherwise $w_i = 1$ and the reverse triangle inequality gives $\bigl|\sum_{j < i} w_j D_{i, j} + D_{i, i}\bigr| \ge |D_{i, i}| - \bigl|\sum_{j < i} w_j D_{i, j}\bigr| > \varepsilon - \varepsilon / 2 = \varepsilon / 2$.
+
+Define continuous functions $F_m : I \to [-1, 1]$ by $F_m(t) = w_{q(m)}\, F^{(q(m))}_m(t)$, and let $f \in \Cp{X}$ be the function provided by \cref{lem:limits}(iii) for $(F_m)_{m \in \N}$. We claim that for every $i \in \N$ and every $x \in R_{n_i}$,
+\[
+  f(x) \;=\; \sum_{j=0}^i w_j\, \widetilde{F}^{(j)}(x).
+\]
+Indeed:
+\begin{itemize}
+  \item If $x = \rho(u, t) \in R_{n_i}$, then $\{m \in \N : q(m) \notin E\} \in u$; for every such $m$ we have $w_{q(m)} = 0$ and hence $F_m(t) = 0$. By \cref{lem:limits}(iii), $f(\rho(u, t)) = 0$, matching the right-hand side.
+  \item If $x = \nu(b, a, t) \in R_{n_i}$ with $a < \delta_{\mathrm{off}}(b)$, both sides are $0$.
+  \item If $x = \nu(b, a, t) \in R_{n_i}$ with $a \ge \delta_{\mathrm{off}}(b)$, set $m = a - \delta_{\mathrm{off}}(b) = \pos(x)$. By~(a), $m < M_{i+1}$, so $q(m) \le i$. By~(b), $F^{(j)}_m(t) = 0$ for every $j \neq q(m)$, so the sum collapses to the single term $w_{q(m)}\, F^{(q(m))}_m(t) = F_m(t) = f(x)$.
+\end{itemize}
+By linearity of $\Delta_{n_i}$, it follows that for every $i \in E$,
+\[
+  |\Delta_{n_i}(f)| \;=\; \Bigl|\sum_{j=0}^i w_j D_{i, j}\Bigr| \;\ge\; \frac{\varepsilon}{2}.
+\]
+Because $E$ is infinite and $n_i \ge M_i \ge i$, we have $n_i \to \infty$ as $i \to \infty$ in $E$, contradicting $\Delta_n(f) \to 0$.
+\end{proof}
+
+Finally, we derive the contradiction via the Fredholm alternative.
+
+\begin{proposition}[Fredholm obstruction]\label{prop:fredholm}
+There do not exist bounded linear operators $A, B : \linf \to \linf$ such that $A$ is injective and not surjective, $B$ is bijective, and for every $\varepsilon > 0$ there exists $M \in \N$ such that $\|Av - Bv\|_\infty \le \varepsilon$ for every $v \in \linf$ with $\|v\|_\infty \le 1$ and $v(j) = 0$ for all $j < M$.
+\end{proposition}
+
+\begin{proof}
+Suppose such operators $A, B$ exist, and set $D = B - A$. For each $m \in \N$, define the truncation operator $P_{\le m} : \linf \to \linf$ by $(P_{\le m} v)(n) = v(n)$ for $n < m$ and $0$ for $n \ge m$. Since $P_{\le m}$ has finite-dimensional range (factoring through $\R^m$), it is a compact operator, and hence $D \circ P_{\le m}$ is compact.
+
+Given $\varepsilon > 0$, choose $M \in \N$ corresponding to $\varepsilon / 2$. For any $v \in \linf$ with $\|v\|_\infty \le 1$, the tail $w = v - P_{\le M} v$ satisfies $\|w\|_\infty \le 1$ and $w(j) = 0$ for all $j < M$, whence
+\[
+  \|(D - D \circ P_{\le M}) v\|_\infty \;=\; \|Dw\|_\infty \;=\; \|Bw - Aw\|_\infty \;\le\; \frac{\varepsilon}{2}.
+\]
+Therefore $\|D - D \circ P_{\le M}\| \le \varepsilon / 2 < \varepsilon$. Because the set of compact operators on $\linf$ is closed in the operator norm, $D$ is compact.
+
+Since $B : \linf \to \linf$ is a bijective bounded linear operator between Banach spaces, the bounded inverse theorem ensures that $B^{-1} : \linf \to \linf$ is bounded. Hence $K = B^{-1} D : \linf \to \linf$ is a compact operator satisfying
+\[
+  (\id_{\linf} - K) v \;=\; v - B^{-1}(Bv - Av) \;=\; B^{-1} Av \qquad \text{for all } v \in \linf.
+\]
+Because both $A$ and $B^{-1}$ are injective, $\id_{\linf} - K$ is injective, so $1$ is not an eigenvalue of $K$. By the Fredholm alternative for compact operators on a Banach space, $\id_{\linf} - K$ is bijective (in particular surjective). Thus $A = B \circ (\id_{\linf} - K)$ is surjective, contradicting our hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Choose $d = (d_0, d_1)$ by \cref{prop:rigid}, and set $X = X_{\delta_{\mathrm{off}}}$ and $Y = X_{\delta_{\mathrm{flat}}}$. By \cref{prop:space-basics}(v) and \cref{cor:mutual}, $X$ and $Y$ are Tychonoff spaces and each admits an $l$-embedding into the other. If $X$ and $Y$ were $l$-equivalent, then \cref{lem:branch-inv} and \cref{prop:agreement} would produce bounded linear operators $A_0, A_1 : \linf \to \linf$ contradicting \cref{prop:fredholm}. Hence $X$ and $Y$ are not $l$-equivalent.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Arhangelskii1992}
+A.\ V.\ Arhangel'skii, \emph{Topological Function Spaces}, Mathematics and its Applications, vol.~78, Kluwer Academic Publishers, Dordrecht, 1992.
+
+\bibitem{Gowers1996}
+W.\ T.\ Gowers, \emph{A solution to the Schroeder--Bernstein problem for Banach spaces}, Bull.\ London Math.\ Soc.\ \textbf{28} (1996), no.~3, 297--304.
+
+\bibitem{Koszmider2012}
+P.\ Koszmider, \emph{A $C(K)$ Banach space which does not have the Schroeder--Bernstein property}, Studia Math.\ \textbf{212} (2012), no.~2, 95--117; \href{https://arxiv.org/abs/1106.2917}{arXiv:1106.2917}.
+
+\bibitem{Tkachuk2016}
+V.\ V.\ Tkachuk, \emph{A $C_p$-Theory Problem Book: Functional Equivalencies}, Problem Books in Mathematics, Springer, Cham, 2016.
+\end{thebibliography}
+
+\end{document}

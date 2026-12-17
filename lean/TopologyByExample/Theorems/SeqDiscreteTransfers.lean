@@ -6,9 +6,13 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Baire.Lemmas
-public import TopologyByExample.Operators.ConsolidatedPart04
-public import TopologyByExample.Theorems.DomainTheory.Bundle03
-public import TopologyByExample.Theorems.General.Bundle03
+public import TopologyByExample.Operators.LeafBundle001
+public import TopologyByExample.Operators.WedgeBlowUpCovering
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.TinyBundle048
+public import TopologyByExample.Theorems.LeafBundle015
+public import TopologyByExample.Theorems.SparseTwin005
+public import TopologyByExample.Theorems.SparseTwin012
 
 /-!
 # Sequential discreteness transfers and compact × Baire product theorem

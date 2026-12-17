@@ -1,0 +1,657 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Sph}{S^1}
+\newcommand{\adj}{\sim}
+\newcommand{\tadj}{\approx}
+\newcommand{\CEpi}{\mathrm{CEpi}}
+\newcommand{\GEpi}{\mathrm{GEpi}}
+\newcommand{\fg}{\mathrm{fg}}
+\newcommand{\proj}{\mathrm{proj}}
+\newcommand{\lab}{\ell}
+
+\title[Homogeneous Indecomposable Curves Without Circle-Likeness]{Homogeneous Indecomposable Curves Without Circle-Likeness or Solenoid Decompositions}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, directed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct a one-dimensional, homogeneous, indecomposable metric continuum $X$ that is not circle-like, is not homeomorphic to any solenoid, admits an essential continuous map onto the circle $\Sph$, and admits no continuous decomposition into tree-like continua whose quotient is a solenoid. This answers in the negative both a question of W.\ Lewis and J.\ T.\ Rogers, Jr.\ asking whether every nondegenerate homogeneous indecomposable metric continuum is circle-like, and a question of J.\ T.\ Rogers, Jr.\ asking whether every non-solenoid homogeneous indecomposable metric curve admitting an essential map onto $\Sph$ has a continuous decomposition into tree-like homogeneous curves over a solenoid. The continuum $X$ is realized as the adjacency quotient of the inverse limit of a pointed-cofinal tower of finite connected graph covers over a generic projective Fra\"iss\'e sequence of finite connected graphs and connected epimorphisms. Homogeneity is established by contracting a marked adjacency class, interleaving the resulting pointed-generic base towers, and lifting the interleaving approximately to the covering tower; indecomposability is forced by dominating two-sheeted covers whose sheet switches are confined above a single vertex. Projecting onto a finite test graph made of two disjoint eight-cycles joined by a path of length two obstructs circle-likeness via a first-gap argument and yields two continuous maps $X \to \Sph$ that are $\Z$-linearly independent modulo exponentials of continuous real-valued functions, ruling out any continuous open and closed surjection onto a solenoid with tree-like fibers.
+\end{abstract}
+\JournalMasthead{TBE-J-00009}{1.0.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra, reviewed by Claude Opus 5.5; directed by Deklan Webster. Settles \TbeOp{0172} and \TbeOp{0339}. Article page: \url{https://topologybyexample.com/journal/00009/}. CC BY 4.0.}
+
+\section{Introduction}
+
+A \emph{metric continuum} is a nonempty, compact, connected metrizable space; it is \emph{nondegenerate} if it has at least two points, and a \emph{curve} if its covering dimension is~$1$. A continuum $X$ is \emph{homogeneous} if for every $x, y \in X$ there is a self-homeomorphism $h : X \xrightarrow{\sim} X$ with $h(x) = y$, and \emph{indecomposable} if it cannot be written as the union of two proper subcontinua.
+
+The classification of one-dimensional homogeneous continua has been a central theme of continuum theory since Bing's characterization of the simple closed curve~\cite{Bing1960}, Burgess's study of almost chainable homogeneous continua~\cite{Burgess1961}, Case's construction of a homogeneous curve containing an arc that is neither a simple closed curve nor a solenoid~\cite{Case1961}, Hagopian's characterization of solenoids~\cite{Hagopian1977}, and Rogers's structural and decomposition theorems~\cite{Rogers1982a,Rogers1982b}. For homogeneous \emph{indecomposable} continua, however, all classical examples—the pseudo-arc, solenoids, and solenoids of pseudo-arcs—are circle-like, and every known non-solenoid homogeneous indecomposable curve with nontrivial first \v{C}ech cohomology decomposed continuously into tree-like homogeneous curves over a solenoid.
+
+Recall that a metric continuum $(X, d)$ is \emph{circle-like} if for every $\varepsilon > 0$ there exists a continuous surjection $f : X \to \Sph$ whose point-preimages have diameter strictly less than $\varepsilon$. A \emph{solenoid} is a space homeomorphic to
+\[
+  \Sigma_{\mathbf{m}} \;=\; \bigl\{\, x \in (\Sph)^{\N} : \forall k \in \N,\; x_{k+1}^{m_k} = x_k \,\bigr\}
+\]
+for a sequence of integers $\mathbf{m} = (m_k)_{k \in \N}$ with $m_k \ge 2$ for all $k$, where $\Sph = \{z \in \mathbb{C} : |z| = 1\}$ is the unit circle. A \emph{tree-like continuum} is a metric continuum $K$ such that every finite open cover of $K$ admits a finite refinement by nonempty open sets $U_1, \dots, U_m$ ($m \ge 1$) of order at most $2$ (no three distinct members intersect) whose nerve is a tree: connected, with exactly $m - 1$ unordered intersecting pairs $\{i, j\}$ ($i < j$). A \emph{continuous decomposition} of a compact Hausdorff space $X$ onto a Hausdorff quotient $Y$ is a continuous, open, closed surjection $\pi : X \to Y$ (whose fibers are automatically compact).
+
+This background led to two open questions in the literature:
+\begin{enumerate}[label=(\arabic*)]
+  \item W.\ Lewis and J.\ T.\ Rogers, Jr.\ (\cite[Ch.\ 34, Question~10, p.~305]{Lewis2007}, catalogued as \TbeOp{0172}): Is every nondegenerate homogeneous indecomposable metric continuum circle-like?
+  \item J.\ T.\ Rogers, Jr.\ (\cite[Ch.\ 20, Question~22, p.~309]{Rogers1990}, catalogued as \TbeOp{0339}): If $X$ is a homogeneous indecomposable metric curve admitting a non-nullhomotopic continuous map onto $\Sph$ and $X$ is not a solenoid, must $X$ admit a continuous decomposition into tree-like homogeneous curves whose quotient is a solenoid?
+\end{enumerate}
+
+In this paper we answer both questions in the negative with a single construction. Write $\exp(t) = e^{it} \in \Sph$ for $t \in \R$.
+
+\begin{theorem}\label{thm:main}
+There exists a nondegenerate, homogeneous, indecomposable metric continuum $X$ of covering dimension $\dim(X) = 1$ with the following properties:
+\begin{enumerate}[label=(\roman*)]
+  \item $X$ is not circle-like;
+  \item there exist continuous maps $g_0, g_1 : X \to \Sph$ such that whenever $a, b \in \Z$ and $F : X \to \R$ is continuous with $\exp(F(x)) = g_0(x)^a g_1(x)^b$ for all $x \in X$, necessarily $a = b = 0$; in particular, $g_0$ is not nullhomotopic and $X$ is not homeomorphic to any solenoid;
+  \item $X$ admits no continuous, open, closed surjection onto a solenoid whose fibers are all tree-like continua.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:answers}
+Both Lewis and Rogers's circle-likeness question (\TbeOp{0172}) and Rogers's solenoid-decomposition question (\TbeOp{0339}) have negative answers.
+\end{corollary}
+
+\begin{remark}[Literature context]
+Our construction builds on the projective Fra\"iss\'e method of Irwin and Solecki~\cite{IrwinSolecki2006} and specifically the combinatorial model for the Menger curve via finite connected graphs and connected epimorphisms of Panagiotopoulos and Solecki~\cite{PanagiotopoulosSolecki2022}. Literature searches through 2026 located no prior construction of a homogeneous indecomposable metric curve failing to be circle-like or lacking a solenoid decomposition into tree-like curves; no priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Finite graphs, connected epimorphisms, and finite covers}
+
+Throughout this paper, a \emph{graph} $A = (V(A), \adj_A)$ is a nonempty finite set $V(A)$ equipped with a reflexive, symmetric relation $\adj_A$ that is \emph{connected}: for every predicate $P$ on $V(A)$, if $P(x) \iff P(y)$ whenever $x \adj_A y$, then $P(x) \iff P(y)$ for all $x, y \in V(A)$. A subset $S \subseteq V(A)$ is \emph{connected} (or \emph{joined}) in $A$ if every predicate $P$ on $V(A)$ that is constant across edges inside $S$ is constant on $S$.
+
+\begin{definition}[Graph epimorphisms and connected epimorphisms]
+A \emph{graph epimorphism} $f : A \to B$ between graphs is a surjection $f : V(A) \to V(B)$ that preserves edges ($x \adj_A y \implies f(x) \adj_B f(y)$) and lifts edges: whenever $a \adj_B b$, there exist $x, y \in V(A)$ with $f(x) = a$, $f(y) = b$, and $x \adj_A y$. A \emph{connected epimorphism} is a graph epimorphism whose fibers $f^{-1}(b)$ ($b \in V(B)$) are connected in $A$. We write $\GEpi(A, B)$ and $\CEpi(A, B)$ for the sets of graph epimorphisms and connected epimorphisms from $A$ to $B$.
+\end{definition}
+
+It is immediate that graph epimorphisms compose. Connected epimorphisms also compose, and more generally pull back connected subsets to connected subsets: if $f \in \CEpi(A, B)$ and $S \subseteq V(B)$ is connected in $B$, then $f^{-1}(S)$ is connected in $A$. Indeed, choose a section $s : V(B) \to V(A)$ with $f \circ s = \mathrm{id}$. If $P$ is constant across edges in $f^{-1}(S)$, then connectedness of each fiber gives $P(u) \iff P(s(f(u)))$ for all $u \in f^{-1}(S)$, and edge-lifting shows that $b \mapsto P(s(b))$ is constant across edges in $S$, hence constant on $S$.
+
+\begin{definition}[Finite covers and cover maps]
+A \emph{cover} of a graph $A$ is a graph $E$ together with a surjection $r : V(E) \to V(A)$ preserving edges and satisfying the \emph{unique one-edge lifting property}: for every $x \in V(E)$ and $y \in V(A)$ with $r(x) \adj_A y$, there exists a unique $z \in V(E)$ such that $x \adj_E z$ and $r(z) = y$. A \emph{sheeted graph} over $A$ is defined identically except that $V(E)$ need not be nonempty or connected and $r$ need not be surjective.
+
+Given covers $r_C : E_C \to A$ and $r_D : E_D \to B$ and a vertex map $f : V(A) \to V(B)$, a \emph{cover map} $g : C \to D$ over $f$ is an edge-preserving map $g : V(E_C) \to V(E_D)$ satisfying $r_D \circ g = f \circ r_C$.
+\end{definition}
+
+\begin{lemma}[Uniqueness of cover maps]\label{lem:cover-unique}
+If $u, v : C \to D$ are cover maps over the same map $f : V(A) \to V(B)$ and $u(x_0) = v(x_0)$ for some $x_0 \in V(E_C)$, then $u = v$.
+\end{lemma}
+
+\begin{proof}
+Let $P(x)$ assert $u(x) = v(x)$. If $x \adj_{E_C} y$ and $u(x) = v(x)$, then both $u(y)$ and $v(y)$ are adjacent in $E_D$ to $u(x) = v(x)$ and project under $r_D$ to $f(r_C(y))$; by unique one-edge lifting in $D$, $u(y) = v(y)$. By symmetry of $\adj_{E_C}$ and connectedness of $E_C$, $P$ holds everywhere.
+\end{proof}
+
+\begin{lemma}[Connected components of sheeted graphs]\label{lem:sheet-component}
+Let $S = (V, \adj, r)$ be a sheeted graph over a graph $A$, and fix $u \in V$. Let $V_u \subseteq V$ be the set of vertices $v \in V$ such that $P(u) \iff P(v)$ for every predicate $P$ on $V$ constant across edges of $S$. Then $(V_u, \adj \upharpoonright V_u, r \upharpoonright V_u)$ is a cover of $A$.
+\end{lemma}
+
+\begin{proof}
+The induced graph on $V_u$ is finite, nonempty ($u \in V_u$), reflexive, symmetric, and connected (any edge-invariant predicate $P$ on $V_u$ extends to $Q(v) \equiv (v \in V_u \land P(v))$ on $V$, which is edge-invariant on $V$ since $V_u$ is closed under edges). Because $V_u$ is closed under edges, unique one-edge lifting restricts to $V_u$. Finally, the set $\{a \in V(A) : \exists v \in V_u,\, r(v) = a\}$ contains $r(u)$ and is invariant under $\adj_A$ by one-edge lifting, so connectedness of $A$ gives surjectivity onto $V(A)$.
+\end{proof}
+
+\begin{lemma}[Amalgamation of connected epimorphisms]\label{lem:amalgamate}
+Let $f \in \CEpi(B, A)$ and $g \in \CEpi(C, A)$. Then there exist a graph $D$ with $|V(D)| \le |V(B)| \cdot |V(C)|$ and maps $p \in \CEpi(D, B)$, $q \in \CEpi(D, C)$ such that $f \circ p = g \circ q$.
+\end{lemma}
+
+\begin{proof}
+More generally, call a relation $R \subseteq V(B) \times V(C)$ a \emph{span} if: (i) for every $x \adj_B y$ there exist $a \adj_C b$ with $R(x, a)$ and $R(y, b)$; (ii) symmetrically for every $a \adj_C b$; (iii) each row $\{a : R(x, a)\}$ is connected in $C$; and (iv) each column $\{x : R(x, a)\}$ is connected in $B$. Equipping $V(D) = \{(x, a) \in V(B) \times V(C) : R(x, a)\}$ with coordinatewise adjacency $(x, a) \adj_D (y, b) \iff (x \adj_B y \land a \adj_C b)$ yields a graph $D$ (nonempty by applying (i) to a reflexive loop, and connected because every row is connected and $B$ is connected) whose projections $p : D \to B$ and $q : D \to C$ are connected epimorphisms.
+
+For $f \in \CEpi(B, A)$ and $g \in \CEpi(C, A)$, the fiber product $R(x, a) \iff f(x) = g(a)$ is a span: (i) and (ii) follow from edge-lifting for $g$ and $f$, while (iii) and (iv) are the fiber-connectedness of $g$ and $f$. Clearly $|V(D)| \le |V(B)| \cdot |V(C)|$ and $f \circ p = g \circ q$.
+\end{proof}
+
+\begin{lemma}[Pullback of covers and surjectivity of cover maps]\label{lem:pullback}
+Let $f \in \CEpi(A, B)$ and let $r_D : E_D \to B$ be a cover.
+\begin{enumerate}[label=(\roman*)]
+  \item The fiber product $V(E^*) = \{(a, y) \in V(A) \times V(E_D) : f(a) = r_D(y)\}$ with coordinatewise adjacency and first projection $r^*(a, y) = a$ is a cover $D^* = f^* D$ of $A$ with $|V(E^*)| \le |V(A)| \cdot |V(E_D)|$, and the second projection $\mathrm{pr}_2 : D^* \to D$ is a cover map over $f$.
+  \item If $C$ is any cover of $A$ and $g : C \to D$ is a cover map over $f$, then for every $(a, y) \in V(E^*)$ there exists $x \in V(E_C)$ with $r_C(x) = a$ and $g(x) = y$. Consequently, $g$ is a graph epimorphism $E_C \to E_D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Choose a section $s : V(B) \to V(A)$ of $f$. For any edge-invariant predicate $P$ on $V(E^*)$, connectedness of the fiber $f^{-1}(r_D(y))$ implies $P(a, y) \iff P(s(r_D(y)), y)$ whenever $f(a) = r_D(y)$, and edge-lifting for $f$ shows that $y \mapsto P(s(r_D(y)), y)$ is edge-invariant on $E_D$, hence constant. Thus $E^*$ is connected. Surjectivity of $r^*$ follows from surjectivity of $r_D$, and unique one-edge lifting for $r^*$ follows directly from unique one-edge lifting for $r_D$.
+
+(ii) On $V(E^*)$, let $P(a, y)$ assert that there exists $x \in V(E_C)$ with $r_C(x) = a$ and $g(x) = y$. Fix any $x_0 \in V(E_C)$; then $P(r_C(x_0), g(x_0))$ holds. If $(a, y) \adj_{E^*} (a', y')$ and $P(a, y)$ is witnessed by $x$, then unique lifting in $C$ produces $x' \in V(E_C)$ with $x \adj_{E_C} x'$ and $r_C(x') = a'$. Since $g(x')$ and $y'$ are both adjacent to $g(x) = y$ in $E_D$ and both project to $f(a') = r_D(y')$, unique lifting in $D$ yields $g(x') = y'$, so $P(a', y')$ holds. By connectedness of $E^*$, $P$ holds everywhere.
+
+Surjectivity of $g$ follows immediately from surjectivity of $f$. To lift an edge $y \adj_{E_D} y'$, lift the base edge $r_D(y) \adj_B r_D(y')$ along $f$ to $a \adj_A a'$, choose $x \in V(E_C)$ with $r_C(x) = a$ and $g(x) = y$, and lift $a \adj_A a'$ in $C$ to $x \adj_{E_C} x'$ with $r_C(x') = a'$; by unique lifting in $D$, $g(x') = y'$.
+\end{proof}
+
+We also record two simple cover constructions over arbitrary graphs:
+\begin{itemize}
+  \item \emph{Pointed pullback along any graph homomorphism:} If $D$ is a cover of $B$, $f : V(A) \to V(B)$ preserves edges, and $f(a) = r_D(d)$, then $\{(u, v) \in V(A) \times V(E_D) : f(u) = r_D(v)\}$ with coordinatewise adjacency is a sheeted graph over $A$. Taking the connected component of $(a, d)$ via \cref{lem:sheet-component} produces a cover $C$ of $A$, a cover map $g : C \to D$ over $f$, and $c \in V(E_C)$ with $r_C(c) = a$ and $g(c) = d$.
+  \item \emph{Fiber product of two covers of $A$:} Given covers $C, D$ of $A$, the set $\{(x, y) \in V(E_C) \times V(E_D) : r_C(x) = r_D(y)\}$ with coordinatewise adjacency is a sheeted graph over $A$. Picking any $(c, d)$ with $r_C(c) = r_D(d)$ and taking its connected component yields a cover $E$ of $A$ with cover maps $E \to C$ and $E \to D$ over $\mathrm{id}_A$.
+\end{itemize}
+
+\section{Generic base towers, cofinal cover towers, and the adjacency quotient}
+
+A \emph{graph sequence} $S = (G_n, \pi^n_m)$ is an inverse sequence of graphs $G_n$ ($n \in \N$) and graph epimorphisms $\pi^n_m \in \GEpi(G_n, G_m)$ ($m \le n$) with $\pi^n_n = \mathrm{id}_{G_n}$ and $\pi^m_k \circ \pi^n_m = \pi^n_k$. A \emph{tower} $T = (A_n, \pi^n_m)$ is a graph sequence whose bonding maps lie in $\CEpi(A_n, A_m)$. A tower $T$ is \emph{generic} if for every $n \in \N$, every graph $B$, and every $f \in \CEpi(B, A_n)$, there exist $m \ge n$ and $g \in \CEpi(A_m, B)$ such that $f \circ g = \pi^m_n$.
+
+\begin{proposition}[Existence of a generic tower]\label{prop:generic-tower}
+There exists a generic tower $T = (A_n, \pi^n_m)$ with $|V(A_0)| = 1$.
+\end{proposition}
+
+\begin{proof}
+For any graph $A$ and integer $k \ge 0$, there are only finitely many isomorphism types of pairs $(B, f)$ with $|V(B)| \le k$ and $f \in \CEpi(B, A)$ (each is encoded by a size $s \le k$, a relation on $\{1, \dots, s\}$, and a vertex map to $V(A)$). Indeed, for $k = 0$ there are no such pairs and we take $D(A, 0) = A$ with $p_{A, 0} = \mathrm{id}_A$; for $k \ge 1$, repeatedly applying \cref{lem:amalgamate} over these finitely many types yields a graph $D(A, k)$ and $p_{A, k} \in \CEpi(D(A, k), A)$ through which every $f \in \CEpi(B, A)$ with $|V(B)| \le k$ factors.
+
+Define $A_0$ to be the one-vertex graph, and inductively set $A_{n+1} = D(A_n, |V(A_n)| \cdot n)$ with immediate bonding map $\pi^{n+1}_n = p_{A_n, |V(A_n)| \cdot n}$. Composing these maps defines a tower $T$. Given $n \in \N$ and $f \in \CEpi(B, A_n)$, put $m = \max(n, |V(B)|)$. Applying \cref{lem:amalgamate} to $\pi^m_n \in \CEpi(A_m, A_n)$ and $f \in \CEpi(B, A_n)$ produces a graph $D$ with $|V(D)| \le |V(A_m)| \cdot |V(B)| \le |V(A_m)| \cdot m$ and maps $u \in \CEpi(D, A_m)$, $v \in \CEpi(D, B)$ with $\pi^m_n \circ u = f \circ v$. By construction of $A_{m+1}$, there exists $g \in \CEpi(A_{m+1}, D)$ with $u \circ g = \pi^{m+1}_m$. Then $v \circ g \in \CEpi(A_{m+1}, B)$ satisfies $f \circ (v \circ g) = \pi^m_n \circ u \circ g = \pi^{m+1}_n$.
+\end{proof}
+
+\begin{definition}[Cover towers and pointed cofinality]
+A \emph{cover tower} $C$ over a tower $T = (A_n, \pi^n_m)$ consists of a cover $r_n : E_n \to A_n$ for each $n \in \N$ and graph epimorphisms $\tilde{\pi}^n_m \in \GEpi(E_n, E_m)$ ($m \le n$) forming a graph sequence $C_{\mathrm{seq}} = (E_n, \tilde{\pi}^n_m)$ such that $r_m \circ \tilde{\pi}^n_m = \pi^n_m \circ r_n$ for all $m \le n$.
+
+For any graph sequence $S = (G_n, \pi^n_m)$, its \emph{thread space} is the inverse limit
+\[
+  P(S) \;=\; \bigl\{\, x \in \prod_{n \in \N} V(G_n) : \forall m \le n,\; \pi^n_m(x_n) = x_m \,\bigr\},
+\]
+equipped with the subspace topology from the product of discrete spaces $V(G_n)$. A cover tower $C$ over $T$ induces a continuous projection $\proj : P(C_{\mathrm{seq}}) \to P(T)$, $\proj(x)_n = r_n(x_n)$. We say $C$ is \emph{pointed cofinal} if for every $n \in \N$, every cover $D$ of $A_n$, every thread $x \in P(C_{\mathrm{seq}})$, and every $d \in V(E_D)$ with $r_D(d) = r_n(x_n)$, there exist $m \ge n$ and a cover map $g : C_m \to D$ over $\pi^m_n$ such that $g(x_m) = d$.
+\end{definition}
+
+\begin{proposition}[Existence of a pointed-cofinal cover tower]\label{prop:cofinal-cover}
+Every tower $T$ admits a pointed-cofinal cover tower $C$.
+\end{proposition}
+
+\begin{proof}
+Call a cover $E$ of a graph $A$ \emph{rich} for a cover $D$ of $A$ if for every $x \in V(E)$ and $y \in V(E_D)$ with $r_E(x) = r_D(y)$, there exists a cover map $g : E \to D$ over $\mathrm{id}_A$ with $g(x) = y$. Note that if $E$ is rich for $D$ and $E' \to E$ is a cover map over $\mathrm{id}_A$, then $E'$ is rich for $D$.
+
+We first construct a rich cover for a single cover $D$ of $A$. Let $L(D)$ be the set of pairs $(a, \tau)$ where $a \in V(A)$ and $\tau : V(E_D) \to V(E_D)$ is a map whose image is the entire fiber $r_D^{-1}(a)$. Equip $L(D)$ with adjacency $(a, \tau) \adj (b, \sigma) \iff \forall i \in V(E_D),\, \tau(i) \adj_{E_D} \sigma(i)$ and projection $(a, \tau) \mapsto a$. This is a sheeted graph over $A$: given $(a, \tau)$ and $a \adj_A b$, lifting each $\tau(i)$ uniquely along $a \adj_A b$ defines $\sigma(i)$, and $\sigma$ hits every $y \in r_D^{-1}(b)$ because lifting $y$ backwards along $b \adj_A a$ gives $z \in r_D^{-1}(a)$, which equals $\tau(i)$ for some $i$, forcing $\sigma(i) = y$ by uniqueness. Pick any $z_0 \in V(E_D)$ and let $\tau_0(y) = y$ if $r_D(y) = r_D(z_0)$ and $z_0$ otherwise; taking the connected component of $(r_D(z_0), \tau_0)$ via \cref{lem:sheet-component} yields a cover $E$ of $A$. Given $(a, \tau) \in V(E)$ and $y \in r_D^{-1}(a)$, choose $i$ with $\tau(i) = y$; then $(b, \sigma) \mapsto \sigma(i)$ is a cover map $E \to D$ over $\mathrm{id}_A$ sending $(a, \tau)$ to $y$. Thus $E$ is rich for $D$.
+
+For any graph $A$ and integer $k \ge 0$, taking $U(A, 0) = \mathrm{id}_A$ and, for $k \ge 1$, taking iterated fiber products of rich covers over the finitely many isomorphism types of covers $D$ of $A$ with $|V(E_D)| \le k$ produces a cover $U(A, k)$ of $A$ that is rich for every cover of $A$ of size at most $k$.
+
+Now define $C_0$ to be the trivial cover $\mathrm{id} : A_0 \to A_0$. Given $C_n$ over $A_n$, pull $C_n$ back along $\pi^{n+1}_n$ via \cref{lem:pullback}(i) and take the fiber product over $A_{n+1}$ with $U(A_{n+1}, |V(A_{n+1})| \cdot n)$ to obtain a cover $C_{n+1}$ of $A_{n+1}$ together with a cover map $p_n : C_{n+1} \to C_n$ over $\pi^{n+1}_n$ (which is in $\GEpi(E_{n+1}, E_n)$ by \cref{lem:pullback}(ii)). Composing the $p_n$ gives a cover tower $C$. To verify pointed cofinality, let $D$ be a cover of $A_n$, $x \in P(C_{\mathrm{seq}})$, and $d \in V(E_D)$ with $r_D(d) = r_n(x_n)$. Put $l = \max(n, |V(E_D)|)$ and $f = \pi^{l+1}_n$. By \cref{lem:pullback}(i), the pullback $f^* D$ over $A_{l+1}$ has size at most $|V(A_{l+1})| \cdot |V(E_D)| \le |V(A_{l+1})| \cdot l$, so $C_{l+1}$ is rich for $f^* D$. Since $f(r_{l+1}(x_{l+1})) = r_n(x_n) = r_D(d)$, there is a cover map $g : C_{l+1} \to f^* D$ over $\mathrm{id}_{A_{l+1}}$ sending $x_{l+1}$ to $(r_{l+1}(x_{l+1}), d)$. Composing with $\mathrm{pr}_2 : f^* D \to D$ yields a cover map $C_{l+1} \to D$ over $\pi^{l+1}_n$ sending $x_{l+1}$ to $d$.
+\end{proof}
+
+We now record the standard compactness properties of the thread space $P(S)$ of any graph sequence $S = (G_n, \pi^n_m)$. Two threads $x, y \in P(S)$ are \emph{adjacent}, written $x \tadj y$, if $x_n \adj_{G_n} y_n$ for all $n \in \N$.
+
+\begin{lemma}[Compactness properties of thread spaces]\label{lem:threads}
+Let $S = (G_n, \pi^n_m)$ be a graph sequence.
+\begin{enumerate}[label=(\roman*)]
+  \item $P(S)$ is a nonempty compact Hausdorff zero-dimensional space, and the adjacency relation $\{(x, y) : x \tadj y\}$ is closed in $P(S) \times P(S)$.
+  \item \emph{(Edge lifting)} For every $n \in \N$ and every $a \adj_{G_n} b$, there exist $x, y \in P(S)$ with $x_n = a$, $y_n = b$, and $x \tadj y$. In particular, every coordinate projection $x \mapsto x_n$ is surjective.
+  \item \emph{(Finite approximation)} If $F_0 \supseteq F_1 \supseteq \cdots$ is a decreasing sequence of closed subsets of a compact space $K$ whose intersection lies in an open set $U \subseteq K$, then for every $n$ there exists $m \ge n$ with $F_m \subseteq U$. Consequently:
+  \begin{itemize}
+    \item for every open $U \subseteq P(S)^2$ containing the diagonal (respectively, the adjacency relation) and every $n$, there exists $m \ge n$ such that $x_m = y_m$ (respectively, $x_m \adj_{G_m} y_m$) implies $(x, y) \in U$;
+    \item every clopen subset $U \subseteq P(S)$ depends only on $x_m$ for some $m \ge n$;
+    \item for every open $U \subseteq P(S)$, $x \in U$, and $n$, there exists $m \ge n$ such that $\{y \in P(S) : y_m = x_m\} \subseteq U$.
+  \end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Each compatibility equation $\pi^n_m(x_n) = x_m$ is closed in $\prod_k V(G_k)$, so $P(S)$ is compact Hausdorff and zero-dimensional; similarly $\tadj$ is a countable intersection of closed sets.
+(ii) For each $k \in \N$, let $F_k \subseteq (\prod_i V(G_i))^2$ consist of pairs $(x, y)$ with $x_n = a$, $y_n = b$, compatible up to level $k$, and with $x_i \adj_{G_i} y_i$ for all $i \le k$. Each $F_k$ is closed, $F_{k+1} \subseteq F_k$, and $F_k \neq \emptyset$ by lifting $a \adj_{G_n} b$ along $\pi^{\max(n,k)}_n$ and projecting downward. Compactness gives $(x, y) \in \bigcap_k F_k$, which is an adjacent pair of threads lifting $a \adj_{G_n} b$. Taking $a = b$ shows surjectivity of $x \mapsto x_n$ and nonemptiness of $P(S)$.
+(iii) If $F_m \setminus U \neq \emptyset$ for all $m \ge n$, then $\bigcap_k (F_k \setminus U) \neq \emptyset$ by compactness, contradicting $\bigcap_k F_k \subseteq U$. The three consequences follow by taking $F_k = \{(x, y) : x_k = y_k\}$, $F_k = \{(x, y) : x_k \adj_{G_k} y_k\}$, and (for clopen $U$) applying the diagonal case to $(U \times U) \cup (U^c \times U^c)$, or (for $x \in U$) to $(\{x\}^c \times P(S)) \cup (U \times U)$.
+\end{proof}
+
+\begin{lemma}[Incidence refinement and transitivity of adjacency]\label{lem:transitivity}
+Let $T$ be a generic tower and let $C$ be a cover tower over $T$.
+\begin{enumerate}[label=(\roman*)]
+  \item For every $x, y, z \in P(T)$ with $x \tadj y$ and $x \tadj z$, we have $y = x$, $z = x$, or $y = z$.
+  \item For every $x, y, z \in P(C_{\mathrm{seq}})$ with $x \tadj y$ and $x \tadj z$, we have $y = x$, $z = x$, or $y = z$.
+  \item In both $P(T)$ and $P(C_{\mathrm{seq}})$, the adjacency relation $\tadj$ is an equivalence relation whose equivalence classes have cardinality at most~$2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For any graph $A$, define its \emph{incidence refinement} $\mathrm{Ref}(A)$ with vertex set $\{(a, b) \in V(A)^2 : a \adj_A b\}$ and adjacency $(a, b) \adj (a', b') \iff (a = a') \lor (a = b' \land b = a')$. Then $\mathrm{Ref}(A)$ is a graph (each $(a, b)$ is adjacent to the hub $(a, a)$, and $(a, b) \adj (b, a)$ connects hubs across edges of $A$), and the first projection $\rho_A : \mathrm{Ref}(A) \to A$ is a connected epimorphism (each fiber $\{(a, b) : a \adj_A b\}$ is a clique). Moreover, if $u \adj v$ and $u \adj w$ in $\mathrm{Ref}(A)$, then $\rho_A(v) = \rho_A(u)$, $\rho_A(w) = \rho_A(u)$, or $\rho_A(v) = \rho_A(w)$ (since at most one non-hub neighbor of $u = (a, b)$ lies outside its fiber, namely $(b, a)$).
+
+Now let $x, y, z \in P(T)$ satisfy $x \tadj y$ and $x \tadj z$. For any $n \in \N$, genericity of $T$ yields $m \ge n$ and $g \in \CEpi(A_m, \mathrm{Ref}(A_n))$ with $\rho_{A_n} \circ g = \pi^m_n$. Applying the refinement property to $g(x_m) \adj g(y_m)$ and $g(x_m) \adj g(z_m)$ gives $y_n = x_n$, $z_n = x_n$, or $y_n = z_n$. If $x, y, z$ were pairwise distinct, they would differ at all stages above some $n_0$, contradicting this trichotomy at $n_0$.
+
+(ii) Let $x, y, z \in P(C_{\mathrm{seq}})$ with $x \tadj y$ and $x \tadj z$. Then $\proj(x) \tadj \proj(y)$ and $\proj(x) \tadj \proj(z)$ in $P(T)$, so by (i) two of $\proj(x), \proj(y), \proj(z)$ are equal. If $u, v \in \{x, y, z\}$ have $\proj(u) = \proj(v)$, then at every stage $n$ both $u_n$ and $v_n$ are adjacent to $x_n$ in $E_n$ and have the same projection $r_n(u_n) = r_n(v_n)$; unique one-edge lifting in $C_n$ gives $u_n = v_n$ for all $n$, hence $u = v$.
+
+(iii) Reflexivity and symmetry are immediate. If $x \tadj y$ and $y \tadj z$, applying (i) or (ii) to $y \tadj x$ and $y \tadj z$ yields $x = y$, $z = y$, or $x = z$; in all three cases $x \tadj z$.
+\end{proof}
+
+\begin{proposition}[The adjacency quotient and its dimension]\label{prop:quotient-dim}
+Let $S = (G_n, \pi^n_m)$ be a graph sequence whose adjacency relation $\tadj$ is transitive and has equivalence classes of size at most~$2$. Let $X = P(S) / {\tadj}$ with quotient map $q : P(S) \to X$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $q$ is a closed, proper continuous surjection, and $X$ is a nonempty, compact, connected, metrizable space;
+  \item the covering dimension of $X$ satisfies $\dim(X) \le 1$;
+  \item if $X$ is nondegenerate, then $\dim(X) = 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Compactness and nonemptiness follow from \cref{lem:threads}(i). For any closed $F \subseteq P(S)$, $q^{-1}(q(F)) = \mathrm{pr}_2(\{(x, y) : x \tadj y\} \cap (F \times P(S)))$ is the continuous image of a compact set, hence closed, so $q$ is a closed map. Each fiber $q^{-1}(q(x)) = \{y : y \tadj x\}$ is closed, hence compact, so $q$ is proper. Thus $q \times q$ is closed, and the diagonal $\Delta_X = (q \times q)(\{(x, y) : x \tadj y\})$ is closed in $X \times X$, making $X$ Hausdorff (and hence normal).
+
+To see that $X$ is second countable (hence metrizable by Urysohn's metrization theorem), for each $n \in \N$ and $W \subseteq V(G_n)$ put $C_{n,W} = \{x \in P(S) : x_n \in W\}$ and $O_{n,W} = X \setminus q(P(S) \setminus C_{n,W})$. There are countably many such open sets $O_{n,W}$. Given $a \in U \subseteq X$ with $U$ open, the open set $(q^{-1}(X \setminus \{a\}) \times P(S)) \cup (P(S) \times q^{-1}(U))$ contains the diagonal of $P(S)^2$, so \cref{lem:threads}(iii) gives $n \in \N$ such that $x_n = y_n$ and $q(x) = a$ imply $q(y) \in U$. Setting $W = \{x_n : x \in q^{-1}(a)\}$ gives $a \in O_{n,W} \subseteq U$.
+
+For connectedness, let $U \subseteq X$ be clopen. Then $q^{-1}(U)$ is clopen in $P(S)$, so \cref{lem:threads}(iii) gives $n \in \N$ such that $x_n = y_n \implies (q(x) \in U \iff q(y) \in U)$. By \cref{lem:threads}(ii), the predicate $P(v) \equiv (\exists x,\, x_n = v \land q(x) \in U)$ is constant across edges of $G_n$ (an edge lifts to $x \tadj y$, which have $q(x) = q(y)$), hence constant on $V(G_n)$. Thus $U = \emptyset$ or $U = X$.
+
+(ii) Let $\{U_1, \dots, U_k\}$ be a finite open cover of the compact Hausdorff (hence normal) space $X$. By the shrinking lemma, there exist closed sets $R_i \subseteq U_i$ covering $X$. The open set $\bigcap_{i=1}^k \bigl((q^{-1}(X \setminus R_i) \times P(S)) \cup (P(S) \times q^{-1}(U_i))\bigr)$ contains the diagonal of $P(S)^2$, so \cref{lem:threads}(iii) yields $n \in \N$ such that whenever $x_n = y_n$ and $q(x) \in R_i$, we have $q(y) \in U_i$. For each $v \in V(G_n)$, pick a thread $r(v)$ with $r(v)_n = v$ and an index $c(v) \in \{1, \dots, k\}$ with $q(r(v)) \in R_{c(v)}$. Then $f(x) = c(x_n)$ is continuous on $P(S)$ and satisfies $q(x) \in U_{f(x)}$ for all $x \in P(S)$.
+
+Set $F_i = q(f^{-1}(i)) \subseteq U_i$. Each $F_i$ is closed (since $q$ is closed), $\bigcup_{i=1}^k F_i = X$, and every point $p \in X$ belongs to at most two $F_i$ (because $|q^{-1}(p)| \le 2$). We now enlarge the $F_i$ to open sets $V_i \subseteq U_i$ without introducing triple intersections. Let $\mathcal{J}$ be the finite collection of all subsets $I \subseteq \{1, \dots, k\}$ of cardinality at most~$2$. For each $I \in \mathcal{J}$, the set $G_I = \bigcap_{i \notin I} (X \setminus F_i)$ is open, and $\{G_I : I \in \mathcal{J}\}$ covers $X$ (each $p \in X$ lies in $G_{\{i : p \in F_i\}}$). By the shrinking lemma, choose closed sets $K_I \subseteq G_I$ covering $X$, and define
+\[
+  V_i \;=\; U_i \cap \bigcap_{\substack{I \in \mathcal{J} \\ i \notin I}} (X \setminus K_I).
+\]
+Each $V_i$ is open with $F_i \subseteq V_i \subseteq U_i$ (if $p \in F_i$ and $i \notin I$, then $p \notin G_I \supseteq K_I$), so $\{V_1, \dots, V_k\}$ is an open refinement of $\{U_1, \dots, U_k\}$. For any $p \in X$, choose $I \in \mathcal{J}$ with $p \in K_I$; then $p \in V_i$ forces $i \in I$, so $p$ lies in at most $|I| \le 2$ sets $V_i$. Hence $\dim(X) \le 1$.
+
+(iii) If $X$ is connected, $T_1$, and contains two distinct points $x \neq y$, then $\{X \setminus \{x\}, X \setminus \{y\}\}$ is a two-element open cover. Any finite open refinement $\{V_j\}$ of order at most $1$ would consist of pairwise disjoint open (hence clopen) sets; by connectedness, the member containing $x$ would equal $X$, contradicting that it misses $x$ or $y$. Thus $\dim(X) > 0$, so $\dim(X) = 1$.
+\end{proof}
+
+\section{Indecomposability}
+
+Fix a generic tower $T = (A_n, \pi^n_m)$ with $|V(A_0)| = 1$ (\cref{prop:generic-tower}) and a pointed-cofinal cover tower $C = (r_n : E_n \to A_n, \tilde{\pi}^n_m)$ over $T$ (\cref{prop:cofinal-cover}). By \cref{lem:transitivity,prop:quotient-dim}, the adjacency quotient $X = P(C_{\mathrm{seq}}) / {\tadj}$ is a compact, connected, metrizable space of covering dimension at most~$1$. We now show that $X$ is nondegenerate and indecomposable.
+
+\begin{lemma}[Simultaneous domination of base extensions and covers]\label{lem:dominates}
+For every $n \in \N$, every $f \in \CEpi(B, A_n)$, every cover $D$ of $B$, and every cover map $g : D \to C_n$ over $f$, there exist $m \ge n$ and $e \in \GEpi(E_m, E_D)$ such that $g \circ e = \tilde{\pi}^m_n$.
+\end{lemma}
+
+\begin{proof}
+By genericity of $T$, choose $k \ge n$ and $t \in \CEpi(A_k, B)$ with $f \circ t = \pi^k_n$. Pick any $x \in P(C_{\mathrm{seq}})$. Since $f(t(r_k(x_k))) = \pi^k_n(r_k(x_k)) = r_n(x_n)$, \cref{lem:pullback}(ii) yields $d \in V(E_D)$ with $r_D(d) = t(r_k(x_k))$ and $g(d) = x_n$. Thus $u = (r_k(x_k), d)$ is a vertex of the pullback cover $t^* D$ over $A_k$ projecting to $r_k(x_k)$. By pointed cofinality of $C$, there exist $m \ge k$ and a cover map $p : C_m \to t^* D$ over $\pi^m_k$ with $p(x_m) = u$. Setting $e = \mathrm{pr}_2 \circ p : E_m \to E_D$, both $p$ and $\mathrm{pr}_2$ are graph epimorphisms by \cref{lem:pullback}(ii), so $e \in \GEpi(E_m, E_D)$. Moreover, $g \circ e$ and $\tilde{\pi}^m_n$ are both cover maps $C_m \to C_n$ over $\pi^m_n$ sending $x_m$ to $g(d) = x_n = \tilde{\pi}^m_n(x_m)$, so $g \circ e = \tilde{\pi}^m_n$ by \cref{lem:cover-unique}.
+\end{proof}
+
+\begin{lemma}[Localized sheet-flipping double cover]\label{lem:sheet-stage}
+For every $n \in \N$ and every $a \in V(E_n)$, there exist $m \ge n$ and a function $\sigma : V(E_m) \to \{0, 1\}$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item whenever $x \adj_{E_m} y$ and $\tilde{\pi}^m_n(x) \neq a$, we have $\sigma(x) = \sigma(y)$;
+  \item for every $b \in V(E_n)$ and every $z \in \{0, 1\}$, there exists $x \in V(E_m)$ with $\tilde{\pi}^m_n(x) = b$ and $\sigma(x) = z$;
+  \item $E_m$ contains two nonadjacent vertices.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\mathrm{Tr}(A_n)$ be the thickened graph with vertex set $V(A_n) \times \{0, 1, 2\}$ and adjacency $(u, i) \adj (v, j) \iff u \adj_{A_n} v$. The first projection $\mathrm{drop} : \mathrm{Tr}(A_n) \to A_n$ is a connected epimorphism (each fiber is a triangle).
+
+Define a cover $\widetilde{D}$ of $\mathrm{Tr}(A_n)$ with vertex set $V(E_{\widetilde{D}}) = V(E_n) \times \{0, 1, 2\} \times \{0, 1\}$ and projection $(u, i, s) \mapsto (r_n(u), i)$. For $u, v \in V(E_n)$, $i, j \in \{0, 1, 2\}$, and $s \in \{0, 1\}$, define the sheet transport
+\[
+  \tau(u, v, i, j, s) \;=\;
+  \begin{cases}
+    1 - s & \text{if } u = v = a \text{ and } \{i, j\} = \{0, 1\}, \\
+    s & \text{otherwise,}
+  \end{cases}
+\]
+and declare $(u, i, s) \adj (v, j, s')$ in $E_{\widetilde{D}}$ if and only if $u \adj_{E_n} v$ and $s' = \tau(u, v, i, j, s)$. Reflexivity holds because $\{i, i\} \neq \{0, 1\}$; symmetry holds because $\tau(v, u, j, i, \tau(u, v, i, j, s)) = s$. To verify connectedness, note that every $(u, i, s)$ is adjacent to $(u, 2, s)$, which connects via color~$2$ (where no sheet flips occur) across the connected graph $E_n$ to $(a, 2, s)$; and $(a, 2, 0) \adj (a, 0, 0) \adj (a, 1, 1) \adj (a, 2, 1)$ connects the two sheets. Unique one-edge lifting for $\widetilde{D} \to \mathrm{Tr}(A_n)$ follows from unique one-edge lifting for $C_n \to A_n$ together with the deterministic sheet update $\tau$.
+
+The map $g : E_{\widetilde{D}} \to E_n$, $g(u, i, s) = u$, is a cover map over $\mathrm{drop}$. Applying \cref{lem:dominates} yields $m \ge n$ and $e \in \GEpi(E_m, E_{\widetilde{D}})$ with $g \circ e = \tilde{\pi}^m_n$. Define $\sigma(x)$ to be the third coordinate (sheet) of $e(x)$. If $x \adj_{E_m} y$ and $\tilde{\pi}^m_n(x) \neq a$, then the first coordinate of $e(x)$ is not $a$, so $\tau$ does not flip the sheet and $\sigma(x) = \sigma(y)$. For any $b \in V(E_n)$ and $z \in \{0, 1\}$, surjectivity of $e$ gives $x \in V(E_m)$ with $e(x) = (b, 2, z)$, so $\tilde{\pi}^m_n(x) = b$ and $\sigma(x) = z$. Finally, preimages of $(a, 2, 0)$ and $(a, 2, 1)$ under $e$ cannot be adjacent in $E_m$ since $\tau(a, a, 2, 2, 0) = 0 \neq 1$.
+\end{proof}
+
+\begin{theorem}[Nondegeneracy, dimension~$1$, and indecomposability]\label{thm:indecomp}
+The quotient space $X = P(C_{\mathrm{seq}}) / {\tadj}$ is a nondegenerate, indecomposable metric continuum of covering dimension $\dim(X) = 1$.
+\end{theorem}
+
+\begin{proof}
+Fix any $a_0 \in V(E_0)$ and apply \cref{lem:sheet-stage} to obtain $m \ge 0$ and two nonadjacent vertices $u, v \in V(E_m)$. Lifting $u$ and $v$ to threads $x, y \in P(C_{\mathrm{seq}})$ via \cref{lem:threads}(ii) gives $q(x) \neq q(y)$, so $X$ is nondegenerate and hence $\dim(X) = 1$ by \cref{prop:quotient-dim}(iii).
+
+We show that no proper closed connected subset $B \subsetneq X$ can have nonempty interior $U \subseteq B$. Suppose otherwise, and pick $p \in X \setminus B$ and $p' \in U$, with $p = q(x)$ and $p' = q(y)$. By \cref{lem:threads}(iii), there exists $k \in \N$ such that $\{z : z_k = x_k\} \subseteq q^{-1}(X \setminus B)$, and then $n \ge k$ such that $\{z : z_n = y_n\} \subseteq q^{-1}(U) \subseteq q^{-1}(B)$. Put $a = x_n$ and $b = y_n$; then every thread $z$ with $z_n = a$ has $q(z) \notin B$, while every thread $z$ with $z_n = b$ has $q(z) \in B$.
+
+Apply \cref{lem:sheet-stage} to $a \in V(E_n)$ to obtain $m \ge n$ and $\sigma : V(E_m) \to \{0, 1\}$. For $s \in \{0, 1\}$, set $V_s = q(\{z \in P(C_{\mathrm{seq}}) : \sigma(z_m) = s\})$. Since $q$ is a closed map, $V_0$ and $V_1$ are closed subsets of $X$ with $V_0 \cup V_1 = X$. By \cref{lem:sheet-stage}(ii), for each $s \in \{0, 1\}$ there is $v_s \in V(E_m)$ with $\tilde{\pi}^m_n(v_s) = b$ and $\sigma(v_s) = s$; lifting $v_s$ to a thread $z$ gives $z_n = b$, hence $q(z) \in B \cap V_s$. Thus $B \cap V_0$ and $B \cap V_1$ are both nonempty. By connectedness of $B$, there exists a point $w \in B \cap V_0 \cap V_1$. Choose threads $u, v \in P(C_{\mathrm{seq}})$ with $q(u) = q(v) = w$, $\sigma(u_m) = 0$, and $\sigma(v_m) = 1$. Then $u \tadj v$, so $u_m \adj_{E_m} v_m$. Because $q(u) = w \in B$, we have $\tilde{\pi}^m_n(u_m) = u_n \neq a$, so \cref{lem:sheet-stage}(i) gives $0 = \sigma(u_m) = \sigma(v_m) = 1$, a contradiction.
+
+Finally, if $X = A \cup B$ were the union of two proper subcontinua, then $X \setminus A$ would be a nonempty open subset contained in the proper subcontinuum $B$, which is impossible. Hence $X$ is indecomposable.
+\end{proof}
+
+\section{Homogeneity}
+
+We now prove that $X$ is homogeneous. Fix any two threads $x, y \in P(C_{\mathrm{seq}})$; we will construct a homeomorphism $X \xrightarrow{\sim} X$ sending $q(x)$ to $q(y)$.
+
+\subsection{Contracting a marked adjacency class}
+
+For any graph $A$ and any edge $u \adj_A v$, let $A / \{u, v\}$ denote the graph obtained by identifying $v$ with $u$: its vertex set is $V(A) \setminus \{v\}$ (or $V(A)$ if $u = v$), with quotient map $\kappa_{u, v} : V(A) \to V(A / \{u, v\})$ sending $v \mapsto u$ and fixing all other vertices, and adjacency induced by images of edges of $A$. Then $\kappa_{u, v} \in \CEpi(A, A / \{u, v\})$ (the only nontrivial fiber is $\{u, v\}$, which is an edge). Moreover, any $f \in \CEpi(A, B)$ with $f(u) = f(v)$ factors uniquely through $\kappa_{u, v}$ as a connected epimorphism $\bar{f} \in \CEpi(A / \{u, v\}, B)$.
+
+Now let $\bar{x} = \proj(x) \in P(T)$. By \cref{lem:transitivity}(i), the adjacency class of $\bar{x}$ in $P(T)$ has size $1$ or $2$, so there exists $\bar{x}' \in P(T)$ (possibly equal to $\bar{x}$) with $\bar{x} \tadj \bar{x}'$ such that $\{z \in P(T) : \bar{x} \tadj z\} = \{\bar{x}, \bar{x}'\}$. Define the \emph{contracted tower} $T^{\bar{x}}$ with stages $A^{\bar{x}}_n = A_n / \{\bar{x}_n, \bar{x}'_n\}$, contraction maps $\kappa_n : A_n \to A^{\bar{x}}_n$, bonding maps induced by $\pi^n_m$, and \emph{marked thread} $c_x \in P(T^{\bar{x}})$ given by $(c_x)_n = \kappa_n(\bar{x}_n)$. Write $M_n = \{\bar{x}_n, \bar{x}'_n\} \subseteq V(A_n)$.
+
+Call a stage $k \ge n$ \emph{safe} for $n$ (with respect to $M$) if whenever $a \in M_k$ and $a \adj_{A_k} b$, we have $\pi^k_n(b) \in M_n$.
+
+\begin{lemma}[Existence of safe stages]\label{lem:safe-stage}
+For every $n \in \N$, there exists $k \ge n$ that is safe for $n$.
+\end{lemma}
+
+\begin{proof}
+The adjacency class $K = \{z \in P(T) : \bar{x} \tadj z\} = \{\bar{x}, \bar{x}'\}$ is closed in $P(T)$. The open set
+\[
+  U \;=\; \bigl((P(T) \setminus K) \times P(T)\bigr) \cup \bigl(P(T) \times \{w \in P(T) : w_n \in M_n\}\bigr)
+\]
+contains the adjacency relation $\tadj$ on $P(T)$ (if $z \in K$ and $z \tadj w$, then $w \in K$ by transitivity, so $w_n \in M_n$). By \cref{lem:threads}(iii), there exists $k \ge n$ such that $z_k \adj_{A_k} w_k$ implies $(z, w) \in U$. Given $a \in M_k$ and $a \adj_{A_k} b$, pick $z \in K$ with $z_k = a$ and $w \in P(T)$ with $w_k = b$; then $(z, w) \in U$ and $z \in K$, so $\pi^k_n(b) = w_n \in M_n$.
+\end{proof}
+
+A tower $S = (B_n, \sigma^n_m)$ with a marked thread $c \in P(S)$ is \emph{pointed generic} at $c$ if for every $n \in \N$, every graph $B$, every $f \in \CEpi(B, B_n)$, and every $b \in V(B)$ with $f(b) = c_n$, there exist $m \ge n$ and $g \in \CEpi(B_m, B)$ such that $f \circ g = \sigma^m_n$ and $g(c_m) = b$.
+
+\begin{lemma}[Amalgamation with two reserved vertices]\label{lem:reserve}
+Let $f \in \CEpi(B, A)$ and $g \in \CEpi(C, A)$. Let $B^{(3)}$ be the tripled graph on $V(B) \times \{0, 1, 2\}$ with adjacency $(u, i) \adj (v, j) \iff u \adj_B v$ and projection $\mathrm{fold} \in \CEpi(B^{(3)}, B)$. Suppose $u, v \in V(B^{(3)})$ and $b \in V(C)$ satisfy: for every $w \in \{u, v\}$ and every $z \in V(B^{(3)})$ with $w \adj_{B^{(3)}} z$, we have $f(\mathrm{fold}(z)) = g(b)$. Then there exist a graph $D$ and maps $p \in \CEpi(D, B^{(3)})$, $q \in \CEpi(D, C)$ such that $(f \circ \mathrm{fold}) \circ p = g \circ q$ and $p(d) \in \{u, v\} \implies q(d) = b$ for all $d \in V(D)$.
+\end{lemma}
+
+\begin{proof}
+Pick a color $c_0 \in \{0, 1, 2\}$ distinct from the second coordinates of $u$ and $v$, and define $\sigma : V(B^{(3)}) \to V(B^{(3)})$ by $\sigma(w, i) = (w, c_0)$. Then $\sigma(z) \notin \{u, v\}$, $\mathrm{fold}(\sigma(z)) = \mathrm{fold}(z)$, and $z \adj z' \implies \sigma(z) \adj z' \land \sigma(z) \adj \sigma(z')$.
+
+Set $F = f \circ \mathrm{fold}$ and define $R \subseteq V(B^{(3)}) \times V(C)$ by
+\[
+  R(z, j) \;\iff\; F(z) = g(j) \;\land\; \bigl(z \in \{u, v\} \implies j = b\bigr).
+\]
+We verify that $R$ is a span in the sense of the proof of \cref{lem:amalgamate}:
+\begin{itemize}
+  \item \emph{Left edge lifting:} Given $z \adj z'$ in $B^{(3)}$, if $z \in \{u, v\}$ (or $z' \in \{u, v\}$), then by hypothesis $F(z) = F(z') = g(b)$, so $(b, b)$ lifts the edge with $R(z, b)$ and $R(z', b)$. Otherwise $z, z' \notin \{u, v\}$, and edge lifting for $g$ yields $j \adj_C j'$ with $g(j) = F(z)$ and $g(j') = F(z')$.
+  \item \emph{Right edge lifting:} Given $j \adj_C j'$, lift along $F$ to $z \adj z'$; then $\sigma(z) \adj \sigma(z')$ satisfies $R(\sigma(z), j)$ and $R(\sigma(z'), j')$.
+  \item \emph{Row connectedness:} If $z \in \{u, v\}$, the row is $\{b\}$, which is connected; otherwise it is the connected fiber $g^{-1}(F(z))$.
+  \item \emph{Column connectedness:} For fixed $j \in V(C)$, every $z$ with $R(z, j)$ is adjacent to $\sigma(z)$ with $R(\sigma(z), j)$, and $\sigma$ maps the connected fiber $F^{-1}(g(j))$ edge-preservingly into the column.
+\end{itemize}
+Taking $D$ to be the span graph of $R$ with its two projections $p, q$ completes the proof.
+\end{proof}
+
+\begin{proposition}[Pointed genericity of the contracted tower]\label{prop:pointed-generic}
+The contracted tower $T^{\bar{x}}$ is pointed generic at $c_x$, with $|V(A^{\bar{x}}_0)| = 1$.
+\end{proposition}
+
+\begin{proof}
+Since $|V(A_0)| = 1$, $|V(A^{\bar{x}}_0)| = 1$. Let $n \in \N$, $f \in \CEpi(B, A^{\bar{x}}_n)$, and $b \in V(B)$ with $f(b) = (c_x)_n$. By \cref{lem:safe-stage}, choose a safe stage $m \ge n$ for $n$. By genericity of $T$, choose $k \ge m$ and $g \in \CEpi(A_k, A_m^{(3)})$ with $\mathrm{fold} \circ g = \pi^k_m$. Put $F = \kappa_n \circ \pi^m_n \in \CEpi(A_m, A^{\bar{x}}_n)$, $u = g(\bar{x}_k)$, and $v = g(\bar{x}'_k)$. If $w \in \{u, v\}$ and $w \adj z$ in $A_m^{(3)}$, then $\mathrm{fold}(w) \in \{\bar{x}_m, \bar{x}'_m\} = M_m$ and $\mathrm{fold}(w) \adj_{A_m} \mathrm{fold}(z)$, so safety gives $\pi^m_n(\mathrm{fold}(z)) \in M_n$, hence $F(\mathrm{fold}(z)) = (c_x)_n = f(b)$.
+
+Applying \cref{lem:reserve} to $F$, $f$, $u, v$, and $b$ yields a graph $D$ and maps $p \in \CEpi(D, A_m^{(3)})$, $q \in \CEpi(D, B)$ with $(F \circ \mathrm{fold}) \circ p = f \circ q$ and $p(d) \in \{u, v\} \implies q(d) = b$. Applying \cref{lem:amalgamate} to $g \in \CEpi(A_k, A_m^{(3)})$ and $p \in \CEpi(D, A_m^{(3)})$ yields a graph $E$ with $r \in \CEpi(E, A_k)$ and $s \in \CEpi(E, D)$ satisfying $g \circ r = p \circ s$. By genericity of $T$, choose $l \ge k$ and $w \in \CEpi(A_l, E)$ with $r \circ w = \pi^l_k$.
+
+Put $\alpha = q \circ s \circ w \in \CEpi(A_l, B)$. For $z \in \{\bar{x}, \bar{x}'\}$, we have $p(s(w(z_l))) = g(r(w(z_l))) = g(\pi^l_k(z_l)) = g(z_k) \in \{u, v\}$, whence $\alpha(z_l) = b$. Thus $\alpha(\bar{x}_l) = \alpha(\bar{x}'_l) = b$, so $\alpha$ descends through $\kappa_l$ to $\bar{\alpha} \in \CEpi(A^{\bar{x}}_l, B)$ satisfying $\bar{\alpha}((c_x)_l) = b$. Finally, for any $e \in V(A_l)$,
+\[
+  f(\bar{\alpha}(\kappa_l(e))) = (f \circ q)(s(w(e))) = F(\mathrm{fold}(p(s(w(e))))) = F(\mathrm{fold}(g(\pi^l_k(e)))) = \kappa_n(\pi^l_n(e)),
+\]
+so $f \circ \bar{\alpha}$ is the bonding map $A^{\bar{x}}_l \to A^{\bar{x}}_n$.
+\end{proof}
+
+\subsection{Pointed interleaving and approximate lifting}
+
+\begin{lemma}[Pointed back-and-forth interleaving]\label{lem:interleave}
+Let $(S, c)$ and $(R, d)$ be pointed-generic towers with $|V(S_0)| = |V(R_0)| = 1$. Then there exists a bijection $F : P(S) \xrightarrow{\sim} P(R)$ with $F(c) = d$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $n \in \N$, there exist $m \in \N$ and $f \in \CEpi(S_m, R_n)$ with $F(z)_n = f(z_m)$ for all $z \in P(S)$;
+  \item for every $n \in \N$, there exist $m \in \N$ and $g \in \CEpi(R_m, S_n)$ with $F^{-1}(w)_n = g(w_m)$ for all $w \in P(R)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Start with the unique map $f_0 \in \CEpi(S_0, R_0)$ sending $c_0 \mapsto d_0$. Inductively construct strictly increasing sequences $(m_i)_{i \in \N}$ and $(n_i)_{i \in \N}$ starting at $m_0 = n_0 = 0$, together with maps $f_i \in \CEpi(S_{m_i}, R_{n_i})$ sending $c_{m_i} \mapsto d_{n_i}$ and $g_i \in \CEpi(R_{n_{i+1}}, S_{m_i})$ sending $d_{n_{i+1}} \mapsto c_{m_i}$ such that $f_i \circ g_i = \pi^{n_{i+1}}_{n_i}$ and $g_i \circ f_{i+1} = \pi^{m_{i+1}}_{m_i}$. Indeed, given $f_i$, pointed genericity of $(R, d)$ (composed with a bonding map if necessary to ensure $n_{i+1} > n_i$) supplies $g_i$, and then pointed genericity of $(S, c)$ supplies $f_{i+1}$ with $m_{i+1} > m_i$.
+
+For any $z \in P(S)$, the vertices $f_i(z_{m_i}) \in V(R_{n_i})$ are compatible along the strictly increasing cofinal sequence $(n_i)$, so they assemble to a unique thread $F(z) \in P(R)$ with $F(z)_{n_i} = f_i(z_{m_i})$. Symmetrically, $g_i(w_{n_{i+1}})$ assembles to $G(w) \in P(S)$ with $G(w)_{m_i} = g_i(w_{n_{i+1}})$. Checking coordinates along $(m_i)$ and $(n_i)$ shows $G \circ F = \mathrm{id}$, $F \circ G = \mathrm{id}$, and $F(c) = d$. For any $n \in \N$, since $n \le n_n$ and $n \le m_n$, composing $f_n$ with $\pi^{n_n}_n$ (and $g_n$ with $\pi^{m_n}_n$) yields (i) and (ii).
+\end{proof}
+
+To lift an interleaving of the contracted base towers $T^{\bar{x}}$ and $T^{\bar{y}}$ up to the cover tower $C$, we use finite approximations.
+
+\begin{definition}[Approximations]
+Let $S = (G_n, \pi^n_m)$ be a graph sequence with transitive adjacency $\tadj$, and let $x, y \in P(S)$. An \emph{approximation} $\Phi$ from $(S, x)$ to $(S, y)$ is a sequence of continuous maps $\phi_n : P(S) \to V(G_n)$ ($n \in \N$) such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\phi_n(x) = y_n$ for all $n$;
+  \item $a \tadj b \implies \phi_n(a) \adj_{G_n} \phi_n(b)$ for all $n$ and $a, b \in P(S)$;
+  \item $\phi_i(a) \adj_{G_i} \pi^j_i(\phi_j(a))$ for all $i \le j$ and $a \in P(S)$.
+\end{enumerate}
+A thread $b \in P(S)$ is a \emph{witness} for $\Phi$ at $a \in P(S)$ if $b_n \adj_{G_n} \phi_n(a)$ for all $n \in \N$.
+\end{definition}
+
+\begin{lemma}[Homeomorphisms from approximations]\label{lem:approx-homeo}
+Let $S = (G_n, \pi^n_m)$ be a graph sequence with transitive adjacency $\tadj$, and let $X = P(S) / {\tadj}$ with quotient map $q : P(S) \to X$.
+\begin{enumerate}[label=(\roman*)]
+  \item For every $n \in \N$, there exists $m \ge n$ such that whenever $a \adj b \adj c \adj d$ in $G_m$, we have $\pi^m_n(a) \adj_{G_n} \pi^m_n(d)$. Consequently, if $a, d \in P(S)$ admit at every stage $m$ vertices $b, c \in V(G_m)$ with $a_m \adj b \adj c \adj d_m$, then $a \tadj d$.
+  \item Every approximation $\Phi$ from $(S, x)$ to $(S, y)$ induces a continuous map $\widehat{\Phi} : X \to X$ satisfying $\widehat{\Phi}(q(a)) = q(b)$ whenever $b$ is a witness for $\Phi$ at $a$; in particular $\widehat{\Phi}(q(x)) = q(y)$.
+  \item Suppose $\Phi = (\phi_n)$ is an approximation from $(S, x)$ to $(S, y)$ and $\Psi = (\psi_n)$ is an approximation from $(S, y)$ to $(S, x)$ such that:
+  \begin{itemize}
+    \item whenever $b$ witnesses $\Phi$ at $a$, for every $n$ there exists $c \in V(G_n)$ with $a_n \adj c \adj \psi_n(b)$;
+    \item whenever $a$ witnesses $\Psi$ at $b$, for every $n$ there exists $c \in V(G_n)$ with $b_n \adj c \adj \phi_n(a)$.
+  \end{itemize}
+  Then $\widehat{\Phi} : X \xrightarrow{\sim} X$ is a homeomorphism with inverse $\widehat{\Psi}$ and $\widehat{\Phi}(q(x)) = q(y)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) On $P(S)^4$, let $F_k = \{(a, b, c, d) : a_k \adj b_k \adj c_k \adj d_k\}$ and $U = \{(a, b, c, d) : a_n \adj_{G_n} d_n\}$. By transitivity of $\tadj$, $\bigcap_k F_k \subseteq U$, so \cref{lem:threads}(iii) gives $m \ge n$ with $F_m \subseteq U$; surjectivity of $P(S) \to V(G_m)$ yields the claim.
+
+(ii) Fix $a \in P(S)$. For each $n \in \N$, the set $D_n = \{b \in P(S) : \forall i \le n,\, b_i \adj_{G_i} \phi_i(a)\}$ is closed, decreasing, and nonempty (lift $\phi_n(a)$ to a thread $b$; then $b_i = \pi^n_i(\phi_n(a)) \adj_{G_i} \phi_i(a)$ by property~(3)). Compactness yields a witness $b \in \bigcap_n D_n$. If $a \tadj a'$, $b$ witnesses $\Phi$ at $a$, and $b'$ witnesses $\Phi$ at $a'$, then at each stage $n$ we have $b_n \adj \phi_n(a) \adj \phi_n(a') \adj b'_n$, so $b \tadj b'$ by (i). Thus $\widehat{\Phi}(q(a)) = q(b)$ is well-defined. The witness relation $W = \{(a, b) : \forall n,\, b_n \adj \phi_n(a)\}$ is closed in $P(S)^2$; for any closed $K \subseteq X$, $\widehat{\Phi}^{-1}(K) = q(\mathrm{pr}_1(W \cap (P(S) \times q^{-1}(K))))$ is closed because $q$ is closed and $W$ is compact. Hence $\widehat{\Phi}$ is continuous, and $y$ witnesses $\Phi$ at $x$ by property~(1).
+
+(iii) If $b$ witnesses $\Phi$ at $a$ and $d$ witnesses $\Psi$ at $b$, then at each stage $n$ we have $a_n \adj c \adj \psi_n(b) \adj d_n$, so $a \tadj d$ by (i), giving $\widehat{\Psi}(\widehat{\Phi}(q(a))) = q(a)$. Symmetrically $\widehat{\Phi} \circ \widehat{\Psi} = \mathrm{id}_X$.
+\end{proof}
+
+\subsection{Comparison of lifts and completion of homogeneity}
+
+We need a general comparison criterion for two continuous maps from a thread space into a finite cover.
+
+\begin{lemma}[Comparison of lifts over a two-element set]\label{lem:compare}
+Let $S = (G_n, \pi^n_m)$ be a graph sequence, let $r_D : E_D \to A$ be a cover, and let $Q \subseteq V(A)$ be a subset of cardinality at most~$2$. Let $f, g : P(S) \to V(E_D)$ be continuous maps preserving $\tadj$ into $\adj_{E_D}$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $f(x_0) = g(x_0)$ for some $x_0 \in P(S)$;
+  \item whenever $a \tadj b$ in $P(S)$ and $r_D(f(a)) \neq r_D(g(a))$, both $r_D(f(b))$ and $r_D(g(b))$ belong to $Q$.
+\end{enumerate}
+Then $f(z) \adj_{E_D} g(z)$ for every $z \in P(S)$.
+\end{lemma}
+
+\begin{proof}
+First observe that if $u \adj_{E_D} v \adj_{E_D} w$ and two of $r_D(u), r_D(v), r_D(w)$ are equal, then $u \adj_{E_D} w$: indeed, if $r_D(u) = r_D(v)$ then $u = v$ by unique lifting from $v$; if $r_D(w) = r_D(v)$ then $w = v$; if $r_D(u) = r_D(w)$ then $u = w$ by unique lifting from $v$. In particular, if $r_D(u), r_D(v), r_D(w) \in Q$ (where $|Q| \le 2$), then $u \adj_{E_D} v \adj_{E_D} w$ implies $u \adj_{E_D} w$.
+
+Let $U = \{a \in P(S) : f(a) \adj_{E_D} g(a)\}$, which is clopen in $P(S)$ and contains $x_0$. We show $a \tadj b$ implies $(a \in U \iff b \in U)$. By symmetry, assume $a \in U$ and $a \tadj b$. If $r_D(f(a)) = r_D(g(a))$ and $r_D(f(b)) = r_D(g(b))$, then unique lifting from $f(a) \adj g(a)$ gives $f(a) = g(a)$, and then $f(b)$ and $g(b)$ are both adjacent to $f(a) = g(a)$ with the same projection, so $f(b) = g(b)$ and $b \in U$. Otherwise, at least one of $r_D(f(a)) \neq r_D(g(a))$ or $r_D(f(b)) \neq r_D(g(b))$ holds; applying (ii) (to $(a, a)$ and $(a, b)$, or to $(b, a)$ and $(b, b)$) shows that all four projections $r_D(f(a)), r_D(g(a)), r_D(f(b)), r_D(g(b))$ lie in $Q$. Applying the two-step shortening observation twice along the path $f(b) \adj f(a) \adj g(a) \adj g(b)$ gives $f(b) \adj g(a)$ and then $f(b) \adj g(b)$, so $b \in U$.
+
+Finally, by \cref{lem:threads}(iii), $U$ depends only on $z_n$ for some $n \in \N$. Since edges of $G_n$ lift to adjacent threads (\cref{lem:threads}(ii)) and $G_n$ is connected, $x_0 \in U$ implies $U = P(S)$.
+\end{proof}
+
+Now fix $x, y \in P(C_{\mathrm{seq}})$ with base projections $\bar{x} = \proj(x)$ and $\bar{y} = \proj(y)$ in $P(T)$, marked classes $M_n = \{\bar{x}_n, \bar{x}'_n\}$ and $N_n = \{\bar{y}_n, \bar{y}'_n\}$, and contraction maps $\kappa^M_n : A_n \to A^{\bar{x}}_n$ and $\kappa^N_n : A_n \to A^{\bar{y}}_n$. By \cref{prop:pointed-generic,lem:interleave}, there is a bijection $F : P(T^{\bar{x}}) \xrightarrow{\sim} P(T^{\bar{y}})$ with $F(c_x) = c_y$ such that every coordinate of $F$ and $F^{-1}$ is given by a connected epimorphism from a finite stage. Note that $F$ and $F^{-1}$ preserve $\tadj$.
+
+For any $n \le k$, $a \in P(T^{\bar{y}})$, and $b \in V(A_n)$, say that $b$ \emph{represents $a$ from level $k$} (with respect to $N$) if there exists $u \in V(A_k)$ with $\kappa^N_k(u) = a_k$ and $\pi^k_n(u) = b$. Observe that:
+\begin{enumerate}[label=(\alph*)]
+  \item if $b$ represents $a$ from level $k$, then $\kappa^N_n(b) = a_n$;
+  \item if $b$ represents $a$ from level $k$ and $n \le m \le k$, then $b$ also represents $a$ from level $m$ (via $\pi^k_m(u)$);
+  \item if $k \ge n$ is $N$-safe for $n$, $a \tadj a'$ in $P(T^{\bar{y}})$, $u, v \in V(A_n)$ both represent $a$ from level $k$ with $u \neq v$, and $w \in V(A_n)$ represents $a'$ from level $k$, then $w \in N_n$. Indeed, write $u = \pi^k_n(r)$, $v = \pi^k_n(s)$, $w = \pi^k_n(t)$ with $\kappa^N_k(r) = \kappa^N_k(s) = a_k$ and $\kappa^N_k(t) = a'_k$. Since $u \neq v$, we have $r \neq s$ with $\kappa^N_k(r) = \kappa^N_k(s)$, forcing $r \in N_k$. Lifting the edge $a_k \adj a'_k$ along $\kappa^N_k$ gives $c \adj_{A_k} d$ with $\kappa^N_k(c) = a_k$ and $\kappa^N_k(d) = a'_k$; then $c \in N_k$, so $N$-safety gives $\pi^k_n(d) \in N_n$. Since $\kappa^N_n(\pi^k_n(d)) = a'_n = \kappa^N_n(w)$, we conclude $w \in N_n$.
+  \item Consequently, if $k, l \ge n$ are both $N$-safe for $n$, $a \tadj a'$, $u \neq v$ represent $a$ from levels $k, l$ respectively, and $w, z$ represent $a'$ from levels $k, l$ respectively, then passing to $\min(k, l)$ via (b) and applying (c) yields $w, z \in N_n$.
+\end{enumerate}
+
+\begin{lemma}[Coordinate lifts]\label{lem:coord-lift}
+For every $n \in \N$, there exist an $N$-safe stage $k \ge n$ for $n$, a stage $m \in \N$, and an edge-preserving map $f_n : V(E_m) \to V(E_n)$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $f_n(x_m) = y_n$;
+  \item whenever $z \in P(T^{\bar{x}})$ and $a \in V(E_m)$ satisfy $\kappa^M_m(r_m(a)) = z_m$, the vertex $r_n(f_n(a)) \in V(A_n)$ represents $F(z)$ from level $k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:safe-stage}, choose an $N$-safe stage $k \ge n$ for $n$. Choose a section $s : V(A^{\bar{y}}_k) \to V(A_k)$ of $\kappa^N_k$ with $s((c_y)_k) = \bar{y}_k$. By \cref{lem:interleave}(i), choose $m_0 \in \N$ and $g \in \CEpi(A^{\bar{x}}_{m_0}, A^{\bar{y}}_k)$ with $F(z)_k = g(z_{m_0})$ for all $z \in P(T^{\bar{x}})$. Define $p : V(A_{m_0}) \to V(A_k)$ by $p(u) = s(g(\kappa^M_{m_0}(u)))$ and $h = \pi^k_n \circ p : V(A_{m_0}) \to V(A_n)$.
+
+We check that $h$ preserves edges: if $u \adj_{A_{m_0}} v$, then $\kappa^N_k(p(u)) = g(\kappa^M_{m_0}(u)) \adj g(\kappa^M_{m_0}(v)) = \kappa^N_k(p(v))$ in $A^{\bar{y}}_k$. Lifting this edge along $\kappa^N_k$ gives $c \adj_{A_k} d$ with $\kappa^N_k(c) = \kappa^N_k(p(u))$ and $\kappa^N_k(d) = \kappa^N_k(p(v))$. If $c = p(u)$ and $d = p(v)$, then $\pi^k_n(p(u)) \adj_{A_n} \pi^k_n(p(v))$; otherwise at least one of $c, d$ lies in $N_k$, and $N$-safety forces both $\pi^k_n(p(u))$ and $\pi^k_n(p(v))$ to lie in $N_n$, which is an edge of $A_n$.
+
+Moreover, $h(r_{m_0}(x_{m_0})) = \pi^k_n(s(g((c_x)_{m_0}))) = \pi^k_n(s((c_y)_k)) = \pi^k_n(\bar{y}_k) = \bar{y}_n = r_n(y_n)$. Forming the pointed pullback of $C_n$ along the edge-preserving map $h : A_{m_0} \to A_n$ at $(r_{m_0}(x_{m_0}), y_n)$ via \cref{lem:sheet-component}, and applying pointed cofinality of $C$, we obtain $m \ge m_0$ and a cover map $f_n : C_m \to C_n$ over $h \circ \pi^m_{m_0}$ with $f_n(x_m) = y_n$.
+
+For (ii), if $z \in P(T^{\bar{x}})$ and $\kappa^M_m(r_m(a)) = z_m$, then $\kappa^M_{m_0}(\pi^m_{m_0}(r_m(a))) = z_{m_0}$, so the vertex $u = p(\pi^m_{m_0}(r_m(a))) \in V(A_k)$ satisfies $\kappa^N_k(u) = g(z_{m_0}) = F(z)_k$ and $\pi^k_n(u) = h(\pi^m_{m_0}(r_m(a))) = r_n(f_n(a))$.
+\end{proof}
+
+\begin{theorem}[Homogeneity]\label{thm:homogeneous}
+The continuum $X = P(C_{\mathrm{seq}}) / {\tadj}$ is homogeneous.
+\end{theorem}
+
+\begin{proof}
+Fix $x, y \in P(C_{\mathrm{seq}})$ and retain the notation above. For each $n \in \N$, apply \cref{lem:coord-lift} to $F$ to obtain $(k_n, m_n, f_n)$, and symmetrically apply \cref{lem:coord-lift} to $F^{-1}$ (swapping $x$ and $y$, $M$ and $N$) to obtain $(k'_n, m'_n, g_n)$. Define $\phi_n(a) = f_n(a_{m_n})$ and $\psi_n(b) = g_n(b_{m'_n})$ for $a, b \in P(C_{\mathrm{seq}})$. Each $\phi_n$ and $\psi_n$ is continuous, preserves $\tadj$ into $\adj_{E_n}$, and satisfies $\phi_n(x) = y_n$, $\psi_n(y) = x_n$.
+
+To verify that $\Phi = (\phi_n)$ is an approximation from $(C_{\mathrm{seq}}, x)$ to $(C_{\mathrm{seq}}, y)$, let $i \le j$. For any $a \in P(C_{\mathrm{seq}})$, let $\bar{a} = \kappa^M(\proj(a)) \in P(T^{\bar{x}})$. By \cref{lem:coord-lift}(ii), $r_i(\phi_i(a))$ represents $F(\bar{a})$ from the $N$-safe level $k_i \ge i$, while $r_i(\tilde{\pi}^j_i(\phi_j(a))) = \pi^j_i(r_j(\phi_j(a)))$ represents $F(\bar{a})$ from the $N$-safe level $k_j \ge j \ge i$ (note that $k_j$ being $N$-safe for $j$ implies it is also $N$-safe for $i$, since $\pi^j_i(N_j) = N_i$). By property~(d) above (with $Q = N_i$, $|N_i| \le 2$), \cref{lem:compare} applies to $\phi_i$ and $\tilde{\pi}^j_i \circ \phi_j$ (which agree at $x$, both taking value $y_i$), yielding $\phi_i(a) \adj_{E_i} \tilde{\pi}^j_i(\phi_j(a))$ for all $a$. Thus $\Phi$, and symmetrically $\Psi = (\psi_n)$, are approximations.
+
+Next we verify the approximate-inverse condition of \cref{lem:approx-homeo}(iii). Fix $n \in \N$ and consider the two maps $a \mapsto a_n$ and $a \mapsto g_n(\phi_{m'_n}(a))$ from $P(C_{\mathrm{seq}})$ to $V(E_n)$. They are continuous, preserve $\tadj$, and agree at $x$ (both give $x_n$). For any $a \in P(C_{\mathrm{seq}})$, $r_n(a_n)$ represents $\bar{a} \in P(T^{\bar{x}})$ from level $k'_n \ge n$ (via $\proj(a)_{k'_n}$). On the other hand, since $r_{m'_n}(\phi_{m'_n}(a))$ represents $F(\bar{a})$, property~(a) gives $\kappa^N_{m'_n}(r_{m'_n}(\phi_{m'_n}(a))) = F(\bar{a})_{m'_n}$; applying \cref{lem:coord-lift}(ii) to $g_n$ therefore shows that $r_n(g_n(\phi_{m'_n}(a)))$ represents $F^{-1}(F(\bar{a})) = \bar{a}$ from the $M$-safe level $k'_n$. By property~(d) and \cref{lem:compare} (with $Q = M_n$), we obtain $a_n \adj_{E_n} g_n(\phi_{m'_n}(a))$ for all $a \in P(C_{\mathrm{seq}})$.
+
+Now suppose $b \in P(C_{\mathrm{seq}})$ witnesses $\Phi$ at $a$. Then $b_{m'_n} \adj_{E_{m'_n}} \phi_{m'_n}(a)$, so applying the edge-preserving map $g_n$ gives $g_n(\phi_{m'_n}(a)) \adj_{E_n} g_n(b_{m'_n}) = \psi_n(b)$. Taking $c = g_n(\phi_{m'_n}(a))$ yields $a_n \adj c \adj \psi_n(b)$. The symmetric condition holds identically. By \cref{lem:approx-homeo}(iii), there is a homeomorphism $X \xrightarrow{\sim} X$ sending $q(x)$ to $q(y)$.
+\end{proof}
+
+\section{Obstruction to circle-likeness}
+
+We now introduce a finite test graph and show that $X$ is not circle-like.
+
+\begin{definition}[The test graph $G_{\mathrm{test}}$]
+Let $G_{\mathrm{test}}$ be the graph on $17$ vertices consisting of a central vertex $\star$ together with two disjoint $8$-cycles $v_{0, i}$ and $v_{1, i}$ ($i \in \Z / 8\Z$), with reflexive loops at every vertex, cycle edges $v_{c, i} \adj v_{c, i+1}$ ($c \in \{0, 1\}$, $i \in \Z / 8\Z$), and the two connecting edges $\star \adj v_{0, 0}$ and $\star \adj v_{1, 0}$.
+\end{definition}
+
+Because $|V(A_0)| = 1$, the constant map $G_{\mathrm{test}} \to A_0$ is a connected epimorphism. By genericity of $T$, there exist a stage $n_0 \in \N$ and a connected epimorphism $\varphi \in \CEpi(A_{n_0}, G_{\mathrm{test}})$. For each $w \in V(G_{\mathrm{test}})$, define the \emph{sheet} (vertex cylinder)
+\[
+  S_w \;=\; \bigl\{\, x \in P(C_{\mathrm{seq}}) : \varphi(r_{n_0}(x_{n_0})) = w \,\bigr\} \;\subseteq\; P(C_{\mathrm{seq}}).
+\]
+Each $S_w$ is nonempty and clopen in $P(C_{\mathrm{seq}})$, and if $x \in S_u$, $y \in S_v$ with $x \tadj y$, then $u \adj_{G_{\mathrm{test}}} v$.
+
+\begin{lemma}[Sheet-hitting lemma]\label{lem:sheet-hit}
+Let $u \adj_{G_{\mathrm{test}}} v$, and let $U \subseteq P(C_{\mathrm{seq}})$ be a clopen set such that $U \cap S_u \neq \emptyset$ and $U \cap S_u$ is saturated under $\tadj$ within $S_u$ (i.e., if $x, y \in S_u$ and $x \tadj y$, then $x \in U \iff y \in U$). Then there exist $x \in U \cap S_u$ and $y \in S_v$ with $x \tadj y$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:threads}(iii), choose $m \ge n_0$ such that $x_m = y_m \implies (x \in U \iff y \in U)$. Put $\psi = \varphi \circ \pi^m_{n_0} \in \CEpi(A_m, G_{\mathrm{test}})$; then $x \in S_w \iff \psi(r_m(x_m)) = w$. Define a predicate $P$ on $V(E_m)$ by $P(a) \iff (\exists x \in U,\, x_m = a)$, so $P(x_m) \iff x \in U$. By edge lifting (\cref{lem:threads}(ii)) and saturation of $U \cap S_u$, $P$ is invariant across edges of $E_m$ inside $(\psi \circ r_m)^{-1}(u)$.
+
+Define $Q$ on $V(A_m)$ by $Q(b) \iff (\exists a \in V(E_m),\, r_m(a) = b \land P(a))$. If $b \adj_{A_m} b'$ in $\psi^{-1}(u)$ and $Q(b)$ is witnessed by $a$, unique lifting in $C_m$ gives $a \adj_{E_m} a'$ with $r_m(a') = b'$, and invariance of $P$ gives $P(a')$, hence $Q(b')$. Since $\psi^{-1}(u)$ is connected in $A_m$ and $Q$ holds at some vertex of $\psi^{-1}(u)$ (coming from $U \cap S_u \neq \emptyset$), $Q$ holds on all of $\psi^{-1}(u)$. Now lift the edge $u \adj_{G_{\mathrm{test}}} v$ along $\psi$ to $b \adj_{A_m} b'$, pick $a \in r_m^{-1}(b)$ with $P(a)$, and lift $b \adj_{A_m} b'$ in $C_m$ to $a \adj_{E_m} a'$ with $r_m(a') = b'$. Finally, lift $a \adj_{E_m} a'$ via \cref{lem:threads}(ii) to threads $x \tadj y$; then $x \in U \cap S_u$ and $y \in S_v$.
+\end{proof}
+
+\begin{lemma}[First-gap lemma]\label{lem:first-gap}
+Let $V$ be a nonempty finite set with a relation $E$, and let $(K_i)_{i \in V}$ be nonempty compact subsets of $\R$. Suppose that whenever $E(i, j)$ holds, $t \in \R \setminus K_i$, and there exists $x \in K_i$ with $x < t$, there also exists $y \in K_j$ with $y < t$. Then there exist $i \in V$ and $t \in \R$ such that $t \in K_j$ for every $j \in V$ with $E(i, j)$.
+\end{lemma}
+
+\begin{proof}
+For each nonempty compact $K \subseteq \R$, define its \emph{first gap}
+\[
+  \fg(K) \;=\; \inf\,\{\, t \in \R : t \notin K \text{ and } \min K < t \,\}.
+\]
+Note that the set is nonempty (it contains $\max K + 1$) and bounded below by $\min K$. We claim that $[\min K, \fg(K)] \subseteq K$: if $\min K < r \le \fg(K)$, then every $t \in (\min K, r)$ lies in $K$ by definition of $\fg(K)$, and since $K$ is closed, $r \in \cl{(\min K, r)} \subseteq K$.
+
+Choose $i \in V$ minimizing $\fg(K_i)$, and put $t_0 = \fg(K_i)$. Let $j \in V$ satisfy $E(i, j)$. By minimality of $i$, $t_0 \le \fg(K_j)$. For every $t \notin K_i$ with $\min K_i < t$, the hypothesis applied to $x = \min K_i$ yields $y \in K_j$ with $y < t$, so $\min K_j \le y < t$. Taking the infimum over all such $t$ gives $\min K_j \le t_0$. Hence $t_0 \in [\min K_j, \fg(K_j)] \subseteq K_j$.
+\end{proof}
+
+\begin{theorem}[Non-circle-likeness]\label{thm:not-circle-like}
+The continuum $X$ is not circle-like.
+\end{theorem}
+
+\begin{proof}
+Fix a compatible metric $d$ on $X$, and suppose towards a contradiction that $(X, d)$ is circle-like. For every nonadjacent pair $(u, v)$ in $G_{\mathrm{test}}$, the compact sets $q(S_u)$ and $q(S_v)$ are disjoint (if $q(x) = q(y)$ with $x \in S_u$ and $y \in S_v$, then $x \tadj y$ and hence $u \adj_{G_{\mathrm{test}}} v$), so their distance $\delta_{u,v} = \inf\{d(q(x), q(y)) : x \in S_u,\, y \in S_v\}$ is strictly positive. Let $\delta > 0$ be the minimum of $\delta_{u,v}$ over all nonadjacent pairs $(u, v)$ in $G_{\mathrm{test}}$.
+
+Since $X$ is circle-like, there is a continuous surjection $g_X : X \to \Sph$ whose fibers have diameter strictly less than $\delta$. Put $g = g_X \circ q : P(C_{\mathrm{seq}}) \to \Sph$. Then $g$ is continuous, $x \tadj y \implies g(x) = g(y)$, and for all $u, v \in V(G_{\mathrm{test}})$, $x \in S_u$, and $y \in S_v$, we have $g(x) = g(y) \implies u \adj_{G_{\mathrm{test}}} v$.
+
+Pick a thread $p \in S_{v_{1, 0}}$ over the second cycle, and define the cut angle $\alpha : P(C_{\mathrm{seq}}) \to \R$ by $\alpha(z) = \arg(-g(z) / g(p))$, where $\arg : \Sph \to (-\pi, \pi]$ is the principal argument. Then $\alpha$ is injective in $g(z)$, respects $\tadj$, and is continuous at every $z$ with $g(z) \neq g(p)$ (since $-g(z)/g(p) \neq -1$). In particular, because no vertex $v_{0, i}$ of the first cycle is adjacent to $v_{1, 0}$, $\alpha$ is continuous on every sheet $U_i = S_{v_{0, i}}$ ($i \in \Z / 8\Z$).
+
+For each $i \in \Z / 8\Z$, the set $K_i = \alpha(U_i) \subseteq \R$ is nonempty and compact. Let $E(i, j)$ denote adjacency of $v_{0, i}$ and $v_{0, j}$ in $G_{\mathrm{test}}$. Suppose $E(i, j)$, $t \notin K_i$, and $\alpha(x) < t$ for some $x \in U_i$. Because $t \notin \alpha(U_i)$, the sublevel set $W = \{z \in U_i : \alpha(z) < t\} = \{z \in U_i : \alpha(z) \le t\}$ is clopen in $P(C_{\mathrm{seq}})$ and saturated under $\tadj$ within $U_i$ (as $\alpha$ respects $\tadj$). By \cref{lem:sheet-hit}, there exist $z \in W$ and $w \in U_j$ with $z \tadj w$. Then $\alpha(w) = \alpha(z) < t$, so $\alpha(w) \in K_j$ with $\alpha(w) < t$.
+
+By \cref{lem:first-gap}, there exist $i \in \Z / 8\Z$ and $t_0 \in \R$ such that $t_0 \in K_{i+1}$ and $t_0 \in K_{i-1}$. Picking $z \in U_{i+1}$ and $w \in U_{i-1}$ with $\alpha(z) = t_0 = \alpha(w)$ gives $g(z) = g(w)$, hence $v_{0, i+1} \adj_{G_{\mathrm{test}}} v_{0, i-1}$, which is false in an $8$-cycle.
+\end{proof}
+
+\section{Two independent circle maps and non-existence of solenoid decompositions}
+
+We retain the connected epimorphism $\varphi \in \CEpi(A_{n_0}, G_{\mathrm{test}})$ and sheets $S_w$ ($w \in V(G_{\mathrm{test}})$) from the previous section, and write $\lab(x) = \varphi(r_{n_0}(x_{n_0})) \in V(G_{\mathrm{test}})$ for $x \in P(C_{\mathrm{seq}})$.
+
+\subsection{Two independent circle maps on \texorpdfstring{$X$}{X}}
+
+\begin{lemma}[Prescribed edge-turn circle maps]\label{lem:edge-angles}
+For every binary relation $R$ on $V(G_{\mathrm{test}})$, there exist continuous maps $u : P(C_{\mathrm{seq}}) \to \R$ and $g : X \to \Sph$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $g(q(x)) = \exp(u(x))$ for all $x \in P(C_{\mathrm{seq}})$;
+  \item if $x \tadj y$ and $\lab(x) = \lab(y)$, then $u(x) = u(y)$;
+  \item if $x \tadj y$ and $\lab(x) \neq \lab(y)$, then $u(x) = 2\pi$ if $R(\lab(x), \lab(y))$ holds and $u(x) = 0$ otherwise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each $w \in V(G_{\mathrm{test}})$, the image $P_w = q(S_w)$ is closed in $X$. Because every equivalence class of $\tadj$ has cardinality at most~$2$ (\cref{lem:transitivity}(ii)), no point $p \in X$ can belong to $P_u \cap P_v \cap P_w$ for three pairwise distinct $u, v, w \in V(G_{\mathrm{test}})$.
+
+Fix $i \in V(G_{\mathrm{test}})$. The two closed subsets
+\[
+  K_i^{(0)} \;=\; \bigcup_{\substack{j \neq i \\ \neg R(i, j)}} (P_i \cap P_j)
+  \qquad\text{and}\qquad
+  K_i^{(1)} \;=\; \bigcup_{\substack{j \neq i \\ R(i, j)}} (P_i \cap P_j)
+\]
+of the normal space $X$ are disjoint (a point in both would lie in $P_i \cap P_j \cap P_k$ for distinct $i, j, k$). By Urysohn's lemma, there exists a continuous function $a_i : X \to \R$ equal to $0$ on $K_i^{(0)}$ and to $2\pi$ on $K_i^{(1)}$.
+
+Define $u : P(C_{\mathrm{seq}}) \to \R$ by $u(x) = a_{\lab(x)}(q(x))$. Because each sheet $S_i$ is open and $u$ agrees with $a_i \circ q$ on $S_i$, $u$ is continuous. If $x \tadj y$ and $\lab(x) = \lab(y)$, then $q(x) = q(y)$ and hence $u(x) = u(y)$. If $x \tadj y$ and $\lab(x) \neq \lab(y)$, then $q(x) = q(y) \in P_{\lab(x)} \cap P_{\lab(y)}$, so $u(x) = a_{\lab(x)}(q(x))$ equals $2\pi$ if $R(\lab(x), \lab(y))$ and $0$ otherwise. In all cases, $q(x) = q(y)$ implies $u(x) - u(y) \in \{0, \pm 2\pi\}$, so $\exp(u(x)) = \exp(u(y))$. Since $q$ is a quotient map, $\exp \circ u$ descends to a continuous map $g : X \to \Sph$ with $g \circ q = \exp \circ u$.
+\end{proof}
+
+\begin{proposition}[Two independent circle maps]\label{prop:independent}
+There exist continuous maps $g_0, g_1 : X \to \Sph$ such that whenever $a, b \in \Z$ and $F : X \to \R$ is continuous with $\exp(F(p)) = g_0(p)^a g_1(p)^b$ for all $p \in X$, we have $a = b = 0$. In particular, $g_0$ is not nullhomotopic.
+\end{proposition}
+
+\begin{proof}
+For $c \in \{0, 1\}$, let $R_c$ be the forward-edge relation on the $c$-th cycle: $R_c(w, w') \iff \exists i \in \Z / 8\Z,\, w = v_{c, i} \land w' = v_{c, i+1}$. Apply \cref{lem:edge-angles} to $R_0$ and $R_1$ to obtain $(u_0, g_0)$ and $(u_1, g_1)$. Because $R_c(v_{c', i+1}, v_{c', i})$ never holds in an $8$-cycle, whenever $x \in S_{v_{c', i}}$ and $y \in S_{v_{c', i+1}}$ satisfy $x \tadj y$, we have
+\[
+  u_c(y) - u_c(x) \;=\;
+  \begin{cases}
+    -2\pi & \text{if } c = c', \\
+    0 & \text{if } c \neq c'.
+  \end{cases}
+\]
+
+Now suppose $a, b \in \Z$ and $F : X \to \R$ is continuous with $\exp(F(p)) = g_0(p)^a g_1(p)^b$ for all $p \in X$. Define $z : P(C_{\mathrm{seq}}) \to \R$ by $z(x) = F(q(x)) - (a u_0(x) + b u_1(x))$. Then $z$ is continuous, $\exp(z(x)) = 1$ for all $x$, and $z$ is constant across $\tadj$ within each sheet $S_w$. Because $\exp$ is injective on every interval $(r - \pi, r + \pi)$, each level set $\{x : z(x) = r\}$ is clopen in $P(C_{\mathrm{seq}})$.
+
+Fix $c' \in \{0, 1\}$, and set $d_{c'} = 2\pi a$ if $c' = 0$ and $d_{c'} = 2\pi b$ if $c' = 1$. Whenever $x \in S_{v_{c', i}}$ and $y \in S_{v_{c', i+1}}$ satisfy $x \tadj y$, we have $q(x) = q(y)$ and therefore
+\[
+  z(y) - z(x) \;=\; -\bigl(a(u_0(y) - u_0(x)) + b(u_1(y) - u_1(x))\bigr) \;=\; d_{c'}.
+\]
+The union $K = \bigcup_{i \in \Z / 8\Z} S_{v_{c', i}}$ is compact and nonempty, so $z$ attains its maximum on $K$ at some point $w \in S_{v_{c', i}}$. The clopen level set $U = \{x : z(x) = z(w)\}$ meets $S_{v_{c', i}}$ and is saturated under $\tadj$ within $S_{v_{c', i}}$. By \cref{lem:sheet-hit}, there exist $x \in U \cap S_{v_{c', i}}$ and $y \in S_{v_{c', i+1}}$ with $x \tadj y$. Then $z(w) + d_{c'} = z(x) + d_{c'} = z(y) \le z(w)$, so $d_{c'} \le 0$. Applying the same argument to $-z$ (which has increment $-d_{c'}$) yields $-d_{c'} \le 0$, hence $d_{c'} = 0$. Taking $c' = 0$ and $c' = 1$ gives $a = b = 0$.
+
+Finally, if $g_0$ were nullhomotopic via a homotopy $H : X \times [0, 1] \to \Sph$ with $H(\cdot, 0) = g_0$ and $H(\cdot, 1) \equiv c_0$, then lifting the reversed homotopy $(t, p) \mapsto H(p, 1 - t)$ across the covering map $\exp : \R \to \Sph$ starting from the constant function $\arg(c_0)$ would yield a continuous $F : X \to \R$ with $\exp(F(p)) = g_0(p)$, contradicting $a = 1, b = 0$. (In particular, $g_0$ is automatically surjective onto $\Sph$, since any proper subset of $\Sph$ is contained in a contractible punctured circle $\Sph \setminus \{p\} \cong \R$.)
+\end{proof}
+
+\subsection{Descent along continuous decompositions with tree-like fibers}
+
+\begin{lemma}[Real lifts on tree-like continua]\label{lem:tree-lift}
+If $K$ is a tree-like continuum and $f : K \to \Sph$ is continuous, then there exists a continuous function $F : K \to \R$ such that $\exp(F(x)) = f(x)$ for all $x \in K$.
+\end{lemma}
+
+\begin{proof}
+For each $x \in K$, the map $y \mapsto \arg(f(y)/f(x))$ is continuous at $x$ and vanishes at $x$, so there is an open neighborhood $W_x$ of $x$ on which $A_x(y) = \arg(f(y)/f(x)) + \arg(f(x))$ is continuous, satisfies $\exp(A_x(y)) = f(y)$, and has oscillation $|A_x(y) - A_x(z)| < \pi/2$ for all $y, z \in W_x$. By compactness, finitely many $W_{x_1}, \dots, W_{x_k}$ cover $K$. Since $K$ is tree-like, this cover admits a finite refinement by nonempty open sets $U_1, \dots, U_m$ ($m \ge 1$) whose nerve is connected and has exactly $m - 1$ unordered intersecting pairs $E = \{\{i, j\} : i < j,\, U_i \cap U_j \neq \emptyset\}$. For each $i$, pick $r(i)$ with $U_i \subseteq W_{x_{r(i)}}$ and set $A_i = A_{x_{r(i)}}$.
+
+Observe that for any $i, j$ and $x, y \in U_i \cap U_j$, the difference $t = (A_i(x) - A_j(x)) - (A_i(y) - A_j(y))$ satisfies $|t| < \pi/2 + \pi/2 = \pi$ and $\exp(t) = 1$, whence $t = 0$. Thus $A_i - A_j$ is constant on $U_i \cap U_j$.
+
+By induction on $s = 0, \dots, m - 1$, construct subsets $S_s \subseteq \{1, \dots, m\}$ of size $s + 1$, edge sets $E_s \subseteq E$ of size $s$, and shifts $w^{(s)} : \{1, \dots, m\} \to 2\pi\Z$ such that for every $\{i, j\} \in E_s$ we have $i, j \in S_s$ and $A_i + w^{(s)}_i = A_j + w^{(s)}_j$ on $U_i \cap U_j$. Start with $S_0 = \{1\}$, $E_0 = \emptyset$, $w^{(0)} \equiv 0$. Given $(S_s, E_s, w^{(s)})$ with $s < m - 1$, connectedness of the nerve gives $i \in S_s$, $j \notin S_s$, and $x_0 \in U_i \cap U_j$. Define $w^{(s+1)}$ to agree with $w^{(s)}$ except at $j$, where $w^{(s+1)}_j = A_i(x_0) - A_j(x_0) + w^{(s)}_i \in 2\pi\Z$. Since $A_i - A_j$ is constant on $U_i \cap U_j$, we have $A_i + w^{(s+1)}_i = A_j + w^{(s+1)}_j$ on $U_i \cap U_j$, and setting $S_{s+1} = S_s \cup \{j\}$, $E_{s+1} = E_s \cup \{\{i, j\}\}$ advances the induction.
+
+At $s = m - 1$, we have $|E_{m-1}| = m - 1 = |E|$, so $E_{m-1} = E$. Thus the shifted local lifts $A_i + w^{(m-1)}_i$ agree on every overlap $U_i \cap U_j$, pasting together to a continuous global lift $F : K \to \R$ with $\exp \circ F = f$.
+\end{proof}
+
+\begin{proposition}[Factoring circle maps through tree-like decompositions]\label{prop:descent}
+Let $\pi : X \to Y$ be a continuous, open, closed surjection from a compact Hausdorff space $X$ onto a Hausdorff space $Y$ such that every fiber $\pi^{-1}(y)$ ($y \in Y$) is a tree-like continuum. Then for every continuous map $f : X \to \Sph$, there exist continuous maps $g : Y \to \Sph$ and $F : X \to \R$ such that $f(x) = g(\pi(x)) \exp(F(x))$ for all $x \in X$.
+\end{proposition}
+
+\begin{proof}
+Fix $y \in Y$. By \cref{lem:tree-lift}, $f \upharpoonright \pi^{-1}(y)$ admits a continuous real lift $u_y : \pi^{-1}(y) \to \R$. Since $X$ is compact Hausdorff (hence normal) and $\pi^{-1}(y)$ is closed, Tietze's extension theorem yields a continuous extension $\tilde{u}_y : X \to \R$. The set $B_y = \{x \in X : f(x) / \exp(\tilde{u}_y(x)) \neq -1\}$ is an open neighborhood of $\pi^{-1}(y)$. Because $\pi$ is a closed map, $V_y = Y \setminus \pi(X \setminus B_y)$ is an open neighborhood of $y$ with $\pi^{-1}(V_y) \subseteq B_y$. Define $A_y : X \to \R$ by $A_y(x) = \arg(f(x) / \exp(\tilde{u}_y(x))) + \tilde{u}_y(x)$. Then $\exp(A_y(x)) = f(x)$ for all $x \in X$, and $A_y$ is continuous at every $x \in \pi^{-1}(V_y)$.
+
+For each $z \in V_y$, define $m_y(z) = \min_{x \in \pi^{-1}(z)} A_y(x)$ (attained since $\pi^{-1}(z)$ is nonempty and compact). We claim $m_y$ is continuous on $V_y$. Fix $z \in V_y$:
+\begin{itemize}
+  \item \emph{Lower semicontinuity:} If $a < m_y(z)$, then $U = \Int(A_y^{-1}((a, \infty)))$ is an open neighborhood of $\pi^{-1}(z)$. Since $\pi$ is closed, $W = V_y \setminus \pi(X \setminus U)$ is an open neighborhood of $z$, and every $z' \in W$ has $\pi^{-1}(z') \subseteq U$, hence $m_y(z') > a$.
+  \item \emph{Upper semicontinuity:} If $m_y(z) < b$, pick $x \in \pi^{-1}(z)$ with $A_y(x) < b$. Since $A_y$ is continuous on the open set $\pi^{-1}(V_y)$ and $\pi$ is open, $\pi\bigl(A_y^{-1}((-\infty, b)) \cap \pi^{-1}(V_y)\bigr)$ is an open neighborhood of $z$ contained in $V_y$ on which $m_y < b$.
+\end{itemize}
+
+Next, if $z \in V_y \cap V_{y'}$, then $A_y - A_{y'}$ is continuous on the connected fiber $\pi^{-1}(z)$ and takes values in $2\pi\Z$, hence is constant on $\pi^{-1}(z)$. Subtracting the respective fiber minima cancels this constant, so
+\[
+  A_y(x) - m_y(\pi(x)) \;=\; A_{y'}(x) - m_{y'}(\pi(x))
+\]
+for all $x \in \pi^{-1}(z)$. Consequently, $F(x) = A_{\pi(x)}(x) - m_{\pi(x)}(\pi(x))$ agrees with $x \mapsto A_y(x) - m_y(\pi(x))$ on the open neighborhood $\pi^{-1}(V_y)$ of $\pi^{-1}(y)$, so $F : X \to \R$ is continuous. Setting $g(y) = \exp(m_y(y))$ gives $f(x) = g(\pi(x)) \exp(F(x))$ for all $x \in X$. Since $\pi$ is a continuous open surjection, it is a quotient map, and $g \circ \pi = f / (\exp \circ F)$ is continuous, so $g : Y \to \Sph$ is continuous.
+\end{proof}
+
+\subsection{Pairwise dependence of circle maps on solenoids}
+
+\begin{proposition}[Integral relations on solenoids]\label{prop:solenoid-relation}
+Let $\Sigma_{\mathbf{m}}$ be a solenoid with winding degrees $m_k \ge 2$ ($k \in \N$). For every pair of continuous maps $f, g : \Sigma_{\mathbf{m}} \to \Sph$, there exist $(a, b) \in \Z^2 \setminus \{(0, 0)\}$ and a continuous function $F : \Sigma_{\mathbf{m}} \to \R$ such that $\exp(F(x)) = f(x)^a g(x)^b$ for all $x \in \Sigma_{\mathbf{m}}$.
+\end{proposition}
+
+\begin{proof}
+Let $\Omega = \{z \in \Sph : z \neq -1 \text{ and } |\arg(z)| < \pi/4\}$, an open neighborhood of $1 \in \Sph$. In the compact Hausdorff space $\Sigma_{\mathbf{m}}$, the sets $D_n = \{(x, y) \in \Sigma_{\mathbf{m}}^2 : x_n = y_n\}$ are closed, decreasing, and intersect in the diagonal. By \cref{lem:threads}(iii), there exists $n \in \N$ such that $x_n = y_n$ implies $f(x)/f(y) \in \Omega$ and $g(x)/g(y) \in \Omega$.
+
+Put $d_k = \prod_{i < k} m_i > 0$ and define the continuous winding path $s : \R \to \Sigma_{\mathbf{m}}$ by $s(t)_k = \exp(t \cdot d_n / d_k)$, which satisfies $s(t)_{k+1}^{m_k} = s(t)_k$ and $s(t)_n = \exp(t)$. Let $j : \Sigma_{\mathbf{m}} \to \Sph$ be the $n$-th coordinate projection $j(x) = x_n$.
+
+We claim that any continuous $h : \Sigma_{\mathbf{m}} \to \Sph$ satisfying $j(x) = j(y) \implies h(x)/h(y) \in \Omega$ admits $k \in \Z$ and continuous $H : \Sigma_{\mathbf{m}} \to \R$ with $\exp(H(x)) = h(x) / j(x)^k$. Indeed, lift the path $h \circ s : \R \to \Sph$ to a continuous $L : \R \to \R$ with $\exp(L(t)) = h(s(t))$, and define $\delta(x, t) = \arg(h(x) / h(s(t)))$ and $e = \delta(s(\pi), -\pi)$. Then $\exp(L(\pi) - L(-\pi) - e) = 1$, so $L(\pi) - L(-\pi) - e = 2\pi k$ for some $k \in \Z$. Whenever $j(x) = \exp(\pi) = \exp(-\pi)$, the three numbers $\delta(x, -\pi)$, $\delta(x, \pi)$, and $e$ all lie in $(-\pi/4, \pi/4)$, so both $\delta(x, -\pi)$ and $\delta(x, \pi) + e$ lie in $[-\pi/2, \pi/2]$ and have the same exponential $h(x)/h(s(-\pi))$, forcing $\delta(x, -\pi) = \delta(x, \pi) + e$. Therefore the function $B(x, t) = L(t) + \delta(x, t) - kt$ satisfies $B(x, -\pi) = B(x, \pi)$ whenever $j(x) = \exp(\pi)$, and is continuous at every $(x, t)$ with $\exp(t) = j(x)$. On the compact space $K = \{(x, t) \in \Sigma_{\mathbf{m}} \times [-\pi, \pi] : \exp(t) = j(x)\}$, the first projection $K \to \Sigma_{\mathbf{m}}$ is a closed continuous surjection (hence a quotient map), and $B \upharpoonright K$ descends to the continuous function $H(x) = B(x, \arg(j(x)))$, which satisfies $\exp(H(x)) = h(x) / j(x)^k$.
+
+Applying this claim to both $f$ and $g$ yields $p, r \in \Z$ and continuous $u, v : \Sigma_{\mathbf{m}} \to \R$ with $\exp(u(x)) = f(x) / j(x)^p$ and $\exp(v(x)) = g(x) / j(x)^r$. If $p = 0$, take $(a, b) = (1, 0)$ and $F = u$. Otherwise take $(a, b) = (r, -p) \neq (0, 0)$ and $F = r u - p v$, giving $\exp(F(x)) = f(x)^r g(x)^{-p}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $X = P(C_{\mathrm{seq}}) / {\tadj}$. By \cref{thm:indecomp,thm:homogeneous,thm:not-circle-like,prop:independent}, $X$ is a nondegenerate, homogeneous, indecomposable metric continuum of covering dimension~$1$ that is not circle-like and admits two continuous circle maps $g_0, g_1 : X \to \Sph$ with no nontrivial integral relation modulo exponentials of continuous real-valued functions; in particular $g_0$ is not nullhomotopic, and by \cref{prop:solenoid-relation}, $X$ is not homeomorphic to any solenoid.
+
+Finally, suppose $\pi : X \to Y$ were a continuous, open, closed surjection onto a solenoid $Y$ whose fibers are all tree-like continua. By \cref{prop:descent}, there exist continuous $u_0, u_1 : Y \to \Sph$ and $U_0, U_1 : X \to \R$ with $g_i(x) = u_i(\pi(x)) \exp(U_i(x))$ ($i \in \{0, 1\}$). By \cref{prop:solenoid-relation}, there exist $(a, b) \in \Z^2 \setminus \{(0, 0)\}$ and continuous $H : Y \to \R$ with $\exp(H(y)) = u_0(y)^a u_1(y)^b$. Then $F(x) = H(\pi(x)) + a U_0(x) + b U_1(x)$ is continuous on $X$ and satisfies $\exp(F(x)) = g_0(x)^a g_1(x)^b$, contradicting \cref{prop:independent}.
+\end{proof}
+
+\begin{thebibliography}{10}
+\bibitem{Bing1960}
+R.\ H.\ Bing, \emph{A simple closed curve is the only homogeneous bounded plane continuum that contains an arc}, Canad.\ J.\ Math.\ \textbf{12} (1960), 209--230.
+
+\bibitem{Burgess1961}
+C.\ E.\ Burgess, \emph{Homogeneous continua which are almost chainable}, Canad.\ J.\ Math.\ \textbf{13} (1961), 519--528.
+
+\bibitem{Case1961}
+J.\ H.\ Case, \emph{Another $1$-dimensional homogeneous continuum which contains an arc}, Pacific J.\ Math.\ \textbf{11}:2 (1961), 455--469.
+
+\bibitem{Hagopian1977}
+C.\ L.\ Hagopian, \emph{A characterization of solenoids}, Pacific J.\ Math.\ \textbf{68}:2 (1977), 425--435.
+
+\bibitem{IrwinSolecki2006}
+T.\ Irwin and S.\ Solecki, \emph{Projective Fra\"iss\'e limits and the pseudo-arc}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{358}:7 (2006), 3077--3096.
+
+\bibitem{Lewis2007}
+W.\ Lewis, \emph{Indecomposable continua}, in \emph{Open Problems in Topology~II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, pp.\ 303--317.
+
+\bibitem{PanagiotopoulosSolecki2022}
+A.\ Panagiotopoulos and S.\ Solecki, \emph{A combinatorial model for the Menger curve}, J.\ Topol.\ Anal.\ \textbf{14}:1 (2022), 203--229 (arXiv:1803.02516).
+
+\bibitem{Rogers1982a}
+J.\ T.\ Rogers, Jr., \emph{Decompositions of homogeneous continua}, Pacific J.\ Math.\ \textbf{99}:1 (1982), 137--144.
+
+\bibitem{Rogers1982b}
+J.\ T.\ Rogers, Jr., \emph{Homogeneous, hereditarily indecomposable continua are tree-like}, Houston J.\ Math.\ \textbf{8}:3 (1982), 421--428.
+
+\bibitem{Rogers1990}
+J.\ T.\ Rogers, Jr., \emph{Tree-like curves and three classical problems}, in \emph{Open Problems in Topology} (J.\ van Mill and G.\ M.\ Reed, eds.), North-Holland, Amsterdam, 1990, pp.\ 303--318.
+\end{thebibliography}
+
+\end{document}

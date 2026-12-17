@@ -9,9 +9,19 @@ public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Baire.BaireMeasurable
 public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.General.Bundle10
+public import TopologyByExample.Theorems.BooleanIncidenceFactor
+public import TopologyByExample.Theorems.LeafBundle013
+public import TopologyByExample.Theorems.LeafBundle014
+public import TopologyByExample.Theorems.LeafBundle015
+public import TopologyByExample.Theorems.LeafBundle016
+public import TopologyByExample.Theorems.MengerNotHurewicz
+public import TopologyByExample.Theorems.SparseTwin023
+public import TopologyByExample.Theorems.SparseTwin048
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle029
+public import TopologyByExample.Theorems.TinyBundle031
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
+public import TopologyByExample.Theorems.LeafBundle021
 
 /-!
 # A graph on a dense subset

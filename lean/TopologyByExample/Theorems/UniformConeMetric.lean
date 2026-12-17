@@ -5,12 +5,43 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.MetricAndDimension.Bundle01
-public import TopologyByExample.Theorems.Compactness.Bundle03
-public import TopologyByExample.Theorems.Separation.Bundle01
+public import TopologyByExample.Theorems.CrookedPlaneRefinement
+public import TopologyByExample.Theorems.LeafBundle019
+public import TopologyByExample.Theorems.LeafBundle020
+public import TopologyByExample.Theorems.SparseTwin004
+public import TopologyByExample.Theorems.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin023
+public import TopologyByExample.Theorems.SparseTwin045
+public import TopologyByExample.Theorems.TinyBundle002
+public import TopologyByExample.Theorems.TinyBundle009
+public import TopologyByExample.Theorems.TinyBundle013
+public import TopologyByExample.Theorems.LeafBundle006
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.SparseTwin059
+public import TopologyByExample.Theorems.TinyBundle006
+public import TopologyByExample.Theorems.TinyBundle039
+public import TopologyByExample.Theorems.TreeIncidenceRealisation
+public import TopologyByExample.Theorems.LeafBundle031
+public import TopologyByExample.Theorems.SparseTwin005
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin053
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.TinyBundle012
+public import TopologyByExample.Theorems.TinyBundle027
 public import TopologyByExample.Theorems.CountableDispersionSet
-import TopologyByExample.Theorems.Connectedness.Bundle10
-import TopologyByExample.Theorems.Connectedness.Bundle01
+import TopologyByExample.Theorems.DendriteArcAttachments
+import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
+import TopologyByExample.Theorems.LeafBundle007
+import TopologyByExample.Theorems.StronglyConnectedCovering
+import TopologyByExample.Theorems.TinyBundle066
+import TopologyByExample.Theorems.ClopenFunctionSpaceTree
+import TopologyByExample.Theorems.SparseTwin003
+import TopologyByExample.Theorems.SparseTwin038
+import TopologyByExample.Theorems.TinyBundle001
 
 /-!
 # Metric and category properties of the uniform-height cone

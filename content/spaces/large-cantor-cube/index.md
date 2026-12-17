@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LargeCantorCube.Space
-  module: TopologyByExample.Spaces.General.Bundle30
+  module: TopologyByExample.Spaces.LeafBundle013
 forms:
   subject: the Cantor cube indexed by the double power set of the reals
 ---

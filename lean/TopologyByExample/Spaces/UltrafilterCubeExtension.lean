@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle09
-public import Mathlib.Topology.Compactness.LocallyCompact
+public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 
 /-!
 # A locally compact biconnected space with no countable dispersion set

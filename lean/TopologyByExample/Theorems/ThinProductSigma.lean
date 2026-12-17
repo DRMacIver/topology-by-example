@@ -6,7 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FiniteBooleanPower
-public import TopologyByExample.Spaces.Polish.Bundle05
+public import TopologyByExample.Spaces.LeafBundle021
+public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
+public import TopologyByExample.Spaces.SigmaProductCantorCube
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.Consolidated.Dimension
 public import TopologyByExample.Theorems.ThinProduct
 

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OscillatingCylinder
-  module: TopologyByExample.Spaces.CWComplexes.Bundle03
+  module: TopologyByExample.Spaces.CWWild
 forms:
   subject: the oscillating mapping cylinder
 ---

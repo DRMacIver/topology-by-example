@@ -6,7 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FiniteRealPower
-public import TopologyByExample.Spaces.General.Bundle07
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.GillmanJerisonLambda
+public import TopologyByExample.Spaces.LeafBundle010
+public import TopologyByExample.Spaces.LeafBundle013
+public import TopologyByExample.Spaces.SparseTwin029
+public import TopologyByExample.Spaces.TinyBundle005
 public import Mathlib.SetTheory.Cardinal.Finsupp
 public import Mathlib.SetTheory.Cardinal.Continuum
 

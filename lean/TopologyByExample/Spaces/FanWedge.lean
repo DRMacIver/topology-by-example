@@ -6,8 +6,20 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ExceptionWedge
-public import TopologyByExample.Spaces.Polish.Bundle02
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Spaces.KnasterKuratowskiFan
+public import TopologyByExample.Spaces.LeafBundle020
+public import TopologyByExample.Spaces.LeafBundle021
+public import TopologyByExample.Spaces.PolishInterlace
+public import TopologyByExample.Spaces.SparseTwin004
+public import TopologyByExample.Spaces.SparseTwin005
+public import TopologyByExample.Spaces.SparseTwin011
+public import TopologyByExample.Theorems.SeparationMore
+public import TopologyByExample.Theorems.SparseTwin005
+public import TopologyByExample.Theorems.SparseTwin008
+public import TopologyByExample.Theorems.SparseTwin010
+public import TopologyByExample.Theorems.SparseTwin012
+public import TopologyByExample.Theorems.SparseTwin013
+public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.DispersionPoint
 
 /-!

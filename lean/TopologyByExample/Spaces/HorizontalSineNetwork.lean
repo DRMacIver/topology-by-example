@@ -5,7 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-import TopologyByExample.Theorems.Polish.Bundle01
+import TopologyByExample.Theorems.LeafBundle028
+import TopologyByExample.Theorems.MillerStageCurves
+import TopologyByExample.Theorems.SparseTwin001
+import TopologyByExample.Theorems.SparseTwin010
+import TopologyByExample.Theorems.SparseTwin012
+import TopologyByExample.Theorems.SparseTwin023
+import TopologyByExample.Theorems.TinyBundle002
+import TopologyByExample.Theorems.TinyBundle004
+import TopologyByExample.Theorems.TinyBundle008
 public import TopologyByExample.Theorems.BernsteinGraphPaths
 public import TopologyByExample.Spaces.SineContinuumNetwork
 

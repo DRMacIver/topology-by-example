@@ -6,8 +6,27 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.RationalBouquet
-public import TopologyByExample.Spaces.Polish.Bundle06
-public import TopologyByExample.Spaces.General.Bundle07
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
+public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
+public import TopologyByExample.Spaces.ParacompactCantorChains
+public import TopologyByExample.Spaces.PositiveDispersionCantor
+public import TopologyByExample.Spaces.Ellentuck
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.FiniteSupportSequences
+public import TopologyByExample.Spaces.InfiniteCage
+public import TopologyByExample.Spaces.LambdaProfile
+public import TopologyByExample.Spaces.LeafBundle008
+public import TopologyByExample.Spaces.LeafBundle010
+public import TopologyByExample.Spaces.LeafBundle013
+public import TopologyByExample.Spaces.LeafBundle014
+public import TopologyByExample.Spaces.SparseTwin029
+public import TopologyByExample.Spaces.TinyBundle005
+public import TopologyByExample.Spaces.TinyBundle006
+public import TopologyByExample.Spaces.TinyBundle012
 public import Mathlib.Topology.Baire.BaireMeasurable
 
 /-!

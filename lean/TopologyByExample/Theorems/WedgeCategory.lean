@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.ConsolidatedPart03
+public import TopologyByExample.Operators.LeafBundle001
+public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Theorems.HomeomorphInvariance
 import Mathlib.Topology.Baire.BaireMeasurable
 

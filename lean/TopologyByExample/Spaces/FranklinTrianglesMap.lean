@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FranklinTriangles
-public import TopologyByExample.Theorems.General.Bundle26
+public import TopologyByExample.Theorems.ClosedCoverTransfers
+public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.FactorTransfers
 
 /-!
 # A compact sequential union of triangles

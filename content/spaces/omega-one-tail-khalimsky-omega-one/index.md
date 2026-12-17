@@ -11,7 +11,7 @@ conditions:
     lean: TopologyByExample.OmegaOneTailKhalimskyOmegaOne.nontrivial
 lean:
   type: TopologyByExample.OmegaOneTailKhalimskyOmegaOne
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle12
+  module: TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 forms:
   subject: 'the $\omega_1$ tail extension of the Khalimsky $\omega_1$ space'
 ---

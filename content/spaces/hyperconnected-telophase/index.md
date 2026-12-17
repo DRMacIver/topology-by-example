@@ -38,10 +38,10 @@ and all the $H_j$.
 Any two nonempty open sets contain a common $H_j$, giving
 [hyperconnectedness](hyperconnected.md). The bridges allow injective
 paths from the original space to the added intervals, even within
-[arbitrarily small neighbourhoods](locally-arc-connected.md).
+[arbitrarily small neighbourhoods](locally-injectively-path-connected.md).
 
 Yet the two copies of the right endpoint
-[cannot be joined by an injective path](arc-connected.md).
+[cannot be joined by an injective path](injectively-path-connected.md).
 For any one path a diagonal argument gives a neighbourhood of $T$ in
 which that path visits only points of $T$. An injective path between the
 doubled endpoints would therefore have to traverse part of the ordinary

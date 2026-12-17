@@ -5,7 +5,7 @@ construction:
   args: [discrete-naturals, opc-discrete-naturals]
 lean:
   type: "ℕ × OnePoint ℕ"
-  module: TopologyByExample.Theorems.General.Bundle23
+  module: TopologyByExample.Theorems.OpenProblemSpaceProperties
 forms:
   subject: the product of the discrete natural numbers and their one-point compactification
 ---

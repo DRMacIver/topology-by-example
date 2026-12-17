@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Compactness.Bundle07
+public import TopologyByExample.Theorems.LeafBundle005
+public import TopologyByExample.Theorems.ParacompactRealcompactness
 public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Topology.Separation.GDelta
 

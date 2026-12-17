@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.General.Bundle12
+public import TopologyByExample.Theorems.LeafBundle016
+public import TopologyByExample.Theorems.TinyBundle012
+public import TopologyByExample.Theorems.TinyBundle045
+public import TopologyByExample.Theorems.TinyBundle047
 public import Mathlib.Topology.UnitInterval
 public import Mathlib.Topology.Connected.LocallyConnected
 

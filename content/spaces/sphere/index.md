@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.Sphere.nontrivial}
 lean:
   type: "Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle01
+  module: TopologyByExample.Spaces.Sphere
 forms:
   subject: the sphere
 ---
@@ -37,7 +37,7 @@ as well.
 
 The sphere is [compact](compact.md) and [metrizable](metrizable.md),
 [path connected](path-connected.md) and
-[locally arc connected](locally-arc-connected.md), and
+[locally injectively path connected](locally-injectively-path-connected.md), and
 [infinite](finite.md): the same properties as the
 [circle](../circle/index.md). It is the
 [one-point compactification of the plane](results/one-point-compactification.md).

@@ -3,7 +3,7 @@ name: 'Compactification of an injectively labelled almost disjoint family'
 construction: base
 lean:
   type: TopologyByExample.InjectiveMAD.Compactification
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle05
+  module: TopologyByExample.Spaces.InjectiveMADCompact
 forms:
   subject: 'the compactification of an injectively labelled almost disjoint family'
 ---

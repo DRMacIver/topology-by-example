@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Topology.UrysohnsLemma
-import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Hyperconnected, ultraconnected and strongly connected spaces

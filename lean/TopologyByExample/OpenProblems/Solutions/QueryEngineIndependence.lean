@@ -5,28 +5,28 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Axioms.ConsolidatedPart01
-public import TopologyByExample.Axioms.ConsolidatedPart03
+public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.PFAConsequences
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
-public import TopologyByExample.Spaces.CompactHausdorff.Bundle03
 public import TopologyByExample.Spaces.CompactHausdorffBatch9Ivanov
-public import TopologyByExample.Spaces.OrderAndOrdinal.Bundle07
-public import TopologyByExample.Spaces.SetTheoretic.Bundle03
+public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
+public import TopologyByExample.Spaces.DeletedTychonoffPlank
+public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Compactness.Bundle07
 public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.Connectedness.Bundle10
-public import TopologyByExample.Theorems.General.Bundle21
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle05
-public import TopologyByExample.Theorems.Separation.Bundle06
-public import TopologyByExample.Theorems.SetTheoretic.Bundle01
+public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
+public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
+public import TopologyByExample.Theorems.SizeThreeGapResolutions
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.TinyBundle057
 
 /-!
 # Query-engine independence resolutions of six open problems

@@ -5,15 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.CountableDenseLinearOrder
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.Polish.Bundle03
-public import TopologyByExample.Theorems.Connectedness.Bundle02
-public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.TinyBundle010
+public import TopologyByExample.Theorems.SparseTwin007
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.Disconnectedness
 
 /-!
 # Core ZFC obstruction theorems for Polish spaces
@@ -584,21 +580,6 @@ theorem admitsTopologicalGroupStructure_bihomogeneous [AdmitsTopologicalGroupStr
       continuous_invFun := (continuous_const.mul continuous_inv).mul continuous_const }
   exact ⟨h, by simp [h, mul_assoc], by simp [h, mul_assoc]⟩
 
-/-- Every bihomogeneous space is homogeneous. -/
-theorem bihomogeneous_homogeneous [BihomogeneousSpace X] : HomogeneousSpace X :=
-  ⟨fun x y ↦ let ⟨h, hxy, _⟩ := BihomogeneousSpace.out x y; ⟨h, hxy⟩⟩
-
-/-- Every homogeneous space with an isolated point is discrete. -/
-theorem homogeneous_hasIsolatedPoint_discrete [HomogeneousSpace X] [HasIsolatedPoint X] :
-    DiscreteTopology X := by
-  obtain ⟨x₀, hx₀⟩ := HasIsolatedPoint.exists_isOpen_singleton (X := X)
-  rw [discreteTopology_iff_isOpen_singleton]
-  intro y
-  obtain ⟨h, hh⟩ := HomogeneousSpace.out x₀ y
-  have himg : h '' {x₀} = {y} := by simp [hh]
-  rw [← himg]
-  exact h.isOpenMap _ hx₀
-
 /-- Every homogeneous scattered space is discrete. -/
 theorem homogeneous_scattered_discrete [HomogeneousSpace X] [ScatteredSpace X] :
     DiscreteTopology X := by
@@ -824,13 +805,6 @@ theorem homogeneous_hasDispersionPoint_t1_subsingleton [HomogeneousSpace X] [Has
   · exact helper A B hAc hBc hcov hBne hdisj hqA
   · exact helper B A hBc hAc (by rw [union_comm]; exact hcov) hAne
       (by rwa [inter_comm B A]) hqB
-
-/-- Every homogeneous rigid space has at most one point. -/
-theorem homogeneous_rigid_subsingleton [HomogeneousSpace X] [RigidSpace X] : Subsingleton X := by
-  refine ⟨fun x y ↦ ?_⟩
-  obtain ⟨h, hh⟩ := HomogeneousSpace.out x y
-  rw [RigidSpace.out h] at hh
-  exact hh
 
 /-- Every separable T₁ countable dense homogeneous rigid space has at most one point. -/
 theorem countableDenseHomogeneous_rigid_t1_separable_subsingleton
@@ -1542,21 +1516,6 @@ theorem nonempty_subsingleton_not_nowhereLocallyCompact [Nonempty X] [Subsinglet
     ¬NowhereLocallyCompactSpace X := by
   have _ : HasIsolatedPoint X := nonempty_subsingleton_hasIsolatedPoint
   exact hasIsolatedPoint_not_nowhereLocallyCompact
-
-/-- Every nonempty subsingleton space admits a topological group structure. -/
-theorem nonempty_subsingleton_admitsTopologicalGroupStructure [Nonempty X] [Subsingleton X] :
-    AdmitsTopologicalGroupStructure X := by
-  obtain ⟨x₀⟩ := ‹Nonempty X›
-  let g : Group X :=
-    { mul := fun _ _ ↦ x₀
-      one := x₀
-      inv := fun _ ↦ x₀
-      mul_assoc := fun _ _ _ ↦ Subsingleton.elim _ _
-      one_mul := fun _ ↦ Subsingleton.elim _ _
-      mul_one := fun _ ↦ Subsingleton.elim _ _
-      inv_mul_cancel := fun _ ↦ Subsingleton.elim _ _ }
-  exact ⟨g, { continuous_mul := continuous_of_discreteTopology
-              continuous_inv := continuous_of_discreteTopology }⟩
 
 /-- Every connected `T₁` space with an isolated point has at most one point. -/
 theorem connected_t1_hasIsolatedPoint_subsingleton [PreconnectedSpace X] [T1Space X]

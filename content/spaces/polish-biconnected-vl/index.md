@@ -14,7 +14,7 @@ conditions:
     lean_proof: TopologyByExample.PolishBiconnectedVL.Space.nontrivial required_pos_vidnyanszky_2d_coanalytic_2d_induction
 lean:
   type: TopologyByExample.PolishBiconnectedVL.Space required_pos_vidnyanszky_2d_coanalytic_2d_induction
-  module: TopologyByExample.Spaces.Polish.Bundle15
+  module: TopologyByExample.Spaces.LeafBundle021
 forms:
   subject: the Polish biconnected space without a dispersion point under V = L
 references:

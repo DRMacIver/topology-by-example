@@ -11,7 +11,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.BingHArcSpace
-  module: TopologyByExample.Spaces.General.Bundle22
+  module: TopologyByExample.Spaces.BingPart02
 forms:
   subject: the complete arc space over Bing’s Example H
 references:
@@ -65,10 +65,10 @@ The complete arc space over Bing’s Example H is [Hausdorff](t2.md),
 [locally path connected](locally-path-connected.md), but [not paracompact](paracompact.md). It is
 therefore path connected (since
 [connected locally path connected spaces are path connected](../../theorems/connected-locally-path-connected-implies-path-connected.md)),
-arc connected (since
-[Hausdorff path connected spaces are arc connected](../../theorems/hausdorff-path-connected-implies-arc-connected.md)),
-and locally arc connected (since
-[Hausdorff locally path connected spaces are locally arc connected](../../theorems/hausdorff-locally-path-connected-implies-locally-arc-connected.md)).
+injectively path connected (since
+[Hausdorff path connected spaces are injectively path connected](../../theorems/hausdorff-path-connected-implies-injectively-path-connected.md)),
+and locally injectively path connected (since
+[Hausdorff locally path connected spaces are locally injectively path connected](../../theorems/hausdorff-locally-path-connected-implies-locally-injectively-path-connected.md)).
 Being perfectly normal, it is countably paracompact (by
 [perfectly normal spaces are countably paracompact](../../theorems/perfectly-normal-implies-countably-paracompact.md))
 and hence countably metacompact (by

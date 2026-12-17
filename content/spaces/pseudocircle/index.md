@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.Pseudocircle"
-  module: TopologyByExample.Spaces.General.Bundle17
+  module: TopologyByExample.Spaces.Pseudocircle
 forms:
   subject: the pseudocircle
 ---

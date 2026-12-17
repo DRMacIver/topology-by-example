@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.GroupPowerCharts.torus_nontrivial}
 lean:
   type: "ℕ → Circle"
-  module: TopologyByExample.Theorems.HomeomorphismGroups.Bundle08
+  module: TopologyByExample.Theorems.LeafBundle017
 forms:
   subject: the countable power of the circle
 ---

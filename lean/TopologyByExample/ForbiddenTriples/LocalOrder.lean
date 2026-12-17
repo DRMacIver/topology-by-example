@@ -7,9 +7,7 @@ module
 
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-public import TopologyByExample.Theorems.Connectedness.Bundle12
-public import TopologyByExample.Theorems.Connectedness.Bundle07
-public import Mathlib.Analysis.Convex.Contractible
+public import TopologyByExample.Theorems.LocalOrder
 
 /-!
 # Locally path-connected, locally ordered spaces

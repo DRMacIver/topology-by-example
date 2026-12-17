@@ -6,7 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.LayeredWedge
-public import TopologyByExample.Spaces.Polish.Bundle06
+public import TopologyByExample.Spaces.CompactCantorBiconnected
+public import TopologyByExample.Spaces.KnasterKuratowskiSheets
+public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
+public import TopologyByExample.Spaces.ParacompactCantorChains
+public import TopologyByExample.Spaces.PositiveDispersionCantor
 
 /-!
 # Wedges of rationally tilted sheets

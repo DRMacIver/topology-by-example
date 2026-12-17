@@ -1,0 +1,78 @@
+id: TBE-J-00038
+slug: ccc-no-remote-points
+title: "A CCC Non-Pseudocompact Tychonoff Space with No Remote Points"
+short_title: "A ccc non-pseudocompact space with no remote points"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "Stone–Čech Remainders & Ultrafilters"
+models:
+  - "Claude Opus 5.5"
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 construction and proof"
+open_problems:
+  - TBE-OP-0382
+  - TBE-OP-0985
+  - TBE-OP-2153
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0382.compact_example
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0382.ccc_nonpseudocompact_no_remote
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0382.not_lindelof_noncompact_has_remote
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0382.not_remote_of_open_ccc
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0382.dow_conditional_iff_not_ch
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0985.independent
+summary: >-
+  Constructs in ZFC a ccc non-pseudocompact Tychonoff space with no remote
+  points, answering questions of van Douwen, Dow, and Porter–Woods.
+abstract: >-
+  We construct in $\mathsf{ZFC}$ a nonempty compact Hausdorff space $K$ such that
+  the countable disjoint union $X = \mathbb{N} \times K$ (with $\mathbb{N}$
+  discrete) is a Tychonoff, $\sigma$-compact, non-pseudocompact space of countable
+  cellularity (ccc) that has no remote points in its Stone–Čech remainder
+  $\beta X \setminus X$. This answers affirmatively Question 1 of Alan Dow in
+  *Open Problems in Topology* (1990). The space $K$ consists of edge labellings
+  $W \times W \to \mathbb{N} \cup \{\infty\}$ into the one-point compactification
+  of $\mathbb{N}$ subject to triangle threshold constraints: for every triple
+  $(i, j, k) \in W^3$, at least one of the three directed edges $(i, j)$, $(i, k)$,
+  $(j, k)$ must receive a label at least $\tau(i, j, k)$. Compatible finite
+  patterns amalgamate by setting cross edges to $\infty$, so a $\Delta$-system
+  argument establishes countable cellularity of $\mathbb{N} \times K$. To obstruct
+  remote points, we build the thresholds $\tau$ from an ultrapower cofinality
+  colouring across all ultrafilters on $\mathbb{N}$: any remote point of
+  $\mathbb{N} \times K$ would force levelwise finite upper bounds on all edge
+  labels along an ultrafilter converging to it, contradicting the triangle
+  constraints on some triple. Because $X = \mathbb{N} \times K$ is $\sigma$-compact
+  (hence Lindelöf) and non-compact, it also gives a negative answer to the
+  question of whether every Lindelöf non-compact Tychonoff space has a remote
+  point, and refutes in $\mathsf{ZFC}$ the conclusion of Dow's conditional
+  open-ccc remote-point question under $\mathsf{CH}$.
+novelty_note: >-
+  This settles in $\mathsf{ZFC}$ Alan Dow's Question 1 in *Open Problems in
+  Topology* (van Mill and Reed, eds., 1990, Ch. 1, p. 7; TBE-OP-0382), also
+  discussed in Porter and Woods, *Extensions and Absolutes of Hausdorff Spaces*
+  (1988, §4.4). Previously, van Douwen (1981) and Chae and Smith (1980) showed
+  that every non-pseudocompact space of countable $\pi$-weight has remote points,
+  and Dow (1984) extended this to ccc non-pseudocompact spaces of $\pi$-weight at
+  most $\omega_1$; in the opposite direction, van Douwen and van Mill (1983)
+  constructed non-ccc $\sigma$-compact spaces without remote points (already
+  settling the Lindelöf question of Porter and Woods, §4AH, p. 339 = TBE-OP-2153),
+  and Dow (1983, 2003) studied remote points in products and the role of
+  ultrapower cofinalities. The same space also refutes in $\mathsf{ZFC}$ the
+  conclusion of Dow's conditional Question 1 in Pearl, *Problems from Topology
+  Proceedings* (2003, p. 99 = TBE-OP-0985), showing that the material implication
+  with $\mathsf{CH}$ as antecedent is equivalent to $\neg\mathsf{CH}$ and hence
+  independent of $\mathsf{ZFC}$ (Dow's separate conjecture with weight strictly
+  below $\aleph_\omega$ is not addressed here). Literature searches through 2026
+  located no prior published $\mathsf{ZFC}$ construction of a ccc
+  non-pseudocompact Tychonoff space with no remote points; as always, no priority
+  claim is made beyond the checked references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00038-v1.0.0.pdf"

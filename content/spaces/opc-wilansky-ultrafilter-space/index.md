@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: OnePoint TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle03
+  module: TopologyByExample.Spaces.WilanskyUltrafilterSpace
 forms:
   subject: the one-point compactification of the Wilansky ultrafilter space
 ---

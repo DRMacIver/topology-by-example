@@ -8,7 +8,7 @@ construction:
   args: [fortissimo-aleph-one, countable-successor-ordinal]
 lean:
   type: TopologyByExample.DieudonnePlankCardinality.AlephOnePlank
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle08
+  module: TopologyByExample.Spaces.DieudonnePlankCardinality
 forms:
   subject: the Dieudonné plank on the first uncountable ordinal
 references:

@@ -5,7 +5,7 @@ construction:
   args: [sphere, real-projective-plane]
 lean:
   type: "TopologyByExample.EuclSphere 2 × TopologyByExample.RealProjectivePlane"
-  module: TopologyByExample.Spaces.CWComplexes.Bundle07
+  module: TopologyByExample.Spaces.LeafBundle003
 forms:
   subject: the product of the two-sphere and the real projective plane
 ---

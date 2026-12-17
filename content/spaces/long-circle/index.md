@@ -11,7 +11,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: OnePoint TopologyByExample.OpenLongRay
-  module: TopologyByExample.Spaces.OrderAndOrdinal.Bundle05
+  module: TopologyByExample.Spaces.LongCircle
 forms:
   subject: the long circle
 ---
@@ -37,7 +37,7 @@ The long circle is the [quotient of the closed long ray](results/closed-long-ray
 identification of its two end points. It is [compact](../../theorems/one-point-compactification-compact.md),
 [Hausdorff](../../theorems/one-point-compactification-t2.md),
 [completely normal](../../theorems/one-point-compactification-completely-normal-of-t2.md),
-[arc connected](arc-connected.md) and [locally connected](locally-connected.md), but
+[injectively path connected](injectively-path-connected.md) and [locally connected](locally-connected.md), but
 [not locally path connected](locally-path-connected.md) and [not sequential](sequential.md): for
 $p \in M$ the point $\infty$ lies in the closure of the long end $\{x \in M : x \ge p\}$, but a
 sequence in that set is bounded, so it lies in a closed interval $[p, c]$, which is closed in $M^*$,

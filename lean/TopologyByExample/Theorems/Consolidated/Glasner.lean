@@ -6,7 +6,6 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Topology.Maps.Proper.Basic
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Glasner`

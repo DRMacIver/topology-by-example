@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.Butterfly"
-  module: TopologyByExample.Spaces.General.Bundle01
+  module: TopologyByExample.Spaces.ButterflySpace
 references:
   - {source: engelking, locator: "Exercise 3.1.I, p. 136", note: "a variant, with the bow-ties bounded by circles tangent to the axis; perfectly normal, with a countable network"}
 forms:
@@ -70,6 +70,6 @@ The space is glued from two Euclidean pieces: the open half-plane is
 [submetrizable](submetrizable.md). It is [σ-compact](sigma-compact.md) and a
 [Baire space](baire.md). Since [the bow-ties are path connected](results/bow-ties-path-connected.md),
 it is [path connected](path-connected.md) and
-[locally arc connected](locally-arc-connected.md). But
+[locally injectively path connected](locally-injectively-path-connected.md). But
 [the origin $(0, 0)$ has no compact neighbourhood](weakly-locally-compact.md), so the space is not
 weakly locally compact.

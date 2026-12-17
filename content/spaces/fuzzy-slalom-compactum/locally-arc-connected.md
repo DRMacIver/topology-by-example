@@ -2,6 +2,7 @@
 value: true
 status: lean
 lean: TopologyByExample.FuzzySlalom.locallyArcConnected
+lean_proof: "@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ TopologyByExample.FuzzySlalom.locallyArcConnected inferInstance"
 ---
 Every basic open neighbourhood of a point in $[0, 1]^{(\mathbb{N} \times \mathbb{N}) \sqcup \kappa}$
 contains an open coordinate box $B = \{y : \forall p \in F,\, a_p < y(p) < b_p\}$. Whenever

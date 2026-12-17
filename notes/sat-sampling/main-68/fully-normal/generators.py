@@ -7,7 +7,7 @@ import argparse
 from collections import defaultdict
 from contextlib import closing
 
-from replay import read
+from replay import normalize_row, read
 
 from topology_by_example import pair_coverage as coverage
 from topology_by_example.content import load_content
@@ -25,7 +25,7 @@ def candidates(rows, pending, witnessed):
     continuum = bits["cardinality-c"]
     small = continuum | bits["cardinality-less-than-c"]
     lost = conn | tip | bic | sum(bits[k] for k in (
-        "arc-connected", "path-connected", "strongly-connected", "hyperconnected",
+        "injectively-path-connected", "path-connected", "strongly-connected", "hyperconnected",
         "ultraconnected",
     ))
     # All 9,943 rows are non-discrete, so both operands are nontrivial.
@@ -129,7 +129,7 @@ def main():
     parser.add_argument("--steps", action="store_true", help="print the ranked recipes")
     parser.add_argument("focus", nargs="*", help="restrict seeds by signed properties (~ for false)")
     args = parser.parse_args()
-    rows = [{k: v == "1" for k, v in row.items()} for row in read("rows.csv")]
+    rows = [{k: v == "1" for k, v in normalize_row(row).items()} for row in read("rows.csv")]
     ledger = read("coverage.csv")
     assert len(rows) == len(ledger)
     witnessed = {i for i, entry in enumerate(ledger) if entry["witness"]}

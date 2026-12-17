@@ -11,8 +11,14 @@ public import TopologyByExample.Spaces.GatedBetaFan
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
-public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle06
+public import TopologyByExample.Theorems.ClosedRayTopologies
+public import TopologyByExample.Theorems.LeafBundle021
+public import TopologyByExample.Theorems.RayExtensions
+public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.SparseTwin015
+public import TopologyByExample.Theorems.SparseTwin074
+public import TopologyByExample.Theorems.LeafBundle033
+public import TopologyByExample.Theorems.OrderExtra
 
 /-!
 # Concrete iterated hairy colimit spaces

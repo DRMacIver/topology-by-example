@@ -1,0 +1,315 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Ftwo}{\mathbb{Z}/2\mathbb{Z}}
+\newcommand{\Pair}{(\Ftwo)^2}
+\newcommand{\Col}{\mathcal{C}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\hd}{\operatorname{hd}}
+
+\title[Tightness of Squares of Countably Compact Groups]{Tightness Can Increase on Squaring an \texorpdfstring{$\omega$}{omega}-Bounded Boolean Group}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster}}
+\date{17 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that tightness need not be preserved when squaring a countably compact Hausdorff topological group, answering in the negative both D.\ B.\ Shakhmatov's Problem~L8 and A.\ V.\ Arhangel'skii's Open Problem~24 from \emph{Problems from Topology Proceedings} (2003). Setting $\mu = \cont^{++}$ and $\lambda = \cont^{+++}$, we decode the Shelah-style pattern matrix on $\lambda \times \lambda$ into nonzero pairs of bits above the diagonal and zero pairs on and below the diagonal, and define $G \subseteq (\Ftwo)^\lambda$ as the Boolean subgroup consisting of all evaluations of additive functionals on $(\Pair)^\lambda$ that depend only on countably many rows. Each countable support yields a compact piece of $G$, so $G$ is $\omega$-bounded and in particular countably compact, zero-dimensional, and Tychonoff. A column-replacement lemma in characteristic two combines with the pattern matrix to match an earlier point to a later point on any countable family of test coordinates, ruling out a left-separated sequence of length $\lambda$ and forcing $t(G) \le \hd(G) \le \mu$. By contrast, the paired rows in $G \times G$ accumulate at the identity while every subset of size at most $\mu$ is separated from the identity at a single sufficiently high coordinate, yielding $t(G \times G) = \lambda > \mu \ge t(G)$.
+\end{abstract}
+\JournalMasthead{TBE-J-00046}{1.1.0}{2026-12-17}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra and Claude Opus 5.5, directed and contributed by Deklan Webster. Settles \TbeOp{0677} and \TbeOpNum{2104}. Article page: \url{https://topologybyexample.com/journal/00046/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Recall that the \emph{tightness} $t(X)$ of a topological space $X$ is the smallest infinite cardinal $\tau$ such that whenever $A \subseteq X$ and $x \in \cl{A}$, there exists a subset $B \subseteq A$ with $|B| \le \tau$ and $x \in \cl{B}$. A space $X$ is \emph{$\omega$-bounded} if every countable subset of $X$ has compact closure in $X$; every $\omega$-bounded space is countably compact.
+
+A classical theorem of V.\ I.\ Malykhin~\cite{Malykhin1972} states that tightness is preserved under finite products of compact Hausdorff spaces: if $X$ and $Y$ are compact Hausdorff, then $t(X \times Y) = \max(t(X), t(Y))$. Without compactness, tightness can increase on squaring even for topological groups; under additional set-theoretic axioms such as $\CH$, counterexamples were constructed by Malykhin~\cite{Malykhin1987} and Malykhin and Shakhmatov~\cite{MS1992}, and in $\ZFC$ for non-compact regular spaces by Todor\v{c}evi\'c~\cite{Todorcevic1993}. It remained an open question whether \emph{countable compactness} suffices to prevent a jump in tightness on squaring. Two closely related problems were recorded in E.\ Pearl's \emph{Problems from Topology Proceedings}~\cite{Pearl2003}:
+\begin{itemize}
+  \item \emph{Contributed Problems, L8} (D.\ B.\ Shakhmatov, \cite[p.~40]{Pearl2003}; \TbeOp{0677}): Let $G$ be a countably compact Hausdorff topological group. Must $t(G \times G) = t(G)$?
+  \item \emph{Arhangel'skii Survey, Open Problem~24} (A.\ V.\ Arhangel'skii, \cite[p.~132]{Pearl2003}; \TbeOp{2104}): Does $t(X \times X) = t(X)$ hold for every countably compact Tychonoff space $X$?
+\end{itemize}
+
+In this paper we answer both questions in the negative in $\ZFC$ by constructing a single $\omega$-bounded Boolean topological group whose tightness strictly increases upon squaring. Recall that a topological group is \emph{Boolean} if every element has order at most~$2$, and that the \emph{hereditary density} $\hd(X)$ of a space $X$ is the smallest cardinal $\tau$ such that every subspace $A \subseteq X$ contains a subset $B \subseteq A$ of cardinality at most $\tau$ with $A \subseteq \cl{B}$.
+
+\begin{theorem}\label{thm:main}
+There exists an $\omega$-bounded, zero-dimensional, Hausdorff Boolean topological group $G \subseteq (\Ftwo)^{\cont^{+++}}$ such that
+\[
+  t(G) \;\le\; \hd(G) \;\le\; \cont^{++} \;<\; \cont^{+++} \;=\; t(G \times G).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:problems}
+The answers to both Shakhmatov's Problem~L8 (\TbeOp{0677}) and Arhangel'skii's Open Problem~24 (\TbeOp{2104}) in~\cite{Pearl2003} are negative in $\ZFC$:
+\begin{enumerate}[label=(\roman*)]
+  \item Not every countably compact Hausdorff topological group $G$ satisfies $t(G \times G) = t(G)$.
+  \item Not every countably compact Tychonoff space $X$ satisfies $t(X \times X) = t(X)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Countable tightness]
+Shakhmatov's Problem~L8~\cite[p.~40]{Pearl2003} also poses the separate question of whether $t(G \times G) = \aleph_0$ whenever $G$ is a countably compact Hausdorff topological group of countable tightness ($t(G) = \aleph_0$; \TbeOp{11239}). Since the group in \cref{thm:main} has $t(G) \le \cont^{++}$ and $t(G \times G) = \cont^{+++}$, it does not address the countable-tightness case.
+\end{remark}
+
+\begin{remark}[Literature status]
+\Cref{thm:main} and \cref{cor:problems} settle in $\ZFC$ the general tightness questions of Shakhmatov (\TbeOp{0677}) and Arhangel'skii (\TbeOp{2104}) in~\cite{Pearl2003}. Our construction takes as input the Shelah-style pattern matrix on $\cont^{+++} \times \cont^{+++}$ proved in the companion article~\cite{TBE-J-00027} (adapting the ordinal-walk colorings of Shelah~\cite{Shelah1997}). Literature searches through 2026 located no prior published $\ZFC$ construction of a countably compact Tychonoff space or topological group with $t(X \times X) > t(X)$. No priority claim is made beyond the checked references.
+\end{remark}
+
+\section{The pattern matrix and the Boolean group \texorpdfstring{$G$}{G}}
+
+Throughout this paper we identify each cardinal with its initial ordinal, and we set
+\[
+  \mu \;=\; \cont^{++}, \qquad \lambda \;=\; \cont^{+++},
+\]
+where $\cont = 2^{\aleph_0}$. Both $\mu$ and $\lambda$ are uncountable regular successor cardinals, and $\aleph_0 < \cont < \mu < \lambda$. For a set $S$, let $[S]^{\le \aleph_0}$ denote the family of countable subsets of $S$ and $[S]^{<\omega}$ the family of finite subsets of $S$.
+
+Our combinatorial input is the following strong coloring theorem established in the companion article~\cite[Theorem~3.7]{TBE-J-00027}, adapting Shelah's ordinal-walk constructions~\cite[\S\S1, 4]{Shelah1997}.
+
+\begin{theorem}[Patterns theorem~\cite{TBE-J-00027}]\label{thm:patterns}
+There exists a coloring $c : \lambda \times \lambda \to \I$ such that for every family $U : \lambda \to [\lambda]^{\le \aleph_0}$ with $i \in U(i)$ for all $i < \lambda$, there exist $T \subseteq \lambda$ with $|T| = \lambda$, a countable root $R \subseteq \lambda$, a countable nonempty set $P$, and injections $a_i : P \to \lambda$ ($i \in T$) such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $R \subseteq i$ (i.e., $r < i$ for all $r \in R$) for every $i \in T$;
+  \item $U(i) = R \cup a_i(P)$ and $i \le a_i(s)$ for all $i \in T$ and $s \in P$;
+  \item for every $S \subseteq T$ with $|S| = \lambda$ and every $m : P \times P \to \I$, there exist $i, j \in S$ with $i < j$ such that $a_i(s) < a_j(t)$ and $c(a_i(s), a_j(t)) = m(s, t)$ for all $s, t \in P$.
+\end{enumerate}
+\end{theorem}
+
+Fix once and for all a coloring $c : \lambda \times \lambda \to \I$ given by \cref{thm:patterns}. Put
+\[
+  \Col \;=\; \Pair \setminus \{(0,0)\} \;=\; \bigl\{(0,1),\, (1,0),\, (1,1)\bigr\}.
+\]
+Since $|\I| = \cont \ge 3 = |\Col|$, fix a surjection $q : \I \to \Col$, together with a map $e : \Pair \to \I$ such that $q(e(z)) = z$ for every $z \in \Col$ (and $e(0,0) = 0$).
+
+For each $\beta < \lambda$, define the \emph{$\beta$-th column} $C_\beta : \lambda \to \Pair$ by
+\[
+  C_\beta(\alpha) \;=\; \begin{cases}
+    q\bigl(c(\alpha, \beta)\bigr) & \text{if } \alpha < \beta, \\
+    (0,0) & \text{if } \beta \le \alpha.
+  \end{cases}
+\]
+Thus $C_\beta(\alpha) \in \Col$ is nonzero above the diagonal ($\alpha < \beta$) and vanishes on and below the diagonal ($\beta \le \alpha$).
+
+We equip $\Ftwo$ with the discrete topology and the product $(\Ftwo)^\lambda$ with the product topology; it is a compact, zero-dimensional, Hausdorff Boolean topological group under coordinatewise addition. Let $\mathrm{Hom}((\Pair)^\lambda, \Ftwo)$ denote the group of all additive homomorphisms $f : (\Pair)^\lambda \to \Ftwo$ (no continuity is required). We say that $f$ \emph{depends only on} a subset $S \subseteq \lambda$ if $f(u) = f(v)$ whenever $u, v \in (\Pair)^\lambda$ satisfy $u|_S = v|_S$.
+
+\begin{definition}\label{def:group}
+For each subset $S \subseteq \lambda$, define the \emph{piece supported on $S$} by
+\begin{align*}
+  K(S) \;=\; \bigl\{x \in (\Ftwo)^\lambda :\; &\exists f \in \mathrm{Hom}\bigl((\Pair)^\lambda, \Ftwo\bigr) \text{ depending only on } S \\
+  &\text{such that } x(\beta) = f(C_\beta) \text{ for all } \beta < \lambda\bigr\}.
+\end{align*}
+Define $G \subseteq (\Ftwo)^\lambda$ by
+\[
+  G \;=\; \bigcup_{S \in [\lambda]^{\le \aleph_0}} K(S),
+\]
+endowed with the subspace topology inherited from $(\Ftwo)^\lambda$.
+\end{definition}
+
+Clearly $K(R) \subseteq K(S)$ whenever $R \subseteq S \subseteq \lambda$.
+
+\begin{lemma}\label{lem:compact-piece}
+For every subset $S \subseteq \lambda$, the set $K(S)$ is compact in $(\Ftwo)^\lambda$.
+\end{lemma}
+
+\begin{proof}
+Let $\Omega = (\Ftwo)^{(\Pair)^\lambda}$ be the space of all functions $(\Pair)^\lambda \to \Ftwo$ with the product topology. Since $\Ftwo$ is finite and discrete, $\Omega$ is compact Hausdorff by Tychonoff's theorem. Consider the subset
+\begin{align*}
+  \mathcal{F}_S \;=\; &\bigl\{f \in \Omega : \forall u, v \in (\Pair)^\lambda,\, f(u + v) = f(u) + f(v)\bigr\} \\
+  &\cap\; \bigl\{f \in \Omega : \forall u, v \in (\Pair)^\lambda,\, (u|_S = v|_S \implies f(u) = f(v))\bigr\}.
+\end{align*}
+For each $w \in (\Pair)^\lambda$, the evaluation map $f \mapsto f(w)$ from $\Omega$ to the Hausdorff space $\Ftwo$ is continuous, and addition on $\Ftwo$ is continuous. Hence each condition $f(u + v) = f(u) + f(v)$ and each condition $f(u) = f(v)$ (for $u|_S = v|_S$) defines a closed subset of $\Omega$. As an intersection of closed sets, $\mathcal{F}_S$ is closed in $\Omega$ and therefore compact.
+
+Define $\ev : \Omega \to (\Ftwo)^\lambda$ by $\ev(f)(\beta) = f(C_\beta)$ for $\beta < \lambda$. Each coordinate map $f \mapsto f(C_\beta)$ is continuous, so $\ev$ is continuous. By definition, $K(S) = \ev(\mathcal{F}_S)$, which is the continuous image of a compact space and hence compact.
+\end{proof}
+
+\begin{proposition}\label{prop:omega-bounded}
+The set $G$ is a Boolean subgroup of $(\Ftwo)^\lambda$, and with the subspace topology $G$ is an $\omega$-bounded (hence countably compact), zero-dimensional, Hausdorff (hence Tychonoff) topological group.
+\end{proposition}
+
+\begin{proof}
+To see that $G$ is a subgroup of $(\Ftwo)^\lambda$, note that $0 \in K(\emptyset)$ (witnessed by the zero functional), and for any $x \in K(S)$ we have $-x = x \in K(S)$ (since $(\Ftwo)^\lambda$ has exponent~$2$). If $x \in K(S)$ via $f$ and $y \in K(T)$ via $g$ with $S, T \in [\lambda]^{\le \aleph_0}$, then $S \cup T$ is countable, the homomorphism $f + g$ depends only on $S \cup T$, and $(x + y)(\beta) = (f + g)(C_\beta)$ for all $\beta < \lambda$; hence $x + y \in K(S \cup T) \subseteq G$. As a subgroup of the zero-dimensional Hausdorff Boolean topological group $(\Ftwo)^\lambda$, $G$ is a zero-dimensional Hausdorff (and therefore Tychonoff) Boolean topological group.
+
+To prove $\omega$-boundedness, let $A \subseteq G$ be countable. For each $x \in A$, choose $S_x \in [\lambda]^{\le \aleph_0}$ with $x \in K(S_x)$, and set $T = \bigcup_{x \in A} S_x \in [\lambda]^{\le \aleph_0}$. By monotonicity, $A \subseteq K(T) \subseteq G$. By \cref{lem:compact-piece}, $K(T)$ is compact in $(\Ftwo)^\lambda$, hence compact in its subspace $G$, and therefore closed in the Hausdorff space $G$. Consequently $\cl{A}^G \subseteq K(T)$, so $\cl{A}^G$ is a closed subset of a compact set and hence compact. Every $\omega$-bounded space is countably compact, since any countably infinite subset has compact closure and therefore a cluster point.
+\end{proof}
+
+\section{Column replacement, matching, and the upper bound on \texorpdfstring{$t(G)$}{t(G)}}
+
+We now show that every subset of $G$ has a dense subset of cardinality at most $\mu = \cont^{++}$, using the characteristic-two structure of $\Pair$ to replace columns by vectors that are nonzero outside a given countable root.
+
+\begin{lemma}[Column replacement]\label{lem:replace}
+Let $f \in \mathrm{Hom}((\Pair)^\lambda, \Ftwo)$, let $R \subseteq \lambda$, and let $u \in (\Pair)^\lambda$. Then there exists $y \in (\Pair)^\lambda$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $y(\alpha) = u(\alpha)$ for all $\alpha \in R$;
+  \item $y(\alpha) \neq (0,0)$ for all $\alpha \in \lambda \setminus R$;
+  \item $f(y) = f(u)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each $\alpha < \lambda$, define three elements $a(\alpha), b(\alpha), d(\alpha) \in \Pair$ as follows:
+\begin{itemize}
+  \item If $\alpha \in R$ or $u(\alpha) \neq (0,0)$, put $a(\alpha) = b(\alpha) = d(\alpha) = u(\alpha)$.
+  \item If $\alpha \notin R$ and $u(\alpha) = (0,0)$, put $a(\alpha) = (0,1)$, $b(\alpha) = (1,0)$, and $d(\alpha) = (1,1)$.
+\end{itemize}
+Every $z \in \Pair$ satisfies $z + z + z = z$, and $(0,1) + (1,0) + (1,1) = (0,0)$, so $a + b + d = u$ in $(\Pair)^\lambda$. Moreover, each of $a, b, d$ satisfies~(i) and~(ii). By additivity of $f$,
+\[
+  f(a) + f(b) + f(d) \;=\; f(u) \qquad \text{in } \Ftwo.
+\]
+For any three elements $s, t, w \in \Ftwo$, at least one of $s, t, w$ equals $s + t + w$: indeed, if two of them are equal they cancel in the sum leaving the third, and by the pigeonhole principle two of the three elements of $\Ftwo$ must be equal. Choosing $y \in \{a, b, d\}$ with $f(y) = f(a) + f(b) + f(d) = f(u)$ yields the desired vector.
+\end{proof}
+
+\begin{proposition}[Matching lemma]\label{prop:match}
+Let $(x_i)_{i < \lambda}$ be a family of points in $G$, and let $(F_i)_{i < \lambda}$ be a family of countable subsets of $\lambda$. Then there exist $i < j < \lambda$ such that $x_i(\beta) = x_j(\beta)$ for all $\beta \in F_j$.
+\end{proposition}
+
+\begin{proof}
+For each $i < \lambda$, since $x_i \in G$, choose a countable support $H_i \in [\lambda]^{\le \aleph_0}$ and an additive functional $f_i \in \mathrm{Hom}((\Pair)^\lambda, \Ftwo)$ depending only on $H_i$ such that $x_i(\beta) = f_i(C_\beta)$ for all $\beta < \lambda$. Define
+\[
+  U(i) \;=\; \{i\} \cup H_i \cup F_i \;\in\; [\lambda]^{\le \aleph_0} \qquad (i < \lambda).
+\]
+Apply \cref{thm:patterns} to $U$ to obtain $T \subseteq \lambda$ with $|T| = \lambda$, a countable root $R \subseteq \lambda$, a countable nonempty set $P$, and injections $a_i : P \to \lambda$ ($i \in T$) satisfying~(i)--(iii) of \cref{thm:patterns}.
+
+Let $J = R \sqcup P$ be the disjoint union of $R$ and $P$ (identifying $R$ and $P$ with the two summands of $J$). For each $i \in T$, define $b_i : J \to \lambda$ by $b_i(r) = r$ for $r \in R$ and $b_i(p) = a_i(p)$ for $p \in P$. For each $i < \lambda$ and $\beta < \lambda$, apply \cref{lem:replace} to $f_i$, $R$, and $C_\beta$ to obtain $y_{i,\beta} \in (\Pair)^\lambda$ such that:
+\begin{equation}\label{eq:replace-props}
+  y_{i,\beta}|_R = C_\beta|_R, \qquad
+  \forall \alpha \notin R,\; y_{i,\beta}(\alpha) \neq (0,0), \qquad
+  f_i(y_{i,\beta}) = f_i(C_\beta).
+\end{equation}
+For each $i \in T$, define the value vector $v_i : J \to \Ftwo$ and the table $z_i : J \times J \to \Pair$ by
+\[
+  v_i(s) \;=\; x_i\bigl(b_i(s)\bigr), \qquad
+  z_i(s, t) \;=\; y_{i,\, b_i(s)}\bigl(b_i(t)\bigr) \qquad (s, t \in J).
+\]
+Because $J$ is countable and $\Ftwo$, $\Pair$ are finite, the set of all possible pairs $(v_i, z_i)$ has cardinality at most
+\[
+  2^{|J|} \cdot 4^{|J \times J|} \;\le\; \cont \cdot \cont \;=\; \cont \;<\; \lambda.
+\]
+Since $|T| = \lambda$ and $\lambda$ is regular, there exist a pair $(v, z)$ and a subset $S \subseteq T$ with $|S| = \lambda$ such that $(v_i, z_i) = (v, z)$ for all $i \in S$.
+
+Define the $\I$-valued matrix $m : P \times P \to \I$ by
+\[
+  m(u, p) \;=\; e\bigl(z(p, u)\bigr) \qquad (u, p \in P).
+\]
+By \cref{thm:patterns}(iii) applied to $S$ and $m$, there exist $i, j \in S$ with $i < j$ such that
+\begin{equation}\label{eq:cross-match}
+  a_i(u) \;<\; a_j(p) \quad\text{and}\quad c\bigl(a_i(u),\, a_j(p)\bigr) \;=\; m(u, p)
+  \qquad \text{for all } u, p \in P.
+\end{equation}
+
+We claim that $x_i(\beta) = x_j(\beta)$ for every $\beta \in F_j$. Fix $\beta \in F_j$. Then $\beta \in U(j) = R \cup a_j(P)$, leaving two cases.
+
+\emph{Case 1: $\beta \in R$.} Since $b_i(\beta) = \beta = b_j(\beta)$ and $v_i = v = v_j$, we have
+\[
+  x_i(\beta) \;=\; v_i(\beta) \;=\; v_j(\beta) \;=\; x_j(\beta).
+\]
+
+\emph{Case 2: $\beta = a_j(p)$ for some $p \in P$.} Because $v_i(p) = v_j(p)$, we have $x_i(a_i(p)) = x_j(a_j(p))$, so it suffices to show that $x_i(a_j(p)) = x_i(a_i(p))$. Using \eqref{eq:replace-props}, we have
+\[
+  x_i\bigl(a_j(p)\bigr) \;=\; f_i\bigl(C_{a_j(p)}\bigr), \qquad
+  x_i\bigl(a_i(p)\bigr) \;=\; f_i\bigl(C_{a_i(p)}\bigr) \;=\; f_i\bigl(y_{i,\, a_i(p)}\bigr).
+\]
+Since $f_i$ depends only on $H_i$, it is enough to verify that $C_{a_j(p)}(\alpha) = y_{i,\, a_i(p)}(\alpha)$ for every $\alpha \in H_i$. Fix $\alpha \in H_i \subseteq U(i) = R \cup a_i(P)$:
+\begin{itemize}
+  \item If $\alpha \in R$, then by \eqref{eq:replace-props} for $y_{j,\, a_j(p)}$ and the equality $z_j = z = z_i$,
+  \[
+    C_{a_j(p)}(\alpha) \;=\; y_{j,\, a_j(p)}(\alpha) \;=\; z_j(p, \alpha) \;=\; z_i(p, \alpha) \;=\; y_{i,\, a_i(p)}(\alpha).
+  \]
+  \item If $\alpha = a_i(u)$ for some $u \in P$, then by \cref{thm:patterns}(i)--(ii) every $r \in R$ satisfies $r < i \le a_i(u)$, so $a_i(u) \notin R$. Hence $y_{i,\, a_i(p)}(a_i(u)) \neq (0,0)$ by \eqref{eq:replace-props}. Since $a_i(u) < a_j(p)$ by \eqref{eq:cross-match}, the definition of the column $C_{a_j(p)}$, the equality $z = z_i$, and the identity $q(e(w)) = w$ for $w \in \Col$ give
+  \begin{align*}
+    C_{a_j(p)}\bigl(a_i(u)\bigr)
+    &\;=\; q\Bigl(c\bigl(a_i(u),\, a_j(p)\bigr)\Bigr)
+     \;=\; q\bigl(m(u, p)\bigr)
+     \;=\; q\Bigl(e\bigl(z(p, u)\bigr)\Bigr) \\
+    &\;=\; q\Bigl(e\bigl(y_{i,\, a_i(p)}(a_i(u))\bigr)\Bigr)
+     \;=\; y_{i,\, a_i(p)}\bigl(a_i(u)\bigr).
+  \end{align*}
+\end{itemize}
+Thus $f_i(C_{a_j(p)}) = f_i(y_{i,\, a_i(p)})$, whence $x_i(a_j(p)) = x_i(a_i(p)) = x_j(a_j(p))$.
+\end{proof}
+
+\begin{proposition}\label{prop:upper-bound}
+Every subset $A \subseteq G$ contains a subset $B \subseteq A$ with $|B| \le \mu$ and $A \subseteq \cl{B}$. Consequently, $t(G) \le \hd(G) \le \mu = \cont^{++}$.
+\end{proposition}
+
+\begin{proof}
+Suppose towards a contradiction that $A \subseteq G$ has no subset $B \subseteq A$ of cardinality at most $\mu$ with $A \subseteq \cl{B}$. We construct a transfinite sequence $(x_i)_{i < \lambda}$ in $A$ by recursion on $i < \lambda$: given $(x_k)_{k < i}$, the set $B_i = \{x_k : k < i\} \subseteq A$ has cardinality at most $|i| \le \mu$ (since $i < \lambda = \mu^+$), so by assumption $A \not\subseteq \cl{B_i}$, and we may choose $x_i \in A \setminus \cl{B_i}$.
+
+For each $i < \lambda$, the set $G \setminus \cl{B_i}$ is an open neighbourhood of $x_i$ in the subspace topology inherited from $(\Ftwo)^\lambda$. Hence there exists a finite set $F_i \subseteq \lambda$ such that every $y \in G$ satisfying $y|_{F_i} = x_i|_{F_i}$ belongs to $G \setminus \cl{B_i}$. Applying \cref{prop:match} to $(x_i)_{i < \lambda}$ and the finite (hence countable) sets $(F_i)_{i < \lambda}$ yields $i < j < \lambda$ such that $x_i|_{F_j} = x_j|_{F_j}$. By the choice of $F_j$, this forces $x_i \notin \cl{B_j}$, contradicting $x_i \in B_j \subseteq \cl{B_j}$.
+
+Thus $\hd(G) \le \mu$. For any $A \subseteq G$ and $x \in \cl{A}$, choosing $B \subseteq A$ with $|B| \le \mu$ and $A \subseteq \cl{B}$ gives $x \in \cl{A} \subseteq \cl{B}$, so $t(G) \le \mu$.
+\end{proof}
+
+\section{Tightness of the square \texorpdfstring{$G \times G$}{G x G}}
+
+We now show that the paired rows of the matrix witness $t(G \times G) = \lambda = \cont^{+++}$.
+
+For each $\alpha < \lambda$ and $k \in \{1, 2\}$, let $\pi_k : \Pair \to \Ftwo$ be the $k$-th coordinate projection, and define $r_\alpha^{(k)} \in (\Ftwo)^\lambda$ by
+\[
+  r_\alpha^{(k)}(\beta) \;=\; \pi_k\bigl(C_\beta(\alpha)\bigr) \qquad (\beta < \lambda).
+\]
+The additive functional $u \mapsto \pi_k(u(\alpha))$ on $(\Pair)^\lambda$ depends only on the singleton $\{\alpha\}$, so $r_\alpha^{(k)} \in K(\{\alpha\}) \subseteq G$. Put
+\[
+  p_\alpha \;=\; \bigl(r_\alpha^{(1)},\, r_\alpha^{(2)}\bigr) \;\in\; G \times G \qquad (\alpha < \lambda),
+  \qquad D \;=\; \{p_\alpha : \alpha < \lambda\} \;\subseteq\; G \times G.
+\]
+For any point $y = (y_1, y_2) \in G \times G$ and any coordinate $\beta < \lambda$, write $\Phi(y, \beta) = (y_1(\beta), y_2(\beta)) \in \Pair$. Note that $\Phi(p_\alpha, \beta) = C_\beta(\alpha)$ for all $\alpha, \beta < \lambda$, and $\Phi(0, \beta) = (0,0)$ for the identity element $0 = (0,0) \in G \times G$.
+
+\begin{lemma}\label{lem:sq-closure}
+For any subset $A \subseteq G \times G$ and any $x \in G \times G$, we have $x \in \cl{A}$ if and only if for every finite set $F \subseteq \lambda$, there exists $y \in A$ such that $\Phi(y, \beta) = \Phi(x, \beta)$ for all $\beta \in F$.
+\end{lemma}
+
+\begin{proof}
+For each $\beta < \lambda$, the map $y \mapsto \Phi(y, \beta)$ from $G \times G$ to the discrete space $\Pair$ is continuous, so for any finite $F \subseteq \lambda$ the set $\{y \in G \times G : \forall \beta \in F,\, \Phi(y, \beta) = \Phi(x, \beta)\}$ is an open neighbourhood of $x$. Thus the condition is necessary. Conversely, every open neighbourhood $W$ of $x = (x_1, x_2)$ in $G \times G$ contains a product $U \times V$ of open neighbourhoods of $x_1$ and $x_2$ in $G$; by definition of the product topology on $(\Ftwo)^\lambda$, there exist finite sets $F_1, F_2 \subseteq \lambda$ such that $y_1|_{F_1} = x_1|_{F_1}$ implies $y_1 \in U$ and $y_2|_{F_2} = x_2|_{F_2}$ implies $y_2 \in V$. Taking $F = F_1 \cup F_2$ shows that any $y \in A$ with $\Phi(y, \beta) = \Phi(x, \beta)$ for all $\beta \in F$ lies in $U \times V \subseteq W$. Hence the condition is sufficient.
+\end{proof}
+
+\begin{proposition}\label{prop:sq-tightness}
+We have $t(G \times G) = \lambda = \cont^{+++}$.
+\end{proposition}
+
+\begin{proof}
+We first verify that $0 \in \cl{D}$. Given any finite set $F \subseteq \lambda$, since $\lambda$ is regular and uncountable, there exists $\alpha < \lambda$ such that $\beta < \alpha$ for all $\beta \in F$. For every $\beta \in F$, the inequality $\beta < \alpha$ implies $\Phi(p_\alpha, \beta) = C_\beta(\alpha) = (0,0) = \Phi(0, \beta)$. By \cref{lem:sq-closure}, $0 \in \cl{D}$.
+
+Next we show that $t(G \times G) > \mu$. Suppose towards a contradiction that $t(G \times G) \le \mu$. Since $0 \in \cl{D}$, there exists $B \subseteq D$ with $|B| \le \mu$ and $0 \in \cl{B}$. For each $y \in B$, choose $\alpha_y < \lambda$ such that $y = p_{\alpha_y}$. The set $\{\alpha_y : y \in B\} \subseteq \lambda$ has cardinality at most $|B| \le \mu < \lambda$. Since $\lambda$ is regular, there exists $\beta < \lambda$ such that $\alpha_y < \beta$ for all $y \in B$. Applying \cref{lem:sq-closure} to $0 \in \cl{B}$ and the singleton $F = \{\beta\}$ yields $y \in B$ with
+\[
+  C_\beta(\alpha_y) \;=\; \Phi(p_{\alpha_y}, \beta) \;=\; \Phi(y, \beta) \;=\; \Phi(0, \beta) \;=\; (0,0).
+\]
+However, $\alpha_y < \beta$ implies $C_\beta(\alpha_y) = q(c(\alpha_y, \beta)) \in \Col = \Pair \setminus \{(0,0)\}$, a contradiction. Thus $t(G \times G) > \mu$, and therefore $t(G \times G) \ge \mu^+ = \lambda$.
+
+For the reverse inequality, let $A \subseteq G \times G$ and $x \in \cl{A}$. By \cref{lem:sq-closure}, for each $F \in [\lambda]^{<\omega}$ we may choose $y_F \in A$ such that $\Phi(y_F, \beta) = \Phi(x, \beta)$ for all $\beta \in F$. Set $B = \{y_F : F \in [\lambda]^{<\omega}\} \subseteq A$. Then $x \in \cl{B}$ by \cref{lem:sq-closure}, and $|B| \le |[\lambda]^{<\omega}| = \lambda$. Hence $t(G \times G) \le \lambda$, and so $t(G \times G) = \lambda$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main} and \cref{cor:problems}]
+Combining \cref{prop:omega-bounded}, \cref{prop:upper-bound}, and \cref{prop:sq-tightness} immediately yields \cref{thm:main}. Since $G$ is a countably compact Hausdorff topological group (and hence also a countably compact Tychonoff space) with $t(G) \le \cont^{++} < \cont^{+++} = t(G \times G)$, \cref{cor:problems} follows.
+\end{proof}
+
+\section{Open questions}
+
+The construction above achieves $t(G) \le \hd(G) \le \cont^{++} < \cont^{+++} = t(G \times G)$ for an $\omega$-bounded Boolean group, leaving several sharp threshold and higher-power questions open in $\ZFC$:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Countable tightness} (\TbeOp{11239}): If $G$ is a countably compact Hausdorff topological group with $t(G) \le \aleph_0$, must $t(G \times G) \le \aleph_0$?
+  \item \emph{Sharp cardinal threshold} (\TbeOp{11253}): Does there exist in $\ZFC$ an $\omega$-bounded (or countably compact) Hausdorff topological group $G$ with $t(G) \le \aleph_1 < t(G \times G)$?
+  \item \emph{Higher-power jumps} (\TbeOp{11254}): Does there exist in $\ZFC$ a countably compact Hausdorff topological group $G$ such that $t(G \times G) = t(G) < t(G \times G \times G)$?
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{TBE-J-00027}
+Gemini~4 Neon, GPT-6.3 Astra, Claude Opus~5.5, and Deklan Webster, \emph{Function spaces $C_p(X)$ without dense zero-dimensional subspaces}, Topology by Example Journal, Article \href{https://topologybyexample.com/journal/00027/}{TBE-J-00027}, v1.0.0, December 2026.
+
+\bibitem{Malykhin1972}
+V.\ I.\ Malykhin, \emph{On tightness and the Suslin number in $\exp X$ and in a product of spaces}, Dokl.\ Akad.\ Nauk SSSR \textbf{203} (1972), no.~5, 1001--1003 (Russian); English transl., Soviet Math.\ Dokl.\ \textbf{13} (1972), 496--499.
+
+\bibitem{Malykhin1987}
+V.\ I.\ Malykhin, \emph{Nonpreservation of properties of topological groups on taking their square}, Sibirsk.\ Mat.\ Zh.\ \textbf{28} (1987), no.~4, 154--161 (Russian); English transl., Siberian Math.\ J.\ \textbf{28} (1987), 639--645.
+
+\bibitem{MS1992}
+V.\ I.\ Malykhin and D.\ B.\ Shakhmatov, \emph{Cartesian products of Fr\'echet topological groups and function spaces}, Acta Math.\ Hungar.\ \textbf{60} (1992), no.~3--4, 207--215.
+
+\bibitem{Pearl2003}
+E.\ Pearl (ed.), \emph{Problems from Topology Proceedings}, Topology Atlas, 2003; \href{https://arxiv.org/abs/math/0312456}{arXiv:math/0312456}.
+
+\bibitem{Shelah1997}
+S.\ Shelah, \emph{Colouring and non-productivity of $\aleph_2$-c.c.}, Ann.\ Pure Appl.\ Logic \textbf{84} (1997), no.~2, 153--174; \href{https://arxiv.org/abs/math/9609218}{arXiv:math/9609218}.
+
+\bibitem{Todorcevic1993}
+S.\ Todor\v{c}evi\'c, \emph{Some applications of $S$ and $L$ combinatorics}, in \emph{The Work of Mary Ellen Rudin} (F.\ D.\ Tall, ed.), Ann.\ New York Acad.\ Sci., vol.~705, New York Academy of Sciences, New York, 1993, pp.~130--167.
+\end{thebibliography}
+
+\end{document}

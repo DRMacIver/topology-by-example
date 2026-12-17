@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.CountableCoreExample.duplicate_extension_nontrivial}
 lean:
   type: TopologyByExample.CofinitePoint (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point)
-  module: TopologyByExample.Spaces.CofiniteAndFilter.Bundle08
+  module: TopologyByExample.Spaces.LeafBundle004
 forms:
   subject: the cofinite-point extension of the Alexandroff duplicate of the countable branch space
 ---
