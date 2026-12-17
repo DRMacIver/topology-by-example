@@ -632,6 +632,10 @@ pub struct KbIndex {
     pub transfers_by_op: HashMap<String, Vec<CompiledTransferClause>>,
     /// Precomputed ZFC monotone reachability upper bound `(rpos, rneg)` per operator id.
     pub op_zfc_reach: HashMap<String, (Vec<u64>, Vec<u64>)>,
+    /// Precomputed ZFC unconditional forced output `(pos, neg)` for unary operators on unconstrained arg.
+    pub op_zfc_uncond: HashMap<String, (Vec<u64>, Vec<u64>)>,
+    /// Precomputed ZFC forced output `(pos, neg)` for empty-preserving unary operators on a nonempty arg.
+    pub op_zfc_uncond_ne: HashMap<String, (Vec<u64>, Vec<u64>)>,
     /// Precomputed ZFC reverse single-space implication map `(concl_pi, concl_pos) -> [hyps]` (len <= 2).
     pub zfc_rev_imps: HashMap<(usize, bool), Vec<Vec<(usize, bool)>>>,
     /// Map `(op_id, [arg_space_id, ...]) -> space_idx` for named spaces whose Lean type is
@@ -1293,7 +1297,7 @@ impl KbIndex {
             }
         }
 
-        Self {
+        let mut idx = Self {
             kb,
             prop_idx,
             prop_aliases,
@@ -1319,9 +1323,57 @@ impl KbIndex {
             cond_by_lit,
             transfers_by_op,
             op_zfc_reach,
+            op_zfc_uncond: HashMap::new(),
+            op_zfc_uncond_ne: HashMap::new(),
             zfc_rev_imps,
             op_to_defeq_space,
+        };
+        let empty_ax: std::collections::HashSet<String> = std::collections::HashSet::new();
+        let empty_p = vec![0u64; idx.prop_words];
+        let empty_n = vec![0u64; idx.prop_words];
+        let empty_pi = idx.prop_idx.get("empty-space-property").copied();
+        let nonempty_ci = idx.cond_idx.get("nonempty").copied();
+        let mut emp_only_pos = vec![0u64; idx.prop_words];
+        let mut ne_only_neg = vec![0u64; idx.prop_words];
+        let ne_cond: u64 = nonempty_ci.map_or(0, |ci| 1u64 << ci);
+        if let Some(epi) = empty_pi {
+            emp_only_pos[epi / 64] |= 1u64 << (epi % 64);
+            ne_only_neg[epi / 64] |= 1u64 << (epi % 64);
         }
+        let unary_ids: Vec<String> = idx
+            .kb
+            .operators
+            .iter()
+            .filter(|op| !op.stub && op.arity == 1 && idx.transfers_by_op.contains_key(&op.id))
+            .map(|op| op.id.clone())
+            .collect();
+        let mut op_zfc_uncond: HashMap<String, (Vec<u64>, Vec<u64>)> = HashMap::new();
+        let mut op_zfc_uncond_ne: HashMap<String, (Vec<u64>, Vec<u64>)> = HashMap::new();
+        for op_id in unary_ids {
+            let uncond =
+                crate::research::eval_operator_bits(&idx, &op_id, &[(&empty_p, &empty_n, 0)], &empty_ax);
+            op_zfc_uncond.insert(op_id.clone(), (uncond.pos, uncond.neg));
+            if let Some(epi) = empty_pi {
+                let ev_emp = crate::research::eval_operator_bits(
+                    &idx,
+                    &op_id,
+                    &[(&emp_only_pos, &empty_n, 0)],
+                    &empty_ax,
+                );
+                if (ev_emp.pos[epi / 64] & (1u64 << (epi % 64))) != 0 {
+                    let uncond_ne = crate::research::eval_operator_bits(
+                        &idx,
+                        &op_id,
+                        &[(&empty_p, &ne_only_neg, ne_cond)],
+                        &empty_ax,
+                    );
+                    op_zfc_uncond_ne.insert(op_id, (uncond_ne.pos, uncond_ne.neg));
+                }
+            }
+        }
+        idx.op_zfc_uncond = op_zfc_uncond;
+        idx.op_zfc_uncond_ne = op_zfc_uncond_ne;
+        idx
     }
 
     pub fn resolve_property(&self, raw: &str) -> Option<(String, bool)> {
