@@ -227,6 +227,7 @@ public import TopologyByExample.Spaces.FranklinTriangles
 public import TopologyByExample.Spaces.FranklinTrianglesLocal
 public import TopologyByExample.Spaces.FranklinTrianglesMap
 public import TopologyByExample.Spaces.FranklinTrianglesSize
+public import TopologyByExample.Spaces.FuzzyFranklin
 public import TopologyByExample.Spaces.FuzzySlalom
 public import TopologyByExample.Spaces.FuzzyTower
 public import TopologyByExample.Spaces.GatedAmbient
@@ -243,6 +244,7 @@ public import TopologyByExample.Spaces.GatedMarkers
 public import TopologyByExample.Spaces.GatedProjection
 public import TopologyByExample.Spaces.GatedRealise
 public import TopologyByExample.Spaces.GatedSlalom
+public import TopologyByExample.Spaces.GatedWedge
 public import TopologyByExample.Spaces.GatedStage
 public import TopologyByExample.Spaces.GatedSuccessor
 public import TopologyByExample.Spaces.GatedTests
@@ -341,6 +343,7 @@ public import TopologyByExample.Spaces.PathlessCube
 public import TopologyByExample.Spaces.PathlessJoint
 public import TopologyByExample.Spaces.PathlessLimit
 public import TopologyByExample.Spaces.PathlessPuncture
+public import TopologyByExample.Spaces.PathlessQuotient
 public import TopologyByExample.Spaces.PathlessSplit
 public import TopologyByExample.Spaces.PathlessStage
 public import TopologyByExample.Spaces.PengWuBernstein

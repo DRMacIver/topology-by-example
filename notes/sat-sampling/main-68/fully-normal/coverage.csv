@@ -673,10 +673,10 @@ row,witness,exclusion
 671,"product(connected-lexicographic-cube-kappa, bernstein-bouquet(discrete-supercontinuum))",
 672,"wedge(beta-half-line-high-weight-remainder, bridge-tree-plank)",
 673,"wedge(bernstein-bouquet(discrete-supercontinuum), wedge(product(lexicographic-hilbert-cube, bernstein-connected-set), connected-lexicographic-cube-kappa))",
-674,,
-675,,
-676,,
-677,,
+674,"product(uncountable-wedge-colimit-gated, beta-half-line-high-weight-remainder)",
+675,"wedge(uncountable-wedge-colimit-gated, colimit-large-gated)",
+676,"wedge(uncountable-wedge-colimit-gated, beta-half-line-high-weight-remainder)",
+677,"wedge(uncountable-wedge-colimit-gated, chain-hairy-large-gated)",
 678,"product(beta-half-line-high-weight-remainder, rational-grid-with-diagonal)",
 679,"product(tychonoff-cube-two-to-c, product(bernstein-connected-set, closed-long-ray))",
 680,"wedge(beta-half-line-high-weight-remainder, real-power)",
@@ -1083,11 +1083,11 @@ row,witness,exclusion
 1081,"sum(compactification-discrete-supercontinuum, sum(rsw-space, fortissimo-two-to-c))",
 1082,"product(discrete-three, rational-bouquet-cocountable-large)",
 1083,"sum(compactification-discrete-supercontinuum, sum(fortissimo-two-to-c, rationals))",
-1084,,
+1084,"sum(hairy-colimit-omega-one-cantor, sum(sum(rigid-tree-layer, rational-grid), rational-bouquet-cofinite-large))",
 1085,"sum(closed-ordinal-c-plus, sum(compactification-discrete-supercontinuum, infinite-cage))",
-1086,,
+1086,"sum(hairy-colimit-omega-one-cantor, sum(sum(arcless-dense-comb, rigid-tree-layer), rational-bouquet-cofinite-large))",
 1087,"sum(arcless-dense-comb, sum(closed-ordinal-c-plus, compactification-discrete-supercontinuum))",
-1088,,
+1088,"sum(hairy-colimit-omega-one-cantor, rational-bouquet-cofinite-large)",
 1089,"sum(closed-ordinal-c-plus, sum(compactification-discrete-supercontinuum, rationals))",
 1090,"sum(compactification-discrete-supercontinuum, fortissimo-two-to-c)",
 1091,"sum(closed-ordinal-c-plus, sum(compactification-discrete-supercontinuum, metric-fan))",
@@ -2922,10 +2922,10 @@ row,witness,exclusion
 2920,"product(connected-lexicographic-cube-kappa, bernstein-bouquet(discrete-reals))",
 2921,"wedge(beta-half-line-identified-pair, bridge-tree-plank)",
 2922,"wedge(bernstein-bouquet(discrete-reals), wedge(product(lexicographic-hilbert-cube, bernstein-connected-set), connected-lexicographic-cube-kappa))",
-2923,,
-2924,,
-2925,,
-2926,,
+2923,"product(uncountable-wedge-colimit-gated, beta-half-line-identified-pair)",
+2924,uncountable-wedge-colimit-gated,
+2925,"wedge(uncountable-wedge-colimit-gated, beta-half-line-identified-pair)",
+2926,"wedge(uncountable-wedge-colimit-gated, chain-gated-continuum)",
 2927,"wedge(product(bernstein-connected-set, continuum-cube), uniform-cone(finite-support-ordinal-power))",
 2928,"wedge(product(bernstein-connected-set, closed-long-ray), product(bernstein-connected-set, continuum-cube))",
 2929,"wedge(real-power, beta-half-line-identified-pair)",
@@ -3420,11 +3420,11 @@ row,witness,exclusion
 3418,"sum(rsw-space, fortissimo-two-to-c)",
 3419,"product(discrete-three, rational-bouquet-cocountable-power)",
 3420,"sum(fortissimo-two-to-c, rationals)",
-3421,,
+3421,"sum(hairy-colimit-omega-one-cantor, sum(sum(rigid-tree-layer, rational-grid), rational-bouquet-cofinite-power))",
 3422,"sum(closed-ordinal-c-plus, infinite-cage)",
-3423,,
+3423,"sum(hairy-colimit-omega-one-cantor, sum(sum(arcless-dense-comb, rigid-tree-layer), rational-bouquet-cofinite-power))",
 3424,"sum(closed-ordinal-c-plus, arcless-dense-comb)",
-3425,,
+3425,"sum(hairy-colimit-omega-one-cantor, rational-bouquet-cofinite-power)",
 3426,"sum(closed-ordinal-c-plus, rationals)",
 3427,"sum(fortissimo-two-to-c, metric-fan)",
 3428,"sum(closed-ordinal-c-plus, metric-fan)",
@@ -5045,7 +5045,7 @@ row,witness,exclusion
 5043,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5044,"sum(punctured-pseudo-arc-square, franklin-compact)",
 5045,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-5046,,
+5046,"sum(fuzzy-franklin-compactum, punctured-pathless-circle-limit-power)",
 5047,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5048,,
 5049,"sum(sum(weak-hilbert-space, rational-grid-with-diagonal), finite-support-real-continuum)",
@@ -5065,7 +5065,7 @@ row,witness,exclusion
 5063,"product(product(closed-interval-two-points, helly-space), real-direct-sum)",
 5064,"sum(real-direct-sum, helly-space)",
 5065,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-5066,,
+5066,"sum(fuzzy-franklin-compactum, closed-half-plane)",
 5067,"sum(sum(rational-grid-with-diagonal, rigid-tree-layer), sigma-product-cantor-cube-reals)",
 5068,"sum(sum(sum(collapsed-erdos-dispersion-space, moore-zfc-l-space), appert-space), sum(circle, franklin-compact))",
 5069,"sum(rational-grid-with-diagonal, product(franklin-compact, rigid-tree-layer))",
@@ -5221,7 +5221,7 @@ row,witness,exclusion
 5219,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5220,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5221,"sum(rational-sequence-compactification, punctured-pseudo-arc-square)",
-5222,,
+5222,"sum(pathless-diagonal-quotient-product, discrete-naturals)",
 5223,"sum(rational-grid-with-diagonal, finite-support-real-continuum)",
 5224,"sum(real-power, finite-support-real-continuum)",
 5225,"sum(product(helly-space, rational-grid-with-diagonal), grid-bouquet)",
@@ -5724,7 +5724,7 @@ row,witness,exclusion
 5722,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5723,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5724,"wedge(uniform-cone(franklin-compact), punctured-arcless-comb)",
-5725,,
+5725,"product(fuzzy-franklin-compactum, punctured-pathless-circle-limit-power)",
 5726,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5727,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5728,,
@@ -5821,8 +5821,8 @@ row,witness,exclusion
 5819,"wedge(wedge(plane, helly-mod-double-arrow), pathless-circle-limit-cube)",
 5820,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 5821,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-5822,,
-5823,,
+5822,"wedge(pathless-diagonal-quotient-product, punctured-arcless-comb)",
+5823,"wedge(pathless-diagonal-quotient-product, punctured-pathless-circle-limit-power)",
 5824,"wedge(grid-bouquet, knaster-quotient(product(product(binary-marked-branches, double-arrow-square), rationals)))",
 5825,"wedge(circle, knaster-quotient(product(product(binary-marked-branches, double-arrow-square), rationals)))",
 5826,"wedge(rational-cross(wedge(dense-graph(double-arrow-square), sine-continuum-network)), knaster-quotient(rationals))",
@@ -6002,9 +6002,9 @@ row,witness,exclusion
 6000,"sum(product(rationals, erdos-norm-extension), product(discrete-three, rational-bouquet-cocountable-continuum))",
 6001,"sum(erdos-space, product(discrete-three, rational-bouquet-cocountable-continuum))",
 6002,"product(discrete-three, rational-bouquet-cocountable-continuum)",
-6003,,
-6004,,
-6005,,
+6003,"sum(hairy-colimit-omega-one-cantor, dense-segment-fan)",
+6004,"sum(hairy-colimit-omega-one-cantor, arcless-dense-comb)",
+6005,"sum(hairy-colimit-omega-one-cantor, rational-attachment)",
 6006,"sum(circle, fortissimo-uncountable)",
 6007,"sum(erdos-norm-extension, fortissimo-uncountable)",
 6008,"sum(rsw-space, fortissimo-uncountable)",
@@ -7524,11 +7524,11 @@ row,witness,exclusion
 7522,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7523,"sum(pseudo-arc, franklin-compact)",
 7524,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-7525,,
+7525,"sum(pathless-diagonal-quotient-product, fuzzy-franklin-compactum)",
 7526,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7527,,
 7528,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-7529,,
+7529,"sum(fuzzy-franklin-compactum, fuzzy-franklin-compactum)",
 7530,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7531,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7532,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
@@ -7547,7 +7547,7 @@ row,witness,exclusion
 7545,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7546,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7547,"sum(rational-sequence-compactification, pseudo-arc)",
-7548,,
+7548,"sum(pathless-diagonal-quotient-product, pathless-diagonal-quotient-product)",
 7549,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7550,"sum(torus, helly-mod-double-arrow)",
 7551,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
@@ -7618,16 +7618,16 @@ row,witness,exclusion
 7616,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7617,"wedge(uniform-cone(franklin-compact), pseudo-arc)",
 7618,"wedge(pseudo-arc, helly-mod-double-arrow)",
-7619,,
+7619,"product(pathless-diagonal-quotient-product, fuzzy-franklin-compactum)",
 7620,"wedge(helly-mod-double-arrow, pathless-circle-limit-cube)",
 7621,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7622,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7623,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7624,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 7625,,
-7626,,
+7626,"wedge(pathless-diagonal-quotient-product, arcless-hereditarily-decomposable-continuum)",
 7627,,
-7628,,
+7628,pathless-diagonal-quotient-product,
 7629,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7630,,sigma-compact-connected-normal-t2-countable-dispersion-implies-separable
 7631,,locally-compact-sigma-compact-connected-t2-countable-dispersion-implies-second-countable
@@ -9277,7 +9277,7 @@ row,witness,exclusion
 9275,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 9276,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 9277,"wedge(plane, uniform-cone(franklin-compact))",
-9278,,
+9278,"wedge(fuzzy-franklin-compactum, wedge(wedge(plane, helly-mod-double-arrow), uniform-cone(pathless-circle-limit-cube)))",
 9279,"wedge(wedge(weak-hilbert-space, rational-grid-with-diagonal), finite-support-real-continuum)",
 9280,"wedge(wedge(real-power, weak-hilbert-space), finite-support-real-continuum)",
 9281,"wedge(rational-grid-with-diagonal, product(helly-space, weak-hilbert-space))",
@@ -9295,7 +9295,7 @@ row,witness,exclusion
 9293,"product(helly-space, real-direct-sum)",
 9294,"wedge(real-direct-sum, helly-space)",
 9295,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-9296,,
+9296,"product(fuzzy-franklin-compactum, closed-half-plane)",
 9297,"wedge(uniform-cone(erdos-space), finite-support-real-continuum)",
 9298,"wedge(uniform-cone(bernstein-connected-set), finite-support-real-continuum)",
 9299,"wedge(uniform-cone(baire-space), finite-support-real-continuum)",
@@ -9664,9 +9664,9 @@ row,witness,exclusion
 9662,fuzzy-tower-compactum,
 9663,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 9664,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-9665,,
+9665,"wedge(fuzzy-franklin-compactum, wedge(helly-mod-double-arrow, uniform-cone(pathless-circle-limit-cube)))",
 9666,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
-9667,,
+9667,fuzzy-franklin-compactum,
 9668,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 9669,,ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
 9670,"wedge(comb-space, helly-mod-double-arrow)",

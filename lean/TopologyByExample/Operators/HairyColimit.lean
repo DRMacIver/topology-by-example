@@ -13,6 +13,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.Connectedness.Bundle01
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HomeomorphInvariance
 
 /-!
 # Iterated hairy compactum direct limit
@@ -1849,5 +1850,263 @@ theorem card_eq_left {Y F : Type} [Infinite Y] (f₀ : F) (hFY : #F ≤ #Y) :
       simp only [lift_id]
       exact mul_le_of_le (aleph0_le_mk Y) (aleph0_le_mk Y) le_rfl)
   · exact mk_le_of_injective (f := embedBase f₀) fun y₁ y₂ h ↦ congrArg Space.base h
+
+theorem card_eq_right {Y F : Type} [Nonempty Y] [Infinite F] (f₀ : F) (hYF : #Y ≤ #F) :
+    #(Space Y F f₀) = #F := by
+  apply le_antisymm
+  · let surj : (Σ N : ℕ, Stage Y F f₀ N) → Space Y F f₀ := fun p ↦ embed f₀ p.1 p.2
+    have hsurj : Function.Surjective surj := fun x ↦ by
+      obtain ⟨N, hN⟩ := x.eventually_eq
+      obtain ⟨p, hp⟩ := mem_stageSet_iff.mpr hN
+      exact ⟨⟨N, p⟩, hp⟩
+    refine (mk_le_of_surjective hsurj).trans ?_
+    rw [mk_sigma]
+    have hle : ∀ N : ℕ, #(Stage Y F f₀ N) ≤ #F := fun N ↦ by
+      have heq : #(Stage Y F f₀ N) = #(Y × (Fin N → F)) :=
+        Cardinal.mk_congr
+          { toFun := fun p ↦ (p.base, p.coords)
+            invFun := fun p ↦ ⟨p.1, p.2⟩
+            left_inv := fun _ ↦ rfl
+            right_inv := fun _ ↦ rfl }
+      rw [heq, mk_prod, mk_pi, Cardinal.prod_const, mk_fin]
+      simp only [lift_id]
+      have hpow : #F ^ (N : Cardinal) ≤ #F := by
+        by_cases hN : N = 0
+        · subst hN; simp [one_le_aleph0.trans (aleph0_le_mk F)]
+        · exact power_nat_le (aleph0_le_mk F)
+      exact mul_le_of_le (aleph0_le_mk F) hYF hpow
+    exact (Cardinal.sum_le_sum _ _ hle).trans (by
+      rw [Cardinal.sum_const, mk_nat]
+      simp only [lift_id]
+      exact mul_le_of_le (aleph0_le_mk F) (aleph0_le_mk F) le_rfl)
+  · obtain ⟨y₀⟩ := ‹Nonempty Y›
+    let inj : F → Space Y F f₀ := fun t ↦ embed f₀ 1 ⟨y₀, fun _ ↦ t⟩
+    exact mk_le_of_injective (f := inj) fun t₁ t₂ h ↦ by
+      have h1 := embed_injective f₀ 1 h
+      exact congrFun (congrArg Stage.coords h1) ⟨0, Nat.zero_lt_one⟩
+
+/-! ### Zero-dimensionality -/
+
+private theorem hairy_zeroDimensional {Y F : Type*} [TopologicalSpace Y] [TopologicalSpace F]
+    [T1Space Y] [T1Space F] [ZeroDimensionalSpace Y] [ZeroDimensionalSpace F] (f₀ : F) :
+    ZeroDimensionalSpace (Hairy Y F f₀) := by
+  rw [zeroDimensionalSpace_iff_isTopologicalBasis_isClopen]
+  refine isTopologicalBasis_of_isOpen_of_nhds (fun _ h ↦ h.isOpen) fun ⟨py, pt⟩ U hpU hUo ↦ ?_
+  have hbasY := (zeroDimensionalSpace_iff_isTopologicalBasis_isClopen (X := Y)).mp inferInstance
+  have hbasF := (zeroDimensionalSpace_iff_isTopologicalBasis_isClopen (X := F)).mp inferInstance
+  by_cases hpf : pt = f₀
+  · subst pt
+    obtain ⟨O, hOcl, hf₀O, hOU⟩ :=
+      hbasF.exists_subset_of_mem_open hpU ((isOpen_hairy_iff.mp hUo).1 py)
+    obtain ⟨W, hWo, hpW, hWU⟩ := (isOpen_hairy_iff.mp hUo).2 py hpU
+    obtain ⟨W', hW'cl, hpW', hW'W⟩ := hbasY.exists_subset_of_mem_open hpW hWo
+    refine ⟨hairyBasic f₀ py W' O, ⟨?_, isOpen_hairyBasic hW'cl.isOpen hpW' hOcl.isOpen⟩, ?_, ?_⟩
+    · rw [← isOpen_compl_iff, isOpen_hairy_iff]
+      refine ⟨fun z ↦ ?_, fun z hz ↦ ?_⟩
+      · by_cases hzp : z = py
+        · subst z
+          have heq : {t : F | (⟨py, t⟩ : Hairy Y F f₀) ∈ (hairyBasic f₀ py W' O)ᶜ} = Oᶜ := by
+            ext t; simp [hairyBasic]
+          rw [heq]; exact hOcl.isClosed.isOpen_compl
+        · by_cases hzW : z ∈ W'
+          · have heq : {t : F | (⟨z, t⟩ : Hairy Y F f₀) ∈ (hairyBasic f₀ py W' O)ᶜ} = ∅ := by
+              ext t; simp [hairyBasic, hzp, hzW]
+            rw [heq]; exact isOpen_empty
+          · have heq : {t : F | (⟨z, t⟩ : Hairy Y F f₀) ∈ (hairyBasic f₀ py W' O)ᶜ} = Set.univ := by
+              ext t; simp [hairyBasic, hzp, hzW]
+            rw [heq]; exact isOpen_univ
+      · have hzW' : z ∉ W' := by
+          intro hzW'
+          by_cases hzp : z = py
+          · subst z; exact hz (Or.inl ⟨rfl, hf₀O⟩)
+          · exact hz (Or.inr ⟨hzW', hzp⟩)
+        refine ⟨W'ᶜ, hW'cl.isClosed.isOpen_compl, hzW', fun u hu _ t hmem ↦ ?_⟩
+        rcases hmem with ⟨rfl, _⟩ | ⟨huW', _⟩
+        · exact hu hpW'
+        · exact hu huW'
+    · exact Or.inl ⟨rfl, hf₀O⟩
+    · rintro ⟨q1, q2⟩ (⟨hq1, hq2⟩ | ⟨hqW', hqne⟩)
+      · dsimp only at hq1 hq2; subst q1; exact hOU hq2
+      · exact hWU q1 (hW'W hqW') hqne q2
+  · have hopenF : IsOpen ({t : F | (⟨py, t⟩ : Hairy Y F f₀) ∈ U} \ {f₀}) :=
+      ((isOpen_hairy_iff.mp hUo).1 py).sdiff isClosed_singleton
+    have hmemF : pt ∈ {t : F | (⟨py, t⟩ : Hairy Y F f₀) ∈ U} \ {f₀} := ⟨hpU, hpf⟩
+    obtain ⟨O, hOcl, hpO, hOU⟩ := hbasF.exists_subset_of_mem_open hmemF hopenF
+    let V : Set (Hairy Y F f₀) := {q | q.fst = py ∧ q.snd ∈ O}
+    have hf₀nO : f₀ ∉ O := fun h ↦ (hOU h).2 rfl
+    have hVo : IsOpen V := by
+      rw [isOpen_hairy_iff]
+      refine ⟨fun z ↦ ?_, fun z hz ↦ (hf₀nO hz.2).elim⟩
+      by_cases hzp : z = py
+      · subst z
+        have heq : {t : F | (⟨py, t⟩ : Hairy Y F f₀) ∈ V} = O := by ext t; simp [V]
+        rw [heq]; exact hOcl.isOpen
+      · have heq : {t : F | (⟨z, t⟩ : Hairy Y F f₀) ∈ V} = ∅ := by ext t; simp [V, hzp]
+        rw [heq]; exact isOpen_empty
+    have hVco : IsOpen Vᶜ := by
+      rw [isOpen_hairy_iff]
+      refine ⟨fun z ↦ ?_, fun z _ ↦ ?_⟩
+      · by_cases hzp : z = py
+        · subst z
+          have heq : {t : F | (⟨py, t⟩ : Hairy Y F f₀) ∈ Vᶜ} = Oᶜ := by ext t; simp [V]
+          rw [heq]; exact hOcl.isClosed.isOpen_compl
+        · have heq : {t : F | (⟨z, t⟩ : Hairy Y F f₀) ∈ Vᶜ} = Set.univ := by ext t; simp [V, hzp]
+          rw [heq]; exact isOpen_univ
+      · by_cases hzp : z = py
+        · subst z
+          exact ⟨Set.univ, isOpen_univ, trivial, fun u _ hup t ⟨h1, _⟩ ↦ hup h1⟩
+        · exact ⟨{py}ᶜ, isClosed_singleton.isOpen_compl, hzp,
+            fun u hu _ t ⟨h1, _⟩ ↦ hu h1⟩
+    refine ⟨V, ⟨isOpen_compl_iff.mp hVco, hVo⟩, ⟨rfl, hpO⟩, fun ⟨q1, q2⟩ ⟨hq1, hq2⟩ ↦ ?_⟩
+    dsimp only at hq1 hq2; subst q1; exact (hOU hq2).1
+
+private theorem stage_zeroDimensional {Y F : Type} [TopologicalSpace Y] [TopologicalSpace F]
+    [CompactSpace Y] [CompactSpace F] [T2Space Y] [T2Space F]
+    [ZeroDimensionalSpace Y] [ZeroDimensionalSpace F] (f₀ : F) :
+    ∀ n : ℕ, ZeroDimensionalSpace (Stage Y F f₀ n)
+  | 0 => (Homeomorph.zeroDimensionalSpace_iff (stageZeroHomeomorph f₀)).mpr inferInstance
+  | n + 1 => by
+    have : ZeroDimensionalSpace (Stage Y F f₀ n) := stage_zeroDimensional f₀ n
+    have : ZeroDimensionalSpace (Hairy (Stage Y F f₀ n) F f₀) := hairy_zeroDimensional f₀
+    exact (Homeomorph.zeroDimensionalSpace_iff (stageSuccHomeomorph f₀ n)).mpr inferInstance
+
+private theorem zeroDimensional_step {Y F : Type} [TopologicalSpace Y] [TopologicalSpace F]
+    [CompactSpace Y] [CompactSpace F] [T2Space Y] [T2Space F]
+    [ZeroDimensionalSpace Y] [ZeroDimensionalSpace F] {f₀ : F}
+    {U : Set (Space Y F f₀)} (hUo : IsOpen U) (n : ℕ) (C : Set (Stage Y F f₀ n))
+    (hCcl : IsClopen C) (hCU : C ⊆ embed f₀ n ⁻¹' U) :
+    ∃ C' : Set (Stage Y F f₀ (n + 1)),
+      IsClopen C' ∧ C' ⊆ embed f₀ (n + 1) ⁻¹' U ∧ pad f₀ (Nat.le_succ n) ⁻¹' C' = C := by
+  have : ZeroDimensionalSpace (Stage Y F f₀ (n + 1)) := stage_zeroDimensional f₀ (n + 1)
+  have hbas := (zeroDimensionalSpace_iff_isTopologicalBasis_isClopen
+    (X := Stage Y F f₀ (n + 1))).mp inferInstance
+  let K : Set (Stage Y F f₀ (n + 1)) := pad f₀ (Nat.le_succ n) '' C
+  have hKc : IsCompact K := hCcl.isClosed.isCompact.image (isClosedEmbedding_pad f₀ _).continuous
+  have hVo : IsOpen (embed f₀ (n + 1) ⁻¹' U) := isOpen_iff.mp hUo (n + 1)
+  have hKV : K ⊆ embed f₀ (n + 1) ⁻¹' U := by
+    rintro _ ⟨p, hp, rfl⟩
+    change embed f₀ (n + 1) (pad f₀ (Nat.le_succ n) p) ∈ U
+    rw [embed_pad]
+    exact hCU hp
+  have hex : ∀ q : K, ∃ B : Set (Stage Y F f₀ (n + 1)),
+      IsClopen B ∧ q.val ∈ B ∧ B ⊆ embed f₀ (n + 1) ⁻¹' U :=
+    fun q ↦ hbas.exists_subset_of_mem_open (hKV q.property) hVo
+  choose B hBcl hqB hBV using hex
+  obtain ⟨Ffin, hFcov⟩ := hKc.elim_finite_subcover B (fun q ↦ (hBcl q).isOpen)
+    fun q hq ↦ mem_iUnion.mpr ⟨⟨q, hq⟩, hqB ⟨q, hq⟩⟩
+  let D : Set (Stage Y F f₀ (n + 1)) := ⋃ q ∈ Ffin, B q
+  have hDcl : IsClopen D := isClopen_biUnion_finset fun q _ ↦ hBcl q
+  have hDV : D ⊆ embed f₀ (n + 1) ⁻¹' U := iUnion₂_subset fun q _ ↦ hBV q
+  let proj : Stage Y F f₀ (n + 1) → Stage Y F f₀ n := hairyProj ∘ stageSuccHomeomorph f₀ n
+  have hprojc : Continuous proj :=
+    (continuous_hairyProj f₀).comp (stageSuccHomeomorph f₀ n).continuous
+  have hproj_pad : ∀ p : Stage Y F f₀ n, proj (pad f₀ (Nat.le_succ n) p) = p := fun p ↦ by
+    refine Stage.ext rfl (funext fun i ↦ ?_)
+    simp [proj, hairyProj, stageSuccHomeomorph, splitStage, pad]
+  refine ⟨D ∩ proj ⁻¹' C, hDcl.inter (hCcl.preimage hprojc), inter_subset_left.trans hDV, ?_⟩
+  ext p
+  simp only [mem_preimage, mem_inter_iff, hproj_pad]
+  exact ⟨fun h ↦ h.2, fun hp ↦ ⟨hFcov ⟨p, hp, rfl⟩, hp⟩⟩
+
+theorem zeroDimensionalSpace {Y F : Type} [TopologicalSpace Y] [TopologicalSpace F]
+    [CompactSpace Y] [CompactSpace F] [T2Space Y] [T2Space F]
+    [ZeroDimensionalSpace Y] [ZeroDimensionalSpace F] (f₀ : F) :
+    ZeroDimensionalSpace (Space Y F f₀) := by
+  rw [zeroDimensionalSpace_iff_isTopologicalBasis_isClopen]
+  refine isTopologicalBasis_of_isOpen_of_nhds (fun _ h ↦ h.isOpen) fun x U hxU hUo ↦ ?_
+  obtain ⟨m, hm⟩ := x.eventually_eq
+  obtain ⟨p₀, rfl⟩ := mem_stageSet_iff.mpr hm
+  have : ZeroDimensionalSpace (Stage Y F f₀ m) := stage_zeroDimensional f₀ m
+  have hbasm := (zeroDimensionalSpace_iff_isTopologicalBasis_isClopen
+    (X := Stage Y F f₀ m)).mp inferInstance
+  obtain ⟨C₀, hC₀cl, hp₀C₀, hC₀U⟩ := hbasm.exists_subset_of_mem_open hxU (isOpen_iff.mp hUo m)
+  let StageRec (k : ℕ) :=
+    {C : Set (Stage Y F f₀ (m + k)) // IsClopen C ∧ C ⊆ embed f₀ (m + k) ⁻¹' U}
+  let s0 : StageRec 0 := ⟨C₀, hC₀cl, hC₀U⟩
+  let next (k : ℕ) (s : StageRec k) :
+      {t : StageRec (k + 1) // pad f₀ (Nat.le_succ (m + k)) ⁻¹' t.val = s.val} := by
+    have h := zeroDimensional_step hUo (m + k) s.val s.property.1 s.property.2
+    exact ⟨⟨h.choose, h.choose_spec.1, h.choose_spec.2.1⟩, h.choose_spec.2.2⟩
+  let seq : ∀ k : ℕ, StageRec k := Nat.rec s0 fun k prev ↦ (next k prev).val
+  have hstep_img : ∀ k,
+      embed f₀ (m + k) '' (seq k).val ⊆ embed f₀ (m + (k + 1)) '' (seq (k + 1)).val := by
+    rintro k _ ⟨p, hp, rfl⟩
+    have hmem : pad f₀ (Nat.le_succ (m + k)) p ∈ (seq (k + 1)).val := by
+      change p ∈ pad f₀ (Nat.le_succ (m + k)) ⁻¹' (seq (k + 1)).val
+      rw [(next k (seq k)).property]; exact hp
+    exact ⟨pad f₀ (Nat.le_succ (m + k)) p, hmem, embed_pad f₀ (Nat.le_succ (m + k)) p⟩
+  have hmono_img : Monotone (fun k ↦ embed f₀ (m + k) '' (seq k).val) :=
+    monotone_nat_of_le_succ hstep_img
+  have hpre_eq : ∀ k,
+      embed f₀ (m + k) ⁻¹' (⋃ j, embed f₀ (m + j) '' (seq j).val) = (seq k).val := by
+    intro k
+    ext p
+    simp only [mem_preimage, mem_iUnion, mem_image]
+    constructor
+    · rintro ⟨j, q, hq, heq⟩
+      by_cases hkj : k ≤ j
+      · have hle : ∀ d : ℕ, pad f₀ (by omega : m + k ≤ m + (k + d)) ⁻¹' (seq (k + d)).val =
+            (seq k).val := by
+          intro d
+          induction d with
+          | zero =>
+            ext u
+            have hpad : pad f₀ (by omega : m + k ≤ m + (k + 0)) u = u :=
+              Stage.ext rfl (funext fun i ↦ by simp [pad])
+            simp [hpad]
+          | succ d ih =>
+            ext u
+            have hcomp : pad f₀ (by omega : m + k ≤ m + (k + d + 1)) u =
+                pad f₀ (Nat.le_succ (m + (k + d)))
+                  (pad f₀ (by omega : m + k ≤ m + (k + d)) u) := by
+              refine Stage.ext rfl (funext fun i ↦ ?_)
+              by_cases h1 : i.val < m + k
+              · have h2 : i.val < m + (k + d) := by omega
+                simp [pad, h1, h2]
+              · by_cases h2 : i.val < m + (k + d) <;> simp [pad, h1, h2]
+            change pad f₀ (by omega : m + k ≤ m + (k + d + 1)) u ∈ (seq (k + d + 1)).val ↔ _
+            rw [hcomp, ← mem_preimage (f := pad f₀ (Nat.le_succ (m + (k + d)))),
+              (next (k + d) (seq (k + d))).property]
+            exact Set.ext_iff.mp ih u
+        obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hkj
+        have hEq : q = pad f₀ (by omega : m + k ≤ m + (k + d)) p :=
+          embed_injective f₀ (m + (k + d))
+            (heq.trans (embed_pad f₀ (by omega : m + k ≤ m + (k + d)) p).symm)
+        have : pad f₀ (by omega : m + k ≤ m + (k + d)) p ∈ (seq (k + d)).val := hEq ▸ hq
+        exact (hle d) ▸ this
+      · have hjk : j ≤ k := le_of_not_ge hkj
+        obtain ⟨p', hp', heq'⟩ := hmono_img hjk ⟨q, hq, heq⟩
+        exact embed_injective f₀ (m + k) heq' ▸ hp'
+    · intro hp; exact ⟨k, p, hp, rfl⟩
+  let V : Set (Space Y F f₀) := ⋃ j, embed f₀ (m + j) '' (seq j).val
+  have hVcl : IsClopen V := by
+    refine ⟨?_, ?_⟩
+    · rw [← isOpen_compl_iff, isOpen_iff]
+      intro N
+      rw [preimage_compl]
+      by_cases hNm : m ≤ N
+      · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hNm
+        rw [hpre_eq k]; exact (seq k).property.1.isClosed.isOpen_compl
+      · have hle : N ≤ m := le_of_not_ge hNm
+        have heq : embed f₀ N ⁻¹' V = pad f₀ hle ⁻¹' (embed f₀ m ⁻¹' V) := by
+          ext p; simp [embed_pad]
+        have h0 : embed f₀ m ⁻¹' V = (seq 0).val := hpre_eq 0
+        rw [heq, h0, ← preimage_compl]
+        exact (seq 0).property.1.isClosed.isOpen_compl.preimage
+          (isClosedEmbedding_pad f₀ hle).continuous
+    · rw [isOpen_iff]
+      intro N
+      by_cases hNm : m ≤ N
+      · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hNm
+        rw [hpre_eq k]; exact (seq k).property.1.isOpen
+      · have hle : N ≤ m := le_of_not_ge hNm
+        have heq : embed f₀ N ⁻¹' V = pad f₀ hle ⁻¹' (embed f₀ m ⁻¹' V) := by
+          ext p; simp [embed_pad]
+        have h0 : embed f₀ m ⁻¹' V = (seq 0).val := hpre_eq 0
+        rw [heq, h0]
+        exact (seq 0).property.1.isOpen.preimage (isClosedEmbedding_pad f₀ hle).continuous
+  refine ⟨V, hVcl, mem_iUnion.mpr ⟨0, p₀, hp₀C₀, rfl⟩, ?_⟩
+  rintro _ ⟨_, ⟨j, rfl⟩, p, hp, rfl⟩
+  exact (seq j).property.2 hp
 
 end TopologyByExample.HairyColimit

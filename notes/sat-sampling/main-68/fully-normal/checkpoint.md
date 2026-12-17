@@ -6,18 +6,18 @@ assumptions and the distinction between open problems and exclusions.
 
 | Status | Rows |
 | --- | ---: |
-| Unconditional witness | 6,782 |
+| Unconditional witness | 6,815 |
 | Excluded in ZFC | 1,117 |
 | Excluded under a consistency assumption | 412 |
 | Assigned to a declared open problem | 1,099 |
-| Unresolved | 533 |
+| Unresolved | 500 |
 
 All seven countable targets are accounted for. The conditional exclusions
 split into 238 under Martin’s axiom at ℵ₁, 60 under the negation of
 `continuum-power-aleph-one`, 100 under PFA and 14 under CH. In particular,
 the PFA cases retain the stronger consistency assumption described in the README.
 
-## Progress from 784 to 533
+## Progress from 784 to 500
 
 1. **Merge with `main` (module consolidation).** Ported the branch's additions
    to the eleven consolidated Lean modules into their target bundles, rewrote
@@ -174,6 +174,29 @@ the PFA cases retain the stronger consistency assumption described in the README
     - Harvesting witnessed **24** more rows (`557 → 533`): Rows `42, 44, 50, 454, 456, 460, 462,
       699, 701, 707, 881–884, 887–890, 2047–2048, 2083–2086`. Full ledger replay passes:
       `6782 witnessed, 1529 excluded, 1099 open, 533 remaining` (`276 direct, 257 conditional, 0 cyclic`).
+11. **Zero-dimensional hairy colimit, pathless diagonal quotient product, fuzzy Franklin compactum, and uncountable gated wedge (`HairyColimit`, `HairyColimitSpaces`, `PathlessQuotient`, `FuzzyFranklin`, `GatedWedge`).**
+    - Extended [HairyColimit](../../../../lean/TopologyByExample/Operators/HairyColimit.lean) with
+      zero-dimensionality preservation and cardinality bounds, and added `HairyOmegaOneCantor` in
+      [HairyColimitSpaces](../../../../lean/TopologyByExample/Spaces/HairyColimitSpaces.lean),
+      registered as [hairy-colimit-omega-one-cantor](../../../../content/spaces/hairy-colimit-omega-one-cantor/index.md).
+    - Formalised [PathlessQuotient](../../../../lean/TopologyByExample/Spaces/PathlessQuotient.lean)
+      ($(P \times P)/\Delta_P \times P$, compact Hausdorff separable connected locally connected
+      totally path-disconnected Fréchet–Urysohn non-first-countable non-$T_5$ of cardinality $\mathfrak{c}$),
+      registered as [pathless-diagonal-quotient-product](../../../../content/spaces/pathless-diagonal-quotient-product/index.md).
+    - Formalised [FuzzyFranklin](../../../../lean/TopologyByExample/Spaces/FuzzyFranklin.lean)
+      (compact Hausdorff separable arc-connected locally arc-connected sequential sequentially-compact
+      non-Fréchet–Urysohn non-$T_5$ of cardinality $\mathfrak{c}$),
+      registered as [fuzzy-franklin-compactum](../../../../content/spaces/fuzzy-franklin-compactum/index.md).
+    - Formalised [GatedWedge](../../../../lean/TopologyByExample/Spaces/GatedWedge.lean)
+      ($\omega_1$-fold quotient wedge of `ColimitGated`, paracompact Hausdorff non-Lindelöf meagre
+      connected locally connected sequentially discrete of cardinality $2^{\mathfrak{c}}$ containing $\beta\mathbb{N}$),
+      registered as [uncountable-wedge-colimit-gated](../../../../content/spaces/uncountable-wedge-colimit-gated/index.md).
+    - `lake build --wfail TopologyByExample`, `lake lint` on all five modules,
+      `topology_by_example.catalogue` (46 claims, 0 failures), and `content check` all pass.
+    - Harvesting witnessed **33** more rows (`533 → 500`): Rows `674–677, 1084, 1086, 1088, 2923–2926,
+      3421, 3423, 3425, 5046, 5066, 5222, 5725, 5822–5823, 6003–6005, 7525, 7529, 7548, 7619, 7626,
+      7628, 9278, 9296, 9665, 9667`. Full ledger replay passes:
+      `6815 witnessed, 1529 excluded, 1099 open, 500 remaining` (`272 direct, 228 conditional, 0 cyclic`).
 
 ## What the query engine added previously
 

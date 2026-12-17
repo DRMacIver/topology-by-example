@@ -12,6 +12,7 @@ public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle02
+public import TopologyByExample.Theorems.OrderAndOrdinal.Bundle06
 
 /-!
 # Concrete iterated hairy colimit spaces
@@ -423,5 +424,129 @@ theorem hairyGated_card : #HairyGated = 2 ^ 𝔠 := by
     rw [← Cardinal.aleph0_le_mk_iff, Gated.card]
     exact aleph0_le_continuum.trans (cantor 𝔠).le
   rw [HairyColimit.card_eq_left GatedBetaFan.baseG le_rfl, Gated.card]
+
+/-! ### 4. `HairyOmegaOneCantor` -/
+
+/-- The all-false basepoint in the Cantor space `ℕ → Bool`. -/
+def cantorZero : ℕ → Bool := fun _ ↦ false
+
+private theorem not_isOpen_cantorZero : ¬IsOpen ({cantorZero} : Set (ℕ → Bool)) := by
+  intro ho
+  obtain ⟨I, U, hU, hsub⟩ := isOpen_pi_iff.mp ho cantorZero rfl
+  let n : ℕ := I.sup id + 1
+  let g : ℕ → Bool := fun k ↦ if k = n then true else false
+  have hg : g ∈ Set.pi (I : Set ℕ) U := by
+    intro k hk
+    have hkne : k ≠ n := by
+      have hle : k ≤ I.sup id := Finset.le_sup (f := id) hk
+      omega
+    have heq : g k = cantorZero k := by simp [g, cantorZero, hkne]
+    rw [heq]
+    exact (hU k hk).2
+  have hge : g = cantorZero := mem_singleton_iff.mp (hsub hg)
+  have : g n = cantorZero n := congrFun hge n
+  simp [g, cantorZero] at this
+
+private theorem omegaOnePlusOne_t5 : CompletelyNormalSpace (OnePoint OmegaOne) := by
+  have : OrdinalTopologySpace (OnePoint OmegaOne) := OmegaOnePlusOne.ordinalTopology
+  obtain ⟨o, h⟩ := orderable_of_ordinal (X := OnePoint OmegaOne)
+  have : OrderTopology (OnePoint OmegaOne) := h
+  exact OrderTopology.completelyNormalSpace
+
+private theorem omegaOnePlusOne_zd : ZeroDimensionalSpace (OnePoint OmegaOne) :=
+  (Homeomorph.zeroDimensionalSpace_iff OmegaOnePlusOne.homeomorphWithTop).mpr inferInstance
+
+private theorem omegaOnePlusOne_not_countable : ¬Countable (OnePoint OmegaOne) := by
+  intro hcnt
+  have : Countable OmegaOne := Function.Injective.countable OnePoint.coe_injective
+  have hle : #OmegaOne ≤ ℵ₀ := Cardinal.mk_le_aleph0
+  rw [OrdinalCardinalities.omegaOne] at hle
+  exact not_lt_of_ge hle aleph0_lt_aleph_one
+
+private theorem omegaOnePlusOne_card_le : #(OnePoint OmegaOne) ≤ 𝔠 := by
+  change #(Option OmegaOne) ≤ 𝔠
+  rw [mk_option, OrdinalCardinalities.omegaOne]
+  exact add_le_of_le aleph0_le_continuum aleph_one_le_continuum
+    (one_le_aleph0.trans aleph0_le_continuum)
+
+private theorem omegaOnePlusOne_not_countablyTight :
+    ¬CountablyTightSpace (OnePoint OmegaOne) := by
+  intro hct
+  have hmem : (OnePoint.infty : OnePoint OmegaOne) ∈
+      closure (range ((↑) : OmegaOne → OnePoint OmegaOne)) := by
+    rw [mem_closure_iff]
+    intro U hUo hinf
+    by_contra hemp
+    rw [not_nonempty_iff_eq_empty] at hemp
+    have hUeq : U = {OnePoint.infty} := by
+      ext x
+      cases x with
+      | infty => simp [hinf]
+      | coe a =>
+        simp only [mem_singleton_iff, OnePoint.coe_ne_infty, iff_false]
+        intro haU
+        exact Set.eq_empty_iff_forall_notMem.mp hemp (OnePoint.some a) ⟨haU, a, rfl⟩
+    have hcl : IsClosed (range ((↑) : OmegaOne → OnePoint OmegaOne)) := by
+      have heq : (range ((↑) : OmegaOne → OnePoint OmegaOne))ᶜ = {OnePoint.infty} := by
+        ext x; cases x <;> simp
+      rw [← isOpen_compl_iff, heq]
+      exact hUeq ▸ hUo
+    have hcomp : IsCompact (univ : Set OmegaOne) := by
+      have hcr : IsCompact (range ((↑) : OmegaOne → OnePoint OmegaOne)) := hcl.isCompact
+      rw [← image_univ] at hcr
+      exact (OnePoint.isOpenEmbedding_coe.isInducing.isCompact_iff).mpr hcr
+    exact OmegaOne.not_compactSpace (isCompact_univ_iff.mp hcomp)
+  obtain ⟨C, hCsub, hCcnt, hinfC⟩ := hct.out _ _ hmem
+  let A : Set OmegaOne := ((↑) : OmegaOne → OnePoint OmegaOne) ⁻¹' C
+  have hAcnt : A.Countable := hCcnt.preimage OnePoint.coe_injective
+  obtain ⟨b, hb⟩ := OmegaOne.bddAbove_of_countable hAcnt
+  let K : Set (OnePoint OmegaOne) := ((↑) : OmegaOne → OnePoint OmegaOne) '' Iic b
+  have hKcl : IsClosed K :=
+    ((OmegaOne.isCompact_Iic b).image OnePoint.continuous_coe).isClosed
+  have hCK : C ⊆ K := by
+    intro x hxC
+    obtain ⟨a, rfl⟩ := hCsub hxC
+    exact ⟨a, hb hxC, rfl⟩
+  have hinfK : (OnePoint.infty : OnePoint OmegaOne) ∈ K := hKcl.closure_subset_iff.mpr hCK hinfC
+  obtain ⟨a, _, ha⟩ := hinfK
+  exact OnePoint.coe_ne_infty a ha
+
+/-- Iterated hairy colimit of `ω₁ + 1` with Cantor-space hairs. -/
+abbrev HairyOmegaOneCantor :=
+  HairyColimit.Space (OnePoint OmegaOne) (ℕ → Bool) cantorZero
+
+theorem hairyOmegaOneCantor_t5 : CompletelyNormalSpace HairyOmegaOneCantor := by
+  have : CompletelyNormalSpace (OnePoint OmegaOne) := omegaOnePlusOne_t5
+  exact HairyColimit.completelyNormalSpace cantorZero
+
+theorem hairyOmegaOneCantor_meagre : IsMeagre (Set.univ : Set HairyOmegaOneCantor) :=
+  HairyColimit.isMeagre not_isOpen_cantorZero
+
+theorem hairyOmegaOneCantor_not_compact : ¬CompactSpace HairyOmegaOneCantor :=
+  HairyColimit.not_compactSpace not_isOpen_cantorZero
+
+theorem hairyOmegaOneCantor_not_ccc :
+    ¬(∀ S : Set (Set HairyOmegaOneCantor), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
+      S.PairwiseDisjoint id → S.Countable) :=
+  HairyColimit.not_ccc omegaOnePlusOne_not_countable
+
+theorem hairyOmegaOneCantor_zd : ZeroDimensionalSpace HairyOmegaOneCantor := by
+  have : ZeroDimensionalSpace (OnePoint OmegaOne) := omegaOnePlusOne_zd
+  exact HairyColimit.zeroDimensionalSpace cantorZero
+
+theorem hairyOmegaOneCantor_not_countablyTight : ¬CountablyTightSpace HairyOmegaOneCantor := by
+  intro hct
+  apply omegaOnePlusOne_not_countablyTight
+  exact countablyTight_of_isEmbedding
+    (HairyColimit.isClosedEmbedding_embedBase cantorZero).isEmbedding
+
+theorem hairyOmegaOneCantor_card : #HairyOmegaOneCantor = 𝔠 := by
+  have hcb : #(ℕ → Bool) = 𝔠 := by
+    simp only [Cardinal.mk_arrow, Cardinal.mk_bool, Cardinal.mk_nat, lift_id,
+      Cardinal.two_power_aleph0]
+  have : Infinite (ℕ → Bool) := by
+    rw [← Cardinal.aleph0_le_mk_iff, hcb]
+    exact aleph0_le_continuum
+  rw [HairyColimit.card_eq_right cantorZero (hcb.symm ▸ omegaOnePlusOne_card_le), hcb]
 
 end TopologyByExample.HairyColimitSpaces
