@@ -1634,149 +1634,47 @@ impl<'a> ProverState<'a> {
             });
         }
 
-        // 3. Structural operator embeddings: `A ↪_clopen A + B`, `A ↪_o A*`, `A ↪_c dup(A)`, `A ↪ A^N`.
+        // 3. Declarative structural operator embeddings (`kb.operator_relations`: built-ins + auto-discovered!).
         if let SpaceExpr::Op { op, args } = target {
-            if op == "sum" && args.len() == 2 && !quals.dense {
-                if &args[0] == source {
-                    let lean = if quals.closed && quals.open {
-                        "⟨Sum.inl, Topology.IsClosedEmbedding.inl, Topology.IsOpenEmbedding.inl⟩"
-                    } else if quals.closed {
-                        "⟨Sum.inl, Topology.IsClosedEmbedding.inl⟩"
-                    } else if quals.open {
-                        "⟨Sum.inl, Topology.IsOpenEmbedding.inl⟩"
+            for orel in &self.kb.kb.operator_relations {
+                if orel.relation != "embeds" || orel.operator != *op {
+                    continue;
+                }
+                if args.get(orel.arg_index) != Some(source) {
+                    continue;
+                }
+                if !orel.embed_quals.entails(quals) {
+                    continue;
+                }
+                let lean_opt = if quals.closed && quals.open {
+                    orel.lean_clopen_proof.as_deref()
+                } else if quals.closed {
+                    orel.lean_closed_proof.as_deref()
+                } else if quals.open {
+                    orel.lean_open_proof.as_deref()
+                } else {
+                    orel.lean_bare_proof.as_deref()
+                };
+                if let Some(lean_term) = lean_opt {
+                    let imports = if orel.lean_module.is_empty() {
+                        Vec::new()
                     } else {
-                        "⟨Sum.inl, Topology.IsOpenEmbedding.inl.isEmbedding⟩"
+                        vec![orel.lean_module.clone()]
                     };
                     return Some(ProofNode::DirectAtom {
                         atom: format!("{source} embeds in {target}"),
                         english: format!(
-                            "{} embeds as a clopen summand of {}.",
+                            "{} embeds into {} ({}).",
                             render_space_english(source, self.kb),
-                            render_space_english(target, self.kb)
+                            render_space_english(target, self.kb),
+                            orel.desc
                         ),
-                        lean_term: lean.to_string(),
-                        imports: Vec::new(),
+                        lean_term: lean_term.to_string(),
+                        imports,
                         cited_theorems: Vec::new(),
                         cited_spaces: Vec::new(),
                     });
                 }
-                if &args[1] == source {
-                    let lean = if quals.closed && quals.open {
-                        "⟨Sum.inr, Topology.IsClosedEmbedding.inr, Topology.IsOpenEmbedding.inr⟩"
-                    } else if quals.closed {
-                        "⟨Sum.inr, Topology.IsClosedEmbedding.inr⟩"
-                    } else if quals.open {
-                        "⟨Sum.inr, Topology.IsOpenEmbedding.inr⟩"
-                    } else {
-                        "⟨Sum.inr, Topology.IsOpenEmbedding.inr.isEmbedding⟩"
-                    };
-                    return Some(ProofNode::DirectAtom {
-                        atom: format!("{source} embeds in {target}"),
-                        english: format!(
-                            "{} embeds as a clopen summand of {}.",
-                            render_space_english(source, self.kb),
-                            render_space_english(target, self.kb)
-                        ),
-                        lean_term: lean.to_string(),
-                        imports: Vec::new(),
-                        cited_theorems: Vec::new(),
-                        cited_spaces: Vec::new(),
-                    });
-                }
-            }
-            if op == "one-point-compactification" && args.len() == 1 && &args[0] == source && !quals.closed && !quals.dense {
-                return Some(ProofNode::DirectAtom {
-                    atom: format!("{source} embeds in {target}"),
-                    english: format!(
-                        "{} embeds openly into its one-point compactification.",
-                        render_space_english(source, self.kb)
-                    ),
-                    lean_term: if quals.open {
-                        "⟨OnePoint.some, OnePoint.isOpenEmbedding_coe⟩".to_string()
-                    } else {
-                        "⟨OnePoint.some, OnePoint.isOpenEmbedding_coe.isEmbedding⟩".to_string()
-                    },
-                    imports: Vec::new(),
-                    cited_theorems: Vec::new(),
-                    cited_spaces: Vec::new(),
-                });
-            }
-            if op == "alexandroff-duplicate" && args.len() == 1 && &args[0] == source && !quals.open && !quals.dense {
-                return Some(ProofNode::DirectAtom {
-                    atom: format!("{source} embeds in {target}"),
-                    english: format!(
-                        "{} embeds as a closed subspace of its Alexandroff duplicate.",
-                        render_space_english(source, self.kb)
-                    ),
-                    lean_term: "TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding".to_string(),
-                    imports: vec!["TopologyByExample.Spaces.General.Bundle01".to_string()],
-                    cited_theorems: Vec::new(),
-                    cited_spaces: Vec::new(),
-                });
-            }
-            if op == "uniform-cone" && args.len() == 1 && &args[0] == source && !quals.open && !quals.dense {
-                return Some(ProofNode::DirectAtom {
-                    atom: format!("{source} embeds in {target}"),
-                    english: format!(
-                        "{} embeds as a closed subspace of its uniform cone.",
-                        render_space_english(source, self.kb)
-                    ),
-                    lean_term: if quals.closed {
-                        "⟨TopologyByExample.UniformCone.base, TopologyByExample.UniformCone.isClosedEmbedding_base⟩".to_string()
-                    } else {
-                        "⟨TopologyByExample.UniformCone.base, TopologyByExample.UniformCone.isEmbedding_base⟩".to_string()
-                    },
-                    imports: vec!["TopologyByExample.Theorems.MetricAndDimension.Bundle01".to_string()],
-                    cited_theorems: Vec::new(),
-                    cited_spaces: Vec::new(),
-                });
-            }
-            if op == "closed-extension" && args.len() == 1 && &args[0] == source && !quals.open && !quals.dense {
-                return Some(ProofNode::DirectAtom {
-                    atom: format!("{source} embeds in {target}"),
-                    english: format!(
-                        "{} embeds as a closed subspace of its closed extension.",
-                        render_space_english(source, self.kb)
-                    ),
-                    lean_term: if quals.closed {
-                        "⟨TopologyByExample.ClosedExtension.some, TopologyByExample.ClosedExtension.isClosedEmbedding_some⟩".to_string()
-                    } else {
-                        "⟨TopologyByExample.ClosedExtension.some, TopologyByExample.ClosedExtension.isEmbedding_some⟩".to_string()
-                    },
-                    imports: vec!["TopologyByExample.Operators.ConsolidatedPart01".to_string()],
-                    cited_theorems: Vec::new(),
-                    cited_spaces: Vec::new(),
-                });
-            }
-            if op == "open-extension" && args.len() == 1 && &args[0] == source && !quals.closed && !quals.dense {
-                return Some(ProofNode::DirectAtom {
-                    atom: format!("{source} embeds in {target}"),
-                    english: format!(
-                        "{} embeds as an open subspace of its open extension.",
-                        render_space_english(source, self.kb)
-                    ),
-                    lean_term: if quals.open {
-                        "⟨TopologyByExample.OpenExtension.some, TopologyByExample.OpenExtension.isOpenEmbedding_some⟩".to_string()
-                    } else {
-                        "⟨TopologyByExample.OpenExtension.some, TopologyByExample.OpenExtension.isEmbedding_some⟩".to_string()
-                    },
-                    imports: vec!["TopologyByExample.Operators.ConsolidatedPart02".to_string()],
-                    cited_theorems: Vec::new(),
-                    cited_spaces: Vec::new(),
-                });
-            }
-            if op == "countable-power" && args.len() == 1 && &args[0] == source && quals.is_bare() {
-                return Some(ProofNode::DirectAtom {
-                    atom: format!("{source} embeds in {target}"),
-                    english: format!(
-                        "{} embeds diagonally into its countable power.",
-                        render_space_english(source, self.kb)
-                    ),
-                    lean_term: "⟨fun x _ => x, TopologyByExample.countablePower_diagonal_isEmbedding⟩".to_string(),
-                    imports: vec!["TopologyByExample.Operators.ConsolidatedPart01".to_string()],
-                    cited_theorems: vec!["countable-power-diagonal-embedding".to_string()],
-                    cited_spaces: Vec::new(),
-                });
             }
         }
 
@@ -1922,53 +1820,57 @@ impl<'a> ProverState<'a> {
             }
         }
 
-        // 2b. Direct structural operator surjections (avoids constructing a full DpllEnv!).
+        // 2b. Declarative structural operator surjections (`kb.operator_relations`).
         if let SpaceExpr::Op { op, args } = source {
-            if op == "alexandroff-duplicate"
-                && args.len() == 1
-                && &args[0] == target
-                && quals == MapQuals::CONTINUOUS
-            {
-                return Some(ProofNode::DirectAtom {
-                    atom: format!("{target} is image of {source}"),
-                    english: format!(
-                        "The canonical projection maps the Alexandroff duplicate of {} continuously onto {}.",
-                        render_space_english(target, self.kb),
-                        render_space_english(target, self.kb)
-                    ),
-                    lean_term: "⟨TopologyByExample.AlexandroffDuplicate.proj, TopologyByExample.AlexandroffDuplicate.continuous_proj, TopologyByExample.AlexandroffDuplicate.surjective_proj⟩".to_string(),
-                    imports: vec!["TopologyByExample.Spaces.General.Bundle01".to_string()],
-                    cited_theorems: Vec::new(),
-                    cited_spaces: Vec::new(),
-                });
-            }
-            if op == "countable-power"
-                && args.len() == 1
-                && &args[0] == target
-                && (MapQuals {
-                    open: true,
-                    ..MapQuals::CONTINUOUS
-                })
-                .close()
-                .entails(quals)
-            {
-                let lean = if quals.open {
-                    "⟨fun f => f 0, continuous_apply 0, isOpenMap_eval 0, Function.surjective_eval 0⟩"
+            let req = quals.close();
+            for orel in &self.kb.kb.operator_relations {
+                if orel.relation != "surjects" || orel.operator != *op {
+                    continue;
+                }
+                if args.get(orel.arg_index) != Some(target) {
+                    continue;
+                }
+                if !orel.map_quals.close().entails(req) {
+                    continue;
+                }
+                let lean_opt = if req.open && !req.closed && !req.perfect {
+                    orel.lean_open_proof.as_deref()
+                } else if req.closed && !req.open && !req.perfect {
+                    orel.lean_closed_proof.as_deref()
+                } else if !req.open
+                    && !req.closed
+                    && !req.quotient
+                    && !req.perfect
+                    && !req.proper
+                    && !req.monotone
+                    && !req.cell_like
+                    && !req.light
+                    && !req.finite_to_one
+                {
+                    orel.lean_bare_proof.as_deref()
                 } else {
-                    "⟨fun f => f 0, continuous_apply 0, Function.surjective_eval 0⟩"
+                    None
                 };
-                return Some(ProofNode::DirectAtom {
-                    atom: format!("{target} is image of {source}"),
-                    english: format!(
-                        "Coordinate projection maps the countable power of {} continuously and openly onto {}.",
-                        render_space_english(target, self.kb),
-                        render_space_english(target, self.kb)
-                    ),
-                    lean_term: lean.to_string(),
-                    imports: Vec::new(),
-                    cited_theorems: Vec::new(),
-                    cited_spaces: Vec::new(),
-                });
+                if let Some(lean_term) = lean_opt {
+                    let imports = if orel.lean_module.is_empty() {
+                        Vec::new()
+                    } else {
+                        vec![orel.lean_module.clone()]
+                    };
+                    return Some(ProofNode::DirectAtom {
+                        atom: format!("{target} is image of {source}"),
+                        english: format!(
+                            "{} maps onto {} ({}).",
+                            render_space_english(source, self.kb),
+                            render_space_english(target, self.kb),
+                            orel.desc
+                        ),
+                        lean_term: lean_term.to_string(),
+                        imports,
+                        cited_theorems: Vec::new(),
+                        cited_spaces: Vec::new(),
+                    });
+                }
             }
         }
 

@@ -691,6 +691,9 @@ pub fn generate_space_candidates(
             RelHint::Contains(sub) => {
                 if all_vars_in_scope(sub, bound_space_vars, bound_card_vars) {
                     push_cand(&mut candidates, &mut seen, sub.clone());
+                    // Try core unary embedding operators first, then any additional registered
+                    // unary operator embeddings from `kb.operator_relations`.
+                    let mut tried_ops: HashSet<&str> = HashSet::new();
                     for op in [
                         "uniform-cone",
                         "closed-extension",
@@ -699,7 +702,7 @@ pub fn generate_space_candidates(
                         "alexandroff-duplicate",
                         "countable-power",
                     ] {
-                        if kb.op_idx.contains_key(op) {
+                        if kb.op_idx.contains_key(op) && tried_ops.insert(op) {
                             push_cand(
                                 &mut candidates,
                                 &mut seen,
@@ -708,6 +711,25 @@ pub fn generate_space_candidates(
                                     args: vec![sub.clone()],
                                 },
                             );
+                        }
+                    }
+                    for orel in &kb.kb.operator_relations {
+                        if orel.relation != "embeds" || orel.arg_index != 0 {
+                            continue;
+                        }
+                        if let Some(&oi) = kb.op_idx.get(&orel.operator) {
+                            if kb.kb.operators[oi].arity == 1
+                                && tried_ops.insert(orel.operator.as_str())
+                            {
+                                push_cand(
+                                    &mut candidates,
+                                    &mut seen,
+                                    SpaceExpr::Op {
+                                        op: orel.operator.clone(),
+                                        args: vec![sub.clone()],
+                                    },
+                                );
+                            }
                         }
                     }
                     push_cand(

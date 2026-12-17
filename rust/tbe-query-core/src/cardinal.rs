@@ -5,7 +5,7 @@
 //! (`κ⁺`, `2^κ`, `max`, `min`, `·`, `^`), relational monotonicity edges, and
 //! bidirectional bridge exchange with the SAT solver.
 
-use crate::ast::{CardExpr, CmpOp};
+use crate::ast::{CardExpr, CmpOp, EmbedQuals, MapQuals};
 use crate::kb::KbIndex;
 use std::collections::{HashMap, HashSet, VecDeque};
 
@@ -61,13 +61,27 @@ pub enum CardReason {
     RelationalRule {
         source: usize,
         target: usize,
+        relation: String,
+        edge_embed_quals: EmbedQuals,
+        edge_map_quals: MapQuals,
+        req_embed_quals: EmbedQuals,
+        func: String,
+        direction: String,
+        guards: Vec<(String, String, bool)>,
         desc: String,
         lean: String,
+        lean_module: String,
     },
     /// Arithmetic law (`κ < 2^κ`, `κ < κ⁺`, `a ≤ max(a, b)`, etc.).
     Arithmetic { desc: String, lean: String },
     /// Combined `a ≤ b` and `a ≠ b` into `a < b`.
     NeqUpgrade { desc: String },
+    /// Cardinal bound/identity for a topological construction (`X^κ`, `ℕ → X`, `X × Y`, `X ⊕ Y`).
+    ConstructionBound {
+        desc: String,
+        lean_lines: Vec<String>,
+        lean_module: String,
+    },
 }
 
 #[derive(Debug, Clone)]
@@ -885,6 +899,59 @@ impl CardinalGraph {
                             changed = true;
                         }
                     }
+                }
+            }
+
+            // Universal properties of `max` and `min`:
+            // `a ≤ c ∧ b ≤ c ⇒ max(a, b) ≤ c` and `c ≤ a ∧ c ≤ b ⇒ c ≤ min(a, b)`.
+            let n_nodes = self.nodes.len();
+            for m in 0..n_nodes {
+                match self.nodes[m] {
+                    CardKey::Max(a, b) => {
+                        let after_a: Vec<usize> = self.after[a].clone();
+                        for c in after_a {
+                            if c != m && self.is_le(b, c) && !self.is_le(m, c) {
+                                if self.add_edge(
+                                    m,
+                                    c,
+                                    false,
+                                    CardReason::Arithmetic {
+                                        desc: format!(
+                                            "{} ≤ {}",
+                                            self.display_node(m),
+                                            self.display_node(c)
+                                        ),
+                                        lean: "max_le _ _".to_string(),
+                                    },
+                                )? {
+                                    changed = true;
+                                }
+                            }
+                        }
+                    }
+                    CardKey::Min(a, b) => {
+                        let before_a: Vec<usize> = self.before[a].clone();
+                        for c in before_a {
+                            if c != m && self.is_le(c, b) && !self.is_le(c, m) {
+                                if self.add_edge(
+                                    c,
+                                    m,
+                                    false,
+                                    CardReason::Arithmetic {
+                                        desc: format!(
+                                            "{} ≤ {}",
+                                            self.display_node(c),
+                                            self.display_node(m)
+                                        ),
+                                        lean: "le_min _ _".to_string(),
+                                    },
+                                )? {
+                                    changed = true;
+                                }
+                            }
+                        }
+                    }
+                    _ => {}
                 }
             }
 

@@ -636,7 +636,554 @@ def _make_mod_resolver():
                 selected.update(space_ext[mod])
         return sorted(selected)
 
-    return resolve
+    return resolve, decl_to_mods
+
+
+_LEAN_DECL_START_RE = re.compile(
+    r"^(?:@\[.*?\]\s*)*(?:(?:public|private|protected|noncomputable|scoped|local)\s+)*"
+    r"(?:theorem|lemma)\s+([A-Za-z0-9_.']+)(.*)$"
+)
+_FILE_TEXT_CACHE: dict[Path, list[str]] = {}
+
+
+def _extract_exact_decl_sig(mod: str, full_decl: str) -> str | None:
+    """Return the normalized signature text (between declaration name and `:=`/`where`)
+    for the exact namespace-qualified Lean theorem `full_decl` in module `mod`."""
+    path = LEAN_DIR.joinpath(*mod.split(".")).with_suffix(".lean")
+    if not path.exists():
+        return None
+    lines = _FILE_TEXT_CACHE.get(path)
+    if lines is None:
+        lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
+        _FILE_TEXT_CACHE[path] = lines
+
+    stack: list[tuple[str, str | None]] = []
+    n = len(lines)
+    for idx, raw_line in enumerate(lines):
+        s = raw_line.strip()
+        m_ns = re.match(r"^namespace\s+([A-Za-z0-9_.]+)", s)
+        if m_ns:
+            for seg in m_ns.group(1).split("."):
+                stack.append(("ns", seg))
+            continue
+        m_sec = re.match(
+            r"^(?:(?:@\[[^\]]*\]\s+)*(?:public\s+|noncomputable\s+)*)section(?:\s+([A-Za-z0-9_.]+))?\s*$",
+            s,
+        )
+        if m_sec:
+            stack.append(("sec", m_sec.group(1)))
+            continue
+        m_end = re.match(r"^end(?:\s+([A-Za-z0-9_.]+))?\s*$", s)
+        if m_end and stack:
+            target_end = m_end.group(1)
+            if target_end is None:
+                stack.pop()
+            else:
+                for seg in reversed(target_end.split(".")):
+                    while stack:
+                        _, nm = stack.pop()
+                        if nm == seg:
+                            break
+            continue
+        m_d = _LEAN_DECL_START_RE.match(s)
+        if not m_d:
+            continue
+        name = m_d.group(1)
+        ns = [nm for kind, nm in stack if kind == "ns" and nm is not None]
+        qual = name.removeprefix("_root_.") if name.startswith("_root_.") else ".".join([*ns, name])
+        if qual != full_decl:
+            continue
+        # Accumulate signature up to top-level `:=` or `where`.
+        chunk = [m_d.group(2)]
+        for j in range(idx + 1, min(n, idx + 16)):
+            chunk.append(lines[j])
+            joined = " ".join(" ".join(chunk).split())
+            if " :=" in joined or joined.endswith(":=") or " where" in joined:
+                break
+        joined = " ".join(" ".join(chunk).split())
+        m_stop = re.search(r"(?::=|\bwhere\b)", joined)
+        return joined[: m_stop.start()].strip() if m_stop else joined
+    return None
+
+
+def _split_top_level_colon(sig: str) -> tuple[str, str] | None:
+    depth = 0
+    for i, ch in enumerate(sig):
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth = max(0, depth - 1)
+        elif ch == ":" and depth == 0:
+            return sig[:i].strip(), sig[i + 1 :].strip()
+    return None
+
+
+def _parse_binders(params: str) -> list[tuple[str, str]] | None:
+    """Parse a Lean binder list into `(kind, inner_text)` where `kind` is `'('`, `'['`, or `'{'`."""
+    out: list[tuple[str, str]] = []
+    i = 0
+    n = len(params)
+    while i < n:
+        while i < n and params[i].isspace():
+            i += 1
+        if i >= n:
+            break
+        ch = params[i]
+        if ch not in "([{":
+            return None
+        close = {"(": ")", "[": "]", "{": "}"}[ch]
+        depth = 1
+        j = i + 1
+        while j < n and depth > 0:
+            if params[j] == ch:
+                depth += 1
+            elif params[j] == close:
+                depth -= 1
+            j += 1
+        if depth != 0:
+            return None
+        out.append((ch, params[i + 1 : j - 1].strip()))
+        i = j
+    return out
+
+
+def _merge_discovered_relational_transfers(
+    content: Content,
+    base_transfers: list[dict[str, Any]],
+    decl_to_mods: dict[str, set[str]],
+) -> list[dict[str, Any]]:
+    """Auto-discover relational property transfers (hereditary, closed/open/dense-hereditary,
+    continuous/open/closed/quotient image) directly from verified `general` theorems in
+    `content/theorems/` by inspecting their Lean signatures."""
+    prop_by_head: dict[str, str] = {}
+    for pid, prop in content.properties.items():
+        if not prop.lean:
+            continue
+        s = " ".join(prop.lean.strip().split())
+        if s.endswith(" X") and not s.startswith("¬"):
+            head = s[:-2].strip()
+            prop_by_head[head] = pid
+            prop_by_head[head.split(".")[-1]] = pid
+
+    def sig_key(tr: dict[str, Any]) -> tuple:
+        eq = tr.get("embed_quals") or {}
+        mq = tr.get("map_quals") or {}
+        return (
+            tr["relation"],
+            bool(eq.get("closed")),
+            bool(eq.get("open")),
+            bool(eq.get("dense")),
+            bool(mq.get("open")),
+            bool(mq.get("closed")),
+            bool(mq.get("quotient")),
+            bool(mq.get("perfect")),
+            tr["premise_prop"],
+            tr["conclusion_prop"],
+            tuple(tuple(g) for g in tr.get("guards", ())),
+        )
+
+    out = list(base_transfers)
+    seen = {sig_key(tr) for tr in out}
+
+    for tid, th in sorted(content.theorems.items()):
+        if th.kind != "general" or th.status != "lean" or not th.lean or th.axioms:
+            continue
+        decl = th.lean.strip()
+        mods = decl_to_mods.get(decl, set())
+        if not mods:
+            continue
+        mod = sorted(mods)[0]
+        sig = _extract_exact_decl_sig(mod, decl)
+        if not sig:
+            continue
+        split = _split_top_level_colon(sig)
+        if split is None:
+            continue
+        params_str, ret = split
+        m_ret = re.match(r"^([A-Za-z0-9_.]+)\s+([A-Za-z0-9_]+)$", ret)
+        if not m_ret or m_ret.group(1) not in prop_by_head:
+            continue
+        concl_prop = prop_by_head[m_ret.group(1)]
+        concl_var = m_ret.group(2)
+
+        binders = _parse_binders(params_str)
+        if binders is None:
+            continue
+
+        # Identify map variable `f : S → T`, map qualifier binders, and property binders.
+        map_var: str | None = None
+        src_var: str | None = None
+        tgt_var: str | None = None
+        rel_kind: str | None = None
+        has_cont = False
+        has_surj = False
+        has_open_map = False
+        has_closed_map = False
+        has_quot = False
+        explicit_args: list[str] = []
+        prop_binders: list[tuple[str, str, str]] = []  # (kind, prop_id, var_name)
+        valid = True
+
+        for kind, grp in binders:
+            # Type / TopologicalSpace binders
+            if re.match(r"^[A-Za-z0-9_ ]+\s*:\s*Type(?:\s*[*u0-9{}]+)?$", grp):
+                continue
+            if re.match(r"^(?:[A-Za-z0-9_]+\s*:\s*)?TopologicalSpace\s+[A-Za-z0-9_]+$", grp):
+                continue
+            # Bare map variable `{f : X → Y}` or `(f : X → Y)`
+            m_fn = re.match(r"^([A-Za-z0-9_]+)\s*:\s*([A-Za-z0-9_]+)\s*→\s*([A-Za-z0-9_]+)$", grp)
+            if m_fn:
+                if map_var is not None:
+                    valid = False
+                    break
+                map_var, src_var, tgt_var = m_fn.group(1), m_fn.group(2), m_fn.group(3)
+                if kind == "(":
+                    explicit_args.append("f")
+                continue
+            # Map qualifier binders
+            m_map_pred = re.match(
+                r"^(?:[A-Za-z0-9_]+\s*:\s*)?(?:Topology\.|Function\.)?"
+                r"(IsEmbedding|IsClosedEmbedding|IsOpenEmbedding|IsDenseEmbedding|IsDenseInducing|IsQuotientMap|Continuous|Surjective|IsOpenMap|IsClosedMap)\s+([A-Za-z0-9_]+)$",
+                grp,
+            )
+            if m_map_pred:
+                mp, mv = m_map_pred.group(1), m_map_pred.group(2)
+                if map_var is not None and mv != map_var:
+                    valid = False
+                    break
+                if mp in ("IsEmbedding", "IsClosedEmbedding", "IsOpenEmbedding", "IsDenseEmbedding", "IsDenseInducing"):
+                    rel_kind = mp
+                    if kind == "(":
+                        if mp == "IsDenseInducing":
+                            explicit_args.append("⟨hf.toIsInducing, hdense⟩")
+                        elif mp == "IsDenseEmbedding":
+                            explicit_args.append("⟨hf, hdense⟩")
+                        else:
+                            explicit_args.append("hf")
+                elif mp == "IsQuotientMap":
+                    has_quot = True
+                    if kind == "(":
+                        explicit_args.append("hq")
+                elif mp == "Continuous":
+                    has_cont = True
+                    if kind == "(":
+                        explicit_args.append("hf")
+                elif mp == "Surjective":
+                    has_surj = True
+                    if kind == "(":
+                        explicit_args.append("hsurj")
+                elif mp == "IsOpenMap":
+                    has_open_map = True
+                    if kind == "(":
+                        explicit_args.append("hopen")
+                elif mp == "IsClosedMap":
+                    has_closed_map = True
+                    if kind == "(":
+                        explicit_args.append("hclosed")
+                continue
+            # Property binder `[P V]` or `(h : P V)`
+            m_p = re.match(r"^(?:[A-Za-z0-9_]+\s*:\s*)?([A-Za-z0-9_.]+)\s+([A-Za-z0-9_]+)$", grp)
+            if m_p and m_p.group(1) in prop_by_head:
+                pid = prop_by_head[m_p.group(1)]
+                vname = m_p.group(2)
+                prop_binders.append((kind, pid, vname))
+                if kind == "(":
+                    explicit_args.append(f"__PROP_{len(prop_binders) - 1}__")
+                continue
+            # Any unrecognized binder (e.g. extra non-property hypothesis) rejects the theorem cleanly.
+            valid = False
+            break
+
+        if not valid or not prop_binders:
+            continue
+
+        # Determine relation direction and qualifiers.
+        if rel_kind in ("IsEmbedding", "IsClosedEmbedding", "IsOpenEmbedding", "IsDenseEmbedding", "IsDenseInducing"):
+            relation = "embeds"
+            eq = {
+                "closed": rel_kind == "IsClosedEmbedding",
+                "open": rel_kind == "IsOpenEmbedding",
+                "dense": rel_kind in ("IsDenseEmbedding", "IsDenseInducing"),
+            }
+            mq: dict[str, bool] = {}
+            # Embeddings transfer properties from target (`Y`) to source (`X`).
+            if src_var is not None and concl_var != src_var:
+                continue
+            premise_candidates = [i for i, (_, _, vn) in enumerate(prop_binders) if vn != concl_var]
+            if not premise_candidates:
+                continue
+            # Prefer matching property name if present, else first premise on target.
+            prem_idx = next(
+                (i for i in premise_candidates if prop_binders[i][1] == concl_prop),
+                premise_candidates[0],
+            )
+            premise_prop = prop_binders[prem_idx][1]
+            guards = []
+            for i, (_, pid, vn) in enumerate(prop_binders):
+                if i == prem_idx:
+                    continue
+                role = "source" if vn == concl_var else "target"
+                guards.append([role, pid, True])
+        elif has_quot or (has_cont and has_surj):
+            relation = "surjects"
+            eq = {"closed": False, "open": False, "dense": False}
+            mq = {
+                "open": has_open_map,
+                "closed": has_closed_map,
+                "quotient": has_quot or has_open_map or has_closed_map,
+                "perfect": False,
+            }
+            # Surjections transfer properties from source (`X`) to target (`Y`).
+            if tgt_var is not None and concl_var != tgt_var:
+                continue
+            premise_candidates = [i for i, (_, _, vn) in enumerate(prop_binders) if vn != concl_var]
+            if not premise_candidates:
+                continue
+            prem_idx = next(
+                (i for i in premise_candidates if prop_binders[i][1] == concl_prop),
+                premise_candidates[0],
+            )
+            premise_prop = prop_binders[prem_idx][1]
+            guards = []
+            for i, (_, pid, vn) in enumerate(prop_binders):
+                if i == prem_idx:
+                    continue
+                role = "target" if vn == concl_var else "source"
+                guards.append([role, pid, True])
+        else:
+            continue
+
+        # Only accept guarded transfers whose guard binders are typeclasses (so `let := hg` supplies them).
+        guard_explicit = any(
+            prop_binders[i][0] == "(" for i in range(len(prop_binders)) if i != prem_idx
+        )
+        if guard_explicit:
+            continue
+
+        final_args = [
+            "hp" if a == f"__PROP_{prem_idx}__" else a
+            for a in explicit_args
+        ]
+        lean_term = " ".join([decl, *final_args])
+        entry: dict[str, Any] = {
+            "id": tid,
+            "relation": relation,
+            "embed_quals": eq,
+            "map_quals": mq,
+            "premise_prop": premise_prop,
+            "conclusion_prop": concl_prop,
+            "guards": guards,
+            "lean_term": lean_term,
+            "lean_module": mod,
+        }
+        k = sig_key(entry)
+        if k not in seen:
+            seen.add(k)
+            out.append(entry)
+
+    return out
+
+
+def _discover_operator_relations(
+    content: Content,
+    decl_to_mods: dict[str, set[str]],
+) -> list[dict[str, Any]]:
+    """Built-in + auto-discovered structural embeddings and projections for registered operators."""
+    out: list[dict[str, Any]] = []
+    seen: set[tuple[str, str, int]] = set()
+
+    def add(entry: dict[str, Any]) -> None:
+        key = (entry["operator"], entry["relation"], entry["arg_index"])
+        if key in seen:
+            return
+        if entry["operator"] not in content.operators:
+            return
+        seen.add(key)
+        out.append(entry)
+
+    # Built-in Mathlib / core structural relations on standard operators:
+    add({
+        "id": "sum-inl-clopen-embedding",
+        "operator": "sum",
+        "relation": "embeds",
+        "arg_index": 0,
+        "embed_quals": {"closed": True, "open": True, "dense": False},
+        "map_quals": {},
+        "lean_embed_expr": "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inl",
+        "lean_closed_proof": "⟨Sum.inl, Topology.IsClosedEmbedding.inl⟩",
+        "lean_open_proof": "⟨Sum.inl, Topology.IsOpenEmbedding.inl⟩",
+        "lean_clopen_proof": "⟨Sum.inl, Topology.IsClosedEmbedding.inl, Topology.IsOpenEmbedding.inl⟩",
+        "lean_bare_proof": "⟨Sum.inl, Topology.IsOpenEmbedding.inl.isEmbedding⟩",
+        "lean_module": "",
+        "desc": "clopen summand embedding (left)",
+    })
+    add({
+        "id": "sum-inr-clopen-embedding",
+        "operator": "sum",
+        "relation": "embeds",
+        "arg_index": 1,
+        "embed_quals": {"closed": True, "open": True, "dense": False},
+        "map_quals": {},
+        "lean_embed_expr": "Topology.IsOpenEmbedding.isEmbedding isOpenEmbedding_inr",
+        "lean_closed_proof": "⟨Sum.inr, Topology.IsClosedEmbedding.inr⟩",
+        "lean_open_proof": "⟨Sum.inr, Topology.IsOpenEmbedding.inr⟩",
+        "lean_clopen_proof": "⟨Sum.inr, Topology.IsClosedEmbedding.inr, Topology.IsOpenEmbedding.inr⟩",
+        "lean_bare_proof": "⟨Sum.inr, Topology.IsOpenEmbedding.inr.isEmbedding⟩",
+        "lean_module": "",
+        "desc": "clopen summand embedding (right)",
+    })
+    add({
+        "id": "one-point-compactification-open-embedding",
+        "operator": "one-point-compactification",
+        "relation": "embeds",
+        "arg_index": 0,
+        "embed_quals": {"closed": False, "open": True, "dense": False},
+        "map_quals": {},
+        "lean_embed_expr": "OnePoint.isOpenEmbedding_coe",
+        "lean_open_proof": "⟨OnePoint.some, OnePoint.isOpenEmbedding_coe⟩",
+        "lean_bare_proof": "⟨OnePoint.some, OnePoint.isOpenEmbedding_coe.isEmbedding⟩",
+        "lean_module": "",
+        "desc": "open embedding into its one-point compactification",
+    })
+    add({
+        "id": "countable-power-diagonal-embedding",
+        "operator": "countable-power",
+        "relation": "embeds",
+        "arg_index": 0,
+        "embed_quals": {"closed": False, "open": False, "dense": False},
+        "map_quals": {},
+        "lean_embed_expr": "TopologyByExample.isEmbedding_const_pi_nat",
+        "lean_bare_proof": "⟨fun x _ ↦ x, TopologyByExample.isEmbedding_const_pi_nat⟩",
+        "lean_module": "TopologyByExample.Operators.ConsolidatedPart01",
+        "desc": "diagonal embedding into its countable power",
+    })
+    add({
+        "id": "countable-power-projection",
+        "operator": "countable-power",
+        "relation": "surjects",
+        "arg_index": 0,
+        "embed_quals": {"closed": False, "open": False, "dense": False},
+        "map_quals": {"open": True, "closed": False, "quotient": True, "perfect": False},
+        "lean_embed_expr": "continuous_apply 0",
+        "lean_open_proof": "⟨fun f ↦ f 0, continuous_apply 0, isOpenMap_eval 0, fun a ↦ ⟨fun _ ↦ a, rfl⟩⟩",
+        "lean_bare_proof": "⟨fun f ↦ f 0, continuous_apply 0, fun a ↦ ⟨fun _ ↦ a, rfl⟩⟩",
+        "lean_module": "",
+        "desc": "open coordinate projection from its countable power",
+    })
+    add({
+        "id": "alexandroff-duplicate-closed-embedding",
+        "operator": "alexandroff-duplicate",
+        "relation": "embeds",
+        "arg_index": 0,
+        "embed_quals": {"closed": True, "open": False, "dense": False},
+        "map_quals": {},
+        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.isClosedEmbedding_base",
+        "lean_closed_proof": "TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding",
+        "lean_bare_proof": "let ⟨f, hf⟩ := TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding; ⟨f, hf.isEmbedding⟩",
+        "lean_module": "TopologyByExample.Spaces.General.Bundle01",
+        "desc": "closed embedding into its Alexandroff duplicate",
+    })
+    add({
+        "id": "alexandroff-duplicate-projection",
+        "operator": "alexandroff-duplicate",
+        "relation": "surjects",
+        "arg_index": 0,
+        "embed_quals": {"closed": False, "open": False, "dense": False},
+        "map_quals": {"open": False, "closed": False, "quotient": False, "perfect": False},
+        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.continuous_proj",
+        "lean_bare_proof": "⟨TopologyByExample.AlexandroffDuplicate.proj, TopologyByExample.AlexandroffDuplicate.continuous_proj, TopologyByExample.AlexandroffDuplicate.surjective_proj⟩",
+        "lean_module": "TopologyByExample.Spaces.General.Bundle01",
+        "desc": "continuous projection from its Alexandroff duplicate",
+    })
+    add({
+        "id": "uniform-cone-closed-embedding",
+        "operator": "uniform-cone",
+        "relation": "embeds",
+        "arg_index": 0,
+        "embed_quals": {"closed": True, "open": False, "dense": False},
+        "map_quals": {},
+        "lean_embed_expr": "TopologyByExample.UniformCone.isClosedEmbedding_base",
+        "lean_closed_proof": "⟨TopologyByExample.UniformCone.base, TopologyByExample.UniformCone.isClosedEmbedding_base⟩",
+        "lean_bare_proof": "⟨TopologyByExample.UniformCone.base, TopologyByExample.UniformCone.isClosedEmbedding_base.isEmbedding⟩",
+        "lean_module": "TopologyByExample.Theorems.MetricAndDimension.Bundle01",
+        "desc": "closed embedding into its uniform cone",
+    })
+
+    # Auto-discover unconditional unary operator embeddings from `content/theorems/` (`kind: general`).
+    op_by_head: dict[str, tuple[str, str]] = {}
+    for oid, op in content.operators.items():
+        if op.arity == 1 and op.lean and not op.stub:
+            m = re.match(r"^([A-Za-z0-9_.]+)\s+\{arg1\}$", op.lean.strip())
+            if m:
+                full_h = m.group(1)
+                op_by_head[full_h] = (oid, full_h)
+                op_by_head[full_h.split(".")[-1]] = (oid, full_h)
+
+    for tid, th in sorted(content.theorems.items()):
+        if th.kind != "general" or th.status != "lean" or not th.lean or th.axioms:
+            continue
+        decl = th.lean.strip()
+        mods = decl_to_mods.get(decl, set())
+        if not mods:
+            continue
+        mod = sorted(mods)[0]
+        sig = _extract_exact_decl_sig(mod, decl)
+        if not sig:
+            continue
+        split = _split_top_level_colon(sig)
+        if split is None:
+            continue
+        params_str, ret = split
+        binders = _parse_binders(params_str)
+        if binders is None:
+            continue
+        # Only unconditional theorems (only Type and TopologicalSpace binders).
+        if any(
+            not re.match(r"^[A-Za-z0-9_ ]+\s*:\s*Type(?:\s*[*u0-9{}]+)?$", grp)
+            and not re.match(r"^(?:[A-Za-z0-9_]+\s*:\s*)?TopologicalSpace\s+[A-Za-z0-9_]+$", grp)
+            for _, grp in binders
+        ):
+            continue
+        m_emb = re.match(r"^(?:Topology\.)?(Is(?:Closed|Open)?Embedding)\s+(.+)$", ret)
+        if not m_emb:
+            continue
+        emb_kind, fn_expr = m_emb.group(1), m_emb.group(2).strip()
+        # Match target unary operator either from `→ OpHead X` inside fn_expr or from the decl's namespace prefix.
+        matched_op: str | None = None
+        for head, (oid, _) in op_by_head.items():
+            if re.search(rf"→\s*{re.escape(head)}\s+[A-Za-z0-9_]+", fn_expr):
+                matched_op = oid
+                break
+        if matched_op is None:
+            decl_ns = ".".join(decl.split(".")[:-1])
+            for head, (oid, full_h) in op_by_head.items():
+                if decl_ns == full_h or decl_ns.endswith("." + head):
+                    matched_op = oid
+                    break
+        if matched_op is None:
+            continue
+        eq = {
+            "closed": emb_kind == "IsClosedEmbedding",
+            "open": emb_kind == "IsOpenEmbedding",
+            "dense": False,
+        }
+        kind_word = "closed" if eq["closed"] else ("open" if eq["open"] else "")
+        add({
+            "id": tid,
+            "operator": matched_op,
+            "relation": "embeds",
+            "arg_index": 0,
+            "embed_quals": eq,
+            "map_quals": {},
+            "lean_embed_expr": decl,
+            "lean_closed_proof": f"⟨_, {decl}⟩" if eq["closed"] else None,
+            "lean_open_proof": f"⟨_, {decl}⟩" if eq["open"] else None,
+            "lean_bare_proof": f"⟨_, ({decl}).isEmbedding⟩" if (eq["closed"] or eq["open"]) else f"⟨_, {decl}⟩",
+            "lean_module": mod,
+            "desc": f"{kind_word} embedding into its {content.operators[matched_op].name.lower()}".strip(),
+        })
+
+    return out
 
 
 def compile_kb(
@@ -649,7 +1196,7 @@ def compile_kb(
     if content is None:
         content = load_content(CONTENT_DIR)
 
-    _mods_for = _make_mod_resolver()
+    _mods_for, decl_to_mods = _make_mod_resolver()
     allowed_statuses = {"lean"} if lean_only else {"lean", "proved", "claimed"}
 
     properties = [
@@ -1080,6 +1627,46 @@ def compile_kb(
         for tr in RELATIONAL_TRANSFERS
         if tr["premise_prop"] in content.properties and tr["conclusion_prop"] in content.properties
     ]
+    rel_transfers = _merge_discovered_relational_transfers(content, rel_transfers, decl_to_mods)
+
+    operator_relations = _discover_operator_relations(content, decl_to_mods)
+
+    construction_cardinal_laws = []
+    for law in card_mod.CONSTRUCTION_LAWS:
+        if any(p not in content.properties for _, p, _ in law.guards):
+            continue
+        if law.operator != "power" and law.operator not in content.operators:
+            continue
+        construction_cardinal_laws.append({
+            "id": law.id,
+            "operator": law.operator,
+            "left": law.left,
+            "op": law.op,
+            "right": law.right,
+            "guards": [[role, prop, pos] for role, prop, pos in law.guards],
+            "exp_gt_zero": law.exp_gt_zero,
+            "desc": law.desc,
+            "lean_lines": list(law.lean_lines),
+            "lean_module": law.lean_module,
+        })
+
+    relational_cardinal_laws = []
+    for rlaw in card_mod.RELATIONAL_CARDINAL_LAWS:
+        if any(p not in content.properties for _, p, _ in rlaw.guards):
+            continue
+        relational_cardinal_laws.append({
+            "id": rlaw.id,
+            "relation": rlaw.relation,
+            "func": rlaw.func,
+            "direction": rlaw.direction,
+            "embed_quals": rlaw.embed_quals or {"closed": False, "open": False, "dense": False},
+            "map_quals": rlaw.map_quals or {},
+            "guards": [[role, prop, pos] for role, prop, pos in rlaw.guards],
+            "desc": rlaw.desc,
+            "lean": rlaw.lean,
+            "lean_module": rlaw.lean_module,
+        })
+
     concrete_rels = [
         cr
         for cr in CONCRETE_RELATIONS
@@ -1106,6 +1693,9 @@ def compile_kb(
         "characterisations": characterisations,
         "cardinal_bridges": cardinal_bridges,
         "cardinal_rules": cardinal_rules,
+        "construction_cardinal_laws": construction_cardinal_laws,
+        "relational_cardinal_laws": relational_cardinal_laws,
+        "operator_relations": operator_relations,
         "relational_transfers": rel_transfers,
         "concrete_relations": concrete_rels,
         "open_problems": open_problems,
