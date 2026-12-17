@@ -1,0 +1,72 @@
+id: TBE-J-00040
+slug: metrizable-consonant-not-completely-metrizable
+title: "A ZFC Metrizable Consonant Space That Is Not Completely Metrizable"
+short_title: "A ZFC metrizable consonant non-complete space"
+version: "1.0.0"
+date: "2026-12-17"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the Lean 4 construction and proof"
+open_problems:
+  - TBE-OP-0224
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0224.solution
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0224.not_completely_metrizable
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0224.compact_generator
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0224.nested_steps
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0224.preperfect_ladders
+abstract: >-
+  We construct in $\mathsf{ZFC}$ a metrizable consonant topological space that
+  is not completely metrizable, answering Problem 11 of Georgiou, Iliadis, and
+  Mynard (*Open Problems in Topology II*, 2007). Let $\omega_1$ carry the discrete
+  topology, let $P = \omega_1^{\mathbb{N}}$ be its countable power, and for each
+  nonzero countable limit ordinal $\alpha < \omega_1$ fix a cofinal sequence
+  $\ell_\alpha \in \omega_1^{\mathbb{N}}$ strictly below $\alpha$. We show that
+  the subspace $Y = P \setminus \{\ell_\alpha : \alpha < \omega_1\text{ limit}\}$
+  is metrizable, consonant, and not completely metrizable. If $Y$ were
+  completely metrizable, it would be a $G_\delta$ subset of $P$, forcing a
+  stationary set of deleted ladders to lie outside some open set containing $Y$;
+  Fodor's pressing-down lemma then produces a nonempty perfect subset of $P$
+  contained in the set of deleted ladders, contradicting the fact that every
+  compact set of ladders is countable. To prove consonance, given any Scott-open
+  family $\mathcal{H}$ of open subsets of $Y$ and any $U \in \mathcal{H}$, we
+  organize clopen refinements with finitely many values on initial coordinates
+  into a tree indexed by finite histories of avoided ladders, close the
+  resulting coordinate bounds under a club of countable limit ordinals, and
+  extract a decreasing sequence of clopen sets whose intersection is a compact
+  subset of $U$ generating $\mathcal{H}$ at $U$.
+novelty_note: >-
+  This settles Problem 11 of D. N. Georgiou, S. D. Iliadis, and F. Mynard,
+  *Function Space Topologies*, in *Open Problems in Topology II* (E. Pearl, ed.,
+  Elsevier, 2007, Ch. 3, p. 19; TBE-OP-0224) in $\mathsf{ZFC}$. Consonance was
+  introduced by Dolecki, Greco, and Lechicki (1995), who showed that every
+  Čech-complete space is consonant. Nogura and Shakhmatov (1996) asked whether
+  every consonant metrizable space is completely metrizable; Costantini and
+  Watson (1998) proved that various non-complete metrizable spaces (including
+  $\mathbb{Q}$) are dissonant, and Bouziad (1999) proved that the statement
+  "every analytic metrizable consonant space is completely metrizable" is
+  independent of $\mathsf{ZFC}$ (while co-analytic separable metrizable
+  consonant spaces are always Polish). The present construction adapts an
+  example of Jean Saint Raymond described by Bouziad, Holá, and Zsilinszky
+  (2001, before Theorem 4.9) in their study of hereditary Baireness of the
+  Vietoris hyperspace, working here in the full countable power
+  $\omega_1^{\mathbb{N}}$ and establishing consonance directly by a club-closure
+  refinement argument. Literature searches through 2026 checked Dolecki, Greco,
+  and Lechicki (1995), Nogura and Shakhmatov (1996), Costantini and Watson
+  (1998), Bouziad (1999), Bouziad, Holá, and Zsilinszky (2001), and Georgiou,
+  Iliadis, and Mynard (2007), and located no prior published $\mathsf{ZFC}$
+  resolution of Problem 11; no priority claim is made beyond the checked
+  references.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-17"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00040-v1.0.0.pdf"
