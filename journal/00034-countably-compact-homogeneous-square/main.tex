@@ -7,16 +7,16 @@
 \newcommand{\id}{\mathrm{id}}
 
 \title[Countably Compact Homogeneous Non-Pseudocompact Square]{A \texorpdfstring{$\ZFC$}{ZFC} Countably Compact Homogeneous Space Whose Square Is Not Pseudocompact}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that every countably compact Tychonoff space $Y$ is a continuous retract of a countably compact homogeneous Tychonoff space $X$. Given a nonempty countably compact Hausdorff space $Y$, we construct by transfinite recursion along $\omega_1$ a labelling $f : G \to Y$ of a free group $G$ whose translation orbit $X = \{x \mapsto f(gx) : g \in G\} \subseteq Y^G$ is homogeneous under left shifts and contains $Y$ as a continuous retract via evaluation at the identity. The recursion maintains a pairwise finite-avoidance condition across columns of $f$, allowing countable compactness of $Y$ to supply a simultaneous free-ultrafilter limit for every sequence of rows; each requested limit is realised by a new generator at a higher countable ordinal stage. Applying this retract theorem to Nov\'ak's countably compact Tychonoff space whose square is not pseudocompact yields in $\ZFC$ a countably compact (hence pseudocompact) homogeneous Tychonoff space whose square fails to be pseudocompact. This answers affirmatively Questions~1B.3, 1B.4(b), and~1B.6 of W.\ W.\ Comfort in \emph{Open Problems in Topology} (1990).
 \end{abstract}
-\JournalMasthead{TBE-J-00034}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00034}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0781}, \TbeOpNum{0897}, and \TbeOpNum{3985}. Article page: \url{https://topologybyexample.com/journal/00034/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0781}, \TbeOpNum{0897}, and \TbeOpNum{3985}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00034/}. CC BY 4.0.}
 
 \section{Introduction}
 

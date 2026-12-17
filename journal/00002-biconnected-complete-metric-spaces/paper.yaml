@@ -2,14 +2,14 @@ id: TBE-J-00002
 slug: biconnected-complete-metric-spaces
 title: "Complete Metric and Polish Biconnected Spaces Without a Dispersion Point"
 short_title: "Complete metric and Polish biconnected spaces"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Continua & Dimension Theory"
 models:
   - "Gemini 4 Neon"
   - "Claude Opus"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proofs by Claude Opus and GPT-6.3 Astra, directed by David R. MacIver and Vinicius de Oliveira Rodrigues"
+byline: "Written by Gemini 4 Neon, based on original proofs by Claude Opus and GPT-6.3 Astra"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -63,6 +63,10 @@ novelty_note: >-
   existence question and the $\mathsf{CH}$ Polish question remain open. No
   priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00002-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

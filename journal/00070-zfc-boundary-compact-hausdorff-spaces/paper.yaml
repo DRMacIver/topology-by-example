@@ -2,14 +2,14 @@ id: TBE-J-00070
 slug: zfc-boundary-compact-hausdorff-spaces
 title: "The ZFC Boundary of Compact Hausdorff Spaces: Conditional Realisations and Surviving Open Problems"
 short_title: "The ZFC boundary of compact Hausdorff spaces"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Compact Hausdorff Spaces"
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
   - "Claude"
-byline: "Gemini 4 Neon, original proofs by GPT-6 and Claude, directed by David R. MacIver and Lucas Wiman"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -93,6 +93,10 @@ novelty_note: >-
   completely normal Efimov compacta (TBE-OP-5795 and TBE-OP-5796) remain open.
   No priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00070-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

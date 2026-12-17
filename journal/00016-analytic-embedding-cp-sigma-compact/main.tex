@@ -6,16 +6,16 @@
 \newcommand{\high}{\mathrm{high}}
 
 \title[$\sigma$-Compactness When $\Cp{X}$ Embeds into an Analytic Space]{$\sigma$-Compactness of $X$ When $\Cp{X}$ Embeds into an Analytic Space}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra and Claude Opus 5.5}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that if $X$ is a Tychonoff space whose pointwise function space $\Cp{X}$ embeds topologically into an analytic Tychonoff space (a continuous image of the Baire space $\Baire$), then $X$ is $\sigma$-compact. This answers in the affirmative Open Problem~4.1.1 of Tkachuk's \emph{A $C_p$-Theory Problem Book}, Vol.~2 (2014), attributed to Arhangel'skii and Calbrix, and simultaneously yields negative answers to Open Problems~4.1.2 and~4.1.3: neither $\Cp{\Baire}$ nor the iterated function space $\Cp{\Cp{\Baire}}$ embeds into any analytic Tychonoff space. Without assuming that $\Cp{X}$ is itself analytic or that evaluation functionals extend to the ambient space, we combine continuous host tests, a countable family of cutoffs on $X$, and a simultaneous oscillation lemma to construct a monotone family of pointwise bounds $B : \Baire \to \N^X$ cofinal for all continuous real-valued functions on $X$. Such a family forces every continuous image of $X$ in a second-countable metrizable space to be $\sigma$-compact via a $G_\delta$ criterion for cofinal monotone families of closed sets, after which a countable diagonal argument over a tree of compact subsets of $\R^{\N}$ lifts $\sigma$-compactness back to $X$.
 \end{abstract}
-\JournalMasthead{TBE-J-00016}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00016}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster. Settles \TbeOp{0306}, \TbeOpNum{0158}, and \TbeOpNum{1097}. Article page: \url{https://topologybyexample.com/journal/00016/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster. Settles \TbeOp{0306}, \TbeOpNum{0158}, and \TbeOpNum{1097}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00016/}. CC BY 4.0.}
 
 \section{Introduction}
 

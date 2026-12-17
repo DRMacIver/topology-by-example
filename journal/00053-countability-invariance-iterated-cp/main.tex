@@ -10,16 +10,16 @@
 \newcommand{\ultra}{\mathfrak{p}}
 
 \title[Countability and Cardinality from $\Cp{\Cp{X}}$]{Countability and Infinite Cardinality Are Preserved by Homeomorphisms of \texorpdfstring{$\Cp{\Cp{X}}$}{Cp(Cp(X))}}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5)}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that if $X$ and $Y$ are Tychonoff spaces whose iterated pointwise function spaces $\Cp{\Cp{X}}$ and $\Cp{\Cp{Y}}$ are homeomorphic, then $\card{X} \le \max(\card{Y}, \aleph_0)$ and $X$ is finite if and only if $Y$ is finite. Consequently, a homeomorphism between $\Cp{\Cp{X}}$ and $\Cp{\Cp{Y}}$ preserves countability and preserves every infinite cardinality $\kappa \ge \aleph_0$. The argument stratifies a homeomorphism $e : \Cp{B} \to \Cp{A}$ by the least cardinality of a finite coordinate witness at tolerance $1/(m+1)$, following the finite-coordinate method of Okunev and Krupski. Each stratum of $A = \Cp{X}$ inherits the character bound $\chi(\Cp{Y}) \le \max(\card{Y}, \aleph_0)$, and the Baire category theorem in the uniform metric space $\Cb{X}$ of bounded continuous functions forces one stratum to detect every single-coordinate perturbation of $X$, yielding $\card{X} \le \max(\card{Y}, \aleph_0)$. To distinguish finite from infinite spaces, the same finite-witness framework yields an ultrafilter proof that $\sigma$-compactness transfers between $\Cp{X}$ and $\Cp{Y}$, combined with a Baire-category proof of Velichko's theorem that $\Cp{Y}$ is $\sigma$-compact only when $Y$ is finite. This answers affirmatively Open Problem~4.6.7 (countability case) of Tkachuk~(2011) and Open Problem~4.5.11 (infinite cardinality case) of Tkachuk~(2016), both attributed to Arhangel'skii.
 \end{abstract}
-\JournalMasthead{TBE-J-00053}{1.1.0}{2026-12-17}
+\JournalMasthead{TBE-J-00053}{1.1.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0843} and \TbeOp{1475}. Article page: \url{https://topologybyexample.com/journal/00053/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0843} and \TbeOp{1475}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00053/}. CC BY 4.0.}
 
 \section{Introduction}
 

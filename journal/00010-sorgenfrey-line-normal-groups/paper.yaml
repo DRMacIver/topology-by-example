@@ -2,14 +2,14 @@ id: TBE-J-00010
 slug: sorgenfrey-line-normal-groups
 title: "No Closed Embedding of the Sorgenfrey Line into a Normal Topological Group"
 short_title: "No closed Sorgenfrey line in a normal group"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Topological Groups"
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
   - "GPT-6.2 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6 (using the one-sided ultrafilter lemma by GPT-6.2 Astra), contributed by Evgenii Pavlov and Lucas Wiman"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6 (using the one-sided ultrafilter lemma by GPT-6.2 Astra)"
 contributors:
   - name: "Evgenii Pavlov"
     github: "ep599"
@@ -65,6 +65,10 @@ novelty_note: >-
   searches through 2026 located no prior published resolution of Open Problems
   1.9.1–1.9.3; as always, no priority claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00010-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

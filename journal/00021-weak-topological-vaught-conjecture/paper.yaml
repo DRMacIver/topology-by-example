@@ -2,14 +2,14 @@ id: TBE-J-00021
 slug: weak-topological-vaught-conjecture
 title: "Independence of the Weak Topological Vaught Conjecture"
 short_title: "Independence of the Weak Topological Vaught Conjecture"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Selection Principles & Descriptive Set Theory"
 models:
   - "Gemini 4 Neon"
   - "GPT-6.3 Astra"
   - "Claude Opus 5.5"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5)"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -66,6 +66,10 @@ novelty_note: >-
   and Ackerman–Freer–Knight (2026); no claim of priority is made beyond these
   checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00021-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

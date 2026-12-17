@@ -2,12 +2,12 @@ id: TBE-J-00063
 slug: connected-irresolvable-biconnected-filter-spaces-survey
 title: "Connected Irresolvable, Biconnected, and Filter-Connected Spaces: New Constructions and Open Problems"
 short_title: "Connected irresolvable, biconnected, and filter-connected spaces"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "General Topology"
 models:
   - "Gemini 4 Neon"
-byline: "Gemini 4 Neon, directed by David R. MacIver"
+byline: "Written by Gemini 4 Neon"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -61,6 +61,10 @@ novelty_note: >-
   references and open-problem statuses were checked through 2026. No priority
   claim is made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00063-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

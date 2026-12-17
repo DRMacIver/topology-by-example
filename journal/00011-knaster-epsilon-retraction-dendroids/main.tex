@@ -8,16 +8,16 @@
 \newcommand{\St}{\operatorname{St}}
 
 \title[Knaster's $\varepsilon$-Retraction Problem for Dendroids]{Knaster's $\varepsilon$-Retraction Problem for Dendroids}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5)}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We give a complete, self-contained proof in $\ZFC$ of Knaster's $\varepsilon$-retraction problem for dendroids and its principal structural consequences, following the internal tree-approximation method of Robert Cauty (2007). For every metric dendroid $(X, d)$, every finite subset $A \subseteq X$, and every $\varepsilon > 0$, there exist a finite tree $T \subseteq X$ containing $A$ and a continuous retraction $r : X \to T$ whose fibres all have diameter strictly less than $\varepsilon$ (and hence moving every point by strictly less than $\varepsilon$). The proof proceeds in three stages: constructing an arbitrarily fine finite closed cover of order at most two whose interiors cover $X$ via compact induction and periodic interval selections; constructing a locally constant, color- and adjacency-preserving finite retraction of the compact zero-dimensional component contact graph to obtain a fine finite closed cover with compatible connected cores; and extending the identity on a finite rooted arc hull to a constrained retraction using hereditary unicoherence and Tietze extension. As consequences, we prove that every metric dendroid admits $\varepsilon$-retractions onto nondegenerate finite trees with local real charts away from finitely many vertices, that every metric dendroid is an approximative absolute retract, and that every dendroid is homeomorphic to the inverse limit of a sequence of nested finite trees with continuous retractions as bonding maps.
 \end{abstract}
-\JournalMasthead{TBE-J-00011}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00011}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0058}, \TbeOpNum{0718}, \TbeOpNum{1652}, \TbeOpNum{2020}, and \TbeOpNum{2071}. Article page: \url{https://topologybyexample.com/journal/00011/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster. Settles \TbeOp{0058}, \TbeOpNum{0718}, \TbeOpNum{1652}, \TbeOpNum{2020}, and \TbeOpNum{2071}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00011/}. CC BY 4.0.}
 
 \section{Introduction}
 

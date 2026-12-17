@@ -78,10 +78,15 @@ class JournalPaper:
     def display_byline(self) -> str:
         if self.byline:
             return self.byline
-        parts = [", ".join(self.models)]
-        for c in self.contributors:
-            parts.append(f"{c.role.rstrip('.')}: {c.name}")
-        return "; ".join(p for p in parts if p)
+        return ", ".join(self.models) if self.models else "Topology by Example AI"
+
+    @property
+    def contributor_note(self) -> str:
+        if not self.contributors:
+            return ""
+        parts = [f"{c.role.rstrip('.')}: {c.name}" for c in self.contributors]
+        return "; ".join(parts) + " (not involved in authoring this paper)."
+
     @property
     def bib_href(self) -> str:
         return f"journal/{self.number}/{self.id}.bib"
@@ -109,13 +114,10 @@ class JournalPaper:
         ver = version or self.version
         dt = date or self.date
         url = f"{site_url.rstrip('/')}/journal/{self.number}/"
-        contrib = ""
-        if self.contributors:
-            parts = [f"{c.role.rstrip('.')}: {c.name}" for c in self.contributors]
-            contrib = " " + "; ".join(parts) + "."
+        contrib = f" {self.contributor_note}" if self.contributor_note else ""
         return (
             f"{self._models_plain()}, \"{self.title}\", Topology by Example, "
-            f"Article {self.id}, v{ver} ({dt}). Lean 4 verified.{contrib} {url}"
+            f"Article {self.id}, v{ver} ({dt}). AI-authored; Lean 4 verified.{contrib} {url}"
         )
 
     def bibtex(
@@ -129,13 +131,11 @@ class JournalPaper:
         dt = date or self.date
         year = dt[:4]
         author_parts = [f"{{{m}}}" for m in self.models] if self.models else ["{Topology by Example AI}"]
-        for c in self.contributors:
-            author_parts.append(f"{{{c.name} ({c.bib_role})}}")
         author_str = " and ".join(author_parts)
         contrib_note = ""
         if self.contributors:
             parts = [f"{c.role.rstrip('.')}: {c.name}" for c in self.contributors]
-            contrib_note = f"; {'; '.join(parts)}"
+            contrib_note = f"; {'; '.join(parts)} (not involved in authoring the paper)"
         url = f"{site_url.rstrip('/')}/journal/{self.number}/"
         return (
             f"@article{{{self.bibtex_key},\n"
@@ -144,7 +144,7 @@ class JournalPaper:
             f"  journal = {{Topology by Example}},\n"
             f"  year    = {{{year}}},\n"
             f"  number  = {{{self.id}}},\n"
-            f"  note    = {{Version {ver} ({dt}); Lean 4 verified{contrib_note}}},\n"
+            f"  note    = {{Version {ver} ({dt}); AI-authored; Lean 4 verified{contrib_note}}},\n"
             f"  url     = {{{url}}}\n"
             f"}}\n"
         )

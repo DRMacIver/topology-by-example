@@ -2,16 +2,16 @@
 \input{preamble.tex}
 
 \title[First-Countable Spaces and Convergence Groups]{First-Countable Spaces Not Embeddable in Sequential or Fr\'echet--Urysohn Topological Groups}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proofs by GPT-6.3 Astra, Claude Fable 5.2, and Claude Opus 5.5, contributed by Deklan Webster}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6.3 Astra, Claude Fable 5.2, and Claude Opus 5.5}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We establish two $\ZFC$ obstructions to embedding first-countable spaces into topological groups with sequential convergence properties. First, we construct the deleted rational Bernstein--Niemytzki corkscrew---obtained by gluing integer-indexed copies of the rational upper half-plane of the Niemytzki plane alternately along a Bernstein set of the real line and its complement, adjoining two ideal endpoints, and deleting the lower endpoint---and prove that it is a first-countable, separable, regular $T_1$ space that is not completely regular. Since every topological group is completely regular and complete regularity is hereditary, this space embeds into no topological group, and in particular into no sequential Hausdorff topological group; this answers in the affirmative the regular first-countable variant of Question~20(c) of Hru\v{s}\'ak and Shibakov (2023) as stated. Second, once complete regularity is imposed, we prove that for every infinite maximal almost-disjoint family $\mathcal{A}$ on $\N$, the Mr\'owka--Isbell space $\Psi(\mathcal{A})$---which is first-countable, locally compact, and zero-dimensional, hence Tychonoff---does not embed into any Hausdorff Fr\'echet--Urysohn topological group. The argument adapts Nyikos's diagonal technique for the $\alpha_4$ property in Fr\'echet--Urysohn groups to contradict the closed discreteness of the attached points of $\Psi(\mathcal{A})$, answering in the negative the general (non-compact) case of Open Problem~4.7.1 of Arhangel'skii and Tkachenko (2008).
 \end{abstract}
-\JournalMasthead{TBE-J-00042}{1.0.1}{2026-12-17}
+\JournalMasthead{TBE-J-00042}{1.0.2}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation for \TbeOp{0891} by GPT-6.3 Astra and Claude Opus 5.5, and for \TbeOp{0857} by Claude Fable 5.2 and Claude Opus 5.5, both contributed by Deklan Webster. Article page: \url{https://topologybyexample.com/journal/00042/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation for \TbeOp{0891} by GPT-6.3 Astra and Claude Opus 5.5, and for \TbeOp{0857} by Claude Fable 5.2 and Claude Opus 5.5, both contributed by Deklan Webster. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00042/}. CC BY 4.0.}
 
 \section{Introduction}
 

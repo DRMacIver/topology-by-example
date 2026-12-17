@@ -4,16 +4,16 @@
 \newcommand{\Sorg}{\mathbb{S}}
 
 \title[No Closed Sorgenfrey Line in a Normal Group]{No Closed Embedding of the Sorgenfrey Line into a Normal Topological Group}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6 (using the one-sided ultrafilter lemma by GPT-6.2 Astra), contributed by Evgenii Pavlov and Lucas Wiman}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6 (using the one-sided ultrafilter lemma by GPT-6.2 Astra)}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that the Sorgenfrey line $\Sorg$ cannot be embedded as a closed subspace of any normal Hausdorff topological group $G$. Given a closed embedding $e : \Sorg \to G$ into an arbitrary topological group, a one-sided ultrafilter lemma shows that the anti-diagonal product map $f(t) = e(t)e(-t)$ on $[0,1]$ can converge only along principal ultrafilters. When $G$ is Hausdorff, this implies that $D = \{e(t)e(-t) : t \in [0,1]\}$ is a closed discrete subset of $G$ of cardinality $\cont$. On the other hand, $D$ lies inside the continuous image of the separable space $\Sorg \times \Sorg$ under $(x,y) \mapsto e(x)e(y)$, and hence in a closed separable subspace of $G$, contradicting Jones's lemma when $G$ is normal. Since $\Sorg$ is itself paracompact and perfectly normal, this settles in the negative three open problems of Arhangel'skii and Tkachenko (2008) on closed embeddings of normal and paracompact spaces into normal and paracompact topological groups.
 \end{abstract}
-\JournalMasthead{TBE-J-00010}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00010}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original normal-group proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov; one-sided ultrafilter lemma and Lindel\"of-group proof by GPT-6.2 Astra, contributed by Lucas Wiman. Settles \TbeOp{0230}, \TbeOpNum{0231}, and \TbeOpNum{0310}. Article page: \url{https://topologybyexample.com/journal/00010/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original normal-group proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov; one-sided ultrafilter lemma and Lindel\"of-group proof by GPT-6.2 Astra, contributed by Lucas Wiman. Settles \TbeOp{0230}, \TbeOpNum{0231}, and \TbeOpNum{0310}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00010/}. CC BY 4.0.}
 
 \section{Introduction}
 

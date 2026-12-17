@@ -6,16 +6,16 @@
 \newcommand{\zero}{\mathbf{0}}
 
 \title[Countable Compactness is Not $l$-Invariant]{Non-Invariance of Countable Compactness Under $l$-Equivalence}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize original proof by GPT-6, contributed by Evgenii Pavlov}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proof by GPT-6}}
 \date{17 December 2026}
 
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that countable compactness of Tychonoff spaces is not preserved by $l$-equivalence: there exist Tychonoff spaces $X$ and $Y$ whose spaces $\Cp{X}$ and $\Cp{Y}$ of continuous real-valued functions with the topology of pointwise convergence are linearly homeomorphic, such that $X$ is countably compact while $Y$ is not. Moreover, the same linear homeomorphism restricts to a linear homeomorphism between the subspaces $\Cpb{X}$ and $\Cpb{Y}$ of bounded continuous real-valued functions. The construction starts with a countably compact subspace $Z$ of $\beta(\N \times \N) \times \{0,1\}^{\Idl}$, where $\Idl$ is the ideal of subsets of $\{(n,j) : n \in \N,\; 0 \le j \le n\}$ of vanishing row density, and adjoins a countable discrete sum $L = \N \times \beta\N$ of copies of $\beta\N$ to obtain a non-countably-compact Tychonoff space $W \supset Z$. Extending functions on $Z$ to $W$ by averaging over $n+1$ sample points at level $n$ produces a pointwise-continuous linear extension operator $E : \Cp{Z} \to \Cp{W}$ of uniform norm $1$ for which continuous functions on $W$ vanishing on $Z$ correspond exactly to continuous functions on $L$ vanishing at infinity. Taking $X = Z \oplus L^+$ (with $L^+$ the one-point compactification of $L$) and $Y = W \oplus \{\star\}$ yields the required linear homeomorphisms, answering in the negative an open problem of Arhangel'skii (1988; Tkachuk 2016, Open Problem~4.4.1) and the bounded-function problem of Baars, van Mill, and Tkachuk (Tkachuk 2023, Problem~99).
 \end{abstract}
-\JournalMasthead{TBE-J-00018}{1.0.0}{2026-12-17}
+\JournalMasthead{TBE-J-00018}{1.0.1}{2026-12-17}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon; original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0159} and \TbeOp{1079}. Article page: \url{https://topologybyexample.com/journal/00018/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proof and Lean~4 formalisation by GPT-6, contributed by Evgenii Pavlov. Settles \TbeOp{0159} and \TbeOp{1079}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00018/}. CC BY 4.0.}
 
 \section{Introduction}
 

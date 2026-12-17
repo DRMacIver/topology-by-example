@@ -2,14 +2,14 @@ id: TBE-J-00035
 slug: monotonically-monolithic-compacta
 title: "Dense Metrizable Subspaces and Metrizability of CCC Monotonically Monolithic Compacta"
 short_title: "Dense metrizable subspaces in monotonically monolithic compacta"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Compacta & Homogeneity"
 models:
   - "Gemini 4 Neon"
   - "GPT-6.3 Astra"
   - "Claude Opus 5.5"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5), contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra (reviewed by Claude Opus 5.5)"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -69,6 +69,10 @@ novelty_note: >-
   resolution of Questions 4.8–4.10; as always, no priority claim is made beyond
   the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00035-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

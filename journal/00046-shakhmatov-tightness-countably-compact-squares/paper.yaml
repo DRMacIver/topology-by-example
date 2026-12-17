@@ -2,14 +2,14 @@ id: TBE-J-00046
 slug: shakhmatov-tightness-countably-compact-squares
 title: "Tightness Can Increase on Squaring an $\\omega$-Bounded Boolean Group"
 short_title: "Tightness of squares of countably compact groups"
-version: "1.1.0"
+version: "1.1.1"
 date: "2026-12-17"
 domain: "Topological Groups"
 models:
   - "Gemini 4 Neon"
   - "Claude Opus 5.5"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra and Claude Opus 5.5"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -78,6 +78,10 @@ novelty_note: >-
   implies $t(G \times G) = \aleph_0$ for a countably compact Hausdorff group)
   is not addressed by this construction.
 versions:
+  - version: "1.1.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00046-v1.1.1.pdf"
   - version: "1.1.0"
     date: "2026-12-17"
     summary: "Added Open questions section linking TBE-OP-11239, TBE-OP-11253, and TBE-OP-11254."

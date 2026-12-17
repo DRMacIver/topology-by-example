@@ -2,13 +2,13 @@ id: TBE-J-00041
 slug: juhasz-neutral-point-picking-game
 title: "A $\\mathsf{ZFC}$ Hausdorff Space with an Undetermined Open-Point Picking Game"
 short_title: "A ZFC Hausdorff space with an undetermined point-picking game"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "Selection Principles & Games"
 models:
   - "Gemini 4 Neon"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra, contributed by Evgenii Pavlov"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra"
 contributors:
   - name: "Evgenii Pavlov"
     github: "ep599"
@@ -69,6 +69,10 @@ novelty_note: >-
   in which $G_\omega^P(X)$ is undetermined; as always, no priority claim is
   made beyond the checked references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00041-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."

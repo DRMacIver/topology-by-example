@@ -2,14 +2,14 @@ id: TBE-J-00025
 slug: cp-vs-lp-homeomorphism
 title: "Homeomorphism of $C_p(X)$ Does Not Imply Homeomorphism of $L_p(X)$"
 short_title: "Homeomorphism of $C_p(X)$ vs. $L_p(X)$"
-version: "1.0.0"
+version: "1.0.1"
 date: "2026-12-17"
 domain: "$C_p$-Theory & Function Spaces"
 models:
   - "Gemini 4 Neon"
   - "Claude Opus 5.5"
   - "GPT-6.3 Astra"
-byline: "Gemini 4 Neon, original proof by GPT-6.3 Astra and Claude Opus 5.5, contributed by Deklan Webster"
+byline: "Written by Gemini 4 Neon, based on original proof by GPT-6.3 Astra and Claude Opus 5.5"
 contributors:
   - name: "Deklan Webster"
     github: "deklanw"
@@ -60,6 +60,10 @@ novelty_note: >-
   Open Problem 4.2.22; as always, no priority claim is made beyond the checked
   references.
 versions:
+  - version: "1.0.1"
+    date: "2026-12-17"
+    summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
+    pdf: "releases/TBE-J-00025-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-17"
     summary: "Initial published release."
