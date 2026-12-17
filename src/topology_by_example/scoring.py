@@ -1495,16 +1495,16 @@ def _short_date(iso_date: str) -> str:
         return iso_date
 
 
-def _nice_ticks(y_min: float, y_max: float, target_ticks: int = 5) -> tuple[float, float, list[float]]:
-    """Compute clean, round y-axis tick values (multiples of 1, 2, 5, 10, 20)."""
+def _nice_ticks(y_min: float, y_max: float, target_ticks: int = 6) -> tuple[float, float, list[float]]:
+    """Compute clean, round y-axis tick values (multiples of 0.5, 1, 2, 5, 10, 20, 25, 50, 100)."""
     span = max(1.0, y_max - y_min)
     raw_step = span / max(1, target_ticks)
-    for step in (0.5, 1.0, 2.0, 4.0, 5.0, 10.0, 15.0, 20.0, 25.0):
+    for step in (0.5, 1.0, 2.0, 4.0, 5.0, 10.0, 20.0, 25.0, 50.0, 100.0):
         if step >= raw_step:
             chosen = step
             break
     else:
-        chosen = math.ceil(raw_step / 10.0) * 10.0
+        chosen = math.ceil(raw_step / 50.0) * 50.0
     lo = max(0.0, math.floor(y_min / chosen) * chosen)
     hi = math.ceil(y_max / chosen) * chosen
     if hi <= lo:
@@ -1538,13 +1538,21 @@ def render_bounds_svg(
     pw = width - ml - mr
     ph = height - mt - mb
 
-    u_zfc_vals = [b.log2_u_zfc for _, _, b in points]
-    u_eff_vals = [b.log2_u_zfc_eff for _, _, b in points]
-    u_cons_vals = [b.log2_u_cons_eff for _, _, b in points]
+    # Backpropagate every subsequently added property as +1 bit of total
+    # uncertainty onto earlier snapshots so the entire timeline is plotted in
+    # the current property space: adding a property without theorems leaves the
+    # upper bound flat, while theorems and forcing results push it monotonically
+    # downward.
+    target_n_props = max(b.n_props for _, _, b in points)
+    pads = [max(0, target_n_props - b.n_props) for _, _, b in points]
+
+    u_zfc_vals = [b.log2_u_zfc + pad for (_, _, b), pad in zip(points, pads)]
+    u_eff_vals = [b.log2_u_zfc_eff + pad for (_, _, b), pad in zip(points, pads)]
+    u_cons_vals = [b.log2_u_cons_eff + pad for (_, _, b), pad in zip(points, pads)]
     l_zfc_vals = [b.log2_l_zfc for _, _, b in points]
 
     all_y = u_zfc_vals + u_eff_vals + u_cons_vals + l_zfc_vals
-    y_min, y_max, y_ticks = _nice_ticks(min(all_y), max(all_y), target_ticks=5)
+    y_min, y_max, y_ticks = _nice_ticks(min(all_y), max(all_y), target_ticks=6)
 
     n = len(points)
 
@@ -1671,19 +1679,34 @@ def render_bounds_svg(
         is_end = i == n - 1
         r_dot = 3.8 if is_end else 2.2
         esc_tip = html.escape(tip_lbl)
+        pad = pads[i]
+        if pad > 0:
+            u_tip = (
+                f"{esc_tip}: {u_eff_vals[i]:.2f}b in {target_n_props}p space "
+                f"({sb.log2_u_zfc_eff:.2f}b on {sb.n_props}p + {pad} untracked)"
+            )
+            uc_tip = (
+                f"{esc_tip}: {u_cons_vals[i]:.2f}b consistent in {target_n_props}p space "
+                f"({sb.log2_u_cons_eff:.2f}b on {sb.n_props}p + {pad} untracked)"
+            )
+        else:
+            u_tip = (
+                f"{esc_tip}: U_ZFC = {sb.u_zfc:,} ({sb.log2_u_zfc:.2f}b), "
+                f"U_eff = {sb.u_zfc_eff:,.0f} ({sb.log2_u_zfc_eff:.2f}b)"
+            )
+            uc_tip = f"{esc_tip}: U_cons,eff = {sb.u_cons_eff:,.0f} ({sb.log2_u_cons_eff:.2f}b)"
         dots_parts.append(
             f'<circle cx="{xp:.1f}" cy="{y_of(u_eff_vals[i]):.1f}" r="{r_dot}" fill="#b91c1c">'
-            f"<title>{esc_tip}: U_ZFC = {sb.u_zfc:,} ({sb.log2_u_zfc:.2f}b), "
-            f"U_eff = {sb.u_zfc_eff:,.0f} ({sb.log2_u_zfc_eff:.2f}b)</title></circle>"
+            f"<title>{u_tip}</title></circle>"
         )
         if show_u_cons and (is_end or abs(u_eff_vals[i] - u_cons_vals[i]) > 0.05):
             dots_parts.append(
                 f'<circle cx="{xp:.1f}" cy="{y_of(u_cons_vals[i]):.1f}" r="{3.2 if is_end else 2.0}" fill="#6d28d9">'
-                f"<title>{esc_tip}: U_cons,eff = {sb.u_cons_eff:,.0f} ({sb.log2_u_cons_eff:.2f}b)</title></circle>"
+                f"<title>{uc_tip}</title></circle>"
             )
         dots_parts.append(
             f'<circle cx="{xp:.1f}" cy="{y_of(l_zfc_vals[i]):.1f}" r="{r_dot}" fill="#0f766e">'
-            f"<title>{esc_tip}: L_ZFC = {sb.l_zfc_eff:,} ({sb.log2_l_zfc:.2f}b) · gap {sb.remaining_bits:.2f}b</title></circle>"
+            f"<title>{esc_tip}: L_ZFC = {sb.l_zfc_eff:,} ({sb.log2_l_zfc:.2f}b) · gap {u_eff_vals[i] - l_zfc_vals[i]:.2f}b</title></circle>"
         )
 
     # Direct right-margin end-of-line callout labels with vertical collision avoidance

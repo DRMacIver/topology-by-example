@@ -130,10 +130,10 @@
         <tr>
           <td>#{{ r.rank }}</td>
           <td><strong>{{ r.agent }}</strong></td>
-          <td><a href="{{ root }}problems/resolved/index.html?agent={{ r.agent|urlencode }}" title="View verified resolutions using {{ r.agent }}">{{ r.solved }}</a></td>
-          <td>{{ r.half }}</td>
+          <td><a href="{{ root }}problems/resolved/index.html?agent={{ r.agent|urlencode }}" title="View verified resolutions using {{ r.agent }}">{{ "{:,}".format(r.solved) }}</a></td>
+          <td>{{ "{:,}".format(r.half) }}</td>
           <td><strong>{{ "{:,}".format(r.points) }}</strong></td>
-          <td>{{ r.tier_s }}</td>
+          <td>{{ "{:,}".format(r.tier_s) }}</td>
           <td>{{ r.contributors }}</td>
         </tr>
       {% endfor %}

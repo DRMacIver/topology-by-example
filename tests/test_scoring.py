@@ -235,6 +235,14 @@ def test_bounty_and_row_award_validation_and_unified_leaderboard(tmp_path: Path)
     assert "<svg " in svg_1 and "<rect " in svg_1
     assert "<svg " in svg_2 and "<polyline " in svg_2 and "<polygon " in svg_2
 
+    # Backpropagation of newly added properties as +1 bit of uncertainty on earlier points:
+    # Adding 1 unconstrained property doubles U (1024 -> 2048, +1 bit), so both points plot at
+    # the exact same upper y-coordinate (11.00 bits in 11p space) instead of jumping upward.
+    p_old = ScopeBounds(n_props=10, u_zfc=1024, u_cons=1024, l_zfc_named=16, l_zfc_closure=16)
+    p_new = ScopeBounds(n_props=11, u_zfc=2048, u_cons=2048, l_zfc_named=16, l_zfc_closure=16)
+    svg_bp = render_bounds_svg([("2026-12-01", "old", p_old), ("2026-12-02", "new", p_new)], title="BP")
+    assert "11.00b in 11p space (10.00b on 10p + 1 untracked)" in svg_bp
+
 
 def test_catalogue_bounty_multiplier_and_no_double_counting(tmp_path: Path):
     """Multipliers scale cleanly and unified leaderboard adds only uplift on/after bounty_since."""
