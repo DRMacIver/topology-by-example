@@ -15,7 +15,7 @@
 
 \begin{document}
 \begin{abstract}
-We map the boundary between $\ZFC$ and independent set-theoretic axioms for compact Hausdorff spaces around ten benchmark frontier problems: \TbeOp{1339}, \TbeOpNum{1341}, \TbeOpNum{4521}, \TbeOpNum{4523}, \TbeOpNum{4634}, \TbeOpNum{4911}, \TbeOpNum{4912}, \TbeOpNum{4997}, \TbeOpNum{5795}, and \TbeOpNum{5796}. Our main unconditional theorem proves in $\ZFC$ that \TbeOp{4997} (existence of a hereditarily separable compact Hausdorff space that is not perfectly normal) is equivalent to \TbeOp{4634} (existence of a hereditarily separable compact Hausdorff space $X$ satisfying $t(X) \le \aleph_0 < \chi(X)$). The forward direction collapses a closed non-$G_\delta$ subset to a single point to produce a compact Hausdorff hereditarily separable quotient with a point of uncountable character, while the converse uses the fact that every compact Hausdorff perfectly normal space is first-countable. Combined with Fedorchuk's $\Diam$ compactum and Szentmikl\'ossy's $\MA(\aleph_1)$ theorem, this yields a two-sided conditional split between $\Diam$ and $\MA(\aleph_1)$ for both problems. We then establish and organise the companion conditional obstructions and realisations across the remaining boundary sectors: the $2^{\aleph_1} > \cont$ tightness collapse versus the $\MA(\aleph_1)$ plus Nyikos--Soukup--Veli\v{c}kovi\'c tower realisation for \TbeOp{4521}, the Ostaszewski versus Dow--Tall radiality split for \TbeOp{1341}, the Efimov and non-sequential-compactness frontier (\TbeOp{1339} and \TbeOp{4523}), the completely normal ccc compacta frontier (\TbeOp{4911} and \TbeOp{4912}), and the sequence-closure obstruction under $\PFA + \mathfrak{t} = \cont + \OCA(\aleph_1)$ excluding \TbeOp{5795} and \TbeOp{5796}.
+We map the boundary between $\ZFC$ and independent set-theoretic axioms for compact Hausdorff spaces across ten focal open problems spanning classical literature questions and two newly formulated large-weight problems: hereditarily separable compacta failing perfect normality or first countability (Fedorchuk--Szentmikl\'ossy; \TbeOp{4997}, \TbeOpNum{4634}), ccc completely normal compacta of uncountable tightness (Nyikos--Soukup--Veli\v{c}kovi\'c; \TbeOp{4521}), non-radial completely normal compacta (Ostaszewski--Dow--Tall; \TbeOp{1341}), Efimov and non-sequentially-compact spaces (Efimov--Fedorchuk--Dow; \TbeOp{1339}, \TbeOpNum{4523}), ccc completely normal compacta failing perfect normality or hereditary paracompactness (Juh\'asz--Kunen--Rudin / Gruenhage--Nyikos / Hart--van Mill; \TbeOp{4911}, \TbeOpNum{4912}), and large-weight non-ccc completely normal Efimov compacta (\TbeOp{5795}, \TbeOpNum{5796}, new). Our main unconditional theorem proves in $\ZFC$ that the existence of a hereditarily separable compact Hausdorff space failing perfect normality (\TbeOp{4997}) is equivalent to the existence of a hereditarily separable compact Hausdorff space $X$ satisfying $t(X) \le \aleph_0 < \chi(X)$ (\TbeOp{4634}). The forward direction collapses a closed non-$G_\delta$ subset to a single point to produce a compact Hausdorff hereditarily separable quotient with a point of uncountable character, while the converse uses the fact that every compact Hausdorff perfectly normal space is first-countable. Combined with Fedorchuk's $\Diam$ compactum and Szentmikl\'ossy's $\MA(\aleph_1)$ theorem, this yields a two-sided conditional split between $\Diam$ and $\MA(\aleph_1)$ for both problems. We then establish and organise the companion conditional obstructions and realisations across the remaining boundary sectors, including the $2^{\aleph_1} > \cont$ tightness collapse versus the $\MA(\aleph_1)$ plus Nyikos--Soukup--Veli\v{c}kovi\'c tower realisation, the Ostaszewski versus Dow--Tall radiality split, and the sequence-closure obstruction under $\PFA + \mathfrak{t} = \cont + \OCA(\aleph_1)$ excluding both newly formulated large-weight profiles.
 \end{abstract}
 \JournalMasthead{TBE-J-00070}{1.0.0}{2026-12-17}
 \maketitle
@@ -25,13 +25,13 @@ We map the boundary between $\ZFC$ and independent set-theoretic axioms for comp
 
 Compact Hausdorff spaces sit at the centre of general topology: they are simultaneously normal, regular, and completely regular, and their cardinal invariants satisfy tight structural inequalities. Yet beyond the metrizable class, a striking proportion of basic existence questions for compact Hausdorff spaces remain undecided in $\ZFC$ alone. Many admit conditional realisations under Jensen's diamond principle $\Diam$, the Continuum Hypothesis $\CH$, cardinal-characteristic assumptions such as $\mathfrak{s} = \aleph_1$ or $\mathfrak{b} = \aleph_1$, or Martin's Axiom $\MA(\aleph_1)$ combined with combinatorial towers, while simultaneously facing conditional obstructions under $2^{\aleph_1} > \cont$, $\MA(\aleph_1)$, the Open Coloring Axiom $\OCA$, or the Proper Forcing Axiom $\PFA$.
 
-This paper charts that $\ZFC$ boundary around ten focal open problems:
+This paper charts that $\ZFC$ boundary around ten focal open problems---eight classical questions from the literature together with two newly formulated large-weight problems:
 \begin{itemize}
-  \item \emph{Hereditarily separable compacta:} \TbeOp{4997} and \TbeOp{4634};
-  \item \emph{Completely normal ($\Tfive$) ccc compacta:} \TbeOp{4521}, \TbeOp{4911}, and \TbeOp{4912};
-  \item \emph{Radiality of completely normal compacta:} \TbeOp{1341};
-  \item \emph{Efimov spaces and non-sequential compactness:} \TbeOp{1339} and \TbeOp{4523};
-  \item \emph{Large-weight non-ccc completely normal Efimov compacta:} \TbeOp{5795} and \TbeOp{5796}.
+  \item \emph{Hereditarily separable compacta} (Fedorchuk~\cite{Fedorchuk1975,Fedorchuk1976}, Szentmikl\'ossy~\cite{Szentmiklossy1980}): non-perfectly-normal (\TbeOp{4997}) and non-first-countable (\TbeOp{4634}) examples;
+  \item \emph{Completely normal ($\Tfive$) ccc compacta} (Juh\'asz--Kunen--Rudin~\cite{JuhaszKunenRudin1976}, Gruenhage--Nyikos~\cite{GruenhageNyikos1993}, Nyikos--Soukup--Veli\v{c}kovi\'c~\cite{NSV1995}, Hart--van Mill~\cite{HartVanMill2025}): uncountable tightness (\TbeOp{4521}), failure of perfect normality (\TbeOp{4911}), and failure of hereditary paracompactness (\TbeOp{4912});
+  \item \emph{Radiality of completely normal compacta} (Ostaszewski~\cite{Ostaszewski1976}, Dow--Tall~\cite{DowTall2018}): non-radial $\Tfive$ compacta (\TbeOp{1341});
+  \item \emph{Efimov spaces and non-sequential compactness} (Efimov~\cite{Efimov1969}, Fedorchuk~\cite{Fedorchuk1977}, Dow~\cite{Dow2005}): non-sequentially-compact spaces omitting $\beta\N$ (\TbeOp{1339}) and uncountable-tightness Efimov spaces (\TbeOp{4523});
+  \item \emph{Large-weight non-ccc completely normal Efimov compacta (new):} disconnected non-zero-dimensional (\TbeOp{5795}, new) and connected (\TbeOp{5796}, new) profiles.
 \end{itemize}
 
 Our primary unconditional result (\Cref{thm:4997-iff-4634}) is a self-contained $\ZFC$ equivalence identifying \TbeOp{4997} with \TbeOp{4634}: a hereditarily separable compact Hausdorff space failing perfect normality exists if and only if a hereditarily separable compact Hausdorff space of countable tightness and uncountable character exists. The forward implication uses a simple one-subset quotient collapse $X / A$ of a closed non-$G_\delta$ subset $A \subseteq X$, verifying that compactness, the Hausdorff property, hereditary separability, and countable tightness all pass to $X / A$ while the collapsed point acquires uncountable character. The reverse implication follows from the classical theorem that every countably compact perfectly normal space is first-countable. Together with Fedorchuk's $\Diam$ compactum~\cite{Fedorchuk1975,Fedorchuk1976} and Szentmikl\'ossy's $\MA(\aleph_1)$ theorem~\cite{Szentmiklossy1980}, this equips both problems with a clean two-sided conditional split (\Cref{cor:4997-4634-split}).
@@ -62,10 +62,10 @@ We denote by $\cont = 2^{\aleph_0}$ the cardinality of the continuum, by $\mathf
 
 \section{A \texorpdfstring{$\ZFC$}{ZFC} Equivalence for Hereditarily Separable Compacta}\label{sec:equiv}
 
-We begin with the two benchmark questions on hereditarily separable compacta:
+We begin with two classical questions on hereditarily separable compacta (originating with Fedorchuk~\cite{Fedorchuk1975,Fedorchuk1976} and Szentmikl\'ossy~\cite{Szentmiklossy1980}):
 \begin{itemize}
-  \item \TbeOp{4997}: Does there exist in $\ZFC$ a hereditarily separable compact Hausdorff space that is not perfectly normal?
-  \item \TbeOp{4634}: Does there exist in $\ZFC$ a hereditarily separable compact Hausdorff space $X$ with $t(X) \le \aleph_0 < \chi(X)$?
+  \item \emph{Non-perfectly-normal hereditarily separable compacta} (\TbeOp{4997}): Does there exist in $\ZFC$ a hereditarily separable compact Hausdorff space that is not perfectly normal?
+  \item \emph{Non-first-countable hereditarily separable compacta} (\TbeOp{4634}): Does there exist in $\ZFC$ a hereditarily separable compact Hausdorff space $X$ with $t(X) \le \aleph_0 < \chi(X)$?
 \end{itemize}
 
 To connect these two problems in $\ZFC$, we recall the one-subset quotient collapse and verify the exact properties it preserves.
@@ -257,10 +257,10 @@ Both problems are conditionally witnessed across a wide swath of set-theoretic m
 
 \subsection{The sequence-closure obstruction for \TbeOp{5795} and \TbeOp{5796}}
 
-Finally, we turn to two sharp consistency questions at the intersection of complete normality, large weight, uncountable tightness, and the Efimov property:
+Finally, we turn to two newly formulated consistency questions at the intersection of complete normality, large weight, uncountable tightness, and the Efimov property:
 \begin{itemize}
-  \item \TbeOp{5795}: Is it consistent with $\ZFC$ that there is a compact Hausdorff, completely normal space of weight greater than $\cont$, with uncountable tightness and no nontrivial convergent sequence, that is neither zero-dimensional nor connected?
-  \item \TbeOp{5796}: Is it consistent with $\ZFC$ that there is a connected, compact Hausdorff, completely normal space of weight greater than $\cont$, with uncountable tightness and no nontrivial convergent sequence?
+  \item \emph{Disconnected non-zero-dimensional large-weight $\Tfive$ Efimov compacta} (\TbeOp{5795}, new): Is it consistent with $\ZFC$ that there is a compact Hausdorff, completely normal space of weight greater than $\cont$, with uncountable tightness and no nontrivial convergent sequence, that is neither zero-dimensional nor connected?
+  \item \emph{Connected large-weight $\Tfive$ Efimov compacta} (\TbeOp{5796}, new): Is it consistent with $\ZFC$ that there is a connected, compact Hausdorff, completely normal space of weight greater than $\cont$, with uncountable tightness and no nontrivial convergent sequence?
 \end{itemize}
 At first sight, the requirement $w(X) > \cont$ (which also forces the space to fail the countable chain condition if we look for non-ccc profiles) places these spaces outside cardinality-bounded obstructions. However, a sequence-closure argument eliminates both profiles simultaneously in a model of $\PFA + \mathfrak{t} = \cont + \OCA(\aleph_1)$ (consistent relative to a supercompact cardinal).
 
@@ -298,16 +298,16 @@ Now suppose toward a contradiction that $X$ witnesses either \TbeOp{5795} or \Tb
 \toprule
 Problem & Properties (compact $T_2$) & Positive regime & Negative regime & Surviving question \\
 \midrule
-\TbeOp{4997} & $\mathrm{hSep} \land \neg\Tsix$ & $\Diam$ (Fedorchuk) & $\MA(\aleph_1)$ (Szentmikl\'ossy) & Internal indep.\ / $\ZFC$ boundary \\
-\TbeOp{4634} & $\mathrm{hSep} \land t \le \aleph_0 < \chi$ & $\Diam$ (Fedorchuk) & $\MA(\aleph_1)$ (Szentmikl\'ossy) & Equiv.\ to \TbeOpNum{4997} (\Cref{thm:4997-iff-4634}) \\
-\TbeOp{4521} & $\mathrm{ccc} \land \Tfive \land \neg(t \le \aleph_0)$ & $\MA(\aleph_1) + \text{NSV}$ & $2^{\aleph_1} > \cont$, $\CH$ (\Cref{thm:ccc-t5-tight}) & Internal indep.\ / $\ZFC$ boundary \\
-\TbeOp{1341} & $\Tfive \land \neg\mathrm{Radial}$ & $\Diam$ (Ostaszewski) & Dow--Tall $\mathsf{MM}(S)[S]$ (\Cref{thm:t5-radial}) & Unconditional $\ZFC$ existence \\
-\TbeOp{1339} & $\neg\mathrm{SeqC} \land \neg\beta\N$ & $\Diam$, $\mathfrak{s} = \aleph_1$ & Open & $\ZFC$ existence or consistency of $\neg$ \\
-\TbeOp{4523} & $\neg(t \le \aleph_0) \land \neg\mathrm{Conv} \land \neg\beta\N$ & $\Diam$, random reals & Open & $\ZFC$ existence or consistency of $\neg$ \\
-\TbeOp{4911} & $\mathrm{ccc} \land \Tfive \land \neg\Tsix$ & $\CH$, $\Diam$, $\mathfrak{b}=\aleph_1$, $\MA(\aleph_1)+\text{NSV}$ & Open & $\ZFC$ existence or consistency of $\neg$ \\
-\TbeOp{4912} & $\mathrm{ccc} \land \Tfive \land \neg\mathrm{hPar}$ & $\CH$, $\Diam$, $\mathfrak{b}=\aleph_1$, $\MA(\aleph_1)+\text{NSV}$ & Open & $\ZFC$ existence or consistency of $\neg$ \\
-\TbeOp{5795} & $w > \cont \land \neg(t \le \aleph_0) \land \neg\mathrm{Conv} \land \Tfive \land \neg\mathrm{ZD} \land \neg\mathrm{Conn}$ & Open & $\PFA + \mathfrak{t}=\cont + \OCA(\aleph_1)$ (\Cref{thm:seqclosure-5795-5796}) & Consistent existence or $\ZFC$ refutation \\
-\TbeOp{5796} & $w > \cont \land \neg(t \le \aleph_0) \land \neg\mathrm{Conv} \land \Tfive \land \mathrm{Conn}$ & Open & $\PFA + \mathfrak{t}=\cont + \OCA(\aleph_1)$ (\Cref{thm:seqclosure-5795-5796}) & Consistent existence or $\ZFC$ refutation \\
+\TbeOp{4997} (Fedorchuk / Szentmikl\'ossy) & $\mathrm{hSep} \land \neg\Tsix$ & $\Diam$ (Fedorchuk) & $\MA(\aleph_1)$ (Szentmikl\'ossy) & Internal indep.\ / $\ZFC$ boundary \\
+\TbeOp{4634} (Fedorchuk / Szentmikl\'ossy) & $\mathrm{hSep} \land t \le \aleph_0 < \chi$ & $\Diam$ (Fedorchuk) & $\MA(\aleph_1)$ (Szentmikl\'ossy) & Equiv.\ to \TbeOpNum{4997} (\Cref{thm:4997-iff-4634}) \\
+\TbeOp{4521} (Nyikos--Soukup--Veli\v{c}kovi\'c) & $\mathrm{ccc} \land \Tfive \land \neg(t \le \aleph_0)$ & $\MA(\aleph_1) + \text{NSV}$ & $2^{\aleph_1} > \cont$, $\CH$ (\Cref{thm:ccc-t5-tight}) & Internal indep.\ / $\ZFC$ boundary \\
+\TbeOp{1341} (Ostaszewski / Dow--Tall) & $\Tfive \land \neg\mathrm{Radial}$ & $\Diam$ (Ostaszewski) & Dow--Tall $\mathsf{MM}(S)[S]$ (\Cref{thm:t5-radial}) & Unconditional $\ZFC$ existence \\
+\TbeOp{1339} (Efimov / Fedorchuk / Dow) & $\neg\mathrm{SeqC} \land \neg\beta\N$ & $\Diam$, $\mathfrak{s} = \aleph_1$ & Open & $\ZFC$ existence or consistency of $\neg$ \\
+\TbeOp{4523} (Efimov / Fedorchuk / Dow) & $\neg(t \le \aleph_0) \land \neg\mathrm{Conv} \land \neg\beta\N$ & $\Diam$, random reals & Open & $\ZFC$ existence or consistency of $\neg$ \\
+\TbeOp{4911} (JKR / Gruenhage--Nyikos / Hart--van Mill) & $\mathrm{ccc} \land \Tfive \land \neg\Tsix$ & $\CH$, $\Diam$, $\mathfrak{b}=\aleph_1$, $\MA(\aleph_1)+\text{NSV}$ & Open & $\ZFC$ existence or consistency of $\neg$ \\
+\TbeOp{4912} (JKR / Gruenhage--Nyikos / Hart--van Mill) & $\mathrm{ccc} \land \Tfive \land \neg\mathrm{hPar}$ & $\CH$, $\Diam$, $\mathfrak{b}=\aleph_1$, $\MA(\aleph_1)+\text{NSV}$ & Open & $\ZFC$ existence or consistency of $\neg$ \\
+\TbeOp{5795} (new) & $w > \cont \land \neg(t \le \aleph_0) \land \neg\mathrm{Conv} \land \Tfive \land \neg\mathrm{ZD} \land \neg\mathrm{Conn}$ & Open & $\PFA + \mathfrak{t}=\cont + \OCA(\aleph_1)$ (\Cref{thm:seqclosure-5795-5796}) & Consistent existence or $\ZFC$ refutation \\
+\TbeOp{5796} (new) & $w > \cont \land \neg(t \le \aleph_0) \land \neg\mathrm{Conv} \land \Tfive \land \mathrm{Conn}$ & Open & $\PFA + \mathfrak{t}=\cont + \OCA(\aleph_1)$ (\Cref{thm:seqclosure-5795-5796}) & Consistent existence or $\ZFC$ refutation \\
 \bottomrule
 \end{tabular}
 \end{table}

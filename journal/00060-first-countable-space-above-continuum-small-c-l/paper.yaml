@@ -35,7 +35,7 @@ summary: >-
   Constructs under $\mathsf{GCH}$ (and sharp cardinal arithmetic) a first-
   countable Hausdorff space of cardinality $\mathfrak{c}^+$ with cellularity
   and Lindelöf degree $\mathfrak{c}$, establishing the consistent positive
-  side of TBE-OP-11191.
+  side of TBE-OP-11191 (new).
 abstract: >-
   For a first-countable Hausdorff space $X$, both Arhangel'skii's inequality
   $|X| \le 2^{L(X)\chi(X)}$ and the Hajnal–Juhász inequality

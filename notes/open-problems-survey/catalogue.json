@@ -320175,8 +320175,7 @@
         "Maximally almost periodic (MAP)"
       ],
       "origin_authors": [
-        "D. Poguntke",
-        "H. Chu"
+        "Topology by Example"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 42, Question 3, p. 413 (countable discrete case; follow-up to TBE-OP-0464 / TBE-J-00045)",
@@ -320209,8 +320208,7 @@
         "Urysohn (T_{2.5})"
       ],
       "origin_authors": [
-        "S. F. Cvid",
-        "S. Watson"
+        "Topology by Example"
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "New Classic Problems (Watson), Problem 10 Notes, p. 104 (Urysohn strengthening; follow-up to TBE-OP-0622 / TBE-J-00054)",
@@ -320244,8 +320242,7 @@
         "Connected"
       ],
       "origin_authors": [
-        "W. W. Comfort",
-        "S. Garcia-Ferreira, and O. Pavlov"
+        "Topology by Example"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 7, Question 1, p. 52 (normal strengthening; follow-up to TBE-OP-0075 / TBE-J-00032)",
@@ -320281,7 +320278,7 @@
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "origin_authors": [
-        "D. Zhao"
+        "Topology by Example"
       ],
       "source_id": "qagt-v40n2-p91-dongsheng",
       "axioms_or_forcing_note": "",
@@ -320313,7 +320310,7 @@
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "origin_authors": [
-        "D. Zhao"
+        "Topology by Example"
       ],
       "source_id": "qagt-v40n2-p91-dongsheng",
       "axioms_or_forcing_note": "",
@@ -320345,8 +320342,7 @@
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "origin_authors": [
-        "D. Poguntke",
-        "H. Chu"
+        "Topology by Example"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "axioms_or_forcing_note": "",
@@ -320377,8 +320373,7 @@
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "origin_authors": [
-        "T.-S. Wu",
-        "H. Chu"
+        "Topology by Example"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "axioms_or_forcing_note": "",
@@ -320411,8 +320406,7 @@
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "origin_authors": [
-        "S. F. Cvid",
-        "S. Watson"
+        "Topology by Example"
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "axioms_or_forcing_note": "",
@@ -320446,8 +320440,7 @@
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "origin_authors": [
-        "S. F. Cvid",
-        "S. Watson"
+        "Topology by Example"
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "axioms_or_forcing_note": "",
@@ -320479,7 +320472,7 @@
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "origin_authors": [
-        "D. B. Shakhmatov"
+        "Topology by Example"
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "axioms_or_forcing_note": "",
@@ -320511,7 +320504,7 @@
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "origin_authors": [
-        "D. B. Shakhmatov"
+        "Topology by Example"
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "axioms_or_forcing_note": "",
@@ -320542,7 +320535,7 @@
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "origin_authors": [
-        "A. V. Arhangel'skii"
+        "Topology by Example"
       ],
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "axioms_or_forcing_note": "",
@@ -320573,7 +320566,7 @@
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "origin_authors": [
-        "A. V. Arhangel'skii"
+        "Topology by Example"
       ],
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "axioms_or_forcing_note": "",
@@ -320608,7 +320601,7 @@
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "origin_authors": [
-        "J. T. Rogers, Jr."
+        "Topology by Example"
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "axioms_or_forcing_note": "",
@@ -320639,7 +320632,7 @@
       "provenance": "literature",
       "logical_type": "Type A (ZFC)",
       "origin_authors": [
-        "Juris Steprāns"
+        "Topology by Example"
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "axioms_or_forcing_note": "",

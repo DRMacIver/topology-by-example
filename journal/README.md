@@ -119,7 +119,12 @@ journal/
      (`https://topologybyexample.com/journal/<NNNNN>/`), not directly to the `.bib` file.
    - Link every open-problem ID in `main.tex` using `\TbeOp{XXXX}` (or `\TbeOpNum{XXXX}`
      for shorthand follow-ups) so PDF mentions link directly to the problem page. (Web
-     essays and metadata fields auto-link `TBE-OP-XXXX` mentions during site build.)
+     essays and metadata fields auto-link `TBE-OP-XXXX` and `TBE-OP-XXXXX` mentions during
+     site build.)
+   - **Attribute every open problem to its originator, and mark our own as `(new)`.** Never
+     refer to a previously published open problem solely by its `TBE-OP-*` identifier; always
+     name the originator(s) and source alongside the link. Label newly proposed open problems
+     originating from our own project as `(new)`.
    - Use only LaTeX packages available in CI TinyTeX (see `preamble.tex` and
      `.github/workflows/pages.yml`), and verify zero LaTeX errors, undefined references, or
      overfull/underfull hbox warnings.
