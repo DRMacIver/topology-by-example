@@ -191,6 +191,7 @@ public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Operators.ApexWedge
 public import TopologyByExample.Operators.ApexWedgeCover
 public import TopologyByExample.Operators.BernsteinBouquet
+public import TopologyByExample.Operators.ChoquetTransfers
 public import TopologyByExample.Operators.ClosedPointBounds
 public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
@@ -214,6 +215,7 @@ public import TopologyByExample.Operators.IliadisAbsolute
 public import TopologyByExample.Operators.IndiscreteBlowUps
 public import TopologyByExample.Operators.KolmogorovQuotient
 public import TopologyByExample.Operators.LeafBundle001
+public import TopologyByExample.Operators.LocallyCountableTransfers
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.PathlessCircleCone
 public import TopologyByExample.Operators.PointBlowUp
@@ -226,8 +228,10 @@ public import TopologyByExample.Operators.SmythPowerdomain
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Operators.SparseTwin002
+public import TopologyByExample.Operators.StrategicMenger
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.SumExtendedTransfers
+public import TopologyByExample.Operators.SumWellBased
 public import TopologyByExample.Operators.TiltedKnasterBouquet
 public import TopologyByExample.Operators.TwoPoleTransfers
 public import TopologyByExample.Operators.UniformAttachment
