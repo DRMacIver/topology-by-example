@@ -1693,6 +1693,7 @@ public import TopologyByExample.Theorems.IndecomposableHomogeneity
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.InseparableActions
 public import TopologyByExample.Theorems.IsolatedComponent
+public import TopologyByExample.Theorems.K2Sequential
 public import TopologyByExample.Theorems.K3Pairs
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KCSquareSober
