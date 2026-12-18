@@ -190,9 +190,9 @@ theorem squares_connected (i : OmegaOne) :
   connected_fiber (marks i)
 
 theorem squares_rigid (i j : OmegaOne) (e : RigidSquare ≃ₜ RigidSquare)
-    (h : e (squares i).o = (squares j).o) : i = j ∧ ∀ x, e x = x := by
+    (h : e (squares i).o = (squares j).o) : i = j ∧ e = Homeomorph.refl RigidSquare := by
   rw [RigidSquare.rigidSpace.out e] at h ⊢
-  exact ⟨marks.injective (puncture_injective h), fun _ ↦ rfl⟩
+  exact ⟨marks.injective (puncture_injective h), rfl⟩
 
 theorem square_locallyPathConnected : LocallyPathConnectedSpace RigidSquare := by
   have := RigidSquare.isCompletelyMetrizableSpace
