@@ -136,10 +136,10 @@ private theorem open_strip (s : List ℕ) (n : ℤ) : IsOpen (strip (F := F) s n
   have h : s.length ≤ t.length := hl.elim le_of_lt fun h ↦ by rw [h.1]
   exact Eventually.of_forall fun i k _ _ ↦ ⟨_, _, rfl, .inl (by simp; omega)⟩
 
+omit [F.NeBot] in
 /-- Removing the tip leaves only singleton connected subsets. -/
-theorem dispersion : HasDispersionPoint (Tree F) := by
-  have : PreconnectedSpace (Tree F) := preconnected
-  refine ⟨tip, fun S hs hc ↦ ?_⟩
+theorem punctured : IsTotallyDisconnected ({tip}ᶜ : Set (Tree F)) := by
+  intro S hs hc
   rintro (_ | ⟨s, n⟩) hx (_ | ⟨t, m⟩) hy
   · exact (hs hx rfl).elim
   · exact (hs hx rfl).elim
@@ -155,5 +155,10 @@ theorem dispersion : HasDispersionPoint (Tree F) := by
   obtain ⟨w, a, rfl, hl⟩ := h₁
   obtain rfl := same_list hs hc hx hz
   exact h₂ (congrArg (node s) (hl.resolve_left (lt_irrefl _)).2)
+
+/-- The tip is a dispersion point. -/
+theorem dispersion : HasDispersionPoint (Tree F) := by
+  have : PreconnectedSpace (Tree F) := preconnected
+  exact ⟨tip, punctured⟩
 
 end TopologyByExample.DyadicTree
