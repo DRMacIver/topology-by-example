@@ -1974,6 +1974,9 @@ public import TopologyByExample.Theorems.ProjectionCubes
 public import TopologyByExample.Theorems.ProjectionEuler
 public import TopologyByExample.Theorems.ProjectionFan
 public import TopologyByExample.Theorems.ProjectionFanArms
+public import TopologyByExample.Theorems.ProjectionFanCofinite
+public import TopologyByExample.Theorems.ProjectionFanCozero
+public import TopologyByExample.Theorems.ProjectionFanFrechet
 public import TopologyByExample.Theorems.ProjectionFanGroup
 public import TopologyByExample.Theorems.ProjectionFanGroupArms
 public import TopologyByExample.Theorems.ProjectionFanGroupCompact
@@ -1982,6 +1985,7 @@ public import TopologyByExample.Theorems.ProjectionFanMetric
 public import TopologyByExample.Theorems.ProjectionFanRigid
 public import TopologyByExample.Theorems.ProjectionFanSize
 public import TopologyByExample.Theorems.ProjectionFanUniform
+public import TopologyByExample.Theorems.ProjectionFanWeight
 public import TopologyByExample.Theorems.ProjectionFree
 public import TopologyByExample.Theorems.ProjectionGenerators
 public import TopologyByExample.Theorems.ProjectionGroups
@@ -2009,6 +2013,12 @@ public import TopologyByExample.Theorems.ProjectionMeagreTree
 public import TopologyByExample.Theorems.ProjectionMeagreWeak
 public import TopologyByExample.Theorems.ProjectionMetricStar
 public import TopologyByExample.Theorems.ProjectionMetricStarGroup
+public import TopologyByExample.Theorems.ProjectionMissing
+public import TopologyByExample.Theorems.ProjectionMissingArm
+public import TopologyByExample.Theorems.ProjectionMissingCovers
+public import TopologyByExample.Theorems.ProjectionMissingCozero
+public import TopologyByExample.Theorems.ProjectionMissingGroup
+public import TopologyByExample.Theorems.ProjectionMissingTips
 public import TopologyByExample.Theorems.ProjectionNegative
 public import TopologyByExample.Theorems.ProjectionOrderBase
 public import TopologyByExample.Theorems.ProjectionOrderCap

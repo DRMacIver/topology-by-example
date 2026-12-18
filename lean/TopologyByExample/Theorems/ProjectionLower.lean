@@ -18,6 +18,7 @@ public import TopologyByExample.Theorems.ProjectionLong
 public import TopologyByExample.Theorems.ProjectionMeagre
 public import TopologyByExample.Theorems.ProjectionMeagreProfiles
 public import TopologyByExample.Theorems.ProjectionMetricStar
+public import TopologyByExample.Theorems.ProjectionMissing
 public import TopologyByExample.Theorems.ProjectionOrderFinite
 public import TopologyByExample.Theorems.ProjectionOrderInfinite
 public import TopologyByExample.Theorems.ProjectionPolyhedra
@@ -136,7 +137,8 @@ theorem card_requests : (univ.image (answers ∘ request)).card = 512 := by
    [1, 2, 5, 6, 10, 16, 27], [5, 14, 17], [5, 17, 23], [4, 5, 14, 21], [4, 5, 21, 23],
    [5, 12, 14, 17], [5, 12, 17, 23], [5, 14, 15, 17], [5, 15, 17, 23], [32],
    [16, 26], [15, 16, 17, 26],
-   [8], [8, 19, 21]]
+   [8], [8, 19, 21],
+   [1, 10, 27], [1, 10, 16, 23, 27]]
 
 /-- The corresponding witnesses are available without additional hypotheses. -/
 theorem additional_inputs : ∀ t ∈ additional, Inputs (changes t) := by
@@ -150,6 +152,7 @@ theorem additional_inputs : ∀ t ∈ additional, Inputs (changes t) := by
     inputs_metricStar,
     inputs_realMetric, inputs_largeMetric,
     inputs_weak_spine, inputs_weak_tree,
+    inputs_countableMissing, inputs_realMissing,
     List.forall_mem_nil _⟩
 
 /-- The remaining requests for individual example spaces. -/
@@ -158,7 +161,7 @@ theorem additional_inputs : ∀ t ∈ additional, Inputs (changes t) := by
 
 /-- Count the outstanding requirements in each version. -/
 theorem remaining_length :
-    (remaining basic).length = 12 ∧ (remaining extended).length = 14 := by decide +kernel
+    (remaining basic).length = 10 ∧ (remaining extended).length = 12 := by decide +kernel
 
 set_option maxRecDepth 4096 in
 open Classical in
@@ -184,15 +187,15 @@ theorem lower {ts : List (List ℕ)} (ht : ∀ t ∈ ts, ∀ i ∈ t, i ∈ main
 
 set_option maxRecDepth 8192 in
 set_option shiftLeft.threshold 16777216 in
-private theorem card_proved : (codes mainAxes proved).card = 182240 := by
+private theorem card_proved : (codes mainAxes proved).card = 257144 := by
   rw [codes, show 2 ^ mainAxes.length = 32 * 2 ^ 19 by decide, ← Table.count_eq (by decide)]
   decide +kernel
 
 set_option maxRecDepth 8192 in
 open Classical in
 /-- The number of full assignments witnessed without any additional assumptions. -/
-theorem lower_proved : 5102720 ≤ #{p : Fin 32 → Bool | Occurs p} := by
-  have h : (pairs proved).card = 5102720 := by
+theorem lower_proved : 7200032 ≤ #{p : Fin 32 → Bool | Occurs p} := by
+  have h : (pairs proved).card = 7200032 := by
     rw [pairs, card_product, card_proved, card_side]
   rw [← h]
   apply lower (by decide +kernel)
@@ -200,13 +203,13 @@ theorem lower_proved : 5102720 ≤ #{p : Fin 32 → Bool | Occurs p} := by
   exact List.forall_mem_nil _
 
 open Classical in
-/-- Numerical lower bound conditional on 12 inputs. -/
+/-- Numerical lower bound conditional on 10 inputs. -/
 theorem lower_basic (hw : ∀ t ∈ remaining basic, Inputs (changes t)) :
     33857152 ≤ #{p : Fin 32 → Bool | Occurs p} :=
   card_pairs.2 ▸ lower (ts := basic) (by decide +kernel) hw
 
 open Classical in
-/-- Numerical lower bound conditional on 14 inputs. -/
+/-- Numerical lower bound conditional on 12 inputs. -/
 theorem lower_extended (hw : ∀ t ∈ remaining extended, Inputs (changes t)) :
     45227056 ≤ #{p : Fin 32 → Bool | Occurs p} :=
   card_pairs.1 ▸ lower (ts := extended) (by decide +kernel) hw
