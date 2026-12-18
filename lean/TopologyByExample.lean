@@ -1293,6 +1293,7 @@ public import TopologyByExample.Theorems.ClopenDispersionTreePorts
 public import TopologyByExample.Theorems.ClopenFunctionSpaceTree
 public import TopologyByExample.Theorems.ClosedCoverTransfers
 public import TopologyByExample.Theorems.ClosedPointActions
+public import TopologyByExample.Theorems.ClosedPointCovering
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
@@ -1610,6 +1611,7 @@ public import TopologyByExample.Theorems.ErdosInfinityFixed
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EvaluationSpan
 public import TopologyByExample.Theorems.EventuallyConstantFunctionallyHausdorff
+public import TopologyByExample.Theorems.ExceptionalClosedPoints
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedTightness
@@ -1765,6 +1767,7 @@ public import TopologyByExample.Theorems.MediumCluster8MainClosures
 public import TopologyByExample.Theorems.MediumCluster9MainClosures
 public import TopologyByExample.Theorems.MengerNotHurewicz
 public import TopologyByExample.Theorems.MengerTree
+public import TopologyByExample.Theorems.MetaLindelofPoints
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetacompactnessSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.MetricBouquet
