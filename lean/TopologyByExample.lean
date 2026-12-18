@@ -2222,6 +2222,8 @@ public import TopologyByExample.Theorems.TightCdhOrbits
 public import TopologyByExample.Theorems.TightP
 public import TopologyByExample.Theorems.TightnessNetworkBounds
 public import TopologyByExample.Theorems.TinyBundle001
+public import TopologyByExample.Theorems.TinyRecognition
+public import TopologyByExample.Theorems.TinyRecognitionHomogeneous
 public import TopologyByExample.Theorems.TinyBundle002
 public import TopologyByExample.Theorems.TinyBundle003
 public import TopologyByExample.Theorems.TinyBundle004
