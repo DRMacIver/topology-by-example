@@ -1,9 +1,9 @@
-# More than one assignment in a hundred
+# Combining constructions on 32 coordinates
 
 This is an **informal construction argument**. It uses the definitions in
 `content/properties` and the numbering in [count.py](count.py).
 The [Lean proofs](formalisation/research.md) cover both counts, the combination
-argument and 41 of the 51 terms. They use two components for the Euler
+argument and 46 of the 51 terms. They use two components for the Euler
 correction and sometimes different examples for the same term. The remaining
 individual constructions below still require formalisation.
 
@@ -15,8 +15,9 @@ have an uncountable family smaller than the continuum
 and to allow independent choices of real parameters on that family within
 weight $\mathfrak c$.
 
-I get **at least 45,227,056 distinct full assignments**, or **1.05302%**.
-The claim concerns simultaneous realisability under that hypothesis.
+The 51 proposed terms would give **45,227,056 distinct full assignments**,
+or **1.05302%**. The proposal for (26,29) below fails radiality, so this
+count remains conditional even under the displayed hypothesis.
 There is an unconditional subfamily. Omit just the terms (26) and
 (26,29) which use the extra cardinal assumptions. The others use only
 ZFC and give **33,857,152 assignments**, or **0.78830%**. In particular,
@@ -29,7 +30,7 @@ requests weight above the continuum.
 Start with all answers yes except 11, 14, 16, 18 and 24. Record a change
 from this vector by writing the index. Thus 16 means the *presence* of a
 closed discrete set of size continuum. The following table describes changes
-we can combine by taking **any union**, including the empty union. Spaces
+to combine by taking **any union**, including the empty union. Spaces
 implementing the different changes need not be homeomorphic when used in
 different unions.
 
@@ -517,7 +518,7 @@ tending to zero across the list, vanishing at the root. This gives 23
 by using the exterior on each arm. The number of basic neighbourhoods
 is at most $\mathfrak c$.
 
-For (26,29) start with $\aleph_1$ interval arms. Attach a short terminal
+**Failed proposal for (26,29).** Start with $\aleph_1$ interval arms. Attach a short terminal
 interval at each of a dense countable set of interior points on each
 arm, using the same pattern in each copy. More precisely attach a
 different even number of hairs at the $n$-th point, tending in number
@@ -529,12 +530,20 @@ most $\mathfrak c^{\aleph_1}=\mathfrak c$. Closure and shrinking at
 the root are handled by first taking half the uniform radius, then
 shrinking around each required compact spine inside its arm. These
 neighbourhoods can be taken convex within each arm. The previous
-arguments for 12 and 29 apply to the original spine tips. A set away
-from the uniform ball can only accumulate if it actually meets
-uncountably many spines, since the apertures on the hairs in each
-arm can be chosen separately. This gives 8. An open cover can now
-miss an open piece of a long hair in each arm after choosing the root
-member, giving failure of 26. For 23 use the dense open hair interiors,
+arguments for 12 and 29 apply to the original spine tips. The obstruction is radiality. In each arm pick a sequence
+of off-spine points converging to a fixed interior spine point a positive
+distance from the root. Use the same sequence in every arm and keep it
+outside a fixed ball. Their union accumulates at the root, since every
+root neighbourhood contains a whole spine and is open on its arm.
+No sequence indexed by an ordinal of countable cofinality can converge
+there from this union. A countable cofinal subsequence uses only
+countably many arms, which a root neighbourhood can omit outside the
+ball. At uncountable cofinality the positive distances to the spines
+cannot tend to zero, since the countably many eventual upper bounds
+$1/n$ would hold simultaneously on a tail. A uniform tube around all
+spines is a root neighbourhood, so these two cases rule out radiality.
+
+For 23 use the dense open hair interiors,
 taking distance to the complement there bounded above by height above
 the spine. This is continuous at the root since we can thin each hair
 independently and keep a uniform ball. For 32 the spine in each arm

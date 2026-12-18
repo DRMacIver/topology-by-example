@@ -19,7 +19,7 @@ nonemptiness convention is imposed.
 | Under CH at most 1,552,120,832 occur | [ProjectionCH](../../../lean/TopologyByExample/Theorems/ProjectionCH.lean) · `card_occurs_le_of_ch` |
 | Every assignment on the chosen 17 coordinates occurs | [ProjectionFree](../../../lean/TopologyByExample/Theorems/ProjectionFree.lean) · `independent_seventeen`, `le_card_occurs` |
 | Every minimal obstruction on the 28 sum coordinates has at most one normalised negative | [ProjectionSums](../../../lean/TopologyByExample/Theorems/ProjectionSums.lean) · `negative_card_le_one` |
-| At least 12,600,056 full assignments occur | [ProjectionLower](../../../lean/TopologyByExample/Theorems/ProjectionLower.lean) · `Generators.lower_proved` |
+| At least 28,065,632 full assignments occur | [ProjectionLower](../../../lean/TopologyByExample/Theorems/ProjectionLower.lean) · `Generators.lower_proved` |
 | 512 explicitly specified profiles on all 32 coordinates | [ProjectionLower](../../../lean/TopologyByExample/Theorems/ProjectionLower.lean) · `Generators.occurs_request`, `Generators.card_requests` |
 
 The 17 coordinates are 2, 6, 8, 9, 10, 12, 15, 16, 19, 21, 22, 23, 25,
@@ -88,6 +88,9 @@ the entire input condition, including all unchanged answers.
 | 8 and 8, 19, 21 | Two weak topologies on the rigid dendrite, each with a sphere attached | [ProjectionMeagreProfiles](../../../lean/TopologyByExample/Theorems/ProjectionMeagreProfiles.lean) |
 | 1, 10, 27 and 1, 10, 16, 23, 27 | Countably many or continuum many arms with missing tips | [ProjectionMissing](../../../lean/TopologyByExample/Theorems/ProjectionMissing.lean) |
 | 3, 9 and 3, 22 | Shrinking disk pages over an essential loop in a presentation complex or in the product of a circle and a sphere | [ProjectionBook](../../../lean/TopologyByExample/Theorems/ProjectionBook.lean) |
+| 23 and 15, 17, 23 | Compact stars indexed by the countable ordinals and by the power set of the reals | [ProjectionFanCompact](../../../lean/TopologyByExample/Theorems/ProjectionFanCompact.lean) |
+| 23, 27 | Compact interval star times a two-sphere | [ProjectionFanCylinder](../../../lean/TopologyByExample/Theorems/ProjectionFanCylinder.lean) |
+| 23, 29 and 8, 29 | Stars of rigid dendrites using countable exceptions and a free ultrafilter | [ProjectionFilter](../../../lean/TopologyByExample/Theorems/ProjectionFilter.lean) |
 
 The countable-exception argument also gives a [solution of TBE-OP-7823](../../../lean/TopologyByExample/OpenProblems/Resolved/ProjectionHedgehog.lean).
 The existing hedgehog is locally arc connected and has uncountable tightness.
@@ -132,15 +135,15 @@ The kernel count gives $1,209,184 \times 28$ profiles for the 49 terms,
 and $1,615,252 \times 28$ after adding the two other terms.
 
 * `Generators.lower_basic` proves the bound 33,857,152 assuming
-  `Inputs (changes t)` for every `t` in `remaining basic`. This list has 8 entries.
+  `Inputs (changes t)` for every `t` in `remaining basic`. This list has 3 entries.
 * `Generators.lower_extended` and `Generators.over_one_percent` give 45,227,056
   and the strict one-percent inequality for `remaining extended`, which
   also asks for 26 and (26, 29).
 
-The [informal argument](../constructions.md) uses $2^{\aleph_1}=\mathfrak c$
-for those two terms. Turning that hypothesis into the required spaces,
-and constructing the other 8 inputs in ZFC, remain separate mathematical
-obligations. No additional axioms were introduced to supply them.
+[ProjectionFanUniform](../../../lean/TopologyByExample/Theorems/ProjectionFanUniform.lean)
+proves the input for 26 under $\aleph_1<\mathfrak c$. The [original
+proposal](../constructions.md) for (26, 29) fails radiality. No
+additional axioms were introduced to supply missing inputs.
 
 ## Checking the proof
 
