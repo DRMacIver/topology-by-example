@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.ProjectionBands
 public import TopologyByExample.Theorems.ProjectionBook
 public import TopologyByExample.Theorems.ProjectionBottomBlockGroup
 public import TopologyByExample.Theorems.ProjectionBottomSphere
@@ -196,12 +197,19 @@ theorem lower_basic : 33857152 ≤ #{p : Fin 32 → Bool | Occurs p} :=
   card_pairs.2 ▸ lower (ts := basic) (by decide +kernel) basic_inputs
 
 open Classical in
-/-- Two additional changes give the extended count. -/
-theorem lower_extended (hw : Inputs (changes [26])) (hk : Inputs (changes [26, 29])) :
+/-- Failure of CH allows two additional changes, both involving weak Lindelöfness. -/
+theorem lower_extended (h : Cardinal.aleph.{0} 1 < Cardinal.continuum) :
     45227056 ≤ #{p : Fin 32 → Bool | Occurs p} := by
   rw [← card_pairs.1]
   apply lower (by decide +kernel)
   simp only [extended, List.cons_append, List.forall_mem_cons]
-  exact ⟨hw, hk, basic_inputs⟩
+  exact ⟨inputs_smallMetric h, inputs_bands h, basic_inputs⟩
+
+open Classical in
+/-- Under failure of CH, more than one percent of all assignments occur. -/
+theorem over_one_percent (h : Cardinal.aleph.{0} 1 < Cardinal.continuum) :
+    2 ^ 32 < 100 * #{p : Fin 32 → Bool | Occurs p} := by
+  exact lt_of_lt_of_le (by decide : 2 ^ 32 < 100 * 45227056)
+    (Nat.mul_le_mul_left _ (lower_extended h))
 
 end TopologyByExample.IndependentProjection.Generators

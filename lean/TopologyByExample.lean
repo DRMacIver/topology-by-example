@@ -2019,6 +2019,12 @@ public import TopologyByExample.Theorems.ProfileUniformFanAttachmentLocal
 public import TopologyByExample.Theorems.ProjectionAssembly
 public import TopologyByExample.Theorems.ProjectionAttach
 public import TopologyByExample.Theorems.ProjectionBandSquare
+public import TopologyByExample.Theorems.ProjectionBands
+public import TopologyByExample.Theorems.ProjectionBandsCozero
+public import TopologyByExample.Theorems.ProjectionBandsDimension
+public import TopologyByExample.Theorems.ProjectionBandsGroup
+public import TopologyByExample.Theorems.ProjectionBandsInputs
+public import TopologyByExample.Theorems.ProjectionBandsSize
 public import TopologyByExample.Theorems.ProjectionBook
 public import TopologyByExample.Theorems.ProjectionBookAttach
 public import TopologyByExample.Theorems.ProjectionBookFlow
@@ -2069,8 +2075,13 @@ public import TopologyByExample.Theorems.ProjectionFanWeight
 public import TopologyByExample.Theorems.ProjectionFilter
 public import TopologyByExample.Theorems.ProjectionFilterAlpha
 public import TopologyByExample.Theorems.ProjectionFilterArm
+public import TopologyByExample.Theorems.ProjectionFilterCompact
+public import TopologyByExample.Theorems.ProjectionFilterLocal
 public import TopologyByExample.Theorems.ProjectionFilterRadial
+public import TopologyByExample.Theorems.ProjectionFilterScale
 public import TopologyByExample.Theorems.ProjectionFilterSize
+public import TopologyByExample.Theorems.ProjectionFilterTopology
+public import TopologyByExample.Theorems.ProjectionFilterTrace
 public import TopologyByExample.Theorems.ProjectionFree
 public import TopologyByExample.Theorems.ProjectionGenerators
 public import TopologyByExample.Theorems.ProjectionGroups
