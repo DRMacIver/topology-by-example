@@ -642,6 +642,8 @@ public import TopologyByExample.Spaces.GatedWedge
 public import TopologyByExample.Spaces.GatedWindow
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.GillmanJerisonLambda
+public import TopologyByExample.Spaces.GolombFan
+public import TopologyByExample.Spaces.GolombFanCells
 public import TopologyByExample.Spaces.GoodManifoldPart01
 public import TopologyByExample.Spaces.GoodManifoldPart02
 public import TopologyByExample.Spaces.GoodManifoldPart03
@@ -714,6 +716,7 @@ public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.KhalimskyOmegaOneOpen
 public import TopologyByExample.Spaces.KhalimskyOmegaOneOpenParacompact
 public import TopologyByExample.Spaces.KhalimskySequenceInterval
+public import TopologyByExample.Spaces.KirchPrivateTree
 public import TopologyByExample.Spaces.KleinBottleCDH
 public import TopologyByExample.Spaces.KnasterDeletedCorkscrewBouquet
 public import TopologyByExample.Spaces.KnasterDeletedPlankBouquet
@@ -791,6 +794,7 @@ public import TopologyByExample.Spaces.MarkedBranchesProfile
 public import TopologyByExample.Spaces.MarkedExamples
 public import TopologyByExample.Spaces.MarkedFanWedge
 public import TopologyByExample.Spaces.MarkedRationalFan
+public import TopologyByExample.Spaces.MarkedRationals
 public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
@@ -941,6 +945,7 @@ public import TopologyByExample.Spaces.RationalTangentDisc
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RayExtensionComb
 public import TopologyByExample.Spaces.RayExtensionRudinArc
+public import TopologyByExample.Spaces.RayTip
 public import TopologyByExample.Spaces.RealDirectSum
 public import TopologyByExample.Spaces.RealDirectSumCountability
 public import TopologyByExample.Spaces.RealDirectSumWedge
@@ -1626,6 +1631,7 @@ public import TopologyByExample.Theorems.FiniteLeafExtension
 public import TopologyByExample.Theorems.FiniteLeafSequences
 public import TopologyByExample.Theorems.FiniteLocalCover
 public import TopologyByExample.Theorems.FiniteLower
+public import TopologyByExample.Theorems.FiniteLowerCovers
 public import TopologyByExample.Theorems.FiniteNeighbourhoods
 public import TopologyByExample.Theorems.FiniteSupportLocal
 public import TopologyByExample.Theorems.FiniteT0
@@ -1730,6 +1736,7 @@ public import TopologyByExample.Theorems.LeafBundle030
 public import TopologyByExample.Theorems.LeafBundle031
 public import TopologyByExample.Theorems.LeafBundle032
 public import TopologyByExample.Theorems.LeafBundle033
+public import TopologyByExample.Theorems.LeafLimit
 public import TopologyByExample.Theorems.LindelofCharacterBound
 public import TopologyByExample.Theorems.LindelofTightPFA
 public import TopologyByExample.Theorems.LinearHomeomorphisms
@@ -1827,6 +1834,7 @@ public import TopologyByExample.Theorems.NumberOfOpenSets.Directed
 public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
 public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound
 public import TopologyByExample.Theorems.OmegaIncidenceFactor
+public import TopologyByExample.Theorems.OnePointIsolated
 public import TopologyByExample.Theorems.OpenExtensionRegular
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
@@ -1981,6 +1989,7 @@ public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqDiscreteTransfers
 public import TopologyByExample.Theorems.SequentialCube
 public import TopologyByExample.Theorems.SequentialInverseLimit
+public import TopologyByExample.Theorems.SequentialLower
 public import TopologyByExample.Theorems.SequentialOnePoint
 public import TopologyByExample.Theorems.SequentialProduct
 public import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact

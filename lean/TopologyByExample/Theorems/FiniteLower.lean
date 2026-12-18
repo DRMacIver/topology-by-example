@@ -230,6 +230,17 @@ instance [LocallyCompactSpace X] : LocallyCompactSpace (FiniteLower X) := by
   obtain ⟨K, hk, sk, ck, _⟩ := shrink ho hx
   exact ⟨K, hk, sk.trans hs, ck⟩
 
+instance [CompactSpace X] : CompactSpace (FiniteLower X) := by
+  have he : hit (univ : Set X) = univ := eq_univ_of_forall fun A ↦ by
+    obtain ⟨x, hx⟩ := A.ne
+    exact ⟨x, hx, trivial⟩
+  exact ⟨he ▸ hit_compact isCompact_univ⟩
+
+instance : PreirreducibleSpace (FiniteLower X) := by
+  refine ⟨?_⟩
+  rintro U V hu hv ⟨x, _, hx⟩ ⟨y, _, hy⟩
+  exact ⟨join (x, y), trivial, (left x y).mem_open hu hx, (right x y).mem_open hv hy⟩
+
 end FiniteLower
 
 end TopologyByExample

@@ -747,6 +747,14 @@ and have a non-Menger square.
 - `TopologyByExample/Theorems/FiniteLocalCover.lean` gives a paracompactness criterion for Lindelöf spaces using finite covers of neighbourhood closures.
 - `TopologyByExample/Spaces/SelectorLadder.lean` constructs a countable scattered Fréchet–Urysohn space with connected neighbourhoods but no path to its tip.
 - `TopologyByExample/Spaces/CofiniteSpokes.lean` constructs a coherent T₁ space with compact open neighbourhoods and a point with no compact closed neighbourhood.
+- `TopologyByExample/Spaces/KirchPrivateTree.lean` gives a coherent product using the Kirch space.
+- `TopologyByExample/Spaces/RayTip.lean` adjoins a limit to the isolated vertices of a Khalimsky ray.
+- `TopologyByExample/Spaces/GolombFanCells.lean` and `GolombFan.lean` build a fan over the Golomb plane.
+- `TopologyByExample/Theorems/LeafLimit.lean` gives a topology with a limit of private leaves.
+- `TopologyByExample/Theorems/FiniteLowerCovers.lean` treats point-finite refinements, countable bases and the closed singleton embedding.
+- `TopologyByExample/Theorems/SequentialLower.lean` proves sequentiality of products with a countable locally compact sequential factor and of finite lower hyperspaces.
+- `TopologyByExample/Spaces/MarkedRationals.lean` studies compact sets and convergence at a dispersion point.
+- `TopologyByExample/Theorems/OnePointIsolated.lean` characterises isolated points in a one-point compactification.
 - `TopologyByExample/Spaces/PuncturedRows.lean` constructs two spaces with dispersion points and compact neighbourhoods.
 - `TopologyByExample/Theorems/UpperVietorisFiniteBasis.lean`, `UpperVietorisFiniteCompact.lean` and `UpperVietorisFiniteLocal.lean` treat the upper topology on nonempty finite sets.
 - `TopologyByExample/Theorems/FiniteLower.lean` and `PrivateLimits.lean` give the lower construction and a criterion used in `Spaces/PrivateFiniteLower.lean`.

@@ -95,12 +95,22 @@ theorem tail_not_semiregular : ¬ SemiregularSpace TailWedge := by
   exact wedge_obstruction dense_apex (h 0) (h 1) (by simp) (by simp) (by simp)
 
 /-- A regular open neighbourhood of infinity cannot omit both rationals. -/
-theorem rational_not_semiregular : ¬ SemiregularSpace RationalWedge := by
-  have := open_closed (X := ArensSpace)
+theorem opc_wedge_not_semiregular :
+    ¬ SemiregularSpace (ClosedPointWedge (OnePoint ℚ) (OpenExtension X)) := by
+  have := open_closed (X := X)
   have : HasClosedPoint (OnePoint ℚ) := ⟨∞, isClosed_singleton⟩
   exact wedge_obstruction (a := ∞) (b := ↑(0 : ℚ)) (c := ↑(1 : ℚ))
     (fun _ ho ha ↦ OpcRationals.dense_of_mem_nhds_infty (ho.mem_nhds ha))
     isClosed_singleton isClosed_singleton (by simp) (by simp) (by simp)
+
+/-- The wedge using Arens space fails semiregularity. -/
+theorem rational_not_semiregular : ¬ SemiregularSpace RationalWedge :=
+  opc_wedge_not_semiregular
+
+/-- The wedge using the rationals fails semiregularity. -/
+theorem double_not_semiregular :
+    ¬ SemiregularSpace (ClosedPointWedge (OnePoint ℚ) (OpenExtension ℚ)) :=
+  opc_wedge_not_semiregular
 
 /-- Both summands have closed dispersion points. -/
 theorem tail_dispersion : HasDispersionPoint TailWedge := by
