@@ -1530,6 +1530,7 @@ public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotRealcompact
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.SigmaMetacompact
 public import TopologyByExample.Theorems.CrookedPlaneRefinement
+public import TopologyByExample.Theorems.CubeAndUpperPlane
 public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CutMore
@@ -1560,6 +1561,7 @@ public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.DimensionPairs
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
+public import TopologyByExample.Theorems.DiscreteCoverDimension
 public import TopologyByExample.Theorems.DiscreteKernels
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionCore
