@@ -1328,6 +1328,7 @@ public import TopologyByExample.Theorems.CompleteBiconnectedPart05
 public import TopologyByExample.Theorems.CompleteBiconnectedPart06
 public import TopologyByExample.Theorems.CompleteBiconnectedPart07
 public import TopologyByExample.Theorems.CompleteProperties
+public import TopologyByExample.Theorems.ComponentCozero
 public import TopologyByExample.Theorems.ComponentHomology
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
@@ -1480,6 +1481,7 @@ public import TopologyByExample.Theorems.CountableCompactScattered
 public import TopologyByExample.Theorems.CountableDeletionTransfer
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableKernels
+public import TopologyByExample.Theorems.CountableLevels
 public import TopologyByExample.Theorems.CountableLocalOrder
 public import TopologyByExample.Theorems.CountableMapsPairs
 public import TopologyByExample.Theorems.CountableObstructions
@@ -1582,6 +1584,7 @@ public import TopologyByExample.Theorems.FanTestBouquet
 public import TopologyByExample.Theorems.FewerThanContinuum
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.Filters.IdempotentHomogeneousFilter
+public import TopologyByExample.Theorems.FiniteComponentRange
 public import TopologyByExample.Theorems.FiniteCovers
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FiniteNeighbourhoods
