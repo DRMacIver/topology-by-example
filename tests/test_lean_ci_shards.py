@@ -390,17 +390,19 @@ def test_pack_and_unpack_wave_roundtrip(tmp_path: Path):
     assert not dl_dir.exists()
 
 
-def test_dynamic_silo_expansion_persists_across_rebalances(tmp_path: Path):
+def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
     shards = _load_shards_module()
     lean_dir = REPO_ROOT / "lean"
     plan_path = tmp_path / "plan.json"
     init_plan = shards.compute_plan(lean_dir, workers=17, max_waves=9)
+    assert len(init_plan["silos"]) == 2
     plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
 
-    # Fast 0.60x VM triggers dynamic VaughtConjecture silo spillover at after_wave=0.
+    # Typical heterogeneous speeds (no super-fast VM needed): slower VM takes Vaught,
+    # mid-speed VM takes HSFormal, keeping fastest VMs in the wave pool.
     speeds = [
-        0.60, 0.85, 0.90, 0.95, 0.98, 1.00, 1.02, 1.05, 1.08,
-        1.10, 1.12, 1.15, 1.18, 1.20, 1.22, 1.25, 1.30,
+        0.74, 0.78, 0.82, 0.85, 0.88, 0.91, 0.94, 0.97, 1.00,
+        1.03, 1.06, 1.10, 1.14, 1.18, 1.22, 1.26, 1.30,
     ]
     build_dir = tmp_path / "build"
     speeds_dir = build_dir / "_ci_speeds"
@@ -413,18 +415,28 @@ def test_dynamic_silo_expansion_persists_across_rebalances(tmp_path: Path):
 
     out0 = tmp_path / "r0.json"
     p0 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out0, after_wave=0)
-    assert p0["chosen_params"].get("silo_expanded") is True
-    silo_sid = p0["silo"]["shard_id"]
-    silo_mods = set(p0["shards"][silo_sid]["upload_modules"])
-    assert any(m.startswith("VaughtConjecture.") for m in silo_mods)
-    assert any(m.startswith("HSFormal.") for m in silo_mods)
+    assert len(p0["silos"]) == 2
+    silo_workers = [s["worker"] for s in p0["silos"]]
+    assert len(set(silo_workers)) == 2
+    silo_sids = [s["shard_id"] for s in p0["silos"]]
+    silo_mod_sets = [set(p0["shards"][sid]["upload_modules"]) for sid in silo_sids]
+    assert any(m.startswith("HSFormal.") for m in silo_mod_sets[0])
+    assert any(m.startswith("VaughtConjecture.") for m in silo_mod_sets[1])
+    assert silo_mod_sets[0].isdisjoint(silo_mod_sets[1])
 
-    # Wave 1 rebalance must keep the exact same expanded silo and worker.
+    # CLI is-silo and silo-shard --worker resolve each silo worker uniquely.
+    for w, sid in zip(silo_workers, silo_sids):
+        assert shards.main(["is-silo", "--plan", str(out0), "--worker", w]) == 0
+        assert shards.main(["silo-shard", "--plan", str(out0), "--worker", w]) == 0
+        assert capsys.readouterr().out.strip() == sid
+    wave_w = next(w for w in p0["workers"] if w not in silo_workers)
+    assert shards.main(["is-silo", "--plan", str(out0), "--worker", wave_w]) == 1
+
+    # Wave 1 rebalance must keep the exact same 2 silos and workers.
     out1 = tmp_path / "r1.json"
     p1 = shards.rebalance_plan(out0, lean_dir, build_dir, out1, after_wave=1)
-    assert p1["chosen_params"].get("silo_expanded") is True
-    assert p1["silo"]["shard_id"] == silo_sid
-    assert set(p1["shards"][silo_sid]["upload_modules"]) == silo_mods
+    assert [s["shard_id"] for s in p1["silos"]] == silo_sids
+    assert [set(p1["shards"][sid]["upload_modules"]) for sid in silo_sids] == silo_mod_sets
 
 
 def test_merge_pre_and_post_lint_targets_partition(tmp_path: Path, capsys):

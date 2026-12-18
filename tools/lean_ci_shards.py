@@ -67,7 +67,7 @@ MERGE_SEED_EXACT = frozenset({
 
 DEFAULT_TIMINGS_PATH = Path(__file__).resolve().with_name("lean_ci_timings.json")
 EFF_CORES_PER_RUNNER = 2.95
-WAVE0_BUDGET_S = 30.0
+WAVE0_BUDGET_S = 24.0
 WAVE0_MAX_DUP_S = 16.0
 SYNC_OVERHEAD_S = 18.0
 MIN_SPEED_RATIO = 0.55
@@ -412,6 +412,96 @@ def _compute_silo_set(
     if mw > 25.0:
         return set(), set(base_merge_set)
     return silo_cand, eff_merge
+
+
+def _compute_silo_groups(
+    main_pool: set[str],
+    base_merge_set: set[str],
+    deps: dict[str, set[str]],
+    rdeps: dict[str, set[str]],
+    cpu: dict[str, float],
+    num_workers: int,
+) -> tuple[list[set[str]], set[str]]:
+    """Identify 1 or 2 independent barrier-free silos (``HSFormal`` and ``VaughtConjecture``).
+
+    Returns ``(silo_groups, effective_merge_set)``. Each group has zero external
+    dependencies and only tiny merge-root consumers. A second silo is enabled when
+    ``num_workers >= 10`` so ``>= 8`` workers remain for the main wave pool.
+    """
+    hs_mods, eff_merge = _compute_silo_set(
+        main_pool, base_merge_set, deps, rdeps, cpu, num_workers, prefixes=SILO_PREFIXES
+    )
+    if not hs_mods:
+        return [], set(base_merge_set)
+    groups: list[set[str]] = [hs_mods]
+    if num_workers >= 10 and SILO_EXTRA_PREFIXES:
+        rem_pool = main_pool - hs_mods - (eff_merge - base_merge_set)
+        vg_mods, vg_merge = _compute_silo_set(
+            rem_pool, eff_merge, deps, rdeps, cpu, num_workers - 1, prefixes=SILO_EXTRA_PREFIXES
+        )
+        if vg_mods and not (vg_mods & hs_mods):
+            groups.append(vg_mods)
+            eff_merge = vg_merge
+    return groups, eff_merge
+
+
+def _assign_silo_workers(
+    worker_ids: list[str],
+    speed_by_w: dict[str, float],
+    silo_rems: list[set[str]],
+    rem_wave_cpu: float,
+    deps: dict[str, set[str]],
+    cpu: dict[str, float],
+) -> list[tuple[str, set[str]]]:
+    """Assign each barrier-free silo to the slowest remaining VM that finishes safely in time.
+
+    Assigning lighter silos first (e.g. ``VaughtConjecture`` ~260s @ 1.0x) places the
+    slowest ~1.25-1.30x VM on the lighter silo, removes that slow VM from every wave
+    barrier, and keeps the fastest 0.59-0.78x VMs in the wave pool for heavy modules.
+    """
+    non_empty = [s for s in silo_rems if s]
+    if not non_empty:
+        return []
+    n_wave = max(1, len(worker_ids) - len(non_empty))
+    avg_s = sum(speed_by_w.values()) / max(len(worker_ids), 1)
+    est_waves = (
+        (rem_wave_cpu * 1.16) / (n_wave * EFF_CORES_PER_RUNNER) * avg_s
+        + 5.5 * SYNC_OVERHEAD_S
+    )
+    margin = max(45.0, est_waves * 0.12)
+    cap = est_waves - margin
+
+    # Order lighter silos first so the slowest VM absorbs the lighter silo.
+    scored = []
+    for idx, s in enumerate(non_empty):
+        _, _, s_1x = _sim_4cpu(s, deps, cpu)
+        # Continuous 120-160 module silos saturate ~3.8 cores vs 2.95 in _sim_4cpu (~0.76x).
+        scored.append((s_1x * 0.78, idx, s))
+    scored.sort(key=lambda item: (item[0], item[1]))
+
+    avail = list(worker_ids)
+    chosen_by_idx: dict[int, tuple[str, set[str]]] = {}
+    for eff_1x, idx, s in scored:
+        safe = [w for w in avail if eff_1x * speed_by_w[w] <= cap]
+        if safe:
+            w = max(safe, key=lambda wid: (speed_by_w[wid], wid))
+        else:
+            w = min(avail, key=lambda wid: (speed_by_w[wid], wid))
+        avail.remove(w)
+        chosen_by_idx[idx] = (w, s)
+
+    return [chosen_by_idx[i] for i in range(len(non_empty))]
+
+
+def _plan_silos(plan: dict) -> list[dict]:
+    """Return all silo info records from a plan (supporting both ``silos`` and legacy ``silo``)."""
+    silos = plan.get("silos")
+    if isinstance(silos, list):
+        return [s for s in silos if isinstance(s, dict) and s.get("shard_id")]
+    silo_info = plan.get("silo")
+    if isinstance(silo_info, dict) and silo_info.get("shard_id"):
+        return [silo_info]
+    return []
 
 
 def _pick_silo_worker(
@@ -836,6 +926,7 @@ def _assemble_plan(
     rem_worker_ids: list[str] | None = None,
     rem_speeds: list[float] | None = None,
     silo_record: dict | None = None,
+    silo_records: list[dict] | None = None,
 ) -> dict:
     """Assemble and verify a complete schema-v3 shard plan."""
     num_waves = len(preserved_waves) + len(rem_waves)
@@ -896,21 +987,25 @@ def _assemble_plan(
         all_shards.extend(w_records)
         wave_records_by_idx.append(w_records)
 
-    silo_info: dict | None = None
+    all_silo_recs: list[dict] = list(silo_records or [])
+    if silo_record is not None and not all_silo_recs:
+        all_silo_recs = [silo_record]
+    silos_info: list[dict] = []
     silo_tbe: list[str] = []
-    if silo_record is not None:
-        owned.update(silo_record["upload_modules"])
-        all_shards.append(silo_record)
-        silo_tbe = [
-            m for m in silo_record["upload_modules"] if m.startswith("TopologyByExample.")
-        ]
-        silo_info = {
-            "worker": silo_record["worker"],
-            "shard_id": silo_record["id"],
-            "modules": silo_record["upload_count"],
-            "est_wall_s": silo_record["est_wall_s"],
-            "vm_speed": silo_record["vm_speed"],
-        }
+    for srec in all_silo_recs:
+        owned.update(srec["upload_modules"])
+        all_shards.append(srec)
+        silo_tbe.extend(
+            m for m in srec["upload_modules"] if m.startswith("TopologyByExample.")
+        )
+        silos_info.append({
+            "worker": srec["worker"],
+            "shard_id": srec["id"],
+            "modules": srec["upload_count"],
+            "est_wall_s": srec["est_wall_s"],
+            "vm_speed": srec["vm_speed"],
+        })
+    silo_info: dict | None = silos_info[0] if silos_info else None
 
     w0_recs = wave_records_by_idx[0] if wave_records_by_idx else []
     wave0_planned_cpu = {
@@ -957,6 +1052,7 @@ def _assemble_plan(
         "worker_speeds": speeds_map,
         "num_waves": num_waves,
         "silo": silo_info,
+        "silos": silos_info,
         "chosen_params": chosen_params,
         "wave0_planned_cpu": wave0_planned_cpu,
         "summary": {
@@ -964,7 +1060,7 @@ def _assemble_plan(
             "num_waves": num_waves,
             "waves_build_wall_s": round(total_build_wall, 1),
             "waves_sync_s": round(total_sync, 1),
-            "silo_est_wall_s": silo_info["est_wall_s"] if silo_info else 0.0,
+            "silo_est_wall_s": max((si["est_wall_s"] for si in silos_info), default=0.0),
             "merge_count": len(merge_mods),
             "merge_est_wall_s": round(m_wall, 1),
             "per_wave": wave_summaries,
@@ -1000,7 +1096,7 @@ def compute_plan(
     cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
 
     main_pool, base_merge_set = _compute_merge_set(all_mods, rdeps)
-    silo_mods, eff_merge_set = _compute_silo_set(
+    silo_groups, eff_merge_set = _compute_silo_groups(
         main_pool, base_merge_set, deps, rdeps, cpu, workers
     )
     pool0 = main_pool - (eff_merge_set - base_merge_set)
@@ -1061,26 +1157,30 @@ def compute_plan(
         0, worker_ids, w0_nodes, uniform_speeds, deps, rdeps, cpu
     )
 
-    silo_rem = silo_mods - w0_done
-    rem0 = pool0 - w0_done - silo_rem
+    silo_rems = [g - w0_done for g in silo_groups if g - w0_done]
+    silo_union = set().union(*silo_rems) if silo_rems else set()
+    rem0 = pool0 - w0_done - silo_union
     ord_r = _topo_order(rem0, deps)
     rcp: dict[str, float] = {}
     for u in reversed(ord_r):
         rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in rem0), default=0.0)
 
-    silo_record: dict | None = None
+    silo_records: list[dict] = []
     rem_worker_ids = list(worker_ids)
     rem_speeds = list(live_speeds)
-    if silo_rem:
+    if silo_rems:
         speed_by_w = {worker_ids[i]: live_speeds[i] for i in range(workers)}
         rem_wave_cpu = sum(cpu[m] for m in rem0)
-        silo_w = _pick_silo_worker(
-            worker_ids, speed_by_w, silo_rem, rem_wave_cpu, deps, cpu
+        assigned = _assign_silo_workers(
+            worker_ids, speed_by_w, silo_rems, rem_wave_cpu, deps, cpu
         )
-        silo_record = _make_silo_record(
-            silo_w, silo_rem, speed_by_w[silo_w], deps, rdeps, cpu
-        )
-        rem_worker_ids = [w for w in worker_ids if w != silo_w]
+        silo_worker_set: set[str] = set()
+        for silo_w, s_mods in assigned:
+            silo_records.append(
+                _make_silo_record(silo_w, s_mods, speed_by_w[silo_w], deps, rdeps, cpu)
+            )
+            silo_worker_set.add(silo_w)
+        rem_worker_ids = [w for w in worker_ids if w not in silo_worker_set]
         rem_speeds = [speed_by_w[w] for w in rem_worker_ids]
 
     rem_waves, _, chosen_params = _plan_remaining_waves(
@@ -1097,8 +1197,9 @@ def compute_plan(
         max_waves=max_waves,
     )
     chosen_params["max_cp_s"] = round(max_cp, 1)
-    if silo_record is not None:
-        chosen_params["silo_worker"] = silo_record["worker"]
+    if silo_records:
+        chosen_params["silo_worker"] = silo_records[0]["worker"]
+        chosen_params["silo_workers"] = [sr["worker"] for sr in silo_records]
 
     return _assemble_plan(
         all_mods=all_mods,
@@ -1114,7 +1215,7 @@ def compute_plan(
         rebalanced=worker_speeds is not None,
         rem_worker_ids=rem_worker_ids,
         rem_speeds=rem_speeds,
-        silo_record=silo_record,
+        silo_records=silo_records,
     )
 
 
@@ -1286,74 +1387,42 @@ def rebalance_plan(
 
     speed_by_w = {worker_ids[i]: speeds[i] for i in range(len(worker_ids))}
 
-    silo_prefixes = SILO_PREFIXES + SILO_EXTRA_PREFIXES if silo_expanded else SILO_PREFIXES
-    silo_mods, eff_merge_set = _compute_silo_set(
-        main_pool, base_merge_set, deps, rdeps, cpu, len(worker_ids), prefixes=silo_prefixes
+    silo_groups, eff_merge_set = _compute_silo_groups(
+        main_pool, base_merge_set, deps, rdeps, cpu, len(worker_ids)
     )
-
-    # At after_wave == 0, if the fastest VM can absorb the independent VaughtConjecture
-    # subtree alongside HSFormal/TauCeti/OAI with comfortable margin before waves end,
-    # expand the barrier-free silo so the fastest VM doesn't sit idle for ~3 minutes.
-    if after_wave == 0 and silo_mods and SILO_EXTRA_PREFIXES:
-        exp_mods, exp_merge = _compute_silo_set(
-            main_pool,
-            base_merge_set,
-            deps,
-            rdeps,
-            cpu,
-            len(worker_ids),
-            prefixes=SILO_PREFIXES + SILO_EXTRA_PREFIXES,
-        )
-        exp_extra = exp_mods - silo_mods
-        # Only expand if none of the newly added merge consumers were already built in Wave 0.
-        new_merge = exp_merge - eff_merge_set
-        if exp_extra and not (new_merge & w0_owned):
-            exp_rem = exp_mods - w0_owned
-            exp_pool0 = main_pool - (exp_merge - base_merge_set)
-            exp_wave_rem = exp_pool0 - already_owned - exp_rem
-            _, _, exp_1x = _sim_4cpu(exp_rem, deps, cpu)
-            n_wave = max(1, len(worker_ids) - 1)
-            avg_s = sum(speeds) / max(len(worker_ids), 1)
-            est_waves = (
-                (sum(cpu[m] for m in exp_wave_rem) * 1.18)
-                / (n_wave * EFF_CORES_PER_RUNNER)
-                * avg_s
-                + 5.0 * SYNC_OVERHEAD_S
-            )
-            # Barrier-free silo runs 260-300+ modules continuously across all 4 vCPUs (~3.9x
-            # effective cores vs 2.95x in _sim_4cpu, plus Wave-0 shrinkage toward 1.0 on the
-            # fastest VM -> ~0.68x of _sim_4cpu * w0_speed in live CI runs).
-            if exp_1x * 0.68 * min(speeds) <= est_waves - 20.0:
-                silo_mods = exp_mods
-                eff_merge_set = exp_merge
-                silo_expanded = True
-
     pool0 = main_pool - (eff_merge_set - base_merge_set)
 
-    silo_rem = silo_mods - w0_owned
-    rem = pool0 - already_owned - silo_rem
+    silo_rems = [g - w0_owned for g in silo_groups if g - w0_owned]
+    silo_union = set().union(*silo_rems) if silo_rems else set()
+    rem = pool0 - already_owned - silo_union
     order = _topo_order(rem, deps)
     rcp: dict[str, float] = {}
     for u in reversed(order):
         rcp[u] = cpu[u] + max((rcp[w] for w in rdeps[u] if w in rem), default=0.0)
 
-    silo_record: dict | None = None
+    silo_records: list[dict] = []
     rem_worker_ids = list(worker_ids)
     rem_speeds = list(speeds)
-    if silo_rem:
-        old_silo = old_plan.get("silo")
-        if after_wave >= 1 and isinstance(old_silo, dict) and old_silo.get("worker") in speed_by_w:
-            silo_w = str(old_silo["worker"])
-        elif silo_expanded:
-            silo_w = min(worker_ids, key=lambda w: (speed_by_w[w], w))
+    if silo_rems:
+        old_silos = _plan_silos(old_plan)
+        if after_wave >= 1 and len(old_silos) == len(silo_rems) and all(
+            str(os_i.get("worker", "")) in speed_by_w for os_i in old_silos
+        ):
+            assigned = [
+                (str(old_silos[idx]["worker"]), silo_rems[idx])
+                for idx in range(len(silo_rems))
+            ]
         else:
-            silo_w = _pick_silo_worker(
-                worker_ids, speed_by_w, silo_rem, sum(cpu[m] for m in rem), deps, cpu
+            assigned = _assign_silo_workers(
+                worker_ids, speed_by_w, silo_rems, sum(cpu[m] for m in rem), deps, cpu
             )
-        silo_record = _make_silo_record(
-            silo_w, silo_rem, speed_by_w[silo_w], deps, rdeps, cpu
-        )
-        rem_worker_ids = [w for w in worker_ids if w != silo_w]
+        silo_worker_set: set[str] = set()
+        for silo_w, s_mods in assigned:
+            silo_records.append(
+                _make_silo_record(silo_w, s_mods, speed_by_w[silo_w], deps, rdeps, cpu)
+            )
+            silo_worker_set.add(silo_w)
+        rem_worker_ids = [w for w in worker_ids if w not in silo_worker_set]
         rem_speeds = [speed_by_w[w] for w in rem_worker_ids]
 
     rem_waves, _, chosen_params = _plan_remaining_waves(
@@ -1373,10 +1442,9 @@ def rebalance_plan(
     chosen_params["measured_workers"] = measured_count
     chosen_params["speed_min"] = round(min(speeds), 3)
     chosen_params["speed_max"] = round(max(speeds), 3)
-    if silo_expanded:
-        chosen_params["silo_expanded"] = True
-    if silo_record is not None:
-        chosen_params["silo_worker"] = silo_record["worker"]
+    if silo_records:
+        chosen_params["silo_worker"] = silo_records[0]["worker"]
+        chosen_params["silo_workers"] = [sr["worker"] for sr in silo_records]
 
     new_plan = _assemble_plan(
         all_mods=all_mods,
@@ -1392,7 +1460,7 @@ def rebalance_plan(
         rebalanced=True,
         rem_worker_ids=rem_worker_ids,
         rem_speeds=rem_speeds,
-        silo_record=silo_record,
+        silo_records=silo_records,
     )
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1423,22 +1491,21 @@ def verify_plan(
                 seen[m] = sid
                 wave_mods[wi].add(m)
 
-    silo_mods: set[str] = set()
-    silo_info = plan.get("silo")
-    if isinstance(silo_info, dict) and silo_info.get("shard_id"):
+    w0_set = wave_mods[0] if wave_mods else set()
+    for silo_info in _plan_silos(plan):
         sid = str(silo_info["shard_id"])
         s = plan["shards"][sid]
+        this_silo: set[str] = set()
         for m in s["upload_modules"]:
             if m in seen:
                 raise AssertionError(f"Module {m} owned by both {seen[m]} and {sid}")
             seen[m] = sid
-            silo_mods.add(m)
-        w0_set = wave_mods[0] if wave_mods else set()
-        for m in silo_mods:
-            bad = deps[m] - (silo_mods | w0_set)
+            this_silo.add(m)
+        for m in this_silo:
+            bad = deps[m] - (this_silo | w0_set)
             if bad:
                 raise AssertionError(
-                    f"Silo module {m} depends outside silo+w0: {sorted(bad)[:5]}"
+                    f"Silo module {m} depends outside {sid}+w0: {sorted(bad)[:5]}"
                 )
 
     for m in plan["merge"]["modules"]:
@@ -1712,11 +1779,10 @@ def _expected_artifacts(
 ) -> dict[str, str]:
     """Return ``{artifact_name: shard_id}`` expected for a wave or silo."""
     if silo:
-        silo_info = plan.get("silo")
-        if not isinstance(silo_info, dict) or not silo_info.get("shard_id"):
-            return {}
-        sid = str(silo_info["shard_id"])
-        return {f"lean-out-{sid}": sid}
+        return {
+            f"lean-out-{si['shard_id']}": str(si["shard_id"])
+            for si in _plan_silos(plan)
+        }
     assert wave_idx is not None
     if wave_idx < 0 or wave_idx >= len(plan["waves"]):
         return {}
@@ -2044,17 +2110,17 @@ def _print_plan_summary(prefix: str, plan: dict) -> None:
         for w in plan["waves"]
         for sid in w
     ]
-    silo_str = ""
-    silo_info = plan.get("silo")
-    if isinstance(silo_info, dict) and silo_info.get("shard_id"):
+    silo_parts: list[str] = []
+    for silo_info in _plan_silos(plan):
         sid = str(silo_info["shard_id"])
         digest_payload.append(
             (sid, plan["shards"][sid]["targets"], plan["shards"][sid]["upload_modules"])
         )
-        silo_str = (
-            f", silo={sid}({silo_info['modules']}m,{silo_info['est_wall_s']}s"
+        silo_parts.append(
+            f"{sid}({silo_info['modules']}m,{silo_info['est_wall_s']}s"
             f"@{silo_info['vm_speed']}x)"
         )
+    silo_str = (", silos=[" + ", ".join(silo_parts) + "]") if silo_parts else ""
     digest = hashlib.sha256(
         json.dumps(digest_payload, separators=(",", ":")).encode("utf-8")
     ).hexdigest()[:12]
@@ -2173,8 +2239,9 @@ def main(argv: list[str] | None = None) -> int:
     p_isilo.add_argument("--plan", type=Path, required=True)
     p_isilo.add_argument("--worker", required=True)
 
-    p_sshard = sub.add_parser("silo-shard", help="Print the silo shard ID if present")
+    p_sshard = sub.add_parser("silo-shard", help="Print the silo shard ID (optionally for worker W)")
     p_sshard.add_argument("--plan", type=Path, required=True)
+    p_sshard.add_argument("--worker", default=None)
 
     p_wait = sub.add_parser(
         "wait-wave", help="Wait via ETag-cached polling until wave or silo artifacts are ready"
@@ -2291,21 +2358,26 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "has-silo":
         plan = json.loads(args.plan.read_text(encoding="utf-8"))
-        silo_info = plan.get("silo")
-        return 0 if isinstance(silo_info, dict) and silo_info.get("shard_id") else 1
+        return 0 if _plan_silos(plan) else 1
 
     if args.cmd == "is-silo":
         plan = json.loads(args.plan.read_text(encoding="utf-8"))
-        silo_info = plan.get("silo")
-        if isinstance(silo_info, dict) and str(silo_info.get("worker", "")) == str(args.worker):
-            return 0
+        for silo_info in _plan_silos(plan):
+            if str(silo_info.get("worker", "")) == str(args.worker):
+                return 0
         return 1
 
     if args.cmd == "silo-shard":
         plan = json.loads(args.plan.read_text(encoding="utf-8"))
-        silo_info = plan.get("silo")
-        if isinstance(silo_info, dict) and silo_info.get("shard_id"):
-            print(silo_info["shard_id"])
+        silos = _plan_silos(plan)
+        if args.worker is not None:
+            for silo_info in silos:
+                if str(silo_info.get("worker", "")) == str(args.worker):
+                    print(silo_info["shard_id"])
+                    return 0
+            return 1
+        if silos:
+            print(silos[0]["shard_id"])
             return 0
         return 1
 
