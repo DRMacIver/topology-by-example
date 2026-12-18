@@ -389,8 +389,14 @@ public import TopologyByExample.Spaces.CofiniteLeftRayRat
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
+public import TopologyByExample.Spaces.CofiniteSpokes
 public import TopologyByExample.Spaces.CofiniteSuspension
 public import TopologyByExample.Spaces.CofiniteTrace
+public import TopologyByExample.Spaces.CofiniteTree
+public import TopologyByExample.Spaces.CofiniteTreeBasis
+public import TopologyByExample.Spaces.CofiniteTreeCompact
+public import TopologyByExample.Spaces.CofiniteTreeCovers
+public import TopologyByExample.Spaces.CofiniteTreeSequences
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CoherentFan
@@ -453,6 +459,7 @@ public import TopologyByExample.Spaces.CompleteQBranchingTree.Noncompact
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeDihedral.Properties
 public import TopologyByExample.Spaces.ConeLexicographicSquare
+public import TopologyByExample.Spaces.ConeTree
 public import TopologyByExample.Spaces.ConnectedLongPlankCorkscrew
 public import TopologyByExample.Spaces.ContactAction
 public import TopologyByExample.Spaces.ContactExtras
@@ -1204,6 +1211,7 @@ public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Spaces.WithGenericPoint
 public import TopologyByExample.Theorems.AlexandrovBiconnectedCoherent
 public import TopologyByExample.Theorems.AlexandrovDSpaceScattered
+public import TopologyByExample.Theorems.AlexandrovSequences
 public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AnticompactRadialPSpace
@@ -1285,6 +1293,7 @@ public import TopologyByExample.Theorems.CofinitePairs
 public import TopologyByExample.Theorems.CofiniteRow
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CofiniteTopologyHomogeneous
+public import TopologyByExample.Theorems.CoherentSeparation
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
@@ -1601,6 +1610,9 @@ public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.Filters.IdempotentHomogeneousFilter
 public import TopologyByExample.Theorems.FiniteCovers
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
+public import TopologyByExample.Theorems.FiniteLeafCovers
+public import TopologyByExample.Theorems.FiniteLeafExtension
+public import TopologyByExample.Theorems.FiniteLeafSequences
 public import TopologyByExample.Theorems.FiniteLocalCover
 public import TopologyByExample.Theorems.FiniteNeighbourhoods
 public import TopologyByExample.Theorems.FiniteT0
@@ -1754,6 +1766,7 @@ public import TopologyByExample.Theorems.MillerGlobalSeparator
 public import TopologyByExample.Theorems.MillerPlaneContinuum
 public import TopologyByExample.Theorems.MillerStageCurves
 public import TopologyByExample.Theorems.MillerStripGraphs
+public import TopologyByExample.Theorems.MoreCoherentProducts
 public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.Morita.BImpliesC
 public import TopologyByExample.Theorems.Morita.Balogh.Assembly
@@ -1800,6 +1813,7 @@ public import TopologyByExample.Theorems.NumberOfOpenSets.Directed
 public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
 public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound
 public import TopologyByExample.Theorems.OmegaIncidenceFactor
+public import TopologyByExample.Theorems.OpenExtensionRegular
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
@@ -1927,6 +1941,7 @@ public import TopologyByExample.Theorems.ScatteredActions
 public import TopologyByExample.Theorems.ScatteredED
 public import TopologyByExample.Theorems.ScatteredEDCardinal
 public import TopologyByExample.Theorems.ScatteredEDReduction
+public import TopologyByExample.Theorems.ScatteredLocalPaths
 public import TopologyByExample.Theorems.ScatteredMetricRefinement
 public import TopologyByExample.Theorems.ScatteredMetrization
 public import TopologyByExample.Theorems.ScatteredOpenOrbits

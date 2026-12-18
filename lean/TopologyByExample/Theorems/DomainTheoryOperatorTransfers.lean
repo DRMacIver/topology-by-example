@@ -2069,7 +2069,8 @@ private theorem specLE_prod_iff {p q : X × Y} :
   rcases q with ⟨x₂, y₂⟩
   simp only [specLE_iff_specializes, specializes_prod]
 
-private theorem saturation_singleton_prod (p : X × Y) :
+/-- Saturating a singleton in a product amounts to saturating each coordinate. -/
+theorem saturation_singleton_prod (p : X × Y) :
     saturation ({p} : Set (X × Y)) = saturation ({p.1} : Set X) ×ˢ saturation ({p.2} : Set Y) := by
   ext ⟨a, b⟩
   simp [saturation_singleton_eq, specLE_prod_iff]
@@ -2080,7 +2081,8 @@ private theorem isSaturated_prod {S : Set X} {T : Set Y} (hS : IsSaturated S) (h
     ⟨isSaturated_iff_forall_specLE.1 hS p.1 hp.1 q.1 (specLE_prod_iff.1 hpq).1,
       isSaturated_iff_forall_specLE.1 hT p.2 hp.2 q.2 (specLE_prod_iff.1 hpq).2⟩
 
-private theorem isCompact_slice_of_isCompact_isSaturated {K : Set (X × Y)}
+/-- Each section of a compact saturated set is compact and saturated. -/
+theorem isCompact_slice_of_isCompact_isSaturated {K : Set (X × Y)}
     (hK : IsCompact K) (hS : IsSaturated K) (y : Y) :
     IsCompact {x : X | (x, y) ∈ K} ∧ IsSaturated {x : X | (x, y) ∈ K} := by
   refine ⟨?_, isSaturated_iff_forall_specLE.2 fun a ha b hab ↦
