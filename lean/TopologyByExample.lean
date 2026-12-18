@@ -2124,6 +2124,7 @@ public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SubmetrizableCccCard
 public import TopologyByExample.Theorems.SubmetrizableRadial
+public import TopologyByExample.Theorems.SupportBases
 public import TopologyByExample.Theorems.SupportLocal
 public import TopologyByExample.Theorems.SupportMore
 public import TopologyByExample.Theorems.SupportTrace
