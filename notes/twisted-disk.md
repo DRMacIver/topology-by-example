@@ -1,6 +1,9 @@
 # A locally connected perfectly normal compactum with no paths between fibres
 
-**Status.** Informal proof under CH, not Lean-verified. This concerns the
+**Status.** Formalised under CH in [TwistedDisk.lean](../lean/TopologyByExample/Spaces/TwistedDisk.lean).
+The results are `exists_disk`, `exists_over_sphere`, and `not_tree_implication`.
+The last takes CH and the absence of a binary Souslin tree as hypotheses.
+Jensen's joint consistency result is an external input. This concerns the
 proposed implication from failure of local path connectedness to the existence
 of a Suslin tree in the setting of Volume 1.
 
@@ -53,6 +56,16 @@ sends the ordinary direction to the requested value. Interpolate on successive
 closed radial intervals by paths in the circle and extend constantly above
 the first radius. The only possible accumulation of the prescribed radii
 is zero, outside the domain. Empty lists allow a constant rotation.
+
+The [Lean construction](../lean/TopologyByExample/Theorems/TwistedDisk/Selection.lean)
+allows the centre to be an isolated point of an earlier closed set and
+omits that test. This still loses only countably many centres per closed set.
+It also allows the centre to be the starting point of a path. Instead of
+using the first hit, [the obstruction](../lean/TopologyByExample/Theorems/TwistedDisk/Block.lean)
+uses a boundary point of the set of hitting times. Images of shrinking
+time windows there are additional tests of type (1). The same rotation
+now obstructs every continuous choice of direction on the given path,
+including when the path pauses at the centre.
 
 ## The space
 
@@ -136,7 +149,7 @@ All fibres are path connected, proving the claim.
 Jensen's consistency theorem gives CH together with no Suslin trees
 (see [this account, §4](https://rntay.com/files/forcing-suslin.pdf#page=25)).
 Thus, relative to consistency of ZFC, failure of local path connectedness
-under these hypotheses does not imply a Suslin tree. The disk also
+under these hypotheses does not imply a Suslin tree. The following transfer observations are informal. The disk also
 supplies a starting point for the usual cone, sum and blow-up constructions
 for 681, 687, 696, 1025, 1238 and 1461. This gives an alternative conditional
 witness, not a ZFC witness or a nonexistence model. The argument does not

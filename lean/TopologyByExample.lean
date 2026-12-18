@@ -1157,6 +1157,7 @@ public import TopologyByExample.Spaces.TreeIncidence
 public import TopologyByExample.Spaces.TreeOverBeta
 public import TopologyByExample.Spaces.TripledUltrafilter
 public import TopologyByExample.Spaces.TsabanDSpace
+public import TopologyByExample.Spaces.TwistedDisk
 public import TopologyByExample.Spaces.TwoEndedQuadrant
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.TwoLimitSequence
