@@ -1554,6 +1554,15 @@ public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotRealcompact
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.SigmaMetacompact
 public import TopologyByExample.Theorems.CrookedPlaneRefinement
+public import TopologyByExample.Theorems.Crossing.CompactLift
+public import TopologyByExample.Theorems.Crossing.Coordinates
+public import TopologyByExample.Theorems.Crossing.Criterion
+public import TopologyByExample.Theorems.Crossing.HeightSelection
+public import TopologyByExample.Theorems.Crossing.PathAvoidance
+public import TopologyByExample.Theorems.Crossing.Projection
+public import TopologyByExample.Theorems.Crossing.ResidualHeight
+public import TopologyByExample.Theorems.Crossing.Suslinian
+public import TopologyByExample.Theorems.Crossing.SuslinianFibres
 public import TopologyByExample.Theorems.CubeAndUpperPlane
 public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CuratedPruningPass1

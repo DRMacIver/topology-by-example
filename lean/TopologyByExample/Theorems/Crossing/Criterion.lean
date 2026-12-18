@@ -32,7 +32,7 @@ variable {X : Type} [TopologicalSpace X]
 
 /-- Every two nonempty open sets inside a connected open set are met by a connected
 second-countable subspace contained in that open set. -/
-def HasCrossings (X : Type) [TopologicalSpace X] : Prop :=
+@[expose] def HasCrossings (X : Type) [TopologicalSpace X] : Prop :=
   ∀ U : Set X, IsOpen U → IsConnected U →
     ∀ A B : Set X, IsOpen A → IsOpen B → A.Nonempty → B.Nonempty → A ⊆ U → B ⊆ U →
       ∃ T : Set X, T ⊆ U ∧ IsConnected T ∧ SecondCountableTopology T ∧
