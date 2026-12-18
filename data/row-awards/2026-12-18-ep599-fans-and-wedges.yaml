@@ -7,9 +7,9 @@ model: "GPT-6"
 scope: all
 base_snapshot: 2026-12-18-ep599-components-and-seeds
 head_snapshot: 2026-12-18-ep599-fans-and-wedges
-delta_bits_mature: 1.008959
+delta_bits_mature: 1.03843
 delta_bits_cooldown: 0.0
-points: 3026
+points: 3115
 waived: false
 notes: >-
   Coproducts and one-point extensions transfer sequence selection properties,

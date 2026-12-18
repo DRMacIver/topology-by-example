@@ -4051,8 +4051,8 @@ snapshots:
       remaining_bits_zfc: 0.155
 - id: 2026-12-18-ep599-fans-and-wedges
   date: '2026-12-18'
-  timestamp: '2026-12-18T02:29:04Z'
-  commit: 03932423e
+  timestamp: '2026-12-18T02:37:13Z'
+  commit: 422d5d520
   label: Convergent fans, Choquet strategies and covering dimension of wedges
   main:
     n_props: 68
@@ -4074,11 +4074,11 @@ snapshots:
     l_zfc_named: 1017
     u_zfc_reduced: 112762218962957025331
     u_cons_reduced: 50784120321986396126
-    l_zfc_closure: 257910150
+    l_zfc_closure: 263232823
     l_cons_named: 1114
     backend: pyganak
-    remaining_bits: 38.0941
-    remaining_bits_zfc: 38.6696
+    remaining_bits: 38.0647
+    remaining_bits_zfc: 38.6401
   studies:
     biconnected-polish-spaces:
       n_props: 12
