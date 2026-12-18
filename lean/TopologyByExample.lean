@@ -1883,6 +1883,9 @@ public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NetworkExtensions
 public import TopologyByExample.Theorems.NetworkKernels
 public import TopologyByExample.Theorems.NetworkMultiplicity
+public import TopologyByExample.Theorems.FibreRecognition
+public import TopologyByExample.Theorems.QuotientLifts
+public import TopologyByExample.Theorems.DoubleRecognition
 public import TopologyByExample.Theorems.NetworkPairs
 public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
