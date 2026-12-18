@@ -486,6 +486,42 @@ def test_pick_problem_cli_formats(tmp_path, capsys):
     assert "lake build --wfail" in prompt_out
 
 
+def test_leaderboard_explains_totals_and_links_to_awards(tmp_path, monkeypatch):
+    import shutil
+
+    from test_site import FIXTURE, leanify
+    from topology_by_example import scoring
+
+    content_dir = leanify(shutil.copytree(FIXTURE, tmp_path / "content"))
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+    awards = [
+        scoring.RowAward(id="curves", date="2026-12-18", contributor="Ada Lovelace", scope="all",
+                         base_snapshot="a", head_snapshot="b", delta_bits_mature=0.125,
+                         delta_bits_cooldown=0, points=375, model="Claude Opus / GPT-5"),
+        scoring.RowAward(id="fans", date="2026-12-18", contributor="Grace Hopper", scope="all",
+                         base_snapshot="b", head_snapshot="c", delta_bits_mature=0.25,
+                         delta_bits_cooldown=0, points=750, model="GPT-5"),
+    ]
+    monkeypatch.setattr(scoring, "load_row_awards", lambda path: awards)
+    out = tmp_path / "site"
+    build_site(out, content_dir, config=SiteConfig(
+        lean_dir=None, open_problems_catalogue=cat_path, open_problems_solutions=sol_path,
+        source_base_url="https://example.org/source",
+    ), with_sources=False)
+    page = (out / "problems" / "leaderboard.html").read_text()
+    contributors, models = page.split('<h2 id="agents-h">')
+    assert "Bounds bits" not in page and "Bounties</th>" not in page and "Bonuses</th>" not in page
+    assert contributors.index("Grace Hopper") < contributors.index("Ada Lovelace")
+    assert "<strong>750</strong>" in contributors and "<strong>575</strong>" in contributors
+    assert "0.125000 bits" in contributors and "<dd>375</dd>" in contributors
+    assert "resolved/index.html?contributor=Ada%20Lovelace" in contributors
+    assert "resolved/index.html?agent=Claude%20Opus" in models
+    assert "Claude Opus / GPT-5" in models and "Claude Opus / GPT-5" not in contributors
+    for section in (contributors, models):
+        assert section.count('href="https://example.org/source/data/row-awards/curves.yaml"') == 1
+        assert section.count('href="https://example.org/source/data/row-awards/fans.yaml"') == 1
+
+
 def test_open_problems_site_fixture_build(tmp_path):
     import shutil
 
