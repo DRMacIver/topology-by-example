@@ -743,6 +743,7 @@ and have a non-Menger square.
   two-point indiscrete space.
 - `TopologyByExample/Spaces/InterlockingInterval.lean`: the interlocking interval topology.
 - `TopologyByExample/Spaces/BinaryPrefix.lean` gives the upper set topology on finite binary words.
+- `TopologyByExample/CountableSpaces.lean` collects the constructions and criteria for the countable T₀ study in one import.
 - `TopologyByExample/Spaces/RootedFork.lean` and `SharedUltrafilter.lean` give countable semiregular examples with shared isolated points.
 - `TopologyByExample/Theorems/FiniteLocalCover.lean` gives a paracompactness criterion for Lindelöf spaces using finite covers of neighbourhood closures.
 - `TopologyByExample/Spaces/SelectorLadder.lean` constructs a countable scattered Fréchet–Urysohn space with connected neighbourhoods but no path to its tip.
@@ -755,6 +756,7 @@ and have a non-Menger square.
 - `TopologyByExample/Theorems/DispersionCompact.lean` proves focal point criteria for countable biconnected spaces.
 - `TopologyByExample/Theorems/DoubleLayer.lean`, `DoubleLayerCompact` and `DoubleLayerRegular` provide the two-sheet construction used in `DoubleLower`.
 - `TopologyByExample/Spaces/ShrinkingTreeWedge.lean` adds a convergent sequence to a union of trees of ultrafilter blocks.
+- `TopologyByExample/Spaces/ParityTree.lean` defines the parity tree. `ParityTreeBasis`, `ParityTreeLocal`, `ParityTreeLimits`, `ParityPath` and `ParityTreePoints` prove the neighbourhood, compactness, connectedness, coherence and path results.
 - `TopologyByExample/Spaces/RayTip.lean` adjoins a limit to the isolated vertices of a Khalimsky ray.
 - `TopologyByExample/Spaces/GolombFanCells.lean` and `GolombFan.lean` build a fan over the Golomb plane.
 - `TopologyByExample/Theorems/LeafLimit.lean` gives a topology with a limit of private leaves.
