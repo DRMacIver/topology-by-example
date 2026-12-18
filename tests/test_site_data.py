@@ -680,6 +680,7 @@ def test_cardinal_functions(built):
     assert t.unfloored["finite-presentation-22851dff"].parameters == (93, 93, 6, 42, 45, 42)
     assert t.unfloored["nonzero-sign-triples"].parameters == (26, 26, 8, 6, 12, 6)
     assert t.unfloored["antipodal-sign-triples"].parameters == (13, 13, 4, 3, 6, 3)
+    assert t.unfloored["two-pole-antipodal-sign-triples"].parameters == (15, 15, 4, 2, 6, 2)
     assert t.unfloored["sign-triple-symmetry-quotient"].parameters == (2197, 2197, 64, 27, 648, 27)
     for sid, raw in t.unfloored.items():
         assert set(raw.values) == set(t.functions)

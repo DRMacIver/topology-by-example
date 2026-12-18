@@ -13,6 +13,7 @@
 - [three-point-discrete, size, '=', '3', TopologyByExample.SmallCardinalities.fin_three]
 - [two-indiscrete-pairs, size, '=', '4', TopologyByExample.Cardinals.Sizes.twoIndiscretePairs]
 - [two-point-indiscrete, size, '=', '2', TopologyByExample.SmallCardinalities.pair]
+- [two-pole-antipodal-sign-triples, size, '=', '15', TopologyByExample.Cardinals.Unfloored.SignRanks.twoPole_size]
 - [sorgenfrey-line, networkWeight, '=', c, TopologyByExample.Cardinals.sorgenfrey_networkWeight]
 - [sorgenfrey-line, hereditaryDensity, '=', aleph0, TopologyByExample.Cardinals.sorgenfrey_hereditaryDensity]
 - [line-uncountably-many-origins, c, '≤', extent, TopologyByExample.Cardinals.Standard.continuum_le_extent_origins]

@@ -110,6 +110,7 @@ public import TopologyByExample.Cardinals.TinyBundle007
 public import TopologyByExample.Cardinals.TinyBundle008
 public import TopologyByExample.Cardinals.TinyBundle009
 public import TopologyByExample.Cardinals.TinyBundle010
+public import TopologyByExample.Cardinals.TwoPole
 public import TopologyByExample.Core
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.ForbiddenTriples.Generated.Sharpness
