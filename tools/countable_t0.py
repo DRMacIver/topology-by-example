@@ -2,11 +2,14 @@
 
 Run with uv run tools/countable_t0.py. The inventory and ranked gaps go to
 work/countable-t0/. Empty recipe fields mean this bounded search found no witness.
+Use --replay rows.csv to check the recipes against the current theory without
+searching for more constructions or changing the inventory on disk.
 """
 import argparse
 import csv
 from contextlib import closing
 from itertools import combinations
+from pathlib import Path
 
 from pysat.solvers import Solver
 from study_witness_search import search as study_search
@@ -271,13 +274,41 @@ def search(content, theory, profiles, minimum=100):
     print(f"{len(groups)} maximal unwitnessed groups affecting at least {minimum} rows")
 
 
+def replay_inventory(content, theory, profiles, inventory, supplements, minimum):
+    """Use only the recipe column and optional additional partial witnesses."""
+    props = list(content.main_properties)
+    rows = set(project(theory, props))
+    with inventory.open(newline="") as stream:
+        keys = {row["recipe"] for row in csv.DictReader(stream) if row["recipe"]}
+    keys.update(supplements)
+    profiles.update(constructions(content, theory, profiles, recipes(content)[()]))
+    pool = constructions(content, theory, profiles, keys)
+    for key, facts in pool.items():
+        if not AMBIENT <= facts:
+            raise ValueError(f"Cannot establish countable T₀ for {key}")
+    found = complete(props, pool)
+    if not found.keys() <= rows:
+        raise ValueError("A complete witness conflicts with the projection")
+    remaining = sorted(rows - found.keys())
+    print(f"{len(rows)} candidates, {len(found)} complete rows, {len(remaining)} unresolved")
+    groups = maximal_gaps(props, remaining, (masks(props, f) for f in pool.values()), minimum)
+    print(f"{len(groups)} maximal unwitnessed groups affecting at least {minimum} rows")
+    for hits, signs in groups.items():
+        print(hits.bit_count(), *signs)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--minimum-rows", type=int, default=100,
                         help="minimum support for the audit without a bound on signs")
+    parser.add_argument("--replay", type=Path, help="read recipes from a previous rows.csv")
+    parser.add_argument("--also", action="append", default=[], metavar="RECIPE",
+                        help="include an additional recipe during replay (repeatable)")
     args = parser.parse_args()
     if args.minimum_rows < 1:
         parser.error("--minimum-rows must be positive")
+    if args.also and not args.replay:
+        parser.error("--also requires --replay")
     content = load_content(REPO_ROOT / "content")
     variables, rules = canonical_rules(content)
     profiles = dict(named_profiles(content))
@@ -285,7 +316,10 @@ def main():
     rules.extend(guards[""])
     catalogue_evidence(content, variables, profiles, rules)
     with closing(_joint_theory(content, variables, rules, guards)) as theory:
-        search(content, theory, profiles, args.minimum_rows)
+        if args.replay:
+            replay_inventory(content, theory, profiles, args.replay, args.also, args.minimum_rows)
+        else:
+            search(content, theory, profiles, args.minimum_rows)
 
 
 def gaps(props, rows, pool):

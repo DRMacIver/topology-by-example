@@ -436,6 +436,29 @@ of the square, local compactness and local path connectedness.
 There are 227 minimal missing triples affecting 723 rows in total,
 with a maximum of 96 rows for one triple.
 
+One can check the 100-row threshold independently of the search
+heuristics. The 10,240 complete recipes together with five partial
+examples suffice. Starting with the corresponding inventory, run
+
+```sh
+uv run tools/countable_t0.py --replay work/countable-t0/rows.csv \
+  --also marked-rationals --also list-dispersion-space \
+  --also 'product(open-extension-arens-space,ray-tip)' \
+  --also 'wedge(sierpinski-space,marked-rationals)' \
+  --also shrinking-tree-wedge
+```
+
+This reads just the recipe column, recomputes each profile under
+the current theory and projects the SAT problem afresh. Omitting
+the five extra recipes isolates the contribution of complete profiles.
+
+Replaying this inventory at `61a9dd0f5`, after merging `c10162590`,
+gave 14,426 candidates, the same 10,240 complete profiles and 4,186
+unresolved rows. No unwitnessed conjunction reached 100 rows.
+The merged theory includes an independent proof of the same
+[countable compactness criterion](../../../../content/theorems/extremally-disconnected-countably-paracompact-pseudocompact-implies-countably-compact.md),
+so only one proof is retained.
+
 ## Method and scope
 
 The [script](../../../../tools/countable_t0.py) uses the unconditional
