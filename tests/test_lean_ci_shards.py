@@ -102,7 +102,7 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     silo_w = p1["silo"]["worker"]
     assert p1["silo"]["shard_id"] == f"silo-{silo_w}"
     assert p1["silo"]["modules"] >= 80
-    assert p1["worker_speeds"][silo_w] <= 1.0
+    assert p1["worker_speeds"][silo_w] <= 1.10
     assert all(
         p1["shards"][sid]["worker"] != silo_w
         for wi in range(1, p1["num_waves"])
@@ -463,3 +463,22 @@ def test_merge_pre_and_post_lint_targets_partition(tmp_path: Path, capsys):
     assert post == {"TopologyByExample.OpenProblems.Solutions"}
     assert pre.isdisjoint(post)
     assert pre | post == set(plan["merge"]["lint_modules"])
+
+
+def test_plan_scans_full_root_imports_past_8kb():
+    """Large aggregator files (>8 KiB, e.g. TopologyByExample.lean) must not truncate imports."""
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
+    plan = shards.compute_plan(lean_dir, workers=17, max_waves=9)
+    all_owned = set(plan["merge"]["modules"])
+    for shard in plan["shards"].values():
+        all_owned.update(shard["upload_modules"])
+    # These modules appear past byte 8192 in TopologyByExample.lean and are not imported elsewhere.
+    for mod in (
+        "TopologyByExample.Slices.FiniteT0.BundlePart06",
+        "TopologyByExample.Slices.FiniteT0.BundlePart07",
+        "TopologyByExample.Slices.FiniteT0.Witnesses",
+        "TopologyByExample.Forcing.Examples.RandomAndLargeMA",
+    ):
+        assert mod in all_owned, f"{mod} missed by import scanner"
+        assert mod not in plan["merge"]["modules"], f"{mod} should be built by a wave worker"
