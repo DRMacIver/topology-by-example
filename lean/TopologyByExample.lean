@@ -1297,6 +1297,7 @@ public import TopologyByExample.Theorems.ClosedCoverTransfers
 public import TopologyByExample.Theorems.ClosedPointActions
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosedRetracts
+public import TopologyByExample.Theorems.CocountableOrdinals
 public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
 public import TopologyByExample.Theorems.CofinitePairs
 public import TopologyByExample.Theorems.CofiniteRow
