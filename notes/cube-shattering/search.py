@@ -1,0 +1,176 @@
+"""Find a largest Boolean subcube of the full profile theory, or replay the experiment."""
+
+import argparse
+import hashlib
+import json
+from collections import Counter
+from dataclasses import replace
+from fractions import Fraction
+from itertools import product
+from pathlib import Path
+
+from pysat.examples.rc2 import RC2
+from pysat.formula import WCNF
+
+from topology_by_example.content import load_content
+from topology_by_example.modelcount import count_models
+from topology_by_example.profile_dag import exact_model_count, extract_theory_cnf, has_pyganak
+
+RULES = {
+    "k1-space-network-implies-countable-tightness",
+    "weakly-locally-compact-network-meta-lindelof-implies-para-lindelof",
+    "injectively-path-connected-isolated-implies-subsingleton",
+    "connected-locally-injectively-path-connected-isolated-implies-subsingleton",
+}
+# SHA-256 of sorted property names and sorted clauses before adding the four results.
+SAVED = {
+    "a4d86878cc455541850ca567dbc30ab88637930e0521352e4190d8f5021c0897": "cube.json",
+    "dac49160380e48c9c83ecd195662c0ae9e1f2d3a70029e95f717fbeca5e3158a": "cube-c10162590.json",
+}
+
+
+def clauses(theory, all_contexts):
+    result = set(theory.zfc_clauses)
+    if all_contexts:
+        for group in theory.conditional_clauses.values():
+            result.update(group)
+    return sorted(result)
+
+
+def check(n, cnf, fixed):
+    if not all(1 <= abs(x) <= n and -x not in fixed for x in fixed):
+        raise ValueError("Invalid partial assignment")
+    if any(fixed.isdisjoint(c) for c in cnf):
+        raise ValueError("Some clause can be falsified by a completion")
+
+
+def maxima(n, cnf, project=None):
+    """All optima, optionally one per distinct restriction to project."""
+    def selector(x):
+        return x if x > 0 else n - x
+
+    w = WCNF()
+    for c in cnf:  # TheoryCNF already drops tautologies.
+        w.append([selector(x) for x in c])
+    for i in range(1, n + 1):
+        w.append([-i, -(n + i)])
+        w.append([-i], weight=1)
+        w.append([-(n + i)], weight=1)
+
+    optimum = None
+    with RC2(w, solver="g4", adapt=True) as solver:
+        while (model := solver.compute()) is not None:
+            if optimum is None:
+                optimum = solver.cost
+            if solver.cost != optimum:
+                break
+            fixed = {x if x <= n else n - x for x in model if 1 <= x <= 2 * n}
+            check(n, cnf, fixed)
+            if len(fixed) != optimum:
+                raise ValueError("Inconsistent solver cost")
+            yield fixed
+            if project is None:
+                # No other optimum can strictly contain this set of fixed literals.
+                solver.add_clause([-selector(x) for x in fixed])
+            else:
+                # Block the exact three-way state (+, -, free) on the selected properties.
+                solver.add_clause([-selector(x) if x in fixed else selector(x)
+                                   for i in project for x in (i, -i)])
+
+
+def describe(names, fixed):
+    return {"true": [p for i, p in enumerate(names, 1) if i in fixed],
+            "free": [p for i, p in enumerate(names, 1) if i not in fixed and -i not in fixed]}
+
+
+def survivors(n, fixed, extra):
+    """Enumerate just the relevant free coordinates, then restore the other factors of two."""
+    relevant = {abs(x) for c in extra for x in c} - set(map(abs, fixed))
+    count = 0
+    for values in product(*[(i, -i) for i in sorted(relevant)]):
+        row = fixed.union(values)
+        if all(not row.isdisjoint(c) for c in extra):
+            count += 1
+    return count << (n - len(fixed) - len(relevant))
+
+
+def union_count(n, cubes, extra):
+    """Count the union under extra constraints by subtracting its complement."""
+    if len(cubes) == 1:
+        return survivors(n, cubes[0], extra)
+    common = set.intersection(*cubes)
+    base = [(x,) for x in common] + extra
+    outside = [tuple(-x for x in sorted(cube - common, key=abs)) for cube in cubes]
+    return count_models(base, n)[0] - count_models(base + outside, n)[0]
+
+
+def replay(content, theory, after, args):
+    # Recompute the characterisation clauses as well as the explicit implications.
+    old = replace(content, theorems={k: v for k, v in content.theorems.items() if k not in RULES})
+    before = clauses(extract_theory_cnf(old), args.all_contexts)
+    digest = hashlib.sha256(json.dumps([theory.all_props, before]).encode()).hexdigest()
+    print("Baseline SHA-256:", digest)
+    extra = sorted(set(after) - set(before))
+    if len(extra) != len(RULES) or set(before) - set(after):
+        raise ValueError("Expected exactly four additional clauses")
+
+    n = theory.nvars
+    support = sorted({abs(x) for c in extra for x in c})
+    print("Properties in pattern order:", *(theory.all_props[i - 1] for i in support))
+    cubes = list(maxima(n, before, None if args.census else support))
+    dim = n - len(cubes[0])
+    results, counts = {}, Counter()
+    for fixed in cubes:
+        pattern = "".join("+" if i in fixed else "-" if -i in fixed else "?" for i in support)
+        counts[pattern] += 1
+        if pattern not in results:
+            results[pattern] = Fraction(survivors(n, fixed, extra), 2**dim)
+    print("Before:", len(before), "clauses, maximum dimension", dim)
+    for pattern, fraction in sorted(results.items()):
+        print(pattern, fraction, f"({counts[pattern]} cubes)" if args.census else "")
+    print("Largest fraction left:", max(results.values()))
+    if args.census:
+        fixed_sets = {frozenset(map(abs, cube)) for cube in cubes}
+        print(len(cubes), "cubes with", len(fixed_sets), "distinct sets of free properties")
+        print("Always free:", n - len(set().union(*fixed_sets)))
+        print("Union before and after:", union_count(n, cubes, []), union_count(n, cubes, extra))
+    if args.global_count:
+        print("All rows before and after:", exact_model_count(n, before)[0],
+              exact_model_count(n, after)[0])
+    if digest in SAVED:
+        cube = json.loads(Path(__file__).with_name(SAVED[digest]).read_text())
+        fixed = {i if p in cube["true"] else -i for i, p in enumerate(theory.all_props, 1)
+                 if p not in cube["free"]}
+        check(n, before, fixed)
+        if describe(theory.all_props, fixed) != cube or n - len(fixed) != dim:
+            raise ValueError("Invalid saved optimum")
+        print("Saved cube:", survivors(n, fixed, extra), "of", 2**dim, "left")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--replay", action="store_true", help="measure the four rules on this checkout")
+    parser.add_argument("--census", action="store_true", help="replay and count all original cubes")
+    parser.add_argument("--global-count", action="store_true",
+                        help="replay and count the entire theory before and after (needs pyganak)")
+    parser.add_argument("--all-contexts", action="store_true",
+                        help="also require the full row to survive each conditional theory")
+    args = parser.parse_args()
+    if args.global_count and not has_pyganak():
+        parser.error("--global-count requires pyganak")
+    content = load_content(study_manifests=False)
+    if content.problems:
+        parser.error("\n".join(content.problems))
+    theory = extract_theory_cnf(content)
+    after = clauses(theory, args.all_contexts)
+    if args.replay or args.census or args.global_count:
+        replay(content, theory, after, args)
+    fixed = next(maxima(theory.nvars, after), None)
+    if fixed is None:
+        parser.error("The theory is inconsistent")
+    print("Current:", len(after), "clauses, maximum dimension", theory.nvars - len(fixed))
+    print(json.dumps(describe(theory.all_props, fixed), indent=2))
+
+
+if __name__ == "__main__":
+    main()
