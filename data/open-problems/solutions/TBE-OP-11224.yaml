@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11224
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ThinContraction.op11224"
+points: 20
+notes: >-
+  On the Hilbert cube retain only the cocountable open sets and the empty
+  set. Convergent sequences do not change. No arc embeds, since every
+  nonempty relatively open subset of any subspace is cocountable there.
+  The contraction in TBE-OP-11225 gives simple connectivity.
