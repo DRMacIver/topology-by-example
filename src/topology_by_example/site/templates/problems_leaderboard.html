@@ -133,7 +133,38 @@
 
 <section class="op-section" aria-labelledby="agents-h">
   <h2 id="agents-h">Models</h2>
-  {% if agents %}
+  {% set unified_models = site.unified_model_leaderboard() %}
+  {% set has_model_row_awards = unified_models|selectattr("row_points")|list %}
+  {% if has_model_row_awards %}
+  <div class="op-table-wrap">
+    <table class="op-table bounds-table">
+      <thead>
+        <tr>
+          <th scope="col">Rank</th>
+          <th scope="col">Model</th>
+          <th scope="col" class="num">Total</th>
+          <th scope="col" class="num">Bounds bits</th>
+          <th scope="col" class="num">Bounties</th>
+          <th scope="col" class="num">Bonuses</th>
+          <th scope="col" class="num">Operators</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in unified_models %}
+        <tr>
+          <td>#{{ r.rank }}</td>
+          <td><strong>{{ r.model }}</strong></td>
+          <td class="num"><strong>{{ "{:,}".format(r.total_points) }}</strong></td>
+          <td class="num">{{ "{:,}".format(r.row_points) }}{% if r.row_bits %} <span class="muted">({{ "%.2f"|format(r.row_bits) }}b)</span>{% endif %}</td>
+          <td class="num">{{ "{:,}".format(r.open_problem_points + r.bounty_points) }}{% if r.solved_problems %} <span class="muted">(<a href="{{ root }}problems/resolved/index.html?agent={{ r.model|urlencode }}" title="View verified resolutions using {{ r.model }}">{{ "{:,}".format(r.solved_problems) }}</a>)</span>{% endif %}</td>
+          <td class="num">{{ "{:,}".format(r.bonus_points) }}</td>
+          <td class="num">{{ r.contributors }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% elif agents %}
   <div class="op-table-wrap">
     <table class="op-table bounds-table">
       <thead>
@@ -163,7 +194,7 @@
     </table>
   </div>
   {% else %}
-  <p class="muted">Model standings appear automatically once the first verified proof lands in <code>data/open-problems/solutions/</code>.</p>
+  <p class="muted">Model standings appear automatically once the first verified proof lands in <code>data/open-problems/solutions/</code> or <code>data/row-awards/</code>.</p>
   {% endif %}
 </section>
 

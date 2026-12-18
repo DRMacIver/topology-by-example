@@ -1568,7 +1568,8 @@ def format_agent_prompt(
             f"pin `{bounty_pts}` for a full resolution, or `{entry.rating // 2}` for a "
             "one-sided consistency half award"
         )
-    from .scoring import POINTS_PER_BIT  # local import: scoring imports this module
+    from .scoring import POINTS_PER_BIT
+
     return (
         f"Work on open problem {entry.id}: {entry.title}\n\n"
         f"- **Bounty**: {bounty_desc} (Importance {entry.tier} · Difficulty {entry.difficulty})\n"

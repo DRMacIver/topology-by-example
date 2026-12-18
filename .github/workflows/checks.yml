@@ -1454,8 +1454,9 @@ jobs:
 
       # Warnings, including Mathlib's standard linter set, are errors. Modules that are up to date
       # replay their stored messages, so an old warning fails the build as a new one does.
-      # On cold runs, final-wave / silo modules (merge-pre) are already unpacked and read-only,
-      # so linting them in parallel with the tiny merge-root build overlaps ~14s off Bucket B.
+      # On cold runs, final-wave / silo modules (merge-pre) and RankExport's Cardinals.* imports
+      # are already unpacked and read-only, so linting merge-pre and running RankExport in parallel
+      # with the tiny merge-root build overlaps ~14s off Bucket B.
       - name: lake build --wfail
         id: build
         if: env.BUILD == 'true'
@@ -1463,13 +1464,22 @@ jobs:
         run: |
           if [ "${COLD:-}" = "true" ] && [ -f /tmp/lean-shard-plan.json ]; then
             python3 ../tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge-pre > /tmp/merge-pre-lint.txt
+            lint_pid=
             if [ -s /tmp/merge-pre-lint.txt ]; then
               echo "Running lake build --wfail in parallel with pre-merge lint ($(wc -l < /tmp/merge-pre-lint.txt) modules)..."
               (LEAN_NUM_THREADS=2 lake env python3 ../tools/lean_solution_lint.py --only --from-file /tmp/merge-pre-lint.txt) > /tmp/merge-pre-lint.log 2>&1 &
               lint_pid=$!
-              build_rc=0
-              lake build --wfail --fail-fast || build_rc=$?
-              lint_rc=0
+            fi
+            rank_pid=
+            if [ ! -f /tmp/rank-export-done ] && python3 -c 'import pathlib, re, sys; r = pathlib.Path(".lake/build/lib/lean"); imps = re.findall(r"^import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", pathlib.Path("../tools/RankExport.lean").read_text(), re.M); sys.exit(0 if imps and all((r / (m.replace(".", "/") + ".olean")).is_file() for m in imps) else 1)'; then
+              echo "Running RankExport.lean in parallel with lake build --wfail..."
+              (set -o pipefail; lake env lean --run ../tools/RankExport.lean | diff -u ../data/cardinal-ranks.tsv -) > /tmp/rank-export-pre.log 2>&1 &
+              rank_pid=$!
+            fi
+            build_rc=0
+            lake build --wfail --fail-fast || build_rc=$?
+            lint_rc=0
+            if [ -n "$lint_pid" ]; then
               wait "$lint_pid" || lint_rc=$?
               if [ "$lint_rc" -ne 0 ]; then
                 echo "::error::Pre-merge lint failed:"
@@ -1478,10 +1488,22 @@ jobs:
                 echo "=== Pre-merge lint passed ==="
                 tail -n 15 /tmp/merge-pre-lint.log
               fi
-              if [ "$build_rc" -ne 0 ]; then exit "$build_rc"; fi
-              if [ "$lint_rc" -ne 0 ]; then exit "$lint_rc"; fi
-              exit 0
             fi
+            rank_rc=0
+            if [ -n "$rank_pid" ]; then
+              wait "$rank_pid" || rank_rc=$?
+              if [ "$rank_rc" -ne 0 ]; then
+                echo "::error::Pre-merge RankExport failed:"
+                cat /tmp/rank-export-pre.log
+              else
+                echo "=== Pre-merge RankExport passed ==="
+                touch /tmp/rank-export-done
+              fi
+            fi
+            if [ "$build_rc" -ne 0 ]; then exit "$build_rc"; fi
+            if [ "$lint_rc" -ne 0 ]; then exit "$lint_rc"; fi
+            if [ "$rank_rc" -ne 0 ]; then exit "$rank_rc"; fi
+            exit 0
           fi
           lake build --wfail --fail-fast
 

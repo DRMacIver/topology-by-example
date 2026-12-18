@@ -2571,37 +2571,34 @@ fn effective_theory_signature(
     Vec<String>,
 ) {
     let spaces: Vec<usize> = kb
-        .kb
-        .spaces
+        .axiom_gated_spaces
         .iter()
-        .enumerate()
-        .filter(|(_, s)| !s.requires.is_empty() && s.requires.iter().all(|a| closed.contains(a)))
-        .map(|(i, _)| i)
+        .copied()
+        .filter(|&i| kb.kb.spaces[i].requires.iter().all(|a| closed.contains(a)))
         .collect();
     let imps: Vec<usize> = kb
-        .kb
-        .implications
+        .axiom_gated_implications
         .iter()
-        .enumerate()
-        .filter(|(_, t)| !t.axioms.is_empty() && t.axioms.iter().all(|a| closed.contains(a)))
-        .map(|(i, _)| i)
+        .copied()
+        .filter(|&i| kb.kb.implications[i].axioms.iter().all(|a| closed.contains(a)))
         .collect();
     let transfers: Vec<usize> = kb
-        .kb
-        .transfers
+        .axiom_gated_transfers
         .iter()
-        .enumerate()
-        .filter(|(_, t)| !t.axioms.is_empty() && t.axioms.iter().all(|a| closed.contains(a)))
-        .map(|(i, _)| i)
+        .copied()
+        .filter(|&i| kb.kb.transfers[i].axioms.iter().all(|a| closed.contains(a)))
         .collect();
-    let mut ind_cases: Vec<(usize, usize)> = Vec::new();
-    for (si, s) in kb.kb.spaces.iter().enumerate() {
-        for (ci, ic) in s.independent_cases.iter().enumerate() {
-            if !ic.axioms.is_empty() && ic.axioms.iter().all(|a| closed.contains(a)) {
-                ind_cases.push((si, ci));
-            }
-        }
-    }
+    let ind_cases: Vec<(usize, usize)> = kb
+        .axiom_gated_ind_cases
+        .iter()
+        .copied()
+        .filter(|&(si, ci)| {
+            kb.kb.spaces[si].independent_cases[ci]
+                .axioms
+                .iter()
+                .all(|a| closed.contains(a))
+        })
+        .collect();
     let card_ax: Vec<usize> = if include_card_axioms {
         let card_ax_names = [
             "ch",

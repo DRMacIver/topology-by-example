@@ -4431,6 +4431,10 @@ class Site:
         from ..scoring import compute_unified_leaderboard
         return compute_unified_leaderboard(self.catalogue, self.row_awards, self.bounties)
 
+    def unified_model_leaderboard(self):
+        from ..scoring import compute_unified_model_leaderboard
+        return compute_unified_model_leaderboard(self.catalogue, self.row_awards, self.bounties)
+
     def bounties_for_study(self, sid: str):
         return [b for b in self.bounties if b.study == sid and b.status in ("open", "half_claimed")]
 

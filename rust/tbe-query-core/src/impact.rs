@@ -7,7 +7,7 @@
 use crate::ast::{Atom, Formula, Quantifier, Sort, SpaceExpr};
 use crate::env::negate_lit;
 use crate::kb::KbIndex;
-use crate::sat::{Lit, SatSolver, SolveResult};
+use crate::sat::{Lit, SolveResult};
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet, VecDeque};
 
@@ -176,49 +176,41 @@ fn simulate_consequences(
     forbidden_lits: Option<&[(usize, bool)]>,
     ground_cell: Option<(&str, usize, bool)>,
 ) -> Vec<ResolvedOpenProblem> {
-    let mut sat = SatSolver::new();
     let num_props = kb.kb.properties.len();
-    let num_conds = kb.kb.conditions.len();
-    sat.ensure_vars(num_props + num_conds);
-
-    // Load all valid implications for the active axiom context.
-    for imp in &kb.kb.implications {
-        if !imp.axioms.iter().all(|a| axioms.contains(a)) {
-            continue;
-        }
-        let mut clause = Vec::new();
-        let mut ok = true;
-        for (p, pos) in &imp.hypotheses {
-            if let Some(&pi) = kb.prop_idx.get(p) {
-                clause.push(Lit::from_signed(pi, !*pos));
-            } else {
-                ok = false;
-                break;
+    let mut sat = kb.zfc_implication_sat.clone();
+    if !axioms.is_empty() {
+        for &imp_i in &kb.axiom_gated_implications {
+            let imp = &kb.kb.implications[imp_i];
+            if !imp.axioms.iter().all(|a| axioms.contains(a)) {
+                continue;
             }
-        }
-        for cid in &imp.conditions {
-            if let Some(&ci) = kb.cond_idx.get(cid) {
-                clause.push(Lit::neg(num_props + ci));
-            } else {
-                ok = false;
-                break;
+            let mut clause = Vec::new();
+            let mut ok = true;
+            for (p, pos) in &imp.hypotheses {
+                if let Some(&pi) = kb.prop_idx.get(p) {
+                    clause.push(Lit::from_signed(pi, !*pos));
+                } else {
+                    ok = false;
+                    break;
+                }
             }
-        }
-        if let Some((cp, cpos)) = &imp.conclusion {
-            if let Some(&pi) = kb.prop_idx.get(cp) {
-                clause.push(Lit::from_signed(pi, *cpos));
-            } else {
-                ok = false;
+            for cid in &imp.conditions {
+                if let Some(&ci) = kb.cond_idx.get(cid) {
+                    clause.push(Lit::neg(num_props + ci));
+                } else {
+                    ok = false;
+                    break;
+                }
             }
-        }
-        if ok {
-            sat.add_clause(clause);
-        }
-    }
-    for (ci, cond) in kb.kb.conditions.iter().enumerate() {
-        for (p, pos) in &cond.implied_by {
-            if let Some(&pi) = kb.prop_idx.get(p) {
-                sat.add_clause(vec![Lit::from_signed(pi, !*pos), Lit::pos(num_props + ci)]);
+            if let Some((cp, cpos)) = &imp.conclusion {
+                if let Some(&pi) = kb.prop_idx.get(cp) {
+                    clause.push(Lit::from_signed(pi, *cpos));
+                } else {
+                    ok = false;
+                }
+            }
+            if ok {
+                sat.add_clause(clause);
             }
         }
     }

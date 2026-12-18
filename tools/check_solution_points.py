@@ -61,6 +61,14 @@ from topology_by_example.open_problems import (  # noqa: E402
     half_points,
     problem_points,
 )
+from topology_by_example.scoring import (  # noqa: E402
+    POINTS_PER_BIT,
+    BoundsSnapshot,
+    ScopeBounds,
+    award_intervals_overlap,
+    load_bounds_history,
+    score_award_interval,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SOLUTIONS = "data/open-problems/solutions"
@@ -69,6 +77,7 @@ ROW_AWARDS = "data/row-awards"
 SNAPSHOTS = "data/bounds-history/snapshots.yaml"
 CATALOGUE = "notes/open-problems-survey/catalogue.json"
 FORMULA_SOURCE = "src/topology_by_example/open_problems.py"
+SCORING_SOURCE = "src/topology_by_example/scoring.py"
 
 Formula = Callable[[str, str], int]
 
@@ -167,6 +176,43 @@ def _credit(x: Mapping[str, Any]) -> tuple[str, str]:
     return (str(x.get("contributor") or "").strip(), str(x.get("model") or x.get("agent") or "").strip())
 
 
+def base_points_per_bit(source: str | None) -> int:
+    """Extract ``POINTS_PER_BIT`` from the base ref's ``scoring.py`` (falls back to current)."""
+    if not source:
+        return POINTS_PER_BIT
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return POINTS_PER_BIT
+    for node in tree.body:
+        if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            if node.target.id == "POINTS_PER_BIT" and node.value is not None:
+                try:
+                    val = ast.literal_eval(node.value)
+                    if isinstance(val, int) and not isinstance(val, bool) and val > 0:
+                        return val
+                except Exception:
+                    pass
+        elif isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id == "POINTS_PER_BIT":
+                    try:
+                        val = ast.literal_eval(node.value)
+                        if isinstance(val, int) and not isinstance(val, bool) and val > 0:
+                            return val
+                    except Exception:
+                        pass
+    return POINTS_PER_BIT
+
+
+def _snapshot_scope(snap: BoundsSnapshot, scope: str) -> ScopeBounds | None:
+    if scope == "all":
+        return snap.all_props or snap.main
+    if scope == "main":
+        return snap.main
+    return snap.studies.get(scope)
+
+
 def check(
     base_records: Mapping[str, Mapping[str, Any]],
     base_catalogue: Mapping[str, Any],
@@ -178,14 +224,17 @@ def check(
     base_row_awards: Mapping[str, Mapping[str, Any]] | None = None,
     row_awards: Mapping[str, Mapping[str, Any]] | None = None,
     snapshot_ids: set[str] | frozenset[str] | None = None,
-    base_snapshots: list[Mapping[str, Any]] | None = None,
-    snapshots: list[Mapping[str, Any]] | None = None,
+    snapshots: Mapping[str, BoundsSnapshot] | None = None,
+    base_snapshots: Mapping[str, BoundsSnapshot] | None = None,
+    points_per_bit: int = POINTS_PER_BIT,
     formula: Formula = problem_points,
 ) -> tuple[list[str], list[str]]:
     """Return (errors, notes) for records, bonuses, and row awards keyed by file stem."""
     errors, notes = [], []
     base_bonuses, bonuses = base_bonuses or {}, bonuses or {}
     base_row_awards, row_awards = base_row_awards or {}, row_awards or {}
+    if snapshot_ids is None and snapshots is not None:
+        snapshot_ids = set(snapshots)
 
     def base_rating(pid: str) -> int | None:
         return rating(pid, base_catalogue, formula)
@@ -333,8 +382,58 @@ def check(
                 f"row-award {stem}: non-waived row award must reference two distinct snapshots "
                 f"(base_snapshot={base_s!r}, head_snapshot={head_s!r})"
             )
-        if not waived and snapshots is not None and base_s and head_s and base_s != head_s:
-            errors += _check_row_award_points(stem, ra, snapshots)
+        if not waived and snapshots is not None and base_s in snapshots and head_s in snapshots and base_s != head_s:
+            scope_name = str(ra.get("scope") or "all").strip()
+            base_sb = _snapshot_scope(snapshots[base_s], scope_name)
+            head_sb = _snapshot_scope(snapshots[head_s], scope_name)
+            rep = None
+            if base_sb is None or head_sb is None:
+                errors.append(
+                    f"row-award {stem}: scope {scope_name!r} missing from {base_s!r} or {head_s!r}"
+                )
+            else:
+                eval_date = str(ra.get("date") or snapshots[head_s].date)
+                try:
+                    rep = score_award_interval(
+                        list(snapshots.values()),
+                        base_s,
+                        head_s,
+                        scope=scope_name,
+                        eval_date=eval_date,
+                        points_per_bit=points_per_bit,
+                    )
+                except ValueError as e:
+                    errors.append(f"row-award {stem}: cannot be scored: {e}")
+                    rep = None
+            if rep is not None:
+                d_mat = float(ra.get("delta_bits_mature") or 0.0)
+                d_cool = float(ra.get("delta_bits_cooldown") or 0.0)
+                if d_mat < -1e-9 or d_cool < -1e-9:
+                    errors.append(
+                        f"row-award {stem}: negative delta_bits (mature={d_mat}, cooldown={d_cool})"
+                    )
+                elif d_cool == 0.0:
+                    if abs(d_mat - rep.delta_bits_mature) > 1e-3:
+                        errors.append(
+                            f"row-award {stem}: delta_bits_mature={d_mat:.6f} does not match "
+                            f"{base_s} -> {head_s} ({rep.delta_bits_mature:.6f} bits)"
+                        )
+                    if isinstance(pts, int) and not isinstance(pts, bool) and pts != rep.points:
+                        errors.append(
+                            f"row-award {stem}: pins {pts} points; {base_s} -> {head_s} yields "
+                            f"{rep.points} points at {points_per_bit:,} pts/bit"
+                        )
+                else:
+                    if d_mat + d_cool > rep.delta_bits_total_old_props + 1e-3:
+                        errors.append(
+                            f"row-award {stem}: delta_bits_mature + delta_bits_cooldown "
+                            f"({d_mat + d_cool:.6f}) exceeds snapshot delta ({rep.delta_bits_total_old_props:.6f})"
+                        )
+                    if isinstance(pts, int) and not isinstance(pts, bool) and pts > rep.points:
+                        errors.append(
+                            f"row-award {stem}: pins {pts} points, exceeding undamped snapshot "
+                            f"maximum {rep.points} points at {points_per_bit:,} pts/bit"
+                        )
         notes.append(
             f"NEW ROW AWARD {stem}: {pts or 0} points"
             f"{' (waived)' if waived else ''} to {ra.get('contributor') or '-'} "
@@ -343,8 +442,9 @@ def check(
         )
 
     if snapshots is not None:
-        errors += _check_snapshot_history(base_snapshots or [], snapshots, notes)
-        errors += _check_award_overlaps(row_awards, snapshots)
+        errors += _check_award_overlaps(row_awards, list(snapshots))
+        if base_snapshots is not None:
+            errors += _check_snapshot_history(base_snapshots, snapshots, notes)
 
     for (pid, contributor, model), left in sorted(cover.items()):
         if left:
@@ -352,47 +452,9 @@ def check(
     return errors, notes
 
 
-def _history(snapshots: list[Mapping[str, Any]]):
-    from topology_by_example.scoring import BoundsSnapshot
-
-    return [BoundsSnapshot.from_dict(s) for s in snapshots]
-
-
-def _check_row_award_points(stem: str, ra: Mapping[str, Any], snapshots: list[Mapping[str, Any]]) -> list[str]:
-    """A new row award must pin exactly what the recorded snapshots pay for its interval."""
-    from topology_by_example.scoring import POINTS_PER_BIT, score_award_interval
-
-    scope = str(ra.get("scope") or "all")
-    try:
-        rep = score_award_interval(
-            _history(snapshots), str(ra["base_snapshot"]), str(ra["head_snapshot"]),
-            scope=scope, points_per_bit=POINTS_PER_BIT,
-        )
-    except (ValueError, KeyError) as e:
-        return [f"row-award {stem}: cannot be scored: {e}"]
-    errors = []
-    mature = float(ra.get("delta_bits_mature") or 0.0)
-    cooldown = float(ra.get("delta_bits_cooldown") or 0.0)
-    if abs(mature + cooldown - rep.effective_delta_bits) > 1e-3:
-        errors.append(
-            f"row-award {stem}: pins {mature + cooldown:.4f} bits but its snapshots close "
-            f"{rep.effective_delta_bits:.4f} (measured from the record low at or before the base)"
-        )
-    if ra.get("points") != rep.points:
-        errors.append(
-            f"row-award {stem}: pins {ra.get('points')!r} points but its snapshots pay {rep.points} "
-            f"({rep.effective_delta_bits:.4f} bits at {rep.points_per_bit:,} pts/bit, rounded down)"
-        )
-    return errors
-
-
-def _check_award_overlaps(
-    row_awards: Mapping[str, Mapping[str, Any]], snapshots: list[Mapping[str, Any]]
-) -> list[str]:
+def _check_award_overlaps(row_awards: Mapping[str, Mapping[str, Any]], order_ids: list[str]) -> list[str]:
     """No two paying row awards may claim the same step of the bounds history."""
-    from topology_by_example.scoring import award_intervals_overlap
-
-    order = {str(s.get("id")): i for i, s in enumerate(snapshots)}
+    order = {sid: i for i, sid in enumerate(order_ids)}
     spans = []
     for stem, ra in sorted(row_awards.items()):
         if ra.get("waived") or not ra.get("points"):
@@ -409,24 +471,18 @@ def _check_award_overlaps(
 
 
 def _check_snapshot_history(
-    base_snapshots: list[Mapping[str, Any]], snapshots: list[Mapping[str, Any]], notes: list[str]
+    base_snapshots: Mapping[str, BoundsSnapshot], snapshots: Mapping[str, BoundsSnapshot], notes: list[str]
 ) -> list[str]:
     """Recorded snapshots are immutable and keep their order; new ones are appended and reported."""
     errors = []
-    base_ids = [str(s.get("id")) for s in base_snapshots]
-    ids = [str(s.get("id")) for s in snapshots]
+    base_ids, ids = list(base_snapshots), list(snapshots)
     if ids[: len(base_ids)] != base_ids:
         errors.append("bounds snapshots: snapshots recorded at the base were removed or reordered")
-    now = {str(s.get("id")): s for s in snapshots}
-    for s in base_snapshots:
-        sid = str(s.get("id"))
-        if sid in now and now[sid] != s:
+    for sid, snap in base_snapshots.items():
+        if sid in snapshots and snapshots[sid].to_dict() != snap.to_dict():
             errors.append(f"bounds snapshot {sid}: changed since the base (recorded snapshots are immutable)")
     for sid in ids[len(base_ids):]:
-        notes.append(
-            f"NEW BOUNDS SNAPSHOT {sid}: added in this change; its numbers are not "
-            "recomputed by this check"
-        )
+        notes.append(f"NEW BOUNDS SNAPSHOT {sid}: added in this change; its numbers are not recomputed by this check")
     return errors
 
 
@@ -474,18 +530,24 @@ def load_base(ref: str) -> tuple[
     dict[str, dict[str, Any]],
     dict[str, dict[str, Any]],
     str | None,
+    str | None,
 ]:
     catalogue = json.loads(_git("show", f"{ref}:{CATALOGUE}"))
     try:
         source = _git("show", f"{ref}:{FORMULA_SOURCE}")
     except subprocess.CalledProcessError:
         source = None
+    try:
+        scoring_source = _git("show", f"{ref}:{SCORING_SOURCE}")
+    except subprocess.CalledProcessError:
+        scoring_source = None
     return (
         _read_yaml_dir(ref, SOLUTIONS),
         catalogue,
         _read_yaml_dir(ref, BONUSES),
         _read_yaml_dir(ref, ROW_AWARDS),
         source,
+        scoring_source,
     )
 
 
@@ -499,24 +561,21 @@ def _read_local(directory: str) -> dict[str, dict[str, Any]]:
     }
 
 
-def _snapshot_list(text: str | None) -> list[dict[str, Any]]:
-    if not text:
-        return []
+def _read_base_snapshots(ref: str) -> dict[str, BoundsSnapshot] | None:
+    try:
+        text = _git("show", f"{ref}:{SNAPSHOTS}")
+    except subprocess.CalledProcessError:
+        return None
     raw = yaml.safe_load(text) or {}
     snaps = raw.get("snapshots", []) if isinstance(raw, dict) else raw
-    return [s for s in snaps if isinstance(s, dict) and s.get("id")]
+    return {str(s["id"]): BoundsSnapshot.from_dict(s) for s in snaps}
 
 
-def _read_local_snapshots() -> list[dict[str, Any]]:
+def _read_local_snapshots() -> dict[str, BoundsSnapshot]:
     p = REPO_ROOT / SNAPSHOTS
-    return _snapshot_list(p.read_text(encoding="utf-8") if p.exists() else None)
-
-
-def _read_base_snapshots(ref: str) -> list[dict[str, Any]]:
-    try:
-        return _snapshot_list(_git("show", f"{ref}:{SNAPSHOTS}"))
-    except subprocess.CalledProcessError:
-        return []
+    if not p.exists():
+        return {}
+    return {s.id: s for s in load_bounds_history(p)}
 
 
 def load_working_tree() -> tuple[
@@ -524,7 +583,7 @@ def load_working_tree() -> tuple[
     dict[str, Any],
     dict[str, dict[str, Any]],
     dict[str, dict[str, Any]],
-    list[dict[str, Any]],
+    dict[str, BoundsSnapshot],
 ]:
     catalogue = json.loads((REPO_ROOT / CATALOGUE).read_text(encoding="utf-8"))
     return (
@@ -540,10 +599,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--base", required=True, help="git ref to compare against (e.g. the PR base)")
     args = ap.parse_args(argv)
-    base_records, base_catalogue, base_bonuses, base_row_awards, source = load_base(args.base)
+    base_records, base_catalogue, base_bonuses, base_row_awards, source, scoring_source = load_base(args.base)
     records, catalogue, bonuses, row_awards, snapshots = load_working_tree()
     formula, origin = base_formula(source)
-    print(f"Rating formula: {origin}.")
+    rate = base_points_per_bit(scoring_source)
+    print(f"Rating formula: {origin} (row rate: {rate:,} pts/bit).")
     errors, notes = check(
         base_records,
         base_catalogue,
@@ -553,9 +613,9 @@ def main(argv: list[str] | None = None) -> int:
         bonuses=bonuses,
         base_row_awards=base_row_awards,
         row_awards=row_awards,
-        snapshot_ids={str(x["id"]) for x in snapshots},
-        base_snapshots=_read_base_snapshots(args.base),
         snapshots=snapshots,
+        base_snapshots=_read_base_snapshots(args.base),
+        points_per_bit=rate,
         formula=formula,
     )
     for line in notes:

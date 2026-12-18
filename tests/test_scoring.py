@@ -311,6 +311,56 @@ def test_catalogue_bounty_multiplier_and_no_double_counting(tmp_path: Path):
     assert by_name["New Solver"].bounty_points == 400
 
 
+def test_unified_model_leaderboard_aggregates_row_awards():
+    from topology_by_example.scoring import RowAward, compute_unified_model_leaderboard
+
+    ra1 = RowAward(
+        id="2026-12-18-m1",
+        date="2026-12-18",
+        contributor="Alice",
+        model="Model Alpha",
+        scope="all",
+        base_snapshot="s0",
+        head_snapshot="s1",
+        delta_bits_mature=1.5,
+        delta_bits_cooldown=0.0,
+        points=4500,
+    )
+    ra2 = RowAward(
+        id="2026-12-18-m2",
+        date="2026-12-18",
+        contributor="Bob",
+        model="Model Alpha",
+        scope="all",
+        base_snapshot="s1",
+        head_snapshot="s2",
+        delta_bits_mature=0.5,
+        delta_bits_cooldown=0.0,
+        points=1500,
+    )
+    ra_waived = RowAward(
+        id="2026-12-18-waived",
+        date="2026-12-18",
+        contributor="Carol",
+        model="Model Beta",
+        scope="all",
+        base_snapshot="s0",
+        head_snapshot="s1",
+        delta_bits_mature=0.0,
+        delta_bits_cooldown=0.0,
+        points=0,
+        waived=True,
+    )
+    rows = compute_unified_model_leaderboard(None, row_awards=[ra1, ra2, ra_waived])
+    assert len(rows) == 1
+    assert rows[0].rank == 1
+    assert rows[0].model == "Model Alpha"
+    assert rows[0].total_points == 6000
+    assert rows[0].row_points == 6000
+    assert abs(rows[0].row_bits - 2.0) < 1e-9
+    assert rows[0].contributors == 2
+
+
 @pytest.mark.integration
 def test_repository_scoring_data_integrity():
     """Validate tracked bounds snapshots, obstruction bounties, and row awards against content/."""
