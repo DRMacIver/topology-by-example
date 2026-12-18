@@ -112,8 +112,9 @@ verification run in parallel:
    - A "Verification" section (updated as local checks finish).
    - A `Supersedes #...` line listing all consolidated PR numbers.
    - The standard AI disclosure sentence (`AGENTS.md`).
-3. Enable auto-merge on the unified PR (`gh pr merge <UNIFIED-PR> --merge --auto`) so it lands automatically
-   once all required Checks pass while preserving commit ancestry.
+3. **Do not** run `gh pr merge --auto`: because the repository ruleset / branch protection on `main` is
+   disabled, `--auto` merges immediately without waiting for CI. Leave the unified PR open while CI and local
+   verification run, and merge it manually once all checks are green (Section 7).
 4. Cancel any in-progress or queued GitHub Actions workflow runs on the superseded PR branches so they do not
    compete for runners with the unified PR:
    ```sh
@@ -153,13 +154,18 @@ TBX_SITE_JOBS=1 uv run pytest
 
 If any local or CI check fails, fix the issue, commit, and push so CI restarts promptly.
 
-## 7. Monitor until merge and close superseded PRs
+## 7. Monitor CI, merge manually, and close superseded PRs
 
-1. Monitor the unified PR's CI checks until it merges (use `schedule` timers or periodic checks rather than
-   tight polling loops; if a check fails, investigate, push a fix, and keep monitoring).
-2. Once the unified PR is merged onto `main`, verify that every superseded PR is closed; for any that remain
+1. Monitor the unified PR's CI checks until every required check is green (use `schedule` timers or periodic
+   checks rather than tight polling loops; if a check fails, investigate, push a fix, and keep monitoring).
+2. Once all CI checks and local verification pass, merge the unified PR manually with `--merge` so commit
+   ancestry is preserved (and GitHub automatically marks superseded PRs as merged):
+   ```sh
+   gh pr merge <UNIFIED-PR> --merge
+   ```
+3. Once the unified PR is merged onto `main`, verify that every superseded PR is closed; for any that remain
    open, close them explicitly with a comment pointing to the merged unified PR:
    ```sh
    gh pr close <N> --comment "Superseded by and merged via #<UNIFIED-PR>."
    ```
-3. Clean up temporary local `pr-<N>` refs (`git branch -D pr-<N> ...` if created as branches).
+4. Clean up temporary local `pr-<N>` refs (`git branch -D pr-<N> ...` if created as branches).
