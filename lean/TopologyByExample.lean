@@ -191,6 +191,7 @@ public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Operators.ApexWedge
 public import TopologyByExample.Operators.ApexWedgeCover
 public import TopologyByExample.Operators.BernsteinBouquet
+public import TopologyByExample.Operators.ClosedPointBounds
 public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -219,6 +220,7 @@ public import TopologyByExample.Operators.PointBlowUp
 public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.RegularAttachments
 public import TopologyByExample.Operators.SeparableProduct
 public import TopologyByExample.Operators.SmythPowerdomain
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
@@ -884,6 +886,9 @@ public import TopologyByExample.Spaces.PorcupineExamples
 public import TopologyByExample.Spaces.PositiveDispersionCantor
 public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Spaces.Presentation.FiniteGroup
+public import TopologyByExample.Spaces.Presentation.FiveAlgebra
+public import TopologyByExample.Spaces.Presentation.FiveCone
 public import TopologyByExample.Spaces.Presentation.Petals
 public import TopologyByExample.Spaces.Presentation.Results
 public import TopologyByExample.Spaces.PrimeIdealTopology
@@ -1066,6 +1071,7 @@ public import TopologyByExample.Spaces.SpikeSpace
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SplitIter
 public import TopologyByExample.Spaces.StarMetrization
+public import TopologyByExample.Spaces.StarPiBase
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.StationaryStaircase
 public import TopologyByExample.Spaces.StoneCechNaturals
@@ -1199,6 +1205,7 @@ public import TopologyByExample.Theorems.ArcLikeStages
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.BabelCubeBrouwer
 public import TopologyByExample.Theorems.BabelCubeRefinement
+public import TopologyByExample.Theorems.BaireMetacompact
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BanachCK.Miljutin
 public import TopologyByExample.Theorems.BelowMeasurable
@@ -1256,6 +1263,7 @@ public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CdhSeparation
 public import TopologyByExample.Theorems.ChainBases
 public import TopologyByExample.Theorems.ChoquetPairs
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
@@ -1328,6 +1336,7 @@ public import TopologyByExample.Theorems.CompleteBiconnectedPart05
 public import TopologyByExample.Theorems.CompleteBiconnectedPart06
 public import TopologyByExample.Theorems.CompleteBiconnectedPart07
 public import TopologyByExample.Theorems.CompleteProperties
+public import TopologyByExample.Theorems.ComponentCozero
 public import TopologyByExample.Theorems.ComponentHomology
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
@@ -1480,6 +1489,7 @@ public import TopologyByExample.Theorems.CountableCompactScattered
 public import TopologyByExample.Theorems.CountableDeletionTransfer
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableKernels
+public import TopologyByExample.Theorems.CountableLevels
 public import TopologyByExample.Theorems.CountableLocalOrder
 public import TopologyByExample.Theorems.CountableMapsPairs
 public import TopologyByExample.Theorems.CountableObstructions
@@ -1582,6 +1592,7 @@ public import TopologyByExample.Theorems.FanTestBouquet
 public import TopologyByExample.Theorems.FewerThanContinuum
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.Filters.IdempotentHomogeneousFilter
+public import TopologyByExample.Theorems.FiniteComponentRange
 public import TopologyByExample.Theorems.FiniteCovers
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FiniteNeighbourhoods
@@ -2053,6 +2064,7 @@ public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TelgarskyMenger
 public import TopologyByExample.Theorems.ThinProduct
 public import TopologyByExample.Theorems.ThinProductSigma
+public import TopologyByExample.Theorems.TightCdhOrbits
 public import TopologyByExample.Theorems.TightP
 public import TopologyByExample.Theorems.TightnessNetworkBounds
 public import TopologyByExample.Theorems.TinyBundle001
