@@ -1705,6 +1705,7 @@ public import TopologyByExample.Theorems.IncidenceRealisation
 public import TopologyByExample.Theorems.IndecomposableHomogeneity
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.InseparableActions
+public import TopologyByExample.Theorems.IrregularLatticeLayers
 public import TopologyByExample.Theorems.IsolatedComponent
 public import TopologyByExample.Theorems.K2Patch
 public import TopologyByExample.Theorems.K2Products
