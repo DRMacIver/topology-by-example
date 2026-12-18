@@ -737,7 +737,13 @@ def ClementinoHofmannUThreeSurjectiveIsEffectiveDescent : Prop :=
 /-- Clementino--Hofmann Question 8: universally `U`-3-surjective maps are effective descent maps
 [pearl-2007-open-problems-ii, Ch. 39, Question 8, p. 372; Type A (ZFC)].
 If every topological pullback of a continuous map `f : X → Y` is `U`-3-surjective, must `f` be
-an effective descent map? -/
+an effective descent map? This is a reconstruction: the printed question assumes a negative
+answer to Question 7 and asks whether the effective descent maps form the least pullback-stable
+class containing the `U`-3-surjective maps, which then fails trivially, since, as the source
+notes, every effective descent map is `U`-3-surjective. Here the effective descent maps are compared
+with the largest
+pullback-stable class contained in the `U`-3-surjective maps, and `U`-3-surjectivity, which the
+source does not define formally, is expressed through the Barr extension (`IsUThreeSurjective`). -/
 def ClementinoHofmannUniversalUThreeSurjectiveIsEffectiveDescent : Prop :=
   ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y),
     Continuous f →
@@ -1540,9 +1546,11 @@ def GrowEverySidonIntFiniteUnionI0 : Prop :=
 
 /-- Graham--Hare--Körner / Galindo--Hernández--Wu Question 21: `I₀`-sets as finite unions of
 `ε`-Kronecker sets [pearl-2007-open-problems-ii, Ch. 42, Question 21, p. 420; Type A (ZFC)].
-Is every `I₀`-set in `ℤ` a finite union of `ε`-Kronecker sets for some `0 < ε < √2`? -/
+Is every `I₀`-set in `ℤ` not containing `0` a finite union of `ε`-Kronecker sets for some
+`0 < ε < √2`? (No `ε`-Kronecker set with `ε < √2` contains `0`, since `z ^ 0 = 1` for every `z`.)
+-/
 def GrahamHareKornerEveryI0FiniteUnionEpsilonKronecker : Prop :=
-  ∀ E : Set ℤ, IsI0Set E →
+  ∀ E : Set ℤ, (0 : ℤ) ∉ E → IsI0Set E →
     ∃ (ε : ℝ) (k : ℕ) (T : Fin k → Set ℤ),
       0 < ε ∧ ε < Real.sqrt 2 ∧ E = ⋃ i, T i ∧ ∀ i, IsEpsilonKronecker ε (T i)
 

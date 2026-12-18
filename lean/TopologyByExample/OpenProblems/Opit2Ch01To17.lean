@@ -859,20 +859,24 @@ def BennettHeathLutzerWeaklyPerfectGOHereditary : Prop :=
 
 /-- Lindelöf Aronszajn line without a Souslin subline [pearl-2007-open-problems-ii, Ch. 1,
 Question 20 (first part), p. 6; Type C (Consistency)]. Can an Aronszajn line be Lindelöf in its
-open interval topology without containing an order-isomorphic copy of a Souslin line? -/
+open interval topology without containing an order-isomorphic copy of a Souslin line? A subset
+`S` is such a copy when `S`, with the restricted order and its own open interval topology, is a
+Souslin line. -/
 def BennettLutzerLindelofAronszajnLineNoSouslinSubline : Prop :=
   ∃ (X : Type) (o : LinearOrder X),
     IsAronszajnOrder X o ∧
     @LindelofSpace X (@Preorder.topology X o.toPreorder) ∧
-    ¬ ∃ S : Set X, @IsSouslinLine S (@instTopologicalSpaceSubtype X (· ∈ S)
-      (@Preorder.topology X o.toPreorder))
+    ¬ ∃ S : Set X, @IsSouslinLine S
+      (@Preorder.topology S (@Subtype.preorder X o.toPreorder (· ∈ S)))
 
 /-- Countable cellularity of an Aronszajn tree line implies a Souslin subtree
 [pearl-2007-open-problems-ii, Ch. 1, Question 20 (second part), p. 6; Type A (ZFC)]. If a
 lexicographically ordered Aronszajn tree has countable cellularity in its open interval topology,
 must the tree contain a Souslin subtree? Here an Aronszajn tree is a tree of cardinality `ℵ₁`
 with countable levels (points whose sets of predecessors are order-isomorphic form a level) and
-no uncountable chains. -/
+no uncountable chains, and the order is lexicographic: a node lies on the same side of every
+extension of a node above it, and two incomparable nodes are ordered as all their extensions are.
+-/
 def BennettLutzerCccAronszajnTreeContainsSouslinTree : Prop :=
   ∀ (T : Type) (po : PartialOrder T) (o : LinearOrder T),
     IsAronszajnOrder T o →
@@ -883,6 +887,8 @@ def BennettLutzerCccAronszajnTreeContainsSouslinTree : Prop :=
       ∀ x y, po.lt x.val y.val ↔ po.lt (e x).val (e y).val}.Countable) →
     (∀ C : Set T, (∀ a ∈ C, ∀ b ∈ C, po.le a b ∨ po.le b a) → C.Countable) →
     (∀ a b c : T, po.lt a b → po.le b c → (o.lt a b ↔ o.lt a c)) →
+    (∀ a b : T, ¬ po.le a b → ¬ po.le b a → ∀ a' b' : T, po.le a a' → po.le b b' →
+      (o.lt a b ↔ o.lt a' b')) →
     @topCellularity T (@Preorder.topology T o.toPreorder) ≤ ℵ₀ →
     ∃ S : Set T, ¬ S.Countable ∧
       (∀ t ∈ S, ∀ s : T, po.le s t → s ∈ S) ∧
@@ -1971,7 +1977,7 @@ def ScheepersLuzinSetKOmegaPartitionNotKOmegaLindelof : Prop :=
 /-! ## Chapter 9: Tsaban — Selection Principles and Special Sets of Reals -/
 
 /-- `F_σ`-heredity of `S₁(Γ, Ω)` for sets of reals [pearl-2007-open-problems-ii, Ch. 9,
-Problem 6.2 (`S₁` part), p. 91; Type A (ZFC)]. If `X ⊆ ℝ` satisfies `S₁(Γ, Ω)` and `Y ⊆ X` is
+Problem 6.2 (`S₁` part), p. 95; Type A (ZFC)]. If `X ⊆ ℝ` satisfies `S₁(Γ, Ω)` and `Y ⊆ X` is
 an `F_σ` subset of `X`, must `Y` satisfy `S₁(Γ, Ω)`? -/
 def TsabanS1GammaOmegaFsigmaHereditary : Prop :=
   ∀ X : Set ℝ, SelectionS1 (gammaCovers X) (omegaCovers X) →

@@ -88,5 +88,18 @@ and determined groups in 2009.
   The full linked sweep contains additional reports that still need individual disposition.
   This audit does not close issue 46.
 
+## Final disposition (18 December 2026)
+
+A later pass went through every remaining report in the issue and in the sweep's
+`defects-full.md`. The per-finding record is
+[issue-46-disposition.md](issue-46-disposition.md). Most reported defects were already repaired
+on main. About forty statements were corrected in place, among them TBE-OP-0220, 0625, 1248, 1725,
+1817, 2271, 2405, 2624, 2954, 2995, 3024, 3365, 3383, 3844, 4045, 4056, 4236, 4714, 4740 and 4742.
+Resolved problems keep their statements. TBE-OP-1957, 3999 and 4245 depend on a slip, so their notes
+now say how each differs from the source, and follow-ups 11259, 11262 and 11266 state the source's
+form. Follow-ups 11260, 11261, 11263, 11264 and 11265 give the probably intended form of questions
+that are trivial as printed (3685, 2889, 3780, 1229, 4307). Findings that need a source not
+available to that pass are recorded as unchecked in each entry's notes.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

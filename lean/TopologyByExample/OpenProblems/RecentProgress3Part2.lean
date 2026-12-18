@@ -2359,7 +2359,7 @@ that both `N` and `G/N` are 2-pseudocompact, must `G` be 2-pseudocompact? -/
 def TkachenkoTwoPseudocompactThreeSpaceHausdorffParatop : Prop :=
   ∀ (G Q : Type) [Group G] [TopologicalSpace G] [Group Q] [TopologicalSpace Q]
     (N : Subgroup G) (π : G →* Q),
-    IsParatopologicalGroup G → T2Space G → IsParatopologicalGroup Q → T2Space Q →
+    IsParatopologicalGroup G → T2Space G → IsParatopologicalGroup Q →
     Continuous π → IsOpenMap π → Surjective π → (∀ g : G, g ∈ N ↔ π g = 1) →
     IsClosed (N : Set G) → IsTwoPseudocompact N → IsTwoPseudocompact Q →
     IsTwoPseudocompact G
@@ -2371,8 +2371,7 @@ such that both `N` and `G/N` are 2-pseudocompact, must `G` be 2-pseudocompact? -
 def TkachenkoTwoPseudocompactThreeSpaceRegularParatop : Prop :=
   ∀ (G Q : Type) [Group G] [TopologicalSpace G] [Group Q] [TopologicalSpace Q]
     (N : Subgroup G) (π : G →* Q),
-    IsParatopologicalGroup G → RegularSpace G → T1Space G →
-    IsParatopologicalGroup Q → RegularSpace Q → T1Space Q →
+    IsParatopologicalGroup G → RegularSpace G → T1Space G → IsParatopologicalGroup Q →
     Continuous π → IsOpenMap π → Surjective π → (∀ g : G, g ∈ N ↔ π g = 1) →
     IsClosed (N : Set G) → IsTwoPseudocompact N → IsTwoPseudocompact Q →
     IsTwoPseudocompact G
