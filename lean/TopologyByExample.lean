@@ -1937,6 +1937,7 @@ public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.RearrangementNumber.RiemannBaire
 public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.RegularKernelConnected
 public import TopologyByExample.Theorems.RegularKernels
 public import TopologyByExample.Theorems.RightAttachment
 public import TopologyByExample.Theorems.RightCompact
