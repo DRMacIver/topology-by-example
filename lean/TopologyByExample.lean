@@ -197,6 +197,7 @@ public import TopologyByExample.Operators.AssignmentExtensions
 public import TopologyByExample.Operators.BernsteinBouquet
 public import TopologyByExample.Operators.ChoquetTransfers
 public import TopologyByExample.Operators.ClosedPointBounds
+public import TopologyByExample.Operators.CocountableCoarsening
 public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -1619,6 +1620,12 @@ public import TopologyByExample.Theorems.DendriteRecognition
 public import TopologyByExample.Theorems.DendriteWeak
 public import TopologyByExample.Theorems.CubeFactor
 public import TopologyByExample.Theorems.DendriteFactor
+public import TopologyByExample.Theorems.CurveHomology
+public import TopologyByExample.Theorems.CurveHomologyTransfer
+public import TopologyByExample.Theorems.FiniteHomologyModel
+public import TopologyByExample.Theorems.FiniteHomologySupport
+public import TopologyByExample.Theorems.LocalCircleHomology
+public import TopologyByExample.Theorems.MonotoneSmallCircles
 public import TopologyByExample.Theorems.LightDimension
 public import TopologyByExample.Theorems.MonotoneCircle
 public import TopologyByExample.Theorems.MonotoneLight
@@ -1652,10 +1659,16 @@ public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteCoverDimension
 public import TopologyByExample.Theorems.DiscreteKernels
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
+public import TopologyByExample.Theorems.DispersionCompactFactor
+public import TopologyByExample.Theorems.DispersionSupport
+public import TopologyByExample.Theorems.DispersionHomotopyTests
+public import TopologyByExample.Theorems.DispersionHomologyTests
+public import TopologyByExample.Theorems.DispersionHomotopyQuotient
 public import TopologyByExample.Theorems.DispersionCore
 public import TopologyByExample.Theorems.DispersionCovers
 public import TopologyByExample.Theorems.DispersionDensity
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
+public import TopologyByExample.Theorems.DispersionGroups
 public import TopologyByExample.Theorems.DispersionHomotopy
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionNetwork
