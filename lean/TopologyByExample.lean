@@ -113,6 +113,7 @@ public import TopologyByExample.Cardinals.TinyBundle009
 public import TopologyByExample.Cardinals.TinyBundle010
 public import TopologyByExample.Cardinals.TwoPole
 public import TopologyByExample.Core
+public import TopologyByExample.CountableSpaces
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.ForbiddenTriples.Generated.Sharpness
 public import TopologyByExample.Forcing.AxiomConsistency

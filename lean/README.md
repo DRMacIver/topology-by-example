@@ -743,8 +743,42 @@ and have a non-Menger square.
   two-point indiscrete space.
 - `TopologyByExample/Spaces/InterlockingInterval.lean`: the interlocking interval topology.
 - `TopologyByExample/Spaces/BinaryPrefix.lean` gives the upper set topology on finite binary words.
+- `TopologyByExample/CountableSpaces.lean` collects the constructions and criteria for the countable T₀ study in one import.
 - `TopologyByExample/Spaces/RootedFork.lean` and `SharedUltrafilter.lean` give countable semiregular examples with shared isolated points.
 - `TopologyByExample/Theorems/FiniteLocalCover.lean` gives a paracompactness criterion for Lindelöf spaces using finite covers of neighbourhood closures.
+- `TopologyByExample/Spaces/SelectorLadder.lean` constructs a countable scattered Fréchet–Urysohn space with connected neighbourhoods but no path to its tip.
+- `TopologyByExample/Spaces/CofiniteSpokes.lean` constructs a coherent T₁ space with compact open neighbourhoods and a point with no compact closed neighbourhood.
+- `TopologyByExample/Spaces/KirchPrivateTree.lean` gives a coherent product using the Kirch space.
+- `TopologyByExample/Spaces/UltrafilterBlockTree.lean` uses a free ultrafilter in place of the cofinite filter on each block.
+- `TopologyByExample/Spaces/CompactChainFan.lean` with `CompactChainFanConnected`, `CompactChainFanCover` and `CompactChainFanLimits` studies fans of chains. `CompactChainFanCofinite` and `CompactChainFanRational` give two choices of block.
+- `TopologyByExample/Spaces/DyadicBouquet.lean` joins countably many dyadic trees with a common neighbourhood condition.
+- `TopologyByExample/Spaces/CompactLeafLimit.lean` adds a limit at infinity to the rational duplicate.
+- `TopologyByExample/Theorems/DispersionCompact.lean` proves focal point criteria for countable biconnected spaces.
+- `TopologyByExample/Theorems/DoubleLayer.lean`, `DoubleLayerCompact` and `DoubleLayerRegular` provide the two-sheet construction used in `DoubleLower`.
+- `TopologyByExample/Spaces/ShrinkingTreeWedge.lean` adds a convergent sequence to a union of trees of ultrafilter blocks.
+- `TopologyByExample/Spaces/ParityTree.lean` defines the parity tree. `ParityTreeBasis`, `ParityTreeLocal`, `ParityTreeLimits`, `ParityPath` and `ParityTreePoints` prove the neighbourhood, compactness, connectedness, coherence and path results.
+- `TopologyByExample/Spaces/RayTip.lean` adjoins a limit to the isolated vertices of a Khalimsky ray.
+- `TopologyByExample/Spaces/GolombFanCells.lean` and `GolombFan.lean` build a fan over the Golomb plane.
+- `TopologyByExample/Theorems/LeafLimit.lean` gives a topology with a limit of private leaves.
+- `TopologyByExample/Theorems/FiniteLowerCovers.lean` treats point-finite refinements, countable bases and the closed singleton embedding.
+- `TopologyByExample/Theorems/SequentialLower.lean` proves sequentiality of products with a countable locally compact sequential factor and of finite lower hyperspaces.
+- `TopologyByExample/Spaces/MarkedRationals.lean` studies compact sets and convergence at a dispersion point.
+- `TopologyByExample/Theorems/OnePointIsolated.lean` characterises isolated points in a one-point compactification.
+- `TopologyByExample/Spaces/PuncturedRows.lean` constructs two spaces with dispersion points and compact neighbourhoods.
+- `TopologyByExample/Theorems/UpperVietorisFiniteBasis.lean`, `UpperVietorisFiniteCompact.lean` and `UpperVietorisFiniteLocal.lean` treat the upper topology on nonempty finite sets.
+- `TopologyByExample/Theorems/FiniteLower.lean` and `PrivateLimits.lean` give the lower construction and a criterion used in `Spaces/PrivateFiniteLower.lean`.
+- `TopologyByExample/Theorems/KCAlexandrovProduct.lean` proves coherence for products of KC spaces with coherent Alexandrov spaces.
+- `TopologyByExample/Spaces/DispersionWedges.lean` studies dispersion points and regular open neighbourhoods in two wedges.
+- `TopologyByExample/Spaces/BranchTip.lean` studies the tree with a generic tip. Its private extension and convergence properties are treated in `BranchTipCoherence` and `BranchTipMore`.
+- `TopologyByExample/Spaces/SplitSpokes.lean` studies row and colour limits of isolated points.
+- `TopologyByExample/Theorems/PrivateKC.lean` treats compact sets in private extensions over KC spaces.
+- `TopologyByExample/Theorems/CoherentAlexandrovProduct.lean` studies products via ultrafilter limits.
+- `TopologyByExample/Theorems/CompactLeaves.lean` and `SequentialOnePoint.lean` give semiregularity and sequentiality criteria for one-point compactifications.
+- `TopologyByExample/Theorems/SemiregularBaire.lean` proves density of isolated points for countable weakly locally compact semiregular T₁ spaces.
+- `TopologyByExample/Spaces/UpperFaces.lean` studies the upper topology on nonempty finite subsets of the natural numbers.
+- `TopologyByExample/Theorems/ExtremalCover.lean` gives a local path criterion for scattered extremally disconnected spaces.
+- `TopologyByExample/Theorems/FiniteSupportLocal.lean` studies neighbourhoods of vertices in the finite support extension.
+- `TopologyByExample/Spaces/CofiniteTree.lean` defines the tree of cofinite blocks. Its topology, compact sets, sequences and covering properties are treated in `CofiniteTreeBasis`, `CofiniteTreeCompact`, `CofiniteTreeSequences` and `CofiniteTreeCovers`. The module `ConeTree` studies the coarser topology based on full cones.
 - `TopologyByExample/Spaces/DyadicTree.lean` defines the dyadic trees of integer lines. The modules `DyadicDispersion`, `DyadicRefinement`, `DyadicCover` and `DyadicRegular` treat their dispersion point, paracompactness and semiregularity. The modules `DyadicCompact`, `DyadicSequences`, `DyadicCofinite` and `DyadicDiagonal` study compact sets and sequences for the ultrafilter and cofinite cases.
 - `TopologyByExample/Theorems/CompactComponents.lean` proves compactness of components in countable normal metacompact spaces.
 - `TopologyByExample/Spaces/DescendingComb.lean` gives a semiregular completely normal descending chain with private leaves.
@@ -754,6 +788,13 @@ and have a non-Menger square.
 - `TopologyByExample/Spaces/SharedUnbounded.lean` constructs an unbounded continuous function on the shared ultrafilter space.
 - `TopologyByExample/Theorems/CofiniteRow.lean` adds a common convergent sequence to a space.
 - `TopologyByExample/Theorems/RightAttachment.lean` adds rational shadows and a tip, with transfers in `RightCompact`, `RightDispersion`, `RightRegular`, `RightSequence` and `RightSize`.
+- `TopologyByExample/Theorems/FiniteLeafExtension.lean` attaches a sequence to each point, with transfers in `FiniteLeafCovers` and `FiniteLeafSequences`.
+- `TopologyByExample/Theorems/PrivateExtension.lean` adjoins two isolated leaves over each point. The modules `PrivateConvergence`, `PrivatePaths`, `PrivateCovers`, `PrivateSeparation` and `PrivateCoherence` treat its transfer properties.
+- `TopologyByExample/Theorems/PrivateStar.lean` adds a root to the private extension, with properties in `StarBasic`, `StarCovers`, `StarCoherent` and `StarTransfers`.
+- `TopologyByExample/Theorems/OpenExtensionRegular.lean` characterises semiregularity of an open extension. `MoreCoherentProducts.lean` treats coherence in products, and `AlexandrovSequences.lean` treats sequentiality and the Fréchet–Urysohn property of products with an Alexandrov factor.
+- `TopologyByExample/Theorems/CoherentSeparation.lean` proves Hausdorff separation for countable coherent semiregular locally compact T₁ spaces.
+- `TopologyByExample/Theorems/ScatteredLocalPaths.lean` proves that local connectedness in a first-countable scattered space implies local path connectedness.
+- `TopologyByExample/Theorems/WedgeRegular.lean` and `WedgeNonregular.lean` treat isolated points and regular open sets in closed-point wedges.
 - `TopologyByExample/Theorems/SharedExtension.lean` defines the shared extension, with transfers in `SharedBase`, `SharedCompact`, `SharedNoncoherent`, `SharedLimits` and `SharedSequences`.
 - `TopologyByExample/Theorems/SupportLocal.lean`, `SupportMore` and `SupportTrace` treat local properties, sequences and compact subsets of finite support extensions.
 - `TopologyByExample/Spaces/BranchMAD.lean` constructs a countable sequential Noetherian T₁ space failing Fréchet–Urysohn, using the tree lemma in `TopologyByExample/Theorems/PrefixEscape.lean`.
