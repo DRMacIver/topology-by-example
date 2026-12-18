@@ -1430,6 +1430,10 @@ class RowAward:
     commit: str | None = None
     notes: str = ""
 
+    @property
+    def model_label(self) -> str:
+        return (self.model or self.agent or "Unspecified").strip() or "Unspecified"
+
 
 def parse_row_award(raw: Any, *, source: str, expected_id: str) -> RowAward:
     if not isinstance(raw, dict):
@@ -1596,7 +1600,7 @@ def compute_unified_leaderboard(
         acc["row_bits"] += ra.delta_bits_mature + ra.delta_bits_cooldown
         _bump_date(acc, ra.date)
         if ra.model:
-            acc["models"].add(ra.model)
+            acc["models"].update(part.strip() for part in ra.model.split("/") if part.strip())
 
     for b in bounties:
         for cl in b.claims:
@@ -1724,8 +1728,7 @@ def compute_unified_model_leaderboard(
     for ra in row_awards:
         if ra.waived and ra.points == 0:
             continue
-        label = (ra.model or ra.agent or "Unspecified").strip() or "Unspecified"
-        acc = by_model[label]
+        acc = by_model[ra.model_label]
         acc["row_points"] += ra.points
         acc["row_bits"] += ra.delta_bits_mature + ra.delta_bits_cooldown
         if ra.contributor:
