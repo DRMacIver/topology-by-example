@@ -1931,6 +1931,7 @@ public import TopologyByExample.Theorems.PunctiformActions
 public import TopologyByExample.Theorems.PuncturedLoops
 public import TopologyByExample.Theorems.PuncturedPlane
 public import TopologyByExample.Theorems.QuasiSoberCompactOpenBasis
+public import TopologyByExample.Theorems.RadialExtremal
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RankedTrees
 public import TopologyByExample.Theorems.RationalCross
