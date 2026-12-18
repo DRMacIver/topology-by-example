@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
+public import Mathlib.Topology.InductiveDimension.Classes
+public import Mathlib.Topology.Spectral.Prespectral
 
 /-!
 # A locally compact biconnected space with no countable dispersion set
@@ -135,6 +137,41 @@ theorem locallyCompactSpace : LocallyCompactSpace Space := by
       split
       · exact hx
       · exact (hsub hz).resolve_left ‹_›
+
+/-- The space has a base of compact open sets: clopen subsets of the cube at its points, and
+at an added point the collapse of a clopen neighbourhood of its face. -/
+theorem prespectralSpace : PrespectralSpace Space := by
+  refine .of_isTopologicalBasis (B := {U | IsOpen U ∧ IsCompact U})
+    (isTopologicalBasis_of_isOpen_of_nhds (fun _ h ↦ h.1) fun x U hx hu ↦ ?_) fun _ h ↦ h.2
+  cases x with
+  | base x =>
+    obtain ⟨C, hC, hxC, hCU⟩ := (isTopologicalBasis_isClopen (X := Cube)).exists_subset_of_mem_open
+      (show x ∈ base ⁻¹' U from hx) hu.1
+    exact ⟨base '' C, ⟨open_image_base hC.isOpen, hC.isClosed.isCompact.image continuous_base⟩,
+      mem_image_of_mem _ hxC, image_subset_iff.mpr hCU⟩
+  | hub p =>
+    obtain ⟨C, hC, hfC, hCU⟩ := exists_clopen_of_closed_subset_open (closed_face p)
+      (hu.2 p hx) subset_union_left
+    have hm : vertex p ∈ face p := fun _ _ ↦ rfl
+    have he : collapse p '' C = insert (hub p) (base '' (C \ face p)) := by
+      ext y
+      constructor
+      · rintro ⟨z, hz, rfl⟩
+        by_cases hzf : z ∈ face p
+        · simp [collapse, hzf]
+        · simp only [collapse, hzf, ite_false]
+          exact Or.inr ⟨z, ⟨hz, hzf⟩, rfl⟩
+      · rintro (rfl | ⟨z, ⟨hz, hzf⟩, rfl⟩)
+        · exact ⟨vertex p, hfC hm, by simp [collapse, hm]⟩
+        · exact ⟨z, hz, by simp [collapse, hzf]⟩
+    refine ⟨collapse p '' C, ⟨he ▸ open_patch p hC.isOpen hfC,
+      hC.isClosed.isCompact.image (continuous_collapse p)⟩, ⟨vertex p, hfC hm, ?_⟩, ?_⟩
+    · simp [collapse, hm]
+    · rintro _ ⟨z, hz, rfl⟩
+      unfold collapse
+      split
+      · exact hx
+      · exact (hCU hz).resolve_left ‹_›
 
 /-- The two sides of a coordinate on the cube and the added points for which that
 coordinate is fixed. -/

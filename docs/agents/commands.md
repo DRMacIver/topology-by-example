@@ -45,6 +45,9 @@ uv run tools/neighborhood.py nearest | what-if | cross-join       # space neighb
 uv run tools/sharpness.py [--property P] [--search] [--sources]   # theorem sharpness & redundant-hypothesis miner
 uv run tools/mine_conjectures.py transfers | implications [--try-refute]   # operator-transfer & implication conjecture miner
 uv run tools/expand_open_problems.py mine | admit      # mine & admit triaged open-problem batches into FrontierMined/Admissions.lean + catalogue.json
+uv run tools/ambient_survey.py --slice ID [--exclude P] [--assume AX] [--operator OP] [--pairs] [--json F] [--targets DIR]   # unit/pair literals over an ambient: witnessed, refuted, open
+uv run tools/redundant_values.py [SPACE ...] [--all] [--changed-since REF] [--greedy] [--json F]   # stored values the rest derives (exit 1 if any)
+uv run tools/conditional_row_witnesses.py [--operator OP] [--assume AX] [--verbose] [--json F]   # content spaces witnessing open/half row problems, ZFC or under axioms
 uv run tools/pick_problem.py [--bias uniform|flagship|accessible|frontier|zfc|short] [--format text|json|prompt]   # pick random open problem(s)
 uv run tools/gen_field_guides.py --out work/field-guides          # compact conceptual cheat-sheets (operator matrix, taxonomy, atlas, gaps)
 uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold staging/spaces/<id>/

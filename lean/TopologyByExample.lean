@@ -956,6 +956,7 @@ public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 public import TopologyByExample.Spaces.ReverseNatExtensionCantor
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidBaireMillerSet
 public import TopologyByExample.Spaces.RigidBouquetPlane
 public import TopologyByExample.Spaces.RigidBranch
 public import TopologyByExample.Spaces.RigidBranches
@@ -1013,6 +1014,7 @@ public import TopologyByExample.Spaces.SheetWedge
 public import TopologyByExample.Spaces.ShrinkingBouquet
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SierpinskiSum
+public import TopologyByExample.Spaces.SigmaConnectedMillerSet
 public import TopologyByExample.Spaces.SigmaProduct.Extent
 public import TopologyByExample.Spaces.SigmaProduct.FiniteDiscrete
 public import TopologyByExample.Spaces.SigmaProduct.LargeIndex
@@ -1754,8 +1756,11 @@ public import TopologyByExample.Theorems.LinearHomeomorphisms
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkRefinements
 public import TopologyByExample.Theorems.LiphamBouquet
+public import TopologyByExample.Theorems.LiphamCozero
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
+public import TopologyByExample.Theorems.LiphamMillerDim
 public import TopologyByExample.Theorems.LiphamSeedProfiles
+public import TopologyByExample.Theorems.LiphamUnits
 public import TopologyByExample.Theorems.LiphamZfcHarvest
 public import TopologyByExample.Theorems.LocalExtremal
 public import TopologyByExample.Theorems.LocalOrder
@@ -1800,6 +1805,8 @@ public import TopologyByExample.Theorems.MillerConeBlowUpBlocks
 public import TopologyByExample.Theorems.MillerFreshPoints
 public import TopologyByExample.Theorems.MillerGlobalSeparator
 public import TopologyByExample.Theorems.MillerPlaneContinuum
+public import TopologyByExample.Theorems.MillerSigmaFlips
+public import TopologyByExample.Theorems.MillerSigmaKey
 public import TopologyByExample.Theorems.MillerStageCurves
 public import TopologyByExample.Theorems.MillerStripGraphs
 public import TopologyByExample.Theorems.MoreCompressions
@@ -1924,6 +1931,16 @@ public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 public import TopologyByExample.Theorems.PortAdjunctionCover
 public import TopologyByExample.Theorems.PortProduct
 public import TopologyByExample.Theorems.PrefixEscape
+public import TopologyByExample.Theorems.ProfilePartialBinaryRows
+public import TopologyByExample.Theorems.ProfileSequentialBridgeTree
+public import TopologyByExample.Theorems.ProfileSequentialBridgeTreeAutomorphisms
+public import TopologyByExample.Theorems.ProfileSequentialBridgeTreeDiscrete
+public import TopologyByExample.Theorems.ProfileUltrafilterCubeExtensionGroup
+public import TopologyByExample.Theorems.ProfileUltrafilterCubeExtensionMore
+public import TopologyByExample.Theorems.ProfileUltrafilterCubeExtensionPoints
+public import TopologyByExample.Theorems.ProfileUltrafilterCubeExtensionSigma
+public import TopologyByExample.Theorems.ProfileUniformFanAttachmentHomeo
+public import TopologyByExample.Theorems.ProfileUniformFanAttachmentLocal
 public import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen
 public import TopologyByExample.Theorems.PromotedGroupTheoryHigman
 public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
@@ -2126,6 +2143,7 @@ public import TopologyByExample.Theorems.StoneCechButterflyCH
 public import TopologyByExample.Theorems.StoneCechNotCDH
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
+public import TopologyByExample.Theorems.StrongRigidity
 public import TopologyByExample.Theorems.StronglyConnectedCovering
 public import TopologyByExample.Theorems.StronglyConnectedHomology
 public import TopologyByExample.Theorems.StronglyConnectedPower
@@ -2241,6 +2259,7 @@ public import TopologyByExample.Theorems.UltraconnectedFixedPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterCorkscrewTree
 public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
+public import TopologyByExample.Theorems.UltrafilterHomeoGroup
 public import TopologyByExample.Theorems.UltrafilterIncidenceActions
 public import TopologyByExample.Theorems.UltrafilterIncidenceConvergence
 public import TopologyByExample.Theorems.UltrametricPairs

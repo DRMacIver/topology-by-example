@@ -1,0 +1,12 @@
+problem_id: TBE-OP-8354
+resolution: consistent
+side: consistent
+date: "2026-12-18"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.frontier8354_of_ch"
+forcing_declaration: "TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent"
+notes: "Under CH the rigid Baire Miller set is biconnected and rigid, and it is not pseudocompact: it is metrizable and not completely metrizable, and a pseudocompact paracompact Hausdorff space is compact, and a compact metrizable space is completely metrizable. A ZFC witness would settle the problem."
+points: 5
