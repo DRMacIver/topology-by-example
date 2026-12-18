@@ -1782,6 +1782,7 @@ public import TopologyByExample.Theorems.MillerGlobalSeparator
 public import TopologyByExample.Theorems.MillerPlaneContinuum
 public import TopologyByExample.Theorems.MillerStageCurves
 public import TopologyByExample.Theorems.MillerStripGraphs
+public import TopologyByExample.Theorems.MinimalSeparation
 public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.Morita.BImpliesC
 public import TopologyByExample.Theorems.Morita.Balogh.Assembly
