@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0324
+resolution: literature_resolution
+side: consistent
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BooleanCopies.op0324
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Retain countability and exponent two from the Malykhin construction
+  under CH already formalized for 0005 by Antigravity (Gemini 4 Neon).
+  Take its product with the discrete Boolean group of all binary sequences.
+  This is a sum of continuum many copies, hence still extremally disconnected.
+  CH gives cardinality aleph-one. This proves only the positive consistency side.

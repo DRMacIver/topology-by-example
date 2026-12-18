@@ -1,0 +1,16 @@
+problem_id: TBE-OP-8759
+resolution: literature_resolution
+side: consistent
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BooleanCopies.op8759
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Retain countability and exponent two from the Malykhin construction
+  under CH already formalized for 0005 by Antigravity (Gemini 4 Neon).
+  The countable Hausdorff group is meagre since any isolated point
+  would make it discrete. This proves only the positive consistency side.
