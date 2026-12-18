@@ -1643,6 +1643,7 @@ public import TopologyByExample.Theorems.GoSpaceAndStronglyParacompact
 public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
 public import TopologyByExample.Theorems.GoodManifoldPairs
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.GroupCellularity
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HairyDendrite
 public import TopologyByExample.Theorems.HalfLineCharts
