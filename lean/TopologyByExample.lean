@@ -1639,6 +1639,7 @@ public import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FleissnerAronszajnNormal
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.FortSpaces
+public import TopologyByExample.Theorems.FortissimoEmbedding
 public import TopologyByExample.Theorems.FrechetCWBaire
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
@@ -1734,6 +1735,7 @@ public import TopologyByExample.Theorems.LeafBundle030
 public import TopologyByExample.Theorems.LeafBundle031
 public import TopologyByExample.Theorems.LeafBundle032
 public import TopologyByExample.Theorems.LeafBundle033
+public import TopologyByExample.Theorems.LexFibreProjection
 public import TopologyByExample.Theorems.LindelofCharacterBound
 public import TopologyByExample.Theorems.LindelofTightPFA
 public import TopologyByExample.Theorems.LinearHomeomorphisms
