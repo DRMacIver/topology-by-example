@@ -114,8 +114,9 @@ contents and proceeds, and the owner gives feedback from the published site.
   spaces), and check every cross-id it writes.
 - Every asserted value is a named Lean statement of the property's content expression, `status: lean` with
   `lean: <declaration>` (or `lean: instance`). Keep every Lean type a named `def`.
-- **Assert the minimal set**: start from `remaining <id>`'s suggestion and edit it to the natural facts; prefer the
-  strongest natural negative fact; record a secondary fact where it factors a proof; never store a derived value;
+- **Assert the natural facts**: start from `remaining <id>`'s suggestion and edit it to the natural facts; prefer the
+  strongest natural negative fact; record a secondary fact where it factors a proof; do not add a value whose only proof is an implication from
+  another value (a derivable value with its own direct proof may stay);
   a general argument is a theorem, not part of a value proof.
 - **Before handing back**, run `new_space.py <id> --check` for each row and build the staged
   Lean modules. Use `catalogue.run_checks` on the original claims with the compiled `Wip` modules
