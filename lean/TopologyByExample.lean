@@ -2020,6 +2020,7 @@ public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SmallDiagonalReflection
 public import TopologyByExample.Theorems.SmallFanTree
 public import TopologyByExample.Theorems.SmallHomotopy
+public import TopologyByExample.Theorems.SmallPBases
 public import TopologyByExample.Theorems.SmallSetTopology
 public import TopologyByExample.Theorems.SolenoidProducts
 public import TopologyByExample.Theorems.SpaceProperties.DeletedPlankRadial
