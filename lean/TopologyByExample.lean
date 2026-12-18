@@ -197,6 +197,7 @@ public import TopologyByExample.Operators.AssignmentExtensions
 public import TopologyByExample.Operators.BernsteinBouquet
 public import TopologyByExample.Operators.ChoquetTransfers
 public import TopologyByExample.Operators.ClosedPointBounds
+public import TopologyByExample.Operators.CocountableCoarsening
 public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
