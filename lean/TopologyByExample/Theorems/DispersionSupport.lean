@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DispersionCompact
+public import TopologyByExample.Theorems.DispersionCompactFactor
 public import TopologyByExample.Theorems.CompactHomologySupport
 import all TopologyByExample.Theorems.CompactHomologySupport
 

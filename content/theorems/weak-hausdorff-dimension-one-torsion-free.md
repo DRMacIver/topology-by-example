@@ -9,7 +9,7 @@ lean: TopologyByExample.MonotoneLight.torsionFree
 ## Statement
 
 Every [weak Hausdorff](../properties/weak-hausdorff.md) space of
-[covering dimension at most one](../properties/dim-at-most-one.md) has
+[covering dimension at most one](../properties/dim-at-most-one.md) has a
 [torsion-free fundamental group](../properties/torsion-free-fundamental-group.md).
 
 ## Proof
@@ -22,5 +22,8 @@ this loop gives a free nullhomotopy of the circle map by identifying
 the endpoints throughout.
 
 By [detection under finite coverings](nullhomotopic-circle-power.md),
-$f$ is freely nullhomotopic. Transporting the constant loop back along
-the track of the basepoint gives the identity at $x$, so $a=1$. $\blacksquare$
+$f$ is freely nullhomotopic. Let $c$ be the path traced by $1\in S^1$
+under this homotopy. Cutting the cylinder along $I\times\{1\}$ gives a
+map of a square. Its boundary traces the original loop, $c$, a constant
+loop and $c$ traversed backwards. Since the boundary map extends over the
+square, the original loop represents the identity at $x$. $\blacksquare$
