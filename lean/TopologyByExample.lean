@@ -1608,6 +1608,12 @@ public import TopologyByExample.Theorems.DendriteRecognition
 public import TopologyByExample.Theorems.DendriteWeak
 public import TopologyByExample.Theorems.CubeFactor
 public import TopologyByExample.Theorems.DendriteFactor
+public import TopologyByExample.Theorems.CurveHomology
+public import TopologyByExample.Theorems.CurveHomologyTransfer
+public import TopologyByExample.Theorems.FiniteHomologyModel
+public import TopologyByExample.Theorems.FiniteHomologySupport
+public import TopologyByExample.Theorems.LocalCircleHomology
+public import TopologyByExample.Theorems.MonotoneSmallCircles
 public import TopologyByExample.Theorems.LightDimension
 public import TopologyByExample.Theorems.MonotoneCircle
 public import TopologyByExample.Theorems.MonotoneLight
