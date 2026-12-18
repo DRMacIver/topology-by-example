@@ -30,8 +30,9 @@ open IndependentProjection.Edge
 /-- TBE-OP-11122. At the exceptional corner use the radial paths in the square. -/
 theorem projectionEdgeLocal : FrontierMined.Curated100Frontier11122 := by
   have := IndependentProjection.Edge.locallyPathConnected
-  exact ⟨Refined, inferInstance, locallyArcConnectedSpace_iff_locallyInjectivelyPathConnectedSpace.mpr
-    locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected, rigid, not_semiregular⟩
+  exact ⟨Refined, inferInstance,
+    locallyArcConnectedSpace_iff_locallyInjectivelyPathConnectedSpace.mpr
+      locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected, rigid, not_semiregular⟩
 
 /-- TBE-OP-11231. The punctured square stays connected and dense. -/
 theorem projectionEdgeGlobal : FrontierMined.Curated100Frontier11231 := by

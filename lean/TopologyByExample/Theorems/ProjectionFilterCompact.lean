@@ -149,7 +149,7 @@ theorem finite_spines {K : Set (Space a)} (hk : IsCompact K) {c : ℝ} (hc : 0 <
   rcases h with h | ⟨z, he⟩
   · have hlt := (hb (mem_range_self n)).trans_lt hB
     have hgt := ((Or.resolve_left h hyr.not_gt).2.2.resolve_left hlt.not_ge)
-    simp [hyh] at hgt
+    simp only [hyh, mul_zero, zero_mul] at hgt
     exact (not_lt_of_ge zero_le_one hgt).elim
   rw [← (pt.inj he).1]
   exact hj
