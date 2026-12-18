@@ -9,7 +9,7 @@ All experiments use all 305 properties. Every count is an external
 computation on the Lean-verified implications and clauses induced by
 characterisations. A surviving assignment still needs a topological witness.
 
-## Combined result
+## The first 45 implications together
 
 Adding the 45 implications to the same baseline, `6e90a6575`, reduces
 the maximum dimension from **44 to 43**. The exact ZFC counts before
@@ -246,6 +246,58 @@ Across all 305 properties the full ZFC count before operator reductions
 falls from 35,381,245,975,625,434,334 to 34,751,598,602,649,724,520,
 a loss of **629,647,372,975,709,814** profiles (**1.78%**).
 
+## Scott topology and finite orbits
+
+Starting from `b3c84db49`, [nineteen implications](scott-and-orbits.txt)
+reduce the maximum dimension from **43 to 42**. Every one of the 14,400
+former maxima is cut. In 8,640 of them, including the
+[saved cube](cube-b3c84db49.json), the Scott topology is free. The other
+5,760 fix it false.
+
+Each of the 14,400 cubes describes a connected submetacompact space which
+is neither compact nor sequential. It is not ultraconnected and its
+topology is neither Alexandrov nor a partition topology. Of the 26
+properties free in all these cubes, only seven are needed, together
+with the Scott coordinate, to account for the entire effect of the batch.
+
+* [An abelian homeomorphism group, finitely many orbits and limit point compactness would imply compactness](../../content/theorems/abelian-finite-orbits-submetacompact-limit-point-compact-implies-compact.md).
+  Swapping two indistinguishable points commutes with every homeomorphism,
+  so such a pair is an entire orbit. This leaves only finitely many
+  points with an indistinguishable partner. Submetacompactness makes
+  singleton closures compact, so every point specialises to one of these
+  exceptions or to a closed point. A countable cover with no finite
+  subcover would then give an infinite set of closed points without a
+  limit point.
+* With the Scott topology, [$R_0$ would give a partition topology](../../content/theorems/r0-scott-implies-partition-topology.md),
+  [countable tightness would give sequentiality](../../content/theorems/countable-tightness-scott-implies-sequential.md)
+  and [subparacompactness would give ultraconnectedness](../../content/theorems/scott-connected-subparacompact-implies-ultraconnected.md).
+  Also, [torsion of the homeomorphism group together with finitely many orbits would give an Alexandrov topology](../../content/theorems/scott-torsion-finitely-many-orbits-implies-alexandrov.md).
+
+With Scott false, the first restriction leaves 112 of 128 choices.
+With Scott true, $R_0$, countable tightness and subparacompactness are
+forced false. Infinitely many orbits then allow eight choices on the
+other three coordinates. Finitely many orbits force torsion false and
+allow three choices for the abelian and limit point compact properties.
+Thus **123 of 256** choices survive when Scott is free. This rules out
+4,569,845,202,944 of the $2^{43}$ assignments in each such cube.
+
+| Former maxima | Fraction left in each | Largest subcube left |
+| ---: | ---: | ---: |
+| 8,640 | $123/256$ | 41 |
+| 5,760 | $7/8$ | 42 |
+
+Fixing Scott and finitely many orbits false suffices in both cases.
+When Scott is free, losing two dimensions is unavoidable since the
+first restriction and the one involving Scott and $R_0$ have disjoint
+coordinates. No fixed background has been ruled out in its entirety.
+
+Counting overlaps once, the union falls from 9,935,805,543,874,560
+to 6,453,837,976,043,520 assignments (**35.04%** removed). Across
+all 305 properties the ZFC count before operator reductions falls from
+34,288,459,336,299,655,162 to 31,932,806,390,334,081,940 (**6.87%**
+removed). Each implication excludes a profile admitted by the baseline.
+Fifteen still do so in the presence of the other eighteen.
+
 ## How to repeat the experiment
 
 Run from the repository root.
@@ -258,10 +310,18 @@ uv run python notes/cube-shattering/search.py --census
 uv run python notes/cube-shattering/search.py --census --all-contexts
 uv run python notes/cube-shattering/search.py --elementary --census
 uv run python notes/cube-shattering/search.py --shatter-44 --census
+uv run python notes/cube-shattering/search.py --batch notes/cube-shattering/scott-and-orbits.txt --census
 ```
 
-The default prints one maximum cube for the current checkout. Use
-`--combined --census` with the content at `77d1e3dbf` for the combined
+The default prints one maximum cube for the current checkout. Add
+`--save-maxima work/maxima.jsonl` with a fresh file name to record every
+current maximum, one JSON object per line. Unlisted properties are false.
+`--batch` takes a list of implication IDs to remove and restore. The
+Scott and orbits comparison uses the 19,876-clause theory and a baseline
+with fingerprint
+`b6b978742583a1cd140edfff62163ca19f73383632e848185fcec190aa24d0fa`.
+
+Use `--combined --census` with the content at `77d1e3dbf` for the combined
 result. It removes all 45 records in memory and restores them together.
 The baseline fingerprint is
 `b705da9ea212c050516780b58af04f130f548d55a96eb344b3715e99d3f8e643`.

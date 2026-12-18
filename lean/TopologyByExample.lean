@@ -1251,6 +1251,7 @@ public import TopologyByExample.Spaces.WeakPPointDeletion
 public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Spaces.WithGenericPoint
+public import TopologyByExample.Theorems.AbelianExceptionalPoints
 public import TopologyByExample.Theorems.AlexandrovBiconnectedCoherent
 public import TopologyByExample.Theorems.AlexandrovDSpaceScattered
 public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
@@ -2127,8 +2128,10 @@ public import TopologyByExample.Theorems.ScatteredSobriety
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScottBridge
 public import TopologyByExample.Theorems.ScottChains
+public import TopologyByExample.Theorems.ScottComponents
 public import TopologyByExample.Theorems.ScottPairs
 public import TopologyByExample.Theorems.ScottRanks
+public import TopologyByExample.Theorems.ScottTightness
 public import TopologyByExample.Theorems.SecondCountableDispersion
 public import TopologyByExample.Theorems.SecondLimitOrdinal
 public import TopologyByExample.Theorems.SecondScottSobriety
