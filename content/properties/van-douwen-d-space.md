@@ -2,6 +2,7 @@
 name: D-space (van Douwen)
 role: secondary
 lean: TopologyByExample.VanDouwenDSpace (X)
+lean_invariant: TopologyByExample.TargetSpaceClosures.vanDouwenDSpace_iff
 references:
   - {source: tsaban-2026-d-space, locator: "Section 1", note: "definition, and the D-space problem"}
 forms:
