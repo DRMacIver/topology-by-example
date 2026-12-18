@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10595
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CofiniteArcs.op10595"
+points: 10
+notes: >-
+  The complete arc space on the cofinite natural numbers from TBE-OP-11232
+  is not well-filtered. Since every sober space is well-filtered, this
+  also rules out sobriety.

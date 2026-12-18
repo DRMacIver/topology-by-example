@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10429
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.BranchEndpoints.Fan.op10429"
+points: 10
+notes: >-
+  Share a copy of βℕ among countably many binary trees. Endpoint patches
+  contain every sufficiently late tree and are upward closed on each tree.
+  Eventually zero branches connect every node of a patch to every endpoint
+  in it. Distinct endpoints admit two rays that separate them in a late
+  tree, giving an embedded arc. The rational levels below the endpoints
+  form a countable dispersion set.
