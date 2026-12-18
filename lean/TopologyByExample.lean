@@ -1997,9 +1997,16 @@ public import TopologyByExample.Theorems.ProjectionLower
 public import TopologyByExample.Theorems.ProjectionMarker
 public import TopologyByExample.Theorems.ProjectionMarkerFamily
 public import TopologyByExample.Theorems.ProjectionMeagre
+public import TopologyByExample.Theorems.ProjectionMeagreAlpha
+public import TopologyByExample.Theorems.ProjectionMeagreCategory
+public import TopologyByExample.Theorems.ProjectionMeagreCuts
 public import TopologyByExample.Theorems.ProjectionMeagreEdges
+public import TopologyByExample.Theorems.ProjectionMeagreOrder
+public import TopologyByExample.Theorems.ProjectionMeagreProfiles
 public import TopologyByExample.Theorems.ProjectionMeagreRigid
+public import TopologyByExample.Theorems.ProjectionMeagreStages
 public import TopologyByExample.Theorems.ProjectionMeagreTree
+public import TopologyByExample.Theorems.ProjectionMeagreWeak
 public import TopologyByExample.Theorems.ProjectionMetricStar
 public import TopologyByExample.Theorems.ProjectionMetricStarGroup
 public import TopologyByExample.Theorems.ProjectionNegative

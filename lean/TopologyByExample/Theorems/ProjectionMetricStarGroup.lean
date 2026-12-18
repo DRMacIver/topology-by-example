@@ -209,6 +209,7 @@ private def move (n : ℕ) : W ≃ₜ W where
   continuous_toFun := continuous_extend _ rfl
   continuous_invFun := continuous_extend _ rfl
 
+/-- Equip the homeomorphisms with the compact-open topology. -/
 local instance : TopologicalSpace (W ≃ₜ W) := compactOpenHomeoTopology _
 
 private theorem move_tendsto : Tendsto (move (s := s)) atTop (𝓝 (Homeomorph.refl W)) := by

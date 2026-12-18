@@ -3,7 +3,7 @@
 This is an **informal construction argument**. It uses the definitions in
 `content/properties` and the numbering in [count.py](count.py).
 The [Lean proofs](formalisation/research.md) cover both counts, the combination
-argument and 35 of the 51 terms. They use two components for the Euler
+argument and 37 of the 51 terms. They use two components for the Euler
 correction and sometimes different examples for the same term. The remaining
 individual constructions below still require formalisation.
 
