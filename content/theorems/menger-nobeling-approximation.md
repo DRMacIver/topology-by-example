@@ -8,7 +8,7 @@ lean: TopologyByExample.EuclideanRecognition.dense
 ## Statement
 
 Let $X$ be a second countable metrizable space of covering dimension
-at most $n$. If $d\geq 2n+1$, the embeddings $X\to\mathbb R^d$ are dense
+at most $n$. If $d\geq 2n+1$, the bounded embeddings $X\to\mathbb R^d$ are dense
 among bounded continuous maps in the uniform metric.
 
 ## Proof

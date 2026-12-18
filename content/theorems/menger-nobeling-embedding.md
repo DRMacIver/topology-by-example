@@ -16,6 +16,6 @@ at most $n$. Then $X$ embeds in $\mathbb R^{2n+1}$.
 ## Proof
 
 By [approximation in general position](menger-nobeling-approximation.md),
-the embeddings are dense among bounded continuous maps to $\mathbb R^{2n+1}$
+the bounded embeddings are dense among bounded continuous maps to $\mathbb R^{2n+1}$
 with the uniform metric. This function space contains the zero map, so
 the set of embeddings is nonempty. $\blacksquare$
