@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11035
+resolution: disproved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactSequenceIntersections.op11035"
+points: 10
+notes: >-
+  In every subspace hereditary paracompactness makes compactness equivalent to
+  sequential compactness, by passing to the separable closure of each sequence
+  in one direction. Two successive extractions give a common limit in the
+  intersection by uniqueness.
