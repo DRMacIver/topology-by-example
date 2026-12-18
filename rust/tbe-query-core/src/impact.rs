@@ -8,6 +8,7 @@ use crate::ast::{Atom, Formula, Quantifier, Sort, SpaceExpr};
 use crate::env::negate_lit;
 use crate::kb::KbIndex;
 use crate::sat::{Lit, SolveResult};
+use crate::search::Deadline;
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet, VecDeque};
 
@@ -141,7 +142,12 @@ fn extract_conjunction_lits(var: &str, f: &Formula, kb: &KbIndex) -> Option<Vec<
 }
 
 /// Analyze which open problems in `kb` would be settled by a `Yes` or `No` answer to `formula`.
-pub fn analyze_impact(formula: &Formula, kb: &KbIndex, axioms: &HashSet<String>) -> OpenProblemImpact {
+pub fn analyze_impact(
+    formula: &Formula,
+    kb: &KbIndex,
+    axioms: &HashSet<String>,
+    deadline: Deadline,
+) -> OpenProblemImpact {
     if kb.kb.open_problems.is_empty() {
         return OpenProblemImpact::default();
     }
@@ -151,20 +157,34 @@ pub fn analyze_impact(formula: &Formula, kb: &KbIndex, axioms: &HashSet<String>)
 
     match pattern {
         SingleSpacePattern::Existence(lits) => OpenProblemImpact {
-            if_yes: simulate_consequences(kb, axioms, Some(&lits), None, None),
-            if_no: simulate_consequences(kb, axioms, None, Some(&lits), None),
+            if_yes: simulate_consequences(kb, axioms, Some(&lits), None, None, deadline),
+            if_no: simulate_consequences(kb, axioms, None, Some(&lits), None, deadline),
         },
         SingleSpacePattern::UniversalExclusion(lits) => OpenProblemImpact {
-            if_yes: simulate_consequences(kb, axioms, None, Some(&lits), None),
-            if_no: simulate_consequences(kb, axioms, Some(&lits), None, None),
+            if_yes: simulate_consequences(kb, axioms, None, Some(&lits), None, deadline),
+            if_no: simulate_consequences(kb, axioms, Some(&lits), None, None, deadline),
         },
         SingleSpacePattern::GroundCell {
             space_id,
             prop_idx,
             positive,
         } => OpenProblemImpact {
-            if_yes: simulate_consequences(kb, axioms, None, None, Some((&space_id, prop_idx, positive))),
-            if_no: simulate_consequences(kb, axioms, None, None, Some((&space_id, prop_idx, !positive))),
+            if_yes: simulate_consequences(
+                kb,
+                axioms,
+                None,
+                None,
+                Some((&space_id, prop_idx, positive)),
+                deadline,
+            ),
+            if_no: simulate_consequences(
+                kb,
+                axioms,
+                None,
+                None,
+                Some((&space_id, prop_idx, !positive)),
+                deadline,
+            ),
         },
     }
 }
@@ -175,6 +195,7 @@ fn simulate_consequences(
     witness_lits: Option<&[(usize, bool)]>,
     forbidden_lits: Option<&[(usize, bool)]>,
     ground_cell: Option<(&str, usize, bool)>,
+    deadline: Deadline,
 ) -> Vec<ResolvedOpenProblem> {
     let num_props = kb.kb.properties.len();
     let mut sat = kb.zfc_implication_sat.clone();
@@ -214,24 +235,6 @@ fn simulate_consequences(
             }
         }
     }
-
-    // Build signed link graph.
-    let mut link_graph: HashMap<String, Vec<String>> = HashMap::new();
-    for e in &kb.kb.problem_links {
-        link_graph.entry(e.from.clone()).or_default().push(e.to.clone());
-        link_graph
-            .entry(negate_lit(&e.to))
-            .or_default()
-            .push(negate_lit(&e.from));
-    }
-
-    let prob_by_id: HashMap<&str, usize> = kb
-        .kb
-        .open_problems
-        .iter()
-        .enumerate()
-        .map(|(i, p)| (p.id.as_str(), i))
-        .collect();
 
     let mut newly_settled: HashMap<String, (bool, String)> = HashMap::new();
     let mut queue: VecDeque<String> = VecDeque::new();
@@ -287,7 +290,10 @@ fn simulate_consequences(
             .map(|&(pi, pos)| Lit::from_signed(pi, !pos))
             .collect();
         sat.add_clause(excl);
-        for p in &kb.kb.open_problems {
+        for (p_idx, p) in kb.kb.open_problems.iter().enumerate() {
+            if p_idx % 32 == 0 && deadline.is_expired() {
+                break;
+            }
             if p.resolved.is_some() || p.facts.is_empty() || p.carrier.is_some() {
                 continue;
             }
@@ -409,6 +415,27 @@ fn simulate_consequences(
             }
         }
     }
+
+    if newly_settled.is_empty() {
+        return Vec::new();
+    }
+
+    // Build signed link graph and index lazily only when at least one problem was settled.
+    let mut link_graph: HashMap<String, Vec<String>> = HashMap::new();
+    for e in &kb.kb.problem_links {
+        link_graph.entry(e.from.clone()).or_default().push(e.to.clone());
+        link_graph
+            .entry(negate_lit(&e.to))
+            .or_default()
+            .push(negate_lit(&e.from));
+    }
+    let prob_by_id: HashMap<&str, usize> = kb
+        .kb
+        .open_problems
+        .iter()
+        .enumerate()
+        .map(|(i, p)| (p.id.as_str(), i))
+        .collect();
 
     // Propagate through checked `problem_links`!
     while let Some(ans) = queue.pop_front() {
