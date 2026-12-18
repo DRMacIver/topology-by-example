@@ -1366,6 +1366,7 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactIntervals
+public import TopologyByExample.Theorems.CompactNetworkTests
 public import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Theorems.CompactOpenTranslates
 public import TopologyByExample.Theorems.CompactParacompactProfiles
@@ -1720,6 +1721,7 @@ public import TopologyByExample.Theorems.IndecomposableHomogeneity
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.InseparableActions
 public import TopologyByExample.Theorems.IsolatedComponent
+public import TopologyByExample.Theorems.IsolatedInjectivePaths
 public import TopologyByExample.Theorems.K2Patch
 public import TopologyByExample.Theorems.K2Products
 public import TopologyByExample.Theorems.K2Sequential
