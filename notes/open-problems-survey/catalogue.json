@@ -41481,9 +41481,9 @@
         "Mary Ellen Rudin"
       ],
       "source_id": "solomon-1976-scattered",
-      "locator": "Monograph Vol. 1 Open Question 1",
-      "axioms_or_forcing_note": "ZFC open; T3.5 achieved by Solomon (1976) and T4 achieved in Vol. 1; T5/T6 witnessed under CH via Juhasz-Kunen-Rudin",
-      "status_notes": "Open in ZFC; witnessed under CH in Volume 1.",
+      "locator": "Monograph Vol. 1, Chapter 8, Perfectly Normal Scattered Quotients",
+      "axioms_or_forcing_note": "ZFC. Chapter 14 also gives an example under CH.",
+      "status_notes": "The one-fibre quotient is perfectly normal and hence completely normal. It is Hausdorff and scattered and has no clopen base.",
       "rank": 1371,
       "id": "TBE-OP-1371"
     },
@@ -128787,9 +128787,9 @@
         "Topology by Example Frontier"
       ],
       "source_id": "solomon-1976-scattered",
-      "locator": "Monograph Vol. 1 minimal ZFC-unresolved triple #1",
-      "axioms_or_forcing_note": "ZFC open; witnessed conditionally in Vol. 1 under ch (2 study rows)",
-      "status_notes": "Witnessed conditionally under ch; ZFC status open.",
+      "locator": "Monograph Vol. 1, Chapter 8, Perfectly Normal Scattered Quotients",
+      "axioms_or_forcing_note": "ZFC. Chapter 14 also gives an example under CH.",
+      "status_notes": "The one-fibre quotient is a perfectly normal scattered space without a clopen base.",
       "rank": 4498,
       "id": "TBE-OP-4504"
     },
@@ -128814,9 +128814,9 @@
         "Topology by Example Frontier"
       ],
       "source_id": "solomon-1976-scattered",
-      "locator": "Monograph Vol. 1 minimal ZFC-unresolved triple #2",
-      "axioms_or_forcing_note": "ZFC open; witnessed conditionally in Vol. 1 under ch (1 study rows)",
-      "status_notes": "Witnessed conditionally under ch; ZFC status open.",
+      "locator": "Monograph Vol. 1, Chapter 8, Perfectly Normal Scattered Quotients",
+      "axioms_or_forcing_note": "ZFC. Chapter 14 also gives an example under CH.",
+      "status_notes": "The two-fibre quotient is perfectly normal and scattered. No clopen separates its two collapsed points. This also follows from the equivalence with TBE-OP-4504.",
       "rank": 4499,
       "id": "TBE-OP-4505"
     },

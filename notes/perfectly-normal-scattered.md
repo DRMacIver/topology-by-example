@@ -1,6 +1,17 @@
 # Two perfectly normal scattered quotients in ZFC
 
-**Research draft.** This is an informal argument for the two perfectly normal scattered profiles in Volume 1, Chapter 14 (TBE-OP-4504 and the equivalent TBE-OP-4505). It has not been formalised in Lean. No catalogue status is inferred from this note.
+**Formalised on 18 December 2026.** This note records the original argument.
+[Chapter 8 of Volume 1](../monographs/01-separation-connectedness-covering/chapters/08_ordinals_classic.tex)
+and the [Lean proof](../lean/TopologyByExample/Spaces/ScatterReflection.lean)
+use the real line in place of the interval. In the clopen construction
+they allow every centre and intersect the entire neighbourhood with the
+input open set. The proof replaces the elementary submodel below with
+[countably many obstructions](../lean/TopologyByExample/Spaces/ScatterObstruction.lean).
+For each basic interval that meets the complement of a decided trace, infinitely many ranks
+block any enlargement using fresh indices. Keep a countable selection of
+these ranks and put their forbidden indices in the next root. The final
+rank exceeds all the selected ranks, so the finite exceptions in the
+reflection argument cannot remove every obstruction.
 
 We construct a perfectly normal scattered Hausdorff space $X$ with a clopen base and a continuous surjection $h:X\to I=[0,1]$ whose end fibres have no clopen separator. The distinction between a clopen base and clopen separation of closed sets is essential. Collapsing one or both end fibres gives the two examples.
 
@@ -109,6 +120,8 @@ The two quotients are countably metacompact by perfect normality. Neither is par
 
 For the four sums use the argument of [Chapter 14](../monographs/01-separation-connectedness-covering/chapters/14_suslin_diamond.tex#L745). Both added spaces are scattered, zero-dimensional and hereditarily normal Hausdorff. The ordinal is countably compact and fails perfect normality, whereas Balogh's space fails countable metacompactness. The summands are clopen, so complete normality and scatteredness persist, total separation is unchanged, and zero-dimensionality still fails. Countable metacompactness holds exactly when it holds on both summands, by refining separately and by restriction to a clopen summand.
 
-The quotient step corresponds to the existing general lemmas used in [the CH examples](../lean/TopologyByExample/Spaces/CHScatteredQuotients.lean). The unformalised step is the construction of the common space and its two inseparable closed sets.
+The [quotient proofs](../lean/TopologyByExample/Spaces/ScatterQuotients.lean)
+reuse the general lemmas for the CH examples. The [solution module](../lean/TopologyByExample/OpenProblems/Resolved/ScatterSolutions.lean)
+applies the resulting spaces to TBE-OP-1371, TBE-OP-4504 and TBE-OP-4505.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
