@@ -1,0 +1,18 @@
+---
+name: "Cantor tree biconnected set double arrow blowup"
+construction: base
+conditions:
+  - condition: nonempty
+    status: lean
+    lean: TopologyByExample.DoubleArrowPlanar.nontrivial
+    lean_proof: "@Nontrivial.to_nonempty _ TopologyByExample.DoubleArrowPlanar.nontrivial"
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.DoubleArrowPlanar.nontrivial}
+lean:
+  type: TopologyByExample.DoubleArrowPlanar
+  module: TopologyByExample.Wip.LiphamGluedWitnesses
+forms:
+  subject: "the cantor tree biconnected set double arrow blowup"
+---
+## Definition
+
+Placeholder.
