@@ -206,6 +206,7 @@ public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.CoverRefinementRetracts
 public import TopologyByExample.Operators.DecoratedSuspension
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.ErdosFan
