@@ -5,88 +5,104 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PolishSpacesCompactDim
-public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import TopologyByExample.Theorems.CountableDispersionSet
-import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
-import Mathlib.Topology.Maps.Proper.Basic
+public import TopologyByExample.Theorems.CountableCompactScattered
+public import TopologyByExample.Theorems.SemiregularBaire
+public import TopologyByExample.Theorems.DispersionHomotopy
+public import TopologyByExample.Theorems.GenericPoints
 
 /-!
-# Compact tests for countable dispersion in spaces with unique sequential limits
+# Dispersion points and compact neighbourhoods
 
-A continuous map from a first-countable compact Hausdorff space to a space
-with unique sequential limits has closed coincidence relation. Its quotient
-is therefore compact Hausdorff and injects continuously into the target.
-A countable dispersion set pulls back under this injection, forcing the
-quotient to have covering dimension at most one.
+In countable connected spaces with compact neighbourhoods every open set
+containing a dispersion point is dense. Under semiregularity such a point
+is focal.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
 -/
 
 public section
 
-open Function Set Topology TopologicalSpace
+open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.DispersionCompact
+namespace TopologyByExample
 
-universe u v
+variable {X : Type*} [TopologicalSpace X] [Countable X] [WeaklyLocallyCompactSpace X]
 
-variable {A : Type u} {X : Type v} [TopologicalSpace A] [TopologicalSpace X]
-  [CompactSpace A] [T2Space A] [FirstCountableTopology A]
-  [UniqueSequentialLimitsSpace X]
+/-- No nonempty open set can miss an open neighbourhood of the dispersion point. -/
+theorem dense_of_open_dispersion [PreconnectedSpace X] {p : X}
+    (hp : IsTotallyDisconnected ({p}ᶜ : Set X)) {V : Set X} (hv : IsOpen V) (h : p ∈ V) :
+    Dense V := by
+  intro x
+  by_contra hx
+  obtain ⟨K, hk, hxk⟩ := exists_compact_mem_nhds x
+  let D := K ∩ Vᶜ
+  let U := interior K ∩ (closure V)ᶜ
+  have hxu : x ∈ U := ⟨mem_interior_iff_mem_nhds.mpr hxk, hx⟩
+  have hu : IsOpen U := isOpen_interior.inter isClosed_closure.isOpen_compl
+  have hs : U ⊆ D := fun y hy ↦ ⟨interior_subset hy.1, fun he ↦ hy.2 (subset_closure he)⟩
+  have hdp : D ⊆ {p}ᶜ := fun y hy he ↦ hy.2 ((show y = p from he).symm ▸ h)
+  have : CompactSpace D := isCompact_iff_compactSpace.mp (hk.inter_right hv.isClosed_compl)
+  have : TotallyDisconnectedSpace D := totallyDisconnectedSpace_subtype_iff.mpr
+    (fun S hS ↦ hp S (hS.trans hdp))
+  have : ScatteredSpace D := countable_totallyDisconnected_compact_scattered
+  obtain ⟨y, hy, O, ho, he⟩ := ScatteredSpace.exists_isolated
+    (s := (Subtype.val : D → X) ⁻¹' U) ⟨⟨x, hs hxu⟩, hxu⟩
+  obtain ⟨W, hw, hwo, hyw⟩ := mem_nhds_iff.mp ho
+  obtain ⟨A, ha, rfl⟩ := isOpen_induced_iff.mp hwo
+  have his : IsOpen ({y.val} : Set X) := by
+    have eq : A ∩ U = {y.val} := by
+      refine Subset.antisymm ?_ (singleton_subset_iff.mpr ⟨hyw, hy⟩)
+      rintro z ⟨hz, hzu⟩
+      exact congrArg Subtype.val (show (⟨z, hs hzu⟩ : D) = y from he ⟨hw hz, hzu⟩)
+    rw [← eq]
+    exact ha.inter hu
+  have hn : p ∉ closure ({y.val} : Set X) := by
+    intro hm
+    obtain ⟨z, hz, rfl⟩ := mem_closure_iff.mp hm V hv h
+    exact y.property.2 hz
+  have hc : IsClosed ({y.val} : Set X) := by
+    have ht : closure ({y.val} : Set X) ⊆ {p}ᶜ :=
+      fun z hz he ↦ hn ((show z = p from he) ▸ hz)
+    have hsub := hp _ ht isPreconnected_singleton.closure
+    exact isClosed_of_closure_subset fun z hz ↦ hsub hz (subset_closure rfl)
+  have hall := (show IsClopen ({y.val} : Set X) from ⟨hc, his⟩).eq_univ (singleton_nonempty _)
+  exact hn (subset_closure (hall.symm ▸ mem_univ p))
 
-private theorem hausdorff (f : C(A, X)) : T2Space (Quotient (Setoid.ker f)) := by
-  let K := Quotient (Setoid.ker f)
-  let p : A → K := Quotient.mk (Setoid.ker f)
-  have hp : IsQuotientMap p := isQuotientMap_quotient_mk'
-  let S := {z : A × A | p z.1 = p z.2}
-  have hs : IsClosed S := by
-    apply IsSeqClosed.isClosed
-    intro z y hz hy
-    have hz' : ∀ n, f (z n).1 = f (z n).2 := fun n ↦ Quotient.exact (hz n)
-    have h₁ := (f.continuous.comp continuous_fst).tendsto y |>.comp hy
-    have h₂ := (f.continuous.comp continuous_snd).tendsto y |>.comp hy
-    exact Quotient.sound (UniqueSequentialLimitsSpace.eq_of_tendsto h₁
-      (h₂.congr fun n ↦ (hz' n).symm))
-  have hc : IsClosedMap p := by
-    intro C hC
-    have he : p ⁻¹' (p '' C) = Prod.snd '' (S ∩ (C ×ˢ univ)) := by
-      ext y
-      constructor
-      · rintro ⟨x, hx, he⟩
-        exact ⟨(x, y), ⟨he, hx, trivial⟩, rfl⟩
-      · rintro ⟨⟨x, y⟩, ⟨he, hx, -⟩, rfl⟩
-        exact ⟨x, hx, he⟩
-    rw [← hp.isClosed_preimage, he]
-    exact ((hs.inter (hC.prod isClosed_univ)).isCompact.image continuous_snd).isClosed
-  have ht : T1Space K := by
-    refine ⟨fun y ↦ ?_⟩
-    obtain ⟨x, rfl⟩ := hp.surjective y
-    rw [← image_singleton]
-    exact hc _ isClosed_singleton
-  have hproper : IsProperMap p := isProperMap_iff_isClosedMap_and_compact_fibers.mpr
-    ⟨hp.continuous, hc, fun _ ↦ (isClosed_singleton.preimage hp.continuous).isCompact⟩
-  have hprod := hproper.prodMap hproper
-  have hq := hprod.isClosedMap.isQuotientMap hprod.continuous (hp.surjective.prodMap hp.surjective)
-  exact t2_iff_isClosed_diagonal.mpr (hq.isClosed_preimage.mp hs)
+variable [SemiregularSpace X]
 
-/-- Compact first-countable Hausdorff tests factor through a compact Hausdorff space
-of dimension at most one which injects continuously into the target. -/
-theorem factor [HasCountableDispersionSet X] (f : C(A, X)) :
-    ∃ (K : Type u) (_ : TopologicalSpace K) (_ : CompactSpace K) (_ : T2Space K)
-      (_ : DimAtMostOneSpace K) (g : C(A, K)) (i : C(K, X)), Injective i ∧ i.comp g = f := by
-  let K := Quotient (Setoid.ker f)
-  let g : C(A, K) := ⟨Quotient.mk (Setoid.ker f), continuous_quotient_mk'⟩
-  let i : C(K, X) := ⟨Quotient.lift f fun _ _ h ↦ h, f.continuous.quotient_lift _⟩
-  have hi : Injective i := by
-    intro x y
-    exact Quotient.inductionOn₂ x y fun _ _ he ↦ Quotient.sound he
-  have : CompactSpace K := (show Surjective g from Quotient.mk_surjective).compactSpace g.continuous
-  have : T2Space K := hausdorff f
-  have : HasCountableDispersionSet K :=
-    Theorems.DispersionSetOnlyMainClosures.hasCountableDispersionSet_of_continuous_injective
-      i.continuous hi inferInstance
-  exact ⟨K, inferInstance, inferInstance, inferInstance,
-    PolishSpaces.sigmaCompact_regular_t1_hasCountableDispersionSet_dimAtMostOne, g, i, hi, rfl⟩
+omit [Countable X] [WeaklyLocallyCompactSpace X] in
+private theorem focal_of_dense {p : X} (h : ∀ V : Set X, IsOpen V → p ∈ V → Dense V) :
+    HasFocalPoint X := by
+  refine HasFocalPoint.iff_unique_nhds.mpr ⟨p, fun U hu ↦ ?_⟩
+  obtain ⟨V, hs, hv, hp⟩ := mem_nhds_iff.mp hu
+  obtain ⟨R, hr, he, hrV⟩ := (semiregularSpace_iff_isRegularOpen.mp
+    (inferInstance : SemiregularSpace X)).exists_subset_of_mem_open hp hv
+  have heq : interior (closure R) = R := hr
+  rw [(h R hr.isOpen he).closure_eq, interior_univ] at heq
+  exact univ_subset_iff.mp (heq ▸ hrV.trans hs)
 
-end TopologyByExample.DispersionCompact
+/-- In a countable semiregular space with compact neighbourhoods a dispersion
+point has only the whole space as a neighbourhood. -/
+theorem focal_of_countable_semiregular_weaklyLocallyCompact_dispersion
+    [HasDispersionPoint X] : HasFocalPoint X := by
+  obtain ⟨p, hp⟩ := HasDispersionPoint.exists_point (X := X)
+  exact focal_of_dense fun _ ho h ↦ dense_of_open_dispersion hp ho h
+
+/-- The same focal point conclusion holds for nonempty biconnected spaces. -/
+theorem focal_of_countable_semiregular_weaklyLocallyCompact_biconnected
+    [BiconnectedSpace X] [Nonempty X] : HasFocalPoint X := by
+  by_cases hd : HasDispersionPoint X
+  · exact focal_of_countable_semiregular_weaklyLocallyCompact_dispersion
+  by_cases ht : T1Space X
+  · obtain ⟨x, hx⟩ := (dense_isolated_of_countable_semiregular_weaklyLocallyCompact
+      (X := X)).nonempty
+    have hall := (show IsClopen ({x} : Set X) from ⟨isClosed_singleton, hx⟩).eq_univ
+      (singleton_nonempty _)
+    exact HasFocalPoint.iff_unique_nhds.mpr ⟨x, fun U hu ↦
+      univ_subset_iff.mp (hall ▸ singleton_subset_iff.mpr (mem_of_mem_nhds hu))⟩
+  obtain ⟨p, hp⟩ := HasGenericPoint.iff_dense.mp
+    (BiconnectedSpace.generic_of_not_t1_of_not_dispersion ht hd)
+  exact focal_of_dense (p := p) fun _ _ h ↦ hp.mono (singleton_subset_iff.mpr h)
+
+end TopologyByExample

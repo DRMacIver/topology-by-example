@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CurveHomology
-public import TopologyByExample.Theorems.DispersionCompact
+public import TopologyByExample.Theorems.DispersionCompactFactor
 import all TopologyByExample.Theorems.QuotientDimensionOne
 import TopologyByExample.Operators.KolmogorovQuotient
 import TopologyByExample.Theorems.SparseTwin031

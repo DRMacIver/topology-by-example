@@ -27,7 +27,7 @@ namespace TopologyByExample.BranchMAD
 abbrev Node := ℕ × Finset ℕ
 
 /-- All finite initial segments of the characteristic function of a set. -/
-noncomputable def branch (A : Set ℕ) : Set Node := by
+@[expose] noncomputable def branch (A : Set ℕ) : Set Node := by
   classical
   exact {p | p.2 = (Finset.range p.1).filter (· ∈ A)}
 

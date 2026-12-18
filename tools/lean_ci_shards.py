@@ -72,8 +72,51 @@ WAVE0_MAX_DUP_S = 0.0
 SYNC_OVERHEAD_S = 22.0
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
+COLD_MAX_DIRECT_FILES = 80
+COLD_MAX_IMPACTED_MODULES = 250
+COLD_MAX_WALL_S = 420.0
 SILO_PREFIXES = ("HilbertSmith.", "HSFormal.", "TauCeti.", "OAI.")
 SILO_EXTRA_PREFIXES = ("VaughtConjecture.", "InfinitaryLogic.", "PalomarProof.", "Palomar.")
+
+IMPORT_ALL_LINE_RE = re.compile(
+    rb"^\s*(?:public\s+|meta\s+)*import\s+all\s+([A-Za-z0-9_.]+)"
+)
+HUNK_HEADER_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+THEOREM_HEADER_RE = re.compile(
+    r"^(?:(?:private|protected|public|noncomputable|unsafe|partial)\s+)*(?:theorem|lemma)\b"
+)
+PROOF_BY_RE = re.compile(r":=\s*by\b")
+INTERFACE_LINE_PREFIXES = (
+    "public ",
+    "private ",
+    "protected ",
+    "import ",
+    "attribute",
+    "@[",
+    "set_option ",
+    "export ",
+    "open ",
+    "variable ",
+    "universe ",
+    "notation",
+    "macro",
+    "syntax",
+    "elab",
+    "section",
+    "namespace",
+    "end ",
+    "theorem ",
+    "lemma ",
+    "def ",
+    "abbrev ",
+    "structure ",
+    "class ",
+    "inductive ",
+    "instance ",
+    "opaque ",
+    "axiom ",
+    "noncomputable ",
+)
 
 
 def _load_lake_libs(lean_dir: Path) -> tuple[list[dict], list[str]]:
@@ -331,6 +374,267 @@ def _sim_4cpu(
 
     wall = max(mcp, (tot + 0.18 * heavy) / EFF_CORES_PER_RUNNER, max_t)
     return tot, mcp, wall
+
+
+def _file_is_lean_module(raw: bytes) -> bool:
+    """Return True if the Lean source file opts into Lean 4's ``module`` system."""
+    in_block = 0
+    for line in raw.splitlines():
+        st = line.strip()
+        if not st:
+            continue
+        if in_block:
+            in_block += st.count(b"/-") - st.count(b"-/")
+            if in_block < 0:
+                in_block = 0
+            continue
+        if st.startswith(b"--"):
+            continue
+        if st.startswith(b"/-"):
+            in_block = st.count(b"/-") - st.count(b"-/")
+            if in_block < 0:
+                in_block = 0
+            continue
+        if st == b"prelude":
+            continue
+        return st == b"module"
+    return False
+
+
+def _diff_touches_public_interface(diff_text: str, new_source: str) -> bool:
+    """Conservatively check whether a ``git diff -U0`` on a ``module`` file may change ``.olean``.
+
+    Returns ``False`` only when every non-blank, non-``--`` changed line is strictly indented
+    inside the ``:= by`` proof body of an existing ``theorem`` or ``lemma`` and outside block
+    comments/docstrings. Any unindented edit, signature edit, ``def``/``structure``/``instance``
+    edit, import/attribute/option edit, or docstring edit returns ``True``.
+    """
+    new_lines = new_source.splitlines()
+    if not new_lines:
+        return True
+
+    in_block: list[bool] = []
+    depth = 0
+    for ln in new_lines:
+        started_in = depth > 0
+        code = ln.split("--", 1)[0]
+        opens = code.count("/-")
+        closes = code.count("-/")
+        depth = max(0, depth + opens - closes)
+        in_block.append(started_in or opens > 0 or closes > 0 or depth > 0)
+
+    hunks: list[tuple[int, int, list[str]]] = []
+    cur_start: int | None = None
+    cur_count = 0
+    cur_changes: list[str] = []
+    for raw_ln in diff_text.splitlines():
+        m = HUNK_HEADER_RE.match(raw_ln)
+        if m:
+            if cur_start is not None:
+                hunks.append((cur_start, cur_count, cur_changes))
+            cur_start = int(m.group(3))
+            cur_count = int(m.group(4)) if m.group(4) is not None else 1
+            cur_changes = []
+            continue
+        if cur_start is None:
+            continue
+        if raw_ln.startswith(("+++ ", "--- ")):
+            continue
+        if raw_ln.startswith(("+", "-")):
+            cur_changes.append(raw_ln[1:])
+    if cur_start is not None:
+        hunks.append((cur_start, cur_count, cur_changes))
+
+    if not hunks:
+        return False
+
+    for new_start, new_count, changes in hunks:
+        sig_changes = []
+        for text in changes:
+            st = text.strip()
+            if not st or st.startswith("--"):
+                continue
+            sig_changes.append(text)
+        if not sig_changes:
+            continue
+
+        for text in sig_changes:
+            if not text[0].isspace():
+                return True
+            if "/-" in text or "-/" in text:
+                return True
+            st = text.strip()
+            if st == "end" or st.startswith(INTERFACE_LINE_PREFIXES):
+                return True
+
+        # Check block comments over the touched lines in the new file.
+        if new_count > 0:
+            lo = max(0, new_start - 1)
+            hi = min(len(new_lines), lo + new_count)
+            if any(in_block[i] for i in range(lo, hi)):
+                return True
+            scan_before = lo
+        else:
+            # Pure deletion right after 1-based line `new_start`.
+            scan_before = min(len(new_lines), max(0, new_start))
+            if scan_before > 0 and in_block[scan_before - 1]:
+                return True
+
+        # Find the nearest preceding unindented non-comment declaration header.
+        header_idx: int | None = None
+        for j in range(scan_before - 1, -1, -1):
+            if in_block[j]:
+                continue
+            ln = new_lines[j]
+            st = ln.strip()
+            if not st or st.startswith("--"):
+                continue
+            if not ln[0].isspace():
+                header_idx = j
+                break
+        if header_idx is None:
+            return True
+
+        header = new_lines[header_idx].strip()
+        if not THEOREM_HEADER_RE.match(header):
+            return True
+
+        # Require `:= by` strictly above the hunk inside this theorem/lemma.
+        has_proof_by = False
+        for j in range(header_idx, scan_before):
+            if in_block[j]:
+                continue
+            code = new_lines[j].split("--", 1)[0]
+            if PROOF_BY_RE.search(code):
+                has_proof_by = True
+                break
+        if not has_proof_by:
+            return True
+
+    return False
+
+
+def estimate_warm_rebuild(
+    lean_dir: Path,
+    base_ref: str,
+    head_ref: str = "HEAD",
+    *,
+    timings_path: Path | None = DEFAULT_TIMINGS_PATH,
+    max_direct_files: int = COLD_MAX_DIRECT_FILES,
+    max_impacted_modules: int = COLD_MAX_IMPACTED_MODULES,
+    max_wall_s: float = COLD_MAX_WALL_S,
+    repo_root: Path | None = None,
+) -> dict:
+    """Estimate warm single-runner rebuild cost vs ``base_ref`` and decide cold vs warm mode.
+
+    Accounts for both directly changed ``.lean`` files and their transitive downstream
+    reverse-dependency closure (for edits that may change a module's public ``.olean``),
+    so a small PR touching a high-fanout interface routes to the parallel cold sharder
+    instead of stalling on a single warm runner.
+    """
+    lean_dir = lean_dir.resolve()
+    root = repo_root.resolve() if repo_root is not None else lean_dir.parent
+    diff_out = subprocess.check_output(
+        ["git", "diff", "--no-renames", "--name-status", base_ref, head_ref, "--", "lean/"],
+        cwd=root,
+        text=True,
+    )
+    changed_entries: list[tuple[str, str]] = []
+    for ln in diff_out.splitlines():
+        if not ln.strip():
+            continue
+        parts = ln.split("\t", 1)
+        if len(parts) != 2:
+            continue
+        status, rel_path = parts[0].strip(), parts[1].strip()
+        if not rel_path.endswith(".lean"):
+            continue
+        if rel_path.startswith("lean/Textbooks/") or "/Wip/" in rel_path:
+            continue
+        changed_entries.append((status, rel_path))
+
+    if not changed_entries:
+        return {
+            "cold": False,
+            "reasons": [],
+            "direct_files": 0,
+            "direct_modules": 0,
+            "interface_modules": 0,
+            "impacted_modules": 0,
+            "est_cpu_s": 0.0,
+            "est_cp_s": 0.0,
+            "est_wall_s": 0.0,
+            "top_fanout": [],
+        }
+
+    mod_to_path, root_globs = _discover_modules(lean_dir)
+    reachable, deps, rdeps, lines_map = _build_graph(mod_to_path, root_globs)
+    path_to_mod = {p.resolve(): m for m, p in mod_to_path.items()}
+    timings = _load_timings(timings_path)
+
+    direct_mods: set[str] = set()
+    interface_mods: set[str] = set()
+    for status, rel_path in changed_entries:
+        abs_p = (root / rel_path).resolve()
+        mod = path_to_mod.get(abs_p)
+        if mod is None or mod not in reachable:
+            continue
+        direct_mods.add(mod)
+        if status.startswith("M"):
+            raw = abs_p.read_bytes()
+            if _file_is_lean_module(raw):
+                file_diff = subprocess.check_output(
+                    ["git", "diff", "-U0", "--no-renames", base_ref, head_ref, "--", rel_path],
+                    cwd=root,
+                    text=True,
+                )
+                if _diff_touches_public_interface(file_diff, raw.decode("utf-8", errors="replace")):
+                    interface_mods.add(mod)
+                else:
+                    # Proof-body-only edits still invalidate direct `import all` callers.
+                    for caller in rdeps.get(mod, ()):
+                        caller_raw = mod_to_path[caller].read_bytes()
+                        for ln in caller_raw.splitlines():
+                            am = IMPORT_ALL_LINE_RE.match(ln)
+                            if am and am.group(1).decode("ascii") == mod:
+                                interface_mods.add(caller)
+                                break
+            else:
+                interface_mods.add(mod)
+        else:
+            interface_mods.add(mod)
+
+    impacted = set(direct_mods) | _closure(interface_mods, rdeps, universe=reachable)
+    cpu = {u: _estimate_cpu(u, lines_map[u], timings) for u in impacted}
+    tot_cpu, cp_s, wall_s = _sim_4cpu(impacted, deps, cpu)
+
+    fanout_list: list[tuple[int, str]] = []
+    for m in interface_mods:
+        down = len(_closure({m}, rdeps, universe=reachable)) - 1
+        if down > 0:
+            fanout_list.append((down, m))
+    fanout_list.sort(reverse=True)
+
+    reasons: list[str] = []
+    if len(changed_entries) >= max_direct_files:
+        reasons.append(f"{len(changed_entries)} changed .lean files >= {max_direct_files}")
+    if len(impacted) >= max_impacted_modules:
+        reasons.append(f"{len(impacted)} impacted modules >= {max_impacted_modules}")
+    if wall_s >= max_wall_s:
+        reasons.append(f"est single-runner wall {wall_s:.0f}s >= {max_wall_s:.0f}s")
+
+    return {
+        "cold": bool(reasons),
+        "reasons": reasons,
+        "direct_files": len(changed_entries),
+        "direct_modules": len(direct_mods),
+        "interface_modules": len(interface_mods),
+        "impacted_modules": len(impacted),
+        "est_cpu_s": round(tot_cpu, 1),
+        "est_cp_s": round(cp_s, 1),
+        "est_wall_s": round(wall_s, 1),
+        "top_fanout": [{"module": m, "downstream": d} for d, m in fanout_list[:5]],
+    }
 
 
 def _compute_merge_set(
@@ -2402,6 +2706,20 @@ def main(argv: list[str] | None = None) -> int:
     p_merge.add_argument("--timings", type=Path, default=DEFAULT_TIMINGS_PATH)
     p_merge.add_argument("--timeout", type=int, default=1500)
 
+    p_cold = sub.add_parser(
+        "decide-cold",
+        help="Estimate warm single-runner rebuild cost vs a base ref and decide cold vs warm",
+    )
+    p_cold.add_argument("--base", required=True)
+    p_cold.add_argument("--head", default="HEAD")
+    p_cold.add_argument("--lean-dir", type=Path, default=Path("lean"))
+    p_cold.add_argument("--timings", type=Path, default=DEFAULT_TIMINGS_PATH)
+    p_cold.add_argument("--max-direct-files", type=int, default=COLD_MAX_DIRECT_FILES)
+    p_cold.add_argument("--max-impacted-modules", type=int, default=COLD_MAX_IMPACTED_MODULES)
+    p_cold.add_argument("--max-wall-s", type=float, default=COLD_MAX_WALL_S)
+    p_cold.add_argument("--github-output", type=Path, default=None)
+    p_cold.add_argument("--json", action="store_true")
+
     args = ap.parse_args(argv)
 
     if args.cmd == "plan":
@@ -2607,6 +2925,40 @@ def main(argv: list[str] | None = None) -> int:
             timings_path=args.timings,
             timeout_s=args.timeout,
         )
+        return 0
+
+    if args.cmd == "decide-cold":
+        res = estimate_warm_rebuild(
+            args.lean_dir,
+            args.base,
+            args.head,
+            timings_path=args.timings,
+            max_direct_files=args.max_direct_files,
+            max_impacted_modules=args.max_impacted_modules,
+            max_wall_s=args.max_wall_s,
+        )
+        if args.github_output is not None:
+            with args.github_output.open("a", encoding="utf-8") as f:
+                f.write(f"cold={'true' if res['cold'] else 'false'}\n")
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            mode = "cold parallel sharded mode" if res["cold"] else "warm single-runner incremental mode"
+            reason_str = f" ({'; '.join(res['reasons'])})" if res["reasons"] else ""
+            fanout_str = ""
+            if res["top_fanout"]:
+                top = ", ".join(
+                    f"{item['module']}={item['downstream']}" for item in res["top_fanout"][:3]
+                )
+                fanout_str = f"; top fanout: {top}"
+            print(
+                f"Rebuild estimate vs {args.base}: {res['direct_files']} direct .lean files "
+                f"({res['interface_modules']} interface-changing), "
+                f"{res['impacted_modules']} impacted modules, "
+                f"est {res['est_cpu_s']}s CPU / {res['est_wall_s']}s wall on 1 runner"
+                f"{fanout_str} -> {mode}{reason_str}.",
+                flush=True,
+            )
         return 0
 
     return 2
