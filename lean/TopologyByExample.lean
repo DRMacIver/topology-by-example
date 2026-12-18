@@ -1859,6 +1859,7 @@ public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
 public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound
 public import TopologyByExample.Theorems.OmegaIncidenceFactor
 public import TopologyByExample.Theorems.OpcSquare
+public import TopologyByExample.Theorems.OpenColouringFibres
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
