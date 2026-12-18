@@ -1,5 +1,12 @@
 ---
-value: unknown
-problem: dcpo-and-core-compact-main-questions
+value: false
+status: lean
+lean: TopologyByExample.ChenDcpo.not_locallyInjectivelyPathConnected
 ---
-Whether this space satisfies [Locally injectively path connected](../../properties/locally-injectively-path-connected.md) is recorded as an [open question](../../problems/dcpo-and-core-compact-main-questions.md).
+Fix a point of positive height. Every basic neighbourhood of the
+point contains a strictly higher point, since the construction
+allows any prescribed finite initial segment of the mask to be empty
+at arbitrarily high levels. An injective path between the two inside
+a neighbourhood would remain injective after composition with the
+inclusion. Yet [no injective path visits a point of positive
+height](injectively-path-connected.md). $\blacksquare$
