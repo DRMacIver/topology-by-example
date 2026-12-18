@@ -336,8 +336,8 @@ noncomputable abbrev downUpCellCard : Cardinal.{0} :=
     ∀ E : Set (ℕ × ℕ), IsNontrivialCellFinEnt E →
       ∃ E' : Set (ℕ × ℕ), IsNontrivialCellFinEnt E' ∧ ∃ A ∈ 𝒜, E ∪ A ⊆ E'}
 
-/-- Two coarse structures on `ℕ` are *`δ`-equivalent* if they have the same separated pairs of
-subsets. -/
+/-- Two coarse structures on `ℕ` are *`δ`-equivalent* if they have the same close pairs of
+subsets: `A` and `B` are close for `ℰ` if `A ⊆ E[B]` and `B ⊆ E[A]` for some `E ∈ ℰ`. -/
 abbrev AreDeltaEquivCoarseNat (ℰ₁ ℰ₂ : Set (Set (ℕ × ℕ))) : Prop :=
   let closePairs (ℰ : Set (Set (ℕ × ℕ))) (A B : Set ℕ) : Prop :=
     ∃ E ∈ ℰ, (∀ a ∈ A, ∃ b ∈ B, (b, a) ∈ E) ∧ (∀ b ∈ B, ∃ a ∈ A, (a, b) ∈ E)

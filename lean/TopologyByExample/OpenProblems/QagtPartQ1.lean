@@ -915,9 +915,11 @@ abbrev HasAtMostCountablyManyComponents (X : Type) [TopologicalSpace X] : Prop :
   ∃ C : Set (Set X), C.Countable ∧ (∀ K ∈ C, IsConnected K) ∧ ⋃₀ C = univ
 
 /-- A compact metrizable space `X` is a *`V^n`-continuum* (Alexandroff) if it is an Alexandroff
-manifold with respect to the class of spaces of covering dimension at most `n - 2`. -/
+manifold with respect to the class of spaces of covering dimension at most `n - 2`. For `n < 2`
+this class consists of the empty spaces (dimension `-1`), so a `V^1`-continuum is a continuum. -/
 abbrev IsVnContinuum (n : ℕ) (X : Type) [TopologicalSpace X] : Prop :=
-  IsAlexandroffManifoldFor (fun Y tY => @CoveringDimLe (n - 2) Y tY) X
+  IsAlexandroffManifoldFor (fun Y tY => (n < 2 → IsEmpty Y) ∧ (2 ≤ n → @CoveringDimLe (n - 2) Y tY))
+    X
 
 /-! ### Section 1: Fedorchuk, Dimensions Modulo Complexes I (`qagt-v28n1-p1-fedorchuk`) -/
 
@@ -1092,18 +1094,20 @@ def FedorchukIMNPolyhedronEqualsEfdMN : Prop :=
     p ≤ q → IsCompactPolyhedron L → IsEfdMN p q L → IsIMNPolyhedron p q L
 
 /-- Exhaustion of `I`-polyhedra by `⋃_n I^{(0,n)}-p`
-[qagt-v28n1-p1-fedorchuk, Question 9.6, p. 20; Type A (ZFC)]. Does every `I`-polyhedron `L`
-belong to `I^{(0,n)}-p` for some `n : ℕ`? -/
+[qagt-v28n1-p1-fedorchuk, Question 9.6, p. 20; Type A (ZFC)]. Is the class `I-p` equal to
+`⋃_n I^{(0,n)}-p`, that is, is a compact polyhedron `L` an `I`-polyhedron exactly when it belongs
+to `I^{(0,n)}-p` for some `n : ℕ`? -/
 def FedorchukIPolyhedronUnionOfI0N : Prop :=
   ∀ (L : Type) [TopologicalSpace L],
-    IsCompactPolyhedron L → IsIPolyhedron L → ∃ n : ℕ, IsIMNPolyhedron 0 n L
+    IsCompactPolyhedron L → (IsIPolyhedron L ↔ ∃ n : ℕ, IsIMNPolyhedron 0 n L)
 
 /-- Exhaustion of `I`-complexes by `⋃_n I^{(0,n)}-c`
-[qagt-v28n1-p1-fedorchuk, Question 9.7, p. 21; Type A (ZFC)]. Does every `I`-complex `K` belong
-to `I^{(0,n)}-c` for some `n : ℕ`? -/
+[qagt-v28n1-p1-fedorchuk, Question 9.7, p. 21; Type A (ZFC)]. Is the class `I-c` equal to
+`⋃_n I^{(0,n)}-c`, that is, is a simplicial complex `K` an `I`-complex exactly when it belongs to
+`I^{(0,n)}-c` for some `n : ℕ`? -/
 def FedorchukIComplexUnionOfI0N : Prop :=
   ∀ (m : ℕ) (K : Set (Finset (Fin m))),
-    IsSimplicialComplex m K → IsIComplex K → ∃ n : ℕ, IsIMNComplex 0 n K
+    IsSimplicialComplex m K → (IsIComplex K ↔ ∃ n : ℕ, IsIMNComplex 0 n K)
 
 /-- Elementarity of the dimension scale of every `C`-compactum
 [qagt-v28n1-p1-fedorchuk, Question 10.1, p. 21; Type A (ZFC)]. Does every infinite-dimensional
@@ -1175,11 +1179,14 @@ def FedorchukProductWidEqualsWedgeWid : Prop :=
 
 /-- Weak infinite-dimensionality of completely paracompact spaces with defined `trind`
 [qagt-v28n1-p27-fedorchuk, Question 2.5, p. 11; Type A (ZFC)]. Is every completely paracompact
-Hausdorff space with defined transfinite small inductive dimension `trind(X)` weakly
-infinite-dimensional? -/
+regular Hausdorff space with defined transfinite small inductive dimension `trind(X)` weakly
+infinite-dimensional? Regularity is part of the usual setting of complete paracompactness (a
+regular completely paracompact space is paracompact, hence normal); without it a countable
+non-regular Hausdorff space with `ind ≤ 1` is completely paracompact but not normal, so not weakly
+infinite-dimensional. -/
 def FedorchukCompletelyParacompactTransfiniteIndIsWid : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
-    T2Space X → IsCompletelyParacompact X →
+    T2Space X → RegularSpace X → IsCompletelyParacompact X →
     (∃ α : Ordinal.{0}, TransfiniteSmallIndLe α X) → IsWeaklyInfiniteDimensional X
 
 /-- Join of two ordinary compact polyhedra is ordinary

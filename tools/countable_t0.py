@@ -124,7 +124,7 @@ def search(content, theory, profiles):
         extra.add(f"product(shared-extension({key}),binary-prefix)")
         extra.add(f"wedge({key},prime-ideal-topology)")
         for partner in ("descending-comb", "branch-pair", "thick-ultrafilter-fan",
-                        "thick-sequential-fan"):
+                        "thick-sequential-fan", "dyadic-cofinite", "dyadic-ultrafilter"):
             extra.add(f"product({key},{partner})")
             extra.add(f"wedge({key},{partner})")
         for partner in ("antipodal-sign-triples", "binary-prefix", "rooted-fork", "khalimsky-fan",

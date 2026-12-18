@@ -290,11 +290,14 @@ abbrev AreMEquivalent (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] : P
     (∀ (H : Type) [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [T2Space H]
       (g : Y → H), Continuous g → ∃! ψ : G →* H, Continuous ψ ∧ ∀ y, ψ (iY y) = g y)
 
-/-- A dcpo `P` is *meet-continuous* if it has binary infima and binary inf distributes over
-directed suprema. -/
-abbrev IsMeetContinuousDCPO (P : Type u) [SemilatticeInf P] : Prop :=
+/-- A dcpo `P` is *meet-continuous* (Kou, Liu and Luo) if whenever `x ≤ sup D` for a nonempty
+directed set `D`, the point `x` lies in the Scott closure of `↓x ∩ ↓D`: every Scott open set
+containing `x` contains some `y ≤ x` lying below an element of `D`. The definition applies to
+arbitrary dcpos, which need not have binary meets. -/
+abbrev IsMeetContinuousDCPO (P : Type u) [PartialOrder P] : Prop :=
   IsDCPO P ∧ ∀ (x : P) (D : Set P) (s : P),
-    D.Nonempty → DirectedOn (· ≤ ·) D → IsLUB D s → IsLUB ((fun d => x ⊓ d) '' D) (x ⊓ s)
+    D.Nonempty → DirectedOn (· ≤ ·) D → IsLUB D s → x ≤ s →
+      ∀ U : Set P, IsScottOpen U → x ∈ U → ∃ y ∈ U, y ≤ x ∧ ∃ d ∈ D, y ≤ d
 
 /-- A complete lattice `B` is *Boolean* (distributive and complemented). -/
 abbrev IsCompleteBooleanLattice (B : Type u) [CompleteLattice B] : Prop :=
@@ -1122,7 +1125,7 @@ def XuZhaoCompleteBooleanAlgebraNonSoberScott : Prop :=
 /-- Whether every meet-continuous dcpo with a core-compact Scott space is sober
 [xu-zhao-2020-well-filtered-sober-problems, Question 3.13]. -/
 def XuZhaoMeetContinuousCoreCompactScottSober : Prop :=
-  ∀ (P : Type) [SemilatticeInf P] (t : TopologicalSpace P),
+  ∀ (P : Type) [PartialOrder P] (t : TopologicalSpace P),
     IsMeetContinuousDCPO P → IsScottTopology t →
     @IsCoreCompactSpace P t → @IsSoberSpace P t
 
@@ -1786,10 +1789,11 @@ def DikranjanShakhmatovNilpotentMGroupConnectedTopology : Prop :=
 /-! ## 6. Homogeneity, Compacta, and C(K) (Carlson, Marciszewski, Koszmider, B.-N.–Sobota) -/
 
 /-- Carlson–Ridderbos problem: whether `|Homeo(X)| ≤ 2^{c(X)·πχ(X)}` for every Hausdorff
-space `X` [carlson-2020-homogeneous-cardinality-survey, Question 8.1]. -/
+space `X` [carlson-2020-homogeneous-cardinality-survey, Question 8.1]. Cardinal functions are
+taken to be infinite, as usual: the exponent is `max ℵ₀ (c(X) · πχ(X))`. -/
 def CarlsonRidderbosAutohomeoCardBoundCellularityPiCharacter : Prop :=
   ∀ (X : Type) [TopologicalSpace X] [T2Space X],
-    #(X ≃ₜ X) ≤ (2 : Cardinal.{0}) ^ (topCellularity X * topPiCharacter X)
+    #(X ≃ₜ X) ≤ (2 : Cardinal.{0}) ^ max ℵ₀ (topCellularity X * topPiCharacter X)
 
 /-- Bella–Carlson problem: whether `|X| ≤ 2^{wt(X)}` for every homogeneous compact
 Hausdorff space `X` [carlson-2020-homogeneous-cardinality-survey, Question 8.2]. -/
@@ -2105,9 +2109,10 @@ def HartVanMillSubspaceBetweenKappaAndBetaKappaPowerDuality : Prop :=
 
 /-! ## 10. Selection Principles and Special Sets of Reals (Tsaban 2003 & 2006) -/
 
-/-- Whether every `𝔟`-scale space (a subset of `ℕ^ℕ` of size `𝔟` well-ordered by `<*` and
-unbounded, union the eventually zero sequences) satisfies `S₁(Γ, Γ)`
-[tsaban-2003-selection-milestone, Problem 6.1]. -/
+/-- Whether every `𝔟`-scale space satisfies `S₁(Γ, Γ)` [tsaban-2003-selection-milestone,
+Problem 6.1]. A `𝔟`-scale space is the subspace `{f_α : α < 𝔟} ∪ Q` of `(ℕ ∪ {∞})^ℕ`, where
+`⟨f_α : α < 𝔟⟩` is an unbounded `≤*`-increasing sequence of strictly increasing functions and
+`Q` is the set of sequences that are eventually `∞` and strictly increasing before that. -/
 def TsabanBScaleSpaceSatisfiesS1GammaGamma : Prop :=
   ∀ f : boundingNumber.ord.ToType → (ℕ → ℕ),
     Injective f → (∀ i, StrictMono (f i)) →
@@ -2231,8 +2236,9 @@ def TsabanZfcSpaceUndeterminedDenseSelectionGame : Prop :=
         (∀ n, τ ((List.range (n + 1)).map D) ∈ D n) ∧
         Dense (range (fun n => τ ((List.range (n + 1)).map D))))
 
-/-- Tsaban's conjecture: whether `S₁({O_n}, T)` is strictly stronger than `S₁(Ω, T)` for
-subsets of `ℝ` [tsaban-2003-selection-milestone, Conjecture 13.5]. -/
+/-- Tsaban's conjecture: `S₁({O_n}, T)` is strictly stronger than `S₁(Ω, T)` for subsets of `ℝ`
+[tsaban-2003-selection-milestone, Conjecture 13.5; Type C (Consistency)]. Is it consistent that
+some `X ⊆ ℝ` satisfies `S₁(Ω, T)` but not `S₁({O_n}, T)`? -/
 def TsabanS1OnTauStrictlyStrongerThanS1OmegaTau : Prop :=
   ∃ X : Set ℝ,
     SelectionS1 (omegaCovers ↥X) (tauCovers ↥X) ∧ ¬ SelectionS1On (tauCovers ↥X)

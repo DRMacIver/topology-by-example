@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11215
+resolution: proved
+side: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactComplementProfiles.op11215"
+points: 10
+notes: >-
+  Take the uniform-height cone on the compact-complement copy of the countable ordinals. The cone is arc connected and has unique sequential limits. Well-filteredness would descend to its non-well-filtered base.

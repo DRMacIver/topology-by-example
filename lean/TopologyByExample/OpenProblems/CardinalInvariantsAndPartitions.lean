@@ -212,6 +212,19 @@ def CompactT2WeightAlephOneDichotomy : Prop :=
     #X = (Cardinal.aleph 1 : Cardinal.{0}) ∨
       #X = (2 : Cardinal.{0}) ^ (Cardinal.aleph 1 : Cardinal.{0})
 
+/-- Cardinality dichotomy for compact Hausdorff spaces of weight `ℵ₁` together with `CH` and
+`2^{ℵ₁} > ℵ₂` [handbook-set-theoretic-topology, Ch. 2 §4 (*), p. 84; Type C (Consistency)]. Is it
+consistent that `𝔠 = ℵ₁`, `2^{ℵ₁} > ℵ₂`, and every compact Hausdorff space of weight `ℵ₁` has
+cardinality `ℵ₁` or `2^{ℵ₁}`? Without the cardinal arithmetic the dichotomy holds whenever
+`2^{ℵ₁} = ℵ₂` or `𝔠 = 2^{ℵ₁}`, and it fails whenever `ℵ₁ < 𝔠 < 2^{ℵ₁}`. -/
+def CompactT2WeightAlephOneDichotomyWithChAndLargePowerAlephOne : Prop :=
+  (𝔠 : Cardinal.{0}) = Cardinal.aleph 1 ∧
+    (Cardinal.aleph 2 : Cardinal.{0}) < (2 : Cardinal.{0}) ^ (Cardinal.aleph 1 : Cardinal.{0}) ∧
+    ∀ (X : Type) [TopologicalSpace X],
+      CompactSpace X → T2Space X → topWeight X = (Cardinal.aleph 1 : Cardinal.{0}) →
+      #X = (Cardinal.aleph 1 : Cardinal.{0}) ∨
+        #X = (2 : Cardinal.{0}) ^ (Cardinal.aleph 1 : Cardinal.{0})
+
 /-- Monotonicity of subbase-Lindelöfness for discrete spaces [handbook-set-theoretic-topology,
 Ch. 2 §6, p. 93; Type A (ZFC)]. Do there exist uncountable cardinals `κ < λ` such that the
 discrete space of size `λ` admits a Lindelöf open subbase while the discrete space of size `κ`
@@ -365,7 +378,7 @@ def LcsSpaceAlephOneIsolatedEveryHeightLtOmegaThreeZfc : Prop :=
       ∀ β < α, (iteratedDerivedSet (univ : Set X) β).Nonempty
 
 /-- Unbounded heights of locally compact scattered Hausdorff spaces of countable width
-[pearl-2007-open-problems-ii, Ch. 11 §5, p. 119; Type B (Consistency)]. Can locally compact
+[pearl-2007-open-problems-ii, Ch. 11 §5, p. 119; Type C (Consistency)]. Can locally compact
 scattered Hausdorff spaces of countable width attain arbitrarily large ordinal heights? -/
 def LcsSpaceCountableWidthUnboundedHeight : Prop :=
   ∀ α : Ordinal.{0},
@@ -601,9 +614,9 @@ def WeissPartitionDiscreteMonochromaticThreshold : Prop :=
 
 /-! ### 6. Chain Conditions, Precaliber, Perfectly Normal Products, and Pseudoradial Spaces -/
 
-/-- Tall's Question G2 on first-countable Shanin / precaliber-`ℵ₁` Hausdorff spaces
+/-- Tall's Question G2 on first-countable Hausdorff spaces with Šanin's condition
 [van-mill-reed-1990-open-problems, Ch. 3G, Question G2, p. 30; Type A (ZFC)]. Must every
-first-countable Hausdorff space with precaliber `ℵ₁` be separable? -/
+first-countable Hausdorff space with caliber `κ` for every regular uncountable `κ` be separable? -/
 def TallFirstCountablePrecaliberAlephOneSeparable : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T2Space X → FirstCountableTopology X →

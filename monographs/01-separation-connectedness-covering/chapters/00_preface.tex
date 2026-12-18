@@ -22,13 +22,13 @@ an explicit topological space that realises it.
 The answer is remarkably compact. An irredundant core of $104$ theorems stated
 over the thirty study properties and ten elementary auxiliary notions restricts
 every topological space to precisely $1{,}467$ consistent candidate combinations.
-Of these, $1{,}454$ ($99.11\%$) are realised unconditionally in $\ZFC$, generated
-from a simplified witness basis of $216$ $\ZFC$ base spaces combined via $11$
-topological operators. The remaining $13$ candidates ($0.89\%$) are realised
+Of these, $1{,}456$ ($99.25\%$) are realised unconditionally in $\ZFC$, generated
+from a simplified witness basis of $218$ $\ZFC$ base spaces combined via $11$
+topological operators. The remaining $11$ candidates ($0.75\%$) are realised
 under two standard set-theoretic assumptions beyond
-$\ZFC$---$4$ under the continuum hypothesis $\CH$ and $9$ under
+$\ZFC$---$2$ under the continuum hypothesis $\CH$ and $9$ under
 the existence of a normal binary Souslin tree $\ST$---constructed from
-$4$ conditional seed spaces together with the same eleven operators ($220$ base
+$2$ conditional seed spaces together with the same eleven operators ($220$ base
 and seed spaces in total). Zero combinations remain unresolved.
 
 \section*{Authorship, Provenance, and Formal Verification}
@@ -46,7 +46,7 @@ A classification depends on the conventions used for each property.
 For example, some texts include Hausdorffness in paracompactness.
 Here Lean checks the mathematical inputs against a single set of definitions
 over a pinned snapshot of Mathlib. These inputs include the $104$ exclusion
-theorems, facts about the $216$ $\ZFC$ base spaces and four conditional
+theorems, facts about the $218$ $\ZFC$ base spaces and two conditional
 seeds, and transfer theorems for the $11$ operators. A separate computation
 enumerates the surviving assignments and checks each witness expression
 against the proved facts. The space and theorem indices appear in
@@ -71,7 +71,7 @@ Saying that $0$ combinations remain unresolved means that every one of the
 $1{,}467$ non-excluded truth assignments is witnessed either unconditionally in
 $\ZFC$ or under an explicit axiom known to be consistent with $\ZFC$ ($\CH$ or
 $\ST$). It does \emph{not} mean that every set-theoretic question about these
-thirty properties is settled. For the $13$ conditional combinations, these
+thirty properties is settled. For the $11$ conditional combinations, these
 witnesses establish consistency of realisation without deciding whether
 $\ZFC$ proves realisation. Part~\ref{part:beyond-zfc} separates what is known to be conditional from
 what is proved to be independent, and surveys the open questions that lie on
@@ -106,7 +106,7 @@ structured course in counterexample design or selectively as a reference manual:
   \item \textbf{Part~\ref{part:operators} (Chapter~\ref{ch:operators})} presents the calculus of the eleven
         topological operators that amplify a modest basis of base spaces into
         over a thousand distinct profiles.
-  \item \textbf{Part~\ref{part:zfc} (Chapters~\ref{ch:elementary-metric}--\ref{ch:dispersion-free-biconnected})} constructs and analyses the $216$
+  \item \textbf{Part~\ref{part:zfc} (Chapters~\ref{ch:elementary-metric}--\ref{ch:dispersion-free-biconnected})} constructs and analyses $216$ of the $218$
         $\ZFC$ base spaces across seven thematic chapters: elementary and
         metrizable spaces ($35$ spaces, Chapter~\ref{ch:elementary-metric}), ordinals and classical
         non-metrizable counterexamples including $\ZFC$ scattered quotients
@@ -119,7 +119,9 @@ structured course in counterexample design or selectively as a reference manual:
         every profile in $\mathrm{R3}$ ($37$ spaces, Chapter~\ref{ch:dispersion-free-biconnected}).
   \item \textbf{Part~\ref{part:beyond-zfc} (Chapters~\ref{ch:suslin-diamond}--\ref{ch:miller-ch-open})}
         gives nine combinations from the compact Suslin interval under $\ST$
-        and four from three spaces under $\CH$. It also gives a second
+        and two from Filippov's disk under $\CH$. Section~\ref{sec:metric-zfc}
+        supplies the two remaining $\ZFC$ base spaces, both metrizable
+        and biconnected. This part also gives a second
         construction of the scattered quotients using $\CH$ and discusses
         the remaining questions about existence in $\ZFC$.
   \item \textbf{Appendices~\ref{app:combinations}--\ref{app:provenance}} provide
