@@ -1,0 +1,16 @@
+problem_id: TBE-OP-5240
+resolution: consistent
+side: consistent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ConditionalExtensions.op5240"
+forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+points: 10
+notes: >-
+  Take the uniform cone on the compact Souslin interval from a binary
+  Souslin tree. Local path connectedness would descend to the totally
+  path disconnected interval, making it discrete and hence finite by
+  compactness. The interval is nonseparable.
