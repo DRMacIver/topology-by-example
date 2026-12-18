@@ -1747,6 +1747,7 @@ public import TopologyByExample.Theorems.LocallyCompactTightness
 public import TopologyByExample.Theorems.LongCycles
 public import TopologyByExample.Theorems.LutzerGDeltaDiagonal
 public import TopologyByExample.Theorems.LuzinSets
+public import TopologyByExample.Theorems.MADDiagonal
 public import TopologyByExample.Theorems.MADLabelled
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.MapConsequences
