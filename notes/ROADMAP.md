@@ -32,9 +32,9 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 
 ### Monograph series status
 
-1. **Volume 1 — *Separation, Connectedness, and Covering*** (`monographs/01-separation-connectedness-covering/`, `v0.3.3`, slice `connectedness-separation-covering`):
+1. **Volume 1 — *Separation, Connectedness, and Covering*** (`monographs/01-separation-connectedness-covering/`, `v0.4.0`, slice `connectedness-separation-covering`):
    - **Complete** classification of 30 central properties over arbitrary topological spaces.
-   - 104 exclusion theorems leave **1,467** candidate profiles: **1,448** realised in ZFC and **19** conditionally realised under $\mathsf{CH}$ or a normal binary Souslin tree.
+   - 104 exclusion theorems leave **1,467** candidate profiles: **1,454** realised in ZFC and **13** conditionally realised under $\mathsf{CH}$ or a normal binary Souslin tree.
    - Supersedes the earlier 28-property incomplete seventh study and includes the canonical CH complete metric biconnected construction (`Spaces/CompleteMetricBiconnected`).
 2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.17.3`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
    - Classifies 28 cardinal, convergence, hereditary, Banach-space (Corson, Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and structural properties.
