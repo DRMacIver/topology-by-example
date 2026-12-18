@@ -79,6 +79,7 @@ SAVED = {
     "a4d86878cc455541850ca567dbc30ab88637930e0521352e4190d8f5021c0897": "cube.json",
     "dac49160380e48c9c83ecd195662c0ae9e1f2d3a70029e95f717fbeca5e3158a": "cube-c10162590.json",
     "c5ba9569c35a4c805832d87acd302defafc664df8da66c686dc3ccd022d3bdb0": "cube-26f2d88f3.json",
+    "b6b978742583a1cd140edfff62163ca19f73383632e848185fcec190aa24d0fa": "cube-b3c84db49.json",
 }
 
 
@@ -251,6 +252,9 @@ def main():
                       help="replay the ten implications targeting the remaining 44-dimensional cubes")
     mode.add_argument("--combined", dest="rules", action="store_const", const=COMBINED,
                       help="replay all 45 implications together against the same baseline")
+    mode.add_argument("--batch", type=Path, help="replay a file of theorem IDs, one per line")
+    parser.add_argument("--save-maxima", type=Path, metavar="FILE",
+                        help="save all current maxima as JSON lines for the next search")
     parser.add_argument("--census", action="store_true", help="replay and count all maxima before and after")
     parser.add_argument("--patterns", action="store_true", help="show individual patterns during a census")
     parser.add_argument("--global-count", action="store_true",
@@ -263,6 +267,13 @@ def main():
     content = load_content(study_manifests=False)
     if content.problems:
         parser.error("\n".join(content.problems))
+    if args.batch:
+        args.rules = set(args.batch.read_text(encoding="utf-8").split())
+        if not args.rules:
+            parser.error("The batch is empty")
+        missing = args.rules - content.theorems.keys()
+        if missing:
+            parser.error("Unknown theorem IDs: " + ", ".join(sorted(missing)))
     theory = extract_theory_cnf(content)
     after = clauses(theory, args.all_contexts)
     if args.rules or args.census or args.global_count:
@@ -272,7 +283,14 @@ def main():
     if fixed is None:
         parser.error("The theory is inconsistent")
     print("Current:", len(after), "clauses, maximum dimension", theory.nvars - len(fixed))
-    if args.census:
+    if args.save_maxima:
+        with args.save_maxima.open("x", encoding="utf-8") as out:
+            print(json.dumps(describe(theory.all_props, fixed)), file=out)
+            total = 1
+            for total, cube in enumerate(current, 2):
+                print(json.dumps(describe(theory.all_props, cube)), file=out)
+        print("Current maximum cubes:", total)
+    elif args.census:
         print("Current maximum cubes:", 1 + sum(1 for _ in current))
     print(json.dumps(describe(theory.all_props, fixed), indent=2))
 
