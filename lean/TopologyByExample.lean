@@ -1625,6 +1625,12 @@ public import TopologyByExample.Theorems.LoopPower
 public import TopologyByExample.Theorems.MooreFactor
 public import TopologyByExample.Theorems.MooreLog
 public import TopologyByExample.Theorems.QuotientDimensionOne
+public import TopologyByExample.Theorems.CompactCircleCriteria
+public import TopologyByExample.Theorems.CompactCircleDetection
+public import TopologyByExample.Theorems.CompactCircleLocal
+public import TopologyByExample.Theorems.CompactCircleSemilocal
+public import TopologyByExample.Theorems.CompactHomologySupport
+public import TopologyByExample.Theorems.WeakNoCircle
 public import TopologyByExample.Theorems.DendritePlanarity
 public import TopologyByExample.Theorems.DendritePrefixAttachments
 public import TopologyByExample.Theorems.DendriteUniversality
