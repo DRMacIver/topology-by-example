@@ -30,39 +30,63 @@ namespace TopologyByExample.Crossing
 
 variable {X : Type} [TopologicalSpace X]
 
-/-- Every two nonempty open sets inside a connected open set are met by a connected
-second-countable subspace contained in that open set. -/
-@[expose] def HasCrossings (X : Type) [TopologicalSpace X] : Prop :=
-  ∀ U : Set X, IsOpen U → IsConnected U →
+/-- Inside each connected open subset of `V`, every two nonempty open sets are met
+by one connected second-countable subspace of that connected open set. -/
+@[expose] def HasCrossingsIn (V : Set X) : Prop :=
+  ∀ U : Set X, U ⊆ V → IsOpen U → IsConnected U →
     ∀ A B : Set X, IsOpen A → IsOpen B → A.Nonempty → B.Nonempty → A ⊆ U → B ⊆ U →
       ∃ T : Set X, T ⊆ U ∧ IsConnected T ∧ SecondCountableTopology T ∧
         (T ∩ A).Nonempty ∧ (T ∩ B).Nonempty
 
+/-- The crossing condition throughout the space. -/
+abbrev HasCrossings (X : Type) [TopologicalSpace X] : Prop :=
+  HasCrossingsIn (univ : Set X)
+
 /-- Paths give compact second-countable witnesses. -/
 theorem crossings_of_locallyPathConnected [T2Space X] [LocallyPathConnectedSpace X] :
     HasCrossings X := by
-  rintro U ho hc A B - - ⟨a, ha⟩ ⟨b, hb⟩ sa sb
+  rintro U - ho hc A B - - ⟨a, ha⟩ ⟨b, hb⟩ sa sb
   obtain ⟨γ, hγ⟩ := (ho.isConnected_iff_isPathConnected.mp hc).joinedIn a (sa ha) b (sb hb)
   have sc : SecondCountableTopology (range γ) :=
     secondCountable_of_compact_surjection (γ.continuous.subtype_mk _) rangeFactorization_surjective
   exact ⟨range γ, range_subset_iff.mpr hγ, isConnected_range γ.continuous, sc,
     ⟨a, ⟨0, γ.source⟩, ha⟩, ⟨b, ⟨1, γ.target⟩, hb⟩⟩
 
-private theorem tests_for_crossing [T2Space X] (crossing : HasCrossings X)
+/-- Crossings in the subspace topology also witness the ambient crossing condition. -/
+theorem crossingsIn_of_subtype {V : Set X} (crossing : HasCrossings V) : HasCrossingsIn V := by
+  intro U uv ho hc A B ha hb an bn sa sb
+  let f : V → X := Subtype.val
+  have ne {D : Set X} (hd : D.Nonempty) (sd : D ⊆ U) : (f ⁻¹' D).Nonempty := by
+    obtain ⟨x, hx⟩ := hd
+    exact ⟨⟨x, uv (sd hx)⟩, hx⟩
+  have cu : IsConnected (f ⁻¹' U) := by
+    refine ⟨ne hc.nonempty Subset.rfl, ?_⟩
+    rw [← IsInducing.subtypeVal.isPreconnected_image, image_preimage_eq_inter_range,
+      Subtype.range_val, inter_eq_self_of_subset_left uv]
+    exact hc.isPreconnected
+  obtain ⟨T, st, ct, sc, ⟨a, ta, aa⟩, ⟨b, bt, bb⟩⟩ :=
+    crossing _ (subset_univ _) (ho.preimage continuous_subtypeVal) cu _ _
+      (ha.preimage continuous_subtypeVal) (hb.preimage continuous_subtypeVal)
+      (ne an sa) (ne bn sb) (preimage_mono sa) (preimage_mono sb)
+  exact ⟨f '' T, image_subset_iff.mpr st, ct.image _ continuous_subtypeVal.continuousOn,
+    (IsEmbedding.subtypeVal.homeomorphImage T).symm.isEmbedding.secondCountableTopology,
+    ⟨_, mem_image_of_mem _ ta, aa⟩, ⟨_, mem_image_of_mem _ bt, bb⟩⟩
+
+private theorem tests_for_crossing [T2Space X] {V : Set X} (crossing : HasCrossingsIn V)
     (U A B : Set X) :
     ∃ G : Set (Set X), G.Countable ∧ (∀ Z ∈ G, IsOpen Z) ∧
-      (IsOpen U → IsConnected U → IsOpen A → IsOpen B → A.Nonempty → B.Nonempty →
+      (U ⊆ V → IsOpen U → IsConnected U → IsOpen A → IsOpen B → A.Nonempty → B.Nonempty →
         A ⊆ U → B ⊆ U → ∃ T : Set X, T ⊆ U ∧ IsConnected T ∧
           (T ∩ A).Nonempty ∧ (T ∩ B).Nonempty ∧
           ∀ x ∈ T, ∀ z, (∀ Z ∈ G, z ∈ Z → x ∈ Z) → z = x) := by
-  by_cases h : IsOpen U ∧ IsConnected U ∧ IsOpen A ∧ IsOpen B ∧ A.Nonempty ∧ B.Nonempty ∧
+  by_cases h : U ⊆ V ∧ IsOpen U ∧ IsConnected U ∧ IsOpen A ∧ IsOpen B ∧ A.Nonempty ∧ B.Nonempty ∧
       A ⊆ U ∧ B ⊆ U
-  · obtain ⟨hu, hc, ha, hb, an, bn, sa, sb⟩ := h
-    obtain ⟨T, st, ct, ht, ta, tb⟩ := crossing U hu hc A B ha hb an bn sa sb
+  · obtain ⟨uv, hu, hc, ha, hb, an, bn, sa, sb⟩ := h
+    obtain ⟨T, st, ct, ht, ta, tb⟩ := crossing U uv hu hc A B ha hb an bn sa sb
     obtain ⟨G, cg, og, hit⟩ := isolating_tests T
-    exact ⟨G, cg, og, fun _ _ _ _ _ _ _ _ ↦ ⟨T, st, ct, ta, tb, hit⟩⟩
+    exact ⟨G, cg, og, fun _ _ _ _ _ _ _ _ _ ↦ ⟨T, st, ct, ta, tb, hit⟩⟩
   refine ⟨∅, countable_empty, by simp, ?_⟩
-  exact fun hu hc ha hb an bn sa sb ↦ (h ⟨hu, hc, ha, hb, an, bn, sa, sb⟩).elim
+  exact fun uv hu hc ha hb an bn sa sb ↦ (h ⟨uv, hu, hc, ha, hb, an, bn, sa, sb⟩).elim
 
 private theorem lift_joinedIn {Y : Type} [TopologicalSpace Y] {p : X → Y}
     (hs : Function.Surjective p) (hcl : IsClosedMap p) {W : Set X} {x z : X}
@@ -117,10 +141,11 @@ private theorem path_projection {Y : Type} [MetricSpace Y] [CompactSpace Y] [Com
     (hsat : ∀ U ∈ B, ∀ x z, p x = p z → x ∈ U → z ∈ U)
     (hb : ∀ x : X, ∀ O : Set X, IsOpen O → p ⁻¹' {p x} ⊆ O →
       ∃ U ∈ B, x ∈ U ∧ U ⊆ O ∧ IsConnected U)
-    (ht : ∀ U ∈ B, IsConnected U → ∀ A ∈ B, ∀ C ∈ B, A.Nonempty → C.Nonempty →
+    {W : Set X}
+    (ht : ∀ U ∈ B, U ⊆ W → IsConnected U → ∀ A ∈ B, ∀ C ∈ B, A.Nonempty → C.Nonempty →
       A ⊆ U → C ⊆ U → ∃ T : Set X, T ⊆ U ∧ IsConnected T ∧
         (T ∩ A).Nonempty ∧ (T ∩ C).Nonempty ∧ ∀ a ∈ T, (p ⁻¹' {p a}).Subsingleton)
-    {W : Set X} (hw : W ∈ B) (cw : IsConnected W)
+    (hw : W ∈ B) (cw : IsConnected W)
     {x z : X} (hx : x ∈ W) (hz : z ∈ W)
     (sx : (p ⁻¹' {p x}).Subsingleton) (sz : (p ⁻¹' {p z}).Subsingleton) :
     JoinedIn W x z := by
@@ -145,7 +170,8 @@ private theorem path_projection {Y : Type} [MetricSpace Y] [CompactSpace Y] [Com
   refine lift_joinedIn hs hp.isClosedMap (hsat _ hw)
     (joinedIn_of_connected_basis_trace (op _ hw) (cw.image p hp.continuousOn) hg basis ?_
       ⟨mem_image_of_mem _ hx, sx⟩ ⟨mem_image_of_mem _ hz, sz⟩)
-  rintro _ ⟨U, ⟨hu, cu⟩, rfl⟩ -
+  rintro _ ⟨U, ⟨hu, cu⟩, rfl⟩ sub
+  have uw : U ⊆ W := (image_subset_iff.mp sub).trans (eq W hw).subset
   apply connected_trace hp cu.nonempty
   have pick (V : Set Y) (hv : IsOpen V) (ne : (p '' U ∩ V).Nonempty) :
       ∃ A ∈ B, A.Nonempty ∧ A ⊆ U ∧ A ⊆ p ⁻¹' V := by
@@ -156,7 +182,7 @@ private theorem path_projection {Y : Type} [MetricSpace Y] [CompactSpace Y] [Com
   intro V W' hv hw' nv nw
   obtain ⟨A, ha, na, sa, av⟩ := pick V hv nv
   obtain ⟨C, hc, nc, sc, cw'⟩ := pick W' hw' nw
-  obtain ⟨T, st, ct, ⟨a, ta, aa⟩, ⟨c, tc, cc⟩, sing⟩ := ht U hu cu A ha C hc na nc sa sc
+  obtain ⟨T, st, ct, ⟨a, ta, aa⟩, ⟨c, tc, cc⟩, sing⟩ := ht U hu uw cu A ha C hc na nc sa sc
   refine ⟨T, st, ct, ⟨_, mem_image_of_mem _ ta, av aa⟩, ⟨_, mem_image_of_mem _ tc, cw' cc⟩, ?_⟩
   rintro _ ⟨a, ha, rfl⟩
   exact sing _ ha
@@ -165,8 +191,9 @@ variable [CompactSpace X] [T2Space X] [PerfectlyNormalSpace X] [LocallyConnected
 
 /-- A single application of open colouring after closing countably many coordinates
 under crossings suffices to join any prescribed pair in a connected open set. -/
-theorem joinedIn_of_crossings (oca : SetTheory.OCA) (crossing : HasCrossings X)
-    {W : Set X} (hw : IsOpen W) (cw : IsConnected W) {x z : X} (hx : x ∈ W) (hz : z ∈ W) :
+theorem joinedIn_of_crossingsIn (oca : SetTheory.OCA) {R : Set X} (crossing : HasCrossingsIn R)
+    {W : Set X} (wr : W ⊆ R) (hw : IsOpen W) (cw : IsConnected W)
+    {x z : X} (hx : x ∈ W) (hz : z ∈ W) :
     JoinedIn W x z := by
   choose G cg og hit using tests_for_crossing crossing
   let A : Set (Set X) := {W, {x}ᶜ, {z}ᶜ}
@@ -204,14 +231,30 @@ theorem joinedIn_of_crossings (oca : SetTheory.OCA) (crossing : HasCrossings X)
   refine path_projection hp sp hg ho (fun U hu a b h ↦ hs _ hu a b (congrArg Subtype.val h))
     (fun a O o s ↦ hb a O o ((he a) ▸ s)) ?_ (hab (mem_insert _ _)) cw hx hz
     (sing x (by simp [A])) (sing z (by simp [A]))
-  intro U hu cu V hv C hc nv nc sv sc
+  intro U hu uw cu V hv C hc nv nc sv sc
   obtain ⟨T, st, ct, tv, tc, ht⟩ :=
-    hit U V C (ho _ hu) cu (ho _ hv) (ho _ hc) nv nc sv sc
+    hit U V C (uw.trans wr) (ho _ hu) cu (ho _ hv) (ho _ hc) nv nc sv sc
   refine ⟨T, st, ct, tv, tc, fun a ha ↦ ?_⟩
   rw [he]
   apply subsingleton_of_subset_singleton (a := a)
   intro b h
   exact ht a ha b fun Z hZ ↦ hs Z (hG _ hu _ hv _ hc hZ) b a h
+
+/-- The crossing criterion holds locally, with all the witnesses confined to
+the open subspace under consideration. -/
+theorem locallyPathConnectedSpace_iff_crossingsIn (oca : SetTheory.OCA) {V : Set X}
+    (hv : IsOpen V) : LocallyPathConnectedSpace V ↔ HasCrossingsIn V := by
+  refine ⟨fun _ ↦ crossingsIn_of_subtype crossings_of_locallyPathConnected, fun h ↦ ?_⟩
+  let : LocallyConnectedSpace V := hv.locallyConnectedSpace
+  rw [locallyPathConnectedSpace_iff_pathComponentIn_mem_nhds]
+  intro x W hw hx
+  obtain ⟨U, su, hu, xu, cu⟩ := locallyConnectedSpace_iff_subsets_isOpen_isConnected.mp
+    (inferInstance : LocallyConnectedSpace V) x W (hw.mem_nhds hx)
+  refine Filter.mem_of_superset (hu.mem_nhds xu) fun y hy ↦ JoinedIn.mono ?_ su
+  apply (IsInducing.subtypeVal.joinedIn_image xu hy).mp
+  exact joinedIn_of_crossingsIn oca h (image_subset_iff.mpr fun z _ ↦ z.property)
+    (hv.isOpenEmbedding_subtypeVal.isOpenMap _ hu) (cu.image _ continuous_subtypeVal.continuousOn)
+    (mem_image_of_mem _ xu) (mem_image_of_mem _ hy)
 
 /-- Under OCA the second-countable crossing criterion characterizes local path
 connectedness for locally connected perfectly normal compact Hausdorff spaces. -/
@@ -223,6 +266,6 @@ theorem locallyPathConnectedSpace_iff_crossings (oca : SetTheory.OCA) :
   obtain ⟨U, su, hu, xu, cu⟩ := locallyConnectedSpace_iff_subsets_isOpen_isConnected.mp
     (inferInstance : LocallyConnectedSpace X) x W (hw.mem_nhds hx)
   exact Filter.mem_of_superset (hu.mem_nhds xu) fun _ hy ↦
-    (joinedIn_of_crossings oca h hu cu xu hy).mono su
+    (joinedIn_of_crossingsIn oca h (subset_univ _) hu cu xu hy).mono su
 
 end TopologyByExample.Crossing

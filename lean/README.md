@@ -851,9 +851,10 @@ and have a non-Menger square.
 - The [crossing theorems](TopologyByExample/Theorems/Crossing/) include a compact lift lemma
   in ZFC. Under OCA, a locally connected perfectly normal compact Hausdorff space is locally
   path connected iff any two nonempty open subsets of a connected open set can be met by
-  one connected second-countable subspace of that set. Under OCA and MA(ℵ₁), a continuous
-  map to a metrizable space with Suslinian fibres suffices. Each fibre may contain only
-  countably many pairwise disjoint nondegenerate subcontinua.
+  one connected second-countable subspace of that set. This criterion also holds in
+  each open subspace. Under OCA and MA(ℵ₁), a continuous map to a metrizable space
+  suffices for local path connectedness if no fibre contains an uncountable family of
+  pairwise disjoint nondegenerate subcontinua.
 - `TopologyByExample/Theorems/CofiniteTopology.lean`: the cofinite topology on any type: maps with
   closed fibres into it are continuous; with at least continuum many points it is path connected
   and locally path connected; it is sequentially compact; on an infinite type separable and not

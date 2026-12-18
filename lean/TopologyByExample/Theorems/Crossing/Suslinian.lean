@@ -157,7 +157,7 @@ uncountable family of disjoint nondegenerate subcontinua gives crossings. -/
 theorem crossings_of_suslinian_fibres {Y : Type*} [TopologicalSpace Y] [MetrizableSpace Y]
     (oca : SetTheory.OCA) (ma : SetTheory.MartinsAxiomKappa (Cardinal.aleph.{0} 1))
     {p : X → Y} (hp : Continuous p) (hs : HasSuslinianFibres p) : HasCrossings X := by
-  rintro W hw cw A B - - ⟨x, hx⟩ ⟨z, hz⟩ sa sb
+  rintro W - hw cw A B - - ⟨x, hx⟩ ⟨z, hz⟩ sa sb
   let : CompactSpace (range p) := isCompact_iff_compactSpace.mp (isCompact_range hp)
   let : MetricSpace (range p) := metrizableSpaceMetric _
   obtain ⟨f, hf, cf, href, sat⟩ := refine_map hp.rangeFactorization hw
