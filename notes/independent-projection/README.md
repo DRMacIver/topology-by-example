@@ -17,12 +17,12 @@ what still needs verification.
 | ---: | --- |
 | 131,072 | Unconditional Lean theorem from 17 independent coordinates |
 | 797,342 | External count using the catalogue and disjoint sums |
-| 33,857,152 (0.78830%) | Informal ZFC construction, with 25 inputs still needed by the Lean proof |
-| 45,227,056 (1.05302%) | Informal construction under $2^{\aleph_1}=\mathfrak c$, with 27 inputs still needed |
+| 33,857,152 (0.78830%) | Informal ZFC construction, with 17 inputs still needed by the Lean proof |
+| 45,227,056 (1.05302%) | Informal construction under $2^{\aleph_1}=\mathfrak c$, with 19 inputs still needed |
 
 The [construction argument](constructions.md) aims to realise the last
 family simultaneously in a single model. Lean checks both large counts,
-the topological argument combining the inputs and 24 of the 51 terms.
+the topological argument combining the inputs and 32 of the 51 terms.
 The two large lower bounds remain conditional in Lean.
 
 The upper bounds are exact counts for the projected theories.

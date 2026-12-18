@@ -1954,6 +1954,17 @@ public import TopologyByExample.Theorems.ProfileUniformFanAttachmentHomeo
 public import TopologyByExample.Theorems.ProfileUniformFanAttachmentLocal
 public import TopologyByExample.Theorems.ProjectionAssembly
 public import TopologyByExample.Theorems.ProjectionAttach
+public import TopologyByExample.Theorems.ProjectionBottom
+public import TopologyByExample.Theorems.ProjectionBottomBlock
+public import TopologyByExample.Theorems.ProjectionBottomBlockArcs
+public import TopologyByExample.Theorems.ProjectionBottomBlockGroup
+public import TopologyByExample.Theorems.ProjectionBottomBlockLimits
+public import TopologyByExample.Theorems.ProjectionBottomBlockMarks
+public import TopologyByExample.Theorems.ProjectionBottomBlockTopology
+public import TopologyByExample.Theorems.ProjectionBottomLines
+public import TopologyByExample.Theorems.ProjectionBottomSphere
+public import TopologyByExample.Theorems.ProjectionBottomStar
+public import TopologyByExample.Theorems.ProjectionBottomTag
 public import TopologyByExample.Theorems.ProjectionBounds
 public import TopologyByExample.Theorems.ProjectionCH
 public import TopologyByExample.Theorems.ProjectionComb
