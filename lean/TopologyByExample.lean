@@ -824,6 +824,12 @@ public import TopologyByExample.Theorems.CurveRankEuler
 public import TopologyByExample.Theorems.CurveRankLoops
 public import TopologyByExample.Theorems.CurveRankTest
 public import TopologyByExample.Theorems.FiniteGraphProfile
+public import TopologyByExample.Theorems.GraphEars
+public import TopologyByExample.Theorems.GraphPatches
+public import TopologyByExample.Theorems.GraphRank
+public import TopologyByExample.Theorems.GraphRealisation
+public import TopologyByExample.Theorems.GraphRecognition
+public import TopologyByExample.Theorems.GraphSeparation
 public import TopologyByExample.Theorems.PeanoRecognitionEuler
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
