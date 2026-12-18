@@ -1977,6 +1977,13 @@ public import TopologyByExample.Theorems.PolishBiconnectedVL.MetricIdentificatio
 public import TopologyByExample.Theorems.PolishBiconnectedVL.TestFamily
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PeanoRecognition
+public import TopologyByExample.Theorems.PeanoRecognitionDispersion
+public import TopologyByExample.Theorems.PeanoRecognitionContractible
+public import TopologyByExample.Theorems.PeanoRecognitionFundamental
+public import TopologyByExample.Theorems.PeanoRecognitionHomology
+public import TopologyByExample.Theorems.PeanoRecognitionLocal
+public import TopologyByExample.Theorems.PeanoRecognitionBranch
 public import TopologyByExample.Theorems.PolishSpacesClassic2
 public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesCompactDim
