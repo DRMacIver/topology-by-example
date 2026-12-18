@@ -1665,6 +1665,7 @@ public import TopologyByExample.Theorems.DispersionCore
 public import TopologyByExample.Theorems.DispersionCovers
 public import TopologyByExample.Theorems.DispersionDensity
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
+public import TopologyByExample.Theorems.DispersionGroups
 public import TopologyByExample.Theorems.DispersionHomotopy
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionNetwork
