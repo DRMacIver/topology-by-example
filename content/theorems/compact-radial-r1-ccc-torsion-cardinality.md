@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.ccc_torsion
 ---
 ## Statement
 
-Let $X$ be a compact radial $R_1$ space satisfying the countable chain condition.
-Suppose $X$ has a torsion homeomorphism group.
-Then $X$ has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
+Every compact [radial](../properties/radial.md) [$R_1$](../properties/r1.md) space satisfying the [countable chain condition](../properties/countable-chain-condition.md)
+and having a [torsion homeomorphism group](../properties/torsion-homeomorphism-group.md)
+has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
 
 ## Proof
 

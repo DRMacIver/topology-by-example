@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.separable_torsion
 ---
 ## Statement
 
-Let $X$ be a separable $R_1$ space.
-Suppose $X$ has a torsion homeomorphism group.
-Then $X$ has [cardinality at most $2^{\mathfrak c}$](../properties/cardinality-at-most-2-to-c.md).
+Every separable [$R_1$](../properties/r1.md) space
+with a [torsion homeomorphism group](../properties/torsion-homeomorphism-group.md)
+has [cardinality at most $2^{\mathfrak c}$](../properties/cardinality-at-most-2-to-c.md).
 
 ## Proof
 

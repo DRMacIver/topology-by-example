@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.compact_dispersion
 ---
 ## Statement
 
-Let $X$ be a compact first-countable $R_0$ space.
-Suppose $X$ has a countable dispersion set.
-Then $X$ has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
+Every compact first-countable [$R_0$](../properties/r0.md) space
+with a [countable dispersion set](../properties/has-countable-dispersion-set.md)
+has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
 
 ## Proof
 

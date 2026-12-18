@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.separable_dispersion
 ---
 ## Statement
 
-Let $X$ be a separable $R_1$ space.
-Suppose $X$ has a countable dispersion set.
-Then $X$ has [cardinality at most $2^{\mathfrak c}$](../properties/cardinality-at-most-2-to-c.md).
+Every separable [$R_1$](../properties/r1.md) space
+with a [countable dispersion set](../properties/has-countable-dispersion-set.md)
+has [cardinality at most $2^{\mathfrak c}$](../properties/cardinality-at-most-2-to-c.md).
 
 ## Proof
 

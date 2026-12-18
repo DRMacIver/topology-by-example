@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.compact_abelian
 ---
 ## Statement
 
-Let $X$ be a compact first-countable $R_0$ space.
-Suppose $X$ has an abelian homeomorphism group.
-Then $X$ has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
+Every compact first-countable [$R_0$](../properties/r0.md) space
+with an [abelian homeomorphism group](../properties/abelian-homeomorphism-group.md)
+has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
 
 ## Proof
 

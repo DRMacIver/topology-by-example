@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.radial_countable
 ---
 ## Statement
 
-Let $X$ be a separable radial $R_1$ space.
-Suppose $X$ has at most countably many homeomorphisms.
-Then $X$ has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
+Every separable [radial](../properties/radial.md) [$R_1$](../properties/r1.md) space
+with [at most countably many homeomorphisms](../properties/countable-homeomorphism-group.md)
+has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
 
 ## Proof
 

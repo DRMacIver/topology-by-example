@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.ccc_dispersion
 ---
 ## Statement
 
-Let $X$ be a compact radial $R_1$ space satisfying the countable chain condition.
-Suppose $X$ has a countable dispersion set.
-Then $X$ has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
+Every compact [radial](../properties/radial.md) [$R_1$](../properties/r1.md) space satisfying the [countable chain condition](../properties/countable-chain-condition.md)
+and having a [countable dispersion set](../properties/has-countable-dispersion-set.md)
+has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
 
 ## Proof
 

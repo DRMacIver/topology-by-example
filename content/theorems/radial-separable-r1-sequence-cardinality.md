@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.radial_sequence
 ---
 ## Statement
 
-Let $X$ be a separable radial $R_1$ space.
-Suppose $X$ has no nontrivial convergent sequence.
-Then $X$ has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
+Every separable [radial](../properties/radial.md) [$R_1$](../properties/r1.md) space
+with no [nontrivial convergent sequence](../properties/has-nontrivial-convergent-sequence.md)
+has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
 
 ## Proof
 

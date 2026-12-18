@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.radial_abelian
 ---
 ## Statement
 
-Let $X$ be a separable radial $R_1$ space.
-Suppose $X$ has an abelian homeomorphism group.
-Then $X$ has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
+Every separable [radial](../properties/radial.md) [$R_1$](../properties/r1.md) space
+with an [abelian homeomorphism group](../properties/abelian-homeomorphism-group.md)
+has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
 
 ## Proof
 

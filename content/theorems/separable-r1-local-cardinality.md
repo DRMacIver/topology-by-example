@@ -8,8 +8,8 @@ lean: TopologyByExample.QuotientCardinality.separable_local
 ---
 ## Statement
 
-Let $X$ be a locally countable separable $R_1$ space.
-Then $X$ has [cardinality at most $2^{\mathfrak c}$](../properties/cardinality-at-most-2-to-c.md).
+Every [locally countable](../properties/locally-countable.md) separable [$R_1$](../properties/r1.md) space
+has [cardinality at most $2^{\mathfrak c}$](../properties/cardinality-at-most-2-to-c.md).
 
 ## Proof
 

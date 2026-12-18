@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.sequential_torsion
 ---
 ## Statement
 
-Let $X$ be a sequential $R_1$ space of density at most $\mathfrak c$.
-Suppose $X$ has a torsion homeomorphism group.
-Then $X$ has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
+Every [sequential](../properties/sequential.md) [$R_1$](../properties/r1.md) space of [density at most $\mathfrak c$](../properties/density-at-most-c.md)
+with a [torsion homeomorphism group](../properties/torsion-homeomorphism-group.md)
+has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
 
 ## Proof
 

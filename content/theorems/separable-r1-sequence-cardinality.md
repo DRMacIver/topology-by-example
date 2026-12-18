@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.separable_sequence
 ---
 ## Statement
 
-Let $X$ be a separable $R_1$ space.
-Suppose $X$ has no nontrivial convergent sequence.
-Then $X$ has [cardinality at most $2^{\mathfrak c}$](../properties/cardinality-at-most-2-to-c.md).
+Every separable [$R_1$](../properties/r1.md) space
+with no [nontrivial convergent sequence](../properties/has-nontrivial-convergent-sequence.md)
+has [cardinality at most $2^{\mathfrak c}$](../properties/cardinality-at-most-2-to-c.md).
 
 ## Proof
 

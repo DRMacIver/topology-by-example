@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.sequential_abelian
 ---
 ## Statement
 
-Let $X$ be a sequential $R_1$ space of density at most $\mathfrak c$.
-Suppose $X$ has an abelian homeomorphism group.
-Then $X$ has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
+Every [sequential](../properties/sequential.md) [$R_1$](../properties/r1.md) space of [density at most $\mathfrak c$](../properties/density-at-most-c.md)
+with an [abelian homeomorphism group](../properties/abelian-homeomorphism-group.md)
+has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
 
 ## Proof
 

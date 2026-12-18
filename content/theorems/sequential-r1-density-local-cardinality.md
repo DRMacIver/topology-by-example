@@ -8,8 +8,8 @@ lean: TopologyByExample.QuotientCardinality.sequential_local
 ---
 ## Statement
 
-Let $X$ be a locally countable sequential $R_1$ space of density at most $\mathfrak c$.
-Then $X$ has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
+Every [locally countable](../properties/locally-countable.md) [sequential](../properties/sequential.md) [$R_1$](../properties/r1.md) space of [density at most $\mathfrak c$](../properties/density-at-most-c.md)
+has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
 
 ## Proof
 

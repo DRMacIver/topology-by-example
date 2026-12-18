@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.compact_countable
 ---
 ## Statement
 
-Let $X$ be a compact first-countable $R_0$ space.
-Suppose $X$ has at most countably many homeomorphisms.
-Then $X$ has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
+Every compact first-countable [$R_0$](../properties/r0.md) space
+with [at most countably many homeomorphisms](../properties/countable-homeomorphism-group.md)
+has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
 
 ## Proof
 

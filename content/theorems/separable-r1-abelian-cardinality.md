@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.separable_abelian
 ---
 ## Statement
 
-Let $X$ be a separable $R_1$ space.
-Suppose $X$ has an abelian homeomorphism group.
-Then $X$ has [cardinality at most $2^{\mathfrak c}$](../properties/cardinality-at-most-2-to-c.md).
+Every separable [$R_1$](../properties/r1.md) space
+with an [abelian homeomorphism group](../properties/abelian-homeomorphism-group.md)
+has [cardinality at most $2^{\mathfrak c}$](../properties/cardinality-at-most-2-to-c.md).
 
 ## Proof
 

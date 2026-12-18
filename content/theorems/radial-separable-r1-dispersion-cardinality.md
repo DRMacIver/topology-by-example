@@ -8,9 +8,9 @@ lean: TopologyByExample.QuotientCardinality.radial_dispersion
 ---
 ## Statement
 
-Let $X$ be a separable radial $R_1$ space.
-Suppose $X$ has a countable dispersion set.
-Then $X$ has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
+Every separable [radial](../properties/radial.md) [$R_1$](../properties/r1.md) space
+with a [countable dispersion set](../properties/has-countable-dispersion-set.md)
+has [cardinality at most $\mathfrak c$](../properties/cardinality-at-most-c.md).
 
 ## Proof
 
