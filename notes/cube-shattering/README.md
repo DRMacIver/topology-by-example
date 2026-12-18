@@ -1,18 +1,43 @@
 # Cube shattering
 
-The first maximum cube found on `915699505` has **46 free properties**.
-Four implications rule out **68.75%** of its assignments. They remove
-**75%** of the union of all 7,680 maximum cubes and lower the maximum
-dimension to **44**. A repeat on `c10162590` below illustrates why the
-dimension can also stay put after a large reduction.
-
-The [elementary exclusions](#elementary-exclusions) below remove a further
-**5.82%** of the profiles left after the repeat. A [later experiment](#shattering-the-remaining-44-dimensional-cubes)
-cuts every remaining maximum cube and brings the maximum down to **43**.
+A strong cube fixes some properties so that **every** choice of the others
+satisfies the full SAT theory. We look for cubes with as many free properties
+as possible, then try to prove missing implications that rule out at least
+half the assignments in a cube.
 
 All experiments use all 305 properties. Every count is an external
 computation on the Lean-verified implications and clauses induced by
 characterisations. A surviving assignment still needs a topological witness.
+
+## Combined result
+
+Adding the 45 implications to the same baseline, `6e90a6575`, reduces
+the maximum dimension from **44 to 43**. The exact ZFC counts before
+operator reductions are as follows.
+
+| Quantity | Before | After |
+| --- | ---: | ---: |
+| Clauses | 19,812 | 19,857 |
+| Full profiles | 43,448,424,228,365,754,661 | 34,288,459,336,299,655,162 |
+| Profiles in the union of the original maxima | 9,643,575,969,054,720 | 3,374,623,752,192,000 |
+| Number of cubes of maximum dimension | 15,040 | 14,400 |
+
+This removes **21.08%** of all profiles and **65.01%** of the union of
+the old maxima, counting overlaps once. All 15,040 cubes lose assignments,
+and 12,640 lose at least half. The largest subcube surviving inside any
+of them has dimension 42. No old maximum contains a new maximum.
+
+Each implication rules out a profile admitted by the original theory.
+Of the 45 implications, 42 still do so when the other 44 are assumed.
+Two overlaps are explained [below](#elementary-exclusions). The third
+is the countable network conclusion for a connected core-compact
+meta-Lindelöf space with a σ-locally finite network. The network gives
+[para-Lindelöfness](../../content/theorems/core-compact-network-meta-lindelof-implies-para-lindelof.md),
+then [Lindelöfness](../../content/theorems/connected-core-compact-para-lindelof-implies-lindelof.md),
+so each locally finite layer of nonempty sets is countable.
+
+The experiments below used successive versions of the library. Their
+percentages describe different baselines and cannot be added.
 
 ## The first cube
 
@@ -227,6 +252,7 @@ Run from the repository root.
 
 ```sh
 uv run python notes/cube-shattering/search.py
+uv run python notes/cube-shattering/search.py --combined --census
 uv run python notes/cube-shattering/search.py --replay
 uv run python notes/cube-shattering/search.py --census
 uv run python notes/cube-shattering/search.py --census --all-contexts
@@ -234,7 +260,14 @@ uv run python notes/cube-shattering/search.py --elementary --census
 uv run python notes/cube-shattering/search.py --shatter-44 --census
 ```
 
-The default prints one maximum cube for the current checkout. The replay
+The default prints one maximum cube for the current checkout. Use
+`--combined --census` with the content at `77d1e3dbf` for the combined
+result. It removes all 45 records in memory and restores them together.
+The baseline fingerprint is
+`b705da9ea212c050516780b58af04f130f548d55a96eb344b3715e99d3f8e643`.
+Add `--patterns` to see each pattern of affected coordinates.
+
+The original `--replay` mode
 removes the four records in memory, recomputes the induced clauses, and
 measures the effect of restoring the records. It prints the baseline
 fingerprint and checks the corresponding saved cube when it recognises
@@ -266,7 +299,8 @@ the count satisfying the negation of every cube. Repeat with the
 extra clauses imposed in both counts.
 
 For the global counts use the optional exact counter, as in the bounds
-workflow. Add `--all-contexts` for the conditional comparison or
+workflow. Add `--combined` for all 45 implications together,
+`--all-contexts` for the conditional comparison or
 `--elementary` for the three counts in the elementary exclusions table.
 
 ```sh

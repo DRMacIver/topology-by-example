@@ -47,6 +47,19 @@ ELEMENTARY_RULES = FIRST_NINE | {
     "weakly-lindelof-locally-countable-implies-separable",
     "weakly-lindelof-weakly-locally-compact-network-implies-separable",
 }
+FOLLOW_UP = {
+    "connected-core-compact-meta-lindelof-network-implies-countable-network",
+    "connected-locally-countable-meta-lindelof-implies-countable",
+    "core-compact-locally-pseudometrizable-meta-lindelof-implies-sigma-locally-finite-base",
+    "core-compact-locally-pseudometrizable-weakly-lindelof-implies-countable-pi-weight",
+    "finite-cantor-bendixson-rank-generic-point-implies-fixed-point-property",
+    "generic-point-t0-torsion-finitely-many-orbits-implies-fixed-point-property",
+    "locally-countable-baire-open-orbits-implies-partition-topology",
+    "locally-countable-meta-lindelof-implies-sigma-locally-finite-network",
+    "locally-countable-second-category-open-orbits-t0-implies-isolated-point",
+    "locally-countable-van-douwen-large-implies-closed-discrete-continuum",
+    "separable-scattered-countable-dense-homogeneous-implies-discrete",
+}
 SHATTER_44 = {
     "connected-core-compact-para-lindelof-implies-lindelof",
     "core-compact-pseudonormal-closed-point-implies-not-nowhere-locally-compact",
@@ -59,6 +72,8 @@ SHATTER_44 = {
     "semi-hausdorff-density-at-most-c-implies-below-measurable",
     "t0-semiregular-density-at-most-c-implies-below-measurable",
 }
+COMBINED = RULES | ELEMENTARY_RULES | FOLLOW_UP | SHATTER_44
+
 # SHA-256 of sorted property names and sorted clauses before the relevant additions.
 SAVED = {
     "a4d86878cc455541850ca567dbc30ab88637930e0521352e4190d8f5021c0897": "cube.json",
@@ -174,6 +189,8 @@ def replay(content, theory, after, args):
     support = sorted({abs(x) for c in extra for x in c})
     print("Properties in pattern order:", *(theory.all_props[i - 1] for i in support))
     cubes = list(maxima(n, before, None if args.census else support))
+    if not cubes:
+        raise ValueError("The baseline theory is inconsistent")
     dim = n - len(cubes[0])
     results, counts, dimensions = {}, Counter(), {}
     for fixed in cubes:
@@ -184,9 +201,10 @@ def replay(content, theory, after, args):
             if args.census and results[pattern]:
                 dimensions[pattern] = surviving_dimension(n, fixed, extra)
     print("Before:", len(before), "clauses, maximum dimension", dim)
-    for pattern, fraction in sorted(results.items()):
-        print(pattern, fraction, f"({counts[pattern]} cubes)" if args.census else "",
-              f"largest subcube dimension {dimensions[pattern]}" if pattern in dimensions else "")
+    if not args.census or args.patterns:
+        for pattern, fraction in sorted(results.items()):
+            print(pattern, fraction, f"({counts[pattern]} cubes)" if args.census else "",
+                  f"largest subcube dimension {dimensions[pattern]}" if pattern in dimensions else "")
     print("Largest fraction left:", max(results.values()))
     if args.census:
         histogram = Counter()
@@ -194,6 +212,12 @@ def replay(content, theory, after, args):
             histogram[results[pattern]] += count
         for fraction, count in sorted(histogram.items()):
             print(f"{count} cubes retain {fraction} of their assignments")
+        print("At least half excluded:", sum(c for f, c in histogram.items() if 2 * f <= 1))
+        by_dimension = Counter()
+        for pattern, dim_left in dimensions.items():
+            by_dimension[dim_left] += counts[pattern]
+        for dim_left, count in sorted(by_dimension.items()):
+            print(f"{count} cubes have largest surviving subcube dimension {dim_left}")
         fixed_sets = {frozenset(map(abs, cube)) for cube in cubes}
         print(len(cubes), "cubes with", len(fixed_sets), "distinct sets of free properties")
         print("Always free:", n - len(set().union(*fixed_sets)))
@@ -225,7 +249,10 @@ def main():
                       help="replay the twenty elementary exclusions instead of the original four")
     mode.add_argument("--shatter-44", dest="rules", action="store_const", const=SHATTER_44,
                       help="replay the ten implications targeting the remaining 44-dimensional cubes")
-    parser.add_argument("--census", action="store_true", help="replay and count all original cubes")
+    mode.add_argument("--combined", dest="rules", action="store_const", const=COMBINED,
+                      help="replay all 45 implications together against the same baseline")
+    parser.add_argument("--census", action="store_true", help="replay and count all maxima before and after")
+    parser.add_argument("--patterns", action="store_true", help="show individual patterns during a census")
     parser.add_argument("--global-count", action="store_true",
                         help="replay and count the entire theory before and after (needs pyganak)")
     parser.add_argument("--all-contexts", action="store_true",
@@ -240,10 +267,13 @@ def main():
     after = clauses(theory, args.all_contexts)
     if args.rules or args.census or args.global_count:
         replay(content, theory, after, args)
-    fixed = next(maxima(theory.nvars, after), None)
+    current = maxima(theory.nvars, after)
+    fixed = next(current, None)
     if fixed is None:
         parser.error("The theory is inconsistent")
     print("Current:", len(after), "clauses, maximum dimension", theory.nvars - len(fixed))
+    if args.census:
+        print("Current maximum cubes:", 1 + sum(1 for _ in current))
     print(json.dumps(describe(theory.all_props, fixed), indent=2))
 
 
