@@ -1953,6 +1953,20 @@ fn backward_search_with_avail(
                 }
             }
         }
+        // A transfer clause rules out a candidate if the target falsifies every
+        // result literal and the argument falsifies every remaining literal.
+        // Ignore guards on the result itself, whose conditions are not known yet.
+        let conflicts: Vec<_> = kb.transfers_by_op.get(op_id).into_iter().flatten()
+            .filter(|cl| {
+                cl.axioms.iter().all(|a| axioms.contains(a))
+                    && cl.conditions.iter().all(|&(role, ci)| role == 1 && ci < 64)
+                    && cl.literals.iter().all(|&(role, pi, pos)| match role {
+                        0 => has_bit(if pos { req_neg } else { req_pos }, pi),
+                        1 => true,
+                        _ => false,
+                    })
+            })
+            .collect();
         let mut seen_sigs: HashSet<(Vec<u64>, Vec<u64>, u64)> = HashSet::new();
         let mut screened = 0usize;
         for &(si, ref sp, ref sn, sc) in avail {
@@ -1971,6 +1985,16 @@ fn backward_search_with_avail(
             }
             if screened % 32 == 0 {
                 deadline.check()?;
+            }
+            // Count the same signatures against the search budget as before.
+            if conflicts.iter().any(|cl| {
+                cl.conditions.iter().all(|&(_, ci)| sc & (1u64 << ci) != 0)
+                    && cl.literals.iter().all(|&(role, pi, pos)| {
+                        role == 0 || (has_bit(if pos { sn } else { sp }, pi)
+                            && !has_bit(if pos { sp } else { sn }, pi))
+                    })
+            }) {
+                continue;
             }
             let ev = eval_operator_bits(kb, op_id, &[(sp.as_ref(), sn.as_ref(), sc)], axioms);
             if ev.consistent && bits_entail(&ev.pos, &ev.neg, req_pos, req_neg) {
