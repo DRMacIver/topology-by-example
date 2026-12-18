@@ -1301,6 +1301,7 @@ public import TopologyByExample.Theorems.CocountableOrdinals
 public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
 public import TopologyByExample.Theorems.CofinitePairs
 public import TopologyByExample.Theorems.CofiniteRow
+public import TopologyByExample.Theorems.CofiniteTip
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CofiniteTopologyHomogeneous
 public import TopologyByExample.Theorems.CoherentTotallyDisconnected
@@ -1581,6 +1582,7 @@ public import TopologyByExample.Theorems.DiscreteCoverDimension
 public import TopologyByExample.Theorems.DiscreteKernels
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionCore
+public import TopologyByExample.Theorems.DispersionCovers
 public import TopologyByExample.Theorems.DispersionDensity
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionHomotopy
@@ -1886,6 +1888,7 @@ public import TopologyByExample.Theorems.PathsWithoutSequences
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PiCharacterTransfers
 public import TopologyByExample.Theorems.PiCharts
+public import TopologyByExample.Theorems.PlankCovers
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
@@ -2121,6 +2124,7 @@ public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SubmetrizableCccCard
 public import TopologyByExample.Theorems.SubmetrizableRadial
+public import TopologyByExample.Theorems.SupportBases
 public import TopologyByExample.Theorems.SupportLocal
 public import TopologyByExample.Theorems.SupportMore
 public import TopologyByExample.Theorems.SupportTrace
