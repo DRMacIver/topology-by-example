@@ -1765,6 +1765,7 @@ public import TopologyByExample.Theorems.MediumCluster6MainClosures
 public import TopologyByExample.Theorems.MediumCluster7MainClosures
 public import TopologyByExample.Theorems.MediumCluster8MainClosures
 public import TopologyByExample.Theorems.MediumCluster9MainClosures
+public import TopologyByExample.Theorems.MengerClosed
 public import TopologyByExample.Theorems.MengerNotHurewicz
 public import TopologyByExample.Theorems.MengerTree
 public import TopologyByExample.Theorems.MetaLindelofPoints
