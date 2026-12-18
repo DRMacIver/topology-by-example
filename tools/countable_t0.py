@@ -123,6 +123,10 @@ def search(content, theory, profiles):
         extra.add(f"open-extension(closed-extension({key}))")
         extra.add(f"product(shared-extension({key}),binary-prefix)")
         extra.add(f"wedge({key},prime-ideal-topology)")
+        for partner in ("descending-comb", "branch-pair", "thick-ultrafilter-fan",
+                        "thick-sequential-fan"):
+            extra.add(f"product({key},{partner})")
+            extra.add(f"wedge({key},{partner})")
         for partner in ("antipodal-sign-triples", "binary-prefix", "rooted-fork", "khalimsky-fan",
                         "shared-ultrafilter", "ultrafilter-faces", "branch-mad", "noetherian-mad",
                         "sierpinski-space", "khalimsky-line", "appert-space", "rationals",
@@ -140,14 +144,15 @@ def search(content, theory, profiles):
     pool.update(replay)
     found.update(proposals)
     print(f"{len(found)} complete rows after sums", flush=True)
-    extensions = {f"{op}({key})" for key in proposals.values()
+    # A new product can replace a sum for the same profile. Extend either witness.
+    extensions = {f"{op}({key})" for key in found.values()
                   for op in ("closed-extension", "open-extension")}
     more = constructions(content, theory, profiles, extensions)
     pool.update((key, f) for key, f in more.items() if AMBIENT <= f)
     found = complete(props, pool)
     if not found.keys() <= rows:
         raise ValueError("A complete witness conflicts with the projection")
-    print(f"{len(found)} complete rows after extending sums", flush=True)
+    print(f"{len(found)} complete rows after extending complete profiles", flush=True)
     OUTPUT.mkdir(exist_ok=True, parents=True)
     with (OUTPUT / "rows.csv").open("w") as stream:
         writer = csv.writer(stream)

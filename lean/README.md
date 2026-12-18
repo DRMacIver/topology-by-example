@@ -744,6 +744,10 @@ and have a non-Menger square.
 - `TopologyByExample/Spaces/InterlockingInterval.lean`: the interlocking interval topology.
 - `TopologyByExample/Spaces/BinaryPrefix.lean` gives the upper set topology on finite binary words.
 - `TopologyByExample/Spaces/RootedFork.lean` and `SharedUltrafilter.lean` give countable semiregular examples with shared isolated points.
+- `TopologyByExample/Theorems/CompactComponents.lean` proves compactness of components in countable normal metacompact spaces.
+- `TopologyByExample/Spaces/DescendingComb.lean` gives a semiregular completely normal descending chain with private leaves.
+- `TopologyByExample/Spaces/ThickFan.lean`, `ThickLimits.lean` and `ThickSpines.lean` study pseudocompact fans with a filter on the row limits.
+- `TopologyByExample/Spaces/BranchPair.lean`, `BranchCover.lean` and `BranchFacts.lean` give a non-Hausdorff Fréchet–Urysohn space with KC square.
 - `TopologyByExample/Spaces/FanCover.lean` studies compact sets, covers and sequences in the Khalimsky fan.
 - `TopologyByExample/Spaces/SharedUnbounded.lean` constructs an unbounded continuous function on the shared ultrafilter space.
 - `TopologyByExample/Theorems/CofiniteRow.lean` adds a common convergent sequence to a space.
