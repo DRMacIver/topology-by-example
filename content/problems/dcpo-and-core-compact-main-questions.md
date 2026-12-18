@@ -5,8 +5,6 @@ literature_search: "We have not found a complete published profile of all separa
 status: open
 properties: [injectively-path-connected, connected, countable-chain-condition, countable-tightness, countably-compact, countably-metacompact, countably-paracompact, extremally-disconnected, frechet-urysohn, has-countable-dispersion-set, has-dispersion-point, hyperconnected, limit-point-compact, lindelof, locally-injectively-path-connected, locally-connected, locally-path-connected, locally-relatively-compact, metacompact, normal, path-connected, pseudocompact, second-category, semiregular, separable, sequential, sequentially-compact, sequentially-discrete, sigma-compact, sigma-locally-compact, strongly-connected, totally-path-disconnected, ultraconnected, unique-sequential-limits, weakly-locally-compact]
 cells:
-  - {space: chen-dcpo, property: injectively-path-connected}
-  - {space: chen-dcpo, property: locally-injectively-path-connected}
   - {space: countable-branch-space, property: frechet-urysohn}
   - {space: countable-branch-space, property: sequential}
   - {space: countable-scott-lattice, property: frechet-urysohn}

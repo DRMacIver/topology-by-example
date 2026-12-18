@@ -1287,6 +1287,7 @@ public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CdhSeparation
 public import TopologyByExample.Theorems.ChainBases
 public import TopologyByExample.Theorems.ChenDimension
+public import TopologyByExample.Theorems.ChenPaths
 public import TopologyByExample.Theorems.ChoquetPairs
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
 public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
@@ -1296,6 +1297,7 @@ public import TopologyByExample.Theorems.ClosedCoverTransfers
 public import TopologyByExample.Theorems.ClosedPointActions
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosedRetracts
+public import TopologyByExample.Theorems.CocountableOrdinals
 public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
 public import TopologyByExample.Theorems.CofinitePairs
 public import TopologyByExample.Theorems.CofiniteRow
@@ -1337,6 +1339,7 @@ public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorem
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Theorems.CompactIntervals
 public import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Theorems.CompactOpenTranslates
 public import TopologyByExample.Theorems.CompactParacompactProfiles
@@ -1548,6 +1551,7 @@ public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.CutPoints
+public import TopologyByExample.Theorems.CylinderConnected
 public import TopologyByExample.Theorems.DeLaVega
 public import TopologyByExample.Theorems.DeLaVega.ClosingOff
 public import TopologyByExample.Theorems.DeLaVega.GdeltaDensity
@@ -1600,6 +1604,7 @@ public import TopologyByExample.Theorems.DoubleJonesConnected
 public import TopologyByExample.Theorems.DowkerAlephTwo.Combinatorics
 public import TopologyByExample.Theorems.DowkerAlephTwo.Space
 public import TopologyByExample.Theorems.DowkerTransfers
+public import TopologyByExample.Theorems.DuplicateCantor
 public import TopologyByExample.Theorems.DuplicateCovering
 public import TopologyByExample.Theorems.DyadicCardinalCriteria
 public import TopologyByExample.Theorems.DyadicSeparation
@@ -1636,6 +1641,7 @@ public import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FleissnerAronszajnNormal
 public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.FortSpaces
+public import TopologyByExample.Theorems.FortissimoEmbedding
 public import TopologyByExample.Theorems.FrechetCWBaire
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
@@ -1731,6 +1737,7 @@ public import TopologyByExample.Theorems.LeafBundle030
 public import TopologyByExample.Theorems.LeafBundle031
 public import TopologyByExample.Theorems.LeafBundle032
 public import TopologyByExample.Theorems.LeafBundle033
+public import TopologyByExample.Theorems.LexFibreProjection
 public import TopologyByExample.Theorems.LindelofCharacterBound
 public import TopologyByExample.Theorems.LindelofTightPFA
 public import TopologyByExample.Theorems.LinearHomeomorphisms
@@ -1830,10 +1837,12 @@ public import TopologyByExample.Theorems.NumberOfOpenSets.Directed
 public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
 public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound
 public import TopologyByExample.Theorems.OmegaIncidenceFactor
+public import TopologyByExample.Theorems.OpcSquare
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 public import TopologyByExample.Theorems.OpenProblemTheorems
+public import TopologyByExample.Theorems.OpenTraces
 public import TopologyByExample.Theorems.OrderConnectedIntervals
 public import TopologyByExample.Theorems.OrderCovers
 public import TopologyByExample.Theorems.OrderExtra
@@ -1928,6 +1937,8 @@ public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.RearrangementNumber.RiemannBaire
 public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.RegularKernelConnected
+public import TopologyByExample.Theorems.RegularKernels
 public import TopologyByExample.Theorems.RightAttachment
 public import TopologyByExample.Theorems.RightCompact
 public import TopologyByExample.Theorems.RightDispersion
@@ -2012,6 +2023,7 @@ public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SmallDiagonalReflection
 public import TopologyByExample.Theorems.SmallFanTree
 public import TopologyByExample.Theorems.SmallHomotopy
+public import TopologyByExample.Theorems.SmallPBases
 public import TopologyByExample.Theorems.SmallSetTopology
 public import TopologyByExample.Theorems.SolenoidProducts
 public import TopologyByExample.Theorems.SpaceProperties.DeletedPlankRadial
@@ -2232,6 +2244,7 @@ public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UniqueSequentialPaths
 public import TopologyByExample.Theorems.UniversalDendriteNonRigid
 public import TopologyByExample.Theorems.UniversalSpaces
+public import TopologyByExample.Theorems.UpperProjection
 public import TopologyByExample.Theorems.UpperRayLinearOrder
 public import TopologyByExample.Theorems.WeakBases
 public import TopologyByExample.Theorems.WeakCube

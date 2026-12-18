@@ -6,11 +6,12 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.BinaryPrefix
+public import TopologyByExample.Spaces.GapGrid
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 
 /-!
-# Upper topologies of posets with a strictly increasing natural rank
+# Upper topologies of posets with a strictly increasing integer rank
 
 Written by Codex (OpenAI, GPT-6) under the direction of Evgenii Pavlov (@ep599).
 -/
@@ -25,18 +26,19 @@ private theorem spec_iff_order {x y : X} : SpecLE x y ↔ x ≤ y :=
   specLE_iff_specializes.trans Topology.IsUpperSet.specializes_iff_le
 
 /-- Every bounded directed set reaches its greatest rank, hence contains its supremum. -/
-theorem scott_of_natural_rank {r : X → ℕ} (hr : StrictMono r) : ScottTopologySpace X := by
+theorem scott_of_integer_rank {r : X → ℤ} (hr : StrictMono r) : ScottTopologySpace X := by
   classical
   refine ⟨fun U ↦ ⟨fun ho ↦ ⟨IsOpen.isSaturated ho, ?_⟩, fun h ↦ ?_⟩⟩
   · intro D hne hd s hs hu
-    have hf : (r '' D).Finite := (finite_Iic (r s)).subset <| by
+    have hb : BddAbove (r '' D) := by
+      refine ⟨r s, ?_⟩
       rintro _ ⟨y, hy, rfl⟩
       exact hr.monotone (spec_iff_order.mp (hs.1 y hy))
-    obtain ⟨_, ⟨x, hx, rfl⟩, hm⟩ := hf.exists_maximal (hne.image r)
+    obtain ⟨x, hx, hm⟩ := Int.csSup_mem (hne.image r) hb
     have hmax (y) (hy : y ∈ D) : SpecLE y x := by
       obtain ⟨z, hz, hzx, hzy⟩ := hd x hx y hy
       have hle := spec_iff_order.mp hzx
-      have hrev := hm (mem_image_of_mem r hz) (hr.monotone hle)
+      have hrev := (le_csSup hb (mem_image_of_mem r hz)).trans hm.ge
       have he : x = z := le_antisymm hle <| by
         by_contra h
         exact (hr (lt_of_le_not_ge hle h)).not_ge hrev
@@ -44,6 +46,20 @@ theorem scott_of_natural_rank {r : X → ℕ} (hr : StrictMono r) : ScottTopolog
     exact ⟨x, hx, specLE_iff_forall_isOpen.mp (hs.2 _ hmax) U ho hu⟩
   · exact Topology.IsUpperSet.isOpen_iff_isUpperSet.mpr fun x y hxy hx ↦
       isSaturated_iff_forall_specLE.mp h.1 x hx y (spec_iff_order.mpr hxy)
+
+/-- A natural rank is in particular an integer rank. -/
+theorem scott_of_natural_rank {r : X → ℕ} (hr : StrictMono r) : ScottTopologySpace X :=
+  scott_of_integer_rank (r := fun x ↦ (r x : ℤ)) fun _ _ h ↦ Int.ofNat_lt.mpr (hr h)
+
+/-- Each strict step increases the sum of the two coordinates. -/
+theorem Spaces.GapGrid.scott : ScottTopologySpace Spaces.GapGrid.X := by
+  apply scott_of_integer_rank (r := fun x ↦ x.i + x.j)
+  intro x y h
+  have hle : x.i ≤ y.i ∧ (x.j = y.j ∨ x.j + 2 ≤ y.j) := h.le
+  have hne := h.ne
+  rw [ne_eq, Spaces.GapGrid.X.ext_iff] at hne
+  change x.i + x.j < y.i + y.j
+  omega
 
 /-- In a tree, minimal members of each subspace give disjoint principal filters. -/
 theorem hereditarilyParacompact_of_ranked_tree {r : X → ℕ} (hr : StrictMono r)
