@@ -1219,6 +1219,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcLikeStages
 public import TopologyByExample.Theorems.ArcPathTools
+public import TopologyByExample.Theorems.AveragedCones
 public import TopologyByExample.Theorems.BabelCubeBrouwer
 public import TopologyByExample.Theorems.BabelCubeRefinement
 public import TopologyByExample.Theorems.BaireMetacompact
