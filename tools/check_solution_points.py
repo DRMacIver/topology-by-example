@@ -26,7 +26,13 @@ changing the weights, in the change that pays it gains nothing. It fails if
 
   a problem absent from the base catalogue cannot be paid in the change that admits it;
 * a bonus event that exists at the base changes its points, or a new one has no note;
-* a problem's ``model_question`` changes while it carries an award that pays points.
+* a problem's ``model_question`` changes while it carries an award that pays points;
+* a row award (``data/row-awards/<ID>.yaml``) that exists at the base changes a pinned field, or a
+  new paying one pins other points or bits than its two snapshots give under
+  ``scoring.score_award_interval`` (measured from the record low, refused across a change of
+  property set), or its snapshot interval overlaps that of another paying row award;
+* a bounds snapshot recorded at the base is changed, removed or reordered (new snapshots are
+  reported, since this check does not recompute them).
 
 New bonus events are owner-issued: each is listed prominently in the output. A base award
 without a pin (written before awards were pinned) counts as pinning the base catalogue's rating.
@@ -59,8 +65,9 @@ from topology_by_example.scoring import (  # noqa: E402
     POINTS_PER_BIT,
     BoundsSnapshot,
     ScopeBounds,
+    award_intervals_overlap,
     load_bounds_history,
-    score_bounds_delta,
+    score_award_interval,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -218,6 +225,7 @@ def check(
     row_awards: Mapping[str, Mapping[str, Any]] | None = None,
     snapshot_ids: set[str] | frozenset[str] | None = None,
     snapshots: Mapping[str, BoundsSnapshot] | None = None,
+    base_snapshots: Mapping[str, BoundsSnapshot] | None = None,
     points_per_bit: int = POINTS_PER_BIT,
     formula: Formula = problem_points,
 ) -> tuple[list[str], list[str]]:
@@ -378,18 +386,26 @@ def check(
             scope_name = str(ra.get("scope") or "all").strip()
             base_sb = _snapshot_scope(snapshots[base_s], scope_name)
             head_sb = _snapshot_scope(snapshots[head_s], scope_name)
+            rep = None
             if base_sb is None or head_sb is None:
                 errors.append(
                     f"row-award {stem}: scope {scope_name!r} missing from {base_s!r} or {head_s!r}"
                 )
             else:
                 eval_date = str(ra.get("date") or snapshots[head_s].date)
-                rep = score_bounds_delta(
-                    base_sb,
-                    head_sb,
-                    eval_date=eval_date,
-                    points_per_bit=points_per_bit,
-                )
+                try:
+                    rep = score_award_interval(
+                        list(snapshots.values()),
+                        base_s,
+                        head_s,
+                        scope=scope_name,
+                        eval_date=eval_date,
+                        points_per_bit=points_per_bit,
+                    )
+                except ValueError as e:
+                    errors.append(f"row-award {stem}: cannot be scored: {e}")
+                    rep = None
+            if rep is not None:
                 d_mat = float(ra.get("delta_bits_mature") or 0.0)
                 d_cool = float(ra.get("delta_bits_cooldown") or 0.0)
                 if d_mat < -1e-9 or d_cool < -1e-9:
@@ -425,10 +441,49 @@ def check(
             f"[{base_s or '-'} -> {head_s or '-'}]"
         )
 
+    if snapshots is not None:
+        errors += _check_award_overlaps(row_awards, list(snapshots))
+        if base_snapshots is not None:
+            errors += _check_snapshot_history(base_snapshots, snapshots, notes)
+
     for (pid, contributor, model), left in sorted(cover.items()):
         if left:
             notes.append(f"{pid}: {left} bonus point(s) to {contributor} ({model}) reduce no existing award")
     return errors, notes
+
+
+def _check_award_overlaps(row_awards: Mapping[str, Mapping[str, Any]], order_ids: list[str]) -> list[str]:
+    """No two paying row awards may claim the same step of the bounds history."""
+    order = {sid: i for i, sid in enumerate(order_ids)}
+    spans = []
+    for stem, ra in sorted(row_awards.items()):
+        if ra.get("waived") or not ra.get("points"):
+            continue
+        b, h = order.get(str(ra.get("base_snapshot"))), order.get(str(ra.get("head_snapshot")))
+        if b is not None and h is not None:
+            spans.append((stem, (b, h), str(ra.get("scope") or "all")))
+    errors = []
+    for i, (s1, iv1, sc1) in enumerate(spans):
+        for s2, iv2, sc2 in spans[i + 1:]:
+            if sc1 == sc2 and award_intervals_overlap(iv1, iv2):
+                errors.append(f"row-award {s2}: its snapshot interval overlaps that of {s1}")
+    return errors
+
+
+def _check_snapshot_history(
+    base_snapshots: Mapping[str, BoundsSnapshot], snapshots: Mapping[str, BoundsSnapshot], notes: list[str]
+) -> list[str]:
+    """Recorded snapshots are immutable and keep their order; new ones are appended and reported."""
+    errors = []
+    base_ids, ids = list(base_snapshots), list(snapshots)
+    if ids[: len(base_ids)] != base_ids:
+        errors.append("bounds snapshots: snapshots recorded at the base were removed or reordered")
+    for sid, snap in base_snapshots.items():
+        if sid in snapshots and snapshots[sid].to_dict() != snap.to_dict():
+            errors.append(f"bounds snapshot {sid}: changed since the base (recorded snapshots are immutable)")
+    for sid in ids[len(base_ids):]:
+        notes.append(f"NEW BOUNDS SNAPSHOT {sid}: added in this change; its numbers are not recomputed by this check")
+    return errors
 
 
 def _check_equivalence(stem, label, award, base_records, base_catalogue, base_rating) -> list[str]:
@@ -506,6 +561,16 @@ def _read_local(directory: str) -> dict[str, dict[str, Any]]:
     }
 
 
+def _read_base_snapshots(ref: str) -> dict[str, BoundsSnapshot] | None:
+    try:
+        text = _git("show", f"{ref}:{SNAPSHOTS}")
+    except subprocess.CalledProcessError:
+        return None
+    raw = yaml.safe_load(text) or {}
+    snaps = raw.get("snapshots", []) if isinstance(raw, dict) else raw
+    return {str(s["id"]): BoundsSnapshot.from_dict(s) for s in snaps}
+
+
 def _read_local_snapshots() -> dict[str, BoundsSnapshot]:
     p = REPO_ROOT / SNAPSHOTS
     if not p.exists():
@@ -549,6 +614,7 @@ def main(argv: list[str] | None = None) -> int:
         base_row_awards=base_row_awards,
         row_awards=row_awards,
         snapshots=snapshots,
+        base_snapshots=_read_base_snapshots(args.base),
         points_per_bit=rate,
         formula=formula,
     )

@@ -20,12 +20,21 @@ logarithmic bits of the combinatorial bounds gap on `main` (see
   100% credit for spillover resolutions projected onto pre-existing properties).
   For the first 7 days after a property's `added_date`, extra bits attributable
   to that property are linearly damped by `age_days / 7`.
+- **Record low:** credit is measured from the smallest remaining gap recorded at
+  or before `base_snapshot` (among snapshots tracking the same number of
+  properties), so removing content and restoring it earns nothing.
+- **One property set per award:** an award's interval may not add or remove a
+  tracked property (snapshots store only counts, so the projection and cooldown
+  above cannot be applied to it); score the intervals either side separately.
+- **No overlaps:** two paying awards may not share a step of the snapshot
+  history.
 - **Baseline work:** Initial infrastructure and baseline checkpoints are
   recorded with `waived: true` and `points: 0`.
 - **Immutability:** Once recorded, `points`, `waived`, `base_snapshot`,
   `head_snapshot`, `delta_bits_mature`, and `delta_bits_cooldown` are pinned
   permanently; `tools/check_solution_points.py --base origin/main` rejects edits
-  to existing records in CI.
+  to existing records in CI, recomputes the points and bits of every new award
+  from its snapshots, and rejects edits to snapshots already recorded.
 
 ## How to claim a row award
 

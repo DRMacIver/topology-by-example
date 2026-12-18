@@ -42,7 +42,7 @@ from topology_by_example.scoring import (
     resolve_all_bounties,
     save_bounds_history,
     save_catalogue_bounties,
-    score_bounds_delta,
+    score_award_interval,
     validate_bounties,
 )
 
@@ -173,29 +173,20 @@ def cmd_leaderboard(args: argparse.Namespace) -> int:
 
 
 def cmd_diff(args: argparse.Namespace) -> int:
-    snaps = {s.id: s for s in load_bounds_history(DEFAULT_SNAPSHOTS_REL)}
-    if args.base not in snaps:
-        print(f"Unknown base snapshot {args.base!r}", file=sys.stderr)
+    history = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
+    try:
+        rep = score_award_interval(
+            history, args.base, args.head, scope=args.scope, eval_date=args.date,
+            points_per_bit=POINTS_PER_BIT,
+        )
+    except ValueError as e:
+        print(f"ERROR: {e}", file=sys.stderr)
         return 1
-    if args.head not in snaps:
-        print(f"Unknown head snapshot {args.head!r}", file=sys.stderr)
-        return 1
-    s_base = snaps[args.base]
-    s_head = snaps[args.head]
-    eval_date = args.date or s_head.date
-    scope = getattr(args, "scope", "all")
-    b_scope = s_base.all_props if (scope == "all" and s_base.all_props is not None) else s_base.main
-    h_scope = s_head.all_props if (scope == "all" and s_head.all_props is not None) else s_head.main
-    rep = score_bounds_delta(
-        b_scope,
-        h_scope,
-        eval_date=eval_date,
-        points_per_bit=POINTS_PER_BIT,
-    )
     if args.json:
         print(json.dumps(rep.to_dict(), indent=2))
     else:
-        print(f"Diff {s_base.id} -> {s_head.id} (eval_date={eval_date}, rate={rep.points_per_bit:,} pts/bit):")
+        print(f"Diff {args.base} -> {args.head} (scope={args.scope}, eval_date={rep.eval_date}, "
+              f"rate={rep.points_per_bit:,} pts/bit; measured from the record low at or before the base):")
         print(f"  Base remaining eff. bits : {rep.base_remaining_bits:.4f}")
         print(f"  Head remaining eff. bits : {rep.head_remaining_bits:.4f}")
         print(f"  Delta eff. bits          : {rep.effective_delta_bits:+.4f}")
@@ -211,6 +202,7 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
         now_utc.strftime("%Y-%m-%dT%H:%M:%SZ") if not args.date else f"{date_str}T00:00:00Z"
     )
     commit = args.commit or _git_head_short()
+    history = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
     snap = capture_bounds_snapshot(
         c,
         snapshot_id=args.id,
@@ -223,9 +215,9 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
         include_studies=not args.no_studies,
         closure_cap=args.closure_cap,
         notes=args.notes or "",
+        previous=next((h for h in reversed(history) if h.id != args.id), None),
     )
     if args.append:
-        history = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
         history = [h for h in history if h.id != snap.id]
         history.append(snap)
         save_bounds_history(history, DEFAULT_SNAPSHOTS_REL)
@@ -286,6 +278,7 @@ def main() -> int:
     p_diff.add_argument("--base", required=True)
     p_diff.add_argument("--head", required=True)
     p_diff.add_argument("--date", default=None)
+    p_diff.add_argument("--scope", choices=("all", "main"), default="all")
     p_diff.add_argument("--json", action="store_true")
     p_diff.set_defaults(func=cmd_diff)
 
