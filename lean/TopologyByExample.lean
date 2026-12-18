@@ -855,6 +855,7 @@ public import TopologyByExample.Spaces.OrbitPairs
 public import TopologyByExample.Spaces.OrderedRigidity
 public import TopologyByExample.Spaces.OrderedTree
 public import TopologyByExample.Spaces.OrdinalFan
+public import TopologyByExample.Spaces.Origins
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.ParityGroup
@@ -896,6 +897,7 @@ public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
 public import TopologyByExample.Spaces.PseudoArcSquares
 public import TopologyByExample.Spaces.Pseudocircle
+public import TopologyByExample.Spaces.PseudocircleAspherical
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
 public import TopologyByExample.Spaces.PuncturedBetaNat
 public import TopologyByExample.Spaces.PuncturedContinuumCube
