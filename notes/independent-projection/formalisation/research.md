@@ -73,6 +73,11 @@ the entire input condition, including all unchanged answers.
 | 25, 30 | Suspended projective planes in the same construction | [ProjectionHomology](../../../lean/TopologyByExample/Theorems/ProjectionHomology.lean) |
 | 12 | Countable weak star with a two-sphere | [ProjectionStarInputs](../../../lean/TopologyByExample/Theorems/ProjectionStarInputs.lean) |
 | 12, 16, 17, 26 | Real-indexed weak star with a two-sphere | [ProjectionStarInputs](../../../lean/TopologyByExample/Theorems/ProjectionStarInputs.lean) |
+| 2 | Shrinking bouquet of cubes times a two-sphere | [ProjectionCubes](../../../lean/TopologyByExample/Theorems/ProjectionCubes.lean) |
+| 4, 20 | Warsaw circle times a two-sphere | [ProjectionWarsaw](../../../lean/TopologyByExample/Theorems/ProjectionWarsaw.lean) |
+| 19 | Finite-support subtree of the rigid dendrite, with a sphere attached | [ProjectionMeagre](../../../lean/TopologyByExample/Theorems/ProjectionMeagre.lean) |
+| 5 and its combinations with 7, 15 or 27 | Attachments with a generic point or a class of indistinguishable generic points | [ProjectionOrderFinite](../../../lean/TopologyByExample/Theorems/ProjectionOrderFinite.lean) |
+| 5, 7, 10 and three further order examples | Reverse naturals, countable ordinals in both orders, and a discrete antichain, each extended by generic points | [ProjectionOrderInfinite](../../../lean/TopologyByExample/Theorems/ProjectionOrderInfinite.lean) |
 
 The countable-exception argument also gives a [solution of TBE-OP-7823](../../../lean/TopologyByExample/OpenProblems/Resolved/ProjectionHedgehog.lean).
 The existing hedgehog is locally arc connected and has uncountable tightness.
@@ -117,14 +122,14 @@ The kernel count gives $1,209,184 \times 28$ profiles for the 49 terms,
 and $1,615,252 \times 28$ after adding the two other terms.
 
 * `Generators.lower_basic` proves the bound 33,857,152 assuming
-  `Inputs (changes t)` for every `t` in `remaining basic`. This list has 36 entries.
+  `Inputs (changes t)` for every `t` in `remaining basic`. This list has 25 entries.
 * `Generators.lower_extended` and `Generators.over_one_percent` give 45,227,056
   and the strict one-percent inequality for `remaining extended`, which
   also asks for 26 and (26, 29).
 
 The [informal argument](../constructions.md) uses $2^{\aleph_1}=\mathfrak c$
 for those two terms. Turning that hypothesis into the required spaces,
-and constructing the other 36 inputs in ZFC, remain separate mathematical
+and constructing the other 25 inputs in ZFC, remain separate mathematical
 obligations. No additional axioms were introduced to supply them.
 
 ## Checking the proof

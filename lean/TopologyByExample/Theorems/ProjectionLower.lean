@@ -8,11 +8,16 @@ module
 public import TopologyByExample.Theorems.ProjectionGenerators
 public import TopologyByExample.Theorems.ProjectionComb
 public import TopologyByExample.Theorems.ProjectionCorrection
+public import TopologyByExample.Theorems.ProjectionCubes
 public import TopologyByExample.Theorems.ProjectionHomology
 public import TopologyByExample.Theorems.ProjectionLong
+public import TopologyByExample.Theorems.ProjectionMeagre
+public import TopologyByExample.Theorems.ProjectionOrderFinite
+public import TopologyByExample.Theorems.ProjectionOrderInfinite
 public import TopologyByExample.Theorems.ProjectionPolyhedra
 public import TopologyByExample.Theorems.ProjectionStarInputs
 public import TopologyByExample.Theorems.ProjectionUpper
+public import TopologyByExample.Theorems.ProjectionWarsaw
 
 /-!
 # Lower bounds from a list of example spaces
@@ -120,13 +125,17 @@ theorem card_requests : (univ.image (answers ∘ request)).card = 512 := by
 
 /-- Further terms whose changes may overlap the nine independent choices. -/
 @[expose] def additional : List (List ℕ) :=
-  [[13, 30], [25, 30], [12], [12, 16, 17, 26]]
+  [[13, 30], [25, 30], [12], [12, 16, 17, 26], [2], [4, 20], [19],
+   [5], [5, 7], [5, 15], [5, 27], [5, 7, 10], [5, 31], [5, 6, 7, 10, 31],
+   [1, 2, 5, 6, 10, 16, 27]]
 
 /-- The corresponding witnesses are available without additional hypotheses. -/
 theorem additional_inputs : ∀ t ∈ additional, Inputs (changes t) := by
   simp only [additional, List.forall_mem_cons]
   exact ⟨inputs_free_homology, inputs_torsion_homology, inputs_countableStar, inputs_realStar,
-    List.forall_mem_nil _⟩
+    inputs_cubes, inputs_warsaw, inputs_meagre, inputs_order_point, inputs_order_indiscrete,
+    inputs_order_large, inputs_order_diamond, inputs_order_reverse_nat, inputs_order_ordinal,
+    inputs_order_reverse_ordinal, inputs_order_antichain, List.forall_mem_nil _⟩
 
 /-- The remaining requests for individual example spaces. -/
 @[expose] def remaining (ts : List (List ℕ)) : List (List ℕ) :=
@@ -134,7 +143,7 @@ theorem additional_inputs : ∀ t ∈ additional, Inputs (changes t) := by
 
 /-- Count the outstanding requirements in each version. -/
 theorem remaining_length :
-    (remaining basic).length = 36 ∧ (remaining extended).length = 38 := by decide +kernel
+    (remaining basic).length = 25 ∧ (remaining extended).length = 27 := by decide +kernel
 
 set_option maxRecDepth 4096 in
 open Classical in
@@ -155,13 +164,13 @@ theorem lower {ts : List (List ℕ)} (ht : ∀ t ∈ ts, ∀ i ∈ t, i ∈ main
   exact mem_filter.mpr ⟨mem_univ _, occurs_answers h (fixed z)⟩
 
 open Classical in
-/-- Numerical lower bound conditional on 36 inputs. -/
+/-- Numerical lower bound conditional on 25 inputs. -/
 theorem lower_basic (hw : ∀ t ∈ remaining basic, Inputs (changes t)) :
     33857152 ≤ #{p : Fin 32 → Bool | Occurs p} :=
   card_pairs.2 ▸ lower (ts := basic) (by decide +kernel) hw
 
 open Classical in
-/-- Numerical lower bound conditional on 38 inputs. -/
+/-- Numerical lower bound conditional on 27 inputs. -/
 theorem lower_extended (hw : ∀ t ∈ remaining extended, Inputs (changes t)) :
     45227056 ≤ #{p : Fin 32 → Bool | Occurs p} :=
   card_pairs.1 ▸ lower (ts := extended) (by decide +kernel) hw

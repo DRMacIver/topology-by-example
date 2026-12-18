@@ -1959,6 +1959,7 @@ public import TopologyByExample.Theorems.ProjectionCH
 public import TopologyByExample.Theorems.ProjectionComb
 public import TopologyByExample.Theorems.ProjectionCorrection
 public import TopologyByExample.Theorems.ProjectionCount
+public import TopologyByExample.Theorems.ProjectionCubes
 public import TopologyByExample.Theorems.ProjectionEuler
 public import TopologyByExample.Theorems.ProjectionFree
 public import TopologyByExample.Theorems.ProjectionGenerators
@@ -1974,7 +1975,19 @@ public import TopologyByExample.Theorems.ProjectionLong
 public import TopologyByExample.Theorems.ProjectionLower
 public import TopologyByExample.Theorems.ProjectionMarker
 public import TopologyByExample.Theorems.ProjectionMarkerFamily
+public import TopologyByExample.Theorems.ProjectionMeagre
+public import TopologyByExample.Theorems.ProjectionMeagreEdges
+public import TopologyByExample.Theorems.ProjectionMeagreRigid
+public import TopologyByExample.Theorems.ProjectionMeagreTree
 public import TopologyByExample.Theorems.ProjectionNegative
+public import TopologyByExample.Theorems.ProjectionOrderBase
+public import TopologyByExample.Theorems.ProjectionOrderCap
+public import TopologyByExample.Theorems.ProjectionOrderCovers
+public import TopologyByExample.Theorems.ProjectionOrderFinite
+public import TopologyByExample.Theorems.ProjectionOrderGroups
+public import TopologyByExample.Theorems.ProjectionOrderInfinite
+public import TopologyByExample.Theorems.ProjectionOrderInputs
+public import TopologyByExample.Theorems.ProjectionOrderLocal
 public import TopologyByExample.Theorems.ProjectionPolyhedra
 public import TopologyByExample.Theorems.ProjectionRadial
 public import TopologyByExample.Theorems.ProjectionSharp
@@ -1990,6 +2003,8 @@ public import TopologyByExample.Theorems.ProjectionTag
 public import TopologyByExample.Theorems.ProjectionTagGroups
 public import TopologyByExample.Theorems.ProjectionTagTopology
 public import TopologyByExample.Theorems.ProjectionUpper
+public import TopologyByExample.Theorems.ProjectionWarsaw
+public import TopologyByExample.Theorems.ProjectionWarsawLift
 public import TopologyByExample.Theorems.PromotedAsphericalUnionVanKampen
 public import TopologyByExample.Theorems.PromotedGroupTheoryHigman
 public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
