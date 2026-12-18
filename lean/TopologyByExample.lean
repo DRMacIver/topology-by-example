@@ -1621,6 +1621,9 @@ public import TopologyByExample.Theorems.DendriteFactor
 public import TopologyByExample.Theorems.LightDimension
 public import TopologyByExample.Theorems.MonotoneCircle
 public import TopologyByExample.Theorems.MonotoneLight
+public import TopologyByExample.Theorems.LoopPower
+public import TopologyByExample.Theorems.MooreFactor
+public import TopologyByExample.Theorems.MooreLog
 public import TopologyByExample.Theorems.DendritePlanarity
 public import TopologyByExample.Theorems.DendritePrefixAttachments
 public import TopologyByExample.Theorems.DendriteUniversality
