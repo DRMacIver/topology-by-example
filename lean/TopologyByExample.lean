@@ -907,7 +907,9 @@ public import TopologyByExample.Spaces.PuncturedOrdinalCone
 public import TopologyByExample.Spaces.PuncturedRigidSquareSum
 public import TopologyByExample.Spaces.QuasicomponentPairs
 public import TopologyByExample.Spaces.RSWPol
+public import TopologyByExample.Spaces.RadialDimension
 public import TopologyByExample.Spaces.RadialInterval
+public import TopologyByExample.Spaces.RadialIntervalBases
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RankExtension
@@ -2182,6 +2184,7 @@ public import TopologyByExample.Theorems.WeakSphere
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WedgeAndTailProperties
 public import TopologyByExample.Theorems.WedgeCategory
+public import TopologyByExample.Theorems.WedgeDimension
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WeissCountablyCompact
 public import TopologyByExample.Theorems.WellOrderLowerSet
