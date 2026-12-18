@@ -786,11 +786,12 @@ def _make_wave_records(
 
 
 def _early_check_targets(lean_dir: Path) -> set[str]:
-    """Modules needed by Merge's early wave-wait checks (compiled-claims, study_inputs, awards)."""
+    """Modules needed by Merge's early wave-wait checks or wide fanout leaves."""
     targets = {
         "TopologyByExample.Crosswalk.AssertDecl",
         "TopologyByExample.Slices.S1.Complete",
         "TopologyByExample.Axioms.Independence.PFA",
+        "TopologyByExample.ForbiddenTriples.Generated.Rules",
     }
     p = lean_dir.resolve().parent / "tools" / "study_inputs.lean"
     if p.is_file():
@@ -881,12 +882,12 @@ def _plan_remaining_waves(
 
                 cur_workers = list(worker_ids)
                 cur_speeds = list(speeds)
-                if silo_rejoin_candidates and wi >= 5:
+                if silo_rejoin_candidates and wi >= 6:
                     for sw, sw_sp, est_fin in silo_rejoin_candidates:
                         if sw in rejoin_map:
                             cur_workers.append(sw)
                             cur_speeds.append(sw_sp)
-                        elif wi in (5, 6) and est_fin + 25.0 <= t_start:
+                        elif wi == 6 and est_fin + 25.0 <= t_start:
                             rejoin_map[sw] = wi
                             cur_workers.append(sw)
                             # Give a rejoining silo worker ~17% headroom on its first wave to
@@ -1500,9 +1501,9 @@ def rebalance_plan(
         )
         silo_rejoin_candidates = []
         for idx, srec in enumerate(silo_records):
-            # HSFormal (silo 0) runs ~0.76x of _sim_4cpu wall (deep intra-silo parallelism);
-            # Vaught (silo 1) runs ~0.98x. Use conservative 0.85x / 1.00x + 25s safety margin.
-            scale = 0.85 if idx == 0 else 1.00
+            # HSFormal (silo 0) runs ~0.82-0.86x of _sim_4cpu wall; Vaught (silo 1) runs ~0.98x.
+            # Rejoin at Wave 6 only so both silos catch up during Wave 5 without stalling Wave 5.
+            scale = 0.90 if idx == 0 else 1.00
             silo_rejoin_candidates.append(
                 (str(srec["worker"]), float(srec["vm_speed"]), float(srec["est_wall_s"]) * scale)
             )
@@ -2139,48 +2140,47 @@ def sync_wave(
     last_job_check = t0
     etag_cache: dict[str, tuple[str, dict]] = {}
     found: dict[str, int] = {}
-
-    polls = 0
-    while True:
-        polls += 1
-        arts, min_rem = _list_run_artifacts(repo, run_id, token, etag_cache=etag_cache)
-        found = {name: arts[name] for name in expected if name in arts}
-        if len(found) == len(expected):
-            break
-        now = time.monotonic()
-        if now >= deadline:
-            missing = sorted(set(expected) - set(found))
-            raise TimeoutError(
-                f"Timed out waiting for wave {wave_idx} artifacts: {missing[:5]}"
-            )
-        if now - last_job_check >= 60.0:
-            _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
-            last_job_check = now
-        base_sleep = 6.0 if (min_rem is not None and min_rem < 200) else 1.5
-        time.sleep(base_sleep + random.uniform(0.0, 0.5))
-
-    wait_s = time.monotonic() - t0
-    to_fetch = [
-        (name, aid)
-        for name, aid in sorted(found.items())
-        if expected[name] != skip_shard
-    ]
-    t_dl = time.monotonic()
+    submitted: set[str] = set()
+    futs = []
     total_bytes = 0
+
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
-        futs = [
-            pool.submit(
-                _download_and_unpack_artifact, repo, aid, name, token, build_dir
-            )
-            for name, aid in to_fetch
-        ]
+        polls = 0
+        while True:
+            polls += 1
+            arts, min_rem = _list_run_artifacts(repo, run_id, token, etag_cache=etag_cache)
+            found = {name: arts[name] for name in expected if name in arts}
+            for name, aid in sorted(found.items()):
+                if name not in submitted and expected[name] != skip_shard:
+                    submitted.add(name)
+                    futs.append(
+                        pool.submit(
+                            _download_and_unpack_artifact, repo, aid, name, token, build_dir
+                        )
+                    )
+            if len(found) == len(expected):
+                break
+            now = time.monotonic()
+            if now >= deadline:
+                missing = sorted(set(expected) - set(found))
+                raise TimeoutError(
+                    f"Timed out waiting for wave {wave_idx} artifacts: {missing[:5]}"
+                )
+            if now - last_job_check >= 60.0:
+                _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
+                last_job_check = now
+            base_sleep = 6.0 if (min_rem is not None and min_rem < 200) else 1.5
+            time.sleep(base_sleep + random.uniform(0.0, 0.5))
+
+        wait_s = time.monotonic() - t0
+        t_tail = time.monotonic()
         for fut in as_completed(futs):
             total_bytes += fut.result()
+        dl_s = time.monotonic() - t_tail
 
-    dl_s = time.monotonic() - t_dl
     print(
-        f"Synced wave {wave_idx}: {len(to_fetch)}/{len(expected)} archives "
-        f"({total_bytes / (1024 * 1024):.1f} MiB) in wait={wait_s:.1f}s + dl/unpack={dl_s:.1f}s",
+        f"Synced wave {wave_idx}: {len(submitted)}/{len(expected)} archives "
+        f"({total_bytes / (1024 * 1024):.1f} MiB) in wait={wait_s:.1f}s + tail_dl/unpack={dl_s:.1f}s",
         flush=True,
     )
     return time.monotonic() - t0

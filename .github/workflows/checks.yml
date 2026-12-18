@@ -1407,7 +1407,8 @@ jobs:
           touch /tmp/silo-unpacked
           echo "done=true" >> "$GITHUB_OUTPUT"
 
-      - name: Wait for wave 6
+      - name: Early checks, stream & lint wave 6
+        id: m_w6
         if: env.COLD == 'true' && steps.m_w5.outputs.has_next == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -1418,26 +1419,14 @@ jobs:
               --use-payload /tmp/awards-payload.json \
               --incremental-state /tmp/awards-checked.json
           fi
-          python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 6
-
-      - name: Download wave 6
-        if: env.COLD == 'true' && steps.m_w5.outputs.has_next == 'true'
-        uses: ./.github/actions/download-wave-artifacts
-        with:
-          pattern: lean-out-w6-*
-          path: /tmp/wave-6
-
-      - name: Unpack & lint wave 6
-        id: m_w6
-        if: env.COLD == 'true' && steps.m_w5.outputs.has_next == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          python3 tools/lean_ci_shards.py unpack-wave \
+          if [ -f /tmp/catalogue-payload.json ]; then
+            TBX_CHECK_WORKERS=4 .venv/bin/python -m topology_by_example.catalogue \
+              --use-payload /tmp/catalogue-payload.json \
+              --incremental-state /tmp/catalogue-checked.json
+          fi
+          python3 tools/lean_ci_shards.py sync-wave \
             --plan /tmp/lean-shard-plan.json \
             --wave 6 \
-            --dir /tmp/wave-6 \
             --build-dir lean/.lake/build
           python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 6 > /tmp/wave-6-lint.txt
           if [ -s /tmp/wave-6-lint.txt ]; then
@@ -1478,7 +1467,8 @@ jobs:
           touch /tmp/silo-unpacked
           echo "done=true" >> "$GITHUB_OUTPUT"
 
-      - name: Wait for wave 7
+      - name: Early checks, stream & lint wave 7
+        id: m_w7
         if: env.COLD == 'true' && steps.m_w6.outputs.has_next == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -1489,26 +1479,14 @@ jobs:
               --use-payload /tmp/awards-payload.json \
               --incremental-state /tmp/awards-checked.json
           fi
-          python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --wave 7
-
-      - name: Download wave 7
-        if: env.COLD == 'true' && steps.m_w6.outputs.has_next == 'true'
-        uses: ./.github/actions/download-wave-artifacts
-        with:
-          pattern: lean-out-w7-*
-          path: /tmp/wave-7
-
-      - name: Unpack & lint wave 7
-        id: m_w7
-        if: env.COLD == 'true' && steps.m_w6.outputs.has_next == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          python3 tools/lean_ci_shards.py unpack-wave \
+          if [ -f /tmp/catalogue-payload.json ]; then
+            TBX_CHECK_WORKERS=4 .venv/bin/python -m topology_by_example.catalogue \
+              --use-payload /tmp/catalogue-payload.json \
+              --incremental-state /tmp/catalogue-checked.json
+          fi
+          python3 tools/lean_ci_shards.py sync-wave \
             --plan /tmp/lean-shard-plan.json \
             --wave 7 \
-            --dir /tmp/wave-7 \
             --build-dir lean/.lake/build
           python3 tools/lean_ci_shards.py wave-lint-targets --plan /tmp/lean-shard-plan.json --wave 7 > /tmp/wave-7-lint.txt
           if [ -s /tmp/wave-7-lint.txt ]; then
@@ -1649,14 +1627,18 @@ jobs:
             set -euo pipefail
             echo "=== Running catalogue ==="
             cat_args=()
+            cat_workers=3
             if [ -f /tmp/catalogue-payload.json ]; then
               cat_args+=(--use-payload /tmp/catalogue-payload.json)
+              if [ -f /tmp/catalogue-checked.json ]; then
+                cat_args+=(--incremental-state /tmp/catalogue-checked.json --final)
+                cat_workers=2
+              fi
             fi
             if [ -f /tmp/study-inputs.json ]; then
               cat_args+=(--study-inputs-json /tmp/study-inputs.json)
             fi
-            cat_workers=3
-            if [ -f /tmp/awards-checked.json ]; then
+            if [ ! -f /tmp/catalogue-checked.json ] && [ -f /tmp/awards-checked.json ]; then
               cat_workers=4
             fi
             TBX_CHECK_WORKERS="$cat_workers" .venv/bin/python -m topology_by_example.catalogue ${cat_args[@]+"${cat_args[@]}"}
@@ -1672,7 +1654,9 @@ jobs:
               aw_args+=(--use-payload /tmp/awards-payload.json)
               if [ -f /tmp/awards-checked.json ]; then
                 aw_args+=(--incremental-state /tmp/awards-checked.json --final)
-                aw_workers=1
+                if [ ! -f /tmp/catalogue-checked.json ]; then
+                  aw_workers=1
+                fi
               fi
             fi
             TBX_CHECK_WORKERS="$aw_workers" .venv/bin/python tools/check_awards.py ${aw_args[@]+"${aw_args[@]}"}

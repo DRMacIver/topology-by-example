@@ -508,6 +508,41 @@ def modules(cw):
     return sorted(imports)
 
 
+def _olean_exists(mod: str, lean_dir: Path = LEAN_DIR) -> bool:
+    if mod.startswith("Mathlib."):
+        return True
+    rel = Path(*mod.split(".")).with_suffix(".olean")
+    return (lean_dir / ".lake" / "build" / "lib" / "lean" / rel).is_file()
+
+
+def probe_passed_indices(checks, imports, lean_dir=LEAN_DIR) -> list[int]:
+    """Return 0-based indices of claims that kernel-typecheck in ``imports``."""
+    if not checks or not imports:
+        return []
+    with tempfile.TemporaryDirectory() as tmp:
+        data, modules_file = Path(tmp) / "claims.json", Path(tmp) / "modules.json"
+        data.write_text(json.dumps(checks, ensure_ascii=False))
+        modules_file.write_text(json.dumps(sorted(imports)))
+        result = subprocess.run(
+            [
+                "lake",
+                "env",
+                "lean",
+                "--run",
+                "../tools/check_catalogue.lean",
+                data,
+                modules_file,
+                "probe-indices",
+            ],
+            cwd=lean_dir,
+            text=True,
+            check=True,
+            stdout=subprocess.PIPE,
+        )
+    lines = [ln.strip() for ln in (result.stdout or "").splitlines() if ln.strip()]
+    return [int(i) for i in json.loads(lines[-1])] if lines else []
+
+
 def run_checks(checks, imports, mode="check", lean_dir=LEAN_DIR):
     """Check all records, return successful probe IDs, or read an expression index."""
     if mode not in {"check", "probe", "terms"}:
@@ -620,6 +655,8 @@ def main():
     parser.add_argument("--study-inputs-json", type=Path, default=None)
     parser.add_argument("--dump-payload", type=Path, default=None)
     parser.add_argument("--use-payload", type=Path, default=None)
+    parser.add_argument("--incremental-state", type=Path, default=None)
+    parser.add_argument("--final", action="store_true")
     args = parser.parse_args()
     for part in args.sections:
         if part not in sections:
@@ -657,9 +694,42 @@ def main():
                 encoding="utf-8",
             )
             return
+    done_indices: set[int] = set()
+    if args.incremental_state is not None:
+        sig = [len(checks), checks[0]["label"] if checks else "", checks[-1]["label"] if checks else ""]
+        if args.incremental_state.is_file():
+            state = json.loads(args.incremental_state.read_text(encoding="utf-8"))
+            if state.get("sig") == sig:
+                done_indices = {int(i) for i in state.get("done", []) if 0 <= int(i) < len(checks)}
+        if not args.final:
+            avail_mods = [m for m in mods if _olean_exists(m)]
+            pending_idx = [i for i in range(len(checks)) if i not in done_indices]
+            if len(avail_mods) < 200 or not pending_idx:
+                print(
+                    f"Skipping early catalogue batch: {len(avail_mods)} modules, {len(pending_idx)} pending",
+                    flush=True,
+                )
+                return
+            passed_rel = probe_passed_indices([checks[i] for i in pending_idx], avail_mods)
+            newly_done = [pending_idx[r] for r in passed_rel if 0 <= r < len(pending_idx)]
+            done_indices.update(newly_done)
+            tmp = args.incremental_state.with_suffix(".json.tmp")
+            tmp.write_text(
+                json.dumps({"sig": sig, "done": sorted(done_indices)}),
+                encoding="utf-8",
+            )
+            tmp.replace(args.incremental_state)
+            print(
+                f"Early catalogue verified: +{len(newly_done)} "
+                f"({len(done_indices)}/{len(checks)} cumulative across {len(avail_mods)}/{len(mods)} modules)",
+                flush=True,
+            )
+            return
+
+    rem_checks = [checks[i] for i in range(len(checks)) if i not in done_indices]
     if expected_dense is not None:
         if args.study_inputs_json is not None:
-            run_checks(checks, mods)
+            run_checks(rem_checks, mods)
             snapshots = args.study_inputs_json.read_bytes()
         else:
             with ThreadPoolExecutor(max_workers=2) as pool:
@@ -668,11 +738,17 @@ def main():
                     ["lake", "env", "lean", "--run", "../tools/study_inputs.lean"],
                     cwd=LEAN_DIR,
                 )
-                run_checks(checks, mods)
+                run_checks(rem_checks, mods)
                 snapshots = fut_snap.result()
         check_dense_data(expected_dense, json.loads(snapshots))
     else:
-        run_checks(checks, mods)
+        run_checks(rem_checks, mods)
+    if done_indices:
+        print(
+            f"Verified all {len(checks)} catalogue claims "
+            f"({len(done_indices)} early + {len(rem_checks)} final)",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":

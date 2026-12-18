@@ -222,12 +222,28 @@ def test (checks : Array Claim) (scopes : List Name) (mode : String) : MetaM Nat
       failures := failures + 1
   return failures
 
+def probeIndices (checks : Array (Nat × Claim)) (scopes : List Name) : MetaM (Array Nat) := do
+  for ns in scopes do activateScoped ns
+  let verified ← IO.mkRef (∅ : Std.HashSet Name)
+  let mut passed : Array Nat := #[]
+  for (idx, c) in checks do
+    let ok ← try
+      withoutModifyingState do
+        (withoutErrToSorry <| checkClaim verified c).run'
+        return !(← Core.getMessageLog).hasErrors
+    catch _ =>
+      pure false
+    if ok then
+      passed := passed.push idx
+  return passed
+
 end Catalogue
 
 unsafe def main (args : List String) : IO UInt32 := do
   let path :: imports :: modes := args | throw <| IO.userError "expected claim and module lists"
   let mode := modes.headD "check"
-  unless ["check", "terms", "probe"].contains mode do throw <| IO.userError "invalid mode"
+  unless ["check", "terms", "probe", "probe-indices"].contains mode do
+    throw <| IO.userError "invalid mode"
   let raw ← IO.FS.readFile path
   let checks : Array Catalogue.Claim ← IO.ofExcept (Json.parse raw >>= fromJson?)
   let modules : Array String ← IO.ofExcept (Json.parse (← IO.FS.readFile imports) >>= fromJson?)
@@ -238,6 +254,23 @@ unsafe def main (args : List String) : IO UInt32 := do
   let ctx : Core.Context := {
     fileName := path, fileMap := default, maxHeartbeats := 0,
     maxRecDepth := 8000, openDecls := scopes.map fun n => .simple n [] }
+  if mode == "probe-indices" then
+    let nWorkers := ((← IO.getEnv "TBX_CHECK_WORKERS").bind String.toNat?).getD 4 |>.max 1 |>.min 8
+    let mut buckets : Array (Array (Nat × Catalogue.Claim)) := Array.replicate nWorkers #[]
+    for i in [:checks.size] do
+      let b := i % nWorkers
+      buckets := buckets.set! b (buckets[b]!.push (i, checks[i]!))
+    let mut tasks : Array (Task (Except IO.Error (Array Nat))) := #[]
+    for chunk in buckets do
+      let t ← IO.asTask (prio := .dedicated) do
+        let (arr, _, _) ← (Catalogue.probeIndices chunk scopes).toIO ctx {env}
+        return arr
+      tasks := tasks.push t
+    let mut passed : Array Nat := #[]
+    for t in tasks do
+      passed := passed ++ (← IO.ofExcept t.get)
+    IO.println (toJson passed).compress
+    return 0
   let count ← if mode == "check" && checks.size >= 256 then do
     let nWorkers := ((← IO.getEnv "TBX_CHECK_WORKERS").bind String.toNat?).getD 4 |>.max 1 |>.min 8
     let mut buckets : Array (Array Catalogue.Claim) := Array.replicate nWorkers #[]
