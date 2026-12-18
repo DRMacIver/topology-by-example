@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11227
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ArcTraceQuestions.op11227"
+points: 20
+notes: >-
+  Take the complete arc space over the ordinal interval through omega-one
+  with its endpoint doubled. Both the base and the arc space allow separation
+  on any prescribed countable set, so sequential limits are unique and path
+  images are Hausdorff. Loop erasure gives local arc connectedness. The
+  noncoherent base embeds as the vertices.

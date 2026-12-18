@@ -1292,6 +1292,7 @@ public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CdhSeparation
 public import TopologyByExample.Theorems.ChainBases
+public import TopologyByExample.Theorems.ChainProfiles
 public import TopologyByExample.Theorems.ChenDimension
 public import TopologyByExample.Theorems.ChenPaths
 public import TopologyByExample.Theorems.ChoquetPairs
@@ -1304,6 +1305,7 @@ public import TopologyByExample.Theorems.ClosedPointActions
 public import TopologyByExample.Theorems.ClosedPointCovering
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosedRetracts
+public import TopologyByExample.Theorems.ClosureSequences
 public import TopologyByExample.Theorems.CocountableOrdinals
 public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
 public import TopologyByExample.Theorems.CofinitePairs
@@ -1357,6 +1359,7 @@ public import TopologyByExample.Theorems.CompactPerfectlyNormalSeparable
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
 public import TopologyByExample.Theorems.CompactSequenceClosure
 public import TopologyByExample.Theorems.CompactSequentiality
+public import TopologyByExample.Theorems.CompactSplitting
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactUltrafilterNotSober
 public import TopologyByExample.Theorems.Compactness
@@ -1646,6 +1649,7 @@ public import TopologyByExample.Theorems.FiniteComponentRange
 public import TopologyByExample.Theorems.FiniteCovers
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FiniteNeighbourhoods
+public import TopologyByExample.Theorems.FiniteOrderRefinements
 public import TopologyByExample.Theorems.FiniteRemainder
 public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.FiniteZeroCover
@@ -1703,6 +1707,7 @@ public import TopologyByExample.Theorems.IncidenceRealisation
 public import TopologyByExample.Theorems.IndecomposableHomogeneity
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.InseparableActions
+public import TopologyByExample.Theorems.IrregularLatticeLayers
 public import TopologyByExample.Theorems.IsolatedComponent
 public import TopologyByExample.Theorems.K2Patch
 public import TopologyByExample.Theorems.K2Products
@@ -2001,6 +2006,7 @@ public import TopologyByExample.Theorems.Sapirovskii.Dyadic
 public import TopologyByExample.Theorems.Sapirovskii.Mapping
 public import TopologyByExample.Theorems.Sapirovskii.Splitting
 public import TopologyByExample.Theorems.ScatteredActions
+public import TopologyByExample.Theorems.ScatteredClusters
 public import TopologyByExample.Theorems.ScatteredED
 public import TopologyByExample.Theorems.ScatteredEDCardinal
 public import TopologyByExample.Theorems.ScatteredEDReduction
@@ -2297,6 +2303,7 @@ public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WedgeAndTailProperties
 public import TopologyByExample.Theorems.WedgeCategory
 public import TopologyByExample.Theorems.WedgeDimension
+public import TopologyByExample.Theorems.WedgeGames
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WeissCountablyCompact
 public import TopologyByExample.Theorems.WellOrderLowerSet
