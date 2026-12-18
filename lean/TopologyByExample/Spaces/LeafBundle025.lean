@@ -477,7 +477,7 @@ theorem pathTrans_injective {X : Type*} [TopologicalSpace X] {a b c : X}
   by_cases hs : (s : ℝ) ≤ 1 / 2 <;> by_cases ht : (t : ℝ) ≤ 1 / 2
   · simp only [Path.trans_apply, hs, ht, ↓reduceDIte] at hst
     have := hp hst
-    ext; have := congrArg Subtype.val this; dsimp at this; linarith
+    ext; have := congrArg Subtype.val this; dsimp only at this; linarith
   · push Not at ht
     simp only [Path.trans_apply, hs, not_le.mpr ht, ↓reduceDIte] at hst
     have ⟨_, h2⟩ := hmeet _ _ hst
@@ -491,7 +491,7 @@ theorem pathTrans_injective {X : Type*} [TopologicalSpace X] {a b c : X}
   · push Not at hs ht
     simp only [Path.trans_apply, not_le.mpr hs, not_le.mpr ht, ↓reduceDIte] at hst
     have := hq hst
-    ext; have := congrArg Subtype.val this; dsimp at this; linarith
+    ext; have := congrArg Subtype.val this; dsimp only at this; linarith
 
 /-- Straight segment in the upper half-plane `H`. -/
 def halfPlaneSeg {a b : CircleLineHalfPlane}
@@ -627,14 +627,14 @@ theorem exists_angle_of_circle {p : CircleLineHalfPlane} {n : ℤ}
   · refine ⟨w.arg, ⟨hnonneg, lt_of_le_of_lt (Complex.arg_le_pi w) (by linarith [Real.pi_pos])⟩, ?_⟩
     ext
     · exact hx.symm
-    · dsimp [circleParam]; linarith
-    · dsimp [circleParam]; linarith
+    · dsimp only [circleParam]; linarith
+    · dsimp only [circleParam]; linarith
   · push Not at hnonneg
     refine ⟨w.arg + 2 * Real.pi, ⟨by linarith [Complex.neg_pi_lt_arg w], by linarith⟩, ?_⟩
     ext
     · exact hx.symm
-    · dsimp [circleParam]; rw [Real.cos_add_two_pi]; linarith
-    · dsimp [circleParam]; rw [Real.sin_add_two_pi]; linarith
+    · dsimp only [circleParam]; rw [Real.cos_add_two_pi]; linarith
+    · dsimp only [circleParam]; rw [Real.sin_add_two_pi]; linarith
 
 /-- Injective arc along the `n`-th circle `C_n`. -/
 def circleArc (n : ℤ) (θ₁ θ₂ : ℝ) : Path (circleParam n θ₁) (circleParam n θ₂) where
@@ -920,7 +920,7 @@ def circleProjFun (n : ℤ) (p : CircleLineHalfPlane) : Circle :=
       rw [Complex.norm_def, Complex.normSq_apply]
       have : (4 * p.val.2.1 + 1) * (4 * p.val.2.1 + 1) +
           (4 * (p.val.2.2 - (n : ℝ))) * (4 * (p.val.2.2 - (n : ℝ))) = 1 := by nlinarith [h.2]
-      simp [this])
+      simp only [this, Real.sqrt_one])
   else 1
 
 theorem circleProjFun_coe_of_mem (n : ℤ) {p : CircleLineHalfPlane}
@@ -1046,7 +1046,7 @@ theorem embeddedArcConnected : ArcConnectedSpace Space := by
   obtain ⟨p, hinj⟩ := CircleLineHalfPlane.exists_inj_path x.val y.val hne
   refine ⟨p.map ClusterSpace.continuous_mk,
     ClusterSpace.isEmbedding_of_path p hinj (fun _ ↦ by
-      change (range p ∩ ∅).Finite; simp)⟩
+      change (range p ∩ ∅).Finite; simp only [empty_subset, inf_of_le_right, finite_empty])⟩
 
 /-- `Y_D(G_∞)` is semiregular. -/
 theorem semiregularSpace : SemiregularSpace Space :=
@@ -1100,7 +1100,7 @@ theorem not_finitelyGeneratedHomologySpace : ¬FinitelyGeneratedHomologySpace Sp
       have h1V : (1 : Circle) ∈ V := by
         have : CircleLineHalfPlane.circleProj n (clusterData.d k) = 1 :=
           CircleLineHalfPlane.circleProjFun_eq_one_of_nonneg n (by
-            dsimp [clusterData, CircleLineHalfPlane.dPt]; positivity)
+            dsimp only [clusterData, CircleLineHalfPlane.dPt]; positivity)
         rwa [← this]
       have hsub : range clusterData.d \ (CircleLineHalfPlane.circleProj n ⁻¹' V) = ∅ := by
         ext u
@@ -1108,7 +1108,7 @@ theorem not_finitelyGeneratedHomologySpace : ¬FinitelyGeneratedHomologySpace Sp
         rintro ⟨m, rfl⟩
         have : CircleLineHalfPlane.circleProj n (clusterData.d m) = 1 :=
           CircleLineHalfPlane.circleProjFun_eq_one_of_nonneg n (by
-            dsimp [clusterData, CircleLineHalfPlane.dPt]; positivity)
+            dsimp only [clusterData, CircleLineHalfPlane.dPt]; positivity)
         rwa [this]
       rw [hsub]; exact finite_empty⟩
   refine not_finitelyGeneratedHomology_of_circle_family j p ?_ ?_
@@ -1121,7 +1121,7 @@ theorem not_finitelyGeneratedHomologySpace : ¬FinitelyGeneratedHomologySpace Sp
       refine ⟨rfl, ?_⟩
       have h := Circle.normSq_coe w
       rw [Complex.normSq_apply] at h
-      dsimp [CircleLineHalfPlane.circleIncl]
+      dsimp only [CircleLineHalfPlane.circleIncl, ContinuousMap.coe_mk]
       nlinarith
     rw [CircleLineHalfPlane.circleProjFun_coe_of_mem n hC]
     apply Complex.ext <;> dsimp [CircleLineHalfPlane.circleIncl] <;> ring
@@ -1135,7 +1135,7 @@ theorem not_finitelyGeneratedHomologySpace : ¬FinitelyGeneratedHomologySpace Sp
         have h := Circle.normSq_coe w
         rw [Complex.normSq_apply] at h
         exact abs_le.mpr ⟨by nlinarith [sq_nonneg (w : ℂ).re], by nlinarith [sq_nonneg (w : ℂ).re]⟩
-      dsimp [CircleLineHalfPlane.circleIncl]
+      dsimp only [CircleLineHalfPlane.circleIncl, ContinuousMap.coe_mk]
       rcases lt_or_gt_of_ne hmn with hlt | hgt
       · have : (m : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast hlt
         left; linarith [(abs_le.mp him).2]
@@ -1178,7 +1178,7 @@ inductive Space
 
 open Space
 
-instance : Nontrivial Space := ⟨pt 0 0, tip, by simp⟩
+instance : Nontrivial Space := ⟨pt 0 0, tip, by simp only [ne_eq, reduceCtorEq, not_false_eq_true]⟩
 
 /-- Each neighbourhood meets the bottom row and every sufficiently high row
 in a cocountable set. -/
@@ -1189,7 +1189,7 @@ instance : TopologicalSpace Space where
   IsOpen := Open
   isOpen_univ := by
     intro _
-    exact ⟨0, fun _ _ ↦ by simp⟩
+    exact ⟨0, fun _ _ ↦ by simp only [mem_univ, not_true_eq_false, ofPred_false, countable_empty]⟩
   isOpen_inter U V hu hv h := by
     obtain ⟨i, hi⟩ := hu h.1
     obtain ⟨j, hj⟩ := hv h.2
@@ -1223,7 +1223,7 @@ instance : AlmostDiscreteSpace Space := by
     obtain ⟨_, h'⟩ := op.mp h rfl
     exact not_countable_univ (by simpa using h' 0 (Or.inl rfl))
   rintro (_ | _) h
-  · exact isolated (by simp)
+  · exact isolated (by simp only [mem_singleton_iff, reduceCtorEq, not_false_eq_true])
   exact (h rfl).elim
 
 private def row (n : ℕ) := range (pt (n + 1))

@@ -317,7 +317,7 @@ theorem secondCountableTopology : SecondCountableTopology Space := by
     apply (Set.countable_range fun p : Plane × Plane ↦ (spanLine p.1 p.2)ᶜ).mono
     intro U hU
     obtain ⟨a, b, h⟩ := hU
-    exact ⟨(a, b), by simpa using congrArg compl h.symm⟩
+    exact ⟨(a, b), by simpa only [compl_compl] using congrArg compl h.symm⟩
   have : SecondCountableTopology Plane := ⟨subbasis, h, rfl⟩
   exact equivPlane.isEmbedding.secondCountableTopology
 
@@ -514,7 +514,7 @@ complement. -/
 @[instance_reducible]
 def countableComplementNorm : TopologicalSpace Ell2 where
   IsOpen s := _root_.IsOpen s ∧ (s.Nonempty → sᶜ.Countable)
-  isOpen_univ := ⟨isOpen_univ, by simp⟩
+  isOpen_univ := ⟨isOpen_univ, by simp only [univ_nonempty, compl_univ, countable_empty, imp_self]⟩
   isOpen_inter s t hs ht :=
     ⟨hs.1.inter ht.1, by
       rintro ⟨x, hxs, hxt⟩
@@ -686,7 +686,7 @@ theorem exists_injective_path_avoiding {C : Set Ell2} (hC : C.Countable) {p q : 
       · exact Or.inr (by linarith)
     unfold arc at hc
     rcases this with h | h
-    · exact hp (by simpa [h] using hc)
+    · exact hp (by simpa only [h, zero_smul, add_zero, sub_zero, mul_one, mul_zero] using hc)
     · exact hq (by simpa [h, hd_def] using hc)
   -- the parameters `a` for which the arc `a` meets `C`
   let bad : Set ℝ := ⋃ c ∈ C, {a | ∃ t : unitInterval, arc p d u a t = c}
@@ -724,8 +724,8 @@ theorem injectivelyPathConnectedSpace_of_isOpen {U : Set HilbertCountableComplem
     exists_injective_path_avoiding hC hpq (not_not.2 x.property) (not_not.2 y.property)
   refine ⟨⟨⟨fun t ↦ ⟨toX (γ t), not_not.1 (hγU t)⟩,
       (continuous_toX.comp hγc).subtype_mk _⟩,
-      Subtype.ext (by simpa using congrArg toX hγ0),
-      Subtype.ext (by simpa using congrArg toX hγ1)⟩,
+      Subtype.ext (by simpa only [WithTopology.toTopology_ofTopology] using congrArg toX hγ0),
+      Subtype.ext (by simpa only [WithTopology.toTopology_ofTopology] using congrArg toX hγ1)⟩,
     fun t t' h ↦ hγi (toX_injective (congrArg Subtype.val h))⟩
 
 /-- The space is injectively path connected. -/
@@ -2380,7 +2380,7 @@ theorem not_uniqueSequentialLimitsSpace : ¬ UniqueSequentialLimitsSpace WalledQ
     have hsw : swap ∘ u = u := by ext n; rfl
     rw [← hsw]
     exact (swap.continuous.tendsto colEnd).comp hcol
-  exact absurd (h.eq_of_tendsto hcol hrow) (by simp)
+  exact absurd (h.eq_of_tendsto hcol hrow) (by simp only [reduceCtorEq, not_false_eq_true])
 
 /-! ### Failure of path connectedness -/
 

@@ -270,7 +270,7 @@ theorem bihomogeneous_of_compact_homogeneous_stronglyLocallyHomogeneous
     obtain ⟨⟨U, hU, hy⟩, hxU⟩ := hx
     let A := Uᶜ ∩ f ⁻¹' U
     have hA : IsClopen A := hU.compl.inter (hU.preimage f.continuous)
-    have hxA : x ∈ A := ⟨hxU, by simpa [hf] using hy⟩
+    have hxA : x ∈ A := ⟨hxU, by simpa only [mem_preimage, hf] using hy⟩
     have hd : ∀ z ∈ A, f z ∉ A := fun _ hz he ↦ he.1 hz.2
     let k := clopenSwap f A hA hd
     have hk : k x = y := (clopenSwap_apply_of_mem _ _ _ _ hxA).trans hf
@@ -369,7 +369,7 @@ private theorem admitsGroup_of_sharp_action {X : Type*} [MetricSpace X] [Compact
     rintro _ ⟨g, hg, rfl⟩
     have hv := hu.preimage (continuous_mul_const g)
     have hn := effros_nhds_of_transitive act continuous_homeoPairs_act
-      (fun _ ↦ rfl) (fun _ _ _ ↦ rfl) trans (act g x) hv (by simpa)
+      (fun _ ↦ rfl) (fun _ _ _ ↦ rfl) trans (act g x) hv (by simpa only [Set.mem_preimage, one_mul])
     apply Filter.mem_of_superset hn
     rintro _ ⟨f, hf, rfl⟩
     exact ⟨f * g, hf, rfl⟩
@@ -872,7 +872,7 @@ theorem separableSpace : SeparableSpace CompactUltrafilterDoubledCantor := by
   | infty =>
     have hcof : ({n : ℕ | nat n ∈ U}ᶜ : Set ℕ).Finite := hUo.2.1 hxU
     obtain ⟨n, hn⟩ := hcof.infinite_compl.nonempty
-    exact ⟨nat n, by simpa using hn, Or.inl ⟨n, rfl⟩⟩
+    exact ⟨nat n, by simpa only [compl_compl, mem_ofPred_eq] using hn, Or.inl ⟨n, rfl⟩⟩
   | base c =>
     obtain ⟨d, hdD, hdb⟩ := hDdense.exists_mem_open hUo.2.2.1 ⟨c, hxU⟩
     exact ⟨base d, hdb, Or.inr ⟨d, hdD, rfl⟩⟩
@@ -891,7 +891,7 @@ theorem not_firstCountableTopology : ¬FirstCountableTopology CompactUltrafilter
   have hinf (k : ℕ) : {n : ℕ | nat n ∈ U k}.Infinite := by
     intro hfin
     have hcompl : ({n : ℕ | nat n ∈ U k}ᶜ : Set ℕ) ∈ (hyperfilter ℕ : Filter ℕ) :=
-      hyperfilter_le_cofinite (mem_cofinite.mpr (by simpa using hfin))
+      hyperfilter_le_cofinite (mem_cofinite.mpr (by simpa only [compl_compl] using hfin))
     obtain ⟨n, hn1, hn2⟩ := Filter.nonempty_of_mem (Filter.inter_mem (hmem k) hcompl)
     exact hn2 hn1
   have hchoose : ∃ a : ℕ → ℕ, (∀ k, nat (a k) ∈ U k) ∧ (∀ k, a k ≠ 0) ∧ StrictMono a := by
@@ -964,7 +964,7 @@ theorem not_baireSpace : ¬BaireSpace CompactUltrafilterDoubledCantor := by
     · subst hx
       have hUmem := hUo.1 ⟨m, hxU⟩
       have hne : ({m}ᶜ : Set ℕ) ∈ (hyperfilter ℕ : Filter ℕ) :=
-        hyperfilter_le_cofinite (mem_cofinite.mpr (by simp))
+        hyperfilter_le_cofinite (mem_cofinite.mpr (by simp only [compl_compl, finite_singleton]))
       obtain ⟨k, hkU, hkm⟩ := Filter.nonempty_of_mem (Filter.inter_mem hUmem hne)
       exact ⟨nat k, hkU, fun h ↦ hkm (nat.inj h)⟩
     · exact ⟨x, hxU, hx⟩
@@ -1113,7 +1113,7 @@ private theorem hasT2Nbhd_iff (x : CompactUltrafilterDoubledCantor) :
     | nat n =>
       have hUmem := hUo.1 ⟨n, hxU⟩
       have hne : ({n}ᶜ : Set ℕ) ∈ (hyperfilter ℕ : Filter ℕ) :=
-        hyperfilter_le_cofinite (mem_cofinite.mpr (by simp))
+        hyperfilter_le_cofinite (mem_cofinite.mpr (by simp only [compl_compl, finite_singleton]))
       obtain ⟨m, hmU, hmn⟩ := Filter.nonempty_of_mem (Filter.inter_mem hUmem hne)
       exact (not_t2_of_nat_pair hUo hxU hmU (Ne.symm hmn) hT2).elim
     | infty =>
@@ -1126,7 +1126,7 @@ private theorem hasT2Nbhd_iff (x : CompactUltrafilterDoubledCantor) :
       obtain ⟨_, _, _, _, _, hu⟩ := hUo.2.2.2 c hxU
       obtain ⟨n, hnU⟩ := Filter.nonempty_of_mem hu
       have hne : ({n}ᶜ : Set ℕ) ∈ (hyperfilter ℕ : Filter ℕ) :=
-        hyperfilter_le_cofinite (mem_cofinite.mpr (by simp))
+        hyperfilter_le_cofinite (mem_cofinite.mpr (by simp only [compl_compl, finite_singleton]))
       obtain ⟨m, hmU, hmn⟩ := Filter.nonempty_of_mem (Filter.inter_mem hu hne)
       exact (not_t2_of_nat_pair hUo hnU hmU (Ne.symm hmn) hT2).elim
   · rintro ⟨c, rfl⟩
@@ -1145,7 +1145,7 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace CompactUltrafilterDoubledCanto
     let : T2Space U := hT2
     let f : (e '' U : Set _) → U := fun y ↦ ⟨e.symm y.val, by
       obtain ⟨x, hxU, hxe⟩ := y.property
-      simpa [← hxe] using hxU⟩
+      simpa only [← hxe, Homeomorph.symm_apply_apply] using hxU⟩
     exact T2Space.of_injective_continuous (f := f)
       (fun a b hab ↦ Subtype.ext (e.symm.injective (congrArg Subtype.val hab)))
       ((e.symm.continuous.comp continuous_subtypeVal).subtype_mk _)
@@ -1219,7 +1219,7 @@ theorem not_countableDenseHomogeneousSpace :
     | infty =>
       have hcof : ({n : ℕ | nat n ∈ U}ᶜ : Set ℕ).Finite := hUo.2.1 hxU
       obtain ⟨n, hn⟩ := hcof.infinite_compl.nonempty
-      exact ⟨nat n, by simpa using hn, Or.inl ⟨n, rfl⟩⟩
+      exact ⟨nat n, by simpa only [compl_compl, mem_ofPred_eq] using hn, Or.inl ⟨n, rfl⟩⟩
     | base c =>
       obtain ⟨q, hqQ, hqb⟩ := hQdense.exists_mem_open hUo.2.2.1 ⟨c, hxU⟩
       exact ⟨base q, hqb, Or.inr ⟨q, hqQ, rfl⟩⟩
@@ -1581,7 +1581,7 @@ theorem not_baireSpace : ¬BaireSpace (UltrafilterCorkscrewTree B) := by
         have hxmem : .child x p ∈ V := by
           rw [← copy_ord x p]
           exact hNsub hz_tail
-        exact ⟨.child x p, hxmem, by simp [depth]; omega⟩
+        exact ⟨.child x p, hxmem, by simp only [depth, add_le_add_iff_right]; omega⟩
     obtain ⟨x, hxV, hxn⟩ := hstep n
     exact ⟨x, hxV, hxn⟩
   have hbd := hb.baire_property U hUopen hUdense
@@ -2555,7 +2555,7 @@ theorem sigma_vector : RealVectorTopologySpace (sigmaGroup Γ) := by
       change {i | (c • x) i ≠ 0}.Countable
       apply hs.mono
       intro i hi
-      exact fun hx ↦ hi (by simp [hx])⟩
+      exact fun hx ↦ hi (by simp only [Pi.smul_apply, hx, smul_eq_mul, mul_zero])⟩
   change RealVectorTopologySpace M
   exact ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
 
@@ -2617,7 +2617,7 @@ theorem sigma_cube_properties [Uncountable Γ] :
     apply Set.not_countable_univ (α := Γ)
     apply hs.mono
     intro i _
-    exact fun e ↦ hn i (show x.val i < 1 by simp [e])
+    exact fun e ↦ hn i (show x.val i < 1 by simp only [e, zero_lt_one])
   obtain ⟨s, hs⟩ := hc.elim_finite_subcover U (fun i ↦ isOpen_lt (hev i) continuous_const) hcov
   let x : sigmaGroup Γ :=
     ⟨fun i ↦ if i ∈ s then 1 else 0, show {i | (if i ∈ s then (1 : ℝ) else 0) ≠ 0}.Countable from

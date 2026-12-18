@@ -154,7 +154,7 @@ theorem values {v : HomotopyValues} (h : v.Agrees Y) :
   have asp : AsphericalSpace circle4Code.Space :=
     asphericalSpace_of_heightAtMostOne (by decide +kernel)
   exact ⟨prod_simplyConnected_iff.trans
-      (by rw [sp.simplyConnected]; simp),
+      (by rw [sp.simplyConnected]; simp only [Bool.false_eq_true, false_and]),
     prod_aspherical_iff.trans ((and_iff_right asp).trans h.aspherical),
     prod_abelianFundamentalGroup_iff.trans
       ((and_iff_right (sp.abelianFundamentalGroup.mpr rfl)).trans h.abelianFundamentalGroup),
@@ -422,7 +422,7 @@ theorem values {v : HomotopyValues} (h : v.Agrees Y) (ha : v.aspherical = false)
     Bool.false_ne_true (ha.symm.trans (h.aspherical.mp (prod_aspherical_iff.mp hp).2))
   exact ⟨prod_simplyConnected_iff.trans
       ((and_iff_right (sp.simplyConnected.mpr rfl)).trans h.simplyConnected),
-    iff_of_false no (by simp [ha]),
+    iff_of_false no (by simp only [ha, Bool.false_eq_true, not_false_eq_true]),
     prod_abelianFundamentalGroup_iff.trans
       ((and_iff_right (sp.abelianFundamentalGroup.mpr rfl)).trans h.abelianFundamentalGroup),
     prod_finiteFundamentalGroup_iff.trans
@@ -1266,7 +1266,7 @@ private theorem rigidWedge {m n : ℕ} {e f : List ℕ} (p : c.Space)
   refine c.realisesWord32_of w (cheap_of_semi hs ho) (iff_of_true hr hrig)
     (iff_of_true (UpperBound.abelianHomeomorphismGroup_of_rigidSpace _) hab) ?_
     (iff_of_true (UpperBound.homeomorphismFixedPointProperty_of_rigidSpace _) hhf)
-    (iff_of_false ?_ (by simp [hh])) heuler hg hw
+    (iff_of_false ?_ (by simp only [hh, Bool.false_eq_true, not_false_eq_true])) heuler hg hw
   · have hall (x : c.Space) : x ∈ (↑(c.maskSet m) : Set c.Space) ∪ ↑(c.maskSet n) := by
       rw [h.union_eq]
       exact mem_univ _
@@ -1539,7 +1539,7 @@ theorem agreesRight (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
     iff_of_false (fun _ ↦ nq acyclic_rationallyAcyclic) Bool.false_ne_true,
     iff_of_false nq Bool.false_ne_true,
     (torsion h a b).trans ((and_congr hx.torsionFreeHomology ty).trans
-      (by simp [values])), h1⟩
+      (by simp only [values, Bool.and_eq_true])), h1⟩
 
 theorem agrees (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
     {l r perfect : Bool} (hx : (values l perfect).Agrees X) (hy : (values r perfect).Agrees Y) :
@@ -1704,7 +1704,7 @@ open PerfectWedge
       · subst v
         simp only [↓reduceIte, Sum.elim_inl, l]
       · obtain rfl := h.resolve_left hv
-        simp [hv, r]⟩
+        simp only [hv, ↓reduceIte, Sum.elim_inr, r]⟩
   { carrier := axes x y
     width := a.width + b.width
     label := part.trans ((a.label.sumMap b.label).trans finSumFinEquiv.toEmbedding)
@@ -1872,7 +1872,7 @@ theorem Pres.isFreeGroup_of_rels_eq_nil (P : Pres) (h : P.rels = []) : IsFreeGro
   let f : P.Group →* FreeGroup (Fin P.gens) :=
     PresentedGroup.toGroup (f := FreeGroup.of) (by
       rintro _ ⟨r, hr, rfl⟩
-      simp [h] at hr)
+      simp only [h, List.not_mem_nil] at hr)
   have hz : ∀ u, f (PresentedGroup.mk P.relSet u) = u := fun u => by
     simp only [f, PresentedGroup.toGroup, PresentedGroup.mk]
     exact congrFun (congrArg DFunLike.coe (FreeGroup.lift_of_eq_id _)) u

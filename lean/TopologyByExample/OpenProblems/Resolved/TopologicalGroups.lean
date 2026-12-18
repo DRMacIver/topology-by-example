@@ -235,7 +235,7 @@ private theorem row_limit (z : T) :
     rw [show ((n+1 : ℕ) : ℝ) * r n = (⌊a * t n⌋₊ : ℝ) by
       exact mul_div_cancel₀ _ hn]
     rw [AddCircle.coe_eq_zero_iff]
-    exact ⟨(⌊a * t n⌋₊ : ℤ), by simp⟩
+    exact ⟨(⌊a * t n⌋₊ : ℤ), by simp only [zsmul_eq_mul, Int.cast_natCast, mul_one]⟩
   refine ⟨fun n ↦ ⟨_, hr n⟩, ?_⟩
   have ht : Tendsto t atTop atTop := tendsto_natCast_atTop_atTop.comp (tendsto_add_atTop_nat 1)
   have h : Tendsto r atTop (𝓝 a) := (tendsto_nat_floor_mul_div_atTop ha).comp ht
@@ -528,7 +528,7 @@ private theorem not_totallyDisconnected : ¬ TotallyDisconnectedSpace (W D) := b
   have hh := hs (mem_range_self a) (mem_range_self b)
   have hh' := congrArg (fun x : W D => x.left 1) hh
   change pulse (1 : D) a 1 = pulse (1 : D) b 1 at hh'
-  exact hab (by simpa [pulse] using hh')
+  exact hab (by simpa only [pulse, ↓reduceIte] using hh')
 
 omit [DiscreteTopology D] in
 private theorem noQuotient [IsSimpleGroup D] [Infinite D] (hD : 𝔠 < #D) :
@@ -878,7 +878,7 @@ instance : Group H where
     simp only [mul_mk, H.mk.injEq, ContinuousAddMonoidHom.add_apply, map_add]
     exact ⟨add_assoc .., add_assoc .., by abel⟩
   one_mul p := by cases p; simp [mul_mk, show (1 : H) = ⟨0, 0, 0⟩ from rfl]
-  mul_one p := by cases p; simp [mul_mk, show (1 : H) = ⟨0, 0, 0⟩ from rfl]
+  mul_one p := by cases p; simp only [show (1 : H) = ⟨0, 0, 0⟩ from rfl, mul_mk, add_zero, map_zero]
   inv_mul_cancel p := by
     rw [mul_mk, inv_mk, show (1 : H) = ⟨0, 0, 0⟩ from rfl]
     simp only [H.mk.injEq, d_neg, neg_add_cancel, true_and]
@@ -958,7 +958,7 @@ public theorem op0117 : TopologicalGroups.PestovProjectivelyUniversalPolishGroup
   refine ⟨ψ, hψ, quotient ψ hψ hd ?_⟩
   intro U hU
   have h : j ⁻¹' U ∈ 𝓝 (1 : G) :=
-    hj.continuous.continuousAt.preimage_mem_nhds (by simpa)
+    hj.continuous.continuousAt.preimage_mem_nhds (by simpa only [map_one])
   refine mem_of_superset (hcl _ h) (closure_mono ?_)
   rintro _ ⟨g, hg, rfl⟩
   exact ⟨j g, hg, he g⟩
@@ -1484,7 +1484,7 @@ private theorem refutes (p : BetaNatRemainder) :
     by_cases h : ∃ k, ∀ᶠ j in p.val, u j = k
     · obtain ⟨k, hk⟩ := h
       have ht : Tendsto (f ∘ u) p.val (𝓝 (f k)) :=
-        tendsto_const_nhds.congr' (hk.mono fun j hj ↦ by simp [hj])
+        tendsto_const_nhds.congr' (hk.mono fun j hj ↦ by simp only [Function.comp_apply, hj])
       exact ⟨k, (tendsto_nhds_unique hlim ht).symm⟩
     · have hπ := ((continuous_apply q).comp
         (continuous_subtypeVal : Continuous (Subtype.val : sigmaGroup → _))).continuousAt (x := y)
@@ -2049,7 +2049,7 @@ theorem first_minimal : @IsMinimalGroup H _ first := by
     rintro ⟨g,e⟩ ⟨hg,_⟩ ⟨z,hz,he⟩
     change g = 1 at hg
     subst g
-    rw [show q (1,e) = 1 by simp [q]] at he
+    rw [show q (1,e) = 1 by simp only [one_mul, inv_one, mul_one, mul_inv_cancel, q]] at he
     exact hz (congrArg H.z he)
   obtain ⟨U,V,hU,_,h₁,hV,hs⟩ := generalized_tube_lemma isCompact_singleton isCompact_univ
     (hC.isOpen_compl.preimage hq) hzero
@@ -3068,7 +3068,7 @@ private theorem step (p : Y → ℝ) (B : Stage → Set Y) (hb : ∀ i, 𝔠 ≤
   have hc (j) (u) : (bad j u).Countable := by
     apply (hr _).countable_exceptions
     obtain ⟨a, ha⟩ := u.prop
-    exact ⟨a, by simp [ha]⟩
+    exact ⟨a, by simp only [ha, Option.map_none]⟩
   let κ := max ℵ₀ #(Option (Iio i))
   have hκ : ℵ₀ ≤ κ := le_max_left _ _
   have hlt : κ < 𝔠 := max_lt aleph0_lt_continuum (by
@@ -3085,7 +3085,7 @@ private theorem step (p : Y → ℝ) (B : Stage → Set Y) (hb : ∀ i, 𝔠 ≤
   obtain ⟨_, ⟨x, hx, rfl⟩, hx'⟩ := not_subset.mp hn
   have hA : #(insert x (range fun t ↦ (past t).1) : Set Y) < 𝔠 := mk_insert_le.trans_lt
     (add_lt_of_lt aleph0_le_continuum (mk_range_le.trans_lt (small_past i))
-      (by simpa using nat_lt_continuum 1))
+      (by simpa only [Nat.cast_one] using nat_lt_continuum 1))
   obtain ⟨b, hb'⟩ := pick_translation (R i) _ hA
   exact ⟨(x, b), hx, fun j u hu ↦ by_contra fun he ↦
     hx' (mem_iUnion₂.mpr ⟨j, ⟨u, hu⟩, x, he, rfl⟩), hb'⟩
@@ -3127,7 +3127,7 @@ theorem simultaneous_selection (p : Y → ℝ) (B : Stage → Set Y) (hb : ∀ i
           ← ht i, u]
   rw [← heq]
   exact (hz (t m)).2.1 ⟨j, ha.trans_le (hmax a (Finset.mem_univ _))⟩ u
-    ⟨m, by simp [u]⟩
+    ⟨m, by simp only [lt_self_iff_false, ↓reduceDIte, u]⟩
 
 /-- There are only continuum many Borel sets in a second-countable space. -/
 theorem borel_bound (A : Type) [TopologicalSpace A] [MeasurableSpace A] [BorelSpace A]
@@ -4015,7 +4015,7 @@ def E := treeCl (fun t ↦ {A.d t}) []
 
 /-- Every node belongs to the support. -/
 theorem subset_E (t : List ℕ) : A.d t ∈ A.E :=
-  subset_treeCl (fun t ↦ {A.d t}) t [] (by simp)
+  subset_treeCl (fun t ↦ {A.d t}) t [] (by simp only [List.append_nil, mem_singleton_iff])
 
 /-- A closed set containing all the nodes contains the support. -/
 theorem E_subset {K : Set (ℝ × ℝ)} (hc : IsClosed K) (hd : ∀ t, A.d t ∈ K) :
@@ -4068,7 +4068,7 @@ private theorem stops_unique (hu : A.Stops x u) (hv : A.Stops x v) : u = v := by
 private theorem long (h : ¬ ∃ t, A.Stops x t) (m : ℕ) :
     ∃ t, x ∈ A.U t ∧ t.length = m := by
   induction m with
-  | zero => exact ⟨[], by simp [A.root], rfl⟩
+  | zero => exact ⟨[], by simp only [A.root, mem_univ], rfl⟩
   | succ m ih =>
     obtain ⟨t, hx, ht⟩ := ih
     obtain ⟨i, hi⟩ := not_forall_not.mp fun hn ↦ h ⟨t, hx, hn⟩
@@ -4283,7 +4283,7 @@ theorem segments {S : Set (ℝ × ℝ)} (hs : ∀ t, A.d t ∈ S) :
       ((A.opened t).preimage (continuous_subtypeVal.comp continuous_fst).fst)
       (isClosed_Icc.preimage continuous_snd)
     bounded := fun p hp ↦ ⟨trivial, Icc_subset_unit []
-      ((mem_iInter.mp hp []) (by simp [A.root]))⟩
+      ((mem_iInter.mp hp []) (by simp only [A.root, mem_univ]))⟩
     unique := ?_
     segment := ?_
     lower := ?_

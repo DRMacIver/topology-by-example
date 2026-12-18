@@ -238,7 +238,7 @@ private theorem exists_clopen_cyl_below {α : StageOrd} {x : Ambient} {U : Set A
   dsimp only [z]
   split_ifs with hlt
   · exact hy (⟨p.1, hlt⟩, p.2) (Finset.mem_biUnion.2 ⟨⟨p, hp⟩, Finset.mem_attach _ _, by
-      simp [hlt]⟩)
+      simp only [hlt, ↓reduceDIte, Finset.mem_singleton]⟩)
   · rfl
 
 private theorem isClopen_cyl {α : StageOrd} (F : Finset (Iio α × ℕ)) (x : Ambient) :
@@ -397,7 +397,7 @@ private theorem exists_fedorchukData (h : Diamond) : Nonempty FedorchukData := b
     have hSsub : S ⊆ Iic μ := fun α hα ↦ not_lt.1 fun hlt ↦ hnot α hlt hα
     have hScnt : S.Countable := (countable_Iic_stageOrd μ).mono hSsub
     have hinj : Injective (fun δ : StageOrd ↦ (⟨eSched.symm ((β, γ), δ), by
-        simp [S]⟩ : S)) := fun δ₁ δ₂ h ↦
+        simp only [mem_ofPred_eq, Equiv.apply_symm_apply, S]⟩ : S)) := fun δ₁ δ₂ h ↦
       congrArg Prod.snd (eSched.symm.injective (congrArg Subtype.val h))
     have hle : ℵ₁ ≤ ℵ₀ := by
       rw [← hmkO]
@@ -1719,11 +1719,11 @@ private theorem fiber_subset_closure_of_decode (D : FedorchukData)
       refine ⟨c, hcC, hF₀ fun q hq ↦ ?_⟩
       rcases eq_or_lt_of_le (Order.le_of_lt_succ (mem_Iio.1 q.1.property)) with hqeq | hqlt
       · have hmem : q.2 ∈ F_eq := Finset.mem_biUnion.2 ⟨⟨q, hq⟩, Finset.mem_attach _ _, by
-          simp [hqeq]⟩
+          simp only [hqeq, ↓reduceIte, Finset.mem_singleton]⟩
         rw [hqeq, hcα₀]
         exact hkV q.2 hmem
       · exact hcU_lt (⟨q.1.val, hqlt⟩, q.2) (Finset.mem_biUnion.2
-          ⟨⟨q, hq⟩, Finset.mem_attach _ _, by simp [hqlt]⟩)
+          ⟨⟨q, hq⟩, Finset.mem_attach _ _, by simp only [hqlt, ↓reduceDIte, Finset.mem_singleton]⟩)
     · by_cases hlim : IsSuccLimit β
       · obtain ⟨F₀, hF₀⟩ := exists_clopen_cyl_below hUo hUsat hwU
         let μ : StageOrd := max (Order.succ α₀) (Order.succ (F₀.sup (fun q ↦ q.1.val)))
@@ -1788,7 +1788,7 @@ private theorem fiber_subset_closure_of_decode (D : FedorchukData)
           refine ⟨c, hcC, hF₀ fun q hq ↦ ?_⟩
           rcases eq_or_lt_of_le (hγβ.le_of_lt q.1.property) with hqeq | hqlt
           · have hmem : q.2 ∈ F_eq := Finset.mem_biUnion.2 ⟨⟨q, hq⟩, Finset.mem_attach _ _, by
-              simp [hqeq]⟩
+              simp only [hqeq, ↓reduceIte, Finset.mem_singleton]⟩
             rw [hqeq, hcγ]
             exact hkV q.2 hmem
           · exact hcW'.1.1 (⟨q.1.val, hqlt⟩, q.2) (Finset.mem_biUnion.2
@@ -2557,7 +2557,7 @@ private theorem not_hasNontrivialConvergentSequence_XSet (D : FedorchukData)
     ((countable_range f).insert x).mono (hfib_sub.trans hcl_sub)
   have hle : (2 : Cardinal.{0}) ^ ℵ₁ ≤ ℵ₀ :=
     (two_pow_aleph_one_le_mk_fiber D (XSet_subset_XStage D lam x.property)
-      (by simp [Live, hd])).trans
+      (by simp only [Live, hd, Bool.false_eq_true, ne_eq, IsEmpty.forall_iff])).trans
       (Cardinal.mk_le_aleph0_iff.2 hfib_cnt.to_subtype)
   have hlt : (ℵ₀ : Cardinal.{0}) < 2 ^ ℵ₁ :=
     Cardinal.aleph0_lt_aleph_one.trans (Cardinal.cantor ℵ₁)

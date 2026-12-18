@@ -213,9 +213,9 @@ private theorem isPreconnected_square_compl_pair :
         by linarith [baseA.1.property.1, baseB.1.property.1],
         by linarith [baseA.1.property.2, baseB.1.property.2]⟩
       have hmidA : mid ≠ baseA.1 := fun h ↦ hx12 (Subtype.ext (by
-        have := congrArg Subtype.val h; dsimp [mid] at this; linarith))
+        have := congrArg Subtype.val h; dsimp only [mid] at this; linarith))
       have hmidB : mid ≠ baseB.1 := fun h ↦ hx12 (Subtype.ext (by
-        have := congrArg Subtype.val h; dsimp [mid] at this; linarith))
+        have := congrArg Subtype.val h; dsimp only [mid] at this; linarith))
       let seg : Set I := uIcc x mid
       have hseg_conn : IsPreconnected (seg ×ˢ ({y} : Set I)) :=
         isPreconnected_uIcc.prod isPreconnected_singleton
@@ -496,12 +496,12 @@ theorem chainRel_equivalence : Equivalence ChainRel where
       · exact h2 ▸ Or.inr (Or.inl ⟨h1b, h1a, h1n⟩)
       · exact absurd (h1a.symm.trans h2b) ptA_ne_ptB
       · left
-        have hmk : m = k := by dsimp at h1n h2k; omega
+        have hmk : m = k := by dsimp only at h1n h2k; omega
         exact Prod.ext hmk (h1b.trans h2b.symm)
     · rcases h2 with h2 | ⟨h2b, h2a, h2k⟩ | ⟨h2a, h2b, h2k⟩
       · exact h2 ▸ Or.inr (Or.inr ⟨h1a, h1b, h1n⟩)
       · left
-        have hmk : m = k := by dsimp at h1n h2k; omega
+        have hmk : m = k := by dsimp only at h1n h2k; omega
         exact Prod.ext hmk (h1a.trans h2a.symm)
       · exact absurd (h1b.symm.trans h2a) ptA_ne_ptB.symm
 
@@ -834,8 +834,8 @@ def shiftFun (k : ℤ) : Chain → Chain :=
     rintro ⟨m, r₁⟩ ⟨n, r₂⟩ h
     rcases h with h | ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩
     · exact congrArg (fun p : ℤ × RS ↦ mk (p.1 + k) p.2) h
-    · exact mk_eq_iff.2 (Or.inr (Or.inl ⟨h1, h2, by dsimp at h3 ⊢; omega⟩))
-    · exact mk_eq_iff.2 (Or.inr (Or.inr ⟨h1, h2, by dsimp at h3 ⊢; omega⟩)))
+    · exact mk_eq_iff.2 (Or.inr (Or.inl ⟨h1, h2, by dsimp only at h3 ⊢; omega⟩))
+    · exact mk_eq_iff.2 (Or.inr (Or.inr ⟨h1, h2, by dsimp only at h3 ⊢; omega⟩)))
 
 private theorem shiftFun_mk (k n : ℤ) (r : RS) : shiftFun k (mk n r) = mk (n + k) r := rfl
 
@@ -900,7 +900,7 @@ private theorem isBiNoncompactCut_map (h : Chain ≃ₜ Chain) (z : Chain) :
     · intro hc
       rw [← k.image_closure] at hc
       exact hVc (k.isCompact_image.1 hc)
-  exact ⟨fun hz ↦ by simpa using hfwd h.symm (h z) hz, hfwd h z⟩
+  exact ⟨fun hz ↦ by simpa only [Homeomorph.symm_apply_apply] using hfwd h.symm (h z) hz, hfwd h z⟩
 
 private theorem isClosed_glueSet : IsClosed glueSet := by
   rw [← isOpen_compl_iff]
@@ -1119,7 +1119,7 @@ private theorem isPreconnected_tail_left (n₀ : ℤ) :
       have : n₀ - 1 - (d + 1 : ℕ) + 1 = n₀ - 1 - d := by push_cast; omega
       rw [this]
   let d : ℕ := (n₀ - 1 - m).toNat
-  have hd : n₀ - 1 - (d : ℤ) = m := by dsimp [d]; omega
+  have hd : n₀ - 1 - (d : ℤ) = m := by dsimp only [d]; omega
   refine ⟨⋃ k : ℤ, ⋃ (_ : n₀ - 1 - d ≤ k ∧ k ≤ n₀ - 1), copy k, ?_, ?_, ?_, hnat d⟩
   · rintro z hz
     obtain ⟨k, ⟨_, h2⟩, hk⟩ := mem_iUnion₂.1 hz
@@ -1161,7 +1161,7 @@ private theorem isPreconnected_tail_right (n₀ : ℤ) :
         have : n₀ + 1 + (d : ℤ) + 1 = n₀ + 1 + (d + 1 : ℕ) := by push_cast; omega
         rw [this]
   let d : ℕ := (m - (n₀ + 1)).toNat
-  have hd : n₀ + 1 + (d : ℤ) = m := by dsimp [d]; omega
+  have hd : n₀ + 1 + (d : ℤ) = m := by dsimp only [d]; omega
   refine ⟨⋃ k : ℤ, ⋃ (_ : n₀ + 1 ≤ k ∧ k ≤ n₀ + 1 + d), copy k, ?_, ?_, ?_, hnat d⟩
   · rintro z hz
     obtain ⟨k, ⟨h1, _⟩, hk⟩ := mem_iUnion₂.1 hz
@@ -1521,7 +1521,7 @@ private theorem inIdeal_iUnion_finite {ι : Type*} [Finite ι] {f : ι → Set C
 /-- The co-ideal topology on `CoIdealGrid`. -/
 instance : TopologicalSpace CoIdealGrid where
   IsOpen U := U = ∅ ∨ InIdeal Uᶜ
-  isOpen_univ := Or.inr (by simpa using inIdeal_empty)
+  isOpen_univ := Or.inr (by simpa only [compl_univ] using inIdeal_empty)
   isOpen_inter U V hU hV := by
     rcases hU with rfl | hU
     · exact Or.inl (empty_inter V)
@@ -1540,7 +1540,7 @@ instance : TopologicalSpace CoIdealGrid where
 instance : T1Space CoIdealGrid where
   t1 x := by
     rw [← isOpen_compl_iff]
-    exact Or.inr (by simpa using inIdeal_of_finite (finite_singleton x))
+    exact Or.inr (by simpa only [compl_compl] using inIdeal_of_finite (finite_singleton x))
 
 instance : Countable CoIdealGrid := by
   let e : CoIdealGrid ≃ ℕ × ℕ :=
@@ -1659,9 +1659,9 @@ theorem finite_of_isCompact {K : Set CoIdealGrid} (hK : IsCompact K) : K.Finite 
     | some a => (A \ {a.val})ᶜ
   have hUo : ∀ o, IsOpen (U o) := fun o ↦ by
     cases o with
-    | none => exact Or.inr (by simpa [U] using hAid)
+    | none => exact Or.inr (by simpa only [compl_compl, U] using hAid)
     | some a =>
-      exact Or.inr (by simpa [U] using inIdeal_subset sdiff_subset hAid)
+      exact Or.inr (by simpa only [compl_compl, U] using inIdeal_subset sdiff_subset hAid)
   have hcov : K ⊆ ⋃ o : Option A, U o := fun x _ ↦ by
     by_cases hxA : x ∈ A
     · exact mem_iUnion.2 ⟨some ⟨x, hxA⟩, by simp [U]⟩
@@ -1704,7 +1704,7 @@ theorem not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup CoIdealGrid := by
       rintro ⟨n, hn⟩
       exact hne (CoIdealGrid.mk.inj hn).1.symm
     exact Set.not_infinite.2 (hemp ▸ finite_empty) hi
-  have hU0o : IsOpen U0 := Or.inr (by simpa [U0] using hcol0_id)
+  have hU0o : IsOpen U0 := Or.inr (by simpa only [compl_compl, U0] using hcol0_id)
   let W : Set (CoIdealGrid ≃ₜ CoIdealGrid) :=
     (fun h : CoIdealGrid ≃ₜ CoIdealGrid ↦ h.symm) ⁻¹'
       (Homeomorph.toContinuousMap ⁻¹'
@@ -2030,7 +2030,7 @@ private theorem fwdBase_inBase (n : ℕ) {x : ℝ} (hx : inBase x) : inBase (fwd
       have hi := inBase_inj_idx (i₁ := i) (i₂ := 0) (Or.inl rfl) (Or.inr ⟨k, by simpa using hk⟩)
       subst hi
       have : (0 : ℝ) < 1 / ((k : ℝ) + 2) := by positivity
-      simp at hk; linarith
+      simp only [CharP.cast_eq_zero, zero_add, one_div, left_eq_add, inv_eq_zero] at hk; linarith
     · rintro ⟨k, hk⟩
       have hi := inBase_inj_idx (i₁ := i) (i₂ := n + 1) (Or.inl rfl) (Or.inr ⟨k, hk⟩)
       subst hi
@@ -2040,12 +2040,12 @@ private theorem fwdBase_inBase (n : ℕ) {x : ℝ} (hx : inBase x) : inBase (fwd
     · subst hi0; simp only [Nat.cast_zero, zero_add]
       rw [fwdBase_zero]
       split_ifs
-      · exact ⟨0, Or.inr ⟨k, by simp⟩⟩
+      · exact ⟨0, Or.inr ⟨k, by simp only [one_div, CharP.cast_eq_zero, zero_add]⟩⟩
       · exact ⟨0, Or.inr ⟨k + 1, by simp⟩⟩
     · by_cases hi1 : i = n + 1
       · subst hi1; rw [fwdBase_succ]
         split_ifs
-        · exact ⟨0, Or.inr ⟨n, by simp⟩⟩
+        · exact ⟨0, Or.inr ⟨n, by simp only [one_div, CharP.cast_eq_zero, zero_add]⟩⟩
         · exact ⟨n + 1, Or.inr ⟨k - 1, rfl⟩⟩
       · rw [fwdBase_other n]
         · exact ⟨i, Or.inr ⟨k, rfl⟩⟩
@@ -2065,8 +2065,8 @@ private theorem bwdBase_inBase (n : ℕ) {x : ℝ} (hx : inBase x) : inBase (bwd
       rw [bwdBase_zero]
       split_ifs
       · exact ⟨n + 1, Or.inr ⟨0, by norm_num⟩⟩
-      · exact ⟨0, Or.inr ⟨k, by simp⟩⟩
-      · exact ⟨0, Or.inr ⟨k - 1, by simp⟩⟩
+      · exact ⟨0, Or.inr ⟨k, by simp only [one_div, CharP.cast_eq_zero, zero_add]⟩⟩
+      · exact ⟨0, Or.inr ⟨k - 1, by simp only [one_div, CharP.cast_eq_zero, zero_add]⟩⟩
     · by_cases hi1 : i = n + 1
       · subst hi1; rw [bwdBase_succ]
         exact ⟨n + 1, Or.inr ⟨k + 1, rfl⟩⟩
@@ -2209,7 +2209,7 @@ private theorem continuous_lift_of_local {g : ℝ → ℝ} (hg : ∀ x, inBase x
         refine ⟨min δ₀ (ε₁ / 2), lt_min hδ₀ (by positivity), fun x hx hxd ↦ ?_⟩
         rw [hi] at hxd ⊢
         have hg_fix : g ((i : ℝ) + 1) = (i : ℝ) + 1 := by
-          have := hlip ((i : ℝ) + 1) ⟨i, Or.inl rfl⟩ (by simpa)
+          have := hlip ((i : ℝ) + 1) ⟨i, Or.inl rfl⟩ (by simpa only [sub_self, abs_zero])
           simp only [sub_self, abs_zero, mul_zero] at this
           exact sub_eq_zero.1 (abs_nonpos_iff.1 this)
         rw [hg_fix]
@@ -2228,7 +2228,7 @@ private theorem continuous_lift_of_local {g : ℝ → ℝ} (hg : ∀ x, inBase x
               · have h1 : (j : ℝ) + 1 ≤ (i : ℝ) := by exact_mod_cast h
                 have h2 : (0 : ℝ) < 1 / ((k : ℝ) + 2) := by positivity
                 have h3 : δ₁ < 1 := by
-                  dsimp [δ₁]; rw [div_lt_one (by positivity)]
+                  dsimp only [δ₁]; rw [div_lt_one (by positivity)]
                   nlinarith [Nat.cast_nonneg (α := ℝ) k]
                 rw [abs_lt] at hxd; linarith
               · have h1 : (i : ℝ) + 1 ≤ (j : ℝ) := by exact_mod_cast h
@@ -2236,12 +2236,12 @@ private theorem continuous_lift_of_local {g : ℝ → ℝ} (hg : ∀ x, inBase x
                   rw [div_le_div_iff₀ (by positivity) (by norm_num)]
                   linarith [Nat.cast_nonneg (α := ℝ) k]
                 have h3 : δ₁ < 1 / 2 := by
-                  dsimp [δ₁]; rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
+                  dsimp only [δ₁]; rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
                   nlinarith [Nat.cast_nonneg (α := ℝ) k]
                 rw [abs_lt] at hxd; linarith
             subst hj
             have hlt : δ₁ < 1 / ((k : ℝ) + 2) := by
-              dsimp [δ₁]; rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+              dsimp only [δ₁]; rw [div_lt_div_iff₀ (by positivity) (by positivity)]
               nlinarith [Nat.cast_nonneg (α := ℝ) k]
             rw [abs_lt] at hxd; linarith
           · have hj : j = i := by
@@ -2253,7 +2253,7 @@ private theorem continuous_lift_of_local {g : ℝ → ℝ} (hg : ∀ x, inBase x
                   linarith [Nat.cast_nonneg (α := ℝ) m]
                 have h3 : (0 : ℝ) < 1 / ((k : ℝ) + 2) := by positivity
                 have h4 : δ₁ < 1 / 2 := by
-                  dsimp [δ₁]; rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
+                  dsimp only [δ₁]; rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
                   nlinarith [Nat.cast_nonneg (α := ℝ) k]
                 rw [abs_lt] at hxd; linarith
               · have h1 : (i : ℝ) + 1 ≤ (j : ℝ) := by exact_mod_cast h
@@ -2262,7 +2262,7 @@ private theorem continuous_lift_of_local {g : ℝ → ℝ} (hg : ∀ x, inBase x
                   linarith [Nat.cast_nonneg (α := ℝ) k]
                 have h3 : (0 : ℝ) < 1 / ((m : ℝ) + 2) := by positivity
                 have h4 : δ₁ < 1 / 2 := by
-                  dsimp [δ₁]; rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
+                  dsimp only [δ₁]; rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
                   nlinarith [Nat.cast_nonneg (α := ℝ) k]
                 rw [abs_lt] at hxd; linarith
             subst hj
@@ -2765,7 +2765,7 @@ private theorem not_compactOpen : ¬CompactOpenHomeoGroup Sp := by
   let seq : OnePoint ℕ → Sp := fun z ↦
     z.elim ⟨(1, 1), Or.inr ⟨zero_lt_one, le_rfl, ⟨0, Or.inl (by norm_num)⟩⟩⟩
       fun k ↦ ⟨(1 + 1 / ((k : ℝ) + 2), 1), Or.inr ⟨zero_lt_one, le_rfl,
-        ⟨0, Or.inr ⟨k, by simp⟩⟩⟩⟩
+        ⟨0, Or.inr ⟨k, by simp only [one_div, div_one, CharP.cast_eq_zero, zero_add]⟩⟩⟩⟩
   have hseq_cont : Continuous seq := by
     rw [OnePoint.continuous_iff_from_nat]
     refine tendsto_subtype_rng.2 ?_
@@ -2908,7 +2908,7 @@ private theorem dense_range_parabPt : Dense (range parabPt) := by
     obtain ⟨m, hm⟩ := hInf.nonempty
     obtain ⟨n, hn, hnm⟩ := (hInf.sdiff (finite_singleton m)).nonempty
     obtain ⟨k, hk, hknm⟩ := (hInf.sdiff ((finite_singleton m).union (finite_singleton n))).nonempty
-    have hmn : m ≠ n := fun h ↦ hnm (by simp [h])
+    have hmn : m ≠ n := fun h ↦ hnm (by simp only [h, mem_singleton_iff])
     have hmk : m ≠ k := fun h ↦ hknm (by simp [h])
     have hnk : n ≠ k := fun h ↦ hknm (by simp [h])
     exact parabPt_not_collinear hmn hmk hnk (hL L hLLs) hm hn hk

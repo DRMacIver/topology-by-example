@@ -87,13 +87,13 @@ lemma path_homotopy_of_map_homotopy {X : Type u} {Y : Type v}
     · refine Continuous.if_le continuous_const (by fun_prop) continuous_subtypeVal continuous_const
         fun t ht ↦ by linarith
     · have hle : t.val ≤ 3 / 4 := by linarith
-      simp [hle]; linarith
+      simp only [hle, ↓reduceIte]; linarith
   have hr₀_cont : Continuous r₀ := by
     refine Continuous.if_le continuous_const ?_ continuous_subtypeVal continuous_const fun t ht ↦ ?_
     · refine Continuous.if_le (by fun_prop) continuous_const continuous_subtypeVal continuous_const
         fun t ht ↦ by linarith
     · have hle : t.val ≤ 3 / 4 := by linarith
-      simp [hle]; linarith
+      simp only [hle, ↓reduceIte]; linarith
   have hs₀_mem : ∀ t : I, s₀ t ∈ Icc (0 : ℝ) 1 := fun t ↦ by
     dsimp [s₀]; split_ifs <;> constructor <;> linarith [t.property.1, t.property.2]
   have hr₀_mem : ∀ t : I, r₀ t ∈ Icc (0 : ℝ) 1 := fun t ↦ by
@@ -461,7 +461,7 @@ private lemma genLoop_homotopic_radial_of_collar {X : Type u} [TopologicalSpace 
           have hopen : IsOpen {p : I × (Fin n → I) | 2 * d p.2 < (p.1 : ℝ)} :=
             isOpen_lt (continuous_const.mul (hd_cont.comp continuous_snd))
               (continuous_subtypeVal.comp continuous_fst)
-          filter_upwards [hopen.mem_nhds (by simpa [ht1] using hd1)] with p hp
+          filter_upwards [hopen.mem_nhds (by simpa only [mem_ofPred_eq, ht1] using hd1)] with p hp
           simp only [K, ite_eq_right_iff]
           exact fun hle ↦ absurd hle (not_le.mpr hp)
         refine ContinuousAt.congr ?_ hev.symm
@@ -488,7 +488,7 @@ private lemma genLoop_homotopic_radial_of_collar {X : Type u} [TopologicalSpace 
             min_le_left _ _⟩⟩ : I) ∈ γ ⁻¹' U := by
           convert (show (1 : I) ∈ γ ⁻¹' U from hxU); simp only [hd_eq, min_self, Icc.coe_one]
         have hnhds1 : {p : I × (Fin n → I) | p.1 ∈ V} ∈ 𝓝 (t₀, u₀) :=
-          (hVo.preimage continuous_fst).mem_nhds (by simpa [ht_eq] using h1mem)
+          (hVo.preimage continuous_fst).mem_nhds (by simpa only [ht_eq, mem_preimage] using h1mem)
         have hnhds2 : {p : I × (Fin n → I) | (⟨min 1 (2 * d p.2),
             ⟨le_min zero_le_one (by linarith [hd_nonneg p.2]), min_le_left _ _⟩⟩ : I) ∈
             γ ⁻¹' U} ∈ 𝓝 (t₀, u₀) :=
@@ -604,7 +604,7 @@ theorem asphericalSpace_of_homotopyEquiv {X : Type u} {Y : Type v}
     simp only [γ, hnot, ↓reduceIte]
   have hnull : ∀ α : GenLoop (Fin n) X x, GenLoop.Homotopic α _ := fun α ↦ by
     let fα : GenLoop (Fin n) Y (e x) :=
-      ⟨e.toFun.comp α.val, fun u hu ↦ by simp [α.property u hu]⟩
+      ⟨e.toFun.comp α.val, fun u hu ↦ by simp only [ContinuousMap.comp_apply, α.property u hu]⟩
     let cY : GenLoop (Fin n) Y (e x) := ⟨ContinuousMap.const _ (e x), fun _ _ ↦ rfl⟩
     have hhomY : GenLoop.Homotopic fα cY :=
       Quotient.exact ((hY.out (e x) n hn).elim (⟦fα⟧ : HomotopyGroup.Pi n Y (e x)) ⟦cY⟧)
@@ -985,14 +985,14 @@ lemma isOpen_starNbhd (v : G.V) {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) :
           · exact hs
           · exact False.elim h
         · split_ifs at h with ht
-          · simp at h; linarith
+          · simp only [mem_ofPred_eq, Icc.coe_zero, sub_neg] at h; linarith
           · exact False.elim h
     · rw [edge_one]
       constructor
       · intro ht; right; simp [ht]; linarith
       · rintro (h | h)
         · split_ifs at h with hs
-          · simp at h; linarith
+          · simp only [mem_ofPred_eq, Icc.coe_one] at h; linarith
           · exact False.elim h
         · split_ifs at h with ht
           · exact ht
@@ -1091,16 +1091,16 @@ instance instT2Space (G : FinGraph) : T2Space G.Space := by
         rcases lt_or_gt_of_ne hrs with hlt | hgt
         · refine ⟨G.openEdgeInterval e 0 m, G.openEdgeInterval e m 1,
             isOpen_openEdgeInterval e 0 m, isOpen_openEdgeInterval e m 1,
-            ⟨r, r.property.1, by dsimp [m]; linarith, rfl⟩,
-            ⟨s, by dsimp [m]; linarith, s.property.2, rfl⟩, ?_⟩
+            ⟨r, r.property.1, by dsimp only [m]; linarith, rfl⟩,
+            ⟨s, by dsimp only [m]; linarith, s.property.2, rfl⟩, ?_⟩
           rw [Set.disjoint_left]
           rintro _ ⟨t₁, _, ht1, rfl⟩ ⟨t₂, ht2, _, hEq⟩
           have hval : t₁.val = t₂.val := congrArg Subtype.val (Space.edgePt.inj hEq).2
           linarith
         · refine ⟨G.openEdgeInterval e m 1, G.openEdgeInterval e 0 m,
             isOpen_openEdgeInterval e m 1, isOpen_openEdgeInterval e 0 m,
-            ⟨r, by dsimp [m]; linarith, r.property.2, rfl⟩,
-            ⟨s, s.property.1, by dsimp [m]; linarith, rfl⟩, ?_⟩
+            ⟨r, by dsimp only [m]; linarith, r.property.2, rfl⟩,
+            ⟨s, s.property.1, by dsimp only [m]; linarith, rfl⟩, ?_⟩
           rw [Set.disjoint_left]
           rintro _ ⟨t₁, ht1, _, rfl⟩ ⟨t₂, _, ht2, hEq⟩
           have hval : t₁.val = t₂.val := congrArg Subtype.val (Space.edgePt.inj hEq).2
@@ -1507,7 +1507,7 @@ theorem cw_compact_dimAtMostOne_exists_finGraph_homeomorph {X : Type u} [Topolog
         hCW.map 1 c w
       rw [e1.symm_apply_apply]
       congr 1; ext i; have hi : i = 0 := Subsingleton.elim i 0; subst hi
-      simp [toBall, r]; ring
+      simp only [Fin.isValue, toBall, r]; ring
     | m + 2 => exact (hgt (m + 2) (by omega)).elim c
   let eEquiv : G.Space ≃ X := Equiv.ofBijective Φ ⟨hΦ_inj, hΦ_surj⟩
   let hHomeo : G.Space ≃ₜ X := hΦ_cont.homeoOfEquivCompactToT2 (f := eEquiv)
@@ -1729,7 +1729,7 @@ theorem FinGraph.finitelyManyOrbitsSpace (G : FinGraph) : FinitelyManyOrbitsSpac
     apply congrArg (FinGraph.Space.edgePt e)
     apply Subtype.ext
     change stretchVal r.val (1 / 2) = r.val
-    simp [stretchVal]; ring
+    simp only [stretchVal, one_div, Std.le_refl, ↓reduceIte]; ring
 
 /-- **Theorem 1:** Every compact CW-complex of covering dimension at most `1` has finitely many
 homeomorphism orbits. -/
@@ -2365,7 +2365,7 @@ lemma FinGraph.exists_spanning_tree :
     by_cases hk : k = 0
     · subst hk
       have hsub : Subsingleton G.V := Fintype.card_le_one_iff_subsingleton.mp (by omega)
-      refine ⟨∅, by simp [hcard], fun u v ↦ ?_⟩
+      refine ⟨∅, by simp only [Finset.card_empty, zero_add, hcard], fun u v ↦ ?_⟩
       rw [Subsingleton.elim u v]
       exact Relation.ReflTransGen.refl
     · have hnt : Nontrivial G.V := Fintype.one_lt_card_iff_nontrivial.mp (by omega)
@@ -2933,7 +2933,7 @@ lemma FinGraph.fixedPointProperty_of_leaf_prune (G : FinGraph) {u : G.V} {e₀ :
       cases hfx : f (ι y₀) with
       | vtx v =>
         rw [hfx] at hpos; dsimp only [π] at hpos
-        have hv : v ≠ u := fun h ↦ hpos (by simp [h])
+        have hv : v ≠ u := fun h ↦ hpos (by simp only [h, ↓reduceIte, Icc.coe_one, zero_lt_one])
         simp only [ne_eq, pruneLeafRetract, hv, ↓reduceDIte, ι, ρ]
       | edgePt e r =>
         rw [hfx] at hpos; dsimp only [π] at hpos
@@ -3218,7 +3218,7 @@ lemma HasThreeWaySplit.of_homeomorph {Y Z : Type*} [TopologicalSpace Y] [Topolog
     ?_, ?_, ?_, ?_⟩
   · intro z ⟨hzV, hzne⟩
     have hy : h.symm z ∈ h ⁻¹' V \ {x} :=
-      ⟨by simpa using hzV, fun heq ↦ hzne (by
+      ⟨by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hzV, fun heq ↦ hzne (by
         have h1 : h.symm z = x := Set.mem_singleton_iff.mp heq
         have h2 : z = h x := by rw [← h.apply_symm_apply z, h1]
         exact Set.mem_singleton_iff.mpr h2)⟩
@@ -3255,15 +3255,15 @@ lemma FinGraph.not_hasLocalConnectedPuncturedNbhd_edgePt {G : FinGraph} (e : G.E
   have hneA : ((V \ {FinGraph.Space.edgePt e r}) ∩ A).Nonempty := by
     let s : Ioo (0 : ℝ) 1 := ⟨r.val - ε / 2, by linarith, by linarith [r.property.2]⟩
     refine ⟨FinGraph.Space.edgePt e s, ⟨hIsub ⟨s, by dsimp [s]; linarith, by dsimp [s]; linarith,
-      rfl⟩, fun heq ↦ ?_⟩, ⟨s, s.property.1, by dsimp [s]; linarith, rfl⟩⟩
+      rfl⟩, fun heq ↦ ?_⟩, ⟨s, s.property.1, by dsimp only [s]; linarith, rfl⟩⟩
     have : s.val = r.val := congrArg Subtype.val (FinGraph.Space.edgePt.inj heq).2
-    dsimp [s] at this; linarith
+    dsimp only [s] at this; linarith
   have hneB : ((V \ {FinGraph.Space.edgePt e r}) ∩ B).Nonempty := by
     let s : Ioo (0 : ℝ) 1 := ⟨r.val + ε / 2, by linarith [r.property.1], by linarith⟩
     refine ⟨FinGraph.Space.edgePt e s, ⟨hIsub ⟨s, by dsimp [s]; linarith, by dsimp [s]; linarith,
-      rfl⟩, fun heq ↦ ?_⟩, ⟨s, by dsimp [s]; linarith, s.property.2, rfl⟩⟩
+      rfl⟩, fun heq ↦ ?_⟩, ⟨s, by dsimp only [s]; linarith, s.property.2, rfl⟩⟩
     have : s.val = r.val := congrArg Subtype.val (FinGraph.Space.edgePt.inj heq).2
-    dsimp [s] at this; linarith
+    dsimp only [s] at this; linarith
   obtain ⟨x, _, hxA, hxB⟩ := hconn.isPreconnected A B hA hB hcov hneA hneB
   rcases hxA with ⟨s₁, _, hlt, rfl⟩
   rcases hxB with ⟨s₂, hgt, _, heq⟩
@@ -3460,10 +3460,10 @@ lemma FinGraph.card_dartOrigin_eq_deg (G : FinGraph) (v : G.V) :
       {e : G.E // G.src e = v} ⊕ {e : G.E // G.tgt e = v} :=
     { toFun := fun ⟨⟨e, b⟩, hb⟩ ↦ by
         cases b with
-        | false => exact Sum.inl ⟨e, by simpa [FinGraph.dartOrigin] using hb⟩
+        | false => exact Sum.inl ⟨e, by simpa only [dartOrigin, ↓reduceIte] using hb⟩
         | true => exact Sum.inr ⟨e, by simpa [FinGraph.dartOrigin] using hb⟩
       invFun := fun s ↦ match s with
-        | Sum.inl ⟨e, hs⟩ => ⟨(e, false), by simpa [FinGraph.dartOrigin] using hs⟩
+        | Sum.inl ⟨e, hs⟩ => ⟨(e, false), by simpa only [dartOrigin, ↓reduceIte] using hs⟩
         | Sum.inr ⟨e, ht⟩ => ⟨(e, true), by simpa [FinGraph.dartOrigin] using ht⟩
       left_inv := fun ⟨⟨e, b⟩, _⟩ ↦ by cases b <;> rfl
       right_inv := fun s ↦ by cases s <;> rfl }
@@ -3536,18 +3536,18 @@ lemma FinGraph.hasThreeWaySplit_vtx_of_three_le_deg {G : FinGraph} {v : G.V}
     · have hs : G.src h.val.1 = v := by
         have hp := h.property; simp only [FinGraph.dartOrigin, hb, ↓reduceIte] at hp; exact hp
       let s : Ioo (0 : ℝ) 1 := ⟨δ' / 2, by linarith, by linarith⟩
-      refine ⟨FinGraph.Space.edgePt h.val.1 s, ⟨hδsub (Or.inl ⟨hs, by dsimp [s]; linarith⟩),
-        by simp⟩, ?_⟩
+      refine ⟨FinGraph.Space.edgePt h.val.1 s, ⟨hδsub (Or.inl ⟨hs, by dsimp only [s]; linarith⟩),
+        by simp only [mem_singleton_iff, reduceCtorEq, not_false_eq_true]⟩, ?_⟩
       dsimp only [ray]; rw [hb]; simp only [↓reduceIte]
-      exact ⟨s, s.property.1, by dsimp [s]; linarith, rfl⟩
+      exact ⟨s, s.property.1, by dsimp only [s]; linarith, rfl⟩
     · have ht : G.tgt h.val.1 = v := by
         have hp := h.property
         simp only [FinGraph.dartOrigin, hb, Bool.true_eq_false, ↓reduceIte] at hp; exact hp
       let s : Ioo (0 : ℝ) 1 := ⟨1 - δ' / 2, by linarith, by linarith⟩
-      refine ⟨FinGraph.Space.edgePt h.val.1 s, ⟨hδsub (Or.inr ⟨ht, by dsimp [s]; linarith⟩),
-        by simp⟩, ?_⟩
+      refine ⟨FinGraph.Space.edgePt h.val.1 s, ⟨hδsub (Or.inr ⟨ht, by dsimp only [s]; linarith⟩),
+        by simp only [mem_singleton_iff, reduceCtorEq, not_false_eq_true]⟩, ?_⟩
       dsimp only [ray]; rw [hb]; simp only [Bool.true_eq_false, ↓reduceIte]
-      exact ⟨s, by dsimp [s]; linarith, s.property.2, rfl⟩
+      exact ⟨s, by dsimp only [s]; linarith, s.property.2, rfl⟩
   let A : Set G.Space := ray h₁
   let B : Set G.Space := ray h₂
   let C : Set G.Space := ⋃ (h : H) (_ : h ≠ h₁ ∧ h ≠ h₂), ray h
@@ -3570,10 +3570,10 @@ lemma FinGraph.hasThreeWaySplit_vtx_of_three_le_deg {G : FinGraph} {v : G.V}
     | edgePt e r =>
       have hex : ∃ h : H, FinGraph.Space.edgePt e r ∈ ray h := by
         rcases hxU with ⟨hs, hlt⟩ | ⟨ht, hlt⟩
-        · refine ⟨⟨(e, false), by simp [FinGraph.dartOrigin, hs]⟩, ?_⟩
+        · refine ⟨⟨(e, false), by simp only [dartOrigin, ↓reduceIte, hs]⟩, ?_⟩
           dsimp only [ray]; simp only [↓reduceIte]
           exact ⟨r, r.property.1, hlt, rfl⟩
-        · refine ⟨⟨(e, true), by simp [FinGraph.dartOrigin, ht]⟩, ?_⟩
+        · refine ⟨⟨(e, true), by simp only [dartOrigin, Bool.true_eq_false, ↓reduceIte, ht]⟩, ?_⟩
           dsimp only [ray]; simp only [Bool.true_eq_false, ↓reduceIte]
           exact ⟨r, by linarith, r.property.2, rfl⟩
       obtain ⟨h, hxray⟩ := hex
@@ -3856,7 +3856,7 @@ lemma FinGraph.twoRegular_cycle_equiv (G : FinGraph) [PreconnectedSpace G.Space]
     intro v
     have hreach := G.graphReach_of_preconnected (G.dartOrigin d₀) v
     have hinit : ∃ k : Fin p, G.dartOrigin (seq k) = G.dartOrigin d₀ :=
-      ⟨⟨0, hp_pos⟩, by simp [seq]⟩
+      ⟨⟨0, hp_pos⟩, by simp only [zpow_natCast, pow_zero, Equiv.Perm.coe_one, id_eq, seq]⟩
     induction hreach with
     | refl => exact hinit
     | tail _ hstep ih =>
@@ -3910,12 +3910,12 @@ lemma FinGraph.twoRegular_cycle_equiv (G : FinGraph) [PreconnectedSpace G.Space]
   constructor
   · intro hf
     rw [hek]
-    exact ⟨by simpa [FinGraph.dartOrigin, hf] using hk_orig,
-      by simpa [FinGraph.dartDest, hf] using hk_dest⟩
+    exact ⟨by simpa only [dartOrigin, hf, ↓reduceIte] using hk_orig,
+      by simpa only [dartDest, hf, ↓reduceIte] using hk_dest⟩
   · intro ht
     rw [hek]
-    exact ⟨by simpa [FinGraph.dartOrigin, ht] using hk_orig,
-      by simpa [FinGraph.dartDest, ht] using hk_dest⟩
+    exact ⟨by simpa only [dartOrigin, ht, Bool.true_eq_false, ↓reduceIte] using hk_orig,
+      by simpa only [dartDest, ht, Bool.true_eq_false, ↓reduceIte] using hk_dest⟩
 
 /-- Normalized angle coordinate `[0, 1)` on a `p`-cycle multigraph. -/
 def FinGraph.cycleCoord (G : FinGraph) {p : ℕ} (eEquiv : Fin p ≃ G.E) (vEquiv : Fin p ≃ G.V)
@@ -4065,7 +4065,7 @@ lemma FinGraph.homeomorphCircle_of_cycle_equiv (G : FinGraph) {p : ℕ} (hp : 0 
       · have hval : k'.val = k.val + 1 := Nat.mod_eq_of_lt hlt
         rw [hval, Nat.cast_add, Nat.cast_one]
       · have heq : k.val + 1 = p := by omega
-        have hk'0 : k'.val = 0 := by dsimp [k']; rw [heq, Nat.mod_self]
+        have hk'0 : k'.val = 0 := by dsimp only [k']; rw [heq, Nat.mod_self]
         have h1 : ((k.val : ℝ) + 1) / (p : ℝ) = 1 := by
           have : (k.val : ℝ) + 1 = (p : ℝ) := by exact_mod_cast heq
           rw [this, div_self hpR.ne']
@@ -4141,12 +4141,12 @@ lemma FinGraph.homeomorphCircle_of_cycle_equiv (G : FinGraph) {p : ℕ} (hp : 0 
       let kFin : Fin p := ⟨k, hklt⟩
       let s : ℝ := (p : ℝ) * t.val - (k : ℝ)
       have hs0 : 0 ≤ s := sub_nonneg.mpr hkle
-      have hs1 : s < 1 := by dsimp [s]; linarith
+      have hs1 : s < 1 := by dsimp only [s]; linarith
       by_cases hsz : s = 0
       · refine ⟨FinGraph.Space.vtx (vEquiv kFin), congrArg Bouquet.unitToCircle (Subtype.ext ?_)⟩
         change ((vEquiv.symm (vEquiv kFin)).val : ℝ) / (p : ℝ) = t.val
         rw [Equiv.symm_apply_apply]
-        have hkt : (k : ℝ) = (p : ℝ) * t.val := by dsimp [s] at hsz; linarith
+        have hkt : (k : ℝ) = (p : ℝ) * t.val := by dsimp only [s] at hsz; linarith
         change (k : ℝ) / (p : ℝ) = t.val
         rw [hkt, mul_div_cancel_left₀ _ hpR.ne']
       · have hspos : 0 < s := lt_of_le_of_ne hs0 (Ne.symm hsz)
@@ -4161,7 +4161,7 @@ lemma FinGraph.homeomorphCircle_of_cycle_equiv (G : FinGraph) {p : ℕ} (hp : 0 
           dsimp only [r]; split_ifs <;> ring
         rw [hval]
         change ((k : ℝ) + s) / (p : ℝ) = t.val
-        have hks : (k : ℝ) + s = (p : ℝ) * t.val := by dsimp [s]; ring
+        have hks : (k : ℝ) + s = (p : ℝ) * t.val := by dsimp only [s]; ring
         rw [hks, mul_div_cancel_left₀ _ hpR.ne']
   exact ⟨hΨ_cont.homeoOfEquivCompactToT2 (f := Equiv.ofBijective Ψ ⟨hΨ_inj, hΨ_surj⟩)⟩
 

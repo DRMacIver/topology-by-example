@@ -112,7 +112,7 @@ private theorem agree_mono {β α : OmegaOne} (hβα : β ≤ α) {x y : Ambient
   ⟨h.1, fun ξ hξ ↦ h.2 ξ (lt_of_lt_of_le hξ hβα)⟩
 
 private theorem agree_truncate (α : OmegaOne) (x : Ambient) : Agree α (truncate α x) x :=
-  ⟨rfl, fun ξ hξ ↦ by simp [truncate, hξ]⟩
+  ⟨rfl, fun ξ hξ ↦ by simp only [truncate, Bool.ite_false_right, hξ, decide_true, Bool.true_and]⟩
 
 private theorem satBelow_mono {β α : OmegaOne} (hβα : β ≤ α) {S : Set Ambient}
     (hS : SatBelow β S) : SatBelow α S :=
@@ -289,7 +289,7 @@ private theorem exists_cyl_below_subset {α : OmegaOne} {x : Ambient} {U : Set A
     J₀.attach.biUnion fun ξ ↦ if h : ξ.val < α then {⟨ξ.val, h⟩} else ∅
   refine ⟨I, J, fun y ⟨hyI, hyJ⟩ ↦ ?_⟩
   let z : Ambient := (y.1, fun ξ ↦ if ξ < α then y.2 ξ else x.2 ξ)
-  have hzy : Agree α z y := ⟨rfl, fun ξ hξ ↦ by simp [z, hξ]⟩
+  have hzy : Agree α z y := ⟨rfl, fun ξ hξ ↦ by simp only [hξ, ↓reduceIte, z]⟩
   rw [← hUsat hzy]
   refine hsub ⟨hyI, fun q hq ↦ ?_⟩
   rcases Finset.mem_image.1 hq with ⟨ξ, hξJ₀, rfl⟩
@@ -509,7 +509,7 @@ private theorem outerMeasure_nonempty {α : OmegaOne} {Y : Set Ambient} {ν : Se
     dsimp only [C]; split_ifs
     · exact isClopenBelow_univ α
     · exact isClopenBelow_empty α
-  have hcov : S ⊆ ⋃ n, C n := fun x _ ↦ mem_iUnion.2 ⟨0, by simp [C]⟩
+  have hcov : S ⊆ ⋃ n, C n := fun x _ ↦ mem_iUnion.2 ⟨0, by simp only [↓reduceIte, mem_univ, C]⟩
   have hsum : Summable (fun n ↦ ν (C n)) := by
     refine summable_of_ne_finset_zero (s := {0}) fun n hn ↦ ?_
     simp only [Finset.mem_singleton] at hn
@@ -542,7 +542,7 @@ private theorem outerMeasure_clopen {α : OmegaOne} {Y : Set Ambient} {ν : Set 
       dsimp only [D]; split_ifs
       · exact hC
       · exact isClopenBelow_empty α
-    have hcov : C ⊆ ⋃ n, D n := fun x hx ↦ mem_iUnion.2 ⟨0, by simpa [D] using hx⟩
+    have hcov : C ⊆ ⋃ n, D n := fun x hx ↦ mem_iUnion.2 ⟨0, by simpa only [↓reduceIte, D] using hx⟩
     have hsum : Summable (fun n ↦ ν (D n)) := by
       refine summable_of_ne_finset_zero (s := {0}) fun n hn ↦ ?_
       simp only [Finset.mem_singleton] at hn
@@ -769,7 +769,7 @@ private theorem outerMeasure_sdiff_add_inter_closed {α : OmegaOne} {Y : Set Amb
       · intro hx
         obtain ⟨n, hxn, hnsub⟩ := exists_basisBelow_subset
           (hA.1.isOpen.sdiff hKc) (satBelow_sdiff hA.2 hKsat) hx
-        exact mem_iUnion.2 ⟨n, by simp [B, hnsub, hxn]⟩
+        exact mem_iUnion.2 ⟨n, by simp only [hnsub, ↓reduceIte, hxn, B]⟩
       · intro hx
         rcases mem_iUnion.1 hx with ⟨n, hxn⟩
         exact hBsub n hxn
@@ -1975,7 +1975,7 @@ private theorem sum_prod_content_le_one {β : OmegaOne} {Y : Set Ambient} {ν : 
       refine ⟨fun p ↦ decide (x ∈ B p.1 p.2), mem_iInter.2 fun p ↦ ?_⟩
       by_cases hx : x ∈ B p.1 p.2 <;> simp [hx]
     rw [← isContentBelow_sum_biUnion hν Finset.univ (fun σ _ ↦ hatom_cl σ)
-      (by simpa using hatom_disj), huniv, hν.univ]
+      (by simpa only [Finset.coe_univ] using hatom_disj), huniv, hν.univ]
   have hB_eq_sum : ∀ (s : ι) (i : Fin k),
       ν (B s i) = ∑ σ : ι × Fin k → Bool, if σ (s, i) = true then ν (atom σ) else 0 := by
     intro s i

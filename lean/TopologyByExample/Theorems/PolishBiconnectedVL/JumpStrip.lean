@@ -381,7 +381,7 @@ theorem exists_bPt_lt_in_open (j : ℕ) {x : Cantor} (htrue : ∀ N, ∃ k ≥ N
     have h1 : y i = v[i]'hik := hy ⟨i, hik⟩
     have h2 : v[i]'hik = x i := by
       simp only [v]
-      rw [List.getElem_append_left (by simp; omega), List.getElem_ofFn]
+      rw [List.getElem_append_left (by simp only [List.length_ofFn]; omega), List.getElem_ofFn]
     rw [h1, h2, hxw ⟨i, hi⟩]
   obtain ⟨m, hm⟩ := enumWord_surjective v
   refine ⟨m, hwU (hv_sub (hm ▸ bPt_mem_cylinder j m)), k, fun i hi ↦ ?_, ?_, hxk⟩
@@ -389,13 +389,13 @@ theorem exists_bPt_lt_in_open (j : ℕ) {x : Cantor} (htrue : ∀ N, ∃ k ≥ N
     have h1 : bPt j m i = v[i]'hik := (hm ▸ bPt_mem_cylinder j m) ⟨i, hik⟩
     rw [h1]
     simp only [v]
-    rw [List.getElem_append_left (by simp; omega), List.getElem_ofFn]
+    rw [List.getElem_append_left (by simp only [List.length_ofFn]; omega), List.getElem_ofFn]
   · have hkk : k < v.length := by simp only [List.length_append, List.length_ofFn,
       List.length_cons, List.length_nil, zero_add, lt_add_iff_pos_right, Order.lt_one_iff, v]
     have h1 : bPt j m k = v[k]'hkk := (hm ▸ bPt_mem_cylinder j m) ⟨k, hkk⟩
     rw [h1]
     simp only [v]
-    rw [List.getElem_append_right (by simp)]
+    rw [List.getElem_append_right (by simp only [List.length_ofFn, Std.le_refl])]
     simp only [List.length_ofFn, tsub_self, List.getElem_cons_zero]
 
 /-- Every point `x` with infinitely many `false` bits has elements of `BSet j` strictly to its
@@ -412,7 +412,7 @@ theorem exists_bPt_gt_in_open (j : ℕ) {x : Cantor} (hfalse : ∀ N, ∃ k ≥ 
     have h1 : y i = v[i]'hik := hy ⟨i, hik⟩
     have h2 : v[i]'hik = x i := by
       simp only [v]
-      rw [List.getElem_append_left (by simp; omega), List.getElem_ofFn]
+      rw [List.getElem_append_left (by simp only [List.length_ofFn]; omega), List.getElem_ofFn]
     rw [h1, h2, hxw ⟨i, hi⟩]
   obtain ⟨m, hm⟩ := enumWord_surjective v
   refine ⟨m, hwU (hv_sub (hm ▸ bPt_mem_cylinder j m)), k, fun i hi ↦ ?_, hxk, ?_⟩
@@ -420,13 +420,13 @@ theorem exists_bPt_gt_in_open (j : ℕ) {x : Cantor} (hfalse : ∀ N, ∃ k ≥ 
     have h1 : bPt j m i = v[i]'hik := (hm ▸ bPt_mem_cylinder j m) ⟨i, hik⟩
     rw [h1]
     simp only [v]
-    rw [List.getElem_append_left (by simp; omega), List.getElem_ofFn]
+    rw [List.getElem_append_left (by simp only [List.length_ofFn]; omega), List.getElem_ofFn]
   · have hkk : k < v.length := by simp only [List.length_append, List.length_ofFn,
       List.length_cons, List.length_nil, zero_add, lt_add_iff_pos_right, Order.lt_one_iff, v]
     have h1 : bPt j m k = v[k]'hkk := (hm ▸ bPt_mem_cylinder j m) ⟨k, hkk⟩
     rw [h1]
     simp only [v]
-    rw [List.getElem_append_right (by simp)]
+    rw [List.getElem_append_right (by simp only [List.length_ofFn, Std.le_refl])]
     simp only [List.length_ofFn, tsub_self, List.getElem_cons_zero]
 
 /-- The generic `G_δ` subset `G = Cantor \ ⋃ j, BSet j`. -/

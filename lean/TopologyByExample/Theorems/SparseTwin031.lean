@@ -69,7 +69,7 @@ private def finSplitOfLe {k : ℕ} (m : Fin (k + 1)) :
     by_cases h : i.val < m.val
     · simp only [h, ↓reduceDIte]
     · simp only [h, ↓reduceDIte]
-      congr 1; apply Fin.ext; dsimp; omega
+      congr 1; apply Fin.ext; dsimp only; omega
   right_inv := fun ⟨a, b⟩ ↦ by
     apply Prod.ext
     · ext i
@@ -78,7 +78,7 @@ private def finSplitOfLe {k : ℕ} (m : Fin (k + 1)) :
     · ext j
       have hj : ¬(m.val + j.val < m.val) := by omega
       simp only [hj, ↓reduceDIte]
-      congr 1; apply Fin.ext; dsimp; omega
+      congr 1; apply Fin.ext; dsimp only; omega
   continuous_toFun :=
     (continuous_pi fun _ ↦ continuous_apply _).prodMk (continuous_pi fun _ ↦ continuous_apply _)
   continuous_invFun := continuous_pi fun i ↦ by
@@ -369,7 +369,7 @@ theorem prod_cwComplex_of_locallyCompact_left {X : Type u} {Y : Type v}
         let r : ℕ := m' + (k - m.val)
         have hrk : r < k := by omega
         let a : Fin (r + 1) := ⟨m', by omega⟩
-        have ha : a.val < m.val ∧ r - a.val = k - m.val := ⟨hm'lt, by dsimp [a, r]; omega⟩
+        have ha : a.val < m.val ∧ r - a.val = k - m.val := ⟨hm'lt, by dsimp only [r, a]; omega⟩
         let c' : cellProd r := ⟨a, i', cast (by rw [ha.2]) j⟩
         have hc'mem : c' ∈ Iprod r := by
           refine Finset.mem_biUnion.mpr ⟨a, Finset.mem_univ a, Finset.mem_union_left _ ?_⟩
@@ -386,7 +386,7 @@ theorem prod_cwComplex_of_locallyCompact_left {X : Type u} {Y : Type v}
         let r : ℕ := m.val + n'
         have hrk : r < k := by omega
         let a : Fin (r + 1) := ⟨m.val, by omega⟩
-        have hsub : n' = r - a.val := by dsimp [a, r]; omega
+        have hsub : n' = r - a.val := by dsimp only [r, a]; omega
         have hb : a.val = m.val ∧ r - a.val < k - m.val := ⟨rfl, by omega⟩
         let j'' : cwY.cell (r - a.val) := cast (congrArg cwY.cell hsub) j'
         let c' : cellProd r := ⟨a, cast (by rw [hb.1]) i, j''⟩
@@ -406,7 +406,7 @@ theorem prod_cwComplex_of_locallyCompact_left {X : Type u} {Y : Type v}
     (closed' := fun A _ hA ↦ cw_prod_isClosed A fun m i n j ↦ by
       let k := m + n
       let a : Fin (k + 1) := ⟨m, by omega⟩
-      have hsub : n = k - a.val := by dsimp [a, k]; omega
+      have hsub : n = k - a.val := by dsimp only [k, a]; omega
       let c : cellProd k := ⟨a, i, cast (by rw [hsub]) j⟩
       have hc := hA k c
       rw [hclosed_eq] at hc
@@ -425,7 +425,7 @@ theorem prod_cwComplex_of_locallyCompact_left {X : Type u} {Y : Type v}
       obtain ⟨n, j, hyj⟩ := hy
       let k := m + n
       let a : Fin (k + 1) := ⟨m, by omega⟩
-      have hsub : n = k - a.val := by dsimp [a, k]; omega
+      have hsub : n = k - a.val := by dsimp only [k, a]; omega
       refine ⟨k, ⟨a, i, cast (by rw [hsub]) j⟩, ?_⟩
       rw [hclosed_eq]
       refine ⟨hxi, ?_⟩
@@ -1430,14 +1430,14 @@ private theorem continuousOn_radU (n : ℕ) :
     (hA2 p hp2).congr
       (fun q hq ↦ by
         by_cases hq1 : ‖q.2‖ ≤ 1 - (q.1 : ℝ)
-        · rw [show radU n q = A1 q by simp [radU, hq.1, hq1, A1]]
+        · rw [show radU n q = A1 q by simp only [radU, hq.1, ↓reduceIte, hq1, mul_inv_rev, A1]]
           exact hagree q ⟨⟨hq.1, hq1⟩, hq⟩
-        · simp [radU, hq.1, hq1, A2])
+        · simp only [radU, hq.1, ↓reduceIte, hq1, A2])
       (by
         by_cases hp1 : ‖p.2‖ ≤ 1 - (p.1 : ℝ)
-        · rw [show radU n p = A1 p by simp [radU, hp2.1, hp1, A1]]
+        · rw [show radU n p = A1 p by simp only [radU, hp2.1, ↓reduceIte, hp1, mul_inv_rev, A1]]
           exact hagree p ⟨⟨hp2.1, hp1⟩, hp2⟩
-        · simp [radU, hp2.1, hp1, A2])
+        · simp only [radU, hp2.1, ↓reduceIte, hp1, A2])
   rcases hp with hp1 | hp2
   · by_cases hp2 : p ∈ P2
     · exact (h1_at hp1).union (h2_at hp2)

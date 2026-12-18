@@ -95,7 +95,7 @@ def instTop (X : Type) [TopologicalSpace X] : TopologicalSpace (ClosedExtension 
     rcases hU with rfl | ⟨hUb, hUo⟩
     · simpa only [subset_univ, inf_of_le_right] using hV
     · rcases hV with rfl | ⟨hVb, hVo⟩
-      · simpa using Or.inr ⟨hUb, hUo⟩
+      · simpa only [subset_univ, inf_of_le_left] using Or.inr ⟨hUb, hUo⟩
       · exact Or.inr ⟨fun h ↦ hUb h.1, hUo.inter hVo⟩
   isOpen_sUnion S hS := by
     by_cases hmem : (bot : ClosedExtension X) ∈ ⋃₀ S
@@ -184,7 +184,7 @@ private lemma not_t1Space_ce [Nonempty X] : ¬T1Space (ClosedExtension X) := by
   rcases hopen with hEq | ⟨hnot, _⟩
   · have : (coe x : ClosedExtension X) ∈ ({coe x} : Set (ClosedExtension X))ᶜ := hEq ▸ trivial
     exact this rfl
-  · exact hnot (by simp)
+  · exact hnot (by simp only [mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true])
 
 private lemma specLE_ce_iff {a b : ClosedExtension X} :
     SpecLE a b ↔ a = bot ∨ ∃ x y, a = coe x ∧ b = coe y ∧ SpecLE x y := by
@@ -359,7 +359,7 @@ private lemma baireSpace_ce_iff [Nonempty X] :
     have hdense : ∀ n, Dense ((coe : X → ClosedExtension X) ⁻¹' f n) :=
       fun n ↦ dense_ce_iff.mp (hf_dense n)
     have hinter := hB.baire_property _ hopen hdense
-    exact dense_ce_iff.mpr (by simpa [preimage_iInter] using hinter)
+    exact dense_ce_iff.mpr (by simpa only [preimage_iInter] using hinter)
 
 private lemma tdSpace_ce_iff : TDSpace (ClosedExtension X) ↔ TDSpace X := by
   constructor
@@ -1104,7 +1104,7 @@ private lemma dSpace_sum_iff [T0Space X] [T0Space Y] : DSpace (X ⊕ Y) ↔ DSpa
         intro U hUo hsU
         obtain ⟨z, hzU, hzD'⟩ := hsCl (Sum.inl '' U) (isOpenMap_inl _ hUo) ⟨s₀, hsU, rfl⟩
         obtain ⟨d, hdU, rfl⟩ := hzU
-        exact ⟨d, hdU, by simpa [D'] using hzD'⟩
+        exact ⟨d, hdU, by simpa only [mem_image, Sum.inl.injEq, exists_eq_right, D'] using hzD'⟩
     · let D' : Set (X ⊕ Y) := Sum.inr '' D
       have hD'dir : DirectedOn SpecLE D' := by
         rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
@@ -1128,7 +1128,7 @@ private lemma dSpace_sum_iff [T0Space X] [T0Space Y] : DSpace (X ⊕ Y) ↔ DSpa
         intro U hUo hsU
         obtain ⟨z, hzU, hzD'⟩ := hsCl (Sum.inr '' U) (isOpenMap_inr _ hUo) ⟨s₀, hsU, rfl⟩
         obtain ⟨d, hdU, rfl⟩ := hzU
-        exact ⟨d, hdU, by simpa [D'] using hzD'⟩
+        exact ⟨d, hdU, by simpa only [mem_image, Sum.inr.injEq, exists_eq_right, D'] using hzD'⟩
   · rintro ⟨hX, hY⟩
     refine ⟨inferInstance, fun D ⟨z₀, hz₀⟩ hDdir ↦ ?_⟩
     cases z₀ with
@@ -1208,20 +1208,20 @@ private lemma coherentSpace_sum_iff :
     refine ⟨⟨fun K₁ K₂ hc1 hs1 hc2 hs2 ↦ ?_⟩, ⟨fun K₁ K₂ hc1 hs1 hc2 hs2 ↦ ?_⟩⟩
     · have hinter := hC.isCompact_inter (Sum.inl '' K₁) (Sum.inl '' K₂)
         (hc1.image continuous_inl)
-        (isSaturated_sum_iff.mpr ⟨by simpa [preimage_image_eq _ Sum.inl_injective] using hs1,
-          by simpa using isOpen_empty.isSaturated⟩)
+        (isSaturated_sum_iff.mpr ⟨by simpa only [preimage_image_eq _ Sum.inl_injective] using hs1,
+          by simpa only [preimage_inr_image_inl] using isOpen_empty.isSaturated⟩)
         (hc2.image continuous_inl)
-        (isSaturated_sum_iff.mpr ⟨by simpa [preimage_image_eq _ Sum.inl_injective] using hs2,
-          by simpa using isOpen_empty.isSaturated⟩)
+        (isSaturated_sum_iff.mpr ⟨by simpa only [preimage_image_eq _ Sum.inl_injective] using hs2,
+          by simpa only [preimage_inr_image_inl] using isOpen_empty.isSaturated⟩)
       have h1 := (isCompact_sum_iff.mp hinter).1
       simpa only [preimage_inter, preimage_image_eq _ Sum.inl_injective] using h1
     · have hinter := hC.isCompact_inter (Sum.inr '' K₁) (Sum.inr '' K₂)
         (hc1.image continuous_inr)
         (isSaturated_sum_iff.mpr ⟨by simpa using isOpen_empty.isSaturated,
-          by simpa [preimage_image_eq _ Sum.inr_injective] using hs1⟩)
+          by simpa only [preimage_image_eq _ Sum.inr_injective] using hs1⟩)
         (hc2.image continuous_inr)
         (isSaturated_sum_iff.mpr ⟨by simpa using isOpen_empty.isSaturated,
-          by simpa [preimage_image_eq _ Sum.inr_injective] using hs2⟩)
+          by simpa only [preimage_image_eq _ Sum.inr_injective] using hs2⟩)
       have h2 := (isCompact_sum_iff.mp hinter).2
       simpa only [preimage_inter, preimage_image_eq _ Sum.inr_injective] using h2
   · rintro ⟨hX, hY⟩
@@ -1246,7 +1246,7 @@ private lemma wellFiltered_sum_iff :
         rintro _ ⟨K, hK, rfl⟩
         exact ⟨(hKcs K hK).1.image continuous_inl,
           isSaturated_sum_iff.mpr ⟨by simpa [preimage_image_eq _ Sum.inl_injective] using
-            (hKcs K hK).2, by simpa using isOpen_empty.isSaturated⟩⟩
+            (hKcs K hK).2, by simpa only [preimage_inr_image_inl] using isOpen_empty.isSaturated⟩⟩
       have hsub' : ⋂₀ 𝒦' ⊆ Sum.inl '' U := by
         intro z hz
         obtain ⟨K₀, hK₀⟩ := hKne
@@ -1264,7 +1264,7 @@ private lemma wellFiltered_sum_iff :
         rintro _ ⟨K, hK, rfl⟩
         exact ⟨(hKcs K hK).1.image continuous_inr,
           isSaturated_sum_iff.mpr ⟨by simpa using isOpen_empty.isSaturated,
-            by simpa [preimage_image_eq _ Sum.inr_injective] using (hKcs K hK).2⟩⟩
+            by simpa only [preimage_image_eq _ Sum.inr_injective] using (hKcs K hK).2⟩⟩
       have hsub' : ⋂₀ 𝒦' ⊆ Sum.inr '' U := by
         intro z hz
         obtain ⟨K₀, hK₀⟩ := hKne
@@ -1364,7 +1364,7 @@ private lemma soberSpace_sum_iff [T0Space X] [T0Space Y] :
             (isOpenMap_inl _ hUo) (isOpenMap_inl _ hVo)
             ⟨Sum.inl a, haF, a, haU, rfl⟩ ⟨Sum.inl b, hbF, b, hbV, rfl⟩
           obtain ⟨c, hcU, rfl⟩ := hzU
-          exact ⟨c, hzF, hcU, by simpa using hzV⟩
+          exact ⟨c, hzF, hcU, by simpa only [mem_image, Sum.inl.injEq, exists_eq_right] using hzV⟩
         obtain ⟨x, hx⟩ := hX.sober hF0irr hF0cl
         have hx' : closure ({x} : Set X) = Sum.inl ⁻¹' F := hx
         refine ⟨Sum.inl x, ?_⟩
@@ -1397,7 +1397,7 @@ private lemma soberSpace_sum_iff [T0Space X] [T0Space Y] :
             (isOpenMap_inr _ hUo) (isOpenMap_inr _ hVo)
             ⟨Sum.inr a, haF, a, haU, rfl⟩ ⟨Sum.inr b, hbF, b, hbV, rfl⟩
           obtain ⟨c, hcU, rfl⟩ := hzU
-          exact ⟨c, hzF, hcU, by simpa using hzV⟩
+          exact ⟨c, hzF, hcU, by simpa only [mem_image, Sum.inr.injEq, exists_eq_right] using hzV⟩
         obtain ⟨y, hy⟩ := hY.sober hF0irr hF0cl
         have hy' : closure ({y} : Set Y) = Sum.inr ⁻¹' F := hy
         refine ⟨Sum.inr y, ?_⟩
@@ -1855,13 +1855,13 @@ def ray (n : ℕ) : Set NatScott := {k | n ≤ k.val}
 @[instance_reducible]
 def instTop : TopologicalSpace NatScott where
   IsOpen U := U = ∅ ∨ ∃ n : ℕ, U = ray n
-  isOpen_univ := Or.inr ⟨0, by ext k; simp [ray]⟩
+  isOpen_univ := Or.inr ⟨0, by ext k; simp only [mem_univ, ray, zero_le, ofPred_true]⟩
   isOpen_inter U V hU hV := by
     rcases hU with rfl | ⟨m, rfl⟩
     · exact Or.inl (empty_inter V)
     · rcases hV with rfl | ⟨n, rfl⟩
       · exact Or.inl (inter_empty _)
-      · exact Or.inr ⟨max m n, by ext k; simp [ray]⟩
+      · exact Or.inr ⟨max m n, by ext k; simp only [ray, mem_inter_iff, mem_ofPred_eq, sup_le_iff]⟩
   isOpen_sUnion S hS := by
     classical
     by_cases hne : (⋃₀ S).Nonempty

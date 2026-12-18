@@ -351,7 +351,7 @@ private theorem exists_vectors (n : ℕ) (hn : 0 < n) :
   let b : I ≃ Batch n := Classical.choice (Cardinal.eq.mp hi)
   have small (i : I) : #(Iic i) < #F := by
     have hio : #(Iio i) < #F := by simpa [I] using mk_Iio_lt i (by simp [I])
-    rw [show Iic i = insert i (Iio i) by ext; simp [le_iff_eq_or_lt]]
+    rw [show Iic i = insert i (Iio i) by ext; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio]]
     exact mk_insert_le.trans_lt (add_lt_of_lt hκ.le hio (one_lt_aleph0.trans hκ))
   obtain ⟨u, hu⟩ := successive_units small b
   let r (i : I) : F := (u i : Z₂)
@@ -534,7 +534,7 @@ private theorem total_power (f : (ℝ → F) →ₗ[F] F) (V : AddSubgroup (Vec 
   have hi : IsEmbedding ι := IsEmbedding.piMap (fun _ : J ↦ IsEmbedding.subtypeVal)
   apply total_of_dense ι hi
   intro N hc x hx
-  obtain ⟨e⟩ := (show #J ≤ #(Fin n) by simpa using hJ)
+  obtain ⟨e⟩ := (show #J ≤ #(Fin n) by simpa only [mk_fintype, Fintype.card_fin] using hJ)
   let v (j : J) := ev f (x j)
   let b : Batch n := Function.extend e v 0
   obtain ⟨u, hu⟩ := hv b
@@ -672,7 +672,7 @@ private theorem examples (n : ℕ) (hn : 0 < n) :
   have h1 : #Unit ≤ (n : Cardinal) := by
     simpa using (show (1 : Cardinal.{0}) ≤ n by exact_mod_cast hn)
   refine ⟨H, inferInstance, inferInstance, total_single (hth Unit h1), hp, hp', ?_,
-    hth _ (by simp), hnt, critical_eq hth hnt, ?_⟩
+    hth _ (by simp only [mk_fintype, Fintype.card_fin, Std.le_refl]), hnt, critical_eq hth hnt, ?_⟩
   · have hi : Injective (fun x : ℝ ↦ ((x, 0) : Idx n)) :=
       fun _ _ he ↦ congrArg Prod.fst he
     exact (mk_real.symm.le.trans (mk_le_of_injective hi)).trans hw

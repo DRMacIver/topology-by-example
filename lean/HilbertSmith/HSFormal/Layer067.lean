@@ -792,7 +792,7 @@ lemma sumHom_eq_of_isZero {X Y : B.czBdd} (f : X ⟶ Y) (S T : Finset ℤ)
 
 lemma isZero_ofBase_obj (X : B) {v : ℤ} (h : v ∉ ({0} : Finset ℤ)) :
     IsZero (((ofBase B).F.obj X).obj.obj v) :=
-  isZero_obj0 X (by simpa using h)
+  isZero_obj0 X (by simpa only [ne_eq, Finset.mem_singleton] using h)
 
 lemma sumHom_ofBase {X Y : B} (f : X ⟶ Y) :
     sumHom ((ofBase B).F.map f) =

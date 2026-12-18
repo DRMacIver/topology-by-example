@@ -213,7 +213,7 @@ private def good (N : AddSubgroup X) : AddSubgroup ℤ :=
       rintro _ ⟨x, rfl⟩
       refine ⟨0, rfl, _, ⟨0, mem_of_mem_nhds hU, 0, N.zero_mem, rfl⟩, ?_⟩
       change 0 + (0 + 0) = (0 : ℤ) • x
-      simp⟩
+      simp only [add_zero, zero_smul]⟩
     (by
       intro k hk l hl U hU
       obtain ⟨V, hV, hv⟩ := small hU
@@ -337,7 +337,7 @@ private lemma saturated {H : AddSubgroup X} (hs : ∃ U ∈ 𝓝 (0 : X), separa
     rw [← he]
     abel
   · rintro _ ⟨u, hu', a, ha, rfl⟩ z hz
-    exact ⟨u, hu', _, H.sub_mem ha hz, by dsimp; abel⟩
+    exact ⟨u, hu', _, H.sub_mem ha hz, by dsimp only; abel⟩
 
 private lemma family [T2Space X] :
     ∃ H : ℕ → AddSubgroup X, Antitone H ∧ (∀ j, IsClosed (H j : Set X)) ∧
@@ -402,7 +402,7 @@ private lemma converges (H : ℕ → AddSubgroup X) (hc : ∀ j, IsClosed (H j :
     have he : ∀ᶠ x in (p : Filter X), ∃ a : F, x - a.val ∈ V := by
       filter_upwards [show (H j : Set X) ∈ (p : Filter X) from hp j] with x hx
       obtain ⟨a, ha, v, hvm, rfl⟩ := hh hx
-      exact ⟨⟨a, ha⟩, by simpa using hvm⟩
+      exact ⟨⟨a, ha⟩, by simpa only [add_sub_cancel_left] using hvm⟩
     obtain ⟨a, ha⟩ := Ultrafilter.eventually_exists_iff.mp he
     apply mem_of_superset (ha.prod_mk ha)
     rintro ⟨x, y⟩ ⟨hx, hy⟩
@@ -548,11 +548,11 @@ theorem advance {δ : Ω} (hEq : Step e L A B Eq δ) (hGt : Step e L A B (· > �
     rw [hr₂, oscList_append_of_last_le r₂ (x := x₁) (by simp [hx₁]) (hL₁eq i x₁ hx₁L).le
         (hgt₂ y₂ hy₂L i),
       oscList_eq_zero_of_lt (l := y₂ :: r₂) (fun x hx ↦ hgt₂ x
-        (by rw [← hr₂] at hx; simpa using hx) i),
+        (by rw [← hr₂] at hx; simpa only [Finset.mem_sort] using hx) i),
       oscList_append_of_last_gt _ (fun x hx ↦ ?_),
       oscList_eq_zero_of_le (l := L₁.sort (· ≤ ·)) (fun x hx ↦ (hL₁eq i x (by simpa using hx)).le),
       oscList_congr (s := e (a i)) (t := e (b j)) (fun x hx ↦ (hagA i).of_mem (by simpa using hx))
-        (fun x hx ↦ hagB.of_mem (by simpa using hx))]
+        (fun x hx ↦ hagB.of_mem (by simpa only [Finset.mem_sort] using hx))]
     obtain ⟨hxL, hxmax⟩ := getLast?_sort hx
     obtain ⟨x', hx'L, hx'max, hx'gt⟩ := hmax j i
     have hxx' : x = x' := le_antisymm (hx'max x hxL) (hxmax x' hx'L)
@@ -1425,7 +1425,7 @@ theorem isClosed_setOf_tendsto_zero :
 /-- The subgroup `S` of bounded sequences `f` with `f k = coef u k • f 0` and `f k → 0`. -/
 def seqSubgroup (u : ℕ → ℤ) : AddSubgroup (ℕ →ᵇ UnitAddCircle) where
   carrier := {f | (∀ k, f k = coef u k • f 0) ∧ Tendsto (⇑f) atTop (𝓝 0)}
-  zero_mem' := ⟨fun k => by simp, tendsto_const_nhds⟩
+  zero_mem' := ⟨fun k => by simp only [zero_apply, smul_zero], tendsto_const_nhds⟩
   add_mem' := fun {f g} hf hg => by
     refine ⟨fun k => ?_, ?_⟩
     · rw [FunLike.coe_add, Pi.add_apply, Pi.add_apply, hf.1 k, hg.1 k, smul_add]
@@ -1495,7 +1495,7 @@ theorem exists_small_ne_zero {u : ℕ → ℤ}
       ⋃ m : ℕ, {f | f ∈ seqSubgroup u ∧ ∀ k, m ≤ k → ‖f k‖ < ρ / 3} := by
     intro f hf
     obtain ⟨m, hm⟩ := Metric.tendsto_atTop.1 (mem_seqSubgroup.1 hf).2 (ρ / 3) (by positivity)
-    exact mem_iUnion.2 ⟨m, hf, fun k hk => by simpa using hm k hk⟩
+    exact mem_iUnion.2 ⟨m, hf, fun k hk => by simpa only [dist_zero_right] using hm k hk⟩
   refine (countable_iUnion fun m => ?_).mono hcov
   let φ : (ℕ →ᵇ UnitAddCircle) → (Fin m → UnitAddCircle) := fun f i => f i
   refine Set.PairwiseDisjoint.countable_of_isOpen (s := fun f => Metric.ball (φ f) (ρ / 3)) ?_
@@ -1733,7 +1733,7 @@ theorem exists_useq_mul_code (x : ℕ → Bool) (k : ℕ) :
         one_pow, mul_one]
       push_cast
       ring
-    · exact ⟨0, by simp⟩
+    · exact ⟨0, by simp only [mul_zero, CharP.cast_eq_zero]⟩
   choose! Nf hNf using hhead
   refine ⟨∑ m ∈ Finset.range k, Nf m, ?_⟩
   have hsplit := (summable_coef x).sum_add_tsum_nat_add (k + 1)
@@ -1981,7 +1981,7 @@ theorem apply_neg_eq_apply_pos {R : Type*} [TopologicalSpace R] [T1Space R]
     induction n using Int.induction_on with
     | zero => rfl
     | succ i ih => exact (step i).symm.trans ih
-    | pred i ih => exact (step (-(i : ℤ) - 1)).trans (by simpa using ih)
+    | pred i ih => exact (step (-(i : ℤ) - 1)).trans (by simpa only [sub_add_cancel] using ih)
   choose q hq using fun n ↦ (hyT n).exists
   have hval (n : ℤ) : g (d.chart n (q n)) = y 0 := (hq n).trans (hall n)
   have hclosed : IsClosed (g ⁻¹' {y 0}) := isClosed_singleton.preimage hg

@@ -295,7 +295,7 @@ theorem corkscrewDispersionTreeUnit_cardinality :
       right_inv := fun l ↦ by
         induction l with
         | nil => rfl
-        | cons p t ih => simp [nodeToList, nodeOfList, ih] }
+        | cons p t ih => simp only [nodeOfList, nodeToList, Prod.mk.eta, ih] }
   let e : CorkscrewDispersionTreeUnit ≃ Option (CorkscrewDispersionTree.Node PUnit) :=
     { toFun := fun x ↦ match x with | .apex => none | .node w => some w
       invFun := fun x ↦ match x with | none => .apex | some w => .node w
@@ -528,10 +528,10 @@ theorem overlappingInterval_coherentSpace : CoherentSpace OverlappingInterval wh
     have hxM : OverlappingInterval.toReal x ≤ OverlappingInterval.toReal M := by
       dsimp only [M]; split_ifs <;> [exact hx.1.2; exact hx.2.2]
     rcases le_total (OverlappingInterval.toReal x) 0 with hx0 | h0x
-    · exact mem_iUnion₂.mpr ⟨i, by simp,
+    · exact mem_iUnion₂.mpr ⟨i, by simp only [Finset.mem_insert, Finset.mem_singleton, true_or],
         specLE_iff_forall_isOpen.mp (overlappingInterval_specLE_of_between_zero_left hmx hx0)
           (U i) (hUo i) hmi⟩
-    · exact mem_iUnion₂.mpr ⟨j, by simp,
+    · exact mem_iUnion₂.mpr ⟨j, by simp only [Finset.mem_insert, Finset.mem_singleton, or_true],
         specLE_iff_forall_isOpen.mp (overlappingInterval_specLE_of_between_zero_right h0x hxM)
           (U j) (hUo j) hMj⟩
 
@@ -548,7 +548,7 @@ private theorem interlockingInterval_isOpen_basic {n : ℕ} (hn : 2 ≤ n) :
       have h1 : InterlockingInterval.toReal y < 1 :=
         lt_of_lt_of_le hy (by
           rw [inv_le_one_iff₀]; right; exact_mod_cast (by omega : 1 ≤ n))
-      exact ⟨Or.inl (by simpa using h1), Or.inl hy⟩
+      exact ⟨Or.inl (by simpa only [Nat.cast_one, inv_one] using h1), Or.inl hy⟩
     · rintro ⟨h1, hn'⟩
       rcases hn' with h | ⟨hgt, _⟩
       · exact h
@@ -574,7 +574,7 @@ private theorem interlockingInterval_isCompact_S {n : ℕ} (hn : 0 < n) :
   have hxS : x ∈ InterlockingInterval.S n := Or.inr hx
   refine isCompact_of_finite_subcover fun {ι} U hUo hcov ↦ ?_
   obtain ⟨i, hxi⟩ := mem_iUnion.mp (hcov hxS)
-  refine ⟨{i}, fun y hy ↦ mem_iUnion₂.mpr ⟨i, by simp, ?_⟩⟩
+  refine ⟨{i}, fun y hy ↦ mem_iUnion₂.mpr ⟨i, by simp only [Finset.mem_singleton], ?_⟩⟩
   have hmem : U i ∈ 𝓝 x := (hUo i).mem_nhds hxi
   rw [InterlockingInterval.nhds_eq_principal_S hn hx.1 hx.2, mem_principal] at hmem
   exact hmem hy
@@ -588,7 +588,7 @@ private theorem interlockingInterval_isCompact_basic {n : ℕ} (hn : 2 ≤ n) :
   have hr_lt1 : r < 1 := by
     rw [inv_lt_one_iff₀]; right; linarith
   let x : InterlockingInterval := InterlockingInterval.mk r 0 (by simpa using hr_pos)
-    (by simpa using hr_lt1)
+    (by simpa only [CharP.cast_eq_zero, zero_add] using hr_lt1)
   have hx_mem : x ∈ interlockingBasic n := by
     change r < (n : ℝ)⁻¹
     exact inv_strictAnti₀ hn_pos (by linarith)
@@ -620,7 +620,7 @@ private theorem interlockingInterval_isCompact_basic {n : ℕ} (hn : 2 ≤ n) :
       exact ⟨V, hV, ih V hV hxV⟩
   refine isCompact_of_finite_subcover fun {ι} U hUo hcov ↦ ?_
   obtain ⟨i, hxi⟩ := mem_iUnion.mp (hcov hx_mem)
-  refine ⟨{i}, fun y hy ↦ mem_iUnion₂.mpr ⟨i, by simp, ?_⟩⟩
+  refine ⟨{i}, fun y hy ↦ mem_iUnion₂.mpr ⟨i, by simp only [Finset.mem_singleton], ?_⟩⟩
   exact specLE_iff_forall_isOpen.mp (hspec y hy) (U i) (hUo i) hxi
 
 private theorem interlockingInterval_exists_nhd_basic (x : InterlockingInterval) :
@@ -640,7 +640,7 @@ private theorem interlockingInterval_exists_nhd_basic (x : InterlockingInterval)
       lt_of_le_of_ne (not_lt.mp hx1) (by simpa using InterlockingInterval.toReal_ne_intCast x 1)
     by_cases hx2 : (2 : ℝ)⁻¹ ≤ InterlockingInterval.toReal x
     · refine ⟨InterlockingInterval.S 1, InterlockingInterval.isOpen_S (by omega),
-        Or.inl (by simpa using hx_lt1), ?_, Or.inl ⟨1, le_rfl, rfl⟩⟩
+        Or.inl (by simpa only [Nat.cast_one, inv_one] using hx_lt1), ?_, Or.inl ⟨1, le_rfl, rfl⟩⟩
       intro y hy
       rw [specLE_iff_forall_isOpen]
       intro U hU hxU
@@ -1024,7 +1024,7 @@ theorem modifiedTelophase_not_locallyCompactSpace : ¬LocallyCompactSpace Modifi
   have hm_notK : ModifiedTelophase.emb (m : ℝ≥0) ∉ K := fun hmK ↦ by
     have hS := hKsub hmK
     rw [ModifiedTelophase.emb_mem_S_iff] at hS
-    exact hS m (by simp [m]) rfl
+    exact hS m (by simp only [Nat.mul_mod_right, Bool.toNat_false, m]) rfl
   let V : ℕ → Set ModifiedTelophase := fun n ↦
     {q | ModifiedTelophase.coord q < ((m : ℝ≥0) - ((n + 1 : ℕ) : ℝ≥0)⁻¹ : ℝ≥0)} ∪
     {q | (((m : ℝ≥0) + ((n + 1 : ℕ) : ℝ≥0)⁻¹ : ℝ≥0) : ℝ≥0∞) < ModifiedTelophase.coord q}
@@ -1799,8 +1799,8 @@ private theorem bingHSeq_tendsto : Tendsto bingHSeq atTop (𝓝 (BingExampleH.po
   rw [(BingExampleH.nhds_point 0).tendsto_right_iff]
   rintro ⟨r, n⟩ _
   refine eventually_atTop.mpr ⟨n, fun k hk ↦ Or.inr ⟨fun q ↦ ?_, fun q _ ↦ ?_⟩⟩
-  · dsimp [bingHSeq]; omega
-  · dsimp [bingHSeq]; omega
+  · dsimp only [bingHSeq]; omega
+  · dsimp only [bingHSeq]; omega
 
 /-- Bing's example H is not sequentially discrete: shifting values upward by even integers yields
 a nontrivial sequence converging to `point 0`. -/
@@ -1840,7 +1840,7 @@ theorem bingExampleH_not_countablyTightSpace : ¬CountablyTightSpace BingExample
     let x : BingExampleH.Space :=
       ⟨fun q ↦ 2 * (n + 2) + if q ∈ r ∧ (0 : ℝ) ∈ q then 1 else 0⟩
     have hx_spike : x ∈ BingExampleH.spike (BingExampleH.point 0) r n := by
-      refine Or.inr ⟨fun q ↦ by dsimp [x]; omega, fun q hqr ↦ ?_⟩
+      refine Or.inr ⟨fun q ↦ by dsimp only [x]; omega, fun q hqr ↦ ?_⟩
       dsimp only [x, BingExampleH.point]
       by_cases h0 : (0 : ℝ) ∈ q <;> simp [hqr, h0]
     have hxA : x ∈ A := by
@@ -1884,7 +1884,7 @@ theorem bingExampleH_not_countablyTightSpace : ¬CountablyTightSpace BingExample
       change (BingExampleH.point 0).value q % 2 = 1
       classical
       have hq' : (0 : ℝ) ∈ q := hq
-      simp [BingExampleH.point, hq'])
+      simp only [BingExampleH.point, hq', ↓reduceIte, Nat.mod_succ])
   · have hq1 : x.value q₀ % 2 = 1 := by
       have h := hmod q₀ (Finset.mem_singleton_self q₀)
       classical
@@ -2519,7 +2519,7 @@ private theorem lambdaTent_eq_one_of_mem {A : Set ℕ} {n : ℕ} (hn : n ∈ A) 
     rw [Int.floor_eq_iff]
     exact ⟨by push_cast; linarith, by push_cast; linarith⟩
   have hcond : ⌊(n : ℝ) + t⌋ ≥ 0 ∧ Int.toNat ⌊(n : ℝ) + t⌋ ∈ A := by
-    rw [hfl]; exact ⟨Int.natCast_nonneg n, by simpa using hn⟩
+    rw [hfl]; exact ⟨Int.natCast_nonneg n, by simpa only [Int.toNat_natCast] using hn⟩
   change lambdaTentVal A ((n : ℝ) + t) = 1
   unfold lambdaTentVal
   rw [ite_eq_left hcond, hfl]
@@ -2538,7 +2538,7 @@ private theorem lambdaTent_eq_zero_of_notMem {A : Set ℕ} {n : ℕ} (hn : n ∉
     rw [Int.floor_eq_iff]
     exact ⟨by push_cast; linarith, by push_cast; linarith⟩
   have hnot : ¬(⌊(n : ℝ) + t⌋ ≥ 0 ∧ Int.toNat ⌊(n : ℝ) + t⌋ ∈ A) := by
-    rw [hfl]; intro h; exact hn (by simpa using h.2)
+    rw [hfl]; intro h; exact hn (by simpa only [Int.toNat_natCast] using h.2)
   change lambdaTentVal A ((n : ℝ) + t) = 0
   unfold lambdaTentVal
   exact ite_eq_right (fun h ↦ False.elim (hnot h))

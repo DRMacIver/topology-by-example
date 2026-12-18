@@ -154,7 +154,7 @@ private theorem arcJoined_escape {U : Set CompactComplement} {x y : U} (f : ℝ 
     · apply (continuous_ofReal.continuousAt.comp (hf.continuousAt.comp
         (continuousAt_inv₀ hs.ne'))).congr
       filter_upwards [Ioi_mem_nhds hs] with t ht
-      simp [g, (mem_Ioi.mp ht).not_ge]
+      simp only [Function.comp_apply, (mem_Ioi.mp ht).not_ge, ↓reduceIte, g]
   have hgU (s : unitInterval) : g s ∈ U := by
     by_cases hs : (s : ℝ) ≤ 0
     · simp [g, hs]
@@ -162,7 +162,7 @@ private theorem arcJoined_escape {U : Set CompactComplement} {x y : U} (f : ℝ 
   let p : Path x y :=
     { toFun := fun t ↦ ⟨g t, hgU t⟩
       continuous_toFun := (hg.comp continuous_subtypeVal).subtype_mk _
-      source' := Subtype.ext (by simp [g])
+      source' := Subtype.ext (by simp only [Icc.coe_zero, Std.le_refl, ↓reduceIte, g])
       target' := Subtype.ext (by simpa [g, not_le_of_gt (zero_lt_one : (0 : ℝ) < 1)] using hy) }
   refine fun _ ↦ ⟨p, fun a b hab ↦ Subtype.ext ?_⟩
   have he : g a = g b := congrArg Subtype.val hab
@@ -702,7 +702,7 @@ private theorem peak_missing {f : KnasterKuratowskiFan → KnasterKuratowskiFan}
     apply hp.2 r hr
     refine subset_closure ⟨⟨_, hy⟩, ⟨hr', hball ?_⟩, rfl⟩
     rw [Metric.mem_ball, Subtype.dist_eq, Prod.dist_eq]
-    exact max_lt (by simpa [x]) (by
+    exact max_lt (by simpa only [dist_self, x]) (by
       change dist y t < ε
       rw [Real.dist_eq, abs_of_pos (sub_pos.mpr hy₁)]
       exact hy₂)
@@ -805,7 +805,7 @@ theorem fixedPointProperty : FixedPointProperty KnasterKuratowskiFan := by
   let z : params := ⟨_, hy⟩
   refine no_bad hf h ⟨foot z, z, ⟨x.property.2.1.1.trans_lt hy₁, hball ?_⟩, rfl⟩
   rw [Metric.mem_ball, Subtype.dist_eq, Prod.dist_eq]
-  exact max_lt (by simpa [z]) (by
+  exact max_lt (by simpa only [dist_self, z]) (by
     change dist y x.val.2 < ε
     rw [Real.dist_eq, abs_of_pos (sub_pos.mpr hy₁)]
     exact hy₂)
@@ -860,7 +860,7 @@ private theorem inside (f : E →L[ℝ] ℝ) {w : E} (hw : 0 < f w) {r : ℝ} (h
     (mem_nhdsWithin_of_mem_nhds (ht (isOpen_ball.mem_nhds
       (show (0 : ℝ) • w ∈ ball (0 : E) r by simpa using hr)))) :
     Ioi (0 : ℝ) ∩ _ ∈ 𝓝[>] (0 : ℝ))
-  exact ⟨t • w, ht'', by simpa using mul_pos (show 0 < t from ht') hw⟩
+  exact ⟨t • w, ht'', by simpa only [map_smul, smul_eq_mul] using mul_pos (show 0 < t from ht') hw⟩
 
 private theorem chart_interior (f : E →L[ℝ] ℝ) {x : half f} (hx : 0 < f x.val) : At x E := by
   let U := {z : E | 0 < f z}
@@ -924,7 +924,7 @@ private theorem obstruction (f : E →L[ℝ] ℝ) {w : E} (hw : 0 < f w)
           exact add_pos_of_pos_of_nonneg (mul_pos h hu') (mul_nonneg hb hy.2.1)
         simp only [heq, map_zero, lt_self_iff_false] at hpos
   have : ContractibleSpace P := hP.contractibleSpace
-    ⟨u, hu, hu'.le, fun hz ↦ by simp [hz] at hu'⟩
+    ⟨u, hu, hu'.le, fun hz ↦ by simp only [hz, map_zero, lt_self_iff_false] at hu'⟩
   let g : P → half f := fun z ↦ ⟨z.val, z.property.2.1⟩
   have hg : Continuous g := continuous_subtypeVal.subtype_mk _
   have hgs (z : P) : g z ∈ e.source := hs _ z.property.1
@@ -959,7 +959,7 @@ private theorem obstruction (f : E →L[ℝ] ℝ) {w : E} (hw : 0 < f w)
       intro hz
       have heq : e.symm (j z) = origin f := Subtype.ext hz
       have hjc : j z = c := (e.right_inv (htgt z)).symm.trans (congrArg e heq)
-      exact ht.ne (by simpa [hjc] using hj z)⟩
+      exact ht.ne (by simpa only [hjc, dist_self] using hj z)⟩
   have hi : Continuous i := by
     have h' : Continuous j := continuous_const.add (continuous_const.smul continuous_subtypeVal)
     exact (continuous_subtypeVal.comp (e.continuousOn_symm.comp_continuous h' htgt)).subtype_mk _
@@ -1398,12 +1398,12 @@ private theorem word_closed (x : Gustin) (k : ℕ) (s : Word)
     subst u
     refine ⟨t, ht, ?_⟩
     rcases List.append_eq_append_iff.mp (hr.symm.trans hv) with ⟨a, ha, h'⟩ | ⟨a, ha, h'⟩
-    · exact ⟨a, ha, fun b hb ↦ h₁ b (by rw [h']; simp [hb])⟩
+    · exact ⟨a, ha, fun b hb ↦ h₁ b (by rw [h']; simp only [List.mem_append, hb, true_or])⟩
     · cases a with
       | nil => exact ⟨[], by simp [ha]⟩
       | cons b bs =>
         exact (Nat.not_succ_le_self _ ((h₂ b (by rw [h']; simp)).trans
-          (hm ht (by rw [ha]; simp)))).elim
+          (hm ht (by rw [ha]; simp only [List.mem_append, List.mem_cons, true_or, or_true])))).elim
 
 open Gustin in
 /-- The word points plus one satellite have a countable regular neighbourhood base. -/
@@ -1439,9 +1439,9 @@ theorem double_origin : LocallyMetrizableSpace DoubleOriginPlane := by
   · refine ⟨_, isOpen_lower.mem_nhds origin'_mem_lower,
       sheet_metric continuous_proj continuousOn_ptLower_lowerPlane ?_⟩
     rintro _ (rfl | ⟨z, rfl, hz⟩)
-    · exact ⟨.inl rfl, by simp [ptLower]⟩
+    · exact ⟨.inl rfl, by simp only [ptLower, proj_origin', ↓reduceIte]⟩
     · have hn : z ≠ 0 := fun he ↦ hz.ne (he ▸ rfl)
-      exact ⟨.inr hz, by simp [ptLower, hn]⟩
+      exact ⟨.inr hz, by simp only [ptLower, proj_pt, hn, ↓reduceIte]⟩
   by_cases h : z = 0
   · subst z
     refine ⟨_, isOpen_upper.mem_nhds (pt_mem_upper.mpr (.inl rfl)),
@@ -1831,7 +1831,7 @@ theorem arcJoined_of_specializing_endpoints {X : Type*} [TopologicalSpace X]
       continuous_toFun := continuous_update_of_specializes hg hgy
       source' := by simp only [ne_eq, zero_ne_one, not_false_eq_true, Function.update_of_ne,
           Function.update_self, g]
-      target' := by simp }
+      target' := by simp only [Function.update_self] }
   have hform (t : unitInterval) : p t = if t = 1 then y else if t = 0 then x else f t := by
     simp only [p, g, Path.coe_mk_mk, Function.update_apply]
   refine ⟨p, fun a b hab ↦ ?_⟩
@@ -1857,8 +1857,8 @@ theorem injectivelyPathConnectedSpace_open {U : Set InterlockingInterval} (hU : 
     dsimp only [r]
     constructor <;> nlinarith [mul_nonneg hd.le ht.1, mul_le_mul_of_nonneg_left ht.2 hd.le]
   have hd1 : d ≤ 1 := (min_le_left _ _).trans (min_le_left _ _)
-  let f (t : unitInterval) := mk (r t) 0 (by simpa using (hr t).1)
-    (by simpa using (hr t).2.trans_le hd1)
+  let f (t : unitInterval) := mk (r t) 0 (by simpa only [CharP.cast_eq_zero] using (hr t).1)
+    (by simpa only [CharP.cast_eq_zero, zero_add] using (hr t).2.trans_le hd1)
   have hfx (t) : f t ⤳ x.val := mem_nhdsKer_singleton.mp
     (hx _ ((hr t).2.trans_le ((min_le_right _ _).trans (min_le_left _ _))))
   have hfy (t) : f t ⤳ y.val := mem_nhdsKer_singleton.mp
@@ -2047,7 +2047,7 @@ private noncomputable def specializationStep {x z : X} (h : x ⤳ z) : Path x z 
     continuous_const continuous_const fun _ ↦ h
   source' := by simp only [mem_singleton_iff, zero_ne_one, not_false_eq_true,
       piecewise_eq_of_notMem]
-  target' := by simp
+  target' := by simp only [mem_singleton_iff, piecewise_eq_of_mem]
 
 /-- An ultraconnected space times a nontrivial arc-connected space is arc connected. -/
 theorem injectivelyPathConnectedSpace_ultraconnected_prod [UltraconnectedSpace X]
@@ -2450,7 +2450,7 @@ private theorem exists_embedded_arc_diff_spine [T1Space X]
     congr 1
     ext
     · rfl
-    · simp; norm_num
+    · simp only [Icc.coe_one, mul_one]; norm_num
 
 private theorem isEmbedding_symm {Y : Type*} [TopologicalSpace Y] {a b : Y}
     {γ : Path a b} (hγ : IsEmbedding γ) : IsEmbedding γ.symm := by

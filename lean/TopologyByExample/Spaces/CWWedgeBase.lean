@@ -78,11 +78,11 @@ private lemma coveringDimLe_one_petal {m : ℕ} (U : Fin m → Set (Bouquet ι))
   have hδ'le : δ' ≤ 1 / 4 := min_le_right _ _
   let a : ℝ := (3 / 4 : ℝ) * δ'
   let b : ℝ := (4 / 5 : ℝ) * δ'
-  have ha0 : 0 < a := by dsimp [a]; linarith
-  have hab : a < b := by dsimp [a, b]; linarith
-  have hb_lt : b < δ i := by dsimp [b]; linarith
-  have hba : b < 1 - b := by dsimp [b]; linarith
-  have h12a : 0 < 1 - 2 * a := by dsimp [a]; linarith
+  have ha0 : 0 < a := by dsimp only [a]; linarith
+  have hab : a < b := by dsimp only [a, b]; linarith
+  have hb_lt : b < δ i := by dsimp only [b]; linarith
+  have hba : b < 1 - b := by dsimp only [b]; linarith
+  have h12a : 0 < 1 - 2 * a := by dsimp only [a]; linarith
   let emb : I → Ioo (0 : ℝ) 1 := fun t ↦
     ⟨a + (1 - 2 * a) * t.val, by nlinarith [t.property.1], by nlinarith [t.property.2]⟩
   have hemb : Continuous emb :=
@@ -187,11 +187,11 @@ theorem coveringDimLe_one : CoveringDimLe (Bouquet ι) 1 := by
     · rw [isOpen_iff]
       intro i
       let a : ℝ := (3 / 4 : ℝ) * δ' i
-      have ha0 : 0 < a := by dsimp [a]; linarith [hδ'pos i]
-      have ha1 : a < 1 - a := by dsimp [a]; linarith [hδ'le i]
+      have ha0 : 0 < a := by dsimp only [a]; linarith [hδ'pos i]
+      have ha1 : a < 1 - a := by dsimp only [a]; linarith [hδ'le i]
       let g : I → Ioo (0 : ℝ) 1 := fun t ↦
         ⟨min (max t.val a) (1 - a),
-          lt_min (lt_of_lt_of_le ha0 (le_max_right _ _)) (by dsimp [a]; linarith [hδ'le i]),
+          lt_min (lt_of_lt_of_le ha0 (le_max_right _ _)) (by dsimp only [a]; linarith [hδ'le i]),
           lt_of_le_of_lt (min_le_right _ _) (by linarith)⟩
       have hg : Continuous g :=
         ((continuous_subtypeVal.max continuous_const).min continuous_const).subtype_mk _
@@ -441,11 +441,11 @@ private lemma continuousOn_bouquetCoord [DecidableEq ι] (i : ι) :
       · rintro ⟨⟨s, hs⟩, hW⟩
         by_cases ht : 0 < t.val ∧ t.val < 1
         · rw [petal_of_mem_Ioo j ht.1 ht.2] at hW
-          exact ⟨ht, by simpa [bouquetCoord] using hW⟩
+          exact ⟨ht, by simpa only [bouquetCoord, ↓reduceIte] using hW⟩
         · rw [petal_of_not_mem_Ioo j ht] at hs; exact nomatch hs
       · rintro ⟨⟨h0, h1⟩, hW⟩
         rw [petal_of_mem_Ioo j h0 h1]
-        exact ⟨⟨⟨t.val, h0, h1⟩, rfl⟩, by simpa [bouquetCoord] using hW⟩
+        exact ⟨⟨⟨t.val, h0, h1⟩, rfl⟩, by simpa only [bouquetCoord, ↓reduceIte] using hW⟩
     rw [heq]
     exact ((isOpen_Ioi.preimage continuous_subtypeVal).inter
       (isOpen_Iio.preimage continuous_subtypeVal)).inter
@@ -574,7 +574,7 @@ private theorem contractibleSpace_openMinusMidpoints :
         rcases p with ⟨s, ⟨x, _⟩⟩
         obtain ⟨⟨t, rfl⟩, htlt⟩ := hp.2
         have htlt' : t.val < 1 / 2 := by simpa [coord, bouquetCoord] using htlt
-        have hct : coord (pt i t) = t.val := by simp [coord, bouquetCoord]
+        have hct : coord (pt i t) = t.val := by simp only [bouquetCoord, ↓reduceIte, coord]
         dsimp only [scaleU]
         rw [ite_eq_left htlt', hct]
         have hmem : s.val * t.val ∈ Icc (0 : ℝ) 1 :=
@@ -603,7 +603,7 @@ private theorem contractibleSpace_openMinusMidpoints :
         rcases p with ⟨s, ⟨x, _⟩⟩
         obtain ⟨⟨t, rfl⟩, htgt⟩ := hp.2
         have htgt' : 1 / 2 < t.val := by simpa [coord, bouquetCoord] using htgt
-        have hct : coord (pt i t) = t.val := by simp [coord, bouquetCoord]
+        have hct : coord (pt i t) = t.val := by simp only [bouquetCoord, ↓reduceIte, coord]
         dsimp only [scaleU]
         rw [ite_eq_right (not_lt.mpr htgt'.le), hct]
         have hmem : 1 - s.val * (1 - t.val) ∈ Icc (0 : ℝ) 1 :=
@@ -631,7 +631,7 @@ private theorem contractibleSpace_openMinusMidpoints :
           · have h1 : (⟨1 - ((0 : I) : ℝ) * (1 - r.val),
                 by nlinarith [(0 : I).property.1, (0 : I).property.2, r.property.1, r.property.2],
                 by nlinarith [(0 : I).property.1, r.property.2]⟩ : I) = 1 :=
-              Subtype.ext (by simp)
+              Subtype.ext (by simp only [Icc.coe_zero, zero_mul, sub_zero, Icc.coe_one])
             rw [h1, petal_one]; rfl
       map_one_left := fun ⟨x, hx⟩ ↦ by
         apply Subtype.ext
@@ -650,7 +650,7 @@ private theorem contractibleSpace_openMinusMidpoints :
                 by nlinarith [(1 : I).property.1, (1 : I).property.2, r.property.1, r.property.2],
                 by nlinarith [(1 : I).property.1, r.property.2]⟩ : I) =
                 ⟨r.val, r.property.1.le, r.property.2.le⟩ :=
-              Subtype.ext (by simp)
+              Subtype.ext (by simp only [Icc.coe_one, one_mul, sub_sub_cancel])
             rw [h1, petal_of_mem_Ioo i r.property.1 r.property.2]; rfl
     }⟩
     right_inv := ⟨ContinuousMap.Homotopy.refl _⟩ }⟩⟩
@@ -760,7 +760,7 @@ private def openInterHomeomorph :
       dsimp only
       split_ifs with hlt
       · rfl
-      · apply congrArg (pt i); apply Subtype.ext; dsimp; ring
+      · apply congrArg (pt i); apply Subtype.ext; dsimp only; ring
   right_inv p := by
     rcases p with ⟨⟨i, b⟩, r⟩
     cases b
@@ -769,7 +769,7 @@ private def openInterHomeomorph :
     · dsimp only
       have hnot : ¬(r.val + 1 / 2 < 1 / 2) := by linarith [r.property.1]
       rw [dite_eq_right hnot]
-      congr 1; apply Subtype.ext; dsimp; ring
+      congr 1; apply Subtype.ext; dsimp only; ring
   continuous_toFun := by
     rw [continuous_def]
     intro W hWo
@@ -823,7 +823,7 @@ private def openInterHomeomorph :
               (Set.ext_iff.mp hUteq ⟨t.val - 1 / 2, by linarith, by linarith⟩).mp htU, ?_⟩
             have h0 : 0 < t.val := by linarith
             rw [petal_of_mem_Ioo i h0 h1]
-            apply congrArg (pt i); apply Subtype.ext; dsimp; ring
+            apply congrArg (pt i); apply Subtype.ext; dsimp only; ring
       rw [heq]
       exact (((isOpen_Ioi.preimage continuous_subtypeVal).inter
           (isOpen_Iio.preimage continuous_subtypeVal)).inter
@@ -859,7 +859,7 @@ private def openInterHomeomorph :
             rw [dite_eq_right hnot]
             have hseq : (⟨r.val - 1 / 2, by linarith [s.property.1],
                 by linarith [r.property.2]⟩ : Ioo (0 : ℝ) (1 / 2)) = s :=
-              Subtype.ext (by dsimp; linarith)
+              Subtype.ext (by dsimp only; linarith)
             rwa [hseq]
         · intro hmem
           change (if hlt' : r.val < 1 / 2 then _ else _) ∈ W at hmem
@@ -871,7 +871,7 @@ private def openInterHomeomorph :
             right
             refine ⟨i, ⟨r.val - 1 / 2, by linarith [lt_of_le_of_ne (not_lt.mp hlt) hrne.symm],
               by linarith [r.property.2]⟩, hmem, ?_⟩
-            apply congrArg (pt i); apply Subtype.ext; dsimp; ring
+            apply congrArg (pt i); apply Subtype.ext; dsimp only; ring
   continuous_invFun := by
     refine Continuous.subtype_mk (continuous_sigma fun ⟨i, b⟩ ↦ ?_) _
     cases b

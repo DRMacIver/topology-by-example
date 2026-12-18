@@ -37,10 +37,10 @@ def affineSimplexFun {m n : ℕ} (w : Fin (n + 1) → StdSimplex ℝ (Fin (m + 1
   weights := ∑ i : Fin (n + 1), t.weights i • (w i).weights
   nonneg := Finset.sum_nonneg fun i _ ↦ smul_nonneg (t.weights_nonneg i) (w i).nonneg
   total := by
-    rw [← Finsupp.sum_finsetSum_index (by simp) (by simp)]
+    rw [← Finsupp.sum_finsetSum_index (by simp only [implies_true]) (by simp only [implies_true])]
     have hterm : ∀ i : Fin (n + 1),
         (t.weights i • (w i).weights).sum (fun _ r ↦ r) = t.weights i := fun i ↦ by
-      rw [Finsupp.sum_smul_index' (by simp)]
+      rw [Finsupp.sum_smul_index' (by simp only [implies_true])]
       simp only [smul_eq_mul]
       rw [← Finsupp.mul_sum, (w i).total, mul_one]
     simp only [hterm, StdSimplex.total_of_fintype]
@@ -295,7 +295,7 @@ theorem affineBoundary_succ_coneAff (R : Type) [CommRing R] (m : ℕ)
     (b : StdSimplex ℝ (Fin (m + 1))) (n : ℕ) (c : AffineChain R m (n + 1)) :
     affineBoundary R m (n + 1) (coneAff R m b (n + 1) c) =
       c - coneAff R m b n (affineBoundary R m n c) := by
-  refine Finsupp.induction_linear c (by simp) (fun x y hx hy ↦ by
+  refine Finsupp.induction_linear c (by simp only [map_zero, sub_self]) (fun x y hx hy ↦ by
     simp only [map_add, hx, hy]
     abel) fun w r ↦ ?_
   rw [coneAff_single, affineBoundary_single, Fin.sum_univ_succ, affineBoundary_single, map_sum]
@@ -1016,7 +1016,7 @@ theorem sdSingular_pow_single (R : Type) [CommRing R] (X : Type u) [TopologicalS
   | succ k ih =>
       rw [pow_succ', mul_apply_eq_comp, ih, pow_succ', mul_apply_eq_comp]
       generalize ((sdAff R n n) ^ k) (Finsupp.single StdSimplex.single (1 : R)) = c
-      refine Finsupp.induction_linear c (by simp) (fun a b ha hb ↦ by
+      refine Finsupp.induction_linear c (by simp only [map_zero]) (fun a b ha hb ↦ by
         simp only [map_add, ha, hb]) fun w r ↦ ?_
       rw [evalAffine_single, concreteMapChain_single, sdSingular_single]
       have hpush := LinearMap.congr_fun (pushAff_comp_sdAff R w n)
@@ -1376,8 +1376,8 @@ private theorem chainComplex_sc_g_eq {C : Type*} [Category C] [HasZeroMorphisms 
     (K : ChainComplex C ℕ) (m : ℕ) :
     (K.sc (m + 1)).g =
       K.d (m + 1) m ≫
-        eqToHom (congrArg K.X (by simp : m = (ComplexShape.down ℕ).next (m + 1))) :=
-  chainComplex_d_eq_right K (by simp)
+        eqToHom (congrArg K.X (by simp only [ChainComplex.next_nat_succ])) :=
+  chainComplex_d_eq_right K (by simp only [ChainComplex.next_nat_succ])
 
 private theorem smallChainInclusion_fMod_compat (R : Type) [CommRing R] {X : Type u}
     [TopologicalSpace X] (U V : Set X) (n : ℕ)
@@ -1502,7 +1502,7 @@ private theorem smallChainInclusion_fMod_injective (R : Type) [CommRing R] {X : 
               rw [← hgK, map_zero]
             have hcomp :
                 (K.d (m + 1) m ≫
-                  (eqToHom (by simp) :
+                  (eqToHom (by simp only [ChainComplex.next_nat_succ]) :
                     K.X m ⟶ K.X ((ComplexShape.down ℕ).next (m + 1))) ≫
                   (eqToHom (by simp) : K.X ((ComplexShape.down ℕ).next (m + 1)) ⟶ K.X m))
                     (a₁.val - a₂.val) = 0 := hinv
@@ -1606,7 +1606,7 @@ private theorem smallChainInclusion_fMod_surjective (R : Type) [CommRing R] {X :
         have hgL := congrArg (fun m' ↦ m' b.val) (chainComplex_sc_g_eq L m)
         rw [LinearMap.mem_ker.1 b.property] at hgL
         have hinv : (eqToHom (by simp) : L.X ((ComplexShape.down ℕ).next (m + 1)) ⟶ L.X m)
-            ((L.d (m + 1) m ≫ eqToHom (by simp)) b.val) = 0 := by
+            ((L.d (m + 1) m ≫ eqToHom (by simp only [ChainComplex.next_nat_succ])) b.val) = 0 := by
           rw [← hgL, map_zero]
         have hcomp :
             (L.d (m + 1) m ≫
@@ -1626,11 +1626,11 @@ private theorem smallChainInclusion_fMod_surjective (R : Type) [CommRing R] {X :
       rw [hb0, map_zero, add_zero] at hht
       let w : ConcreteChain R X (m + 2) := -(homotopySingularIter R X (m + 1) k bVal)
       let w' : (L.sc (m + 1)).X₁ :=
-        (eqToHom (congrArg L.X (by simp : m + 2 = (ComplexShape.down ℕ).prev (m + 1)))) w
+        (eqToHom (congrArg L.X (by simp only [ChainComplex.prev, Nat.reduceEqDiff]))) w
       refine ⟨w', ?_⟩
       apply Subtype.ext
       have hcomp :
-          (eqToHom (congrArg L.X (by simp : m + 2 = (ComplexShape.down ℕ).prev (m + 1))) ≫
+          (eqToHom (congrArg L.X (by simp only [ChainComplex.prev, Nat.reduceEqDiff])) ≫
             (L.sc (m + 1)).f) = L.d (m + 2) (m + 1) := by
         rw [chainComplex_sc_f_eq L (m + 1), ← Category.assoc, eqToHom_trans, eqToHom_refl,
           Category.id_comp]

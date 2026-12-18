@@ -93,7 +93,7 @@ theorem block (hu : IsSeq π A B g u) (r r' : ℤ) :
 
 theorem add (hu : IsSeq π A B g u) (hu' : IsSeq π A B g u') :
     IsSeq π A B g (fun i ↦ u i + u' i) :=
-  tendsto_zero_of_le (by simpa using hu.max hu') fun _ ↦ graphProp_add_le _
+  tendsto_zero_of_le (by simpa only [max_self] using hu.max hu') fun _ ↦ graphProp_add_le _
 
 theorem neg (hu : IsSeq π A B g u) : IsSeq π A B g (fun i ↦ -u i) := by
   simpa only [IsSeq, graphProp_neg] using hu
@@ -113,7 +113,7 @@ variable [IsIsometricSMul H X]
 
 theorem mul {v : ∀ i, Matrix (B'.C i).X (B.C i).X ℚ} (hu : IsSeq π A B g u)
     (hv : IsSeq π B B' g' v) : IsSeq π A B' (fun i ↦ g' i * g i) (fun i ↦ v i * u i) :=
-  tendsto_zero_of_le (by simpa using Filter.Tendsto.add hu hv) fun i ↦ by
+  tendsto_zero_of_le (by simpa only [add_zero] using Filter.Tendsto.add hu hv) fun i ↦ by
     rw [map_mul]; exact graphProp_mul_le _ _ _ _ _ _ _
 
 theorem transpose (hu : IsSeq π A B g u) :
@@ -279,7 +279,7 @@ theorem dualComplex_extComplex_d {N : ℕ} (hN : A.DimLE N) (r r' : ℤ) :
       bx π Z 1 (fun i ↦ ((A.C i).dual N (hN i)).d)
         (isSeq_one (A := A) (B := A) (A.dual N hN).tendsto_d) (N - r) (N - r') := by
   erw [dualComplex_d, extComplex_d, star_bx, bx_units_smul]
-  refine bx_congr_block _ _ (fun i ↦ by simp) fun i κ σ hσ hκ ↦ ?_
+  refine bx_congr_block _ _ (fun i ↦ by simp only [Pi.one_apply, inv_one]) fun i κ σ hσ hκ ↦ ?_
   have hle := hN i σ
   rw [dual_d_apply, Matrix.smul_apply, transpose_apply,
     MatRealization.negOnePow_cast_eq (k := (A.C i).deg σ) (by omega), smul_eq_mul, mul_assoc]
@@ -317,7 +317,7 @@ namespace ExtTendsto
 
 theorem add (hu : ExtTendsto Z u source target) (hv : ExtTendsto Z v source target) :
     ExtTendsto Z (fun i ↦ u i + v i) source target :=
-  tendsto_zero_of_le (by simpa using hu.max hv) fun _ ↦ matEd_add_le
+  tendsto_zero_of_le (by simpa only [max_self] using hu.max hv) fun _ ↦ matEd_add_le
 
 theorem neg (hu : ExtTendsto Z u source target) : ExtTendsto Z (fun i ↦ -u i) source target := by
   simpa only [ExtTendsto, matEd_neg] using hu
@@ -447,7 +447,7 @@ theorem matEd_farProj_mul_le {α β : Type*} [Fintype α] {far : α → Prop} {u
   have hκ : far κ ∧ u κ b ≠ 0 := by
     rw [farProj, diagonal_mul] at h
     by_cases hf : far κ
-    · exact ⟨hf, by simpa [hf] using h⟩
+    · exact ⟨hf, by simpa only [ne_eq, hf, ↓reduceIte, one_mul] using h⟩
     · simp only [hf, ↓reduceIte, zero_mul, ne_eq, not_true_eq_false] at h
   have h0 : infEDist (fa κ) Z₀ = 0 := infEDist_zero_of_mem (hfar κ hκ.1)
   refine ⟨by rw [h0]; exact zero_le, ?_⟩
@@ -1063,7 +1063,7 @@ theorem dual_CG_d (r r' : ℤ) :
         (isSeq_one (A := I.Cq) (B := I.Cq) (I.Cq.dual I.Nn I.dimLE_Cq).tendsto_d)
         (cd.N - r) (cd.N - r') := by
   erw [dualComplex_d, CG_d, star_bx, bx_units_smul]
-  refine bx_congr_block _ _ (fun i ↦ by simp) fun i κ σ hσ hκ ↦ ?_
+  refine bx_congr_block _ _ (fun i ↦ by simp only [Pi.one_apply, inv_one]) fun i κ σ hσ hκ ↦ ?_
   have hle := I.dimLE_Cq i σ
   rw [dual_d_apply, Matrix.smul_apply, transpose_apply,
     MatRealization.negOnePow_cast_eq (k := (I.Cq.C i).deg σ) (by rw [I.Nn_eq]; omega),
@@ -1196,7 +1196,7 @@ def mulHomotopy (g h : ∀ i, G i) :
     exact hrr' (by change r + 1 = r'; omega)
   comm r := by
     erw [dNext_eq _ (show (ComplexShape.down ℤ).Rel r (r - 1) by simp),
-      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp)]
+      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp only [ComplexShape.down_Rel])]
     rw [HomologicalComplex.comp_f, act_f, act_f, act_f, CG_d', CG_d']
     exact I.mulHomotopy_comm_aux g h r
 
@@ -1210,7 +1210,7 @@ theorem dualAct_comp_φG (g : ∀ i, G i) (r : ℤ) :
         (((I.isSeq_a g⁻¹).transpose.mul (isSeq_one I.φhat.tendsto)).congr (fun i ↦ by simp)
           fun _ ↦ rfl) (cd.N - r) r := by
   erw [dualHom_f, act_f, star_bx, φG_f', bx_comp_right]
-  · exact bx_congr _ _ (fun i ↦ by simp) (fun _ ↦ rfl) _ _
+  · exact bx_congr _ _ (fun i ↦ by simp only [Pi.inv_apply, inv_inv]) (fun _ ↦ rfl) _ _
   · intro i κ σ hne hσ
     have := I.deg_hat_maT hne
     omega
@@ -1252,7 +1252,7 @@ def adjHomotopy (g : ∀ i, G i) :
     exact hrr' (by change r + 1 = r'; omega)
   comm r := by
     erw [dNext_eq _ (show (ComplexShape.down ℤ).Rel r (r - 1) by simp),
-      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp)]
+      prevD_eq _ (show (ComplexShape.down ℤ).Rel (r + 1) r by simp only [ComplexShape.down_Rel])]
     rw [HomologicalComplex.comp_f,
       HomologicalComplex.comp_f, I.dualAct_comp_φG, I.φG_comp_act]
     erw [I.dualCG_d_comp_V, I.V_comp_CG_d]

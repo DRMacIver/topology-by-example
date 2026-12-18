@@ -343,13 +343,13 @@ theorem isOpenMap_of_isCompact_image_mem_nhds [T2Space H] (φ : G →* H) (hφ :
     obtain ⟨u, hu, hgu⟩ := hg
     have hc : Continuous fun x : G ↦ x * g⁻¹ * u := by fun_prop
     have hmem : (fun x : G ↦ x * g⁻¹ * u) ⁻¹' U₀ ∈ 𝓝 g :=
-      (hU₀o.preimage hc).mem_nhds (by simpa using hu)
+      (hU₀o.preimage hc).mem_nhds (by simpa only [mem_preimage, mul_inv_cancel, one_mul] using hu)
     refine mem_of_superset hmem fun x hx ↦ ⟨x * g⁻¹ * u, hx, ?_⟩
     simp only [map_mul, map_inv, hgu, inv_mul_cancel_right]
   have hC : IsCompact (φ '' (D \ φ ⁻¹' (φ '' U₀))) := (hD.diff hsat).image hφ
   have hnot : (1 : H) ∉ φ '' (D \ φ ⁻¹' (φ '' U₀)) := by
     rintro ⟨d, ⟨-, hd⟩, hd1⟩
-    exact hd ⟨1, h1U₀, by simp [hd1]⟩
+    exact hd ⟨1, h1U₀, by simp only [map_one, hd1]⟩
   have hO : φ '' D ∩ (φ '' (D \ φ ⁻¹' (φ '' U₀)))ᶜ ∈ 𝓝 (1 : H) :=
     inter_mem hDn (hC.isClosed.isOpen_compl.mem_nhds hnot)
   refine mem_of_superset hO ?_
@@ -480,12 +480,12 @@ theorem t2_shiftTopology [NormalSpace K] [T1Space K] : @T2Space _ (shiftTopology
       rw [Finset.sum_eq_single x]
       · simp only [show f x = 1 from h1 rfl, mul_one]
       · intro z hz hzx
-        simp [show f z = 0 from hE (Finset.mem_erase.mpr ⟨hzx, hz⟩)]
+        simp only [show f z = 0 from hE (Finset.mem_erase.mpr ⟨hzx, hz⟩), mul_zero]
       · exact fun h => (h hx).elim
     rw [eq]
     exact_mod_cast Finsupp.mem_support_iff.mp hx
   apply separated_by_continuous (continuous_weight f)
-  exact fun he => nz (by simp [w, map_sub, he])
+  exact fun he => nz (by simp only [map_sub, he, sub_self, w])
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1920
 
@@ -1000,7 +1000,7 @@ theorem exists_good_extension {f : M →ₗ.[ℤ] (M →₀ AddCircle (1 : ℝ))
     intro k h
     obtain ⟨m, rfl⟩ := (hk k).1 h
     have : (⟨((n : ℤ) * m) • g, h⟩ : f.domain) = m • ⟨_, hng⟩ :=
-      Subtype.ext (by simp [mul_comm, mul_smul])
+      Subtype.ext (by simp only [mul_comm, mul_smul, natCast_zsmul, SetLike.mk_smul_mk])
     rw [this, LinearPMap.map_smul, ← hy, hz, smul_add, Finsupp.smul_single,
       (hcz _).2 (dvd_mul_right _ _), Finsupp.single_zero, add_zero, smul_smul, mul_comm]
   have H0 : ∀ k : ℤ, k • g = 0 → (RingHom.id ℤ) k • z = 0 := by
@@ -1579,7 +1579,7 @@ theorem exists_maximal_adFamily :
   refine ⟨M, hM.prop, fun B hB => ?_⟩
   by_contra! h
   by_cases hBM : B ∈ M
-  · exact hB.1 (by simpa using h B hBM)
+  · exact hB.1 (by simpa only [Std.le_refl, inf_of_le_left] using h B hBM)
   have hins : IsADFamily (insert B M) := by
     refine ⟨?_, ?_⟩
     · rintro A (rfl | hA)

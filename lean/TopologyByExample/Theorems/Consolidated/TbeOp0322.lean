@@ -66,7 +66,7 @@ theorem exists_open_subgroup [LocallyCompactSpace M] [T2Space M]
   have hWc := hK.of_isClosed_subset hW.1 (hWK.trans interior_subset)
   obtain ⟨S, T, hS, -, h1S, hWT, hst⟩ := generalized_tube_lemma
     (isCompact_singleton (x := (1 : M))) hWc (hW.2.preimage continuous_mul)
-    (by rintro ⟨x, y⟩ ⟨hx, hy⟩; simpa [show x = 1 from hx] using hy)
+    (by rintro ⟨x, y⟩ ⟨hx, hy⟩; simpa only [show x = 1 from hx, mem_preimage, one_mul] using hy)
   have hsub : ∀ m ∈ S, m • W ⊆ W :=
     fun m hm => smul_set_subset_iff.mpr fun y hy => hst (mk_mem_prod hm (hWT hy))
   refine ⟨MulAction.stabilizer M W, ?_, ?_⟩
@@ -516,7 +516,7 @@ private theorem character_of_multiplier [IsMulCommutative D]
   let χ : ContinuousMonoidHom G Circle :=
     { toFun := fun x => ⟨F (π x) z, by
           change F (π x) z ∈ Metric.sphere (0 : ℂ) 1
-          simpa [Metric.mem_sphere] using hu x⟩
+          simpa only [mem_sphere_iff_norm, sub_zero] using hu x⟩
       map_one' := Circle.ext (by change F (π 1) z = _; rw [map_one, map_one]; rfl)
       map_mul' := fun x y => Circle.ext (by
         change F (π (x * y)) z = _
@@ -670,7 +670,7 @@ theorem fixed_on_compact
     (isCompact_singleton (x := (1 : M))) hc (hW.preimage hd) (by
       rintro ⟨m, x⟩ ⟨hm, -⟩
       change diff α m x ∈ W
-      simpa [diff, show m = 1 from hm] using h1)
+      simpa only [diff, show m = 1 from hm, map_one, MulAut.one_apply, div_self'] using h1)
   obtain ⟨P, hP, hp⟩ := exists_subgroup_mod_component (hU.mem_nhds (h1U (mem_singleton 1)))
   refine ⟨P, hP, fixed α χ.toMonoidHom P F (mem_of_mem_nhds hn) ?_⟩
   intro m hm x hx
@@ -752,7 +752,7 @@ private theorem lower_val (t : ℝ) : factor (lower t) ι = (t : ℂ) * I + 1 :=
   simp only [UpperHalfPlane.coe_I, ofReal_one]
 
 /-- The lift of the upper triangular root subgroup. -/
-def x (t : ℝ) : Cover := ⟨(upper t, 0), by simp [upper_val]⟩
+def x (t : ℝ) : Cover := ⟨(upper t, 0), by simp only [Real.Angle.coe_zero, upper_val, arg_one]⟩
 /-- The lift of the lower triangular root subgroup. -/
 def y (t : ℝ) : Cover := ⟨(lower t, (factor (lower t) ι).arg), rfl⟩
 
@@ -987,8 +987,8 @@ private theorem complex_parameter (ρ : G →* D) (hc : Continuous ρ)
     {f : ℝ → G} (hf : Continuous f) (ha : ∀ s t, f (s + t) = f s * f t) :
     ∃ X : D, ∀ t : ℝ, ρ (f t) = exp ((t : ℂ) • X) := by
   let : NormedAlgebra ℝ D := NormedAlgebra.restrictScalars ℝ ℂ D
-  exact one_parameter_exp (ρ ∘ f) (hc.comp hf) (by simp [root_zero ha])
-    (fun s t => by simp [ha])
+  exact one_parameter_exp (ρ ∘ f) (hc.comp hf) (by simp only [comp_apply, root_zero ha, map_one])
+    (fun s t => by simp only [comp_apply, ha, map_mul])
 
 omit [CompleteSpace D] in
 private theorem entire_eq {u v : ℂ → D} (hu : AnalyticOnNhd ℂ u univ)

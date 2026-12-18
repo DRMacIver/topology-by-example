@@ -990,7 +990,7 @@ private instance : T2Space Wind := by
   by_contra hne
   have hk0 : k ≠ 0 := by
     rintro rfl
-    exact hne (show toR s = toR t by simp at hk; linarith)
+    exact hne (show toR s = toR t by simp only [Int.cast_zero] at hk; linarith)
   exact (irrational_sqrt_two.mul_intCast hk0).ne_int m (by rw [hk]; rw [hm]; ring)
 
 /-- `Curated100Frontier8526` holds: the irrational winding line is arc connected and homogeneous
@@ -1151,7 +1151,7 @@ theorem exists_tendsto_of_countable (y : ℕ → G) (hy : ∀ n, (supp (y n : �
   let z : ℝ → Fin 2 := fun i ↦ if h : i ∈ T then w ⟨i, h⟩ else 0
   have hz : (supp z).Countable := hT.mono fun i hi ↦ by
     by_contra h
-    exact hi (by simp [z, h])
+    exact hi (by simp only [Fin.isValue, h, ↓reduceDIte, z])
   refine ⟨⟨z, Or.inl hz⟩, φ, hφ, ?_⟩
   rw [tendsto_subtype_rng, tendsto_pi_nhds]
   intro i
@@ -1200,7 +1200,7 @@ theorem one_mem_closure : one ∈ closure {x : G | (supp (x : ℝ → Fin 2)).Fi
   let f : ℝ → Fin 2 := fun i ↦ if i ∈ J then 1 else 0
   have hf : (supp f).Finite := J.finite_toSet.subset fun i hi ↦ by
     by_contra h
-    exact hi (by simp [f, show i ∉ J from h])
+    exact hi (by simp only [Fin.isValue, show i ∉ J from h, ↓reduceIte, f])
   refine ⟨⟨f, show f ∈ G from Or.inl hf.countable⟩, hJ fun i hi ↦ ?_, hf⟩
   have : f i = 1 := by simp only [Fin.isValue, show i ∈ J from hi, ↓reduceIte, f]
   change f i ∈ u i
@@ -1388,7 +1388,7 @@ theorem finite_of_noetherian [SequentiallyDiscreteSpace X] (S : Set X) [Noetheri
       (hCfin.preimage (Subtype.val_injective.comp u.injective).injOn).subset
         fun n hn => ⟨(u n).property, hn⟩
     rw [← Nat.cofinite_eq_atTop]
-    exact Filter.eventually_cofinite.2 (by simpa using hfin)
+    exact Filter.eventually_cofinite.2 (by simpa only [SetLike.coe_sort_coe] using hfin)
   obtain ⟨N, hN⟩ := eventually_atTop.1 (SequentiallyDiscreteSpace.eventually_eq_of_tendsto _ _ hu)
   have : u N = u (N + 1) := Subtype.val_injective (Subtype.val_injective
     ((hN N le_rfl).trans (hN (N + 1) (Nat.le_succ N)).symm))
@@ -2021,7 +2021,7 @@ theorem continuous_rayFun (y : E) (m : ℕ) : Continuous (rayFun y m) := by
     by_cases h1 : (s : ℝ) = 1
     · simp only [union_singleton, rayFun, h1, ↓reduceIte, mem_insert_iff, mem_image, mem_compl_iff,
         coe_ne_infty, and_false, exists_const, or_false]
-    · refine Or.inl ⟨ray y m (stretch s), fun hC ↦ ?_, by simp [rayFun, h1]⟩
+    · refine Or.inl ⟨ray y m (stretch s), fun hC ↦ ?_, by simp only [rayFun, h1, ↓reduceIte]⟩
       have hle := hB ⟨_, hC, rfl⟩
       simp only [ray_apply_self] at hle
       have hs1 : (s : ℝ) < 1 := lt_of_le_of_ne s.property.2 h1
@@ -2179,7 +2179,7 @@ theorem injectivelyPathConnectedSpace_pi {J : Set ℕ} {x : E} {ε : ℕ → ℝ
     { toFun := fun s ↦ ↑(a + (s : ℝ) • (b - a))
       continuous_toFun := continuous_coe.comp (by fun_prop)
       source' := by simp only [Icc.coe_zero, zero_smul, add_zero]
-      target' := by simp }
+      target' := by simp only [Icc.coe_one, one_smul, add_sub_cancel] }
   refine ⟨toSub γ (fun s ↦ ⟨_, fun i hi ↦ ?_, rfl⟩), toSub_injective _ ?_⟩
   · simpa using (convex_ball (x i) (ε i)).add_smul_sub_mem (ha i hi) (hb i hi) s.property
   · intro s t hst
@@ -2345,7 +2345,7 @@ theorem tendsto_sp (c : ℝ) : Tendsto (fun n : ℕ ↦ sp n c) atTop (𝓝 (c :
   simp_rw [he]
   have h := (tendsto_const_div_atTop_nhds_zero_nat |c|).comp (tendsto_add_atTop_nat 1)
   refine h.congr fun n ↦ ?_
-  simp
+  simp only [Function.comp_apply, Nat.cast_add, Nat.cast_one]
 
 theorem real_notMem {c : ℝ} (hc : c ≠ 0) : (c : ℂ) ∉ Hs := by
   intro h
@@ -3321,7 +3321,7 @@ theorem one_mem_closure : one ∈ closure finSupp := by
   let a : ℝ → ZMod 2 := fun i ↦ if i ∈ I then 1 else 0
   have hsupp : supp a ⊆ I := fun i hi ↦ by
     by_contra h
-    exact hi (by simp [a, h])
+    exact hi (by simp only [h, ↓reduceIte, a])
   refine ⟨⟨a, Or.inl (hI.subset hsupp).countable⟩, hut ?_, hI.subset hsupp⟩
   refine hIs fun i hi ↦ ?_
   have h1 : a i = 1 := by simp only [hi, ↓reduceIte, a]
@@ -3452,10 +3452,10 @@ def H : AddSubgroup (ℝ → Fin 2) where
     refine ⟨b + c, (hb.union hc).mono fun i hi ↦ ?_⟩
     by_contra h
     simp only [mem_union, mem_ofPred_eq, not_or, not_not] at h
-    exact hi (by simp [h.1, h.2])
+    exact hi (by simp only [Pi.add_apply, h.1, h.2])
   neg_mem' := by
     rintro x ⟨b, hb⟩
-    exact ⟨b, by simpa [neg_fin2] using hb⟩
+    exact ⟨b, by simpa only [Pi.neg_apply, neg_fin2, ne_eq] using hb⟩
 
 /-- Basic neighbourhoods in `H` are determined by finitely many coordinates. -/
 theorem exists_finset_of_isOpen {U : Set H} (hU : IsOpen U) {h : H} (hh : h ∈ U) :
@@ -3484,7 +3484,7 @@ theorem seqCompactSpace : SeqCompactSpace H := by
   let a : ℝ → Fin 2 := fun i ↦ if hi : i ∈ C then yl ⟨i, hi⟩ else c
   have haH : a ∈ H := ⟨c, hC.mono fun i hi ↦ by
     by_contra hiC
-    exact hi (by simp [a, hiC])⟩
+    exact hi (by simp only [hiC, ↓reduceDIte, a])⟩
   refine ⟨⟨a, haH⟩, mem_univ _, ψ ∘ φ, hψ.comp hφ, ?_⟩
   rw [tendsto_subtype_rng]
   refine tendsto_pi_nhds.2 fun i ↦ ?_
@@ -3515,9 +3515,9 @@ theorem not_frechetUrysohnSpace : ¬ FrechetUrysohnSpace H := by
     obtain ⟨D, hD⟩ := exists_finset_of_isOpen hU hone
     let z : ℝ → Fin 2 := fun i ↦ if i ∈ D then 1 else 0
     have hzf : {i | z i ≠ 0}.Finite := D.finite_toSet.subset fun i hi ↦ by
-      by_contra h; exact hi (by simp [z, show i ∉ D from h])
+      by_contra h; exact hi (by simp only [Fin.isValue, show i ∉ D from h, ↓reduceIte, z])
     have hzH : z ∈ H := ⟨0, hzf.countable⟩
-    exact ⟨⟨z, hzH⟩, hD _ fun i hi ↦ by simp [z, hi, one], hzf⟩
+    exact ⟨⟨z, hzH⟩, hD _ fun i hi ↦ by simp only [Fin.isValue, hi, ↓reduceIte, one, z], hzf⟩
   obtain ⟨s, hsA, hs⟩ := FrechetUrysohnSpace.closure_subset_seqClosure A hcl
   have hS : (⋃ n, {i | (s n).val i ≠ 0}).Countable :=
     countable_iUnion fun n ↦ (hsA n).countable
@@ -3533,7 +3533,7 @@ theorem not_frechetUrysohnSpace : ¬ FrechetUrysohnSpace H := by
     by_contra h
     exact hi (mem_iUnion.2 ⟨n, h⟩)
   rw [h0] at hn
-  exact absurd hn (by simp [one])
+  exact absurd hn (by simp only [Fin.isValue, one, zero_ne_one, not_false_eq_true])
 
 /-- TBE-OP-8866 holds: there is a sequentially compact topological group that is not
 Fréchet–Urysohn. -/
@@ -3582,7 +3582,7 @@ private instance : T2Space Wind := by
   by_contra hne
   have hk0 : k ≠ 0 := by
     rintro rfl
-    exact hne (show toR s = toR t by simp at hk; linarith)
+    exact hne (show toR s = toR t by simp only [Int.cast_zero] at hk; linarith)
   exact (irrational_sqrt_two.mul_intCast hk0).ne_int m (by rw [hk]; rw [hm]; ring)
 
 /-- `Curated100Frontier8867` holds: the irrational winding line is arc connected and homogeneous

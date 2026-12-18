@@ -166,7 +166,7 @@ lemma inlX_fstX' {i k k' : ℤ} (h : (ComplexShape.down ℤ).Rel i k)
 lemma inlX_d'' {i j : ℤ} (hij : (ComplexShape.down ℤ).Rel i j) :
     inlX φ j i hij ≫ homotopyCofiber.d φ i j =
       -K.d j (j - 1) ≫ inlX φ (j - 1) j (by simp) + φ.f j ≫ inrX φ j :=
-  inlX_d φ i j (j - 1) hij (by simp)
+  inlX_d φ i j (j - 1) hij (by simp only [ComplexShape.down_Rel, sub_add_cancel])
 
 variable (J : StrictInvolution V)
 
@@ -211,7 +211,7 @@ lemma inrX_eqToHom' {i i' : ℤ} (h : i = i') :
 lemma inlX_eqToHom' {k i i' : ℤ} (hk : (ComplexShape.down ℤ).Rel i k) (h : i = i') :
     inlX φ k i hk ≫ eqToHom (congrArg (homotopyCofiber φ).X h) =
       (K.XIsoOfEq (show k = i' - 1 by simp only [ComplexShape.down_Rel] at hk; omega)).hom ≫
-        inlX φ (i' - 1) i' (by simp) := by
+        inlX φ (i' - 1) i' (by simp only [ComplexShape.down_Rel, sub_add_cancel]) := by
   subst h
   obtain rfl : k = i - 1 := by simp only [ComplexShape.down_Rel] at hk; omega
   simp only [homotopyCofiber_X, eqToHom_refl, comp_id, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
@@ -735,7 +735,7 @@ lemma transposeHom_θs_map {C : ChainComplex A ℤ} {N : ℤ} (φ : dualComplex 
 
 lemma map_supportedIn {C : ChainComplex A ℤ} {p : C ⟶ C} {lo hi : ℤ}
     (hp : SupportedIn p lo hi) : SupportedIn (L.map p) lo (hi + 1) := fun r hr ↦ by
-  apply ext_from_X (L.g C) (r - 1) r (by simp)
+  apply ext_from_X (L.g C) (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   · simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, inlX_map,
       hp (r - 1) (by omega), Functor.map_zero, zero_comp, comp_zero]
   · simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, inrX_map, hp r (by omega),

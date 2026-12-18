@@ -744,7 +744,7 @@ private theorem step_discont (H : GraphActionData) (st : H.State) (D : Finset H.
         · rw [hB2 d₁ hd₁] at h0 hsing; rw [hB2 d₂ hd₂] at h2 hsing
           exact st0.compat d₁ d₂ ((H.edge_smul b⁻¹ d₁ d₂).mp ht) h0 h2 hsing
         · exact (habNoE d₁ hd₁).2.2.2.2 (H.edge_symm _ _ ht)
-      · rw [hp0_val] at h0; simp at h0)
+      · rw [hp0_val] at h0; simp only [Fin.isValue, Finset.mem_singleton, zero_ne_one] at h0)
   have hsubP : P ⊆ st1.dom := hdomP.symm ▸ Finset.subset_union_right
   refine ⟨st1, a, b, State.extends_trans hext0 hext1, ha_norm, hb_norm, fun d hdD ↦ ?_,
     hsubP (Finset.mem_union_right _ (Finset.mem_singleton_self p0)), ?_⟩
@@ -1515,7 +1515,7 @@ private theorem coarse_compactOpenHomeoGroup :
           let k := P.enumG.symm g
           have hk0 : k ≠ 0 := fun h ↦ hg1 (by
             have := congrArg P.enumG h
-            simpa [k, P.enumG_zero] using this)
+            simpa only [Equiv.apply_symm_apply, P.enumG_zero, k] using this)
           obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero hk0
           have hg_eq : P.enumG (n + 1) = g := by
             rw [← Nat.succ_eq_add_one, ← hn]; exact P.enumG.apply_symm_apply g
@@ -1844,7 +1844,7 @@ private theorem isGen_neg {s : Z3Vec} (h : IsGen s) : IsGen (-s) := by
   · rw [neg_neg]; exact isGen_pair hij
 
 private theorem isGen_neg_iff {s : Z3Vec} : IsGen (-s) ↔ IsGen s :=
-  ⟨fun h ↦ by simpa using isGen_neg h, isGen_neg⟩
+  ⟨fun h ↦ by simpa only [neg_neg] using isGen_neg h, isGen_neg⟩
 
 private theorem isGen_ne_zero {s : Z3Vec} (h : IsGen s) : s ≠ 0 := by
   intro h0
@@ -1996,7 +1996,7 @@ private theorem cnSet_e (n : ℕ) : cnSet (e n) = (cnFinE n : Set Z3Vec) := by
       by_cases hkn : k = n
       · subst hkn; exact isGen_ne_zero hsub (sub_self _)
       · exact not_isGen_of_opp_signs (i := n) (j := k)
-          (by simp [e_apply_self, e_apply_ne hkn])
+          (by simp only [Finsupp.coe_sub, Pi.sub_apply, e_apply_self, e_apply_ne hkn, sub_zero])
           (by simp [e_apply_self, e_apply_ne (Ne.symm hkn)]) hsub
     · by_cases hkn : k = n
       · subst hkn; exact Or.inl rfl
@@ -2279,7 +2279,7 @@ private theorem no_common_gen_opp {i j : ℕ} (hij : natAdj i j) :
     by_cases hkj : k = j
     · subst hkj
       exact not_isGen_of_opp_signs (i := i) (j := k)
-        (by simp [e_apply_self, e_apply_ne hki])
+        (by simp only [Finsupp.coe_add, Pi.add_apply, e_apply_self, e_apply_ne hki, add_zero])
         (by simp [e_apply_self, e_apply_ne hki.symm, add_assoc, z3_add_self]) hvj
     · exact not_isGen_of_three_nz hne hki.symm (Ne.symm hkj)
         (by simp [e_apply_self, e_apply_ne hne.symm, e_apply_ne hki])
@@ -2335,7 +2335,7 @@ private theorem z3Edge_aut_zero_basis (f : Z3Vec ≃ Z3Vec)
     constructor
     · intro ⟨hb1, hb2⟩
       refine ⟨f.symm b, ⟨?_, ?_⟩, f.apply_symm_apply b⟩
-      · exact (hf_gen _).mp (by simpa using hb1)
+      · exact (hf_gen _).mp (by simpa only [Equiv.apply_symm_apply] using hb1)
       · have h2 : z3Edge (f s) (f (f.symm b)) := by simpa only [z3Edge,
           Equiv.apply_symm_apply] using hb2
         exact (hf s (f.symm b)).mp h2
@@ -2491,15 +2491,15 @@ private theorem z3Edge_aut_zero (f : Z3Vec ≃ Z3Vec)
       rw [hstep]
       cases sgn 0
       · simp only [Bool.false_eq_true, ↓reduceIte, e]
-      · simp [e]; abel
+      · simp only [↓reduceIte, e, neg_add_rev]; abel
     · have hstep := (hsgn g n).2
       rw [hsgn_const g, ih] at hstep
       have heq : Finsupp.single n (-1 : ZMod 3) + g = g - e n := by
         rw [sub_eq_add_neg, add_comm]; simp only [Finsupp.single_neg, e]
       rw [heq, hstep]
       cases sgn 0
-      · simp [e]; abel
-      · simp [e]; abel
+      · simp only [Bool.false_eq_true, ↓reduceIte, e]; abel
+      · simp only [↓reduceIte, e, neg_sub]; abel
 
 private structure D3 where
   sgn : Bool
@@ -2743,9 +2743,9 @@ private theorem d3_discont_step (D : Finset Z3Vec) :
         have hv := congrArg (fun f : Z3Vec ↦ f (N + 3)) h0
         simp [v, block3_apply, hx (N + 3) (by omega) (by omega)] at hv⟩
   have hv_on_u : ∀ k ≥ N, k < N + 3 → v k = 0 := fun k h1 h2 ↦ by
-    simp [v, block3_apply]; omega
+    simp only [block3_apply, ite_eq_right_iff, one_ne_zero, imp_false, not_or, v]; omega
   have hu_on_v : ∀ k ≥ N + 3, k < N + 6 → u k = 0 := fun k h1 h2 ↦ by
-    simp [u, block3_apply]; omega
+    simp only [block3_apply, ite_eq_right_iff, one_ne_zero, imp_false, not_or, u]; omega
   refine ⟨D3.trans u, D3.trans v, fun t ↦ D3.trans_norm t u, fun t ↦ D3.trans_norm t v,
     ?_, ?_, ?_, ?_, ?_⟩
   · intro d hd
@@ -2884,7 +2884,7 @@ private def D3Data : GraphActionData where
       have hv := congrArg (fun v : Z3Vec ↦ v 0) h1
       simp only [Finsupp.coe_neg, Pi.neg_apply, e_apply_self] at hv
       exact (z3_one_ne_neg_one hv.symm).elim
-  transitive x y := ⟨D3.trans (y - x), by simp [D3.trans_smul]⟩
+  transitive x y := ⟨D3.trans (y - x), by simp only [D3.trans_smul, add_sub_cancel]⟩
   Edge := z3Edge
   edge_irrefl := z3Edge_irrefl
   edge_symm := fun _ _ h ↦ z3Edge_symm h
@@ -3249,7 +3249,7 @@ private theorem prodZ3Edge_smul (g : AD3) (p q : Z3Vec × Z3Vec) :
     have heq : (x₁ + dx) - (x₂ + dx) = x₁ - x₂ := by abel
     unfold z3Edge; rw [heq]
   have hy_eq : dy • y₁ = dy • y₂ ↔ y₁ = y₂ :=
-    ⟨fun h ↦ by simpa [inv_smul_smul] using congrArg (dy⁻¹ • ·) h, fun h ↦ by rw [h]⟩
+    ⟨fun h ↦ by simpa only [inv_smul_smul] using congrArg (dy⁻¹ • ·) h, fun h ↦ by rw [h]⟩
   have hx_eq : x₁ + dx = x₂ + dx ↔ x₁ = x₂ := add_left_inj dx
   rw [hx, hx_eq, hy_eq]
 
@@ -3450,8 +3450,8 @@ private theorem prodZ3Edge_aut_zero_basis (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3
     constructor
     · intro ⟨h1, h2⟩
       refine ⟨f.symm b, ⟨?_, ?_⟩, f.apply_symm_apply b⟩
-      · exact (hf (0, 0) (f.symm b)).mp (by simpa [hf0] using h1)
-      · exact (hf p (f.symm b)).mp (by simpa using h2)
+      · exact (hf (0, 0) (f.symm b)).mp (by simpa only [hf0, Equiv.apply_symm_apply] using h1)
+      · exact (hf p (f.symm b)).mp (by simpa only [Equiv.apply_symm_apply] using h2)
     · rintro ⟨a, ⟨h1, h2⟩, rfl⟩
       exact ⟨by rw [← hf0]; exact (hf (0, 0) a).mpr h1, (hf p a).mpr h2⟩
   have hmem_e : ∀ (n : ℕ) (p : Z3Vec × Z3Vec),
@@ -3574,7 +3574,7 @@ private theorem prodZ3Edge_aut_zero_basis (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3
         fun h ↦ hs.2.2.1 (ih.2.2.1 h), fun h ↦ hs.2.2.2 (ih.2.2.2 h)⟩
   rcases hfe0L with hL | hL | hL | hL <;> rcases hfe0R with hR | hR | hR | hR
   · exact (hinj0.1 (hL.trans hR.symm)).elim
-  · rw [hL] at hneg0L; exact (hinj0.2 (by simpa [hR] using hneg0L)).elim
+  · rw [hL] at hneg0L; exact (hinj0.2 (by simpa only [hR, neg_zero] using hneg0L)).elim
   · refine ⟨false, false, false, fun n ↦ ?_⟩
     have hLn := (hpropL n).1 hL; have hRn := (hpropR n).2.2.1 hR
     have hLn' := hneg_pair n (e n, 0) (-e n, 0) (Or.inl ⟨rfl, rfl⟩)
@@ -3587,7 +3587,7 @@ private theorem prodZ3Edge_aut_zero_basis (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3
     have hRn' := hneg_pair n (0, e n) (0, -e n) (Or.inr ⟨rfl, rfl⟩)
     exact ⟨by simpa using hLn, by simpa [hLn] using hLn',
       by simpa using hRn, by simpa [hRn] using hRn'⟩
-  · rw [hL] at hneg0L; exact (hinj0.2 (by simpa [hR] using hneg0L)).elim
+  · rw [hL] at hneg0L; exact (hinj0.2 (by simpa only [hR, neg_neg, neg_zero] using hneg0L)).elim
   · exact (hinj0.1 (hL.trans hR.symm)).elim
   · refine ⟨false, true, false, fun n ↦ ?_⟩
     have hLn := (hpropL n).2.1 hL; have hRn := (hpropR n).2.2.1 hR
@@ -3614,7 +3614,7 @@ private theorem prodZ3Edge_aut_zero_basis (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3
     exact ⟨by simpa using hLn, by simpa [hLn] using hLn',
       by simpa using hRn, by simpa [hRn] using hRn'⟩
   · exact (hinj0.1 (hL.trans hR.symm)).elim
-  · rw [hL] at hneg0L; exact (hinj0.2 (by simpa [hR] using hneg0L)).elim
+  · rw [hL] at hneg0L; exact (hinj0.2 (by simpa only [hR, neg_zero] using hneg0L)).elim
   · refine ⟨true, true, false, fun n ↦ ?_⟩
     have hLn := (hpropL n).2.2.2 hL; have hRn := (hpropR n).1 hR
     have hLn' := hneg_pair n (e n, 0) (-e n, 0) (Or.inl ⟨rfl, rfl⟩)
@@ -3627,7 +3627,7 @@ private theorem prodZ3Edge_aut_zero_basis (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3
     have hRn' := hneg_pair n (0, e n) (0, -e n) (Or.inr ⟨rfl, rfl⟩)
     exact ⟨by simpa using hLn, by simpa [hLn] using hLn',
       by simpa using hRn, by simpa [hRn] using hRn'⟩
-  · rw [hL] at hneg0L; exact (hinj0.2 (by simpa [hR] using hneg0L)).elim
+  · rw [hL] at hneg0L; exact (hinj0.2 (by simpa only [hR, neg_zero, neg_neg] using hneg0L)).elim
   · exact (hinj0.1 (hL.trans hR.symm)).elim
 
 private theorem prodZ3Edge_aut_local (f : (Z3Vec × Z3Vec) ≃ (Z3Vec × Z3Vec))
@@ -4026,9 +4026,9 @@ private theorem ad3_discont_step (D : Finset (Z3Vec × Z3Vec)) :
     apply_eq_zero_of_ge_bound
       (le_trans (Finset.le_sup (f := fun p : Z3Vec × Z3Vec ↦ vecBound p.1) hd) (by omega))
   have hv_on_u : ∀ k ≥ N, k < N + 3 → v k = 0 := fun k h1 h2 ↦ by
-    simp [v, block3_apply]; omega
+    simp only [block3_apply, ite_eq_right_iff, one_ne_zero, imp_false, not_or, v]; omega
   have hu_on_v : ∀ k ≥ N + 3, k < N + 6 → u k = 0 := fun k h1 h2 ↦ by
-    simp [u, block3_apply]; omega
+    simp only [block3_apply, ite_eq_right_iff, one_ne_zero, imp_false, not_or, u]; omega
   have hno_edge : ∀ p q : Z3Vec × Z3Vec,
       (∃ a b c : ℕ, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
         (p.1 - q.1) a ≠ 0 ∧ (p.1 - q.1) b ≠ 0 ∧ (p.1 - q.1) c ≠ 0) →
@@ -4289,8 +4289,8 @@ private def AD3Data : GraphActionData where
         apply hp
         rw [hxy p]
         cases sy <;> simp [AD3.smul_def, D3.smul_def]
-      · exact ⟨(), Or.inl ⟨sy, fun p ↦ by simpa using hxy p⟩⟩
-    · exact ⟨(), Or.inr ⟨sx, sy, fun p ↦ by simpa using hxy p⟩⟩
+      · exact ⟨(), Or.inl ⟨sy, fun p ↦ by simpa only [Bool.false_eq_true, ↓reduceIte] using hxy p⟩⟩
+    · exact ⟨(), Or.inr ⟨sx, sy, fun p ↦ by simpa only [↓reduceIte] using hxy p⟩⟩
   kill_step _ D T := by
     let N : ℕ := max (D.sup (fun p : Z3Vec × Z3Vec ↦ max (vecBound p.1) (vecBound p.2)))
       (T.sup (fun t : AD3 ↦ max (vecBound t.dx) (vecBound t.dy.shift))) + 1

@@ -919,7 +919,7 @@ theorem not_coherentSpace : ¬CoherentSpace X := by
     have hM : 1 ≤ M := le_max_right _ _
     omega
   have hzx : x ≤ z := by
-    refine Or.inr ⟨by dsimp [x, z]; omega, ?_⟩
+    refine Or.inr ⟨by dsimp only [x, z]; omega, ?_⟩
     have hN3 : 3 ≤ N ∨ N = 2 := by omega
     rcases hN3 with h3 | h2
     · have hN' : (3 : ℝ) ≤ N := by exact_mod_cast h3
@@ -933,7 +933,7 @@ theorem not_coherentSpace : ¬CoherentSpace X := by
       rw [h2]
       unfold cost
       norm_num
-  have hzy : y ≤ z := Or.inr ⟨by dsimp [y, z]; omega, by dsimp [y, z]; linarith⟩
+  have hzy : y ≤ z := Or.inr ⟨by dsimp only [y, z]; omega, by dsimp only [y, z]; linarith⟩
   have hmem := hF ⟨hzx, hzy⟩
   simp only [mem_iUnion] at hmem
   obtain ⟨w, hwF, hwz⟩ := hmem
@@ -948,7 +948,7 @@ theorem not_coherentSpace : ¬CoherentSpace X := by
   · rcases w.property.2 with ⟨h1, _⟩ | ⟨h1, hwr1⟩
     · have hwx0 : 0 ≤ w.val.r := by
         rcases w.property.1 with ⟨h0, _⟩ | ⟨_, hr0⟩
-        · dsimp [x, y] at h0 h1; omega
+        · dsimp only [y, x] at h0 h1; omega
         · dsimp only [x, y] at h1 hr0
           rw [← h1] at hr0
           have hc1 : cost (1 - 0) = 0 := by unfold cost; norm_num
@@ -983,10 +983,10 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace X := by
     · simp only [Std.le_refl]
     · constructor
       · rintro (⟨h1, _⟩ | ⟨h1, _⟩) <;> (dsimp [a, b] at h1; omega)
-      · intro heq; have := congrArg X.n heq; dsimp [a, b] at this; omega
+      · intro heq; have := congrArg X.n heq; dsimp only [b, a] at this; omega
     · constructor
       · rintro (⟨h1, _⟩ | ⟨h1, _⟩) <;> (dsimp [a, c] at h1; omega)
-      · intro heq; have := congrArg X.n heq; dsimp [a, c] at this; omega
+      · intro heq; have := congrArg X.n heq; dsimp only [c, a] at this; omega
   have hb_cl : IsClosed ({⟨b, by simp [S]⟩} : Set S) := by
     rw [isClosed_induced_iff]
     refine ⟨Iic b, hIic_closed b, ?_⟩
@@ -995,13 +995,13 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace X := by
     rcases hz with rfl | rfl | rfl
     · constructor
       · rintro (⟨h1, _⟩ | ⟨_, h2⟩)
-        · dsimp [a, b] at h1; omega
-        · dsimp [a, b] at h2; unfold cost at h2; norm_num at h2
-      · intro heq; have := congrArg X.n heq; dsimp [a, b] at this; omega
+        · dsimp only [a, b] at h1; omega
+        · dsimp only [Int.reduceSub, a, b] at h2; unfold cost at h2; norm_num at h2
+      · intro heq; have := congrArg X.n heq; dsimp only [a, b] at this; omega
     · simp only [Std.le_refl]
     · constructor
       · rintro (⟨h1, _⟩ | ⟨h1, _⟩) <;> (dsimp [b, c] at h1; omega)
-      · intro heq; have := congrArg X.n heq; dsimp [b, c] at this; omega
+      · intro heq; have := congrArg X.n heq; dsimp only [c, b] at this; omega
   have hdisj : Disjoint ({⟨a, by simp [S]⟩} : Set S) {⟨b, by simp [S]⟩} := by
     rw [disjoint_singleton]
     intro heq
@@ -1046,8 +1046,8 @@ theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet X := by
       rw [hcard] at hle'
       exact Cardinal.aleph0_lt_continuum.not_ge hle'
     obtain ⟨r, hrM, hrS⟩ := hsub
-    have hxz : x ≤ ⟨n, r⟩ := Or.inr ⟨by dsimp [n]; omega, (le_max_left _ _).trans hrM⟩
-    have hyz : y ≤ ⟨n, r⟩ := Or.inr ⟨by dsimp [n]; omega, (le_max_right _ _).trans hrM⟩
+    have hxz : x ≤ ⟨n, r⟩ := Or.inr ⟨by dsimp only [n]; omega, (le_max_left _ _).trans hrM⟩
+    have hyz : y ≤ ⟨n, r⟩ := Or.inr ⟨by dsimp only [n]; omega, (le_max_right _ _).trans hrM⟩
     exact ⟨⟨n, r⟩, hrS,
       Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hUo hxz hxU,
       Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hVo hyz hyV⟩
@@ -1075,7 +1075,7 @@ theorem not_secondCategory : ¬¬IsMeagre (univ : Set X) := by
   intro hx
   let y : X := ⟨(n : ℤ) + 1, x.r + cost ((n : ℤ) + 1 - x.n)⟩
   have hxn : x.n ≤ (n : ℤ) := interior_subset (s := F n) hx
-  have hxy : x ≤ y := Or.inr ⟨by dsimp [y]; omega, le_rfl⟩
+  have hxy : x ≤ y := Or.inr ⟨by dsimp only [y]; omega, le_rfl⟩
   have hy : y ∈ F n :=
     interior_subset (Topology.IsUpperSet.isOpen_iff_isUpperSet.mp isOpen_interior hxy hx)
   dsimp only [mem_ofPred_eq, F, y] at hy
@@ -1201,7 +1201,7 @@ private theorem not_countablyTightSpace_of_isInducing {X Y : Type*} [Topological
   intro U hUo hxU
   obtain ⟨V, hVo, rfl⟩ := hf.isOpen_iff.mp hUo
   obtain ⟨y, hyV, hyC⟩ := mem_closure_iff.mp hCmem V hVo hxU
-  exact ⟨g y hyC, by simpa [hgf y hyC] using hyV, ⟨⟨y, hyC⟩, rfl⟩⟩
+  exact ⟨g y hyC, by simpa only [mem_preimage, hgf y hyC] using hyV, ⟨⟨y, hyC⟩, rfl⟩⟩
 
 private theorem deletedTychonoffPlank_not_countablyTightSpace :
     ¬CountablyTightSpace DeletedTychonoffPlank := by
@@ -2162,9 +2162,9 @@ theorem not_secondCategory :
           by_cases hH : y ∈ TychonoffCorkscrew.gluing.H
           · exact ⟨2 * k, by simp [DoubleJones.Data.slot, hH]⟩
           · by_cases hK : y ∈ TychonoffCorkscrew.gluing.K
-            · exact ⟨2 * k, by simp [DoubleJones.Data.slot, hH, hK]; omega⟩
-            · exact ⟨k, by simp [DoubleJones.Data.slot, hH, hK]⟩
-        exact Or.inr ⟨m, ⟨p, y⟩, by simp [bandMap, copy, DoubleJones.Data.chart, hm]⟩
+            · exact ⟨2 * k, by simp only [DoubleJones.Data.slot, hH, ↓reduceIte, hK]; omega⟩
+            · exact ⟨k, by simp only [DoubleJones.Data.slot, hH, ↓reduceIte, hK]⟩
+        exact Or.inr ⟨m, ⟨p, y⟩, by simp only [bandMap, copy, DoubleJones.Data.chart, hm]⟩
   rw [huniv]
   have hnot_open_sing (x : TopologyByExample.CorkscrewDispersionTreeUnit) :
       interior ({x} : Set TopologyByExample.CorkscrewDispersionTreeUnit) = ∅ := by
@@ -3287,10 +3287,10 @@ theorem not_frechetUrysohnSpace :
     ⟨⟨i₀, (n : ℤ) + 1, baseLevel⟩⟩
   have hx_ne (n : ℕ) : x n ≠ x₀ := fun h ↦ by
     have := congrArg (fun z : TopologyByExample.HewittBernsteinTPD.Space ↦ z.toPoint.level) h
-    dsimp [x, x₀] at this; omega
+    dsimp only [x, x₀] at this; omega
   have hx_inj : Function.Injective x := fun a b h ↦ by
     have := congrArg (fun z : TopologyByExample.HewittBernsteinTPD.Space ↦ z.toPoint.level) h
-    dsimp [x] at this; omega
+    dsimp only [x] at this; omega
   let idx (n : ℕ) : ℝ := pairs.symm ((x n).toPoint, (x n).toPoint)
   have hidx_inj : Function.Injective idx := fun a b h ↦
     hx_inj (Condensed.ext (congrArg Prod.fst (pairs.symm.injective h)))
@@ -3394,7 +3394,7 @@ theorem not_frechetUrysohnSpace :
       rw [hfu_eq k]
       refine mem_biUnion (Finset.mem_range.mpr (Nat.lt_succ_of_le (hN k))) ?_
       exact ⟨gluing.chart ((fm k : ℤ) + 1) baseLevel, Or.inr (mem_range_self _), by
-        simp [copy, DoubleJones.Data.chart, hslot_base, y]⟩
+        simp only [copy, DoubleJones.Data.chart, hslot_base, y]⟩
     have hx₀F : x₀ ∈ F := hFc.mem_of_tendsto hutend (Eventually.of_forall huF)
     obtain ⟨j, -, t, htT, ht⟩ := mem_iUnion₂.mp hx₀F
     rcases htT with rfl | ⟨m, rfl⟩
@@ -4198,7 +4198,7 @@ theorem not_frechetUrysohnSpace :
       rw [hfu_eq k]
       refine mem_biUnion (Finset.mem_range.mpr (Nat.lt_succ_of_le (hN k))) ?_
       exact ⟨gluing.chart ((fm k : ℤ) + 1) p₂, Or.inr (mem_range_self _), by
-        simp [copy, DoubleJones.Data.chart, hslot_p2, y, proj]⟩
+        simp only [copy, DoubleJones.Data.chart, hslot_p2, proj, y]⟩
     have haF : anchorPt ∈ F :=
       (hFc.preimage continuous_proj).mem_of_tendsto hutend (Eventually.of_forall huF)
     obtain ⟨j, -, t, htT, ht⟩ := mem_iUnion₂.mp haF

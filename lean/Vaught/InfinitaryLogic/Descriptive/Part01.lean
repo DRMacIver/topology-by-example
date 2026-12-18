@@ -508,9 +508,9 @@ theorem analyticSet_relNbhd {G : Set (α × α)} (hG : AnalyticSet G)
   ext x
   constructor
   · rintro ⟨y, hyC, he⟩
-    exact ⟨(x, y), ⟨by simpa using he, hyC⟩, rfl⟩
+    exact ⟨(x, y), ⟨by simpa only [mem_union, mem_preimage, Prod.swap_prod_mk] using he, hyC⟩, rfl⟩
   · rintro ⟨⟨x', y⟩, ⟨he, hyC⟩, rfl⟩
-    exact ⟨y, hyC, by simpa using he⟩
+    exact ⟨y, hyC, by simpa only [mem_union, mem_preimage, Prod.swap_prod_mk] using he⟩
 
 variable [MeasurableSpace α] [BorelSpace α]
 
@@ -588,7 +588,7 @@ theorem SmallFam.iUnion_of_forall {G : Set (α × α)} {ι : Type*} {Ψ : ℕ �
   rintro φ hφ
   obtain ⟨n, hn⟩ := mem_iUnion.mp hφ
   obtain ⟨i, k, hik⟩ := hcap n φ hn
-  exact ⟨i, Nat.pair n k, by simpa [Nat.unpair_pair] using hik⟩
+  exact ⟨i, Nat.pair n k, by simpa only [Nat.unpair_pair] using hik⟩
 
 /-- **Positivity pigeonhole**: a non-small family covered by countably many pieces has a
 non-small piece. Used to refine positive families by vertex-value and witness-prefix
@@ -666,12 +666,12 @@ theorem SmallFam.union {G : Set (α × α)} {ι : Type*} {Φ₁ Φ₂ : Set (ι 
     simp only [mem_union, mem_iUnion]
     constructor
     · rintro (h | h)
-      · exact ⟨0, by simpa⟩
-      · exact ⟨1, by simpa⟩
+      · exact ⟨0, by simpa only [↓reduceIte]⟩
+      · exact ⟨1, by simpa only [one_ne_zero, ↓reduceIte]⟩
     · rintro ⟨n, hn⟩
       by_cases h : n = 0
-      · exact Or.inl (by simpa [h] using hn)
-      · exact Or.inr (by simpa [h] using hn)
+      · exact Or.inl (by simpa only [h, ↓reduceIte] using hn)
+      · exact Or.inr (by simpa only [h, ↓reduceIte] using hn)
   rw [hcov]
   exact SmallFam.iUnion_of_forall fun n => by
     by_cases h : n = 0 <;> simp [h, h₁, h₂]
@@ -1199,7 +1199,7 @@ theorem snoc_apply_lt {n : ℕ} (u : Fin n → Bool) (i : Bool) (j : Fin (n + 1)
 /-- Coercion-tame access at the last position. -/
 theorem snoc_apply_eq {n : ℕ} (u : Fin n → Bool) (i : Bool) (j : Fin (n + 1))
     (hj : (j : ℕ) = n) : (Fin.snoc u i : Fin (n + 1) → Bool) j = i := by
-  have h : j = Fin.last n := Fin.ext (by simpa using hj)
+  have h : j = Fin.last n := Fin.ext (by simpa only [Fin.val_last] using hj)
   rw [h, Fin.snoc_last]
 
 /-- The level-`n` restriction of an infinite branch. -/
@@ -1282,13 +1282,13 @@ theorem lvlEdgeAt_succ_elim {m n : ℕ} {u v : Fin (n + 1) → Bool}
     exact ⟨heq, hu false u (fun j hj => (hword j hj).1) (fun j hj => (hcross j hj).1),
       hu true v (fun j hj => (hword j hj).2) (fun j hj => (hcross j hj).2)⟩
   · right
-    refine ⟨by omega, htail (Fin.last n) (by simp [Fin.val_last]; omega), by omega, ?_, ?_, ?_⟩
+    refine ⟨by omega, htail (Fin.last n) (by simp only [Fin.val_last]; omega), by omega, ?_, ?_, ?_⟩
     · intro j hjm
-      exact hword (Fin.castSucc j) (by simpa using hjm)
+      exact hword (Fin.castSucc j) (by simpa only [Fin.val_castSucc] using hjm)
     · intro j hjm
-      exact hcross (Fin.castSucc j) (by simpa using hjm)
+      exact hcross (Fin.castSucc j) (by simpa only [Fin.val_castSucc] using hjm)
     · intro j hjm
-      exact htail (Fin.castSucc j) (by simpa using hjm)
+      exact htail (Fin.castSucc j) (by simpa only [Fin.val_castSucc] using hjm)
 
 /-- The `snoc` of a level edge by a common last bit is a level edge. -/
 theorem lvlEdgeAt_snoc {m n : ℕ} {u v : Fin n → Bool} (h : LvlEdgeAt m n u v) (i : Bool) :
@@ -1348,8 +1348,8 @@ theorem gsGraph_oriented {y z : ℕ → Bool} (h : GSGraph canonicalS y z) :
   obtain ⟨s, hs, i, x, hy, hz⟩ := h
   obtain ⟨m, rfl⟩ := hs
   cases i
-  · exact ⟨m, x, Or.inl ⟨hy, by simpa using hz⟩⟩
-  · exact ⟨m, x, Or.inr ⟨hy, by simpa using hz⟩⟩
+  · exact ⟨m, x, Or.inl ⟨hy, by simpa only [Bool.not_false] using hz⟩⟩
+  · exact ⟨m, x, Or.inr ⟨hy, by simpa only [Bool.not_true] using hz⟩⟩
 
 /-! ### Witness words in Baire space -/
 
@@ -1590,8 +1590,8 @@ omit [MetricSpace α] [CompleteSpace α] [SecondCountableTopology α] [Measurabl
 theorem combFun_vals (n : ℕ) (φ₀ φ₁ : (Fin n → Bool) → α) (v : Fin (n + 1) → Bool) :
     (∃ i, combFun n φ₀ φ₁ v = φ₀ i) ∨ (∃ i, combFun n φ₀ φ₁ v = φ₁ i) := by
   cases hv : v (Fin.last n)
-  · exact Or.inl ⟨Fin.init v, by simp [combFun, hv]⟩
-  · exact Or.inr ⟨Fin.init v, by simp [combFun, hv]⟩
+  · exact Or.inl ⟨Fin.init v, by simp only [combFun, hv, Bool.false_eq_true, ↓reduceIte]⟩
+  · exact Or.inr ⟨Fin.init v, by simp only [combFun, hv, ↓reduceIte]⟩
 
 omit [MetricSpace α] [CompleteSpace α] [SecondCountableTopology α] [MeasurableSpace α]
   [BorelSpace α] in
@@ -1703,8 +1703,8 @@ theorem exists_fusionStage_succ [Nonempty α] (hG : AnalyticSet G) (hg : Continu
         ?_ ?_
       · rintro ψ ⟨φ₀, h₀, φ₁, h₁, -, rfl⟩ v
         cases hv : v (Fin.last n)
-        · exact ⟨φ₀, h₀, by simp [combFun, hv]⟩
-        · exact ⟨φ₁, h₁, by simp [combFun, hv]⟩
+        · exact ⟨φ₀, h₀, by simp only [combFun, hv, Bool.false_eq_true, ↓reduceIte]⟩
+        · exact ⟨φ₁, h₁, by simp only [combFun, hv, ↓reduceIte]⟩
       · rintro ψ ⟨φ₀, h₀, φ₁, h₁, hcr, rfl⟩ m u v hedge
         rcases lvlEdgeAt_succ_elim hedge with ⟨heq, hu, hv⟩ | ⟨hle, hlast, hpar⟩
         · -- the fresh cross pair
@@ -1727,7 +1727,7 @@ theorem exists_fusionStage_succ [Nonempty α] (hG : AnalyticSet G) (hg : Continu
             (by
               cases hu : u (Fin.last n)
               · simpa only [Bool.false_eq_true, ↓reduceIte] using h₀
-              · simpa [hu] using h₁)
+              · simpa only [↓reduceIte] using h₁)
           refine ⟨w, hw.trans ?_⟩
           have hcv : combFun n φ₀ φ₁ v = (if u (Fin.last n) then φ₁ else φ₀) (Fin.init v) := by
             show (if v (Fin.last n) then φ₁ else φ₀) (Fin.init v) = _
@@ -1740,8 +1740,8 @@ theorem exists_fusionStage_succ [Nonempty α] (hG : AnalyticSet G) (hg : Continu
         (not_smallFam_comb_pairs S.positive _ (combFun_vals n)) ?_ ?_
       · rintro ψ ⟨φ₀, h₀, φ₁, h₁, rfl⟩ v
         cases hv : v (Fin.last n)
-        · exact ⟨φ₀, h₀, by simp [combFun, hv]⟩
-        · exact ⟨φ₁, h₁, by simp [combFun, hv]⟩
+        · exact ⟨φ₀, h₀, by simp only [combFun, hv, Bool.false_eq_true, ↓reduceIte]⟩
+        · exact ⟨φ₁, h₁, by simp only [combFun, hv, ↓reduceIte]⟩
       · rintro ψ ⟨φ₀, h₀, φ₁, h₁, rfl⟩ m u v hedge
         rcases lvlEdgeAt_succ_elim hedge with ⟨heq, -, -⟩ | ⟨hle, hlast, hpar⟩
         · exact absurd ⟨m, heq⟩ hcross
@@ -1750,7 +1750,7 @@ theorem exists_fusionStage_succ [Nonempty α] (hG : AnalyticSet G) (hg : Continu
             (by
               cases hu : u (Fin.last n)
               · simpa only [Bool.false_eq_true, ↓reduceIte] using h₀
-              · simpa [hu] using h₁)
+              · simpa only [↓reduceIte] using h₁)
           refine ⟨w, hw.trans ?_⟩
           have hcv : combFun n φ₀ φ₁ v = (if u (Fin.last n) then φ₁ else φ₀) (Fin.init v) := by
             show (if v (Fin.last n) then φ₁ else φ₀) (Fin.init v) = _
@@ -1841,12 +1841,12 @@ theorem exists_gsGraph_hom [Nonempty α] (hG : AnalyticSet G) (hg : Continuous g
     exact (S n).close _ (hφseq n) _ hφ _
   have hcauchy : ∀ x, CauchySeq (a x) := fun x =>
     cauchySeq_of_le_geometric (1 / 2) 1 (by norm_num)
-      (fun n => by simpa using hstep x n)
+      (fun n => by simpa only [one_div, inv_pow, one_mul] using hstep x n)
   choose φlim hφlim using fun x => cauchySeq_tendsto_of_complete (hcauchy x)
   have hdlim : ∀ x n, dist (a x n) (φlim x) ≤ (1 / 2) ^ n * 2 := by
     intro x n
     have h := dist_le_of_le_geometric_of_tendsto (1 / 2) 1 (by norm_num)
-      (fun k => by simpa using hstep x k) (hφlim x) n
+      (fun k => by simpa only [one_div, inv_pow, one_mul] using hstep x k) (hφlim x) n
     calc dist (a x n) (φlim x) ≤ 1 * (1 / 2) ^ n / (1 - 1 / 2) := h
       _ = (1 / 2) ^ n * 2 := by ring
   refine ⟨φlim, ?_, ?_⟩
@@ -2064,7 +2064,7 @@ def kbEncode (x : List ℕ) : List ℕ∞ := x.map (fun a : ℕ => (a : ℕ∞))
 
 theorem kbEncode_injective : Function.Injective kbEncode := by
   intro x y h
-  have := List.append_inj_left' h (by simp)
+  have := List.append_inj_left' h (by simp only [List.length_cons, List.length_nil, zero_add])
   exact (List.map_injective_iff (f := fun a : ℕ => (a : ℕ∞))).mpr
     (fun _ _ hab => ENat.natCast_inj.mp hab) this
 
@@ -2097,7 +2097,7 @@ theorem kbLT_iff (T : tree ℕ) (x y : ↥T) :
 theorem kbEncode_lt_of_properPrefix {x y : List ℕ} (h : ProperPrefix x y) :
     kbEncode y < kbEncode x := by
   obtain ⟨⟨t, rfl⟩, hne⟩ := h
-  have ht : t ≠ [] := by rintro rfl; exact hne (by simp)
+  have ht : t ≠ [] := by rintro rfl; exact hne (by simp only [List.append_nil])
   obtain ⟨a, t', rfl⟩ := List.exists_cons_of_ne_nil ht
   simp only [kbEncode, List.map_append, List.map_cons, List.append_assoc, List.cons_append]
   show List.Lex (· < ·) _ _
@@ -2464,7 +2464,7 @@ private theorem wellFounded_witnessTree [TopologicalSpace X] {f : (ℕ → ℕ) 
   have hfst : ∀ n, fstList (List.ofFn fun i : Fin n ↦ z i) = List.ofFn fun i : Fin n ↦ x i :=
     fun n ↦ by simp only [fstList, List.map_ofFn, Function.comp_def, hx]
   have hagree : ∀ n i, i < n → w n i = y i := fun n i hi ↦ by
-    have := hw n i (by simpa using hi)
+    have := hw n i (by simpa only [List.length_ofFn] using hi)
     simp only [List.getElem_ofFn] at this
     exact this.symm
   -- the witnesses converge to `y` in Baire space
@@ -2651,7 +2651,7 @@ theorem isMeagre_of_isMeagre_sections [SecondCountableTopology Y]
   obtain ⟨p₀, hp₀⟩ := hW_ne
   -- A nonempty open box inside W
   obtain ⟨G, H, hG, hH, hxG, hyH, hGH⟩ :=
-    isOpen_prod_iff.mp hW_open p₀.1 p₀.2 (by simpa using hp₀)
+    isOpen_prod_iff.mp hW_open p₀.1 p₀.2 (by simpa only [Prod.mk.eta] using hp₀)
   -- Pick x₁ ∈ G whose section of the symmetric difference is meager
   obtain ⟨x₁, hx₁G, hx₁⟩ :=
     (dense_of_mem_residual (residual_isMeagre_section hM)).inter_open_nonempty G hG ⟨p₀.1, hxG⟩
@@ -3339,7 +3339,7 @@ theorem CantorScheme.hasCantorAntichainOn {α : Type u} [PseudoMetricSpace α]
     (hcross : ∀ l : List Bool, ∀ x ∈ A (false :: l), ∀ y ∈ A (true :: l), ¬ r.r x y) :
     HasCantorAntichainOn r (A []) := by
   obtain ⟨f, hcont, -, hmem, hineq⟩ := CantorScheme.exists_antichain_map r hlim hdiam hcross
-  exact ⟨f, hcont, fun a => by simpa using hmem a 0, hineq⟩
+  exact ⟨f, hcont, fun a => by simpa only [PiNat.res_zero] using hmem a 0, hineq⟩
 
 /-- `CantorScheme.exists_antichain_map_of_splitting` in antichain vocabulary. -/
 theorem CantorScheme.hasCantorAntichainOn_of_splitting {α : Type u} [MetricSpace α]
@@ -5351,7 +5351,7 @@ The base measurable space is explicit so specializing never triggers recursive i
 @[reducible] def MeasurableSpace.smulInvariant (G : Type*) {X : Type*} [SMul G X]
     (m : MeasurableSpace X) : MeasurableSpace X where
   MeasurableSet' B := MeasurableSet[m] B ∧ ∀ (g : G) (x : X), x ∈ B ↔ g • x ∈ B
-  measurableSet_empty := ⟨m.measurableSet_empty, fun _ _ => by simp⟩
+  measurableSet_empty := ⟨m.measurableSet_empty, fun _ _ => by simp only [Set.mem_empty_iff_false]⟩
   measurableSet_compl _ hB := ⟨hB.1.compl, fun g x => by
     simp only [Set.mem_compl_iff, not_iff_not]; exact hB.2 g x⟩
   measurableSet_iUnion _ hf := ⟨MeasurableSet.iUnion fun n => (hf n).1, fun g x => by

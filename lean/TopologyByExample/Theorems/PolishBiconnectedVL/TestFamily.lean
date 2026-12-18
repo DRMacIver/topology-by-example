@@ -1223,7 +1223,7 @@ private theorem exists_piece_homeo_matching (z : Cantor) (n r₀ : ℕ) (V : Lis
     obtain ⟨m, hm⟩ := enumWord_surjective (uWord z n ++ w)
     have hb_mem : bPt 0 m ∈ cylinder (uWord z n ++ w) := hm ▸ bPt_mem_cylinder 0 m
     have hb_u : bPt 0 m ∈ cylinder (uWord z n) := fun ⟨i, hi⟩ ↦ by
-      have hi' : i < (uWord z n ++ w).length := by simp; omega
+      have hi' : i < (uWord z n ++ w).length := by simp only [List.length_append]; omega
       have h1 : bPt 0 m i = (uWord z n ++ w)[i]'hi' := hb_mem ⟨i, hi'⟩
       rw [List.getElem_append_left hi] at h1
       exact h1
@@ -1279,7 +1279,7 @@ private theorem exists_piece_homeo_matching (z : Cantor) (n r₀ : ℕ) (V : Lis
       simp only [prependWord, t']
       by_cases hi : i < V.length
       · simp only [hi, ↓reduceDIte]
-        have hi' : i < (V ++ w).length := by simp; omega
+        have hi' : i < (V ++ w).length := by simp only [List.length_append]; omega
         have h1 : pickPt r i = (V ++ w)[i]'hi' := hpick_mem ⟨i, hi'⟩
         rw [List.getElem_append_left hi] at h1
         exact h1.symm

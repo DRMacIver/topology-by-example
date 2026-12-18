@@ -54,7 +54,7 @@ namespace RatNiemytzki
 
 /-- Embed a real number `x` as an `x`-axis point of `RatNiemytzki`. -/
 def axisPt (x : ℝ) : RatNiemytzki :=
-  ⟨Niemytzki.axisPt x, Or.inl (by simp [Niemytzki.toPlane_axisPt])⟩
+  ⟨Niemytzki.axisPt x, Or.inl (by simp only [Niemytzki.toPlane_axisPt])⟩
 
 instance : Nonempty RatNiemytzki := ⟨axisPt 0⟩
 
@@ -187,7 +187,7 @@ theorem countablyMetacompactSpace : CountablyMetacompactSpace RatNiemytzki := by
       · exact Subtype.ext h1
       · exact (Niemytzki.notMem_disc_of_mem_axis hp0 h2).elim
     · rintro rfl
-      exact ⟨Or.inl rfl, by simp [toPlane_axisPt]⟩
+      exact ⟨Or.inl rfl, by simp only [mem_ofPred_eq, toPlane_axisPt]⟩
   -- For each `x : ℝ`, pick the first `n` with `axisPt x ∈ u n`.
   have hfirst (x : ℝ) : ∃ n : ℕ, axisPt x ∈ u n := by
     obtain ⟨s, hsU, hxs⟩ := mem_sUnion.mp (hU ▸ mem_univ (axisPt x))
@@ -258,7 +258,7 @@ theorem countablyMetacompactSpace : CountablyMetacompactSpace RatNiemytzki := by
         · obtain ⟨y, rfl, ⟨-, hyW⟩, -⟩ := mem_iUnion₂.mp hxs
           have hy_eq : axisPt x = axisPt y := by
             have hmem : axisPt x ∈ (hAx_open y).choose ∩ A :=
-              ⟨hyW, by simp [A, toPlane_axisPt]⟩
+              ⟨hyW, by simp only [mem_ofPred_eq, toPlane_axisPt, A]⟩
             rw [(hAx_open y).choose_spec.2.2] at hmem
             exact hmem
           have hxy : x = y := axisPt_injective hy_eq
@@ -640,10 +640,10 @@ theorem countable_range_heightMap : (range heightMap).Countable := by
         have hslot : ratNiemytzkiGluing.chart k p = DoubleJones.Space.point k p := by
           have hnH : p ∉ ratNiemytzkiGluing.H := by
             rintro ⟨x, -, rfl⟩
-            exact h0 (by simp [RatNiemytzki.toPlane_axisPt])
+            exact h0 (by simp only [RatNiemytzki.toPlane_axisPt])
           have hnK : p ∉ ratNiemytzkiGluing.K := by
             rintro ⟨x, -, rfl⟩
-            exact h0 (by simp [RatNiemytzki.toPlane_axisPt])
+            exact h0 (by simp only [RatNiemytzki.toPlane_axisPt])
           simp only [DoubleJones.Data.chart, DoubleJones.Data.slot, hnH, ↓reduceIte, hnK]
         exact mem_iUnion.mpr ⟨k, DoubleJones.Space.point k p, ⟨p, hpup, hslot⟩, rfl⟩
   exact ((countable_iUnion fun _ ↦
@@ -846,10 +846,10 @@ instance instTotallyDisconnectedSpace : TotallyDisconnectedSpace RatNiemytzkiCor
           have hslot : ratNiemytzkiGluing.chart k p = DoubleJones.Space.point k p := by
             have hnH : p ∉ ratNiemytzkiGluing.H := by
               rintro ⟨r, -, rfl⟩
-              exact h0 (by simp [RatNiemytzki.toPlane_axisPt])
+              exact h0 (by simp only [RatNiemytzki.toPlane_axisPt])
             have hnK : p ∉ ratNiemytzkiGluing.K := by
               rintro ⟨r, -, rfl⟩
-              exact h0 (by simp [RatNiemytzki.toPlane_axisPt])
+              exact h0 (by simp only [RatNiemytzki.toPlane_axisPt])
             simp only [DoubleJones.Data.chart, DoubleJones.Data.slot, hnH, ↓reduceIte, hnK]
           exact mem_iUnion.mpr ⟨k, p, hpup, hslot⟩
       exact (countable_iUnion fun _ ↦ RatNiemytzki.countable_upperRat.image _).mono hsub

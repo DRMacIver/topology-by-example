@@ -265,7 +265,7 @@ private theorem not_preconnected : ¬PreconnectedSpace SorgenfreyLine := by
 
 private theorem stronglyTwoHomogeneous : StronglyTwoHomogeneousSpace SorgenfreyLine :=
   stronglyTwoHomogeneousSpace_of_zeroDimensional_homogeneous fun a b ↦
-    ⟨Homeomorph.addRight (b - a), by simp⟩
+    ⟨Homeomorph.addRight (b - a), by simp only [Homeomorph.coe_addRight, add_sub_cancel]⟩
 
 /-- Solution to TBE-OP-5075. -/
 theorem proved : HomeomorphismGroupsRowMUA3x062Strongly2HomogeneousAndNotAdmitsTopologicalH64B678 :=
@@ -522,8 +522,8 @@ private def revHomeo : LongLine ≃ₜ LongLine :=
 private def unitSymm : unitInterval ≃ₜ unitInterval where
   toFun t := ⟨1 - (t : ℝ), ⟨by linarith [t.property.2], by linarith [t.property.1]⟩⟩
   invFun t := ⟨1 - (t : ℝ), ⟨by linarith [t.property.2], by linarith [t.property.1]⟩⟩
-  left_inv t := Subtype.ext (by dsimp; ring)
-  right_inv t := Subtype.ext (by dsimp; ring)
+  left_inv t := Subtype.ext (by dsimp only; ring)
+  right_inv t := Subtype.ext (by dsimp only; ring)
   continuous_toFun := Continuous.subtype_mk (continuous_const.sub continuous_subtypeVal) _
   continuous_invFun := Continuous.subtype_mk (continuous_const.sub continuous_subtypeVal) _
 
@@ -786,7 +786,7 @@ private theorem stronglyTwoHomogeneous_lt {x₁ x₂ y₁ y₂ : LongLine} (hx :
       by_cases hmem : z ∈ Icc c d
       · have hzc : z = c := le_antisymm hz hmem.1
         subst hzc; dsimp [extFn]; simp only [hmem, ↓reduceDIte]; exact congrArg Subtype.val hgc
-      · dsimp [extFn]; simp only [hmem, ↓reduceDIte]
+      · dsimp only [mem_Icc, id_eq, extFn]; simp only [hmem, ↓reduceDIte]
     have hM : ContinuousOn (extFn g) (Icc c d) := by
       rw [continuousOn_iff_continuous_domRestrict]
       have hdom : (Icc c d).domRestrict (extFn g) = fun w ↦ (g w).val := by
@@ -798,7 +798,7 @@ private theorem stronglyTwoHomogeneous_lt {x₁ x₂ y₁ y₂ : LongLine} (hx :
       by_cases hmem : z ∈ Icc c d
       · have hzd : z = d := le_antisymm hmem.2 hz
         subst hzd; dsimp [extFn]; simp only [hmem, ↓reduceDIte]; exact congrArg Subtype.val hgd
-      · dsimp [extFn]; simp only [hmem, ↓reduceDIte]
+      · dsimp only [mem_Icc, id_eq, extFn]; simp only [hmem, ↓reduceDIte]
     exact continuousOn_univ.1 (hcov ▸
       hL.union_of_isClosed (hM.union_of_isClosed hR isClosed_Icc isClosed_Ici)
         isClosed_Iic (isClosed_Icc.union isClosed_Ici))
@@ -807,14 +807,14 @@ private theorem stronglyTwoHomogeneous_lt {x₁ x₂ y₁ y₂ : LongLine} (hx :
       invFun := extFn ψ.symm
       left_inv := fun z ↦ by
         by_cases hz : z ∈ Icc c d
-        · dsimp [extFn]; simp only [hz, (ψ ⟨z, hz⟩).property, ↓reduceDIte]
+        · dsimp only [mem_Icc, extFn]; simp only [hz, (ψ ⟨z, hz⟩).property, ↓reduceDIte]
           exact congrArg Subtype.val (ψ.symm_apply_apply ⟨z, hz⟩)
-        · dsimp [extFn]; simp only [hz, ↓reduceDIte]
+        · dsimp only [mem_Icc, extFn]; simp only [hz, ↓reduceDIte]
       right_inv := fun z ↦ by
         by_cases hz : z ∈ Icc c d
-        · dsimp [extFn]; simp only [hz, (ψ.symm ⟨z, hz⟩).property, ↓reduceDIte]
+        · dsimp only [mem_Icc, extFn]; simp only [hz, (ψ.symm ⟨z, hz⟩).property, ↓reduceDIte]
           exact congrArg Subtype.val (ψ.apply_symm_apply ⟨z, hz⟩)
-        · dsimp [extFn]; simp only [hz, ↓reduceDIte]
+        · dsimp only [mem_Icc, extFn]; simp only [hz, ↓reduceDIte]
       continuous_toFun := hext_cont ψ hψc hψd
       continuous_invFun := hext_cont ψ.symm hψc' hψd' }
   refine ⟨F, ?_, ?_⟩
@@ -837,7 +837,7 @@ private theorem stronglyTwoHomogeneous : StronglyTwoHomogeneousSpace LongLine :=
   · exact stronglyTwoHomogeneous_lt hxlt hylt
   · have hlt : revHomeo y₁ < revHomeo y₂ := by
       have : revFn y₁ < revFn y₂ := lt_of_le_of_ne ((revFn_anti y₂ y₁).1 hygt.le)
-        (fun heq ↦ hygt.ne' (by have := congrArg revFn heq; simpa [revFn_invol] using this))
+        (fun heq ↦ hygt.ne' (by have := congrArg revFn heq; simpa only [revFn_invol] using this))
       exact this
     obtain ⟨h, h1, h2⟩ := stronglyTwoHomogeneous_lt hxlt hlt
     refine ⟨h.trans revHomeo, ?_, ?_⟩
@@ -845,7 +845,7 @@ private theorem stronglyTwoHomogeneous : StronglyTwoHomogeneousSpace LongLine :=
     · change revFn (h x₂) = y₂; rw [h2]; exact revFn_invol y₂
   · have hlt : revHomeo x₁ < revHomeo x₂ := by
       have : revFn x₁ < revFn x₂ := lt_of_le_of_ne ((revFn_anti x₂ x₁).1 hxgt.le)
-        (fun heq ↦ hxgt.ne' (by have := congrArg revFn heq; simpa [revFn_invol] using this))
+        (fun heq ↦ hxgt.ne' (by have := congrArg revFn heq; simpa only [revFn_invol] using this))
       exact this
     obtain ⟨h, h1, h2⟩ := stronglyTwoHomogeneous_lt hlt hylt
     exact ⟨revHomeo.trans h, by simpa using h1, by simpa using h2⟩

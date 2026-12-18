@@ -430,10 +430,10 @@ theorem contractibleSpace : ContractibleSpace Triod := by
     rcases hxy with ⟨⟨hx0, hx1⟩, hy0⟩ | ⟨hx0, hy0, hy1⟩
     · left
       dsimp only at hx0 hx1 hy0
-      exact ⟨⟨by nlinarith, by nlinarith⟩, by simp [hy0]⟩
+      exact ⟨⟨by nlinarith, by nlinarith⟩, by simp only [hy0, mul_zero]⟩
     · right
       dsimp only at hx0 hy0 hy1
-      exact ⟨by simp [hx0], ⟨by nlinarith, by nlinarith⟩⟩
+      exact ⟨by simp only [hx0, mul_zero], ⟨by nlinarith, by nlinarith⟩⟩
   refine ⟨origin, ⟨{
     toFun := fun p ↦ ⟨((1 - (p.1 : ℝ)) * p.2.val.1, (1 - (p.1 : ℝ)) * p.2.val.2), hmem p⟩
     continuous_toFun := Continuous.subtype_mk
@@ -459,8 +459,8 @@ theorem locallyConnectedSpace : LocallyConnectedSpace Triod := by
       intro t
       rcases y.property with ⟨⟨h1, h2⟩, h3⟩ | ⟨h1, h2, h3⟩
       · left; exact ⟨⟨by nlinarith [t.property.1], by nlinarith [t.property.1, t.property.2]⟩,
-          by simp [h3]⟩
-      · right; exact ⟨by simp [h1], ⟨by nlinarith [t.property.1, t.property.2],
+          by simp only [h3, mul_zero]⟩
+      · right; exact ⟨by simp only [h1, mul_zero], ⟨by nlinarith [t.property.1, t.property.2],
           by nlinarith [t.property.1, t.property.2]⟩⟩
     let γ : I → Triod := fun t ↦ ⟨((t : ℝ) * y.val.1, (t : ℝ) * y.val.2), hmem_seg t⟩
     have hγc : Continuous γ := Continuous.subtype_mk
@@ -485,7 +485,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace Triod := by
       have hy1_pos : 0 < y.val.1 := by
         have hlt : dist y.val.1 x.val.1 < δ :=
           (le_max_left (dist y.val.1 x.val.1) (dist y.val.2 x.val.2)).trans_lt
-            (by simpa [Prod.dist_eq] using hy_dist)
+            (by simpa only [max_lt_iff, Prod.dist_eq] using hy_dist)
         rw [Real.dist_eq, abs_lt] at hlt
         linarith [min_le_right ε x.val.1]
       have hy2_eq : y.val.2 = 0 := by
@@ -507,7 +507,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace Triod := by
         ⟨1, Subtype.ext (Prod.ext (by simp [γ]) hy2_eq.symm)⟩, isPreconnected_range hγc⟩
       rintro _ ⟨t, rfl⟩
       rw [Metric.mem_ball, Subtype.dist_eq, Prod.dist_eq, max_lt_iff] at hy ⊢
-      refine ⟨?_, by simpa [γ, hy0] using hδ⟩
+      refine ⟨?_, by simpa only [hy0, dist_self, γ] using hδ⟩
       have hdiff : (1 - (t : ℝ)) * x.val.1 + (t : ℝ) * y.val.1 - x.val.1 =
           (t : ℝ) * (y.val.1 - x.val.1) := by ring
       rw [Real.dist_eq] at hy ⊢
@@ -525,7 +525,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace Triod := by
         intro h0
         have hlt : dist y.val.2 x.val.2 < δ :=
           (le_max_right (dist y.val.1 x.val.1) (dist y.val.2 x.val.2)).trans_lt
-            (by simpa [Prod.dist_eq] using hy_dist)
+            (by simpa only [max_lt_iff, Prod.dist_eq] using hy_dist)
         rw [Real.dist_eq, h0, zero_sub, abs_neg] at hlt
         linarith [min_le_right ε |x.val.2|]
       have hy1_eq : y.val.1 = 0 := by
@@ -547,7 +547,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace Triod := by
         ⟨1, Subtype.ext (Prod.ext hy1_eq.symm (by simp [γ]))⟩, isPreconnected_range hγc⟩
       rintro _ ⟨t, rfl⟩
       rw [Metric.mem_ball, Subtype.dist_eq, Prod.dist_eq, max_lt_iff] at hy ⊢
-      refine ⟨by simpa [γ, hx1] using hδ, ?_⟩
+      refine ⟨by simpa only [hx1, dist_self, γ] using hδ, ?_⟩
       have hdiff : (1 - (t : ℝ)) * x.val.2 + (t : ℝ) * y.val.2 - x.val.2 =
           (t : ℝ) * (y.val.2 - x.val.2) := by ring
       rw [Real.dist_eq] at hy ⊢
@@ -564,7 +564,7 @@ theorem not_rigidSpace : ¬RigidSpace Triod := by
     rintro ⟨⟨x, y⟩, hxy⟩
     rcases hxy with ⟨hx, hy0⟩ | ⟨hx0, hy1, hy2⟩
     · dsimp only at hx hy0
-      exact Or.inl ⟨hx, by simp [hy0]⟩
+      exact Or.inl ⟨hx, by simp only [hy0, neg_zero]⟩
     · dsimp only at hx0 hy1 hy2
       exact Or.inr ⟨hx0, by linarith, by linarith⟩
   let f : Triod ≃ₜ Triod :=
@@ -604,7 +604,7 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet Triod := by
           rcases p.property with ⟨_, h⟩ | ⟨h, _⟩
           · exact h
           · exact (hq0 (hpq.symm.trans h)).elim
-        exact hs hps ⟨⟨q, hpq.symm⟩, ⟨0, by simp [hp2]⟩⟩
+        exact hs hps ⟨⟨q, hpq.symm⟩, ⟨0, by simp only [Rat.cast_zero, hp2]⟩⟩
     · obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn hgt
       have hqmem : (q : ℝ) ∈ (fun p : Triod ↦ p.val.1) '' s :=
         (hsc.image _ (continuous_fst.comp continuous_subtypeVal).continuousOn).ordConnected.out
@@ -617,7 +617,7 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet Triod := by
           rcases p.property with ⟨_, h⟩ | ⟨h, _⟩
           · exact h
           · exact (hq0 (hpq.symm.trans h)).elim
-        exact hs hps ⟨⟨q, hpq.symm⟩, ⟨0, by simp [hp2]⟩⟩
+        exact hs hps ⟨⟨q, hpq.symm⟩, ⟨0, by simp only [Rat.cast_zero, hp2]⟩⟩
   · by_contra hne
     rcases lt_or_gt_of_ne hne with hlt | hgt
     · obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn hlt
@@ -636,12 +636,12 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet Triod := by
           rcases p'.property with ⟨_, h⟩ | ⟨h, _⟩
           · linarith
           · exact h
-        exact hs hp's ⟨⟨0, by simp [hp'1]⟩, ⟨q', hp'q.symm⟩⟩
+        exact hs hp's ⟨⟨0, by simp only [Rat.cast_zero, hp'1]⟩, ⟨q', hp'q.symm⟩⟩
       · have hp1 : p.val.1 = 0 := by
           rcases p.property with ⟨_, h⟩ | ⟨h, _⟩
           · exact (hq0 (hpq.symm.trans h)).elim
           · exact h
-        exact hs hps ⟨⟨0, by simp [hp1]⟩, ⟨q, hpq.symm⟩⟩
+        exact hs hps ⟨⟨0, by simp only [Rat.cast_zero, hp1]⟩, ⟨q, hpq.symm⟩⟩
     · obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn hgt
       have hqmem : (q : ℝ) ∈ (fun p : Triod ↦ p.val.2) '' s :=
         (hsc.image _ (continuous_snd.comp continuous_subtypeVal).continuousOn).ordConnected.out
@@ -658,12 +658,12 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet Triod := by
           rcases p'.property with ⟨_, h⟩ | ⟨h, _⟩
           · linarith
           · exact h
-        exact hs hp's ⟨⟨0, by simp [hp'1]⟩, ⟨q', hp'q.symm⟩⟩
+        exact hs hp's ⟨⟨0, by simp only [Rat.cast_zero, hp'1]⟩, ⟨q', hp'q.symm⟩⟩
       · have hp1 : p.val.1 = 0 := by
           rcases p.property with ⟨_, h⟩ | ⟨h, _⟩
           · exact (hq0 (hpq.symm.trans h)).elim
           · exact h
-        exact hs hps ⟨⟨0, by simp [hp1]⟩, ⟨q, hpq.symm⟩⟩
+        exact hs hps ⟨⟨0, by simp only [Rat.cast_zero, hp1]⟩, ⟨q, hpq.symm⟩⟩
 
 /-- `Triod` has covering dimension at most one (union of two zero-dimensional pieces: rational
 points and irrational points). -/
@@ -868,12 +868,12 @@ theorem not_embeddableInRealLine : ¬EmbeddableInRealLine Triod := by
         have hza : z = a := hf.injective hfz
         have ha0 : a = origin := hmeet a haA (hza ▸ hzB)
         rw [ha0] at h1; exact lt_irrefl _ h1
-  have h01 : origin ∈ A₁ := ⟨0, trivial, Subtype.ext (by simp [origin])⟩
-  have h02 : origin ∈ A₂ := ⟨0, trivial, Subtype.ext (by simp [origin])⟩
+  have h01 : origin ∈ A₁ := ⟨0, trivial, Subtype.ext (by simp only [Icc.coe_zero, origin])⟩
+  have h02 : origin ∈ A₂ := ⟨0, trivial, Subtype.ext (by simp only [Icc.coe_zero, origin])⟩
   have h03 : origin ∈ A₃ := ⟨0, trivial, Subtype.ext (by simp [origin])⟩
-  have hp1 : p₁ ∈ A₁ := ⟨1, trivial, Subtype.ext (by simp [p₁])⟩
-  have hp2 : p₂ ∈ A₂ := ⟨1, trivial, Subtype.ext (by simp [p₂])⟩
-  have hp3 : p₃ ∈ A₃ := ⟨1, trivial, Subtype.ext (by simp [p₃])⟩
+  have hp1 : p₁ ∈ A₁ := ⟨1, trivial, Subtype.ext (by simp only [Icc.coe_one, p₁])⟩
+  have hp2 : p₂ ∈ A₂ := ⟨1, trivial, Subtype.ext (by simp only [Icc.coe_one, p₂])⟩
+  have hp3 : p₃ ∈ A₃ := ⟨1, trivial, Subtype.ext (by simp only [Icc.coe_one, p₃])⟩
   have hm12 : ∀ z ∈ A₁, z ∈ A₂ → z = origin := by
     rintro z ⟨t, _, rfl⟩ ⟨s, _, hs⟩
     have h1 := congrArg (fun w : Triod ↦ w.val.1) hs
@@ -1004,7 +1004,7 @@ def scalePt (t : I) (x : BouquetOfCubes) : BouquetOfCubes :=
   ⟨fun k ↦ ⟨(t : ℝ) * (x.val k : ℝ), mul_nonneg t.property.1 (x.val k).property.1,
       by nlinarith [t.property.1, t.property.2, (x.val k).property.1, (x.val k).property.2]⟩,
     let ⟨n, hn⟩ := x.property
-    ⟨n, fun k hk ↦ Subtype.ext (by simp [hn k hk])⟩⟩
+    ⟨n, fun k hk ↦ Subtype.ext (by simp only [hn k hk, Icc.coe_zero, mul_zero])⟩⟩
 
 /-- `BouquetOfCubes` is preconnected (star-shaped at `origin`). -/
 theorem preconnectedSpace : PreconnectedSpace BouquetOfCubes := by
@@ -1081,7 +1081,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace BouquetOfCubes := by
       exact isOpen_iInter_of_finite fun k ↦ isOpen_lt
         (((continuous_subtypeVal.comp ((continuous_apply k.val).comp continuous_subtypeVal)).sub
           continuous_const).abs) continuous_const
-    have hxV : x ∈ V := ⟨hk₀, fun k ↦ by simpa using hrpos k⟩
+    have hxV : x ∈ V := ⟨hk₀, fun k ↦ by simpa only [sub_self, abs_zero] using hrpos k⟩
     have hVU : V ⊆ U := by
       intro y hy
       apply (mem_nhds_iff.1 hU).choose_spec.1

@@ -132,7 +132,7 @@ theorem isSignatureInvolution (hb : b.IsSymm) : IsSignatureInvolution ρ b d.inv
     have hc' : ∀ h : c ≠ 0, 0 < -b c c := fun h => by simpa using d.negDefOn c hc h
     by_cases h : a = 0
     · subst h
-      have := hc' fun h => hv (by simp [h])
+      have := hc' fun h => hv (by simp only [h, add_zero])
       simp only [map_zero]
       linarith
     · have := d.posDefOn a ha h
@@ -249,7 +249,7 @@ variable {k V₁ V₂ : Type*} [CommRing k] [AddCommGroup V₁] [Module k V₁] 
   {b₁ : BilinForm k V₁} {b₂ : BilinForm k V₂}
 
 theorem neg (h : IsInvariantForm ρ₁ b₁) : IsInvariantForm ρ₁ (-b₁) where
-  isSymm := ⟨fun x y => by simp [h.isSymm.eq x y]⟩
+  isSymm := ⟨fun x y => by simp only [LinearMap.neg_apply, h.isSymm.eq x y]⟩
   nondegenerate := ⟨fun x hx => h.nondegenerate.1 x fun y => by simpa using hx y,
     fun x hx => h.nondegenerate.2 x fun y => by simpa using hx y⟩
   map_map g v w := by simp only [LinearMap.neg_apply, h.map_map]
@@ -293,7 +293,7 @@ theorem congr {J : V₁ →ₗ[ℝ] V₁} (hJ : IsSignatureInvolution ρ₁ b₁
       ← e.apply_symm_apply v, hbe, LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply,
       hJ.selfAdjoint]
   · rw [LinearEquiv.conj_apply_apply, ← e.apply_symm_apply v, hbe, LinearEquiv.symm_apply_apply]
-    exact hJ.posDef _ (by simpa using hv)
+    exact hJ.posDef _ (by simpa only [ne_eq, EmbeddingLike.map_eq_zero_iff] using hv)
 
 theorem neg (hJ : IsSignatureInvolution ρ b J) : IsSignatureInvolution ρ (-b) (-J) :=
   ⟨fun v => by simp [hJ.apply_apply], fun g v => by simp [hJ.comm],
@@ -302,7 +302,7 @@ theorem neg (hJ : IsSignatureInvolution ρ b J) : IsSignatureInvolution ρ (-b) 
 theorem smul (hJ : IsSignatureInvolution ρ b J) {c : ℝ} (hc : 0 < c) :
     IsSignatureInvolution ρ (c • b) J :=
   ⟨hJ.apply_apply, hJ.comm, fun v w => by simp [hJ.selfAdjoint],
-    fun v hv => by simpa using mul_pos hc (hJ.posDef v hv)⟩
+    fun v hv => by simpa only [LinearMap.smul_apply, smul_eq_mul] using mul_pos hc (hJ.posDef v hv)⟩
 
 theorem prodMap {J₁ : V₁ →ₗ[ℝ] V₁} {J₂ : V₂ →ₗ[ℝ] V₂} (hJ₁ : IsSignatureInvolution ρ₁ b₁ J₁)
     (hJ₂ : IsSignatureInvolution ρ₂ b₂ J₂) :
@@ -436,7 +436,7 @@ theorem equivariantSignature_eq_of_isotropic_orthSum_neg [Finite G]
   have h := equivariantSignature_eq_zero_of_isotropic (hb₁.orthSum hb₂.neg) hL hiso
     (by rw [Module.finrank_prod]; exact hdim)
   rw [equivariantSignature_orthSum hb₁ hb₂.neg, equivariantSignature_neg hb₂] at h
-  exact sub_eq_zero.mp (by simpa [sub_eq_add_neg] using h)
+  exact sub_eq_zero.mp (by simpa only [sub_eq_add_neg] using h)
 
 end Laws
 
@@ -454,11 +454,11 @@ theorem posDef_of_basis {ι : Type*} [Fintype ι] {B : BilinForm K V} (e : Basis
     simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Finset.sum_eq_single i (fun j _ hj => by simp [show B (e j) (e i) = 0 from ho hj])
-      (by simp)]
+      (by simp only [Finset.mem_univ, not_true_eq_false, mul_eq_zero, IsEmpty.forall_iff])]
     ring
   obtain ⟨i, hi⟩ : ∃ i, e.repr v i ≠ 0 := by
     by_contra! h
-    exact hv (e.repr.injective (by ext i; simp [h]))
+    exact hv (e.repr.injective (by ext i; simp only [h, map_zero, Finsupp.coe_zero, Pi.zero_apply]))
   rw [hB]
   exact Finset.sum_pos' (fun j _ => mul_nonneg (mul_self_nonneg _) (hpos j).le)
     ⟨i, Finset.mem_univ _, mul_pos (mul_self_pos.mpr hi) (hpos i)⟩
@@ -807,7 +807,7 @@ theorem regMatrix_mul [Fintype ι] (A B : Matrix ι ι (MonoidAlgebra k G)) :
   simp only [regMatrix, Matrix.mul_apply, Fintype.sum_prod_type]
   rw [coeff_sum, Finsupp.finsetSum_apply, Finset.sum_comm]
   refine Finset.sum_congr rfl fun l _ => ?_
-  rw [coeff_mul_apply_left, Finsupp.sum_fintype _ _ (by simp)]
+  rw [coeff_mul_apply_left, Finsupp.sum_fintype _ _ (by simp only [zero_mul, implies_true])]
   exact Fintype.sum_equiv (Equiv.mulLeft g) _ _ fun x => by simp only [Equiv.coe_mulLeft,
       inv_mul_cancel_left, mul_inv_rev, mul_assoc]
 
@@ -993,7 +993,7 @@ theorem ratEquivariantSignature_eq_of_isotropic_orthSum_neg [Finite G]
   have h := ratEquivariantSignature_eq_zero_of_isotropic (hb₁.orthSum hb₂.neg) hL hiso
     (by rw [Module.finrank_prod]; exact hdim)
   rw [ratEquivariantSignature_orthSum hb₁ hb₂.neg, ratEquivariantSignature_neg hb₂] at h
-  exact sub_eq_zero.mp (by simpa [sub_eq_add_neg] using h)
+  exact sub_eq_zero.mp (by simpa only [sub_eq_add_neg] using h)
 
 /-- Tensoring with a positive definite rational form `(W, c)` multiplies the rational `Sign_G`
 by `χ_W`. -/

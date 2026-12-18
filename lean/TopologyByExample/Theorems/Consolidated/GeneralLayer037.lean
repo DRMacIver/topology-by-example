@@ -770,10 +770,10 @@ def paste {ι : Type*} [Countable ι] (i j : Plane → ι)
     change (i x = k ∧ g x ∈ s) ↔ j ((f k).e x) = k ∧ (f k).e x ∈ s
     constructor
     · rintro ⟨hx, h⟩
-      exact ⟨(matchPiece _ _).mp hx, by simpa [g, hx] using h⟩
+      exact ⟨(matchPiece _ _).mp hx, by simpa only [hx, g] using h⟩
     · rintro ⟨hx, h⟩
       have hi' := (matchPiece _ _).mpr hx
-      exact ⟨hi', by simpa [g, hi'] using h⟩
+      exact ⟨hi', by simpa only [hi', g] using h⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1142
 
@@ -971,7 +971,7 @@ private lemma misses_stage {X : Type*} {F : ℕ → Set X} (hd : Antitone F) (s 
     (hs : s.Finite) (h : ∀ x ∈ s, x ∉ ⋂ n, F n) : ∃ n, Disjoint s (F n) := by
   classical
   induction s, hs using Set.Finite.induction_on with
-  | empty => exact ⟨0, by simp⟩
+  | empty => exact ⟨0, by simp only [empty_disjoint]⟩
   | @insert a s ha hs ih =>
     obtain ⟨m, hm⟩ := ih (fun x hx ↦ h x (mem_insert_of_mem _ hx))
     obtain ⟨n, hn⟩ := not_forall.mp (fun hall ↦ h a (mem_insert _ _) (mem_iInter.mpr hall))
@@ -1158,7 +1158,7 @@ theorem common_closed {X : Type*} (t mu : TopologicalSpace X)
     (common : ∀ U : Set X, (@IsOpen X t U ∧ @IsOpen X mu U) ↔ (U = ∅ ∨ Uᶜ.Finite))
     (D : Set X) (ht : @IsClosed X t D) (hm : @IsClosed X mu D) :
     D = univ ∨ D.Finite := by
-  simpa using (common Dᶜ).mp ⟨ht.isOpen_compl, hm.isOpen_compl⟩
+  simpa only [compl_empty_iff, compl_compl] using (common Dᶜ).mp ⟨ht.isOpen_compl, hm.isOpen_compl⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1298.Minimal
 
@@ -1585,7 +1585,7 @@ def stepSubgroup : Subgroup (ℝ → F) where
   one_mem' := ⟨fun _ _ => rfl, fun _ => ⟨1, one_pos, fun _ _ => rfl⟩⟩
   mul_mem' := by
     rintro φ ψ ⟨hφ, hφ'⟩ ⟨hψ, hψ'⟩
-    refine ⟨fun t ht => by simp [hφ t ht, hψ t ht], fun t => ?_⟩
+    refine ⟨fun t ht => by simp only [Pi.mul_apply, hφ t ht, hψ t ht, mul_one], fun t => ?_⟩
     obtain ⟨ε, hε, h⟩ := hφ' t
     obtain ⟨δ, hδ, h'⟩ := hψ' t
     refine ⟨min ε δ, lt_min hε hδ, fun s hs => ?_⟩
@@ -1594,9 +1594,9 @@ def stepSubgroup : Subgroup (ℝ → F) where
     simp only [Pi.mul_apply, h s h1, h' s h2]
   inv_mem' := by
     rintro φ ⟨hφ, hφ'⟩
-    refine ⟨fun t ht => by simp [hφ t ht], fun t => ?_⟩
+    refine ⟨fun t ht => by simp only [Pi.inv_apply, hφ t ht, inv_one], fun t => ?_⟩
     obtain ⟨ε, hε, h⟩ := hφ' t
-    exact ⟨ε, hε, fun s hs => by simp [h s hs]⟩
+    exact ⟨ε, hε, fun s hs => by simp only [Pi.inv_apply, h s hs]⟩
 
 /-- The group of right-continuous step functions `ℝ → F` supported in `[0, 1)`. -/
 def Step : Type := ↥(stepSubgroup F)

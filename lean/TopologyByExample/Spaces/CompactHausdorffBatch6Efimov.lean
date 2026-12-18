@@ -576,7 +576,7 @@ private theorem exists_fedorchukData (h : Diamond) : Nonempty FedorchukData := b
     have hSsub : S ⊆ Iic μ := fun α hα ↦ not_lt.1 fun hlt ↦ hnot α hlt hα
     have hScnt : S.Countable := (countable_Iic_stageOrd μ).mono hSsub
     have hinj : Injective (fun δ : StageOrd ↦ (⟨eSched.symm ((β, γ), δ), by
-        simp [S]⟩ : S)) := fun δ₁ δ₂ h ↦
+        simp only [mem_ofPred_eq, Equiv.apply_symm_apply, S]⟩ : S)) := fun δ₁ δ₂ h ↦
       congrArg Prod.snd (eSched.symm.injective (congrArg Subtype.val h))
     have hle : ℵ₁ ≤ ℵ₀ := by
       rw [← hmkO]
@@ -1977,7 +1977,7 @@ private theorem exists_split_box_below {γ β : StageOrd} (hγβ : CovBy γ β) 
     subst hsub
     simpa only [V_eq, hξ, ↓reduceDIte] using hzV
   · exact hzU ⟨ξ.val, hξlt⟩ (Finset.mem_biUnion.2
-      ⟨⟨ξ, hξ⟩, Finset.mem_attach _ _, by simp [hξlt]⟩)
+      ⟨⟨ξ, hξ⟩, Finset.mem_attach _ _, by simp only [hξlt, ↓reduceDIte, Finset.mem_singleton]⟩)
 
 private theorem eq_of_no_split (D : FedorchukData) {lam : StageOrd} {x y : XSet D}
     (hag : Agree lam x.val y.val)
@@ -2897,7 +2897,7 @@ private theorem not_hasNontrivialConvergentSequence_XSet (D : FedorchukData)
     ((countable_range f).insert x).mono (hfib_sub.trans hcl_sub)
   have hle : (2 : Cardinal.{0}) ^ ℵ₁ ≤ ℵ₀ :=
     (two_pow_aleph_one_le_mk_fiber D (XSet_subset_XStage D lam x.property)
-      (by simp [Live, hd])).trans
+      (by simp only [Live, hd, Bool.false_eq_true, ne_eq, IsEmpty.forall_iff])).trans
       (Cardinal.mk_le_aleph0_iff.2 hfib_cnt.to_subtype)
   have hlt : (ℵ₀ : Cardinal.{0}) < 2 ^ ℵ₁ :=
     Cardinal.aleph0_lt_aleph_one.trans (Cardinal.cantor ℵ₁)

@@ -124,8 +124,8 @@ def point.dualHom : Hom (point.dual 0 dimLE_point) point where
 
 /-- The `0`-dimensional symmetric duality of the point. -/
 def point.duality : SymDuality point 0 dimLE_point where
-  toHtpyEquiv := HtpyEquiv.ofIso point.dualHom 1 (fun _ _ _ ↦ rfl) (by simp [point.dualHom])
-    (by simp [point.dualHom])
+  toHtpyEquiv := HtpyEquiv.ofIso point.dualHom 1 (fun _ _ _ ↦ rfl) (by simp only [dualHom, mul_one])
+    (by simp only [dualHom, mul_one])
   symm := by ext ⟨⟩ ⟨⟩; simp only [point, HtpyEquiv.ofIso, dualHom, transpose_f, eps, zero_add,
       pow_one, pow_zero, diagonal_one, transpose_one, mul_one, one_apply_eq]
 
@@ -663,7 +663,7 @@ variable [DecidableEq S]
 
 instance : Category (PermRep G S) where
   Hom X Y := homSubmodule X Y
-  id X := ⟨1, fun g i s j t ↦ by simp [Matrix.one_apply, Prod.ext_iff]⟩
+  id X := ⟨1, fun g i s j t ↦ by simp only [Matrix.one_apply, Prod.ext_iff, smul_left_cancel_iff]⟩
   comp f g := ⟨g.1 * f.1, mul_mem_homSubmodule g.2 f.2⟩
   id_comp f := Subtype.ext (Matrix.mul_one _)
   comp_id f := Subtype.ext (Matrix.one_mul _)

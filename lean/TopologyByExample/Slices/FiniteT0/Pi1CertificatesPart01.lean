@@ -62,7 +62,7 @@ theorem Pres.torsionFree_of_rels_eq_nil (P : Pres) (h : P.rels = []) : TorsionFr
   let f : P.Group →* FreeGroup (Fin P.gens) :=
     PresentedGroup.toGroup (f := FreeGroup.of) (by
       rintro _ ⟨r, hr, rfl⟩
-      simp [h] at hr)
+      simp only [h, List.not_mem_nil] at hr)
   refine TorsionFree.of_injective f ?_ (torsionFree_freeGroup _)
   intro x y hxy
   induction x using PresentedGroup.induction_on with
@@ -97,7 +97,7 @@ theorem freeAbelian2_normalForm (g : freeAbelian2.Group) :
   have hc := freeAbelian2_mul_comm
   obtain ⟨w, rfl⟩ := freeAbelian2.elem_surjective g
   refine freeAbelian2.elem_induction (Q := fun g => ∃ m n : ℤ, g = Ga ^ m * Gb ^ n)
-    ⟨0, 0, by simp⟩ (fun l w ⟨m, n, hw⟩ => ?_) w
+    ⟨0, 0, by simp only [Fin.isValue, zpow_ofNat, pow_zero, mul_one]⟩ (fun l w ⟨m, n, hw⟩ => ?_) w
   rw [hw]
   rcases freeAbelian2.elem_letter l with ⟨s, hs | hs⟩ | hs <;> rw [hs]
   · fin_cases s
@@ -178,7 +178,7 @@ theorem klein_conj' : Kb⁻¹ * Ka * Kb = Ka⁻¹ := by
 theorem klein_normalForm (g : klein.Group) : ∃ m n : ℤ, g = Ka ^ m * Kb ^ n := by
   obtain ⟨w, rfl⟩ := klein.elem_surjective g
   refine klein.elem_induction (Q := fun g => ∃ m n : ℤ, g = Ka ^ m * Kb ^ n)
-    ⟨0, 0, by simp⟩ (fun l w ⟨m, n, hw⟩ => ?_) w
+    ⟨0, 0, by simp only [Fin.isValue, zpow_ofNat, pow_zero, mul_one]⟩ (fun l w ⟨m, n, hw⟩ => ?_) w
   rw [hw]
   have hgen : ∀ m : ℤ, Kb * Ka ^ m = Ka ^ (-m) * Kb := fun m => by
     rw [zpow_neg, ← inv_zpow, ← klein_conj, conj_zpow]; group
@@ -229,7 +229,7 @@ def kleinAction : klein.Group →* Equiv.Perm ℤ :=
 theorem addRight_one_zpow_apply (m x : ℤ) : (Equiv.addRight (1 : ℤ) ^ m) x = x + m := by
   induction m using Int.induction_on generalizing x with
   | zero => simp only [zpow_ofNat, pow_zero, Equiv.Perm.coe_one, id_eq, add_zero]
-  | succ m ih => rw [zpow_add_one, Equiv.Perm.mul_apply, ih]; simp; omega
+  | succ m ih => rw [zpow_add_one, Equiv.Perm.mul_apply, ih]; simp only [Equiv.coe_addRight]; omega
   | pred m ih =>
     rw [zpow_sub_one, Equiv.Perm.mul_apply, ih]
     simp only [Equiv.Perm.inv_def, Equiv.addRight_symm, Equiv.coe_addRight]

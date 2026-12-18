@@ -155,7 +155,7 @@ variable [HasBinaryBiproducts V] {C D : ChainComplex V ℤ} (j : C ⟶ D)
 def coneFst : desusp (cone j) ⟶ C where
   f n := fstX j (n + 1) n (down_rel_succ n)
   comm' n n' h := by
-    obtain rfl : n = n' + 1 := by simp at h; omega
+    obtain rfl : n = n' + 1 := by simp only [ComplexShape.down_Rel] at h; omega
     simp only [desusp_X, homotopyCofiber_X, homotopyCofiber_d, neg_comp,
         d_fstX j (n' + 1 + 1) (n' + 1) n' (down_rel_succ _) (down_rel_succ _), neg_neg]
 
@@ -180,9 +180,9 @@ lemma inrX_eqToHom_fstX {a b k : ℤ} (h : a = b) (h' : (cone j).X a = (cone j).
 lemma inlX_eqToHom_fstX {c a b k : ℤ} (hc : (ComplexShape.down ℤ).Rel a c) (h : a = b)
     (h' : (cone j).X a = (cone j).X b) (hb : (ComplexShape.down ℤ).Rel b k) :
     inlX j c a hc ≫ eqToHom h' ≫ fstX j b k hb =
-      eqToHom (congrArg C.X (by simp at hc hb; omega : c = k)) := by
+      eqToHom (congrArg C.X (by simp only [ComplexShape.down_Rel] at hc hb; omega : c = k)) := by
   subst h
-  obtain rfl : c = k := by simp at hc hb; omega
+  obtain rfl : c = k := by simp only [ComplexShape.down_Rel] at hc hb; omega
   simp only [homotopyCofiber_X, eqToHom_refl, id_comp, inlX_fstX]
 
 end BottomRow
@@ -336,7 +336,7 @@ section OfSplit
 variable [HasBinaryBiproducts V] {J : StrictInvolution V} {N : ℤ}
 
 lemma coneMap_id {B D : ChainComplex V ℤ} (j : B ⟶ D) :
-    coneMap (j := j) (j' := j) (𝟙 B) (𝟙 D) (by simp) = 𝟙 _ := by
+    coneMap (j := j) (j' := j) (𝟙 B) (𝟙 D) (by simp only [id_comp, comp_id]) = 𝟙 _ := by
   ext i
   apply ext_from_X j (i - 1) i (down_rel_pred i) <;> simp
 
@@ -433,7 +433,7 @@ section Biprod
 /-- The morphism sending the basis vector `(i, s)` to `(e i, s)`. -/
 def ofFin {X Y : PermRep G S} (e : Fin X.rank → Fin Y.rank) : X ⟶ Y :=
   ⟨Matrix.of fun y x ↦ if y = (e x.1, x.2) then 1 else 0, fun g i s j t ↦ by
-    simp [Prod.ext_iff, smul_left_cancel_iff]⟩
+    simp only [Prod.ext_iff, Matrix.of_apply, smul_left_cancel_iff]⟩
 
 lemma ofFin_val {X Y : PermRep G S} (e : Fin X.rank → Fin Y.rank) (y : Y.Idx) (x : X.Idx) :
     (ofFin e).1 y x = if y = (e x.1, x.2) then 1 else 0 := rfl
@@ -468,7 +468,7 @@ lemma sum_ofFin_val_eq_zero {X Y : PermRep G S} {e : Fin X.rank → Fin Y.rank} 
       ↓reduceIte, mul_ite, mul_one, mul_zero, ite_self]
 
 lemma castAdd_ne_natAdd {a b : ℕ} (i : Fin a) (j : Fin b) : Fin.castAdd b i ≠ Fin.natAdd a j :=
-  fun h ↦ by have := congrArg Fin.val h; simp at this; omega
+  fun h ↦ by have := congrArg Fin.val h; simp only [Fin.val_castAdd, Fin.val_natAdd] at this; omega
 
 variable (X Y : PermRep G S)
 

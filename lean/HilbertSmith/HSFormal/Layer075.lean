@@ -220,7 +220,7 @@ def TI (i : ℕ) (g : d.G i) : Htpy ((d.aI i g⁻¹).comp (d.aI i g)) (Hom.id (W
   (d.BI i (g⁻¹, g)).congr rfl (by rw [inv_mul_cancel, aI_one])
 
 theorem TI_h (i : ℕ) (g : d.G i) : (d.TI i g).h = (d.BI i (g⁻¹, g)).h := by
-  simp [TI]
+  simp only [TI, Htpy.congr_h]
 
 /-- **(8.7)** `V_g = -a φ K + U b^* : a_g φ ≃ φ a_{g⁻¹}^*` at index `i`, `K` the shifted dual of
 `T_g` (`K_r = (-1)^{r+1} T^*_{N-r-1}`, l.700). -/
@@ -328,7 +328,7 @@ theorem tendsto_δB : Tendsto (fun m ↦ d.δB m) atTop (𝓝 0) := by
 theorem tendsto_TU_germ : Tendsto (fun i ↦ ((d.TU (germMesh i) : ℝ) + 1) *
     mesh 16 (germMesh i)) atTop (𝓝 0) := by
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
-    (tendsto_comp_germ (by simpa using d.tendsto_TUbound.add tendsto_mesh_atTop))
+    (tendsto_comp_germ (by simpa only [add_zero] using d.tendsto_TUbound.add tendsto_mesh_atTop))
     (fun i ↦ mul_nonneg (by positivity) (mesh_nonneg _)) fun i ↦ ?_
   have := d.TU_mul_le (germMesh i)
   simp only

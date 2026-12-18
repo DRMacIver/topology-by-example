@@ -545,7 +545,7 @@ theorem bddAbove_supTerm (x : ℕ → Bool) : BddAbove (range (supTerm x)) :=
 def sup01 (x : ℕ → Bool) : ℝ := ⨆ n, supTerm x n
 
 theorem le_sup01 {x : ℕ → Bool} {n : ℕ} (h : x n = true) : rat01 n ≤ sup01 x :=
-  le_ciSup_of_le (bddAbove_supTerm x) n (by simp [supTerm, h])
+  le_ciSup_of_le (bddAbove_supTerm x) n (by simp only [supTerm, h, ↓reduceIte, Std.le_refl])
 
 theorem sup01_nonneg (x : ℕ → Bool) : 0 ≤ sup01 x :=
   le_ciSup_of_le (bddAbove_supTerm x) 0 (supTerm_nonneg x 0)
@@ -576,7 +576,7 @@ theorem sup01_update_true (x : ℕ → Bool) (n : ℕ) :
     · exact le_max_right _ _
     · rw [Function.update_of_ne hmn] at hm
       exact (le_sup01 hm).trans (le_max_left _ _)
-  · refine max_le (sup01_mono fun m hm => ?_) (le_sup01 (by simp))
+  · refine max_le (sup01_mono fun m hm => ?_) (le_sup01 (by simp only [Function.update_self]))
     rcases eq_or_ne m n with rfl | hmn
     · simp only [Function.update_self]
     · rwa [Function.update_of_ne hmn]
@@ -2402,7 +2402,7 @@ theorem exists_mem_oddPart (ha : Function.Injective a) (S : Finset X) {k : ℕ} 
         rwa [cell_eq_of_mem hwz] at this⟩
     rcases hodd' with h | h
     · exact key true h
-    · exact key false (by simpa using h)
+    · exact key false (by simpa only [Bool.not_eq_true] using h)
 
 theorem oddPart_nonempty_iff (ha : Function.Injective a) (S : Finset X) :
     (oddPart a S).Nonempty ↔ Odd S.card := by
@@ -2415,7 +2415,7 @@ theorem oddPart_nonempty_iff (ha : Function.Injective a) (S : Finset X) :
     obtain ⟨y, hy, -⟩ := exists_mem_oddPart (k := 0) (z := w) ha S
       (fun j hj => by
         rw [Nat.le_zero.1 hj]
-        simpa [cell_zero] using h)
+        simpa only [cell_zero, mem_univ, Finset.filter_true] using h)
     exact ⟨y, hy⟩
 
 /-! ### The retraction -/
@@ -2675,7 +2675,7 @@ theorem continuous_of_forall_subgroup {G Y : Type*} [Group G] [TopologicalSpace 
   obtain ⟨P, hP, hPU⟩ := h g U hU
   have hc : Filter.Tendsto (fun x => g⁻¹ * x) (𝓝 g) (𝓝 1) :=
     (show Continuous (fun x : G => g⁻¹ * x) from continuous_const.mul continuous_id).tendsto'
-      g 1 (by simp)
+      g 1 (by simp only [inv_mul_cancel])
   change f ⁻¹' U ∈ 𝓝 g
   refine Filter.mem_of_superset (hc hP : (fun x => g⁻¹ * x) ⁻¹' P ∈ 𝓝 g) fun x hx => ?_
   have := hPU _ hx
@@ -2683,7 +2683,7 @@ theorem continuous_of_forall_subgroup {G Y : Type*} [Group G] [TopologicalSpace 
 
 theorem lex_lt_of_digit {u v : ℕ → Bool} {j : ℕ} (h : ∀ i < j, u i = v i) (hu : u j = false)
     (hv : v j = true) : toLex u < toLex v :=
-  ⟨j, fun i hi => h i hi, by simp [hu, hv]⟩
+  ⟨j, fun i hi => h i hi, by simp only [Pi.toLex_apply, hu, hv, Bool.false_lt_true]⟩
 
 /-- **Continuity of the tree retraction.** -/
 theorem continuous_treeRetraction (ha : Function.Injective a) (x₀ : X) [TopologicalSpace X]
@@ -2702,7 +2702,7 @@ theorem continuous_treeRetraction (ha : Function.Injective a) (x₀ : X) [Topolo
     have hval : treeRetraction a x₀ g = x₀ := by rw [treeRetraction, dite_eq_right hg]
     rw [hval] at hU
     have hp0 : parOn univ p = 0 :=
-      parOn_eq_zero_of_mem_partitionSubgroup (fun _ _ _ => by simp) hp
+      parOn_eq_zero_of_mem_partitionSubgroup (fun _ _ _ => by simp only [mem_univ]) hp
     have hg0 : parOn univ g = 0 := by
       rw [← not_ne_iff, ← odd_iff_parOn_ne_zero]
       simpa only [mem_univ, Finset.filter_true, ← oddPart_nonempty_iff ha,

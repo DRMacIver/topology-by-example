@@ -369,7 +369,7 @@ instance nonempty : Nonempty Point := ⟨glue 0⟩
 instance nontrivial : Nontrivial Point :=
   ⟨⟨glue 0, glue 1, fun h ↦ by
     have := congrArg Prod.fst h
-    simp [glue] at this⟩⟩
+    simp only [ne_eq, glue, zero_ne_one] at this⟩⟩
 
 private theorem continuous_copy (m : ℤ) : Continuous (copy m) := by
   rw [continuous_def]
@@ -745,7 +745,7 @@ private theorem not_isCompact_rightHalf (m : ℤ) : ¬IsCompact (rightHalf m) :=
   let N : ℕ := t.sup id + 1
   have hmem : glue (m + (N : ℤ) + 1) ∈ rightHalf m := by
     refine ⟨by change m ≤ m + (N : ℤ) + 1; omega, fun heq ↦ ?_⟩
-    have := congrArg Prod.fst heq; simp [glue] at this; omega
+    have := congrArg Prod.fst heq; simp only [ne_eq, glue] at this; omega
   obtain ⟨n, hn, hgn⟩ := mem_iUnion₂.1 (ht hmem)
   have hnle : n ≤ t.sup id := Finset.le_sup (f := id) hn
   have hlt : m + (N : ℤ) + 1 < m + (n : ℤ) + 1 := hgn
@@ -794,7 +794,7 @@ private theorem isCutIntoTwoNonCompact_glue (m : ℤ) : IsCutIntoTwoNonCompact (
       · refine mem_iUnion.2 ⟨(m - p.1).toNat, ?_⟩
         have hlt : p.1 < m := hp'
         refine ⟨by change m - ((m - p.1).toNat : ℤ) - 1 ≤ p.1; omega, fun heq ↦ ?_⟩
-        have := congrArg Prod.fst heq; simp [glue] at this; omega
+        have := congrArg Prod.fst heq; simp only [ne_eq, glue, Int.ofNat_toNat] at this; omega
     obtain ⟨t, ht⟩ := hc.elim_finite_subcover (fun n : ℕ ↦ rightHalf (m - (n : ℤ) - 1))
       (fun n ↦ isOpen_rightHalf _) hcov
     let N : ℕ := t.sup id + 1
@@ -830,7 +830,7 @@ private theorem isCutIntoTwoNonCompact_glue (m : ℤ) : IsCutIntoTwoNonCompact (
     let N : ℕ := t.sup id + 1
     have hmem : glue (m + (N : ℤ) + 1) ∈ closure (rightHalf m) :=
       subset_closure ⟨by change m ≤ m + (N : ℤ) + 1; omega, fun heq ↦ by
-        have := congrArg Prod.fst heq; simp [glue] at this; omega⟩
+        have := congrArg Prod.fst heq; simp only [ne_eq, glue] at this; omega⟩
     obtain ⟨n, hn, hgn⟩ := mem_iUnion₂.1 (ht hmem)
     have hnle : n ≤ t.sup id := Finset.le_sup (f := id) hn
     have hlt : m + (N : ℤ) + 1 < m + (n : ℤ) + 1 := hgn
@@ -936,7 +936,7 @@ private theorem isPreconnected_rightClosed (m : ℤ) :
       by_cases hx : x = ptB
       · subst hx; rw [copy_ptB]
         right; refine ⟨by change m ≤ m + (i.val : ℤ) + 1; omega, fun heq ↦ ?_⟩
-        have := congrArg Prod.fst heq; simp [glue] at this; omega
+        have := congrArg Prod.fst heq; simp only [ne_eq, glue] at this; omega
       · by_cases h0 : i.val = 0 ∧ x = ptA
         · left; rw [h0.1, h0.2, copy_ptA]; simp only [CharP.cast_eq_zero, add_zero]
         · right
@@ -1334,7 +1334,7 @@ private theorem homeomorph_is_shift (h : Point ≃ₜ Point) :
           ⟨z, by simp [hzA, hzB], by simp [copy, hzB]⟩
         by_cases hk : k = σm
         · subst hk; exact Or.inl hzmem
-        · exact Or.inr (mem_iUnion.2 ⟨k, by simp [hk, hzmem]⟩)
+        · exact Or.inr (mem_iUnion.2 ⟨k, by simp only [hk, ↓reduceIte, ne_eq, hzmem]⟩)
       have hdisj : Disjoint W
           (⋃ k : ℤ, if k = σm then ∅ else copy k '' ({ptA, ptB}ᶜ : Set RigidSquare)) := by
         refine Set.disjoint_left.2 fun p hpW hpO ↦ ?_
@@ -1389,7 +1389,7 @@ private theorem homeomorph_is_shift (h : Point ≃ₜ Point) :
           ⟨z, by simp [hzA, hzB], by simp [copy, hzB]⟩
         by_cases hk : k = m
         · subst hk; exact Or.inl hzmem
-        · exact Or.inr (mem_iUnion.2 ⟨k, by simp [hk, hzmem]⟩)
+        · exact Or.inr (mem_iUnion.2 ⟨k, by simp only [hk, ↓reduceIte, ne_eq, hzmem]⟩)
       have hdisj : Disjoint W
           (⋃ k : ℤ, if k = m then ∅ else copy k '' ({ptA, ptB}ᶜ : Set RigidSquare)) := by
         refine Set.disjoint_left.2 fun p hpW hpO ↦ ?_
@@ -1428,7 +1428,7 @@ private theorem homeomorph_is_shift (h : Point ≃ₜ Point) :
       intro z
       have hz : copy σm z ∈ h '' (copy m '' univ) := himg_eq.symm ▸ ⟨z, mem_univ _, rfl⟩
       obtain ⟨p, ⟨x, -, rfl⟩, hp⟩ := hz
-      exact ⟨x, by simpa [hp] using h.symm_apply_apply (copy m x)⟩
+      exact ⟨x, by simpa only [hp] using h.symm_apply_apply (copy m x)⟩
     choose f hf using hmem
     choose g hg using hmem_inv
     let e : RigidSquare ≃ₜ RigidSquare :=
@@ -1437,9 +1437,9 @@ private theorem homeomorph_is_shift (h : Point ≃ₜ Point) :
         left_inv := fun x ↦ copy_injective m (by rw [← hg (f x), ← hf x, h.symm_apply_apply])
         right_inv := fun z ↦ copy_injective σm (by rw [← hf (g z), ← hg z, h.apply_symm_apply])
         continuous_toFun := (isClosedEmbedding_copy σm).isInducing.continuous_iff.2
-          (by simpa [Function.comp_def, hf] using h.continuous.comp (continuous_copy m))
+          (by simpa only [comp_def, hf] using h.continuous.comp (continuous_copy m))
         continuous_invFun := (isClosedEmbedding_copy m).isInducing.continuous_iff.2
-          (by simpa [Function.comp_def, hg] using h.symm.continuous.comp (continuous_copy σm)) }
+          (by simpa only [comp_def, hg] using h.symm.continuous.comp (continuous_copy σm)) }
     have hid : e = Homeomorph.refl RigidSquare := RigidSquare.rigidSpace.out e
     refine ⟨σm, fun x ↦ ?_⟩
     have hfx : f x = x := congrArg (fun k : RigidSquare ≃ₜ RigidSquare ↦ k x) hid
@@ -1596,8 +1596,8 @@ private theorem shift {K : Set Space} (hK : IsCompact K) {y : Space}
   let g : Space ≃ₜ Space :=
     { toFun := fun x ↦ x + v (toNabla x)
       invFun := fun x ↦ x + -v (toNabla x)
-      left_inv := fun x ↦ by dsimp; rw [hadd, add_neg_cancel_right]
-      right_inv := fun x ↦ by dsimp; rw [hsub, neg_add_cancel_right]
+      left_inv := fun x ↦ by dsimp only; rw [hadd, add_neg_cancel_right]
+      right_inv := fun x ↦ by dsimp only; rw [hsub, neg_add_cancel_right]
       continuous_toFun := continuous_id.add (hv.comp isQuotientMap_toNabla.continuous)
       continuous_invFun := continuous_id.add (hv.comp isQuotientMap_toNabla.continuous).neg }
   refine ⟨g, fun x hx ↦ ?_, ?_⟩
@@ -2063,7 +2063,7 @@ private theorem isolated (a : OmegaOne) (ha : IsOpen ({a} : Set OmegaOne)) :
   simpa only [image_singleton] using OnePoint.isOpenEmbedding_coe.isOpenMap _ ha
 
 private theorem open_base : IsOpen ({base} : Set Coord) :=
-  isolated ⊥ (by simp)
+  isolated ⊥ (by simp only [SuccOrder.isOpen_singleton_bot])
 
 private theorem move_base : ∃ e : Coord ≃ₜ Coord, e base ≠ base := by
   classical
@@ -2212,8 +2212,8 @@ private theorem continuous_shift (r : ℚ) : Continuous (shift r) := by
 def translation (r : ℚ) : IrrationalSlope ≃ₜ IrrationalSlope where
   toFun := shift r
   invFun := shift (-r)
-  left_inv p := ext (by simp [shift]) rfl
-  right_inv p := ext (by simp [shift]) rfl
+  left_inv p := ext (by simp only [shift, x_mk, add_neg_cancel_right, y_mk]) rfl
+  right_inv p := ext (by simp only [shift, x_mk, neg_add_cancel_right, y_mk]) rfl
   continuous_toFun := continuous_shift r
   continuous_invFun := continuous_shift (-r)
 

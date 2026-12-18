@@ -641,8 +641,8 @@ private theorem kinSpace_contractible : ContractibleSpace KinSpace := by
     split_ifs with hs
     · have hmul : 1 - 2 * (s : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [s.property.1]⟩
       rcases hp with ⟨hr, hz⟩ | (⟨hr, hz⟩ | ⟨t, ht, z, hz, rfl⟩)
-      · exact Or.inl ⟨by simpa [rad] using hr, by simp [hz]⟩
-      · exact Or.inr (Or.inl ⟨by simpa [rad] using hr,
+      · exact Or.inl ⟨by simpa only [rad, sqrt_le_one] using hr, by simp only [hz, mul_zero]⟩
+      · exact Or.inr (Or.inl ⟨by simpa only [rad, sqrt_eq_one] using hr,
           mul_nonneg hmul.1 hz.1, by nlinarith [hmul.2, hz.2]⟩)
       · exact Or.inr (Or.inr ⟨t, ht, (1 - 2 * (s : ℝ)) * z,
           ⟨mul_nonneg hmul.1 hz.1, by nlinarith [hmul.2, hz.2]⟩, rfl⟩)
@@ -1448,7 +1448,7 @@ private lemma isClosed_treeRel :
   · subst ht
     by_cases h0 : t₁ = 0
     · subst h0
-      have hne : surjPol c₁ ≠ surjPol c₂ := fun h ↦ hnot ⟨rfl, by simp [h]⟩
+      have hne : surjPol c₁ ≠ surjPol c₂ := fun h ↦ hnot ⟨rfl, by simp only [↓reduceIte, h]⟩
       have hcne : c₁ ≠ c₂ := fun h ↦ hne (congrArg surjPol h)
       obtain ⟨N, hN⟩ : ∃ N : ℕ, c₁ N ≠ c₂ N := Function.ne_iff.1 hcne
       let U : Set ((Cantor × I) × (Cantor × I)) :=
@@ -2168,7 +2168,7 @@ private lemma countableDimensional_upperTree (N : ℕ) :
     have hmem : ∀ q j, q = p → j = k → y ∈ Subtype.val '' Z q j := by
       rintro _ _ rfl rfl
       exact ⟨⟨y, hp⟩, hk, rfl⟩
-    exact hmem _ _ (by simp [Nat.unpair_pair]) (by simp)
+    exact hmem _ _ (by simp only [Nat.unpair_pair, Fin.eta, Equiv.symm_apply_apply]) (by simp only)
   · have hW : ∀ S : Set T, (∃ p k, S = Subtype.val ⁻¹' (Subtype.val '' Z p k)) ∨ S = ∅ →
         ZeroDimensionalSpace S := by
       rintro S (⟨p, k, rfl⟩ | rfl)
@@ -2407,7 +2407,7 @@ private theorem sq_norm_truncate (N : ℕ) (x : CompleteErdosSpace) :
   rw [tsum_eq_sum (s := Finset.range N) (fun i hi ↦ by
     have hge : ¬ i < N := by simpa only [not_lt, Finset.mem_range] using hi
     rw [CompleteErdosSpace.truncate_apply]
-    simp [hge])]
+    simp only [hge, ↓reduceIte, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow])]
   refine Finset.sum_congr rfl fun i hi ↦ ?_
   have hlt : i < N := Finset.mem_range.mp hi
   rw [CompleteErdosSpace.truncate_apply]
@@ -2452,7 +2452,7 @@ private theorem prefixCone_continuous (N : ℕ) (x : CompleteErdosSpace) :
     rw [Metric.continuousAt_iff]
     intro ε hε
     let R : ℝ := ε⁻¹ + ‖(CompleteErdosSpace.truncate N x).val‖ + (N : ℝ)
-    have hR : 0 < 1 + R := by dsimp [R]; positivity
+    have hR : 0 < 1 + R := by dsimp only [R]; positivity
     refine ⟨(1 + R)⁻¹, inv_pos.mpr hR, fun w hw ↦ ?_⟩
     by_cases hwp : w = CompleteErdosInfinity.point
     · subst hwp
@@ -2546,7 +2546,7 @@ private theorem eq_q_of_prefix_disjoint {f : CompleteErdosInfinity → CompleteE
         (CompleteErdosSpace.truncate N x).val i = x.val i
     ring
   have hmem_p : f CompleteErdosInfinity.point ∈ range (f ∘ prefixCone N x) :=
-    ⟨CompleteErdosInfinity.point, by simp [prefixCone]⟩
+    ⟨CompleteErdosInfinity.point, by simp only [Function.comp_apply, prefixCone, ↓reduceDIte]⟩
   exact hsing hmem_x hmem_p
 
 private def prefixSet (F : Set CompleteErdosSpace) (a : CompleteErdosSpace) (N : ℕ) :
@@ -2590,7 +2590,7 @@ private theorem exists_greedy_step {F : Set CompleteErdosSpace}
   rw [Metric.tendsto_atTop] at htend
   obtain ⟨N₀, hN₀⟩ := htend ((1 / 2 : ℝ) ^ (j + 1)) hrad
   let N : ℕ := max N₀ (s.cut + 1)
-  have hN_gt : s.cut < N := by dsimp [N]; omega
+  have hN_gt : s.cut < N := by dsimp only [N]; omega
   have htail : ‖s.pt.val - (CompleteErdosSpace.truncate N s.pt).val‖ < (1 / 2 : ℝ) ^ (j + 1) := by
     have hd := hN₀ N (le_max_left _ _)
     change dist (CompleteErdosSpace.truncate N s.pt).val s.pt.val < _ at hd
@@ -2690,7 +2690,7 @@ private theorem no_closed_bounded_avoiding_prefix {F : Set CompleteErdosSpace}
   obtain ⟨_, ⟨a₀, ha₀, rfl⟩, ha₀_gt⟩ :=
     exists_lt_of_lt_csSup hne0 (sub_lt_self (maxSq F x₀ 0) (by norm_num : (0 : ℝ) < 1))
   let s₀ : GreedyState F 0 :=
-    ⟨a₀, 0, ha₀.1, x₀, 0, ha₀, by simpa using ha₀_gt⟩
+    ⟨a₀, 0, ha₀.1, x₀, 0, ha₀, by simpa only [one_div, pow_zero] using ha₀_gt⟩
   let step : ∀ j, GreedyState F j → GreedyState F (j + 1) :=
     fun _ s ↦ Classical.choose (exists_greedy_step s)
   let seq : ∀ j, GreedyState F j := Nat.rec s₀ step
@@ -2770,7 +2770,7 @@ private theorem no_closed_bounded_avoiding_prefix {F : Set CompleteErdosSpace}
     change dist x.val (seq j).pt.val < ε / 4
     rw [dist_eq_norm]
     have hsub : x.val - (seq j).pt.val = lp.single 2 L ((1 / 2 : ℝ) ^ k - (seq j).pt.val L) := by
-      dsimp [x]; abel
+      dsimp only [x]; abel
     rw [hsub, lp.norm_single (by norm_num), Real.norm_eq_abs, abs_of_nonneg (by linarith)]
     linarith
   have hx_notU : x ∉ U := by
@@ -2782,7 +2782,7 @@ private theorem no_closed_bounded_avoiding_prefix {F : Set CompleteErdosSpace}
     Set.ne_empty_iff_nonempty.mp fun hempty ↦ hx_notU ⟨L + 1, hempty⟩
   have hy_prev : y ∈ prefixSet F (seq j).prevPt (seq j).prevCut := by
     refine ⟨hy.1, fun i hi ↦ ?_⟩
-    have hj_ne : j ≠ 0 := by dsimp [j]; omega
+    have hj_ne : j ≠ 0 := by dsimp only [ne_eq, j]; omega
     obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hj_ne
     have hpc : (seq j).prevCut = (seq j).cut := by rw [hm]; exact (hstep m).2.2.1
     have hlt : (seq j).cut < L := (hstep j).1
@@ -3080,7 +3080,7 @@ private theorem active_at_depth (x : Space) (j : Word) (hj : x.val j ≠ 0) (n :
     by_cases he : (k :: u).length = n
     · exact ⟨_, he, hj⟩
     have hu : x.val u ≠ 0 := (parent_eq x hj).trans_ne (mul_pos (scale_pos _) (attach_pos _)).ne'
-    exact ih hu (by simp at hn he; omega)
+    exact ih hu (by simp only [List.length_cons] at hn he; omega)
 
 private theorem root_active {x : Space} (h : x ≠ point [] 0) : x.val [] ≠ 0 := by
   have hact : ∃ j, x.val j ≠ 0 := by
@@ -3162,17 +3162,17 @@ private theorem branchTree_hasCountableDispersionSet : HasCountableDispersionSet
     div_lt_div_of_pos_right hlt (scale_pos w)
   obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn (sub_lt_sub_right hdiv_lt (Real.sqrt 2))
   let r : ℝ := (q : ℝ) + Real.sqrt 2
-  have hr1 : x.val w / scale w < r := by dsimp [r]; linarith
-  have hr2 : r < y.val w / scale w := by dsimp [r]; linarith
+  have hr1 : x.val w / scale w < r := by dsimp only [r]; linarith
+  have hr2 : r < y.val w / scale w := by dsimp only [r]; linarith
   have hr0 : 0 < r := lt_of_le_of_lt (div_nonneg (bounds x w).1 (scale_pos w).le) hr1
   have hrle1 : r ≤ 1 := hr2.le.trans ((div_le_one (scale_pos w)).2 (bounds y w).2)
   let c : ℝ := scale w * r
   have hxc : x.val w < c := by
     have := (div_lt_iff₀ (scale_pos w)).1 hr1
-    dsimp [c]; linarith
+    dsimp only [c]; linarith
   have hcy : c < y.val w := by
     have := (lt_div_iff₀ (scale_pos w)).1 hr2
-    dsimp [c]; linarith
+    dsimp only [c]; linarith
   let U : Set Space := {z : Space | z.val w < c}
   let V : Set Space := {z : Space | c < z.val w}
   have hUo : IsOpen U := isOpen_lt ((coordinate_continuous w).comp continuous_subtypeVal)
@@ -3532,7 +3532,7 @@ private lemma cDot_eq_mul_star_re (z w : ℂ) : cDot z w = (z * star w).re := by
 private lemma cubeRoot_sum_zero : ∑ i : Fin 3, cubeRoot i = 0 := by
   rw [Fin.sum_univ_three]
   apply Complex.ext
-  · simp [cubeRoot]; ring
+  · simp only [cubeRoot, one_div, Complex.add_re, Complex.one_re, Complex.zero_re]; ring
   · simp only [cubeRoot, one_div, Complex.add_im, Complex.one_im, zero_add, add_neg_cancel,
       Complex.zero_im]
 
@@ -3963,7 +3963,7 @@ private lemma continuous_arcMeasure : Continuous (arcMeasure q x₀) := by
             abs_of_nonneg (by positivity : (0 : ℝ) ≤ (1 / 2 : ℝ) ^ n)]
           exact mul_le_mul_of_nonneg_left (hdiff n) (by positivity)
   rw [tsum_mul_right, tsum_geometric_two] at hle
-  have h4δ : 2 * (2 * δ) < ε := by dsimp [δ]; linarith
+  have h4δ : 2 * (2 * δ) < ε := by dsimp only [δ]; linarith
   linarith
 
 /-! ### Part 3: Contraction along `arcHull x₀ x` -/
@@ -4021,7 +4021,7 @@ include hX in
 private lemma contractFun_one (hq : DenseRange q) (x : X) :
     contractFun hX x₀ q hq (1, x) = x₀ :=
   ((exists_unique_arcPoint hX x₀ q hq 1 x).choose_spec.2 x₀
-    ⟨left_mem_arcHull x₀ x, by simp⟩).symm
+    ⟨left_mem_arcHull x₀ x, by simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add]⟩).symm
 
 include hX in
 private lemma continuousAt_contractFun_base (hq : DenseRange q) (t : I) :

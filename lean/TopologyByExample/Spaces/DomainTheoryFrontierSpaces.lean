@@ -231,7 +231,7 @@ namespace LowerOpenUnit
 instance : TopologicalSpace LowerOpenUnit where
   IsOpen U := ∃ a ∈ Set.Icc (0 : ℝ) 1, U = {y : LowerOpenUnit | y.val.val < a}
   isOpen_univ := ⟨1, ⟨by norm_num, le_rfl⟩, by
-    ext y; simp [y.val.property.2]⟩
+    ext y; simp only [mem_univ, mem_ofPred_eq, y.val.property.2]⟩
   isOpen_inter s t hs ht := by
     obtain ⟨a, ha, rfl⟩ := hs
     obtain ⟨b, hb, rfl⟩ := ht
@@ -304,12 +304,12 @@ instance instCSpace : CSpace LowerOpenUnit where
     obtain ⟨a, ha, rfl⟩ := hU
     have hxa : x.val.val < a := hx
     let m : ℝ := (x.val.val + a) / 2
-    have hm0 : 0 < m := by have := x.val.property.1; dsimp [m]; linarith
-    have hm1 : m < 1 := by have := ha.2; dsimp [m]; linarith
+    have hm0 : 0 < m := by have := x.val.property.1; dsimp only [m]; linarith
+    have hm1 : m < 1 := by have := ha.2; dsimp only [m]; linarith
     let y : LowerOpenUnit := ⟨⟨m, hm0, hm1⟩⟩
-    refine ⟨y, by change m < a; dsimp [m]; linarith,
+    refine ⟨y, by change m < a; dsimp only [m]; linarith,
       mem_interior.2 ⟨{z : LowerOpenUnit | z.val.val < m}, ?_, isOpen_lt m,
-        by change x.val.val < m; dsimp [m]; linarith⟩⟩
+        by change x.val.val < m; dsimp only [m]; linarith⟩⟩
     intro z hz
     rw [saturation_singleton_eq, mem_ofPred_eq, specLE_iff]
     exact le_of_lt hz
@@ -733,7 +733,7 @@ theorem not_scottTopologySpace : ¬ScottTopologySpace HofmannLawsonSpace := fun 
         ⟨by linarith [p₀.val.1.property.1],
           by linarith [min_le_right (ε / 2) ((1 - p₀.val.1.val) / 2)]⟩⟩
       refine ⟨x₁, hεsub ?_, fun hEq ↦ by
-        have := congrArg Subtype.val hEq; dsimp [x₁] at this; linarith⟩
+        have := congrArg Subtype.val hEq; dsimp only [x₁] at this; linarith⟩
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, abs_lt]
       have hδle : δ ≤ ε / 2 := min_le_left _ _
       constructor <;> dsimp [x₁] <;> linarith
@@ -743,7 +743,7 @@ theorem not_scottTopologySpace : ¬ScottTopologySpace HofmannLawsonSpace := fun 
       let x₁ : Set.Icc (0 : ℝ) 1 := ⟨p₀.val.1.val - δ,
         ⟨by linarith [min_le_right (ε / 2) (p₀.val.1.val / 2)], by linarith [p₀.val.1.property.2]⟩⟩
       refine ⟨x₁, hεsub ?_, fun hEq ↦ by
-        have := congrArg Subtype.val hEq; dsimp [x₁] at this; linarith⟩
+        have := congrArg Subtype.val hEq; dsimp only [x₁] at this; linarith⟩
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, abs_lt]
       have hδle : δ ≤ ε / 2 := min_le_left _ _
       constructor <;> dsimp [x₁] <;> linarith
@@ -1521,7 +1521,7 @@ instance instSoberSpace : SoberSpace TwoOmegaOneTopScottSpace where
     · have hFuniv : F = univ := compl_empty_iff.1 hEq
       refine ⟨⟨Sum.inr ()⟩, subset_antisymm (hFuniv ▸ subset_univ _) fun _ _ ↦ ?_⟩
       exact specLE_iff.2 (Or.inl rfl)
-    · have hFeq : F = (basicOpen α β)ᶜ := compl_injective (by simpa [compl_compl] using hEq)
+    · have hFeq : F = (basicOpen α β)ᶜ := compl_injective (by simpa only [compl_compl] using hEq)
       let F₁ : Set TwoOmegaOneTopScottSpace := (basicOpen α ⊥)ᶜ
       let F₂ : Set TwoOmegaOneTopScottSpace := (basicOpen ⊥ β)ᶜ
       have hF₁cl : IsClosed F₁ := isClosed_compl_iff.2 (Or.inr ⟨α, ⊥, hα, Or.inl rfl, rfl⟩)
@@ -1798,7 +1798,7 @@ namespace SpecRealSpace
 
 instance : TopologicalSpace SpecRealSpace where
   IsOpen U := U = ∅ ∨ ((⟨none⟩ : SpecRealSpace) ∈ U ∧ Uᶜ.Finite)
-  isOpen_univ := Or.inr ⟨trivial, by simp⟩
+  isOpen_univ := Or.inr ⟨trivial, by simp only [compl_univ, finite_empty]⟩
   isOpen_inter s t hs ht := by
     rcases hs with rfl | ⟨hs0, hsfin⟩
     · exact Or.inl (empty_inter t)
@@ -2025,7 +2025,7 @@ private theorem ntle_trans {x y z : NatTwoTopsAlexSpace} (hxy : ntle x y) (hyz :
     · rw [hy] at hyR; simp only [Sum.isRight_inl, Bool.false_eq_true] at hyR
   · rcases hyz with rfl | ⟨_, hzR⟩ | ⟨n', k, hy', hz, hnk⟩
     · exact Or.inr (Or.inr ⟨m, n, hx, hy, hmn⟩)
-    · exact Or.inr (Or.inl ⟨by simp [hx], hzR⟩)
+    · exact Or.inr (Or.inl ⟨by simp only [hx, Sum.isLeft_inl], hzR⟩)
     · have hn : n = n' := Sum.inl.inj (hy.symm.trans hy')
       exact Or.inr (Or.inr ⟨m, k, hx, hz, le_trans hmn (hn ▸ hnk)⟩)
 
@@ -2139,7 +2139,7 @@ instance instNoetherianSpace : NoetherianSpace NatTwoTopsAlexSpace := by
     refine ⟨{i}, fun x hx ↦ mem_biUnion (Finset.mem_singleton_self i) ?_⟩
     have hle : ntle ⟨Sum.inl m₀⟩ x := by
       cases hxv : x.val with
-      | inr b => exact Or.inr (Or.inl ⟨rfl, by simp [hxv]⟩)
+      | inr b => exact Or.inr (Or.inl ⟨rfl, by simp only [hxv, Sum.isRight_inr]⟩)
       | inl m => exact Or.inr (Or.inr ⟨m₀, m, rfl, hxv,
           Nat.find_min' hex (NatTwoTopsAlexSpace.ext hxv ▸ hx)⟩)
     exact hU i _ hi x hle

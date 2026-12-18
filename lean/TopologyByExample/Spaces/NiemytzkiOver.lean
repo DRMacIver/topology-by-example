@@ -115,7 +115,7 @@ theorem closure_iUnion_insert_disc_subset {C : Set ℝ} {r : ℝ → ℝ} (hr : 
     obtain ⟨x, hxC, hw⟩ := hw
     rcases hw with rfl | hw
     · have := hVpos _ hwU
-      simp at this
+      simp only [toPlane_axisPt, lt_self_iff_false] at this
     · refine hz2 x hxC ?_
       have hρ : 0 < r x / 2 := half_pos (hr x hxC)
       have := mem_planeDisc_two_mul_of_dist_lt hρ (q := w.toPlane) hw hpos hwU
@@ -137,7 +137,7 @@ theorem closure_iUnion_insert_disc_subset {C : Set ℝ} {r : ℝ → ℝ} (hr : 
     have hxa : x ≠ a := fun h ↦ ha (h ▸ subset_closure hxC)
     rcases hwN with rfl | hwN
     · rcases hw with h | h
-      · exact hxa (by simpa [a] using (congrArg (fun p ↦ p.toPlane.1) h).symm)
+      · exact hxa (by simpa only [toPlane_axisPt, a] using (congrArg (fun p ↦ p.toPlane.1) h).symm)
       · exact notMem_disc_of_mem_axis (show w ∈ axis from hzero.symm) h
     · rcases hw with rfl | hw
       · exact notMem_disc_of_mem_axis (show axisPt x ∈ axis by simp [axis]) hwN
@@ -170,7 +170,7 @@ def overSet (A : Set ℝ) : Set Niemytzki := {p | p.toPlane.2 = 0 → p.toPlane.
 
 /-- The point `(a, 0)` lies over `A` when `a ∈ A`. -/
 theorem axisPt_mem_overSet {A : Set ℝ} {a : ℝ} (ha : a ∈ A) : axisPt a ∈ overSet A := by
-  simp [overSet, ha]
+  simp only [overSet, mem_ofPred_eq, toPlane_axisPt, ha, imp_self]
 
 /-- The open upper half-plane lies over every set. -/
 theorem compl_axis_subset_overSet (A : Set ℝ) : axisᶜ ⊆ overSet A := fun _ hp h ↦ (hp h).elim
@@ -267,7 +267,7 @@ theorem mk_axisOver : #(axisOver A) = #A := by
   · rintro ⟨y, hy⟩
     exact Subtype.ext (Subtype.ext (eq_axisPt hy).symm)
   · intro a
-    simp
+    simp only [toPlane_axisPt, Subtype.coe_eta]
 
 /-- The points of `S` off the axis are covered by countably many open sets whose closures miss
 a closed set `K` disjoint from `S`. -/

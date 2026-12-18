@@ -135,7 +135,7 @@ theorem exists_compact_shrinking_of_compact_closure {X : Type u} [TopologicalSpa
   have hBo : ∀ s, IsOpen (B s) := fun s => by
     subst hB; exact isOpen_iUnion fun t => isOpen_iUnion fun _ => hVo t
   have hBmem : ∀ s x, x ∈ B s ↔ ∃ t, lt t s ∧ x ∈ V t := fun s x => by
-    subst hB; simp
+    subst hB; simp only [mem_iUnion, exists_prop]
   -- `E s` is the closure of the part of `V s` not covered by earlier members.
   have hEcl : ∀ s, closure (V s \ B s) ⊆ closure (V s) ∩ (B s)ᶜ := fun s =>
     closure_minimal (fun x hx => ⟨subset_closure hx.1, hx.2⟩)
@@ -1376,7 +1376,7 @@ private lemma singular_cofinal_decomp
   have hf_cof : ∀ α : Iκ, ∃ ξ : J, α ≤ f ξ := fun α ↦ by
     obtain ⟨β, hβS₀, hαβ⟩ := hS₀cof α
     obtain ⟨ξ, hξ⟩ := hf₀surj ⟨β, hβS₀⟩
-    exact ⟨ξ, by simpa [f, hξ] using hαβ⟩
+    exact ⟨ξ, by simpa only [hξ, f] using hαβ⟩
   have hbdd_init : ∀ ξ : J, BddAbove (f '' Iic ξ) := fun ξ ↦ by
     by_contra hnb
     rw [← not_isCofinal_iff_bddAbove, not_not] at hnb
@@ -2079,7 +2079,7 @@ theorem exists_isStationary_fiber {α : Type u} [LinearOrder α] [WellFoundedLT 
     simp only [mem_iUnion, mem_image, mem_preimage, mem_singleton_iff]
     exact ⟨fun hx ↦ ⟨_, ⟨x, hx⟩, rfl, rfl⟩, fun ⟨_, t, _, ht⟩ ↦ ht ▸ t.property⟩
   rw [hU] at hT
-  exact (isStationary_iUnion_iff hα (by simpa using hC)).1 hT
+  exact (isStationary_iUnion_iff hα (by simpa only [lift_eq_id, id_eq] using hC)).1 hT
 
 /-- In ZFC, `SepProp κ` holds for every regular `κ > ℵ₁`. -/
 theorem sepProp_of_aleph1_lt {κ : Cardinal.{u}} (hκ : ℵ₁ < κ) (hreg : κ.IsRegular)

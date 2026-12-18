@@ -128,7 +128,7 @@ private theorem coveringDimLe_prod_of_compact {X Y : Type*} [TopologicalSpace X]
       simp only [mem_iUnion, mem_univ, iff_true]
       have hy : y ∈ ⋃ w ∈ t, By w := ht (mem_univ y)
       obtain ⟨w, hwt, hyw⟩ := mem_iUnion₂.1 hy
-      exact ⟨e.symm ⟨w, hwt⟩, by simpa using hyw⟩
+      exact ⟨e.symm ⟨w, hwt⟩, by simpa only [Equiv.apply_symm_apply] using hyw⟩
     · intro j ⟨a, b⟩ ⟨ha, hb⟩
       exact hsub (e j).val ⟨mem_iInter₂.1 ha (e j).val (e j).property, hb⟩
   choose Ax r Bslice cslice hAxo hxA hBo hBcov hABsub using hslice
@@ -141,7 +141,7 @@ private theorem coveringDimLe_prod_of_compact {X Y : Type*} [TopologicalSpace X]
     ext x
     simp only [mem_iUnion, mem_univ, iff_true, P]
     obtain ⟨w, hws, hxw⟩ := mem_iUnion₂.1 (hs (mem_univ x))
-    exact ⟨eX.symm ⟨w, hws⟩, by simpa using hxw⟩
+    exact ⟨eX.symm ⟨w, hws⟩, by simpa only [Equiv.apply_symm_apply] using hxw⟩
   -- Step 2: form the common finite open refinement Q on Y indexed by Π a : Fin s.card, Fin (r ..)
   let ιY := ∀ a : Fin s.card, Fin (r (eX a).val)
   let eY : Fin (Fintype.card ιY) ≃ ιY := (Fintype.equivFin ιY).symm
@@ -154,7 +154,7 @@ private theorem coveringDimLe_prod_of_compact {X Y : Type*} [TopologicalSpace X]
     have hch : ∀ a : Fin s.card, ∃ j : Fin (r (eX a).val), y ∈ Bslice (eX a).val j := fun a ↦
       mem_iUnion.1 ((hBcov (eX a).val) ▸ mem_univ y)
     choose f hf using hch
-    exact ⟨eY.symm f, fun a ↦ by simpa using hf a⟩
+    exact ⟨eY.symm f, fun a ↦ by simpa only [Equiv.apply_symm_apply] using hf a⟩
   -- Step 3: shrink P and Q separately using hX and hY.
   obtain ⟨P', hP'o, hP'sub, hP'cov, hP'ord⟩ := hX s.card P hPo hPcov
   obtain ⟨Q', hQ'o, hQ'sub, hQ'cov, hQ'ord⟩ := hY (Fintype.card ιY) Q hQo hQcov
@@ -214,7 +214,7 @@ private theorem uniform_grid_Icc {m : ℕ} (Uℝ : Fin m → Set ℝ) (hUℝo : 
   have hmul : ((N : ℝ) + 1) * step = 2 * R := mul_div_cancel₀ _ hNpos.ne'
   have hstep_lt : step < η := by
     have h2R : (2 * R) ≠ 0 := by linarith
-    calc step = (1 / ((N : ℝ) + 1)) * (2 * R) := by dsimp [step]; ring
+    calc step = (1 / ((N : ℝ) + 1)) * (2 * R) := by dsimp only [step]; ring
       _ < (η / (2 * R)) * (2 * R) := mul_lt_mul_of_pos_right hN (by linarith)
       _ = η := div_mul_cancel₀ η h2R
   have hstep_δ : step < δ / 3 := hstep_lt.trans_le (min_le_left _ _)
@@ -238,7 +238,7 @@ private theorem uniform_grid_Icc {m : ℕ} (Uℝ : Fin m → Set ℝ) (hUℝo : 
     let u : ℝ := (t + R) / (2 * R)
     have hu0 : 0 ≤ u := div_nonneg (by linarith [ht.1]) (by linarith)
     have h2R : 2 * R ≠ 0 := by linarith
-    have hut : t + R = u * (2 * R) := by dsimp [u]; rw [div_mul_cancel₀ _ h2R]
+    have hut : t + R = u * (2 * R) := by dsimp only [u]; rw [div_mul_cancel₀ _ h2R]
     let k0 : ℕ := min N (Nat.floor (u * ((N : ℝ) + 1)))
     refine ⟨⟨k0, Nat.lt_succ_of_le (min_le_left _ _)⟩, ?_⟩
     simp only [J, mem_Ioo]
@@ -306,9 +306,9 @@ private theorem onePoint_real_dimAtMostOne : DimAtMostOneSpace (OnePoint ℝ) :=
     (OnePoint.isOpen_iff_of_mem' hi₀).1 (hUo i₀) |>.1
   obtain ⟨M, hM⟩ := hKcmp.isBounded.subset_closedBall (0 : ℝ)
   let R : ℝ := max 1 M + 2
-  have hRgt : 2 < R := by dsimp [R]; linarith [le_max_left (1 : ℝ) M]
+  have hRgt : 2 < R := by dsimp only [R]; linarith [le_max_left (1 : ℝ) M]
   have hRpos : 0 < R := by linarith
-  have hMlt : M < R - 1 := by dsimp [R]; linarith [le_max_right (1 : ℝ) M]
+  have hMlt : M < R - 1 := by dsimp only [R]; linarith [le_max_right (1 : ℝ) M]
   have hU₀_tail : ∀ t : ℝ, t < -R + 1 ∨ R - 1 < t → (t : OnePoint ℝ) ∈ U i₀ := by
     intro t ht
     by_contra hnot
@@ -346,7 +346,7 @@ private theorem onePoint_real_dimAtMostOne : DimAtMostOneSpace (OnePoint ℝ) :=
   · intro i x hx
     rcases hx with hxW | hxJ
     · by_cases h : i = i₀
-      · subst h; exact hW₀sub (by simpa using hxW)
+      · subst h; exact hW₀sub (by simpa only [↓reduceIte] using hxW)
       · simp only [h, ↓reduceIte, mem_empty_iff_false] at hxW
     · obtain ⟨k, rfl, t, ht, rfl⟩ := by simpa only [mem_iUnion, exists_prop] using hxJ
       exact hc k ht
@@ -425,7 +425,7 @@ private theorem onePoint_real_dimAtMostOne : DimAtMostOneSpace (OnePoint ℝ) :=
           intro i hi
           rcases hi with hW | hJ
           · by_cases h : i = i₀
-            · subst h; exact (htW (by simpa using hW)).elim
+            · subst h; exact (htW (by simpa only [↓reduceIte] using hW)).elim
             · simp only [h, ↓reduceIte, mem_empty_iff_false] at hW
           · obtain ⟨k, rfl, u, hu, hEq⟩ := by simpa only [mem_iUnion, exists_prop] using hJ
             exact ⟨k, OnePoint.coe_injective hEq ▸ hu, rfl⟩
@@ -459,7 +459,7 @@ theorem circle_hasCountableDispersionSet : HasCountableDispersionSet Circle := b
       exact hr
     · rintro ⟨w, hw, rfl⟩
       have hne : e.symm w ≠ ∞ := fun hinf ↦
-        hs hw (Or.inl (by simpa [hinf] using (e.apply_symm_apply w).symm))
+        hs hw (Or.inl (by simpa only [hinf] using (e.apply_symm_apply w).symm))
       obtain ⟨r, hr⟩ := OnePoint.ne_infty_iff_exists.1 hne
       exact ⟨r, ⟨w, hw, hr.symm⟩, hr⟩
   have htc : IsPreconnected t := by
@@ -471,7 +471,7 @@ theorem circle_hasCountableDispersionSet : HasCountableDispersionSet Circle := b
     intro q hq
     obtain ⟨w, hw, heq⟩ := hq
     have hwD : w ∈ D := Or.inr ⟨(q : ℝ), ⟨(q : ℝ), ⟨q, rfl⟩, rfl⟩, by
-      simpa [heq] using e.apply_symm_apply w⟩
+      simpa only [heq] using e.apply_symm_apply w⟩
     exact hs hw hwD
   have htsub : t.Subsingleton := subsingleton_of_isPreconnected_disjoint_rat htc hdisj
   intro x hx y hy
@@ -1102,7 +1102,7 @@ theorem realLineTimesNat_embeddableInRealLine : EmbeddableInRealLine (ℝ × ℕ
       u / (1 - |u|) = x := fun n x ↦ by
     have hpos : 0 < 1 + |x| := by positivity
     have hu : 2 * (f (x, n) - (n : ℝ)) - 1 = x / (1 + |x|) := by
-      dsimp [f]; field_simp [hpos.ne']; ring
+      dsimp only [f]; field_simp [hpos.ne']; ring
     dsimp only
     rw [hu, abs_div, abs_of_pos hpos]
     have h1 : 1 - |x| / (1 + |x|) = 1 / (1 + |x|) := by field_simp [hpos.ne']; ring
@@ -1135,8 +1135,8 @@ theorem realLineTimesNat_embeddableInRealLine : EmbeddableInRealLine (ℝ × ℕ
         refine ⟨g n y, hgU, ?_⟩
         dsimp only [f, g]
         set u : ℝ := 2 * (y - (n : ℝ)) - 1
-        have hu1 : -1 < u := by dsimp [u]; linarith
-        have hu2 : u < 1 := by dsimp [u]; linarith
+        have hu1 : -1 < u := by dsimp only [u]; linarith
+        have hu2 : u < 1 := by dsimp only [u]; linarith
         have h1pos : 0 < 1 - |u| := by rw [sub_pos, abs_lt]; exact ⟨hu1, hu2⟩
         rw [abs_div, abs_of_pos h1pos]
         have hden : 1 + |u| / (1 - |u|) = 1 / (1 - |u|) := by field_simp [h1pos.ne']; ring
@@ -1540,7 +1540,7 @@ theorem reciprocalSeqAndInterval_linearlyOrderable :
       obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hWo (t : ℝ) htW
       have hsubI : ∀ u : I, |(u : ℝ) - (t : ℝ)| < ε → Sum.inr u ∈ U := fun u hu ↦ by
         have huW : u ∈ Subtype.val ⁻¹' W :=
-          hball (by simpa [Metric.mem_ball, Real.dist_eq] using hu)
+          hball (by simpa only [Metric.mem_ball, Real.dist_eq] using hu)
         have huU : u ∈ Sum.inr ⁻¹' U := hWpre ▸ huW
         exact huU
       let hi : ℕ ⊕ I :=
@@ -1952,7 +1952,7 @@ theorem hilbertCube_not_hasCountableDispersionSet : ¬HasCountableDispersionSet 
       exact continuous_id
   have hsub : range γ ⊆ Dᶜ := by
     rintro _ ⟨t, rfl⟩ hmem
-    exact ha ⟨γ t, hmem, by simp [γ]⟩
+    exact ha ⟨γ t, hmem, by simp only [↓reduceIte, γ]⟩
   have hconn : IsPreconnected (range γ) := isPreconnected_range hγ_cont
   have h01 : γ 0 = γ 1 := hDtd (range γ) hsub hconn ⟨0, rfl⟩ ⟨1, rfl⟩
   have := congrFun h01 1

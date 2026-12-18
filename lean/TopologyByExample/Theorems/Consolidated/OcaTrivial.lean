@@ -542,7 +542,7 @@ theorem exists_addMap_of_blocks {Θ : Set ℕ → Set ℕ} (hΘ : ∀ X Y, Θ (X
   · by_cases h : ∃ i, m ∈ B i
     · obtain ⟨i, hi⟩ := h
       exact (hO i).subset (hgB m i hi)
-    · rw [hgnil m (by simpa using h)]
+    · rw [hgnil m (by simpa only [not_exists] using h)]
       exact finite_empty
   · have hbad := finite_not_blockGood hΘ hBd hOd hdep
     refine AlmostEq.of_symmDiff_subset
@@ -2305,7 +2305,7 @@ lemma pad_both {A d t : Set ℕ} (hd : d.Finite) (htA : t ∩ d ⊆ A) {a : ℕ 
 
 /-- There are arbitrarily large odd numbers. -/
 lemma exists_ge_odd (N : ℕ) : ∃ n ≥ N, ¬ Even n :=
-  ⟨2 * N + 1, by omega, by simp⟩
+  ⟨2 * N + 1, by omega, by simp only [Nat.not_even_bit1, not_false_eq_true]⟩
 
 /-- There are arbitrarily large even numbers. -/
 lemma exists_ge_even (N : ℕ) : ∃ n ≥ N, Even n := ⟨2 * N, by omega, even_two_mul N⟩
@@ -2543,7 +2543,7 @@ lemma exists_selV {n : ℕ} {p q : F} (S : Finset ℕ) (hS : (↑S : Set ℕ) �
   obtain ⟨l, hl, rfl⟩ := he
   have hld := hS (Finset.mem_coe.2 (hTS hl))
   have hw := hwit l hld
-  refine ⟨hld.1, hld.2.1, by simp, ?_⟩
+  refine ⟨hld.1, hld.2.1, by simp only [decide_eq_true_eq], ?_⟩
   simp only [decide_eq_false_iff_not]
   tauto
 
@@ -2728,7 +2728,7 @@ theorem exists_disjoint_subsets
   · exact (greedyStep_subset A c n _).trans Finset.sdiff_subset
   · refine card_greedyStep A c ?_
     by_cases hc : c n = 0
-    · exact ⟨∅, Finset.empty_subset _, by simp [hc]⟩
+    · exact ⟨∅, Finset.empty_subset _, by simp only [Finset.card_empty, hc]⟩
     · refine Finset.exists_subset_card_eq ?_
       have h1 := h n hc
       have h2 := card_greedyUnion_le A c n
@@ -2836,7 +2836,7 @@ theorem exists_disjoint_subsets_tree (M : Set (List Bool)) (A : List Bool → Fi
     intro n hn
     have hP : P n := by
       by_contra hP
-      exact hn (by simp [c', hP])
+      exact hn (by simp only [hP, ↓reduceIte, c'])
     obtain ⟨s, hsM, rfl⟩ := hP
     rw [hc's s hsM, hA's s hsM]
     have hsum : ∑ i ∈ Finset.range (idx s), c' i ≤ 2 * 4 ^ s.length := by
@@ -3135,7 +3135,7 @@ lemma ocaSharp_cover {X : Type} [TopologicalSpace X] {V : ℕ → ℕ → Set (X
       have := hx y b' μ'
       rw [hm, hk] at this
       exact this (fun i hi => by simp [b', hi, ha' i hi])
-        (fun i hi => by simp [μ', hi, hμ' i hi])
+        (fun i hi => by simp only [hi, ↓reduceIte, hμ' i hi, μ'])
     have hd : delta a' b' = m :=
       delta_eq_of (fun i hi => by simp [a', b', hi]) (by simp [a', b'])
     refine hDfree (kx x) _ h1 _ h2 ?_

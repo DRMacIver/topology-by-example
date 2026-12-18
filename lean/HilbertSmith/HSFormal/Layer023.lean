@@ -347,7 +347,7 @@ theorem interval.kFull_ne_zero {τ σ : (interval (m + 1)).X} (h : interval.kFul
 theorem interval.not_isEnd_of_kFull {τ σ : (interval (m + 1)).X}
     (h : interval.kFull m τ σ ≠ 0) : ¬interval.IsEnd m τ ∧ ¬interval.IsEnd m σ := by
   obtain ⟨j, i, rfl, rfl, h₁, h₂⟩ := interval.kFull_ne_zero m h
-  refine ⟨?_, by simp [interval.IsEnd]⟩
+  refine ⟨?_, by simp only [IsEnd, reduceCtorEq, or_self, not_false_eq_true]⟩
   rintro (h | h) <;> simp only [Sum.inl.injEq, Fin.ext_iff, Fin.val_zero, Fin.val_last] at h
   · omega
   · have := i.2; omega
@@ -511,8 +511,8 @@ theorem CPcell.middleForm_eq : middleForm CPcell.φ.f 2 = 1 := by
   ext ⟨i, hi⟩ ⟨j, hj⟩
   change 2 * (i : ℕ) = 2 at hi
   change 2 * (j : ℕ) = 2 at hj
-  have hi' : i = 1 := Fin.ext (by simp; omega)
-  have hj' : j = 1 := Fin.ext (by simp; omega)
+  have hi' : i = 1 := Fin.ext (by simp only [Fin.coe_ofNat_eq_mod, Nat.one_mod]; omega)
+  have hj' : j = 1 := Fin.ext (by simp only [Fin.coe_ofNat_eq_mod, Nat.one_mod]; omega)
   subst hi' hj'
   simp only [middleForm, submatrix_apply, φ_f, Fin.coe_ofNat_eq_mod, Nat.one_mod, Nat.reduceAdd,
       ↓reduceIte, one_apply_eq]
@@ -544,7 +544,7 @@ theorem ratSignature_toBilin'_one (ι : Type) [Fintype ι] [DecidableEq ι] :
   have h₂ : posIndex (-bc) = 0 := by
     rw [posIndex_eq_finrank isCompl_bot_top
       (fun x hx hx' ↦ (hx' ((Submodule.mem_bot ℝ).mp hx)).elim)
-      (fun v hv hv₀ ↦ by simpa using hpos v hv hv₀), finrank_bot]
+      (fun v hv hv₀ ↦ by simpa only [neg_neg] using hpos v hv hv₀), finrank_bot]
   simp only [ratSignature, signature, h₁, h₂, CharP.cast_eq_zero, sub_zero, bc]
 
 /-- **`σ(CPcell) = 1`**: the signature of the middle form, computed over `ℝ` (Sylvester). -/

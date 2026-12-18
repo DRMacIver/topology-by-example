@@ -577,7 +577,7 @@ private theorem extend {s : Set DoubleArrow} (hs : IsClopen s) (e : s ≃ₜ s) 
     exact (hs.isOpen.isOpenEmbedding_subtypeVal.isOpenMap _
       ((hu.preimage continuous_subtypeVal).preimage e.continuous)).union (hs.compl.isOpen.inter hu)
   exact ⟨⟨⟨F e, F e.symm, hinv e, hinv e.symm⟩, hc _, hc _⟩, fun x ↦
-    show F e x.val = _ by simp [F]⟩
+    show F e x.val = _ by simp only [Subtype.coe_prop, ↓reduceDIte, Subtype.coe_eta, F]⟩
 
 private theorem move_lower {c : unitInterval} (hc : 0 < c) :
     ∃ e : DoubleArrow ≃ₜ DoubleArrow, e (lower c hc) = upper 0 zero_lt_one := by
@@ -658,7 +658,7 @@ private theorem not_homogeneous_dense {p : X} (hp : ∀ U ∈ 𝓝 p, Dense U)
   obtain ⟨e, he⟩ := h.out p y
   have hd := hp _ ((hv.preimage e.continuous).mem_nhds (show p ∈ e ⁻¹' V by simpa [he] using hy))
   obtain ⟨z, hz, hz'⟩ := hd.inter_open_nonempty _ (hu.preimage e.continuous)
-    ⟨e.symm x, by simpa using hx⟩
+    ⟨e.symm x, by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hx⟩
   exact ⟨e z, trivial, hz, hz'⟩
 
 /-- The added point has only dense neighbourhoods. -/
@@ -1183,7 +1183,7 @@ private theorem make_small (P : Stage a b) (x : X) {ε : ℝ} (hε : 0 < ε) :
       |t - x.proj i| < ε ∧ cell P.c t (x.proj i) := by
     filter_upwards [ha.isClosed.isOpen_compl.mem_nhds (hh i), Metric.ball_mem_nhds _ hε,
       near P x i] with t ht ht' ht''
-    exact ⟨ht, by simpa [Metric.mem_ball, Real.dist_eq] using ht', ht''⟩
+    exact ⟨ht, by simpa only [Metric.mem_ball, Real.dist_eq] using ht', ht''⟩
   choose U hU hU' hU'' using fun i ↦ interval (nh i)
   let V := U false ∪ U true
   have av {q : X} (hq : q ∈ G) (j : Bool) : q.proj j ∉ V := by
@@ -1525,7 +1525,7 @@ theorem not_kTwoHausdorff_of_depth [T1Space X] {p q : X} {C : Set X} (hCc : IsCo
       · right; simpa [e, D] using h hc
       · left; simpa [e, D] using hc
     rcases closure_minimal hsub hS m.property with h2 | h2
-    · rw [h1] at h2; exact absurd h2 (by simp)
+    · rw [h1] at h2; exact absurd h2 (by simp only [Bool.true_eq_false, not_false_eq_true])
     · exact h2
   -- the point (q, 1)
   have hqC : q ∈ C := mem_of_mem_nhds hCq
@@ -1541,7 +1541,7 @@ theorem not_kTwoHausdorff_of_depth [T1Space X] {p q : X} {C : Set X} (hCc : IsCo
     obtain ⟨w, hwN, hwu, hwC⟩ := hinsep _ hN (u ∩ C) (inter_mem hu hCq)
     refine ⟨e ⟨w, hwC⟩, hts ⟨hut hwu, hJ ?_⟩, ⟨_, rfl⟩⟩
     intro O hO
-    have hO' : O ∈ J := by simpa using hO
+    have hO' : O ∈ J := by simpa only [SetLike.mem_coe] using hO
     have hwO : w ∈ O.val := by
       have := mem_iInter₂.1 hwN O hO'
       exact this.resolve_left (hpne ⟨w, hwC⟩)
@@ -1570,16 +1570,16 @@ theorem not_kTwoHausdorff_of_depth [T1Space X] {p q : X} {C : Set X} (hCc : IsCo
       refine Filter.mem_of_superset hS fun m' hm'S => ?_
       change f m' ∈ N
       by_cases hm'Z : m' ∈ Z
-      · rw [show f m' = p from by simp [f, hm'Z]]; exact hON (mem_insert _ _)
-      · rw [show f m' = g m' from by simp [f, hm'Z]]
+      · rw [show f m' = p from by simp only [hm'Z, ↓reduceIte, f]]; exact hON (mem_insert _ _)
+      · rw [show f m' = g m' from by simp only [hm'Z, ↓reduceIte, f]]
         simp only [Z, mem_ofPred_eq, not_forall, Bool.not_eq_true] at hm'Z
         obtain ⟨O₂, hO₂⟩ := hm'Z
         obtain ⟨O₃, hO₃, hO₃sub⟩ := hdir O hO O₂.val O₂.property
         have h3 : m'.val.2 ⟨O₃, hO₃⟩ = false := by
           by_contra hne
           have := hmono ⟨O₃, hO₃⟩ O₂ (hO₃sub.trans inter_subset_right) m'
-            (by simpa using hne)
-          rw [hO₂] at this; exact absurd this (by simp)
+            (by simpa only [Bool.not_eq_false] using hne)
+          rw [hO₂] at this; exact absurd this (by simp only [Bool.false_eq_true, not_false_eq_true])
         let A : Set C := {c | c.val ∈ O ∧ c.val ∉ O₃}
         have hT : IsOpen {z : C × (↥𝒪 → Bool) | z.2 ⟨O, hO⟩ = true ∧ z.2 ⟨O₃, hO₃⟩ = false} :=
           ((isOpen_discrete ({true} : Set Bool)).preimage (hcoord' ⟨O, hO⟩)).inter
@@ -1604,7 +1604,7 @@ theorem not_kTwoHausdorff_of_depth [T1Space X] {p q : X} {C : Set X} (hCc : IsCo
     ext m
     by_cases hm : m ∈ Z
     · simp only [mem_ofPred_eq, mem_compl_iff, hm, not_true_eq_false, iff_false]
-      rw [show f m = p from by simp [f, hm]]
+      rw [show f m = p from by simp only [hm, ↓reduceIte, f]]
       exact fun h => hpne m.val.1 h.symm
     · simp only [mem_ofPred_eq, mem_compl_iff, hm, not_false_eq_true, iff_true]
       exact by simp only [hm, ↓reduceIte, f]

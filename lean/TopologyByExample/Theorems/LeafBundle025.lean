@@ -1108,8 +1108,8 @@ theorem normal_of_collectionwise_alexandrov [CollectionwiseHausdorffSpace X]
       · exact ⟨_, hq.isOpen_compl, by ext; simp [D]; grind⟩
       · exact ⟨_, hp.isOpen_compl, by ext; simp [D]; grind⟩
     obtain ⟨U, ho, hu, hu'⟩ := CollectionwiseHausdorffSpace.expand D (hp.union hq) hd
-    let i : D := ⟨p, by simp [D]⟩
-    let j : D := ⟨q, by simp [D]⟩
+    let i : D := ⟨p, by simp only [mem_insert_iff, mem_singleton_iff, true_or, D]⟩
+    let j : D := ⟨q, by simp only [mem_insert_iff, mem_singleton_iff, or_true, D]⟩
     exact disjoint_left.mp (hu' (show i ≠ j from fun e ↦ hn (congrArg Subtype.val e)))
       ((hza.trans hap).mem_open (ho i) (hu i)) ((hzb.trans hbq).mem_open (ho j) (hu j))
 
@@ -1181,8 +1181,8 @@ theorem CollectionwiseHausdorffSpace.t2Space [CollectionwiseHausdorffSpace X] [T
   t2 x y hxy := by
     have hf : ({x, y} : Set X).Finite := (finite_singleton y).insert x
     obtain ⟨U, ho, hu, hd⟩ := CollectionwiseHausdorffSpace.expand _ hf.isClosed hf.isDiscrete
-    let a : ↥({x, y} : Set X) := ⟨x, by simp⟩
-    let b : ↥({x, y} : Set X) := ⟨y, by simp⟩
+    let a : ↥({x, y} : Set X) := ⟨x, by simp only [mem_insert_iff, mem_singleton_iff, true_or]⟩
+    let b : ↥({x, y} : Set X) := ⟨y, by simp only [mem_insert_iff, mem_singleton_iff, or_true]⟩
     exact ⟨U a, U b, ho a, ho b, hu a, hu b, hd (fun h : a = b ↦ hxy (congrArg Subtype.val h))⟩
 
 /-- Countable compactness reduces disjoint expansion to finite sets. -/
@@ -1338,7 +1338,7 @@ theorem AnticompactSpace.hemicompact [h : AnticompactSpace X] [Countable X] :
   obtain ⟨f, hf⟩ := exists_surjective_nat (Finset X)
   refine ⟨fun n ↦ ↑(f n), fun n ↦ (f n).finite_toSet.isCompact, fun K hK ↦ ?_⟩
   obtain ⟨n, hn⟩ := hf (h.finite_of_isCompact K hK).toFinset
-  exact ⟨n, by simp [hn]⟩
+  exact ⟨n, by simp only [hn, Finite.coe_toFinset, Std.le_refl]⟩
 
 /-- On each finite compact test the specialization kernel is open. -/
 theorem AnticompactSpace.locallyFinite [h : AnticompactSpace X] [CompactlyCoherentSpace X] :
@@ -2166,7 +2166,7 @@ private theorem liftPlan [Nonempty X] (Q : Plan .point r X) (hq : Q.ensures (Cov
         intro i
         simpa [C, R, ha] using hn (Nat.pair (a+1) i)
     obtain ⟨u, hu, hu'⟩ := hp C W hb hstep l (by simpa using hl)
-    exact ⟨u, hu.1, by simpa [hu.2] using hu'⟩
+    exact ⟨u, hu.1, by simpa only [List.mem_cons, forall_eq_or_imp, hu.2, true_and] using hu'⟩
 
 private theorem allPlans [Nonempty X] (h : Wins .point r .history X) (n : ℕ) :
     ∃ P : Plan .omega r X, P.ensures (lists n) := by
@@ -2255,7 +2255,7 @@ private theorem omega_strategy (h : Wins .point r .history X) :
         obtain ⟨u, hu', hsub⟩ := hp n B _ hb hstep l rfl
         obtain ⟨i, hi⟩ := mem_iUnion.mp hu'
         exact ⟨u, mem_iUnion.mpr ⟨Nat.pair n i, by simpa only [Nat.unpair_pair] using hi⟩,
-          fun x hx ↦ hsub x (by simpa [l])⟩
+          fun x hx ↦ hsub x (by simpa only [Finset.mem_toList, Finite.mem_toFinset, l])⟩
   · exact ⟨fun _ _ ↦ ∅, fun _ _ _ _ ↦ rfl, fun U hu ↦ (hd ⟨U 0, hu 0⟩).elim⟩
 
 public section

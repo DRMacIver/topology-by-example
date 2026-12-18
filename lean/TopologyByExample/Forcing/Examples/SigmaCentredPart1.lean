@@ -1247,7 +1247,7 @@ private theorem b3_cohen_ccc_formula (M : CTM.{u}) {κ σ : ZFSet.{u}} (hκM : �
       simp only [envCons_zero, envCons_succ, Function.comp_apply]
       exact ⟨fun ⟨pr, hpr, hp⟩ => by
           have := (ZFFormula.realize_isPair hTransH (hTransH hσH hpr)).mp hp
-          simpa [envCons_zero, envCons_succ] using this ▸ hpr,
+          simpa only using this ▸ hpr,
         fun hmem => ⟨ZFSet.pair α q, hmem,
           (ZFFormula.realize_isPair hTransH (hTransH hσH hmem)).mpr (by simp)⟩⟩
     · rw [realize_ball_of_transitive hTransH (by simpa [val_check hH.one_mem] using hSubH h1M)]
@@ -1269,7 +1269,7 @@ private theorem b3_cohen_ccc_formula (M : CTM.{u}) {κ σ : ZFSet.{u}} (hκM : �
           ZFSet.pair α q₁ ∈ val H σ :=
         ⟨fun ⟨pr, hpr, hp⟩ => by
             have := (ZFFormula.realize_isPair hTransH (hTransH hσH hpr)).mp hp
-            simpa [envCons_zero, envCons_succ] using this ▸ hpr,
+            simpa only using this ▸ hpr,
          fun hm => ⟨ZFSet.pair α q₁, hm,
             (ZFFormula.realize_isPair hTransH (hTransH hσH hm)).mpr (by simp)⟩⟩
       have hP2 : (∃ pr ∈ val H σ, Realize (genericExtension M.carrier poset.P H) (isPair 3 1 0)
@@ -1277,7 +1277,7 @@ private theorem b3_cohen_ccc_formula (M : CTM.{u}) {κ σ : ZFSet.{u}} (hκM : �
           ZFSet.pair β q₂ ∈ val H σ :=
         ⟨fun ⟨pr, hpr, hp⟩ => by
             have := (ZFFormula.realize_isPair hTransH (hTransH hσH hpr)).mp hp
-            simpa [envCons_zero, envCons_succ] using this ▸ hpr,
+            simpa only using this ▸ hpr,
          fun hm => ⟨ZFSet.pair β q₂, hm,
             (ZFFormula.realize_isPair hTransH (hTransH hσH hm)).mpr (by simp)⟩⟩
       refine imp_congr hP1 (imp_congr hP2 (imp_congr_right fun _ => ?_))

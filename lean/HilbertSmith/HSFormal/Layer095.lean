@@ -142,7 +142,7 @@ theorem val_modEq_aBox [NeZero M] (u : Fin M) :
 theorem coe_add_mul_period (z : ℝ) (k : ℤ) :
     (((z + k * 16 : ℝ)) : AddCircle (16 : ℝ)) = (z : AddCircle (16 : ℝ)) := by
   have : (((k * 16 : ℝ)) : AddCircle (16 : ℝ)) = 0 :=
-    (AddCircle.coe_eq_zero_iff (16 : ℝ)).mpr ⟨k, by simp [zsmul_eq_mul]⟩
+    (AddCircle.coe_eq_zero_iff (16 : ℝ)).mpr ⟨k, by simp only [zsmul_eq_mul]⟩
   rw [AddCircle.coe_add, this, add_zero]
 
 theorem coe_center_eq [NeZero M] (u : Fin M) (c : ℝ) :
@@ -458,7 +458,7 @@ theorem clampV_mem_bdry (hr : 0 < r) (hr1 : r ≤ 1) {n j : ℕ} (hj : j ≤ n) 
   refine ⟨clampV_mem_face_of hr hm hs1 x, ?_⟩
   obtain ⟨u, hu⟩ := hx
   have := u.isLt
-  refine ⟨⟨u + (n - j), by omega⟩, by simp, ?_⟩
+  refine ⟨⟨u + (n - j), by omega⟩, by simp only [le_add_iff_nonneg_left, zero_le], ?_⟩
   rw [clampV_apply, cubeCoords_of_eq x _ u rfl]
   exact clamp_ivVal_end hr hm hs1 hu
 
@@ -606,8 +606,8 @@ def homotopyOfTop (F : dualComplex J N D ⟶ D') (T : ∀ r, D.X (N + 1 - r) ⟶
   comm i := by
     rw [dNext_eq _ (show (ComplexShape.down ℤ).Rel i (i - 1) by simp),
       prevD_eq _ (show (ComplexShape.down ℤ).Rel (i + 1) i by simp), dite_eq_left (by simp),
-      dite_eq_left (by simp), zero_f, add_zero]
-    have h := hT (i + 1) i (by simp)
+      dite_eq_left (by simp only [ComplexShape.down_Rel]), zero_f, add_zero]
+    have h := hT (i + 1) i (by simp only [ComplexShape.down_Rel])
     have e : (dualComplex J N D).d i (i - 1) ≫ (D.XIsoOfEq (by omega : N - (i - 1) =
         N + 1 - i)).hom = -((D.XIsoOfEq (by omega : N - i = N + 1 - (i + 1))).hom ≫
           (dualComplex J (N + 1) D).d (i + 1) i) := by
@@ -720,7 +720,7 @@ duality maps. -/
 def relDualityHHomotopy (hΔ : Homotopy (relTopDiffH H₁ H₂) 0) :
     Homotopy (relDualityH H₁) (relDualityH H₂) :=
   homotopyCongr ((Homotopy.refl (relDualityH H₂)).add (hΔ.compLeft (dualHom J (N + 1) (inr j))))
-    (relDualityH_eq_add H₁ H₂).symm (by simp)
+    (relDualityH_eq_add H₁ H₂).symm (by simp only [comp_zero, add_zero])
 
 end RelTopDiffH
 

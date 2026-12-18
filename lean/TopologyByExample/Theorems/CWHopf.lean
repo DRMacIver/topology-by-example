@@ -71,7 +71,7 @@ theorem tensorH_tens (x : V A.B) (y : V B.B) :
 
 theorem tensorH_mem {n : ℕ} {x : V (A.B × B.B)} (hx : x ∈ G (tensor A B).g n) :
     tensorH p q x ∈ G (tensor A B).g (n + 1) := by
-  refine glin hx (by simp) (fun a b ha hb ↦ ?_) (fun r a ha ↦ ?_) ?_
+  refine glin hx (by simp only [map_zero, zero_mem]) (fun a b ha hb ↦ ?_) (fun r a ha ↦ ?_) ?_
   · rw [map_add]
     exact Submodule.add_mem _ ha hb
   · rw [map_smul]
@@ -638,13 +638,13 @@ theorem sign_tens (x : V A.B) (y : V B.B) :
     sign (tensor A B) (tens x y) = tens (sign A x) (sign B y) := by
   induction x using lin with
   | zero => simp only [map_zero, LinearMap.zero_apply]
-  | add x x' hx hx' => simp [hx, hx']
+  | add x x' hx hx' => simp only [map_add, LinearMap.add_apply, hx, hx']
   | smul r x hx => simp [hx]
   | basis i =>
     induction y using lin with
     | zero => simp
     | add y y' hy hy' => simp [hy, hy']
-    | smul r y hy => simp [hy]
+    | smul r y hy => simp only [map_smul, hy, sign_e, LinearMap.smul_apply]
     | basis j =>
       rw [sign_mem (tensor A B) (tens_mem A B (e_mem _ _) (e_mem _ _)), sign_e, sign_e]
       rw [pow_add, mul_smul]
@@ -869,7 +869,7 @@ theorem Related.eq {x y : V A.B} (h : Related A x y) (p : Retraction A) :
 
 theorem Retraction.related (p : Retraction A) {x : V A.B} (hx : A.d x = 0) :
     Related A x (p.R.app x) :=
-  ⟨p.h x, by simpa [hx] using p.dh x⟩
+  ⟨p.h x, by simpa only [hx, map_zero, add_zero] using p.dh x⟩
 
 variable (X : Type u) [TopologicalSpace X]
 

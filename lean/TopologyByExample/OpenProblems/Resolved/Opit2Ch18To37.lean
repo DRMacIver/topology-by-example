@@ -19,6 +19,7 @@ public import TopologyByExample.Theorems.SparseTwin003
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer011
 public import TopologyByExample.Theorems.Consolidated.TbeOp2900
 import all TopologyByExample.Theorems.PolishSpacesPseudoArc
+import all TopologyByExample.Theorems.PolishSpacesPseudoArcBase
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37`

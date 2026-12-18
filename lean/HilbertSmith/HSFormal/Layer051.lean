@@ -415,7 +415,7 @@ theorem pre_comm (ρ σ : (torus m n).X) (hσ : ApproxFixed g σ) :
   by_cases hf : FixCell g σ
   · have e₁ : ((torus m n).d * approxPre (m := m) g) ρ σ = (torus m n).d ρ σ := by
       rw [Matrix.mul_apply, Finset.sum_eq_single σ (fun κ _ hκ ↦ by simp [approxPre_of_fix hf, hκ])
-        (by simp)]
+        (by simp only [Finset.mem_univ, not_true_eq_false, mul_eq_zero, IsEmpty.forall_iff])]
       simp only [approxPre_of_fix hf, ↓reduceIte, mul_one]
     have e₂ : (approxPre (m := m) g * (torus m n).d) ρ σ = (torus m n).d ρ σ := by
       rw [Matrix.mul_apply, Finset.sum_eq_single ρ (fun τ _ hτ ↦ by
@@ -430,7 +430,7 @@ theorem pre_comm (ρ σ : (torus m n).X) (hσ : ApproxFixed g σ) :
     set v := torus.nearVertex (L := L) (m := m) (g (torus.center L m n σ))
     have e₁ : ((torus m n).d * approxPre (m := m) g) ρ σ = (torus m n).d ρ v := by
       rw [Matrix.mul_apply, Finset.sum_eq_single v (fun κ _ hκ ↦ by simp [approxPre_of_not_fix hf, hκ, v])
-        (by simp)]
+        (by simp only [Finset.mem_univ, not_true_eq_false, mul_eq_zero, IsEmpty.forall_iff])]
       simp only [approxPre_of_not_fix hf, ↓reduceIte, mul_one, v]
     have e₂ : (approxPre (m := m) g * (torus m n).d) ρ σ = 0 :=
       Finset.sum_eq_zero fun τ _ ↦ by
@@ -512,7 +512,7 @@ theorem hom_aug (σ : (torus m n).X) :
     simp_rw [hcol]
     rw [sum_aug_single hv]
     simp only [aug, h0, ↓reduceIte]
-  · rw [show (torus m n).aug σ = 0 by simp [aug, h0]]
+  · rw [show (torus m n).aug σ = 0 by simp only [aug, h0, ↓reduceIte]]
     refine Finset.sum_eq_zero fun ρ _ ↦ ?_
     by_cases h : P.hom.f ρ σ = 0
     · simp only [h, mul_zero]
@@ -534,7 +534,7 @@ theorem hom_mulVec_cycle {z : (torus m n).X → ℚ} (hz : IsCycle (torus m n) n
     obtain ⟨σ, -, hσ⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
     have h₁ := left_ne_zero_of_mul hσ
     have hf : ¬FixCell g σ := fun hf ↦ h₁ (by
-      rw [Matrix.sub_apply, P.hom_of_fix hf, Matrix.one_apply]; simp)
+      rw [Matrix.sub_apply, P.hom_of_fix hf, Matrix.one_apply]; simp only [sub_self])
     obtain ⟨hQσ, hQρ⟩ := hQ σ hf
     by_cases hρ : P.hom.f ρ σ = 0
     · rw [Matrix.sub_apply, hρ, Matrix.one_apply] at h₁
@@ -671,7 +671,7 @@ def Hom.subNull (f : Hom C D) (h : Matrix D.X C.X ℚ) (hh : HasDeg C D 1 h) : H
 /-- `f ≃ f - (d h + h d)` by `h`. -/
 def Htpy.subNull (f : Hom C D) (h : Matrix D.X C.X ℚ) (hh : HasDeg C D 1 h) :
     Htpy f (f.subNull h hh) :=
-  ⟨h, hh, by simp [Hom.subNull]⟩
+  ⟨h, hh, by simp only [Hom.subNull, sub_sub_cancel]⟩
 
 /-! ### The interval pair -/
 
@@ -768,7 +768,7 @@ theorem circle.duality_arc (m M : ℕ) [NeZero M] (a : Fin M) (h : m + 1 < M)
   have e₂ : ∀ (j : Fin (m + 2)) (i : Fin (m + 1)), a + Fin.castLE (by omega) j =
       a + Fin.castLE (by omega) i + 1 ↔ j = i.succ := fun j i ↦ by
     rw [add_assoc, add_right_inj, Fin.ext_iff, Fin.ext_iff, fin_val_add_one,
-      ite_eq_left (by simp; omega)]
+      ite_eq_left (by simp only [Fin.val_castLE]; omega)]
     simp only [Fin.val_castLE, Fin.val_succ]
   rw [circle.duality_hom]
   simp only [sym, Hom.smul, Hom.add, Matrix.smul_apply, Matrix.add_apply, transpose_f_apply, smul_eq_mul]

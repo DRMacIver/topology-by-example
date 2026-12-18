@@ -238,8 +238,8 @@ private theorem isPreconnected_Ioo_of_preconnectedSpace {X : Type*}
       · exact hdisj' ⟨w, ⟨haw, hwb⟩, hwU, hwV⟩
   rcases lt_or_gt_of_ne hxy with hlt | hlt
   · exact hcase hU hV hcov hdisj hxI hyI hxU hyV hlt
-  · exact hcase hV hU (by simpa [union_comm] using hcov)
-      (by simpa [inter_comm] using hdisj) hyI hxI hyV hxU hlt
+  · exact hcase hV hU (by simpa only [union_comm] using hcov)
+      (by simpa only [inter_comm] using hdisj) hyI hxI hyV hxU hlt
 
 /-- Any non-separable connected densely ordered linear order with the order topology has no
 countable dispersion set. -/
@@ -444,7 +444,7 @@ theorem butterfly_not_hasCountableDispersionSet :
     (fun x t ↦ Butterfly.ofUpper ⟨(x, (t : ℝ) + 1), by linarith [t.property.1]⟩)
     (fun x ↦ Butterfly.continuous_ofUpper.comp
       ((continuous_const.prodMk (continuous_subtypeVal.add continuous_const)).subtype_mk
-        fun t ↦ by dsimp; linarith [t.property.1])) ?_
+        fun t ↦ by dsimp only [Pi.add_apply]; linarith [t.property.1])) ?_
   rintro ⟨x₁, t₁⟩ ⟨x₂, t₂⟩ h
   have hv := congrArg Butterfly.toPlane h
   simp only [Butterfly.ofUpper, Butterfly.ofPlane, Butterfly.toPlane] at hv
@@ -558,14 +558,14 @@ theorem filippovDisk_not_hasCountableDispersionSet (hCH : continuum.{0} = aleph 
     exact FilippovDiskConstructions.luzinSet_not_countable hCH
   have : PreconnectedSpace FilippovDiskConstructions.S1 := by
     have hsurj : Surjective (fun θ : ℝ ↦ (⟨Complex.exp (θ * Complex.I), by
-        simp [Complex.norm_exp_ofReal_mul_I]⟩ :
+        simp only [mem_sphere_iff_norm, sub_zero, Complex.norm_exp_ofReal_mul_I]⟩ :
         FilippovDiskConstructions.S1)) := by
       rintro ⟨z, hz⟩
       rw [Metric.mem_sphere, dist_zero_right] at hz
       refine ⟨Complex.arg z, Subtype.ext ?_⟩
       simpa only [hz, Complex.ofReal_one, one_mul] using Complex.norm_mul_exp_arg_mul_I z
     have hcont : Continuous (fun θ : ℝ ↦ (⟨Complex.exp (θ * Complex.I), by
-        simp [Complex.norm_exp_ofReal_mul_I]⟩ :
+        simp only [mem_sphere_iff_norm, sub_zero, Complex.norm_exp_ofReal_mul_I]⟩ :
         FilippovDiskConstructions.S1)) :=
       Continuous.subtype_mk (Complex.continuous_exp.comp
         (Complex.continuous_ofReal.mul continuous_const)) _
@@ -597,7 +597,7 @@ theorem finiteSupportSequences_not_hasCountableDispersionSet :
       ⟨2, fun n hn ↦ by
         have h0 : n ≠ 0 := by omega
         have h1 : n ≠ 1 := by omega
-        simp [h0, h1]⟩⟩
+        simp only [h0, ↓reduceIte, h1]⟩⟩
   refine not_hasCountableDispersionSet_of_family_maps (ι := ℝ) (T := ℝ) f
     (fun a ↦ Continuous.subtype_mk (continuous_pi fun n ↦ by
       split_ifs
@@ -767,7 +767,7 @@ theorem simplifiedArensSquare_not_hasCountableDispersionSet :
     have ht0 : (0 : ℝ) ≤ t := unitInterval.nonneg t
     have ht1 : (t : ℝ) ≤ 1 := unitInterval.le_one t
     exact Or.inr (Or.inr ⟨x.property.1, x.property.2,
-      by dsimp [g]; linarith, by dsimp [g]; linarith⟩)
+      by dsimp only [g]; linarith, by dsimp only [g]; linarith⟩)
   refine not_hasCountableDispersionSet_of_family_maps (ι := ι) (T := I)
     (fun x t ↦ SimplifiedArensSquare.ofPlane (g x t))
     (fun x ↦ SimplifiedArensSquare.continuousOn_ofPlane.comp_continuous
@@ -1384,7 +1384,7 @@ theorem countableMetricHedgehog_hasCountableDispersionSet :
         · by_cases hi : i = p.1
           · subst hi; right; simp only [lp.single_apply, ne_eq, hij.symm, not_false_eq_true,
               Pi.single_eq_of_ne]
-          · left; simp [lp.single_apply, hi]⟩
+          · left; simp only [lp.single_apply, ne_eq, hi, not_false_eq_true, Pi.single_eq_of_ne]⟩
     have hsub : D ⊆ {⟨0, ⟨fun _ ↦ ⟨le_rfl, zero_le_one⟩, fun _ _ _ ↦ Or.inl rfl⟩⟩} ∪ range g := by
       intro x ⟨q, hq⟩
       by_cases hx0 : x.val = 0
@@ -1422,7 +1422,7 @@ theorem countableMetricHedgehog_hasCountableDispersionSet :
       (hconn.image _ continuous_subtypeVal.norm.continuousOn)
       (mem_image_of_mem _ hx) (mem_image_of_mem _ hy)
   have hx0 : x.val ≠ 0 := by
-    intro h0; exact hs hx ⟨0, by simp [h0]⟩
+    intro h0; exact hs hx ⟨0, by simp only [mem_ofPred_eq, ne_eq, h0, norm_zero, Rat.cast_zero]⟩
   obtain ⟨i, hi⟩ : ∃ i, x.val i ≠ 0 := by
     by_contra hall; push Not at hall; exact hx0 (lp.ext (funext hall))
   have hproj_cont : Continuous (fun z : Spaces.CountableMetricHedgehog.Hedgehog ↦ z.val i) := by
@@ -1619,7 +1619,7 @@ theorem infiniteCage_hasCountableDispersionSet :
       · right
         have hC' := InfiniteCage.mem_arcC.mp hC
         refine ⟨(m, qx), ?_⟩
-        exact Prod.ext hqx (Prod.ext hC'.2.2.1.symm (by dsimp [g₂]; rw [hqx, hC'.2.2.2]))
+        exact Prod.ext hqx (Prod.ext hC'.2.2.1.symm (by dsimp only [g₂]; rw [hqx, hC'.2.2.2]))
     have himgc : (((↑) : InfiniteCage → ℝ × ℝ × ℝ) '' D).Countable :=
       ((countable_range g₁).union (countable_range g₂)).mono hsub
     exact (himgc.preimage Subtype.val_injective).mono (subset_preimage_image _ _)
@@ -1661,7 +1661,7 @@ theorem infiniteCage_hasCountableDispersionSet :
       obtain ⟨m, hm⟩ := mem_iUnion.mp z.property
       rcases hm with (hA | hB) | hC
       · exact ⟨1 / ((m : ℚ) + 1), by push_cast; exact (InfiniteCage.mem_segA.mp hA).1.symm⟩
-      · exact ⟨0, by simp [(InfiniteCage.mem_segB.mp hB).1]⟩
+      · exact ⟨0, by simp only [Rat.cast_zero, (InfiniteCage.mem_segB.mp hB).1]⟩
       · exfalso
         have hC' := InfiniteCage.mem_arcC.mp hC
         exact hr_ne (2 * (m + 1 : ℤ)) (by push_cast; linarith [hC'.2.2.1, hzy])
@@ -1707,7 +1707,7 @@ theorem infiniteCage_hasCountableDispersionSet :
     rcases hm with (hA | hB) | hC
     · exact Or.inl (InfiniteCage.mem_segA.mp hA).2.2.2
     · exact Or.inl (InfiniteCage.mem_segB.mp hB).2.2.2
-    · exact Or.inr ⟨m, by dsimp; rw [← hzx, (InfiniteCage.mem_arcC.mp hC).2.2.2]⟩
+    · exact Or.inr ⟨m, by dsimp only; rw [← hzx, (InfiniteCage.mem_arcC.mp hC).2.2.2]⟩
   have h3 : p.val.2.2 = q.val.2.2 :=
     isTotallyDisconnected_of_countable_real hz_img _ Subset.rfl
       (hconn.image _ (continuous_snd.comp (continuous_snd.comp continuous_subtypeVal)).continuousOn)
@@ -1808,8 +1808,8 @@ theorem nestedRectangles_hasCountableDispersionSet :
     have hx_rat : z.val.1 ∈ range ((↑) : ℚ → ℝ) := by
       rcases z.property with hline | hrect
       · rcases abs_eq (by norm_num : (0 : ℝ) ≤ 1) |>.mp hline with h1 | h1
-        · exact ⟨1, by simp [h1]⟩
-        · exact ⟨-1, by simp [h1]⟩
+        · exact ⟨1, by simp only [Rat.cast_one, h1]⟩
+        · exact ⟨-1, by simp only [Rat.cast_neg, Rat.cast_one, h1]⟩
       · obtain ⟨n, hn⟩ := mem_iUnion.mp hrect
         rcases hn with ⟨habs, _⟩ | ⟨habs, _⟩
         · rcases abs_eq (NestedRectangles.halfWidth_pos n).le |>.mp habs with h1 | h1
@@ -1840,8 +1840,8 @@ theorem nestedRectangles_hasCountableDispersionSet :
       rcases z₁.property with hline | hrect
       · exfalso
         rcases abs_eq (by norm_num : (0 : ℝ) ≤ 1) |>.mp hline with h1 | h1
-        · exact hir ⟨1, by simp [hz₁x.symm.trans h1]⟩
-        · exact hir ⟨-1, by simp [hz₁x.symm.trans h1]⟩
+        · exact hir ⟨1, by simp only [Rat.cast_one, hz₁x.symm.trans h1]⟩
+        · exact hir ⟨-1, by simp only [Rat.cast_neg, Rat.cast_one, hz₁x.symm.trans h1]⟩
       · obtain ⟨n, hn⟩ := mem_iUnion.mp hrect
         rcases hn with ⟨habs, _⟩ | ⟨habs, _⟩
         · exfalso

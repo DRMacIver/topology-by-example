@@ -653,7 +653,7 @@ private theorem choose_all (x : ℕ → R) :
       (isClosed_iInter fun i ↦ isClosed_iInter fun _ ↦ step_closed x i)
   have ne (n) : (S n).Nonempty := by
     induction n with
-    | zero => exact ⟨1, rfl, by simp⟩
+    | zero => exact ⟨1, rfl, by simp only [not_lt_zero, IsEmpty.forall_iff, implies_true]⟩
     | succ n ih =>
       obtain ⟨t, ht, hs⟩ := ih
       let b := (2 : R) ^ (2 ^ n)
@@ -794,7 +794,7 @@ private def H : Subgroup A where
   one_mem' := by
     refine ⟨0, fun k s _ h ↦ ?_⟩
     have hs : s = ∅ := Finset.eq_empty_of_forall_notMem fun i hi ↦ by simpa using h i hi
-    simp [hs]
+    simp only [hs, Finset.card_empty, zero_mul, Std.le_refl]
   mul_mem' := by
     rintro a b ⟨c, hc⟩ ⟨d, hd⟩
     exact ⟨_, pass_add hc hd⟩
@@ -1026,7 +1026,7 @@ private theorem large_failure : ¬ IsMinimalGroup (R → H) := by
     have heq : t * b = (2 : R) ^ t.valuation := by
       calc
         t * b = (↑(PadicInt.unitCoeff ht) * (2 : R) ^ t.valuation) * b := by
-          exact congrArg (· * b) (by simpa using PadicInt.unitCoeff_spec ht)
+          exact congrArg (· * b) (by simpa only [Nat.cast_ofNat] using PadicInt.unitCoeff_spec ht)
         _ = _ := by rw [mul_right_comm]; simp only [Units.mul_inv, one_mul, b]
     have h3 : IsUnit (3 : R) := PadicInt.isUnit_iff.mpr (by
       simpa using (PadicInt.norm_natCast_eq_one_iff (p := 2) (n := 3)).mpr (by decide))
@@ -1189,7 +1189,7 @@ private lemma pi_surj : Surjective π := by
   let f : ℚ →+ T :=
     { toFun := fun r => ↑((r : ℝ) * a)
       map_zero' := by simp only [Rat.cast_zero, zero_mul, QuotientAddGroup.mk_zero]
-      map_add' := by intros; simp [add_mul] }
+      map_add' := by intros; simp only [Rat.cast_add, add_mul, QuotientAddGroup.mk_add] }
   refine ⟨⟨_, f, rfl⟩, ?_⟩
   change (↑(((1 : ℚ) : ℝ) * a) : T) = (↑a : T)
   simp only [Rat.cast_one, one_mul]
@@ -1621,7 +1621,7 @@ private lemma exists_eventually_ne_of_mk_lt_nonMeagre {F : Set (ℕ → ℕ)} (h
         rw [ne_eq, List.find?_eq_none]
         push Not
         obtain ⟨p, hpL, hpsat⟩ := hex_mem
-        exact ⟨p, hpL, by simp [hpsat]⟩
+        exact ⟨p, hpL, by simp only [hpsat]⟩
       obtain ⟨⟨k, w⟩, hfind⟩ := Option.ne_none_iff_exists'.mp hne_none
       have hch : choice f n = some (k, w) := by
         simp only [choice, pickFrom, ← hn, t, Encodable.encodek]
@@ -1701,7 +1701,7 @@ private def blockStart (h : ℕ → ℕ) (n : ℕ) : ℕ :=
   (Finset.range n).sum h
 
 private lemma blockStart_zero (h : ℕ → ℕ) : blockStart h 0 = 0 := by
-  simp [blockStart]
+  simp only [blockStart, Finset.range_zero, Finset.sum_empty]
 
 private lemma blockStart_succ (h : ℕ → ℕ) (n : ℕ) :
     blockStart h (n + 1) = blockStart h n + h n := by
@@ -2080,7 +2080,7 @@ theorem compact_subset (K : Set Y) (hK : IsCompact K) : ∃ k, K ⊆ (U k)ᶜ :=
   push Not at hcon
   have : ∀ k, ∃ f ∈ K, f ∈ U k := fun k => by
     obtain ⟨f, hfK, hf⟩ := not_subset.mp (hcon k)
-    exact ⟨f, hfK, by simpa using hf⟩
+    exact ⟨f, hfK, by simpa only [mem_compl_iff, not_not] using hf⟩
   choose f hfK hfU using this
   choose n hn hosc using fun k => mem_U.mp (hfU k)
   obtain ⟨g, -, φ, hφ, hlim⟩ := exists_tendsto_subseq hK f hfK
@@ -2450,9 +2450,9 @@ theorem selective_of_blocks (E : ℕ → Set X) (B : ℕ → Set (Set X))
   by_contra hn
   let j : Fin (n + 1) := ⟨N, by change ¬n < N at hn; omega⟩
   have ha0 := (hans n (fun j ↦ U j.val)).2.1 a
-    (mem_iUnion.mpr ⟨j, by simpa [j, a] using hx (2 * N) n⟩)
+    (mem_iUnion.mpr ⟨j, by simpa only [Nat.add_zero, j, a] using hx (2 * N) n⟩)
   have hb1 := (hans n (fun j ↦ U j.val)).2.2 b
-    (mem_iUnion.mpr ⟨j, by simpa [j, b] using hx (2 * N + 1) n⟩)
+    (mem_iUnion.mpr ⟨j, by simpa only [j, b] using hx (2 * N + 1) n⟩)
   change dist ((ans n _).val a : ℝ) (f.val a) < _ at ha
   change dist ((ans n _).val b : ℝ) (f.val b) < _ at hb
   rw [ha0, Real.dist_eq, abs_lt] at ha
@@ -3243,9 +3243,9 @@ theorem exists_good [CompactSpace X] [T2Space X] {x : X} (hND : ¬ HasDisjointLo
   obtain ⟨W, hW, hxW, hW'⟩ := hnet
   obtain ⟨h, hh0, hh1, -⟩ := exists_continuous_zero_one_of_isClosed isClosed_singleton
     hW.isClosed_compl (disjoint_singleton_left.2 (not_not.2 hxW))
-  refine ⟨h, h.continuous, by simpa using hh0 (mem_singleton x), fun β hβ ↦ ?_⟩
+  refine ⟨h, h.continuous, by simpa only [Pi.zero_apply] using hh0 (mem_singleton x), fun β hβ ↦ ?_⟩
   obtain ⟨y, hyZ, hyW⟩ := not_subset.1 (hW' β hβ)
-  exact ⟨y, hyZ, by simpa using hh1 hyW⟩
+  exact ⟨y, hyZ, by simpa only [Pi.one_apply] using hh1 hyW⟩
 
 /-- Extend a family given on `Iio α` by zero. -/
 noncomputable def extend (α : OmegaOne) (g : ∀ ξ, ξ < α → X → ℝ) : OmegaOne → X → ℝ :=

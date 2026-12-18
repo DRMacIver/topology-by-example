@@ -342,7 +342,7 @@ private theorem erdos_rado_step_pairs (μ : Cardinal.{0}) (hμ : ℵ₀ ≤ μ)
         have h4le : (4 : Cardinal.{0}) ≤ (2 : Cardinal.{0}) ^ μ :=
           (calc (4 : Cardinal.{0}) = 1 + 1 + 1 + 1 := by norm_num
             _ ≤ ℵ₀ + ℵ₀ + ℵ₀ + ℵ₀ := by gcongr <;> exact Cardinal.one_le_aleph0
-            _ = ℵ₀ := by simp).trans h2μ
+            _ = ℵ₀ := by simp only [Cardinal.aleph0_add_aleph0]).trans h2μ
         refine (Cardinal.power_le_power_right h4le).trans ?_
         rw [← Cardinal.power_mul, Cardinal.mul_eq_self hμ]
       exact (mul_le_mul' h1 h2).trans (by rw [Cardinal.mul_eq_self h2μ])
@@ -471,7 +471,7 @@ private theorem erdos_rado_step_triples (μ : Cardinal.{0}) (hμ : ℵ₀ ≤ μ
         have h4le : (4 : Cardinal.{0}) ≤ (2 : Cardinal.{0}) ^ μ :=
           (calc (4 : Cardinal.{0}) = 1 + 1 + 1 + 1 := by norm_num
             _ ≤ ℵ₀ + ℵ₀ + ℵ₀ + ℵ₀ := by gcongr <;> exact Cardinal.one_le_aleph0
-            _ = ℵ₀ := by simp).trans h2μ
+            _ = ℵ₀ := by simp only [Cardinal.aleph0_add_aleph0]).trans h2μ
         refine (Cardinal.power_le_power_right h4le).trans ?_
         rw [← Cardinal.power_mul, Cardinal.mul_eq_self hμ]
       exact (mul_le_mul' h1 h2).trans (by rw [Cardinal.mul_eq_self h2μ])
@@ -655,7 +655,7 @@ theorem hajnalJuhaszCountableSpreadT3CardLeExpAlephOne_of_ch (hch : (𝔠 : Card
       refine (Cardinal.mk_le_mk_of_subset hcov).trans (Cardinal.mk_iUnion_le_sum_mk.trans ?_)
       refine (Cardinal.sum_le_sum _ (fun _ => ℵ₀) hseg).trans ?_
       simp only [Cardinal.sum_const, Cardinal.lift_id]
-      exact (mul_le_mul' hS le_rfl).trans (by simp)
+      exact (mul_le_mul' hS le_rfl).trans (by simp only [Std.le_refl, Cardinal.mul_aleph0_eq])
     exact not_lt_of_ge hHle (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one hk₀)
   -- Build a strictly increasing triple-sequence `(a_α < b_α < d_α)` in `H` for `α : OmegaOne`
   have hchain_step : ∀ (α : TopologyByExample.OmegaOne)
@@ -1143,7 +1143,7 @@ private theorem exists_nonempty_closed_crowded_of_no_conv_seq
       exact ⟨U, fun y hyU hyF => hyF U hUo hyU hUfin, hUo, hxU⟩
     have hF_ne : F.Nonempty := by
       obtain ⟨x, _, hx⟩ := exists_acc isClosed_univ Set.infinite_univ
-      exact ⟨x, fun U hUo hxU => by simpa using hx U hUo hxU⟩
+      exact ⟨x, fun U hUo hxU => by simpa only [subset_univ, inf_of_le_right] using hx U hUo hxU⟩
     have hF_not_crowd : ¬ Crowded F := fun hFc => by
       obtain ⟨x, hx⟩ := hF_ne
       have : x ∈ P := Set.subset_sUnion_of_mem hFc hx
@@ -1296,10 +1296,10 @@ private theorem exists_disjoint_closed_gdelta_subsets
   refine ⟨K ∩ Z₀, K ∩ Z₁,
     ⟨⟨x₀, hx₀K, hx₀Z₀⟩, hKc.inter hZ₀c, Set.inter_subset_left.trans hKP, interSeq W W₀,
       fun n => by dsimp only [interSeq]; split_ifs <;> [exact hWo _; exact hW₀o _],
-      by rw [hinter_eq, hKeq, hZ₀eq]; ext y; simp; tauto⟩,
+      by rw [hinter_eq, hKeq, hZ₀eq]; ext y; simp only [mem_inter_iff, mem_iInter]; tauto⟩,
     ⟨⟨x₁, hx₁K, hx₁Z₁⟩, hKc.inter hZ₁c, Set.inter_subset_left.trans hKP, interSeq W W₁,
       fun n => by dsimp only [interSeq]; split_ifs <;> [exact hWo _; exact hW₁o _],
-      by rw [hinter_eq, hKeq, hZ₁eq]; ext y; simp; tauto⟩,
+      by rw [hinter_eq, hKeq, hZ₁eq]; ext y; simp only [mem_inter_iff, mem_iInter]; tauto⟩,
     Set.inter_subset_left, Set.inter_subset_left,
     hdisjU.mono (Set.inter_subset_right.trans hZ₀U₀) (Set.inter_subset_right.trans hZ₁U₁)⟩
 
@@ -1816,7 +1816,7 @@ private theorem exists_split_element {B : Type} [BooleanAlgebra B]
       ∀ p : P', eP k = some p → u ∈ f p.val ∩ ⋂ j ∈ Finset.range (k + 1), f (eU j).val := by
     intro k m
     cases h : eP k with
-    | none => exact ⟨m, le_rfl, fun _ hp => by simp at hp⟩
+    | none => exact ⟨m, le_rfl, fun _ hp => by simp only [reduceCtorEq] at hp⟩
     | some p =>
       obtain ⟨u, hu, hum⟩ := (split_upper_inter_infinite hf x eU p.val p.property.1 k).exists_gt m
       exact ⟨u, hum.le, fun p' hp => by cases hp; exact hu⟩
@@ -1824,7 +1824,7 @@ private theorem exists_split_element {B : Type} [BooleanAlgebra B]
       ∀ q : Q', eQ k = some q → v ∈ f q.val \ ⋃ i ∈ Finset.range (k + 1), f (eL i).val := by
     intro k m
     cases h : eQ k with
-    | none => exact ⟨m, le_rfl, fun _ hq => by simp at hq⟩
+    | none => exact ⟨m, le_rfl, fun _ hq => by simp only [reduceCtorEq] at hq⟩
     | some q =>
       obtain ⟨v, hv, hvm⟩ := (split_lower_sdiff_infinite hf x eL q.val q.property.1 k).exists_gt m
       exact ⟨v, hvm.le, fun q' hq => by cases hq; exact hv⟩
@@ -1882,7 +1882,7 @@ private theorem exists_split_element {B : Type} [BooleanAlgebra B]
           exact hnot (Finset.mem_coe.mpr
             (Finset.mem_image_of_mem _ (Finset.mem_range.mpr (by omega))))
         exact (hv_spec k q hq).2 (mem_iUnion₂.mpr
-          ⟨i, Finset.mem_range.mpr (by omega), by simpa [hi] using hna⟩)
+          ⟨i, Finset.mem_range.mpr (by omega), by simpa only [hi] using hna⟩)
       exact ((Finset.range i).image (fun k => (uv k).2)).finite_toSet.subset hsub
     have hL₀ : AlmostSub (f a) C₀ := by simpa only [hi] using hC₀L i
     exact (hL₀.union hE₂).subset fun n ⟨hna, hnC⟩ => by
@@ -1932,7 +1932,7 @@ private theorem exists_split_element {B : Type} [BooleanAlgebra B]
       have hePt : eP (Nat.pair m t) = some ⟨p, hpP⟩ := by
         simp only [eP, hPne, ↓reduceDIte, Nat.unpair_pair, hm]
       refine ⟨(hu_spec (Nat.pair m t) ⟨p, hpP⟩ hePt).1,
-        Or.inr ⟨Nat.pair m t, by simp [hePt], rfl⟩, ?_⟩
+        Or.inr ⟨Nat.pair m t, by simp only [hePt, Option.isSome_some], rfl⟩, ?_⟩
       rintro ⟨k, _, heq⟩
       exact huv_disj (Nat.pair m t) k heq
   · intro q hq
@@ -1958,7 +1958,7 @@ private theorem exists_split_element {B : Type} [BooleanAlgebra B]
       have heQt : eQ (Nat.pair m t) = some ⟨q, hqQ⟩ := by
         simp only [eQ, hQne, ↓reduceDIte, Nat.unpair_pair, hm]
       exact ⟨(hv_spec (Nat.pair m t) ⟨q, hqQ⟩ heQt).1,
-        fun hC => hC.2 ⟨Nat.pair m t, by simp [heQt], rfl⟩⟩
+        fun hC => hC.2 ⟨Nat.pair m t, by simp only [heQt, Option.isSome_some], rfl⟩⟩
 
 /-- Extend a mod-Fin embedding of a countable subalgebra `S ⊆ B` literally to the subalgebra
 generated by `S ∪ {x}`. -/
@@ -2216,7 +2216,7 @@ private theorem extend_coherent_stage {B : Type} [BooleanAlgebra B] [Nontrivial 
       · rcases hb with hb | hb
         · rcases hb with rfl | rfl
           · exact Or.inl (by simp [base, baseSubalgStage])
-          · exact Or.inr (Set.mem_iUnion.mpr ⟨β₁, by simpa using hβ₁⟩)
+          · exact Or.inr (Set.mem_iUnion.mpr ⟨β₁, by simpa only [le_top, inf_of_le_left] using hβ₁⟩)
         · exact (h2 (Set.mem_iUnion.mp hb)).elim
     · rcases ha with ha | ha
       · rcases ha with rfl | rfl
@@ -2394,7 +2394,7 @@ private theorem parovicenko_ba_embed_of_aleph1 {B : Type} [BooleanAlgebra B] [No
 private theorem mk_finset_le_max (α : Type) : #(Finset α) ≤ max #α ℵ₀ := by
   classical
   have hsurj : Surjective (fun l : List α => l.toFinset) := fun s =>
-    ⟨s.toList, by ext x; simp⟩
+    ⟨s.toList, by ext x; simp only [Finset.toList_toFinset]⟩
   calc #(Finset α) ≤ #(List α) := Cardinal.mk_le_of_surjective hsurj
     _ ≤ max #α ℵ₀ := (Cardinal.mk_list_le_max α).trans_eq (max_comm _ _)
 
@@ -3106,7 +3106,7 @@ private theorem measAlg_exists_sSup (S : Set MeasAlg) :
   have hpick : ∀ n : ℕ, ∃ F : Finset S, s ≤ unitMeas (Ufin F) + (1 / ((n : ℝ≥0∞) + 1)) := by
     intro n
     by_cases hs0 : s = 0
-    · exact ⟨∅, by simp [hs0]⟩
+    · exact ⟨∅, by simp only [hs0, one_div, zero_le]⟩
     · have hpos : (0 : ℝ≥0∞) < 1 / ((n : ℝ≥0∞) + 1) := by
         rw [one_div]
         exact ENNReal.inv_pos.mpr
@@ -3325,8 +3325,8 @@ private theorem exists_measStone_mem {a : MeasAlg} (ha : a ≠ ⊥) :
       have hle : m ≤ xᶜ := le_compl_iff_disjoint_right.mpr (disjoint_iff.mpr hmx)
       exact hxc (hM.2.2.2 m xᶜ hm hle)
   have hMnotboth : ∀ x : MeasAlg, ¬ (x ∈ M ∧ xᶜ ∈ M) := fun x ⟨h1, h2⟩ =>
-    hM.2.1 (by simpa [inf_compl_eq_bot] using hM.2.2.1 x xᶜ h1 h2)
-  refine ⟨⟨fun x => decide (x ∈ M), ?_, ?_, ?_, ?_⟩, by simp [hM.1]⟩
+    hM.2.1 (by simpa only [inf_compl_self] using hM.2.2.1 x xᶜ h1 h2)
+  refine ⟨⟨fun x => decide (x ∈ M), ?_, ?_, ?_, ?_⟩, by simp only [hM.1, decide_true]⟩
   · simp only [hM.2.1, decide_false]
   · simp only [hMtop, decide_true]
   · intro x
@@ -3871,7 +3871,7 @@ private def betaNatRemainderHomeoUniformNat : BetaNatRemainder ≃ₜ UniformU �
       by_contra hfin
       rw [not_infinite_iff_finite] at hfin
       have hAfin : A.Finite := Set.finite_coe_iff.mp hfin
-      have hAc : Aᶜ ∈ U := hfree (by simpa [Filter.mem_cofinite] using hAfin)
+      have hAc : Aᶜ ∈ U := hfree (by simpa only [mem_cofinite, compl_compl] using hAfin)
       have hint := U.inter_mem hAU hAc
       rw [inter_compl_self] at hint
       exact U.empty_notMem hint

@@ -156,7 +156,7 @@ theorem compl_mem_hull {κ : Cardinal} {g : G → B} {x : B} (hx : x ∈ hull κ
 private theorem arity_repr (κ : Cardinal.{0}) (T : Type) (hT : #T < κ) :
     ∃ i : κ.ord.ToType, Nonempty (Iio i ≃ T) := by
   let i := Ordinal.enum (α := κ.ord.ToType) (· < ·)
-    ⟨(#T).ord, by simpa using (ord_lt_ord.mpr hT)⟩
+    ⟨(#T).ord, by simpa only [type_toType, mem_Iio, ord_lt_ord] using (ord_lt_ord.mpr hT)⟩
   refine ⟨i, Cardinal.eq.mp ?_⟩
   change (Ordinal.typein LT.lt i).card = #T
   simp only [typein_enum, card_ord, i]
@@ -298,7 +298,7 @@ theorem finite_patterns {C : I → Set B} {u v : I → B} {a b : B} (h : Project
           simpa only [hi, ↓reduceIte,
               q] using (le_compl_iff_disjoint_left.mpr (disjoint_iff.mpr h0) : q ≤ zᶜ)
         have hzz := hza.trans (h.upper i (h.compl_mem i hzi) huz)
-        exact hz (by simpa using (disjoint_self.mp (le_compl_iff_disjoint_right.mp hzz)))
+        exact hz (by simpa only using (disjoint_self.mp (le_compl_iff_disjoint_right.mp hzz)))
     refine ⟨z ⊓ q, hq, inf_le_left.trans hza, inf_le_left.trans hzb, ?_, ?_⟩
     · intro j hj
       rcases Finset.mem_insert.mp hj with rfl | hj
@@ -329,7 +329,7 @@ theorem discrete_of_patterns {u v : I → Set X} (hv : ∀ i, IsOpen (v i))
         refine ⟨x, subset_closure hx, mem_iInter₂.mpr fun j hj ↦ ?_⟩
         by_cases hji : j = i
         · simp only [hji, ↓reduceIte, mem_univ, T]
-        · simpa [T, hji] using h j hj hji)
+        · simpa only [hji, ↓reduceIte, mem_compl_iff, T] using h j hj hji)
     exact ⟨x, huv i hx, fun j hj ↦ by simpa [T, hj] using mem_iInter.mp h j⟩
   choose f hf he using one
   refine ⟨f, fun i j hij ↦ by
@@ -340,7 +340,7 @@ theorem discrete_of_patterns {u v : I → Set X} (hv : ∀ i, IsOpen (v i))
   refine ⟨v i, hv i, subset_antisymm ?_ (singleton_subset_iff.mpr ⟨hf i, ⟨i, rfl⟩⟩)⟩
   rintro _ ⟨hx, j, rfl⟩
   by_cases hji : j = i
-  · simp [hji]
+  · simp only [hji, mem_singleton_iff]
   · exact (he j i (Ne.symm hji) hx).elim
 
 /-- The algebraic configurations of §2.14 give discrete subspaces of the original space. -/
@@ -707,7 +707,7 @@ theorem exists_discrete_of_regular (μ κ : Cardinal) (hμ : μ.IsRegular) (hκ 
       exact le_lower_of_mem hx hx'
   obtain ⟨f, hf, hd⟩ := discrete_of_projected hP (fun i ↦ (hp i).1) fun i ↦ (hp i).2.1
   exact ⟨range f, hd, hco ▸ (Order.cof_le hS.isCofinal).trans (by
-    simpa using (Cardinal.mk_range_eq_of_injective hf).ge)⟩
+    simpa only [lift_eq_id, id_eq] using (Cardinal.mk_range_eq_of_injective hf).ge)⟩
 
 end TopologyByExample.ShelahWeight
 
@@ -780,7 +780,7 @@ theorem powerlt_closed_of_regular {κ : Cardinal.{0}} (hκ : κ.IsRegular) (hω 
   have bounded (f : d.out → A) : ∃ i : I, ∀ t, (f t).1 < i := by
     let g : d.out → I := fun t ↦ (f t).1
     have hn : ¬ IsCofinal (range g) := fun h ↦ hd.not_ge (hco ▸
-      (Order.cof_le h).trans (by simpa using (Cardinal.mk_range_le (f := g))))
+      (Order.cof_le h).trans (by simpa only [mk_out] using (Cardinal.mk_range_le (f := g))))
     obtain ⟨i, hi⟩ := not_isCofinal_iff.mp hn
     exact ⟨i, fun t ↦ hi _ (mem_range_self _)⟩
   choose b hb using bounded
@@ -930,7 +930,7 @@ private theorem singular_scales (s : Cardinal.{0}) (hω : ℵ₀ ≤ s) (hs : s.
     apply Set.eq_univ_of_forall
     intro x
     obtain ⟨y,hy,hxy⟩ := hco x
-    exact mem_iUnion.mpr ⟨e.symm ⟨y,hy⟩, by simpa using hxy⟩
+    exact mem_iUnion.mpr ⟨e.symm ⟨y,hy⟩, by simpa only [Equiv.apply_symm_apply, mem_Iic] using hxy⟩
   have hbad : #(Set.univ : Set K) < s := by
     rw [hu]
     apply mk_iUnion_le_sum_mk.trans_lt
@@ -1000,7 +1000,7 @@ private theorem cover_bound {B P : Type} [CompleteBooleanAlgebra B] (b : P → B
     by_contra! h
     have he : Disjoint a.val (sSup (range b)) := disjoint_sSup_iff.mpr (by
       rintro _ ⟨p,rfl⟩; exact disjoint_iff.mpr (h p))
-    exact (hA.2 _ a.property).1 (by simpa [hcov] using he)
+    exact (hA.2 _ a.property).1 (by simpa only [hcov, disjoint_top] using he)
   choose p hp using pick
   let U (i : P) := {a : A | p a = i}
   have hB (i : P) : #(U i) ≤ d := by
@@ -1057,7 +1057,7 @@ theorem singular_cellularity_bound {B : Type} [CompleteBooleanAlgebra B]
     let J := s.ord.cof.ord.ToType
     obtain ⟨r,hr,unbd⟩ := singular_scales s hs.aleph0_le hs.cof_ord_lt
     obtain ⟨V,hV,hsize⟩ := rich le_rfl hq s.ord.cof hs.cof_ord_lt
-    obtain ⟨e⟩ := (le_def J V).mp (by simpa [J] using hsize.le)
+    obtain ⟨e⟩ := (le_def J V).mp (by simpa only [mk_toType, card_ord, J] using hsize.le)
     let b (j : J) := (e j).val
     have hd : Pairwise (fun i j => Disjoint (b i) (b j)) :=
       fun i j h => hV.1 (e i).property (e j).property
@@ -1120,7 +1120,7 @@ theorem discrete_cofinal {d : Cardinal} (h : d < spread X) :
   by_contra! hn
   apply h.not_ge
   apply max_le (le_of_not_ge hw) (csSup_le ?_ ?_)
-  · exact ⟨0, ∅, inferInstance, by simp⟩
+  · exact ⟨0, ∅, inferInstance, by simp only [mk_eq_zero]⟩
   · rintro _ ⟨D, hd, rfl⟩
     exact (hn D (isDiscrete_iff_discreteTopology.mpr hd)).le
 

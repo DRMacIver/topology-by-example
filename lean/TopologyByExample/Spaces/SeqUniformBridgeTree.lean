@@ -129,7 +129,7 @@ def row (w : Tree) (i : I) (z : Z) : Tree := by
 theorem apex_injective : Function.Injective apex := fun _ _ e ↦ by cases e; rfl
 
 theorem large_ne (j : I) : {i : I | i ≠ j} ∈ ultra :=
-  mem_ultra_of_countable_compl (by simp)
+  mem_ultra_of_countable_compl (by simp only [ne_eq, compl_ne_eq_singleton, countable_singleton])
 
 instance : TopologicalSpace Tree where
   IsOpen U := (∀ w i, IsOpen (row w i ⁻¹' U)) ∧ ∀ w ∈ U, {i | row w i p ∈ U} ∈ ultra
@@ -206,7 +206,7 @@ theorem closed_subset_apex {s : Set Tree} (hs : s ⊆ range apex) : IsClosed s :
 instance : T1Space Tree where
   t1 x := by
     cases x with
-    | apex j => simpa using isClosed_apex {j}
+    | apex j => simpa only [image_singleton] using isClosed_apex { j }
     | child v j z =>
       refine isClosed_iff.mpr ⟨fun w i ↦ ?_, fun w _ ↦ ?_⟩
       · apply Set.Finite.isClosed
@@ -355,7 +355,7 @@ theorem isTotallyDisconnected_compl_apex {D : Set I} (hD : D ∈ ultra) :
     let g (w : Tree) (i : I) (z : Z) := if w = v ∧ i = j then z else q
     let f := read D' (fun _ ↦ q) g
     have hcont : ContinuousOn f (apex '' D')ᶜ := by
-      refine read_continuousOn hD' _ _ ?_ (fun _ _ ↦ by simp [g])
+      refine read_continuousOn hD' _ _ ?_ (fun _ _ ↦ by simp only [ite_self, g])
       intro w i
       by_cases h : w = v ∧ i = j
       · simp only [g, ite_eq_left h]; exact continuous_id
@@ -385,7 +385,7 @@ theorem isTotallyDisconnected_compl_apex {D : Set I} (hD : D ∈ ultra) :
       · obtain ⟨rfl, rfl⟩ := h
         have hz : z = u := Subtype.ext (by simpa [g, D'] using he)
         rw [hz]
-      · exact (u.property (by simpa [g, h] using he.symm)).elim
+      · exact (u.property (by simpa only [ne_eq, h, ↓reduceIte, ite_self, g] using he.symm)).elim
 
 theorem large_apex {C : Set Tree} (hc : IsPreconnected C) (hn : ¬ C.Subsingleton) :
     {i | apex i ∈ C} ∈ ultra := by
@@ -446,7 +446,7 @@ private theorem colour_row (hc : ∀ j, IsClosed (F j)) (hd : IsDiscreteFamily F
   have hH := isDiscreteFamily_of_pairwiseDisjoint_of_isClosed_biUnion hpair hclosed
   have : CollectionwiseNormalSpace Z := collectionwiseNormalSpace_of_paracompactSpace
   obtain ⟨U, hUo, hHU, hUd⟩ := CollectionwiseNormalSpace.disjoint_open_expansion H
-    (fun j ↦ by simpa using hclosed {j}) hH
+    (fun j ↦ by simpa only [mem_singleton_iff, iUnion_iUnion_eq_left] using hclosed { j }) hH
   let V (j : ι) := if apex i ∈ F j then U j else U j \ {q}
   have hVU (j) : V j ⊆ U j := by unfold V; split; exacts [subset_rfl, sdiff_subset]
   have hsub (j) : H j ⊆ V j := by
@@ -597,7 +597,7 @@ instance : ParacompactSpace Tree := by
     rcases S.eq_empty_or_nonempty with hSemp | hSne
     · obtain ⟨u₀, hu₀, _⟩ := mem_sUnion.mp (hU.symm ▸ mem_univ (apex i))
       refine ⟨fun _ ↦ ∅, fun _ ↦ u₀, fun _ ↦ isClosed_empty, fun _ h ↦ h,
-        fun _ ↦ hu₀, fun _ ↦ by simp, ?_⟩
+        fun _ ↦ hu₀, fun _ ↦ by simp only [image_empty, empty_subset], ?_⟩
       intro z hz
       have := hScov hz
       simp only [hSemp, mem_empty_iff_false, iUnion_of_empty, iUnion_empty] at this
@@ -944,7 +944,7 @@ instance : Nonempty Rich := ⟨inl (Tree.apex (rimIdx 0))⟩
 instance : Nontrivial Rich :=
   ⟨⟨inl (Tree.apex (rimIdx 0)), inl (Tree.apex (rimIdx 1)), fun h ↦ by
     have := congrArg Prod.snd (Tree.apex_injective (inl_injective h))
-    simp [rimIdx] at this⟩⟩
+    simp only [rimIdx, zero_ne_one] at this⟩⟩
 
 instance : T1Space Rich where
   t1 z := by
@@ -2024,7 +2024,7 @@ theorem not_lindelofSpace : ¬ LindelofSpace BigMeagre := by
   have h := isLindelof_univ.image (PortProduct.cont_proj (range Tree.apex) BigIdx)
   rw [image_univ] at h
   have hsurj : Function.Surjective (PortProduct.proj (range Tree.apex) BigIdx) := fun y ↦
-    ⟨PortProduct.copy _ _ ⟨∅⟩ y, by simp⟩
+    ⟨PortProduct.copy _ _ ⟨∅⟩ y, by simp only [PortProduct.proj_copy]⟩
   rw [hsurj.range_eq] at h
   exact ⟨h⟩
 
@@ -2147,7 +2147,7 @@ theorem not_lindelofSpace : ¬ LindelofSpace BigBaire := by
   have h := isLindelof_univ.image (PortProduct.cont_proj (range (Rich.inl ∘ Tree.apex)) BigIdx)
   rw [image_univ] at h
   have hsurj : Function.Surjective (PortProduct.proj (range (Rich.inl ∘ Tree.apex)) BigIdx) :=
-    fun y ↦ ⟨PortProduct.copy _ _ ⟨∅⟩ y, by simp⟩
+    fun y ↦ ⟨PortProduct.copy _ _ ⟨∅⟩ y, by simp only [PortProduct.proj_copy]⟩
   rw [hsurj.range_eq] at h
   exact ⟨h⟩
 
@@ -2192,7 +2192,7 @@ theorem containsBetaNat : ContainsBetaNat BigBaire := by
     refine ⟨isInducing_iff_nhds.mpr fun y ↦ le_antisymm
       ((PortProduct.cont_copy _ _ _).tendsto y).le_comap ?_, fun a b h ↦ by
         have := congrArg (PortProduct.proj (range (Rich.inl ∘ Tree.apex)) BigIdx) h
-        simpa using this⟩
+        simpa only [PortProduct.proj_copy] using this⟩
     intro W hW
     exact mem_comap.mpr ⟨PortProduct.proj (range (Rich.inl ∘ Tree.apex)) BigIdx ⁻¹' W,
       (PortProduct.cont_proj _ _).continuousAt.preimage_mem_nhds

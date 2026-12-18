@@ -375,12 +375,12 @@ theorem dense_base {F : Family} {a : OmegaOne} (h : Good (ev F)) (hb : Before F 
     obtain ⟨e, ⟨he,hev⟩, hes⟩ := hs.inter_open_nonempty _
       ((ho.preimage hc).inter (hv.preimage (continuous_apply a)))
       ⟨update d a t, by simpa using hd, by simpa using ht⟩
-    exact ⟨_, he, e a, hev, by simpa using hes⟩
+    exact ⟨_, he, e a, hev, by simpa only [update_idem, update_eq_self] using hes⟩
   obtain ⟨_, hy, d, ⟨r, hrv, hdr⟩, rfl⟩ := (dense_point h hr).inter_open_nonempty U hu ⟨x,hx⟩
   have heq : point F (update d a r) = point F d :=
     Subtype.ext (funext fun f ↦ hb f f.property _ _ fun b hba ↦ update_of_ne hba.ne _ _)
   exact ⟨_, hsu ⟨show point F (update d a r) ∈ U from heq.symm ▸ hy,
-    by simpa [base] using hrv⟩, _, hdr, rfl⟩
+    by simpa only [base, update_self] using hrv⟩, _, hdr, rfl⟩
 
 /-- All lifted observations on a single extension. -/
 def add (F : Family) (a : OmegaOne) : Family :=
@@ -510,8 +510,8 @@ private theorem alternating (w : ℕ → Hilbert × I) (z : Hilbert × I)
   let P := ({z} : Set (Hilbert × I))ᶜ
   let A := insert z (range fun n ↦ w (2*n)) ∪ {y : Hilbert × I | y.1 = z.1}
   let B := insert z (range fun n ↦ w (2*n+1))
-  have he : StrictMono (fun n : ℕ ↦ 2*n) := by intro i j hij; dsimp; omega
-  have ho : StrictMono (fun n : ℕ ↦ 2*n+1) := by intro i j hij; dsimp; omega
+  have he : StrictMono (fun n : ℕ ↦ 2*n) := by intro i j hij; dsimp only; omega
+  have ho : StrictMono (fun n : ℕ ↦ 2*n+1) := by intro i j hij; dsimp only; omega
   have ha : IsClosed A := (hw.comp he.tendsto_atTop).isCompact_insert_range.isClosed.union
     (isClosed_eq continuous_fst continuous_const)
   have hb : IsClosed B := (hw.comp ho.tendsto_atTop).isCompact_insert_range.isClosed
@@ -685,8 +685,8 @@ theorem no_sequence : ¬ HasNontrivialConvergentSequence Limit := by
   have hvu (n : ℕ) : v (u n) = f (w n) := by
     rw [hvg _ (hgood _ (hn n)), hg]
     rfl
-  have he' : StrictMono (fun n : ℕ ↦ 2*n) := by intro i j hij; dsimp; omega
-  have ho' : StrictMono (fun n : ℕ ↦ 2*n+1) := by intro i j hij; dsimp; omega
+  have he' : StrictMono (fun n : ℕ ↦ 2*n) := by intro i j hij; dsimp only; omega
+  have ho' : StrictMono (fun n : ℕ ↦ 2*n+1) := by intro i j hij; dsimp only; omega
   have hvt := hv.continuousAt.tendsto.comp hu
   have hve : v x = 0 := tendsto_nhds_unique (hvt.comp he'.tendsto_atTop)
     (tendsto_const_nhds.congr (fun n ↦ ((hvu _).trans (he n)).symm))
@@ -791,8 +791,8 @@ theorem dense_span_selector (f : {u : WeakDual ℝ B // u ≠ 0} → B) (hf : Co
   have e : v (f (path 0)) = 0 :=
     (isClosed_eq (v.continuous.comp (hf.comp hc)) continuous_const).closure_subset_iff.mpr
       (show ({0}ᶜ : Set ℝ) ⊆ {t | v (f (path t)) = 0} from fun t ht ↦ iszero t ht)
-      (by simp : (0 : ℝ) ∈ closure ({0}ᶜ : Set ℝ))
-  have e0 : path 0 = u₀ := Subtype.ext (by simp [path,line,u₀])
+      (by simp only [closure_compl, interior_singleton, compl_empty, mem_univ])
+  have e0 : path 0 = u₀ := Subtype.ext (by simp only [zero_smul, add_zero, line, path, u₀])
   exact hv (e0 ▸ e)
 
 /-- Under the countable chain condition on the weak-star dual, a selector forces
@@ -1107,7 +1107,7 @@ theorem multi_available_nonempty (hι : #ι = 𝔠) {a : Stage} (old : Iio a →
     (mul_lt_of_lt aleph0_le_continuum (BernsteinRecursion.cardinal_initial a)
       aleph0_lt_continuum)
   obtain ⟨x, _, hx⟩ := BernsteinRecursion.exists_outside
-    (C := (univ : Set ι)) (by simpa using hι) hsmall
+    (C := (univ : Set ι)) (by simpa only [mk_univ] using hι) hsmall
   exact ⟨x, hx⟩
 
 /-- The invariants needed from an earlier history. -/

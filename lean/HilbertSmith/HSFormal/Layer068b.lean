@@ -137,7 +137,7 @@ lemma XIsoOfEq_star_inrX {i i' : ℤ} (h : i = i') :
 @[reassoc]
 lemma XIsoOfEq_star_inlX {i i' k' : ℤ} (h : i = i') (hk' : (ComplexShape.down ℤ).Rel i' k') :
     ((homotopyCofiber φ).XIsoOfEq h).hom ≫ J.star (inlX φ k' i' hk') =
-      J.star (inlX φ (i - 1) i (by simp)) ≫
+      J.star (inlX φ (i - 1) i (by simp only [ComplexShape.down_Rel, sub_add_cancel])) ≫
         (K.XIsoOfEq (by simp only [ComplexShape.down_Rel] at hk'; omega)).hom := by
   subst h
   obtain rfl : k' = i - 1 := by simp only [ComplexShape.down_Rel] at hk'; omega
@@ -153,7 +153,7 @@ lemma star_sndX_XIsoOfEq {i i' : ℤ} (h : i = i') :
 lemma star_fstX_XIsoOfEq {i i' k : ℤ} (hk : (ComplexShape.down ℤ).Rel i k) (h : i = i') :
     J.star (fstX φ i k hk) ≫ ((homotopyCofiber φ).XIsoOfEq h).hom =
       (K.XIsoOfEq (show k = i' - 1 by simp only [ComplexShape.down_Rel] at hk; omega)).hom ≫
-        J.star (fstX φ i' (i' - 1) (by simp)) := by
+        J.star (fstX φ i' (i' - 1) (by simp only [ComplexShape.down_Rel, sub_add_cancel])) := by
   subst h
   obtain rfl : k = i - 1 := by simp only [ComplexShape.down_Rel] at hk; omega
   simp only [homotopyCofiber_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id, id_comp]
@@ -174,7 +174,7 @@ def κf (r : ℤ) : (L.cx (cone j)).X r ⟶ (cone (L.map j)).X r :=
   -(fstX (L.g (cone j)) r (r - 1) (by simp) ≫ L.Δ.F.map (fstX j (r - 1) (r - 1 - 1) (by simp)) ≫
       inlX (L.g C) (r - 1 - 1) (r - 1) (by simp) ≫ inlX (L.map j) (r - 1) r (by simp)) +
     sndX (L.g (cone j)) r ≫ L.Δ.F.map (fstX j r (r - 1) (by simp)) ≫ inrX (L.g C) (r - 1) ≫
-      inlX (L.map j) (r - 1) r (by simp) +
+      inlX (L.map j) (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel]) +
     fstX (L.g (cone j)) r (r - 1) (by simp) ≫ L.Δ.F.map (sndX j (r - 1)) ≫
       inlX (L.g D) (r - 1) r (by simp) ≫ inrX (L.map j) r +
     sndX (L.g (cone j)) r ≫ L.Δ.F.map (sndX j r) ≫ inrX (L.g D) r ≫ inrX (L.map j) r
@@ -186,13 +186,13 @@ def κinvf (r : ℤ) : (cone (L.map j)).X r ⟶ (L.cx (cone j)).X r :=
     fstX (L.map j) r (r - 1) (by simp) ≫ sndX (L.g C) (r - 1) ≫
       L.Δ.F.map (inlX j (r - 1) r (by simp)) ≫ inrX (L.g (cone j)) r +
     sndX (L.map j) r ≫ fstX (L.g D) r (r - 1) (by simp) ≫ L.Δ.F.map (inrX j (r - 1)) ≫
-      inlX (L.g (cone j)) (r - 1) r (by simp) +
+      inlX (L.g (cone j)) (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel]) +
     sndX (L.map j) r ≫ sndX (L.g D) r ≫ L.Δ.F.map (inrX j r) ≫ inrX (L.g (cone j)) r
 
 
 lemma inlX_κf_κinvf (r : ℤ) :
     inlX (L.g (cone j)) (r - 1) r (by simp) ≫ L.κf j r ≫ L.κinvf j r =
-      inlX (L.g (cone j)) (r - 1) r (by simp) := by
+      inlX (L.g (cone j)) (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel]) := by
   apply L.ext_from_map_cone' j (r - 1) <;> apply ext_to_X (L.g (cone j)) r (r - 1) (by simp)
   · apply L.ext_to_map_cone' j (r - 1) <;> (simp only [κf, κinvf]; kappa_simp)
   · apply L.ext_to_map_cone' j r <;> (simp only [κf, κinvf]; kappa_simp)
@@ -208,13 +208,13 @@ lemma inrX_κf_κinvf (r : ℤ) :
   · apply L.ext_to_map_cone' j r <;> (simp only [κf, κinvf]; kappa_simp)
 
 lemma κf_κinvf (r : ℤ) : L.κf j r ≫ L.κinvf j r = 𝟙 _ := by
-  apply ext_from_X (L.g (cone j)) (r - 1) r (by simp)
+  apply ext_from_X (L.g (cone j)) (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   · rw [inlX_κf_κinvf]; erw [comp_id]
   · rw [inrX_κf_κinvf]; erw [comp_id]
 
 lemma inlX_κinvf_κf (r : ℤ) :
     inlX (L.map j) (r - 1) r (by simp) ≫ L.κinvf j r ≫ L.κf j r =
-      inlX (L.map j) (r - 1) r (by simp) := by
+      inlX (L.map j) (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel]) := by
   apply ext_from_X (L.g C) (r - 1 - 1) (r - 1) (by simp) <;>
     apply ext_to_X (L.map j) r (r - 1) (by simp)
   · apply ext_to_X (L.g C) (r - 1) (r - 1 - 1) (by simp) <;> (simp only [κf, κinvf]; kappa_simp)
@@ -232,7 +232,7 @@ lemma inrX_κinvf_κf (r : ℤ) :
   · apply ext_to_X (L.g D) r (r - 1) (by simp) <;> (simp only [κf, κinvf]; kappa_simp)
 
 lemma κinvf_κf (r : ℤ) : L.κinvf j r ≫ L.κf j r = 𝟙 _ := by
-  apply ext_from_X (L.map j) (r - 1) r (by simp)
+  apply ext_from_X (L.map j) (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   · rw [inlX_κinvf_κf]; erw [comp_id]
   · rw [inrX_κinvf_κf]; erw [comp_id]
 
@@ -302,7 +302,7 @@ lemma inrX_map_coneMap_κf (r : ℤ) :
 lemma κ_natural : L.map (coneMap m n h) ≫ (L.κ j').hom =
     (L.κ j).hom ≫ coneMap (L.map m) (L.map n) (L.map_comp_map_eq j h) := by
   ext r
-  apply ext_from_X (L.g (cone j)) (r - 1) r (by simp)
+  apply ext_from_X (L.g (cone j)) (r - 1) r (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   · simpa only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, comp_f, κ_hom_f,
       inlX_map_assoc] using L.inlX_map_coneMap_κf j h r
   · simpa only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, comp_f, κ_hom_f,
@@ -327,9 +327,9 @@ lemma htpy_hom {C D : ChainComplex A ℤ} {f f' : C ⟶ D} (H : Homotopy f f') (
 lemma htpy_hom_succ {C D : ChainComplex A ℤ} {f f' : C ⟶ D} (H : Homotopy f f') (i : ℤ) :
     (L.htpy H).hom i (i + 1) =
       -(fstX (L.g C) i (i - 1) (by simp) ≫ L.Δ.F.map (H.hom (i - 1) i) ≫
-        inlX (L.g D) i (i + 1) (by simp)) +
+        inlX (L.g D) i (i + 1) (by simp only [ComplexShape.down_Rel])) +
         sndX (L.g C) i ≫ L.Δ.F.map (H.hom i (i + 1)) ≫ inrX (L.g D) (i + 1) := by
-  rw [htpy_hom, dite_eq_left (by simp)]
+  rw [htpy_hom, dite_eq_left (by simp only [ComplexShape.down_Rel])]
 
 lemma htpy_hom_eq_zero {C D : ChainComplex A ℤ} {f f' : C ⟶ D} (H : Homotopy f f') {i i' : ℤ}
     (h : ¬ (ComplexShape.down ℤ).Rel i' i) : (L.htpy H).hom i i' = 0 := by
@@ -366,7 +366,7 @@ lemma htpy_comp_hom {C D C' D' : ChainComplex A ℤ} {f f' : C ⟶ D} (H : Homot
   by_cases hi : (ComplexShape.down ℤ).Rel i' i
   · obtain rfl : i' = i + 1 := by simp only [ComplexShape.down_Rel] at hi; omega
     rw [htpy_hom_succ, htpy_hom_succ]
-    apply ext_from_X (L.g C') (i - 1) i (by simp)
+    apply ext_from_X (L.g C') (i - 1) i (by simp only [ComplexShape.down_Rel, sub_add_cancel])
     all_goals apply ext_to_X (L.g D') (i + 1) i (by simp)
     all_goals simp only [Homotopy.compLeft_hom, Homotopy.compRight_hom, comp_add, add_comp,
       assoc, comp_neg, neg_comp, inlX_map_assoc, inrX_map_assoc, map_fstX, map_sndX,

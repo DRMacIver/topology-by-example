@@ -416,7 +416,7 @@ private instance [Nontrivial B] : InjectivelyPathConnectedSpace (X B) where
       toFun t := line b c (r + t.val * (s - r))
       continuous_toFun := (cont_line b c).comp (by fun_prop)
       source' := by simp only [Icc.coe_zero, zero_mul, add_zero]
-      target' := by simp }
+      target' := by simp only [Icc.coe_one, one_mul, add_sub_cancel] }
     exact ⟨p, fun _ _ e ↦ Subtype.ext (mul_right_cancel₀ hrs
       (add_left_cancel (line_inj hbc e)))⟩
 
@@ -496,7 +496,7 @@ private instance [T1Space B] : T1Space (X B) where
   t1 x := by
     cases x with
     | other r hr hp b =>
-      simpa using (fiber hr hp).isClosedMap {b} isClosed_singleton
+      simpa only [image_singleton] using (fiber hr hp).isClosedMap { b } isClosed_singleton
     | rat r hr =>
       apply isClosed_coinduced.mpr
       have he : q ⁻¹' ({rat r hr} : Set (X B)) = {p : ℝ × B | p.1 = r} := by
@@ -1407,8 +1407,8 @@ private lemma injectivelyPathConnected_box_prod {A : Set (I × I)} {B : Set Part
       toFun := fun t ↦ ⟨(γ t, if t = 0 then y₁ else if t = 1 then y₂ else ppnNone),
         hAbox (γ t) (hγbox t).1 (hγbox t).2.1 (hγbox t).2.2.1 (hγbox t).2.2.2, hbridge_mem t⟩
       continuous_toFun := (γ.continuous.prodMk hbridge_cont).subtype_mk _
-      source' := Subtype.ext (Prod.ext γ.source (by simp))
-      target' := Subtype.ext (Prod.ext γ.target (by simp))
+      source' := Subtype.ext (Prod.ext γ.source (by simp only [↓reduceIte]))
+      target' := Subtype.ext (Prod.ext γ.target (by simp only [one_ne_zero, ↓reduceIte]))
     }, ?_⟩
     intro s t heq
     have h1 : γ s = γ t := congrArg (fun z : (A ×ˢ B : Set SqPPN) ↦ z.val.1) heq
@@ -1492,8 +1492,8 @@ private lemma injectivelyPathConnected_box_prod {A : Set (I × I)} {B : Set Part
       toFun := fun t ↦ ⟨(seg t, if t = 0 then y₁ else if t = 1 then y₂ else ppnNone),
         hseg_mem t, hbridge_mem t⟩
       continuous_toFun := (seg.continuous.prodMk hbridge_cont).subtype_mk _
-      source' := Subtype.ext (Prod.ext seg.source (by simp))
-      target' := Subtype.ext (Prod.ext seg.target (by simp))
+      source' := Subtype.ext (Prod.ext seg.source (by simp only [↓reduceIte]))
+      target' := Subtype.ext (Prod.ext seg.target (by simp only [one_ne_zero, ↓reduceIte]))
     }, fun s t heq ↦ hseg_inj (congrArg (fun z : (A ×ˢ B : Set SqPPN) ↦ z.val.1) heq)⟩
 
 private lemma sqppn_injectivelyPathConnected : InjectivelyPathConnectedSpace SqPPN := by
@@ -1554,20 +1554,20 @@ private lemma sqppn_locallyInjectivelyPathConnected : LocallyInjectivelyPathConn
     let δ₁ : ℝ := min (q₁.1.val - (p.1.val - ε₁ / 2)) ((p.1.val + ε₁ / 2) - q₁.1.val) / 2
     let δ₂ : ℝ := min (q₁.2.val - (p.2.val - ε₂ / 2)) ((p.2.val + ε₂ / 2) - q₁.2.val) / 2
     have hδ₁ : 0 < δ₁ := by
-      dsimp [δ₁]; apply half_pos; exact lt_min (by linarith [hq11.1]) (by linarith [hq11.2])
+      dsimp only [δ₁]; apply half_pos; exact lt_min (by linarith [hq11.1]) (by linarith [hq11.2])
     have hδ₂ : 0 < δ₂ := by
-      dsimp [δ₂]; apply half_pos; exact lt_min (by linarith [hq12.1]) (by linarith [hq12.2])
+      dsimp only [δ₂]; apply half_pos; exact lt_min (by linarith [hq12.1]) (by linarith [hq12.2])
     let a' : ℝ := max 0 (q₁.1.val - δ₁)
     let b' : ℝ := min 1 (q₁.1.val + δ₁)
     let c' : ℝ := max 0 (q₁.2.val - δ₂)
     let d' : ℝ := min 1 (q₁.2.val + δ₂)
     have ha'b' : a' < b' := by
-      dsimp [a', b']; simp only [max_lt_iff, lt_min_iff]
+      dsimp only [a', b']; simp only [max_lt_iff, lt_min_iff]
       have h0 : (0 : ℝ) ≤ q₁.1.val := q₁.1.property.1
       have h1 : q₁.1.val ≤ (1 : ℝ) := q₁.1.property.2
       exact ⟨⟨zero_lt_one, by linarith⟩, ⟨by linarith, by linarith⟩⟩
     have hc'd' : c' < d' := by
-      dsimp [c', d']; simp only [max_lt_iff, lt_min_iff]
+      dsimp only [c', d']; simp only [max_lt_iff, lt_min_iff]
       have h0 : (0 : ℝ) ≤ q₁.2.val := q₁.2.property.1
       have h1 : q₁.2.val ≤ (1 : ℝ) := q₁.2.property.2
       exact ⟨⟨zero_lt_one, by linarith⟩, ⟨by linarith, by linarith⟩⟩
@@ -1594,8 +1594,8 @@ private lemma sqppn_locallyInjectivelyPathConnected : LocallyInjectivelyPathConn
       toFun := fun t ↦ ⟨(γ t, if t = 0 then z₁ else if t = 1 then z₂ else ppnNone),
         hγmem t, hbridge_mem t⟩
       continuous_toFun := (γ.continuous.prodMk hbridge_cont).subtype_mk _
-      source' := Subtype.ext (Prod.ext γ.source (by simp))
-      target' := Subtype.ext (Prod.ext γ.target (by simp))
+      source' := Subtype.ext (Prod.ext γ.source (by simp only [↓reduceIte]))
+      target' := Subtype.ext (Prod.ext γ.target (by simp only [one_ne_zero, ↓reduceIte]))
     }, ?_⟩
     intro s t heq
     have h1 : γ s = γ t := congrArg (fun w : ((S₁ ×ˢ S₂) ×ˢ B : Set SqPPN) ↦ w.val.1) heq
@@ -1653,7 +1653,7 @@ private lemma sqppn_locallyInjectivelyPathConnected : LocallyInjectivelyPathConn
           0 ≤ u → u ≤ 1 → lo < (1 - u) * x + u * y ∧ (1 - u) * x + u * y < hi := by
         intro lo hi x y u hx1 hx2 hy1 hy2 hu0 hu1
         by_cases hu : u = 0
-        · subst hu; simpa using ⟨hx1, hx2⟩
+        · subst hu; simpa only [sub_zero, one_mul, zero_mul, add_zero] using ⟨hx1, hx2⟩
         · have hupos : 0 < u := lt_of_le_of_ne hu0 (Ne.symm hu)
           exact ⟨by nlinarith, by nlinarith⟩
       exact ⟨hcvx h11.1 h11.2 h21.1 h21.2 t.property.1 t.property.2,
@@ -1682,8 +1682,8 @@ private lemma sqppn_locallyInjectivelyPathConnected : LocallyInjectivelyPathConn
       toFun := fun t ↦ ⟨(seg t, if t = 0 then z₁ else if t = 1 then z₂ else ppnNone),
         hseg_mem t, hbridge_mem t⟩
       continuous_toFun := (seg.continuous.prodMk hbridge_cont).subtype_mk _
-      source' := Subtype.ext (Prod.ext seg.source (by simp))
-      target' := Subtype.ext (Prod.ext seg.target (by simp))
+      source' := Subtype.ext (Prod.ext seg.source (by simp only [↓reduceIte]))
+      target' := Subtype.ext (Prod.ext seg.target (by simp only [one_ne_zero, ↓reduceIte]))
     }, fun s t heq ↦ hseg_inj (congrArg (fun w : ((S₁ ×ˢ S₂) ×ˢ B : Set SqPPN) ↦ w.val.1) heq)⟩
 
 /-! ### Solutions to TBE-OP-10593, 10935, 10936, 11052, 11056 -/

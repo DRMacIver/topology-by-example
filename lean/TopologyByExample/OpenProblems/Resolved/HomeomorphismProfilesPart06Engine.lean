@@ -636,7 +636,7 @@ private theorem step_conv (H : BiHyperData) (st : H.State) (T : Finset H.G) {g :
               (by simp [h0]) (by simp [h2]) (by simp [h3]) (Or.inl (Or.inl h0))
           · simp only [Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at h3
         · simp only [Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at h2
-      · simp at h0)
+      · simp only [Fin.isValue, Finset.mem_singleton, zero_ne_one] at h0)
   have hsubP : P ⊆ st1.dom := hdomP.symm ▸ Finset.subset_union_right
   refine ⟨st1, a, State.extends_trans hext0 hext1, fun t ht ↦ ?_,
     hsubP (Finset.mem_image.mpr ⟨g, Finset.mem_insert_self g T, rfl⟩), ?_⟩
@@ -712,7 +712,7 @@ private theorem step_discont (H : BiHyperData) (st : H.State) (D : Finset H.G) :
             exact st1.compat u₁ u₂ u₃ ((H.touch_right b u₁ u₂ u₃).mp ht) h0 h2 h3 hsing
           · simp only [Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at h3
         · simp only [Fin.isValue, Finset.mem_singleton, Fin.reduceEq] at h2
-      · simp at h0)
+      · simp only [Fin.isValue, Finset.mem_singleton, zero_ne_one] at h0)
   have hsubPB : PB ⊆ st2.dom := hdomPB.symm ▸ Finset.subset_union_right
   refine ⟨st2, a, b, State.extends_trans hext0 (State.extends_trans hext1 hext2),
     fun d hd ↦ ⟨hcommA d (Finset.mem_insert_of_mem hd),
@@ -991,7 +991,7 @@ public theorem exists_paint (H : BiHyperData) : Nonempty (H.Paint) := by
         rintro _ ⟨k, rfl⟩
         by_contra hge
         have hmem : k ∈ {k : ℕ | M ≤ sched.symm (.close z x S T, k)} :=
-          not_lt.mp (by simpa [mem_Iio] using hge)
+          not_lt.mp (by simpa only [not_lt, mem_Iio] using hge)
         rw [h] at hmem
         exact hmem
       have hinf_r : (range (fun k : ℕ ↦ sched.symm (.close z x S T, k))).Infinite :=
@@ -1563,7 +1563,7 @@ public theorem coarse_compactOpenHomeoGroup :
           let k := P.enumG.symm g
           have hk0 : k ≠ 0 := fun h ↦ hg1 (by
             have := congrArg P.enumG h
-            simpa [k, P.enumG_zero] using this)
+            simpa only [Equiv.apply_symm_apply, P.enumG_zero, k] using this)
           obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero hk0
           have hg_eq : P.enumG (n + 1) = g := by
             rw [← Nat.succ_eq_add_one, ← hn]; exact P.enumG.apply_symm_apply g

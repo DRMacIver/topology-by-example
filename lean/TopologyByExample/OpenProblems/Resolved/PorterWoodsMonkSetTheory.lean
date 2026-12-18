@@ -1984,7 +1984,7 @@ private theorem close_countable {Y : Type} (F : List Y → Y) {A : Set Y} (ha : 
   intro l hl
   have hex : ∃ n, ∀ x ∈ l, x ∈ C n := by
     induction l with
-    | nil => exact ⟨0, by simp⟩
+    | nil => exact ⟨0, by simp only [List.not_mem_nil, IsEmpty.forall_iff, implies_true]⟩
     | cons a l ih =>
       obtain ⟨n, hn⟩ := ih fun x hx => hl x (List.mem_cons_of_mem _ hx)
       obtain ⟨m, hm'⟩ := mem_iUnion.mp (hl a List.mem_cons_self)
@@ -2165,7 +2165,7 @@ theorem band (U : Ultrafilter ℕ) (G : ℕ → Filter ℕ) (hmono : ∀ k, ∀ 
       by_contra hc
       obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' j
       · exact hxX ⟨k, ih, hc⟩
-      · exact hxY ⟨k, ih, by simpa [Nat.add_assoc] using hc⟩
+      · exact hxY ⟨k, ih, by simpa only [Nat.add_assoc, Nat.reduceAdd] using hc⟩
   exact key m
 
 /-- Running maximum of a sequence. -/
@@ -2594,7 +2594,7 @@ theorem not_hasPropertyK (hf : IsScale f) : ¬HasPropertyK (FreePoset f) := by
   have hinj : Function.Injective sing := fun a b h ↦ by
     simpa only [Finset.singleton_inj, sing] using congrArg Subtype.val h
   obtain ⟨B, hBA, hB, hBc⟩ := hK (range sing) fun h ↦
-    not_countable_univ (by simpa using h.preimage hinj)
+    not_countable_univ (by simpa only [preimage_range] using h.preimage hinj)
   have hB' : ¬(sing ⁻¹' B).Countable := fun h ↦ hB <| (h.image sing).mono fun p hp ↦ by
     obtain ⟨a, rfl⟩ := hBA hp
     exact ⟨a, hp, rfl⟩
@@ -3162,7 +3162,7 @@ theorem not_of_ch (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
   let 𝒟 : Set (Set P) := Set.range domDense ∪ Set.range avoidDense
   have h𝒟card : #𝒟 ≤ Cardinal.aleph 1 := by
     have h1 : #(Set.range domDense) ≤ Cardinal.aleph0 :=
-      (Cardinal.mk_range_le (f := domDense)).trans (by simp)
+      (Cardinal.mk_range_le (f := domDense)).trans (by simp only [mk_eq_aleph0, Std.le_refl])
     have h2 : #(Set.range avoidDense) ≤ Cardinal.continuum.{0} := by
       refine (Cardinal.mk_range_le (f := avoidDense)).trans ?_
       simp only [mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const, lift_eq_id,
@@ -3187,11 +3187,11 @@ theorem not_of_ch (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
         · simp only [c, decide_eq_true_eq]
           left
           intro heq
-          exact hmem ⟨y.2, by simpa [heq] using hyp⟩
+          exact hmem ⟨y.2, by simpa only [ne_eq, heq, Prod.mk.eta] using hyp⟩
         · simp only [c, decide_eq_true_eq]
           left
           intro heq
-          exact hmem ⟨x.2, by simpa [heq.symm] using hxp⟩
+          exact hmem ⟨x.2, by simpa only [ne_eq, heq.symm, Prod.mk.eta] using hxp⟩
         · exact p.property x hxp y hyp hxy
     · obtain ⟨n, hn⟩ : ∃ n : ℕ, ∀ b : Bool, (n, b) ∉ p.val := by
         obtain ⟨n, hn⟩ := Infinite.exists_notMem_finset (p.val.image Prod.fst)
@@ -3206,11 +3206,11 @@ theorem not_of_ch (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
       · simp only [c, decide_eq_true_eq]
         left
         intro heq
-        exact hn y.2 (by simpa [heq] using hyp)
+        exact hn y.2 (by simpa only [ne_eq, heq, Prod.mk.eta] using hyp)
       · simp only [c, decide_eq_true_eq]
         left
         intro heq
-        exact hn x.2 (by simpa [heq.symm] using hxp)
+        exact hn x.2 (by simpa only [ne_eq, heq.symm, Prod.mk.eta] using hxp)
       · exact p.property x hxp y hyp hxy
   obtain ⟨G, -, hGdir, -, hGmeet⟩ := hRFA (ℕ × Bool) c hc hccc 𝒟 h𝒟card h𝒟dense
   have hdom : ∀ n : ℕ, ∃ p ∈ G, ∃ b : Bool, (n, b) ∈ p.val := fun n => by
@@ -3614,7 +3614,7 @@ private lemma mem_residue_iff (x : X) :
           | top => simp only [mem_Iic, top_le_iff, WithTop.coe_ne_top, mem_Iio, not_top_lt]
           | coe β => simp only [mem_Iic, WithTop.coe_le_coe, mem_Iio, WithTop.coe_lt_coe,
               Order.lt_succ_iff]
-        rw [show KZ = univ ×ˢ Iio ((Order.succ α : OmegaOne) : W₁) from by simp [KZ, hIic]]
+        rw [show KZ = univ ×ˢ Iio ((Order.succ α : OmegaOne) : W₁) from by simp only [hIic, KZ]]
         exact isOpen_univ.prod isOpen_Iio
       have hKZ_sub : KZ ⊆ range (Subtype.val : X → Z) := by
         rintro ⟨q, w⟩ ⟨-, hw⟩
@@ -4123,7 +4123,7 @@ private lemma has_inf_compactifications :
     Quotient.sound (Relation.EqvGen.rel _ z (Or.inl (Function.surjInv_eq hg₁_surj (g₁ z))))
   have hq₁_cont : Continuous q₁ :=
     (hg₁.isClosedMap.isQuotientMap hg₁ hg₁_surj).continuous_iff.mpr
-      (by simpa [Function.comp_def, hq₁_eq] using hq_cont)
+      (by simpa only [comp_def, hq₁_eq] using hq_cont)
   have hq₁e : q₁ ∘ e₁ = e := by
     funext x
     simp only [Function.comp_apply, e]
@@ -4134,7 +4134,7 @@ private lemma has_inf_compactifications :
     Quotient.sound (Relation.EqvGen.rel _ z (Or.inr (Function.surjInv_eq hg₂_surj (g₂ z))))
   have hq₂_cont : Continuous q₂ :=
     (hg₂.isClosedMap.isQuotientMap hg₂ hg₂_surj).continuous_iff.mpr
-      (by simpa [Function.comp_def, hq₂_eq] using hq_cont)
+      (by simpa only [comp_def, hq₂_eq] using hq_cont)
   have hq₂e : q₂ ∘ e₂ = e := by
     funext x
     simp only [Function.comp_apply, e]

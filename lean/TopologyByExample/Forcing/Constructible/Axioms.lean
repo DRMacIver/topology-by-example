@@ -587,7 +587,7 @@ theorem hasInjectionIn_codedFormulas_omega (hAx : SatisfiesAxLProp M) :
           (hPairφIff _ (zfNat_mem_omega 1) _ huW _ (encForm_mem hφF (.eq i j))).mpr rfl⟩
       | not χ =>
         right; right; left
-        have hmlt : formDepthNat χ < d := by simp [formDepthNat] at hdeq; omega
+        have hmlt : formDepthNat χ < d := by simp only [formDepthNat] at hdeq; omega
         have hmMem : zfNat.{u} (formDepthNat χ) ∈ zfNat.{u} d := (zfNat_mem_zfNat_iff _ _).mpr hmlt
         exact ⟨zfNat (formDepthNat χ), hmMem, wfRec G (zfNat (formDepthNat χ)),
           mem_ran.mpr ⟨_, mem_wfRecGraph.mpr ⟨_, hmMem, rfl⟩⟩,
@@ -598,7 +598,7 @@ theorem hasInjectionIn_codedFormulas_omega (hAx : SatisfiesAxLProp M) :
             (encForm_mem hφF (.not χ))).mpr rfl⟩
       | ex χ =>
         right; right; right; left
-        have hmlt : formDepthNat χ < d := by simp [formDepthNat] at hdeq; omega
+        have hmlt : formDepthNat χ < d := by simp only [formDepthNat] at hdeq; omega
         have hmMem : zfNat.{u} (formDepthNat χ) ∈ zfNat.{u} d := (zfNat_mem_zfNat_iff _ _).mpr hmlt
         exact ⟨zfNat (formDepthNat χ), hmMem, wfRec G (zfNat (formDepthNat χ)),
           mem_ran.mpr ⟨_, mem_wfRecGraph.mpr ⟨_, hmMem, rfl⟩⟩,
@@ -609,8 +609,8 @@ theorem hasInjectionIn_codedFormulas_omega (hAx : SatisfiesAxLProp M) :
             (encForm_mem hφF (.ex χ))).mpr rfl⟩
       | and χ₁ χ₂ =>
         right; right; right; right
-        have hm1lt : formDepthNat χ₁ < d := by simp [formDepthNat] at hdeq; omega
-        have hm2lt : formDepthNat χ₂ < d := by simp [formDepthNat] at hdeq; omega
+        have hm1lt : formDepthNat χ₁ < d := by simp only [formDepthNat] at hdeq; omega
+        have hm2lt : formDepthNat χ₂ < d := by simp only [formDepthNat] at hdeq; omega
         have hm1Mem := (zfNat_mem_zfNat_iff (formDepthNat χ₁) d).mpr hm1lt
         have hm2Mem := (zfNat_mem_zfNat_iff (formDepthNat χ₂) d).mpr hm2lt
         have huW := apply_mem_codomain hφF
@@ -3016,7 +3016,7 @@ theorem exists_stage_injection_omega (hAx : SatisfiesAxLProp M) {α : ZFSet.{u}}
     have hEqSing : ({a, a} : ZFSet.{u}) = {a} := by ext z; simp only [ZFSet.pair_eq_singleton,
         ZFSet.mem_singleton]
     rw [hEqSing] at h1
-    simpa [ZFSet.pair] using hFixUpair {a} {a, b} h1.1 h2.1 h1.2 h2.2
+    simpa only [ZFSet.pair] using hFixUpair { a } { a, b } h1.1 h2.1 h1.2 h2.2
   have hFixα : π α = α := by
     ext z; rw [mem_mostowskiCollapse]; simp only [Set.mem_ofPred_eq]
     constructor
@@ -3643,7 +3643,7 @@ private theorem diamondStar_club_closed {X : ZFSet.{u}}
           · exact ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _
               (hjOrd.isTransitive _ hlt hzi)), fun _ h => h⟩
     · exact ⟨i, fun _ h => h, fun z hz => by
-        have : j.val = i.val := heq.symm; simpa [Y, this] using hz⟩
+        have : j.val = i.val := heq.symm; simpa only [ZFSet.mem_insert_iff, this, Y] using hz⟩
     · exact ⟨i, fun _ h => h, fun z hz => by
         rcases ZFSet.mem_insert_iff.mp hz with rfl | hz'
         · exact ZFSet.mem_insert _ _
@@ -3727,7 +3727,7 @@ private theorem diamondStar_club_guess (hProp : SatisfiesAxLProp M)
         exact ⟨fun hz => h1 z hz, fun h => by
           rcases h with rfl | rfl | hz <;> [exact h2; exact h3; exact h4 z hz]⟩
       · intro h; rw [h]
-        exact ⟨fun z hz => by simpa [ZFSet.mem_insert_iff] using hz,
+        exact ⟨fun z hz => by simpa only [ZFSet.mem_insert_iff] using hz,
           ZFSet.mem_insert _ _, ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert _ _),
           fun z hz => ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _ hz)⟩
   have hSkDef := definable2_skolemHull hProp hStageM hOrdM

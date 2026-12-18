@@ -166,7 +166,7 @@ theorem exists_cayley (T : H →L[ℝ] H) (hs : T.adjoint = -T) (ht : ‖T‖ < 
       (∀ x, T x = 0 → U.val x = x) ∧
       ∀ A : H →L[ℝ] H, ‖A * U.val - U.val * A‖ ≤ 2 * ‖A * T - T * A‖ := by
   let M := Units.oneSub T ht
-  let P := Units.oneSub (-T) (by simpa using ht)
+  let P := Units.oneSub (-T) (by simpa only [norm_neg] using ht)
   let U := P * M⁻¹
   have hm : M.val = 1 - T := rfl
   have hp : P.val = 1 + T := by change 1 - -T = _; abel
@@ -187,7 +187,7 @@ theorem exists_cayley (T : H →L[ℝ] H) (hs : T.adjoint = -T) (ht : ‖T‖ < 
     change ‖P.val (M.inv x)‖ = _
     rw [he,hmi]
   have hun : ‖U.val‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    (fun x => by simp [hi])
+    (fun x => by simp only [hi, one_mul, Std.le_refl])
   have hmin : ‖M.inv‖ ≤ 1 := by
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
     intro x
@@ -559,10 +559,10 @@ lemma transport_commutator (A : H →L[ℝ] H) :
         sub_sub_sub_cancel_right, Ql, Aq, Pr, Ap]
   rw [e]
   have rightBound (B : Model d →L[ℝ] H) : ‖B ∘L Pr‖ ≤ ‖B‖ := (opNorm_comp_le ..).trans
-    (by simpa using mul_le_mul_of_nonneg_left hP (norm_nonneg B))
+    (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hP (norm_nonneg B))
   have leftBound (B : Model d →L[ℝ] Model d) :
       ‖Ql ∘L B‖ ≤ ‖B‖ := (opNorm_comp_le ..).trans
-        (by simpa using mul_le_mul_of_nonneg_right Q.lift_bound (norm_nonneg B))
+        (by simpa only [one_mul] using mul_le_mul_of_nonneg_right Q.lift_bound (norm_nonneg B))
   exact (norm_sub_le ..).trans <| add_le_add
     ((norm_add_le ..).trans <| add_le_add ((rightBound _).trans (Q.intertwine A))
       ((rightBound _).trans (leftBound _)))
@@ -682,7 +682,7 @@ theorem rotation (hd : ¬ FiniteDimensional ℝ H) (F : Finset (H →L[ℝ] H)) 
   have hbound (A) (hA : A ∈ G) : ‖A‖ ≤ C := by
     have h := Finset.single_le_sum (f := fun A : H →L[ℝ] H => ‖A‖)
       (fun B _ => norm_nonneg B) hA
-    dsimp [C]; linarith
+    dsimp only [C]; linarith
   obtain ⟨N,hN,hr⟩ := large_radius (zero_le_one.trans hC1) hδ
   obtain ⟨f,hf,ho⟩ := exists_balls hd G V N
   let K n := ball G (f n)

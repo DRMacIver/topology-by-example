@@ -1789,7 +1789,7 @@ private theorem isPathConnected_nbhd (x : Space) (J : Set (Option I)) (r : Optio
       intro i hi
       cases i with
       | none => exact hc none
-      | some u => rw [emb_some_of_height u (by simp [baseMap])]; exact h0 u hi
+      | some u => rw [emb_some_of_height u (by simp only [baseMap, Icc.coe_zero])]; exact h0 u hi
     refine ⟨baseMap x.base, hb0, fun y hy ↦ ?_⟩
     have hseg1 : JoinedIn (nbhd x J r) (baseMap x.base) (baseMap y.base) := by
       have h := joinedIn_of_segment (V := nbhd x J r) hbase (a := x.base) (b := y.base)
@@ -1801,11 +1801,11 @@ private theorem isPathConnected_nbhd (x : Space) (J : Set (Option I)) (r : Optio
             rw [projIcc_of_mem _ hc01]
             exact hconv none _ _ (hc none) (hy _ hi) c hcu
           | some u =>
-            rw [emb_some_of_height u (by simp [baseMap])]; exact h0 u hi
+            rw [emb_some_of_height u (by simp only [baseMap, Icc.coe_zero])]; exact h0 u hi
       simpa only [projIcc_val] using h
     have hseg2 : JoinedIn (nbhd x J r) (baseMap y.base) y := by
       have h := hvert y.base 0 y.height (fun u _ hi ↦ h0 u hi) (fun hi ↦ hy _ hi)
-        (fun hi ↦ by simpa using h0 _ hi)
+        (fun hi ↦ by simpa only [Icc.coe_zero, mem_ball, dist_zero, Real.norm_eq_abs] using h0 _ hi)
         (fun hi ↦ by have := hy _ hi; rwa [emb_some_self] at this)
       exact h
     exact hseg1.trans hseg2
@@ -2054,7 +2054,7 @@ private theorem same_of_le_planes {i j : ℕ} {a b : A} (h : plane i a ⊆ plane
     let x : P := fun k ↦ if k = j then a' else a
     have hi : x ∈ plane i a := by simp only [plane, mem_ofPred_eq, ne, ↓reduceIte, x]
     have hj := h hi
-    exact ha' (by simpa [x, plane] using hj)
+    exact ha' (by simpa only [plane, mem_ofPred_eq, ↓reduceIte, x] using hj)
   subst j
   rfl
 
@@ -2088,7 +2088,7 @@ private theorem image_within_plane (h : P ≃ₜ P) (i : ℕ) (a : A) :
     tendsto_pi_nhds.2 fun j ↦ tendsto_of_avoids fun b _ ↦ ev j b
   have hc := (h.isClosedMap _ (closed_plane i a)).mem_of_tendsto hlim
     (Eventually.of_forall fun n ↦ mem_image_of_mem _
-      (show diag i a n ∈ plane i a by simp [diag, plane]))
+      (show diag i a n ∈ plane i a by simp only [plane, mem_ofPred_eq, diag, ↓reduceIte]))
   obtain ⟨y, hy, he⟩ := hc
   have e := h.injective he
   subst y
@@ -2403,7 +2403,7 @@ private theorem swap_zero (a : ℕ) (ha : a ≠ 0) : Equiv.swap a (a + 1) 0 = 0 
 private def swapHomeo (a : ℕ) (ha : a ≠ 0) :
     TopologyByExample.Appert ≃ₜ TopologyByExample.Appert :=
   permHomeomorph (Equiv.swap a (a + 1)) 1 (swap_zero a ha) (le_swap_succ a)
-    (by simpa using le_swap_succ a)
+    (by simpa only [Equiv.symm_swap] using le_swap_succ a)
 
 /-- TBE-OP-5518 fails: Appert space does not have an abelian homeomorphism group. -/
 theorem disproved : ¬FrontierMined.PartialMatchAppertSpaceHasAbelianHomeomorphismGroup := by
@@ -2754,7 +2754,7 @@ open TopologyByExample.OpenProblems.Solutions.Sweep29ACompactT1
 theorem proved :
     FrontierMined.PartialMatchCompactT1NonCompactOpenHomeoSpaceHasFinitelyManyOrbits := by
   refine finitelyManyOrbitsSpace_iff_exists_finite_set.2
-    ⟨{apex, infinity, cell 0 0}, by simp, fun y ↦ ?_⟩
+    ⟨{apex, infinity, cell 0 0}, by simp only [finite_insert, finite_singleton], fun y ↦ ?_⟩
   cases y with
   | apex => exact ⟨apex, by simp, Homeomorph.refl _, rfl⟩
   | infinity => exact ⟨infinity, by simp, Homeomorph.refl _, rfl⟩
@@ -2981,7 +2981,7 @@ theorem isClosed_of_subset_range_tip {ι : Type*} {t : Set (CWStar ι)}
     obtain ⟨j, hj⟩ := ht hu
     by_cases hu0 : u.val = 0
     · rw [show u = 0 from Subtype.ext hu0, spoke_zero, tip_eq] at hj
-      exact absurd hj (by simp)
+      exact absurd hj (by simp only [Ioc.mk_one, reduceCtorEq, not_false_eq_true])
     · rw [spoke_of_pos i (lt_of_le_of_ne u.property.1 (Ne.symm hu0)), tip_eq] at hj
       simp only [pt.injEq, Subtype.mk.injEq] at hj
       exact Subtype.ext hj.2.symm

@@ -400,7 +400,7 @@ private theorem exists_continuous_good_filtration {Γ : Type u} {κ : Cardinal.{
     fun α ↦ (hinv α).2.2.trans_lt (max_lt (hIio_lt α) hκinf), ?_, hA_lim⟩
   refine eq_univ_of_forall fun γ ↦ mem_iUnion.2 ⟨succI (e.symm γ), ?_⟩
   rw [hA_succ]
-  exact subset_dualCl X K _ (by simp)
+  exact subset_dualCl X K _ (by simp only [Equiv.apply_symm_apply, mem_insert_iff, true_or])
 
 /-- Given a continuous filtration `(A α)` covering `Γ` and open `U ⊆ X`, every `x ∈ U` has a least
 stage `α₀` with `r α₀ x ∈ U`, which must be either `botI` or a successor `succI β` (with
@@ -586,7 +586,7 @@ private theorem sigmaProduct_compact_open_pointCountable (κ : Cardinal.{u}) :
           isClosed_singleton.preimage ((continuous_apply γ).comp continuous_subtypeVal)
       have hr_mem_Xsub : ∀ α : I, ∀ x : X, r α x ∈ Xsub α := fun α x γ hne ↦ by
         by_contra hγ
-        exact hne (by simp [r, coordRetract, hγ])
+        exact hne (by simp only [coordRetract, hγ, ↓reduceIte, r])
       -- Apply the induction hypothesis to any open subset `V` of `Xsub α`.
       have hIH_on : ∀ (α : I) (V : Set (Xsub α)), IsOpen V →
           ∃ (ι : Type u) (W : ι → Set (Xsub α)),
@@ -694,7 +694,7 @@ private theorem sigmaProduct_compact_open_pointCountable (κ : Cardinal.{u}) :
             have hγA : γ ∈ A (succI β) := hr_mem_Xsub (succI β) x hγsupp
             have hγx : x.val γ ≠ 0 := by
               intro hx0
-              exact hγsupp (by simp [r, coordRetract, hγA, hx0])
+              exact hγsupp (by simp only [coordRetract, hγA, ↓reduceIte, hx0, r])
             exact ⟨γ, hγx, hγA, hγnotAβ⟩
         exact (((hW₀cnt (rSub botI x)).image _).union
           (hJcnt.biUnion fun β _ ↦ (hWScnt β (rSub (succI β) x)).image _)).mono hsub

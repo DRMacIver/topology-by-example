@@ -148,7 +148,7 @@ theorem fullyT4Space : FullyT4Space TopologyByExample.SierpinskiCube := by
     obtain ⟨I, u, hu, hIU⟩ := hUo' _ hbot
     exact hIU fun i hi ↦
       Topology.IsUpper.isUpperSet_of_isOpen (hu i hi).1 False.elim (hu i hi).2
-  refine ⟨{univ}, ?_, by simp, fun _ ↦ ⟨u₀, hu₀U, fun v hv _ ↦ ?_⟩⟩
+  refine ⟨{univ}, ?_, by simp only [sUnion_singleton], fun _ ↦ ⟨u₀, hu₀U, fun v hv _ ↦ ?_⟩⟩
   · rintro _ rfl; exact isOpen_univ
   · rw [mem_singleton_iff.mp hv, hu₀_univ]
 
@@ -383,7 +383,7 @@ theorem locallyPathConnectedSpace :
               · exact hca
               · exact hcb
             rw [heq]; exact isOpen_empty
-    refine ⟨⟨⟨f, hf⟩, by simp [f], by simp [f]⟩, ?_⟩
+    refine ⟨⟨⟨f, hf⟩, by simp only [↓reduceIte, f], by simp only [one_ne_zero, ↓reduceIte, f]⟩, ?_⟩
     rintro _ ⟨t, rfl⟩
     dsimp only [Path.coe_mk_mk, ContinuousMap.coe_mk, f]
     split_ifs
@@ -715,7 +715,7 @@ theorem sigmaCompactSpace : SigmaCompactSpace TopologyByExample.CrossFan := by
         · exact ⟨i₀, Finset.mem_insert_self _ _, hmem⟩
         · have hj : j ∈ {j | pt n j ∉ U i₀} := hmem
           refine ⟨(hcov_rem j hj).choose, Finset.mem_insert_of_mem ?_, (hcov_rem j hj).choose_spec⟩
-          exact Finset.mem_image.mpr ⟨j, hfin.mem_toFinset.mpr hj, by simp [hj]⟩
+          exact Finset.mem_image.mpr ⟨j, hfin.mem_toFinset.mpr hj, by simp only [hj, ↓reduceDIte]⟩
   · apply eq_univ_of_forall
     rintro (_ | _ | ⟨i, j⟩)
     · exact mem_iUnion.mpr ⟨1, mem_insert p _⟩
@@ -1364,9 +1364,9 @@ private theorem unboundedFun_chart (j : ℤ) (w : Niemytzki) :
       rw [hw0]; norm_num
     simp only [hmax, mul_zero, ite_self]
   · have hwH : w ∉ gluing.H := by
-      rintro ⟨x, -, rfl⟩; exact hw0 (by simp [Niemytzki.toPlane_axisPt])
+      rintro ⟨x, -, rfl⟩; exact hw0 (by simp only [Niemytzki.toPlane_axisPt])
     have hwK : w ∉ gluing.K := by
-      rintro ⟨x, -, rfl⟩; exact hw0 (by simp [Niemytzki.toPlane_axisPt])
+      rintro ⟨x, -, rfl⟩; exact hw0 (by simp only [Niemytzki.toPlane_axisPt])
     simp only [DoubleJones.Data.slot, hwH, ↓reduceIte, hwK]
 
 private theorem continuous_unboundedFun : Continuous unboundedFun := by

@@ -401,7 +401,7 @@ open TopologyByExample TopologyByExample.OpenProblems TopologyByExample.OpenProb
 
 /-- The continuum cube `[0, 1]^[0, 1]` has two distinct points. -/
 private theorem continuumCube_nontrivial : Nontrivial ContinuumCube :=
-  ⟨⟨fun _ ↦ 0, fun _ ↦ 1, fun h ↦ by simpa using congrFun h 0⟩⟩
+  ⟨⟨fun _ ↦ 0, fun _ ↦ 1, fun h ↦ by simpa only [zero_ne_one] using congrFun h 0⟩⟩
 
 /-- The continuum cube is not totally disconnected: it is connected with two points. -/
 private theorem continuumCube_not_totallyDisconnected : ¬TotallyDisconnectedSpace ContinuumCube :=
@@ -4121,7 +4121,7 @@ private theorem isClosedMap_q : IsClosedMap q := by
       · rintro (hxF | hxI)
         · exact ⟨x, hxF, rfl⟩
         · obtain ⟨y, hyF, hyI⟩ := h
-          exact ⟨y, hyF, by simp [q, hyI, hxI]⟩
+          exact ⟨y, hyF, by simp only [q, hyI, ↓reduceDIte, hxI]⟩
     rw [heq]
     exact hF.union isClosed_intSet
   · have heq : q ⁻¹' (q '' F) = F := by
@@ -4182,7 +4182,7 @@ private theorem completelyNormalSpace_collapse : CompletelyNormalSpace RealColla
     · rintro ⟨y, hyU', hyx⟩
       by_cases hxI : x ∈ intSet
       · by_cases hstar : RealCollapseInt.star ∈ A
-        · exact hAU' (by simpa [q_eq_star_of_mem hxI] using hstar)
+        · exact hAU' (by simpa only [Set.mem_preimage, q_eq_star_of_mem hxI] using hstar)
         · by_cases hyI : y ∈ intSet
           · simp only [U', hstar, ↓reduceIte] at hyU'
             exact (hyU'.2 hyI).elim
@@ -4199,7 +4199,7 @@ private theorem completelyNormalSpace_collapse : CompletelyNormalSpace RealColla
     · rintro ⟨y, hyV', hyx⟩
       by_cases hxI : x ∈ intSet
       · by_cases hstar : RealCollapseInt.star ∈ B
-        · exact hBV' (by simpa [q_eq_star_of_mem hxI] using hstar)
+        · exact hBV' (by simpa only [Set.mem_preimage, q_eq_star_of_mem hxI] using hstar)
         · by_cases hyI : y ∈ intSet
           · simp only [V', hstar, ↓reduceIte] at hyV'
             exact (hyV'.2 hyI).elim

@@ -258,7 +258,7 @@ lemma cut_rawFam (r : ℤ) : (N.negOnePow • P.φ).f r =
   simp only [rawFam, glueHd_hom, dualHomotopy_hom, SymComplex.bdRel, Homotopy.ofEq,
     Pi.zero_apply, zero_comp, comp_zero, add_zero]
   rw [D.glueHomotopy_hom (by simp; omega), D.glueHomotopy_hom (by simp),
-    D.deltaPlus_hom_of_rel hp (by simp)]
+    D.deltaPlus_hom_of_rel hp (by simp only [ComplexShape.down_Rel, sub_add_cancel])]
   have hφ : D.thom.bdφ = D.thom.bdSwap := by
     rw [SymComplex.bdφ, D.bdP_eq_id hp, comp_id]
   have hJ : D.thom.bdJ = coneFst D.thom.φ := by
@@ -348,7 +348,7 @@ lemma cutCmp_eq : cutCmp S hp hN =
     coneMap (truncEquiv S hp hN).g (𝟙 _) (g_rawU S hp hN) ≫ rawCmp S hp hN := by
   ext n : 1
   apply ext_from_X (Glue.u (σU _) (lowerPair S hp hN).toPairOn (upperOn S hp hN)) (n - 1) n
-    (by simp)
+    (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   · simp only [lowerPair_bd_C, desusp_X, thom_C, thom_φ, homotopyCofiber_X, cutCmp, cmpHd,
       inlX_desc_f, homotopyCongr_hom, Homotopy.compLeft_hom, rawCmp, comp_f, inlX_coneMap_f_assoc]
   · simp only [sumComplex_X, lowerPair_bd_C, cutCmp, inrX_desc_f, rawCmp, thom_C, comp_f,
@@ -380,11 +380,11 @@ lemma isKarEquiv_coneMap_g : IsKarEquiv (cutUnion' S hp hN).p (𝟙 _)
   have h := isKarEquiv_coneMap (j := Glue.u (σU _) (lowerPair S hp hN).toPairOn (upperOn S hp hN))
     (j' := rawU S hp hN) (pB := truncIdem S)
     (pD := Glue.pS (lowerPair S hp hN).toPairOn (upperOn S hp hN)) (pB' := 𝟙 _) (pD' := 𝟙 _)
-    (truncIdem_idem S hp hN) (Glue.pS_idem _ _) (by simp) (by simp)
+    (truncIdem_idem S hp hN) (Glue.pS_idem _ _) (by simp only [comp_id]) (by simp only [comp_id])
     (by
       have := Glue.u_pS (σU _) (lowerPair S hp hN).toPairOn (upperOn S hp hN)
       rw [hpS, comp_id] at this ⊢
-      exact this) (by simp)
+      exact this) (by simp only [comp_id, comp_add, thom_C, id_comp])
     (by simp) (by rw [hpS]; simp) (g_rawU S hp hN) em (by rw [hpS]; exact
       (KarHtpyEquiv.refl (Category.comp_id _)).isKarEquiv)
   rwa [coneMap_id] at h
@@ -410,7 +410,7 @@ def rawSplit : DegreewiseSplit (rawI S hp hN) (rawN S hp hN) where
       BinaryBiproduct.bicone_inr, inr_f, sumSnd_f, BinaryBiproduct.bicone_snd, assoc,
       inrX_sndX_assoc, BinaryBicone.inr_snd]
   sq n := by
-    apply ext_from_X D.thom.bdJ (n - 1) n (by simp)
+    apply ext_from_X D.thom.bdJ (n - 1) n (by simp only [ComplexShape.down_Rel, sub_add_cancel])
     · simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, dualComplex_X, SplitCx.quot_X,
         sumComplex_X, sumInl_f, BinaryBiproduct.bicone_inl, add_comp, assoc, inlX_coneMap_f, id_f,
         id_comp, inrX_coneMap_f, sumFst_f, BinaryBiproduct.bicone_fst, BinaryBicone.inl_fst_assoc,
@@ -421,7 +421,7 @@ def rawSplit : DegreewiseSplit (rawI S hp hN) (rawN S hp hN) where
         BinaryBicone.inl_fst_assoc, comp_add, inrX_fstX_assoc, zero_comp, inrX_sndX_assoc,
         zero_add, comp_id]
   total n := by
-    apply ext_from_X (rawU S hp hN) (n - 1) n (by simp)
+    apply ext_from_X (rawU S hp hN) (n - 1) n (by simp only [ComplexShape.down_Rel, sub_add_cancel])
     · simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, SplitCx.sub_X, sumComplex_X,
         sumSnd_f, BinaryBiproduct.bicone_snd, comp_f, sumInr_f, BinaryBiproduct.bicone_inr, inr_f,
         assoc, dualComplex_X, SplitCx.quot_X, sumInl_f, BinaryBiproduct.bicone_inl, comp_add,
@@ -450,7 +450,7 @@ def cutSplitNeg : DegreewiseSplit (-D.inclS) D.q where
 include hp in
 lemma thom_coneIdem : D.thom.coneIdem = 𝟙 _ := by
   ext n : 1
-  apply ext_from_X D.thom.bdJ (n - 1) n (by simp)
+  apply ext_from_X D.thom.bdJ (n - 1) n (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   · simp only [desusp_X, thom_C, thom_φ, homotopyCofiber_X, inlX_coneMap_f, D.bdP_eq_id hp, id_f,
       id_comp, comp_id]
   · simp only [thom_C, dualComplex_X, SplitCx.quot_X, homotopyCofiber_X, inrX_coneMap_f, thom_p,
@@ -498,7 +498,7 @@ lemma isKarEquiv_rawCmp : IsKarEquiv (𝟙 _) (𝟙 _) (rawCmp S hp hN) :=
 lemma isKarEquiv_cutCmp : IsKarEquiv (cutUnion' S hp hN).p P.p (cutCmp S hp hN) := by
   rw [cutCmp_eq, hp]
   exact (isKarEquiv_coneMap_g S hp hN).comp (isKarEquiv_rawCmp S hp hN)
-    (cutUnion' S hp hN).p_idem (by simp) (by simp)
+    (cutUnion' S hp hN).p_idem (by simp only [comp_id]) (by simp only [comp_id])
 
 lemma cutCmp_kar : (cutUnion' S hp hN).p ≫ cutCmp S hp hN ≫ P.p = cutCmp S hp hN := by
   obtain ⟨g, hg, ⟨H₁⟩, ⟨H₂⟩⟩ := isKarEquiv_cutCmp S hp hN
@@ -508,7 +508,7 @@ lemma cutCmp_kar : (cutUnion' S hp hN).p ≫ cutCmp S hp hN ≫ P.p = cutCmp S h
   congr 1
   ext n : 1
   apply ext_from_X (Glue.u (σU _) (lowerPair S hp hN).toPairOn (upperOn S hp hN)) (n - 1) n
-    (by simp)
+    (by simp only [ComplexShape.down_Rel, sub_add_cancel])
   · have e : (truncIdem S).f (n - 1) ≫ (truncEquiv S hp hN).g.f (n - 1) =
         (truncEquiv S hp hN).g.f (n - 1) := by rw [← comp_f, (truncEquiv S hp hN).pg]
     simp only [lowerPair_bd_C, desusp_X, thom_C, thom_φ, homotopyCofiber_X, comp_f,

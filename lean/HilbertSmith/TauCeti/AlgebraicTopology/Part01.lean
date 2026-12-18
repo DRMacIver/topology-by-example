@@ -698,7 +698,7 @@ lemma homologyδ_naturality {P P' : SSetPair.{w}} (f : P ⟶ P') (R : A) (n m : 
       SSetPair.homologyMap f R n ≫ P'.homologyδ R n m h :=
   HomologicalComplex.HomologySequence.δ_naturality (chainComplexShortComplexMap f R)
     (P.shortExact_chainComplexShortComplex R) (P'.shortExact_chainComplexShortComplex R) n m
-    (by simpa)
+    (by simpa only [ComplexShape.down_Rel])
 
 /-- The connecting morphism `Hₙ(Y, X) ⟶ Hₘ(X)` of the long exact sequence of a pair of simplicial
 sets `X ⟶ Y`, for `m + 1 = n`, as a natural transformation from relative homology to the homology
@@ -3141,7 +3141,7 @@ lemma boundary_boundary (k : ℕ) : boundary E k ∘ₗ boundary E (k + 1) = 0 :
     rintro ⟨a, b⟩
     by_cases h : b.castSucc < a
     · have h' : ¬ (a.pred (Fin.ne_zero_of_lt h)).castSucc < b.castSucc := by
-        simp [Fin.lt_def] at h ⊢; omega
+        simp only [Fin.lt_def, Fin.val_castSucc, Fin.val_pred, not_lt] at h ⊢; omega
       simp only [h, ↓reduceDIte, h', Fin.succ_pred, Fin.castSucc_ne_last, not_false_eq_true,
           Fin.castLT_eq_castPred, Fin.castPred_castSucc, g]
     · have h' : (a.castLT (by have := b.2; simp [Fin.lt_def] at h; omega)).castSucc < b.succ := by

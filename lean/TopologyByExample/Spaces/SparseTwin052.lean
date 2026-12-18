@@ -102,7 +102,7 @@ theorem countable_heights : heights.Countable := (countable_range _).insert 0
 
 /-- The apex `(0, 1)` lies on every segment. -/
 theorem apex_mem_segment (m : ℕ) : ((0, 1) : ℝ × ℝ) ∈ segment m :=
-  ⟨le_rfl, by positivity, by simp⟩
+  ⟨le_rfl, by positivity, by simp only [zero_div, sub_zero]⟩
 
 /-- The apex lies in the space. -/
 theorem apex_mem : ((0, 1) : ℝ × ℝ) ∈ nestedAngles :=
@@ -360,7 +360,7 @@ theorem not_joined_origin_apex : ¬Joined origin apex := by
       (mem_image_of_mem g hs) (mem_image_of_mem g (Metric.mem_ball_self hε))
     exact this.trans ht
   have hzero : g 0 = (0, 0) := by simp only [hg_def, Path.extend_zero]; rfl
-  have huniv := IsClopen.eq_univ ⟨hclosed, hopen⟩ ⟨0, by simp [hzero]⟩
+  have huniv := IsClopen.eq_univ ⟨hclosed, hopen⟩ ⟨0, by simp only [mem_ofPred_eq, hzero]⟩
   have h1 : (1 : ℝ) ∈ {t | (g t).2 = 0} := huniv.symm ▸ mem_univ _
   have hone : g 1 = (0, 1) := by simp only [hg_def, Path.extend_one]; rfl
   simp only [mem_ofPred_eq, hone, one_ne_zero] at h1
@@ -562,7 +562,7 @@ theorem nestedRectangles_eq : nestedRectangles =
     mem_range]
   constructor
   · rintro (h | ⟨n, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩)
-    · exact Or.inl ⟨Or.inl h, by rw [h]; simp⟩
+    · exact Or.inl ⟨Or.inl h, by rw [h]; simp only [sub_self, mul_zero, zero_le_one]⟩
     · refine Or.inl ⟨Or.inr ⟨n, h1.symm⟩, ?_⟩
       rw [h1, one_sub_halfWidth]
       have : |p.2| * (1 / ((n : ℝ) + 2)) ≤ ((n : ℝ) + 1) * (1 / ((n : ℝ) + 2)) :=
@@ -620,7 +620,7 @@ theorem side_mem (n : ℕ) : ((halfWidth n, 0) : ℝ × ℝ) ∈ nestedRectangle
   Or.inr (mem_iUnion.2 ⟨n, Or.inl ⟨abs_of_pos (halfWidth_pos n), by rw [abs_zero]; positivity⟩⟩)
 
 /-- The point `(1, 0)` of the space. -/
-def one : NestedRectangles := ⟨(1, 0), Or.inl (by simp)⟩
+def one : NestedRectangles := ⟨(1, 0), Or.inl (by simp only [mem_ofPred_eq, abs_one])⟩
 
 /-- The space is nonempty. -/
 instance : Nonempty NestedRectangles := ⟨one⟩
@@ -892,7 +892,7 @@ theorem mem_basic_self (z : SimplifiedArensSquare) {ε : ℝ} (hε : 0 < ε) : z
   rcases z.cases with rfl | rfl | h
   · rw [basic_left]; exact .inl rfl
   · rw [basic_right]; exact .inl rfl
-  · rw [basic_of_ne h.2.2.1.ne']; exact ⟨by simpa using hε, h.2.2.1.ne'⟩
+  · rw [basic_of_ne h.2.2.1.ne']; exact ⟨by simpa only [dist_self] using hε, h.2.2.1.ne'⟩
 
 /-- The basic neighbourhoods shrink with the radius. -/
 theorem basic_mono (z : SimplifiedArensSquare) {δ ε : ℝ} (h : δ ≤ ε) : basic z δ ⊆ basic z ε := by

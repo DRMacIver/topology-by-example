@@ -656,7 +656,7 @@ theorem withOrigins_not_semiregularSpace {X : Type*} [TopologicalSpace X] [T1Spa
   have hproj_open : IsOpen (WithOrigins.proj (X := X) (p := p) (I := Bool) ⁻¹' V) :=
     hVo.preimage WithOrigins.continuous_proj
   have ht_int : WithOrigins.mk (p := p) p true ∈ interior (closure U) :=
-    interior_maximal hproj_sub hproj_open (by simp [WithOrigins.proj_mk, hpV])
+    interior_maximal hproj_sub hproj_open (by simp only [mem_preimage, WithOrigins.proj_mk, hpV])
   rw [show interior (closure U) = U from hUreg] at ht_int
   obtain ⟨x, hx⟩ := hUsub ht_int
   have hxp : x = p := by
@@ -1103,7 +1103,7 @@ theorem secondCountableTopology : SecondCountableTopology CircleDoubledSequence 
           by_contra hne
           have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
           have hpos (k : ℕ) : (0 : ℝ) ≤ CircleDoubledSequence.seqAngle k := by
-            dsimp [CircleDoubledSequence.seqAngle]; positivity
+            dsimp only [CircleDoubledSequence.seqAngle]; positivity
           have hle (k : ℕ) : CircleDoubledSequence.seqAngle k ≤ 1 := by
             dsimp only [CircleDoubledSequence.seqAngle]
             rw [div_le_one (by positivity)]; linarith
@@ -1212,7 +1212,7 @@ theorem not_coherentSpace : ¬CoherentSpace CircleDoubledSequence := by
     hball hdist
   have hpi : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
   have ha0 : CircleDoubledSequence.seqAngle 0 = 1 / 4 := by
-    dsimp [CircleDoubledSequence.seqAngle]; norm_num
+    dsimp only [CircleDoubledSequence.seqAngle]; norm_num
   have hmem1 : CircleDoubledSequence.seqAngle 0 + t ∈ Icc (0 : ℝ) 1 := by
     rw [ha0]; constructor <;> linarith [min_le_right (δ / 2) (1 / 2)]
   have hmem2 : CircleDoubledSequence.seqAngle 0 ∈ Icc (0 : ℝ) 1 := by
@@ -1231,9 +1231,9 @@ private theorem seqPt_isolated (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
     intro h
     have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
     have hpos : (0 : ℝ) < CircleDoubledSequence.seqAngle n := by
-      dsimp [CircleDoubledSequence.seqAngle]; positivity
+      dsimp only [CircleDoubledSequence.seqAngle]; positivity
     have hle : CircleDoubledSequence.seqAngle n ≤ 1 := by
-      dsimp [CircleDoubledSequence.seqAngle]; rw [div_le_one (by positivity)]; linarith
+      dsimp only [CircleDoubledSequence.seqAngle]; rw [div_le_one (by positivity)]; linarith
     have h1 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp only [Circle.exp_zero]
     exact hpos.ne' (Circle.exp_injOn_Icc hlt ⟨hpos.le, hle⟩ ⟨le_rfl, zero_le_one⟩
       (h.trans h1.symm))
@@ -1263,9 +1263,9 @@ private theorem seqPt_isolated (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
       intro heq
       have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
       have hpos (k : ℕ) : (0 : ℝ) ≤ CircleDoubledSequence.seqAngle k := by
-        dsimp [CircleDoubledSequence.seqAngle]; positivity
+        dsimp only [CircleDoubledSequence.seqAngle]; positivity
       have hle (k : ℕ) : CircleDoubledSequence.seqAngle k ≤ 1 := by
-        dsimp [CircleDoubledSequence.seqAngle]; rw [div_le_one (by positivity)]; linarith
+        dsimp only [CircleDoubledSequence.seqAngle]; rw [div_le_one (by positivity)]; linarith
       have heq' := Circle.exp_injOn_Icc hlt ⟨hpos m, hle m⟩ ⟨hpos n, hle n⟩ heq
       dsimp only [CircleDoubledSequence.seqAngle] at heq'
       have hinv := congrArg Inv.inv heq'
@@ -1457,7 +1457,7 @@ theorem not_semiregularSpace : ¬SemiregularSpace CircleDoubledSequence := by
         intro heq
         have hpi : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
         have ha0 : CircleDoubledSequence.seqAngle 0 = 1 / 4 := by
-          dsimp [CircleDoubledSequence.seqAngle]; norm_num
+          dsimp only [CircleDoubledSequence.seqAngle]; norm_num
         have hmem1 : CircleDoubledSequence.seqAngle 0 + t ∈ Icc (0 : ℝ) 1 := by
           rw [ha0]; constructor <;> linarith [min_le_right (δ / 2) (1 / 2)]
         have hmem2 : CircleDoubledSequence.seqAngle 0 ∈ Icc (0 : ℝ) 1 := by
@@ -1476,9 +1476,9 @@ theorem not_semiregularSpace : ¬SemiregularSpace CircleDoubledSequence := by
         by_contra hne
         have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
         have hpos (k : ℕ) : (0 : ℝ) ≤ CircleDoubledSequence.seqAngle k := by
-          dsimp [CircleDoubledSequence.seqAngle]; positivity
+          dsimp only [CircleDoubledSequence.seqAngle]; positivity
         have hle (k : ℕ) : CircleDoubledSequence.seqAngle k ≤ 1 := by
-          dsimp [CircleDoubledSequence.seqAngle]; rw [div_le_one (by positivity)]; linarith
+          dsimp only [CircleDoubledSequence.seqAngle]; rw [div_le_one (by positivity)]; linarith
         have heq := Circle.exp_injOn_Icc hlt ⟨hpos m, hle m⟩ ⟨hpos 0, hle 0⟩ hm.symm
         dsimp only [CircleDoubledSequence.seqAngle] at heq
         have hinv := congrArg Inv.inv heq
@@ -1524,7 +1524,7 @@ theorem secondCategory : ¬IsMeagre (univ : Set CircleDoubledSequence) := by
               rw [CircleDoubledSequence.seqPt, Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
               apply Real.cos_pos_of_mem_Ioo
               have hpos : (0 : ℝ) < CircleDoubledSequence.seqAngle n := by
-                dsimp [CircleDoubledSequence.seqAngle]; positivity
+                dsimp only [CircleDoubledSequence.seqAngle]; positivity
               have hle : CircleDoubledSequence.seqAngle n ≤ 1 / 4 := by
                 dsimp only [CircleDoubledSequence.seqAngle]
                 exact one_div_le_one_div_of_le (by norm_num) (by linarith)

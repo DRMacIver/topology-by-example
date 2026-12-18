@@ -87,7 +87,7 @@ lemma ord_succ_pos (a : Ordinal.{0}) : (0 : Ordinal.{0}) < Order.succ a :=
   lt_of_le_of_lt (bot_le : (0 : Ordinal.{0}) ≤ a) (Order.lt_succ a)
 
 lemma one_add_omega0 : (1 : Ordinal.{0}) + Ordinal.omega0 = Ordinal.omega0 :=
-  Ordinal.add_omega0 (by simp)
+  Ordinal.add_omega0 (by simp only [Ordinal.one_lt_omega0])
 
 lemma one_add_eq_self_of_omega0_le {β : Ordinal.{0}} (h : Ordinal.omega0 ≤ β) :
     (1 : Ordinal.{0}) + β = β := by
@@ -180,7 +180,7 @@ lemma transfiniteSmallIndLe_prod_of_clopenBase {K Z : Type} [TopologicalSpace K]
     TransfiniteSmallIndLe ξ (K × Z) := by
   obtain ⟨RZ, hRZ_top, hRZ_zero, hRZ_step⟩ := hZ
   refine ⟨fun η S ↦ ∃ A : Set Z, RZ η A ∧ S ⊆ univ ×ˢ A,
-    ⟨univ, hRZ_top, by simp⟩, ?_, ?_⟩
+    ⟨univ, hRZ_top, by simp only [univ_prod_univ, Std.le_refl]⟩, ?_, ?_⟩
   · rintro S ⟨A, hA0, hSA⟩
     rw [hRZ_zero A hA0, prod_empty] at hSA
     exact subset_empty_iff.mp hSA
@@ -396,7 +396,7 @@ lemma transfiniteSmallIndLe_frontier_upSet_iff (a : AlexOrd γ) (ξ : Ordinal.{0
     rw [isOpen_induced_iff] at hUo
     obtain ⟨V, hVo, rfl⟩ := hUo
     intro z₁ hz₁ z₂ hle
-    exact hVo (f z₁).val hz₁ (f z₂).val (by simpa [hf_ord] using hle)
+    exact hVo (f z₁).val hz₁ (f z₂).val (by simpa only [hf_ord] using hle)
   have hg_cont : Continuous g := by
     rw [continuous_def]
     intro U hUo
@@ -408,7 +408,7 @@ lemma transfiniteSmallIndLe_frontier_upSet_iff (a : AlexOrd γ) (ξ : Ordinal.{0
       simp only [mem_preimage, mem_ofPred_eq]
       constructor
       · rintro ⟨z, hzU, hzw⟩
-        exact hUo z hzU (g w) (by simpa [hg_ord] using hzw)
+        exact hUo z hzU (g w) (by simpa only [hg_ord] using hzw)
       · intro hw
         exact ⟨g w, hw, by rw [hg_ord]⟩
   have hfg : ∀ z, f (g z) = z := fun z ↦
@@ -545,7 +545,7 @@ lemma dimKernelTransfinite_succ (β : Ordinal.{0}) :
       · have hempty := h0 hη0.symm
         rw [frontier_upSet, htop_ord] at hempty
         have h0lt : (0 : Ordinal.{0}) < 1 + β :=
-          lt_of_lt_of_le (by simp : (0 : Ordinal.{0}) < 1) (ord_le_add_right 1 β)
+          lt_of_lt_of_le (by simp only [Order.lt_one_iff]) (ord_le_add_right 1 β)
         have hmem : ofOrd (lt_trans h0lt htop_lt) ∈
             ({x : AlexOrd (1 + (β + 1)) | x.ord < 1 + β} : Set _) := by
           simp only [mem_ofPred_eq, ord_ofOrd, h0lt]
@@ -755,7 +755,7 @@ lemma isInducing_ofAlex : Topology.IsInducing (ofAlex (hα := hα)) := by
         · intro haW
           exact Or.inl ⟨a, haW, rfl⟩
     · rw [Set.not_nonempty_iff_eq_empty] at hWne
-      exact ⟨∅, isOpen_empty, by simp [hWne]⟩
+      exact ⟨∅, isOpen_empty, by simp only [preimage_empty, hWne]⟩
   · rintro ⟨U, hUo, rfl⟩
     intro a ha b hab
     exact hUo.1 (ofAlex a) ha (ofAlex b) hab
@@ -767,7 +767,7 @@ lemma transfiniteSmallIndLe_frontier_limUp_iff (a : AlexOrd α) (ξ : Ordinal.{0
     fun z ↦ (Set.ext_iff.mp (frontier_limUp a) z.val).mp z.prop
   let f : AlexOrd a.ord → frontier (limUp (hα := hα) a) := fun z ↦
     ⟨ofAlex (AlexOrd.ofOrd (lt_trans z.ord_lt a.ord_lt)), by
-      rw [frontier_limUp]; simp [ord_ofAlex, AlexOrd.ord_ofOrd, z.ord_lt]⟩
+      rw [frontier_limUp]; simp only [mem_ofPred_eq, ord_ofAlex, AlexOrd.ord_ofOrd, z.ord_lt]⟩
   let g : frontier (limUp (hα := hα) a) → AlexOrd a.ord := fun z ↦ AlexOrd.ofOrd (hmem_lt z)
   have hf_ord : ∀ z : AlexOrd a.ord, (f z).val.ord = z.ord := fun z ↦ AlexOrd.ord_ofOrd _
   have hg_ord : ∀ z : frontier (limUp (hα := hα) a), (g z).ord = z.val.ord :=
@@ -778,7 +778,7 @@ lemma transfiniteSmallIndLe_frontier_limUp_iff (a : AlexOrd α) (ξ : Ordinal.{0
     rw [isOpen_induced_iff] at hUo
     obtain ⟨V, hVo, rfl⟩ := hUo
     intro z₁ hz₁ z₂ hle
-    exact hVo.1 (f z₁).val hz₁ (f z₂).val (by simpa [hf_ord] using hle)
+    exact hVo.1 (f z₁).val hz₁ (f z₂).val (by simpa only [hf_ord] using hle)
   have hg_cont : Continuous g := by
     rw [continuous_def]
     intro U hUo
@@ -795,11 +795,11 @@ lemma transfiniteSmallIndLe_frontier_limUp_iff (a : AlexOrd α) (ξ : Ordinal.{0
       simp only [mem_preimage, O, mem_ofPred_eq]
       constructor
       · rintro ⟨z, hzU, hzw⟩
-        exact hUo z hzU (g w) (by simpa [hg_ord] using hzw)
+        exact hUo z hzU (g w) (by simpa only [hg_ord] using hzw)
       · intro hw
         exact ⟨g w, hw, by rw [hg_ord]⟩
     · rw [Set.not_nonempty_iff_eq_empty] at hUne
-      exact ⟨∅, isOpen_empty, by simp [hUne]⟩
+      exact ⟨∅, isOpen_empty, by simp only [preimage_empty, hUne]⟩
   have hfg : ∀ z, f (g z) = z := fun z ↦ Subtype.ext (ord_inj (by rw [hf_ord, hg_ord]))
   have hgf : ∀ z, g (f z) = z := fun z ↦ AlexOrd.ord_inj (by rw [hg_ord, hf_ord])
   have hf_ind : Topology.IsInducing f :=
@@ -910,7 +910,7 @@ lemma exists_base_space (α : Ordinal.{0}) :
   rcases Ordinal.zero_or_succ_or_isSuccLimit α with rfl | ⟨β, hβ⟩ | hlim
   · refine ⟨Unit, inferInstance, inferInstance, inferInstance, ?_, ?_⟩
     · refine ⟨⟨fun η S ↦ η = 0 → S = ∅,
-        fun h ↦ by simp at h, fun S hS ↦ hS rfl, ?_⟩, fun _ ↦ ⟨()⟩,
+        fun h ↦ by simp only [add_zero, one_ne_zero] at h, fun S hS ↦ hS rfl, ?_⟩, fun _ ↦ ⟨()⟩,
         fun β hβ ↦ absurd hβ (not_lt_of_ge bot_le)⟩
       intro η S hη _ x hxS U hUo hxU
       refine ⟨U, hUo, hxU, subset_rfl, 0, hη, fun _ ↦ ?_⟩
@@ -934,7 +934,7 @@ lemma exists_base_space (α : Ordinal.{0}) :
   · have hαeq : α = β + 1 := by rw [← hβ, Order.succ_eq_add_one]
     rw [hαeq]
     have hpos : (0 : Ordinal.{0}) < 1 + (β + 1) :=
-      lt_of_lt_of_le (by simp : (0 : Ordinal.{0}) < 1) (ord_le_add_right 1 (β + 1))
+      lt_of_lt_of_le (by simp only [Order.lt_one_iff]) (ord_le_add_right 1 (β + 1))
     obtain ⟨top, htop⟩ := AlexOrd.dimKernelTransfinite_succ β
     refine ⟨AlexOrd (1 + (β + 1)), inferInstance, AlexOrd.compactSpace_of_pos hpos, inferInstance,
       AlexOrd.transfiniteSmallIndEq_one_add (β + 1), ?_⟩
@@ -1401,7 +1401,7 @@ private lemma isAltChain_parity : ∀ (l : List Step), IsAltChain l →
       exact ⟨fun h => by simp at h, fun _ => rfl⟩
     | cons y ys =>
       have hxy : x.1 ≠ y.1 := hcl.1
-      have ih' := ih hcl.2 y b rfl (by simpa [List.getLast?_cons_cons] using hb)
+      have ih' := ih hcl.2 y b rfl (by simpa only [List.getLast?_cons_cons] using hb)
       constructor
       · intro hev
         have hodd : Odd (y :: ys).length := by
@@ -1830,7 +1830,7 @@ private lemma length_pairsToWord (ps : List (Qnz × Qnz)) :
     (pairsToWord ps).length = 2 * ps.length := by
   induction ps with
   | nil => rfl
-  | cons p rest ih => simp [pairsToWord, ih]; omega
+  | cons p rest ih => simp only [pairsToWord, List.length_cons, ih]; omega
 
 private lemma pairsToWord_append (l₁ l₂ : List (Qnz × Qnz)) :
     pairsToWord (l₁ ++ l₂) = pairsToWord l₁ ++ pairsToWord l₂ := by
@@ -1849,7 +1849,7 @@ private lemma isAltWord_pairsToWord {ps : List (Qnz × Qnz)} (hne : ps ≠ []) :
     | cons p' rest' =>
       have ih' := ih (List.cons_ne_nil _ _)
       rcases p' with ⟨r', q'⟩
-      refine ⟨by simp [pairsToWord], ?_⟩
+      refine ⟨by simp only [pairsToWord, ne_eq, reduceCtorEq, not_false_eq_true], ?_⟩
       exact ⟨by simp, by simp, ih'.2⟩
 
 private lemma exists_pairs_of_RL_word (w : List Step) (hw : IsAltWord w)
@@ -1865,7 +1865,7 @@ private lemma exists_pairs_of_RL_word (w : List Step) (hw : IsAltWord w)
     have hs2 : s₂.1 = .L := by
       have hne : s₁.1 ≠ s₂.1 := hw.2.1
       cases h2 : s₂.1 <;> simp_all
-    refine ⟨[(s₁.2, s₂.2)], by simp, ?_⟩
+    refine ⟨[(s₁.2, s₂.2)], by simp only [ne_eq, List.cons_ne_self, not_false_eq_true], ?_⟩
     rcases s₁ with ⟨a₁, q₁⟩; rcases s₂ with ⟨a₂, q₂⟩
     dsimp only at hs1 hs2; subst hs1; subst hs2; rfl
   | s₁ :: s₂ :: s₃ :: rest =>
@@ -1893,7 +1893,7 @@ private lemma mem_tails_iff {α : Type*} {t l : List α} :
   | nil =>
     simp only [List.tails, List.mem_singleton]
     constructor
-    · intro h; exact ⟨[], by simpa using h⟩
+    · intro h; exact ⟨[], by simpa only [List.nil_append] using h⟩
     · rintro ⟨p, hp⟩; cases p <;> simp_all
   | cons a rest ih =>
     simp only [List.tails, List.mem_cons]
@@ -1901,10 +1901,10 @@ private lemma mem_tails_iff {α : Type*} {t l : List α} :
     · rintro (rfl | h)
       · exact ⟨[], rfl⟩
       · obtain ⟨p, hp⟩ := ih.mp h
-        exact ⟨a :: p, by simp [hp]⟩
+        exact ⟨a :: p, by simp only [List.cons_append, hp]⟩
     · rintro ⟨p, hp⟩
       cases p with
-      | nil => exact Or.inl (by simpa using hp)
+      | nil => exact Or.inl (by simpa only [List.nil_append] using hp)
       | cons b bs =>
         simp only [List.cons_append, List.cons.injEq] at hp
         exact Or.inr (ih.mpr ⟨bs, hp.2⟩)
@@ -2071,7 +2071,7 @@ private lemma exists_good_point_RL (f : BddHomeo) (p_top : Qnz × Qnz) (ps_tail 
         have hu_len : u.length < (pairsToWord (p_top :: ps_tail)).length := by
           have hlen_tail : pref'.length + (rest.length + 1) = ps_tail.length := by
             have := congrArg List.length htail
-            simp at this; omega
+            simp only [List.length_append, List.length_cons] at this; omega
           simp only [u, List.length_append, length_pairsToWord, List.length_cons, List.length_nil]
           omega
         let hY : ℝ ≃ₜ ℝ := (evalWord f (pairsToWord rest)).trans (Homeomorph.addRight (p.2.val : ℝ))
@@ -2240,7 +2240,7 @@ private lemma dense_openSetU_RL {ps : List (Qnz × Qnz)} (hps : ps ≠ []) (I : 
           have hs' : dist s z < δ₂ := by
             rw [Real.dist_eq]
             exact lt_of_le_of_lt hs (lt_of_le_of_lt (min_le_right _ _) (half_lt_self hδ₂))
-          simpa [Real.dist_eq] using hfc s hs')
+          simpa only [gt_iff_lt, Real.dist_eq] using hfc s hs')
         (lt_of_le_of_lt (min_le_right _ _) (by linarith))
       have htail_eq : evalWord g (pairsToWord ps_tail) x₀ =
           evalWord f (pairsToWord ps_tail) x₀ := by
@@ -2251,7 +2251,7 @@ private lemma dense_openSetU_RL {ps : List (Qnz × Qnz)} (hps : ps ≠ []) (I : 
             apply List.mem_append_left
             obtain ⟨pref, hpref⟩ := mem_tails_iff.mp ht
             exact List.mem_filterMap.mpr ⟨p :: rest, hteq ▸ mem_tails_iff.mpr
-              ⟨p_top :: pref, by simp [hpref]⟩, rfl⟩
+              ⟨p_top :: pref, by simp only [List.cons_append, hpref]⟩, rfl⟩
           have hge : |f.toHomeomorph.symm (evalWord f (pairsToWord rest) x₀ + (p.2.val : ℝ)) - z| ≥
               δ := le_trans (min_le_left _ _) (hδ₁_le _ hmem)
           change tentBwd z δ η (f.toHomeomorph.symm _) = f.toHomeomorph.symm _
@@ -2398,7 +2398,7 @@ private lemma dense_openSetU_odd {s₁ s₂ : Step} {rest : List Step}
       cases hmid : mid with
       | nil => exact (hmid_ne hmid).elim
       | cons m₀ ms =>
-        exact ⟨(hmid_head m₀ (by simp [hmid])).symm, hmid ▸ hmid_ch⟩
+        exact ⟨(hmid_head m₀ (by simp only [hmid, List.head?_cons])).symm, hmid ▸ hmid_ch⟩
     have hw'_len : w'.length < (s₁ :: s₂ :: rest).length := by
       have := congrArg List.length hdecomp
       simp only [w', List.length_cons, List.length_append] at this ⊢
@@ -2438,7 +2438,7 @@ private lemma dense_openSetU : ∀ (m : ℕ) (w : List Step),
       rw [Metric.dense_iff]
       intro f₀ ε hε
       obtain ⟨x, hxI⟩ := nonempty_Ioo.mpr (Rat.cast_lt (K := ℝ).mpr I.property)
-      refine ⟨f₀, by simpa using hε, x, hxI, ?_⟩
+      refine ⟨f₀, by simpa only [Metric.mem_ball, dist_self, gt_iff_lt] using hε, x, hxI, ?_⟩
       rcases s with ⟨side, q⟩
       cases side with
       | L =>
@@ -2473,7 +2473,7 @@ private lemma dense_openSetU : ∀ (m : ℕ) (w : List Step),
             refine ⟨by simp [w'], isAltChain_append_iff.mpr ⟨hw.2.2, trivial, fun x y hx hy => ?_⟩⟩
             simp only [List.head?_cons, Option.some.injEq] at hy; subst hy
             exact ((isAltChain_parity (s₁ :: s₂ :: rest) hw.2 s₁ x rfl
-              (by simpa [List.getLast?_cons_cons] using hx)).1 heven).symm
+              (by simpa only [List.getLast?_cons_cons] using hx)).1 heven).symm
           obtain ⟨ps, hpsne, hps⟩ := exists_pairs_of_RL_word w' hw'_alt hw'_even
             (fun s hs => by simp only [w', List.cons_append, List.head?_cons,
               Option.some.injEq] at hs; subst hs; exact hs2)
@@ -2522,7 +2522,7 @@ private def ratSet : Set ℝ := range ((↑) : ℚ → ℝ)
 private def ratSetoid : Setoid ℝ where
   r x y := x - y ∈ ratSet
   iseqv :=
-    { refl := fun x => ⟨0, by simp⟩
+    { refl := fun x => ⟨0, by simp only [Rat.cast_zero, sub_self]⟩
       symm := fun {x y} ⟨q, hq⟩ => ⟨-q, by push_cast; linarith⟩
       trans := fun {x y z} ⟨q₁, h₁⟩ ⟨q₂, h₂⟩ => ⟨q₁ + q₂, by push_cast; linarith⟩ }
 
@@ -2660,7 +2660,7 @@ private lemma isWalk_parity {f : BddHomeo} {E : Set ℝ} {l : List Vert} (h : Is
   | @cons a b bs hadj hrest ih =>
     intro u v hu hv
     simp only [List.head?_cons, Option.some.injEq] at hu; subst hu
-    have hv' : (b :: bs).getLast? = some v := by simpa [List.getLast?_cons_cons] using hv
+    have hv' : (b :: bs).getLast? = some v := by simpa only [List.getLast?_cons_cons] using hv
     have ih' := ih b v rfl hv'
     have hflip : a.isLeft ≠ b.isLeft := by
       cases a <;> cases b <;> simp_all [Adj]
@@ -2675,7 +2675,7 @@ private lemma no_parallel_edges {f : BddHomeo} {E : Set ℝ}
   by_contra hne
   obtain ⟨q, hq⟩ := Quotient.exact hxyQ.symm
   have hq0 : q ≠ 0 := by
-    intro h0; apply hne; subst h0; simp at hq; linarith
+    intro h0; apply hne; subst h0; simp only [Rat.cast_zero] at hq; linarith
   obtain ⟨r, hr⟩ := Quotient.exact hxyF
   have hr0 : r ≠ 0 := by
     intro h0; apply hne; subst h0; simp only [Rat.cast_zero] at hr
@@ -2742,7 +2742,7 @@ private lemma open_walk_inl_to_word {f : BddHomeo} {E : Set ℝ} :
                 Sum.inl.injEq] at hlast
               subst hlast
               refine ⟨[(.R, ⟨r₀, hr₀0⟩)], y₀, v₀,
-                ⟨by simp, trivial⟩,
+                ⟨by simp only [ne_eq, List.cons_ne_self, not_false_eq_true], trivial⟩,
                 fun s hs => by simp only [List.head?_cons, Option.some.injEq] at hs; subst hs; rfl,
                 fun s hs => by
                   simp only [List.getLast?_singleton, Option.some.injEq] at hs; subst hs; rfl,
@@ -2762,7 +2762,7 @@ private lemma open_walk_inl_to_word {f : BddHomeo} {E : Set ℝ} :
                   have hy₀x₁ : y₀ ≠ x₁ := fun h => hv0_ne_d1 (by rw [← hy₀v₀, h, hx₁d₁])
                   obtain ⟨q₀, hq₀⟩ := Quotient.exact (hy₀c₁.trans hx₁c₁.symm).symm
                   have hq₀0 : q₀ ≠ 0 := by
-                    intro h0; apply hy₀x₁; subst h0; simp at hq₀; linarith
+                    intro h0; apply hy₀x₁; subst h0; simp only [Rat.cast_zero] at hq₀; linarith
                   have hstep1 : evalStep f (.L, ⟨q₀, hq₀0⟩) y₀ = x₁ := by
                     simp only [evalStep, Homeomorph.coe_addRight]; linarith
                   have hsub_walk : IsWalk f E (.inl c₁ :: .inr d₁ :: rest₂) :=
@@ -2777,7 +2777,7 @@ private lemma open_walk_inl_to_word {f : BddHomeo} {E : Set ℝ} :
                     | nil =>
                       simp only [List.getLast?_cons_cons, List.getLast?_singleton,
                         Option.some.injEq] at hsub_last
-                      exact absurd hsub_last (by simp)
+                      exact absurd hsub_last (by simp only [reduceCtorEq, not_false_eq_true])
                     | cons _ _ => simp only [List.length_cons, le_add_iff_nonneg_left, zero_le]
                   have hsub_lt : (.inl c₁ :: .inr d₁ :: rest₂ : List Vert).length < n := by
                     simp only [List.length_cons] at hlen ⊢; omega
@@ -2802,7 +2802,7 @@ private lemma open_walk_inl_to_word {f : BddHomeo} {E : Set ℝ} :
                     | cons t ts =>
                       simp only [w, hw0, List.cons_append, List.head?_cons,
                         Option.some.injEq] at hs
-                      exact hwt_head s (by simp [hw0, hs])
+                      exact hwt_head s (by simp only [hw0, hs, List.head?_cons])
                   have hw_last : ∀ s, w.getLast? = some s → s.1 = .R := by
                     intro s hs
                     have : w.getLast? = some (.R, ⟨r₀, hr₀0⟩) := by simp only [ne_eq,
@@ -2816,7 +2816,7 @@ private lemma open_walk_inl_to_word {f : BddHomeo} {E : Set ℝ} :
                     | nil =>
                       simp only [List.getLast?_cons_cons, List.getLast?_singleton,
                         Option.some.injEq] at hsub_last
-                      exact absurd hsub_last (by simp)
+                      exact absurd hsub_last (by simp only [reduceCtorEq, not_false_eq_true])
                     | cons a as =>
                       simpa only [ne_eq, reduceCtorEq, not_false_eq_true,
                           List.dropLast_cons_of_ne_nil, List.getLast?_cons_cons] using hdrop_last
@@ -2984,7 +2984,7 @@ private lemma no_simple_cycle_inl {f : BddHomeo} {E : Set ℝ}
                   cases hw0 : w_open with
                   | nil => exact (hwo_alt.1 hw0).elim
                   | cons t ts =>
-                    have htR : t.1 = .R := hwo_head t (by simp [hw0])
+                    have htR : t.1 = .R := hwo_head t (by simp only [hw0, List.head?_cons])
                     exact ⟨by simp, by simp [htR], hw0 ▸ hwo_alt.2⟩
                 by_cases hfin_eq : y_fin = x₀
                 · let w_cyc : List Step :=
@@ -2993,7 +2993,7 @@ private lemma no_simple_cycle_inl {f : BddHomeo} {E : Set ℝ}
                   simp only [w_cyc, evalWord_cons, hwo_eval, hstepL, hstepR, hfin_eq]
                 · obtain ⟨q_fin, hq_fin⟩ := Quotient.exact hy_fin_c0.symm
                   have hq_fin0 : q_fin ≠ 0 := by
-                    intro h0; apply hfin_eq; subst h0; simp at hq_fin; linarith
+                    intro h0; apply hfin_eq; subst h0; simp only [Rat.cast_zero] at hq_fin; linarith
                   let w_cyc : List Step := (.L, ⟨q_fin, hq_fin0⟩) ::
                     (.R, ⟨r_last, hr_last0⟩) :: (.L, ⟨q_last, hq_last0⟩) :: w_open
                   have hw_cyc_alt : IsAltWord w_cyc := ⟨List.cons_ne_nil _ _, ⟨by simp, hch_w1⟩⟩
@@ -3273,7 +3273,7 @@ private lemma forest_unique_parent {f : BddHomeo} {E : Set ℝ}
       have hnd_p2 : pref₂.Nodup := (List.nodup_append.mp (hp₂ ▸ hnd₂)).1
       have hw_not_p2 : w ∉ pref₂ := fun hw =>
         (List.nodup_append.mp (hp₂ ▸ hnd₂)).2.2 w hw w List.mem_cons_self rfl
-      refine ⟨hnd_p1, List.nodup_cons.mpr ⟨by simpa using hw_not_p2,
+      refine ⟨hnd_p1, List.nodup_cons.mpr ⟨by simpa only [List.mem_reverse] using hw_not_p2,
         List.nodup_reverse.mpr hnd_p2⟩, ?_⟩
       intro a ha b hb hab
       subst hab
@@ -3464,7 +3464,7 @@ theorem disproved : ¬ ChatyrkoNyagahakwaHomeoImagesVitaliUnionNoBaireProperty :
     simp only [compl_univ] at hres
     exact (dense_of_mem_residual hres).nonempty.ne_empty rfl
   have hnotCount : ¬ Countable ℝ := not_countable_iff.mpr inferInstance
-  have h0Q : (0 : ℝ) ∈ ratSet := ⟨0, by simp⟩
+  have h0Q : (0 : ℝ) ∈ ratSet := ⟨0, by simp only [Rat.cast_zero]⟩
   have hsubQ : ∀ x ∈ ratSet, ∀ y ∈ ratSet, x - y ∈ ratSet := by
     rintro _ ⟨p, rfl⟩ _ ⟨q, rfl⟩
     exact ⟨p - q, by push_cast; ring⟩
@@ -3971,11 +3971,11 @@ private theorem get_lists (hn : WNormal X) (s : Split f M S)
     fun hc ↦ s.rest (Countable.mono (compl_subset_compl.mpr
       (union_subset_union_right M (empty_subset _))) hc)
   let B := tail f M ∅ rest
-  let t (β : O) := (getTests hv (hb (in_tails rest (by simp) β))).some
+  let t (β : O) := (getTests hv (hb (in_tails rest (by simp only [empty_disjoint]) β))).some
   refine ⟨fun β ↦ (t β).T, ?_, ?_⟩
   · intro β p hp
     exact ⟨((t β).avoid hp).mono_right subset_union_left,
-      by simpa using outside_countable ((t β).avoid hp)⟩
+      by simpa only [sdiff_empty] using outside_countable ((t β).avoid hp)⟩
   intro N hN
   obtain ⟨γ, hγ⟩ := OmegaOne.bddAbove_of_countable hN
   obtain ⟨α, hα⟩ := exists_gt γ
@@ -4196,7 +4196,7 @@ private theorem narrow (e : X ≃ₜ Y) {S : Set Y} (hS : IsOpen S)
     {y : Y} (hy : y ∈ S) {s : ℝ} (hs : 0 < s) :
     ∃ r, 0 < r ∧ r ≤ s ∧ closure (ball (e.symm y) r) ⊆ e ⁻¹' S := by
   obtain ⟨t, ht, hsub⟩ := Metric.isOpen_iff.mp (hS.preimage e.continuous) (e.symm y) (by
-    simpa using hy)
+    simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hy)
   refine ⟨min s (t / 2), lt_min hs (by positivity), min_le_left .., ?_⟩
   apply Subset.trans closure_ball_subset_closedBall
   exact (closedBall_subset_ball ((min_le_right ..).trans_lt (by linarith))).trans hsub
@@ -4230,7 +4230,7 @@ theorem frame_exists (e : X ≃ₜ Y) {A : VietorisHyperspace Y} {U : Set (Vieto
     fun _ h ↦ inside h, capture⟩⟩
   · intro z hz
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hz
-    exact ⟨by simpa [b] using hy i, hr i, hrs i⟩
+    exact ⟨by simpa only [Homeomorph.apply_symm_apply, b] using hy i, hr i, hrs i⟩
   · apply w.neighborhood.1.inter (isOpen_iInter_of_finite fun i ↦ ?_)
     convert open_hits (e.isOpenMap _ (isOpen_ball (x := (b i).1) (ε := (b i).2))) using 1
     ext F

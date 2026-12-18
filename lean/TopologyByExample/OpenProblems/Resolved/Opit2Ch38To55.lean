@@ -240,7 +240,7 @@ theorem exists_syndetic_point (T : ℤ → X → X) (hc : ∀ n, Continuous (T n
       rwa [ha, show -f + n = -(f - n) by omega] at hf
     have hbad := (hmin hm sdiff_subset hy).2
     apply hbad
-    exact mem_iUnion.mpr ⟨0, show T (-0) y ∈ V by simpa [hz] using hyv⟩
+    exact mem_iUnion.mpr ⟨0, show T (-0) y ∈ V by simpa only [neg_zero, hz] using hyv⟩
   obtain ⟨F, hF⟩ := hK.isCompact.elim_finite_subcover U hopen hcover
   refine ⟨F, fun n ↦ ?_⟩
   obtain ⟨f, hf, hfy⟩ := mem_iUnion₂.mp (hF (hT n hy))
@@ -572,8 +572,8 @@ theorem independent_of_cantor_quotient {K : Type} [TopologicalSpace K]
       split <;> omega)
     refine ⟨x, fun a ha => ?_⟩
     by_cases ht : a ∈ T
-    · exact iff_of_true (hp a (hq a) (by simpa [L, ht] using hx a ha)) ht
-    · exact iff_of_false (hm a (q a) (by simpa [L, ht] using hx a ha)) ht
+    · exact iff_of_true (hp a (hq a) (by simpa only [ht, ↓reduceIte, L] using hx a ha)) ht
+    · exact iff_of_false (hm a (q a) (by simpa only [ht, ↓reduceIte, L] using hx a ha)) ht
   have hinj : Injective B := by
     intro a b h
     by_contra hab
@@ -599,7 +599,7 @@ theorem independent_of_cantor_quotient {K : Type} [TopologicalSpace K]
       simpa [hi (hF hU)] using hy.mpr (show B (idx U) ∈ F by simpa [hi (hF hU)] using hU)
     · have hy := hx (idx V) (Finset.mem_image_of_mem _ (Finset.mem_union_right _ hV))
       intro hv
-      have hVF := hy.mp (show x ∈ B (idx V) by simpa [hi (hG hV)] using hv)
+      have hVF := hy.mp (show x ∈ B (idx V) by simpa only [hi (hG hV)] using hv)
       exact Finset.disjoint_left.mp hdisj (show V ∈ F by simpa [hi (hG hV)] using hVF) hV
 
 end TopologyByExample.OpenProblems.Solutions.SubsequentialIndependent
@@ -719,7 +719,7 @@ private noncomputable def listRatToC0 (L : List (ℤ × ℕ)) : C0 :=
       refine ⟨L.length, fun n hn ↦ ?_⟩
       have hnone : L[n]? = none := List.getElem?_eq_none hn
       have h0 : eval n = 0 := by simp only [hnone, eval]
-      simpa [h0] using hε⟩
+      simpa only [h0, dist_self, gt_iff_lt] using hε⟩
 
 private lemma separableSpace_C0 : SeparableSpace C0 := by
   refine ⟨⟨range listRatToC0, countable_range _, ?_⟩⟩
@@ -807,7 +807,7 @@ private noncomputable def sumElem (m : ℕ) : C0 :=
       refine ⟨m + 1, fun n hn ↦ ?_⟩
       have hnot : ¬ n ≤ m := by omega
       change dist (if n ≤ m then (1 : ℝ) else 0) 0 < ε
-      simpa [hnot] using hε⟩
+      simpa only [hnot, ↓reduceIte, dist_self, gt_iff_lt] using hε⟩
 
 private lemma sumElem_apply (m i : ℕ) :
     (sumElem m).val i = if i ≤ m then (1 : ℝ) else 0 := rfl
@@ -1280,7 +1280,7 @@ private lemma exists_weak_tower
       simp_rw [h2]
       exact hH'step c cut
     · intro c cut
-      have hnot1 : ¬ j'.castSucc.castSucc.val = n + 1 := by simp; omega
+      have hnot1 : ¬ j'.castSucc.castSucc.val = n + 1 := by simp only [Fin.val_castSucc]; omega
       have hnot2 : ¬ j'.castSucc.succ.val = n + 1 := by simp; omega
       have h1 : G j'.castSucc.castSucc c = G' j'.castSucc c := by
         simp only [G, dite_eq_right hnot1]; rfl
@@ -1433,7 +1433,7 @@ private lemma exists_interlacing_approx
             rw [hcast, snocInc_castSucc]
             exact hps.2.2 j' hlast
           · have hcast : (⟨j'.val + 1, h⟩ : Fin (r + 1)) = Fin.last r := by
-              ext; dsimp; omega
+              ext; dsimp only [Fin.val_last]; omega
             rw [hcast, snocInc_last]
             exact har_gt_L p hp j'
       · rw [list_flatMap_sum_eq L Mof fun p _ ↦ (Classical.choose_spec (happrox_each p.2)).2.1]
@@ -1485,7 +1485,7 @@ private lemma not_uniform_embed_C0_into_reflexive
     intro x y hxy
     by_contra hlt
     push Not at hlt
-    have hd : dist x y < 1 := hδspec x y (by simpa [dist_eq_norm] using hlt)
+    have hd : dist x y < 1 := hδspec x y (by simpa only [dist_eq_norm] using hlt)
     rw [Subtype.dist_eq, dist_eq_norm] at hd
     change 1 ≤ ‖x.val - y.val‖ at hxy
     linarith
@@ -1852,10 +1852,10 @@ private noncomputable def B (v₁ v₂ : V) : W :=
       rw [Finset.mem_subtype, Finset.mem_product]
       by_cases h1 : v₁ p.val.1 = 0 ∧ v₂ p.val.1 = 0
       · exfalso
-        exact hp (by simp [h1.1, h1.2])
+        exact hp (by simp only [h1.1, zero_mul, h1.2, mul_zero, sub_self])
       · by_cases h2 : v₁ p.val.2 = 0 ∧ v₂ p.val.2 = 0
         · exfalso
-          exact hp (by simp [h2.1, h2.2])
+          exact hp (by simp only [h2.2, mul_zero, h2.1, zero_mul, sub_self])
         · constructor
           · rw [Finset.mem_union, Finsupp.mem_support_iff, Finsupp.mem_support_iff]
             tauto
@@ -2025,7 +2025,7 @@ private def permMat (h : H3) : UnitaryMatrix 27 :=
     · subst hij
       simp only [↓reduceIte, star_one]
     · have hji : j ≠ i := Ne.symm hij
-      simp [hij, hji]⟩
+      simp only [hji, ↓reduceIte, star_zero, hij]⟩
 
 private lemma permMat_one : (permMat 1).val = matId 27 := by
   ext i j
@@ -2168,9 +2168,9 @@ private lemma Q_B (α β : ℕ → ZMod 3) (v₁ v₂ : V) :
     rw [B_apply] at hne
     rw [Finset.mem_subtype, Finset.mem_product]
     by_cases h1 : v₁ p.val.1 = 0 ∧ v₂ p.val.1 = 0
-    · exfalso; exact hne (by simp [h1.1, h1.2])
+    · exfalso; exact hne (by simp only [h1.1, zero_mul, h1.2, mul_zero, sub_self])
     · by_cases h2 : v₁ p.val.2 = 0 ∧ v₂ p.val.2 = 0
-      · exfalso; exact hne (by simp [h2.1, h2.2])
+      · exfalso; exact hne (by simp only [h2.2, mul_zero, h2.1, zero_mul, sub_self])
       · constructor <;>
         · rw [Finset.mem_union, Finsupp.mem_support_iff, Finsupp.mem_support_iff]
           tauto
@@ -2241,8 +2241,8 @@ private def Φ (α β : ℕ → ZMod 3) : G →* H3 where
 /-- Continuous 27-dimensional unitary representation `rep α β : FinUnitaryRep G 27`. -/
 private def rep (α β : ℕ → ZMod 3) : FinUnitaryRep G 27 :=
   ⟨⟨fun g ↦ permMat (Φ α β g), continuous_of_discreteTopology⟩,
-    by simp [map_one, permMat_one],
-    fun g h ↦ by simp [map_mul, permMat_mul]⟩
+    by simp only [RCLike.star_def, ContinuousMap.coe_mk, map_one, permMat_one],
+    fun g h ↦ by simp only [RCLike.star_def, ContinuousMap.coe_mk, map_mul, permMat_mul]⟩
 
 private def delta (i : ℕ) : ℕ → ZMod 3 := fun t ↦ if t = i then 1 else 0
 
@@ -2254,7 +2254,7 @@ private lemma L_delta (i : ℕ) (v : V) : L (delta i) v = v i := by
   · unfold L Finsupp.sum
     rw [Finset.sum_eq_zero (fun j hj ↦ by
       have hne : j ≠ i := fun h ↦ hi (h ▸ hj)
-      simp [delta, hne])]
+      simp only [delta, hne, ↓reduceIte, zero_mul])]
     exact (Finsupp.notMem_support_iff.mp hi).symm
 
 private lemma Q_delta_delta (p : Pair) (w : W) : Q (delta p.val.1) (delta p.val.2) w = w p := by
@@ -2295,7 +2295,7 @@ private lemma Q_delta_delta (p : Pair) (w : W) : Q (delta p.val.1) (delta p.val.
     simp only [↓reduceIte, one_mul]
   · rw [Finset.sum_eq_zero (fun q hq ↦ by
       have hne : q ≠ p := fun h ↦ hp (h ▸ hq)
-      simp [hne])]
+      simp only [hne, ↓reduceIte, zero_mul])]
     exact (Finsupp.notMem_support_iff.mp hp).symm
 
 /-! ### 4. `G` is maximally almost periodic (MAP) -/
@@ -2412,7 +2412,7 @@ private lemma dual_escape (u : ℕ → V)
     intro S
     have hi : ∀ i : ℕ, ∃ K : ℕ, ∀ k ≥ K, u k i = 0 := fun i ↦ by
       obtain ⟨K, hK⟩ := h (delta i)
-      exact ⟨K, fun k hk ↦ by simpa [L_delta] using hK k hk⟩
+      exact ⟨K, fun k hk ↦ by simpa only [L_delta] using hK k hk⟩
     let Kof : ℕ → ℕ := fun i ↦ Classical.choose (hi i)
     refine ⟨S.sup Kof, fun k hk i hiS ↦ ?_⟩
     exact Classical.choose_spec (hi i) k (le_trans (Finset.le_sup (f := Kof) hiS) hk)
@@ -2492,7 +2492,7 @@ private lemma dual_escape (u : ℕ → V)
           rintro ⟨m, rfl⟩
           have hKm : K ≠ m := fun e ↦ hne (e ▸ rfl)
           exact hidx_ne K m hKm hj
-        simp [α, hno])
+        simp only [hno, ↓reduceIte, zero_mul, α])
       (fun h ↦ (h (hidx_mem K)).elim)]
     have hex : ∃ m : ℕ, idx K = idx m := ⟨K, rfl⟩
     simp only [hex, ↓reduceIte, one_mul, α]
@@ -3332,7 +3332,7 @@ noncomputable def stdBasis : HilbertBasis ℕ ℝ L2 := default
 instance : SeparableSpace L2 := by
   have h := ((Set.countable_range stdBasis).isSeparable.span (R := ℝ)).closure
   rw [← Submodule.topologicalClosure_coe, stdBasis.dense_span] at h
-  exact isSeparable_univ_iff.1 (by simpa using h)
+  exact isSeparable_univ_iff.1 (by simpa only [Submodule.top_coe] using h)
 
 /-- `ℓ²` is nontrivial. -/
 instance : Nontrivial L2 := nontrivial_of_ne _ _ (stdBasis.orthonormal.ne_zero 0)
@@ -3916,7 +3916,7 @@ private theorem digit {k : ℕ} [NeZero k] (h : CyclicTests k) (n : ℕ) (m : �
   choose χ hχ using fun i ↦ rounded q (m • b i)
   obtain ⟨s,hs,he⟩ := hc (Fin.cons ZMod.toAddCircle χ)
   obtain ⟨a,rfl,ha⟩ := short s
-  have hl : |(a : ℝ)| / q < δ / 2 := ha.trans_lt (by simpa using hs 0)
+  have hl : |(a : ℝ)| / q < δ / 2 := ha.trans_lt (by simpa only [Fin.cons_zero] using hs 0)
   refine ⟨m * a, ⟨a,rfl,?_,?_⟩, ?_⟩
   · have hp : (0 : ℝ) < q := by exact_mod_cast NeZero.pos q
     have hh := (div_lt_iff₀ hp).mp (hl.trans_le (by linarith : δ / 2 ≤ 1 / 2))
@@ -3959,7 +3959,7 @@ private theorem near (χ : CharZ) (V : Set ℤ)
   intro s hs
   apply hsub
   rw [Set.mem_preimage,hb]
-  exact he (by simpa [Metric.mem_ball] using hs.trans hn)
+  exact he (by simpa only [Metric.mem_ball, dist_zero_right] using hs.trans hn)
 
 private theorem recurrent (U : Set ℤ) (hu : U ∈ @nhds ℤ (addBohrTopology ℤ) 0) :
     ∃ n, ∀ D, test n D → ∃ s ∈ D, s ∈ U := by
@@ -4028,7 +4028,7 @@ private theorem RightUniform.continuous {f : G → unitInterval} (hf : RightUnif
   obtain ⟨V, hv, h⟩ := hf _ (half_pos hε)
   have hc : Continuous (fun y ↦ y * x⁻¹) := continuous_mul_const _
   filter_upwards [hc.continuousAt (x := x) |>.preimage_mem_nhds
-    (show V ∈ 𝓝 (x * x⁻¹) by simpa using hv)] with y hy
+    (show V ∈ 𝓝 (x * x⁻¹) by simpa only [mul_inv_cancel] using hv)] with y hy
   exact lt_of_le_of_lt (h x y hy) (half_lt_self hε)
 
 /-- Right uniform continuity keeps the action jointly continuous after taking the
@@ -4048,7 +4048,7 @@ private theorem constant_in_closure (he : IsExtremelyAmenable G)
     apply closure_minimal _ (hc.preimage hcont)
     rintro _ ⟨t, rfl⟩
     exact subset_closure (show shift g (orbit t) ∈ range orbit from
-      ⟨g * t, funext fun x ↦ by simp [shift, orbit, mul_assoc]⟩)
+      ⟨g * t, funext fun x ↦ by simp only [mul_assoc, orbit, shift]⟩)
   let act (g : G) (b : K) : K := ⟨shift g b.val, hs g b.property⟩
   have hjoint : Continuous (fun p : G × K ↦ act p.1 p.2) := by
     apply Continuous.subtype_mk

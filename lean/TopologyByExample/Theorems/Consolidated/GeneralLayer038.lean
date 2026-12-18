@@ -114,10 +114,10 @@ private theorem small_expr (hl : #L ≤ 𝔠) : #(Expr L) ≤ 𝔠 := by
   rw [mk_arrow, mk_option, mk_option, lift_id, lift_id]
   have h : #L + 1 + 1 ≤ 𝔠 := by
     have h1 : (1 : Cardinal) ≤ 𝔠 := one_le_aleph0.trans aleph0_le_continuum
-    exact (add_le_add (add_le_add hl h1) h1).trans_eq (by simp)
+    exact (add_le_add (add_le_add hl h1) h1).trans_eq (by simp only [continuum_add_self])
   apply (power_le_power_right h).trans
   exact (power_le_power_left (aleph0_pos.trans_le aleph0_le_continuum).ne'
-    mk_le_aleph0).trans_eq (by simp)
+    mk_le_aleph0).trans_eq (by simp only [continuum_power_aleph0])
 
 private def p : Ultrafilter ℕ := Ultrafilter.of atTop
 
@@ -132,13 +132,13 @@ private def hull [Nonempty L] (a : L → K) : Subgroup K where
   carrier := range (eval a)
   one_mem' := by
     let w := Expr.leaf (Classical.arbitrary L)
-    exact ⟨.div w w, by simp [eval]⟩
+    exact ⟨.div w w, by simp only [eval, div_self']⟩
   inv_mem' := by
     rintro _ ⟨w, rfl⟩
-    exact ⟨.div (.div w w) w, by simp [eval]⟩
+    exact ⟨.div (.div w w) w, by simp only [eval, div_self', one_div]⟩
   mul_mem' := by
     rintro _ _ ⟨v, rfl⟩ ⟨w, rfl⟩
-    exact ⟨.div v (.div (.div w w) w), by simp [eval]⟩
+    exact ⟨.div v (.div (.div w w) w), by simp only [eval, div_self', one_div, div_inv_eq_mul]⟩
 
 /-- Add the centre to a small subgroup closed under limits along a fixed ultrafilter.
 Every element of the result is a product of a small-subgroup element and a central one. -/
@@ -880,7 +880,7 @@ def rowFinite : AddSubgroup (ℕ → ℕ → ZMod 2) where
     simp only [Pi.add_apply, ha i (le_of_max_le_left hi), hb i (le_of_max_le_right hi), add_zero]
   neg_mem' := by
     rintro f ⟨a, ha⟩
-    exact ⟨a, fun i hi ↦ by simp [ha i hi]⟩
+    exact ⟨a, fun i hi ↦ by simp only [Pi.neg_apply, ha i hi, neg_zero]⟩
 
 /-- The group of row-finite `ZMod 2`-matrices. -/
 abbrev Mat : Type := rowFinite
@@ -910,11 +910,11 @@ def boxBasis : AddGroupFilterBasis Mat :=
       rintro _ ⟨m, rfl⟩
       refine ⟨_, ⟨m, rfl⟩, ?_⟩
       rintro _ ⟨f, hf, g, hg, rfl⟩ i j hj
-      simp [hf i j hj, hg i j hj])
+      simp only [AddSubgroup.coe_add, Pi.add_apply, hf i j hj, hg i j hj, add_zero])
     (by
       rintro _ ⟨m, rfl⟩
       refine ⟨_, ⟨m, rfl⟩, fun f hf i j hj ↦ ?_⟩
-      simp [hf i j hj])
+      simp only [NegMemClass.coe_neg, Pi.neg_apply, hf i j hj, neg_zero])
 
 /-- The box topology on `Mat`. -/
 @[instance_reducible]
@@ -930,7 +930,7 @@ theorem nhds_t₁_basis (x : Mat) :
       (fun m ↦ {f : Mat | ∀ i, ∀ j < m i, f.val i j = x.val i j}) := by
   refine (boxBasis.nhds_hasBasis x).to_hasBasis ?_ ?_
   · rintro _ ⟨m, rfl⟩
-    refine ⟨m, trivial, fun f hf ↦ ⟨f - x, fun i j hj ↦ ?_, by simp⟩⟩
+    refine ⟨m, trivial, fun f hf ↦ ⟨f - x, fun i j hj ↦ ?_, by simp only [add_sub_cancel]⟩⟩
     simp only [AddSubgroupClass.coe_sub, Pi.sub_apply, hf i j hj, sub_self]
   · intro m _
     refine ⟨boxNbhd m, ⟨m, rfl⟩, ?_⟩
@@ -964,11 +964,11 @@ def rowBasis : AddGroupFilterBasis Mat :=
       rintro _ ⟨m, rfl⟩
       refine ⟨_, ⟨m, rfl⟩, ?_⟩
       rintro _ ⟨f, hf, g, hg, rfl⟩ i hi
-      simp [hf i hi, hg i hi])
+      simp only [AddSubgroup.coe_add, Pi.add_apply, hf i hi, hg i hi, add_zero])
     (by
       rintro _ ⟨m, rfl⟩
       refine ⟨_, ⟨m, rfl⟩, fun f hf i hi ↦ ?_⟩
-      simp [hf i hi])
+      simp only [NegMemClass.coe_neg, Pi.neg_apply, hf i hi, neg_zero])
 
 /-- The topology on `Mat` making each summand discrete. -/
 @[instance_reducible]
@@ -984,7 +984,7 @@ theorem nhds_t₂_basis (x : Mat) :
       (fun n ↦ {f : Mat | ∀ i < n, f.val i = x.val i}) := by
   refine (rowBasis.nhds_hasBasis x).to_hasBasis ?_ ?_
   · rintro _ ⟨n, rfl⟩
-    refine ⟨n, trivial, fun f hf ↦ ⟨f - x, fun i hi ↦ ?_, by simp⟩⟩
+    refine ⟨n, trivial, fun f hf ↦ ⟨f - x, fun i hi ↦ ?_, by simp only [add_sub_cancel]⟩⟩
     simp only [AddSubgroupClass.coe_sub, Pi.sub_apply, hf i hi, sub_self]
   · intro n _
     refine ⟨rowNbhd n, ⟨n, rfl⟩, ?_⟩
@@ -1131,7 +1131,7 @@ theorem eventually_eq_of_tendsto {s : ℕ → Mat} {x : Mat}
     have hle : (if ρ K₀ = ρ K₀ then c K₀ + 1 else 0) ≤ m (ρ K₀) :=
       Finset.le_sup (f := fun K ↦ if ρ K = ρ K₀ then c K + 1 else 0)
         (Finset.mem_range.2 (Nat.lt_succ_of_le (hρ K₀)))
-    exact lt_of_lt_of_le (by simp) hle
+    exact lt_of_lt_of_le (by simp only [↓reduceIte, lt_add_iff_pos_right, Order.lt_one_iff]) hle
   obtain ⟨n, hn⟩ := hC
   filter_upwards [hn, (nhds_t₂_basis x).tendsto_right_iff.1 h₂ n trivial] with k hk hk'
   refine Subtype.ext (funext fun i ↦ ?_)
@@ -1718,7 +1718,7 @@ private theorem exists_extension_of_nonempty {M E : Type*} [MetricSpace M]
   let F : ↥(Aᶜ : Set M) → E := fun y => ∑ᶠ i, ρ i y • g ⟨a i, haA i⟩
   have hF : Continuous F := ρ.continuous_finsum_smul fun _ _ _ => continuousAt_const
   let G : M → E := fun x => if h : x ∈ A then g ⟨x, h⟩ else F ⟨x, h⟩
-  refine ⟨G, ?_, fun x => by simp [G, x.property]⟩
+  refine ⟨G, ?_, fun x => by simp only [x.property, ↓reduceDIte, Subtype.coe_eta, G]⟩
   rw [continuous_iff_continuousAt]
   intro x
   by_cases hx : x ∈ A

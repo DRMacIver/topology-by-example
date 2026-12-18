@@ -394,7 +394,7 @@ theorem almostDisjoint_piWeight : 𝔠 ≤ piWeight AlmostDisjointNoetherianNat 
     refine ⟨isClosed_iff.2 (Or.inr ⟨∅, {i}, finite_empty, by simp⟩), ?_⟩
     obtain ⟨j, hj⟩ := exists_ne i
     have h := not_branch_subset_of_not_mem (F := ∅) finite_empty
-      (S := {i}) (g := j) (by simpa using hj)
+      (S := {i}) (g := j) (by simpa only [Finset.mem_singleton, ne_eq] using hj)
     have hn : ¬branch j ⊆ branch i := by simpa only [Finset.mem_singleton, iUnion_iUnion_eq_left,
         empty_subset, sup_of_le_right] using h
     obtain ⟨x, -, hx⟩ := not_subset.mp hn
@@ -472,7 +472,7 @@ theorem branch_weight : 𝔠 ≤ weight Point := by
   obtain ⟨B, hb, hc⟩ := exists_basis_mk_le_weight Point
   let x (j : ℕ) : Point := ⟨0, 0, j⟩
   let omitted (V : Set Point) := {S : Set ℕ | (∃ j, x j ∈ V) ∧ branch (family S) ⊆ Vᶜ}
-  rw [← show #(Set ℕ) = 𝔠 by simp [two_power_aleph0]]
+  rw [← show #(Set ℕ) = 𝔠 by simp only [mk_set, mk_eq_aleph0, two_power_aleph0]]
   refine mk_le_of_countable_cover (aleph0_le_weight _) hc (fun b ↦ omitted b.val) ?_ ?_
   · intro b
     by_cases h : ∃ j, x j ∈ b.val
@@ -715,7 +715,7 @@ private theorem row_thresholds {U : Set X} (ho : IsOpen U) (hn : U.Nonempty) :
   refine ⟨fun j ↦ (x.val.i + f j).toNat, ?_⟩
   filter_upwards [eventually_ge_atTop (x.val.j + 2).toNat] with j hj
   intro i hi
-  have hxy : x.val ≤ (y j).val := ⟨le_rfl, Or.inr (by simp [y]; omega)⟩
+  have hxy : x.val ≤ (y j).val := ⟨le_rfl, Or.inr (by simp only [y]; omega)⟩
   have he : (⟨⟨i, j⟩⟩ : X) = shift (y j) (i - x.val.i).toNat 0 := by
     simp only [shift, Int.ofNat_toNat, add_zero, X.ext_iff, GapGrid.X.ext_iff, and_true, y]
     omega
@@ -1044,7 +1044,7 @@ theorem good_compact {K : Set X} (hk : IsCompact K) : Good K := by
   by_contra hbad
   have he : (⟨y, hy⟩ : K) = x := hiso ⟨hv (hsub hys).1, hbad⟩
   have hyx : y = x.val := congrArg Subtype.val he
-  exact hm (mem_ball.mpr (by simpa [hyx] using radius_pos (n + 1)))
+  exact hm (mem_ball.mpr (by simpa only [hyx, dist_self] using radius_pos (n + 1)))
 
 end CompactCodes
 
@@ -1157,7 +1157,7 @@ private theorem rational_array :
   have ht : Tendsto (fun j ↦ (q n j : ℝ)) atTop (𝓝 (z n)) :=
     tendsto_of_tendsto_of_tendsto_of_le_of_le
       (show Tendsto (fun j ↦ z n - radius j) atTop (𝓝 (z n)) by
-        simpa using tendsto_const_nhds (x := z n) |>.sub hr)
+        simpa only [sub_zero] using tendsto_const_nhds (x := z n) |>.sub hr)
       tendsto_const_nhds (fun j ↦ (le_max_right _ _).trans (hlo n j).le)
         (fun j ↦ (hhi n j).le)
   have hn : z n ∉ ((↑) : ℚ → ℝ) '' K := fun h ↦ hi n (image_subset_range _ _ h)
@@ -1346,11 +1346,11 @@ theorem lindelof : lindelofDegree ForkPower ≤ ℵ₀ := by
   intro y
   let x : ForkPower :=
     ⟨fun i ↦ if i ∈ C then y.val i else some false, y.finite_support.subset fun i hi ↦
-      fun he ↦ hi (by change y.val i = some false at he; simp [he])⟩
+      fun he ↦ hi (by change y.val i = some false at he; simp only [he, ite_self])⟩
   have hx : x ∈ based C := by
     intro i hi
     by_contra hn
-    exact hi (by simp [x, hn])
+    exact hi (by simp only [hn, ↓reduceIte, x])
   refine mem_sUnion.mpr ⟨V x, mem_image_of_mem _ hx, hs x ?_⟩
   intro i hi _
   simp only [h _ hx hi, ↓reduceIte, x]

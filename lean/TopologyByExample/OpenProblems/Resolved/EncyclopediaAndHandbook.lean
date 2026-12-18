@@ -623,12 +623,12 @@ private theorem Level.compl {a : OmegaOne} {S : Set X} (h : Level X a S) :
 private theorem level_empty (a : OmegaOne) : Level X a ∅ := by
   rcases eq_or_lt_of_le (bot_le : ⊥ ≤ a) with rfl | ha
   · exact .basic isOpen_empty
-  · exact Level.of_compl (.basic (by simp)) ha
+  · exact Level.of_compl (.basic (by simp only [compl_empty, isOpen_univ])) ha
 
 private theorem level_univ (a : OmegaOne) : Level X a univ := by
   rcases eq_or_lt_of_le (bot_le : ⊥ ≤ a) with rfl | ha
   · exact .basic isOpen_univ
-  · exact Level.of_compl (.basic (by simp)) ha
+  · exact Level.of_compl (.basic (by simp only [compl_univ, isOpen_empty])) ha
 
 /-- A single countable rank works for every member of the indexed family. -/
 private def Ranked (F : I → Set X) : Prop :=
@@ -649,7 +649,7 @@ private theorem ranked_iUnion [Countable K] (F : K → I → Set X) (h : ∀ k, 
     Ranked (fun i ↦ ⋃ k, F k i) := by
   cases isEmpty_or_nonempty K with
   | inl hempty =>
-    exact ⟨⊥, fun i ↦ by simpa using (level_empty (X := X) ⊥)⟩
+    exact ⟨⊥, fun i ↦ by simpa only [iUnion_of_empty] using (level_empty (X := X) ⊥)⟩
   | inr hne =>
     obtain ⟨g, hg⟩ := exists_surjective_nat K
     have eq : (fun i ↦ ⋃ k, F k i) = (fun i ↦ ⋃ n, F (g n) i) :=
@@ -1309,7 +1309,7 @@ theorem orbit_iff (c d : Tables R) :
         c ⟨⟨k, r⟩, a⟩ = d ⟨⟨k, r⟩, e ∘ a⟩ := by
   constructor
   · rintro ⟨e, rfl⟩
-    exact ⟨e, fun k r a => by simp [relabel, comp_def]⟩
+    exact ⟨e, fun k r a => by simp only [relabel, comp_def, Equiv.symm_apply_apply]⟩
   · rintro ⟨e, he⟩
     refine ⟨e, ?_⟩
     funext q
@@ -1376,7 +1376,7 @@ theorem imp (hp : Admissible P) (hq : Admissible Q) :
     u, hu, hpol, ha, fun a => ?_⟩
   rw [show {c | P a c → Q a c} = {c | P a c}ᶜ ∪ {c | Q a c} by
     ext c
-    simp [imp_iff_not_or]]
+    simp only [imp_iff_not_or, mem_ofPred_eq, mem_union, mem_compl_iff]]
   exact (hc false a).compl.union (hc true a)
 
 omit [Countable (Σ k, R k)] in
@@ -1435,7 +1435,7 @@ private theorem no_cantor {P : Tables R → Prop}
   have hunc : ¬ (range f).Countable := by
     intro h
     have := cantor_uncountable
-    exact not_countable_univ (by simpa using h.preimage hi)
+    exact not_countable_univ (by simpa only [preimage_range] using h.preimage hi)
   obtain ⟨D, hp, hn, hd⟩ := exists_perfect_nonempty_of_isClosed_of_not_countable
     (isCompact_range hc).isClosed hunc
   refine thin ⟨D, hn, hp, ?_, ?_⟩
@@ -1694,7 +1694,7 @@ theorem escape (x : X) : ∃ q, p ≤ q ∧ x ∉ q.body := by
       simpa [z, hne] using hy a ha
     · intro i
       obtain ⟨a, ha, hne⟩ := Finset.exists_mem_ne (hq i) k
-      exact ⟨a, ha, by simpa [z, hne] using h i a ha⟩
+      exact ⟨a, ha, by simpa only [hne, ↓reduceIte, ne_eq, z] using h i a ha⟩
   obtain ⟨r, hqr, hs, hr, -⟩ := q.restrict hz {k}
   refine ⟨r, hpq.trans hqr, fun hx ↦ ?_⟩
   have he := (hx.1 k (hs (Finset.mem_singleton_self _))).trans (hr k (by simp))
@@ -2457,7 +2457,7 @@ private theorem meagre (p : Pattern) [Infinite p.I] : IsMeagre p.body := by
     intro k hk
     simpa [y, Finset.disjoint_left.1 hd hk] using mem_of_mem_nhds (ht k)
   obtain ⟨k, hk, hn⟩ := hy.2 i
-  exact hn (by simp [y, hk])
+  exact hn (by simp only [hk, ↓reduceIte, y])
 
 /-- Choose a finite multiplicity of each block length so that its row alone
 admits a cover of cost less than the corresponding geometric bound. -/
@@ -2757,7 +2757,7 @@ private theorem cheap_cover {U : Set (ℕ → Bool)} (hU : IsOpen U) {ε : ℝ} 
   · intro x hx
     obtain ⟨t, ht, hy⟩ := firstInside_exists hU hx
     obtain ⟨i, rfl⟩ := e.surjective t
-    exact mem_iUnion.mpr ⟨i, by simpa [s, ht] using hy⟩
+    exact mem_iUnion.mpr ⟨i, by simpa only [ht, ↓reduceIte, s] using hy⟩
   · calc
       _ ≤ ∑' n, (coded μ (V n) + (δ n : ℝ≥0∞)) := by
         refine tsum_le_tsum fun n => ?_
@@ -3765,7 +3765,7 @@ private theorem delta_limit (u : ∀ i, Bits (width i)) :
     refine (norm_integral_le_integral_norm _).trans ?_
     exact (integral_mono_of_nonneg (Eventually.of_forall fun _ ↦ norm_nonneg _)
       (integrable_const (2 : ℝ)) (Eventually.of_forall fun _ ↦ tv_norm_le _ _)).trans
-      (by simp)
+      (by simp only [integral_const, probReal_univ, smul_eq_mul, one_mul, Std.le_refl])
   refine h.congr' (.of_forall fun i ↦ ?_)
   dsimp only
   rw [integral_integral_swap (hi i), ← expect_eval i (fun v ↦ gap f i v (v + u i))]

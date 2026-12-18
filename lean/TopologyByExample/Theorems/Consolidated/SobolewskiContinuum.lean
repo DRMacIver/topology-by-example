@@ -344,9 +344,9 @@ theorem Fmap_image_Kset : Fmap '' Kset = segI ∪ segI' ∪ ⋃ w ∈ W, line w 
   constructor
   · rintro ⟨⟨⟨a, b⟩, w⟩, ⟨⟨ha, hb, hab⟩, hw⟩, rfl⟩
     rcases eq_or_lt_of_le ha.1 with h0 | h0
-    · subst h0; left; left; exact ⟨b, hb, by simp [Fmap, psi]⟩
+    · subst h0; left; left; exact ⟨b, hb, by simp only [Fmap, psi, sub_zero, zero_mul]⟩
     rcases eq_or_lt_of_le ha.2 with h2 | h2
-    · subst h2; left; right; exact ⟨b, hb, by simp [Fmap, psi]⟩
+    · subst h2; left; right; exact ⟨b, hb, by simp only [Fmap, psi, sub_self, mul_zero, zero_mul]⟩
     right
     refine mem_iUnion₂.2 ⟨w, hw, sInv a, ?_⟩
     have hI : a ∈ Ioo (0 : ℝ) 2 := ⟨h0, h2⟩
@@ -355,9 +355,9 @@ theorem Fmap_image_Kset : Fmap '' Kset = segI ∪ segI' ∪ ⋃ w ∈ W, line w 
     rw [pt_eq_Fmap, ← sigma_alpha, alpha_sInv hI, hb']
   · rintro ((⟨b, hb, rfl⟩ | ⟨b, hb, rfl⟩) | hx)
     · refine ⟨((0, b), 1), ⟨⟨⟨le_rfl, by norm_num⟩, hb, fun h ↦ (lt_irrefl _ h.1).elim⟩,
-        mem_insert _ _⟩, by simp [Fmap, psi]⟩
+        mem_insert _ _⟩, by simp only [Fmap, psi, sub_zero, zero_mul, mul_one]⟩
     · refine ⟨((2, b), 1), ⟨⟨⟨by norm_num, le_rfl⟩, hb, fun h ↦ (lt_irrefl _ h.2).elim⟩,
-        mem_insert _ _⟩, by simp [Fmap, psi]⟩
+        mem_insert _ _⟩, by simp only [Fmap, psi, sub_self, mul_zero, mul_one]⟩
     · obtain ⟨w, hw, s, rfl⟩ := mem_iUnion₂.1 hx
       exact ⟨((alpha s, -Real.cos (π * s)), w), ⟨mem_Sset_alpha s, hw⟩, rfl⟩
 
@@ -825,13 +825,13 @@ theorem pt_mem_fiveOd {s w : ℝ} (h : pt s w ∈ fiveOd) : s = 0 ∧ (w = 1 ∨
   rcases eq_of_mem_fiveOd_b h hb with h' | h' | h' | h' | h' <;>
     have h1 := congrArg Prod.fst h' <;> have h3 := congrArg (fun q : E4 ↦ q.2.2.1) h' <;>
     simp only [pt_fst, pt_c] at h1 h3
-  · have hs : s = 0 := alpha_injective (by rw [h1]; simp [alpha])
+  · have hs : s = 0 := alpha_injective (by rw [h1]; simp only [alpha, abs_zero, add_zero, div_one])
     subst hs; rw [psi_alpha_zero, one_mul] at h3; exact ⟨rfl, Or.inl h3⟩
   · linarith [ha.2]
-  · have hs : s = 0 := alpha_injective (by rw [h1]; simp [alpha])
+  · have hs : s = 0 := alpha_injective (by rw [h1]; simp only [alpha, abs_zero, add_zero, div_one])
     subst hs; rw [psi_alpha_zero, one_mul] at h3; exact ⟨rfl, Or.inr (Or.inl h3)⟩
   · linarith [ha.1]
-  · have hs : s = 0 := alpha_injective (by rw [h1]; simp [alpha])
+  · have hs : s = 0 := alpha_injective (by rw [h1]; simp only [alpha, abs_zero, add_zero, div_one])
     subst hs; rw [psi_alpha_zero, one_mul] at h3; exact ⟨rfl, Or.inr (Or.inr h3)⟩
 
 theorem isCompact_segment4 (x y : E4) : IsCompact (segment ℝ x y) := by
@@ -862,9 +862,9 @@ theorem Fmap_image_subset (V : Set ℝ) :
     Fmap '' (Sset ×ˢ V) ⊆ segI ∪ segI' ∪ ⋃ w ∈ V, line w := by
   rintro x ⟨⟨⟨a, b⟩, w⟩, ⟨⟨ha, hb, hab⟩, hw⟩, rfl⟩
   rcases eq_or_lt_of_le ha.1 with h0 | h0
-  · subst h0; left; left; exact ⟨b, hb, by simp [Fmap, psi]⟩
+  · subst h0; left; left; exact ⟨b, hb, by simp only [Fmap, psi, sub_zero, zero_mul]⟩
   rcases eq_or_lt_of_le ha.2 with h2 | h2
-  · subst h2; left; right; exact ⟨b, hb, by simp [Fmap, psi]⟩
+  · subst h2; left; right; exact ⟨b, hb, by simp only [Fmap, psi, sub_self, mul_zero, zero_mul]⟩
   right
   have hI : a ∈ Ioo (0 : ℝ) 2 := ⟨h0, h2⟩
   refine mem_iUnion₂.2 ⟨w, hw, sInv a, ?_⟩
@@ -1271,7 +1271,7 @@ theorem fhat1_alpha (s : ℝ) : fhat1 (alpha s) = alpha (fS s) := by
     have hM : clampM (alpha s) = 1 := by
       simp only [clampM, show alpha s ≤ 3 / 2 by linarith, inf_of_le_left, ha, sup_of_le_left]
     have hN : clampN (alpha s) = 3 / 2 := by
-      simp [clampN, show alpha s ≤ 3 / 2 by linarith]; norm_num
+      simp only [clampN, show alpha s ≤ 3 / 2 by linarith, sup_of_le_right, inf_eq_left]; norm_num
     simp only [fhat1, ha, inf_of_le_left, sM, hM, sub_self, zero_div, mul_zero, alpha_zero,
         add_zero, hN, fS, hs, ↓reduceIte, add_eq_left]
     norm_num
@@ -1940,7 +1940,7 @@ theorem arm_mem {m e : E4} {u : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) :
     have e2 : clamp01 (2 * u - 1) = 0 := by
       rw [clamp01, min_eq_right (by linarith), max_eq_left (by linarith)]
     rw [segment_symm, segment_eq_image']
-    exact ⟨2 * u, ⟨by linarith, by linarith⟩, by simp [armV, e1, e2]⟩
+    exact ⟨2 * u, ⟨by linarith, by linarith⟩, by simp only [armV, e1, e2, zero_smul, add_zero]⟩
   · left
     have e1 : clamp01 (2 * u) = 1 := by
       rw [clamp01, min_eq_left (by linarith), max_eq_right (by linarith)]
@@ -2554,7 +2554,7 @@ theorem Gz_eq_iff {x y : (ℝ × ℝ) × ℝ} (hx : x ∈ Kset) (hy : y ∈ Kset
     exact ⟨⟨rfl, rfl⟩, eq_of_pz_eq_of_qz_eq hx.2 hy.2 hc' hd'⟩
   · rintro (⟨⟨rfl, rfl⟩, rfl⟩ | ⟨⟨rfl, rfl⟩, rfl, hp⟩ | ⟨⟨rfl, rfl⟩, rfl, hq⟩)
     · exact ⟨rfl, rfl, rfl, rfl⟩
-    · exact ⟨rfl, rfl, by rw [hp], by simp⟩
+    · exact ⟨rfl, rfl, by rw [hp], by simp only [zero_div, zero_mul]⟩
     · exact ⟨rfl, rfl, by simp, by rw [hq]⟩
 
 /-- The booklet map, as a map from the parameter space onto `Z`. -/
@@ -3052,7 +3052,7 @@ private theorem fS_of_nonpos {s : ℝ} (hs : s ≤ 0) : fS s = s := by simp only
 private theorem fS_of_one_le {s : ℝ} (hs : 1 ≤ s) : fS s = s + 2 := by
   rcases eq_or_lt_of_le hs with rfl | hs
   · norm_num [fS]
-  · simp [fS, show ¬ s ≤ 0 by intro h; linarith, show ¬ s ≤ 1 by intro h; linarith]
+  · simp only [fS, show ¬s ≤ 0 by intro h; linarith, ↓reduceIte, show ¬s ≤ 1 by intro h; linarith]
 
 private theorem fS_sk (k : ℕ) : -fS (sk k) = sk (k + 1) := by
   obtain ⟨m, rfl | rfl⟩ := Nat.even_or_odd' k
@@ -3404,7 +3404,7 @@ theorem pieceBe_pieceBo {y : E4} (h1 : y ∈ pieceBe) (h2 : y ∈ pieceBo) : Fal
   obtain ⟨-, hle⟩ := mem_Xs_bounds hx
   obtain ⟨h0', -⟩ := mem_Xs_bounds hx'
   rcases eq_or_lt_of_le h0' with rfl | hpos
-  · simp [aO] at h1; linarith
+  · simp only [aO, zero_mul, zero_div] at h1; linarith
   · linarith [(aO_bounds hpos).2]
 
 end TopologyByExample.OpenProblems.Solutions.SobolewskiContinuum.Fpf

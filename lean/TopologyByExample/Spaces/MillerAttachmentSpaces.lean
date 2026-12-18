@@ -1385,12 +1385,12 @@ private theorem exists_disjoint_open_of_countable_covers {X : Type*} [Topologica
     (hUo n).sdiff (isClosed_biUnion_finset (s := Finset.range (n + 1))
       (f := fun k ↦ closure (V k)) (fun _ _ ↦ isClosed_closure) |> fun hc ↦ by
         convert hc using 1
-        ext x; simp)
+        ext x; simp only [mem_iUnion, exists_prop, Finset.mem_range, Order.lt_add_one_iff])
   have hHo : IsOpen H := isOpen_iUnion fun n ↦
     (hVo n).sdiff (isClosed_biUnion_finset (s := Finset.range (n + 1))
       (f := fun k ↦ closure (U k)) (fun _ _ ↦ isClosed_closure) |> fun hc ↦ by
         convert hc using 1
-        ext x; simp)
+        ext x; simp only [mem_iUnion, exists_prop, Finset.mem_range, Order.lt_add_one_iff])
   refine ⟨G, H, hGo, hHo, ?_, ?_, ?_⟩
   · intro a ha
     obtain ⟨n, han⟩ := mem_iUnion.mp (hAU ha)

@@ -496,7 +496,7 @@ private theorem countableInterFilter_iInf_finite {ι : Type*} [Finite ι]
       rw [Finset.iInf_insert]
       let := ih
       infer_instance
-  simpa using aux Finset.univ
+  simpa only [Finset.mem_univ, iInf_pos] using aux Finset.univ
 
 /-- Finite products of P-spaces are P-spaces. -/
 instance PSpace.pi {ι : Type*} [Finite ι] {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)]
@@ -638,7 +638,7 @@ theorem not_pSpace_pi_infinite {ι : Type*} [Infinite ι] {Z : ι → Type*}
   let := PSpace.sequentiallyDiscreteSpace (X := ∀ i, Z i)
   obtain ⟨n, hn⟩ := (SequentiallyDiscreteSpace.eventually_eq_of_tendsto u a hlim).exists
   have h := congrFun hn (e n)
-  exact hb (e n) (by simpa [u] using h)
+  exact hb (e n) (by simpa only [Function.update_self, u] using h)
 
 end TopologyByExample
 

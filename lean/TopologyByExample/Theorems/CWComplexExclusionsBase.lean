@@ -498,7 +498,7 @@ theorem contractible_aspherical [ContractibleSpace X] : AsphericalSpace X := by
             have hopen : IsOpen {p : I × (Fin n → I) | 2 * d p.2 < (p.1 : ℝ)} :=
               isOpen_lt (continuous_const.mul (hd_cont.comp continuous_snd))
                 (continuous_subtypeVal.comp continuous_fst)
-            filter_upwards [hopen.mem_nhds (by simpa [ht1] using hd1)] with p hp
+            filter_upwards [hopen.mem_nhds (by simpa only [mem_ofPred_eq, ht1] using hd1)] with p hp
             simp only [K, ite_eq_right_iff]
             exact fun hle ↦ absurd hle (not_le.mpr hp)
           refine ContinuousAt.congr ?_ hev.symm
@@ -532,7 +532,7 @@ theorem contractible_aspherical [ContractibleSpace X] : AsphericalSpace X := by
             convert h1mem
             simp only [hd_eq, min_self, Icc.coe_one]
           have hnhds1 : {p : I × (Fin n → I) | p.1 ∈ V} ∈ 𝓝 (t₀, u₀) :=
-            (hVo.preimage continuous_fst).mem_nhds (by simpa [ht_eq] using h1mem)
+            (hVo.preimage continuous_fst).mem_nhds (by simpa only [ht_eq, mem_preimage] using h1mem)
           have hnhds2 : {p : I × (Fin n → I) | (⟨min 1 (2 * d p.2),
               ⟨le_min zero_le_one (by linarith [hd_nonneg p.2]), min_le_left _ _⟩⟩ : I) ∈ V} ∈
               𝓝 (t₀, u₀) :=
@@ -1748,7 +1748,7 @@ private theorem cw_isCompact_secondCountable [T2Space X]
       have hcov : ∀ q : QK, q ∈ πK ⁻¹' {x} → ∃ U ∈ B, q ∈ U ∧ U ⊆ πK ⁻¹' O := fun q hq ↦
         hBbase.mem_nhds_iff.mp ((hOo.preimage hπK_cont).mem_nhds (by
           simp only [Set.mem_preimage, Set.mem_singleton_iff] at hq
-          simpa [hq] using hxO))
+          simpa only [mem_preimage, hq] using hxO))
       classical
       let Uq : QK → Set QK := fun q ↦
         if hq : q ∈ πK ⁻¹' {x} then (hcov q hq).choose else Set.univ

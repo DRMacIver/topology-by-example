@@ -581,7 +581,7 @@ private theorem collectKeysIfNoSch_eq_some : ∀ (xss : List (Bool × List Rank8
         ((xss.map Prod.snd).flatten.all fun r ↦ !violatesSchFast r) = true
   | [], _, h => by
     simp only [collectKeysIfNoSch, Option.some.injEq] at h
-    exact ⟨by simp [← h], rfl⟩
+    exact ⟨by simp only [← h, List.flatten_nil, List.map_nil, List.Perm.refl], rfl⟩
   | (doSort, rs) :: rest, kss, h => by
     simp only [collectKeysIfNoSch] at h
     cases hk : keysIfNoSch rs with
@@ -1319,7 +1319,7 @@ theorem full_classification (h : SpectrumHyp)
   intro ha
   by_cases hb : r.violatesSch = true
   · exact hr r (List.mem_filter.mpr ⟨ha, hb⟩)
-  exact spectrum_complete h (List.mem_filter.mpr ⟨ha, by simp [hb]⟩)
+  exact spectrum_complete h (List.mem_filter.mpr ⟨ha, by simp only [hb, Bool.not_false]⟩)
 
 assert_standard_axioms exactSpectrum
 assert_standard_axioms spectrumGap
@@ -1401,7 +1401,7 @@ private theorem remaining {r : Rank8} (ha : r ∈ zfcCandidates)
   by_cases hb : r.violatesSch = true
   · have hr : r ∈ schObstructions := List.mem_filter.mpr ⟨ha, hb⟩
     exact Or.inr ((List.mem_append.mp (schObstructions_partition.mem_iff.mp hr)).resolve_right hn)
-  exact Or.inl (List.mem_filter.mpr ⟨ha, by simp [hb]⟩)
+  exact Or.inl (List.mem_filter.mpr ⟨ha, by simp only [hb, Bool.not_false]⟩)
 
 /-- The second-successor bound permits at most 2850 orders. -/
 theorem one_step_upper (h : DoubleCountablePowerBound.{0}) : realisedRows.ncard ≤ 2850 := by

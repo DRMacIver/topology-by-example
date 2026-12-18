@@ -551,13 +551,13 @@ theorem glue_pt_iff (p p' : Niemytzki) (m m' n n' : ℕ) :
     · simp only [h0, h0', ↓reduceIte] at h
       by_cases hi : Irrational p.toPlane.1 <;> by_cases hi' : Irrational p'.toPlane.1
       · simp only [hi, hi', ↓reduceIte, Option.some.injEq, Prod.mk.injEq] at h
-        exact ⟨h.1, h.2.1, by simp [h0, hi, h.2.2]⟩
+        exact ⟨h.1, h.2.1, by simp only [h0, ↓reduceIte, hi, h.2.2]⟩
       · simp only [hi, hi', ↓reduceIte, Option.some.injEq, Prod.mk.injEq] at h
         exact absurd (h.1 ▸ hi) hi'
       · simp only [hi, hi', ↓reduceIte, Option.some.injEq, Prod.mk.injEq] at h
         exact absurd (h.1 ▸ hi') hi
       · simp only [hi, hi', ↓reduceIte, Option.some.injEq, Prod.mk.injEq] at h
-        exact ⟨h.1, h.2.1, by simp [h0, hi, h.2.2]⟩
+        exact ⟨h.1, h.2.1, by simp only [h0, ↓reduceIte, hi, h.2.2]⟩
     · simp only [h0, h0', ↓reduceIte] at h
       split_ifs at h <;> simp only [Option.some.injEq, Prod.mk.injEq] at h <;>
         exact absurd (h.1 ▸ h0) h0'
@@ -565,7 +565,7 @@ theorem glue_pt_iff (p p' : Niemytzki) (m m' n n' : ℕ) :
       split_ifs at h <;> simp only [Option.some.injEq, Prod.mk.injEq] at h <;>
         exact absurd (h.1 ▸ h0') h0
     · simp only [h0, h0', ↓reduceIte, Option.some.injEq, Prod.mk.injEq] at h
-      exact ⟨h.1, h.2.1, by simp [h0, h.2.2]⟩
+      exact ⟨h.1, h.2.1, by simp only [h0, ↓reduceIte, h.2.2]⟩
   · rintro ⟨rfl, rfl, h⟩
     by_cases h0 : p.toPlane.2 = 0
     · simp only [h0, ↓reduceIte] at h ⊢
@@ -983,7 +983,7 @@ theorem not_completelyRegularSpace : ¬ CompletelyRegularSpace HartLibrary := by
             exact h p.toPlane.1 m (by rw [← Niemytzki.eq_axisPt h0])
           · intro h x m' hEq'
             have hp : p = Niemytzki.axisPt x := (RawL.pt.inj hEq').1
-            exact h (by simp [hp, Niemytzki.axis])
+            exact h (by simp only [Niemytzki.axis, hp, mem_ofPred_eq, Niemytzki.toPlane_axisPt])
         rw [hEq, isOpen_compl_iff]
         exact isClosed_of_subset_axis subset_rfl
       · have hEq : {p : Niemytzki | RawL.pt p m n ∈ F₀ᶜ} = univ := by
@@ -1051,7 +1051,7 @@ theorem not_completelyRegularSpace : ¬ CompletelyRegularSpace HartLibrary := by
           ∃ q : ℚ, a < q ∧ (q : ℝ) < b ∧ sheetF m 0 (Niemytzki.axisPt q) < ε := by
         intro a b hab ε hε
         obtain ⟨q, hqa, hqb⟩ := exists_rat_btwn hab
-        exact ⟨q, hqa, hqb, by simpa [sheetF, hf_zero] using hε⟩
+        exact ⟨q, hqa, hqb, by simpa only [hf_zero, gt_iff_lt, sheetF] using hε⟩
       refine ⟨h0, lemma_QtoP (hsheetF_cont m 1) (fun _ ↦ hf_nonneg _) ?_⟩
       intro a b hab ε hε
       obtain ⟨q, hqa, hqb, hqlt⟩ := h0 a b hab ε hε
@@ -1128,7 +1128,7 @@ theorem isGδ_of_isClosed {F : Set HartLibrary} (hF : IsClosed F) : IsGδ F := b
             preimage_compl, mem_compl_iff, mem_preimage, compl_univ_iff, sInter_empty] using h𝒮eq
         simpa only [preimage_compl, mem_compl_iff, mem_preimage, compl_compl,
             compl_univ] using congrArg compl this
-      exact ⟨fun _ ↦ ∅, fun _ ↦ isClosed_empty, by rw [hEq]; simp⟩
+      exact ⟨fun _ ↦ ∅, fun _ ↦ isClosed_empty, by rw [hEq]; simp only [iUnion_empty]⟩
     · obtain ⟨e, he⟩ := h𝒮cnt.exists_eq_range (ne_empty_iff_nonempty.mp hSe)
       refine ⟨fun k ↦ (e k)ᶜ, fun k ↦ (h𝒮o (e k) (he ▸ mem_range_self k)).isClosed_compl, ?_⟩
       have : ({p : Niemytzki | RawL.pt p m n ∈ pi ⁻¹' Fᶜ}ᶜ) = ⋂ k, e k := by
@@ -1589,7 +1589,7 @@ private theorem compact_bounded {K : Set IsolatedEnd} (hk : IsCompact K) :
   obtain ⟨a, ha⟩ := hp.bddAbove
   have hclosed : IsClosed ((ord ⁻¹' K) ∩ Ioi a) :=
     (hk.isClosed.preimage embedding.continuous).inter (by
-      simpa using (OmegaOne.isOpen_Iic a).isClosed_compl)
+      simpa only [compl_Iic] using (OmegaOne.isOpen_Iic a).isClosed_compl)
   have hb := OmegaOne.bddAbove_of_isClosed hclosed (by
     intro b h
     have hlt : a < b := h.2
@@ -1724,7 +1724,7 @@ theorem toronto : TorontoSpace Space := by
     exact hz.2 ⟨e.symm z, ⟨e.symm.monotone hz.1, hn⟩, by simp [f]⟩
   rintro ⟨x, hx, hx'⟩
   have he : e x = y := Subtype.ext hx'
-  exact hx.2 (by simpa [← he] using (show e.symm y ∈ U from hy))
+  exact hx.2 (by simpa only [← he, OrderIso.symm_apply_apply] using (show e.symm y ∈ U from hy))
 
 /-- Inclusion of the finite ordinals. -/
 def fin (n : ℕ) : Space :=
@@ -1797,7 +1797,7 @@ private theorem parity_cozero (i : ℕ) : IsCozero (parity i) :=
 
 private theorem parity_closure (i : ℕ) : limit ∈ closure (parity i) := by
   have h : Tendsto (fun n : ℕ ↦ 2 * n + i) atTop atTop :=
-    tendsto_atTop_mono (fun n ↦ show id n ≤ 2 * n + i by simp; omega) tendsto_id
+    tendsto_atTop_mono (fun n ↦ show id n ≤ 2 * n + i by simp only [id_eq]; omega) tendsto_id
   exact mem_closure_of_tendsto ((tendsto_fin le_rfl).comp h) (Eventually.of_forall
     fun n ↦ mem_sUnion.mpr ⟨_, mem_range_self n, rfl⟩)
 
@@ -1895,7 +1895,7 @@ private theorem meets {A : Set Point} (ha : hub ∉ A) (hi : A.InjOn Point.row)
       · rw [inter_comm]; exact h B hb
       exact good.2 hb hc hne
   have hm : A ∈ blocks := maximal.choose_spec.2 hg (subset_insert _ _) (mem_insert _ _)
-  exact hin (by simpa using h A hm)
+  exact hin (by simpa only [Std.le_refl, inf_of_le_left] using h A hm)
 
 /-- Nonempty opens have small complements and relatively cofinite traces where they meet a block. -/
 def OpenPred (U : Set Point) : Prop :=
@@ -1985,7 +1985,7 @@ theorem not_four : ¬Alpha.Space .four Point := by
     exact (infinite_range_of_injective (f := f) (by intro x y h; exact congrArg Point.slot h)).mono
       (range_subset_iff.mpr fun _ ↦ rfl)
   obtain ⟨A, _, _, _, ha, hc⟩ := h.out hub line
-    (fun n ↦ ⟨to_countable _, hi n, line_limit n⟩) (by simp)
+    (fun n ↦ ⟨to_countable _, hi n, line_limit n⟩) (by simp only [reduceCtorEq, IsEmpty.forall_iff])
   let I := {n | (line n ∩ A).Nonempty}
   have hI : I.Infinite := hc
   choose f hf using fun n : I ↦ n.property
@@ -2105,7 +2105,7 @@ theorem aspherical (h : AsphericalSpace (Extension X)) : AsphericalSpace X := by
   let i := inclusion X
   let mapI : HomotopyGroup.Pi n X x → HomotopyGroup.Pi n (Extension X) (i x) :=
     Quotient.map'
-      (fun f ↦ ⟨i.comp f.val, fun t ht ↦ by simp [f.property t ht]⟩)
+      (fun f ↦ ⟨i.comp f.val, fun t ht ↦ by simp only [ContinuousMap.comp_apply, f.property t ht]⟩)
       (fun f g ⟨H⟩ ↦ ⟨{
         toContinuousMap := i.comp H.toContinuousMap
         map_zero_left := fun t ↦ by simp only [GenLoop.coe_coe, ContinuousMap.toFun_eq_coe,

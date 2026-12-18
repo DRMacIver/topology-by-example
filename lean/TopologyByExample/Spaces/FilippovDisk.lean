@@ -233,7 +233,7 @@ theorem unitDir_add_smul_pos (p : ℂ) (u : S1) {t : ℝ} (ht : 0 < t) :
   rw [hsub, norm_mul, Complex.norm_real, Real.norm_of_nonneg ht.le, hu, mul_one]
 
 /-- The point `1 : ℂ` on the unit circle `S1`. -/
-def oneS1 : S1 := ⟨1, by simp⟩
+def oneS1 : S1 := ⟨1, by simp only [mem_sphere_iff_norm, sub_zero, norm_one]⟩
 
 /-- The boundary point `1 : ℂ` in `ClosedDisk`. -/
 def oneDisk : ClosedDisk := ⟨1, by simp⟩
@@ -518,11 +518,11 @@ theorem exists_basic_nbhd_subset {L : Set ℂ} {W : Set (FilippovSet L)} (hW : I
       exact ⟨hp'I, fun h ↦ hp'ne (Subtype.ext (h.trans hzp))⟩
     let A : Set S1 := if hp : p ∈ I then T p else Set.univ
     have hAo : IsOpen A := by
-      dsimp [A]; split_ifs with hp
+      dsimp only [dite_eq_ite, A]; split_ifs with hp
       · exact (hTo p hp).1
       · exact isOpen_univ
     have hzA : z.val.2 p ∈ A := by
-      dsimp [A]; split_ifs with hp
+      dsimp only [dite_eq_ite, A]; split_ifs with hp
       · exact (hTo p hp).2
       · trivial
     refine ⟨A, r, hAo, hzA, hr, fun w hw ↦ ?_⟩
@@ -749,7 +749,7 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
     have hsum_eq : (∑' s : S, (ind (fun s ↦ s ∈ F) s + ind (fun s ↦ s ∉ F) s)) = ∑' s : S, w s :=
       tsum_congr fun s ↦ by dsimp [ind]; by_cases hs : s ∈ F <;> simp [hs]
     have hfin : (∑' s : S, ind (fun s ↦ s ∈ F) s) = ∑ s ∈ F, w s := by
-      rw [tsum_eq_sum (s := F) (fun s hs ↦ by simp [ind, hs])]
+      rw [tsum_eq_sum (s := F) (fun s hs ↦ by simp only [hs, ↓reduceIte, ind])]
       exact Finset.sum_congr rfl fun s hs ↦ by simp only [hs, ↓reduceIte, ind]
     have hdist := hF F subset_rfl
     rw [Real.dist_eq, abs_lt] at hdist
@@ -761,12 +761,12 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
     let F_lt := F.filter (fun s : S ↦ s.val < t₀)
     let m₀ : ℝ := if h : F_lt.Nonempty then F_lt.sup' h Subtype.val else 0
     have hm₀_nonneg : 0 ≤ m₀ := by
-      dsimp [m₀]; split_ifs with h
+      dsimp only [m₀]; split_ifs with h
       · obtain ⟨s, hs⟩ := h
         exact le_trans (hS01 s.val s.property).1.le (Finset.le_sup' Subtype.val hs)
       · exact le_rfl
     have hm₀_lt : m₀ < t₀ := by
-      dsimp [m₀]; split_ifs with h
+      dsimp only [m₀]; split_ifs with h
       · exact (Finset.sup'_lt_iff h).mpr fun s hs ↦ (Finset.mem_filter.mp hs).2
       · exact ht₀0
     let t₁ : ℝ := max ((m₀ + t₀) / 2) (t₀ - ε / 2)
@@ -784,7 +784,7 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
         by_cases hst₀ : s.val < t₀
         · have hs_mem : s ∈ F_lt := Finset.mem_filter.mpr ⟨hsF, hst₀⟩
           have hs_le_m₀ : s.val ≤ m₀ := by
-            dsimp [m₀]; rw [dite_eq_left ⟨s, hs_mem⟩]
+            dsimp only [m₀]; rw [dite_eq_left ⟨s, hs_mem⟩]
             exact Finset.le_sup' Subtype.val hs_mem
           have hst₁ : s.val < t₁ := lt_of_le_of_lt hs_le_m₀
             (lt_of_lt_of_le (by linarith) (le_max_left _ _))
@@ -802,12 +802,12 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
     let F_gt := F.filter (fun s : S ↦ t₀ < s.val)
     let m₀ : ℝ := if h : F_gt.Nonempty then F_gt.inf' h Subtype.val else 1
     have hm₀_le : m₀ ≤ 1 := by
-      dsimp [m₀]; split_ifs with h
+      dsimp only [m₀]; split_ifs with h
       · obtain ⟨s, hs⟩ := h
         exact le_trans (Finset.inf'_le Subtype.val hs) (hS01 s.val s.property).2.le
       · exact le_rfl
     have ht₀_lt : t₀ < m₀ := by
-      dsimp [m₀]; split_ifs with h
+      dsimp only [m₀]; split_ifs with h
       · exact (Finset.lt_inf'_iff h).mpr fun s hs ↦ (Finset.mem_filter.mp hs).2
       · exact ht₀1
     let t₁ : ℝ := min ((t₀ + m₀) / 2) (t₀ + ε / 2)
@@ -828,7 +828,7 @@ private theorem exists_jump_functions {S : Set ℝ} (hS01 : ∀ s ∈ S, 0 < s �
         · have hgt : t₀ < s.val := lt_of_not_ge hst₀
           have hs_mem : s ∈ F_gt := Finset.mem_filter.mpr ⟨hsF, hgt⟩
           have hm₀_le_s : m₀ ≤ s.val := by
-            dsimp [m₀]; rw [dite_eq_left ⟨s, hs_mem⟩]
+            dsimp only [m₀]; rw [dite_eq_left ⟨s, hs_mem⟩]
             exact Finset.inf'_le Subtype.val hs_mem
           have hst₁ : ¬s.val ≤ t₁ := not_le.mpr
             (lt_of_le_of_lt (min_le_left _ _) (by linarith))
@@ -1108,7 +1108,7 @@ theorem exists_lifted_segment {L : Set ℂ} {a b : ClosedDisk} (hab : a ≠ b)
       ⟨(-u.val) * Complex.exp ((θ : ℂ) * Complex.I), by
         rw [Metric.mem_sphere, dist_zero_right, norm_mul, norm_neg,
           Complex.norm_exp_ofReal_mul_I, mul_one]
-        simp⟩
+        simp only [norm_eq_of_mem_sphere]⟩
     else
       unitDir p.val (qU t).val (fun heq ↦ by
         have hmem := htauU_mem t
@@ -1269,7 +1269,7 @@ theorem exists_open_pathConnected_arc {u : S1} {A : Set S1} (hAo : IsOpen A) (hu
   let rot : ℝ → S1 := fun t ↦
     ⟨u.val * Complex.exp ((t : ℂ) * Complex.I), by
       rw [Metric.mem_sphere, dist_zero_right, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
-      simp⟩
+      simp only [norm_eq_of_mem_sphere]⟩
   have hrot_cont : Continuous rot := Continuous.subtype_mk
     (continuous_const.mul (Complex.continuous_exp.comp
       (Complex.continuous_ofReal.mul continuous_const))) _
@@ -1432,7 +1432,7 @@ theorem locallyPathConnectedSpace_filippovSet (hCH : continuum.{0} = aleph 1) :
         rw [eq_liftOn hLsub h1]
         congr 1
         have hd := hγ0_dir p rfl
-        exact hd.trans (Subtype.ext (by simp [unitDir, v, p]))
+        exact hd.trans (Subtype.ext (by simp only [unitDir, v, p]))
       have hγ_in_V : ∀ t : unitInterval, γ t ∈ V := fun t ↦ by
         rcases eq_or_lt_of_le t.property.1 with ht0 | ht0
         · have ht_zero : t = 0 := Subtype.ext ht0.symm

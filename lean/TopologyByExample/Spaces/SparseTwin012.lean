@@ -474,7 +474,7 @@ theorem cut_mem_K {y : Cube} (hy : y ∈ K) (a : Level) : cut y a ∈ K := by
     cases i with
     | inl d =>
       obtain ⟨e, _, he, he'⟩ := domain_avoids R hR T
-      exact ⟨e, by simp, he, he'⟩
+      exact ⟨e, by simp only [reduceCtorEq, IsEmpty.forall_iff, implies_true], he, he'⟩
     | inr p =>
       obtain ⟨b, t⟩ := p
       by_cases hb : a ≤ b
@@ -497,7 +497,7 @@ theorem cut_mem_K {y : Cube} (hy : y ∈ K) (a : Level) : cut y a ∈ K := by
   refine ⟨graph s', mem_range_self _, fun i hi ↦ ?_⟩
   cases i with
   | inl d =>
-    have hd : d ∈ T := Finset.mem_biUnion.mpr ⟨_, hi, by simp⟩
+    have hd : d ∈ T := Finset.mem_biUnion.mpr ⟨_, hi, by simp only [Finset.mem_singleton]⟩
     have hn : d ∉ E := fun h ↦ Finset.disjoint_left.mp hET h hd
     change decide (d ∉ s') = y (.inl d)
     simpa only [Finset.mem_union, hn, or_false, decide_not, Bool.not_eq_eq_eq_not, graph,
@@ -1036,7 +1036,7 @@ theorem countablyCompact_iff (X : Type) [TopologicalSpace X] :
     exact mem_iUnion₂.mpr ⟨g ⟨v, hv⟩, by simp, (hg ⟨v, hv⟩).symm ▸ hxv⟩
   · intro h 𝒰 hc ho hcov
     rcases 𝒰.eq_empty_or_nonempty with rfl | hne
-    · exact ⟨∅, subset_rfl, finite_empty, by simpa using hcov⟩
+    · exact ⟨∅, subset_rfl, finite_empty, by simpa only [sUnion_empty] using hcov⟩
     obtain ⟨f, rfl⟩ := hc.exists_eq_range hne
     obtain ⟨t, ht⟩ := h f (fun i ↦ ho _ (mem_range_self i)) (by rw [← sUnion_range, hcov])
     refine ⟨f '' t, by rintro _ ⟨i, _, rfl⟩; exact mem_range_self i, t.finite_toSet.image _,
@@ -1178,9 +1178,9 @@ theorem nwd_local {M : Set (ι → A)} {J : Type} (U : J → Set (ι → A))
   exact hm
 
 theorem IsTauClosed.empty : S.IsTauClosed ∅ :=
-  ⟨∅, ∅, IsRho.empty S, isNowhereDense_empty, by simp⟩
+  ⟨∅, ∅, IsRho.empty S, isNowhereDense_empty, by simp only [Std.le_refl, sup_of_le_left]⟩
 theorem IsTauClosed.univ : S.IsTauClosed univ :=
-  ⟨Set.univ, ∅, IsRho.univ S, isNowhereDense_empty, by simp⟩
+  ⟨Set.univ, ∅, IsRho.univ S, isNowhereDense_empty, by simp only [subset_univ, sup_of_le_left]⟩
 theorem IsTauClosed.union {s t : Set (ι → A)} (hs : S.IsTauClosed s) (ht : S.IsTauClosed t) :
     S.IsTauClosed (s ∪ t) := by
   obtain ⟨F, N, hF, hN, rfl⟩ := hs
@@ -1221,7 +1221,7 @@ theorem coset_eq_vadd (X : Gen) (c : ι → A) :
 /-- Lemma 3.3(a): every subset of a nowhere dense set is τ-closed. -/
 theorem isTauClosed_of_subset_nwd {N M : Set (ι → A)} (hN : IsNowhereDense N) (h : M ⊆ N) :
     S.IsTauClosed M :=
-  ⟨∅, M, IsRho.empty S, hN.mono h, by simp⟩
+  ⟨∅, M, IsRho.empty S, hN.mono h, by simp only [empty_subset, sup_of_le_right]⟩
 
 variable [DiscreteTopology A]
 
@@ -1602,7 +1602,7 @@ theorem isMin_n {a b : W} (h : a < b) : IsMin (n a b h) := by
   cases y <;> simp_all [le_def, le]
 
 theorem not_isMin_m {a b : W} (h : a < b) : ¬IsMin (m a b h) := fun hx ↦ by
-  simpa [le_def, le] using hx (show n a b h ≤ m a b h from ⟨rfl, rfl⟩)
+  simpa only [le_def, le] using hx (show n a b h ≤ m a b h from ⟨rfl, rfl⟩)
 
 /-- An order automorphism sends the point `m a b` to a point `m c d`. -/
 theorem exists_m (e : GadgetPoset W ≃o GadgetPoset W) {a b : W} (h : a < b) :
@@ -1669,7 +1669,7 @@ theorem eq_refl (e : GadgetPoset W ≃o GadgetPoset W) : e = OrderIso.refl _ := 
     rw [← hσ a, OrderIso.symm_apply_apply] at this
     exact (v.inj this).symm
   have hfix : ∀ a, e (v a) = v a := fun a ↦ by
-    rw [hσ a, le_antisymm (by simpa [hτσ] using hτm.le_apply (x := σ a)) hσm.le_apply]
+    rw [hσ a, le_antisymm (by simpa only [hτσ] using hτm.le_apply (x := σ a)) hσm.le_apply]
   ext x
   cases x with
   | v a => exact hfix a
@@ -1916,7 +1916,7 @@ theorem mk_continuumFreeAbelianGroup_sequences : #(ℕ → (ℝ →₀ ℤ)) = �
 precise fact used to bound a countable union of supports below the initial ordinal of `𝔠`. -/
 theorem aleph0_lt_cof_continuum : ℵ₀ < (𝔠 : Cardinal).ord.cof := by
   rw [← Cardinal.two_power_aleph0]
-  exact Cardinal.lt_cof_ord_power le_rfl (by simp)
+  exact Cardinal.lt_cof_ord_power le_rfl (by simp only [Nat.one_lt_ofNat])
 
 /-- A countable supremum of cardinals strictly below the continuum remains below the
 continuum. -/

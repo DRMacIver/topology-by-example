@@ -343,9 +343,9 @@ theorem exists_presentation (n w a b : ℕ) (ha : 0 < a) (hb : 0 < b) (haw : a �
   let v : Fin n := ⟨w - 1, by omega⟩
   let z : Fin n := ⟨w - 1 + (if b < w then 1 else 0), by omega⟩
   let c (x : Fin n) : Fin w := ⟨min x.val (w - 1), by omega⟩
-  have hu : u.val + 1 = n := by dsimp [u]; omega
-  have hv : v.val + 1 = w := by dsimp [v]; omega
-  have hz : z.val + 1 = w + (if b < w then 1 else 0) := by dsimp [z]; omega
+  have hu : u.val + 1 = n := by dsimp only [u]; omega
+  have hv : v.val + 1 = w := by dsimp only [v]; omega
+  have hz : z.val + 1 = w + (if b < w then 1 else 0) := by dsimp only [z]; omega
   refine ⟨Presentation.mk (rel w a b) (fun _ ↦ Or.inl rfl)
     (ChainWitness.trans haw hbw hw he) (ChainWitness.antisymm he)
     (family (haw.trans hw) u) (antichain _ haw u (by omega) (fun _ ↦ le_rfl) (by omega))
@@ -438,12 +438,12 @@ theorem repetitions (he : e ≤ b) (hsize : r + (b - e) ≤ n)
     unfold f at hj
     split at hj
     · have heq := congrArg Fin.val (P.lower_injective hj)
-      dsimp at heq
+      dsimp only at heq
       omega
     · exact le_of_not_gt fun h ↦ hy j i h hj
   · intro hi
     let j : Fin (n - r) := ⟨i.val - e, by omega⟩
-    have hj : e + j.val = i.val := by dsimp [j]; omega
+    have hj : e + j.val = i.val := by dsimp only [j]; omega
     refine ⟨j, ?_⟩
     unfold f
     rw [dite_eq_left (show e + j.val < b by omega)]
@@ -577,7 +577,7 @@ theorem empty_profile_iff :
       r = 0 ∧ a = 0 ∧ b = 0 ∧ w = 0 ∧ e = 0 := by
   constructor
   · rintro ⟨X, t, h⟩
-    have : IsEmpty X := mk_eq_zero_iff.mp (by simp [h.size])
+    have : IsEmpty X := mk_eq_zero_iff.mp (by simp only [h.size, CharP.cast_eq_zero])
     have h' := profile_discrete h.size
     exact ⟨by exact_mod_cast h.weight.symm.trans h'.weight,
       by exact_mod_cast h.density.symm.trans h'.density,
@@ -586,7 +586,7 @@ theorem empty_profile_iff :
       by exact_mod_cast h.extent.symm.trans h'.extent⟩
   rintro ⟨rfl, rfl, rfl, rfl, rfl⟩
   let : TopologicalSpace Empty := ⊥
-  exact ⟨Empty, inferInstance, profile_discrete (by simp)⟩
+  exact ⟨Empty, inferInstance, profile_discrete (by simp only [mk_eq_zero, CharP.cast_eq_zero])⟩
 
 /-- The triple of the 93-point example first occurs on 47 points. -/
 theorem example_triple_iff (hn : 0 < n) :
@@ -1569,7 +1569,7 @@ theorem weight_cofiniteRight : weight CofiniteRightRayOmegaOnePlusOne ≤ ℵ₁
     Ici (point p.1) \ (p.2 : Set CofiniteRightRayOmegaOnePlusOne)
   have hi : basis ⊆ range f := by
     rintro _ ⟨a, F, hf, rfl⟩
-    exact ⟨(a, hf.toFinset), by simp [f]⟩
+    exact ⟨(a, hf.toFinset), by simp only [Finite.coe_toFinset, f]⟩
   refine (weight_le_iff aleph0_lt_aleph_one.le).mpr
     ⟨_, isTopologicalBasis, (mk_le_mk_of_subset hi).trans (mk_range_le.trans ?_)⟩
   rw [mk_prod, lift_id, lift_id, mk_omegaOne]
@@ -1998,7 +1998,7 @@ theorem uniformDouble_cellularity : cellularity UniformUltrafilterDoubledCantor 
     · exact ⟨none, fun _ ↦ hU.1 ⟨x, hx⟩, by simp⟩
     · obtain ⟨V, hv, hm, hs⟩ := hb.exists_subset_of_mem_open
         (show x ∈ base ⁻¹' u.val from hx) hU.2.1
-      refine ⟨some ⟨V, hv⟩, by simp, fun b h ↦ ?_⟩
+      refine ⟨some ⟨V, hv⟩, by simp only [reduceCtorEq, IsEmpty.forall_iff], fun b h ↦ ?_⟩
       obtain rfl := Option.some.inj h
       exact ⟨⟨x, hm⟩, image_subset_iff.mpr hs⟩
     obtain ⟨_, _, _, _, _, hf⟩ := hU.2.2 x hx

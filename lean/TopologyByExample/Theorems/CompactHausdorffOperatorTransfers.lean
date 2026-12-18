@@ -1032,7 +1032,7 @@ theorem uniformCone_sequential_iff :
       have hex : ∀ n : ℕ, ∃ p : X × ConeHeight,
           p.2.val < 1 / ((n : ℝ) + 1) ∧ UniformCone.of p ∈ F := fun n ↦ by
         obtain ⟨p, hp1, hp2⟩ := hno (1 / ((n : ℝ) + 1)) (by positivity)
-        exact ⟨p, hp1, by simpa using hp2⟩
+        exact ⟨p, hp1, by simpa only [mem_compl_iff, not_not] using hp2⟩
       choose p hp_lt hpF using hex
       have hptend : Tendsto (fun n ↦ UniformCone.of (p n)) atTop (𝓝 UniformCone.apex) := by
         rw [tendsto_nhds]
@@ -1121,7 +1121,7 @@ private theorem hasNontrivialConvergentSequence_Icc_half_one :
     obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε
     refine ⟨N, fun n hn ↦ ?_⟩
     rw [Real.dist_eq]
-    have hval : (f n).val - x₀.val = 1 / (2 * ((n : ℝ) + 1)) := by dsimp [f, x₀]; ring
+    have hval : (f n).val - x₀.val = 1 / (2 * ((n : ℝ) + 1)) := by dsimp only [f, x₀]; ring
     rw [hval, abs_of_pos (by positivity)]
     have h1 : (1 : ℝ) / (2 * ((n : ℝ) + 1)) ≤ 1 / ((n : ℝ) + 1) :=
       one_div_le_one_div_of_le (by positivity) (by linarith [Nat.cast_nonneg (α := ℝ) n])
@@ -1199,7 +1199,7 @@ theorem uniformCone_containsBetaNat_iff :
     obtain ⟨g, hg⟩ :=
       StoneCechNaturals.exists_closedEmbedding_of_infinite_isClosed hk_inf (hKclosed k)
     let δ : ℝ := 1 / ((k : ℝ) + 1)
-    have hδ : 0 < δ := by dsimp [δ]; positivity
+    have hδ : 0 < δ := by dsimp only [δ]; positivity
     have hsub : ∀ u : Ultrafilter ℕ,
         e (g u).val ∈ range (UniformCone.slabMap (X := X) δ hδ) := fun u ↦ by
       rw [UniformCone.range_slabMap]
@@ -1402,7 +1402,7 @@ theorem uniformCone_not_scattered [Nonempty X] : ¬ScatteredSpace (UniformCone X
   · let s : unitInterval := ⟨t.val + δ, by linarith [t.property.1], by linarith⟩
     have hsU : s ∈ U := hball (by
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-      have : s.val - t.val = δ := by dsimp [s]; ring
+      have : s.val - t.val = δ := by dsimp only [s]; ring
       rw [this, abs_of_pos hδpos]; exact hδlt)
     have hst : s = t := hUt ⟨hsU, trivial⟩
     have : t.val + δ = t.val := congrArg Subtype.val hst
@@ -1410,7 +1410,7 @@ theorem uniformCone_not_scattered [Nonempty X] : ¬ScatteredSpace (UniformCone X
   · let s : unitInterval := ⟨t.val - δ, by linarith, by linarith [t.property.2]⟩
     have hsU : s ∈ U := hball (by
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-      have : s.val - t.val = -δ := by dsimp [s]; ring
+      have : s.val - t.val = -δ := by dsimp only [s]; ring
       rw [this, abs_neg, abs_of_pos hδpos]; exact hδlt)
     have hst : s = t := hUt ⟨hsU, trivial⟩
     have : t.val - δ = t.val := congrArg Subtype.val hst
@@ -1483,17 +1483,17 @@ theorem uniformCone_not_fSpace [Nonempty X] : ¬FSpace (UniformCone X) := fun hF
     obtain ⟨ε, hε, hstrip⟩ := UniformCone.exists_strip_subset (hUo.mem_nhds haU)
     obtain ⟨n, hn⟩ := exists_nat_one_div_lt hε
     let m : ℕ := 2 * (n + 1)
-    have hmpos : (0 : ℝ) < (m : ℝ) := by dsimp [m]; positivity
+    have hmpos : (0 : ℝ) < (m : ℝ) := by dsimp only [m]; positivity
     have hinv_le : (1 : ℝ) / (m : ℝ) ≤ 1 := by
       rw [div_le_one hmpos]
-      have : (1 : ℕ) ≤ m := by dsimp [m]; omega
+      have : (1 : ℕ) ≤ m := by dsimp only [m]; omega
       exact_mod_cast this
     let z : UniformCone X := UniformCone.of (x₀, ⟨1 / (m : ℝ), by positivity, hinv_le⟩)
     have hlt : UniformCone.height z < ε := by
       change (1 : ℝ) / (m : ℝ) < ε
       have hle : (1 : ℝ) / (m : ℝ) ≤ 1 / ((n : ℝ) + 1) :=
         one_div_le_one_div_of_le (by positivity) (by
-          dsimp [m]; push_cast; linarith [Nat.cast_nonneg (α := ℝ) n])
+          dsimp only [m]; push_cast; linarith [Nat.cast_nonneg (α := ℝ) n])
       exact lt_of_le_of_lt hle hn
     refine ⟨z, hstrip hlt, ?_⟩
     have hne : (1 : ℝ) / (m : ℝ) ≠ 0 := by positivity
@@ -1501,7 +1501,7 @@ theorem uniformCone_not_fSpace [Nonempty X] : ¬FSpace (UniformCone X) := fun hF
       change oscReal (1 / (m : ℝ)) = 1 / (m : ℝ)
       rw [oscReal, ite_eq_right_iff.2 (fun h ↦ (hne h).elim), one_div, div_inv_eq_mul,
         show Real.pi * (m : ℝ) = ((n + 1 : ℕ) : ℝ) * (2 * Real.pi) by
-          dsimp [m]; push_cast; ring,
+          dsimp only [m]; push_cast; ring,
         Real.cos_nat_mul_two_pi, mul_one, ← one_div]
     have hpos : 0 < f z := by
       change 0 < max 0 (oscReal (UniformCone.height z))
@@ -1514,17 +1514,17 @@ theorem uniformCone_not_fSpace [Nonempty X] : ¬FSpace (UniformCone X) := fun hF
     obtain ⟨ε, hε, hstrip⟩ := UniformCone.exists_strip_subset (hUo.mem_nhds haU)
     obtain ⟨n, hn⟩ := exists_nat_one_div_lt hε
     let m : ℕ := 2 * n + 1
-    have hmpos : (0 : ℝ) < (m : ℝ) := by dsimp [m]; positivity
+    have hmpos : (0 : ℝ) < (m : ℝ) := by dsimp only [m]; positivity
     have hinv_le : (1 : ℝ) / (m : ℝ) ≤ 1 := by
       rw [div_le_one hmpos]
-      have : (1 : ℕ) ≤ m := by dsimp [m]; omega
+      have : (1 : ℕ) ≤ m := by dsimp only [m]; omega
       exact_mod_cast this
     let z : UniformCone X := UniformCone.of (x₀, ⟨1 / (m : ℝ), by positivity, hinv_le⟩)
     have hlt : UniformCone.height z < ε := by
       change (1 : ℝ) / (m : ℝ) < ε
       have hle : (1 : ℝ) / (m : ℝ) ≤ 1 / ((n : ℝ) + 1) :=
         one_div_le_one_div_of_le (by positivity) (by
-          dsimp [m]; push_cast; linarith [Nat.cast_nonneg (α := ℝ) n])
+          dsimp only [m]; push_cast; linarith [Nat.cast_nonneg (α := ℝ) n])
       exact lt_of_le_of_lt hle hn
     refine ⟨z, hstrip hlt, ?_⟩
     have hne : (1 : ℝ) / (m : ℝ) ≠ 0 := by positivity
@@ -1532,7 +1532,7 @@ theorem uniformCone_not_fSpace [Nonempty X] : ¬FSpace (UniformCone X) := fun hF
       change oscReal (1 / (m : ℝ)) = -(1 / (m : ℝ))
       rw [oscReal, ite_eq_right_iff.2 (fun h ↦ (hne h).elim), one_div, div_inv_eq_mul,
         show Real.pi * (m : ℝ) = (n : ℝ) * (2 * Real.pi) + Real.pi by
-          dsimp [m]; push_cast; ring,
+          dsimp only [m]; push_cast; ring,
         Real.cos_add_pi, Real.cos_nat_mul_two_pi, ← one_div]
       ring
     have hpos : 0 < g z := by
@@ -1717,10 +1717,10 @@ private def wedgeAtSubtypeMemGlueHomeomorph (S : Set (WedgeAt X Y x₀ y₀))
         exact WedgeAt.isOpen_union_image hUXo hUYo hx₀UX hy₀UY
       · have hx₀UX : x₀ ∉ UX := fun hx ↦ by
           have h := Set.ext_iff.1 hUXeq ⟨x₀, by simpa using hglue⟩
-          exact hgU (by simpa using h.1 hx)
+          exact hgU (by simpa only [mem_preimage, WedgeAt.inl_base] using h.1 hx)
         have hy₀UY : y₀ ∉ UY := fun hy ↦ by
           have h := Set.ext_iff.1 hUYeq ⟨y₀, by simpa using hglue⟩
-          exact hgU (by simpa using h.1 hy)
+          exact hgU (by simpa only [mem_preimage, WedgeAt.inr_base] using h.1 hy)
         exact (WedgeAt.isOpen_image_inl_of_notMem hUXo hx₀UX).union
           (WedgeAt.isOpen_image_inr_of_notMem hUYo hy₀UY)
     refine ⟨WedgeAt.inl '' UX ∪ WedgeAt.inr '' UY, hopen, ?_⟩
@@ -1739,7 +1739,7 @@ private def wedgeAtSubtypeMemGlueHomeomorph (S : Set (WedgeAt X Y x₀ y₀))
       · intro hgU
         have hx₀UX : x₀ ∈ UX := by
           have h := Set.ext_iff.1 hUXeq ⟨x₀, by simpa using hglue⟩
-          exact h.2 (by simpa using hgU)
+          exact h.2 (by simpa only [mem_preimage, WedgeAt.inl_base] using hgU)
         exact Or.inl ⟨x₀, hx₀UX, WedgeAt.inl_base⟩
     | left x =>
       simp only [mem_preimage, wedgeAtMemGlueToFun]
@@ -1896,7 +1896,7 @@ private theorem wedgeAt_closure_eq (hx₀ : IsClosed ({x₀} : Set X))
     | glue =>
       simp only [mem_union, mem_image, mem_preimage]
       constructor
-      · intro h; exact Or.inl ⟨x₀, by simpa using h, WedgeAt.inl_base⟩
+      · intro h; exact Or.inl ⟨x₀, by simpa only [WedgeAt.inl_base] using h, WedgeAt.inl_base⟩
       · rintro (⟨a, ha, hax⟩ | ⟨b, hb, hby⟩)
         · rw [← hax]; exact ha
         · rw [← hby]; exact hb
@@ -1982,7 +1982,7 @@ private theorem isEmbedding_wedgeEmbed [CompactSpace X] [CompactSpace Y]
       have hb : b = y₀ := h2 b y₀ (funext fun k ↦ by
         cases k with
         | inl _ => rfl
-        | inr γ => simpa [fX, fY] using (congrFun h (Sum.inr γ)).symm)
+        | inr γ => simpa only [sub_self, fY, fX] using (congrFun h (Sum.inr γ)).symm)
       rw [ha, hb, WedgeAt.inl_base, WedgeAt.inr_base]
     · rw [hR, hL] at h
       have hb : b = x₀ := h1 b x₀ (funext fun k ↦ by
@@ -1992,7 +1992,7 @@ private theorem isEmbedding_wedgeEmbed [CompactSpace X] [CompactSpace Y]
       have ha : a = y₀ := h2 a y₀ (funext fun k ↦ by
         cases k with
         | inl _ => rfl
-        | inr γ => simpa [fX, fY] using congrFun h (Sum.inr γ))
+        | inr γ => simpa only [sub_self, fY, fX] using congrFun h (Sum.inr γ))
       rw [ha, hb, WedgeAt.inl_base, WedgeAt.inr_base]
     · rw [hR, hR] at h; rw [h2 a b h]
   exact (hE_cont.isClosedEmbedding hE_inj).isEmbedding
@@ -2404,16 +2404,16 @@ theorem wedge_hereditarilyParacompact_iff :
     have : ParacompactSpace (WedgeAt.inl (x₀ := x₀) (y₀ := y₀) ⁻¹' S) := hpX.out _
     have : ParacompactSpace (WedgeAt.inr (x₀ := x₀) (y₀ := y₀) ⁻¹' S) := hpY.out _
     by_cases hglue : WedgeAt.glue ∈ S
-    · have hclX : IsClosed ({⟨x₀, by simpa using hglue⟩} :
+    · have hclX : IsClosed ({⟨x₀, by simpa only [mem_preimage, WedgeAt.inl_base] using hglue⟩} :
           Set (WedgeAt.inl (x₀ := x₀) (y₀ := y₀) ⁻¹' S)) := by
-        have hEq : ({⟨x₀, by simpa using hglue⟩} :
+        have hEq : ({⟨x₀, by simpa only [mem_preimage, WedgeAt.inl_base] using hglue⟩} :
             Set (WedgeAt.inl (x₀ := x₀) (y₀ := y₀) ⁻¹' S)) = Subtype.val ⁻¹' {x₀} := by
           ext ⟨x, _⟩; simp only [mem_singleton_iff, Subtype.ext_iff, mem_preimage]
         rw [hEq]
         exact hx₀.preimage continuous_subtypeVal
-      have hclY : IsClosed ({⟨y₀, by simpa using hglue⟩} :
+      have hclY : IsClosed ({⟨y₀, by simpa only [mem_preimage, WedgeAt.inr_base] using hglue⟩} :
           Set (WedgeAt.inr (x₀ := x₀) (y₀ := y₀) ⁻¹' S)) := by
-        have hEq : ({⟨y₀, by simpa using hglue⟩} :
+        have hEq : ({⟨y₀, by simpa only [mem_preimage, WedgeAt.inr_base] using hglue⟩} :
             Set (WedgeAt.inr (x₀ := x₀) (y₀ := y₀) ⁻¹' S)) = Subtype.val ⁻¹' {y₀} := by
           ext ⟨y, _⟩; simp only [mem_singleton_iff, Subtype.ext_iff, mem_preimage]
         rw [hEq]

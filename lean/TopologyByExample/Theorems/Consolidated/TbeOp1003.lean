@@ -237,7 +237,7 @@ theorem exists_seq {h : ℕ → ℕ} {Z : Set (ℝ × ℝ)} (H : HasSmallCovers2
   refine ⟨fun n i => (F n).toList.getD i 0, fun z hz => ?_⟩
   filter_upwards [hcov z hz] with n ⟨w, hw, h₁, h₂⟩
   obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.1 (Finset.mem_toList.2 hw)
-  refine ⟨i, lt_of_lt_of_le (by simpa using hi) (hF n), ?_⟩
+  refine ⟨i, lt_of_lt_of_le (by simpa only [Finset.length_toList] using hi) (hF n), ?_⟩
   rw [List.getD_eq_getElem _ _ hi]
   exact ⟨h₁, h₂⟩
 
@@ -590,7 +590,7 @@ theorem sum_range_unpair_le (g : ℕ × ℕ → ℝ) {S : ℝ}
     (h : ∀ t : Finset (ℕ × ℕ), ∑ x ∈ t, g x ≤ S) (k : ℕ) :
     ∑ j ∈ range k, g (Nat.unpair j) ≤ S := by
   rw [← Finset.sum_image (g := Nat.unpair) (fun x _ y _ hxy => by
-    simpa [Nat.pair_unpair] using congrArg (fun p : ℕ × ℕ => Nat.pair p.1 p.2) hxy)]
+    simpa only [Nat.pair_unpair] using congrArg (fun p : ℕ × ℕ => Nat.pair p.1 p.2) hxy)]
   exact h _
 
 /-- A nonnegative double sequence whose rows have partial sums bounded by a summable sequence
@@ -940,10 +940,10 @@ theorem card_filter_forall_mod_mem (p : ℕ → ℕ) (A : ℕ → Finset ℕ) (n
       (fun q hq q' hq' h => hcop q (by omega) q' (by omega) h) (fun q hq => hA q (by omega))
     set P := ∏ q ∈ range n, p q with hP
     have hm : 0 < p n := hp n (by omega)
-    have hPpos : 0 < P := prod_pos fun q hq => hp q (by simp at hq; omega)
+    have hPpos : 0 < P := prod_pos fun q hq => hp q (by simp only [mem_range] at hq; omega)
     have co : Nat.Coprime P (p n) :=
-      Nat.Coprime.prod_left fun q hq => hcop q (by simp at hq; omega) n (by omega)
-        (by simp at hq; omega)
+      Nat.Coprime.prod_left fun q hq => hcop q (by simp only [mem_range] at hq; omega) n (by omega)
+        (by simp only [mem_range] at hq; omega)
     have hdvd : ∀ q < n, p q ∣ P := fun q hq => dvd_prod_of_mem _ (mem_range.2 hq)
     rw [prod_range_succ, prod_range_succ, ← hP, ← ih', ← card_product]
     refine card_bij' (fun b _ => (b % P, b % p n))

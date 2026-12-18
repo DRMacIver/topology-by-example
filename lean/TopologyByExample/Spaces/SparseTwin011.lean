@@ -558,7 +558,7 @@ theorem Row.formula_mkOfLevel_eval {κ : Cardinal.{0}} (α : Level κ)
   · rintro ⟨cl, hcl, h⟩
     refine ⟨_, ⟨cl, hcl, rfl⟩, fun l' hl' => ?_⟩
     obtain ⟨⟨⟨⟨α', r'⟩, j, b⟩, hl⟩, _, rfl⟩ := Finset.mem_image.mp hl'
-    simpa [prevToRow] using h (⟨α', r'⟩, j, b) hl
+    simpa only [Function.comp_apply, prevToRow, ne_eq] using h (⟨α', r'⟩, j, b) hl
 
 theorem Row.support_mkOfLevel_subset {κ : Cardinal.{0}} (α : Level κ)
     (ψ : ValIdx κ → Formula (Row κ) (ValIdx κ))
@@ -844,7 +844,7 @@ def restrictFromFull {κ : Cardinal.{0}} {A : Set (Row κ)} (hA : IsClosedSet A)
     refine (Formula.eval_congr (r.val.formula i) ?_).mp hsat
     intro s hs
     have hsA : s ∈ A := hA r.val r.property (mem_iUnion.mpr ⟨i, hs⟩)
-    simp [extendBlank_of_mem _ hsA]⟩
+    simp only [extendBlank_of_mem _ hsA]⟩
 
 /-- Restrict a point of `XSub κ B` to `XSub κ A` for nested closed sets `A ⊆ B`. -/
 def restrictSub {κ : Cardinal.{0}} {A B : Set (Row κ)} (hA : IsClosedSet A) (hAB : A ⊆ B)
@@ -854,7 +854,7 @@ def restrictSub {κ : Cardinal.{0}} {A B : Set (Row κ)} (hA : IsClosedSet A) (h
     refine (Formula.eval_congr (r.val.formula i) ?_).mp hsat
     intro s hs
     have hsA : s ∈ A := hA r.val r.property (mem_iUnion.mpr ⟨i, hs⟩)
-    simp [extendBlank_of_mem _ hsA, extendBlank_of_mem _ (hAB hsA)]⟩
+    simp only [extendBlank_of_mem _ (hAB hsA), extendBlank_of_mem _ hsA]⟩
 
 theorem continuous_restrictSub {κ : Cardinal.{0}} {A B : Set (Row κ)} (hA : IsClosedSet A)
     (hAB : A ⊆ B) : Continuous (restrictSub hA hAB) := by

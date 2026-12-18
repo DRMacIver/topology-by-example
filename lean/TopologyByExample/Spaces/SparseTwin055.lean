@@ -125,8 +125,8 @@ private theorem cover_grade {x y : X} (h : Cover x y) : x.n < y.n := by
   rcases h.1 with ⟨hn, hr⟩ | ⟨hn, _⟩
   · have hlt : x.r < y.r := lt_of_le_of_ne hr fun he => h.2.1 (extX hn he)
     let z : X := ⟨x.n, (x.r + y.r)/2⟩
-    have hxz : x ≤ z := Or.inl ⟨rfl, by dsimp [z]; linarith⟩
-    have hzy : z ≤ y := Or.inl ⟨hn, by dsimp [z]; linarith⟩
+    have hxz : x ≤ z := Or.inl ⟨rfl, by dsimp only [z]; linarith⟩
+    have hzy : z ≤ y := Or.inl ⟨hn, by dsimp only [z]; linarith⟩
     rcases h.2.2 z hxz hzy with he | he <;>
       have := congrArg X.r he <;> dsimp [z] at this <;> linarith
   · exact hn
@@ -139,8 +139,8 @@ private theorem map_cover (f : X ≃ₜ X) {x y : X} (h : Cover x y) : Cover (f 
   have h₂ : f.symm z ≤ y := by simpa only [
       Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hzy
   rcases h.2.2 _ h₁ h₂ with h | h
-  · exact Or.inl (by simpa using congrArg f h)
-  · exact Or.inr (by simpa using congrArg f h)
+  · exact Or.inl (by simpa only [Homeomorph.apply_symm_apply] using congrArg f h)
+  · exact Or.inr (by simpa only [Homeomorph.apply_symm_apply] using congrArg f h)
 
 /-- Comparable points on different levels bound a cover, a homeomorphism invariant. -/
 private theorem diff_grade (f : X ≃ₜ X) {x y : X} (h : x ≤ y) (hn : x.n < y.n) :
@@ -172,7 +172,7 @@ private theorem level_mono (f : X ≃ₜ X) : StrictMono (level f) := by
   intro m n h
   let a : X := ⟨m, 0⟩
   let b : X := ⟨n, cost (n - m)⟩
-  have hab : a ≤ b := Or.inr ⟨h, by simp [a, b]⟩
+  have hab : a ≤ b := Or.inr ⟨h, by simp only [zero_add, Std.le_refl, b, a]⟩
   simpa only [map_grade f] using diff_grade f hab h
 
 private def levels (f : X ≃ₜ X) : ℤ ≃o ℤ where
@@ -237,7 +237,7 @@ private theorem rows_eq (f : X ≃ₜ X) (hf : f base = base) (n : ℤ) : row f 
   | succ n _ ih => rw [add, ih]
   | pred n _ ih =>
     have h := add (n - 1)
-    simp at h
+    simp only [sub_add_cancel] at h
     exact h.symm.trans ih
 
 private theorem row_cont (f : X ≃ₜ X) (hf : f base = base) : Continuous (row f 0) := by
@@ -309,8 +309,8 @@ private def shiftF (n : ℤ) (r : ℝ) (x : X) : X := ⟨x.n + n, x.r + r⟩
 private theorem shift_mono (n : ℤ) (r : ℝ) : Monotone (shiftF n r) := by
   intro x y h
   rcases h with ⟨hn, hr⟩ | ⟨hn, hr⟩
-  · exact Or.inl ⟨by simp [shiftF, hn], by dsimp [shiftF]; linarith⟩
-  · refine Or.inr ⟨by dsimp [shiftF]; omega, ?_⟩
+  · exact Or.inl ⟨by simp only [shiftF, hn], by dsimp only [shiftF]; linarith⟩
+  · refine Or.inr ⟨by dsimp only [shiftF]; omega, ?_⟩
     dsimp only [shiftF]
     rw [show y.n + n - (x.n + n) = y.n - x.n by omega]
     linarith
@@ -374,8 +374,8 @@ public theorem hyperconnected : PreirreducibleSpace X where
     rintro U V hu hv ⟨x, -, hx⟩ ⟨y, -, hy⟩
     let n := max x.n y.n + 1
     let z : X := ⟨n, max (x.r + cost (n - x.n)) (y.r + cost (n - y.n))⟩
-    have hxz : x ≤ z := Or.inr ⟨by dsimp [z, n]; omega, le_max_left _ _⟩
-    have hyz : y ≤ z := Or.inr ⟨by dsimp [z, n]; omega, le_max_right _ _⟩
+    have hxz : x ≤ z := Or.inr ⟨by dsimp only [z, n]; omega, le_max_left _ _⟩
+    have hyz : y ≤ z := Or.inr ⟨by dsimp only [z, n]; omega, le_max_right _ _⟩
     exact ⟨z, trivial, Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hu hxz hx,
       Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hv hyz hy⟩
 
@@ -387,9 +387,9 @@ public theorem ultraconnected : UltraconnectedSpace X := by
   let z : X := ⟨n, min (x.r - cost (x.n - n)) (y.r - cost (y.n - n))⟩
   refine ⟨z, Topology.IsUpperSet.specializes_iff_le.mpr (Or.inr ⟨?_, ?_⟩),
     Topology.IsUpperSet.specializes_iff_le.mpr (Or.inr ⟨?_, ?_⟩)⟩
-  · dsimp [z, n]; omega
+  · dsimp only [z, n]; omega
   · exact le_sub_iff_add_le.mp (min_le_left _ _)
-  · dsimp [z, n]; omega
+  · dsimp only [z, n]; omega
   exact le_sub_iff_add_le.mp (min_le_right _ _)
 
 /-- The unique homeomorphisms sending the origin to prescribed points are translations,
@@ -483,8 +483,8 @@ private theorem rigid {p q : C → C} (hp : Injective p) (hq : Bijective q)
     have hh := step 0 3 (Or.inl rfl)
     rw [h₀] at hh
     rcases hh with hh | hh
-    · exact ⟨1, Or.inl rfl, by simpa using hh⟩
-    · exact ⟨-1, Or.inr rfl, by simpa using hh⟩
+    · exact ⟨1, Or.inl rfl, by simpa only [Fin.isValue, one_mul, zero_add] using hh⟩
+    · exact ⟨-1, Or.inr rfl, by simpa only [Fin.isValue, neg_mul, one_mul, zero_sub] using hh⟩
   have h0 : p 0 = ε * 0 := by simpa only [Fin.isValue, mul_zero] using h₀
   have h6 := next 0 3 6 rfl rfl ε hε h0 hp3
   have h1 := next 3 6 1 rfl rfl ε hε hp3 h6
@@ -558,7 +558,7 @@ private theorem cover_iff (x y : X) : Cover x y ↔ y.n = x.n + 1 ∧ E x.i y.i 
       have hzy : z ≤ y := by
         by_cases hn : y.n = z.n + 1
         · exact Or.inr (Or.inl ⟨hn, hk'⟩)
-        · exact Or.inr (Or.inr (by dsimp [z] at *; omega))
+        · exact Or.inr (Or.inr (by dsimp only [z] at *; omega))
       rcases hnear z hxz hzy with h | h <;> have := congrArg X.n h <;> dsimp [z] at this <;> omega
   · rintro ⟨hn, he⟩
     refine ⟨Or.inr (Or.inl ⟨hn, he⟩), fun h => by have := congrArg X.n h; omega, ?_⟩
@@ -577,8 +577,8 @@ private theorem map_cover (f : X ≃ₜ X) {x y : X} (h : Cover x y) : Cover (f 
   have h₂ : f.symm z ≤ y := by simpa only [
       Homeomorph.symm_apply_apply] using mono_of_homeo f.symm hzy
   rcases h.2.2 _ h₁ h₂ with h | h
-  · exact Or.inl (by simpa using congrArg f h)
-  · exact Or.inr (by simpa using congrArg f h)
+  · exact Or.inl (by simpa only [Homeomorph.apply_symm_apply] using congrArg f h)
+  · exact Or.inr (by simpa only [Homeomorph.apply_symm_apply] using congrArg f h)
 
 /-- Images of points on one level share a level, because they share an upper cover. -/
 private theorem level (f : X ≃ₜ X) (n : ℤ) (i : C) : (f ⟨n, i⟩).n = (f ⟨n, 0⟩).n := by
@@ -652,14 +652,14 @@ private theorem shift_mono (d : ℤ) : Monotone (shiftF d) := by
   intro a b h
   rcases h with rfl | ⟨h, h'⟩ | h
   · exact le_rfl
-  · exact Or.inr (Or.inl ⟨by dsimp [shiftF]; omega, h'⟩)
-  · exact Or.inr (Or.inr (by dsimp [shiftF]; omega))
+  · exact Or.inr (Or.inl ⟨by dsimp only [shiftF]; omega, h'⟩)
+  · exact Or.inr (Or.inr (by dsimp only [shiftF]; omega))
 
 private def shift (d : ℤ) : X ≃ₜ X where
   toFun := shiftF d
   invFun := shiftF (-d)
-  left_inv x := extX (by simp [shiftF]) rfl
-  right_inv x := extX (by simp [shiftF]) rfl
+  left_inv x := extX (by simp only [shiftF, add_neg_cancel_right]) rfl
+  right_inv x := extX (by simp only [shiftF, neg_add_cancel_right]) rfl
   continuous_toFun := cont_of_mono (shift_mono _)
   continuous_invFun := cont_of_mono (shift_mono _)
 
@@ -732,8 +732,8 @@ public theorem hyperconnected : PreirreducibleSpace X where
     let z : X := ⟨max x.n y.n + 2, 0⟩
     refine ⟨z, trivial, Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hu ?_ hx,
       Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hv ?_ hy⟩
-    · exact Or.inr (Or.inr (by dsimp [z]; omega))
-    exact Or.inr (Or.inr (by dsimp [z]; omega))
+    · exact Or.inr (Or.inr (by dsimp only [Fin.isValue, z]; omega))
+    exact Or.inr (Or.inr (by dsimp only [Fin.isValue, z]; omega))
 
 /-- Any two points have a common lower bound two levels below the lower one. -/
 public theorem ultraconnected : UltraconnectedSpace X := by

@@ -951,7 +951,7 @@ private theorem low_boundary [PathConnectedSpace X] (hv : Subsingleton (Singular
     · exact Subsingleton.elim _ _
   obtain ⟨b, hb⟩ := rep_hc n (part n x) (bd_part_of_bd_eq_zero x hx n)
     (part_part_same n x)
-  exact ⟨b, by simpa [h] using hb⟩
+  exact ⟨b, by simpa only [h, map_zero, sub_zero] using hb⟩
 
 private theorem reduced_product [PathConnectedSpace X]
     (hv : Subsingleton (SingularHomology ℚ X 1)) (F : Cross ℚ X)
@@ -1007,7 +1007,7 @@ theorem axes [PathConnectedSpace X] (hv : Subsingleton (SingularHomology ℚ X 1
     change hc 2 (push μ w) = _
     rw [hpush, hc_push _ _ _ (by rw [bd_push, hw, map_zero]), hc_push _ i _ hu,
       show hc 2 (push ContinuousMap.snd w) = hc 2 u by
-        simpa [w, g] using hc_projectedRight F 2 (pt o) u (bd_pt _) hu]
+        simpa only [aug_pt, one_smul, w, g] using hc_projectedRight F 2 (pt o) u (bd_pt _) hu]
   have right (u : Total ℚ X) (hu : bd u = 0) :
       a (F.app g g u (pt o)) = hc 2 (push i u) := by
     let w := F.app g g u (pt o)
@@ -1021,7 +1021,7 @@ theorem axes [PathConnectedSpace X] (hv : Subsingleton (SingularHomology ℚ X 1
     change hc 2 (push μ w) = _
     rw [hpush, hc_push _ _ _ (by rw [bd_push, hw, map_zero]), hc_push _ i _ hu,
       show hc 2 (push ContinuousMap.fst w) = hc 2 u by
-        simpa [w, g] using hc_projectedLeft F 2 u (pt o) hu (bd_pt _)]
+        simpa only [aug_pt, one_smul, w, g] using hc_projectedLeft F 2 u (pt o) hu (bd_pt _)]
   let X' := x - aug x • pt o
   let Y' := y - aug y • pt o
   have hx' : bd X' = 0 := by simp only [map_sub, hx, map_smul, bd_pt, smul_zero, sub_self, X']
@@ -1284,7 +1284,7 @@ theorem trace_square (h₁ : Subsingleton (SingularHomology ℚ X 1))
   rw [hpair, one_pow, mul_one] at hw₂
   have hf := sq (f.comp μ) (f.comp i) (fun x ↦ congrArg f (hl x)) (fun x ↦ congrArg f (hr x))
   rw [← push_push, ← push_push,
-    eval_push h₄ f b hb _ (by simp [hw]) (by rw [part_push, hw₄]),
+    eval_push h₄ f b hb _ (by simp only [bd_push, hw, map_zero]) (by rw [part_push, hw₄]),
     eval_push h₂ f a ha _ (by simp [hz]) (by rw [part_push, hz₂]), hw₂, hpair] at hf
   linarith
 

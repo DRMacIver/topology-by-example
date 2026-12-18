@@ -1047,7 +1047,7 @@ theorem not_hasNontrivialConvergentSequence [T1Space X]
         exact ⟨p₀, by rw [stalkEmb_base, ← hx]⟩
       | inr r =>
         rcases r with ⟨sr, yr⟩
-        have hrs : sr = s := Subtype.ext (by simp [s, hz, proj_inr])
+        have hrs : sr = s := Subtype.ext (by simp only [hz, ne_eq, proj_inr, s])
         subst hrs
         exact ⟨yr.val, stalkEmb_of_ne s yr.property⟩
     obtain ⟨y₀, hy₀⟩ := hzmem
@@ -1273,7 +1273,7 @@ private theorem exists_stalk_sep [CompletelyNormalSpace Y] [T1Space Y]
         by rw [hBemp_of hnoB], by simp [hnoA.1], by simp [hnoB.1], fun _ ↦ rfl, fun _ ↦ rfl⟩
     · let VB : Set Y := if s.val ∈ B₀ then Set.univ else ({p₀}ᶜ : Set Y)
       refine ⟨∅, VB, isOpen_empty, ?_, empty_disjoint _, by rw [hAemp_of hnoA], ?_,
-        by simp [hnoA.1], ?_, fun h ↦ (hnoB h).elim, fun _ ↦ rfl⟩
+        by simp only [mem_empty_iff_false, hnoA.1], ?_, fun h ↦ (hnoB h).elim, fun _ ↦ rfl⟩
       · dsimp only [VB]; split_ifs
         · exact isOpen_univ
         · exact isClosed_singleton.isOpen_compl
@@ -1289,7 +1289,7 @@ private theorem exists_stalk_sep [CompletelyNormalSpace Y] [T1Space Y]
   · by_cases hnoB : s.val ∉ B₀ ∧ s.val ∉ B₁
     · let VA : Set Y := if s.val ∈ A₀ then Set.univ else ({p₀}ᶜ : Set Y)
       refine ⟨VA, ∅, ?_, isOpen_empty, disjoint_empty _, ?_, by rw [hBemp_of hnoB],
-        ?_, by simp [hnoB.1], fun _ ↦ rfl, fun h ↦ (hnoA h).elim⟩
+        ?_, by simp only [mem_empty_iff_false, hnoB.1], fun _ ↦ rfl, fun h ↦ (hnoA h).elim⟩
       · dsimp only [VA]; split_ifs
         · exact isOpen_univ
         · exact isClosed_singleton.isOpen_compl
@@ -2292,10 +2292,10 @@ private def base [Nonempty Y] : GoodRep Y where
     · exact Or.inl compl_top
   inf_mem := by
     rintro a b (rfl | rfl) (rfl | rfl)
-    · exact Or.inl (by simp)
-    · exact Or.inl (by simp)
-    · exact Or.inl (by simp)
-    · exact Or.inr (by simp)
+    · exact Or.inl (by simp only [Std.le_refl, inf_of_le_left])
+    · exact Or.inl (by simp only [le_top, inf_of_le_left])
+    · exact Or.inl (by simp only [le_top, inf_of_le_right])
+    · exact Or.inr (by simp only [Std.le_refl, inf_of_le_left, mem_singleton_iff])
   rep a := by
     classical
     exact if a = ⊤ then Set.univ else ∅
@@ -2397,10 +2397,10 @@ private def unionBelow [Nonempty Y] {α : StageOrd} (F : ∀ β, β < α → Goo
         rcases hpair ha hb with ⟨β, hβa, hβb⟩ | ⟨ha0, hb0⟩
         · exact Or.inr (mem_iUnion.2 ⟨β, (F β.val β.property).inf_mem hβa hβb⟩)
         · rcases ha0 with rfl | rfl <;> rcases hb0 with rfl | rfl
-          · exact Or.inl (Or.inl (by simp))
-          · exact Or.inl (Or.inl (by simp))
-          · exact Or.inl (Or.inl (by simp))
-          · exact Or.inl (Or.inr (by simp))
+          · exact Or.inl (Or.inl (by simp only [Std.le_refl, inf_of_le_left]))
+          · exact Or.inl (Or.inl (by simp only [le_top, inf_of_le_left]))
+          · exact Or.inl (Or.inl (by simp only [le_top, inf_of_le_right]))
+          · exact Or.inl (Or.inr (by simp only [Std.le_refl, inf_of_le_left, mem_singleton_iff]))
       rep := repU
       rep_bot := by
         by_cases h : ∃ β : Iio α, (⊥ : Clopens Y) ∈ (F β.val β.property).subalg
@@ -2474,7 +2474,7 @@ private def unionBelow [Nonempty Y] {α : StageOrd} (F : ∀ β, β < α → Goo
           · exact (hane rfl).elim
           · dsimp only [repU]
             rw [dite_eq_right_of_eq_false (eq_false h)]
-            simp [infinite_univ] }
+            simp only [↓reduceIte, infinite_univ] }
 
 private theorem extends_unionBelow [Nonempty Y] {α : StageOrd} (F : ∀ β, β < α → GoodRep Y)
     (hmono : ∀ (γ β : StageOrd) (hγ : γ < α) (hβ : β < α), γ ≤ β → (F γ hγ).Extends (F β hβ))
@@ -2520,7 +2520,7 @@ private theorem exists_sep_for_clopen (G : GoodRep Y) (c : Clopens Y) (hcnot : c
   have : Countable SG := (G.countable.mono (s₁ := SG) fun _ h ↦ h.1).to_subtype
   have : Nonempty SU := ⟨⟨⊥, G.bot_mem, bot_le⟩⟩
   have : Nonempty SV := ⟨⟨⊥, G.bot_mem, bot_le⟩⟩
-  have : Nonempty SE := ⟨⟨⊤, G.top_mem, by simpa using hcbot⟩⟩
+  have : Nonempty SE := ⟨⟨⊤, G.top_mem, by simpa only [le_top, inf_of_le_right, ne_eq] using hcbot⟩⟩
   have : Nonempty SG := ⟨⟨⊤, G.top_mem, by simp [compl_eq_bot, hctop]⟩⟩
   obtain ⟨eU, heU⟩ := exists_surjective_nat SU
   obtain ⟨eV, heV⟩ := exists_surjective_nat SV
@@ -3013,10 +3013,10 @@ theorem exists_splittingRep {Y : Type} [TopologicalSpace Y] [CompactSpace Y] [T2
       let h1 := GoodRep.exists_extendOne G₀ (enumClop α) ∅ ∅ (by simp) (by simp) (by simp)
         (fun a ha hne ↦ by
           have hane : a ≠ ⊥ := fun h ↦ hne (by rw [h, bot_inf_eq])
-          simpa using G₀.faithful ha hane)
+          simpa only [sdiff_empty] using G₀.faithful ha hane)
         (fun b hb hne ↦ by
           have hbne : b ≠ ⊥ := fun h ↦ hne (by rw [h, bot_inf_eq])
-          simpa using G₀.faithful hb hbne)
+          simpa only [sdiff_empty] using G₀.faithful hb hbne)
       let G₁ : GoodRep Y := Classical.choose h1
       let h2 := GoodRep.exists_extendSplit hNoG G₁ (enumNat α)
       Classical.choose h2
@@ -3043,10 +3043,10 @@ theorem exists_splittingRep {Y : Type} [TopologicalSpace Y] [CompactSpace Y] [T2
       let h1 := GoodRep.exists_extendOne G₀ (enumClop α) ∅ ∅ (by simp) (by simp) (by simp)
         (fun a ha hne ↦ by
           have hane : a ≠ ⊥ := fun h ↦ hne (by rw [h, bot_inf_eq])
-          simpa using G₀.faithful ha hane)
+          simpa only [sdiff_empty] using G₀.faithful ha hane)
         (fun b hb hne ↦ by
           have hbne : b ≠ ⊥ := fun h ↦ hne (by rw [h, bot_inf_eq])
-          simpa using G₀.faithful hb hbne)
+          simpa only [sdiff_empty] using G₀.faithful hb hbne)
       let G₁ : GoodRep Y := Classical.choose h1
       have hG₁ : G₀.Extends G₁ ∧ enumClop α ∈ G₁.subalg :=
         ⟨(Classical.choose_spec h1).1, (Classical.choose_spec h1).2.1⟩
@@ -5311,7 +5311,7 @@ theorem not_containsBetaNat_pointedCone {h : Diamond} {Y : Type} [TopologicalSpa
           cases h2 : p.1 with
           | none => exact Or.inr rfl
           | some q =>
-            have hqμ : q.ord ≤ μ := (hμ ⟨q, ⟨n, by simp [coord, h1, h2]; rfl⟩, rfl⟩).le
+            have hqμ : q.ord ≤ μ := (hμ ⟨q, ⟨n, by simp only [ne_eq, h1, h2, coord]; rfl⟩, rfl⟩).le
             exact Or.inl ⟨q, hqμ, rfl⟩
         exact ⟨some (⟨p.1, hpM⟩, p.2), rfl⟩
     have hpre : (Set.univ : Set (Ultrafilter ℕ)) ⊆ e ⁻¹' range incl := by
@@ -5393,7 +5393,7 @@ theorem not_containsBetaNat_ad_pointedCone {h : Diamond} {Y : Type} [Topological
           cases h2 : AlexandroffDuplicate.fst p.1 with
           | none => exact Or.inr rfl
           | some q =>
-            have hqμ : q.ord ≤ μ := (hμ ⟨q, ⟨n, by simp [coord, h1, h2]; rfl⟩, rfl⟩).le
+            have hqμ : q.ord ≤ μ := (hμ ⟨q, ⟨n, by simp only [ne_eq, h1, h2, coord]; rfl⟩, rfl⟩).le
             exact Or.inl ⟨q, hqμ, rfl⟩
         exact ⟨some ((⟨p.1.1, hpM⟩, p.1.2), p.2), rfl⟩
     have hpre : (Set.univ : Set (Ultrafilter ℕ)) ⊆ e ⁻¹' range incl := by

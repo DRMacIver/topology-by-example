@@ -301,7 +301,7 @@ private theorem rnd_level_inj_iff {T : ZFSet.{u}} (hTM : T ∈ M) (k n : ℕ) :
     (fun y => ?_)
   · rw [mem_rndLevel (zfNat_mem_omega n)]; constructor
     · intro hx; obtain ⟨v, rfl⟩ := exists_rndOfFinBool hx
-      exact ⟨eL.symm v, by simp⟩
+      exact ⟨eL.symm v, by simp only [Equiv.apply_symm_apply]⟩
     · rintro ⟨i, rfl⟩; exact rndOfFinBool_isFunc _
   · constructor
     · intro hy
@@ -312,7 +312,7 @@ private theorem rnd_level_inj_iff {T : ZFSet.{u}} (hTM : T ∈ M) (k n : ℕ) :
       obtain ⟨v, rfl⟩ := exists_rndOfFinBool ((mem_rndLevel (zfNat_mem_omega n)).mp hsL)
       let p : Fin (k + 1) × { v : Fin n → Bool // v ∈ S } :=
         (⟨j, zfNat_mem_iff.mp hjW⟩, ⟨v, mem_rndLevelSet.mpr hsT⟩)
-      exact ⟨eS.symm p, by simp [p]⟩
+      exact ⟨eS.symm p, by simp only [Equiv.apply_symm_apply, p]⟩
     · rintro ⟨j, rfl⟩
       exact ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_iff.mpr (eS j).1.isLt,
         ZFSet.mem_inter.mpr ⟨mem_rndLevelSet.mp (eS j).2.property, rndOfFinBool_mem_rndLevel _⟩⟩
@@ -709,7 +709,7 @@ private theorem rndPullbackTree_isPrunedTree {κ e₁ e₂ T₁ : ZFSet.{u}}
       ext x; simp only [mem_dom, ZFSet.notMem_empty, exists_false, false_iff]
       exact ZFSet.notMem_empty x
     obtain ⟨s, hsT₁, hDomS, _⟩ := rnd_pruned_extend hT₁ nv hT₁.2.1 hDom0
-    exact ⟨s, hsT₁, by simpa using hDomS, fun j hj => by
+    exact ⟨s, hsT₁, by simpa only [zero_add] using hDomS, fun j hj => by
       obtain ⟨y, hy⟩ := mem_dom.mp hj
       exact (ZFSet.notMem_empty _ hy).elim⟩
   · obtain ⟨htB, htSpec⟩ := ZFSet.mem_sep.mp ht
@@ -2692,7 +2692,7 @@ private theorem rndExtDiffSet_density {A : ZFSet.{u}} (hA : rndIsTree A) {L L' :
     by_cases hk : k.val < L
     · exact congrFun (Prod.mk.inj hEq).1 ⟨k.val, hk⟩
     · have hEqIdx : (⟨L + (k.val - L), by have := k.isLt; omega⟩ : Fin L') = k :=
-        Fin.ext (by dsimp; omega)
+        Fin.ext (by dsimp only; omega)
       have := congrFun (Prod.mk.inj hEq).2 ⟨k.val - L, by have := k.isLt; omega⟩
       simpa only [split, hEqIdx] using this
   have hImgEq : Ext.image split =
@@ -2715,7 +2715,7 @@ private theorem rndExtDiffSet_density {A : ZFSet.{u}} (hA : rndIsTree A) {L L' :
         · simp only [split, v, i.isLt, ↓reduceDIte]
         · have hge : ¬ (L + i.val < L) := by omega
           simp only [split, v, hge, ↓reduceDIte]
-          congr 1; exact Fin.ext (by dsimp; omega)
+          congr 1; exact Fin.ext (by dsimp only; omega)
       refine ⟨v, ?_, hvSplit⟩
       open Classical in
       refine Finset.mem_filter.mpr ⟨Finset.mem_univ v, ?_⟩
@@ -2799,7 +2799,7 @@ private theorem rnd_mul_level_inj_iff {L' : ℕ} {D : ZFSet.{u}} {DS : Finset (F
     (fun i₁ i₂ hEq => eL'.injective (rndOfFinBool_injective hEq))
     (fun y => ⟨fun hy => by
       obtain ⟨v, rfl⟩ := exists_rndOfFinBool ((mem_rndLevel (zfNat_mem_omega L')).mp hy)
-      exact ⟨eL'.symm v, by simp⟩,
+      exact ⟨eL'.symm v, by simp only [Equiv.apply_symm_apply]⟩,
       fun ⟨idx, hEq⟩ => hEq ▸ rndOfFinBool_mem_rndLevel _⟩)
 
 /-- `PureDelta0` predicate for `HasInjectionIn M ((c × L_j) × D) L_{L'}` where `D ⊆ L_{L'}` is
@@ -5370,12 +5370,12 @@ private theorem rnd_exists_disagree_tree_pos {S : ZFSet.{u}} {m : ℕ} (hmPos : 
       · exact (hrNe (hvi.trans hvj.symm)).elim
       · refine Finset.mem_union_right _ (mem_rndLevelSet.mpr (ZFSet.mem_sep.mpr
           ⟨mem_rndLevelSet.mp hv, ?_, ?_⟩))
-        · simpa using hNotPair ⟨i r, hiLt r⟩ true (by rw [hvi]; decide)
+        · simpa only [↓reduceIte] using hNotPair ⟨i r, hiLt r⟩ true (by rw [hvi]; decide)
         · simpa using hNotPair ⟨j r, hjLt r⟩ false (by rw [hvj]; decide)
       · refine Finset.mem_union_left _ (mem_rndLevelSet.mpr (ZFSet.mem_sep.mpr
           ⟨mem_rndLevelSet.mp hv, ?_, ?_⟩))
         · simpa using hNotPair ⟨i r, hiLt r⟩ false (by rw [hvi]; decide)
-        · simpa using hNotPair ⟨j r, hjLt r⟩ true (by rw [hvj]; decide)
+        · simpa only [↓reduceIte] using hNotPair ⟨j r, hjLt r⟩ true (by rw [hvj]; decide)
       · exact (hrNe (hvi.trans hvj.symm)).elim
   have hCard : (rndLevelSet S N).card ≤ EqFin.card +
       ∑ r : Fin m, ((rndLevelSet (D10 r) N).card + (rndLevelSet (D01 r) N).card) := by

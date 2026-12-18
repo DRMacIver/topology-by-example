@@ -1102,7 +1102,7 @@ theorem good_of_validT {c : Code} {l : List ℕ} (h : validT c l = true) :
     Good c l ∧ ∀ x ∈ l, x < c.n := by
   have := good_of_validFrom c l (fun a ↦ Nat.blt a c.n) (fun b hb ↦ by simpa using hb)
     (fun b b' hb hb' _ ↦ by simp only [Nat.blt_eq] at hb ⊢; omega) h
-  exact ⟨this.1, fun x hx ↦ by simpa using this.2 x hx⟩
+  exact ⟨this.1, fun x hx ↦ by simpa only [Nat.blt_eq] using this.2 x hx⟩
 
 theorem Good.nodup {c : Code} {l : List ℕ} (h : Good c l) : l.Nodup :=
   h.imp fun h ↦ h.1.ne'
@@ -1117,7 +1117,7 @@ theorem mem_tuplesAux (c : Code) (rs : List ℕ) (i : ℕ) (acc : List (List ℕ
     (hacc : ∀ l, Good c l → (∀ x ∈ l, x < i) → l ∈ acc) (l : List ℕ) (hl : Good c l)
     (hlt : ∀ x ∈ l, x < i + rs.length) : l ∈ tuplesAux rs i acc := by
   induction rs generalizing i acc with
-  | nil => exact hacc l hl (by simpa using hlt)
+  | nil => exact hacc l hl (by simpa only [List.length_nil, add_zero] using hlt)
   | cons r rs ih =>
     have hi : i < c.rows.length := by
       by_contra h
@@ -1142,14 +1142,14 @@ theorem mem_tuplesAux (c : Code) (rs : List ℕ) (i : ℕ) (acc : List (List ℕ
         rcases List.mem_cons.mp hx with rfl | hx
         · exact hai
         · exact (hta x hx).trans hai
-      · have hai : a = i := by have := hlt a (by simp); omega
+      · have hai : a = i := by have := hlt a (by simp only [List.mem_cons, true_or]); omega
         subst hai
         refine Or.inr ⟨t, ⟨hacc t ht fun x hx ↦ hta x hx, ?_⟩, rfl⟩
         cases t with
         | nil => rfl
         | cons b t' =>
           simp only [extendable, bit_eq_testBit, hr]
-          exact ((List.pairwise_cons.mp hl).1 b (by simp)).2
+          exact ((List.pairwise_cons.mp hl).1 b (by simp only [List.mem_cons, true_or])).2
 
 private theorem collectChains_append (bs : List ChainBlock) (xs : List (List ℕ)) :
     collectChains (fun _ ↦ true) bs xs = collectChains (fun _ ↦ true) bs [] ++ xs := by
@@ -1198,7 +1198,7 @@ theorem mem_allTuples {c : Code} {l : List ℕ} (hl : Good c l) (hlt : ∀ x ∈
   refine mem_tuplesAux c c.rows 0 [[]] (by simp) (fun l _ h ↦ ?_) l hl (by simpa [Code.n] using hlt)
   cases l with
   | nil => simp only [List.mem_cons, List.not_mem_nil, or_false]
-  | cons a t => exact absurd (h a (by simp)) (Nat.not_lt_zero _)
+  | cons a t => exact absurd (h a (by simp only [List.mem_cons, true_or])) (Nat.not_lt_zero _)
 
 theorem mem_levelTuples {c : Code} {l : List ℕ} {L : ℕ} :
     l ∈ levelTuples c L ↔ l ∈ allTuples c ∧ l.length = L := by
@@ -1225,7 +1225,7 @@ theorem sum_faces {M : Type*} [AddCommGroup M] (G : ℕ → M) (l : List ℕ)
     rw [faces_cons, List.map_cons, List.sum_cons, List.map_map, sgn_eq]
     have := ih (fun m ↦ G (m ||| 2 ^ a)) ht
     simp only [Function.comp_def] at this ⊢
-    rw [this, List.toFinset_cons, Finset.sum_insert (by simpa using hnot)]
+    rw [this, List.toFinset_cons, Finset.sum_insert (by simpa only [List.mem_toFinset] using hnot)]
     congr 1
     · have hf : (a :: t).filter (· < a) = t := by
         rw [List.filter_cons_of_neg (by simp), List.filter_eq_self.mpr]
@@ -1235,8 +1235,8 @@ theorem sum_faces {M : Type*} [AddCommGroup M] (G : ℕ → M) (l : List ℕ)
     · refine Finset.sum_congr rfl fun x hx ↦ ?_
       have hx : x ∈ t := by simpa only [List.mem_toFinset] using hx
       have hxa : x < a := hat x hx
-      rw [List.filter_cons_of_neg (by simp; omega),
-        List.erase_cons_tail (by simp; omega), tmask_cons, Nat.lor_comm]
+      rw [List.filter_cons_of_neg (by simp only [decide_eq_true_eq, not_lt]; omega),
+        List.erase_cons_tail (by simp only [beq_iff_eq]; omega), tmask_cons, Nat.lor_comm]
 
 /-- Each face of a tuple is its mask with one label removed. -/
 theorem exists_of_mem_faces {l : List ℕ} (hl : l.Nodup) {q : ℕ × ℤ} (hq : q ∈ faces l) :
@@ -1247,11 +1247,11 @@ theorem exists_of_mem_faces {l : List ℕ} (hl : l.Nodup) {q : ℕ × ℤ} (hq :
     obtain ⟨hnot, ht⟩ := List.nodup_cons.mp hl
     rw [faces_cons] at hq
     rcases List.mem_cons.mp hq with rfl | hq
-    · exact ⟨a, by simp, by simp⟩
+    · exact ⟨a, by simp only [List.mem_cons, true_or], by simp only [List.erase_cons_head]⟩
     · obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hq
       obtain ⟨x, hx, hpx⟩ := ih ht hp
       have hxa : x ≠ a := fun h ↦ hnot (h ▸ hx)
-      refine ⟨x, by simp [hx], ?_⟩
+      refine ⟨x, by simp only [List.mem_cons, hx, or_true], ?_⟩
       rw [List.erase_cons_tail (by simpa using hxa.symm), tmask_cons, hpx, Nat.lor_comm]
 
 /-! ### Formal sums that vanish -/
@@ -1902,7 +1902,7 @@ theorem cm_maskSet {m : ℕ} (hm : ∀ j, m.testBit j = true → j < c.n) : cm (
   refine Nat.eq_of_testBit_eq fun j ↦ ?_
   rw [testBit_cm]
   by_cases h : m.testBit j = true
-  · simpa [h] using ⟨⟨j, hm j h⟩, h, rfl⟩
+  · simpa only [mem_maskSet, h, decide_eq_true_eq] using ⟨⟨j, hm j h⟩, h, rfl⟩
   · have h' : ¬ ∃ x ∈ c.maskSet m, x.val = j := fun ⟨x, hx, he⟩ ↦ h (he ▸ mem_maskSet.mp hx)
     rw [decide_eq_false h']
     simpa only [Bool.false_eq, Bool.not_eq_true] using h
@@ -2581,7 +2581,7 @@ theorem fsum_eq_zero_of_ev {W : ℕ} {s : List (ℕ × ℤ)} (hev : ev W s = 0) 
 
 theorem zeroSum_of_evZero {W : ℕ} {s : List (ℕ × ℤ)} (h : evZero W s = true) : ZeroSum s := by
   simp only [evZero, Bool.and_eq_true, isz_iff, Nat.blt_eq] at h
-  exact fun _ _ G ↦ fsum_eq_zero_of_ev h.1 (by simpa [pw] using h.2) G
+  exact fun _ _ G ↦ fsum_eq_zero_of_ev h.1 (by simpa only [pw, Nat.pow_eq] using h.2) G
 
 end Digits
 
@@ -3228,7 +3228,7 @@ theorem FCert.cochain_facts {L : ℕ} (hL : L < F.levels.length) {r : ℕ}
     have hzero : ∀ C ∈ (F.lvl L).cells, sfold C.φ (bdIdx (F.lvl (L + 1)) (L + 1) r) = 0 :=
       fun C hC ↦ sfold_eq_zero fun q hq ↦ FCell.φ_of_not_tb (by
         by_contra h'
-        exact hc.1 q hq (tb_suppUnion hC (by simpa using h')))
+        exact hc.1 q hq (tb_suppUnion hC (by simpa only [Bool.not_eq_false] using h')))
     refine ⟨fun C hC ↦ hzero C (mem_cells.mpr (Or.inr (Or.inl hC))),
       fun C hC ↦ hzero C (mem_cells.mpr (Or.inl hC)), fun x hx ↦ ?_⟩
     obtain ⟨h₁, h₂⟩ := List.of_mem_zip hx
@@ -3272,7 +3272,7 @@ theorem FCert.block_sound {B : Block} (hB : B ∈ (F.toCert c).blocks) : B.Sound
     refine ⟨hv, F.chainSound_toCell hF (w := []) hza (by simp) ha, ?_,
       F.cochainSound_toCell hF fun r hr ↦ ?_, F.cochainSound_toCell hF fun r hr ↦ ?_, ?_⟩
     · have := F.chainSound_toCell hF (L := L + 1) (w := a.z) hzb
-        (by simpa using hza) (hzip _ hx)
+        (by simpa only [add_tsub_cancel_right, Prod.forall] using hza) (hzip _ hx)
       simp only [Nat.add_sub_cancel] at this
       exact this
     · rw [(F.cochain_facts hF hL hr).2.2 _ hx]
@@ -3688,7 +3688,7 @@ theorem exists_split
     {k : ℕ} (z : ChainSpace R P k) :
     ∃ a b, mapChainSpace R (inclSub U) k a + mapChainSpace R (inclSub V) k b = z := by
   induction z using Finsupp.induction_linear with
-  | zero => exact ⟨0, 0, by simp⟩
+  | zero => exact ⟨0, 0, by simp only [map_zero, add_zero]⟩
   | add z z' hz hz' =>
     obtain ⟨a, b, rfl⟩ := hz
     obtain ⟨a', b', rfl⟩ := hz'

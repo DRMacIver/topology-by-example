@@ -354,7 +354,7 @@ private theorem exists_connected_nhds {W : Set NestedRectangles} (hW : W ∈ �
   have h2 : |(p : ℝ × ℝ).2| < ε := hp.2.trans_le (min_le_left _ _)
   have h0 : (p0 : ℝ × ℝ) = (1 / 2, 0) := rfl
   rw [h0]
-  exact max_lt (hp.1.trans_le (min_le_left _ _)) (by simpa using h2)
+  exact max_lt (hp.1.trans_le (min_le_left _ _)) (by simpa only [sub_zero] using h2)
 
 /-- TBE-OP-5675 fails: no homeomorphism sends `(1 / 2, 0)`, which has arbitrarily small connected
 neighbourhoods, to `(1, 0)`, which does not. -/
@@ -1252,7 +1252,7 @@ private lemma dist_lt_length_mul_of_hasMesh {C : TautCoverChain PA} {ε : ℝ}
     induction k with
     | zero =>
       intro hk z hz
-      simpa using hmesh ⟨0, hk⟩ p hp z hz
+      simpa only [zero_add, Nat.cast_one, one_mul] using hmesh ⟨0, hk⟩ p hp z hz
     | succ k ih =>
       intro hk z hz
       have hk' : k < C.length := Nat.lt_of_succ_lt hk
@@ -1417,7 +1417,7 @@ theorem solution : ¬PartialMatchPseudoArcHasTorsionHomeomorphismGroup := by
   have hsC_mono : Monotone sC := fun a b hab ↦ by
     change min a.val (Craw.length - 1) ≤ min b.val (Craw.length - 1)
     have : a.val ≤ b.val := hab; omega
-  have hsC_walk : IsWalk sC := fun i hi ↦ by dsimp [sC]; omega
+  have hsC_walk : IsWalk sC := fun i hi ↦ by dsimp only [sC]; omega
   obtain ⟨C0, hC0len, hC0p, hC0q, hC0sub⟩ := Craw.exists_monotone_subdivision hCraw2 hCraw_p hCraw_q
     hDraw2 sC hsC_mono hsC_walk (by simp [sC]) (by dsimp [sC]; omega)
   have hC0_mesh : C0.HasMesh (1 / ((0 : ℕ) + 1 : ℝ)) := by

@@ -1130,7 +1130,7 @@ lemma isOpen_Yge {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [T2Space
     have hsub : equivF.symm ⟨i.val, lt_of_lt_of_le i.isLt hkLe⟩ =
         equivF.symm ⟨j.val, lt_of_lt_of_le j.isLt hkLe⟩ := Subtype.ext hij
     have hfinEq := equivF.symm.injective hsub
-    exact Fin.ext (by simpa using congrArg Fin.val hfinEq)
+    exact Fin.ext (by simpa only using congrArg Fin.val hfinEq)
   have hfx : ∀ i : Fin k, f (x i) = y := fun i ↦
     (equivF.symm ⟨i.val, lt_of_lt_of_le i.isLt hkLe⟩).property
   obtain ⟨A, hA, hAdisj⟩ := exists_pairwiseDisjoint_open_nhds x hxinj
@@ -2098,7 +2098,7 @@ theorem inessential_of_isWeaklyInfiniteDimensional {m : ℕ → ℕ}
       dsimp only
       split_ifs
       exacts [Or.inl ⟨hxG, hi⟩, ⟨hxG, hi⟩]
-    · exact mem_iUnion.2 ⟨v n, by simp [hxH]⟩
+    · exact mem_iUnion.2 ⟨v n, by simp only [↓reduceIte, mem_union, mem_inter_iff, hxH, or_true]⟩
 
 /-- **TBE-OP-4712.** Every weakly infinite-dimensional normal `T₁` space is `K`-weakly
 infinite-dimensional for every finite simplicial complex `K`. -/
@@ -2327,7 +2327,7 @@ private theorem play (n k : ℕ) (U : Set (Set Space)) (hu : U ∈ openCoversSiz
 theorem wins : TwoWinsSelectiveGame ω (openCoversSizeLe 2 Space) := by
   classical
   let e : (ω : Ordinal.{0}).ToType ≃ ℕ × ℕ := Classical.choice (Cardinal.eq.mp (by
-    simp [Cardinal.mk_toType]))
+    simp only [Cardinal.mk_toType, Ordinal.card_omega0, Cardinal.mk_eq_aleph0]))
   let S (i : (ω : Ordinal.{0}).ToType) (U : Set (Set Space)) :=
     if h : U ∈ openCoversSizeLe 2 Space then (play (e i).1 (e i).2 U h).choose else ∅
   have hs i U (h : U ∈ openCoversSizeLe 2 Space) : Legal U (S i U) ∧

@@ -239,7 +239,7 @@ private theorem either_neighbor {i : Fin 3} {k : ℕ} {v : V} (h : Adj (some (i,
     · subst l
       exact Or.inl ⟨by simp [outFlag], rfl⟩
     · subst k
-      exact Or.inr ⟨by simp [outFlag]; omega, rfl⟩
+      exact Or.inr ⟨by simp only [outFlag, decide_eq_false_iff_not]; omega, rfl⟩
 
 private theorem outFlag_inj {v x y : V} (h : v ≠ none) (hx : Adj v x) (hy : Adj v y)
     (heq : outFlag v x = outFlag v y) : x = y := by
@@ -288,7 +288,7 @@ private theorem straight {lab : V → ℕ} {q : ℕ} (hq : q = 1 ∨ q = 3) (hn 
     rcases hq with rfl|rfl <;> rfl
   refine ⟨fun heq ↦ hn (Or.inl (heq ▸ hq')), fun heq ↦ ?_⟩
   let p := 2*q
-  have hp : p = 2 ∨ p = 6 := by dsimp [p]; omega
+  have hp : p = 2 ∨ p = 6 := by dsimp only [p]; omega
   have hsub : p - 2 + 1 = p - 1 := by omega
   have hsub' : p - 1 + 1 = p := by omega
   have h₀ : Adj (f (p - 1)) (f (p - 2)) := by
@@ -1603,7 +1603,7 @@ theorem isSigmaCompact_of_isLindelof_of_isScatteredSet [CompactSpace K] [T2Space
   apply hpbad
   refine ⟨W, isOpen_interior, hpW, ?_⟩
   obtain ⟨𝒰, h𝒰⟩ := hfam p
-  refine isSigmaCompact_of_good (by simpa [inter_comm] using hY.inter_right isClosed_closure)
+  refine isSigmaCompact_of_good (by simpa only [inter_comm] using hY.inter_right isClosed_closure)
     (hsc.mono inter_subset_right) ⟨subset_closure hpW, hpY⟩ ?_ h𝒰
   intro y hy hyp
   have hygood : IsGoodPoint Y y := by
@@ -1658,7 +1658,7 @@ private theorem norm_one {r : ℝ} {z : ℂ} (he : r ^ 3 + r ^ 2 - 1 = 0)
   obtain ⟨M, h₂⟩ := hN v
   have hm : aeval z p * aeval z v = 1 := by
     have ht := transfer_zero he (p := p * v - 1) (by simp [hv]) z hz
-    exact sub_eq_zero.mp (by simpa using ht)
+    exact sub_eq_zero.mp (by simpa only [aeval_sub, map_mul, map_one] using ht)
   have hNM : (N : ℝ) * M = 1 := by
     rw [h₁, h₂, mul_mul_mul_comm, ← Complex.normSq_mul, hv, hm]
     simp only [map_one, mul_one]
@@ -1790,7 +1790,7 @@ theorem clean_treeCover [ConnectedSpace X] [T1Space X] [Nontrivial X]
   isTree := hU.isTree
   isOpen a := by
     by_cases h : a = r
-    · simpa [clean, h] using hU.isOpen r
+    · simpa only [clean, h, ne_eq, true_or, and_true, ofPred_mem_eq] using hU.isOpen r
     · simpa [clean, h, Set.sdiff_eq, Set.inter_def] using (hU.isOpen a).sdiff
         (isClosed_singleton (X := X) (x := p))
   nonempty a := by
@@ -1830,7 +1830,7 @@ theorem mem_member (hr : ∀ a, p ∈ U a ↔ a = r) (i : Fin 3) (x : X) (v : No
     · subst z
       have har := (hr a).mp hz
       subst a
-      exact ⟨r, by simpa using ha, hz⟩
+      exact ⟨r, by simpa only [put_root, ne_eq] using ha, hz⟩
   · rintro ⟨a, ha, hx⟩
     exact ⟨i, a, x, ha, hx, rfl⟩
 

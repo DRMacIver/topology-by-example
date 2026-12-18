@@ -331,7 +331,7 @@ def transpose {A B : ExteriorCategory π Z} (φ : A ⟶ B) : B ⟶ A :=
   Quot.liftOn φ (fun f ↦ functor.map (AsymptoticCategory.transpose f)) fun f g h ↦ by
     rw [HomRel.compClosure_eq_self] at h
     exact (functor_map_eq_iff _ _).mpr (by
-      simpa [AsymptoticCategory.transpose_sub] using AsymptoticCategory.inIdeal_transpose h)
+      simpa only [AsymptoticCategory.transpose_sub] using AsymptoticCategory.inIdeal_transpose h)
 
 @[simp]
 theorem transpose_functor_map {A B : AsymptoticCategory π X} (φ : A ⟶ B) :
@@ -667,7 +667,7 @@ theorem tensorHom_comp_sumEmb_proj (f : M ⟶ N) (q : Q) :
         simp only [Preadditive.sum_comp, Category.assoc]
     _ = (M.sumEmb q).proj ≫ f := by
         rw [Finset.sum_eq_single q (fun q' _ h ↦ by simp [sumEmb_incl_tensorHom_proj, h])
-          (by simp)]
+          (by simp only [Finset.mem_univ, not_true_eq_false, IsEmpty.forall_iff])]
         simp only [sumEmb_incl_tensorHom_proj, ↓reduceIte]
 
 theorem sumEmb_incl_comp_tensorHom (f : M ⟶ N) (q : Q) :
@@ -681,7 +681,7 @@ theorem sumEmb_incl_comp_tensorHom (f : M ⟶ N) (q : Q) :
         simp only [Preadditive.comp_sum, Category.assoc]
     _ = f ≫ (N.sumEmb q).incl := by
         rw [Finset.sum_eq_single q (fun q' _ h ↦ by simp [sumEmb_incl_tensorHom_proj, Ne.symm h])
-          (by simp)]
+          (by simp only [Finset.mem_univ, not_true_eq_false, Category.assoc, IsEmpty.forall_iff])]
         simp only [sumEmb_incl_tensorHom_proj, ↓reduceIte]
 
 end AsymptoticObject

@@ -281,7 +281,7 @@ private theorem not_rigid_of_two_isolated [T1Space X] {a b : X} (hab : a ≠ b)
   let swap : X ≃ₜ X :=
     { toEquiv := Equiv.swap a b
       continuous_toFun := hcont
-      continuous_invFun := by simpa [Equiv.symm_swap] using hcont }
+      continuous_invFun := by simpa only [Equiv.invFun_as_coe, Equiv.symm_swap] using hcont }
   have hfix : swap a = a := by rw [RigidSpace.out swap]; rfl
   exact hab (by simpa [swap] using hfix.symm)
 
@@ -449,8 +449,8 @@ theorem embeddableInRealLine_totallyPathDisconnected_totallyDisconnected
       rw [heq]
       fun_prop
     refine ⟨{ toFun := γ, continuous_toFun := hγ_cont, source' := ?_, target' := ?_ }⟩
-    · exact hf.injective (by simp [hγf])
-    · exact hf.injective (by simp [hγf])
+    · exact hf.injective (by simp only [hγf, Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero])
+    · exact hf.injective (by simp only [hγf, Icc.coe_one, sub_self, zero_mul, one_mul, zero_add])
   rcases le_total (f x) (f y) with hle | hle
   · exact hxy (TotallyPathDisconnectedSpace.eq_of_joined x y (hjoin hx hy hle))
   · exact hxy (TotallyPathDisconnectedSpace.eq_of_joined y x (hjoin hy hx hle)).symm
@@ -1179,7 +1179,7 @@ private theorem nonempty_homeomorph_real_of_open_interval {I₀ : Set ℝ} (hIo 
           invFun := fun t ↦ ⟨a + Real.exp t, show a < a + Real.exp t by linarith [Real.exp_pos t]⟩
           left_inv := fun x ↦ Subtype.ext (by
             have hx : 0 < x.val - a := sub_pos.2 x.property
-            simp [Real.exp_log hx])
+            simp only [Real.exp_log hx, add_sub_cancel])
           right_inv := fun t ↦ by simp only [add_sub_cancel_left, Real.log_exp]
           continuous_toFun := (continuous_subtypeVal.sub continuous_const).log
             fun x ↦ (sub_pos.2 x.property).ne'
@@ -1207,7 +1207,7 @@ private theorem nonempty_homeomorph_real_of_open_interval {I₀ : Set ℝ} (hIo 
           invFun := fun t ↦ ⟨b - Real.exp t, show b - Real.exp t < b by linarith [Real.exp_pos t]⟩
           left_inv := fun x ↦ Subtype.ext (by
             have hx : 0 < b - x.val := sub_pos.2 x.property
-            simp [Real.exp_log hx])
+            simp only [Real.exp_log hx, sub_sub_cancel])
           right_inv := fun t ↦ by simp only [sub_sub_cancel, Real.log_exp]
           continuous_toFun := (continuous_const.sub continuous_subtypeVal).log
             fun x ↦ (sub_pos.2 x.property).ne'
@@ -2094,7 +2094,7 @@ theorem not_locallyCompact_embeddableInRealLine_cdh_polish_linearlyOrderable
         orderTopology_lift_of_homeomorph eN oB hBord
       exact sum_linearlyOrderable_noMax oW hWord oN hNord inferInstance
         (fun n ↦ let ⟨b, hb⟩ := hBnoMax (eN n); ⟨eN.symm b, by
-          change oB.lt (eN n) (eN (eN.symm b)); simpa using hb⟩)
+          change oB.lt (eN n) (eN (eN.symm b)); simpa only [Homeomorph.apply_symm_apply] using hb⟩)
         (Or.inl ⟨hWmax, ⟨eN.symm mB, fun n ↦ by
           change oB.le (eN (eN.symm mB)) (eN n); simpa using hmB (eN n)⟩⟩)
     · push Not at hWmax
@@ -2105,7 +2105,7 @@ theorem not_locallyCompact_embeddableInRealLine_cdh_polish_linearlyOrderable
         orderTopology_lift_of_homeomorph eN oB hBord
       exact sum_linearlyOrderable_noMax oW hWord oN hNord inferInstance
         (fun n ↦ let ⟨b, hb⟩ := hBnoMax (eN n); ⟨eN.symm b, by
-          change oB.lt (eN n) (eN (eN.symm b)); simpa using hb⟩)
+          change oB.lt (eN n) (eN (eN.symm b)); simpa only [Homeomorph.apply_symm_apply] using hb⟩)
         (Or.inr ⟨fun w ↦ hWmax w,
           fun n ↦ let ⟨b, hb⟩ := hBnoMin (eN n); ⟨eN.symm b, by
             change oB.lt (eN (eN.symm b)) (eN n); simpa using hb⟩⟩)
@@ -2546,7 +2546,7 @@ theorem twoClosedRaysAndInterval_not_countableDenseHomogeneous :
       simp only [Set.mem_sdiff, mem_range, mem_singleton_iff, mem_image, mem_compl_iff]
       constructor
       · rintro ⟨⟨t, rfl⟩, hne⟩
-        exact ⟨t, fun h ↦ hne (by simp [p, h]), rfl⟩
+        exact ⟨t, fun h ↦ hne (by simp only [h, comp_apply, p]), rfl⟩
       · rintro ⟨t, hne, rfl⟩
         exact ⟨⟨t, rfl⟩, fun h ↦ hne (Sum.inr_injective (Sum.inl_injective h))⟩
     rw [heq]
@@ -2703,7 +2703,7 @@ theorem twoClosedRaysAndTwoIntervals_not_countableDenseHomogeneous :
     have heq : range (Sum.inr : I → ClosedRealRaySums.Space ⊕ I) \ {p} =
         Sum.inr '' ({(0 : I)}ᶜ) := by
       ext x; simp only [Set.mem_sdiff, mem_range, mem_singleton_iff, mem_image, mem_compl_iff]
-      exact ⟨fun ⟨⟨t, ht⟩, hne⟩ ↦ ⟨t, fun h ↦ hne (by simp [p, ← ht, h]), ht⟩,
+      exact ⟨fun ⟨⟨t, ht⟩, hne⟩ ↦ ⟨t, fun h ↦ hne (by simp only [← ht, h, p]), ht⟩,
         fun ⟨t, hne, ht⟩ ↦ ⟨⟨t, ht⟩, fun h ↦ hne (Sum.inr_injective (ht.trans h))⟩⟩
     rw [heq]
     have hI0 : IsPreconnected ({(0 : I)}ᶜ : Set I) := by
@@ -3010,7 +3010,7 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
     have h1 : normInf u.val = 1 := u.property
     simp only [h1, div_one, Prod.mk.eta]
   have hG1 : ∀ u : SquareBdy, G (1, u) = rad c := fun u ↦ by
-    dsimp [G]; rw [hH1 u]
+    dsimp only [G]; rw [hH1 u]
   -- Retraction `R : SquareDisc → ℝ × ℝ` landing in `SquareBdy`, followed by antipodal map `-R`
   let R : SquareDisc → ℝ × ℝ := fun p ↦
     if hp : p.val = (0, 0) then rad c
@@ -3034,7 +3034,7 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
     have hs0 : (⟨1 - normInf p.val, sub_nonneg.2 p.property,
         by linarith [hnorm_pos p.val hp0]⟩ : I) = 0 := Subtype.ext (by simp [hp1])
     rw [hs0, hG0]
-    dsimp [rad]; simp only [hp1, div_one, Prod.mk.eta]
+    dsimp only [rad]; simp only [hp1, div_one, Prod.mk.eta]
   have hR_cont : Continuous R := by
     rw [continuous_iff_continuousAt]
     intro p
@@ -3082,7 +3082,7 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
         obtain ⟨u, huF, hvW⟩ := mem_iUnion₂.1 (hFcov (mem_univ v))
         have hδle : δ₀ ≤ δ u := Finset.inf'_le δ huF
         exact hWprop u ⟨1 - normInf q.val, sub_nonneg.2 q.property,
-          by linarith [hnorm_pos q.val hq0]⟩ (by dsimp; linarith) v hvW
+          by linarith [hnorm_pos q.val hq0]⟩ (by dsimp only; linarith) v hvW
     · -- Continuity away from `(0, 0)`
       have hnhds : {q : SquareDisc | q.val ≠ (0, 0)} ∈ 𝓝 p :=
         (isClosed_singleton.isOpen_compl.preimage continuous_subtypeVal).mem_nhds hp
@@ -3134,7 +3134,7 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
     ⟨(-(R p).1, -(R p).2), by
       have h := hR_norm p
       dsimp only [normInf] at h
-      simp [abs_neg, h]⟩
+      simp only [abs_neg, h, Std.le_refl]⟩
   have hF_cont : Continuous F :=
     ((continuous_fst.comp hR_cont).neg.prodMk (continuous_snd.comp hR_cont).neg).subtype_mk _
   obtain ⟨p, hp⟩ := squareDisc_fixedPointProperty.out F hF_cont
@@ -3177,7 +3177,7 @@ private theorem hasNullHomotopicPuncturedLoops_of_homeomorph {X Y : Type*}
         have := congrArg e hfeq
         simpa only [mem_singleton_iff, Homeomorph.apply_symm_apply] using this
   refine ⟨e ∘ H, e.continuous.comp hHcont, fun t u ↦ ?_, fun u ↦ by simp [hH0 u], e c,
-    fun u ↦ by simp [hH1 u]⟩
+    fun u ↦ by simp only [comp_apply, hH1 u]⟩
   obtain ⟨h1, h2⟩ := hHmem t u
   exact ⟨h1, fun heq ↦ h2 (e.injective heq)⟩
 
@@ -3249,7 +3249,7 @@ private theorem closedHalfPlane_boundary_loops (x : ℝ) :
     by_cases ht0 : (t : ℝ) = 0
     · have ht' : t = 0 := Subtype.ext ht0
       have : H (0, u) = f u := by ext <;> simp [H]
-      exact (hfm u).2 (by simpa [ht', this] using heq)
+      exact (hfm u).2 (by simpa only [Ico.mk_zero, mem_singleton_iff, ht', this] using heq)
     · have htpos : 0 < (t : ℝ) := lt_of_le_of_ne t.property.1 (Ne.symm ht0)
       have h2 := congrArg (fun q : ℝ × Set.Ico (0 : ℝ) 1 ↦ (q.2 : ℝ)) heq
       dsimp only [Ico.mk_zero, Ico.coe_zero, H] at h2
@@ -3277,16 +3277,16 @@ private theorem closedHalfPlane_interior_not_loops (x : ℝ) (y : Set.Ico (0 : �
   have hδ : 0 < δ := half_pos hm
   have hδ1 : δ < ε₁ := by
     have : m ≤ ε₁ := le_trans (min_le_left _ _) (min_le_left _ _)
-    dsimp [δ]; linarith
+    dsimp only [δ]; linarith
   have hδ2 : δ < ε₂ := by
     have : m ≤ ε₂ := le_trans (min_le_left _ _) (min_le_right _ _)
-    dsimp [δ]; linarith
+    dsimp only [δ]; linarith
   have hδy : δ < (y : ℝ) := by
     have : m ≤ (y : ℝ) := le_trans (min_le_right _ _) (min_le_left _ _)
-    dsimp [δ]; linarith
+    dsimp only [δ]; linarith
   have hδ1y : δ < 1 - (y : ℝ) := by
     have : m ≤ 1 - (y : ℝ) := le_trans (min_le_right _ _) (min_le_right _ _)
-    dsimp [δ]; linarith
+    dsimp only [δ]; linarith
   let f : SquareBdy → ℝ × Set.Ico (0 : ℝ) 1 := fun u ↦
     (x + δ * u.val.1, ⟨(y : ℝ) + δ * u.val.2, by
       have hu2 : |u.val.2| ≤ 1 := le_trans (le_max_right _ _) u.property.le
@@ -3305,10 +3305,10 @@ private theorem closedHalfPlane_interior_not_loops (x : ℝ) (y : Set.Ico (0 : �
     · rw [Metric.mem_ball, Real.dist_eq, add_sub_cancel_left, abs_mul, abs_of_pos hδ]
       nlinarith
     · have h1 : δ * u.val.1 = 0 := by
-        have := congrArg Prod.fst heq; dsimp [f] at this; linarith
+        have := congrArg Prod.fst heq; dsimp only [f] at this; linarith
       have h2 : δ * u.val.2 = 0 := by
         have := congrArg (fun q : ℝ × Set.Ico (0 : ℝ) 1 ↦ (q.2 : ℝ)) heq
-        dsimp [f] at this; linarith
+        dsimp only [f] at this; linarith
       have hu10 : u.val.1 = 0 := (mul_eq_zero.1 h1).resolve_left hδ.ne'
       have hu20 : u.val.2 = 0 := (mul_eq_zero.1 h2).resolve_left hδ.ne'
       have := u.property
@@ -3322,7 +3322,7 @@ private theorem closedHalfPlane_interior_not_loops (x : ℝ) (y : Set.Ico (0 : �
       (((continuous_subtypeVal.comp (continuous_snd.comp hHcont)).sub
         continuous_const).div_const δ)
   refine ⟨H', hH'cont, fun t u heq ↦ ?_, fun u ↦ ?_, (((c.1 - x) / δ), ((c.2 : ℝ) - (y : ℝ)) / δ),
-    fun u ↦ by simp [H', hH1 u]⟩
+    fun u ↦ by simp only [hH1 u, H']⟩
   · have h1 : (H (t, u)).1 = x := by
       have := congrArg Prod.fst heq; dsimp only [H'] at this
       have := (div_eq_zero_iff.1 this).resolve_right hδ.ne'; linarith
@@ -3637,7 +3637,7 @@ theorem hyperbolicRegion_not_countableDenseHomogeneous :
     rcases hmem with ⟨q, ⟨_, hq⟩, heq⟩ | ⟨_, _, heq⟩
     · have hqpos : (0 : ℝ) < (q.2 : ℝ) := hq
       have h2 := congrArg (fun p : ℝ × Set.Ico (0 : ℝ) 1 ↦ (p.2 : ℝ)) (Sum.inl_injective heq)
-      dsimp at h2; linarith
+      dsimp only [Ico.mk_zero, Ico.coe_zero] at h2; linarith
     · cases heq
 
 /-- `HyperbolicRegion` is not rigid. -/

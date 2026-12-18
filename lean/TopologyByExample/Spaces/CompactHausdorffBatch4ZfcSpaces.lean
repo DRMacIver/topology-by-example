@@ -96,7 +96,7 @@ theorem separableSpace : SeparableSpace Space := by
           exact abs_pos.2 (sub_ne_zero.2 (Finset.ne_of_mem_erase hsG))
         · exact Finset.min'_le img _ (Finset.mem_image_of_mem _ hs)
       · rw [Finset.not_nonempty_iff_eq_empty] at hG
-        exact ⟨1, zero_lt_one, fun s hs ↦ False.elim (by simp [hG] at hs)⟩
+        exact ⟨1, zero_lt_one, fun s hs ↦ False.elim (by simp only [hG, Finset.notMem_empty] at hs)⟩
     obtain ⟨ε, hεpos, hεle⟩ := hε
     obtain ⟨q₁, hq₁l, hq₁r⟩ := exists_rat_btwn (sub_lt_self r hεpos)
     obtain ⟨q₂, hq₂l, hq₂r⟩ := exists_rat_btwn (lt_add_of_pos_right r hεpos)
@@ -1010,7 +1010,7 @@ theorem not_countableChainCondition :
       rintro _ ⟨α₁, rfl⟩ _ ⟨α₂, rfl⟩ hne'
       exact hdisj fun heq ↦ hne' (heq ▸ rfl))
   have hCcnt : (Set.univ : Set ClosedOrdinalCPlus.CPlus).Countable :=
-    countable_of_injective_of_countable_image hU_inj.injOn (by simpa using hcnt)
+    countable_of_injective_of_countable_image hU_inj.injOn (by simpa only [image_univ] using hcnt)
   have : Countable ClosedOrdinalCPlus.CPlus := countable_univ_iff.1 hCcnt
   exact ClosedOrdinalCPlus.CPlus.not_card_le_continuum
     (Cardinal.mk_le_aleph0.trans Cardinal.aleph0_lt_continuum.le)
@@ -2040,14 +2040,14 @@ theorem nontrivial : Nontrivial Space := by
   · classical
     let m : LexicographicCubeKappa.Space := ⟨fun i ↦ decide (i = (⊥ : KappaIdx))⟩
     have hbotm : (⊥ : LexicographicCubeKappa.Space) < m :=
-      ⟨⊥, fun β hβ ↦ False.elim (not_lt_of_ge bot_le hβ), rfl, by simp [m]⟩
+      ⟨⊥, fun β hβ ↦ False.elim (not_lt_of_ge bot_le hβ), rfl, by simp only [decide_true, m]⟩
     have hmtop : m < ⊤ :=
       ⟨Order.succ (⊥ : KappaIdx), fun β hβ ↦ by
         have hβbot : β = ⊥ := le_antisymm (Order.le_of_lt_succ hβ) bot_le
         subst hβbot
         simp only [decide_true, Bool.true_eq, m]
         rfl,
-        by simp [m, ne_of_gt (Order.lt_succ (⊥ : KappaIdx))], rfl⟩
+        by simp only [ne_of_gt (Order.lt_succ (⊥ : KappaIdx)), decide_false, m], rfl⟩
     have hmem : m ∈ Ioo (⊥ : LexicographicCubeKappa.Space) ⊤ := ⟨hbotm, hmtop⟩
     rw [hemp] at hmem
     exact hmem
@@ -2345,7 +2345,7 @@ theorem exists_lub (A : Set MeasureAlg) :
     rintro r ⟨T, _, _, rfl⟩
     have hle : μ (⋃ a ∈ T, rep a) ≤ μ Set.univ := measure_mono (subset_univ _)
     rw [μ_univ] at hle
-    exact ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa using hle)
+    exact ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa only [ENNReal.ofReal_one] using hle)
   let M : ℝ := sSup C
   have hpick : ∀ n : ℕ, ∃ T : Set MeasureAlg, T ⊆ A ∧ T.Countable ∧
       M - 1 / ((n : ℝ) + 1) < (μ (⋃ a ∈ T, rep a)).toReal := by

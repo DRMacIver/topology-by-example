@@ -271,7 +271,7 @@ theorem largeInductiveDimLe_of_isEmpty (n : ℕ) (Z : Type w) [TopologicalSpace 
     exact ⟨∅, isOpen_empty, by simp [eq_empty_of_isEmpty F], empty_subset _, frontier_empty⟩
   | succ n ih =>
     intro F U _ _ _
-    refine ⟨∅, isOpen_empty, by simp [eq_empty_of_isEmpty F], empty_subset _, ?_⟩
+    refine ⟨∅, isOpen_empty, by simp only [eq_empty_of_isEmpty F, Std.le_refl], empty_subset _, ?_⟩
     rw [frontier_empty]
     exact ih _
 
@@ -433,8 +433,8 @@ theorem largeInductiveDimLe_zero_of_coveringDimLe_zero (h : OpenProblems.Coverin
   have hWc : (⋃ i, W i) = univ := by
     refine eq_univ_of_forall fun x ↦ mem_iUnion.2 ?_
     by_cases hx : x ∈ F
-    · exact ⟨0, by simpa [W] using hFU hx⟩
-    · exact ⟨1, by simpa [W] using hx⟩
+    · exact ⟨0, by simpa only [Fin.isValue, ↓reduceIte, W] using hFU hx⟩
+    · exact ⟨1, by simpa only [Fin.isValue, one_ne_zero, ↓reduceIte, mem_compl_iff, W] using hx⟩
   obtain ⟨m, V, hV, hVc, hord⟩ := h 2 W hWo hWc
   let P : Set X := ⋃ (j : Fin m) (_ : ¬ V j ⊆ Fᶜ), V j
   let Q : Set X := ⋃ (j : Fin m) (_ : V j ⊆ Fᶜ), V j
@@ -496,14 +496,14 @@ theorem smallInductiveDimLe_of_homeomorph {n : ℕ} {Z₁ : Type v} {Z₂ : Type
   | zero =>
     intro y U hU hy
     obtain ⟨V, hV, hxV, hVU, hfr⟩ := h (e.symm y) (e ⁻¹' U) (hU.preimage e.continuous)
-      (by simpa using hy)
+      (by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hy)
     refine ⟨e '' V, e.isOpenMap V hV, ⟨e.symm y, hxV, by simp⟩, ?_, ?_⟩
     · rintro _ ⟨x, hx, rfl⟩; exact hVU hx
     · rw [← e.image_frontier, hfr, image_empty]
   | succ n ih =>
     intro y U hU hy
     obtain ⟨V, hV, hxV, hVU, hfr⟩ := h (e.symm y) (e ⁻¹' U) (hU.preimage e.continuous)
-      (by simpa using hy)
+      (by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hy)
     refine ⟨e '' V, e.isOpenMap V hV, ⟨e.symm y, hxV, by simp⟩, ?_, ?_⟩
     · rintro _ ⟨x, hx, rfl⟩; exact hVU hx
     · exact ih ((e.image (frontier V)).trans (Homeomorph.setCongr (e.image_frontier V))) hfr
@@ -582,7 +582,7 @@ theorem coveringDimLe_of_finite_refinement {n : ℕ}
   · rw [← hVc]; exact e.symm.surjective.iUnion_comp V
   · have : {j : Fin m | x ∈ (V ∘ e.symm) j} = e.symm ⁻¹' {j | x ∈ V j} := rfl
     rw [this, Set.ncard_preimage_of_injective_subset_range e.symm.injective
-      (by simp)]
+      (by simp only [EquivLike.range_eq_univ, subset_univ])]
     exact hord x
 
 /-- `dim ≤ n` is invariant under homeomorphisms. -/
@@ -950,7 +950,7 @@ theorem isCosmicSpace_of_iUnion [RegularSpace X] [T1Space X] (S : ℕ → Set X)
     countable_iUnion fun n ↦ (h𝒩c n).image _, fun U hU x _ ↦ ?_⟩
   obtain ⟨n, hn⟩ := mem_iUnion.1 (hcov ▸ mem_univ x : x ∈ ⋃ n, S n)
   obtain ⟨N, hN, hxN, hNU⟩ := h𝒩 n (Subtype.val ⁻¹' U) (hU.preimage continuous_subtypeVal)
-    ⟨x, hn⟩ (by simpa using ‹x ∈ U›)
+    ⟨x, hn⟩ (by simpa only [mem_preimage] using ‹x ∈ U›)
   refine ⟨Subtype.val '' N, mem_iUnion.2 ⟨n, mem_image_of_mem _ hN⟩, ⟨_, hxN, rfl⟩, ?_⟩
   rintro _ ⟨y, hy, rfl⟩
   exact hNU hy
@@ -2587,7 +2587,7 @@ theorem Ebar_eq_inter_ball (t : List ℕ) : T.Ebar t = T.E ∩ ball (T.d t) (T.�
 /-- If `d t` descends from `u` in the sense of `Ebar`, then `u` is a suffix of `t`. -/
 theorem suffix_of_d_mem_Ebar (u : List ℕ) : ∀ t : List ℕ, T.d t ∈ T.Ebar u → ∃ v, t = v ++ u := by
   induction u with
-  | nil => exact fun t _ => ⟨t, by simp⟩
+  | nil => exact fun t _ => ⟨t, by simp only [List.append_nil]⟩
   | cons k u ih =>
     intro t h
     obtain ⟨v, rfl⟩ := ih t (T.Ebar_cons_subset k u h)
@@ -2674,7 +2674,7 @@ theorem zeroDimensionalSpace_E : ZeroDimensionalSpace T.E := by
       ((↑) : T.E → ℂ) ⁻¹' T.Ebar (n :: u), ?_, ?_, ?_⟩
     · exact (T.isClopen_preimage_Ebar u).diff
         (isClopen_biUnion_finset fun n _ => T.isClopen_preimage_Ebar (n :: u))
-    · refine ⟨by simpa [hu] using T.d_mem_Ebar [] u, ?_⟩
+    · refine ⟨by simpa only [mem_preimage, List.nil_append, hu] using T.d_mem_Ebar [] u, ?_⟩
       simp only [mem_iUnion, mem_preimage, not_exists]
       intro n _ h
       exact T.notMem_Ebar_cons n u (hu ▸ h)
@@ -3139,7 +3139,7 @@ theorem exists_cozero {Y : Type*} [TopologicalSpace Y] [MetrizableSpace Y] {O : 
     rw [← Metric.infDist_pos_iff_notMem_closure h, hO.isClosed_compl.closure_eq,
       mem_compl_iff, not_not]
   · have hO' : O = univ := by simpa only [not_nonempty_iff_eq_empty, compl_empty_iff] using h
-    exact ⟨fun _ ↦ 1, continuous_const, fun x ↦ by simp [hO']⟩
+    exact ⟨fun _ ↦ 1, continuous_const, fun x ↦ by simp only [zero_lt_one, hO', mem_univ]⟩
 
 /-- Exhaustion of a decreasing sequence of metrizable topologies by nested sets. Given
 increasing sets `O m`, `t m`-open and covering `X`, there are `t m`-open `K m` and
@@ -3746,11 +3746,11 @@ theorem completelyNormalSpace_tauJ_prod (J : Set ι) :
 theorem tauJ_eq_iInf_finite (J : Set ι) :
     tauJ data J = ⨅ s : {s : Finset ι // (s : Set ι) ⊆ J}, tauJ data (s.val : Set ι) := by
   refine le_antisymm (le_iInf fun s ↦ tauJ_anti data s.property) (le_inf ?_ (le_iInf₂ ?_))
-  · refine (iInf_le _ ⟨∅, by simp⟩).trans ?_
+  · refine (iInf_le _ ⟨∅, by simp only [Finset.coe_empty, empty_subset]⟩).trans ?_
     exact tauJ_le data _
   · intro α hα
     refine (iInf_le _ ⟨{α}, by simpa using hα⟩).trans ?_
-    exact tauJ_le_sigma data (by simp)
+    exact tauJ_le_sigma data (by simp only [Finset.coe_singleton, mem_singleton_iff])
 
 /-- **L2.** Every `tauJ data J`-open set is `tauJ data S`-open for some countable `S ⊆ J`. -/
 theorem exists_countable_isOpen_tauJ {J : Set ι} {G : Set ℂ} (hG : IsOpen[tauJ data J] G) :
@@ -3764,8 +3764,8 @@ theorem exists_countable_isOpen_tauJ {J : Set ι} {G : Set ℂ} (hG : IsOpen[tau
         @nhds ℂ (tauJ data (s.val : Set ι)) x := by
       intro s t
       refine ⟨⟨s.val ∪ t.val, by simp [s.property, t.property]⟩, ?_, ?_⟩
-      · exact nhds_mono (tauJ_anti data (by simp))
-      · exact nhds_mono (tauJ_anti data (by simp))
+      · exact nhds_mono (tauJ_anti data (by simp only [Finset.coe_union, le_sup_left]))
+      · exact nhds_mono (tauJ_anti data (by simp only [Finset.coe_union, le_sup_right]))
     have : Nonempty {s : Finset ι // (s : Set ι) ⊆ J} := ⟨⟨∅, by simp⟩⟩
     obtain ⟨s, hs⟩ := (mem_iInf_of_directed hdir G).1 hGx
     exact ⟨s.val, s.property, hs⟩

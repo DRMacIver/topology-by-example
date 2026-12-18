@@ -106,7 +106,7 @@ def matRealization : MatRealization (inv G S) where
   mat A := ⟨kronOne S A, kronOne_mem G S A⟩
   mat_add A B := hom_ext (by
     change kronOne S (A + B) = kronOne S A + kronOne S B
-    simp [kronOne, Matrix.submatrix_add, Matrix.add_kronecker])
+    simp only [kronOne, Matrix.submatrix_add, Pi.add_apply, Matrix.add_kronecker])
   mat_mul {ι κ μ} _ _ _ A B := hom_ext (by
     change kronOne S (A * B) = kronOne S A * kronOne S B
     simp only [kronOne]

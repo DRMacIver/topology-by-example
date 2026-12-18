@@ -214,7 +214,7 @@ lemma pU_f_unionπX (r : ℤ) :
 
 /-- The union idempotent splits into its `B`-, `D_X`- and `D_Y`-parts. -/
 lemma pU_f_decomp (r : ℤ) : (Glue.pU (σU B) X Y).f r =
-    (fstX (Glue.u (σU B) X Y) r (r - 1) (by simp) ≫
+    (fstX (Glue.u (σU B) X Y) r (r - 1) (by simp only [ComplexShape.down_Rel, sub_add_cancel]) ≫
         (B.p.f (r - 1) ≫ inlX (Glue.u (σU B) X Y) (r - 1) r (by simp)) :
           (Glue.U (σU B) X Y).X r ⟶ (Glue.U (σU B) X Y).X r) +
       unionπX X Y r ≫ X.pD.f r ≫ (Glue.ιW (σU B) X Y).f r +
@@ -222,7 +222,7 @@ lemma pU_f_decomp (r : ℤ) : (Glue.pU (σU B) X Y).f r =
         (Y.pD.f r ≫ (Glue.ιY (σU B) X Y).f r) :
           (Glue.U (σU B) X Y).X r ⟶ (Glue.U (σU B) X Y).X r) := by
   conv_lhs => rw [← id_comp ((Glue.pU (σU B) X Y).f r),
-    cone.id_X (Glue.u (σU B) X Y) r (r - 1) (by simp)]
+    cone.id_X (Glue.u (σU B) X Y) r (r - 1) (by simp only [ComplexShape.down_Rel, sub_add_cancel])]
   simp only [add_comp, assoc, inlX_coneMap_f, inrX_coneMap_f, unionπX, Glue.ιW, Glue.ιY,
     Glue.pS, comp_f, add_f_apply, sumFst_f, sumSnd_f, sumInl_f, sumInr_f, inr_f, comp_add]
   abel
@@ -595,11 +595,11 @@ namespace TriadOn
 abbrev _root_.HSFormal.LTheory.SymPoincare.zconeIdem {A : InvCat} {N : ℤ} (Q : SymPoincare A.inv N) :
     zcone Q.C ⟶ zcone Q.C :=
   coneMap Q.p (0 : (HomologicalComplex.zero : ChainComplex A ℤ) ⟶ HomologicalComplex.zero)
-    (by simp)
+    (by simp only [comp_zero])
 
 lemma _root_.HSFormal.LTheory.SymPoincare.zconeIdem_idem {A : InvCat} {N : ℤ}
     (Q : SymPoincare A.inv N) : Q.zconeIdem ≫ Q.zconeIdem = Q.zconeIdem :=
-  coneMap_idem _ Q.p_idem (by simp)
+  coneMap_idem _ Q.p_idem (by simp only [comp_zero])
 
 /-- The left vertical map of the ladder, `-(±φ_Q) : (Cone(Q ⟶ 0))^{N+2-*} ⟶ Σ⁻¹Cone(Q ⟶ 0)`. -/
 def _root_.HSFormal.LTheory.SymPoincare.zconeDual {A : InvCat} {N : ℤ} (Q : SymPoincare A.inv (N + 1)) :
@@ -638,7 +638,7 @@ lemma _root_.HSFormal.LTheory.SymPoincare.isKarEquiv_zconeDual {A : InvCat} {N :
   have h := ((isPoincare_iff.mp Q.poincare).conjIso
     (zconeDualIso Q.C A.inv (N + 1)).symm).conjIsoRight (zconeIso Q.C)
   simp only [Iso.symm_inv, Iso.symm_hom, Q.zconeDualIso_conj, Q.zconeIso_conj] at h
-  exact h.neg.of_eq (by simp [SymPoincare.zconeDual])
+  exact h.neg.of_eq (by simp only [assoc, SymPoincare.zconeDual])
 
 lemma _root_.HSFormal.LTheory.SymPoincare.zconeDual_kar {A : InvCat} {N : ℤ}
     (Q : SymPoincare A.inv (N + 1)) :
@@ -717,7 +717,7 @@ def ιU : cone T.i₁' ⟶ cone T.jU := coneMap (sumInr T.bT) (𝟙 T.MD) (by si
 
 /-- `Cone(j) ⟶ Cone(Q ⟶ 0)`, induced by `Q ⊕ Z ⟶ Q`. -/
 @[implicit_reducible]
-def πU : cone T.jU ⟶ zcone Q.C := coneMap (sumFst T.bT) 0 (by simp)
+def πU : cone T.jU ⟶ zcone Q.C := coneMap (sumFst T.bT) 0 (by simp only [comp_zero])
 
 /-- The idempotent `(p_Q ⊕ p_Z) ⊕ p_M` of `Cone(j)`. -/
 abbrev eU : cone T.jU ⟶ cone T.jU :=

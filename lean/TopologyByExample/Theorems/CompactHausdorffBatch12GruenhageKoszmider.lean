@@ -1125,7 +1125,7 @@ private lemma singular_cofinal_decomp
   have hf_cof : ∀ α : Iκ, ∃ ξ : J, α ≤ f ξ := fun α ↦ by
     obtain ⟨β, hβS₀, hαβ⟩ := hS₀cof α
     obtain ⟨ξ, hξ⟩ := hf₀surj ⟨β, hβS₀⟩
-    exact ⟨ξ, by simpa [f, hξ] using hαβ⟩
+    exact ⟨ξ, by simpa only [hξ, f] using hαβ⟩
   have hbdd_init : ∀ ξ : J, BddAbove (f '' Iic ξ) := fun ξ ↦ by
     by_contra hnb
     rw [← not_isCofinal_iff_bddAbove, not_not] at hnb
@@ -1783,11 +1783,11 @@ private lemma sigmaCompact_closure_step {X : Type u} [TopologicalSpace X]
       · rintro (hyS | hyE)
         · obtain ⟨n, hyn⟩ := mem_iUnion.1 (hKcov.symm ▸ hyS)
           obtain ⟨k, hk⟩ := he (Sum.inl ⟨n⟩)
-          exact ⟨k, by simpa [Kidx, hk] using hyn⟩
+          exact ⟨k, by simpa only [hk, Kidx] using hyn⟩
         · obtain ⟨x, hxE, hyO⟩ := hyE
           obtain ⟨m, hym⟩ := mem_iUnion.1 ((hLofcov x).symm ▸ hyO)
           obtain ⟨k, hk⟩ := he (Sum.inr (⟨x, hxE⟩, ⟨m⟩))
-          exact ⟨k, by simpa [Kidx, hk] using hym⟩
+          exact ⟨k, by simpa only [hk, Kidx] using hym⟩
   exact ⟨S', hS'o, subset_union_left, hEcov.trans subset_union_right, hS'σ⟩
 
 /-- In a normal, locally compact, Hausdorff, countably tight, metalindelöf, `ℵ₁`-collectionwise

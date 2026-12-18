@@ -423,7 +423,7 @@ theorem hasIsolatedPoint_of [h : HasIsolatedPoint X] :
     HasIsolatedPoint (OrdinalSumLeft P X) := by
   obtain ⟨x, hx⟩ := h.exists_isOpen_singleton
   refine ⟨base x, ?_⟩
-  simpa [image_singleton] using (openEmbedding (P := P)).isOpenMap {x} hx
+  simpa only [image_singleton] using (openEmbedding (P := P)).isOpenMap { x } hx
 
 /-- For nonempty `X`, `OrdinalSumLeft P X` has an isolated point iff `X` does. -/
 theorem hasIsolatedPoint_iff [Nonempty X] :
@@ -1487,8 +1487,8 @@ theorem dimAtMostOneSpace : DimAtMostOneSpace (DecoratedSuspension A B X) := by
   · unfold V
     split <;> simp
   · rcases (h.symm ▸ mem_univ x : x ∈ U i ∪ U j) with hi | hj
-    · exact mem_iUnion.mpr ⟨i, by simpa [V] using hi⟩
-    · exact mem_iUnion.mpr ⟨j, by simpa [V] using hj⟩
+    · exact mem_iUnion.mpr ⟨i, by simpa only [true_or, ↓reduceIte, V] using hi⟩
+    · exact mem_iUnion.mpr ⟨j, by simpa only [or_true, ↓reduceIte, V] using hj⟩
   · have hs : ({k : Fin m | x ∈ V k} : Set (Fin m)) ⊆ ({i, j} : Set (Fin m)) := by
       intro k hk
       by_contra hn

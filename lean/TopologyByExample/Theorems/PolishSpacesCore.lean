@@ -118,7 +118,7 @@ private theorem not_rigid_of_two_open_singletons [T1Space X] {a b : X} (hab : a 
   let swap : X ≃ₜ X :=
     { toEquiv := Equiv.swap a b
       continuous_toFun := hcont
-      continuous_invFun := by simpa [Equiv.symm_swap] using hcont }
+      continuous_invFun := by simpa only [Equiv.invFun_as_coe, Equiv.symm_swap] using hcont }
   have hrid := RigidSpace.out swap
   have hfix : swap a = a := by rw [hrid]; rfl
   exact hab (by simpa [swap] using hfix.symm)
@@ -231,7 +231,7 @@ theorem coveringDimLe_of_subsingleton [Subsingleton X] (n : ℕ) : CoveringDimLe
       · simp only [hi, ↓reduceIte, mem_empty_iff_false] at hx'
     · ext x
       simp only [mem_iUnion, mem_univ, iff_true]
-      exact ⟨i₀, by simp⟩
+      exact ⟨i₀, by simp only [↓reduceIte, mem_univ]⟩
     · intro x
       have heq : {i : Fin m | x ∈ (if i = i₀ then (univ : Set X) else ∅)} = {i₀} := by
         ext i
@@ -262,10 +262,10 @@ theorem weaklyInfiniteDimensional_of_subsingleton [Subsingleton X] :
     have hBe : B n = ∅ := eq_empty_iff_forall_notMem.2 fun b hb ↦
       Set.disjoint_left.1 (hAB n).2.2 ha (Subsingleton.elim a b ▸ hb)
     refine ⟨isClosed_empty, univ, ∅, isOpen_univ, isOpen_empty, disjoint_empty _,
-      subset_univ _, hBe ▸ Subset.rfl, by simp⟩
+      subset_univ _, hBe ▸ Subset.rfl, by simp only [subset_univ, sup_of_le_left, compl_empty]⟩
   · have hAe : A n = ∅ := not_nonempty_iff_eq_empty.1 hA
     refine ⟨isClosed_empty, ∅, univ, isOpen_empty, isOpen_univ, empty_disjoint _,
-      hAe ▸ Subset.rfl, subset_univ _, by simp⟩
+      hAe ▸ Subset.rfl, subset_univ _, by simp only [subset_univ, sup_of_le_right, compl_empty]⟩
 
 /-- Every unique (one-point) space has the fixed-point property. -/
 theorem fixedPointProperty_of_unique [Unique X] : FixedPointProperty X :=
@@ -377,7 +377,7 @@ theorem compact_t2_punctiform_totallyDisconnected [CompactSpace X] [PunctiformSp
 theorem totallyDisconnected_hasCountableDispersionSet [TotallyDisconnectedSpace X] :
     HasCountableDispersionSet X :=
   ⟨∅, countable_empty, by
-    simpa [compl_empty] using TotallyDisconnectedSpace.isTotallyDisconnected_univ (α := X)⟩
+    simpa only [compl_empty] using TotallyDisconnectedSpace.isTotallyDisconnected_univ (α := X)⟩
 
 /-- Every space with a dispersion point has a countable dispersion set. -/
 theorem hasDispersionPoint_hasCountableDispersionSet [HasDispersionPoint X] :
@@ -520,7 +520,7 @@ theorem scattered_secondCountable_sigmaCompact [SecondCountableTopology X] [Scat
   · ext x
     simp only [mem_iUnion, mem_univ, iff_true]
     obtain ⟨n, hn⟩ := hg (some x)
-    exact ⟨n, by simp [hn]⟩
+    exact ⟨n, by simp only [hn, mem_singleton_iff]⟩
 
 /-- Every completely metrizable countable space is scattered. -/
 theorem completelyMetrizable_countable_scattered [IsCompletelyMetrizableSpace X] [Countable X] :
@@ -962,7 +962,7 @@ theorem zeroDimensional_lindelof_coveringDimLe_zero [LindelofSpace X] [ZeroDimen
   by_cases hTe : T = ∅
   · have _ : IsEmpty X := ⟨fun x ↦ by
       have : x ∈ ⋃ i ∈ T, C i := hTcov trivial
-      simp [hTe] at this⟩
+      simp only [hTe, mem_empty_iff_false, iUnion_of_empty, iUnion_empty] at this⟩
     exact coveringDimLe_of_isEmpty 0 m U hUo hUcov
   · obtain ⟨t₀, ht₀⟩ := ne_empty_iff_nonempty.1 hTe
     obtain ⟨g, hg⟩ := hTc.exists_eq_range ⟨t₀, ht₀⟩
@@ -1031,7 +1031,7 @@ theorem zeroDimensional_lindelof_weaklyInfiniteDimensional [LindelofSpace X]
     simp only [mem_iUnion, mem_univ, iff_true]
     by_cases hxB : x ∈ B n
     · exact ⟨1, by simp [Set.disjoint_right.1 (hAB n).2.2 hxB]⟩
-    · exact ⟨0, by simp [hxB]⟩
+    · exact ⟨0, by simp only [Fin.isValue, ↓reduceIte, mem_compl_iff, hxB, not_false_eq_true]⟩
   have hUo : ∀ i : Fin 2, IsOpen (if i = 0 then (B n)ᶜ else (A n)ᶜ) := fun i ↦ by
     fin_cases i
     · exact (hAB n).2.1.isOpen_compl
@@ -1324,7 +1324,7 @@ theorem exists_clopen_sep_of_zeroDimensional_lindelof [LindelofSpace X] [ZeroDim
     simp only [mem_iUnion, mem_univ, iff_true]
     by_cases hxB : x ∈ B
     · exact ⟨1, by simp [Set.disjoint_right.1 hAB hxB]⟩
-    · exact ⟨0, by simp [hxB]⟩
+    · exact ⟨0, by simp only [Fin.isValue, ↓reduceIte, mem_compl_iff, hxB, not_false_eq_true]⟩
   have hUo : ∀ i : Fin 2, IsOpen (if i = 0 then Bᶜ else Aᶜ) := fun i ↦ by
     fin_cases i
     · exact hBc.isOpen_compl
@@ -1480,7 +1480,7 @@ theorem embeddableInRealLine_countableDimensional [EmbeddableInRealLine X] :
     ext x
     simp only [mem_iUnion, mem_univ, iff_true]
     by_cases hx : f x ∈ Q
-    · exact ⟨0, by simp [A, hx]⟩
+    · exact ⟨0, by simp only [preimage_compl, ↓reduceIte, mem_preimage, hx, A]⟩
     · exact ⟨1, by simp [A, hx]⟩
   have hQ_dense : Dense Q := Rat.denseRange_cast
   have hQc_dense : Dense Qᶜ := by
@@ -1637,7 +1637,7 @@ theorem connected_secondCountable_baire_countableDenseHomogeneous_homogeneous
     rcases hhzD with ⟨⟨w, hwO⟩, _, hweq⟩ | ⟨⟨w, hwc⟩, _, hweq⟩
     · have hhzO : h z ∈ O := hweq ▸ hwO
       obtain ⟨g, hg⟩ := hhzO
-      exact ⟨g.trans h.symm, by simp [hg]⟩
+      exact ⟨g.trans h.symm, by simp only [Homeomorph.trans_apply, hg, Homeomorph.symm_apply_apply]⟩
     · exact (hwc (by rw [show w = h z from hweq]; exact hhzcl)).elim
   have hOeqcl : O = closure O := Subset.antisymm subset_closure hclO_sub_O
   have hOeqU : O = U := Subset.antisymm hOsubU (hUsubclO.trans hclO_sub_O)
@@ -1760,7 +1760,7 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
     have hmul : (1 / ((N : ℝ) + 1)) * (b - a) < (η / (b - a)) * (b - a) :=
       mul_lt_mul_of_pos_right hN (by linarith)
     have hba : (b - a) ≠ 0 := by linarith
-    calc step = (1 / ((N : ℝ) + 1)) * (b - a) := by dsimp [step]; ring
+    calc step = (1 / ((N : ℝ) + 1)) * (b - a) := by dsimp only [step]; ring
       _ < (η / (b - a)) * (b - a) := hmul
       _ = η := div_mul_cancel₀ η hba
   have hstep_δ : step < δ / 3 := hstep_lt.trans_le (min_le_left _ _)
@@ -1777,8 +1777,8 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
     have hmul : ((N : ℝ) + 1) * step = b - a := mul_div_cancel₀ _ hNpos.ne'
     have hmid_mem : mid ∈ Icc a b := by
       constructor
-      · dsimp [mid]; nlinarith
-      · dsimp [mid]; nlinarith
+      · dsimp only [mid]; nlinarith
+      · dsimp only [mid]; nlinarith
     obtain ⟨i, hi⟩ := hLeb mid hmid_mem
     refine ⟨i, fun x hx ↦ hi ?_⟩
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
@@ -1809,7 +1809,7 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
     refine ⟨⟨k0, hk0lt⟩, ?_⟩
     simp only [J, mem_Ioo]
     have hba : b - a ≠ 0 := by linarith
-    have htx : x - a = t * (b - a) := by dsimp [t]; rw [div_mul_cancel₀ _ hba]
+    have htx : x - a = t * (b - a) := by dsimp only [t]; rw [div_mul_cancel₀ _ hba]
     by_cases hle : Nat.floor (t * ((N : ℝ) + 1)) ≤ N
     · have hk0eq : k0 = Nat.floor (t * ((N : ℝ) + 1)) := min_eq_right hle
       have hfl1 : (k0 : ℝ) ≤ t * ((N : ℝ) + 1) := hk0eq ▸ Nat.floor_le (by positivity)
@@ -1861,7 +1861,7 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
           have hkN : k.val ≤ N := Nat.lt_succ_iff.1 k.isLt
           omega
       exact (ncard_le_ncard hsub (toFinite _)).trans
-        ((ncard_insert_le _ _).trans (by simp))
+        ((ncard_insert_le _ _).trans (by simp only [ncard_singleton, Nat.reduceAdd, Std.le_refl]))
     · rw [not_nonempty_iff_eq_empty.1 hne, ncard_empty]
       exact Nat.zero_le 2
   · intro k x hx hlt

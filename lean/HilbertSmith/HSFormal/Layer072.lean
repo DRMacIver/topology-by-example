@@ -292,7 +292,7 @@ lemma u_comp_inr : u σ W Y ≫ inr (u σ W Y) = β' σ W Y + c' σ W Y := by
 `inlX : C_B ⟶ Σ C_B ⊂ U`). -/
 def K' : Homotopy (β' σ W Y) (-c' σ W Y) :=
   homotopyCongr ((inrCompHomotopy (u σ W Y) down_exists_rel).add (Homotopy.refl (-c' σ W Y)))
-    (by rw [u_comp_inr]; abel) (by simp)
+    (by rw [u_comp_inr]; abel) (by simp only [zero_add])
 
 lemma K'_hom (i k : ℤ) :
     (K' σ W Y).hom i k = (inrCompHomotopy (u σ W Y) down_exists_rel).hom i k := by
@@ -415,7 +415,7 @@ lemma ιY_nW : ιY σ W Y ≫ nW σ W Y = 0 := by
 /-- The null-homotopy `a' n_W = ι_A j_W inr ≃ 0`. -/
 def hπ : Homotopy (a' σ W Y ≫ nW σ W Y) 0 :=
   homotopyCongr ((inrCompHomotopy W.j down_exists_rel).compLeft σ.ιA)
-    (by rw [a', a, assoc, assoc, ιW_nW]) (by simp)
+    (by rw [a', a, assoc, assoc, ιW_nW]) (by simp only [comp_zero])
 
 /-- `π : Cone(a') ⟶ Cone(j_W)`, `(x_A, x_B, y_W, y_Y) ↦ (ι_A x_A + ι_B x_B, y_W)`. -/
 def π : cone (a' σ W Y) ⟶ cone W.j := desc (a' σ W Y) (nW σ W Y) (hπ σ W Y)
@@ -903,7 +903,7 @@ def ρ (a b : ℤ) (h : (ComplexShape.down ℤ).Rel a b) : (cone q).X a ⟶ K.X 
 lemma ρ_eq (a b b' : ℤ) (h : (ComplexShape.down ℤ).Rel a b)
     (h' : (ComplexShape.down ℤ).Rel a b') :
     S.ρ a b' h' = S.ρ a b h ≫ (K.XIsoOfEq (by simp at h h'; omega : b = b')).hom := by
-  obtain rfl : b' = b := by simp at h h'; omega
+  obtain rfl : b' = b := by simp only [ComplexShape.down_Rel] at h h'; omega
   simp only [homotopyCofiber_X, XIsoOfEq_rfl, Iso.refl_hom, comp_id]
 
 @[reassoc (attr := simp)]
@@ -953,7 +953,7 @@ def conePi (hc : eM ≫ q = q ≫ eQ) : cone q ⟶ cone q :=
 include heM heQ in
 lemma conePi_f (hc : eM ≫ q = q ≫ eQ) (m m' : ℤ) (h : (ComplexShape.down ℤ).Rel m m') :
     (S.conePi hc).f m = S.ρ m m' h ≫ i.f m' ≫ inlX q m' m h := by
-  obtain rfl : m' = m - 1 := by simp at h; omega
+  obtain rfl : m' = m - 1 := by simp only [ComplexShape.down_Rel] at h; omega
   rw [conePi, sub_f_apply, Homotopy.nullHomotopicMap'_f (down_rel_succ m) (down_rel_pred m)]
   apply ext_from_X q (m - 1) m h
   · simp only [hcone, comp_sub, comp_add, inlX_coneMap_f, homotopyCofiber_d,
@@ -990,7 +990,7 @@ include heK heM heQ in
 def coneDualInv : dualComplex J n K ⟶ dualComplex J (n + 1) (cone q) where
   f r := r.negOnePow • J.star (S.ρ (n + 1 - r) (n - r) (down_rel_sub n r))
   comm' r r' h := by
-    obtain rfl : r = r' + 1 := by simp at h; omega
+    obtain rfl : r = r' + 1 := by simp only [ComplexShape.down_Rel] at h; omega
     have hab : (ComplexShape.down ℤ).Rel (n + 1 - r') (n + 1 - (r' + 1)) := by simp; omega
     simp only [Linear.units_smul_comp, Linear.comp_units_smul, smul_smul,
       ← J.star_comp]
@@ -1047,7 +1047,7 @@ include heK heM hφ0 in
 def lam : dualComplex J n K ⟶ Q where
   f r := J.star (S.t (n - r)) ≫ φ.f r ≫ q.f r
   comm' r r' h := by
-    obtain rfl : r = r' + 1 := by simp at h; omega
+    obtain rfl : r = r' + 1 := by simp only [ComplexShape.down_Rel] at h; omega
     have e : J.star (S.t (n - (r' + 1))) ≫ J.star (M.d (n - r') (n - (r' + 1))) =
         J.star (K.d (n - r') (n - (r' + 1))) ≫ J.star (S.t (n - r')) +
           (J.star (S.t (n - (r' + 1))) ≫ J.star (M.d (n - r') (n - (r' + 1))) ≫

@@ -475,7 +475,7 @@ theorem not_uniqueSequentialLimitsSpace : ¬ UniqueSequentialLimitsSpace TwoEnde
     have hsw : swap ∘ u = u := by ext n; rfl
     rw [← hsw]
     exact (swap.continuous.tendsto colEnd).comp hcol
-  exact absurd (h.eq_of_tendsto hcol hrow) (by simp)
+  exact absurd (h.eq_of_tendsto hcol hrow) (by simp only [reduceCtorEq, not_false_eq_true])
 
 /-- The two-ended quadrant does not have closed retracts: projecting `(x, y)` to
 `(max x y, max x y)` and sending both ends to `rowEnd` retracts onto a non-closed set. -/
@@ -1099,11 +1099,11 @@ private theorem continuousAt_contractStage1_colEnd_pos {t₀ : I} (ht₀ : (t₀
   cases x with
   | rowEnd => exact False.elim hxM
   | colEnd =>
-    refine ⟨(s, s), ?_, by simp [contractStage1Fun, htne, s]⟩
+    refine ⟨(s, s), ?_, by simp only [one_div, contractStage1Fun, htne, ↓reduceIte, s]⟩
     rw [Metric.mem_ball, Prod.dist_eq, max_self, NNReal.dist_eq, hs_coe]
     exact lt_trans htε (half_lt_self hε)
   | pt p =>
-    refine ⟨psi s p, ?_, by simp [contractStage1Fun, htne, s]⟩
+    refine ⟨psi s p, ?_, by simp only [one_div, contractStage1Fun, htne, ↓reduceIte, s]⟩
     have hm : (M : ℝ) < ((max p.1 p.2 : ℝ≥0) : ℝ) := by
       have hp1 : (M : ℝ) < (p.1 : ℝ) := hxM
       exact lt_of_lt_of_le hp1 (by exact_mod_cast le_max_left p.1 p.2)

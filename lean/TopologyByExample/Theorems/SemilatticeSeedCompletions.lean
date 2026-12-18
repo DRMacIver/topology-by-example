@@ -370,7 +370,7 @@ private theorem coveringDimLe_zero_of_compact_zeroDim {X : Type*} [TopologicalSp
     apply eq_univ_of_forall
     intro z
     obtain ⟨x, hxF, hzx⟩ := mem_iUnion₂.mp (hFcov (mem_univ z))
-    exact mem_iUnion.mpr ⟨idx x, mem_iUnion₂.mpr ⟨x, hxF, by simpa using hzx⟩⟩
+    exact mem_iUnion.mpr ⟨idx x, mem_iUnion₂.mpr ⟨x, hxF, by simpa only [↓reduceIte] using hzx⟩⟩
   let V : Fin m → Set X := fun i ↦ A i \ ⋃ j : {j : Fin m // j < i}, A j.val
   have hVo : ∀ i, IsOpen (V i) := fun i ↦
     (hAcl i).isOpen.sdiff (isClosed_iUnion_of_finite fun j ↦ (hAcl j.val).isClosed)
@@ -681,7 +681,7 @@ theorem deletedTychonoffPlank_finiteDimensionalSpace :
       calc {i : Fin m | p ∈ V i}.ncard
           ≤ ({i : Fin m | p ∈ Whor i} ∪ {iTop}).ncard := ncard_le_ncard hsub
         _ ≤ {i : Fin m | p ∈ Whor i}.ncard + ({iTop} : Set (Fin m)).ncard := ncard_union_le _ _
-        _ ≤ 1 + 1 := Nat.add_le_add hhor_le (by simp)
+        _ ≤ 1 + 1 := Nat.add_le_add hhor_le (by simp only [ncard_singleton, Std.le_refl])
         _ = 1 + 1 := rfl
 
 /-- The countable particular point topology is not finite-dimensional: every nonempty open set
@@ -989,7 +989,7 @@ theorem figureEight_not_locallyOrderableSpace : ¬LocallyOrderableSpace FigureEi
   have hcont : ∀ b : Bool, Continuous (Bouquet.petal b) := fun b ↦
     continuous_def.mpr fun V hV ↦ (Bouquet.isOpen_iff V).mp hV b
   have hopen0 : ∀ b : Bool, (Bouquet.petal b ⁻¹' W) ∈ 𝓝 (0 : I) := fun b ↦
-    ((hWo.preimage (hcont b)).mem_nhds (by simpa [Bouquet.petal_zero] using hWc))
+    ((hWo.preimage (hcont b)).mem_nhds (by simpa only [mem_preimage, Bouquet.petal_zero] using hWc))
   have hopen1 : (Bouquet.petal false ⁻¹' W) ∈ 𝓝 (1 : I) :=
     ((hWo.preimage (hcont false)).mem_nhds (by simpa [Bouquet.petal_one] using hWc))
   obtain ⟨δ₀, hδ₀pos, hδ₀⟩ := Metric.mem_nhds_iff.mp (hopen0 false)
@@ -1573,7 +1573,7 @@ theorem antipodalSignTriples_not_semiregularSpace :
     have hmU : SignTriples.project m ∈ U := by
       cases h : s.val.1 with
       | zero =>
-        have ham : a ≤ m := ⟨Or.inr (by simp [a, m, h, fill]), Or.inl rfl, Or.inl rfl⟩
+        have ham : a ≤ m := ⟨Or.inr (by simp only [ne_eq, h, fill, a, m]), Or.inl rfl, Or.inl rfl⟩
         exact hUpre ham haU
       | mark k =>
         cases k
@@ -1583,7 +1583,7 @@ theorem antipodalSignTriples_not_semiregularSpace :
             rw [h]; rfl
           have : SignTriples.project (SignTriples.opposite m) ∈ U := hUpre ham haU
           rwa [SignTriples.project_eq_iff.mpr (Or.inr rfl)] at this
-        · have ham : a ≤ m := ⟨Or.inr (by simp [a, m, h, fill]), Or.inl rfl, Or.inl rfl⟩
+        · have ham : a ≤ m := ⟨Or.inr (by simp only [ne_eq, h, fill, a, m]), Or.inl rfl, Or.inl rfl⟩
           exact hUpre ham haU
     exact ⟨SignTriples.project m, hmV, hmU⟩
   have hU_univ : U = univ := by
@@ -1866,7 +1866,7 @@ theorem freeUltrafilter_stronglyLocallyHomogeneousSpace :
         exact UltrafilterTopology.mem_filter.mpr (Filter.hyperfilter_le_cofinite ht)
       have hcof : ({a, b}ᶜ : Set (UltrafilterTopology (Filter.hyperfilter ℕ))) ∈
           UltrafilterTopology.filter (Filter.hyperfilter ℕ) :=
-        hfree (by simp [mem_cofinite])
+        hfree (by simp only [mem_cofinite, compl_compl, finite_insert, finite_singleton])
       refine Filter.mem_of_superset (Filter.inter_mem hsF hcof) fun z ⟨hzs, hzab⟩ ↦ ?_
       have hza : z ≠ a := fun h ↦ hzab (Or.inl h)
       have hzb : z ≠ b := fun h ↦ hzab (Or.inr h)
@@ -1918,7 +1918,7 @@ theorem doublePointedCocountable_stronglyLocallyHomogeneousSpace :
   let τ : WithTopology Bool ⊤ ≃ WithTopology Bool ⊤ :=
     if a.2 = b.2 then Equiv.refl _ else Equiv.swap a.2 b.2
   have hτ_inv : ∀ c, τ (τ c) = c := fun c ↦ by
-    dsimp [τ]; split_ifs
+    dsimp only [τ]; split_ifs
     · rfl
     · exact Equiv.swap_apply_self _ _ _
   have hsw_mem : ∀ z : CocountableTopology ℝ, z = a.1 ∨ z = b.1 → sw z = a.1 ∨ sw z = b.1 := by

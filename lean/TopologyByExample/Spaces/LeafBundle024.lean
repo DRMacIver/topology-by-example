@@ -482,7 +482,7 @@ theorem eq_origin_of_halfPlane_and_circle {p : CircleHalfPlane}
   ext
   · have hy : p.val.2 = 0 := le_antisymm (y_le_zero_of_circle hC) hH
     rw [hy] at hC
-    dsimp [origin]
+    dsimp only [origin]
     nlinarith [sq_nonneg p.val.1]
   · exact le_antisymm (y_le_zero_of_circle hC) hH
 
@@ -653,12 +653,12 @@ theorem exists_angle_of_circle {p : CircleHalfPlane}
   · refine ⟨w.arg, ⟨hnonneg, lt_of_le_of_lt (Complex.arg_le_pi w) (by linarith [Real.pi_pos])⟩, ?_⟩
     ext
     · exact hsin
-    · dsimp [circleParam]; linarith
+    · dsimp only [circleParam]; linarith
   · push Not at hnonneg
     refine ⟨w.arg + 2 * Real.pi, ⟨by linarith [Complex.neg_pi_lt_arg w], by linarith⟩, ?_⟩
     ext
-    · dsimp [circleParam]; rw [Real.sin_add_two_pi]; exact hsin
-    · dsimp [circleParam]; rw [Real.cos_add_two_pi]; linarith
+    · dsimp only [circleParam]; rw [Real.sin_add_two_pi]; exact hsin
+    · dsimp only [circleParam]; rw [Real.cos_add_two_pi]; linarith
 
 /-- Injective arc along `S¹` between two distinct angles `θ₁, θ₂ ∈ [0, 2π)`. -/
 def circleArc (θ₁ θ₂ : ℝ) : Path (circleParam θ₁) (circleParam θ₂) where
@@ -728,14 +728,14 @@ private theorem exists_good_path_H_to_C {a b : CircleHalfPlane}
     by_cases hs : (s : ℝ) ≤ 1 / 2 <;> by_cases ht : (t : ℝ) ≤ 1 / 2
     · simp only [p, Path.trans_apply, hs, ht, ↓reduceDIte] at hst
       have := halfPlaneSeg_injective haH le_rfl ha0 hst
-      ext; have := congrArg Subtype.val this; dsimp at this; linarith
+      ext; have := congrArg Subtype.val this; dsimp only at this; linarith
     · push Not at ht
       simp only [p, Path.trans_apply, hs, not_le.mpr ht, ↓reduceDIte] at hst
       have h1 : 0 ≤ (p₁ ⟨2 * (s : ℝ), by constructor <;> linarith [s.property.1]⟩).val.2 :=
         add_nonneg (mul_nonneg (sub_nonneg.mpr (by linarith)) haH)
           (mul_nonneg (by linarith [s.property.1]) le_rfl)
       have h2 := hp₂_y ⟨2 * (t : ℝ) - 1, by constructor <;> linarith [t.property.2]⟩
-        (by dsimp; linarith)
+        (by dsimp only; linarith)
       rw [hst] at h1
       linarith
     · push Not at hs
@@ -744,13 +744,13 @@ private theorem exists_good_path_H_to_C {a b : CircleHalfPlane}
         add_nonneg (mul_nonneg (sub_nonneg.mpr (by linarith)) haH)
           (mul_nonneg (by linarith [t.property.1]) le_rfl)
       have h2 := hp₂_y ⟨2 * (s : ℝ) - 1, by constructor <;> linarith [s.property.2]⟩
-        (by dsimp; linarith)
+        (by dsimp only; linarith)
       rw [← hst] at h1
       linarith
     · push Not at hs ht
       simp only [p, Path.trans_apply, not_le.mpr hs, not_le.mpr ht, ↓reduceDIte] at hst
       have := circleArc_injective ⟨le_rfl, by positivity⟩ hθ hθpos.ne hst
-      ext; have := congrArg Subtype.val this; dsimp at this; linarith
+      ext; have := congrArg Subtype.val this; dsimp only at this; linarith
   refine ⟨p, hinj, fun hz ↦ ?_⟩
   have hz₁ : zPt ∈ range p₁ := by
     obtain ⟨u, hu⟩ := hz
@@ -768,7 +768,7 @@ private theorem exists_good_path_H_to_C {a b : CircleHalfPlane}
   · push Not at hle
     simp only [p, Path.trans_apply, not_le.mpr hle, ↓reduceDIte] at hq0
     have hlt := hp₂_y ⟨2 * (u : ℝ) - 1, by constructor <;> linarith [u.property.2]⟩
-      (by dsimp; linarith)
+      (by dsimp only; linarith)
     have hq0' : (p₂ ⟨2 * (u : ℝ) - 1, by constructor <;> linarith [u.property.2]⟩).val.2 = 0 := hq0
     linarith
 
@@ -842,7 +842,7 @@ def circleRetractFun (p : CircleHalfPlane) : Circle :=
     rw [Complex.norm_def, Complex.normSq_apply]
     have hC : p.val.1 ^ 2 + (p.val.2 + 1) ^ 2 = 1 := p.property.resolve_left h
     have : (p.val.2 + 1) * (p.val.2 + 1) + p.val.1 * p.val.1 = 1 := by nlinarith
-    simp [this])⟩
+    simp only [this, Real.sqrt_one])⟩
 
 theorem circleRetractFun_of_nonneg {p : CircleHalfPlane} (h : 0 ≤ p.val.2) :
     circleRetractFun p = 1 := by
@@ -893,7 +893,7 @@ theorem circleRetract_comp_circleIncl :
   have hC : (circleIncl w).val.1 ^ 2 + ((circleIncl w).val.2 + 1) ^ 2 = 1 := by
     have h := Circle.normSq_coe w
     rw [Complex.normSq_apply] at h
-    dsimp [circleIncl]
+    dsimp only [circleIncl, ContinuousMap.coe_mk]
     nlinarith
   rw [circleRetractFun_coe_of_circle hC]
   apply Complex.ext <;> simp [circleIncl]
@@ -981,7 +981,7 @@ theorem embeddedArcConnected : ArcConnectedSpace Space := by
   refine ⟨p.map ClusterSpace.continuous_mk,
     ClusterSpace.isEmbedding_of_path p hinj (fun _ ↦ by
       change (range p ∩ ∅).Finite
-      simp)⟩
+      simp only [empty_subset, inf_of_le_right, finite_empty])⟩
 
 /-- `Y_D(S¹)` is semiregular. -/
 theorem semiregularSpace : SemiregularSpace Space :=
@@ -1022,8 +1022,8 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace Space :=
 /-- `Y_D(S¹)` does not have trivial first homology. -/
 theorem not_trivialFirstHomologySpace : ¬TrivialFirstHomologySpace Space :=
   CircleHalfPlane.not_trivialFirstHomologySpace_cluster clusterData
-    (fun n ↦ by dsimp [clusterData, CircleHalfPlane.dPt]; positivity)
-    (by dsimp [clusterData, CircleHalfPlane.zPt]; norm_num)
+    (fun n ↦ by dsimp only [clusterData, CircleHalfPlane.dPt]; positivity)
+    (by dsimp only [clusterData, CircleHalfPlane.zPt]; norm_num)
     (fun _ h ↦ h.elim)
 
 end Space
@@ -1377,8 +1377,8 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace Space :=
 /-- `Y_{D,z}(S¹)` does not have trivial first homology. -/
 theorem not_trivialFirstHomologySpace : ¬TrivialFirstHomologySpace Space :=
   CircleHalfPlane.not_trivialFirstHomologySpace_cluster clusterData
-    (fun n ↦ by dsimp [clusterData, CircleHalfPlane.dPt]; positivity)
-    (by dsimp [clusterData, CircleHalfPlane.zPt]; norm_num)
+    (fun n ↦ by dsimp only [clusterData, CircleHalfPlane.dPt]; positivity)
+    (by dsimp only [clusterData, CircleHalfPlane.zPt]; norm_num)
     (fun _ hb ↦ by rw [hb.2])
 
 end Space
@@ -1886,7 +1886,7 @@ theorem equal_poles (f : C(Space, ℝ)) : f (pole true) = f (pole false) := by
     induction n using Int.induction_on with
     | zero => rfl
     | succ n ih => exact (step _).symm.trans ih
-    | pred n ih => exact (step _).trans (by simpa using ih)
+    | pred n ih => exact (step _).trans (by simpa only [sub_add_cancel] using ih)
   have ends (e : Bool) : f (pole e) = f (vertex 0 x) := by
     by_contra h
     obtain ⟨k, hk⟩ := op.mp ((isClosed_singleton (x := f (vertex 0 x))).isOpen_compl.preimage
@@ -2009,7 +2009,7 @@ def covers : block.Assignment where
 abbrev Words := block.Space
 
 instance : Nonempty block.Letter :=
-  ⟨⟨vertex 0 (fun _ ↦ false), fun _ ↦ by simp [block]⟩⟩
+  ⟨⟨vertex 0 (fun _ ↦ false), fun _ ↦ by simp only [block, ne_eq, reduceCtorEq, not_false_eq_true]⟩⟩
 
 /-- The inherited covers give a Moore space. -/
 theorem moore : Develop.Moore Words := block.moore covers

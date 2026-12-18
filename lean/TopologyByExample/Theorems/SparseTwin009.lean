@@ -334,7 +334,7 @@ theorem effros_mem_interior_closure {G Y : Type*}
   have hmul_cont : Continuous (fun p : G × G ↦ p.1⁻¹ * p.2) :=
     (continuous_inv.comp continuous_fst).mul continuous_snd
   have hpre : (fun p : G × G ↦ p.1⁻¹ * p.2) ⁻¹' W ∈ 𝓝 ((1 : G), (1 : G)) :=
-    (hWo.preimage hmul_cont).mem_nhds (by simpa using hW1)
+    (hWo.preimage hmul_cont).mem_nhds (by simpa only [mem_preimage, inv_one, mul_one] using hW1)
   rw [nhds_prod_eq] at hpre
   obtain ⟨V₁, hV₁, V₂, hV₂, hV12⟩ := Filter.mem_prod_iff.1 hpre
   let V : Set G := interior V₁ ∩ interior V₂
@@ -355,7 +355,7 @@ theorem effros_mem_interior_closure {G Y : Type*}
     obtain ⟨x, hxV, hxD⟩ := hDd.inter_open_nonempty _ hopen ⟨g, hgmem⟩
     rw [hd_range] at hxD
     obtain ⟨k, rfl⟩ := hxD
-    exact ⟨k, (d k)⁻¹ * g, hxV, by simp⟩
+    exact ⟨k, (d k)⁻¹ * g, hxV, by simp only [mul_inv_cancel_left]⟩
   have hOcov : range (fun g ↦ act g y₀) ⊆
       ⋃ k : ℕ, (hhomeo (d k)) '' ((fun h ↦ act h y₀) '' V) := by
     rintro _ ⟨g, rfl⟩
@@ -412,7 +412,7 @@ theorem effros_nhds_of_transitive {G Z : Type*}
   have hqp_cont : Continuous (fun pq : G × G ↦ pq.1⁻¹ * pq.2) :=
     (continuous_inv.comp continuous_fst).mul continuous_snd
   obtain ⟨r, hrpos, hrU⟩ := Metric.isOpen_iff.1 (hUo.preimage hqp_cont) ((1 : G), (1 : G))
-    (by simpa using hU1)
+    (by simpa only [mem_preimage, inv_one, mul_one] using hU1)
   have hnbhd : ∀ (g : G) (ε : ℝ), 0 < ε →
       ∃ W : Set G, IsOpen W ∧ (1 : G) ∈ W ∧ ∀ h ∈ W, dist (h * g) g < ε := by
     intro g ε hε
@@ -928,7 +928,7 @@ theorem LocallyFinite.isLCSet_iUnion {ι : Type*} {F : ι → Set X} (hf : Local
 
 /-- The empty set is σ-locally compact. -/
 theorem sigmaLC_empty : SigmaLC (∅ : Set X) :=
-  ⟨fun _ => ∅, fun _ => isLCSet_empty, by simp⟩
+  ⟨fun _ => ∅, fun _ => isLCSet_empty, by simp only [iUnion_empty]⟩
 
 /-- A closed locally compact set is σ-locally compact. -/
 theorem IsLCSet.sigmaLC {F : Set X} (hF : IsLCSet F) : SigmaLC F :=

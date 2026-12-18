@@ -981,7 +981,7 @@ private theorem prism_zero_of_mapsTo (u v : E → E) (f : List E → V) (l : Lis
     have hxs : ∀ z ∈ xs, z ∈ U := fun z hz ↦ hl z (List.mem_cons_of_mem _ hz)
     rw [prism, hzero, ih, sub_zero]
     · intro ys hys
-      exact hzero _ (by simpa [hu hx] using hys)
+      exact hzero _ (by simpa only [List.mem_cons, forall_eq_or_imp, hu hx, true_and] using hys)
     · exact hxs
     · intro z hz
       simp only [List.mem_cons, List.mem_map] at hz
@@ -1510,7 +1510,7 @@ instance : PathConnectedSpace (PathCover x) where
       induction p using Path.Homotopic.Quotient.ind with
       | mk p =>
         exact ⟨⟨⟨initial (.refl x) p, continuous_initial _ _⟩, initial_zero _ _,
-          (initial_one _ _).trans (by simp)⟩⟩
+          (initial_one _ _).trans (by simp only [Path.Homotopic.Quotient.refl_trans])⟩⟩
     exact (h e).symm.trans (h f)
 
 section
@@ -1785,7 +1785,7 @@ private theorem descend (cs : List (E → ZMod p))
       (hc c List.mem_cons_self)
     obtain ⟨L, hL, h⟩ := equiv_primitive (p := p) K hK
     obtain ⟨t, ht, ht'⟩ := ih (fun d hm ↦ hc d (List.mem_cons_of_mem c hm)) (!b) (cob g)
-      hgc hgn (by simpa using hgo) hgd hl L hL
+      hgc hgn (by simpa only [Bool.not_not] using hgo) hgd hl L hL
     let a : List E → V p := fun l ↦ g l - op p (!b) (t l)
     have ha : EquivC a := by
       intro k l
@@ -1802,7 +1802,7 @@ private theorem descend (cs : List (E → ZMod p))
     have he : g l - op p (!b) (t l) = cob s l := sub_eq_zero.mp (hU l hl')
     change f l - op p b (cob s l) = 0
     rw [← he, map_sub, show op p b (g l) = f l from hgf l,
-      show op p b (op p (!b) (t l)) = 0 by simpa using op_op (!b) (t l)]
+      show op p b (op p (!b) (t l)) = 0 by simpa only [Bool.not_not] using op_op (!b) (t l)]
     simp only [sub_zero, sub_self]
 
 /-- On a contractible space there is no finite family of equivariant colourings
@@ -1897,7 +1897,7 @@ private theorem unique_inner (hp : IsCoveringMap p) {i j : hX.cell n}
   have hij : i = j := by
     by_contra hne
     have hd := disjoint_openCell_of_ne (C := (univ : Set X)) (i := i) (j := j)
-      (by simpa using hne)
+      (by simpa only [ne_eq, Sigma.mk.injEq, heq_eq_eq, true_and] using hne)
     exact disjoint_left.mp hd ⟨x.val, h₁, ha⟩ ⟨y.val, h₂, rfl⟩
   subst j
   rw [← hX.source_eq n i] at h₁ h₂
@@ -2138,7 +2138,7 @@ theorem free_action_torsionFree [LocallyPathConnectedSpace X]
     exact he i
   · intro e
     obtain ⟨i, hi⟩ := hl e
-    exact ⟨c i, List.mem_map.mpr ⟨i, by simp, rfl⟩, hi⟩
+    exact ⟨c i, List.mem_map.mpr ⟨i, by simp only [Finset.mem_toList, Finset.mem_univ], rfl⟩, hi⟩
 
 /-- At each base point of an aspherical compact CW complex the path-class covering
 is contractible. -/

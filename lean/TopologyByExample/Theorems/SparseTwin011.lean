@@ -100,7 +100,7 @@ private theorem finite_at_stage {α : Type*} (S : ℕ → Set α) (hS : Monotone
     (t : Finset α) (ht : (t : Set α) ⊆ ⋃ n, S n) : ∃ n, (t : Set α) ⊆ S n := by
   classical
   induction t using Finset.induction_on with
-  | empty => exact ⟨0, by simp⟩
+  | empty => exact ⟨0, by simp only [Finset.coe_empty, empty_subset]⟩
   | @insert a t ha ih =>
     obtain ⟨i, hi⟩ := mem_iUnion.mp (ht (Finset.mem_insert_self a t))
     obtain ⟨j, hj⟩ := ih (fun _ hx ↦ ht (Finset.mem_insert_of_mem hx))
@@ -995,7 +995,7 @@ theorem free_of_regular_rows {X I : Type} [LinearOrder I] [Nonempty I] (F : X �
     rw [← rule n] at hh
     exact hh p j hj y hy
   obtain ⟨i,hcut⟩ := bound_small_colors (I := I) (s := range (fun n => (A n).cutoff))
-    (mk_range_le.trans_lt (by simpa using hω.trans_lt hcof))
+    (mk_range_le.trans_lt (by simpa only [mk_eq_aleph0] using hω.trans_lt hcof))
   let pts (n : ℕ) (p : (r n).out) := (A n).point (i,p)
   have hp (n p) : pts n p ∈ G n := (A n).mem _
   have back (m n : ℕ) (hmn : m < n) (p : (r m).out) (q : (r n).out) :
@@ -1434,7 +1434,7 @@ theorem mem_limitSet {C : ℕ → OpenChain X} {x : X}
 /-- Each link of a chain is nonempty. -/
 theorem OpenChain.nonempty_link (C : OpenChain X) (i : Fin C.length) :
     (C.link i).Nonempty := by
-  simpa using (C.inter_nonempty i i).mpr ⟨by omega, by omega⟩
+  simpa only [Std.le_refl, inf_of_le_left] using (C.inter_nonempty i i).mpr ⟨by omega, by omega⟩
 
 /-- Small links cannot cross two sets separated by more than the mesh. -/
 theorem OpenChain.subset_or_subset_of_small_mesh (C : OpenChain Y) {U V : Set Y}
@@ -1468,7 +1468,7 @@ theorem OpenChain.subset_or_subset_of_small_mesh (C : OpenChain Y) {U V : Set Y}
         rcases hs ⟨n + 1, hn⟩ with hS | hT
         · exact hS
         · obtain ⟨x, hxi, hxj⟩ := (C.inter_nonempty ⟨n, hn'⟩ ⟨n + 1, hn⟩).mpr
-            ⟨by simp; omega, by simp⟩
+            ⟨by simp only; omega, by simp only [Std.le_refl]⟩
           exact (hST.notMem_of_mem_left (hi hn' hxi) (hT hxj)).elim
     exact iUnion_subset fun i ↦ hall i.val i.isLt
   rcases hsides ⟨0, C.length_pos⟩ with hU | hV
@@ -1904,7 +1904,7 @@ theorem mem_factor_or_exists_reducedList [Nonempty ι] (hφ : ∀ i, Injective (
     apply w.ne_one p hp
     have hset : p.2 ∈ d.set p.1 := w.normalized p.1 p.2 hp
     have hc := (d.compl p.1).1 (a₁ := (⟨p.2, hmem⟩, ⟨1, d.one_mem p.1⟩))
-      (a₂ := (⟨1, one_mem _⟩, ⟨p.2, hset⟩)) (by simp)
+      (a₂ := (⟨1, one_mem _⟩, ⟨p.2, hset⟩)) (by simp only [mul_one, one_mul])
     simpa only using congrArg (fun z => (z.1 : G p.1)) hc
   have hchain : (w.toList.map Sigma.fst).IsChain (· ≠ ·) :=
     (List.isChain_map Sigma.fst).2 w.chain_ne
@@ -1918,7 +1918,7 @@ theorem mem_factor_or_exists_reducedList [Nonempty ι] (hφ : ∀ i, Injective (
   · right
     refine ⟨⟨p.1, φ p.1 w.head * p.2⟩ :: q :: r, ⟨?_, ?_⟩, by simp, ?_⟩
     · rintro x (_ | ⟨_, hx⟩)
-      · exact (not_mem_range_of_mul_mem (hnot p (by simp [hw])) _).1
+      · exact (not_mem_range_of_mul_mem (hnot p (by simp only [hw, List.mem_cons, true_or])) _).1
       · exact hnot x (by rw [hw]; exact List.mem_cons_of_mem _ hx)
     · simpa only [ne_eq, List.map_cons, List.isChain_cons_cons, hw] using hchain
     · rw [hg, hw]
@@ -1937,12 +1937,12 @@ theorem exists_conj_cyclicallyReduced :
   | _ n ih =>
   intro l hlen hl hn
   rcases l with _ | ⟨p, t⟩
-  · simp at hlen; omega
+  · simp only [List.length_nil] at hlen; omega
   rcases List.eq_nil_or_concat t with rfl | ⟨m, q, rfl⟩
-  · simp at hlen; omega
+  · simp only [List.length_cons, List.length_nil, zero_add] at hlen; omega
   rw [List.concat_eq_append] at hl hlen ⊢
   by_cases hpq : p.1 ≠ q.1
-  · exact ⟨1, Or.inr ⟨p, q, m, hl, hpq, by simp⟩⟩
+  · exact ⟨1, Or.inr ⟨p, q, m, hl, hpq, by simp only [one_mul, inv_one, mul_one]⟩⟩
   push Not at hpq
   obtain ⟨i, x⟩ := p
   obtain ⟨j, y⟩ := q
@@ -1969,7 +1969,7 @@ theorem exists_conj_cyclicallyReduced :
     obtain ⟨m', ⟨k, z⟩, hm'⟩ : ∃ m' r, r0 :: m1 = m' ++ [r] := by
       rcases List.eq_nil_or_concat (r0 :: m1) with h0 | ⟨m', r, h1⟩
       · simp only [reduceCtorEq] at h0
-      · exact ⟨m', r, by simpa using h1⟩
+      · exact ⟨m', r, by simpa only [List.concat_eq_append] using h1⟩
     have hnotm : ∀ r ∈ m' ++ [⟨k, z⟩], r.2 ∉ (φ r.1).range := by
       rw [← hm']
       exact fun r hr => hnot r (List.mem_cons_of_mem _ (List.mem_append_left _ hr))

@@ -537,13 +537,13 @@ theorem scottTopologySpace_sum_iff :
   refine ⟨fun h ↦ ⟨⟨fun U ↦ ?_⟩, ⟨fun U ↦ ?_⟩⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
   · have hopen : IsOpen U ↔ IsOpen (Sum.inl '' U : Set (X ⊕ Y)) :=
       ⟨IsOpenEmbedding.inl.isOpenMap U, fun hU ↦ by
-        simpa [preimage_image_eq _ Sum.inl_injective] using hU.preimage continuous_inl⟩
+        simpa only [preimage_image_eq _ Sum.inl_injective] using hU.preimage continuous_inl⟩
     rw [hopen, h.isOpen_iff_isScottOpenSpec, isScottOpenSpec_sum_iff,
       preimage_image_eq _ Sum.inl_injective, preimage_inr_image_inl]
     exact ⟨And.left, fun hU ↦ ⟨hU, IsOpen.isSaturated isOpen_empty, fun _ _ _ _ _ h ↦ h.elim⟩⟩
   · have hopen : IsOpen U ↔ IsOpen (Sum.inr '' U : Set (X ⊕ Y)) :=
       ⟨IsOpenEmbedding.inr.isOpenMap U, fun hU ↦ by
-        simpa [preimage_image_eq _ Sum.inr_injective] using hU.preimage continuous_inr⟩
+        simpa only [preimage_image_eq _ Sum.inr_injective] using hU.preimage continuous_inr⟩
     rw [hopen, h.isOpen_iff_isScottOpenSpec, isScottOpenSpec_sum_iff,
       preimage_inl_image_inr, preimage_image_eq _ Sum.inr_injective]
     exact ⟨And.right, fun hU ↦ ⟨⟨IsOpen.isSaturated isOpen_empty, fun _ _ _ _ _ h ↦ h.elim⟩, hU⟩⟩
@@ -1156,7 +1156,7 @@ private theorem isScottOpenSpec_image_some_iff {U : Set X} :
               specLE_some_some_iff.1 (hu _ ⟨d, hd, rfl⟩))⟩
     obtain ⟨_, ⟨d, hd, rfl⟩, hdU⟩ := hdir (some '' D) (hDne.image _) hD'dir (some s) hlub
       ⟨s, hsU, rfl⟩
-    exact ⟨d, hd, by simpa using hdU⟩
+    exact ⟨d, hd, by simpa only [mem_image, some_inj, exists_eq_right] using hdU⟩
   · rintro ⟨hsat, hdir⟩
     refine ⟨isSaturated_iff.2 ⟨fun hp ↦ by simp at hp, by simpa using hsat⟩,
       fun D hDne hDdir s hs hsU ↦ ?_⟩
@@ -1197,13 +1197,13 @@ instance [ScottTopologySpace X] : ScottTopologySpace (OpenExtension X) where
         exact isOpen_univ
     · rw [← image_some_preimage_some hp, isScottOpenSpec_image_some_iff,
         ← ScottTopologySpace.isOpen_iff_isScottOpenSpec]
-      exact ⟨fun h ↦ by simpa using h.1, isOpen_image_some⟩
+      exact ⟨fun h ↦ by simpa only [preimage_some_image_some] using h.1, isOpen_image_some⟩
 
 /-- The open extension of `X` has the Scott topology if and only if `X` does. -/
 theorem scottTopologySpace_iff : ScottTopologySpace (OpenExtension X) ↔ ScottTopologySpace X := by
   refine ⟨fun h ↦ ⟨fun U ↦ ?_⟩, fun _ ↦ inferInstance⟩
   have hopen : IsOpen U ↔ IsOpen (some '' U) :=
-    ⟨isOpen_image_some, fun hU ↦ by simpa using hU.1⟩
+    ⟨isOpen_image_some, fun hU ↦ by simpa only [preimage_some_image_some] using hU.1⟩
   rw [hopen, h.isOpen_iff_isScottOpenSpec, isScottOpenSpec_image_some_iff]
 
 /-- The open extension of a $B$-space is a $B$-space. -/
@@ -1229,7 +1229,7 @@ theorem bSpace_iff : BSpace (OpenExtension X) ↔ BSpace X := by
   obtain ⟨y, hyU, rfl⟩ := hz
   rw [saturation_singleton_some] at hopen hxz
   obtain ⟨x', hx', hEq⟩ := hxz
-  exact ⟨y, hyU, by simpa using hopen.1, some_injective hEq ▸ hx'⟩
+  exact ⟨y, hyU, by simpa only [preimage_some_image_some] using hopen.1, some_injective hEq ▸ hx'⟩
 
 /-- The open extension of a $C$-space is a $C$-space. -/
 instance [CSpace X] : CSpace (OpenExtension X) where
@@ -2704,7 +2704,7 @@ theorem wellFilteredSpace_prod_of_finite_right [WellFilteredSpace X] [Finite Y] 
       induction s using Finset.induction_on with
       | empty =>
         obtain ⟨K₀, hK₀⟩ := h𝒦ne
-        exact ⟨K₀, hK₀, by simp⟩
+        exact ⟨K₀, hK₀, by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true]⟩
       | @insert y s _ ih =>
         obtain ⟨K₁, hK₁, hK₁s⟩ := ih
         obtain ⟨K₂, hK₂, h21, h2y⟩ := h𝒦dir K₁ hK₁ (Ky y) (hKy y)

@@ -480,12 +480,12 @@ lemma star_sndX_ΨF (r : ℤ) :
 @[reassoc (attr := simp)]
 lemma star_fstX_ΨF (r k : ℤ) (hk : (ComplexShape.down ℤ).Rel (N + 1 + 1 - r) k) :
     J.star (fstX T.i₀ (N + 1 + 1 - r) k hk) ≫ T.ΨF r =
-      (X₀.D.XIsoOfEq (by simp at hk; omega : k = N + 1 - r)).hom ≫
+      (X₀.D.XIsoOfEq (by simp only [ComplexShape.down_Rel] at hk; omega : k = N + 1 - r)).hom ≫
       ((r + 1).negOnePow • (relTop X₀.δφ r ≫ T.i₀.f r ≫ inrX T.i₁ r) +
         r.negOnePow • (J.star (X₀.j.f (N + 1 - r)) ≫
           (P.C.XIsoOfEq (by omega : N + 1 - r = N - (r - 1))).hom ≫ P.φ.f (r - 1) ≫
             X₁.j.f (r - 1) ≫ inlX T.i₁ (r - 1) r (down_rel_pred r))) := by
-  obtain rfl : k = N + 1 - r := by simp at hk; omega
+  obtain rfl : k = N + 1 - r := by simp only [ComplexShape.down_Rel] at hk; omega
   simp only [homotopyCofiber_X, ΨF, comp_add, Linear.comp_units_smul, cone.star_fstX_inrX_assoc,
       zero_comp, add_zero, cone.star_fstX_inlX_assoc, zero_add, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
@@ -666,7 +666,7 @@ lemma inr_comp_coneZeroSnd (B D : ChainComplex V ℤ) : inr (0 : B ⟶ D) ≫ co
 
 /-- For the cone of a zero map, the Kar idempotent `0 ⊕ p` factors through `D`. -/
 lemma coneMap_zero_eq {B D : ChainComplex V ℤ} (p : D ⟶ D) :
-    coneMap (j := (0 : B ⟶ D)) (j' := (0 : B ⟶ D)) 0 p (by simp) =
+    coneMap (j := (0 : B ⟶ D)) (j' := (0 : B ⟶ D)) 0 p (by simp only [comp_zero, zero_comp]) =
       coneZeroSnd B D ≫ p ≫ inr (0 : B ⟶ D) := by
   ext n
   rw [coneMap_f _ n (n - 1) (down_rel_pred n)]
@@ -701,7 +701,7 @@ def cylinder (X : PairData P) : TriadOn X X where
   i₁ := X.pD
   i₁_kar := by simp only [PairData.pD_idem]
   comm := rfl
-  δφ := Homotopy.ofEq (by ext r; simp [triadCycle_f])
+  δφ := Homotopy.ofEq (by ext r; simp only [dualComplex_X, triadCycle_f, sub_self, zero_f])
   δφ_kar r r' := by simp only [dualComplex_X, dualHom_f, Homotopy.ofEq, Pi.zero_apply, zero_comp,
       comp_zero]
   symm := by
@@ -712,7 +712,7 @@ def cylinder (X : PairData P) : TriadOn X X where
 
 /-- The Kar idempotent of `Cone(p_D)` is null-homotopic. -/
 def coneIdemContraction (X : PairData P) :
-    Homotopy (coneMap (j := X.pD) (j' := X.pD) X.pD X.pD (by simp)) 0 :=
+    Homotopy (coneMap (j := X.pD) (j' := X.pD) X.pD X.pD (by simp only)) 0 :=
   homotopyCongr (coneNullHomotopy X.pD X.pD X.pD)
     (coneMap_eq_of_eq _ _ (by simp) (by simp)) rfl
 
@@ -739,7 +739,7 @@ def zero (P : SymPoincare J N) : PairData P where
   support _ _ := rfl
   j := 0
   j_kar := by simp only [comp_zero]
-  δφ := Homotopy.ofEq (by simp)
+  δφ := Homotopy.ofEq (by simp only [dualHom_zero, comp_zero])
   δφ_kar r r' := by simp only [dualComplex_X, dualHom_zero, zero_f, Homotopy.ofEq, Pi.zero_apply,
       comp_zero]
   symm := by
@@ -917,7 +917,7 @@ theorem isPoincare_ofClosed (Q : SymPoincare J (N + 1)) : (ofClosed Q).IsPoincar
       coneMap (j := (0 : Q.C ⟶ Q.C)) (j' := (0 : Q.C ⟶ Q.C)) 0 Q.p (by simp) := rfl
   rw [hc]
   have h₁ := (isKarEquiv_inr_zero (B := Q.C) Q.p_idem).dualHom (J := J) (N := N + 1)
-  refine (h₁.comp Q.poincare (dualHom_idem (coneMap_idem _ (by simp) Q.p_idem))
+  refine (h₁.comp Q.poincare (dualHom_idem (coneMap_idem _ (by simp only [comp_zero]) Q.p_idem))
     (dualHom_idem Q.p_idem) Q.p_idem).of_eq ?_
   rw [dualHom_comp, assoc, Q.dualHom_p_comp_φ]
 
@@ -974,7 +974,7 @@ lemma Ψ_ofPair (Y : SymPair J (N + 1)) :
 lemma ofPair_isPoincareTop (Y : SymPair J (N + 1)) : (ofPair Y).IsPoincareTop := by
   rw [IsPoincareTop, Ψ_ofPair]
   refine (Y.poincare.comp (isKarEquiv_inr_zero Y.pD_idem) Y.dualHom_coneIdem_idem Y.pD_idem
-    (coneMap_idem _ (by simp) Y.pD_idem)).of_eq ?_
+    (coneMap_idem _ (by simp only [PairData.zero_D, comp_zero]) Y.pD_idem)).of_eq ?_
   rw [← assoc, Y.Ψ_comp_pD]
 
 /-- **A Poincaré pair is a Poincaré triad** with degenerate faces. -/
@@ -1460,7 +1460,7 @@ def map : TriadOn (X₀.map Φ) (X₁.map Φ) where
   i₁_kar := by simp only [PairData.map_pD, ← Functor.map_comp, T.i₁_kar]
   comm := T.map_comm Φ
   δφ := homotopyCongr ((Φ.F.mapHomotopy T.δφ).compLeft (Φ.mapDualIso (N + 1) T.E).inv)
-    (T.map_triadCycle Φ) (by simp)
+    (T.map_triadCycle Φ) (by simp only [Functor.map_zero, comp_zero])
   δφ_kar r r' := by
     simp only [homotopyCongr_hom, Homotopy.compLeft_hom, Functor.mapHomotopy_hom,
       InvFunctor.mapDualIso_inv_f, id_comp, dualHom_f, InvFunctor.mapH,

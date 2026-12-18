@@ -107,10 +107,10 @@ private theorem exists_cell [Fintype ι] {Y : Set (ι → ℝ)} (ε : ℝ) (x : 
       x ∈ cell Y ε ((r.val : ℝ) / (Fintype.card ι + 1 : ℕ)) k := by
   classical
   let N := Fintype.card ι + 1
-  have hN : 0 < (N : ℝ) := by dsimp [N]; positivity
+  have hN : 0 < (N : ℝ) := by dsimp only [N]; positivity
   let shift (r : Fin N) : ℝ := (r.val : ℝ) / N
   have hshift (r : Fin N) : shift r ∈ Ico (0 : ℝ) 1 :=
-    ⟨by dsimp [shift]; positivity, (div_lt_one hN).mpr (by exact_mod_cast r.isLt)⟩
+    ⟨by dsimp only [shift]; positivity, (div_lt_one hN).mpr (by exact_mod_cast r.isLt)⟩
   change ∃ r : Fin N, ∃ k : ι → ℤ, x ∈ cell Y ε (shift r) k
   by_contra! h
   have hbad (r : Fin N) :
@@ -612,7 +612,7 @@ theorem exists_open_extension_of_isLWid {L : Type} [TopologicalSpace L] {X : Typ
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · have hX : IsEmpty X := ⟨fun x => by
       have hx : x ∈ ⋃ i, U i := hcov ▸ mem_univ x
-      simp at hx⟩
+      simp only [iUnion_of_empty, mem_empty_iff_false] at hx⟩
     refine ⟨univ, isOpen_univ, subset_univ _, fun x => isEmptyElim x.val, ?_,
       fun x => isEmptyElim x⟩
     exact continuous_def.2 fun s _ => by
@@ -779,7 +779,7 @@ theorem not_small_subcover (𝒱 : Set (Set X)) (h𝒱 : 𝒱 ⊆ cover) (hcard 
   let g : 𝒱 ⊕ 𝒱 → Set C := Sum.elim (fun V => (f V).1) (fun V => (f V).2)
   have hJ : #(range g) ≤ #C := by
     calc #(range g) ≤ #(𝒱 ⊕ 𝒱) := Cardinal.mk_range_le
-      _ = #𝒱 + #𝒱 := Cardinal.mk_sum _ _ |>.trans (by simp)
+      _ = #𝒱 + #𝒱 := Cardinal.mk_sum _ _ |>.trans (by simp only [Cardinal.lift_eq_id, id_eq])
       _ ≤ 𝔠 + 𝔠 := add_le_add hcard hcard
       _ = #C := by rw [Cardinal.continuum_add_self, mk_C]
   obtain ⟨e⟩ := Cardinal.le_def _ _ |>.mp hJ
@@ -1378,7 +1378,7 @@ theorem exists_cofinal_Iio_mk_le_aleph_one (hlt : ∀ c : X, IsOpen (Iio c))
   have hb : ∀ x, ∃ y, x < p → x < y ∧ y < p := by
     intro x
     by_cases hx : x < p
-    · obtain ⟨a, ha, hxa⟩ := hub {x} (by simpa using hx)
+    · obtain ⟨a, ha, hxa⟩ := hub {x} (by simpa only [singleton_subset_iff, mem_Iio] using hx)
         (by simpa using (aleph0_lt_aleph_one.trans' one_lt_aleph0).le)
       exact ⟨a, fun _ => ⟨hxa x rfl, ha⟩⟩
     · exact ⟨x, fun h => (hx h).elim⟩
@@ -1725,7 +1725,7 @@ lemma isOpen_triod_outer (b : Fin 3) {r : ℝ} (hr : 0 < r) :
           have hneg : p.val.1 < 0 := by linarith
           refine ⟨fun h ↦ by simp [h, triodCenter] at hneg, ?_, ?_⟩
           · simp only [not_lt.mpr (le_of_lt hneg), ↓reduceIte, hneg, Fin.isValue, Fin.mk_one]
-          · simp [h2, abs_of_nonpos h1]; linarith
+          · simp only [abs_of_nonpos h1, mem_ofPred_eq, h2, abs_zero, add_zero]; linarith
       · constructor
         · rintro ⟨_, hb, _⟩
           simp only [h1, lt_self_iff_false, ↓reduceIte, Fin.isValue, Fin.mk_one, Fin.reduceEq] at hb
@@ -1780,7 +1780,7 @@ lemma isOpen_triod_inner (b : Fin 3) {r : ℝ} (hr : 0 < r) :
           · by_contra hge
             push Not at hge
             have hpos : 0 < p.val.1 := lt_of_lt_of_le hr hge
-            exact hb (by simp [hpos])
+            exact hb (by simp only [hpos, ↓reduceIte, Fin.isValue, Fin.zero_eta])
           · simp only [h2, abs_zero, add_zero, abs_of_nonneg h1] at hrad
             exact hrad
         · intro hlt
@@ -1807,11 +1807,11 @@ lemma isOpen_triod_inner (b : Fin 3) {r : ℝ} (hr : 0 < r) :
             exact Or.inr (Or.inl (by simp [hpos]))
       · constructor
         · rintro (rfl | hb | hrad)
-          · simp [triodCenter]; linarith
+          · simp only [triodCenter, mem_ofPred_eq, Left.neg_neg_iff]; linarith
           · by_contra hle
             push Not at hle
             have hneg : p.val.1 < 0 := by linarith
-            exact hb (by simp [not_lt.mpr h1, hneg])
+            exact hb (by simp only [not_lt.mpr h1, ↓reduceIte, hneg, Fin.isValue, Fin.mk_one])
           · simp only [h2, abs_zero, add_zero, abs_of_nonpos h1] at hrad
             linarith
         · intro hlt
@@ -1887,8 +1887,8 @@ lemma isOpen_triod_branch (b : Fin 3) :
         · intro ⟨hne, _⟩
           exact lt_of_le_of_ne h1 fun h ↦ hne (Subtype.ext (Prod.ext h h2))
         · intro hlt
-          exact ⟨fun h ↦ by simp [h, triodCenter] at hlt,
-            by simp [not_lt.mpr (le_of_lt hlt), hlt]⟩
+          exact ⟨fun h ↦ by simp only [h, triodCenter, mem_ofPred_eq, lt_self_iff_false] at hlt,
+            by simp only [not_lt.mpr (le_of_lt hlt), ↓reduceIte, hlt, Fin.isValue, Fin.mk_one]⟩
       · constructor
         · intro ⟨_, hb⟩; simp only [h1, lt_self_iff_false, ↓reduceIte, Fin.isValue, Fin.mk_one,
             Fin.reduceEq] at hb
@@ -3399,7 +3399,7 @@ lemma threeTipData_frontier_single {X : Type} [TopologicalSpace X]
       have hTdir : Directed (· ⊇ ·) (fun x ↦ T x ∩ (G₁ ∪ G₂)ᶜ) := by
         intro a b
         by_cases hab : a.val = b.val
-        · exact ⟨b, by simp [T, hab], subset_rfl⟩
+        · exact ⟨b, by simp only [ne_eq, hab, compl_sup, ge_iff_le, Std.le_refl, T], subset_rfl⟩
         · rcases d.hUtip_total a.property.1 a.property.2 b.property.1 b.property.2 hab
               with hlt | hgt
           · exact ⟨b, inter_subset_inter_left _ (sdiff_subset_sdiff_right

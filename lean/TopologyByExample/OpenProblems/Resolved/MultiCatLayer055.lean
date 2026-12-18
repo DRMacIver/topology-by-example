@@ -498,7 +498,7 @@ private theorem read_early {l : List (A × Bool)} (hl : Early old l) :
   cases l with
   | nil => rfl
   | cons t l =>
-    have ht := hl t (by simp)
+    have ht := hl t (by simp only [List.mem_cons, true_or])
     have h : Early old l := fun z hz ↦ hl z (List.mem_cons_of_mem _ hz)
     simp only [read, ite_eq_left ht, ite_eq_left h]
 
@@ -598,7 +598,7 @@ omit [DecidableEq A] in
 private theorem read_last (u : List (A × Bool)) {t : A × Bool} (ht : ¬old t.1)
     {v : List (A × Bool)} (hv : Early old v) :
     read old f H (u ++ t :: v) = (if t.2 then H t.1 else f) (mk v) := by
-  have h : ¬Early old (t :: v) := fun h' ↦ ht (h' t (by simp))
+  have h : ¬Early old (t :: v) := fun h' ↦ ht (h' t (by simp only [List.mem_cons, true_or]))
   rw [read_suffix _ _ _ _ h, read, ite_eq_left hv, ite_eq_right ht]
   split <;> rfl
 
@@ -968,7 +968,7 @@ private def row (f : G → Y) (g x : G) : Y := f (g * x)
 private def shift (f : G → Y) (k : G) (z : range (row f)) : range (row f) :=
   ⟨fun x ↦ z.val (k * x), by
     obtain ⟨g, hg⟩ := z.property
-    exact ⟨g * k, by rw [← hg]; funext x; simp [row, mul_assoc]⟩⟩
+    exact ⟨g * k, by rw [← hg]; funext x; simp only [row, mul_assoc]⟩⟩
 
 private theorem continuous_shift (f : G → Y) (k : G) : Continuous (shift f k) := by
   refine Continuous.subtype_mk (continuous_pi fun x ↦ ?_) _
@@ -1014,7 +1014,7 @@ public theorem op3985 : ComfortCountablyCompactRetractOfHomogeneous := by
   let i : Y → range (row f) := fun y ↦ ⟨row f (s y), s y, rfl⟩
   refine ⟨range (row f), inferInstance, inferInstance, homogeneous f, compact_rows f hv,
     i, fun z ↦ z.val 1, ?_, (continuous_apply 1).comp continuous_subtypeVal,
-    fun y ↦ by simp [i, row, hs]⟩
+    fun y ↦ by simp only [row, mul_one, hs, i]⟩
   refine Continuous.subtype_mk (continuous_pi fun x ↦ ?_) _
   change Continuous (fun y ↦ f (s y * x))
   by_cases hx : x = 1
@@ -1812,10 +1812,10 @@ private instance : HereditarilyParacompactSpace X := by
     intro x
     by_cases h : x ∈ W
     · obtain ⟨y,hy,h⟩ := mem_iUnion₂.mp h
-      exact mem_iUnion.mpr ⟨y,by simpa [V,hy] using h⟩
+      exact mem_iUnion.mpr ⟨y,by simpa only [hy, ↓reduceIte, V] using h⟩
     exact mem_iUnion.mpr ⟨x,by
       have hn : x ∉ A := fun hx ↦ h (mem_iUnion₂.mpr ⟨x,hx,ha x⟩)
-      simpa [V,h,hn,B] using self x.val⟩
+      simpa only [hn, ↓reduceIte, h, mem_preimage, V, B] using self x.val⟩
   · intro x
     by_cases hx : x ∈ A
     · obtain ⟨D,hd,he⟩ := isOpen_induced_iff.mp (ho (a x))
@@ -1828,7 +1828,7 @@ private instance : HereditarilyParacompactSpace X := by
       by_contra hy
       by_cases hw : y ∈ W
       · simp only [hy, ↓reduceIte, hw, mem_empty_iff_false, V] at hz
-      rw [show V y = B y by simp [V,hy,hw]] at hz
+      rw [show V y = B y by simp only [hy, ↓reduceIte, hw, V]] at hz
       exact hw (mem_iUnion₂.mpr ⟨x,hx,by rw [← he]; exact hn (reaches_tail hz ht)⟩)
     · have hfin := (neighbours x.val).preimage
         (show InjOn (Subtype.val : S → X) _ from Subtype.val_injective.injOn)
@@ -1839,7 +1839,7 @@ private instance : HereditarilyParacompactSpace X := by
       · exact Or.inl hy
       by_cases hw : y ∈ W
       · simp only [hy, ↓reduceIte, hw, mem_empty_iff_false, V] at hz
-      rw [show V y = B y by simp [V,hy,hw]] at hz
+      rw [show V y = B y by simp only [hy, ↓reduceIte, hw, V]] at hz
       exact Or.inr ⟨z,hz,hz'⟩
   · intro x
     refine ⟨a x,?_⟩

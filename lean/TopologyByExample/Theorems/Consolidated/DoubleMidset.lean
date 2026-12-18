@@ -1187,9 +1187,9 @@ theorem exists_path_near [CompleteSpace X] {ε : ℝ} (hε : 0 < ε)
   classical
   have : Nonempty X := ⟨a⟩
   have h0 : StageP P a b 0 0 (fun i => if i = 0 then a else b) :=
-    ⟨by simp, by simp, fun i hi => by
+    ⟨by simp only [↓reduceIte], by simp only [pow_zero, one_ne_zero, ↓reduceIte], fun i hi => by
       have : i = 0 := by simpa only [pow_zero, Order.lt_one_iff] using hi
-      subst this; simpa using hab⟩
+      subst this; simpa only [↓reduceIte, zero_add, one_ne_zero, gt_iff_lt] using hab⟩
   let S := stage P a b h0
   let K : ℕ → ℕ := fun n => (S n).val.1
   let g : ℕ → ℕ → X := fun n => (S n).val.2
@@ -1517,7 +1517,7 @@ theorem IsArc.exists_isArcBetween {A : Set X} (h : IsArc A) : ∃ p q, IsArcBetw
   · exact IsEmbedding.subtypeVal.comp e.symm.isEmbedding
   · ext x; constructor
     · rintro ⟨t, rfl⟩; exact (e.symm t).property
-    · intro hx; exact ⟨e ⟨x, hx⟩, by simp⟩
+    · intro hx; exact ⟨e ⟨x, hx⟩, by simp only [Homeomorph.symm_apply_apply]⟩
 
 section Concat
 
@@ -1767,11 +1767,11 @@ theorem IsSimpleClosedCurve.exists_param {C : Set X} (hC : IsSimpleClosedCurve C
     have h2 : (m : ℝ) < 1 := by linarith [hs.2, ht.1]
     have h3 : (-1 : ℝ) < m := by linarith [hs.1, ht.2]
     have : m = 0 := by
-      have := Int.cast_lt.1 (show (m : ℝ) < ((1 : ℤ) : ℝ) by simpa using h2)
+      have := Int.cast_lt.1 (show (m : ℝ) < ((1 : ℤ) : ℝ) by simpa only [Int.cast_one] using h2)
       have := Int.cast_lt.1 (show ((-1 : ℤ) : ℝ) < (m : ℝ) by simpa using h3)
       omega
     subst this
-    simp at hm'; linarith
+    simp only [Int.cast_zero] at hm'; linarith
   have hsurj : ∀ x ∈ C, ∃ t ∈ Ico (0 : ℝ) 1, c t = x := by
     intro x hx
     set z := e ⟨x, hx⟩
@@ -2256,7 +2256,7 @@ theorem IsSimpleClosedCurve.image_val {K : Set X} {C : Set K} (hC : IsSimpleClos
   have hr : range f = (Subtype.val : K → X) '' C := by
     ext x; constructor
     · rintro ⟨z, rfl⟩; exact ⟨_, (e.symm z).property, rfl⟩
-    · rintro ⟨y, hy, rfl⟩; exact ⟨e ⟨y, hy⟩, by simp [f]⟩
+    · rintro ⟨y, hy, rfl⟩; exact ⟨e ⟨y, hy⟩, by simp only [Homeomorph.symm_apply_apply, f]⟩
   rw [← hr]; exact ⟨hemb.toHomeomorph.symm⟩
 
 /-- **(D3)** A closed connected subset of a dendrite with at least two points is a dendrite. -/
@@ -4214,7 +4214,7 @@ theorem lemma_2_8_ii (hg : ContinuousOn g (Ioo α β))
     simp only [L, v, ite_eq_left hqJ]
     have hl : IsGreatest (g '' Icc (q.1 : ℝ) q.2) (g s) :=
       ⟨⟨s, hsq, rfl⟩, by rintro _ ⟨y, hy, rfl⟩; exact hq y hy⟩
-    exact ⟨hsq, by simp [hl.csSup_eq]⟩
+    exact ⟨hsq, by simp only [↓reduceIte, hl.csSup_eq, mem_preimage, mem_singleton_iff]⟩
 
 /-- **Lemma 2.8 (iii)**: if `s` is not a local extremum of `g`, every neighbourhood of `s` contains
 points with smaller and with larger values. -/

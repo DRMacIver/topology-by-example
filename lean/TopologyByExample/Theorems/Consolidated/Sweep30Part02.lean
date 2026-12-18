@@ -1799,7 +1799,7 @@ private theorem isPreconnected_puncturedBall (ε : ℝ) (hε : 0 < ε) :
         · rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq]
           simp only [sub_self, abs_zero, zero_sub, abs_neg, abs_of_pos htpos]
           exact max_lt hr (lt_of_le_of_lt (min_le_left _ _) (half_lt_self hr))
-      · refine ⟨(a, b), ?_, by simp [hr]⟩
+      · refine ⟨(a, b), ?_, by simp only [dist_self, hr]⟩
         rcases lt_or_gt_of_ne hb0 with hlt | hgt
         · exact Or.inr ⟨hball, hlt⟩
         · exact Or.inl (Or.inl ⟨hball, hgt⟩)
@@ -2613,10 +2613,10 @@ private theorem denseRange_chart_zero : DenseRange (chart 0) := by
     obtain ⟨W, hW, hWU₂⟩ := hU₂
     obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 hW
     let y : Set.Ici (0 : ℝ) := ⟨ε / 2, by change (0 : ℝ) ≤ ε / 2; linarith⟩
-    have hypos : 0 < (y : ℝ) := by dsimp [y]; linarith
+    have hypos : 0 < (y : ℝ) := by dsimp only [y]; linarith
     have hyU₂ : y ∈ U₂ := hWU₂ (hball (by
       rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hypos]
-      dsimp [y]; linarith))
+      dsimp only [y]; linarith))
     have hpt : chart a (u, y) ∈ V := hsub ⟨mem_of_mem_nhds hU₁, hyU₂⟩
     have hchart : chart a (u, y) = .upper (a + u * (y : ℝ)) (y : ℝ) hypos := by
       simp only [chart, dite_eq_left hypos]
@@ -2714,7 +2714,7 @@ theorem t2Space : T2Space PruferHalf := by
               _ = |q.1 - p.1| * (p.2 : ℝ) := by rw [abs_mul, abs_of_pos hp]
               _ ≤ (2 * M) * (p.2 : ℝ) := mul_le_mul_of_nonneg_right hqpM hp.le
               _ < (2 * M) * ε := mul_lt_mul_of_pos_left hp2 (by positivity)
-              _ = (2 / 3) * δ := by dsimp [ε]; field_simp [hM.ne']
+              _ = (2 / 3) * δ := by dsimp only [ε]; field_simp [hM.ne']
               _ < δ := by linarith
           exact lt_irrefl _ hlt
         · simp only [chart, dite_eq_left hp, dite_eq_right hq] at hqp
@@ -2771,7 +2771,7 @@ theorem not_normalSpace : ¬NormalSpace PruferHalf := by
         have h' : PruferHalf.bdy b 0 = PruferHalf.bdy a 0 := congrArg Subtype.val h
         injection h' with hab _
         subst hab
-        exact ⟨(0, ⟨0, le_rfl⟩), by simp [chart]⟩
+        exact ⟨(0, ⟨0, le_rfl⟩), by simp only [chart, lt_self_iff_false, ↓reduceDIte]⟩
       · rintro ⟨p, hp⟩
         by_cases hpos : 0 < (p.2 : ℝ)
         · simp only [chart, dite_eq_left hpos] at hp
@@ -3445,7 +3445,7 @@ theorem piNat_leftRay_not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpac
   obtain ⟨j, hj⟩ : ∃ j : ℕ, j ∉ J := Infinite.exists_notMem_finset J
   have hsurj : (fun f : ℕ → LeftRay ↦ f j) '' K = univ := by
     refine eq_univ_of_forall fun α ↦ ?_
-    refine ⟨Function.update (fun _ ↦ (⊥ : LeftRay)) j α, hsub ?_, by simp⟩
+    refine ⟨Function.update (fun _ ↦ (⊥ : LeftRay)) j α, hsub ?_, by simp only [update_self]⟩
     intro i hi
     have hij : i ≠ j := fun hEq ↦ hj (hEq ▸ hi)
     simp only [Function.update_of_ne hij]
@@ -3649,7 +3649,7 @@ theorem connectedEberleinComb_locallyPathConnectedSpace :
             (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
               (continuous_subtypeVal.mul continuous_const)) _)
       refine ⟨⟨⟨g, hgcont⟩, ?_, ?_⟩, fun u ↦ ?_⟩
-      · simp [g]
+      · simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, Subtype.coe_eta, g]
       · simpa [g] using hx0.symm
       · intro γ hγ
         cases γ with
@@ -3915,7 +3915,7 @@ namespace SigmaUnitInterval
 
 /-- The zero function belongs to `SigmaUnitInterval`. -/
 def zero : SigmaUnitInterval :=
-  ⟨fun _ ↦ 0, by simp⟩
+  ⟨fun _ ↦ 0, by simp only [ne_eq, not_true_eq_false, ofPred_false, countable_empty]⟩
 
 instance instNonempty : Nonempty SigmaUnitInterval := ⟨zero⟩
 
@@ -3950,7 +3950,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace SigmaUnitInterval := by
         simp only [mem_ofPred_eq, not_not] at h1 h2
         apply hα
         ext
-        simp [h1, h2]⟩
+        simp only [ne_eq, h1, Icc.coe_zero, mul_zero, h2, add_zero]⟩
   have hγcont : Continuous γ := by
     refine Continuous.subtype_mk (continuous_pi fun α ↦ Continuous.subtype_mk ?_ _) _
     exact ((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
@@ -3985,7 +3985,7 @@ theorem seqCompactSpace : SeqCompactSpace SigmaUnitInterval := by
   let L : SigmaUnitInterval :=
     ⟨fun α ↦ if h : α ∈ S then lim ⟨α, h⟩ else 0, hSc.mono fun α hα ↦ by
       by_contra hnot
-      exact hα (by simp [hnot])⟩
+      exact hα (by simp only [hnot, ↓reduceDIte])⟩
   refine ⟨L, mem_univ _, φ, hφ, ?_⟩
   rw [tendsto_subtype_rng, tendsto_pi_nhds]
   intro α
@@ -4021,7 +4021,7 @@ theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace SigmaUnitInt
         ((G \ F).finite_toSet.countable).mono fun α hα ↦ by
           by_contra hnot
           have hnot' : α ∉ G \ F := hnot
-          exact hα (by simp [hnot'])⟩
+          exact hα (by simp only [hnot', ↓reduceIte])⟩
     have hyK : y ∈ K := hSK (hFt fun α hαF ↦ by
       have hnot : α ∉ G \ F := fun h ↦ (Finset.mem_sdiff.1 h).2 hαF
       have hy0 : y.val α = 0 := by simp only [hnot, ↓reduceIte, y]
@@ -4134,7 +4134,7 @@ theorem not_normalSpace : ¬NormalSpace ContinuumCubePunctured := by
   let f : I → ContinuumCubePunctured := fun t ↦
     ⟨fun u ↦ if u = t then 1 else 0, fun h ↦ by
       have ht := congrFun h t
-      simp at ht⟩
+      simp only [↓reduceIte, one_ne_zero] at ht⟩
   have hfinj : Injective f := fun t₁ t₂ h ↦ by
     have hval := congrFun (congrArg Subtype.val h) t₁
     by_contra hne
@@ -4155,7 +4155,7 @@ theorem not_normalSpace : ¬NormalSpace ContinuumCubePunctured := by
     rintro y ⟨hyt, hyne⟩ ⟨u, rfl⟩
     by_cases hut : u = t
     · exact hyne (congrArg f hut)
-    · exact hyt (by simp [f, Ne.symm hut])
+    · exact hyt (by simp only [Ne.symm hut, ↓reduceIte, f])
   have hsDisc : DiscreteTopology s := by
     rw [discreteTopology_iff_isOpen_singleton]
     rintro ⟨_, t, rfl⟩
@@ -4166,7 +4166,7 @@ theorem not_normalSpace : ¬NormalSpace ContinuumCubePunctured := by
     constructor
     · intro hne
       by_contra hut
-      exact hne (by simp [f, Ne.symm (fun h ↦ hut (Subtype.ext (congrArg f h)))])
+      exact hne (by simp only [Ne.symm (fun h ↦ hut (Subtype.ext (congrArg f h))), ↓reduceIte, f])
     · intro hEq
       obtain rfl : u = t := hfinj (congrArg Subtype.val hEq)
       simp only [↓reduceIte, ne_eq, one_ne_zero, not_false_eq_true, f]

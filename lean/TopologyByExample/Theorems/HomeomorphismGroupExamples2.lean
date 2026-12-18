@@ -823,7 +823,7 @@ theorem rat_not_countableHomeo : ¬CountableHomeomorphismGroup ℚ := by
       by_cases h : 0 ≤ idx x ∧ s ((idx x).toNat / 2) = true
       · by_cases hm : (idx x).toNat % 2 = 0
         · have hidx1 : idx (x + 1) = idx x + 1 := by
-            dsimp [idx]; push_cast
+            dsimp only [idx]; push_cast
             have : (x : ℝ) + 1 - Real.sqrt 2 / 2 = ((x : ℝ) - Real.sqrt 2 / 2) + 1 := by ring
             rw [this, Int.floor_add_one]
           have h1 : 0 ≤ idx (x + 1) := by omega
@@ -832,7 +832,7 @@ theorem rat_not_countableHomeo : ¬CountableHomeomorphismGroup ℚ := by
           simp only [g, h, hm, h1, hdiv, hmod, and_self, ↓reduceIte]
           ring
         · have hidx1 : idx (x - 1) = idx x - 1 := by
-            dsimp [idx]; push_cast
+            dsimp only [idx]; push_cast
             have : (x : ℝ) - 1 - Real.sqrt 2 / 2 = ((x : ℝ) - Real.sqrt 2 / 2) - 1 := by ring
             rw [this, Int.floor_sub_one]
           have h1 : 0 ≤ idx (x - 1) := by omega
@@ -860,7 +860,7 @@ theorem rat_not_countableHomeo : ¬CountableHomeomorphismGroup ℚ := by
   have hφ : Injective φ := fun s₁ s₂ hs ↦ by
     funext n
     have hidxn : idx ((2 * n + 1 : ℕ) : ℚ) = (2 * n : ℤ) := by
-      dsimp [idx]; push_cast
+      dsimp only [idx]; push_cast
       rw [Int.floor_eq_iff]
       have hsq1 : (1 : ℝ) < Real.sqrt 2 := by
         have := Real.lt_sqrt_of_sq_lt (show (1 : ℝ) ^ 2 < 2 by norm_num); simpa only [
@@ -990,7 +990,7 @@ private lemma exists_rat_bump_and_swap {K : Set ℚ} (hKcmp : IsCompact K) {r : 
       have h2 : (r : ℝ) + 1 < (M : ℝ) := lt_of_le_of_lt (le_max_right _ _) hMgt
       linarith
     have hc_gt : (c : ℝ) - (q : ℝ) > 2 := by
-      have : (c : ℝ) = (M : ℝ) + 2 := by dsimp [c]; push_cast; rfl
+      have : (c : ℝ) = (M : ℝ) + 2 := by dsimp only [c]; push_cast; rfl
       linarith
     have habs : |(c : ℝ) - (q : ℝ)| = (c : ℝ) - (q : ℝ) := abs_of_pos (by linarith)
     have hδhalf : δ < 1 / 2 := lt_of_lt_of_le hδlt (min_le_right _ _)
@@ -1002,14 +1002,14 @@ private lemma exists_rat_bump_and_swap {K : Set ℚ} (hKcmp : IsCompact K) {r : 
     ratSwapClopenBalls q c δ hirr hdisj, hg_maps, hg_fix, fun x hxK' ↦ ?_, ?_⟩
   · have hnot1 : ¬|(x : ℝ) - (q : ℝ)| < δ := fun hlt ↦ by
       have hlt0 : |(x : ℝ) - (q : ℝ)| < δ₀ := lt_of_lt_of_le (lt_trans hlt hδlt) (min_le_left _ _)
-      have : x ∉ K := hδ₀sub (by simpa [Metric.mem_ball, Rat.dist_eq] using hlt0)
+      have : x ∉ K := hδ₀sub (by simpa only [Metric.mem_ball, Rat.dist_eq] using hlt0)
       exact this hxK'
     have hnot2 : ¬|(x : ℝ) - (c : ℝ)| < δ := fun hlt ↦ by
       have hleM : |(x : ℝ)| ≤ (M : ℝ) := hKM x hxK'
       have hδhalf : δ < 1 / 2 := lt_of_lt_of_le hδlt (min_le_right _ _)
       have hcx : (c : ℝ) - (x : ℝ) ≥ 2 := by
         have h1 : (x : ℝ) ≤ (M : ℝ) := (le_abs_self _).trans hleM
-        have h2 : (c : ℝ) = (M : ℝ) + 2 := by dsimp [c]; push_cast; rfl
+        have h2 : (c : ℝ) = (M : ℝ) + 2 := by dsimp only [c]; push_cast; rfl
         linarith
       have habs : |(x : ℝ) - (c : ℝ)| ≥ 2 := by
         rw [abs_sub_comm, abs_of_pos (by linarith)]; linarith
@@ -1246,8 +1246,8 @@ theorem realProjectivePlane_not_torsion : ¬TorsionHomeomorphismGroup RealProjec
         left_inv := fun v ↦ by ext i; by_cases hi : i = 0 <;> simp [hi]
         right_inv := fun v ↦ by
           ext i; by_cases hi : i = 0
-          · subst hi; simp; ring
-          · simp [hi] }
+          · subst hi; simp only [Fin.isValue, ↓reduceIte]; ring
+          · simp only [Fin.isValue, hi, ↓reduceIte] }
   let h : RealProjectivePlane ≃ₜ RealProjectivePlane := projHomeoOfCLE scale
   let vec (a : ℝ) : E := WithLp.toLp 2 fun i ↦ if i = 0 then a else if i = 1 then 1 else 0
   have hvec_ne : ∀ a : ℝ, vec a ≠ 0 := fun a h0 ↦ by
@@ -1349,7 +1349,7 @@ theorem dyadicSolenoid_not_torsion :
   have hk0 : (0 : ℝ) < (k : ℝ) := by nlinarith [Real.pi_pos]
   have hk1 : (k : ℝ) < 1 := by nlinarith [Real.pi_pos]
   have hkpos : 0 < k := Int.cast_pos.1 hk0
-  have hklt1 : k < 1 := Int.cast_lt.1 (by simpa using hk1)
+  have hklt1 : k < 1 := Int.cast_lt.1 (by simpa only [Int.cast_one] using hk1)
   omega
 
 /-! ### 5. Remaining properties of `[0, 1)` (`half-open-interval`) -/
@@ -1511,7 +1511,7 @@ private lemma halfOpenInterval_strictMono (f : Set.Ico (0 : ℝ) 1 ≃ₜ Set.Ic
         b := f.injective (Subtype.ext hgt_eq)
     have ht_eq : t = b.val := by
       have := congrArg Subtype.val harg
-      dsimp at this
+      dsimp only at this
       rwa [min_eq_left ht.2, max_eq_right ht.1] at this
     linarith [ht.2]
 
@@ -1577,15 +1577,15 @@ theorem halfOpenInterval_compactOpenHomeoGroup : CompactOpenHomeoGroup (Set.Ico 
         let q : Set.Ico (0 : ℝ) 1 := ⟨x.val + δ, by linarith,
           by have : δ ≤ (1 - x.val) / 2 := (min_le_right _ _).trans (min_le_right _ _); linarith⟩
         have h1 : (f₀ p).val < y.val := by
-          rw [← hfx]; exact halfOpenInterval_strictMono f₀ (by dsimp [p]; linarith)
+          rw [← hfx]; exact halfOpenInterval_strictMono f₀ (by dsimp only [p]; linarith)
         have h2 : y.val < (f₀ q).val := by
-          rw [← hfx]; exact halfOpenInterval_strictMono f₀ (by dsimp [q]; linarith)
+          rw [← hfx]; exact halfOpenInterval_strictMono f₀ (by dsimp only [q]; linarith)
         refine ⟨p, q, ((f₀ p).val + y.val) / 2, (y.val + (f₀ q).val) / 2, by dsimp [p, q]; linarith,
           fun z hzp hzq ↦ ?_, by linarith, by linarith, Or.inr ⟨by linarith, by linarith⟩⟩
         apply hball
         rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, abs_lt]
         have hδε : δ ≤ ε / 2 := min_le_left _ _
-        exact ⟨by dsimp [p] at hzp; linarith, by dsimp [q] at hzq; linarith⟩
+        exact ⟨by dsimp only [p] at hzp; linarith, by dsimp only [q] at hzq; linarith⟩
     choose pf qf af bf hlt hsub hya hyb hside using hloc
     have hcov : K ⊆ ⋃ y : K,
         {z : Set.Ico (0 : ℝ) 1 | af y.val y.property < z.val ∧ z.val < bf y.val y.property} :=

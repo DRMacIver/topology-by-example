@@ -338,8 +338,8 @@ private theorem sin_inv_monotone_interval (b ε y₁ y₂ : ℝ) (hb : 0 < b) (h
   have harc1_lo : -(π / 2) ≤ arcsin y₁ := (arcsin_mem_Icc y₁).1
   have harc2_hi : arcsin y₂ ≤ π / 2 := (arcsin_mem_Icc y₂).2
   have harc_le : arcsin y₁ ≤ arcsin y₂ := arcsin_le_arcsin hy₁₂
-  have hθ1_ge : 2 * π * (n : ℝ) + π / 2 ≤ θ₁ := by dsimp [θ₁]; linarith
-  have hθ1_le_θ2 : θ₁ ≤ θ₂ := by dsimp [θ₁, θ₂]; linarith
+  have hθ1_ge : 2 * π * (n : ℝ) + π / 2 ≤ θ₁ := by dsimp only [θ₁]; linarith
+  have hθ1_le_θ2 : θ₁ ≤ θ₂ := by dsimp only [θ₁, θ₂]; linarith
   have hθ1_pos : 0 < θ₁ := lt_of_lt_of_le hdenom_pos hθ1_ge
   have hθ2_pos : 0 < θ₂ := lt_of_lt_of_le hθ1_pos hθ1_le_θ2
   refine ⟨θ₂⁻¹, θ₁⁻¹, inv_pos.2 hθ2_pos, inv_anti₀ hθ1_pos hθ1_le_θ2,
@@ -361,10 +361,10 @@ private theorem sin_inv_monotone_interval (b ε y₁ y₂ : ℝ) (hb : 0 < b) (h
       have := inv_anti₀ (inv_pos.2 hθ2_pos) hu.1
       rwa [inv_inv] at this
     set α : ℝ := 2 * π * (n : ℝ) + π - u⁻¹
-    have hα_lo : arcsin y₁ ≤ α := by dsimp [α, θ₂] at hinv_hi ⊢; linarith
-    have hα_hi : α ≤ arcsin y₂ := by dsimp [α, θ₁] at hinv_lo ⊢; linarith
+    have hα_lo : arcsin y₁ ≤ α := by dsimp only [θ₂, α] at hinv_hi ⊢; linarith
+    have hα_hi : α ≤ arcsin y₂ := by dsimp only [θ₁, α] at hinv_lo ⊢; linarith
     have hsin_eq : sin u⁻¹ = sin α := by
-      have heq : u⁻¹ = (π - α) + (n : ℝ) * (2 * π) := by dsimp [α]; ring
+      have heq : u⁻¹ = (π - α) + (n : ℝ) * (2 * π) := by dsimp only [α]; ring
       rw [heq, sin_add_nat_mul_two_pi, sin_pi_sub]
     rw [hsin_eq]
     have h1 : sin (arcsin y₁) ≤ sin α :=
@@ -589,7 +589,7 @@ private theorem isLocalSeparatingPoint_tail_iff {b : ℝ} (hb0 : 0 < b) (hb1 : b
           have ht_icc : t ∈ Icc (x'.val : ℝ × ℝ).2 (y'.val : ℝ × ℝ).2 := hs_sub t ht_mem
           have hr'_eq : r' t = r t ht_icc := dite_eq_left ht_icc
           refine hr_sub t ht_icc q ?_
-            (by rw [← hr'_eq]; simpa [Metric.mem_ball, Real.dist_eq] using hqt)
+            (by rw [← hr'_eq]; simpa only [Metric.mem_ball, dist_eq] using hqt)
           rw [abs_of_nonneg (ClosedTopologistsSineCurve.fst_nonneg q.val.property)]
           exact lt_of_lt_of_le hq1 (hr'_eq ▸ Finset.inf'_le r' ht_mem)
         obtain ⟨δ, hδ, htube_sub⟩ := htube
@@ -794,7 +794,7 @@ private theorem exists_homeo_Ioo_localSeparatingPoints
               rw [e.apply_symm_apply]
               exact (isLocalSeparatingPoint_Icc_iff hcd _).2 y.property⟩
           left_inv := fun _ ↦ Subtype.ext (by simp)
-          right_inv := fun _ ↦ Subtype.ext (by simp)
+          right_inv := fun _ ↦ Subtype.ext (by simp only [Homeomorph.apply_symm_apply])
           continuous_toFun := Continuous.subtype_mk
             (continuous_subtypeVal.comp (e.continuous.comp continuous_subtypeVal)) _
           continuous_invFun := Continuous.subtype_mk
@@ -905,7 +905,7 @@ private theorem exists_homeo_Ioo_localSeparatingPoints
             rw [e.apply_symm_apply]
             exact (isLocalSeparatingPoint_Icc_iff hab _).2 y.property⟩
         left_inv := fun _ ↦ Subtype.ext (by simp)
-        right_inv := fun _ ↦ Subtype.ext (by simp)
+        right_inv := fun _ ↦ Subtype.ext (by simp only [Homeomorph.apply_symm_apply])
         continuous_toFun := Continuous.subtype_mk
           (continuous_subtypeVal.comp (e.continuous.comp continuous_subtypeVal)) _
         continuous_invFun := Continuous.subtype_mk
@@ -1331,7 +1331,7 @@ theorem exists_fixed (f : W → W) (hf : Monotone f) : ∃ x, f x = x := by
       exact hf (a := (pt ⟨x, hx⟩)) (b := (pt ⟨y, hy⟩)) hxy)
     (fun a ha b hb h => dnM_spec ⟨a, ha⟩ ⟨b, hb⟩ h)
     initMasks (fun x hx v hv hvx => initMasks_spec ⟨x, hx⟩ ⟨v, hv⟩ fun h => hvx (by
-      simpa using congrArg Fin.val h)) 30 18 check
+      simpa only using congrArg Fin.val h)) 30 18 check
   rw [hF k hk] at hfix
   exact ⟨(pt ⟨k, hk⟩), Fin.ext hfix⟩
 

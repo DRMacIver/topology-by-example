@@ -360,7 +360,7 @@ private theorem seedState_freeze_element (D : ActionData) (st : D.SeedState) {g 
     · exact Or.inr (Or.inr (st.symm a haA))
   let st' : D.SeedState := ⟨st₁.S, st₁.F, A', st₁.disj, hne', hsymm'⟩
   have hext : st.Extends st' :=
-    ⟨h1.1, h1.2.1, fun a ha ↦ by simp [st', A', ha], h1.2.2.2⟩
+    ⟨h1.1, h1.2.1, fun a ha ↦ by simp only [Finset.mem_insert, ha, or_true, A', st'], h1.2.2.2⟩
   refine ⟨st', hext, rfl, ?_⟩
   change M < (st₁.S.filter fun y ↦ g⁻¹ • y ∈ st₁.S).card
   omega
@@ -630,7 +630,7 @@ private theorem exists_rigidSeed (D : ActionData) : Nonempty D.RigidSeed := by
       rcases hor with rfl | rfl
       · rw [hncard_eq_card (n + 1) _ hin]; exact hpos
       · rw [hinv_ncard (eG n),
-          hncard_eq_card (n + 1) (eG n) (by simpa [inv_inv] using (seq (n + 1)).symm _ hin)]
+          hncard_eq_card (n + 1) (eG n) (by simpa only [inv_inv] using (seq (n + 1)).symm _ hin)]
         exact hpos
     exact Set.nonempty_of_ncard_ne_zero (by omega)
   have hpair_inj : ∀ a b : D.G, a ≠ 1 → b ≠ 1 →
@@ -664,7 +664,7 @@ private theorem exists_rigidSeed (D : ActionData) : Nonempty D.RigidSeed := by
           · exact hncard_eq_card (nb + 1) _ hnb_in
           · rw [hinv_ncard (eG nb),
               hncard_eq_card (nb + 1) (eG nb)
-                (by simpa [inv_inv] using (seq (nb + 1)).symm _ hnb_in)]
+                (by simpa only [inv_inv] using (seq (nb + 1)).symm _ hnb_in)]
         omega
       · have hbin : b ∈ (seq na).A := (hmono (nb + 1) na hlt).2.2.1 hnb_in
         have hgn1 : eG na ≠ 1 := by
@@ -683,7 +683,7 @@ private theorem exists_rigidSeed (D : ActionData) : Nonempty D.RigidSeed := by
           · exact hncard_eq_card (na + 1) _ hna_in
           · rw [hinv_ncard (eG na),
               hncard_eq_card (na + 1) (eG na)
-                (by simpa [inv_inv] using (seq (na + 1)).symm _ hna_in)]
+                (by simpa only [inv_inv] using (seq (na + 1)).symm _ hna_in)]
         omega
   have hsep : ∀ x y : D.X, (∀ g : D.G, x ∈ g • S ↔ y ∈ g • S) → x = y := by
     intro x y hxy
@@ -1196,11 +1196,11 @@ private theorem bn_exists_transversal (D : ActionData) (R : D.RigidSeed) (avoid 
       refine ⟨n, ?_, rfl⟩
       by_contra hgt
       have hlt : m < n := lt_of_not_ge hgt
-      exact ht_prev n m hlt (by simpa [hm] using hgb)
+      exact ht_prev n m hlt (by simpa only [ne_eq, hm] using hgb)
   · obtain ⟨m, hm⟩ := e.surjective ⟨g, hg1⟩
-    exact ⟨t m, by simpa [hm] using ht_mem m, mem_range_self m⟩
+    exact ⟨t m, by simpa only [ne_eq, hm] using ht_mem m, mem_range_self m⟩
   · obtain ⟨m, hm⟩ := e.surjective ⟨g, hg1⟩
-    exact ⟨t m, mem_range_self m, by simpa [hm] using ht_move m⟩
+    exact ⟨t m, mem_range_self m, by simpa only [ne_eq, hm] using ht_move m⟩
 
 private theorem bn_not_compact (D : ActionData) (R : D.RigidSeed) : ¬ CompactSpace (D.BN R) := by
   intro hc
@@ -1667,7 +1667,7 @@ private theorem bu_not_cog_of_abelian_cofinite_orbit (D : ActionData) (R : D.Rig
     rintro ⟨U, hU, hne, hs⟩
     obtain ⟨x, hxE, hxU⟩ := hOmeet U hU hne
     obtain ⟨a, ha⟩ := hOtrans x₀ x hx₀E.2 hxE
-    exact hs (a := a) (by simpa [ha] using hxU)
+    exact hs (a := a) (by simpa only [mem_ofPred_eq, ha] using hxU)
   let : TopologicalSpace (D.BU R ≃ₜ D.BU R) := compactOpenHomeoTopology (D.BU R)
   have htend : ∀ b : N, Tendsto (fun a : N ↦ D.buAct R a.val) ℒ (𝓝 (D.buAct R b.val)) := by
     intro b
@@ -1849,7 +1849,7 @@ private theorem bn_torsion (D : ActionData) (R : D.RigidSeed)
     rw [heq]
     funext x
     rw [D.bnAct_iterate R g n x]
-    exact BN.ext' (by simp [hgn])
+    exact BN.ext' (by simp only [hgn, one_smul, id_eq])
 
 private theorem bn_not_torsion (D : ActionData) (R : D.RigidSeed)
     (h : ∃ g : D.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) : ¬ TorsionHomeomorphismGroup (D.BN R) := by
@@ -1860,7 +1860,7 @@ private theorem bn_not_torsion (D : ActionData) (R : D.RigidSeed)
   apply D.faithful
   intro x
   have hx := congrArg (fun f : D.BN R → D.BN R ↦ (f ⟨x⟩).val) hiter
-  simpa [D.bnAct_iterate R g n ⟨x⟩] using hx
+  simpa only [D.bnAct_iterate R g n ⟨x⟩, id_eq] using hx
 
 private theorem bn_bihomogeneous (D : ActionData) (R : D.RigidSeed)
     (h : ∀ x y : D.X, ∃ g : D.G, g • x = y ∧ g • y = x) : BihomogeneousSpace (D.BN R) where
@@ -1966,7 +1966,7 @@ private theorem bu_torsion (D : ActionData) (R : D.RigidSeed)
     rw [heq]
     funext x
     rw [D.buAct_iterate R g n x]
-    exact BU.ext' (by simp [hgn])
+    exact BU.ext' (by simp only [hgn, one_smul, id_eq])
 
 private theorem bu_not_torsion (D : ActionData) (R : D.RigidSeed)
     (h : ∃ g : D.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) : ¬ TorsionHomeomorphismGroup (D.BU R) := by
@@ -1977,7 +1977,7 @@ private theorem bu_not_torsion (D : ActionData) (R : D.RigidSeed)
   apply D.faithful
   intro x
   have hx := congrArg (fun f : D.BU R → D.BU R ↦ (f ⟨x⟩).val) hiter
-  simpa [D.buAct_iterate R g n ⟨x⟩] using hx
+  simpa only [D.buAct_iterate R g n ⟨x⟩, id_eq] using hx
 
 private theorem bu_bihomogeneous (D : ActionData) (R : D.RigidSeed)
     (h : ∀ x y : D.X, ∃ g : D.G, g • x = y ∧ g • y = x) : BihomogeneousSpace (D.BU R) where
@@ -2409,7 +2409,7 @@ private abbrev affF2Data : ActionData where
     refine ⟨⟨1, 1⟩, ?_, ?_⟩
     · exact AffF2.ext' (mul_one 1) (by
         change (1 : F2Bar) * 1 + 1 = 0
-        simpa using f2Bar_char_two 1)
+        simpa only [mul_one] using f2Bar_char_two 1)
     · intro hcomm
       have htr := congrArg AffF2.trans hcomm
       change (1 : F2Bar) * g.trans + 1 = (g.lin : F2Bar) * 1 + g.trans at htr
@@ -2532,13 +2532,13 @@ private theorem mobiusFun_mul {K : Type*} [Field K] (A B : GL (Fin 2) K) (p : Op
     · simp only [hB10, ↓reduceIte]
       set den := A.val 1 0 * (B.val 0 0 / B.val 1 0) + A.val 1 1
       have hden_eq : A.val 1 0 * B.val 0 0 + A.val 1 1 * B.val 1 0 = den * B.val 1 0 := by
-        dsimp [den]; rw [add_mul, mul_assoc, div_mul_cancel₀ _ hB10]
+        dsimp only [Fin.isValue, den]; rw [add_mul, mul_assoc, div_mul_cancel₀ _ hB10]
       by_cases hden0 : den = 0
       · simp only [Fin.isValue, hden_eq, hden0, zero_mul, ↓reduceIte]
       · have hne : A.val 1 0 * B.val 0 0 + A.val 1 1 * B.val 1 0 ≠ 0 := by
           rw [hden_eq]; exact mul_ne_zero hden0 hB10
         simp only [hne, hden0, ↓reduceIte, Option.some.injEq]
-        dsimp [den]; field_simp
+        dsimp only [Fin.isValue, den]; field_simp
   | some x =>
     simp only [mobiusFun]
     rw [h00, h01, h10, h11]
@@ -2572,15 +2572,15 @@ private theorem mobiusFun_mul {K : Type*} [Field K] (A B : GL (Fin 2) K) (p : Op
       have hden_eq : (A.val 1 0 * B.val 0 0 + A.val 1 1 * B.val 1 0) * x +
           (A.val 1 0 * B.val 0 1 + A.val 1 1 * B.val 1 1) = denA * denB := by
         have hstep : denA * denB = A.val 1 0 * numB + A.val 1 1 * denB := by
-          dsimp [denA]; rw [add_mul, mul_assoc, div_mul_cancel₀ _ hdenB]
-        rw [hstep]; dsimp [numB, denB]; ring
+          dsimp only [Fin.isValue, denA]; rw [add_mul, mul_assoc, div_mul_cancel₀ _ hdenB]
+        rw [hstep]; dsimp only [Fin.isValue, numB, denB]; ring
       have hnum_eq : (A.val 0 0 * B.val 0 0 + A.val 0 1 * B.val 1 0) * x +
           (A.val 0 0 * B.val 0 1 + A.val 0 1 * B.val 1 1) =
           (A.val 0 0 * (numB / denB) + A.val 0 1) * denB := by
         have hstep : (A.val 0 0 * (numB / denB) + A.val 0 1) * denB =
             A.val 0 0 * numB + A.val 0 1 * denB := by
           rw [add_mul, mul_assoc, div_mul_cancel₀ _ hdenB]
-        rw [hstep]; dsimp [numB, denB]; ring
+        rw [hstep]; dsimp only [Fin.isValue, numB, denB]; ring
       by_cases hdenA : denA = 0
       · simp only [Fin.isValue, hden_eq, hdenA, zero_mul, ↓reduceIte]
       · have hne : (A.val 1 0 * B.val 0 0 + A.val 1 1 * B.val 1 0) * x +
@@ -2621,18 +2621,18 @@ private noncomputable def mkGL2 {K : Type*} [Field K] (a b c d : K) (h : a * d -
       have hΔ : Δ ≠ 0 := h
       ext i j; rw [Matrix.mul_apply, Fin.sum_univ_two]
       fin_cases i <;> fin_cases j
-      · change a * (d / Δ) + b * (-c / Δ) = 1; field_simp [hΔ]; dsimp [Δ]; ring
+      · change a * (d / Δ) + b * (-c / Δ) = 1; field_simp [hΔ]; dsimp only [Δ]; ring
       · change a * (-b / Δ) + b * (a / Δ) = 0; field_simp [hΔ]; ring
       · change c * (d / Δ) + d * (-c / Δ) = 0; field_simp [hΔ]; ring
-      · change c * (-b / Δ) + d * (a / Δ) = 1; field_simp [hΔ]; dsimp [Δ]; ring,
+      · change c * (-b / Δ) + d * (a / Δ) = 1; field_simp [hΔ]; dsimp only [Δ]; ring,
     by
       have hΔ : Δ ≠ 0 := h
       ext i j; rw [Matrix.mul_apply, Fin.sum_univ_two]
       fin_cases i <;> fin_cases j
-      · change (d / Δ) * a + (-b / Δ) * c = 1; field_simp [hΔ]; dsimp [Δ]; ring
+      · change (d / Δ) * a + (-b / Δ) * c = 1; field_simp [hΔ]; dsimp only [Δ]; ring
       · change (d / Δ) * b + (-b / Δ) * d = 0; field_simp [hΔ]; ring
       · change (-c / Δ) * a + (a / Δ) * c = 0; field_simp [hΔ]; ring
-      · change (-c / Δ) * b + (a / Δ) * d = 1; field_simp [hΔ]; dsimp [Δ]; ring⟩
+      · change (-c / Δ) * b + (a / Δ) * d = 1; field_simp [hΔ]; dsimp only [Δ]; ring⟩
 
 private theorem pgl2_fix_finite {K : Type*} [Field K] (g : PGL2 K) (hg : g ≠ 1) :
     {p : Option K | g.val p = p}.Finite := by
@@ -3271,7 +3271,7 @@ private noncomputable def actP2 {K : Type} [Field K] (A : GL (Fin 3) K) (p : P2 
   mkP2 (mulVec_ne_zero3 A p.ne_zero)
 
 private theorem actP2_one {K : Type} [Field K] (p : P2 K) : actP2 (1 : GL (Fin 3) K) p = p :=
-  P2.ext' (by simp [actP2, mkP2, normVec_eq_self])
+  P2.ext' (by simp only [actP2, mkP2, Units.val_one, Matrix.one_mulVec, normVec_eq_self])
 
 private theorem actP2_mul {K : Type} [Field K] (A B : GL (Fin 3) K) (p : P2 K) :
     actP2 (A * B) p = actP2 A (actP2 B p) := by
@@ -3293,7 +3293,7 @@ private def glInvT {K : Type} [Field K] (A : GL (Fin 3) K) : GL (Fin 3) K :=
         Matrix.transpose_one]⟩
 
 private theorem glInvT_one {K : Type} [Field K] : glInvT (1 : GL (Fin 3) K) = 1 :=
-  Units.ext (by simp [glInvT])
+  Units.ext (by simp only [glInvT, inv_one, Units.val_one, Matrix.transpose_one])
 
 private theorem glInvT_mul {K : Type} [Field K] (A B : GL (Fin 3) K) :
     glInvT (A * B) = glInvT A * glInvT B :=
@@ -3340,7 +3340,7 @@ private noncomputable def flagFun {K : Type} [Field K] (A : GL (Fin 3) K) (f : F
     change dotProduct (normVec (A.val.mulVec f.pt.val))
       (normVec ((glInvT A).val.mulVec f.ln.val)) = 0
     rw [hc₁, hc₂, smul_dotProduct, dotProduct_smul, dotProduct_mulVec_invT, f.inc]
-    simp⟩
+    simp only [smul_eq_mul, mul_zero]⟩
 
 private noncomputable def flagHom (K : Type) [Field K] : GL (Fin 3) K →* Equiv.Perm (Fl K) where
   toFun A :=
@@ -3370,7 +3370,7 @@ private theorem flagHom_eq_one_imp_scalar {K : Type} [Field K] (A : GL (Fin 3) K
       obtain ⟨c₁, _, hc₁⟩ := normVec_prop hv
       obtain ⟨c₂, _, hc₂⟩ := normVec_prop hw
       change dotProduct (normVec v) (normVec w) = 0
-      rw [hc₁, hc₂, smul_dotProduct, dotProduct_smul, hvw]; simp⟩
+      rw [hc₁, hc₂, smul_dotProduct, dotProduct_smul, hvw]; simp only [smul_eq_mul, mul_zero]⟩
     have hf : flagFun A f = f := by
       have := congrArg (fun e : Equiv.Perm (Fl K) ↦ e f) h1
       exact this
@@ -3633,7 +3633,7 @@ private theorem pgl3_noInvAut {K : Type} [Field K] [Infinite K] : NoInvolutionAu
   have hlam0 : lam ≠ 0 := fun h ↦ hlam_eval (by simp [poly, h])
   have hlam2 : lam ^ 2 ≠ 1 := fun h ↦ hlam_eval (by simp [poly, h])
   have hlam3 : lam ^ 3 ≠ 1 := fun h ↦ hlam_eval (by simp [poly, h])
-  have hlam1 : lam ≠ 1 := fun h ↦ hlam2 (by simp [h])
+  have hlam1 : lam ≠ 1 := fun h ↦ hlam2 (by simp only [h, one_pow])
   let S01 : GL (Fin 3) K := swap01 (lam := 1) one_ne_zero
   let S01l : GL (Fin 3) K := swap01 hlam0
   let S12 : GL (Fin 3) K := swap12 K
@@ -4157,7 +4157,7 @@ public theorem op6355 : HomeomorphismProfile00101011101100001001000 := by
         (by
           change (a.val.lin : F2Bar) * b.val.trans + a.val.trans =
             (b.val.lin : F2Bar) * a.val.trans + b.val.trans
-          rw [a.property, b.property]; simp; ring)))
+          rw [a.property, b.property]; simp only [Units.val_one, one_mul]; ring)))
       ⟨⟨1, 1⟩, rfl⟩ (fun h ↦ one_ne_zero (congrArg AffF2.trans h)) ∅
       (fun _ _ h ↦ (Finset.notMem_empty _ h).elim)
       (fun x y _ _ ↦ ⟨⟨⟨1, y - x⟩, rfl⟩, by change 1 * x + (y - x) = y; ring⟩)
@@ -4266,7 +4266,7 @@ public theorem op6379 : HomeomorphismProfile00100011001100001001000 := by
         (by
           change a.val.shift + (if a.val.flip then -b.val.shift else b.val.shift) =
             b.val.shift + (if b.val.flip then -a.val.shift else a.val.shift)
-          rw [a.property, b.property]; simp; omega)
+          rw [a.property, b.property]; simp only [Bool.false_eq_true, ↓reduceIte]; omega)
         (by
           change xor a.val.flip b.val.flip = xor b.val.flip a.val.flip
           rw [a.property, b.property])))

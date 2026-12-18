@@ -140,7 +140,7 @@ private theorem realIntervalMap_mem_Ioo (a t : ℝ) :
     rw [div_lt_div_iff₀ hpos (by norm_num : (0 : ℝ) < 2)]
     have := le_abs_self t
     linarith
-  exact ⟨by dsimp [realIntervalMap]; linarith, by dsimp [realIntervalMap]; linarith⟩
+  exact ⟨by dsimp only [realIntervalMap]; linarith, by dsimp only [realIntervalMap]; linarith⟩
 
 private theorem isEmbedding_realIntervalMap (a : ℝ) : IsEmbedding (realIntervalMap a) := by
   let g : ℝ → ℝ := fun y ↦ (2 * (y - a)) / (1 - |2 * (y - a)|)
@@ -295,9 +295,9 @@ theorem sum_hasIsolatedPoint_iff :
       exact hz.preimage continuous_inr
   · rintro (⟨x, hx⟩ | ⟨y, hy⟩)
     · refine ⟨Sum.inl x, ?_⟩
-      simpa [image_singleton] using IsOpenEmbedding.inl.isOpenMap {x} hx
+      simpa only [image_singleton] using IsOpenEmbedding.inl.isOpenMap { x } hx
     · refine ⟨Sum.inr y, ?_⟩
-      simpa [image_singleton] using IsOpenEmbedding.inr.isOpenMap {y} hy
+      simpa only [image_singleton] using IsOpenEmbedding.inr.isOpenMap { y } hy
 
 /-- If `X` is not rigid, then `X ⊕ Y` is not rigid. -/
 theorem sum_not_rigid_of_left (h : ¬RigidSpace X) : ¬RigidSpace (X ⊕ Y) := by
@@ -390,7 +390,7 @@ theorem sum_coveringDimLe_iff (n : ℕ) :
     · rcases Nat.eq_zero_or_pos m with rfl | hm
       · have hXe : IsEmpty X := ⟨fun x ↦ by
           have : x ∈ (⋃ i : Fin 0, U i) := hUcov ▸ mem_univ x
-          simp at this⟩
+          simp only [iUnion_of_empty, mem_empty_iff_false] at this⟩
         exact coveringDimLe_of_isEmpty n 0 U hUo hUcov
       · let U' : Fin m → Set (X ⊕ Y) := fun i ↦ Sum.inl '' U i ∪ range Sum.inr
         have hU'o : ∀ i, IsOpen (U' i) := fun i ↦
@@ -415,7 +415,7 @@ theorem sum_coveringDimLe_iff (n : ℕ) :
     · rcases Nat.eq_zero_or_pos m with rfl | hm
       · have hYe : IsEmpty Y := ⟨fun y ↦ by
           have : y ∈ (⋃ i : Fin 0, U i) := hUcov ▸ mem_univ y
-          simp at this⟩
+          simp only [iUnion_of_empty, mem_empty_iff_false] at this⟩
         exact coveringDimLe_of_isEmpty n 0 U hUo hUcov
       · let U' : Fin m → Set (X ⊕ Y) := fun i ↦ range Sum.inl ∪ Sum.inr '' U i
         have hU'o : ∀ i, IsOpen (U' i) := fun i ↦
@@ -865,7 +865,7 @@ private theorem preserves_inl_of_discrete_noIsolatedPoint [DiscreteTopology X]
     ∃ x' : X, h (Sum.inl x) = Sum.inl x' := by
   have hopen : IsOpen ({h (Sum.inl x)} : Set (X ⊕ Y)) := by
     have hinl : IsOpen ({Sum.inl x} : Set (X ⊕ Y)) := by
-      simpa [image_singleton] using IsOpenEmbedding.inl.isOpenMap {x} (isOpen_discrete _)
+      simpa only [image_singleton] using IsOpenEmbedding.inl.isOpenMap { x } (isOpen_discrete _)
     simpa only [image_singleton] using h.isOpenMap _ hinl
   cases hx : h (Sum.inl x) with
   | inl x' => exact ⟨x', rfl⟩
@@ -1432,7 +1432,7 @@ theorem prod_countableDimensional [CountableDimensionalSpace X] [CountableDimens
     obtain ⟨m, hm⟩ := mem_iUnion.1 (hAcov ▸ mem_univ x)
     obtain ⟨n, hn⟩ := mem_iUnion.1 (hBcov ▸ mem_univ y)
     refine ⟨Nat.pair m n, ?_⟩
-    simpa [Nat.unpair_pair] using ⟨hm, hn⟩
+    simpa only [Nat.unpair_pair, mem_prod] using ⟨hm, hn⟩
   · have _ : ZeroDimensionalSpace (A (Nat.unpair k).1) := hAzd _
     have _ : ZeroDimensionalSpace (B (Nat.unpair k).2) := hBzd _
     exact (Homeomorph.zeroDimensionalSpace_iff
@@ -1584,7 +1584,7 @@ theorem prod_coveringDimLe_of_compact_zeroDimensional_compact [CompactSpace X]
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · have hXYe : IsEmpty (X × Y) := ⟨fun p ↦ by
       have : p ∈ ⋃ i : Fin 0, U i := hUcov ▸ mem_univ p
-      simp at this⟩
+      simp only [iUnion_of_empty, mem_empty_iff_false] at this⟩
     exact coveringDimLe_of_isEmpty n 0 U hUo hUcov
   have hrect : ∀ p : X × Y, ∃ (C : Set X) (W : Set Y) (i : Fin m),
       IsClopen C ∧ p.1 ∈ C ∧ IsOpen W ∧ p.2 ∈ W ∧ C ×ˢ W ⊆ U i := by
@@ -1758,7 +1758,7 @@ theorem piNat_nowhereLocallyCompact (h : ¬CompactSpace X) :
   have hsurj : Function.eval i '' K = univ := eq_univ_of_forall fun x ↦
     ⟨Function.update f i x, hIt fun j hj ↦ by
       rw [Function.update_of_ne (ne_of_mem_of_not_mem hj hi)]
-      exact mem_of_mem_nhds (ht j), by simp⟩
+      exact mem_of_mem_nhds (ht j), by simp only [eval, update_self]⟩
   exact h (isCompact_univ_iff.1 (hsurj ▸ hKc.image (continuous_apply i)))
 
 /-- A countable power of a nontrivial space has no isolated points. -/
@@ -1774,7 +1774,7 @@ theorem piNat_not_hasIsolatedPoint [Nontrivial X] : ¬HasIsolatedPoint (ℕ → 
     rw [Function.update_of_ne (ne_of_mem_of_not_mem hj hi)]
     exact mem_of_mem_nhds (ht j)
   have heq : Function.update f i x i = f i := congrFun (mem_singleton_iff.1 hmem) i
-  exact hx (by simpa using heq)
+  exact hx (by simpa only [update_self] using heq)
 
 /-- A countable power of a punctiform space is punctiform. -/
 theorem piNat_punctiform [PunctiformSpace X] : PunctiformSpace (ℕ → X) := by

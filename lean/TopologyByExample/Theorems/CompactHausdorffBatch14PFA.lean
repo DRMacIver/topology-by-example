@@ -542,7 +542,7 @@ private lemma SModel.closed_A_of {D : DJData X Y} (M : (SModel D)) {y : Y} (hy :
   | empty => exact (SModel.ne_empty M h).elim
   | mk _ _ _ _ _ =>
     have hs := M.property; rw [h, IsSuitable] at hs
-    exact hs.2.2.2.2.2.1 y (by simpa [h, RawModel.pts] using hy)
+    exact hs.2.2.2.2.2.1 y (by simpa only [RawModel.pts, h] using hy)
 
 private lemma SModel.closed_prune {D : DJData X Y} (M : (SModel D)) {T : Set (List Y)}
     (hT : T ∈ M.val.trees)
@@ -551,7 +551,7 @@ private lemma SModel.closed_prune {D : DJData X Y} (M : (SModel D)) {T : Set (Li
   | empty => exact (SModel.ne_empty M h).elim
   | mk _ _ _ _ _ =>
     have hs := M.property; rw [h, IsSuitable] at hs
-    exact hs.2.2.2.2.2.2.1 T (by simpa [h, RawModel.trees] using hT) m
+    exact hs.2.2.2.2.2.2.1 T (by simpa only [RawModel.trees, h] using hT) m
 
 private lemma SModel.closed_pruneTop {D : DJData X Y} (M : (SModel D)) {T : Set (List Y)}
     (hT : T ∈ M.val.trees)
@@ -567,8 +567,8 @@ private lemma SModel.closed_claim {D : DJData X Y} (M : (SModel D)) {T : Set (Li
   | empty => exact (SModel.ne_empty M h).elim
   | mk _ _ _ _ _ =>
     have hs := M.property; rw [h, IsSuitable] at hs
-    exact hs.2.2.2.2.2.2.2.1 T (by simpa [h, RawModel.trees] using hT) t
-      (by simpa [h, RawModel.pts] using ht) (by simpa [yOf, h, RawModel.fams] using hy)
+    exact hs.2.2.2.2.2.2.2.1 T (by simpa only [RawModel.trees, h] using hT) t
+      (by simpa only [RawModel.pts, h] using ht) (by simpa only [yOf, RawModel.fams, h] using hy)
 
 private lemma SModel.closed_hatA {D : DJData X Y} (M : (SModel D)) {T : Set (List Y)}
     (hT : T ∈ M.val.trees)
@@ -578,8 +578,8 @@ private lemma SModel.closed_hatA {D : DJData X Y} (M : (SModel D)) {T : Set (Lis
   | empty => exact (SModel.ne_empty M h).elim
   | mk _ _ _ _ _ =>
     have hs := M.property; rw [h, IsSuitable] at hs
-    exact hs.2.2.2.2.2.2.2.2.1 T (by simpa [h, RawModel.trees] using hT) t
-      (by simpa [h, RawModel.pts] using ht) hA
+    exact hs.2.2.2.2.2.2.2.2.1 T (by simpa only [RawModel.trees, h] using hT) t
+      (by simpa only [RawModel.pts, h] using ht) hA
 
 /-- Strict order on `(SModel D)`. -/
 private def ltS {D : DJData X Y} (M N : (SModel D)) : Prop := ltModel M.val N.val
@@ -707,7 +707,7 @@ private lemma countable_lists_in {S : Set Y} (hS : S.Countable) :
     | nil => exact ⟨[], rfl⟩
     | cons a as ih =>
       obtain ⟨l, hl⟩ := ih fun y hy ↦ ht y (List.mem_cons_of_mem a hy)
-      exact ⟨⟨a, ht a (List.mem_cons_self ..)⟩ :: l, by simp [hl]⟩
+      exact ⟨⟨a, ht a (List.mem_cons_self ..)⟩ :: l, by simp only [List.map_cons, hl]⟩
   exact (countable_range _).mono hsub
 
 private lemma closeStep_props (D : DJData X Y) (st : Set Y × Set (Set Y) × Set (Set (List Y)))
@@ -1043,7 +1043,7 @@ private lemma toSortedList_aux_spec {D : DJData X Y} : ∀ (s : Finset (SModel D
     · simp only [hs, ↓reduceDIte]
       have hemp : s = ∅ := Finset.not_nonempty_iff_eq_empty.1 hs
       subst hemp
-      exact ⟨hcard, fun _ ↦ by simp, List.Pairwise.nil⟩
+      exact ⟨hcard, fun _ ↦ by simp only [List.not_mem_nil, Finset.notMem_empty], List.Pairwise.nil⟩
 
 private lemma toSortedList_spec {D : DJData X Y} (q : (DJPoset D)) :
     (toSortedList q).length = q.val.card ∧
@@ -1117,7 +1117,7 @@ private lemma countable_le_model {D : DJData X Y} (M : (SModel D)) :
       have hK' : K.val ≠ .empty ∧ ∃ i, subM i = K.val := by simpa only [ne_eq, ltS, ltModel, hM,
           mem_ofPred_eq] using hK
       obtain ⟨_, i, hi⟩ := hK'
-      exact ⟨i, by simpa [hM, RawModel.sub] using hi⟩
+      exact ⟨i, by simpa only [RawModel.sub] using hi⟩
   exact ((countable_range M.val.sub).preimage Subtype.val_injective).mono hsub
 
 open Classical in
@@ -2161,7 +2161,7 @@ private theorem exists_freeSeq_of_hull_pfa (hPFA : PFA) {X : Type u} [Topologica
     ext x
     constructor
     · rintro ⟨y, rfl⟩; exact (e.symm y).property
-    · intro hx; exact ⟨e ⟨x, hx⟩, by simp [ι]⟩
+    · intro hx; exact ⟨e ⟨x, hx⟩, by simp only [Equiv.symm_apply_apply, ι]⟩
   let 𝒜 : Set (Set Y₀) := {A | A.Countable ∧ z ∈ closure (ι '' A)}
   have h𝒜_ne : 𝒜.Nonempty := by
     obtain ⟨S, hSY, hScnt, hzS⟩ := hcase1 Y Subset.rfl hzGδ_Y

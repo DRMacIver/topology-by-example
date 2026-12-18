@@ -89,7 +89,7 @@ theorem exists_continuous_sep_of_finite [T1Space X] [CompletelyRegularSpace X] {
       continuous_subtypeVal.comp (hfc a (hA.mem_toFinset.1 ha))
   · intro a ha
     simp only
-    rw [Finset.prod_eq_zero (i := a) (hA.mem_toFinset.2 ha) (by simp [hfa a ha])]
+    rw [Finset.prod_eq_zero (i := a) (hA.mem_toFinset.2 ha) (by simp only [hfa a ha, Icc.coe_zero])]
     norm_num
   · intro b hb
     simp only
@@ -501,7 +501,7 @@ private theorem core_sub (g : ArrayData) (I : Set Index) : core g I ⊆ seeds g 
 
 private theorem core_empty (g : ArrayData) : (0 : Cube) ∈ core g ∅ := by
   apply mem_connectedComponentIn
-  refine ⟨by simp, by simp, ?_⟩
+  refine ⟨by simp only [support_zero, finite_empty], by simp only [support_zero, Std.le_refl], ?_⟩
   intro J _ hj K hK _ z
   obtain ⟨r, hr⟩ := raw_independent K hK z
   exact ⟨r, mem_univ _, fun _ hi ↦ (hj hi).elim, hr⟩
@@ -821,7 +821,7 @@ private theorem next_column (f : Index → Set Row) (g : ArrayData) (i : Index)
     spent := insert s T
     mem := mem_insert _ _
     value := fun r ↦ if point g r ∈ V ∧ r ∉ B then 0 else raw r s
-    zero := fun r hzero ↦ by simp [hzero] }
+    zero := fun r hzero ↦ by simp only [hzero, ite_self] }
   refine ⟨c, ?_⟩
   intro g' e he
   have eqv (r : Row) : point g r ∈ V ↔ point g' r ∈ V :=
@@ -899,7 +899,7 @@ private theorem connected_rows {f : Index → Set Row} {g : ArrayData} (h : ∀ 
   refine connected_dense_of_countable_projections hd isPreconnected_connectedComponentIn ?_
   intro p hp J hJ
   obtain ⟨r, _, he, _⟩ := (core_sub g univ hp).2.2 J hJ (subset_univ _) ∅ countable_empty
-    (by simp) 0
+    (by simp only [empty_disjoint]) 0
   exact ⟨point g r, mem_range_self _, he.symm⟩
 
 private theorem irresolvable_rows {f : Index → Set Row} {g : ArrayData} (hf : Surjective f)
@@ -1204,7 +1204,7 @@ public theorem TopologyByExample.OpenProblems.Solutions.TbeOp1375.proved :
     obtain ⟨i, hi⟩ := exists_gt (e.symm ⟨U, hU⟩)
     refine ⟨i, ?_⟩
     simp only [V, mem_iUnion]
-    exact ⟨e.symm ⟨U, hU⟩, hi, by simpa using hxU⟩
+    exact ⟨e.symm ⟨U, hU⟩, hi, by simpa only [Equiv.apply_symm_apply] using hxU⟩
   have hbad : ∀ i, ¬ univ ⊆ V i := by
     intro i hi
     let 𝒰' : Set (Set X) := (fun j => (e j : Set X)) '' Iio i
@@ -1356,7 +1356,7 @@ private theorem topExtent_le_topLindelofDegree (Y : Type) [TopologicalSpace Y] :
   refine le_csInf ⟨#Y, mk_mem_lindelofSet Y⟩ ?_
   intro κ hκ
   refine csSup_le ⟨0, ∅, isClosed_empty,
-    isDiscrete_iff_discreteTopology.mpr inferInstance, by simp⟩ ?_
+    isDiscrete_iff_discreteTopology.mpr inferInstance, by simp only [Cardinal.mk_eq_zero]⟩ ?_
   rintro μ ⟨D, hDc, hDd, rfl⟩
   exact mk_le_of_isClosed_isDiscrete hDc hDd hκ
 
@@ -2916,7 +2916,7 @@ theorem compactSaturated_subset_dual_dual (t : TopologicalSpace X) :
     rw [← compl_sInter] at hc
     exact ⟨c, hcC, not_not.1 hc⟩
   obtain ⟨U, hU, hyU⟩ := hCUs hyC
-  exact hy Uᶜ (by simpa using hU) hyU
+  exact hy Uᶜ (by simpa only [mem_preimage, compl_compl] using hU) hyU
 
 /-- The third and first dual topologies have the same compact saturated sets. -/
 theorem compactSaturated_dual_three (t : TopologicalSpace X) :
@@ -3123,7 +3123,7 @@ theorem compactSpace_of_isMonoCompactOp (hr : IsMonoCompactOp r) : CompactSpace 
   classical
   refine ⟨isCompact_of_finite_subcover fun {ι} U hU hsub => ?_⟩
   rcases isEmpty_or_nonempty ι with hι | hι
-  · exact ⟨∅, hsub.trans (by simp)⟩
+  · exact ⟨∅, hsub.trans (by simp only [iUnion_of_empty, Finset.notMem_empty, Std.le_refl])⟩
   have hcov : ⋃₀ range U = univ := by
     rw [sUnion_range]; exact univ_subset_iff.1 hsub
   obtain ⟨hfin, hsub', hunion⟩ := hr.1 (range U) (forall_mem_range.2 hU) hcov
@@ -3208,7 +3208,7 @@ theorem metrizableSpace_of_isMonoCompactOp [T2Space X] (hr : IsMonoCompactOp r) 
     obtain ⟨f, hf, hf0, hf1⟩ :=
       CompletelyRegularSpace.completely_regular a.val.1 {a.val.2} isClosed_singleton a.property
     exact ⟨fun x => (f x : ℝ), continuous_subtypeVal.comp hf, by simp [hf0],
-      by simp [hf1 (mem_singleton _)]⟩
+      by simp only [ne_eq, hf1 (mem_singleton _), Pi.one_apply, Icc.coe_one]⟩
   choose g hgc hg0 hg1 using hsep
   set U : Pairs X → Set X := fun a => g a ⁻¹' Iio (1 / 3) with hUdef
   set V : Pairs X → Set X := fun a => g a ⁻¹' Ioi (2 / 3) with hVdef
@@ -3380,18 +3380,18 @@ private theorem fiber_in_open {U : Set DoubleArrow} (hU : IsOpen U) (hne : U.Non
   induction x using DoubleArrow.induction with
   | lower t ht =>
     obtain ⟨a, ha, hsub⟩ := exists_Ioc_subset_of_mem_nhds (hU.mem_nhds hx)
-      ⟨upper 0 zero_lt_one, by simpa using ht⟩
+      ⟨upper 0 zero_lt_one, by simpa only [upper_lt_lower] using ht⟩
     have hat : proj a < t := by induction a using DoubleArrow.induction <;> simpa using ha
     obtain ⟨s, has, hst⟩ := exists_between hat
     refine ⟨s, fun z (hz : proj z = s) => hsub ⟨lt_of_proj_lt (hz ▸ has), ?_⟩⟩
-    exact (lt_of_proj_lt (by simpa [hz] using hst)).le
+    exact (lt_of_proj_lt (by simpa only [hz, proj_lower] using hst)).le
   | upper t ht =>
     obtain ⟨a, ha, hsub⟩ := exists_Ico_subset_of_mem_nhds (hU.mem_nhds hx)
-      ⟨lower 1 zero_lt_one, by simpa using ht⟩
+      ⟨lower 1 zero_lt_one, by simpa only [upper_lt_lower] using ht⟩
     have hta : t < proj a := by induction a using DoubleArrow.induction <;> simpa using ha
     obtain ⟨s, hts, hsa⟩ := exists_between hta
     refine ⟨s, fun z (hz : proj z = s) => hsub ⟨?_, lt_of_proj_lt (hz ▸ hsa)⟩⟩
-    exact (lt_of_proj_lt (by simpa [hz] using hts)).le
+    exact (lt_of_proj_lt (by simpa only [proj_upper, hz] using hts)).le
 
 private theorem fiber_in_open_square {U : Set A} (hU : IsOpen U) (hne : U.Nonempty) :
     ∃ p : Q, π ⁻¹' {p} ⊆ U := by
@@ -3846,9 +3846,9 @@ theorem mk_lt_continuum_of_hasPropertyA [SeparableSpace X] (ha : HasPropertyA X)
       intro G G' h
       apply Subtype.ext
       have e1 := image_preimage_eq_of_subset (f := (Subtype.val : D → X))
-        (s := G.val) (by simpa using G.property.1)
+        (s := G.val) (by simpa only [Subtype.range_coe_subtype, ofPred_mem_eq] using G.property.1)
       have e2 := image_preimage_eq_of_subset (f := (Subtype.val : D → X))
-        (s := G'.val) (by simpa using G'.property.1)
+        (s := G'.val) (by simpa only [Subtype.range_coe_subtype, ofPred_mem_eq] using G'.property.1)
       rw [← e1, ← e2]
       exact congrArg _ h
     calc #𝒮 ≤ #(Set D) := Cardinal.mk_le_of_injective hinj
@@ -4006,7 +4006,7 @@ theorem exists_finite_inter_and_meets (hMA : MartinsAxiomKappa ℵ₁)
     refine ⟨⟨insert n p.s, insert a p.F, fun b hb ↦ ?_⟩, Finset.mem_insert_self _ _,
       Finset.subset_insert _ _, Finset.subset_insert _ _, fun m hm hmp b hb ↦ ?_⟩
     · rcases Finset.mem_insert.1 hb with rfl | hb
-      · exact ⟨n, by simp, hnT⟩
+      · exact ⟨n, by simp only [Finset.coe_insert, mem_insert_iff, SetLike.mem_coe, true_or], hnT⟩
       · obtain ⟨k, hk, hkT⟩ := p.meets b hb
         exact ⟨k, by simp [Finset.mem_coe.1 hk], hkT⟩
     · rcases Finset.mem_insert.1 hm with rfl | hm

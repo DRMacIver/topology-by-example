@@ -375,7 +375,7 @@ def ofRelStruct {f g : X.PtSimplex (n + 1) x} {i : Fin (n + 2)} (r : f.RelStruct
     simp only [h₁, h₂, ↓reduceIte, RelativeMorphism.const_map]
     rcases Nat.lt_or_gt_of_ne h₁ with h | h
     · exact r.δ_map_of_lt j (Fin.lt_def.2 h)
-    · exact r.δ_map_of_gt j (Fin.lt_def.2 (by simp; omega))
+    · exact r.δ_map_of_gt j (Fin.lt_def.2 (by simp only [Fin.val_succ]; omega))
 
 /-- The simplex associated with a `MulStruct` structure. -/
 def ofMulStruct {f g fg : X.PtSimplex (n + 1) x} {i : Fin (n + 1)} (r : f.MulStruct g fg i) :
@@ -402,7 +402,7 @@ def ofMulStruct {f g fg : X.PtSimplex (n + 1) x} {i : Fin (n + 1)} (r : f.MulStr
     simp only [h₁, h₂, h₃, ↓reduceIte, RelativeMorphism.const_map]
     rcases Nat.lt_or_gt_of_ne h₁ with h | h
     · exact r.δ_map_of_lt j (Fin.lt_def.2 h)
-    · exact r.δ_map_of_gt j (Fin.lt_def.2 (by simp; omega))
+    · exact r.δ_map_of_gt j (Fin.lt_def.2 (by simp only [Fin.val_succ]; omega))
 
 /-- The degenerate simplex `s_i f`. -/
 def deg (i : Fin (n + 2)) (f : X.PtSimplex (n + 1) x) : Adm X n x :=
@@ -448,12 +448,12 @@ def toRelStruct (w : Adm X n x) (i : Fin (n + 2)) {f g : X.PtSimplex (n + 1) x}
   δ_castSucc_map := by rw [w.δ_map]; simp only [Fin.val_castSucc, hf]
   δ_succ_map := by rw [w.δ_map]; simp only [Fin.val_succ, hg]
   δ_map_of_lt j hj := by
-    rw [w.δ_map, h j (by omega) (by simp [Fin.lt_def] at hj; omega)
-      (by simp [Fin.lt_def] at hj; omega)]
+    rw [w.δ_map, h j (by omega) (by simp only [Fin.lt_def, Fin.val_castSucc] at hj; omega)
+      (by simp only [Fin.lt_def, Fin.val_castSucc] at hj; omega)]
     rfl
   δ_map_of_gt j hj := by
-    rw [w.δ_map, h j (by omega) (by simp [Fin.lt_def] at hj; omega)
-      (by simp [Fin.lt_def] at hj; omega)]
+    rw [w.δ_map, h j (by omega) (by simp only [Fin.lt_def, Fin.val_succ] at hj; omega)
+      (by simp only [Fin.lt_def, Fin.val_succ] at hj; omega)]
     rfl
 
 /-- A `MulStruct` structure read off from a simplex whose faces have the right shape. -/
@@ -494,7 +494,7 @@ noncomputable def fill [KanComplex X] (c : Fin (n + 4)) (v : ℕ → Adm X n x)
       δ_map j := by
         by_cases hjc : (j : ℕ) < c
         · obtain ⟨c, rfl⟩ := Fin.eq_succ_of_ne_zero (Fin.ne_zero_of_lt (a := j.castSucc)
-            (Fin.lt_def.2 (by simpa using hjc)))
+            (Fin.lt_def.2 (by simpa only [Fin.val_castSucc] using hjc)))
           have hjc' : j ≤ c := by rw [Fin.le_def]; simp only [Fin.val_succ] at hjc; omega
           rw [← Category.assoc, stdSimplex.δ_comp_δ hjc', Category.assoc,
             hα.δ_liftOfKanComplex _ (fun h ↦ by simp [Fin.ext_iff] at h hjc; omega)]
@@ -506,7 +506,7 @@ noncomputable def fill [KanComplex X] (c : Fin (n + 4)) (v : ℕ → Adm X n x)
           rw [← Category.assoc, ← stdSimplex.δ_comp_δ hjc', Category.assoc,
             hα.δ_liftOfKanComplex _ (fun h ↦ by simp [Fin.ext_iff] at h; omega)]
           simp only [α, Adm.δ_map, hjc, ↓reduceIte]
-          simp }
+          simp only [Fin.val_succ, Fin.val_castSucc] }
 
 lemma fill_face [KanComplex X] (c : Fin (n + 4)) (v : ℕ → Adm X n x) (hv) (i : ℕ) :
     (fill c v hv).face i = if i < c then (v i).face (c - 1) else (v (i + 1)).face c := rfl
@@ -524,7 +524,7 @@ lemma exists_of_faces [KanComplex X] (c : Fin (n + 3)) (p : ℕ → X.PtSimplex 
       SSet.const x := by
     by_cases hjc : (j : ℕ) < c
     · obtain ⟨c, rfl⟩ := Fin.eq_succ_of_ne_zero (Fin.ne_zero_of_lt (a := j.castSucc)
-        (Fin.lt_def.2 (by simpa using hjc)))
+        (Fin.lt_def.2 (by simpa only [Fin.val_castSucc] using hjc)))
       have hjc' : j ≤ c := by rw [Fin.le_def]; simp only [Fin.val_succ] at hjc; omega
       rw [← Category.assoc, stdSimplex.δ_comp_δ hjc', Category.assoc,
         hα.δ_liftOfKanComplex _ (fun h ↦ by simp [Fin.ext_iff] at h hjc; omega)]
@@ -541,7 +541,7 @@ lemma exists_of_faces [KanComplex X] (c : Fin (n + 3)) (p : ℕ → X.PtSimplex 
     exact hδ j)
   refine ⟨{ map := hα.liftOfKanComplex
             face k := if k = c then q else p k
-            δ_map j := ?_ }, fun k _ hkc ↦ by simp [hkc]⟩
+            δ_map j := ?_ }, fun k _ hkc ↦ by simp only [hkc, ↓reduceIte]⟩
   by_cases hj : j = c
   · subst hj
     simp only [↓reduceIte, q]
@@ -597,7 +597,7 @@ lemma fc_fc {d : ℕ} (s : X _⦋d + 1 + 1⦌) {i j : ℕ} (hij : i < j) (hj : j
     fc i (fc j s) = fc (j - 1) (fc i s) := by
   obtain ⟨j, rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
   have h₀ := SimplicialObject.δ_comp_δ X (n := d) (i := ⟨i, by omega⟩)
-    (j := ⟨j, by omega⟩) (Fin.le_def.2 (by simp; omega))
+    (j := ⟨j, by omega⟩) (Fin.le_def.2 (by simp only; omega))
   have h := congrArg (fun (f : X _⦋d + 1 + 1⦌ ⟶ X _⦋d⦌) ↦ f s) h₀
   simp only [types_comp_apply] at h
   rw [← fc_eq, ← fc_eq, ← fc_eq, ← fc_eq] at h
@@ -630,7 +630,7 @@ lemma fc_dg_of_lt {d : ℕ} (s : X _⦋d + 1⦌) {i j : ℕ} (hij : i < j) (hj :
     fc i (dg j s) = dg (j - 1) (fc i s) := by
   obtain ⟨j, rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
   have h₀ := SimplicialObject.δ_comp_σ_of_le X (n := d) (i := ⟨i, by omega⟩)
-    (j := ⟨j, by omega⟩) (Fin.le_def.2 (by simp; omega))
+    (j := ⟨j, by omega⟩) (Fin.le_def.2 (by simp only [Fin.castSucc_mk]; omega))
   have h := congrArg (fun (f : X _⦋d + 1⦌ ⟶ X _⦋d + 1⦌) ↦ f s) h₀
   simp only [types_comp_apply] at h
   rw [← fc_eq, ← fc_eq, ← dg_eq, ← dg_eq] at h
@@ -640,7 +640,7 @@ lemma fc_dg_of_gt {d : ℕ} (s : X _⦋d + 1⦌) {i j : ℕ} (hij : j + 1 < i) (
     fc i (dg j s) = dg j (fc (i - 1) s) := by
   obtain ⟨i, rfl⟩ : ∃ i', i = i' + 1 := ⟨i - 1, by omega⟩
   have h₀ := SimplicialObject.δ_comp_σ_of_gt X (n := d) (i := ⟨i, by omega⟩)
-    (j := ⟨j, by omega⟩) (Fin.lt_def.2 (by simp; omega))
+    (j := ⟨j, by omega⟩) (Fin.lt_def.2 (by simp only [Fin.castSucc_mk]; omega))
   have h := congrArg (fun (f : X _⦋d + 1⦌ ⟶ X _⦋d + 1⦌) ↦ f s) h₀
   simp only [types_comp_apply] at h
   rw [← fc_eq, ← fc_eq, ← dg_eq, ← dg_eq] at h
@@ -675,7 +675,7 @@ lemma exists_fill [KanComplex X] {d : ℕ} (c : ℕ) (hc : c ≤ d + 2) (v : ℕ
     simpa only [Fin.val_pred, Fin.coe_castPred] using this.symm
   refine ⟨yonedaEquiv hα.liftOfKanComplex, fun i hi hic ↦ ?_⟩
   have hne : (⟨i, by omega⟩ : Fin (d + 3)) ≠ ⟨c, by omega⟩ := fun h ↦ hic (by
-    have := congrArg Fin.val h; simpa using this)
+    have := congrArg Fin.val h; simpa only using this)
   rw [show i = ((⟨i, by omega⟩ : Fin (d + 3)) : ℕ) from rfl, fc_eq,
     ← stdSimplex.yonedaEquiv_δ_comp, hα.δ_liftOfKanComplex _ hne]
   simp only [ne_eq, Equiv.apply_symm_apply, α]
@@ -948,7 +948,7 @@ lemma exists_ext_one [KanComplex X] {A : X _⦋0⦌ → ℕ → X _⦋0 + 1⦌}
       intro i j hij hj hic hjc
       obtain rfl : i = 0 := by omega
       obtain rfl : j = 2 := by omega
-      simp [hA])
+      simp only [OfNat.ofNat_ne_zero, ↓reduceIte, hA, Nat.add_one_sub_one])
   obtain ⟨w₁, hw₁⟩ := exists_fill (d := 0) 2 (by omega)
     (fun i ↦ if i = 0 then A (fc 0 τ) 0 else fc 1 w₀) (by
       intro i j hij hj hic hjc
@@ -956,7 +956,7 @@ lemma exists_ext_one [KanComplex X] {A : X _⦋0⦌ → ℕ → X _⦋0 + 1⦌}
       obtain rfl : j = 1 := by omega
       simp only [one_ne_zero, ↓reduceIte, Nat.sub_self, hA]
       rw [fc_fc _ (by omega) (by omega), hw₀ 0 (by omega) (by omega)]
-      simp)
+      simp only [tsub_self, ↓reduceIte])
   refine ⟨fun j ↦ if j = 0 then w₀ else w₁, ?_, ?_, ?_, ?_⟩
   · simpa only [Nat.reduceAdd, ↓reduceIte] using hw₀ 0 (by omega) (by omega)
   · intro j h₁ h₂
@@ -1283,13 +1283,13 @@ lemma mul_comm' (k : ℕ) (hk : k + 1 ≤ n) (a b : π (n + 1) X x) :
     if q = k + 3 then z else .const) (fun q hq ↦ by
       by_cases h : q = k + 3
       · subst h; simp [z]
-      · rw [hw q hq (by simpa using h)]
-        simp [h])
+      · rw [hw q hq (by simpa only [ne_eq] using h)]
+        simp only [h, ↓reduceIte])
   have hT : T.face = fun q ↦ if q = k then a' else if q = k + 2 then b' else
       if q = k + 3 then z else .const := rfl
   -- the move at the index `k`
   have hT₂ : T.face (k + 2) = b' := by simp [hT]
-  have hT₀ : T.face k = a' := by simp [hT]
+  have hT₀ : T.face k = a' := by simp only [hT, ↓reduceIte]
   let m := group.mulStruct b' a' ⟨k, by omega⟩
   let T' := Adm.move k (by omega) T (Adm.castMulStruct hT₂.symm hT₀.symm m)
   have h₁ : mk (group.mul' b' a' ⟨k, by omega⟩) = mk z :=
@@ -1383,8 +1383,8 @@ lemma prod_range_eq_of_two {M : Type*} [CommMonoid M] {N k : ℕ} (hk : k + 2 < 
     ← mul_assoc, ← mul_assoc, h₂]
   congr 1
   refine Finset.prod_congr rfl fun q hq ↦ h q ?_ ?_
-  · simp at hq; omega
-  · simp at hq; omega
+  · simp only [Finset.mem_erase, ne_eq, Finset.mem_range] at hq; omega
+  · simp only [Finset.mem_erase, ne_eq, Finset.mem_range] at hq; omega
 
 namespace Adm
 
@@ -1416,7 +1416,7 @@ theorem homotopy_addition (T : Adm X (n + 1) x) : T.altProd = 1 := by
     subst hk
     have hr : π.mk (T.face (n + 2)) = π.mk (T.face (n + 3)) :=
       (π.mk_eq_mk_iff' ⟨n + 2, by omega⟩).2 ⟨T.toRelStruct _ rfl rfl
-        (fun q hq h₁ h₂ ↦ hT q (by simp at h₁ h₂; omega))⟩
+        (fun q hq h₁ h₂ ↦ hT q (by simp only [ne_eq] at h₁ h₂; omega))⟩
     rw [altProd, Finset.prod_range_succ, Finset.prod_range_succ, hr, mul_assoc, ← zpow_add,
       Finset.prod_eq_one (fun q hq ↦ by rw [hT q (by simpa using hq), ← π.one_eq, one_zpow])]
     simp only [Int.reduceNeg, pow_succ, mul_neg, mul_one, neg_neg, add_neg_cancel, zpow_ofNat,
