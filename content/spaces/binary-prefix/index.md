@@ -1,6 +1,9 @@
 ---
 name: Binary prefix tree
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BinaryPrefix
   module: TopologyByExample.Spaces.BinaryPrefix
