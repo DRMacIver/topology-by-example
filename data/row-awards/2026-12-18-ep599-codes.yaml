@@ -1,0 +1,16 @@
+id: 2026-12-18-ep599-codes
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+scope: all
+base_snapshot: 2026-12-18-ep599-carriers
+head_snapshot: 2026-12-18-ep599-codes
+delta_bits_mature: 0.325395
+delta_bits_cooldown: 0.0
+points: 976
+waived: false
+commit: "9bcef7158"
+notes: >-
+  Codes for points and regular opens, ordered spaces, strip dimension and isolated traces.
