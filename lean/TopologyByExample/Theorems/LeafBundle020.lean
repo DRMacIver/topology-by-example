@@ -197,9 +197,9 @@ private theorem slant {d x t ε : ℝ} (hd : d ∈ ({Real.sqrt 2,1} : Set ℝ))
   · refine ⟨point (x+Real.sqrt 2+t) (-t),.inr (.inr ⟨?_,neg_lt_zero.mpr ht,?_⟩),
       .inl ⟨rfl,?_⟩⟩
     · change _ = x + Real.sqrt 2 - -t
-      simp [point,horizontal]
-    · simpa [vertical,point]
-    simpa [point,vertical,abs_of_pos ht]
+      simp only [horizontal, point, sub_neg_eq_add]
+    · simpa only [vertical, point, neg_neg]
+    simpa only [vertical, point, abs_neg, abs_of_pos ht]
   change d = 1 at hd
   subst d
   exact ⟨point (x+1+t) t,.inr (.inl ⟨rfl,ht,he⟩),
@@ -602,7 +602,8 @@ theorem not_finiteDimensional [Infinite I] [(𝓝[≠] p).NeBot] :
   let e : Fin (n + 2) ↪ WithOrigins X p I := a.trans ⟨origin, origin_injective⟩
   let U := fun i ↦ (e '' ({i}ᶜ : Set (Fin (n + 2))))ᶜ
   have hU (i) : IsOpen (U i) := ((toFinite _).image e).isClosed.isOpen_compl
-  have hm (i) : e i ∈ U i := by simp [U]
+  have hm (i) : e i ∈ U i := by simp only [mem_compl_iff, mem_image, mem_singleton_iff,
+      EmbeddingLike.apply_eq_iff_eq, not_and_self, exists_const, not_false_eq_true, U]
   have hc : (⋃ i, U i) = univ := by
     refine eq_univ_of_forall fun x ↦ ?_
     by_cases hx : x ∈ range e
@@ -800,7 +801,7 @@ theorem countableDimensional_of_below [DoorSpace X] [h : BelowMeasurable X] :
     constructor
     intro S hs hm
     rcases S.eq_empty_or_nonempty with rfl | hne
-    · simp
+    · simp only [sInter_empty, univ_mem]
     obtain ⟨f, rfl⟩ := hs.exists_eq_range hne
     rw [sInter_range]
     by_contra hc
@@ -932,7 +933,8 @@ theorem topologicalKrullDim_lt_of_isClosed_of_ne_univ {S : Set X}
     exact hproper (Set.Subset.antisymm (Set.subset_univ S) hsub)
   have hle := (LTSeries.length_le_krullDim ((l.map φ hφ).snoc topX hlast)).trans hdim
   have hnat : l.length + 1 ≤ n := by
-    have hlen : ((l.length + 1 : ℕ) : WithBot ℕ∞) ≤ n := by simpa using hle
+    have hlen : ((l.length + 1 : ℕ) : WithBot ℕ∞) ≤ n := by simpa only [Nat.cast_add, Nat.cast_one,
+        RelSeries.snoc_length, LTSeries.map_length] using hle
     exact ENat.natCast_le_natCast.mp (WithBot.coe_le_coe.mp hlen)
   omega
 
@@ -1031,7 +1033,8 @@ theorem RadialPlane.not_fixedPointProperty : ¬ FixedPointProperty RadialPlane :
 theorem DoubleOriginPlane.not_fixedPointProperty : ¬ FixedPointProperty DoubleOriginPlane := by
   apply fixedFreeLine continuous_proj.fst (g := fun t ↦ pt (t, 1))
   · exact continuousOn_pt_punctured.comp_continuous
-      (continuous_id.prodMk continuous_const) fun t ↦ by simp [punctured]
+      (continuous_id.prodMk continuous_const) fun t ↦ by simp only [punctured, ne_eq,
+          mem_ofPred_eq, Prod.mk_eq_zero, one_ne_zero, and_false, not_false_eq_true]
   · intro t; rfl
 
 /-- Shift one coordinate and return along a continuous line. -/
@@ -1054,7 +1057,7 @@ theorem RadialInterval.not_fixedPointProperty : ¬ FixedPointProperty RadialInte
     change Continuous fun t : ℝ ↦ ((t : ℂ) * u).re
     fun_prop
   exact fixedFreeLine h (continuous_lineMap (u := 1) one_ne_zero)
-    fun t ↦ by change ((t : ℂ) * 1).re = t; simp
+    fun t ↦ by change ((t : ℂ) * 1).re = t; simp only [mul_one, Complex.ofReal_re]
 
 /-- The real axis is isometric to the ordinary line. -/
 theorem RadialMetric.not_fixedPointProperty : ¬ FixedPointProperty RadialMetric := by
@@ -1226,7 +1229,7 @@ include hb
 theorem summable_distance (x y : ℕ → X) : Summable (fun n ↦ weight n * dist (x n) (y n)) := by
   apply Summable.of_nonneg_of_le (fun n ↦ mul_nonneg (weight_pos n).le dist_nonneg)
     (fun n ↦ ?_) (summable_weight.mul_right B)
-  simpa using mul_le_mul_of_nonneg_left (hb (x n) (y n)) (weight_pos n).le
+  simpa only using mul_le_mul_of_nonneg_left (hb (x n) (y n)) (weight_pos n).le
 
 /-- Each weighted coordinate distance is bounded by the whole distance. -/
 theorem term_le_distance (x y : ℕ → X) (n : ℕ) :
@@ -1250,7 +1253,7 @@ theorem continuous_distance (x : ℕ → X) : Continuous (distance x) := by
     (summable_weight.mul_right B)
   intro n y
   rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (weight_pos n).le dist_nonneg)]
-  simpa using mul_le_mul_of_nonneg_left (hb (x n) (y n)) (weight_pos n).le
+  simpa only using mul_le_mul_of_nonneg_left (hb (x n) (y n)) (weight_pos n).le
 
 /-- The weighted balls give exactly the product topology. -/
 theorem distance_open_iff (s : Set (ℕ → X)) :
@@ -1280,7 +1283,8 @@ theorem distance_open_iff (s : Set (ℕ → X)) :
     obtain ⟨ε, hε, hsub⟩ := h x hx
     have ho : IsOpen {y | distance x y < ε} :=
       isOpen_lt (continuous_distance hb x) continuous_const
-    have hxball : x ∈ {y | distance x y < ε} := by simpa [distance] using hε
+    have hxball : x ∈ {y | distance x y < ε} := by simpa only [distance, mem_ofPred_eq, dist_self,
+        mul_zero, tsum_zero, gt_iff_lt] using hε
     exact Filter.mem_of_superset (ho.mem_nhds hxball) hsub
 
 /-- The actual Fréchet metric, with the original product topology. -/

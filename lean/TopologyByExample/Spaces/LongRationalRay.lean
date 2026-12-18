@@ -192,10 +192,10 @@ theorem isEmbedding_embOmegaOne : IsEmbedding embOmegaOne := by
   rcases hs with ⟨α, rfl | rfl⟩
   · refine isOpen_induced_iff.2 ⟨Ioi (embOmegaOne α), isOpen_Ioi, ?_⟩
     ext β
-    simp [embOmegaOne_strictMono.lt_iff_lt]
+    simp only [mem_preimage, mem_Ioi, embOmegaOne_strictMono.lt_iff_lt]
   · refine isOpen_induced_iff.2 ⟨Iio (embOmegaOne α), isOpen_Iio, ?_⟩
     ext β
-    simp [embOmegaOne_strictMono.lt_iff_lt]
+    simp only [mem_preimage, mem_Iio, embOmegaOne_strictMono.lt_iff_lt]
 
 /-- A σ-locally finite network pulls back along a topological embedding. -/
 private theorem sigmaLocallyFiniteNetwork_of_isEmbedding {X Y : Type*}
@@ -218,7 +218,7 @@ private theorem sigmaLocallyFiniteNetwork_of_isEmbedding {X Y : Type*}
       Subtype.ext (by rw [← hg b₁, ← hg b₂, h])
     refine (hfin.preimage hginj.injOn).subset fun b hb ↦ ?_
     obtain ⟨z, hz1, hz2⟩ := hb
-    have hz1' : f z ∈ (g b).val := by simpa [← hg b] using hz1
+    have hz1' : f z ∈ (g b).val := by simpa only [← hg b, mem_preimage] using hz1
     exact ⟨f z, hz1', hz2⟩
 
 /-- A space with a countable network is separable. -/
@@ -725,23 +725,23 @@ private def qIcoHomeoRat : Ico (0 : ℚ) 1 ≃ₜ ℚ := by
   have hleft : LeftInverse bwd fwd := by
     intro q
     by_cases hq : q = qIcoZero
-    · subst hq; simp [fwd, bwd]
+    · subst hq; simp only [↓reduceDIte, bwd, fwd]
     · obtain ⟨n, hn, _⟩ := existsUnique_qPiece hq
       rw [hfwd_piece n q hn, hbwd_piece n _ (pieceHomeo n ⟨q, hn⟩).property]
-      simp
+      simp only [Subtype.coe_eta, Homeomorph.symm_apply_apply]
   have hright : RightInverse bwd fwd := by
     intro r
     by_cases hr : r = 0
-    · subst hr; simp [fwd, bwd]
+    · subst hr; simp only [↓reduceDIte, fwd, bwd]
     · obtain ⟨n, hn, _⟩ := existsUnique_rPiece hr
       rw [hbwd_piece n r hn, hfwd_piece n _ ((pieceHomeo n).symm ⟨r, hn⟩).property]
-      simp
+      simp only [Subtype.coe_eta, Homeomorph.apply_symm_apply]
   have hcont_fwd : Continuous fwd := by
     rw [continuous_iff_continuousAt]
     intro q
     by_cases hq : q = qIcoZero
     · subst hq
-      have hfwd0 : fwd qIcoZero = 0 := by simp [fwd]
+      have hfwd0 : fwd qIcoZero = 0 := by simp only [↓reduceDIte, fwd]
       rw [ContinuousAt, hfwd0]
       intro U hU
       rw [Filter.mem_map]
@@ -803,7 +803,7 @@ private def qIcoHomeoRat : Ico (0 : ℚ) 1 ≃ₜ ℚ := by
     intro r
     by_cases hr : r = 0
     · subst hr
-      have hbwd0 : bwd 0 = qIcoZero := by simp [bwd]
+      have hbwd0 : bwd 0 = qIcoZero := by simp only [↓reduceDIte, bwd]
       rw [ContinuousAt, hbwd0]
       intro U hU
       rw [Filter.mem_map]
@@ -895,7 +895,7 @@ private lemma isClosed_cut (α : OmegaOne) : IsClosed (cut α) := by
   intro p hp
   obtain ⟨⟨β, r⟩, rfl⟩ := toLex.surjective p
   have hnot : ¬ (β < α) ∧ (β = α → ¬ ((r.val : ℝ) < u 0)) := by
-    simpa [cut] using hp
+    simpa only [not_lt, cut, mem_compl_iff, mem_ofPred_eq, ofLex_toLex, not_or, not_and] using hp
   rcases lt_or_eq_of_le (not_lt.1 hnot.1) with hαβ | rfl
   · let q34 : Ico (0 : ℚ) 1 := ⟨3 / 4, by norm_num, by norm_num⟩
     refine mem_of_superset (Ioi_mem_nhds (toLex_lt_toLex.2 (Or.inl hαβ) :
@@ -975,7 +975,7 @@ private lemma denselyOrdered_cutPos (α : OmegaOne) : DenselyOrdered (cutPos α)
   refine ⟨fun a b hab ↦ ?_⟩
   obtain ⟨⟨β, r⟩, ha⟩ := toLex.surjective a.val.val
   obtain ⟨⟨γ, s⟩, hb⟩ := toLex.surjective b.val.val
-  have hlt : toLex (β, r) < toLex (γ, s) := by simpa [ha, hb] using hab
+  have hlt : toLex (β, r) < toLex (γ, s) := by simpa only [ha, hb, Subtype.coe_lt_coe] using hab
   rcases toLex_lt_toLex.1 hlt with hβγ | ⟨rfl, hrs⟩
   · obtain ⟨q, h1, h2⟩ := exists_rat_btwn (show (r.val : ℝ) < 1 by exact_mod_cast r.property.2)
     let c : LongRationalRay := toLex (β, ⟨q, r.property.1.trans (by exact_mod_cast h1.le),
@@ -1090,7 +1090,7 @@ private def cutOrderIso (α : OmegaOne) : cut α ≃o Ico (0 : ℚ) 1 := by
       exact congrArg Subtype.val (e.symm_apply_apply ⟨p, hp⟩)
   have hright : RightInverse invFun toFun := fun q ↦ by
     by_cases hq : q = qIcoZero
-    · simp [toFun, invFun, hq]
+    · simp only [hq, ↓reduceDIte, toFun, invFun]
     · simp only [invFun, dite_eq_right hq]
       have hne : (e.symm ⟨q, hq⟩).val.val ≠ ⊥ := (e.symm ⟨q, hq⟩).property
       simp only [toFun, dite_eq_right hne]
@@ -1099,7 +1099,7 @@ private def cutOrderIso (α : OmegaOne) : cut α ≃o Ico (0 : ℚ) 1 := by
   by_cases h1 : p₁.val = ⊥ <;> by_cases h2 : p₂.val = ⊥
   · have h12 : p₁ = p₂ := Subtype.ext (h1.trans h2.symm)
     subst h12
-    simp
+    simp only [Equiv.coe_fn_mk, Std.le_refl]
   · have hle1 : toFun p₁ ≤ toFun p₂ := by
       simp only [toFun, dite_eq_left h1]
       exact qIcoZero_le _
@@ -1134,11 +1134,11 @@ private def extendClopenHomeo {X : Type*} [TopologicalSpace X] {U : Set X} (hU :
   have hleft : LeftInverse g f := fun x ↦ by
     by_cases hx : x ∈ U
     · simp [f, g, hx, (e ⟨x, hx⟩).property]
-    · simp [f, g, hx]
+    · simp only [hx, ↓reduceDIte, g, f]
   have hright : RightInverse g f := fun x ↦ by
     by_cases hx : x ∈ U
     · simp [f, g, hx, (e.symm ⟨x, hx⟩).property]
-    · simp [f, g, hx]
+    · simp only [hx, ↓reduceDIte, f, g]
   have hcont : ∀ (h : U ≃ₜ U),
       Continuous (fun x ↦ if hx : x ∈ U then (h ⟨x, hx⟩).val else x) := by
     intro h
@@ -1150,7 +1150,7 @@ private def extendClopenHomeo {X : Type*} [TopologicalSpace X] {U : Set X} (hU :
           (Subtype.val : U → X)) ⟨x, hx⟩ := by
         refine (continuous_subtypeVal.comp h.continuous).continuousAt.congr ?_
         filter_upwards with z
-        simp [z.property]
+        simp only [comp_apply, z.property, ↓reduceDIte, Subtype.coe_eta]
       exact hopen.continuousAt_iff.1 hc
     · refine continuousAt_id.congr ?_
       filter_upwards [hU.1.isOpen_compl.mem_nhds hx] with z hz

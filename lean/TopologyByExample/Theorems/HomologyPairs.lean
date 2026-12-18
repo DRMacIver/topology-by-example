@@ -43,7 +43,7 @@ instance : Nontrivial (TwoTops G) := ⟨a, b, by simp⟩
 
 instance : TopologicalSpace (TwoTops G) where
   IsOpen U := ∀ g, lower g ∈ U → a ∈ U ∧ b ∈ U
-  isOpen_univ := by simp
+  isOpen_univ := by simp only [mem_univ, and_self, imp_self, implies_true]
   isOpen_inter U V hu hv g hg :=
     ⟨⟨(hu g hg.1).1, (hv g hg.2).1⟩, (hu g hg.1).2, (hv g hg.2).2⟩
   isOpen_sUnion S hs g hg := by
@@ -59,8 +59,10 @@ theorem locallyFinite : LocallyFiniteSpace (TwoTops G) := by
 
 /-- After the isolated points are removed every remaining point is isolated. -/
 theorem rank : FiniteCantorBendixsonRankSpace (TwoTops G) := by
-  have ha : IsOpen ({a} : Set (TwoTops G)) := fun g h ↦ by simp at h
-  have hb : IsOpen ({b} : Set (TwoTops G)) := fun g h ↦ by simp at h
+  have ha : IsOpen ({a} : Set (TwoTops G)) := fun g h ↦ by simp only [mem_singleton_iff,
+      reduceCtorEq] at h
+  have hb : IsOpen ({b} : Set (TwoTops G)) := fun g h ↦ by simp only [mem_singleton_iff,
+      reduceCtorEq] at h
   let D := cbDerivedSet (univ : Set (TwoTops G))
   have hn (x : TwoTops G) (h : IsOpen ({x} : Set _)) : x ∉ D := by
     intro hx
@@ -89,7 +91,7 @@ variable [Group G]
 instance : TopologicalSpace (Cover G) where
   IsOpen U := ∀ i g, (⟨lower i, g⟩ : Cover G) ∈ U →
     ⟨a, g⟩ ∈ U ∧ ⟨b, g * i⟩ ∈ U
-  isOpen_univ := by simp
+  isOpen_univ := by simp only [mem_univ, and_self, imp_self, implies_true]
   isOpen_inter U V hu hv i g h :=
     ⟨⟨(hu i g h.1).1, (hv i g h.2).1⟩, (hu i g h.1).2, (hv i g h.2).2⟩
   isOpen_sUnion S hs i g h := by
@@ -98,7 +100,7 @@ instance : TopologicalSpace (Cover G) where
 
 instance : MulAction G (Cover G) where
   smul g x := ⟨x.proj, g * x.sheet⟩
-  one_smul x := by change (⟨x.proj, 1 * x.sheet⟩ : Cover G) = x; simp
+  one_smul x := by change (⟨x.proj, 1 * x.sheet⟩ : Cover G) = x; simp only [one_mul]
   mul_smul g h x := by
     change (⟨x.proj, g * h * x.sheet⟩ : Cover G) = ⟨x.proj, g * (h * x.sheet)⟩
     rw [mul_assoc]
@@ -133,8 +135,10 @@ theorem covering : IsQuotientCoveringMap (proj (G := G)) G where
     let U : Set (Cover G) := {⟨x, g⟩, ⟨a, g⟩, ⟨b, g * i⟩}
     have ho : IsOpen U := by
       intro j h hj
-      obtain ⟨rfl, rfl⟩ : lower j = x ∧ h = g := by simpa [U] using hj
-      simp [U, i]
+      obtain ⟨rfl, rfl⟩ : lower j = x ∧ h = g := by simpa only [mem_insert_iff, mk.injEq,
+          reduceCtorEq, false_and, mem_singleton_iff, or_self, or_false, U] using hj
+      simp only [mem_insert_iff, mk.injEq, reduceCtorEq, and_true, mem_singleton_iff, left_eq_mul,
+          false_and, or_false, or_true, mul_eq_left, and_self, U, i]
     refine ⟨U, ho.mem_nhds (by simp [U]), fun h he ↦ ?_⟩
     obtain ⟨_, ⟨⟨z, k⟩, hz, rfl⟩, hk⟩ := he
     change (⟨z, h * k⟩ : Cover G) ∈ U at hk
@@ -158,10 +162,10 @@ private theorem step (i g : G) :
 first upper point in the identity sheet. -/
 theorem pathConnected : PathConnectedSpace (Cover G) := by
   have h (g : G) : Joined (⟨a, 1⟩ : Cover G) ⟨b, g⟩ := by
-    simpa using (step g 1).1.trans (step g 1).2
+    simpa only [one_mul] using (step g 1).1.trans (step g 1).2
   have ha (g : G) : Joined (⟨a, 1⟩ : Cover G) ⟨a, g⟩ := by
     have hg : Joined (⟨a, g⟩ : Cover G) ⟨b, g⟩ := by
-      simpa using (step 1 g).1.trans (step 1 g).2
+      simpa only [mul_one] using (step 1 g).1.trans (step 1 g).2
     exact (h g).trans hg.symm
   have hh (p : Cover G) : Joined (⟨a, 1⟩ : Cover G) p := by
     rcases p with ⟨_ | _ | i, g⟩
@@ -235,13 +239,15 @@ theorem not_toronto : ¬ TorontoSpace CountableCrown := by
   have : T1Space s := by
     refine ⟨fun x ↦ ?_⟩
     rcases x with ⟨_ | _ | g, hx⟩
-    · simp [s] at hx
-    · simp [s] at hx
+    · simp only [mem_compl_iff, mem_insert_iff, mem_singleton_iff, reduceCtorEq, or_false,
+        not_true_eq_false, s] at hx
+    · simp only [mem_compl_iff, mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_true,
+        not_true_eq_false, s] at hx
     have ho : IsOpen ({lower g} : Set CountableCrown)ᶜ :=
       fun _ _ ↦ ⟨by simp, by simp⟩
     have he : ({⟨lower g, hx⟩} : Set s) = Subtype.val ⁻¹' {lower g} := by
       ext q
-      simp [Subtype.ext_iff]
+      simp only [mem_singleton_iff, Subtype.ext_iff, mem_preimage]
     rw [he]
     exact (isOpen_compl_iff.mp ho).preimage continuous_subtypeVal
   obtain ⟨e⟩ := h.out s (Cardinal.eq.mp hcard.symm)
@@ -263,9 +269,9 @@ private theorem factor_loop {x : X} (p : Path x x) :
   have he (t : unitInterval) : f (Bouquet.unitToCircle t) = p t := by
     have h := surjInv_eq Bouquet.surjective_unitToCircle (Bouquet.unitToCircle t)
     rcases Bouquet.unitToCircle_eq_iff.mp h with h | ⟨h, rfl⟩ | ⟨h, rfl⟩
-    · simp [f, h]
-    · simp [f, h]
-    · simp [f, h]
+    · simp only [h, f]
+    · simp only [h, Path.source, Path.target, f]
+    · simp only [h, Path.target, Path.source, f]
   have hc : Continuous f := by
     rw [Bouquet.isQuotientMap_unitToCircle.continuous_iff,
       show f ∘ Bouquet.unitToCircle = p from funext he]
@@ -470,7 +476,9 @@ theorem torsionFreeHomology : TorsionFreeHomologySpace X := by
     have h : k • e x = 0 := by rw [← map_nsmul, hx, map_zero]
     rw [map_zero]
     ext i
-    simpa [hk] using congrArg (fun v : ZerothHomotopy X →₀ ℤ ↦ v i) h
+    simpa only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.coe_smul, Pi.smul_apply, Int.nsmul_eq_mul,
+        mul_eq_zero, Int.natCast_eq_zero, hk,
+        false_or] using congrArg (fun v : ZerothHomotopy X →₀ ℤ ↦ v i) h
   | succ n =>
     have := subsingleton_singularHomology (X := X) ℤ (n := n + 1) (by omega)
     exact Subsingleton.elim _ _
@@ -492,10 +500,11 @@ theorem not_eulerCharacteristicZero [Nonempty X] : ¬EulerCharacteristicZeroSpac
     exact hpos.ne' he
   · intro n _ hn
     have := subsingleton_singularHomology (X := X) ℚ (n := n) (by omega)
-    simp [Module.finrank_zero_of_subsingleton]
+    simp only [Int.reduceNeg, Module.finrank_zero_of_subsingleton, CharP.cast_eq_zero, mul_zero]
   · intro hn
     have := hv 0 (le_of_not_gt (mt Finset.mem_range.mpr hn))
-    simp [Module.finrank_zero_of_subsingleton]
+    simp only [Int.reduceNeg, pow_zero, Module.finrank_zero_of_subsingleton, CharP.cast_eq_zero,
+        mul_zero]
 
 end DoorSpace
 
@@ -531,8 +540,8 @@ private theorem continuous_of_closed_fibres {Y : Type*} [TopologicalSpace Y] {f 
   refine continuous_iff_isClosed.mpr fun s hs ↦ ?_
   rcases eq_empty_or_nonempty sᶜ with h | h
   · rw [compl_empty_iff.mp h]
-    simp
-  have hs' : s.Finite := by simpa using (out _).mp hs.isOpen_compl h
+    simp only [preimage_univ, isClosed_univ]
+  have hs' : s.Finite := by simpa only [compl_compl] using (out _).mp hs.isOpen_compl h
   rw [show f ⁻¹' s = ⋃ x ∈ s, f ⁻¹' {x} by ext; simp]
   exact hs'.isClosed_biUnion fun x _ ↦ hf x
 
@@ -568,8 +577,10 @@ theorem extend (h : ¬ TotallyPathDisconnectedSpace X) {Y : Type*} [MetricSpace 
   have heq : g ⁻¹' {x} = (s ∩ f ⁻¹' {x}) ∪ (q ∘ r) ⁻¹' {x} := by
     ext y
     by_cases hy : y ∈ s
-    · simp [g, hy, (he y).mpr hy, Ne.symm hx]
-    simp [g, hy]
+    · simp only [mem_preimage, hy, piecewise_eq_of_mem, mem_singleton_iff, mem_union,
+        mem_inter_iff, true_and, Function.comp_apply, (he y).mpr hy, Ne.symm hx, or_false, g]
+    simp only [mem_preimage, hy, not_false_eq_true, piecewise_eq_of_notMem, Function.comp_apply,
+        mem_singleton_iff, mem_union, mem_inter_iff, false_and, false_or, g]
   rw [heq]
   exact hc.union (isClosed_singleton.preimage (q.continuous.comp hr))
 
@@ -593,7 +604,7 @@ theorem homotopicRel (h : ¬ TotallyPathDisconnectedSpace X) {Y : Type*} [Metric
         ite_eq_right (ne_of_eq_of_ne (show z.1 = 0 from hz) zero_ne_one)
     · exact (g.continuous.comp continuous_snd).continuousOn.congr fun z hz ↦ ite_eq_left hz
     exact (f.continuous.comp continuous_snd).continuousOn.congr fun z hz ↦
-      by simp [k, hfg (show z.2 ∈ s from hz)]
+      by simp only [hfg (show z.2 ∈ s from hz), ite_self, Function.comp_apply, k]
   obtain ⟨H, hH⟩ := extend h ((ha.union hb).union hc) hk
   refine ⟨{ H with
     map_zero_left := fun y ↦
@@ -620,7 +631,8 @@ theorem subsingleton_homotopyGroup (x : X) (n : ℕ) (hn : 0 < n) :
     have he : Cube.boundary (Fin n) =
         ⋃ i : Fin n, (fun y : Fin n → I ↦ y i) ⁻¹' ({0, 1} : Set I) := by
       ext y
-      simp [Cube.boundary]
+      simp only [Cube.boundary, mem_ofPred_eq, mem_iUnion, mem_preimage, mem_insert_iff,
+          mem_singleton_iff]
     rw [he]
     exact isClosed_iUnion_of_finite fun i ↦ (show IsClosed ({0, 1} : Set I) by simp).preimage
       (continuous_apply i)
@@ -679,9 +691,12 @@ private theorem continuous_sign {Y : Type*} [TopologicalSpace Y] (u v w : Y)
       (Iio 0 ∩ { _t : ℝ | u ∈ U }) ∪ (Ioi 0 ∩ { _t : ℝ | v ∈ U }) := by
     ext t
     rcases lt_trichotomy t 0 with ht | ht | ht
-    · simp [signMap, ht, ht.ne, ht.not_gt]
-    · simp [signMap, ht, hw]
-    simp [signMap, ht, ht.ne', ht.not_gt]
+    · simp only [mem_preimage, signMap, ht.ne, ↓reduceIte, ht, mem_union, mem_inter_iff, mem_Iio,
+        mem_ofPred_eq, true_and, mem_Ioi, ht.not_gt, false_and, or_false]
+    · simp only [ht, mem_preimage, signMap, ↓reduceIte, hw, mem_union, mem_inter_iff, mem_Iio,
+        lt_self_iff_false, mem_ofPred_eq, false_and, mem_Ioi, or_self]
+    simp only [mem_preimage, signMap, ht.ne', ↓reduceIte, ht.not_gt, mem_union, mem_inter_iff,
+        mem_Iio, mem_ofPred_eq, false_and, mem_Ioi, ht, true_and, false_or]
   have hc (z : Y) : IsOpen { _t : ℝ | z ∈ U } := by by_cases hz : z ∈ U <;> simp [hz]
   rw [he]
   exact (isOpen_Iio.inter (hc _)).union (isOpen_Ioi.inter (hc _))
@@ -810,7 +825,7 @@ theorem not_fgHomology_of_freeQuotient {X : Type*} [TopologicalSpace X]
   let F := (Group.Abelianization.lift g).comp (hurewiczH1 x).symm.toMonoidHom
   let A : SingularHomology ℤ X 1 →+ (ℕ →₀ ℤ) :=
     { toFun := fun v ↦ (F (Multiplicative.ofAdd v)).toAdd
-      map_zero' := by simp
+      map_zero' := by simp only [ofAdd_zero, map_one, toAdd_one]
       map_add' := by intros; simp }
   let L : SingularHomology ℤ X 1 →ₗ[ℤ] (ℕ →₀ ℤ) :=
     { A with

@@ -64,17 +64,19 @@ def act (g : Motion) (x : Plane) : Plane := fun i ↦ frac g i (x i)
 def pt (g : Motion) : Plane := act g 0
 
 @[simp] theorem num_one (i : Bool) (x : ℂ) : num 1 i x = x := by
-  simp [num]
+  simp only [num, Prod.fst_one, Pi.one_apply, Fin.isValue, Units.val_one, Matrix.one_apply_eq,
+      one_mul, ne_eq, zero_ne_one, not_false_eq_true, Matrix.one_apply_ne, add_zero]
 
 @[simp] theorem den_one (i : Bool) (x : ℂ) : den 1 i x = 1 := by
-  simp [den]
+  simp only [den, Prod.fst_one, Pi.one_apply, Fin.isValue, Units.val_one, ne_eq, one_ne_zero,
+      not_false_eq_true, Matrix.one_apply_ne, zero_mul, Matrix.one_apply_eq, zero_add]
 
 @[simp] theorem frac_one (i : Bool) (x : ℂ) : frac 1 i x = x := by
-  simp [frac]
+  simp only [frac, num_one, den_one, div_one]
 
 @[simp] theorem act_one (x : Plane) : act 1 x = x := by
   ext i
-  simp [act]
+  simp only [act, frac_one]
 
 @[simp] theorem pt_one : pt 1 = 0 := act_one _
 
@@ -189,13 +191,14 @@ theorem cofinite_regular {g : Motion} {i : Bool} (hd : den g i 0 ≠ 0) :
     ∀ᶠ x in cofinite, den g i x ≠ 0 := by
   filter_upwards [avoid_poly (C ((g.1 i).val 1 0) * X + C ((g.1 i).val 1 1))
     (by simpa [den] using hd)] with x hx
-  simpa [den] using hx
+  simpa only [den, Fin.isValue, ne_eq, eval_add, eval_mul, eval_C, eval_X] using hx
 
 theorem cofinite_free {g : Motion} {i : Bool} (hd : den g i 0 ≠ 0)
     (hg : g ≠ 1 → frac g i 0 ≠ 0) :
     ∀ᶠ x in cofinite, den g i x ≠ 0 ∧ (g ≠ 1 → frac g i x ≠ x) := by
   by_cases he : g = 1
-  · simp [he]
+  · simp only [he, den_one, ne_eq, one_ne_zero, not_false_eq_true, not_true_eq_false, frac_one,
+      imp_self, and_self, eventually_cofinite, ofPred_false, finite_empty]
   have hn : num g i 0 ≠ 0 := fun h ↦ hg he (by simp [frac, h])
   let p := C ((g.1 i).val 0 0) * X + C ((g.1 i).val 0 1) -
     X * (C ((g.1 i).val 1 0) * X + C ((g.1 i).val 1 1))
@@ -264,7 +267,8 @@ theorem Large.dense {p : ℂ → Prop} (hp : Large p) : Dense {x | p x} := by
   refine ⟨(r : ℂ) + a, ?_, ?_⟩
   · by_contra hf
     exact hn ⟨_, hf, by simp [f]⟩
-  · simpa [dist_add_self_right, abs_of_pos hr.1] using hr.2
+  · simpa only [dist_add_self_right, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_pos hr.1] using hr.2
 
 theorem Large.arc {p : ℂ → Prop} (hp : Large p) {a b : ℂ} (ha : p a) (hb : p b) :
     ∃ γ : ℝ → ℂ, Continuous γ ∧ γ 0 = a ∧ γ 1 = b ∧ ∀ t ∈ Icc (0 : ℝ) 1, p (γ t) := by
@@ -276,8 +280,10 @@ theorem Large.arc {p : ℂ → Prop} (hp : Large p) {a b : ℂ} (ha : p a) (hb :
     (mk_univ_real.symm.le.trans ((mk_le_mk_of_subset he).trans mk_image_le))
   obtain ⟨r, -, hr⟩ := not_subset.mp h
   let γ : ℝ → ℂ := fun t ↦ a + (b - a) * (t + (r * (t * (1 - t)) : ℝ) * Complex.I)
-  have hz : γ 0 = a := by simp [γ]
-  have ho : γ 1 = b := by simp [γ]
+  have hz : γ 0 = a := by simp only [Complex.ofReal_mul, Complex.ofReal_sub, Complex.ofReal_one,
+      Complex.ofReal_zero, sub_zero, mul_one, mul_zero, zero_mul, add_zero, γ]
+  have ho : γ 1 = b := by simp only [Complex.ofReal_mul, Complex.ofReal_sub, Complex.ofReal_one,
+      sub_self, mul_zero, zero_mul, add_zero, mul_one, add_sub_cancel, γ]
   refine ⟨γ, by unfold γ; fun_prop, hz, ho, ?_⟩
   intro t _
   by_cases ht : t = 0
@@ -292,7 +298,11 @@ theorem Large.arc {p : ℂ → Prop} (hp : Large p) {a b : ℂ} (ha : p a) (hb :
     rw [add_sub_cancel_left, mul_div_cancel_left₀ _ (sub_ne_zero.mpr he)]
   unfold f
   rw [hval]
-  simp [ht, ht']
+  simp only [Complex.ofReal_mul, Complex.ofReal_sub, Complex.ofReal_one, Complex.add_im,
+      Complex.ofReal_im, Complex.mul_im, Complex.mul_re, Complex.ofReal_re, Complex.sub_re,
+      Complex.one_re, Complex.sub_im, Complex.one_im, sub_self, mul_zero, sub_zero, zero_mul,
+      add_zero, Complex.I_im, mul_one, Complex.I_re, zero_add, Complex.add_re, ne_eq, mul_eq_zero,
+      ht, ht', or_self, not_false_eq_true, mul_div_cancel_right₀]
 
 theorem Large.eq_of_small_range {p : ℂ → Prop} (hp : Large p) {a b : ℂ} (ha : p a)
     (hb : p b) {f : ℂ → ℂ} (hf : ContinuousOn f {x | p x}) {S : Set ℂ} (hS : #S < 𝔠)
@@ -457,7 +467,10 @@ theorem letter_cancel (x z : Plane) (d : Label × Label) (s : Bool) (t : ℂ) :
 theorem pt_gen {x z : Plane} {d : Label × Label} {t : ℂ} (hz : ∀ i, z i ≠ 0)
     (ht : t ≠ 0) : pt (gen x z d t) = x := by
   funext i
-  simp [pt, act, frac, num, den, gen, pair, forward, hz i, ht]
+  simp only [pt, act, frac, num, gen, ne_eq, mul_eq_zero, ht, or_false, pair, forward,
+      _root_.mul_inv_rev, dite_not, hz i, ↓reduceDIte, Fin.isValue, of_apply, cons_val',
+      cons_val_zero, cons_val_fin_one, Pi.zero_apply, mul_zero, cons_val_one, zero_add, den,
+      neg_div_neg_eq, not_false_eq_true, mul_div_cancel_right₀]
 
 /-- The projective image at zero of the last column of a family of matrices.
 It is represented by polynomials up to nonzero scalar multiples at nonzero parameters. -/
@@ -478,12 +491,12 @@ theorem Ray.old {a : ℂ → Motion} {i : Bool} {y : ℂ} (h : Ray a i y) (g : M
   let p' := C (m 0 0) * p + C (m 0 1) * q
   let q' := C (m 1 0) * p + C (m 1 1) * q
   have hq' : q'.eval 0 = den g i y * q.eval 0 := by
-    simp [q', den, hp, m]
+    simp only [Fin.isValue, eval_add, eval_mul, eval_C, hp, den, q', m]
     ring
   refine ⟨p', q', hq' ▸ ?_, ?_, ?_⟩
   · exact mul_ne_zero hd hq
   · rw [hq', frac, ← mul_assoc, div_mul_cancel₀ _ hd]
-    simp [p', hp, num, m]
+    simp only [Fin.isValue, eval_add, eval_mul, eval_C, hp, num, p', m]
     ring
   · intro t ht
     obtain ⟨r, hr, hp', hq''⟩ := hval t ht
@@ -502,8 +515,10 @@ theorem Ray.letter {a : ℂ → Motion} {i : Bool} {y : ℂ} (h : Ray a i y)
   cases s
   · change y ≠ x i at hy
     refine ⟨C (z i) * p - C (z i * x i) * q, p - (C (x i) + X) * q, ?_, ?_, ?_⟩
-    · simpa [hp, sub_mul] using mul_ne_zero (sub_ne_zero.mpr hy) hq
-    · simp [target]
+    · simpa only [eval_sub, hp, eval_mul, eval_add, eval_C, eval_X, add_zero, ne_eq,
+        sub_mul] using mul_ne_zero (sub_ne_zero.mpr hy) hq
+    · simp only [map_mul, eval_sub, eval_mul, eval_C, target, Bool.false_eq_true, ↓reduceIte,
+        eval_add, eval_X, add_zero]
       ring
     · intro t ht
       obtain ⟨r, hr, hp', hq'⟩ := hval t ht
@@ -512,8 +527,10 @@ theorem Ray.letter {a : ℂ → Motion} {i : Bool} {y : ℂ} (h : Ray a i y)
           Fin.sum_univ_two, hp', hq'] <;> field_simp <;> ring
   · change y ≠ z i at hy
     refine ⟨(C (x i) + X) * p - C (x i * z i) * q, p - C (z i) * q, ?_, ?_, ?_⟩
-    · simpa [hp, sub_mul] using mul_ne_zero (sub_ne_zero.mpr hy) hq
-    · simp [target]
+    · simpa only [eval_sub, hp, eval_mul, eval_C, ne_eq,
+        sub_mul] using mul_ne_zero (sub_ne_zero.mpr hy) hq
+    · simp only [map_mul, eval_sub, eval_mul, eval_add, eval_C, eval_X, add_zero, target,
+        ↓reduceIte]
       ring
     · intro t ht
       obtain ⟨r, hr, hp', hq'⟩ := hval t ht
@@ -525,7 +542,8 @@ theorem Ray.avoid {a : ℂ → Motion} {i : Bool} {y b : ℂ} (h : Ray a i y) (h
     ∀ᶠ t in cofinite, den (a t) i 0 ≠ 0 ∧ frac (a t) i 0 ≠ b := by
   obtain ⟨p, q, hq, hp, hval⟩ := h
   have hd : (p - C b * q).eval 0 ≠ 0 := by
-    simpa [hp, sub_mul] using mul_ne_zero (sub_ne_zero.mpr hne) hq
+    simpa only [eval_sub, hp, eval_mul, eval_C, ne_eq,
+        sub_mul] using mul_ne_zero (sub_ne_zero.mpr hne) hq
   filter_upwards [eventually_cofinite_ne 0, avoid_poly q hq, avoid_poly _ hd] with t ht hq' hp'
   obtain ⟨r, -, hrp, hrq⟩ := hval t ht
   have hden := left_ne_zero_of_mul (hrq ▸ hq' : den (a t) i 0 * r ≠ 0)
@@ -587,7 +605,7 @@ structure Ready (H : Subgroup Motion) (B : Set Plane) (x z : Plane) : Prop where
 variable {H : Subgroup Motion} {B : Set Plane} {x z : Plane} {d : Label × Label}
 
 theorem Ready.z_ne (R : Ready H B x z) (i : Bool) : z i ≠ 0 := by
-  simpa using (R.extra i).2.1 1 H.one_mem
+  simpa only [ne_eq, frac_one] using (R.extra i).2.1 1 H.one_mem
 
 theorem Ready.regular (R : Ready H B x z) (s i : Bool) :
     FreeAt H i (target x z s i) ∧ ∀ g ∈ H, frac g i (target x z s i) ≠ 0 := by
@@ -743,7 +761,10 @@ theorem Ready.noncommute (R : Ready H B x z) (g : H) (d : Label × Label) :
   intro _ hc
   apply ht.2
   have hm : den (gen x z d t) false 0 ≠ 0 := by
-    simp [den, gen, pair, forward, R.z_ne false, ht']
+    simp only [den, gen, ne_eq, mul_eq_zero, ht', or_false, pair, forward, mul_inv_rev, dite_not,
+        R.z_ne false, ↓reduceDIte, Fin.isValue, Matrix.of_apply, Matrix.cons_val',
+        Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one, mul_zero, zero_add,
+        neg_eq_zero, not_false_eq_true]
   change frac (gen x z d t * g.val) false 0 = frac g false (x false)
   rw [hc, frac_mul _ _ _ hm]
   exact congrArg (frac g false) (congrFun (pt_gen R.z_ne ht') false)
@@ -972,11 +993,12 @@ def Valid (H : Subgroup Motion) (B : Set Plane) (m : Move) : Prop :=
 
 variable {H : Subgroup Motion} {B : Set Plane} {c : Code}
 
-theorem ban_none (g : Motion) : ban (g, none) = ∅ := by ext; simp [ban]
+theorem ban_none (g : Motion) : ban (g, none) = ∅ := by ext; simp only [ban, reduceCtorEq,
+    ofPred_false, mem_empty_iff_false]
 
 theorem ban_some (g : Motion) (x : Plane) : ban (g, some x) = {x} := by
   ext
-  simp [ban, eq_comm]
+  simp only [ban, Option.some.injEq, ofPred_eq_eq_singleton', mem_singleton_iff, eq_comm]
 
 theorem region_misses {x : Plane} (hx : x ∈ region H B) : ∀ g ∈ H, act g x ∉ B :=
   fun g hg he ↦ (hx false).2.2 g hg _ he rfl
@@ -1175,7 +1197,10 @@ theorem accumulated
     rw [groupAt_step, bans_step]
     exact h i hi
   rcases s.eq_empty_or_nonempty with rfl | hs
-  · simp [groupAt, Good, Avoid, bans]
+  · simp only [Good, groupAt, image_empty, Subgroup.closure_empty, Subgroup.mem_bot, ne_eq,
+      Bool.forall_bool, forall_eq, den_one, one_ne_zero, not_false_eq_true, not_true_eq_false,
+      frac_one, imp_self, and_self, Avoid, bans, mem_empty_iff_false, false_and, exists_false,
+      ofPred_false, implies_true]
   constructor
   · intro g hg
     obtain ⟨i, hi, hgi⟩ := earlier hs hg

@@ -344,7 +344,7 @@ theorem localCharacter_le_of_iInter_gdelta_eq_singleton {ι : Type u} {x : X}
   choose U hU hFU using fun i => isGδ_iff_eq_iInter_nat.mp (hF i)
   have hcard : #(ι × ℕ) ≤ max ℵ₀ #ι := by
     calc
-      #(ι × ℕ) = #ι * ℵ₀ := by simp
+      #(ι × ℕ) = #ι * ℵ₀ := by simp only [mk_prod, lift_uzero, mk_eq_aleph0, lift_aleph0]
       _ ≤ max ℵ₀ #ι * max ℵ₀ #ι := mul_le_mul' (le_max_right _ _) (le_max_left _ _)
       _ = max ℵ₀ #ι := mul_eq_self (le_max_left _ _)
   apply localCharacter_le_of_iInter_eq_singleton (le_max_left _ _) hcard
@@ -669,7 +669,8 @@ theorem two_power_le_cardinal (hκ : ℵ₀ < κ) (hχ : ∀ x : X, κ ≤ local
     2 ^ κ ≤ #X := by
   have hinj := point_injective (cuts_valid hκ hχ)
   calc
-    2 ^ κ = #(Index κ → Bool) := by simp
+    2 ^ κ = #(Index κ → Bool) := by simp only [mk_pi, mk_fintype, Fintype.card_bool,
+        Nat.cast_ofNat, prod_const, lift_ofNat, mk_toType, card_ord, lift_uzero]
     _ ≤ #X := mk_le_of_injective hinj
 
 end CechPospisil
@@ -745,7 +746,7 @@ theorem not_locallyInjectivelyPathConnectedSpace [Nonempty X] :
   have hp : IsOpen ({p} : Set V) := by
     convert (isOpen_singleton_point (X := X)).preimage continuous_subtypeVal using 1
     ext z
-    simp [p, Subtype.ext_iff]
+    simp only [mem_singleton_iff, Subtype.ext_iff, mem_preimage, p]
   exact not_injectivelyPathConnectedSpace_of_isOpen_singleton p hp hA
 
 /-- Failure of total path disconnectedness supplies the nonempty base needed to
@@ -833,11 +834,14 @@ theorem admitsHSpace_of_pointed_retract (H : HSpace X) (s : C(Y, X)) (r : C(X, Y
   exact ⟨⟨{
     hmul := ⟨fun p ↦ r (H.hmul (s p.1, s p.2)), by fun_prop⟩
     e := r H.e
-    hmul_e_e := by simp [he, H.hmul_e_e]
+    hmul_e_e := by simp only [ContinuousMap.coe_mk, he, H.hmul_e_e]
     eHmul := {
       toContinuousMap := ⟨fun q ↦ r (H.eHmul (q.1, s q.2)), by fun_prop⟩
-      map_zero_left := fun y ↦ by simp [he]
-      map_one_left := fun y ↦ by simp [h y]
+      map_zero_left := fun y ↦ by simp only [ContinuousMap.HomotopyWith.apply_zero,
+          ContinuousMap.comp_apply, ContinuousMap.prod_eval, ContinuousMap.const_apply,
+          ContinuousMap.id_apply, ContinuousMap.coe_mk, he]
+      map_one_left := fun y ↦ by simp only [ContinuousMap.HomotopyWith.apply_one,
+          ContinuousMap.id_apply, h y]
       prop' := fun t y hy ↦ by
         rw [Set.mem_singleton_iff] at hy
         subst y
@@ -847,8 +851,11 @@ theorem admitsHSpace_of_pointed_retract (H : HSpace X) (s : C(Y, X)) (r : C(X, Y
     }
     hmulE := {
       toContinuousMap := ⟨fun q ↦ r (H.hmulE (q.1, s q.2)), by fun_prop⟩
-      map_zero_left := fun y ↦ by simp [he]
-      map_one_left := fun y ↦ by simp [h y]
+      map_zero_left := fun y ↦ by simp only [ContinuousMap.HomotopyWith.apply_zero,
+          ContinuousMap.comp_apply, ContinuousMap.prod_eval, ContinuousMap.id_apply,
+          ContinuousMap.const_apply, ContinuousMap.coe_mk, he]
+      map_one_left := fun y ↦ by simp only [ContinuousMap.HomotopyWith.apply_one,
+          ContinuousMap.id_apply, h y]
       prop' := fun t y hy ↦ by
         rw [Set.mem_singleton_iff] at hy
         subst y
@@ -866,7 +873,8 @@ theorem admitsHSpace_of_homogeneous_retract [HomogeneousSpace X] [hX : AdmitsHSp
   obtain ⟨f, hf⟩ := HomogeneousSpace.out (s y) H.e
   apply admitsHSpace_of_pointed_retract H (f.toContinuousMap.comp s) (r.comp f.symm.toContinuousMap)
   · intro z
-    simp [h z]
+    simp only [ContinuousMap.comp_apply, Homeomorph.coe_toContinuousMap,
+        Homeomorph.symm_apply_apply, h z]
   · change f (s (r (f.symm H.e))) = H.e
     rw [f.symm_apply_eq.mpr hf.symm, h y, hf]
 
@@ -932,14 +940,14 @@ private theorem continuous_hSpace_sum_right {A B : Type*} [TopologicalSpace A] [
     (hr : Continuous fun p : A × Y ↦ f (p.1, .inr p.2)) : Continuous f := by
   let e : A × (X ⊕ Y) ≃ₜ (A × X) ⊕ (A × Y) := Homeomorph.prodSumDistrib
   have h : Continuous (f ∘ e.symm) := continuous_sum_dom.mpr ⟨hl, hr⟩
-  simpa [Function.comp_def] using h.comp e.continuous
+  simpa only [Function.comp_def, Homeomorph.symm_apply_apply] using h.comp e.continuous
 
 private theorem continuous_hSpace_sum_left {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
     {f : (X ⊕ Y) × A → B} (hl : Continuous fun p : X × A ↦ f (.inl p.1, p.2))
     (hr : Continuous fun p : Y × A ↦ f (.inr p.1, p.2)) : Continuous f := by
   let e : (X ⊕ Y) × A ≃ₜ (X × A) ⊕ (Y × A) := Homeomorph.sumProdDistrib
   have h : Continuous (f ∘ e.symm) := continuous_sum_dom.mpr ⟨hl, hr⟩
-  simpa [Function.comp_def] using h.comp e.continuous
+  simpa only [Function.comp_def, Homeomorph.symm_apply_apply] using h.comp e.continuous
 
 /-- Extend a multiplication to a disjoint sum by returning the first input in the new summand
 whenever at least one input belongs to it. -/
@@ -1095,7 +1103,7 @@ private theorem finite_extras (a b : OmegaOne) (n : ℕ) : (extras a b n).Finite
   apply (finite_coherentSeq_le a n).union
   rcases lt_trichotomy a b with h | rfl | h
   · exact (finite_coherentSeq_ne h).subset fun _ hi ↦ ⟨hi.1, Ne.symm hi.2.2⟩
-  · simp
+  · simp only [ne_eq, not_true_eq_false, and_false, ofPred_false, finite_empty]
   · exact (finite_coherentSeq_ne h).subset fun _ hi ↦ hi.2
 
 /-- Remembering just the last cover suffices to stabilize the coherent ranks
@@ -1426,7 +1434,7 @@ private theorem common [RegularSpace X] (R : X → X → Prop) (hr : DiagonalNei
     tendsto_atTop_mono (fun n ↦ by change n ≤ 2 * n; omega) tendsto_id
   have he : (fun n : ℕ ↦ (s n).1) ∘ (fun n ↦ 2 * n) = mix s ∘ (fun n ↦ 2 * n) := by
     ext n
-    simp [mix]
+    simp only [Function.comp_apply, mix, Nat.mul_mod_right, ↓reduceIte]
   have h := ha.comp ht
   rw [he] at h
   have heq : 𝓝 a = 𝓝 b := tendsto_nhds_unique_inseparable h (hb.comp ht)
@@ -1505,10 +1513,10 @@ public theorem diagonal_cover [h : ProximalSpace X] (R : X → X → Prop)
       let t := fun k ↦ if k < n then s k else t₀ k
       have ha : past (fun k ↦ (t k).1) n = past a n := by
         ext k
-        simp [past, t, a]
+        simp only [past, Fin.is_lt, ↓reduceIte, t, a]
       have hb : past (mix t) n = past b n := by
         ext k
-        simp [past, t, b, mix]
+        simp only [past, mix, Fin.is_lt, ↓reduceIte, t, b]
       rw [← ha, ← hb]
       have hy' : (y, y) ∈ closure (V n t i.1 ×ˢ V n t i.2) := closure_mono hi hy
       rw [closure_prod_eq] at hy'
@@ -1571,7 +1579,7 @@ theorem IsSelective.isPPoint {p : StoneCechRemainder} (hp : IsSelective p.val) :
   classical
   refine ⟨fun S hS hSn ↦ ?_⟩
   cases S.eq_empty_or_nonempty with
-  | inl h => simp [h]
+  | inl h => simp only [h, sInter_empty, univ_mem]
   | inr h =>
     let : Countable S := hS.to_subtype
     let : Nonempty S := h.to_subtype
@@ -1635,7 +1643,7 @@ decreasing_by omega
 private theorem no_cancel {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
     (he : digit a ↔ digit b) (k : ℕ) (hs : 3 ^ k ∣ a + b) : 3 ^ k ∣ a := by
   induction k generalizing a b with
-  | zero => simp
+  | zero => simp only [pow_zero, isUnit_iff_eq_one, IsUnit.dvd]
   | succ k ih =>
     rw [pow_succ'] at hs ⊢
     obtain ⟨t, ht⟩ := hs
@@ -1751,7 +1759,9 @@ theorem distanceRamsey_iff_selective (p : StoneCechRemainder) :
   have he := hi {x, y} (by simpa only [Finset.coe_insert, Finset.coe_singleton,
     insert_subset_iff, singleton_subset_iff] using And.intro hx hy) (Finset.card_pair hxy.ne)
   rw [← he]
-  simp [c, hxy, not_lt_of_ge hxy.le]
+  simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton, exists_eq_or_imp, ↓existsAndEq,
+      true_and, lt_self_iff_false, tsub_self, false_and, hxy, false_or, not_lt_of_ge hxy.le,
+      or_self, and_false, or_false, ite_eq_left_iff, one_ne_zero, imp_false, Decidable.not_not, c]
 
 /-- Metric Ramsey ultrafilters are topological P-points in the Stone–Čech remainder. -/
 theorem IsDistanceRamsey.isPPoint {p : StoneCechRemainder} (hp : IsDistanceRamsey p.val) :
@@ -1936,7 +1946,7 @@ private theorem tail {i : X → Y} (hi : IsOpenEmbedding i) {u : ℕ → Y} {x :
     (hu.eventually (hi.isOpen_range.mem_nhds (mem_range_self x)))
   choose v hv using fun n ↦ (show ∃ z, i z = u (n + N) from hN _ (Nat.le_add_left N n))
   refine ⟨v,N,hv,hi.isEmbedding.tendsto_nhds_iff.mpr ?_⟩
-  simpa [Function.comp_def,hv] using hu.comp (tendsto_add_atTop_nat N)
+  simpa only [Function.comp_def, hv] using hu.comp (tendsto_add_atTop_nat N)
 
 private theorem discrete_part [T1Space Y] [SequentiallyDiscreteSpace X]
     {i : X → Y} (hi : IsOpenEmbedding i) {p : Y} (h : ∀ y, y = p ∨ y ∈ range i) :
@@ -1987,7 +1997,7 @@ theorem reals : UniqueSequentialLimitsSpace RealsCocountablePoint := by
       ofReal x = y := by
     obtain ⟨v,N,hv,ht⟩ := tail isOpenEmbedding_ofReal hx
     have h : Tendsto (ofReal ∘ v) atTop (𝓝 y) := by
-      simpa [Function.comp_def,hv] using hy.comp (tendsto_add_atTop_nat N)
+      simpa only [Function.comp_def, hv] using hy.comp (tendsto_add_atTop_nat N)
     obtain ⟨z,rfl⟩ := isSeqClosed_range_ofReal (fun n ↦ mem_range_self (v n)) h
     exact congrArg ofReal
       (tendsto_nhds_unique ht (isOpenEmbedding_ofReal.isEmbedding.tendsto_nhds_iff.mpr h))
@@ -2016,10 +2026,10 @@ theorem ultra : UniqueSequentialLimitsSpace CompactUltrafilterTopology := by
           exact ⟨e.symm n,hn,by simp⟩
         · rintro ⟨x,_,hx⟩
           exact (nat_ne_infty _ hx).elim
-      simp
+      simp only [Function.comp_apply, image_empty, isOpen_empty]
     · refine continuous_def.mpr fun U ho ↦ ?_
       rcases CompactUltrafilterTopology.isOpen_iff.mp ho with rfl|⟨hu,_⟩
-      · simp
+      · simp only [preimage_empty, isOpen_empty]
       exact UltrafilterTopology.isOpen_iff.mpr (Or.inl (UltrafilterTopology.mem_filter.mpr hu))
   refine discrete_part he (p := infty) ?_
   rintro ⟨_|n⟩
@@ -2287,7 +2297,7 @@ theorem classify_pair [Nontrivial X] (h : ¬ 3 ≤ #X) :
   obtain ⟨x, y, hxy, hu⟩ := mk_eq_two_iff.mp he
   have ht (z : X) : z = x ∨ z = y := by
     have : z ∈ ({x, y} : Set X) := hu.symm ▸ mem_univ z
-    simpa using this
+    simpa only [mem_insert_iff, mem_singleton_iff] using this
   let e : Bool ≃ X := Equiv.ofBijective (fun b ↦ if b then x else y) (by
     constructor
     · intro a b

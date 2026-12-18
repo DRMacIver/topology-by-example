@@ -345,30 +345,30 @@ theorem center_foldFin (m : Fin (2 * D.Nh)) : D.center (foldFin m) = D.center m 
 
 /-- A centre is not a middle vertex. -/
 theorem center_ne_legMid (m m' : Fin (2 * D.Nh)) (c : C) : D.center m ≠ D.legMid m' c := by
-  simp [center, legMid]
+  simp only [center, legMid, ne_eq, reduceCtorEq, not_false_eq_true]
 
 /-- A centre is not a base vertex. -/
 theorem center_ne_legBase (m m' : Fin (2 * D.Nh)) (c : C) : D.center m ≠ D.legBase m' c := by
-  simp [center, legBase]
+  simp only [center, legBase, ne_eq, reduceCtorEq, not_false_eq_true]
 
 /-- A middle vertex is not a base vertex. -/
 theorem legMid_ne_legBase (m m' : Fin (2 * D.Nh)) (c c' : C) : D.legMid m c ≠ D.legBase m' c' := by
-  simp [legMid, legBase]
+  simp only [legMid, legBase, ne_eq, Sum.inr.injEq, reduceCtorEq, not_false_eq_true]
 
 /-- Middle vertices coincide iff the folded laps and the cells agree. -/
 theorem legMid_eq_legMid_iff' {m m' : Fin (2 * D.Nh)} {c c' : C} :
     D.legMid m c = D.legMid m' c' ↔ D.foldLap m = D.foldLap m' ∧ c = c' := by
-  simp [legMid, Fin.ext_iff]
+  simp only [legMid, Sum.inr.injEq, Sum.inl.injEq, Subtype.mk.injEq, Prod.mk.injEq, Fin.ext_iff]
 
 /-- Base vertices coincide iff the base laps and the cells agree. -/
 theorem legBase_eq_legBase_iff' {m m' : Fin (2 * D.Nh)} {c c' : C} :
     D.legBase m c = D.legBase m' c' ↔ D.baseLap m c = D.baseLap m' c' ∧ c = c' := by
-  simp [legBase, Fin.ext_iff]
+  simp only [legBase, Sum.inr.injEq, Subtype.mk.injEq, Prod.mk.injEq, Fin.ext_iff]
 
 /-- Centres coincide iff the representing D-pairs agree. -/
 theorem center_eq_center_iff' {m m' : Fin (2 * D.Nh)} :
     D.center m = D.center m' ↔ D.cidx m = D.cidx m' := by
-  simp [center]
+  simp only [center, Sum.inl.injEq, Subtype.mk.injEq, Fin.mk.injEq]
 
 /-- Two middle vertices coincide iff they are on the same cell and on the same lap or on the two
 laps of a merged E-pair. -/
@@ -440,11 +440,11 @@ theorem vert_cases (v : D.Vert) :
     (∃ m, v = D.center m) ∨ (∃ m c, v = D.legMid m c) ∨ ∃ m c, v = D.legBase m c := by
   rcases v with ⟨s, hs⟩ | ⟨⟨m, c⟩, hm⟩ | ⟨⟨m, c⟩, hm⟩
   · refine Or.inl ⟨⟨2 * s, by omega⟩, ?_⟩
-    simp [center, D.cidx_of_even hs]
+    simp only [center, D.cidx_of_even hs, Fin.eta]
   · refine Or.inr (Or.inl ⟨m, c, ?_⟩)
-    simp [legMid, D.foldLap_of_not_isRight hm]
+    simp only [legMid, D.foldLap_of_not_isRight hm, Fin.eta]
   · refine Or.inr (Or.inr ⟨m, c, ?_⟩)
-    simp [legBase, D.baseLap_of_not_baseFolds hm]
+    simp only [legBase, D.baseLap_of_not_baseFolds hm, Fin.eta]
 
 /-! ### The graph -/
 
@@ -460,30 +460,30 @@ def graph : SimpleGraph D.Vert := SimpleGraph.fromEdgeSet (Set.range edgeOf)
 
 /-- The middle vertex of a kept leg is the vertex it indexes. -/
 theorem legMid_of_mem (p : D.MidIdx) : D.legMid p.val.fst p.val.snd = Sum.inr (Sum.inl p) := by
-  simp [legMid, D.foldLap_of_not_isRight p.property]
+  simp only [legMid, D.foldLap_of_not_isRight p.property, Fin.eta, Prod.mk.eta, Subtype.coe_eta]
 
 /-- Distinct indices give distinct edges. -/
 theorem edgeOf_injective : Function.Injective (edgeOf (D := D)) := by
   rintro ⟨p, _ | _⟩ ⟨q, _ | _⟩ h <;>
     simp only [edgeOf, Sym2.eq_iff, legMid_of_mem] at h
   · rcases h with ⟨-, h⟩ | ⟨h, -⟩
-    · simp_all
-    · simp [legBase] at h
+    · simp_all only [Sum.inr.injEq, Sum.inl.injEq]
+    · simp only [legBase, Sum.inr.injEq, reduceCtorEq] at h
   · rcases h with ⟨h, -⟩ | ⟨h, -⟩
-    · simp [legBase] at h
-    · simp [legBase, center] at h
+    · simp only [legBase, Sum.inr.injEq, reduceCtorEq] at h
+    · simp only [legBase, center, reduceCtorEq] at h
   · rcases h with ⟨h, -⟩ | ⟨-, h⟩
-    · simp [legBase] at h
-    · simp [legBase, center] at h
+    · simp only [legBase, Sum.inr.injEq, reduceCtorEq] at h
+    · simp only [center, legBase, reduceCtorEq] at h
   · rcases h with ⟨h, -⟩ | ⟨-, h⟩
-    · simp_all
-    · simp [center] at h
+    · simp_all only [Sum.inr.injEq, Sum.inl.injEq]
+    · simp only [center, reduceCtorEq] at h
 
 /-- No edge is a loop. -/
 theorem not_isDiag_edgeOf (e : D.MidIdx × Bool) : ¬ (edgeOf e).IsDiag := by
   rcases e with ⟨p, _ | _⟩
-  · simpa [edgeOf] using (legMid_ne_legBase _ _ _ _).symm
-  · simpa [edgeOf] using (center_ne_legMid _ _ _).symm
+  · simpa only [edgeOf, Sym2.mk_isDiag_iff, ne_eq] using (legMid_ne_legBase _ _ _ _).symm
+  · simpa only [edgeOf, Sym2.mk_isDiag_iff, ne_eq] using (center_ne_legMid _ _ _).symm
 
 /-- The edges of the tree are exactly the edges `edgeOf`. -/
 theorem edgeSet_graph : D.graph.edgeSet = Set.range edgeOf := by
@@ -568,7 +568,9 @@ theorem card_centreIdx : Nat.card D.CentreIdx = Nat.card D.BridgeIdx + 1 := by
   rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, Fintype.card_subtype,
     Fintype.card_subtype]
   have h0 : (⟨0, by have := D.one_le_Nh; omega⟩ : Fin D.Nh) ∉
-      Finset.univ.filter (fun t : Fin D.Nh => 1 ≤ (t : ℕ) ∧ ¬ D.merged t) := by simp
+      Finset.univ.filter (fun t : Fin D.Nh => 1 ≤ (t : ℕ) ∧ ¬ D.merged t) := by simp only [
+          Finset.mem_filter, Finset.mem_univ, nonpos_iff_eq_zero, one_ne_zero, false_and,
+          and_false, not_false_eq_true]
   rw [← Finset.card_insert_of_notMem h0]
   congr 1
   ext ⟨s, hs⟩
@@ -579,7 +581,7 @@ theorem card_centreIdx : Nat.card D.CentreIdx = Nat.card D.BridgeIdx + 1 := by
     · exact Or.inl rfl
     · exact Or.inr ⟨h', h⟩
   · rintro (h | ⟨-, h⟩)
-    · obtain rfl : s = 0 := by simpa using h
+    · obtain rfl : s = 0 := by simpa only using h
       exact D.not_merged_zero
     · exact h
 
@@ -628,7 +630,7 @@ theorem card_midIdx [Finite C] :
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     exact ⟨fun h => h.2, fun h => ⟨fun h' => h (D.baseFolds_of_isRight h' _), h⟩⟩
   · ext p
-    simp
+    simp only [Decidable.not_not, Finset.mem_filter, Finset.mem_univ, true_and]
 
 /-- The chain of stars with gluings is a tree. -/
 theorem isTree [Finite C] : D.graph.IsTree := by
@@ -758,7 +760,7 @@ theorem ρ_one (z : H) (a : A) : ρ w (z, 1, a) = 0 := by
   · subst h
     exact ρ_a0 w z 1
   · rw [ρ_of_ne w h]
-    simp
+    simp only [ne_eq, Icc.coe_one, sub_self, mul_zero, one_div, inv_pow, zero_mul]
 
 /-- `ρ` vanishes at the glueing point `w (eEnd a)`. -/
 theorem ρ_eq_zero_of_eq {z : H} {s : unitInterval} {a : A} (h : a ≠ a0)
@@ -1335,7 +1337,7 @@ theorem eventually_coord_eq (x : Base) (hx : x ∈ E) (k : ℕ) :
   filter_upwards [(continuous_coord k).tendsto x (Metric.ball_mem_nhds _ hN)] with x' hx' hE
   intro ℓ hℓ
   refine coord_eq_of_le (coord_eq_of_abs_sub_lt hE hx ?_) hℓ
-  simpa [Real.dist_eq] using hx'
+  simpa only [mem_preimage, Metric.mem_ball, dist_eq] using hx'
 
 /-- Near a point of `E'`, the points of `E'` agree with it up to any given level. -/
 theorem eventually_coord_eq' (y : E') (k : ℕ) :
@@ -1476,7 +1478,7 @@ theorem depth_gmap_of_isRm {x : Base} (hx : x ∈ E) (hne : x ≠ e) (h : IsRm x
     rcases (show n + 1 ≤ d ∨ n = d by omega) with hn' | rfl
     · exact gmap_coord_eq_zero (coord_eq_zero_of_le_depth hx hne hn')
     · rw [gmap_apply, coe_gfold, h1, Nat.cast_ofNat, mul_one]
-      simpa using fold_intCast_mul_two 1
+      simpa only [Int.cast_one, mul_one] using fold_intCast_mul_two 1
 
 /-- The odd part of a bonding degree. -/
 theorem two_mul_deg_div_two (d : ℕ) : 2 * (deg d / 2) = deg d :=
@@ -1991,7 +1993,8 @@ theorem tmReadS_segPoint (a b : D.Vert) (t : ℝ) :
     D.tmReadS (segPoint a b t) = (1 - t) * D.tmWeight a + t * D.tmWeight b := by
   simp only [tmReadS, segPoint, Pi.add_apply, Pi.smul_apply, smul_eq_mul, mul_add,
     Finset.sum_add_distrib]
-  simp [Pi.single_apply, mul_comm]
+  simp only [Pi.single_apply, mul_ite, mul_comm, one_mul, zero_mul, Finset.sum_ite_eq',
+      Finset.mem_univ, ↓reduceIte, mul_one, mul_zero]
 
 /-- The weighted sum of a leg point is its parameter. -/
 theorem tmReadS_tmLegPt (m : Fin (2 * D.Nh)) (c : C) (s : ℝ) : D.tmReadS (D.tmLegPt m c s) = s := by
@@ -2237,8 +2240,8 @@ theorem hasTreeCovers_union [T1Space K] {A B : Set K} (hA : IsClosed A) (hB : Is
   let pS : ↥(A ∪ B) := ⟨p, hAS hpA⟩
   obtain ⟨i₀, hi₀⟩ := mem_iUnion.mp (hWc ▸ mem_univ pS : pS ∈ ⋃ i, W i)
   let W' : Fin n → Set ↥(A ∪ B) := fun i ↦ if i = i₀ then W i else W i \ {pS}
-  have hW'0 : W' i₀ = W i₀ := by simp [W']
-  have hW'1 : ∀ i, i ≠ i₀ → W' i = W i \ {pS} := fun i h ↦ by simp [W', h]
+  have hW'0 : W' i₀ = W i₀ := by simp only [↓reduceIte, W']
+  have hW'1 : ∀ i, i ≠ i₀ → W' i = W i \ {pS} := fun i h ↦ by simp only [h, ↓reduceIte, W']
   have hW'o : ∀ i, IsOpen (W' i) := by
     intro i
     by_cases h : i = i₀
@@ -2388,7 +2391,7 @@ def unitOf (p j : ℕ) : (ZMod p)ˣ := if h : IsUnit (j : ZMod p) then h.unit el
 
 /-- The value of `unitOf` at a unit. -/
 theorem unitOf_val {p j : ℕ} (h : IsUnit (j : ZMod p)) : (unitOf p j : ZMod p) = j := by
-  simp [unitOf, h]
+  simp only [unitOf, h, ↓reduceDIte, IsUnit.unit_spec]
 
 /-- The class of `j` up to sign. -/
 def cls (p j : ℕ) : Q1 p := QuotientGroup.mk (unitOf p j)
@@ -2535,7 +2538,7 @@ def alpha : ℝ := √2 - 1
 /-- `α` is irrational. -/
 theorem irrational_alpha : Irrational alpha := by
   have := irrational_sqrt_two.sub_natCast 1
-  simpa [alpha] using this
+  simpa only [alpha, Nat.cast_one] using this
 
 /-- `1 < √2`. -/
 theorem one_lt_sqrt_two : (1 : ℝ) < √2 := by
@@ -2566,7 +2569,7 @@ theorem slope_nonneg (c : ℕ) : 0 ≤ slope c := by unfold slope; positivity
 theorem slope_le_one (c : ℕ) : slope c ≤ 1 := by
   unfold slope aSl
   rcases Nat.eq_zero_or_pos c with rfl | hc
-  · simp
+  · simp only [CharP.cast_eq_zero, mul_zero, Nat.floor_zero, div_zero, zero_le_one]
   have hc' : (0 : ℝ) < c := by exact_mod_cast hc
   rw [div_le_one hc']
   calc (⌊alpha * c⌋₊ : ℝ) ≤ alpha * c := Nat.floor_le (by have := alpha_pos; positivity)
@@ -2577,7 +2580,7 @@ theorem tendsto_slope : Tendsto slope atTop (𝓝 alpha) := by
   have hlow : Tendsto (fun c : ℕ ↦ alpha - 1 / (c : ℝ)) atTop (𝓝 alpha) := by
     have := (tendsto_const_nhds (x := alpha) (f := (atTop : Filter ℕ))).sub
       tendsto_one_div_atTop_nhds_zero_nat
-    simpa using this
+    simpa only [one_div, sub_zero] using this
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow tendsto_const_nhds ?_ ?_
   · filter_upwards [eventually_gt_atTop 0] with c hc
     have hc' : (0 : ℝ) < c := by exact_mod_cast hc
@@ -2775,7 +2778,8 @@ theorem hasTreeCovers_stair {T : Type*} [TopologicalSpace T] [T2Space T] (hT : H
       induction s using Finset.induction_on with
       | empty =>
         have h0 : stairTop c n ∪ ⋃ c' ∈ (∅ : Finset T), stairPiece c C n c' = stairTop c n := by
-          simp
+          simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, empty_subset,
+              sup_of_le_left]
         rw [h0]
         exact ⟨isClosed_stairTop c n,
           hasTreeCovers_of_homeomorph (stairTopHomeomorph c n).symm hT⟩
@@ -2798,7 +2802,7 @@ theorem hasTreeCovers_stair {T : Type*} [TopologicalSpace T] [T2Space T] (hT : H
           (hasTreeCovers_of_homeomorph (stairPieceHomeomorph c C n a).symm ih)⟩
     have hS : stair c C (n + 1) = stairTop c n ∪ ⋃ c' ∈ hC.toFinset, stairPiece c C n c' := by
       rw [stair_succ]
-      simp
+      simp only [Finite.mem_toFinset]
     rw [hS]
     exact (key _).2
 
@@ -2867,7 +2871,8 @@ instance : Nonempty E' := by
     simp only [bond, coe_gfold, hx1] at h
     change (x.val 0 : ℝ) = 0
     rw [← h]
-    simpa using fold_natCast_mul_intCast_of_even (even_deg 0) 1
+    simpa only [Icc.coe_one, mul_one,
+        Int.cast_one] using fold_natCast_mul_intCast_of_even (even_deg 0) 1
   · intro h
     have := congrArg (fun y : Base ↦ (y.val 1 : ℝ)) h
     simp only [hx1] at this
@@ -2970,13 +2975,13 @@ theorem itinShift_iterate_ne {k : ℕ} (hk : 0 < k) (κ : ItinSpace gE obs) :
         have := (continuous_fst.tendsto _).comp (hconv' 0)
         refine this.congr' ?_
         filter_upwards [hE 0] with i hi
-        simpa using hi
+        simpa only [Function.iterate_zero, id_eq, Function.comp_apply] using hi
       have hη : ∀ t, (κ' t).fst = gmap^[t] η := fun t ↦ by
         have h1 := (continuous_fst.tendsto _).comp (hconv' t)
         have h2 := ((gmap.continuous.iterate t).tendsto η).comp hθ
         refine tendsto_nhds_unique h1 (h2.congr' ?_)
         filter_upwards [hE t] with i hi
-        simp [hi]
+        simp only [Function.comp_apply, hi]
       have hηe : η = e := by
         refine eq_e_of_iterate_gmap_eq hk ?_
         rw [← hη k]
@@ -2998,7 +3003,7 @@ theorem itinShift_iterate_ne {k : ℕ} (hk : 0 < k) (κ : ItinSpace gE obs) :
         refine tendsto_atTop.mpr fun C ↦ ?_
         have hav : ∀ᶠ i in l, ∀ p ∈ Finset.range (2 ^ C + 2), P i ≠ p :=
           (Finset.eventually_all _).mpr fun p _ ↦ by
-            simpa [Filter.not_frequently] using hB p
+            simpa only [ne_eq] using hB p
         filter_upwards [hav, hz] with i hi1 hi2
         obtain ⟨hp, hpq, -⟩ := wit_spec_of_not_isRm (z i).property.1 (z i).property.2 hi2
         have hle : P i ≤ 2 ^ cOrd (P i) + 1 :=
@@ -3145,7 +3150,7 @@ theorem depth_gmap_le {x : Base} (hx : x ∈ E) (hne : x ≠ e) : depth (gmap x)
 /-- Along an orbit in `E'` the depth grows by at most one per step. -/
 theorem depth_iterate_le (y : E') (t : ℕ) : depth (gE^[t] y).val ≤ depth y.val + t := by
   induction t with
-  | zero => simp
+  | zero => simp only [ne_eq, Function.iterate_zero, id_eq, add_zero, Std.le_refl]
   | succ t ih =>
     rw [Function.iterate_succ_apply', gE_val]
     have := depth_gmap_le (gE^[t] y).property.1 (gE^[t] y).property.2
@@ -4029,9 +4034,9 @@ theorem tm_sep_mid {z z' : ItinSpace gE obs} {s : unitInterval} {a a' : A}
     · simp only [tmLap_val] at hm
       exact ⟨tm_coord_eq_zero_of_merged ht (by omega), tm_coord_eq_zero_of_merged ht (by omega)⟩
   have hea : eEnd a = e := eq_e_of_coord_eq_zero (j + 2) fun i hi ↦ by
-    simpa [show i - 2 + 2 = i by omega] using (hzero (i - 2) (by omega)).1
+    simpa only [Icc.coe_eq_zero, show i - 2 + 2 = i by omega] using (hzero (i - 2) (by omega)).1
   have hea' : eEnd a' = e := eq_e_of_coord_eq_zero (j + 2) fun i hi ↦ by
-    simpa [show i - 2 + 2 = i by omega] using (hzero (i - 2) (by omega)).2
+    simpa only [Icc.coe_eq_zero, show i - 2 + 2 = i by omega] using (hzero (i - 2) (by omega)).2
   exact hne ((eEnd_eq_e_iff.mp hea).trans (eEnd_eq_e_iff.mp hea').symm)
 
 /-- At the centres, the tree maps determine the end `dEnd`. -/

@@ -588,7 +588,7 @@ private theorem average (f : Sheet → ℕ) :
   simp_rw [← basis]
   rw [Finset.sum_comm]
   simp_rw [exchange]
-  simp
+  simp only [Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
 
 private theorem sum_bound (f : Sheet → ℕ) {m : ℕ}
     (h : ∀ u, (weigh fun i ↦ f (line u i)) ≤ m) : ∑ x, f x ≤ 2 * m := by
@@ -654,9 +654,15 @@ private theorem levels : Ranked level 1 2 3 8 6 12 := by
     exact fun x ↦ (reaches x).1
   · simp only [Topology.IsUpperSet.specializes_iff_le]
     exact fun x ↦ (reaches x).2
-  · exact sum_exact _ (m := 4) fun u ↦ by simp [weigh, aligned]
-  · exact sum_exact _ (m := 3) fun u ↦ by simp [weigh, aligned]
-  · exact sum_exact _ (m := 6) fun u ↦ by simp [weigh, aligned]
+  · exact sum_exact _ (m := 4) fun u ↦ by simp only [weigh, Fin.isValue, aligned,
+      Fin.coe_ofNat_eq_mod, Nat.zero_mod, zero_add, OfNat.one_ne_ofNat, ↓reduceIte, mul_zero,
+      Nat.one_mod, Nat.reduceAdd, Nat.reduceEqDiff, add_zero, Nat.mod_succ, mul_one]
+  · exact sum_exact _ (m := 3) fun u ↦ by simp only [weigh, Fin.isValue, aligned,
+      Fin.coe_ofNat_eq_mod, Nat.zero_mod, zero_add, ↓reduceIte, mul_one, Nat.one_mod,
+      Nat.reduceAdd, OfNat.ofNat_ne_one, mul_zero, add_zero, Nat.mod_succ]
+  · exact sum_exact _ (m := 6) fun u ↦ by simp only [weigh, Fin.isValue, aligned,
+      Fin.coe_ofNat_eq_mod, Nat.zero_mod, zero_add, OfNat.one_ne_ofNat, ↓reduceIte, mul_zero,
+      Nat.one_mod, Nat.reduceAdd, mul_one, Nat.mod_succ, Nat.succ_ne_self, add_zero]
   intro p hp
   refine sum_bound _ (m := 6) fun u ↦ ?_
   have a := start p (line u 0)
@@ -696,7 +702,7 @@ private theorem triple_count (n : ℕ) (m : ℕ)
 private theorem mono (x y : Sheet) (h : x ⤳ y) :
     level y ≤ level x ∧ (level y = level x → x = y) := by
   by_cases he : x = y
-  · simp [he]
+  · simp only [he, Std.le_refl, imp_self, and_self]
   have ht := levels.strict _ _ h he
   exact ⟨ht.le, fun e ↦ (ht.ne e).elim⟩
 
@@ -773,13 +779,15 @@ theorem dihedral : Profile SignSymmetries.Space 2197 2197 64 27 648 27 := by
 open Cardinal
 
 /-- Removing the all-zero triple leaves 26 points. -/
-theorem sheet_size : #Sheet = 26 := by simpa using sheet.size
+theorem sheet_size : #Sheet = 26 := by simpa only [mk_fintype, Nat.cast_ofNat] using sheet.size
 
 /-- The 26 points form 13 antipodal pairs. -/
-theorem antipodal_size : #SignTriples.Space = 13 := by simpa using antipodal.size
+theorem antipodal_size : #SignTriples.Space = 13 := by simpa only [
+    Nat.cast_ofNat] using antipodal.size
 
 /-- Each of the 2197 orbits consists of eight points. -/
-theorem dihedral_size : #SignSymmetries.Space = 2197 := by simpa using dihedral.size
+theorem dihedral_size : #SignSymmetries.Space = 2197 := by simpa only [
+    Nat.cast_ofNat] using dihedral.size
 
 end TopologyByExample.Cardinals.Unfloored.SignRanks
 
@@ -1121,8 +1129,8 @@ theorem character_le_of_cofinite {X : Type u} [TopologicalSpace X] [Infinite X] 
   intro U ho hu
   have hf := hc x hx U ho hu
   refine ⟨f hf.toFinset, mem_image_of_mem f ?_, ?_⟩
-  · simpa using hu
-  simp [f]
+  · simpa only [mem_ofPred_eq, Finite.mem_toFinset, mem_compl_iff, not_not] using hu
+  simp only [Finite.coe_toFinset, compl_compl, Std.le_refl, f]
 
 theorem fortPower_size : #FortTwoToC.Space = 2 ^ 𝔠 := by
   change #(Option (WithDiscreteTopology (Set ℝ))) = 2 ^ 𝔠
@@ -1467,7 +1475,8 @@ private def block (i : OmegaOne) (f : OmegaOne → OmegaOne) : Set OmegaOneArens
 
 private theorem leaf_block {i a b : OmegaOne} {f : OmegaOne → OmegaOne} :
     leaf a b ∈ block i f ↔ i ≤ a ∧ f a ≤ b := by
-  simp [block]
+  simp only [block, singleton_union, mem_insert_iff, reduceCtorEq, mem_ofPred_eq, leaf.injEq,
+      ↓existsAndEq, and_true, exists_eq_left', false_or]
 
 private theorem block_open (i : OmegaOne) (f : OmegaOne → OmegaOne) : IsOpen (block i f) := by
   intro _
@@ -1626,7 +1635,9 @@ theorem omegaArens_piCharacter : (ℵ₁ : Cardinal.{0}) ≤ piCharacter OmegaOn
   obtain ⟨B, ⟨ho, hr⟩, hb⟩ := (piCharacter_le_iff le_rfl).mp h pt
   have : Countable B := mk_le_aleph0_iff.mp hb
   choose a b h using fun U : B ↦ omegaArens_leaf (ho _ U.property).1 (ho _ U.property).2
-  have hp : pt ∈ (⋃ i ∈ range a, range (leaf i))ᶜ := by simp
+  have hp : pt ∈ (⋃ i ∈ range a, range (leaf i))ᶜ := by simp only [mem_range, Subtype.exists,
+      iUnion_exists, compl_iUnion, mem_iInter, mem_compl_iff, reduceCtorEq, exists_const,
+      not_false_eq_true, implies_true]
   obtain ⟨U, hB, hs⟩ := hr _ (open_except_columns (countable_range a)) hp
   exact hs (h ⟨U, hB⟩) (mem_iUnion₂.mpr ⟨_, mem_range_self _, mem_range_self _⟩)
 
@@ -2242,8 +2253,8 @@ theorem opcWilansky_character : character (OnePoint Space) ≤ 2 ^ 𝔠 := by
     intro U ho hu
     have hf := finite_compl U ho hu
     refine ⟨f hf.toFinset, mem_image_of_mem f ?_, ?_⟩
-    · simpa using hu
-    simp [f]
+    · simpa only [mem_ofPred_eq, Finite.mem_toFinset, mem_compl_iff, not_not] using hu
+    simp only [Finite.coe_toFinset, compl_compl, Std.le_refl, f]
 
 theorem opcWilansky_tightness : tightness (OnePoint Space) ≤ ℵ₀ := by
   rw [tightness_le_iff le_rfl]
@@ -2326,7 +2337,7 @@ private def code (A : Set unitInterval) : Index → ℕ := by
 private theorem code_one {A : Set unitInterval} {i : unitInterval} :
     code A (.inl i) = 1 ↔ i ∈ A := by
   classical
-  simp [code]
+  simp only [code, Sum.elim_inl, ite_eq_left_iff, zero_ne_one, imp_false, Decidable.not_not]
 
 private theorem injective : Function.Injective code :=
   fun _ _ he ↦ Set.ext (fun _ ↦ code_one.symm.trans (he ▸ code_one))

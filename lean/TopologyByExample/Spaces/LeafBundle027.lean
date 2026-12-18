@@ -117,10 +117,10 @@ def separationQuotientCongr {X Y : Type*} [TopologicalSpace X] [TopologicalSpace
     SeparationQuotient.mk_eq_mk.2 (h.map e.symm.continuous)
   left_inv c := by
     obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk c
-    simp
+    simp only [SeparationQuotient.lift_mk, comp_apply, Homeomorph.symm_apply_apply]
   right_inv c := by
     obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk c
-    simp
+    simp only [SeparationQuotient.lift_mk, comp_apply, Homeomorph.apply_symm_apply]
   continuous_toFun := SeparationQuotient.continuous_lift
     (SeparationQuotient.continuous_mk.comp e.continuous)
   continuous_invFun := SeparationQuotient.continuous_lift
@@ -476,12 +476,13 @@ theorem exists_isInducing_prop (X : Type) [TopologicalSpace X] [SecondCountableT
   · have : {P : b → Prop | P ⟨V x, hV x x.property⟩} =
         (fun P : b → Prop ↦ P ⟨V x, hV x x.property⟩) ⁻¹' {True} := by
       ext P
-      simp
+      simp only [mem_ofPred_eq, preimage_singleton_true]
     rw [this]
     exact isOpen_singleton_true.preimage (continuous_apply _)
   · conv_rhs => rw [this]
     ext y
-    simp [iUnion_subtype]
+    simp only [iUnion_subtype, preimage_iUnion, preimage_ofPred_eq, ofPred_mem_eq, mem_iUnion,
+        exists_prop]
 
 /-- A second countable T₀ space embeds in a countable power of Sierpiński space. -/
 theorem exists_isEmbedding_prop (X : Type) [TopologicalSpace X] [T0Space X]
@@ -606,8 +607,8 @@ theorem isClosed_of_injOn_index {s : Set Space} (h : s.InjOn Space.index) : IsCl
   apply Set.Finite.isClosed
   apply (((hA.finite.image ordinary).insert DoubleJones.Space.neg).insert .pos).subset
   rintro (_ | _ | ⟨k,y⟩) ht
-  · simp
-  · simp
+  · simp only [mem_insert_iff, reduceCtorEq, mem_image, true_or, or_true]
+  · simp only [mem_insert_iff, reduceCtorEq, mem_image, false_or, true_or]
   · exact Or.inr (Or.inr ⟨⟨i,k,y⟩, ⟨ht, rfl⟩, rfl⟩)
 
 /-- A compact set meets only finitely many of the original ordinary parts. -/
@@ -632,7 +633,7 @@ private theorem isolate_in_copy (i : OmegaOne) {s : Set Space} (hs : s.Nonempty)
     ∃ x ∈ s, ∃ U ∈ 𝓝 x, U ∩ s ⊆ {x} := by
   classical
   let E : Set Space := {copy i .neg, copy i .pos}
-  have he : E.Finite := by simp [E]
+  have he : E.Finite := by simp only [finite_insert, finite_singleton, E]
   by_cases h : s ⊆ E
   · obtain ⟨x, hx⟩ := hs
     obtain ⟨U, hU, hu⟩ := isDiscrete_iff_forall_mem_exists_isOpen.mp
@@ -752,7 +753,8 @@ def read : Kannan.Space → D × D
 private theorem read_layer {p : D × D} {x : Kannan.Space} (h : x ∈ layer (index p)) :
     read x = p := by
   obtain ⟨y, rfl⟩ := h
-  simp [read, index]
+  simp only [read, index, add_sub_cancel_right, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+      mul_div_cancel_left₀, Equiv.symm_apply_apply]
 
 private theorem no_map (i : ℤ) (x : Node) (g : D → D × D)
     (hg : Tendsto g (u i x : Filter D) G) : False := by
@@ -807,7 +809,8 @@ instance : T1Space Space := by
   intro z
   apply isOpen_compl_iff.mp
   refine op.mpr ⟨?_, fun _ ↦ ?_⟩
-  · have he : old ⁻¹' {z} = {old.symm z} := by ext; simp [Equiv.eq_symm_apply]
+  · have he : old ⁻¹' {z} = {old.symm z} := by ext; simp only [mem_preimage, mem_singleton_iff,
+      Equiv.eq_symm_apply]
     rw [preimage_compl, he]
     exact isOpen_compl_singleton
   have h : ∀ᶠ p in G, (read (old.symm z)).1.1 < p.1.1 :=
@@ -828,7 +831,8 @@ private theorem read_extra {S : Set (D × D)} {x : Kannan.Space}
 private theorem enlarge {V : Set Kannan.Space} (hv : IsOpen V) {S : Set (D × D)}
     (hs : S ∈ G) : IsOpen (old.symm ⁻¹' (V ∪ extra S)) := by
   apply op.mpr
-  have e : old ⁻¹' (old.symm ⁻¹' (V ∪ extra S)) = V ∪ extra S := by ext; simp
+  have e : old ⁻¹' (old.symm ⁻¹' (V ∪ extra S)) = V ∪ extra S := by ext; simp only [preimage_union,
+      Equiv.preimage_symm_preimage, mem_union]
   refine ⟨?_, fun _ ↦ ?_⟩
   · rw [e]
     exact hv.union (isOpen_biUnion fun p _ ↦ odd_open (by unfold index; omega))
@@ -1005,7 +1009,7 @@ instance : T1Space Space := by
   apply closed_antichain
   intro s t hs ht
   have he : s = t := pt.inj (hs.trans ht.symm)
-  simp [he]
+  simp only [he, List.suffix_rfl, lt_self_iff_false, not_false_eq_true, imp_self]
 
 instance : AlmostDiscreteSpace Space := by
   refine ⟨tip, ?_, ?_⟩
@@ -1013,7 +1017,7 @@ instance : AlmostDiscreteSpace Space := by
     have hb : Branch (fun n ↦ List.replicate n 0) :=
       fun n ↦ ⟨0, List.replicate_succ⟩
     obtain ⟨n, hn⟩ := ((open_iff.mp h) (mem_singleton _) _ hb).exists
-    simp at hn
+    simp only [mem_singleton_iff, reduceCtorEq] at hn
   rintro (s | _) h
   · exact open_iff.mpr (by simp)
   exact (h rfl).elim
@@ -1027,10 +1031,11 @@ private theorem missing_child {K : Set Space} (hk : IsCompact K) (s : Node) :
     obtain ⟨a, ha⟩ := h hx
     obtain ⟨b, hb⟩ := h hy
     rw [← pt.inj ha, ← pt.inj hb]
-    simp
+    simp only [List.length_cons, lt_self_iff_false, not_false_eq_true, implies_true]
   have hd : IsDiscrete C := isDiscrete_iff_forall_mem_exists_isClosed.mpr
     fun A h ↦ ⟨A, hc _ h, inter_eq_self_of_subset_left h⟩
-  have hi : C.Infinite := infinite_range_of_injective fun _ _ he ↦ by simpa using he
+  have hi : C.Infinite := infinite_range_of_injective fun _ _ he ↦ by simpa only [pt.injEq,
+      List.cons.injEq, and_true] using he
   by_contra! hall
   exact hi ((hk.of_isClosed_subset (hc _ Subset.rfl) (range_subset_iff.mpr hall)).finite hd)
 
@@ -1041,7 +1046,8 @@ private def neighbourhood (K : Set Space) : Set Space := insert tip
 private theorem node_mem {s : Node} {K : Set Space} :
     pt s ∈ neighbourhood K ↔ pt s ∈ K ∨
       ∃ t : Node, t <:+ s ∧ t.length < s.length ∧ pt t ∉ K := by
-  simp [neighbourhood]
+  simp only [neighbourhood, mem_insert_iff, reduceCtorEq, mem_ofPred_eq, pt.injEq, exists_eq_left',
+      false_or]
 
 private theorem neighbourhood_open (K : Set Space) : IsOpen (neighbourhood K) := by
   apply isClosed_compl_iff.mp
@@ -1059,9 +1065,10 @@ private theorem escape (K : ℕ → Set Space) (hk : ∀ n, IsCompact (K n)) :
   have h (i : ℕ) (t : Node) (ht : t <:+ s i) : pt t ∈ K n := by
     induction i generalizing t with
     | zero =>
-      have he : t = [] := by simpa [s] using ht
+      have he : t = [] := by simpa only [Nat.rec_zero, List.suffix_nil, s] using ht
       rw [he]
-      simpa [s] using ha 0
+      simpa only [Nat.rec_zero, List.suffix_nil, List.length_nil, not_lt_zero, false_and,
+          and_false, exists_const, or_false, s] using ha 0
     | succ i ih =>
       obtain ⟨a, he⟩ := hs i
       rw [he] at ht
@@ -1140,7 +1147,7 @@ theorem kLindelof_closed {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   intro U hu
   let enlarge (A : Set X) := (f '' Aᶜ)ᶜ
   have back (A) : f ⁻¹' enlarge A = A := by
-    simp [enlarge, hf.injective.preimage_image]
+    simp only [preimage_compl, hf.injective.preimage_image, compl_compl, enlarge]
   have hl : Legal .compact (enlarge '' U) := by
     refine ⟨hu.1.image _, ?_, ?_, ?_⟩
     · rintro _ ⟨A, ha, rfl⟩
@@ -1252,7 +1259,7 @@ theorem closed_embedding : IsClosedEmbedding embed := by
     | tip => cases he'
     | pt t =>
       obtain ⟨rfl, rfl⟩ := pt.inj he'
-      simp at h
+      simp only [ne_eq, not_true_eq_false, false_or] at h
       omega
   refine isOpen_compl_iff.mp (op.mpr ⟨open_iff.mpr ⟨?_, ?_, ?_, ?_⟩, ?_, ?_⟩)
   · exact fun i x _ ↦ Eventually.of_forall fun d ↦
@@ -1260,7 +1267,7 @@ theorem closed_embedding : IsClosedEmbedding embed := by
   · intro i _ x _ _ s
     refine Eventually.of_forall fun b y hy ↦ ⟨miss (.inl ?_), by simp⟩
     rintro rfl
-    simp [arm] at hy
+    simp only [arm, List.suffix_nil, reduceCtorEq] at hy
   · intro _
     filter_upwards [eventually_lt_atBot (0 : ℤ)] with i hi
     exact fun _ ↦ ⟨miss (.inr hi), by simp⟩
@@ -1419,8 +1426,10 @@ private theorem classify (hf : Good f) : f = id ∨ ∃ t, ∀ z, f z = t := by
     have hend := ends_fixed hf (show IsClosed ({top, bot} : Set Kannan.Space) from
       (finite_singleton bot).insert top |>.isClosed).isOpen_compl hall (by
       rintro (a | a | ⟨i, x⟩) h
-      · simp at h
-      · simp at h
+      · simp only [mem_compl_iff, mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_true,
+          not_true_eq_false] at h
+      · simp only [mem_compl_iff, mem_insert_iff, mem_singleton_iff, reduceCtorEq, or_false,
+          not_true_eq_false] at h
       exact he _ _)
     left
     funext z
@@ -1549,7 +1558,8 @@ private theorem frac_ne (r : ℝ) : frac r ≠ 1 := by
 private theorem recover (x : Space) :
     chart (⌊x.height⌋, x.label, frac x.height) = x := by
   cases x with
-  | mk r d => simp [chart, frac_ne, show (frac r : ℝ) = r - ⌊r⌋ from rfl]
+  | mk r d => simp only [chart, show (frac r : ℝ) = r - ⌊r⌋ from rfl, Int.self_sub_floor,
+      Int.floor_add_fract, frac_ne, ↓reduceIte]
 
 /-- The topology is the quotient topology from the labelled intervals. -/
 theorem quotient : IsQuotientMap chart :=
@@ -1571,7 +1581,7 @@ private theorem line_interval (n : ℤ) : ContinuousOn line (Icc (n : ℝ) (n + 
     (continuous_const.prodMk hu)) : Continuous fun r ↦ chart (n, origin, u r)).continuousOn.congr
   rintro r ⟨hr,hr'⟩
   have h : r - (n : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith⟩
-  simp [u, projIcc_of_mem zero_le_one h, chart, line]
+  simp only [line, comp_apply, chart, projIcc_of_mem zero_le_one h, add_sub_cancel, ite_self, u]
 
 private theorem line_cont : Continuous line := by
   apply continuous_iff_continuousAt.mpr
@@ -1604,8 +1614,10 @@ private theorem move_chart (s : I) (n : ℤ) (d : Label) (t : I) :
   by_cases ht : t = 1
   · subst t
     have h : ¬ (1 : ℝ) + s < 1 := by linarith [s.property.1]
-    simp [move, chart, h, add_assoc]
-  simp [move, chart, ht, floor_chart n ht, add_assoc]
+    simp only [move, chart, Icc.coe_one, ↓reduceIte, add_assoc, Int.floor_add_one,
+        Int.floor_intCast, Int.cast_add, Int.cast_one, add_lt_add_iff_left,
+        unitInterval.coe_lt_one, ite_self, h]
+  simp only [move, chart, ht, ↓reduceIte, add_assoc, floor_chart n ht, add_lt_add_iff_left]
 
 private theorem move_cont : Continuous (fun p : I × Space ↦ move p.1 p.2) := by
   apply quotient.continuous_lift_prod_right
@@ -1630,8 +1642,8 @@ private theorem move_cont : Continuous (fun p : I × Space ↦ move p.1 p.2) := 
     rw [move_chart, projIcc_of_mem zero_le_one h]
     by_cases he : (t : ℝ) + s < 1
     · have hne : (⟨(t : ℝ) + s, h⟩ : I) ≠ 1 := fun h ↦ he.ne (congrArg Subtype.val h)
-      simp [chart, hne, he]
-    simp [chart, le_antisymm h.2 (not_lt.mp he)]
+      simp only [he, ↓reduceIte, chart, hne]
+    simp only [le_antisymm h.2 (not_lt.mp he), lt_self_iff_false, ↓reduceIte, chart, Icc.mk_one]
   · have h : Continuous (fun p : R ↦ line ((p.2.1 : ℝ) + u p)) :=
       line_cont.comp (((continuous_of_discreteTopology (f := (Int.cast : ℤ → ℝ))).comp
         (continuous_fst.comp continuous_snd)).add hu)
@@ -1653,17 +1665,19 @@ theorem contractible : ContractibleSpace Space := by
       map_zero_left := ?_
       map_one_left := ?_ }⟩
     · rintro ⟨r, d⟩
-      simp [move, Int.lt_floor_add_one]
+      simp only [move, Icc.coe_zero, add_zero, Int.lt_floor_add_one, ↓reduceIte,
+          ContinuousMap.id_apply]
     rintro ⟨r, d⟩
     have hr := Int.floor_le r
-    simp [move, f, line, hr]
+    simp only [move, Icc.coe_one, add_lt_add_iff_right, line, ContinuousMap.coe_mk, Space.mk.injEq,
+        ite_eq_right_iff, isEmpty_Prop, not_lt, hr, IsEmpty.forall_iff, and_self, f]
   apply (contractible_iff_id_nullhomotopic Space).mpr
   refine ⟨line 0, h.trans ⟨{
     toFun := fun p ↦ line ((1 - (p.1 : ℝ)) * (p.2.height + 1))
     continuous_toFun := line_cont.comp ((continuous_const.sub
       (continuous_subtypeVal.comp continuous_fst)).mul
       ((height.comp continuous_snd).add continuous_const))
-    map_zero_left := fun x ↦ by simp [f]
+    map_zero_left := fun x ↦ by simp only [Icc.coe_zero, sub_zero, one_mul, ContinuousMap.coe_mk, f]
     map_one_left := fun x ↦ by simp }⟩⟩
 
 private def below (n : ℤ) : Set Space := {x | x.height < (n : ℝ) + 1}
@@ -1687,8 +1701,9 @@ private theorem read_cont (n : ℤ) : ContinuousOn (read n) (below n) := by
     have hm : m ≠ n := by
       rintro rfl
       exact lt_irrefl _ (show (m : ℝ) + 1 < m + 1 from hx)
-    simp [read, chart, A, hm, Set.piecewise]
-  simp [A, read, chart, ht, floor_chart m ht, Set.piecewise]
+    simp only [comp_apply, read, chart, Icc.coe_one, ↓reduceIte, Int.floor_add_one,
+        Int.floor_intCast, ite_self, piecewise, mem_ofPred_eq, hm, A]
+  simp only [comp_apply, read, chart, ht, ↓reduceIte, floor_chart m ht, piecewise, mem_ofPred_eq, A]
 
 private def vary (e : Space) (d : Label) : Space := ⟨e.height, d⟩
 
@@ -1832,11 +1847,12 @@ theorem not_hspace : ¬AdmitsHSpaceStructure Space := by
     · subst k
       simp only [update_self]
       exact continuous_id
-    simpa [he] using (continuous_const (y := H.e.label k) (X := Kannan.Space))
+    simpa only [ne_eq, he, not_false_eq_true,
+        update_of_ne] using (continuous_const (y := H.e.label k) (X := Kannan.Space))
   refine ⟨⟨i, hi⟩, fun x ↦ read n x j, (continuous_apply _).comp_continuousOn (read_cont n),
     fun a ↦ ?_, ⟨H.e.label j, ?_⟩, range_subset_iff.mpr hj⟩
-  · simp [i, vary, read, n]
-  simp [i, vary]
+  · simp only [read, vary, ContinuousMap.coe_mk, ↓reduceIte, update_self, i, n]
+  simp only [vary, ContinuousMap.coe_mk, update_eq_self, i]
 
 end KannanRamp
 

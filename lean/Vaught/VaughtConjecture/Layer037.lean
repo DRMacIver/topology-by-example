@@ -291,8 +291,8 @@ omit [Fintype P] [DecidableEq P] in
 theorem Low3.grade_le_three (d : Low3 gradeP T) : Low3.grade d ≤ 3 := by
   rcases d with d | (d | (d | d))
   · exact d.2
-  · exact by simp [Low3.grade]
-  · exact by simp [Low3.grade]
+  · exact by simp only [Low3.grade, Nat.one_le_ofNat]
+  · exact by simp only [Low3.grade, Nat.reduceLeDiff]
   · exact le_rfl
 
 omit [DecidableEq P] in
@@ -619,9 +619,9 @@ section FullScope
 variable {ι : Type*} [DecidableEq ι] {A : Finset ι} {D : CellScheme A}
 
 theorem dite_of_pos {c : Prop} [Decidable c] {α : Sort*} {a : c → α} {b : ¬c → α} (h : c) :
-    dite c a b = a h := by simp [h]
+    dite c a b = a h := by simp only [h, ↓reduceDIte]
 theorem dite_of_neg {c : Prop} [Decidable c] {α : Sort*} {a : c → α} {b : ¬c → α} (h : ¬c) :
-    dite c a b = b h := by simp [h]
+    dite c a b = b h := by simp only [h, ↓reduceDIte]
 
 /-- Same-scope grade extension for any semantics and any scope. Only the
 grade tail is capped; the prescribed lower-grade part stays literal. -/
@@ -738,7 +738,7 @@ theorem transformsTo_const_const {D : Type*} {grade : D → ℕ} (hK : ∀ d, gr
   · subst hw0; exact TransformsTo.to_bot _
   have h := (isStepShifter_constNonbot (K := 1) hw0 hw).transformsTo hK (fun _ : D => v)
   have e : (fun _ : D => constNonbot w v) = fun _ => w := by
-    funext _; simp [constNonbot, hv]
+    funext _; simp only [constNonbot, hv, ↓reduceIte]
   rwa [e] at h
 
 /-! ## The concrete proper part: seven cells over `Fin 3` -/
@@ -940,7 +940,7 @@ theorem scope_eq (i : Cell F.scheme) : F.scheme.scope i = (F.cellX (F.e.symm i))
 /-! ### Reading the rows -/
 
 theorem toLow1_inl (c : Prop3) (h : c.gradeP ≤ 1) : F.toLow1 (.inl c) = .inl ⟨c, h⟩ := by
-  simp [toLow1, h]
+  simp only [toLow1, h, ↓reduceDIte]
 
 theorem rowX_H_inl (H : ↥F.S₁) (c : Prop3) (h : c.gradeP ≤ 1) :
     F.rowX (.inr (.inl H)) (.inl c) = H.1.G c := by

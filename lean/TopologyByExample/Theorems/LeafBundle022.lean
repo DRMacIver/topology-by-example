@@ -132,7 +132,7 @@ private theorem smaller {W : Set X} (ho : IsOpen W) (hn : ¬IsCompact W) {x : X}
   have hs : W ⊆ U i := fun y hy ↦ by
     by_contra h
     exact he ⟨W ∩ U i, ho.inter (hu i), ⟨hx, hi⟩, inter_subset_left, fun hh ↦ h (hh hy).2⟩
-  simpa using hs
+  simpa only [Finset.mem_singleton, iUnion_iUnion_eq_left, ge_iff_le] using hs
 
 private theorem many_points [SoberSpace X] (V : ℚ → Set X) (hv : StrictMono V)
     (ho : ∀ q, IsOpen (V q)) : 𝔠 ≤ #X := by
@@ -423,7 +423,7 @@ private theorem project (v : Ultrafilter ℕ) :
   apply hu
   change ∀ᶠ r in (v : Filter ℕ), ∀ᶠ z in (cofinite : Filter Node), (e.symm (e (r,z))).1 ∈ S
   exact (show ∀ᶠ r in (v : Filter ℕ), r ∈ S from hs).mono fun r hr ↦
-    Eventually.of_forall fun z ↦ by simpa using hr
+    Eventually.of_forall fun z ↦ by simpa only [Equiv.symm_apply_apply] using hr
 
 private theorem different (q : StoneCechRemainder) :
     ∃ p : StoneCechRemainder, IsWeakPPoint p ∧ ∀ f : ℕ → ℕ, q.val.map f ≠ p.val := by
@@ -491,7 +491,7 @@ private theorem bump [CompletelyRegularSpace X] {A B : Set X} (ha : A.Countable)
     let k : C(X, ℝ) := ⟨fun y ↦ (f y : ℝ) - 1, (continuous_subtypeVal.comp hf).sub continuous_const⟩
     refine ⟨_, cozero_ne k, by simp [k, h0], disjoint_left.mpr fun y hy hy' ↦ hy ?_⟩
     have he : f y = 1 := h1 hy'
-    simp [k, he]
+    simp only [ContinuousMap.coe_mk, he, Icc.coe_one, sub_self, k]
   choose U hu hx hd using aux
   obtain ⟨k, hk⟩ := cozero_repr (isCozero_sUnion (countable_range U)
     (by rintro _ ⟨x, rfl⟩; exact hu x))
@@ -547,12 +547,14 @@ private theorem incompatible [CompactSpace X] [T2Space X] [FSpace X]
     have h := ha _ ⟨⟨n, rfl⟩, hn⟩
     have he := hb' _ (mem_range_self (pure n))
     change c (f (pure n)) ≠ 0
-    simp [c, he, h]
+    simp only [ContinuousMap.coe_mk, he, abs_zero, sub_zero, abs_nonneg, sup_of_le_left, ne_eq,
+        abs_eq_zero, h, not_false_eq_true, c]
   · rintro _ ⟨⟨n, rfl⟩, hn⟩
     have h := hb _ ⟨⟨n, rfl⟩, hn⟩
     have he := ha' _ (mem_range_self (pure n))
     change d (g (pure n)) ≠ 0
-    simp [d, he, h]
+    simp only [ContinuousMap.coe_mk, he, abs_zero, sub_zero, abs_nonneg, sup_of_le_left, ne_eq,
+        abs_eq_zero, h, not_false_eq_true, d]
 
 /-- Two weak P-points of different types obstruct homogeneity. -/
 theorem not_homogeneous [CompactSpace X] [T2Space X] [ZeroSetFSpace X] (h : ¬Finite X) :
@@ -1196,9 +1198,9 @@ private theorem bump [LinearOrder X] [T1Space X] (h : ConvexBasis X) {x : X}
   by_contra hny
   rcases le_total y x with hle | hle
   · have he : g y = 1 := le_antisymm (hc y).2 (hy.ge.trans (hn hle))
-    simp [hl y hle hny, he] at hfy
+    simp only [hl y hle hny, he, zero_sub, abs_neg, abs_one, lt_self_iff_false] at hfy
   · have he : f y = 1 := le_antisymm (hb y).2 (hx.ge.trans (hm hle))
-    simp [hr y hle hny, he] at hfy
+    simp only [he, hr y hle hny, sub_zero, abs_one, lt_self_iff_false] at hfy
 
 private theorem countableBumps [LinearOrder X] [T1Space X] [SecondCountableTopology X]
     [Nonempty X] (h : ConvexBasis X) :
@@ -1725,7 +1727,7 @@ theorem baireSpace_of_locallyRegularOn [WeaklyLocallyCompactSpace X]
       obtain ⟨N, hN⟩ := Finset.exists_nat_subset_range u
       obtain ⟨z, hz⟩ := (seq N).property.2
       refine ⟨z, hK N hz, mem_iInter₂.mpr fun i hi ↦ subset_closure ?_⟩
-      have hi' : i < N := by simpa using hN hi
+      have hi' : i < N := by simpa only [Finset.mem_range] using hN hi
       exact hanti hi'.le hz
   rw [mem_iInter] at hy
   exact ⟨y, (hCs 0 ⟨hy 1, hyK⟩).1.2, mem_iInter.mpr fun n ↦ (hCs n ⟨hy (n + 1), hyK⟩).2⟩
@@ -1837,7 +1839,7 @@ theorem tychonoff [LocallyOrderableSpace X] [RegularSpace X] :
   let f (y : X) := if hy : y ∈ F then g ⟨y, hy⟩ else 1
   have he : EqOn f 1 (interior F)ᶜ := by
     intro y hy
-    dsimp [f]
+    dsimp only [Pi.one_apply, f]
     split
     · exact hg1 hy
     rfl
@@ -1849,7 +1851,8 @@ theorem tychonoff [LocallyOrderableSpace X] [RegularSpace X] :
     continuousOn_union_iff_of_isClosed hc isOpen_interior.isClosed_compl]
   refine ⟨continuousOn_iff_continuous_domRestrict.mpr ?_,
     (continuousOn_congr he).mpr continuousOn_const⟩
-  exact hg.congr fun y ↦ by simp [domRestrict, f]
+  exact hg.congr fun y ↦ by simp only [domRestrict, Subtype.coe_prop, ↓reduceDIte, Subtype.coe_eta,
+      f]
 
 /-- A clopen subset of a closed neighbourhood lying in its interior is clopen globally. -/
 theorem zeroDimensional [LocallyOrderableSpace X] [TotallyDisconnectedSpace X] [RegularSpace X] :
@@ -2318,7 +2321,8 @@ theorem kolmogorov [BiconnectedSpace X] (h : 4 ≤ #X) : T0Space X := by
     · exact ⟨1, hb.symm⟩
     exact ⟨2, (hn d ha hb).symm⟩
   have hl := lift_mk_le_lift_mk_of_surjective hs
-  have he : #X ≤ 3 := by simpa using hl
+  have he : #X ≤ 3 := by simpa only [lift_uzero, mk_fintype, Fintype.card_fin, Nat.cast_ofNat,
+      lift_ofNat, ge_iff_le] using hl
   exact (by norm_num : ¬ (4 : Cardinal) ≤ 3) (h.trans he)
 
 /-- A biconnected Alexandrov space with four or more points has a dispersion point. -/

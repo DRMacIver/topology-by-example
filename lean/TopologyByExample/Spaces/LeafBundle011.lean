@@ -560,7 +560,7 @@ theorem countable_compl {u : Set HilbertCountableComplement} (h : (toX ⁻¹' u)
 /-- `ℓ²` is uncountable. -/
 instance : Uncountable Ell2 :=
   Function.Injective.uncountable (f := fun a : ℝ ↦ lp.single 2 0 a) fun a b h ↦ by
-    simpa using congrArg (fun f : Ell2 ↦ f 0) h
+    simpa only [lp.single_apply, Pi.single_eq_same] using congrArg (fun f : Ell2 ↦ f 0) h
 
 /-- The space is nonempty and uncountable. -/
 instance : Uncountable HilbertCountableComplement :=
@@ -617,8 +617,8 @@ theorem coord_unique {d u : E} (hd : d ≠ 0) (hu : u ≠ 0) (hdu : inner ℝ d 
   have hd2 : ‖d‖ ^ 2 ≠ 0 := by positivity
   have hu2 : ‖u‖ ^ 2 ≠ 0 := by positivity
   constructor
-  · simpa [hd2] using h1
-  · simpa [hu2] using h2
+  · simpa only [conj_trivial, mul_zero, add_zero, mul_eq_mul_right_iff, hd2, or_false] using h1
+  · simpa only [conj_trivial, mul_zero, zero_add, mul_eq_mul_right_iff, hu2, or_false] using h2
 
 /-- A nonzero vector orthogonal to a given vector, in the presence of two orthonormal vectors. -/
 theorem exists_orthogonal {e : ℕ → E} (he : Orthonormal ℝ e) (d : E) :
@@ -629,9 +629,12 @@ theorem exists_orthogonal {e : ℕ → E} (he : Orthonormal ℝ e) (d : E) :
     · intro hu
       have := congrArg (fun z ↦ inner ℝ (e 1) z) hu
       have h10 : inner ℝ (e 1) (e 0) = 0 := he.inner_eq_zero (by norm_num)
-      have h11 : inner ℝ (e 1) (e 1) = 1 := by simp [he.norm_eq_one]
+      have h11 : inner ℝ (e 1) (e 1) = 1 := by simp only [inner_self_eq_norm_sq_to_K,
+          he.norm_eq_one, RCLike.ofReal_real_eq_id, id_eq, one_pow]
       have h' : inner ℝ d (e 0) = 0 ∨ e 1 = 0 := by
-        simpa [inner_sub_right, inner_smul_right, h10, h11] using this
+        simpa only [inner_sub_right, inner_smul_right, h10, mul_zero, inner_self_eq_norm_sq_to_K,
+            RCLike.ofReal_real_eq_id, id_eq, zero_sub, inner_zero_right, neg_eq_zero, mul_eq_zero,
+            ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, pow_eq_zero_iff, norm_eq_zero] using this
       exact h'.elim h0 (he.ne_zero 1)
     · rw [inner_sub_right, inner_smul_right, inner_smul_right, mul_comm, sub_self]
 
@@ -670,7 +673,8 @@ theorem exists_injective_path_avoiding {C : Set Ell2} (hC : C.Countable) {p q : 
   have he : Orthonormal ℝ (fun n : ℕ ↦ (lp.single 2 n (1 : ℝ) : Ell2)) := by
     rw [orthonormal_iff_ite]
     intro i j
-    simp [lp.inner_single_left, lp.single_apply, Pi.single_apply]
+    simp only [lp.inner_single_left, lp.single_apply, Pi.single_apply, RCLike.inner_apply,
+        conj_trivial, mul_one]
   set d : Ell2 := q - p with hd_def
   have hd : d ≠ 0 := sub_ne_zero.2 (Ne.symm hpq)
   obtain ⟨u, hu, hdu⟩ := exists_orthogonal he d
@@ -703,8 +707,9 @@ theorem exists_injective_path_avoiding {C : Set Ell2} (hC : C.Countable) {p q : 
       simp only [add_assoc] at h
       exact add_left_cancel h
     exact Subtype.ext (coord_unique hd hu hdu h').1
-  · simp [arc]
-  · simp [arc, hd_def]
+  · simp only [arc, Icc.coe_zero, zero_smul, add_zero, sub_zero, mul_one, mul_zero]
+  · simp only [arc, Icc.coe_one, hd_def, one_smul, add_sub_cancel, sub_self, mul_zero, zero_smul,
+      add_zero]
   · intro t ht
     exact ha (mem_iUnion₂.2 ⟨_, ht, t, rfl⟩)
 
@@ -878,14 +883,15 @@ theorem interior_closure_eq_empty_of_isCompact {K : Set HilbertCountableCompleme
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 isOpen_interior z hz
   have hball_cl : Metric.ball z r ⊆ closure (toX ⁻¹' K) := hball.trans interior_subset
   let e : ℕ → Ell2 := fun n ↦ lp.single 2 n (1 : ℝ)
-  have he_norm : ∀ n, ‖e n‖ = 1 := fun n ↦ by simp [e, lp.norm_single]
+  have he_norm : ∀ n, ‖e n‖ = 1 := fun n ↦ by simp only [Nat.ofNat_pos, lp.norm_single, norm_one, e]
   have he_dist : ∀ m n, m ≠ n → 1 ≤ dist (e m) (e n) := by
     intro m n hmn
     rw [dist_eq_norm]
     have h1 : ‖(e m - e n) m‖ ≤ ‖e m - e n‖ := lp.norm_apply_le_norm (by norm_num) (e m - e n) m
     have hval : (e m - e n) m = 1 := by
-      simp [e, lp.single_apply, hmn]
-    simpa [hval] using h1
+      simp only [AddSubgroupClass.coe_sub, PreLp.sub_apply, lp.single_apply, Pi.single_eq_same,
+          ne_eq, hmn, not_false_eq_true, Pi.single_eq_of_ne, sub_zero, e]
+    simpa only [ge_iff_le, hval, norm_one] using h1
   -- For each `n`, pick `s n ∈ toX ⁻¹' K` within `r / 8` of `z + (r / 2) • e n`.
   have hex : ∀ n : ℕ, ∃ s ∈ toX ⁻¹' K, dist s (z + (r / 2) • e n) < r / 8 := by
     intro n
@@ -1693,7 +1699,8 @@ private theorem compact_basic (U : Opens X) : IsCompact (basic U) := by
 private def generic {C : Set (OpenSpectrum X)} (hc : IsIrreducible C) : OpenSpectrum X where
   has U := (C ∩ basic U).Nonempty
   top := by rw [basic_top, inter_univ]; exact hc.1
-  bot := by simp [basic_bot]
+  bot := by simp only [basic_bot, empty_subset, inf_of_le_right, Set.not_nonempty_empty,
+      not_false_eq_true]
   inter U V := by
     rw [basic_inter]
     refine ⟨?_, fun h ↦ hc.2 _ _ (open_basic U) (open_basic V) h.1 h.2⟩
@@ -1751,7 +1758,7 @@ private theorem has_centre [CompactSpace X] (p : OpenSpectrum X) :
     exact (show U y ≤ I.sup U from Finset.le_sup hy) hxy
   have he (J : Finset X) : ¬p.has (J.sup U) := by
     induction J using Finset.induction_on with
-    | empty => simpa using p.bot
+    | empty => simpa only [Finset.sup_empty] using p.bot
     | @insert x s hx ih =>
       rw [Finset.sup_insert, p.union]
       exact not_or.mpr ⟨h x, ih⟩
@@ -2009,7 +2016,8 @@ theorem isOpen_colNbhd (N : ℕ) : IsOpen (colNbhd N) := by
   rw [isOpen_iff]
   refine ⟨?_, fun _ ↦ ⟨N, fun _ hp ↦ hp⟩, fun h ↦ False.elim h⟩
   have heq : pt ⁻¹' colNbhd N = ⋃ m ≥ N, {p : ℝ≥0 × ℝ≥0 | inStrip m p.1} := by
-    ext p; simp [colNbhd]
+    ext p; simp only [colNbhd, ge_iff_le, preimage_ofPred_eq, mem_ofPred_eq, mem_iUnion,
+        exists_prop]
   rw [heq]
   exact isOpen_iUnion fun m ↦ isOpen_iUnion fun _ ↦ isOpen_inStrip_fst m
 
@@ -2017,7 +2025,8 @@ theorem isOpen_rowNbhd (N : ℕ) : IsOpen (rowNbhd N) := by
   rw [isOpen_iff]
   refine ⟨?_, fun h ↦ False.elim h, fun _ ↦ ⟨N, fun _ hp ↦ hp⟩⟩
   have heq : pt ⁻¹' rowNbhd N = ⋃ n ≥ N, {p : ℝ≥0 × ℝ≥0 | inStrip n p.2} := by
-    ext p; simp [rowNbhd]
+    ext p; simp only [rowNbhd, ge_iff_le, preimage_ofPred_eq, mem_ofPred_eq, mem_iUnion,
+        exists_prop]
   rw [heq]
   exact isOpen_iUnion fun n ↦ isOpen_iUnion fun _ ↦ isOpen_inStrip_snd n
 
@@ -2381,8 +2390,12 @@ private theorem isOpen_rowNbhd_diff_hStrip (n : ℕ) :
   have heq : rowNbhd 0 \ hStrip n = rowNbhd (n + 1) ∪ ⋃ k < n, hStrip k := by
     ext x
     cases x with
-    | colEnd => simp [rowNbhd, hStrip]
-    | rowEnd => simp [rowNbhd, hStrip]
+    | colEnd => simp only [rowNbhd, ge_iff_le, zero_le, true_and, hStrip, Set.mem_sdiff,
+        mem_ofPred_eq, mem_image, reduceCtorEq, and_false, exists_const, not_false_eq_true,
+        and_true, Order.add_one_le_iff, mem_union, mem_iUnion, exists_false, or_self]
+    | rowEnd => simp only [rowNbhd, ge_iff_le, zero_le, true_and, hStrip, Set.mem_sdiff,
+        mem_ofPred_eq, mem_image, reduceCtorEq, and_false, exists_const, not_false_eq_true,
+        and_self, Order.add_one_le_iff, mem_union, mem_iUnion, exists_false, or_false]
     | pt p =>
       simp only [Set.mem_sdiff, mem_union, mem_iUnion, rowNbhd, hStrip, mem_image, mem_ofPred_eq]
       constructor
@@ -2471,13 +2484,13 @@ theorem not_pathPreconnectedSpace : ¬ PathPreconnectedSpace WalledQuadrant := b
           have hx0 : 0 ≤ x := le_trans t₀.property.1 hx1.le
           have hxle1 : x ≤ 1 := le_trans hx2 hr₁_le1
           have hceq : (clamp x : ℝ) = x := by
-            dsimp [clamp]
+            dsimp only [clamp]
             rw [min_eq_right hxle1, max_eq_right hx0]
           rw [hceq]
           exact ⟨hx1, hx2⟩
         · rintro ⟨hs1, hs2⟩
           refine ⟨(s : ℝ), ⟨hs1, hs2⟩, Subtype.ext ?_⟩
-          dsimp [clamp]
+          dsimp only [clamp]
           rw [min_eq_right s.property.2, max_eq_right s.property.1]
       exact himg ▸ isPreconnected_Ioc.image clamp hclamp_cont.continuousOn
     have hγJ_conn : IsPreconnected (γ '' J) := hJconn.image γ γ.continuous.continuousOn
@@ -2523,7 +2536,7 @@ theorem not_pathPreconnectedSpace : ¬ PathPreconnectedSpace WalledQuadrant := b
 private theorem isPreconnected_vStrip (m : ℕ) : IsPreconnected (vStrip m) := by
   have heq : {p : ℝ≥0 × ℝ≥0 | inStrip m p.1} =
       {x : ℝ≥0 | inStrip m x} ×ˢ (univ : Set ℝ≥0) := by
-    ext p; simp
+    ext p; simp only [mem_ofPred_eq, mem_prod, mem_univ, and_true]
   have h1 : IsPreconnected {x : ℝ≥0 | inStrip m x} := by
     have himg : Real.toNNReal '' Ioo ((m : ℝ) + 1 / 2) ((m : ℝ) + 1) = {x : ℝ≥0 | inStrip m x} := by
       ext x

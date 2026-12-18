@@ -306,7 +306,7 @@ theorem cutOne (h : Fixed false X) [HasCutPoint X] : Charts X ℝ := by
   let f := OpenPartialHomeomorph.univBall (e p) r
   let g := f.trans e.symm
   have hg (x) : x ∈ g.source := by
-    have hx : x ∈ f.source := by simp [f]
+    have hx : x ∈ f.source := by simp only [OpenPartialHomeomorph.univBall_source, mem_univ, f]
     refine ⟨hx, hs ?_⟩
     rw [← OpenPartialHomeomorph.univBall_target _ hr]
     exact f.map_source hx
@@ -367,10 +367,12 @@ private theorem moveInBall {n : ℕ} (p q : Fin n → ℝ) {r : ℝ} (hr : 0 < r
       exact hv
   refine ⟨hf.toHomeomorph f hc, ?_, ?_⟩
   · change f p = q
-    simp [f, d, v, max_eq_left hr.le, smul_inv_smul₀ hr.ne']
+    simp only [dist_self, sub_zero, max_eq_left hr.le, smul_inv_smul₀ hr.ne', add_sub_cancel, f, d,
+        v]
   · intro z hz
     change f z = z
-    simp [f, d, max_eq_right (sub_nonpos.mpr (not_le.mp (mt mem_closedBall.mpr hz)).le)]
+    simp only [max_eq_right (sub_nonpos.mpr (not_le.mp (mt mem_closedBall.mpr hz)).le), zero_smul,
+        add_zero, f, d]
 
 private theorem transfer [T2Space X] {Y : Type*} [TopologicalSpace Y]
     (e : OpenPartialHomeomorph X Y) {K : Set Y} (hk : IsCompact K) (hs : K ⊆ e.target)
@@ -389,7 +391,7 @@ private theorem transfer [T2Space X] {Y : Type*} [TopologicalSpace Y]
     · apply ((e.symm.continuousAt (maps a ha hx)).comp (x := x) (f := a ∘ e)
         (a.continuous.continuousAt.comp (e.continuousAt hx))).congr
       filter_upwards [e.open_source.mem_nhds hx] with y hy
-      simp [F, hy]
+      simp only [Function.comp_apply, hy, ↓reduceIte, F]
     · have hc := (hk.image_of_continuousOn (e.symm.continuousOn.mono hs)).isClosed
       have hn : x ∉ e.symm '' K := by
         rintro ⟨y, hy, rfl⟩
@@ -398,14 +400,15 @@ private theorem transfer [T2Space X] {Y : Type*} [TopologicalSpace Y]
       filter_upwards [hc.isOpen_compl.mem_nhds hn] with y hy
       by_cases he : y ∈ e.source
       · have hm : e y ∉ K := fun h ↦ hy ⟨e y, h, e.left_inv he⟩
-        simp [F, he, ha _ hm, e.left_inv he]
-      · simp [F, he]
+        simp only [id_eq, he, ↓reduceIte, ha _ hm, e.left_inv he, F]
+      · simp only [id_eq, he, ↓reduceIte, F]
   have inv (a : Y ≃ₜ Y) (ha : ∀ y ∉ K, a y = y) : Function.LeftInverse (F a.symm) (F a) := by
     intro x
     by_cases hx : x ∈ e.source
     · have ht := maps a ha hx
-      simp [F, hx, e.map_target ht, e.right_inv ht, e.left_inv hx]
-    · simp [F, hx]
+      simp only [hx, ↓reduceIte, e.map_target ht, e.right_inv ht, Homeomorph.symm_apply_apply,
+          e.left_inv hx, F]
+    · simp only [hx, ↓reduceIte, F]
   have hi : ∀ y ∉ K, f.symm y = y := fun y hy ↦ f.symm_apply_eq.mpr (hf _ hy).symm
   exact ⟨⟨⟨F f, F f.symm, inv f hf, inv f.symm hi⟩, cont f hf, cont f.symm hi⟩,
     fun x hx ↦ ite_eq_left hx⟩
@@ -484,20 +487,24 @@ private theorem rank {U : Set X} (hu : IsOpen U) (h : OrdinalTopologySpace U) :
   have : IsWellOrder U (· < ·) := { wf := hw }
   let r (x : U) := Ordinal.typein (· < ·) x
   let f (x : X) := if h : x ∈ U then r ⟨x,h⟩ else 0
-  have he (x : U) : f x = r x := by simp [f, x.property]
+  have he (x : U) : f x = r x := by simp only [x.property, ↓reduceDIte, Subtype.coe_eta, f]
   refine ⟨f, fun x hx y hy e ↦ ?_, fun x hx ↦ ?_⟩
   · exact congrArg Subtype.val (Ordinal.typein_injective (α := U) (· < ·)
       ((he ⟨x,hx⟩).symm.trans (e.trans (he ⟨y,hy⟩))))
   · have left : {y ∈ U | f y < f x} = Subtype.val '' Iio (⟨x,hx⟩ : U) := by
       ext y
       by_cases hy : y ∈ U
-      · simp [f, r, hx, hy]
-      · simp [hy]
+      · simp only [hx, ↓reduceDIte, mem_ofPred_eq, hy, PrincipalSeg.lt_iff_lt, true_and, mem_image,
+          mem_Iio, Subtype.exists, exists_and_right, exists_eq_right, exists_true_left, f, r]
+      · simp only [mem_ofPred_eq, hy, false_and, mem_image, mem_Iio, Subtype.exists,
+          exists_and_right, exists_eq_right, IsEmpty.exists_iff]
     have right : {y ∈ U | f x < f y} = Subtype.val '' Ioi (⟨x,hx⟩ : U) := by
       ext y
       by_cases hy : y ∈ U
-      · simp [f, r, hx, hy]
-      · simp [hy]
+      · simp only [hx, ↓reduceDIte, mem_ofPred_eq, hy, PrincipalSeg.lt_iff_lt, true_and, mem_image,
+          mem_Ioi, Subtype.exists, exists_and_right, exists_eq_right, exists_true_left, f, r]
+      · simp only [mem_ofPred_eq, hy, false_and, mem_image, mem_Ioi, Subtype.exists,
+          exists_and_right, exists_eq_right, IsEmpty.exists_iff]
     rw [left, right]
     exact ⟨hu.isOpenMap_subtypeVal _ isOpen_Iio, hu.isOpenMap_subtypeVal _ isOpen_Ioi⟩
 
@@ -548,7 +555,7 @@ private theorem patch [CompactSpace X] [T2Space X] [Countable X] [ZeroDimensiona
   have val {x : X} {i : ℕ} (hx : x ∈ S i) : key x = toLex (↑i, r i x) := by
     have hex : ∃ n, x ∈ S n := ⟨i, hx⟩
     simp only [key, dite_eq_left hex, unique hex.choose_spec hx]
-  have top {x : X} (hx : ¬∃ n, x ∈ S n) : key x = toLex (⊤,0) := by simp [key, hx]
+  have top {x : X} (hx : ¬∃ n, x ∈ S n) : key x = toLex (⊤,0) := by simp only [hx, ↓reduceDIte, key]
   apply of_cuts (fun x : K ↦ key x.val)
   · intro x y hxy
     change key x.val = key y.val at hxy
@@ -563,12 +570,14 @@ private theorem patch [CompactSpace X] [T2Space X] [Countable X] [ZeroDimensiona
         obtain ⟨rfl, e⟩ := hxy
         exact hi _ hi'.1 hj.1 e
       rw [top hy] at hxy
-      simp at hxy
+      simp only [EmbeddingLike.apply_eq_iff_eq, Prod.mk.injEq, WithTop.natCast_ne_top,
+          false_and] at hxy
     have hx' := not_not.mp (mt (cover _ x.property) hx)
     refine hx'.trans (not_not.mp (mt (cover _ y.property) ?_)).symm
     rintro ⟨i, hi⟩
     rw [top hx, val hi] at hxy
-    simp at hxy
+    simp only [EmbeddingLike.apply_eq_iff_eq, Prod.mk.injEq, WithTop.top_ne_natCast,
+        false_and] at hxy
   · intro x
     suffices IsOpen {y | key y < key x.val} ∧ IsOpen {y | key x.val < key y} from
       ⟨this.1.preimage continuous_subtypeVal, this.2.preimage continuous_subtypeVal⟩
@@ -627,15 +636,16 @@ private theorem patch [CompactSpace X] [T2Space X] [Countable X] [ZeroDimensiona
           rw [val hj]
           exact iff_of_true (Prod.Lex.toLex_lt_toLex.mpr (Or.inl (WithTop.coe_lt_top _)))
             ⟨j, hj⟩
-        · simp [top hy, hy]
+        · simp only [top hy, lt_self_iff_false, hy]
       have right : {y | key x.val < key y} = ∅ := by
         apply eq_empty_of_forall_notMem
         intro y
         rw [mem_ofPred, top hx]
         by_cases hy : ∃ j, y ∈ S j
         · obtain ⟨j, hj⟩ := hy
-          simp [val hj, Prod.Lex.toLex_lt_toLex]
-        · simp [top hy]
+          simp only [val hj, Prod.Lex.toLex_lt_toLex, not_top_lt, WithTop.top_ne_natCast,
+              false_and, or_self, not_false_eq_true]
+        · simp only [top hy, lt_self_iff_false, not_false_eq_true]
       rw [left, right]
       exact ⟨isOpen_iUnion fun i ↦ (hs i).isOpen, isOpen_empty⟩
 
@@ -726,7 +736,8 @@ private theorem dense_separates [CompactSpace X] [T2Space X] {A B : Set X}
   have hdif : Differentiable ℝ (fun p : Rn n × Rn n ↦ h p.2 - g p.1) :=
     (hh.comp differentiable_snd).sub (hg.comp differentiable_fst)
   have hdim : Module.finrank ℝ (Rn n × Rn n) < Module.finrank ℝ (Rn (n + n + 1)) := by
-    simp [Rn, Module.finrank_prod]
+    simp only [Rn, Module.finrank_prod, Module.finrank_fintype_fun_eq_card, Fintype.card_fin,
+        lt_add_iff_pos_right, Order.lt_one_iff]
   obtain ⟨v, hv, hv'⟩ := Metric.dense_iff.mp
     (hdif.dense_compl_range_of_finrank_lt_finrank hdim) 0 _ (half_pos hε)
   let := isCompact_iff_compactSpace.mp hA.1
@@ -747,7 +758,8 @@ private theorem dense_separates [CompactSpace X] [T2Space X] {A B : Set X}
       rw [dist_zero_right, ← dist_eq_norm]
       have hv'' : dist v 0 < ε / 2 := hv
       apply lt_of_le_of_lt (dist_triangle _ (g (i x)) _)
-      simpa using (add_lt_add hv'' (hgf x)).trans_le (add_halves ε).le
+      simpa only [dist_self_add_left,
+          dist_zero_right] using (add_lt_add hv'' (hgf x)).trans_le (add_halves ε).le
     · change dist (h (j y) - f y) 0 < ε
       rw [dist_zero_right, ← dist_eq_norm]
       exact (hhf y).trans (half_lt_self hε)
@@ -759,7 +771,8 @@ private theorem dense_separates [CompactSpace X] [T2Space X] {A B : Set X}
   refine ⟨f + d, ?_, ?_⟩
   · apply (ContinuousMap.dist_lt_iff hε).mpr
     intro x
-    simpa [dist_comm] using (show dist (d x) 0 < ε from hd' x)
+    simpa only [ContinuousMap.add_apply, dist_comm, dist_self_add_right,
+        dist_zero] using (show dist (d x) 0 < ε from hd' x)
   · apply disjoint_left.mpr
     rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hyx⟩
     have hdx : d x = g (i ⟨x, hx⟩) + v - f x :=
@@ -1076,7 +1089,7 @@ private theorem Hull.higher [T2Space X] [ContractibleSpace X] (h : Hull P A)
     (hc : ∀ B, P B → IsCompact B) (hi : ∀ U V, P U → P V → P (U ∩ V))
     (hh : ∀ B, P B → Higher B n) : Higher A n := by
   suffices ∀ B, (B = univ ∨ P B) → Higher (A ∩ B) n by
-    simpa using this univ (.inl rfl)
+    simpa only [subset_univ, inf_of_le_left] using this univ (.inl rfl)
   induction h with
   | empty => intro B _; rw [empty_inter]; exact higher_empty
   | @union A D h hd ih =>
@@ -1120,7 +1133,10 @@ private lemma onto (n : ℕ) : Function.Surjective (q X n) := by
   refine ⟨z, ?_⟩
   change (iso X n).inv (Submodule.Quotient.mk z) = _
   rw [show Submodule.Quotient.mk z = (iso X n).hom x from hz]
-  simp
+  simp only [ShortComplex.moduleCatLeftHomologyData_H,
+      HomologicalComplex.shortComplexFunctor_obj_X₂, HomologicalComplex.shortComplexFunctor_obj_X₃,
+      HomologicalComplex.shortComplexFunctor_obj_g, HomologicalComplex.shortComplexFunctor_obj_X₁,
+      Iso.hom_inv_id_apply]
 
 private lemma cycle_zero (x : ConcreteChain F X 0) : x ∈ Z X 0 := by
   have he : ((K X).sc 0).g = 0 := (K X).shape _ _ (by simp)
@@ -1387,11 +1403,11 @@ private theorem radialBijective {K : Set (E.{u} n)} {p : E.{u} n} (hp : p ∈ K)
       apply Subtype.ext
       change p + ((1 - (0 : ℝ)) * (R / ‖x.val - p‖) + 0) • (x.val - p) =
         p + R • ‖x.val - p‖⁻¹ • (x.val - p)
-      simp [div_eq_mul_inv, mul_smul]
+      simp only [sub_zero, div_eq_mul_inv, one_mul, add_zero, mul_smul]
     · intro x
       apply Subtype.ext
       change p + ((1 - (1 : ℝ)) * (R / ‖x.val - p‖) + 1) • (x.val - p) = x.val
-      simp
+      simp only [sub_self, zero_mul, zero_add, one_smul, add_sub_cancel]
   let e : ContinuousMap.HomotopyEquiv (Kᶜ : Set (E.{u} n)) (S.{u} n) :=
     ⟨radial hp, f, h₁, by rw [h₂]⟩
   exact (homotopyEquivSingularHomologyEquiv F e j).bijective
@@ -1509,7 +1525,7 @@ private theorem contradiction_dim [CompactSpace X] (hn : 1 ≤ n)
   let g := b.trans e.symm
   have hg : g.source = univ := by
     refine eq_univ_of_forall fun z ↦ ?_
-    have hz : z ∈ b.source := by simp [b]
+    have hz : z ∈ b.source := by simp only [OpenPartialHomeomorph.univBall_source, mem_univ, b]
     refine ⟨hz, hs ?_⟩
     rw [← OpenPartialHomeomorph.univBall_target _ hr]
     exact b.map_source hz
@@ -2268,12 +2284,13 @@ private theorem near_member [NormalSpace X] [hb : BelowMeasurable X]
     intro x hx
     obtain ⟨v, h, h'⟩ := mem_sUnion.mp (hv.symm ▸ mem_univ x)
     have he := hx {v} (by simpa using And.intro h h')
-    simp at he
+    simp only [Finset.card_singleton, nonpos_iff_eq_zero, one_ne_zero] at he
   have hp := Nat.find_spec hn
   have hm := fun k (h : k < Nat.find hn) ↦ Nat.find_min hn h
   generalize Nat.find hn = n at hm hp
   cases n with
-  | zero => simp [hz] at hp
+  | zero => simp only [hz, image_empty, finite_empty, Finite.isClosed, IsClosed.closure_eq,
+      mem_empty_iff_false] at hp
   | succ k =>
     obtain ⟨K, hk, hcl, hsub⟩ := exists_mem_nhds_isClosed_subset
       (isClosed_closure.isOpen_compl.mem_nhds (hm k (Nat.lt_succ_self k)))

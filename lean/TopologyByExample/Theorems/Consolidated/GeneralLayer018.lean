@@ -180,7 +180,7 @@ variable {G : Type*} [TopologicalSpace G] [Group G] [ContinuousMul G] {x y : G}
 /-- In a paratopological group, specialization reverses under inversion. -/
 theorem Specializes.inv_of_continuousMul (h : x ⤳ y) : y⁻¹ ⤳ x⁻¹ := by
   have := (h.map (continuous_const_mul x⁻¹)).map (continuous_mul_const y⁻¹)
-  simpa [mul_assoc] using this
+  simpa only [inv_mul_cancel, one_mul, mul_assoc, mul_inv_cancel, mul_one] using this
 
 /-- In a paratopological group, inversion preserves inseparability. -/
 theorem Inseparable.inv_of_continuousMul (h : Inseparable x y) : Inseparable x⁻¹ y⁻¹ :=
@@ -399,8 +399,8 @@ theorem isOpen_Iic_coe (ξ : OmegaOne) : IsOpen (Iic (ξ : T)) := by
   have : Iic (ξ : T) = Iio ((succ ξ : OmegaOne) : T) := by
     ext t
     induction t with
-    | top => simp
-    | coe s => simp [WithTop.coe_le_coe, WithTop.coe_lt_coe, Order.lt_succ_iff]
+    | top => simp only [mem_Iic, top_le_iff, WithTop.coe_ne_top, mem_Iio, not_top_lt]
+    | coe s => simp only [mem_Iic, WithTop.coe_le_coe, mem_Iio, WithTop.coe_lt_coe, lt_succ_iff]
   rw [this]; exact isOpen_Iio
 
 /-- The countable ordinals converge to `ω₁` in `ω₁ + 1`. -/
@@ -434,7 +434,8 @@ theorem isClosed_A (α : L) : IsClosed (A α) :=
 
 /-- `B ξ` is closed. -/
 theorem isClosed_B (ξ : OmegaOne) : IsClosed (B ξ) := by
-  have : B ξ = ⋂ β, (fun x : X => x.val β) ⁻¹' Iic (ξ : T) := by ext; simp [B]
+  have : B ξ = ⋂ β, (fun x : X => x.val β) ⁻¹' Iic (ξ : T) := by ext; simp only [B, mem_ofPred_eq,
+      mem_iInter, mem_preimage, mem_Iic]
   rw [this]; exact isClosed_iInter fun β => isClosed_Iic.preimage (continuous_eval β)
 
 /-- Convergence in `X` is coordinatewise convergence. -/
@@ -453,7 +454,7 @@ theorem dense_compl_A (α : L) : Dense (A α)ᶜ := by
       have h := hs.symm
       refine tendsto_const_nhds.congr' ?_
       filter_upwards [eventually_ge_atTop s] with δ hδ
-      simp [y, h, WithTop.coe_le_coe.2 hδ]
+      simp only [h, WithTop.coe_le_coe.2 hδ, inf_of_le_left, y]
   · refine Eventually.of_forall fun δ => ?_
     simp only [A, mem_compl_iff, mem_ofPred_eq, y]
     exact ne_top_of_le_ne_top WithTop.coe_ne_top (min_le_right _ _)
@@ -464,12 +465,12 @@ theorem dense_compl_B (ξ : OmegaOne) : Dense (B ξ)ᶜ := by
   let z : L → X := fun β₀ => ⟨fun β => if β < β₀ then x.val β else ⊤, by
     intro β β' h
     by_cases h' : β' < β₀
-    · simp [h', h.trans_lt h', x.property h]
+    · simp only [h.trans_lt h', ↓reduceIte, h', x.property h]
     · simp [h']⟩
   refine mem_closure_of_tendsto (f := z) (b := atTop) (tendsto_X fun β => ?_) ?_
   · refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_gt_atTop β] with β₀ hβ₀
-    simp [z, hβ₀]
+    simp only [hβ₀, ↓reduceIte, z]
   · refine Eventually.of_forall fun β₀ => ?_
     simp only [B, mem_compl_iff, mem_ofPred_eq, not_forall, z]
     exact ⟨β₀, by simp⟩
@@ -505,7 +506,7 @@ theorem isPSet_A (α : L) : IsPSet (A α) := by
   refine ⟨{x | (g : T) < x.val α}, isOpen_lt continuous_const (continuous_eval α), ?_, ?_⟩
   · intro x hx
     simp only [A, mem_ofPred_eq] at hx
-    simp [hx]
+    simp only [mem_ofPred_eq, hx, WithTop.coe_lt_top]
   · intro x hx
     refine mem_iInter.2 fun n => hγ n ?_
     exact (WithTop.coe_le_coe.2 (hg n).le).trans hx.le
@@ -518,7 +519,7 @@ theorem isPSet_B (ξ : OmegaOne) : IsPSet (B ξ) := by
   have hE : ∀ β, IsClosed (E β) := fun β => isClosed_Iic.preimage (continuous_eval β)
   have hEo : ∀ β, IsOpen (E β) := fun β => (isOpen_Iic_coe ξ).preimage (continuous_eval β)
   have hanti : Antitone E := fun β β' h x hx => (x.property h).trans hx
-  have hinter : ⋂ β, E β = B ξ := by ext x; simp [B, E]
+  have hinter : ⋂ β, E β = B ξ := by ext x; simp only [mem_iInter, mem_ofPred_eq, B, E]
   have := fun n => exists_subset_of_iInter E hE hanti.directed_ge (hG n) (hinter ▸ hBG n)
   choose β hβ using this
   obtain ⟨b, hb⟩ := bddAbove_of_countable (countable_range β)
@@ -796,7 +797,7 @@ theorem exists_step (φ : Set ℚ → Set ℚ) (hφ : ∀ K, IsCompact (φ K)) (
     rw [abs_sub_comm]
     exact hya
   · change |((q : ℚ) : ℝ) - q| < rad j
-    simpa using rad_pos j
+    simpa only [sub_self, abs_zero] using rad_pos j
   · rw [image_image] at hj
     simpa only [sdiff_sdiff] using hj
 
@@ -1067,16 +1068,17 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp1920
 variable {K : Type}
 
 private theorem shift_same (a : K →₀ ℤ) (x : K) : shift a x x = a x + 1 := by
-  simp [shift, atom]
+  simp only [shift, atom, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same]
 
 private theorem shift_other (a : K →₀ ℤ) {x y : K} (h : x ≠ y) :
     shift a x y = a y := by
   classical
-  simp [shift, atom, h]
+  simp only [shift, atom, Finsupp.coe_add, Pi.add_apply, ne_eq, h, not_false_eq_true,
+      Finsupp.single_eq_of_ne', add_zero]
 
 private theorem le_shift (a : K →₀ ℤ) (x y : K) : a y ≤ shift a x y := by
   rcases eq_or_ne x y with rfl | h
-  · simp [shift_same]
+  · simp only [shift_same, le_add_iff_nonneg_right, zero_le_one]
   · exact (shift_other a h).ge
 
 private def near (D : K → Set K) : Set (K →₀ ℤ) :=
@@ -1112,7 +1114,7 @@ private theorem near_open (D : K → Set K) (hd : ∀ y, y ∈ D y ∧ IsOpen (D
         have h := congrArg (fun b : K →₀ ℤ => b x) hz
         change atom z x = shift a x x at h
         classical
-        simp [atom, hzx, shift_same] at h
+        simp only [atom, ne_eq, hzx, not_false_eq_true, Finsupp.single_eq_of_ne', shift_same] at h
         omega
       filter_upwards [fresh a x, (hd x).2.mem_nhds (hd x).1] with t ht htD
       rcases ht with rfl | ht
@@ -1227,7 +1229,7 @@ instance instNonemptyIioTop [Nontrivial M] : Nonempty (Iio (⊤ : M)) :=
 theorem sSup_lt_top_of_countable [Nontrivial M] (hℕ : SupLtTop M ℕ) {S : Set M}
     (hS : S.Countable) (hS' : ∀ s ∈ S, s < ⊤) : sSup S < ⊤ := by
   rcases S.eq_empty_or_nonempty with rfl | hne
-  · simp
+  · simp only [sSup_empty, bot_lt_top]
   obtain ⟨f, rfl⟩ := hS.exists_eq_range hne
   rw [sSup_range]
   exact hℕ f fun n ↦ hS' _ ⟨n, rfl⟩
@@ -1671,7 +1673,7 @@ theorem univ_mem : univ ∈ p := by
 theorem biInter_mem {ι : Type*} {s : Set ι} (hs : s.Finite) {f : ι → Set H}
     (hf : ∀ i ∈ s, f i ∈ p) : (⋂ i ∈ s, f i) ∈ p := by
   induction s, hs using Set.Finite.induction_on with
-  | empty => simpa using hp.univ_mem
+  | empty => simpa only [mem_empty_iff_false, iInter_of_empty, iInter_univ] using hp.univ_mem
   | insert _ _ ih =>
     rw [biInter_insert]
     exact hp.inter_mem _ (hf _ (mem_insert _ _)) _

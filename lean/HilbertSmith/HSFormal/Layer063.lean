@@ -80,9 +80,9 @@ attribute [reassoc (attr := simp)] pf fp pg gp
 
 variable {p : C ⟶ C} {p' : C' ⟶ C'} {p'' : C'' ⟶ C''} (e : KarHtpyEquiv p p')
 
-lemma f_kar : p ≫ e.f ≫ p' = e.f := by simp
+lemma f_kar : p ≫ e.f ≫ p' = e.f := by simp only [fp, pf]
 
-lemma g_kar : p' ≫ e.g ≫ p = e.g := by simp
+lemma g_kar : p' ≫ e.g ≫ p = e.g := by simp only [gp, pg]
 
 lemma isKarEquiv : IsKarEquiv p p' e.f := ⟨e.g, e.g_kar, ⟨e.gf⟩, ⟨e.fg⟩⟩
 
@@ -107,10 +107,10 @@ def symm : KarHtpyEquiv p' p := ⟨e.g, e.f, e.pg, e.gp, e.pf, e.fp, e.gf, e.fg�
 def trans (e' : KarHtpyEquiv p' p'') : KarHtpyEquiv p p'' where
   f := e.f ≫ e'.f
   g := e'.g ≫ e.g
-  pf := by simp
-  fp := by simp
-  pg := by simp
-  gp := by simp
+  pf := by simp only [pf_assoc]
+  fp := by simp only [assoc, fp]
+  pg := by simp only [pg_assoc]
+  gp := by simp only [assoc, gp]
   fg := (homotopyCongr ((Homotopy.refl e.f).comp (e'.fg.comp (Homotopy.refl e.g))) (by simp)
     (by simp)).trans e.fg
   gf := (homotopyCongr ((Homotopy.refl e'.g).comp (e.gf.comp (Homotopy.refl e'.f))) (by simp)
@@ -147,7 +147,7 @@ def karGf (hp' : p' ≫ p' = p') : Homotopy (e.g ≫ e.f) p' :=
 
 lemma karGf_kar (hp' : p' ≫ p' = p') (i j : ℤ) :
     p'.f i ≫ (e.karGf hp').hom i j ≫ p'.f j = (e.karGf hp').hom i j := by
-  simp [karGf, idem_f hp', reassoc_of% (idem_f hp' i)]
+  simp only [karGf, karHomotopy_hom, assoc, idem_f hp', reassoc_of% (idem_f hp' i)]
 
 /-- `gf` vanishes where `(C, p)` does. -/
 lemma gf_f_eq_zero {r : ℤ} (hr : p.f r = 0) : (e.g ≫ e.f).f r = 0 := by
@@ -248,63 +248,63 @@ include hp hH
 lemma truncHi_comp_p {hi : ℤ} (hx : ∀ r, hi < r → x.f r = 0) : truncHi H hi ≫ p = truncHi H hi := by
   ext r
   rcases lt_trichotomy r hi with hr | rfl | hr
-  · simp [truncHi_f_below H hr, idem_f hp]
+  · simp only [comp_f, truncHi_f_below H hr, idem_f hp]
   · simp only [comp_f, truncHi_f_self, add_comp, assoc, idem_f hp, ← p.comm,
       kar_hom_right_assoc hp hH]
-  · simp [truncHi_f_above H (hx r hr) hr]
+  · simp only [comp_f, truncHi_f_above H (hx r hr) hr, zero_comp]
 
 lemma p_comp_truncHi {hi : ℤ} (hx : ∀ r, hi < r → x.f r = 0) : p ≫ truncHi H hi = truncHi H hi := by
   ext r
   rcases lt_trichotomy r hi with hr | rfl | hr
-  · simp [truncHi_f_below H hr, idem_f hp]
+  · simp only [comp_f, truncHi_f_below H hr, idem_f hp]
   · simp only [comp_f, truncHi_f_self, comp_add, idem_f hp, kar_hom_left_assoc hp hH]
-  · simp [truncHi_f_above H (hx r hr) hr]
+  · simp only [comp_f, truncHi_f_above H (hx r hr) hr, comp_zero]
 
 lemma truncHi_idem {hi : ℤ} (hx : ∀ r, hi < r → x.f r = 0) :
     truncHi H hi ≫ truncHi H hi = truncHi H hi := by
   ext r
   rcases lt_trichotomy r hi with hr | rfl | hr
-  · simp [truncHi_f_below H hr, idem_f hp]
+  · simp only [comp_f, truncHi_f_below H hr, idem_f hp]
   · have hk : C.d (r + 1) r ≫ H.hom r (r + 1) ≫ C.d (r + 1) r = -(p.f (r + 1) ≫ C.d (r + 1) r) := by
       have h := homotopy_comm H (r + 1) r (r + 1 + 1) (down_rel_succ r) (down_rel_succ (r + 1))
       rw [hx (r + 1) (by omega)] at h
       rw [← assoc, show C.d (r + 1) r ≫ H.hom r (r + 1) = -(H.hom (r + 1) (r + 1 + 1) ≫
         C.d (r + 1 + 1) (r + 1)) - p.f (r + 1) by rw [← sub_eq_zero, h]; abel]
-      simp
+      simp only [sub_comp, neg_comp, assoc, d_comp_d, comp_zero, neg_zero, Hom.comm, zero_sub]
     simp only [comp_f, truncHi_f_self, add_comp, comp_add, assoc, idem_f hp, ← p.comm,
       kar_hom_left_assoc hp hH, kar_hom_right_assoc hp hH, hk, comp_neg]
     abel
-  · simp [truncHi_f_above H (hx r hr) hr]
+  · simp only [comp_f, truncHi_f_above H (hx r hr) hr, comp_zero]
 
 lemma truncLo_comp_p {lo : ℤ} (hx : ∀ r, r < lo → x.f r = 0) : truncLo H lo ≫ p = truncLo H lo := by
   ext r
   rcases lt_trichotomy r lo with hr | rfl | hr
-  · simp [truncLo_f_below H (hx r hr) hr]
+  · simp only [comp_f, truncLo_f_below H (hx r hr) hr, zero_comp]
   · simp only [comp_f, truncLo_f_self, add_comp, assoc, idem_f hp, kar_hom_right hp hH]
-  · simp [truncLo_f_above H hr, idem_f hp]
+  · simp only [comp_f, truncLo_f_above H hr, idem_f hp]
 
 lemma p_comp_truncLo {lo : ℤ} (hx : ∀ r, r < lo → x.f r = 0) : p ≫ truncLo H lo = truncLo H lo := by
   ext r
   rcases lt_trichotomy r lo with hr | rfl | hr
-  · simp [truncLo_f_below H (hx r hr) hr]
+  · simp only [comp_f, truncLo_f_below H (hx r hr) hr, comp_zero]
   · simp only [comp_f, truncLo_f_self, comp_add, idem_f hp, p.comm_assoc, kar_hom_left hp hH]
-  · simp [truncLo_f_above H hr, idem_f hp]
+  · simp only [comp_f, truncLo_f_above H hr, idem_f hp]
 
 lemma truncLo_idem {lo : ℤ} (hx : ∀ r, r < lo → x.f r = 0) :
     truncLo H lo ≫ truncLo H lo = truncLo H lo := by
   ext r
   rcases lt_trichotomy r lo with hr | rfl | hr
-  · simp [truncLo_f_below H (hx r hr) hr]
+  · simp only [comp_f, truncLo_f_below H (hx r hr) hr, comp_zero]
   · have hk : C.d r (r - 1) ≫ H.hom (r - 1) r ≫ C.d r (r - 1) = -(C.d r (r - 1) ≫ p.f (r - 1)) := by
       have h := homotopy_comm H (r - 1) (r - 1 - 1) r (down_rel_pred (r - 1)) (down_rel_pred r)
       rw [hx (r - 1) (by omega)] at h
       rw [show H.hom (r - 1) r ≫ C.d r (r - 1) = -(C.d (r - 1) (r - 1 - 1) ≫
         H.hom (r - 1 - 1) (r - 1)) - p.f (r - 1) by rw [← sub_eq_zero, h]; abel]
-      simp
+      simp only [comp_sub, comp_neg, d_comp_d_assoc, zero_comp, neg_zero, zero_sub]
     simp only [comp_f, truncLo_f_self, add_comp, comp_add, assoc, idem_f hp, p.comm_assoc,
       kar_hom_right hp hH, reassoc_of% hk, neg_comp]
     abel
-  · simp [truncLo_f_above H hr, idem_f hp]
+  · simp only [comp_f, truncLo_f_above H hr, idem_f hp]
 
 /-- `(C, p) ≃ (C, truncHi H hi)` via the sub-idempotent itself. -/
 @[simps]
@@ -464,7 +464,7 @@ def susp (B : ChainComplex V ℤ) : ChainComplex V ℤ where
     rw [B.shape, neg_zero]
     simp only [ComplexShape.down_Rel] at h ⊢
     omega
-  d_comp_d' n n' n'' _ _ := by simp
+  d_comp_d' n n' n'' _ _ := by simp only [comp_neg, neg_comp, d_comp_d, neg_zero]
 
 /-- The suspension of a chain map. -/
 @[simps]
@@ -508,7 +508,8 @@ def coneToSusp : cone j ⟶ susp B where
   f n := fstX j n (n - 1) (down_rel_pred n)
   comm' n n' h := by
     obtain rfl : n' = n - 1 := by simp only [ComplexShape.down_Rel] at h; omega
-    simp [d_fstX j n (n - 1) (n - 1 - 1) (down_rel_pred n) (down_rel_pred (n - 1))]
+    simp only [homotopyCofiber_X, susp_X, susp_d, comp_neg, homotopyCofiber_d,
+        d_fstX j n (n - 1) (n - 1 - 1) (down_rel_pred n) (down_rel_pred (n - 1))]
 
 variable {j} {pB : B ⟶ B} {pD : D ⟶ D} (hB : pB ≫ pB = pB) (hD : pD ≫ pD = pD)
   (hj : pB ≫ j ≫ pD = j)
@@ -519,13 +520,16 @@ def coneKarSplit : KarSplit pD (coneMap pB pD (comm_of_kar hB hD hj)) (suspMap p
     (coneToSusp j ≫ suspMap pB) where
   t n := sndX j n ≫ pD.f n
   s n := pB.f (n - 1) ≫ inlX j (n - 1) n (down_rel_pred n)
-  t_kar n := by simp [idem_f hD]
-  s_kar n := by simp [idem_f_assoc hB]
-  it n := by simp [idem_f hD]
-  sq n := by simp [idem_f hB]
+  t_kar n := by simp only [homotopyCofiber_X, assoc, idem_f hD, coneMap_f_sndX_assoc]
+  s_kar n := by simp only [susp_X, homotopyCofiber_X, suspMap_f, assoc, inlX_coneMap_f,
+      idem_f_assoc hB]
+  it n := by simp only [homotopyCofiber_X, comp_f, inr_f, assoc, inrX_sndX_assoc, idem_f hD]
+  sq n := by simp only [susp_X, homotopyCofiber_X, comp_f, coneToSusp_f, suspMap_f, assoc,
+      inlX_fstX_assoc, idem_f hB]
   total n := by
     rw [coneMap_f _ n (n - 1) (down_rel_pred n)]
-    simp [idem_f_assoc hB, idem_f_assoc hD, add_comm]
+    simp only [homotopyCofiber_X, comp_f, inr_f, assoc, idem_f_assoc hD, susp_X, coneToSusp_f,
+        suspMap_f, idem_f_assoc hB, add_comm]
 
 end ConeSplit
 
@@ -549,13 +553,18 @@ theorem isKarEquiv_coneMap (hB : pB ≫ pB = pB) (hD : pD ≫ pD = pD) (hB' : pB
   refine isKarEquiv_middle hD (coneMap_idem _ hB hD) (by rw [← suspMap_comp, hB]) hD'
     (coneMap_idem _ hB' hD') (by rw [← suspMap_comp, hB']) ?_ ?_ ?_ ?_ (coneKarSplit hB hD hj)
     (coneKarSplit hB' hD' hj') hn ?_ ?_ ?_ ?_ en (isKarEquiv_suspMap em)
-  · ext i; simp [idem_f_assoc hD]
-  · ext i; simp [idem_f hB]
-  · ext i; simp [idem_f_assoc hD']
-  · ext i; simp [idem_f hB']
+  · ext i; simp only [homotopyCofiber_X, assoc, comp_f, homotopyCofiber.inr_f, inrX_coneMap_f,
+      idem_f_assoc hD]
+  · ext i; simp only [homotopyCofiber_X, susp_X, assoc, comp_f, coneToSusp_f, suspMap_f, idem_f hB,
+      coneMap_f_fstX_assoc]
+  · ext i; simp only [homotopyCofiber_X, assoc, comp_f, homotopyCofiber.inr_f, inrX_coneMap_f,
+      idem_f_assoc hD']
+  · ext i; simp only [homotopyCofiber_X, susp_X, assoc, comp_f, coneToSusp_f, suspMap_f,
+      idem_f hB', coneMap_f_fstX_assoc]
   · rw [coneMap_comp, coneMap_comp]; congr 1
   · rw [← suspMap_comp, ← suspMap_comp, hm]
-  · ext i; simp [← comp_f_assoc, hn₁, hn₂]
+  · ext i; simp only [homotopyCofiber_X, assoc, comp_f, homotopyCofiber.inr_f, inrX_coneMap_f,
+      ← comp_f_assoc, hn₁, hn₂]
   · ext i
     have e₁ : pB.f (i - 1) ≫ m.f (i - 1) = m.f (i - 1) := by rw [← comp_f, hm₁]
     have e₂ : m.f (i - 1) ≫ pB'.f (i - 1) = m.f (i - 1) := by rw [← comp_f, hm₂]
@@ -606,13 +615,14 @@ def transportRelDualityHomotopy (W : Homotopy φ₁ φ₂) (H₁ : Homotopy (dua
     Homotopy (relDuality H₁) (relDuality H₂) where
   hom r r' := (r + 1).negOnePow •
     J.star (inlX j (N - r) (N + 1 - r) (down_rel_sub N r)) ≫ W.hom r r' ≫ j.f r'
-  zero r r' h := by rw [W.zero r r' h]; simp
+  zero r r' h := by rw [W.zero r r' h]; simp only [dualComplex_X, homotopyCofiber_X, zero_comp,
+      comp_zero, smul_zero]
   comm r := by
     rw [dNext_eq _ (down_rel_pred r), prevD_eq _ (down_rel_succ r)]
     have hW := homotopy_comm W r (r - 1) (r + 1) (down_rel_pred r) (down_rel_succ r)
     have hR : relTop H₁ r = (D.XIsoOfEq (by omega : N + 1 - r = N - (r - 1))).hom ≫
         (dualHom J N j).f (r - 1) ≫ W.hom (r - 1) r ≫ j.f r + relTop H₂ r := by
-      simp [relTop, hH]
+      simp only [relTop, hH, dualComplex_X, dualHom_f, comp_add]
     have hrel : (ComplexShape.down ℤ).Rel (N + 1 - (r - 1)) (N + 1 - r) := by
       simp only [ComplexShape.down_Rel]; omega
     apply cone.ext_star (J := J) j (N + 1 - r) (N - r) (down_rel_sub N r)
@@ -621,19 +631,21 @@ def transportRelDualityHomotopy (W : Homotopy φ₁ φ₂) (H₁ : Homotopy (dua
         zero_add, cone.star_fstX_d_assoc j _ _ _ hrel, neg_comp,
         cone.star_fstX_inlX'_assoc j hrel (down_rel_sub N (r - 1)), hW, Hom.comm]
       rw [sub_add_cancel, star_d_XIsoOfEq_assoc]
-      simp [Int.negOnePow_succ, smul_add, smul_smul]
+      simp only [Int.negOnePow_succ, smul_add, smul_smul, neg_mul, Int.units_mul_self,
+          Units.neg_smul, one_smul, smul_neg]
     · simp only [relDuality_f, comp_add, add_comp, assoc, Linear.comp_units_smul,
         Linear.units_smul_comp, cone.star_sndX_inrX_assoc, cone.star_sndX_inlX_assoc, zero_comp,
         add_zero, cone.star_sndX_d_assoc j _ _ hrel, hR,
         cone.star_fstX_inlX'_assoc j hrel (down_rel_sub N (r - 1)), comp_zero, smul_zero]
       rw [sub_add_cancel, star_f_XIsoOfEq_assoc]
-      simp [smul_smul]
+      simp only [dualHom_f, dualComplex_X, smul_smul, Int.units_mul_self, one_smul]
 
 lemma relDuality_comp_pD {pD : D ⟶ D} (hj : j ≫ pD = j) (H : Homotopy (dualHom J N j ≫ φ₁ ≫ j) 0)
     (hH : ∀ r r', H.hom r r' ≫ pD.f r' = H.hom r r') : relDuality H ≫ pD = relDuality H := by
   have hj' (i : ℤ) : j.f i ≫ pD.f i = j.f i := by rw [← comp_f, hj]
   ext r
-  simp [relTop, hH, hj']
+  simp only [dualComplex_X, homotopyCofiber_X, comp_f, relDuality_f, relTop, add_comp, assoc, hH,
+      Linear.units_smul_comp, hj']
 
 end RelDuality
 
@@ -667,7 +679,11 @@ lemma relDuality_transportDδφ (hc : X.bd.p ≫ X.j ≫ e.f = X.j ≫ e.f) :
   ext r
   have hφ : J.star (X.bd.p.f (N - r)) ≫ X.bd.φ.f r = X.bd.φ.f r := by
     rw [← dualHom_f, ← comp_f, X.bd.dualHom_p_comp_φ]
-  simp [star_coneMap_f hc _ _ (down_rel_sub N r), relTop_transportDδφ, reassoc_of% hφ, add_comm]
+  simp only [dualComplex_X, homotopyCofiber_X, relDuality_f, relTop_transportDδφ, comp_f,
+      dualHom_f, star_coneMap_f hc _ _ (down_rel_sub N r), add_comm, add_comp, assoc,
+      Linear.units_smul_comp, comp_add, cone.star_sndX_inrX_assoc, cone.star_fstX_inrX_assoc,
+      zero_comp, comp_zero, zero_add, Linear.comp_units_smul, cone.star_sndX_inlX_assoc,
+      cone.star_fstX_inlX_assoc, reassoc_of% hφ]
 
 lemma transportDδφ_kar (r r' : ℤ) :
     (dualHom J N pD').f r ≫ (X.transportDδφ e).hom r r' ≫ pD'.f r' = (X.transportDδφ e).hom r r' := by
@@ -695,12 +711,12 @@ def transportD (hpD' : pD' ≫ pD' = pD') (hs : SupportedIn pD' 0 (N + 1)) : Sym
   pD_idem := hpD'
   support := hs
   j := X.j ≫ e.f
-  j_kar := by simp
+  j_kar := by simp only [assoc, KarHtpyEquiv.fp, p_comp_j_assoc]
   δφ := X.transportDδφ e
   δφ_kar := X.transportDδφ_kar e
   symm := X.isSymmHomotopy_transportDδφ e
   poincare := by
-    have hc : X.bd.p ≫ X.j ≫ e.f = X.j ≫ e.f := by simp
+    have hc : X.bd.p ≫ X.j ≫ e.f = X.j ≫ e.f := by simp only [p_comp_j_assoc]
     rw [relDuality_transportDδφ X e hc]
     have hC := isKarEquiv_coneMap X.bd.p_idem X.pD_idem X.bd.p_idem hpD' X.j_kar
       (j' := X.j ≫ e.f) (by simp) (by simp) e.f_kar hc
@@ -728,7 +744,8 @@ lemma bdW₀_kar (r r' : ℤ) : (dualHom J N X.bd.p).f r ≫ (X.bdW₀ e).hom r 
   have h₁ (i : ℤ) : X.bd.p.f i ≫ X.bd.p.f i = X.bd.p.f i := idem_f X.bd.p_idem i
   have h₂ : J.star (X.bd.p.f (N - r)) ≫ J.star (X.bd.p.f (N - r)) = J.star (X.bd.p.f (N - r)) := by
     rw [← J.star_comp, h₁]
-  simp [bdW₀, h₁, reassoc_of% h₂]
+  simp only [dualComplex_X, dualHom_f, bdW₀, karHomotopy_hom, homotopyCongr_hom, assoc, h₁,
+      reassoc_of% h₂]
 
 /-- The symmetrized Kar homotopy `W : (gf) φ (gf)^* ≃ φ` on the boundary. -/
 def bdW : Homotopy (dualHom J N (e.f ≫ e.g) ≫ X.bd.φ ≫ e.f ≫ e.g) X.bd.φ :=
@@ -769,7 +786,7 @@ variable [HasFiniteBiproducts V]
 lemma isKarEquiv_transportBd (hp' : p' ≫ p' = p') (hj : p' ≫ (e.g ≫ X.j) ≫ X.pD = e.g ≫ X.j) :
     IsKarEquiv (dualHom J (N + 1) (coneMap p' X.pD (comm_of_kar hp' X.pD_idem hj))) X.pD
       (relDuality (X.transportBdδφ e)) := by
-  have hc : e.g ≫ X.j = (e.g ≫ X.j) ≫ X.pD := by simp
+  have hc : e.g ≫ X.j = (e.g ≫ X.j) ≫ X.pD := by simp only [assoc, j_comp_pD]
   have hC := isKarEquiv_coneMap hp' X.pD_idem X.bd.p_idem X.pD_idem hj X.j_kar e.g_kar
     (by simp) hc e.symm.isKarEquiv (KarHtpyEquiv.refl X.pD_idem).isKarEquiv
   have hl (r r' : ℤ) : (dualHom J N X.pD).f r ≫ (X.transportBdδφ e).hom r r' =
@@ -782,7 +799,11 @@ lemma isKarEquiv_transportBd (hp' : p' ≫ p' = p') (hj : p' ≫ (e.g ≫ X.j) �
   have hid : dualHom J (N + 1) (coneMap _ _ hc) ≫ relDuality (X.transportBdδφ e) =
       relDuality (X.transportBdδφ₀ e) := by
     ext r
-    simp [star_coneMap_f hc _ _ (down_rel_sub N r), star_comp_relTop _ hl]
+    simp only [dualComplex_X, homotopyCofiber_X, comp_f, dualHom_f,
+        star_coneMap_f hc _ _ (down_rel_sub N r), relDuality_f, assoc, comp_add, add_comp,
+        cone.star_fstX_inrX_assoc, zero_comp, comp_zero, cone.star_sndX_inrX_assoc,
+        star_comp_relTop _ hl, zero_add, Linear.comp_units_smul, cone.star_fstX_inlX_assoc,
+        cone.star_sndX_inlX_assoc, add_zero, dualHom_comp, add_left_inj]
     rfl
   have hΨ := X.poincare.of_homotopy (homotopyCongr (transportRelDualityHomotopy (X.bdW e)
     (X.transportBdδφ₀ e) X.δφ fun _ _ ↦ rfl).symm rfl hid.symm)
@@ -805,7 +826,8 @@ def transportBd (hp' : p' ≫ p' = p') (hs : SupportedIn p' 0 N) : SymPair J N w
   pD_idem := X.pD_idem
   support := X.support
   j := e.g ≫ X.j
-  j_kar := by simp
+  j_kar := by simp only [SymPoincare.transport_C, SymPoincare.transport_p, assoc, j_comp_pD,
+      KarHtpyEquiv.pg_assoc]
   δφ := X.transportBdδφ e
   δφ_kar := X.transportBdδφ_kar e
   symm := X.isSymmHomotopy_transportBdδφ e

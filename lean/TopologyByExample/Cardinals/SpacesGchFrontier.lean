@@ -159,7 +159,7 @@ noncomputable def singPrefEmb {μ : ℕ → Cardinal.{0}} (h0 : (ℵ₀ : Cardin
       have hpow : (μ m) ^ ((m + 1 : ℕ) : Cardinal.{0}) ≤ μ m := by
         clear hstep h0
         induction (m + 1) with
-        | zero => simp [one_le_aleph0.trans hμm]
+        | zero => simp only [CharP.cast_eq_zero, power_zero, one_le_aleph0.trans hμm]
         | succ k ih =>
           rw [Nat.cast_add, Nat.cast_one, Cardinal.power_add, Cardinal.power_one]
           exact (mul_le_mul' ih le_rfl).trans (Cardinal.mul_eq_self hμm).le
@@ -510,7 +510,7 @@ noncomputable def discreteWitness : DiscreteWitness (SingDenseOnePoint h0 hstep)
   mem_openSet_iff α β := by
     change @decide (β = α) (Classical.propDecidable _) = true ↔ α = β
     classical
-    simp [eq_comm]
+    simp only [eq_comm, true_eq_decide_iff]
 
 end SingDenseOnePoint
 
@@ -559,7 +559,8 @@ theorem exists_bernstein_split {X : Type} {lam : Cardinal.{0}} (hlam : (ℵ₀ :
             invFun := fun y ↦ ULift.up ⟨e ⟨y.val, y.property.trans hlt⟩, by
               have : (⟨y.val, y.property.trans hlt⟩ : Set.Iio lam.ord) < e.symm α := y.property
               simpa using e.strictMono this⟩
-            left_inv := fun x ↦ by apply ULift.ext; apply Subtype.ext; simp
+            left_inv := fun x ↦ by apply ULift.ext; apply Subtype.ext; simp only [Subtype.coe_eta,
+                OrderIso.apply_symm_apply]
             right_inv := fun y ↦ by apply Subtype.ext; simp }
       rw [h1, Ordinal.cardinalMk_Iio]
     rw [Cardinal.lift_inj.mp hmk]
@@ -735,7 +736,7 @@ theorem mk_eq_two_pow_continuum_of_infinite_betaNatClosed {K : Set (Ultrafilter 
       intro n
       have hcompl : (⋃ m < n, Araw m)ᶜ ∈ u n := by
         have hEq : (⋃ m < n, Araw m)ᶜ = ⋂ m ∈ Finset.range n, (Araw m)ᶜ := by
-          ext x; simp [Finset.mem_range]
+          ext x; simp only [compl_iUnion, mem_iInter, mem_compl_iff, Finset.mem_range]
         rw [hEq]
         exact (Filter.biInter_finset_mem (Finset.range n)).mpr fun m hm ↦
           Ultrafilter.compl_mem_iff_notMem.mpr (hAraw_not_mem m n (Finset.mem_range.mp hm))
@@ -1215,7 +1216,8 @@ instance : TopologicalSpace (BernsteinSigCant hκ) where
     · have hEq : (Subtype.val : sigCantDenseSet κ → KatetovDenseSig.Base κ) ⁻¹'
           (BernsteinSigCant.mk ⁻¹' ⋃₀ S) =
           ⋃ U ∈ S, (Subtype.val : sigCantDenseSet κ → KatetovDenseSig.Base κ) ⁻¹'
-            (BernsteinSigCant.mk ⁻¹' U) := by ext x; simp
+            (BernsteinSigCant.mk ⁻¹' U) := by ext x; simp only [preimage_sUnion, preimage_iUnion,
+                mem_iUnion, mem_preimage, exists_prop]
       rw [hEq]; exact isOpen_biUnion fun U hUS ↦ (hS U hUS).1
     · rcases mem_sUnion.mp hy with ⟨U, hUS, hyU⟩
       obtain ⟨V, hV, hyV, hsub⟩ := (hS U hUS).2.1 y hyU hD hZ

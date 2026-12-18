@@ -648,6 +648,7 @@ def _pack_wave_cp_first(
                 cand_workers = sorted(
                     range(k),
                     key=lambda i: (
+                        wmax_cp[i] >= 28.0,
                         speeds[i],
                         round(max(wmax_cp[i], wcpu[i] / eff_cores) * speeds[i]),
                         i,

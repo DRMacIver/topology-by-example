@@ -275,8 +275,13 @@ theorem longCircle : ¬HasCutPoint (OnePoint OpenLongRay) := by
     convert h.union ∞ (mem_insert _ _) (mem_insert _ _) k using 1
     ext x
     cases x with
-    | infty => simp
-    | coe x => simp
+    | infty => simp only [mem_compl_iff, mem_singleton_iff, OnePoint.infty_ne_coe,
+        not_false_eq_true, union_insert, mem_union, mem_insert_iff, mem_image, mem_Iio,
+        OnePoint.coe_ne_infty, and_false, exists_const, or_false, mem_Ioi, insert_eq_of_mem]
+    | coe x => simp only [mem_compl_iff, mem_singleton_iff, OnePoint.some_eq_iff, union_insert,
+        mem_union, mem_insert_iff, mem_image, mem_Iio, OnePoint.coe_ne_infty, and_false,
+        exists_const, or_false, mem_Ioi, insert_eq_of_mem, exists_eq_right, false_or,
+        lt_or_lt_iff_ne, ne_eq]
 
 
 /-- In a Hausdorff space where any two nonempty open sets have intersecting closures,
@@ -521,7 +526,7 @@ theorem anglesEnd : ¬CutPointSpace NestedAngles := by
   intro h
   obtain ⟨n, hn⟩ := mem_iUnion.mp h
   rcases hn with h | h
-  · simpa using h.2.2
+  · simpa only [zero_div, sub_zero, zero_ne_one] using h.2.2
   · exact (by positivity : 0 < (1 : ℝ) / (n + 2)).ne h.2
 
 open WheelDetachedSpokes in
@@ -649,7 +654,8 @@ theorem lines (e : (ℝ × ℝ) ≃ X)
   refine via (A := range f) (isPreconnected_range (hl _ _ one_ne_zero)) ?_ ?_
   · rintro _ ⟨t, rfl⟩ he
     have h := congrArg Prod.fst (e.injective he)
-    simp [a] at h
+    simp only [Prod.smul_mk, smul_eq_mul, mul_zero, mul_one, Prod.mk_add_mk, add_zero, zero_add,
+        add_eq_left, one_ne_zero, a] at h
   · intro x hx
     obtain ⟨x, rfl⟩ := e.surjective x
     obtain ⟨s, hs, he⟩ : ∃ s : ℝ, s ≠ 0 ∧ x.2 + (p.1 - x.1) * s ≠ p.2 := by
@@ -667,7 +673,9 @@ theorem lines (e : (ℝ × ℝ) ≃ X)
       exact he ((show p.1 - x.1 = t by linarith).symm ▸ h2)
     · let t := p.1 + 1 - x.1
       refine ⟨_, ⟨x.2 + t * s, ?_⟩, mem_range_self t⟩
-      simp [f, g, a, t, Prod.ext_iff]
+      simp only [Prod.smul_mk, smul_eq_mul, mul_zero, mul_one, Prod.mk_add_mk, add_zero, zero_add,
+          EmbeddingLike.apply_eq_iff_eq, Prod.ext_iff, Prod.fst_add, add_sub_cancel, Prod.snd_add,
+          and_self, f, a, t, g]
 
 /-- Nonhorizontal lines suffice for the deleted diameter topology. -/
 theorem diameter : ¬HasCutPoint DeletedDiameter :=
@@ -714,7 +722,8 @@ theorem noHub : CutPointSpace WheelWithoutHub where
     have ha {x} (hx : x ∈ radialInterval u 0 r) : direction x = u ∧ ‖val x‖ < r := by
       obtain ⟨s, hs, hs', he⟩ := hx
       refine ⟨direction_of_mem_radialInterval ⟨s, hs, hs'.trans_le hr', he⟩, ?_⟩
-      simpa [he, norm_smul, abs_of_pos hs] using hs'
+      simpa only [he, Complex.real_smul, Complex.norm_mul, Complex.norm_real, Real.norm_eq_abs,
+          abs_of_pos hs, Circle.norm_coe, mul_one] using hs'
     refine boundary (isOpen_radialInterval (u := (u : ℂ)) (by simp) le_rfl hr') hf
       (fun _ hx ↦ ⟨(ha hx).1, (ha hx).2.le⟩) ⟨rfl, show r ≤ r from le_rfl⟩
       (fun h ↦ (ha h).2.false) ?_ ?_ ?_
@@ -792,7 +801,8 @@ theorem interval : CutPointSpace RadialInterval := by
   apply pulls (toRI.symm.trans toRad)
   apply continuous_of_lineMap
   intro u _
-  simpa [seg, Function.comp_def, lineMap] using continuous_seg (coll_zero_left u)
+  simpa only [Equiv.coe_trans, Function.comp_def, lineMap, Equiv.symm_apply_apply, seg, sub_zero,
+      zero_add] using continuous_seg (coll_zero_left u)
 
 /-- A dense continuous injection with connected domain and connected punctures suffices. -/
 theorem dense [T1Space Y] [PreconnectedSpace X] {f : X → Y} (hi : Function.Injective f)
@@ -955,7 +965,8 @@ theorem cage : HasCutPoint InfiniteCage := by
       refine ⟨?_, h2⟩
       rw [h1] at hq
       cases m with
-      | zero => simpa [f] using h1
+      | zero => simpa only [CharP.cast_eq_zero, zero_add, ne_eq, one_ne_zero, not_false_eq_true,
+          div_self, f] using h1
       | succ m =>
         rw [lt_div_iff₀ (by positivity)] at hq
         push_cast at hq
@@ -1048,12 +1059,12 @@ private theorem trace_continuous : ContinuousOn trace (Ioi 0) := by
   apply glue _ continuousOn_graphMap
   · apply glue _ (by fun_prop)
     · apply glue _ (by fun_prop) (by fun_prop)
-      simp [Prod.ext_iff]
+      simp only [sub_self, add_sub_cancel_left, Prod.ext_iff, true_and]
       ring
     · rw [ite_eq_left (by linarith)]
       apply Prod.ext <;> dsimp <;> ring
   · rw [ite_eq_left (by linarith)]
-    simp
+    simp only [inv_one, add_sub_cancel_right]
 
 private theorem trace_inj : InjOn trace (Ioc 0 (sin 1 + 7)) := by
   rintro s ⟨hs, _⟩ t ⟨ht, _⟩ he
@@ -1093,7 +1104,7 @@ private theorem trace_image : trace '' Ioc 0 (sin 1 + 7) = warsawCircle := by
     · obtain ⟨(hx : x = 1), (hy : -2 ≤ y), (hy' : y ≤ sin 1)⟩ := hr
       refine ⟨sin 1 + 1 - y, ⟨by linarith, by linarith⟩, ?_⟩
       by_cases he : y = sin 1
-      · simp [trace, he, hx]
+      · simp only [trace, he, add_sub_cancel_left, Std.le_refl, ↓reduceIte, inv_one, hx]
       have hlt := lt_of_le_of_ne hy' he
       unfold trace
       split_ifs <;> simp only [Prod.mk.injEq] <;> constructor <;> linarith

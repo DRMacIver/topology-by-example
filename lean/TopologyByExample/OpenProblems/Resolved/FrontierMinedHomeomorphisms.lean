@@ -268,7 +268,7 @@ private structure X where
   r : ℝ
 
 private theorem extX {x y : X} (h : x.n = y.n) (h' : x.r = y.r) : x = y := by
-  cases x; cases y; simp_all
+  cases x; cases y; simp_all only
 
 private instance : PartialOrder X where
   le x y := (x.n = y.n ∧ x.r ≤ y.r) ∨ (x.n < y.n ∧ x.r + (2 : ℝ) ^ x.n * cost (y.n - x.n) ≤ y.r)
@@ -898,7 +898,7 @@ private theorem continuous_stepFn {g : ℝ → ℝ} (hg : Continuous g) : Contin
   rcases exists_nbhd_at_most_one_interval x₀ with ⟨j, hj⟩ | hnone
   · let f : ℝ → ℝ := fun x ↦ (1 - tent j x) + tent j x * g (x - (tSeq j : ℝ))
     have hf : Continuous f := by
-      dsimp [f]
+      dsimp only [f]
       exact (continuous_const.sub (continuous_tent j)).add
         ((continuous_tent j).mul (hg.comp (continuous_id.sub continuous_const)))
     refine hf.continuousAt.congr ?_
@@ -1264,7 +1264,7 @@ private theorem exists_lift_addCircle (σ : unitInterval → AddCircle (1 : ℝ)
       have hsg : s = gridPt (k + 1) := Subtype.ext (hseq.trans hgkp1.symm)
       by_cases hlast : k + 1 = N
       · have hidx : idxOf s = k := by
-          dsimp [idxOf]
+          dsimp only [idxOf]
           have h1 : s.val * (N : ℝ) = (N : ℝ) := by
             rw [hseq, hlast, div_mul_cancel₀ _ (ne_of_gt hNposR)]
           rw [h1, Nat.floor_natCast]; omega
@@ -1800,7 +1800,7 @@ private theorem finite_Icc_iff (x y : ℕ ×ₗ ℤ) :
       let f : ℕ → ℕ ×ₗ ℤ := fun k ↦ toLex ((ofLex a).1, (ofLex a).2 + (k : ℤ))
       have hinj : Injective f := fun k₁ k₂ hk ↦ by
         have := congrArg (fun p : ℕ ×ₗ ℤ ↦ (ofLex p).2) hk
-        dsimp [f] at this
+        dsimp only [ofLex_toLex, f] at this
         omega
       have hsub : range f ⊆ Icc a b := by
         rintro _ ⟨k, rfl⟩
@@ -2820,14 +2820,14 @@ def betaInv (N : ℕ) (d : Cantor) : Cantor :=
 
 private theorem continuous_alphaFwd (N : ℕ) : Continuous (alphaFwd N) :=
   continuous_pi fun j ↦ by
-    dsimp [alphaFwd]
+    dsimp only [alphaFwd]
     split_ifs
     · exact continuous_const
     · exact continuous_apply (j + 1)
 
 private theorem continuous_alphaInv (N : ℕ) : Continuous (alphaInv N) :=
   continuous_pi fun j ↦ by
-    dsimp [alphaInv]
+    dsimp only [alphaInv]
     split_ifs
     · exact continuous_const
     · exact continuous_const
@@ -2839,7 +2839,7 @@ private theorem continuous_betaFwd (N : ℕ) : Continuous (betaFwd N) :=
 
 private theorem continuous_betaInv (N : ℕ) : Continuous (betaInv N) :=
   continuous_pi fun j ↦ by
-    dsimp [betaInv]
+    dsimp only [betaInv]
     split_ifs
     · exact continuous_const
     · exact (continuous_of_discreteTopology (f := Bool.not)).comp
@@ -3721,7 +3721,7 @@ theorem homogeneous : HomogeneousSpace Space := by
     else p
   have hmono : StrictMono fwd := by
     intro a b hab
-    dsimp [fwd]
+    dsimp only [fwd]
     by_cases ha1 : a < x
     · simp only [ha1, ↓reduceDIte]
       by_cases hb1 : b < x
@@ -3768,7 +3768,7 @@ theorem homogeneous : HomogeneousSpace Space := by
           exact hab
   have hleft : Function.LeftInverse bwd fwd := by
     intro p
-    dsimp [fwd, bwd]
+    dsimp only [bwd, fwd]
     by_cases h1 : p < x
     · simp only [h1, ↓reduceDIte]
       have hq : (eL ⟨p, h1⟩).val < y := (eL ⟨p, h1⟩).property
@@ -3796,7 +3796,7 @@ theorem homogeneous : HomogeneousSpace Space := by
           simp only [hp1, hp2, ↓reduceDIte]
   have hright : Function.RightInverse bwd fwd := by
     intro p
-    dsimp [fwd, bwd]
+    dsimp only [fwd, bwd]
     by_cases h1 : p < y
     · simp only [h1, ↓reduceDIte]
       have hq : (eL.symm ⟨p, h1⟩).val < x := (eL.symm ⟨p, h1⟩).property

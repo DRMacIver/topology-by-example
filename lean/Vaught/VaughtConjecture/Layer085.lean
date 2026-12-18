@@ -359,17 +359,18 @@ theorem source_coded (i k : ℕ) : IsCodedLabel 1 (source i k) := by
   · exact Or.inr ⟨i, 2, le_rfl, rfl⟩
 
 @[simp] theorem source_zero (i : ℕ) : source i 0 = ⊥ := by
-  simp [source, SlotControllerFamily.value]
+  simp only [source, zero_le, ↓reduceIte, SlotControllerFamily.value]
 
 theorem source_bot_iff (i k : ℕ) : source i k = ⊥ ↔ k = 0 := by
   by_cases hk : k ≤ i
-  · simp [source, hk, SlotControllerFamily.value, SeparatedGradeOne.band]
-  · simp [source, hk, endpoint, show k ≠ 0 by omega]
+  · simp only [source, hk, ↓reduceIte, SlotControllerFamily.value, SeparatedGradeOne.band,
+      Nat.cast_one, ite_eq_left_iff, ofOrd_ne_bot, imp_false, Decidable.not_not]
+  · simp only [source, hk, ↓reduceIte, endpoint, Nat.cast_ofNat, ofOrd_ne_bot, show k ≠ 0 by omega]
 
 theorem value_lt_endpoint {i k : ℕ} (hk : k ≤ i) :
     SlotControllerFamily.value k < endpoint i := by
   by_cases h0 : k = 0
-  · simp [h0, SlotControllerFamily.value, endpoint]
+  · simp only [SlotControllerFamily.value, h0, ↓reduceIte, endpoint, Nat.cast_ofNat, bot_lt_ofOrd]
   · rw [SlotControllerFamily.value, ite_eq_right h0, SeparatedGradeOne.band, endpoint,
       ofOrd_lt_ofOrd]
     rcases lt_or_eq_of_le hk with hk | rfl
@@ -605,7 +606,8 @@ theorem source_mono (t : ℕ) : Monotone (source t) :=
   fun _ _ h => (source_le_iff _ _ _).mpr (min_le_min_right _ h)
 
 @[simp] theorem source_zero (t : ℕ) : source t 0 = ⊥ := by
-  simp [source, SlotControllerFamily.value]
+  simp only [source, SlotControllerFamily.value, zero_le, inf_of_le_left, mul_zero, zero_tsub,
+      ↓reduceIte, LongGuardRows.source_zero, ite_self]
 
 theorem source_bot_iff (t i : ℕ) : source t i = ⊥ ↔ min i t = 0 := by
   have h := source_le_iff t i 0
@@ -772,7 +774,7 @@ theorem image_lawful (a : Q) (f : ℕ → ExtOrd) (hf : Monotone f) (h0 : f 0 = 
   have het : e ≤ ceiling profile c := min_le_right _ _
   by_cases hz : e = 0
   · have hzero : (fun v : Point H X Q => f (min (index profile (parent c) v) e)) =
-        fun _ => ⊥ := by simp [hz, h0]
+        fun _ => ⊥ := by simp only [hz, zero_le, inf_of_le_right, h0]
     change TransformsTo _ _ (fun v => f (min (index profile (parent c) v) e))
     rw [hzero]
     exact TransformsTo.to_bot _
@@ -1280,7 +1282,8 @@ theorem complete [Nonempty Q] [Nonempty U] (hL : 0 < L) (hc : C.IsComplete) :
   let a := Classical.choice ‹Nonempty Q›
   let u := Classical.choice ‹Nonempty U›
   rcases hscope with rfl | rfl | rfl
-  · have hj' : j = 1 := by simpa using le_antisymm hcard hj
+  · have hj' : j = 1 := by simpa only [Nat.reduceAdd, Fin.isValue,
+      Finset.card_singleton] using le_antisymm hcard hj
     exact ⟨.request, by rw [hj']; rfl⟩
   · have hj' : j = 1 ∨ j = 2 := by
       have he : (scope false).card = 2 := by decide
@@ -1381,7 +1384,8 @@ theorem row_congr {c c' v v' : SupportLadderRows.Point H X Q}
 theorem column_zero (c v : SupportLadderRows.Point H X Q)
     (hv : SupportLadderRows.ceiling profile v = 0) :
     SupportLadderRows.row profile c v = ⊥ := by
-  simp [SupportLadderRows.row, SupportLadderRows.index, hv]
+  simp only [SupportLadderRows.row, SupportLadderRows.index, hv, zero_le, inf_of_le_right,
+      SupportLadderRows.source_zero]
 
 /-- Positive shadows copy their rung; zero shadows are filled with bottom. -/
 noncomputable def extend (hbound : ∀ a d, profile a d ≤ H)

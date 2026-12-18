@@ -50,14 +50,18 @@ instance stdSimplex_contractibleSpace (n : ℕ) :
             (p.1 : ℝ) * p.2.weights i +
               (1 - (p.1 : ℝ)) * (StdSimplex.single (R := ℝ) (0 : Fin (n + 1))).weights i := by
           intro p
-          simp [StdSimplex.weights_convexCombPair, unitInterval.coe_symm_eq, Finsupp.single_apply]
+          simp only [unitInterval.coe_symm_eq, StdSimplex.weights_convexCombPair,
+              StdSimplex.weights_single, Finsupp.smul_single, smul_eq_mul, mul_one,
+              Finsupp.single_sub, Finsupp.coe_add, Finsupp.coe_smul, Finsupp.coe_sub, Pi.add_apply,
+              Pi.smul_apply, Pi.sub_apply, Finsupp.single_apply, mul_ite, mul_zero, add_right_inj]
           split_ifs <;> ring
         simp only [Function.comp_def, hfun]
         have hwi : Continuous (fun s : StdSimplex ℝ (Fin (n + 1)) ↦ s.weights i) :=
           (continuous_apply i).comp
             (StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (n + 1))).continuous
         fun_prop
-      map_zero_left := fun x ↦ by simp
+      map_zero_left := fun x ↦ by simp only [Icc.coe_zero, unitInterval.symm_zero, Icc.coe_one,
+          convexCombPair_zero, ContinuousMap.comp_const, ContinuousMap.const_apply]
       map_one_left := fun x ↦ by simp }⟩
     right_inv := ⟨ContinuousMap.Homotopy.refl _⟩ }⟩⟩
 
@@ -130,8 +134,10 @@ def pathToSimplex {X : Type u} [TopologicalSpace X] {x y : X} (γ : Path x y) :
 def simplexToPath {X : Type u} [TopologicalSpace X] (s : C(StdSimplex ℝ (Fin 2), X)) :
     Path (s (.single 0)) (s (.single 1)) where
   toContinuousMap := s.comp StdSimplex.homeomorphI.symm.toContinuousMap
-  source' := by simp
-  target' := by simp
+  source' := by simp only [ContinuousMap.toFun_eq_coe, ContinuousMap.comp_apply,
+      Homeomorph.coe_toContinuousMap, StdSimplex.homeomorphI_symm_zero, Fin.isValue]
+  target' := by simp only [ContinuousMap.toFun_eq_coe, ContinuousMap.comp_apply,
+      Homeomorph.coe_toContinuousMap, StdSimplex.homeomorphI_symm_one, Fin.isValue]
 
 /-- Converting a `1`-simplex to a path and back recovers the original `1`-simplex. -/
 @[simp]
@@ -139,7 +145,8 @@ theorem pathToSimplex_simplexToPath {X : Type u} [TopologicalSpace X]
     (s : C(StdSimplex ℝ (Fin 2), X)) :
     pathToSimplex (simplexToPath s) = s := by
   ext t
-  simp [pathToSimplex, simplexToPath]
+  simp only [pathToSimplex, Fin.isValue, simplexToPath, ContinuousMap.comp_assoc,
+      Homeomorph.symm_comp_toContinuousMap, ContinuousMap.comp_id]
 
 /-- The singular `1`-chain associated to a path `γ : Path x y`. -/
 def pathChain {X : Type u} [TopologicalSpace X] {x y : X} (γ : Path x y) : ConcreteChain ℤ X 1 :=
@@ -162,12 +169,16 @@ theorem concreteBoundary_zero_single {X : Type u} [TopologicalSpace X]
     ext t
     have ht : t = .single 0 := Subsingleton.elim t (.single 0)
     subst ht
-    simp [stdFaceMap, constSimplex, StdSimplex.map_single]
+    simp only [Nat.reduceAdd, stdFaceMap, Fin.isValue, Fin.succAbove_zero,
+        ContinuousMap.comp_apply, ContinuousMap.coe_mk, StdSimplex.map_single,
+        Fin.succ_zero_eq_one, constSimplex, ContinuousMap.const_apply]
   have h1 : s.comp (stdFaceMap (1 : Fin 2)) = constSimplex 0 (s (.single 0)) := by
     ext t
     have ht : t = .single 0 := Subsingleton.elim t (.single 0)
     subst ht
-    simp [stdFaceMap, constSimplex, StdSimplex.map_single]
+    simp only [Nat.reduceAdd, stdFaceMap, Fin.isValue, ContinuousMap.comp_apply,
+        ContinuousMap.coe_mk, StdSimplex.map_single, ne_eq, one_ne_zero, not_false_eq_true,
+        Fin.succAbove_ne_zero_zero, constSimplex, ContinuousMap.const_apply]
   rw [h0, h1]
 
 /-- The boundary of `pathChain γ` is `constSimplex 0 y - constSimplex 0 x`. -/
@@ -176,8 +187,12 @@ theorem concreteBoundary_zero_pathChain {X : Type u} [TopologicalSpace X] {x y :
     concreteBoundary ℤ X 0 (pathChain γ) =
       Finsupp.single (constSimplex 0 y) 1 - Finsupp.single (constSimplex 0 x) 1 := by
   rw [pathChain, concreteBoundary_zero_single]
-  have h1 : pathToSimplex γ (.single 1) = y := by simp [pathToSimplex]
-  have h0 : pathToSimplex γ (.single 0) = x := by simp [pathToSimplex]
+  have h1 : pathToSimplex γ (.single 1) = y := by simp only [pathToSimplex, Fin.isValue,
+      ContinuousMap.comp_apply, Homeomorph.coe_toContinuousMap, StdSimplex.homeomorphI_single_one,
+      Path.coe_toContinuousMap, Path.target]
+  have h0 : pathToSimplex γ (.single 0) = x := by simp only [pathToSimplex, Fin.isValue,
+      ContinuousMap.comp_apply, Homeomorph.coe_toContinuousMap, StdSimplex.homeomorphI_single_zero,
+      Path.coe_toContinuousMap, Path.source]
   rw [h1, h0]
 
 /-- Every loop `γ : Path x x` gives a `1`-cycle `pathChain γ ∈ concreteZ1 X`. -/
@@ -192,7 +207,9 @@ theorem constSimplex_one_mem_range_d2 {X : Type u} [TopologicalSpace X] (x : X) 
   rw [concreteBoundary_single, Fin.sum_univ_three]
   have hc : ∀ i : Fin 3, (constSimplex 2 x).comp (stdFaceMap i) = constSimplex 1 x :=
     fun _ ↦ rfl
-  simp [hc]
+  simp only [Nat.reduceAdd, Int.reduceNeg, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod,
+      pow_zero, hc, one_smul, Nat.one_mod, pow_one, neg_smul, add_neg_cancel, Nat.mod_succ,
+      even_two, Even.neg_pow, one_pow, zero_add]
 
 private theorem weights_stdFaceMap_zero (t : StdSimplex ℝ (Fin 2)) :
     (stdFaceMap (0 : Fin 3) t).weights 0 = 0 ∧
@@ -431,7 +448,8 @@ def hurewiczConcreteHom {X : Type u} [TopologicalSpace X] (x₀ : X) :
     apply congrArg Multiplicative.ofAdd
     rw [show (0 : ConcreteH1 X) = Submodule.Quotient.mk 0 from rfl, concreteH1_mk_eq_iff]
     have hrefl : pathToSimplex (Path.refl x₀) = constSimplex 1 x₀ := by ext; rfl
-    simpa [pathChain, hrefl] using constSimplex_one_mem_range_d2 x₀
+    simpa only [Nat.reduceAdd, pathChain, hrefl, ZeroMemClass.coe_zero, sub_zero,
+        LinearMap.mem_range] using constSimplex_one_mem_range_d2 x₀
   map_mul' g₁ g₂ := by
     rcases g₁ with ⟨p₁⟩
     rcases g₂ with ⟨p₂⟩
@@ -444,7 +462,8 @@ def hurewiczConcreteHom {X : Type u} [TopologicalSpace X] (x₀ : X) :
           (Submodule.Quotient.mk ⟨pathChain γ₂, pathChain_mem_concreteZ1 _⟩ : ConcreteH1 X))
     apply congrArg Multiplicative.ofAdd
     rw [← Submodule.Quotient.mk_add, eq_comm, concreteH1_mk_eq_iff]
-    simpa [add_comm] using pathChain_add_sub_trans_mem_range_d2 γ₂ γ₁
+    simpa only [Nat.reduceAdd, AddMemClass.mk_add_mk, LinearMap.mem_range,
+        add_comm] using pathChain_add_sub_trans_mem_range_d2 γ₂ γ₁
 
 /-- The Hurewicz homomorphism `π₁(X, x₀) →* Multiplicative (SingularHomology ℤ X 1)`. -/
 def hurewiczHom {X : Type u} [TopologicalSpace X] (x₀ : X) :
@@ -479,7 +498,9 @@ theorem hurewicz_psi_vanishes_on_d2 {X : Type u} [TopologicalSpace X]
           Additive.ofMul (Group.Abelianization.of
             (FundamentalGroup.fromPath ⟦loopOfSimplex (τ.comp (stdFaceMap i))⟧)) := by
     intro i
-    simp [Ψ, Finsupp.lsum_single, mul_smul]
+    simp only [Nat.reduceAdd, Path.Homotopic.Quotient.mk''_eq_mk, Int.reduceNeg,
+        Finsupp.smul_single, Int.zsmul_eq_mul, Finsupp.lsum_single, LinearMap.coe_smulRight,
+        LinearMap.id_coe, id_eq, mul_smul, Ψ]
   simp only [hterm]
   rw [Fin.sum_univ_three]
   simp only [Fin.val_zero, Fin.val_one, Fin.val_two, pow_zero, pow_one, one_mul, neg_mul,
@@ -500,7 +521,7 @@ theorem hurewicz_psi_vanishes_on_d2 {X : Type u} [TopologicalSpace X]
     SimplyConnectedSpace.paths_homotopic _ _
   have htri : ((e₀₁.map τ.continuous).trans (e₁₂.map τ.continuous)).Homotopic
       (e₀₂.map τ.continuous) := by
-    simpa [Path.map_trans] using htri_std.map τ
+    simpa only [Nat.reduceAdd, Fin.isValue, Path.map_trans] using htri_std.map τ
   have h01_eq : simplexToPath (τ.comp (stdFaceMap (2 : Fin 3))) =
       (e₀₁.map τ.continuous).cast
         (by simp [stdFaceMap, StdSimplex.map_single, Fin.succAbove])
@@ -539,17 +560,29 @@ theorem hurewicz_psi_vanishes_on_d2 {X : Type u} [TopologicalSpace X]
     let p₀ := loopOfSimplex (τ.comp (stdFaceMap 0))
     let p₁ := loopOfSimplex (τ.comp (stdFaceMap 1))
     have hv0_2 : (τ.comp (stdFaceMap 2)) (.single 0) = τ (.single 0) := by
-      simp [stdFaceMap, StdSimplex.map_single, Fin.succAbove]
+      simp only [Nat.reduceAdd, stdFaceMap, Fin.isValue, ContinuousMap.comp_apply,
+          ContinuousMap.coe_mk, StdSimplex.map_single, Fin.succAbove, Fin.castSucc_zero,
+          Fin.reduceLT, ↓reduceIte]
     have hv1_2 : (τ.comp (stdFaceMap 2)) (.single 1) = τ (.single 1) := by
-      simp [stdFaceMap, StdSimplex.map_single, Fin.succAbove]
+      simp only [Nat.reduceAdd, stdFaceMap, Fin.isValue, ContinuousMap.comp_apply,
+          ContinuousMap.coe_mk, StdSimplex.map_single, Fin.succAbove, Fin.castSucc_one,
+          Fin.reduceLT, ↓reduceIte]
     have hv0_0 : (τ.comp (stdFaceMap 0)) (.single 0) = τ (.single 1) := by
-      simp [stdFaceMap, StdSimplex.map_single]
+      simp only [Nat.reduceAdd, stdFaceMap, Fin.isValue, Fin.succAbove_zero,
+          ContinuousMap.comp_apply, ContinuousMap.coe_mk, StdSimplex.map_single,
+          Fin.succ_zero_eq_one]
     have hv1_0 : (τ.comp (stdFaceMap 0)) (.single 1) = τ (.single 2) := by
-      simp [stdFaceMap, StdSimplex.map_single]
+      simp only [Nat.reduceAdd, stdFaceMap, Fin.isValue, Fin.succAbove_zero,
+          ContinuousMap.comp_apply, ContinuousMap.coe_mk, StdSimplex.map_single,
+          Fin.succ_one_eq_two]
     have hv0_1 : (τ.comp (stdFaceMap 1)) (.single 0) = τ (.single 0) := by
-      simp [stdFaceMap, StdSimplex.map_single, Fin.succAbove]
+      simp only [Nat.reduceAdd, stdFaceMap, Fin.isValue, ContinuousMap.comp_apply,
+          ContinuousMap.coe_mk, StdSimplex.map_single, Fin.succAbove, Fin.castSucc_zero,
+          zero_lt_one, ↓reduceIte]
     have hv1_1 : (τ.comp (stdFaceMap 1)) (.single 1) = τ (.single 2) := by
-      simp [stdFaceMap, StdSimplex.map_single, Fin.succAbove]
+      simp only [Nat.reduceAdd, stdFaceMap, Fin.isValue, ContinuousMap.comp_apply,
+          ContinuousMap.coe_mk, StdSimplex.map_single, Fin.succAbove, Fin.castSucc_one,
+          lt_self_iff_false, ↓reduceIte, Fin.succ_one_eq_two]
     have hp2 : p₂ = ((lam (τ (.single 0))).trans (e₀₁.map τ.continuous)).trans
         (lam (τ (.single 1))).symm := by
       ext t
@@ -603,7 +636,8 @@ theorem hurewicz_psi_vanishes_on_d2 {X : Type u} [TopologicalSpace X]
         ⟦loopOfSimplex (τ.comp (stdFaceMap 2))⟧)) =
       Additive.ofMul (Group.Abelianization.of (FundamentalGroup.fromPath
         ⟦loopOfSimplex (τ.comp (stdFaceMap 1))⟧)) := by
-    simpa using congrArg Additive.ofMul hloop_mul
+    simpa only [Nat.reduceAdd, Fin.isValue, Path.Homotopic.Quotient.mk''_eq_mk,
+        ofMul_mul] using congrArg Additive.ofMul hloop_mul
   calc r • Additive.ofMul (Group.Abelianization.of (FundamentalGroup.fromPath
           ⟦loopOfSimplex (τ.comp (stdFaceMap 0))⟧)) +
         (-r) • Additive.ofMul (Group.Abelianization.of (FundamentalGroup.fromPath
@@ -672,7 +706,8 @@ theorem hurewicz_loop_chain_homologous {X : Type u} [TopologicalSpace X]
     pathChain_sub_mem_range_d2_of_homotopic (Path.Homotopic.trans_symm (lam b))
   have h5 : pathChain (Path.refl x₀) ∈ LinearMap.range (concreteBoundary ℤ X 1) := by
     have hrefl : pathToSimplex (Path.refl x₀) = constSimplex 1 x₀ := by ext; rfl
-    simpa [pathChain, hrefl] using constSimplex_one_mem_range_d2 x₀
+    simpa only [Nat.reduceAdd, pathChain, hrefl,
+        LinearMap.mem_range] using constSimplex_one_mem_range_d2 x₀
   have hcomb := Submodule.add_mem _ (Submodule.add_mem _ h3 h4) h5
   have hsymm : pathChain (lam b) + pathChain (lam b).symm ∈
       LinearMap.range (concreteBoundary ℤ X 1) := by
@@ -680,7 +715,8 @@ theorem hurewicz_loop_chain_homologous {X : Type u} [TopologicalSpace X]
   have htot := Submodule.sub_mem _ (Submodule.add_mem _ hsymm
     (Submodule.neg_mem _ (Submodule.add_mem _ h1 h2))) (Submodule.zero_mem _)
   convert htot using 1
-  have hs_eq : pathChain (simplexToPath s) = Finsupp.single s 1 := by simp [pathChain]
+  have hs_eq : pathChain (simplexToPath s) = Finsupp.single s 1 := by simp only [pathChain,
+      Nat.reduceAdd, Fin.isValue, pathToSimplex_simplexToPath]
   rw [← hs_eq, hloop_def s]
   dsimp only [a, b]
   abel
@@ -694,7 +730,7 @@ def hurewiczH1 {X : Type u} [TopologicalSpace X] [PathConnectedSpace X] (x₀ : 
   classical
   let lam : ∀ x : X, Path x₀ x := fun x ↦
     if h : x = x₀ then h ▸ Path.refl x₀ else PathConnectedSpace.somePath x₀ x
-  have hlam₀ : lam x₀ = Path.refl x₀ := by simp [lam]
+  have hlam₀ : lam x₀ = Path.refl x₀ := by simp only [dite_eq_ite, ↓reduceIte, lam]
   let loopOfSimplex (s : C(StdSimplex ℝ (Fin 2), X)) : Path x₀ x₀ :=
     ((lam (s (.single 0))).trans (simplexToPath s)).trans (lam (s (.single 1))).symm
   let Ψ : ConcreteChain ℤ X 1 →ₗ[ℤ]
@@ -733,8 +769,12 @@ def hurewiczH1 {X : Type u} [TopologicalSpace X] [PathConnectedSpace X] (x₀ : 
     apply congrArg Group.Abelianization.of
     apply congrArg FundamentalGroup.fromPath
     apply Quotient.sound
-    have h0 : pathToSimplex γ (.single 0) = x₀ := by simp [pathToSimplex]
-    have h1 : pathToSimplex γ (.single 1) = x₀ := by simp [pathToSimplex]
+    have h0 : pathToSimplex γ (.single 0) = x₀ := by simp only [pathToSimplex, Fin.isValue,
+        ContinuousMap.comp_apply, Homeomorph.coe_toContinuousMap,
+        StdSimplex.homeomorphI_single_zero, Path.coe_toContinuousMap, Path.source]
+    have h1 : pathToSimplex γ (.single 1) = x₀ := by simp only [pathToSimplex, Fin.isValue,
+        ContinuousMap.comp_apply, Homeomorph.coe_toContinuousMap,
+        StdSimplex.homeomorphI_single_one, Path.coe_toContinuousMap, Path.target]
     have hloop : loopOfSimplex (pathToSimplex γ) =
         ((Path.refl x₀).trans γ).trans (Path.refl x₀).symm := by
       have hcast_lam : ∀ {a : X} (ha : a = x₀), lam a = (Path.refl x₀).cast rfl ha :=
@@ -747,7 +787,7 @@ def hurewiczH1 {X : Type u} [TopologicalSpace X] [PathConnectedSpace X] (x₀ : 
       have hstp : simplexToPath (pathToSimplex γ) = γ.cast h0 h1 := by
         ext u
         change γ (StdSimplex.homeomorphI (StdSimplex.homeomorphI.symm u)) = γ u
-        simp
+        simp only [Homeomorph.apply_symm_apply]
       rw [hcast_lam h0, hcast_symm h1, hstp]
       rfl
     rw [hloop]
@@ -757,11 +797,12 @@ def hurewiczH1 {X : Type u} [TopologicalSpace X] [PathConnectedSpace X] (x₀ : 
           (Path.Homotopic.Quotient.trans
             (⟦Path.refl x₀⟧ : Path.Homotopic.Quotient x₀ x₀) ⟦γ⟧)
           (⟦(Path.refl x₀).symm⟧ : Path.Homotopic.Quotient x₀ x₀) = ⟦γ⟧
-      simp [Path.Homotopic.Quotient.refl_trans, Path.Homotopic.Quotient.trans_refl]
+      simp only [Path.Homotopic.Quotient.mk''_eq_mk, Path.Homotopic.Quotient.mk_refl,
+          Path.Homotopic.Quotient.refl_trans, Path.refl_symm, Path.Homotopic.Quotient.trans_refl]
     exact Quotient.exact hq
   let Φ : Additive (Group.Abelianization (FundamentalGroup X x₀)) →ₗ[ℤ] ConcreteH1 X :=
     { toFun := fun a ↦ Multiplicative.toAdd (φ (Additive.toMul a))
-      map_add' := fun a b ↦ by simp
+      map_add' := fun a b ↦ by simp only [toMul_add, map_mul, toAdd_mul]
       map_smul' := fun r a ↦ by
         change Multiplicative.toAdd (φ (Additive.toMul (r • a))) =
           r • Multiplicative.toAdd (φ (Additive.toMul a))
@@ -790,7 +831,8 @@ def hurewiczH1 {X : Type u} [TopologicalSpace X] [PathConnectedSpace X] (x₀ : 
       rw [← Submodule.Quotient.mk_smul]
       congr 1
       ext
-      simp [L, Finsupp.lsum_single]
+      simp only [Nat.reduceAdd, Finsupp.lsum_single, LinearMap.coe_smulRight, LinearMap.id_coe,
+          id_eq, Finsupp.coe_smul, Pi.smul_apply, Int.zsmul_eq_mul, SetLike.mk_smul_mk, L]
     rw [hlhs]
     simp only [Ψ, Finsupp.lsum_single, LinearMap.smulRight_apply, LinearMap.id_apply, map_smul]
     congr 1
@@ -866,18 +908,21 @@ theorem pathConnected_abelianFundamentalGroup_trivialFirstHomology_simplyConnect
   have h2 : qlam.trans (qγ₁.trans qγ₂.symm) = qlam := by
     calc qlam.trans (qγ₁.trans qγ₂.symm)
         = ((qlam.trans (qγ₁.trans qγ₂.symm)).trans qlam.symm).trans qlam := by
-          simp [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans]
+          simp only [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
+              Path.Homotopic.Quotient.trans_refl]
       _ = qrefl₀.trans qlam := by rw [h1]
       _ = qlam := Path.Homotopic.Quotient.refl_trans qlam
   have h3 : qγ₁.trans qγ₂.symm = qreflₓ := by
     calc qγ₁.trans qγ₂.symm
         = qlam.symm.trans (qlam.trans (qγ₁.trans qγ₂.symm)) := by
-          simp [← Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans]
+          simp only [← Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
+              Path.Homotopic.Quotient.refl_trans]
       _ = qlam.symm.trans qlam := by rw [h2]
       _ = qreflₓ := Path.Homotopic.Quotient.symm_trans qlam
   calc qγ₁
       = (qγ₁.trans qγ₂.symm).trans qγ₂ := by
-        simp [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans]
+        simp only [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
+            Path.Homotopic.Quotient.trans_refl]
     _ = qreflₓ.trans qγ₂ := by rw [h3]
     _ = qγ₂ := Path.Homotopic.Quotient.refl_trans qγ₂
 

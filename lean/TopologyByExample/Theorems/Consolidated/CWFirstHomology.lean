@@ -125,7 +125,8 @@ theorem small_loops [h : CWComplexSpace X] [CompactSpace X] (x : X) :
     | _ S ih =>
       rcases S.eq_empty_or_nonempty with rfl | hn
       · rintro ⟨z, hz⟩
-        simp [cells] at hz
+        simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, mem_empty_iff_false,
+            cells] at hz
       obtain ⟨c, hm, _, hc', ⟨ca⟩⟩ := cw_peel_max_cell S hn hc
       have hs : cells (S.erase c) ⊆ cells S :=
         iUnion₂_subset fun _ he _ hz ↦ mem_biUnion (Finset.mem_of_mem_erase he) hz
@@ -664,11 +665,11 @@ private theorem continuous_blend {Y : Type*} [TopologicalSpace Y]
 
 private theorem blend_zero (u v : J) : blend 0 u v = u := by
   apply Subtype.ext
-  simp [blend]
+  simp only [blend, Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, Subtype.coe_eta]
 
 private theorem blend_one (u v : J) : blend 1 u v = v := by
   apply Subtype.ext
-  simp [blend]
+  simp only [blend, Icc.coe_one, sub_self, zero_mul, one_mul, zero_add, Subtype.coe_eta]
 
 private theorem blend_self (t : I) (u : J) : blend t u u = u := by
   apply Subtype.ext
@@ -682,12 +683,12 @@ private theorem blend_ne {a : ℝ} (ha : a = -1 ∨ a = 1) (t : I) {u v : J}
   rcases ha with rfl | rfl
   · have hv' := lt_of_le_of_ne v.property.1 (Ne.symm hv)
     by_cases ht : (t : ℝ) = 0
-    · simpa [ht] using hu
+    · simpa only [ht, sub_zero, one_mul, zero_mul, add_zero, ne_eq] using hu
     · have hp := mul_pos (lt_of_le_of_ne h.1 (Ne.symm ht)) (sub_pos.mpr hv')
       exact ne_of_gt (by nlinarith [mul_nonneg (sub_nonneg.mpr h.2) (sub_nonneg.mpr u.property.1)])
   · have hv' := lt_of_le_of_ne v.property.2 hv
     by_cases ht : (t : ℝ) = 0
-    · simpa [ht] using hu
+    · simpa only [ht, sub_zero, one_mul, zero_mul, add_zero, ne_eq] using hu
     · have hp := mul_pos (lt_of_le_of_ne h.1 (Ne.symm ht)) (sub_pos.mpr hv')
       exact ne_of_lt (by nlinarith [mul_nonneg (sub_nonneg.mpr h.2) (sub_nonneg.mpr u.property.2)])
 
@@ -821,9 +822,10 @@ of the wedges. -/
 def congrHomeomorph {X' Y' : Type u} [TopologicalSpace X'] [TopologicalSpace Y']
     {x : X} {y : Y} {x' : X'} {y' : Y'} (f : X ≃ₜ X') (g : Y ≃ₜ Y')
     (hf : f x = x') (hg : g y = y') : WedgeAt X Y x y ≃ₜ WedgeAt X' Y' x' y' := by
-  have h : (inl (x₀ := x') (y₀ := y') ∘ f) x = (inr ∘ g) y := by simp [hf, hg]
+  have h : (inl (x₀ := x') (y₀ := y') ∘ f) x = (inr ∘ g) y := by simp only [comp_apply, hf,
+      inl_base, hg, inr_base]
   have h' : (inl (x₀ := x) (y₀ := y) ∘ f.symm) x' = (inr ∘ g.symm) y' := by
-    simp [← hf, ← hg]
+    simp only [← hf, comp_apply, Homeomorph.symm_apply_apply, inl_base, ← hg, inr_base]
   refine
     { toFun := paste (inl ∘ f) (inr ∘ g)
       invFun := paste (inl ∘ f.symm) (inr ∘ g.symm)
@@ -837,14 +839,14 @@ def congrHomeomorph {X' Y' : Type u} [TopologicalSpace X'] [TopologicalSpace Y']
     have hz : z ∈ range (inl (x₀ := x) (y₀ := y)) ∪ range inr := by
       rw [range_inl_union_range_inr]; trivial
     rcases hz with ⟨a, rfl⟩ | ⟨b, rfl⟩
-    · simp
-    · simp [paste_inr _ _ h, paste_inr _ _ h']
+    · simp only [paste_inl, comp_apply, Homeomorph.symm_apply_apply]
+    · simp only [paste_inr _ _ h, comp_apply, paste_inr _ _ h', Homeomorph.symm_apply_apply]
   · intro z
     have hz : z ∈ range (inl (x₀ := x') (y₀ := y')) ∪ range inr := by
       rw [range_inl_union_range_inr]; trivial
     rcases hz with ⟨a, rfl⟩ | ⟨b, rfl⟩
-    · simp
-    · simp [paste_inr _ _ h, paste_inr _ _ h']
+    · simp only [paste_inl, comp_apply, Homeomorph.apply_symm_apply]
+    · simp only [paste_inr _ _ h', comp_apply, paste_inr _ _ h, Homeomorph.apply_symm_apply]
 
 private def liftCWMap {A B C : Type*} (e : PartialEquiv A B) (i : B → C) (r : C → B)
     (hr : LeftInverse r i) : PartialEquiv A C where
@@ -1180,7 +1182,7 @@ private theorem exists_height [T1Space X] [NormalSpace E] {p : E → X} (hp : Is
   intro y hy
   by_cases ha : y = a
   · have hya : h y = 0 := h₀ ha
-    simp [hya]
+    simp only [hya, QuotientAddGroup.mk_zero]
   · have hyb : h y = 1 := h₁ (show y ∈ F \ {a} from ⟨hy, ha⟩)
     rw [hyb, AddCircle.coe_period]
 
@@ -1257,7 +1259,7 @@ theorem projectivePlane_not_finiteFundamentalGroup (x : RealProjectivePlane) :
     have hz : a.val = 0 := by
       ext i
       exact neg_eq_self.mp (congrArg (fun v : EuclideanSpace ℝ (Fin 3) ↦ v i) h.symm)
-    simpa [hz] using mem_sphere_zero_iff_norm.mp a.property
+    simpa only [hz, norm_zero, zero_ne_one] using mem_sphere_zero_iff_norm.mp a.property
   have heq := (RealProjectivePlane.ofSphere_eq_iff a b).mpr (Or.inr (neg_neg a.val).symm)
   have hi := infinite_selfWedge isCoveringMap_ofSphere hne heq
     (PathConnectedSpace.somePath a b)
@@ -1306,7 +1308,7 @@ theorem branch_difference {p : X → ℝ} {f g : X → ℤ} {x : X}
     rw [Int.isClosedEmbedding_coe_real.isEmbedding.continuousAt_iff]
     convert hg.sub hf using 1
     ext y
-    simp
+    simp only [Function.comp_apply, Int.cast_sub, Pi.sub_apply, sub_sub_sub_cancel_left]
   exact h ((isOpen_discrete {f x - g x}).mem_nhds (mem_singleton _))
 
 private theorem difference_eq {p : X → ℝ} {U V : Set X} {f g : X → ℤ}
@@ -1317,7 +1319,7 @@ private theorem difference_eq {p : X → ℝ} {U V : Set X} {f g : X → ℤ}
     rw [IsLocallyConstant.iff_eventually_eq]
     exact fun t ↦ γ.continuous.continuousAt.eventually
       (branch_difference (hf _ (hγ t).1) (hg _ (hγ t).2))
-  simpa using hc.apply_eq_of_preconnectedSpace 0 1
+  simpa only [Path.source, Path.target] using hc.apply_eq_of_preconnectedSpace 0 1
 
 variable [LocallyPathConnectedSpace X] (hX : PathOverlap X)
 
@@ -1351,7 +1353,7 @@ private theorem extend_component {U V : Set X} (hU : IsOpen U) (hV : IsOpen V)
   rcases hy with ha | hv
   · apply (hf y (pathComponentIn_subset ha)).congr
     filter_upwards [ho.mem_nhds ha] with z hz
-    simp [k, hz]
+    simp only [hz, ↓reduceIte, k]
   · apply ((hg y hv).sub (continuousAt_const (y := (n (pathComponentIn V y) : ℝ)))).congr
     filter_upwards [(hV.pathComponentIn y).mem_nhds (mem_pathComponentIn_self hv)] with z hz
     have he := pathComponentIn_congr hz
@@ -1362,7 +1364,7 @@ private theorem extend_component {U V : Set X} (hU : IsOpen U) (hV : IsOpen V)
         have := hn _ z ⟨ha, pathComponentIn_subset hz⟩ he
         omega
       · rw [he]
-    dsimp
+    dsimp only [Pi.sub_apply]
     rw [hk, Int.cast_add, sub_sub]
 
 variable [CompactSpace X]
@@ -1410,7 +1412,7 @@ theorem global_branch (p : X → ℝ)
     apply ((continuousAt_fract hn).comp
       (f := fun y ↦ p y - (f y : ℝ) + a) (hf.add continuousAt_const)).congr
     filter_upwards with y
-    simp [sub_add_eq_add_sub, Int.fract_sub_intCast]
+    simp only [sub_add_eq_add_sub, Function.comp_apply, Int.fract_sub_intCast]
   have ho : ∀ a, IsOpen (U a) := fun a ↦ isOpen_iff_mem_nhds.mpr fun x hx ↦
     (hc a x hx) (isOpen_ne.mem_nhds hx)
   have hb : ∀ a, Branch p (U a) (fun y ↦ ⌊p y + a⌋) := by
@@ -1859,8 +1861,10 @@ private def chartContraction {T E : Type*} [TopologicalSpace T] [NormedAddCommGr
       (((continuous_subtypeVal.comp continuous_fst).smul (e.continuous.comp continuous_snd)).add
         ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
           continuous_const))⟩
-  start z := by simp
-  finish z := by simp
+  start z := by simp only [ContinuousMap.coe_mk, Icc.coe_zero, zero_smul, sub_zero, one_smul,
+      zero_add, Homeomorph.symm_apply_apply]
+  finish z := by simp only [ContinuousMap.coe_mk, Icc.coe_one, one_smul, sub_self, zero_smul,
+      add_zero, Homeomorph.symm_apply_apply]
   fixed t := by
     change e.symm ((t : ℝ) • e p + (1 - (t : ℝ)) • e p) = p
     rw [← add_smul, add_sub_cancel, one_smul, e.symm_apply_apply]
@@ -1982,7 +1986,8 @@ theorem rationallyAcyclicSpace_of_charts [T1Space X] [T1Space Y]
   let cA := chartContraction (⟨x, hx⟩ : A) eA
   let cB := chartContraction (⟨y, hy⟩ : B) eB
   have hI : U ∩ V = wedgeRegion x y A B := by
-    simp [U, V, wedgeRegion, inter_comm]
+    simp only [wedgeRegion, preimage_univ, subset_univ, inf_of_le_right, inf_of_le_left,
+        inter_comm, U, V]
   have : ContractibleSpace (U ∩ V : Set (WedgeAt X Y x y)) :=
     hI ▸ regionContractible hx hy cA cB
   have : PathConnectedSpace X := hX.pathConnected
@@ -2091,10 +2096,10 @@ private theorem local_primitive [LocallyPathConnectedSpace X] (x : X)
   intro y z γ hγ
   have hy : JoinedIn U x y := by
     change y ∈ pathComponentIn U x
-    simpa using hγ 0
+    simpa only [Path.source] using hγ 0
   have hz : JoinedIn U x z := by
     change z ∈ pathComponentIn U x
-    simpa using hγ 1
+    simpa only [Path.target] using hγ 1
   have ht : ∀ t, ((hy.somePath.trans γ).trans hz.somePath.symm) t ∈ U := by
     rw [← range_subset_iff, Path.trans_range, Path.trans_range, Path.symm_range]
     exact union_subset (union_subset (range_subset_iff.mpr hy.somePath_mem)
@@ -2143,10 +2148,10 @@ private theorem average [LocallyPathConnectedSpace X] [T2Space X] [CompactSpace 
       (continuousAt_const (y := ((f i y - f x y : ℤ) : ℝ)))).congr
     filter_upwards [c.locally_constant_difference (ho i) (ho x) (hf i) (hf x) ⟨hw i hi, hy⟩]
       with z hz
-    simp [← hz]
+    simp only [← hz, Int.cast_sub, Pi.mul_apply]
   · apply (continuousAt_const (y := (0 : ℝ))).congr
     filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hi] with z hz
-    simp [hz]
+    simp only [hz, Pi.zero_apply, zero_mul]
 
 private theorem val_cast {a b a' b' : X} (γ : Path a b) (ha : a' = a) (hb : b' = b) :
     c.val (.mk (γ.cast ha hb)) = c.val (.mk γ) := by
@@ -2178,10 +2183,10 @@ theorem exact_of_small_loops [LocallyPathConnectedSpace X] [T2Space X] [CompactS
       exact image_subset_iff.mpr hs
     have ht' := c.trans (.mk (γ.subpath 0 t)) (.mk (γ.subpath t s))
     rw [mk_subpath_trans_mk_subpath, hf x _ hseg] at ht'
-    dsimp [g, x] at *
+    dsimp only [x, g] at *
     omega
   have he := hg.apply_eq_of_preconnectedSpace 1 0
-  dsimp [g] at he
+  dsimp only [g] at he
   rw [Path.subpath_zero_one, c.val_cast, Path.subpath_self, Quotient.mk_refl, c.refl,
     γ.source, γ.target] at he
   omega
@@ -2261,7 +2266,7 @@ theorem character_trivial [h : CWComplexSpace X] [CompactSpace X] [PreconnectedS
   let p : ∀ y : X, Path.Homotopic.Quotient x y :=
     fun y ↦ if he : y = x then he ▸ Path.Homotopic.Quotient.refl x
       else .mk (PathConnectedSpace.somePath x y)
-  have hp : p x = .refl x := by simp [p]
+  have hp : p x = .refl x := by simp only [dite_eq_ite, ↓reduceIte, p]
   let c : Period X := {
     val := fun q ↦ (f (closePath x p q)).toAdd
     trans := by

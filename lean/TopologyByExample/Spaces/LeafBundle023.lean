@@ -485,7 +485,7 @@ private theorem semiHausdorff_zero {x y : IntervalAbsorbingTails} (hxy' : ofX x 
     have hnle : n ≤ N := by
       by_contra hgt
       have := mVal_le_two_thirds_pVal_of_gt (not_le.1 hgt)
-      dsimp [η] at hmn
+      dsimp only [η] at hmn
       linarith [pVal_pos N]
     have hpn : η < pVal n := lt_of_lt_of_le hη_lt_pN (pVal_strictAnti.antitone hnle)
     refine ⟨1, one_pos, fun t ht1 _ hmem ↦ ?_⟩
@@ -513,7 +513,7 @@ private theorem semiHausdorff_zero {x y : IntervalAbsorbingTails} (hxy' : ofX x 
       have hmem : |s.val| ≤ η := interior_subset (hball hs)
       have hspos : 0 < s.val := by dsimp [s]; linarith
       rw [abs_of_pos hspos] at hmem
-      dsimp [s] at hmem
+      dsimp only [s] at hmem
       linarith
     · let s : Base := ⟨-η - step, by linarith, by linarith⟩
       have hs : s ∈ Metric.ball t ε := by
@@ -524,7 +524,7 @@ private theorem semiHausdorff_zero {x y : IntervalAbsorbingTails} (hxy' : ofX x 
       have hmem : |s.val| ≤ η := interior_subset (hball hs)
       have hsneg : s.val < 0 := by dsimp [s]; linarith
       rw [abs_of_neg hsneg] at hmem
-      dsimp [s] at hmem
+      dsimp only [s] at hmem
       linarith
   refine ⟨U, isRegularOpen_of_closed_sandwich hUopen hFclosed
     (fun z (hz : |(ofX z).val| < η) ↦ le_of_lt hz) hint, ?_, ?_⟩
@@ -546,18 +546,18 @@ private theorem semiHausdorff_mPt {x y : IntervalAbsorbingTails} (hxy' : ofX x �
   let δ : ℝ := if pVal n < (ofX y).val then min (pVal n / 4) (((ofX y).val - pVal n) / 2)
     else pVal n / 4
   have hδ : 0 < δ := by
-    dsimp [δ]
+    dsimp only [δ]
     split_ifs with h
     · exact lt_min (by linarith [pVal_pos n]) (half_pos (sub_pos.2 h))
     · linarith [pVal_pos n]
   have hδ_p : δ ≤ pVal n / 4 := by
-    dsimp [δ]
+    dsimp only [δ]
     split_ifs
     · exact min_le_left _ _
     · exact le_rfl
   have hδ_y : ¬ (pVal n < (ofX y).val ∧ (ofX y).val < pVal n + δ) := by
     rintro ⟨h1, h2⟩
-    dsimp [δ] at h2
+    dsimp only [δ] at h2
     rw [ite_eq_left_iff.2 fun h ↦ (h h1).elim] at h2
     have := min_le_right (pVal n / 4) (((ofX y).val - pVal n) / 2)
     linarith
@@ -648,7 +648,7 @@ private theorem semiHausdorff_mPt {x y : IntervalAbsorbingTails} (hxy' : ofX x �
             exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hr))
           rcases hsF with hs1 | ⟨_, hs2⟩
           · have := (abs_le.1 hs1).1; dsimp [s] at this; linarith
-          · dsimp [s] at hs2
+          · dsimp only [s] at hs2
             have := min_le_right (r / 2) (((mVal n - ε) - (pVal n + δ)) / 2)
             linarith
     · right
@@ -680,7 +680,7 @@ private theorem semiHausdorff_mPt {x y : IntervalAbsorbingTails} (hxy' : ofX x �
             dsimp [s]; rw [heq, add_sub_cancel_left, abs_of_pos hstep]
             exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hr))
           rcases hsF with hs1 | ⟨_, hs2⟩
-          · have := (abs_le.1 hs1).1; dsimp [s] at this
+          · have := (abs_le.1 hs1).1; dsimp only [s] at this
             have := min_le_right (r / 2) (((mVal n - ε) - (pVal n + δ)) / 2)
             linarith
           · dsimp [s] at hs2; linarith
@@ -699,12 +699,12 @@ private theorem semiHausdorff_other {x y : IntervalAbsorbingTails} (hxy' : ofX x
   let rRight : ℝ := if (ofX x).val < 1 then (1 - (ofX x).val) / 2 else 1
   let rLeft : ℝ := if -1 < (ofX x).val then ((ofX x).val + 1) / 2 else 1
   have hrRight : 0 < rRight := by
-    dsimp [rRight]
+    dsimp only [rRight]
     split_ifs with h
     · linarith
     · exact one_pos
   have hrLeft : 0 < rLeft := by
-    dsimp [rLeft]
+    dsimp only [rLeft]
     split_ifs with h
     · linarith
     · exact one_pos
@@ -805,7 +805,7 @@ private theorem semiHausdorff_other {x y : IntervalAbsorbingTails} (hxy' : ofX x
             dsimp [s]; rw [add_sub_cancel_left, abs_of_pos hstep]
             exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hρ'))
           have := (abs_le.1 hsK).2
-          dsimp [s] at this
+          dsimp only [s] at this
           linarith
         · have hxgt : -1 < (ofX x).val := by linarith [t.property.1]
           have hrL : r ≤ ((ofX x).val + 1) / 2 := by
@@ -821,7 +821,7 @@ private theorem semiHausdorff_other {x y : IntervalAbsorbingTails} (hxy' : ofX x
             dsimp [s]; rw [show t.val - step - t.val = -step by ring, abs_neg, abs_of_pos hstep]
             exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hρ'))
           have := (abs_le.1 hsK).1
-          dsimp [s] at this
+          dsimp only [s] at this
           linarith
     · exfalso
       have hpos : 0 < |mVal n - (ofX x).val| - r := sub_pos.2 (hrm n)
@@ -832,7 +832,7 @@ private theorem semiHausdorff_other {x y : IntervalAbsorbingTails} (hxy' : ofX x
       let s : Base := ⟨mVal n + step, by unfold mVal; linarith [pVal_pos n], by linarith⟩
       have hsF : s ∈ toX ⁻¹' F := interior_subset (hball (by
         rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-        dsimp [s, mPt]
+        dsimp only [mPt, s]
         rw [add_sub_cancel_left, abs_of_pos hstep]
         exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hρ)))
       rcases hsF with hsK | ⟨k, hsk, hk⟩
@@ -848,7 +848,7 @@ private theorem semiHausdorff_other {x y : IntervalAbsorbingTails} (hxy' : ofX x
       · have hkn : k = n := hrp k n hk hn_p
         subst hkn
         have := congrArg Subtype.val hsk
-        dsimp [s, mPt] at this
+        dsimp only [mPt, s] at this
         linarith
   refine ⟨U, isRegularOpen_of_closed_sandwich hUopen hFclosed
     (fun z (hz : |(ofX z).val - (ofX x).val| < r) ↦ Or.inl (le_of_lt hz)) hint, ?_, ?_⟩
@@ -893,7 +893,7 @@ theorem not_t2Space : ¬ T2Space IntervalAbsorbingTails := by
     dsimp [s, pPt]; rw [add_sub_cancel_left, abs_of_pos hstep]
     exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hε))
   have hsV : toX s ∈ V := htail s (by dsimp [s]; linarith) (by
-    dsimp [s]
+    dsimp only [s]
     have h1 : step ≤ δ / 2 := (min_le_right _ _).trans (min_le_left _ _)
     linarith)
   exact Set.disjoint_left.1 hdisj hsU hsV
@@ -928,7 +928,7 @@ private theorem exists_straight_path_in {V : Set IntervalAbsorbingTails}
       Subtype.ext (ofX_injective (Subtype.ext (by simp [γ])))⟩, ?_⟩
   intro t₁ t₂ h
   have hval := congrArg (fun z : V ↦ (ofX z.val).val) h
-  dsimp [γ] at hval
+  dsimp only [Path.coe_mk', ContinuousMap.coe_mk, γ] at hval
   have hsub : ((t₁ : ℝ) - (t₂ : ℝ)) * ((ofX y.val).val - (ofX x.val).val) = 0 := by linarith
   rcases mul_eq_zero.1 hsub with h1 | h2
   · exact Subtype.ext (by linarith)
@@ -972,7 +972,7 @@ private theorem exists_tail_to_m_path {n : ℕ} {ε δ : ℝ} (hε : 0 < ε) (h�
     else mPt n
   have hf_mem : ∀ t : unitInterval, toX (f t) ∈ V := by
     intro t
-    dsimp [f]
+    dsimp only [unitInterval.coe_lt_one, f]
     split_ifs with ht
     · right
       constructor
@@ -1250,7 +1250,7 @@ private theorem locallyArc_mPt {x : IntervalAbsorbingTails} {U : Set IntervalAbs
             have h0 : p₂V 0 = mV := p₂V.source
             have heq := hp₂_inj (Subtype.ext (congrArg (fun z : V ↦ z.val) (h0.trans h)))
             have hval := congrArg Subtype.val heq
-            dsimp at hval
+            dsimp only [Icc.coe_zero] at hval
             linarith
         · rcases lt_or_eq_of_le h2 with h2lt | h2eq
           · exact (hdisj_pieces _ _ (by linarith) h.symm).elim
@@ -1263,7 +1263,7 @@ private theorem locallyArc_mPt {x : IntervalAbsorbingTails} {U : Set IntervalAbs
             have h0 : p₂V 0 = mV := p₂V.source
             have heq := hp₂_inj (Subtype.ext (congrArg (fun z : V ↦ z.val) (h0.trans h.symm)))
             have hval := congrArg Subtype.val heq
-            dsimp at hval
+            dsimp only [Icc.coe_zero] at hval
             linarith
         · have heq := hp₂_inj (Subtype.ext (congrArg (fun z : V ↦ z.val) h))
           have hval := congrArg Subtype.val heq
@@ -1463,7 +1463,7 @@ theorem no_embedded_arc_between (n : ℕ) (γ : Path (toX (aPt n)) (toX (bPt n))
       have hpos : 0 < min (ε / 2) ((t₀ : ℝ) / 2) := lt_min (half_pos hε) (half_pos ht₀_pos_r)
       refine ⟨s, by change (s : ℝ) < (t₀ : ℝ); dsimp [s]; linarith, ?_⟩
       rw [Subtype.dist_eq, Real.dist_eq]
-      dsimp [s]
+      dsimp only [s]
       rw [show (t₀ : ℝ) - ((t₀ : ℝ) - min (ε / 2) ((t₀ : ℝ) / 2)) = min (ε / 2) ((t₀ : ℝ) / 2)
         by ring, abs_of_pos hpos]
       exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hε)

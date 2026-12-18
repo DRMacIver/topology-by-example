@@ -93,7 +93,7 @@ instance : Nonempty (OnePointLindelof κ) := ⟨infty⟩
 
 instance : TopologicalSpace (OnePointLindelof κ) where
   IsOpen U := infty ∈ U → Uᶜ.Countable
-  isOpen_univ _ := by simp
+  isOpen_univ _ := by simp only [compl_univ, countable_empty]
   isOpen_inter U₁ U₂ h₁ h₂ hm := by
     rw [compl_inter]
     exact (h₁ hm.1).union (h₂ hm.2)
@@ -345,7 +345,7 @@ theorem measureTwoToC_not_card_le_two_to_c :
     fun f i ↦ if f i then MeasureAlgebraTwoToC.coordClopen i
       else (MeasureAlgebraTwoToC.coordClopen i)ᶜ
   have hcl_closed : ∀ f i, IsClosed (cl f i) := fun f i ↦ by
-    dsimp [cl]
+    dsimp only [cl]
     split_ifs
     · exact (MeasureAlgebraTwoToC.isClopen_clopen _).isClosed
     · exact (MeasureAlgebraTwoToC.isClopen_clopen _).isOpen.isClosed_compl
@@ -379,7 +379,8 @@ theorem measureTwoToC_not_card_le_two_to_c :
         cases f i <;> simp [MeasureAlgebraTwoToC.coin]
       have hμE_ne : MeasureAlgebraTwoToC.μ E ≠ 0 := by
         rw [hμE]
-        exact Finset.prod_ne_zero_iff.mpr fun _ _ ↦ by simp
+        exact Finset.prod_ne_zero_iff.mpr fun _ _ ↦ by simp only [one_div, ne_eq,
+            ENNReal.inv_eq_zero, ENNReal.ofNat_ne_top, not_false_eq_true]
       have ha_ne : MeasureAlgebraTwoToC.MeasureAlg.mk E hE_meas ≠
           MeasureAlgebraTwoToC.MeasureAlg.bot := by
         intro hbot
@@ -403,13 +404,15 @@ theorem measureTwoToC_not_card_le_two_to_c :
               (MeasureAlgebraTwoToC.measurableSet_cyl i).compl := rfl
         rw [hce, MeasureAlgebraTwoToC.MeasureAlg.le_iff_measure_diff_eq_zero E
           (MeasureAlgebraTwoToC.cyl i)ᶜ hE_meas (MeasureAlgebraTwoToC.measurableSet_cyl i).compl]
-        have hsub' : E ⊆ (MeasureAlgebraTwoToC.cyl i)ᶜ := by simpa [side, hfi] using hsub
+        have hsub' : E ⊆ (MeasureAlgebraTwoToC.cyl i)ᶜ := by simpa only [hfi, Bool.false_eq_true,
+            ↓reduceIte, side] using hsub
         rw [sdiff_eq_empty.mpr hsub', measure_empty]
       · simp only [cl, hfi, ↓reduceIte, MeasureAlgebraTwoToC.coordClopen]
         apply MeasureAlgebraTwoToC.clopen_mono _ hφ
         rw [MeasureAlgebraTwoToC.MeasureAlg.le_iff_measure_diff_eq_zero E
           (MeasureAlgebraTwoToC.cyl i) hE_meas (MeasureAlgebraTwoToC.measurableSet_cyl i)]
-        have hsub' : E ⊆ MeasureAlgebraTwoToC.cyl i := by simpa [side, hfi] using hsub
+        have hsub' : E ⊆ MeasureAlgebraTwoToC.cyl i := by simpa only [hfi, ↓reduceIte,
+            side] using hsub
         rw [sdiff_eq_empty.mpr hsub', measure_empty]
     by_contra hempty
     rw [not_nonempty_iff_eq_empty] at hempty
@@ -819,7 +822,8 @@ theorem secondCategory_of_isolated [Nonempty B] [BaireSpace B] {x₀ : X}
       refine ⟨IsEmbedding.of_comp (continuous_const.prodMk continuous_id) continuous_snd
         IsEmbedding.id, ?_⟩
       have hr : range (fun b : B ↦ (x₀, b)) = ({x₀} : Set X) ×ˢ (univ : Set B) := by
-        ext ⟨x, b⟩; simp [eq_comm]
+        ext ⟨x, b⟩; simp only [mem_range, Prod.mk.injEq, eq_comm, exists_and_left, ↓existsAndEq,
+            and_true, mem_prod, mem_singleton_iff, mem_univ]
       rw [hr]
       exact hx₀.prod isOpen_univ
     exact (NormDispersion.isOpenEmbedding_embed (X × B) (sndNorm ν)).comp he1
@@ -849,7 +853,7 @@ theorem not_locallyConnected_prod [Nonempty X] [Nonempty B]
     ¬ LocallyConnectedSpace (ProdDispersion X B ν) := by
   refine NormDispersion.not_locallyConnectedSpace (X × B) (sndNorm ν) fun ⟨x, b⟩ ho ↦ hB b ?_
   have heq : ({b} : Set B) = (fun b' : B ↦ (x, b')) ⁻¹' ({(x, b)} : Set (X × B)) := by
-    ext b'; simp
+    ext b'; simp only [mem_singleton_iff, mem_preimage, Prod.mk.injEq, true_and]
   rw [heq]
   exact ho.preimage (continuous_const.prodMk continuous_id)
 
@@ -1044,14 +1048,16 @@ private theorem erdos_exists_norm_zero : ∃ x : Erdos, erdosNorm x = 0 := by
           lp.coeFn_sum, Finset.sum_apply]
         refine Finset.sum_eq_zero fun i hi ↦ ?_
         have hlt : i < N := Finset.mem_range.mp hi
-        simp [lp.single_apply, show k ≠ i by omega]
+        simp only [ErdosSpace.coordinate_cast, lp.single_apply, ne_eq, show k ≠ i by omega,
+            not_false_eq_true, Pi.single_eq_of_ne]
       obtain ⟨M, hM⟩ := exists_pow_lt_of_lt_one (show (0 : ℝ) < ε / 4 by linarith)
         (by norm_num : (1 / 2 : ℝ) < 1)
       let g : (ℕ → Bool) → CompleteErdosSpace → ErdosSpace := fun a _ ↦
         ⟨ErdosSpace.inclusion p + evenTail N M a, fun k ↦ by
           change ∃ q : ℚ, ErdosSpace.inclusion p k + evenTailFun N M a k = (q : ℝ)
           by_cases hk : k < N
-          · have he : evenTailFun N M a k = 0 := by simp [evenTailFun, not_le.mpr hk]
+          · have he : evenTailFun N M a k = 0 := by simp only [evenTailFun, not_le.mpr hk,
+              false_and, ↓reduceIte]
             rw [he, add_zero]; exact p.property k
           · rw [hp_supp k (not_lt.mp hk), zero_add]
             simp only [evenTailFun]
@@ -1071,7 +1077,9 @@ private theorem erdos_exists_norm_zero : ∃ x : Erdos, erdosNorm x = 0 := by
         cases h₁ : a₁ j <;> cases h₂ : a₂ j
         · exact hj (h₁.trans h₂.symm)
         · simp [h₁, h₂] at hk; linarith [show (0 : ℝ) < (2 : ℝ) ^ (j + M) by positivity]
-        · simp [h₁, h₂] at hk
+        · simp only [h₁, ↓reduceIte, one_div, inv_pow, h₂, Bool.false_eq_true, inv_eq_zero,
+            pow_eq_zero_iff', OfNat.ofNat_ne_zero, ne_eq, Nat.add_eq_zero_iff, not_and,
+            false_and] at hk
         · exact hj (h₁.trans h₂.symm)
       apply ha 0
       apply hball
@@ -2116,7 +2124,8 @@ theorem secondCategory : ¬ IsMeagre (Set.univ : Set DoubleBaire) := by
       (x₀ := bp) (y₀ := bp) isClosed_singleton).isEmbedding.comp hsub
     refine ⟨he, ?_⟩
     have hr : range f = WedgeAt.inl '' ({bp}ᶜ : Set DispersionBaire) := by
-      ext q; simp [f]
+      ext q; simp only [mem_range, Function.comp_apply, Subtype.exists, mem_compl_iff,
+          mem_singleton_iff, exists_prop, mem_image, f]
     rw [hr]
     exact WedgeAt.isOpen_image_inl_of_notMem isOpen_compl_singleton (fun h ↦ h rfl)
   have hm_sub : IsMeagre (Set.univ : Set ({bp}ᶜ : Set DispersionBaire)) := by

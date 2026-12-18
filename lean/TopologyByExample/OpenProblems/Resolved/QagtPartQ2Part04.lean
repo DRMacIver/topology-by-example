@@ -1341,7 +1341,8 @@ private theorem nearlyOn : IsNearlyMetacompactOn X D := by
   · apply sUnion_eq_univ_iff.mpr
     intro x
     by_cases hx : x.val ∈ A
-    · have he : p x.val.2 = x := by cases x with | mk x => cases x; simp_all [p, A]
+    · have he : p x.val.2 = x := by cases x with | mk x => cases x; simp_all only [A,
+        mem_ofPred_eq, not_and, Subtype.exists, exists_and_right, p]
       exact ⟨V x.val.2, .inr (mem_range_self _), he ▸ hc (p x.val.2), by simp [hx.1]⟩
     · obtain ⟨u, hu, hxU⟩ := hs x hx
       exact ⟨u.val, .inl ⟨u, hu, rfl⟩, hxU⟩

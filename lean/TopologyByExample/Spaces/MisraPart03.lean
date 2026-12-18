@@ -213,18 +213,20 @@ theorem exists_open_disjoint_tailPatch {X : Type*} [TopologicalSpace X]
   let z := MisraE0.cell false α β
   have hz : IsClopen ({z} : Set MisraE0) :=
     ⟨isClosed_singleton, MisraE0.isOpen_singleton_cell false α β⟩
-  have hn : ∀ s, MisraE0.apex s ∉ ({z} : Set MisraE0) := by simp [z]
+  have hn : ∀ s, MisraE0.apex s ∉ ({z} : Set MisraE0) := by simp only [mem_singleton_iff,
+      reduceCtorEq, not_false_eq_true, implies_true, z]
   let P := singlePatch (allPairs (X := X)) (x, x) {z} hn
   refine ⟨P.set, (isClopen_singlePatch allPairs (x, x) hz hn).isOpen,
     ⟨copy allPairs (x, x) z, hβ, ?_⟩, ?_⟩
-  · simp [P, singlePatch]
+  · simp only [singlePatch, Patch.mem_set_copy, ↓reduceIte, mem_singleton_iff, P]
   · apply Patch.disjoint
     · exact disjoint_bot_left
     · intro i
       by_cases hi : i = (x, x)
       · subst i
-        simp [P, singlePatch, tailPatch, allPairs, hx]
-      · simp [P, singlePatch, hi]
+        simp only [singlePatch, ↓reduceIte, tailPatch, allPairs, ite_self, hx, iUnion_of_empty,
+            iUnion_empty, disjoint_singleton_left, mem_empty_iff_false, not_false_eq_true, P]
+      · simp only [singlePatch, hi, ↓reduceIte, empty_disjoint, P]
 
 /-- Tail control after a fixed stage preserves disjointness from a later open extension. -/
 theorem disjoint_limitSet_of_tail_bound (n : ℕ) {V : Set Limit}
@@ -374,7 +376,8 @@ theorem restrictedSet_subset (O : Set Limit) (n : ℕ) : restrictedSet O n ⊆ O
 /-- A clipped extension retains the complete prescribed trace at its starting stage. -/
 theorem preimage_restrictedSet_self (O : Set Limit) (n : ℕ) :
     toLimit n ⁻¹' restrictedSet O n = toLimit n ⁻¹' O := by
-  simp [restrictedThread]
+  simp only [preimage_restrictedSet, restrictedThread, Std.le_refl, ↓reduceDIte,
+      restrictedForward_self]
 
 /-- Clipping an open subset produces an open limit extension. -/
 theorem isOpen_restrictedSet {O : Set Limit} (hO : IsOpen O) (n : ℕ) :
@@ -512,7 +515,7 @@ theorem no_connected_open_neighbourhood (x : Stage 0) {C : Set Limit}
     exact fun z hz hz' ↦ hz'.2 hz.2)
   have hcover : A ∪ B = limitSet 0 (univ : Set (Stage 0)) := by
     rw [← limitSet_union]
-    have he : (U ∩ W) ∪ (U ∩ Wᶜ) = U := by ext z; simp
+    have he : (U ∩ W) ∪ (U ∩ Wᶜ) = U := by ext z; simp only [sup_inf_inf_compl]
     rw [he]
     exact htrace
   have hyU : y ∈ U := by
@@ -606,7 +609,8 @@ instance : ScatteredSpace MisraE0 := by
     obtain ⟨y, ⟨hy, hyS⟩, hne⟩ := accPt_iff_nhds.1 (hS _ hz) _
       ((isOpen_rowNhd α).mem_nhds (by simp [rowNhd]))
     cases y with
-    | apex s => simp [rowNhd] at hy
+    | apex s => simp only [rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff, reduceCtorEq,
+        mem_ofPred_eq, exists_const, or_self] at hy
     | row γ => exact hne (congrArg row (by simpa [rowNhd] using hy))
     | cell s γ β => exact hcell s γ β hyS
   | apex s =>
@@ -614,7 +618,8 @@ instance : ScatteredSpace MisraE0 := by
       ((isOpen_apexNhd s ⊥).mem_nhds (by simp [apexNhd]))
     cases y with
     | apex t => exact hne (congrArg apex (by simpa [apexNhd] using hy))
-    | row α => simp [apexNhd] at hy
+    | row α => simp only [apexNhd, exists_and_left, singleton_union, mem_insert_iff, reduceCtorEq,
+        mem_ofPred_eq, exists_const, and_false, or_self] at hy
     | cell t α β => exact hcell t α β hyS
 
 /-- The row coordinate of a non-apex point; the value at an apex is immaterial. -/
@@ -627,8 +632,10 @@ noncomputable def rowIndex : MisraE0 → OmegaOne
 theorem rowIndex_eq_of_mem_rowNhd {x : MisraE0} {α : OmegaOne} (h : x ∈ rowNhd α) :
     rowIndex x = α := by
   cases x with
-  | apex s => simp [rowNhd] at h
-  | row γ => simpa [rowIndex, rowNhd] using h
+  | apex s => simp only [rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff, reduceCtorEq,
+      mem_ofPred_eq, exists_const, or_self] at h
+  | row γ => simpa only [rowIndex, rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff,
+      row.injEq, mem_ofPred_eq, reduceCtorEq, exists_const, or_self, or_false] using h
   | cell s γ β =>
     cases s <;> simpa [rowIndex, rowNhd] using h
 
@@ -648,10 +655,10 @@ theorem finite_coverPart_support (u : MisraE0 → Set MisraE0) (x : MisraE0) :
   | apex s => cases s <;> simp
   | row α =>
     have heq := rowIndex_eq_of_mem_rowNhd hy.2
-    simp [heq]
+    simp only [heq, mem_insert_iff, reduceCtorEq, mem_singleton_iff, true_or, or_true]
   | cell s α β =>
     have heq : x = cell s α β := hy
-    simp [heq]
+    simp only [heq, mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_true]
 
 instance : MetacompactSpace MisraE0 := by
   classical
@@ -867,8 +874,8 @@ theorem isOpen_freshPatch {X ι : Type*} [TopologicalSpace X] (t : ι → Bool �
   intro j
   by_cases hj : j = i
   · subst j
-    simpa [freshPatch, singlePatch] using isOpen_freshPart (u i) (hu i) x
-  · simp [freshPatch, singlePatch, hj]
+    simpa only [freshPatch, singlePatch, ↓reduceIte] using isOpen_freshPart (u i) (hu i) x
+  · simp only [freshPatch, singlePatch, hj, ↓reduceIte, isOpen_empty]
 
 /-- Fresh cover pieces in all copies together are point finite in the adjunction. -/
 theorem finite_freshPatch_support {X ι : Type*} (t : ι → Bool → X)
@@ -892,7 +899,7 @@ theorem finite_freshPatch_support {X ι : Type*} (t : ι → Bool → X)
       by_cases hi : q.1 = i
       · subst i
         exact ⟨x, by simpa [freshPatch, singlePatch] using hx, rfl⟩
-      · simp [freshPatch, singlePatch, hi] at hx
+      · simp only [freshPatch, singlePatch, hi, ↓reduceIte, mem_empty_iff_false] at hx
 
 end TopologyByExample.MisraAttachment
 
@@ -1017,7 +1024,8 @@ theorem exists_birth_centre (z : Limit) :
       | row α =>
         refine ⟨mem_univ _, ?_⟩
         change MisraE0.row α ∈ MisraE0.rowNhd α
-        simp [MisraE0.rowNhd]
+        simp only [MisraE0.rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff,
+            mem_ofPred_eq, reduceCtorEq, exists_const, or_self, or_false]
       | cell s α β => exact mem_singleton _
     | succ n ih =>
       rcases base_or_new allPairs x with ⟨y, rfl⟩ | ⟨i, y, hy, rfl⟩
@@ -1026,7 +1034,8 @@ theorem exists_birth_centre (z : Limit) :
       · refine ⟨n + 1, (i, y), rfl, ?_⟩
         change copy allPairs i y ∈ (freshPatch allPairs (fun _ _ ↦ univ) i y).set
         classical
-        simpa [freshPatch, singlePatch] using mem_freshPart (fun _ ↦ univ) (fun _ ↦ mem_univ _) y hy
+        simpa only [freshPatch, singlePatch, Patch.mem_set_copy,
+            ↓reduceIte] using mem_freshPart (fun _ ↦ univ) (fun _ ↦ mem_univ _) y hy
   induction z using Quot.inductionOn with
   | h p => exact hs p.1 p.2
 

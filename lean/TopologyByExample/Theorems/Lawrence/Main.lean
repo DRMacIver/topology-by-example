@@ -84,7 +84,7 @@ theorem eq_of_mem_nbhd {x y : I → ℕ∞} {k : I → ℕ} (hy : y ∈ nbhd x k
 
 theorem isOpen_Ici_natCast (k : ℕ) : IsOpen (Ici (k : ℕ∞)) := by
   cases k with
-  | zero => simp
+  | zero => simp only [CharP.cast_eq_zero, Ici_zero_eq_univ, isOpen_univ]
   | succ k =>
     have : Ici ((k + 1 : ℕ) : ℕ∞) = Ioi (k : ℕ∞) := by
       ext y
@@ -116,8 +116,8 @@ theorem isOpen_nbhd (x : I → ℕ∞) (k : I → ℕ) :
   rw [nbhd_eq_pi]
   refine isOpen_pi fun i => ?_
   by_cases h : x i = ⊤
-  · simpa [h] using isOpen_Ici_natCast (k i)
-  · simpa [h] using ENat.isOpen_singleton h
+  · simpa only [h, ↓reduceIte] using isOpen_Ici_natCast (k i)
+  · simpa only [h, ↓reduceIte] using ENat.isOpen_singleton h
 
 theorem exists_nbhd_subset {x : I → ℕ∞} {s : Set (I → ℕ∞)}
     (hs : s ∈ @nhds _ (boxTopology fun _ : I => ℕ∞) x) : ∃ k : I → ℕ, nbhd x k ⊆ s := by
@@ -155,7 +155,7 @@ theorem transport_apply_of_notMem {φ : I → J} (f : I → ℕ∞) {j : J} (hj 
 
 theorem transport_injective {φ : I → J} (hφ : Injective φ) : Injective (transport φ) :=
   fun f g h => funext fun i => enatHomeomorphOnePoint.symm.injective <| by
-    simpa [transport_apply hφ] using congrFun h (φ i)
+    simpa only [EmbeddingLike.apply_eq_iff_eq, transport_apply hφ] using congrFun h (φ i)
 
 /-- Transport along an injection is a closed embedding of box products. -/
 theorem isClosedEmbedding_transport {φ : I → J} (hφ : Injective φ) :
@@ -231,7 +231,7 @@ theorem isClosedEmbedding_sigmaTransport {φ : I → J} (hφ : Injective φ) :
         have : transport φ f (φ i) ≠ OnePoint.infty := by
           rw [transport_apply hφ, Ne, enatHomeomorphOnePoint_symm_eq_infty_iff]
           exact hi
-        simpa [hf] using this
+        simpa only [ne_eq, preimage_ofPred_eq, mem_ofPred_eq, hf] using this
       exact ⟨⟨f, hc⟩, Subtype.ext hf⟩
   refine @IsClosedEmbedding.mk _ _ tI tJ _
     (@IsEmbedding.mk _ _ tI tJ _ (IsInducing.of_comp hF hval hcomp) hinj) ?_

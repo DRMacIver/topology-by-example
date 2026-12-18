@@ -611,7 +611,7 @@ private def slice (t w : T) : Set Space := {D : Space | D.val t = true ∧ D.val
 private theorem isClopen_slice (t w : T) : IsClopen (slice t w) := by
   have heq : slice t w = cone t ∩ (cone w)ᶜ := by
     ext D
-    simp [slice, cone]
+    simp only [slice, mem_ofPred_eq, cone, mem_inter_iff, mem_compl_iff, Bool.not_eq_true]
   rw [heq]
   exact (isClopen_cone t).inter (isClopen_cone w).compl
 
@@ -622,7 +622,8 @@ private def wedge (k : T) (F : Finset T) : Set Space :=
 private theorem isClopen_wedge (k : T) (F : Finset T) : IsClopen (wedge k F) := by
   have heq : wedge k F = cone k ∩ ⋂ s ∈ F, (cone s)ᶜ := by
     ext D
-    simp [wedge, cone]
+    simp only [wedge, mem_ofPred_eq, cone, mem_inter_iff, mem_iInter, mem_compl_iff,
+        Bool.not_eq_true]
   rw [heq]
   exact (isClopen_cone k).inter
     (F.finite_toSet.isClopen_biInter fun s _ ↦ (isClopen_cone s).compl)
@@ -960,8 +961,8 @@ private theorem disjointify_slices {W : Set Space} {L₁ : Set T} {tL : L₁ →
   have hConn_symm : ∀ {w₁ w₂ : L₁}, Conn w₁ w₂ → Conn w₂ w₁ := by
     rintro w₁ w₂ ⟨n, f, h0, hn, hf⟩
     refine ⟨n, fun i ↦ f i.rev, ?_, ?_, fun i ↦ ?_⟩
-    · simpa [Fin.rev_zero] using hn
-    · simpa [Fin.rev_last] using h0
+    · simpa only [Fin.rev_zero] using hn
+    · simpa only [Fin.rev_last] using h0
     · have hi := hf ⟨n - 1 - i.val, by omega⟩
       have h1 : (⟨n - 1 - i.val, by omega⟩ : Fin n).castSucc = i.succ.rev := by
         apply Fin.ext; dsimp [Fin.rev]; omega
@@ -975,8 +976,8 @@ private theorem disjointify_slices {W : Set Space} {L₁ : Set T} {tL : L₁ →
     let h : Fin ((n + m) + 1) → L₁ := fun i ↦
       if hi : i.val ≤ n then f ⟨i.val, by omega⟩ else g ⟨i.val - n, by omega⟩
     refine ⟨n + m, h, ?_, ?_, fun i ↦ ?_⟩
-    · simp [h, hf0]
-    · dsimp [h]
+    · simp only [Fin.coe_ofNat_eq_mod, Nat.zero_mod, zero_le, ↓reduceDIte, Fin.zero_eta, hf0, h]
+    · dsimp only [Fin.val_last, add_le_iff_nonpos_right, nonpos_iff_eq_zero, h]
       split_ifs with hi
       · have hm0 : m = 0 := by omega
         subst hm0
@@ -1241,7 +1242,7 @@ private theorem locallyFinite_four_blocks {W : Set Space} {ιK ιL ιM ιU : Typ
       refine ⟨{p0}, h0o, hxv₀, (finite_singleton {p0}).subset ?_⟩
       rintro v ⟨hv, ⟨D, hDv, hD0⟩⟩
       rcases hv with ((h1 | h2) | h3) | h4
-      · simpa [h0] using h1
+      · simpa only [mem_singleton_iff, h0, ↓reduceIte] using h1
       · obtain ⟨k, rfl⟩ := h2; exact False.elim ((disjoint_left.1 (h0K k)) hD0 hDv)
       · obtain ⟨i, rfl⟩ := h3; exact False.elim ((disjoint_left.1 (h0L i)) hD0 hDv)
       · obtain ⟨m, hm⟩ := mem_iUnion.1 h4; obtain ⟨u, _, rfl⟩ := hm
@@ -1306,7 +1307,7 @@ private theorem isClopen_singleton_emptyChain : IsClopen ({emptyChain} : Set Spa
     ext D
     simp only [mem_singleton_iff, mem_compl_iff, cone, mem_ofPred_eq]
     constructor
-    · rintro rfl; simp [emptyChain]
+    · rintro rfl; simp only [emptyChain, Bool.false_eq_true, not_false_eq_true]
     · intro h; apply Subtype.ext; funext t
       exact Bool.eq_false_iff.2 fun hDt ↦ h (D.property.2 emptyNode t hDt (emptyNode_le t))
   rw [heq]
@@ -1344,7 +1345,7 @@ private theorem open_subspace_paracompact (W : Set Space) (hWo : IsOpen W) :
     refine ⟨V₀ ∩ W, hV₀o.inter hWo, inter_subset_right, ?_⟩
     ext w
     change (w.val ∈ V₀ ∧ w.val ∈ W) ↔ w ∈ u.val
-    rw [← hpre]; simp [w.property]
+    rw [← hpre]; simp only [w.property, and_true, mem_preimage]
   choose U hUo hUW hUpre using hlift
   have hUcov : ∀ x ∈ W, ∃ u : 𝒰W, x ∈ U u := fun x hxW ↦ by
     obtain ⟨u, hu, hxu⟩ := mem_sUnion.1 (h𝒰Wcov.symm ▸ mem_univ (⟨x, hxW⟩ : W))
@@ -1655,7 +1656,7 @@ private theorem rationalSequence_exists_seq_of_bounded_not_fin_covered {Q : Set 
       refine (finite_lt_nat N).subset fun k hk ↦ ?_
       by_contra hge
       have hlt : |RationalSequence.toReal (v k) - L| < δ := by
-        simpa [Real.dist_eq] using hN k (le_of_not_gt hge)
+        simpa only [Real.dist_eq] using hN k (le_of_not_gt hge)
       exact not_lt_of_ge hk hlt
     have hnear_fin :
         {z ∈ RationalSequence.basicNhd y 0 | |RationalSequence.toReal z - L| < δ}.Finite := by
@@ -1671,7 +1672,7 @@ private theorem rationalSequence_exists_seq_of_bounded_not_fin_covered {Q : Set 
         by_contra hge
         have h1 : |RationalSequence.toReal (RationalSequence.seq y j) -
             RationalSequence.toReal y| < δ := by
-          simpa [Real.dist_eq, RationalSequence.toReal_seq] using hN j (le_of_not_gt hge)
+          simpa only [RationalSequence.toReal_seq, Real.dist_eq] using hN j (le_of_not_gt hge)
         have htri : |RationalSequence.toReal y - L| ≤
             |RationalSequence.toReal y - RationalSequence.toReal (RationalSequence.seq y j)| +
               |RationalSequence.toReal (RationalSequence.seq y j) - L| := abs_sub_le _ _ _

@@ -89,7 +89,7 @@ theorem word_representation (x : Space) :
     obtain ⟨j, rfl⟩ := hz
     refine ⟨{j}, fun i ↦ if i = j then 1 else 0, fun t ht α ↦ ?_⟩
     have hj := Finset.singleton_subset_iff.mp ht
-    simp [evaluate, ite_mul, hj]
+    simp only [evaluate, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', hj, ↓reduceIte]
   | zero => exact ⟨∅, 0, fun t _ α ↦ by simp [evaluate]⟩
   | add x y _ _ hx hy =>
     obtain ⟨s, f, hf⟩ := hx
@@ -97,7 +97,7 @@ theorem word_representation (x : Space) :
     refine ⟨s ∪ u, f + g, fun t ht α ↦ ?_⟩
     rw [Pi.add_apply, hf t (Finset.subset_union_left.trans ht),
       hg t (Finset.subset_union_right.trans ht)]
-    simp [evaluate, add_mul, Finset.sum_add_distrib]
+    simp only [evaluate, Pi.add_apply, add_mul, Finset.sum_add_distrib]
   | smul c x _ hx =>
     obtain ⟨s, f, hf⟩ := hx
     refine ⟨s, fun j ↦ c * f j, fun t ht α ↦ ?_⟩
@@ -146,7 +146,7 @@ private theorem offset_distinct {l : ℕ} {α : Ω} {b : Fin (l + 1) → Ω} (hb
   have hm : theta α ∈ M := Submodule.subset_span (mem_insert_of_mem _ ⟨α, ha.trans hlt, rfl⟩)
   have hk : theta (b 0) ∈ M := Submodule.subset_span (mem_insert_of_mem _ ⟨_, hlt, rfl⟩)
   have hd (i) : theta α * d i ∈ M := by
-    simpa [Rat.smul_def, mul_comm] using M.smul_mem (d i : ℚ) hm
+    simpa only [mul_comm, Rat.smul_def, Rat.cast_intCast] using M.smul_mem (d i : ℚ) hm
   intro he
   obtain ⟨n, hn⟩ := Int.fract_eq_zero_iff.mp he
   apply theta_avoid _ (q := 1) one_ne_zero (M.sub_mem (hd j.succ) (M.add_mem (hd 0) hk))
@@ -168,7 +168,7 @@ private theorem approximate_real {l : ℕ} (c : Fin (l + 1) → ℝ) (hc : c 0 �
   have hev : ∀ᶠ t in 𝓝 (0 : ℝ), ∀ j : Fin l, Int.fract (t - s 0 + s j.succ) ≠ 0 := by
     refine eventually_all.mpr fun j ↦ ?_
     have hh : ContinuousAt (fun t ↦ t - s 0 + s j.succ) (0 : ℝ) := by fun_prop
-    have h' : Int.fract (0 - s 0 + s j.succ) ≠ 0 := by simpa using hs j
+    have h' : Int.fract (0 - s 0 + s j.succ) ≠ 0 := by simpa only [zero_sub, ne_eq] using hs j
     have hf := continuousAt_fract (show (0 : ℝ) - s 0 + s j.succ ≠ ↑⌊0 - s 0 + s j.succ⌋
       from fun he ↦ h' (Int.fract_eq_zero_iff.mpr ⟨_, he.symm⟩))
     exact (hf.tendsto.comp hh.tendsto).eventually (isOpen_ne.mem_nhds h')
@@ -343,7 +343,7 @@ private theorem basic {x : Space} {U : Set Space} (ho : IsOpen U) (hx : x ∈ U)
     apply hs (a := y.val)
     intro α h
     have hh : α ∈ F := h
-    simpa [hh] using hy α (hF hh)
+    simpa only [hh, ↓reduceIte] using hy α (hF hh)
 
 private theorem countable_empty_H {R : Finset Ω} {x : Ω → Space} {U : Ω → Set Space}
     (ho : ∀ ξ, IsOpen (U ξ)) (hx : ∀ ξ, x ξ ∈ U ξ)
@@ -358,7 +358,7 @@ private theorem countable_empty_H {R : Finset Ω} {x : Ω → Space} {U : Ω →
   let φ : (R → ℝ) → Space := fun c ↦
     ⟨ψ c, by
       have heq : ψ c = ∑ j : R, c j • generator j.val := by
-        ext α; simp [ψ, Finset.sum_apply, smul_eq_mul]
+        ext α; simp only [Finset.univ_eq_attach, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, ψ]
       rw [heq]
       exact Submodule.sum_mem submodule fun j _ ↦
         Submodule.smul_mem submodule (c j) (Submodule.subset_span (mem_range_self j.val))⟩
@@ -746,7 +746,8 @@ private theorem submodule_locallyArcConnected {ι : Type*} (M : Submodule ℝ (�
     let γ : Path (⟨a, ha⟩ : ↑O) ⟨b, hb⟩ :=
       { toFun := fun t ↦ ⟨(1 - (t : ℝ)) • a + (t : ℝ) • b, hmem t⟩
         continuous_toFun := by fun_prop
-        source' := by apply Subtype.ext; simp
+        source' := by apply Subtype.ext; simp only [Icc.coe_zero, sub_zero, one_smul, zero_smul,
+            add_zero]
         target' := by apply Subtype.ext; simp }
     refine ⟨γ, fun s t heq ↦ Subtype.ext ?_⟩
     have hval : (1 - (s : ℝ)) • a + (s : ℝ) • b = (1 - (t : ℝ)) • a + (t : ℝ) • b :=
@@ -769,7 +770,7 @@ private theorem submodule_arcConnected {ι : Type*} (M : Submodule ℝ (ι → �
     let γ : Path a b :=
       { toFun := fun t ↦ (1 - (t : ℝ)) • a + (t : ℝ) • b
         continuous_toFun := by fun_prop
-        source' := by simp
+        source' := by simp only [Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero]
         target' := by simp }
     refine ⟨γ, fun s t heq ↦ Subtype.ext ?_⟩
     change (1 - (s : ℝ)) • a + (s : ℝ) • b = (1 - (t : ℝ)) • a + (t : ℝ) • b at heq
@@ -802,7 +803,7 @@ theorem card_eq : #Space = 𝔠 := by
       have hval : (dec (s.toList.map fun j ↦ (j, f j))).val α =
           ((s.toList.map fun j ↦ f j * generator j α).sum) := by
         induction s.toList with
-        | nil => simp [dec]
+        | nil => simp only [List.map_nil, List.sum_nil, ZeroMemClass.coe_zero, Pi.zero_apply, dec]
         | cons a t ih =>
           simp only [dec, List.map_cons, List.sum_cons, Submodule.coe_add, Submodule.coe_smul,
             Pi.add_apply, Pi.smul_apply, smul_eq_mul, gen] at ih ⊢
@@ -853,7 +854,7 @@ private theorem finSupp_meagre : IsMeagre (univ : Set FinSupp) := by
   refine isMeagre_iUnion fun N ↦ ?_
   have hcl : IsClosed (C N) := by
     have heq : C N = ⋂ (n : ℕ) (_ : n ≥ N), {f : FinSupp | f.val n = 0} := by
-      ext f; simp [C]
+      ext f; simp only [ge_iff_le, mem_ofPred_eq, mem_iInter, C]
     rw [heq]
     exact isClosed_iInter fun n ↦ isClosed_iInter fun _ ↦
       isClosed_eq ((continuous_apply n).comp continuous_subtypeVal) continuous_const
@@ -881,7 +882,7 @@ private theorem finSupp_meagre : IsMeagre (univ : Set FinSupp) := by
       exact this.ne
     simpa [g, hnm] using (hV n hn).2
   have hzero : g m = 0 := hUC hgU m (le_max_left N _)
-  simp [g] at hzero
+  simp only [↓reduceIte, one_ne_zero, g] at hzero
 
 /-- The meagre, non-σ-compact Peng–Wu vector space: `Space × (ℕ → ℝ) × FinSupp`. -/
 abbrev Meagre := Space × (ℕ → ℝ) × FinSupp
@@ -982,12 +983,13 @@ theorem meagre_not_hasCountableDispersionSet : ¬HasCountableDispersionSet Meagr
   have hemb_cont : Continuous emb := continuous_const.prodMk
     ((continuous_pi fun n ↦ by
       by_cases hn : n = 0
-      · simpa [hn] using continuous_fst
+      · simpa only [hn, ↓reduceIte] using continuous_fst
       · simpa [hn] using continuous_snd).prodMk continuous_const)
   have hproj_cont : Continuous proj :=
     ((continuous_apply 0).comp (continuous_fst.comp continuous_snd)).prodMk
       ((continuous_apply 1).comp (continuous_fst.comp continuous_snd))
-  have hleft : Function.LeftInverse proj emb := fun ⟨a, b⟩ ↦ by simp [proj, emb]
+  have hleft : Function.LeftInverse proj emb := fun ⟨a, b⟩ ↦ by simp only [↓reduceIte, one_ne_zero,
+      proj, emb]
   have hemb : IsEmbedding emb := hleft.isEmbedding hproj_cont hemb_cont
   obtain ⟨D, hDc, hDt⟩ := hd.exists_set
   have hR2 : HasCountableDispersionSet (ℝ × ℝ) := by

@@ -126,7 +126,7 @@ private theorem union_size {X : Type} (S : ℝ × ℝ → Set X) (hs : ∀ i, #(
 
 private theorem card [PathPreconnectedSpace X] : #X ≤ 𝔠 := by
   rcases isEmpty_or_nonempty X with h | ⟨⟨a⟩⟩
-  · simp
+  · simp only [mk_eq_zero, zero_le]
   obtain ⟨f, hf⟩ := cofinal a
   have : PathPreconnectedSpace Xᵒᵈ := (inferInstance : PathPreconnectedSpace X)
   obtain ⟨g, hg⟩ := cofinal (OrderDual.toDual a)
@@ -326,12 +326,12 @@ private theorem cont_proj [TopologicalSpace A] [OrderTopology A] : Continuous (p
     ext z
     obtain ⟨⟨b,t⟩,rfl⟩ := toLex.surjective z
     change a < b ↔ toLex (a,(⊤ : B)) < toLex (b,t)
-    simp [toLex_lt_toLex]
+    simp only [toLex_lt_toLex, not_top_lt, and_false, or_false]
   have he' : proj ⁻¹' Iio a = Iio (sectionAt a ⊥) := by
     ext z
     obtain ⟨⟨b,t⟩,rfl⟩ := toLex.surjective z
     change b < a ↔ toLex (b,t) < toLex (a,(⊥ : B))
-    simp [toLex_lt_toLex]
+    simp only [toLex_lt_toLex, not_lt_bot, and_false, or_false]
   rw [he,he']
   exact ⟨isOpen_Ioi,isOpen_Iio⟩
 
@@ -345,7 +345,7 @@ private theorem closed_lower [TopologicalSpace A] [OrderTopology A] [SuccOrder A
   have he : lower ⁻¹' Ioi (toLex (a,t)) = Ioi a := by
     ext b
     change toLex (a,t) < toLex (b,(⊥ : B)) ↔ a < b
-    simp [toLex_lt_toLex]
+    simp only [toLex_lt_toLex, not_lt_bot, and_false, or_false]
   rw [he]
   refine ⟨isOpen_Ioi,?_⟩
   rcases eq_or_ne t ⊥ with rfl|ht
@@ -533,7 +533,8 @@ private theorem extreme (x : List J) (n : ℕ) :
     have hx : f x ∈ level x 0 := ⟨[], le_rfl, by simp⟩
     refine ⟨_, hx, _, hx, ?_⟩
     rintro _ ⟨u, h, rfl⟩
-    simp [List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero h)]
+    simp only [List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero h), List.append_nil, Std.le_refl,
+        and_self]
   | succ n ih =>
     obtain ⟨i, -, hi⟩ := least (x := x) (P := fun _ ↦ True) ⟨Classical.arbitrary _, trivial⟩
     obtain ⟨_, ⟨u, hu, rfl⟩, _, -, hl⟩ := ih (x ++ [(true, i)])
@@ -544,7 +545,7 @@ private theorem extreme (x : List J) (n : ℕ) :
     refine ⟨_, ⟨(true, i) :: u, Nat.succ_le_succ hu, rfl⟩, _,
       ⟨(false, i) :: v, Nat.succ_le_succ hv, rfl⟩, ?_⟩
     rintro _ ⟨(_ | ⟨⟨(_ | _), j⟩, w⟩), hw, rfl⟩
-    · simpa [branch] using And.intro ha.le hb.le
+    · simpa only [List.append_nil, branch] using And.intro ha.le hb.le
     · refine ⟨(ha.trans (above x j w)).le, ?_⟩
       rcases (hi j trivial).eq_or_lt with e | e
       · obtain rfl := (code A x).injective e
@@ -595,16 +596,18 @@ private theorem no_straddle {c : C} (hc : ∀ x, f x ≠ c) (x : List J) (n : �
     intro h
     rcases (hc x).lt_or_gt with h₁ | h₁
     · obtain ⟨_, ⟨u, hu, rfl⟩, hl, -⟩ := h.1 _ h₁
-      simp [List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero hu)] at hl
+      simp only [List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero hu), List.append_nil,
+          lt_self_iff_false] at hl
     · obtain ⟨_, ⟨u, hu, rfl⟩, -, hl⟩ := h.2 _ h₁
-      simp [List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero hu)] at hl
+      simp only [List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero hu), List.append_nil,
+          lt_self_iff_false] at hl
   | succ n ih =>
     intro h
     rcases (hc x).lt_or_gt with hx | hx
     · have step {y} (hy : y ∈ level x (n + 1)) (hl : f x < y) :
           ∃ i u, u.length ≤ n ∧ branch x false i u = y := by
         obtain ⟨(_ | ⟨⟨(_ | _), i⟩, u⟩), hu, rfl⟩ := hy
-        · simp at hl
+        · simp only [List.append_nil, lt_self_iff_false] at hl
         · exact ⟨i, u, Nat.le_of_succ_le_succ hu, rfl⟩
         · exact ((below x i u).not_ge hl.le).elim
       obtain ⟨y, hy, hxy, hyc⟩ := h.1 _ hx
@@ -628,7 +631,7 @@ private theorem no_straddle {c : C} (hc : ∀ x, f x ≠ c) (x : List J) (n : �
     · have step {y} (hy : y ∈ level x (n + 1)) (hl : y < f x) :
           ∃ i u, u.length ≤ n ∧ branch x true i u = y := by
         obtain ⟨(_ | ⟨⟨(_ | _), i⟩, u⟩), hu, rfl⟩ := hy
-        · simp at hl
+        · simp only [List.append_nil, lt_self_iff_false] at hl
         · exact ((above x i u).not_ge hl.le).elim
         · exact ⟨i, u, Nat.le_of_succ_le_succ hu, rfl⟩
       obtain ⟨y, hy, hyc, hxy⟩ := h.2 _ hx
@@ -735,7 +738,7 @@ private theorem old_image (e : Y ≃ₜ Y) (x : List J) (y : Y) (hx : y.val = f 
   let g : Y → C := Subtype.val ∘ e.symm
   have hmem := image_closure_subset_closure_image (show Continuous g from
     continuous_subtypeVal.comp e.symm.continuous) (mem_image_of_mem g he)
-  have hg : g (e y) = f x := by simp [g, hx]
+  have hg : g (e y) = f x := by simp only [Function.comp_apply, Homeomorph.symm_apply_apply, hx, g]
   rw [hg] at hmem
   obtain ⟨a, ha, h⟩ := old_remote x _ ((hs.preimage Subtype.val_injective).image g) hmem
   have h' : e.symm a = y := Subtype.ext (h.trans hx.symm)

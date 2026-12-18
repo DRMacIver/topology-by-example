@@ -58,7 +58,8 @@ def coordMap : C(Base, Target) :=
 theorem coordMap_finite_fibres (c : Target) : (coordMap ⁻¹' {c}).Finite := by
   have heq : coordMap ⁻¹' {c} = (ErdosNormExtension.coordinates ⁻¹' {c.1}) ×ˢ {c.2} := by
     ext ⟨y, q⟩
-    simp [coordMap, Prod.ext_iff]
+    simp only [coordMap, ContinuousMap.coe_mk, mem_preimage, mem_singleton_iff, Prod.ext_iff,
+        mem_prod]
   rw [heq]
   exact (ErdosNormExtension.finite_fibre c.1).prod (finite_singleton c.2)
 
@@ -78,7 +79,7 @@ private theorem denseRange_ofErdos : DenseRange ErdosNormExtension.ofErdos := by
   rcases ErdosNormExtension.eq_point_or_mem_range z with rfl | ⟨x, rfl⟩
   · -- `ofErdos (append 0 n 0 _)` converges to `point = (0, 1)`
     have h0 (n : ℕ) : (0 : CompleteErdosSpace).val n = 0 := by
-      change (0 : lp (fun _ : ℕ ↦ ℝ) 2) n = 0; simp
+      change (0 : lp (fun _ : ℕ ↦ ℝ) 2) n = 0; simp only [ZeroMemClass.coe_zero, PreLp.zero_apply]
     let seq : ℕ → CompleteErdosSpace := fun n ↦ CompleteErdosSpace.append 0 n 0 (h0 n)
     have hlim : Tendsto (fun n ↦ ErdosNormExtension.ofErdos (seq n)) atTop
         (𝓝 ErdosNormExtension.point) := by
@@ -91,7 +92,8 @@ private theorem denseRange_ofErdos : DenseRange ErdosNormExtension.ofErdos := by
         dsimp only [seq]
         rw [CompleteErdosSpace.inclusion_append, CompleteErdosSpace.inclusion_zero, zero_add,
           ErdosSpace.inclusion_single]
-        simp [lp.single_apply, show k ≠ n by omega]
+        simp only [one_div, pow_zero, Rat.cast_one, lp.single_apply, ne_eq, show k ≠ n by omega,
+            not_false_eq_true, Pi.single_eq_of_ne]
       · refine tendsto_const_nhds.congr' (Eventually.of_forall fun n ↦ ?_)
         change (1 : ℝ) = ‖(seq n).val‖
         have h1 : ‖(seq n).val‖ = ‖CompleteErdosSpace.inclusion (seq n)‖ := rfl
@@ -150,12 +152,12 @@ private theorem isMeagre_base : IsMeagre (Set.univ : Set Base) := by
     have h1 : q' = q := hmem1
     have h2 : q₂ = q := hmem2
     have hne' : q₂ ≠ q' := by
-      dsimp [q₂]
+      dsimp only [ne_eq, q₂]
       have hpos : (0 : ℚ) < (1 : ℚ) / ((n : ℚ) + 1) := by positivity
       linarith
     exact hne' (h2.trans h1.symm)
   have huniv : (Set.univ : Set Base) = ⋃ q : ℚ, {p : Base | p.2 = q} := by
-    ext ⟨_, q⟩; simp
+    ext ⟨_, q⟩; simp only [mem_univ, mem_iUnion, mem_ofPred_eq, exists_eq']
   rw [huniv]
   exact isMeagre_iUnion fun q ↦ (hslice q).isMeagre
 
@@ -240,7 +242,8 @@ private theorem memℓp_padBlocksFun (M K m : ℕ) (p : CompleteErdosSpace) :
     rw [Finset.mem_range] at hk; omega
   have h1 : ¬ k < M := by omega
   have h2 : ¬ k < M + m := by omega
-  simp [padBlocksFun, h1, h2]
+  simp only [padBlocksFun, h1, ↓reduceIte, h2, norm_zero, ENNReal.toReal_ofNat, Real.rpow_ofNat,
+      ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
 
 private def padBlocks (M K m : ℕ) (p : CompleteErdosSpace) : CompleteErdosSpace :=
   ⟨⟨padBlocksFun M K m p, memℓp_padBlocksFun M K m p⟩, fun k ↦ by
@@ -266,24 +269,28 @@ private theorem norm_padBlocks_sq (M K m : ℕ) (p : CompleteErdosSpace)
     have h1' : ¬ k < M := by omega
     have h2' : ¬ k < M + m := by omega
     change ‖padBlocksFun M K m p k‖ ^ 2 = 0
-    simp [padBlocksFun, h1', h2']
+    simp only [padBlocksFun, h1', ↓reduceIte, h2', norm_zero, ne_eq, OfNat.ofNat_ne_zero,
+        not_false_eq_true, zero_pow]
   have hs2 : ∑' k : ℕ, ‖p.val k‖ ^ 2 = ∑ k ∈ Finset.range M, ‖p.val k‖ ^ 2 := by
     refine tsum_eq_sum fun k hk ↦ ?_
     rw [Finset.mem_range] at hk
-    rw [hp k (by omega)]; simp
+    rw [hp k (by omega)]; simp only [norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+        zero_pow]
   rw [hs1, hs2, Finset.sum_range_add]
   congr 1
   · refine Finset.sum_congr rfl fun k hk ↦ ?_
     rw [Finset.mem_range] at hk
-    simp [padBlocksFun, hk]
+    simp only [padBlocksFun, hk, ↓reduceIte, Real.norm_eq_abs, sq_abs]
   · calc ∑ k ∈ Finset.range m, ‖padBlocksFun M K m p (M + k)‖ ^ 2
         = ∑ _k ∈ Finset.range m, ((1 / 2 : ℝ) ^ K) ^ 2 := by
           refine Finset.sum_congr rfl fun k hk ↦ ?_
           rw [Finset.mem_range] at hk
           have h1' : ¬ M + k < M := by omega
           have h2' : M + k < M + m := by omega
-          simp [padBlocksFun, h1', h2']
-      _ = (m : ℝ) * ((1 / 2 : ℝ) ^ K) ^ 2 := by simp
+          simp only [padBlocksFun, h1', ↓reduceIte, h2', one_div, inv_pow, norm_inv, norm_pow,
+              Real.norm_ofNat]
+      _ = (m : ℝ) * ((1 / 2 : ℝ) ^ K) ^ 2 := by simp only [one_div, inv_pow, Finset.sum_const,
+          Finset.card_range, nsmul_eq_mul]
 
 /-- Given a prefix `x₁` with `‖x₁‖ < 1`, `M : ℕ`, `ε > 0`, and countable `T`, find `x` agreeing
 with `x₁` on `< M`, avoiding `T`, and with `|‖x‖ - 1| < ε`. -/
@@ -294,7 +301,7 @@ private theorem exists_norm_near_one (x₁ : CompleteErdosSpace) (hx₁ : ‖x�
       (ErdosNormExtension.coordinates (ErdosNormExtension.ofErdos x), q₁) ∉ T := by
   let p : CompleteErdosSpace := CompleteErdosSpace.truncate M x₁
   have hp_supp : ∀ k ≥ M, p.val k = 0 := fun k hk ↦ by
-    simp [p, CompleteErdosSpace.truncate_apply, not_lt.mpr hk]
+    simp only [CompleteErdosSpace.truncate_apply, not_lt.mpr hk, ↓reduceIte, p]
   have hp_norm_le : ‖p.val‖ ≤ ‖x₁.val‖ := by
     have hsq : ‖p.val‖ ^ 2 ≤ ‖x₁.val‖ ^ 2 := by
       have h1 := lp.norm_rpow_eq_tsum (by norm_num : (0 : ℝ) < (2 : ℝ≥0∞).toReal) p.val
@@ -309,7 +316,8 @@ private theorem exists_norm_near_one (x₁ : CompleteErdosSpace) (hx₁ : ‖x�
         simpa only [ENNReal.toReal_ofNat, Real.rpow_two] using h
       refine hs1.tsum_le_tsum (fun k ↦ ?_) hs2
       by_cases hk : k < M
-      · simp [p, CompleteErdosSpace.truncate_apply, hk]
+      · simp only [CompleteErdosSpace.truncate_apply, hk, ↓reduceIte, Real.norm_eq_abs, sq_abs,
+          Std.le_refl, p]
       · simp only [p, CompleteErdosSpace.truncate_apply, hk, ↓reduceIte, norm_zero,
           zero_pow (by norm_num : 2 ≠ 0)]
         positivity
@@ -358,7 +366,7 @@ private theorem exists_norm_near_one (x₁ : CompleteErdosSpace) (hx₁ : ‖x�
     change padBlocksFun M K m₀ p k = 0
     have h1 : ¬ k < M := by omega
     have h2 : ¬ k < M + m₀ := by omega
-    simp [padBlocksFun, h1, h2]
+    simp only [padBlocksFun, h1, ↓reduceIte, h2]
   obtain ⟨M', hM'⟩ := exists_pow_lt_of_lt_one (show (0 : ℝ) < ε / 8 by linarith)
     (by norm_num : (1 / 2 : ℝ) < 1)
   let S : Set CompleteErdosSpace :=
@@ -378,12 +386,12 @@ private theorem exists_norm_near_one (x₁ : CompleteErdosSpace) (hx₁ : ‖x�
     change p'.val k + ErdosSplit.evenTailFun (M + m₀) M' a k +
       ErdosSplit.oddShiftFun (M + m₀) (0 : lp (fun _ : ℕ ↦ ℝ) 2) k = x₁.val k
     have he : ErdosSplit.evenTailFun (M + m₀) M' a k = 0 := by
-      simp [ErdosSplit.evenTailFun, show ¬ M + m₀ ≤ k by omega]
+      simp only [ErdosSplit.evenTailFun, show ¬M + m₀ ≤ k by omega, false_and, ↓reduceIte]
     have ho : ErdosSplit.oddShiftFun (M + m₀) (0 : lp (fun _ : ℕ ↦ ℝ) 2) k = 0 := by
-      simp [ErdosSplit.oddShiftFun]
+      simp only [ErdosSplit.oddShiftFun, ZeroMemClass.coe_zero, PreLp.zero_apply, ite_self]
     rw [he, ho, add_zero, add_zero]
     change padBlocksFun M K m₀ p k = x₁.val k
-    simp [padBlocksFun, hk, p, CompleteErdosSpace.truncate_apply]
+    simp only [padBlocksFun, hk, ↓reduceIte, CompleteErdosSpace.truncate_apply, p]
   · have hx_eq : x.val = p'.val + ErdosSplit.evenTail (M + m₀) M' a := by
       change p'.val + ErdosSplit.evenTail (M + m₀) M' a + ErdosSplit.oddShift (M + m₀) 0 = _
       rw [ErdosSplit.oddShift_zero, add_zero]
@@ -426,7 +434,7 @@ instance : SequentiallyDiscreteSpace Space :=
 
 theorem containsBetaNat : ContainsBetaNat Space := by
   have h0 (n : ℕ) : (0 : CompleteErdosSpace).val n = 0 := by
-    change (0 : lp (fun _ : ℕ ↦ ℝ) 2) n = 0; simp
+    change (0 : lp (fun _ : ℕ ↦ ℝ) 2) n = 0; simp only [ZeroMemClass.coe_zero, PreLp.zero_apply]
   let seq : ℕ → Base := fun n ↦
     (ErdosNormExtension.ofErdos (CompleteErdosSpace.append 0 n n (h0 n)), 0)
   have hlim : Tendsto seq atTop (𝓝 (ErdosNormExtension.ofErdos 0, (0 : ℚ))) := by
@@ -449,7 +457,10 @@ theorem containsBetaNat : ContainsBetaNat Space := by
   have h1 := congrArg CompleteErdosSpace.inclusion heq
   rw [CompleteErdosSpace.inclusion_append, CompleteErdosSpace.inclusion_zero, zero_add] at h1
   have h2 := congrArg (fun x : ErdosSpace ↦ ErdosSpace.inclusion x n) h1
-  simp [ErdosSpace.inclusion_single] at h2
+  simp only [one_div, inv_pow, ErdosSpace.inclusion_single, Rat.cast_inv, Rat.cast_pow,
+      Rat.cast_ofNat, lp.single_apply, Pi.single_eq_same, ErdosSpace.inclusion_zero,
+      ZeroMemClass.coe_zero, PreLp.zero_apply, inv_eq_zero, pow_eq_zero_iff', OfNat.ofNat_ne_zero,
+      ne_eq, false_and] at h2
 
 theorem not_completelyNormalSpace : ¬ CompletelyNormalSpace Space :=
   letI := containsBetaNat
@@ -517,7 +528,8 @@ private theorem exists_shared_coord :
         ∀ p : F, SplitIter.Φ targetBasis coordMap p.val.1 (ErdosNormExtension.ofErdos x, q)
           p.val.2 = v p}
     have heq : K (F, N, ⟨δ, hδ⟩, ⟨Q, hQ, h0Q⟩, ⟨T, hT⟩) = res ⁻¹' S := by
-      ext z; simp [K, S, res]
+      ext z; simp only [mem_union, not_or, Prod.forall, mem_ofPred_eq, Subtype.forall,
+          preimage_ofPred_eq, K, res, S]
     rw [heq]
     exact (isClosed_discrete S).preimage hres_cont
   have hfip : ∀ s : Finset Idx, (⋂ i ∈ s, K i).Nonempty := by
@@ -544,7 +556,7 @@ private theorem exists_shared_coord :
     obtain ⟨M', hM'⟩ := exists_pow_lt_of_lt_one (show (0 : ℝ) < δ₀ / 2 by linarith)
       (by norm_num : (1 / 2 : ℝ) < 1)
     have h0_supp : ∀ k ≥ N_all, (0 : CompleteErdosSpace).val k = 0 := fun k _ ↦ by
-      change (0 : lp (fun _ : ℕ ↦ ℝ) 2) k = 0; simp
+      change (0 : lp (fun _ : ℕ ↦ ℝ) 2) k = 0; simp only [ZeroMemClass.coe_zero, PreLp.zero_apply]
     let S_avoid : Set CompleteErdosSpace :=
       (fun x : CompleteErdosSpace ↦
         (ErdosNormExtension.coordinates (ErdosNormExtension.ofErdos x), (0 : ℚ))) ⁻¹' T_all
@@ -571,11 +583,11 @@ private theorem exists_shared_coord :
       change (0 : CompleteErdosSpace).val k + ErdosSplit.evenTailFun N_all M' a k +
         ErdosSplit.oddShiftFun N_all (0 : lp (fun _ : ℕ ↦ ℝ) 2) k = 0
       have h0k : (0 : CompleteErdosSpace).val k = 0 := by
-        change (0 : lp (fun _ : ℕ ↦ ℝ) 2) k = 0; simp
+        change (0 : lp (fun _ : ℕ ↦ ℝ) 2) k = 0; simp only [ZeroMemClass.coe_zero, PreLp.zero_apply]
       have he : ErdosSplit.evenTailFun N_all M' a k = 0 := by
-        simp [ErdosSplit.evenTailFun, not_le.mpr hkN]
+        simp only [ErdosSplit.evenTailFun, not_le.mpr hkN, false_and, ↓reduceIte]
       have ho : ErdosSplit.oddShiftFun N_all (0 : lp (fun _ : ℕ ↦ ℝ) 2) k = 0 := by
-        simp [ErdosSplit.oddShiftFun]
+        simp only [ErdosSplit.oddShiftFun, ZeroMemClass.coe_zero, PreLp.zero_apply, ite_self]
       rw [h0k, he, ho, add_zero, add_zero]
     · have hx_norm : ‖x.val‖ = ‖ErdosSplit.evenTail N_all M' a‖ := by
         change ‖(0 : lp (fun _ : ℕ ↦ ℝ) 2) + ErdosSplit.evenTail N_all M' a +
@@ -600,8 +612,9 @@ private theorem nhds_ofErdos_zero_box {V : Set ErdosNormExtension} (hV : IsOpen 
     have h1 : (ErdosNormExtension.ofErdos 0).val ∈ O := by rwa [← hOV] at h0
     convert h1 using 1
     refine Prod.ext (funext fun k ↦ ?_) ?_
-    · change (0 : ℝ) = (0 : lp (fun _ : ℕ ↦ ℝ) 2) k; simp
-    · change (0 : ℝ) = ‖(0 : lp (fun _ : ℕ ↦ ℝ) 2)‖; simp
+    · change (0 : ℝ) = (0 : lp (fun _ : ℕ ↦ ℝ) 2) k; simp only [ZeroMemClass.coe_zero,
+        PreLp.zero_apply]
+    · change (0 : ℝ) = ‖(0 : lp (fun _ : ℕ ↦ ℝ) 2)‖; simp only [norm_zero]
   rw [isOpen_prod_iff] at hO
   obtain ⟨O₁, O₂, hO₁, hO₂, h0O₁, h0O₂, hsub⟩ := hO _ _ hmem
   rw [isOpen_pi_iff] at hO₁
@@ -743,7 +756,7 @@ theorem exists_shared_pair :
   let M : ℕ := max N (I.sup id + 1)
   let p : CompleteErdosSpace := CompleteErdosSpace.truncate M x₁
   have hp_supp : ∀ k ≥ M, p.val k = 0 := fun k hk ↦ by
-    simp [p, CompleteErdosSpace.truncate_apply, not_lt.mpr hk]
+    simp only [CompleteErdosSpace.truncate_apply, not_lt.mpr hk, ↓reduceIte, p]
   have hp_norm_lt : ‖p.val‖ < δ / 2 := by
     have hle : ‖p.val‖ ≤ ‖x₁.val‖ := by
       have hsq : ‖p.val‖ ^ 2 ≤ ‖x₁.val‖ ^ 2 := by
@@ -759,7 +772,8 @@ theorem exists_shared_pair :
           simpa only [ENNReal.toReal_ofNat, Real.rpow_two] using h
         refine hs1.tsum_le_tsum (fun k ↦ ?_) hs2
         by_cases hk : k < M
-        · simp [p, CompleteErdosSpace.truncate_apply, hk]
+        · simp only [CompleteErdosSpace.truncate_apply, hk, ↓reduceIte, Real.norm_eq_abs, sq_abs,
+            Std.le_refl, p]
         · simp only [p, CompleteErdosSpace.truncate_apply, hk, ↓reduceIte, norm_zero,
             zero_pow (by norm_num : 2 ≠ 0)]
           positivity
@@ -785,11 +799,11 @@ theorem exists_shared_pair :
   have hφ_prefix : ∀ z k, k < M → (φ z).val k = x₁.val k := fun z k hk ↦ by
     change p.val k + ErdosSplit.evenTailFun M M' a k + ErdosSplit.oddShiftFun M z.val k = x₁.val k
     have he : ErdosSplit.evenTailFun M M' a k = 0 := by
-      simp [ErdosSplit.evenTailFun, not_le.mpr hk]
+      simp only [ErdosSplit.evenTailFun, not_le.mpr hk, false_and, ↓reduceIte]
     have ho : ErdosSplit.oddShiftFun M z.val k = 0 := by
-      simp [ErdosSplit.oddShiftFun, not_le.mpr hk]
+      simp only [ErdosSplit.oddShiftFun, not_le.mpr hk, false_and, ↓reduceIte]
     rw [he, ho, add_zero, add_zero]
-    simp [p, CompleteErdosSpace.truncate_apply, hk]
+    simp only [CompleteErdosSpace.truncate_apply, hk, ↓reduceIte, p]
   have hφ_in_Wc : ∀ z, coordMap (ErdosNormExtension.ofErdos (φ z), q₁) ∈ Wc := fun z ↦ by
     apply hWsub
     refine ⟨hIu fun k hk ↦ ?_, hq₁W₂⟩

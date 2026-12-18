@@ -50,7 +50,7 @@ theorem translate_mul (g h : G) (x : A →₀ ℤ) :
     mul_smul]
 
 theorem translate_one (x : A →₀ ℤ) : translate (1 : G) x = x := by
-  simp [translate, Finsupp.lmapDomain_apply]
+  simp only [translate, one_smul, Finsupp.lmapDomain_apply, Finsupp.mapDomain_fun_id]
 
 theorem translate_apply (g : G) (x : A →₀ ℤ) (a : A) :
     translate g x a = x (g⁻¹ • a) := by
@@ -105,10 +105,10 @@ theorem ker_project (hs : Function.Surjective π) {x : A →₀ ℤ} (hx : proje
     x ∈ LinearMap.range (diff g) := by
   obtain ⟨s, h⟩ := hs.hasRightInverse
   suffices ∀ y, y - project s (project π y) ∈ LinearMap.range (diff g) by
-    simpa [hx] using this x
+    simpa only [LinearMap.mem_range, hx, map_zero, sub_zero] using this x
   intro y
   induction y using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero, sub_self, zero_mem]
   | add a b ha hb =>
     rw [map_add, map_add, add_sub_add_comm]
     exact Submodule.add_mem _ ha hb
@@ -138,7 +138,8 @@ theorem norm_diff (g : G) (x : A →₀ ℤ) : norm G (diff g x) = 0 := by
 include horb in
 theorem project_norm (x : A →₀ ℤ) :
     project π (norm G x) = Fintype.card G • project π x := by
-  simp [norm, LinearMap.sum_apply, project_translate π horb]
+  simp only [norm, LinearMap.sum_apply, map_sum, project_translate π horb, Finset.sum_const,
+      Finset.card_univ]
 
 include hg horb in
 theorem ker_diff [IsCancelSMul G A] (hs : Function.Surjective π)
@@ -161,7 +162,7 @@ theorem ker_diff [IsCancelSMul G A] (hs : Function.Surjective π)
     unfold P
     rw [hπ, inv_smul_eq_iff]
     exact fun he ↦ hk (IsCancelSMul.right_cancel _ _ _ (he.symm.trans ht.symm))
-  · simp
+  · simp only [Finset.mem_univ, not_true_eq_false, IsEmpty.forall_iff]
 
 end TopologyByExample.CWComplexes.CyclicChains
 
@@ -200,7 +201,7 @@ theorem concrete_boundary_exists {X : Type u} [TopologicalSpace X] {R : Type} [C
   have : Subsingleton (ConcreteHSucc R X n) :=
     (singularHomologySuccEquivConcrete R X n).symm.toEquiv.subsingleton
   have he := (concreteHSucc_mk_eq_iff R n ⟨z, hz⟩ 0).mp (Subsingleton.elim _ _)
-  simpa using he
+  simpa only [LinearMap.mem_range, ZeroMemClass.coe_zero, sub_zero] using he
 
 namespace CyclicChains
 
@@ -291,20 +292,24 @@ private def aug : Cn E 0 →ₗ[ℤ] ℤ := Finsupp.lsum ℤ fun _ ↦ LinearMap
 
 private theorem aug_d (x : Cn E 1) : aug (d 0 x) = 0 := by
   induction x using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [Nat.reduceAdd, map_zero]
   | add a b ha hb => rw [map_add, map_add, ha, hb, add_zero]
   | single s c =>
     unfold d
     rw [concreteBoundary_zero_single, map_sub]
-    simp [aug]
+    simp only [aug, Nat.reduceAdd, Fin.isValue, Finsupp.coe_lsum, LinearMap.id_coe, id_eq,
+        Finsupp.sum_single_index, sub_self]
 
 private theorem aug_norm (x : Cn E 0) : aug (norm G x) = Fintype.card G • aug x := by
   have ha (g : G) : aug (translate g x) = aug x := by
     induction x using Finsupp.induction_linear with
-    | zero => simp
+    | zero => simp only [Nat.reduceAdd, map_zero]
     | add a b ha hb => rw [map_add, map_add, ha, hb, map_add]
-    | single s c => simp [translate, Finsupp.lmapDomain_apply, aug]
-  simp [norm, LinearMap.sum_apply, ha]
+    | single s c => simp only [aug, Nat.reduceAdd, translate, Finsupp.lmapDomain_apply,
+        Finsupp.mapDomain_single, Finsupp.coe_lsum, LinearMap.id_coe, id_eq,
+        Finsupp.sum_single_index]
+  simp only [Nat.reduceAdd, norm, LinearMap.sum_apply, map_sum, ha, Finset.sum_const,
+      Finset.card_univ, Int.nsmul_eq_mul]
 
 private def Detected (n : ℕ) (g : G) : Prop :=
   ∃ z : Cn E (n + 1), (∃ a, d n z = diff g a) ∧
@@ -327,7 +332,8 @@ private theorem start [Finite G] [Nontrivial G] : Detected hq 0 g := by
     rfl
   refine ⟨z, ⟨a, hz⟩, fun hb ↦ ?_⟩
   obtain ⟨b, y, h⟩ := descend hq hg z a hz hb
-  have ha : aug a = 1 := by simp [a, aug]
+  have ha : aug a = 1 := by simp only [aug, Nat.reduceAdd, Finsupp.coe_lsum, LinearMap.id_coe,
+      id_eq, Finsupp.sum_single_index, a]
   rw [h, map_add, aug_d, zero_add, aug_norm, nsmul_eq_mul] at ha
   have hdiv : (Fintype.card G : ℤ) ∣ 1 := ⟨_, ha.symm⟩
   have hn := Int.natCast_dvd_natCast.mp (show (Fintype.card G : ℤ) ∣ (↑(1 : ℕ) : ℤ) by
@@ -430,7 +436,8 @@ def eval (c : Co X n) : ConcreteChain ℚ X n →ₗ[ℚ] ℚ :=
 @[simp]
 lemma eval_single (c : Co X n) (s : Simplex X n) (r : ℚ) :
     eval c (Finsupp.single s r) = r * c s := by
-  simp [eval]
+  simp only [eval, Finsupp.coe_lsum, LinearMap.coe_smulRight, LinearMap.id_coe, id_eq, smul_eq_mul,
+      zero_mul, Finsupp.sum_single_index]
 
 /-- Every linear functional is determined by its values on individual simplices. -/
 lemma eval_coord (f : ConcreteChain ℚ X n →ₗ[ℚ] ℚ) :
@@ -479,7 +486,7 @@ theorem primitive (h : Subsingleton (SingularHomology ℚ X (n + 1)))
     apply (δ_eq_zero_iff c).mp hc
     have hm := (concreteHSucc_mk_eq_iff ℚ n (⟨z, hz⟩ : concreteZSucc ℚ X n) 0).mp
       (Subsingleton.elim _ _)
-    simpa using hm
+    simpa only [LinearMap.mem_range, ZeroMemClass.coe_zero, sub_zero] using hm
   obtain ⟨k, hk⟩ := factor _ _ hker
   refine ⟨fun s ↦ k (Finsupp.single s 1), funext fun s ↦ ?_⟩
   rw [δ, eval_coord]
@@ -495,7 +502,7 @@ theorem detect (h : Nontrivial (SingularHomology ℚ X (n + 1))) :
     intro hz
     apply hx
     apply (concreteHSucc_mk_eq_iff ℚ n z 0).mpr
-    simpa using hz
+    simpa only [ZeroMemClass.coe_zero, sub_zero, LinearMap.mem_range] using hz
   obtain ⟨f, hf, hk⟩ := Submodule.exists_le_ker_of_notMem hn
   refine ⟨fun s ↦ f (Finsupp.single s 1), z, ?_, ?_⟩
   · rw [δ_eq_zero_iff, eval_coord]
@@ -513,13 +520,15 @@ def pair (z : concreteZSucc ℚ X n) : Co X (n + 1) →ₗ[ℚ] ℚ where
   map_add' f g := by
     have h : eval (f + g) = eval f + eval g := by
       refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext fun r ↦ ?_
-      simp [mul_add]
+      simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply, eval_single,
+          Pi.add_apply, mul_add, LinearMap.coe_add]
     rw [h]
     rfl
   map_smul' r f := by
     have h : eval (r • f) = r • eval f := by
       refine Finsupp.lhom_ext' fun s ↦ LinearMap.ext fun t ↦ ?_
-      simp [mul_left_comm]
+      simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply, eval_single,
+          Pi.smul_apply, smul_eq_mul, mul_left_comm, LinearMap.coe_smul]
     rw [h]
     rfl
 
@@ -535,17 +544,19 @@ def sub (s : Simplex X n) (i : Fin (m + 1) → Fin (n + 1)) : Simplex X m :=
 lemma sub_sub {k : ℕ} (s : Simplex X n) (i : Fin (m + 1) → Fin (n + 1))
     (j : Fin (k + 1) → Fin (m + 1)) : sub (sub s i) j = sub s (i ∘ j) := by
   ext x
-  simp [sub, StdSimplex.map_comp]
+  simp only [sub, ContinuousMap.comp_assoc, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+      StdSimplex.map_comp]
 
 /-- Restriction along the identity does nothing. -/
 lemma sub_id (s : Simplex X n) : sub s id = s := by
   ext x
-  simp [sub]
+  simp only [sub, ContinuousMap.comp_apply, ContinuousMap.coe_mk, StdSimplex.map_id]
 
 /-- The coboundary is the alternating sum of the face values. -/
 lemma δ_apply (c : Co X n) (s : Simplex X (n + 1)) :
     δ c s = ∑ i : Fin (n + 2), (-1 : ℚ) ^ i.val * c (sub s i.succAbove) := by
-  simp [δ, stdFaceMap, sub]
+  simp only [δ, concreteBoundary_single, stdFaceMap, Finsupp.smul_single, smul_eq_mul, mul_one,
+      map_sum, eval_single, sub]
 
 /-- Coboundary in degree 0. -/
 lemma delta0 (c : Co X 0) (s : Simplex X 1) :
@@ -1163,7 +1174,11 @@ theorem pair_homotopy {f g : C(X, Y)} (H : f.Homotopy g) {c : Co Y 2} (hc : δ c
       ext t
       have ht : t = .single 0 := Subsingleton.elim _ _
       subst t
-      simp [p, Cochain.sub, pathToSimplex, Convexity.StdSimplex.map_single, constSimplex]
+      simp only [Nat.reduceAdd, sub, pathToSimplex, ContinuousMap.id_comp, Fin.isValue,
+          ContinuousMap.comp_apply, ContinuousMap.coe_mk, Convexity.StdSimplex.map_single,
+          Matrix.cons_val_fin_one, Homeomorph.coe_toContinuousMap,
+          Convexity.StdSimplex.homeomorphI_single_zero, Set.Icc.coe_zero, constSimplex,
+          ContinuousMap.const_zero, ContinuousMap.zero_apply, p]
     rw [hp]
     apply congrArg c
     ext x
@@ -1173,7 +1188,11 @@ theorem pair_homotopy {f g : C(X, Y)} (H : f.Homotopy g) {c : Co Y 2} (hc : δ c
       ext t
       have ht : t = .single 0 := Subsingleton.elim _ _
       subst t
-      simp [p, Cochain.sub, pathToSimplex, Convexity.StdSimplex.map_single, constSimplex]
+      simp only [Nat.reduceAdd, sub, pathToSimplex, ContinuousMap.id_comp, Fin.isValue,
+          ContinuousMap.comp_apply, ContinuousMap.coe_mk, Convexity.StdSimplex.map_single,
+          Matrix.cons_val_fin_one, Homeomorph.coe_toContinuousMap,
+          Convexity.StdSimplex.homeomorphI_single_one, Set.Icc.coe_one, constSimplex,
+          ContinuousMap.const_one, ContinuousMap.one_apply, p]
     rw [hp]
     apply congrArg c
     ext x

@@ -123,7 +123,9 @@ private theorem size_bound : #G ≤ (2 : Cardinal) ^ ((2 : Cardinal) ^ #largeSet
       congrArg (fun g : largeSet => g.val.toAdd.1) h
   have hL : ℵ₀ ≤ #L := Cardinal.aleph0_le_mk _
   calc
-    #G = #B * #L := by change #(B × L) = _; simp
+    #G = #B * #L := by change #(B × L) = _; simp only [Cardinal.mk_prod, Cardinal.lift_eq_id,
+        Cardinal.mk_pi, Cardinal.mk_fintype, ZMod.card, Nat.cast_ofNat, Cardinal.prod_const, id_eq,
+        Cardinal.mk_eq_aleph0, Cardinal.mk_set, Cardinal.two_power_aleph0]
     _ = #B := by rw [Cardinal.mul_eq_max (hL.trans hLB) hL, max_eq_left hLB]
     _ ≤ #largeSet := hBS
     _ ≤ _ := ((Cardinal.cantor _).trans (Cardinal.cantor _)).le
@@ -137,10 +139,12 @@ private theorem largeSet_zariski {F : Set G} (hs : largeSet ⊆ F) (hF : IsAlgeb
   by_cases hn : n = 0
   · by_cases hc : c = 1
     · left
-      exact eq_univ_of_forall fun x => by simpa [elementarySet, h, hn] using hc
+      exact eq_univ_of_forall fun x => by simpa only [elementarySet, h, hn, zpow_ofNat, pow_zero,
+          mul_one, mem_ofPred_eq] using hc
     · right
-      have hz : elementarySet w = ∅ := by ext x; simp [elementarySet, h, hn, hc]
-      simp [hz]
+      have hz : elementarySet w = ∅ := by ext x; simp only [elementarySet, h, hn, zpow_ofNat,
+          pow_zero, mul_one, hc, ofPred_false, mem_empty_iff_false]
+      simp only [hz, empty_subset, inf_of_le_right, finite_empty]
   · right
     apply Set.Subsingleton.finite
     rintro x ⟨⟨i, rfl⟩, hi⟩ y ⟨⟨j, rfl⟩, hj⟩
@@ -219,7 +223,7 @@ theorem not_potentially_dense_precompact :
       have hF : IsAlgebraicSet (⋃ w ∈ S, elementarySet w) := by
         refine ⟨{S}, ?_⟩
         change (⋃ w ∈ S, elementarySet w) = ⋂ s ∈ ({S} : Set _), ⋃ w ∈ s, elementarySet w
-        simp
+        simp only [mem_singleton_iff, iInter_iInter_eq_left]
       exact largeSet_zariski hs hF ▸ mem_univ x)
   exact @not_dense t hG.1 hT hd
 
@@ -315,7 +319,7 @@ private theorem embedding : IsEmbedding (point : X → Thick X) := by
   · intro x y he
     have h := congrArg (fun f : Thick X ↦ f.val {x}) he
     by_contra hn
-    simp [point,Ne.symm hn] at h
+    simp only [point, mem_singleton_iff, ↓reduceIte, Ne.symm hn, one_ne_zero] at h
 
 private def mix (f g : Thick X) (t : I) : Thick X where
   val A := (1 - t.val) * f.val A + t.val * g.val A
@@ -337,10 +341,12 @@ private theorem ext {f g : Thick X} (h : ∀ A, f.val A = g.val A) : f = g := by
   exact funext h
 
 omit [TopologicalSpace X] in
-private theorem mix_zero (f g : Thick X) : mix f g 0 = f := ext fun _ ↦ by simp [mix]
+private theorem mix_zero (f g : Thick X) : mix f g 0 = f := ext fun _ ↦ by simp only [mix,
+    Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
 
 omit [TopologicalSpace X] in
-private theorem mix_one (f g : Thick X) : mix f g 1 = g := ext fun _ ↦ by simp [mix]
+private theorem mix_one (f g : Thick X) : mix f g 1 = g := ext fun _ ↦ by simp only [mix,
+    Icc.coe_one, sub_self, zero_mul, one_mul, zero_add]
 
 private theorem continuous_mix (g : Thick X) :
     Continuous (fun p : I × Thick X ↦ mix p.2 g p.1) := by
@@ -353,7 +359,7 @@ private theorem continuous_mix (g : Thick X) :
   let F (r : I) := (1 - r.val) * b + r.val * g.val U
   have hf : Continuous F := by unfold F; fun_prop
   have ht : a < F t := by
-    dsimp [F,b]
+    dsimp only [F, b]
     nlinarith [t.property.1]
   filter_upwards [prod_mem_nhds (hf.continuousAt (lt_mem_nhds ht))
     ((open_gt hU b).mem_nhds hb)] with p hp
@@ -680,7 +686,7 @@ private theorem k_fixed : FixedPointProperty K := by
   · exact h
   have hn : ¬b.val.isLeft := by
     cases hval : b.val <;> simp_all
-  simp [hn, ha] at h'
+  simp only [hn, Bool.false_eq_true, ↓reduceIte, ha, nonpos_iff_eq_zero, one_ne_zero] at h'
 
 private theorem n_not_d : ¬DSpace N := by
   have := RealProjectivePlane.nonempty
@@ -1543,11 +1549,12 @@ private theorem northVec_ne (x : ThreeSphere) {r : ℝ} (hr : 0 ≤ r) :
     Real.norm_of_nonneg (add_nonneg hr ha)] at h₂
   rw [← h₂, one_smul] at h₁
   have hx : x.val = -1 := by rw [h₁, neg_neg]
-  simp [a, hx] at h₂
+  simp only [hx, QuaternionAlgebra.re_neg, QuaternionAlgebra.re_one, mul_neg, mul_one, neg_neg,
+      Nat.ofNat_nonneg, sup_of_le_right, a] at h₂
   linarith
 
 private theorem northVec_ne_zero (x : ThreeSphere) : northVec x ≠ 0 := by
-  simpa using northVec_ne x (le_refl (0 : ℝ))
+  simpa only [ne_eq, smul_neg, zero_smul, neg_zero] using northVec_ne x (le_refl (0 : ℝ))
 
 private def north : Maps where
   toFun x := ⟨NormedSpace.normalize (northVec x), mem_sphere_zero_iff_norm.mpr
@@ -1594,8 +1601,10 @@ private instance nullNormal : nullGroup.Normal where
     exact ⟨{
       toFun := fun z ↦ g z.2 * H z * (g z.2)⁻¹
       continuous_toFun := by fun_prop
-      map_zero_left := by simp
-      map_one_left := by simp
+      map_zero_left := by simp only [ContinuousMap.Homotopy.apply_zero, ContinuousMap.mul_apply,
+          ContinuousMap.inv_apply, implies_true]
+      map_one_left := by simp only [ContinuousMap.Homotopy.apply_one, ContinuousMap.one_apply,
+          mul_one, mul_inv_cancel, implies_true]
     }⟩
 
 private abbrev Q := Maps ⧸ nullGroup
@@ -1608,8 +1617,10 @@ private theorem project_eq {f g : Maps} (h : f.Homotopic g) : project f = projec
   exact ⟨{
     toFun := fun z ↦ (f z.2)⁻¹ * H z
     continuous_toFun := by fun_prop
-    map_zero_left := by simp
-    map_one_left := by simp
+    map_zero_left := by simp only [ContinuousMap.Homotopy.apply_zero, ContinuousMap.mul_apply,
+        ContinuousMap.inv_apply, implies_true]
+    map_one_left := by simp only [ContinuousMap.Homotopy.apply_one, inv_mul_cancel,
+        ContinuousMap.one_apply, implies_true]
   }⟩
 
 private theorem project_const (a : ThreeSphere) : project (ContinuousMap.const _ a) = 1 := by
@@ -1629,8 +1640,10 @@ private theorem project_comm (f g : Maps) : project f * project g = project g * 
   have hc : based f north 1 * based g south (-1) = based g south (-1) * based f north 1 := by
     ext x : 1
     rcases le_total 0 x.val.re with h | h
-    · simp [based, north_eq x h]
-    · simp [based, south_eq x h]
+    · simp only [based, ContinuousMap.mul_apply, ContinuousMap.comp_apply, north_eq x h,
+        ContinuousMap.inv_apply, ContinuousMap.const_apply, mul_inv_cancel, one_mul, mul_one]
+    · simp only [based, ContinuousMap.mul_apply, ContinuousMap.comp_apply, ContinuousMap.inv_apply,
+        ContinuousMap.const_apply, south_eq x h, mul_inv_cancel, mul_one, one_mul]
   rw [← project_based f north 1 north_homotopic, ← project_based g south (-1) south_homotopic,
     ← map_mul, hc, map_mul]
 

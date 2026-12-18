@@ -62,7 +62,7 @@ instance : (chainDual J N).Additive where
   map_add := by
     intros
     ext
-    simp [J.star_add]
+    simp only [dualComplex_X, unop_add, dualHom_f, add_f_apply, J.star_add]
 
 /-- The duality on `K(V)`: homotopic maps have homotopic duals. -/
 def homotopyDualAux : ChainHomotopyCategory V ⥤ (ChainHomotopyCategory V)ᵒᵖ :=
@@ -82,7 +82,7 @@ def homotopyDual : (ChainHomotopyCategory V)ᵒᵖ ⥤ ChainHomotopyCategory V :
   (homotopyDualAux J N).leftOp
 
 instance : (homotopyDual J N).Additive := by
-  dsimp [homotopyDual]
+  dsimp only [homotopyDual]
   infer_instance
 
 @[simp]
@@ -93,12 +93,12 @@ lemma dualMap_homotopyDual_quotient_map {C D : ChainComplex V ℤ} (f : C ⟶ D)
 lemma eqToHom_comp_d (D : ChainComplex V ℤ) {a b a' b' : ℤ} (ha : a = a') (hb : b = b') :
     eqToHom (congrArg D.X ha) ≫ D.d a' b' = D.d a b ≫ eqToHom (congrArg D.X hb) := by
   subst ha hb
-  simp
+  simp only [eqToHom_refl, id_comp, comp_id]
 
 lemma f_comp_eqToHom {D D' : ChainComplex V ℤ} (f : D ⟶ D') {a a' : ℤ} (h : a = a') :
     f.f a ≫ eqToHom (congrArg D'.X h) = eqToHom (congrArg D.X h) ≫ f.f a' := by
   subst h
-  simp
+  simp only [eqToHom_refl, comp_id, id_comp]
 
 /-- The canonical bidual chain isomorphism, multiplication by `ε_r = (-1)^{r(N-r)}`. -/
 @[simps]
@@ -141,7 +141,7 @@ theorem transpose_quotient_map {D : ChainComplex V ℤ} (φ : dualComplex J N D 
 
 theorem dualHom_comp_bidual_f {D : ChainComplex V ℤ} (φ : dualComplex J N D ⟶ D) (r : ℤ) :
     (dualHom J N φ ≫ bidual J N D).f r = transposeFamily J N D.X (fun s ↦ φ.f s) r := by
-  simp [transposeFamily, Linear.comp_units_smul]
+  simp only [dualComplex_X, comp_f, dualHom_f, bidual_f, Linear.comp_units_smul, transposeFamily]
 
 /-- A homotopy action of `G` on `(C, φ)` by homotopy isometries with specified homotopies
 (manuscript (5.1)): `A_1 = 1`, `A_gA_h ≃ A_{gh}`, `A_gφ ≃ φA_{g⁻¹}^*`. -/
@@ -208,7 +208,7 @@ theorem quotient_map_graphForm :
   refine Finset.sum_congr rfl fun g _ ↦ ?_
   have hι : (HomotopyCategory.quotient V _).map (biproduct.ι (fun _ : G ↦ C) g) =
       biproduct.ι _ g ≫ (graphMapIso (HomotopyCategory.quotient V _)).inv := by
-    simp
+    simp only [graphMapIso_inv, biproduct.ι_desc]
   rw [← dualMap_comp_assoc, ← hι]
   erw [Category.assoc, ← hι]
   rfl
@@ -307,7 +307,7 @@ theorem val_inv (g : PadicTail p j) : (g⁻¹).val = -g.val := rfl
 @[simp]
 theorem val_pow (g : PadicTail p j) (m : ℕ) : (g ^ m).val = m • g.val := by
   induction m with
-  | zero => simp
+  | zero => simp only [pow_zero, val_one, zero_nsmul]
   | succ m ih => rw [pow_succ, val_mul, ih, succ_nsmul]
 
 /-- An additive subgroup `A ≤ ℤ_[p]` as a subgroup of the multiplicative tail (it is `A ∩ H_j`). -/

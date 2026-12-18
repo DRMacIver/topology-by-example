@@ -771,17 +771,17 @@ theorem fold_regions (hn : HasNestedSubcontinua X) {f : X → ℝ} (hf : Continu
   let p := fun x ↦ f x + (2 * u x - 1) * δ
   have hlo (x) (hx : f x ≤ d + δ) : p x = f x - δ := by
     have h : u x = 0 := hu hx
-    dsimp [p]
+    dsimp only [p]
     rw [h]
     ring
   have hhi (x) (hx : c - δ ≤ f x) : p x = f x + δ := by
     have h : u x = 1 := hv hx
-    dsimp [p]
+    dsimp only [p]
     rw [h]
     ring
   refine ⟨A, B, p, hA, hB, hdj, by unfold p; fun_prop, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro x
-    dsimp [p]
+    dsimp only [p]
     rw [abs_le]
     constructor <;> nlinarith [(hw x).1, (hw x).2]
   · intro x hx
@@ -2297,7 +2297,7 @@ private theorem endpoints (hNest : HasNestedSubcontinua X)
     simp only [E', TautCoverChain.consolidate, mem_iUnion, mem_union, exists_prop]
     constructor
     · rintro ⟨t, ht, hxt⟩
-      dsimp [ψ] at ht
+      dsimp only [ψ] at ht
       by_cases h0 : t.val = 0
       · exact Or.inl ((Fin.ext h0 : t = ⟨0, by omega⟩) ▸ hxt)
       · simp only [h0, ↓reduceIte] at ht
@@ -2313,7 +2313,7 @@ private theorem endpoints (hNest : HasNestedSubcontinua X)
     simp only [E', TautCoverChain.consolidate, mem_iUnion, exists_prop]
     constructor
     · rintro ⟨t, ht, hxt⟩
-      dsimp [ψ] at ht
+      dsimp only [ψ] at ht
       split_ifs at ht with h0
       · have := congrArg Fin.val ht; dsimp only at this; omega
       · have : t = ⟨j.val + 1, by have := j.isLt; omega⟩ :=
@@ -3647,7 +3647,7 @@ private theorem short_lift (hst : s ≤ t) (h : q s < q t)
     simp only [he, one_mul, add_sub_cancel, g]
   · intro x hx
     refine (hsmall (g x) ?_ _ hx).trans hη.le
-    dsimp [g]
+    dsimp only [g]
     constructor <;> nlinarith [(hc x).1, (hc x).2]
 
 private theorem max_drop {i j : ℕ} {p : ℕ → ℝ}
@@ -4282,17 +4282,17 @@ private theorem extend_ordered (hl : 0 ≤ l) (hl' : l < 1) (hS : BoundedCoords 
   have htv : (t : ℝ) ≤ v := le_add_of_nonneg_right (mul_nonneg hδ.le (sub_nonneg.mpr t.property.2))
   have hst' : (s : ℝ) ≤ t := hst
   have hΔs : (s : ℝ) - u ≤ δ := by
-    dsimp [u]
+    dsimp only [u]
     nlinarith [mul_nonneg hδ.le (sub_nonneg.mpr s.property.2)]
   have hΔt : (v : ℝ) - t ≤ δ := by
-    dsimp [v]
+    dsimp only [v]
     nlinarith [mul_nonneg hδ.le t.property.1]
   change dist (liftPoint l s x.val) (liftPoint l t y.val) < 1 at hd
   rw [dist_lift, abs_of_nonpos (sub_nonpos.mpr hst')] at hd
   have hg : 0 < (s : ℝ) - u + ((v : ℝ) - t) := by
     have hgap : 0 < (s : ℝ) + (1 - t) := by
       linarith [show 0 ≤ dist (horizontal l s x.val) (horizontal l t y.val) from dist_nonneg]
-    dsimp [u, v]
+    dsimp only [u, v]
     nlinarith [mul_pos hδ hgap]
   have hs := horizontal_height hl hS s u x
   have ht := horizontal_height hl hS t v y

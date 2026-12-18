@@ -387,14 +387,16 @@ theorem code_le (p : X → ExtOrd) (d : X) : code p d ≤ Fintype.card X := by
 
 theorem code_zero (p : X → ExtOrd) (d : X) : code p d = 0 ↔ p d = ⊥ := by
   classical
-  simp [code]
+  simp only [code, ite_eq_left_iff, Nat.add_eq_zero_iff, one_ne_zero, and_false, imp_false,
+      Decidable.not_not]
 
 theorem code_order (p : X → ExtOrd) (d e : X) : code p d ≤ code p e ↔ p d ≤ p e := by
   classical
   by_cases hd : p d = ⊥
-  · simp [code, hd]
+  · simp only [code, hd, ↓reduceIte, zero_le, bot_le]
   by_cases he : p e = ⊥
-  · simp [code, hd, he]
+  · simp only [code, hd, ↓reduceIte, he, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero,
+      and_false, le_bot_iff]
   simp only [code, hd, he, ↓reduceIte, Nat.add_le_add_iff_right]
   exact FreshSourceSlots.rank_le_iff p d e
 
@@ -718,9 +720,9 @@ theorem code_eq_of_agree_lt {p q : X → ExtOrd} {h : ExtOrd}
     ext e
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     calc
-      p e < p d ↔ min (p e) h < p d := by simp [min_lt_iff, not_lt_of_ge hd.le]
+      p e < p d ↔ min (p e) h < p d := by simp only [min_lt_iff, not_lt_of_ge hd.le, or_false]
       _ ↔ min (q e) h < p d := by rw [hpq e]
-      _ ↔ q e < p d := by simp [min_lt_iff, not_lt_of_ge hd.le]
+      _ ↔ q e < p d := by simp only [min_lt_iff, not_lt_of_ge hd.le, or_false]
       _ ↔ q e < q d := by rw [he]
   simp only [NormalizedProfileFamily.code, he, hr]
 
@@ -728,7 +730,7 @@ theorem decode_cap_le {p q : X → ExtOrd} {C h : ExtOrd}
     (hpq : SourcePrefixRows.Agree p q h) (i : ℕ) :
     min (decode p C i) h ≤ decode q C i := by
   by_cases hi : i = 0
-  · subst i; simp
+  · subst i; simp only [decode_zero, bot_le, inf_of_le_left, Std.le_refl]
   apply le_decode hi ((min_le_left _ _).trans (decode_bound _ _ _))
   intro d hd
   by_cases hq : q d < h
@@ -860,7 +862,7 @@ theorem selected_agreement (profiles : Q → X → ℕ) {p q : X → ExtOrd} {C 
   | inr c =>
     change min (decode p C _) h = min (decode q C _) h
     by_cases hh : h = ⊥
-    · subst h; simp
+    · subst h; simp only [bot_le, inf_of_le_right]
     have hpos := bot_lt_iff_ne_bot.mpr hh
     let H := Fintype.card X + 1
     let e := FiniteProfileControllers.cut H (rankCode p) (rankCode q)

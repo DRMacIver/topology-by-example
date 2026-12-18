@@ -147,7 +147,7 @@ theorem isClosed_stoneRO_set :
   have h3 : IsClosed {u : RO Y → Bool | ∀ a b : RO Y, u (roInf a b) = (u a && u b)} := by
     have : {u : RO Y → Bool | ∀ a b : RO Y, u (roInf a b) = (u a && u b)} =
         ⋂ a : RO Y, ⋂ b : RO Y, {u : RO Y → Bool | u (roInf a b) = (u a && u b)} := by
-      ext u; simp
+      ext u; simp only [Subtype.forall, mem_ofPred_eq, mem_iInter]
     rw [this]
     exact isClosed_iInter fun a ↦ isClosed_iInter fun b ↦
       isClosed_eq (continuous_apply (roInf a b))
@@ -158,7 +158,7 @@ theorem isClosed_stoneRO_set :
   have h4 : IsClosed {u : RO Y → Bool | ∀ a : RO Y, u (roCompl a) = !(u a)} := by
     have : {u : RO Y → Bool | ∀ a : RO Y, u (roCompl a) = !(u a)} =
         ⋂ a : RO Y, {u : RO Y → Bool | u (roCompl a) = !(u a)} := by
-      ext u; simp
+      ext u; simp only [Subtype.forall, mem_ofPred_eq, mem_iInter]
     rw [this]
     exact isClosed_iInter fun a ↦
       isClosed_eq (continuous_apply (roCompl a))
@@ -172,7 +172,7 @@ theorem isClosed_stoneRO_set :
       {u | u roBot = false} ∩ ({u | u roTop = true} ∩
         ({u | ∀ a b : RO Y, u (roInf a b) = (u a && u b)} ∩
           {u | ∀ a : RO Y, u (roCompl a) = !(u a)})) := by
-    ext u; simp
+    ext u; simp only [Subtype.forall, mem_ofPred_eq, mem_inter_iff]
   rw [heq]
   exact h1.inter (h2.inter (h3.inter h4))
 
@@ -189,16 +189,17 @@ theorem isClopen_clopen (a : RO Y) : IsClopen (clopen a) := by
   exact ⟨(isClosed_discrete {true}).preimage hcont, (isOpen_discrete {true}).preimage hcont⟩
 
 theorem clopen_bot : clopen (roBot : RO Y) = ∅ := by
-  ext u; simp [clopen, u.property.1]
+  ext u; simp only [clopen, mem_ofPred_eq, u.property.1, Bool.false_eq_true, mem_empty_iff_false]
 
 theorem clopen_top : clopen (roTop : RO Y) = univ := by
-  ext u; simp [clopen, u.property.2.1]
+  ext u; simp only [clopen, mem_ofPred_eq, u.property.2.1, mem_univ]
 
 theorem clopen_inter (a b : RO Y) : clopen (roInf a b) = clopen a ∩ clopen b := by
-  ext u; simp [clopen, u.property.2.2.1]
+  ext u; simp only [clopen, mem_ofPred_eq, u.property.2.2.1, Bool.and_eq_true, mem_inter_iff]
 
 theorem clopen_compl (a : RO Y) : clopen (roCompl a) = (clopen a)ᶜ := by
-  ext u; simp [clopen, u.property.2.2.2]
+  ext u; simp only [clopen, mem_ofPred_eq, u.property.2.2.2, Bool.not_eq_eq_eq_not, Bool.not_true,
+      mem_compl_iff, Bool.not_eq_true]
 
 theorem clopen_mono {a b : RO Y} (h : a.val ⊆ b.val) : clopen a ⊆ clopen b := by
   intro u hua
@@ -206,7 +207,7 @@ theorem clopen_mono {a b : RO Y} (h : a.val ⊆ b.val) : clopen a ⊆ clopen b :
   have h1 := u.property.2.2.1 a b
   rw [heq, hua] at h1
   change u.val b = true
-  simpa using h1.symm
+  simpa only [Bool.true_and] using h1.symm
 
 /-- The basic clopen sets `{clopen a | a : RO Y}` form a topological basis of `StoneRO Y`. -/
 theorem isTopologicalBasis_clopen : IsTopologicalBasis (range (clopen (Y := Y))) := by
@@ -221,8 +222,9 @@ theorem isTopologicalBasis_clopen : IsTopologicalBasis (range (clopen (Y := Y)))
     have hlit : ∀ a : RO Y, u ∈ clopen (lit a) := by
       intro a
       by_cases ha : u.val a = true
-      · simp [lit, clopen, ha]
-      · simp [lit, clopen, ha, u.property.2.2.2]
+      · simp only [clopen, ha, ↓reduceIte, mem_ofPred_eq, lit]
+      · simp only [clopen, ha, Bool.false_eq_true, ↓reduceIte, mem_ofPred_eq, u.property.2.2.2,
+          Bool.not_false, lit]
     have hbig_ex : ∀ J : Finset (RO Y), ∃ big : RO Y, clopen big = ⋂ a ∈ J, clopen (lit a) := by
       intro J
       induction J using Finset.induction_on with
@@ -323,10 +325,10 @@ theorem exists_convergent_mem {y : Y} {a : RO Y} (hy : y ∈ closure a.val) :
         have hempty : (∅ : Set Y) ∈ (F : Filter Y) :=
           disjoint_iff_inter_eq_empty.1 hdisj ▸ Filter.inter_mem hb hcb
         exact Filter.empty_notMem (F : Filter Y) hempty
-      simp [f, hb, hnot]
+      simp only [hnot, decide_false, hb, decide_true, Bool.not_true, f]
     · have hcb : (roCompl b).val ∈ F :=
         (Ultrafilter.union_mem_iff.1 hdense_mem).resolve_left hb
-      simp [f, hb, hcb]
+      simp only [hcb, decide_true, hb, decide_false, Bool.not_false, f]
   refine ⟨⟨f, hf_bot, hf_top, hf_inf, hf_compl⟩, ?_, ?_⟩
   · intro b hyb
     simp only [f, decide_eq_true_eq]
@@ -372,7 +374,7 @@ theorem mem_closure_of_clopen {p : Space Y} {a : RO Y} (h : p.val.2.val a = true
   by_contra hnot
   have h1 := p.property (roCompl a) hnot
   rw [p.val.2.property.2.2.2 a, h] at h1
-  simp at h1
+  simp only [Bool.not_true, Bool.false_eq_true] at h1
 
 /-- `Space Y` is a closed subspace of `Y × StoneRO Y`. -/
 theorem isClosed_space_set :
@@ -441,7 +443,7 @@ theorem toStone_injective [T2Space Y] : Injective (toStone (Y := Y)) := by
     change (toStone p).val (roCompl a) = true
     rw [hpq]; exact h2
   rw [p.val.2.property.2.2.2 a, h1] at h2'
-  simp at h2'
+  simp only [Bool.not_true, Bool.false_eq_true] at h2'
 
 /-- For regular Hausdorff `Y`, `toStone : Space Y → StoneRO Y` is a topological embedding. -/
 theorem isEmbedding_toStone [T2Space Y] [RegularSpace Y] : IsEmbedding (toStone (Y := Y)) := by
@@ -551,7 +553,7 @@ theorem extremallyDisconnected [T2Space Y] [RegularSpace Y] :
     rcases mem_iUnion₂.1 hzU with ⟨a, haS, hza⟩
     obtain ⟨q, hq⟩ := (preimage_clopen_nonempty_iff (roInf a c)).2 ⟨z, hza, hzc⟩
     have hq' : q ∈ toStone ⁻¹' clopen a ∧ q ∈ toStone ⁻¹' clopen c := by
-      simpa [clopen_inter] using hq
+      simpa only [mem_preimage, clopen_inter, preimage_inter, mem_inter_iff] using hq
     exact ⟨q, hcV hq'.2, haS hq'.1⟩
 
 /-- If `Y` is `σ`-compact, so is `Space Y`. -/

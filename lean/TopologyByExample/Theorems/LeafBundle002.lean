@@ -468,7 +468,7 @@ private theorem wedge_failure [PerfectlyNormalSpace X] [PreirreducibleSpace Y] [
       ext a
       constructor
       · rintro rfl
-        simpa using hg
+        simpa only [mem_preimage, inl_base] using hg
       · intro ha
         by_contra hax
         exact disjoint_left.mp hd (by simpa using hax) ha
@@ -848,7 +848,7 @@ theorem nested : SemiSimple NestedRectangles := by
   have hl := countable_widths.isTotallyDisconnected _ (range_subset_iff.mpr
     fun u ↦ levels (p u)) (isPreconnected_range (cont_level.comp p.continuous))
   have hm (u) : max |A (p u)| |B (p u)| = level (p u) := by
-    simp [A,B,abs_mul,hs,ht,he,level]
+    simp only [abs_mul, hs, one_mul, ht, he, level, A, B]
   apply project p (ha.sub hb)
   intro u v huv
   have h' : level (p v) = level (p u) := hl (mem_range_self _) (mem_range_self _)
@@ -982,7 +982,8 @@ theorem limits_of_dimension {X : Type*} [TopologicalSpace X] [T1Space X] {n : �
   intro hi
   let U : Fin (n + 2) → Set X := fun i ↦ (p '' {i}ᶜ)ᶜ
   have ho (i) : IsOpen (U i) := ((toFinite _).image p).isClosed.isOpen_compl
-  have hu (i j) : p i ∈ U j ↔ i = j := by simp [U, hi.mem_set_image]
+  have hu (i j) : p i ∈ U j ↔ i = j := by simp only [mem_compl_iff, hi.mem_set_image,
+      mem_singleton_iff, Decidable.not_not, U]
   have hc : ⋃ i, U i = univ := by
     apply eq_univ_of_forall
     intro x
@@ -998,7 +999,8 @@ theorem limits_of_dimension {X : Type*} [TopologicalSpace X] [T1Space X] {n : �
     eventually_all.mpr fun i ↦ (ht i) ((hv i).mem_nhds (hp i))
   obtain ⟨k, hk⟩ := hall.exists
   have hu' : {i | v k ∈ V i} = univ := eq_univ_of_forall hk
-  simpa [hu'] using hord (v k)
+  simpa only [hu', ncard_univ, Nat.card_eq_fintype_card, Fintype.card_fin, add_le_add_iff_left,
+      Nat.not_ofNat_le_one] using hord (v k)
 
 namespace KannanLimits
 
@@ -1071,7 +1073,8 @@ instance : T1Space Space := by
       rw [show extra ⁻¹' {old x}ᶜ = univ by ext z; simp]
       exact isOpen_univ
   intro _ _
-  have hi : Function.Injective roots := fun i j e ↦ by simpa [roots] using e
+  have hi : Function.Injective roots := fun i j e ↦ by simpa only [roots, old.injEq, pt.injEq,
+      Nat.cast_inj, and_true] using e
   have hf := ((finite_singleton p).preimage hi.injOn).compl_mem_cofinite
   rw [Nat.cofinite_eq_atTop] at hf
   exact hf
@@ -1128,7 +1131,7 @@ private theorem classify {f : Kannan.Space → Space} (hf : Continuous f)
       | extra y => exact ⟨y, rfl⟩
       | old y =>
         have : x ∈ f ⁻¹' range old := ⟨y, h.symm⟩
-        simp [hem] at this
+        simp only [hem, mem_empty_iff_false] at this
     choose g hg using hx
     have hg' : Continuous g := by
       apply continuous_def.mpr
@@ -1163,11 +1166,11 @@ private theorem countable_from : Countable C(Kannan.Space, Space) := by
   have hg : ∀ y, project (g y) = t := fun y ↦ (DFunLike.congr_fun he.symm y).trans (hc y)
   rcases classify f.continuous hc with hf | hf <;>
     rcases classify g.continuous hg with hg | hg
-  · simp [hf, hg]
+  · simp only [hf, hg]
   · have h := (hb.trans (hg bot)).trans ht.symm
-    simp [hf] at h
+    simp only [hf, extra.injEq, reduceCtorEq] at h
   · have h := (hb.symm.trans (hf bot)).trans ht
-    simp [hg] at h
+    simp only [hg, extra.injEq, reduceCtorEq] at h
   exact (hf x).trans (ht.trans (hg x).symm)
 
 /-- A map on the union is determined by its restrictions to the two copies. -/
@@ -1261,7 +1264,8 @@ private theorem ordinary (a x : L) (h : x ≠ a) : ContinuousAt (cut a) ↑x := 
         | coe b =>
           simpa [preimage, Iio, Ioi] using
             And.intro (isOpen_Ioi (a := b)) (isOpen_Iio (a := b))
-      · simp [preimage]
+      · simp only [preimage, mem_Ioi, toLex_lt_toLex, Sum.lex_inr_inl, ofPred_false, isOpen_empty,
+          mem_Iio, sep, ofPred_true, isOpen_univ, and_self]
     apply hc.continuousAt.congr
     filter_upwards [Ioi_mem_nhds h] with y hy
     exact (ite_eq_right (show a < y from hy).not_gt).symm
@@ -1278,9 +1282,10 @@ private theorem endpoint (a : L) : ContinuousAt (cut a) ∞ := by
     filter_upwards [LongCircle.hasBasis_nhds_infty.mem_of_mem (i := (a, b)) trivial]
     rintro _ (⟨x, hx, rfl⟩ | rfl)
     · by_cases h : x < a
-      · simp [cut, OnePoint.rec, h]
+      · simp only [cut, OnePoint.rec, h, ↓reduceIte, toLex_lt_toLex, sep]
       · have h' : b < x := lt_of_not_ge fun he ↦ hx ⟨not_lt.mp h, he⟩
-        simp [cut, OnePoint.rec, h, h']
+        simp only [cut, OnePoint.rec, h, ↓reduceIte, toLex_lt_toLex, Sum.lex_inl_inl,
+            WithTop.coe_lt_coe, h']
     · exact hz
   · intro z hz
     obtain ⟨b | b, rfl⟩ := toLex.surjective z
@@ -1289,8 +1294,8 @@ private theorem endpoint (a : L) : ContinuousAt (cut a) ∞ := by
     rintro _ (⟨x, hx, rfl⟩ | rfl)
     · by_cases h : x < a
       · have h' : x < b := lt_of_not_ge fun he ↦ hx ⟨he, h.le⟩
-        simp [cut, OnePoint.rec, h, h']
-      · simp [cut, OnePoint.rec, h]
+        simp only [cut, OnePoint.rec, h, ↓reduceIte, toLex_lt_toLex, Sum.lex_inr_inr, h']
+      · simp only [cut, OnePoint.rec, h, ↓reduceIte, toLex_lt_toLex, sep]
     · exact hz
 
 /-- Remove an open interval from the long circle and put the upper tail
@@ -1384,7 +1389,7 @@ theorem inr_mem_of_glue_mem [UltraconnectedSpace Y] (hy₀ : IsClosed ({y₀} : 
     (y : Y) :
     inr y ∈ U := by
   have h1 : IsOpen (inr ⁻¹' U : Set Y) := hU.2
-  have h2 : y₀ ∈ (inr ⁻¹' U : Set Y) := by simpa using h
+  have h2 : y₀ ∈ (inr ⁻¹' U : Set Y) := by simpa only [mem_preimage, inr_base] using h
   have := eq_univ_of_mem hy₀ h1 h2
   have h3 : y ∈ (inr ⁻¹' U : Set Y) := this ▸ mem_univ y
   exact h3
@@ -1408,7 +1413,7 @@ def contraction [UltraconnectedSpace Y] (hy₀ : IsClosed ({y₀} : Set Y)) :
       have hw2 : w ∈ range (inl : X → WedgeAt X Y x₀ y₀) ∪ range inr := by
         rw [hs]; trivial
       rcases hw2 with ⟨x, rfl⟩ | ⟨y, rfl⟩
-      · simpa using hw'
+      · simpa only [retractLeft_inl] using hw'
       · rw [retractLeft_inr, inl_base] at hw'
         exact inr_mem_of_glue_mem hy₀ hU hw' y
     have : (fun p : unitInterval × WedgeAt X Y x₀ y₀ ↦
@@ -1417,7 +1422,8 @@ def contraction [UltraconnectedSpace Y] (hy₀ : IsClosed ({y₀} : Set Y)) :
           (univ ×ˢ ((fun w : WedgeAt X Y x₀ y₀ ↦ inl (retractLeft w)) ⁻¹' U)) := by
       ext ⟨t, w⟩
       by_cases ht : t = 1
-      · simp [ht]
+      · simp only [ht, mem_preimage, ↓reduceIte, mem_union, mem_prod, mem_compl_iff,
+          mem_singleton_iff, not_true_eq_false, false_and, mem_univ, true_and, false_or]
       · simp only [ht, ite_false, mem_preimage, mem_union, mem_prod, mem_compl_iff,
           mem_singleton_iff, not_false_eq_true, true_and, mem_univ]
         constructor
@@ -1427,8 +1433,8 @@ def contraction [UltraconnectedSpace Y] (hy₀ : IsClosed ({y₀} : Set Y)) :
           · exact hVU h
     rw [this]
     exact (isOpen_compl_singleton.prod hU).union (isOpen_univ.prod hV)
-  map_zero_left w := by simp
-  map_one_left w := by simp
+  map_zero_left w := by simp only [zero_ne_one, ↓reduceIte, id_apply]
+  map_one_left w := by simp only [↓reduceIte, comp_apply, coe_mk]
 
 /-- Collapsing an ultraconnected summand is a homotopy equivalence. -/
 def homotopyEquivLeft [UltraconnectedSpace Y] (hy₀ : IsClosed ({y₀} : Set Y)) :
@@ -1505,7 +1511,8 @@ theorem exists_retract_left :
       C(WedgeAt X Y (canonicalBasepoint hX) (canonicalBasepoint hY), X)).comp
       (equivWedgeAt (X := X) (Y := Y)).toContinuousMap,
     fun x ↦ ?_⟩
-  simp
+  simp only [comp_apply, coe_mk, Homeomorph.coe_toContinuousMap, Homeomorph.apply_symm_apply,
+      retractLeft_inl]
 
 /-- The right summand is a retract of the closed-point wedge. -/
 theorem exists_retract_right :
@@ -1517,7 +1524,8 @@ theorem exists_retract_right :
       C(WedgeAt X Y (canonicalBasepoint hX) (canonicalBasepoint hY), Y)).comp
       (equivWedgeAt (X := X) (Y := Y)).toContinuousMap,
     fun y ↦ ?_⟩
-  simp
+  simp only [comp_apply, coe_mk, Homeomorph.coe_toContinuousMap, Homeomorph.apply_symm_apply,
+      retractRight_inr]
 
 /-- A closed-point wedge with an ultraconnected nontrivial right summand that has an isolated point
 has an isolated point. -/
@@ -1539,7 +1547,7 @@ theorem hasIsolatedPoint_wedge_of_ultraconnected [UltraconnectedSpace Y] [Nontri
     WedgeAt.isOpen_image_inr_of_notMem hy (by simpa using hne.symm)
   refine (Homeomorph.hasIsolatedPoint_iff (equivWedgeAt (X := X) (Y := Y))).mpr
     ⟨⟨WedgeAt.inr y, ?_⟩⟩
-  simpa [image_singleton] using hopen
+  simpa only [image_singleton] using hopen
 
 /-- A closed-point wedge with an ultraconnected nontrivial left summand that has an isolated point
 has an isolated point. -/
@@ -1561,7 +1569,7 @@ theorem hasIsolatedPoint_wedge_of_ultraconnected_left [UltraconnectedSpace X] [N
     WedgeAt.isOpen_image_inl_of_notMem hx (by simpa using hne.symm)
   refine (Homeomorph.hasIsolatedPoint_iff (equivWedgeAt (X := X) (Y := Y))).mpr
     ⟨⟨WedgeAt.inl x, ?_⟩⟩
-  simpa [image_singleton] using hopen
+  simpa only [image_singleton] using hopen
 
 /-- A closed-point wedge whose left summand has no isolated point is Baire only if the left summand
 is Baire. -/
@@ -1587,7 +1595,7 @@ theorem baireSpace_left_of_wedge (hi : ¬ HasIsolatedPoint X)
       refine Subset.antisymm hsub ?_
       have : u = x₀ := hsub hu
       subst this
-      simpa using hu
+      simpa only [singleton_subset_iff] using hu
     exact hi ⟨⟨x₀, hU1 ▸ hU⟩⟩
   have hemb : Topology.IsOpenEmbedding
       (fun a : A ↦ (WedgeAt.inl a.val : WedgeAt X Y x₀ y₀)) := by

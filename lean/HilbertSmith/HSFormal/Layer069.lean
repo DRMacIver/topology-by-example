@@ -51,7 +51,8 @@ theorem IsSignTail.units_smul {s : Tail} (hs : IsSignTail s) (u : ℤˣ) : IsSig
   | h s =>
   rw [Units.smul_def, ← Germ.coe_smul, isSignTail_coe]
   filter_upwards [isSignTail_coe.mp hs] with i hi
-  simpa [smul_eq_mul] using (Units.isUnit u).mul hi
+  simpa only [Pi.smul_apply, Int.zsmul_eq_mul, IsUnit.mul_iff, Units.isUnit,
+      true_and] using (Units.isUnit u).mul hi
 
 theorem isSignTail_units_smul_iff {s : Tail} (u : ℤˣ) : IsSignTail (u • s) ↔ IsSignTail s :=
   ⟨fun h ↦ by simpa [smul_smul] using h.units_smul u⁻¹, fun h ↦ h.units_smul u⟩
@@ -69,7 +70,8 @@ theorem iterDown_eq_of_steps (C : ℕ → InvCat) (d : ℤ)
     𝕃.iterDown C d f n (x n) =
       (∏ k ∈ Finset.range n, u k) • 𝕃.castDeg (C 0) (by simp) (x 0) := by
   induction n with
-  | zero => simp [iterDown]
+  | zero => simp only [Int.cast_ofNat_Int, iterDown, AddEquiv.toAddMonoidHom_eq_coe,
+      AddMonoidHom.coe_ofClass, Finset.range_zero, Finset.prod_empty, one_smul]
   | succ n ih =>
     simp only [iterDown, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom]
     rw [hx, Units.smul_def, map_zsmul, ih, ← Units.smul_def, smul_smul, Finset.prod_range_succ,
@@ -276,9 +278,9 @@ theorem cutDefect_term₁ (hφ : IsSymm hW φ) (σ τ κ : W.X) :
       -(W.d σ κ * φ.f κ τ) := by
   rw [← (isSymm_iff φ).mp hφ τ κ, dual_d_apply]
   by_cases hd : W.d σ κ = 0
-  · simp [hd]
+  · simp only [hd, mul_zero, zero_mul, neg_zero]
   by_cases h0 : φ.f κ τ = 0
-  · simp [h0]
+  · simp only [h0, mul_zero, zero_mul, neg_zero]
   have e₁ := W.d_deg _ _ hd
   have e₂ := φ.deg0 _ _ h0
   change (W.deg κ : ℤ) = ((N + 1 - W.deg τ : ℕ) : ℤ) + 0 at e₂
@@ -292,9 +294,9 @@ theorem cutDefect_term₂ (hφ : IsSymm hW φ) (σ τ κ : W.X) :
       φ.f σ κ * (W.dual (N + 1) hW).d κ τ := by
   rw [← (isSymm_iff φ).mp hφ κ σ, dual_d_apply]
   by_cases hd : W.d τ κ = 0
-  · simp [hd]
+  · simp only [hd, zero_mul, neg_zero, mul_zero]
   by_cases h0 : φ.f σ κ = 0
-  · simp [h0]
+  · simp only [h0, mul_zero, neg_zero, zero_mul]
   have e₁ := W.d_deg _ _ hd
   have e₂ := φ.deg0 _ _ h0
   change (W.deg σ : ℤ) = ((N + 1 - W.deg κ : ℕ) : ℤ) + 0 at e₂
@@ -310,7 +312,7 @@ theorem cutDefect_symm (hφ : IsSymm hW φ) (P : W.X → Prop) [DecidablePred P]
   rw [cutDefect_apply, cutDefect_apply, Finset.mul_sum]
   refine Finset.sum_congr rfl fun κ _ ↦ ?_
   split_ifs
-  · simp
+  · simp only [mul_zero]
   · rw [mul_sub, sub_eq_add_neg, ← mul_neg, cutDefect_term₁ hφ, cutDefect_term₂ hφ]
     ring
 
@@ -433,9 +435,9 @@ theorem cutDefect_add (hcov : ∀ σ, A σ ∨ B σ) (σ τ : {σ // A σ ∧ B 
   rw [cutDefect_apply, cutDefect_apply, cutDefect_apply, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun κ _ ↦ ?_
   by_cases hAκ : A κ <;> by_cases hBκ : B κ
-  · simp [hAκ, hBκ]
-  · simp [hAκ, hBκ]
-  · simp [hAκ, hBκ]
+  · simp only [hAκ, ↓reduceIte, hBκ, add_zero, and_self]
+  · simp only [hAκ, ↓reduceIte, hBκ, Matrix.smul_apply, smul_eq_mul, zero_add, and_false]
+  · simp only [hAκ, ↓reduceIte, Matrix.smul_apply, smul_eq_mul, hBκ, add_zero, and_true]
   · exact ((hcov κ).elim hAκ hBκ).elim
 
 /-- **The A-pair and the B-pair have opposite boundaries up to homotopy**: on `Σ = A ∩ B`,
@@ -464,7 +466,8 @@ def cutBdHtpy (hcov : ∀ σ, A σ ∨ B σ)
     rw [Matrix.sub_apply]
     change cutBd hW φ A (fun σ ↦ A σ ∧ B σ) hA.isLocallyClosed (fun _ h ↦ h.1) σ τ -
       ((-1 : ℚ) • cutBd hW φ B (fun σ ↦ A σ ∧ B σ) hB.isLocallyClosed (fun _ h ↦ h.2)) σ τ = _
-    simp [cutBd]
+    simp only [cutBd, submatrix_apply, Matrix.smul_apply, smul_eq_mul, neg_mul, one_mul,
+        sub_neg_eq_add]
 
 end TwoSides
 
@@ -598,9 +601,12 @@ theorem exists_split [IsIsometricSMul H X] {A B : Set X} (hAinv : ∀ h : H, h �
       by_cases hca' : c = a
       · subst hca'
         by_cases hPr : Pr i c.1
-        · simp [hPr] at hca
+        · simp only [sub_val, diagProj_val, id_val, Matrix.sub_apply, Matrix.diagonal_apply_eq,
+            hPr, ↓reduceIte, Matrix.one_apply_eq, sub_self, ne_eq, not_true_eq_false] at hca
         · exact ⟨rfl, hPr⟩
-      · simp [Matrix.diagonal_apply_ne _ hca', Matrix.one_apply_ne hca'] at hca
+      · simp only [sub_val, diagProj_val, id_val, Matrix.sub_apply,
+          Matrix.diagonal_apply_ne _ hca', Matrix.one_apply_ne hca', sub_self, ne_eq,
+          not_true_eq_false] at hca
     obtain ⟨rfl, hPr⟩ := hc
     have h := hmin i c
     rw [min_eq_right (not_le.mp hPr).le, ← hinv hBinv i c] at h
@@ -882,7 +888,8 @@ theorem map_supportTensorHom_tau [ContinuousConstSMul H X] (𝕃 : LowerLTheory)
     (Ψ := supportTensorHom (1 : H →* Equiv.Perm H) S) ⟨e, he⟩ n).trans
     ((𝕃.map_finSum (isFinSum_trivial S) n).trans (AddMonoidHom.ext fun x ↦ ?_))
   erw [AddMonoid.End.natCast_apply]
-  simp [𝕃.map_id]
+  simp only [𝕃.map_id, Finset.sum_const, Finset.card_univ, AddMonoidHom.smul_apply,
+      AddMonoidHom.id_apply]
 
 omit [CompactSpace X] [IsIsometricSMul H X] [Fintype H] in
 theorem pow_eq_zero_of_semiconj {M N : Type*} [AddCommGroup M] [AddCommGroup N] (E : M ≃+ N)

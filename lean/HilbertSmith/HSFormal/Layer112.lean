@@ -402,7 +402,8 @@ lemma aMap_comm (C : ChainComplex A ℤ) :
     (NatTrans.mapHomologicalComplex κE _).app C ≫ L.g C =
       H.g C ≫ (NatTrans.mapHomologicalComplex κV _).app C := by
   ext i
-  simp [comp_sub, hκ]
+  simp only [Functor.mapHomologicalComplex_obj_X, comp_f, NatTrans.mapHomologicalComplex_app_f,
+      LineData.g_f, comp_sub, comp_id, hκ, sub_comp, g_f]
 
 /-- The chain map `H.cx C ⟶ L.cx C` of an embedding `(κE, κV)`. -/
 def aMap (C : ChainComplex A ℤ) : H.cx C ⟶ L.cx C :=
@@ -413,22 +414,26 @@ variable {H L κE κV}
 @[reassoc (attr := simp)]
 lemma inlX_aMap (C : ChainComplex A ℤ) (i k : ℤ) (hk : (ComplexShape.down ℤ).Rel i k) :
     inlX (H.g C) k i hk ≫ (H.aMap L κE κV hκ C).f i = κE.app (C.X k) ≫ inlX (L.g C) k i hk := by
-  simp [aMap]
+  simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, aMap, inlX_coneMap_f,
+      NatTrans.mapHomologicalComplex_app_f]
 
 @[reassoc (attr := simp)]
 lemma inrX_aMap (C : ChainComplex A ℤ) (i : ℤ) :
     inrX (H.g C) i ≫ (H.aMap L κE κV hκ C).f i = κV.app (C.X i) ≫ inrX (L.g C) i := by
-  simp [aMap]
+  simp only [Functor.mapHomologicalComplex_obj_X, homotopyCofiber_X, aMap, inrX_coneMap_f,
+      NatTrans.mapHomologicalComplex_app_f]
 
 @[reassoc (attr := simp)]
 lemma aMap_fstX (C : ChainComplex A ℤ) (i k : ℤ) (hk : (ComplexShape.down ℤ).Rel i k) :
     (H.aMap L κE κV hκ C).f i ≫ fstX (L.g C) i k hk = fstX (H.g C) i k hk ≫ κE.app (C.X k) := by
-  simp [aMap]
+  simp only [homotopyCofiber_X, Functor.mapHomologicalComplex_obj_X, aMap, coneMap_f_fstX,
+      NatTrans.mapHomologicalComplex_app_f]
 
 @[reassoc (attr := simp)]
 lemma aMap_sndX (C : ChainComplex A ℤ) (i : ℤ) :
     (H.aMap L κE κV hκ C).f i ≫ sndX (L.g C) i = sndX (H.g C) i ≫ κV.app (C.X i) := by
-  simp [aMap]
+  simp only [homotopyCofiber_X, Functor.mapHomologicalComplex_obj_X, aMap, coneMap_f_sndX,
+      NatTrans.mapHomologicalComplex_app_f]
 
 @[reassoc]
 lemma star_fstX_star_aMap (C : ChainComplex A ℤ) {i k : ℤ} (hk : (ComplexShape.down ℤ).Rel i k) :

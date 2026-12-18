@@ -162,8 +162,10 @@ private theorem discrete_image [T2Space X] {f : ℝ → X} (h : OnlyPrincipal f)
   refine ⟨_, hc.isOpen_compl, ?_⟩
   ext x
   by_cases hxy : x = y
-  · simp [hxy, hy]
-  · simp [hxy]
+  · simp only [hxy, mem_inter_iff, mem_compl_iff, Set.mem_sdiff, hy, mem_singleton_iff,
+      not_true_eq_false, and_false, not_false_eq_true, and_self]
+  · simp only [mem_inter_iff, mem_compl_iff, Set.mem_sdiff, mem_image, mem_Icc, mem_singleton_iff,
+      hxy, not_false_eq_true, and_true, not_exists, not_and, and_imp, iff_false, imp_self]
 
 /-- Apply Jones's lemma inside the closure of a countable set. -/
 private theorem jones [NormalSpace X] {s : Set X}
@@ -359,10 +361,10 @@ theorem o_tight_image (e : X ≃ₜ Y) (h : IsCountablyOTight X) : IsCountablyOT
   intro U y hu hy
   have hpre : (⋃₀ ((fun A ↦ e ⁻¹' A) '' U)) = e ⁻¹' (⋃₀ U) := by
     ext x
-    simp
+    simp only [sUnion_image, mem_iUnion, mem_preimage, exists_prop, preimage_sUnion]
   have hcl : e.symm y ∈ closure (⋃₀ ((fun A ↦ e ⁻¹' A) '' U)) := by
     rw [hpre, ← e.preimage_closure]
-    simpa using hy
+    simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hy
   obtain ⟨V, hV, hcnt, hx⟩ :=
     h _ _ (by rintro _ ⟨A, hA, rfl⟩; exact (hu A hA).preimage e.continuous) hcl
   refine ⟨(fun A ↦ e '' A) '' V, ?_, hcnt.image _, ?_⟩
@@ -430,9 +432,9 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp0502
 
 theorem width_first : width 1 = 6 := by
   have h : N 1 = 6 := by decide
-  simp [width, h]
+  simp only [width, h, Nat.cast_ofNat]
 
-theorem saw_zero (t : ℝ) : saw 0 t = fold t := by simp [saw, width_zero]
+theorem saw_zero (t : ℝ) : saw 0 t = fold t := by simp only [saw, width_zero, div_one, one_mul]
 
 theorem height_core (x : core) : height x.val = atLevel 0 x := rfl
 
@@ -768,7 +770,7 @@ theorem propagate {L : ℝ} (hL : 1 ≤ L) (hl : ∀ x y, |f x - f y| ≤ L * |x
     (hj : IsConnected J) (hz : (I ∩ J).Nonempty) (hr : p.t ≤ r) (h : Comparable r I J) :
     Comparable ((5 * L) ^ n * r) ((f ∘ p.move)^[n] '' I) ((f ∘ p.move)^[n] '' J) := by
   induction n generalizing I J r with
-  | zero => simpa using h
+  | zero => simpa only [pow_zero, one_mul, iterate_zero, id_eq, image_id_eq] using h
   | succ n ih =>
     let g := f ∘ p.move
     have hg : Continuous g := hf.comp p.cont
@@ -802,7 +804,7 @@ theorem adjusted (hf : Stage f) : Stage (f ∘ p.move) := by
 theorem growth (hf : Stage f) (ci : IsCompact I) (hi : IsConnected I) (n : ℕ) :
     (3 / 2) ^ n * diam I ≤ diam (f^[n] '' I) := by
   induction n generalizing I with
-  | zero => simp
+  | zero => simp only [pow_zero, one_mul, iterate_zero, id_eq, image_id_eq, Std.le_refl]
   | succ n ih =>
     have hc := hf.lip.choose_spec.continuous
     rw [iterate_succ, image_comp, pow_succ, mul_assoc]

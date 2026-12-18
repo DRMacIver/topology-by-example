@@ -168,7 +168,7 @@ theorem exists_next_planeStage (f : ℕ → C(I, I))
   let δ : Fin (n + 1) → ℝ := fun i ↦ P.radius i / 2 / 2 ^ n
   have hδ (i : Fin (n + 1)) : 0 < δ i := by
     have := P.radius_pos i
-    dsimp [δ]
+    dsimp only [δ]
     positivity
   let η : ℝ := Finset.univ.inf' Finset.univ_nonempty δ
   have hη : 0 < η := (Finset.lt_inf'_iff _).mpr fun i _ ↦ hδ i
@@ -353,7 +353,7 @@ theorem injectivelyPathConnectedSpace_of_regular_pathPreconnected_locally
     have hcomp : SeparationQuotient.mk ∘ lift = q := by
       funext t
       change SeparationQuotient.mk (lift t) = q t
-      dsimp [lift]
+      dsimp only [lift]
       split_ifs with ht0 ht1
       · subst ht0; exact q.source.symm
       · subst ht1; exact q.target.symm
@@ -367,8 +367,8 @@ theorem injectivelyPathConnectedSpace_of_regular_pathPreconnected_locally
       simpa only [Function.comp_apply] using
         (congrFun hcomp s).symm.trans (this.trans (congrFun hcomp t))
     refine ⟨⟨⟨lift, hcont⟩, ?_, ?_⟩, hinj⟩
-    · simp [lift]
-    · simp [lift]
+    · simp only [↓reduceIte, lift]
+    · simp only [one_ne_zero, ↓reduceIte, lift]
 
 /-- An ultraconnected, locally arc-connected space is arc connected. -/
 theorem injectivelyPathConnectedSpace_of_ultraconnected_locally
@@ -735,8 +735,8 @@ theorem not_injective_between_origins (p : Path (pt 0 false) (pt 0 true)) :
   intro hp
   let g := coord ∘ p
   have hg : Continuous g := continuous_coord.comp p.continuous
-  have h₀ : g 0 = 0 := by simp [g]
-  have h₁ : g 1 = 0 := by simp [g]
+  have h₀ : g 0 = 0 := by simp only [Function.comp_apply, Path.source, coord_pt, g]
+  have h₁ : g 1 = 0 := by simp only [Function.comp_apply, Path.target, coord_pt, g]
   let t : unitInterval := ⟨1 / 2, by constructor <;> norm_num⟩
   have ht₀ : t ≠ 0 := by intro h; have := congrArg Subtype.val h; norm_num [t] at this
   have ht₁ : t ≠ 1 := by intro h; have := congrArg Subtype.val h; norm_num [t] at this
@@ -1168,7 +1168,7 @@ theorem fortissimo : ¬LocallyOrderableSpace (Fortissimo AlephTwo) := by
   have hl : #(Iio p) ≤ ℵ₁ := by
     apply small_initial
     intro a ha
-    simpa using comp _ (Ioi_mem_nhds ha)
+    simpa only [compl_Ioi] using comp _ (Ioi_mem_nhds ha)
   have hr : #(Ioi p) ≤ ℵ₁ := by
     apply small_initial (p := OrderDual.toDual p)
     intro a ha
@@ -1332,16 +1332,19 @@ private theorem final_blocks {I X : Type} [LinearOrder I] [Nonempty I] [Topologi
           Ioo (↑(toLex (i,z-1))) (↑(toLex (i,z+1)))
         ext b
         induction b using WithTop.recTopCoe with
-        | top => simp
+        | top => simp only [mem_singleton_iff, WithTop.top_ne_coe, mem_Ioo, WithTop.coe_lt_top,
+            not_top_lt, and_false]
         | coe b =>
           obtain ⟨⟨j, t⟩, rfl⟩ := toLex.surjective b
           simp only [mem_singleton_iff, WithTop.coe_eq_coe, toLex.injective.eq_iff,
             Prod.mk.injEq, mem_Ioo, WithTop.coe_lt_coe, toLex_lt_toLex]
           rcases lt_trichotomy i j with h | rfl | h
-          · simp [h.ne, h.ne', h.not_gt]
+          · simp only [h.ne', false_and, h.ne, Order.sub_one_lt_iff, or_false, h.not_gt,
+              Order.lt_add_one_iff, or_self, and_false]
           · simp only [lt_self_iff_false, true_and, false_or]
             omega
-          · simp [h.ne, h.ne', h.not_gt]
+          · simp only [h.ne, false_and, h.not_gt, h.ne', Order.sub_one_lt_iff, or_self,
+              Order.lt_add_one_iff, or_false]
       rw [(isOpen_singleton_iff_nhds_eq_pure _).mp hs, map_pure]
       exact ((isOpen_singleton_iff_nhds_eq_pure _).mp (ho (i, z))).symm
   let e := (Equiv.ofBijective f hf).toHomeomorphOfContinuousOpen
@@ -1926,7 +1929,7 @@ private theorem exists_injective_path_splice [NormalSpace X]
   let S₂ : Set I := {s : I | (t₀, s) ∈ F}
   have hS₂_ne : S₂.Nonempty := by
     obtain ⟨⟨t', s'⟩, hts'F, ht'eq⟩ := ht₀_mem
-    dsimp at ht'eq
+    dsimp only at ht'eq
     subst ht'eq
     exact ⟨s', hts'F⟩
   have hS₂_closed : IsClosed S₂ :=
@@ -2118,7 +2121,7 @@ private theorem arcRel_trans [NormalSpace X] [LocallyInjectivelyPathConnectedSpa
     have heq : (fun s : I ↦ ((0 : I), s)) ⁻¹'
         {q : I × I | (closure ({α q.1} : Set X) ∩ closure ({β q.2} : Set X)).Nonempty} = S₀ := by
       ext s
-      simp [S₀]
+      simp only [preimage_ofPred_eq, Path.source, mem_ofPred_eq, S₀]
     exact heq ▸ hpre
   by_cases hS₀_ne : S₀.Nonempty
   · obtain ⟨s₀, hs₀_mem, hs₀_max⟩ := hS₀_closed.isCompact.exists_isMaxOn hS₀_ne continuousOn_id
@@ -2199,7 +2202,7 @@ private theorem arcRel_trans [NormalSpace X] [LocallyInjectivelyPathConnectedSpa
       have heq : (fun t : I ↦ (t, (1 : I))) ⁻¹'
           {q : I × I | (closure ({α q.1} : Set X) ∩ closure ({β q.2} : Set X)).Nonempty} = T₁ := by
         ext t
-        simp [T₁]
+        simp only [preimage_ofPred_eq, Path.target, mem_ofPred_eq, T₁]
       exact heq ▸ hpre
     by_cases hT₁_ne : T₁.Nonempty
     · obtain ⟨t₁, ht₁_mem, ht₁_min⟩ := hT₁_closed.isCompact.exists_isMinOn hT₁_ne continuousOn_id

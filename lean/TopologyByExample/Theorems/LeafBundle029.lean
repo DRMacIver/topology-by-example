@@ -83,9 +83,10 @@ private theorem meets_squareBlocks_and_compl (a : ℕ) (ha : 0 < a) (b : ArithPr
   have hn₂ : n ^ 2 ≡ 0 [MOD a] := by simpa using hn.pow 2
   refine ⟨⟨mk (n ^ 2 + b.val) (by positivity), ?_, n, by simp, ?_⟩,
     ⟨mk (n ^ 2 + n + b.val) (by positivity), ?_, ?_⟩⟩
-  · simpa using hn₂.add_right b.val
-  · simpa using hbn
-  · simpa using (hn₂.add hn).add_right b.val
+  · simpa only [mem_prog, val_mk, Nat.add_modEq_right_iff, zero_add] using hn₂.add_right b.val
+  · simpa only [val_mk, add_lt_add_iff_left] using hbn
+  · simpa only [mem_prog, val_mk, Nat.add_modEq_right_iff, add_zero,
+      zero_add] using (hn₂.add hn).add_right b.val
   · rintro ⟨m, h₁, h₂⟩
     simp only [val_mk] at h₁ h₂
     rcases le_or_gt m n with hm | hm
@@ -151,7 +152,8 @@ variable {X : Type*} [TopologicalSpace X]
 
 private theorem component_image (h : X ≃ₜ X) (x : X) :
     h '' connectedComponent x = connectedComponent (h x) := by
-  simpa [connectedComponentIn_univ] using h.image_connectedComponentIn (mem_univ x)
+  simpa only [connectedComponentIn_univ, image_univ,
+      EquivLike.range_eq_univ] using h.image_connectedComponentIn (mem_univ x)
 
 variable [SecondCountableTopology X] [CountableDenseHomogeneousSpace X]
 
@@ -342,7 +344,8 @@ theorem homogeneous_cdh_bihomogeneous : BihomogeneousSpace X := by
     exact disjoint_left.mp (connectedComponent_disjoint (mt connectedComponent_eq_iff_mem.mp hy)) hm
   refine ⟨clopenSwap f _ hc hd,(clopenSwap_apply_of_mem _ _ _ _ mem_connectedComponent).trans hf,?_⟩
   have hfy : f.symm y = x := f.symm_apply_eq.mpr hf.symm
-  simp [clopenSwap,hy,hfy,mem_connectedComponent]
+  simp only [clopenSwap, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, hy, ↓reduceIte, hfy,
+      mem_connectedComponent]
 
 end TopologyByExample.PolishSpaces
 
@@ -385,11 +388,12 @@ private theorem clopen_exchange {A B : Set X} (hA : IsClopen A) (hB : IsClopen B
   let f := U.piecewise h (V.piecewise h.symm id)
   have hf : Continuous f := h.continuous.piecewise (by simp [hu.frontier_eq])
     (h.symm.continuous.piecewise (by simp [hv.frontier_eq]) continuous_id)
-  have left (z : X) (hz : z ∈ U) : f z = h z := by simp [f, hz]
+  have left (z : X) (hz : z ∈ U) : f z = h z := by simp only [hz, piecewise_eq_of_mem, f]
   have right (z : X) (hz : z ∈ V) : f z = h.symm z := by
     have hzu : z ∉ U := fun hz' ↦ Set.disjoint_left.mp disj hz' hz
-    simp [f, hz, hzu]
-  have rest (z : X) (hzu : z ∉ U) (hzv : z ∉ V) : f z = z := by simp [f, hzu, hzv]
+    simp only [hzu, not_false_eq_true, piecewise_eq_of_notMem, hz, piecewise_eq_of_mem, f]
+  have rest (z : X) (hzu : z ∉ U) (hzv : z ∉ V) : f z = z := by simp only [hzu, not_false_eq_true,
+      piecewise_eq_of_notMem, hzv, id_eq, f]
   have inv (z : X) : f (f z) = z := by
     by_cases hzu : z ∈ U
     · rw [left z hzu, right (h z) ⟨hzu.2, by simpa using hzu.1⟩, h.symm_apply_apply]
@@ -414,7 +418,8 @@ private theorem localize_by_exchange {A B : Set X} (hA : IsClopen A) (hB : IsClo
   · intro z hz
     change v.symm (u z) = z
     rw [v.symm_apply_eq]
-    have hf : t z = h z := by simp [t, hg z (mem_insert_of_mem _ (Or.inl hz))]
+    have hf : t z = h z := by simp only [Homeomorph.trans_apply,
+        hg z (mem_insert_of_mem _ (Or.inl hz)), t]
     have hi : t.symm z = h.symm z := g.symm_apply_eq.mpr
       (hg _ (mem_insert_of_mem _ (Or.inr ⟨z, hz, rfl⟩))).symm
     by_cases h1 : z ∈ A ∩ h ⁻¹' B
@@ -471,21 +476,23 @@ theorem localize_clopen [OpenOrbitsSpace X] {C : Set X} (hC : IsClopen C) {x : X
         invFun := D.piecewise g.symm id
         left_inv := fun z ↦ by
           by_cases hz : z ∈ D
-          · simp [piecewise, hz, show g z ∈ D from fw hz]
-          · simp [piecewise, hz]
+          · simp only [piecewise, hz, ↓reduceIte, show g z ∈ D from fw hz,
+              Homeomorph.symm_apply_apply]
+          · simp only [piecewise, hz, ↓reduceIte, id_eq]
         right_inv := fun z ↦ by
           by_cases hz : z ∈ D
-          · simp [piecewise, hz, show g.symm z ∈ D from bw hz]
-          · simp [piecewise, hz]
+          · simp only [piecewise, hz, ↓reduceIte, show g.symm z ∈ D from bw hz,
+              Homeomorph.apply_symm_apply]
+          · simp only [piecewise, hz, ↓reduceIte, id_eq]
         continuous_toFun := g.continuous.piecewise (by simp [hD.frontier_eq]) continuous_id
         continuous_invFun := g.symm.continuous.piecewise (by simp [hD.frontier_eq]) continuous_id }
     refine ⟨k, ?_, ?_, ?_⟩
     · intro z hz
       change D.piecewise g id z = z
-      simp [piecewise, hg z (mem_insert_of_mem x hz)]
+      simp only [piecewise, hg z (mem_insert_of_mem x hz), id_eq, ite_self]
     · intro z hz
       change D.piecewise g id z = z
-      simp [show z ∉ D from fun m ↦ hz m.1]
+      simp only [show z ∉ D from fun m ↦ hz m.1, not_false_eq_true, piecewise_eq_of_notMem, id_eq]
     · filter_upwards [hD.isOpen.mem_nhds hxD] with z hz
       exact piecewise_eq_of_mem _ _ _ hz
 
@@ -563,7 +570,7 @@ theorem power_aleph0_le_pointwiseStabilizer (hnd : ¬DiscreteTopology X)
   have hdD : Dense D := hd.mono subset_union_left
   have hsize : #(ℕ × X) = #(Dᶜ : Set X) := by
     rw [mk_compl_of_infinite D ((le_aleph0_iff_set_countable.mpr hD).trans_lt aleph0_lt_mk)]
-    simp [mk_prod]
+    simp only [mk_prod, mk_eq_aleph0, lift_aleph0, lift_uzero, aleph0_le_mk, aleph0_mul_eq]
   obtain ⟨e⟩ := Cardinal.eq.mp hsize
   let code (s : ℕ → X) (n : ℕ) := (e (n, s n)).val
   let A (s : ℕ → X) := D ∪ range (code s)
@@ -586,7 +593,8 @@ theorem power_aleph0_le_pointwiseStabilizer (hnd : ¬DiscreteTopology X)
     hg s ▸ mem_image_of_mem (g s) (show x ∈ A s from Or.inl (Or.inr hx))
   obtain ⟨emb⟩ := nonempty_embedding_restriction_stabilizer g hinj hm
   have hbound : #X ^ ℵ₀ ≤ #(F → D) * #(pointwiseStabilizer F) := by
-    simpa [mk_prod, mk_arrow] using mk_le_of_injective emb.injective
+    simpa only [mk_pi, prod_const, lift_eq_id, id_eq, lift_uzero, mk_eq_aleph0, lift_aleph0,
+        mk_prod] using mk_le_of_injective emb.injective
   have : Finite F := hF.to_subtype
   have : Countable D := hD.to_subtype
   have hlt : ℵ₀ < #X ^ ℵ₀ := aleph0_lt_continuum.trans_le
@@ -716,7 +724,7 @@ theorem germ_codes {X : Type*} [TopologicalSpace X] [SecondCountableTopology X]
       (hB.isOpen p.1.property.1) h p.1.property.2))
   let A (s : Set ℕ) := D ∪ f '' {p | p.2 ∈ s}
   have mem (s : Set ℕ) (p : B × ℕ) : f p ∈ A s ↔ p.2 ∈ s := by
-    simp [A, (hf p).2, hi.mem_set_image]
+    simp only [mem_union, (hf p).2, hi.mem_set_image, mem_ofPred_eq, false_or, A]
   refine ⟨A, fun s ↦ ⟨subset_union_left, hc.union ((to_countable _).image f),
     hd.mono subset_union_left⟩, fun s t he ↦ ?_⟩
   obtain ⟨U, hUb, hxU, hU⟩ := hB.mem_nhds_iff.mp he
@@ -778,7 +786,8 @@ private theorem mk_germsFixing_of_localization {x : X} (hx : ¬IsOpen ({x} : Set
     rw [hab] at hy
     rw [← hmem, ← hmem, (g (a t)).symm.injective hy]
   have bound : 𝔠 ≤ #(E → D) * #(germsFixing x K) := by
-    simpa [mk_prod, mk_set] using lift_mk_le_lift_mk_of_injective hinj
+    simpa only [mk_pi, prod_const, lift_eq_id, id_eq, mk_set, mk_eq_aleph0, two_power_aleph0,
+        lift_continuum, mk_prod, lift_uzero] using lift_mk_le_lift_mk_of_injective hinj
   have : Finite E := hE.to_subtype
   have : Countable D := hD.to_subtype
   exact le_of_not_gt fun h ↦ (mul_lt_of_lt aleph0_le_continuum
@@ -1112,7 +1121,7 @@ theorem not_biconnected : ¬ BiconnectedSpace IrrationalSlope := by
   have haxis {a b : ℝ} {q : ℚ} (h₁ : a < q) (h₂ : (q : ℝ) < b) :
       mk q 0 le_rfl ∈ overInterval a b := by
     change a < (mk q 0 le_rfl).proj false ∧ (mk q 0 le_rfl).proj true < b
-    simpa [proj] using And.intro h₁ h₂
+    simpa only [proj, x_mk, y_mk, Rat.cast_zero, zero_div, sub_zero, add_zero] using And.intro h₁ h₂
   rcases hsub with h | h
   · have he := congrArg x (h (haxis (q := 1) (by norm_num) (by norm_num))
       (haxis (q := 2) (by norm_num) (by norm_num)))
@@ -1514,7 +1523,8 @@ theorem locallyCompact_of_homogeneous_locallyConnected_cds {X : Type*} [Topologi
       refine ⟨e '' V, e.isOpenMap _ ho, hc.isPreconnected.image _ e.continuous.continuousOn,
         mem_image_of_mem _ hx, fun hpre ↦ hcut ?_⟩
       rw [← image_singleton, ← Set.image_sdiff e.injective] at hpre
-      simpa using hpre.image e.symm e.symm.continuous.continuousOn
+      simpa only [
+          Homeomorph.isPreconnected_image] using hpre.image e.symm e.symm.continuous.continuousOn
     exact homogeneous_sigmaCompact_t2_baire_locallyCompact
 
 end TopologyByExample.PolishSpaces
@@ -2014,7 +2024,7 @@ private theorem forall_specAdj_of_pathPreconnected [BiconnectedSpace X]
       by_contra hle
       have h0 : t₀ = 0 := Subtype.ext (le_antisymm (not_lt.mp hle) t₀.property.1)
       have : x ∈ ({a, b} : Set X) := by
-        simpa [h0, γ.source] using ht₀_ab
+        simpa only [mem_insert_iff, mem_singleton_iff, h0, γ.source] using ht₀_ab
       exact hx this
     have hcl : γ t₀ ∈ closure ({x} : Set X) := by
       rw [mem_closure_iff]
@@ -2051,7 +2061,7 @@ private theorem forall_specAdj_of_pathPreconnected [BiconnectedSpace X]
             exact ht₀_ab (this ▸ hu_ab)
         exact htd_ab _ hsub hpre ⟨t₀, le_rfl, rfl⟩ ⟨0, t₀.property.1, γ.source⟩
       · have h0 : t₀ = 0 := Subtype.ext (le_antisymm (not_lt.mp ht₀_pos) t₀.property.1)
-        simp [h0]
+        simp only [h0, Path.source]
     have hcl : x ∈ closure ({a, b} : Set X) := by
       rw [mem_closure_iff]
       intro U hU hxU

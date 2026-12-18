@@ -1537,7 +1537,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace HilbertCubeWithTail := by
   choose δvec hδpos hδsub using hOball
   let δ₀ : ℝ := if hne : F.Nonempty then (F.image δvec : Finset ℝ).min' (hne.image _) else 1
   have hδ₀pos : 0 < δ₀ := by
-    dsimp [δ₀]
+    dsimp only [δ₀]
     split_ifs with hne
     · obtain ⟨i, _, hi⟩ := Finset.mem_image.1 (Finset.min'_mem (F.image δvec : Finset ℝ) _)
       exact hi ▸ hδpos i
@@ -1901,7 +1901,7 @@ private lemma notMem_cutPoints_inCube {x : ℕ → unitInterval} (hx : x ≠ 0) 
   rw [not_not]
   let c : ℕ → unitInterval := fun n ↦ if (x n : ℝ) < 1 / 2 then 1 else 0
   have hc_ne : ∀ n, c n ≠ x n := fun n hEq ↦ by
-    dsimp [c] at hEq
+    dsimp only [one_div, c] at hEq
     split_ifs at hEq with hlt
     · have : (1 : ℝ) = (x n : ℝ) := congrArg Subtype.val hEq
       linarith

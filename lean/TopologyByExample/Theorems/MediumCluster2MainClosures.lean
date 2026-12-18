@@ -183,7 +183,7 @@ theorem limitPointCompact : ∀ s : Set Interval, s.Infinite → ∃ x, AccPt x 
   have hne : y ≠ x := by
     intro h
     have hr := congrArg Interval.r h
-    dsimp [x] at hr
+    dsimp only [x] at hr
     linarith [y.lt]
   refine ⟨x, ?_⟩
   rw [accPt_iff_nhds]
@@ -254,7 +254,7 @@ theorem not_anticompactSpace : ¬AnticompactSpace Interval := by
   have hinj : Function.Injective f := by
     intro m n hmn
     have hr := congrArg Interval.r hmn
-    dsimp [f] at hr
+    dsimp only [f] at hr
     exact_mod_cast (by linarith : (m : ℚ) = (n : ℚ))
   exact (infinite_range_of_injective hinj) hfin_range
 
@@ -1166,12 +1166,12 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace Space := by
           else
             {q | q.val i = (r : OnePoint DiscreteReal)}
         have hVo : IsOpen V := by
-          dsimp [V]
+          dsimp only [ne_eq, V]
           split_ifs
           · exact (isOpen_coord_eq i r).sdiff isClosed_singleton
           · exact isOpen_coord_eq i r
         have hpV : p ∈ V := by
-          dsimp [V]
+          dsimp only [ne_eq, V]
           split_ifs with hr
           · exact ⟨hpi, fun hEq ↦ hp ⟨hr.choose, hEq⟩⟩
           · exact hpi
@@ -1179,12 +1179,12 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace Space := by
           intro q hq
           have hnot : ¬∃ n : ℕ, q = diag n := by
             rintro ⟨n, rfl⟩
-            dsimp [V] at hq
+            dsimp only [ne_eq, V] at hq
             split_ifs at hq with hr
             · have hrn : DiscreteReal.mk (n : ℝ) = r := OnePoint.coe_injective hq.1
               have hEqn : n = hr.choose := by
                 have := congrArg DiscreteReal.val (hrn.trans hr.choose_spec)
-                dsimp at this
+                dsimp only at this
                 exact_mod_cast this
               exact hq.2 (mem_singleton_iff.mpr (by rw [hEqn]))
             · exact hr ⟨n, (OnePoint.coe_injective hq).symm⟩
@@ -1199,7 +1199,7 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace Space := by
     have hEq : hex.choose = n := by
       have h0 := congrFun (congrArg Subtype.val hex.choose_spec) 0
       have h1 := congrArg DiscreteReal.val (OnePoint.coe_injective h0)
-      dsimp at h1
+      dsimp only at h1
       exact_mod_cast h1.symm
     rw [hEq]
   have hle : (n : ℝ) ≤ M := hfn ▸ hM (mem_range_self (diag n))
@@ -1344,7 +1344,7 @@ theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace Space := by
           rintro q ⟨hq1, hqne⟩ ⟨m', _, rfl⟩
           have hEq : m' = m := by
             have := congrArg DiscreteReal.val (OnePoint.coe_injective hq1)
-            dsimp at this
+            dsimp only at this
             exact_mod_cast this
           exact hqne (mem_singleton_iff.mpr (by rw [hEq]))
         · refine ⟨{q | q.val 1 = (r : OnePoint DiscreteReal)}, ?_, isOpen_coord_eq 1 r, hp1⟩
@@ -1361,7 +1361,7 @@ theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace Space := by
       have h1' := congrFun (congrArg Subtype.val hEq) 1
       have hEqm : m = m' := by
         have := congrArg DiscreteReal.val (OnePoint.coe_injective h1')
-        dsimp at this
+        dsimp only at this
         exact_mod_cast this
       omega
     · exact ⟨0, fun ⟨m, _, hm⟩ ↦ h1 ⟨m, hm⟩⟩
@@ -1427,7 +1427,7 @@ theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace Space := by
     refine hfin1.preimage ?_
     intro m₁ _ m₂ _ hEq
     have := congrArg DiscreteReal.val hEq
-    dsimp at this
+    dsimp only at this
     exact_mod_cast this
   have hsub_range : (range v) ⊆ (v '' badM) ∪ {w : V | ((w : Set Space) ∩ W).Nonempty} := by
     rintro _ ⟨m, rfl⟩
@@ -1968,11 +1968,11 @@ theorem firstCountableTopology : FirstCountableTopology ScatteredOmegaOneInterva
     have hiso : IsOpen ({⟨t, ⊥⟩} : Set ScatteredOmegaOneInterval) :=
       ⟨fun _ _ _ hp hlt ↦ by
          have hEq : _ = ⊥ := congrArg ScatteredOmegaOneInterval.level (mem_singleton_iff.mp hp)
-         dsimp at hEq
+         dsimp only at hEq
          exact (not_lt_bot (hEq ▸ hlt)).elim,
        fun _ _ hp hpos ↦ by
          have hEq : _ = ⊥ := congrArg ScatteredOmegaOneInterval.level (mem_singleton_iff.mp hp)
-         dsimp at hEq
+         dsimp only at hEq
          rw [hEq] at hpos
          exact (lt_irrefl ⊥ hpos).elim⟩
     have hnhds : 𝓝 (⟨t, ⊥⟩ : ScatteredOmegaOneInterval) = pure ⟨t, ⊥⟩ :=
@@ -2128,7 +2128,7 @@ theorem not_weaklyLocallyCompactSpace :
   let b : ℝ := min (ε / 2) (1 / 2)
   have ha0 : 0 < a := lt_min (by positivity) (by norm_num)
   have hab : a < b := by
-    dsimp [a, b]
+    dsimp only [a, b]
     apply lt_min
     · exact (min_le_left _ _).trans_lt (by linarith)
     · exact (min_le_right _ _).trans_lt (by norm_num)
@@ -2487,7 +2487,7 @@ theorem not_cardinalityAtMostPowerContinuum : ¬(Cardinal.mk HeDcpo ≤ 2 ^ Card
   let b₁ : Rank := (bound hg₁).choose
   let g₂ : Data := fun i ↦ if i.1 = 0 then Γ b₁ i.2.1 i.2.2 else Γ a i.2.1 i.2.2
   have hg₂ : Allowed (-1) g₂ := fun i ↦ by
-    dsimp [g₂]
+    dsimp only [g₂]
     split_ifs <;> exact (marker_le _ i).trans (by have := margin (-1) i; omega)
   let mkP2 (T : Set (Set {q : ℚ // 0 < q})) : Param (-1) :=
     ⟨g₂, ⋃ S ∈ T, Ici (mkP1 S).x, hg₂,
@@ -2534,7 +2534,7 @@ theorem not_cardinalityAtMostPowerContinuum : ¬(Cardinal.mk HeDcpo ≤ 2 ^ Card
   let g₃ : Data := fun i ↦
     if i.1 = -1 then Γ b₂ i.2.1 i.2.2 else if i.1 = 0 then Γ b₁ i.2.1 i.2.2 else Γ a i.2.1 i.2.2
   have hg₃ : Allowed (-2) g₃ := fun i ↦ by
-    dsimp [g₃]
+    dsimp only [g₃]
     split_ifs <;> exact (marker_le _ i).trans (by have := margin (-2) i; omega)
   let mkP3 (U : Set (Set (Set {q : ℚ // 0 < q}))) : Param (-2) :=
     ⟨g₃, ⋃ T ∈ U, Ici (mkP2 T).x, hg₃,
@@ -2592,7 +2592,7 @@ theorem not_cardinalityAtMostPowerContinuum : ¬(Cardinal.mk HeDcpo ≤ 2 ^ Card
         Infinite.of_injective (fun n : ℕ ↦ ⟨(n : ℚ) + 1, by positivity⟩)
           fun m n h ↦ by
             have := congrArg Subtype.val h
-            dsimp at this
+            dsimp only at this
             exact_mod_cast (by linarith : (m : ℚ) = (n : ℚ))
       exact Cardinal.aleph0_le_mk _
   have hcard1 : #(Set {q : ℚ // 0 < q}) = 𝔠 := by
@@ -3645,7 +3645,7 @@ private theorem exists_openB_pair : ∃ s₁ s₂ : OpenB, s₁ ≠ s₂ := by
           else .inl ⟨w, h0, h1⟩
         have hf : Function.Injective f := by
           intro a b h
-          dsimp [f] at h
+          dsimp only [ne_eq, f] at h
           split_ifs at h with ha0 ha1 hb0 hb1 <;> simp_all
         have h1 := Cardinal.mk_le_of_injective hf
         rw [Cardinal.mk_sum, Cardinal.mk_fintype Bool, Fintype.card_bool,
@@ -3731,14 +3731,14 @@ theorem not_hasCountableDispersionSet_of_uncountable [Uncountable X] :
           rw [dist_comm] at hw
           have hmin : min (dist s₀.val p₀) (dist s₀.val p₁) ≤ dist s₀.val p₀ := min_le_left _ _
           have hnn : 0 ≤ dist s₀.val p₀ := dist_nonneg
-          dsimp [r] at hw
+          dsimp only [ne_eq, r] at hw
           linarith
         have h1 : w ≠ p₁ := fun hEq ↦ by
           rw [hEq] at hw
           rw [dist_comm] at hw
           have hmin : min (dist s₀.val p₀) (dist s₀.val p₁) ≤ dist s₀.val p₁ := min_le_right _ _
           have hnn : 0 ≤ dist s₀.val p₁ := dist_nonneg
-          dsimp [r] at hw
+          dsimp only [ne_eq, r] at hw
           linarith
         exact ⟨⟨w, h0, h1⟩, hw, rfl⟩
     have hInd : IsInducing (Subtype.val : OpenB → Bernstein) := ⟨rfl⟩
@@ -3764,13 +3764,13 @@ theorem not_hasCountableDispersionSet_of_uncountable [Uncountable X] :
     rw [hEq] at hzball; rw [Metric.mem_ball, dist_comm] at hzball
     have hmin : min (dist s₀.val p₀) (dist s₀.val p₁) ≤ dist s₀.val p₀ := min_le_left _ _
     have hnn : 0 ≤ dist s₀.val p₀ := dist_nonneg
-    dsimp [r] at hzball
+    dsimp only [ne_eq, r] at hzball
     linarith
   have hz1 : z ≠ p₁ := fun hEq ↦ by
     rw [hEq] at hzball; rw [Metric.mem_ball, dist_comm] at hzball
     have hmin : min (dist s₀.val p₀) (dist s₀.val p₁) ≤ dist s₀.val p₁ := min_le_right _ _
     have hnn : 0 ≤ dist s₀.val p₁ := dist_nonneg
-    dsimp [r] at hzball
+    dsimp only [ne_eq, r] at hzball
     linarith
   let s₁ : OpenB := ⟨z, hz0, hz1⟩
   have hEq := hDtd _ hsub hpc ⟨s₀, Metric.mem_ball_self hr, rfl⟩ ⟨s₁, hzball, rfl⟩
@@ -3936,7 +3936,7 @@ theorem not_sequentiallyDiscreteSpace [Nontrivial X] :
       rw [dist_comm] at hlt
       have hmin : min (dist s₀.val p₀) (dist s₀.val p₁) ≤ dist s₀.val p₀ := min_le_left _ _
       have hnn : 0 ≤ dist s₀.val p₀ := dist_nonneg
-      dsimp [r₀] at hlt
+      dsimp only [ne_eq, r₀] at hlt
       linarith
     have hw1 : (⟨w, hwC⟩ : Bernstein) ≠ p₁ := fun hEq ↦ by
       have h1 : w = p₁.val := congrArg Subtype.val hEq
@@ -3945,7 +3945,7 @@ theorem not_sequentiallyDiscreteSpace [Nontrivial X] :
       rw [dist_comm] at hlt
       have hmin : min (dist s₀.val p₀) (dist s₀.val p₁) ≤ dist s₀.val p₁ := min_le_right _ _
       have hnn : 0 ≤ dist s₀.val p₁ := dist_nonneg
-      dsimp [r₀] at hlt
+      dsimp only [ne_eq, r₀] at hlt
       linarith
     exact ⟨⟨⟨w, hwC⟩, hw0, hw1⟩, fun hEq ↦ hwO.2 (congrArg (fun s : OpenB ↦ s.val.val) hEq), hwO.1⟩
   choose u hune hudist using hpick
@@ -5359,17 +5359,17 @@ private theorem firstCountableTopology_circleDoubledSequence :
               have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
               have h1 := Circle.exp_injOn_Icc hlt
                 ⟨by dsimp [seqAngle]; positivity,
-                 by dsimp [seqAngle]
+                 by dsimp only [seqAngle]
                     have : (1 : ℝ) / ((k : ℝ) + 4) ≤ 1 / 4 :=
                       one_div_le_one_div_of_le (by norm_num) (by linarith)
                     linarith⟩
                 ⟨by dsimp [seqAngle]; positivity,
-                 by dsimp [seqAngle]
+                 by dsimp only [seqAngle]
                     have : (1 : ℝ) / ((m : ℝ) + 4) ≤ 1 / 4 :=
                       one_div_le_one_div_of_le (by norm_num) (by linarith)
                     linarith⟩
                 hk.symm
-              dsimp [seqAngle] at h1
+              dsimp only [seqAngle] at h1
               have h2 := congrArg Inv.inv h1
               simp only [one_div, inv_inv] at h2
               exact_mod_cast (show (k : ℝ) = (m : ℝ) by linarith)
@@ -5459,12 +5459,12 @@ theorem not_coherentSpace : ¬CoherentSpace HewittStarDoubledCircle := by
     have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
     have h1 := Circle.exp_injOn_Icc hlt
       ⟨by dsimp [θ, seqAngle]; positivity,
-       by dsimp [θ, seqAngle]
+       by dsimp only [seqAngle, θ]
           have : (1 : ℝ) / ((n : ℝ) + 100) ≤ 1 / 100 :=
             one_div_le_one_div_of_le (by norm_num) (by linarith)
           linarith⟩
       ⟨by dsimp [seqAngle]; norm_num, by dsimp [seqAngle]; norm_num⟩ hEq
-    dsimp [θ] at h1
+    dsimp only [θ] at h1
     have : (0 : ℝ) < 1 / ((n : ℝ) + 100) := by positivity
     linarith
   have hlim1 : Tendsto a atTop (𝓝 (pt (seqPt 0))) :=
@@ -5635,7 +5635,7 @@ theorem not_frechetUrysohnSpace : ¬FrechetUrysohnSpace HewittStarDoubledCircle 
             one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 4) (by linarith)
           linarith⟩
       (CircleDoubledSequence.pt.inj h)
-    dsimp [seqAngle] at h1
+    dsimp only [seqAngle] at h1
     have h2 := congrArg Inv.inv h1
     simp only [one_div, inv_inv] at h2
     exact_mod_cast (show (m : ℝ) = (n : ℝ) by linarith)
@@ -5659,7 +5659,7 @@ theorem not_frechetUrysohnSpace : ¬FrechetUrysohnSpace HewittStarDoubledCircle 
     have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
     have h2 := Circle.exp_injOn_Icc hlt
       ⟨by dsimp [seqAngle]; positivity,
-       by dsimp [seqAngle]
+       by dsimp only [seqAngle]
           have : (1 : ℝ) / ((n : ℝ) + 4) ≤ 1 / 4 :=
             one_div_le_one_div_of_le (by norm_num) (by linarith)
           linarith⟩
@@ -5889,7 +5889,7 @@ theorem isMeagre_univ : IsMeagre (univ : Set HewittTelophase) := by
           refine ⟨t, fun hEq ↦ by
               have := congrArg Subtype.val hEq; dsimp [t, onePt] at this; linarith,
             hball t ?_⟩
-          dsimp [t, onePt]
+          dsimp only [onePt, Ioc.mk_one, Ioc.coe_one, t]
           rw [show 1 - d - 1 = -d by ring, abs_neg, abs_of_pos hd]
           exact (min_le_left _ _).trans_lt (half_lt_self hε)
     obtain ⟨t, htne, htU⟩ := hex
@@ -5926,7 +5926,7 @@ theorem not_ccc :
   obtain ⟨t, -, rfl⟩ := hb
   have hne : pos ⟨t.val, t.property.1, t.property.2.le⟩ ≠ anchorBase := fun h ↦ by
     have := congrArg (fun w : TelophaseBase ↦ (proj w : ℝ)) h
-    dsimp [proj, anchorBase, onePt] at this
+    dsimp only [proj, anchorBase, onePt, Ioc.mk_one, Ioc.coe_one, Icc.mk_one, Icc.coe_one] at this
     exact t.property.2.ne this
   have hok :
       RawPoint.base (pos ⟨t.val, t.property.1, t.property.2.le⟩) ≠ RawPoint.base (origin false) ∧
@@ -5944,13 +5944,14 @@ theorem not_frechetUrysohnSpace : ¬FrechetUrysohnSpace HewittTelophase := by
       (one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 2) (by linarith)).trans (by norm_num)⟩
   have hseq_inj : Function.Injective seq := fun m n h ↦ by
     have h1 := congrArg (fun w : TelophaseBase ↦ (proj w : ℝ)) h
-    dsimp [seq, proj] at h1
+    dsimp only [proj, seq] at h1
     have h2 := congrArg Inv.inv h1
     simp only [one_div, inv_inv] at h2
     exact_mod_cast (show (m : ℝ) = (n : ℝ) by linarith)
   have hseq_ne_anc (n : ℕ) : seq n ≠ anchorBase := fun h ↦ by
     have h1 := congrArg (fun w : TelophaseBase ↦ (proj w : ℝ)) h
-    dsimp [seq, proj, anchorBase, onePt] at h1
+    dsimp only [proj, anchorBase, onePt, Ioc.mk_one, Ioc.coe_one, Icc.mk_one, Icc.coe_one,
+        seq] at h1
     have : (1 : ℝ) / ((n : ℝ) + 2) ≤ 1 / 2 :=
       one_div_le_one_div_of_le (by norm_num) (by linarith)
     linarith

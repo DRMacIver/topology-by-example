@@ -90,14 +90,14 @@ private theorem seqPt_injective : Function.Injective seqPt := by
   have hn : (0 : ℝ) < (n : ℝ) + 4 := by positivity
   have hcast : (m : ℝ) + 4 = (n : ℝ) + 4 := by
     have := congrArg Inv.inv heq
-    simpa [one_div] using this
+    simpa only [add_left_inj, Nat.cast_inj, one_div, inv_inv] using this
   exact_mod_cast (show (m : ℝ) = (n : ℝ) by linarith)
 
 private theorem seqPt_ne_one (n : ℕ) : seqPt n ≠ 1 := by
   intro h
   have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
-  have h1 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp
+  have h1 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp only [Circle.exp_zero]
   have heq := Circle.exp_injOn_Icc hlt (seqAngle_mem_Icc n) h0 (h.trans h1.symm)
   exact (seqAngle_pos n).ne' heq
 
@@ -126,7 +126,7 @@ private theorem seqPt_tendsto_one : Tendsto seqPt atTop (𝓝 (1 : Circle)) := b
     rw [hfun]
     exact hinv
   have hcont : Continuous Circle.exp := Circle.exp.continuous
-  have h0 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp
+  have h0 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp only [Circle.exp_zero]
   rw [← h0]
   exact (hcont.tendsto 0).comp hang
 
@@ -206,24 +206,24 @@ instance t1Space : T1Space CircleDoubledSequence := by
     · have hne : z ≠ z₀ := fun h ↦ hz (congrArg pt h)
       refine ⟨dist z z₀, dist_pos.mpr hne, fun y hy _ hEq ↦ ?_⟩
       subst hEq
-      simp [proj, dist_comm] at hy
+      simp only [proj, dist_comm, lt_self_iff_false] at hy
     · by_cases hEq : seqPt n = z₀
       · refine ⟨1, zero_lt_one, fun y _ hne hpt ↦ hne (hpt.trans (congrArg pt hEq.symm))⟩
       · refine ⟨dist (seqPt n) z₀, dist_pos.mpr hEq, fun y hy _ hpt ↦ ?_⟩
         subst hpt
-        simp [proj, dist_comm] at hy
+        simp only [proj, dist_comm, lt_self_iff_false] at hy
   | twin n₀ =>
     refine ⟨fun z _ ↦ ?_, fun n hn ↦ ?_⟩
     · by_cases hEq : z = seqPt n₀
       · exact ⟨1, zero_lt_one, fun y _ hne ↦ hne n₀ hEq⟩
       · refine ⟨dist z (seqPt n₀), dist_pos.mpr hEq, fun y hy _ htw ↦ ?_⟩
         subst htw
-        simp [proj, dist_comm] at hy
+        simp only [proj, dist_comm, lt_self_iff_false] at hy
     · have hne : n ≠ n₀ := fun h ↦ hn (congrArg twin h)
       have hqne : seqPt n ≠ seqPt n₀ := seqPt_injective.ne hne
       refine ⟨dist (seqPt n) (seqPt n₀), dist_pos.mpr hqne, fun y hy _ htw ↦ ?_⟩
       subst htw
-      simp [proj, dist_comm] at hy
+      simp only [proj, dist_comm, lt_self_iff_false] at hy
 
 /-- `CircleDoubledSequence` is not Hausdorff: `pt (seqPt 0)` and `twin 0` have no disjoint open
 neighbourhoods. -/
@@ -356,7 +356,7 @@ private theorem mul_exp_localAng {z₀ z : Circle} (hz : dist z z₀ < 1) :
     · rw [coe_exp_re]; exact hcos
     · rw [coe_exp_im]; exact hsin
   rw [hexp]
-  simp [w]
+  simp only [mul_inv_cancel_left, w]
 
 private theorem abs_localAng_lt_pi_div_two {z₀ z : Circle} (hz : dist z z₀ < 1) :
     |localAng z₀ z| < Real.pi / 2 := by
@@ -455,7 +455,7 @@ private def twinToPtPath (z₀ : Circle) (n : ℕ) (z : Circle)
           (continuous_subtypeVal.mul continuous_const)))
     have hγ0 : γ 0 = seqPt n := by
       dsimp only [γ]
-      simpa using mul_exp_localAng hn
+      simpa only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero] using mul_exp_localAng hn
     have hγ_ne : ∀ t : unitInterval, t ≠ 0 → γ t ≠ seqPt n := by
       intro t ht hEq
       have ht_pos : (0 : ℝ) < (t : ℝ) := lt_of_le_of_ne t.property.1 (by
@@ -484,14 +484,14 @@ private def twinToPtPath (z₀ : Circle) (n : ℕ) (z : Circle)
     · subst ht
       rw [ContinuousAt, tendsto_nhds]
       intro U hU hmem
-      have htwU : twin n ∈ U := by simpa using hmem
+      have htwU : twin n ∈ U := by simpa only [↓reduceIte] using hmem
       obtain ⟨ε, hε, hs⟩ := hU.2 n htwU
       have hpre : γ ⁻¹' Metric.ball (seqPt n) ε ∈ 𝓝 (0 : unitInterval) :=
         hγ_cont.continuousAt.preimage_mem_nhds (by
           rw [hγ0]; exact Metric.ball_mem_nhds _ hε)
       filter_upwards [hpre] with s hs_ball
       by_cases hs0 : s = 0
-      · simpa [hs0] using htwU
+      · simpa only [Circle.exp_add, hs0, mem_preimage, ↓reduceIte] using htwU
       · change (if s = 0 then twin n else pt (γ s)) ∈ U
         simp only [hs0, ↓reduceIte]
         exact hs (pt (γ s)) hs_ball fun hEq ↦ hγ_ne s hs0 (pt.inj hEq)
@@ -503,7 +503,7 @@ private def twinToPtPath (z₀ : Circle) (n : ℕ) (z : Circle)
       have hs0 : s ≠ 0 := hs
       change pt (γ s) = if s = 0 then twin n else pt (γ s)
       simp only [hs0, ↓reduceIte]
-  source' := by simp
+  source' := by simp only [↓reduceIte]
   target' := by
     have h10 : (1 : unitInterval) ≠ 0 := one_ne_zero
     simp only [h10, ↓reduceIte]
@@ -544,7 +544,8 @@ private theorem exists_pathConnected_nhds_twin {n₀ : ℕ} {O : Set CircleDoubl
     have hzne : z ≠ seqPt n₀ := fun h ↦ hz.2 (congrArg pt h)
     have hz_lt1 : dist z (seqPt n₀) < 1 := lt_of_lt_of_le hz.1 hr1
     let p := twinToPtPath (seqPt n₀) n₀ z (by simp) hz_lt1 hzne
-    have h0 : localAng (seqPt n₀) (seqPt n₀) = 0 := by simp [localAng]
+    have h0 : localAng (seqPt n₀) (seqPt n₀) = 0 := by simp only [localAng, inv_mul_cancel,
+        Circle.coe_one, Complex.one_im, Real.arcsin_zero]
     have hαz : localAng (seqPt n₀) z ≠ 0 := fun hEq ↦ hzne (by
       have hm := mul_exp_localAng hz_lt1
       rw [hEq, Circle.exp_zero, mul_one] at hm
@@ -554,13 +555,13 @@ private theorem exists_pathConnected_nhds_twin {n₀ : ℕ} {O : Set CircleDoubl
     · rw [ht0, twinToPtPath_apply_zero]
       exact hxV
     · rw [twinToPtPath_apply_ne _ _ _ _ _ _ ht0]
-      have hself : dist (seqPt n₀) (seqPt n₀) < r := by simpa using hr0
+      have hself : dist (seqPt n₀) (seqPt n₀) < r := by simpa only [dist_self] using hr0
       refine ⟨dist_interp_lt hr0 hr1 hself hz.1 t, fun hEq ↦ ?_⟩
       have hzeq : seqPt n₀ * Circle.exp ((t : ℝ) * localAng (seqPt n₀) z) =
           seqPt n₀ * Circle.exp 0 := by
         have h1' := pt.inj hEq
         rw [h0, mul_zero, zero_add] at h1'
-        simpa using h1'
+        simpa only [Circle.exp_zero, mul_one, mul_eq_left] using h1'
       have ht_pos : (0 : ℝ) < (t : ℝ) :=
         lt_of_le_of_ne t.property.1 (fun h ↦ ht0 (Subtype.ext h.symm))
       have hθ_lt : |(t : ℝ) * localAng (seqPt n₀) z| < Real.pi / 2 := by
@@ -624,7 +625,7 @@ private theorem exists_pathConnected_nhds_twin {n₀ : ℕ} {O : Set CircleDoubl
                 seqPt n₀ * Circle.exp 0 := by
               have h1' := pt.inj hEq
               rw [hw_ang] at h1'
-              simpa using h1'
+              simpa only [Circle.exp_add, Circle.exp_zero, mul_one, mul_eq_left] using h1'
             have hcoeff_pos : 0 < 1 - (t : ℝ) / 2 := by linarith [t.property.2]
             have hcoeff_le : 1 - (t : ℝ) / 2 ≤ 1 := by linarith [t.property.1]
             have hlin : (1 - (t : ℝ)) * α + (t : ℝ) * (α / 2) = (1 - (t : ℝ) / 2) * α := by ring
@@ -670,7 +671,7 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace CircleDoubledSequ
             { toFun := fun t ↦ pt (seqPt n₀ * Circle.exp ((t : ℝ) * localAng (seqPt n₀) z))
               continuous_toFun := continuous_pt.comp (continuous_const.mul
                 (Circle.exp.continuous.comp (continuous_subtypeVal.mul continuous_const)))
-              source' := by simp
+              source' := by simp only [Icc.coe_zero, zero_mul, Circle.exp_zero, mul_one]
               target' := by
                 have h1 : ((1 : unitInterval) : ℝ) = 1 := rfl
                 have hz1 : dist z (seqPt n₀) < 1 := lt_of_lt_of_le hy.1 hr1
@@ -693,7 +694,7 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace CircleDoubledSequ
             exact hy
           · rw [twinToPtPath_apply_ne _ _ _ _ _ _ hs0]
             refine ⟨?_, fun h ↦ by cases h⟩
-            have hself : dist (seqPt n₀) (seqPt n₀) < r := by simpa using hr0
+            have hself : dist (seqPt n₀) (seqPt n₀) < r := by simpa only [dist_self] using hr0
             exact dist_interp_lt hr0 hr1 hy.1 hself s
       exact ⟨V, hV_open.mem_nhds hxV, hV_pc, hVO.trans hOU⟩
     · push Not at hseq
@@ -710,7 +711,7 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace CircleDoubledSequ
             { toFun := fun t ↦ pt (z₀ * Circle.exp ((t : ℝ) * localAng z₀ z))
               continuous_toFun := continuous_pt.comp (continuous_const.mul
                 (Circle.exp.continuous.comp (continuous_subtypeVal.mul continuous_const)))
-              source' := by simp
+              source' := by simp only [Icc.coe_zero, zero_mul, Circle.exp_zero, mul_one]
               target' := by
                 have h1 : ((1 : unitInterval) : ℝ) = 1 := rfl
                 have hz1 : dist z z₀ < 1 := lt_of_lt_of_le hy hr1
@@ -730,7 +731,7 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace CircleDoubledSequ
           · rw [hs0, twinToPtPath_apply_zero]
             exact hy
           · rw [twinToPtPath_apply_ne _ _ _ _ _ _ hs0]
-            have hself : dist z₀ z₀ < r := by simpa using hr0
+            have hself : dist z₀ z₀ < r := by simpa only [dist_self] using hr0
             exact dist_interp_lt hr0 hr1 hy hself s
       exact ⟨V, hV_open.mem_nhds hxV, hV_pc, hVO.trans hOU⟩
   | twin n₀ =>
@@ -841,7 +842,7 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace HewittStarDoubledCircle 
       have hpos : copy starAttach i .pos = z := by
         apply Condensed.ext
         change (starAttach i).1 = z.toRaw
-        simp [i, starAttach]
+        simp only [starAttach, ne_eq, Fin.isValue, Equiv.apply_symm_apply, i]
       rw [hneg, hpos] at h
       exact h.symm
   exact (hanchor x).trans (hanchor y).symm
@@ -884,7 +885,7 @@ private theorem exists_clean_copy (z : NonAnchor) (a b : HewittStarDoubledCircle
             Finset.card_le_card (Finset.image_subset_iff.mpr fun c _ ↦ hsub c)
     have hle2 : ({idxOf a, idxOf b} : Finset (Option (CircleDoubledSequence ⊕ ℝ))).card ≤ 2 :=
       Finset.card_le_two
-    simp at hcard
+    simp only [Fintype.card_fin] at hcard
     omega
   obtain ⟨c, hca, hcb⟩ := hbad
   refine ⟨f c, by simp [f], ?_, ?_⟩
@@ -1046,10 +1047,10 @@ private theorem tip_mem_starEndTail_iff (b c : Bool) : tip c ∈ starEndTail b �
   have hpos : tip true ∈ starEndTail true := h.choose_spec.choose_spec.2.2.2.1
   have hdisj := disjoint_starEndTail
   cases b <;> cases c
-  · simp [hneg]
-  · simp [disjoint_right.mp hdisj hpos]
-  · simp [disjoint_left.mp hdisj hneg]
-  · simp [hpos]
+  · simp only [hneg]
+  · simp only [disjoint_right.mp hdisj hpos, Bool.true_eq_false]
+  · simp only [disjoint_left.mp hdisj hneg, Bool.false_eq_true]
+  · simp only [hpos]
 
 /-- Expansion of a base set `V ⊆ CircleDoubledSequence` by disjoint end tails. -/
 private def starTailGrow (V : Set CircleDoubledSequence) : Set HewittStarDoubledCircle :=
@@ -1131,7 +1132,7 @@ private theorem isOpen_starTailGrow_singleton_sdiff {b₀ : CircleDoubledSequenc
       · rintro ⟨b, hb, ht⟩
         cases b
         · exact (hanchor_not hb).elim
-        · simpa [hb] using ht
+        · simpa only [hb, ↓reduceIte] using ht
       · intro ht
         by_cases hpos : anchor starAttach i true ∈
             grow starAttach {b₀} (fun _ ↦ ∅) (fun _ ↦ starEndTail)
@@ -1159,8 +1160,8 @@ private theorem isOpen_starTailGrow_singleton_sdiff {b₀ : CircleDoubledSequenc
       | pos =>
         change anchor starAttach i true = base starAttach b₀ ↔ _
         split_ifs with hEq
-        · simp [hEq]
-        · simp [hEq]
+        · simp only [hEq, mem_singleton_iff]
+        · simp only [hEq, mem_empty_iff_false]
       | point k y =>
         simp only [mem_preimage, mem_singleton_iff]
         split_ifs
@@ -1232,7 +1233,8 @@ private theorem exists_cut_point_of_cross {γ : unitInterval → HewittStarDoubl
   have hp_ne_anchor : pt p_s ≠ anchorBase := fun hEq ↦ by
     have hre : (p_s : ℂ).re = (-1 : ℝ) := by
       have := congrArg (fun x : CircleDoubledSequence ↦ (proj x : ℂ).re) hEq
-      simpa [proj, anchorBase] using this
+      simpa only [proj, anchorBase, Circle.coe_neg, Circle.coe_one, Complex.neg_re,
+          Complex.one_re] using this
     linarith
   let L : Set CircleDoubledSequence := {x ∈ rightSemi | (proj x : ℂ).im < s}
   let R : Set CircleDoubledSequence := {x ∈ rightSemi | s < (proj x : ℂ).im}
@@ -1257,12 +1259,12 @@ private theorem exists_cut_point_of_cross {γ : unitInterval → HewittStarDoubl
     have hta : t ≠ a := by
       intro h; subst h
       have hrt : r t = pt p_s := hr_eq t _ (hEq ▸ Reached.baseSeed _ rfl)
-      have hgt : (proj (r t) : ℂ).im = s := by simp [hrt, proj, hp_im]
+      have hgt : (proj (r t) : ℂ).im = s := by simp only [proj, hrt, hp_im]
       rcases hcross with ⟨h1, _⟩ | ⟨h1, _⟩ <;> linarith
     have htb : t ≠ b := by
       intro h; subst h
       have hrt : r t = pt p_s := hr_eq t _ (hEq ▸ Reached.baseSeed _ rfl)
-      have hgt : (proj (r t) : ℂ).im = s := by simp [hrt, proj, hp_im]
+      have hgt : (proj (r t) : ℂ).im = s := by simp only [proj, hrt, hp_im]
       rcases hcross with ⟨_, h2⟩ | ⟨_, h2⟩ <;> linarith
     exact hno t ⟨lt_of_le_of_ne ht.1 hta.symm, lt_of_le_of_ne ht.2 htb⟩ hEq
   have hpart : ∀ t ∈ Icc a b, γ t ∈ O_L ∨ γ t ∈ O_R ∪ O_C := by
@@ -1329,7 +1331,8 @@ private theorem exists_real_btwn_not_seqIm {u v : ℝ} (huv : u < v) :
 theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
     HewittStarDoubledCircle := by
   intro hLAC
-  have h1U₀ : pt 1 ∈ rightSemi := by simp [rightSemi, proj]
+  have h1U₀ : pt 1 ∈ rightSemi := by simp only [rightSemi, proj, mem_ofPred_eq, Circle.coe_one,
+      Complex.one_re, zero_lt_one]
   let W₀ : Set HewittStarDoubledCircle := starTailGrow rightSemi
   have hW₀_open : IsOpen W₀ := isOpen_starTailGrow isOpen_rightSemi
   have h1W₀ : base starAttach (pt 1) ∈ W₀ := Reached.baseSeed (pt 1) h1U₀
@@ -1363,8 +1366,8 @@ theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConne
   have hr0 : r 0 = pt (seqPt N) := hr_eq 0 _ (hγ0 ▸ Reached.baseSeed _ rfl)
   have hr1 : r 1 = twin N := hr_eq 1 _ (hγ1 ▸ Reached.baseSeed _ rfl)
   let g : unitInterval → ℝ := fun t ↦ (proj (r t) : ℂ).im
-  have hg0 : g 0 = (seqPt N : ℂ).im := by simp [g, hr0, proj]
-  have hg1 : g 1 = (seqPt N : ℂ).im := by simp [g, hr1, proj]
+  have hg0 : g 0 = (seqPt N : ℂ).im := by simp only [proj, hr0, g]
+  have hg1 : g 1 = (seqPt N : ℂ).im := by simp only [proj, hr1, g]
   have hr_preimage_open : ∀ {S : Set CircleDoubledSequence}, IsOpen S → IsOpen (r ⁻¹' S) := by
     intro S hS
     have hEq : r ⁻¹' S = γ ⁻¹' starTailGrow S := by

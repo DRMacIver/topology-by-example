@@ -194,7 +194,7 @@ theorem disproved : ¬ FrontierMined.PartialMatchHewittBernsteinTpdHasFirstCount
     obtain ⟨m, hm⟩ := (idx n).property.1
     change (⟨(HewittBernsteinTPD.pairs (idx n).val).1⟩ : HewittBernsteinTPD.Space) = ⟨p₀⟩
     rw [← hm]
-    simp [rawIdx]
+    simp only [Equiv.apply_symm_apply, rawIdx]
   obtain ⟨B, hB⟩ := (nhds x₀).exists_antitone_basis
   have hpick : ∀ n : ℕ, ∃ z : HewittBernsteinTPD.Space,
       z ∈ B n ∧ z.toPoint.index = (idx n).val := fun n ↦ by
@@ -657,7 +657,7 @@ private theorem bad_finite (p : IrrationalCoordinatePlane) : (bad p).Finite := b
   have hne : (k : ℝ) - l ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hkl)
   let b := (s - t) / (k - l)
   have hb : p.val.2 = (b : ℝ) := by
-    dsimp [b]
+    dsimp only [b]
     push_cast
     apply (eq_div_iff hne).mpr
     linarith
@@ -692,25 +692,26 @@ private noncomputable def horizontal (f : ℝ → ℝ) (hf : Continuous f)
   let H : ℝ × ℝ ≃ₜ ℝ × ℝ :=
     { toFun := fun p ↦ (p.1 + f p.2, p.2)
       invFun := fun p ↦ (p.1 - f p.2, p.2)
-      left_inv := fun _ ↦ by simp
-      right_inv := fun _ ↦ by simp
+      left_inv := fun _ ↦ by simp only [add_sub_cancel_right, Prod.mk.eta]
+      right_inv := fun _ ↦ by simp only [sub_add_cancel, Prod.mk.eta]
       continuous_toFun := (continuous_fst.add (hf.comp continuous_snd)).prodMk continuous_snd
       continuous_invFun := (continuous_fst.sub (hf.comp continuous_snd)).prodMk continuous_snd }
   apply H.subtype
   rintro ⟨x, y⟩
   change (Irrational x ∨ Irrational y) ↔ (Irrational (x + f y) ∨ Irrational y)
   by_cases hy : Irrational y
-  · simp [hy]
+  · simp only [hy, or_true]
   obtain ⟨q,rfl⟩ := exists_rat_of_not_irrational hy
   obtain ⟨r,hr⟩ := hr q
-  simp [hr]
+  simp only [Rat.not_irrational, or_false, hr, irrational_add_ratCast_iff]
 
 private noncomputable def swapAxes : IrrationalCoordinatePlane ≃ₜ IrrationalCoordinatePlane :=
   (Homeomorph.prodComm ℝ ℝ).subtype fun _ ↦ or_comm
 
 private noncomputable def reflect : IrrationalCoordinatePlane ≃ₜ IrrationalCoordinatePlane :=
   ((Homeomorph.neg ℝ).prodCongr (Homeomorph.neg ℝ)).subtype
-    fun p ↦ by change _ ↔ Irrational (-p.1) ∨ Irrational (-p.2); simp [irrationalCoordinateSet]
+    fun p ↦ by change _ ↔ Irrational (-p.1) ∨ Irrational (-p.2); simp only [
+        irrationalCoordinateSet, mem_ofPred_eq, irrational_neg_iff]
 
 private theorem swap_distinct
     (p q : IrrationalCoordinatePlane) (hpq : p ≠ q) :
@@ -740,12 +741,12 @@ private theorem swap_distinct
     simp only [Homeomorph.trans_apply, Homeomorph.apply_symm_apply]
     apply Subtype.ext
     change (-((H p).val.1),-((H p).val.2)) = (H q).val
-    simp [hHp,hHq]
+    simp only [hHp, neg_zero, hHq]
   · apply H.injective
     simp only [Homeomorph.trans_apply, Homeomorph.apply_symm_apply]
     apply Subtype.ext
     change (-((H q).val.1),-((H q).val.2)) = (H p).val
-    simp [hHp,hHq]
+    simp only [hHq, neg_zero, neg_neg, hHp]
 
 /-- Any two points of the plane outside the rational grid can be interchanged. -/
 theorem bihomogeneous : FrontierMined.PartialMatchIrrationalCoordinatePlaneHasBihomogeneous := by

@@ -77,7 +77,8 @@ theorem nullControlled_id (A : ControlledObject X) :
     NullControlled A A (fun i ↦ (1 : Matrix (Fin (A.rank i)) (Fin (A.rank i)) ℚ)) := by
   refine ⟨fun _ ↦ 0, fun _ ↦ le_rfl, tendsto_const_nhds, ?_⟩
   intro i
-  simp [HasPropagationLE, MatrixSupportedBy, Matrix.one_apply]
+  simp only [HasPropagationLE, MatrixSupportedBy, Matrix.one_apply, ne_eq, ite_eq_right_iff,
+      one_ne_zero, imp_false, Decidable.not_not, forall_eq', dist_self, Std.le_refl, implies_true]
 
 theorem nullControlled_add (A B : ControlledObject X) (f g : Family A B)
     (hf : NullControlled A B f) (hg : NullControlled A B g) :
@@ -87,7 +88,7 @@ theorem nullControlled_add (A B : ControlledObject X) (f g : Family A B)
   refine ⟨fun i ↦ max (ε i) (δ i), ?_, ?_, ?_⟩
   · intro i
     exact (hεnonneg i).trans (le_max_left _ _)
-  · simpa using hε.max hδ
+  · simpa only [max_self] using hε.max hδ
   · intro i
     exact hasPropagationLE_add (f i) (g i) (A.label i) (B.label i)
       (ε i) (δ i) (hfbound i) (hgbound i)
@@ -125,7 +126,7 @@ theorem nullControlled_comp (A B C : ControlledObject X)
   refine ⟨fun i ↦ ε i + δ i, ?_, ?_, ?_⟩
   · intro i
     exact add_nonneg (hεnonneg i) (hδnonneg i)
-  · simpa using hε.add hδ
+  · simpa only [add_zero] using hε.add hδ
   · intro i
     exact hasPropagationLE_mul (f i) (g i) (A.label i) (B.label i) (C.label i)
       (ε i) (δ i) (hfbound i) (hgbound i)
@@ -403,7 +404,8 @@ lemma equiv_comp {N' : Type*} [AddCommGroup N'] [Module S' N'] {ℓ : M →ₛ�
   · obtain ⟨m, k, hm⟩ := h.surj (e.symm n')
     exact ⟨m, k, by rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, ← hm, map_smul,
       LinearEquiv.apply_symm_apply]⟩
-  · simpa using hm
+  · simpa only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+      EmbeddingLike.map_eq_zero_iff] using hm
 
 end IsLocMap
 
@@ -422,8 +424,8 @@ def piMap (α : Type*) : (α → S) →ₛₗ[ι] (α → S') where
 def prodMapₛₗ {N N' : Type*} [AddCommGroup N] [Module S N] [AddCommGroup N'] [Module S' N']
     (ℓ₁ : M →ₛₗ[ι] M') (ℓ₂ : N →ₛₗ[ι] N') : M × N →ₛₗ[ι] M' × N' where
   toFun x := (ℓ₁ x.1, ℓ₂ x.2)
-  map_add' _ _ := by simp
-  map_smul' _ _ := by simp
+  map_add' _ _ := by simp only [Prod.fst_add, map_add, Prod.snd_add, Prod.mk_add_mk]
+  map_smul' _ _ := by simp only [Prod.smul_fst, LinearMap.map_smulₛₗ, Prod.smul_snd, Prod.smul_mk]
 
 @[simp] lemma prodMapₛₗ_apply {N N' : Type*} [AddCommGroup N] [Module S N] [AddCommGroup N']
     [Module S' N'] (ℓ₁ : M →ₛₗ[ι] M') (ℓ₂ : N →ₛₗ[ι] N') (x : M × N) :
@@ -683,8 +685,9 @@ include hι
 def locLift {M M' : Type*} [AddCommGroup M] [Module S M] [AddCommGroup M'] [Module S' M']
     (ℓ : M →ₛₗ[ι] M') {k : ℕ} (f : (Fin k → S) →ₗ[S] M) : (Fin k → S') →ₗ[S'] M' where
   toFun x := ∑ i, x i • ℓ (f (Pi.single i 1))
-  map_add' x y := by simp [add_smul, Finset.sum_add_distrib]
-  map_smul' c x := by simp [Finset.smul_sum, mul_smul]
+  map_add' x y := by simp only [Pi.add_apply, add_smul, Finset.sum_add_distrib]
+  map_smul' c x := by simp only [Pi.smul_apply, smul_eq_mul, mul_smul, RingHom.id_apply,
+      Finset.smul_sum]
 
 omit hι in
 lemma locLift_piMap {M M' : Type*} [AddCommGroup M] [Module S M] [AddCommGroup M']
@@ -697,8 +700,9 @@ lemma locLift_piMap {M M' : Type*} [AddCommGroup M] [Module S M] [AddCommGroup M
   congr 2
   ext j
   by_cases h : j = i
-  · subst h; simp
-  · simp [h]
+  · subst h; simp only [Pi.smul_apply, Pi.single_eq_same, smul_eq_mul, mul_one]
+  · simp only [Pi.smul_apply, ne_eq, h, not_false_eq_true, Pi.single_eq_of_ne, smul_eq_mul,
+      mul_zero]
 
 /-- **(R4)–(R7), the induction.** Let `M` be a finitely generated `S`-module of `pd ≤ d`
 whose localization `M'` is `S'`-projective. Then `M' ⊕ Q₁[w⁻¹] ≅ Q₀[w⁻¹]` for some finitely

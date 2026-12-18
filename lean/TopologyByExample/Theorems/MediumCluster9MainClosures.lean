@@ -79,7 +79,7 @@ private theorem joinedIn_of_specLE {X : Type*} [TopologicalSpace X] {U : Set X} 
           split_ifs <;> assumption
         rw [this]; exact isOpen_empty
   refine ⟨⟨⟨f, hf_cont⟩, by simp [f], by simp [f]⟩, fun t ↦ ?_⟩
-  dsimp [f]
+  dsimp only [Path.coe_mk', ContinuousMap.coe_mk, f]
   split_ifs <;> assumption
 
 /-- If a hyperconnected space can be partitioned into two disjoint sets that both meet every
@@ -1695,7 +1695,7 @@ theorem chenDcpo_not_completelyNormalSpace : ¬CompletelyNormalSpace ChenDcpo :=
           | mk yv _ =>
             cases yv with
             | mk yh yA ylow yhigh =>
-              dsimp [p, ChenDcpo.ground, floorPt] at hy0 hyA h0sub hc ⊢
+              dsimp only [ground, floorPt, p] at hy0 hyA h0sub hc ⊢
               subst hy0
               congr 1
               funext j
@@ -1710,7 +1710,7 @@ theorem chenDcpo_not_completelyNormalSpace : ¬CompletelyNormalSpace ChenDcpo :=
           | mk yv _ =>
             cases yv with
             | mk yh yA ylow yhigh =>
-              dsimp [x, ChenDcpo.ground, floorPt] at hy0 hyA h0sub hc ⊢
+              dsimp only [ground, floorPt, x] at hy0 hyA h0sub hc ⊢
               subst hy0
               congr 1
               funext j

@@ -353,7 +353,7 @@ private theorem isClosed_primeSpectrumInt_iff {F : Set (PrimeSpectrum ℤ)} :
   · rintro (rfl | ⟨hgen, hFfin⟩)
     · exact isClosed_univ
     · have hEq : F = ⋃ x ∈ F, ({x} : Set (PrimeSpectrum ℤ)) := by
-        ext x; simp
+        ext x; simp only [biUnion_of_singleton]
       rw [hEq]
       refine hFfin.isClosed_biUnion fun x hxF ↦ ?_
       rcases primeSpectrumInt_eq_generic_or_ofPrime x with rfl | ⟨p, hp, rfl⟩
@@ -755,10 +755,10 @@ theorem posetTwoZeros_not_coherentSpace : ¬CoherentSpace PosetTwoZeros := fun h
     simp only [mem_inter_iff, saturation_singleton_eq, mem_ofPred_eq, posetTwoZeros_specLE_iff,
       PosetTwoZeros.le_def, mem_range]
     cases x with
-    | neg => simp [PosetTwoZeros.Le]
-    | zero₀ => simp [PosetTwoZeros.Le]
-    | zero₁ => simp [PosetTwoZeros.Le]
-    | frac n => simp [PosetTwoZeros.Le]
+    | neg => simp only [PosetTwoZeros.Le, and_self, reduceCtorEq, exists_const]
+    | zero₀ => simp only [PosetTwoZeros.Le, and_false, reduceCtorEq, exists_const]
+    | zero₁ => simp only [PosetTwoZeros.Le, and_true, reduceCtorEq, exists_const]
+    | frac n => simp only [PosetTwoZeros.Le, and_self, PosetTwoZeros.frac.injEq, exists_eq]
   rw [hinter] at hcomp
   have hopen : ∀ n : ℕ, IsOpen (Ici (PosetTwoZeros.frac n)) := fun n ↦
     Topology.IsUpperSet.isOpen_iff_isUpperSet.2 (IsUpperSet.Ici _)
@@ -1152,7 +1152,7 @@ theorem freeUltrafilterTopology_not_baireSpace :
   have hd := hb.baire_property f hopen hdense
   rw [hinter] at hd
   have hmem := hd ((UltrafilterTopology.equivNat (Filter.hyperfilter ℕ)).symm 0)
-  simp at hmem
+  simp only [finite_empty, Finite.isClosed, IsClosed.closure_eq, mem_empty_iff_false] at hmem
 
 /-- `UltrafilterTopology (Filter.hyperfilter ℕ)` is infinite. -/
 theorem freeUltrafilterTopology_not_finite :
@@ -1328,7 +1328,7 @@ theorem opcArensFort_not_kcSpace : ¬KCSpace (OnePoint ArensFort) := fun h ↦ b
     have hpre := (OnePoint.isOpen_def.1 hpopen).2
     convert hpre using 1
     ext x
-    simp [p]
+    simp only [mem_singleton_iff, mem_preimage, OnePoint.some_eq_iff, p]
   have hcol := ArensFort.isOpen_iff.1 hbpopen rfl
   obtain ⟨m, hm⟩ := hcol.exists
   obtain ⟨n, hn⟩ := hm.exists
@@ -1875,7 +1875,7 @@ theorem khalimskyOmegaOne_not_secondCountableTopology :
       ⟨{KhalimskyOmegaOne.ofOrd α.val}, by
         have hEq : KhalimskyOmegaOne.oddAbove α.val = α.val := by
           classical
-          simp [KhalimskyOmegaOne.oddAbove, α.property]
+          simp only [KhalimskyOmegaOne.oddAbove, α.property, ↓reduceIte]
         simpa [hEq] using hmem α.val⟩
     have hginj : Function.Injective g := fun a b hEq ↦ by
       have hset : ({KhalimskyOmegaOne.ofOrd a.val} : Set KhalimskyOmegaOne) =

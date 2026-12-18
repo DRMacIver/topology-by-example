@@ -759,7 +759,7 @@ theorem normal_finite_shrinking' [NormalSpace X] {m : ℕ} (U : Fin m → Set X)
         have hji : j ≠ i₀ := fun h ↦ by
           have : j.val = k := congrArg Fin.val h
           omega
-        simp [W', hji, hWge j (Nat.le_of_succ_le hjge)]
+        simp only [hji, ↓reduceIte, hWge j (Nat.le_of_succ_le hjge), W']
   obtain ⟨W, hWo, hWcov, hWlt, _⟩ := hstep m le_rfl
   exact ⟨W, hWo, fun i ↦ hWlt i i.isLt, hWcov⟩
 
@@ -1497,16 +1497,16 @@ theorem thmOne (K C : Set ℂ) (hK : IsCompact K) (hKc : IsConnected K) (hKn : K
       · exact Or.inl h
       · exact Or.inr ⟨T.fst_mem_E_of_mem_Tseg hp, hgT p hp h⟩
     · rintro _ ⟨t, rfl⟩
-      simpa [T.idx_d] using T.seg_subset_Tseg t
+      simpa only [T.idx_d] using T.seg_subset_Tseg t
     · rintro _ ⟨t, rfl⟩
-      simpa [T.idx_d, hgd] using lft_le_mid t
+      simpa only [T.idx_d, hgd] using lft_le_mid t
     · rintro _ ⟨t, rfl⟩
-      simpa [T.idx_d, hgd] using mid_le_rgt t
+      simpa only [hgd, T.idx_d] using mid_le_rgt t
     · rintro _ ⟨t, rfl⟩ n
       exact ⟨_, rfl⟩
     · rintro _ ⟨t, rfl⟩ n h
       have := congrArg List.length (T.d_injective (by simpa [T.idx_d] using h))
-      simp at this
+      simp only [List.length_cons, Nat.add_eq_left, one_ne_zero] at this
     · rintro _ ⟨t, rfl⟩ n
       have hn : Even (2 * n) := even_two_mul n
       simp only [T.idx_d, hgd]
@@ -1515,7 +1515,7 @@ theorem thmOne (K C : Set ℂ) (hK : IsCompact K) (hKc : IsConnected K) (hKn : K
       have hn : ¬ Even (2 * n + 1) := Nat.not_even_iff_odd.2 (odd_two_mul_add_one n)
       simp only [T.idx_d, hgd]
       exact ⟨lft_cons_odd hn t, rgt_cons_odd hn t⟩
-    · simpa [T.idx_d, hgd] using mid_lt_rgt []
+    · simpa only [hgd, T.idx_d] using mid_lt_rgt []
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1242
 

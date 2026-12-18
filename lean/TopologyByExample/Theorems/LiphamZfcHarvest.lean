@@ -90,7 +90,7 @@ private theorem exists_hyperfilter_avoiding_seq {α : Type*} (U : ℕ → Set α
 namespace DoubledBridgePoint
 
 private theorem isOpen_range_original : IsOpen (range original) := by
-  have h1 : original ⁻¹' range original = univ := by ext x; simp
+  have h1 : original ⁻¹' range original = univ := by ext x; simp only [preimage_range, mem_univ]
   have h2 : other ⁻¹' range original = ({.base ()}ᶜ : Set BridgeProfiles.Point) := by
     ext x
     by_cases hx : x = .base ()
@@ -98,7 +98,8 @@ private theorem isOpen_range_original : IsOpen (range original) := by
       simp only [mem_preimage, other, ↓reduceIte, mem_range, mem_compl_iff, mem_singleton_iff,
         not_true_eq_false, iff_false]
       rintro ⟨_, h⟩; cases h
-    · simp [other, hx]
+    · simp only [mem_preimage, other, hx, ↓reduceIte, mem_range, original.injEq, exists_eq,
+        mem_compl_iff, mem_singleton_iff, not_false_eq_true]
   let : T1Space BridgeProfiles.Point := BridgeProfiles.Point.t2Space.t1Space
   exact ⟨h1 ▸ isOpen_univ, h2 ▸ isClosed_singleton.isOpen_compl⟩
 
@@ -215,7 +216,7 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace DoubledBridgePoint := by
       ext z; exact ⟨fun hz ↦ hall z hz, fun hz ↦ hz ▸ hbase_in⟩
     exact heq ▸ hopen_inter
   obtain ⟨z, ⟨hzV, hzU⟩, hzne⟩ := hex
-  have hoth : other z = original z := by simp [other, hzne]
+  have hoth : other z = original z := by simp only [other, hzne, ↓reduceIte]
   exact disjoint_left.mp hdisj hzU (hoth ▸ hzV)
 
 end DoubledBridgePoint
@@ -288,9 +289,12 @@ theorem not_firstCountableTopology : ¬FirstCountableTopology UltrafilterCantorC
     rw [isOpen_iff]
     refine ⟨fun _ ↦ ?_, (fun ⟨_, _, h⟩ ↦ by cases h), fun m ↦ ?_,
       (fun _ ⟨_, _, h⟩ ↦ by cases h), (fun _ _ ⟨_, _, h⟩ ↦ by cases h)⟩
-    · have : {k : ℕ | nat k ∈ W} = T ∪ {0} := by ext k; simp [W]
+    · have : {k : ℕ | nat k ∈ W} = T ∪ {0} := by ext k; simp only [union_singleton,
+        image_insert_eq, mem_insert_iff, nat.injEq, mem_image, exists_eq_right, mem_ofPred_eq, W]
       rw [this]; exact Filter.mem_of_superset hTmem subset_union_left
-    · have : {c : ℕ → Bool | layer m c ∈ W} = ∅ := by ext c; simp [W]
+    · have : {c : ℕ → Bool | layer m c ∈ W} = ∅ := by ext c; simp only [union_singleton,
+        image_insert_eq, mem_insert_iff, reduceCtorEq, mem_image, and_false, exists_const, or_self,
+        ofPred_false, mem_empty_iff_false, W]
       rw [this]; exact isOpen_empty
   obtain ⟨k, hksub⟩ := hUbasis.mem_iff.mp (hWo.mem_nhds ⟨0, Or.inr rfl, rfl⟩)
   obtain ⟨n, hn0, hnT, hnU⟩ := hTmiss k
@@ -325,12 +329,17 @@ private theorem isOpen_layer0_punctured (c₀ : ℕ → Bool) :
     range (layer 0) ∪ range nat ∪ layer 1 '' ({c₀}ᶜ : Set (ℕ → Bool))
   rw [isOpen_iff]
   refine ⟨fun _ ↦ ?_, fun hinf ↦ ?_, fun m' ↦ ?_, fun c' _ ↦ ?_, fun _ _ hc' ↦ ?_⟩
-  · have : {j : ℕ | nat j ∈ U'} = univ := by ext j; simp [U']
+  · have : {j : ℕ | nat j ∈ U'} = univ := by ext j; simp only [mem_union, mem_range, reduceCtorEq,
+      exists_const, nat.injEq, exists_eq, or_true, mem_image, mem_compl_iff, mem_singleton_iff,
+      and_false, or_false, ofPred_true, mem_univ, U']
     rw [this]; exact Filter.univ_mem
   · rcases hinf with (⟨_, h⟩ | ⟨_, h⟩) | ⟨_, _, h⟩ <;> cases h
   · cases m' with
     | zero =>
-      have : {c' : ℕ → Bool | layer 0 c' ∈ U'} = univ := by ext c'; simp [U']
+      have : {c' : ℕ → Bool | layer 0 c' ∈ U'} = univ := by ext c'; simp only [mem_union,
+          mem_range, layer.injEq, true_and, exists_eq, reduceCtorEq, exists_const, or_false,
+          mem_image, mem_compl_iff, mem_singleton_iff, one_ne_zero, false_and, and_false,
+          ofPred_true, mem_univ, U']
       rw [this]; exact isOpen_univ
     | succ m'' =>
       cases m'' with
@@ -353,7 +362,9 @@ private theorem isOpen_layer0_punctured (c₀ : ℕ → Bool) :
           rintro ((⟨_, h⟩ | ⟨_, h⟩) | ⟨_, _, h⟩) <;> cases h
         rw [this]; exact isOpen_empty
   · refine ⟨?_, ?_⟩
-    · have : {j : ℕ | nat j ∈ U'} = univ := by ext j; simp [U']
+    · have : {j : ℕ | nat j ∈ U'} = univ := by ext j; simp only [mem_union, mem_range,
+        reduceCtorEq, exists_const, nat.injEq, exists_eq, or_true, mem_image, mem_compl_iff,
+        mem_singleton_iff, and_false, or_false, ofPred_true, mem_univ, U']
       rw [this]; exact Filter.univ_mem
     · rcases eq_or_ne c' c₀ with rfl | hcc
       · exact ⟨univ, isOpen_univ, trivial, fun c'' _ hne ↦ Or.inr ⟨c'', hne, rfl⟩⟩
@@ -381,7 +392,10 @@ private theorem isOpen_evenLayer_punctured (k' : ℕ) (c₀ : ℕ → Bool) :
     fun n' c' hc' ↦ ?_⟩
   · by_cases hm2 : m' = 2 * k' + 2
     · subst hm2
-      have : {c' : ℕ → Bool | layer (2 * k' + 2) c' ∈ U'} = univ := by ext c'; simp [U']
+      have : {c' : ℕ → Bool | layer (2 * k' + 2) c' ∈ U'} = univ := by ext c'; simp only [
+          mem_union, mem_range, layer.injEq, Nat.add_left_cancel_iff, true_and, exists_eq,
+          mem_image, mem_compl_iff, mem_singleton_iff, OfNat.one_ne_ofNat, false_and, and_false,
+          exists_const, or_false, Nat.succ_ne_self, ofPred_true, mem_univ, U']
       rw [this]; exact isOpen_univ
     · by_cases hm1 : m' = 2 * k' + 1
       · subst hm1
@@ -447,7 +461,9 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet UltrafilterCantorC
     have hUo : IsOpen U := by
       rw [isOpen_iff]
       refine ⟨fun _ ↦ ?_, fun hinf ↦ ?_, fun m ↦ ?_, fun c hc ↦ ?_, fun n c hc ↦ ?_⟩
-      · have : {k : ℕ | nat k ∈ U} = univ := by ext k; simp [U]
+      · have : {k : ℕ | nat k ∈ U} = univ := by ext k; simp only [mem_union, mem_range, nat.injEq,
+          exists_eq, mem_iUnion, mem_image, reduceCtorEq, and_false, exists_const, or_false,
+          ofPred_true, mem_univ, U]
         rw [this]; exact Filter.univ_mem
       · rcases hinf with ⟨_, h⟩ | h
         · cases h
@@ -466,7 +482,9 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet UltrafilterCantorC
           · cases h
           · obtain ⟨_, ⟨_, rfl⟩, c', hc', h⟩ := h; exact (layer.inj h).2 ▸ hc'
         refine ⟨?_, W, hWo, hcW, fun c' hc' _ ↦ Or.inr (mem_iUnion.mpr ⟨1, c', hc', rfl⟩)⟩
-        have : {k : ℕ | nat k ∈ U} = univ := by ext k; simp [U]
+        have : {k : ℕ | nat k ∈ U} = univ := by ext k; simp only [mem_union, mem_range, nat.injEq,
+            exists_eq, mem_iUnion, mem_image, reduceCtorEq, and_false, exists_const, or_false,
+            ofPred_true, mem_univ, U]
         rw [this]; exact Filter.univ_mem
       · have hcW : c ∈ W := by
           rcases hc with ⟨_, h⟩ | h
@@ -592,7 +610,7 @@ private theorem isOpenEmbedding_layer_one : IsOpenEmbedding (layer 1) := by
   by_cases hm : m = 1
   · subst hm
     have : {c : ℕ → Bool | layer 1 c ∈ layer 1 '' W} = W := by
-      ext c; simp
+      ext c; simp only [mem_image, layer.injEq, true_and, exists_eq_right, ofPred_mem_eq]
     rwa [this]
   · have : {c : ℕ → Bool | layer m c ∈ layer 1 '' W} = ∅ := by
       ext c; simp only [mem_ofPred_eq, mem_image, mem_empty_iff_false, iff_false]
@@ -704,7 +722,7 @@ theorem not_countableDenseHomogeneousSpace :
           exact ⟨nat j, hj, Or.inl ⟨j, rfl⟩⟩
         | succ k' =>
           have h2k : k' + 1 + (k' + 1) = 2 * k' + 2 := by omega
-          have hxU' : layer (2 * k' + 2) c ∈ U := by simpa [h2k] using hxU
+          have hxU' : layer (2 * k' + 2) c ∈ U := by simpa only [h2k] using hxU
           obtain ⟨W, hWo, hcW, hW⟩ := hUo.2.2.2.2 k' c hxU'
           obtain ⟨I, V, hVo, hsub⟩ := isOpen_pi_iff.mp hWo c hcW
           let N : ℕ := I.sup id + 1
@@ -714,8 +732,9 @@ theorem not_countableDenseHomogeneousSpace :
           let c' : ℕ → Bool := Function.update c N (!c N)
           have hc'W : c' ∈ W := hsub fun i hi ↦ by
             have hiN : i ≠ N := fun h ↦ hN (h ▸ hi)
-            simpa [c', hiN] using (hVo i hi).2
-          have hne : c' ≠ c := fun h ↦ by have := congrFun h N; simp [c'] at this
+            simpa only [ne_eq, hiN, not_false_eq_true, Function.update_of_ne, c'] using (hVo i hi).2
+          have hne : c' ≠ c := fun h ↦ by have := congrFun h N; simp only [Function.update_self,
+              Bool.not_eq_eq_eq_not, Bool.eq_not_self, c'] at this
           obtain ⟨q, hqQ, hqW, hqne⟩ :=
             hQdense.exists_mem_open (hWo.sdiff isClosed_singleton) ⟨c', hc'W, hne⟩
           exact ⟨layer (2 * k' + 1) q, (hW q hqW hqne).1,
@@ -776,8 +795,9 @@ theorem not_countableDenseHomogeneousSpace :
     let c' : ℕ → Bool := Function.update (fun _ ↦ false) N true
     have hc'W : c' ∈ W := hsub fun i hi ↦ by
       have hiN : i ≠ N := fun h ↦ hN (h ▸ hi)
-      simpa [c', hiN] using (hVo i hi).2
-    have hne : c' ≠ (fun _ ↦ false) := fun h ↦ by have := congrFun h N; simp [c'] at this
+      simpa only [ne_eq, hiN, not_false_eq_true, Function.update_of_ne, c'] using (hVo i hi).2
+    have hne : c' ≠ (fun _ ↦ false) := fun h ↦ by have := congrFun h N; simp only [
+        Function.update_self, Bool.true_eq_false, c'] at this
     exact hUO (hW c' hc'W hne) (hasT2Nbhd_oddLayer 0 c')
 
 end UltrafilterCantorChain
@@ -856,11 +876,11 @@ theorem not_baireSpace : ¬BaireSpace UltrafilterRudinDowker := by
     refine ⟨?_, ?_⟩
     · have : UltrafilterClosedExtension.inl ⁻¹'
           range (UltrafilterClosedExtension.inr : ℕ → UltrafilterRudinDowker) = ∅ := by
-        ext r; simp
+        ext r; simp only [mem_preimage, mem_range, reduceCtorEq, exists_const, mem_empty_iff_false]
       rw [this]; exact isOpen_empty
     · have : UltrafilterClosedExtension.inr ⁻¹'
           range (UltrafilterClosedExtension.inr : ℕ → UltrafilterRudinDowker) = univ := by
-        ext n; simp
+        ext n; simp only [preimage_range, mem_univ]
       rw [this]; exact Filter.univ_mem
   have hopen (m : ℕ) :
       IsOpen ({UltrafilterClosedExtension.inr m}ᶜ : Set UltrafilterRudinDowker) :=
@@ -945,11 +965,11 @@ private theorem isOpen_range_inr :
   refine ⟨?_, ?_⟩
   · have : UltrafilterClosedExtension.inl ⁻¹'
         range (UltrafilterClosedExtension.inr : ℕ → UltrafilterRudinDowker) = ∅ := by
-      ext r; simp
+      ext r; simp only [mem_preimage, mem_range, reduceCtorEq, exists_const, mem_empty_iff_false]
     rw [this]; exact isOpen_empty
   · have : UltrafilterClosedExtension.inr ⁻¹'
         range (UltrafilterClosedExtension.inr : ℕ → UltrafilterRudinDowker) = univ := by
-      ext n; simp
+      ext n; simp only [preimage_range, mem_univ]
     rw [this]; exact Filter.univ_mem
 
 /-- `UltrafilterRudinDowker` is not homogeneous. -/
@@ -1073,12 +1093,17 @@ theorem not_lindelofSpace : ¬LindelofSpace UltrafilterDoubledRudinRationals := 
   have hUo (r : RudinDowker.Space) : IsOpen (U r) := by
     rw [UltrafilterDoubleSpace.isOpen_iff]
     refine ⟨Or.inl ?_, ?_, fun u _ ↦ ?_⟩
-    · have : UltrafilterDoubleSpace.nat ⁻¹' U r = univ := by ext n; simp [U]
+    · have : UltrafilterDoubleSpace.nat ⁻¹' U r = univ := by ext n; simp only [singleton_union,
+        preimage_union, mem_union, mem_preimage, mem_insert_iff, reduceCtorEq, mem_range,
+        nat.injEq, exists_eq, or_true, exists_const, or_false, mem_univ, U]
       rw [this]; exact Filter.univ_mem
-    · have : UltrafilterDoubleSpace.base ⁻¹' U r = univ := by ext p; simp [U]
+    · have : UltrafilterDoubleSpace.base ⁻¹' U r = univ := by ext p; simp only [singleton_union,
+        preimage_union, preimage_range, subset_univ, sup_of_le_right, mem_univ, U]
       rw [this]; exact isOpen_univ
     · refine ⟨?_, univ, isOpen_univ, trivial, fun v _ ↦ Or.inr ⟨v, rfl⟩⟩
-      have : UltrafilterDoubleSpace.nat ⁻¹' U r = univ := by ext n; simp [U]
+      have : UltrafilterDoubleSpace.nat ⁻¹' U r = univ := by ext n; simp only [singleton_union,
+          preimage_union, mem_union, mem_preimage, mem_insert_iff, reduceCtorEq, mem_range,
+          nat.injEq, exists_eq, or_true, exists_const, or_false, mem_univ, U]
       rw [this]; exact Filter.univ_mem
   have hcov : A ⊆ ⋃ r, U r := by
     rintro _ ⟨r, rfl⟩; exact mem_iUnion.mpr ⟨r, Or.inl (Or.inl rfl)⟩
@@ -1109,11 +1134,11 @@ theorem not_baireSpace : ¬BaireSpace UltrafilterDoubledRudinRationals := by
     refine ⟨Or.inl ?_, ?_, fun _ ⟨_, h⟩ ↦ by cases h⟩
     · have : UltrafilterDoubleSpace.nat ⁻¹'
           range (UltrafilterDoubleSpace.nat : ℕ → UltrafilterDoubledRudinRationals) = univ := by
-        ext n; simp
+        ext n; simp only [preimage_range, mem_univ]
       rw [this]; exact Filter.univ_mem
     · have : UltrafilterDoubleSpace.base ⁻¹'
           range (UltrafilterDoubleSpace.nat : ℕ → UltrafilterDoubledRudinRationals) = ∅ := by
-        ext p; simp
+        ext p; simp only [mem_preimage, mem_range, reduceCtorEq, exists_const, mem_empty_iff_false]
       rw [this]; exact isOpen_empty
   have hopen (m : ℕ) : IsOpen ({UltrafilterDoubleSpace.nat m}ᶜ :
       Set UltrafilterDoubledRudinRationals) := isClosed_singleton.isOpen_compl

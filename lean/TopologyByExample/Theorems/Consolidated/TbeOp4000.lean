@@ -246,7 +246,7 @@ def HasFreshPair {A : Type} (R : Set (A × A)) : Prop :=
   ∀ D : Set A, #D < continuum → ∃ p ∈ R, p.1 ∉ D ∧ p.2 ∉ D
 
 private theorem large_univ : #(univ : Set P) = continuum := by
-  simp [Cardinal.mk_prod, mk_real]
+  simp only [mk_univ, mk_prod, lift_eq_id, mk_real, id_eq, continuum_mul_self]
 
 private theorem exists_new {D T : Set P} (hc : continuum ≤ #T) (hD : #D < continuum) :
     ∃ x ∈ T, x ∉ D := by
@@ -427,7 +427,8 @@ theorem exists_safe_angle {S : Set ℂ} (hS : Sᶜ.Countable) (c : ℂ) {a b : �
   refine ⟨circleMap c s θ, hf, ?_⟩
   dsimp only [dir]
   rw [circleMap_sub_center, norm_circleMap_zero, abs_of_pos hs]
-  simp [circleMap_zero, hs.ne']
+  simp only [circleMap_zero, ne_eq, ofReal_eq_zero, hs.ne', not_false_eq_true,
+      inv_mul_cancel_left₀, ofReal_one, one_mul]
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4000
 
@@ -466,7 +467,7 @@ private def anchor (p : V → ℂ) (i k : V) : ℝ :=
 private theorem anchor_coe (p : V → ℂ) (hp : Injective p) {i k : V} (hik : i ≠ k) :
     (anchor p i k : Real.Angle) = (p i - p k).arg := by
   by_cases h : i < k
-  · simp [anchor, h]
+  · simp only [anchor, h, ↓reduceIte]
   · rw [anchor, ite_eq_right h, Angle.coe_add]
     simpa only [neg_sub] using (Complex.arg_neg_coe_angle (sub_ne_zero.mpr (hp.ne hik.symm))).symm
 
@@ -536,8 +537,10 @@ theorem no_kFive_almost_embedding (p : Fin 5 → ℂ) (edge : ∀ i j, Path (p i
       ∀ s, edge i j s ≠ p k := by
     obtain ⟨l, hil, hjl, hkl⟩ := spare i j k
     rcases lt_or_gt_of_ne hkl with h | h
-    · simpa using (fun s => hdis i j k l hij h hik hil hjk hjl s 0)
-    · simpa using (fun s => hdis i j l k hij h hil hik hjl hjk s 1)
+    · simpa only [ne_eq, Subtype.forall, Set.mem_Icc, forall_and_index,
+        Path.source] using (fun s => hdis i j k l hij h hik hil hjk hjl s 0)
+    · simpa only [ne_eq, Subtype.forall, Set.mem_Icc, forall_and_index,
+        Path.target] using (fun s => hdis i j l k hij h hil hik hjl hjk s 1)
   have hg (i j k : V) : ∃ g : C(I, ℝ), i < j → i ≠ k → j ≠ k →
       ∀ t, (g t : Real.Angle) = (edge i j t - p k).arg := by
     by_cases h : i < j ∧ i ≠ k ∧ j ≠ k
@@ -610,7 +613,8 @@ theorem compact_of_uncountable {A Z : Type} [TopologicalSpace Z] [PolishSpace Z]
   have hc : #(range k) = #(ℕ → Bool) := by
     simpa only [Cardinal.lift_id] using (mk_range_eq_of_injective (hi.comp hei))
   rw [hc]
-  simp [Cardinal.mk_pi, Cardinal.two_power_aleph0]
+  simp only [mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const, lift_eq_id, id_eq,
+      mk_eq_aleph0, two_power_aleph0, Std.le_refl]
 
 /-- If the inverse image of a Bernstein hitting set under a continuous injection of a
 Polish space is countable, then so is the entire domain. -/
@@ -788,7 +792,7 @@ theorem wheel_paths {S : Set ℂ} (hS : Sᶜ.Countable) {c y : ℂ} (hc : c ∈ 
       · exact Or.inr rfl
       · exact Or.inl (hm.trans_lt h)
     · rcases hs.1.eq_or_lt with rfl | h
-      · simpa using hc
+      · simpa only [circleMap_zero_radius, const_apply] using hc
       · exact safe i s h
   · intro i
     let e := {z : ℂ | r < dist z c}

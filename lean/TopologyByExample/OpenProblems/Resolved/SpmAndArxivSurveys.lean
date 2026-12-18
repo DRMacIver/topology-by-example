@@ -554,7 +554,7 @@ private theorem cancel_pair (m : ℕ) (k l : ℤ) :
       lt_max_of_lt_left (by simp only [Int.natAbs_natCast, Nat.lt_succ_self]), by simp [hk]⟩
   · refine ⟨(((m + 1 : ℕ) : ℤ) * l, ((m + 1 : ℕ) : ℤ) * -k),
       lt_max_of_lt_right (hlarge _ (neg_ne_zero.mpr hk)), ?_⟩
-    dsimp
+    dsimp only [Int.natCast_add, Int.cast_ofNat_Int]
     ring
 
 private def first {f : ℕ → ℕ} (p : Choices f) : Seq := fun n ↦ (p n).val.1
@@ -2651,7 +2651,7 @@ theorem isOpen_compl_Iic (y : Pt fine T) : IsOpen (Iic y)ᶜ := by
   · cases y with
     | nat j => exact ⟨j + 1, fun h ↦ by simp [le_def, Le] at h⟩
     | an k => exact ⟨k + 1, fun h ↦ by simp [le_def, Le] at h⟩
-    | omega => simp_all
+    | omega => simp_all only [mem_compl_iff, mem_Iic, Std.le_refl, not_true_eq_false]
     | a => exact ⟨0, fun h ↦ by simp [le_def, Le] at h⟩
     | top t => exact (ho trivial).elim
   · left

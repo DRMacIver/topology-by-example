@@ -247,7 +247,7 @@ noncomputable def xSubInsertHomeomorph {κ : Cardinal.{0}} {A : Set (Row κ)} (h
   have hbij : Function.Bijective toF := by
     refine Function.bijective_iff_has_inverse.mpr ⟨invF, fun x => ?_, fun yt => ?_⟩
     · ext ⟨s, hs⟩
-      dsimp [toF, invF, restrictSub]
+      dsimp only [restrictSub, invF, toF]
       by_cases hsr : s = r
       · subst hsr; simp only [↓reduceDIte]
       · simp only [hsr, ↓reduceDIte]

@@ -159,7 +159,7 @@ private theorem arity_repr (κ : Cardinal.{0}) (T : Type) (hT : #T < κ) :
     ⟨(#T).ord, by simpa using (ord_lt_ord.mpr hT)⟩
   refine ⟨i, Cardinal.eq.mp ?_⟩
   change (Ordinal.typein LT.lt i).card = #T
-  simp [i]
+  simp only [typein_enum, card_ord, i]
 
 theorem iSup_mem_hull {κ : Cardinal} {g : G → B} {T : Type} (hT : #T < κ)
     (v : T → B) (hv : ∀ t, v t ∈ hull κ g) : iSup v ∈ hull κ g := by
@@ -193,9 +193,9 @@ theorem mk_hull_le (κ θ : Cardinal) (hθ : ℵ₀ ≤ θ) (hκ : ℵ₀ ≤ κ
     apply hp
     rcases s with _ | (j | i)
     · change #Unit < κ
-      simpa using one_lt_aleph0.trans_le hκ
+      simpa only [mk_fintype, Fintype.card_unique, Nat.cast_one] using one_lt_aleph0.trans_le hκ
     · change #Empty < κ
-      simpa using aleph0_pos.trans_le hκ
+      simpa only [mk_eq_zero] using aleph0_pos.trans_le hκ
     · change #(Iio i) < κ
       simpa using Cardinal.mk_Iio_lt i (by simp)
 
@@ -219,7 +219,7 @@ theorem sInf_mem_hull {κ : Cardinal} {g : G → B}
   have h : (sInf S)ᶜ ∈ hull κ g := by
     rw [compl_sInf']
     exact sSup_mem_hull hc _ (by rintro _ ⟨b, hb, rfl⟩; exact compl_mem_hull (hS hb))
-  simpa using compl_mem_hull h
+  simpa only [compl_compl] using compl_mem_hull h
 
 end TopologyByExample.ShelahWeight
 
@@ -290,11 +290,13 @@ theorem finite_patterns {C : I → Set B} {u v : I → B} {a b : B} (h : Project
       cases hi : w i with
       | false =>
         have hzv : z ≤ v i := by
-          simpa [q, hi] using (le_compl_iff_disjoint_right.mpr (disjoint_iff.mpr h0) : z ≤ qᶜ)
+          simpa only [hi, Bool.false_eq_true, ↓reduceIte, compl_compl,
+              q] using (le_compl_iff_disjoint_right.mpr (disjoint_iff.mpr h0) : z ≤ qᶜ)
         exact hz (le_bot_iff.mp ((le_inf (h.lower i hzi hzv) hzb).trans_eq inf_compl_eq_bot))
       | true =>
         have huz : u i ≤ zᶜ := by
-          simpa [q, hi] using (le_compl_iff_disjoint_left.mpr (disjoint_iff.mpr h0) : q ≤ zᶜ)
+          simpa only [hi, ↓reduceIte,
+              q] using (le_compl_iff_disjoint_left.mpr (disjoint_iff.mpr h0) : q ≤ zᶜ)
         have hzz := hza.trans (h.upper i (h.compl_mem i hzi) huz)
         exact hz (by simpa using (disjoint_self.mp (le_compl_iff_disjoint_right.mp hzz)))
     refine ⟨z ⊓ q, hq, inf_le_left.trans hza, inf_le_left.trans hzb, ?_, ?_⟩
@@ -306,8 +308,9 @@ theorem finite_patterns {C : I → Set B} {u v : I → B} {a b : B} (h : Project
       refine h.inf_mem j (hmem j fun m hm ↦ hj _ (Finset.mem_insert_of_mem hm)) ?_
       have hij := hj i (Finset.mem_insert_self _ _)
       cases hi : w i with
-      | false => simpa [q, hi] using h.compl_mem j (h.old_v i j hij)
-      | true => simpa [q, hi] using h.old_u i j hij
+      | false => simpa only [hi, Bool.false_eq_true, ↓reduceIte,
+          q] using h.compl_mem j (h.old_v i j hij)
+      | true => simpa only [hi, ↓reduceIte, q] using h.old_u i j hij
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -325,7 +328,7 @@ theorem discrete_of_patterns {u v : I → Set X} (hv : ∀ i, IsOpen (v i))
         obtain ⟨x, hx, h⟩ := hp i s
         refine ⟨x, subset_closure hx, mem_iInter₂.mpr fun j hj ↦ ?_⟩
         by_cases hji : j = i
-        · simp [T, hji]
+        · simp only [hji, ↓reduceIte, mem_univ, T]
         · simpa [T, hji] using h j hj hji)
     exact ⟨x, huv i hx, fun j hj ↦ by simpa [T, hj] using mem_iInter.mp h j⟩
   choose f hf he using one
@@ -609,13 +612,13 @@ theorem stationary_constant_of_earlier {I B : Type} [LinearOrder I] [WellFounded
   classical
   let r i := if hi : i ∈ S then (he i hi).choose else i
   have hr : ∀ i ∈ S, r i < i := fun i hi ↦ by
-    simpa [r, hi] using (he i hi).choose_spec.1
+    simpa only [hi, ↓reduceDIte, r] using (he i hi).choose_spec.1
   obtain ⟨j, hj⟩ := exists_isStationary_preimage_singleton hco hs hr
   let F (b : C j) := S ∩ f ⁻¹' {b.val}
   have hU : IsStationary (⋃ b, F b) := hj.mono (by
     rintro i ⟨hi, hij⟩
     have hij' : r i = j := hij
-    have hm : f i ∈ C j := by simpa [← hij', r, hi] using (he i hi).choose_spec.2
+    have hm : f i ∈ C j := by simpa only [← hij', hi, ↓reduceDIte, r] using (he i hi).choose_spec.2
     exact mem_iUnion.mpr ⟨⟨f i, hm⟩, hi, rfl⟩)
   obtain ⟨b, hb⟩ := (isStationary_iUnion_iff hco (by simpa using hc j)).mp hU
   exact ⟨b.val, hb⟩
@@ -748,7 +751,7 @@ theorem powerlt_closed_of_regular {κ : Cardinal.{0}} (hκ : κ.IsRegular) (hω 
     let i : I := Ordinal.enum (α := I) (· < ·) ⟨e.ord, by simpa [I] using ord_lt_ord.mpr he⟩
     have hi : #(Iio i) = e := by
       change (Ordinal.typein LT.lt i).card = e
-      simp [i]
+      simp only [Ordinal.typein_enum, card_ord, i]
     rw [← hi, ← Cardinal.mk_set]
     exact Cardinal.mk_le_of_injective
       (show Function.Injective (Sigma.mk i : F i → A) from sigma_mk_injective)
@@ -787,7 +790,7 @@ theorem powerlt_closed_of_regular {κ : Cardinal.{0}} (hκ : κ.IsRegular) (hω 
   have hinj : Function.Injective code := Function.LeftInverse.injective (g := decode) fun _ ↦ rfl
   apply (power_le_power_right hHA).trans
   calc
-    #A ^ d = #(d.out → A) := by simp
+    #A ^ d = #(d.out → A) := by simp only [mk_pi, prod_const, lift_eq_id, id_eq, mk_out]
     _ ≤ _ := Cardinal.mk_le_of_injective hinj
     _ = Cardinal.sum _ := mk_sigma _
     _ ≤ #I * H := (sum_le_mk_mul_iSup _).trans (mul_le_mul' le_rfl (ciSup_le' hQ))
@@ -838,7 +841,7 @@ theorem discrete_of_antichain (U : Set (RegOpen X)) (hd : U.Pairwise Disjoint)
     ⟨hf i, mem_range_self _⟩)⟩
   rintro _ ⟨hx, j, rfl⟩
   by_cases hij : i = j
-  · simp [hij]
+  · simp only [hij, mem_singleton_iff]
   · exact (he i j hij hx).elim
 
 variable [LocallyCompactSpace X] [RegularSpace X]
@@ -933,7 +936,7 @@ private theorem singular_scales (s : Cardinal.{0}) (hω : ℵ₀ ≤ s) (hs : s.
     apply mk_iUnion_le_sum_mk.trans_lt
     exact (sum_le_sum _ (fun _ : J => d) hall).trans_lt
       (by rw [sum_const']; exact mul_lt_of_lt hω (by simpa [J] using hs) hd)
-  simp [K] at hbad
+  simp only [mk_univ, mk_toType, card_ord, lt_self_iff_false, K] at hbad
 
 private def Below {B : Type} [CompleteBooleanAlgebra B] (b : B) (U : Set B) : Prop :=
   U.Pairwise Disjoint ∧ ∀ x ∈ U, x ≠ ⊥ ∧ x ≤ b
@@ -1004,7 +1007,7 @@ private theorem cover_bound {B P : Type} [CompleteBooleanAlgebra B] (b : P → B
     let f (a : U i) := a.val.val ⊓ b i
     have hn (a : U i) : f a ≠ ⊥ := by
       have he : p a.val = i := a.property
-      simpa [f,he] using hp a.val
+      simpa only [ne_eq, he] using hp a.val
     have hd {a c : U i} (he : a ≠ c) : Disjoint (f a) (f c) :=
       (hA.1 a.val.property c.val.property (fun eq => he (Subtype.ext (Subtype.ext eq)))).mono
         inf_le_left inf_le_left
@@ -1074,7 +1077,7 @@ theorem singular_cellularity_bound {B : Type} [CompleteBooleanAlgebra B]
   refine ⟨#D * d,mul_lt_of_lt hs.aleph0_le (hcc _ hD fun x hx => (hb x hx).1) hd',?_⟩
   intro U hU hn
   apply cover_bound (fun i : D => i.val) _ d hdu _ ⟨hU,fun x hx => ⟨hn x hx,le_top⟩⟩
-  simpa using hcov.trans dense
+  simpa only [Subtype.range_coe_subtype, ofPred_mem_eq] using hcov.trans dense
 
 end TopologyByExample.ShelahWeight
 

@@ -65,12 +65,13 @@ theorem HtpyEquiv.PropLE.transpose {C D : BasedComplex} {N : ℕ} {hC : C.DimLE 
     exact prop_mul_le_of_le (prop_diagonal_le _ _) (prop_transpose.trans_le he.inv)
       (by rw [zero_add])
   · rw [HtpyEquiv.transpose, HtpyEquiv.trans_homInv_h]
-    simp [bidualEquiv, HtpyEquiv.dual]
+    simp only [dual, Hom.dual_f, bidualEquiv, Htpy.ofEq_h, Matrix.zero_mul, Matrix.mul_zero,
+        Htpy.congr_h, zero_add]
     change prop ((-(-1 : ℚ) ^ N) • (e.invHom.hᵀ * D.sgn)) b b ≤ s
     exact (prop_smul_le _).trans (prop_mul_le_of_le (prop_diagonal_le _ _)
       (prop_transpose.trans_le he.invHom) (by rw [zero_add]))
   · rw [HtpyEquiv.transpose, HtpyEquiv.trans_invHom_h]
-    simp [bidualEquiv, HtpyEquiv.dual]
+    simp only [bidualEquiv, dual, Htpy.congr_h, Htpy.ofEq_h, add_zero]
     change prop (C.eps N * (((-(-1 : ℚ) ^ N) • (e.homInv.hᵀ * (C.dual N hC).sgn)) * C.eps N))
       a a ≤ s
     refine prop_mul_le_of_le (prop_mul_le_of_le (prop_diagonal_le _ _) ((prop_smul_le _).trans
@@ -167,12 +168,12 @@ theorem interval.relDualityLoc_propLE :
     change interval.locG m τ.1 σ ≠ 0 at hστ
     obtain ⟨τ, hτ⟩ := τ
     rcases τ with v | e <;> rcases σ with w | f <;> simp [interval.locG] at hστ
-    · simp [interval.Adj, hστ.1]
+    · simp only [Adj, hστ.1, id_eq, or_true]
     · by_cases h₁ : w = e.castSucc
-      · simp [interval.Adj, h₁]
+      · simp only [Adj, h₁, id_eq, true_or]
       · rw [ite_eq_right h₁, zero_add] at hστ
         have := (ite_ne_right_iff.mp hστ).1
-        simp [interval.Adj, this.2, this.1]
+        simp only [Adj, this.1, this.2, id_eq, Fin.succ_last, Nat.succ_eq_add_one, or_true]
   · change prop (Htpy.ofEq _).h _ _ ≤ _
     erw [Htpy.ofEq_h, prop_zero]
     exact zero_le
@@ -180,7 +181,7 @@ theorem interval.relDualityLoc_propLE :
       interval.half_le_mesh
     change interval.locH m τ σ ≠ 0 at hστ
     rcases τ with v | e <;> rcases σ with w | f <;> simp [interval.locH] at hστ
-    simp [interval.Adj, hστ.1, hστ.2]
+    simp only [Adj, hστ.1, id_eq, hστ.2, Fin.succ_last, Nat.succ_eq_add_one, or_true]
 
 /-- Radii of the symmetric local pair duality. -/
 theorem interval.symRelDualityLoc_propLE :
@@ -194,17 +195,17 @@ theorem interval.symRelDualityLoc_propLE :
     obtain ⟨τ, hτ⟩ := τ
     rcases σ with v | e <;> rcases τ with w | f <;> simp [interval.symMat] at hστ
     · by_cases h₁ : v = f.castSucc
-      · simp [interval.Adj, h₁]
+      · simp only [Adj, h₁, id_eq, true_or]
       · simp [h₁] at hστ; simp [interval.Adj, hστ]
     · by_cases h₁ : w = e.succ
-      · simp [interval.Adj, h₁]
+      · simp only [Adj, id_eq, h₁, or_true]
       · simp [h₁] at hστ; simp [interval.Adj, hστ]
   · refine interval.prop_le_of_eq (β := id) fun σ τ hστ ↦ ?_
     change interval.halfFlip m σ τ ≠ 0 at hστ
     obtain ⟨τ, hτ⟩ := τ
     rcases σ with v | e <;> rcases τ with w | f <;>
       simp [interval.halfFlip, interval.halfFlipFull] at hστ
-    simp [hστ]
+    simp only [hστ, id_eq]
   · rw [add_zero]; exact interval.half_le_mesh
 
 /-- **Radii of the controlled interval B-pair duality** `C^{1-*}(I) ≃ C(I, ∂I)`. -/
@@ -325,11 +326,13 @@ lemma K'_hom_eq_zero (a b : ℤ) (h : ¬ (ComplexShape.down ℤ).Rel b a) :
 
 lemma HW_hom (a b : ℤ) : (Glue.HW (σ B) X Y).hom a b =
     (dualHom J N (Glue.ιW (σ B) X Y)).f a ≫ X.δφ.hom a b ≫ (Glue.ιW (σ B) X Y).f b := by
-  simp [Glue.HW]
+  simp only [dualComplex_X, homotopyCofiber_X, Glue.HW, Homotopy.compLeft_hom, dualHom_f,
+      Homotopy.compRight_hom]
 
 lemma HY_hom (a b : ℤ) : (Glue.HY (σ B) X Y).hom a b =
     (dualHom J N (Glue.ιY (σ B) X Y)).f a ≫ Y.δφ.hom a b ≫ (Glue.ιY (σ B) X Y).f b := by
-  simp [Glue.HY]
+  simp only [dualComplex_X, homotopyCofiber_X, SymPoincare.neg_C, SymPoincare.neg_φ, Glue.HY,
+      Homotopy.compLeft_hom, dualHom_f, Homotopy.compRight_hom]
 
 lemma G_hom (a b : ℤ) : (Glue.G (σ B) X Y).hom a b =
     (dualHomotopy J N (Glue.K' (σ B) X Y)).hom a b ≫ (-B.φ).f b ≫ (Glue.β' (σ B) X Y).f b +
@@ -383,7 +386,9 @@ omit [HasFiniteBiproducts V] in
 @[simp] lemma Xn_j : (Xn X).j = X.j := rfl
 omit [HasFiniteBiproducts V] in
 lemma Xn_δφ_hom (a b : ℤ) : (Xn X).δφ.hom a b = -X.δφ.hom a b := by
-  simp [Xn, PairOn.toPair, SymPair.toPairOn]
+  simp only [Xn, SymPair.toPairOn, PairOn.toPair, dualComplex_X, SymPoincare.neg_C,
+      SymPoincare.neg_φ, SymPair.neg_δφ, Int.reduceNeg, homotopyCongr_hom, Homotopy.smul_hom,
+      neg_smul, one_smul]
 
 /-- The interior `D_X ⊕ D_X` of the double. -/
 abbrev bS := Glue.bS X (Xn X)
@@ -396,11 +401,13 @@ def fold : Glue.S X (Xn X) ⟶ X.D := sumFst (bS X) ≫ X.pD - sumSnd (bS X) ≫
 
 omit [HasFiniteBiproducts V] in
 @[reassoc (attr := simp)]
-lemma inl_fold : sumInl (bS X) ≫ fold X = X.pD := by simp [fold]
+lemma inl_fold : sumInl (bS X) ≫ fold X = X.pD := by simp only [fold, comp_sub,
+    sumInl_sumFst_assoc, sumInl_sumSnd_assoc, zero_comp, sub_zero]
 
 omit [HasFiniteBiproducts V] in
 @[reassoc (attr := simp)]
-lemma inr_fold : sumInr (bS X) ≫ fold X = -X.pD := by simp [fold]
+lemma inr_fold : sumInr (bS X) ≫ fold X = -X.pD := by simp only [fold, comp_sub,
+    sumInr_sumFst_assoc, zero_comp, sumInr_sumSnd_assoc, zero_sub]
 
 omit [HasFiniteBiproducts V] in
 @[reassoc (attr := simp)]
@@ -415,7 +422,7 @@ lemma inr_fold_f (r : ℤ) : (sumInr (bS X)).f r ≫ (fold X).f r = -X.pD.f r :=
 lemma u_fold : u X ≫ fold X = 0 := by
   simp only [u, Glue.u, add_comp, assoc, inl_fold, inr_fold, comp_neg, Union.β_eq,
     PairOn.j_comp_pD, Glue.jY, PairOn.p_comp_j, Xn_j]
-  simp
+  simp only [add_neg_cancel]
 
 /-- The fold `j_D : D_X ∪_C D_X ⟶ D_X`, `(x, y, z) ↦ p y - p z`. -/
 def jD : Glue.U (Union.σ R) X (Xn X) ⟶ X.D := desc (u X) (fold X) (Homotopy.ofEq (u_fold X))
@@ -455,7 +462,8 @@ lemma K'_hom_jD (a b : ℤ) : (Glue.K' (Union.σ R) X (Xn X)).hom a b ≫ (jD X)
 lemma jD_kar : Glue.pU (Union.σ R) X (Xn X) ≫ jD X ≫ X.pD = jD X := by
   ext r
   apply ext_from_X (u X) (r - 1) r (down_rel_pred r)
-  · simp
+  · simp only [comp_f, homotopyCofiber_X, inlX_coneMap_f_assoc, inlX_jD_assoc, zero_comp,
+      comp_zero, inlX_jD]
   · simp only [comp_f, inrX_coneMap_f_assoc, inrX_jD_assoc, inrX_jD]
     apply biprod.hom_ext' <;> simp [Glue.pS, fold, comp_f]
 
@@ -469,21 +477,25 @@ def diag : X.D ⟶ Glue.S X (Xn X) := sumInl (bS X) + inr' X
 
 omit [HasFiniteBiproducts V] in
 @[reassoc (attr := simp)]
-lemma diag_fst : diag X ≫ sumFst (bS X) = 𝟙 _ := by simp [diag, inr']
+lemma diag_fst : diag X ≫ sumFst (bS X) = 𝟙 _ := by simp only [diag, inr', add_comp, sumInl_sumFst,
+    sumInr_sumFst, add_zero]
 
 omit [HasFiniteBiproducts V] in
 @[reassoc (attr := simp)]
-lemma diag_snd : diag X ≫ sumSnd (bS X) = 𝟙 _ := by simp [diag, inr']
+lemma diag_snd : diag X ≫ sumSnd (bS X) = 𝟙 _ := by simp only [diag, inr', add_comp, sumInl_sumSnd,
+    sumInr_sumSnd, zero_add]
 
 lemma kD_comm : R.p ≫ u X = X.j ≫ X.pD ≫ diag X := by
-  simp [u, Glue.u, Union.β_eq, Glue.jY, comp_add, diag, inr']
+  simp only [u, Glue.u, Union.β_eq, PairOn.p_comp_j, Glue.jY, Xn_j, comp_add,
+      PairOn.p_comp_j_assoc, diag, inr', PairOn.j_comp_pD_assoc]
 
 /-- `k : Cone(j_X) ⟶ D_X ∪ D_X`, `(x, y) ↦ (x, y, y)`. -/
 def kD : cone X.j ⟶ Glue.U (Union.σ R) X (Xn X) :=
   coneMap R.p (X.pD ≫ diag X) (kD_comm X)
 
 lemma tD_comm : R.p ≫ X.j = u X ≫ sumSnd (bS X) ≫ X.pD := by
-  simp [u, Glue.u, Glue.jY, add_comp]
+  simp only [PairOn.p_comp_j, u, Glue.u, Glue.jY, Xn_j, add_comp, assoc, sumInl_sumSnd_assoc,
+      zero_comp, comp_zero, sumInr_sumSnd_assoc, PairOn.j_comp_pD, zero_add]
 
 /-- `t : D_X ∪ D_X ⟶ Cone(j_X)`, `(x, y, z) ↦ (x, z)`. -/
 def tD : Glue.U (Union.σ R) X (Xn X) ⟶ cone X.j :=
@@ -507,7 +519,9 @@ def split : KarSplit X.coneIdem (Glue.pU (Union.σ R) X (Xn X)) X.pD (kD X) (jD 
     (by
       ext r
       apply ext_from_X (u X) (r - 1) r (down_rel_pred r)
-      · simp [kD, tD, sD]
+      · simp only [homotopyCofiber_X, tD, kD, sD, add_f_apply, comp_f, comp_add,
+          inlX_coneMap_f_assoc, inlX_coneMap_f, SymPoincare.p_idem, idem_f_assoc, inlX_jD_assoc,
+          zero_comp, add_zero]
       · simp only [kD, tD, sD, comp_f, add_f_apply, comp_add, inrX_coneMap_f_assoc,
           inrX_jD_assoc, inrX_coneMap_f]
         apply biprod.hom_ext' <;> simp [Glue.pS, fold, Glue.ιW, diag, inr', comp_add, add_comp,
@@ -565,7 +579,8 @@ lemma sandTHns (a b : ℤ) :
   have h0 : (fun i k ↦ (dualHom J N (jD X)).f i ≫ (Glue.Hns (Union.σ R) X (Xn X)).hom i k ≫
       (jD X).f k) = fun _ _ ↦ 0 := funext₂ (sandHns X)
   rw [h0]
-  simp [transposeHomFamily]
+  simp only [dualComplex_X, transposeHomFamily, StrictInvolution.star_zero, bidual_hom_f,
+      Linear.comp_units_smul, zero_comp, smul_zero]
 
 lemma ιW_tD : Glue.ιW (Union.σ R) X (Xn X) ≫ tD X = 0 := by
   rw [Glue.ιW, assoc, tD, Glue.inr_coneMap, ← assoc, sumInl_sumSnd_assoc, zero_comp, zero_comp]
@@ -672,11 +687,13 @@ def doublePair : SymPair J (N + 1) where
   j := jD X
   j_kar := jD_kar X
   δφ := Homotopy.ofEq (jD_union_jD X)
-  δφ_kar r r' := by simp [Homotopy.ofEq]
+  δφ_kar r r' := by simp only [dualComplex_X, dualHom_f, Homotopy.ofEq, Pi.zero_apply, zero_comp,
+      comp_zero]
   symm := by
     rw [IsSymmHomotopy, transposeHomotopy_hom]
     funext a b
-    simp [Homotopy.ofEq, transposeHomFamily]
+    simp only [dualComplex_X, transposeHomFamily, Homotopy.ofEq, Pi.zero_apply,
+        StrictInvolution.star_zero, bidual_hom_f, Linear.comp_units_smul, zero_comp, smul_zero]
   poincare := by
     refine (split X).isKarEquiv_relDuality (Glue.coneIdem_idem X) (Glue.pU_idem _ X (Xn X))
       X.pD_idem (hi X) (jD_kar X) (X.union (Xn X)).φ (jD_union_jD X) (hc X)

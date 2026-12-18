@@ -1854,7 +1854,7 @@ theorem injectivelyPathConnectedSpace_open {U : Set InterlockingInterval} (hU : 
   let r (t : unitInterval) := d * (1 + t.val) / 4
   have hr (t) : 0 < r t ∧ r t < d := by
     have ht := t.property
-    dsimp [r]
+    dsimp only [r]
     constructor <;> nlinarith [mul_nonneg hd.le ht.1, mul_le_mul_of_nonneg_left ht.2 hd.le]
   have hd1 : d ≤ 1 := (min_le_left _ _).trans (min_le_left _ _)
   let f (t : unitInterval) := mk (r t) 0 (by simpa using (hr t).1)
@@ -1875,13 +1875,13 @@ theorem injectivelyPathConnectedSpace_open {U : Set InterlockingInterval} (hU : 
       simp only [not_lt_of_ge (hrt.le.trans hk1), false_and, or_false, mem_ofPred_eq]
     rw [he]
     apply isOpen_lt _ continuous_const
-    dsimp [r]
+    dsimp only [r]
     fun_prop
   have hi : Function.Injective g := by
     intro s t h
     have he : r s = r t := congrArg (fun a : U ↦ toReal a.val) h
     apply Subtype.ext
-    dsimp [r] at he
+    dsimp only [r] at he
     nlinarith [mul_left_cancel₀ hd.ne' (show d * (1 + s.val) = d * (1 + t.val) by linarith)]
   apply arcJoined_of_specializing_endpoints (f := g) (hc.subtype_mk _) hi
     (IsInducing.subtypeVal.specializes_iff.mp (hfx 0))
@@ -1938,13 +1938,13 @@ theorem injectivelyPathConnectedSpace_open {U : Set Space}
     have h := congrArg (fun a : U ↦ e a.val.2) he
     change e (g t).val.2 = e x.val.2 at h
     rw [hcoord] at h
-    dsimp [c] at h
+    dsimp only [c] at h
     linarith [le_max_left (e x.val.2) (e y.val.2), t.property.1]
   · intro t he
     have h := congrArg (fun a : U ↦ e a.val.2) he
     change e (g t).val.2 = e y.val.2 at h
     rw [hcoord] at h
-    dsimp [c] at h
+    dsimp only [c] at h
     linarith [le_max_right (e x.val.2) (e y.val.2), t.property.1]
 
 /-- The continuum-sized nested interval topology is locally arc connected. -/

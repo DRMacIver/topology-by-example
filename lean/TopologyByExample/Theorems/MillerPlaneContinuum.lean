@@ -58,14 +58,14 @@ theorem tent_branch (b : Bool) (x : I) :
   cases b
   · apply Subtype.ext
     rw [tent_of_le_half]
-    · dsimp [leftBranch]
+    · dsimp only [Bool.false_eq_true, ↓dreduceIte, leftBranch, ContinuousMap.coe_mk]
       ring
     · change (x : ℝ) / 2 ≤ 1 / 2
       have := x.property.2
       linarith
   · apply Subtype.ext
     rw [tent_of_half_le]
-    · dsimp [rightBranch]
+    · dsimp only [↓dreduceIte, rightBranch, ContinuousMap.coe_mk]
       ring
     · change 1 / 2 ≤ 1 - (x : ℝ) / 2
       have := x.property.2
@@ -247,14 +247,14 @@ theorem difference_parity (s : ℕ → Bool) : difference (parity s) = s := by
   funext n
   cases n with
   | zero => rfl
-  | succ n => simp [difference, parity]
+  | succ n => simp only [difference, parity, Bool.bne_self_left]
 
 /-- Taking prefix parity after adjacent differences is the identity. -/
 theorem parity_difference (s : ℕ → Bool) : parity (difference s) = s := by
   funext n
   induction n with
   | zero => rfl
-  | succ n ih => simp [parity, difference, ih]
+  | succ n ih => simp only [parity, ih, difference, Bool.bne_self_left]
 
 /-- Prefix parity depends continuously on the binary sequence. -/
 theorem continuous_parity : Continuous parity := by
@@ -343,7 +343,7 @@ theorem parity_prepend_false (s : ℕ → Bool) :
   funext n
   cases n with
   | zero => rfl
-  | succ n => simp [parity_prepend, prepend]
+  | succ n => simp only [parity_prepend, Bool.false_bne, prepend]
 
 /-- A one prefix complements all remaining reflected digits. -/
 theorem parity_prepend_true (s : ℕ → Bool) :
@@ -351,7 +351,7 @@ theorem parity_prepend_true (s : ℕ → Bool) :
   funext n
   cases n with
   | zero => rfl
-  | succ n => simp [parity_prepend, prepend]
+  | succ n => simp only [parity_prepend, Bool.true_bne, prepend]
 
 /-- The reflected coordinate is a homeomorphism onto the actual ternary Cantor set. -/
 def coordinateHomeomorph : (ℕ → Bool) ≃ₜ cantorSet :=
@@ -430,8 +430,8 @@ def zeroPrefix : ℕ → (ℕ → Bool) → (ℕ → Bool)
 /-- A zero prefix has the specified value at every later coordinate. -/
 theorem zeroPrefix_add (n k : ℕ) (s : ℕ → Bool) : zeroPrefix n s (n + k) = s k := by
   induction n with
-  | zero => simp [zeroPrefix]
-  | succ n ih => simpa [zeroPrefix, prepend, Nat.succ_add] using ih
+  | zero => simp only [zeroPrefix, zero_add]
+  | succ n ih => simpa only [zeroPrefix, prepend, Nat.succ_add, Nat.succ_eq_add_one] using ih
 
 /-- Every earlier coordinate of a zero prefix vanishes. -/
 theorem zeroPrefix_lt {n k : ℕ} (s : ℕ → Bool) (hk : k < n) : zeroPrefix n s k = false := by
@@ -446,7 +446,7 @@ theorem zeroPrefix_lt {n k : ℕ} (s : ℕ → Bool) (hk : k < n) : zeroPrefix n
 theorem coordinate_zeroPrefix (n : ℕ) (s : ℕ → Bool) :
     coordinate (zeroPrefix n s) = (1 / 3 : ℝ) ^ n * coordinate s := by
   induction n with
-  | zero => simp [zeroPrefix]
+  | zero => simp only [zeroPrefix, one_div, pow_zero, one_mul]
   | succ n ih =>
     rw [zeroPrefix, coordinate_prepend_false, ih, pow_succ]
     ring
@@ -476,8 +476,8 @@ theorem FirstTrue.decomposition {s : ℕ → Bool} {n : ℕ} (hn : FirstTrue s n
   · obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le (le_of_not_gt hk)
     rw [zeroPrefix_add]
     cases j with
-    | zero => simpa [prepend] using hn.1
-    | succ j => simp [prepend, Nat.add_comm, Nat.add_left_comm]
+    | zero => simpa only [add_zero, prepend] using hn.1
+    | succ j => simp only [prepend, Nat.add_comm, Nat.add_left_comm]
 
 /-- Every nonzero binary sequence has a first true bit. -/
 theorem exists_firstTrue {s : ℕ → Bool} (hs : s ≠ fun _ ↦ false) : ∃ n, FirstTrue s n := by
@@ -495,7 +495,8 @@ theorem exists_firstTrue {s : ℕ → Bool} (hs : s ≠ fun _ ↦ false) : ∃ n
 theorem isClopen_zeroPrefix_condition (n : ℕ) :
     IsClopen {s : ℕ → Bool | ∀ k < n, s k = false} := by
   induction n with
-  | zero => simpa using (isClopen_univ : IsClopen (univ : Set (ℕ → Bool)))
+  | zero => simpa only [not_lt_zero, IsEmpty.forall_iff, implies_true,
+      ofPred_true] using (isClopen_univ : IsClopen (univ : Set (ℕ → Bool)))
   | succ n ih =>
     have hc : IsClopen {s : ℕ → Bool | s n = false} :=
       (isClopen_discrete ({false} : Set Bool)).preimage (continuous_apply n)
@@ -543,7 +544,7 @@ theorem center_of_firstTrue {s : ℕ → Bool} {n : ℕ} (hn : FirstTrue s n) :
 
 /-- The exceptional sequence has center zero. -/
 theorem center_zero : center (fun _ ↦ false) = 0 := by
-  simp [center, FirstTrue]
+  simp only [center, FirstTrue, Bool.false_eq_true, implies_true, and_true, ↓reduceIte, tsum_zero]
 
 /-- The exceptional sequence has Cantor coordinate zero. -/
 theorem coordinate_zero : coordinate (fun _ ↦ false) = 0 := by
@@ -570,7 +571,7 @@ theorem center_firstTrue_bounds {s : ℕ → Bool} {n : ℕ} (hn : FirstTrue s n
     center s ∈ Icc ((2 / 3) * (1 / 3 : ℝ) ^ n) ((1 / 3 : ℝ) ^ n) := by
   rw [center_of_firstTrue hn]
   have hp : 0 < (1 / 3 : ℝ) ^ n := by positivity
-  dsimp [centerCoefficient]
+  dsimp only [centerCoefficient]
   constructor <;> linarith
 
 /-- Distinct first-true indices select disjoint horizontal intervals. -/
@@ -641,7 +642,7 @@ theorem binaryCoordinate_prepend (b : Bool) (s : ℕ → Bool) (t : I) (n : ℕ)
 theorem binaryCoordinate_zeroPrefix (n k : ℕ) (s : ℕ → Bool) :
     binaryCoordinate (n + k) (zeroPrefix n s, 0) = binaryCoordinate k (s, 0) := by
   induction n with
-  | zero => simp [zeroPrefix]
+  | zero => simp only [zero_add, zeroPrefix]
   | succ n ih =>
     rw [zeroPrefix, show n + 1 + k = (n + k) + 1 by omega, binaryCoordinate_prepend]
     simpa only [Bool.false_eq_true, ite_false, leftBranch_zero] using ih
@@ -954,7 +955,7 @@ theorem arch_zero (a x : ℝ) : arch a x 0 = (x, 0) := by
 
 /-- The two arms of a reflected pair have the same apex. -/
 theorem arch_one (a x : ℝ) : arch a x 1 = (a, 1 + |x - a|) := by
-  simp [arch]
+  simp only [arch, sub_self, mul_zero, add_zero, mul_one]
 
 /-- The horizontal displacement never exceeds its initial radius. -/
 theorem arch_horizontal (a x : ℝ) {u : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) :
@@ -1028,7 +1029,7 @@ theorem arch_eq_iff {a x y u v : ℝ} (hu : u ∈ Icc (0 : ℝ) 1)
 
 /-- Zero radius retains a full vertical segment. -/
 theorem arch_center (a u : ℝ) : arch a a u = (a, u) := by
-  simp [arch]
+  simp only [arch, sub_self, zero_mul, add_zero, abs_zero, one_mul]
 
 end TopologyByExample.MillerPlane
 
@@ -1179,7 +1180,7 @@ theorem carrier_inter_rectangle :
     obtain ⟨s, hs⟩ := range_coordinate.symm ▸ hx
     let t : I := ⟨(y + 2) / 4, by constructor <;> linarith [hy.1, hy.2]⟩
     have ht : (t : ℝ) ∈ Icc (1 / 4 : ℝ) (3 / 4) := by
-      dsimp [t]
+      dsimp only [t]
       constructor <;> linarith [hy.1, hy.2]
     refine ⟨⟨(s, t), ?_⟩, cantorSet_subset_unitInterval hx, hy⟩
     rw [parameterMap_of_middle ht]
@@ -1263,7 +1264,7 @@ theorem lower_zero (t : I) : lower ((fun _ ↦ false), t) = (0, 4 * (t : ℝ) - 
   simp only [lower, coordinate_zero, center_zero, arch_center]
   apply Prod.ext
   · rfl
-  · dsimp
+  · dsimp only
     ring
 
 /-- A nonexceptional lower arch has positive horizontal coordinate. -/
@@ -1296,7 +1297,7 @@ theorem binaryCoding_eq_of_lower_eq {s r : ℕ → Bool} {t u : I}
       rw [lower_zero, lower_zero] at he
       have htu : t = u := Subtype.ext (by
         have hh := congrArg Prod.snd he
-        dsimp at hh
+        dsimp only at hh
         linarith)
       rw [htu]
     · have hx := lower_fst_pos hr0 hu
@@ -1354,7 +1355,8 @@ theorem lower_eq_of_binaryCoding_zero_eq {s r : ℕ → Bool}
       rcases (binaryCoding_zero_eq_iff_reflected hsn hrm).mp he with h | h
       · exact Or.inl h
       · exact Or.inr ⟨rfl, h⟩
-    simpa [lower, hc] using congrArg (fun z : ℝ × ℝ ↦ (z.1, -1 - z.2)) ha
+    simpa only [lower, Icc.coe_zero, mul_zero, sub_zero, hc, Prod.mk.injEq,
+        sub_right_inj] using congrArg (fun z : ℝ × ℝ ↦ (z.1, -1 - z.2)) ha
 
 end TopologyByExample.MillerPlane
 

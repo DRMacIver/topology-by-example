@@ -270,7 +270,9 @@ theorem prod_cwComplex_of_locallyCompact_left {X : Type u} {Y : Type v}
       (mapProd k c).target =
         (cwX.map c.1.val c.2.1).target ×ˢ (cwY.map (k - c.1.val) c.2.2).target := fun k c ↦ by
     ext p
-    simp [mapProd, PartialEquiv.trans_target, Equiv.toPartialEquiv_target]
+    simp only [PartialEquiv.trans_target, PartialEquiv.prod_target, PartialEquiv.prod_symm,
+        PartialEquiv.prod_coe, Equiv.toPartialEquiv_target, preimage_univ, subset_univ,
+        inf_of_le_left, mem_prod, mapProd]
   have hopen_eq : ∀ k (c : cellProd k),
       mapProd k c '' Metric.ball 0 1 =
         cwOpenCell c.1.val c.2.1 ×ˢ cwOpenCell (k - c.1.val) c.2.2 := by
@@ -606,10 +608,10 @@ theorem prod_abelianFundamentalGroup_iff [Nonempty X] [Nonempty Y] :
     refine ⟨⟨fun x a b ↦ ?_⟩, ⟨fun y a b ↦ ?_⟩⟩
     · let φ := prodFundamentalGroupMulEquiv x y₀
       have := congrArg (fun p ↦ (φ p).1) (h.out (x, y₀) (φ.symm (a, 1)) (φ.symm (b, 1)))
-      simpa [map_mul] using this
+      simpa only [map_mul, MulEquiv.apply_symm_apply, Prod.mk_mul_mk, mul_one] using this
     · let φ := prodFundamentalGroupMulEquiv x₀ y
       have := congrArg (fun p ↦ (φ p).2) (h.out (x₀, y) (φ.symm (1, a)) (φ.symm (1, b)))
-      simpa [map_mul] using this
+      simpa only [map_mul, MulEquiv.apply_symm_apply, Prod.mk_mul_mk, mul_one] using this
   · rintro ⟨hX, hY⟩
     refine ⟨fun ⟨x, y⟩ a b ↦ ?_⟩
     let φ := prodFundamentalGroupMulEquiv x y
@@ -694,7 +696,8 @@ theorem prod_finitelyGeneratedFundamentalGroup_iff [Nonempty X] [Nonempty Y] :
         rw [← MulHom.map_mclosure]; exact ⟨(φ g).2, h2, rfl⟩
       exact Subsemigroup.closure_mono hsub this
     have hmul : φ.symm ((φ g).1, 1) * φ.symm (1, (φ g).2) = g := by
-      rw [← map_mul]; simp
+      rw [← map_mul]; simp only [Prod.mk_mul_mk, mul_one, one_mul, Prod.mk.eta,
+          MulEquiv.symm_apply_apply]
     rw [← hmul]
     exact Subsemigroup.mul_mem _ hg1 hg2
 
@@ -709,14 +712,18 @@ theorem prod_torsionFreeFundamentalGroup_iff [Nonempty X] [Nonempty Y] :
     refine ⟨⟨fun x g n hn hgn ↦ ?_⟩, ⟨fun y g n hn hgn ↦ ?_⟩⟩
     · let φ := prodFundamentalGroupMulEquiv x y₀
       have hpow : (φ.symm (g, 1)) ^ n = 1 := by
-        rw [← map_pow]; simp [hgn]
+        rw [← map_pow]; simp only [Prod.pow_mk, hgn, one_pow, EmbeddingLike.map_eq_one_iff,
+            Prod.mk_eq_one, and_self]
       have h1 := h.out (x, y₀) (φ.symm (g, 1)) n hn hpow
-      simpa using congrArg (fun p ↦ (φ p).1) h1
+      simpa only [MulEquiv.apply_symm_apply, map_one,
+          Prod.fst_one] using congrArg (fun p ↦ (φ p).1) h1
     · let φ := prodFundamentalGroupMulEquiv x₀ y
       have hpow : (φ.symm (1, g)) ^ n = 1 := by
-        rw [← map_pow]; simp [hgn]
+        rw [← map_pow]; simp only [Prod.pow_mk, one_pow, hgn, EmbeddingLike.map_eq_one_iff,
+            Prod.mk_eq_one, and_self]
       have h1 := h.out (x₀, y) (φ.symm (1, g)) n hn hpow
-      simpa using congrArg (fun p ↦ (φ p).2) h1
+      simpa only [MulEquiv.apply_symm_apply, map_one,
+          Prod.snd_one] using congrArg (fun p ↦ (φ p).2) h1
   · rintro ⟨hX, hY⟩
     refine ⟨fun ⟨x, y⟩ g n hn hgn ↦ ?_⟩
     let φ := prodFundamentalGroupMulEquiv x y
@@ -1183,7 +1190,7 @@ private theorem cubeToBall_ballToCube {n : ℕ} {v : Fin n → ℝ}
     cubeToBall n (ballToCube n v) = v := by
   ext i
   have hi : |v i| ≤ 1 := by
-    simpa [Real.norm_eq_abs] using (norm_le_pi_norm v i).trans (mem_closedBall_zero_iff.mp hv)
+    simpa only [Real.norm_eq_abs] using (norm_le_pi_norm v i).trans (mem_closedBall_zero_iff.mp hv)
   rcases abs_le.mp hi with ⟨h1, h2⟩
   simp only [cubeToBall, ballToCube]
   rw [min_eq_right (by linarith), max_eq_right (by linarith)]
@@ -1387,7 +1394,7 @@ private theorem continuousOn_radU (n : ℕ) :
   have hA2 : ContinuousOn A2 P2 := by
     have hnorm_ne : ∀ p ∈ P2, ‖p.2‖ ≠ 0 := fun p hp ↦ by
       have hpos : 0 < radLam n p := lt_of_le_of_ne (radLam_nonneg n p) (Ne.symm hp.1)
-      have : 0 < ‖p.2‖ := by simpa [radLam, max_eq_right hp.2] using hpos
+      have : 0 < ‖p.2‖ := by simpa only [norm_pos_iff, ne_eq, radLam, max_eq_right hp.2] using hpos
       exact this.ne'
     have h1t : Continuous (fun p : I × (Fin n → ℝ) ↦ 1 - (p.1 : ℝ)) :=
       continuous_const.sub (continuous_subtypeVal.comp continuous_fst)
@@ -1403,7 +1410,7 @@ private theorem continuousOn_radU (n : ℕ) :
     have heq : ‖p.2‖ = 1 - (p.1 : ℝ) := le_antisymm hp1.2 hp2.2
     have hpos : 0 < ‖p.2‖ := by
       have : 0 < radLam n p := lt_of_le_of_ne (radLam_nonneg n p) (Ne.symm hp1.1)
-      simpa [radLam, max_eq_right hp2.2] using this
+      simpa only [norm_pos_iff, ne_eq, radLam, max_eq_right hp2.2] using this
     have hne : 1 - (p.1 : ℝ) ≠ 0 := heq ▸ hpos.ne'
     simp only [A1, A2, heq, div_self hne]
     congr 1; field_simp [hne]; ring
@@ -1495,7 +1502,8 @@ private theorem exists_cell_homotopy_extension [SimplyConnectedSpace X] [Aspheri
     intro p _
     by_cases h0' : radLam n p = 0
     · rw [ContinuousWithinAt]
-      have hs1 : radS n p = 1 := by ext; simp [radS, h0']
+      have hs1 : radS n p = 1 := by ext; simp only [radS, h0', sub_zero, min_self, zero_le_one,
+          sup_of_le_right, Icc.mk_one, Icc.coe_one]
       have hGp : G p = x₀ := by
         change H (radS n p, ballToCube n (radU n p)) = x₀
         rw [hs1]; exact H.map_one_left _
@@ -1529,9 +1537,10 @@ private theorem exists_cell_homotopy_extension [SimplyConnectedSpace X] [Aspheri
     have hlam1 : radLam n (0, v) = 1 := by
       simp only [radLam, Icc.coe_zero, sub_zero]
       exact max_eq_left hv_le
-    have hs0 : radS n (0, v) = 0 := by ext; simp [radS, hlam1]
+    have hs0 : radS n (0, v) = 0 := by ext; simp only [radS, hlam1, sub_self, zero_le_one,
+        inf_of_le_right, max_self, Icc.mk_zero, Icc.coe_zero]
     have hu : radU n (0, v) = (1 / 2 : ℝ) • v := by
-      have hle : ‖v‖ ≤ 1 - ((0 : I) : ℝ) := by simpa using hv_le
+      have hle : ‖v‖ ≤ 1 - ((0 : I) : ℝ) := by simpa only [Icc.coe_zero, sub_zero] using hv_le
       simp only [radU, hlam1, one_ne_zero, ↓reduceIte, hle]
       congr 1; norm_num
     change H (radS n (0, v), ballToCube n (radU n (0, v))) = g₀ v
@@ -1551,14 +1560,18 @@ private theorem exists_cell_homotopy_extension [SimplyConnectedSpace X] [Aspheri
   · intro v _
     by_cases hv0 : v = 0
     · subst hv0
-      have hlam0 : radLam n (1, (0 : Fin n → ℝ)) = 0 := by simp [radLam]
-      have hs1 : radS n (1, (0 : Fin n → ℝ)) = 1 := by ext; simp [radS, hlam0]
+      have hlam0 : radLam n (1, (0 : Fin n → ℝ)) = 0 := by simp only [radLam, Icc.coe_one,
+          sub_self, norm_zero, max_self]
+      have hs1 : radS n (1, (0 : Fin n → ℝ)) = 1 := by ext; simp only [radS, hlam0, sub_zero,
+          min_self, zero_le_one, sup_of_le_right, Icc.mk_one, Icc.coe_one]
       change H (radS n (1, 0), _) = x₀
       rw [hs1]
       exact H.map_one_left _
     · have hpos : 0 < ‖v‖ := norm_pos_iff.mpr hv0
-      have hlam_eq : radLam n (1, v) = ‖v‖ := by simp [radLam]
-      have hnot : ¬ ‖v‖ ≤ 1 - ((1 : I) : ℝ) := by simpa using hv0
+      have hlam_eq : radLam n (1, v) = ‖v‖ := by simp only [radLam, Icc.coe_one, sub_self,
+          norm_nonneg, sup_of_le_right]
+      have hnot : ¬ ‖v‖ ≤ 1 - ((1 : I) : ℝ) := by simpa only [Icc.coe_one, sub_self,
+          norm_le_zero_iff] using hv0
       have hu : radU n (1, v) = (‖v‖⁻¹ : ℝ) • v := by
         simp only [radU, hlam_eq, hpos.ne', ↓reduceIte, hnot]
         congr 1; simp only [Icc.coe_one, sub_self, zero_div, sub_zero]
@@ -1575,7 +1588,8 @@ private theorem exists_cell_homotopy_extension [SimplyConnectedSpace X] [Aspheri
     have hlam1 : radLam n (t, v) = 1 := by
       simp only [radLam, hv1]
       exact max_eq_right (by linarith [t.property.1])
-    have hs0 : radS n (t, v) = 0 := by ext; simp [radS, hlam1]
+    have hs0 : radS n (t, v) = 0 := by ext; simp only [radS, hlam1, sub_self, zero_le_one,
+        inf_of_le_right, max_self, Icc.mk_zero, Icc.coe_zero]
     have hu : radU n (t, v) = (((t : ℝ) + 1) / 2) • v := by
       by_cases ht0 : (t : ℝ) = 0
       · have hle : ‖v‖ ≤ 1 - (t : ℝ) := by rw [hv1, ht0]; norm_num
@@ -1630,7 +1644,7 @@ private theorem continuousOn_biUnion_of_finite {α β γ : Type*} [TopologicalSp
     ContinuousOn f (⋃ i ∈ s, t i) := by
   classical
   induction s, hs using Set.Finite.induction_on with
-  | empty => simp
+  | empty => simp only [mem_empty_iff_false, iUnion_of_empty, iUnion_empty, continuousOn_empty]
   | @insert a s' ha hs' ih =>
     rw [Set.biUnion_insert]
     exact ContinuousOn.union_of_isClosed
@@ -1651,12 +1665,12 @@ private theorem isClosed_skeleton [T2Space X] [CompactSpace X]
   have hfin_m : (Set.Iic k).Finite := Set.finite_Iic k
   have heq : skeleton (X := X) k =
       ⋃ m ∈ Set.Iic k, ⋃ i : hCW.cell m, cwClosedCell m i := by
-    ext x; simp [skeleton]
+    ext x; simp only [skeleton, mem_iUnion, exists_prop, mem_Iic]
   rw [heq]
   refine hfin_m.isClosed_biUnion fun m _ ↦ ?_
   have hfi : Finite (hCW.cell m) :=
     Finite.of_injective (fun i : hCW.cell m ↦ (⟨m, i⟩ : Σ n, hCW.cell n))
-      fun _ _ h ↦ by simpa using h
+      fun _ _ h ↦ by simpa only [Sigma.mk.injEq, heq_eq_eq, true_and] using h
   exact isClosed_iUnion_of_finite fun i ↦
     Topology.RelCWComplex.isClosed_closedCell (C := (Set.univ : Set X)) (D := ∅)
 
@@ -1706,7 +1720,7 @@ private theorem exists_skeleton_contraction_zero [T2Space X] [CompactSpace X]
     Topology.CWComplex.finite_iff_finite_cells.mp (cw_compact_finiteCells (X := X))
   have hfi : Finite (hCW.cell 0) :=
     Finite.of_injective (fun i : hCW.cell 0 ↦ (⟨0, i⟩ : Σ n, hCW.cell n))
-      fun _ _ h ↦ by simpa using h
+      fun _ _ h ↦ by simpa only [Sigma.mk.injEq, heq_eq_eq, true_and] using h
   let γ (x : X) : Path x x₀ := PathConnectedSpace.somePath x x₀
   refine ⟨fun p ↦ γ p.2 p.1, ?_, fun x _ ↦ (γ x).source, fun x _ ↦ (γ x).target⟩
   have hsk0_fin : (skeleton (X := X) 0).Finite := by
@@ -1837,12 +1851,14 @@ private theorem exists_skeleton_contraction_succ [T2Space X] [CompactSpace X]
       exact (hsub_comp.image_of_continuousOn (hΦ_cont.mono inter_subset_left)).isClosed
     · rw [← hpre]
       ext p
-      simp [and_comm]
+      simp only [mem_inter_iff, mem_preimage, mem_prod, mem_univ, true_and, and_comm, inf_le_left,
+          inf_of_le_left]
   have hfin : Finite (Σ n, hCW.cell n) :=
     Topology.CWComplex.finite_iff_finite_cells.mp (cw_compact_finiteCells (X := X))
   have hfi : Finite (hCW.cell (k + 1)) :=
     Finite.of_injective (fun i : hCW.cell (k + 1) ↦ (⟨k + 1, i⟩ : Σ n, hCW.cell n))
-      fun _ _ h ↦ by simpa using h
+      fun _ _ h ↦ by simpa only [Sigma.mk.injEq, Nat.add_left_cancel_iff, heq_eq_eq,
+          true_and] using h
   have hsk_eq : skeleton (X := X) (k + 1) =
       skeleton (X := X) k ∪ ⋃ i : hCW.cell (k + 1), cwClosedCell (k + 1) i := by
     ext x
@@ -1861,7 +1877,7 @@ private theorem exists_skeleton_contraction_succ [T2Space X] [CompactSpace X]
       (isClosed_univ.prod (isClosed_skeleton k))
       (isClosed_iUnion_of_finite fun i ↦ isClosed_univ.prod
         (Topology.RelCWComplex.isClosed_closedCell (C := (Set.univ : Set X)) (D := ∅)))
-    · exact hH_cont.congr fun p hp ↦ by simp [H', hp.2]
+    · exact hH_cont.congr fun p hp ↦ by simp only [hp.2, ↓reduceIte, H']
     · rw [← biUnion_univ]
       exact continuousOn_biUnion_of_finite Set.finite_univ
         (fun i _ ↦ isClosed_univ.prod

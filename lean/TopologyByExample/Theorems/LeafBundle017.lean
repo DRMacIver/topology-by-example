@@ -164,7 +164,7 @@ private theorem small_shift {x y : E} {r : ℝ} (hr : 0 < r)
   refine ⟨t.trans (g.trans t.symm), ?_, fun z hz ↦ ?_⟩
   · change t.symm (g (t x)) = y
     apply t.symm_apply_eq.mpr
-    have he : t x = 0 := by simp [t]
+    have he : t x = 0 := by simp only [Homeomorph.coe_addRight, add_neg_cancel, t]
     rw [he, euclideanBallShift_zero]
     simp [t, sub_eq_add_neg]
   · change t.symm (g (t z)) = z
@@ -188,8 +188,8 @@ private theorem supported_orbit {U : Set E} (hu : IsOpen U) (hc : IsPreconnected
       exact ⟨hyu, f.trans g, by simp [hf, hg], fun z hz ↦ by simp [hf' z hz, hfix z hz]⟩
     · rintro ⟨_, f, hf, hf'⟩
       refine ⟨hx, f.trans g.symm, ?_, fun z hz ↦ ?_⟩
-      · simp [hf, ← hg]
-      · simp [hf' z hz, g.symm_apply_eq.mpr (hfix z hz).symm]
+      · simp only [Homeomorph.trans_apply, hf, ← hg, Homeomorph.symm_apply_apply]
+      · simp only [Homeomorph.trans_apply, hf' z hz, g.symm_apply_eq.mpr (hfix z hz).symm]
   have ho : IsOpen V := by
     apply Metric.isOpen_iff.mpr
     intro x hx
@@ -303,8 +303,8 @@ variable {A G : Type*} [TopologicalSpace A] [TopologicalSpace G]
 private def translate (f : C(A, G)) : A × G ≃ₜ A × G where
   toFun z := (z.1, f z.1 * z.2)
   invFun z := (z.1, (f z.1)⁻¹ * z.2)
-  left_inv _ := by simp
-  right_inv _ := by simp
+  left_inv _ := by simp only [inv_mul_cancel_left, Prod.mk.eta]
+  right_inv _ := by simp only [mul_inv_cancel_left, Prod.mk.eta]
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
@@ -318,11 +318,11 @@ private theorem cylinder [CompletelyRegularSpace A] [PathConnectedSpace G] {U : 
   let f : C(A, G) := ⟨p ∘ u, p.continuous.comp hu⟩
   refine ⟨(e.prodCongr (_root_.Homeomorph.refl G)).trans (translate f), ?_, ?_⟩
   · change (e x.1, p (u (e x.1)) * x.2) = y
-    simp [he, hz]
+    simp only [he, hz, Path.source, inv_mul_cancel_right, Prod.mk.eta]
   · intro z h
     change (e z.1, p (u (e z.1)) * z.2) = z
     have ht : u z.1 = 1 := ho' h
-    simp [hfix _ h, ht]
+    simp only [hfix _ h, ht, Path.target, one_mul, Prod.mk.eta]
 
 /-- Every power of a path connected locally Euclidean topological group
 is strongly locally homogeneous. -/
@@ -403,7 +403,7 @@ theorem CompactComplement.homogeneous : HomogeneousSpace CompactComplement := by
   constructor
   intro U hu
   rcases isOpen_iff.mp hu with he | hc
-  · simp [he]
+  · simp only [he, preimage_empty, isOpen_empty]
   refine isOpen_iff.mpr (.inr ?_)
   convert hc.image (continuous_id.sub (continuous_const (y := a))) using 1
   ext r
@@ -464,8 +464,8 @@ theorem UltrafilterTopology.homogeneous {F : Ultrafilter ℕ} (hF : (F : Filter 
       refine isOpen_iff.mpr (.inl (mem_of_superset (inter_mem hu hh) ?_))
       rintro z ⟨hz, hne⟩
       simp only [mem_compl_iff, mem_insert_iff, mem_singleton_iff, not_or] at hne
-      simpa [Equiv.swap_apply_of_ne_of_ne hne.1 hne.2] using hz
-    simp [he]
+      simpa only [mem_preimage, Equiv.swap_apply_of_ne_of_ne hne.1 hne.2] using hz
+    simp only [he, preimage_empty, isOpen_empty]
   exact ⟨⟨Equiv.swap x y, hc, hc⟩, Equiv.swap_apply_left _ _⟩
 
 /-- The chosen free ultrafilter gives a homogeneous topology. -/
@@ -579,9 +579,9 @@ private theorem swapContinuous (x y : EverywhereDoubledLine) (h : coord x = coor
   intro z
   have he : coord (Equiv.swap x y z) = coord z := by
     by_cases h₁ : z = x
-    · subst z; simpa using h.symm
+    · subst z; simpa only [Equiv.swap_apply_left] using h.symm
     by_cases h₂ : z = y
-    · subst z; simpa using h
+    · subst z; simpa only [Equiv.swap_apply_right] using h
     rw [Equiv.swap_apply_of_ne_of_ne h₁ h₂]
   rw [ContinuousAt, nhds_eq z, tendsto_map'_iff]
   apply (continuous_chart (Equiv.swap x y z) |>.tendsto (coord z) |>.congr' ?_).mono_right
@@ -762,7 +762,7 @@ private theorem increasing (e : Space ≃ₜ Space) : StrictMono e := by
   obtain ⟨y, hy, hS⟩ := h.2 (e ⁻¹' S)
     (fun _ hu ↦ he.lt_iff_gt.mp (hs hu)) (hc.preimage e.injective)
   obtain ⟨z, hz, hle⟩ := hd _ (he hy)
-  have hm : e.symm z ∈ e ⁻¹' S := by simpa using hz
+  have hm : e.symm z ∈ e ⁻¹' S := by simpa only [mem_preimage, Homeomorph.apply_symm_apply] using hz
   exact (he (hS _ hm)).not_ge (by simpa using hle)
 
 private theorem maps_exceptional (e : Space ≃ₜ Space) : MapsTo e exceptional exceptional := by
@@ -1229,11 +1229,12 @@ private def horizontal (f : Shift) : ℝ ≃ₜ ℝ :=
 
 private theorem hzero (f : Shift) : f.horizontal 0 = 0 := by
   change f.horiz 0 = 0
-  simp [horiz]
+  simp only [horiz, mem_Ioc, lt_self_iff_false, zero_le_one, and_true, ↓reduceIte]
 
 private theorem hone (f : Shift) : f.horizontal 1 = 1 := by
   change f.horiz 1 = 1
-  simp [horiz,f.fixed f.stop]
+  simp only [horiz, mem_Ioc, zero_lt_one, Std.le_refl, and_self, ↓reduceIte, inv_one,
+      f.fixed f.stop]
 
 private def plane (f : Shift) := f.horizontal.prodCongr f.e
 
@@ -1523,8 +1524,10 @@ private noncomputable def relativeStep (p : X) {f g : C(X, X)} (he : f p = g p)
     toFun := S.piecewise (g ∘ Prod.snd) (f ∘ Prod.snd)
     continuous_toFun := hs.continuous_piecewise_of_specializes
       (g.continuous.comp continuous_snd) (f.continuous.comp continuous_snd) (fun q ↦ h q.2)
-    map_zero_left := fun x ↦ by simp [S, Set.piecewise]
-    map_one_left := fun x ↦ by simp [S, Set.piecewise]
+    map_zero_left := fun x ↦ by simp only [piecewise, mem_preimage, mem_singleton_iff, zero_ne_one,
+        ↓reduceIte, Function.comp_apply, S]
+    map_one_left := fun x ↦ by simp only [piecewise, mem_preimage, mem_singleton_iff, ↓reduceIte,
+        Function.comp_apply, S]
     prop' := by rintro t _ rfl; simp [Set.piecewise, he] }
 
 /-- A point comparable with every other point gives a contraction in two stages. -/
@@ -1553,7 +1556,7 @@ noncomputable def pointedContractionOfComparable (p : X) (h : ∀ x, x ⤳ p ∨
         ((h x).resolve_left ‹¬ x ⤳ p›) U hu hx)
     exact e.symm ▸ hu
   let g : C(X, X) := ⟨f, hf⟩
-  have he : g p = p := by simp [g, f]
+  have he : g p = p := by simp only [ContinuousMap.coe_mk, ite_self, g, f]
   have hi : g.HomotopyRel (ContinuousMap.id X) {p} := by
     apply relativeStep p he
     intro x
@@ -1766,10 +1769,12 @@ theorem exists_fixed_ge (e : RightOrderOmegaOneTail X ≃ₜ RightOrderOmegaOneT
     rintro _ ⟨n, rfl⟩
     exact le_of_specializes (hz n)
   have fwd : inr b ⤳ e (inr b) :=
-    least _ fun n ↦ by simpa using (bounds n).2.map e.continuous
+    least _ fun n ↦ by simpa only [Homeomorph.apply_symm_apply] using (bounds n).2.map e.continuous
   have inv : inr b ⤳ e.symm (inr b) :=
-    least _ fun n ↦ by simpa using (bounds n).1.map e.symm.continuous
-  have rev : e (inr b) ⤳ inr b := by simpa using inv.map e.continuous
+    least _ fun n ↦ by simpa only [
+        Homeomorph.symm_apply_apply] using (bounds n).1.map e.symm.continuous
+  have rev : e (inr b) ⤳ inr b := by simpa only [
+      Homeomorph.apply_symm_apply] using inv.map e.continuous
   obtain ⟨t, ht⟩ := tail_of_specializes fwd
   rw [ht] at fwd rev ⊢
   exact congrArg inr (le_antisymm (le_of_specializes rev) (le_of_specializes fwd))

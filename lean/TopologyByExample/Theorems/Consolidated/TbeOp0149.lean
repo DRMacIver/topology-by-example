@@ -81,10 +81,10 @@ open Classical in
 def lexB (x y : Cantor) : Bool := decide (LexLt x y)
 
 @[simp] theorem lexB_eq_true {x y : Cantor} : lexB x y = true ↔ LexLt x y := by
-  simp [lexB]
+  simp only [lexB, decide_eq_true_eq]
 
 @[simp] theorem lexB_eq_false {x y : Cantor} : lexB x y = false ↔ ¬ LexLt x y := by
-  simp [lexB]
+  simp only [lexB, decide_eq_false_iff_not]
 
 theorem lexB_congr {a b c d : Cantor} (h : LexLt a b ↔ LexLt c d) : lexB a b = lexB c d :=
   Bool.eq_iff_iff.2 (by simpa using h)
@@ -100,7 +100,7 @@ theorem lexLt_iff_firstDiff {x y : Cantor} :
     refine ⟨firstDiff x y, fun i hi ↦ apply_eq_of_lt_firstDiff hi, hf, ?_⟩
     have := apply_firstDiff_ne hne
     rw [hf] at this
-    simpa using this.symm
+    simpa only [ne_eq, Bool.not_eq_false] using this.symm
 
 theorem lexLt_irrefl (x : Cantor) : ¬ LexLt x x := fun h ↦ (lexLt_iff_firstDiff.1 h).1 rfl
 
@@ -122,7 +122,7 @@ theorem lexLt_trichotomy (x y : Cantor) : x = y ∨ LexLt x y ∨ LexLt y x := b
       refine lexLt_iff_firstDiff.2 ⟨Ne.symm hne, ?_⟩
       rw [firstDiff_comm]
       rw [hx] at hd
-      simpa using hd.symm
+      simpa only [ne_eq, Bool.not_eq_true] using hd.symm
 
 theorem lexLt_trans {x y z : Cantor} (h₁ : LexLt x y) (h₂ : LexLt y z) : LexLt x z := by
   obtain ⟨m, hm, hxm, hym⟩ := h₁
@@ -130,7 +130,7 @@ theorem lexLt_trans {x y z : Cantor} (h₁ : LexLt x y) (h₂ : LexLt y z) : Lex
   rcases lt_trichotomy m n with hlt | rfl | hgt
   · exact ⟨m, fun i hi ↦ (hm i hi).trans (hn i (hi.trans hlt)), hxm,
       (hn m hlt).symm.trans hym⟩
-  · simp [hym] at hyn
+  · simp only [hym, Bool.true_eq_false] at hyn
   · exact ⟨n, fun i hi ↦ (hm i (hi.trans hgt)).trans (hn i hi),
       (hm n hgt).trans hyn, hzn⟩
 
@@ -174,7 +174,7 @@ theorem lexLt_congr_right {x y z : Cantor} {k : ℕ} (hx : x ∉ cylinder y k)
   have hxy : x ≠ y := fun e ↦ hx (e ▸ self_mem_cylinder _ _)
   have hxz : x ≠ z := fun e ↦ hx (e ▸ hz)
   rw [lexLt_iff_firstDiff, lexLt_iff_firstDiff, firstDiff_eq_of_mem_cylinder hx hz]
-  simp [hxy, hxz]
+  simp only [ne_eq, hxz, not_false_eq_true, true_and, hxy]
 
 /-- The position of `x` relative to points of a cylinder not containing it is constant. -/
 theorem lexLt_congr_left {x y z : Cantor} {k : ℕ} (hx : x ∉ cylinder y k)
@@ -233,7 +233,7 @@ theorem lexLt_of_mem_cone {x y : Cantor} {j : ℕ} (h : y ∈ cone x j) :
     LexLt x y ↔ x j = false := by
   have hne : x ≠ y := fun e ↦ not_mem_cone_self x j (e ▸ h)
   rw [lexLt_iff_firstDiff, firstDiff_comm, firstDiff_of_mem_cone h]
-  simp [hne]
+  simp only [ne_eq, hne, not_false_eq_true, true_and]
 
 /-- In the cone at level `j`, being below `x` is decided by the digit `x j`. -/
 theorem lexLt_of_mem_cone' {x y : Cantor} {j : ℕ} (h : y ∈ cone x j) :
@@ -271,7 +271,7 @@ theorem countable_tailClass (x : Cantor) : {y | TailEq y x}.Countable := by
     rintro y ⟨m, n, h⟩
     refine mem_iUnion₂.2 ⟨m, n, fun i ↦ y i, funext fun i ↦ ?_⟩
     by_cases hi : i < m
-    · simp [hi]
+    · simp only [hi, ↓reduceDIte]
     · simp only [hi, dite_false]
       rw [← h (i - m), show m + (i - m) = i by omega]
   exact (countable_iUnion fun m ↦ countable_iUnion fun n ↦ countable_range _).mono hcov
@@ -283,13 +283,13 @@ def repl (m : ℕ) (t : Cantor) (n : ℕ) (y : Cantor) : Cantor :=
   fun i ↦ if i < n then t i else y (i - n + m)
 
 theorem repl_mem_cylinder (m : ℕ) (t : Cantor) (n : ℕ) (y : Cantor) :
-    repl m t n y ∈ cylinder t n := fun i hi ↦ by simp [repl, hi]
+    repl m t n y ∈ cylinder t n := fun i hi ↦ by simp only [repl, hi, ↓reduceIte]
 
 theorem repl_repl {s : Cantor} {m : ℕ} (t : Cantor) (n : ℕ) {y : Cantor}
     (hy : y ∈ cylinder s m) : repl n s m (repl m t n y) = y := by
   funext i
   by_cases hi : i < m
-  · simp [repl, hi, hy i hi]
+  · simp only [repl, hi, ↓reduceIte, hy i hi]
   · simp only [repl, hi, ite_false]
     rw [ite_eq_right_iff.2 (fun h ↦ absurd h (show ¬ (i - m + n < n) by omega))]
     congr 1
@@ -318,8 +318,8 @@ theorem lexLt_repl {s : Cantor} {m : ℕ} (t : Cantor) (n : ℕ) {y z : Cantor}
   · rintro ⟨d, h, h1, h2⟩
     have hd : n ≤ d := by
       by_contra! hd
-      have h1' : t d = false := by simpa [repl, hd] using h1
-      have h2' : t d = true := by simpa [repl, hd] using h2
+      have h1' : t d = false := by simpa only [repl, hd, ↓reduceIte] using h1
+      have h2' : t d = true := by simpa only [repl, hd, ↓reduceIte] using h2
       rw [h1'] at h2'
       exact absurd h2' (by decide)
     refine ⟨d - n + m, fun i hi ↦ ?_, ?_, ?_⟩
@@ -328,8 +328,8 @@ theorem lexLt_repl {s : Cantor} {m : ℕ} (t : Cantor) (n : ℕ) {y z : Cantor}
       · have := h (i - m + n) (by omega)
         simp only [repl, show ¬ (i - m + n < n) by omega, ite_false] at this
         rwa [show i - m + n - n + m = i by omega] at this
-    · simpa [repl, show ¬ d < n by omega] using h1
-    · simpa [repl, show ¬ d < n by omega] using h2
+    · simpa only [repl, show ¬d < n by omega, ↓reduceIte] using h1
+    · simpa only [repl, show ¬d < n by omega, ↓reduceIte] using h2
   · rintro ⟨d, h, h1, h2⟩
     have hd : m ≤ d := by
       by_contra! hd
@@ -338,11 +338,13 @@ theorem lexLt_repl {s : Cantor} {m : ℕ} (t : Cantor) (n : ℕ) {y z : Cantor}
       exact absurd h2 (by decide)
     refine ⟨d - m + n, fun i hi ↦ ?_, ?_, ?_⟩
     · by_cases hin : i < n
-      · simp [repl, hin]
+      · simp only [repl, hin, ↓reduceIte]
       · simp only [repl, hin, ite_false]
         exact h _ (by omega)
-    · simpa [repl, show ¬ d - m + n < n by omega, Nat.sub_add_cancel hd] using h1
-    · simpa [repl, show ¬ d - m + n < n by omega, Nat.sub_add_cancel hd] using h2
+    · simpa only [repl, show ¬d - m + n < n by omega, ↓reduceIte, add_tsub_cancel_right,
+        Nat.sub_add_cancel hd] using h1
+    · simpa only [repl, show ¬d - m + n < n by omega, ↓reduceIte, add_tsub_cancel_right,
+        Nat.sub_add_cancel hd] using h2
 
 /-- Prefix replacement maps cylinders inside the source cylinder to cylinders. -/
 theorem repl_mem_cylinder_of {m : ℕ} (t : Cantor) (n : ℕ) {y z : Cantor} {k : ℕ}
@@ -350,7 +352,7 @@ theorem repl_mem_cylinder_of {m : ℕ} (t : Cantor) (n : ℕ) {y z : Cantor} {k 
     repl m t n z ∈ cylinder (repl m t n y) (k - m + n) := by
   intro i hi
   by_cases hin : i < n
-  · simp [repl, hin]
+  · simp only [repl, hin, ↓reduceIte]
   · simp only [repl, hin, ite_false]
     exact hz _ (by omega)
 
@@ -453,13 +455,13 @@ variable {A B : OmegaOne → Set ℕ} {α : OmegaOne}
 private theorem Good.sub_a (h : Good A B α) {β γ : OmegaOne} (hβγ : β ≤ γ) (hγ : γ < α) :
     (A β \ A γ).Finite := by
   rcases hβγ.eq_or_lt with rfl | hlt
-  · simp
+  · simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
   · exact (h γ hγ).sub_a β hlt
 
 private theorem Good.sub_b (h : Good A B α) {β γ : OmegaOne} (hβγ : β ≤ γ) (hγ : γ < α) :
     (B β \ B γ).Finite := by
   rcases hβγ.eq_or_lt with rfl | hlt
-  · simp
+  · simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
   · exact (h γ hγ).sub_b β hlt
 
 private theorem Good.cross (h : Good A B α) {β γ : OmegaOne} (hβ : β < α) (hγ : γ < α) :
@@ -779,16 +781,16 @@ open Classical in
 private def code (s : Set ℕ) : ℕ → Bool := fun n ↦ decide (n ∈ s)
 
 private theorem code_eq_true {s : Set ℕ} {n : ℕ} : code s n = true ↔ n ∈ s := by
-  simp [code]
+  simp only [code, decide_eq_true_eq]
 
 private theorem code_eq_false {s : Set ℕ} {n : ℕ} : code s n = false ↔ n ∉ s := by
-  simp [code]
+  simp only [code, decide_eq_false_iff_not]
 
 private theorem isClosed_cond (T : Set ℕ) (k : ℕ) (v : Bool) :
     IsClosed {x : ℕ → Bool | ∀ m ∈ T, k < m → x m = v} := by
   have : {x : ℕ → Bool | ∀ m ∈ T, k < m → x m = v} = ⋂ m ∈ T, ⋂ (_ : k < m), {x | x m = v} := by
     ext
-    simp
+    simp only [mem_ofPred_eq, mem_iInter]
   rw [this]
   exact isClosed_biInter fun m _ ↦
     isClosed_iInter fun _ ↦ isClosed_eq (continuous_apply m) continuous_const
@@ -844,7 +846,8 @@ theorem exists_lambdaPrime :
         ∃ K : ℕ → Set (ℕ → Bool), (∀ j, IsClosed (K j)) ∧ (∀ j, Disjoint (K j) C) ∧
           ∀ α, a α ∉ C → ∃ j, a α ∈ K j := by
   classical
-  have hset : ∀ s : Set ℕ, {n | code s n = true} = s := fun s ↦ by ext; simp [code_eq_true]
+  have hset : ∀ s : Set ℕ, {n | code s n = true} = s := fun s ↦ by ext; simp only [code_eq_true,
+      ofPred_mem_eq]
   refine ⟨fun α ↦ code (gapA α), fun β γ hβγ ↦ ?_, fun α ↦ ⟨?_, ?_⟩, fun C hC ↦ ?_⟩
   · have h : gapA β = gapA γ := by rw [← hset (gapA β), ← hset (gapA γ)]; simp only [hβγ]
     by_contra hne
@@ -1024,10 +1027,10 @@ theorem isPt_mk (x : Cantor) (t : Bool) :
   constructor
   · intro h
     have hne : v.val ≠ x := fun e ↦ lexLt_irrefl x (e ▸ h)
-    simp [hne, h]
+    simp only [hne, ↓reduceIte, lexB_eq_true, h]
   · intro h
     have hne : v.val ≠ x := fun e ↦ lexLt_irrefl x (e ▸ h)
-    simp [hne, lexLt_asymm h]
+    simp only [hne, ↓reduceIte, lexB_eq_false, lexLt_asymm h, not_false_eq_true]
 
 open Classical in
 /-- The point with base `x`; when `x ∈ Y`, `t` says whether it is the right copy. -/
@@ -1043,7 +1046,7 @@ theorem coord_congr {p : Space Y} {v w : Y} (h : v.val = w.val) : coord p v = co
 
 theorem coord_mk_self {x : Cantor} (t : Bool) (h : x ∈ Y) :
     coord (mk (Y := Y) x t) ⟨x, h⟩ = t := by
-  simp [coord, mk]
+  simp only [coord, mk, ↓reduceIte]
 
 open Classical in
 /-- The side of a point: its coordinate at its own base (`true` if the base is not in `Y`). -/
@@ -1054,22 +1057,22 @@ theorem mk_base_side (p : Space Y) : mk (base p) (side p) = p := by
   have h' : base p ∈ Y := h
   change coord (mk (base p) (side p)) ⟨base p, h'⟩ = coord p ⟨base p, h'⟩
   rw [coord_mk_self _ h']
-  simp [side, h']
+  simp only [side, h', ↓reduceDIte]
 
 theorem mk_eq_mk_of_not_mem {x : Cantor} (h : x ∉ Y) (t t' : Bool) :
     mk (Y := Y) x t = mk x t' :=
   ext_of rfl fun h' ↦ absurd h' h
 
 theorem side_mk {x : Cantor} (t : Bool) (h : x ∈ Y) : side (mk (Y := Y) x t) = t := by
-  simp [side, h, coord_mk_self]
+  simp only [side, base_mk, h, ↓reduceDIte, coord_mk_self]
 
 theorem coord_mk_of_eq {x : Cantor} {t : Bool} {v : Y} (h : v.val = x) :
     coord (mk (Y := Y) x t) v = t := by
-  simp [coord, mk, h]
+  simp only [coord, mk, h, ↓reduceIte]
 
 theorem coord_mk_of_ne {x : Cantor} {t : Bool} {v : Y} (h : v.val ≠ x) :
     coord (mk (Y := Y) x t) v = lexB v.val x := by
-  simp [coord, mk, h]
+  simp only [coord, mk, h, ↓reduceIte]
 
 theorem coord_self_eq_side {p : Space Y} {v : Y} (h : v.val = base p) : coord p v = side p := by
   have hp : base p ∈ Y := h ▸ v.property
@@ -1093,13 +1096,14 @@ theorem isOpen_N (p : Space Y) (k : ℕ) : IsOpen (N p k) := by
   · have : N p k = base ⁻¹' cylinder (base p) k ∩
         (fun q : Space Y ↦ coord q ⟨_, hp⟩) ⁻¹' {coord p ⟨_, hp⟩} := by
       ext q
-      simp [N, hp]
+      simp only [N, mem_cylinder_iff, hp, forall_true_left, mem_ofPred_eq, mem_inter_iff,
+          mem_preimage, mem_singleton_iff]
     rw [this]
     exact ((isOpen_cylinder (E := fun _ ↦ Bool) _ _).preimage continuous_base).inter
       ((isOpen_discrete _).preimage (continuous_coord _))
   · have : N p k = base ⁻¹' cylinder (base p) k := by
       ext q
-      simp [N, hp]
+      simp only [N, mem_cylinder_iff, hp, IsEmpty.forall_iff, and_true, mem_ofPred_eq, mem_preimage]
     rw [this]
     exact (isOpen_cylinder (E := fun _ ↦ Bool) _ _).preimage continuous_base
 
@@ -1108,14 +1112,15 @@ theorem isClosed_N (p : Space Y) (k : ℕ) : IsClosed (N p k) := by
   · have : N p k = base ⁻¹' cylinder (base p) k ∩
         (fun q : Space Y ↦ coord q ⟨_, hp⟩) ⁻¹' {coord p ⟨_, hp⟩} := by
       ext q
-      simp [N, hp]
+      simp only [N, mem_cylinder_iff, hp, forall_true_left, mem_ofPred_eq, mem_inter_iff,
+          mem_preimage, mem_singleton_iff]
     rw [this]
     refine IsClosed.inter ?_ ((isClosed_discrete _).preimage (continuous_coord _))
     rw [cylinder_eq_pi]
     exact (isClosed_set_pi fun i _ ↦ isClosed_discrete _).preimage continuous_base
   · have : N p k = base ⁻¹' cylinder (base p) k := by
       ext q
-      simp [N, hp]
+      simp only [N, mem_cylinder_iff, hp, IsEmpty.forall_iff, and_true, mem_ofPred_eq, mem_preimage]
     rw [this, cylinder_eq_pi]
     exact (isClosed_set_pi fun i _ ↦ isClosed_discrete _).preimage continuous_base
 
@@ -1280,14 +1285,14 @@ theorem coord_const {p : Space Y} {k : ℕ} {v : Y} (hv : ∃ r, base r = v.val 
           have hb : lexB (base p) v.val = false := lexB_eq_false.2 (lexLt_asymm h1)
           have : coord p ⟨_, hpY⟩ = true := by
             rw [hb] at hrc
-            simpa using hrc.symm
+            simpa only [ne_eq, Bool.not_eq_false] using hrc.symm
           rw [this] at hqc
           have hq1 : LexLt (base p) (base q) := lexB_eq_true.1 hqc
           rw [lexB_eq_true.2 h1, lexB_eq_true.2 (lexLt_trans h1 hq1)]
         · have hb : lexB (base p) v.val = true := lexB_eq_true.2 h1
           have : coord p ⟨_, hpY⟩ = false := by
             rw [hb] at hrc
-            simpa using hrc.symm
+            simpa only [ne_eq, Bool.not_eq_true] using hrc.symm
           rw [this] at hqc
           have hq1 : ¬ LexLt (base p) (base q) := lexB_eq_false.1 hqc
           rcases lexLt_trichotomy (base q) (base p) with h2 | h2 | h2
@@ -1312,7 +1317,7 @@ theorem evZero_meets_cone (x : Cantor) (j : ℕ) : (evZero ∩ cone x j).Nonempt
   · simp only [show ¬ (j + 1 + k ≤ j) by omega, ite_false]
   · rw [cone_eq_cylinder]
     intro i hi
-    simp [Nat.le_of_lt_succ hi]
+    simp only [Nat.le_of_lt_succ hi, ↓reduceIte]
 
 theorem separableSpace (hY : NoEventuallyConst Y) : SeparableSpace (Space Y) :=
   ⟨⟨_, ((countable_tailClass _).image _), dense_image_mk hY evZero_meets_cone true⟩⟩
@@ -1362,14 +1367,14 @@ theorem not_metrizableSpace (hY : ¬ Y.Countable) : ¬ MetrizableSpace (Space Y)
         exact lexB_eq_true.2 h
       rw [hvw] at h1
       have : coord (mk (Y := Y) w.val false) w = false := coord_mk_self false w.property
-      simp [S, this] at h1
+      simp only [mem_ofPred_eq, this, Bool.false_eq_true, S] at h1
     · have h1 : mk (Y := Y) v.val false ∈ S w := by
         change coord _ w = true
         rw [coord_eq (by simpa using hne'.symm)]
         exact lexB_eq_true.2 h
       rw [← hvw] at h1
       have : coord (mk (Y := Y) v.val false) v = false := coord_mk_self false v.property
-      simp [S, this] at h1
+      simp only [mem_ofPred_eq, this, Bool.false_eq_true, S] at h1
   have : (range S).Countable := hc.mono (by rintro _ ⟨v, rfl⟩; exact hS v)
   have := this.to_subtype
   exact hY (countable_coe_iff.1 (Function.Injective.countable (f := rangeFactorization S)
@@ -1478,7 +1483,7 @@ def fanMap (a b : Space Y) (k k' : ℕ) (e : J a k ≃ J b k') (q : Space Y) : S
 
 variable {a b : Space Y} {k k' : ℕ} {e : J a k ≃ J b k'}
 
-theorem fanMap_corner : fanMap a b k k' e a = b := by simp [fanMap]
+theorem fanMap_corner : fanMap a b k k' e a = b := by simp only [fanMap, ↓reduceIte]
 
 theorem fanMap_cone {q : Space Y} {j : ℕ} (hq : q ∈ coneSet a j) (hj : j ∈ J a k) :
     fanMap a b k k' e q = R (j + 1) (flip (base b) (e ⟨j, hj⟩)) ((e ⟨j, hj⟩ : ℕ) + 1) q := by
@@ -1489,7 +1494,7 @@ theorem fanMap_cone {q : Space Y} {j : ℕ} (hq : q ∈ coneSet a j) (hj : j ∈
     exact not_mem_cone_self _ _ h'
   have hd : firstDiff (base q) (base a) = j := firstDiff_of_mem_cone hq
   subst hd
-  simp [fanMap, hne, hj]
+  simp only [fanMap, hne, ↓reduceIte, hj, ↓reduceDIte]
 
 theorem R_mem_coneSet (q : Space Y) (j : ℕ) (b : Space Y) (j' : ℕ) :
     R (j + 1) (flip (base b) j') (j' + 1) q ∈ coneSet b j' := by
@@ -1582,8 +1587,8 @@ theorem swapFun_involutive (hs : TailSaturated Y) (hd : Disjoint (N a k) (N b k'
     · have h4 : fanMap b a k' k e.symm q ∈ N a k := fanMap_mem_N h2
       simp only [swapFun, h1, h2, h4, ite_true, ite_false]
       have := fanMap_symm_fanMap (e := e.symm) hs h2
-      simpa using this
-    · simp [swapFun, h1, h2]
+      simpa only [Equiv.symm_symm] using this
+    · simp only [swapFun, h1, ↓reduceIte, h2]
 
 theorem continuous_swapFun (hs : TailSaturated Y) :
     Continuous (swapFun a b k k' e) := by
@@ -1591,18 +1596,18 @@ theorem continuous_swapFun (hs : TailSaturated Y) :
   by_cases h1 : q ∈ N a k
   · have hev : swapFun a b k k' e =ᶠ[𝓝 q] fanMap a b k k' e := by
       filter_upwards [(isOpen_N a k).mem_nhds h1] with r hr
-      simp [swapFun, hr]
+      simp only [swapFun, hr, ↓reduceIte]
     exact (continuousAt_fanMap hs h1).congr_of_eventuallyEq hev
   · by_cases h2 : q ∈ N b k'
     · have hev : swapFun a b k k' e =ᶠ[𝓝 q] fanMap b a k' k e.symm := by
         filter_upwards [(isOpen_N b k').mem_nhds h2, (isClosed_N a k).isOpen_compl.mem_nhds h1]
           with r hr hr'
-        simp [swapFun, hr, show r ∉ N a k from hr']
+        simp only [swapFun, show r ∉ N a k from hr', ↓reduceIte, hr]
       exact (continuousAt_fanMap hs h2).congr_of_eventuallyEq hev
     · have hev : swapFun a b k k' e =ᶠ[𝓝 q] id := by
         filter_upwards [(isClosed_N a k).isOpen_compl.mem_nhds h1,
           (isClosed_N b k').isOpen_compl.mem_nhds h2] with r hr hr'
-        simp [swapFun, show r ∉ N a k from hr, show r ∉ N b k' from hr']
+        simp only [swapFun, show r ∉ N a k from hr, ↓reduceIte, show r ∉ N b k' from hr', id_eq]
       exact continuousAt_id.congr_of_eventuallyEq hev
 
 /-- The swap of two disjoint fans as a homeomorphism. -/
@@ -1618,12 +1623,12 @@ def swap (hs : TailSaturated Y) (a b : Space Y) (k k' : ℕ) (e : J a k ≃ J b 
 theorem swap_corner (hs : TailSaturated Y) (hd : Disjoint (N a k) (N b k')) :
     swap hs a b k k' e hd a = b := by
   change swapFun a b k k' e a = b
-  simp [swapFun, mem_N_self, fanMap_corner]
+  simp only [swapFun, mem_N_self, ↓reduceIte, fanMap_corner]
 
 theorem swap_eq_self (hs : TailSaturated Y) (hd : Disjoint (N a k) (N b k')) {q : Space Y}
     (h1 : q ∉ N a k) (h2 : q ∉ N b k') : swap hs a b k k' e hd q = q := by
   change swapFun a b k k' e q = q
-  simp [swapFun, h1, h2]
+  simp only [swapFun, h1, ↓reduceIte, h2]
 
 theorem swap_mem (hs : TailSaturated Y) (hd : Disjoint (N a k) (N b k')) {q : Space Y}
     (h : q ∈ N a k ∪ N b k') : swap hs a b k k' e hd q ∈ N a k ∪ N b k' := by
@@ -1784,12 +1789,12 @@ def Stage.flip (s : Stage H D E) : Stage H E D where
   right := s.left
   closedL := s.closedR
   closedR := s.closedL
-  paired y := by simpa using (s.paired (s.e.symm y)).symm
-  orbit_ok y := by simpa using (s.orbit_ok (s.e.symm y)).symm
+  paired y := by simpa only [Homeomorph.apply_symm_apply] using (s.paired (s.e.symm y)).symm
+  orbit_ok y := by simpa only [Homeomorph.apply_symm_apply] using (s.orbit_ok (s.e.symm y)).symm
   color y hy hh := by
     have h := s.color (s.e.symm y) ((s.paired _).mp (by simpa using hy))
       ((s.orbit_ok _).mp (by simpa using hh))
-    simpa using h.symm
+    simpa only [Homeomorph.apply_symm_apply] using h.symm
 
 theorem Extends.flip {n : ℕ} {s t : Stage H D E} (a : Extends n s t) :
     Extends n s.flip t.flip :=
@@ -1816,7 +1821,7 @@ theorem nonempty_N_diff (hY : NoEventuallyConst Y) (a : Space Y) (k : ℕ) :
       have := congrArg base h
       simp only [base_mk] at this
       rw [this]
-    simp [flip] at this
+    simp only [flip, Function.update_self, Bool.not_eq_eq_eq_not, Bool.eq_not_self] at this
 
 /-- A swap of two small fans inside a basic neighbourhood. -/
 theorem exists_swap (hs : TailSaturated Y) (hY : NoEventuallyConst Y) (hH : BaseSat H)
@@ -1945,7 +1950,7 @@ theorem freeze (s : Stage H D E) (n : ℕ) (K : Set (Space Y))
     right := s.right ∪ s.e.symm ⁻¹' K ∪ K
     closedL := (s.closedL.union hc).union (hc.preimage s.e.continuous)
     closedR := (s.closedR.union (hc.preimage s.e.symm.continuous)).union hc
-    paired := fun x ↦ by simp [s.paired]
+    paired := fun x ↦ by simp only [mem_union, s.paired, mem_preimage, Homeomorph.symm_apply_apply]
     orbit_ok := s.orbit_ok
     color := fun x hx hh ↦ by
       rcases hx with (h | h) | h
@@ -1981,7 +1986,7 @@ theorem exists_not_mem_of_countable {s : Set Cantor} (h : s.Countable) : ∃ x, 
   rw [hf]
   rintro ⟨n, hn⟩
   have := congrFun hn n
-  simp at this
+  simp only [Bool.eq_not_self] at this
 
 theorem tailClass_meets_cone (x₀ x : Cantor) (j : ℕ) :
     ({y | TailEq y x₀} ∩ cone x j).Nonempty := by
@@ -2007,7 +2012,8 @@ theorem match_dense (hs : TailSaturated Y) (hY : NoEventuallyConst Y) (hL : Lamb
   have hB : B.Countable := (hcD.union hcE).image _
   set S := {y | ∃ x ∈ B, TailEq y x}
   have hS : S.Countable := by
-    have : S = ⋃ x ∈ B, {y | TailEq y x} := by ext; simp [S]
+    have : S = ⋃ x ∈ B, {y | TailEq y x} := by ext; simp only [mem_ofPred_eq, mem_iUnion,
+        exists_prop, S]
     rw [this]
     exact hB.biUnion fun x _ ↦ countable_tailClass x
   obtain ⟨x₀, hx₀⟩ := exists_not_mem_of_countable hS
@@ -2174,7 +2180,8 @@ theorem exists_good_set :
     -- the saturation of `C`
     let S := {y | ∃ z ∈ C, TailEq y z}
     have hS : S.Countable := by
-      have : S = ⋃ z ∈ C, {y | TailEq y z} := by ext; simp [S]
+      have : S = ⋃ z ∈ C, {y | TailEq y z} := by ext; simp only [mem_ofPred_eq, mem_iUnion,
+          exists_prop, S]
       rw [this]
       exact hC.biUnion fun z _ ↦ countable_tailClass z
     obtain ⟨K, hKc, hKd, hKa⟩ := hlam S hS
@@ -2213,7 +2220,7 @@ theorem exists_good_set :
       funext i
       change (if i < m then t i else a α (i - m + n)) = x i
       by_cases hi : i < m
-      · simp [hi, t]
+      · simp only [hi, ↓reduceIte, Bool.ite_false_right, decide_true, Bool.true_and, t]
       · rw [ite_eq_right_of_eq_false _ _ (eq_false hi),
           show i - m + n = n + (i - m) by omega, ← hmn,
           show m + (i - m) = i by omega]

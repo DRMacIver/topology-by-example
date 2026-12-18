@@ -878,7 +878,7 @@ private theorem TautCoverChain.exists_factor10_subdivision {X : Type*} [MetricSp
       inter_nonempty := fun a b ↦ by
         constructor
         · rintro ⟨x, hxa, hxb⟩
-          dsimp [linkFn] at hxa hxb
+          dsimp only [linkFn] at hxa hxb
           constructor
           · by_contra! h
             have h' : (b.val : ℝ) + 2 ≤ a.val := by exact_mod_cast h
@@ -912,7 +912,7 @@ private theorem TautCoverChain.exists_factor10_subdivision {X : Type*} [MetricSp
         obtain ⟨a, ha⟩ := exists_nearby_rectangle_center (10 * N) hδ hx'
         have ha' := abs_le.mp ha
         refine mem_iUnion.mpr ⟨a, ?_⟩
-        dsimp [linkFn]
+        dsimp only [linkFn]
         constructor <;> linarith [ha'.1, ha'.2]
       taut := fun a b ⟨x, hxa, hxb⟩ ↦ by
         have hcl : ∀ c : Fin L, closure (linkFn c) ⊆
@@ -980,14 +980,14 @@ private theorem exists_tautCoverChain_of_grid {X : Type*} [TopologicalSpace X]
   let Rbd : Fin M → ℝ := fun j ↦
     if hj : j.val = M - 1 then R + 1 else (τ j + 2 * τ ⟨j.val + 1, by omega⟩) / 3
   have hL_lt_τ : ∀ j : Fin M, Lbd j < τ j := fun j ↦ by
-    dsimp [Lbd]
+    dsimp only [dite_eq_ite, Lbd]
     split_ifs with hj
     · have : j = ⟨0, by omega⟩ := Fin.ext hj
       rw [this, hτ0]; norm_num
     · have hlt : τ ⟨j.val - 1, by omega⟩ < τ j := hτ_strict (by change j.val - 1 < j.val; omega)
       linarith
   have hτ_lt_R : ∀ j : Fin M, τ j < Rbd j := fun j ↦ by
-    dsimp [Rbd]
+    dsimp only [Rbd]
     split_ifs with hj
     · have : j = ⟨M - 1, by omega⟩ := Fin.ext hj
       rw [this, hτ1]; linarith
@@ -1056,7 +1056,9 @@ private theorem exists_tautCoverChain_of_grid {X : Type*} [TopologicalSpace X]
               dsimp [Rbd, a']; split_ifs with h
               · omega
               · rfl
-            have hLb' : Lbd b' = (2 * τ a' + τ b') / 3 := by dsimp [Lbd, b']
+            have hLb' : Lbd b' = (2 * τ a' + τ b') / 3 := by dsimp only [dite_eq_ite,
+                Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓dreduceIte, Nat.add_one_sub_one, Lbd,
+                b']
             refine ⟨x, ?_, ?_⟩
             · change f x ∈ Ioo _ _; rw [hx, hRa']
               exact ⟨lt_trans (hL_lt_τ a') (by dsimp [t]; linarith), by dsimp [t]; linarith⟩
@@ -1084,7 +1086,9 @@ private theorem exists_tautCoverChain_of_grid {X : Type*} [TopologicalSpace X]
             omega
           have hRj : Rbd j = (τ j + 2 * τ j1) / 3 := by
             dsimp [Rbd]; simp only [hjlast, ↓reduceDIte, j1]
-          have hLj1 : Lbd j1 = (2 * τ j + τ j1) / 3 := by dsimp [Lbd, j1]
+          have hLj1 : Lbd j1 = (2 * τ j + τ j1) / 3 := by dsimp only [dite_eq_ite,
+              Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓dreduceIte, Nat.add_one_sub_one,
+              Fin.eta, Lbd, j1]
           by_cases hmid : t < Rbd j
           · refine mem_iUnion.mpr ⟨j, ?_⟩
             change t ∈ Ioo (Lbd j) (Rbd j)
@@ -1172,7 +1176,7 @@ private theorem TautCoverChain.exists_monotone_subdivision {X : Type*} [MetricSp
   let lam : ℝ := 1 / (4 * (M : ℝ))
   have hlam_pos : 0 < lam := by dsimp [lam]; positivity
   have hlam_lt : lam < 1 := by
-    dsimp [lam]
+    dsimp only [lam]
     have hM2 : (2 : ℝ) ≤ M := by exact_mod_cast hM
     rw [div_lt_one (by positivity)]; linarith only [hM2]
   let τ : Fin M → ℝ := fun j ↦
@@ -1180,7 +1184,7 @@ private theorem TautCoverChain.exists_monotone_subdivision {X : Type*} [MetricSp
   have hτ0 : τ ⟨0, by omega⟩ = 0 := by simp only [hs0, CharP.cast_eq_zero, mul_zero, zero_div,
       zero_mul, add_zero, τ]
   have hτ1 : τ ⟨M - 1, by omega⟩ = (N : ℝ) := by
-    dsimp [τ]
+    dsimp only [τ]
     rw [hs1, div_self hM1pos.ne', mul_one]
     change (1 - lam) * (N : ℝ) + lam * (N : ℝ) = (N : ℝ)
     ring
@@ -1215,7 +1219,7 @@ private theorem TautCoverChain.exists_monotone_subdivision {X : Type*} [MetricSp
       abs_le.mpr ⟨by linarith only [h1', h4'], by linarith only [h2', h3']⟩
     have hNM' : (N : ℝ) < (M : ℝ) := by exact_mod_cast (show N < M by omega)
     have hmul : lam * (N : ℝ) < 1 / 4 := by
-      dsimp [lam]
+      dsimp only [lam]
       have hMpos : (0 : ℝ) < M := by positivity
       calc 1 / (4 * (M : ℝ)) * (N : ℝ) < 1 / (4 * (M : ℝ)) * (M : ℝ) :=
             mul_lt_mul_of_pos_left hNM' (by positivity)
@@ -1336,7 +1340,7 @@ private theorem mem_connectedComponentIn_of_chain_segments {X : Type*} [MetricSp
     else pt ⟨j.val - 1, by omega⟩
   refine ⟨d + 2, f, ?_, by simp [f], by simp [f], ?_⟩
   · intro j
-    dsimp [f]
+    dsimp only [Fin.val_eq_zero_iff, dite_eq_ite, f]
     split_ifs with hj0 hjl
     · exact hxF
     · exact hyF
@@ -1826,7 +1830,7 @@ private theorem nFold_lift_step_false {N K J L : ℕ} (hJ : 2 ≤ J) (hJK : J < 
     dsimp [Ψ]; simp only [ht₀u, ↓reduceIte]; dsimp [leg1]; omega
   · by_cases ht₁L : t₁.val = L - 1
     · have heq : (⟨L - 1, by omega⟩ : Fin L) = t₁ := Fin.ext ht₁L.symm
-      rw [heq]; dsimp [Ψ, f234, f34]
+      rw [heq]; dsimp only [Std.le_refl, Ψ, f234, f34]
       have h1 : ¬(t₁ ≤ u) := not_le.mpr hu_lt_t₁
       have h2 : ¬(t₁ ≤ v) := not_le.mpr hv_lt_t₁
       simp only [h1, h2, le_rfl, ↓reduceIte]
@@ -1836,10 +1840,10 @@ private theorem nFold_lift_step_false {N K J L : ℕ} (hJ : 2 ≤ J) (hJK : J < 
       have h1 : ¬((⟨L - 1, by omega⟩ : Fin L) ≤ u) := by change ¬(L - 1 ≤ u.val); omega
       have h2 : ¬((⟨L - 1, by omega⟩ : Fin L) ≤ v) := by change ¬(L - 1 ≤ v.val); omega
       have h3 : ¬((⟨L - 1, by omega⟩ : Fin L) ≤ t₁) := by change ¬(L - 1 ≤ t₁.val); omega
-      dsimp [Ψ, f234, f34]
+      dsimp only [Ψ, f234, f34]
       simp only [h1, h2, h3, ↓reduceIte, hrecL]
   · intro t ht₀t
-    dsimp [Ψ, f234, f34]
+    dsimp only [Ψ, f234, f34]
     by_cases htu : t ≤ u
     · simp only [htu, ↓reduceIte]
       have hval : (nFold N K J hJK (by omega) (leg1 t)).val = min (w t).val K := by
@@ -1968,10 +1972,10 @@ private theorem nFold_lift_step_true {N K J L : ℕ} (hJ : 2 ≤ J) (hJK : J < K
     · have h1 : ¬((⟨L - 1, by omega⟩ : Fin L) ≤ u) := by change ¬(L - 1 ≤ u.val); omega
       have h2 : ¬((⟨L - 1, by omega⟩ : Fin L) ≤ v) := by change ¬(L - 1 ≤ v.val); omega
       have h3 : ¬((⟨L - 1, by omega⟩ : Fin L) ≤ t₁) := by change ¬(L - 1 ≤ t₁.val); omega
-      dsimp [Ψ, f214, f14]
+      dsimp only [Ψ, f214, f14]
       simp only [h1, h2, h3, ↓reduceIte, hrecL]
     · intro t ht₀t
-      dsimp [Ψ, f214, f14]
+      dsimp only [Ψ, f214, f14]
       by_cases htu : t ≤ u
       · simp only [htu, ↓reduceIte]
         have hval : (nFold N K J hJK (by omega) (leg3 t)).val = max J (w t).val := by
@@ -2199,7 +2203,7 @@ private theorem exists_nFold_decomp {N M : ℕ} (_hN : 1 ≤ N) (hM : 1 ≤ M)
     change (if (⟨0, by omega⟩ : Fin (M + 1)) ≤ t₁
       then f1 ⟨0, by omega⟩ else f23 ⟨0, by omega⟩).val = 0
     simp only [h0t₁, ↓reduceIte, f1]; rw [hp0]; omega
-  · dsimp [p', f23]
+  · dsimp only [p', f23]
     by_cases h1 : (⟨M, by omega⟩ : Fin (M + 1)) ≤ t₁
     · exfalso; have h1' : M ≤ t₁.val := h1; have h12 : t₁.val < t₂.val := ht₁t₂
       have h2' := t₂.isLt; omega
@@ -2212,7 +2216,7 @@ private theorem exists_nFold_decomp {N M : ℕ} (_hN : 1 ≤ N) (hM : 1 ≤ M)
       · simp only [h2, ↓reduceIte]; dsimp [f3]; rw [hpM]; omega
   · intro t
     apply Fin.ext
-    dsimp [p', f23]
+    dsimp only [p', f23]
     by_cases h1 : t ≤ t₁
     · simp only [h1, ↓reduceIte]
       have hle := hle_k t (le_trans h1 ht₁t₂.le)
@@ -2295,11 +2299,11 @@ private theorem TautCoverChain.exists_nFold_realization {X : Type*} [MetricSpace
   let ψ : Fin E.length → Fin (N + 2 * (k - j) + 1) := ρ ∘ Ψ
   have hψ_walk : IsWalk ψ := hρ_walk.comp hΨ_walk
   have hψ_0 : (ψ ⟨0, by omega⟩).val = 0 := by
-    dsimp [ψ]
+    dsimp only [comp_apply, ψ]
     have hEq : Ψ ⟨0, by omega⟩ = ⟨0, by omega⟩ := Fin.ext hΨ_0
     rw [hEq]; exact hρ_0
   have hψ_last : (ψ ⟨E.length - 1, by omega⟩).val = N + 2 * (k - j) := by
-    dsimp [ψ]
+    dsimp only [comp_apply, ψ]
     have hEq : Ψ ⟨E.length - 1, by omega⟩ = ⟨10 * N + 2 * (K - J), by omega⟩ := Fin.ext hΨ_last
     rw [hEq]; exact hρ_last
   have hψ_surj : Function.Surjective ψ :=
@@ -2317,7 +2321,7 @@ private theorem TautCoverChain.exists_nFold_realization {X : Type*} [MetricSpace
   · intro i x hx
     have hcl_eq : closure (C.link i) =
         ⋃ (t : Fin E.length), ⋃ (_ : ψ t = i), closure (E.link t) := by
-      dsimp [C, TautCoverChain.consolidate]
+      dsimp only [Nat.succ_eq_add_one, consolidate, C]
       rw [closure_iUnion_of_finite]
       congr 1; ext t
       by_cases ht : ψ t = i
@@ -2732,7 +2736,7 @@ private theorem TautCoverChain.unfold_at_zero_build {X : Type*} [MetricSpace X]
   have htaut' : ∀ a b : Fin L', (closure (linkFn a) ∩ closure (linkFn b)).Nonempty →
       a.val ≤ b.val + 1 ∧ b.val ≤ a.val + 1 := by
     intro a b ⟨x, hxa, hxb⟩
-    dsimp [linkFn] at hxa hxb
+    dsimp only [linkFn] at hxa hxb
     split_ifs at hxa hxb with ha1 ha2 hb1 hb2
     · have := E.taut ⟨k - a.val, by omega⟩ ⟨k - b.val, by omega⟩
         ⟨x, closure_mono inter_subset_left hxa, closure_mono inter_subset_left hxb⟩
@@ -2788,7 +2792,7 @@ private theorem TautCoverChain.unfold_at_zero_build {X : Type*} [MetricSpace X]
           have hi1_eq : i = ⟨1, by omega⟩ := Fin.ext (by dsimp only at h0i ⊢; omega)
           refine ⟨x, ?_, ?_⟩
           · dsimp [linkFn]; simpa only [hrk2, lt_self_iff_false, ↓reduceDIte] using hx0
-          · dsimp [linkFn]
+          · dsimp only [linkFn]
             simp only [show ¬(r + 1 < k) by omega, show ¬(r + 1 = k) by omega, ↓reduceDIte]
             have heq : (⟨1, by omega⟩ : Fin E.length) = ⟨r + 1 - k, by omega⟩ :=
               Fin.ext (by dsimp only; omega)
@@ -2800,10 +2804,10 @@ private theorem TautCoverChain.unfold_at_zero_build {X : Type*} [MetricSpace X]
           obtain ⟨x, hxY, hx1, hx2⟩ := connected_chain_inter E (by omega) (by omega)
             hYconn hYsub hY_E1 hY_EM (r - k) (by omega) (by omega)
           refine ⟨x, ?_, ?_⟩
-          · dsimp [linkFn]
+          · dsimp only [linkFn]
             simp only [show ¬(r < k) by omega, show ¬(r = k) by omega, ↓reduceDIte]
             exact ⟨hx1, hH₂O₂ (hYH₂ hxY)⟩
-          · dsimp [linkFn]
+          · dsimp only [linkFn]
             simp only [show ¬(r + 1 < k) by omega, show ¬(r + 1 = k) by omega, ↓reduceDIte]
             have heq : (⟨r - k + 1, by omega⟩ : Fin E.length) = ⟨r + 1 - k, by omega⟩ :=
               Fin.ext (by dsimp only; omega)
@@ -2851,7 +2855,7 @@ private theorem TautCoverChain.unfold_at_zero_build {X : Type*} [MetricSpace X]
             exact ⟨heq.symm ▸ hxi, hH₁O₁ hx1⟩
           · obtain ⟨i, hi1, hxi⟩ := mem_iUnion₂.mp (hH₂U₂ hx2)
             refine mem_iUnion.mpr ⟨⟨k + i.val, by have := i.isLt; dsimp [L', M]; omega⟩, ?_⟩
-            dsimp [linkFn]
+            dsimp only [add_lt_iff_neg_left, not_lt_zero, Nat.add_eq_left, linkFn]
             simp only [show ¬(k + i.val < k) by omega, show ¬(k + i.val = k) by omega, ↓reduceDIte]
             have heq : (⟨k + i.val - k, by have := i.isLt; omega⟩ : Fin E.length) = i :=
               Fin.ext (by dsimp only; omega)
@@ -3483,7 +3487,7 @@ private theorem endpoints_of_nested {X : Type*} [MetricSpace X] [CompactSpace X]
     simp only [E', TautCoverChain.consolidate, mem_iUnion, mem_union, exists_prop]
     constructor
     · rintro ⟨t, ht, hxt⟩
-      dsimp [ψ] at ht
+      dsimp only [ψ] at ht
       by_cases h0 : t.val = 0
       · exact Or.inl ((Fin.ext h0 : t = ⟨0, by omega⟩) ▸ hxt)
       · simp only [h0, ↓reduceIte] at ht
@@ -3499,7 +3503,7 @@ private theorem endpoints_of_nested {X : Type*} [MetricSpace X] [CompactSpace X]
     simp only [E', TautCoverChain.consolidate, mem_iUnion, exists_prop]
     constructor
     · rintro ⟨t, ht, hxt⟩
-      dsimp [ψ] at ht
+      dsimp only [ψ] at ht
       split_ifs at ht with h0
       · have := congrArg Fin.val ht; dsimp only at this; omega
       · have : t = ⟨j.val + 1, by have := j.isLt; omega⟩ :=

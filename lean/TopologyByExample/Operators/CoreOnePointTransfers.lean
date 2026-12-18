@@ -124,11 +124,13 @@ theorem totallyPathDisconnectedSpace_onePoint [TotallyPathDisconnectedSpace X] :
           exact γ.continuous.comp hf_cont
         have hg0 : g 0 = x₀ := OnePoint.coe_injective (by
           rw [hg 0]
-          have hf0 : f 0 = t := by ext; simp [f]
+          have hf0 : f 0 = t := by ext; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul,
+              add_zero, f]
           rw [hf0, ht])
         have hg1 : g 1 = x := OnePoint.coe_injective (by
           rw [hg 1]
-          have hf1 : f 1 = s := by ext; simp [f]
+          have hf1 : f 1 = s := by ext; simp only [Icc.coe_one, sub_self, zero_mul, one_mul,
+              zero_add, f]
           rw [hf1, hx])
         have hjoin : Joined x₀ x := ⟨⟨⟨g, hg_cont⟩, hg0, hg1⟩⟩
         change γ s = (x₀ : OnePoint X)
@@ -291,7 +293,7 @@ theorem not_preconnectedSpace_onePoint_of_compact_nonempty [CompactSpace X] [Non
   have h2 : IsOpen ({(∞ : OnePoint X)} : Set (OnePoint X)) := by
     rw [OnePoint.isOpen_iff_of_mem (mem_singleton _)]
     have hpre : ((↑) : X → OnePoint X) ⁻¹' {∞} = ∅ := by
-      ext x; simp
+      ext x; simp only [OnePoint.coe_preimage_infty, mem_empty_iff_false]
     rw [hpre, compl_empty]
     exact ⟨isClosed_univ, isCompact_univ⟩
   have hcov : univ ⊆ range ((↑) : X → OnePoint X) ∪ {∞} := by
@@ -318,7 +320,7 @@ theorem secondCategory_onePoint_of_compact [CompactSpace X] :
     refine ⟨∞, ?_⟩
     rw [OnePoint.isOpen_iff_of_mem (mem_singleton _)]
     have hpre : ((↑) : X → OnePoint X) ⁻¹' {∞} = ∅ := by
-      ext x; simp
+      ext x; simp only [OnePoint.coe_preimage_infty, mem_empty_iff_false]
     rw [hpre, compl_empty]
     exact ⟨isClosed_univ, isCompact_univ⟩
   exact not_isMeagre_univ_of_hasIsolatedPoint
@@ -443,7 +445,8 @@ private noncomputable def rayLeft (x : ℝ) :
         (isOpen_lt continuous_subtypeVal continuous_const).mem_nhds (by simpa using hε_pos)
       filter_upwards [hnhds] with s hs
       by_cases hs0 : (s : ℝ) = 0
-      · simp [hs0]
+      · simp only [union_singleton, hs0, ↓reduceIte, mem_insert_iff, mem_image, mem_compl_iff,
+          OnePoint.coe_ne_infty, and_false, exists_const, or_false]
       · simp only [hs0, ↓reduceIte]
         left
         refine ⟨Sum.inl (x + (1 - (s : ℝ)) / (s : ℝ)), fun hy ↦ ?_, rfl⟩
@@ -479,12 +482,12 @@ private noncomputable def rayLeft (x : ℝ) :
             ((Sum.inl (x + (1 - (s : ℝ)) / (s : ℝ)) : ℝ ⊕ ℝ) : OnePoint (ℝ ⊕ ℝ))) t :=
         (OnePoint.continuous_coe.comp continuous_inl).continuousAt.comp hc
       exact hc'.congr (hev.mono fun s hs ↦ by simp [hs])
-  source' := by simp
-  target' := by simp
+  source' := by simp only [Icc.coe_zero, ↓reduceIte]
+  target' := by simp only [Icc.coe_one, one_ne_zero, ↓reduceIte, sub_self, div_one, add_zero]
 
 private theorem rayLeft_injective (x : ℝ) : Injective (rayLeft x) := by
   intro s t hst
-  dsimp [rayLeft] at hst
+  dsimp only [rayLeft, Icc.coe_eq_zero, Path.coe_mk', ContinuousMap.coe_mk] at hst
   by_cases hs : (s : ℝ) = 0 <;> by_cases ht : (t : ℝ) = 0
   · exact Subtype.ext (hs.trans ht.symm)
   · simp only [hs, ht, ↓reduceIte] at hst
@@ -501,7 +504,7 @@ private theorem rayLeft_injective (x : ℝ) : Injective (rayLeft x) := by
 
 private theorem rayLeft_range (x : ℝ) (t : unitInterval) :
     rayLeft x t = ∞ ∨ ∃ y : ℝ, rayLeft x t = ((Sum.inl y : ℝ ⊕ ℝ) : OnePoint (ℝ ⊕ ℝ)) := by
-  dsimp [rayLeft]
+  dsimp only [rayLeft, Icc.coe_eq_zero, Path.coe_mk', ContinuousMap.coe_mk]
   by_cases ht : (t : ℝ) = 0
   · exact Or.inl (by simp [ht])
   · exact Or.inr ⟨x + (1 - (t : ℝ)) / (t : ℝ), by simp [ht]⟩
@@ -521,7 +524,7 @@ theorem injectivelyPathConnectedSpace_onePoint_real_sum : InjectivelyPathConnect
         { toFun := fun t ↦
             ((Sum.inl ((1 - (t : ℝ)) * x + (t : ℝ) * y) : ℝ ⊕ ℝ) : OnePoint (ℝ ⊕ ℝ))
           continuous_toFun := (OnePoint.continuous_coe.comp continuous_inl).comp (by fun_prop)
-          source' := by simp
+          source' := by simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
           target' := by simp }
       refine ⟨p, fun s t hst ↦ ?_⟩
       have h1 := Sum.inl.inj (OnePoint.coe_injective hst)
@@ -557,14 +560,14 @@ theorem injectivelyPathConnectedSpace_onePoint_real_sum : InjectivelyPathConnect
           have h1 := rayLeft_injective x hst
           exact Subtype.ext (by
             have := congrArg Subtype.val h1
-            dsimp [unitInterval.symm] at this
+            dsimp only [unitInterval.symm] at this
             linarith)
         · obtain ⟨p, hp, _⟩ := rayR y
           refine ⟨p.symm, fun s t hst ↦ ?_⟩
           have h1 := hp hst
           exact Subtype.ext (by
             have := congrArg Subtype.val h1
-            dsimp [unitInterval.symm] at this
+            dsimp only [unitInterval.symm] at this
             linarith)
       | coe vb =>
         rcases va with x | x <;> rcases vb with y | y
@@ -576,7 +579,7 @@ theorem injectivelyPathConnectedSpace_onePoint_real_sum : InjectivelyPathConnect
             have h1 := rayLeft_injective x huv
             exact Subtype.ext (by
               have := congrArg Subtype.val h1
-              dsimp [unitInterval.symm] at this
+              dsimp only [unitInterval.symm] at this
               linarith)
           have htrans_eval (u : unitInterval) :
               (pL.trans pR) u =
@@ -588,7 +591,7 @@ theorem injectivelyPathConnectedSpace_onePoint_real_sum : InjectivelyPathConnect
           split_ifs at hst with hs ht ht
           · have h1 := hpL_inj hst
             have h2 := congrArg Subtype.val h1
-            dsimp at h2
+            dsimp only at h2
             exact Subtype.ext (by linarith)
           · set us : unitInterval := ⟨2 * s, ⟨by linarith [s.property.1], by linarith⟩⟩
             set vt : unitInterval := ⟨2 * t - 1, ⟨by linarith, by linarith [t.property.2]⟩⟩
@@ -634,7 +637,7 @@ theorem injectivelyPathConnectedSpace_onePoint_real_sum : InjectivelyPathConnect
             exact Subtype.ext (hs_val.trans ht_val.symm)
           · have h1 := hpR hst
             have h2 := congrArg Subtype.val h1
-            dsimp at h2
+            dsimp only at h2
             exact Subtype.ext (by linarith)
         · obtain ⟨pR, hpR, hrangeR⟩ := rayR x
           let pL := rayLeft y
@@ -643,7 +646,7 @@ theorem injectivelyPathConnectedSpace_onePoint_real_sum : InjectivelyPathConnect
             have h1 := hpR huv
             exact Subtype.ext (by
               have := congrArg Subtype.val h1
-              dsimp [unitInterval.symm] at this
+              dsimp only [unitInterval.symm] at this
               linarith)
           have htrans_eval (u : unitInterval) :
               (pR.symm.trans pL) u =
@@ -655,7 +658,7 @@ theorem injectivelyPathConnectedSpace_onePoint_real_sum : InjectivelyPathConnect
           split_ifs at hst with hs ht ht
           · have h1 := hpR_symm_inj hst
             have h2 := congrArg Subtype.val h1
-            dsimp at h2
+            dsimp only at h2
             exact Subtype.ext (by linarith)
           · set us : unitInterval := ⟨2 * s, ⟨by linarith [s.property.1], by linarith⟩⟩
             set vt : unitInterval := ⟨2 * t - 1, ⟨by linarith, by linarith [t.property.2]⟩⟩
@@ -701,7 +704,7 @@ theorem injectivelyPathConnectedSpace_onePoint_real_sum : InjectivelyPathConnect
             exact Subtype.ext (hs_val.trans ht_val.symm)
           · have h1 := rayLeft_injective y hst
             have h2 := congrArg Subtype.val h1
-            dsimp at h2
+            dsimp only at h2
             exact Subtype.ext (by linarith)
         · obtain ⟨p, hp⟩ := linPath x y (fun h ↦ hab (by rw [h]))
           exact ⟨p.map swapHomeo.continuous, swapHomeo.injective.comp hp⟩
@@ -747,12 +750,13 @@ private def wWindow (b : WLabel) (S : Set ℕ) : Set WilanskyCoherenceSpace :=
 private theorem wTip_window {b c : WLabel} {S : Set ℕ} :
     wTip c ∈ wWindow b S ↔ c = b := by
   change (Sum.inr c : ℕ ⊕ WLabel) ∈ insert (Sum.inr b) (Sum.inl '' S) ↔ c = b
-  simp
+  simp only [mem_insert_iff, Sum.inr.injEq, mem_image, reduceCtorEq, and_false, exists_const,
+      or_false]
 
 private theorem wNat_window {b : WLabel} {S : Set ℕ} {n : ℕ} :
     wNat n ∈ wWindow b S ↔ n ∈ S := by
   change (Sum.inl n : ℕ ⊕ WLabel) ∈ insert (Sum.inr b) (Sum.inl '' S) ↔ n ∈ S
-  simp
+  simp only [mem_insert_iff, reduceCtorEq, mem_image, Sum.inl.injEq, exists_eq_right, false_or]
 
 private theorem wOpen_window (b : WLabel) {S : Set ℕ} (hS : S ∈ wTraceFilter b) :
     IsOpen (wWindow b S) := by
@@ -920,14 +924,14 @@ theorem not_coherentSpace_onePoint_wilanskyCoherence :
       convert hc using 1
       ext i
       change (Sum.inl i : ℕ ⊕ WLabel) ≠ Sum.inl n ↔ i ≠ n
-      simp
+      simp only [ne_eq, Sum.inl.injEq]
     · rw [← isOpen_compl_iff]
       intro c _
       change wNat ⁻¹' ({wTip l}ᶜ : Set WilanskyCoherenceSpace) ∈ wTraceFilter c
       have : wNat ⁻¹' ({wTip l}ᶜ : Set WilanskyCoherenceSpace) = univ := by
         ext i
         change (Sum.inl i : ℕ ⊕ WLabel) ≠ Sum.inr l ↔ True
-        simp
+        simp only [ne_eq, reduceCtorEq, not_false_eq_true]
       rw [this]
       exact univ_mem
   have hT1_op : T1Space (OnePoint WilanskyCoherenceSpace) :=
@@ -1010,7 +1014,7 @@ theorem not_coherentSpace_onePoint_wilanskyCoherence :
         Set (OnePoint WilanskyCoherenceSpace)) := by
     have h1 : IsOpen ({wNat n} : Set WilanskyCoherenceSpace) := fun l hl ↦
       (Sum.inr_ne_inl (mem_singleton_iff.1 hl)).elim
-    simpa [image_singleton] using OnePoint.isOpenEmbedding_coe.isOpenMap _ h1
+    simpa only [image_singleton] using OnePoint.isOpenEmbedding_coe.isOpenMap _ h1
   have hcov : Q₁ ∩ Q₂ ⊆
       ⋃ n : ℕ, {((wNat n : WilanskyCoherenceSpace) : OnePoint WilanskyCoherenceSpace)} := by
     rintro z ⟨⟨x, hx, rfl⟩, hxQ₂⟩

@@ -245,7 +245,8 @@ theorem exists_disjoint_family {F : Set (Fin n → Cantor)} (hF : IsClosed F) (h
 
 /-- The Cantor space has cardinality continuum. -/
 theorem mk_cantor : #Cantor = 𝔠 := by
-  simp [Cantor, two_power_aleph0]
+  simp only [Cantor, mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const, lift_eq_id,
+      id_eq, mk_eq_aleph0, two_power_aleph0]
 
 /-- **Main lemma.** A closed set of tuples that is not small has a member none of whose
 coordinates lies in a prescribed set of cardinality below the continuum. -/
@@ -870,7 +871,7 @@ theorem countable_LC : (LC : Set (Cantor → ZMod 2)).Countable := by
     fun g : (Fin N → Bool) → ZMod 2 ↦ fun x : Cantor ↦ g fun k ↦ x k).mono ?_
   rintro f ⟨N, hN⟩
   refine mem_iUnion.mpr ⟨N, fun σ ↦ f (extend σ), funext fun x ↦ ?_⟩
-  exact hN _ _ fun k hk ↦ by simp [extend, hk]
+  exact hN _ _ fun k hk ↦ by simp only [extend, hk, ↓reduceDIte]
 
 /-- Restriction of maps on the Cantor space to `B`. -/
 def resB (B : Set Cantor) : (Cantor → ZMod 2) →+ (B → ZMod 2) where
@@ -1007,12 +1008,12 @@ theorem zero_mem_closure : (0 : Kgrp B × Hgrp B) ∈ closure (range (elt (B := 
     by_cases hxB : toC x ∈ B
     · have : toC x ∈ F := Finset.mem_union_left _
         (Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hx, hxB⟩)
-      simp [fFU, i, this]
+      simp only [fFU, mem_union, SetLike.mem_coe, this, or_true, ↓reduceIte, i]
     · have : toC x ∈ cyl N S := hP _ (Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hx, hxB⟩)
-      simp [fFU, i, this]
+      simp only [fFU, mem_union, this, SetLike.mem_coe, true_or, ↓reduceIte, i]
   · change indU i b = 0
     have : (b : Cantor) ∉ cyl N S := hF _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hb))
-    simp [indU, i, this]
+    simp only [indU, this, ↓reduceIte, i]
 
 /-- **Okunev's product is not countably tight.** -/
 theorem not_countablyTightSpace_prod (hB : ¬ B.Countable) :
@@ -1041,10 +1042,10 @@ theorem not_countablyTightSpace_prod (hB : ¬ B.Countable) :
   change fFU (g c) (ofC b) = 0 at hc1
   change indU (g c) b = 0 at hc2
   by_cases hbU : b ∈ cyl (g c).N (g c).S
-  · simp [indU, hbU] at hc2
+  · simp only [indU, hbU, ↓reduceIte, one_ne_zero] at hc2
   · have : toC (ofC (B := B) b) ∉ cyl (g c).N (g c).S ∪ ((g c).F : Set Cantor) :=
       fun h ↦ h.elim hbU hbF'
-    simp [fFU, this] at hc1
+    simp only [fFU, this, ↓reduceIte, one_ne_zero] at hc1
 
 end TopologyByExample.OpenProblems.Solutions.OkunevProduct
 

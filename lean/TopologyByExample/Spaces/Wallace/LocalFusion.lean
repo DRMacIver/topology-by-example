@@ -65,9 +65,11 @@ theorem exists_character_apply_eq_half
     rw [respectsRelations_iff]
     intro a ha
     have ha0 : a 0 = 0 := by
-      have : a 0 • x = 0 := by simpa [z] using ha
+      have : a 0 • x = 0 := by simpa only [Fin.isValue, IsAddTorsionFree.zsmul_eq_zero_iff,
+          Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton] using ha
       exact (IsAddTorsionFree.zsmul_eq_zero_iff_left hx).mp this
-    simp [t, ha0]
+    simp only [Finset.univ_unique, Fin.default_eq_zero, Fin.isValue, one_div, Finset.sum_singleton,
+        ha0, zero_smul, t]
   obtain ⟨χ, hχ⟩ := exists_character_of_respectsRelations z t hrel
   exact ⟨χ, by simpa [z, t] using hχ 0⟩
 
@@ -76,7 +78,7 @@ theorem half_ne_zero : (((1 / 2 : ℝ) : UnitAddCircle)) ≠ 0 := by
   intro hzero
   rw [AddCircle.coe_eq_zero_iff] at hzero
   obtain ⟨n, hn⟩ := hzero
-  have hnR : (n : ℝ) = 1 / 2 := by simpa using hn
+  have hnR : (n : ℝ) = 1 / 2 := by simpa only [one_div, zsmul_eq_mul, mul_one] using hn
   have hn' : (2 : ℝ) * (n : ℝ) = 1 := by linarith
   have hnInt : (2 : ℤ) * n = 1 := by exact_mod_cast hn'
   omega
@@ -273,7 +275,8 @@ theorem disjoint_of_mixedRelationFree {A Y : Finset G} {Q : ℕ} (hQ : 1 ≤ Q)
     by_cases hax : a = x <;> simp [b, hax, hQ]
   · intro y _hy
     by_cases hyx : y = x <;> simp [c, hyx, hQ]
-  · simp [b, c, hxA, hxY]
+  · simp only [ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', hxA, ↓reduceIte, Int.reduceNeg,
+      neg_smul, hxY, add_neg_cancel, b, c]
 
 section Coefficients
 
@@ -307,7 +310,7 @@ private theorem unionCoefficient_tuple
     (unionEquiv A Y i).property
   unfold unionTuple
   rw [unionCoefficient_of_mem A Y a hm]
-  simp
+  simp only [Equiv.symm_symm, Subtype.coe_eta, Equiv.apply_symm_apply]
 
 private theorem sum_unionCoefficient
     (a : Fin (A ∪ Y).card → ℤ) :
@@ -406,9 +409,9 @@ theorem stageTarget_respectsRelationsUpTo
       have hsumY : ∑ y ∈ Y, unionCoefficient A Y a y • y = 0 := by
         apply Finset.sum_eq_zero
         intro y hy
-        simp [hnew y hy]
+        simp only [hnew y hy, zero_smul]
       have hsumA : ∑ x ∈ A, unionCoefficient A Y a x • x = 0 := by
-        simpa [hsumY] using hsumUnion
+        simpa only [hsumY, add_zero] using hsumUnion
       change ∑ i, a i • stageTarget A Y old i = 0
       calc
         ∑ i, a i • stageTarget A Y old i =
@@ -422,7 +425,7 @@ theorem stageTarget_respectsRelationsUpTo
     rw [sum_stageTarget_eq_sum_old A Y old hdisj]
     apply Finset.sum_eq_zero
     intro x hx
-    simp [hold x hx]
+    simp only [hold x hx, zero_smul]
 
 /-- One application of uniform Kronecker performs a finite fusion stage. -/
 theorem exists_character_fusion_stage
@@ -439,15 +442,17 @@ theorem exists_character_fusion_stage
   · intro x hxA
     have hxU : x ∈ A ∪ Y := Finset.mem_union_left Y hxA
     let i : Fin (A ∪ Y).card := (unionEquiv A Y).symm ⟨x, hxU⟩
-    have hzi : unionTuple A Y i = x := by simp [i, unionTuple, unionEquiv]
-    simpa [stageTarget, hzi, hxA] using hnext i
+    have hzi : unionTuple A Y i = x := by simp only [unionTuple, unionEquiv, Equiv.symm_symm,
+        Equiv.symm_apply_apply, i]
+    simpa only [gt_iff_lt, hzi, stageTarget, hxA, ↓reduceIte] using hnext i
   · intro y hyY
     have hyU : y ∈ A ∪ Y := Finset.mem_union_right A hyY
     let i : Fin (A ∪ Y).card := (unionEquiv A Y).symm ⟨y, hyU⟩
-    have hzi : unionTuple A Y i = y := by simp [i, unionTuple, unionEquiv]
+    have hzi : unionTuple A Y i = y := by simp only [unionTuple, unionEquiv, Equiv.symm_symm,
+        Equiv.symm_apply_apply, i]
     have hyA : y ∉ A := fun hyA ↦ Finset.disjoint_left.mp
       (disjoint_of_mixedRelationFree hQ hfree) hyA hyY
-    simpa [stageTarget, hzi, hyA, norm_eq_zero] using hnext i
+    simpa only [gt_iff_lt, hzi, stageTarget, hyA, ↓reduceIte, sub_zero] using hnext i
 
 /-- **One fusion step** (the complete form used in Section 4 of the paper).
 
@@ -563,7 +568,7 @@ theorem accumulatedSize_succ (l : ℕ) :
 theorem sum_blockSize (l : ℕ) :
     ∑ i ∈ Finset.range l, blockSize i = accumulatedSize l := by
   induction l with
-  | zero => simp
+  | zero => simp only [Finset.range_zero, Finset.sum_empty, accumulatedSize_zero]
   | succ l ih =>
       rw [Finset.sum_range_succ, ih, accumulatedSize_succ]
 
@@ -799,7 +804,7 @@ theorem cauchySeq_of_tail_edist_le_geometric_two
   rw [← cauchySeq_shift N]
   apply cauchySeq_of_edist_le_geometric_two C hC
   intro n
-  simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using hstep n
+  simpa only [Nat.add_comm, Nat.add_assoc] using hstep n
 
 /-- Explicit distance from the beginning of a geometrically controlled tail to its limit. -/
 theorem edist_le_of_tail_geometric_two_of_tendsto
@@ -824,7 +829,7 @@ def pointwiseLimitCharacter
   toFun x := limUnder atTop (fun n ↦ f n x)
   map_zero' := by
     apply tendsto_nhds_unique (hf 0).tendsto_limUnder
-    simp
+    simp only [map_zero, tendsto_const_nhds_iff]
   map_add' x y := by
     apply tendsto_nhds_unique (hf (x + y)).tendsto_limUnder
     have hx := (hf x).tendsto_limUnder
@@ -1119,7 +1124,7 @@ theorem mem_refinedLabel_of_activeCode_eq_some
   · rename_i hex
     have hchosen : Classical.choose hex = a := Option.some.inj h
     simpa only [hchosen] using Classical.choose_spec hex
-  · simp at h
+  · simp only [reduceCtorEq] at h
 
 theorem activeCode_eq_some_iff
     (x : ContinuumFreeGroup) (l : ℕ) (a : RelevantCode N hN M x) :
@@ -1136,7 +1141,7 @@ def activeBlock (x : ContinuumFreeGroup) (l : ℕ) : Finset ContinuumFreeGroup :
 theorem activeBlock_eq_of_mem (x : ContinuumFreeGroup) (l : ℕ)
     (a : RelevantCode N hN M x) (ha : l ∈ refinedLabel N hN M x a) :
     activeBlock N hN M x l = differenceBlock N hN M a.val l := by
-  simp [activeBlock, activeCode_eq_some_of_mem N hN M x l a ha]
+  simp only [activeBlock, activeCode_eq_some_of_mem N hN M x l a ha]
 
 theorem activeBlock_boundedIndependent (x : ContinuumFreeGroup) (l : ℕ) :
     BoundedIndependent (M l) (activeBlock N hN M x l) := by
@@ -1150,7 +1155,7 @@ theorem activeBlock_card_le (x : ContinuumFreeGroup) (l : ℕ) :
     (activeBlock N hN M x l).card ≤ N l := by
   unfold activeBlock
   split
-  · simp
+  · simp only [Finset.card_empty, zero_le]
   · rename_i a hactive
     calc
       (differenceBlock N hN M a.val l).card ≤ (blockPositions N hN l).card := by
@@ -1201,7 +1206,7 @@ private theorem difference_support_subset_closure
   have hbasis0 : codeBasisVector a.val i = 0 := by
     by_cases hai : codeIndex a.val = i
     · apply (hiD (hai ▸ a.property)).elim
-    · simp [codeBasisVector, hai]
+    · simp only [codeBasisVector, ne_eq, hai, not_false_eq_true, Finsupp.single_eq_of_ne']
   have hne :
       (prepared N hN M a.val n - codeBasisVector a.val) i ≠ 0 :=
     Finsupp.mem_support_iff.mp hi
@@ -1267,7 +1272,7 @@ def localActiveBlock (x : ContinuumFreeGroup) (l : ℕ) :
 theorem localActiveBlock_eq_of_mem (x : ContinuumFreeGroup) (l : ℕ)
     (a : RelevantCode N hN M x) (ha : l ∈ refinedLabel N hN M x a) :
     localActiveBlock N hN M x l = localDifferenceBlock N hN M x a l := by
-  simp [localActiveBlock, activeCode_eq_some_of_mem N hN M x l a ha]
+  simp only [localActiveBlock, activeCode_eq_some_of_mem N hN M x l a ha]
 
 theorem localActiveBlock_boundedIndependent (x : ContinuumFreeGroup) (l : ℕ) :
     BoundedIndependent (M l) (localActiveBlock N hN M x l) := by
@@ -1281,7 +1286,7 @@ theorem localActiveBlock_card_le (x : ContinuumFreeGroup) (l : ℕ) :
     (localActiveBlock N hN M x l).card ≤ N l := by
   unfold localActiveBlock
   split
-  · simp
+  · simp only [Finset.card_empty, zero_le]
   · rename_i a hactive
     rw [localDifferenceBlock_card]
 
@@ -1352,7 +1357,7 @@ theorem tendsto_blockOf_atTop
       · intro hn
         exact ⟨blockOf N hN n, hn, rfl⟩
       · rintro ⟨l, hl, hnl⟩
-        simpa [hnl] using hl
+        simpa only [hnl, mem_Iio] using hl
     rw [heq]
     exact (Set.finite_Iio L).biUnion fun l _hl ↦ blockFiber_finite N hN l
   have hcompl : {n : ℕ | ¬ blockOf N hN n < L} ∈ (cofinite : Filter ℕ) := by
@@ -1585,7 +1590,7 @@ theorem norm_limitCharacter_le_of_mem_retained (R : FusionRun G)
     _ = 2 * FusionSchedule.stageError l := by
       have herr : FusionSchedule.stageError (l + 1) =
           FusionSchedule.stageError l / 2 := by
-        simpa using FusionSchedule.stageError_add l 1
+        simpa only [pow_one] using FusionSchedule.stageError_add l 1
       rw [herr]
       ring
 
@@ -1656,10 +1661,11 @@ theorem tendsto_limit_difference_zero (R : FusionRun G) (B : CodeBlocks R)
   rw [Metric.tendsto_nhds]
   intro ε hε
   have herr : Tendsto (fun l ↦ 2 * FusionSchedule.stageError l) atTop (nhds 0) := by
-    simpa using FusionSchedule.tendsto_stageError.const_mul 2
+    simpa only [mul_zero] using FusionSchedule.tendsto_stageError.const_mul 2
   have hevent : ∀ᶠ l in atTop, 2 * FusionSchedule.stageError l < ε :=
     (Metric.tendsto_nhds.mp herr ε hε).mono fun l hl ↦ by
-      simpa [abs_of_pos (FusionSchedule.stageError_pos l)] using hl
+      simpa only [dist_zero_right, norm_mul, Real.norm_ofNat, Real.norm_eq_abs,
+          abs_of_pos (FusionSchedule.stageError_pos l)] using hl
   have heventP : ∀ᶠ n in B.p, 2 * FusionSchedule.stageError (blockOf n) < ε :=
     hblockTendsto hevent
   filter_upwards [B.retained_mem, heventP] with n hnret hnerr
@@ -1705,7 +1711,7 @@ theorem tendsto_limit_prepared (R : FusionRun G) (B : CodeBlocks R)
   have hadd : Tendsto
       (fun n ↦ R.limitCharacter (B.difference n) + R.limitCharacter basis) B.p
       (nhds (R.limitCharacter basis)) := by
-    simpa using hzero.add_const (R.limitCharacter basis)
+    simpa only [zero_add] using hzero.add_const (R.limitCharacter basis)
   exact hadd.congr' (Eventually.of_forall fun n ↦ (heq n).symm)
 
 end FusionRun
@@ -2035,11 +2041,12 @@ theorem tendsto_prepared
     by_cases hi : (i : ContinuumIndex) = codeIndex a.val
     · have hisub : i = ⟨codeIndex a.val, a.property⟩ := Subtype.ext hi
       subst i
-      simp [codeBasisVector, Finsupp.subtypeDomain_apply]
+      simp only [codeBasisVector, Finsupp.subtypeDomain_apply, Finsupp.single_eq_same]
     · have hisub : i ≠ ⟨codeIndex a.val, a.property⟩ := by
         intro heq
         exact hi (congrArg Subtype.val heq)
-      simp [codeBasisVector, Finsupp.subtypeDomain_apply, hi, hisub]
+      simp only [codeBasisVector, Finsupp.subtypeDomain_apply, ne_eq, hi, not_false_eq_true,
+          Finsupp.single_eq_of_ne, hisub]
   have hprepared := R.tendsto_limit_prepared C.blocks
     (fun n ↦ Finsupp.subtypeDomain (· ∈ closure N hN M x) (prepared N hN M a.val n))
     (Finsupp.single ⟨codeIndex a.val, a.property⟩ 1) hdifference hzero

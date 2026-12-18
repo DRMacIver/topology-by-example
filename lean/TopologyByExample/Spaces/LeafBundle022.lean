@@ -146,7 +146,7 @@ theorem exists_anti_hom_step {ι : Type*} [Countable ι]
   let Forbidden : Set carrier :=
     seed ∪ (⋃ i, (Subtype.val : carrier → ℝ × ℝ) ⁻¹' (history i).curve) ∪ (⋃ r ∈ D, composant r)
   have hMseed : IsMeagre seed := by
-    have : seed = ⋃ s ∈ seed, ({s} : Set carrier) := by ext x; simp
+    have : seed = ⋃ s ∈ seed, ({s} : Set carrier) := by ext x; simp only [biUnion_of_singleton]
     rw [this]
     exact isMeagre_biUnion seed_countable fun s _ ↦ (isNowhereDense_singleton_carrier s).isMeagre
   have hMhist : IsMeagre (⋃ i, (Subtype.val : carrier → ℝ × ℝ) ⁻¹' (history i).curve) :=
@@ -201,7 +201,7 @@ theorem exists_anti_hom_step {ι : Type*} [Countable ι]
       exact h3 z₁.val z₁.property.1 z₂.val z₂.property.1 hne (congrArg Subtype.val heq)
     exact Set.countable_coe_iff.mp hinj.countable
   have hME : IsMeagre E := by
-    have : E = ⋃ z ∈ E, ({z} : Set carrier) := by ext x; simp
+    have : E = ⋃ z ∈ E, ({z} : Set carrier) := by ext x; simp only [biUnion_of_singleton]
     rw [this]
     exact isMeagre_biUnion hEcnt fun z _ ↦ (isNowhereDense_singleton_carrier z).isMeagre
   have hMFE : IsMeagre (Forbidden ∪ E) := hMF.union hME
@@ -271,10 +271,12 @@ theorem AsymStage.avoidPts_countable (s : AsymStage) : s.avoidPts.Countable := b
   refine s.stagePts_countable.union ?_
   cases h : s.banned with
   | none =>
-    have : {b | (none : Option carrier) = some b} = ∅ := by ext b; simp
+    have : {b | (none : Option carrier) = some b} = ∅ := by ext b; simp only [reduceCtorEq,
+        ofPred_false, mem_empty_iff_false]
     rw [this]; exact countable_empty
   | some b₀ =>
-    have : {b | (some b₀ : Option carrier) = some b} = {b₀} := by ext b; simp [eq_comm]
+    have : {b | (some b₀ : Option carrier) = some b} = {b₀} := by ext b; simp only [
+        Option.some.injEq, ofPred_eq_eq_singleton', mem_singleton_iff, eq_comm]
     rw [this]; exact countable_singleton b₀
 
 /-- One transfinite stage of the asymmetric Baire-Miller CH recursion. -/
@@ -1052,8 +1054,8 @@ lemma mem_incidentEdges_of_fst (e : Edge) : e ∈ e.fst.incidentEdges := by
   | stem t =>
     simp only [Edge.fst, Vertex.incidentEdges]
     split_ifs with h
-    · subst h; simp
-    · simp
+    · subst h; simp only [Finset.mem_singleton]
+    · simp only [Finset.mem_insert, Finset.mem_singleton, reduceCtorEq, or_false]
   | step t k =>
     cases k <;> simp [Edge.fst, Vertex.incidentEdges]
   | child t k =>
@@ -1061,10 +1063,14 @@ lemma mem_incidentEdges_of_fst (e : Edge) : e ∈ e.fst.incidentEdges := by
 
 lemma mem_incidentEdges_of_snd (e : Edge) : e ∈ e.snd.incidentEdges := by
   cases e with
-  | stem t => simp [Edge.snd, Vertex.incidentEdges]
-  | step t k => simp [Edge.snd, Vertex.incidentEdges]
+  | stem t => simp only [Vertex.incidentEdges, Edge.snd, Finset.mem_insert, reduceCtorEq,
+      Finset.mem_singleton, or_self, or_false]
+  | step t k => simp only [Vertex.incidentEdges, Edge.snd, Finset.mem_insert, Edge.step.injEq,
+      Nat.left_eq_add, one_ne_zero, and_false, Finset.mem_singleton, reduceCtorEq, or_self,
+      or_false]
   | child t k =>
-    have hne : t ++ [k] ≠ [] := by simp
+    have hne : t ++ [k] ≠ [] := by simp only [ne_eq, List.append_eq_nil_iff, List.cons_ne_self,
+        and_false, not_false_eq_true]
     simp only [Edge.snd, Vertex.incidentEdges, dite_eq_right hne, Finset.mem_insert,
       Finset.mem_singleton]
     right
@@ -1075,28 +1081,30 @@ def prefixOf (x : ℕ → ℕ) (n : ℕ) : List ℕ :=
   List.ofFn (fun i : Fin n ↦ x i)
 
 lemma length_prefixOf (x : ℕ → ℕ) (n : ℕ) : (prefixOf x n).length = n := by
-  simp [prefixOf]
+  simp only [prefixOf, List.length_ofFn]
 
 lemma getElem?_prefixOf (x : ℕ → ℕ) (n k : ℕ) (hk : k < n) :
     (prefixOf x n)[k]? = some (x k) := by
-  simp [prefixOf, hk]
+  simp only [prefixOf, List.length_ofFn, hk, getElem?_pos, List.getElem_ofFn]
 
 lemma prefixOf_isPrefix_of_le (x : ℕ → ℕ) {m n : ℕ} (h : m ≤ n) :
     prefixOf x m <+: prefixOf x n := by
   rw [List.prefix_iff_eq_take]
   apply List.ext_getElem
-  · simp [prefixOf, h]
+  · simp only [prefixOf, List.length_ofFn, List.length_take, h, inf_of_le_left]
   · intro i h1 h2
-    simp [prefixOf]
+    simp only [prefixOf, List.getElem_ofFn, List.length_ofFn, List.getElem_take]
 
 lemma prefixOf_eq_of_isPrefix {x : ℕ → ℕ} {s t : List ℕ}
     (hst : s <+: t) (ht : prefixOf x t.length = t) : prefixOf x s.length = s := by
   have htake : t.take s.length = s := (List.prefix_iff_eq_take.1 hst).symm
   rw [← htake, ← ht]
   apply List.ext_getElem
-  · simp [prefixOf, hst.length_le]
+  · simp only [prefixOf, List.length_take, List.length_ofFn, hst.length_le, inf_of_le_left,
+      Fin.val_cast]
   · intro i h1 h2
-    simp [prefixOf]
+    simp only [prefixOf, List.length_take, List.length_ofFn, Fin.val_cast, List.getElem_ofFn,
+        List.getElem_take]
 
 end KhalimskyBaireTree
 
@@ -1196,7 +1204,7 @@ lemma isOpen_edgeNbhd (e : Edge) : IsOpen (edgeNbhd e) := by
   · simp only [edgeNbhd, mem_insert_iff, mem_singleton_iff, reduceCtorEq, or_false] at he'
     obtain ⟨rfl⟩ := edge.inj he'
     exact ⟨fst_mem_edgeNbhd e, snd_mem_edgeNbhd e⟩
-  · simp [edgeNbhd] at hx
+  · simp only [edgeNbhd, mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_self] at hx
 
 lemma edgeNbhd_subset_of_isOpen {U : Set KhalimskyBaireTree} (hU : IsOpen U) {e : Edge}
     (he : edge e ∈ U) : edgeNbhd e ⊆ U := by
@@ -1236,7 +1244,7 @@ instance instT0Space : T0Space KhalimskyBaireTree := by
       exact hq.symm
     | branch x =>
       have hq := (hpq.mem_open_iff (isOpen_edgeNbhd e)).1 (edge_mem_edgeNbhd e)
-      simp [edgeNbhd] at hq
+      simp only [edgeNbhd, mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_self] at hq
   | branch x =>
     cases q with
     | vert v =>
@@ -1244,7 +1252,7 @@ instance instT0Space : T0Space KhalimskyBaireTree := by
       exact hp
     | edge e =>
       have hp := (hpq.mem_open_iff (isOpen_edgeNbhd e)).2 (edge_mem_edgeNbhd e)
-      simp [edgeNbhd] at hp
+      simp only [edgeNbhd, mem_insert_iff, reduceCtorEq, mem_singleton_iff, or_self] at hp
     | branch y =>
       congr 1
       funext k
@@ -1262,7 +1270,8 @@ theorem not_t1Space : ¬ T1Space KhalimskyBaireTree := by
   intro hT1
   have hopen : IsOpen ({vert (.node [])}ᶜ : Set KhalimskyBaireTree) :=
     (isClosed_singleton (x := vert (.node []))).isOpen_compl
-  have he : edge (.stem []) ∈ ({vert (.node [])}ᶜ : Set KhalimskyBaireTree) := by simp
+  have he : edge (.stem []) ∈ ({vert (.node [])}ᶜ : Set KhalimskyBaireTree) := by simp only [
+      mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true]
   exact (hopen.1 (.stem []) he).1 rfl
 
 /-! ### Strongly connected -/
@@ -1395,7 +1404,7 @@ instance instStronglyParacompactSpace : StronglyParacompactSpace KhalimskyBaireT
             refine ⟨t, k, rfl, ?_⟩
             rcases hps with ⟨r, hr⟩
             cases r with
-            | nil => simpa using hr
+            | nil => simpa only [List.append_nil] using hr
             | cons a l =>
               exfalso
               apply hnot
@@ -1418,12 +1427,14 @@ instance instStronglyParacompactSpace : StronglyParacompactSpace KhalimskyBaireT
           · refine finite_empty.subset ?_
             rintro _ ⟨⟨e, heE, rfl⟩, hne⟩
             obtain ⟨t, k, _, hseq⟩ := hmeet_edge_cone e heE s hsC hne
-            simp [hs0] at hseq
+            simp only [hs0, List.nil_eq, List.append_eq_nil_iff, List.cons_ne_self,
+                and_false] at hseq
           · refine (finite_singleton (edgeNbhd (.child s.dropLast (s.getLast hs0)))).subset ?_
             rintro _ ⟨⟨e, heE, rfl⟩, hne⟩
             obtain ⟨t, k, rfl, hseq⟩ := hmeet_edge_cone e heE s hsC hne
             have hd : s.dropLast = t := by rw [hseq, List.dropLast_concat]
-            have hg : s.getLast hs0 = k := by simp [hseq]
+            have hg : s.getLast hs0 = k := by simp only [hseq, ne_eq, List.cons_ne_self,
+                not_false_eq_true, List.getLast_append_of_ne_nil, List.getLast_singleton]
             rw [hd, hg]; rfl
         refine (h1.union h2).subset ?_
         rintro v ⟨hv1 | hv2, hne⟩
@@ -1449,10 +1460,10 @@ instance instStronglyParacompactSpace : StronglyParacompactSpace KhalimskyBaireT
           rcases hpe with rfl | rfl | rfl
           · rcases hpe' with h | h | h
             · exact Or.inl (edge.inj h).symm
-            · simp at h
-            · simp at h
+            · simp only [reduceCtorEq] at h
+            · simp only [mem_singleton_iff, reduceCtorEq] at h
           · rcases hpe' with h | h | h
-            · simp at h
+            · simp only [reduceCtorEq] at h
             · right; left
               have hv := vert.inj h
               exact hv ▸ mem_incidentEdges_of_fst e'
@@ -1460,7 +1471,7 @@ instance instStronglyParacompactSpace : StronglyParacompactSpace KhalimskyBaireT
               have hv := vert.inj h
               exact hv ▸ mem_incidentEdges_of_snd e'
           · rcases hpe' with h | h | h
-            · simp at h
+            · simp only [reduceCtorEq] at h
             · right; right
               have hv := vert.inj h
               exact hv ▸ mem_incidentEdges_of_fst e'
@@ -1600,7 +1611,7 @@ theorem closed : CountableSetsClosed Space := by
   have hv : IsOpen (univ : Set Base) := isOpen_univ
   let : TopologicalSpace Base := refined
   refine ⟨fun A hA ↦ isOpen_compl_iff.mp fun x _ ↦ ⟨univ, hv, mem_univ _, ?_⟩⟩
-  simpa using hA
+  simpa only [_root_.sdiff_compl, subset_univ, inf_of_le_right] using hA
 
 /-- A winning strategy in the refinement would work on the original covers. -/
 theorem not_strategic (ch : continuum.{0} = aleph 1) : ¬Wins .point .fin .history Space := by

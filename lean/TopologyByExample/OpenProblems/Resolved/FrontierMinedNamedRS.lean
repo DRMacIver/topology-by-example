@@ -79,7 +79,7 @@ theorem not_separable : ¬ PartialMatchScatteredOmegaOneIntervalHasSeparable := 
     have hopen := isOpen_singleton_union_lt t ⊥
     simp only [not_lt_bot, ofPred_false, union_empty] at hopen
     obtain ⟨p, hpD, hp⟩ := hdense.exists_mem_open hopen (singleton_nonempty _)
-    simpa [mem_singleton_iff.mp hp] using hpD
+    simpa only [mem_singleton_iff.mp hp] using hpD
   have hall : ScatteredOmegaOneInterval.coord '' D = univ :=
     eq_univ_of_forall fun t ↦ ⟨_, covers t, rfl⟩
   have count := hD.image ScatteredOmegaOneInterval.coord
@@ -251,13 +251,14 @@ private theorem continuous_translate (v : ℚ × ℚ) :
     let e : Plane ≃ᵃ[ℚ] Plane := AffineEquiv.constVAdd ℚ Plane v
     have he : (fun y : Plane ↦ y + v) = e := by
       funext y
-      simp [e, add_comm]
+      simp only [add_comm, AffineEquiv.constVAdd_apply, vadd_eq_add, e]
     rw [he]
     change ((line[ℚ, a, b]).comap (e : Plane →ᵃ[ℚ] Plane) : Set Plane) = _
     rw [AffineSubspace.comap_span]
     simp only [spanLine, ← e.image_symm]
     congr 2
-    simp [e, Set.image_insert_eq, sub_eq_neg_add]
+    simp only [AffineEquiv.constVAdd_symm, AffineEquiv.constVAdd_apply, vadd_eq_add,
+        image_insert_eq, image_singleton, sub_eq_neg_add, e]
   have hopen : @IsOpen Plane planeTopology ((fun y : Plane ↦ y + v) ⁻¹' U) := by
     rw [hpre]
     exact GenerateOpen.basic _ (show IsLine (spanLine (a - v) (b - v))ᶜᶜ by
@@ -268,15 +269,16 @@ private theorem continuous_translate (v : ℚ × ℚ) :
 private def translate (v : ℚ × ℚ) : Space ≃ₜ Space where
   toFun x := ⟨x.val + v⟩
   invFun x := ⟨x.val + -v⟩
-  left_inv x := by simp
-  right_inv x := by simp
+  left_inv x := by simp only [add_neg_cancel_right]
+  right_inv x := by simp only [neg_add_cancel_right]
   continuous_toFun := continuous_translate v
   continuous_invFun := continuous_translate (-v)
 
 private theorem iterate_translate (n : ℕ) (x : Space) :
     (translate (1, 0) : Space → Space)^[n] x = ⟨x.val + ((n : ℚ), 0)⟩ := by
   induction n generalizing x with
-  | zero => cases x; simp
+  | zero => cases x; simp only [Function.iterate_zero, id_eq, CharP.cast_eq_zero, Space.mk.injEq,
+      left_eq_add, Prod.mk_eq_zero, and_self]
   | succ n ih =>
     rw [Function.iterate_succ_apply', ih]
     change (⟨x.val + ((n : ℚ), 0) + (1, 0)⟩ : Space) = _
@@ -290,7 +292,7 @@ theorem disproved :
   obtain ⟨n, hn, hid⟩ := h.out (translate (1, 0))
   have := congrArg Prod.fst (congrArg Space.val (congrFun hid ⟨0⟩))
   rw [iterate_translate] at this
-  simp at this
+  simp only [zero_add, id_eq, Prod.fst_zero, Nat.cast_eq_zero] at this
   omega
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5702
@@ -509,7 +511,7 @@ theorem disproved : ¬ FrontierMined.PartialMatchRealDirectSumHasCountablyCompac
     h.isCountablyCompact_univ.image (RealDirectSum.continuous_eval 0)
   have hsurj : (fun x : RealDirectSum ↦ x 0) '' Set.univ = Set.univ := by
     refine Set.eq_univ_of_forall fun r ↦ ⟨RealDirectSum.single 0 r, trivial, ?_⟩
-    simp [RealDirectSum.single_apply]
+    simp only [RealDirectSum.single_apply, ↓reduceIte]
   rw [hsurj] at hc
   exact noncompact_univ ℝ hc.isCompact
 
@@ -620,16 +622,17 @@ theorem disproved : ¬ FrontierMined.PartialMatchRealDirectSumHasTorsionHomeomor
         RealDirectSum → RealDirectSum)^[m] 0 = (m : ℝ) • RealDirectSum.single 0 1 := by
     intro m
     induction m with
-    | zero => simp
+    | zero => simp only [Homeomorph.coe_addRight, Function.iterate_zero, id_eq, CharP.cast_eq_zero,
+        zero_smul]
     | succ m ih =>
       rw [Function.iterate_succ_apply', ih]
-      simp [add_smul]
+      simp only [Homeomorph.coe_addRight, Nat.cast_add, Nat.cast_one, add_smul, one_smul]
   have h0 := congrFun hid 0
   rw [key] at h0
   have := congrArg (fun x : RealDirectSum ↦ x 0) h0
   simp only [RealDirectSum.smul_apply, RealDirectSum.single_apply, RealDirectSum.zero_apply,
     id] at this
-  simp at this
+  simp only [↓reduceIte, mul_one, Nat.cast_eq_zero] at this
   omega
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5710
@@ -669,7 +672,7 @@ theorem shiftF_mono (m : ℤ) (s : ℝ) : Monotone (shiftF m s) := by
   rcases h with ⟨hn, hr⟩ | ⟨hn, hr⟩
   · exact Or.inl ⟨by simp [shiftF, hn], by dsimp [shiftF]; linarith⟩
   · refine Or.inr ⟨by dsimp [shiftF]; omega, ?_⟩
-    dsimp [shiftF]
+    dsimp only [shiftF]
     rw [show y.n + m - (x.n + m) = y.n - x.n by omega]
     linarith
 
@@ -682,8 +685,8 @@ theorem continuous_of_monotone {f : X → X} (hf : Monotone f) : Continuous f :=
 def shift (m : ℤ) (s : ℝ) : X ≃ₜ X where
   toFun := shiftF m s
   invFun := shiftF (-m) (-s)
-  left_inv x := by cases x; simp [shiftF]
-  right_inv x := by cases x; simp [shiftF]
+  left_inv x := by cases x; simp only [shiftF, add_neg_cancel_right]
+  right_inv x := by cases x; simp only [shiftF, neg_add_cancel_right]
   continuous_toFun := continuous_of_monotone (shiftF_mono _ _)
   continuous_invFun := continuous_of_monotone (shiftF_mono _ _)
 
@@ -885,7 +888,7 @@ theorem isPreconnected_compl_singleton :
     intro h
     have h2 := congrArg
       (fun v : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ↦ (v : EuclideanSpace ℝ (Fin 3)) 2) h
-    simp [m, n] at h2
+    simp only [Fin.isValue, PiLp.neg_apply, PiLp.single_eq_same, m, n] at h2
     norm_num at h2
   have hm : m ∈ φ.source := by rw [stereographic'_source]; exact hmn
   have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 2)) := by
@@ -913,7 +916,7 @@ theorem isPreconnected_compl_singleton :
         (Or.inr (by rw [h])))
       have hxs : x ∈ φ.source := by rw [stereographic'_source]; exact hxn
       refine ⟨φ x, fun h ↦ hxm (φ.injOn hxs hm h), ?_⟩
-      simp [φ.left_inv hxs]
+      simp only [Function.comp_apply, φ.left_inv hxs]
   rw [← himg]
   exact hpc.image _ ((RealProjectivePlane.continuous_ofSphere.comp_continuousOn
     (φ.continuousOn_symm.mono (by rw [stereographic'_target]; exact subset_univ _))))
@@ -991,8 +994,9 @@ theorem disproved : ¬ FrontierMined.PartialMatchRealsCocountablePointHasCoreCom
     exact Nat.lt_ceil.2 h2
   have hWo : ∀ n, IsOpen (W n) := fun n ↦ by
     refine isOpen_iff.2 ⟨?_, fun _ ↦ ?_⟩
-    · simpa [W, preimage_compl, preimage_image_ofReal] using (hclosed n).isOpen_compl
-    · simpa [W, preimage_compl, preimage_image_ofReal] using countable_range _
+    · simpa only [preimage_compl, preimage_image_ofReal, isOpen_compl_iff,
+        W] using (hclosed n).isOpen_compl
+    · simpa only [preimage_compl, preimage_image_ofReal, compl_compl, W] using countable_range _
   have hcov : univ ⊆ ⋃₀ range W := by
     intro p _
     rcases eq_infty_or_exists p with rfl | ⟨r, rfl⟩
@@ -1205,7 +1209,8 @@ theorem reverse_specializes {X : Type} [TopologicalSpace X] (hG : CompactOpenHom
     hind.specializes_iff.1 (ContinuousMap.specializes_coe.1 (specializes_pi.2 hf))
   have hs := hspec.map (CompactOpenHomeoGroup.continuous_symm (self := hG))
   have hpt := specializes_pi.1 (ContinuousMap.specializes_coe.2 (hind.specializes_iff.2 hs)) (f x)
-  simpa using hpt
+  simpa only [Homeomorph.coe_toContinuousMap, Homeomorph.symm_apply_apply, Homeomorph.refl_symm,
+      Homeomorph.toContinuousMap_refl, ContinuousMap.id_apply] using hpt
 
 private abbrev R := WithUpper ℝ
 private noncomputable def shiftFn (s : ℝ) (x : R) : R :=
@@ -1226,10 +1231,10 @@ private noncomputable def shift : R ≃ₜ R where
   invFun := shiftFn (-1)
   left_inv x := by
     change WithUpper.toUpper (WithUpper.ofUpper x + 1 + -1) = x
-    simp
+    simp only [add_neg_cancel_right, WithUpper.toUpper_ofUpper]
   right_inv x := by
     change WithUpper.toUpper (WithUpper.ofUpper x + -1 + 1) = x
-    simp
+    simp only [neg_add_cancel_right, WithUpper.toUpper_ofUpper]
   continuous_toFun := continuous_shift _
   continuous_invFun := continuous_shift _
 
@@ -1399,7 +1404,7 @@ theorem disproved : ¬FrontierMined.PartialMatchRswSpaceHasOpenOrbits := by
   have hZeroOpen : IsOpen ({rswZero} : Set RSWSpace) := by
     have heq : ({rswZero} : Set RSWSpace) = h ⁻¹' {rswIso j} := by
       ext z
-      simp [← hhy]
+      simp only [mem_singleton_iff, ← hhy, mem_preimage, EmbeddingLike.apply_eq_iff_eq]
     rw [heq]
     exact (isOpen_singleton_rswIso j).preimage h.continuous
   exact not_isOpen_singleton_rswZero hZeroOpen
@@ -1486,7 +1491,7 @@ private theorem omega1_lt_omega2 : ω₁ < Ordinal.omega ((1 : ℕ) + 1) :=
 private theorem omega1_pos : (0 : Ordinal.{0}) < ω₁ := Ordinal.omega_pos 1
 
 private theorem lt_add_of_pos {a b : Ordinal.{0}} (hb : 0 < b) : a < a + b := by
-  simpa using (add_lt_add_iff_left a).2 hb
+  simpa only [lt_add_iff_pos_right, add_zero] using (add_lt_add_iff_left a).2 hb
 
 private theorem sub_pos_of_lt {a b : Ordinal.{0}} (h : a < b) : 0 < b - a := by
   rw [pos_iff_ne_zero]
@@ -1510,17 +1515,17 @@ private theorem swapOrd_le_omega2 {α : Ordinal.{0}} (hα : α ≤ Ordinal.omega
 
 private theorem swapOrd_invol (α : Ordinal.{0}) : swapOrd (swapOrd α) = α := by
   by_cases h0 : α = 0
-  · subst h0; simp [swapOrd]
+  · subst h0; simp only [swapOrd, ↓reduceIte]
   · by_cases h1 : α ≤ ω₁
-    · have h1a : swapOrd α = ω₁ + α := by simp [swapOrd, h0, h1]
+    · have h1a : swapOrd α = ω₁ + α := by simp only [swapOrd, h0, ↓reduceIte, h1]
       rw [h1a]
       have hpos : 0 < α := pos_iff_ne_zero.2 h0
       have hne0 : ω₁ + α ≠ 0 := (omega1_pos.trans (lt_add_of_pos hpos)).ne'
       have hgt1 : ¬ ω₁ + α ≤ ω₁ := not_le.2 (lt_add_of_pos hpos)
       have hle2 : ω₁ + α ≤ ω₁ + ω₁ := add_le_add_right h1 ω₁
-      simp [swapOrd, hne0, hgt1, hle2]
+      simp only [swapOrd, hne0, ↓reduceIte, hgt1, hle2, Ordinal.add_sub_cancel]
     · by_cases h2 : α ≤ ω₁ + ω₁
-      · have h2a : swapOrd α = α - ω₁ := by simp [swapOrd, h0, h1, h2]
+      · have h2a : swapOrd α = α - ω₁ := by simp only [swapOrd, h0, ↓reduceIte, h1, h2]
         rw [h2a]
         have hgt1 : ω₁ < α := lt_of_not_ge h1
         have hsub_pos : 0 < α - ω₁ := sub_pos_of_lt hgt1
@@ -1528,26 +1533,26 @@ private theorem swapOrd_invol (α : Ordinal.{0}) : swapOrd (swapOrd α) = α := 
           have : ω₁ + (α - ω₁) ≤ ω₁ + ω₁ := by
             rwa [Ordinal.add_sub_cancel_of_le hgt1.le]
           exact (add_le_add_iff_left ω₁).1 this
-        simp [swapOrd, hsub_pos.ne', hsub_le, Ordinal.add_sub_cancel_of_le hgt1.le]
-      · have h3a : swapOrd α = α := by simp [swapOrd, h0, h1, h2]
+        simp only [swapOrd, hsub_pos.ne', ↓reduceIte, hsub_le, Ordinal.add_sub_cancel_of_le hgt1.le]
+      · have h3a : swapOrd α = α := by simp only [swapOrd, h0, ↓reduceIte, h1, h2]
         rw [h3a, h3a]
 
 private theorem swapOrd_cof (α : Ordinal.{0}) : (swapOrd α).cof = α.cof := by
   by_cases h0 : α = 0
-  · subst h0; simp [swapOrd]
+  · subst h0; simp only [swapOrd, ↓reduceIte, Ordinal.cof_zero]
   · by_cases h1 : α ≤ ω₁
-    · have h1a : swapOrd α = ω₁ + α := by simp [swapOrd, h0, h1]
+    · have h1a : swapOrd α = ω₁ + α := by simp only [swapOrd, h0, ↓reduceIte, h1]
       rw [h1a]
       exact Ordinal.cof_add ω₁ h0
     · by_cases h2 : α ≤ ω₁ + ω₁
-      · have h2a : swapOrd α = α - ω₁ := by simp [swapOrd, h0, h1, h2]
+      · have h2a : swapOrd α = α - ω₁ := by simp only [swapOrd, h0, ↓reduceIte, h1, h2]
         rw [h2a]
         have hgt1 : ω₁ < α := lt_of_not_ge h1
         have hsub_ne : α - ω₁ ≠ 0 := (sub_pos_of_lt hgt1).ne'
         have hadd : (ω₁ + (α - ω₁)).cof = (α - ω₁).cof := Ordinal.cof_add ω₁ hsub_ne
         rw [Ordinal.add_sub_cancel_of_le hgt1.le] at hadd
         exact hadd.symm
-      · simp [swapOrd, h0, h1, h2]
+      · simp only [swapOrd, h0, ↓reduceIte, h1, h2]
 
 private noncomputable def swapCoord1 (a : Coordinate 1) : Coordinate 1 :=
   coordinate 1 (swapOrd (ordinal a)) (swapOrd_le_omega2 (ordinal_le a))
@@ -1572,11 +1577,11 @@ private noncomputable def swapSpaceFun (x : RudinDowker.Space) : RudinDowker.Spa
 
 private theorem swapSpaceFun_coord_one (x : RudinDowker.Space) :
     (swapSpaceFun x).coord 1 = swapCoord1 (x.coord 1) := by
-  simp [swapSpaceFun]
+  simp only [swapSpaceFun, ↓reduceDIte]
 
 private theorem swapSpaceFun_coord_ne {x : RudinDowker.Space} {n : ℕ} (hn : n ≠ 1) :
     (swapSpaceFun x).coord n = x.coord n := by
-  simp [swapSpaceFun, hn]
+  simp only [swapSpaceFun, hn, ↓reduceDIte]
 
 private theorem swapSpaceFun_invol (x : RudinDowker.Space) :
     swapSpaceFun (swapSpaceFun x) = x := by
@@ -1599,7 +1604,7 @@ private theorem continuous_swapSpaceFun : Continuous swapSpaceFun := by
       ∀ a : Coordinate 1, l1 < a → a ≤ x.coord 1 →
         lower 1 < swapCoord1 a ∧ swapCoord1 a ≤ swapCoord1 (x.coord 1) := by
     have hlo : lower 1 < swapCoord1 (x.coord 1) := by
-      simpa [swapSpaceFun_coord_one] using (hfx_box 1).1
+      simpa only [swapSpaceFun_coord_one] using (hfx_box 1).1
     have hxpos : (0 : Ordinal.{0}) < ordinal (x.coord 1) := by
       have := zero_lt_coord x 1
       rw [← ordinal_lt_ordinal, zero, ordinal_coordinate] at this
@@ -1607,7 +1612,7 @@ private theorem continuous_swapSpaceFun : Continuous swapSpaceFun := by
     by_cases hle1 : ordinal (x.coord 1) ≤ ω₁
     · have hfx1 : ordinal (swapCoord1 (x.coord 1)) = ω₁ + ordinal (x.coord 1) := by
         rw [ordinal_swapCoord1]
-        simp [swapOrd, hxpos.ne', hle1]
+        simp only [swapOrd, hxpos.ne', ↓reduceIte, hle1]
       have hl_lt : ordinal (lower 1) < ω₁ + ordinal (x.coord 1) :=
         hfx1 ▸ ordinal_lt_ordinal.2 hlo
       let l1_ord : Ordinal.{0} := if ordinal (lower 1) ≤ ω₁ then 0 else ordinal (lower 1) - ω₁
@@ -1626,7 +1631,7 @@ private theorem continuous_swapSpaceFun : Continuous swapSpaceFun := by
       have ha_le1 : ordinal a ≤ ω₁ := (ordinal_le_ordinal.2 hax).trans hle1
       have hsw : ordinal (swapCoord1 a) = ω₁ + ordinal a := by
         rw [ordinal_swapCoord1]
-        simp [swapOrd, ha_pos.ne', ha_le1]
+        simp only [swapOrd, ha_pos.ne', ↓reduceIte, ha_le1]
       constructor
       · rw [← ordinal_lt_ordinal, hsw]
         by_cases h : ordinal (lower 1) ≤ ω₁
@@ -1642,7 +1647,7 @@ private theorem continuous_swapSpaceFun : Continuous swapSpaceFun := by
       · have hgt1 : ω₁ < ordinal (x.coord 1) := lt_of_not_ge hle1
         have hfx1 : ordinal (swapCoord1 (x.coord 1)) = ordinal (x.coord 1) - ω₁ := by
           rw [ordinal_swapCoord1]
-          simp [swapOrd, hxpos.ne', hle1, hle2]
+          simp only [swapOrd, hxpos.ne', ↓reduceIte, hle1, hle2]
         have hl_lt : ordinal (lower 1) < ordinal (x.coord 1) - ω₁ :=
           hfx1 ▸ ordinal_lt_ordinal.2 hlo
         let l1_ord : Ordinal.{0} := ω₁ + ordinal (lower 1)
@@ -1654,7 +1659,7 @@ private theorem continuous_swapSpaceFun : Continuous swapSpaceFun := by
         refine ⟨l1, ordinal_lt_ordinal.1 (by simpa [l1] using hl1_lt), fun a hla hax ↦ ?_⟩
         have ha_gt1 : ω₁ < ordinal a := by
           have hle_add : ω₁ ≤ ω₁ + ordinal (lower 1) := by
-            simp
+            simp only [le_add_iff_nonneg_right, zero_le]
           exact hle_add.trans_lt (by simpa [l1, l1_ord] using ordinal_lt_ordinal.2 hla)
         have ha_ne0 : ordinal a ≠ 0 := (omega1_pos.trans ha_gt1).ne'
         have ha_le2 : ordinal a ≤ ω₁ + ω₁ := (ordinal_le_ordinal.2 hax).trans hle2
@@ -1676,7 +1681,7 @@ private theorem continuous_swapSpaceFun : Continuous swapSpaceFun := by
         have hfx1 : swapCoord1 (x.coord 1) = x.coord 1 := by
           apply ordinal_injective
           rw [ordinal_swapCoord1]
-          simp [swapOrd, hxpos.ne', hle1, hle2]
+          simp only [swapOrd, hxpos.ne', ↓reduceIte, hle1, hle2]
         let l1 : Coordinate 1 := max (lower 1) cTwoOmega1
         have hl1_lt : l1 < x.coord 1 := by
           refine max_lt (hfx1 ▸ hlo) (ordinal_lt_ordinal.1 ?_)
@@ -1692,7 +1697,7 @@ private theorem continuous_swapSpaceFun : Continuous swapSpaceFun := by
         have hsw : swapCoord1 a = a := by
           apply ordinal_injective
           rw [ordinal_swapCoord1]
-          simp [swapOrd, ha_ne0, not_le.2 ha_gt1, not_le.2 ha_gt2]
+          simp only [swapOrd, ha_ne0, ↓reduceIte, not_le.2 ha_gt1, not_le.2 ha_gt2]
         rw [hsw, hfx1]
         exact ⟨(le_max_left _ _).trans_lt hla, hax⟩
   obtain ⟨l1, hl1_lt, hl1_prop⟩ := h1
@@ -1736,9 +1741,9 @@ theorem disproved : ¬ FrontierMined.PartialMatchRudinDowkerSpaceHasRigid := by
     ordinal (constantOmegaOne.coord 1) at heq
   rw [swapSpaceFun_coord_one, ordinal_swapCoord1] at heq
   have hc : ordinal (constantOmegaOne.coord 1) = ω₁ := by
-    simp [constantOmegaOne]
+    simp only [constantOmegaOne, ordinal_coordinate]
   rw [hc] at heq
-  have hsw : swapOrd ω₁ = ω₁ + ω₁ := by simp [swapOrd, omega1_pos.ne']
+  have hsw : swapOrd ω₁ = ω₁ + ω₁ := by simp only [swapOrd, omega1_pos.ne', ↓reduceIte, Std.le_refl]
   rw [hsw] at heq
   exact (lt_add_of_pos omega1_pos).ne' heq
 
@@ -1783,7 +1788,8 @@ theorem abelianHomeomorphismGroup_of_bihomogeneous {Y : Type*} [TopologicalSpace
     obtain ⟨v, -, huniq'⟩ := hu.out x x
     have hid : h.trans h = Homeomorph.refl Y :=
       (huniq' (h.trans h) (by simp [h2])).trans (huniq' _ rfl).symm
-    simpa using congrArg (fun k : Y ≃ₜ Y ↦ k z) hid
+    simpa only [Homeomorph.trans_apply, Homeomorph.refl_apply,
+        id_eq] using congrArg (fun k : Y ≃ₜ Y ↦ k z) hid
   refine ⟨fun f g ↦ Homeomorph.ext fun z ↦ ?_⟩
   simp only [Homeomorph.trans_apply]
   have e1 : g (f (g (f z))) = z := hinv (f.trans g) z
@@ -2868,7 +2874,7 @@ open TopologyByExample.Spaces.RealLayeredSpace TopologyByExample.OpenProblems.So
 /-- The iterates of the shift by one within a level. -/
 theorem iterate_shift (k : ℕ) (x : X) : (shift 0 1 : X → X)^[k] x = ⟨x.n, x.r + k⟩ := by
   induction k with
-  | zero => simp
+  | zero => simp only [Function.iterate_zero, id_eq, CharP.cast_eq_zero, add_zero]
   | succ k ih =>
     rw [Function.iterate_succ_apply', ih, shift_apply]
     push_cast
@@ -2880,7 +2886,7 @@ theorem disproved : ¬ FrontierMined.PartialMatchRealLayeredSpaceHasTorsionHomeo
   obtain ⟨k, hk, hid⟩ := h (shift 0 1)
   have := congrArg X.r (congrFun hid ⟨0, 0⟩)
   rw [iterate_shift] at this
-  simp at this
+  simp only [zero_add, id_eq, Nat.cast_eq_zero] at this
   omega
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5713

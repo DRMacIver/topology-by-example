@@ -135,7 +135,7 @@ theorem scaledMap_minimal (K : Set X) (T : K → K)
     intro x hx
     obtain ⟨y, hy, heq⟩ := hsK hx
     have hxy : x = y := (smul_right_injective X hc.ne') heq.symm
-    simpa [hxy] using hy
+    simpa only [hxy] using hy
   have hAne : A.Nonempty := by
     obtain ⟨y, hy⟩ := hs
     obtain ⟨x, hx, hxy⟩ := hsK hy
@@ -273,12 +273,12 @@ theorem pairNormingFunctional_separates {K : Set X} (z : ℕ → K)
   have hfn : ‖f‖ ≤ 1 := pairNormingFunctional_norm z (i, j)
   have he : ‖t - w‖ < ‖w‖ / 4 := by
     have heq : t - w = ((z i : X) - (a : X)) - ((z j : X) - (b : X)) := by
-      dsimp [t, w]
+      dsimp only [t, w]
       abel
     rw [heq]
     have htri := norm_sub_le ((z i : X) - (a : X)) ((z j : X) - (b : X))
     rw [norm_sub_rev (z i : X) (a : X), norm_sub_rev (z j : X) (b : X)] at htri
-    dsimp [w]
+    dsimp only [w]
     linarith
   have ht : ‖t‖ ≤ ‖t - w‖ := calc
     ‖t‖ = f t := hft.symm
@@ -634,7 +634,7 @@ def comp (f g : WeakSelfMap K) : WeakSelfMap K := fun a => f (toNorm g a)
 @[simp] theorem ofNorm_comp (f g : K → K) :
     ofNorm (f ∘ g) = comp (ofNorm f) (ofNorm g) := by
   funext a
-  simp [ofNorm, comp, toNorm]
+  simp only [ofNorm, Function.comp_apply, comp, toNorm, Equiv.symm_apply_apply]
 
 theorem comp_assoc (f g h : WeakSelfMap K) :
     comp (comp f g) h = comp f (comp g h) := rfl
@@ -760,11 +760,11 @@ theorem nonexpansive_of_mem_closure {B : Set (WeakSelfMap K)}
   have ha := hnear a (by simp)
   have hb := hnear b (by simp)
   have hgl : dist (toNorm g a) (toNorm g b) ≤ dist a b := by
-    simpa using (hLip g hg).dist_le_mul a b
+    simpa only [NNReal.coe_one, one_mul] using (hLip g hg).dist_le_mul a b
   have htri := dist_triangle4 (toNorm h a) (toNorm g a)
     (toNorm g b) (toNorm h b)
   rw [dist_comm (toNorm h a) (toNorm g a)] at htri
-  dsimp [ε] at ha hb
+  dsimp only [ε] at ha hb
   linarith
 
 /-- Finite norm approximations suffice for membership in weak closure. -/
@@ -803,7 +803,7 @@ theorem comp_mem_closure {B : Set (WeakSelfMap K)}
   intro a ha
   have hfirst : dist (toNorm hg (toNorm kg a)) (toNorm hg (toNorm k a)) ≤
       dist (toNorm kg a) (toNorm k a) := by
-    simpa using (hLip hg hhg).dist_le_mul (toNorm kg a) (toNorm k a)
+    simpa only [NNReal.coe_one, one_mul] using (hLip hg hhg).dist_le_mul (toNorm kg a) (toNorm k a)
   have hsecond := hhnear ⟨a, ha⟩
   have hkfirst := hknear a ha
   change dist (toNorm hg (toNorm kg a)) (toNorm h (toNorm k a)) < ε
@@ -1596,7 +1596,8 @@ theorem sum_pathWeight_parent (k : ℕ) (f : T.Node k → ℝ) :
 
 theorem sum_pathWeight (k : ℕ) : (∑ v, W.pathWeight k v) = 1 := by
   induction k with
-  | zero => simp [pathWeight, OrderedTree.Node, T.size_zero]
+  | zero => simp only [OrderedTree.Node, pathWeight, Finset.sum_const, Finset.card_univ,
+      T.size_zero, Fintype.card_unique, one_smul]
   | succ k ih =>
       calc
         (∑ v, W.pathWeight (k + 1) v) = ∑ p, W.pathWeight k p := by
@@ -1608,7 +1609,7 @@ theorem sum_pathWeight_ancestor {i j : ℕ} (h : i ≤ j) (f : T.Node i → ℝ)
     (∑ v, W.pathWeight j v * f (T.ancestorLE h v)) =
       ∑ p, W.pathWeight i p * f p := by
   induction h using Nat.leRec with
-  | refl => simp
+  | refl => simp only [OrderedTree.ancestorLE_refl_apply]
   | @le_succ_of_le j h ih =>
       calc
         _ = ∑ v, W.pathWeight (j + 1) v * f (T.ancestorLE h (T.parent j v)) := by
@@ -1622,7 +1623,8 @@ theorem descendant_sum_pathWeight {i j : ℕ} (h : i ≤ j) (p : T.Node i) :
     (∑ v ∈ T.descendants h p, W.pathWeight j v) = W.pathWeight i p := by
   classical
   have hf := W.sum_pathWeight_ancestor h (fun q => if q = p then (1 : ℝ) else 0)
-  simpa [OrderedTree.descendants, Finset.sum_filter, mul_ite] using hf
+  simpa only [OrderedTree.descendants, Finset.sum_filter, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte] using hf
 
 theorem pathWeight_le_ancestor {i j : ℕ} (h : i ≤ j) (v : T.Node j) :
     W.pathWeight j v ≤ W.pathWeight i (T.ancestorLE h v) := by
@@ -1744,7 +1746,7 @@ theorem coefficientSum_eq_one (W : WeightedTree T) (p : T.Node k) :
           (L.retain v) := by
       apply FinitePrefix.sum_univ_supported_embedding L.retain.toEmbedding
       intro c hc
-      simp [Prediction.groupedCoefficient, L.coefficient_discarded W c hc]
+      simp only [Prediction.groupedCoefficient, L.coefficient_discarded W c hc, ite_self]
     _ = 1 := by
       simpa only [Prediction.groupedCoefficient, L.parent_retain,
         L.coefficient_retain, Finset.sum_filter] using W.weight_sum k p
@@ -1849,7 +1851,7 @@ theorem ideal_child_average_eq_residualPoint (W : WeightedTree T)
       by_cases hwv : w < v
       · simp only [hwv, ite_true, smul_sub]
         abel
-      · simp [hwv]
+      · simp only [hwv, ↓reduceIte, add_zero]
     _ = _ := by
       rw [← Finset.sum_smul, W.weight_sum k p, one_smul]
 
@@ -1994,8 +1996,9 @@ theorem evaluate_norm_sub_le (k : ℕ) (H H' : T.Node k → K) :
   | zero =>
       have hsingle : (Finset.univ : Finset (T.Node 0)) = {T.root} := by
         ext v
-        simp [T.eq_root v]
-      simp [evaluate, hsingle, WeightedTree.pathWeight]
+        simp only [T.eq_root v, Finset.mem_univ, Finset.mem_singleton]
+      simp only [evaluate, hsingle, WeightedTree.pathWeight, one_mul, Finset.sum_singleton,
+          Std.le_refl]
   | succ k ih =>
       calc
         ‖(E.evaluate (k + 1) H : X) - E.evaluate (k + 1) H'‖ ≤
@@ -2046,7 +2049,7 @@ theorem evaluate_norm_sub_le_single (k : ℕ) (H H' : T.Node k → K)
   apply Finset.sum_eq_single v
   · intro w hw hwv
     rw [heq w hwv, sub_self, norm_zero, mul_zero]
-  · simp
+  · simp only [Finset.mem_univ, not_true_eq_false, mul_eq_zero, norm_eq_zero, IsEmpty.forall_iff]
 
 end TreeEvaluation
 end ReflexiveFixedPoints
@@ -3010,7 +3013,8 @@ theorem subtreeOutput_labels_norm_sub_le (x : K) (τ : ℕ → ℝ) {N : ℕ}
       ∑ d ∈ Finset.Ico k N, τ d := by
   classical
   induction h using Nat.decreasingInduction with
-  | self => simp
+  | self => simp only [subtreeOutput_refl_apply, sub_self, norm_zero, Std.le_refl,
+      Finset.Ico_eq_empty_of_le, Finset.sum_empty]
   | of_succ k hk ih =>
       rw [E.subtreeOutput_top_step (Nat.le_of_lt hk) hk]
       calc
@@ -3190,7 +3194,8 @@ theorem evaluate_focus_norm_sub_le
       W.pathWeight k v * ‖(H v : X) - z‖ + (1 - W.pathWeight k v) +
         E.weightedPathDisplacement k v z := by
   induction k with
-  | zero => simp [evaluate, weightedPathDisplacement, T.eq_root v]
+  | zero => simp only [evaluate, T.eq_root v, WeightedTree.pathWeight_zero, one_mul, sub_self,
+      add_zero, weightedPathDisplacement, Std.le_refl]
   | succ k ih =>
       have hstep := E.collapse_focus_norm_sub_le hdiam k H v z
       calc
@@ -3288,12 +3293,12 @@ noncomputable def switchRoot (N : ℕ) (y : T.Node N → K) (b : K) (t : ℕ) : 
 @[simp] theorem switchLeaves_zero (N : ℕ) (y : T.Node N → K) (b : K) :
     E.switchLeaves N y b 0 = fun _ => b := by
   funext s
-  simp [switchLeaves]
+  simp only [switchLeaves, not_lt_zero, ↓reduceIte]
 
 @[simp] theorem switchLeaves_full (N : ℕ) (y : T.Node N → K) (b : K) :
     E.switchLeaves N y b (T.size N) = y := by
   funext s
-  simp [switchLeaves, s.isLt]
+  simp only [switchLeaves, s.isLt, ↓reduceIte]
 
 /-- Two consecutive cutoff states differ only at the leaf being switched. -/
 theorem switchLeaves_succ_eq_of_ne (N : ℕ) (y : T.Node N → K) (b : K)
@@ -3767,7 +3772,8 @@ theorem subtreeOutput_const_scaled_norm_sub_le {k N : ℕ} (h : k ≤ N)
       E.internalDescendantDefect N b v := by
   classical
   induction h using Nat.leRec with
-  | refl => simp
+  | refl => simp only [subtreeOutput_refl_apply, sub_self, norm_zero, mul_zero,
+      internalDescendantDefect_self, Std.le_refl]
   | @le_succ_of_le N h ih =>
       rw [E.subtreeOutput_step h, E.internalDescendantDefect_succ h]
       have hs : W.pathWeight k v *
@@ -4129,7 +4135,7 @@ def terminal (j : ℕ) : D.K :=
 theorem functionalAt_norm (k : ℕ) (v : A.tree.Node k) :
     ‖A.functionalAt k v‖ ≤ 1 := by
   cases k with
-  | zero => simp [functionalAt]
+  | zero => simp only [functionalAt, norm_zero, zero_le_one]
   | succ k => exact A.functional_norm k v
 
 theorem budget_pos (k : ℕ) (v : A.tree.Node (k + 1)) :

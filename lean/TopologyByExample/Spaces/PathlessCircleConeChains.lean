@@ -110,7 +110,8 @@ private theorem joinedIn_union_singleton_inter {Y : Type} [TopologicalSpace Y]
       · by_cases hzB : z ∈ B
         · have hzp : z = p₀ := mem_singleton_iff.mp (hInter ▸ ⟨hzA, hzB⟩)
           by_cases hpF : p₀ ∈ F <;> simp [rA, hp₀A, hpF, hzp]
-        · simp [rA, hzA, hzB]
+        · simp only [mem_preimage, hzA, ↓reduceIte, preimage_inter, mem_union, mem_inter_iff,
+            true_and, mem_ite_empty_right, hzB, and_false, or_false, rA]
       · have hzB : z ∈ B := hz.resolve_left hzA
         by_cases hpF : p₀ ∈ F <;> simp [rA, hzA, hzB, hpF]
     rw [hpre]
@@ -130,7 +131,8 @@ private theorem joinedIn_union_singleton_inter {Y : Type} [TopologicalSpace Y]
       · by_cases hzA : z ∈ A
         · have hzp : z = p₀ := mem_singleton_iff.mp (hInter ▸ ⟨hzA, hzB⟩)
           by_cases hpF : p₀ ∈ F <;> simp [rB, hp₀B, hpF, hzp]
-        · simp [rB, hzA, hzB]
+        · simp only [mem_preimage, hzB, ↓reduceIte, preimage_inter, mem_union, mem_inter_iff,
+            true_and, mem_ite_empty_right, hzA, and_false, or_false, rB]
       · have hzA : z ∈ A := hz.resolve_right hzB
         by_cases hpF : p₀ ∈ F <;> simp [rB, hzA, hzB, hpF]
     rw [hpre]
@@ -146,16 +148,16 @@ private theorem joinedIn_union_singleton_inter {Y : Type} [TopologicalSpace Y]
   have hpathA : JoinedIn A (rA ⟨x, hx⟩) (rA ⟨y, hy⟩) :=
     ⟨{ toFun := fun t ↦ rA ⟨γ' t, hxy.somePath_mem t⟩
        continuous_toFun := hrA.comp (γ'.continuous.subtype_mk _)
-       source' := by simp [γ']
+       source' := by simp only [Path.source, γ']
        target' := by simp [γ'] }, hγA⟩
   have hpathB : JoinedIn B (rB ⟨x, hx⟩) (rB ⟨y, hy⟩) :=
     ⟨{ toFun := fun t ↦ rB ⟨γ' t, hxy.somePath_mem t⟩
        continuous_toFun := hrB.comp (γ'.continuous.subtype_mk _)
-       source' := by simp [γ']
+       source' := by simp only [Path.source, γ']
        target' := by simp [γ'] }, hγB⟩
-  have hxA' : rA ⟨x, hx⟩ ∈ A := by simpa [γ'] using hγA 0
-  have hyA' : rA ⟨y, hy⟩ ∈ A := by simpa [γ'] using hγA 1
-  have hxB' : rB ⟨x, hx⟩ ∈ B := by simpa [γ'] using hγB 0
+  have hxA' : rA ⟨x, hx⟩ ∈ A := by simpa only [Path.source] using hγA 0
+  have hyA' : rA ⟨y, hy⟩ ∈ A := by simpa only [Path.target] using hγA 1
+  have hxB' : rB ⟨x, hx⟩ ∈ B := by simpa only [Path.source] using hγB 0
   have hyB' : rB ⟨y, hy⟩ ∈ B := by simpa [γ'] using hγB 1
   have heqA := hA_tpd _ hxA' _ hyA' hpathA
   have heqB := hB_tpd _ hxB' _ hyB' hpathB
@@ -270,7 +272,7 @@ private theorem chain_totallyPathDisconnected {X : Type} [TopologicalSpace X]
     induction M with
     | zero =>
       have h0 : (⋃ k ≤ 0, range (CompactChain.link hab k)) = range (CompactChain.link hab 0) := by
-        ext q; simp
+        ext q; simp only [nonpos_iff_eq_zero, iUnion_iUnion_eq_left, mem_range]
       rw [h0]
       exact hlink_tpd 0
     | succ m ih =>

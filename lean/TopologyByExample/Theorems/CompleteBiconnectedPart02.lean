@@ -540,7 +540,8 @@ theorem exists_map_of_local_choices (f : C(X, ℝ)) (F : Finset (X × ℝ))
       apply indicator_of_notMem
       intro hxj
       exact Set.disjoint_left.mp (hdis (mem_univ j) (mem_univ i) hji) hxj hxi
-    · simp
+    · simp only [Finset.univ_eq_attach, Finset.mem_attach, not_true_eq_false,
+        indicator_apply_eq_zero, IsEmpty.forall_iff]
   refine ⟨g, (ContinuousMap.dist_lt_iff hε).mpr ?_, ?_, ?_⟩
   · intro x
     obtain ⟨i, hxi⟩ := hchoose x
@@ -738,11 +739,12 @@ theorem exists_initial_compactStage (T : Set (X × ℝ)) (E : ℕ → Set (X × 
   have hr : 0 < r := lt_min hδ (by positivity)
   refine ⟨{ map := g
             pins := ∅
-            pins_mem := by simp
-            pins_eq := by simp
+            pins_mem := by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true]
+            pins_eq := by simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true]
             exceptions := fun _ ↦ ∅
-            exceptions_subset := by simp
-            pins_safe := by simp
+            exceptions_subset := by simp only [nonpos_iff_eq_zero, Std.le_refl, implies_true]
+            pins_safe := by simp only [nonpos_iff_eq_zero, Finset.notMem_empty, false_or,
+                IsEmpty.forall_iff, implies_true]
             radius := fun _ ↦ r
             radius_pos := fun _ ↦ hr
             avoids := ?_ }, ?_⟩
@@ -752,7 +754,7 @@ theorem exists_initial_compactStage (T : Set (X × ℝ)) (E : ℕ → Set (X × 
     exact hgδ h (hh.trans (mul_le_mul_of_nonneg_left (min_le_left _ _) (by norm_num))) x hx.1
   · change dist g f + r < ε
     have := min_le_right δ (ε / 4)
-    dsimp [r]
+    dsimp only [r]
     linarith
 
 /-- A stage extension registers one obstacle, inserts one hit, and protects all current annuli. -/
@@ -770,7 +772,7 @@ theorem exists_next_compactStage (T : Set (X × ℝ)) (hT : Dense T)
   let δ : Fin (n + 1) → ℝ := fun i ↦ P.radius i / 2 / 2 ^ n
   have hδ (i : Fin (n + 1)) : 0 < δ i := by
     have := P.radius_pos i
-    dsimp [δ]
+    dsimp only [δ]
     positivity
   let η : ℝ := Finset.univ.inf' Finset.univ_nonempty δ
   have hη : 0 < η := (Finset.lt_inf'_iff _).mpr fun i _ ↦ hδ i
@@ -1037,7 +1039,8 @@ theorem exists_dense_compact_graph_avoiding (T H : Set (X × ℝ)) (hT : Dense T
   have hAc (n : ℕ) : IsClosed (A n) := (hE _).union isClosed_singleton
   have hAt (n : ℕ) (x : X) : IsNowhereDense {y : ℝ | (x, y) ∈ A n} := by
     have hs : IsNowhereDense ({(q (Nat.unpair n).2).2} : Set ℝ) := by
-      simp [IsNowhereDense]
+      simp only [IsNowhereDense, finite_singleton, Finite.isClosed, IsClosed.closure_eq,
+          interior_singleton]
     have hh : IsNowhereDense {y : ℝ | (x, y) ∈ ({q (Nat.unpair n).2} : Set (X × ℝ))} :=
       hs.mono fun y hy ↦ congrArg Prod.snd hy
     exact (hthin _ x).union hh

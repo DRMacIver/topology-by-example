@@ -310,8 +310,8 @@ private theorem child {t u s : Branch} {n : ℕ}
   have h : s n = t n ∨ s n = u n := by
     cases hs : s n <;> cases ht : t n <;> cases hu : u n <;> simp_all
   rcases h with h | h
-  · simp [h, hn]
-  · simp [h, hn.symm]
+  · simp only [h, and_true, hn, and_false, ↓reduceIte, add_zero]
+  · simp only [h, hn.symm, and_false, ↓reduceIte, and_true, zero_add]
 
 private theorem split_mass (x : Space) {t u : Branch} {n : ℕ}
     (hp : pref t n = pref u n) (hn : t n ≠ u n) :
@@ -365,7 +365,7 @@ private theorem chosen {V : Set Space} (hd : Dense (obstacle ∪ V)) (a : Index)
       (show dist (f x) (f y) < 1 / 8 from hx)
     have he : f y n = 3 / 2 := by
       change (3 / 2 : ℝ) * mass (label a) ⟨n, pref (label a) n⟩ = _
-      simp [mass]
+      simp only [mass, ↓reduceIte, mul_one]
     rw [he, Real.dist_eq, abs_lt] at h
     rw [← trace]
     change f x n ∈ Icc (11 / 8 : ℝ) (13 / 8)
@@ -379,7 +379,7 @@ private theorem flip_ne (t : Branch) (n : ℕ) :
     pref (flipBit t n) (n + 1) ≠ pref t (n + 1) := by
   intro h
   have he := pref_eq.mp h n (Nat.lt_succ_self n)
-  simp [flipBit] at he
+  simp only [flipBit, Function.update_self, Bool.not_eq_eq_eq_not, Bool.eq_not_self] at he
 
 private def shift (x : Space) (t : Branch) (n : ℕ) :=
   x + (2 / 3 : ℝ) • (e (flipBit t n) - e t)
@@ -617,7 +617,8 @@ theorem compact_of_coherent {X : Type} [TopologicalSpace X] [CoherentSpace (Copi
   have he : insert (⟨x, 1⟩ : Copies X) (range f) ∩ insert ⟨x, 2⟩ (range f) = range f := by
     ext y
     simp only [mem_inter_iff, mem_insert_iff]
-    have : (⟨x, 1⟩ : Copies X) ≠ ⟨x, 2⟩ := by simp
+    have : (⟨x, 1⟩ : Copies X) ≠ ⟨x, 2⟩ := by simp only [ne_eq, Copies.mk.injEq,
+        OfNat.one_ne_ofNat, and_false, not_false_eq_true]
     grind
   rw [he] at hk
   have hm : Copies.base '' range f = S := by
@@ -683,7 +684,8 @@ theorem not_firstCountableTopology : ¬FirstCountableTopology (Copies HofmannLaw
   have hu : (univ : Set S).Countable := by
     apply hc.mono
     intro q _
-    simp
+    simp only [mem_compl_iff, mem_preimage, mem_singleton_iff, Copies.mk.injEq, zero_ne_one,
+        and_false, not_false_eq_true]
   have : Countable S := countable_univ_iff.mp hu
   have hs := (countable_range fun q : S ↦ q.val.val.2.val.val).union
     (countable_range fun r : ℚ ↦ (r : ℝ))
@@ -995,7 +997,8 @@ theorem not_coherent [CompactSpace B] [WeakHausdorffSpace (Double S)]
   have : T1Space (Double S) := t1_of_weakHausdorff
   have sat : ∀ A : Set (Double S), IsSaturated A := fun _ ↦
     isSaturated_iff_forall_specLE.2 fun a ha b hab ↦ by
-      have : a = b := by simpa [SpecLE] using hab
+      have : a = b := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+          IsClosed.closure_eq, mem_singleton_iff] using hab
       exact this ▸ ha
   have hc := CoherentSpace.isCompact_inter _ _
     (isCompact_range (copy_cont S true)) (sat _) (isCompact_range (copy_cont S false)) (sat _)
@@ -1048,8 +1051,8 @@ theorem compact [CompactSpace B] : CompactSpace (Double S) := by
       refine Double.ext ?_ ?_
       · rfl
       by_cases hx : x.base ∈ S
-      · simpa [copy,hx] using (x.common hx).symm
-      simp [copy,hx]
+      · simpa only [copy, hx, ↓reduceIte, Bool.false_eq] using (x.common hx).symm
+      simp only [copy, hx, ↓reduceIte]
     cases e : x.side
     · exact Or.inl ⟨x.base, e ▸ h⟩
     exact Or.inr ⟨x.base, e ▸ h⟩
@@ -1202,8 +1205,10 @@ private theorem closed_initial (a : Stage) : IsClosed {x : Space | x.rank ≤ a}
   apply isOpen_compl_iff.mp
   refine ⟨fun b ↦ ?_, ?_, fun _ ↦ ?_⟩
   · by_cases h : b ≤ a
-    · simp [Set.preimage,h]
-    simp [Set.preimage,h]
+    · simp only [preimage, mem_compl_iff, mem_ofPred_eq, h, not_true_eq_false, ofPred_false,
+        isOpen_empty]
+    simp only [preimage, mem_compl_iff, mem_ofPred_eq, h, not_false_eq_true, ofPred_true,
+        isOpen_univ]
   · intro b y hy
     have h : a < b.val := lt_of_not_ge hy
     exact ⟨⟨a,h⟩, Eventually.of_forall fun _ _ hc _ _ ↦ hc.not_ge⟩
@@ -1250,7 +1255,7 @@ theorem project_cont (a : LimitStage) : Continuous (project a) := by
       · by_cases he : eval (idx a ⟨b,h⟩) ∈ W
         · have : Space.mk b ⁻¹' U = univ := Set.eq_univ_of_forall fun x ↦ by
             change Space.mk b x ∈ U
-            simpa [U,h] using he
+            simpa only [mem_ofPred_eq, h, ↓reduceDIte, U] using he
           rw [this]
           exact isOpen_univ
         have : Space.mk b ⁻¹' U = ∅ := Set.eq_empty_of_forall_notMem fun x ↦ by
@@ -1261,7 +1266,7 @@ theorem project_cont (a : LimitStage) : Continuous (project a) := by
       · simpa [Set.preimage, U] using hw
       have : Space.mk b ⁻¹' U = univ := Set.eq_univ_of_forall fun x ↦ by
         change Space.mk b x ∈ U
-        simp [U,h.not_gt,h.ne']
+        simp only [mem_ofPred_eq, h.not_gt, ↓reduceDIte, h.ne', IsEmpty.forall_iff, U]
       rw [this]
       exact isOpen_univ
     · intro b y hy
@@ -1280,7 +1285,7 @@ theorem project_cont (a : LimitStage) : Continuous (project a) := by
     obtain ⟨b,hb⟩ := exists_gt a.val
     refine ⟨b,fun x hx ↦ ?_⟩
     have h : a.val < x.rank := hb.trans_le hx
-    simp [U,h.not_gt,h.ne']
+    simp only [mem_ofPred_eq, h.not_gt, ↓reduceDIte, h.ne', IsEmpty.forall_iff, U]
   apply isOpen_induced_iff.mpr
   refine ⟨U,hu,?_⟩
   ext x
@@ -1367,14 +1372,15 @@ theorem compact_tail (b : Stage) : IsCompact (tail b) := by
 /-- The whole space is compact. -/
 theorem compact : CompactSpace Space := by
   constructor
-  simpa [tail] using compact_tail ⊥
+  simpa only [tail, bot_le, ofPred_true] using compact_tail ⊥
 
 private theorem eval_inj : Function.Injective eval := by
   obtain ⟨x,y,h⟩ := exists_pair_ne (OnePoint ℚ)
   intro i j e
   by_contra hn
   apply h
-  simpa [eval,EvaluationGlue.ev,Ne.symm hn] using congrFun e (fun n ↦ if n = i then x else y)
+  simpa only [eval, EvaluationGlue.ev, ↓reduceIte,
+      Ne.symm hn] using congrFun e (fun n ↦ if n = i then x else y)
 
 variable {K : Type*} [TopologicalSpace K] [CompactSpace K] [T2Space K]
   {f : K → Space}
@@ -1399,7 +1405,7 @@ theorem gap (hf : Continuous f) (a : LimitStage) :
   have hl : idx a c ≤ m := by
     apply hb
     refine ⟨⟨⟨k,hk.le⟩, ?_⟩, mem_range_self _⟩
-    simp [g,project,hk,c]
+    simp only [Function.comp_apply, project, hk, ↓reduceDIte, g, c]
   exact (Nat.find_spec (idx_exists a c)).trans ((ladder a).strictMono.monotone hl)
 
 private theorem finite_below (hf : Continuous f) (a : Stage) :
@@ -1487,7 +1493,8 @@ theorem fails : ¬ WellFilteredSpace Space := by
     exact (hb.not_ge (mem_sInter.mp hx _ (mem_range_self b))).elim
   have hs : ∀ A : Set Space, IsSaturated A := fun _ ↦
     isSaturated_iff_forall_specLE.2 fun a ha b hab ↦ by
-      have : a = b := by simpa [SpecLE] using hab
+      have : a = b := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+          IsClosed.closure_eq, mem_singleton_iff] using hab
       exact this ▸ ha
   obtain ⟨_,⟨b,rfl⟩,hb⟩ := h.exists_subset_of_sInter_subset _ (range_nonempty _) hd
     (by rintro _ ⟨b,rfl⟩; exact ⟨compact_tail b,hs _⟩) _ isOpen_empty hi
@@ -1581,8 +1588,8 @@ theorem split : #SplitOriginHewittBernsteinTPD.Space = 𝔠 := by
       | some z => if h : z = ⟨basePt⟩ then .posOrigin else .old ⟨z, h⟩
     left_inv := by
       rintro (z | _ | _)
-      · simp [z.property]
-      · simp
+      · simp only [ne_eq, z.property, ↓reduceDIte, Subtype.coe_eta]
+      · simp only [↓reduceDIte]
       · rfl
     right_inv := by
       rintro (_ | z)
@@ -2001,7 +2008,7 @@ private theorem card_le [CompactSpace X] [CompactSpace Y] [T2Space X] [T2Space Y
     obtain ⟨x, ⟨hx, hx'⟩, hx''⟩ := hd.inter_open_nonempty _ (hp'.inter (hver a))
       ⟨a.val, hap a.property, (hu _).1⟩
     let y := h ⟨x, hx''⟩
-    have he : (h.symm y).val = x := by simp [y]
+    have he : (h.symm y).val = x := by simp only [Homeomorph.symm_apply_apply, y]
     obtain ⟨b, hb'⟩ := mem_iUnion.mp (hk y (by rwa [he]))
     refine ⟨b, x, ⟨y, ⟨hb', ?_⟩, he⟩, hx'⟩
     intro hn
@@ -2203,7 +2210,7 @@ theorem exists_labels : ∃ f : Stage → Stage, ∀ x, IsStationary {a | f a = 
   let f (a : Stage) := if h : ∃ x, a ∈ T x then h.choose else ⊥
   refine ⟨f, fun x ↦ (hT x).mono fun a ha ↦ ?_⟩
   change f a = x
-  dsimp [f]
+  dsimp only [f]
   split_ifs with h
   · apply e.injective
     apply Subtype.ext
@@ -2351,7 +2358,7 @@ private theorem test {a : LimitStage} (L : Ladder a.val) (x : Stage)
         exact Or.inr ⟨n,ite_eq_left hz⟩
       rintro (rfl|⟨n,rfl⟩)
       · exact mem_insert _ _
-      dsimp [f]
+      dsimp only [f]
       split
       · assumption
       exact mem_insert _ _
@@ -2437,7 +2444,7 @@ private theorem interval (b a : Stage) : IsCompact (point '' Icc b a) := by
     rcases lt_trichotomy a b with h|rfl|h
     · rw [Icc_eq_empty_of_lt h, image_empty]
       exact isCompact_empty
-    · simp
+    · simp only [Icc_self, image_singleton, finite_singleton, Finite.isCompact]
     apply isCompact_iff_finite_subcover.mpr
     intro ι U ho hu
     obtain ⟨i,hi⟩ := mem_iUnion.mp (hu (mem_image_of_mem _ (right_mem_Icc.mpr h.le)))
@@ -2475,7 +2482,7 @@ theorem compact_tail (b : Stage) : IsCompact (tail b) := by
 /-- The space is compact. -/
 theorem compact : CompactSpace Space := by
   constructor
-  simpa [tail] using compact_tail ⊥
+  simpa only [tail, Ici_bot, image_univ, EquivLike.range_eq_univ] using compact_tail ⊥
 
 /-- The final segments are compact saturated sets with empty intersection. -/
 theorem fails : ¬ WellFilteredSpace Space := by
@@ -2492,7 +2499,8 @@ theorem fails : ¬ WellFilteredSpace Space := by
       (mem_sInter.mp hx _ (mem_range_self b)))).elim
   have hs : ∀ A : Set Space, IsSaturated A := fun _ ↦
     isSaturated_iff_forall_specLE.2 fun a ha b hab ↦ by
-      have : a = b := by simpa [SpecLE] using hab
+      have : a = b := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+          IsClosed.closure_eq, mem_singleton_iff] using hab
       exact this ▸ ha
   obtain ⟨_,⟨b,rfl⟩,hb⟩ := h.exists_subset_of_sInter_subset _ (range_nonempty _) hd
     (by rintro _ ⟨b,rfl⟩; exact ⟨compact_tail b,hs _⟩) _ isOpen_empty hi
@@ -2599,7 +2607,7 @@ theorem isOpen_iff {U : Set Space} :
   rw [isOpen_induced_iff]
   constructor
   · rintro ⟨S, -, rfl⟩ x y hxy hx
-    simpa [hxy] using hx
+    simpa only [mem_preimage, hxy] using hx
   · intro h
     refine ⟨Space.size '' U, isOpen_discrete _, ?_⟩
     ext y
@@ -2666,7 +2674,7 @@ theorem exists_homeomorph_of_size_eq {x y : Space} (hxy : x.size = y.size) :
     if hz : z.size = x.size then ⟨x.size, σ (hz ▸ z.pt)⟩ else z
   have hf_size : ∀ z, (f z).size = z.size := by
     intro z
-    dsimp [f]
+    dsimp only [f]
     split_ifs with hz
     · exact hz.symm
     · rfl
@@ -2676,8 +2684,8 @@ theorem exists_homeomorph_of_size_eq {x y : Space} (hxy : x.size = y.size) :
     · rcases z with ⟨m, j⟩
       dsimp only at hz
       subst hz
-      simp [f, σ]
-    · simp [f, hz]
+      simp only [↓reduceDIte, Equiv.swap_apply_self, f, σ]
+    · simp only [hz, ↓reduceDIte, f]
   let e : Space ≃ Space := ⟨f, f, hf_invol, hf_invol⟩
   have hcont : Continuous f := by
     rw [continuous_def]
@@ -2687,7 +2695,7 @@ theorem exists_homeomorph_of_size_eq {x y : Space} (hxy : x.size = y.size) :
     exact hU (f a) (f b) ((hf_size a).trans (hab.trans (hf_size b).symm)) ha
   refine ⟨⟨e, hcont, hcont⟩, ?_⟩
   change f x = y
-  dsimp [f]
+  dsimp only [dite_eq_ite, f]
   simp only [σ, Equiv.swap_apply_left]
   cases y
   cases hxy

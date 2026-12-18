@@ -80,7 +80,7 @@ instance : TopologicalSpace Hedgehog where
     refine ⟨fun i ↦ ?_, fun h ↦ ?_⟩
     · have heq : {t : Set.Ioc (0 : ℝ) 1 | Hedgehog.spine i t ∈ ⋃₀ S} =
           ⋃ U ∈ S, {t : Set.Ioc (0 : ℝ) 1 | Hedgehog.spine i t ∈ U} := by
-        ext t; simp
+        ext t; simp only [mem_sUnion, mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [heq]
       exact isOpen_biUnion fun U hU ↦ (hS U hU).1 i
     · rcases h with ⟨U, hUS, hcU⟩
@@ -292,7 +292,7 @@ def radialPath (i : OmegaOne) (t : Set.Ioc (0 : ℝ) 1) :
     by_cases hs : (s : ℝ) = 0
     · rw [ContinuousAt, tendsto_nhds]
       intro U hU hmem
-      have hcenter : Hedgehog.center ∈ U := by simpa [hs] using hmem
+      have hcenter : Hedgehog.center ∈ U := by simpa only [hs, ↓reduceDIte] using hmem
       obtain ⟨-, hε⟩ := hU.2 hcenter
       obtain ⟨ε, hεpos, hUε⟩ := hε i
       have hδ : 0 < ε / t.val := div_pos hεpos t.property.1
@@ -317,7 +317,7 @@ def radialPath (i : OmegaOne) (t : Set.Ioc (0 : ℝ) 1) :
         have heq : (fun r : I ↦ (f r : ℝ)) =ᶠ[𝓝 s] (fun r : I ↦ (r : ℝ) * t.val) := by
           filter_upwards [hopen.mem_nhds hspos] with r hr
           have hr' : r ≠ 0 := fun h ↦ ne_of_gt hr (by simp [h])
-          simp [f, hr']
+          simp only [Icc.coe_eq_zero, hr', ↓reduceDIte, f]
         have hval : ContinuousAt (fun r : I ↦ (f r : ℝ)) s :=
           ((continuous_subtypeVal.mul continuous_const).continuousAt).congr heq.symm
         exact Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hval
@@ -328,9 +328,9 @@ def radialPath (i : OmegaOne) (t : Set.Ioc (0 : ℝ) 1) :
       refine hcont_comp.congr ?_
       filter_upwards [hopen.mem_nhds hspos] with r hr
       have hr' : r ≠ 0 := fun h ↦ ne_of_gt hr (by simp [h])
-      simp [f, hr']
-  source' := by simp
-  target' := by simp
+      simp only [Icc.coe_eq_zero, Function.comp_apply, hr', ↓reduceDIte, f]
+  source' := by simp only [Icc.coe_zero, ↓reduceDIte]
+  target' := by simp only [Icc.coe_one, one_ne_zero, ↓reduceDIte, one_mul, Subtype.coe_eta]
 
 theorem radialPath_injective (i : OmegaOne) (t : Set.Ioc (0 : ℝ) 1) :
     Function.Injective (radialPath i t) := by
@@ -348,7 +348,7 @@ theorem radialPath_injective (i : OmegaOne) (t : Set.Ioc (0 : ℝ) 1) :
 theorem radialPath_mem_starNhd {C : Set OmegaOne} {ε : OmegaOne → ℝ} {i : OmegaOne}
     {t : Set.Ioc (0 : ℝ) 1} (ht : Hedgehog.spine i t ∈ starNhd C ε) (s : I) :
     radialPath i t s ∈ starNhd C ε := by
-  dsimp [radialPath]
+  dsimp only [radialPath, Icc.coe_eq_zero, Path.coe_mk', ContinuousMap.coe_mk]
   split_ifs with hs
   · exact Or.inl rfl
   · rcases ht with h | ⟨j, t', heq, hi | hlt⟩
@@ -391,7 +391,7 @@ theorem injectivelyPathConnectedSpace_starNhd (C : Set OmegaOne) (ε : OmegaOne 
       refine ⟨p, fun a b h ↦ ?_⟩
       have hsym : unitInterval.symm a = unitInterval.symm b :=
         radialPath_injective i t (congrArg Subtype.val h)
-      simpa using congrArg unitInterval.symm hsym
+      simpa only [symm_symm] using congrArg unitInterval.symm hsym
     | spine j s =>
       by_cases hij : i = j
       · subst hij
@@ -403,7 +403,7 @@ theorem injectivelyPathConnectedSpace_starNhd (C : Set OmegaOne) (ε : OmegaOne 
                mul_nonneg (sub_nonneg.mpr r.property.2) (le_of_lt t.property.1)
              have h2 : 0 ≤ (r : ℝ) * s.val := mul_nonneg r.property.1 (le_of_lt s.property.1)
              by_cases hr0 : (r : ℝ) = 0
-             · simp [hr0, t.property.1]
+             · simp only [hr0, sub_zero, one_mul, zero_mul, add_zero, t.property.1]
              · linarith [mul_pos (lt_of_le_of_ne r.property.1 (Ne.symm hr0)) s.property.1],
            by nlinarith [r.property.1, r.property.2, t.property.2, s.property.2]⟩
         have hf_cont : Continuous f := by
@@ -425,7 +425,7 @@ theorem injectivelyPathConnectedSpace_starNhd (C : Set OmegaOne) (ε : OmegaOne 
               refine Or.inr ⟨i, f r, rfl, Or.inr ?_⟩
               change (1 - (r : ℝ)) * t.val + (r : ℝ) * s.val < ε i
               by_cases hr0 : (r : ℝ) = 0
-              · simp [hr0, hlt1]
+              · simp only [hr0, sub_zero, one_mul, zero_mul, add_zero, hlt1]
               · have hrpos : 0 < (r : ℝ) := lt_of_le_of_ne r.property.1 (Ne.symm hr0)
                 nlinarith [r.property.2, hlt1, hlt2]
         let p : Path (⟨Hedgehog.spine i t, hx⟩ : starNhd C ε) ⟨Hedgehog.spine i s, hy⟩ :=
@@ -504,8 +504,10 @@ theorem isCompact_preimage_compl {X : Type*} [TopologicalSpace X] {U : Set (OneP
   have heq : (((↑) : X → OnePoint X) '' (((↑) : X → OnePoint X) ⁻¹' Uᶜ))ᶜ = U := by
     ext z
     cases z with
-    | infty => simp [hinf]
-    | coe x => simp
+    | infty => simp only [preimage_compl, mem_compl_iff, mem_image, mem_preimage,
+        OnePoint.coe_ne_infty, and_false, exists_false, not_false_eq_true, hinf]
+    | coe x => simp only [preimage_compl, mem_compl_iff, mem_image, mem_preimage,
+        OnePoint.some_eq_iff, exists_eq_right, not_not]
   exact (OnePoint.isOpen_compl_image_coe.mp (heq.symm ▸ hU)).2
 
 /-- `Space` is `k₂`-Hausdorff since `ℝ^ℕ × Hedgehog` is Hausdorff. -/
@@ -530,7 +532,7 @@ theorem not_t2Space : ¬ T2Space Space := by
     intro r _
     refine ⟨Function.update 0 m r, hUK (hsub fun k hk ↦ ?_), by simp⟩
     have hkm : k ≠ m := fun h ↦ hmF (h ▸ hk)
-    simpa [Function.update_of_ne hkm] using (hu k hk).2
+    simpa only [Function.update_of_ne hkm, Pi.zero_apply] using (hu k hk).2
   have hcomp_univ : IsCompact (Set.univ : Set ℝ) :=
     ((hKcomp.image continuous_fst).image (continuous_apply m)).of_isClosed_subset isClosed_univ
       huniv_sub
@@ -604,7 +606,7 @@ def rayToInfty (p : ℕ → ℝ) (h : Hedgehog) (m : ℕ) :
     by_cases hs : (s : ℝ) = 1
     · rw [ContinuousAt, tendsto_nhds]
       intro U hU hmem
-      have hinf : OnePoint.infty ∈ U := by simpa [hs] using hmem
+      have hinf : OnePoint.infty ∈ U := by simpa only [hs, ↓reduceDIte] using hmem
       have hK : IsCompact (((↑) : (ℕ → ℝ) × Hedgehog → Space) ⁻¹' Uᶜ) :=
         isCompact_preimage_compl hU hinf
       have hKm : IsCompact ((fun x : (ℕ → ℝ) × Hedgehog ↦ x.1 m) ''
@@ -631,9 +633,9 @@ def rayToInfty (p : ℕ → ℝ) (h : Hedgehog) (m : ℕ) :
             (fun x : (ℕ → ℝ) × Hedgehog ↦ x.1 m) ''
               (((↑) : (ℕ → ℝ) × Hedgehog → Space) ⁻¹' Uᶜ) := by
           refine ⟨(Function.update p m (p m + (r : ℝ) / (1 - (r : ℝ))), h), hnotU, ?_⟩
-          simp
+          simp only [Function.update_self]
         have hleB : |p m + (r : ℝ) / (1 - (r : ℝ))| ≤ B := by
-          simpa [Real.dist_eq] using hB hmem_m
+          simpa only [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs] using hB hmem_m
         have h1 : p m + (r : ℝ) / (1 - (r : ℝ)) ≤ |B| :=
           (le_abs_self _).trans (hleB.trans (le_abs_self _))
         have h2 : |B| + |p m| + 1 ≤ M := le_max_left _ _
@@ -650,13 +652,13 @@ def rayToInfty (p : ℕ → ℝ) (h : Hedgehog) (m : ℕ) :
         · subst hkm
           have hfun : (fun r : I ↦ Function.update p k (p k + (r : ℝ) / (1 - (r : ℝ))) k) =
               fun r : I ↦ p k + (r : ℝ) / (1 - (r : ℝ)) := by
-            ext r; simp
+            ext r; simp only [Function.update_self]
           rw [hfun]
           exact continuousAt_const.add (continuous_subtypeVal.continuousAt.div
             (continuousAt_const.sub continuous_subtypeVal.continuousAt) (by linarith))
         · have hfun : (fun r : I ↦ Function.update p m (p m + (r : ℝ) / (1 - (r : ℝ))) k) =
               fun _ ↦ p k := by
-            ext r; simp [hkm]
+            ext r; simp only [ne_eq, hkm, not_false_eq_true, Function.update_of_ne]
           rw [hfun]
           exact continuousAt_const
       have hcont_comp : ContinuousAt (fun r : I ↦ (g r : Space)) s :=
@@ -665,14 +667,15 @@ def rayToInfty (p : ℕ → ℝ) (h : Hedgehog) (m : ℕ) :
         isOpen_lt continuous_subtypeVal continuous_const
       refine hcont_comp.congr ?_
       filter_upwards [hopen.mem_nhds h1s] with r hr
-      simp [g, ne_of_lt hr]
-  source' := by simp
-  target' := by simp
+      simp only [ne_of_lt hr, ↓reduceDIte, g]
+  source' := by simp only [Icc.coe_zero, zero_ne_one, ↓reduceDIte, sub_zero, div_one, add_zero,
+      Function.update_eq_self]
+  target' := by simp only [Icc.coe_one, ↓reduceDIte]
 
 theorem rayToInfty_injective (p : ℕ → ℝ) (h : Hedgehog) (m : ℕ) :
     Function.Injective (rayToInfty p h m) := by
   intro a b hab
-  dsimp [rayToInfty] at hab
+  dsimp only [rayToInfty, Icc.coe_eq_one, dite_eq_ite, Path.coe_mk', ContinuousMap.coe_mk] at hab
   split_ifs at hab with ha hb hb
   · exact Subtype.ext (ha.trans hb.symm)
   · exact (OnePoint.infty_ne_coe _ hab).elim
@@ -704,13 +707,13 @@ theorem exists_ray_subset_open {U : Set Space} (hU : IsOpen U) (hinf : OnePoint.
     have : m ≤ (F ∪ avoid).sup id := Finset.le_sup (f := id) (Finset.mem_union_right F hA)
     omega
   refine ⟨m, hmA, fun s ↦ ?_⟩
-  dsimp [rayToInfty]
+  dsimp only [rayToInfty, Icc.coe_eq_one, dite_eq_ite, Path.coe_mk', ContinuousMap.coe_mk]
   split_ifs with hs
   · exact hinf
   · apply hsub
     intro k hk
     have hkm : k ≠ m := fun h' ↦ hmF (h' ▸ hk)
-    simpa [Function.update_of_ne hkm] using (hu k hk).2
+    simpa only [Function.update_of_ne hkm] using (hu k hk).2
 
 /-- Every open neighbourhood of `∞` in `Space` is injectively path connected. -/
 theorem injectivelyPathConnectedSpace_open_infty {U : Set Space} (hU : IsOpen U)
@@ -733,7 +736,7 @@ theorem injectivelyPathConnectedSpace_open_infty {U : Set Space} (hU : IsOpen U)
           target' := Subtype.ext r.target }
       refine ⟨p, fun a b h ↦ ?_⟩
       have hsym := rayToInfty_injective q.1 q.2 m (congrArg Subtype.val h)
-      simpa using congrArg unitInterval.symm hsym
+      simpa only [symm_symm] using congrArg unitInterval.symm hsym
   | some x =>
     cases v with
     | none =>
@@ -760,7 +763,8 @@ theorem injectivelyPathConnectedSpace_open_infty {U : Set Space} (hU : IsOpen U)
           have hm₁' : k₀ ≠ m₁ := fun h ↦ hm₁ (Finset.mem_singleton.mpr h.symm)
           have hm₂' : k₀ ≠ m₂ := fun h ↦ hm₂ (Finset.mem_singleton.mpr h.symm)
           refine ⟨m₁, m₂, hsub₁, hsub₂, fun a b ha hb heq ↦ ?_⟩
-          dsimp [rayToInfty] at heq
+          dsimp only [rayToInfty, Icc.coe_eq_one, dite_eq_ite, Path.coe_mk',
+              ContinuousMap.coe_mk] at heq
           rw [ite_eq_right_iff.mpr fun h ↦ (ha h).elim,
               ite_eq_right_iff.mpr fun h ↦ (hb h).elim] at heq
           have hpair := OnePoint.coe_injective (X := (ℕ → ℝ) × Hedgehog) heq
@@ -770,7 +774,8 @@ theorem injectivelyPathConnectedSpace_open_infty {U : Set Space} (hU : IsOpen U)
         · obtain ⟨m₁, -, hsub₁⟩ := exists_ray_subset_open hU hinf hu ∅
           obtain ⟨m₂, -, hsub₂⟩ := exists_ray_subset_open hU hinf hv ∅
           refine ⟨m₁, m₂, hsub₁, hsub₂, fun a b ha hb heq ↦ ?_⟩
-          dsimp [rayToInfty] at heq
+          dsimp only [rayToInfty, Icc.coe_eq_one, dite_eq_ite, Path.coe_mk',
+              ContinuousMap.coe_mk] at heq
           rw [ite_eq_right_iff.mpr fun h ↦ (ha h).elim,
               ite_eq_right_iff.mpr fun h ↦ (hb h).elim] at heq
           have hpair := OnePoint.coe_injective heq
@@ -798,7 +803,8 @@ theorem injectivelyPathConnectedSpace_open_infty {U : Set Space} (hU : IsOpen U)
         by_cases ha1 : 2 * (a : ℝ) = 1
         · change rayToInfty x.1 x.2 m₁ ⟨2 * (a : ℝ), _⟩ =
             rayToInfty y.1 y.2 m₂ (unitInterval.symm ⟨2 * (b : ℝ) - 1, _⟩) at hval
-          dsimp [rayToInfty] at hval
+          dsimp only [rayToInfty, Icc.coe_eq_one, dite_eq_ite, Path.coe_mk', ContinuousMap.coe_mk,
+              coe_symm_eq, sub_eq_self] at hval
           simp only [ha1, hb0, ↓reduceIte] at hval
           exact (OnePoint.infty_ne_coe _ hval).elim
         · exact (hdisj _ _ ha1 hb0 hval).elim
@@ -806,7 +812,8 @@ theorem injectivelyPathConnectedSpace_open_infty {U : Set Space} (hU : IsOpen U)
         by_cases hb1 : 2 * (b : ℝ) = 1
         · change rayToInfty y.1 y.2 m₂ (unitInterval.symm ⟨2 * (a : ℝ) - 1, _⟩) =
             rayToInfty x.1 x.2 m₁ ⟨2 * (b : ℝ), _⟩ at hval
-          dsimp [rayToInfty] at hval
+          dsimp only [rayToInfty, Icc.coe_eq_one, dite_eq_ite, Path.coe_mk', ContinuousMap.coe_mk,
+              coe_symm_eq, sub_eq_self] at hval
           simp only [hb1, ha0, ↓reduceIte] at hval
           exact (OnePoint.coe_ne_infty _ hval).elim
         · exact (hdisj _ _ hb1 ha0 hval.symm).elim
@@ -844,7 +851,8 @@ theorem injectivelyPathConnectedSpace_prod_convex {B : Set (ℕ → ℝ)} (hB : 
     refine ⟨p, fun a b hab ↦ ?_⟩
     obtain ⟨k, hk⟩ := Function.ne_iff.mp hx
     have hval := congrFun (congrArg (fun z : B ×ˢ W ↦ z.val.1) hab) k
-    dsimp [p, f] at hval
+    dsimp only [Path.coe_mk', ContinuousMap.coe_mk, Pi.add_apply, Pi.smul_apply, smul_eq_mul, p,
+        f] at hval
     have hdiff : ((a : ℝ) - (b : ℝ)) * (x₂ k - x₁ k) = 0 := by linarith
     rcases mul_eq_zero.mp hdiff with h1 | h2
     · exact Subtype.ext (sub_eq_zero.mp h1)
@@ -901,7 +909,7 @@ theorem locallyInjectivelyPathConnectedSpace_hedgehog : LocallyInjectivelyPathCo
         ⟨(1 - (r : ℝ)) * a.val + (r : ℝ) * b.val,
          by
            by_cases hr0 : (r : ℝ) = 0
-           · simp [hr0, a.property.1]
+           · simp only [hr0, sub_zero, one_mul, zero_mul, add_zero, a.property.1]
            · have h1 : 0 ≤ (1 - (r : ℝ)) * a.val :=
                mul_nonneg (sub_nonneg.mpr r.property.2) (le_of_lt a.property.1)
              linarith [mul_pos (lt_of_le_of_ne r.property.1 (Ne.symm hr0)) b.property.1],
@@ -928,7 +936,7 @@ theorem locallyInjectivelyPathConnectedSpace_hedgehog : LocallyInjectivelyPathCo
                 abs_of_nonneg r.property.1]
           _ < (1 - (r : ℝ)) * δ + (r : ℝ) * δ := by
               by_cases hr0 : (r : ℝ) = 0
-              · simp [hr0, ha']
+              · simp only [hr0, sub_zero, one_mul, zero_mul, add_zero, ha']
               · have hrpos : 0 < (r : ℝ) := lt_of_le_of_ne r.property.1 (Ne.symm hr0)
                 have h1 : (1 - (r : ℝ)) * |a.val - t.val| ≤ (1 - (r : ℝ)) * δ :=
                   mul_le_mul_of_nonneg_left (le_of_lt ha') (sub_nonneg.mpr r.property.2)
@@ -971,7 +979,8 @@ instance locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedS
       have heq : B = ⋂ k ∈ F.attach,
           (fun y : ℕ → ℝ ↦ y k.val) ⁻¹' Metric.ball (x.1 k.val) (δ k.val k.property) := by
         ext y
-        simp [B]
+        simp only [Metric.mem_ball, mem_ofPred_eq, Finset.mem_attach, iInter_true, mem_iInter,
+            mem_preimage, Subtype.forall, B]
       rw [heq]
       exact isOpen_biInter_finset fun k _ ↦ Metric.isOpen_ball.preimage (continuous_apply k.val)
     have hBconv : Convex ℝ B := by
@@ -1105,10 +1114,11 @@ theorem not_torsion : ¬TorsionHomeomorphismGroup B := by
   obtain ⟨n, hn, he⟩ := h.out (extend σ)
   have step (m : ℕ) : (extend σ : B → B)^[m] (pure (e 0)) = pure (e m) := by
     induction m with
-    | zero => simp
+    | zero => simp only [Function.iterate_zero, id_eq, CharP.cast_eq_zero]
     | succ m ih =>
       rw [Function.iterate_succ_apply', ih, apply_pure]
-      simp [σ]
+      simp only [Equiv.trans_apply, Equiv.symm_apply_apply, Equiv.coe_addRight, Nat.cast_add,
+          Nat.cast_one, σ]
   have h0 := step n
   rw [he, id_eq] at h0
   have := e.injective (Ultrafilter.pure_injective h0)

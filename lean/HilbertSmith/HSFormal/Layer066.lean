@@ -96,7 +96,8 @@ def kronOne {ι κ : Type} [Fintype ι] [Fintype κ] (A : Matrix κ ι ℚ) :
 omit [Fintype S] in
 lemma kronOne_mem {ι κ : Type} [Fintype ι] [Fintype κ] (A : Matrix κ ι ℚ) :
     kronOne S A ∈ homSubmodule (G := G) ⟨Fintype.card ι⟩ ⟨Fintype.card κ⟩ := fun g i s j t ↦ by
-  simp [kronOne, Matrix.one_apply]
+  simp only [kronOne, Matrix.kroneckerMap_apply, Matrix.submatrix_apply, Matrix.one_apply,
+      smul_left_cancel_iff, mul_ite, mul_one, mul_zero]
 
 /-- Based rational matrices act on `PermRep G S` as `A ⊗ 1_S`, compatibly with transposition:
 a `MatRealization` of `PermRep.inv G S` (for `S = G`, of `Free(ℚ[G])`). -/
@@ -195,7 +196,7 @@ private lemma cp_pairing (x y : ((cpE (G := G) (S := S)).X 2).Sp) :
 private def cpB : LinearMap.BilinForm ℚ ((cpE (G := G) (S := S)).X 2).Sp := Matrix.toBilin' 1
 
 private lemma cpB_apply (x y : ((cpE (G := G) (S := S)).X 2).Sp) : cpB x y = x ⬝ᵥ y := by
-  simp [cpB, Matrix.toBilin'_apply']
+  simp only [dualComplex_X, Int.reduceSub, cpB, Matrix.toBilin'_apply', Matrix.one_mulVec]
 
 private lemma cp_hf (x y : ((cpE (G := G) (S := S)).X 2).Sp) :
     (cpSymPoincare G S).middleForm 2 (by norm_num) (cpF x) (cpF y) = cpB x y := by
@@ -221,7 +222,7 @@ theorem cpSymPoincare_sign₄_one : (cpSymPoincare G S).sign₄ 1 = Fintype.card
       rw [cpG_cpF, cpG_cpF, cp_hf]) (fun σ v ↦ rfl)
   rw [SymPoincare.sign₄, SymPoincare.sign, h, ratEquivariantSignature_one cpB_inv.isSymm
     cpB_inv.nondegenerate cpB_inv.map_map, cpB, BasedComplex.ratSignature_toBilin'_one, cp_card]
-  simp
+  simp only [Int.cast_natCast]
 
 /-- For `S` nonempty the class of the cellular `ℂP²` in `Lconc_4(PermRep G S)` is nonzero. -/
 theorem cls_cpSymPoincare_ne_zero [Nonempty S] :
@@ -467,7 +468,7 @@ theorem matEd_smul_le (c : ℚ) : matEd Z (c • u) source target ≤ matEd Z u 
     exact right_ne_zero_of_mul h)
 
 theorem matEd_neg : matEd Z (-u) source target = matEd Z u source target := by
-  simp [matEd]
+  simp only [matEd, Matrix.neg_apply, ne_eq, neg_eq_zero]
 
 theorem matEd_sum_le {ι : Type*} (s : Finset ι) (w : ι → Matrix B A ℚ) :
     matEd Z (∑ j ∈ s, w j) source target ≤ ⨆ j ∈ s, matEd Z (w j) source target := by
@@ -486,7 +487,8 @@ theorem matEd_sheet [IsIsometricSMul H X] {Γ : Type*} [Group Γ] (hZ : ∀ h : 
   · obtain ⟨-, hu⟩ := sheet_apply_ne_zero hpq
     simpa [sheetLabel, infEDist_smul_of_invariant hZ] using infEDist_le_matEd (Z := Z)
       (source := source) (target := target) hu
-  · have h : sheet g u (b, 1) (a, g) ≠ 0 := by simpa using hba
+  · have h : sheet g u (b, 1) (a, g) ≠ 0 := by simpa only [sheet_apply, one_mul, ↓reduceIte,
+      ne_eq] using hba
     simpa [sheetLabel, infEDist_smul_of_invariant hZ] using
       infEDist_le_matEd (Z := Z) (source := sheetLabel ρ source) (target := sheetLabel ρ target) h
 
@@ -652,18 +654,21 @@ theorem comp_seqScalar_val (c : ℕ → ℚ) (f : M ⟶ N) (i : ℕ) :
   rw [comp_val, seqScalar_val, Matrix.smul_mul, ← comp_val, Category.comp_id]
 
 theorem seqScalar_comm (c : ℕ → ℚ) (f : M ⟶ N) : seqScalar c M ≫ f = f ≫ seqScalar c N :=
-  hom_ext fun i ↦ by simp
+  hom_ext fun i ↦ by simp only [comp_val, seqScalar_val, id_val, Matrix.mul_smul, Matrix.mul_one,
+      smul_mul, Matrix.one_mul]
 
 theorem seqScalar_comp (c c' : ℕ → ℚ) (M : AsymptoticObject π X) :
     seqScalar c M ≫ seqScalar c' M = seqScalar (c * c') M :=
-  hom_ext fun i ↦ by simp [smul_smul]
+  hom_ext fun i ↦ by simp only [comp_val, seqScalar_val, id_val, Matrix.mul_smul, Matrix.mul_one,
+      smul_smul, Pi.mul_apply]
 
 theorem seqScalar_one (M : AsymptoticObject π X) : seqScalar 1 M = 𝟙 M :=
-  hom_ext fun i ↦ by simp
+  hom_ext fun i ↦ by simp only [seqScalar_val, Pi.one_apply, id_val, one_smul]
 
 theorem transpose_seqScalar (c : ℕ → ℚ) (M : AsymptoticObject π X) :
     AsymptoticObject.transpose (seqScalar c M) = seqScalar c M :=
-  hom_ext fun i ↦ by simp
+  hom_ext fun i ↦ by simp only [transpose_val, seqScalar_val, id_val, Matrix.transpose_smul,
+      transpose_one]
 
 theorem forgetHom_seqScalar (c : ℕ → ℚ) (M : AsymptoticObject π X) :
     forgetHom (seqScalar c M) = seqScalar c (forgetObj M) :=
@@ -714,14 +719,14 @@ theorem id_val_scalar_apply (M : AsymptoticObject (scalarHom H) X) (i : ℕ)
   rcases c with ⟨c, ⟨⟩⟩
   rcases b with ⟨b, ⟨⟩⟩
   by_cases h : c = b
-  · subst h; simp
-  · simp [h]
+  · subst h; simp only [one_apply_eq]
+  · simp only [ne_eq, Prod.mk.injEq, h, and_true, not_false_eq_true, one_apply_ne]
 
 omit [PseudoEMetricSpace X] in
 theorem sum_forgetCoord (M : AsymptoticObject π X) (i : ℕ) {β : Type*} [AddCommMonoid β]
     (F : Fin ((forgetObj M).rank i) × Unit → β) :
     ∑ x, F x = ∑ p, F ((forgetCoord M i).symm p) :=
-  Fintype.sum_equiv (forgetCoord M i) _ _ fun x ↦ by simp
+  Fintype.sum_equiv (forgetCoord M i) _ _ fun x ↦ by simp only [Equiv.symm_apply_apply]
 
 variable (π) in
 open scoped Classical in
@@ -737,7 +742,8 @@ theorem mul_sheetInclMat (M : AsymptoticObject (scalarHom H) X) (i : ℕ) {β : 
     (B * sheetInclMat π M i) y a = B y ((forgetCoord (freeSheetObj π M) i).symm (a.1, 1)) := by
   classical
   rw [Matrix.mul_apply, sum_forgetCoord]
-  simp [sheetInclMat]
+  simp only [sheetInclMat, of_apply, Equiv.apply_symm_apply, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
 
 omit [PseudoEMetricSpace X] in
 theorem sheetInclMat_transpose_mul (M : AsymptoticObject (scalarHom H) X) (i : ℕ) {β : Type*}
@@ -746,7 +752,8 @@ theorem sheetInclMat_transpose_mul (M : AsymptoticObject (scalarHom H) X) (i : �
     ((sheetInclMat π M i)ᵀ * B) a y = B ((forgetCoord (freeSheetObj π M) i).symm (a.1, 1)) y := by
   classical
   rw [Matrix.mul_apply, sum_forgetCoord]
-  simp [sheetInclMat]
+  simp only [sheetInclMat, transpose_apply, of_apply, Equiv.apply_symm_apply, ite_mul, one_mul,
+      zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
 
 variable (π) in
 /-- The inclusion of the sheet `1`, `M → Res Ind M`: the unit of `Ind ⊣ Res`. -/
@@ -755,7 +762,7 @@ def sheetIncl (M : AsymptoticObject (scalarHom H) X) : M ⟶ forgetObj (freeShee
     le_antisymm (prop_le_iff.mpr fun x a hxa ↦ by
       have hx : forgetCoord (freeSheetObj π M) i x = (a.1, 1) := by
         by_contra h
-        simp [sheetInclMat, h] at hxa
+        simp only [sheetInclMat, of_apply, h, ↓reduceIte, ne_eq, not_true_eq_false] at hxa
       rw [fullLabel_forgetObj, hx]
       simp [fullLabel, freeSheetObj]) bot_le⟩⟩
 
@@ -807,8 +814,11 @@ theorem sheetIncl_naturality {M N : AsymptoticObject (scalarHom H) X} (f : M ⟶
     simp only [sheetInclMat, Matrix.of_apply, hy, sheet_apply, Pi.one_apply, mul_one,
       scalarMatrix, Prod.mk.injEq]
     by_cases hs : s = 1
-    · subst hs; simp
-    · simp [hs, Ne.symm hs]
+    · subst hs; simp only [↓reduceIte, Finset.univ_unique, PUnit.default_eq_unit, and_true,
+        ite_mul, one_mul, zero_mul, Finset.sum_ite_irrel, Finset.sum_singleton,
+        Finset.sum_const_zero, Finset.sum_ite_eq, Finset.mem_univ]
+    · simp only [Ne.symm hs, ↓reduceIte, Finset.univ_unique, PUnit.default_eq_unit, hs, and_false,
+        zero_mul, Finset.sum_const_zero]
 
 /-- Naturality of the projection onto the sheet `1`. -/
 theorem sheetProj_naturality {M N : AsymptoticObject (scalarHom H) X} (f : M ⟶ N) :
@@ -830,7 +840,7 @@ theorem sheetIncl_graphSum_sheetProj {M N : AsymptoticObject (scalarHom H) X}
   rw [comp_val, comp_val, sheetProj_val, sheetIncl_val, mul_sheetInclMat,
     sheetInclMat_transpose_mul, forgetHom_val, Matrix.submatrix_apply, Equiv.apply_symm_apply,
     Equiv.apply_symm_apply, graphSum_id_apply]
-  simp
+  simp only [inv_one, mul_one, of_apply]
 
 end SheetOne
 
@@ -859,12 +869,12 @@ theorem blockMat_apply (b : ∀ i, G i → G i → Matrix (Fin (N.rank i)) (Fin 
 omit [PseudoEMetricSpace X] in
 theorem blockMat_add (b b' : ∀ i, G i → G i → Matrix (Fin (N.rank i)) (Fin (M.rank i)) ℚ)
     (i : ℕ) : blockMat b i + blockMat b' i = blockMat (fun i s' s ↦ b i s' s + b' i s' s) i := by
-  ext; simp
+  ext; simp only [Matrix.add_apply, blockMat_apply]
 
 omit [PseudoEMetricSpace X] in
 theorem blockMat_sub (b b' : ∀ i, G i → G i → Matrix (Fin (N.rank i)) (Fin (M.rank i)) ℚ)
     (i : ℕ) : blockMat b i - blockMat b' i = blockMat (fun i s' s ↦ b i s' s - b' i s' s) i := by
-  ext; simp
+  ext; simp only [Matrix.sub_apply, blockMat_apply]
 
 /-- `Res` of a shifted sum of type `id` is the block matrix `(s', s) ↦ a_{s'⁻¹ s}` (5.3). -/
 theorem forgetHom_graphSum [IsIsometricSMul H X] (a : GraphFamily G M N)
@@ -922,10 +932,10 @@ theorem blockMat_mul_freeSheet
   simp only [blockMat_apply, Equiv.apply_symm_apply, forgetHom_val, Matrix.submatrix_apply,
     sheetHom_val, Pi.one_apply, sheet_apply, mul_one, mul_ite, mul_zero]
   rw [Finset.sum_eq_single (forgetCoord (freeSheetObj π M₀) i y).2]
-  · simp [Matrix.mul_apply]
+  · simp only [↓reduceIte, Matrix.mul_apply]
   · intro t _ ht
     exact Finset.sum_eq_zero fun k _ ↦ ite_eq_right (Ne.symm ht)
-  · simp
+  · simp only [Finset.mem_univ, not_true_eq_false, ↓reduceIte, IsEmpty.forall_iff]
 
 theorem freeSheet_mul_blockMat
     (b : ∀ i, G i → G i →
@@ -941,10 +951,10 @@ theorem freeSheet_mul_blockMat
   simp only [blockMat_apply, Equiv.apply_symm_apply, forgetHom_val, Matrix.submatrix_apply,
     sheetHom_val, Pi.one_apply, sheet_apply, mul_one, ite_mul, zero_mul]
   rw [Finset.sum_eq_single (forgetCoord (freeSheetObj π P₀) i x).2]
-  · simp [Matrix.mul_apply]
+  · simp only [↓reduceIte, Matrix.mul_apply]
   · intro t _ ht
     exact Finset.sum_eq_zero fun k _ ↦ ite_eq_right ht
-  · simp
+  · simp only [Finset.mem_univ, not_true_eq_false, ↓reduceIte, IsEmpty.forall_iff]
 
 /-- The composite `Res(b) ε c η Res(a)` through the sheet `1`: block `(s', s)` is
 `c b_{s'⁻¹} a_s` (manuscript (5.6), `vu`). -/
@@ -1052,7 +1062,8 @@ variable {π hZ}
 theorem sheetInclC_comp_sheetProjC (C : ChainComplex (exteriorInvCat (scalarHom H) Z) ℤ) :
     sheetInclC π hZ C ≫ sheetProjC π hZ C = 𝟙 C := by
   ext r
-  simp
+  simp only [HomologicalComplex.comp_f, Functor.mapHomologicalComplex_obj_X, sheetInclC_f,
+      sheetProjC_f, sheetInclE_comp_sheetProjE, HomologicalComplex.id_f]
 
 /-- The form of `Res Ind C` restricted to the sheet `1`: `ε^* Φ = φ η`. -/
 theorem dualHom_sheetProjC_comp {C : ChainComplex (exteriorInvCat (scalarHom H) Z) ℤ} {N : ℤ}

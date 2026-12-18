@@ -186,7 +186,7 @@ theorem IsRFactorizableParatop.of_isQuotientMap (hG : IsRFactorizableParatop G) 
     rintro k _ ⟨n, hn, rfl⟩
     obtain ⟨x, rfl⟩ := hπs k
     rw [← map_mul, ← hfg, ← hfg]
-    simp [(MonoidHom.mem_ker).1 hn]
+    simp only [Function.comp_apply, map_mul, (MonoidHom.mem_ker).1 hn, mul_one]
   -- The induced continuous function on `K ⧸ S`.
   let g' : K ⧸ S → ℝ := Quotient.lift g fun a b hab => by
     have : a⁻¹ * b ∈ S := QuotientGroup.leftRel_apply.1 hab
@@ -293,7 +293,8 @@ open Cardinal ArhangelskiiTkachenkoGroups2
 private def profiles : Branch ≃ (List ℕ → ℝ) := by
   apply Classical.choice
   apply Cardinal.eq.mp
-  simp [Branch, Cardinal.mk_real]
+  simp only [Branch, mk_pi, mk_eq_aleph0, prod_const, lift_eq_id, id_eq, aleph0_power_aleph0,
+      mk_real, continuum_power_aleph0]
 
 private def closeAlong (r : Branch) : Prop :=
   Tendsto (fun n ↦ profiles r (initialSegment r n)) atTop (𝓝 0)
@@ -310,7 +311,8 @@ private theorem separates {M : Type} [MetricSpace M] (f : Total twist → M)
   have hr : profiles r = d := profiles.apply_symm_apply _
   have lim (side : Bool) : Tendsto (fun n ↦ f ⟨.node side (initialSegment r n), 1⟩) atTop
       (𝓝 (f ⟨.endPt r, if side then twist r else 1⟩)) := by
-    simpa [Function.comp_def] using hc.continuousAt.tendsto.comp (node_tendsto twist r side 1)
+    simpa only [comp_def, mul_ite, one_mul,
+        mul_one] using hc.continuousAt.tendsto.comp (node_tendsto twist r side 1)
   have hh := (lim false).dist (lim true)
   simp only [Bool.false_eq_true, ite_false, ite_true] at hh
   change Tendsto (fun n ↦ d (initialSegment r n)) atTop
@@ -322,10 +324,11 @@ private theorem separates {M : Type} [MetricSpace M] (f : Total twist → M)
       have hd := tendsto_nhds_unique hh h
       exact (congrArg Total.sheet (hi (dist_eq_zero.mp hd))).symm
     · intro h
-      simpa [h] using hh
+      simpa only [h, dist_self] using hh
   by_cases h : closeAlong r
   · have bad := congrArg (fun s : Sheet ↦ s false) (he.mp h)
-    simp [twist, h] at bad
+    simp only [twist, h, ↓reduceIte, Equiv.swap_apply_left, Equiv.Perm.coe_one, id_eq,
+        Bool.true_eq_false] at bad
   · exact h (he.mpr (by simp [twist, h]))
 
 private theorem not_submetrizable : ¬ SubmetrizableSpace (Total twist) := by
@@ -357,9 +360,9 @@ theorem disproved : ¬ CompactMetricGroupActionSubmetrizableOrbitSpace := by
     (submetrizable_of_injection hbase baseCode_injective))
   · refine ⟨continuous_prod_of_discrete_left.mpr continuous_translate, ?_, ?_⟩
     · rintro ⟨x, s⟩
-      simp [translate]
+      simp only [translate, one_mul]
     · rintro g h ⟨x, s⟩
-      simp [translate, mul_assoc]
+      simp only [translate, mul_assoc]
   · rintro ⟨x, g⟩ ⟨y, h⟩
     constructor
     · rintro (rfl : x = y)
@@ -899,7 +902,7 @@ private theorem continuous_curve (t : TopologicalSpace (L ≃ᵢ L)) [IsTopologi
     exact (continuous_id.sub continuous_const).tendsto b
   have h := (hc g).continuousAt.tendsto.comp (ha.tendsto.comp hshift)
   have he (y : ℝ) : g⁻¹ * curve (y - d) * g = curve y := by
-    simpa using (hg (y - d)).symm
+    simpa only [sub_add_cancel] using (hg (y - d)).symm
   rw [← hab] at h
   simpa only [ContinuousAt, Function.comp_def, he] using h
 
@@ -1536,11 +1539,13 @@ private theorem eval (φ : G X →* Multiplicative ℝ) (g : FreeTopGroup X) :
     apply FreeTopGroup.hom_ext
     intro x
     change φ (gen x) = L.toMultiplicative (abel (FreeTopGroup.ι x))
-    simp [abel, L, f]
+    simp only [abel, FreeTopGroup.lift_ι, AddMonoidHom.toMultiplicative_apply_apply, toAdd_ofAdd,
+        Finsupp.liftAddHom_apply, zmultiplesHom_apply, zero_smul, Finsupp.sum_single_index,
+        one_smul, ofAdd_toAdd, L, f]
   change ((φ.comp SeparationQuotient.mkMonoidHom) g).toAdd = _
   rw [he]
   change L (abel g).toAdd = _
-  simp [L, Finsupp.liftAddHom_apply, Finsupp.sum, dot, f]
+  simp only [Finsupp.liftAddHom_apply, Finsupp.sum, zmultiplesHom_apply, zsmul_eq_mul, dot, L, f]
 
 private def act (a : X → Y →₀ ℤ) (f : Y → ℝ) (x : X) := dot (a x) f
 
@@ -1575,7 +1580,8 @@ private theorem rows [T35Space X] [T35Space Y] (h : AreMEquivalent X Y) :
     rw [← funext hF]
     exact funext (rep_apply e.toMonoidHom F)
   rw [eq, rep_apply]
-  simpa using hF y
+  simpa only [MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, MonoidHom.coe_comp, comp_apply,
+      MulEquiv.apply_symm_apply] using hF y
 
 /-! ### Uniform bounds
 
@@ -1598,7 +1604,8 @@ private theorem uniform {a : X → Y →₀ ℤ} (ha : Good a) (hX : BoundedReal
   let L : X → (Y →ᵇ ℝ) →L[ℝ] ℝ := fun x ↦
     ∑ y ∈ (a x).support, ((a x y : ℝ) * h y) • BoundedContinuousFunction.evalCLM ℝ y
   have he (x) (f : Y →ᵇ ℝ) : L x f = act a (fun y ↦ h y * f y) x := by
-    simp [L, act, dot, mul_assoc]
+    simp only [sum_apply, smul_apply, BoundedContinuousFunction.evalCLM_apply, smul_eq_mul,
+        mul_assoc, act, dot, L]
   obtain ⟨C, hC⟩ := banach_steinhaus (g := L) (by
     intro f
     simp_rw [he]
@@ -1636,9 +1643,10 @@ private theorem interpolate [T35Space Y] (s : Finset Y) (g : Y → ℝ)
     · intro z hz'
       change v z = g z
       rcases Finset.mem_insert.mp hz' with rfl | h
-      · simp [v, hz]
+      · simp only [ContinuousMap.coe_mk, hz, Icc.coe_zero, zero_mul, sub_zero, one_mul, zero_add, v]
       · have ht' : t z = 1 := hone h
-        simp [v, ht', he z h]
+        simp only [ContinuousMap.coe_mk, ht', Icc.coe_one, he z h, one_mul, sub_self, zero_mul,
+            add_zero, v]
 
 private theorem weighted [T35Space Y] {a : X → Y →₀ ℤ} (ha : Good a)
     (hX : BoundedReals X) (h : Y → ℝ) (hh : Continuous h) :
@@ -1655,8 +1663,8 @@ private theorem weighted [T35Space Y] {a : X → Y →₀ ℤ} (ha : Good a)
   rw [he y hy, ← mul_assoc]
   unfold g
   split
-  · next h => simp [abs_of_neg h]
-  · next h => simp [abs_of_nonneg (not_lt.mp h)]
+  · next h => simp only [abs_of_neg h, mul_neg, mul_one, Std.le_refl]
+  · next h => simp only [abs_of_nonneg (not_lt.mp h), mul_one, Std.le_refl]
 
 omit [TopologicalSpace Y] in
 private theorem positive_atom {a : Y →₀ ℤ} {y} (hy : y ∈ a.support) :
@@ -1688,9 +1696,9 @@ private theorem bounded_target [T35Space Y] {a : X → Y →₀ ℤ} {b : Y → 
       apply Finset.sum_eq_zero
       intro z hz'
       have hz1 : f z = 1 := hone (Finset.mem_biUnion.mpr ⟨x, hx, hz'⟩)
-      simp [g, hz1]
+      simp only [hz1, Icc.coe_one, sub_self, mul_zero, g]
     rw [he g (by unfold g; fun_prop)] at hzero
-    simp [g, hz] at hzero
+    simp only [hz, Icc.coe_zero, sub_zero, one_ne_zero, g] at hzero
   obtain ⟨x, _, hx⟩ := Finset.mem_biUnion.mp hy
   have hb : |(a x y : ℝ) * h y| ≤ C :=
     (Finset.single_le_sum (f := fun z ↦ |(a x z : ℝ) * h z|)
@@ -1840,10 +1848,10 @@ private theorem test {I : Type} [Finite I] (y : ℕ → Y) (z : I → ℕ → Y)
   refine ⟨fun t ↦ 1 - (g t : ℝ), by fun_prop, by simp [hz], ?_, ?_⟩
   · intro i hi
     have e : g (point (z i) p) = 1 := hone (.inl ⟨mem_range_self i, hi⟩)
-    simp [e]
+    simp only [e, Icc.coe_one, sub_self]
   · intro t ht
     have e : g (stoneCechUnit t) = 1 := hone (.inr (mem_image_of_mem _ ht))
-    simp [e]
+    simp only [e, Icc.coe_one, sub_self]
 
 private theorem limit_sum {I : Type} [Fintype I] {p : Ultrafilter ℕ}
     {v : ℕ → ℝ} {w : I → ℕ → ℝ} {l : I → ℝ} {c : I → ℝ}
@@ -1897,7 +1905,7 @@ private theorem equalizer [T35Space X] [CountablyCompactSpace X] [T35Space Y] [N
   rw [hfy] at hsum
   have hi : ∃ i, L i p f ≠ 0 := by
     by_contra! h
-    simp [h] at hsum
+    simp only [h, mul_zero, Finset.sum_const_zero, zero_ne_one] at hsum
   obtain ⟨i, hi⟩ := hi
   obtain ⟨q, hq, ⟨hpat, hcoef⟩, u, hu⟩ :=
     in_neighborhood (x i) hp (hs.and (nearby p hc))
@@ -1933,7 +1941,7 @@ public theorem countablyCompact_of_mEquivalent : MEquivalencePreservesCountableC
     by_contra! hn
     have e := he (fun _ ↦ 1) continuous_const (y 0)
     have hz : (b (y 0)).support = ∅ := Finset.eq_empty_of_forall_notMem fun x ↦ isEmptyElim x
-    simp [act, dot, hz] at e
+    simp only [act, dot, hz, mul_one, Finset.sum_empty, zero_ne_one] at e
   obtain ⟨u, hu⟩ := equalizer ha hb he y
   exact ⟨u, mem_univ _, hu⟩
 
@@ -2205,7 +2213,7 @@ def mk (t : ℝ) (ht : t ∉ N) : IsoSpace M N := ⟨toReal.symm t, by simpa usi
 
 /-- The real coordinate of `mk t ht` is `t`. -/
 @[simp] theorem val_mk (t : ℝ) (ht : t ∉ N) : val (mk (M := M) t ht) = t := by
-  simp [val, mk]
+  simp only [val, mk, Equiv.apply_symm_apply]
 
 /-- A point outside `M` is isolated. -/
 theorem isOpen_singleton_of_notMem {x : IsoSpace M N} (hx : val x ∉ M) : IsOpen ({x} : Set _) := by
@@ -2213,7 +2221,7 @@ theorem isOpen_singleton_of_notMem {x : IsoSpace M N} (hx : val x ∉ M) : IsOpe
     (continuous_subtypeVal (p := fun y : IsolatedOutside M => toReal y ∈ Nᶜ))
   convert h using 1
   ext y
-  simp [Subtype.ext_iff]
+  simp only [mem_singleton_iff, Subtype.ext_iff, mem_preimage]
 
 /-- The neighbourhoods of a point of `M` are its Euclidean neighbourhoods. -/
 theorem nhds_of_mem {x : IsoSpace M N} (hx : val x ∈ M) : 𝓝 x = comap val (𝓝 (val x)) := by
@@ -2240,7 +2248,7 @@ theorem continuous_cutCode (hdN : ∀ i, d i ∈ N) : Continuous (cutCode (M := 
     exact isOpen_lt continuous_const continuous_val
   · have : (fun x : IsoSpace M N => cutCode d x i) ⁻¹' {true} = {x | val x < d i} := by
       ext x
-      simp [cutCode]
+      simp only [cutCode, mem_preimage, mem_singleton_iff, decide_eq_true_eq, mem_ofPred_eq]
     rw [this]
     exact isOpen_lt continuous_val continuous_const
 
@@ -2259,10 +2267,10 @@ theorem cutCode_injective (hd : Dense (range d)) :
   rcases lt_or_gt_of_ne hv with h | h
   · obtain ⟨i, hi1, hi2⟩ := exists_cut_between hd h
     have := congrFun hxy i
-    simp [cutCode, hi1, not_lt.2 hi2.le] at this
+    simp only [cutCode, hi1, decide_true, not_lt.2 hi2.le, decide_false, Bool.true_eq_false] at this
   · obtain ⟨i, hi1, hi2⟩ := exists_cut_between hd h
     have := congrFun hxy i
-    simp [cutCode, hi1, not_lt.2 hi2.le] at this
+    simp only [cutCode, not_lt.2 hi2.le, decide_false, hi1, decide_true, Bool.false_eq_true] at this
 
 /-- Cells are tree-closed. -/
 theorem treeClosed_cell {X : Type*} (a : X → ℕ → Bool) (n : ℕ) (x : X) :
@@ -2852,13 +2860,15 @@ def bitsInt (d : ℕ → Bool) : ℕ → ℤ
 theorem pow_mul_sum_eq_bitsInt (d : ℕ → Bool) (m : ℕ) :
     (3 : ℝ) ^ m * ∑ i ∈ Finset.range m, Real.ofDigitsTerm (tern d) i = bitsInt d m := by
   induction m with
-  | zero => simp [bitsInt]
+  | zero => simp only [pow_zero, Finset.range_zero, Finset.sum_empty, mul_zero, bitsInt,
+      Int.cast_zero]
   | succ m ih =>
     rw [Finset.sum_range_succ, mul_add, pow_succ', mul_assoc, ih, bitsInt]
     unfold Real.ofDigitsTerm tern
     split_ifs
     · simp; field_simp; ring
-    · simp
+    · simp only [Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, CharP.cast_eq_zero,
+        Nat.cast_ofNat, zero_mul, mul_zero, add_zero, Int.cast_mul, Int.cast_ofNat]
 
 /-- The floor of `3^m` times a `0`/`1`-digit ternary real is `bitsInt d m`. -/
 theorem floor_ofDigits_tern (d : ℕ → Bool) (m : ℕ) :
@@ -2943,8 +2953,9 @@ def wordSubmonoid (X : Type) [Nonempty X] :
     refine ⟨(k + l, fun i => if i < k then s i else t (i - k)), ?_⟩
     simp only [word, Finset.prod_range_add]
     congr 1
-    · exact Finset.prod_congr rfl fun i hi => by simp [Finset.mem_range.1 hi]
-    · exact Finset.prod_congr rfl fun i _ => by simp
+    · exact Finset.prod_congr rfl fun i hi => by simp only [Finset.mem_range.1 hi, ↓reduceIte]
+    · exact Finset.prod_congr rfl fun i _ => by simp only [add_lt_iff_neg_left, not_lt_zero,
+        ↓reduceIte, add_tsub_cancel_left]
 
 omit [TopologicalSpace X] [Nonempty X] in
 /-- The generators generate `A(X)` as a group. -/
@@ -2991,7 +3002,8 @@ theorem proved : ArhangelskiiTkachenkoGroups2.UncountableSpaceFreeAbelianImageOf
     FreeAbelianTopGroup.ι, word ∘ Prod.map id reindex ∘ intBits, inferInstance, ?_,
     FreeAbelianTopGroup.isFreeAbelianTopGroup, ?_, ?_⟩
   · rw [← Cardinal.mk_le_aleph0_iff, not_le, Cardinal.mk_arrow]
-    simpa using Cardinal.cantor Cardinal.aleph0
+    simpa only [Cardinal.lift_eq_id, Cardinal.mk_fintype, Fintype.card_bool, Nat.cast_ofNat, id_eq,
+        Cardinal.mk_eq_aleph0, Cardinal.two_power_aleph0] using Cardinal.cantor Cardinal.aleph0
   · exact continuous_word.comp ((continuous_id.prodMap continuous_reindex).comp continuous_intBits)
   · exact surjective_word.comp ((Function.surjective_id.prodMap surjective_reindex).comp
       surjective_intBits)

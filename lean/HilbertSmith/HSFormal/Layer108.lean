@@ -278,9 +278,15 @@ lemma dualHom_p_comp_φ : dualHom J N P.p ≫ P.φ = P.φ := by
 def sum (b : ∀ r, BinaryBicone (P.C.X r) (Q.C.X r)) : RawSym J N where
   C := sumComplex b
   p := sumFst b ≫ P.p ≫ sumInl b + sumSnd b ≫ Q.p ≫ sumInr b
-  p_idem := by simp
+  p_idem := by simp only [comp_add, add_comp, assoc, sumInl_sumFst_assoc, p_idem_assoc,
+      sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero, sumInl_sumSnd_assoc,
+      sumInr_sumSnd_assoc, zero_add]
   φ := dualHom J N (sumInl b) ≫ P.φ ≫ sumInl b + dualHom J N (sumInr b) ≫ Q.φ ≫ sumInr b
-  φ_kar := by simp
+  φ_kar := by simp only [dualHom_add, dualHom_comp, assoc, comp_add, add_comp, sumInl_sumFst_assoc,
+      φ_comp_p_assoc, sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero, sumInl_sumSnd_assoc,
+      sumInr_sumSnd_assoc, zero_add, dualHom_sumFst_dualHom_sumInl_assoc, dualHom_p_comp_φ_assoc,
+      dualHom_sumSnd_dualHom_sumInl_assoc, dualHom_sumFst_dualHom_sumInr_assoc,
+      dualHom_sumSnd_dualHom_sumInr_assoc]
   symm := (P.symm.conj _).add (Q.symm.conj _)
   poincare := by
     obtain ⟨ψ, hψ, ⟨H₁⟩, ⟨H₂⟩⟩ := P.poincare
@@ -325,10 +331,18 @@ def sum : KarHtpyEquiv (sumFst b ≫ p ≫ sumInl b + sumSnd b ≫ q ≫ sumInr 
     (sumFst b' ≫ p' ≫ sumInl b' + sumSnd b' ≫ q' ≫ sumInr b') where
   f := sumFst b ≫ e.f ≫ sumInl b' + sumSnd b ≫ e'.f ≫ sumInr b'
   g := sumFst b' ≫ e.g ≫ sumInl b + sumSnd b' ≫ e'.g ≫ sumInr b
-  pf := by simp [add_comp, comp_add]
-  fp := by simp [add_comp, comp_add]
-  pg := by simp [add_comp, comp_add]
-  gp := by simp [add_comp, comp_add]
+  pf := by simp only [comp_add, add_comp, assoc, sumInl_sumFst_assoc, pf_assoc,
+      sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero, sumInl_sumSnd_assoc,
+      sumInr_sumSnd_assoc, zero_add]
+  fp := by simp only [comp_add, add_comp, assoc, sumInl_sumFst_assoc, fp_assoc,
+      sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero, sumInl_sumSnd_assoc,
+      sumInr_sumSnd_assoc, zero_add]
+  pg := by simp only [comp_add, add_comp, assoc, sumInl_sumFst_assoc, pg_assoc,
+      sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero, sumInl_sumSnd_assoc,
+      sumInr_sumSnd_assoc, zero_add]
+  gp := by simp only [comp_add, add_comp, assoc, sumInl_sumFst_assoc, gp_assoc,
+      sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero, sumInl_sumSnd_assoc,
+      sumInr_sumSnd_assoc, zero_add]
   fg := homotopyCongr (((e.fg.compLeft (sumFst b)).compRight (sumInl b)).add
       ((e'.fg.compLeft (sumSnd b)).compRight (sumInr b))) (by simp [add_comp, comp_add])
       (by simp)
@@ -352,7 +366,8 @@ lemma j_f_eq_zero (r : ℤ) : X.j.f r = 0 := (hZ r).eq_of_src _ _
 @[simps, implicit_reducible]
 def topHom : dualComplex J (N + 1) X.D ⟶ X.D where
   f r := relTop X.δφ r
-  comm' r r' h := by simp [relTop_comm X.δφ r r' h, X.j_f_eq_zero hZ]
+  comm' r r' h := by simp only [dualComplex_X, relTop_comm X.δφ r r' h, Linear.units_smul_comp,
+      comp_f, dualHom_f, X.j_f_eq_zero hZ, StrictInvolution.star_zero, comp_zero, add_zero]
 
 /-- With vanishing boundary, the projection `Cone(j) ⟶ D` is a chain map. -/
 @[simps]
@@ -375,7 +390,8 @@ def coneIso : cone X.j ≅ X.D where
 
 lemma relDuality_eq_of_isZero : relDuality X.δφ = dualHom J (N + 1) (inr X.j) ≫ X.topHom hZ := by
   ext r
-  simp [X.j_f_eq_zero hZ]
+  simp only [dualComplex_X, homotopyCofiber_X, relDuality_f, X.j_f_eq_zero hZ, comp_zero,
+      smul_zero, add_zero, comp_f, dualHom_f, inr_f, topHom_f]
 
 lemma inr_comp_coneIdem_comp_coneSnd :
     inr X.j ≫ coneMap P.p X.pD (comm_of_kar P.p_idem X.pD_idem X.j_kar) ≫ X.coneSnd hZ =

@@ -57,7 +57,7 @@ private theorem mk_nat_to_omegaOne_eq_continuum : #(ℕ → OmegaOne) = 𝔠 := 
       intro s t hst
       funext n
       have hn := congr_fun hst n
-      dsimp [f] at hn
+      dsimp only [f] at hn
       cases hs : s n <;> cases ht : t n
       · rfl
       · simp only [hs, ht, Bool.false_eq_true, ↓reduceIte] at hn
@@ -188,12 +188,12 @@ theorem kuleszaSpace_cardinality_c : #KuleszaSpace = 𝔠 := by
   · let f : (ℕ → Bool) → KuleszaSpace := fun s ↦
       ⟨fun i ↦ if s i then Order.succ ⊥ else ⊥,
         ⟨by
-          dsimp
+          dsimp only
           split_ifs
           · exact Order.not_isSuccLimit_succ _
           · exact Order.not_isSuccLimit_bot,
          fun k hk ↦ by
-          dsimp at hk
+          dsimp only at hk
           split_ifs at hk
           · exact (Order.not_isSuccLimit_succ _ hk).elim
           · exact (Order.not_isSuccLimit_bot hk).elim⟩⟩
@@ -201,7 +201,7 @@ theorem kuleszaSpace_cardinality_c : #KuleszaSpace = 𝔠 := by
       intro s t hst
       funext i
       have hi := congr_fun (congrArg Subtype.val hst) i
-      dsimp [f] at hi
+      dsimp only [f] at hi
       cases hs : s i <;> cases ht : t i
       · rfl
       · simp only [hs, ht, Bool.false_eq_true, ↓reduceIte] at hi
@@ -221,12 +221,12 @@ theorem kuleszaSpace_not_scattered : ¬ ScatteredSpace KuleszaSpace := by
   let f : (ℕ → Bool) → KuleszaSpace := fun s ↦
     ⟨fun i ↦ if s i then Order.succ ⊥ else ⊥,
       ⟨by
-        dsimp
+        dsimp only
         split_ifs
         · exact Order.not_isSuccLimit_succ _
         · exact Order.not_isSuccLimit_bot,
        fun k hk ↦ by
-        dsimp at hk
+        dsimp only at hk
         split_ifs at hk
         · exact (Order.not_isSuccLimit_succ _ hk).elim
         · exact (Order.not_isSuccLimit_bot hk).elim⟩⟩
@@ -249,7 +249,8 @@ theorem kuleszaSpace_not_scattered : ¬ ScatteredSpace KuleszaSpace := by
     have hft_ne : f t ≠ f s := by
       intro h
       have hm := congr_fun (congrArg Subtype.val h) m
-      dsimp [f, t] at hm
+      dsimp only [Bool.ite_eq_true_distrib, Bool.not_eq_eq_eq_not, Bool.not_true, ↓reduceIte, f,
+          t] at hm
       cases hs : s m <;> simp only [hs, ↓reduceIte, Bool.not_false, Bool.not_true,
         Bool.false_eq_true] at hm
       · exact (ne_of_gt (Order.lt_succ (⊥ : OmegaOne))) hm
@@ -1518,7 +1519,7 @@ theorem seqCompactNonUrysohnHausdorff_semiregular :
               refine Set.infinite_of_injective_forall_mem
                 (f := fun k : ℕ ↦ 2 * k + (!i).toNat) ?_ ?_
               · intro a b hab
-                dsimp at hab
+                dsimp only at hab
                 omega
               · intro k; dsimp [oddSet]; cases i <;> simp
             obtain ⟨n, hn_odd, hn_in⟩ := (hodd_inf.sdiff hfin).nonempty
@@ -4248,7 +4249,9 @@ private theorem translPt_injective {R : Type*} [TopologicalSpace R] :
         refine TbeOp0265.basePt_spec ?_
         have hsub : TbeOp0265.coordSet C false ⊆
             (TbeOp0265.transl f (TbeOp0265.cylOf C)).valᶜ := by
-          intro x hx; simp_all [TbeOp0265.transl, TbeOp0265.cylOf]
+          intro x hx; simp_all only [TbeOp0265.mem_coordSet, TbeOp0265.transl, TbeOp0265.cylOf,
+              mem_compl_iff, mem_preimage, TbeOp0265.xorHomeo_apply, bne_self_eq_false,
+              Bool.false_eq_true, not_false_eq_true]
         exact interior_mono hsub
           (mem_interior_iff_mem_nhds.2
             ((TbeOp0265.isClopen_coordSet C false).isOpen.mem_nhds rfl))

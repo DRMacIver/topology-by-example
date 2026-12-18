@@ -486,12 +486,12 @@ open Classical in
 instance : MetricSpace (Fan α) where
   dist x y := if x = y then 0 else x.radius + y.radius
   dist_self _ := ite_eq_left rfl
-  dist_comm x y := by simp [eq_comm, add_comm]
+  dist_comm x y := by simp only [eq_comm, add_comm]
   dist_triangle x y z := by
     by_cases hxy : x = y
-    · subst y; simp
+    · subst y; simp only [↓reduceIte, zero_add, Std.le_refl]
     by_cases hyz : y = z
-    · subst z; simp
+    · subst z; simp only [↓reduceIte, add_zero, Std.le_refl]
     rw [ite_eq_right hxy, ite_eq_right hyz]
     split <;> linarith [radius_nonneg x, radius_nonneg y, radius_nonneg z]
   eq_of_dist_eq_zero := by
@@ -517,7 +517,7 @@ theorem isOpen_iff {U : Set (Fan α)} :
     apply hsub
     rw [Metric.mem_ball]
     change (if point n a = centre then 0 else (point n a).radius + radius centre) < ε
-    simpa [radius] using hn
+    simpa only [reduceCtorEq, ↓reduceIte, radius, one_div, add_zero] using hn
   · rintro h (_ | ⟨n, a⟩) hx
     · obtain ⟨N, hN⟩ := eventually_atTop.1 (h hx)
       refine ⟨1 / (N + 1 : ℝ), by positivity, ?_⟩
@@ -569,15 +569,19 @@ def code : Tree → ℕ → ℕ
 theorem code_injective : Injective code := by
   rintro (a | ⟨n, w⟩) (b | ⟨m, v⟩) h
   · exact congrArg branch (funext fun i ↦ Nat.succ.inj (congrFun h i))
-  · simpa [code] using congrFun h m
-  · simpa [code] using congrFun h n
+  · simpa only [reduceCtorEq, code, lt_self_iff_false, ↓reduceDIte, Nat.add_eq_zero_iff,
+      one_ne_zero, and_false] using congrFun h m
+  · simpa only [reduceCtorEq, code, lt_self_iff_false, ↓reduceDIte, Nat.right_eq_add,
+      Nat.add_eq_zero_iff, one_ne_zero, and_false] using congrFun h n
   · obtain hlt | rfl | hgt := lt_trichotomy n m
-    · simpa [code, hlt] using congrFun h n
+    · simpa only [node.injEq, Sigma.mk.injEq, code, lt_self_iff_false, ↓reduceDIte, hlt,
+        Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero, and_false] using congrFun h n
     · have hw : w = v := by
         funext i
-        simpa [code, i.isLt] using congrFun h i
+        simpa only [code, i.isLt, ↓reduceDIte, Fin.eta, Nat.add_right_cancel_iff] using congrFun h i
       rw [hw]
-    · simpa [code, hgt] using congrFun h m
+    · simpa only [node.injEq, Sigma.mk.injEq, code, hgt, ↓reduceDIte, lt_self_iff_false,
+        Nat.add_eq_zero_iff, one_ne_zero, and_false] using congrFun h m
 
 /-- Give the tree the topology of coordinatewise convergence of its codes. -/
 instance : TopologicalSpace Tree := induced code inferInstance
@@ -663,7 +667,8 @@ theorem fibre (y : Target) : glue ⁻¹' {y} = {firstCopy y, secondCopy y} := by
     · right
       obtain ⟨n, w⟩ := s
       change (⟨n, fun i ↦ a i⟩ : Word) = ⟨n, w⟩ at ha
-      have hw : (fun i : Fin n ↦ a i) = w := by simpa using ha
+      have hw : (fun i : Fin n ↦ a i) = w := by simpa only [Sigma.mk.injEq, heq_eq_eq,
+          true_and] using ha
       subst w
       rfl
   · rintro (rfl | rfl)
@@ -728,9 +733,11 @@ theorem clopen_leaf (a : Branch) (n k : ℕ) : IsClopen ({leaf a n k} : Set Targ
   · refine isOpen_target.mpr ⟨?_, ?_, ?_⟩
     · convert isOpen_empty (X := Tree)
       ext
-      simp
-    · simp
-    · simp
+      simp only [mem_preimage, mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
+    · simp only [mem_singleton_iff, reduceCtorEq, leaf.injEq, eventually_atTop, IsEmpty.forall_iff,
+        implies_true]
+    · simp only [mem_singleton_iff, reduceCtorEq, leaf.injEq, Subtype.forall, eventually_atTop,
+        IsEmpty.forall_iff, implies_true]
 
 /-- Distinct tree points can be separated using the projection, and leaves are clopen. -/
 instance : T2Space Target where
@@ -864,7 +871,8 @@ theorem closed_leaves {b : ℕ → Branch} {n : ℕ → ℕ}
   refine ⟨?_, ?_, ?_⟩
   · convert isOpen_univ (X := Tree)
     ext
-    simp
+    simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_range, reduceCtorEq, exists_const,
+        not_false_eq_true, mem_univ]
   · intro a _
     filter_upwards [eventually_avoid (hb a) n] with r hr
     rintro l ⟨j, hj⟩

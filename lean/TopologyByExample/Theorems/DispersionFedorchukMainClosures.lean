@@ -1105,10 +1105,10 @@ theorem secondCountableTopology : SecondCountableTopology CircleDoubledSequence 
           have hpos (k : ℕ) : (0 : ℝ) ≤ CircleDoubledSequence.seqAngle k := by
             dsimp [CircleDoubledSequence.seqAngle]; positivity
           have hle (k : ℕ) : CircleDoubledSequence.seqAngle k ≤ 1 := by
-            dsimp [CircleDoubledSequence.seqAngle]
+            dsimp only [CircleDoubledSequence.seqAngle]
             rw [div_le_one (by positivity)]; linarith
           have heq := Circle.exp_injOn_Icc hlt ⟨hpos m, hle m⟩ ⟨hpos n, hle n⟩ hm.symm
-          dsimp [CircleDoubledSequence.seqAngle] at heq
+          dsimp only [CircleDoubledSequence.seqAngle] at heq
           have hinv := congrArg Inv.inv heq
           simp only [one_div, inv_inv] at hinv
           exact hne (by exact_mod_cast (show (m : ℝ) = (n : ℝ) by linarith))
@@ -1267,7 +1267,7 @@ private theorem seqPt_isolated (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
       have hle (k : ℕ) : CircleDoubledSequence.seqAngle k ≤ 1 := by
         dsimp [CircleDoubledSequence.seqAngle]; rw [div_le_one (by positivity)]; linarith
       have heq' := Circle.exp_injOn_Icc hlt ⟨hpos m, hle m⟩ ⟨hpos n, hle n⟩ heq
-      dsimp [CircleDoubledSequence.seqAngle] at heq'
+      dsimp only [CircleDoubledSequence.seqAngle] at heq'
       have hinv := congrArg Inv.inv heq'
       simp only [one_div, inv_inv] at hinv
       exact hmn (by exact_mod_cast (show (m : ℝ) = (n : ℝ) by linarith))
@@ -1480,7 +1480,7 @@ theorem not_semiregularSpace : ¬SemiregularSpace CircleDoubledSequence := by
         have hle (k : ℕ) : CircleDoubledSequence.seqAngle k ≤ 1 := by
           dsimp [CircleDoubledSequence.seqAngle]; rw [div_le_one (by positivity)]; linarith
         have heq := Circle.exp_injOn_Icc hlt ⟨hpos m, hle m⟩ ⟨hpos 0, hle 0⟩ hm.symm
-        dsimp [CircleDoubledSequence.seqAngle] at heq
+        dsimp only [CircleDoubledSequence.seqAngle] at heq
         have hinv := congrArg Inv.inv heq
         simp only [one_div, inv_inv, Nat.cast_zero, zero_add] at hinv
         exact hne (by exact_mod_cast (show (m : ℝ) = 0 by linarith))
@@ -1526,7 +1526,7 @@ theorem secondCategory : ¬IsMeagre (univ : Set CircleDoubledSequence) := by
               have hpos : (0 : ℝ) < CircleDoubledSequence.seqAngle n := by
                 dsimp [CircleDoubledSequence.seqAngle]; positivity
               have hle : CircleDoubledSequence.seqAngle n ≤ 1 / 4 := by
-                dsimp [CircleDoubledSequence.seqAngle]
+                dsimp only [CircleDoubledSequence.seqAngle]
                 exact one_div_le_one_div_of_le (by norm_num) (by linarith)
               exact ⟨by linarith [Real.pi_pos], by linarith [Real.two_le_pi]⟩
             exact absurd hy (not_lt.mpr hre.le)

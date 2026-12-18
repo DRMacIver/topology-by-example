@@ -137,14 +137,15 @@ theorem not_discreteTopology_kInner : ¬DiscreteTopology KInner := by
     have heq : ((↑) : KInner → K) '' ({witnessInner} : Set KInner) =
         {KnasterKuratowski.toFan witnessParam} := by
       ext z
-      simp [witnessInner]
+      simp only [ne_eq, image_singleton, witnessInner, mem_singleton_iff]
     rw [← heq]
     exact hopen_K.isOpenEmbedding_subtypeVal.isOpenMap _ hopen_inner
   have hopen_param : IsOpen ({witnessParam} : Set KnasterKuratowski.params) := by
     have hpre : KnasterKuratowski.toFan ⁻¹' ({KnasterKuratowski.toFan witnessParam} : Set K) =
         {witnessParam} := by
       ext q
-      simp [KnasterKuratowski.isEmbedding_toFan.injective.eq_iff]
+      simp only [mem_preimage, mem_singleton_iff,
+          KnasterKuratowski.isEmbedding_toFan.injective.eq_iff]
     rw [← hpre]
     exact hopen_val.preimage KnasterKuratowski.continuous_toFan
   exact KnasterKuratowski.not_isOpen_singleton_params witnessParam hopen_param
@@ -262,14 +263,15 @@ def iota (d : D) (z : K) : KnasterDowkerBouquet D :=
   else petal d ⟨z, h1, h2⟩
 
 /-- `iota d` sends `kApex` to `apex`. -/
-theorem iota_kApex (d : D) : iota d kApex = apex := by simp [iota]
+theorem iota_kApex (d : D) : iota d kApex = apex := by simp only [iota, ↓reduceDIte]
 
 /-- `iota d` sends `kBase` to `base d`. -/
-theorem iota_kBase (d : D) : iota d kBase = base d := by simp [iota, kBase_ne_kApex]
+theorem iota_kBase (d : D) : iota d kBase = base d := by simp only [iota, kBase_ne_kApex,
+    ↓reduceDIte]
 
 /-- `iota d` agrees with `petal d` on `KInner`. -/
 theorem iota_of_inner (d : D) (z : KInner) : iota d z.val = petal d z := by
-  simp [iota, z.property.1, z.property.2]
+  simp only [iota, ne_eq, z.property.1, ↓reduceDIte, z.property.2, Subtype.coe_eta]
 
 /-- A continuous `[0, 1]`-valued bump function equal to `0` at `apex` and `1` on `base` and outside
 `apexBall r`. -/
@@ -385,11 +387,12 @@ theorem isClosed_closedApexBall {r : ℝ} (hr : r < d0) :
       fun _ _ z hz hle ↦ ?_⟩
     have hle' : dist z.val kApex ≤ r := hle
     have htri : d0 ≤ dist z.val kBase + dist z.val kApex := by
-      simpa [d0, dist_comm] using dist_triangle kBase z.val kApex
+      simpa only [d0, dist_comm, ne_eq] using dist_triangle kBase z.val kApex
     linarith
   · have hpre : petal d ⁻¹' (closedApexBall r)ᶜ = { z : KInner | r < dist z.val kApex } := by
       ext z
-      simp [closedApexBall]
+      simp only [closedApexBall, ne_eq, preimage_compl, preimage_ofPred_eq, mem_compl_iff,
+          mem_ofPred_eq, not_le]
     rw [hpre]
     exact isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const)
 
@@ -420,7 +423,7 @@ theorem isClosed_closedBaseNbhd {F : Set D} (hF : IsClosed F) {ε : ℝ} (hε : 
   refine ⟨fun _ ↦ ⟨d0 - ε, sub_pos.2 hε, fun _ z hz hmem ↦ ?_⟩, fun d hd ↦ ?_, fun d ↦ ?_⟩
   · have hle : dist z.val kBase ≤ ε := hmem.2
     have htri : d0 ≤ dist z.val kBase + dist z.val kApex := by
-      simpa [d0, dist_comm] using dist_triangle kBase z.val kApex
+      simpa only [d0, dist_comm, ne_eq] using dist_triangle kBase z.val kApex
     linarith
   · refine ⟨Fᶜ, hF.isOpen_compl, hd, 1, one_pos, fun _ hx ↦ hx,
       fun _ hx _ _ hmem ↦ hx hmem.1⟩
@@ -461,7 +464,7 @@ theorem isClosed_petal_closedBall (d : D) (z : KInner) {δ : ℝ}
     subst hweq
     have hle : dist w'.val z.val ≤ δ := hw'
     have htri : dist z.val kApex ≤ dist w'.val z.val + dist w'.val kApex := by
-      simpa [dist_comm] using dist_triangle z.val w'.val kApex
+      simpa only [ne_eq, dist_comm] using dist_triangle z.val w'.val kApex
     linarith
   · refine ⟨univ, isOpen_univ, trivial, dist z.val kBase - δ, sub_pos.2 hδ2, ?_, ?_⟩
     · rintro y _ ⟨w', _, heq⟩
@@ -471,13 +474,14 @@ theorem isClosed_petal_closedBall (d : D) (z : KInner) {δ : ℝ}
       subst hweq
       have hle : dist w'.val z.val ≤ δ := hw'
       have htri : dist z.val kBase ≤ dist w'.val z.val + dist w'.val kBase := by
-        simpa [dist_comm] using dist_triangle z.val w'.val kBase
+        simpa only [ne_eq, dist_comm] using dist_triangle z.val w'.val kBase
       linarith
   · by_cases hd' : d' = d
     · subst hd'
       have hpre : petal d' ⁻¹' (petal d' '' Metric.closedBall z δ)ᶜ = (Metric.closedBall z δ)ᶜ := by
         ext w
-        simp [(petal_injective d').mem_set_image]
+        simp only [preimage_compl, mem_compl_iff, mem_preimage, (petal_injective d').mem_set_image,
+            Metric.mem_closedBall, not_le]
       rw [hpre]
       exact Metric.isClosed_closedBall.isOpen_compl
     · have hpre : petal d' ⁻¹' (petal d '' Metric.closedBall z δ)ᶜ = univ := by
@@ -540,12 +544,12 @@ theorem continuous_iota (d : D) : Continuous (iota d) := by
   intro z hz
   by_cases h1 : z = kApex
   · subst h1
-    have hapex : apex ∈ U := by simpa [iota] using hz
+    have hapex : apex ∈ U := by simpa only [mem_preimage, iota, ↓reduceDIte] using hz
     obtain ⟨r, hr, hUr⟩ := hU.1 hapex
     refine ⟨min r d0, lt_min hr d0_pos, fun w hw ↦ ?_⟩
     rw [Metric.mem_ball] at hw
     by_cases hw1 : w = kApex
-    · simpa [iota, hw1] using hapex
+    · simpa only [hw1, mem_preimage, iota, ↓reduceDIte] using hapex
     · have hw2 : w ≠ kBase := by
         intro heq
         subst heq
@@ -555,12 +559,13 @@ theorem continuous_iota (d : D) : Continuous (iota d) := by
       simpa [iota, hw1, hw2] using hUr d ⟨w, hw1, hw2⟩ hlt
   · by_cases h2 : z = kBase
     · subst h2
-      have hbase : base d ∈ U := by simpa [iota, kBase_ne_kApex] using hz
+      have hbase : base d ∈ U := by simpa only [mem_preimage, iota, kBase_ne_kApex,
+          ↓reduceDIte] using hz
       obtain ⟨V, _, hdV, ε, hε, _, hp⟩ := hU.2.1 d hbase
       refine ⟨min ε d0, lt_min hε d0_pos, fun w hw ↦ ?_⟩
       rw [Metric.mem_ball] at hw
       by_cases hw2 : w = kBase
-      · simp [iota, kBase_ne_kApex, hw2, hbase]
+      · simp only [hw2, mem_preimage, iota, kBase_ne_kApex, ↓reduceDIte, hbase]
       · have hw1 : w ≠ kApex := by
           intro heq
           subst heq
@@ -568,7 +573,8 @@ theorem continuous_iota (d : D) : Continuous (iota d) := by
           exact not_lt_of_ge (min_le_right ε d0) this
         have hlt : dist w kBase < ε := lt_of_lt_of_le hw (min_le_left ε d0)
         simpa [iota, hw1, hw2] using hp d hdV ⟨w, hw1, hw2⟩ hlt
-    · have hpet : petal d ⟨z, h1, h2⟩ ∈ U := by simpa [iota, h1, h2] using hz
+    · have hpet : petal d ⟨z, h1, h2⟩ ∈ U := by simpa only [ne_eq, mem_preimage, iota, h1,
+        ↓reduceDIte, h2] using hz
       obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 (hU.2.2 d) ⟨z, h1, h2⟩ hpet
       let δ' : ℝ := min δ (min (dist z kApex) (dist z kBase))
       have hδ'_pos : 0 < δ' := lt_min hδ (lt_min (dist_pos.2 h1) (dist_pos.2 h2))
@@ -589,7 +595,7 @@ theorem continuous_iota (d : D) : Continuous (iota d) := by
       have hmem : (⟨w, hw1, hw2⟩ : KInner) ∈ Metric.ball ⟨z, h1, h2⟩ δ := by
         rw [Metric.mem_ball]
         exact lt_of_lt_of_le hw (min_le_left _ _)
-      simpa [iota, hw1, hw2] using hball hmem
+      simpa only [mem_preimage, iota, hw1, ↓reduceDIte, hw2, ne_eq] using hball hmem
 
 /-- `KnasterDowkerBouquet D` is always preconnected (hence connected). -/
 instance instPreconnectedSpace : PreconnectedSpace (KnasterDowkerBouquet D) := by
@@ -745,7 +751,8 @@ theorem continuous_apexBump {r : ℝ} (hr0 : 0 < r) (hr1 : r < d0) :
     have hρ : 0 < ρ := lt_min hr0 (mul_pos hη hr0)
     refine Filter.mem_of_superset ((isOpen_apexBall hρ).mem_nhds trivial) fun y hy ↦ ?_
     cases y with
-    | apex => simpa [apexBump] using hη
+    | apex => simpa only [apexBump, ne_eq, dist_zero_right, Real.norm_eq_abs, mem_ofPred_eq,
+        abs_zero, gt_iff_lt] using hη
     | base _ => exact hy.elim
     | petal d z =>
       have hdist : dist z.val kApex < η * r :=
@@ -766,7 +773,7 @@ theorem continuous_apexBump {r : ℝ} (hr0 : 0 < r) (hr1 : r < d0) :
     | petal _ z =>
       have hz : dist z.val kBase < d0 - r := hy.2
       have htri : d0 ≤ dist z.val kBase + dist z.val kApex := by
-        simpa [d0, dist_comm] using dist_triangle kBase z.val kApex
+        simpa only [d0, dist_comm, ne_eq] using dist_triangle kBase z.val kApex
       have hge : 1 ≤ dist z.val kApex / r := (one_le_div hr0).2 (by linarith)
       change (1 : ℝ) = min 1 (dist z.val kApex / r)
       exact (min_eq_left hge).symm
@@ -806,9 +813,9 @@ theorem continuous_baseLift (f : C(D, unitInterval)) {ε : ℝ} (hε0 : 0 < ε) 
     | apex => rfl
     | base _ => exact hy.elim
     | petal d z =>
-      have hz : dist z.val kApex < d0 - ε := by simpa using hy
+      have hz : dist z.val kApex < d0 - ε := by simpa only [ne_eq, mem_apexBall_petal] using hy
       have htri : d0 ≤ dist z.val kBase + dist z.val kApex := by
-        simpa [d0, dist_comm] using dist_triangle kBase z.val kApex
+        simpa only [d0, dist_comm, ne_eq] using dist_triangle kBase z.val kApex
       have hge : 1 ≤ dist z.val kBase / ε := (one_le_div hε0).2 (by linarith)
       have hfd : (f d : ℝ) ≤ 1 := (f d).property.2
       change (1 : ℝ) = max (f d : ℝ) (min 1 (dist z.val kBase / ε))
@@ -828,7 +835,7 @@ theorem continuous_baseLift (f : C(D, unitInterval)) {ε : ℝ} (hε0 : 0 < ε) 
     | base x => exact hy
     | petal x z =>
       have hx_ball : |(f x : ℝ) - (f d : ℝ)| < η := by
-        simpa [V, Metric.mem_ball, Real.dist_eq] using hy.1
+        simpa only [mem_preimage, Metric.mem_ball, Real.dist_eq, V] using hy.1
       have hfd_nonneg : 0 ≤ (f d : ℝ) := (f d).property.1
       have hdist_lt : dist z.val kBase < η * ε := lt_of_lt_of_le hy.2 (min_le_right _ _)
       have hdiv_lt : dist z.val kBase / ε < η := (div_lt_iff₀ hε0).2 hdist_lt
@@ -873,11 +880,12 @@ theorem continuous_petalBump (d : D) (z : KInner) {δ : ℝ} (hδ0 : 0 < δ)
     | base _ => exact hy.elim
     | petal d' w =>
       classical
-      have hw : dist w.val kApex < dist z.val kApex - δ := by simpa using hy
+      have hw : dist w.val kApex < dist z.val kApex - δ := by simpa only [ne_eq,
+          mem_apexBall_petal] using hy
       change (1 : ℝ) = if d' = d then min 1 (dist w z / δ) else 1
       split_ifs with hd'
       · have htri : dist z.val kApex ≤ dist w.val z.val + dist w.val kApex := by
-          simpa [dist_comm] using dist_triangle z.val w.val kApex
+          simpa only [ne_eq, dist_comm] using dist_triangle z.val w.val kApex
         have hge : 1 ≤ dist w z / δ := (one_le_div hδ0).2 (by change δ ≤ dist w.val z.val; linarith)
         exact (min_eq_left hge).symm
       · rfl
@@ -893,7 +901,7 @@ theorem continuous_petalBump (d : D) (z : KInner) {δ : ℝ} (hδ0 : 0 < δ)
       change (1 : ℝ) = if d' = d then min 1 (dist w z / δ) else 1
       split_ifs with hd'
       · have htri : dist z.val kBase ≤ dist w.val z.val + dist w.val kBase := by
-          simpa [dist_comm] using dist_triangle z.val w.val kBase
+          simpa only [ne_eq, dist_comm] using dist_triangle z.val w.val kBase
         have hge : 1 ≤ dist w z / δ := (one_le_div hδ0).2 (by change δ ≤ dist w.val z.val; linarith)
         exact (min_eq_left hge).symm
       · rfl
@@ -903,11 +911,11 @@ theorem continuous_petalBump (d : D) (z : KInner) {δ : ℝ} (hδ0 : 0 < δ)
       by_cases hd' : d' = d
       · subst hd'
         have heq : petalBump d' z δ ∘ petal d' = fun u : KInner ↦ min 1 (dist u z / δ) := by
-          ext u; simp [petalBump]
+          ext u; simp only [Function.comp_apply, petalBump, ↓reduceIte]
         rw [heq]
         exact continuous_const.min ((continuous_id.dist continuous_const).div_const δ)
       · have heq : petalBump d z δ ∘ petal d' = fun _ : KInner ↦ (1 : ℝ) := by
-          ext u; simp [petalBump, hd']
+          ext u; simp only [Function.comp_apply, petalBump, hd', ↓reduceIte]
         rw [heq]
         exact continuous_const
     exact ((isOpenEmbedding_petal d').continuousAt_iff).1 hcomp.continuousAt
@@ -929,10 +937,10 @@ instance instT2Space [T2Space D] : T2Space (KnasterDowkerBouquet D) where
         | apex => exact hw2.elim
         | base _ => exact hw1.elim
         | petal _ z =>
-          have h1 : dist z.val kApex < d0 / 2 := by simpa using hw1
+          have h1 : dist z.val kApex < d0 / 2 := by simpa only [ne_eq, mem_apexBall_petal] using hw1
           have h2 : dist z.val kBase < d0 / 2 := hw2.2
           have htri : d0 ≤ dist z.val kBase + dist z.val kApex := by
-            simpa [d0, dist_comm] using dist_triangle kBase z.val kApex
+            simpa only [d0, dist_comm, ne_eq] using dist_triangle kBase z.val kApex
           linarith
       | petal d z =>
         let r : ℝ := dist z.val kApex / 2
@@ -956,9 +964,9 @@ instance instT2Space [T2Space D] : T2Space (KnasterDowkerBouquet D) where
         | base _ => exact hw2.elim
         | petal _ z =>
           have h1 : dist z.val kBase < d0 / 2 := hw1.2
-          have h2 : dist z.val kApex < d0 / 2 := by simpa using hw2
+          have h2 : dist z.val kApex < d0 / 2 := by simpa only [ne_eq, mem_apexBall_petal] using hw2
           have htri : d0 ≤ dist z.val kBase + dist z.val kApex := by
-            simpa [d0, dist_comm] using dist_triangle kBase z.val kApex
+            simpa only [d0, dist_comm, ne_eq] using dist_triangle kBase z.val kApex
           linarith
       | base d₂ =>
         have hne : d₁ ≠ d₂ := fun h ↦ hxy (congrArg base h)
@@ -1038,10 +1046,11 @@ instance instT25Space [T25Space D] : T25Space (KnasterDowkerBouquet D) := by
     | apex => exact hw2.elim
     | base _ => exact hw1.elim
     | petal _ z =>
-      have h1 : dist z.val kApex ≤ d0 / 3 := by simpa using hw1
+      have h1 : dist z.val kApex ≤ d0 / 3 := by simpa only [ne_eq,
+          mem_closedApexBall_petal] using hw1
       have h2 : dist z.val kBase ≤ d0 / 3 := hw2.2
       have htri : d0 ≤ dist z.val kBase + dist z.val kApex := by
-        simpa [d0, dist_comm] using dist_triangle kBase z.val kApex
+        simpa only [d0, dist_comm, ne_eq] using dist_triangle kBase z.val kApex
       linarith [d0_pos]
   have sep_apex_petal : ∀ (d : D) (z : KInner),
       ∃ s ∈ 𝓝 (apex : KnasterDowkerBouquet D), ∃ t ∈ 𝓝 (petal d z),
@@ -1067,10 +1076,10 @@ instance instT25Space [T25Space D] : T25Space (KnasterDowkerBouquet D) := by
         (isClosed_petal_closedBall d z (by linarith [dist_kApex_pos z]) hr_base)
     refine (disjoint_left.2 ?_).mono (closure_apexBall_subset hr_d0) hcl2
     rintro _ hw1 ⟨w, hw2, rfl⟩
-    have h1 : dist w.val kApex ≤ r := by simpa using hw1
+    have h1 : dist w.val kApex ≤ r := by simpa only [ne_eq, mem_closedApexBall_petal] using hw1
     have hle : dist w.val z.val ≤ r := hw2
     have htri : dist z.val kApex ≤ dist w.val z.val + dist w.val kApex := by
-      simpa [dist_comm] using dist_triangle z.val w.val kApex
+      simpa only [ne_eq, dist_comm] using dist_triangle z.val w.val kApex
     linarith
   have sep_base_petal : ∀ (d₁ d₂ : D) (z : KInner),
       ∃ s ∈ 𝓝 (base d₁ : KnasterDowkerBouquet D), ∃ t ∈ 𝓝 (petal d₂ z),
@@ -1099,7 +1108,7 @@ instance instT25Space [T25Space D] : T25Space (KnasterDowkerBouquet D) := by
     have h1 : dist w.val kBase ≤ r := hw1.2
     have hle : dist w.val z.val ≤ r := hw2
     have htri : dist z.val kBase ≤ dist w.val z.val + dist w.val kBase := by
-      simpa [dist_comm] using dist_triangle z.val w.val kBase
+      simpa only [ne_eq, dist_comm] using dist_triangle z.val w.val kBase
     linarith
   cases x with
   | apex =>
@@ -1184,7 +1193,7 @@ instance instT25Space [T25Space D] : T25Space (KnasterDowkerBouquet D) := by
         have hle1 : dist w₂ z₁ ≤ r := hw₁
         have hle2 : dist w₂ z₂ ≤ r := hw₂
         have htri : dist z₁ z₂ ≤ dist w₂ z₁ + dist w₂ z₂ := by
-          simpa [dist_comm] using dist_triangle z₁ w₂ z₂
+          simpa only [dist_comm] using dist_triangle z₁ w₂ z₂
         have hr3 : r ≤ dist z₁ z₂ / 3 := min_le_left _ _
         linarith [dist_pos.2 hz]
       · refine ⟨petal d₁ '' Metric.ball z₁ r₁,
@@ -1354,7 +1363,7 @@ instance instFunctionallyHausdorffSpace [FunctionallyHausdorffSpace D] :
       · subst hd
         have hz : z₁ ≠ z₂ := fun h ↦ hxy (congrArg (petal d₂) h)
         have hle : δ ≤ dist z₁ z₂ / 2 := by
-          simp [δ]
+          simp only [↓reduceIte, ne_eq, inf_le_left, δ]
         have hge : 1 ≤ dist z₂ z₁ / δ := by
           rw [dist_comm]
           exact (one_le_div hδ0).2 (by linarith [dist_pos.2 hz])
@@ -1400,7 +1409,8 @@ instance instCompletelyRegularSpace [CompletelyRegularSpace D] :
       | apex => rfl
       | base x =>
         have hxV : x ∉ V := fun hx ↦ hb x hx hyF
-        simpa [baseLift, fC] using congrArg Subtype.val (hfVc hxV)
+        simpa only [baseLift, ContinuousMap.coe_mk, Pi.one_apply, Icc.coe_one, Icc.coe_eq_one,
+            fC] using congrArg Subtype.val (hfVc hxV)
       | petal x z =>
         change max (f x : ℝ) (min 1 (dist z.val kBase / ε')) = 1
         by_cases hxV : x ∈ V
@@ -1425,7 +1435,7 @@ instance instCompletelyRegularSpace [CompletelyRegularSpace D] :
         fun y hyF ↦ Subtype.ext ?_⟩
       · classical
         change (if d = d then min 1 (dist z z / δ') else 1) = 0
-        simp
+        simp only [↓reduceIte, dist_self, zero_div, zero_le_one, inf_of_le_right]
       · cases y with
         | apex => rfl
         | base _ => rfl
@@ -1525,7 +1535,8 @@ private theorem exists_half_collar
         have hlt : dist z.val kApex < rA := lt_of_le_of_lt hz (half_lt_self hrA0)
         exact disjoint_left.1 (hrA_disj ha)
           ((mem_apexBall_petal rA d z).2 hlt) (subset_closure hzB)
-      · simp
+      · simp only [preimage_empty, finite_empty, Finite.isClosed, IsClosed.closure_eq,
+          empty_disjoint]
     · rw [disjoint_right]
       intro z hzB hzcl
       have hsub : petal d ⁻¹' OBase ⊆
@@ -1573,7 +1584,7 @@ private theorem exists_disjoint_open_of_separated_and_base_sep
           have h1 : dist z.val kApex < d0 / 4 := (mem_apexBall_petal (d0 / 4) d z).1 hxApA
           have h2 : dist z.val kBase < d0 / 4 := hxBaB.2
           have htri : d0 ≤ dist z.val kBase + dist z.val kApex := by
-            simpa [d0, dist_comm] using dist_triangle kBase z.val kApex
+            simpa only [d0, dist_comm, ne_eq] using dist_triangle kBase z.val kApex
           linarith [d0_pos]
     · rcases hOB_sub x hxB with ⟨_, hxApB⟩ | hxBaB
       · cases x with
@@ -1583,7 +1594,7 @@ private theorem exists_disjoint_open_of_separated_and_base_sep
           have h1 : dist z.val kBase < d0 / 4 := hxBaA.2
           have h2 : dist z.val kApex < d0 / 4 := (mem_apexBall_petal (d0 / 4) d z).1 hxApB
           have htri : d0 ≤ dist z.val kBase + dist z.val kApex := by
-            simpa [d0, dist_comm] using dist_triangle kBase z.val kApex
+            simpa only [d0, dist_comm, ne_eq] using dist_triangle kBase z.val kApex
           linarith [d0_pos]
       · cases x with
         | apex => exact hxBaA.elim

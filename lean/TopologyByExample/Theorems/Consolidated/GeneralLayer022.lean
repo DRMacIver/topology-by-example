@@ -139,7 +139,7 @@ theorem card_le_of_card_Iio_lt {I : Type} [LinearOrder I] [WellFoundedLT I] {Z :
       exact hlt.ne this
   let z : Z := Ordinal.enum (α := Z) (· < ·) ⟨c.ord, hlt'⟩
   have hz : Ordinal.typein (α := Z) (· < ·) z = c.ord := by
-    simp [z]
+    simp only [Ordinal.typein_enum, z]
   have hcard : #{w : Z // w < z} = c := by
     have := Ordinal.card_typein (r := ((· < ·) : Z → Z → Prop)) z
     rw [hz, Cardinal.card_ord] at this
@@ -486,7 +486,7 @@ def cutoff (t : ℝ) : Motion where
     · apply Eventually.of_forall
       intro x
       by_cases hx : x < t
-      · simp [hx]
+      · simp only [hx, ↓reduceIte, Measure.map_neg_eq_self]
       · simp only [ite_eq_right hx]
         exact Measure.map_id
 
@@ -502,8 +502,8 @@ private theorem conjugate {M : Motion} {a b : ℝ}
     funext p
     change reflect b (M.e p) = M.e (reflect a p)
     by_cases h : p.1 < a
-    · simpa [reflect, h, (hcut p).mp h] using (href p).symm
-    · simp [reflect, h, (hcut p).not.mp h]
+    · simpa only [reflect, (hcut p).mp h, ↓reduceIte, h] using (href p).symm
+    · simp only [reflect, (hcut p).not.mp h, ↓reduceIte, Prod.mk.eta, h]
   apply IsometryEquiv.ext
   intro z
   change Lp.compMeasurePreserving M.e M.mp
@@ -527,16 +527,17 @@ theorem curve_translate (d : ℝ) :
   let M := stretch 1 d zero_lt_one
   refine ⟨M.pull, fun a ↦ conjugate (M := M) ?_ ?_⟩
   · intro p
-    simp [M, stretch]
+    simp only [stretch, one_mul, inv_one, MeasurableEquiv.coe_mk, Equiv.coe_fn_mk, M]
   · intro p
     change p.1 < a ↔ 1 * p.1 + d < a + d
-    simp
+    simp only [one_mul, add_lt_add_iff_right]
 
 /-- The two endpoint operators differ on the indicator of the unit square. -/
 theorem curve_zero_ne_one : curve 0 ≠ curve 1 := by
   let S : Set Plane := Ioo 0 1 ×ˢ Ioo 0 1
   have hS : MeasurableSet S := measurableSet_Ioo.prod measurableSet_Ioo
-  have hvol : volume S = 1 := by simp [S, Measure.volume_eq_prod, Real.volume_Ioo]
+  have hvol : volume S = 1 := by simp only [Measure.volume_eq_prod, Measure.prod_prod,
+      Real.volume_Ioo, sub_zero, ENNReal.ofReal_one, mul_one, S]
   let z : L := indicatorConstLp 1 hS (hvol ▸ ENNReal.one_ne_top) (1 : ℝ)
   intro heq
   have he : (curve 0) z = (curve 1) z := congrArg (fun g : L ≃ᵢ L ↦ g z) heq
@@ -602,7 +603,8 @@ theorem D_nonneg (n : ℕ) (y : ℝ) : 0 ≤ D n y :=
   mul_nonneg (by positivity) (Finset.sum_nonneg fun j _ ↦ circNorm_nonneg _)
 
 /-- The averages vanish at `0`. -/
-theorem D_zero (n : ℕ) : D n 0 = 0 := by simp [D, circNorm_zero]
+theorem D_zero (n : ℕ) : D n 0 = 0 := by simp only [D, zero_mul, circNorm_zero,
+    Finset.sum_const_zero, mul_zero]
 
 /-- The averages are even. -/
 theorem D_neg (n : ℕ) (y : ℝ) : D n (-y) = D n y := by
@@ -630,7 +632,8 @@ theorem D_eq_sum_parent (n : ℕ) (y : ℝ) :
   have hsum : ∑ j, circNorm (y * atom n (split n j).1) = 2 * ∑ p, circNorm (y * atom n p) := by
     rw [Fintype.sum_equiv (split n) _ (fun x ↦ circNorm (y * atom n x.1)) (fun _ ↦ rfl),
       Fintype.sum_prod_type]
-    simp [Finset.mul_sum, two_mul]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat,
+        two_mul, Finset.mul_sum]
   rw [hsum, D, pow_succ]
   field_simp
 
@@ -667,7 +670,7 @@ theorem dist_D_succ_le_geometric (n : ℕ) (y : ℝ) (i : ℕ) :
 /-- The averages form a Cauchy sequence. -/
 theorem cauchySeq_D (y : ℝ) : CauchySeq fun n ↦ D n y := by
   refine cauchySeq_of_le_geometric (1 / 16) (3 * |y| * scale 1) (by norm_num) fun i ↦ ?_
-  simpa using dist_D_succ_le_geometric 0 y i
+  simpa only [one_div, inv_pow, zero_add] using dist_D_succ_le_geometric 0 y i
 
 /-- The group norm: the limit of the averages `D n y`. -/
 def normN (y : ℝ) : ℝ := limUnder atTop fun n ↦ D n y
@@ -753,7 +756,7 @@ theorem normN_pos {y : ℝ} (hy : y ≠ 0) : 0 < normN y := by
       rw [Fintype.sum_equiv (split n) _
         (fun x ↦ circNorm (y * atom (n + 1) ((split n).symm x))) (fun j ↦ by simp),
         Fintype.sum_prod_type]
-      simp [Fin.sum_univ_two]
+      simp only [Fin.sum_univ_two, Fin.isValue]
     have hlt : ∑ _p : Fin (2 ^ n), |y| * scale (n + 1) < ∑ p : Fin (2 ^ n),
         (circNorm (y * atom (n + 1) ((split n).symm (p, 0))) +
           circNorm (y * atom (n + 1) ((split n).symm (p, 1)))) :=
@@ -853,7 +856,7 @@ theorem exists_step {u : ℕ → ℤ}
     linarith
   set g := K • z with hgdef
   have hgS : g ∈ seqSubgroup u := AddSubgroup.nsmul_mem _ hzS K
-  have hg_apply : ∀ k, g k = K • z k := fun k => by simp [hgdef]
+  have hg_apply : ∀ k, g k = K • z k := fun k => by simp only [hgdef, smul_apply]
   have hg_coord : ∀ k, ‖g k‖ = K * ‖z k‖ := fun k => by
     rw [hg_apply]
     refine norm_nsmul_eq_of_le ?_
@@ -889,7 +892,7 @@ theorem exists_step {u : ℕ → ℤ}
   obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 (mem_seqSubgroup.1 hgS).2 e he
   refine ⟨g, hgS, max N (max (b + 1) (k0 + 1)), by omega, hg_norm, hhead, fun k hk => ?_,
     k0, hk0b, by omega, hgk0⟩
-  simpa using hN k (le_trans (le_max_left _ _) hk)
+  simpa only [dist_zero_right] using hN k (le_trans (le_max_left _ _) hk)
 
 end TopologyByExample.CharacterizedFSigma
 
@@ -1177,23 +1180,25 @@ def flipOn (N : ℕ) (p b : Z) (z : Z) : Z :=
 
 theorem flipOn_of_not_mem {N : ℕ} {p b z : Z} (hz : z ∉ U N p) : flipOn N p b z = z := by
   funext i j
-  simp [flipOn, boolIndicator, hz]
+  simp only [flipOn, boolIndicator, hz, ↓reduceIte, Bool.false_and, Bool.bne_false]
 
 theorem flipOn_mem {N : ℕ} {p b z : Z} (hb : b ∈ U N p) (hz : z ∈ U N p) :
     flipOn N p b z ∈ U N p := by
   intro i hi j hj
-  simp [flipOn, boolIndicator, hz, hb i hi j hj, hz i hi j hj]
+  simp only [flipOn, hz i hi j hj, boolIndicator, hz, ↓reduceIte, hb i hi j hj, bne_self_eq_false,
+      Bool.and_false, Bool.bne_false]
 
 theorem flipOn_flipOn {N : ℕ} {p b : Z} (hb : b ∈ U N p) (z : Z) :
     flipOn N p b (flipOn N p b z) = z := by
   by_cases hz : z ∈ U N p
   · funext i j
-    simp [flipOn, boolIndicator, hz, flipOn_mem hb hz]
+    simp only [flipOn, boolIndicator, hz, ↓reduceIte, Bool.true_and, flipOn_mem hb hz,
+        Bool.bne_self_right]
   · rw [flipOn_of_not_mem hz, flipOn_of_not_mem hz]
 
 theorem flipOn_self (N : ℕ) (p b : Z) : flipOn N p b p = b := by
   funext i j
-  simp [flipOn, boolIndicator, mem_U_self]
+  simp only [flipOn, boolIndicator, mem_U_self, ↓reduceIte, Bool.true_and, Bool.bne_self_left]
 
 theorem continuous_flipOn (N : ℕ) (p b : Z) : Continuous (flipOn N p b) := by
   have hI : Continuous (U N p).boolIndicator :=

@@ -135,7 +135,8 @@ theorem t2Space_of_t1_firstCountable_coherent_baire [CoherentSpace X] : T2Space 
     exact eventually_atTop.mpr ⟨n, fun m hm ↦ hn (ha hm (hw m)).2⟩
   have hsat (A : Set X) : IsSaturated A :=
     isSaturated_iff_forall_specLE.mpr fun a ha b hab ↦ by
-      have : a = b := by simpa [SpecLE] using hab
+      have : a = b := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+          IsClosed.closure_eq, mem_singleton_iff] using hab
       exact this ▸ ha
   have hc := CoherentSpace.isCompact_inter _ _ h₁.isCompact_insert_range (hsat _)
     h₂.isCompact_insert_range (hsat _)
@@ -670,7 +671,7 @@ theorem isScottOpenOpenFilter_nhdsOpens (K : CompactSaturated X) :
     fun _ hU _ hV ↦ ⟨hU.1.inter hV.1, subset_inter hU.2 hV.2⟩, ?_⟩
   intro 𝒟 h𝒟ne h𝒟dir h𝒟open hcov
   have hKcov : K.val ⊆ ⋃ D ∈ 𝒟, D := by
-    simpa [sUnion_eq_biUnion] using hcov.2
+    simpa only [sUnion_eq_biUnion] using hcov.2
   obtain ⟨𝒢, h𝒢sub, h𝒢fin, hKsub⟩ :=
     K.property.1.elim_finite_subcover_image (fun D hD ↦ h𝒟open D hD) hKcov
   obtain ⟨D, hD𝒟, hDbound⟩ :=
@@ -713,7 +714,7 @@ theorem hofmannMisloveEquiv_symm_subset_iff [SoberSpace X] (ℱ₁ ℱ₂ : Scot
   · intro h
     have hiff := hofmannMisloveEquiv_subset_iff (hofmannMisloveEquiv.symm ℱ₂)
       (hofmannMisloveEquiv.symm ℱ₁)
-    simpa using hiff.1 h
+    simpa only [Subtype.coe_le_coe, ge_iff_le, Equiv.apply_symm_apply] using hiff.1 h
 
 end HofmannMislove
 
@@ -864,7 +865,7 @@ theorem locallyCompactSpace_of_wellFiltered_of_coreCompact [WellFilteredSpace X]
       obtain ⟨n, hn⟩ := exists_subset_of_iInter_wayBelowOpen_subset (fun k ↦ (Wseq k).property.1)
         hstep_wb (isOpen_iUnion hW) hcov
       have hcov' : (Wseq n).val ⊆ ⋃₀ (range W) := by
-        simpa [sUnion_range] using hn
+        simpa only [sUnion_range] using hn
       obtain ⟨𝒢, h𝒢sub, h𝒢fin, hcov1⟩ :=
         (hstep_wb n).2 (range W) (by rintro _ ⟨i, rfl⟩; exact hW i) hcov'
       classical
@@ -998,8 +999,8 @@ theorem specWayBelow_iff_mem_interior_saturation [CSpace X] [DSpace X] {y x : X}
       obtain ⟨z₃, ⟨h1, h2⟩, hz₃⟩ :=
         CSpace.exists_mem_interior_saturation _ hopen x ⟨hz₁, hz₂⟩
       refine ⟨z₃, hz₃, ?_, ?_⟩
-      · simpa [saturation_singleton_eq] using interior_subset h1
-      · simpa [saturation_singleton_eq] using interior_subset h2
+      · simpa only [saturation_singleton_eq, mem_ofPred_eq] using interior_subset h1
+      · simpa only [saturation_singleton_eq, mem_ofPred_eq] using interior_subset h2
     have hDxlub : IsSpecLUB Dx x := by
       refine ⟨fun z hz ↦ by simpa [saturation_singleton_eq] using interior_subset hz, fun u hu ↦ ?_⟩
       by_contra hnot
@@ -1042,8 +1043,8 @@ theorem cSpace_dSpace_iff_continuousDcpo_scott :
         obtain ⟨z₃, ⟨h1, h2⟩, hz₃⟩ :=
           CSpace.exists_mem_interior_saturation _ hopen x ⟨hz₁, hz₂⟩
         refine ⟨z₃, hz₃, ?_, ?_⟩
-        · simpa [saturation_singleton_eq] using interior_subset h1
-        · simpa [saturation_singleton_eq] using interior_subset h2
+        · simpa only [saturation_singleton_eq, mem_ofPred_eq] using interior_subset h1
+        · simpa only [saturation_singleton_eq, mem_ofPred_eq] using interior_subset h2
       · refine ⟨fun z hz ↦ by simpa [saturation_singleton_eq] using interior_subset hz,
           fun u hu ↦ ?_⟩
         by_contra hnot
@@ -1063,7 +1064,7 @@ theorem cSpace_dSpace_iff_continuousDcpo_scott :
       obtain ⟨d, hdD, hwd⟩ := hws D hDne hDdir s hs (specLE_refl s)
       exact ⟨d, hdD, hyw.mono (specLE_refl y) hwd⟩
     have hWsub : {z : X | SpecWayBelow y z} ⊆ saturation ({y} : Set X) := fun z hz ↦ by
-      simpa [saturation_singleton_eq] using hz.specLE
+      simpa only [saturation_singleton_eq, mem_ofPred_eq] using hz.specLE
     exact ⟨y, hyU, interior_maximal hWsub hWopen hyx⟩
 
 /-- **Algebraic domain characterisation (Erné / Lawson / Scott)**: a topological space is a
@@ -1080,7 +1081,7 @@ theorem bSpace_dSpace_iff_algebraicDcpo_scott :
       constructor
       · intro hyint
         have hsub : saturation ({y} : Set X) ⊆ interior (saturation ({y} : Set X)) := fun z hz ↦ by
-          have hyz : SpecLE y z := by simpa [saturation_singleton_eq] using hz
+          have hyz : SpecLE y z := by simpa only [saturation_singleton_eq, mem_ofPred_eq] using hz
           exact specLE_iff_forall_isOpen.1 hyz _ isOpen_interior hyint
         rw [← subset_antisymm interior_subset hsub]
         exact isOpen_interior
@@ -1093,7 +1094,7 @@ theorem bSpace_dSpace_iff_algebraicDcpo_scott :
     · have hEq : {y : X | SpecWayBelow y y ∧ SpecLE y x} =
           {y : X | IsOpen (saturation ({y} : Set X)) ∧ x ∈ saturation ({y} : Set X)} := by
         ext y
-        simp [hcomp_iff y, saturation_singleton_eq]
+        simp only [mem_ofPred_eq, hcomp_iff y, saturation_singleton_eq]
       rw [hEq]
       refine ⟨?_, ?_, ?_⟩
       · obtain ⟨y, _, hopen, hmem⟩ := BSpace.exists_open_saturation univ isOpen_univ x trivial
@@ -1102,8 +1103,8 @@ theorem bSpace_dSpace_iff_algebraicDcpo_scott :
         obtain ⟨z, ⟨hz1, hz2⟩, hzopen, hzmem⟩ :=
           BSpace.exists_open_saturation _ (h1open.inter h2open) x ⟨h1mem, h2mem⟩
         refine ⟨z, ⟨hzopen, hzmem⟩, ?_, ?_⟩
-        · simpa [saturation_singleton_eq] using hz1
-        · simpa [saturation_singleton_eq] using hz2
+        · simpa only [saturation_singleton_eq, mem_ofPred_eq] using hz1
+        · simpa only [saturation_singleton_eq, mem_ofPred_eq] using hz2
       · refine ⟨fun y hy ↦ by simpa [saturation_singleton_eq] using hy.2, fun u hu ↦ ?_⟩
         by_contra hnot
         obtain ⟨y, hyu, hyopen, hymem⟩ :=
@@ -1118,7 +1119,7 @@ theorem bSpace_dSpace_iff_algebraicDcpo_scott :
     have hyopen : IsOpen (saturation ({y} : Set X)) := by
       rw [hscott.isOpen_iff_isScottOpenSpec]
       refine ⟨isSaturated_saturation {y}, fun D hDne hDdir s hs hys ↦ ?_⟩
-      have hys' : SpecLE y s := by simpa [saturation_singleton_eq] using hys
+      have hys' : SpecLE y s := by simpa only [saturation_singleton_eq, mem_ofPred_eq] using hys
       obtain ⟨d, hdD, hyd⟩ := hycomp D hDne hDdir s hs hys'
       exact ⟨d, hdD, by simpa [saturation_singleton_eq] using hyd⟩
     exact ⟨y, hyU, hyopen, by simpa [saturation_singleton_eq] using hyx⟩
@@ -1160,7 +1161,7 @@ theorem alexandrov_dSpace_iff_noStrictAscChain [T0Space X] [AlexandrovDiscrete X
     obtain ⟨s, hs, hscl⟩ := hD.exists_lub_and_mem_closure D ⟨f 0, 0, rfl⟩ hDdir
     obtain ⟨_, hmem, ⟨k, rfl⟩⟩ :=
       mem_closure_iff.1 hscl (saturation ({s} : Set X)) (hopen_sat s) (mem_saturation_singleton s)
-    have hsk : SpecLE s (f k) := by simpa [saturation_singleton_eq] using hmem
+    have hsk : SpecLE s (f k) := by simpa only [saturation_singleton_eq, mem_ofPred_eq] using hmem
     have hk1s : SpecLE (f (k + 1)) s := hs.1 _ ⟨k + 1, rfl⟩
     have hEq : f (k + 1) = f k := SpecLE.antisymm (hk1s.trans hsk) (hf k).1
     exact (hf k).2 hEq.symm
@@ -1202,7 +1203,7 @@ theorem alexandrov_noetherian_iff_finite_minimals [AlexandrovDiscrete X] :
       exact mem_iUnion₂.2 ⟨x, hFsetFin.mem_toFinset.2 hxF, hzx⟩
     · refine iUnion₂_subset fun x hx z hz ↦ ?_
       have hxU : x ∈ U := hFsetU (hFsetFin.mem_toFinset.1 hx)
-      have hxz : SpecLE x z := by simpa [saturation_singleton_eq] using hz
+      have hxz : SpecLE x z := by simpa only [saturation_singleton_eq, mem_ofPred_eq] using hz
       exact isSaturated_iff_forall_specLE.1 hUsat x hxU z hxz
   · intro hfin
     rw [noetherianSpace_iff_opens]
@@ -1256,11 +1257,11 @@ theorem continuous_sierpinskiSpace_iff {Y : Type*} [TopologicalSpace Y] {f : Y �
   · intro hf
     have htrue : IsOpen ({True} : Set Prop) :=
       TopologicalSpace.isOpen_generateFrom_of_mem rfl
-    simpa using htrue.preimage hf
+    simpa only [preimage_singleton_true] using htrue.preimage hf
   · intro hf
     rw [continuous_generateFrom_iff]
     rintro _ rfl
-    simpa using hf
+    simpa only [preimage_singleton_true] using hf
 
 /-- The Scott topology on the open-set lattice `Opens X`: `𝒪 ⊆ Opens X` is open iff it is
 upward-closed and meets every nonempty directed family of open sets whose union lies in `𝒪`. -/
@@ -1415,7 +1416,8 @@ theorem coreCompactSpace_of_exponentiable_sierpinski (hexp : IsExponentiableSier
         refine (isOpen_univ.prod U.isOpen).union (IsOpen.prod ?_ V.isOpen)
         refine ⟨{True}, TopologicalSpace.isOpen_generateFrom_of_mem rfl, ?_⟩
         ext ⟨p⟩
-        simp
+        simp only [preimage_singleton_true, mem_ofPred_eq, mem_singleton_iff, ULift.up.injEq,
+            eq_iff_iff, iff_true]
       have hg := hcurry (ULift.{u} Prop) f hf
       have hpre : IsOpen (curryOpens f hf ⁻¹' 𝒪) := hg.isOpen_preimage 𝒪 h𝒪
       obtain ⟨S, hSopen, hSeq⟩ := hpre
@@ -1424,7 +1426,8 @@ theorem coreCompactSpace_of_exponentiable_sierpinski (hexp : IsExponentiableSier
           have hEqU : curryOpens f hf ⟨False⟩ = U := by
             apply Opens.ext
             ext x
-            simp [curryOpens, f]
+            simp only [curryOpens, Opens.carrier_eq_coe, SetLike.mem_coe, false_and, or_false,
+                SetLike.setOfPred_mem_eq, Opens.mk_coe, f]
           change curryOpens f hf ⟨False⟩ ∈ 𝒪
           rw [hEqU]
           exact hU𝒪
@@ -1474,7 +1477,8 @@ theorem coreCompactSpace_of_exponentiable_sierpinski (hexp : IsExponentiableSier
           · exact (le_sSup hD₀𝒟) hw
           · exact hD hw
         | some D =>
-          have hAopen : IsOpen ({some D} : Set (Option 𝒟)) := fun h ↦ by simp at h
+          have hAopen : IsOpen ({some D} : Set (Option 𝒟)) := fun h ↦ by simp only [
+              mem_singleton_iff, reduceCtorEq] at h
           refine ⟨{some D}, D.val.carrier, hAopen, D.val.isOpen, rfl, hx, ?_⟩
           rintro ⟨z, w⟩ ⟨rfl, hw⟩
           exact hw
@@ -1604,7 +1608,7 @@ theorem patchTopology_compact_t2 [StablyCompactSpace X] :
         refine mem_iUnion₂.2 ⟨Cᶜ, ⟨hCcl.isOpen_compl, fun hmem ↦ ?_⟩, hyC⟩
         have hempty : (∅ : Set X) ∈ (𝒰 : Filter X) := by
           have := Filter.inter_mem hC𝒰 hmem
-          simp at this
+          simp only [inf_compl_self, bot_eq_empty, empty_notMem] at this
         exact Filter.empty_notMem (𝒰 : Filter X) hempty
       obtain ⟨ℱ, hℱsub, hℱfin, hKcov⟩ :=
         hK.1.elim_finite_subcover_image (fun U (hU : U ∈ 𝒰bad) ↦ hU.1) hcov
@@ -1620,7 +1624,8 @@ theorem patchTopology_compact_t2 [StablyCompactSpace X] :
         | @insert A s _ ih =>
           intro h
           have h' : A ∪ ⋃ U ∈ s, U ∈ (𝒰 : Filter X) := by
-            simpa [Finset.mem_insert] using h
+            simpa only [Ultrafilter.mem_coe, Ultrafilter.union_mem_iff, Finset.mem_insert,
+                iUnion_iUnion_eq_or_left] using h
           rcases Ultrafilter.union_mem_iff.1 h' with hA | hs
           · exact ⟨A, Finset.mem_insert_self A s, hA⟩
           · obtain ⟨U, hUs, hU⟩ := ih hs
@@ -1628,7 +1633,7 @@ theorem patchTopology_compact_t2 [StablyCompactSpace X] :
       have hunion_fin : (⋃ U ∈ hℱfin.toFinset, U) ∈ (𝒰 : Filter X) := by
         convert hunion_mem using 1
         ext z
-        simp [hℱfin.mem_toFinset]
+        simp only [hℱfin.mem_toFinset, mem_iUnion, exists_prop]
       obtain ⟨U, hUfin, hU𝒰⟩ := hex_mem hℱfin.toFinset hunion_fin
       exact (hℱsub (hℱfin.mem_toFinset.1 hUfin)).2 hU𝒰
     obtain ⟨x, hxInter, hxF⟩ := not_subset.1 hnot
@@ -1649,7 +1654,7 @@ theorem patchTopology_compact_t2 [StablyCompactSpace X] :
       by_contra hnotmem
       have hKmem : K ∈ (𝒰 : Filter X) := by
         have := 𝒰.compl_mem_iff_notMem.2 hnotmem
-        simpa using this
+        simpa only [Ultrafilter.mem_coe, compl_compl] using this
       exact hxS (hxInter K ⟨hKcomp, hKsat, hKmem⟩)
   · refine @T2Space.mk X (patchTopology X) fun x y hxy ↦ ?_
     have hnot : ¬ (SpecLE x y ∧ SpecLE y x) := fun ⟨h1, h2⟩ ↦ hxy (SpecLE.antisymm h1 h2)
@@ -1892,7 +1897,7 @@ theorem kleene_leastFixedPoint [DSpace X] {bot : X} (hbot : ∀ x : X, SpecLE bo
     refine hs.2 (f s) ?_
     rintro _ ⟨n, rfl⟩
     have h1 : SpecLE (f^[n] bot) (f (f^[n] bot)) := by
-      simpa [Function.iterate_succ_apply'] using hstep n
+      simpa only [Function.iterate_succ_apply'] using hstep n
     have h2 : SpecLE (f (f^[n] bot)) (f s) := (hs.1 _ ⟨n, rfl⟩).map hf
     exact h1.trans h2
   have hfs_le : SpecLE (f s) s := by

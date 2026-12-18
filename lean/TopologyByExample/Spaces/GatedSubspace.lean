@@ -55,7 +55,8 @@ theorem projBlock_hasConnectedFibers : HasConnectedFibers projBlock := by
     · intro hp
       apply Subtype.ext
       refine Prod.ext hp (funext fun i ↦ ?_)
-      simp [r0, Gated.Iteration.restrict, cut, x0]
+      simp only [Iteration.restrict, cut, mem_empty_iff_false, ↓reduceIte, ContinuousMap.coe_mk,
+          r0, x0]
     · intro hp
       exact congrArg (fun q : K rules ∅ ↦ q.val.1) hp
   rw [heq]
@@ -103,7 +104,7 @@ private theorem lindelofSpace_preimage_projNat (N : Set (ℕ → I)) [LindelofSp
         rw [p.property]
         exact p.val.2.property }
   refine isLindelof_univ_iff.mp ?_
-  simpa [e.symm.surjective.range_eq] using isLindelof_univ.image e.symm.continuous
+  simpa only [image_univ, e.symm.surjective.range_eq] using isLindelof_univ.image e.symm.continuous
 
 /-! ### Base subsets of `Block` and `ℕ → I` -/
 
@@ -152,10 +153,10 @@ private theorem continuous_seg (a b : I) : Continuous (seg a b) :=
       (continuous_subtypeVal.mul continuous_const)) _
 
 private theorem seg_zero (a b : I) : seg a b 0 = a := by
-  ext; simp [seg]
+  ext; simp only [seg, Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, Subtype.coe_eta]
 
 private theorem seg_one (a b : I) : seg a b 1 = b := by
-  ext; simp [seg]
+  ext; simp only [seg, Icc.coe_one, sub_self, zero_mul, one_mul, zero_add, Subtype.coe_eta]
 
 private theorem seg_coe (a b t : I) :
     (seg a b t : ℝ) = (1 - (t : ℝ)) * (a : ℝ) + (t : ℝ) * (b : ℝ) := rfl
@@ -201,7 +202,7 @@ private theorem exists_rat_in_open_lt_one {l r : ℝ} (hlr : l < r) (hl1 : l < 1
   let a : ℝ := max l 0
   let b : ℝ := min r 1
   have hab : a < b := by
-    dsimp [a, b]
+    dsimp only [a, b]
     rw [max_lt_iff, lt_min_iff, lt_min_iff]
     exact ⟨⟨hlr, hl1⟩, ⟨hr0, by norm_num⟩⟩
   obtain ⟨q, hqa, hqb⟩ := exists_rat_btwn hab
@@ -218,7 +219,7 @@ private theorem exists_ne_rat_in_open_lt_one {l r : ℝ} (hlr : l < r) (hl1 : l 
   let a : ℝ := max l 0
   let b : ℝ := min r 1
   have hab : a < b := by
-    dsimp [a, b]
+    dsimp only [a, b]
     rw [max_lt_iff, lt_min_iff, lt_min_iff]
     exact ⟨⟨hlr, hl1⟩, ⟨hr0, by norm_num⟩⟩
   let m₁ : ℝ := (a + b) / 2
@@ -255,14 +256,15 @@ private theorem isPreconnected_baseMeagre : IsPreconnected baseMeagre := by
         refine ⟨blockPath 0 mid, fun t ↦ ⟨fun n ↦ seg_lt_one (by change (0 : ℝ) < 1; norm_num) ?_,
           Or.inr ⟨0, ?_⟩⟩⟩
         · dsimp [mid]; split_ifs
-          · simpa using hx.1 0
+          · simpa only [unitInterval.coe_lt_one, CharP.cast_eq_zero] using hx.1 0
           · change (0 : ℝ) < 1; norm_num
         · change (seg 0 (mid 1) t : ℝ) = (0 : ℚ)
-          simp [mid, seg]
+          simp only [seg, Icc.coe_zero, mul_zero, one_ne_zero, ↓reduceIte, add_zero, Icc.mk_zero,
+              Rat.cast_zero, mid]
       have h2 : JoinedIn baseMeagre mid x := by
         refine ⟨blockPath mid x, fun t ↦ ⟨fun n ↦ seg_lt_one ?_ (hx.1 n), Or.inl ⟨q, ?_⟩⟩⟩
         · dsimp [mid]; split_ifs
-          · simpa using hx.1 0
+          · simpa only [unitInterval.coe_lt_one, CharP.cast_eq_zero] using hx.1 0
           · change (0 : ℝ) < 1; norm_num
         · change (seg (mid 0) (x 0) t : ℝ) = q
           simp only [mid, ↓reduceIte, seg]
@@ -273,14 +275,15 @@ private theorem isPreconnected_baseMeagre : IsPreconnected baseMeagre := by
         refine ⟨blockPath 0 mid, fun t ↦ ⟨fun n ↦ seg_lt_one (by change (0 : ℝ) < 1; norm_num) ?_,
           Or.inl ⟨0, ?_⟩⟩⟩
         · dsimp [mid]; split_ifs
-          · simpa using hx.1 1
+          · simpa only [unitInterval.coe_lt_one, Nat.cast_one] using hx.1 1
           · change (0 : ℝ) < 1; norm_num
         · change (seg 0 (mid 0) t : ℝ) = (0 : ℚ)
-          simp [mid, seg]
+          simp only [seg, Icc.coe_zero, mul_zero, zero_ne_one, ↓reduceIte, add_zero, Icc.mk_zero,
+              Rat.cast_zero, mid]
       have h2 : JoinedIn baseMeagre mid x := by
         refine ⟨blockPath mid x, fun t ↦ ⟨fun n ↦ seg_lt_one ?_ (hx.1 n), Or.inr ⟨q, ?_⟩⟩⟩
         · dsimp [mid]; split_ifs
-          · simpa using hx.1 1
+          · simpa only [unitInterval.coe_lt_one, Nat.cast_one] using hx.1 1
           · change (0 : ℝ) < 1; norm_num
         · change (seg (mid 1) (x 1) t : ℝ) = q
           simp only [mid, ↓reduceIte, seg]
@@ -373,7 +376,7 @@ private theorem locallyConnectedSpace_baseMeagre : LocallyConnectedSpace baseMea
     have hbs := mem_iInter₂.mp hb s hsS
     simp only [mem_preimage, mem_Ioo, l', r', dite_eq_left hsS] at hbs
     have hmem := hlr_sub s hsS (b s) hbs.1 hbs.2
-    simpa [u, hs₀] using hmem
+    simpa only [hs₀, ↓reduceIte, u] using hmem
   let anchor : Block := fun r ↦ if r = 0 then y0 else if r = 1 then y1 else x.val r
   have hanchorW : anchor ∈ W := mem_iInter₂.mpr fun s hs ↦ by
     simp only [mem_preimage, mem_Ioo, l', r', dite_eq_left hs, anchor]
@@ -403,7 +406,7 @@ private theorem locallyConnectedSpace_baseMeagre : LocallyConnectedSpace baseMea
         · exact mem_iInter₂.mp hanchorW s hs
       have hmidB : ∀ n : ℕ, (mid (n : ℝ) : ℝ) < 1 := fun n ↦ by
         dsimp [mid]; split_ifs with h0
-        · simpa using hyM.1 0
+        · simpa only [unitInterval.coe_lt_one, CharP.cast_eq_zero] using hyM.1 0
         · exact hanchorM.1 n
       have h1 : JoinedIn (W ∩ baseMeagre) anchor mid := by
         refine ⟨blockPath anchor mid, fun t ↦
@@ -431,7 +434,7 @@ private theorem locallyConnectedSpace_baseMeagre : LocallyConnectedSpace baseMea
         · exact mem_iInter₂.mp hanchorW s hs
       have hmidB : ∀ n : ℕ, (mid (n : ℝ) : ℝ) < 1 := fun n ↦ by
         dsimp [mid]; split_ifs with h1
-        · simpa using hyM.1 1
+        · simpa only [unitInterval.coe_lt_one, Nat.cast_one] using hyM.1 1
         · exact hanchorM.1 n
       have h1 : JoinedIn (W ∩ baseMeagre) anchor mid := by
         refine ⟨blockPath anchor mid, fun t ↦
@@ -680,7 +683,7 @@ private theorem containsBetaNat_of_sup {M : Set Block} (hM : baseMeagre ⊆ M) :
   let F : Set Gated.Space := {x | ∀ n : ℕ, x.val.1 (n : ℝ) = 0}
   have hF_closed : IsClosed F := by
     have heq : F = ⋂ n : ℕ, ((fun x : Gated.Space ↦ x.val.1 (n : ℝ)) ⁻¹' {0}) := by
-      ext x; simp [F]
+      ext x; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, F]
     rw [heq]
     exact isClosed_iInter fun n ↦ isClosed_singleton.preimage
       ((continuous_apply (n : ℝ)).comp projBlock.continuous)
@@ -688,19 +691,19 @@ private theorem containsBetaNat_of_sup {M : Set Block} (hM : baseMeagre ⊆ M) :
     change (x.val.1 (n : ℝ) : ℝ) < 1
     rw [hx n]; norm_num, Or.inl ⟨0, by
     change (x.val.1 0 : ℝ) = (0 : ℚ)
-    have h0 : x.val.1 0 = 0 := by simpa using hx 0
+    have h0 : x.val.1 0 = 0 := by simpa only [CharP.cast_eq_zero] using hx 0
     rw [h0]; simp⟩⟩
   have hF_inf : F.Infinite := by
     classical
     let g : I → Gated.Space := fun t ↦ Gated.start (fun r ↦ if r = -1 then t else 0)
     have hginj : Function.Injective g := fun t₁ t₂ h ↦ by
       have h1 := congrArg (fun b : Block ↦ b (-1)) (Gated.start_injective h)
-      simpa using h1
+      simpa only [↓reduceIte] using h1
     have hgrange : range g ⊆ F := by
       rintro _ ⟨t, rfl⟩ n
       change (if (n : ℝ) = -1 then t else 0) = 0
       have hne : (n : ℝ) ≠ -1 := by linarith [Nat.cast_nonneg (α := ℝ) n]
-      simp [hne]
+      simp only [hne, ↓reduceIte]
     exact (infinite_range_of_injective hginj).mono hgrange
   obtain ⟨u, hu⟩ := (Gated.closed_beta F hF_closed hF_inf).out
   let v : Ultrafilter ℕ → ↥(projBlock ⁻¹' M) := fun p ↦ ⟨(u p).val, hF_sub (u p).property⟩
@@ -751,7 +754,7 @@ private theorem not_hasCountableDispersionSet_of_sup {M : Set Block} (hM : baseM
       refine ⟨b₀, hb₀, fun b hb ↦ ⟨blockPath b₀ b, fun t ↦ ?_⟩⟩
       refine ⟨?_, ?_, fun n ↦ seg_lt_one (hb₀.2.2 n) (hb.2.2 n)⟩
       · ext; change (1 - (t : ℝ)) * (b₀ 0 : ℝ) + (t : ℝ) * (b 0 : ℝ) = 0
-        simp [b₀, hb.1]
+        simp only [OfNat.zero_ne_ofNat, ↓reduceIte, Icc.coe_zero, mul_zero, hb.1, add_zero, b₀]
       · ext; change (1 - (t : ℝ)) * (b₀ 2 : ℝ) + (t : ℝ) * (b 2 : ℝ) = (t₂ : ℝ)
         simp only [b₀, ↓reduceIte, hb.2.1]; ring
     exact hpc.isConnected.isPreconnected
@@ -792,7 +795,7 @@ instance : Nontrivial Meagre := by
   have hb₁ : b₁ ∈ baseMeagre := by
     refine ⟨fun n ↦ ?_, Or.inl ⟨0, by simp [b₁]⟩⟩
     have hne : (n : ℝ) ≠ -1 := by linarith [Nat.cast_nonneg (α := ℝ) n]
-    simp [b₁, hne]
+    simp only [hne, ↓reduceIte, Icc.coe_zero, zero_lt_one, b₁]
   refine ⟨⟨Gated.start 0, zero_mem_baseMeagre⟩, ⟨Gated.start b₁, hb₁⟩, fun h ↦ ?_⟩
   have h01 := Gated.start_injective (congrArg Subtype.val h)
   have hv := congrArg (fun b : Block ↦ (b (-1) : ℝ)) h01
@@ -802,7 +805,7 @@ instance : LindelofSpace Meagre := by
   have : LindelofSpace ↥(projNat ⁻¹' natMeagre) := lindelofSpace_preimage_projNat natMeagre
   let e := (Homeomorph.setCongr projBlock_preimage_baseMeagre_eq).symm
   refine isLindelof_univ_iff.mp ?_
-  simpa [e.surjective.range_eq] using isLindelof_univ.image e.continuous
+  simpa only [image_univ, e.surjective.range_eq] using isLindelof_univ.image e.continuous
 
 instance : ParacompactSpace Meagre :=
   paracompactSpace_of_regularSpace_of_lindelofSpace
@@ -956,7 +959,7 @@ instance : Nontrivial Baire := by
   let b₁ : Block := fun r ↦ if r = -1 then 1 else 0
   have hb₁ : b₁ ∈ baseBaire := fun n ↦ by
     have hne : (n : ℝ) ≠ -1 := by linarith [Nat.cast_nonneg (α := ℝ) n]
-    simp [b₁, hne]
+    simp only [hne, ↓reduceIte, Icc.coe_zero, zero_lt_one, b₁]
   refine ⟨⟨Gated.start 0, baseMeagre_subset_baseBaire zero_mem_baseMeagre⟩,
     ⟨Gated.start b₁, hb₁⟩, fun h ↦ ?_⟩
   have h01 := Gated.start_injective (congrArg Subtype.val h)
@@ -1003,7 +1006,8 @@ instance : BaireSpace Baire := by
     isOpen_Iio.preimage
       (continuous_subtypeVal.comp ((continuous_apply (n : ℝ)).comp projBlock.continuous))
   have hG_inter : projBlock ⁻¹' baseBaire = ⋂ n : ℕ, G n := by
-    ext x; simp [G, baseBaire, projBlock]
+    ext x; simp only [projBlock, ContinuousMap.coe_mk, baseBaire, unitInterval.coe_lt_one,
+        preimage_ofPred_eq, mem_ofPred_eq, mem_iInter, G]
   have hG_dense : ∀ n : ℕ, Dense (G n) := fun n ↦
     hdense.mono (hG_inter ▸ iInter_subset G n)
   refine ⟨fun f hf_open hf_dense ↦ ?_⟩

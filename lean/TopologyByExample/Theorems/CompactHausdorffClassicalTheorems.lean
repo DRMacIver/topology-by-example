@@ -220,8 +220,8 @@ theorem arhangelskii_firstCountable_compact_t2 [CompactSpace X] [T2Space X]
         intro u
         dsimp only [pick]
         split_ifs
-        · simp
-        · simp
+        · simp only [compl_iUnion, mk_fintype, Fintype.card_unique, Nat.cast_one, Std.le_refl]
+        · simp only [mk_eq_zero, zero_le]
       let W : Set X :=
         ⋃ u : Finset (↥S × ULift.{u} ℕ), pick (u.image fun p ↦ (p.1.val, p.2.down))
       have hW : #W ≤ 𝔠 := by
@@ -529,7 +529,7 @@ private theorem linearlyOrderable_of_clopen_union [CompactSpace X]
         split_ifs <;> rfl
       right_inv := fun s ↦ by
         cases s with
-        | inl a => simp [a.property]
+        | inl a => simp only [a.property, ↓reduceDIte, Subtype.coe_eta]
         | inr b =>
           have hb : b.val ∉ K₁ := disjoint_right.1 hdisj b.property
           simp [hb] }
@@ -692,7 +692,7 @@ private theorem linearlyOrderable_of_clopen_shells [CompactSpace X] [T2Space X]
         · rfl
       right_inv := fun t ↦ by
         cases t with
-        | top => simp
+        | top => simp only [↓reduceDIte]
         | elt n s =>
           have hsx : s.val ≠ x := fun h ↦ hxnotS n (h ▸ s.property)
           dsimp only
@@ -714,7 +714,8 @@ private theorem linearlyOrderable_of_clopen_shells [CompactSpace X] [T2Space X]
     · cases t with
       | top =>
         have hEq : e ⁻¹' Ioi (ShellOrder.top : ShellOrder (fun n ↦ ↥(S n))) = ∅ := by
-          ext y; simp [Ioi, LT.lt, shellOrderLt]
+          ext y; simp only [Ioi, LT.lt, shellOrderLt, ofPred_false, preimage_empty,
+              mem_empty_iff_false]
         rw [hEq]; exact isOpen_empty
       | elt n s =>
         have hEq : e ⁻¹' Ioi (ShellOrder.elt n s : ShellOrder (fun n ↦ ↥(S n))) =

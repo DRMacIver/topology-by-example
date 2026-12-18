@@ -56,18 +56,18 @@ def spoke (i : ι) (t : I) : CWStar ι :=
   else pt i ⟨t.val, lt_of_le_of_ne t.property.1 (Ne.symm h), t.property.2⟩
 
 lemma spoke_zero (i : ι) : spoke i 0 = center := by
-  simp [spoke]
+  simp only [spoke, Icc.coe_zero, ↓reduceDIte]
 
 lemma spoke_of_pos (i : ι) {t : I} (ht : 0 < t.val) :
     spoke i t = pt i ⟨t.val, ht, t.property.2⟩ := by
-  simp [spoke, ht.ne']
+  simp only [spoke, ht.ne', ↓reduceDIte]
 
 lemma spoke_injective (i : ι) : Injective (spoke i) := by
   intro t₁ t₂ h
   by_cases h1 : t₁.val = 0 <;> by_cases h2 : t₂.val = 0
   · exact Subtype.ext (h1.trans h2.symm)
-  · simp [spoke, h1, h2] at h
-  · simp [spoke, h1, h2] at h
+  · simp only [spoke, h1, ↓reduceDIte, h2, reduceCtorEq] at h
+  · simp only [spoke, h1, ↓reduceDIte, h2, reduceCtorEq] at h
   · simp only [spoke, h1, h2, ↓reduceDIte, pt.injEq, Subtype.mk.injEq] at h
     exact Subtype.ext h.2
 
@@ -75,7 +75,7 @@ lemma spoke_injective (i : ι) : Injective (spoke i) := by
 def tip (i : ι) : CWStar ι := spoke i 1
 
 lemma tip_eq (i : ι) : tip i = pt i ⟨1, zero_lt_one, le_rfl⟩ := by
-  simp [tip, spoke]
+  simp only [tip, spoke, Icc.coe_one, one_ne_zero, ↓reduceDIte, Ioc.mk_one]
 
 /-- The CW (weak) topology on `CWStar ι` coinduced by all spoke inclusions `spoke i`. -/
 instance instTopologicalSpace : TopologicalSpace (CWStar ι) :=
@@ -83,7 +83,7 @@ instance instTopologicalSpace : TopologicalSpace (CWStar ι) :=
 
 lemma isOpen_iff (U : Set (CWStar ι)) :
     IsOpen U ↔ ∀ i : ι, IsOpen (spoke i ⁻¹' U) := by
-  simp [isOpen_iSup_iff, isOpen_coinduced]
+  simp only [isOpen_iSup_iff, isOpen_coinduced]
 
 lemma isClosed_iff (F : Set (CWStar ι)) :
     IsClosed F ↔ ∀ i : ι, IsClosed (spoke i ⁻¹' F) := by
@@ -116,13 +116,13 @@ lemma retract_spoke_self (i₀ : ι) (t : I) : retract i₀ (spoke i₀ t) = t :
   classical
   by_cases ht : t.val = 0
   · simp only [spoke, ht, ↓reduceDIte, retract]; exact Subtype.ext ht.symm
-  · simp [spoke, ht, retract]
+  · simp only [retract, spoke, ht, ↓reduceDIte, ↓reduceIte, Subtype.coe_eta]
 
 lemma retract_spoke_ne {i₀ i : ι} (h : i ≠ i₀) (t : I) : retract i₀ (spoke i t) = 0 := by
   classical
   by_cases ht : t.val = 0
-  · simp [spoke, ht, retract]
-  · simp [spoke, ht, retract, h]
+  · simp only [retract, spoke, ht, ↓reduceDIte]
+  · simp only [retract, spoke, ht, ↓reduceDIte, h, ↓reduceIte]
 
 lemma continuous_retract (i₀ : ι) : Continuous (retract i₀) := by
   classical
@@ -179,7 +179,7 @@ lemma isOpen_openSpoke (i : ι) : IsOpen {x : CWStar ι | ∃ r, x = pt i r} := 
       · rintro ⟨r, hr⟩
         by_contra hle
         have h0 : t.val = 0 := le_antisymm (not_lt.mp hle) t.property.1
-        simp [spoke, h0] at hr
+        simp only [spoke, h0, ↓reduceDIte, reduceCtorEq] at hr
       · intro ht
         exact ⟨⟨t.val, ht, t.property.2⟩, spoke_of_pos j ht⟩
     rw [heq]
@@ -189,8 +189,8 @@ lemma isOpen_openSpoke (i : ι) : IsOpen {x : CWStar ι | ∃ r, x = pt i r} := 
       simp only [mem_preimage, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_exists]
       intro r hr
       by_cases ht : t.val = 0
-      · simp [spoke, ht] at hr
-      · simp [spoke, ht, hj] at hr
+      · simp only [spoke, ht, ↓reduceDIte, reduceCtorEq] at hr
+      · simp only [spoke, ht, ↓reduceDIte, pt.injEq, hj, false_and] at hr
     rw [heq]; exact isOpen_empty
 
 /-- Star neighbourhood around `center` with per-spoke radii `δ : ι → ℝ`. -/
@@ -204,8 +204,8 @@ lemma isOpen_starNbhd {δ : ι → ℝ} (hδ : ∀ i, 0 < δ i) : IsOpen (starNb
     ext t
     simp only [mem_preimage, starNbhd, mem_ofPred_eq]
     by_cases ht : t.val = 0
-    · simp [spoke, ht, hδ i]
-    · simp [spoke, ht]
+    · simp only [spoke, ht, ↓reduceDIte, hδ i]
+    · simp only [spoke, ht, ↓reduceDIte]
   rw [heq]
   exact isOpen_Iio.preimage continuous_subtypeVal
 
@@ -213,7 +213,7 @@ lemma exists_starNbhd_subset {U : Set (CWStar ι)} (hUo : IsOpen U) (hc : center
     ∃ δ : ι → ℝ, (∀ i, 0 < δ i) ∧ starNbhd δ ⊆ U := by
   have h1 : ∀ i : ι, ∃ d : ℝ, 0 < d ∧ ∀ t : I, t.val < d → spoke i t ∈ U := fun i ↦ by
     have hopen : IsOpen (spoke i ⁻¹' U) := (isOpen_iff U).mp hUo i
-    have h0 : (0 : I) ∈ spoke i ⁻¹' U := by simpa [spoke_zero] using hc
+    have h0 : (0 : I) ∈ spoke i ⁻¹' U := by simpa only [mem_preimage, spoke_zero] using hc
     obtain ⟨d, hdpos, hball⟩ := Metric.isOpen_iff.mp hopen 0 h0
     refine ⟨d, hdpos, fun t ht ↦ hball ?_⟩
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
@@ -245,8 +245,8 @@ lemma scale_spoke (s : I) (i : ι) (t : I) :
       mul_nonneg s.property.1 t.property.1,
       (mul_le_of_le_one_left t.property.1 s.property.2).trans t.property.2⟩ := by
   by_cases ht : t.val = 0
-  · simp [spoke, ht, scale]
-  · simp [spoke, ht, scale]
+  · simp only [scale, spoke, ht, ↓reduceDIte, mul_zero]
+  · simp only [scale, spoke, ht, ↓reduceDIte, mul_eq_zero, Icc.coe_eq_zero, or_false]
 
 lemma continuous_scale : Continuous (fun p : I × CWStar ι ↦ scale p.1 p.2) := by
   rw [continuous_iff_continuousAt]
@@ -267,7 +267,7 @@ lemma continuous_scale : Continuous (fun p : I × CWStar ι ↦ scale p.1 p.2) :
     | pt i r =>
       have hp : r.val < δ i := hx
       by_cases hs : s.val = 0
-      · simp [scale, spoke, hs, starNbhd]
+      · simp only [starNbhd, scale, spoke, hs, zero_mul, ↓reduceDIte, mem_ofPred_eq]
       · have hpos : 0 < s.val * r.val :=
           mul_pos (lt_of_le_of_ne s.property.1 (Ne.symm hs)) r.property.1
         simp only [scale, spoke, hpos.ne', ↓reduceDIte, starNbhd]
@@ -298,12 +298,12 @@ lemma continuous_scale : Continuous (fun p : I × CWStar ι ↦ scale p.1 p.2) :
     have hx₀V : pt i r ∈ V := by
       refine ⟨⟨r, rfl⟩, ?_⟩
       change retract i (pt i r) ∈ B
-      have hret : retract i (pt i r) = rI := by classical simp [retract, rI]
+      have hret : retract i (pt i r) = rI := by classical simp only [retract, ↓reduceIte, rI]
       rw [hret]; exact hrB
     refine Filter.mem_of_superset (prod_mem_nhds (hAo.mem_nhds hs₀A) (hVo.mem_nhds hx₀V)) ?_
     rintro ⟨s, x⟩ ⟨hs, ⟨t, rfl⟩, htB⟩
     have ht_eq : retract i (pt i t) = ⟨t.val, t.property.1.le, t.property.2⟩ := by
-      classical simp [retract]
+      classical simp only [retract, ↓reduceIte]
     change retract i (pt i t) ∈ B at htB
     rw [ht_eq] at htB
     have hsp : spoke i ⟨t.val, t.property.1.le, t.property.2⟩ = pt i t :=
@@ -324,7 +324,8 @@ theorem contractibleSpace : ContractibleSpace (CWStar ι) :=
       map_one_left := fun x ↦ by
         cases x with
         | center => rfl
-        | pt i r => simp [scale, spoke, r.property.1.ne']
+        | pt i r => simp only [scale, spoke, Icc.coe_one, one_mul, r.property.1.ne', ↓reduceDIte,
+            Subtype.coe_eta, ContinuousMap.id_apply]
     }⟩
     right_inv := ⟨ContinuousMap.Homotopy.refl _⟩
   }⟩⟩
@@ -337,7 +338,8 @@ theorem admitsHSpaceStructure : AdmitsHSpaceStructure (CWStar ι) :=
     map_one_left := fun x ↦ by
       cases x with
       | center => rfl
-      | pt i r => simp [scale, spoke, r.property.1.ne']
+      | pt i r => simp only [scale, spoke, Icc.coe_one, one_mul, r.property.1.ne', ↓reduceDIte,
+          Subtype.coe_eta, ContinuousMap.id_apply]
     prop' := fun _ x hx ↦ by rw [mem_singleton_iff] at hx; subst hx; rfl
   }
 
@@ -349,7 +351,7 @@ theorem fixedPointProperty : FixedPointProperty (CWStar ι) := by
   | pt i₀ r₀ =>
     let g : I → I := fun t ↦ retract i₀ (f (spoke i₀ t))
     have hg : Continuous g := (continuous_retract i₀).comp (hf.comp (continuous_spoke i₀))
-    have h0 : (0 : ℝ) ≤ (g 0 : ℝ) - (0 : ℝ) := by simp [(g 0).property.1]
+    have h0 : (0 : ℝ) ≤ (g 0 : ℝ) - (0 : ℝ) := by simp only [sub_zero, (g 0).property.1]
     have h1 : (g 1 : ℝ) - (1 : ℝ) ≤ 0 := by linarith [(g 1).property.2]
     have hcont : Continuous (fun t : I ↦ (g t : ℝ) - (t : ℝ)) :=
       (continuous_subtypeVal.comp hg).sub continuous_subtypeVal
@@ -359,7 +361,7 @@ theorem fixedPointProperty : FixedPointProperty (CWStar ι) := by
     refine ⟨spoke i₀ t₀, ?_⟩
     cases hfx : f (spoke i₀ t₀) with
     | center =>
-      have ht0 : t₀ = 0 := by rw [← hfix_g]; simp [g, hfx, retract]
+      have ht0 : t₀ = 0 := by rw [← hfix_g]; simp only [retract, hfx, g]
       subst ht0
       rw [spoke_zero, hfc] at hfx
       cases hfx
@@ -367,10 +369,10 @@ theorem fixedPointProperty : FixedPointProperty (CWStar ι) := by
       by_cases hji : j = i₀
       · subst hji
         have hs_eq : (⟨s.val, s.property.1.le, s.property.2⟩ : I) = t₀ := by
-          rw [← hfix_g]; classical simp [g, hfx, retract]
+          rw [← hfix_g]; classical simp only [retract, hfx, ↓reduceIte, g]
         rw [← hs_eq, spoke_of_pos j s.property.1]
       · have ht0 : t₀ = 0 := by
-          rw [← hfix_g]; classical simp [g, hfx, retract, hji]
+          rw [← hfix_g]; classical simp only [retract, hfx, hji, ↓reduceIte, g]
         subst ht0
         rw [spoke_zero, hfc] at hfx
         exact (hji (pt.inj hfx.symm).1).elim
@@ -432,7 +434,7 @@ private def starMap1 (i : ι) : PartialEquiv (Fin 1 → ℝ) (CWStar ι) where
   map_target' := fun x ⟨r, hr1, hxr⟩ ↦ by
     rw [Metric.mem_ball, dist_zero_right, pi_norm_lt_iff zero_lt_one]
     intro j
-    have hret : (retract i x : ℝ) = r.val := by rw [hxr]; simp [retract]
+    have hret : (retract i x : ℝ) = r.val := by rw [hxr]; simp only [retract, ↓reduceIte]
     change |2 * (retract i x : ℝ) - 1| < 1
     rw [hret]
     exact abs_lt.mpr ⟨by linarith [r.property.1], by linarith⟩
@@ -450,7 +452,7 @@ private def starMap1 (i : ι) : PartialEquiv (Fin 1 → ℝ) (CWStar ι) where
     simp only [starTo1, retract_spoke_self, Set.projIcc_of_mem zero_le_one hmem]
     ring
   right_inv' := fun x ⟨r, _, hxr⟩ ↦ by
-    have hret : (retract i x : ℝ) = r.val := by rw [hxr]; simp [retract]
+    have hret : (retract i x : ℝ) = r.val := by rw [hxr]; simp only [retract, ↓reduceIte]
     have heq : (starInv1 i x 0 + 1) / 2 = r.val := by
       change (2 * (retract i x : ℝ) - 1 + 1) / 2 = r.val
       rw [hret]; ring
@@ -571,7 +573,9 @@ theorem cwComplexSpace : CWComplexSpace (CWStar ι) := by
         refine ⟨fun _ ↦ ∅, fun v hv ↦ ?_⟩
         have hv0 : v = 0 := Subsingleton.elim v 0
         subst hv0
-        simp [Pi.norm_def] at hv
+        simp only [Matrix.zero_empty, mem_sphere_iff_norm, sub_self, Pi.norm_def,
+            Finset.univ_eq_empty, Finset.sup_eq_bot_of_isEmpty, bot_eq_zero', NNReal.coe_zero,
+            zero_ne_one] at hv
       | succ n =>
         cases n with
         | zero =>
@@ -579,12 +583,14 @@ theorem cwComplexSpace : CWComplexSpace (CWStar ι) := by
             | 0 => {none, some c}
             | _ + 1 => ∅
           refine ⟨J, fun v hv ↦ ?_⟩
-          have hnorm : ‖v‖ = 1 := by simpa [Metric.mem_sphere, dist_zero_right] using hv
+          have hnorm : ‖v‖ = 1 := by simpa only [Nat.reduceAdd, mem_sphere_iff_norm,
+              sub_zero] using hv
           have hv0 : |v 0| = 1 := by
-            have hle1 : |v 0| ≤ ‖v‖ := by simpa [Real.norm_eq_abs] using norm_le_pi_norm v 0
+            have hle1 : |v 0| ≤ ‖v‖ := by simpa only [Fin.isValue, Nat.reduceAdd,
+                Real.norm_eq_abs] using norm_le_pi_norm v 0
             have hle2 : ‖v‖ ≤ |v 0| := (pi_norm_le_iff_of_nonneg (abs_nonneg _)).mpr fun j ↦ by
               have hj : j = 0 := Fin.ext (by omega)
-              rw [hj]; simp [Real.norm_eq_abs]
+              rw [hj]; simp only [Fin.isValue, Real.norm_eq_abs, Std.le_refl]
             linarith [le_antisymm hle2 hle1]
           rcases abs_eq zero_le_one |>.mp hv0 with hpos | hneg
           · refine Set.mem_iUnion₂.mpr ⟨0, zero_lt_one,
@@ -595,7 +601,7 @@ theorem cwComplexSpace : CWComplexSpace (CWStar ι) := by
               exact Metric.mem_closedBall_self zero_le_one
             · change tip c = starTo1 c v
               have h1 : (v 0 + 1) / 2 = 1 := by linarith
-              simp [starTo1, h1, tip]
+              simp only [Nat.reduceAdd, tip, starTo1, Fin.isValue, h1, projIcc_right, Icc.mk_one]
           · refine Set.mem_iUnion₂.mpr ⟨0, zero_lt_one,
               Set.mem_iUnion₂.mpr ⟨none, Finset.mem_insert_self _ _, ?_⟩⟩
             refine ⟨Fin.elim0, ?_, ?_⟩
@@ -603,14 +609,16 @@ theorem cwComplexSpace : CWComplexSpace (CWStar ι) := by
               exact Metric.mem_closedBall_self zero_le_one
             · change center = starTo1 c v
               have h0 : (v 0 + 1) / 2 = 0 := by linarith
-              simp [starTo1, h0, spoke_zero]
+              simp only [Nat.reduceAdd, starTo1, Fin.isValue, h0, projIcc_left, Icc.mk_zero,
+                  spoke_zero]
         | succ _ => exact c.elim)
     (closed' := fun A _ hA ↦ by
       rw [isClosed_iff]
       intro i
       have h1 : IsClosed (A ∩ range (spoke i)) := by
         rw [← starClosed1 i]; exact hA 1 i
-      have heq : spoke i ⁻¹' A = spoke i ⁻¹' (A ∩ range (spoke i)) := by ext t; simp
+      have heq : spoke i ⁻¹' A = spoke i ⁻¹' (A ∩ range (spoke i)) := by ext t; simp only [
+          mem_preimage, preimage_inter, preimage_range, subset_univ, inf_of_le_left]
       rw [heq]
       exact h1.preimage (continuous_spoke i))
     (union' := by
@@ -706,12 +714,12 @@ private lemma spoke_dim_refinement {m : ℕ} (U : Fin m → Set (CWStar ι))
   refine ⟨V, fun j ↦ (isOpen_Ioi.preimage continuous_subtypeVal).inter ((hWo j).preimage hinvI),
     ?_, ?_, ?_, ?_, fun j r hr ↦ hr.1⟩
   · rintro j _ ⟨r, ⟨hrgt, hrW⟩, rfl⟩
-    have hf_eq : f (invI r) = pt i r := by simp [f, hemb_inv r hrgt.le]
+    have hf_eq : f (invI r) = pt i r := by simp only [hemb_inv r hrgt.le, f]
     have hmem := hWsub j hrW
     dsimp only [U'] at hmem
     split_ifs at hmem
-    · simpa [hf_eq] using hmem
-    · simpa [hf_eq] using hmem.1
+    · simpa only [mem_preimage, hf_eq] using hmem
+    · simpa only [mem_preimage, hf_eq] using hmem.1
   · intro r hr
     have hrgt : a < r.val := lt_of_lt_of_le hab hr
     obtain ⟨j, hj⟩ := mem_iUnion.mp (hWcov.symm ▸ mem_univ (invI r))
@@ -758,7 +766,7 @@ theorem coveringDimLe_one : CoveringDimLe (CWStar ι) 1 := by
         constructor
         · rintro ⟨k, r, hr, hsp⟩
           by_cases ht : t.val = 0
-          · simp [spoke, ht] at hsp
+          · simp only [spoke, ht, ↓reduceDIte, reduceCtorEq] at hsp
           · simp only [spoke, ht, ↓reduceDIte, pt.injEq] at hsp
             rcases hsp with ⟨rfl, hr_eq⟩
             have hgt : (3 / 4 : ℝ) * δ' k < t.val := (congrArg Subtype.val hr_eq) ▸ hVfgt k j r hr
@@ -786,7 +794,7 @@ theorem coveringDimLe_one : CoveringDimLe (CWStar ι) 1 := by
           have hp : r.val < (4 / 5 : ℝ) * δ' i := hx1
           change r.val < δ i
           linarith [hδ'lt i, hδ'pos i]
-      · simp [hj] at hx1
+      · simp only [hj, ↓reduceIte, mem_empty_iff_false] at hx1
     · obtain ⟨i, hi⟩ := mem_iUnion.mp hx2
       obtain ⟨r, hr, rfl⟩ := hi
       exact hVfsub i j ⟨r, hr, rfl⟩
@@ -804,7 +812,7 @@ theorem coveringDimLe_one : CoveringDimLe (CWStar ι) 1 := by
         simp only [mem_ofPred_eq, mem_singleton_iff] at hj ⊢
         by_contra hne
         rcases hj with h1 | h2
-        · simp [hne] at h1
+        · simp only [hne, ↓reduceIte, mem_empty_iff_false] at h1
         · obtain ⟨i, hi⟩ := mem_iUnion.mp h2
           obtain ⟨r, _, hEq⟩ := hi
           cases hEq
@@ -815,7 +823,7 @@ theorem coveringDimLe_one : CoveringDimLe (CWStar ι) 1 := by
           simp only [mem_ofPred_eq, mem_singleton_iff] at hj ⊢
           by_contra hne
           rcases hj with h1 | h2
-          · simp [hne] at h1
+          · simp only [hne, ↓reduceIte, mem_empty_iff_false] at h1
           · obtain ⟨k, hk⟩ := mem_iUnion.mp h2
             obtain ⟨s, hs, hEq⟩ := hk
             rcases pt.inj hEq with ⟨rfl, rfl⟩
@@ -865,8 +873,8 @@ theorem isCompact_finite_spokes {K : Set (CWStar ι)} (hK : IsCompact K) :
     have hsub : (spoke i ⁻¹' T).Subsingleton := fun t₁ ht₁ t₂ ht₂ ↦ by
       obtain ⟨j₁, hj₁⟩ := hT ht₁
       obtain ⟨j₂, hj₂⟩ := hT ht₂
-      have h1 : t₁.val ≠ 0 := fun h ↦ by simp [spoke, h] at hj₁
-      have h2 : t₂.val ≠ 0 := fun h ↦ by simp [spoke, h] at hj₂
+      have h1 : t₁.val ≠ 0 := fun h ↦ by simp only [spoke, h, ↓reduceDIte, reduceCtorEq] at hj₁
+      have h2 : t₂.val ≠ 0 := fun h ↦ by simp only [spoke, h, ↓reduceDIte, reduceCtorEq] at hj₂
       simp only [spoke, h1, h2, ↓reduceDIte, pt.injEq] at hj₁ hj₂
       have hji : j₁ = j₂ := Subtype.ext (hj₁.1.trans hj₂.1.symm)
       subst hji
@@ -984,8 +992,8 @@ def radialHomeo (φ : I ≃ₜ I) (h0 : φ 0 = 0) : CWStar ι ≃ₜ CWStar ι w
       funext t
       by_cases ht : t.val = 0
       · have ht0 : t = 0 := Subtype.ext ht
-        subst ht0; simp [spoke, h0]
-      · simp [spoke, ht]
+        subst ht0; simp only [spoke, Icc.coe_zero, ↓reduceDIte, h0]
+      · simp only [spoke, ht, ↓reduceDIte, Subtype.coe_eta, Icc.coe_eq_zero]
     change Continuous (fun t : I ↦ match spoke i t with
         | center => center | pt j r => spoke j (φ ⟨r.val, r.property.1.le, r.property.2⟩))
     rw [hfun]; exact (continuous_spoke i).comp φ.continuous
@@ -999,8 +1007,8 @@ def radialHomeo (φ : I ≃ₜ I) (h0 : φ 0 = 0) : CWStar ι ≃ₜ CWStar ι w
       funext t
       by_cases ht : t.val = 0
       · have ht0 : t = 0 := Subtype.ext ht
-        subst ht0; simp [spoke, h0']
-      · simp [spoke, ht]
+        subst ht0; simp only [spoke, Icc.coe_zero, ↓reduceDIte, h0']
+      · simp only [spoke, ht, ↓reduceDIte, Subtype.coe_eta, Icc.coe_eq_zero]
     change Continuous (fun t : I ↦ match spoke i t with
         | center => center | pt j r => spoke j (φ.symm ⟨r.val, r.property.1.le, r.property.2⟩))
     rw [hfun]; exact (continuous_spoke i).comp φ.symm.continuous
@@ -1100,7 +1108,8 @@ theorem finitelyManyOrbitsSpace : FinitelyManyOrbitsSpace (CWStar ι) := by
         change permHomeo (Equiv.swap i₀ i) (radialHomeo φ hφ0 mid) = pt i r
         change permHomeo (Equiv.swap i₀ i) (spoke i₀ (φ ⟨1 / 2, by norm_num, by norm_num⟩)) = pt i r
         rw [hφmid, spoke_of_pos i₀ (t := ⟨r.val, r.property.1.le, r.property.2⟩) r.property.1]
-        simp [permHomeo]
+        simp only [permHomeo, Equiv.symm_swap, Subtype.coe_eta, Homeomorph.homeomorph_mk_coe,
+            Equiv.coe_fn_mk, Equiv.swap_apply_left]
 
 /-- When `ι` is infinite, `CWStar ι` is not homogeneous. -/
 theorem not_homogeneousSpace [Infinite ι] : ¬HomogeneousSpace (CWStar ι) := by
@@ -1131,7 +1140,8 @@ private lemma homeo_fixes_center [Infinite ι] (h : CWStar ι ≃ₜ CWStar ι) 
         ext x
         constructor
         · intro hx; exact ⟨h x, hx, h.symm_apply_apply x⟩
-        · rintro ⟨y, hy, rfl⟩; simpa using hy
+        · rintro ⟨y, hy, rfl⟩; simpa only [mem_preimage, Homeomorph.apply_symm_apply, mem_range,
+            Subtype.exists, mem_Icc] using hy
       rw [heq]
       exact hK_cmp.image h.symm.continuous
     obtain ⟨U, hUK, hUo, hcU⟩ := _root_.mem_nhds_iff.mp hpre_nhds
@@ -1285,7 +1295,7 @@ private lemma exists_spoke_lock_nhd [Infinite ι] (F : Finset ι) (h₀ : CWStar
     obtain ⟨r, hr⟩ := htip_in
     obtain ⟨t, ht⟩ := htip_j
     have ht0 : t.val ≠ 0 := fun h0 ↦ by
-      have := ht.trans hr; simp [spoke, h0] at this
+      have := ht.trans hr; simp only [spoke, h0, ↓reduceDIte, reduceCtorEq] at this
     have htpos : 0 < t.val := lt_of_le_of_ne t.property.1 (Ne.symm ht0)
     rw [spoke_of_pos j htpos] at ht
     have hjperm : j = perm i := (pt.inj (ht.trans hr)).1
@@ -1409,7 +1419,7 @@ theorem separableSpace_countableStar : SeparableSpace CountableStar := by
   cases x with
   | center =>
     refine ⟨f (0, ⟨0, by norm_num, by norm_num⟩), ?_, ⟨_, rfl⟩⟩
-    simpa [f, spoke_zero] using hx
+    simpa only [Rat.cast_zero, Icc.mk_zero, spoke_zero, f] using hx
   | pt n r =>
     have hopen : IsOpen (spoke n ⁻¹' U) := (isOpen_iff U).mp hUo n
     let rI : I := ⟨r.val, r.property.1.le, r.property.2⟩

@@ -394,7 +394,7 @@ theorem exists_first_level {c : X} {g : ℝ → X} (hg : Continuous g) (h0 : g 0
   have hmem : s ∈ closure (Ico 0 s) := by
     rw [closure_Ico hs.1.ne]; exact ⟨hs.1.le, le_rfl⟩
   exact hcont.closure_le hmem continuous_const.continuousWithinAt hle |>.trans le_rfl
-    |> fun h => by simpa using h
+    |> fun h => by simpa only [ge_iff_le] using h
 
 /-- **Lemma 4.4 (order at most four).** -/
 theorem lemma_4_4 (c : X) : order c ≤ 4 := by
@@ -438,7 +438,8 @@ theorem lemma_4_4 (c : X) : order c ≤ 4 := by
     rcases hqsign i with h | h
     · exact Or.inl (h _ hqi)
     · exact Or.inr (h _ hqi)
-  have hfc : sgnf a b c = 0 := by unfold sgnf; rw [dist_comm c a, dist_comm c b] at *; simp [ha, hb]
+  have hfc : sgnf a b c = 0 := by unfold sgnf; rw [dist_comm c a, dist_comm c b] at *; simp only [
+      ha, hb, sub_self]
   obtain ⟨i, j, k, hij, hik, hjk, hσj, hσk⟩ :=
     exists_three_same fun i => decide (0 < sgnf a b (q i))
   have hsame : ∀ l, decide (0 < sgnf a b (q i)) = decide (0 < sgnf a b (q l)) →
@@ -1035,7 +1036,7 @@ theorem degree_eq_card {u : T} (hu : u ∈ vertices T) :
   have hfin : {ℓ : Set T | IsEdge ℓ ∧ u ∈ ℓ}.Finite :=
     hT.edges_finite.subset fun ℓ hℓ => hℓ.1
   have : {ℓ : Set T | IsEdge ℓ ∧ u ∈ ℓ} = ↑(hT.edges_finite.toFinset.filter (u ∈ ·)) := by
-    ext ℓ; simp
+    ext ℓ; simp only [mem_ofPred_eq, Finset.coe_filter, Finite.mem_toFinset]
   rw [degree, h, this, encard_coe_eq_coe_finsetCard]; rfl
 
 theorem order_eq_degree {u : T} (hu : u ∈ vertices T) : order u = degree u := by
@@ -1050,7 +1051,7 @@ theorem sum_mod_two {α : Type*} (s : Finset α) (f : α → ℕ) :
     (∑ x ∈ s, f x) % 2 = (s.filter fun x => Odd (f x)).card % 2 := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty => simp only [Finset.sum_empty, Nat.zero_mod, Finset.filter_empty, Finset.card_empty]
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.filter_insert]
     by_cases hodd : Odd (f a)
@@ -1988,8 +1989,8 @@ theorem lemma_5_4 {g : T → ℝ} (hg : Continuous g) (hfin : (g ⁻¹' {0}).Fin
     rw [degree_eq_card hT ((Finite.mem_toFinset _).1 hu)]
     by_cases hgu : g u < 0
     · rw [ite_eq_left hgu, Finset.card_filter]
-      exact Finset.sum_congr rfl fun ℓ _ => by simp [hgu]
-    · rw [ite_eq_right hgu]; simp [hgu]
+      exact Finset.sum_congr rfl fun ℓ _ => by simp only [hgu, and_true]
+    · rw [ite_eq_right hgu]; simp only [hgu, and_false, ↓reduceIte, Finset.sum_const_zero]
   have hodd : {u | u ∈ oddVertices T ∧ g u < 0} =
       ↑(Vf.filter fun u => Odd (if g u < 0 then degree u else 0)) := by
     ext u

@@ -168,7 +168,7 @@ theorem denseRange_denseOrderExtension {D E : Set I} (e : D ≃o E) (hE : Dense 
   intro y hy
   refine ⟨(e.symm ⟨y, hy⟩).val, ?_⟩
   rw [denseOrderExtension_apply]
-  simp
+  simp only [OrderIso.apply_symm_apply]
 
 /-- A monotone lower-cut extension with dense target is continuous. -/
 theorem continuous_denseOrderExtension {D E : Set I} (e : D ≃o E) (hE : Dense E) :
@@ -201,7 +201,7 @@ theorem intervalOrderIso_image {D E : Set I} (e : D ≃o E) (hD : Dense D) (hE :
     refine ⟨(e.symm ⟨y, hy⟩).val, (e.symm ⟨y, hy⟩).property, ?_⟩
     change denseOrderExtension e _ = y
     rw [denseOrderExtension_apply]
-    simp
+    simp only [OrderIso.apply_symm_apply]
 
 /-- A dense subset of the interval inherits a dense linear order. -/
 theorem denselyOrdered_dense_subset {D : Set I} (hD : Dense D) : DenselyOrdered D := by
@@ -385,7 +385,7 @@ theorem block_le (β : Ordinal.{0}) : block β ≤ β := Ordinal.mul_div_le β �
 theorem block_eq_zero_or_isSuccLimit (β : Ordinal.{0}) : block β = 0 ∨ IsSuccLimit (block β) := by
   rcases eq_or_ne (β / ω) 0 with h | h
   · left
-    simp [block, h]
+    simp only [block, h, mul_zero]
   · exact Or.inr (Ordinal.isSuccLimit_mul_left Ordinal.isSuccLimit_omega0
       (pos_iff_ne_zero.2 h))
 
@@ -529,10 +529,12 @@ theorem Precode.isNode_or_isEnd (hc : Precode γ r) : IsNode γ r ∨ IsEnd γ r
 theorem isNode_omega0 (r : Ordinal.{0} → Ordinal.{0}) : IsNode ω r :=
   IsNode.of_finiteFibres
     { isSuccLimit := Ordinal.isSuccLimit_omega0
-      lt := by simp [Lim_omega0]
-      not_isSuccLimit := by simp [Lim_omega0]
+      lt := by simp only [Lim_omega0, mem_empty_iff_false, IsEmpty.forall_iff, implies_true]
+      not_isSuccLimit := by simp only [Lim_omega0, mem_empty_iff_false, IsEmpty.forall_iff,
+          implies_true]
       gap := by simp [GapPreserving, Lim_omega0] }
-    fun β => (finite_empty).subset fun ε hε => by simpa [Lim_omega0] using hε.1
+    fun β => (finite_empty).subset fun ε hε => by simpa only [mem_empty_iff_false,
+        Lim_omega0] using hε.1
 
 /-- The supremum of a bounded strictly increasing sequence of ordinals is a limit. -/
 theorem isSuccLimit_iSup_of_strictMono {f : ℕ → Ordinal.{0}} (hf : StrictMono f)
@@ -1827,13 +1829,14 @@ theorem IsZeroSet.isClosed {s : Set X} (hs : IsZeroSet s) : IsClosed s := by
 theorem isZeroSet_empty : IsZeroSet (∅ : Set X) := by
   refine ⟨fun _ ↦ 1, continuous_const, ?_⟩
   ext x
-  simp
+  simp only [mem_singleton_iff, one_ne_zero, not_false_eq_true, preimage_const_of_notMem,
+      mem_empty_iff_false]
 
 /-- The whole space is a zero-set. -/
 theorem isZeroSet_univ : IsZeroSet (univ : Set X) := by
   refine ⟨fun _ ↦ 0, continuous_const, ?_⟩
   ext x
-  simp
+  simp only [mem_singleton_iff, preimage_const_of_mem, mem_univ]
 
 /-- The union of two zero-sets is a zero-set. -/
 theorem IsZeroSet.union {s t : Set X} (hs : IsZeroSet s) (ht : IsZeroSet t) :
@@ -1842,7 +1845,7 @@ theorem IsZeroSet.union {s t : Set X} (hs : IsZeroSet s) (ht : IsZeroSet t) :
   obtain ⟨g, hg, rfl⟩ := ht
   refine ⟨fun x ↦ f x * g x, hf.mul hg, ?_⟩
   ext x
-  simp [mul_eq_zero]
+  simp only [mem_preimage, mem_singleton_iff, mul_eq_zero, mem_union]
 
 /-- The intersection of two zero-sets is a zero-set. -/
 theorem IsZeroSet.inter {s t : Set X} (hs : IsZeroSet s) (ht : IsZeroSet t) :
@@ -1853,7 +1856,7 @@ theorem IsZeroSet.inter {s t : Set X} (hs : IsZeroSet s) (ht : IsZeroSet t) :
   ext x
   simp only [mem_preimage, mem_singleton_iff, mem_inter_iff]
   rw [add_eq_zero_iff_of_nonneg (sq_nonneg _) (sq_nonneg _)]
-  simp
+  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, pow_eq_zero_iff]
 
 /-- Zero-sets are preserved by continuous inverse images. -/
 theorem IsZeroSet.preimage {Y : Type*} [TopologicalSpace Y] {f : X → Y}

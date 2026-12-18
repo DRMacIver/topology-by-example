@@ -1340,7 +1340,7 @@ private theorem fpfEquiv_ne (n : ℕ) (x : IterPow n) : fpfEquiv n x ≠ x := by
   cases n with
   | zero =>
     change fpfNat x ≠ x
-    dsimp [fpfNat]
+    dsimp only [fpfNat, Equiv.coe_fn_mk]
     split_ifs <;> omega
   | succ n =>
     let s : Set (IterPow n) := x
@@ -1813,7 +1813,7 @@ theorem not_slh : ¬StronglyLocallyHomogeneousSpace Sp := by
   have hsame : (h (0, CofiniteTopology.of 1)).1 = (h (0, CofiniteTopology.of 0)).1 :=
     (homeo_fst_eq_iff h _ _).2 rfl
   rw [hmove, hfix0] at hsame
-  dsimp at hsame
+  dsimp only at hsame
   linarith
 
 /-- `ℝ × CofiniteTopology ℕ` is not countable dense homogeneous: an injective graph of `ℚ` in
@@ -2488,7 +2488,7 @@ private theorem combJoined_rep (n : ℕ) (hn : 1 ≤ n) (p : {p : Sp // p ≠ sp
         have ht1 : (t : ℝ) ≤ 1 := t.property.2
         refine ⟨Or.inl ⟨by dsimp; nlinarith, by dsimp; ring⟩, fun h ↦ ?_⟩
         have hfst := congrArg Prod.fst h
-        dsimp [spinePt] at hfst
+        dsimp only [spinePt, ne_eq, Prod.smul_mk, smul_eq_mul, Prod.mk_add_mk] at hfst
         have hdiff : (1 - (t : ℝ)) * (r - (n : ℝ)) + (t : ℝ) * (1 / 2) = 0 := by linarith
         by_cases ht : (t : ℝ) = 0
         · rw [ht] at hdiff; linarith

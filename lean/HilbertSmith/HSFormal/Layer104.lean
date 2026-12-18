@@ -58,7 +58,7 @@ variable {V : Type u} [Category.{v} V] [Preadditive V] {J : StrictInvolution V} 
 
 lemma homotopy_hom_XIsoOfEq_right {K L : ChainComplex V ℤ} {f g : K ⟶ L} (H : Homotopy f g)
     (a : ℤ) {b b' : ℤ} (h : b = b') : H.hom a b ≫ (L.XIsoOfEq h).hom = H.hom a b' := by
-  subst h; simp
+  subst h; simp only [XIsoOfEq_rfl, Iso.refl_hom, comp_id]
 
 /-- A relative boundary whose top components are `(N+1)`-transpose-invariant is symmetric. -/
 lemma isSymmHomotopy_of_relTop (H : Homotopy (dualHom J N j ≫ φ ≫ j) 0)
@@ -78,10 +78,11 @@ lemma isSymmHomotopy_of_relTop (H : Homotopy (dualHom J N j ≫ φ ≫ j) 0)
       ← Int.negOnePow_add]
     congr 1
     · exact negOnePow_eq_of_eq 0 (by ring)
-    · simp [XIsoOfEq]
+    · simp only [XIsoOfEq, eqToIso.hom, eqToHom_trans]
   · rw [transposeHomFamily, H.zero r r' hr, H.zero (N - r') (N - r)
       (by simp only [ComplexShape.down_Rel] at hr ⊢; omega)]
-    simp
+    simp only [dualComplex_X, StrictInvolution.star_zero, bidual_hom_f, Linear.comp_units_smul,
+        zero_comp, smul_zero]
 
 end SymmTop
 
@@ -119,7 +120,7 @@ lemma δH_hom_natural (hab : a + b = 1) {C D : ChainComplex A ℤ} (f : C ⟶ D)
   simp only [δH, homotopyOfTop, dualHom_f]
   split_ifs with h
   · rw [star_f_XIsoOfEq_assoc, T_natural, assoc]
-  · simp
+  · simp only [homotopyCofiber_X, comp_zero, zero_comp]
 
 /-- `H(f)` is a Kar equivalence if `f` is. -/
 lemma isKarEquiv_map {C D : ChainComplex A ℤ} {e : C ⟶ C} {e' : D ⟶ D} {f : C ⟶ D}
@@ -269,7 +270,7 @@ def pair : PairOn (Q.map H.O) where
   D := H.cx Q.C
   pD := H.map Q.p
   pD_idem := H.mapp_idem Q
-  support := by simpa using H.map_supportedIn Q.support
+  support := by simpa only using H.map_supportedIn Q.support
   j := H.jP Q
   j_kar := by
     change H.O.mapH Q.p ≫ H.jP Q ≫ H.map Q.p = H.jP Q
@@ -416,7 +417,7 @@ instance : (periodize Y).Additive where
 instance : (periodize Y).Faithful where
   map_injective {M N f g} h := Laurent.ext fun n ↦ by
     have := congrArg (fun φ : periodObj Y M ⟶ periodObj Y N ↦ φ.1 n 0) h
-    simpa [periodize_map_apply] using this
+    simpa only [periodize_map_apply, sub_zero] using this
 
 /-- **No entries from `r ≥ 0` to `r' < 0`** for `Π g`, `g` without negative coefficients. -/
 lemma cut_comp_periodize_comp_cut {M N : Laurent (Y : AddCat)}

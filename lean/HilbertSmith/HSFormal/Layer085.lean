@@ -90,7 +90,8 @@ lemma soL_spec (i i₀ i₁ i₂ : ℤ) (h₀ : i₀ + 1 = i) (h₁ : i + 1 = i�
       (dualHom J N b₁).f (i₀ + 1) + (dualHom J N b₂).f (i₀ + 1) -
         (dualHomotopy J N Hd).hom (i₀ + 1) (i₀ + 1 + 1) ≫
           (dualComplex J N B).d (i₀ + 1 + 1) (i₀ + 1) := by
-    rw [hD]; simp
+    rw [hD]; simp only [dualComplex_X, dualHomotopy_hom, Linear.comp_units_smul,
+        Linear.units_smul_comp, units_smul_units_smul_self, add_sub_cancel_right]
   simp only [soL, Preadditive.neg_comp, Preadditive.comp_neg, add_comp, comp_add, assoc]
   rw [c₁, ← assoc (W.hom (i₀ + 1 + 1) (i₀ + 1 + 1 + 1)), eW₁, eH,
     ← assoc ((dualComplex J N Z).d (i₀ + 1) i₀), eD, reassoc_of% c₂,
@@ -219,7 +220,7 @@ lemma push_Hns_hom (hg : B.p ≫ g = g) (hj₁ : X.j = g ≫ j₁) (hj₂ : Y.j 
   have ec : Glue.c' (σU B) X Y ≫ F = g ≫ j₂ ≫ a₂ := by
     simp only [Glue.c', Glue.jY, assoc, ha₂, hj₂]
   have eβ' (r : ℤ) : (Glue.β' (σU B) X Y).f r ≫ F.f r = g.f r ≫ j₁.f r ≫ a₁.f r := by
-    rw [← comp_f, eβ]; simp
+    rw [← comp_f, eβ]; simp only [comp_f]
   have ec' (r : ℤ) : (dualHom J N F).f r ≫ (dualHom J N (Glue.c' (σU B) X Y)).f r =
       (dualHom J N (g ≫ j₂ ≫ a₂)).f r := by rw [← comp_f, ← dualHom_comp, ec]
   have eK : (dualHom J N F).f i ≫ (dualHomotopy J N (Glue.K' (σU B) X Y)).hom i k =
@@ -307,7 +308,7 @@ lemma isKarEquiv_retarget (hgk : B'.p ≫ g ≫ B.p = g) (hg : IsKarEquiv B'.p B
     (hj : B'.p ≫ (g ≫ X.j) ≫ X.pD = g ≫ X.j) :
     IsKarEquiv (dualHom J (N + 1) (coneMap B'.p X.pD (comm_of_kar B'.p_idem X.pD_idem hj))) X.pD
       (relDuality (X.retargetδφ g W)) := by
-  have hc : g ≫ X.j = (g ≫ X.j) ≫ X.pD := by simp
+  have hc : g ≫ X.j = (g ≫ X.j) ≫ X.pD := by simp only [assoc, j_comp_pD]
   have hC := isKarEquiv_coneMap B'.p_idem X.pD_idem B.p_idem X.pD_idem hj X.j_kar hgk
     (by simp) hc hg (KarHtpyEquiv.refl X.pD_idem).isKarEquiv
   have hl (r r' : ℤ) : (dualHom J N X.pD).f r ≫ (X.retargetδφ g W).hom r r' =
@@ -320,14 +321,18 @@ lemma isKarEquiv_retarget (hgk : B'.p ≫ g ≫ B.p = g) (hg : IsKarEquiv B'.p B
   have hid : dualHom J (N + 1) (coneMap _ _ hc) ≫ relDuality (X.retargetδφ g W) =
       relDuality (X.retargetδφ₀ g W) := by
     ext r
-    simp [star_coneMap_f hc _ _ (down_rel_sub N r), star_comp_relTop _ hl]
+    simp only [dualComplex_X, homotopyCofiber_X, comp_f, dualHom_f,
+        star_coneMap_f hc _ _ (down_rel_sub N r), relDuality_f, comp_add, add_comp, assoc,
+        cone.star_fstX_inrX_assoc, zero_comp, comp_zero, cone.star_sndX_inrX_assoc,
+        star_comp_relTop _ hl, zero_add, Linear.comp_units_smul, cone.star_fstX_inlX_assoc,
+        cone.star_sndX_inlX_assoc, add_zero, add_left_inj]
     rfl
   have hΨ := X.poincare.of_homotopy (homotopyCongr (transportRelDualityHomotopy W
     (X.retargetδφ₀ g W) X.δφ fun _ _ ↦ rfl).symm rfl hid.symm)
   refine IsKarEquiv.of_comp_left hC.dualHom (dualHom_kar ?_) hΨ ?_
     (dualHom_idem (Glue.coneIdem_idem X)) (dualHom_idem (coneMap_idem _ B'.p_idem X.pD_idem))
     X.pD_idem
-  · rw [coneMap_comp, coneMap_comp]; congr 1; simp
+  · rw [coneMap_comp, coneMap_comp]; congr 1; simp only [pD_idem']
   · rw [← assoc, dualHom_coneMap_comp_relDuality _ _ B'.dualHom_p_comp_φ hl,
       relDuality_comp_pD (by simp) _ hr]
 
@@ -413,7 +418,8 @@ def retargetConj : Homotopy (dualHom J (N + 1) (retargetCmp₀ W' hgk hg hW hW')
     (fun i k ↦ by
       change (dualHom J N Y.j).f i ≫ W'.hom i k ≫ Y.j.f k + Y.δφ.hom i k = _
       rw [hWW]
-      simp
+      simp only [dualComplex_X, SymPoincare.neg_C, dualHom_f, neg_comp, comp_neg,
+          SymPoincare.neg_φ, add_left_inj, neg_inj]
       rfl)
     (by simp only [Glue.ιW, assoc, Glue.inr_coneMap, id_comp]; rfl)
     (by simp only [Glue.ιY, assoc, Glue.inr_coneMap, id_comp]; rfl)
@@ -531,7 +537,8 @@ def isoWneg : Homotopy (dualHom J N e.g ≫ B'.neg.φ ≫ e.g) B.neg.φ :=
 
 omit [HasBinaryBiproducts V] [HasFiniteBiproducts V] in
 lemma isoWneg_hom (i k : ℤ) : (isoWneg e).hom i k = -(isoW e).hom i k := by
-  simp [isoWneg]
+  simp only [dualComplex_X, SymPoincare.neg_C, SymPoincare.neg_φ, isoWneg, Int.reduceNeg,
+      homotopyCongr_hom, Homotopy.smul_hom, neg_smul, one_smul]
 
 omit [HasBinaryBiproducts V] [HasFiniteBiproducts V] in
 lemma isoWneg_symm : IsSymmHomotopy J N (isoWneg e) := by
@@ -541,7 +548,8 @@ lemma isoWneg_symm : IsSymmHomotopy J N (isoWneg e) := by
   have h' := congrFun (congrFun h r) r'
   simp only [transposeHomFamily] at h' ⊢
   rw [isoWneg_hom, isoWneg_hom, ← h']
-  simp [StrictInvolution.star_neg]
+  simp only [dualComplex_X, StrictInvolution.star_neg, bidual_hom_f, Linear.comp_units_smul,
+      neg_comp, smul_neg]
 
 omit [HasBinaryBiproducts V] [HasFiniteBiproducts V] [Linear ℚ V] in
 lemma iso_g_isKarEquiv : IsKarEquiv B'.p B.p e.g := e.symm.toKarHtpyEquiv.isKarEquiv

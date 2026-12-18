@@ -68,7 +68,7 @@ theorem RowLarge.iInter {ι : Type*} [Countable ι] {U : ι → Set MisraE0}
   have heq : {β : OmegaOne | cell s α β ∉ ⋂ i, U i} =
       ⋃ i, {β : OmegaOne | cell s α β ∉ U i} := by
     ext β
-    simp
+    simp only [mem_iInter, not_forall, mem_ofPred_eq, mem_iUnion]
   rw [RowLarge, heq]
   exact countable_iUnion h
 
@@ -81,7 +81,7 @@ instance : TopologicalSpace MisraE0 where
   IsOpen := OpenCondition
   isOpen_univ := by
     have h (s : Bool) (α : OmegaOne) : RowLarge univ s α := by
-      simp [RowLarge]
+      simp only [RowLarge, mem_univ, not_true_eq_false, ofPred_false, countable_empty]
     exact ⟨fun α _ s ↦ h s α, fun s _ ↦ ⟨⊥, fun α _ ↦ h s α⟩⟩
   isOpen_inter := by
     intro U V hU hV
@@ -139,7 +139,7 @@ theorem rowLarge_compl_singleton (x : MisraE0) (s : Bool) (α : OmegaOne) :
   unfold RowLarge
   convert (countable_singleton x).preimage hinj using 1
   ext β
-  simp
+  simp only [mem_compl_iff, mem_singleton_iff, not_not, mem_ofPred_eq, mem_preimage]
 
 instance : T1Space MisraE0 where
   t1 x := isOpen_compl_iff.1 (show IsOpen {x}ᶜ from
@@ -158,20 +158,29 @@ def apexNhd (s : Bool) (δ : OmegaOne) : Set MisraE0 :=
 theorem isOpen_rowNhd (α : OmegaOne) : IsOpen (rowNhd α) := by
   constructor
   · intro γ hγ s
-    have hγα : γ = α := by simpa [rowNhd] using hγ
+    have hγα : γ = α := by simpa only [rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff,
+        row.injEq, mem_ofPred_eq, reduceCtorEq, exists_const, or_self, or_false] using hγ
     subst γ
-    simp [RowLarge, rowNhd]
-  · simp [rowNhd]
+    simp only [RowLarge, rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff, reduceCtorEq,
+        mem_ofPred_eq, cell.injEq, true_and, exists_and_left, ↓existsAndEq, and_true,
+        Bool.eq_false_or_eq_true_self, or_true, not_true_eq_false, ofPred_false, countable_empty]
+  · simp only [rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff, reduceCtorEq,
+      mem_ofPred_eq, exists_const, or_self, IsEmpty.forall_iff, implies_true]
 
 /-- Apex tail neighbourhoods are open. -/
 theorem isOpen_apexNhd (s : Bool) (δ : OmegaOne) : IsOpen (apexNhd s δ) := by
   constructor
-  · simp [apexNhd]
+  · simp only [apexNhd, exists_and_left, singleton_union, mem_insert_iff, reduceCtorEq,
+      mem_ofPred_eq, exists_const, and_false, or_self, Bool.forall_bool, IsEmpty.forall_iff,
+      implies_true]
   · intro t ht
-    have hts : t = s := by simpa [apexNhd] using ht
+    have hts : t = s := by simpa only [apexNhd, exists_and_left, singleton_union, mem_insert_iff,
+        apex.injEq, mem_ofPred_eq, reduceCtorEq, exists_const, and_false, or_false] using ht
     subst t
     refine ⟨δ, fun α hα ↦ ?_⟩
-    simp [RowLarge, apexNhd, hα]
+    simp only [RowLarge, apexNhd, exists_and_left, singleton_union, mem_insert_iff, reduceCtorEq,
+        mem_ofPred_eq, cell.injEq, true_and, ↓existsAndEq, and_true, exists_eq_right', hα, or_true,
+        not_true_eq_false, ofPred_false, countable_empty]
 
 /-- Distinct rows have disjoint whole-row neighbourhoods. -/
 theorem disjoint_rowNhd {α γ : OmegaOne} (h : α ≠ γ) :
@@ -210,13 +219,17 @@ instance : T2Space MisraE0 where
       | apex t =>
         refine ⟨apexNhd s ⊥, apexNhd t ⊥, isOpen_apexNhd s ⊥,
           isOpen_apexNhd t ⊥, ?_, ?_, disjoint_apexNhd (fun h ↦ hxy (congrArg apex h)) _ _⟩
-        · simp [apexNhd]
-        · simp [apexNhd]
+        · simp only [apexNhd, exists_and_left, singleton_union, mem_insert_iff, mem_ofPred_eq,
+            reduceCtorEq, exists_const, and_false, or_false]
+        · simp only [apexNhd, exists_and_left, singleton_union, mem_insert_iff, mem_ofPred_eq,
+            reduceCtorEq, exists_const, and_false, or_false]
       | row α =>
         refine ⟨apexNhd s α, rowNhd α, isOpen_apexNhd s α, isOpen_rowNhd α,
           ?_, ?_, disjoint_apexNhd_rowNhd s α⟩
-        · simp [apexNhd]
-        · simp [rowNhd]
+        · simp only [apexNhd, exists_and_left, singleton_union, mem_insert_iff, mem_ofPred_eq,
+            reduceCtorEq, exists_const, and_false, or_false]
+        · simp only [rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff, mem_ofPred_eq,
+            reduceCtorEq, exists_const, or_self, or_false]
     | row α =>
       cases y with
       | cell t γ β =>
@@ -225,13 +238,17 @@ instance : T2Space MisraE0 where
       | apex t =>
         refine ⟨rowNhd α, apexNhd t α, isOpen_rowNhd α, isOpen_apexNhd t α,
           ?_, ?_, (disjoint_apexNhd_rowNhd t α).symm⟩
-        · simp [rowNhd]
-        · simp [apexNhd]
+        · simp only [rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff, mem_ofPred_eq,
+            reduceCtorEq, exists_const, or_self, or_false]
+        · simp only [apexNhd, exists_and_left, singleton_union, mem_insert_iff, mem_ofPred_eq,
+            reduceCtorEq, exists_const, and_false, or_false]
       | row γ =>
         refine ⟨rowNhd α, rowNhd γ, isOpen_rowNhd α, isOpen_rowNhd γ,
           ?_, ?_, disjoint_rowNhd (fun h ↦ hxy (congrArg row h))⟩
-        · simp [rowNhd]
-        · simp [rowNhd]
+        · simp only [rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff, mem_ofPred_eq,
+            reduceCtorEq, exists_const, or_self, or_false]
+        · simp only [rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff, mem_ofPred_eq,
+            reduceCtorEq, exists_const, or_self, or_false]
 
 /-- Two cocountable subsets of the same uncountable row meet. -/
 theorem RowLarge.exists_mem_inter {U V : Set MisraE0} {s : Bool} {α : OmegaOne}
@@ -287,12 +304,18 @@ theorem isClosed_rowNhd (α : OmegaOne) : IsClosed (rowNhd α) := by
   apply isOpen_compl_iff.1
   constructor
   · intro γ hγ s
-    have hne : γ ≠ α := by simpa [rowNhd] using hγ
-    simp [RowLarge, rowNhd, hne]
+    have hne : γ ≠ α := by simpa only [ne_eq, rowNhd, Bool.exists_bool, singleton_union,
+        mem_compl_iff, mem_insert_iff, row.injEq, mem_ofPred_eq, reduceCtorEq, exists_const,
+        or_self, or_false] using hγ
+    simp only [RowLarge, rowNhd, Bool.exists_bool, singleton_union, mem_compl_iff, mem_insert_iff,
+        reduceCtorEq, mem_ofPred_eq, cell.injEq, hne, false_and, and_false, exists_const, or_self,
+        not_false_eq_true, not_true_eq_false, ofPred_false, countable_empty]
   · intro s _
     refine ⟨α, fun γ hγ ↦ ?_⟩
     have hne : γ ≠ α := ne_of_gt hγ
-    simp [RowLarge, rowNhd, hne]
+    simp only [RowLarge, rowNhd, Bool.exists_bool, singleton_union, mem_compl_iff, mem_insert_iff,
+        reduceCtorEq, mem_ofPred_eq, cell.injEq, hne, false_and, and_false, exists_const, or_self,
+        not_false_eq_true, not_true_eq_false, ofPred_false, countable_empty]
 
 /-- Intersecting an open row-point neighbourhood with its whole row gives a clopen set. -/
 theorem isClopen_row_inter {U : Set MisraE0} {α : OmegaOne}
@@ -301,9 +324,11 @@ theorem isClopen_row_inter {U : Set MisraE0} {α : OmegaOne}
   intro x hx
   have hr : x ∈ rowNhd α := (closure_minimal inter_subset_right (isClosed_rowNhd α)) hx
   cases x with
-  | apex s => simp [rowNhd] at hr
+  | apex s => simp only [rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff, reduceCtorEq,
+      mem_ofPred_eq, exists_const, or_self] at hr
   | row γ =>
-    have heq : γ = α := by simpa [rowNhd] using hr
+    have heq : γ = α := by simpa only [rowNhd, Bool.exists_bool, singleton_union, mem_insert_iff,
+        row.injEq, mem_ofPred_eq, reduceCtorEq, exists_const, or_self, or_false] using hr
     subst γ
     exact ⟨hα, hr⟩
   | cell s γ β => exact (cell_mem_closure_iff s γ β _).1 hx
@@ -319,7 +344,7 @@ def apexPart (s : Bool) (U : Set MisraE0) : Set MisraE0 :=
 theorem isOpen_apexPart {s : Bool} {U : Set MisraE0}
     (hU : IsOpen U) (hs : apex s ∈ U) : IsOpen (apexPart s U) := by
   constructor
-  · simp [apexPart]
+  · simp only [apexPart, mem_ofPred_eq, Bool.forall_bool, IsEmpty.forall_iff, implies_true]
   · intro t ht
     have hts : t = s := ht
     subst t
@@ -341,10 +366,11 @@ theorem row_not_mem_interior_closure_apexPart (s : Bool) (α : OmegaOne)
   intro h
   have hopen : IsOpen (interior (closure (apexPart s U))) := isOpen_interior
   have hlarge := hopen.1 α h (!s)
-  have hall : RowLarge univ (!s) α := by simp [RowLarge]
+  have hall : RowLarge univ (!s) α := by simp only [RowLarge, mem_univ, not_true_eq_false,
+      ofPred_false, countable_empty]
   obtain ⟨β, hβ, _⟩ := hlarge.exists_mem_inter hall
   have hc := (cell_mem_closure_iff (!s) α β _).1 (interior_subset hβ)
-  simp [apexPart] at hc
+  simp only [apexPart, mem_ofPred_eq, Bool.not_eq_eq_eq_not, Bool.eq_not_self, false_and] at hc
 
 /-- The single-sheet portion of an apex neighbourhood is regular open. -/
 theorem isRegularOpen_apexPart {s : Bool} {U : Set MisraE0}
@@ -403,7 +429,8 @@ theorem isOpen_rowTail (α : OmegaOne) {C : Set OmegaOne} (hC : C.Countable) :
     IsOpen (rowTail α C) := by
   constructor
   · intro γ hγ s
-    have heq : γ = α := by simpa [rowTail] using hγ
+    have heq : γ = α := by simpa only [rowTail, Bool.exists_bool, singleton_union, mem_insert_iff,
+        row.injEq, mem_ofPred_eq, reduceCtorEq, and_false, exists_const, or_self, or_false] using hγ
     subst γ
     have hbad : {β : OmegaOne | cell s α β ∉ rowTail α C} = C := by
       ext β
@@ -411,7 +438,8 @@ theorem isOpen_rowTail (α : OmegaOne) {C : Set OmegaOne} (hC : C.Countable) :
     unfold RowLarge
     rw [hbad]
     exact hC
-  · simp [rowTail]
+  · simp only [rowTail, Bool.exists_bool, singleton_union, mem_insert_iff, reduceCtorEq,
+      mem_ofPred_eq, and_false, exists_const, or_self, IsEmpty.forall_iff, implies_true]
 
 end MisraE0
 end TopologyByExample
@@ -547,7 +575,7 @@ theorem exists_invariant_clopen (e : OmegaOne → OmegaOne) (he : Function.Injec
   have hstrand (d : Option (Bool × OmegaOne)) (β : OmegaOne) (b : Bool) :
       strand d β ∈ U ↔ strand d (f b β) ∈ U := by
     cases d with
-    | none => simp [strand, U]
+    | none => simp only [strand, mem_image, reduceCtorEq, and_false, exists_const, U]
     | some p =>
       rcases p with ⟨s, α⟩
       simp only [strand, U, mem_image, MisraE0.cell.injEq]
@@ -630,8 +658,8 @@ theorem exists_nonconstant_real_map (e : OmegaOne → OmegaOne) (he : Function.I
   obtain ⟨g, hg, hx, ha⟩ := exists_nonconstant_map e he
   let v : Bool → ℝ := fun b ↦ if b then 1 else 0
   refine ⟨v ∘ g, continuous_of_discreteTopology.comp hg, ?_, ?_⟩
-  · simp [Function.comp_apply, hx, v]
-  · simp [Function.comp_apply, ha, v]
+  · simp only [Function.comp_apply, hx, ↓reduceIte, v]
+  · simp only [Function.comp_apply, ha, Bool.false_eq_true, ↓reduceIte, v]
 
 end TopologyByExample.MisraAttachment
 end
@@ -712,7 +740,9 @@ noncomputable def tailPatch {X ι : Type*} (t : ι → Bool → X) (U : Set X)
     (δ : OmegaOne) : Patch t where
   old := U
   fresh i := ⋃ s, ⋃ (_ : t i s ∈ U), MisraE0.apexNhd s δ
-  agrees i s := by simp [MisraE0.apexNhd]
+  agrees i s := by simp only [MisraE0.apexNhd, exists_and_left, singleton_union, mem_iUnion,
+      mem_insert_iff, MisraE0.apex.injEq, mem_ofPred_eq, reduceCtorEq, exists_const, and_false,
+      or_false, exists_prop, exists_eq_right']
 
 /-- Open old subsets have open tail extensions. -/
 theorem isOpen_tailPatch {X ι : Type*} [TopologicalSpace X] (t : ι → Bool → X)
@@ -798,7 +828,8 @@ theorem exists_clopen_avoiding {x y : MisraE0} (hx : ∀ s, x ≠ MisraE0.apex s
   let F : Set MisraE0 := {y, MisraE0.apex false, MisraE0.apex true}
   have hF : IsClosed F :=
     (((finite_singleton (MisraE0.apex true)).insert (MisraE0.apex false)).insert y).isClosed
-  have hxF : x ∈ Fᶜ := by simp [F, hxy, hx false, hx true]
+  have hxF : x ∈ Fᶜ := by simp only [mem_compl_iff, mem_insert_iff, hxy, hx false,
+      mem_singleton_iff, hx true, or_self, not_false_eq_true, F]
   obtain ⟨U, hU, hxU, hsub⟩ := MisraE0.exists_isClopen_subset_of_ne_apex hx
     hF.isOpen_compl hxF
   refine ⟨U, hU, hxU, fun hy ↦ hsub hy (by simp [F]), ?_⟩
@@ -817,7 +848,7 @@ theorem exists_clopen_separator_new {X ι : Type*} [TopologicalSpace X]
     | inl y =>
       obtain ⟨U, hU, hxU, _, ha⟩ := exists_clopen_avoiding hx (hx false)
       refine ⟨(singlePatch t i U ha).set, isClopen_singlePatch t i hU ha, ?_, ?_⟩
-      · simpa [singlePatch] using hxU
+      · simpa only [singlePatch, Patch.mem_set_copy, ↓reduceIte] using hxU
       · exact notMem_empty y
     | inr p =>
       rcases p with ⟨j, y⟩
@@ -826,14 +857,14 @@ theorem exists_clopen_separator_new {X ι : Type*} [TopologicalSpace X]
         have hxy : x ≠ y := fun h ↦ hne (congrArg (copy t i) h)
         obtain ⟨U, hU, hxU, hyU, ha⟩ := exists_clopen_avoiding hx hxy
         refine ⟨(singlePatch t i U ha).set, isClopen_singlePatch t i hU ha, ?_, ?_⟩
-        · simpa [singlePatch] using hxU
+        · simpa only [singlePatch, Patch.mem_set_copy, ↓reduceIte] using hxU
         · change y ∉ (singlePatch t i U ha).fresh i
-          simpa [singlePatch] using hyU
+          simpa only [singlePatch, ↓reduceIte] using hyU
       · obtain ⟨U, hU, hxU, _, ha⟩ := exists_clopen_avoiding hx (hx false)
         refine ⟨(singlePatch t i U ha).set, isClopen_singlePatch t i hU ha, ?_, ?_⟩
-        · simpa [singlePatch] using hxU
+        · simpa only [singlePatch, Patch.mem_set_copy, ↓reduceIte] using hxU
         · change y ∉ (singlePatch t i U ha).fresh j
-          simp [singlePatch, hij]
+          simp only [singlePatch, hij, ↓reduceIte, mem_empty_iff_false, not_false_eq_true]
 
 /-- Every point is old or is represented by a non-apex point of a new copy. -/
 theorem base_or_new {X ι : Type*} (t : ι → Bool → X) (z : Space t) :
@@ -1109,7 +1140,7 @@ noncomputable def thread (n : ℕ) (U : Set (Stage n)) (k : ℕ) : Set (Stage k)
   if h : n ≤ k then forward h U else advance (Nat.le_of_lt (Nat.lt_of_not_ge h)) ⁻¹' U
 
 @[simp] theorem thread_self (n : ℕ) (U : Set (Stage n)) : thread n U n = U := by
-  simp [thread]
+  simp only [thread, Std.le_refl, ↓reduceDIte, forward_self]
 
 /-- Successive members of a thread have exactly matching traces. -/
 theorem thread_compatible (n : ℕ) (U : Set (Stage n)) (k : ℕ) :

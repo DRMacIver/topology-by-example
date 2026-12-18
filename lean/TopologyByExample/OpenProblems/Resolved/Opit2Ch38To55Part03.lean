@@ -536,7 +536,7 @@ public theorem generate_stabilizer (A D E : Submodule ℂ H) (hA : IsClosed (A :
         hv' x (hE hx)]
   refine ⟨b, v⁻¹, a⁻¹, u⁻¹, v * u * k, hb', fixes_inv hv', fixes_inv ha', fixes_inv huf,
     hfix, ?_⟩
-  dsimp [k]
+  dsimp only [k]
   simp only [mul_assoc, inv_mul_cancel_left, mul_inv_cancel_left, mul_inv_cancel, mul_one]
 
 end TopologyByExample.OpenProblems.Solutions.PestovUnitary
@@ -2423,7 +2423,7 @@ theorem discrete_of_phases (W : Set (UnitarySOT H)) (hW : W ∈ 𝓝 1)
     let w : F := ⟨v,hv⟩
     have hvC : ‖v‖ ≤ C := by
       have h := Finset.single_le_sum (f := fun u : H => ‖u‖) (fun u _ => norm_nonneg u) hv
-      dsimp [C]
+      dsimp only [C]
       linarith
     have hc : ‖a n w - a m w‖ < r / C := (norm_le_pi_norm (a n - a m) w).trans_lt hclose
     calc dist ((x⁻¹*y) v) v = dist (y v) (x v) := by
@@ -3745,9 +3745,10 @@ theorem not_isReflexivelyRep_of_cZero {G : Type} [Group G] [TopologicalSpace G]
 subspace of `C(OnePoint ℕ, ℝ)`. -/
 def cZeroSubmodule : Submodule ℝ C(OnePoint ℕ, ℝ) where
   carrier := {f | f OnePoint.infty = 0}
-  add_mem' {f g} hf hg := by simp_all
+  add_mem' {f g} hf hg := by simp_all only [mem_ofPred_eq, ContinuousMap.add_apply, add_zero]
   zero_mem' := rfl
-  smul_mem' c f hf := by simp_all
+  smul_mem' c f hf := by simp_all only [mem_ofPred_eq, ContinuousMap.coe_smul, Pi.smul_apply,
+      smul_eq_mul, mul_zero]
 
 theorem isClosed_cZeroSubmodule : IsClosed (cZeroSubmodule : Set C(OnePoint ℕ, ℝ)) :=
   isClosed_eq (continuous_eval_const _) continuous_const

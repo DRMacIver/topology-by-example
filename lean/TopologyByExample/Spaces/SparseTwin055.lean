@@ -78,7 +78,7 @@ public structure X where
 private theorem extX {x y : X} (h : x.n = y.n) (h' : x.r = y.r) : x = y := by
   cases x
   cases y
-  simp_all
+  simp_all only
 
 public instance : PartialOrder X where
   le x y := (x.n = y.n ∧ x.r ≤ y.r) ∨ (x.n < y.n ∧ x.r + cost (y.n - x.n) ≤ y.r)
@@ -311,7 +311,7 @@ private theorem shift_mono (n : ℤ) (r : ℝ) : Monotone (shiftF n r) := by
   rcases h with ⟨hn, hr⟩ | ⟨hn, hr⟩
   · exact Or.inl ⟨by simp [shiftF, hn], by dsimp [shiftF]; linarith⟩
   · refine Or.inr ⟨by dsimp [shiftF]; omega, ?_⟩
-    dsimp [shiftF]
+    dsimp only [shiftF]
     rw [show y.n + n - (x.n + n) = y.n - x.n by omega]
     linarith
 
@@ -517,7 +517,7 @@ public structure X where
 private theorem extX {x y : X} (h : x.n = y.n) (h' : x.i = y.i) : x = y := by
   cases x
   cases y
-  simp_all
+  simp_all only
 
 public instance : PartialOrder X where
   le x y := x = y ∨ (y.n = x.n + 1 ∧ E x.i y.i) ∨ x.n + 1 < y.n
@@ -671,7 +671,7 @@ private theorem twist_mono (d : C) : Monotone (twistF d) := by
   · exact le_rfl
   · refine Or.inr (Or.inl ⟨hn, ?_⟩)
     have hh : (twistF d x).i + (twistF d y).i = x.i + y.i := by
-      dsimp [twistF]
+      dsimp only [twistF]
       simp only [hn, Int.even_add_one]
       by_cases h : Even x.n <;> simp [h] <;> abel
     simpa only [E, hh] using h'

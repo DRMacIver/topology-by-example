@@ -2001,7 +2001,7 @@ private lemma exists_injective_tendsto_of_infinite_range {X : Type*} [Topologica
     fun k => (hstep (state k).1 (state k).2).choose_spec.2
   refine ⟨r₀ ∘ f, ?_, hr₀.comp hf_mono.tendsto_atTop⟩
   intro j k hjk
-  dsimp at hjk
+  dsimp only [comp_apply] at hjk
   by_contra hne
   rcases lt_or_gt_of_ne hne with hlt | hgt
   · have h1 : r₀ (f j) ∈ (state (k - 1)).2 := hmem (k - 1) j (by omega)
@@ -2052,7 +2052,7 @@ private lemma exists_strictMono_mul_injective {G : Type*} [Group G]
   have hnotmem : ∀ k, r (p (k + 1)) * b (k + 1) ∉ (state k).2 :=
     fun k => (hstep (state k).1 (state k).2 (b (k + 1))).choose_spec.2
   refine ⟨p, hp_mono, fun j k hjk => ?_⟩
-  dsimp at hjk
+  dsimp only at hjk
   by_contra hne
   rcases lt_or_gt_of_ne hne with hlt | hgt
   · have h1 := hmem (k - 1) j (by omega)
@@ -3143,7 +3143,7 @@ private theorem peak_exists {U : Set X} (ho : IsOpen U) {c : X} (hc : c ∈ U) :
     · simpa [a, h] using (continuous_const : Continuous (fun _ : X ↦ (1 : ℝ)))
     · simpa [a, h] using continuous_infDist_pt Uᶜ
   have an (x : X) : 0 ≤ a x := by
-    dsimp [a]
+    dsimp only [a]
     split
     · norm_num
     · exact infDist_nonneg

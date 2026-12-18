@@ -187,7 +187,7 @@ private def step (x y : S²) : Q := 1 - imag y * imag x
 private lemma step_mul (x y : S²) : step x y * imag x = imag y * step x y := by
   unfold step
   rw [sub_mul, mul_sub, one_mul, mul_one, mul_assoc, imag_sq, ← mul_assoc, imag_sq]
-  simp [add_comm]
+  simp only [mul_neg, mul_one, sub_neg_eq_add, neg_mul, one_mul, add_comm]
 
 private lemma step_ne (x : S²) : step x x ≠ 0 := by
   rw [step, imag_sq]
@@ -255,7 +255,8 @@ private lemma vec_tangent (x : S²) (q : Q) (h : q * imag x = -imag x * q) :
   have h₀ := congrArg (fun q : Q ↦ q.re) h
   rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct, Fin.sum_univ_three]
   change x.val 0 * q.imI + x.val 1 * q.imJ + x.val 2 * q.imK = 0
-  simp [imag] at h₀
+  simp only [imag, Nat.reduceAdd, Fin.isValue, Quaternion.re_mul, mul_zero, zero_sub,
+      QuaternionAlgebra.neg_mk, neg_zero, zero_mul, neg_mul, sub_neg_eq_add, zero_add] at h₀
   nlinarith
 
 private lemma vec_ne (x : S²) (q : Q) (hq : q ≠ 0) (h : q * imag x = -imag x * q) :
@@ -374,11 +375,11 @@ instance [Nonempty X] : Nonempty (CWSuspension X) := ⟨q (Classical.arbitrary X
 
 theorem bottom (x y : X) : q (x, 0) = q (y, 0) := by
   apply Subtype.ext
-  simp [q, suspensionMap]
+  simp only [q, suspensionMap, Icc.coe_zero, sub_zero, mul_one, zero_mul]
 
 theorem top (x y : X) : q (x, 1) = q (y, 1) := by
   apply Subtype.ext
-  simp [q, suspensionMap]
+  simp only [q, suspensionMap, Icc.coe_one, sub_self, mul_zero, zero_mul]
 
 variable [CompactSpace X] [T2Space X]
 
@@ -398,7 +399,7 @@ theorem eq_iff (x y : X) (t u : I) : q (x, t) = q (y, u) ↔
     have a : (t : ℝ) ≠ 0 := fun h ↦ h0 (Subtype.ext h)
     have b : (1 : ℝ) - t ≠ 0 := sub_ne_zero.mpr fun h ↦ h1 (Subtype.ext h.symm)
     have hh := congrArg (fun z : CWSuspension X ↦ z.val.2 f) he
-    simp [q, suspensionMap, hx, hy, a, b] at hh
+    simp only [q, suspensionMap, hx, mul_zero, hy, mul_one, zero_eq_mul, a, b, or_self] at hh
   rintro ⟨rfl, rfl | rfl | rfl⟩
   · exact bottom _ _
   · exact top _ _

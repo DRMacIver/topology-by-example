@@ -227,7 +227,7 @@ theorem exists_prefix_cone_subset (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) {s t : 
     have hat : a < T.height t := by
       by_contra hn
       have htz := T.zero t a (le_of_not_gt hn)
-      simp [haz, htz] at ha
+      simp only [haz, htz, lt_self_iff_false] at ha
     refine ⟨T.left t, fun u hu ↦ ⟨?_, T.lt_of_prefix_left hκ hu⟩⟩
     have htu := T.prefix_trans (T.prefix_left t) hu
     refine ⟨a, fun b hb ↦ (he b hb).trans (htu.2 b (hb.trans hat)), ?_⟩
@@ -467,7 +467,7 @@ instance : OrderTopology (DedekindCut L) := ⟨rfl⟩
 instance [NoMinOrder L] : CompactSpace (DedekindCut L) := by
   constructor
   have h : (Set.univ : Set (DedekindCut L)) = Set.Icc ⊥ ⊤ := by
-    ext x; simp
+    ext x; simp only [mem_univ, Icc_top, Ici_bot]
   rw [h]
   exact isCompact_Icc
 
@@ -578,7 +578,7 @@ private theorem exists_cofinal_Iio_le_cellularity {X : Type} [LinearOrder X] [To
         (f p.val).elim x Subtype.val) := by
       rintro y ⟨β, hβ, z, hfz, rfl⟩
       refine ⟨⟨β, hβ⟩, ?_⟩
-      simp [hfz]
+      simp only [hfz, Option.elim_some]
     calc
       #A ≤ #(range (fun p : {β : SuccOrdIdx κ // β < α₀} ↦ (f p.val).elim x Subtype.val)) :=
         Cardinal.mk_le_mk_of_subset hsub
@@ -591,7 +591,7 @@ private theorem exists_cofinal_Iio_le_cellularity {X : Type} [LinearOrder X] [To
               let o := ((Ordinal.ToType.mk : Set.Iio (ordOf α₀) ≃o (ordOf α₀).ToType).symm a)
               ⟨ofOrd o.val (o.property.trans (ordOf_lt α₀)),
                 ordOf_lt_iff.mp (by rw [ordOf_ofOrd]; exact o.property)⟩
-            left_inv := fun p ↦ by ext; simp
+            left_inv := fun p ↦ by ext; simp only [OrderIso.symm_apply_apply, ofOrd_ordOf]
             right_inv := fun a ↦ by
               apply (Ordinal.ToType.mk : Set.Iio (ordOf α₀) ≃o (ordOf α₀).ToType).symm.injective
               ext; simp }
@@ -767,7 +767,7 @@ theorem cellularity_le (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
     refine T.antichains (range r) ?_
     rintro _ ⟨u, rfl⟩ _ ⟨v, rfl⟩ hne
     exact hanti u v fun huv ↦ hne (congrArg r huv)
-  simpa [Cardinal.mk_range_eq r hinj] using hcard
+  simpa only [ge_iff_le, Cardinal.mk_range_eq r hinj] using hcard
 
 theorem character_le (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
     character (HigherSuslinContinuum T) ≤ κ := by
@@ -1249,7 +1249,7 @@ theorem cellularity_le_aleph1_of_basic
     refine hcc (range f) ?_
     rintro _ ⟨u, rfl⟩ _ ⟨v, rfl⟩ hne
     exact hfdisj u v fun huv ↦ hne (congrArg f huv)
-  simpa [Cardinal.mk_range_eq f hfinj] using hcard
+  simpa only [ge_iff_le, Cardinal.mk_range_eq f hfinj] using hcard
 
 end FirstCountableOmegaTwoBase
 

@@ -139,7 +139,7 @@ theorem continuous_vinsert [T1Space X] (G : Set X) (hG : IsClosed G) :
   · by_cases hGU : G ⊆ U
     · convert hU using 1
       ext z
-      simp [vinsert, insert_subset_iff, hGU]
+      simp only [vinsert, insert_subset_iff, hGU, and_true, ofPred_mem_eq]
     · convert isOpen_empty (X := X) using 1
       ext z
       simp only [vinsert, insert_subset_iff, mem_empty_iff_false, iff_false]
@@ -171,7 +171,7 @@ theorem continuous_vpair [T1Space X] : Continuous (vpair (X := X)) := by
   refine continuous_vietoris_iff.2 ⟨fun U hU => ?_, fun U hU => ?_⟩
   · convert hU.prod hU using 1
     ext p
-    simp [vpair, insert_subset_iff]
+    simp only [vpair, insert_subset_iff, singleton_subset_iff, mem_ofPred_eq, mem_prod]
   · convert (hU.prod isOpen_univ).union (isOpen_univ.prod hU) using 1
     ext p
     constructor
@@ -190,7 +190,7 @@ theorem isOpen_subset (h : JonesTCont X) {Y : Type*} [TopologicalSpace Y]
     IsOpen {y | jonesT (g y).val ⊆ U} := by
   obtain ⟨τ, hτ, hτT⟩ := h
   have := (continuous_vietoris_iff.1 (hτ.comp hg)).1 U hU
-  simpa [hτT] using this
+  simpa only [Function.comp_apply, hτT] using this
 
 /-- Lower semicontinuity: along a continuous family `g` in `2^X`, the set of parameters `y` with
 `T(g y) ∩ V ≠ ∅` is open, for open `V`. -/
@@ -199,7 +199,7 @@ theorem isOpen_inter (h : JonesTCont X) {Y : Type*} [TopologicalSpace Y]
     IsOpen {y | (jonesT (g y).val ∩ V).Nonempty} := by
   obtain ⟨τ, hτ, hτT⟩ := h
   have := (continuous_vietoris_iff.1 (hτ.comp hg)).2 V hV
-  simpa [hτT] using this
+  simpa only [Function.comp_apply, hτT] using this
 
 /-- Lower semicontinuity at a closed set: if `T(A)` meets the open set `V`, then so does `T(B)`
 for every closed `B` in some Vietoris neighbourhood of `A`. -/
@@ -542,10 +542,10 @@ theorem continuous_vsing [T1Space X] : Continuous (vsing (X := X)) := by
   refine continuous_vietoris_iff.2 ⟨fun U hU => ?_, fun U hU => ?_⟩
   · convert hU using 1
     ext x
-    simp [vsing]
+    simp only [vsing, singleton_subset_iff, ofPred_mem_eq]
   · convert hU using 1
     ext x
-    simp [vsing]
+    simp only [vsing, singleton_inter_nonempty, ofPred_mem_eq]
 
 namespace JonesTCont
 
@@ -1604,11 +1604,12 @@ theorem jonesT_eq_jonesSat_of_finite (h : JonesTCont X) {G : Set X} (hG : G.Fini
   refine Set.Finite.induction_on (motive := fun s _ => jonesT s = jonesSat s) G hG ?_ ?_
   · rw [jonesT_empty]
     ext y
-    simp [jonesSat]
+    simp only [mem_empty_iff_false, jonesSat, empty_subset, inf_of_le_right,
+        Set.not_nonempty_empty, ofPred_false]
   · intro a s _ hs ih
     refine subset_antisymm ?_ (h.jonesSat_subset_jonesT _)
     rcases s.eq_empty_or_nonempty with rfl | hsn
-    · have he : (insert a ∅ : Set X) = {a} := by ext; simp
+    · have he : (insert a ∅ : Set X) = {a} := by ext; simp only [insert_empty_eq, mem_singleton_iff]
       rw [he]
       exact h.jonesT_singleton_subset_jonesSat rfl
     · exact (h.jonesT_insert_subset hs hsn ih a).trans (union_subset

@@ -795,7 +795,7 @@ private structure BN (D : ActionData) (R : D.RigidSeed) where
   val : D.X
 
 private theorem BN.ext' {R : D.RigidSeed} {x y : D.BN R} (h : x.val = y.val) : x = y := by
-  cases x; cases y; simp_all
+  cases x; cases y; simp_all only
 
 private def BN.block (D : ActionData) {R : D.RigidSeed} (g : D.G) : Set (D.BN R) :=
   {x | x.val ∈ g • R.S}
@@ -1320,7 +1320,7 @@ private structure BU (D : ActionData) (R : D.RigidSeed) where
   val : D.X
 
 private theorem BU.ext' {R : D.RigidSeed} {x y : D.BU R} (h : x.val = y.val) : x = y := by
-  cases x; cases y; simp_all
+  cases x; cases y; simp_all only
 
 private def BU.block (D : ActionData) {R : D.RigidSeed} (g : D.G) : Set (D.BU R) :=
   {x | x.val ∈ g • R.S}
@@ -2314,7 +2314,7 @@ private structure AffF2 where
 
 private theorem AffF2.ext' {a b : AffF2} (h1 : a.lin = b.lin) (h2 : a.trans = b.trans) :
     a = b := by
-  cases a; cases b; simp_all
+  cases a; cases b; simp_all only
 
 private instance : Group AffF2 where
   mul a b := ⟨a.lin * b.lin, (a.lin : F2Bar) * b.trans + a.trans⟩
@@ -3166,7 +3166,7 @@ private structure P2 (K : Type) [Field K] where
   norm : val 0 = 1 ∨ (val 0 = 0 ∧ val 1 = 1) ∨ (val 0 = 0 ∧ val 1 = 0 ∧ val 2 = 1)
 
 private theorem P2.ext' {K : Type} [Field K] {p q : P2 K} (h : p.val = q.val) : p = q := by
-  cases p; cases q; simp_all
+  cases p; cases q; simp_all only
 
 private theorem P2.ne_zero {K : Type} [Field K] (p : P2 K) : p.val ≠ 0 := by
   intro h
@@ -3314,7 +3314,7 @@ private structure Fl (K : Type) [Field K] where
 
 private theorem Fl.ext' {K : Type} [Field K] {f g : Fl K} (h1 : f.pt = g.pt) (h2 : f.ln = g.ln) :
     f = g := by
-  cases f; cases g; simp_all
+  cases f; cases g; simp_all only
 
 private instance p2Countable {K : Type} [Field K] [Countable K] : Countable (P2 K) :=
   Function.Injective.countable (f := P2.val) fun _ _ h ↦ P2.ext' h

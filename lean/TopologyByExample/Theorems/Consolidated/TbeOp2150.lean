@@ -56,7 +56,7 @@ theorem mat_mono (x y : Index) : Monotone (mat x y) :=
 theorem mat_finite_excess (y : Index) (n : ℕ) (E : Finset Index) (hE : E.card = n + 1) :
     (⋂ x ∈ E, mat x y n).Finite := by
   have h := (finite_excess_intersection y n E hE).preimage nodeEquiv.injective.injOn
-  simpa [mat, preimage_iInter₂] using h
+  simpa only [mat, preimage_iInter₂] using h
 
 /-- Every finite admissible pattern is realized by infinitely many natural numbers. -/
 theorem realization_infinite (p : Pattern Index) : (p.realization mat).Infinite := by
@@ -74,7 +74,7 @@ theorem realization_infinite (p : Pattern Index) : (p.realization mat).Infinite 
     rintro z ⟨k, rfl⟩
     refine ⟨nodeEquiv.symm (f k), ?_, by simp⟩
     intro y hy x hx
-    simpa [mat] using (hf k).2 y hy x hx
+    simpa only [mat, mem_preimage, Equiv.apply_symm_apply] using (hf k).2 y hy x hx
   exact fun h ↦ hinf ((h.image _).subset hsub)
 
 /-- The cofinite filter is independent on all columns. -/
@@ -102,7 +102,7 @@ theorem Inv.restrict {s : State} {I K I' K' : Set Index} (h : Inv s I K) (hI : I
   ⟨h.lim, fun φ ↦ (h.indepF φ).restrict hI, fun φ ↦ (h.indepG φ).restrict hK⟩
 
 theorem State.le_iff {s t : State} : s ≤ t ↔ (∀ φ, s.1 φ ≤ t.1 φ) ∧ ∀ φ, s.2 φ ≤ t.2 φ := by
-  simp [Prod.le_def, Pi.le_def]
+  simp only [Prod.le_def, Pi.le_def]
 
 /-- A directed limit of states satisfying the invariant on common columns satisfies it. -/
 theorem Inv.iInf {τ : Type} [Nonempty τ] (s : τ → State) {I K : Set Index}
@@ -115,8 +115,8 @@ theorem Inv.iInf {τ : Type} [Nonempty τ] (s : τ → State) {I K : Set Index}
     intro a b
     obtain ⟨c, hca, hcb⟩ := hd a b
     exact ⟨c, (State.le_iff.mp hca).2 φ, (State.le_iff.mp hcb).2 φ⟩
-  have e1 (φ : List ℕ) : (⨅ t, s t).1 φ = ⨅ t, (s t).1 φ := by simp [Prod.fst_iInf]
-  have e2 (φ : List ℕ) : (⨅ t, s t).2 φ = ⨅ t, (s t).2 φ := by simp [Prod.snd_iInf]
+  have e1 (φ : List ℕ) : (⨅ t, s t).1 φ = ⨅ t, (s t).1 φ := by simp only [Prod.fst_iInf, iInf_apply]
+  have e2 (φ : List ℕ) : (⨅ t, s t).2 φ = ⨅ t, (s t).2 φ := by simp only [Prod.snd_iInf, iInf_apply]
   refine ⟨fun φ F hF ↦ ?_, fun φ ↦ ?_, fun φ ↦ ?_⟩
   · rw [e1, mem_iInf_of_directed (hd1 φ)] at hF
     obtain ⟨t, ht⟩ := hF
@@ -273,7 +273,7 @@ theorem Inv.decide {s : State} {I K : Set Index} (h : Inv s I K) (M : Set ℕ) :
       simpa [dK, hφ] using hxd
     · convert hMG using 1
       ext j
-      simp
+      simp only [mem_inter_iff, mem_ofPred_eq, not_and, mem_compl_iff, not_imp, Decidable.not_not]
   -- every refused sequence accepts the complement
   have hRefGd : Ref ⊆ Gd := by
     have hle : T (Ref ∩ Gd) ≤ Ref ∩ Gd := by
@@ -326,7 +326,7 @@ theorem Inv.decide {s : State} {I K : Set Index} (h : Inv s I K) (M : Set ℕ) :
         obtain ⟨p, hp, hbad⟩ := h0'
         replace hbad : (M ∩ p.realization mat)ᶜ ∈ s.1 φ := by
           rw [← inf_principal_eq_bot, ← inf_principal, ← inf_assoc]
-          simpa using hbad
+          simpa only using hbad
         have hsub : {j | (M ∩ p.realization mat)ᶜ ∈ s.1 (φ ++ [j])} ⊆ J φ := by
           intro j hj
           have : φ ++ [j] ∈ Ref0 := by
@@ -348,14 +348,14 @@ theorem Inv.decide {s : State} {I K : Set Index} (h : Inv s I K) (M : Set ℕ) :
           rw [hRG] at this
           convert this using 3
           ext j
-          simp [J, hR]
+          simp only [hR, iff_true, mem_ofPred_eq, J]
     · have hφ : φ ∉ T Ref := hfix.symm ▸ hR
       have hφ2 : Independent mat (s.2 φ ⊓ 𝓟 {j | φ ++ [j] ∉ Ref}) K := by
         by_contra hc
         exact hφ (Or.inr hc)
       convert hφ2.restrict sdiff_subset using 3
       ext j
-      simp [J, hR]
+      simp only [hR, iff_false, mem_ofPred_eq, J]
   · intro φ
     by_cases hR : φ ∈ Ref
     · exact Or.inr (by simpa [L, hR] using mem_inf_of_right (mem_principal_self (L φ)))
@@ -616,7 +616,7 @@ def emb (n : ℕ) : Index := fun i ↦ decide (i = n)
 theorem emb_injective : Function.Injective emb := by
   intro m n h
   have := congrFun h m
-  simpa [emb, eq_comm] using this
+  simpa only [emb, decide_true, true_eq_decide_iff] using this
 
 /-- The `j`th piece of the level-`n` partition. -/
 def piece (n j : ℕ) : Set ℕ := mat (emb j) (emb n) 1 \ ⋃ i ∈ Iio j, mat (emb i) (emb n) 1
@@ -666,7 +666,9 @@ theorem mem_mat_of_sepPattern {ψ : List ℕ} {z : ℕ} (hz : z ∈ (sepPattern 
     exact Finset.mem_image.mpr ⟨i, Finset.mem_range.mpr hi, rfl⟩
   have hr : emb ψ[i] ∈ (sepPattern ψ).rows (emb i) := by
     simp only [sepPattern] at hc ⊢
-    simp [hc, Function.leftInverse_invFun emb_injective i, List.getElem?_eq_getElem hi]
+    simp only [hc, ↓reduceIte, Function.leftInverse_invFun emb_injective i,
+        List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi, Option.getD_some,
+        Finset.mem_singleton]
   exact hz (emb i) hc (emb ψ[i]) hr
 
 /-- The finite exceptional set outside which the pattern lands in the separating set. -/
@@ -694,8 +696,10 @@ theorem sep_of_pattern {ψ : List ℕ} {z : ℕ} (hz : z ∈ (sepPattern ψ).rea
   refine ⟨mem_mat_of_sepPattern hz i hi, fun h ↦ hb ?_⟩
   obtain ⟨i', hi', hz'⟩ := mem_iUnion₂.mp h
   refine mem_iUnion₂.mpr ⟨i, hi, mem_iUnion₂.mpr ⟨i', ?_, hz', ?_⟩⟩
-  · simpa [List.getElem?_eq_getElem hi] using hi'
-  · simpa [List.getElem?_eq_getElem hi] using mem_mat_of_sepPattern hz i hi
+  · simpa only [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi, Option.getD_some,
+      mem_Iio] using hi'
+  · simpa only [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi,
+      Option.getD_some] using mem_mat_of_sepPattern hz i hi
 
 /-- Every pattern on the free columns meets every separating set. -/
 theorem sep_inter_nonempty (ψ : List ℕ) (p : Pattern Index)
@@ -865,7 +869,7 @@ def KillReq (g : ℕ → List ℕ) (t : State) : Prop :=
 
 theorem mem_single_realization {β : Index} {E : Finset Index} {n : ℕ} {h : E.card ≤ n}
     {z : ℕ} : z ∈ (Pattern.single β E n h).realization mat ↔ ∀ x ∈ E, z ∈ mat x β n := by
-  simp [Pattern.realization, Pattern.single]
+  simp only [Pattern.realization, Pattern.single, Finset.mem_singleton, forall_eq, mem_ofPred_eq]
 
 /-- Simon's Lemma 1.9, the killing step. -/
 theorem Inv.kill {s : State} {I K : Set Index} (h : Inv s I K) (hK : K.Nonempty)
@@ -973,7 +977,7 @@ open LinkedFilters
 theorem exists_eq_append_singleton {χ : List ℕ} {n : ℕ} (h : χ.length = n + 1) :
     ∃ ψ j, ψ.length = n ∧ χ = ψ ++ [j] := by
   rcases List.eq_nil_or_concat χ with rfl | ⟨l, b, rfl⟩
-  · simp at h
+  · simp only [List.length_nil, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero, and_false] at h
   · exact ⟨l, b, by simpa using h, by simp⟩
 
 namespace SimonSystem
@@ -1028,7 +1032,7 @@ theorem x_free (φ : List ℕ) : (S.x φ : Filter ℕ) ≤ cofinite := by
   rcases (S.x φ).le_cofinite_or_eq_pure with h | ⟨n, hn⟩
   · exact h
   exfalso
-  have hmem : ({n} : Set ℕ) ∈ S.x φ := by simp [hn]
+  have hmem : ({n} : Set ℕ) ∈ S.x φ := by simp only [hn, Ultrafilter.mem_pure, mem_singleton_iff]
   obtain ⟨j, hj, j', hj', hne⟩ := (S.infinite_of_mem_y (S.lim φ _ hmem)).nontrivial
   have key : ∀ i, {n} ∈ S.x (φ ++ [i]) → n ∈ S.A (φ ++ [i]) := fun i hi ↦ by
     obtain ⟨k, hk1, hk2⟩ := Ultrafilter.nonempty_of_mem (inter_mem hi (S.mem_A (φ ++ [i])))
@@ -1309,7 +1313,7 @@ theorem mk_data_le : #Data ≤ 𝔠 := by
   have h1 : #(ℕ → Set ℕ) ≤ 𝔠 := sequences_cardinal_le
   have h2 : #(ℕ → List ℕ) ≤ 𝔠 := by
     rw [mk_arrow]
-    simp
+    simp only [lift_eq_id, mk_eq_aleph0, id_eq, aleph0_power_aleph0, Std.le_refl]
   simp only [Data, mk_prod, lift_id]
   calc #ℕ * (#(ℕ → Set ℕ) * (#(ℕ → Set ℕ) * #(ℕ → List ℕ)))
       ≤ 𝔠 * (𝔠 * (𝔠 * 𝔠)) := by
@@ -1335,7 +1339,7 @@ def simonRecursion : Recursion Stage where
   K₀ := univ
   inv_init := inv_initState
   smallI := small_freeCols
-  smallK := by simpa using aleph0_pos.trans aleph0_lt_continuum
+  smallK := by simpa only [compl_univ, mk_eq_zero] using aleph0_pos.trans aleph0_lt_continuum
   small_Iio := BernsteinRecursion.cardinal_initial
   Req := fun a t ↦ StageReq (schedule a) t
   step := fun a _ _ _ h hI hK ↦ h.stage hI hK (schedule a)
@@ -1389,9 +1393,9 @@ theorem nd_of_sparse (C : Set (Ultrafilter ℕ)) (hCX : C ⊆ range S.x) (n1 : �
     fun ψ hψ ↦ S.B_mem (h ψ (by omega))
   let U : ℕ → Set ℕ := fun k ↦ if k = 0 then Q ∩ S.B φ'' (J φ'') else
     {n | ∃ ψ : List ℕ, ψ.length = n0 + k ∧ n ∈ S.B ψ (J ψ)}
-  have hU0 : U 0 = Q ∩ S.B φ'' (J φ'') := by simp [U]
+  have hU0 : U 0 = Q ∩ S.B φ'' (J φ'') := by simp only [↓reduceIte, U]
   have hUk : ∀ k, k ≠ 0 → U k = {n | ∃ ψ : List ℕ, ψ.length = n0 + k ∧ n ∈ S.B ψ (J ψ)} :=
-    fun k hk ↦ by simp [U, hk]
+    fun k hk ↦ by simp only [hk, ↓reduceIte, U]
   have hUmem : ∀ k, k ≠ 0 → ∀ χ : List ℕ, χ.length ≤ n0 + k → U k ∈ S.x χ := by
     intro k hk χ hχ
     refine S.mem_of_forall_level (fun ψ hψ ↦ ?_) hχ
@@ -1553,7 +1557,7 @@ theorem wp (m : ℕ) (D : Set (Ultrafilter ℕ)) (hD : D.Countable)
       by_contra hne
       exact Set.disjoint_left.mp (S.A_disjoint _ _ (by simp [hφ, hφ']) hne) hn hnA
     obtain ⟨rfl, h2⟩ := List.append_inj' heq rfl
-    obtain rfl : j' = j := by simpa using h2
+    obtain rfl : j' = j := by simpa only [List.cons.injEq, and_true] using h2
     exact ⟨hV', hU'⟩
   obtain ⟨α, hα⟩ := exists_index_avoiding_of_bound (W := W) hD fun d hd ↦ by
     obtain ⟨k, hk⟩ := hRd d hd
@@ -1807,8 +1811,9 @@ theorem avoid_countable (C : Set (Ultrafilter ℕ)) (hC : C.Countable)
       exact ⟨Q, fun χ hχ ↦ S.mem_of_forall_level
         (fun ψ hψ ↦ Ultrafilter.compl_mem_iff_notMem.mpr (hQ' ψ hψ)) hχ, hQ⟩)
   let U : ℕ → Set ℕ := fun k ↦ if k = 0 then S.A φ ∩ W n0 else W (n0 + k) ∩ (Qs (k - 1))ᶜ
-  have hU0 : U 0 = S.A φ ∩ W n0 := by simp [U]
-  have hUk : ∀ k, k ≠ 0 → U k = W (n0 + k) ∩ (Qs (k - 1))ᶜ := fun k hk ↦ by simp [U, hk]
+  have hU0 : U 0 = S.A φ ∩ W n0 := by simp only [↓reduceIte, U]
+  have hUk : ∀ k, k ≠ 0 → U k = W (n0 + k) ∩ (Qs (k - 1))ᶜ := fun k hk ↦ by simp only [hk,
+      ↓reduceIte, U]
   have hUW : ∀ k, U k ⊆ W (n0 + k) := by
     intro k
     rcases Nat.eq_zero_or_pos k with rfl | hk

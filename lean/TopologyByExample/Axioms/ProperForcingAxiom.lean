@@ -642,7 +642,7 @@ private theorem mk_Iio_towerLength_lt (α : TopologyByExample.towerLength.ToType
       left_inv := fun β ↦ by
         apply Subtype.ext
         apply TopologyByExample.towerOrd_injective
-        simp
+        simp only [OrderIso.symm_apply_apply, towerOrd_mk]
       right_inv := fun t ↦ by
         apply Ordinal.ToType.mk.symm.injective
         apply Subtype.ext
@@ -721,12 +721,13 @@ private theorem exists_boothTree [CompactSpace X] [T2Space X] {x : ℕ → X}
       by_cases hbot : α = ⊥
       · subst hbot
         have heq : A ⊥ f = Set.univ := by
-          rw [hA_eq ⊥ f]; simp [stepA]
+          rw [hA_eq ⊥ f]; simp only [↓reduceDIte, stepA]
         exact ⟨heq ▸ infinite_univ, fun _ h ↦ (not_lt_bot h).elim⟩
       · by_cases hlim : IsSuccLimit α
         · let f' := restrictBool α f
           have hf'_eq (β : T) (hβ : β < α) : A β f' = A β f :=
-            hA_restr β f' f fun γ hγ ↦ by simp [f', restrictBool, hγ.trans hβ]
+            hA_restr β f' f fun γ hγ ↦ by simp only [Bool.ite_false_right, hγ.trans hβ,
+                decide_true, Bool.true_and, f', restrictBool]
           have hex : ∃ P : Set ℕ, P.Infinite ∧ ∀ β (hβ : β < α), P ⊆* A β (restrictBool α f) := by
             by_contra hnoP
             have hTow : IsTower (fun β : Iio α ↦ A β.val (restrictBool α f)) :=
@@ -767,14 +768,15 @@ private theorem exists_boothTree [CompactSpace X] [T2Space X] {x : ℕ → X}
           have hsuccβ : Order.succ β = α := hsucc.choose_spec.2
           let f' := restrictBool α f
           have hf'_β : A β f' = A β f :=
-            hA_restr β f' f fun γ hγ ↦ by simp [f', restrictBool, hγ.trans hβα]
+            hA_restr β f' f fun γ hγ ↦ by simp only [Bool.ite_false_right, hγ.trans hβα,
+                decide_true, Bool.true_and, f', restrictBool]
           have heq : A α f = if f β then splitR (A β f) else splitL (A β f) := by
             rw [hA_eq α f]
             simp only [stepA, hbot, ↓reduceDIte, hlim]
             change (if restrictBool α f β then splitR (A β (restrictBool α f))
               else splitL (A β (restrictBool α f))) = _
             rw [hf'_β]
-            simp [restrictBool, hβα]
+            simp only [Bool.ite_false_right, hβα, decide_true, Bool.true_and, restrictBool]
           have hsp := hsplit (A β f) (ih β hβα).1
           have hstep : A α f ⊆ A β f ∧ (A α f).Infinite ∧ (A β f \ A α f).Infinite := by
             rw [heq]
@@ -802,9 +804,10 @@ private theorem exists_boothTree [CompactSpace X] [T2Space X] {x : ℕ → X}
       else splitL (A hsucc.choose (restrictBool (Order.succ β) f))) = _
     rw [hch]
     have hrf : A β (restrictBool (Order.succ β) f) = A β f :=
-      hA_restr β _ f fun γ hγ ↦ by simp [restrictBool, hγ.trans hlt]
+      hA_restr β _ f fun γ hγ ↦ by simp only [Bool.ite_false_right, hγ.trans hlt, decide_true,
+          Bool.true_and, restrictBool]
     rw [hrf]
-    simp [restrictBool, hlt]
+    simp only [Bool.ite_false_right, hlt, decide_true, Bool.true_and, restrictBool]
   refine ⟨A, fun α f ↦ (hA_inv α f).1, hA_restr, fun α β f hβα ↦ ((hA_inv α f).2 β hβα).1,
     fun β f g hmin hne ↦ ?_⟩
   refine ⟨Order.succ β, Order.lt_succ_of_not_isMax (not_isMax β), ?_⟩
@@ -813,8 +816,8 @@ private theorem exists_boothTree [CompactSpace X] [T2Space X] {x : ℕ → X}
   rw [hA_succ β f, hA_succ β g, ← hAeq]
   cases hfβ : f β <;> cases hgβ : g β
   · exact (hne (hfβ.trans hgβ.symm)).elim
-  · simpa [hfβ, hgβ] using hsp.2.2.2.2.2.2
-  · simpa [hfβ, hgβ] using hsp.2.2.2.2.2.2.symm
+  · simpa only [Bool.false_eq_true, ↓reduceIte] using hsp.2.2.2.2.2.2
+  · simpa only [↓reduceIte, Bool.false_eq_true] using hsp.2.2.2.2.2.2.symm
   · exact (hne (hfβ.trans hgβ.symm)).elim
 
 /-- **Booth's theorem (universe-polymorphic, without injectivity)** (ZFC): in a compact Hausdorff
@@ -997,7 +1000,7 @@ theorem sequentialSpace_of_dichotomy_and_countableCharacter {X : Type u} [Topolo
       · exact (hzU hzcl).elim
     have hFsubK : {p : K | p.val ∈ F} = ({p : K | p.val ∈ E})ᶜ := by
       ext ⟨z, hzK⟩
-      simp [F]
+      simp only [Set.mem_sdiff, Subtype.coe_prop, true_and, mem_ofPred_eq, mem_compl_iff, F]
     have hFclK : IsClosed {p : K | p.val ∈ F} := hFsubK ▸ hEopenK.isClosed_compl
     have hFimg : Subtype.val '' {p : K | p.val ∈ F} = F := by
       ext z
@@ -1047,7 +1050,7 @@ theorem sequentialSpace_of_dichotomy_and_countableCharacter {X : Type u} [Topolo
       have hzNotE : z ∉ E := by
         rintro ⟨n, rfl⟩
         have h := hz (ULift.up (Sum.inr n))
-        simp [O] at h
+        simp only [mem_compl_iff, mem_singleton_iff, not_true_eq_false, O] at h
       have hzF : z ∈ F := ⟨hzK, hzNotE⟩
       by_contra hzq
       have hneF : (⟨z, hzF⟩ : F) ≠ ⟨q, hqF⟩ := fun h ↦ hzq (congrArg Subtype.val h)

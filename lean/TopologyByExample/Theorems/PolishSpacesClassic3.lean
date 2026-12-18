@@ -707,7 +707,7 @@ theorem irrationalCoordinatePlane_not_fixedPointProperty :
   obtain ⟨p, hp⟩ := FixedPointProperty.out irrationalCoordinatePlaneShift
     irrationalCoordinatePlaneShift.continuous
   have h1 := congrArg (fun q : IrrationalCoordinatePlane ↦ q.val.1) hp
-  dsimp [irrationalCoordinatePlaneShift] at h1
+  dsimp only [irrationalCoordinatePlaneShift, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk] at h1
   linarith
 
 /-- The irrational-coordinate plane is not rigid. -/
@@ -717,7 +717,7 @@ theorem irrationalCoordinatePlane_not_rigid : ¬RigidSpace IrrationalCoordinateP
   obtain ⟨p⟩ := (inferInstance : Nonempty IrrationalCoordinatePlane)
   have hfix : irrationalCoordinatePlaneShift p = p := by rw [hrid]; rfl
   have h1 := congrArg (fun q : IrrationalCoordinatePlane ↦ q.val.1) hfix
-  dsimp [irrationalCoordinatePlaneShift] at h1
+  dsimp only [irrationalCoordinatePlaneShift, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk] at h1
   linarith
 
 /-- The irrational-coordinate plane has no countable dispersion set (every countable subset misses
@@ -831,13 +831,13 @@ theorem rationalTangentDisc_contractible : ContractibleSpace RationalTangentDisc
     have ht0 : 0 ≤ (x.1 : ℝ) := unitInterval.nonneg x.1
     have ht1 : 0 ≤ 1 - (x.1 : ℝ) := sub_nonneg.2 (unitInterval.le_one x.1)
     have hy0 : 0 ≤ x.2.val.toPlane.2 := x.2.val.snd_nonneg
-    dsimp [raw]
+    dsimp only [raw]
     positivity
   have hraw_mem : ∀ x : unitInterval × RationalTangentDisc,
       Niemytzki.ofPlane (raw x) ∈ RationalTangentDisc.carrier := fun x ↦ by
     rcases (unitInterval.nonneg x.1).eq_or_lt with ht0 | htpos
     · have hraw0 : raw x = x.2.val.toPlane := by
-        dsimp [raw]
+        dsimp only [raw]
         rw [← ht0]
         ext <;> ring
       rw [hraw0, Niemytzki.ofPlane_toPlane]
@@ -846,7 +846,7 @@ theorem rationalTangentDisc_contractible : ContractibleSpace RationalTangentDisc
       rw [Niemytzki.toPlane_ofPlane (hraw_nonneg x)]
       have ht1 : 0 ≤ 1 - (x.1 : ℝ) := sub_nonneg.2 (unitInterval.le_one x.1)
       have hy0 : 0 ≤ x.2.val.toPlane.2 := x.2.val.snd_nonneg
-      dsimp [raw]
+      dsimp only [raw]
       nlinarith
   let Hfun : unitInterval × RationalTangentDisc → RationalTangentDisc :=
     fun x ↦ ⟨Niemytzki.ofPlane (raw x), hraw_mem x⟩
@@ -869,11 +869,11 @@ theorem rationalTangentDisc_contractible : ContractibleSpace RationalTangentDisc
         have ht_nn : 0 ≤ (t : ℝ) := unitInterval.nonneg t
         have ht1 : 0 ≤ 1 - (t : ℝ) := sub_nonneg.2 (unitInterval.le_one t)
         have hy0 : 0 ≤ p.val.toPlane.2 := p.val.snd_nonneg
-        dsimp [raw] at hpos
+        dsimp only [raw] at hpos
         nlinarith
       have hp0 : p.val.toPlane.2 = 0 := by
         have hy0 : 0 ≤ p.val.toPlane.2 := p.val.snd_nonneg
-        dsimp [raw] at hpos
+        dsimp only [raw] at hpos
         rw [ht0] at hpos
         nlinarith
       obtain ⟨q, hqp⟩ := RationalTangentDisc.exists_rat_of_mem_carrier p.val_mem hp0
@@ -912,7 +912,7 @@ theorem rationalTangentDisc_contractible : ContractibleSpace RationalTangentDisc
         · left
           apply Niemytzki.toPlane_injective
           rw [Niemytzki.toPlane_ofPlane (hraw_nonneg (t', p')), Niemytzki.toPlane_axisPt]
-          dsimp [raw]
+          dsimp only [raw]
           rw [← ht'z, hp'ax, Niemytzki.toPlane_axisPt]
           ext <;> ring
         · right
@@ -965,14 +965,14 @@ theorem rationalTangentDisc_contractible : ContractibleSpace RationalTangentDisc
         apply Niemytzki.toPlane_injective
         change (Niemytzki.ofPlane (raw (0, p))).toPlane = p.val.toPlane
         rw [Niemytzki.toPlane_ofPlane (hraw_nonneg (0, p))]
-        dsimp [raw]
+        dsimp only [Icc.coe_zero, raw]
         ext <;> simp
       map_one_left := fun p ↦ by
         apply RationalTangentDisc.val_injective
         apply Niemytzki.toPlane_injective
         change (Niemytzki.ofPlane (raw (1, p))).toPlane = p₀.val.toPlane
         rw [Niemytzki.toPlane_ofPlane (hraw_nonneg (1, p))]
-        dsimp [raw, p₀, RationalTangentDisc.ofHalfPlane, RationalTangentDisc.val]
+        dsimp only [RationalTangentDisc.val, Icc.coe_one, RationalTangentDisc.ofHalfPlane, raw, p₀]
         rw [Niemytzki.toPlane_ofUpper]
         ext <;> simp }⟩⟩
   exact (contractible_iff_id_nullhomotopic RationalTangentDisc).2 hid
@@ -1418,7 +1418,8 @@ theorem dispersionDouble_not_rigid : ¬RigidSpace DispersionDouble.Space := by
   have hfix : dispersionDoubleFlip (DispersionDouble.upper x) = DispersionDouble.upper x := by
     rw [hrid]; rfl
   have h2 := congrArg (fun z : DispersionDouble.Space ↦ z.val.2) hfix
-  dsimp [dispersionDoubleFlip, DispersionDouble.upper] at h2
+  dsimp only [dispersionDoubleFlip, DispersionDouble.upper, Homeomorph.homeomorph_mk_coe,
+      Equiv.coe_fn_mk] at h2
   exact hdisp_ne (by linarith)
 
 /-- The two-point double of the complete Erdős dispersion space is not contractible. -/

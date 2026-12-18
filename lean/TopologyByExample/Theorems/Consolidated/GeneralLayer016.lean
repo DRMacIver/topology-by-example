@@ -76,7 +76,7 @@ def cell (x y : ι) : Pattern ι :=
 theorem cell_realization (A : ι → ι → ℕ → Set α) (x y : ι) :
     (cell x y).realization A = A x y 1 := by
   ext z
-  simp [cell, Pattern.realization]
+  simp only [Pattern.realization, cell, Finset.mem_singleton, forall_eq, ofPred_mem_eq]
 
 /-- Removing finitely many columns in two rounds. -/
 theorem diff_diff_finset [DecidableEq ι] (K : Set ι) (D₁ D₂ : Finset ι) :
@@ -94,7 +94,7 @@ theorem Independent.kill {A : ι → ι → ℕ → Set α}
   have hcell (x : ι) : Independent A (F ⊓ 𝓟 (A x y 1)) (K \ {y}) := by
     have h := hF.extend_pattern (cell x y) (by simpa [cell] using hy)
     rw [cell_realization] at h
-    simpa [cell] using h
+    simpa only [cell, Finset.coe_singleton] using h
   have hinter : (A x₁ y 1 ∩ A x₂ y 1).Finite := by
     apply (hfinite y 1 {x₁, x₂} (by simp [hx])).subset
     intro z hz
@@ -162,12 +162,12 @@ theorem reqStep {n : ℕ} {A : ι → ι → ℕ → Set α} (hmono : ∀ x y, M
       (decreasingSequence U) (decreasingSequence_antitone U)
     refine ⟨fun k ↦ if k = i then G' else F k, D, fun k ↦ ?_, hDK, fun k ↦ ?_, ?_⟩
     · by_cases hk : k = i
-      · subst hk; simpa using hG'F
-      · simp [hk]
+      · subst hk; simpa only [↓reduceIte] using hG'F
+      · simp only [hk, ↓reduceIte, Std.le_refl]
     · by_cases hk : k = i
-      · subst hk; simpa using hG'
-      · simpa [hk] using (hF k).restrict sdiff_subset
-    · simpa [ReqHandled] using hU
+      · subst hk; simpa only [↓reduceIte] using hG'
+      · simpa only [hk, ↓reduceIte] using (hF k).restrict sdiff_subset
+    · simpa only [ReqHandled, ↓reduceIte] using hU
   · by_cases hij : i = j
     · exact ⟨F, ∅, fun _ ↦ le_rfl, by simp, fun k ↦ by simpa using hF k,
         fun h ↦ (h hij).elim⟩
@@ -177,16 +177,16 @@ theorem reqStep {n : ℕ} {A : ι → ι → ℕ → Set α} (hmono : ∀ x y, M
     refine ⟨fun k ↦ if k = i then F' else if k = j then G' else F k, D, fun k ↦ ?_, hDK,
       fun k ↦ ?_, fun _ ↦ ?_⟩
     · by_cases hk : k = i
-      · subst hk; simpa using hF'F
+      · subst hk; simpa only [↓reduceIte] using hF'F
       · by_cases hk' : k = j
-        · subst hk'; simpa [hk] using hG'G
-        · simp [hk, hk']
+        · subst hk'; simpa only [hk, ↓reduceIte] using hG'G
+        · simp only [hk, ↓reduceIte, hk', Std.le_refl]
     · by_cases hk : k = i
-      · subst hk; simpa using hF'
+      · subst hk; simpa only [↓reduceIte] using hF'
       · by_cases hk' : k = j
-        · subst hk'; simpa [hk] using hG'
-        · simpa [hk, hk'] using (hF k).restrict sdiff_subset
-    · simpa [Ne.symm hij] using hkill
+        · subst hk'; simpa only [hk, ↓reduceIte] using hG'
+        · simpa only [hk, ↓reduceIte, hk'] using (hF k).restrict sdiff_subset
+    · simpa only [↓reduceIte, Ne.symm hij] using hkill
 
 /-- Countably many sets carry at most continuum many self-maps. -/
 theorem selfMaps_cardinal_le [Countable α] : #(α → α) ≤ 𝔠 := by
@@ -320,7 +320,7 @@ theorem shiftPos_shiftPos (e e' : Bool → ℕ → ℤ) (p : Pos) :
 theorem shiftPos_eq_self {e : Bool → ℕ → ℤ} (p : Pos)
     (h : ∀ s k j, p = .slot s k j → e s k = 0) : shiftPos e p = p := by
   cases p with
-  | slot s k j => simp [shiftPos, h s k j rfl]
+  | slot s k j => simp only [shiftPos, h s k j rfl, add_zero]
   | _ => rfl
 
 /-- The action of a shift assignment on `Pt`. -/
@@ -437,7 +437,7 @@ theorem continuous_ev_apply (p : Pt) : Continuous fun σ : Gsub => ev σ p :=
 theorem isOpen_setOf_apply_eq (p q : Pt) :
     IsOpen {σ : Gsub | (σ : Equiv.Perm Pt) p = q} := by
   have : {σ : Gsub | (σ : Equiv.Perm Pt) p = q} = (fun σ => ev σ p) ⁻¹' {⟨q⟩} := by
-    ext σ; simp [ev]
+    ext σ; simp only [mem_ofPred_eq, ev, mem_preimage, mem_singleton_iff, Dsc.mk.injEq]
   rw [this]
   exact (continuous_ev_apply p).isOpen_preimage _ (isOpen_discrete _)
 
@@ -475,8 +475,8 @@ instance : IsTopologicalGroup Gsub where
       change (⟨((σ⁻¹ : Gsub) : Equiv.Perm Pt) p⟩ : Dsc) = r ↔ _
       rw [Subgroup.coe_inv]
       constructor
-      · rintro rfl; simp
-      · intro h; cases r; simp [← h]
+      · rintro rfl; simp only [Equiv.Perm.coe_inv, Equiv.apply_symm_apply]
+      · intro h; cases r; simp only [← h, Equiv.Perm.coe_inv, Equiv.symm_apply_apply]
     rw [Function.comp_def, this]
     exact isOpen_setOf_apply_eq _ _
 
@@ -522,7 +522,7 @@ theorem lift_eq_self {a : Slot → ℤ} {q : Pt} (h : ∀ t ∈ slots q, a t = 0
 theorem rank_lt_of_mem_slots {t : Slot} {q : Pt} (h : t ∈ slots q) :
     rank t.1 < rank q ∧ rank t.2.1 < rank q := by
   induction q with
-  | base b => simp [slots] at h
+  | base b => simp only [slots, Finset.notMem_empty] at h
   | fan x y n p ihx ihy =>
     simp only [slots, Finset.mem_union] at h
     have hr : max (rank x) (rank y) < rank (.fan x y n p) := by
@@ -543,15 +543,15 @@ theorem shiftElt_apply_of_not_mem {t : Slot} {q : Pt} (d : ℤ) (h : t ∉ slots
     ((shiftElt t d : Gsub) : Equiv.Perm Pt) q = q := by
   refine lift_eq_self fun t' ht' => ?_
   have : t' ≠ t := fun e => h (e ▸ ht')
-  simp [this]
+  simp only [ne_eq, this, not_false_eq_true, Pi.single_eq_of_ne]
 
 theorem shiftElt_apply_slot (x y : Pt) (n : ℕ) (s : Bool) (k : ℕ) (d j : ℤ) :
     ((shiftElt (x, y, n, s, k) d : Gsub) : Equiv.Perm Pt) (.fan x y n (.slot s k j)) =
       .fan x y n (.slot s k (j + d)) := by
   have hx : (x, y, n, s, k) ∉ slots x := fun h => by
-    have := (rank_lt_of_mem_slots h).1; simp at this
+    have := (rank_lt_of_mem_slots h).1; simp only [lt_self_iff_false] at this
   have hy : (x, y, n, s, k) ∉ slots y := fun h => by
-    have := (rank_lt_of_mem_slots h).2; simp at this
+    have := (rank_lt_of_mem_slots h).2; simp only [lt_self_iff_false] at this
   change lift _ _ = _
   rw [lift_fan]
   have ex := shiftElt_apply_of_not_mem d hx
@@ -559,7 +559,7 @@ theorem shiftElt_apply_slot (x y : Pt) (n : ℕ) (s : Bool) (k : ℕ) (d j : ℤ
   change lift _ x = x at ex
   change lift _ y = y at ey
   rw [ex, ey]
-  simp [shiftPos]
+  simp only [shiftPos, Pi.single_eq_same]
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0465
 
@@ -630,7 +630,7 @@ omit [TopologicalSpace D] in
 theorem marker_mem {a : OmegaOne} {w : List OmegaOne} (h : a ∈ w) {z : Seq D}
     (hz : z ∈ cyl m w) : m a ∈ range z := by
   induction w generalizing z with
-  | nil => simp at h
+  | nil => simp only [List.not_mem_nil] at h
   | cons b w ih =>
     rcases List.mem_cons.mp h with rfl|h
     · exact ⟨0,hz.1⟩
@@ -689,7 +689,7 @@ theorem finite_slice [CompactSpace D] [T2Space D] (hm : ∀ a, IsClopen ({m a} :
   let E : Set (OnePoint ℕ) := {(n : OnePoint ℕ)}
   have openE : IsOpen E := by
     convert OnePoint.isOpenEmbedding_coe.isOpenMap _ (isOpen_discrete ({n} : Set ℕ)) using 1
-    simp [E]
+    simp only [image_singleton, E]
   have hc : IsClosed ((Prod.fst ⁻¹' E)ᶜ ∪ range (graph m n)) :=
     (openE.preimage continuous_fst).isClosed_compl.union
       (isCompact_range (cont_graph m hm _)).isClosed
@@ -1013,30 +1013,30 @@ noncomputable def code (q : ℕ × Pt) : ℕ → Bool := fun n =>
 
 /-- The values of a code at the pairs with first coordinate `0`. -/
 theorem code_pair_zero (q : ℕ × Pt) (j : ℕ) : code q (Nat.pair 0 j) = true := by
-  simp [code]
+  simp only [code, Nat.unpair_pair, ↓reduceIte]
 
 open scoped Classical in
 /-- The values of a code at the pairs with first coordinate `1`. -/
 theorem code_pair_one (q : ℕ × Pt) (j : ℕ) : code q (Nat.pair 1 j) = decide (j = q.1) := by
-  simp [code]
+  simp only [code, Nat.unpair_pair, one_ne_zero, ↓reduceIte]
 
 open scoped Classical in
 /-- The values of a code at the pairs with first coordinate `2`. -/
 theorem code_pair_two (q : ℕ × Pt) (j : ℕ) :
     code q (Nat.pair 2 j) = decide (j ∈ q.2.toSet) := by
-  simp [code]
+  simp only [code, Nat.unpair_pair, OfNat.ofNat_ne_zero, ↓reduceIte, OfNat.ofNat_ne_one]
 
 /-- Distinct pairs have distinct codes. -/
 theorem code_injective : Injective code := by
   rintro ⟨i, P⟩ ⟨i', P'⟩ h
   have hi : i = i' := by
     have := congrFun h (Nat.pair 1 i)
-    simpa [code_pair_one] using this
+    simpa only [code_pair_one, decide_true, true_eq_decide_iff] using this
   have hP : P = P' := by
     change P.toSet = P'.toSet
     refine Set.ext fun j => ?_
     have := congrFun h (Nat.pair 2 j)
-    simpa [code_pair_two] using this
+    simpa only [code_pair_two, decide_eq_decide] using this
   rw [hi, hP]
 
 /-- No code is eventually false. -/
@@ -1069,7 +1069,7 @@ theorem continuous_decide_eq_coe (P : Pt) :
     Continuous fun y : OnePoint Pt => decide (y = (P : OnePoint Pt)) := by
   have := (continuous_boolIndicator_iff_isClopen _).2 (isClopen_singleton_coe P)
   convert this using 2 with y
-  simp [Set.boolIndicator]
+  simp only [boolIndicator, mem_singleton_iff, Bool.ite_false_right, Bool.and_true]
 
 /-- The map `hmap` is continuous. -/
 theorem continuous_hmap : Continuous hmap := by
@@ -1088,7 +1088,7 @@ theorem hmap_injective : Injective hmap := by
   have key : ∀ P : Pt, x i = (P : OnePoint Pt) ↔ x' i = (P : OnePoint Pt) := by
     intro P
     have := congrFun h (code (i, P))
-    simpa [hmap_code] using this
+    simpa only [hmap_code, decide_eq_decide] using this
   cases hx : x i with
   | infty =>
     cases hx' : x' i with
@@ -1273,7 +1273,7 @@ theorem scale_succ_le_eps (n : ℕ) :
 /-- Geometric decay of the scales. -/
 theorem scale_add_le (n i : ℕ) : scale (n + i) ≤ scale n * (1 / 16) ^ i := by
   induction i with
-  | zero => simp
+  | zero => simp only [add_zero, one_div, pow_zero, mul_one, Std.le_refl]
   | succ i ih =>
     calc scale (n + (i + 1)) = scale (n + i + 1) := by rw [Nat.add_assoc]
       _ ≤ scale (n + i) / 16 := scale_succ_le _
@@ -1284,7 +1284,7 @@ theorem scale_add_le (n i : ℕ) : scale (n + i) ≤ scale n * (1 / 16) ^ i := b
 theorem scale_le (n : ℕ) : scale n ≤ (1 / 16) ^ n := by
   have h := scale_add_le 0 n
   rw [Nat.zero_add] at h
-  simpa [scale, stage, stage0] using h
+  simpa only [scale, one_div, inv_pow, ge_iff_le, stage, stage0, Nat.pow_zero, one_mul] using h
 
 /-- The child `j` of stage `n + 1` is close to its parent, shifted by `2 i η`. -/
 theorem abs_atom_succ_sub (n : ℕ) (j : Fin (2 ^ (n + 1))) :
@@ -1374,7 +1374,8 @@ private theorem exists_strictAnti_seq {Y : Type*} [MetricSpace Y] {x : Y}
   have hlt : ∀ n, dist (u n).val x < r n := by
     intro n
     cases n with
-    | zero => simpa [r] using (u 0).property.2
+    | zero => simpa only [ne_eq, one_div, CharP.cast_eq_zero, zero_add, inv_one,
+        r] using (u 0).property.2
     | succ n => exact (hstep n).trans_le (min_le_right _ _)
   refine ⟨fun n => (u n).val, fun a b h => hanti.injective (by simp only [h]),
     fun n => (u n).property.1, ?_⟩
@@ -1431,7 +1432,7 @@ theorem exists_continuous_interpolate [T2Space X] [NormalSpace X] {x₀ : X}
       filter_upwards [mem_nhdsWithin_of_mem_nhds hW, self_mem_nhdsWithin] with w hw hwK
       rw [hφ0]
       rcases hwK with rfl | ⟨p, rfl⟩
-      · simpa [hφ0] using hε
+      · simpa only [hφ0, dist_self, gt_iff_lt] using hε
       · rw [hφs]
         by_contra h
         exact hw ⟨p, h, rfl⟩
@@ -1519,7 +1520,7 @@ noncomputable def phi (w : HSpace a b) (x : X) : HSpace a b :=
   else ((⟨x, hxa, hxb⟩ : Pt a b) :: (w : List (Pt a b)) : List (Pt a b))
 
 /-- `phi a b w` sends `a` to `w`. -/
-theorem phi_a (w : HSpace a b) : phi a b w a = w := by simp [phi]
+theorem phi_a (w : HSpace a b) : phi a b w a = w := by simp only [phi, ↓reduceDIte]
 
 /-- `phi a b w` sends `b` to the empty list. -/
 theorem phi_b (hab : a ≠ b) (w : HSpace a b) : phi a b w b = ([] : List (Pt a b)) := by
@@ -1535,7 +1536,8 @@ theorem phi_mem_iff (hab : a ≠ b) {s : Set (HSpace a b)} {w : HSpace a b} {x :
     phi a b w x ∈ s ↔ (x = a ∧ w ∈ s) ∨ (x = b ∧ ([] : List (Pt a b)) ∈ s) ∨
       ∃ h : x ≠ a ∧ x ≠ b, ((⟨x, h⟩ : Pt a b) :: (w : List (Pt a b)) : HSpace a b) ∈ s := by
   rcases eq_or_ne x a with rfl | hxa
-  · simp [phi_a, hab]
+  · simp only [phi_a, true_and, hab, false_and, ne_eq, not_true_eq_false, not_false_eq_true,
+      and_true, IsEmpty.exists_iff, or_self, or_false]
   rcases eq_or_ne x b with hxb | hxb
   · rw [hxb, phi_b a b hab]
     constructor
@@ -1964,8 +1966,8 @@ theorem coords_injective : Injective (coords p) := by
   by_cases hij : i = j
   · subst j
     exact ⟨by simpa [coords_put] using hi, Or.inl rfl⟩
-  · have ha : a = p := by simpa [coords_put, hij] using hi
-    have hb : p = b := by simpa [coords_put, Ne.symm hij] using hj
+  · have ha : a = p := by simpa only [coords_put, ↓reduceIte, hij] using hi
+    have hb : p = b := by simpa only [coords_put, Ne.symm hij, ↓reduceIte] using hj
     exact ⟨ha.trans hb, Or.inr ha⟩
 
 variable [TopologicalSpace X]

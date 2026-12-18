@@ -234,7 +234,7 @@ private theorem isPreconnected_square_compl_pair :
           have ht1 : min (baseB.1 : ℝ) (mid : ℝ) ≤ (baseA.1 : ℝ) := ht.1
           have ht2 : (baseA.1 : ℝ) ≤ max (baseB.1 : ℝ) (mid : ℝ) := ht.2
           have hneR : (baseA.1 : ℝ) ≠ (baseB.1 : ℝ) := fun h ↦ hx12 (Subtype.ext h)
-          dsimp [mid] at ht1 ht2
+          dsimp only [mid] at ht1 ht2
           rcases lt_or_gt_of_ne hneR with hlt | hgt
           · rw [min_eq_right (by linarith)] at ht1; linarith
           · rw [max_eq_right (by linarith)] at ht2; linarith
@@ -251,7 +251,7 @@ private theorem isPreconnected_square_compl_pair :
           have ht1 : min (baseA.1 : ℝ) (mid : ℝ) ≤ (baseB.1 : ℝ) := ht.1
           have ht2 : (baseB.1 : ℝ) ≤ max (baseA.1 : ℝ) (mid : ℝ) := ht.2
           have hneR : (baseA.1 : ℝ) ≠ (baseB.1 : ℝ) := fun h ↦ hx12 (Subtype.ext h)
-          dsimp [mid] at ht1 ht2
+          dsimp only [mid] at ht1 ht2
           rcases lt_or_gt_of_ne hneR with hlt | hgt
           · rw [max_eq_right (by linarith)] at ht2; linarith
           · rw [min_eq_right (by linarith)] at ht1; linarith
@@ -2274,7 +2274,7 @@ private theorem continuous_lift_of_local {g : ℝ → ℝ} (hg : ∀ x, inBase x
                   have hle1 : 1 / ((k : ℝ) + 1) ≤ 1 / ((m : ℝ) + 2) := by
                     rw [div_le_div_iff₀ (by positivity) (by positivity)]; linarith
                   have hstep : δ₁ ≤ 1 / ((k : ℝ) + 1) - 1 / ((k : ℝ) + 2) := by
-                    dsimp [δ₁]
+                    dsimp only [δ₁]
                     have p1 : (0 : ℝ) < (k : ℝ) + 1 := by positivity
                     have p2 : (0 : ℝ) < (k : ℝ) + 2 := by positivity
                     rw [div_sub_div _ _ p1.ne' p2.ne',
@@ -2287,7 +2287,7 @@ private theorem continuous_lift_of_local {g : ℝ → ℝ} (hg : ∀ x, inBase x
                   have hle1 : 1 / ((m : ℝ) + 2) ≤ 1 / ((k : ℝ) + 3) := by
                     rw [div_le_div_iff₀ (by positivity) (by positivity)]; linarith
                   have hstep : δ₁ = 1 / ((k : ℝ) + 2) - 1 / ((k : ℝ) + 3) := by
-                    dsimp [δ₁]
+                    dsimp only [δ₁]
                     have p2 : (0 : ℝ) < (k : ℝ) + 2 := by positivity
                     have p3 : (0 : ℝ) < (k : ℝ) + 3 := by positivity
                     rw [div_sub_div _ _ p2.ne' p3.ne']; ring
