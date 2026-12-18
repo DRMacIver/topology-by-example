@@ -1661,6 +1661,11 @@ public import TopologyByExample.Theorems.ErdosFamilyCompleteness
 public import TopologyByExample.Theorems.ErdosFamilyDimension
 public import TopologyByExample.Theorems.ErdosInfinityFixed
 public import TopologyByExample.Theorems.EuclideanCharts
+public import TopologyByExample.Theorems.EuclideanRecognition
+public import TopologyByExample.Theorems.EuclideanRecognitionBaire
+public import TopologyByExample.Theorems.EuclideanRecognitionCover
+public import TopologyByExample.Theorems.EuclideanRecognitionPosition
+public import TopologyByExample.Theorems.EuclideanRecognitionSeparation
 public import TopologyByExample.Theorems.EvaluationSpan
 public import TopologyByExample.Theorems.EventuallyConstantFunctionallyHausdorff
 public import TopologyByExample.Theorems.ExceptionalClosedPoints
