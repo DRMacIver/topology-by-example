@@ -1,5 +1,5 @@
 ---
-name: "A compact connected subset and a countable dispersion set give a σ-compact group"
+name: "A nondegenerate compact connected subset and a countable dispersion set give a σ-compact group"
 kind: implication
 hypotheses: [admits-topological-group-structure, has-countable-dispersion-set, ~punctiform]
 conclusion: sigma-compact
@@ -9,8 +9,8 @@ lean: TopologyByExample.DispersionGroups.sigmaCompact
 ## Statement
 
 A [topological group](../properties/admits-topological-group-structure.md)
-with a [countable dispersion set](../properties/has-countable-dispersion-set.md)
-that contains a [nondegenerate compact connected subset](../properties/punctiform.md)
+that has a [countable dispersion set](../properties/has-countable-dispersion-set.md)
+and contains a [nondegenerate compact connected subset](../properties/punctiform.md)
 is [σ-compact](../properties/sigma-compact.md).
 
 ## Proof
