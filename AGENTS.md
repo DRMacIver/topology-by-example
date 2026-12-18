@@ -27,7 +27,8 @@ derived from them (`docs/agents/design.md`).
   patched from another source** or "corrected"; suspected errors go in the layer's README errata, and differences
   between our content and a source are pinned with a note in `data/crosswalks/content--sources/differences.yaml`.
 - **Results are proved in Lean before they are listed.** The published site shows only Lean-verified results;
-  nothing is marked `proved` without a complete proof, and derived values are never stored (`docs/agents/content.md`).
+  nothing is marked `proved` without a complete proof. A stored value may also be derivable when it carries its own
+  checked proof (`docs/agents/content.md`).
 - **Every journal paper must be formalised.** Follow the claim-by-claim verification and independent
   review in [journal/README.md](journal/README.md) before publication or revision, including surveys.
   Reuse the compiled library and formalise any missing steps or stronger claims before release.
