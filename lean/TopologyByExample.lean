@@ -340,7 +340,10 @@ public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.BoundedHedgehog
 public import TopologyByExample.Spaces.BoxRealPower
+public import TopologyByExample.Spaces.BranchCover
+public import TopologyByExample.Spaces.BranchFacts
 public import TopologyByExample.Spaces.BranchMAD
+public import TopologyByExample.Spaces.BranchPair
 public import TopologyByExample.Spaces.BranchSpace
 public import TopologyByExample.Spaces.BranchingChains
 public import TopologyByExample.Spaces.ButterflySpace
@@ -506,6 +509,7 @@ public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DenseSegmentFan
+public import TopologyByExample.Spaces.DescendingComb
 public import TopologyByExample.Spaces.DiagonalSequenceLine
 public import TopologyByExample.Spaces.DiamondScatteredInterval
 public import TopologyByExample.Spaces.DieudonnePlank
@@ -1114,6 +1118,9 @@ public import TopologyByExample.Spaces.TameDispersionGraph
 public import TopologyByExample.Spaces.TangoraProperties
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThetaSpace
+public import TopologyByExample.Spaces.ThickFan
+public import TopologyByExample.Spaces.ThickLimits
+public import TopologyByExample.Spaces.ThickSpines
 public import TopologyByExample.Spaces.ThinBridgeTree
 public import TopologyByExample.Spaces.ThinDeletedReal
 public import TopologyByExample.Spaces.ThinGrid
@@ -1322,6 +1329,7 @@ public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientOnto
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactComponentSumRealisation
 public import TopologyByExample.Theorems.CompactComponentSums
+public import TopologyByExample.Theorems.CompactComponents
 public import TopologyByExample.Theorems.CompactEDCardinality
 public import TopologyByExample.Theorems.CompactHausdorffBatch11LocallyCompactParacompact
 public import TopologyByExample.Theorems.CompactHausdorffBatch12GruenhageKoszmider
