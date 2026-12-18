@@ -1758,48 +1758,61 @@ pub fn backward_search_constructions(
         return Ok(Vec::new());
     }
 
-    // Precompute available named spaces ONCE under `axioms` (zero-copy borrow in ZFC!)
-    let has_ax_imp = !axioms.is_empty()
-        && kb
-            .compiled_implications
+    // Precompute available named spaces ONCE under `axioms` (zero-copy borrow & pre-sorted in ZFC!)
+    let avail: Vec<(usize, Cow<'_, [u64]>, Cow<'_, [u64]>, u64)> = if axioms.is_empty() {
+        kb.zfc_sorted_spaces
             .iter()
-            .any(|imp| !imp.axioms.is_empty() && imp.axioms.iter().all(|a| axioms.contains(a)));
-    let mut avail: Vec<(usize, Cow<'_, [u64]>, Cow<'_, [u64]>, u64)> = kb
-        .kb
-        .spaces
-        .iter()
-        .enumerate()
-        .filter(|(_, sp)| sp.requires.iter().all(|r| axioms.contains(r)) && sp.lean_type.is_some())
-        .map(|(si, sp)| {
-            let needs_ax = has_ax_imp
-                || (!axioms.is_empty()
-                    && sp
-                        .independent_cases
-                        .iter()
-                        .any(|ic| !ic.axioms.is_empty() && ic.axioms.iter().all(|a| axioms.contains(a))));
-            if needs_ax {
-                let (p, n, c) = space_bits_under_axioms(kb, si, axioms);
-                (si, Cow::Owned(p), Cow::Owned(n), c)
-            } else {
+            .map(|&si| {
                 (
                     si,
                     Cow::Borrowed(kb.space_pos_bits[si].as_slice()),
                     Cow::Borrowed(kb.space_neg_bits[si].as_slice()),
                     kb.space_cond_bits[si],
                 )
-            }
-        })
-        .collect();
-    avail.sort_by_key(|&(si, _, _, _)| {
-        let sp = &kb.kb.spaces[si];
-        (
-            sp.needs_shrink,
-            sp.requires.len(),
-            sp.simplicity_rank,
-            sp.id.len(),
-            &sp.id,
-        )
-    });
+            })
+            .collect()
+    } else {
+        let has_ax_imp = kb
+            .compiled_implications
+            .iter()
+            .any(|imp| !imp.axioms.is_empty() && imp.axioms.iter().all(|a| axioms.contains(a)));
+        let mut list: Vec<(usize, Cow<'_, [u64]>, Cow<'_, [u64]>, u64)> = kb
+            .kb
+            .spaces
+            .iter()
+            .enumerate()
+            .filter(|(_, sp)| sp.requires.iter().all(|r| axioms.contains(r)) && sp.lean_type.is_some())
+            .map(|(si, sp)| {
+                let needs_ax = has_ax_imp
+                    || sp
+                        .independent_cases
+                        .iter()
+                        .any(|ic| !ic.axioms.is_empty() && ic.axioms.iter().all(|a| axioms.contains(a)));
+                if needs_ax {
+                    let (p, n, c) = space_bits_under_axioms(kb, si, axioms);
+                    (si, Cow::Owned(p), Cow::Owned(n), c)
+                } else {
+                    (
+                        si,
+                        Cow::Borrowed(kb.space_pos_bits[si].as_slice()),
+                        Cow::Borrowed(kb.space_neg_bits[si].as_slice()),
+                        kb.space_cond_bits[si],
+                    )
+                }
+            })
+            .collect();
+        list.sort_by_key(|&(si, _, _, _)| {
+            let sp = &kb.kb.spaces[si];
+            (
+                sp.needs_shrink,
+                sp.requires.len(),
+                sp.simplicity_rank,
+                sp.id.len(),
+                &sp.id,
+            )
+        });
+        list
+    };
 
     backward_search_with_avail(kb, req_pos, req_neg, axioms, budget, deadline, &avail, false)
 }
@@ -2037,7 +2050,9 @@ fn backward_search_with_avail(
 
         // First try exact matches for backward sufficient conditions on (arg1, arg2)
         let suff_sets = compute_sufficient_arg_conditions(kb, op_id, 2, &targets, axioms, 8);
-        for suff in &suff_sets {
+        let mut suff_checked = 0usize;
+        let suff_eval_cap = binary_node_cap.max(64);
+        'suff_loop: for suff in &suff_sets {
             let (ap1, an1, ac1) = &suff.args[0];
             let (ap2, an2, ac2) = &suff.args[1];
             let m1: Vec<usize> = avail
@@ -2056,6 +2071,10 @@ fn backward_search_with_avail(
                 .collect();
             for &i1 in &m1 {
                 for &i2 in &m2 {
+                    suff_checked += 1;
+                    if suff_checked > suff_eval_cap {
+                        break 'suff_loop;
+                    }
                     deadline.check()?;
                     let (si1, ref p1, ref n1, c1) = avail[i1];
                     let (si2, ref p2, ref n2, c2) = avail[i2];
@@ -2173,7 +2192,9 @@ fn backward_search_with_avail(
     //    either — only recurse when `op_id` genuinely introduces/flips at least one target requirement!
     if results.is_empty() && budget.max_construction_depth >= 2 {
         let mut sub_cache: HashMap<(Vec<u64>, Vec<u64>), Vec<SpaceExpr>> = HashMap::new();
-        for (op_id, suff_sets) in saved_unary_suffs {
+        let mut subsearches_run = 0usize;
+        const MAX_DEPTH2_SUBSEARCHES: usize = 12;
+        'depth2: for (op_id, suff_sets) in saved_unary_suffs {
             deadline.check()?;
             for suff in suff_sets.into_iter().take(4) {
                 let (ap, an, _) = &suff.args[0];
@@ -2184,6 +2205,10 @@ fn backward_search_with_avail(
                 let inner_cands = if let Some(cached) = sub_cache.get(&key) {
                     cached.clone()
                 } else {
+                    if subsearches_run >= MAX_DEPTH2_SUBSEARCHES {
+                        break 'depth2;
+                    }
+                    subsearches_run += 1;
                     let sub_budget = SearchBudget {
                         max_construction_depth: 1,
                         max_construction_nodes: budget.max_construction_nodes / 2,
