@@ -1873,12 +1873,9 @@ fn backward_search_with_avail(
     }
 
     // 1. ALL viable registered non-stub unary operators (automatically includes custom/specialized operators!)
+    //    Pass 1a: unconditional pruning + exact backward sufficient-condition matches across all viable ops.
     let mut saved_unary_suffs: Vec<(&str, Vec<ArgConditionCandidate>)> = Vec::new();
-    let unary_screen_cap = if is_subsearch {
-        budget.max_construction_nodes.min(48)
-    } else {
-        budget.max_construction_nodes.min(256)
-    };
+    let mut surviving_unary: Vec<(&str, HashSet<usize>)> = Vec::new();
     let empty_pi = kb.prop_idx.get("empty-space-property").copied();
     let target_requires_nonempty = empty_pi.is_some_and(|pi| has_bit(req_neg, pi));
     for &op_id in &viable_unary {
@@ -1934,54 +1931,79 @@ fn backward_search_with_avail(
         if budget.max_construction_depth >= 2 && !suff_sets.is_empty() {
             saved_unary_suffs.push((op_id, suff_sets));
         }
+        surviving_unary.push((op_id, tested_si));
+    }
 
-        // Fallback diverse screen for `op`: deduplicate `avail` by the bits that actually appear in `op`'s
-        // transfer clauses on `arg1` (usually only 15–50 distinct argument profiles out of 967 spaces!).
+    // Pass 1b: Fallback diverse screen across surviving unary operators when Pass 1a found no witness.
+    // Share `unary_total_cap` fairly across operators so total work stays O(max_construction_nodes)
+    // regardless of how many unary operators exist in the KB.
+    if results.is_empty() && !surviving_unary.is_empty() && budget.max_construction_nodes > 0 {
+        let unary_total_cap = if is_subsearch {
+            budget.max_construction_nodes.min(48)
+        } else {
+            budget.max_construction_nodes.min(256)
+        };
+        let per_op_cap = (unary_total_cap / surviving_unary.len())
+            .max(4)
+            .min(unary_total_cap);
         let mut op_arg_mask = vec![0u64; kb.prop_words];
-        let mut op_cond_mask = 0u64;
-        if let Some(cls) = kb.transfers_by_op.get(op_id) {
-            for cl in cls {
-                for &(role, pi, _) in &cl.literals {
-                    if role == 1 {
-                        set_bit(&mut op_arg_mask, pi);
+        let mut seen_sigs: HashSet<u64> = HashSet::with_capacity(per_op_cap * 2);
+
+        for (op_id, tested_si) in &surviving_unary {
+            deadline.check()?;
+            op_arg_mask.fill(0);
+            let mut op_cond_mask = 0u64;
+            if let Some(cls) = kb.transfers_by_op.get(*op_id) {
+                for cl in cls {
+                    for &(role, pi, _) in &cl.literals {
+                        if role == 1 {
+                            set_bit(&mut op_arg_mask, pi);
+                        }
+                    }
+                    for &(role, ci) in &cl.conditions {
+                        if role == 1 && ci < 64 {
+                            op_cond_mask |= 1u64 << ci;
+                        }
                     }
                 }
-                for &(role, ci) in &cl.conditions {
-                    if role == 1 && ci < 64 {
-                        op_cond_mask |= 1u64 << ci;
-                    }
+            }
+            seen_sigs.clear();
+            let mut screened = 0usize;
+            for &(si, ref sp, ref sn, sc) in avail {
+                if tested_si.contains(&si) {
+                    continue;
                 }
-            }
-        }
-        let mut seen_sigs: HashSet<(Vec<u64>, Vec<u64>, u64)> = HashSet::new();
-        let mut screened = 0usize;
-        for &(si, ref sp, ref sn, sc) in avail {
-            if tested_si.contains(&si) {
-                continue;
-            }
-            let sig_p: Vec<u64> = (0..kb.prop_words).map(|w| sp[w] & op_arg_mask[w]).collect();
-            let sig_n: Vec<u64> = (0..kb.prop_words).map(|w| sn[w] & op_arg_mask[w]).collect();
-            let sig_c = sc & op_cond_mask;
-            if !seen_sigs.insert((sig_p, sig_n, sig_c)) {
-                continue;
-            }
-            screened += 1;
-            if screened > unary_screen_cap {
-                break;
-            }
-            if screened % 32 == 0 {
-                deadline.check()?;
-            }
-            let ev = eval_operator_bits(kb, op_id, &[(sp.as_ref(), sn.as_ref(), sc)], axioms);
-            if ev.consistent && bits_entail(&ev.pos, &ev.neg, req_pos, req_neg) {
-                let cand = SpaceExpr::Op {
-                    op: op_id.to_string(),
-                    args: vec![SpaceExpr::Named {
-                        id: kb.kb.spaces[si].id.clone(),
-                    }],
-                };
-                if push_res(&mut results, &mut seen, cand) {
-                    return Ok(results);
+                // Allocation-free 64-bit FNV-1a hash of the operator-relevant argument profile.
+                let mut h = 0xcbf2_9ce4_8422_2325u64;
+                for w in 0..kb.prop_words {
+                    h ^= sp[w] & op_arg_mask[w];
+                    h = h.wrapping_mul(0x0000_0100_0000_01b3);
+                    h ^= sn[w] & op_arg_mask[w];
+                    h = h.wrapping_mul(0x0000_0100_0000_01b3);
+                }
+                h ^= sc & op_cond_mask;
+                h = h.wrapping_mul(0x0000_0100_0000_01b3);
+                if !seen_sigs.insert(h) {
+                    continue;
+                }
+                screened += 1;
+                if screened > per_op_cap {
+                    break;
+                }
+                if screened % 16 == 0 {
+                    deadline.check()?;
+                }
+                let ev = eval_operator_bits(kb, op_id, &[(sp.as_ref(), sn.as_ref(), sc)], axioms);
+                if ev.consistent && bits_entail(&ev.pos, &ev.neg, req_pos, req_neg) {
+                    let cand = SpaceExpr::Op {
+                        op: (*op_id).to_string(),
+                        args: vec![SpaceExpr::Named {
+                            id: kb.kb.spaces[si].id.clone(),
+                        }],
+                    };
+                    if push_res(&mut results, &mut seen, cand) {
+                        return Ok(results);
+                    }
                 }
             }
         }
