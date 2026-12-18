@@ -117,9 +117,15 @@ def search(content, theory, profiles):
     for key in pool:
         for op in ("closed-extension", "open-extension", "one-point-compactification",
                    "alexandroff-duplicate", "cofinite-point", "shared-extension",
-                   "finite-support-extension"):
+                   "finite-support-extension", "cofinite-row", "right-attachment"):
             extra.add(f"{op}({key})")
-        for partner in ("sierpinski-space", "khalimsky-line", "appert-space", "rationals",
+        # Keep productive two-step families independent of the balanced search cut-off.
+        extra.add(f"open-extension(closed-extension({key}))")
+        extra.add(f"product(shared-extension({key}),binary-prefix)")
+        extra.add(f"wedge({key},prime-ideal-topology)")
+        for partner in ("antipodal-sign-triples", "binary-prefix", "rooted-fork", "khalimsky-fan",
+                        "shared-ultrafilter", "ultrafilter-faces", "branch-mad", "noetherian-mad",
+                        "sierpinski-space", "khalimsky-line", "appert-space", "rationals",
                         "cofinite-naturals", "finite-support-extension(discrete-naturals)"):
             extra.add(f"product({key},{partner})")
     expanded = constructions(content, theory, profiles, extra)

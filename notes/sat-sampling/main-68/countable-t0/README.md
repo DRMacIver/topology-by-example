@@ -199,6 +199,71 @@ witnesses, including 20 connected examples. That leaves 640 candidates
 for this triple and 11,864 unresolved rows overall. The 565 remaining
 minimal triple gaps cover 6,375 of those rows.
 
+## Families of examples
+
+The second question above also has a negative answer. In the
+[right attachment](../../../../content/operators/right-attachment.md)
+of the rationals, the isolated tip is a dispersion point. Removing it
+leaves a space which maps continuously to the rationals with totally
+disconnected fibres. With the tip present, every shadow is inseparable
+from the tip and every ordinary point is inseparable from its shadow.
+The space is countable, T₀, semiregular and biconnected, yet fails
+complete normality. The attachment of the Appert space also has these
+properties and fails sequentiality. These two examples alone supply
+witnesses for many overlapping triples.
+
+Three other constructions illustrate why the number of affected rows
+can differ so much from the number of rows actually witnessed.
+
+* The [rooted fork](../../../../content/spaces/rooted-fork/index.md)
+  and the [shared extension](../../../../content/operators/shared-extension.md)
+  use private isolated points to obtain regular open neighbourhoods
+  while retaining a noncompact intersection of compact saturated sets.
+  In the extension this works over any nontrivial T₁ space. Varying the
+  original space varies the convergence properties. Products with the
+  binary prefix tree also give examples of first category.
+* Taking the [cofinite row extension](../../../../content/operators/cofinite-row.md)
+  of the rationals gives a pseudocompact totally disconnected space
+  which is not scattered. The common convergent sequence forces
+  boundedness of continuous real functions. The rationals survive as
+  a closed subspace.
+* In a [finite support extension](../../../../content/operators/finite-support-extension.md)
+  the trace of a compact saturated subset on the original space is
+  compact and saturated. This gives [coherence](../../../../content/theorems/finite-support-extension-coherent.md)
+  over a coherent space and makes more extensions useful as summands.
+
+On the same 15,892 candidates, the search found 316 complete profiles
+initially, 869 after bounded closure and partners (28,085 evaluations
+in the two rounds), 4,640 after sums and **4,782** after extensions.
+All previous witnesses were retained at the level of the 68 signs.
+Among the 754 additional rows, the chosen recipes use the rooted fork
+261 times, shared extensions 216 times and finite support extensions
+195 times. These counts overlap. The enlarged search also found new
+combinations of previously studied examples.
+
+Of the 565 minimal triple gaps at the start, 172 each affected more
+than 100 rows. They described 53 distinct sets of rows with a union
+of 5,996 rows. **142 of those 172 triples** now have complete witnesses,
+including 54 witnessed by the two right attachments. Altogether 483
+new rows meet at least one of these triples, including 182 locally
+connected semiregular examples failing coherence. Of 11,110 unresolved
+rows, 1,449 meet one or more of the 349 remaining minimal triple gaps.
+
+The 30 remaining triples above the threshold describe seven distinct
+sets of rows, with 794 rows in their union. Here is one representative
+of each, for further investigation. These are gaps in the search.
+No literature check was made for this list.
+
+| Conditions in addition to countable T₀ | Rows |
+| --- | ---: |
+| Biconnected, countably paracompact, failing limit point compactness | 176 |
+| KC square, sequential, non-Hausdorff | 164 |
+| Fully T₄, locally connected, failing local relative compactness | 162 |
+| Completely normal, semiregular, failing countable metacompactness | 136 |
+| Countably paracompact with a dispersion point, failing limit point compactness | 124 |
+| Countably paracompact, KC square, failing total disconnectedness | 116 |
+| Urysohn, pseudocompact, failing second countability | 112 |
+
 ## Method and scope
 
 The [script](../../../../tools/countable_t0.py) uses the unconditional
@@ -210,7 +275,7 @@ unconditional study recipes. The study search takes two balanced rounds
 from named countable T₀ spaces, capped at 5,000 retained profiles. The
 initial run evaluated 29,869 constructions in these rounds and the
 finite faces run evaluated 29,950. The extra
-unary and product searches also use unnamed witnesses.
+unary, product and wedge searches also use unnamed witnesses.
 
 For finite sums of nonempty spaces the connectedness signs are negative.
 Negating the second-category coordinate turns its disjunction into a
