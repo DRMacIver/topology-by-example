@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0614
+resolution: literature_resolution
+side: consistent
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.OrderedSelection.op0614"
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+points: 90
+notes: >-
+  Under diamond, reconstruct the Souslin-line example discussed by
+  Bennett and Lutzer (Open Problems in Topology, Ch. 13, Question 3).
+  Enumerate all intervals of a nowhere separable Souslin line in order
+  type omega-one and choose a point in each outside the closure of
+  previous choices. The dense suborder has a point-countable base and
+  is perfect, Lindelöf and nonseparable. It has size at most aleph-one.
