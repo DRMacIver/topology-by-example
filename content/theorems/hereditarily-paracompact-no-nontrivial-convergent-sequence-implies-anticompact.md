@@ -16,6 +16,6 @@ is [anticompact](../properties/anticompact.md).
 
 An infinite compact subspace would contain an injective sequence.
 The subspace inherits hereditary paracompactness, so it is
-[sequentially compact](compact-hereditarily-paracompact-implies-sequentially-compact.md).
+[sequentially compact](countably-compact-hereditarily-paracompact-implies-sequentially-compact.md).
 A convergent subsequence would then give an injective convergent sequence
 in the ambient space, a contradiction. $\blacksquare$

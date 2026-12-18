@@ -30,7 +30,7 @@ open FrontierMined CompactSequenceTests
 /-- TBE-OP-10301. -/
 public theorem op10301 : ¬ Curated100Frontier10301 := by
   rintro ⟨X, _, _, _, hn⟩
-  exact hn seqCompact_of_compact_hp
+  exact hn seqCompact_of_countablyCompact_hp
 
 /-- TBE-OP-11035. -/
 public theorem op11035 : ¬ Curated100Frontier11035 := by

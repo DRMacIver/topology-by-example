@@ -15,7 +15,7 @@ is [coherent](../properties/coherent.md).
 ## Proof
 
 Let $A$ and $B$ be compact subsets. Both inherit hereditary paracompactness,
-so both are [sequentially compact](compact-hereditarily-paracompact-implies-sequentially-compact.md).
+so both are [sequentially compact](countably-compact-hereditarily-paracompact-implies-sequentially-compact.md).
 From a sequence in $A\cap B$ extract a subsequence converging to a point
 $a\in A$, then a further subsequence converging to $b\in B$. The latter
 still converges to $a$. Uniqueness gives $a=b\in A\cap B$.

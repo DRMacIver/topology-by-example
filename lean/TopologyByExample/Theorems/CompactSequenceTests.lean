@@ -42,7 +42,7 @@ private theorem hp_subtype [HereditarilyParacompactSpace X] (K : Set X) :
 
 /-- The closure of the range of a sequence is separable, so hereditary
 paracompactness makes this closed subspace hereditarily Lindelöf. -/
-public theorem seqCompact_of_compact_hp [CompactSpace X] [HereditarilyParacompactSpace X] :
+public theorem seqCompact_of_countablyCompact_hp [CountablyCompactSpace X] [HereditarilyParacompactSpace X] :
     SeqCompactSpace X := by
   refine ⟨fun u _ ↦ ?_⟩
   let K := closure (range u)
@@ -52,7 +52,9 @@ public theorem seqCompact_of_compact_hp [CompactSpace X] [HereditarilyParacompac
       ((denseRange_inclusion_iff _).mpr Subset.rfl)
   have := hp_subtype K
   have := hereditarilyLindelofSpace_of_separable_of_hereditarilyParacompact (X := K)
-  have : CompactSpace K := isCompact_iff_compactSpace.mp isClosed_closure.isCompact
+  have : CountablyCompactSpace K := isCountablyCompact_iff_countablyCompactSpace.mp
+    isClosed_closure.isCountablyCompact
+  have : CompactSpace K := LindelofSpace.compactSpace
   have hs : IsSeqCompact K := isSeqCompact_iff_seqCompactSpace.mpr SequenceLimits.compactHL
   obtain ⟨x, _, h⟩ := hs (x := u) fun n ↦ subset_closure (mem_range_self n)
   exact ⟨x, mem_univ _, h⟩
@@ -62,7 +64,7 @@ private theorem seq_iff_hp [HereditarilyParacompactSpace X] (K : Set X) :
   rw [isCompact_iff_compactSpace, isSeqCompact_iff_seqCompactSpace]
   have := hp_subtype K
   have := HereditarilyParacompactSpace.out K
-  exact ⟨fun _ ↦ seqCompact_of_compact_hp,
+  exact ⟨fun _ ↦ seqCompact_of_countablyCompact_hp,
     fun _ ↦ compactSpace_of_paracompactSpace_of_countablyCompactSpace⟩
 
 private theorem seq_iff_hl [HereditarilyLindelofSpace X] (K : Set X) :
@@ -105,7 +107,7 @@ public theorem anticompact_hp [HereditarilyParacompactSpace X]
   exact hn ⟨_, x, (Subtype.val_injective.comp e.injective).comp hp.injective, ht⟩
 
 
-assert_standard_axioms seqCompact_of_compact_hp
+assert_standard_axioms seqCompact_of_countablyCompact_hp
 assert_standard_axioms compact_inter_of_unique
 assert_standard_axioms coherent_hp
 assert_standard_axioms coherent_hl
