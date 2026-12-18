@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.OtherProperties.WitnessCore
 import TopologyByExample.Slices.OtherProperties.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -103,6 +105,7 @@ public import TopologyByExample.Spaces.VaughanSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CantorBendixsonRank
@@ -154,6 +157,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
@@ -1037,21 +1041,21 @@ private theorem factQ3EZH2NG5SYO : ¬(WeaklyLocallyCompactSpace (spAJ5WJMQDO7WE)
   propLogicEORSNBC7IGRK _ _ _ Shared00.factJMIH5RZ2KH6Z («conditional_rule.sum-weakly-locally-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.MichaelLine)))
 private theorem fact5HLZYMG6JV4Q : TopologyByExample.HasClosedPoint (spMEMECDBPWLBA) :=
   propLogicQ2XXCAEDUIB6 _ («conditional_rule.uniform-cone-has-closed-point» (X := (TopologyByExample.Ellentuck)))
-private theorem factONPAQ2QJK65R : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, letI := o; OrderTopology TopologyByExample.LexicographicSquare := TopologyByExample.LexicographicSquare.exists_completeLinearOrder_orderTopology
+private theorem factONPAQ2QJK65R : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder := by first | exact TopologyByExample.LexicographicSquare.exists_completeLinearOrder_orderTopology | exact ⟨inferInstance, inferInstance⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factVAPGUXWYMGFY : CompactSpace TopologyByExample.LexicographicSquare := by
   first
   | infer_instance
   |
-    have h576 : (∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, letI := o; OrderTopology TopologyByExample.LexicographicSquare) → (CompactSpace TopologyByExample.LexicographicSquare) := by
+    have h576 : (∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder) → (CompactSpace TopologyByExample.LexicographicSquare) := by
       clear * -
       let X : Type _ := TopologyByExample.LexicographicSquare
       intro h1
       first
       | exact («conditional_rule.complete-linearly-orderable-implies-compact» (X := X) (h1 := h1) : CompactSpace TopologyByExample.LexicographicSquare)
       | exact («conditional_rule.complete-linearly-orderable-implies-compact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : CompactSpace TopologyByExample.LexicographicSquare)
-    have h575 : CompactSpace TopologyByExample.LexicographicSquare := propLogicOVQ5B3QYRHE2 (CompactSpace TopologyByExample.LexicographicSquare) (∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, letI := o; OrderTopology TopologyByExample.LexicographicSquare) factONPAQ2QJK65R h576
+    have h575 : CompactSpace TopologyByExample.LexicographicSquare := propLogicOVQ5B3QYRHE2 (CompactSpace TopologyByExample.LexicographicSquare) (∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder) factONPAQ2QJK65R h576
     exact h575
 private theorem factR75275RWXWFY : PreconnectedSpace TopologyByExample.LexicographicSquare := TopologyByExample.LexicographicSquare.instConnectedSpace.toPreconnectedSpace
 set_option maxHeartbeats 0 in
@@ -1060,7 +1064,7 @@ private theorem factSUIO3MX3VLJJ : TopologyByExample.FixedPointProperty Topology
   first
   | infer_instance
   |
-    have h579 : (PreconnectedSpace TopologyByExample.LexicographicSquare) → (∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, letI := o; OrderTopology TopologyByExample.LexicographicSquare) → (TopologyByExample.FixedPointProperty TopologyByExample.LexicographicSquare) := by
+    have h579 : (PreconnectedSpace TopologyByExample.LexicographicSquare) → (∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder) → (TopologyByExample.FixedPointProperty TopologyByExample.LexicographicSquare) := by
       clear * -
       let X : Type _ := TopologyByExample.LexicographicSquare
       intro h1 h2
@@ -1068,7 +1072,7 @@ private theorem factSUIO3MX3VLJJ : TopologyByExample.FixedPointProperty Topology
       first
       | exact («conditional_rule.connected-complete-linearly-orderable-implies-fixed-point-property» (X := X) (h2 := h2) : TopologyByExample.FixedPointProperty TopologyByExample.LexicographicSquare)
       | exact («conditional_rule.connected-complete-linearly-orderable-implies-fixed-point-property» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : TopologyByExample.FixedPointProperty TopologyByExample.LexicographicSquare)
-    have h578 : TopologyByExample.FixedPointProperty TopologyByExample.LexicographicSquare := propLogicIRMZMUXRMMDI (∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, letI := o; OrderTopology TopologyByExample.LexicographicSquare) (PreconnectedSpace TopologyByExample.LexicographicSquare) (TopologyByExample.FixedPointProperty TopologyByExample.LexicographicSquare) factR75275RWXWFY factONPAQ2QJK65R h579
+    have h578 : TopologyByExample.FixedPointProperty TopologyByExample.LexicographicSquare := propLogicIRMZMUXRMMDI (∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder) (PreconnectedSpace TopologyByExample.LexicographicSquare) (TopologyByExample.FixedPointProperty TopologyByExample.LexicographicSquare) factR75275RWXWFY factONPAQ2QJK65R h579
     exact h578
 private theorem factQN77RDR6UJKN : T0Space TopologyByExample.LexicographicSquare :=
   propLogic2ONNXVYZFURY _ _ factSUIO3MX3VLJJ (fun _ ↦ «conditional_rule.fixed-point-property-implies-t0» (X := (TopologyByExample.LexicographicSquare)))
@@ -1099,14 +1103,14 @@ private theorem factJ5O263T3T462 : ∃ o : LinearOrder TopologyByExample.Lexicog
   | infer_instance
   | exact ⟨inferInstance, inferInstance⟩
   |
-    have h599 : (∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, letI := o; OrderTopology TopologyByExample.LexicographicSquare) → (∃ o : LinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder) := by
+    have h599 : (∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder) → (∃ o : LinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder) := by
       clear * -
       let X : Type _ := TopologyByExample.LexicographicSquare
       intro h1
       first
       | exact («conditional_rule.complete-linearly-orderable-implies-linearly-orderable» (X := X) (h1 := h1) : ∃ o : LinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder)
       | exact («conditional_rule.complete-linearly-orderable-implies-linearly-orderable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : ∃ o : LinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder)
-    have h598 : ∃ o : LinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder := propLogic2ONNXVYZFURY (∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, letI := o; OrderTopology TopologyByExample.LexicographicSquare) (∃ o : LinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder) factONPAQ2QJK65R h599
+    have h598 : ∃ o : LinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder := propLogic2ONNXVYZFURY (∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder) (∃ o : LinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare _ o.toPreorder) factONPAQ2QJK65R h599
     exact h598
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

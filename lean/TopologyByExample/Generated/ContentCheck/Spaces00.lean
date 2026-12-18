@@ -406,6 +406,7 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TailCleanup2MainClosures
 public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TangentDiscArcs
+public import TopologyByExample.Theorems.TargetSpaceClosures
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
@@ -3721,6 +3722,9 @@ example : ∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPr
 -- unit-interval: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace unitInterval :=
     TopologyByExample.locallyArcConnectedSpace_unitInterval
+-- unit-interval: locally-euclidean = false
+example : ¬(TopologyByExample.LocalModels.Variable false unitInterval) :=
+    TopologyByExample.TargetSpaceClosures.not_locallyEuclidean_unitInterval
 -- unit-interval: locally-half-line = true
 example : TopologyByExample.LocalModels.Charts unitInterval (Set.Ici (0 : ℝ)) :=
     TopologyByExample.LocalModels.interval

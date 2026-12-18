@@ -162,6 +162,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableEndomorphisms
+public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -300,6 +301,7 @@ public import TopologyByExample.Theorems.TailCleanup2MainClosures
 public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TailCompactness
 public import TopologyByExample.Theorems.TailHomeoFixed
+public import TopologyByExample.Theorems.TargetSpaceClosures
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterCardinalities
@@ -647,6 +649,12 @@ example : Nonempty TopologyByExample.Butterfly :=
     inferInstance
 -- cantor-set-times-rationals
 noncomputable example : TopologicalSpace ((ℕ → Bool) × ℚ) := inferInstance
+-- cantor-set-times-rationals: rothberger = false
+example : ¬(TopologyByExample.CoverGames.Wins .point .one .sequence ((ℕ → Bool) × ℚ)) :=
+    TopologyByExample.TargetSpaceClosures.not_rothberger_cantorSet_prod
+-- cantor-set-times-rationals: toronto = false
+example : ¬(TopologyByExample.TorontoSpace ((ℕ → Bool) × ℚ)) :=
+    TopologyByExample.TargetSpaceClosures.not_toronto_cantorSet_prod_rat
 -- ch-compact-s-space
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHCompactSSpace.Space required_pos_ch) := inferInstance
 -- ch-compact-s-space: cardinality-c = true

@@ -215,6 +215,7 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanCharts
+public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
@@ -339,6 +340,7 @@ public import TopologyByExample.Theorems.TailCleanup2MainClosures
 public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TailCompactness
 public import TopologyByExample.Theorems.TailHomeoFixed
+public import TopologyByExample.Theorems.TargetSpaceClosures
 public import TopologyByExample.Theorems.TightMore
 public import TopologyByExample.Theorems.TightMoreOrdinals
 public import TopologyByExample.Theorems.TriageBatch8Theorems
@@ -648,6 +650,9 @@ example : TopologyByExample.EmbeddableInRealLine (ℕ → Bool) :=
 -- cantor-set: linearly-orderable = true
 example : ∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.cantorSet_linearlyOrderable
+-- cantor-set: rothberger = false
+example : ¬(TopologyByExample.CoverGames.Wins .point .one .sequence (ℕ → Bool)) :=
+    TopologyByExample.TargetSpaceClosures.not_rothberger_cantorSet
 -- cantor-set: strongly-2-homogeneous = true
 example : TopologyByExample.StronglyTwoHomogeneousSpace (ℕ → Bool) :=
     TopologyByExample.HomeoGroups.cantor_stronglyTwoHomogeneous
@@ -698,6 +703,9 @@ example : TopologyByExample.CWComplexSpace Circle :=
 -- circle: dim-at-most-one = true
 example : TopologyByExample.DimAtMostOneSpace Circle :=
     TopologyByExample.CWManifolds.circle_dimAtMostOne
+-- circle: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable Circle :=
+    TopologyByExample.TargetSpaceClosures.euclideanEmbeddable_circle
 -- circle: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine Circle) :=
     TopologyByExample.PolishSpaces.circle_not_embeddableInRealLine
@@ -761,6 +769,9 @@ example : ¬(TopologyByExample.TorsionHomeomorphismGroup Circle) :=
 -- circle: trivial-first-homology = false
 example : ¬(TopologyByExample.TrivialFirstHomologySpace Circle) :=
     TopologyByExample.CWManifolds.circle_not_trivialFirstHomology
+-- circle: weakly-contractible = false
+example : ¬(TopologyByExample.LocalHomotopy.WeakContractible (Circle)) :=
+    TopologyByExample.TargetSpaceClosures.not_weakContractible_circle
 -- Result circle/fundamental-group: The fundamental group is $\mathbb{Z}$
 noncomputable example := @TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int
 assert_standard_axioms TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int

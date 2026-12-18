@@ -209,6 +209,7 @@ public import TopologyByExample.Theorems.DomainTheoryMainClosures
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
@@ -349,6 +350,7 @@ public import TopologyByExample.Theorems.TailActions
 public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TailCompactness
 public import TopologyByExample.Theorems.TailHomeoFixed
+public import TopologyByExample.Theorems.TargetSpaceClosures
 public import TopologyByExample.Theorems.TightMore
 public import TopologyByExample.Theorems.TightMoreOrdinals
 public import TopologyByExample.Theorems.TwinPoints
@@ -1877,6 +1879,9 @@ example : ∃ o : LinearOrder (Set.Ico (0 : ℝ) 1), @OrderTopology (Set.Ico (0 
 -- half-open-interval: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.locallyArcConnectedSpace_halfOpenInterval
+-- half-open-interval: locally-euclidean = false
+example : ¬(TopologyByExample.LocalModels.Variable false (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.TargetSpaceClosures.not_locallyEuclidean_halfOpenInterval
 -- half-open-interval: locally-half-line = true
 example : TopologyByExample.LocalModels.Charts (Set.Ico (0 : ℝ) 1) (Set.Ici (0 : ℝ)) :=
     TopologyByExample.LocalModels.half_open
@@ -1886,6 +1891,9 @@ example : TopologicalSpace.MetrizableSpace (Set.Ico (0 : ℝ) 1) :=
 -- half-open-interval: sigma-locally-compact = true
 example : SigmaCompactSpace (Set.Ico (0 : ℝ) 1) ∧ WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.HalfOpenInterval.sigmaLocallyCompact
+-- half-open-interval: toronto = false
+example : ¬(TopologyByExample.TorontoSpace (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.TargetSpaceClosures.not_toronto_halfOpenInterval
 -- half-open-interval: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.HomeoGroups.halfOpenInterval_not_torsion

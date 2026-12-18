@@ -52,15 +52,21 @@ def test_canonical_sparse_bundle_is_current(sparse_content, regenerated):
 
 
 def test_shared_study_theory_is_current(sparse_content):
-    from study_certificate import render_shared_theory
+    from study_certificate import render_shared_theory_files
     shared_records = [s.sparse.manifest['shared_theory'] for s in sparse_content.slices.values() if s.sparse]
     assert shared_records
     assert all(record == shared_records[0] for record in shared_records)
     record = shared_records[0]
-    expected = render_shared_theory(sparse_content, record['module']).encode()
+    root_src, shards = render_shared_theory_files(sparse_content, record['module'])
+    expected = root_src.encode()
     path = LEAN_DIR.joinpath(*record['module'].split('.')).with_suffix('.lean')
     assert path.read_bytes() == expected
     assert record['source_sha256'] == hashlib.sha256(expected).hexdigest()
+    expected_shards = {m: hashlib.sha256(src.encode()).hexdigest() for m, src in sorted(shards.items())}
+    assert record.get('shards_sha256', {}) == expected_shards
+    for mod, src in sorted(shards.items()):
+        sp = LEAN_DIR.joinpath(*mod.split('.')).with_suffix('.lean')
+        assert sp.read_bytes() == src.encode(), mod
 
 
 def test_canonical_sparse_selected_inventory_and_property_order(sparse_content):

@@ -4758,10 +4758,8 @@ private theorem factL7FRVQ4DKRDM : ¬(LocallyCompactSpace (sp4AQ64UKLYGE6)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factNGFOZCZE56P3 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.CofinitePoint (ℚ))) (Y := (TopologyByExample.DoubleArrow)))
 private theorem fact4NS2UYU36F6R : ¬(PrespectralSpace (sp4AQ64UKLYGE6)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factAWVGDE67BNV3 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.CofinitePoint (ℚ))) (Y := (TopologyByExample.DoubleArrow)))
-private theorem fact3WH3PC27NUMC : TopologyByExample.CoverGames.Wins .omega .one .sequence ℚ :=
-  propLogic2ONNXVYZFURY _ _ Shared00.factPTULVT4EMLJ2 (fun _ ↦ «conditional_rule.countable-implies-omega-rothberger» (X := (ℚ)))
 private theorem factFY2CCAXOA3G6 : TopologyByExample.CoverGames.Wins .omega .fin .sequence ℚ :=
-  propLogicOVQ5B3QYRHE2 _ _ fact3WH3PC27NUMC (fun h1 ↦ «conditional_rule.omega-rothberger-implies-omega-menger» (X := (ℚ)) (h1 := h1))
+  propLogicOVQ5B3QYRHE2 _ _ Shared00.fact3CGKVVRVWSYL (fun _ ↦ «conditional_rule.sigma-compact-implies-omega-menger» (X := (ℚ)))
 private theorem factI3AORFO4I5VD : ¬(TopologyByExample.CoverGames.Wins .compact .fin .sequence ℚ) :=
   propLogic2VY7WH4Z3PC5 _ _ _ _ Shared00.factHV5EBVTKVIGZ Shared00.factT6D7IK4PPD22 Shared00.factRVAMTTVJRMPG (fun _ _ h3 ↦ «conditional_rule.first-countable-regular-k-menger-implies-weakly-locally-compact» (X := (ℚ)) (h3 := h3))
 private theorem factE3OQKXVHASUG : ¬(TopologyByExample.AnticompactSpace ℚ) :=

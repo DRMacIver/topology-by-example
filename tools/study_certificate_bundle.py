@@ -27,7 +27,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from study_certificate import (
     canonical_certificate, canonical_theory, render_complete_parts, render_shared_theory,
-    render_topology_link_parts,
+    render_shared_theory_files, render_topology_link_parts,
 )
 from study_witness_certificate import (
     render_parts as render_witness_parts,
@@ -147,6 +147,7 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
         raise ValueError("inventory property order differs from the study")
     data = canonical_certificate(content, properties, ambient=ambient)
     shared_source = None
+    shared_shards = {}
     if shared_theory_module is not None:
         if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*", shared_theory_module):
             raise ValueError("shared_theory_module must be a dotted Lean module name")
@@ -157,7 +158,7 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
                 data["origins"][:count] != common["origins"] or
                 any(not o.startswith("ambient:") for o in data["origins"][count:])):
             raise ValueError("study differs from the shared canonical theory")
-        shared_source = render_shared_theory(content, shared_theory_module)
+        shared_source, shared_shards = render_shared_theory_files(content, shared_theory_module)
     nonempty_rows = sum(1 for row in inventory["rows"] if row.get("verified_witnesses"))
     sharded = nonempty_rows >= WITNESS_SHARD_THRESHOLD
     candidate_tables = {}
@@ -285,10 +286,16 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
     if ambient:
         manifest["ambient"] = ambient
     if shared_source is not None:
-        manifest["shared_theory"] = {
+        st_rec = {
             "module": shared_theory_module,
             "source_sha256": hashlib.sha256(shared_source.encode()).hexdigest(),
         }
+        if shared_shards:
+            st_rec["shards_sha256"] = {
+                m: hashlib.sha256(src.encode()).hexdigest()
+                for m, src in sorted(shared_shards.items())
+            }
+        manifest["shared_theory"] = st_rec
     if small_copies:
         manifest["small_copies"] = True
     if stable_imports:

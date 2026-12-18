@@ -275,11 +275,14 @@ def test_shared_theory_retains_ambient_hypotheses():
     assert "h_amb_0 : CompactSpace X" in source
     assert "h_amb : CompactSpace X" in source
     assert module.proof_interface(manifest)["ambient"] == ["compact"]
-    shared = module.render_shared_theory(content, "Synthetic.SharedTheory")
+    shared, shared_shards = module.render_shared_theory_files(content, "Synthetic.SharedTheory")
     assert manifest["shared_theory"]["source_sha256"] == hashlib.sha256(shared.encode()).hexdigest()
-    assert "private theorem satisfies0" in shared
+    assert manifest["shared_theory"]["shards_sha256"] == {
+        m: hashlib.sha256(src.encode()).hexdigest() for m, src in sorted(shared_shards.items())
+    }
+    assert "private theorem satisfies0" in shared_shards["Synthetic.SharedTheory.Shard00"]
     assert "theorem topology_satisfies" in shared
-    assert "h_amb" not in shared
+    assert "h_amb" not in shared and all("h_amb" not in src for src in shared_shards.values())
 
 
 def test_concurrent_dependency_change_prevents_attestation(tmp_path, monkeypatch):

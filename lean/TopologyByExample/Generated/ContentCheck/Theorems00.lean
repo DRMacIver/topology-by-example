@@ -59,13 +59,19 @@ public import TopologyByExample.Spaces.CWThetaProductsCircle
 public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CantorSet
+public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.HewittBands
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.StarMetrization
+public import TopologyByExample.Spaces.SuslinCantorCone
+public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
@@ -202,6 +208,7 @@ public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
+public import TopologyByExample.Theorems.ExistingCharacterisations
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.ExtensionTransfers
@@ -275,6 +282,7 @@ public import TopologyByExample.Theorems.NormalParacompactScattered
 public import TopologyByExample.Theorems.NormalRealProduct
 public import TopologyByExample.Theorems.NotT1BiconnectedNoDispersion
 public import TopologyByExample.Theorems.OmegaBounded
+public import TopologyByExample.Theorems.OneManifoldClassification
 public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompactlyGenerated
 public import TopologyByExample.Theorems.OnePointCompletelyNormal
@@ -382,6 +390,7 @@ public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SumDevelopable
 public import TopologyByExample.Theorems.SumKSpaceReflections
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
+public import TopologyByExample.Theorems.TargetSpaceClosures
 public import TopologyByExample.Theorems.TightnessNetworkBounds
 public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 public import TopologyByExample.Theorems.TowerCardinalityCases
@@ -410,6 +419,7 @@ public import TopologyByExample.Theorems.WeakPPoints
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WedgeHomotopyAndBaireTransfers
 public import TopologyByExample.Theorems.WellOrder
+public import TopologyByExample.Theorems.ZeroDimAndScatteredChar
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -455,7 +465,7 @@ open Set Filter Topology Cardinal
 
 namespace TopologyByExample.Generated.ContentCheck.Theorems00
 
-/-! ## Theorems and induced clauses with status `lean` -/
+/-! ## Theorems with status `lean` -/
 
 -- 2-markov-menger-perfectly-normal-implies-sigma-compact: A space that is 2-Markov Menger and perfectly normal is σ-compact
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .two X) [PerfectlyNormalSpace X] :
@@ -847,6 +857,11 @@ assert_standard_axioms TopologyByExample.omegaBounded_of_countable_bddAbove
 -- bounding-scale-hurewicz-powers: Finite powers of a bounding scale with finite sets
 noncomputable example := @TopologyByExample.ScaleSets.hurewicz_finite_power
 assert_standard_axioms TopologyByExample.ScaleSets.hurewicz_finite_power
+-- brouwer-cantor-characterisation: Brouwer's characterisation of the Cantor set
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [ZeroDimensionalSpace X] [SecondCountableTopology X] [T1Space X] (h5 : ¬(TopologyByExample.HasIsolatedPoint X)) (h6 : ¬(IsEmpty X)) :
+    Nonempty (X ≃ₜ (ℕ → Bool)) :=
+    TopologyByExample.Characterisations.brouwer_cantorSet (X := X) h5 h6
+assert_standard_axioms TopologyByExample.Characterisations.brouwer_cantorSet
 -- butterfly-extension-obstruction: Butterfly wings obstruct extension from a dense image
 noncomputable example := @TopologyByExample.exists_nonextension_of_butterfly
 assert_standard_axioms TopologyByExample.exists_nonextension_of_butterfly
@@ -1198,6 +1213,11 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.Ad
 -- compact-clopen-union-separated: In a regular space, the union of a compact set and a clopen set can be separated from a disjoint closed set
 noncomputable example := @TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
 assert_standard_axioms TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
+-- compact-connected-one-manifold-characterisation: Compact connected 1-manifolds
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [PreconnectedSpace X] [SecondCountableTopology X] [T2Space X] (h5 : TopologyByExample.LocalModels.Charts X ℝ) (h6 : ¬(IsEmpty X)) :
+    Nonempty (X ≃ₜ Circle) :=
+    TopologyByExample.Characterisations.compact_connected_oneManifold (X := X) h5 h6
+assert_standard_axioms TopologyByExample.Characterisations.compact_connected_oneManifold
 -- compact-connected-t2-implies-sigma-connected: Compact connected Hausdorff spaces are σ-connected
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [PreconnectedSpace X] [T2Space X] :
     TopologyByExample.RadialMore.SigmaConnected X :=
@@ -1239,7 +1259,7 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearO
     TopologyByExample.CompactHausdorff.compact_linearlyOrderable_hereditarilyParacompact_firstCountable h2
 -- compact-linearly-orderable-implies-complete-linearly-orderable: Nonempty compact linearly orderable spaces are completely linearly orderable
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [Nonempty X] :
-    ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X :=
+    ∃ o : CompleteLinearOrder X, @OrderTopology X _ o.toPreorder :=
     TopologyByExample.exists_completeLinearOrder_of_compactSpace h2
 -- compact-locally-connected-image: Hausdorff images of compact locally connected spaces are locally connected
 noncomputable example := @TopologyByExample.locallyConnectedSpace_of_compact_surjective
@@ -1318,7 +1338,7 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.Ul
     ContractibleSpace X :=
     TopologyByExample.SpecializationContractions.compact_ultraconnected_contractible
 -- complete-linearly-orderable-countable-sets-closed-implies-has-countable-dispersion-set: A space that is completely linearly orderable and has all countable subsets closed has a countable dispersion set
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) [TopologyByExample.CountableSetsClosed X] :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.CountableSetsClosed X] :
     TopologyByExample.HasCountableDispersionSet X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T771 _ _ h1 inferInstance hn)
 -- completely-metrizable-implies-baire: Completely metrizable spaces are Baire spaces
@@ -2846,6 +2866,14 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fi
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed false X) [TopologyByExample.UltraparacompactSpace X] :
     TotallyDisconnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T852 _ _ h1 hn inferInstance)
+-- locally-one-euclidean-implies-locally-half-line: Locally 1-Euclidean spaces are locally modelled on the half-line
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) :
+    TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)) :=
+    TopologyByExample.TargetSpaceClosures.locallyHalfLine_of_locallyOneEuclidean h1
+-- locally-one-euclidean-implies-locally-orderable: Locally 1-Euclidean spaces are locally orderable
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) :
+    TopologyByExample.LocallyOrderableSpace X :=
+    TopologyByExample.TargetSpaceClosures.locallyOrderable_of_locallyOneEuclidean h1
 -- locally-one-euclidean-weak-hausdorff-implies-r1: A space that is locally 1-Euclidean and weak Hausdorff is R₁
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) [TopologyByExample.WeakHausdorffSpace X] :
     R1Space X :=
@@ -3065,6 +3093,10 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.HasCountableDispersionSet X] [T2Space X] [TopologyByExample.NowhereLocallyCompactSpace X] :
     TopologyByExample.PunctiformSpace X :=
     TopologyByExample.PolishSpaces.punctiform_of_cdh_countableDispersionSet
+-- omega-menger-implies-menger: ω-Menger spaces are Menger
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .omega .fin .sequence X) :
+    TopologyByExample.CoverGames.Wins .point .fin .sequence X :=
+    TopologyByExample.TargetSpaceClosures.menger_of_omegaMenger h1
 -- omega-rothberger-implies-omega-menger: ω-Rothberger spaces are ω-Menger
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
     TopologyByExample.CoverGames.Wins .omega .fin .sequence X :=
@@ -4043,10 +4075,18 @@ assert_standard_axioms TopologyByExample.secondCountableTopology_inf
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     HereditarilyLindelofSpace X :=
     inferInstance
+-- second-countable-implies-omega-lindelof: Second-countable spaces are ω-Lindelöf
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
+    TopologyByExample.CoverGames.CountableSubcover .omega X :=
+    TopologyByExample.TargetSpaceClosures.omegaLindelof_of_secondCountable
 -- second-countable-t0-not-smaller-than-continuum-implies-cardinality-c: Every second countable T₀ space whose cardinality is not less than the continuum has cardinality equal to the continuum
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X] (h3 : ¬(Cardinal.mk X < Cardinal.continuum)) :
     Cardinal.mk X = Cardinal.continuum :=
     TopologyByExample.cardinalityContinuum_of_secondCountable_t0_not_less h3
+-- second-countable-t1-implies-van-douwen-d-space: Second-countable T₁ spaces are D-spaces
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T1Space X] :
+    TopologyByExample.VanDouwenDSpace (X) :=
+    TopologyByExample.TargetSpaceClosures.vanDouwenDSpace_of_secondCountable_t1
 -- second-factor-embeds-in-product: A space embeds in its product with a space as a vertical slice
 noncomputable example := @isEmbedding_prodMkRight
 assert_standard_axioms isEmbedding_prodMkRight
@@ -4711,6 +4751,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace
 -- ultrafilter-space-free-involution: The Stone–Čech compactification of an infinite discrete space admits a fixed-point-free involution
 noncomputable example := @TopologyByExample.HomeoGroups.ultrafilter_exists_free_involution
 assert_standard_axioms TopologyByExample.HomeoGroups.ultrafilter_exists_free_involution
+-- ultranormal-implies-dim-at-most-one: Ultranormal spaces have covering dimension at most one
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltranormalSpace X] :
+    TopologyByExample.DimAtMostOneSpace X :=
+    TopologyByExample.Characterisations.dimAtMostOneSpace_of_ultranormal
 -- ultraparacompact-implies-strongly-paracompact: Ultraparacompact spaces are strongly paracompact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.StronglyParacompactSpace X :=

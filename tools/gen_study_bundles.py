@@ -15,7 +15,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from study_certificate import render_shared_theory
+from study_certificate import render_shared_theory_files
 from study_certificate_bundle import generate, write_bundle, check_bundle
 from topology_by_example.content import load_content, space_requirements, space_row
 from topology_by_example.sparse_studies import (
@@ -96,14 +96,35 @@ def main():
     unknown = set(args.reselect_witnesses) - set(content.slices)
     if unknown:
         parser.error("unknown studies: " + ", ".join(sorted(unknown)))
-    shared = render_shared_theory(content, SHARED_THEORY)
+    shared, shared_shards = render_shared_theory_files(content, SHARED_THEORY)
     shared_path = args.output_root / "lean" / Path(*SHARED_THEORY.split(".")).with_suffix(".lean")
+    shared_dir = shared_path.with_suffix("")
+    expected_shard_paths = {
+        args.output_root / "lean" / Path(*m.split(".")).with_suffix(".lean"): src
+        for m, src in sorted(shared_shards.items())
+    }
     if args.check:
         if not shared_path.is_file() or shared_path.read_text() != shared:
             raise ValueError(f"stale shared theory: {shared_path}")
-    elif not shared_path.is_file() or shared_path.read_bytes() != shared.encode("utf-8"):
-        shared_path.parent.mkdir(parents=True, exist_ok=True)
-        shared_path.write_text(shared)
+        for sp, src in expected_shard_paths.items():
+            if not sp.is_file() or sp.read_text() != src:
+                raise ValueError(f"stale shared theory shard: {sp}")
+        if shared_dir.is_dir():
+            for existing in shared_dir.glob("*.lean"):
+                if existing not in expected_shard_paths:
+                    raise ValueError(f"unexpected shared theory shard: {existing}")
+    else:
+        if not shared_path.is_file() or shared_path.read_bytes() != shared.encode("utf-8"):
+            shared_path.parent.mkdir(parents=True, exist_ok=True)
+            shared_path.write_text(shared)
+        for sp, src in expected_shard_paths.items():
+            if not sp.is_file() or sp.read_bytes() != src.encode("utf-8"):
+                sp.parent.mkdir(parents=True, exist_ok=True)
+                sp.write_text(src)
+        if shared_dir.is_dir():
+            for existing in shared_dir.glob("*.lean"):
+                if existing not in expected_shard_paths:
+                    existing.unlink()
     for study in content.slices.values():
         if study.sparse is None:
             continue

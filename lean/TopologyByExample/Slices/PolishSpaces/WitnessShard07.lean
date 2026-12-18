@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.PolishSpaces.WitnessCore
 import TopologyByExample.Slices.PolishSpaces.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -60,6 +62,7 @@ import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CWOrderedRegions
@@ -112,6 +115,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
@@ -413,7 +417,7 @@ private theorem factNAN6YP4ZWESJ : ¬(TopologyByExample.UltranormalSpace Topolog
 private theorem factCUG2FUSD5RM5 : ¬(ZeroDimensionalSpace TopologyByExample.RigidRealPower) :=
   propLogic35ABAMOZBBM3 _ _ _ factPFB66DDDDP4O factNAN6YP4ZWESJ (fun h1 _ ↦ «conditional_rule.polish-zero-dimensional-implies-ultranormal» (X := (TopologyByExample.RigidRealPower)) (h1 := h1))
 private theorem factJS4GIGBTLERT : ¬(TopologyByExample.ScatteredSpace TopologyByExample.RigidRealPower) :=
-  propLogicNXLAYIACK4BU _ _ _ Shared00.fact6QZCIW6IW26G Shared00.factJM52IIQFXWEG (fun _ _ ↦ «conditional_rule.scattered-second-countable-implies-sigma-compact» (X := (TopologyByExample.RigidRealPower)))
+  propLogicYBXLQPAK6EFF _ _ _ Shared00.factYXALFMNCNAGS factNAN6YP4ZWESJ (fun _ _ ↦ «conditional_rule.scattered-metrizable-implies-ultranormal» (X := (TopologyByExample.RigidRealPower)))
 private theorem fact7NNBO5TTJONK : ∀ S : Set (Set TopologyByExample.RigidRealPower), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
   propLogicOVQ5B3QYRHE2 _ _ Shared00.factE4OOPVUDXAUW (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.RigidRealPower)))
 private theorem factUP7U6LZOFXEK : ¬(Countable TopologyByExample.RigidRealPower) :=

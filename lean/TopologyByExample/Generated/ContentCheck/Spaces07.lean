@@ -235,6 +235,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
@@ -362,6 +363,7 @@ public import TopologyByExample.Theorems.TailCleanup2MainClosures
 public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TailCompactness
 public import TopologyByExample.Theorems.TailHomeoFixed
+public import TopologyByExample.Theorems.TargetSpaceClosures
 public import TopologyByExample.Theorems.ThomasMetacompact
 public import TopologyByExample.Theorems.TightMoreOrdinals
 public import TopologyByExample.Theorems.TriageBatch4Theorems
@@ -438,6 +440,9 @@ example : TopologyByExample.StronglyTwoHomogeneousSpace (ℕ → ℕ) :=
 -- baire-space: strongly-locally-homogeneous = true
 example : TopologyByExample.StronglyLocallyHomogeneousSpace (ℕ → ℕ) :=
     TopologyByExample.HomeoGroups.baire_slh
+-- baire-space: toronto = false
+example : ¬(TopologyByExample.TorontoSpace (ℕ → ℕ)) :=
+    TopologyByExample.TargetSpaceClosures.not_toronto_baireSpace
 -- baire-space: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup (ℕ → ℕ)) :=
     TopologyByExample.HomeoGroups.baire_not_torsion
@@ -2390,6 +2395,9 @@ example : TopologyByExample.StronglyLocallyHomogeneousSpace ℝ :=
 -- real-line: topological-manifold-with-boundary = true
 example : TopologyByExample.LocalModels.Manifold true ℝ :=
     TopologyByExample.ForbiddenTriples.real_manifold
+-- real-line: toronto = false
+example : ¬(TopologyByExample.TorontoSpace ℝ) :=
+    TopologyByExample.TargetSpaceClosures.not_toronto_real
 -- real-line: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup ℝ) :=
     TopologyByExample.HomeoGroups.real_not_torsion

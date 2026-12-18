@@ -127,6 +127,7 @@ def test_committed_generated_lean_switches_off_only_approved_linters():
     lean = Path(__file__).parents[1] / 'lean/TopologyByExample'
     files = [*lean.glob('Generated/*.lean'),
              *lean.glob('Generated/ContentCheck/*.lean'),
+             *lean.glob('Generated/StudyTheory/*.lean'),
              *lean.glob('Slices/ConnectednessSeparationCovering/*.lean')]
     assert files
     for path in files:

@@ -204,6 +204,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TargetSpaceClosures
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
@@ -452,7 +453,7 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
     CompactSpace X
 -- complete-linearly-orderable
 example (X : Type u) [TopologicalSpace X] : Prop :=
-    ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X
+    ∃ o : CompleteLinearOrder X, @OrderTopology X _ o.toPreorder
 -- completely-metrizable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologicalSpace.IsCompletelyMetrizableSpace X
@@ -1414,7 +1415,7 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
     TopologyByExample.Homeomorph.compactSpace_iff e
 -- complete-linearly-orderable
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
-    (∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) ↔ (∃ o : CompleteLinearOrder Y, letI := o; OrderTopology Y) :=
+    (∃ o : CompleteLinearOrder X, @OrderTopology X _ o.toPreorder) ↔ (∃ o : CompleteLinearOrder Y, @OrderTopology Y _ o.toPreorder) :=
     TopologyByExample.Homeomorph.completeLinearlyOrderable_iff e
 -- completely-metrizable
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
@@ -2396,6 +2397,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (T25Space X) ↔ (T25Space Y) :=
     TopologyByExample.Homeomorph.t25Space_iff e
+-- van-douwen-d-space
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.VanDouwenDSpace (X)) ↔ (TopologyByExample.VanDouwenDSpace (Y)) :=
+    TopologyByExample.TargetSpaceClosures.vanDouwenDSpace_iff e
 -- w-space
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.WSpace X) ↔ (TopologyByExample.WSpace Y) :=

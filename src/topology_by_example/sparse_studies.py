@@ -384,10 +384,19 @@ def build_manifest(content, properties, config: dict, *, ambient=(), lean_dir: P
     if shared_mod is not None:
         shared_path = lean_root.joinpath(*shared_mod.split(".")).with_suffix(".lean")
         if shared_path.is_file():
-            manifest["shared_theory"] = {
+            st_rec: dict[str, Any] = {
                 "module": shared_mod,
                 "source_sha256": hashlib.sha256(shared_path.read_bytes()).hexdigest(),
             }
+            shared_dir = shared_path.with_suffix("")
+            if shared_dir.is_dir():
+                shards = sorted(shared_dir.glob("*.lean"))
+                if shards:
+                    st_rec["shards_sha256"] = {
+                        f"{shared_mod}.{p.stem}": hashlib.sha256(p.read_bytes()).hexdigest()
+                        for p in shards
+                    }
+            manifest["shared_theory"] = st_rec
     if config.get("small_copies"):
         manifest["small_copies"] = True
     if config.get("stable_imports", True) and ordered_sources:
@@ -519,10 +528,19 @@ def validate_manifest(m: dict, properties, ambient=()) -> None:
         raise ValueError("unrecognised sparse certificate format")
     shared = m.get("shared_theory")
     if shared is not None and (
-        not isinstance(shared, dict) or set(shared) != {"module", "source_sha256"}
+        not isinstance(shared, dict)
+        or not {"module", "source_sha256"} <= set(shared) <= {"module", "source_sha256", "shards_sha256"}
         or not isinstance(shared["module"], str) or not LEAN_NAME_RE.fullmatch(shared["module"])
         or not isinstance(shared["source_sha256"], str)
         or not re.fullmatch(r"[0-9a-f]{64}", shared["source_sha256"])
+        or ("shards_sha256" in shared and (
+            not isinstance(shared["shards_sha256"], dict)
+            or any(
+                not isinstance(k, str) or not LEAN_NAME_RE.fullmatch(k)
+                or not isinstance(v, str) or not re.fullmatch(r"[0-9a-f]{64}", v)
+                for k, v in shared["shards_sha256"].items()
+            )
+        ))
     ):
         raise ValueError("invalid shared study theory")
     if m.get("properties") != list(properties) or not properties or len(set(properties)) != len(properties):
@@ -643,9 +661,14 @@ def proof_problems(c, s, lean_dir: Path | None = None) -> list[str]:
             if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
                 problems.append(f"sparse generated source missing or stale: {data['module_prefix']}.{Path(name).stem}")
         if shared := data.get("shared_theory"):
-            path = (lean_dir or LEAN_DIR).joinpath(*shared["module"].split(".")).with_suffix(".lean")
+            base_lean = lean_dir or LEAN_DIR
+            path = base_lean.joinpath(*shared["module"].split(".")).with_suffix(".lean")
             if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != shared["source_sha256"]:
                 problems.append(f"shared study theory missing or stale: {shared['module']}")
+            for smod, expected in shared.get("shards_sha256", {}).items():
+                spath = base_lean.joinpath(*smod.split(".")).with_suffix(".lean")
+                if not spath.is_file() or hashlib.sha256(spath.read_bytes()).hexdigest() != expected:
+                    problems.append(f"shared study theory shard missing or stale: {smod}")
     return problems
 
 

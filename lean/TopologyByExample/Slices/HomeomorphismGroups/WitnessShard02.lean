@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.HomeomorphismGroups.WitnessCore
 import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -50,6 +52,7 @@ public import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -99,6 +102,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -1596,8 +1600,10 @@ private theorem factFBCWREMITDUI : T1Space (ℕ → ℝ) :=
   propLogicKYWSBY647C7G _ _ Shared00.factX7E4JT5B7UY7 («conditional_rule.countable-power-t1» (X := (ℝ)))
 private theorem factW45RSMIJ5DPJ : T1Space (spOJQUFQ3NA2RD) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factXKITOFEEEWUT factFBCWREMITDUI (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (TopologyByExample.DyadicSolenoid.Space)) (Y := (ℕ → ℝ)))
+private theorem factGL3NJRTX2I7V : PreconnectedSpace ℝ :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared00.factNJHBFIV6BQT5 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (ℝ)))
 private theorem factEDKHJA43SFQQ : PreconnectedSpace (ℕ → ℝ) :=
-  propLogicKYWSBY647C7G _ _ Shared00.factGL3NJRTX2I7V («conditional_rule.countable-power-connected» (X := (ℝ)))
+  propLogicKYWSBY647C7G _ _ factGL3NJRTX2I7V («conditional_rule.countable-power-connected» (X := (ℝ)))
 private theorem factXILJ2AUG2O4A : PreconnectedSpace (spOJQUFQ3NA2RD) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factO5X6XJ6GJDOF factEDKHJA43SFQQ (fun _ _ ↦ «conditional_rule.product-connected.forward» (X := (TopologyByExample.DyadicSolenoid.Space)) (Y := (ℕ → ℝ)))
 private theorem factDVMVDQFQNC6A : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (spOJQUFQ3NA2RD)) :=
@@ -1627,12 +1633,12 @@ private theorem factCX2ECF3VFSYN : BaireSpace (spOJQUFQ3NA2RD) :=
 private theorem factCYV47U7HKWUL : ¬(TopologyByExample.PunctiformSpace TopologyByExample.DyadicSolenoid.Space) :=
   propLogicHSOW4744KAQM _ _ Shared00.factEWATEF2HCZK5 (fun _ ↦ «conditional_rule.punctiform-implies-totally-path-disconnected» (X := (TopologyByExample.DyadicSolenoid.Space)))
 private theorem factCFQFWYM64D2A : ¬(TopologyByExample.PunctiformSpace (spOJQUFQ3NA2RD)) :=
-  have _h801 : Nonempty TopologyByExample.DyadicSolenoid.Space := conditionL4T6INJ3IRQA
-  have _h802 : Nonempty (ℕ → ℝ) := conditionSADU7DVSWAMH
+  have _h803 : Nonempty TopologyByExample.DyadicSolenoid.Space := conditionL4T6INJ3IRQA
+  have _h804 : Nonempty (ℕ → ℝ) := conditionSADU7DVSWAMH
   propLogicNACS6WE5I6RT _ _ _ factCYV47U7HKWUL («conditional_rule.product-punctiform-reflects» (X := (TopologyByExample.DyadicSolenoid.Space)) (Y := (ℕ → ℝ)))
 private theorem factA35CUAS5BJ5B : ¬(LocallyConnectedSpace (spOJQUFQ3NA2RD)) :=
-  have _h805 : Nonempty TopologyByExample.DyadicSolenoid.Space := conditionL4T6INJ3IRQA
-  have _h806 : Nonempty (ℕ → ℝ) := conditionSADU7DVSWAMH
+  have _h807 : Nonempty TopologyByExample.DyadicSolenoid.Space := conditionL4T6INJ3IRQA
+  have _h808 : Nonempty (ℕ → ℝ) := conditionSADU7DVSWAMH
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factQJ4LHUIIIZC5 («conditional_rule.product-locally-connected» (X := (TopologyByExample.DyadicSolenoid.Space)) (Y := (ℕ → ℝ)))
 private theorem factOU2G76EGQZMF : ¬(TopologyByExample.CountableDenseHomogeneousSpace (spOJQUFQ3NA2RD)) :=
   propLogicTK75DMTXM7UQ _ _ _ _ _ _ _ _ fact4IAMZMHD4IGD factNLAETBTRPMPO factFNJ7FOA5OTDF factXECFQRRMBN7O factCX2ECF3VFSYN factCFQFWYM64D2A factA35CUAS5BJ5B (fun _ _ _ _ _ _ h7 ↦ «conditional_rule.homogeneous-cdh-baire-not-punctiform-implies-locally-connected» (X := (spOJQUFQ3NA2RD)) (h7 := h7))
@@ -1641,19 +1647,19 @@ private theorem factVSRIB2ZB64DP : TopologyByExample.AdmitsTopologicalGroupStruc
 private theorem factQYY5MQUMXHDH : ¬(CompactSpace (ℕ → ℝ)) :=
   propLogic65OWCPMFE6TS _ _ Shared00.factORBRTPO755C3 («conditional_rule.countable-power-compact» (X := (ℝ)))
 private theorem fact3VNRRK6E454K : ¬(CompactSpace (spOJQUFQ3NA2RD)) :=
-  have _h814 : Nonempty TopologyByExample.DyadicSolenoid.Space := conditionL4T6INJ3IRQA
-  have _h815 : Nonempty (ℕ → ℝ) := conditionSADU7DVSWAMH
+  have _h816 : Nonempty TopologyByExample.DyadicSolenoid.Space := conditionL4T6INJ3IRQA
+  have _h817 : Nonempty (ℕ → ℝ) := conditionSADU7DVSWAMH
   propLogicFV2LFWBCLOWO _ _ _ factQYY5MQUMXHDH («conditional_rule.product-compact» (X := (TopologyByExample.DyadicSolenoid.Space)) (Y := (ℕ → ℝ)))
 private theorem fact5BAL3OJIIUSN : TopologicalSpace.MetrizableSpace (ℕ → ℝ) :=
   propLogicKYWSBY647C7G _ _ Shared00.factJBDAY6ADIMF2 («conditional_rule.countable-power-metrizable» (X := (ℝ)))
 private theorem factLDAFZ4HTKFWR : TopologicalSpace.MetrizableSpace (spOJQUFQ3NA2RD) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factOO27OHBZLT2N fact5BAL3OJIIUSN (fun _ _ ↦ «conditional_rule.product-metrizable.forward» (X := (TopologyByExample.DyadicSolenoid.Space)) (Y := (ℕ → ℝ)))
 private theorem factECBE33UEX7Y5 : ¬(DiscreteTopology (spOJQUFQ3NA2RD)) :=
-  have _h822 : Nonempty (ℕ → ℝ) := conditionSADU7DVSWAMH
+  have _h824 : Nonempty (ℕ → ℝ) := conditionSADU7DVSWAMH
   propLogicFMFBO3QBI4TO _ _ factNYP6UA476ECZ («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.DyadicSolenoid.Space)) (Y := (ℕ → ℝ)))
 private theorem fact4AKCSARTK76U : ¬(Finite (spOJQUFQ3NA2RD)) :=
-  have _h825 : Nonempty TopologyByExample.DyadicSolenoid.Space := conditionL4T6INJ3IRQA
-  have _h826 : Nonempty (ℕ → ℝ) := conditionSADU7DVSWAMH
+  have _h827 : Nonempty TopologyByExample.DyadicSolenoid.Space := conditionL4T6INJ3IRQA
+  have _h828 : Nonempty (ℕ → ℝ) := conditionSADU7DVSWAMH
   propLogic6X4LPGK4BAIJ _ _ _ factRGHT45DNGD56 («conditional_rule.product-finite» (X := (TopologyByExample.DyadicSolenoid.Space)) (Y := (ℕ → ℝ)))
 private theorem factTHLNLZS5LZXS : T0Space (ℕ → ℝ) :=
   propLogicKYWSBY647C7G _ _ Shared00.factN6XS3NTYFNIT («conditional_rule.countable-power-t0» (X := (ℝ)))
@@ -1672,18 +1678,18 @@ private theorem factUJRKR22ZVPW2 : ¬(TopologyByExample.TorsionHomeomorphismGrou
 private theorem factKIQ4W7IIG2NV : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.DyadicSolenoid.Space) :=
   propLogic7P4VMALEVM6E _ _ _ Shared00.fact54C2NL2RTFHL factNYP6UA476ECZ (fun _ _ ↦ «conditional_rule.homogeneous-has-isolated-point-implies-discrete» (X := (TopologyByExample.DyadicSolenoid.Space)))
 private theorem factBMXQXBT6XTU6 : TopologyByExample.CompactOpenHomeoGroup (spKHCUWTWUZWH6) :=
-  have _h845 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  have _h846 : Nonempty TopologyByExample.DyadicSolenoid.Space := conditionL4T6INJ3IRQA
+  have _h847 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h848 : Nonempty TopologyByExample.DyadicSolenoid.Space := conditionL4T6INJ3IRQA
   propLogicLO4KU3IO7IMS _ _ _ _ _ Shared00.factRSWT63ZE73VV Shared00.fact7CFA3XEKTBXX factXHH6ZZ6CGNTQ factKIQ4W7IIG2NV («conditional_rule.sum-dn-compact-open» (X := (ℕ)) (Y := (TopologyByExample.DyadicSolenoid.Space)))
 private theorem factD2ZEDELVVKWF : ¬(TopologyByExample.HomogeneousSpace (spKHCUWTWUZWH6)) :=
-  have _h849 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  have _h850 : Nontrivial TopologyByExample.DyadicSolenoid.Space := condition6DJC4W72KJFB
+  have _h851 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h852 : Nontrivial TopologyByExample.DyadicSolenoid.Space := condition6DJC4W72KJFB
   propLogicR3ZAEMKFHB6H _ _ _ _ _ _ _ _ _ _ _ Shared00.factUVHLNSEAZAAW Shared00.factO5X6XJ6GJDOF («conditional_rule.sum-td-connected-symmetry» (X := (ℕ)) (Y := (TopologyByExample.DyadicSolenoid.Space)))
 private theorem factXEJRCQBBOLEN : ¬(TopologyByExample.BihomogeneousSpace (spKHCUWTWUZWH6)) :=
   propLogicHSOW4744KAQM _ _ factD2ZEDELVVKWF (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (spKHCUWTWUZWH6)))
 private theorem factWRTUGUVAAZ5S : ¬(PreconnectedSpace (spKHCUWTWUZWH6)) :=
-  have _h856 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  have _h857 : Nonempty TopologyByExample.DyadicSolenoid.Space := conditionL4T6INJ3IRQA
+  have _h858 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h859 : Nonempty TopologyByExample.DyadicSolenoid.Space := conditionL4T6INJ3IRQA
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (ℕ)) (Y := (TopologyByExample.DyadicSolenoid.Space)))
 private theorem factYF6EBP5C57Z7 : ¬(TotallySeparatedSpace (spKHCUWTWUZWH6)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.fact5YVVCS5Y5E6L («conditional_rule.sum-totally-separated» (X := (ℕ)) (Y := (TopologyByExample.DyadicSolenoid.Space)))
@@ -1702,8 +1708,8 @@ private theorem fact4KCZMXXBXAIL : ¬(TopologyByExample.HomeomorphismFixedPointP
 private theorem factVSQLOHYR56SA : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (spKHCUWTWUZWH6)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.fact2R5R3WZ7NPBA («conditional_rule.sum-strongly-locally-homogeneous» (X := (ℕ)) (Y := (TopologyByExample.DyadicSolenoid.Space)))
 private theorem factVLB5YDWJZFMO : ¬(TopologyByExample.CountableDenseHomogeneousSpace (spKHCUWTWUZWH6)) :=
-  have _h875 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  have _h876 : Nontrivial TopologyByExample.DyadicSolenoid.Space := condition6DJC4W72KJFB
+  have _h877 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h878 : Nontrivial TopologyByExample.DyadicSolenoid.Space := condition6DJC4W72KJFB
   propLogicGO4RBNHLG36B _ _ _ _ _ _ _ _ _ _ _ Shared00.factDA5EWWZ2Q4L7 Shared00.factDR4IJU3JCRNP Shared00.factUVHLNSEAZAAW Shared00.factO5X6XJ6GJDOF Shared00.factMNA3O55LJPIY («conditional_rule.sum-td-connected-symmetry» (X := (ℕ)) (Y := (TopologyByExample.DyadicSolenoid.Space)))
 private theorem factDBVFBE5GMIJQ : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (spKHCUWTWUZWH6)) :=
   propLogicHSOW4744KAQM _ _ factXEJRCQBBOLEN (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (spKHCUWTWUZWH6)))

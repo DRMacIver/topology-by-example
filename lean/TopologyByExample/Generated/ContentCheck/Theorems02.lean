@@ -55,6 +55,17 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Operators.WedgeDomain
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CantorSet
+public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
+public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 public import TopologyByExample.Spaces.ConcentricCircles
@@ -63,6 +74,7 @@ public import TopologyByExample.Spaces.ErdosNonSigmaCompact
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.FourteenRealSubsets
 public import TopologyByExample.Spaces.GoodDowker
+public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.LambdaCompactHulls
 public import TopologyByExample.Spaces.LambdaMetacompactness
 public import TopologyByExample.Spaces.LambdaPseudocompact
@@ -70,9 +82,19 @@ public import TopologyByExample.Spaces.LambdaRemainder
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.RayExtensionBernsteinCone
+public import TopologyByExample.Spaces.RealLine
+public import TopologyByExample.Spaces.RigidContinuumCube
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Spaces.SuslinCantorCone
+public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.TodorcevicStrongS
+public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VanMill.General
+public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AbelianMinimal
 public import TopologyByExample.Theorems.AbelianOrbitFinite
 public import TopologyByExample.Theorems.AbelianSummands
@@ -216,6 +238,7 @@ public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
+public import TopologyByExample.Theorems.ExistingCharacterisations
 public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.FactorTransfers
@@ -270,6 +293,7 @@ public import TopologyByExample.Theorems.NoetherianSemiregular
 public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
+public import TopologyByExample.Theorems.OneManifoldClassification
 public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompactificationKC
 public import TopologyByExample.Theorems.OnePointWithTop
@@ -393,6 +417,7 @@ public import TopologyByExample.Theorems.SumOpenPathComponents
 public import TopologyByExample.Theorems.SumWeakSeparationTransfers
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.T1BiconnectedTPD
+public import TopologyByExample.Theorems.TargetSpaceClosures
 public import TopologyByExample.Theorems.TelgarskyMenger
 public import TopologyByExample.Theorems.TightP
 public import TopologyByExample.Theorems.TightnessNetworkBounds
@@ -465,7 +490,7 @@ open Set Filter Topology Cardinal
 
 namespace TopologyByExample.Generated.ContentCheck.Theorems02
 
-/-! ## Theorems and induced clauses with status `lean` -/
+/-! ## Theorems with status `lean` -/
 
 -- acyclic-implies-torsion-free-homology: Acyclic spaces have torsion-free homology
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
@@ -1198,6 +1223,11 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseHausd
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseNormalSpace X] :
     NormalSpace X :=
     inferInstance
+-- compact-connected-one-manifold-with-boundary-not-manifold-characterisation: Compact connected 1-manifolds with nonempty boundary
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [PreconnectedSpace X] [SecondCountableTopology X] [T2Space X] (h5 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) (h6 : ¬(TopologyByExample.LocalModels.Charts X ℝ)) :
+    Nonempty (X ≃ₜ unitInterval) :=
+    TopologyByExample.Characterisations.compact_connected_oneManifold_with_boundary_not_manifold (X := X) h5 h6
+assert_standard_axioms TopologyByExample.Characterisations.compact_connected_oneManifold_with_boundary_not_manifold
 -- compact-embeddable-in-real-line-cdh-implies-zero-dim: Compact countable dense homogeneous subspaces of the real line are zero-dimensional
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     ZeroDimensionalSpace X :=
@@ -1262,6 +1292,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [FrechetU
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
     TopologyByExample.ConnectedQuasicomponents X :=
     TopologyByExample.ConnectedQuasicomponents.of_compact
+-- compact-t2-infinite-implies-not-toronto: Infinite compact Hausdorff spaces are not Toronto
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : ¬(Finite X)) :
+    ¬(TopologyByExample.TorontoSpace X) :=
+    TopologyByExample.TargetSpaceClosures.not_toronto_of_compact_t2_infinite h3
 -- compact-t2-not-scattered-implies-not-card-lt-c: Non-scattered compact Hausdorff spaces have cardinality at least continuum
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : ¬(TopologyByExample.ScatteredSpace X)) :
     ¬(Cardinal.mk X < Cardinal.continuum) :=
@@ -1278,6 +1312,11 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.Ul
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [ZeroDimensionalSpace X] [SecondCountableTopology X] [T1Space X] (h5 : ¬(TopologyByExample.HasIsolatedPoint X)) [Nonempty X] :
     TopologyByExample.AdmitsTopologicalGroupStructure X :=
     TopologyByExample.PolishSpaces.compact_zeroDimensional_secondCountable_t1_noIsolatedPoint_admitsTopologicalGroupStructure h5
+-- compact-zero-dim-metrizable-homogeneous-infinite-characterisation: Infinite compact zero-dimensional metrizable homogeneous spaces
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [ZeroDimensionalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologyByExample.HomogeneousSpace X] (h5 : ¬(Finite X)) :
+    Nonempty (X ≃ₜ (ℕ → Bool)) :=
+    TopologyByExample.Characterisations.compact_zeroDim_metrizable_homogeneous_infinite (X := X) h5
+assert_standard_axioms TopologyByExample.Characterisations.compact_zeroDim_metrizable_homogeneous_infinite
 -- complementary-enumeration-escape: Two complementary enumerations escaping a bound
 noncomputable example := @TopologyByExample.ScaleSets.exists_complement_escape
 assert_standard_axioms TopologyByExample.ScaleSets.exists_complement_escape
@@ -1285,15 +1324,15 @@ assert_standard_axioms TopologyByExample.ScaleSets.exists_complement_escape
 noncomputable example := @TopologyByExample.ScottCompleteLattice.compact_coherent_wellFiltered
 assert_standard_axioms TopologyByExample.ScottCompleteLattice.compact_coherent_wellFiltered
 -- complete-linearly-orderable-countable-sets-closed-implies-has-isolated-point: A space that is completely linearly orderable and has all countable subsets closed has an isolated point
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) [TopologyByExample.CountableSetsClosed X] :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.CountableSetsClosed X] :
     TopologyByExample.HasIsolatedPoint X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T224 _ _ h1 inferInstance hn)
 -- complete-linearly-orderable-sigma-locally-finite-network-implies-has-countable-dispersion-set: A space that is completely linearly orderable and has a σ-locally finite network has a countable dispersion set
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) [TopologyByExample.SigmaLocallyFiniteNetwork X] :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.SigmaLocallyFiniteNetwork X] :
     TopologyByExample.HasCountableDispersionSet X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T124 _ _ h1 hn inferInstance)
 -- complete-linearly-orderable-ultraparacompact-implies-compact-open-basis: A space that is completely linearly orderable and ultraparacompact has a basis of compact open sets
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) [TopologyByExample.UltraparacompactSpace X] :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.UltraparacompactSpace X] :
     PrespectralSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T634 _ _ hn h1 inferInstance)
 -- completely-metrizable-density-at-most-c-implies-not-cardinality-2-to-c: A space that is completely metrizable and has density at most continuum does not have cardinality equal to $2^{\mathfrak c}$
@@ -1335,7 +1374,7 @@ example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [T2Space X]
     CompletelyRegularSpace X ∧ T2Space X :=
     TopologyByExample.PropertyCombinations.Tychonoff.intro
 -- connected-complete-linearly-orderable-implies-fixed-point-property: Connected completely linearly orderable spaces have the fixed-point property
-example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : CompleteLinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.FixedPointProperty X :=
     TopologyByExample.fixedPointProperty_of_connected_completeLinearlyOrderable h2
 -- connected-countable-implies-strongly-connected: Countable connected spaces are strongly connected
@@ -1354,6 +1393,11 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExamp
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] :
     TopologyByExample.LocalHomotopy.OpenComponents (X) :=
     TopologyByExample.LocalHomotopy.components_of_connected
+-- connected-lc-homogeneous-polish-cut-point-characterisation: Locally connected homogeneous Polish spaces with a cut point
+example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TopologyByExample.HomogeneousSpace X] (h3 : TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) [TopologyByExample.HasCutPoint X] :
+    Nonempty (X ≃ₜ ℝ) :=
+    TopologyByExample.Characterisations.connected_lc_homogeneous_polish_cutPoint (X := X) h3
+assert_standard_axioms TopologyByExample.Characterisations.connected_lc_homogeneous_polish_cutPoint
 -- connected-locally-path-connected-implies-path-connected: Connected, locally path connected spaces are path connected
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [LocallyPathConnectedSpace X] :
     TopologyByExample.PathPreconnectedSpace X :=
@@ -1366,6 +1410,11 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExamp
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
     TopologyByExample.PseudocompactSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T550 _ _ inferInstance h2 hn)
+-- connected-one-manifold-with-boundary-characterisation: Classification of connected 1-manifolds with boundary
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [SecondCountableTopology X] [T2Space X] (h4 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) (h5 : ¬(IsEmpty X)) :
+    Nonempty (X ≃ₜ unitInterval) ∨ Nonempty (X ≃ₜ (Set.Ico (0 : ℝ) 1)) ∨ Nonempty (X ≃ₜ ℝ) ∨ Nonempty (X ≃ₜ Circle) :=
+    TopologyByExample.Characterisations.connected_oneManifold_with_boundary (X := X) h4 h5
+assert_standard_axioms TopologyByExample.Characterisations.connected_oneManifold_with_boundary
 -- connected-totally-disconnected-implies-discrete: Connected, totally disconnected spaces are discrete
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TotallyDisconnectedSpace X] :
     DiscreteTopology X :=
@@ -2986,6 +3035,11 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     Finite X :=
     TopologyByExample.NoetherianValues.finite
+-- noncompact-connected-one-manifold-with-boundary-not-manifold-characterisation: Non-compact connected 1-manifolds with nonempty boundary
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [SecondCountableTopology X] [T2Space X] (h4 : ¬(CompactSpace X)) (h5 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) (h6 : ¬(TopologyByExample.LocalModels.Charts X ℝ)) :
+    Nonempty (X ≃ₜ (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.Characterisations.noncompact_connected_oneManifold_with_boundary_not_manifold (X := X) h4 h5 h6
+assert_standard_axioms TopologyByExample.Characterisations.noncompact_connected_oneManifold_with_boundary_not_manifold
 -- nonempty-subsingleton-implies-fixed-point-property: Every one-point space has the fixed-point property
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
     TopologyByExample.FixedPointProperty X :=

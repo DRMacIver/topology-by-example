@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.OtherProperties.WitnessCore
 import TopologyByExample.Slices.OtherProperties.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -107,6 +109,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -118,14 +121,13 @@ import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
-import TopologyByExample.Theorems.CompactTests
 import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.CompleteProperties
 import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -154,6 +156,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
@@ -6995,10 +6998,8 @@ private theorem factLZKPAKXQDCU3 : ¬(LocallyConnectedSpace (spRKXHAYWC3IRE)) :=
   propLogicMCLWPFQYMM7N _ _ _ _ _ Shared01.factT2L26K2ARC3S factGD6CHIME7T32 factJ4AXDDE5GHKY («conditional_rule.wedge-locally-connected» (X := (TopologyByExample.OpenExtension (WithTopology Bool ⊤))) (Y := (TopologyByExample.VaughanSpace)))
 private theorem factDTEYPNYBAG5E : ¬(LocallyConnectedSpace (spRAGLX2EBF3S5)) :=
   propLogicAHLBXSEGHYIE _ _ factLZKPAKXQDCU3 («conditional_rule.uniform-cone-locally-connected-reflection» (X := (spRKXHAYWC3IRE)))
-private theorem factG4IOKATWBXY6 : ¬(TopologyByExample.UltranormalSpace TopologyByExample.VaughanSpace) :=
-  propLogicBTI3WTX5LYSO _ _ Shared01.fact6EPLKLG3BTMB (fun _ ↦ «conditional_rule.ultranormal-implies-normal» (X := (TopologyByExample.VaughanSpace)))
 private theorem factBUGSZLTWKEB3 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.VaughanSpace) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ Shared01.factHFBHTD5654N3 factG4IOKATWBXY6 (fun _ _ ↦ «conditional_rule.locally-arc-connected-zero-dimensional-implies-ultranormal» (X := (TopologyByExample.VaughanSpace)))
+  propLogicT6Q6UI2ZKA6R _ _ _ Shared01.factHFBHTD5654N3 Shared01.factG4IOKATWBXY6 (fun _ _ ↦ «conditional_rule.locally-arc-connected-zero-dimensional-implies-ultranormal» (X := (TopologyByExample.VaughanSpace)))
 private theorem factBRN2E4CQTPUR : ¬(LocallyPathConnectedSpace TopologyByExample.VaughanSpace) :=
   propLogic7P4VMALEVM6E _ _ _ Shared01.fact3FIQBSFR2UNR factBUGSZLTWKEB3 (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (TopologyByExample.VaughanSpace)))
 private theorem factD23N3PITUAFM : ¬(LocallyPathConnectedSpace (spRKXHAYWC3IRE)) :=
@@ -7012,10 +7013,10 @@ private theorem factKEFHKSNKNFWA : ¬(TotallySeparatedSpace (spRAGLX2EBF3S5)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionMT2VWET3MXZ7 : Nonempty (spRKXHAYWC3IRE) := by
-  have h6398 : Nonempty (spRKXHAYWC3IRE) := inferInstance
-  exact h6398
+  have h6396 : Nonempty (spRKXHAYWC3IRE) := inferInstance
+  exact h6396
 private theorem fact7WF3CLFE4P4T : ¬(ZeroDimensionalSpace (spRAGLX2EBF3S5)) :=
-  have _h6399 : Nonempty (spRKXHAYWC3IRE) := conditionMT2VWET3MXZ7
+  have _h6397 : Nonempty (spRKXHAYWC3IRE) := conditionMT2VWET3MXZ7
   propLogicR6E4PL2BOPDS _ («conditional_rule.uniform-cone-not-zero-dimensional» (X := (spRKXHAYWC3IRE)))
 private theorem factTWVKMHY3GGHF : FirstCountableTopology (spRAGLX2EBF3S5) :=
   propLogic4PMWLDHUWOJX _ _ factIFCTLMR7HUBD («conditional_rule.uniform-cone-first-countable» (X := (spRKXHAYWC3IRE)))
@@ -7029,11 +7030,12 @@ private theorem fact7OVQTOLHLT2K : ¬(TopologicalSpace.MetrizableSpace (spRAGLX2
   propLogicAHLBXSEGHYIE _ _ fact4WGVBRNZTDID («conditional_rule.uniform-cone-metrizable-reflection» (X := (spRKXHAYWC3IRE)))
 private theorem factTWYN4D3HMJDB : ¬(CompactSpace (spRAGLX2EBF3S5)) :=
   propLogicAHLBXSEGHYIE _ _ factAP3EMIGERCIV («conditional_rule.uniform-cone-compact-reflection» (X := (spRKXHAYWC3IRE)))
-private theorem factC3VE3D6KZ5IM : WeaklyLocallyCompactSpace TopologyByExample.VaughanSpace := TopologyByExample.VaughanSpace.instWeaklyLocallyCompactSpace
-private theorem factZXM2UGICNBZX : ¬(TopologyByExample.CompactTests.Hemicompact TopologyByExample.VaughanSpace) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ Shared01.factHFBHTD5654N3 factG4IOKATWBXY6 (fun _ _ ↦ «conditional_rule.hemicompact-zero-dimensional-implies-ultranormal» (X := (TopologyByExample.VaughanSpace)))
+private theorem factAVPWZSOX5VJ5 : ¬(TopologyByExample.CoverGames.Wins .compact .fin .sequence TopologyByExample.VaughanSpace) :=
+  propLogicT6Q6UI2ZKA6R _ _ _ Shared01.factHFBHTD5654N3 Shared01.fact6EPLKLG3BTMB (fun h1 _ ↦ «conditional_rule.k-menger-zero-dimensional-implies-normal» (X := (TopologyByExample.VaughanSpace)) (h1 := h1))
+private theorem fact4ZYBK2TAUDNJ : ¬(TopologyByExample.CoverGames.Wins .omega .fin .sequence TopologyByExample.VaughanSpace) :=
+  propLogic35ABAMOZBBM3 _ _ _ Shared01.fact2WJFTJ74SARZ factAVPWZSOX5VJ5 (fun _ h2 ↦ «conditional_rule.countably-compact-omega-menger-implies-k-menger» (X := (TopologyByExample.VaughanSpace)) (h2 := h2))
 private theorem factGCJ7ZVY2AZVC : ¬(SigmaCompactSpace TopologyByExample.VaughanSpace) :=
-  propLogic7P4VMALEVM6E _ _ _ factC3VE3D6KZ5IM factZXM2UGICNBZX (fun _ _ ↦ «conditional_rule.weakly-locally-compact-sigma-compact-implies-hemicompact» (X := (TopologyByExample.VaughanSpace)))
+  propLogicBTI3WTX5LYSO _ _ fact4ZYBK2TAUDNJ (fun _ ↦ «conditional_rule.sigma-compact-implies-omega-menger» (X := (TopologyByExample.VaughanSpace)))
 private theorem factB4SWD4XVGKWE : ¬(SigmaCompactSpace (spRKXHAYWC3IRE)) :=
   propLogicMCLWPFQYMM7N _ _ _ _ _ Shared01.factT2L26K2ARC3S factGD6CHIME7T32 factGCJ7ZVY2AZVC («conditional_rule.wedge-sigma-compact» (X := (TopologyByExample.OpenExtension (WithTopology Bool ⊤))) (Y := (TopologyByExample.VaughanSpace)))
 private theorem factRSM4IFCJND66 : ¬(SigmaCompactSpace (spRAGLX2EBF3S5)) :=
@@ -7808,6 +7810,7 @@ private theorem factO6PLB2452HJU : ¬(SeqCompactSpace (sp3YTSSKG7ZEDO)) :=
   have _h7157 : Nonempty (ℝ × Set.Ico (0 : ℝ) 1) := conditionN6WZYUDNYYCQ
   have _h7158 : Nonempty TopologyByExample.VaughanSpace := condition3BHPUMUPLZWI
   propLogic6LDRQV7FJAA5 _ _ _ Shared01.factINOHQQBDOB6T («conditional_rule.product-sequentially-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (TopologyByExample.VaughanSpace)))
+private theorem factC3VE3D6KZ5IM : WeaklyLocallyCompactSpace TopologyByExample.VaughanSpace := TopologyByExample.VaughanSpace.instWeaklyLocallyCompactSpace
 private theorem factRC4GNXGMOR7J : WeaklyLocallyCompactSpace (sp3YTSSKG7ZEDO) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared01.fact2L3APQ24S64J factC3VE3D6KZ5IM (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (TopologyByExample.VaughanSpace)))
 private theorem fact6L2CI3BDVVH3 : T0Space (spB5HWELE5XQPH) :=

@@ -52,26 +52,47 @@ public import TopologyByExample.Operators.UniqueSequentialLimitsPower
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Operators.WedgeDomain
+public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWThetaProductsCircle
 public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CantorSet
+public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
+public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.DiscreteNat
+public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.ErdosNormTopology
 public import TopologyByExample.Spaces.ErdosProfile
+public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
+public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.GoodDowker
+public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
+public import TopologyByExample.Spaces.NovakCompleteNormal
+public import TopologyByExample.Spaces.NovakPair
+public import TopologyByExample.Spaces.NovakProperties
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RationalsPower
+public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealExtensions
+public import TopologyByExample.Spaces.RealLine
+public import TopologyByExample.Spaces.SuslinCantorCone
+public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AbelianCog
 public import TopologyByExample.Theorems.AbelianOpenOrbits
 public import TopologyByExample.Theorems.AbelianSummands
@@ -172,6 +193,7 @@ public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CuratedPruningPass3
+public import TopologyByExample.Theorems.CutPointCharacterisations
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DendriteArcAttachments
 public import TopologyByExample.Theorems.DendriteFiniteBoundaries
@@ -200,6 +222,7 @@ public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
+public import TopologyByExample.Theorems.ExistingCharacterisations
 public import TopologyByExample.Theorems.ExtensionAndConeMengerTransfers
 public import TopologyByExample.Theorems.ExtensionBiconnected
 public import TopologyByExample.Theorems.ExtensionDispersion
@@ -253,6 +276,7 @@ public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NoetherianParacompact
 public import TopologyByExample.Theorems.NoetherianWellFiltered
 public import TopologyByExample.Theorems.NormalDimension
+public import TopologyByExample.Theorems.OneManifoldClassification
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenExtensionNetworkTransfers
@@ -374,6 +398,7 @@ public import TopologyByExample.Theorems.WeakSeparationPFA
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WedgeHomotopyAndBaireTransfers
 public import TopologyByExample.Theorems.WellOrder
+public import TopologyByExample.Theorems.ZeroDimAndScatteredChar
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -419,7 +444,7 @@ open Set Filter Topology Cardinal
 
 namespace TopologyByExample.Generated.ContentCheck.Theorems03
 
-/-! ## Theorems and induced clauses with status `lean` -/
+/-! ## Theorems with status `lean` -/
 
 -- 2-markov-menger-implies-strategically-menger: 2-Markov Menger spaces are strategically Menger
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .two X) :
@@ -549,6 +574,11 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.UniqueSequentialLimitsSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.UniqueSequentialLimitsSpace X) :=
     TopologyByExample.AlexandroffDuplicate.uniqueSequentialLimitsSpace_iff
+-- alexandroff-urysohn-baire-characterisation: Alexandroff–Urysohn characterisation of Baire space
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] [ZeroDimensionalSpace X] (h3 : TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) (h4 : ¬(IsEmpty X)) :
+    Nonempty (X ≃ₜ (ℕ → ℕ)) :=
+    TopologyByExample.Characterisations.alexandroff_urysohn_baireSpace (X := X) h3 h4
+assert_standard_axioms TopologyByExample.Characterisations.alexandroff_urysohn_baireSpace
 -- alexandrov-t0-implies-t-d: Alexandrov T₀ spaces are $T_D$
 example (X : Type u) [TopologicalSpace X] [T0Space X] [AlexandrovDiscrete X] :
     TopologyByExample.TDSpace X :=
@@ -1153,11 +1183,11 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [ZeroDimensionalSpace
     DiscreteTopology X :=
     TopologyByExample.PolishSpaces.compact_zeroDimensional_secondCountable_t1_noIsolatedPoint_rigid_discrete h5
 -- complete-linearly-orderable-countable-sets-closed-implies-lc-one: A space that is completely linearly orderable and has all countable subsets closed is $LC^1$
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) [TopologyByExample.CountableSetsClosed X] :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.CountableSetsClosed X] :
     TopologyByExample.LocalHomotopy.LCOne (X) :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T485 _ _ h1 inferInstance hn)
 -- complete-linearly-orderable-implies-compact: Completely linearly orderable spaces are compact
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X _ o.toPreorder) :
     CompactSpace X :=
     TopologyByExample.compactSpace_of_exists_completeLinearOrder h1
 -- completely-metrizable-countable-implies-scattered: Countable completely metrizable spaces are scattered
@@ -1250,6 +1280,21 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizab
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [LocallyConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
     TopologyByExample.stronglyConnectedSpace_of_preconnectedSpace_locallyConnectedSpace_scatteredSpace
+-- connected-one-manifold-characterisation: Classification of connected 1-manifolds
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [SecondCountableTopology X] [T2Space X] (h4 : TopologyByExample.LocalModels.Charts X ℝ) (h5 : ¬(IsEmpty X)) :
+    Nonempty (X ≃ₜ ℝ) ∨ Nonempty (X ≃ₜ Circle) :=
+    TopologyByExample.Characterisations.connected_oneManifold (X := X) h4 h5
+assert_standard_axioms TopologyByExample.Characterisations.connected_oneManifold
+-- connected-separable-lots-homogeneous-nontrivial-characterisation: Nontrivial homogeneous connected separable linearly orderable spaces
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologicalSpace.SeparableSpace X] (h3 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.HomogeneousSpace X] (h5 : ¬(Subsingleton X)) :
+    Nonempty (X ≃ₜ ℝ) :=
+    TopologyByExample.Characterisations.connected_separable_lots_homogeneous_nontrivial (X := X) h3 h5
+assert_standard_axioms TopologyByExample.Characterisations.connected_separable_lots_homogeneous_nontrivial
+-- connected-separable-lots-noncompact-nonhomogeneous-characterisation: Non-compact non-homogeneous connected separable linearly orderable spaces
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologicalSpace.SeparableSpace X] (h3 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) (h4 : ¬(CompactSpace X)) (h5 : ¬(TopologyByExample.HomogeneousSpace X)) :
+    Nonempty (X ≃ₜ (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.Characterisations.connected_separable_lots_noncompact_nonhomogeneous (X := X) h3 h4 h5
+assert_standard_axioms TopologyByExample.Characterisations.connected_separable_lots_noncompact_nonhomogeneous
 -- connected-sequentially-compact-orderable-fixed-points: Sequentially compact connected linearly orderable spaces with at least two points have the fixed-point property
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [SeqCompactSpace X] (h3 : ¬(Subsingleton X)) (h4 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.FixedPointProperty X :=
@@ -2561,6 +2606,11 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTop
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.GeneralizedOrderedSpace X :=
     TopologyByExample.generalizedOrdered_of_orderable h1
+-- locally-compact-noncompact-crowded-zero-dim-characterisation: Locally compact non-compact crowded zero-dimensional second-countable T₁ spaces
+example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] (h2 : ¬(CompactSpace X)) [ZeroDimensionalSpace X] [SecondCountableTopology X] [T1Space X] (h6 : ¬(TopologyByExample.HasIsolatedPoint X)) :
+    Nonempty (X ≃ₜ ((ℕ → Bool) × ℕ)) :=
+    TopologyByExample.Characterisations.locallyCompact_noncompact_crowded_zeroDim (X := X) h2 h6
+assert_standard_axioms TopologyByExample.Characterisations.locallyCompact_noncompact_crowded_zeroDim
 -- locally-compact-well-filtered-implies-baire: Locally compact well-filtered spaces are Baire
 example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [TopologyByExample.WellFilteredSpace X] :
     BaireSpace X :=
@@ -2761,6 +2811,12 @@ assert_standard_axioms TopologyByExample.SequentialInverseLimit.hasConnectedFibe
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
     T1Space X :=
     TopologyByExample.t1_of_monotoneNormal
+-- moore-arc-characterisation: Moore's cut-point characterisation of the unit interval
+noncomputable example := @TopologyByExample.Characterisations.nonempty_homeomorph_unitInterval_of_compact_connected_separable_t2_atMostTwoNonCutPoints
+assert_standard_axioms TopologyByExample.Characterisations.nonempty_homeomorph_unitInterval_of_compact_connected_separable_t2_atMostTwoNonCutPoints
+-- moore-circle-characterisation: Moore's characterisation of the circle
+noncomputable example := @TopologyByExample.Characterisations.nonempty_homeomorph_circle_of_compact_connected_separable_t2_everyPairDisconnects
+assert_standard_axioms TopologyByExample.Characterisations.nonempty_homeomorph_circle_of_compact_connected_separable_t2_everyPairDisconnects
 -- moore-space-implies-developable: Moore spaces are developable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Moore X] :
     TopologyByExample.Develop.Developable X :=
@@ -2798,6 +2854,11 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.SoberSpace X] [FirstCountableTopology X] :
     Countable X :=
     TopologyByExample.countable_of_noetherian_of_sober_of_firstCountable
+-- noncompact-connected-one-manifold-characterisation: Non-compact connected 1-manifolds
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [SecondCountableTopology X] [T2Space X] (h4 : ¬(CompactSpace X)) (h5 : TopologyByExample.LocalModels.Charts X ℝ) :
+    Nonempty (X ≃ₜ ℝ) :=
+    TopologyByExample.Characterisations.noncompact_connected_oneManifold (X := X) h4 h5
+assert_standard_axioms TopologyByExample.Characterisations.noncompact_connected_oneManifold
 -- nonempty-subsingleton-implies-admits-topological-group-structure: Every one-point space admits a topological group structure
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
     TopologyByExample.AdmitsTopologicalGroupStructure X :=
@@ -3810,6 +3871,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.FinitelyManyOrbitsSpace X] :
     TopologyByExample.FiniteCantorBendixsonRankSpace X :=
     TopologyByExample.finiteCantorBendixsonRankSpace_of_scattered_finitelyManyOrbits
+-- scattered-locally-compact-metrizable-implies-locally-countable: Scattered locally compact metrizable spaces are locally countable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [LocallyCompactSpace X] [TopologicalSpace.MetrizableSpace X] :
+    TopologyByExample.LocallyCountableSpace X :=
+    TopologyByExample.Characterisations.locallyCountableSpace_of_scattered_locallyCompact_metrizable
 -- scattered-open-orbits-implies-discrete: Scattered spaces with open homeomorphism orbits are discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.OpenOrbitsSpace X] :
     DiscreteTopology X :=

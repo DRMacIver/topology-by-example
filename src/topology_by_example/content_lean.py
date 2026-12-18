@@ -72,6 +72,7 @@ GENERATED = LEAN_DIR / "TopologyByExample" / "Generated" / "ContentCheck.lean"
 GENERATED_MODULE = "TopologyByExample.Generated.ContentCheck"
 CONTENT_SHARD_THRESHOLD = 64
 THEOREM_SHARD_COUNT = 4
+INDUCED_SHARD_COUNT = 8
 SPACE_SHARD_COUNT = 16
 GENERATOR = "tools/gen_content_check.py"
 SLICE_GENERATED = LEAN_DIR / "TopologyByExample" / "Generated" / "SliceCheck.lean"
@@ -483,70 +484,190 @@ def _ident(text: str) -> str:
     return text.replace("-", "_")
 
 
+def _and_proj(term: str, idx: int, total: int) -> str:
+    """Project element ``idx`` (0-based) from a right-nested ``total``-way conjunction."""
+    if total == 1:
+        return term
+    out = term
+    for _ in range(idx):
+        out = f"({out}).2"
+    if idx < total - 1:
+        out = f"({out}).1"
+    return out
+
+
+def _and_intro(terms: list[str]) -> str:
+    """Build a right-nested conjunction proof from ``terms``."""
+    assert terms
+    if len(terms) == 1:
+        return terms[0]
+    return f"⟨{terms[0]}, {_and_intro(terms[1:])}⟩"
+
+
 class _ValueProver:
-    """Lean proofs of the values of one space's row derived without characterisations, as ``have``
-    steps of a tactic block: an asserted value by its declaration (or instance search), a value an
-    implication gives by that implication, stated at the space's type as a local lemma (so that its
-    ``lean_proof`` sees the hypotheses under the names the content check gives them), applied to the
-    premises' proofs directly or by contraposition. Only asserted values and implications (with the
-    space's recorded side conditions) are supported: a value that a transfer theorem gives is not."""
+    """Lean proofs of the values of spaces' rows derived without characterisations.
 
-    def __init__(self, c: Content, sid: str):
-        from .content import space_row
+    Supports asserted values, implications (with recorded side conditions), and forward transfers
+    (``iff-all``, ``all-implies``, and general clause transfers) on constructed spaces. When
+    ``top_level`` is False (default, for standalone ``_induced`` blocks), steps are emitted as
+    ``have`` lines inside a single tactic block. When ``top_level`` is True, each ``(sid, prop)``
+    and ``(sid, cid)`` is emitted once as a ``private theorem`` so every characterisation in a
+    shard can share the verified space values without duplicating proofs.
+    """
 
-        if space_requirements(c, sid):
-            raise ValueError(f"{sid}: conditional-existence witnesses are not supported in characterisations")
-        self.c, self.sid = c, sid
-        self.sp = c.spaces[sid]
-        self.ty = self.sp.lean["type"]
-        self.row = space_row(c, sid, induced=False)
+    def __init__(self, c: Content, sid: str | None = None, *, top_level: bool = False):
+        self.c = c
+        self.sid = sid
+        self.top_level = top_level
         self.lines: list[str] = []
-        self.done: dict[str, str] = {}
+        self.done: dict[tuple[str, str], str] = {}
+        self.cond_done: dict[tuple[str, str], str] = {}
+        self._rows: dict[str, object] = {}
         self.lemmas = 0
+        if sid is not None:
+            self._row(sid)
 
-    def lit(self, prop: str, value: bool) -> str:
-        return _lit(self.c, prop, value, self.ty)
+    def _row(self, sid: str):
+        if sid not in self._rows:
+            from .content import space_row
 
-    def condition(self, cid: str) -> str:
-        sc = self.sp.conditions.get(cid)
-        if sc is None or sc.status != "lean":
-            raise ValueError(f"{self.sid}: the side condition {cid} is not recorded with a Lean proof")
-        name = f"c_{_ident(cid)}"
-        if name not in self.done.values():
-            e = _substitute_x(self.c.conditions[cid].lean, self.ty)
-            self.lines.append(f"have {name} : {e} := {_proof(sc.lean, sc.lean_proof)}")
-            self.done["?" + cid] = name
+            if space_requirements(self.c, sid):
+                raise ValueError(f"{sid}: conditional-existence witnesses are not supported in characterisations")
+            self._rows[sid] = space_row(self.c, sid, induced=False)
+        return self._rows[sid]
+
+    def _ty(self, sid: str) -> str:
+        return self.c.spaces[sid].lean["type"]
+
+    def lit(self, prop: str, value: bool, sid: str | None = None) -> str:
+        s = self.sid if sid is None else sid
+        assert s is not None
+        return _lit(self.c, prop, value, self._ty(s))
+
+    def _val_name(self, sid: str, prop: str) -> str:
+        if not self.top_level and sid == self.sid:
+            return f"v_{_ident(prop)}"
+        return f"v_{_ident(sid)}__{_ident(prop)}"
+
+    def _cond_name(self, sid: str, cid: str) -> str:
+        if not self.top_level and sid == self.sid:
+            return f"c_{_ident(cid)}"
+        return f"c_{_ident(sid)}__{_ident(cid)}"
+
+    def _emit_fact(self, name: str, typ: str, body_lines: list[str]) -> None:
+        if self.top_level:
+            if len(body_lines) == 1:
+                self.lines.append(f"private theorem {name} : {typ} := {body_lines[0]}")
+            else:
+                self.lines.append(f"private theorem {name} : {typ} := by")
+                self.lines.extend(f"  {ln}" for ln in body_lines)
+        else:
+            if len(body_lines) == 1:
+                self.lines.append(f"have {name} : {typ} := {body_lines[0]}")
+            else:
+                self.lines.append(f"have {name} : {typ} := by")
+                self.lines.extend(f"  {ln}" for ln in body_lines)
+
+    def _prove_family_value(self, sid: str, v, name: str, typ: str) -> str:
+        from .content import condition_closure
+
+        sp = self.c.spaces[sid]
+        f = self.c.families[sp.family]
+        if v.status != "lean":
+            raise ValueError(f"{sid}/{v.subject}: family value {v.key} is not Lean-verified")
+        closure = condition_closure(f, sp.hypothesis)
+        need: list[str] = []
+
+        def add(x: str) -> None:
+            if x in need or closure.get(x) is None:
+                return
+            add(closure[x])
+            need.append(x)
+
+        for x in v.when:
+            add(x)
+        b = re.sub(r"\bType\s+u\b", "Type", f.lean["binders"])
+        hyp_binders = [_cond_binder(f, x) for x in sp.hypothesis]
+        hyp = " ".join(hyp_binders)
+        self.lemmas += 1
+        fv = f"fv_{self.lemmas}"
+        step_lines: list[str] = [
+            f"have {fv} {b}{' ' + hyp if hyp else ''} : {_family_value_stmt(self.c, f, v)} := by",
+        ]
+        for x in need:
+            parent = f.conditions[closure[x]]
+            step_lines.append(
+                f"  have {_cond_name(x)} : {f.conditions[x].lean} := {parent.implies_proof or 'inferInstance'}"
+            )
+        step_lines.append(f"  exact {_family_value_proof(f, v)}")
+        explicit_hyps: list[str] = []
+        for idx, cid in enumerate(sp.hypothesis, start=1):
+            hc = f"hc_{idx}"
+            cstmt = substitute(f.conditions[cid].lean, sp.witness)
+            cproof = sp.witness_proofs.get(cid, "inferInstance")
+            step_lines.append(f"have {hc} : {cstmt} := {cproof}")
+            if hyp_binders[idx - 1].startswith("("):
+                explicit_hyps.append(hc)
+        wargs = [f"({k} := {val})" for k, val in sp.witness.items()]
+        term = " ".join([fv, *wargs, *explicit_hyps])
+        if self.top_level:
+            self._emit_fact(name, typ, [*step_lines, f"exact {term}"])
+        else:
+            self.lines.extend(step_lines)
+            self.lines.append(f"have {name} : {typ} := {term}")
         return name
 
-    def prove(self, prop: str) -> str:
-        """The name of a local fact proving the space's value of ``prop``."""
-        if prop in self.done:
-            return self.done[prop]
-        d = self.row.derivations[prop]
-        name = f"v_{_ident(prop)}"
-        if d.asserted:
-            if d.family is not None:
-                raise ValueError(f"{self.sid}/{prop}: taken from the family value {d.family}; a characterisation "
-                                 "listing a member of a family is not supported yet")
-            v = self.sp.values[prop]
-            if v.status != "lean":
-                raise ValueError(f"{self.sid}/{prop}: not Lean-verified")
-            self.lines.append(f"have {name} : {self.lit(prop, d.value)} := {_proof(v.lean, v.lean_proof)}")
-            self.done[prop] = name
+    def condition(self, cid: str, sid: str | None = None) -> str:
+        from .content import applicable_family_values
+
+        s = self.sid if sid is None else sid
+        assert s is not None
+        key = (s, cid)
+        if key in self.cond_done:
+            return self.cond_done[key]
+        sp = self.c.spaces[s]
+        name = self._cond_name(s, cid)
+        e = _substitute_x(self.c.conditions[cid].lean, self._ty(s))
+        sc = sp.conditions.get(cid)
+        if sc is not None and sc.status == "lean":
+            self._emit_fact(name, e, [_proof(sc.lean, sc.lean_proof)])
+            self.cond_done[key] = name
             return name
-        t = self.c.theorems[d.theorem]
-        if t.kind != "implication":
-            raise ValueError(f"{self.sid}/{prop}: derived by the {t.kind} theorem {t.id}; only implications are "
-                             "supported in the proofs of a characterisation's induced clauses")
-        if t.status != "lean":
-            raise ValueError(f"{self.sid}/{prop}: derived by {t.id}, which is not Lean-verified")
-        premises = {p: self.prove(p) for _, p, _ in d.premises}
-        conds = [self.condition(cid) for _, cid in t.conditions]
+        if sp.family is not None and sp.family in self.c.families:
+            for fv in applicable_family_values(self.c, s):
+                if fv.subject == cid and fv.value is True and fv.status == "lean":
+                    self._prove_family_value(s, fv, name, e)
+                    self.cond_done[key] = name
+                    return name
+        cond = self.c.conditions[cid]
+        row = self._row(s)
+        for pid, val in cond.implied_by:
+            d = row.derivations.get(pid)
+            if d is not None and d.value == val:
+                pname = self.prove(pid, sid=s)
+                self.lemmas += 1
+                ic = f"ic_{self.lemmas}"
+                body = [
+                    f"have {ic} (X : Type) [TopologicalSpace X] : ({_lit(self.c, pid, val, 'X')}) → ({cond.lean}) := {cond.implied_by_proof}",
+                    f"exact {ic} {_wrap(self._ty(s))} {pname}",
+                ]
+                self._emit_fact(name, e, body)
+                self.cond_done[key] = name
+                return name
+        raise ValueError(f"{s}: the side condition {cid} is not recorded with a Lean proof")
+
+    def _prove_implication(self, sid: str, prop: str, d, t) -> str:
+        ty = self._ty(sid)
+        name = self._val_name(sid, prop)
+        premises = {p: self.prove(p, sid=sid) for _, p, _ in d.premises}
+        conds = [self.condition(cid, sid=sid) for _, cid in t.conditions]
         self.lemmas += 1
         lemma = f"i_{self.lemmas}"
-        hyps = [f"({self.lit(p, v)})" for p, v in t.hypotheses]
-        hyps += [f"({_substitute_x(self.c.conditions[cid].lean, self.ty)})" for _, cid in t.conditions]
-        concl = "False" if t.conclusion is None else self.lit(*t.conclusion)
+        use_var = self.top_level or (t.lean_proof is not None and bool(re.search(r"\bX\b", t.lean_proof)))
+        term_ty = "X" if use_var else ty
+        hyps = [f"({_lit(self.c, p, v, term_ty)})" for p, v in t.hypotheses]
+        hyps += [f"({_substitute_x(self.c.conditions[cid].lean, term_ty)})" for _, cid in t.conditions]
+        concl = "False" if t.conclusion is None else _lit(self.c, *t.conclusion, term_ty)
         names = [f"h{i}" for i in range(1, len(t.hypotheses) + 1)] + [f"c{i}" for i in range(1, len(t.conditions) + 1)]
         proof = _proof(t.lean, t.lean_proof)
         if t.lean_proof is None and t.lean != "instance":
@@ -555,13 +676,12 @@ class _ValueProver:
             explicit += [f"c{i}" for i, (_, cid) in enumerate(t.conditions, start=1)
                          if not CLASS_EXPR_RE.match(self.c.conditions[cid].lean)]
             proof = " ".join([proof] + explicit)
-        self.lines.append(f"have {lemma} : {' → '.join(hyps + [concl])} := by")
-        self.lines.append(f"  intro {' '.join(names)}")
-        self.lines.append(f"  exact ({proof} : {concl})")
+        lemma_head = f"{lemma} (X : Type) [TopologicalSpace X]" if use_var else lemma
+        lemma_call = f"{lemma} {_wrap(ty)}" if use_var else lemma
 
         def apply(free: str | None) -> str:
             args = [free if (free is not None and p == prop) else premises[p] for p, _ in t.hypotheses] + conds
-            return f"({lemma} {' '.join(args)})"
+            return f"({lemma_call} {' '.join(args)})"
 
         if t.conclusion is not None and t.conclusion[0] == prop:
             term = apply(None)
@@ -575,8 +695,233 @@ class _ValueProver:
             else:
                 false = f"{inner} {premises[t.conclusion[0]]}"
             term = f"fun hj ↦ {false}" if j else f"Classical.byContradiction fun hj ↦ {false}"
-        self.lines.append(f"have {name} : {self.lit(prop, d.value)} := {term}")
-        self.done[prop] = name
+
+        if self.top_level:
+            body = [
+                f"have {lemma_head} : {' → '.join(hyps + [concl])} := by",
+                f"  intro {' '.join(names)}",
+                f"  exact ({proof} : {concl})",
+                f"exact {term}",
+            ]
+            self._emit_fact(name, self.lit(prop, d.value, sid), body)
+        else:
+            self.lines.append(f"have {lemma_head} : {' → '.join(hyps + [concl])} := by")
+            self.lines.append(f"  intro {' '.join(names)}")
+            self.lines.append(f"  exact ({proof} : {concl})")
+            self.lines.append(f"have {name} : {self.lit(prop, d.value, sid)} := {term}")
+        return name
+
+    def _prove_transfer(self, sid: str, prop: str, d, t) -> str:
+        sp = self.c.spaces[sid]
+        if sp.operator != t.operator or t.axioms:
+            raise ValueError(f"{sid}/{prop}: transfer theorem {t.id} cannot be replayed directly")
+        op = self.c.operators[t.operator]
+        vars_ = list(ARG_VARS[: op.arity])
+        role_sid = {"result": sid, **{f"arg{i}": a for i, a in enumerate(sp.args, start=1)}}
+        arg_tys = [_wrap(self._ty(a)) for a in sp.args]
+        result_var = op.lean.format(**{f"arg{i}": v for i, v in enumerate(vars_, start=1)})
+        var_term = {"result": result_var, **{f"arg{i}": v for i, v in enumerate(vars_, start=1)}}
+        space_binders = [f"({' '.join(vars_)} : Type)"] + [f"[TopologicalSpace {v}]" for v in vars_]
+        cond_binders = _condition_binders(self.c, t, var_term)
+        name = self._val_name(sid, prop)
+        self.lemmas += 1
+        tr = f"tr_{self.lemmas}"
+        have_all_conds = True
+        for r, cid in t.conditions:
+            rs = role_sid[r]
+            rsp = self.c.spaces[rs]
+            sc = rsp.conditions.get(cid)
+            if sc is not None and sc.status == "lean":
+                continue
+            if rsp.family is not None and rsp.family in self.c.families:
+                from .content import applicable_family_values
+                if any(fv.subject == cid and fv.value is True and fv.status == "lean"
+                       for fv in applicable_family_values(self.c, rs)):
+                    continue
+            rrow = self._row(rs)
+            if any((rd := rrow.derivations.get(pid)) is not None and rd.value == val
+                   for pid, val in self.c.conditions[cid].implied_by):
+                continue
+            have_all_conds = False
+            break
+
+        # Collect local `have` lines needed inside this proof block
+        step_lines: list[str] = []
+
+        def ensure_conds() -> list[str]:
+            explicit_conds: list[str] = []
+            for (r, cid), cb in zip(t.conditions, cond_binders):
+                cname = self.condition(cid, sid=role_sid[r])
+                if cb.startswith("("):
+                    explicit_conds.append(cname)
+                elif self.top_level:
+                    e = _substitute_x(self.c.conditions[cid].lean, self._ty(role_sid[r]))
+                    step_lines.append(f"have _ : {e} := {cname}")
+            return explicit_conds
+
+        if t.rule == "iff-all" and d.value and not have_all_conds and t.forward_lean is not None:
+            p = t.rule_property
+            hyps = [_binder(self.c, p, True, v, i) for i, v in enumerate(vars_, start=1)]
+            fwd = _proof(t.forward_lean, None)
+            if t.forward_lean != "instance":
+                fwd = " ".join([fwd] + [b[1:].split(" :", 1)[0] for b in hyps if b.startswith("(")])
+            arg_vals = [self.prove(p, sid=a) for a in sp.args]
+            explicit_args: list[str] = []
+            for a, av, hb in zip(sp.args, arg_vals, hyps):
+                if hb.startswith("("):
+                    explicit_args.append(av)
+                elif self.top_level:
+                    step_lines.append(f"have _ : {self.lit(p, True, a)} := {av}")
+            step_lines.append(f"have {tr} {' '.join(space_binders + hyps)} : {_expr(self.c, p, result_var)} := {fwd}")
+            term = " ".join([tr, *arg_tys, *explicit_args])
+        elif t.rule == "iff-all":
+            p = t.rule_property
+            explicit_conds = ensure_conds()
+            rhs = " ∧ ".join(f"({_expr(self.c, p, v)})" for v in vars_)
+            tr_stmt = f"({_expr(self.c, p, result_var)}) ↔ {rhs}"
+            step_lines.append(f"have {tr} {' '.join(space_binders + cond_binders)} : {tr_stmt} := {_proof(t.lean, t.lean_proof)}")
+            tr_app = f"({' '.join([tr, *arg_tys, *explicit_conds])})"
+            if d.value:
+                arg_vals = [self.prove(p, sid=a) for a in sp.args]
+                term = f"{tr_app}.mpr {_and_intro(arg_vals)}"
+            else:
+                prem_sids = {ps for ps, pp, pv in d.premises if pp == p and not pv}
+                idx = next(i for i, a in enumerate(sp.args) if a in prem_sids)
+                arg_val = self.prove(p, sid=sp.args[idx])
+                proj = _and_proj(f"{tr_app}.mp hr", idx, len(sp.args))
+                term = f"fun hr ↦ {arg_val} ({proj})"
+        elif t.rule == "all-implies":
+            p = t.rule_property
+            explicit_conds = ensure_conds()
+            hyps = [_binder(self.c, p, True, v, i) for i, v in enumerate(vars_, start=1)]
+            arg_vals = [self.prove(p, sid=a) for a in sp.args]
+            explicit_args = []
+            for a, av, hb in zip(sp.args, arg_vals, hyps):
+                if hb.startswith("("):
+                    explicit_args.append(av)
+                elif self.top_level:
+                    step_lines.append(f"have _ : {self.lit(p, True, a)} := {av}")
+            step_lines.append(
+                f"have {tr} {' '.join(space_binders + cond_binders + hyps)} : "
+                f"{_expr(self.c, p, result_var)} := {_proof(t.lean, t.lean_proof)}"
+            )
+            term = " ".join([tr, *arg_tys, *explicit_conds, *explicit_args])
+        else:
+            explicit_conds = ensure_conds()
+            parts = []
+            for cl in t.clauses:
+                neg = [_lit(self.c, p, True, var_term[r]) for r, p, v in cl if not v]
+                pos = [_lit(self.c, p, True, var_term[r]) for r, p, v in cl if v]
+                concl = " ∨ ".join(f"({x})" for x in pos) or "False"
+                parts.append("(" + " → ".join([f"({x})" for x in neg] + [concl]) + ")")
+            tr_stmt = " ∧ ".join(parts)
+            step_lines.append(f"have {tr} {' '.join(space_binders + cond_binders)} : {tr_stmt} := {_proof(t.lean, t.lean_proof)}")
+            tr_app = f"({' '.join([tr, *arg_tys, *explicit_conds])})"
+            prem_set = set(d.premises)
+            chosen_idx = None
+            for ci, cl in enumerate(t.clauses):
+                if ("result", prop, d.value) not in cl:
+                    continue
+                if all(
+                    (r, q, v) == ("result", prop, d.value) or (role_sid[r], q, not v) in prem_set
+                    for r, q, v in cl
+                ):
+                    chosen_idx = ci
+                    break
+            if chosen_idx is None:
+                # Fallback: match against derived values of role spaces
+                for ci, cl in enumerate(t.clauses):
+                    if ("result", prop, d.value) not in cl:
+                        continue
+                    if all(
+                        (r, q, v) == ("result", prop, d.value)
+                        or ((rd := self._row(role_sid[r]).derivations.get(q)) is not None and rd.value == (not v))
+                        for r, q, v in cl
+                    ):
+                        chosen_idx = ci
+                        break
+            if chosen_idx is None:
+                raise ValueError(f"{sid}/{prop}: no matching clause in transfer {t.id}")
+            cl = t.clauses[chosen_idx]
+            cl_term = _and_proj(tr_app, chosen_idx, len(t.clauses))
+            negs = [(r, q) for r, q, v in cl if not v]
+            poss = [(r, q) for r, q, v in cl if v]
+            other_proofs = {
+                (r, q): self.prove(q, sid=role_sid[r])
+                for r, q, v in cl if (r, q, v) != ("result", prop, d.value)
+            }
+            if not d.value:
+                ti = negs.index(("result", prop))
+                neg_args = ["htarget" if i == ti else other_proofs[k] for i, k in enumerate(negs)]
+                call = f"({cl_term} {' '.join(neg_args)})"
+                if not poss:
+                    term = f"fun htarget ↦ {call}"
+                else:
+                    def elim_or(expr: str, proofs: list[str]) -> str:
+                        if len(proofs) == 1:
+                            return f"{proofs[0]} {expr}"
+                        return f"Or.elim {expr} (fun h ↦ {proofs[0]} h) (fun h ↦ {elim_or('h', proofs[1:])})"
+                    term = f"fun htarget ↦ {elim_or(call, [other_proofs[k] for k in poss])}"
+            else:
+                ti = poss.index(("result", prop))
+                call = f"({cl_term} {' '.join(other_proofs[k] for k in negs)})" if negs else cl_term
+                if len(poss) == 1:
+                    term = call
+                else:
+                    def pick_or(expr: str, idx: int) -> str:
+                        if idx == len(poss) - 1:
+                            return expr if idx == ti else f"False.elim ({other_proofs[poss[idx]]} {expr})"
+                        left = "h" if idx == ti else f"False.elim ({other_proofs[poss[idx]]} h)"
+                        return f"Or.elim {expr} (fun h ↦ {left}) (fun h ↦ {pick_or('h', idx + 1)})"
+                    term = pick_or(call, 0)
+
+        if self.top_level:
+            self._emit_fact(name, self.lit(prop, d.value, sid), [*step_lines, f"exact {term}"])
+        else:
+            self.lines.extend(step_lines)
+            self.lines.append(f"have {name} : {self.lit(prop, d.value, sid)} := {term}")
+        return name
+
+    def prove(self, prop: str, sid: str | None = None) -> str:
+        """The name of a fact proving ``sid``'s value of ``prop``."""
+        s = self.sid if sid is None else sid
+        assert s is not None
+        key = (s, prop)
+        if key in self.done:
+            return self.done[key]
+        row = self._row(s)
+        d = row.derivations[prop]
+        name = self._val_name(s, prop)
+        if d.asserted:
+            if d.family is not None:
+                from .content import applicable_family_values
+
+                fv = next(
+                    (fv for fv in applicable_family_values(self.c, s) if fv.subject == prop and fv.value == d.value),
+                    None,
+                )
+                if fv is None:
+                    raise ValueError(f"{s}/{prop}: family value {d.family} not found")
+                self._prove_family_value(s, fv, name, self.lit(prop, d.value, s))
+                self.done[key] = name
+                return name
+            v = self.c.spaces[s].values[prop]
+            if v.status != "lean":
+                raise ValueError(f"{s}/{prop}: not Lean-verified")
+            self._emit_fact(name, self.lit(prop, d.value, s), [_proof(v.lean, v.lean_proof)])
+            self.done[key] = name
+            return name
+        t = self.c.theorems[d.theorem]
+        if t.status != "lean":
+            raise ValueError(f"{s}/{prop}: derived by {t.id}, which is not Lean-verified")
+        if t.kind == "implication":
+            name = self._prove_implication(s, prop, d, t)
+        elif t.kind == "transfer":
+            name = self._prove_transfer(s, prop, d, t)
+        else:
+            raise ValueError(f"{s}/{prop}: derived by the {t.kind} theorem {t.id}; only implications and "
+                             "transfers are supported in the proofs of a characterisation's induced clauses")
+        self.done[key] = name
         return name
 
 
@@ -599,6 +944,22 @@ def _induced(c: Content, x) -> list[str]:
     out.append(f"  rcases {' '.join([f'{t.lean} (X := X)'] + explicit)} with {pattern}")
     for k in range(1, len(t.spaces) + 1):
         step = f"({inv} h.some).2 s{k}" if x.value else f"fun hx ↦ s{k} (({inv} h.some).1 hx)"
+        out.append(f"  · exact {step}")
+    return out
+
+
+def _induced_using_cache(c: Content, x, prover: _ValueProver) -> list[str]:
+    """An induced clause reusing shard-level ``private theorem`` space values from ``prover``."""
+    t = c.theorems[x.characterisation]
+    hyps, explicit = _characterisation_binders(c, t)
+    binders = _space_binders(["X"]) + hyps
+    inv = c.properties[x.property].lean_invariant
+    val_names = [prover.prove(x.property, sid=sid) for sid in t.spaces]
+    out = [f"example {' '.join(binders)} :", f"    {_lit(c, x.property, x.value, 'X')} := by"]
+    pattern = " | ".join("h" for _ in t.spaces)
+    out.append(f"  rcases {' '.join([f'{t.lean} (X := X)'] + explicit)} with {pattern}")
+    for val in val_names:
+        step = f"({inv} h.some).2 {val}" if x.value else f"fun hx ↦ {val} (({inv} h.some).1 hx)"
         out.append(f"  · exact {step}")
     return out
 
@@ -872,9 +1233,21 @@ def render_content_files(
         needs_assert_decl=True,
     )
 
-    # 2. Theorem shards (theorems + induced clauses)
+    # 2. Theorem shards
     thm_buckets: dict[int, list[str]] = {i: [] for i in range(THEOREM_SHARD_COUNT)}
     thm_extra_mods: dict[int, set[str]] = {i: set() for i in range(THEOREM_SHARD_COUNT)}
+
+    def _collect_space_modules(dest: set[str], sid: str) -> None:
+        sp = c.spaces[sid]
+        if sp.lean and sp.lean.get("module"):
+            dest.add(sp.lean["module"])
+        if sp.family and sp.family in c.families and c.families[sp.family].lean:
+            fm = c.families[sp.family].lean.get("module")
+            if fm:
+                dest.add(fm)
+        for arg in sp.args:
+            _collect_space_modules(dest, arg)
+
     for tid, t in c.theorems.items():
         b = _shard_bucket(tid, THEOREM_SHARD_COUNT)
         if t.status != "lean":
@@ -887,23 +1260,9 @@ def render_content_files(
             thm_buckets[b] += _characterisation(c, t)
             thm_buckets[b].append(f"assert_standard_axioms {t.lean}")
             for sid in t.spaces:
-                sp = c.spaces[sid]
-                if sp.lean and sp.lean.get("module"):
-                    thm_extra_mods[b].add(sp.lean["module"])
+                _collect_space_modules(thm_extra_mods[b], sid)
         else:
             thm_buckets[b] += {"implication": _implication, "transfer": _transfer}[t.kind](c, t)
-
-    for x in induced_clauses(c):
-        if x.status != "lean":
-            continue
-        b = _shard_bucket(x.characterisation, THEOREM_SHARD_COUNT)
-        thm_buckets[b].append(f"-- {x.characterisation} ⇒ {'' if x.value else '~'}{x.property}")
-        thm_buckets[b] += _induced(c, x)
-        ct = c.theorems[x.characterisation]
-        for sid in ct.spaces:
-            sp = c.spaces[sid]
-            if sp.lean and sp.lean.get("module"):
-                thm_extra_mods[b].add(sp.lean["module"])
 
     for b in range(THEOREM_SHARD_COUNT):
         if not thm_buckets[b]:
@@ -912,10 +1271,43 @@ def render_content_files(
         shards[mod] = _render_shard_file(
             mod,
             f"Machine check of canonical theorems (shard {b:02d})",
-            ["", "/-! ## Theorems and induced clauses with status `lean` -/", ""] + thm_buckets[b],
+            ["", "/-! ## Theorems with status `lean` -/", ""] + thm_buckets[b],
             lean_dir=lean_dir,
             extra_modules=thm_extra_mods[b],
             include_core_instances=False,
+        )
+
+    # 2b. Induced-clause shards (shared per-shard private theorems for target spaces)
+    ind_provers: dict[int, _ValueProver] = {i: _ValueProver(c, top_level=True) for i in range(INDUCED_SHARD_COUNT)}
+    ind_examples: dict[int, list[str]] = {i: [] for i in range(INDUCED_SHARD_COUNT)}
+    ind_extra_mods: dict[int, set[str]] = {i: set() for i in range(INDUCED_SHARD_COUNT)}
+    for x in induced_clauses(c):
+        if x.status != "lean":
+            continue
+        b = _shard_bucket(x.characterisation, INDUCED_SHARD_COUNT)
+        ind_examples[b].append(f"-- {x.characterisation} ⇒ {'' if x.value else '~'}{x.property}")
+        ind_examples[b] += _induced_using_cache(c, x, ind_provers[b])
+        ct = c.theorems[x.characterisation]
+        for sid in ct.spaces:
+            _collect_space_modules(ind_extra_mods[b], sid)
+
+    for b in range(INDUCED_SHARD_COUNT):
+        if not ind_examples[b]:
+            continue
+        mod = f"{GENERATED_MODULE}.Induced{b:02d}"
+        body = (
+            ["", "/-! ## Cached space values for characterisations -/", ""]
+            + ind_provers[b].lines
+            + ["", "/-! ## Induced clauses with status `lean` -/", ""]
+            + ind_examples[b]
+        )
+        shards[mod] = _render_shard_file(
+            mod,
+            f"Machine check of characterisation-induced clauses (shard {b:02d})",
+            body,
+            lean_dir=lean_dir,
+            extra_modules=ind_extra_mods[b],
+            include_core_instances=True,
         )
 
     # 3. Space & family shards

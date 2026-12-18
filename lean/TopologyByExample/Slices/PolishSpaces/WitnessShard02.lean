@@ -906,7 +906,7 @@ private theorem fact76GNAISUQQK6 : NormalSpace TopologyByExample.DyadicSolenoid.
 private theorem factPD3IGQKRER4Y : TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.DyadicSolenoid.Space :=
   propLogicIRMZMUXRMMDI _ _ _ fact76GNAISUQQK6 factSX367WUJSB4M (fun _ _ ↦ «conditional_rule.normal-finite-dimensional-implies-weakly-infinite-dimensional» (X := (TopologyByExample.DyadicSolenoid.Space)))
 private theorem factKPZAHT4FU3YX : ¬(TopologyByExample.BiconnectedSpace (Set.Ico (0 : ℝ) 1)) :=
-  propLogicYBXLQPAK6EFF _ _ _ Shared00.factETMFB3GLU4DU Shared00.factD6YRZ36PPKAI (fun _ _ ↦ «conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := (Set.Ico (0 : ℝ) 1)))
+  propLogicT6Q6UI2ZKA6R _ _ _ Shared00.factJBJCNRP5VAPE Shared00.factSWEKIUFRWEIB (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (Set.Ico (0 : ℝ) 1)))
 private theorem factLOKKYZ75Q5H2 : ¬(TopologyByExample.HasDispersionPoint (Set.Ico (0 : ℝ) 1)) :=
   propLogicBTI3WTX5LYSO _ _ factKPZAHT4FU3YX (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (Set.Ico (0 : ℝ) 1)))
 set_option maxHeartbeats 0 in

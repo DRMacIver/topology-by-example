@@ -330,6 +330,7 @@ public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TailCompactness
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TangentDiscArcs
+public import TopologyByExample.Theorems.TargetSpaceClosures
 public import TopologyByExample.Theorems.TightMore
 public import TopologyByExample.Theorems.TightMoreOrdinals
 public import TopologyByExample.Theorems.TowerCardinalityCases
@@ -596,6 +597,15 @@ example : Nontrivial TopologyByExample.BetaHalfLineHighWeightRemainder.Space :=
     TopologyByExample.BetaHalfLineHighWeightRemainder.nontrivial
 -- cantor-set-times-naturals
 noncomputable example : TopologicalSpace ((ℕ → Bool) × ℕ) := inferInstance
+-- cantor-set-times-naturals: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup ((ℕ → Bool) × ℕ)) :=
+    TopologyByExample.TargetSpaceClosures.not_compactOpenHomeoGroup_cantorSet_prod_nat
+-- cantor-set-times-naturals: rothberger = false
+example : ¬(TopologyByExample.CoverGames.Wins .point .one .sequence ((ℕ → Bool) × ℕ)) :=
+    TopologyByExample.TargetSpaceClosures.not_rothberger_cantorSet_prod
+-- cantor-set-times-naturals: toronto = false
+example : ¬(TopologyByExample.TorontoSpace ((ℕ → Bool) × ℕ)) :=
+    TopologyByExample.TargetSpaceClosures.not_toronto_cantorSet_prod_nat
 -- carvalho-rodrigues-dowker-p-space
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace := inferInstance
 -- carvalho-rodrigues-dowker-p-space: cardinality-at-most-2-to-c = true

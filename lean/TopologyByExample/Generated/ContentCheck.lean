@@ -8,6 +8,13 @@ module
 public import TopologyByExample.Generated.ContentCheck.CardinalFunctions
 public import TopologyByExample.Generated.ContentCheck.Core
 public import TopologyByExample.Generated.ContentCheck.DerivedCases
+public import TopologyByExample.Generated.ContentCheck.Induced00
+public import TopologyByExample.Generated.ContentCheck.Induced01
+public import TopologyByExample.Generated.ContentCheck.Induced02
+public import TopologyByExample.Generated.ContentCheck.Induced03
+public import TopologyByExample.Generated.ContentCheck.Induced04
+public import TopologyByExample.Generated.ContentCheck.Induced05
+public import TopologyByExample.Generated.ContentCheck.Induced07
 public import TopologyByExample.Generated.ContentCheck.Spaces00
 public import TopologyByExample.Generated.ContentCheck.Spaces01
 public import TopologyByExample.Generated.ContentCheck.Spaces02

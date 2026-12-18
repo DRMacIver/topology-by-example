@@ -25,8 +25,10 @@ from topology_by_example.content import (
     induced_clauses,
 )
 from topology_by_example.content_lean import (
+    _ValueProver,
     _implication,
     _induced,
+    _induced_using_cache,
     _expr,
     generated_linter_options,
     hand_written_modules,
@@ -295,12 +297,22 @@ def build_certificate(variables, coordinates, clauses, origins, *, node_limit=30
     )
 
 
+STUDY_THEORY_SHARD_THRESHOLD = 256
+STUDY_THEORY_SHARD_COUNT = 8
+
+
 def canonical_theory(content, properties=(), *, ambient=()):
-    """Extract the ordered theory without computing a study's SAT projection."""
+    """Extract the ordered theory without computing a study's SAT projection.
+
+    Induced clauses from characterisations that are already entailed by the
+    non-characterisation implications and earlier induced clauses are pruned
+    via SAT so the Boolean closure is identical while avoiding thousands of
+    redundant rules in the shared study theory.
+    """
     theory = Theory(content)
     try:
         clauses, origins = [], []
-        for th in list(content.theorems.values()) + induced_implications(content, ()):
+        for th in content.theorems.values():
             if th.kind != "implication" or th.status != "lean" or th.axioms:
                 continue
             clauses.append(
@@ -313,6 +325,18 @@ def canonical_theory(content, properties=(), *, ambient=()):
                 if p in content.properties:
                     clauses.append([-theory._lit(p, v), theory._v("?" + cond.id)])
                     origins.append("condition:" + cond.id + ":" + p)
+        with Solver(bootstrap_with=clauses) as solver:
+            for th in induced_implications(content, ()):
+                if th.kind != "implication" or th.status != "lean" or th.axioms:
+                    continue
+                cl = (
+                    [theory._lit(p, v) for p, v in th.implication_clause()]
+                    + [-theory._v("?" + cid) for _, cid in th.conditions]
+                )
+                if solver.solve(assumptions=[-l for l in cl]):
+                    clauses.append(cl)
+                    origins.append(th.id)
+                    solver.add_clause(cl)
         ambient_list = list(ambient)
         for p in properties:
             theory._v(p)
@@ -355,13 +379,37 @@ def _satisfies_term(clause, proof):
     return f"{lit('cons', clause[0])} (Or.imp_right ({rest}) ({proof}))"
 
 
+def _clause_theorems(c, d):
+    """Map each non-condition, non-ambient clause index ``j`` in ``d`` to its ``Theorem``."""
+    base_map = {
+        th.id: th for th in c.theorems.values()
+        if th.kind == "implication" and th.status == "lean" and not th.axioms
+    }
+    ind_by_key = {(ic.characterisation, ic.property, ic.value): ic for ic in induced_clauses(c)}
+    var_names = d["variables"]
+    out = {}
+    for j, origin in enumerate(d["origins"]):
+        if origin.startswith(("condition:", "ambient:")):
+            continue
+        if origin in base_map:
+            out[j] = base_map[origin]
+        else:
+            ct = c.theorems[origin]
+            hyp_set = {p for p, _ in ct.hypotheses}
+            concl_lits = [
+                (var_names[abs(l) - 1], l > 0)
+                for l in d["clauses"][j]
+                if not var_names[abs(l) - 1].startswith("?") and var_names[abs(l) - 1] not in hyp_set
+            ]
+            assert len(concl_lits) == 1, (origin, concl_lits)
+            p, val = concl_lits[0]
+            out[j] = ind_by_key[(origin, p, val)].theorem
+    return out
+
+
 def render_topology(c, d, *, expose_interface=False, shared_theory=None, shared_prefix=False):
     """Connect canonical implication proofs to the encoded Boolean clauses."""
-    ts = [
-        t
-        for t in list(c.theorems.values()) + induced_implications(c, ())
-        if t.kind == "implication" and t.status == "lean" and not t.axioms
-    ]
+    ts = _clause_theorems(c, d)
     ics = {(x.characterisation, x.property, x.value): x for x in induced_clauses(c)}
 
     def prop(v):
@@ -389,6 +437,8 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, shared_
     amb_args = "".join(f" h_amb_{k}" for k in range(len(ambient)))
     amb_index = {ap: k for k, ap in enumerate(ambient)}
     fin = lambda i: f"⟨{i}, of_decide_eq_true rfl⟩"
+    ind_prover = _ValueProver(c, top_level=True)
+    rule_chunks: list[str] = []
     for j, origin in enumerate(d["origins"]):
         if shared_theory and not origin.startswith("ambient:"):
             continue
@@ -402,7 +452,7 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, shared_
                 )
                 + "]"
             )
-            s += f"private theorem satisfies{j} (X : Type u) [TopologicalSpace X] (h_amb : {_expr(c, ap, 'X')}) : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], 'h_amb')}\n"
+            rule_chunks.append(f"private theorem satisfies{j} (X : Type u) [TopologicalSpace X] (h_amb : {_expr(c, ap, 'X')}) : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], 'h_amb')}\n")
             continue
         if origin.startswith("condition:"):
             _, cid, p = origin.split(":")
@@ -424,12 +474,12 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, shared_
             lines = (
                 _implication(c, t)
                 if t.induced_by is None
-                else _induced(c, ics[(t.induced_by, *t.conclusion)])
+                else _induced_using_cache(c, ics[(t.induced_by, *t.conclusion)], ind_prover)
             )
             lines[0] = lines[0].replace("example ", f"theorem rule{j} ", 1)
         if shared_prefix:
             lines[0] = "private " + lines[0]
-        s += ("-- Retain the uniform rule signature, including topology instances for cardinality rules.\n"
+        rule_chunks.append("-- Retain the uniform rule signature, including topology instances for cardinality rules.\n"
               "@[nolint unusedArguments]\n" + "\n".join(lines) + "\n")
         raw_props = [prop(d["variables"][abs(l) - 1]) for l in d["clauses"][j]]
         terms = [
@@ -444,7 +494,7 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, shared_
                 range(len(t.hypotheses) + (t.conclusion is not None), len(terms))
             )
             ci = len(t.hypotheses) if t.conclusion is not None else None
-        proof = f"@rule{j} X ‹TopologicalSpace X›"
+        proof = f"@rule{j} X t"
         for ix in args:
             proof += f" h{ix}"
 
@@ -473,7 +523,7 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, shared_
             clause_body = proof
         else:
             clause_body = _clause_term(0)
-        s += f"private theorem clause{j} (X : Type u) [TopologicalSpace X] : {' ∨ '.join(terms) or 'False'} :=\n  {clause_body}\n"
+        rule_chunks.append(f"private theorem clause{j} (X : Type u) [t : TopologicalSpace X] : {' ∨ '.join(terms) or 'False'} :=\n  {clause_body}\n")
         cl = (
             "["
             + ", ".join(
@@ -481,7 +531,10 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, shared_
             )
             + "]"
         )
-        s += f"private theorem satisfies{j} (X : Type u) [TopologicalSpace X] : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], f'clause{j} X')}\n"
+        rule_chunks.append(f"private theorem satisfies{j} (X : Type u) [TopologicalSpace X] : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], f'clause{j} X')}\n")
+    if ind_prover.lines:
+        s += "\n".join(ind_prover.lines) + "\n"
+    s += "".join(rule_chunks)
 
     if shared_prefix:
         if not d["clauses"]:
@@ -655,14 +708,347 @@ def render_complete(content, data, *, topology=False, imports=None):
     return parts.render(selected)
 
 
+def _render_clause_rules(c, d, indices, ts, ics, prop, fin, *, shared_prefix=False):
+    """Emit ``rule{j}``, ``clause{j}``, and ``satisfies{j}`` for clause indices ``indices``."""
+    ind_prover = _ValueProver(c, top_level=True)
+    rule_chunks: list[str] = []
+    used_spaces: set[str] = set()
+    for j in indices:
+        origin = d["origins"][j]
+        if origin.startswith("condition:"):
+            _, cid, p = origin.split(":")
+            cond = c.conditions[cid]
+            v = d["clauses"][j][0] < 0
+            if (p, v) not in cond.implied_by:
+                raise ValueError(
+                    f"condition origin does not match its literal: {origin}"
+                )
+            hyp = _expr(c, p, "X")
+            hyp = f"({hyp})" if v else f"¬({hyp})"
+            lines = [
+                f"theorem rule{j} (X : Type u) [TopologicalSpace X] : ({hyp}) → ({cond.lean}) :=",
+                f"  {cond.implied_by_proof}",
+            ]
+        else:
+            t = ts[j]
+            assert t.id == origin
+            if t.induced_by is None:
+                lines = _implication(c, t)
+            else:
+                ic = ics[(t.induced_by, *t.conclusion)]
+                lines = _induced_using_cache(c, ic, ind_prover)
+                used_spaces.update(c.theorems[ic.characterisation].spaces)
+            lines[0] = lines[0].replace("example ", f"theorem rule{j} ", 1)
+        if shared_prefix:
+            lines[0] = "private " + lines[0]
+        rule_chunks.append(
+            "-- Retain the uniform rule signature, including topology instances for cardinality rules.\n"
+            "@[nolint unusedArguments]\n" + "\n".join(lines) + "\n"
+        )
+        raw_props = [prop(d["variables"][abs(l) - 1]) for l in d["clauses"][j]]
+        terms = [
+            f"({p})" if l > 0 else f"¬({p})"
+            for l, p in zip(d["clauses"][j], raw_props)
+        ]
+        if origin.startswith("condition:"):
+            args = [0]
+            ci = 1
+        else:
+            args = list(range(len(t.hypotheses))) + list(
+                range(len(t.hypotheses) + (t.conclusion is not None), len(terms))
+            )
+            ci = len(t.hypotheses) if t.conclusion is not None else None
+        proof = f"@rule{j} X t"
+        for ix in args:
+            proof += f" h{ix}"
+
+        if ci is None:
+            contradiction = proof
+        elif d["clauses"][j][ci] > 0:
+            contradiction = f"h{ci} ({proof})"
+        else:
+            contradiction = f"({proof}) h{ci}"
+
+        def _clause_term(ix):
+            l = d["clauses"][j][ix]
+            p = raw_props[ix]
+            if ix == len(terms) - 1:
+                if ci == ix:
+                    return proof
+                if l > 0:
+                    return f"(Classical.em ({p})).elim id (fun h{ix} ↦ False.elim ({contradiction}))"
+                return f"(Classical.em ({p})).elim (fun h{ix} ↦ False.elim ({contradiction})) id"
+            rest = _clause_term(ix + 1)
+            if l > 0:
+                return f"(Classical.em ({p})).elim Or.inl (fun h{ix} ↦ Or.inr ({rest}))"
+            return f"(Classical.em ({p})).elim (fun h{ix} ↦ Or.inr ({rest})) Or.inl"
+
+        clause_body = proof if not terms else _clause_term(0)
+        rule_chunks.append(
+            f"private theorem clause{j} (X : Type u) [t : TopologicalSpace X] : "
+            f"{' ∨ '.join(terms) or 'False'} :=\n  {clause_body}\n"
+        )
+        cl = (
+            "["
+            + ", ".join(
+                f"({fin(abs(l) - 1)}, {str(l > 0).lower()})" for l in d["clauses"][j]
+            )
+            + "]"
+        )
+        rule_chunks.append(
+            f"private theorem satisfies{j} (X : Type u) [TopologicalSpace X] : "
+            f"Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], f'clause{j} X')}\n"
+        )
+    prefix = ("\n".join(ind_prover.lines) + "\n") if ind_prover.lines else ""
+    return prefix + "".join(rule_chunks), used_spaces
+
+
+def _collect_space_modules(content, sids):
+    mods: set[str] = set()
+
+    def _add(sid: str) -> None:
+        sp = content.spaces[sid]
+        if sp.lean and sp.lean.get("module"):
+            mods.add(sp.lean["module"])
+        if sp.family and sp.family in content.families and content.families[sp.family].lean:
+            fm = content.families[sp.family].lean.get("module")
+            if fm:
+                mods.add(fm)
+        for arg in sp.args:
+            _add(arg)
+
+    for sid in sids:
+        _add(sid)
+    return mods
+
+
+def render_shared_theory_files(content, module):
+    """Emit the common topology-to-Boolean facts as a thin root plus parallel shards.
+
+    Small synthetic theories (below ``STUDY_THEORY_SHARD_THRESHOLD``) stay in a single file
+    (returning ``shards = {}``). Larger theories split into ``{module}.Core`` (definitions and
+    clause table), ``{module}.Shard00`` .. ``{module}.ShardNN`` (parallel clause proofs), and
+    ``{module}`` (thin root dispatching ``topology_satisfies`` across shards).
+    """
+    data = canonical_theory(content)
+    num_clauses = len(data["clauses"])
+    if num_clauses < STUDY_THEORY_SHARD_THRESHOLD:
+        return render_shared_theory(content, module), {}
+
+    def prop(v):
+        return content.conditions[v[1:]].lean if v.startswith("?") else _expr(content, v, "X")
+
+    ind_by_key = {(ic.characterisation, ic.property, ic.value): ic for ic in induced_clauses(content)}
+    var_names = data["variables"]
+    ts = _clause_theorems(content, data)
+
+    fin = lambda i: f"⟨{i}, of_decide_eq_true rfl⟩"
+    core_mod = f"{module}.Core"
+    core_prop = (
+        "universe u\nopen Set Filter Topology Cardinal\n"
+        "/-- The topological proposition represented by each coordinate of the full Boolean theory. -/\n"
+        f"def proposition (X : Type u) [TopologicalSpace X] (i : Fin {len(var_names)}) : Prop := "
+        + _balanced([f"({prop(v)})" for v in var_names], "i.val")
+        + "\n"
+        "/-- The truth values of the full Boolean theory on a topological space. -/\n"
+        f"noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row {len(var_names)} := "
+        "fun i ↦ @decide (proposition X i) (Classical.propDecidable _)\n"
+    )
+    core_table = _clause_table(data["clauses"], len(var_names), expose=True)
+    core_body = (
+        "\n/-!\n# Core definitions and clause table for the shared study theory\n\n"
+        "Generated from the canonical implications and conditions by `tools/gen_study_bundles.py`.\n\n"
+        "The generator was written by Codex (OpenAI's AI model), Claude (Anthropic's AI model),\n"
+        "and Gemini (Google's AI model) working under the direction of David R. MacIver,\n"
+        "who reviews it and is responsible for it.\n-/\n"
+        + GENERATED_STYLE + _GENERATED_LINTERS
+        + "open TopologyByExample.Slices TopologyByExample.Slices.Sparse\n"
+        + "set_option maxRecDepth 20000\npublic section\nnamespace " + core_mod + "\n"
+        + "@[expose] public section\n" + core_prop + "end\n" + core_table
+        + "end " + core_mod + "\n"
+    )
+    core_modules = [*_TOPOLOGY_IMPORTS, _FRAMEWORK,
+                    *needed_hand_written_modules(core_prop, include_core_instances=False)]
+    shards: dict[str, str] = {
+        core_mod: SourceParts(
+            _PREAMBLE + "module\n",
+            tuple(ImportSpec("public import", m) for m in dict.fromkeys(core_modules)),
+            scoped_heartbeats(core_body, skip_private_terms=True),
+        ).render()
+    }
+
+    # Partition [0, num_clauses) into STUDY_THEORY_SHARD_COUNT contiguous shards
+    shard_ranges = []
+    step = (num_clauses + STUDY_THEORY_SHARD_COUNT - 1) // STUDY_THEORY_SHARD_COUNT
+    for s_idx in range(STUDY_THEORY_SHARD_COUNT):
+        lo = s_idx * step
+        hi = min(lo + step, num_clauses)
+        if lo < hi:
+            shard_ranges.append((s_idx, lo, hi))
+
+    def _satisfies_tree_shard(lo, hi, lower, upper, depth):
+        if hi - lo == 1:
+            pinned = (
+                f"Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ {upper or 'i.isLt'}) "
+                f"{lower or '(Nat.zero_le _)'})"
+            )
+            return (
+                f"Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) "
+                f"({pinned} : i = ⟨{lo}, of_decide_eq_true rfl⟩).symm (satisfies{lo} X)"
+            )
+        mid = lo + (hi - lo) // 2
+        h = f"h{depth}"
+        return (
+            f"if {h} : i.val < {mid} then {_satisfies_tree_shard(lo, mid, lower, h, depth + 1)} "
+            f"else {_satisfies_tree_shard(mid, hi, f'(Nat.not_lt.mp {h})', upper, depth + 1)}"
+        )
+
+    shard_mods: list[tuple[str, int, int]] = []
+    chunk_size = 128
+    for s_idx, slo, shi in shard_ranges:
+        smod = f"{module}.Shard{s_idx:02d}"
+        shard_mods.append((smod, slo, shi))
+        rules_text, used_spaces = _render_clause_rules(
+            content, data, range(slo, shi), ts, ind_by_key, prop, fin, shared_prefix=True
+        )
+        # Build chunked dispatch inside [slo, shi)
+        chunks = [(clo, min(clo + chunk_size, shi)) for clo in range(slo, shi, chunk_size)]
+        dispatch_text = ""
+        if len(chunks) == 1:
+            dispatch_text += (
+                f"/-- Clause satisfaction for canonical clauses in `[{slo}, {shi})`. -/\n"
+                f"theorem satisfies_shard (X : Type u) [TopologicalSpace X] "
+                f"(i : Fin {num_clauses}) (hlo : {slo} ≤ i.val) (hhi : i.val < {shi}) : "
+                f"Satisfies (clauses i) (topologyRow X) :=\n  "
+                + _satisfies_tree_shard(slo, shi, "hlo", "hhi", 0)
+                + "\n"
+            )
+        else:
+            for c_idx, (clo, chi) in enumerate(chunks):
+                dispatch_text += (
+                    f"private theorem chunk{c_idx} (X : Type u) [TopologicalSpace X] "
+                    f"(i : Fin {num_clauses}) (hlo : {clo} ≤ i.val) (hhi : i.val < {chi}) : "
+                    f"Satisfies (clauses i) (topologyRow X) :=\n  "
+                    + _satisfies_tree_shard(clo, chi, "hlo", "hhi", 0)
+                    + "\n"
+                )
+
+            def _disp(lo, hi, lower, upper, depth):
+                if hi - lo == 1:
+                    return f"chunk{lo} X i {lower} {upper}"
+                mid = lo + (hi - lo) // 2
+                split = chunks[mid][0]
+                h = f"h{depth}"
+                return (
+                    f"if {h} : i.val < {split} then {_disp(lo, mid, lower, h, depth + 1)} "
+                    f"else {_disp(mid, hi, f'(Nat.not_lt.mp {h})', upper, depth + 1)}"
+                )
+
+            dispatch_text += (
+                f"/-- Clause satisfaction for canonical clauses in `[{slo}, {shi})`. -/\n"
+                f"theorem satisfies_shard (X : Type u) [TopologicalSpace X] "
+                f"(i : Fin {num_clauses}) (hlo : {slo} ≤ i.val) (hhi : i.val < {shi}) : "
+                f"Satisfies (clauses i) (topologyRow X) :=\n  "
+                + _disp(0, len(chunks), "hlo", "hhi", 0)
+                + "\n"
+            )
+
+        sbody = (
+            f"\n/-!\n# Shared study theory proof shard {s_idx:02d} (clauses {slo}..{shi - 1})\n\n"
+            "Generated by `tools/gen_study_bundles.py`.\n\n"
+            "The generator was written by Codex (OpenAI's AI model), Claude (Anthropic's AI model),\n"
+            "and Gemini (Google's AI model) working under the direction of David R. MacIver,\n"
+            "who reviews it and is responsible for it.\n-/\n"
+            + GENERATED_STYLE + _GENERATED_LINTERS
+            + f"open TopologyByExample.Slices TopologyByExample.Slices.Sparse {core_mod}\n"
+            + "set_option maxRecDepth 20000\npublic section\nnamespace " + smod + "\n"
+            + "universe u\nopen Set Filter Topology Cardinal\n"
+            + rules_text + dispatch_text
+            + "end " + smod + "\n"
+        )
+        char_mods = _collect_space_modules(content, used_spaces)
+        s_priv_mods = needed_hand_written_modules(
+            rules_text, extra_modules=char_mods, include_core_instances=bool(used_spaces)
+        )
+        s_imports = [
+            ImportSpec("public import", m)
+            for m in dict.fromkeys([*_TOPOLOGY_IMPORTS, _FRAMEWORK, core_mod])
+        ]
+        pub_set = {*_TOPOLOGY_IMPORTS, _FRAMEWORK, core_mod}
+        for m in dict.fromkeys(s_priv_mods):
+            if m not in pub_set:
+                s_imports.append(ImportSpec("import", m))
+        shards[smod] = SourceParts(
+            _PREAMBLE + "module\n",
+            tuple(s_imports),
+            scoped_heartbeats(sbody, skip_private_terms=True),
+        ).render()
+
+    def _root_dispatch(lo, hi, lower, upper, depth):
+        if hi - lo == 1:
+            smod, _, _ = shard_mods[lo]
+            return f"{smod}.satisfies_shard X i {lower or '(Nat.zero_le _)'} {upper or 'i.isLt'}"
+        mid = lo + (hi - lo) // 2
+        split = shard_mods[mid][1]
+        h = f"h{depth}"
+        return (
+            f"if {h} : i.val < {split} then {_root_dispatch(lo, mid, lower, h, depth + 1)} "
+            f"else {_root_dispatch(mid, hi, f'(Nat.not_lt.mp {h})', upper, depth + 1)}"
+        )
+
+    root_body = (
+        "\n/-!\n# Shared Boolean theory for generated studies\n\n"
+        "Generated from the canonical implications and conditions by `tools/gen_study_bundles.py`.\n"
+        "Re-exports `proposition`, `topologyRow`, and `clauses` from `.Core` and dispatches\n"
+        "`topology_satisfies` across the parallel proof shards `.Shard00`..`.ShardNN`.\n\n"
+        "The generator was written by Codex (OpenAI's AI model), Claude (Anthropic's AI model),\n"
+        "and Gemini (Google's AI model) working under the direction of David R. MacIver,\n"
+        "who reviews it and is responsible for it.\n-/\n"
+        + GENERATED_STYLE + _GENERATED_LINTERS
+        + "open TopologyByExample.Slices TopologyByExample.Slices.Sparse\n"
+        + "public section\nnamespace " + module + "\n"
+        + "universe u\n"
+        + "@[expose] public section\n"
+        + "/-- The topological proposition represented by each coordinate of the full Boolean theory. -/\n"
+        + f"def proposition (X : Type u) [TopologicalSpace X] (i : Fin {len(var_names)}) : Prop :=\n"
+        + f"  {core_mod}.proposition X i\n"
+        + "/-- The truth values of the full Boolean theory on a topological space. -/\n"
+        + f"noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row {len(var_names)} :=\n"
+        + f"  {core_mod}.topologyRow X\n"
+        + "/-- The canonical clause table of the shared Boolean theory. -/\n"
+        + f"noncomputable def clauses (i : Fin {num_clauses}) : List (Literal {len(var_names)}) :=\n"
+        + f"  {core_mod}.clauses i\n"
+        + "end\n"
+        + "/-- Every topological space satisfies every clause of the shared canonical theory. -/\n"
+        + f"theorem topology_satisfies (X : Type u) [TopologicalSpace X] : ∀ i, Satisfies (clauses i) (topologyRow X) := fun i ↦\n  "
+        + _root_dispatch(0, len(shard_mods), None, None, 0)
+        + "\nend " + module + "\n"
+    )
+    root_imports = [
+        ImportSpec("public import", m)
+        for m in dict.fromkeys([*_TOPOLOGY_IMPORTS, _FRAMEWORK, core_mod])
+    ] + [ImportSpec("import", smod) for smod, _, _ in shard_mods]
+    root_text = SourceParts(
+        _PREAMBLE + "module\n",
+        tuple(root_imports),
+        root_body,
+    ).render()
+    return root_text, shards
+
+
 def render_shared_theory(content, module):
     """Emit the common topology-to-Boolean facts once, without a study certificate."""
     data = canonical_theory(content)
     body = render_topology(content, data, expose_interface=True, shared_prefix=True)
+    char_mods = _collect_space_modules(
+        content,
+        {sid for ic in induced_clauses(content) if ic.status == "lean"
+         for sid in content.theorems[ic.characterisation].spaces},
+    )
     # Proof terms cite their providers explicitly. Pulling in every global
     # instance here makes unrelated new instances invalidate every study.
     modules = [*_TOPOLOGY_IMPORTS, _FRAMEWORK,
-               *needed_hand_written_modules(body, include_core_instances=False)]
+               *needed_hand_written_modules(body, extra_modules=char_mods, include_core_instances=False)]
     # Only property definitions occur in the exported interface. Proof providers
     # remain private so every study need not load their full public environments.
     interface = "\n".join(line for line in body.splitlines() if line.startswith("def proposition "))

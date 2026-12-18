@@ -115,7 +115,6 @@ import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
 import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
 import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
@@ -279,9 +278,8 @@ private theorem factFWYBKV4EHX2C : TopologyByExample.HomeomorphismFixedPointProp
   propLogicX5PQ4Y4PYM6R _ _ _ _ Shared00.fact56263QZYBQ4A Shared00.factVI2MFZXAHSYN factFH3OWNN27C3T («conditional_rule.sum-nd-hfpp-right» (X := (ℝ)) (Y := (Unit)))
 private theorem factJDSRFTM55YHQ : TopologyByExample.StronglyLocallyHomogeneousSpace (ℝ ⊕ Unit) :=
   propLogic4VMYNYUZUSO5 _ _ _ Shared00.factIFUZKMYVQ2NW Shared00.factJ6SKHGAGWVHS («conditional_rule.sum-strongly-locally-homogeneous» (X := (ℝ)) (Y := (Unit)))
-private theorem factQAHQQ64WXGSH : TopologyByExample.CountableDenseHomogeneousSpace ℝ := TopologyByExample.PolishSpaces.realLine_countableDenseHomogeneous
 private theorem factRDTUKPMMWG2A : TopologyByExample.CountableDenseHomogeneousSpace (ℝ ⊕ Unit) :=
-  propLogicIRMZMUXRMMDI _ _ _ factQAHQQ64WXGSH Shared00.factMX2RCWVFLGQL (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := (ℝ)) (Y := (Unit)))
+  propLogicIRMZMUXRMMDI _ _ _ Shared00.factQAHQQ64WXGSH Shared00.factMX2RCWVFLGQL (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := (ℝ)) (Y := (Unit)))
 private theorem factXPHQUCLEEUC2 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (ℝ ⊕ Unit)) :=
   propLogicHSOW4744KAQM _ _ factKNP7X77PS4AT (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (ℝ ⊕ Unit)))
 private theorem fact7DBIP4Q6K5A2 : T1Space (ℝ ⊕ Unit) :=

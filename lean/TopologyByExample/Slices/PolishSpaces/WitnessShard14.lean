@@ -1267,7 +1267,7 @@ private theorem factTEEOJGG5QGBK : ¬(TopologyByExample.UltranormalSpace Topolog
 private theorem factOE2T2MQ36JPK : ¬(ZeroDimensionalSpace TopologyByExample.ErdosStar.Space) :=
   propLogic35ABAMOZBBM3 _ _ _ factVQEOIOEXJKJG factTEEOJGG5QGBK (fun h1 _ ↦ «conditional_rule.polish-zero-dimensional-implies-ultranormal» (X := (TopologyByExample.ErdosStar.Space)) (h1 := h1))
 private theorem factHPKFHHFNQTFJ : ¬(TopologyByExample.ScatteredSpace TopologyByExample.ErdosStar.Space) :=
-  propLogicYBXLQPAK6EFF _ _ _ factJBLQRYRZNZW2 factOE2T2MQ36JPK (fun _ _ ↦ «conditional_rule.scattered-metrizable-implies-zero-dimensional» (X := (TopologyByExample.ErdosStar.Space)))
+  propLogicYBXLQPAK6EFF _ _ _ factJBLQRYRZNZW2 factTEEOJGG5QGBK (fun _ _ ↦ «conditional_rule.scattered-metrizable-implies-ultranormal» (X := (TopologyByExample.ErdosStar.Space)))
 private theorem factLNF4SVF7IKJR : ¬(DiscreteTopology TopologyByExample.ErdosStar.Space) :=
   propLogicYBXLQPAK6EFF _ _ _ factKQNQL4FUIZ4E factKU5Q7UHN7EXC (fun _ _ ↦ «conditional_rule.discrete-connected-implies-subsingleton» (X := (TopologyByExample.ErdosStar.Space)))
 private theorem fact7QJ2UU44KKCO : TopologyByExample.PunctiformSpace TopologyByExample.ErdosStar.Space :=

@@ -1698,6 +1698,7 @@ public import TopologyByExample.Theorems.CrookedPlaneRefinement
 public import TopologyByExample.Theorems.CrookedWalkRealization
 public import TopologyByExample.Theorems.CrookedWalks
 public import TopologyByExample.Theorems.CuratedHundredResolutions
+public import TopologyByExample.Theorems.CutPointCharacterisations
 public import TopologyByExample.Theorems.DeLaVega
 public import TopologyByExample.Theorems.DeLaVega.ClosingOff
 public import TopologyByExample.Theorems.DeLaVega.GdeltaDensity
@@ -1797,6 +1798,7 @@ public import TopologyByExample.Theorems.EverywhereDoubledArcs
 public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExcludedPointTopologies
+public import TopologyByExample.Theorems.ExistingCharacterisations
 public import TopologyByExample.Theorems.ExtensionAndConeMengerTransfers
 public import TopologyByExample.Theorems.ExtensionBiconnected
 public import TopologyByExample.Theorems.ExtensionDispersion
@@ -2093,6 +2095,7 @@ public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OmegaOneFiniteAvoidance
 public import TopologyByExample.Theorems.OmegaOneShrinking
+public import TopologyByExample.Theorems.OneManifoldClassification
 public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompactificationKC
 public import TopologyByExample.Theorems.OnePointCompactificationRealTvsArcs
@@ -2420,6 +2423,7 @@ public import TopologyByExample.Theorems.TailCleanup2MainClosures
 public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TangentDiscArcs
+public import TopologyByExample.Theorems.TargetSpaceClosures
 public import TopologyByExample.Theorems.TelgarskyMenger
 public import TopologyByExample.Theorems.ThinFibreSurjection
 public import TopologyByExample.Theorems.ThomasMetacompact
@@ -2497,6 +2501,7 @@ public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WellOrderUpperSets
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.YokoyamaDeGrootDual
+public import TopologyByExample.Theorems.ZeroDimAndScatteredChar
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSetExtension
 public import TopologyByExample.Theorems.ZeroSets
