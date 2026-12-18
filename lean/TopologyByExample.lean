@@ -820,6 +820,8 @@ public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
 public import TopologyByExample.Theorems.BouquetExtension
 public import TopologyByExample.Theorems.CoarseningRecognition
 public import TopologyByExample.Theorems.CoarseningRecognitionFixed
+public import TopologyByExample.Theorems.CompactCircleGroups
+public import TopologyByExample.Theorems.CountableCircleProducts
 public import TopologyByExample.Theorems.CurveRankAbelian
 public import TopologyByExample.Theorems.CurveRankCriteria
 public import TopologyByExample.Theorems.CurveRankCyclic
