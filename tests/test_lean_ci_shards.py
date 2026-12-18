@@ -482,3 +482,60 @@ def test_plan_scans_full_root_imports_past_8kb():
     ):
         assert mod in all_owned, f"{mod} missed by import scanner"
         assert mod not in plan["merge"]["modules"], f"{mod} should be built by a wave worker"
+
+
+def test_silos_ready_and_stop_if_wave(tmp_path: Path, monkeypatch):
+    shards = _load_shards_module()
+    plan_path = tmp_path / "plan.json"
+    plan = {
+        "silos": [
+            {"shard_id": "silo-0-00", "worker": "00"},
+            {"shard_id": "silo-1-16", "worker": "16"},
+        ],
+        "waves": [["w0-00"], ["w1-01", "w1-02"]],
+        "shards": {},
+    }
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "org/repo")
+    monkeypatch.setenv("GITHUB_RUN_ID", "12345")
+    monkeypatch.setenv("GH_TOKEN", "tok")
+
+    # Both silos ready -> exit 0 immediately.
+    monkeypatch.setattr(
+        shards,
+        "_list_run_artifacts",
+        lambda *_a, **_kw: ({"lean-out-silo-0-00": 1, "lean-out-silo-1-16": 2}, 4999),
+    )
+    assert shards.main(["silos-ready", "--plan", str(plan_path)]) == 0
+
+    # Only one silo ready, max-wait 0 -> exit 1 immediately.
+    monkeypatch.setattr(
+        shards,
+        "_list_run_artifacts",
+        lambda *_a, **_kw: ({"lean-out-silo-0-00": 1}, 4999),
+    )
+    assert shards.main(["silos-ready", "--plan", str(plan_path)]) == 1
+
+    # Only one silo ready, but stop-if-wave 1 is already complete -> exit 1 without waiting.
+    monkeypatch.setattr(
+        shards,
+        "_list_run_artifacts",
+        lambda *_a, **_kw: (
+            {"lean-out-silo-0-00": 1, "lean-out-w1-01": 2, "lean-out-w1-02": 3},
+            4999,
+        ),
+    )
+    assert (
+        shards.main(
+            [
+                "silos-ready",
+                "--plan",
+                str(plan_path),
+                "--max-wait",
+                "10",
+                "--stop-if-wave",
+                "1",
+            ]
+        )
+        == 1
+    )

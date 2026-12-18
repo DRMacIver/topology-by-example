@@ -466,6 +466,27 @@ jobs:
           fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 2; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
+            if [ ! -f /tmp/catalogue-payload.json ] && [ ! -f /tmp/awards-payload.json ]; then
+              echo "Pre-computing catalogue and awards payloads during wave 2 wait..."
+              (.venv/bin/python -m topology_by_example.catalogue --dump-payload /tmp/catalogue-payload.json.tmp) > /tmp/prep-cat.log 2>&1 &
+              p_cat=$!
+              (.venv/bin/python tools/check_awards.py --dump-payload /tmp/awards-payload.json.tmp) > /tmp/prep-aw.log 2>&1 &
+              p_aw=$!
+              rc_cat=0; wait "$p_cat" || rc_cat=$?
+              rc_aw=0; wait "$p_aw" || rc_aw=$?
+              if [ "$rc_cat" -ne 0 ]; then
+                echo "::error::catalogue --dump-payload failed:"
+                cat /tmp/prep-cat.log
+                exit "$rc_cat"
+              fi
+              if [ "$rc_aw" -ne 0 ]; then
+                echo "::error::check_awards.py --dump-payload failed:"
+                cat /tmp/prep-aw.log
+                exit "$rc_aw"
+              fi
+              mv /tmp/catalogue-payload.json.tmp /tmp/catalogue-payload.json
+              mv /tmp/awards-payload.json.tmp /tmp/awards-payload.json
+            fi
           else
             echo "has_next=false" >> "$GITHUB_OUTPUT"
           fi
@@ -1102,6 +1123,27 @@ jobs:
           fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 2; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
+            if [ ! -f /tmp/catalogue-payload.json ] && [ ! -f /tmp/awards-payload.json ]; then
+              echo "Pre-computing catalogue and awards payloads during wave 2 wait..."
+              (.venv/bin/python -m topology_by_example.catalogue --dump-payload /tmp/catalogue-payload.json.tmp) > /tmp/prep-cat.log 2>&1 &
+              p_cat=$!
+              (.venv/bin/python tools/check_awards.py --dump-payload /tmp/awards-payload.json.tmp) > /tmp/prep-aw.log 2>&1 &
+              p_aw=$!
+              rc_cat=0; wait "$p_cat" || rc_cat=$?
+              rc_aw=0; wait "$p_aw" || rc_aw=$?
+              if [ "$rc_cat" -ne 0 ]; then
+                echo "::error::catalogue --dump-payload failed:"
+                cat /tmp/prep-cat.log
+                exit "$rc_cat"
+              fi
+              if [ "$rc_aw" -ne 0 ]; then
+                echo "::error::check_awards.py --dump-payload failed:"
+                cat /tmp/prep-aw.log
+                exit "$rc_aw"
+              fi
+              mv /tmp/catalogue-payload.json.tmp /tmp/catalogue-payload.json
+              mv /tmp/awards-payload.json.tmp /tmp/awards-payload.json
+            fi
           else
             echo "has_next=false" >> "$GITHUB_OUTPUT"
           fi
@@ -1283,9 +1325,38 @@ jobs:
               (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
               touch /tmp/rank-export-done
             fi
+            if [ ! -f /tmp/silo-unpacked ] \
+                && python3 tools/lean_ci_shards.py has-silo --plan /tmp/lean-shard-plan.json \
+                && python3 tools/lean_ci_shards.py silos-ready --plan /tmp/lean-shard-plan.json --max-wait 20 --stop-if-wave 6; then
+              echo "Barrier-free silos are ready during wave 6 wait; unpacking early."
+              echo "silos_ready=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "silos_ready=false" >> "$GITHUB_OUTPUT"
+            fi
           else
             echo "has_next=false" >> "$GITHUB_OUTPUT"
+            echo "silos_ready=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Download barrier-free silo (early-w5)
+        if: env.COLD == 'true' && steps.m_w5.outputs.silos_ready == 'true'
+        uses: ./.github/actions/download-wave-artifacts
+        with:
+          pattern: lean-out-silo-*
+          path: /tmp/wave-silo
+
+      - name: Unpack barrier-free silo (early-w5)
+        id: m_silo_early_w5
+        if: env.COLD == 'true' && steps.m_w5.outputs.silos_ready == 'true'
+        run: |
+          set -euo pipefail
+          python3 tools/lean_ci_shards.py unpack-wave \
+            --plan /tmp/lean-shard-plan.json \
+            --silo \
+            --dir /tmp/wave-silo \
+            --build-dir lean/.lake/build
+          touch /tmp/silo-unpacked
+          echo "done=true" >> "$GITHUB_OUTPUT"
 
       - name: Wait for wave 6
         if: env.COLD == 'true' && steps.m_w5.outputs.has_next == 'true'
@@ -1328,16 +1399,16 @@ jobs:
             echo "has_next=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # Dual barrier-free silos finish around Wave 6; overlap their download & unpack
-      # with Merge's idle wait for Wave 7 (when Wave 7 exists) without blocking Wave 6.
+      # Dual barrier-free silos finish around Wave 5-6; if not already unpacked during Wave 6 wait,
+      # overlap their download & unpack with Merge's idle wait for Wave 7 (when Wave 7 exists).
       - name: Wait for barrier-free silo (early)
-        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w6.outputs.has_next == 'true'
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w6.outputs.has_next == 'true' && steps.m_silo_early_w5.outputs.done != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --silo
 
       - name: Download barrier-free silo (early)
-        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w6.outputs.has_next == 'true'
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w6.outputs.has_next == 'true' && steps.m_silo_early_w5.outputs.done != 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-silo-*
@@ -1345,7 +1416,7 @@ jobs:
 
       - name: Unpack barrier-free silo (early)
         id: m_silo_early
-        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w6.outputs.has_next == 'true'
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_w6.outputs.has_next == 'true' && steps.m_silo_early_w5.outputs.done != 'true'
         run: |
           set -euo pipefail
           python3 tools/lean_ci_shards.py unpack-wave \
@@ -1425,13 +1496,13 @@ jobs:
 
 
       - name: Wait for barrier-free silo
-        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_silo_early.outputs.done != 'true'
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_silo_early_w5.outputs.done != 'true' && steps.m_silo_early.outputs.done != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/lean_ci_shards.py wait-wave --plan /tmp/lean-shard-plan.json --silo
 
       - name: Download barrier-free silo
-        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_silo_early.outputs.done != 'true'
+        if: env.COLD == 'true' && steps.m_w0.outputs.has_silo == 'true' && steps.m_silo_early_w5.outputs.done != 'true' && steps.m_silo_early.outputs.done != 'true'
         uses: ./.github/actions/download-wave-artifacts
         with:
           pattern: lean-out-silo-*
@@ -1519,18 +1590,25 @@ jobs:
           (
             set -euo pipefail
             echo "=== Running catalogue ==="
-            if [ -f /tmp/study-inputs.json ]; then
-              .venv/bin/python -m topology_by_example.catalogue --study-inputs-json /tmp/study-inputs.json
-            else
-              .venv/bin/python -m topology_by_example.catalogue
+            cat_args=()
+            if [ -f /tmp/catalogue-payload.json ]; then
+              cat_args+=(--use-payload /tmp/catalogue-payload.json)
             fi
+            if [ -f /tmp/study-inputs.json ]; then
+              cat_args+=(--study-inputs-json /tmp/study-inputs.json)
+            fi
+            TBX_CHECK_WORKERS=2 .venv/bin/python -m topology_by_example.catalogue ${cat_args[@]+"${cat_args[@]}"}
           ) > /tmp/check-worker-a.log 2>&1 &
           pid_a=$!
 
           (
             set -euo pipefail
             echo "=== Running awards ==="
-            .venv/bin/python tools/check_awards.py
+            aw_args=()
+            if [ -f /tmp/awards-payload.json ]; then
+              aw_args+=(--use-payload /tmp/awards-payload.json)
+            fi
+            TBX_CHECK_WORKERS=2 .venv/bin/python tools/check_awards.py ${aw_args[@]+"${aw_args[@]}"}
             if [ "$COLD" = "true" ]; then
               echo "=== Running merge-post lint (merge roots) ==="
               python3 tools/lean_ci_shards.py lint-targets --plan /tmp/lean-shard-plan.json --shard merge-post > /tmp/merge-lint.txt

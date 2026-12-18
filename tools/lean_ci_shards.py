@@ -68,8 +68,8 @@ MERGE_SEED_EXACT = frozenset({
 DEFAULT_TIMINGS_PATH = Path(__file__).resolve().with_name("lean_ci_timings.json")
 EFF_CORES_PER_RUNNER = 2.95
 WAVE0_BUDGET_S = 20.0
-WAVE0_MAX_DUP_S = 16.0
-SYNC_OVERHEAD_S = 24.0
+WAVE0_MAX_DUP_S = 0.0
+SYNC_OVERHEAD_S = 18.0
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
 SILO_PREFIXES = ("HilbertSmith.", "HSFormal.", "TauCeti.", "OAI.")
@@ -816,9 +816,9 @@ def _plan_remaining_waves(
 
     # Fast 4-combo auto-tune grid (~2.5s total on 2,950 modules).
     best: tuple | None = None
-    for b_base in (58.0, 62.0, 65.0, 69.0):
+    for b_base in (58.0, 62.0, 66.0, 70.0):
         budget = round(b_base * avg_s, 1)
-        for md1, md in ((25.0, 38.0),):
+        for md1, md in ((24.0, 36.0),):
             rem = set(rem0)
             done = set(done0)
             waves_out: list[tuple[list[set[str]], set[str]]] = []
@@ -828,11 +828,11 @@ def _plan_remaining_waves(
             for wi in range(start_wave, max_waves):
                 if not rem:
                     break
-                # Fold tiny remaining tail directly into Merge whenever doing so adds less
-                # wall time than paying an entire extra wave sync barrier (~18s).
-                if len(rem) <= 18:
+                # Only fold a tiny residual tail (<= 6 modules, <= 8s on Merge) so Merge
+                # `lake build --wfail` stays fast (~12-16s) instead of rebuilding heavy modules.
+                if len(rem) <= 6:
                     _, _, mw_cand = _sim_4cpu(rem | base_merge_set, deps, cpu)
-                    if mw_cand <= max(24.0, base_mw + SYNC_OVERHEAD_S - 2.0):
+                    if mw_cand <= max(8.0, base_mw + 3.0):
                         extra_merge = set(rem)
                         rem = set()
                         break
@@ -2232,6 +2232,11 @@ def main(argv: list[str] | None = None) -> int:
     p_sshard.add_argument("--plan", type=Path, required=True)
     p_sshard.add_argument("--worker", default=None)
 
+    p_sready = sub.add_parser("silos-ready", help="Exit 0 iff all silo artifacts are already uploaded")
+    p_sready.add_argument("--plan", type=Path, required=True)
+    p_sready.add_argument("--max-wait", type=float, default=0.0)
+    p_sready.add_argument("--stop-if-wave", type=int, default=None)
+
     p_wait = sub.add_parser(
         "wait-wave", help="Wait via ETag-cached polling until wave or silo artifacts are ready"
     )
@@ -2369,6 +2374,36 @@ def main(argv: list[str] | None = None) -> int:
             print(silos[0]["shard_id"])
             return 0
         return 1
+
+    if args.cmd == "silos-ready":
+        plan = json.loads(args.plan.read_text(encoding="utf-8"))
+        expected = _expected_artifacts(plan, silo=True)
+        if not expected:
+            return 1
+        stop_wave = (
+            _expected_artifacts(plan, wave_idx=args.stop_if_wave)
+            if args.stop_if_wave is not None
+            else {}
+        )
+        repo = os.environ["GITHUB_REPOSITORY"]
+        run_id = os.environ["GITHUB_RUN_ID"]
+        token = os.environ["GH_TOKEN"]
+        etag_cache: dict[str, tuple[str, dict]] = {}
+        deadline = time.monotonic() + max(0.0, float(args.max_wait))
+        polls = 0
+        while True:
+            polls += 1
+            arts, _ = _list_run_artifacts(repo, run_id, token, etag_cache=etag_cache)
+            if all(name in arts for name in expected):
+                if polls > 1:
+                    time.sleep(0.5)
+                return 0
+            if stop_wave and all(name in arts for name in stop_wave):
+                return 1
+            rem = deadline - time.monotonic()
+            if rem <= 0.0:
+                return 1
+            time.sleep(min(1.5, rem))
 
     if args.cmd == "wait-wave":
         if not args.silo and args.wave is None:
