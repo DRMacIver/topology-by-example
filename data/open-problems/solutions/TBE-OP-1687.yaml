@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1687
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.BranchMetrization.not_op1687"
+forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+points: 30
+notes: >-
+  Under the binary Souslin tree hypothesis, use the branch space from
+  TBE-OP-2130 (Gruenhage, Handbook of Set-Theoretic Topology, §7, p. 473).
+  Its cone base is point-countable. Regularity and hereditary Lindelöfness
+  give perfect normality, paracompactness and collectionwise normality.
+  The space is nonseparable and Lindelöf, so cannot be metrizable.
+  This establishes only consistency of a counterexample.
