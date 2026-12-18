@@ -88,7 +88,7 @@ theorem two_gap {a b : ℝ} (he : p a = p b) (h : |a - b| < 2) : a = b := by
     rw [abs_lt] at this
     omega
   rw [z] at hn
-  simpa [eq_comm, sub_eq_zero] using hn
+  simpa only [Int.cast_zero, zero_mul, eq_comm, sub_eq_zero] using hn
 
 variable (v : Scalar)
 
@@ -304,7 +304,7 @@ theorem diam_unfolded {n i : ℕ} {C : Set core} (hc : IsConnected C)
 theorem expand_iterate {I : Set ℝ} (hi : IsCompact I) (hc : IsConnected I) (n : ℕ) :
     (3 / 2) ^ n * Metric.diam I ≤ Metric.diam (v.u^[n] '' I) := by
   induction n with
-  | zero => simp
+  | zero => simp only [pow_zero, one_mul, iterate_zero, id_eq, image_id_eq, Std.le_refl]
   | succ n ih =>
     rw [pow_succ', mul_assoc, iterate_succ', image_comp]
     exact (mul_le_mul_of_nonneg_left ih (by norm_num : (0 : ℝ) ≤ 3 / 2)).trans
@@ -516,8 +516,10 @@ private theorem edge {s : Finset ι} (hs : s.card = 2) :
   classical
   obtain ⟨i, j, hij, rfl⟩ := Finset.card_eq_two.mp hs
   let v (k l : ι) : I := if k = l then 1 else 0
-  have hi : i ∈ ({i, j} : Finset ι) := by simp
-  have hj : j ∈ ({i, j} : Finset ι) := by simp
+  have hi : i ∈ ({i, j} : Finset ι) := by simp only [Finset.mem_insert, Finset.mem_singleton,
+      true_or]
+  have hj : j ∈ ({i, j} : Finset ι) := by simp only [Finset.mem_insert, Finset.mem_singleton,
+      or_true]
   have ho (k) (hk : k ∈ ({i, j} : Finset ι)) (l) (hl : l ∉ ({i, j} : Finset ι)) :
       v k l = 0 := ite_eq_right (fun h : k = l ↦ hl (h ▸ hk))
   refine ⟨i, v j, v i, ⟨⟨ho _ hj, j, hj, ite_eq_left rfl⟩, i, hi, ite_eq_right hij.symm⟩,
@@ -752,7 +754,8 @@ private theorem encode [TopologicalSpace X] [T2Space X] [CompactSpace X] [Nonemp
     ⟨min 1 ((1 - (t : ℝ)) / ε),
       le_min zero_le_one (div_nonneg (sub_nonneg.mpr t.property.2) hε.le), min_le_left _ _⟩
   have hc : Continuous scale := by unfold scale; fun_prop
-  have h1 : scale 1 = 0 := by ext; simp [scale]
+  have h1 : scale 1 = 0 := by ext; simp only [Icc.coe_one, sub_self, zero_div, zero_le_one,
+      inf_of_le_right, Icc.coe_zero, scale]
   let g : X × I → Option ℕ → I := fun z j ↦ j.elim z.2 (fun n ↦ scale z.2 * i z.1 n)
   have hg : Continuous g := by
     refine continuous_pi fun j ↦ ?_
@@ -952,7 +955,8 @@ private theorem propertyC_of_single_point (x : X) (h : ∀ y : X, y = x) : IsCSp
       have he : v = O := mem_singleton_iff.mp hv
       subst v
       exact ⟨(hU 0).1 O hOU, O, hOU, Subset.rfl⟩
-    · simp [V, hn]
+    · simp only [hn, ↓reduceIte, mem_empty_iff_false, IsEmpty.forall_iff, implies_true,
+        pairwiseDisjoint_empty, and_self, V]
   · have hyO : y ∈ O := h y ▸ hxO
     exact mem_iUnion.mpr ⟨0, mem_sUnion.mpr ⟨O, by simp [V], hyO⟩⟩
 

@@ -922,7 +922,7 @@ theorem ownedge_case2 (hDMP : HasDMP T) {γ : ℝ → T} (hγ : IsEdgeParam γ)
   by_cases hb : IsBranchPoint (γ 1)
   · refine ownedge_case1 hT hDMP hγ.symm (by simpa using hb) (ξ := 1 - ξ) (α := 1 - β)
       (β := 1 - α) (by linarith) (by linarith) (by linarith) (by linarith) hr ?_
-    rw [image_symm_Icc]; simpa using hI
+    rw [image_symm_Icc]; simpa only [sub_sub_cancel, image_subset_iff] using hI
   · have he : IsTip (γ 1) := (hγ.end1).resolve_right hb
     obtain ⟨-, ⟨-, hmatch⟩, ⟨hZ, -⟩⟩ := lemma_7_3 hT hDMP (hγ.isEdge hT) hγ.arc.1 hγ.arc.2 rfl he
       h0 h1 h2 h3 hr hI
@@ -970,7 +970,7 @@ theorem lemma_7_4 (hDMP : HasDMP T) (hbr : ∃ v : T, IsBranchPoint v) {I : Set 
     rw [← hγ.inter_vertices]; exact ⟨hseg ▸ left_mem_seg a b, Or.inr ha⟩
   have hsph' : (fun t => γ (1 - t)) '' Icc (1 - β) (1 - α) ⊆
       sphere ((fun t => γ (1 - t)) (1 - ξ)) r := by
-    rw [image_symm_Icc]; simpa using hsph
+    rw [image_symm_Icc]; simpa only [sub_sub_cancel, image_subset_iff] using hsph
   rcases ha' with h | h
   · rw [h] at ha
     by_cases hlt : ξ < α
@@ -980,7 +980,7 @@ theorem lemma_7_4 (hDMP : HasDMP T) (hbr : ∃ v : T, IsBranchPoint v) {I : Set 
       exact ownedge_case2 hT hDMP hγ ha hα0 hαβ this hξ.2 hI.2.1 hsph
   · rw [mem_singleton_iff] at h
     rw [h] at ha
-    have ha'' : IsBranchPoint ((fun t => γ (1 - t)) 0) := by simpa using ha
+    have ha'' : IsBranchPoint ((fun t => γ (1 - t)) 0) := by simpa only [sub_zero] using ha
     by_cases hlt : β < ξ
     · exact ownedge_case1 hT hDMP hγ.symm ha'' (by linarith [hξ.2]) (by linarith) (by linarith)
         (by linarith) hI.2.1 hsph'
@@ -1587,7 +1587,7 @@ theorem edge_param_from {ℓ : Set T} (hℓ : IsEdge ℓ) {v : T} (hv : v ∈ �
   · exact ⟨γ, hγ, rfl, rfl⟩
   · rw [mem_singleton_iff] at hv'; subst hv'
     refine ⟨_, hγ.symm, ?_, by simp⟩
-    rw [image_symm_Icc]; simp
+    rw [image_symm_Icc]; simp only [sub_self, sub_zero]
 
 /-- Along an edge, the distance from a tip is strictly monotone. -/
 theorem tip_strictMono (hDMP : HasDMP T) (hbr : ∃ v : T, IsBranchPoint v) {e : T}
@@ -1910,7 +1910,7 @@ theorem triod_structure (hDMP : HasDMP T) (hbr : ∃ v : T, IsBranchPoint v) :
     have := Finset.card_nsmul_le_sum (Bf.erase v) (fun u => degree u - 2) 1 (fun u hu => by
       have hu' : IsBranchPoint u := (Finite.mem_toFinset hT.bfin).1 (Finset.mem_of_mem_erase hu)
       have := (htips u hu').2.1; omega)
-    simpa using this
+    simpa only [ge_iff_le, Nat.nsmul_eq_mul, mul_one] using this
   have hcard := Finset.card_erase_add_one hvB
   have hdeg : degree v = 3 := by omega
   have hBcard : Bf.card = 1 := by omega
@@ -2561,7 +2561,7 @@ theorem not_hasDMP_of_unbranched (hnb : ∀ v : T, ¬ IsBranchPoint v) : ¬ HasD
   set GR : ℝ → Prop := fun s => ∃ σ' σ, ξ < σ' ∧ σ' < s ∧ s < σ ∧ σ < 1 ∧ γ '' Icc σ' σ ⊆ Sph
   have hγ' : IsEdgeParam fun t => γ (1 - t) := hγ.symm
   have hℓ' : (fun t => γ (1 - t)) '' Icc 0 1 = γ '' Icc 0 1 := by
-    rw [image_symm_Icc]; simp
+    rw [image_symm_Icc]; simp only [sub_self, sub_zero]
   -- Step 1: matching to the right
   have step1 : ∀ s, GL s → ∃ s', GR s' ∧ dist (γ 1) (γ s') = dist (γ 1) (γ s) ∧
       dist (γ 0) (γ s) < dist (γ 0) (γ s') := by
@@ -2604,7 +2604,7 @@ theorem not_hasDMP_of_unbranched (hnb : ∀ v : T, ¬ IsBranchPoint v) : ¬ HasD
     rintro s ⟨σ', σ, hξσ', hσ's, hsσ, hσ1, hIs⟩
     have hIs' : (fun t => γ (1 - t)) '' Icc (1 - σ) (1 - σ') ⊆
         sphere ((fun t => γ (1 - t)) (1 - ξ)) r := by
-      rw [image_symm_Icc]; simpa using hIs
+      rw [image_symm_Icc]; simpa only [sub_sub_cancel, image_subset_iff] using hIs
     obtain ⟨-, ⟨hZo, hmatch⟩, ⟨hZsub, -⟩⟩ :=
       lemma_7_3 hT hDMP (hℓ'.symm ▸ hℓ) hγ'.arc.1 hγ'.arc.2 rfl (by simpa using h0)
         (σ := 1 - σ) (σ' := 1 - σ') (ξ := 1 - ξ) (by linarith) (by linarith) (by linarith)

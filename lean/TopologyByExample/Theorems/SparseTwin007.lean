@@ -77,13 +77,13 @@ theorem exists_nonextension_of_butterfly {X Y : Type*}
     rintro x ⟨hx, y, rfl⟩
     change g (e y) = 0
     rw [hn y]
-    simp [f, hx]
+    simp only [ContinuousMap.coe_mk, hx, ↓reduceIte, f]
   have hone : V ∩ range e ⊆ {x | g x = 1} := by
     rintro x ⟨hx, y, rfl⟩
     change g (e y) = 1
     rw [hn y]
     have hxu : e y ∉ U := fun hu ↦ disjoint_left.mp hUV hu hx
-    simp [f, hxu]
+    simp only [ContinuousMap.coe_mk, hxu, ↓reduceIte, f]
   have hpu : p ∈ closure (U ∩ range e) :=
     closure_minimal (hd.open_subset_closure_inter hU) isClosed_closure hpU
   have hpv : p ∈ closure (V ∩ range e) :=
@@ -456,7 +456,8 @@ theorem isometry_embed (o : X) : Isometry (embed o) := by
     intro z
     simpa only [Real.dist_eq, embed_apply, sub_sub_sub_cancel_right] using abs_dist_sub_le x y z
   · have h := BoundedContinuousFunction.dist_coe_le_dist (f := embed o x) (g := embed o y) y
-    simpa [Real.dist_eq] using h
+    simpa only [ge_iff_le, embed_apply, dist_self, zero_sub, dist_sub_eq_dist_add_left,
+        neg_add_cancel, dist_zero_right, Real.norm_eq_abs, abs_dist] using h
 
 /-- A complete metric space has closed image under the embedding. -/
 theorem isClosedEmbedding_embed [CompleteSpace X] (o : X) :
@@ -553,10 +554,12 @@ theorem finite_chain {α : Type*} {r : α → α → Prop} {a b : α}
   | @tail b c hab hbc ih =>
     obtain ⟨n, f, hf0, hfn, hf⟩ := ih
     refine ⟨n + 1, Function.update f (n + 1) c, ?_, by simp, fun i hi ↦ ?_⟩
-    · simpa using hf0
+    · simpa only [ne_eq, Nat.right_eq_add, Nat.add_eq_zero_iff, one_ne_zero, and_false,
+        not_false_eq_true, Function.update_of_ne] using hf0
     · by_cases hin : i = n
       · subst i
-        simpa [Function.update_of_ne (show n ≠ n + 1 by omega), hfn] using hbc
+        simpa only [ne_eq, Nat.left_eq_add, one_ne_zero, not_false_eq_true, Function.update_of_ne,
+            hfn, Function.update_self] using hbc
       · have hil : i < n := by omega
         simpa [Function.update_of_ne (show i ≠ n + 1 by omega),
           Function.update_of_ne (show i + 1 ≠ n + 1 by omega)] using hf i hil
@@ -833,7 +836,7 @@ theorem exists_path_in_closure {e : X → E} (he : Isometry e)
     have hzd' : dist (f n t) (e z) ≤ (1 / 2 : ℝ) ^ n := hzd
     have hn'' : dist (g t) (f n t) < ε / 2 := by simpa only [dist_comm] using hn'
     linarith
-  simpa [dist_comm] using hb
+  simpa only [dist_comm, gt_iff_lt] using hb
 
 end TopologyByExample.LocallyConnectedPaths
 
@@ -1263,7 +1266,7 @@ theorem perfectSpace_pi_of_infinite {ι : Type*} {A : ι → Type*} [∀ i, Topo
     rw [Function.update_of_ne hai]
     exact (hu a ha).2
   · have h' := congrFun (mem_singleton_iff.1 h) i
-    simpa using h'
+    simpa only [Function.update_self] using h'
 
 end TopologyByExample
 
@@ -1384,7 +1387,7 @@ theorem localCharacter_eq_one_of_isOpen_singleton (hx : IsOpen ({x} : Set X)) :
       exact hx.mem_nhds (mem_singleton x)
     · intro U hU
       exact ⟨{x}, rfl, singleton_subset_iff.mpr (mem_of_mem_nhds hU)⟩
-  simpa using hB.localCharacter_le
+  simpa only [ge_iff_le, mk_fintype, Fintype.card_unique, Nat.cast_one] using hB.localCharacter_le
 
 /-- First countability bounds raw local character by aleph-zero. -/
 theorem localCharacter_le_aleph0 [FirstCountableTopology X] (x : X) :
@@ -1744,7 +1747,7 @@ theorem exists_continuous_zero_iff_forall {Y : Type*} [TopologicalSpace Y] (f : 
     have : min 1 (f n y) * (1 / 2 / 2 ^ n) ≤ Φ y := (hsx y).le_tsum n fun j _ => hnn y j
     linarith
   · change ∑' n, min 1 (f n y) * (1 / 2 / 2 ^ n) = 0
-    simp [h]
+    simp only [h, zero_le_one, inf_of_le_right, one_div, zero_mul, tsum_zero]
 
 /-- **Morita's theorem.** The product of a perfectly normal space and a metrizable space is
 perfectly normal. -/
@@ -1829,7 +1832,7 @@ theorem perfectlyNormalSpace_prod_of_metrizable (X M : Type*) [TopologicalSpace 
     change ∑ᶠ c, t n c p = 0
     have : ∀ c, t n c p = 0 := fun c =>
       le_antisymm (not_lt.1 fun hlt => hne ⟨n, c, (htpos n c p).1 hlt⟩) (ht0 n c p)
-    simp [this]
+    simp only [this, finsum_zero]
 
 /-- Every perfectly normal space is a test space for Morita's conjecture M(b): its product with
 every metrizable space is normal. -/

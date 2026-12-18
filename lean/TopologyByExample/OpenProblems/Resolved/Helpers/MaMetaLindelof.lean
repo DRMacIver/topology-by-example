@@ -203,10 +203,10 @@ lemma exists_isOpen_isSigmaCompact_between {X : Type u} [TopologicalSpace X] [T2
       refine ⟨fun ⟨n, hn⟩ => lt_of_lt_of_le (by positivity) hn, fun hx => ?_⟩
       obtain ⟨n, hn⟩ := exists_nat_one_div_lt hx
       exact ⟨n, hn.le⟩
-  · simp [hf1 hx]
+  · simp only [mem_ofPred_eq, hf1 hx, Pi.one_apply, zero_lt_one]
   · by_contra hxV
     have : f x = 0 := hf0 hxV
-    simp [this] at hx
+    simp only [mem_ofPred_eq, this, lt_self_iff_false] at hx
 
 /-- In a locally compact Hausdorff metalindelöf space, every open cover has a point-countable
 open refinement by σ-compact sets with compact closures. -/
@@ -308,7 +308,7 @@ theorem exists_compact_remove_sigmaCompact [T2Space X] [LocallyCompactSpace X] {
     by_contra hyU
     have h0 : f y = 0 := hf0 hyU
     have h1 : f y = 1 := hy
-    simp [h0] at h1
+    simp only [h0, zero_ne_one] at h1
   · intro W hW
     obtain ⟨L, hLc, hLW⟩ := hW
     have hEq : W \ {y | f y = 1} =
@@ -540,7 +540,7 @@ theorem infinite_diff_of_core [T2Space X] {τ : Type v} {H B Y : τ → Set X}
     exact disjoint_left.1 (hBH s t fun h ↦ hF (h ▸ hs)) hzs hz
   have hfin := hYG t _ hcl.isOpen_compl hHG
   have := (hYi t).sdiff hfin
-  simpa [Set.sdiff_sdiff_right_self, Set.sdiff_eq] using this
+  simpa only [Set.sdiff_eq, compl_iUnion, compl_iInter, compl_compl, sdiff_inf_self_left] using this
 
 /-- **The normality step** of Gruenhage and Koszmider: if the sets `H t` form a discrete family
 of closed sets with neighbourhoods `B t`, the countable sets `Y t` converge to `H t`, and on `A`
@@ -797,7 +797,8 @@ private lemma mk_Iio_ord_lt {κ : Cardinal.{u}} (α : κ.ord.ToType) :
           change Ordinal.ToType.mk _ < α
           rw [← Ordinal.ToType.mk.symm.strictMono.lt_iff_lt, OrderIso.symm_apply_apply]
           exact Subtype.mk_lt_mk.2 (Ordinal.ToType.mk.symm γ).property⟩
-        left_inv := fun ⟨β, _⟩ ↦ by ext; simp
+        left_inv := fun ⟨β, _⟩ ↦ by ext; simp only [OrderIso.symm_apply_apply, Subtype.coe_eta,
+            OrderIso.apply_symm_apply]
         right_inv := fun γ ↦ by ext; simp }
     rw [Cardinal.mk_congr e, Cardinal.mk_toType]
   rw [h1]
@@ -805,7 +806,8 @@ private lemma mk_Iio_ord_lt {κ : Cardinal.{u}} (α : κ.ord.ToType) :
 
 private lemma mk_Iic_ord_lt {κ : Cardinal.{u}} (hκinf : ℵ₀ ≤ κ) (α : κ.ord.ToType) :
     #(Iic α : Set κ.ord.ToType) < κ := by
-  have hEq : (Iic α : Set κ.ord.ToType) = insert α (Iio α) := by ext β; simp [le_iff_eq_or_lt]
+  have hEq : (Iic α : Set κ.ord.ToType) = insert α (Iio α) := by ext β; simp only [mem_Iic,
+      le_iff_eq_or_lt, insert_Iio]
   rw [hEq]
   calc #(insert α (Iio α) : Set κ.ord.ToType)
       ≤ #(Iio α : Set κ.ord.ToType) + 1 := Cardinal.mk_insert_le
@@ -852,7 +854,7 @@ private lemma regular_filtration_exists
     else ⋃ β : Iio α, f β.val β.property
   let A : I → Set ι := wellFounded_lt.fix recStep
   have hA_eq (α : I) : A α = recStep α (fun β _ ↦ A β) := wellFounded_lt.fix_eq recStep α
-  have hA_bot : A ⊥ = ∅ := by rw [hA_eq ⊥]; simp [recStep]
+  have hA_bot : A ⊥ = ∅ := by rw [hA_eq ⊥]; simp only [iUnion_coe_set, mem_Iio, ↓reduceIte, recStep]
   have hA_succ (β : I) : A (Order.succ β) = A β ∪ clCov (A β) ∪ (e ⁻¹' {β}) := by
     have h0 : Order.succ β ≠ ⊥ := ne_of_gt (lt_of_le_of_lt bot_le (Order.lt_succ β))
     have hsucc : ∃ γ : I, Order.succ β = Order.succ γ := ⟨β, rfl⟩
@@ -1501,13 +1503,14 @@ private lemma singular_nextStage_card
   have h1 : #(cur ξ) ≤ μ ξ := hcur ξ
   have h2 : #(clCov (cur ξ)) ≤ μ ξ := (hclCov_card (cur ξ)).trans (max_le h1 hμinf')
   have h3 : #(⋃ η ∈ Iio ξ, cur η : Set ι) ≤ μ ξ := by
-    have hEq : (⋃ η ∈ Iio ξ, cur η) = ⋃ η : Iio ξ, cur η.val := by ext i; simp
+    have hEq : (⋃ η ∈ Iio ξ, cur η) = ⋃ η : Iio ξ, cur η.val := by ext i; simp only [mem_Iio,
+        mem_iUnion, exists_prop, iUnion_coe_set]
     rw [hEq]
     calc #(⋃ η : Iio ξ, cur η.val : Set ι)
         ≤ Cardinal.sum (fun η : Iio ξ ↦ #(cur η.val)) := Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : Iio ξ ↦ μ ξ) :=
           Cardinal.sum_le_sum _ _ fun η ↦ (hcur η.val).trans (hμ_mono η.property.le)
-      _ = #(Iio ξ : Set J) * μ ξ := by simp
+      _ = #(Iio ξ : Set J) * μ ξ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ μ ξ * μ ξ := mul_le_mul' ((mk_Iio_ord_lt ξ).le.trans (hμ_ge_lam ξ)) le_rfl
       _ = μ ξ := Cardinal.mul_eq_self hμinf'
   let Hit (m : Fin (n + 1)) (ζ : J) : Set (Set X) :=
@@ -1539,7 +1542,7 @@ private lemma singular_nextStage_card
       _ ≤ Cardinal.sum (fun _ : clCov (cur ξ) ↦ (ℵ₀ : Cardinal.{u})) :=
           Cardinal.sum_le_sum _ _ fun i ↦ Cardinal.le_aleph0_iff_set_countable.2
             (locallyFinite_finite_inter_compact hPlf (hUcomp i.val)).countable
-      _ = #(clCov (cur ξ)) * ℵ₀ := by simp
+      _ = #(clCov (cur ξ)) * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ μ ξ * μ ξ := mul_le_mul' h2 hμinf'
       _ = μ ξ := Cardinal.mul_eq_self hμinf'
   have hpiece : ∀ (m : Fin (n + 1)) (ζ : J),
@@ -1551,7 +1554,7 @@ private lemma singular_nextStage_card
       _ ≤ Cardinal.sum (fun _ : Hit m ζ ↦ (ℵ₀ : Cardinal.{u})) :=
           Cardinal.sum_le_sum _ _ fun P ↦
             Cardinal.le_aleph0_iff_set_countable.2 (hcovOf_cnt m ζ P.val)
-      _ = #(Hit m ζ) * ℵ₀ := by simp
+      _ = #(Hit m ζ) * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ μ ξ * μ ξ := mul_le_mul' (hHit_le m ζ) hμinf'
       _ = μ ξ := Cardinal.mul_eq_self hμinf'
   have hpair : #(ULift.{u} (Fin (n + 1)) × J) ≤ μ ξ := by
@@ -1566,7 +1569,7 @@ private lemma singular_nextStage_card
   have h4 : #(⋃ (m : Fin (n + 1)) (ζ : J), ⋃ P ∈ Hit m ζ, covOf m ζ P : Set ι) ≤ μ ξ := by
     have hEqAll : (⋃ (m : Fin (n + 1)) (ζ : J), ⋃ P ∈ Hit m ζ, covOf m ζ P) =
         ⋃ p : ULift.{u} (Fin (n + 1)) × J, ⋃ P ∈ Hit p.1.down p.2, covOf p.1.down p.2 P := by
-      ext i; simp
+      ext i; simp only [mem_iUnion, exists_prop, Prod.exists, ULift.exists]
     rw [hEqAll]
     calc #(⋃ p : ULift.{u} (Fin (n + 1)) × J,
             ⋃ P ∈ Hit p.1.down p.2, covOf p.1.down p.2 P : Set ι)
@@ -1575,7 +1578,8 @@ private lemma singular_nextStage_card
           Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : ULift.{u} (Fin (n + 1)) × J ↦ μ ξ) :=
           Cardinal.sum_le_sum _ _ fun p ↦ hpiece p.1.down p.2
-      _ = #(ULift.{u} (Fin (n + 1)) × J) * μ ξ := by simp
+      _ = #(ULift.{u} (Fin (n + 1)) × J) * μ ξ := by simp only [sum_const, lift_eq_id, mk_prod,
+          mk_fintype, Fintype.card_ulift, Fintype.card_fin, Nat.cast_add, Nat.cast_one, id_eq]
       _ ≤ μ ξ * μ ξ := mul_le_mul' hpair le_rfl
       _ = μ ξ := Cardinal.mul_eq_self hμinf'
   calc #(cur ξ ∪ clCov (cur ξ) ∪ (⋃ η ∈ Iio ξ, cur η) ∪
@@ -1587,7 +1591,7 @@ private lemma singular_nextStage_card
         add_le_add ((Cardinal.mk_union_le _ _).trans
           (add_le_add (Cardinal.mk_union_le _ _) le_rfl)) h4
     _ ≤ ((μ ξ + μ ξ) + μ ξ) + μ ξ := add_le_add (add_le_add (add_le_add h1 h2) h3) le_rfl
-    _ = μ ξ := by simp [Cardinal.add_eq_self hμinf']
+    _ = μ ξ := by simp only [Cardinal.add_eq_self hμinf']
 
 /-- **Shelah-style singular compactness for paracompactness**: for a singular cardinal `κ`, if a
 space `X` admits an open cover `U : ι → Set X` of size `#ι ≤ κ` by sets with compact closures, with
@@ -1689,13 +1693,14 @@ private theorem singular_step
   -- Define `Aall ξ := ⋃ n, (st n).val ξ` and `H ξ := ⋃ i ∈ Aall ξ, U i`.
   let Aall (ξ : J) : Set ι := ⋃ n : ℕ, (st n).val ξ
   have hAall_card (ξ : J) : #(Aall ξ) < κ := by
-    have hEq : Aall ξ = ⋃ n : ULift.{u} ℕ, (st n.down).val ξ := by ext i; simp [Aall]
+    have hEq : Aall ξ = ⋃ n : ULift.{u} ℕ, (st n.down).val ξ := by ext i; simp only [mem_iUnion,
+        ULift.exists, Aall]
     rw [hEq]
     calc #(⋃ n : ULift.{u} ℕ, (st n.down).val ξ : Set ι)
         ≤ Cardinal.sum (fun n : ULift.{u} ℕ ↦ #((st n.down).val ξ)) := Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : ULift.{u} ℕ ↦ μ ξ) :=
           Cardinal.sum_le_sum _ _ fun n ↦ (st n.down).property ξ
-      _ = #(ULift.{u} ℕ) * μ ξ := by simp
+      _ = #(ULift.{u} ℕ) * μ ξ := by simp only [sum_const, lift_eq_id, mk_eq_aleph0, id_eq]
       _ = ℵ₀ * μ ξ := by rw [Cardinal.mk_uLift, Cardinal.mk_nat, Cardinal.lift_aleph0]
       _ ≤ μ ξ * μ ξ := mul_le_mul' (hμ_inf ξ) le_rfl
       _ = μ ξ := Cardinal.mul_eq_self (hμ_inf ξ)
@@ -1735,7 +1740,8 @@ private theorem singular_step
     ⟨hH_union_closed S, isOpen_biUnion fun ξ _ ↦ hHo ξ⟩
   let Q (ξ : J) : Set X := H ξ \ ⋃ η ∈ Iio ξ, H η
   have hQclopen (ξ : J) : IsClopen (Q ξ) := by
-    have hEq : H ξ = ⋃ η ∈ ({ξ} : Set J), H η := by simp
+    have hEq : H ξ = ⋃ η ∈ ({ξ} : Set J), H η := by simp only [mem_singleton_iff,
+        iUnion_iUnion_eq_left]
     exact (hEq ▸ hH_clopen {ξ}).diff (hH_clopen (Iio ξ))
   have hQdisj : Pairwise fun ξ₁ ξ₂ : J ↦ Disjoint (Q ξ₁) (Q ξ₂) := by
     intro ξ₁ ξ₂ hne

@@ -98,7 +98,8 @@ theorem hewittBaseCondensation_isClosedEmbedding_copy {B : Type} [TopologicalSpa
   refine HewittBaseCondensation.isClosed_iff.mpr ⟨?_, fun j ↦ ?_⟩
   · apply Set.Finite.isClosed
     have hfin : ({⟨(attach i).1⟩, ⟨(attach i).2⟩} :
-        Set (HewittBaseCondensation.Condensed B attach)).Finite := by simp
+        Set (HewittBaseCondensation.Condensed B attach)).Finite := by simp only [finite_insert,
+            finite_singleton]
     refine (hfin.preimage HewittBaseCondensation.base_injective.injOn).subset ?_
     rintro b ⟨w, -, hw⟩
     cases w with
@@ -137,7 +138,8 @@ theorem hewittBaseCondensation_isClosedEmbedding_copy {B : Type} [TopologicalSpa
           cases h
           rfl
         have hfin2 : ({(attach i).1, (attach i).2} :
-            Set (HewittBaseCondensation.RawPoint B)).Finite := by simp
+            Set (HewittBaseCondensation.RawPoint B)).Finite := by simp only [finite_insert,
+                finite_singleton]
         exact (hfin2.preimage hpinj.injOn).image _
       refine hSfin.subset ?_
       rintro (_ | _ | ⟨k, y⟩) ⟨w, -, hw⟩
@@ -164,7 +166,8 @@ theorem hewittStarDoubledCircle_not_paracompactSpace :
       h1ne (CircleDoubledSequence.pt.inj (HewittBaseCondensation.RawPoint.base.inj h))⟩
   let i₀ : CircleDoubledSequence ⊕ ℝ := HewittStarDoubledCircle.starEnum.symm (0, x₀)
   have h1 : (HewittStarDoubledCircle.starAttach i₀).1 = .base (.pt 1) := by
-    simp [HewittStarDoubledCircle.starAttach, i₀, x₀]
+    simp only [HewittStarDoubledCircle.starAttach, ne_eq, Fin.isValue, Equiv.apply_symm_apply, i₀,
+        x₀]
   have h2 : (HewittStarDoubledCircle.starAttach i₀).2 = .base (.pt (-1)) := rfl
   have hemb : IsClosedEmbedding
       (HewittBaseCondensation.copy HewittStarDoubledCircle.starAttach i₀) := by
@@ -190,7 +193,7 @@ theorem hewittTelophase_not_paracompactSpace :
         fun h ↦ hhalf_ne (TelophaseBase.pos.inj (HewittBaseCondensation.RawPoint.base.inj h))⟩⟩
   let i₀ : TelophaseBase ⊕ ℝ := HewittTelophase.starEnum.symm x₀
   have h1 : (HewittTelophase.starAttach i₀).1 = .base (.pos halfPt) := by
-    simp [HewittTelophase.starAttach, i₀, x₀]
+    simp only [HewittTelophase.starAttach, ne_eq, Equiv.apply_symm_apply, i₀, x₀]
   have h2 : (HewittTelophase.starAttach i₀).2 = .base (.pos TelophaseBase.onePt) := rfl
   have hemb : IsClosedEmbedding
       (HewittBaseCondensation.copy HewittTelophase.starAttach i₀) := by
@@ -230,7 +233,7 @@ theorem continuous_khalimskyOmegaOne_mk :
       | coe γ =>
         have hγle : γ ≤ ⊥ := Order.le_of_lt_succ (WithTop.coe_lt_coe.mp hy)
         have hγ : γ = ⊥ := le_antisymm hγle bot_le
-        simpa [hγ] using hx
+        simpa only [hγ, WithTop.coe_bot, mem_preimage] using hx
     · have hmem : ((Order.succ β : OmegaOne) : WithTop OmegaOne) ∈
           Ioo (β : WithTop OmegaOne) ((Order.succ (Order.succ β) : OmegaOne) : WithTop OmegaOne) :=
         ⟨WithTop.coe_lt_coe.mpr (Order.lt_succ β),
@@ -243,7 +246,7 @@ theorem continuous_khalimskyOmegaOne_mk :
         have h1 : Order.succ β ≤ γ := Order.succ_le_of_lt (WithTop.coe_lt_coe.mp hy.1)
         have h2 : γ ≤ Order.succ β := Order.le_of_lt_succ (WithTop.coe_lt_coe.mp hy.2)
         have hγ : γ = Order.succ β := le_antisymm h2 h1
-        simpa [hγ] using hx
+        simpa only [hγ, mem_preimage] using hx
     · have heven : ¬KhalimskyOmegaOne.isOdd α := KhalimskyOmegaOne.not_isOdd_of_isSuccLimit hlim
       obtain ⟨β, hβα, hβ⟩ := (hU.2 α hx heven).2.2 hlim
       have hmem : (α : WithTop OmegaOne) ∈
@@ -365,7 +368,7 @@ theorem ultrafilterDoubledRationals_not_paracompactSpace :
     obtain ⟨r, hr⟩ := mem_iUnion.mp (hVcov.symm ▸ mem_univ
       (T1NonLocallyConnectedBiconnected.UltrafilterDoubleSpace.dup q))
     have hqr : q = r := hVU r hr
-    simpa [hqr] using hr
+    simpa only [hqr] using hr
   obtain ⟨N, hN, hNfin⟩ := hVlf (.nat 0)
   obtain ⟨O, hON, hOo, h0O⟩ := mem_nhds_iff.mp hN
   have hOf : (T1NonLocallyConnectedBiconnected.UltrafilterDoubleSpace.nat (U := ℚ) ⁻¹' O) ∈
@@ -496,7 +499,7 @@ theorem knasterDowkerBouquet_paracompactSpace_of_compactSpace {D : Type*} [Topol
     · rintro v ((rfl | ⟨d, -, rfl⟩) | hv)
       · exact KnasterDowkerBouquet.isOpen_apexBall hr_pos
       · exact KnasterDowkerBouquet.isOpen_baseNbhd (hVbase_o d) (hεbase_pos d)
-      · obtain ⟨d, w, hw, rfl⟩ := by simpa [V2] using hv
+      · obtain ⟨d, w, hw, rfl⟩ := by simpa only [mem_iUnion, mem_image, V2] using hv
         exact (KnasterDowkerBouquet.isOpenEmbedding_petal d).isOpenMap w (hWdo d w hw)
     · apply eq_univ_of_forall
       intro x
@@ -527,7 +530,7 @@ theorem knasterDowkerBouquet_paracompactSpace_of_compactSpace {D : Type*} [Topol
             ext v
             simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and]
             rintro hv ⟨y, hy1, hy2⟩
-            obtain ⟨d, w, hw, rfl⟩ := by simpa [V2] using hv
+            obtain ⟨d, w, hw, rfl⟩ := by simpa only [mem_iUnion, mem_image, V2] using hv
             obtain ⟨z, hzw, rfl⟩ := hy1
             exact not_lt_of_ge (le_of_lt ((hWdsub d w hw).1 hzw).1) hy2
           rw [hemp]
@@ -541,7 +544,7 @@ theorem knasterDowkerBouquet_paracompactSpace_of_compactSpace {D : Type*} [Topol
             ext v
             simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and]
             rintro hv ⟨y, hy1, hy2⟩
-            obtain ⟨d, w, hw, rfl⟩ := by simpa [V2] using hv
+            obtain ⟨d, w, hw, rfl⟩ := by simpa only [mem_iUnion, mem_image, V2] using hv
             obtain ⟨z, hzw, rfl⟩ := hy1
             exact not_lt_of_ge (le_of_lt ((hWdsub d w hw).1 hzw).2) hy2.2
           rw [hemp]
@@ -556,7 +559,7 @@ theorem knasterDowkerBouquet_paracompactSpace_of_compactSpace {D : Type*} [Topol
               (fun w ↦ KnasterDowkerBouquet.petal d₀ '' w) ''
                 {w ∈ Wd d₀ | (w ∩ t).Nonempty} := by
             rintro v ⟨hv, ⟨y, hy1, ⟨z, hzO, rfl⟩⟩⟩
-            obtain ⟨d, w, hw, rfl⟩ := by simpa [V2] using hv
+            obtain ⟨d, w, hw, rfl⟩ := by simpa only [mem_iUnion, mem_image, V2] using hv
             obtain ⟨z', hz'w, heq⟩ := hy1
             cases heq
             exact ⟨w, ⟨hw, ⟨z, hz'w, hOt hzO⟩⟩, rfl⟩
@@ -569,7 +572,7 @@ theorem knasterDowkerBouquet_paracompactSpace_of_compactSpace {D : Type*} [Topol
     · rintro v ((rfl | ⟨d, -, rfl⟩) | hv)
       · exact ⟨Uapex, hUapex_mem, hr_sub⟩
       · exact ⟨Ubase d, hUbase_mem d, hbase_sub d⟩
-      · obtain ⟨d, w, hw, rfl⟩ := by simpa [V2] using hv
+      · obtain ⟨d, w, hw, rfl⟩ := by simpa only [mem_iUnion, mem_image, V2] using hv
         exact (hWdsub d w hw).2
 
 /-- The Knaster–Kuratowski bouquet over the Tychonoff plank is paracompact. -/
@@ -660,7 +663,7 @@ private theorem closure_collar_univ_subset {hCH : Cardinal.continuum.{0} = Cardi
       refine mem_iUnion₂.mpr ⟨Nat.pair n k, ?_, w, ⟨hwε, ?_⟩, rfl⟩
       · exact Finset.mem_coe.mpr (Finset.mem_filter.mpr
           ⟨Finset.mem_range.mpr hpair_lt, by simpa using hdn⟩)
-      · simpa using hwb
+      · simpa only [Nat.unpair_pair, ne_eq] using hwb
     have hzcl : S2MillerRefinements.MillerAttach.old z ∈
         closure (⋃ m ∈ (I : Set ℕ), piece m) := by
       refine closure_mono hsub ?_
@@ -959,7 +962,7 @@ theorem ultrafilterCap_not_paracompactSpace {D : Type} [TopologicalSpace D] {K :
     have hbb' : b = b' := by
       by_contra hne
       exact hVW b' hb' ⟨b.val, ⟨b.property, fun h ↦ hne (Subtype.ext h)⟩, rfl⟩
-    simpa [hbb'] using hb'
+    simpa only [hbb'] using hb'
   obtain ⟨O, hOmem, hOfin⟩ := hVlf (UltrafilterCap.natPt 0)
   obtain ⟨O', hO'sub, hO'open, h0O'⟩ := mem_nhds_iff.mp hOmem
   have hall : {b : B | (V b ∩ O).Nonempty} = univ := eq_univ_of_forall fun b ↦ by

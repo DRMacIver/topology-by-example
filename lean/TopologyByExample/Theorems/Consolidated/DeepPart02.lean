@@ -1291,7 +1291,7 @@ theorem normalSpace_normConn : NormalSpace NormConnSpace := by
   have hdisj_proj : Disjoint (Prod.fst '' F) (Prod.fst '' G) := by
     rw [disjoint_left]
     rintro x ⟨⟨x₁, f⟩, hfF, rfl⟩ ⟨⟨x₂, g⟩, hgG, hxe⟩
-    dsimp at hxe
+    dsimp only at hxe
     subst x₂
     let h : ℕ → LeftRayCard bigCard := fun n ↦ ⟨max (f n).val (g n).val⟩
     have h1 : (x₁, h) ∈ F := by
@@ -1431,7 +1431,7 @@ theorem isOpen_bdyBall (a r ε : ℝ) : IsOpen (bdyBall a r ε) := by
           continuous_const).abs)
     exact h1.inter h2
   · obtain ⟨ha', hr⟩ := h
-    dsimp at ha' hr
+    dsimp only at ha' hr
     subst ha'
     let δ := min ε (ε - |r' - r|)
     refine ⟨δ, lt_min (by linarith [abs_nonneg (r' - r)]) (sub_pos.2 hr), fun z hz ↦ ?_⟩
@@ -1554,7 +1554,7 @@ theorem t2Space : T2Space PrueferHalfPlane := by
             simpa only [abs_sub_comm p.2, ge_iff_le] using this
           have h1' : |(w.1 - p.1) / (w.2 : ℝ) - p.2| < ε := h1.2
           have h2' : |(w.1 - q.1) / (w.2 : ℝ) - q.2| < ε := h2.2
-          dsimp [ε] at h1' h2'
+          dsimp only [ε] at h1' h2'
           linarith
         | bdy w =>
           have htri : |p.2 - q.2| ≤ |w.2 - p.2| + |w.2 - q.2| := by
@@ -1562,7 +1562,7 @@ theorem t2Space : T2Space PrueferHalfPlane := by
             simpa only [abs_sub_comm p.2, ge_iff_le] using this
           have h1' : |w.2 - p.2| < ε := h1.2
           have h2' : |w.2 - q.2| < ε := h2.2
-          dsimp [ε] at h1' h2'
+          dsimp only [ε] at h1' h2'
           linarith
       · let d := |p.1 - q.1|
         have hd : 0 < d := abs_sub_pos.2 ha
@@ -1693,7 +1693,7 @@ theorem denseRange_upper : DenseRange upper := by
     refine ⟨by dsimp [p, y]; linarith, ?_⟩
     have hdiv : (q.1 + q.2 * y - q.1) / y = q.2 := by
       rw [add_sub_cancel_left, mul_div_cancel_right₀ _ (ne_of_gt hy)]
-    dsimp [p]
+    dsimp only [p]
     rw [hdiv, sub_self, abs_zero]
     exact hε
 

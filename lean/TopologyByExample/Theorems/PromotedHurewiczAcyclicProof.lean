@@ -202,15 +202,16 @@ variable {m : ℕ}
 noncomputable def mkPoint (v : Fin m → ℝ) (h0 : ∀ i, 0 ≤ v i) (h1 : ∑ i, v i = 1) :
     StdSimplex ℝ (Fin m) where
   weights := Finsupp.equivFunOnFinite.symm v
-  nonneg := fun i ↦ by simpa using h0 i
+  nonneg := fun i ↦ by simpa only [Finsupp.coe_zero, Pi.zero_apply,
+      Finsupp.equivFunOnFinite_symm_apply_apply] using h0 i
   total := by
     rw [Finsupp.sum_fintype _ _ (fun _ ↦ rfl)]
-    simpa using h1
+    simpa only [Finsupp.equivFunOnFinite_symm_apply_apply] using h1
 
 @[simp]
 theorem mkPoint_weights (v : Fin m → ℝ) (h0 : ∀ i, 0 ≤ v i) (h1 : ∑ i, v i = 1) (i : Fin m) :
     (mkPoint v h0 h1).weights i = v i := by
-  simp [mkPoint]
+  simp only [mkPoint, Finsupp.equivFunOnFinite_symm_apply_apply]
 
 theorem ext_weights {x y : StdSimplex ℝ (Fin m)} (h : ∀ i, x.weights i = y.weights i) :
     x = y :=
@@ -239,7 +240,8 @@ noncomputable abbrev face (j : Fin (n + 2)) :
 
 theorem face_weights_succAbove (j : Fin (n + 2)) (x : StdSimplex ℝ (Fin (n + 1)))
     (k : Fin (n + 1)) : (face j x).weights (j.succAbove k) = x.weights k := by
-  simp [face, Finsupp.mapDomain_apply_of_injective Fin.succAbove_right_injective]
+  simp only [face, StdSimplex.weights_map,
+      Finsupp.mapDomain_apply_of_injective Fin.succAbove_right_injective]
 
 theorem face_weights_self (j : Fin (n + 2)) (x : StdSimplex ℝ (Fin (n + 1))) :
     (face j x).weights j = 0 := by
@@ -567,7 +569,8 @@ theorem continuous_ext0 (l : ℕ) : Continuous fun t : Fin (n + 1) → I ↦ ext
 noncomputable def prodTo (t : Fin (n + 1) → I) (k : ℕ) : ℝ :=
   ∏ l ∈ Finset.range k, ext0 t l
 
-theorem prodTo_zero (t : Fin (n + 1) → I) : prodTo t 0 = 1 := by simp [prodTo]
+theorem prodTo_zero (t : Fin (n + 1) → I) : prodTo t 0 = 1 := by simp only [prodTo,
+    Finset.range_zero, Finset.prod_empty]
 
 theorem prodTo_succ (t : Fin (n + 1) → I) (k : ℕ) :
     prodTo t (k + 1) = prodTo t k * ext0 t k := Finset.prod_range_succ _ _
@@ -577,7 +580,7 @@ theorem prodTo_nonneg (t : Fin (n + 1) → I) (k : ℕ) : 0 ≤ prodTo t k :=
 
 theorem prodTo_last (t : Fin (n + 1) → I) : prodTo t (n + 2) = 0 := by
   rw [prodTo_succ]
-  simp [ext0]
+  simp only [ext0, lt_self_iff_false, ↓reduceDIte, mul_zero]
 
 theorem continuous_prodTo (k : ℕ) : Continuous fun t : Fin (n + 1) → I ↦ prodTo t k :=
   continuous_finsetProd _ fun l _ ↦ continuous_ext0 l
@@ -606,11 +609,12 @@ theorem exists_weights_eq_zero {t : Fin (n + 1) → I} (ht : t ∈ Cube.boundary
     ∃ k, (cubeToSimplex t).weights k = 0 := by
   obtain ⟨l, hl | hl⟩ := ht
   · refine ⟨l.succ, ?_⟩
-    have h0 : ext0 t l = 0 := by simp [ext0, l.isLt, hl]
+    have h0 : ext0 t l = 0 := by simp only [ext0, l.isLt, ↓reduceDIte, Fin.eta, hl,
+        Set.Icc.coe_zero]
     rw [cubeToSimplex_weights, Fin.val_succ, prodTo_succ t (l + 1), prodTo_succ t l, h0]
     ring
   · refine ⟨l.castSucc, ?_⟩
-    have h1 : ext0 t l = 1 := by simp [ext0, l.isLt, hl]
+    have h1 : ext0 t l = 1 := by simp only [ext0, l.isLt, ↓reduceDIte, Fin.eta, hl, Set.Icc.coe_one]
     rw [cubeToSimplex_weights, Fin.val_castSucc, prodTo_succ, h1]
     ring
 
@@ -642,7 +646,7 @@ theorem eq_of_cubeToSimplex_eq {t t' : Fin (n + 1) → I} (h : cubeToSimplex t =
   have e : prodTo t l * ext0 t l = prodTo t l * ext0 t' l := by
     rw [← prodTo_succ, q1, prodTo_succ, ← q0]
   have : ext0 t l = ext0 t' l := mul_left_cancel₀ hp.ne' e
-  simpa [ext0, l.isLt] using this
+  simpa only [ext0, l.isLt, ↓reduceDIte, Fin.eta] using this
 
 /-- The tail mass `1 - (w₀ + ⋯ + w_{k-1})` of a point of the simplex. -/
 noncomputable def tail (w : StdSimplex ℝ (Fin (n + 2))) (k : ℕ) : ℝ :=
@@ -651,7 +655,7 @@ noncomputable def tail (w : StdSimplex ℝ (Fin (n + 2))) (k : ℕ) : ℝ :=
 theorem sum_range_weights (w : StdSimplex ℝ (Fin (n + 2))) :
     ∑ j ∈ Finset.range (n + 2), (if h : j < n + 2 then w.weights ⟨j, h⟩ else 0) = 1 := by
   rw [← sum_weights w, ← Fin.sum_univ_eq_sum_range]
-  simp
+  simp only [Fin.is_lt, ↓reduceDIte, Fin.eta, StdSimplex.total_of_fintype]
 
 theorem tail_succ (w : StdSimplex ℝ (Fin (n + 2))) (k : ℕ) :
     tail w (k + 1) = tail w k - if h : k < n + 2 then w.weights ⟨k, h⟩ else 0 := by
@@ -669,7 +673,7 @@ theorem tail_nonneg (w : StdSimplex ℝ (Fin (n + 2))) (k : ℕ) : 0 ≤ tail w 
   · refine le_of_eq (Eq.trans ?_ hs)
     refine (Finset.sum_subset (Finset.range_subset_range.mpr hk) fun j _ hj ↦ ?_).symm
     simp only [Finset.mem_range] at hj
-    simp [hj]
+    simp only [hj, ↓reduceDIte]
 
 theorem tail_succ_le (w : StdSimplex ℝ (Fin (n + 2))) (k : ℕ) : tail w (k + 1) ≤ tail w k := by
   rw [tail_succ, sub_le_self_iff]
@@ -688,7 +692,7 @@ noncomputable def simplexToCube (w : StdSimplex ℝ (Fin (n + 2))) : Fin (n + 1)
 theorem prodTo_simplexToCube (w : StdSimplex ℝ (Fin (n + 2))) {k : ℕ} (hk : k ≤ n + 1) :
     prodTo (simplexToCube w) k = tail w k := by
   induction k with
-  | zero => simp [prodTo_zero, tail]
+  | zero => simp only [prodTo_zero, tail, Finset.range_zero, Finset.sum_empty, sub_zero]
   | succ k ih =>
     rw [prodTo_succ, ih (by omega)]
     have hk' : k < n + 1 := by omega
@@ -710,7 +714,7 @@ theorem cubeToSimplex_simplexToCube (w : StdSimplex ℝ (Fin (n + 2))) :
       rw [prodTo_last, tail_last]
   refine ext_weights fun k ↦ ?_
   rw [cubeToSimplex_weights, hP _ (by omega), hP _ (by omega), tail_succ]
-  simp [k.isLt]
+  simp only [k.isLt, ↓reduceDIte, Fin.eta, sub_sub_cancel]
 
 theorem surjective_cubeToSimplex : Function.Surjective (cubeToSimplex (n := n)) :=
   fun w ↦ ⟨simplexToCube w, cubeToSimplex_simplexToCube w⟩
@@ -733,7 +737,7 @@ theorem mem_boundary_of_weights_eq_zero {t : Fin (n + 1) → I} {k : Fin (n + 2)
     exact this
   have hk' : (k : ℕ) < n + 1 := by
     by_contra hk'
-    simp [ext0, hk'] at h2
+    simp only [ext0, hk', ↓reduceDIte, zero_ne_one] at h2
   exact ht ⟨⟨k, hk'⟩, Or.inr (Subtype.ext (by simpa [ext0, hk'] using h2))⟩
 
 end CubeToSimplex
@@ -809,11 +813,13 @@ theorem continuous_slide (i : Fin (n + 2)) :
 
 theorem slide_zero (i : Fin (n + 2)) (w : StdSimplex ℝ (Fin (n + 2))) :
     slide i w 0 = face i.castSucc w :=
-  ext_weights fun l ↦ by simp [slide_weights]
+  ext_weights fun l ↦ by simp only [slide_weights, Set.Icc.coe_zero, sub_zero,
+      StdSimplex.weights_map, one_mul, zero_mul, add_zero]
 
 theorem slide_one (i : Fin (n + 2)) (w : StdSimplex ℝ (Fin (n + 2))) :
     slide i w 1 = face i.succ w :=
-  ext_weights fun l ↦ by simp [slide_weights]
+  ext_weights fun l ↦ by simp only [slide_weights, Set.Icc.coe_one, sub_self,
+      StdSimplex.weights_map, zero_mul, one_mul, zero_add]
 
 /-- If a point lies on the boundary, the segment stays on a face other than the
 `i.castSucc`-th. -/
@@ -929,11 +935,11 @@ theorem realize_const {m : ℕ} (x₀ : X) (z : StdSimplex ℝ (Fin (m + 1))) :
     ← SSet.yonedaEquiv_symm_zero, ← SSet.yonedaEquiv_naturality]
   simp only [TopCat.toSSetObjEquiv_naturality_apply]
   rw [Equiv.apply_symm_apply, TopCat.toSSetObj₀Equiv_symm_apply]
-  simp
+  simp only [Nat.reduceAdd, Equiv.apply_symm_apply, Fin.isValue, ContinuousMap.coe_mk]
 
 theorem realize_symm {m : ℕ} (φ : C(StdSimplex ℝ (Fin (m + 1)), X)) :
     realize (SSet.yonedaEquiv.symm ((X.toSSetObjEquiv _).symm φ)) = φ := by
-  simp [realize]
+  simp only [realize, Equiv.apply_symm_apply]
 
 variable (x₀ : X)
 
@@ -1069,7 +1075,7 @@ theorem coneMap_zero (z : StdSimplex ℝ (Fin (m + 1))) : coneMap 0 z = face 0 z
   · rw [coneMap_weights_zero, face_weights_self]
     rfl
   · rw [coneMap_weights_succ, ← Fin.succAbove_zero, face_weights_succAbove]
-    simp
+    simp only [Set.Icc.coe_zero, sub_zero, one_mul]
 
 theorem surjective_coneMap :
     Function.Surjective fun p : I × StdSimplex ℝ (Fin (m + 1)) ↦ coneMap p.1 p.2 := by
@@ -1290,7 +1296,7 @@ theorem exists_edge [PathConnectedSpace X] (x₀ : X)
     rw [← δ_comp_yonedaEquiv_symm_fc, realize_δ, realize_symm]
     rfl
   have h₁ (z : StdSimplex ℝ (Fin 1)) : z.weights 0 = 1 := by
-    simp
+    simp only [Fin.isValue, StdSimplex.weights_apply_eq_one]
   refine ⟨e, ?_, ?_⟩
   · apply SSet.yonedaEquiv.symm.injective
     apply realize_injective

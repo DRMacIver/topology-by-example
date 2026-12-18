@@ -105,7 +105,7 @@ def ofPlane (q : ℝ × ℝ) : Niemytzki := ⟨(q.1, max q.2 0), le_max_right _ 
 
 /-- `ofPlane` is a right inverse of `toPlane` on the closed upper half-plane. -/
 theorem toPlane_ofPlane {q : ℝ × ℝ} (hq : 0 ≤ q.2) : toPlane (ofPlane q) = q := by
-  simp [toPlane, ofPlane, max_eq_left hq]
+  simp only [toPlane, ofPlane, max_eq_left hq, Prod.mk.eta]
 
 /-- `ofPlane` is a left inverse of `toPlane`. -/
 @[simp]
@@ -285,7 +285,8 @@ theorem isOpen_compl_axis : IsOpen axisᶜ := by
   convert isOpen_preimage_toPlane (isOpen_lt continuous_const continuous_snd)
     fun (q : ℝ × ℝ) (hq : 0 < q.2) ↦ hq using 1
   ext p
-  simp [axis, lt_iff_le_and_ne, p.snd_nonneg, eq_comm]
+  simp only [axis, eq_comm, mem_compl_iff, mem_ofPred_eq, lt_iff_le_and_ne, ne_eq,
+      preimage_ofPred_eq, p.snd_nonneg, true_and]
 
 /-- The `x`-axis is closed. -/
 theorem isClosed_axis : IsClosed axis := isOpen_compl_iff.1 isOpen_compl_axis
@@ -313,7 +314,7 @@ theorem continuousAt_ofPlane {q : ℝ × ℝ} (hq : 0 < q.2) : ContinuousAt ofPl
   have h : (ofPlane q).toPlane.2 ≠ 0 := by rw [toPlane_ofPlane hq.le]; exact hq.ne'
   rw [ContinuousAt, nhds_of_ne_zero h, tendsto_comap_iff, toPlane_ofPlane hq.le]
   have hc : Continuous fun q : ℝ × ℝ ↦ (q.1, max q.2 0) := by fun_prop
-  simpa [Function.comp_def, toPlane, ofPlane, max_eq_left hq.le] using hc.tendsto q
+  simpa only [comp_def, toPlane, ofPlane, max_eq_left hq.le, Prod.mk.eta] using hc.tendsto q
 
 /-- The Niemytzki plane is Hausdorff, since its topology is finer than the Euclidean one. -/
 instance t2Space : T2Space Niemytzki :=
@@ -360,7 +361,8 @@ theorem range_ofUpper : range ofUpper = axisᶜ := by
   ext p
   constructor
   · rintro ⟨q, rfl⟩
-    simp [axis, q.property.ne']
+    simp only [axis, mem_compl_iff, mem_ofPred_eq, toPlane_ofUpper, q.property.ne',
+        not_false_eq_true]
   · intro hp
     exact ⟨⟨p.toPlane, lt_of_le_of_ne p.snd_nonneg (Ne.symm hp)⟩, by simp [ofUpper]⟩
 
@@ -391,7 +393,8 @@ theorem denseRange_ofUpper : DenseRange ofUpper := by
     refine (mem_closure_iff_nhds_basis' (hasBasis_nhds_axisPt x)).2 fun r hr ↦ ?_
     refine ⟨ofPlane (x, r), Or.inr (ofPlane_mem_disc hr (by linarith)), ?_⟩
     rw [range_ofUpper]
-    simp [axis, toPlane_ofPlane (show 0 ≤ (x, r).2 from hr.le), hr.ne']
+    simp only [axis, mem_compl_iff, mem_ofPred_eq, toPlane_ofPlane (show 0 ≤ (x, r).2 from hr.le),
+        hr.ne', not_false_eq_true]
   · exact subset_closure (range_ofUpper ▸ hp)
 
 /-! ### Separability and first countability -/
@@ -427,7 +430,7 @@ def tangentFun (x r : ℝ) (p : Niemytzki) : ℝ :=
 
 /-- `tangentFun x r` vanishes at `(x, 0)`. -/
 theorem tangentFun_axisPt_self (x r : ℝ) : tangentFun x r (axisPt x) = 0 := by
-  simp [tangentFun]
+  simp only [tangentFun, toPlane_axisPt, ↓reduceIte]
 
 /-- `tangentFun x r` is nonnegative. -/
 theorem tangentFun_nonneg (x : ℝ) {r : ℝ} (hr : 0 < r) (p : Niemytzki) : 0 ≤ tangentFun x r p := by
@@ -526,7 +529,7 @@ theorem continuous_tangentFun (x : ℝ) {r : ℝ} (hr : 0 < r) : Continuous (tan
       positivity
     refine (hG.comp continuous_toPlane.continuousAt).congr ?_
     filter_upwards [isOpen_compl_axis.mem_nhds hp] with q hq
-    simp [G, tangentFun, show q.toPlane.2 ≠ 0 from hq]
+    simp only [comp_apply, tangentFun, show q.toPlane.2 ≠ 0 from hq, ↓reduceIte, G]
 
 /-- **The Niemytzki plane is completely regular.** At a point off the `x`-axis the Euclidean
 distance gives a separating function; at a point `(x, 0)` and a basic neighbourhood
@@ -584,7 +587,7 @@ theorem isPathConnected_insert_disc (x : ℝ) {r : ℝ} (hr : 0 < r) :
   · let γ : Path (axisPt x) (ofPlane (x, r)) :=
       { toFun := fun t ↦ ofPlane (x, r * t)
         continuous_toFun := (continuous_ofPlane_vertical x).comp (by fun_prop)
-        source' := by simp [axisPt]
+        source' := by simp only [Icc.coe_zero, mul_zero, axisPt]
         target' := by simp }
     refine JoinedIn.symm ⟨γ, fun t ↦ ?_⟩
     change ofPlane (x, r * (t : ℝ)) ∈ insert (axisPt x) (disc x r)
@@ -603,7 +606,7 @@ theorem isPathConnected_compl_axis : IsPathConnected (ofPlane '' {q : ℝ × ℝ
     simp only [mem_ofPred_eq, Prod.snd_add, Prod.smul_snd, smul_eq_mul] at ha hb ⊢
     rcases hs.eq_or_lt with rfl | hs
     · simp only [zero_add] at hst
-      simp [hst, hb]
+      simp only [zero_mul, hst, one_mul, zero_add, hb]
     · positivity
   exact (hconv.isPathConnected ⟨(0, 1), by simp⟩).image' (continuousOn_ofPlane fun _ h ↦ h)
 
@@ -706,7 +709,7 @@ theorem cardinal_axis : #axis = 𝔠 := by
   · rintro ⟨p, hp⟩
     exact Subtype.ext (eq_axisPt hp).symm
   · intro x
-    simp
+    simp only [toPlane_axisPt]
 
 /-- **The `x`-axis is a closed discrete subset of cardinality `𝔠`.** -/
 theorem isClosed_discreteTopology_mk_axis : IsClosed axis ∧ DiscreteTopology axis ∧ #axis = 𝔠 :=
@@ -770,7 +773,7 @@ theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace Niemytzki :=
       nlinarith
     · rintro (h | h)
       · have := congrArg (fun p ↦ p.toPlane.2) h
-        simp [toPlane_ofPlane hq] at this
+        simp only [toPlane_ofPlane hq, toPlane_axisPt] at this
         linarith
       · rw [ofPlane_mem_disc_iff hq] at h
         simp only [planeDisc, mem_ofPred_eq] at h

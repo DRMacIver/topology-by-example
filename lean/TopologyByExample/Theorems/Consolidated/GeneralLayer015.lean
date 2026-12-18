@@ -140,7 +140,7 @@ theorem isTopologicalGroup_of_deltaNonmeager_of_continuousMul [RegularSpace G]
     (hG : DeltaNonmeager G) : IsTopologicalGroup G := by
   refine isTopologicalGroup_of_tendsto ?_ (tendsto_def.2 fun O hO => ?_)
   · rw [← nhds_prod_eq]
-    simpa [Function.uncurry_def] using (continuous_mul.tendsto ((1 : G), (1 : G)))
+    simpa only [Function.uncurry_def, mul_one] using (continuous_mul.tendsto ((1 : G), (1 : G)))
   obtain ⟨C, hC, hCc, hCO⟩ := exists_mem_nhds_isClosed_subset hO
   obtain ⟨U, hUo, h1U, hUU⟩ := exists_open_nhds_one_mul_subset hC
   obtain ⟨W, hWo, h1W, hW⟩ := exists_mul_inv_mem_closure hG hUo h1U
@@ -342,13 +342,13 @@ theorem isOpen_distCylinder (E : Finset ι) (c : ∀ i, M i) (ρ : ℝ) :
     IsOpen (distCylinder E c ρ) := by
   have : distCylinder E c ρ = ⋂ s ∈ E, (fun x : ∀ i, M i => x s) ⁻¹' Metric.ball (c s) ρ := by
     ext x
-    simp [distCylinder, Metric.mem_ball]
+    simp only [distCylinder, mem_ofPred_eq, mem_iInter, mem_preimage, Metric.mem_ball]
   rw [this]
   exact isOpen_biInter_finset fun s _ => Metric.isOpen_ball.preimage (continuous_apply s)
 
 /-- A cylinder of positive radius contains its centre. -/
 theorem mem_distCylinder_self (E : Finset ι) (c : ∀ i, M i) {ρ : ℝ} (hρ : 0 < ρ) :
-    c ∈ distCylinder E c ρ := fun s _ => by simpa using hρ
+    c ∈ distCylinder E c ρ := fun s _ => by simpa only [dist_self] using hρ
 
 /-- Cylinders shrink when coordinates are added or the radius decreases. -/
 theorem distCylinder_mono {E E' : Finset ι} {c : ∀ i, M i} {ρ ρ' : ℝ} (hE : E ⊆ E')
@@ -406,7 +406,7 @@ theorem exists_next_stage (a : ∀ i, M i) (P : (∀ i, M i) → Set (∀ i, M i
   refine ⟨⟨S.E ∪ I ∪ J, p, min (min ε (S.ρ / 2)) (η / 2), hρpos⟩, w, ?_, ?_, ?_, ?_,
     hBO hwB, ?_⟩
   · intro s hs
-    simp [hs]
+    simp only [Finset.union_assoc, Finset.mem_union, hs, true_or]
   · intro s hs
     have h1 := hηle s hs
     have h2 : min (min ε (S.ρ / 2)) (η / 2) ≤ η / 2 := min_le_right _ _
@@ -430,7 +430,7 @@ omit [∀ i, PseudoMetricSpace (M i)] in
 theorem stage_ρ_le (h0 : (S 0).ρ ≤ 1) (hρ : ∀ n, (S (n + 1)).ρ ≤ (S n).ρ / 2) (n : ℕ) :
     (S n).ρ ≤ (1 / 2) ^ n := by
   induction n with
-  | zero => simpa using h0
+  | zero => simpa only [one_div, pow_zero] using h0
   | succ n ih =>
     rw [pow_succ]
     linarith [hρ n]
@@ -449,7 +449,7 @@ theorem stage_dist_add_ρ_le (hE : ∀ n, (S n).E ⊆ (S (n + 1)).E)
     {m k : ℕ} (hmk : m ≤ k) {s : ι} (hs : s ∈ (S m).E) :
     dist ((S k).c s) ((S m).c s) + (S k).ρ ≤ (S m).ρ := by
   induction k, hmk using Nat.le_induction with
-  | base => simp
+  | base => simp only [dist_self, zero_add, Std.le_refl]
   | succ k hmk ih =>
     have hsk : s ∈ (S k).E := monotone_nat_of_le_succ hE hmk hs
     have := hc k s hsk
@@ -800,7 +800,7 @@ theorem exists_frontier_transcendental {V : Set (ℝ × ℂ)} (hV : IsOpen V) (h
       Transcendental (Algebra.adjoin ℚ T) p.2 := by
   set g : ℝ → ℝ × ℂ := fun a => (a, (a : ℂ)) with hg
   have hgc : Continuous g := continuous_id.prodMk Complex.continuous_ofReal
-  have hg0 : g 0 = 0 := by simp [g]
+  have hg0 : g 0 = 0 := by simp only [Complex.ofReal_zero, Prod.mk_eq_zero, and_self, g]
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp (hV.preimage hgc) 0
     (by rw [mem_preimage, hg0]; exact h0)
   have hI : #(Metric.ball (0 : ℝ) ε) = 𝔠 := by
@@ -821,7 +821,9 @@ theorem exists_frontier_transcendental {V : Set (ℝ × ℂ)} (hV : IsOpen V) (h
     rw [Metric.mem_ball, dist_zero_right] at hd
     have h1 : ‖(h 2).2‖ ≤ ‖h 2‖ := norm_snd_le _
     have h3 : |((h 2).2).im| ≤ ‖(h 2).2‖ := Complex.abs_im_le_norm _
-    have h4 : ((h 2).2).im = 2 := by simp [h]
+    have h4 : ((h 2).2).im = 2 := by simp only [Complex.ofReal_ofNat, Complex.add_im,
+        Complex.ofReal_im, Complex.mul_im, Complex.re_ofNat, Complex.I_im, mul_one,
+        Complex.im_ofNat, Complex.I_re, mul_zero, add_zero, zero_add, h]
     rw [h4] at h3
     norm_num at h3
     linarith
@@ -840,7 +842,7 @@ theorem mk_goodOpen_le : #GoodOpen ≤ 𝔠 := by
     apply Subtype.ext
     have key : ∀ β (hβ : β ∈ b), β ⊆ V.val ↔ β ⊆ W.val := fun β hβ => by
       have := congrArg (fun s : Set b => (⟨β, hβ⟩ : b) ∈ s) hVW
-      simpa using this
+      simpa only [mem_ofPred_eq, eq_iff_iff] using this
     rw [hb.open_eq_sUnion' V.property.1, hb.open_eq_sUnion' W.property.1]
     congr 1
     ext β
@@ -1065,8 +1067,12 @@ theorem mk_pt_zero_ne_mk_pt_one {t : unitInterval} (h0 : t ≠ 0) (h1 : t ≠ 1)
     mk (pt t 0) ≠ mk (pt t 1) := by
   rw [Ne, mk_eq_mk]
   by_cases ht : Irrational (t : ℝ)
-  · rw [code_of_irrational (z := pt t 0) ht, code_of_irrational (z := pt t 1) ht]; simp
-  · rw [code_of_rat (z := pt t 0) h0 h1 ht, code_of_rat (z := pt t 1) h0 h1 ht]; simp
+  · rw [code_of_irrational (z := pt t 0) ht, code_of_irrational (z := pt t 1) ht]; simp only [
+      Fin.isValue, ofLex_toLex, ↓reduceIte, one_ne_zero, Prod.mk.injEq, zero_ne_one, and_false,
+      not_false_eq_true]
+  · rw [code_of_rat (z := pt t 0) h0 h1 ht, code_of_rat (z := pt t 1) h0 h1 ht]; simp only [
+      Fin.isValue, ofLex_toLex, zero_ne_one, ↓reduceIte, Prod.mk.injEq, and_false,
+      not_false_eq_true]
 
 /-- Every point of `Space` is the class of `(t, 0)` or of `(t, 1)` for some `t`. -/
 theorem mk_eq_or (z : Base) :
@@ -1611,7 +1617,7 @@ theorem continuous_toCM : Continuous toCM :=
 
 /-- The map to `C(I, I)` is injective. -/
 theorem toCM_injective : Injective toCM := fun f g h =>
-  ext fun x => by simpa using DFunLike.congr_fun h x
+  ext fun x => by simpa only [coe_toCM] using DFunLike.congr_fun h x
 
 /-- The topology of `IntervalGroup` is induced by the map to `C(I, I)`. -/
 theorem isEmbedding_toCM : Topology.IsEmbedding toCM :=
@@ -1644,7 +1650,7 @@ theorem isOpen_ball (ε : ℝ) : IsOpen {g : IntervalGroup | dist g.toCM (Contin
 /-- The identity lies in every ball of positive radius around itself. -/
 theorem one_mem_ball {ε : ℝ} (hε : 0 < ε) :
     (1 : IntervalGroup) ∈ {g : IntervalGroup | dist g.toCM (ContinuousMap.id I) < ε} := by
-  simpa using hε
+  simpa only [mem_ofPred_eq, toCM_one, dist_self] using hε
 
 /-- Every open neighbourhood of the identity contains a ball for the supremum distance. -/
 theorem exists_ball_subset {U : Set IntervalGroup} (hU : IsOpen U) (h1 : (1 : IntervalGroup) ∈ U) :
@@ -1737,7 +1743,7 @@ private theorem exists_block {t : ℝ} (ht : 0 ≤ t) :
   refine ⟨Nat.find h, ?_, Nat.find_spec h⟩
   by_cases hz : Nat.find h = 0
   · rw [hz]
-    simpa [start] using ht
+    simpa only [start, CharP.cast_eq_zero, zero_add, mul_one] using ht
   · let n := Nat.find h - 1
     have hn : Nat.find h = n + 1 := by dsimp [n]; omega
     rw [hn]
@@ -1824,16 +1830,16 @@ theorem eventually_ramp_eq_zero_or_eq_one {a b : OmegaOne} (hab : a < b) :
     simp only [mem_Icc, not_and_or, not_le] at hm
     obtain hlt | hgt := hm
     · have hle : 1 ≤ y - (t : ℝ) := by
-        dsimp [leftEnd] at hlt
+        dsimp only [leftEnd] at hlt
         have hyL := hy.1
-        dsimp [leftEnd] at hyL
+        dsimp only [leftEnd] at hyL
         linarith
       rw [dist_comm, Real.dist_eq, abs_of_nonneg (by linarith : 0 ≤ y - (t : ℝ))]
       exact hle
     · have hle : 1 ≤ (t : ℝ) - y := by
-        dsimp [rightEnd] at hgt
+        dsimp only [rightEnd] at hgt
         have hyR := hy.2
-        dsimp [rightEnd] at hyR
+        dsimp only [rightEnd] at hyR
         linarith
       rw [Real.dist_eq, abs_of_nonneg (by linarith : 0 ≤ (t : ℝ) - y)]
       exact hle

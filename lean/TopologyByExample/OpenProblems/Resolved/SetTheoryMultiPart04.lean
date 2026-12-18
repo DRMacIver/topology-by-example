@@ -277,7 +277,7 @@ private theorem malykhin_base_isAdmissible : IsAdmissible (Set.range tailSubgrou
     have hle : Classical.choose (hex (tailSubgroup n) hHF) ≤ N := by
       have h1 := Finset.le_sup (f := fun H =>
         if h : ∃ n, tailSubgroup n = H then Classical.choose h else 0) hHF
-      simpa [dite_eq_left (hex (tailSubgroup n) hHF)] using h1
+      simpa only [ge_iff_le, exists_apply_eq_apply, ↓reduceDIte] using h1
     have hspec : tailSubgroup (Classical.choose (hex (tailSubgroup n) hHF)) = tailSubgroup n :=
       Classical.choose_spec (hex (tailSubgroup n) hHF)
     rw [← hspec]
@@ -372,7 +372,8 @@ private theorem exists_decreasing_subgroup_base {ℱ : Set (Subgroup MalykhinG)}
   · intro n
     induction n with
     | zero =>
-      have : D 0 = (enumK 0).val := by simp [D]
+      have : D 0 = (enumK 0).val := by simp only [Finset.mem_range, Order.lt_add_one_iff,
+          nonpos_iff_eq_zero, iInf_iInf_eq_left, D]
       rw [this]; exact (enumK 0).property
     | succ k ih =>
       have : D (k + 1) = D k ⊓ (enumK (k + 1)).val := by
@@ -455,8 +456,8 @@ private theorem malykhin_extension_step {ℱ : Set (Subgroup MalykhinG)}
     ⟨Fin.snoc (α := fun _ => MalykhinG) st.val y, by
       refine ⟨fun i => ?_, fun S hS => ?_, fun S hS => ?_⟩
       · refine Fin.lastCases ?_ (fun j => ?_) i
-        · simpa using hy.1
-        · simpa using st.property.1 j
+        · simpa only [Fin.val_last, ne_eq, Fin.snoc_last] using hy.1
+        · simpa only [Fin.val_castSucc, ne_eq, Fin.snoc_castSucc] using st.property.1 j
       · let S₀ : Finset (Fin k) := Finset.univ.filter (fun j : Fin k => j.castSucc ∈ S)
         have hprod_no := prod_snoc_erase_last st.val y S
         by_cases hlast : Fin.last k ∈ S
@@ -527,7 +528,7 @@ private theorem malykhin_extension_step {ℱ : Set (Subgroup MalykhinG)}
       exact ih i
   have hy_eq : ∀ k (i : Fin k), (seq k).val i = y i.val := fun k i => by
     have := hseq_agree (i.val + 1) k (Nat.succ_le_of_lt i.isLt) (Fin.last i.val)
-    simpa [y] using this
+    simpa only [ne_eq, Fin.val_last, Fin.eta, y] using this
   have hy_in_D : ∀ k, y k ∈ D k := fun k => (seq (k + 1)).property.1 (Fin.last k)
   have hy_inj : Injective y := by
     intro a b hab
@@ -649,7 +650,7 @@ theorem arhangelskiiExtremallyDisconnectedGroup_of_ch (hch : (𝔠 : Cardinal.{0
         refine le_antisymm (Cardinal.mk_le_aleph0_iff.mpr inferInstance) ?_
         have hinj : Injective (fun n : ℕ => (⟨{n}⟩ : MalykhinG)) := fun a b h =>
           Finset.singleton_injective (congrArg MalykhinG.s h)
-        simpa using Cardinal.mk_le_of_injective hinj
+        simpa only [ge_iff_le, Cardinal.mk_eq_aleph0] using Cardinal.mk_le_of_injective hinj
       rw [Cardinal.mk_set, hinf, Cardinal.two_power_aleph0]
     rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id, hset, hch, mk_omegaOne,
       Cardinal.mul_eq_self Cardinal.aleph0_lt_aleph_one.le]
@@ -1179,7 +1180,7 @@ private theorem mk_dowkerPt : #DowkerPt = ℵ₁ := by
 private theorem countable_Iic_w1 (γ : W1) : (Set.Iic γ).Countable := by
   have h1 : (Set.Iio γ).Countable := to_countable (Set.Iio γ)
   have h2 : Set.Iic γ = insert γ (Set.Iio γ) := by
-    ext x; simp [le_iff_eq_or_lt]
+    ext x; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio]
   rw [h2]
   exact h1.insert γ
 
@@ -1864,12 +1865,14 @@ private theorem normalSpace_dowkerTop (pd : PairDiamond) :
       have hHrow : ∃ n₁ : ℕ, ¬ ({p ∈ H | p.row = n₁}).Countable := by
         by_contra hall
         push Not at hall
-        have hunion : H = ⋃ n : ℕ, {p ∈ H | p.row = n} := by ext p; simp
+        have hunion : H = ⋃ n : ℕ, {p ∈ H | p.row = n} := by ext p; simp only [mem_iUnion,
+            mem_ofPred_eq, exists_and_left, ↓existsAndEq, and_true]
         exact hHc (hunion ▸ Set.countable_iUnion hall)
       have hKrow : ∃ n₂ : ℕ, ¬ ({p ∈ K | p.row = n₂}).Countable := by
         by_contra hall
         push Not at hall
-        have hunion : K = ⋃ n : ℕ, {p ∈ K | p.row = n} := by ext p; simp
+        have hunion : K = ⋃ n : ℕ, {p ∈ K | p.row = n} := by ext p; simp only [mem_iUnion,
+            mem_ofPred_eq, exists_and_left, ↓existsAndEq, and_true]
         exact hKc (hunion ▸ Set.countable_iUnion hall)
       obtain ⟨n₁, hn₁⟩ := hHrow
       obtain ⟨n₂, hn₂⟩ := hKrow

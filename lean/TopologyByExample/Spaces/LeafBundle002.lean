@@ -669,13 +669,14 @@ private theorem puncturedRP2 (x : RealProjectivePlane) :
   let q : EuclSphere 2 := ⟨-p.val, by simp⟩
   have h : ofSphere ⁻¹' ({ofSphere p}ᶜ : Set RealProjectivePlane) = {p, q}ᶜ := by
     ext z
-    simp [ofSphere_eq_iff, q, Subtype.ext_iff]
+    simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, ofSphere_eq_iff,
+        Subtype.ext_iff, not_or, Nat.reduceAdd, mem_insert_iff, q]
   rw [← Set.image_preimage_eq ({ofSphere p}ᶜ : Set RealProjectivePlane) surjective_ofSphere, h]
   exact (Sphere.isPreconnected_compl_pair p q).image _ continuous_ofSphere.continuousOn
 
 private theorem puncturedSphere (x : EuclSphere 2) :
     IsPreconnected ({x}ᶜ : Set (EuclSphere 2)) := by
-  simpa using Sphere.isPreconnected_compl_pair x x
+  simpa only [mem_singleton_iff, insert_eq_of_mem] using Sphere.isPreconnected_compl_pair x x
 
 /-- The sphere with an oscillating cylinder. -/
 abbrev WSphere := Attach (point (EuclSphere 2))
@@ -1417,7 +1418,9 @@ private theorem card_target (r : Req) : #r.target = 𝔠 := by
   obtain ⟨f, hf, -, hi⟩ := h.exists_nat_bool_injection_of_not_countable r.property.2
   refine le_antisymm ((mk_set_le _).trans_eq mk_I) ?_
   let g : (ℕ → Bool) → r.target := fun n ↦ ⟨f n, hf (mem_range_self _)⟩
-  simpa using mk_le_of_injective (f := g) fun _ _ h ↦ hi (congrArg Subtype.val h)
+  simpa only [ge_iff_le, mk_pi, mk_fintype, Fintype.card_bool, Nat.cast_ofNat, prod_const,
+      lift_eq_id, id_eq, mk_eq_aleph0,
+      two_power_aleph0] using mk_le_of_injective (f := g) fun _ _ h ↦ hi (congrArg Subtype.val h)
 
 /-- Left isolated points, rationals and used abscissae. -/
 def exceptions (r : Req) :=
@@ -1483,7 +1486,7 @@ theorem prior_wf : WellFounded Prior := by
     · subst s
       exact (r.tag_spec.2.1 (.inr hx)).elim
     · exact ((s.tag_spec.2.2 r H).1 hx).elim
-  · simp [rank, h]
+  · simp only [h, ↓reduceDIte, WithBot.bot_lt_coe, rank]
 
 /-- The sequences alternate in the construction. -/
 def side (r : Req) (n : ℕ) : ℕ → D := if n % 2 = 0 then r.left else r.right
@@ -1627,7 +1630,7 @@ theorem level_lt (p : Panel) (x y : I) : level p x y < 1 := by
 /-- Upper fibres have strictly positive height. -/
 theorem level_pos {p : Panel} {x : I} (h : (p x).1 = false) (y : I) :
     0 < level p x y := by
-  simpa [level, h] using ((p x).2 y).property.1
+  simpa only [level, h, Bool.false_eq_true, ↓reduceIte] using ((p x).2 y).property.1
 
 variable {p q : Panel} {a b : I}
 
@@ -1659,11 +1662,11 @@ def splice (p q : Panel) (a b : I) : Panel := fun x ↦
 
 /-- The left panel remains unchanged up to the first cut. -/
 theorem splice_left {x : I} (h : x ≤ a) : splice p q a b x = p x := by
-  simp [splice, h]
+  simp only [splice, h, ↓reduceDIte]
 
 /-- The right panel remains unchanged from the second cut onwards. -/
 theorem splice_right (hab : a < b) {x : I} (h : b ≤ x) : splice p q a b x = q x := by
-  simp [splice, (hab.trans_le h).not_ge, h]
+  simp only [splice, (hab.trans_le h).not_ge, ↓reduceDIte, h]
 
 /-- The only lower points after splicing occur strictly inside the retained parts. -/
 theorem splice_lower (ha : (p a).1 = false) (hb : (q b).1 = false)
@@ -1688,7 +1691,7 @@ private theorem splice_formula (ha : (p a).1 = false) (hb : (q b).1 = false) (x 
   · rfl
   split
   · rfl
-  · simp [ha, hb]
+  · simp only [Bool.false_eq_true, ↓reduceIte, ha, hb]
 
 /-- A common strict upper bound at the cuts holds throughout the gap. -/
 theorem splice_bound (ha : (p a).1 = false) (hb : (q b).1 = false)
@@ -1738,9 +1741,11 @@ theorem Good.splice_good (hp : Good p) (hq : Good q) (hab : a < b)
     refine hp.cont.if_le (hq.cont.if_le hc continuous_const continuous_fst ?_)
       continuous_fst continuous_const ?_
     · intro d hd
-      simp [mix, ← hd, hn, mul_div_cancel_left₀]
+      simp only [← hd, mix, sub_self, zero_mul, zero_add, ne_eq, hn, not_false_eq_true,
+          mul_div_cancel_left₀]
     · intro d hd
-      simp [hd, hab.not_ge, mix, hn, mul_div_cancel_left₀]
+      simp only [hd, hab.not_ge, ↓reduceIte, mix, sub_self, zero_mul, add_zero, ne_eq, hn,
+          not_false_eq_true, mul_div_cancel_left₀]
   thin x hx ε hε := by
     rcases splice_lower ha hb hx with ⟨hl, hh⟩ | ⟨hr, hh⟩
     · filter_upwards [gt_mem_nhds hl, hp.thin x hh ε hε] with t ht hh'
@@ -1774,13 +1779,13 @@ def basic (a : I) : Panel := fun x ↦
       · exact (mul_lt_of_lt_one_right hn (by linarith [y.property.2])).trans hl⟩)
 
 /-- The default chart has the required central fibre. -/
-theorem basic_at (a : I) : basic a a = (true, id) := by simp [basic]
+theorem basic_at (a : I) : basic a a = (true, id) := by simp only [basic, ↓reduceDIte]
 
 /-- The same formula for collapsed height works across the central fibre. -/
 theorem basic_level (a x y : I) : level (basic a) x y = |x.val - a.val| * ((y.val + 1) / 2) := by
   by_cases h : x = a
-  · simp [h, level, basic_at]
-  · simp [level, basic, h]
+  · simp only [level, h, basic_at, ↓reduceIte, sub_self, abs_zero, zero_mul]
+  · simp only [level, basic, h, ↓reduceDIte, Bool.false_eq_true, ↓reduceIte]
 
 /-- The default chart is regular. -/
 theorem basic_good (a : I) : Good (basic a) where
@@ -1796,14 +1801,15 @@ theorem basic_good (a : I) : Good (basic a) where
       (add_lt_add_left (show y.val < z.val from hy) _) (by norm_num)) hn
   small := (countable_singleton a).mono fun x hx ↦ by
     by_contra hn
-    simp [supp, basic, show x ≠ a from hn] at hx
+    simp only [supp, basic, mem_ofPred_eq, show x ≠ a from hn, ↓reduceDIte,
+        Bool.false_eq_true] at hx
   cont := by
     simp_rw [basic_level]
     fun_prop
   thin x hx ε hε := by
     have he : x = a := by
       by_contra hn
-      simp [supp, basic, hn] at hx
+      simp only [supp, basic, mem_ofPred_eq, hn, ↓reduceDIte, Bool.false_eq_true] at hx
     subst x
     filter_upwards [Metric.ball_mem_nhds a hε] with t ht
     intro y
@@ -1992,7 +1998,8 @@ def assemble : Panel := fun x ↦
   if h : x < a then s.stage (s.reaches h).choose x else basic a x
 
 /-- The limit fibre is mapped onto the entire lower fibre. -/
-theorem anchor : s.assemble a = (true, id) := by simp [assemble, basic_at]
+theorem anchor : s.assemble a = (true, id) := by simp only [assemble, lt_self_iff_false,
+    ↓reduceDIte, basic_at]
 
 /-- Below a right cut the final parametrisation equals that finite gluing. -/
 theorem assemble_stage {x : I} {n : ℕ} (hx : x ≤ s.r n) :
@@ -2021,7 +2028,7 @@ theorem assemble_below {x : I} (hx : x < a) :
 theorem assemble_above {x : I} (hx : a < x) :
     s.assemble =ᶠ[𝓝 x] basic a := by
   filter_upwards [lt_mem_nhds hx] with t ht
-  simp [assemble, (show a < t from ht).not_gt]
+  simp only [assemble, (show a < t from ht).not_gt, ↓reduceDIte]
 
 /-- Each noncentral lower fibre locally comes from one of the panels. -/
 theorem lower {x : I} (hx : x ∈ supp s.assemble) (hne : x ≠ a) :
@@ -2032,7 +2039,8 @@ theorem lower {x : I} (hx : x ∈ supp s.assemble) (hne : x ≠ a) :
     rw [hn.eq_of_nhds] at hx
     obtain ⟨i, hi, he⟩ := s.stage_lower n hx
     exact ⟨i, hi, hn.trans he⟩
-  · simp [supp, (s.assemble_above h).eq_of_nhds, basic, hne] at hx
+  · simp only [supp, mem_ofPred_eq, (s.assemble_above h).eq_of_nhds, basic, hne, ↓reduceDIte,
+      Bool.false_eq_true] at hx
 
 private theorem stage_bound {ε : ℝ} {N : ℕ} (h : ∀ n ≥ N, bound n < ε)
     {x : I} (hx : s.r N < x) (n : ℕ) (hn : x ≤ s.r n) (y : I) :
@@ -2175,10 +2183,11 @@ private theorem upper_panel (v : I) (n : ℕ) (h : v.val < bound (n + 1)) :
   refine ⟨p, ?_, fun _ ↦ ⟨rfl, Subtype.ext (by norm_num [p, g, mid])⟩, fun _ y ↦ (hm y).2⟩
   refine ⟨fun _ y z hy ↦ mul_lt_mul_of_pos_left
     (add_lt_add_left (show y.val < z.val from hy) _) hv, ?_, ?_, ?_⟩
-  · simp [supp, p]
+  · simp only [supp, Bool.false_eq_true, ofPred_false, countable_empty, p]
   · simp only [level, p, g, Bool.false_eq_true, ↓reduceIte]
     fun_prop
-  · simp [supp, p]
+  · simp only [supp, Bool.false_eq_true, ofPred_false, mem_empty_iff_false, Subtype.forall,
+      mem_Ioo, forall_and_index, IsEmpty.forall_iff, implies_true, p]
 
 
 private theorem lower_strips {r : Req} (w : Witness r) (c : ∀ n, Chart (w.d n).1) :
@@ -2189,7 +2198,7 @@ private theorem lower_strips {r : Req} (w : Witness r) (c : ∀ n, Chart (w.d n)
   have good (n) : Good (p n) := (c n).good.reparam_good _
   have small (n) : {t | ∀ y, level (p n) t y < bound n} ∈ 𝓝 (z n) := by
     apply (good n).thin _ _ _ (bound_pos n)
-    simp [supp, p, z, reparam, (c n).anchor]
+    simp only [supp, reparam, mem_ofPred_eq, (c n).anchor, p, z]
   choose u v hu hv using fun n ↦ mem_nhds_iff_exists_Ioo_subset.mp (small n)
   have hz (n : ℕ) : z n < z (n + 1) := w.inc (Nat.lt_succ_self n)
   choose b hb hb' using fun n ↦ (good n).gap (lt_min (hu n).2 (hz n))
@@ -2230,7 +2239,7 @@ theorem next_chart (a : I) (old : ∀ b, Prior b a → Chart b) :
     cases hk : r.kind with
     | false =>
       have h₁ (n) : (w.d n).2.val < bound (n + 1) := by
-        simpa [place, hk] using w.height n
+        simpa only [place, hk, Bool.false_eq_true, ↓reduceIte] using w.height n
       choose p hp he hh using fun n ↦ upper_panel _ n (h₁ n)
       let z (n : ℕ) := (w.d n).1
       let s : Strips r.tag := ⟨p, z, z, hp, fun _ ↦ le_rfl, fun n ↦ w.inc (Nat.lt_succ_self n),
@@ -2249,7 +2258,7 @@ theorem next_chart (a : I) (old : ∀ b, Prior b a → Chart b) :
       refine ⟨⟨s.assemble, s.assemble_good, s.anchor⟩, ⟨w, fun n ↦ ?_⟩, ?_⟩
       · change (s.assemble _).1 = _ ∧ (s.assemble _).2 _ = _
         rw [s.assemble_strip (hs n).1, (hs n).2]
-        simp [reparam, hk, (c n).anchor, changeHeight_mid]
+        simp only [reparam, (c n).anchor, CompTriple.comp_eq, hk, changeHeight_mid, and_self]
       · intro x hx hn
         obtain ⟨n, -, he⟩ := s.lower hx hn
         rw [(hs n).2] at he
@@ -2257,7 +2266,7 @@ theorem next_chart (a : I) (old : ∀ b, Prior b a → Chart b) :
   · refine ⟨⟨basic a, basic_good a, basic_at a⟩, fun r hr ↦ (h ⟨r, hr⟩).elim, ?_⟩
     intro x hx hn
     change x ∈ supp (basic a) at hx
-    simp [supp, basic, hn] at hx
+    simp only [supp, basic, mem_ofPred_eq, hn, ↓reduceDIte, Bool.false_eq_true] at hx
 
 /-- The charts of the manifold. -/
 def chart : ∀ a, Chart a :=
@@ -2345,16 +2354,17 @@ theorem sheet_good (i : Option I) : Good (sheet i) := by
   | some a => exact (chart a).good
   | none =>
     refine ⟨fun _ ↦ strictMono_id, ?_, ?_, ?_⟩
-    · simp [supp, sheet]
+    · simp only [supp, sheet, Bool.false_eq_true, ofPred_false, countable_empty]
     · exact continuous_subtypeVal.comp continuous_snd
-    · simp [supp, sheet]
+    · simp only [supp, sheet, Bool.false_eq_true, ofPred_false, mem_empty_iff_false,
+        Subtype.forall, mem_Ioo, forall_and_index, IsEmpty.forall_iff, implies_true]
 
 /-- Any chart meeting a lower fibre inherits its central parametrisation. -/
 theorem sheet_inherits {i : Option I} {x : I} (h : x ∈ supp (sheet i)) :
     Inherits (sheet i) (chart x).p x := by
   cases i with
   | some a => exact inherits a x h
-  | none => simp [supp, sheet] at h
+  | none => simp only [supp, sheet, Bool.false_eq_true, ofPred_false, mem_empty_iff_false] at h
 
 /-- Distinct chart parameters give distinct points. -/
 theorem run_inj {p : Panel} (hp : Good p) : Function.Injective (run p) := by
@@ -2365,7 +2375,7 @@ theorem run_inj {p : Panel} (hp : Good p) : Function.Injective (run p) := by
 
 /-- The centred chart covers its whole lower fibre. -/
 theorem run_anchor (a y : I) : run (sheet (some a)) (a, y) = incl true (a, y) := by
-  simp [run, sheet, (chart a).anchor]
+  simp only [run, sheet, (chart a).anchor, id_eq]
 
 /-- The charts cover the two squares. -/
 theorem run_cover (z : Space) : ∃ i d, run (sheet i) d = z := by
@@ -2426,17 +2436,17 @@ private theorem upper_overlap {p q : Panel} (hp : Good p) (hq : Good q)
   have h₃ : 0 < level q d.1 d.2 := (level_nonneg _ _ _).trans_lt hv'
   have h₄ : (p d.1).1 = false := by
     by_contra! hn
-    simp [level, Bool.eq_true_of_not_eq_false hn] at hw'
+    simp only [level, Bool.eq_true_of_not_eq_false hn, ↓reduceIte] at hw'
     exact h₃.not_ge hw'.le
   have h₅ : (q d.1).1 = false := by
     by_contra! hn
-    simp [level, Bool.eq_true_of_not_eq_false hn] at h₃
+    simp only [level, Bool.eq_true_of_not_eq_false hn, ↓reduceIte, lt_self_iff_false] at h₃
   have ht : Continuous (level p d.1) := hp.cont.comp (continuous_const.prodMk continuous_id)
   obtain ⟨t, ht', he'⟩ := vertical_ivt (hv.trans hw).le ht ⟨le_of_lt hv', le_of_lt hw'⟩
   refine ⟨(d.1, t), hs' ⟨hd, hsub ⟨hlv.trans_le ht'.1, ht'.2.trans_lt hwu⟩⟩, ?_⟩
   change level p d.1 t = level q d.1 d.2 at he'
-  simp [level, h₄, h₅] at he'
-  simp [run, h₄, h₅, Subtype.ext he']
+  simp only [level, h₄, Bool.false_eq_true, ↓reduceIte, h₅] at he'
+  simp only [run, h₄, Subtype.ext he', h₅]
 
 private theorem lower_overlap {i j : Option I} {x y z : I} (hb : (sheet i x).1 = true)
     (he : run (sheet i) (x, y) = run (sheet j) (x, z))
@@ -2450,12 +2460,12 @@ private theorem lower_overlap {i j : Option I} {x y z : I} (hb : (sheet i x).1 =
   let g : D → D := fun d ↦ (d.1, e.symm (f d.2))
   have hg : Continuous g := continuous_fst.prodMk
     (e.symm.continuous.comp (f.continuous.comp continuous_snd))
-  have hg' : g (x, z) = (x, y) := by simp [g, ← heq]
+  have hg' : g (x, z) = (x, y) := by simp only [← heq, OrderIso.symm_apply_apply, g]
   have ht : Tendsto g (𝓝 (x, z)) (𝓝 (x, y)) := hg' ▸ hg.tendsto _
   filter_upwards [ht hs, (continuous_fst.tendsto (x, z)).eventually he',
     (continuous_fst.tendsto (x, z)).eventually hf'] with d hd h₁ h₂
   refine ⟨g d, hd, ?_⟩
-  simp [g, run, h₁, h₂, reparam]
+  simp only [run, h₁, reparam, Function.comp_apply, OrderIso.apply_symm_apply, h₂, g]
 
 /-- The overlap conditions make each chart an open map. -/
 theorem open_run (i : Option I) : IsOpenMap (run (sheet i)) := by
@@ -2533,7 +2543,7 @@ theorem dense_upper : DenseRange (incl false) := by
   obtain ⟨x, hx, he⟩ := (sheet_good i).gap (hl.trans hu)
   refine ⟨run (sheet i) (x, b), hs' ⟨hsub hx, mem_of_mem_nhds hV⟩,
     (x, (sheet i x).2 b), ?_⟩
-  simp [run, he]
+  simp only [run, he]
 
 /-- A countable dense subset of the ordinary square suffices. -/
 theorem separable : SeparableSpace Space := dense_upper.separableSpace (continuous_run none)
@@ -2603,7 +2613,7 @@ private theorem limit_hits (r : Req) {S T : Set Space} (hs : IsClosed S) (ht : I
     rw [← run_anchor]
     exact ((continuous_run _).tendsto _).comp (w.lim.prodMk_nhds tendsto_const_nhds)
   have hf (n : ℕ) : f n = incl r.kind (w.d n) := by
-    simp [f, run, sheet, (hw n).1, (hw n).2]
+    simp only [run, sheet, (hw n).1, (hw n).2, Prod.mk.eta, f]
   constructor
   · have hd : Tendsto (fun n : ℕ ↦ 2 * n) atTop atTop :=
       tendsto_atTop_mono (fun n ↦ by simp only [id_eq]; omega) tendsto_id
@@ -2622,8 +2632,10 @@ private theorem trace_sequence {b : Bool} {s : Set D} (h : ¬(trace b s).Countab
   obtain ⟨t, hc, ht, hd⟩ := exists_countable_dense_subset s
   have hn : t.Nonempty := by
     by_contra! hn
-    have hs : s = ∅ := by simpa [hn] using hd
-    simp [trace, hs] at h
+    have hs : s = ∅ := by simpa only [hn, finite_empty, Finite.isClosed, IsClosed.closure_eq,
+        subset_empty_iff] using hd
+    simp only [trace, hs, image_empty, finite_empty, Finite.isClosed, IsClosed.closure_eq,
+        preimage_empty, countable_empty, not_true_eq_false] at h
   obtain ⟨u, rfl⟩ := hc.exists_eq_range hn
   have hp : Continuous (place b) := by
     cases b
@@ -2682,7 +2694,7 @@ private theorem upper_local {S : Set Space} (hs : IsClosed S) {U : Set I} (ho : 
   have hmem' : w.d n ∈ range u := by
     have hl' : r.left = u := rfl
     have hr' : r.right = u := rfl
-    simpa [side, hl', hr'] using w.mem n
+    simpa only [mem_range, side, hl', hr', ite_self] using w.mem n
   exact (hu hmem').1
 
 /-- Apart from countably many abscissae, every approach to the axis by upper

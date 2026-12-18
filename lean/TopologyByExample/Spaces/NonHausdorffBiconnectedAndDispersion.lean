@@ -271,14 +271,15 @@ theorem t1Space (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
     refine ⟨?_, fun d _ ↦ ?_⟩
     · have heq : S2MillerRefinements.MillerAttach.old ⁻¹'
           ({S2MillerRefinements.MillerAttach.old z}ᶜ : Set (MillerTwoLimitMadPsi hCH)) = {z}ᶜ := by
-        ext w; simp
+        ext w; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff,
+            S2MillerRefinements.MillerAttach.old.injEq]
       rw [heq]
       exact isClosed_singleton.isOpen_compl
     · let ε : ℝ := dist z.val (S2MillerRefinements.millerOffSeedPoint hCH)
       have hε : 0 < ε := dist_pos.mpr z.property
       refine ⟨univ, ε, 1, isOpen_univ, trivial, hε, zero_lt_one, le_rfl, fun w hw ↦ ?_⟩
       cases w with
-      | rem _ => simp
+      | rem _ => simp only [mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true]
       | old v =>
         intro hvz
         have hveq : v = z := by cases hvz; rfl
@@ -288,14 +289,15 @@ theorem t1Space (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
     refine ⟨?_, fun d hd ↦ ?_⟩
     · have heq : S2MillerRefinements.MillerAttach.old ⁻¹'
           ({S2MillerRefinements.MillerAttach.rem d₀}ᶜ : Set (MillerTwoLimitMadPsi hCH)) = univ := by
-        ext w; simp
+        ext w; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff,
+            reduceCtorEq, not_false_eq_true, mem_univ]
       rw [heq]
       exact isOpen_univ
     · have hne : d ≠ d₀ := fun h ↦ hd (congrArg S2MillerRefinements.MillerAttach.rem h)
       refine ⟨{d₀}ᶜ, 1, 1, isClosed_singleton.isOpen_compl, hne, zero_lt_one, zero_lt_one, le_rfl,
         fun w hw ↦ ?_⟩
       cases w with
-      | old _ => simp
+      | old _ => simp only [mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true]
       | rem d' =>
         intro hEq
         exact hw (by cases hEq; rfl)
@@ -371,7 +373,7 @@ private def circleArc (x y : CircleDoubledSequence) (hxy : x ≠ y) (θ : ℝ)
   let γ : unitInterval → Circle := fun t ↦ proj x * Circle.exp ((t : ℝ) * θ)
   have hγ_cont : Continuous γ :=
     continuous_const.mul (Circle.exp.continuous.comp (continuous_subtypeVal.mul continuous_const))
-  have hγ0 : γ 0 = proj x := by simp [γ]
+  have hγ0 : γ 0 = proj x := by simp only [Icc.coe_zero, zero_mul, Circle.exp_zero, mul_one, γ]
   have hγ1 : γ 1 = proj y := by
     dsimp only [γ]
     have h1 : ((1 : unitInterval) : ℝ) = 1 := rfl
@@ -556,7 +558,8 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CircleDoub
       have hre : (w : ℂ) = ↑‖(w : ℂ)‖ * Complex.exp (↑a * Complex.I) :=
         (Complex.norm_mul_exp_arg_mul_I (w : ℂ)).symm
       rw [hnorm, ha0] at hre
-      simpa using hre
+      simpa only [Circle.coe_one, Complex.ofReal_one, Complex.ofReal_zero, zero_mul,
+          Complex.exp_zero, mul_one] using hre
     let θ : ℝ := if 0 < a then a else a + 2 * Real.pi
     have hθ0 : 0 < θ := by
       dsimp only [θ]
@@ -583,7 +586,7 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CircleDoub
       · rw [Circle.exp_add, Circle.exp_two_pi, mul_one]
         exact hexp_a
     have hend : proj x * Circle.exp θ = proj y := by
-      rw [hexp]; simp [w]
+      rw [hexp]; simp only [mul_inv_cancel_left, w]
     obtain ⟨p, hp_inj⟩ := circleArc x y hxy θ hθ0 hθ2pi hend
     exact ⟨p, hp_inj⟩
 
@@ -662,7 +665,8 @@ theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConne
   have hWo : IsOpen W :=
     isOpen_lt continuous_const
       (Complex.continuous_re.comp (continuous_subtypeVal.comp continuous_proj))
-  have h1W : pt 1 ∈ W := by simp [W, proj]
+  have h1W : pt 1 ∈ W := by simp only [proj, mem_ofPred_eq, Circle.coe_one, Complex.one_re,
+      zero_lt_one, W]
   obtain ⟨V, hVo, h1V, hVW, hV_arc⟩ := hLA.exists_open (pt 1) W hWo h1W
   obtain ⟨ε, hε, hball⟩ := hVo.1 1 h1V
   have hex_n : ∃ n : ℕ, dist (seqPt n) 1 < ε := by
@@ -673,7 +677,7 @@ theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConne
       rw [hfun]
       exact tendsto_inv_atTop_zero.comp h1
     have hseq : Tendsto seqPt atTop (𝓝 (1 : Circle)) := by
-      have h0 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp
+      have h0 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp only [Circle.exp_zero]
       rw [← h0]
       exact (Circle.exp.continuous.tendsto 0).comp hang
     obtain ⟨n, hn⟩ := eventually_atTop.mp (Metric.tendsto_nhds.mp hseq ε hε)
@@ -685,7 +689,7 @@ theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConne
     have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
     have hm_mem : seqAngle m ∈ Icc (0 : ℝ) 1 :=
       ⟨(seqAngle_pos' m).le, (seqAngle_le_quarter' m).trans (by norm_num)⟩
-    have h1 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp
+    have h1 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp only [Circle.exp_zero]
     exact (seqAngle_pos' m).ne' (Circle.exp_injOn_Icc hlt hm_mem h0 (hm.symm.trans h1.symm))
   have hne : (⟨pt (seqPt n), hptV⟩ : V) ≠ ⟨twin n, htwV⟩ := fun h ↦ by
     have := congrArg Subtype.val h; cases this
@@ -757,7 +761,8 @@ theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConne
           ⟨(seqAngle_pos' n).le, (seqAngle_le_quarter' n).trans (by norm_num)⟩ hproj
         dsimp only [seqAngle] at h1
         have hinv : (k : ℝ) + 4 = (n : ℝ) + 4 := by
-          have := congrArg Inv.inv h1; simpa [one_div] using this
+          have := congrArg Inv.inv h1; simpa only [add_left_inj, Nat.cast_inj, one_div,
+              inv_inv] using this
         exact_mod_cast (show (k : ℝ) = (n : ℝ) by linarith)
       subst hkn
       have : p mid = p 1 := Subtype.ext (by rw [p.target, hpm])

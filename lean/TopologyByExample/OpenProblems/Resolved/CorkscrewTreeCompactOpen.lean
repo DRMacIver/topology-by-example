@@ -249,7 +249,7 @@ abbrev HOrd := UltrafilterCorkscrew.HalfCorkscrew.Ord
 def Good (y : UltrafilterPlank) : Prop := y ∉ UltrafilterPlank.H ∧ y ∉ UltrafilterPlank.K
 
 theorem slot_good {y : UltrafilterPlank} (hy : Good y) (k : ℕ) : slot k y = k := by
-  simp [slot, hy.1, hy.2]
+  simp only [slot, hy.1, ↓reduceIte, hy.2]
 
 theorem eq_of_chart_eq {k : ℕ} {y y' : UltrafilterPlank} (hy : Good y)
     (h : chart k y' = chart 1 y) : k = 1 ∧ y' = y := by
@@ -263,7 +263,7 @@ theorem preimage_chart_image {C : Set UltrafilterPlank} (hC : ∀ y ∈ C, Good 
   constructor
   · rintro ⟨y, hy, h⟩
     obtain ⟨rfl, rfl⟩ := eq_of_chart_eq (hC y hy) h.symm
-    simpa using hy
+    simpa only [↓reduceIte] using hy
   · intro h
     split_ifs at h with hk
     · subst hk; exact ⟨y', h, rfl⟩
@@ -274,7 +274,7 @@ theorem isOpen_chart_image {O : Set UltrafilterPlank} (hO : IsOpen O) (hG : ∀ 
   refine HalfCorkscrew.isOpen_iff.2 ⟨fun k ↦ ?_, fun h ↦ ?_⟩
   · rw [preimage_chart_image hG]; split_ifs; exacts [hO, isOpen_empty]
   · obtain ⟨y, -, h⟩ := h
-    simp [chart] at h
+    simp only [chart, reduceCtorEq] at h
 
 theorem isClosed_chart_image {C : Set UltrafilterPlank} (hC : IsClosed C)
     (hG : ∀ y ∈ C, Good y) : IsClosed (chart 1 '' C) := by
@@ -414,7 +414,7 @@ theorem inSub_copy {S : Set HC} (hS : PortFree S) (w : UltrafilterCorkscrewTree 
 theorem inSub_copy_root {S : Set HC} (hS : PortFree S) (x : HC) :
     InSub S (copy (root : UltrafilterCorkscrewTree B) x) ↔ x ∈ S := by
   rw [inSub_copy hS]
-  simp [InSub]
+  simp only [mem_range, not_exists, InSub, and_false, true_and, false_or]
 
 section Topo
 
@@ -425,7 +425,7 @@ theorem isOpen_inSub {S : Set HC} (hS : IsOpen S) (hPF : PortFree S) :
   classical
   refine UltrafilterCorkscrewTree.isOpen_iff.2 ⟨?_, fun w ↦ ?_⟩
   · have : UltrafilterCorkscrewTree.base ⁻¹' {v : UltrafilterCorkscrewTree B | InSub S v} = ∅ := by
-      ext; simp [InSub]
+      ext; simp only [preimage_ofPred_eq, InSub, ofPred_false, mem_empty_iff_false]
     rw [this]; exact isOpen_empty
   · have hT : IsOpen (range topPt)ᶜ := by
       rw [← image_univ]; exact (HalfCorkscrew.isClosed_topPts univ).isOpen_compl
@@ -499,7 +499,7 @@ theorem finite_bodies {K : Set (UltrafilterCorkscrewTree B)} (hK : IsCompact K) 
       rcases halfCorkscrew_cases x with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
       · exact Or.inr rfl
       · obtain ⟨w', -, hw'⟩ := hT hx
-        simp at hw'
+        simp only [copy_topPt, reduceCtorEq] at hw'
       · obtain ⟨w', -, hw'⟩ := hT hx
         rw [copy_ord] at hw'
         simp only [UltrafilterCorkscrewTree.child.injEq] at hw'
@@ -585,7 +585,7 @@ theorem F_G (hx : ∀ j, x ≠ A j) (v : UltrafilterCorkscrewTree B) : F m x (G 
     · subst h1
       by_cases h2 : p = A m
       · subst h2
-        simp [G, F, wb_ne_root]
+        simp only [G, ↓reduceIte, F, wb_ne_root]
       · simp only [G, F, h2, ↓reduceIte]
         rw [shift_shift A_injective, shift_eq_self A_injective]
         rintro j rfl
@@ -605,7 +605,7 @@ theorem F_G (hx : ∀ j, x ≠ A j) (v : UltrafilterCorkscrewTree B) : F m x (G 
         simp only [G, F, wb_ne_root, hq, ↓reduceIte]
         rw [shift_shift A_injective, shift_eq_self A_injective]
         intro j _
-        simp
+        simp only [Function.comp_apply, add_tsub_cancel_right]
       · have hg1 : G m x w ≠ root := fun h ↦ h1 (G_eq_root h)
         have hg2 : G m x w ≠ .child root x := fun h ↦ h3 (by rw [← ih, h, F_wb hx])
         simp only [G, F, h1, h3, hg1, hg2, ih, ↓reduceIte]
@@ -636,7 +636,7 @@ theorem G_F (hx : ∀ j, x ≠ A j) (v : UltrafilterCorkscrewTree B) : G m x (F 
       · subst h3
         by_cases h2 : p = A 0
         · subst h2
-          simp [F, G, wb_ne_root]
+          simp only [F, wb_ne_root, ↓reduceIte, G]
         · simp only [F, G, wb_ne_root, h2, ↓reduceIte]
           rw [shift_shift A_injective, shift_eq_self A_injective]
           rintro j rfl
@@ -1013,7 +1013,7 @@ theorem good_mkCoe (x : OmegaOne) (r : ℕ) : Good (mkCoe x (r : OnePoint ℕ)) 
 
 theorem chart_good {y : DeletedTychonoffPlank} (hy : Good y) :
     gluing.chart 0 y = (.point 0 y : Cork) := by
-  simp [DoubleJones.Data.chart, DoubleJones.Data.slot, hy.1, hy.2]
+  simp only [DoubleJones.Data.chart, DoubleJones.Data.slot, hy.1, ↓reduceIte, hy.2]
 
 theorem chart_pl (j r : ℕ) : gluing.chart 0 (pl j r) = (.point 0 (pl j r) : Cork) :=
   chart_good (good_mkCoe _ _)
@@ -1513,7 +1513,7 @@ theorem F_G (v : Node B) : F m i (G m i v) = v := by
         rw [G_childAt_wb hq, F_childAt_wb (isPt_shift hq), ite_eq_right hne,
           shift_shift a'_injective, shift_eq_self a'_injective]
         intro j _
-        simp
+        simp only [Function.comp_apply, add_tsub_cancel_right]
       · have hg1 : G m i w ≠ root := fun h ↦ h1 (G_eq_root h)
         have hg2 : G m i w ≠ wb i := fun h ↦ h3 (by rw [← ih, h, F_wb])
         rw [G_childAt_other h1 h3 hq, F_childAt_other hg1 hg2 hq, ih]

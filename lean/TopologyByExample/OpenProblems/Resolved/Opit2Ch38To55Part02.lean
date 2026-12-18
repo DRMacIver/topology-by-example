@@ -1361,10 +1361,10 @@ lemma finite_reflection_tests (b : ℕ → H) (hb : Orthonormal ℂ b) (F : Fins
   refine ⟨⟨i,Finset.mem_range.mp hi⟩,fun v hv => (comm_test (hb.1 i) g v).trans_lt ?_⟩
   have hq : q i v < c^2 :=
     (Finset.single_le_sum (f := q i) (fun j _ => by dsimp [q]; positivity) hv).trans_lt he
-  dsimp [q] at hq
+  dsimp only [q] at hq
   have a : ‖inner ℂ (b i) v‖ < c := by nlinarith [sq_nonneg ‖inner ℂ (b i) (g⁻¹ v)‖]
   have a' : ‖inner ℂ (b i) (g⁻¹ v)‖ < c := by nlinarith [sq_nonneg ‖inner ℂ (b i) v‖]
-  dsimp [c] at a a'
+  dsimp only [c] at a a'
   linarith
 
 end TopologyByExample.OpenProblems.Solutions.UnitaryTransversals
@@ -1969,7 +1969,7 @@ def firstRow : C(UnitaryMatrix 2, ThreeSphere) where
       rw [sq, ← Quaternion.normSq_eq_norm_mul_self, Quaternion.normSq_def']
       have h := congrArg Complex.re (A.property 0 0)
       norm_num [Fin.sum_univ_two, Complex.star_def] at h
-      dsimp
+      dsimp only [RCLike.star_def, Fin.isValue]
       linarith⟩
   continuous_toFun := by
     let coords : UnitaryMatrix 2 → Fin 4 → ℝ := fun A ↦

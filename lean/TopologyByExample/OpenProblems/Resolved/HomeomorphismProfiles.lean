@@ -1781,7 +1781,7 @@ private theorem smul_def (a : DInf) (x : ℤ) :
 
 private instance : Countable DInf :=
   Function.Injective.countable (f := fun a : DInf ↦ (a.sgn, a.shift)) fun a b h ↦ by
-    cases a; cases b; simp_all
+    cases a; cases b; simp_all only [Prod.mk.injEq]
 
 private instance : Infinite DInf :=
   Infinite.of_injective (fun n : ℤ ↦ (⟨false, n⟩ : DInf)) fun _ _ h ↦ by injection h
@@ -2149,7 +2149,7 @@ private theorem smul_def (a : ZDInf) (p : ℤ × ℤ) :
 
 private instance : Countable ZDInf :=
   Function.Injective.countable (f := fun a : ZDInf ↦ (a.dx, a.dy)) fun a b h ↦ by
-    cases a; cases b; simp_all
+    cases a; cases b; simp_all only [Prod.mk.injEq]
 
 private instance : Infinite ZDInf :=
   Infinite.of_injective (fun n : ℤ ↦ (⟨n, 1⟩ : ZDInf)) fun _ _ h ↦ by injection h

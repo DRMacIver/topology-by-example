@@ -169,22 +169,22 @@ lemma conv_single_single {X Y Z : D} (i j : ℤ) (a : D.Mor X Y) (b : D.Mor Y Z)
 lemma conv_assoc {X Y Z T : D} (f : ℤ →₀ D.Mor X Y) (g : ℤ →₀ D.Mor Y Z) (h : ℤ →₀ D.Mor Z T) :
     conv (conv f g) h = conv f (conv g h) := by
   induction f using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero, AddMonoidHom.zero_apply]
   | add f f' hf hf' => simp only [map_add, AddMonoidHom.add_apply, hf, hf']
   | single i a =>
     induction g using Finsupp.induction_linear with
-    | zero => simp
+    | zero => simp only [map_zero, AddMonoidHom.zero_apply]
     | add g g' hg hg' => simp only [map_add, AddMonoidHom.add_apply, hg, hg']
     | single j b =>
       induction h using Finsupp.induction_linear with
-      | zero => simp
+      | zero => simp only [map_zero]
       | add h h' hh hh' => simp only [map_add, hh, hh']
       | single k c => simp only [conv_single_single, assoc, add_assoc]
 
 lemma conv_single_zero_left {X Y Z : D} (a : D.Mor X Y) (g : ℤ →₀ D.Mor Y Z) :
     conv (Finsupp.single 0 a) g = g.mapRange (fun b ↦ a ≫ b) (comp_zero) := by
   induction g using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero, Finsupp.mapRange_zero]
   | add g g' hg hg' =>
     rw [map_add, hg, hg', Finsupp.mapRange_add (fun _ _ ↦ comp_add _ _ _ _ _ _)]
   | single j b => rw [conv_single_single, zero_add, Finsupp.mapRange_single]
@@ -192,7 +192,7 @@ lemma conv_single_zero_left {X Y Z : D} (a : D.Mor X Y) (g : ℤ →₀ D.Mor Y 
 lemma conv_single_zero_right {X Y Z : D} (f : ℤ →₀ D.Mor X Y) (b : D.Mor Y Z) :
     conv f (Finsupp.single 0 b) = f.mapRange (fun a ↦ a ≫ b) (zero_comp) := by
   induction f using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero, AddMonoidHom.zero_apply, Finsupp.mapRange_zero]
   | add f f' hf hf' =>
     rw [map_add, AddMonoidHom.add_apply, hf, hf',
       Finsupp.mapRange_add (fun _ _ ↦ add_comp _ _ _ _ _ _)]
@@ -201,14 +201,15 @@ lemma conv_single_zero_right {X Y Z : D} (f : ℤ →₀ D.Mor X Y) (b : D.Mor Y
 lemma conv_apply_sum {X Y Z : D} (f : ℤ →₀ D.Mor X Y) (g : ℤ →₀ D.Mor Y Z) (n : ℤ) :
     conv f g n = f.sum fun i a ↦ a ≫ g (n - i) := by
   induction f using Finsupp.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero, AddMonoidHom.zero_apply, Finsupp.coe_zero, Pi.zero_apply,
+      Finsupp.sum_zero_index]
   | add f f' hf hf' =>
     rw [map_add, AddMonoidHom.add_apply, Finsupp.add_apply, hf, hf',
       Finsupp.sum_add_index' (fun _ ↦ zero_comp) (fun _ _ _ ↦ add_comp _ _ _ _ _ _)]
   | single i a =>
     rw [Finsupp.sum_single_index zero_comp]
     induction g using Finsupp.induction_linear with
-    | zero => simp
+    | zero => simp only [map_zero, Finsupp.coe_zero, Pi.zero_apply, comp_zero]
     | add g g' hg hg' => rw [map_add, Finsupp.add_apply, hg, hg', Finsupp.add_apply, comp_add]
     | single j b =>
       rw [conv_single_single, Finsupp.single_apply, Finsupp.single_apply]
@@ -237,11 +238,11 @@ def categoryObj : Category.{v} (Obj D) where
   id_comp {X Y : D} f := by
     rw [conv_single_zero_left]
     ext n
-    simp
+    simp only [id_comp, Finsupp.mapRange_apply]
   comp_id {X Y : D} f := by
     rw [conv_single_zero_right]
     ext n
-    simp
+    simp only [comp_id, Finsupp.mapRange_apply]
   assoc {X Y Z T : D} f g h := conv_assoc f g h
 
 attribute [local instance] categoryObj
@@ -349,16 +350,16 @@ lemma coeff_single_ne {n m : ℤ} (h : n ≠ m) (a : D.Mor X Y) : coeff m (singl
   Finsupp.single_eq_of_ne' h
 
 @[simp] lemma single_zero (n : ℤ) : single n (0 : D.Mor X Y) = 0 := by
-  simp [single]
+  simp only [single, Finsupp.single_zero, map_zero]
 
 lemma single_add (n : ℤ) (a b : D.Mor X Y) : single n (a + b) = single n a + single n b := by
-  simp [single, Finsupp.single_add]
+  simp only [single, Finsupp.single_add, map_add]
 
 lemma single_neg (n : ℤ) (a : D.Mor X Y) : single n (-a) = -single n a := by
-  simp [single]
+  simp only [single, Finsupp.single_neg, map_neg]
 
 lemma single_sub (n : ℤ) (a b : D.Mor X Y) : single n (a - b) = single n a - single n b := by
-  simp [single, Finsupp.single_sub]
+  simp only [single, Finsupp.single_sub, map_sub]
 
 /-- Induction on Laurent morphisms: monomials and sums. -/
 @[elab_as_elim]
@@ -447,7 +448,7 @@ lemma single_comp_incl (n : ℤ) (a : D.Mor X Y) (b : D.Mor Y Z) :
 lemma coeff_incl_comp (a : D.Mor X Y) (f : (Laurent D).Mor Y Z) (n : ℤ) :
     coeff n ((incl D).map a ≫ f) = a ≫ coeff n f := by
   induction f using induction_linear with
-  | zero => simp
+  | zero => simp only [incl_obj, comp_zero, coeff_zero]
   | add f g hf hg => rw [comp_add, coeff_add, coeff_add, hf, hg, comp_add]
   | single m b =>
     rw [incl_comp_single, coeff_single, coeff_single]
@@ -456,7 +457,7 @@ lemma coeff_incl_comp (a : D.Mor X Y) (f : (Laurent D).Mor Y Z) (n : ℤ) :
 lemma coeff_comp_incl (f : (Laurent D).Mor X Y) (b : D.Mor Y Z) (n : ℤ) :
     coeff n (f ≫ (incl D).map b) = coeff n f ≫ b := by
   induction f using induction_linear with
-  | zero => simp
+  | zero => simp only [incl_obj, zero_comp, coeff_zero]
   | add f g hf hg => rw [add_comp, coeff_add, coeff_add, hf, hg, add_comp]
   | single m a =>
     rw [single_comp_incl, coeff_single, coeff_single]
@@ -482,7 +483,7 @@ lemma T_neg_comp_T (n : ℤ) (X : Laurent D) : T (-n) X ≫ T n X = 𝟙 X := by
 /-- `wⁿ` is central. -/
 lemma T_comm (n : ℤ) (f : (Laurent D).Mor X Y) : T n X ≫ f = f ≫ T n Y := by
   induction f using induction_linear with
-  | zero => simp
+  | zero => simp only [comp_zero, zero_comp]
   | add f g hf hg => rw [comp_add, add_comp, hf, hg]
   | single m a =>
     rw [T, T, single_comp_single, single_comp_single, add_comm]
@@ -495,7 +496,7 @@ lemma single_eq_incl_comp_T (n : ℤ) (a : D.Mor X Y) : single n a = (incl D).ma
 lemma coeff_T_comp (m n : ℤ) (f : (Laurent D).Mor X Y) :
     coeff m (T n X ≫ f) = coeff (m - n) f := by
   induction f using induction_linear with
-  | zero => simp
+  | zero => simp only [comp_zero, coeff_zero]
   | add f g hf hg => rw [comp_add, coeff_add, coeff_add, hf, hg]
   | single k a =>
     rw [T, single_comp_single, coeff_single, coeff_single]
@@ -540,7 +541,7 @@ variable (F : D.carrier ⥤ D'.carrier) [F.Additive]
 
 @[simp] lemma coeff_map (n : ℤ) (f : (Laurent D).Mor X Y) :
     coeff n ((map F).map f) = F.map (coeff n f) := by
-  simp [coeff_apply, map]
+  simp only [map, coeff_apply, AddEquiv.apply_symm_apply, Finsupp.mapRange_apply]
 
 instance : (map F).Additive where
   map_add {X Y f g} := ext fun n ↦ by
@@ -580,7 +581,8 @@ def fullyFaithfulMap {F : D.carrier ⥤ D'.carrier} [F.Additive] (hF : F.FullyFa
     (hF.map_injective (by rw [hF.map_preimage, F.map_zero])))
   map_preimage {X Y} f := ext fun n ↦ by
     rw [coeff_map]
-    simp [coeff_apply]
+    simp only [map_obj, coeff_apply, AddEquiv.apply_symm_apply, Finsupp.mapRange_apply,
+        Functor.FullyFaithful.map_preimage]
   preimage_map {X Y} f := ext fun n ↦ by
     simp only [coeff_apply, AddEquiv.apply_symm_apply, Finsupp.mapRange_apply]
     exact hF.preimage_map _

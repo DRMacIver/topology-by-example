@@ -330,7 +330,8 @@ theorem continuous_embed : Continuous (embed : E → E × ℝ) :=
 
 /-- The inverse formula recovers every embedded point. -/
 theorem recover_embed (x : E) : recover (embed x) = x := by
-  simp [recover, embed, smul_smul, ne_of_gt (height_pos x)]
+  simp only [recover, embed, smul_smul, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+      pow_eq_zero_iff, ne_of_gt (height_pos x), inv_mul_cancel₀, one_smul]
 
 /-- The graph embedding is injective. -/
 theorem embed_injective : Function.Injective (embed : E → E × ℝ) :=
@@ -389,7 +390,8 @@ def extension (s : Set E) : Set (E × ℝ) := insert 0 (embed '' s)
 theorem norm_eq_of_mem_extension {s : Set E} {z : E × ℝ} (hz : z ∈ extension s) :
     ‖z.1‖ = z.2 - z.2 ^ 2 := by
   rcases hz with rfl | ⟨x, _, rfl⟩
-  · simp
+  · simp only [Prod.fst_zero, norm_zero, Prod.snd_zero, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true, zero_pow, sub_self]
   · exact norm_embed_fst x
 
 /-- Adjoining infinity to the normalized image of a closed set gives a closed set. -/
@@ -646,7 +648,7 @@ private theorem remove_cut (hu : @IsOpen X (cutTopology c) U)
     (fun t ht ↦ hi t (Finset.mem_filter.mp ht).2.1)
   have free {t : I} (ht : (c t z).isSome) : t ≠ i := by
     rintro rfl
-    simp [hzi] at ht
+    simp only [hzi, Option.isSome_none, Bool.false_eq_true] at ht
   rcases hs hz with hzu | hzv
   · obtain ⟨M, hm⟩ := hu z hzu
     obtain ⟨t, ht, hl, hp, hn⟩ := hP hm hy
@@ -674,7 +676,7 @@ private theorem preconnected (r : I → ℕ)
       have avoid (E : Finset I) (he : ∀ i ∈ E, r i = n) :
           Conflict c U V (fun t ↦ n ≤ r t ∧ t ∉ E) := by
         induction E using Finset.induction_on with
-        | empty => simpa using ih
+        | empty => simpa only [Finset.notMem_empty, not_false_eq_true, and_true] using ih
         | @insert i E _ prev =>
           have hp := prev (fun j hj ↦ he j (Finset.mem_insert_of_mem hj))
           have hi := he i (Finset.mem_insert_self i E)
@@ -717,7 +719,7 @@ public theorem topology_of_cuts (c : I → X → Option Bool) (r : I → ℕ) (F
       have he := cover z hz
       change c i z = some false ∨ c i z = some true
       cases hcz : c i z with
-      | none => simp [hcz] at he
+      | none => simp only [hcz, Option.isSome_none, Bool.false_eq_true] at he
       | some b => cases b <;> simp
     obtain ⟨z, -, hz, hw⟩ := h.1.2 _ _ (side_open c i false) (side_open c i true) sub
       ⟨x, hx, hix⟩ ⟨y, hy, hiy⟩
@@ -872,7 +874,8 @@ theorem isClosed_setOf_not_isOpen_singleton {X : Type*} [TopologicalSpace X] :
   rw [← isOpen_compl_iff]
   convert isOpen_biUnion (s := {x : X | IsOpen ({x} : Set X)}) fun x hx ↦ hx using 1
   ext x
-  simp
+  simp only [mem_compl_iff, mem_ofPred_eq, not_not, mem_iUnion, mem_singleton_iff, exists_prop,
+      exists_eq_right']
 
 variable {α : Type*} [LinearOrder α] [WellFoundedLT α] [TopologicalSpace α] [OrderTopology α]
 

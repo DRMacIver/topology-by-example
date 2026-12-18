@@ -383,7 +383,8 @@ private theorem returns [CompactSpace X] [PathConnectedSpace X] [T2Space X]
     refine ⟨old '' (f ⁻¹' U), ?_, mem_image_of_mem old (show x ∈ f ⁻¹' U from h), ?_⟩
     · constructor
       · rwa [preimage_image_eq _ (show Function.Injective (@old X) from fun _ _ e ↦ old.inj e)]
-      · simp
+      · simp only [mem_image, mem_preimage, reduceCtorEq, and_false, exists_const, old.injEq,
+          exists_eq_right, imp_false, IsEmpty.forall_iff, implies_true]
     · rintro _ ⟨⟨y, hy, rfl⟩, _⟩
       exact hy
   | add s =>
@@ -1078,10 +1079,10 @@ private def change (p : B X) (i : X × ℕ) (x : X) : B X where
     · exact .inl e
     exact .inr (by simpa [e] using hj)
   large y := ((p.large y).sdiff (finite_singleton i)).mono fun j hj ↦ by
-    simpa [show j ≠ i from hj.2] using hj.1
+    simpa only [mem_ofPred_eq, show j ≠ i from hj.2, ↓reduceIte] using hj.1
 
 @[simp] private theorem at_change (p : B X) (i : X × ℕ) (x : X) :
-    (change p i x).f i = x := by simp [change]
+    (change p i x).f i = x := by simp only [change, ↓reduceIte]
 
 private def perm (e : Equiv.Perm (X × ℕ)) (p : B X) : B X where
   f i := p.f (e i)
@@ -1113,8 +1114,8 @@ private theorem perm_cont (e : Equiv.Perm (X × ℕ)) : Continuous (perm e) := b
   intro S h p hp
   obtain ⟨U, hu, hpu, hU⟩ := h _ hp
   refine ⟨U ∘ e.symm, fun i ↦ hu _, fun i ↦ ?_, fun q hq ↦ hU fun i ↦ ?_⟩
-  · simpa [perm] using hpu (e.symm i)
-  · simpa [perm] using hq (e i)
+  · simpa only [Function.comp_apply, perm, Equiv.apply_symm_apply] using hpu (e.symm i)
+  · simpa only [perm, Function.comp_apply, Equiv.symm_apply_apply] using hq (e i)
 
 private instance : HomogeneousSpace (B X) where
   out p q := by
@@ -1142,7 +1143,7 @@ private theorem ev (i : X × ℕ) : Continuous (fun p : B X ↦ p.f i) := by
     split
     · subst j; exact hp
     trivial
-  simpa using hq i
+  simpa only [mem_preimage, ↓reduceIte] using hq i
 
 private theorem axis (p : B X) (i : X × ℕ) : IsEmbedding (change p i) := by
   classical
@@ -1154,8 +1155,8 @@ private theorem axis (p : B X) (i : X × ℕ) : IsEmbedding (change p i) := by
     obtain ⟨V, hv, hxv, hs⟩ := hu _ hx
     refine ⟨V i, fun y hy ↦ hs fun j ↦ ?_, hv i, by simpa using hxv i⟩
     by_cases e : j = i
-    · simpa [e] using hy
-    simpa [change, e] using hxv j
+    · simpa only [e, at_change] using hy
+    simpa only [change, e, ↓reduceIte] using hxv j
   exact .of_comp hc (ev i) (by simp only [Function.comp_def, at_change]; exact .id)
 
 private instance [T1Space X] : T1Space (B X) where
@@ -1398,7 +1399,8 @@ private theorem clopen (x : Tree) (hx : 0 < (Branch.val k x).length) :
   constructor
   · have he : (base : D → E) ⁻¹' (node '' Branch.basic k x ∅)ᶜ = univ := by
       ext
-      simp
+      simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_image, reduceCtorEq, and_false,
+          exists_false, not_false_eq_true, mem_univ]
     rw [he]
     exact isOpen_univ
   refine ⟨?_, fun z _ ↦ ?_⟩
@@ -1468,7 +1470,8 @@ private instance : RigidSpace Z := HomeoGroups.openExtension_rigid_iff.mpr infer
 private instance : HasDispersionPoint Z := OpenExtension.hasDispersionPoint_iff.mpr inferInstance
 
 private theorem size : #Z = 𝔠 := by
-  have h : #Cantor = 𝔠 := by simp [Cantor, two_power_aleph0]
+  have h : #Cantor = 𝔠 := by simp only [Cantor, mk_pi, mk_fintype, Fintype.card_bool,
+      Nat.cast_ofNat, prod_const, lift_eq_id, id_eq, mk_eq_aleph0, two_power_aleph0]
   let g := Sum.elim (RigidTreeAttachment.Space.base : Cantor → W) RigidTreeAttachment.Space.tree
   have hg : Function.Surjective g := by
     rintro (c | t)

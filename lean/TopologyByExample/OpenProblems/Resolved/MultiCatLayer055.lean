@@ -459,7 +459,7 @@ private theorem split_reduce (u v : List (A × Bool)) (hu : IsReduced u) (hv : I
         intro hxy
         have h₂ := (isReduced_cons_cons.mp hu).1 hxy.1
         have heq := h₂.symm.trans hxy.2
-        simp at heq
+        simp only [Bool.eq_not_self] at heq
       exact ⟨x :: y :: a, b, c, rfl, rfl, ite_eq_right he⟩
 
 private theorem split_mul (u v : FreeGroup A) :
@@ -789,7 +789,8 @@ private theorem early_iff {x : Word K} {α : OmegaOne} (hα : ⊥ < α) :
 private theorem early_bot {x : Word K} :
     Early (prior ⊥) x.toWord ↔ x = 1 := by
   rw [← toWord_eq_nil_iff]
-  simp [Early, prior, List.eq_nil_iff_forall_not_mem]
+  simp only [Early, prior, not_lt_bot, imp_false, Prod.forall, Bool.forall_bool,
+      List.eq_nil_iff_forall_not_mem]
 
 private theorem not_early_rank {x : Word K} (hx : x ≠ 1) :
     ¬Early (prior (rank x)) x.toWord := by
@@ -798,10 +799,12 @@ private theorem not_early_rank {x : Word K} (hx : x ≠ 1) :
   · rw [early_iff h]
     exact lt_irrefl _
 
-private theorem rank_one : rank (1 : Word K) = ⊥ := by simp [rank]
+private theorem rank_one : rank (1 : Word K) = ⊥ := by simp only [rank, toWord_one,
+    List.toFinset_nil, Finset.sup_empty]
 
 private theorem rank_of (s : OmegaOne × K) : rank (of s) = s.1 := by
-  simp [rank, of]
+  simp only [rank, of, toWord_mk, reduce.cons, Bool.true_eq, Bool.not_eq_eq_eq_not, Bool.not_true,
+      reduce_nil, List.toFinset_cons, List.toFinset_nil, insert_empty_eq, Finset.sup_singleton]
 
 private theorem rank_mul (x y : Word K) : rank (x * y) ≤ max (rank x) (rank y) := by
   rw [rank]
@@ -983,7 +986,7 @@ private theorem homogeneous (f : G → Y) : IsHomogeneousSpace (range (row f)) :
       continuous_invFun := continuous_shift f k⁻¹ }
   refine ⟨e, Subtype.ext (funext fun x ↦ ?_)⟩
   change f (g * (k * x)) = f (h * x)
-  simp [← mul_assoc, k]
+  simp only [← mul_assoc, mul_inv_cancel, one_mul, k]
 
 private theorem compact_rows (f : G → Y) (hv : ∀ v : ℕ → G,
     ∃ (p : Ultrafilter ℕ) (g : G), (p : Filter ℕ) ≤ atTop ∧
@@ -1142,7 +1145,7 @@ private lemma sparse (a : S) (i j : Fin 3) (h : i ≠ j) :
 
 private lemma decode_mem (a : S) : coords a ∈ Opit1GeneralContinuaAlgCp.simpleTriodSet := by
   change (_ ∧ _ ∧ _) ∨ (_ ∧ _ ∧ _) ∨ (_ ∧ _ ∧ _)
-  dsimp [coords]
+  dsimp only [coords, ne_eq, Fin.isValue]
   have hb0 := (a.val 0).property
   have hb1 := (a.val 1).property
   have hs01 := sparse a 0 1 (by decide)
@@ -1229,7 +1232,7 @@ private lemma sparse (a : S) (i j : Fin 4) (h : i ≠ j) :
 
 private lemma decode_mem (a : S) : coords a ∈ Opit1GeneralContinuaAlgCp.simpleFourOdSet := by
   change (_ ∧ _ ∧ _) ∨ (_ ∧ _ ∧ _)
-  dsimp [coords]
+  dsimp only [coords, ne_eq, Fin.isValue]
   have hb0 := (a.val 0).property
   have hb1 := (a.val 1).property
   have hs01 := sparse a 0 1 (by decide)
@@ -1749,7 +1752,8 @@ private theorem tail_open (n : ℕ) : IsOpen (tail n) := by
   rintro (_|⟨a,m⟩|⟨a,m⟩) hx
   · exact singleton_subset_iff.mpr hx
   · simp only [tail,mem_ofPred_eq] at hx
-    simp [star, insert_subset_iff,tail,hx,hx.trans (Nat.le_succ m)]
+    simp only [star, tail, insert_subset_iff, mem_ofPred_eq, hx, singleton_subset_iff,
+        hx.trans (Nat.le_succ m), and_self]
   · exact singleton_subset_iff.mpr hx
 
 private theorem reaches_tail {x y : X} {n : ℕ} (h : y ∈ star x) (hy : y ∈ tail (n + 1)) :
@@ -1823,7 +1827,7 @@ private instance : HereditarilyParacompactSpace X := by
       rintro y ⟨z,hz,ht⟩
       by_contra hy
       by_cases hw : y ∈ W
-      · simp [V,hy,hw] at hz
+      · simp only [hy, ↓reduceIte, hw, mem_empty_iff_false, V] at hz
       rw [show V y = B y by simp [V,hy,hw]] at hz
       exact hw (mem_iUnion₂.mpr ⟨x,hx,by rw [← he]; exact hn (reaches_tail hz ht)⟩)
     · have hfin := (neighbours x.val).preimage
@@ -1834,7 +1838,7 @@ private instance : HereditarilyParacompactSpace X := by
       by_cases hy : y ∈ A
       · exact Or.inl hy
       by_cases hw : y ∈ W
-      · simp [V,hy,hw] at hz
+      · simp only [hy, ↓reduceIte, hw, mem_empty_iff_false, V] at hz
       rw [show V y = B y by simp [V,hy,hw]] at hz
       exact Or.inr ⟨z,hz,hz'⟩
   · intro x

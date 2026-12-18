@@ -228,7 +228,7 @@ theorem ivVal_last (hm : mBox r M + 1 = 2 * sSteps r M) :
 
 theorem ivVal_zero : ivVal r M (.inl 0) = -(sSteps r M * mesh 16 M) := by
   show ((((0 : Fin _) : ℕ) : ℝ) - _) * _ = _
-  simp
+  simp only [Fin.coe_ofNat_eq_mod, Nat.zero_mod, CharP.cast_eq_zero, zero_sub, neg_mul]
 
 theorem abs_ivVal_le (hm : mBox r M + 1 ≤ 2 * sSteps r M) (hη : 0 < mesh 16 M)
     (y : (interval (mBox r M + 1)).X) : |ivVal r M y| ≤ sSteps r M * mesh 16 M := by
@@ -347,7 +347,7 @@ theorem le_norm_of_offBox [NeZero M] (hm : mBox r M + 1 = 2 * sSteps r M)
   calc r ≤ sSteps r M * mesh 16 M := hs
     _ ≤ ‖torus.center 16 M n σ t‖ := key
     _ ≤ ‖torus.center 16 M n σ‖ := norm_le_pi_norm _ t
-    _ ≤ ‖v‖ := by simpa using norm_le_of_germCollapse_eq (w := WithLp.toLp 2 v) hv.symm
+    _ ≤ ‖v‖ := by simpa only using norm_le_of_germCollapse_eq (w := WithLp.toLp 2 v) hv.symm
 
 /-- (G2') for a fixed fine mesh. -/
 theorem cubeLabel_eq_chartV_of (hm : mBox r M + 1 ≤ 2 * sSteps r M) (hη : 0 < mesh 16 M)
@@ -627,7 +627,8 @@ lemma relTopH_homotopyOfTop {j : B ⟶ D} {φ : dualComplex J N B ⟶ B'} {j' : 
       (D.XIsoOfEq (by simp only [ComplexShape.down_Rel] at h; omega : N + 1 - r = N - r')).hom ≫
         (dualHom J N j ≫ φ ≫ j').f r') (r : ℤ) :
     relTopH (homotopyOfTop _ T hT) r = T r := by
-  simp [relTopH, homotopyOfTop]
+  simp only [relTopH, homotopyOfTop, ComplexShape.down_Rel, dualComplex_X, sub_add_cancel,
+      ↓reduceDIte, XIsoOfEq_hom_comp_XIsoOfEq_hom_assoc, XIsoOfEq_rfl, Iso.refl_hom, id_comp]
 
 variable [HasBinaryBiproducts V]
 
@@ -647,7 +648,8 @@ def relDualityH (H : Homotopy (dualHom J N j ≫ φ ≫ j') 0) :
         cone.star_fstX_inlX'_assoc j _ (down_rel_sub N r'), Hom.comm, φ.comm_assoc, comp_zero,
         neg_zero, star_d_XIsoOfEq_assoc]
       subst hr
-      simp [Int.negOnePow_succ]
+      simp only [Int.negOnePow_succ, neg_neg, Units.neg_smul, smul_neg, units_smul_units_smul_self,
+          smul_zero, zero_add]
     · simp only [comp_add, add_comp, assoc, Linear.comp_units_smul,
         Linear.units_smul_comp, cone.star_sndX_inrX_assoc, cone.star_sndX_inlX_assoc, zero_comp,
         add_zero, cone.star_sndX_d_assoc j _ _ (show (ComplexShape.down ℤ).Rel (N + 1 - r')
@@ -656,7 +658,8 @@ def relDualityH (H : Homotopy (dualHom J N j ≫ φ ≫ j') 0) :
         relTopH_comm H r r' h, comp_zero, smul_zero, add_zero, zero_add, comp_f, dualHom_f,
         star_f_XIsoOfEq_assoc]
       subst hr
-      simp [Int.negOnePow_succ, smul_smul]
+      simp only [Int.negOnePow_succ, Units.neg_smul, smul_neg, smul_smul, neg_mul,
+          Int.units_mul_self, one_smul, neg_neg]
 
 @[simp]
 lemma relDualityH_f (H : Homotopy (dualHom J N j ≫ φ ≫ j') 0) (r : ℤ) :

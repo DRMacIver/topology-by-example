@@ -647,8 +647,12 @@ theorem asphericalSpace_of_retract {X : Type u} {Y : Type v}
       (fun f ↦ ⟨i.comp f.val, fun t ht ↦ by simp [f.property t ht]⟩)
       (fun f g ⟨H⟩ ↦ ⟨{
         toContinuousMap := i.comp H.toContinuousMap
-        map_zero_left := fun t ↦ by simp
-        map_one_left := fun t ↦ by simp
+        map_zero_left := fun t ↦ by simp only [GenLoop.coe_coe, ContinuousMap.toFun_eq_coe,
+            ContinuousMap.comp_apply, ContinuousMap.Homotopy.coe_toContinuousMap,
+            ContinuousMap.Homotopy.apply_zero]
+        map_one_left := fun t ↦ by simp only [GenLoop.coe_coe, ContinuousMap.toFun_eq_coe,
+            ContinuousMap.comp_apply, ContinuousMap.Homotopy.coe_toContinuousMap,
+            ContinuousMap.Homotopy.apply_one]
         prop' := fun s t ht ↦ by
           change i (H (s, t)) = i (f t)
           exact congrArg i (H.prop' s t ht)
@@ -658,8 +662,12 @@ theorem asphericalSpace_of_retract {X : Type u} {Y : Type v}
       (fun f ↦ ⟨r.comp f.val, fun t ht ↦ by simp [f.property t ht, hri x]⟩)
       (fun f g ⟨H⟩ ↦ ⟨{
         toContinuousMap := r.comp H.toContinuousMap
-        map_zero_left := fun t ↦ by simp
-        map_one_left := fun t ↦ by simp
+        map_zero_left := fun t ↦ by simp only [GenLoop.coe_coe, ContinuousMap.toFun_eq_coe,
+            ContinuousMap.comp_apply, ContinuousMap.Homotopy.coe_toContinuousMap,
+            ContinuousMap.Homotopy.apply_zero]
+        map_one_left := fun t ↦ by simp only [GenLoop.coe_coe, ContinuousMap.toFun_eq_coe,
+            ContinuousMap.comp_apply, ContinuousMap.Homotopy.coe_toContinuousMap,
+            ContinuousMap.Homotopy.apply_one]
         prop' := fun s t ht ↦ by
           change r (H (s, t)) = r (f t)
           exact congrArg r (H.prop' s t ht)
@@ -669,8 +677,10 @@ theorem asphericalSpace_of_retract {X : Type u} {Y : Type v}
     apply Quotient.sound
     refine ⟨{
       toContinuousMap := ContinuousMap.comp f.val ContinuousMap.snd
-      map_zero_left := fun t ↦ by simp [hri]
-      map_one_left := fun t ↦ by simp
+      map_zero_left := fun t ↦ by simp only [ContinuousMap.toFun_eq_coe, ContinuousMap.comp_apply,
+          ContinuousMap.snd_apply, GenLoop.coe_coe, hri]
+      map_one_left := fun t ↦ by simp only [ContinuousMap.toFun_eq_coe, ContinuousMap.comp_apply,
+          ContinuousMap.snd_apply, GenLoop.coe_coe]
       prop' := fun s t ht ↦ by
         change f t = r (i (f t))
         exact (hri (f t)).symm
@@ -745,8 +755,10 @@ private theorem push {x y z : X} (e : X ≃ₜ X) (h : dominates x y z) :
     dominates (e x) (e y) (e z) := by
   intro A hA
   have ht := h _ (pull e hA)
-  have ht' : traps (e.symm (e x)) (e.symm (e z)) (e ⁻¹' A) := by simpa using ht
-  have he : e.symm ⁻¹' (e ⁻¹' A) = A := by ext; simp
+  have ht' : traps (e.symm (e x)) (e.symm (e z)) (e ⁻¹' A) := by simpa only [
+      Homeomorph.symm_apply_apply] using ht
+  have he : e.symm ⁻¹' (e ⁻¹' A) = A := by ext; simp only [mem_preimage,
+      Homeomorph.apply_symm_apply]
   simpa only [he] using pull e.symm ht'
 
 private def first (M : ModulusSet) := (mk 1 one_pos : ArithProgSpace M)
@@ -798,7 +810,7 @@ private theorem detected {z y : ArithProgSpace M} (h : dominates (third M) y z)
   obtain ⟨b, ⟨hb, hbz⟩, hbV⟩ := (hasBasis_nhds z).mem_iff.1 hv
   let r := if 3 ∣ z.val then 2 else z.val
   have hr : Nat.Coprime 3 r := by
-    dsimp [r]
+    dsimp only [r]
     split
     · decide
     · exact Nat.prime_three.coprime_iff_not_dvd.2 ‹_›
@@ -845,7 +857,7 @@ private theorem golomb_dominates {y z : GolombSpace} (hz : 1 < z.val)
     exact ⟨pow_pos hp.pos _, pow_dvd_pow_of_dvd hpm _,
       Nat.lt_two_pow_self.trans_le (Nat.pow_le_pow_left hp.two_le _)⟩
   · intro d w _ hc
-    simp [hc.gcd_eq_one, Nat.ModEq, Nat.mod_one]
+    simp only [Nat.ModEq, hc.gcd_eq_one, Nat.mod_one]
 
 /-- The Golomb space is not homogeneous. -/
 theorem _root_.TopologyByExample.GolombSpace.not_homogeneous : ¬ HomogeneousSpace GolombSpace := by
@@ -902,7 +914,7 @@ private theorem kirch_dominates (y : KirchSpace) :
     rw [← hgt, Nat.Coprime.gcd_mul_right_cancel_right _ hc.symm]
     have h2 : Nat.gcd d g ∣ 2 := (Nat.gcd_dvd_right d g).trans (Nat.gcd_dvd_right m 2)
     rcases (Nat.dvd_prime Nat.prime_two).mp h2 with h1 | he
-    · simp [h1, Nat.ModEq, Nat.mod_one]
+    · simp only [Nat.ModEq, h1, Nat.mod_one]
     have hwd := hd.coprime_dvd_left (show 2 ∣ d by rw [← he]; exact Nat.gcd_dvd_left _ _)
     have hyt := hy.coprime_dvd_left (show 2 ∣ m by
       rw [← he]; exact (Nat.gcd_dvd_right d g).trans (Nat.gcd_dvd_left m 2))

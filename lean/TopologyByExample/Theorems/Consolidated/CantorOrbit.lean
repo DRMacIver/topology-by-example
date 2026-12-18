@@ -138,24 +138,24 @@ theorem pair_plus (c : List (List α)) (h g : List α → ZMod 2) :
 
 /-- Concatenation adds the values of chains. -/
 theorem pair_append (c d : List (List α)) (h : List α → ZMod 2) :
-    pair (c ++ d) h = pair c h + pair d h := by simp [pair]
+    pair (c ++ d) h = pair c h + pair d h := by simp only [pair, List.map_append, List.sum_append]
 
 /-- Evaluate a concatenated family of chains one member at a time. -/
 theorem pair_flat {β : Type} (c : List β) (g : β → List (List α)) (h : List α → ZMod 2) :
     pair (c.flatMap g) h = (c.map (fun l ↦ pair (g l) h)).sum := by
   induction c with
   | nil => rfl
-  | cons a c ih => simp [pair_append, ih]
+  | cons a c ih => simp only [List.flatMap_cons, pair_append, ih, List.map_cons, List.sum_cons]
 
 /-- A map of simplices can be applied before evaluating a cochain. -/
 theorem pair_map {β : Type} (c : List (List β)) (f : List β → List α)
     (h : List α → ZMod 2) : pair (c.map f) h = pair c (fun l ↦ h (f l)) := by
-  simp [pair, Function.comp_def]
+  simp only [pair, List.map_map, Function.comp_def]
 
 /-- Split the boundary according to whether the first vertex was deleted. -/
 theorem cob_head (h : List α → ZMod 2) (x : α) (l : List α) :
     cob h (x :: l) = h l + cob (fun t ↦ h (x :: t)) l := by
-  simp [cob, pair, faces, Function.comp_def]
+  simp only [cob, pair, faces, List.map_cons, List.map_map, Function.comp_def, List.sum_cons]
 
 /-- The coboundary operator is additive. -/
 theorem cob_plus (h g : List α → ZMod 2) (l : List α) :
@@ -227,8 +227,8 @@ private theorem switchBit_involutive {n : ℕ} (j : Fin n) :
   funext i
   by_cases hi : i = j
   · subst i
-    simp [switchBit]
-  · simp [switchBit, Function.update_of_ne hi]
+    simp only [switchBit, Function.update_self, Bool.not_not]
+  · simp only [switchBit, Function.update_self, Bool.not_not, Function.update_of_ne hi]
 
 private theorem turn_switchBit_flip {n : ℕ} (j : Fin n) (e : Fin n → Bool) (x : Block n) :
     turn (switchBit j e) (flip j x) = turn e x := by
@@ -236,7 +236,8 @@ private theorem turn_switchBit_flip {n : ℕ} (j : Fin n) (e : Fin n → Bool) (
   by_cases hi : i = j
   · subst i
     cases he : e j <;> simp [turn, switchBit, flip, he, antipode_antipode]
-  · simp [turn, switchBit, flip, hi]
+  · simp only [turn, switchBit, ne_eq, hi, not_false_eq_true, Function.update_of_ne, flip,
+      ↓reduceIte]
 
 private theorem character_switchBit {n : ℕ} (s : Finset (Fin n)) (j : Fin n)
     (e : Fin n → Bool) :
@@ -248,14 +249,14 @@ private theorem character_switchBit {n : ℕ} (s : Finset (Fin n)) (j : Fin n)
     have hrest : character (s.erase j) (switchBit j e) = character (s.erase j) e := by
       apply Finset.prod_congr rfl
       intro i hi
-      simp [switchBit, Function.update_of_ne (Finset.ne_of_mem_erase hi)]
+      simp only [switchBit, Function.update_of_ne (Finset.ne_of_mem_erase hi)]
     rw [hfactor (switchBit j e), hfactor e, hrest]
     cases he : e j <;> simp [switchBit, sign, h, he]
   · rw [ite_eq_right h, one_mul]
     apply Finset.prod_congr rfl
     intro i hi
     have hij : i ≠ j := fun hij ↦ h (hij ▸ hi)
-    simp [switchBit, Function.update_of_ne hij]
+    simp only [switchBit, Function.update_of_ne hij]
 
 private theorem continuous_turn' {n : ℕ} (e : Fin n → Bool) : Continuous (turn e) := by
   have ha (d : ℕ) : Continuous (antipode : Sphere d → Sphere d) :=
@@ -303,7 +304,8 @@ private theorem orthogonality {n : ℕ} (e t : Fin n → Bool) :
     (∑ s : Finset (Fin n), character s e * character s t) =
       if e = t then (2 : ℝ) ^ n else 0 := by
   classical
-  have hpow : (Finset.univ : Finset (Fin n)).powerset = Finset.univ := by ext; simp
+  have hpow : (Finset.univ : Finset (Fin n)).powerset = Finset.univ := by ext; simp only [
+      Finset.powerset_univ, Finset.mem_univ]
   simp_rw [character_mul]
   have hexpand := (Finset.prod_one_add (f := fun j : Fin n ↦ sign (e j ^^ t j)) Finset.univ)
   rw [hpow] at hexpand
@@ -332,10 +334,11 @@ private theorem walsh_inversion {n : ℕ} (u : Block n → ℝ) (x : Block n) (e
     _ = _ := by
       simp_rw [orthogonality]
       rw [Finset.sum_eq_single e]
-      · simp
+      · simp only [↓reduceIte]
       · intro t _ ht
-        simp [ht.symm]
-      · simp
+        simp only [ht.symm, ↓reduceIte, zero_mul]
+      · simp only [Finset.mem_univ, not_true_eq_false, ↓reduceIte, mul_eq_zero, pow_eq_zero_iff',
+          OfNat.ofNat_ne_zero, ne_eq, false_and, false_or, IsEmpty.forall_iff]
 
 /-- A simultaneous zero of the nontrivial coefficients gives a monochromatic orbit. -/
 theorem finite_of_zero (h : CommonZero) : FiniteOrbitProperty := by
@@ -344,11 +347,12 @@ theorem finite_of_zero (h : CommonZero) : FiniteOrbitProperty := by
     (fun s ↦ continuous_walsh hu s.val) (fun s ↦ walsh_flip u s.val)
   have hconstant (e : Fin n → Bool) : (2 : ℝ) ^ n * u (turn e x) = walsh u ∅ x := by
     rw [← walsh_inversion u x e, Finset.sum_eq_single ∅]
-    · simp [character]
+    · simp only [character, Finset.prod_empty, one_mul]
     · intro s _ hs
       rw [show walsh u s x = 0 from hx ⟨s, Finset.ne_empty_iff_nonempty.mp hs⟩, mul_zero]
-    · simp
-  have hid : turn (fun _ : Fin n ↦ false) x = x := by funext j; simp [turn]
+    · simp only [Finset.mem_univ, not_true_eq_false, mul_eq_zero, IsEmpty.forall_iff]
+  have hid : turn (fun _ : Fin n ↦ false) x = x := by funext j; simp only [turn,
+      Bool.false_eq_true, ↓reduceIte]
   have hn : (2 : ℝ) ^ n ≠ 0 := pow_ne_zero n (by norm_num)
   refine ⟨x, fun e ↦ mul_left_cancel₀ hn ?_⟩
   simpa only [hid] using (hconstant e).trans (hconstant (fun _ ↦ false)).symm
@@ -385,14 +389,14 @@ private theorem twice_zero (a : ZMod 2) : a + a = 0 := by revert a; decide
 private theorem pair_scale (c : List (List α)) (a : ZMod 2) (f : List α → ZMod 2) :
     pair c (fun l ↦ a * f l) = a * pair c f := by
   induction c with
-  | nil => simp [pair]
+  | nil => simp only [pair, List.map_nil, List.sum_nil, mul_zero]
   | cons l c ih =>
     simp only [pair, List.map_cons, List.sum_cons] at ih ⊢
     rw [ih, mul_add]
 
 private theorem cob_cob (l : List α) (f : List α → ZMod 2) : cob (cob f) l = 0 := by
   induction l generalizing f with
-  | nil => simp [cob, pair, faces]
+  | nil => simp only [cob, pair, faces, List.map_nil, List.sum_nil]
   | cons x l ih =>
     rw [cob_head]
     simp_rw [cob_head f x]
@@ -425,7 +429,8 @@ private def unitCochain (l : List α) : ZMod 2 :=
 private theorem unitCochain_cons (x : α) (l : List α) :
     unitCochain (x :: l) = if l.isEmpty then 1 else 0 := by
   rw [unitCochain, cob_head]
-  simp [cob, pair]
+  simp only [List.isEmpty_iff, cob, pair, List.isEmpty_cons, Bool.false_eq_true, ↓reduceIte,
+      List.map_const', List.sum_replicate, nsmul_zero, add_zero]
 
 private def peak (s : Supports n) : Fin n := s.val.max' s.property
 
@@ -437,7 +442,8 @@ private theorem peak_mem (s : Supports n) : peak s ∈ s.val :=
 
 private theorem multiplicity_univ (j : Fin n) :
     multiplicity Finset.univ j = 2 ^ j.val := by
-  suffices multiplicity Finset.univ j = (Finset.Iio j).powerset.card by simpa using this
+  suffices multiplicity Finset.univ j = (Finset.Iio j).powerset.card by simpa only [
+      Finset.card_powerset, Fin.card_Iio] using this
   unfold multiplicity
   apply Finset.card_bij (fun s _ ↦ s.val.erase j)
   · intro s hs
@@ -496,7 +502,7 @@ private theorem unit_colourCocycle : ColourCocycle b ∅ unitCochain := by
   intro j l
   cases l with
   | nil => rfl
-  | cons x l => simp [unitCochain_cons]
+  | cons x l => simp only [List.map_cons, unitCochain_cons, List.isEmpty_map, List.isEmpty_iff]
 
 variable (hb : ∀ s j x, b s (flip j x) = b s x + if j ∈ s.val then 1 else 0)
 
@@ -506,7 +512,7 @@ private theorem front_flip {S : Finset (Supports n)} {g : List (Block n) → ZMo
     front (b s) g (l.map (flip j)) =
       front (b s) g l + (if j ∈ s.val then 1 else 0) * g l := by
   cases l with
-  | nil => simp [front, hg.empty]
+  | nil => simp only [front, List.map_nil, hg.empty, mul_zero, add_zero]
   | cons x l =>
     change b s (flip j x) * g ((x :: l).map (flip j)) =
       b s x * g (x :: l) + _ * g (x :: l)
@@ -525,11 +531,11 @@ private theorem step_colourCocycle (S : Finset (Supports n)) (s : Supports n)
         front_flip b hb hg, hb, hg.fixed, add_mul, add_add_add_comm, twice_zero, add_zero]
   · intro t ht l hc
     cases l with
-    | nil => simp [cob, faces, pair]
+    | nil => simp only [cob, pair, faces, List.map_nil, List.sum_nil]
     | cons x l =>
       rw [cob_front _ _ hg.closed]
       cases l with
-      | nil => simp [front, hg.empty]
+      | nil => simp only [front, hg.empty, mul_zero, add_zero]
       | cons y l =>
         rw [front]
         by_cases h : t = s
@@ -537,7 +543,7 @@ private theorem step_colourCocycle (S : Finset (Supports n)) (s : Supports n)
           rw [hc x (by simp) y (by simp), twice_zero]
         · have hz := hg.vanishes t (Finset.mem_erase.mpr ⟨h, ht⟩) (y :: l)
             (fun a ha c hc' ↦ hc a (List.mem_cons_of_mem x ha) c (List.mem_cons_of_mem x hc'))
-          simp [hz]
+          simp only [hz, mul_zero, add_zero]
 
 variable (C : ChainSystem n)
 
@@ -565,7 +571,7 @@ private theorem step_evaluation (S : Finset (Supports n)) (s : Supports n) (hs :
       simp_rw [front_flip b hb hg, ite_eq_right hjn, zero_mul, add_zero]
       rw [twice_zero]
     · rw [ite_eq_right hjp]
-  · simp
+  · simp only [Finset.mem_univ, not_true_eq_false, ite_eq_right_iff, IsEmpty.forall_iff]
 
 include hb in
 private theorem exists_colourCocycle (S : Finset (Supports n)) :
@@ -577,7 +583,7 @@ private theorem exists_colourCocycle (S : Finset (Supports n)) :
       obtain ⟨x, hx⟩ := C.base
       have he : multiplicity (∅ : Finset (Supports n)) = 0 := by
         ext j
-        simp [multiplicity]
+        simp only [multiplicity, Finset.filter_empty, Finset.card_empty, Pi.zero_apply]
       exact ⟨unitCochain, unit_colourCocycle b, by simp [he, hx, pair, unitCochain_cons]⟩
     · obtain ⟨s, hs, hmin⟩ := Finset.exists_min_image S peak h
       obtain ⟨g, hg, he⟩ := ih (S.erase s) (Finset.erase_ssubset hs)
@@ -646,9 +652,9 @@ theorem good_zero : Good (0 : Degree n) (default : Block n) := by
     have hne : (0 : Fin (2 ^ j.val + 1)) ≠ i := by
       intro e
       have h := congrArg Fin.val e
-      simp at h
+      simp only [Fin.coe_ofNat_eq_mod, Nat.zero_mod] at h
       omega
-    simp [pole, hne]
+    simp only [pole, hne, ↓reduceIte]
   · intro _
     simp only [pole]
     split <;> norm_num
@@ -664,16 +670,16 @@ theorem good_step {I : Degree n} {j : Fin n} (hj : 0 < I j) {x : Block n}
     by_cases hk : k = j
     · subst k
       exact ⟨fun hi ↦ hz i hi.le, fun hi ↦ (hz i hi.le).symm ▸ le_rfl⟩
-    · simpa [dec, hk] using hx k i
+    · simpa only [dec, hk, ↓reduceIte] using hx k i
   · intro k i
     by_cases hk : k = j
     · subst k
       constructor
       · intro hi
-        simp [flip, antipode, hz i hi.le]
+        simp only [flip, ↓reduceIte, antipode, Pi.neg_apply, hz i hi.le, neg_zero]
       · intro hi
-        simp [flip, antipode, hz i hi.le]
-    · simpa [dec, flip, hk] using hx k i
+        simp only [flip, ↓reduceIte, antipode, Pi.neg_apply, hz i hi.le, neg_zero, Std.le_refl]
+    · simpa only [flip, hk, ↓reduceIte, dec] using hx k i
 
 /-- A coordinate reflection preserves distance. -/
 theorem dist_flip (j : Fin n) (x y : Block n) : dist (flip j x) (flip j y) = dist x y := by
@@ -689,7 +695,7 @@ theorem dist_flip (j : Fin n) (x y : Block n) : dist (flip j x) (flip j y) = dis
         ((dist_pi_le_iff dist_nonneg).mpr fun k ↦ by
           simpa only [Pi.neg_apply, ← hneg] using
             (dist_pi_le_iff dist_nonneg).mp (le_refl (dist (-(x i).val) (-(y i).val))) k)
-    · simp [flip, hi]
+    · simp only [flip, hi, ↓reduceIte]
   exact le_antisymm ((dist_pi_le_iff dist_nonneg).mpr fun i ↦
     (hcoord i).trans_le ((dist_pi_le_iff dist_nonneg).mp le_rfl i))
     ((dist_pi_le_iff dist_nonneg).mpr fun i ↦
@@ -704,8 +710,10 @@ private def slide {d : ℕ} (p : Fin (d + 1)) (r : ℝ) (hr : r ∈ Icc 0 1)
       by_cases hi : p = i
       · subst i
         have h₀ := mul_nonneg (sub_nonneg.mpr hr.2) hx
-        simp [pole, abs_of_nonneg hx, abs_of_nonneg (add_nonneg h₀ hr.1)]
-      · simp [pole, hi, abs_mul, abs_of_nonneg (sub_nonneg.mpr hr.2)]
+        simp only [pole, ↓reduceIte, mul_one, abs_of_nonneg (add_nonneg h₀ hr.1), abs_of_nonneg hx,
+            abs_one]
+      · simp only [pole, hi, ↓reduceIte, mul_zero, add_zero, abs_mul,
+          abs_of_nonneg (sub_nonneg.mpr hr.2), abs_zero]
     simp_rw [habs]
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, x.property, (pole p).property]
     ring⟩
@@ -743,25 +751,27 @@ theorem exists_move (I : Degree n) (hb : ∀ j, I j ≤ 2 ^ j.val) (K : ℕ) (hk
       (H t x j).val i = (1 - r t) * (x j).val i + r t * (v j).val i := by
     by_cases h₀ : t = 0
     · subst t
-      simp [H, r]
+      simp only [↓reduceIte, CharP.cast_eq_zero, zero_div, sub_zero, one_mul, zero_mul, add_zero,
+          H, r]
     by_cases hK : t = K
     · subst t
-      simp [H, r, hk.ne', hk'.ne']
-    simp [H, h₀, hK, ht, hx, slide, v]
+      simp only [hk.ne', ↓reduceIte, ne_eq, hk'.ne', not_false_eq_true, div_self, sub_self,
+          zero_mul, one_mul, zero_add, H, r]
+    simp only [slide, h₀, ↓reduceIte, hK, ht, hx, and_self, ↓reduceDIte, H, v]
   have hv : Good I v := by
     intro j i
     constructor
     · intro hi
       have hne : p j ≠ i := fun e ↦ hi.ne (congrArg Fin.val e)
-      simp [v, pole, hne]
+      simp only [pole, hne, ↓reduceIte, v]
     · intro _
       simp only [v, pole]
       split <;> norm_num
   refine ⟨H, v, ?_, ?_, hv, ?_, ?_⟩
   · funext x
-    simp [H]
+    simp only [↓reduceIte, id_eq, H]
   · funext x
-    simp [H, hk.ne']
+    simp only [hk.ne', ↓reduceIte, H]
   · intro t ht x hx j i
     rw [hH t ht x hx]
     constructor
@@ -846,13 +856,13 @@ def prism (f g : α → α) : List α → List (List α)
 private theorem prism_head (f g : α → α) (x : α) (l : List α) (h : List α → ZMod 2) :
     pair (prism f g (x :: l)) h =
       h (f x :: g x :: l.map g) + pair (prism f g l) (fun t ↦ h (f x :: t)) := by
-  simp [prism, pair, Function.comp_def]
+  simp only [pair, prism, List.map_cons, List.map_map, Function.comp_def, List.sum_cons]
 
 private theorem prism_stokes (f g : α → α) (l : List α) (h : List α → ZMod 2) :
     pair (prism f g l) (cob h) + cob (fun t ↦ pair (prism f g t) h) l =
       h (l.map f) + h (l.map g) := by
   induction l generalizing h with
-  | nil => simp [cob, prism, faces, pair, ZModModule.add_self]
+  | nil => simp only [pair, prism, List.map_nil, List.sum_nil, cob, faces, ZModModule.add_self]
   | cons x l ih =>
     specialize ih (fun t ↦ h (f x :: t))
     rw [prism_head, cob_head, cob_head]
@@ -901,7 +911,7 @@ theorem fill_boundary (H : ℕ → α → α) (v : α) (K : ℕ) (h₀ : H 0 = i
 private theorem mem_prism {f g : α → α} {l s : List α} (hs : s ∈ prism f g l)
     {x : α} (hx : x ∈ s) : ∃ a ∈ l, x = f a ∨ x = g a := by
   induction l generalizing s with
-  | nil => simp [prism] at hs
+  | nil => simp only [prism, List.not_mem_nil] at hs
   | cons a l ih =>
     rw [prism, List.mem_cons] at hs
     rcases hs with rfl | hs
@@ -920,7 +930,7 @@ private theorem mem_walk {H : ℕ → α → α} {c : List (List α)} {k : ℕ} 
     (hs : s ∈ walk H c k) :
     ∃ t < k, ∃ l ∈ c, s ∈ prism (H t) (H (t + 1)) l := by
   induction k with
-  | zero => simp [walk] at hs
+  | zero => simp only [walk, List.not_mem_nil] at hs
   | succ k ih =>
     rw [walk, List.mem_append] at hs
     rcases hs with hs | hs
@@ -990,13 +1000,14 @@ private theorem nonzeroIndices_nonempty (x : Sphere d) : (nonzeroIndices x).None
     by_contra hi
     exact h ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩⟩
   have hsum := x.property
-  simp [he] at hsum
+  simp only [he, abs_zero, Finset.sum_const_zero, zero_ne_one] at hsum
 
 private theorem nonzeroIndices_antipode (x : Sphere d) :
     nonzeroIndices (antipode x) = nonzeroIndices x := by
   classical
   ext i
-  simp [nonzeroIndices, antipode]
+  simp only [nonzeroIndices, antipode, Pi.neg_apply, ne_eq, neg_eq_zero, Finset.mem_filter,
+      Finset.mem_univ, true_and]
 
 private noncomputable def firstNonzero (x : Sphere d) : Fin (d + 1) :=
   (nonzeroIndices x).min' (nonzeroIndices_nonempty x)
@@ -1026,8 +1037,8 @@ private theorem factorColour_antipode (x : Sphere d) :
   change (if 0 < -x.val (firstNonzero x) then (0 : ZMod 2) else 1) =
     (if 0 < x.val (firstNonzero x) then (0 : ZMod 2) else 1) + 1
   rcases lt_or_gt_of_ne hm with hn | hp
-  · simp [hn.not_gt, neg_pos.mpr hn, one_add_one_mod_two]
-  · simp [hp, (neg_nonpos.mpr hp.le).not_gt]
+  · simp only [neg_pos.mpr hn, ↓reduceIte, hn.not_gt, one_add_one_mod_two]
+  · simp only [(neg_nonpos.mpr hp.le).not_gt, ↓reduceIte, hp, zero_add]
 
 private noncomputable def fallbackColour (s : Supports n) (x : Block n) : ZMod 2 :=
   ∑ i ∈ s.val, factorColour (x i)
@@ -1039,8 +1050,8 @@ private theorem fallbackColour_flip (s : Supports n) (j : Fin n) (x : Block n) :
       factorColour (flip j x i) = factorColour (x i) + if i = j then 1 else 0 := by
     by_cases hi : i = j
     · subst i
-      simpa [flip] using factorColour_antipode (x j)
-    · simp [flip, hi]
+      simpa only [flip, ↓reduceIte] using factorColour_antipode (x j)
+    · simp only [flip, hi, ↓reduceIte, add_zero]
   simp only [fallbackColour, h, Finset.sum_add_distrib, Finset.sum_ite_eq']
 
 private noncomputable def signColour (g : Supports n → Block n → ℝ) (s : Supports n)
@@ -1055,11 +1066,11 @@ private theorem signColour_flip (g : Supports n → Block n → ℝ)
   rw [hg s j x, fallbackColour_flip]
   by_cases hj : j ∈ s.val
   · by_cases hz : g s x = 0
-    · simp [hj, hz]
+    · simp only [hj, ↓reduceIte, hz, neg_zero]
     · rcases lt_or_gt_of_ne hz with hn | hp
-      · simp [hj, hz, hn.not_gt, neg_pos.mpr hn, one_add_one_mod_two]
-      · simp [hj, hz, hp, (neg_nonpos.mpr hp.le).not_gt]
-  · simp [hj]
+      · simp only [hj, ↓reduceIte, neg_eq_zero, hz, neg_pos.mpr hn, hn.not_gt, one_add_one_mod_two]
+      · simp only [hj, ↓reduceIte, neg_eq_zero, hz, (neg_nonpos.mpr hp.le).not_gt, hp, zero_add]
+  · simp only [hj, ↓reduceIte, add_zero]
 
 /-- Arbitrarily fine product chains force a common zero of any continuous
 equivariant family. -/
@@ -1139,7 +1150,8 @@ theorem weight_dec (I : Degree n) (j : Fin n) (hj : 0 < I j) :
 
 /-- Only the origin has total dimension zero. -/
 theorem weight_eq_zero (I : Degree n) : weight I = 0 ↔ I = 0 := by
-  simp [weight, funext_iff]
+  simp only [weight, Finset.sum_eq_zero_iff, Finset.mem_univ, forall_const, funext_iff,
+      Pi.zero_apply]
 
 /-- Ordered chains in the product, one per multi-index. -/
 abbrev Chains (n : ℕ) := Degree n → List (List (Block n))
@@ -1216,8 +1228,8 @@ private theorem tile_symmetric (c : Chains n) (I : Degree n) (h : List (Block n)
     (i j : Fin n) : tile c I h i j = tile c I h j i := by
   by_cases he : i = j
   · rw [he]
-  have hd : dec I i j = I j := by simp [dec, Ne.symm he]
-  have hd' : dec I j i = I i := by simp [dec, he]
+  have hd : dec I i j = I j := by simp only [dec, Ne.symm he, ↓reduceIte]
+  have hd' : dec I j i = I i := by simp only [dec, he, ↓reduceIte]
   simp only [tile, hd, hd', dec_comm I i j, List.map_map, flip_comm i j]
   split_ifs <;> abel
 
@@ -1241,12 +1253,14 @@ theorem shell_cycle {c : Chains n} (I : Degree n) (hc : c 0 = [[default]])
   · rw [ite_eq_left hi]
     simp_rw [cob_map]
     by_cases hz : dec I i = 0
-    · simp [hz, hc, tile, cob, pair, faces, ZModModule.add_self]
+    · simp only [pair, hz, hc, Pi.default_def, List.map_cons, cob, faces, List.map_nil,
+        List.sum_cons, List.sum_nil, add_zero, ZModModule.add_self, tile, Pi.zero_apply,
+        lt_self_iff_false, ↓reduceIte, ite_self, Finset.sum_const_zero]
     rw [hb i hi hz, hb i hi hz, pair_shell, pair_shell, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun j _ ↦ ?_
     simp only [tile, ite_eq_left hi]
     split <;> simp
-  · simp [tile, hi]
+  · simp only [hi, ↓reduceIte, tile, Finset.sum_const_zero]
 
 end TopologyByExample.OpenProblems.Solutions.CantorOrbit
 
@@ -1310,7 +1324,7 @@ private theorem controlled_shell {K k : ℕ} {c : Chains n} (hc : stage K k c) {
         obtain ⟨b, hb', rfl⟩ := List.mem_map.mp hy
         rw [dist_flip]
         exact hd a ha b hb'
-  next => simp at hj
+  next => simp only [List.not_mem_nil] at hj
 
 private theorem fill_stage {K k : ℕ} (hK : 0 < K) {c : Chains n} (hc : stage K k c)
     {I : Degree n} (hb : ∀ j, I j ≤ 2 ^ j.val) (hi : weight I = k + 1) :
@@ -1348,7 +1362,10 @@ private theorem exists_stage (n K : ℕ) (hK : 0 < K) (k : ℕ) :
     have hz := (weight_eq_zero I).mp (Nat.eq_zero_of_le_zero hi)
     subst I
     have hg : Good (0 : Degree n) (fun _ ↦ default) := good_zero
-    simp [controlled, weight, hg]
+    simp only [Pi.default_def, List.mem_cons, List.not_mem_nil, or_false, controlled, weight,
+        Pi.zero_apply, Finset.sum_const_zero, CharP.cast_eq_zero, zero_mul, dist_le_zero,
+        forall_eq, hg, imp_self, implies_true, and_self, ne_eq, not_true_eq_false,
+        IsEmpty.forall_iff]
   | succ k ih =>
     obtain ⟨c, hc⟩ := ih
     have step (I : Degree n) : ∃ d : List (List (Block n)),

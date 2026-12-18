@@ -79,7 +79,8 @@ omit [PseudoEMetricSpace X] in
 theorem fullLabel_forgetObj (M : AsymptoticObject π X) (i : ℕ)
     (b : Fin ((forgetObj M).rank i) × Unit) :
     (forgetObj M).fullLabel i b = M.fullLabel i (forgetCoord M i b) := by
-  simp [fullLabel, forgetObj, forgetCoord]
+  simp only [fullLabel, forgetObj, MonoidHom.one_apply, one_smul, forgetCoord, Equiv.trans_apply,
+      Equiv.prodPUnit_apply]
 
 omit [PseudoEMetricSpace X] in
 theorem fullLabel_forgetObj_comp (M : AsymptoticObject π X) (i : ℕ) :
@@ -511,7 +512,7 @@ variable {B D : ChainComplex V ℤ} {j : B ⟶ D} {φ : dualComplex J N B ⟶ B}
 lemma eqToHom_comp_star_homotopy_hom {X Y : ChainComplex V ℤ} {f g : X ⟶ Y} (H : Homotopy f g)
     (a b b' : ℤ) (h : b = b') :
     eqToHom (congrArg Y.X h) ≫ J.star (H.hom a b') = J.star (H.hom a b) := by
-  subst h; simp
+  subst h; simp only [eqToHom_refl, id_comp]
 
 /-- A symmetric relative boundary gives a strictly symmetric top structure in dimension `N + 1`:
 `T δφ = δφ` (Ranicki's `T` in dimension `N + 1`). -/
@@ -548,13 +549,15 @@ lemma j_f_eq_zero (r : ℤ) : X.j.f r = 0 := (hZ r).eq_of_src _ _
 @[simps]
 def topHom : dualComplex J (N + 1) X.D ⟶ X.D where
   f r := X.top r
-  comm' r r' h := by simp [X.top_comm r r' h, X.j_f_eq_zero hZ]
+  comm' r r' h := by simp only [dualComplex_X, X.top_comm r r' h, Linear.units_smul_comp, comp_f,
+      dualHom_f, X.j_f_eq_zero hZ, StrictInvolution.star_zero, comp_zero, add_zero]
 
 /-- With vanishing boundary, the projection `Cone(j) ⟶ D` is a chain map. -/
 @[simps]
 def coneSnd : cone X.j ⟶ X.D where
   f i := sndX X.j i
-  comm' i i' h := by simp [d_sndX X.j i i' h, X.j_f_eq_zero hZ]
+  comm' i i' h := by simp only [homotopyCofiber_X, homotopyCofiber_d, d_sndX X.j i i' h,
+      X.j_f_eq_zero hZ, comp_zero, zero_add]
 
 /-- With vanishing boundary, `inr : D ⟶ Cone(j)` is an isomorphism. -/
 @[simps]
@@ -565,16 +568,17 @@ def coneIso : cone X.j ≅ X.D where
     ext i
     have h : fstX X.j i (i - 1) (by simp) = 0 := (hZ _).eq_of_tgt _ _
     rw [comp_f, id_f, cone.id_X X.j i (i - 1) (by simp), h]
-    simp
-  inv_hom_id := by ext; simp
+    simp only [homotopyCofiber_X, coneSnd_f, inr_f, zero_comp, zero_add]
+  inv_hom_id := by ext; simp only [comp_f, homotopyCofiber_X, inr_f, coneSnd_f, inrX_sndX, id_f]
 
 lemma relDuality_eq_of_isZero : relDuality X.δφ = dualHom J (N + 1) (inr X.j) ≫ X.topHom hZ := by
   ext r
-  simp [X.j_f_eq_zero hZ]
+  simp only [dualComplex_X, homotopyCofiber_X, relDuality_f, X.j_f_eq_zero hZ, comp_zero,
+      smul_zero, add_zero, comp_f, dualHom_f, inr_f, topHom_f]
 
 lemma inr_comp_coneIdem_comp_coneSnd :
     inr X.j ≫ X.coneIdem ≫ X.coneSnd hZ = X.pD := by
-  ext; simp
+  ext; simp only [comp_f, homotopyCofiber_X, inr_f, coneSnd_f, coneMap_f_sndX, inrX_sndX_assoc]
 
 /-- **A pair whose boundary vanishes is closed**: the top `(D, p_D, δφ)` is an
 `(N+1)`-dimensional strictly symmetric Poincaré complex, since `Ψ = δφ ∘ inr^*` with
@@ -672,7 +676,8 @@ theorem isometric_toClosed (P : SymPoincare J (N + 1)) (i : X.D ⟶ P.C)
   · change Φ.mapH X.pD ≫ Φ.mapH i ≫ Φ.mapH P.p = Φ.mapH i
     simp only [← Functor.map_comp, hi]
   · ext r
-    simp [← hcap, Φ.map_star]
+    simp only [SymPoincare.map_C, dualComplex_X, Functor.mapHomologicalComplex_obj_X, comp_f,
+        InvFunctor.mapDual_f, ← hcap, dualHom_f, Functor.map_comp, Φ.map_star]
     erw [HomologicalComplex.comp_f, toClosed_φ_f]
     rfl
 
@@ -739,7 +744,9 @@ def SymPoincare.lift (P : SymPoincare J N) (h : ∀ r, U (P.C.X r)) : SymPoincar
     ext r
     have h' := congrArg (fun f ↦ f.f r) P.symm
     simp only [transposeHom_f] at h' ⊢
-    simp
+    simp only [subInvolution_star, ObjectProperty.units_smul_hom,
+        ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.homMk_hom,
+        CategoryTheory.ObjectProperty.eqToHom_hom]
     exact h'
   poincare := by
     obtain ⟨ψ, hψ, ⟨H₁⟩, ⟨H₂⟩⟩ := P.poincare

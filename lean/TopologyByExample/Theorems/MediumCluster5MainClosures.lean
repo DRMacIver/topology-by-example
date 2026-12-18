@@ -170,7 +170,7 @@ theorem injective_path_trans {X : Type*} [TopologicalSpace X]
     obtain ⟨hs1, ht0⟩ := hmeet _ _ h1
     have h1' := congrArg Subtype.val hs1
     have h2' := congrArg Subtype.val ht0
-    dsimp at h1' h2'
+    dsimp only [Icc.coe_zero] at h1' h2'
     exact Subtype.ext (by linarith)
   · have h1 : p ⟨2 * (t : ℝ), by constructor <;> linarith [t.property.1]⟩ =
         q ⟨2 * (s : ℝ) - 1, by constructor <;> linarith [s.property.2]⟩ := by
@@ -178,7 +178,7 @@ theorem injective_path_trans {X : Type*} [TopologicalSpace X]
     obtain ⟨ht1, hs0⟩ := hmeet _ _ h1
     have h1' := congrArg Subtype.val ht1
     have h2' := congrArg Subtype.val hs0
-    dsimp at h1' h2'
+    dsimp only [Icc.coe_zero] at h1' h2'
     exact Subtype.ext (by linarith)
   · have h1 : q ⟨2 * (s : ℝ) - 1, by constructor <;> linarith [s.property.2]⟩ =
         q ⟨2 * (t : ℝ) - 1, by constructor <;> linarith [t.property.2]⟩ := by
@@ -229,7 +229,7 @@ private def onePointIocRadialPath {X : Type*} [TopologicalSpace X]
         simp only [hu1, dite_true]
         congr 2
         apply Subtype.ext
-        dsimp
+        dsimp only
         symm
         exact max_eq_left (by nlinarith [t.property.1])
       refine ContinuousAt.congr ?_ hev.symm
@@ -300,7 +300,7 @@ private theorem onePointIocRadialPath_injective {X : Type*} [TopologicalSpace X]
   · simp only [onePointIocRadialPath, Path.coe_mk_mk, h1, h2, dite_true] at h
     have hp := Option.some_injective _ h
     have hval := congrArg (fun p : X × Set.Ioc (0 : ℝ) 1 ↦ (p.2 : ℝ)) hp
-    dsimp at hval
+    dsimp only at hval
     have ht : 0 < (t : ℝ) := t.property.1
     exact Subtype.ext (by nlinarith)
   · simp only [onePointIocRadialPath, Path.coe_mk_mk, h1, h2, dite_true, dite_false] at h
@@ -329,7 +329,7 @@ theorem injectivelyPathConnectedSpace_onePoint_prod_Ioc {X : Type*} [Topological
       by_cases hx : p₁.1 = p₂.1
       · rcases p₁ with ⟨x₁, t₁⟩
         rcases p₂ with ⟨x₂, t₂⟩
-        dsimp at hx
+        dsimp only at hx
         subst hx
         have htne : (t₁ : ℝ) ≠ (t₂ : ℝ) := fun h ↦
           hne (congrArg OnePoint.some (Prod.ext rfl (Subtype.ext h)))
@@ -353,7 +353,7 @@ theorem injectivelyPathConnectedSpace_onePoint_prod_Ioc {X : Type*} [Topological
         refine ⟨r, fun s₁ s₂ h ↦ ?_⟩
         have hval := congrArg (fun p : X × Set.Ioc (0 : ℝ) 1 ↦ (p.2 : ℝ))
           (Option.some_injective _ h)
-        dsimp [r] at hval
+        dsimp only at hval
         have hdiff : ((s₁ : ℝ) - (s₂ : ℝ)) * ((t₂ : ℝ) - (t₁ : ℝ)) = 0 := by linarith
         rcases mul_eq_zero.1 hdiff with h0 | h0
         · exact Subtype.ext (by linarith)
@@ -597,7 +597,7 @@ private def verticalPath (x : KunenUnitInterval.Base hCH) (t : Set.Ioc (0 : ℝ)
         simp only [hu1, dite_true]
         congr 2
         apply Subtype.ext
-        dsimp
+        dsimp only
         symm
         exact max_eq_left (by nlinarith [t.property.1])
       refine ContinuousAt.congr ?_ hev.symm
@@ -630,7 +630,7 @@ private def verticalPath (x : KunenUnitInterval.Base hCH) (t : Set.Ioc (0 : ℝ)
         have htne : (t : ℝ) ≠ 0 := ne_of_gt t.property.1
         have h3 : LuzinCombCompact.combRad k / (2 * (t : ℝ)) * (t : ℝ) =
             LuzinCombCompact.combRad k / 2 := by field_simp
-        dsimp
+        dsimp only
         linarith
       · change (if h : (u : ℝ) < 1 then _ else _) ∈ U
         simp only [hu1, ↓reduceDIte]
@@ -651,7 +651,7 @@ private theorem verticalPath_injective (x : KunenUnitInterval.Base hCH) (t : Set
   · simp only [verticalPath, Path.coe_mk_mk, h1, h2, dite_true] at h
     have hp := LuzinCombCompact.inlPt_injective h
     have hval := congrArg (fun p : KunenUnitInterval.Base hCH × Set.Ioc (0 : ℝ) 1 ↦ (p.2 : ℝ)) hp
-    dsimp at hval
+    dsimp only at hval
     have ht : 0 < (t : ℝ) := t.property.1
     exact Subtype.ext (by nlinarith)
   · simp only [verticalPath, Path.coe_mk_mk, h1, h2, dite_true, dite_false] at h
@@ -689,7 +689,7 @@ private theorem spinePath_injective {c₁ c₂ : I} (hne : c₁ ≠ c₂) :
     Injective (spinePath (hCH := hCH) c₁ c₂) := by
   intro s₁ s₂ h
   have hval := congrArg Subtype.val (LuzinCombCompact.inrPt_injective h)
-  dsimp [spinePath] at hval
+  dsimp only at hval
   have hdiff : ((s₁ : ℝ) - (s₂ : ℝ)) * ((c₂ : ℝ) - (c₁ : ℝ)) = 0 := by linarith
   rcases mul_eq_zero.1 hdiff with h0 | h0
   · exact Subtype.ext (by linarith)
@@ -703,7 +703,7 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (LuzinComb
   · by_cases hx : p₁.1 = p₂.1
     · rcases p₁ with ⟨x₁, t₁⟩
       rcases p₂ with ⟨x₂, t₂⟩
-      dsimp at hx
+      dsimp only at hx
       subst hx
       have htne : (t₁ : ℝ) ≠ (t₂ : ℝ) := fun h ↦
         hne (by congr 2; exact Prod.ext rfl (Subtype.ext h))
@@ -726,7 +726,7 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (LuzinComb
       refine ⟨r, fun s₁ s₂ h ↦ ?_⟩
       have hval := congrArg (fun p : KunenUnitInterval.Base hCH × Set.Ioc (0 : ℝ) 1 ↦ (p.2 : ℝ))
         (LuzinCombCompact.inlPt_injective h)
-      dsimp [r] at hval
+      dsimp only at hval
       have hdiff : ((s₁ : ℝ) - (s₂ : ℝ)) * ((t₂ : ℝ) - (t₁ : ℝ)) = 0 := by linarith
       rcases mul_eq_zero.1 hdiff with h0 | h0
       · exact Subtype.ext (by linarith)
@@ -910,7 +910,7 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace TychonoffC
       target' := by funext s; exact Subtype.ext (by simp) }
   refine ⟨p, fun t₁ t₂ h ↦ ?_⟩
   have hval := congrArg Subtype.val (congrFun h s₀)
-  dsimp [p] at hval
+  dsimp only [Path.coe_mk', ContinuousMap.coe_mk, p] at hval
   have hdiff : ((t₁ : ℝ) - (t₂ : ℝ)) * ((g s₀ : ℝ) - (f s₀ : ℝ)) = 0 := by linarith
   rcases mul_eq_zero.1 hdiff with h0 | h0
   · exact Subtype.ext (by linarith)
@@ -947,7 +947,7 @@ theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSp
         have h2 : |(g₂ s : ℝ) - (f s : ℝ)| < ε s hs := by
           simpa only [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hg₂ s hs
         rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-        dsimp
+        dsimp only
         have hEq : (1 - (t : ℝ)) * (g₁ s : ℝ) + (t : ℝ) * (g₂ s : ℝ) - (f s : ℝ) =
             (1 - (t : ℝ)) * ((g₁ s : ℝ) - (f s : ℝ)) + (t : ℝ) * ((g₂ s : ℝ) - (f s : ℝ)) := by
           ring
@@ -962,7 +962,7 @@ theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSp
       target' := Subtype.ext (by funext s; exact Subtype.ext (by simp)) }
   refine ⟨q, fun t₁ t₂ h ↦ ?_⟩
   have hval := congrArg Subtype.val (congrFun (congrArg Subtype.val h) s₀)
-  dsimp [q] at hval
+  dsimp only [Path.coe_mk', ContinuousMap.coe_mk, q] at hval
   have hdiff : ((t₁ : ℝ) - (t₂ : ℝ)) * ((g₂ s₀ : ℝ) - (g₁ s₀ : ℝ)) = 0 := by linarith
   rcases mul_eq_zero.1 hdiff with h0 | h0
   · exact Subtype.ext (by linarith)
@@ -1031,7 +1031,7 @@ private theorem radialPath_injective (r : WithDiscreteTopology (Set ℝ)) (u : S
   · simp only [CompactSupercontinuumStar.radialPath, Path.coe_mk_mk, h1, h2, dite_true] at h
     have hval := congrArg (fun p : CompactSupercontinuumStar.Base ↦ (p.2 : ℝ))
       (Option.some_injective _ h)
-    dsimp at hval
+    dsimp only at hval
     have hu : (u : ℝ) < 1 := u.property.2
     exact Subtype.ext (by nlinarith)
   · simp only [CompactSupercontinuumStar.radialPath, Path.coe_mk_mk, h1, h2, dite_true,
@@ -1062,7 +1062,7 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
       by_cases hr : p₁.1 = p₂.1
       · rcases p₁ with ⟨r₁, u₁⟩
         rcases p₂ with ⟨r₂, u₂⟩
-        dsimp at hr
+        dsimp only at hr
         subst hr
         have hune : (u₁ : ℝ) ≠ (u₂ : ℝ) := fun h ↦ hne (by congr 2; exact Subtype.ext h)
         let q : Path (OnePoint.some (r₁, u₁) : CompactSupercontinuumStar.Space)
@@ -1085,7 +1085,7 @@ theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
         refine ⟨q, fun s₁ s₂ h ↦ ?_⟩
         have hval := congrArg (fun p : CompactSupercontinuumStar.Base ↦ (p.2 : ℝ))
           (Option.some_injective _ h)
-        dsimp [q] at hval
+        dsimp only at hval
         have hdiff : ((s₁ : ℝ) - (s₂ : ℝ)) * ((u₂ : ℝ) - (u₁ : ℝ)) = 0 := by linarith
         rcases mul_eq_zero.1 hdiff with h0 | h0
         · exact Subtype.ext (by linarith)
@@ -1163,7 +1163,7 @@ private theorem locallyInjectivelyPathConnected_some (p : CompactSupercontinuumS
             have h2 : |(u₂ : ℝ) - (u : ℝ)| < ε := by
               simpa only [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hu₂
             rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-            dsimp
+            dsimp only
             have hEq : (1 - (s : ℝ)) * (u₁ : ℝ) + (s : ℝ) * (u₂ : ℝ) - (u : ℝ) =
                 (1 - (s : ℝ)) * ((u₁ : ℝ) - (u : ℝ)) + (s : ℝ) * ((u₂ : ℝ) - (u : ℝ)) := by
               ring
@@ -1180,7 +1180,7 @@ private theorem locallyInjectivelyPathConnected_some (p : CompactSupercontinuumS
     refine ⟨q, fun s₁ s₂ h ↦ ?_⟩
     have hval := congrArg (fun p : CompactSupercontinuumStar.Base ↦ (p.2 : ℝ))
       (Option.some_injective _ (congrArg Subtype.val h))
-    dsimp [q] at hval
+    dsimp only at hval
     have hdiff : ((s₁ : ℝ) - (s₂ : ℝ)) * ((u₂ : ℝ) - (u₁ : ℝ)) = 0 := by linarith
     rcases mul_eq_zero.1 hdiff with h0 | h0
     · exact Subtype.ext (by linarith)
@@ -1284,7 +1284,7 @@ theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSp
         by_cases hr : p₁.1 = p₂.1
         · rcases p₁ with ⟨r₁, u₁⟩
           rcases p₂ with ⟨r₂, u₂⟩
-          dsimp at hr
+          dsimp only at hr
           subst hr
           have hune : (u₁ : ℝ) ≠ (u₂ : ℝ) := fun h ↦
             hne (Subtype.ext (congrArg OnePoint.some (Prod.ext rfl (Subtype.ext h))))
@@ -1328,7 +1328,7 @@ theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSp
           refine ⟨q, fun s₁ s₂ h ↦ ?_⟩
           have hval := congrArg (fun p : CompactSupercontinuumStar.Base ↦ (p.2 : ℝ))
             (Option.some_injective _ (congrArg Subtype.val h))
-          dsimp [q] at hval
+          dsimp only at hval
           have hdiff : ((s₁ : ℝ) - (s₂ : ℝ)) * ((u₂ : ℝ) - (u₁ : ℝ)) = 0 := by linarith
           rcases mul_eq_zero.1 hdiff with h0 | h0
           · exact Subtype.ext (by linarith)
@@ -1438,7 +1438,7 @@ theorem continuous_selBump (S : Set ℕ) : Continuous (selBump S) := by
         (isOpen_lt continuous_subtypeVal continuous_const)
     have ht_lt : (t : ℝ) < 2 * ((n : ℝ) + 1) := by
       have := Nat.lt_floor_add_one ((t : ℝ) / 2)
-      dsimp [n]
+      dsimp only [n]
       linarith
     have hev : selBump S =ᶠ[𝓝 t] fun _ ↦ (0 : I) := by
       filter_upwards [hopen.mem_nhds ⟨hodd, ht_lt⟩] with s hs
@@ -3582,7 +3582,7 @@ theorem mk_eq_continuum : #RayExtensionBernsteinCone = 𝔠 := by
       · rfl
       · dsimp [f] at h; cases h
       · dsimp [f] at h; cases h
-      · dsimp [f] at h
+      · dsimp only [f] at h
         have h1 := Option.some.inj h
         have h2 := Prod.mk.inj h1
         exact congrArg Option.some (Prod.ext h2.1 (Subtype.ext h2.2))
@@ -3923,7 +3923,7 @@ theorem not_limitPointCompact :
       exact div_le_one_of_le₀ this (by positivity)⟩, true⟩
   have hsinf : s.Infinite := Set.infinite_range_of_injective fun a b hab ↦ by
     have hval := congrArg (fun p : ScatteredDoubleInterval ↦ (p.coord : ℝ)) hab
-    dsimp at hval
+    dsimp only at hval
     have ha : (0 : ℝ) < (a : ℝ) + 2 := by positivity
     have hb : (0 : ℝ) < (b : ℝ) + 2 := by positivity
     have : (a : ℝ) + 2 = (b : ℝ) + 2 := by
@@ -3991,7 +3991,7 @@ theorem not_anticompactSpace : ¬AnticompactSpace ScatteredDoubleInterval := by
           (Finset.mem_range.2 hn)), hf n⟩
       · refine mem_iUnion₂.2 ⟨i₀, Finset.mem_insert_self _ _, hVsub (pts n) (hball ?_)⟩
         rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-        dsimp [pts]
+        dsimp only [Icc.coe_zero, pts]
         rw [sub_zero, abs_of_pos (by positivity)]
         have hle : (N : ℝ) + 1 ≤ (n : ℝ) + 2 := by
           have : (N : ℝ) ≤ (n : ℝ) := Nat.cast_le.2 (not_lt.1 hn)
@@ -4001,7 +4001,7 @@ theorem not_anticompactSpace : ¬AnticompactSpace ScatteredDoubleInterval := by
   have hinf : (range fun n : ℕ ↦ (⟨pts n, false⟩ : ScatteredDoubleInterval)).Infinite :=
     Set.infinite_range_of_injective fun a b hab ↦ by
       have hval := congrArg (fun p : ScatteredDoubleInterval ↦ (p.coord : ℝ)) hab
-      dsimp [pts] at hval
+      dsimp only [pts] at hval
       have ha : (0 : ℝ) < (a : ℝ) + 2 := by positivity
       have hb : (0 : ℝ) < (b : ℝ) + 2 := by positivity
       have : (a : ℝ) + 2 = (b : ℝ) + 2 := by
@@ -4014,7 +4014,7 @@ theorem coherentSpace : CoherentSpace ScatteredDoubleInterval := by
   refine ScatteredHelpers.coherentSpace_of_proj_unitInterval ScatteredDouble.coord
     ScatteredDouble.continuous_coord ?_ ?_
   · rintro ⟨x, bx⟩ ⟨y, by_⟩ hxy
-    dsimp at hxy
+    dsimp only at hxy
     subst hxy
     cases bx <;> cases by_
     · exact Or.inl specializes_rfl
@@ -4078,7 +4078,7 @@ theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace ScatteredDou
         (fun a b hab ↦ ?_) (fun n ↦ ⟨by positivity, by
           exact div_lt_self hpos (by linarith)⟩)
       have hval := congrArg Subtype.val hab
-      dsimp at hval
+      dsimp only at hval
       have ha : (0 : ℝ) < (a : ℝ) + 2 := by positivity
       have hb : (0 : ℝ) < (b : ℝ) + 2 := by positivity
       have : (a : ℝ) + 2 = (b : ℝ) + 2 := by
@@ -4160,7 +4160,7 @@ theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace ScatteredDou
         linarith [r.property.2]⟩ : I))
       (fun a b hab ↦ ?_) (fun n ↦ ?_)
     · have hval := congrArg Subtype.val hab
-      dsimp at hval
+      dsimp only at hval
       have ha : (0 : ℝ) < (a : ℝ) + 2 := by positivity
       have hb : (0 : ℝ) < (b : ℝ) + 2 := by positivity
       have heq : δ' / ((a : ℝ) + 2) = δ' / ((b : ℝ) + 2) := by linarith
@@ -4169,7 +4169,7 @@ theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace ScatteredDou
         nlinarith
       exact_mod_cast (show (a : ℝ) = (b : ℝ) by linarith)
     · rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-      dsimp
+      dsimp only
       have h1 : 0 < δ' / ((n : ℝ) + 2) := by positivity
       have h2 : δ' / ((n : ℝ) + 2) < δ' := div_lt_self hδ'pos (by linarith)
       rw [show (r : ℝ) - δ' / ((n : ℝ) + 2) - (r : ℝ) = -(δ' / ((n : ℝ) + 2)) by ring,
@@ -4210,7 +4210,7 @@ theorem not_semiregularSpace : ¬SemiregularSpace ScatteredDoubleInterval := by
   have hs0 : s ≠ 0 := fun hEq ↦ by
     have : (0 : ℝ) < min (ε / 2) 1 := lt_min (by positivity) zero_lt_one
     have hval := congrArg Subtype.val hEq
-    dsimp [s] at hval
+    dsimp only [Icc.coe_zero, s] at hval
     linarith
   have hsV : s ∈ V := hball (by
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq,
@@ -4697,7 +4697,7 @@ theorem not_anticompactSpace : ¬AnticompactSpace ScatteredOmegaOneNatTail := by
           hVsub (pts n) (hball ?_) ⊥ (Order.lt_succ ⊥)⟩
         rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq,
           show ((0 : I) : ℝ) = 0 from rfl, sub_zero, abs_of_pos (by positivity)]
-        dsimp [pts]
+        dsimp only [pts]
         have hle : (N : ℝ) + 1 ≤ (n : ℝ) + 2 := by
           have : (N : ℝ) ≤ (n : ℝ) := Nat.cast_le.2 (not_lt.1 hn)
           linarith
@@ -4707,7 +4707,7 @@ theorem not_anticompactSpace : ¬AnticompactSpace ScatteredOmegaOneNatTail := by
     Set.infinite_range_of_injective fun a b hab ↦ by
       have hval := congrArg (fun p : ScatteredOmegaOneInterval ↦ (p.coord : ℝ))
         (ScatteredOmegaOneNatTail.base_injective hab)
-      dsimp [pts] at hval
+      dsimp only [pts] at hval
       have ha : (0 : ℝ) < (a : ℝ) + 2 := by positivity
       have hb : (0 : ℝ) < (b : ℝ) + 2 := by positivity
       have : (a : ℝ) + 2 = (b : ℝ) + 2 := by
@@ -5181,7 +5181,7 @@ theorem mk_eq_continuum : #KhalimskySequenceInterval = 𝔠 := by
         | mk s₁ l₁ t₁ =>
           cases τ₂ with
           | mk s₂ l₂ t₂ =>
-            dsimp at h
+            dsimp only at h
             subst h
             have hl : l₁ = l₂ := tendsto_nhds_unique t₁ t₂
             subst hl
@@ -5316,7 +5316,7 @@ theorem not_limitPointCompact :
   have hsinf : s.Infinite := Set.infinite_range_of_injective fun a b hab ↦ by
     have hpt : pts a = pts b := by injection hab
     have hval := congrArg Subtype.val hpt
-    dsimp [pts] at hval
+    dsimp only [pts] at hval
     have ha : (0 : ℝ) < (a : ℝ) + 2 := by positivity
     have hb : (0 : ℝ) < (b : ℝ) + 2 := by positivity
     have : (a : ℝ) + 2 = (b : ℝ) + 2 := by
@@ -7332,7 +7332,7 @@ theorem not_limitPointCompact :
   have hsinf : s.Infinite := Set.infinite_range_of_injective fun a b hab ↦ by
     have h1 := isolated.inj (congrArg (fun z : SolomonVariant.Space ↦ z.val.1) hab)
     have hval := congrArg Subtype.val h1
-    dsimp [pts] at hval
+    dsimp only [pts] at hval
     have ha : (0 : ℝ) < (a : ℝ) + 2 := by positivity
     have hb : (0 : ℝ) < (b : ℝ) + 2 := by positivity
     have : (a : ℝ) + 2 = (b : ℝ) + 2 := by
@@ -7652,7 +7652,7 @@ private theorem exists_rat_leftSequence_avoiding
       let a : ℝ := (1 / 2 : ℝ) - 1 / ((n : ℝ) + 3)
       let b : ℝ := (1 / 2 : ℝ) - 1 / ((n : ℝ) + 4)
       have hab : a < b := by
-        dsimp [a, b]
+        dsimp only [a, b]
         have h1 : 1 / ((n : ℝ) + 4) < 1 / ((n : ℝ) + 3) :=
           one_div_lt_one_div_of_lt (by positivity) (by linarith)
         linarith

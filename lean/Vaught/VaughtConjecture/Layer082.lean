@@ -421,9 +421,10 @@ theorem oldSource_le_iff (E : X → ExtOrd) (d e : X) :
     oldSource E d ≤ oldSource E e ↔ E d ≤ E e := by
   classical
   by_cases hd : E d = ⊥
-  · simp [oldSource, oldBlock, source, hd]
+  · simp only [oldSource, source, oldBlock, hd, ↓reduceIte, bot_le]
   by_cases he : E e = ⊥
-  · simp [oldSource, oldBlock, source, hd, he, SeparatedGradeOne.band]
+  · simp only [oldSource, source, oldBlock, hd, ↓reduceIte, SeparatedGradeOne.band, Nat.cast_add,
+      Ordinal.natCast_mul, Nat.cast_ofNat, Nat.cast_one, he, le_bot_iff, ofOrd_ne_bot]
   simp only [oldSource, oldBlock, ite_eq_right hd, ite_eq_right he, source, band_le_iff]
   rw [← rank_le_iff E d e]
   omega
@@ -437,7 +438,9 @@ noncomputable def row (E : X → ExtOrd) (j : ℕ) (d : Option X) : ExtOrd := so
 theorem fresh_ne_old (E : X → ExtOrd) (j : ℕ) (d : X) : row E j none ≠ row E j (some d) := by
   classical
   by_cases hd : E d = ⊥
-  · simp [row, blocks, oldBlock, source, hd, SeparatedGradeOne.band]
+  · simp only [row, source, blocks, SeparatedGradeOne.band, Nat.cast_add, Ordinal.natCast_mul,
+      Nat.cast_ofNat, Nat.cast_one, oldBlock, hd, ↓reduceIte, ne_eq, ofOrd_ne_bot,
+      not_false_eq_true]
   · intro h
     have hf : band (2 * j + 1) = band (2 * rank E d + 2) := by
       simpa only [row, blocks, oldBlock, ite_eq_right hd, source] using h
@@ -811,9 +814,11 @@ theorem cross_pos {n : ℕ} (q p : Fin (n + 1)) : 0 < cross q p := by
 theorem index_zero_iff {n : ℕ} (q : Fin (n + 1)) (d : Point n) :
     index q d = 0 ↔ d = bottomPoint := by
   rcases d with (_ | (_ | d)) | d
-  · simp [index, bottomPoint]
-  · simp [index, bottomPoint]
-  · simp [index, bottomPoint]
+  · simp only [index, bottomPoint]
+  · simp only [index, Nat.add_eq_zero_iff, mul_eq_zero, OfNat.ofNat_ne_zero, Fin.val_eq_zero_iff,
+      false_or, one_ne_zero, and_false, bottomPoint, Sum.inl.injEq, reduceCtorEq]
+  · simp only [index, Nat.add_eq_zero_iff, mul_eq_zero, OfNat.ofNat_ne_zero, false_or, and_false,
+      bottomPoint, Sum.inl.injEq, reduceCtorEq]
   · simp only [index, bottomPoint, Sum.inr_ne_inl, iff_false]
     exact Nat.ne_of_gt (cross_pos q d)
 
@@ -833,7 +838,7 @@ theorem index_le_height {n : ℕ} (q : Fin (n + 1)) (d : Point n) :
     split_ifs <;> omega
 
 @[simp] theorem index_diagonal {n : ℕ} (q : Fin (n + 1)) :
-    index q (controller q) = height n := by simp [index, controller, cross]
+    index q (controller q) = height n := by simp only [index, controller, cross, ↓reduceIte]
 
 set_option maxHeartbeats 1200000 in
 -- The finite point-class and directed-cross cases require many Presburger branches.
@@ -866,9 +871,10 @@ theorem value_coded (i : ℕ) : IsCodedLabel 1 (value i) := by
 
 theorem value_le_iff (i j : ℕ) : value i ≤ value j ↔ i ≤ j := by
   by_cases hi : i = 0
-  · simp [value, hi]
+  · simp only [value, hi, ↓reduceIte, bot_le, zero_le]
   by_cases hj : j = 0
-  · simp [value, hi, hj, SeparatedGradeOne.band]
+  · simp only [value, hi, ↓reduceIte, SeparatedGradeOne.band, Nat.cast_one, hj, le_bot_iff,
+      ofOrd_ne_bot, nonpos_iff_eq_zero]
   simp only [value, ite_eq_right hi, ite_eq_right hj, band_le_iff]
 
 theorem value_mono : Monotone value := fun i j h => (value_le_iff i j).mpr h

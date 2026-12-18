@@ -383,7 +383,7 @@ private theorem bits_injective {f : T → J → Word I} (hi : Injective f) : Inj
   refine hi (funext fun j => funext fun k => ?_)
   have hiff (a : I) : f x j k = a ↔ f y j k = a := by
     have he := Bool.eq_iff_iff.mp (congrFun h (j, k, a))
-    simpa [bits] using he
+    simpa only [bits, decide_eq_true_eq] using he
   rcases eq_or_ne (f x j k) OnePoint.infty with hx | hx
   · rcases eq_or_ne (f y j k) OnePoint.infty with hy | hy
     · exact hx.trans hy.symm
@@ -671,7 +671,7 @@ def merge (s : J → ℕ) (x : J → Word I) (t : Test I) : Bool := by
   exact decide (∃ j : J, passes (s j) (x j) t)
 
 theorem merge_eq_true (s : J → ℕ) (x : J → Word I) (t : Test I) :
-    merge s x t = true ↔ ∃ j : J, passes (s j) (x j) t := by simp [merge]
+    merge s x t = true ↔ ∃ j : J, passes (s j) (x j) t := by simp only [merge, decide_eq_true_eq]
 
 /-- Each mark is witnessed by arbitrarily long prefixes. -/
 def marks (b : L → ℕ → I) (x : Test I → Bool) : Set L :=
@@ -763,17 +763,17 @@ private theorem continuous_merge [Finite J] (s : J → ℕ) :
     by_cases hj : s j ≤ t.1
     · have he : {x : J → Word I | passes (s j) (x j) t} =
           ⋂ k : Fin t.1, {x : J → Word I | x j k.val = t.2 k} := by
-        ext; simp [passes, hj]
+        ext; simp only [passes, hj, true_and, mem_ofPred_eq, mem_iInter]
       rw [he]
       refine isClopen_iInter_of_finite fun k => ?_
       have hcont : Continuous (fun x : J → Word I => x j k.val) :=
         (continuous_apply k.val).comp (continuous_apply j)
       exact (show IsClopen ({(t.2 k : OnePoint I)} : Set (OnePoint I)) from
         ⟨isClosed_singleton, isOpen_letter _⟩).preimage hcont
-    · simp [passes, hj, isClopen_empty]
+    · simp only [passes, hj, false_and, ofPred_false, isClopen_empty]
   have he : (fun x : J → Word I => merge s x t) ⁻¹' {true} =
       ⋃ j : J, {x : J → Word I | passes (s j) (x j) t} := by
-    ext; simp [merge_eq_true]
+    ext; simp only [mem_preimage, mem_singleton_iff, merge_eq_true, mem_iUnion, mem_ofPred_eq]
   rw [he]
   exact isClopen_iUnion_of_finite h
 
@@ -1201,7 +1201,7 @@ theorem exists_vec {μ : Cardinal.{0}} (hμ : Order.succ (aleph ω) ≤ μ)
   funext i
   rw [classicSixVec_sum, hv, hw]
   fin_cases i <;> simp
-  simpa using hμ
+  simpa only [succ_aleph] using hμ
 
 private def scale (μ : Cardinal.{0}) : ℕ → Cardinal.{0}
   | 0 => ℵ₀
@@ -1294,7 +1294,8 @@ theorem peakConeRanks_nodup : peakConeRanks.Nodup :=
 
 theorem peakConeRanks_rules {r : Rank8} (hr : r ∈ peakConeRanks) :
     r.isChRule = true ∧ r.isGchRule = false := by
-  simpa using List.all_eq_true.mp peakConeRanks_summary.2.2 r hr
+  simpa only [Bool.and_eq_true, Bool.not_eq_eq_eq_not,
+      Bool.not_true] using List.all_eq_true.mp peakConeRanks_summary.2.2 r hr
 
 theorem peakConeRanks_realised (h : ScaleCone.Hyp) {r : Rank8} (hr : r ∈ peakConeRanks) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧

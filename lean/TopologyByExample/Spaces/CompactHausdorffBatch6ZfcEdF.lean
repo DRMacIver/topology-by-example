@@ -138,13 +138,14 @@ private theorem exists_dense_cozero_subset_of_isOpen [CompletelyRegularSpace X]
           have hxnot : x ∉ (e n).val := hnot (e n).val (e n).property
           rw [hfn n] at hxnot
           have h0 : fn n x = 0 := not_not.1 hxnot
-          simp [term, h0]
+          simp only [one_div, inv_pow, h0, abs_zero, zero_le_one, inf_of_le_left, mul_zero, term]
         exact hne (by simp [hall])
     · rw [not_nonempty_iff_eq_empty] at hℱne
       subst hℱne
       refine ⟨0, ?_⟩
       ext x
-      simp
+      simp only [sUnion_empty, mem_empty_iff_false, ContinuousMap.zero_apply, ne_eq,
+          not_true_eq_false, ofPred_false]
   obtain ⟨F, hF⟩ := hW₀_cozero
   refine ⟨F, ?_, ?_⟩
   · rw [← hF]
@@ -473,7 +474,8 @@ theorem sup_eq_right_of_le {a b : MeasureAlg} (hab : le a b) : sup a b = b := by
   change (rep a ∪ rep b : Set Ω) =ᵐ[μ] rep b
   rw [ae_eq_set]
   refine ⟨?_, by rw [Set.sdiff_eq_empty.2 subset_union_right, measure_empty]⟩
-  have hEq : (rep a ∪ rep b) \ rep b = rep a \ rep b := by ext x; simp
+  have hEq : (rep a ∪ rep b) \ rep b = rep a \ rep b := by ext x; simp only [sup_sdiff_right_self,
+      Set.mem_sdiff]
   rw [hEq]
   exact hab
 
@@ -542,7 +544,7 @@ theorem exists_lub (A : Set MeasureAlg) :
       congr 1
       congr 1
       ext x
-      simp [E]
+      simp only [mem_union, mem_iUnion, exists_prop, mem_insert_iff, iUnion_iUnion_eq_or_left, E]
     have hgeM : M ≤ (μ (rep a ∪ E)).toReal := by
       rw [← hEM]
       exact ENNReal.toReal_mono (measure_ne_top μ _) (measure_mono subset_union_right)
@@ -595,7 +597,7 @@ private theorem isClosed_space_carrier :
     have hEq : {φ : MeasureAlg → Bool | ∀ a b, φ (MeasureAlg.sup a b) = (φ a || φ b)} =
         ⋂ a : MeasureAlg, ⋂ b : MeasureAlg,
           {φ : MeasureAlg → Bool | φ (MeasureAlg.sup a b) = (φ a || φ b)} := by
-      ext φ; simp
+      ext φ; simp only [mem_ofPred_eq, mem_iInter]
     rw [hEq]
     refine isClosed_iInter fun a ↦ isClosed_iInter fun b ↦
       isClosed_eq (continuous_apply _) ?_
@@ -607,7 +609,7 @@ private theorem isClosed_space_carrier :
     have hEq : {φ : MeasureAlg → Bool | ∀ a b, φ (MeasureAlg.inf a b) = (φ a && φ b)} =
         ⋂ a : MeasureAlg, ⋂ b : MeasureAlg,
           {φ : MeasureAlg → Bool | φ (MeasureAlg.inf a b) = (φ a && φ b)} := by
-      ext φ; simp
+      ext φ; simp only [mem_ofPred_eq, mem_iInter]
     rw [hEq]
     refine isClosed_iInter fun a ↦ isClosed_iInter fun b ↦
       isClosed_eq (continuous_apply _) ?_
@@ -617,7 +619,7 @@ private theorem isClosed_space_carrier :
   have h5 : IsClosed {φ : MeasureAlg → Bool | ∀ a, φ (MeasureAlg.compl a) = !φ a} := by
     have hEq : {φ : MeasureAlg → Bool | ∀ a, φ (MeasureAlg.compl a) = !φ a} =
         ⋂ a : MeasureAlg, {φ : MeasureAlg → Bool | φ (MeasureAlg.compl a) = !φ a} := by
-      ext φ; simp
+      ext φ; simp only [mem_ofPred_eq, mem_iInter]
     rw [hEq]
     refine isClosed_iInter fun a ↦
       isClosed_eq (continuous_apply _)
@@ -652,7 +654,7 @@ theorem clopen_mono {a b : MeasureAlg} (hab : MeasureAlg.le a b) : clopen a ⊆ 
   have hval := φ.property.2.2.1 a b
   rw [hsup, hφ] at hval
   change φ.val b = true
-  simpa using hval
+  simpa only [Bool.true_or] using hval
 
 /-- `clopen (inf a b) = clopen a ∩ clopen b`. -/
 theorem clopen_inf (a b : MeasureAlg) : clopen (MeasureAlg.inf a b) = clopen a ∩ clopen b := by
@@ -763,8 +765,9 @@ theorem isTopologicalBasis_clopen : IsTopologicalBasis (range clopen) := by
       have hφa' : φ ∈ clopen a' := by
         dsimp only [a']
         cases h : φ.val a
-        · simp [clopen, φ.property.2.2.2.2, h]
-        · simp [clopen, h]
+        · simp only [clopen, Bool.false_eq_true, ↓reduceIte, mem_ofPred_eq, φ.property.2.2.2.2, h,
+            Bool.not_false]
+        · simp only [clopen, ↓reduceIte, mem_ofPred_eq, h]
       refine ⟨MeasureAlg.inf a' c, ?_, fun ψ hψ b hb ↦ ?_⟩
       · rw [clopen_inf]
         exact ⟨hφa', hφc⟩
@@ -806,7 +809,7 @@ theorem extremallyDisconnected : ExtremallyDisconnected Space := ⟨fun U hUo �
         have hcomp : MeasureAlg.compl (MeasureAlg.compl b) = b := by
           rw [← MeasureAlg.mk_rep b]
           apply Quotient.sound
-          simp [compl_compl]
+          simp only [compl_compl, Setoid.refl]
         rw [hcomp, clopen_inf] at hψ
         exact hdisj ⟨ψ, hbW hψ.2, haA hψ.1⟩
       have hs_le : MeasureAlg.le s (MeasureAlg.compl b) := hs_lub (MeasureAlg.compl b) hdisj'
@@ -860,7 +863,8 @@ theorem countableChainCondition :
           ∑ U ∈ G, μ (MeasureAlg.rep (a U)) = μ (⋃ U ∈ G, MeasureAlg.rep (a U)) := by
         intro G
         induction G using Finset.induction_on with
-        | empty => simp
+        | empty => simp only [Finset.sum_empty, Finset.notMem_empty, iUnion_of_empty, iUnion_empty,
+            measure_empty]
         | @insert U G' hUG' ih =>
           rw [Finset.sum_insert hUG', ih, Finset.set_biUnion_insert]
           have hmeasG' : MeasurableSet (⋃ V ∈ G', MeasureAlg.rep (a V)) :=
@@ -928,8 +932,8 @@ theorem coordClopen_injective : Injective coordClopen := by
       Finset.coe_singleton, Set.mem_pi, mem_insert_iff, mem_singleton_iff]
     constructor
     · rintro ⟨hi, hj⟩ k (rfl | rfl)
-      · simp [hi]
-      · simp [Ne.symm hne, Bool.eq_false_iff.2 hj]
+      · simp only [↓reduceIte, hi, mem_singleton_iff]
+      · simp only [Ne.symm hne, ↓reduceIte, Bool.eq_false_iff.2 hj, mem_singleton_iff]
     · intro h
       have h1 := h i (Or.inl rfl)
       have h2 := h j (Or.inr rfl)
@@ -940,7 +944,10 @@ theorem coordClopen_injective : Injective coordClopen := by
     rw [hdiff_eq, μ, Measure.infinitePi_pi (fun _ : Idx ↦ coin)
       (fun k _ ↦ by split_ifs <;> exact measurableSet_singleton _)]
     rw [Finset.prod_pair hne]
-    simp [coin, Ne.symm hne]
+    simp only [coin, one_div, ↓reduceIte, add_apply, smul_apply, MeasurableSpace.measurableSet_top,
+        Measure.dirac_apply', mem_singleton_iff, indicator_of_mem, Pi.one_apply, smul_eq_mul,
+        mul_one, Bool.false_eq_true, not_false_eq_true, indicator_of_notMem, mul_zero, add_zero,
+        Ne.symm hne, Bool.true_eq_false, zero_add]
   have hd_ne : d ≠ MeasureAlg.bot := by
     intro hbot
     have h0 := (MeasureAlg.val_eq_zero_iff d).2 hbot
@@ -1084,11 +1091,11 @@ theorem emb_injective : Injective emb := by
   intro x y h
   have hbase : x.base = y.base := by
     apply Subtype.ext
-    simpa [emb] using congrFun h none
+    simpa only [emb] using congrFun h none
   have hheight : x.height = y.height := by
     apply Subtype.ext
     have hs := congrFun h (some x.base)
-    simpa [emb, hbase] using hs
+    simpa only [emb, hbase, ↓reduceIte] using hs
   cases x; cases y; simp only [Space.mk.injEq]; exact ⟨hbase, hheight⟩
 
 /-- Topology on `Space`, induced from the pointwise topology on `Option [0, 1] → ℝ` via `emb`. -/
@@ -1139,8 +1146,8 @@ private theorem range_emb_eq :
       · exact ⟨le_rfl, zero_le_one⟩
     · dsimp only [emb]
       split_ifs with hu
-      · subst hu; simp
-      · simp
+      · subst hu; simp only [sub_self, zero_mul]
+      · simp only [mul_zero]
   · rintro ⟨hf0, hf1, hf2⟩
     let t : I := ⟨f none, hf0⟩
     let s : I := ⟨f (some t), hf1 t⟩
@@ -1164,13 +1171,15 @@ private theorem isClosed_range_emb : IsClosed (range emb) := by
   have h2 : IsClosed {f : Option I → ℝ | ∀ u : I, f (some u) ∈ Icc (0 : ℝ) 1} := by
     have hEq : {f : Option I → ℝ | ∀ u : I, f (some u) ∈ Icc (0 : ℝ) 1} =
         ⋂ u : I, {f : Option I → ℝ | f (some u) ∈ Icc (0 : ℝ) 1} := by
-      ext f; simp
+      ext f; simp only [mem_Icc, Subtype.forall, forall_and_index, mem_ofPred_eq, iInter_coe_set,
+          mem_iInter]
     rw [hEq]
     exact isClosed_iInter fun u ↦ isClosed_Icc.preimage (continuous_apply (some u))
   have h3 : IsClosed {f : Option I → ℝ | ∀ u : I, (f none - (u : ℝ)) * f (some u) = 0} := by
     have hEq : {f : Option I → ℝ | ∀ u : I, (f none - (u : ℝ)) * f (some u) = 0} =
         ⋂ u : I, {f : Option I → ℝ | (f none - (u : ℝ)) * f (some u) = 0} := by
-      ext f; simp
+      ext f; simp only [mul_eq_zero, Subtype.forall, mem_Icc, forall_and_index, mem_ofPred_eq,
+          iInter_coe_set, mem_iInter]
     rw [hEq]
     exact isClosed_iInter fun u ↦
       isClosed_eq (((continuous_apply none).sub continuous_const).mul (continuous_apply (some u)))
@@ -1217,8 +1226,8 @@ theorem isOpen_openHair (t : I) : IsOpen (openHair t) := by
     ext x
     simp only [openHair, mem_ofPred_eq, mem_preimage, mem_Ioi, emb]
     by_cases h : t = x.base
-    · subst h; simp
-    · simp [h, Ne.symm h]
+    · subst h; simp only [unitInterval.coe_pos, true_and, ↓reduceIte]
+    · simp only [Ne.symm h, unitInterval.coe_pos, false_and, h, ↓reduceIte, lt_self_iff_false]
   rw [hEq]
   exact isOpen_Ioi.preimage ((continuous_apply (some t)).comp continuous_emb)
 
@@ -1241,7 +1250,7 @@ theorem isOpen_baseNhd (t : I) {r : ℝ} (hr : 0 < r) : IsOpen (baseNhd t r) := 
       · exact hr
     · rintro ⟨h1, h2⟩
       refine ⟨h1, fun h ↦ ?_⟩
-      simpa [h] using h2
+      simpa only [h, ↓reduceIte] using h2
   rw [hEq]
   have hc1 : Continuous (fun x : Space ↦ |(x.base : ℝ) - (t : ℝ)|) :=
     ((continuous_subtypeVal.comp continuous_base).sub continuous_const).abs
@@ -1267,11 +1276,11 @@ theorem exists_baseNhd_subset {t : I} {U : Set Space} (hUo : IsOpen U)
     intro u hu
     rcases Finset.mem_biUnion.1 hu with ⟨γ, _, hγu⟩
     cases γ with
-    | none => simp at hγu
+    | none => simp only [Finset.notMem_empty] at hγu
     | some v =>
       dsimp only at hγu
       split_ifs at hγu with hv
-      · simp at hγu
+      · simp only [Finset.notMem_empty] at hγu
       · rw [Finset.mem_singleton] at hγu
         exact hγu ▸ hv
   have hδmin : ∃ r₁ : ℝ, 0 < r₁ ∧ ∀ γ (hγ : γ ∈ F), r₁ ≤ δ γ hγ := by
@@ -1306,7 +1315,7 @@ theorem exists_baseNhd_subset {t : I} {U : Set Space} (hUo : IsOpen U)
     change |(x.base : ℝ) - (t : ℝ)| < δ none hγ
     exact lt_of_lt_of_le hx.1 ((min_le_left r₁ r₂).trans (hr₁le none hγ))
   | some u =>
-    have hzero : emb ⟨t, 0⟩ (some u) = 0 := by simp [emb]
+    have hzero : emb ⟨t, 0⟩ (some u) = 0 := by simp only [emb, Icc.coe_zero, ite_self]
     rw [hzero, sub_zero]
     by_cases hut : u = t
     · subst hut
@@ -1362,7 +1371,7 @@ theorem exists_hairNhd_subset {t s : I} {U : Set Space} (hUo : IsOpen U)
   · refine ⟨δ (some t) hmem, hδpos (some t) hmem, fun x ⟨hxbase, _, hlt⟩ ↦ hFS fun γ hγ ↦ ?_⟩
     cases γ with
     | none =>
-      have hEq : emb x none = emb ⟨t, s⟩ none := by simp [emb, hxbase]
+      have hEq : emb x none = emb ⟨t, s⟩ none := by simp only [emb, hxbase]
       rw [hEq]
       exact (hS none hγ).2
     | some u =>
@@ -1370,19 +1379,20 @@ theorem exists_hairNhd_subset {t s : I} {U : Set Space} (hUo : IsOpen U)
       · subst hu
         refine hδsub (some u) hγ ?_
         rw [Metric.mem_ball, Real.dist_eq]
-        simpa [emb, hxbase] using hlt
-      · have hEq : emb x (some u) = emb ⟨t, s⟩ (some u) := by simp [emb, hxbase, hu]
+        simpa only [emb, hxbase, ↓reduceIte] using hlt
+      · have hEq : emb x (some u) = emb ⟨t, s⟩ (some u) := by simp only [emb, hxbase, hu,
+          ↓reduceIte]
         rw [hEq]
         exact (hS (some u) hγ).2
   · refine ⟨1, zero_lt_one, fun x ⟨hxbase, _, _⟩ ↦ hFS fun γ hγ ↦ ?_⟩
     cases γ with
     | none =>
-      have hEq : emb x none = emb ⟨t, s⟩ none := by simp [emb, hxbase]
+      have hEq : emb x none = emb ⟨t, s⟩ none := by simp only [emb, hxbase]
       rw [hEq]
       exact (hS none hγ).2
     | some u =>
       have hu : u ≠ t := fun h ↦ hmem (h ▸ hγ)
-      have hEq : emb x (some u) = emb ⟨t, s⟩ (some u) := by simp [emb, hxbase, hu]
+      have hEq : emb x (some u) = emb ⟨t, s⟩ (some u) := by simp only [emb, hxbase, hu, ↓reduceIte]
       rw [hEq]
       exact (hS (some u) hγ).2
 
@@ -1434,18 +1444,18 @@ private theorem isEmbedding_height_openHair (t : I) :
     have hEq : (fun x : openHair t ↦ (x.val.height : ℝ)) =
         fun x : openHair t ↦ emb x.val (some t) := by
       funext x
-      simp [emb, x.property.1]
+      simp only [emb, x.property.1, ↓reduceIte]
     rw [hEq]
     exact ((continuous_apply (some t)).comp continuous_emb).comp continuous_subtypeVal
   have hinj : Injective (fun x : openHair t ↦ (x.val.height : ℝ)) := fun x y h ↦ by
     apply Subtype.ext
     cases hx : x.val with | mk bx hx' =>
     cases hy : y.val with | mk by_ hy' =>
-    have hbx : bx = t := by simpa [hx] using x.property.1
-    have hby : by_ = t := by simpa [hy] using y.property.1
+    have hbx : bx = t := by simpa only [hx] using x.property.1
+    have hby : by_ = t := by simpa only [hy] using y.property.1
     simp only [Space.mk.injEq]
     refine ⟨hbx.trans hby.symm, Subtype.ext ?_⟩
-    simpa [hx, hy] using h
+    simpa only [hx, hy] using h
   refine ⟨⟨?level⟩, hinj⟩
   apply le_antisymm
   · exact hcont.le_induced
@@ -1460,7 +1470,7 @@ private theorem isEmbedding_height_openHair (t : I) :
       have hxEq : x.val.val = ⟨t, x.val.val.height⟩ := by
         cases h : x.val.val with | mk b s =>
         simp only [Space.mk.injEq, and_true]
-        simpa [h] using x.val.property.1
+        simpa only [h] using x.val.property.1
       exact exists_hairNhd_subset hWo (hxEq ▸ hxW)
     choose r hrpos hrW using hpick
     let O : Set ℝ := ⋃ x : U, Metric.ball (x.val.val.height : ℝ) (r x)
@@ -1611,7 +1621,7 @@ private theorem base_locallyFinite_refinement (S : Set Space) {U : Set (Set S)}
         · exact hrBpos (xW a)
       · rintro ⟨h1, h2⟩
         refine ⟨h1, fun h ↦ ?_⟩
-        simpa [h] using h2
+        simpa only [h, ↓reduceIte] using h2
     rw [hEq]
     have hc1 : Continuous (fun y : S ↦ y.val.base) := continuous_base.comp continuous_subtypeVal
     have hc2 : Continuous (fun y : S ↦ emb y.val (some (xW a).val.val.base)) :=
@@ -1765,7 +1775,7 @@ private theorem base_and_hair_decomposition (S : Set Space) {U : Set (Set S)}
               · exact hr₀pos
             · rintro ⟨h1', h2'⟩
               refine ⟨h1', fun h ↦ ?_⟩
-              simpa [h] using h2'
+              simpa only [h, ↓reduceIte] using h2'
           rw [hEq]
           exact ((hWr a).1.preimage (continuous_base.comp continuous_subtypeVal)).inter
             (isOpen_Iio.preimage (((continuous_apply (some y.val.base)).comp continuous_emb).comp
@@ -1871,11 +1881,11 @@ theorem continuous_hairMap (t : I) : Continuous (hairMap t) := by
     by_cases hu : u = t
     · subst hu
       have hEq : (fun s : I ↦ emb (hairMap u s) (some u)) = fun s : I ↦ (s : ℝ) := by
-        funext s; simp [hairMap, emb]
+        funext s; simp only [emb, hairMap, ↓reduceIte]
       rw [hEq]
       exact continuous_subtypeVal
     · have hEq : (fun s : I ↦ emb (hairMap t s) (some u)) = fun _ ↦ (0 : ℝ) := by
-        funext s; simp [hairMap, emb, hu]
+        funext s; simp only [emb, hairMap, hu, ↓reduceIte]
       rw [hEq]
       exact continuous_const
 

@@ -269,7 +269,7 @@ private theorem fill_cont {S T : Set G} {e : S → T} (he : Continuous e)
     rw [continuousOn_iff_continuous_domRestrict]
     convert continuous_subtypeVal.comp he using 1
     ext z
-    simp [domRestrict, fill, z.property]
+    simp only [domRestrict, fill, z.property, ↓reduceDIte, Subtype.coe_eta, Function.comp_apply]
   exact (hc x hx).continuousAt (hs.mem_nhds hx)
 
 private theorem fill_zero {S T : Set G} {e : S → T} (hz : 0 ∉ S) (he : NearZero e) :
@@ -285,7 +285,7 @@ private theorem fill_zero {S T : Set G} {e : S → T} (hz : 0 ∉ S) (he : NearZ
     simpa only [sub_zero] using hd ⟨x, h⟩ (by
       change |x.val - 0| < δ at hx
       simpa only [sub_zero] using hx)
-  · simpa [fill, h, hz] using hε
+  · simpa only [fill, h, ↓reduceDIte, hz, dist_self, gt_iff_lt] using hε
 
 private def doubleMap {S T : Set G} (f g : G → G) (e : S → T) (x : G) : G := by
   classical exact if x ∈ S then fill e x else g (fill e (f x))
@@ -304,19 +304,21 @@ private theorem double_cont {S T : Set G} {f g : G ≃ₜ G} {e : S → T} (hs :
     change Tendsto _ _ _
     simp only [doubleMap, ite_eq_right hs.zero_notMem, hf, fill, dite_eq_right hs.zero_notMem, hg]
     apply Tendsto.if'
-    · simpa [fill, hs.zero_notMem] using h₁.tendsto
-    · simpa [Function.comp_def, hf, fill, hs.zero_notMem, hg] using h₂.tendsto
+    · simpa only [fill, hs.zero_notMem, ↓reduceDIte] using h₁.tendsto
+    · simpa only [fill, Function.comp_def, Function.comp_apply, hf, hs.zero_notMem, ↓reduceDIte,
+        hg] using h₂.tendsto
   by_cases hm : x ∈ S
   · apply (fill_cont he hs.isOpen hm).congr_of_eventuallyEq
     filter_upwards [hs.isOpen.mem_nhds hm] with y hy
-    simp [doubleMap, hy]
+    simp only [doubleMap, hy, ↓reduceIte]
   · have hfx := (hs.exchange x hx).mpr hm
     have ho := (hs.isOpen.preimage f.continuous).mem_nhds hfx
     have hc := g.continuous.continuousAt.comp
       ((fill_cont he hs.isOpen hfx).comp f.continuous.continuousAt)
     apply hc.congr_of_eventuallyEq
     filter_upwards [ho, isOpen_ne.mem_nhds hx] with y hy hy'
-    simp [Function.comp_def, doubleMap, (hs.exchange y hy').mp hy]
+    simp only [doubleMap, (hs.exchange y hy').mp hy, ↓reduceIte, Function.comp_def,
+        Function.comp_apply]
 
 private theorem double_inv {S T : Set G} {f g : G ≃ₜ G}
     (hs : Half f S) (ht : Half g T) (hf : ∀ x, f (f x) = x) (hg : ∀ x, g (g x) = x)
@@ -326,17 +328,19 @@ private theorem double_inv {S T : Set G} {f g : G ≃ₜ G}
   intro x
   by_cases hx : x = 0
   · subst x
-    simp [doubleMap, fill, hs.zero_notMem, ht.zero_notMem, hf0, hg0]
+    simp only [doubleMap, hs.zero_notMem, ↓reduceIte, fill, hf0, ↓reduceDIte, hg0, ht.zero_notMem]
   by_cases hm : x ∈ S
   · have h := (e ⟨x, hm⟩).property
-    simp [doubleMap, fill, hm, h]
+    simp only [doubleMap, hm, ↓reduceIte, fill, ↓reduceDIte, h, Subtype.coe_eta,
+        Homeomorph.symm_apply_apply]
   · have hn := (hs.exchange x hx).mpr hm
     let y := e ⟨f x, hn⟩
     have hy : y.val ≠ 0 := fun eq ↦ ht.zero_notMem (eq ▸ y.property)
     have hy' : g y.val ∉ T := fun k ↦ (ht.exchange _ hy).mp k y.property
     simp only [doubleMap, ite_eq_right hm, fill, dite_eq_left hn]
     change (if g y.val ∈ T then _ else _) = x
-    simp [hy', hg, y.property, y, hf]
+    simp only [hy', ↓reduceIte, hg, y.property, ↓reduceDIte, Subtype.coe_eta,
+        Homeomorph.symm_apply_apply, hf, y]
 
 /-- A homeomorphism of two transversals that respects the origin in both directions extends
 to a homeomorphism intertwining the two involutions. -/
@@ -356,12 +360,12 @@ theorem conjugate_from_half {S T : Set G} {f g : G ≃ₜ G} (hs : Half f S) (ht
   change doubleMap f g e (f x) = g (doubleMap f g e x)
   by_cases hx : x = 0
   · subst x
-    simp [doubleMap, fill, hs.zero_notMem, hf0, hg0]
+    simp only [doubleMap, hf0, hs.zero_notMem, ↓reduceIte, fill, ↓reduceDIte, hg0]
   by_cases hm : x ∈ S
   · have hn : f x ∉ S := fun h ↦ (hs.exchange x hx).mp h hm
-    simp [doubleMap, hm, hn, hf]
+    simp only [doubleMap, hn, ↓reduceIte, hf, hm]
   · have hn := (hs.exchange x hx).mpr hm
-    simp [doubleMap, hm, hn, hg]
+    simp only [doubleMap, hn, ↓reduceIte, hm, hg]
 
 end
 

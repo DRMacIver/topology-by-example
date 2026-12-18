@@ -83,7 +83,8 @@ private theorem isCompact_biInter_finset {X : Type*} [TopologicalSpace X] [Compa
     IsCompact (⋂ i ∈ I, f i) ∧ IsOpen (⋂ i ∈ I, f i) := by
   classical
   induction I using Finset.induction_on with
-  | empty => simp [isCompact_univ, isOpen_univ]
+  | empty => simp only [Finset.notMem_empty, iInter_of_empty, iInter_univ, isCompact_univ,
+      isOpen_univ, and_self]
   | @insert a s ha ih =>
     have ha' := hf a (Finset.mem_insert_self a s)
     have hs' := ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)
@@ -129,18 +130,18 @@ theorem dependsOnFiniteFactor_iff_spectralMapFactors (X : Type) [TopologicalSpac
         have h1 : f (e.symm (g, y₁)) ∈ V ↔ g ∈ W := by
           change e.symm (g, y₁) ∈ f ⁻¹' V ↔ g ∈ W
           rw [hW]
-          simp
+          simp only [mem_preimage, Homeomorph.apply_symm_apply, mem_prod, mem_univ, and_true]
         have h2 : f (e.symm (g, y₂)) ∈ V ↔ g ∈ W := by
           change e.symm (g, y₂) ∈ f ⁻¹' V ↔ g ∈ W
           rw [hW]
-          simp
+          simp only [mem_preimage, Homeomorph.apply_symm_apply, mem_prod, mem_univ, and_true]
         exact h1.trans h2.symm
       let g : G → F := fun a ↦ f (e.symm (a, y₀))
       refine ⟨G, inferInstance, inferInstance, inferInstance, Y, inferInstance, e, g, ?_, ?_⟩
       · exact hf.continuous.comp (e.symm.continuous.comp (continuous_id.prodMk continuous_const))
       · intro x
         have h1 := hindep (e x).1 (e x).2 y₀
-        simpa [g] using h1
+        simpa only [Prod.mk.eta, Homeomorph.symm_apply_apply] using h1
   · intro h S hS
     let _ : TopologicalSpace (Fin 2) := Topology.upperSet (Fin 2)
     have : Topology.IsUpperSet (Fin 2) := ⟨rfl⟩
@@ -193,7 +194,7 @@ theorem dependsOnFiniteFactor_iff_spectralMapFactors (X : Type) [TopologicalSpac
           have h1 := hx u
           rw [hu] at h1
           by_contra hnx
-          simp [f, hnx] at h1
+          simp only [Fin.isValue, hnx, ↓reduceIte, nonpos_iff_eq_zero, one_ne_zero, f] at h1
         · intro hx u
           have h01 : p u = 0 ∨ p u = 1 := by
             have := (p u).isLt
@@ -203,7 +204,7 @@ theorem dependsOnFiniteFactor_iff_spectralMapFactors (X : Type) [TopologicalSpac
             exact Fin.zero_le _
           · rw [h1]
             have hxu : x ∈ u.val := hx u h1
-            simp [f, hxu]
+            simp only [Fin.isValue, hxu, ↓reduceIte, Std.le_refl, f]
       rw [hpre]
       exact (isCompact_biInter_finset _ fun u _ ↦ hS u.val u.property).1
     obtain ⟨G, _, _, _, Y, _, e, g, hg, hfg⟩ := h (S → Fin 2) f hf_spec
@@ -245,7 +246,7 @@ private theorem exists_isClosed_singleton_of_finite_t0 (G : Type*) [TopologicalS
   have heq := Finset.eq_of_subset_of_card_le hsub (hmin h (Finset.mem_univ h))
   have hg₀ : g₀ ∈ Finset.univ.filter fun k : G ↦ h ⤳ k := by
     rw [heq]
-    simp [specializes_rfl]
+    simp only [Finset.mem_filter, Finset.mem_univ, specializes_rfl, and_self]
   have hh' : h ⤳ g₀ := (Finset.mem_filter.mp hg₀).2
   exact (hh'.antisymm hh).eq
 
@@ -262,7 +263,8 @@ private theorem isClosedEmbedding_prodMk_right {G Y : Type*} [TopologicalSpace G
       exact hU.preimage (continuous_const.prodMk continuous_id)
   · have hrange : Set.range (fun y : Y ↦ (g₀, y)) = ({g₀} : Set G) ×ˢ Set.univ := by
       ext ⟨g, y⟩
-      simp [eq_comm]
+      simp only [mem_range, Prod.mk.injEq, eq_comm, exists_and_left, ↓existsAndEq, and_true,
+          mem_prod, mem_singleton_iff, mem_univ]
     rw [hrange]
     exact hg₀.prod isClosed_univ
 
@@ -364,7 +366,8 @@ private theorem dependsOnFiniteFactor_of_homeomorph_prod_finite {X G Y : Type} [
     have hcheck : ∀ z : Z, (φ.symm (h, z)).1 ∈ V ↔ h ∈ A := fun z ↦ by
       have hx : f.symm (h, z) ∈ e ⁻¹' (V ×ˢ (Set.univ : Set Y)) ↔
           f.symm (h, z) ∈ f ⁻¹' (A ×ˢ Set.univ) := by rw [hA]
-      simpa [φ] using hx
+      simpa only [Homeomorph.symm_trans_apply, Homeomorph.symm_symm, mem_preimage, mem_prod,
+          mem_univ, and_true, Homeomorph.apply_symm_apply, φ] using hx
     exact (hcheck z₁).trans (hcheck z₂).symm
   let α : H → G := fun h ↦ (φ.symm (h, z₀)).1
   have hα : ∀ (h : H) (z : Z), (φ.symm (h, z)).1 = α h := fun h z ↦ hindep h z z₀
@@ -372,11 +375,11 @@ private theorem dependsOnFiniteFactor_of_homeomorph_prod_finite {X G Y : Type} [
   let G' : Type := {h : H // α h = g₀}
   have hmem_G' : ∀ y : Y, α (φ (g₀, y)).1 = g₀ := fun y ↦ by
     have := hα (φ (g₀, y)).1 (φ (g₀, y)).2
-    simpa using this.symm
+    simpa only [Prod.mk.eta, Homeomorph.symm_apply_apply] using this.symm
   let ψ : Y ≃ₜ G' × Z :=
     { toFun := fun y ↦ (⟨(φ (g₀, y)).1, hmem_G' y⟩, (φ (g₀, y)).2)
       invFun := fun p ↦ (φ.symm (p.1.val, p.2)).2
-      left_inv := fun y ↦ by simp
+      left_inv := fun y ↦ by simp only [Prod.mk.eta, Homeomorph.symm_apply_apply]
       right_inv := fun ⟨⟨h, hh⟩, z⟩ ↦ by
         have h1 : (φ.symm (h, z)).1 = g₀ := (hα h z).trans hh
         have h2 : (g₀, (φ.symm (h, z)).2) = φ.symm (h, z) := Prod.ext h1.symm rfl
@@ -549,7 +552,7 @@ private theorem NextStage.isCompact_preimage_coord {X : Type} [TopologicalSpace 
   have hWeq : (fun x : X ↦ (ns.step (st.e x).2).1) ⁻¹' V =
       st.e ⁻¹' ((Set.univ : Set st.P) ×ˢ (ns.step ⁻¹' (V ×ˢ Set.univ))) := by
     ext y
-    simp
+    simp only [mem_preimage, mem_prod, mem_univ, and_true, true_and]
   rw [hWeq]
   exact st.e.isCompact_preimage.mpr
     (isCompact_univ.prod (ns.step.isCompact_preimage.mpr
@@ -600,7 +603,8 @@ private def mkNextStage {X : Type} [TopologicalSpace X] (st : Stage X) (U : Set 
     let V : Set (st.P × G) := {pg | pg.2 ∈ S pg.1}
     have hVeq : U = e' ⁻¹' (V ×ˢ Set.univ) := by
       ext x
-      have hx : x ∈ U ↔ (st.e x).2 ∈ W (st.e x).1 := by simp [W, U']
+      have hx : x ∈ U ↔ (st.e x).2 ∈ W (st.e x).1 := by simp only [mem_preimage, mem_ofPred_eq,
+          Prod.mk.eta, Homeomorph.symm_apply_apply, W, U']
       rw [hx, hS (st.e x).1]
       rfl
     have hVo : IsOpen V := by
@@ -608,12 +612,12 @@ private def mkNextStage {X : Type} [TopologicalSpace X] (st : Stage X) (U : Set 
         have hpreU : V ×ˢ (Set.univ : Set Y') = e'.symm ⁻¹' U := by
           ext z
           rw [hVeq]
-          simp
+          simp only [mem_prod, mem_univ, and_true, mem_preimage, Homeomorph.apply_symm_apply]
         rw [hpreU]
         exact hUo.preimage e'.symm.continuous
       let y₀ : Y' := Classical.arbitrary Y'
       have hpre : V = (fun pg : st.P × G ↦ (pg, y₀)) ⁻¹' (V ×ˢ (Set.univ : Set Y')) := by
-        ext pg; simp
+        ext pg; simp only [mem_univ, mk_preimage_prod_left]
       rw [hpre]
       exact hVU.preimage (continuous_id.prodMk continuous_const)
     exact ⟨V, hVo, hVeq⟩
@@ -651,7 +655,8 @@ private theorem exists_point_mem_compact_open_iff {X : Type*} [TopologicalSpace 
     have hnot : ∀ F : Finset (Set X), (∀ U ∈ F, U ∈ bad) → (⋃ U ∈ F, U) ∉ 𝒰 := by
       intro F
       induction F using Finset.induction_on with
-      | empty => intro _; simp
+      | empty => intro _; simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty,
+          Ultrafilter.empty_notMem, not_false_eq_true]
       | @insert A s hA ih =>
         intro hsub'
         rw [Finset.set_biUnion_insert]
@@ -881,7 +886,9 @@ theorem dependsOnFiniteFactor_pi {ι : Type} (G : ι → Type) [∀ i, Topologic
     refine hI U hU x (e.symm ((e x).1, y₀)) fun i hi ↦ ?_
     have hiJ : i ∈ J := Finset.mem_biUnion.mpr ⟨⟨U, hU⟩, Finset.mem_attach _ _, hi⟩
     change x i = e.symm ((e x).1, y₀) i
-    simp [e, Homeomorph.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd, hiJ]
+    simp only [Homeomorph.piEquivPiSubtypeProd, Equiv.piEquivPiSubtypeProd,
+        Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, Homeomorph.homeomorph_mk_coe_symm,
+        Equiv.symm_mk, hiJ, ↓reduceDIte, e]
 
 /-- `DependsOnFiniteFactor` is preserved under homeomorphisms. -/
 theorem DependsOnFiniteFactor.of_homeomorph {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
@@ -900,7 +907,8 @@ theorem DependsOnFiniteFactor.of_homeomorph {X Y : Type} [TopologicalSpace X] [T
   refine ⟨V, hVo, ?_⟩
   ext y
   have hy : e.symm y ∈ e ⁻¹' U ↔ e.symm y ∈ f ⁻¹' (V ×ˢ Set.univ) := by rw [hV]
-  simpa using hy
+  simpa only [mem_preimage, Homeomorph.trans_apply, mem_prod, mem_univ, and_true,
+      Homeomorph.apply_symm_apply] using hy
 
 /-- **Spectral product characterisation.** A nonempty second-countable spectral space is
 homeomorphic to a countable product of nonempty finite T₀ spaces if and only if every finite
@@ -1124,8 +1132,8 @@ instance : TopologicalSpace ScottNat where
     · refine Or.inr ⟨max m n, ?_⟩
       ext x
       cases x with
-      | top => simp [mem_ray_top]
-      | nat k => simp [mem_ray_nat, max_le_iff]
+      | top => simp only [mem_inter_iff, mem_ray_top, and_self]
+      | nat k => simp only [mem_inter_iff, mem_ray_nat, max_le_iff]
   isOpen_sUnion := by
     classical
     intro S hS
@@ -1224,7 +1232,7 @@ instance : QuasiSober ScottNat where
         have hKempty : K = ∅ := by
           rw [← compl_compl K, hcompl]
           ext x
-          simp [ray, zero_le']
+          simp only [ray, zero_le', ofPred_true, compl_univ, mem_empty_iff_false]
         exact (hKirr.nonempty.ne_empty hKempty).elim
       | succ k =>
         refine ⟨nat k, ?_⟩
@@ -1235,7 +1243,7 @@ instance : QuasiSober ScottNat where
           rw [← compl_compl K, hcompl, Set.mem_compl_iff]
         rw [hyK]
         cases y with
-        | top => simp [mem_ray_top, LE.le, le]
+        | top => simp only [LE.le, le, mem_ray_top, not_true_eq_false]
         | nat m =>
           rw [mem_ray_nat]
           change m ≤ k ↔ ¬ (k + 1 ≤ m)
@@ -1300,7 +1308,7 @@ def rayHomeomorph (n : ℕ) : (ray n) ≃ₜ ScottNat where
           ray m = Subtype.val ⁻¹' ray (m + n) := by
         ext ⟨x, hx⟩
         cases x with
-        | top => simp [mem_ray_top]
+        | top => simp only [mem_preimage, mem_ray_top]
         | nat k =>
           have hnk : n ≤ k := (mem_ray_nat n k).mp hx
           change nat (k - n) ∈ ray m ↔ nat k ∈ ray (m + n)
@@ -1321,7 +1329,7 @@ def rayHomeomorph (n : ℕ) : (ray n) ≃ₜ ScottNat where
             (Subtype.val ⁻¹' ray m) = ray (m - n) := by
         ext y
         cases y with
-        | top => simp [mem_ray_top]
+        | top => simp only [mem_preimage, mem_ray_top]
         | nat k =>
           change nat (k + n) ∈ ray m ↔ nat k ∈ ray (m - n)
           rw [mem_ray_nat, mem_ray_nat]
@@ -1401,22 +1409,22 @@ theorem finite_specializes_interval_pi {ι : Type*} (F : ι → Type*)
       have hau : a ⤳ u := specializes_pi.mpr fun k ↦ by
         simp only [u]
         by_cases hk : k = i
-        · subst hk; simp [specializes_rfl]
+        · subst hk; simp only [update_self, specializes_rfl]
         · rw [Function.update_of_ne hk]; exact specializes_pi.mp hab k
       have hub : u ⤳ b := specializes_pi.mpr fun k ↦ by
         simp only [u]
         by_cases hk : k = i
-        · subst hk; simpa using specializes_pi.mp hab k
+        · subst hk; simpa only [update_self] using specializes_pi.mp hab k
         · rw [Function.update_of_ne hk]
       have hav : a ⤳ v := specializes_pi.mpr fun k ↦ by
         simp only [v]
         by_cases hk : k = j
-        · subst hk; simp [specializes_rfl]
+        · subst hk; simp only [update_self, specializes_rfl]
         · rw [Function.update_of_ne hk]; exact specializes_pi.mp hab k
       have hvb : v ⤳ b := specializes_pi.mpr fun k ↦ by
         simp only [v]
         by_cases hk : k = j
-        · subst hk; simpa using specializes_pi.mp hab k
+        · subst hk; simpa only [update_self] using specializes_pi.mp hab k
         · rw [Function.update_of_ne hk]
       rcases htot u v hau hub hav hvb with huv | hvu
       · have h1 : b j ⤳ a j := by
@@ -1477,16 +1485,16 @@ theorem not_nonempty_homeomorph_prod_scottNat_pi_finite (A : Type*) [Topological
     intro u v h1 h2 h3 h4
     have hu1 : pTop ⤳ e.symm u := by
       have := e.symm.isInducing.specializes_iff.mpr h1
-      simpa using this
+      simpa only [Homeomorph.symm_apply_apply] using this
     have hu2 : e.symm u ⤳ pBot := by
       have := e.symm.isInducing.specializes_iff.mpr h2
-      simpa using this
+      simpa only [Homeomorph.symm_apply_apply] using this
     have hv1 : pTop ⤳ e.symm v := by
       have := e.symm.isInducing.specializes_iff.mpr h3
-      simpa using this
+      simpa only [Homeomorph.symm_apply_apply] using this
     have hv2 : e.symm v ⤳ pBot := by
       have := e.symm.isInducing.specializes_iff.mpr h4
-      simpa using this
+      simpa only [Homeomorph.symm_apply_apply] using this
     have huA : (e.symm u).1 = a₀ := hinterval _ hu1 hu2
     have hvA : (e.symm v).1 = a₀ := hinterval _ hv1 hv2
     rcases ScottNat.le_total' (e.symm u).2 (e.symm v).2 with hle | hle
@@ -1494,12 +1502,14 @@ theorem not_nonempty_homeomorph_prod_scottNat_pi_finite (A : Type*) [Topological
       have hspec1 : (e.symm v).1 ⤳ (e.symm u).1 := by rw [hvA, huA]
       have hspec : e.symm v ⤳ e.symm u :=
         specializes_prod.mpr ⟨hspec1, (ScottNat.specializes_iff _ _).mpr hle⟩
-      simpa using e.isInducing.specializes_iff.mpr hspec
+      simpa only [specializes_pi,
+          Homeomorph.apply_symm_apply] using e.isInducing.specializes_iff.mpr hspec
     · left
       have hspec1 : (e.symm u).1 ⤳ (e.symm v).1 := by rw [huA, hvA]
       have hspec : e.symm u ⤳ e.symm v :=
         specializes_prod.mpr ⟨hspec1, (ScottNat.specializes_iff _ _).mpr hle⟩
-      simpa using e.isInducing.specializes_iff.mpr hspec
+      simpa only [specializes_pi,
+          Homeomorph.apply_symm_apply] using e.isInducing.specializes_iff.mpr hspec
   have hfin := finite_specializes_interval_pi F (e pTop) (e pBot) htot
   have hinf : Set.Infinite {u : ∀ i, F i | e pTop ⤳ u ∧ u ⤳ e pBot} := by
     refine Set.infinite_of_injective_forall_mem

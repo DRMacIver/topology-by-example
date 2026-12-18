@@ -797,13 +797,13 @@ private theorem isCompact_preimage_of_isCompact_isSaturated {K : Set MixedRay}
       have hyeq : y = x := ofReal.injective hyx
       subst hyeq
       have hle : (n : ℝ) ≤ (t₂.sup id : ℕ) := by exact_mod_cast Finset.le_sup (f := id) hnt
-      dsimp [M₂]
+      dsimp only [M₂]
       linarith [show -(n : ℝ) - 1 < y from hyn]
     · obtain ⟨n, hnt, y, hyn, hyx⟩ := mem_iUnion₂.1 (ht₁ hx)
       have hyeq : y = x := ofReal.injective hyx
       subst hyeq
       have hle : (n : ℝ) ≤ (t₁.sup id : ℕ) := by exact_mod_cast Finset.le_sup (f := id) hnt
-      dsimp [M₁]
+      dsimp only [M₁]
       linarith [show y < (n : ℝ) from hyn]
   have hcl : IsClosed (ofReal ⁻¹' K) := by
     rw [← isOpen_compl_iff, Metric.isOpen_iff]
@@ -2433,7 +2433,7 @@ private theorem isMeagre_hewitt : IsMeagre (Set.univ : Set B) := by
       have hne_slot : BernsteinNiemytzkiCorkscrew.gluing.slot n y₀ ≠
           BernsteinNiemytzkiCorkscrew.gluing.slot k y₀ := by
         intro heq
-        dsimp [DoubleJones.Data.slot] at heq
+        dsimp only [Data.slot] at heq
         split_ifs at heq <;> omega
       exact hne_slot hslot
   · have hcov := range_base_union_iUnion_band (attach := HewittStarDoubledCircle.starAttach)
@@ -2636,7 +2636,7 @@ private theorem not_coherent_hewitt : ¬CoherentSpace B := by
         simp only [↓reduceIte, reduceCtorEq, f₂] at hx2
       have hz12 : z₁ = z₂ := by
         rw [hx1] at hx2
-        dsimp [f₂] at hx2
+        dsimp only [f₂] at hx2
         rw [ite_eq_right_iff.2 fun h ↦ (hz2_ne h).elim] at hx2
         cases hx2; rfl
       subst hx1; subst hz12
@@ -2655,7 +2655,7 @@ private theorem not_coherent_hewitt : ¬CoherentSpace B := by
   let θ := seqAngle 0 + min (ε / 2) (1 / 4)
   have hθ_ball : θ ∈ Metric.ball (seqAngle 0) ε := by
     rw [Metric.mem_ball, Real.dist_eq]
-    dsimp [θ]
+    dsimp only [θ]
     rw [add_sub_cancel_left, abs_of_pos (lt_min (by linarith) (by norm_num))]
     exact lt_of_le_of_lt (min_le_left _ _) (by linarith)
   have heq_pt : Circle.exp θ = seqPt 0 := hball hθ_ball
@@ -2673,7 +2673,7 @@ private theorem not_coherent_hewitt : ¬CoherentSpace B := by
       dsimp [seqAngle]; exact (div_le_div_iff₀ (by norm_num) (by norm_num)).2 (by norm_num)
     exact ⟨h0.le, hle.trans (by norm_num)⟩
   have hθeq := Circle.exp_injOn_Icc hlt hθ_mem h0_mem heq_pt
-  dsimp [θ] at hθeq
+  dsimp only [θ] at hθeq
   linarith [lt_min (by linarith : 0 < ε / 2) (by norm_num : (0 : ℝ) < 1 / 4)]
 
 /-- `OpenNatHewittStar` is not coherent. -/
@@ -3070,7 +3070,7 @@ private theorem not_frechetUrysohn_hewitt : ¬FrechetUrysohnSpace B := by
         have h := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp
           (tendsto_add_atTop_nat 3)
         refine h.congr fun n ↦ ?_
-        dsimp [seqAngle]
+        dsimp only [Function.comp_apply, seqAngle]
         push_cast
         ring_nf
       have h1 : Tendsto (fun n ↦ Circle.exp (seqAngle n)) atTop (𝓝 (Circle.exp 0)) :=
@@ -3200,7 +3200,7 @@ private theorem not_frechetUrysohn_hewitt : ¬FrechetUrysohnSpace B := by
                   copy HewittStarDoubledCircle.starAttach (idx n) (DoubleJones.Space.point k y) :=
                 hspec.symm.trans (hnk'.trans hm)
               obtain ⟨-, hslot, hy⟩ := RawPoint.cork.inj (Condensed.mk.inj h3)
-              dsimp [g, DoubleJones.Data.chart]
+              dsimp only [Data.chart, g]
               exact congrArg₂ DoubleJones.Space.point hslot hy
           exact ((show ({DoubleJones.Space.neg, .pos} :
             Set BernsteinNiemytzkiCorkscrew.Space).Finite by simp).union
@@ -4214,7 +4214,7 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace KnasterNonUrysohnBouquet :
             linarith
           linarith
         have hle : 1 / dist z.val.val q - M ≤ 0 := by
-          dsimp [M]
+          dsimp only [ne_eq, M]
           have : 1 / dist z.val.val q ≤ 1 / δ := one_div_le_one_div_of_le hδ_pos hdist
           linarith
         have hfval : f (petal d' z) = 0 := by
@@ -4233,7 +4233,7 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace KnasterNonUrysohnBouquet :
             linarith
           linarith
         have hle : 1 / dist z.val.val q - M ≤ 0 := by
-          dsimp [M]
+          dsimp only [ne_eq, M]
           have : 1 / dist z.val.val q ≤ 1 / δ := one_div_le_one_div_of_le hδ_pos hdist
           linarith
         have hfval : f (petal d' z) = 0 := by
@@ -4971,7 +4971,7 @@ theorem not_frechetUrysohnSpace : ¬FrechetUrysohnSpace ScottArensBernsteinSpace
       else d₀ / 4
     else d₀ / 4
   have hε_pos : ∀ a ∈ U, ∀ b, a ≠ b → 0 < ε a b := fun a _ b _ ↦ by
-    dsimp [ε]
+    dsimp only [ne_eq, Finite.toFinset_nonempty, dite_eq_ite, ε]
     split_ifs with ha hb hF
     · apply half_pos
       rw [Finset.lt_inf'_iff]

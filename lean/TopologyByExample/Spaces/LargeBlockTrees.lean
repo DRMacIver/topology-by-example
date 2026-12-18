@@ -133,7 +133,7 @@ theorem Reserve.decide (h : Reserve F S) (A : Set D) :
     exact hn.elim (fun e ↦ e.2 (hh.mp e.1)) fun e ↦ e.1 (hh.mpr e.2)
   refine ⟨d, hv' hn, fun i hi ↦ ?_⟩
   have hn' : i ∉ t := fun hit ↦ hr i hi (Or.inr hit)
-  simpa [hn'] using hd i (Finset.mem_union_right _ hi)
+  simpa only [hn', ↓reduceIte] using hd i (Finset.mem_union_right _ hi)
 
 omit [Uncountable A] in
 /-- A fresh bit can be assigned either value. -/
@@ -148,7 +148,7 @@ theorem Reserve.force (h : Reserve F S) {i : Bit} (hi : i ∉ S) (p : Prop) :
     (fun j ↦ if j = i then p else b j) _ (mem_inf_principal.mp hu)
   refine ⟨d, hd (by simpa using hb i (by simp)), fun j hj ↦ ?_⟩
   have hne : j ≠ i := fun he ↦ ht j hj (Or.inl he)
-  simpa [hne] using hb j (Finset.mem_insert_of_mem hj)
+  simpa only [hne, ↓reduceIte] using hb j (Finset.mem_insert_of_mem hj)
 
 private def Separate (q : Job) (f : Option B → Filter D) : Prop :=
   ∃ B : Set D, (∀ k ≠ q.1, B ∈ f k) ∧ (q.2.2 ⁻¹' B)ᶜ ∈ f q.1
@@ -209,7 +209,8 @@ private theorem limit_reserve {ι : Type} [LinearOrder ι] (v : ι → Stage)
     (hr : ∀ i n, Reserve ((v i).base n) (used v)) (n : Option B) :
     Reserve (limit v n) (used v) := by
   rcases isEmpty_or_nonempty ι with he | he
-  · simpa [limit] using rows_reserve.weaken (empty_subset (used v))
+  · simpa only [limit, iInf_of_isEmpty, _root_.sInf_empty, le_top,
+      inf_of_le_left] using rows_reserve.weaken (empty_subset (used v))
   intro t ht b U hu
   have hd : Directed (· ≥ ·) (fun i ↦ (v i).base n) := fun i j ↦
     ⟨max i j, hm (le_max_left _ _) n, hm (le_max_right _ _) n⟩
@@ -471,7 +472,8 @@ def coord (j z : G) : P :=
   | _ => none
 
 omit [Uncountable A] in
-private theorem center (j : G) : coord j j = none := by simp [coord]
+private theorem center (j : G) : coord j j = none := by simp only [coord, inv_mul_cancel,
+    toWord_one, List.head?_nil]
 
 omit [Uncountable A] in
 private theorem own (j : G) (n : P) : coord j (star j n) = n := by
@@ -483,7 +485,8 @@ private theorem away {j g : G} (h : j ≠ g) (n : P) :
   cases n with
   | none => rfl
   | some n =>
-    have he : (j⁻¹ * g).toWord ≠ [] := by simpa [toWord_eq_nil_iff, inv_mul_eq_one] using h
+    have he : (j⁻¹ * g).toWord ≠ [] := by simpa only [ne_eq, toWord_eq_nil_iff,
+        inv_mul_eq_one] using h
     unfold coord
     rw [star, ← mul_assoc, of, toWord_mul_mk_eq]
     cases hw : (j⁻¹ * g).toWord with
@@ -492,47 +495,50 @@ private theorem away {j g : G} (h : j ≠ g) (n : P) :
       cases l with
       | nil =>
         by_cases h' : a = (n, false)
-        · simp [h']
-        simp [h']
+        · simp only [h', List.getLast?_singleton, Bool.not_true, ↓reduceIte,
+            List.dropLast_singleton, List.head?_nil, List.head?_cons]
+        simp only [List.getLast?_singleton, Bool.not_true, Option.some.injEq, h', ↓reduceIte,
+            List.concat_eq_append, List.cons_append, List.nil_append, List.head?_cons]
       | cons b l => split_ifs <;> simp
 
 omit [Uncountable A] in
 private theorem distinguish {z w : G} (h : ∀ j, coord j z = coord j w) : z = w := by
   have h0 : coord z w = none := (h z).symm.trans (center z)
   cases he : (z⁻¹ * w).toWord with
-  | nil => simpa [toWord_eq_nil_iff, inv_mul_eq_one] using he
+  | nil => simpa only [toWord_eq_nil_iff, inv_mul_eq_one] using he
   | cons a l =>
     rcases a with ⟨n, _ | _⟩
     · let k := z * (of n)⁻¹
-      have ek : z = star k (some n) := by simp [k, star]
+      have ek : z = star k (some n) := by simp only [star, inv_mul_cancel_right, k]
       have hm : coord k w = some n := (h k).symm.trans (by conv_lhs => rw [ek]; exact own k _)
       have hw : (k⁻¹ * w).toWord = l := by
         rw [show k⁻¹ * w = of n * (z⁻¹ * w) by simp [k, mul_assoc], of, toWord_mk_mul_eq]
-        simp [he]
+        simp only [he, List.head?_cons, Bool.not_true, ↓reduceIte, List.tail_cons]
       have hr := isReduced_toWord (x := z⁻¹ * w)
       rw [he] at hr
       unfold coord at hm
       rw [hw] at hm
       cases l with
-      | nil => simp at hm
+      | nil => simp only [List.head?_nil, reduceCtorEq] at hm
       | cons a l =>
         rcases a with ⟨m, _ | _⟩
-        · simp at hm
-        simp at hm
+        · simp only [List.head?_cons, reduceCtorEq] at hm
+        simp only [List.head?_cons, Option.some.injEq] at hm
         subst m
-        simp [isReduced_cons_cons] at hr
-    simp [coord, he] at h0
+        simp only [isReduced_cons_cons, Bool.false_eq_true, imp_false, not_true_eq_false,
+            false_and] at hr
+    simp only [coord, he, List.head?_cons, reduceCtorEq] at h0
 
 omit [Uncountable A] in
 private theorem propagate (Q : G → Prop)
     (step : ∀ g n, Q g ↔ Q (g * of n)) {x : G} (hx : Q x) (z : G) : Q z := by
   have aux (w : G) (g : G) : Q g ↔ Q (g*w) := by
     induction w using FreeGroup.induction_on generalizing g with
-    | one => simp
+    | one => simp only [mul_one]
     | of n => exact step _ _
-    | inv_of n _ => simpa using (step (g * (of n)⁻¹) n).symm
-    | mul u v hu hv => simpa [mul_assoc] using (hu g).trans (hv (g * u))
-  simpa using (aux (x⁻¹ * z) x).mp hx
+    | inv_of n _ => simpa only [inv_mul_cancel_right] using (step (g * (of n)⁻¹) n).symm
+    | mul u v hu hv => simpa only [mul_assoc] using (hu g).trans (hv (g * u))
+  simpa only [mul_inv_cancel_left] using (aux (x⁻¹ * z) x).mp hx
 
 omit [Uncountable A] in
 private theorem pair {j k : G} (hne : j ≠ k) (z : G) :
@@ -544,11 +550,11 @@ private theorem pair {j k : G} (hne : j ≠ k) (z : G) :
   · subst g
     have ha := away hne.symm (some n)
     rw [star] at ha
-    simp [ha]
+    simp only [or_true, ha]
   have ha := away hj (some n)
   rw [star] at ha
   by_cases hk : k = g
-  · simp [ha, hk]
+  · simp only [hk, true_or, ha]
   have hb := away hk (some n)
   rw [star] at hb
   rw [ha, hb]
@@ -617,14 +623,17 @@ private theorem project_open (j : G) (hv : BlockOpen V) :
   intro g
   by_cases h : j = g
   · subst g
-    simpa [arm, preimage_preimage, Function.comp_def, own] using hv
+    simpa only [arm, Function.comp_def, preimage_preimage, Equiv.symm_apply_apply, own,
+        preimage_id'] using hv
   by_cases he : coord j g ∈ V
   · apply cc_open
     have h0 : (arm g ⁻¹' ((coord j ∘ vertex.symm) ⁻¹' V))ᶜ = ∅ := by
-      ext; simp [arm, away h, he]
+      ext; simp only [arm, mem_compl_iff, mem_preimage, Function.comp_apply,
+          Equiv.symm_apply_apply, away h, he, not_true_eq_false, mem_empty_iff_false]
     rw [h0]; exact countable_empty
   have ht : ∀ y, y ∉ arm g ⁻¹' ((coord j ∘ vertex.symm) ⁻¹' V) :=
-    by simp [arm, away h, he]
+    by simp only [arm, mem_preimage, Function.comp_apply, Equiv.symm_apply_apply, away h, he,
+        not_false_eq_true, implies_true]
   exact ⟨fun x hx ↦ (ht x hx).elim, fun ⟨x, hx⟩ ↦ (ht x hx).elim⟩
 
 private def branch (j : G) := (coord j ∘ vertex.symm) ⁻¹' {none}ᶜ
@@ -645,22 +654,36 @@ theorem cut : CutPointSpace (Tree A) := by
     · subst g
       have ht : ∀ x, x ∉ arm j ⁻¹' W := by
         rintro (_ | n)
-        · simp [W, arm, star]
-        simp [W, branch, arm, own]
+        · simp only [arm, preimage_inter, preimage_compl, mem_inter_iff, mem_compl_iff,
+            mem_preimage, Function.comp_apply, star, mem_singleton_iff, not_true_eq_false,
+            and_false, not_false_eq_true, W]
+        simp only [arm, branch, preimage_compl, compl_compl, preimage_inter, mem_inter_iff,
+            mem_preimage, Function.comp_apply, Equiv.symm_apply_apply, own, mem_singleton_iff,
+            reduceCtorEq, mem_compl_iff, EmbeddingLike.apply_eq_iff_eq, false_and,
+            not_false_eq_true, W]
       exact ⟨fun x hx ↦ (ht x hx).elim, fun ⟨x, hx⟩ ↦ (ht x hx).elim⟩
     by_cases hk : coord j g = none
     · apply cc_open
       have ht : arm g ⁻¹' W = arm g ⁻¹' {vertex j}ᶜ := by
-        ext; simp [W, branch, arm, away he, hk]
+        ext; simp only [arm, branch, preimage_compl, compl_compl, preimage_inter, mem_inter_iff,
+            mem_preimage, Function.comp_apply, Equiv.symm_apply_apply, away he, hk,
+            mem_singleton_iff, mem_compl_iff, EmbeddingLike.apply_eq_iff_eq, true_and, W]
       rw [ht, preimage_compl, compl_compl]
       exact (countable_singleton _).preimage (arm_inj _)
-    have ht : ∀ x, x ∉ arm g ⁻¹' W := by simp [W, branch, arm, away he, hk]
+    have ht : ∀ x, x ∉ arm g ⁻¹' W := by simp only [arm, branch, preimage_compl, compl_compl,
+        preimage_inter, mem_inter_iff, mem_preimage, Function.comp_apply, Equiv.symm_apply_apply,
+        away he, mem_singleton_iff, hk, mem_compl_iff, EmbeddingLike.apply_eq_iff_eq, false_and,
+        not_false_eq_true, implies_true, W]
     exact ⟨fun x hx ↦ (ht x hx).elim, fun ⟨x, hx⟩ ↦ (ht x hx).elim⟩
   let n := Classical.arbitrary A
-  have hm : arm j (some n) ∈ branch j := by simp [branch, arm, own]
-  have hj : vertex j ∉ branch j := by simp [branch, center]
+  have hm : arm j (some n) ∈ branch j := by simp only [branch, preimage_compl, arm,
+      Function.comp_apply, mem_compl_iff, mem_preimage, Equiv.symm_apply_apply, own,
+      mem_singleton_iff, reduceCtorEq, not_false_eq_true]
+  have hj : vertex j ∉ branch j := by simp only [branch, preimage_compl, mem_compl_iff,
+      mem_preimage, Function.comp_apply, Equiv.symm_apply_apply, center, mem_singleton_iff,
+      not_true_eq_false, not_false_eq_true]
   let k := j * (of n)⁻¹
-  have hne : j ≠ k := by simp [k]
+  have hne : j ≠ k := by simp only [ne_eq, left_eq_mul, inv_eq_one, of_ne_one, not_false_eq_true, k]
   have hk : coord j k = none := by
     rw [← away hne (some n), show star k (some n) = j by simp [k, star], center]
   intro hc
@@ -705,9 +728,11 @@ theorem translations (f : Tree A ≃ₜ Tree A) (x y : G) :
   let H (g : G) := vertex.symm (f (vertex g))
   have h (g : G) (n : A) : H (g * of n) = H g * of n := by
     obtain ⟨j, hj⟩ := along_star f g
-    have hh : H g = j := by simpa [H, arm, star] using congrArg vertex.symm (hj none)
+    have hh : H g = j := by simpa only [arm, Function.comp_apply, star,
+        Equiv.symm_apply_apply] using congrArg vertex.symm (hj none)
     rw [hh]
-    simpa [H, arm, star] using congrArg vertex.symm (hj (some n))
+    simpa only [arm, Function.comp_apply, star,
+        Equiv.symm_apply_apply] using congrArg vertex.symm (hj (some n))
   apply vertex.symm.injective
   rw [Equiv.symm_apply_apply]
   apply propagate (fun g ↦ H g = H x * x⁻¹ * g) _ (x := x) (by simp)
@@ -726,8 +751,10 @@ private theorem shift_cont (a : G) :
 private def shift (a : G) : Tree A ≃ₜ Tree A where
   toFun := vertex ∘ (a * ·) ∘ vertex.symm
   invFun := vertex ∘ (a⁻¹ * ·) ∘ vertex.symm
-  left_inv := by intro x; simp
-  right_inv := by intro x; simp
+  left_inv := by intro x; simp only [Function.comp_apply, Equiv.symm_apply_apply,
+      inv_mul_cancel_left, Equiv.apply_symm_apply]
+  right_inv := by intro x; simp only [Function.comp_apply, Equiv.symm_apply_apply,
+      mul_inv_cancel_left, Equiv.apply_symm_apply]
   continuous_toFun := shift_cont _
   continuous_invFun := shift_cont _
 
@@ -740,7 +767,8 @@ theorem unique : UniquelyHomogeneousSpace (Tree A) := by
   refine ⟨shift (k * g⁻¹), by simp [shift], fun f he ↦ ?_⟩
   refine Homeomorph.ext fun z ↦ ?_
   obtain ⟨w, rfl⟩ := vertex.surjective z
-  simpa [he, shift] using translations f g w
+  simpa only [shift, mul_inv_rev, inv_inv, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk,
+      Function.comp_apply, Equiv.symm_apply_apply, he] using translations f g w
 
 /-! ## Large discrete sets and open covers -/
 
@@ -759,7 +787,8 @@ private theorem side_open (a : A) : IsOpen (side a) :=
 
 omit [Uncountable A] in
 private theorem side_mem (a : A) : vertex (prev a) ∈ side a :=
-  by simp [side, center]
+  by simp only [side, preimage_compl, mem_compl_iff, mem_preimage, Function.comp_apply,
+      Equiv.symm_apply_apply, center, mem_singleton_iff, reduceCtorEq, not_false_eq_true]
 
 omit [Uncountable A] in
 private theorem other {a b : A} (h : a ≠ b) : coord (prev a) (prev b) = some a := by
@@ -793,17 +822,21 @@ private theorem outside_open : IsOpen (outside (A := A)) := by
   apply hx
   intro a
   by_cases he : prev a = g
-  · simpa [arm, he, own] using hn
+  · simpa only [he, arm, Function.comp_apply, Equiv.symm_apply_apply, own, ne_eq,
+      mem_singleton_iff] using hn
   simpa [arm, away he] using (show coord (prev a) g ≠ none from fun eq ↦ h ⟨a, he, eq⟩)
 
 private theorem deep (a : A) : ∃ W : Set (Tree A), IsOpen W ∧ W.Nonempty ∧ W ⊆ side a ∧
     Disjoint W outside := by
   let k := prev a * (of a)⁻¹
-  have hk : k ≠ prev a := by simp [k]
+  have hk : k ≠ prev a := by simp only [ne_eq, _root_.mul_eq_left, inv_eq_one, of_ne_one,
+      not_false_eq_true, k]
   have h1 : coord k (prev a) = some a := by
     rw [show prev a = star k (some a) by simp [k, star], own]
   have h2 : coord (prev a) k = none := by
-    simp [k, coord, toWord_inv, invRev]
+    simp only [coord, inv_mul_cancel_left, toWord_inv, invRev, toWord_of, List.map_cons,
+        Bool.not_true, List.map_nil, List.reverse_cons, List.reverse_nil, List.nil_append,
+        List.head?_cons, k]
   let W := (coord k ∘ vertex.symm) ⁻¹' {some a}ᶜ
   have hs {z : Tree A} (hz : z ∈ W) : coord (prev a) (vertex.symm z) = none :=
     ((pair hk _).resolve_left (fun he ↦ hz (he.trans h1))).trans h2

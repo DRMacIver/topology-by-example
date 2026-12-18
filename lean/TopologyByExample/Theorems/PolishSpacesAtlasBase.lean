@@ -182,13 +182,13 @@ theorem wedgeAt_fixedPointProperty_iff {x₀ : X} {y₀ : Y} :
         (WedgeAt.continuous_inl.comp (hf.comp WedgeAt.continuous_retractLeft))
       refine ⟨WedgeAt.retractLeft z, ?_⟩
       have := congrArg WedgeAt.retractLeft hz
-      simpa using this
+      simpa only [comp_apply, WedgeAt.retractLeft_inl] using this
     · obtain ⟨z, hz⟩ := FixedPointProperty.out
         (WedgeAt.inr (x₀ := x₀) (y₀ := y₀) ∘ g ∘ WedgeAt.retractRight)
         (WedgeAt.continuous_inr.comp (hg.comp WedgeAt.continuous_retractRight))
       refine ⟨WedgeAt.retractRight z, ?_⟩
       have := congrArg WedgeAt.retractRight hz
-      simpa using this
+      simpa only [comp_apply, WedgeAt.retractRight_inr] using this
   · rintro ⟨_, _⟩
     refine ⟨fun f hf ↦ ?_⟩
     cases hg : f WedgeAt.glue with
@@ -199,17 +199,17 @@ theorem wedgeAt_fixedPointProperty_iff {x₀ : X} {y₀ : Y} :
         (WedgeAt.continuous_retractLeft.comp (hf.comp WedgeAt.continuous_inl))
       cases hfx : f (WedgeAt.inl x) with
       | glue =>
-        have hxx₀ : x = x₀ := by simpa [hfx, WedgeAt.retractLeft] using hx.symm
+        have hxx₀ : x = x₀ := by simpa only [WedgeAt.retractLeft, hfx] using hx.symm
         subst hxx₀
         rw [WedgeAt.inl_base, hg] at hfx
         cases hfx
       | left x' =>
-        have hxx' : x = x'.val := by simpa [hfx, WedgeAt.retractLeft] using hx.symm
+        have hxx' : x = x'.val := by simpa only [ne_eq, WedgeAt.retractLeft, hfx] using hx.symm
         subst hxx'
         refine ⟨WedgeAt.inl x'.val, ?_⟩
         rw [hfx, WedgeAt.inl_of_ne x'.property]
       | right y' =>
-        have hxx₀ : x = x₀ := by simpa [hfx, WedgeAt.retractLeft] using hx.symm
+        have hxx₀ : x = x₀ := by simpa only [WedgeAt.retractLeft, hfx] using hx.symm
         subst hxx₀
         rw [WedgeAt.inl_base, hg] at hfx
         cases hfx
@@ -219,17 +219,17 @@ theorem wedgeAt_fixedPointProperty_iff {x₀ : X} {y₀ : Y} :
         (WedgeAt.continuous_retractRight.comp (hf.comp WedgeAt.continuous_inr))
       cases hfy : f (WedgeAt.inr y) with
       | glue =>
-        have hyy₀ : y = y₀ := by simpa [hfy, WedgeAt.retractRight] using hy.symm
+        have hyy₀ : y = y₀ := by simpa only [WedgeAt.retractRight, hfy] using hy.symm
         subst hyy₀
         rw [WedgeAt.inr_base, hg] at hfy
         cases hfy
       | left x' =>
-        have hyy₀ : y = y₀ := by simpa [hfy, WedgeAt.retractRight] using hy.symm
+        have hyy₀ : y = y₀ := by simpa only [WedgeAt.retractRight, hfy] using hy.symm
         subst hyy₀
         rw [WedgeAt.inr_base, hg] at hfy
         cases hfy
       | right y' =>
-        have hyy' : y = y'.val := by simpa [hfy, WedgeAt.retractRight] using hy.symm
+        have hyy' : y = y'.val := by simpa only [ne_eq, WedgeAt.retractRight, hfy] using hy.symm
         subst hyy'
         refine ⟨WedgeAt.inr y'.val, ?_⟩
         rw [hfy, WedgeAt.inr_of_ne y'.property]
@@ -439,10 +439,12 @@ theorem wedgeAt_coveringDimLe_iff {x₀ : X} {y₀ : Y}
     obtain ⟨VY, hVYo, hVYU, hVYcov, hVYord⟩ := hY m UY hUYo hUYcov
     have hx₀_not : ∀ i, i ≠ i₀ → x₀ ∉ VX i := fun i hne hx ↦ by
       have := hVXU i hx
-      simp [UX, hne] at this
+      simp only [hne, ↓reduceIte, Set.mem_sdiff, mem_preimage, WedgeAt.inl_base, mem_singleton_iff,
+          not_true_eq_false, and_false, UX] at this
     have hy₀_not : ∀ i, i ≠ i₀ → y₀ ∉ VY i := fun i hne hy ↦ by
       have := hVYU i hy
-      simp [UY, hne] at this
+      simp only [hne, ↓reduceIte, Set.mem_sdiff, mem_preimage, WedgeAt.inr_base, mem_singleton_iff,
+          not_true_eq_false, and_false, UY] at this
     have hx₀_mem : x₀ ∈ VX i₀ := by
       obtain ⟨i, hi⟩ := mem_iUnion.1 (hVXcov ▸ mem_univ x₀)
       by_cases h : i = i₀
@@ -612,7 +614,7 @@ theorem wedge_countableDimensional_iff [hX : HasClosedPoint X] [hY : HasClosedPo
         infer_instance
       | succ k =>
         by_cases heven : k % 2 = 0
-        · have hCeq : C (k + 1) = WedgeAt.inl '' A (k / 2) := by simp [C, heven]
+        · have hCeq : C (k + 1) = WedgeAt.inl '' A (k / 2) := by simp only [heven, ↓reduceIte, C]
           have _ : ZeroDimensionalSpace (A (k / 2)) := hAzd (k / 2)
           have hpre : ∀ z : C (k + 1), ∃ x ∈ A (k / 2), WedgeAt.inl x = z.val := fun ⟨z, hz⟩ ↦ by
             rw [hCeq] at hz; exact hz
@@ -633,7 +635,7 @@ theorem wedge_countableDimensional_iff [hX : HasClosedPoint X] [hY : HasClosedPo
                 rw [hcomp]
                 exact continuous_subtypeVal }
           exact (Homeomorph.zeroDimensionalSpace_iff e).1 inferInstance
-        · have hCeq : C (k + 1) = WedgeAt.inr '' B (k / 2) := by simp [C, heven]
+        · have hCeq : C (k + 1) = WedgeAt.inr '' B (k / 2) := by simp only [heven, ↓reduceIte, C]
           have _ : ZeroDimensionalSpace (B (k / 2)) := hBzd (k / 2)
           have hpre : ∀ z : C (k + 1), ∃ y ∈ B (k / 2), WedgeAt.inr y = z.val := fun ⟨z, hz⟩ ↦ by
             rw [hCeq] at hz; exact hz
@@ -716,7 +718,8 @@ private theorem wedgeAt_glue_separator {x₀ : X} {y₀ : Y}
       have hxA : x.val ∈ if WedgeAt.glue ∈ B then WedgeAt.inl (y₀ := y₀) ⁻¹' A
           else insert x₀ (WedgeAt.inl ⁻¹' A) := by
         by_cases hB : WedgeAt.glue ∈ B
-        · simp [hB, WedgeAt.inl_of_ne x.property, hz]
+        · simp only [hB, ↓reduceIte, ne_eq, mem_preimage, WedgeAt.inl_of_ne x.property,
+            Subtype.coe_eta, hz]
         · simp only [hB, ↓reduceIte]
           exact Or.inr (by simpa [WedgeAt.inl_of_ne x.property] using hz)
       exact Or.inl ⟨x.val, hAUX hxA, WedgeAt.inl_of_ne x.property⟩
@@ -724,7 +727,8 @@ private theorem wedgeAt_glue_separator {x₀ : X} {y₀ : Y}
       have hyA : y.val ∈ if WedgeAt.glue ∈ B then WedgeAt.inr (x₀ := x₀) ⁻¹' A
           else insert y₀ (WedgeAt.inr ⁻¹' A) := by
         by_cases hB : WedgeAt.glue ∈ B
-        · simp [hB, WedgeAt.inr_of_ne y.property, hz]
+        · simp only [hB, ↓reduceIte, ne_eq, mem_preimage, WedgeAt.inr_of_ne y.property,
+            Subtype.coe_eta, hz]
         · simp only [hB, ↓reduceIte]
           exact Or.inr (by simpa [WedgeAt.inr_of_ne y.property] using hz)
       exact Or.inr ⟨y.val, hAUY hyA, WedgeAt.inr_of_ne y.property⟩
@@ -1121,7 +1125,8 @@ theorem onePoint_coveringDimLe [T2Space X] [WeaklyLocallyCompactSpace X] {n : �
           by_contra hne
           rw [mem_singleton_iff] at hne
           have hi' : (x : OnePoint X) ∈ ((↑) : X → OnePoint X) '' VX i := by
-            simpa [V, hne] using hi
+            simpa only [mem_image, OnePoint.some_eq_iff, exists_eq_right, mem_ofPred_eq, hne,
+                ↓reduceIte, V] using hi
           obtain ⟨x', hx', hEq⟩ := hi'
           have hxx' : x' = x := OnePoint.coe_injective hEq
           subst hxx'
@@ -1132,8 +1137,10 @@ theorem onePoint_coveringDimLe [T2Space X] [WeaklyLocallyCompactSpace X] {n : �
       · have heq : {i : Fin m | (x : OnePoint X) ∈ V i} = {i : Fin m | x ∈ VX i} := by
           ext i
           by_cases h : i = i₀
-          · simp [V, h, hxW, OnePoint.coe_injective.eq_iff]
-          · simp [V, h, OnePoint.coe_injective.eq_iff]
+          · simp only [h, mem_ofPred_eq, ↓reduceIte, mem_union, mem_image,
+              OnePoint.coe_injective.eq_iff, exists_eq_right, hxW, or_false, V]
+          · simp only [mem_ofPred_eq, h, ↓reduceIte, mem_image, OnePoint.coe_injective.eq_iff,
+              exists_eq_right, V]
         rw [heq]
         exact hVXord x
 
@@ -1216,13 +1223,15 @@ theorem onePoint_weaklyInfiniteDimensional [T2Space X] [WeaklyLocallyCompactSpac
         obtain ⟨x, hxU, rfl⟩ := hzU
         rcases hzV with ⟨x', hx'V, hEq⟩ | hxW
         · exact Set.disjoint_left.1 hUVX hxU (OnePoint.coe_injective hEq ▸ hx'V)
-        · have hxB : x ∈ BX n := by simp [BX, hB, subset_closure hxW]
+        · have hxB : x ∈ BX n := by simp only [preimage_union, hB, ↓reduceIte, mem_union,
+            mem_preimage, subset_closure hxW, or_true, BX]
           exact Set.disjoint_left.1 hUVX hxU (hBVX hxB)
       · simp only [U, V, hB, ↓reduceIte] at hzU hzV
         obtain ⟨x, hxV, rfl⟩ := hzV
         rcases hzU with ⟨x', hx'U, hEq⟩ | hxW
         · exact Set.disjoint_left.1 hUVX (OnePoint.coe_injective hEq ▸ hx'U) hxV
-        · have hxA : x ∈ AX n := by simp [AX, hB, subset_closure hxW]
+        · have hxA : x ∈ AX n := by simp only [preimage_union, hB, ↓reduceIte, mem_union,
+            mem_preimage, subset_closure hxW, or_true, AX]
           exact Set.disjoint_left.1 hUVX (hAUX hxA) hxV
     have hUVL : U ∪ V = (((↑) : X → OnePoint X) '' LX n)ᶜ := by
       ext z
@@ -1234,7 +1243,7 @@ theorem onePoint_weaklyInfiniteDimensional [T2Space X] [WeaklyLocallyCompactSpac
           by_cases hB : (∞ : OnePoint X) ∈ B n
           · exact Or.inr (by simp [V, hB, hinfW n])
           · exact Or.inl (by simp [U, hB, hinfW n])
-        simp [hnotL, hmemUV]
+        simp only [hmemUV, mem_compl_iff, hnotL, not_false_eq_true]
       | coe x =>
         have hmemX : x ∈ UX ∪ VX ↔ x ∉ LX n := by
           simpa only [mem_compl_iff] using Set.ext_iff.1 hUVLX x
@@ -1273,7 +1282,8 @@ theorem onePoint_weaklyInfiniteDimensional [T2Space X] [WeaklyLocallyCompactSpac
       induction z using OnePoint.rec with
       | infty =>
         have hnotB : (∞ : OnePoint X) ∉ B n := Set.disjoint_left.1 (hAB n).2.2 hzA
-        simp [U, hnotB, hinfW n]
+        simp only [hnotB, ↓reduceIte, mem_union, mem_image, OnePoint.coe_ne_infty, and_false,
+            exists_false, hinfW n, or_true, U]
       | coe x =>
         by_cases hB : (∞ : OnePoint X) ∈ B n
         · simp only [U, hB, ↓reduceIte]
@@ -1282,7 +1292,8 @@ theorem onePoint_weaklyInfiniteDimensional [T2Space X] [WeaklyLocallyCompactSpac
           exact Or.inl ⟨x, hAUX (by simp [AX, hB, hzA]), rfl⟩
     · intro z hzB
       induction z using OnePoint.rec with
-      | infty => simp [V, hzB, hinfW n]
+      | infty => simp only [hzB, ↓reduceIte, mem_union, mem_image, OnePoint.coe_ne_infty,
+          and_false, exists_false, hinfW n, or_true, V]
       | coe x =>
         by_cases hB : (∞ : OnePoint X) ∈ B n
         · simp only [V, hB, ↓reduceIte]
@@ -1885,7 +1896,7 @@ private theorem metric_open_disjoint_cover_of_zd_subset {X : Type u} [MetricSpac
       exact (hUo i).inter (isOpen_iInter_of_finite fun j ↦ isOpen_iInter_of_finite fun _ ↦
         isOpen_iInter_of_finite fun _ ↦
           isOpen_lt (Metric.continuous_infDist_pt _) (Metric.continuous_infDist_pt _))
-    · simp [G, hne]
+    · simp only [ne_eq, hne, ↓reduceIte, isOpen_empty, G]
   · intro i₁ i₂ hne
     refine Set.disjoint_left.2 fun x hx₁ hx₂ ↦ ?_
     by_cases h1 : (W i₁).Nonempty
@@ -1896,11 +1907,11 @@ private theorem metric_open_disjoint_cover_of_zd_subset {X : Type u} [MetricSpac
         have hlt2 : Metric.infDist x (W i₂) < Metric.infDist x (W i₁) :=
           mem_iInter.1 (mem_iInter.1 (mem_iInter.1 hx₂.2 i₁) hne) h1
         exact lt_asymm hlt1 hlt2
-      · simp [G, h2] at hx₂
-    · simp [G, h1] at hx₁
+      · simp only [ne_eq, h2, ↓reduceIte, mem_empty_iff_false, G] at hx₂
+    · simp only [ne_eq, h1, ↓reduceIte, mem_empty_iff_false, G] at hx₁
   · by_cases hne : (W i).Nonempty
     · simp only [G, hne, ↓reduceIte]; exact inter_subset_left
-    · simp [G, hne]
+    · simp only [ne_eq, hne, ↓reduceIte, empty_subset, G]
   · intro x hxS
     obtain ⟨i, hi⟩ := mem_iUnion.1 (hW'cov ▸ mem_univ (⟨x, hxS⟩ : S))
     have hxWi : x ∈ W i := ⟨⟨x, hxS⟩, hi, rfl⟩
@@ -2008,7 +2019,8 @@ theorem exists_two_zeroDimensional_cover_of_ind_le_one {X : Type u} [MetricSpace
       exact isClosed_closure.preimage continuous_subtypeVal
     have hFzd : ZeroDimensionalSpace F := by
       rcases B₀.eq_empty_or_nonempty with hB₀e | hB₀ne
-      · have hFe : F = ∅ := by simp [F, hB₀e]
+      · have hFe : F = ∅ := by simp only [hB₀e, mem_empty_iff_false, iUnion_of_empty, iUnion_empty,
+          F]
         have _ : IsEmpty F := ⟨fun ⟨y, hy⟩ ↦ by rw [hFe] at hy; exact hy⟩
         infer_instance
       · obtain ⟨enum, henum⟩ := hB₀c.exists_eq_range hB₀ne

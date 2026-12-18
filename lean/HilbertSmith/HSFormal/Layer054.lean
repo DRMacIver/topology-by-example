@@ -374,11 +374,11 @@ def inc : ∀ (n : ℕ) (u : ℤ), x u ⟶ obj x s n
       else inc n u ≫ (ub (x (s + n)) (obj x s n)).inr
 
 lemma inc_succ_self (n : ℕ) : inc x s (n + 1) (s + n) = (ub (x (s + n)) (obj x s n)).inl := by
-  simp [inc]
+  simp only [inc, ↓reduceDIte, eqToHom_refl, id_comp]
 
 lemma inc_succ_ne (n : ℕ) {u : ℤ} (h : u ≠ s + n) :
     inc x s (n + 1) u = inc x s n u ≫ (ub (x (s + n)) (obj x s n)).inr := by
-  simp [inc, h]
+  simp only [inc, h, ↓reduceDIte]
 
 lemma inc_eq_zero : ∀ (n : ℕ) {u : ℤ}, u < s ∨ s + n ≤ u → inc x s n u = 0
   | 0, _, _ => rfl
@@ -467,7 +467,9 @@ def reflection : B.cz ⟶ B.cz := reindex reflEquiv isIsometry_reflEquiv
 variable (B) in
 /-- `S ≅ 𝟙` by the identity matrices of propagation `1`. -/
 def shiftIso : InvCat.UnitaryIso (shift B) (𝟙 B.cz) :=
-  reindexIso isIsometry_shiftEquiv isIsometry_refl 1 fun v ↦ by simp [shiftEquiv]
+  reindexIso isIsometry_shiftEquiv isIsometry_refl 1 fun v ↦ by simp only [shiftEquiv,
+      Equiv.subRight_apply, Equiv.refl_apply, sub_sub_cancel_left, Int.reduceNeg, abs_neg, abs_one,
+      Nat.cast_one, Std.le_refl]
 
 variable (B) in
 /-- `R ≫ R ≅ 𝟙` by the identity matrices `X_{-(-v)} = X_v`. -/
@@ -891,7 +893,7 @@ theorem eq_zero_of_map (s : A.Swindle) {M : Type*} [AddCommGroup M] (m : (A ⟶ 
     m_iso s.shiftIso, m_id] at h
   have hx := DFunLike.congr_fun h x
   simp only [AddMonoidHom.add_apply, AddMonoidHom.comp_apply, AddMonoidHom.id_apply] at hx
-  simpa using hx
+  simpa only [left_eq_add] using hx
 
 /-- `Σ ≫ S ≅ Σ`, by whiskering `S ≅ 𝟙` ("`shift ∘ Σ ≅ Σ`"). -/
 def sumShiftIso (s : A.Swindle) : InvCat.UnitaryIso (s.sum ≫ s.shift) s.sum :=
@@ -987,7 +989,7 @@ def splitE (P : B) : Splitting P where
   ιU_πU := (isZero_zero B).eq_of_src _ _
   ιE_πU := comp_zero
   ιU_πE := zero_comp
-  total := by simp
+  total := by simp only [comp_id, comp_zero, add_zero]
 
 /-- The splitting `P = 0 ⊕ P`. -/
 @[simps]
@@ -1002,7 +1004,7 @@ def splitU (P : B) : Splitting P where
   ιU_πU := id_comp _
   ιE_πU := zero_comp
   ιU_πE := comp_zero
-  total := by simp
+  total := by simp only [comp_zero, comp_id, zero_add]
 
 lemma star_ite_ιE (P : B) (c : Prop) [Decidable c] :
     B.inv.star (if c then splitE P else splitU P).ιE = (if c then splitE P else splitU P).πE := by
@@ -1048,7 +1050,7 @@ lemma idemLE_cut (X : B.cz) {p q : ℤ → Prop} [DecidablePred p] [DecidablePre
   rw [cut_idem, cut_idem]
   refine idemLE_diag fun v ↦ ?_
   by_cases hp : p v
-  · simp [hp, h v hp, IdemLE]
+  · simp only [IdemLE, hp, ↓reduceIte, h v hp, comp_id, and_self]
   · by_cases hq : q v <;> simp [hp, hq, IdemLE]
 
 /-- A map into `X` vanishing outside the cut is absorbed by the cut idempotent. -/

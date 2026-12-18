@@ -58,7 +58,7 @@ private theorem average (T : Finset Y) (hT : T.Nonempty) (R : Y → Z → Prop)
   let f (z : Z) := m * (T.filter (fun y => R y z)).card
   have hsum : T.card * n ≤ ∑ z, f z := by
     calc
-      _ = ∑ _y ∈ T, n := by simp
+      _ = ∑ _y ∈ T, n := by simp only [sum_const, Nat.nsmul_eq_mul]
       _ ≤ ∑ y ∈ T, m * (Finset.univ.filter (R y)).card := Finset.sum_le_sum h
       _ = ∑ z, f z := by
         unfold f
@@ -98,16 +98,17 @@ private theorem excluded (i₀ : ι) (B : Finset (A i₀)) (T : Finset (Space A)
     obtain ⟨h1,h2⟩ := Prod.mk.inj e
     have he : x i₀ = y i₀ := congrArg Subtype.val h1
     have h3 : Function.update x i₀ a = Function.update y i₀ b := h2
-    have hab : a = b := by simpa using congrFun h3 i₀
+    have hab : a = b := by simpa only [update_self] using congrFun h3 i₀
     have hxy : x = y := by
       funext i
       by_cases hi : i = i₀
       · subst i; exact he
-      simpa [hi] using congrFun h3 i
+      simpa only [ne_eq, hi, not_false_eq_true, update_of_ne] using congrFun h3 i
     subst y
     subst b
     rfl
-  simpa using Fintype.card_le_of_injective f hi
+  simpa only [Fintype.card_pi, ge_iff_le, Fintype.card_prod,
+      Fintype.card_coe] using Fintype.card_le_of_injective f hi
 
 private abbrev Code (ι : Type) (L : ℕ) := Fin L → Option ι
 
@@ -155,7 +156,7 @@ private theorem hit {m L : ℕ} {δ : ℝ} (i₀ : ι) (β : Space A)
     have he : s (z x) = v + (s x - s (t (p x))) := by
       funext i
       by_cases hi : i = i₀ ∨ i ∈ decode a
-      · simp [z,s,step,hi]
+      · simp only [step, hi, ↓reduceIte, Pi.add_apply, Pi.sub_apply, s, z]
       · have hn : i ∉ F := fun h => hi (.inr (ha h))
         simp [s,step,hi,v,hy i hn]
     refine mem_filter.mpr ⟨mem_univ _, ?_⟩
@@ -229,7 +230,7 @@ public theorem samples (d : ℕ) {δ : ℝ} (hδ : 0 < δ) :
   obtain ⟨χ,hχ⟩ := hp
   refine ⟨step i₀ β p, decode p.1, (mem_filter.mp hχ).2.1, decode_bound _, ?_, ?_⟩
   · intro i hi h
-    simp [step,hi,h]
+    simp only [step, hi, h, or_self, ↓reduceIte]
   have he : Fintype.card Z = (Fintype.card ι + 1)^L * Fintype.card (Space A) := by
     simp only [Z, Code, Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, Fintype.card_option]
   rw [he, mul_right_comm, mul_assoc, ← mul_assoc] at hcount
@@ -394,7 +395,7 @@ public theorem axis_steps (d : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     rw [← mul_add,hh]
   have hp : P ∅ := by
     exact ⟨by rw [image_empty]; exact balanced_empty _,by simp⟩
-  have hw : (∅ : Finset (X q)).card + a * K ≤ N := by simpa using hb
+  have hw : (∅ : Finset (X q)).card + a * K ≤ N := by simpa only [card_empty, zero_add] using hb
   obtain ⟨S,hS,hc,ht⟩ := rounds hK step hp hw
   refine ⟨S,hc.trans hw,hS.1,hS.2,?_⟩
   intro χ
@@ -528,7 +529,7 @@ private def slot {i j : Fin n} (h : i < j) (l : Fin (2 * (w i) ^ 2)) : Slot w j 
 
 private theorem slot_inj {i j : Fin n} (h : i < j) : Injective (slot w h) := by
   intro a b e
-  simpa [slot] using e
+  simpa only [slot, Option.some.injEq, Sigma.mk.injEq, heq_eq_eq, true_and] using e
 
 variable (q : ∀ j, Slot w j → ℕ) [∀ j c, Fact (q j c).Prime]
 
@@ -543,9 +544,10 @@ private theorem phase_diff {i j : Fin n} (h : i < j) (x : Full w q)
     phase w q i (x + Pi.single j s) l - phase w q i x l =
       ZMod.toAddCircle (s (slot w h l)) := by
   rw [phase,phase,← sum_sub_distrib,sum_eq_single j]
-  · simp [h]
+  · simp only [h, ↓reduceDIte, Pi.add_apply, Pi.single_eq_same, map_add, add_sub_cancel_left]
   · intro k _ hk
-    simp [hk]
+    simp only [Pi.add_apply, ne_eq, hk, not_false_eq_true, Pi.single_eq_of_ne, Pi.zero_apply,
+        add_zero, sub_self]
   exact fun h => (h (mem_univ j)).elim
 
 private def beta (j : Fin n) : AxisV w q j := fun c => ↑(q j c / 2)
@@ -613,7 +615,8 @@ public theorem family {d n : ℕ} {δ : ℝ} (hδ : 0 < δ) :
   refine ⟨L,m,hm,?_⟩
   intro p b w hw hsep hb hcount hdim hg hroom hsize
   have hC (j : Fin n) : Fintype.card (Slot w j) ≤ b j := by
-    simpa [Slot,add_comm] using hcount j
+    simpa only [Slot, Fintype.card_option, Fintype.card_sigma, Fintype.card_fin,
+        add_comm] using hcount j
   obtain ⟨q,hq,hlo,hpair,hodd,hcop,hub⟩ := moduli b (Slot w) hsep hb hC
   let : ∀ j c, Fact (q j c).Prime := fun j c => ⟨hq j c⟩
   let V := AxisV w q

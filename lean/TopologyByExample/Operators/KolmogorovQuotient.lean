@@ -104,7 +104,7 @@ theorem isEmbedding_mkSection : IsEmbedding (mkSection (X := X)) where
     intro s hs
     refine ⟨SeparationQuotient.mk ⁻¹' s, hs.preimage SeparationQuotient.continuous_mk, ?_⟩
     ext z
-    simp [mk_mkSection]
+    simp only [mem_preimage, mk_mkSection]
   injective := mkSection_injective
 
 theorem isInducing_mkSection : IsInducing (mkSection (X := X)) :=
@@ -1046,7 +1046,7 @@ theorem perfectlyNormalSpace_iff :
     have hG : IsGδ (SeparationQuotient.mk ⁻¹' s) :=
       h.closed_gdelta (hs.preimage SeparationQuotient.continuous_mk)
     have hpre : mkSection ⁻¹' (SeparationQuotient.mk ⁻¹' s) = s := by
-      ext z; simp [mk_mkSection]
+      ext z; simp only [mem_preimage, mk_mkSection]
     rw [← hpre]
     exact hG.preimage continuous_mkSection
 
@@ -1545,7 +1545,7 @@ private theorem mk_indiscreteDouble : #(IndiscreteDouble X) = #X * 2 := by
   have h2 : #(IndiscreteBool.{u}) = 2 := by
     have heq := Cardinal.mk_congr (IndiscreteBool.equivBool.{u}.trans Equiv.ulift.{u, 0}.symm)
     rw [Cardinal.mk_uLift, Cardinal.mk_bool] at heq
-    simpa using heq
+    simpa only [lift_ofNat] using heq
   rw [h2]
 
 -- All 40 Kolmogorov-invariant properties transfer in one line each.
@@ -2028,12 +2028,14 @@ theorem injectivelyPathConnectedSpace_of [InjectivelyPathConnectedSpace X] [Nont
       refine ⟨⟨⟨fun t ↦ (f t, g t), hf_cont.prodMk continuous_top⟩, ?_, ?_⟩, ?_⟩
       · ext
         · simp only [f, show ((0 : unitInterval) : ℝ) ≤ 1 / 2 by norm_num, ↓reduceIte]
-          have : clamp (2 * ((0 : unitInterval) : ℝ)) = 0 := by ext; simp [clamp]
+          have : clamp (2 * ((0 : unitInterval) : ℝ)) = 0 := by ext; simp only [Icc.coe_zero,
+              mul_zero, zero_le_one, inf_of_le_right, max_self, clamp]
           rw [this, γ.source]
         · simp only [g, show ((0 : unitInterval) : ℝ) ≤ 1 / 2 by norm_num, ↓reduceIte]
       · ext
         · simp only [f, show ¬ ((1 : unitInterval) : ℝ) ≤ 1 / 2 by norm_num, ↓reduceIte]
-          have : clamp (2 - 2 * ((1 : unitInterval) : ℝ)) = 0 := by ext; simp [clamp]
+          have : clamp (2 - 2 * ((1 : unitInterval) : ℝ)) = 0 := by ext; simp only [Icc.coe_one,
+              mul_one, sub_self, zero_le_one, inf_of_le_right, max_self, Icc.coe_zero, clamp]
           rw [this, γ.source]
         · simp only [g, show ¬ ((1 : unitInterval) : ℝ) ≤ 1 / 2 by norm_num, ↓reduceIte]
       · intro s t hst
@@ -2062,10 +2064,10 @@ theorem injectivelyPathConnectedSpace_of [InjectivelyPathConnectedSpace X] [Nont
       refine ⟨⟨⟨fun t ↦ (γ t, g t), γ.continuous.prodMk continuous_top⟩, ?_, ?_⟩, ?_⟩
       · ext
         · exact γ.source
-        · simp [g, zero_ne_one]
+        · simp only [zero_ne_one, ↓reduceIte, g]
       · ext
         · exact γ.target
-        · simp [g]
+        · simp only [↓reduceIte, g]
       · intro s t hst
         exact hγinj (congrArg Prod.fst hst)
 
@@ -2530,7 +2532,7 @@ theorem card_lt_continuum_iff : #(SinglePointBlowUp X) < continuum ↔ #X < cont
         (lt_of_lt_of_le Cardinal.one_lt_aleph0 Cardinal.aleph0_le_continuum)
   · have : IsEmpty X := not_nonempty_iff.1 h
     have : IsEmpty (SinglePointBlowUp X) := isEmpty_iff.2 inferInstance
-    simp [Cardinal.mk_eq_zero]
+    simp only [mk_eq_zero]
 
 omit [TopologicalSpace X] in
 /-- `|SinglePointBlowUp X| = 𝔠` iff `|X| = 𝔠`. -/
@@ -2553,7 +2555,7 @@ theorem card_eq_continuum_iff : #(SinglePointBlowUp X) = continuum ↔ #X = cont
         (Cardinal.one_lt_aleph0.le.trans Cardinal.aleph0_le_continuum)
   · have : IsEmpty X := not_nonempty_iff.1 h
     have : IsEmpty (SinglePointBlowUp X) := isEmpty_iff.2 inferInstance
-    simp [Cardinal.mk_eq_zero]
+    simp only [mk_eq_zero]
 
 omit [TopologicalSpace X] in
 /-- `|SinglePointBlowUp X| ≤ 2^𝔠` iff `|X| ≤ 2^𝔠`. -/
@@ -2570,7 +2572,7 @@ theorem card_le_two_pow_continuum_iff :
         (Cardinal.add_eq_left hinf (Cardinal.one_lt_aleph0.le.trans hinf)).le
   · have : IsEmpty X := not_nonempty_iff.1 h
     have : IsEmpty (SinglePointBlowUp X) := isEmpty_iff.2 inferInstance
-    simp [Cardinal.mk_eq_zero]
+    simp only [mk_eq_zero, zero_le]
 
 /-- `SinglePointBlowUp X` has a countable dispersion set iff `X` does. -/
 theorem hasCountableDispersionSet_iff :

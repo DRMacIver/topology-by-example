@@ -98,7 +98,7 @@ noncomputable def source (n : ℕ) : ExtOrd := ofOrd (Ordinal.omega0 * n + 1)
 theorem source_visible (n : ℕ) : SelfVis 1 (source n) := by
   unfold source
   rw [selfVis_ofOrd_iff]
-  simpa using (finitePart_mul_add n 1).ge
+  simpa only [Nat.cast_one] using (finitePart_mul_add n 1).ge
 
 theorem source_coded (n k : ℕ) : IsCodedLabel k (source n) :=
   Or.inr ⟨n, 1, by omega, by simp [source]⟩
@@ -154,7 +154,8 @@ noncomputable def label (a b : ExtOrd) (d : Fin 5) : ExtOrd :=
 private theorem step_source_low {a b : ExtOrd} : stepShifter 2 a b (source 1) = a := by
   apply stepShifter_of_lt (ofOrd_ne_bot _)
   rw [ofOrd_lt_ofOrd]
-  simp [Ordinal.mul_two]
+  simp only [Nat.cast_one, mul_one, Nat.cast_ofNat, Ordinal.mul_two, add_lt_add_iff_left,
+      Ordinal.one_lt_omega0]
 
 private theorem step_source_high {a b : ExtOrd} : stepShifter 2 a b (source 2) = b := by
   apply stepShifter_of_ge
@@ -180,7 +181,9 @@ theorem label_respects {a b : ExtOrd} (ha : SelfVis 1 a) (hb : SelfVis 1 b) :
           unfold GradedLe; decide
         exact h d hd
       subst d
-      simp [rows, row, label, CellScheme.grade, indices, gTop, step_source_low]
+      simp only [label, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, min_self, rows, indices,
+          row, Fin.zero_eta, step_source_low, gTop, CellScheme.grade, Std.le_refl, ↓reduceIte,
+          le_top, inf_of_le_left]
     · apply (Witness.stepLimit 1 2 (le_refl (max a b)) hm hm).transformsTo
       intro ⟨d, hd⟩
       have heq : d = 1 := by
@@ -188,7 +191,9 @@ theorem label_respects {a b : ExtOrd} (ha : SelfVis 1 a) (hb : SelfVis 1 b) :
           unfold GradedLe; decide
         exact h d hd
       subst d
-      simp [rows, row, label, CellScheme.grade, indices, gTop, step_source_low]
+      simp only [label, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.one_mod, min_self, rows, indices,
+          row, Fin.mk_one, Nat.reduceMod, step_source_low, gTop, CellScheme.grade, Std.le_refl,
+          ↓reduceIte, le_top, inf_of_le_left]
     · apply (Witness.stepLimit 1 2 (min_le_left a b) (selfVis_min' ha hb) ha).transformsTo
       intro ⟨d, hd⟩
       fin_cases d <;> simp_all [rows, row, label, scheme, indices, GradedLe,
@@ -244,14 +249,14 @@ theorem consistent : rows.IsConsistent := by
       unfold GradedLe; decide
     have hd0 := h d hd
     subst d
-    simp [row, label]
+    simp only [row, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, label, max_self]
   · apply consistent_of_label 1 (source_visible 1) (source_visible 1)
     intro ⟨d, hd⟩
     have h : ∀ d : Fin 5, GradedLe (scheme.cell d) (scheme.cell 1) → d = 1 := by
       unfold GradedLe; decide
     have hd1 := h d hd
     subst d
-    simp [row, label]
+    simp only [row, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.one_mod, label, max_self]
   · apply consistent_of_label 2 (source_visible 2) (source_visible 1)
     intro ⟨d, hd⟩
     have hg := lower_grade_one (c := 2) (by decide) hd
@@ -326,7 +331,8 @@ theorem no_universal_agreement_preservation :
   rintro ⟨r, hr, hcap, hlit⟩
   have h0 : r 0 = num 7 := by
     have := hlit 0 (by norm_num [first, second, label, min_def, max_def])
-    simpa [second, label, max_def] using this
+    simpa only [Fin.isValue, second, label, Fin.coe_ofNat_eq_mod, Nat.zero_mod, num_le,
+        Nat.reduceLeDiff, sup_of_le_right] using this
   have h2 : r 2 = num 6 := hlit 2 (by norm_num [first, second, label, min_def, max_def])
   have h3 : r 3 = num 1 := by
     have h := hcap 3
@@ -628,7 +634,8 @@ noncomputable def label (a b : ExtOrd) (d : Fin 5) : ExtOrd :=
 private theorem step_low {a b : ExtOrd} : stepShifter 2 a b (source 1) = a := by
   apply stepShifter_of_lt (ofOrd_ne_bot _)
   rw [ofOrd_lt_ofOrd]
-  simp [Ordinal.mul_two]
+  simp only [Nat.cast_one, mul_one, Nat.cast_ofNat, Ordinal.mul_two, add_lt_add_iff_left,
+      Ordinal.one_lt_omega0]
 
 private theorem step_high {a b : ExtOrd} : stepShifter 2 a b (source 2) = b := by
   apply stepShifter_of_ge
@@ -650,14 +657,18 @@ theorem label_respects {a b : ExtOrd} (ha : SelfVis 1 a) (hb : SelfVis 1 b) :
         unfold GradedLe; decide
       have he := hc d hd
       subst d
-      simp [rows, row, label, CellScheme.grade, indices, gTop, step_low]
+      simp only [label, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, min_self, rows, indices,
+          row, Fin.val_eq_zero_iff, Fin.zero_eta, step_low, gTop, CellScheme.grade, Std.le_refl,
+          ↓reduceIte, le_top, inf_of_le_left]
     · apply (Witness.stepLimit 1 2 (le_refl b) hb hb).transformsTo
       intro ⟨d, hd⟩
       have hc : ∀ d : Fin 5, GradedLe (scheme.cell d) (scheme.cell 1) → d = 1 := by
         unfold GradedLe; decide
       have he := hc d hd
       subst d
-      simp [rows, row, label, CellScheme.grade, indices, gTop, step_low]
+      simp only [label, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.one_mod, min_self, rows, indices,
+          row, Fin.val_eq_zero_iff, Fin.mk_one, Nat.reduceMod, step_low, gTop, CellScheme.grade,
+          Std.le_refl, ↓reduceIte, le_top, inf_of_le_left]
     · apply (Witness.stepLimit 1 2 (min_le_right a b) (selfVis_min' ha hb) hb).transformsTo
       intro ⟨d, hd⟩
       fin_cases d <;> simp_all [rows, row, label, indices, GradedLe,

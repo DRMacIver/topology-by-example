@@ -121,7 +121,7 @@ private theorem unique {p : Ultrafilter D} (hp : p ∉ range pure)
     {i j : ℕ} (h : chart i p ∈ range (chart j)) : i = j := by
   obtain ⟨q, hq⟩ := h
   obtain rfl : q = p := congrArg X.proj hq
-  simpa [chart, hp] using congrArg X.idx hq.symm
+  simpa only [chart, hp, ↓reduceIte] using congrArg X.idx hq.symm
 
 private theorem sheet (n : ℕ) : IsOpenEmbedding (chart (D := D) n) := by
   refine .of_continuous_injective_isOpenMap
@@ -246,7 +246,7 @@ private theorem not_cdh : ¬CountableDenseHomogeneousSpace (X ℕ) := by
   obtain ⟨e, he⟩ := h.out _ (insert x (range isolated)) (countable_range _) shared_dense
     ((countable_range _).insert _) (fun z ↦ closure_mono (subset_insert _ _) (shared_dense z))
   obtain ⟨_, ⟨d, rfl⟩, hd⟩ : x ∈ e '' range isolated := he.symm ▸ mem_insert _ _
-  have ho : IsOpen {x} := by simpa [hd] using e.isOpenMap _ (open_isolated d)
+  have ho : IsOpen {x} := by simpa only [image_singleton, hd] using e.isOpenMap _ (open_isolated d)
   obtain ⟨n, hn⟩ := shared_dense.exists_mem_open ho (singleton_nonempty _)
   exact DoubleUltrafilter.point_notMem_range_pure ⟨n, congrArg X.proj (mem_singleton_iff.mp hn)⟩
 
@@ -1507,8 +1507,9 @@ private theorem realUncountablePower_contractible :
     left_inv := ⟨{
       toFun := fun p ↦ (p.1 : ℝ) • p.2
       continuous_toFun := (continuous_subtypeVal.comp continuous_fst).smul continuous_snd
-      map_zero_left := fun x ↦ by simp
-      map_one_left := fun x ↦ by simp
+      map_zero_left := fun x ↦ by simp only [Icc.coe_zero, zero_smul, ContinuousMap.const_zero,
+          ContinuousMap.comp_const, ContinuousMap.zero_apply]
+      map_one_left := fun x ↦ by simp only [Icc.coe_one, one_smul, ContinuousMap.id_apply]
     }⟩
     right_inv := ⟨ContinuousMap.Homotopy.refl _⟩
   }⟩⟩
@@ -1647,7 +1648,7 @@ private theorem continuous_label (n : ℕ) : Continuous (label n) := by
   rcases UltrafilterTopology.isOpen_iff.mp ho with h | rfl
   · refine isOpen_of_large ?_ (UltrafilterTopology.mem_filter.mp h)
     exact ho.preimage (continuous_const (X := D) (y := (show N from n)))
-  simp
+  simp only [preimage_empty, isOpen_empty]
 
 private theorem labels {u : ℕ → X} {x : X} (hu : Tendsto u atTop (𝓝 x)) (n : ℕ) :
     ∀ᶠ k in atTop, label n (u k) = label n x := by
@@ -1766,7 +1767,8 @@ private theorem weight : WeightAtMostContinuum X := by
     | inl n =>
       refine ⟨_, mem_range_self (f := basic) (s, false, ⟨∅, Or.inr rfl⟩),
         Or.inl (mem_image_of_mem _ hx), ?_⟩
-      simpa [basic] using sub
+      simpa only [WithOrigins.chart_apply, image_empty, empty_subset, sup_of_le_left,
+          image_subset_iff, basic] using sub
     | inr d =>
       obtain ⟨v, i, rfl⟩ := WithOrigins.exists_mk d
       obtain ⟨b, h, hv, hbu⟩ := hb.exists_subset_of_mem_open
@@ -1781,7 +1783,7 @@ private theorem weight : WeightAtMostContinuum X := by
     exact (add_le_add hc (one_le_aleph0.trans aleph0_le_continuum)).trans_eq continuum_add_self
   have hH : #H ≤ 𝔠 := by
     apply (mk_set_le H).trans
-    simp [mk_set, two_power_aleph0]
+    simp only [mk_set, mk_eq_aleph0, two_power_aleph0, Std.le_refl]
   have hB : #Bool ≤ 𝔠 := (show #Bool ≤ ℵ₀ from mk_le_aleph0).trans aleph0_le_continuum
   refine (show #(range basic) ≤ #(H × Bool × A) from mk_range_le).trans ?_
   simp only [mk_prod, lift_id]

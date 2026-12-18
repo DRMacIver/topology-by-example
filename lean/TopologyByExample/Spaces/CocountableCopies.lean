@@ -112,13 +112,14 @@ private theorem side_open (i : ℝ) : IsOpen (range (side i : X → CocountableC
   refine ⟨?_, fun j ↦ ?_, ?_, ?_⟩
   · convert isOpen_empty using 1
     ext
-    simp
+    simp only [mem_preimage, mem_range, reduceCtorEq, exists_false, mem_empty_iff_false]
   · by_cases h : j = i
     · subst j
-      simp
+      simp only [preimage_range, isOpen_univ]
     convert isOpen_empty using 1
     ext
-    simp [Ne.symm h]
+    simp only [mem_preimage, mem_range, side.injEq, Ne.symm h, false_and, exists_false,
+        mem_empty_iff_false]
   all_goals rintro x ⟨y, h⟩; cases h
 
 /-- Projection is continuous after precomposition by a map from a separable space. -/
@@ -144,10 +145,14 @@ theorem read_cont [SeparableSpace Y] {f : Y → CocountableCopies X} (hf : Conti
     · by_cases h : i ∈ S
       · convert hu using 1
         ext
-        simp [V, read, h]
+        simp only [mem_compl_iff, preimage_union, preimage_iUnion, mem_union, mem_preimage, read,
+            mem_iUnion, mem_range, side.injEq, exists_eq_right, exists_prop, h, not_true_eq_false,
+            or_false, V]
       convert isOpen_univ using 1
       ext
-      simp [V, read, h]
+      simp only [mem_compl_iff, preimage_union, preimage_iUnion, mem_union, mem_preimage, read,
+          mem_iUnion, mem_range, side.injEq, exists_eq_right, exists_prop, h, not_false_eq_true,
+          or_true, mem_univ, V]
     · intro x hx i
       exact Or.inl (show x ∈ U by simpa [V, read] using hx)
     rintro i ⟨y, hy⟩
@@ -187,7 +192,8 @@ private theorem project_lift {x y : X} (p : Path (centre x) (centre y)) :
     continuous_toFun := hs.continuous_piecewise_of_specializes
       (q.continuous.comp continuous_snd) (p.continuous.comp continuous_snd)
       fun z ↦ jump (p z.2)
-    map_zero_left := fun _ ↦ by simp [S, Set.piecewise]
+    map_zero_left := fun _ ↦ by simp only [piecewise, mem_preimage, mem_singleton_iff, zero_ne_one,
+        ↓reduceIte, comp_apply, Path.coe_toContinuousMap, S]
     map_one_left := fun _ ↦ by simp [S, Set.piecewise]; rfl
     prop' := by
       rintro t s (rfl | hs)
@@ -218,8 +224,9 @@ def move (x : CocountableCopies X) : Path (centre (read x)) x where
   toFun := ({0} : Set I).piecewise (fun _ ↦ centre (read x)) (fun _ ↦ x)
   continuous_toFun := isClosed_singleton.continuous_piecewise_of_specializes
     continuous_const continuous_const (fun _ ↦ jump x)
-  source' := by simp
-  target' := by simp
+  source' := by simp only [mem_singleton_iff, piecewise_eq_of_mem]
+  target' := by simp only [mem_singleton_iff, one_ne_zero, not_false_eq_true,
+      piecewise_eq_of_notMem]
 
 /-- Reading off a point gives an isomorphic fundamental group at the original point. -/
 def fundamentalEquiv (z : CocountableCopies X) :
@@ -254,7 +261,8 @@ theorem trivial_of_semi (h : LocalHomotopy.SemiSimple (CocountableCopies X)) (x 
     toFun := A.piecewise (centre ∘ p) (side i ∘ p)
     continuous_toFun := ha.continuous_piecewise_of_specializes
       (includeX.continuous.comp p.continuous) (hi'.comp p.continuous) (fun t ↦ jump (side i (p t)))
-    source' := by simp [A, Set.piecewise]
+    source' := by simp only [piecewise, mem_insert_iff, mem_singleton_iff, zero_ne_one, or_false,
+        ↓reduceIte, comp_apply, Path.source, A]
     target' := by simp [A, Set.piecewise] }
   have hq (t : I) : q t ∈ S := by
     change (if t ∈ A then centre (p t) else side i (p t)) ∈ S

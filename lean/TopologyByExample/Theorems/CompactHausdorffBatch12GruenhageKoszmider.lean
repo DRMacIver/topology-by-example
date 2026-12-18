@@ -249,7 +249,7 @@ theorem normal_denseCompactCover_closedDiscrete_le_of_cwh
     _ ≤ Cardinal.sum (fun _ : ι ↦ (ℵ₀ : Cardinal.{u})) :=
         Cardinal.sum_le_sum _ _ fun i ↦
           Cardinal.le_aleph0_iff_set_countable.2 (hHit_fin i).countable
-    _ = #ι * ℵ₀ := by simp
+    _ = #ι * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
     _ ≤ μ * μ := mul_le_mul' (le_max_left _ _) hμinf
     _ = μ := Cardinal.mul_eq_self hμinf
 
@@ -371,7 +371,8 @@ theorem normal_metalindelof_closure_cover_le_of_cwh
     exact hxnot (mem_iUnion₂.2 ⟨i, mem_iUnion₂.2 ⟨⟨x, hxF⟩, hxD, hxi⟩, hxi⟩)
   · let μ : Cardinal.{u} := max #A ℵ₀
     have hμinf : (ℵ₀ : Cardinal.{u}) ≤ μ := le_max_right _ _
-    have hBeq : B = ⋃ d : D, {i : ι | d.val.val ∈ U i} := by ext i; simp [B]
+    have hBeq : B = ⋃ d : D, {i : ι | d.val.val ∈ U i} := by ext i; simp only [iUnion_coe_set,
+        mem_iUnion, mem_ofPred_eq, exists_prop, exists_and_right, B]
     rw [hBeq]
     calc #(⋃ d : D, {i : ι | d.val.val ∈ U i} : Set ι)
         ≤ Cardinal.sum (fun d : D ↦ #({i : ι | d.val.val ∈ U i} : Set ι)) :=
@@ -379,7 +380,7 @@ theorem normal_metalindelof_closure_cover_le_of_cwh
       _ ≤ Cardinal.sum (fun _ : D ↦ (ℵ₀ : Cardinal.{u})) :=
           Cardinal.sum_le_sum _ _ fun d ↦
             Cardinal.le_aleph0_iff_set_countable.2 (hUpc d.val.val)
-      _ = #D * ℵ₀ := by simp
+      _ = #D * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ μ * μ := mul_le_mul' hDle hμinf
       _ = μ := Cardinal.mul_eq_self hμinf
 
@@ -555,7 +556,8 @@ private lemma mk_Iio_ord_lt {κ : Cardinal.{u}} (α : κ.ord.ToType) :
           change Ordinal.ToType.mk _ < α
           rw [← Ordinal.ToType.mk.symm.strictMono.lt_iff_lt, OrderIso.symm_apply_apply]
           exact Subtype.mk_lt_mk.2 (Ordinal.ToType.mk.symm γ).property⟩
-        left_inv := fun ⟨β, _⟩ ↦ by ext; simp
+        left_inv := fun ⟨β, _⟩ ↦ by ext; simp only [OrderIso.symm_apply_apply, Subtype.coe_eta,
+            OrderIso.apply_symm_apply]
         right_inv := fun γ ↦ by ext; simp }
     rw [Cardinal.mk_congr e, Cardinal.mk_toType]
   rw [h1]
@@ -563,7 +565,8 @@ private lemma mk_Iio_ord_lt {κ : Cardinal.{u}} (α : κ.ord.ToType) :
 
 private lemma mk_Iic_ord_lt {κ : Cardinal.{u}} (hκinf : ℵ₀ ≤ κ) (α : κ.ord.ToType) :
     #(Iic α : Set κ.ord.ToType) < κ := by
-  have hEq : (Iic α : Set κ.ord.ToType) = insert α (Iio α) := by ext β; simp [le_iff_eq_or_lt]
+  have hEq : (Iic α : Set κ.ord.ToType) = insert α (Iio α) := by ext β; simp only [mem_Iic,
+      le_iff_eq_or_lt, insert_Iio]
   rw [hEq]
   calc #(insert α (Iio α) : Set κ.ord.ToType)
       ≤ #(Iio α : Set κ.ord.ToType) + 1 := Cardinal.mk_insert_le
@@ -652,7 +655,7 @@ private lemma regular_filtration_exists
     else ⋃ β : Iio α, f β.val β.property
   let A : I → Set ι := wellFounded_lt.fix recStep
   have hA_eq (α : I) : A α = recStep α (fun β _ ↦ A β) := wellFounded_lt.fix_eq recStep α
-  have hA_bot : A ⊥ = ∅ := by rw [hA_eq ⊥]; simp [recStep]
+  have hA_bot : A ⊥ = ∅ := by rw [hA_eq ⊥]; simp only [iUnion_coe_set, mem_Iio, ↓reduceIte, recStep]
   have hA_succ (β : I) : A (Order.succ β) = A β ∪ clCov (A β) ∪ (e ⁻¹' {β}) := by
     have h0 : Order.succ β ≠ ⊥ := ne_of_gt (lt_of_le_of_lt bot_le (Order.lt_succ β))
     have hsucc : ∃ γ : I, Order.succ β = Order.succ γ := ⟨β, rfl⟩
@@ -959,7 +962,7 @@ private lemma regular_nonstationary_boundary
       _ ≤ Cardinal.sum (fun _ : A β₀ ↦ (ℵ₀ : Cardinal.{u})) :=
           Cardinal.sum_le_sum _ _ fun i ↦ Cardinal.le_aleph0_iff_set_countable.2
             (locallyFinite_finite_inter_compact_b12 hGlf (hUcomp i.val)).countable
-      _ = #(A β₀) * ℵ₀ := by simp
+      _ = #(A β₀) * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
       _ < κ := Cardinal.mul_lt_of_lt hκinf.le (hA_card β₀) hκinf
   have hS''sub : (fun l : S'' ↦ (⟨x l.val, ⟨l.val, l.property.1, rfl⟩⟩ : D)) '' Set.univ ⊆
       {d : D | (V β₀ ∩ G d).Nonempty} := by
@@ -1249,13 +1252,14 @@ private lemma singular_nextStage_card
   have h1 : #(cur ξ) ≤ μ ξ := hcur ξ
   have h2 : #(clCov (cur ξ)) ≤ μ ξ := (hclCov_card (cur ξ)).trans (max_le h1 hμinf')
   have h3 : #(⋃ η ∈ Iio ξ, cur η : Set ι) ≤ μ ξ := by
-    have hEq : (⋃ η ∈ Iio ξ, cur η) = ⋃ η : Iio ξ, cur η.val := by ext i; simp
+    have hEq : (⋃ η ∈ Iio ξ, cur η) = ⋃ η : Iio ξ, cur η.val := by ext i; simp only [mem_Iio,
+        mem_iUnion, exists_prop, iUnion_coe_set]
     rw [hEq]
     calc #(⋃ η : Iio ξ, cur η.val : Set ι)
         ≤ Cardinal.sum (fun η : Iio ξ ↦ #(cur η.val)) := Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : Iio ξ ↦ μ ξ) :=
           Cardinal.sum_le_sum _ _ fun η ↦ (hcur η.val).trans (hμ_mono η.property.le)
-      _ = #(Iio ξ : Set J) * μ ξ := by simp
+      _ = #(Iio ξ : Set J) * μ ξ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ μ ξ * μ ξ := mul_le_mul' ((mk_Iio_ord_lt ξ).le.trans (hμ_ge_lam ξ)) le_rfl
       _ = μ ξ := Cardinal.mul_eq_self hμinf'
   let Hit (m : Fin (n + 1)) (ζ : J) : Set (Set X) :=
@@ -1287,7 +1291,7 @@ private lemma singular_nextStage_card
       _ ≤ Cardinal.sum (fun _ : clCov (cur ξ) ↦ (ℵ₀ : Cardinal.{u})) :=
           Cardinal.sum_le_sum _ _ fun i ↦ Cardinal.le_aleph0_iff_set_countable.2
             (locallyFinite_finite_inter_compact_b12 hPlf (hUcomp i.val)).countable
-      _ = #(clCov (cur ξ)) * ℵ₀ := by simp
+      _ = #(clCov (cur ξ)) * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ μ ξ * μ ξ := mul_le_mul' h2 hμinf'
       _ = μ ξ := Cardinal.mul_eq_self hμinf'
   have hpiece : ∀ (m : Fin (n + 1)) (ζ : J),
@@ -1299,7 +1303,7 @@ private lemma singular_nextStage_card
       _ ≤ Cardinal.sum (fun _ : Hit m ζ ↦ (ℵ₀ : Cardinal.{u})) :=
           Cardinal.sum_le_sum _ _ fun P ↦
             Cardinal.le_aleph0_iff_set_countable.2 (hcovOf_cnt m ζ P.val)
-      _ = #(Hit m ζ) * ℵ₀ := by simp
+      _ = #(Hit m ζ) * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ μ ξ * μ ξ := mul_le_mul' (hHit_le m ζ) hμinf'
       _ = μ ξ := Cardinal.mul_eq_self hμinf'
   have hpair : #(ULift.{u} (Fin (n + 1)) × J) ≤ μ ξ := by
@@ -1314,7 +1318,7 @@ private lemma singular_nextStage_card
   have h4 : #(⋃ (m : Fin (n + 1)) (ζ : J), ⋃ P ∈ Hit m ζ, covOf m ζ P : Set ι) ≤ μ ξ := by
     have hEqAll : (⋃ (m : Fin (n + 1)) (ζ : J), ⋃ P ∈ Hit m ζ, covOf m ζ P) =
         ⋃ p : ULift.{u} (Fin (n + 1)) × J, ⋃ P ∈ Hit p.1.down p.2, covOf p.1.down p.2 P := by
-      ext i; simp
+      ext i; simp only [mem_iUnion, exists_prop, Prod.exists, ULift.exists]
     rw [hEqAll]
     calc #(⋃ p : ULift.{u} (Fin (n + 1)) × J,
             ⋃ P ∈ Hit p.1.down p.2, covOf p.1.down p.2 P : Set ι)
@@ -1323,7 +1327,8 @@ private lemma singular_nextStage_card
           Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : ULift.{u} (Fin (n + 1)) × J ↦ μ ξ) :=
           Cardinal.sum_le_sum _ _ fun p ↦ hpiece p.1.down p.2
-      _ = #(ULift.{u} (Fin (n + 1)) × J) * μ ξ := by simp
+      _ = #(ULift.{u} (Fin (n + 1)) × J) * μ ξ := by simp only [sum_const, lift_eq_id, mk_prod,
+          mk_fintype, Fintype.card_ulift, Fintype.card_fin, Nat.cast_add, Nat.cast_one, id_eq]
       _ ≤ μ ξ * μ ξ := mul_le_mul' hpair le_rfl
       _ = μ ξ := Cardinal.mul_eq_self hμinf'
   calc #(cur ξ ∪ clCov (cur ξ) ∪ (⋃ η ∈ Iio ξ, cur η) ∪
@@ -1335,7 +1340,7 @@ private lemma singular_nextStage_card
         add_le_add ((Cardinal.mk_union_le _ _).trans
           (add_le_add (Cardinal.mk_union_le _ _) le_rfl)) h4
     _ ≤ ((μ ξ + μ ξ) + μ ξ) + μ ξ := add_le_add (add_le_add (add_le_add h1 h2) h3) le_rfl
-    _ = μ ξ := by simp [Cardinal.add_eq_self hμinf']
+    _ = μ ξ := by simp only [Cardinal.add_eq_self hμinf']
 
 /-- **Shelah-style singular compactness for paracompactness (ZFC)**: for any singular cardinal `κ`,
 if a normal, `T₂`, collectionwise Hausdorff space `X` admits a point-countable open cover
@@ -1439,13 +1444,14 @@ private theorem normal_metalindelof_singular_step_of_cwh
   -- Define `Aall ξ := ⋃ n, (st n).val ξ` and `H ξ := ⋃ i ∈ Aall ξ, U i`.
   let Aall (ξ : J) : Set ι := ⋃ n : ℕ, (st n).val ξ
   have hAall_card (ξ : J) : #(Aall ξ) < κ := by
-    have hEq : Aall ξ = ⋃ n : ULift.{u} ℕ, (st n.down).val ξ := by ext i; simp [Aall]
+    have hEq : Aall ξ = ⋃ n : ULift.{u} ℕ, (st n.down).val ξ := by ext i; simp only [mem_iUnion,
+        ULift.exists, Aall]
     rw [hEq]
     calc #(⋃ n : ULift.{u} ℕ, (st n.down).val ξ : Set ι)
         ≤ Cardinal.sum (fun n : ULift.{u} ℕ ↦ #((st n.down).val ξ)) := Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : ULift.{u} ℕ ↦ μ ξ) :=
           Cardinal.sum_le_sum _ _ fun n ↦ (st n.down).property ξ
-      _ = #(ULift.{u} ℕ) * μ ξ := by simp
+      _ = #(ULift.{u} ℕ) * μ ξ := by simp only [sum_const, lift_eq_id, mk_eq_aleph0, id_eq]
       _ = ℵ₀ * μ ξ := by rw [Cardinal.mk_uLift, Cardinal.mk_nat, Cardinal.lift_aleph0]
       _ ≤ μ ξ * μ ξ := mul_le_mul' (hμ_inf ξ) le_rfl
       _ = μ ξ := Cardinal.mul_eq_self (hμ_inf ξ)
@@ -1485,7 +1491,8 @@ private theorem normal_metalindelof_singular_step_of_cwh
     ⟨hH_union_closed S, isOpen_biUnion fun ξ _ ↦ hHo ξ⟩
   let Q (ξ : J) : Set X := H ξ \ ⋃ η ∈ Iio ξ, H η
   have hQclopen (ξ : J) : IsClopen (Q ξ) := by
-    have hEq : H ξ = ⋃ η ∈ ({ξ} : Set J), H η := by simp
+    have hEq : H ξ = ⋃ η ∈ ({ξ} : Set J), H η := by simp only [mem_singleton_iff,
+        iUnion_iUnion_eq_left]
     exact (hEq ▸ hH_clopen {ξ}).diff (hH_clopen (Iio ξ))
   have hQdisj : Pairwise fun ξ₁ ξ₂ : J ↦ Disjoint (Q ξ₁) (Q ξ₂) := by
     intro ξ₁ ξ₂ hne
@@ -1762,8 +1769,8 @@ private lemma sigmaCompact_closure_step {X : Type u} [TopologicalSpace X]
       | Sum.inr (x, m) => Lof x.val m.down
     refine ⟨fun k ↦ Kidx (e k), fun k ↦ ?_, ?_⟩
     · rcases h : e k with n | ⟨x, m⟩
-      · simpa [Kidx, h] using hKc n.down
-      · simpa [Kidx, h] using hLofc x.val m.down
+      · simpa only [h] using hKc n.down
+      · simpa only [h] using hLofc x.val m.down
     · ext y
       simp only [S', mem_iUnion, mem_union]
       constructor
@@ -1845,7 +1852,7 @@ theorem locallyCompact_t2_normal_countablyTight_metalindelof_clopen_paracompact_
   have hVg_eq (α : IΩ) : Vg α = recV α (fun β _ ↦ Vg β) := wellFounded_lt.fix_eq recV α
   have hV_bot : V ⊥ = S₀ := by
     change (Vg ⊥).val = S₀
-    rw [hVg_eq ⊥]; simp [recV]
+    rw [hVg_eq ⊥]; simp only [↓reduceIte, recV]
   have hV_succ (β : IΩ) : Vg (Order.succ β) = nextGood (Vg β) := by
     have h0 : Order.succ β ≠ ⊥ := ne_of_gt (lt_of_le_of_lt bot_le (Order.lt_succ β))
     have hsucc : ∃ γ : IΩ, Order.succ β = Order.succ γ := ⟨β, rfl⟩
@@ -1911,7 +1918,8 @@ theorem locallyCompact_t2_normal_countablyTight_metalindelof_clopen_paracompact_
     hVcl α β hlt ((image_closure_subset_closure_image continuous_subtypeVal ⟨⟨x, hxC⟩, hx, rfl⟩) |>
       closure_mono (image_preimage_subset _ _))
   have hVClim (l : IΩ) (hl : IsSuccLimit l) : VC l = ⋃ α : Iio l, VC α.val := by
-    ext ⟨x, _⟩; simp [VC, hV_lim l hl]
+    ext ⟨x, _⟩; simp only [hV_lim l hl, iUnion_coe_set, mem_Iio, preimage_iUnion, mem_iUnion,
+        mem_preimage, exists_prop, VC]
   have hVCcov : (⋃ α : IΩ, VC α) = Set.univ := by
     ext ⟨x, hxC⟩
     simp only [VC, mem_iUnion, mem_preimage, mem_univ, iff_true]
@@ -2078,7 +2086,8 @@ theorem corsonCompact_weightLeAlephOne_completelyNormal_hereditarilyParacompact_
     have hμinf : (ℵ₀ : Cardinal.{u}) ≤ μ := by
       simpa only [Cardinal.lift_aleph0] using Cardinal.lift_le.2 Cardinal.aleph0_lt_aleph_one.le
     have hprod : #(Γ × ℚ × ℚ) ≤ μ := by
-      have h1 : #(Γ × ℚ × ℚ) = #Γ * (ℵ₀ * ℵ₀) := by simp [Cardinal.mk_prod]
+      have h1 : #(Γ × ℚ × ℚ) = #Γ * (ℵ₀ * ℵ₀) := by simp only [mk_prod, Cardinal.lift_uzero,
+          mk_eq_aleph0, lift_aleph0, Std.le_refl, mul_aleph0_eq]
       rw [h1, Cardinal.mul_aleph0_eq le_rfl]
       calc #Γ * ℵ₀ ≤ μ * μ := mul_le_mul' hΓ hμinf
         _ = μ := Cardinal.mul_eq_self hμinf
@@ -2140,7 +2149,8 @@ private lemma corson_retract_exists {X : Type u} [TopologicalSpace X] [CompactSp
     have hμinf : ℵ₀ ≤ μ := le_max_right _ _
     have hlist : #(List (B × ℚ × ℚ)) ≤ μ := by
       have hprod : #(B × ℚ × ℚ) ≤ μ := by
-        have h1 : #(B × ℚ × ℚ) = #B * (ℵ₀ * ℵ₀) := by simp [Cardinal.mk_prod]
+        have h1 : #(B × ℚ × ℚ) = #B * (ℵ₀ * ℵ₀) := by simp only [mk_prod, Cardinal.lift_uzero,
+            mk_eq_aleph0, lift_aleph0, Std.le_refl, mul_aleph0_eq]
         rw [h1, Cardinal.mul_aleph0_eq le_rfl]
         exact (mul_le_mul' (le_max_left _ _) hμinf).trans_eq (Cardinal.mul_eq_self hμinf)
       exact (Cardinal.mk_list_le_max _).trans (max_le hμinf hprod)
@@ -2150,7 +2160,7 @@ private lemma corson_retract_exists {X : Type u} [TopologicalSpace X] [CompactSp
             Cardinal.mk_iUnion_le_sum_mk
         _ ≤ Cardinal.sum (fun _ : List (B × ℚ × ℚ) ↦ (ℵ₀ : Cardinal.{u})) :=
             Cardinal.sum_le_sum _ _ fun L ↦ Cardinal.le_aleph0_iff_set_countable.2 (hwit_cnt _)
-        _ = #(List (B × ℚ × ℚ)) * ℵ₀ := by simp
+        _ = #(List (B × ℚ × ℚ)) * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
         _ ≤ μ * μ := mul_le_mul' hlist hμinf
         _ = μ := Cardinal.mul_eq_self hμinf
     exact (Cardinal.mk_union_le _ _).trans
@@ -2168,13 +2178,14 @@ private lemma corson_retract_exists {X : Type u} [TopologicalSpace X] [CompactSp
   let A : Set Γ := ⋃ n : ℕ, An n
   have hB₀A : B₀ ⊆ A := subset_iUnion An 0
   have hAcard : #A ≤ max #B₀ ℵ₀ := by
-    have hEq : A = ⋃ n : ULift.{u} ℕ, An n.down := by ext γ; simp [A]
+    have hEq : A = ⋃ n : ULift.{u} ℕ, An n.down := by ext γ; simp only [mem_iUnion, ULift.exists, A]
     rw [hEq]
     calc #(⋃ n : ULift.{u} ℕ, An n.down : Set Γ)
         ≤ Cardinal.sum (fun n : ULift.{u} ℕ ↦ #(An n.down)) := Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : ULift.{u} ℕ ↦ max #B₀ ℵ₀) :=
           Cardinal.sum_le_sum _ _ fun n ↦ hAn_card n.down
-      _ = ℵ₀ * max #B₀ ℵ₀ := by simp
+      _ = ℵ₀ * max #B₀ ℵ₀ := by simp only [sum_const, lift_eq_id, mk_eq_aleph0, id_eq,
+          le_sup_right, aleph0_mul_eq]
       _ ≤ max #B₀ ℵ₀ * max #B₀ ℵ₀ := mul_le_mul' (le_max_right _ _) le_rfl
       _ = max #B₀ ℵ₀ := Cardinal.mul_eq_self (le_max_right _ _)
   have hAclosed : ∀ L : List (Γ × ℚ × ℚ), (∀ t ∈ L, t.1 ∈ A) → wit L ⊆ A := by
@@ -2193,7 +2204,7 @@ private lemma corson_retract_exists {X : Type u} [TopologicalSpace X] [CompactSp
     let L' : List (An N × ℚ × ℚ) := L.attach.map fun p ↦ (⟨p.val.1, hN p.val p.property⟩, p.val.2)
     have hmap : L'.map (fun t ↦ (t.1.val, t.2)) = L := by
       refine List.ext_getElem (by simp [L']) fun i hi₁ hi₂ ↦ ?_
-      simp [L']
+      simp only [List.map_map, List.getElem_map, List.getElem_attach, comp_apply, Prod.mk.eta, L']
     intro γ hγ
     refine mem_iUnion.2 ⟨N + 1, ?_⟩
     rw [show An (N + 1) = step (An N) from Function.iterate_succ_apply' step N B₀]
@@ -2240,7 +2251,7 @@ private lemma corson_retract_exists {X : Type u} [TopologicalSpace X] [CompactSp
         ⟨γ, Finset.mem_toList.2 ((hFfin.inter_of_left A).mem_toFinset.2 ⟨hγF, hγA⟩), rfl⟩
       exact habO γ (hyL (γ, ab γ) hmemL)
     · have hy0 : y γ = 0 := by by_contra hne0; exact hγA (hysupp hne0)
-      have hr0 : rx γ = 0 := by simp [rx, hγA]
+      have hr0 : rx γ = 0 := by simp only [hγA, ↓reduceIte, rx]
       rw [hy0, ← hr0]
       exact mem_of_mem_nhds (hO γ)
   choose r hr using hret_mem
@@ -2289,7 +2300,7 @@ theorem corsonCompact_open_alephOneCWH_of_weightLeAlephOne
           Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : D ↦ (ℵ₀ : Cardinal.{u})) :=
           Cardinal.sum_le_sum _ _ fun d ↦ Cardinal.le_aleph0_iff_set_countable.2 (hsupp d.val.val)
-      _ = #D * ℵ₀ := by simp
+      _ = #D * ℵ₀ := by simp only [sum_const, lift_eq_id, id_eq]
       _ ≤ μ * μ := mul_le_mul' hDcard hμinf
       _ = μ := Cardinal.mul_eq_self hμinf
   obtain ⟨A, r, hB₀A, hAcard, hrcont, hr_in, hr_out⟩ := corson_retract_exists hemb hsupp B₀

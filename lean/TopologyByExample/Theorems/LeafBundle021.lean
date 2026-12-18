@@ -177,7 +177,7 @@ private theorem step_free (x : Q) : step x ≠ x := by
   have he : (x.val + 1) / (x.val + 2) = x.val := congrArg Subtype.val h
   have he' := (div_eq_iff (by positivity : x.val + 2 ≠ 0)).mp he
   have hi : Irrational (Real.sqrt 5) := by
-    simpa using (show Nat.Prime 5 by decide).irrational_sqrt
+    simpa only [Nat.cast_ofNat] using (show Nat.Prime 5 by decide).irrational_sqrt
   apply hi
   refine ⟨2 * x.val + 1, ?_⟩
   have hh : ((2 * x.val + 1 : ℚ) : ℝ) ^ 2 = 5 := by exact_mod_cast (by nlinarith :
@@ -692,7 +692,8 @@ theorem not_basic_of_isolated {X : Type*} [TopologicalSpace X] [T1Space X]
       refine ⟨({f n} : Set X).indicator (fun _ ↦ 1), hc.continuous_indicator continuous_const, ?_⟩
       ext y
       by_cases hy : y = f n <;> simp [hy]
-    have he : A = ⋃₀ range (fun n ↦ ({f (2*n)} : Set X)) := by ext; simp [A]
+    have he : A = ⋃₀ range (fun n ↦ ({f (2*n)} : Set X)) := by ext; simp only [mem_range,
+        sUnion_range, iUnion_singleton_eq_range, A]
     rw [he]
     exact isCozero_sUnion (countable_range _) (by rintro _ ⟨n,rfl⟩; exact hh _)
   have ht' : Tendsto (fun n : ℕ ↦ 2*n) atTop atTop :=
@@ -885,14 +886,14 @@ private theorem clamp [PathConnectedSpace X] [LinearOrder X] [OrderTopology X]
   · intro x hx
     have hlo : m ≤ x := hm (mem_insert_of_mem _ hx)
     have hhi : x ≤ M := hM (mem_insert_of_mem _ hx)
-    dsimp
+    dsimp only [ContinuousMap.coe_mk]
     rw [p.source, q.source, min_eq_left (hhi.trans (le_max_left _ _)),
       max_eq_right ((min_le_left _ _).trans hlo)]
   · intro x
-    dsimp
+    dsimp only [ContinuousMap.coe_mk]
     rw [p.target, q.target, max_self, min_self, max_eq_left (min_le_right _ _)]
   intro A ho hc t x hx
-  dsimp
+  dsimp only [ContinuousMap.coe_mk]
   rcases le_total x c with h | h
   · rw [min_eq_left (h.trans (le_max_right _ _))]
     exact ho.out hx hc ⟨le_max_right _ _, max_le (min_le_right _ _) h⟩
@@ -921,13 +922,14 @@ private theorem push [CompactSpace Z] [T2Space Z] [T1Space X] [TrivialFirstHomol
   have τ₀ {z} (h : z ∉ interior K) : τ z = 0 := Subtype.ext (hr h)
   have τ₁ {z} (h : z ∈ S) : τ z = 1 := Subtype.ext (hr' h)
   let q : Z → V := fun z ↦ if h : f z ∈ V then ⟨f z, h⟩ else v
-  have hq {z} (h : z ∈ K) : (q z).val = f z := by simp [q, show f z ∈ V from hk₁ h]
+  have hq {z} (h : z ∈ K) : (q z).val = f z := by simp only [show f z ∈ V from hk₁ h, ↓reduceDIte,
+      q]
   have hqc : ContinuousOn q K :=
     IsInducing.subtypeVal.continuousOn_iff.mpr (f.continuous.continuousOn.congr fun z hz ↦ hq hz)
   obtain ⟨H, h₀, h₁, hA⟩ := clamp (hk.image_of_continuousOn hqc) v
   let m : I × Z → X := fun w ↦ (H (w.1 * τ w.2, q w.2)).val
   have m₀ (t : I) (z : Z) (hz : z ∈ K) (ht : t * τ z = 0) : m (t, z) = f z := by
-    dsimp [m]
+    dsimp only [m]
     rw [ht, h₀ _ (mem_image_of_mem _ hz), hq hz]
   let k : I × Z → X := fun w ↦ if w.2 ∈ K then m w else f w.2
   have hkcont : Continuous k := by
@@ -963,7 +965,7 @@ private theorem push [CompactSpace Z] [T2Space Z] [T1Space X] [TrivialFirstHomol
     simp only [k, ite_eq_left (interior_subset (hk₀ hz)), m, τ₁ hz, one_mul, h₁]
     exact hx
   intro z
-  dsimp [k]
+  dsimp only [k]
   split
   · exact m₀ _ _ ‹_› (zero_mul _)
   rfl
@@ -1291,7 +1293,8 @@ theorem not_isOpen_singleton (h : SorgenfreyLike e) (z : Y) : ¬IsOpen ({z} : Se
     hsub ⟨by simp; linarith, by simp; linarith⟩
   have : e.symm (e z + ε / 2) = z := hw
   have h2 := congrArg e this
-  simp at h2
+  simp only [Equiv.apply_symm_apply, add_eq_left, div_eq_zero_iff, OfNat.ofNat_ne_zero,
+      or_false] at h2
   linarith
 
 /-- The set of points with a window-sized convex neighbourhood on each side is countable:
@@ -1472,12 +1475,14 @@ open SorgenfreyLine in
 theorem sorgenfreyLike_sorgenfreyLine : SorgenfreyLike (toReal.toEquiv : ℝₗ ≃ ℝ) where
   window_mem y ε hε := by
     have hlt : y < toReal.symm (toReal y + ε) := by
-      rw [← toReal_lt_toReal]; simpa using hε
+      rw [← toReal_lt_toReal]; simpa only [map_add, RingEquiv.symm_apply_apply,
+          RingEquiv.apply_symm_apply, lt_add_iff_pos_right] using hε
     refine Filter.mem_of_superset ((isOpen_Ico y (toReal.symm (toReal y + ε))).mem_nhds
       ⟨le_rfl, hlt⟩) fun z hz => ?_
     refine ⟨toReal_le_toReal.2 hz.1, ?_⟩
     have := toReal_lt_toReal.2 hz.2
-    simpa using this
+    simpa only [RingEquiv.toEquiv_eq_coe, EquivLike.coe_coe, gt_iff_lt, map_add,
+        RingEquiv.symm_apply_apply, RingEquiv.apply_symm_apply] using this
   window_sub y U hU := by
     obtain ⟨b, hb, hsub⟩ := (nhds_basis_Ico y).mem_iff.1 hU
     refine ⟨toReal b - toReal y, by have := toReal_lt_toReal.2 hb; linarith,
@@ -1778,7 +1783,8 @@ theorem combine_surjective : Function.Surjective combine := by
     obtain ⟨n, hn⟩ := Ordinal.lt_omega0.mp hd
     cases n with
     | zero =>
-      have hzero : (x : Ordinal) = ω := by simpa [hn] using he.symm
+      have hzero : (x : Ordinal) = ω := by simpa only [hn, CharP.cast_eq_zero,
+          add_zero] using he.symm
       apply (hx ?_).elim
       rw [hzero]
       exact OrdinalSpace.omega0_lt_omega0_add_one
@@ -2039,7 +2045,7 @@ private theorem Basis.refine [T1Space X] (D : Basis X) (n : ℕ) (P : Cell X) :
       (hj (D.mono P.lo (le_max_right _ _) (he.symm ▸ D.self P.hi _)) rfl).elim⟩
   let F := (fun x ↦ D.B x k) '' P.region
   let idx (x) : F := if h : x ∈ P.region then ⟨_, x, h, rfl⟩ else ⟨_, P.lo, P.left, rfl⟩
-  have idx_eq (x) (hx : x ∈ P.region) : (idx x).val = D.B x k := by simp [idx, hx]
+  have idx_eq (x) (hx : x ∈ P.region) : (idx x).val = D.B x k := by simp only [hx, ↓reduceDIte, idx]
   let S (i : F) := P.region ∩ i.val
   have he (i : F) (x) : x ∈ S i ↔ x ∈ P.region ∧ idx x = i := by
     constructor
@@ -2107,7 +2113,7 @@ private def cell {D : Basis X} (T : BallTree D) : ℕ → X → Cell X
 
 private theorem mem {D : Basis X} (T : BallTree D) (n : ℕ) (x : X) : x ∈ (cell T n x).region := by
   induction n with
-  | zero => simp [cell, T.full]
+  | zero => simp only [cell, T.full, mem_univ]
   | succ n ih => exact ((T.step _ _).inside _ _).mpr ⟨ih, rfl⟩
 
 private theorem nesting {D : Basis X} (T : BallTree D) (x : X) :
@@ -2219,7 +2225,7 @@ private theorem bounds {D : Basis X} (T : BallTree D) [LinearOrder X]
 private theorem cell_open {D : Basis X} (T : BallTree D) (n : ℕ) (x : X) :
     IsOpen (cell T n x).region := by
   induction n with
-  | zero => simp [cell, T.full]
+  | zero => simp only [cell, T.full, isOpen_univ]
   | succ n ih => exact T.op _ _ ih _
 
 private theorem rays {D : Basis X} (T : BallTree D) [LinearOrder X]

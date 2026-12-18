@@ -162,7 +162,7 @@ instance : TopologicalSpace (StarFan Y) where
   isOpen_sUnion S hS := by
     refine ⟨fun n ↦ ?_, fun hmem ↦ ?_⟩
     · have heq : {y : Y | ofPair (n, y) ∈ ⋃₀ S} = ⋃ U ∈ S, {y : Y | ofPair (n, y) ∈ U} := by
-        ext y; simp
+        ext y; simp only [mem_sUnion, mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [heq]
       exact isOpen_biUnion fun U hUS ↦ (hS U hUS).1 n
     · rcases mem_sUnion.mp hmem with ⟨U, hUS, hUapex⟩
@@ -317,7 +317,7 @@ theorem dense_range_ofPair [Infinite Y] : Dense (range (ofPair (Y := Y))) := by
   rcases x with ⟨_ | ⟨n, y⟩⟩
   · obtain ⟨N, hN⟩ := (isOpen_iff.mp hU).2 hxU
     obtain ⟨y, _, hy⟩ := (Set.infinite_univ.sdiff (hN N le_rfl)).nonempty
-    have hyU : ofPair (N, y) ∈ U := by simpa using hy
+    have hyU : ofPair (N, y) ∈ U := by simpa only [mem_ofPred_eq, not_not] using hy
     exact ⟨ofPair (N, y), hyU, ⟨(N, y), rfl⟩⟩
   · exact ⟨ofPair (n, y), hxU, ⟨(n, y), rfl⟩⟩
 
@@ -343,7 +343,7 @@ theorem density_eq [Infinite Y] [T1Space Y] : density (StarFan Y) = density Y :=
       rcases x with ⟨_ | ⟨n, y⟩⟩
       · obtain ⟨N, hN⟩ := (isOpen_iff.mp hU).2 hxU
         obtain ⟨d, hdD, hdnot⟩ := (hDinf.sdiff (hN N le_rfl)).nonempty
-        have hdU : ofPair (N, d) ∈ U := by simpa using hdnot
+        have hdU : ofPair (N, d) ∈ U := by simpa only [mem_ofPred_eq, not_not] using hdnot
         exact ⟨ofPair (N, d), hdU, ⟨(N, d), ⟨trivial, hdD⟩, rfl⟩⟩
       · have hopenY : IsOpen {z : Y | ofPair (n, z) ∈ U} := (isOpen_iff.mp hU).1 n
         obtain ⟨d, hdU, hdD⟩ := dense_iff_inter_open.mp hDdense _ hopenY ⟨y, hxU⟩
@@ -407,7 +407,7 @@ theorem lindelofDegree_eq_aleph0 (hL : lindelofDegree Y = (ℵ₀ : Cardinal.{0}
     have hsub : M ⊆ ⋃ n : ℕ, (fun y ↦ (n + N, y)) '' {y : Y | ofPair (n + N, y) ∉ u₀} := by
       rintro ⟨n, y⟩ ⟨hn, hnot⟩
       refine mem_iUnion.mpr ⟨n - N, y, ?_, by simp [Nat.sub_add_cancel hn]⟩
-      simpa [Nat.sub_add_cancel hn] using hnot
+      simpa only [Nat.sub_add_cancel hn, mem_ofPred_eq] using hnot
     calc
       #M ≤ #(⋃ n : ℕ, (fun y ↦ (n + N, y)) '' {y : Y | ofPair (n + N, y) ∉ u₀}) :=
         Cardinal.mk_le_mk_of_subset hsub
@@ -520,7 +520,8 @@ theorem character_eq [Infinite Y] [T1Space Y]
         calc
           #ℬ ≤ #(ℕ × (ℕ → Finset Y)) := Cardinal.mk_range_le
           _ = #ℕ * (#(Finset Y)) ^ #ℕ := by
-            simp [Cardinal.mk_prod, Cardinal.mk_pi, Cardinal.prod_const]
+            simp only [mk_prod, lift_eq_id, mk_eq_aleph0, id_eq, mk_pi, mk_finset_of_infinite,
+                prod_const]
           _ = (ℵ₀ : Cardinal.{0}) * (card Y) ^ (ℵ₀ : Cardinal.{0}) := by
             rw [Cardinal.mk_nat, hfin, hcardY]
           _ = (ℵ₀ : Cardinal.{0}) * card Y := by rw [hpow]
@@ -569,7 +570,7 @@ theorem character_eq [Infinite Y] [T1Space Y]
               split_ifs with h
               · have : Finite {y : Y | ofPair (n, y) ∉ b.val} := (hN b n h).to_subtype
                 exact (Cardinal.lt_aleph0_of_finite _).le
-              · simp
+              · simp only [mk_eq_zero, zero_le]
             _ = #ℬ * (ℵ₀ : Cardinal.{0}) := by
               rw [Cardinal.sum_const, Cardinal.lift_id, Cardinal.lift_id]
         by_cases hBinf : (ℵ₀ : Cardinal.{0}) ≤ #ℬ
@@ -720,7 +721,7 @@ instance (κ : Cardinal.{0}) : TopologicalSpace (KatetovDenseSig κ) where
     refine ⟨?_, fun y hy hyD ↦ ?_⟩
     · have heq : (Subtype.val : sigCantDenseSet κ → Base κ) ⁻¹' (KatetovDenseSig.mk ⁻¹' ⋃₀ S) =
           ⋃ U ∈ S, (Subtype.val : sigCantDenseSet κ → Base κ) ⁻¹' (KatetovDenseSig.mk ⁻¹' U) := by
-        ext x; simp
+        ext x; simp only [preimage_sUnion, preimage_iUnion, mem_iUnion, mem_preimage, exists_prop]
       rw [heq]
       exact isOpen_biUnion fun U hUS ↦ (hS U hUS).1
     · rcases mem_sUnion.mp hy with ⟨U, hUS, hyU⟩
@@ -832,7 +833,8 @@ theorem lindelofDegree_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤
     · rw [isOpen_iff]
       refine ⟨by
         have heq : (Subtype.val : sigCantDenseSet κ → Base κ) ⁻¹'
-            (KatetovDenseSig.mk ⁻¹' U none) = Set.univ := by ext ⟨z, hz⟩; simp [U, hz]
+            (KatetovDenseSig.mk ⁻¹' U none) = Set.univ := by ext ⟨z, hz⟩; simp only [mem_preimage,
+                mem_image, mk.injEq, exists_eq_right, hz, mem_univ, U]
         rw [heq]; exact isOpen_univ, fun z hz hzD ↦ ?_⟩
       rcases hz with ⟨w, hwD, hEq⟩
       have hwz : w = z := congrArg toProd hEq
@@ -840,7 +842,9 @@ theorem lindelofDegree_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤
     · rw [isOpen_iff]
       refine ⟨by
         have heq : (Subtype.val : sigCantDenseSet κ → Base κ) ⁻¹'
-            (KatetovDenseSig.mk ⁻¹' U (some ⟨y, hyD⟩)) = Set.univ := by ext ⟨z, hz⟩; simp [U, hz]
+            (KatetovDenseSig.mk ⁻¹' U (some ⟨y, hyD⟩)) = Set.univ := by ext ⟨z, hz⟩; simp only [
+                mem_preimage, mem_insert_iff, mk.injEq, mem_image, exists_eq_right, hz, or_true,
+                mem_univ, U]
         rw [heq]; exact isOpen_univ, fun z hz hzD ↦ ?_⟩
       exact ⟨Set.univ, isOpen_univ, trivial, fun w hw ↦ Or.inr ⟨w, hw.2, rfl⟩⟩
   have hUcov : (⋃ i, U i) = Set.univ := by
@@ -992,7 +996,7 @@ theorem character_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) 
       refine ⟨by
         have heq : (Subtype.val : sigCantDenseSet κ → Base κ) ⁻¹'
             (KatetovDenseSig.mk ⁻¹' (KatetovDenseSig.mk '' sigCantDenseSet κ)) = Set.univ := by
-          ext ⟨z, hz⟩; simp [hz]
+          ext ⟨z, hz⟩; simp only [mem_preimage, mem_image, mk.injEq, exists_eq_right, hz, mem_univ]
         rw [heq]; exact isOpen_univ, fun z hz hzD ↦ ?_⟩
       rcases hz with ⟨w, hwD, hEq⟩
       have hwz : w = z := congrArg toProd hEq
@@ -1136,7 +1140,8 @@ noncomputable def coordOf (κ : Cardinal.{0}) :
   else fun _ ↦ Classical.choice (by
     have hpos : (0 : Cardinal.{0}) < (2 : Cardinal.{0}) ^ κ := by
       have : (1 : Cardinal.{0}) ≤ (2 : Cardinal.{0}) ^ κ := by
-        calc (1 : Cardinal.{0}) = (2 : Cardinal.{0}) ^ (0 : Cardinal.{0}) := by simp
+        calc (1 : Cardinal.{0}) = (2 : Cardinal.{0}) ^ (0 : Cardinal.{0}) := by simp only [
+            power_zero]
           _ ≤ (2 : Cardinal.{0}) ^ κ := Cardinal.power_le_power_left (by norm_num) bot_le
       exact lt_of_lt_of_le zero_lt_one this
     exact Cardinal.mk_ne_zero_iff.mp (by rw [Cardinal.mk_out]; exact hpos.ne'))
@@ -1182,7 +1187,8 @@ instance (κ : Cardinal.{0}) : TopologicalSpace (SepFilterSig κ) where
   isOpen_sUnion S hS := by
     refine ⟨fun n ↦ ?_, fun i hi ↦ ?_, fun hpt ↦ ?_⟩
     · have heq : {d : sigCantDenseSet κ | ofD (d, n) ∈ ⋃₀ S} =
-          ⋃ U ∈ S, {d : sigCantDenseSet κ | ofD (d, n) ∈ U} := by ext d; simp
+          ⋃ U ∈ S, {d : sigCantDenseSet κ | ofD (d, n) ∈ U} := by ext d; simp only [mem_sUnion,
+              mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [heq]; exact isOpen_biUnion fun U hUS ↦ (hS U hUS).1 n
     · rcases mem_sUnion.mp hi with ⟨U, hUS, hiU⟩
       obtain ⟨V, hV, hiV, N, hN⟩ := (hS U hUS).2.1 i hiU
@@ -1234,7 +1240,8 @@ theorem isOpen_coordCyl_compl (κ : Cardinal.{0}) (i : IndepCarrier ((2 : Cardin
     IsOpen (coordCyl κ i)ᶜ := by
   have heq : (coordCyl κ i)ᶜ = (fun f : CantorCube ((2 : Cardinal.{0}) ^ κ) ↦ f (coordOf κ i)) ⁻¹'
       ({false} : Set Bool) := by
-    ext f; simp [coordCyl]
+    ext f; simp only [coordCyl, mem_compl_iff, mem_ofPred_eq, Bool.not_eq_true, mem_preimage,
+        mem_singleton_iff]
   rw [heq]
   exact (isOpen_discrete ({false} : Set Bool)).preimage
     (show Continuous (fun f : CantorCube ((2 : Cardinal.{0}) ^ κ) ↦ f (coordOf κ i)) from
@@ -1347,7 +1354,7 @@ private theorem isOpen_ptComplCyl {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.
         fun d n _ hd ↦ Or.inr (Or.inr ⟨d, n, hd, rfl⟩)⟩
     · exact absurd h.symm (ofD_ne_ofE _ _)
   · refine ⟨∅, {i}, fun j hj ↦ ?_⟩
-    have hjne : j ≠ i := by simpa using hj.2
+    have hjne : j ≠ i := by simpa only [ne_eq, Finset.coe_singleton, mem_singleton_iff] using hj.2
     exact Or.inr (Or.inl ⟨j, hjne, rfl⟩)
 
 theorem t2Space {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) : T2Space (SepFilterSig κ) := by
@@ -1520,7 +1527,7 @@ noncomputable def rangeOfDHomeomorph (κ : Cardinal.{0}) :
   toFun p := ⟨ofD (p.2, p.1), ⟨(p.2, p.1), rfl⟩⟩
   invFun q := ((Classical.choose q.property).2, (Classical.choose q.property).1)
   left_inv p := by
-    dsimp
+    dsimp only
     have hp := ofD_injective
       (Classical.choose_spec (⟨(p.2, p.1), rfl⟩ : ofD (p.2, p.1) ∈ range ofD))
     exact Prod.ext (congrArg Prod.snd hp) (congrArg Prod.fst hp)
@@ -1565,7 +1572,7 @@ noncomputable def rangeOfDHomeomorph (κ : Cardinal.{0}) :
         have hpair := ofD_injective (hspec.trans hEq.symm)
         have h1 : (Classical.choose hx).1 = e := congrArg Prod.fst hpair
         have h2 : (Classical.choose hx).2 = m := congrArg Prod.snd hpair
-        simpa [h1, h2] using hWme
+        simpa only [h2, h1] using hWme
       · intro hW0
         exact ⟨Classical.choose hx,
           ⟨((Classical.choose hx).2, (Classical.choose hx).1), hW0, rfl⟩, hspec⟩
@@ -1986,7 +1993,7 @@ theorem lindelofDegree_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤
   calc
     κ = #κ.out := (Cardinal.mk_out κ).symm
     _ = #J := by rw [hJuniv, Cardinal.mk_univ]
-    _ ≤ lindelofDegree (BaireSpace κ) := by simpa using hJmk
+    _ ≤ lindelofDegree (BaireSpace κ) := by simpa only [lift_eq_id, id_eq] using hJmk
 
 end BaireSpace
 
@@ -2274,7 +2281,7 @@ theorem lindelofDegree_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤
         Cardinal.mk_out, Cardinal.mk_nat]
     _ ≤ #J := Cardinal.mk_le_of_injective (f := fun f ↦ (⟨some f, hmust f⟩ : J)) fun _ _ h ↦
       Option.some_injective _ (congrArg Subtype.val h)
-    _ ≤ lindelofDegree (TreeSpace κ) := by simpa using hJmk
+    _ ≤ lindelofDegree (TreeSpace κ) := by simpa only [lift_eq_id, id_eq] using hJmk
 
 theorem weight_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
     weight (TreeSpace κ) = κ ^ (ℵ₀ : Cardinal.{0}) := by
@@ -2545,10 +2552,10 @@ theorem density_le {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
     have hg : g ∈ rcyl f n := by
       refine ⟨fun i hi ↦ ?_, Or.inr ⟨n, fun i hi ↦ ?_, ?_⟩⟩
       · have h1 : i < n + 1 := Nat.lt_succ_of_lt hi
-        simp [g, p, h1, hi]
+        simp only [h1, ↓reduceDIte, hi, g, p]
       · have h1 : i < n + 1 := Nat.lt_succ_of_lt hi
-        simp [g, p, h1, hi]
-      · simp [g, p, Nat.lt_succ_self n, hb]
+        simp only [h1, ↓reduceDIte, hi, g, p]
+      · simp only [Nat.lt_succ_self n, ↓reduceDIte, lt_self_iff_false, hb, g, p]
     exact ⟨g, hn hg, ⟨p, rfl⟩⟩
   have hDmk : #D ≤ κ := by
     calc
@@ -2636,7 +2643,8 @@ theorem exists_countable_coinitial {α : Type} [LinearOrder α] [WellFoundedLT �
     | succ n ih => exact fun f hf ↦ ih hf.1
   have hbuild_mem : ∀ n f, f ∈ (coinitialChain A hA n).val ↔ f ∈ A ∧ ∀ i < n, f i = a i := by
     intro n; induction n with
-    | zero => intro f; simp [coinitialChain]
+    | zero => intro f; simp only [coinitialChain, not_lt_zero, IsEmpty.forall_iff, implies_true,
+        and_true]
     | succ n ih =>
       intro f
       have hdef : f ∈ (coinitialChain A hA (n + 1)).val ↔
@@ -2768,7 +2776,7 @@ theorem lindelofDegree_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤
     calc
       κ = #(SorgCoord κ) := (SorgCoord.mk_eq hκ).symm
       _ = #J := by rw [hJuniv, Cardinal.mk_univ]
-      _ ≤ lindelofDegree (SorgenfreyBaire κ) := by simpa using hJmk
+      _ ≤ lindelofDegree (SorgenfreyBaire κ) := by simpa only [lift_eq_id, id_eq] using hJmk
 
 theorem weight_eq {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
     weight (SorgenfreyBaire κ) = κ ^ (ℵ₀ : Cardinal.{0}) := by

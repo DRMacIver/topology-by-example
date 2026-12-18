@@ -243,7 +243,7 @@ private theorem injectivelyPathConnected_of_convex {S : Set Space}
 theorem arcConnected : InjectivelyPathConnectedSpace Space := by
   have hconv : Convex ℝ (Subtype.val '' (Set.univ : Set Space)) := by
     have heq : Subtype.val '' (Set.univ : Set Space) = K := by
-      ext z; simp [Space]
+      ext z; simp only [Space, image_univ, Subtype.range_coe_subtype, ofPred_mem_eq]
     rw [heq]; exact convex_K
   have : InjectivelyPathConnectedSpace (Set.univ : Set Space) :=
     injectivelyPathConnected_of_convex hconv
@@ -311,7 +311,8 @@ private theorem sum_ratSimplexList_le (l : List (ℕ × ℚ)) (hl : ∀ p ∈ l,
       ∑ p ∈ (l.filter (fun p ↦ p.1 == n)).toFinset, (p.2 : ℝ) ≤
       ((l.map Prod.snd).sum : ℝ) := by
   induction l with
-  | nil => simp
+  | nil => simp only [List.map_nil, List.toFinset_nil, List.filter_nil, Finset.sum_empty,
+      Finset.sum_const_zero, List.sum_nil, Rat.cast_zero, Std.le_refl]
   | cons a t ih =>
     have ha0 : (0 : ℝ) ≤ (a.2 : ℝ) := by exact_mod_cast hl a (List.mem_cons_self ..)
     have ht : ∀ p ∈ t, 0 ≤ p.2 := fun p hp ↦ hl p (List.mem_cons_of_mem _ hp)
@@ -346,7 +347,8 @@ private theorem sum_ratSimplexList_le (l : List (ℕ × ℚ)) (hl : ∀ p ∈ l,
       refine h1.trans ?_
       have hsum_ite : ∑ n ∈ insert a.1 (t.map Prod.fst).toFinset,
           (if a.1 = n then (a.2 : ℝ) else 0) = (a.2 : ℝ) := by
-        rw [Finset.sum_ite_eq]; simp
+        rw [Finset.sum_ite_eq]; simp only [Finset.mem_insert, List.mem_toFinset, List.mem_map,
+            Prod.exists, exists_and_right, exists_eq_right, true_or, ↓reduceIte]
       have hsum_rest : ∑ n ∈ insert a.1 (t.map Prod.fst).toFinset,
           ∑ p ∈ (t.filter (fun p ↦ p.1 == n)).toFinset, (p.2 : ℝ) =
           ∑ n ∈ (t.map Prod.fst).toFinset,
@@ -428,8 +430,10 @@ theorem separable : SeparableSpace Space := by
     exact hr0 n
   have hl_sum : (l.map Prod.snd).sum ≤ 1 := by
     have hcast : ((l.map Prod.snd).sum : ℝ) ≤ 1 := by
-      have heq : (l.map Prod.snd) = f.supp.toList.map r := by simp [l]
-      have hsum_eq : (f.supp.toList.map r).sum = ∑ n ∈ f.supp, r n := by simp
+      have heq : (l.map Prod.snd) = f.supp.toList.map r := by simp only [List.map_map,
+          List.map_inj_left, Finset.mem_toList, Function.comp_apply, implies_true, l]
+      have hsum_eq : (f.supp.toList.map r).sum = ∑ n ∈ f.supp, r n := by simp only [
+          Finset.sum_map_toList]
       rw [heq, hsum_eq]
       push_cast
       exact (Finset.sum_le_sum fun n _ ↦ hrle n).trans f.sum_le
@@ -497,7 +501,8 @@ theorem separable : SeparableSpace Space := by
               have hn' : n ∈ f.supp := (Finset.mem_filter.mp hn).1
               rw [hval_eq n]; simp only [hn', ↓reduceIte, neg_sub]
               exact (hrclose n).le
-          _ = ((f.supp.filter (· ∈ A.val)).card : ℝ) * (δ / N) := by simp
+          _ = ((f.supp.filter (· ∈ A.val)).card : ℝ) * (δ / N) := by simp only [Finset.sum_const,
+              nsmul_eq_mul]
       have hcard_le : ((f.supp.filter (· ∈ A.val)).card : ℝ) < N := by
         have h1 : (f.supp.filter (· ∈ A.val)).card ≤ f.supp.card :=
           Finset.card_le_card (Finset.filter_subset _ _)
@@ -584,7 +589,7 @@ private theorem finite_overlap_of_finset (F : Finset ↥madFamily) :
   have hpair : ∀ p : F × F, Set.Finite {n : ℕ | p.1 ≠ p.2 ∧ n ∈ p.1.val.val ∧ n ∈ p.2.val.val} := by
     rintro ⟨A, B⟩
     by_cases hAB : A = B
-    · simp [hAB]
+    · simp only [hAB, ne_eq, not_true_eq_false, and_self, false_and, ofPred_false, finite_empty]
     · have hne : A.val.val ≠ B.val.val := fun h ↦ hAB (Subtype.ext (Subtype.ext h))
       have hf := isMaximalAlmostDisjoint_madFamily.finite_inter A.val.property B.val.property hne
       exact hf.subset fun n hn ↦ ⟨hn.2.1, hn.2.2⟩
@@ -691,7 +696,8 @@ private theorem countable_excessSupp {x : V} (hx : x ∈ K) : (excessSupp x).Cou
   have h1 : ((k : ℝ) + 2) * ((1 : ℝ) / ((k : ℝ) + 1)) ≤ ∑ A ∈ F, excess x A := by
     calc ((k : ℝ) + 2) * ((1 : ℝ) / ((k : ℝ) + 1))
         = (F.card : ℝ) * ((1 : ℝ) / ((k : ℝ) + 1)) := by rw [hFcard]; push_cast; ring
-      _ = ∑ _A ∈ F, ((1 : ℝ) / ((k : ℝ) + 1)) := by simp
+      _ = ∑ _A ∈ F, ((1 : ℝ) / ((k : ℝ) + 1)) := by simp only [one_div, Finset.sum_const,
+          nsmul_eq_mul]
       _ ≤ ∑ A ∈ F, excess x A := Finset.sum_le_sum fun A hA ↦ hFsub hA
   have h2 : ∑ A ∈ F, excess x A ≤ 1 := by
     have hnat : 0 ≤ ∑' n, x (.inl n) := tsum_nonneg fun n ↦ K_nonneg hx (.inl n)
@@ -752,7 +758,7 @@ theorem card : #Space = 𝔠 := by
           rw [hpair k] at h1
           dsimp only [Φ] at h1
           cases hyk : enc y k with
-          | none => simp [hyk] at h1
+          | none => simp only [hyk, reduceCtorEq] at h1
           | some p =>
             simp only [hyk] at h1
             split_ifs at h1 with hp
@@ -767,7 +773,7 @@ theorem card : #Space = 𝔠 := by
             rw [← hpair k] at h1
             dsimp only [Φ] at h1
             cases hxk : enc x k with
-            | none => simp [hxk] at h1
+            | none => simp only [hxk, reduceCtorEq] at h1
             | some p =>
               simp only [hxk] at h1
               split_ifs at h1 with hp
@@ -793,7 +799,7 @@ theorem card : #Space = 𝔠 := by
       ⟨eval { supp := {0}
               val := fun n ↦ if n = 0 then (t : ℝ) else 0
               nonneg := fun n ↦ by split_ifs <;> [exact t.property.1; exact le_rfl]
-              zero_outside := fun n hn ↦ by simp [Finset.mem_singleton.not.mp hn]
+              zero_outside := fun n hn ↦ by simp only [Finset.mem_singleton.not.mp hn, ↓reduceIte]
               sum_le := by simp [t.property.2] },
         subset_closure (mem_range_self _)⟩
     have hinj : Function.Injective emb := fun t₁ t₂ h ↦ Subtype.ext (by
@@ -946,7 +952,7 @@ private theorem sumR_finset_le_one {r : ℕ → ℕ → ℝ} (hr0 : ∀ k n, 0 �
     have hE0 : Tendsto (fun k ↦ ∑ n ∈ E.filter (· ∈ A.val), r (d k) n) atTop (𝓝 0) := by
       simpa using tendsto_sum_finset (E.filter (· ∈ A.val)) _ _ fun n _ ↦
         (hr_zero n).comp hd.tendsto_atTop
-    simpa using (htend A hAF).sub hE0
+    simpa only [sub_zero] using (htend A hAF).sub hE0
   refine le_of_tendsto hsum_tend (Eventually.of_forall fun k ↦ ?_)
   have hterm : ∀ A ∈ F,
       (∑' n, if n ∈ A.val then r (d k) n else 0) - ∑ n ∈ E.filter (· ∈ A.val), r (d k) n =
@@ -967,12 +973,12 @@ private theorem sumR_finset_le_one {r : ℕ → ℕ → ℝ} (hr0 : ∀ k n, 0 �
       rw [tsum_eq_sum (s := E.filter (· ∈ A.val))]
       · refine Finset.sum_congr rfl fun n hn ↦ ?_
         have ⟨h1, h2⟩ := Finset.mem_filter.mp hn
-        simp [h1, h2]
+        simp only [h2, h1, and_self, ↓reduceIte]
       · intro n hn
         simp only [Finset.mem_filter, not_and] at hn
         by_cases h1 : n ∈ E
-        · simp [h1, hn h1]
-        · simp [h1]
+        · simp only [hn h1, h1, and_true, ↓reduceIte]
+        · simp only [h1, and_false, ↓reduceIte]
     have heq : (∑' n, if n ∈ A.val then r (d k) n else 0) =
         (∑' n, if n ∈ A.val ∧ n ∈ E then r (d k) n else 0) +
           (∑' n, if n ∈ A.val ∧ n ∉ E then r (d k) n else 0) := by
@@ -990,15 +996,15 @@ private theorem sumR_finset_le_one {r : ℕ → ℕ → ℝ} (hr0 : ∀ k n, 0 �
       have huniq : ∀ A ∈ F, A ≠ A₀ → (if n ∈ A.val ∧ n ∉ E then r (d k) n else 0) = 0 := by
         intro A hAF hne
         have hnA : n ∉ A.val := fun h ↦ hnE (hE A hAF A₀ hA₀F hne n h hnA₀)
-        simp [hnA]
+        simp only [hnA, false_and, ↓reduceIte]
       rw [Finset.sum_eq_single A₀ huniq (fun h ↦ (h hA₀F).elim)]
-      simp [hnA₀, hnE]
+      simp only [hnA₀, hnE, not_false_eq_true, and_self, ↓reduceIte, Std.le_refl]
     · push Not at hex
       have h0 : ∑ A ∈ F, (if n ∈ A.val ∧ n ∉ E then r (d k) n else 0) = 0 := by
         apply Finset.sum_eq_zero; intro A hAF
         by_cases h1 : n ∈ A.val
-        · simp [h1, hex A hAF h1]
-        · simp [h1]
+        · simp only [h1, hex A hAF h1, not_true_eq_false, and_false, ↓reduceIte]
+        · simp only [h1, false_and, ↓reduceIte]
       rw [h0]; exact hr0 (d k) n
   exact ((summable_sum hsA).tsum_le_tsum hle_pt (hr_sum (d k))).trans (hr_le1 (d k))
 
@@ -1135,7 +1141,7 @@ private theorem exists_diag_convergent_sumR (S₀ : Set ↥madFamily) {r : ℕ �
     have hcF_eq : cF (getA j) = (tower j).c := by simp only [cF, hex, ↓reduceDIte, heqi]
     rw [hcF_eq]
     obtain ⟨B, hB⟩ := Option.isSome_iff_exists.mp (Finset.mem_filter.mp hjP).2
-    have hget : getA j = B := by simp [getA, hB]
+    have hget : getA j = B := by simp only [hB, getA]
     rw [hget]
     have hs := (tower j).spec; rw [hB] at hs
     obtain ⟨τ, hτmono, hτeq⟩ := hdiag_tail j
@@ -1239,8 +1245,8 @@ private theorem seqCompact_aux (u : ℕ → Space) :
   have hdneg_tendsto : Tendsto (fun k ↦ ∑' n, dneg k n) atTop (𝓝 0) := by
     have hpt : ∀ n, Tendsto (fun k ↦ dneg k n) atTop (𝓝 0) := fun n ↦ by
       have hsub : Tendsto (fun k ↦ zNat n - (v k).val (.inl n)) atTop (𝓝 0) := by
-        simpa [sub_self] using (tendsto_const_nhds (x := zNat n)).sub (hzNat_tendsto n)
-      simpa [max_self] using hsub.max (tendsto_const_nhds (x := (0 : ℝ)))
+        simpa only [sub_self] using (tendsto_const_nhds (x := zNat n)).sub (hzNat_tendsto n)
+      simpa only [max_self] using hsub.max (tendsto_const_nhds (x := (0 : ℝ)))
     have hbound : ∀ k n, ‖dneg k n‖ ≤ zNat n := fun k n ↦ by
       rw [Real.norm_of_nonneg (le_max_right _ _)]
       exact max_le (by linarith [K_nonneg (v k).property (.inl n)]) (hzNat_nonneg n)
@@ -1256,8 +1262,8 @@ private theorem seqCompact_aux (u : ℕ → Space) :
       (tsum_nat_le_one (v k).property)
   have hr_tendsto_zero : ∀ n, Tendsto (fun k ↦ r k n) atTop (𝓝 0) := fun n ↦ by
     have hsub : Tendsto (fun k ↦ (v k).val (.inl n) - zNat n) atTop (𝓝 0) := by
-      simpa [sub_self] using (hzNat_tendsto n).sub (tendsto_const_nhds (x := zNat n))
-    simpa [max_self] using hsub.max (tendsto_const_nhds (x := (0 : ℝ)))
+      simpa only [sub_self] using (hzNat_tendsto n).sub (tendsto_const_nhds (x := zNat n))
+    simpa only [max_self] using hsub.max (tendsto_const_nhds (x := (0 : ℝ)))
   let zNatA (A : ↥madFamily) : ℝ := ∑' n, if n ∈ A.val then zNat n else 0
   have hdiff_eq : ∀ k (A : ↥madFamily), A ∉ S₀ →
       |(v k).val (.inr A) - zNatA A - (∑' n, if n ∈ A.val then r k n else 0)| ≤
@@ -1291,7 +1297,7 @@ private theorem seqCompact_aux (u : ℕ → Space) :
         rcases le_total ((v k).val (.inl n)) (zNat n) with hle | hle
         · rw [max_eq_right (sub_nonpos.mpr hle), max_eq_left (sub_nonneg.mpr hle)]; ring
         · rw [max_eq_left (sub_nonneg.mpr hle), max_eq_right (sub_nonpos.mpr hle)]; ring
-      · simp [hn]
+      · simp only [hn, ↓reduceIte, sub_self, neg_zero]
     have htsum_eq : (v k).val (.inr A) - zNatA A - (∑' n, if n ∈ A.val then r k n else 0) =
         -(∑' n, if n ∈ A.val then dneg k n else 0) := by
       rw [hinr]
@@ -1332,7 +1338,7 @@ private theorem seqCompact_aux (u : ℕ → Space) :
               (zNatA A + (∑' n, if n ∈ A.val then r (diag k) n else 0)) := funext fun k ↦ by ring
         rw [hre]
         have hsum := hlim_diff.add ((tendsto_const_nhds (x := zNatA A)).add hlR)
-        simpa [zero_add] using hsum
+        simpa only [sub_add_add_cancel, sub_add_cancel, zero_add] using hsum
   choose zV hzV using hcoord
   have htendV : Tendsto (fun k ↦ (u (φ₀ (diag k))).val) atTop (𝓝 zV) :=
     tendsto_pi_nhds.mpr hzV
@@ -1370,7 +1376,7 @@ theorem sequentialSpace : SequentialSpace Space := by
     let B : Set Space := {z : Space | ∀ j : Fidx, dist (z.val j.val) (y.val j.val) ≤ ε j}
     have hBcl : IsClosed B := by
       have heq : B = ⋂ j : Fidx, {z : Space | dist (z.val j.val) (y.val j.val) ≤ ε j} := by
-        ext z; simp [B]
+        ext z; simp only [Subtype.forall, Sum.forall, mem_ofPred_eq, mem_iInter, B]
       rw [heq]
       refine isClosed_iInter fun j ↦ isClosed_le ?_ continuous_const
       exact ((continuous_apply j.val).comp continuous_subtypeVal).dist continuous_const
@@ -1547,7 +1553,7 @@ private theorem franklinMap_mem_K (x : FranklinCompact.Space) : franklinMap x �
     have h0 : franklinMap OnePoint.infty = eval zeroSimplex := by
       funext j
       cases j with
-      | inl n => simp [franklinMap, eval, zeroSimplex]
+      | inl n => simp only [franklinMap, OnePoint.infty_ne_coe, ↓reduceIte, eval, zeroSimplex]
       | inr A =>
         simp only [franklinMap, eval, zeroSimplex, Finset.filter_empty, Finset.sum_empty]
         rw [ite_eq_right]
@@ -1562,7 +1568,7 @@ private theorem franklinMap_mem_K (x : FranklinCompact.Space) : franklinMap x �
         { supp := {n}
           val := fun m ↦ if m = n then 1 else 0
           nonneg := fun m ↦ by split_ifs <;> norm_num
-          zero_outside := fun m hm ↦ by simp [Finset.mem_singleton.not.mp hm]
+          zero_outside := fun m hm ↦ by simp only [Finset.mem_singleton.not.mp hm, ↓reduceIte]
           sum_le := by simp }
       have hf : franklinMap (OnePoint.some (.nat n)) = eval f := by
         funext j
@@ -1570,16 +1576,20 @@ private theorem franklinMap_mem_K (x : FranklinCompact.Space) : franklinMap x �
         | inl m =>
           simp only [franklinMap, eval, f]
           by_cases hmn : m = n
-          · subst hmn; simp
+          · subst hmn; simp only [↓reduceIte]
           · have hne : (OnePoint.some (Psi.nat n) : FranklinCompact.Space) ≠
                 OnePoint.some (.nat m) :=
               fun h ↦ hmn (Psi.nat.inj (OnePoint.coe_injective h)).symm
-            simp [hmn, hne]
+            simp only [hne, ↓reduceIte, hmn]
         | inr A =>
           simp only [franklinMap, eval, f, OnePoint.coe_injective.mem_set_image, nhdSet]
           by_cases hnA : n ∈ A.val
-          · simp [hnA]
-          · simp [hnA]
+          · simp only [sdiff_empty, singleton_union, mem_insert_iff, reduceCtorEq, mem_image,
+              Psi.nat.injEq, exists_eq_right, hnA, or_true, ↓reduceIte, Finset.sum_ite_eq',
+              Finset.mem_filter, Finset.mem_singleton, and_self]
+          · simp only [sdiff_empty, singleton_union, mem_insert_iff, reduceCtorEq, mem_image,
+              Psi.nat.injEq, exists_eq_right, hnA, or_self, ↓reduceIte, Finset.sum_ite_eq',
+              Finset.mem_filter, Finset.mem_singleton, and_false]
       rw [hf]
       exact subset_closure (mem_range_self f)
     | mad A =>
@@ -1606,7 +1616,7 @@ private theorem franklinMap_mem_K (x : FranklinCompact.Space) : franklinMap x �
         { supp := {n}
           val := fun m ↦ if m = n then 1 else 0
           nonneg := fun m ↦ by split_ifs <;> norm_num
-          zero_outside := fun m hm ↦ by simp [Finset.mem_singleton.not.mp hm]
+          zero_outside := fun m hm ↦ by simp only [Finset.mem_singleton.not.mp hm, ↓reduceIte]
           sum_le := by simp }
       refine ⟨eval f, hIW fun j hj ↦ ?_, ⟨f, rfl⟩⟩
       have heq : eval f j = franklinMap (OnePoint.some (.mad A)) j := by
@@ -1616,15 +1626,19 @@ private theorem franklinMap_mem_K (x : FranklinCompact.Space) : franklinMap x �
             rintro rfl; exact hnbad (Or.inl hj)
           have hne : (OnePoint.some (Psi.mad A) : FranklinCompact.Space) ≠ OnePoint.some (.nat m) :=
             fun h ↦ by cases OnePoint.coe_injective h
-          simp [franklinMap, eval, f, hmn, hne]
+          simp only [eval, hmn, ↓reduceIte, franklinMap, hne, f]
         | inr B =>
           simp only [franklinMap, eval, f, OnePoint.coe_injective.mem_set_image, nhdSet]
           by_cases hBA : B = A
-          · subst hBA; simp [hnA]
+          · subst hBA; simp only [Finset.sum_ite_eq', Finset.mem_filter, Finset.mem_singleton, hnA,
+              and_self, ↓reduceIte, sdiff_empty, singleton_union, mem_insert_iff, mem_image,
+              reduceCtorEq, and_false, exists_const, or_false]
           · have hnB : n ∉ B.val := fun h ↦
               hnbad (Or.inr (mem_iUnion₂.mpr ⟨B, ⟨hj, hBA⟩, hnA, h⟩))
             have hAB : A ≠ B := Ne.symm hBA
-            simp [hnB, hAB]
+            simp only [Finset.sum_ite_eq', Finset.mem_filter, Finset.mem_singleton, hnB, and_false,
+                ↓reduceIte, sdiff_empty, singleton_union, mem_insert_iff, Psi.mad.injEq, hAB,
+                mem_image, reduceCtorEq, exists_const, or_self]
       rw [heq]
       exact (hTo j hj).2
 

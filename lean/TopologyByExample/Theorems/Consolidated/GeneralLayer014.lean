@@ -83,7 +83,7 @@ private theorem scaled_dist {t : ℝ} (ht : 0 < t) (x y : K)
     1 ≤ ‖rescale ρ t x - rescale ρ t y‖ := by
   rw [rescale, rescale, ← smul_sub, sub_sub_sub_cancel_right, norm_smul,
     Real.norm_eq_abs, abs_of_pos (inv_pos.mpr ht), le_inv_mul_iff₀ ht]
-  simpa [dist_eq_norm] using h
+  simpa only [mul_one, dist_eq_norm] using h
 
 variable [CompactSpace K]
 
@@ -306,7 +306,7 @@ private theorem moved_space (π : H →* (E →L[ℂ] E)) (hu : ∀ a, star (π 
     rw [← ContinuousLinearMap.adjoint_inner_left, ← ContinuousLinearMap.star_eq_adjoint,
       show star T = T from hs, htu, inner_smul_left]
     rcases eq_or_ne c 0 with rfl | h
-    · simp
+    · simp only [map_zero, zero_mul]
     have hinv : π x⁻¹ u = u := by
       calc
         π x⁻¹ u = π x⁻¹ (π x u) := by rw [he c h u hu']
@@ -418,7 +418,7 @@ theorem realcompact_iInter_cozero {X ι : Type*} [TopologicalSpace X] [Realcompa
     · rintro ⟨x, rfl⟩ i
       exact mul_inv_cancel₀ (x.property i)
     · intro hp
-      have hn (i : ι) : f i p.1 ≠ 0 := fun h => by simpa [h] using hp i
+      have hn (i : ι) : f i p.1 ≠ 0 := fun h => by simpa only [h, zero_mul, zero_ne_one] using hp i
       refine ⟨⟨p.1, hn⟩, Prod.ext rfl (funext fun i => ?_)⟩
       exact inv_eq_of_mul_eq_one_right (hp i)
   rw [h]
@@ -449,7 +449,8 @@ private theorem test_continuous (φ : ℝ → OmegaOne) (a : ℝ) : Continuous (
   classical
   apply Continuous.if _ continuous_const (continuous_fst.sub continuous_const)
   have h : IsClopen {p : M | p.2 ∈ below (φ a)} := (below_clopen _).preimage continuous_snd
-  simp [isClopen_iff_frontier_eq_empty.mp h]
+  simp only [isClopen_iff_frontier_eq_empty.mp h, mem_empty_iff_false, Pi.sub_apply,
+      IsEmpty.forall_iff, implies_true]
 
 /-- Sakai's domain is realcompact for any height function. -/
 theorem realcompact (φ : ℝ → OmegaOne) : RealcompactSpace (X φ) := by
@@ -462,7 +463,7 @@ theorem realcompact (φ : ℝ → OmegaOne) : RealcompactSpace (X φ) := by
     · rintro ⟨x, rfl⟩ a
       by_cases ha : x.val.1 = a
       · have hm : (incl x).2 ∈ below (φ a) := ⟨x.val.2, ha ▸ x.property, rfl⟩
-        simp [test, hm]
+        simp only [test, hm, ↓reduceIte, ne_eq, one_ne_zero, not_false_eq_true]
       · rw [test]
         split_ifs
         · exact one_ne_zero
@@ -548,7 +549,7 @@ theorem isPSet_iff {A : Set Z} :
   · intro h
     refine ⟨fun S hS hSA => ?_⟩
     rcases S.eq_empty_or_nonempty with rfl | hne
-    · simp
+    · simp only [sInter_empty, univ_mem]
     obtain ⟨f, rfl⟩ := hS.exists_eq_range hne
     have hO : ∀ n, ∃ O, IsOpen O ∧ A ⊆ O ∧ O ⊆ f n := fun n =>
       mem_nhdsSet_iff_exists.1 (hSA _ (mem_range_self n))
@@ -711,7 +712,7 @@ theorem induced_embed [CompletelyRegularSpace X] (hι : Continuous ι) :
     refine ⟨⟨fun z ↦ (f z : ℝ), continuous_subtypeVal.comp hf⟩, fun z hz ↦ ?_, by simp [hfy]⟩
     by_contra hzs
     have hfz : f z = 1 := hf1 hzs
-    simp [hfz] at hz
+    simp only [ContinuousMap.coe_mk, hfz, Icc.coe_one, lt_self_iff_false] at hz
 
 /-- If `ι` is injective, the image of the embedding is closed. -/
 theorem isClosed_range_embed (hι : Continuous ι) (hinj : Injective ι) :
@@ -746,7 +747,7 @@ theorem isClosed_range_embed (hι : Continuous ι) (hinj : Injective ι) :
         refine (continuousAt_const : ContinuousAt (fun _ : X ↦ (0 : ℝ)) x).congr
           (Filter.eventuallyEq_of_mem (hO.mem_nhds (by simpa using hε)) fun y hy ↦ ?_)
         have hy' : |f y - f x| < ε := hy
-        simp [hn_def, max_eq_left (by linarith : |f y - f x| - ε ≤ 0)]
+        simp only [hn_def, max_eq_left (by linarith : |f y - f x| - ε ≤ 0), zero_div]
       · exact ((continuous_const.max ((f.continuous.sub continuous_const).abs.sub
           continuous_const)).continuousAt).div (hι.dist continuous_const).continuousAt
           (dist_ne_zero.2 (hinj.ne hx))
@@ -758,9 +759,10 @@ theorem isClosed_range_embed (hι : Continuous ι) (hinj : Injective ι) :
       exact lt_of_lt_of_le hx (le_max_right _ _)
     have hδ : Tendsto δ F (𝓝 0) := by
       have := tendsto_iff_dist_tendsto_zero.1 (hx₀ ▸ h1)
-      simpa [hδ_def, UniformSpace.Completion.dist_eq] using this
+      simpa only [hδ_def, UniformSpace.Completion.dist_eq] using this
     have hpos : ∀ᶠ x in F, 0 < δ x := hn.mono fun x hx ↦ dist_pos.2 fun h ↦ by
-      have hx' : n x = 0 := by simp [hn_def, hinj h, hε.le]
+      have hx' : n x = 0 := by simp only [hn_def, hinj h, sub_self, abs_zero, zero_sub,
+          Left.neg_nonpos_iff, hε.le, sup_of_le_left]
       linarith
     exact false_of_tendsto_of_eventually_lt (h2 ⟨_, hk⟩)
       (eventually_lt_div (half_pos hε) hn hδ hpos)
@@ -992,7 +994,7 @@ theorem continuous_apply_of_discrete {Z J ι β : Type*} [TopologicalSpace Z]
     (hg.isOpen_preimage {g z} (isOpen_discrete _)).mem_nhds rfl
   refine ContinuousAt.congr (((continuous_apply (k (g z))).comp hf).continuousAt) ?_
   filter_upwards [hev] with w hw
-  simp [hw]
+  simp only [comp_apply, hw]
 
 /-- The set of codes of automorphisms. -/
 def codeSet : Set ((D → ℕ) × (D → ℕ)) :=
@@ -1007,17 +1009,17 @@ theorem range_code : range code = codeSet := by
   constructor
   · rintro ⟨g, rfl⟩
     refine ⟨fun d ↦ ?_, fun d ↦ ?_, fun d ↦ ?_, fun d ↦ ?_, fun a b hab ↦ ?_, fun a b hab ↦ ?_⟩
-    · simp [code]
-    · simp [code]
-    · simp [code]
-    · simp [code]
-    · simpa [code] using g.monotone hab
-    · simpa [code] using g.symm.monotone hab
+    · simp only [code, comp_apply, dec_enc]
+    · simp only [code, comp_apply, dec_enc]
+    · simp only [code, comp_apply, dec_enc, OrderIso.symm_apply_apply]
+    · simp only [code, comp_apply, dec_enc, OrderIso.apply_symm_apply]
+    · simpa only [code, comp_apply, dec_enc, OrderIsoClass.map_le_map_iff] using g.monotone hab
+    · simpa only [code, comp_apply, dec_enc, OrderIsoClass.map_le_map_iff] using g.symm.monotone hab
   · rintro ⟨h1, h2, h3, h4, h5, h6⟩
     let e : D ≃ D :=
       { toFun := fun d ↦ dec (p.1 d)
         invFun := fun d ↦ dec (p.2 d)
-        left_inv := fun d ↦ by simp [h3]
+        left_inv := fun d ↦ by simp only [h3, dec_enc]
         right_inv := fun d ↦ by simp [h4] }
     refine ⟨e.toOrderIso (fun a b h ↦ h5 a b h) (fun a b h ↦ h6 a b h), ?_⟩
     ext d
@@ -1283,7 +1285,7 @@ def pre (p : List Bool) (m : ℕ) (x : ℕ → Bool) : ℕ → Bool :=
 def row (qs : List (List Bool)) (i : ℕ) : List Bool := qs.getD i []
 
 theorem row_eq_nil {qs : List (List Bool)} {i : ℕ} (h : qs.length ≤ i) : row qs i = [] := by
-  simp [row, List.getD_eq_getElem?_getD, List.getElem?_eq_none h]
+  simp only [row, List.getD_eq_getElem?_getD, List.getElem?_eq_none h, Option.getD_none]
 
 /-- The points whose `i`-th row begins with the `i`-th word of `qs`, for every `i`. -/
 def box (qs : List (List Bool)) : Set Z :=
@@ -1295,14 +1297,14 @@ def move (qs ps : List (List Bool)) (z : Z) : Z :=
 
 theorem move_mem_box (qs ps : List (List Bool)) (z : Z) : move qs ps z ∈ box ps := by
   intro i j h
-  simp [move, pre, h]
+  simp only [move, pre, h, ↓reduceIte, List.getD_eq_getElem?_getD, getElem?_pos, Option.getD_some]
 
 theorem move_move {qs ps : List (List Bool)} {z : Z} (hz : z ∈ box qs) :
     move ps qs (move qs ps z) = z := by
   funext i j
   simp only [move, pre]
   by_cases h : j < (row qs i).length
-  · simp [h, hz i j h]
+  · simp only [h, ↓reduceIte, List.getD_eq_getElem?_getD, getElem?_pos, Option.getD_some, hz i j h]
   · have h' : ¬ j - (row qs i).length + (row ps i).length < (row ps i).length := by omega
     simp only [h, h', ite_false]
     congr 1
@@ -1335,7 +1337,7 @@ theorem isOpen_box (qs : List (List Bool)) : IsOpen (box qs) := by
       by_cases hi : i < qs.length
       · exact h ⟨i, hi⟩ ⟨j, hj⟩
       · rw [row_eq_nil (not_lt.1 hi)] at hj
-        simp at hj
+        simp only [List.length_nil, not_lt_zero] at hj
   rw [this]
   refine isOpen_iInter_of_finite fun i ↦ isOpen_iInter_of_finite fun j ↦ ?_
   change IsOpen ((fun z : Z ↦ z i j) ⁻¹' {(row qs i).getD j false})
@@ -1353,8 +1355,10 @@ theorem row_code (n : ℕ) (x : Z) (i : ℕ) :
     row (code n x) i = if i < n then (List.range n).map (x i) else [] := by
   unfold row code
   by_cases hi : i < n
-  · simp [hi, List.getD_eq_getElem?_getD]
-  · simp [hi, List.getD_eq_getElem?_getD]
+  · simp only [List.getD_eq_getElem?_getD, List.length_map, List.length_range, hi, getElem?_pos,
+      List.getElem_map, List.getElem_range, Option.getD_some, ↓reduceIte]
+  · simp only [List.getD_eq_getElem?_getD, List.length_map, List.length_range, hi,
+      not_false_eq_true, getElem?_neg, Option.getD_none, ↓reduceIte]
 
 theorem box_code (n : ℕ) (x : Z) : box (code n x) = U n x := by
   ext z
@@ -1362,12 +1366,14 @@ theorem box_code (n : ℕ) (x : Z) : box (code n x) = U n x := by
   constructor
   · intro h i hi j hj
     have := h i j (by simp [hi, hj])
-    simpa [hi, List.getD_eq_getElem?_getD, List.getElem?_range hj] using this
+    simpa only [hi, ↓reduceIte, List.getD_eq_getElem?_getD, List.getElem?_map,
+        List.getElem?_range hj, Option.map_some, Option.getD_some] using this
   · intro h i j hj
     by_cases hi : i < n
     · simp only [hi, ite_true, List.length_map, List.length_range] at hj ⊢
-      simpa [List.getD_eq_getElem?_getD, List.getElem?_range hj] using h i hi j hj
-    · simp [hi] at hj
+      simpa only [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hj,
+          Option.map_some, Option.getD_some] using h i hi j hj
+    · simp only [hi, ↓reduceIte, List.length_nil, not_lt_zero] at hj
 
 theorem code_congr {n : ℕ} {x y : Z} (h : y ∈ U n x) : code n y = code n x := by
   refine List.map_congr_left fun i hi ↦ List.map_congr_left fun j hj ↦ ?_
@@ -1384,7 +1390,9 @@ theorem row_ext0_succ (qs : List (List Bool)) (v : List Bool) (i : ℕ) :
 
 theorem mem_box_ext0 {qs : List (List Bool)} {b : Bool} {z : Z} :
     z ∈ box (ext0 qs [b]) ↔ z ∈ box qs ∧ z 0 (row qs 0).length = b := by
-  have h0 : row (ext0 qs [b]) 0 = row qs 0 ++ [b] := by simp [row, ext0]
+  have h0 : row (ext0 qs [b]) 0 = row qs 0 ++ [b] := by simp only [row, ext0,
+      List.getD_eq_getElem?_getD, List.length_cons, List.length_tail, lt_add_iff_pos_left,
+      Order.lt_add_one_iff, zero_le, getElem?_pos, List.getElem_cons_zero, Option.getD_some]
   constructor
   · intro h
     refine ⟨fun i j hj ↦ ?_, ?_⟩
@@ -1397,7 +1405,8 @@ theorem mem_box_ext0 {qs : List (List Bool)} {b : Bool} {z : Z} :
         rwa [row_ext0_succ] at this
     · have := h 0 (row qs 0).length (by rw [h0]; simp)
       rw [this, h0, List.getD_append_right _ _ _ _ le_rfl]
-      simp
+      simp only [tsub_self, List.getD_eq_getElem?_getD, List.length_cons, List.length_nil,
+          zero_add, Order.lt_one_iff, getElem?_pos, List.getElem_cons_zero, Option.getD_some]
   · rintro ⟨h, hb⟩ i j hj
     cases i with
     | zero =>
@@ -1407,7 +1416,8 @@ theorem mem_box_ext0 {qs : List (List Bool)} {b : Bool} {z : Z} :
       · have : j = (row qs 0).length := by simp at hj; omega
         subst this
         rw [List.getD_append_right _ _ _ _ le_rfl]
-        simp [hb]
+        simp only [hb, tsub_self, List.getD_eq_getElem?_getD, List.length_cons, List.length_nil,
+            zero_add, Order.lt_one_iff, getElem?_pos, List.getElem_cons_zero, Option.getD_some]
     | succ i =>
       rw [row_ext0_succ] at hj ⊢
       exact h (i + 1) j hj
@@ -1425,7 +1435,7 @@ theorem disjoint_box_ext0 (qs : List (List Bool)) :
     Disjoint (box (ext0 qs [false])) (box (ext0 qs [true])) := by
   refine disjoint_left.2 fun z h₁ h₂ ↦ ?_
   have := (mem_box_ext0.1 h₁).2.symm.trans (mem_box_ext0.1 h₂).2
-  simp at this
+  simp only [Bool.false_eq_true] at this
 
 /-- Two word lists with disjoint boxes. -/
 def DisjBox (a b : List (List Bool)) : Prop := Disjoint (box a) (box b)
@@ -1477,7 +1487,7 @@ theorem exists_list_of_isClopen {W : Set Z} (hW : IsClopen W) (hne : W.Nonempty)
     have := hN x y hy
     simp only [boolIndicator, hx] at this
     by_contra h
-    simp [h] at this
+    simp only [h, ↓reduceIte, Bool.false_eq_true] at this
   let ext (t : Fin N → Fin N → Bool) : Z := fun i j ↦
     if h : i < N ∧ j < N then t ⟨i, h.1⟩ ⟨j, h.2⟩ else false
   have hS : (Set.range fun t ↦ code N (ext t)).Finite := Set.finite_range _
@@ -1500,7 +1510,7 @@ theorem exists_list_of_isClopen {W : Set Z} (hW : IsClopen W) (hne : W.Nonempty)
   · obtain ⟨x, hx⟩ := hne
     intro h
     have := (hmem (code N x)).2 ⟨x, rfl, x, mem_U_self _ _, hx⟩
-    simp [h] at this
+    simp only [h, List.not_mem_nil] at this
   · refine List.Nodup.pairwise_of_forall_ne (Finset.nodup_toList _) fun a ha b hb hab ↦ ?_
     obtain ⟨x, rfl, -⟩ := (hmem a).1 ha
     obtain ⟨y, rfl, -⟩ := (hmem b).1 hb
@@ -1640,7 +1650,8 @@ theorem isClosed_probability : IsClosed {f : Cube | IsProbability f} := by
         (⋂ A : Clopens VaughanSpace, ⋂ B : Clopens VaughanSpace, ⋂ _ : Disjoint A B,
           {f : Cube | f (A ⊔ B) = f A + f B}) := by
     ext f
-    simp [IsProbability, and_assoc]
+    simp only [IsProbability, mem_Icc, mem_ofPred_eq, mem_inter_iff, mem_iInter, mem_preimage,
+        and_assoc]
   rw [heq]
   exact ((isClosed_iInter fun A ↦ isClosed_Icc.preimage (continuous_apply A)).inter
     (isClosed_eq (continuous_apply ⊤) continuous_const)).inter
@@ -1661,10 +1672,10 @@ theorem convex_face (α : OmegaOne) : Convex ℝ (Face α) := by
   intro f hf g hg a b ha hb hab
   refine ⟨⟨fun A ↦ ?_, ?_, fun A B hd ↦ ?_⟩, ?_⟩
   · exact convex_Icc 0 1 (hf.1.1 A) (hg.1.1 A) ha hb hab
-  · simpa [hf.1.2.1, hg.1.2.1] using hab
+  · simpa only [Pi.add_apply, Pi.smul_apply, hf.1.2.1, smul_eq_mul, mul_one, hg.1.2.1] using hab
   · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hf.1.2.2 hd, hg.1.2.2 hd]
     ring
-  · simpa [hf.2, hg.2] using hab
+  · simpa only [Pi.add_apply, Pi.smul_apply, hf.2, smul_eq_mul, mul_one, hg.2] using hab
 
 /-- The increasing union of the supported faces is convex. -/
 theorem convex_carrier : Convex ℝ carrier := by

@@ -105,8 +105,8 @@ private def slab (n : ℕ) (i : a.cell n) : PartialEquiv (Fin (n + 1) → ℝ) (
     rw [(a.map n i).left_inv h, (interior hv).2.2]
     ext j
     cases j using Fin.cases with
-    | zero => simp
-    | succ j => simp [tail]
+    | zero => simp only [Fin.cons_zero]
+    | succ j => simp only [Fin.cons_succ, tail]
   right_inv' z hz := by
     simp only [Fin.cons_zero, param_val]
     exact Prod.ext ((a.map n i).right_inv hz.1) rfl
@@ -333,7 +333,7 @@ private theorem exchange_cont (e : X ≃ₜ X) (hx : e x = y) (hy : e y = x) :
 
 private theorem exchange_core (e : X ≃ₜ X) (z : X) :
     exchange e (core z : Twins x y) = core (e z) := by
-  simp [exchange, core]
+  simp only [exchange, core, paste_inl]
 
 private theorem exchange_first (e : X ≃ₜ X) (hx : e x = y) (p : OscillatingCylinder) :
     exchange e (first p : Twins x y) = inr p := by
@@ -468,8 +468,10 @@ theorem paired_motion (g : I → X ≃ₜ X) (hg : Continuous (fun z : I × X �
   let E : (X × I) ≃ₜ (X × I) :=
     { toFun := fun z ↦ (g (triangle z.2) z.1, σ z.2)
       invFun := fun z ↦ ((g (triangle (σ z.2))).symm z.1, σ z.2)
-      left_inv := by intro z; simp
-      right_inv := by intro z; simp
+      left_inv := by intro z; simp only [unitInterval.symm_symm, Homeomorph.symm_apply_apply,
+          Prod.mk.eta]
+      right_inv := by intro z; simp only [Homeomorph.apply_symm_apply, unitInterval.symm_symm,
+          Prod.mk.eta]
       continuous_toFun :=
         (hg.comp ((triangle_cont.comp continuous_snd).prodMk continuous_fst)).prodMk
           (unitInterval.continuous_symm.comp continuous_snd)
@@ -479,8 +481,8 @@ theorem paired_motion (g : I → X ≃ₜ X) (hg : Continuous (fun z : I × X �
   have ht₀ : triangle 0 = 0 := by norm_num [triangle, Subtype.ext_iff]
   have ht₁ : triangle 1 = 0 := by norm_num [triangle, Subtype.ext_iff]
   refine twins_noHfpp E ?_ ?_ ?_
-  · simp [E, ht₀, h₀]
-  · simp [E, ht₁, h₀]
+  · simp only [Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, ht₀, h₀, unitInterval.symm_zero, E]
+  · simp only [Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, ht₁, h₀, unitInterval.symm_one, E]
   rintro ⟨p, t⟩ h
   have ht : 1 - t.val = t.val := congrArg (fun z ↦ z.2.val) h
   have hmid : triangle t = 1 := by

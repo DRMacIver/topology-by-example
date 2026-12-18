@@ -548,7 +548,8 @@ theorem isClosed_copy_preimage_apex_image (w : SeqBridgeTree B) (B₀ : Set ℕ)
 theorem isClosed_apex_image (D : Set ℕ) : IsClosed (apex (B := B) '' D) := by
   apply isClosed_iff.mpr
   refine ⟨?_, fun w ↦ isClosed_copy_preimage_apex_image w D⟩
-  have he : base ⁻¹' (apex '' D) = (∅ : Set B) := by ext b; simp
+  have he : base ⁻¹' (apex '' D) = (∅ : Set B) := by ext b; simp only [mem_preimage, mem_image,
+      reduceCtorEq, and_false, exists_const, mem_empty_iff_false]
   rw [he]; exact isClosed_empty
 
 theorem t1Space [T1Space B] : T1Space (SeqBridgeTree B) := by
@@ -557,13 +558,16 @@ theorem t1Space [T1Space B] : T1Space (SeqBridgeTree B) := by
   refine ⟨?_, fun w ↦ isClosed_copy_preimage_singleton w x⟩
   cases x with
   | base b =>
-    have : base ⁻¹' {base b} = {b} := by ext c; simp [base_injective.eq_iff]
+    have : base ⁻¹' {base b} = {b} := by ext c; simp only [mem_preimage, mem_singleton_iff,
+        base_injective.eq_iff]
     rw [this]; exact isClosed_singleton
   | apex n =>
-    have : (base (B := B)) ⁻¹' {apex n} = ∅ := by ext c; simp
+    have : (base (B := B)) ⁻¹' {apex n} = ∅ := by ext c; simp only [mem_preimage,
+        mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
     rw [this]; exact isClosed_empty
   | child w₀ p₀ =>
-    have : (base (B := B)) ⁻¹' {child w₀ p₀} = ∅ := by ext c; simp
+    have : (base (B := B)) ⁻¹' {child w₀ p₀} = ∅ := by ext c; simp only [mem_preimage,
+        mem_singleton_iff, reduceCtorEq, mem_empty_iff_false]
     rw [this]; exact isClosed_empty
 
 omit [TopologicalSpace B] in
@@ -592,8 +596,8 @@ theorem isClosedEmbedding_copy_base [T1Space B] (b : B) : IsClosedEmbedding (cop
       · exact mem_insert _ _
       · exact mem_insert_of_mem _ (mem_range_self n)
       · rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨q, rfl⟩
-        · simp at h
-        · simp at h
+        · simp only [copy_neg, ne_eq, copy_ord, reduceCtorEq] at h
+        · simp only [copy_topPt, ne_eq, copy_ord, reduceCtorEq] at h
         · simp only [copy_ord, child.injEq] at h
           exact (hw h.1.symm).elim
 
@@ -604,11 +608,11 @@ private def endValues (a : ℕ → ℝ) (r : ℝ) (z : SeqBridge.Space) : ℝ :=
   exact if z = neg then r else a (Function.invFun topPt z)
 
 @[simp] private theorem endValues_neg (a : ℕ → ℝ) (r : ℝ) : endValues a r neg = r := by
-  simp [endValues]
+  simp only [endValues, ↓reduceIte]
 
 @[simp] private theorem endValues_topPt (a : ℕ → ℝ) (r : ℝ) (n : ℕ) :
     endValues a r (topPt n) = a n := by
-  simp [endValues, topPt_ne_neg, Function.leftInverse_invFun topPt_injective n]
+  simp only [endValues, topPt_ne_neg, ↓reduceIte, Function.leftInverse_invFun topPt_injective n]
 
 private def Good (F₀ F₁ : Set (SeqBridgeTree B)) (x : SeqBridgeTree B) (v : ℝ) : Prop :=
   (x ∈ F₀ → v = 0) ∧ (x ∈ F₁ → v = 1)
@@ -632,8 +636,8 @@ private theorem extendBridge (F₀ F₁ : Set (SeqBridgeTree B)) (h₀ : IsClose
     (continuousOn_const.congr hb₀).union_of_isClosed (continuousOn_const.congr hb₁) hc₀ hc₁
   have hbound (z : SeqBridge.Space) (hz : z ∈ P) : Good F₀ F₁ (copy w z) (endValues a r z) := by
     rcases hz with rfl | ⟨n, rfl⟩
-    · simpa using hr
-    · simpa using ha n
+    · simpa only [copy_neg, endValues_neg] using hr
+    · simpa only [copy_topPt, endValues_topPt] using ha n
   obtain ⟨v, hvP, hvK⟩ := BiconnectedBridgeTree.exists_extension_on_ports P (K₀ ∪ K₁) hP
     (hc₀.union hc₁) (endValues a r) b hbc (by
       rintro z ⟨hp, hk⟩
@@ -693,7 +697,7 @@ private theorem eq_index_slice (v : SeqBridge.Ord) :
   rcases eq_neg_or_slice v.val with h | ⟨n, z, h⟩
   · exact (v.property.1 h).elim
   · have h2 : v.val.val.2 = .ofNat n := congrArg (fun x : SeqBridge.Space ↦ x.val.2) h
-    have hi : rowIndex v = n := by simp [rowIndex, h2]
+    have hi : rowIndex v = n := by simp only [rowIndex, ne_eq, h2]
     rw [hi]
     have h1 : v.val.val.1 = z := congrArg (fun x : SeqBridge.Space ↦ x.val.1) h
     rw [h1]; exact h
@@ -785,8 +789,9 @@ private theorem child_contradiction {D : Set ℕ} (hD : D ∈ freeU)
     | child w r ih =>
       have hlt : w.depth < w₀.depth := hd'
       have hne' : w ≠ w₀ := fun h ↦ (Nat.lt_irrefl _) (h ▸ hlt)
-      rw [step]; simp [g, hne', ih hlt.le]
-  have hval : f (child w₀ u₀) = u₀.val.val.1 := by simp [f, readNode, D', i, g]
+      rw [step]; simp only [ih hlt.le, ne_eq, hne', false_and, ↓reduceIte, ite_self, g]
+  have hval : f (child w₀ u₀) = u₀.val.val.1 := by simp only [readNode, Set.mem_sdiff,
+      mem_singleton_iff, not_true_eq_false, and_false, ↓reduceIte, and_self, ne_eq, f, D', i, g]
   have hs : C ⊆ (apex '' D')ᶜ := hsub.trans (compl_subset_compl.mpr (image_mono sdiff_subset))
   have he : f v = u₀.val.val.1 :=
     ((hc.image f (hcont.mono hs)).subsingleton (mem_image_of_mem f hv)
@@ -826,9 +831,10 @@ theorem isTotallyDisconnected_compl_apex [TotallyDisconnectedSpace B]
       have he : f (apex m) = f v :=
         (hc.image f (hf.mono hsub)).subsingleton (mem_image_of_mem _ hu) (mem_image_of_mem _ hv)
       cases v with
-      | base _ => simp [f, readNode, a] at he
+      | base _ => simp only [readNode, decide_true, Bool.true_eq_false, f, a] at he
       | apex k => exact hne' (congrArg apex (by simpa [f, readNode, a] using he))
-      | child w r => simp [depth] at hd
+      | child w r => simp only [depth, nonpos_iff_eq_zero, Nat.add_eq_zero_iff, one_ne_zero,
+          and_false] at hd
   have hC_base : C ⊆ range (base (B := B)) := by
     intro z hzC
     by_contra hznot
@@ -839,7 +845,8 @@ theorem isTotallyDisconnected_compl_apex [TotallyDisconnectedSpace B]
       · exact ⟨x, hx, hzx⟩
     by_cases hle : w.depth ≤ z.depth
     · exact nonbase hzC hwC hzw hle hnonb
-    · have hwnonb : ∀ b : B, w ≠ .base b := by rintro b rfl; simp [depth] at hle
+    · have hwnonb : ∀ b : B, w ≠ .base b := by rintro b rfl; simp only [depth, zero_le,
+        not_true_eq_false] at hle
       exact nonbase hwC hzC hzw.symm (Nat.le_of_not_ge hle) hwnonb
   obtain ⟨bx, rfl⟩ := hC_base hx
   obtain ⟨by_, rfl⟩ := hC_base hy
@@ -865,7 +872,7 @@ theorem preconnectedSpace : PreconnectedSpace (SeqBridgeTree B) := by
       (hW.preimage ((continuous_copy w).comp continuous_subtypeVal))
       (by simpa [copy_neg] using hw)
     refine mem_of_superset h fun n ⟨_, hmem⟩ ↦ ?_
-    simpa [copy_topPt] using hmem
+    simpa only [mem_ofPred_eq, mem_preimage, Function.comp_apply, copy_topPt] using hmem
   obtain ⟨x, hx⟩ := hn.1
   obtain ⟨y, hy⟩ := Set.nonempty_compl.mpr hn.2
   obtain ⟨n, h1, h2⟩ := freeU.nonempty_of_mem
@@ -928,7 +935,7 @@ private theorem isClosed_children_compl_open (w₀ : SeqBridgeTree B) {W : Set S
           · rintro ⟨p, hp, _⟩
             rw [copy_neg] at hp
             have hlt := congrArg depth hp
-            simp [depth] at hlt
+            simp only [depth, Nat.left_eq_add, one_ne_zero] at hlt
           · intro h; exact (h hneg).elim
         · constructor
           · rintro ⟨p, hp, _⟩; rw [copy_topPt] at hp; cases hp

@@ -167,7 +167,7 @@ def alephSeqStep (M : Set ZFSet.{u}) [TransitiveModel M] (n r : ZFSet.{u}) : ZFS
   else ∅
 
 private theorem alephSeqStep_zero (r : ZFSet.{u}) : alephSeqStep M ∅ r = ZFSet.omega := by
-  unfold alephSeqStep; simp
+  unfold alephSeqStep; simp only [↓reduceIte]
 
 private theorem alephSeqStep_succ {k r : ZFSet.{u}} :
     alephSeqStep M (insert k k) r = cardSuccIn M (apply r k) := by
@@ -265,7 +265,8 @@ private theorem definable3_alephSeqStep :
   unfold alephSeqStep
   dsimp only
   split_ifs with h0 hex
-  · simp [h0]
+  · simp only [h0, true_and, ne_eq, not_true_eq_false, ZFSet.notMem_empty, ↓existsAndEq, false_and,
+      exists_const, and_self, not_false_eq_true, or_self, or_false]
   · have huniq : ∀ k₁ k₂, k₁ ∈ ρ 0 → ρ 0 = insert k₁ k₁ →
         k₂ ∈ ρ 0 → ρ 0 = insert k₂ k₂ → k₁ = k₂ := by
       intro k₁ k₂ _ heq1 _ heq2
@@ -752,7 +753,7 @@ theorem continuumGeAlephOmegaIn_implies_powerContinuumGeAlephOmegaIn
     TransitiveModel.powersetIn_mem hPowW
   have hSingDef : Definable2 M (fun x y => y = ({x} : ZFSet.{u})) :=
     (Delta0Pred.isUPair hTrans hNe 0 0 1).toDefinable.of_iff fun _ _ => by
-      simp [ZFSet.pair_eq_singleton]
+      simp only [ZFSet.pair_eq_singleton]
   obtain ⟨s, hsM, hsFn, hsdom, hsapp⟩ :=
     mkFuncIn_mem hPowW (fun x hx => TransitiveModel.singleton_mem (hTrans hPowW hx)) hSingDef
   have hsInj : HasInjectionIn M (TransitiveModel.powersetIn M ZFSet.omega)
@@ -1774,7 +1775,7 @@ theorem mem_val {G : Set ZFSet.{u}} {τ x : ZFSet.{u}} :
 
 theorem val_empty (G : Set ZFSet.{u}) : val G ∅ = ∅ := by
   ext x
-  simp [mem_val]
+  simp only [mem_val, ZFSet.notMem_empty, false_and, exists_const]
 
 theorem val_check {G : Set ZFSet.{u}} {one : ZFSet.{u}} (hone : one ∈ G) (x : ZFSet.{u}) :
     val G (check one x) = x := by

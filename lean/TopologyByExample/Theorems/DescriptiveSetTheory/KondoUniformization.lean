@@ -75,13 +75,14 @@ private theorem polishSpace_cantor3_baire : PolishSpace ((Cantor × Cantor × Ca
 /-- Every universal set in a Polish space is analytic. -/
 theorem analyticSet_univ {α : Type*} [TopologicalSpace α] [PolishSpace α] :
     AnalyticSet (Set.univ : Set α) := by
-  simpa using (isClosed_univ : IsClosed (Set.univ : Set α)).analyticSet
+  simpa only using (isClosed_univ : IsClosed (Set.univ : Set α)).analyticSet
 
 /-- Finite union of analytic sets is analytic. -/
 theorem analyticSet_union {α : Type*} [TopologicalSpace α] {s t : Set α}
     (hs : AnalyticSet s) (ht : AnalyticSet t) : AnalyticSet (s ∪ t) := by
   have h : s ∪ t = ⋃ b : Bool, cond b s t := by
-    ext x; simp [Bool.exists_bool, or_comm]
+    ext x; simp only [mem_union, cond_eq_ite, mem_iUnion, Bool.exists_bool, Bool.false_eq_true,
+        ↓reduceIte, or_comm]
   rw [h]
   exact AnalyticSet.iUnion fun b ↦ match b with | false => ht | true => hs
 
@@ -89,7 +90,8 @@ theorem analyticSet_union {α : Type*} [TopologicalSpace α] {s t : Set α}
 theorem analyticSet_inter {α : Type*} [TopologicalSpace α] [T2Space α] {s t : Set α}
     (hs : AnalyticSet s) (ht : AnalyticSet t) : AnalyticSet (s ∩ t) := by
   have h : s ∩ t = ⋂ b : Bool, cond b s t := by
-    ext x; simp [Bool.forall_bool, and_comm]
+    ext x; simp only [mem_inter_iff, cond_eq_ite, mem_iInter, Bool.forall_bool, Bool.false_eq_true,
+        ↓reduceIte, and_comm]
   rw [h]
   exact AnalyticSet.iInter fun b ↦ match b with | false => ht | true => hs
 
@@ -215,9 +217,9 @@ def listDecode : ℕ → List ℕ
 /-- `listDecode` is a left inverse to `listCode`. -/
 theorem listDecode_listCode (l : List ℕ) : listDecode (listCode l) = l := by
   induction l with
-  | nil => simp [listCode, listDecode]
+  | nil => simp only [listCode, listDecode]
   | cons a l ih =>
-    simp [listCode, listDecode, Nat.unpair_pair, ih]
+    simp only [listCode, listDecode, Nat.unpair_pair, ih]
 
 /-- `listCode` is a left inverse to `listDecode`. -/
 theorem listCode_listDecode (n : ℕ) : listCode (listDecode n) = n := by
@@ -240,7 +242,7 @@ def listNatEquiv : List ℕ ≃ ℕ where
 theorem listCode_lt_append_singleton (u : List ℕ) (k : ℕ) :
     listCode u < listCode (u ++ [k]) := by
   induction u with
-  | nil => simp [listCode]
+  | nil => simp only [listCode, List.nil_append, lt_add_iff_pos_left, Order.lt_add_one_iff, zero_le]
   | cons a l ih =>
     simp only [List.cons_append, listCode]
     exact Nat.add_lt_add_right (nat_pair_strictMono_right a ih) 1
@@ -250,7 +252,7 @@ theorem listCode_le_of_prefix {u v : List ℕ} (h : u <+: v) :
     listCode u ≤ listCode v := by
   obtain ⟨t, rfl⟩ := h
   induction t using List.reverseRecOn with
-  | nil => simp
+  | nil => simp only [List.append_nil, Std.le_refl]
   | append_singleton t k ih =>
     rw [← List.append_assoc]
     exact ih.trans (listCode_lt_append_singleton (u ++ t) k).le
@@ -258,7 +260,7 @@ theorem listCode_le_of_prefix {u v : List ℕ} (h : u <+: v) :
 /-- Length of a list is bounded by its code. -/
 theorem length_le_listCode (u : List ℕ) : u.length ≤ listCode u := by
   induction u with
-  | nil => simp [listCode]
+  | nil => simp only [List.length_nil, listCode, Std.le_refl]
   | cons a l ih =>
     simp only [List.length_cons, listCode]
     have hy : listCode l ≤ Nat.pair a (listCode l) := Nat.right_le_pair a (listCode l)
@@ -296,7 +298,7 @@ theorem exists_analyticTree {A : Set (Cantor × Cantor)} (hA : AnalyticSet A) :
       refine ⟨g, fun i ↦ ?_, fun i hi ↦ hg2 i (Nat.lt_of_lt_of_le hi (by simp))⟩
       have hi' : (i : ℕ) < (u ++ t).length := Nat.lt_of_lt_of_le i.isLt (by simp)
       have h1 := hg1 ⟨i, hi'⟩
-      simpa [List.getElem_append_left i.isLt] using h1
+      simpa only [Fin.getElem_fin, List.getElem_append_left i.isLt] using h1
     · intro x x' y y' u hdet
       constructor <;> rintro ⟨g, hg1, hg2⟩ <;> refine ⟨g, hg1, fun i hi ↦ ?_⟩
       · exact ⟨(hg2 i hi).1.trans (hdet i hi).1, (hg2 i hi).2.trans (hdet i hi).2⟩
@@ -316,7 +318,7 @@ theorem exists_analyticTree {A : Set (Cantor × Cantor)} (hA : AnalyticSet A) :
           obtain ⟨gn, h1, h2⟩ := hg n
           refine ⟨gn, fun i hi ↦ ?_, fun i hi ↦ h2 i (by simpa using hi)⟩
           have h1' := h1 ⟨i, by simpa using hi⟩
-          simpa using h1'
+          simpa only [Fin.getElem_fin, List.getElem_ofFn] using h1'
         choose gn hgn1 hgn2 using hstep
         have hlim_g : Tendsto gn atTop (𝓝 g) := by
           rw [tendsto_pi_nhds]
@@ -421,11 +423,11 @@ theorem wellFounded_childRel_iff {P : List ℕ → Prop}
       rw [List.prefix_iff_eq_take]
       refine List.ext_getElem (by simp [hle]) fun i hi1 hi2 ↦ ?_
       simp only [List.getElem_ofFn, List.getElem_take]
-      have hi_lt_n : i < n := by simpa using hi1
+      have hi_lt_n : i < n := by simpa only [List.length_ofFn] using hi1
       have hi_len : i < (seq (i + 1)).val.length := by rw [hseq_len]; omega
       obtain ⟨t, ht⟩ := hseq_prefix (show i + 1 ≤ n + 1 by omega)
       simp only [g, hi_len, dite_true]
-      simp [← ht, List.getElem_append_left hi_len]
+      simp only [← ht, List.getElem_append_left hi_len]
     exact hP hpref (hseq_P n)
 
 /-- Ordinal rank of a node `u` in a well-founded tree `P`: `0` outside `P`, and
@@ -441,14 +443,14 @@ theorem treeRank_eq_zero_of_not_mem {P : List ℕ → Prop} (hWF : WellFounded (
     {u : List ℕ} (hu : ¬ P u) : treeRank P hWF u = 0 := by
   classical
   rw [treeRank, WellFounded.fix_eq]
-  simp [hu]
+  simp only [hu, ↓reduceIte]
 
 theorem treeRank_eq_of_mem {P : List ℕ → Prop} (hWF : WellFounded (ChildRel P))
     {u : List ℕ} (hu : P u) :
     treeRank P hWF u = max 1 (⨆ v : {v // ChildRel P v u}, treeRank P hWF v.val + 1) := by
   classical
   rw [treeRank, WellFounded.fix_eq]
-  simp [hu]
+  simp only [hu, ↓reduceIte]
 
 theorem one_le_treeRank_of_mem {P : List ℕ → Prop} (hWF : WellFounded (ChildRel P))
     {u : List ℕ} (hu : P u) : (1 : Ordinal.{0}) ≤ treeRank P hWF u := by
@@ -488,7 +490,7 @@ theorem treeRank_lt_iff {P₁ P₂ : List ℕ → Prop}
           exact ⟨⟨v ++ [k], hpk, k, rfl⟩, Order.lt_succ_iff.mpr hle⟩
       · have : IsEmpty {w // ChildRel P₂ w v} := not_nonempty_iff.mp hne
         have hsup : (⨆ w : {w // ChildRel P₂ w v}, treeRank P₂ h₂ w.val + 1) = 0 := by
-          simp
+          simp only [iSup_of_empty', csSup_empty, bot_eq_zero']
         rw [hsup]
         constructor
         · intro hlt; exact absurd hlt (not_lt_of_ge bot_le)
@@ -572,7 +574,7 @@ private def buildTreeHomRev {P₁ P₂ : List ℕ → Prop}
       @dite _ (P₁ (u ++ (k :: r).reverse)) (Classical.propDecidable _)
         (fun h ↦
           have hmem : P₁ (u ++ r.reverse ++ [k]) := by
-            simpa [List.reverse_cons, List.append_assoc] using h
+            simpa only [List.append_assoc, List.reverse_cons] using h
           have hprev_mem : P₁ (u ++ r.reverse) := hP₁ (List.prefix_append _ _) hmem
           have hprev := prev.property hprev_mem
           have hlt : treeRank P₁ h₁ (u ++ r.reverse ++ [k]) < treeRank P₂ h₂ prev.val :=
@@ -606,13 +608,13 @@ theorem exists_treeHom_of_treeRank_le {P₁ P₂ : List ℕ → Prop}
     have hsk : u <+: s ++ [k] := hs.trans (List.prefix_append s [k])
     have hdrop : (s ++ [k]).drop u.length = s.drop u.length ++ [k] := by
       obtain ⟨t, rfl⟩ := hs
-      simp [List.append_assoc]
+      simp only [List.append_assoc, List.drop_left']
     have hrev : ((s ++ [k]).drop u.length).reverse = k :: (s.drop u.length).reverse := by
       rw [hdrop, List.reverse_append]
-      simp
+      simp only [List.reverse_cons, List.reverse_nil, List.nil_append, List.cons_append]
     have hu_eq : u ++ (k :: (s.drop u.length).reverse).reverse = s ++ [k] := by
       obtain ⟨t, rfl⟩ := hs
-      simp [List.append_assoc]
+      simp only [List.drop_left', List.reverse_cons, List.reverse_reverse, List.append_assoc]
     have hmem' : P₁ (u ++ (k :: (s.drop u.length).reverse).reverse) := hu_eq.symm ▸ hmem
     have hfs : f s = (buildTreeHomRev hP₁ h₁ h₂ hle (s.drop u.length).reverse).val := by
       dsimp only [f]
@@ -675,7 +677,7 @@ private theorem isOpen_analyticTree_mem {A : Set (Cantor × Cantor)} (AT : Analy
       isOpen_eq_const_discrete (f := fun p : Cantor × Cantor ↦ p.2 i)
         ((continuous_apply (i : ℕ)).comp continuous_snd) (y i)
     exact h1.inter h2
-  · simp [U]
+  · simp only [mem_iInter, mem_ofPred_eq, and_self, implies_true, U]
 
 private theorem measurableSet_analyticTree_mem {A : Set (Cantor × Cantor)} (AT : AnalyticTree A)
     (s : List ℕ) : MeasurableSet {p : Cantor × Cantor | AT.mem p.1 p.2 s} :=
@@ -728,7 +730,7 @@ private theorem analyticSet_exists_treeHom {A : Set (Cantor × Cantor)} (AT : An
         (if swap then AT.mem p.1.1 p.1.2.1 u else AT.mem p.1.1 p.1.2.2 u) →
         (if swap then AT.mem p.1.1 p.1.2.2 v else AT.mem p.1.1 p.1.2.1 v)} =
         (m1 u)ᶜ ∪ m2 v := by
-      ext p; simp [m1, m2, imp_iff_not_or]
+      ext p; simp only [imp_iff_not_or, mem_ofPred_eq, mem_union, mem_compl_iff, m1, m2]
     rw [heq]
     exact (hm1 u).compl.union (hm2 v)
   have h2 : MeasurableSet {p : Ω | decodeListFun p.2 u = v} := hdec_eq u v
@@ -806,7 +808,7 @@ private theorem analyticSet_exists_treeHom {A : Set (Cantor × Cantor)} (AT : An
             (if swap then AT.mem q.1 q.2.2 else AT.mem q.1 q.2.1)
             u v (decodeListFun f)} := by
     ext q
-    simp [Ω]
+    simp only [mem_image, mem_ofPred_eq, Prod.exists, exists_and_right, exists_eq_right, Ω]
   rw [← himg]
   exact htotal.analyticSet.image_of_continuous continuous_fst
 
@@ -847,10 +849,12 @@ private def kondoMinStep {A : Set (Cantor × Cantor)} (AT : AnalyticTree A) (x :
         y i = (prev.val i hi).2) ∧
       treeRank (AT.mem x y) hWF (listDecode m) = αm ∧ y m = bm := by
     by_cases hf : canFalse
-    · have hbm : bm = false := by simp [bm, hf]
+    · have hbm : bm = false := by simp only [Bool.ite_true_right, hf, decide_true, Bool.not_true,
+        Bool.or_self, bm]
       rw [hbm]
       exact hf
-    · have hbm : bm = true := by simp [bm, hf]
+    · have hbm : bm = true := by simp only [Bool.ite_true_right, hf, decide_false, Bool.not_false,
+        Bool.or_false, bm]
       rw [hbm]
       obtain ⟨y, hWF, hy, hrk⟩ := hαm_mem
       have hyt : y m = true := by
@@ -862,7 +866,7 @@ private def kondoMinStep {A : Set (Cantor × Cantor)} (AT : AnalyticTree A) (x :
     obtain ⟨y, hWF, hy, hrk, hbit⟩ := hex
     refine ⟨y, hWF, fun i hi ↦ ?_⟩
     by_cases him : i < m
-    · simpa [him] using hy i him
+    · simpa only [him, ↓reduceDIte] using hy i him
     · have hieq : i = m := by omega
       subst hieq
       simp [hrk, hbit]⟩
@@ -887,7 +891,7 @@ private theorem kondoMinSeq_eq {A : Set (Cantor × Cantor)} (AT : AnalyticTree A
     have hstep :
         (kondoMinSeq AT x y₀ hy₀ (k + 1)).val i (lt_of_lt_of_le him (Nat.le_succ_of_le hmk)) =
         (kondoMinSeq AT x y₀ hy₀ k).val i hik := by
-      simp [kondoMinSeq, kondoMinStep, hik]
+      simp only [kondoMinSeq, kondoMinStep, Bool.ite_true_right, Bool.or_false, hik, ↓reduceDIte]
     exact hstep.trans ih
 
 private theorem kondoMinSeq_min_le {A : Set (Cantor × Cantor)} (AT : AnalyticTree A) (x y₀ : Cantor)
@@ -907,11 +911,12 @@ private theorem kondoMinSeq_min_le {A : Set (Cantor × Cantor)} (AT : AnalyticTr
               ((kondoMinSeq AT x y₀ hy₀ n).val i hi).1 ∧
             y' i = ((kondoMinSeq AT x y₀ hy₀ n).val i hi).2) ∧
           treeRank (AT.mem x y') hWF' (listDecode n) = α} := by
-    simp [kondoMinSeq, kondoMinStep]
+    simp only [kondoMinSeq, kondoMinStep, Bool.ite_true_right, Bool.or_false, lt_self_iff_false,
+        ↓reduceDIte]
   rw [hdef]
   refine csInf_le' ⟨y, hWF, fun i hi ↦ ?_, rfl⟩
   have heq := kondoMinSeq_eq AT x y₀ hy₀ (Nat.succ_le_of_lt hi) i (Nat.lt_succ_self i)
-  simpa [heq] using hy i hi
+  simpa only [heq, Nat.succ_eq_add_one] using hy i hi
 
 private theorem kondoMinSeq_min_bit {A : Set (Cantor × Cantor)} (AT : AnalyticTree A)
     (x y₀ : Cantor) (hy₀ : WellFounded (ChildRel (AT.mem x y₀))) (n : ℕ)
@@ -932,7 +937,8 @@ private theorem kondoMinSeq_min_bit {A : Set (Cantor × Cantor)} (AT : AnalyticT
               ((kondoMinSeq AT x y₀ hy₀ n).val i hi).1 ∧
             y' i = ((kondoMinSeq AT x y₀ hy₀ n).val i hi).2) ∧
           treeRank (AT.mem x y') hWF' (listDecode n) = α} := by
-    simp [kondoMinSeq, kondoMinStep]
+    simp only [kondoMinSeq, kondoMinStep, Bool.ite_true_right, Bool.or_false, lt_self_iff_false,
+        ↓reduceDIte]
   have hcan : ∃ (y' : Cantor) (hWF' : WellFounded (ChildRel (AT.mem x y'))),
       (∀ (i : ℕ) (hi : i < n),
         treeRank (AT.mem x y') hWF' (listDecode i) =
@@ -949,9 +955,9 @@ private theorem kondoMinSeq_min_bit {A : Set (Cantor × Cantor)} (AT : AnalyticT
       y' n = false := by
     refine ⟨y, hWF, fun i hi ↦ ?_, hrk.trans hdef1, hfalse⟩
     have heq := kondoMinSeq_eq AT x y₀ hy₀ (Nat.succ_le_of_lt hi) i (Nat.lt_succ_self i)
-    simpa [heq] using hy i hi
+    simpa only [heq, Nat.succ_eq_add_one] using hy i hi
   simp only [kondoMinSeq, kondoMinStep, Nat.lt_irrefl, dite_false]
-  simp [hcan]
+  simp only [hcan, ↓reduceIte]
 
 /-- Analytic set of triples `(x, y, y')` where `y'` lexicographically dominates `y` in
 tree-rank / bit order for `AT`. -/
@@ -986,9 +992,10 @@ private theorem kondoBetter_analytic {A : Set (Cantor × Cantor)} (AT : Analytic
       ({q | ¬ AT.mem q.1 q.2.2 u} ∪
         ⋃ k : ℕ, ({q | AT.mem q.1 q.2.1 (u ++ [k])} ∩ rkLe_y'_y u (u ++ [k])))
   have hrkLe_y'_y_an : ∀ u v, AnalyticSet (rkLe_y'_y u v) := fun u v ↦ by
-    simpa [rkLe_y'_y] using analyticSet_exists_treeHom AT u v false
+    simpa only [Bool.false_eq_true, ↓reduceIte,
+        rkLe_y'_y] using analyticSet_exists_treeHom AT u v false
   have hrkLe_y_y'_an : ∀ u v, AnalyticSet (rkLe_y_y' u v) := fun u v ↦ by
-    simpa [rkLe_y_y'] using analyticSet_exists_treeHom AT u v true
+    simpa only [↓reduceIte, rkLe_y_y'] using analyticSet_exists_treeHom AT u v true
   have hrkEq_an : ∀ u, AnalyticSet (rkEq u) := fun u ↦
     analyticSet_inter (hrkLe_y'_y_an u u) (hrkLe_y_y'_an u u)
   have hmem_y : ∀ s, MeasurableSet {q : Cantor × Cantor × Cantor | AT.mem q.1 q.2.1 s} := fun s ↦
@@ -1007,7 +1014,7 @@ private theorem kondoBetter_analytic {A : Set (Cantor × Cantor)} (AT : Analytic
     · subst hn
       have h : (⋂ i : Fin 0, rkEq (listDecode i) ∩
           {q : Cantor × Cantor × Cantor | q.2.2 i = q.2.1 i}) = Set.univ := by
-        ext q; simp
+        ext q; simp only [iInter_of_empty, mem_univ]
       rw [h]
       exact analyticSet_univ
     · have : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero hn⟩⟩
@@ -1118,7 +1125,7 @@ theorem exists_coanalytic_uniformization
   obtain ⟨AT⟩ := exists_analyticTree hQ
   have hQ_iff : ∀ x y, (x, y) ∈ Q ↔ WellFounded (ChildRel (AT.mem x y)) := fun x y ↦ by
     rw [wellFounded_childRel_iff (AT.prefix_closed x y)]
-    simpa [Set.mem_compl_iff] using (AT.mem_iff x y).not
+    simpa only [not_exists, not_forall, mem_compl_iff, not_not] using (AT.mem_iff x y).not
   let proj : Cantor × Cantor × Cantor → Cantor × Cantor := fun q ↦ (q.1, q.2.1)
   have hproj_cont : Continuous proj :=
     continuous_fst.prodMk (continuous_fst.comp continuous_snd)
@@ -1141,7 +1148,7 @@ theorem exists_coanalytic_uniformization
       refine ⟨y, hWF, fun i hi ↦ ?_⟩
       have hi' : i < n + 1 := Nat.lt_succ_of_le hi
       have heq := kondoMinSeq_eq AT x y₀ hy₀WF (Nat.succ_le_of_lt hi') i (Nat.lt_succ_self i)
-      simpa [α, yStar, heq] using hy i hi'
+      simpa only [heq, Nat.succ_eq_add_one] using hy i hi'
     have hdec : ∀ {v u : List ℕ}, ChildRel (AT.mem x yStar) v u →
         α (listCode v) < α (listCode u) := by
       rintro v u ⟨hv, k, rfl⟩
@@ -1156,7 +1163,7 @@ theorem exists_coanalytic_uniformization
       have hrk_v : treeRank (AT.mem x ym) hWFm (u ++ [k]) = α m := by
         simpa [m, listDecode_listCode] using (hym m le_rfl).1
       have hrk_u : treeRank (AT.mem x ym) hWFm u = α (listCode u) := by
-        simpa [listDecode_listCode] using (hym (listCode u) hcu_lt.le).1
+        simpa only [listDecode_listCode] using (hym (listCode u) hcu_lt.le).1
       rw [← hrk_v, ← hrk_u]
       exact treeRank_child_lt hWFm hum ⟨hvm, k, rfl⟩
     have hWFStar : WellFounded (ChildRel (AT.mem x yStar)) :=
@@ -1187,7 +1194,7 @@ theorem exists_coanalytic_uniformization
       | ind n ih =>
         refine le_antisymm ?_ (kondoMinSeq_min_le AT x y₀ hy₀WF n yStar hWFStar fun i hi ↦
           ⟨ih i hi, rfl⟩)
-        simpa [listCode_listDecode] using hrk_le_α (listDecode n)
+        simpa only [listCode_listDecode] using hrk_le_α (listDecode n)
     have hyStar_Q' : (x, yStar) ∈ Q' := by
       refine ⟨hyStar_Q, ?_⟩
       rintro ⟨⟨x', y1, y'⟩, hbet, hproj⟩

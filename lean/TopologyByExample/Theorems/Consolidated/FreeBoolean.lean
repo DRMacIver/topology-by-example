@@ -115,14 +115,15 @@ def ι (x : X) : FreeBoolean X := ofFinsupp (Finsupp.single x 1)
 theorem ι_injective : Function.Injective (ι : X → FreeBoolean X) := by
   intro x y h
   have := congrArg toFinsupp h
-  simpa using (Finsupp.single_left_injective (one_ne_zero (α := ZMod 2))) this
+  simpa only using (Finsupp.single_left_injective (one_ne_zero (α := ZMod 2))) this
 
 @[simp] theorem ι_inj {x y : X} : ι x = ι y ↔ x = y := ι_injective.eq_iff
 
 theorem ι_ne_one (x : X) : ι x ≠ 1 := by
   intro h
   have := congrArg (fun g => toFinsupp g x) h
-  simp at this
+  simp only [toFinsupp_ι, Finsupp.single_eq_same, toFinsupp_one, Finsupp.coe_zero, Pi.zero_apply,
+      one_ne_zero] at this
 
 /-! ### Support -/
 
@@ -155,7 +156,7 @@ theorem support_injective : Function.Injective (support : FreeBoolean X → Fins
 
 @[simp] theorem support_ι (x : X) : support (ι x) = {x} := by
   classical
-  simp [support]
+  simp only [support, toFinsupp_ι, ne_eq, one_ne_zero, not_false_eq_true, Finsupp.support_single]
 
 /-- The support of a product is the symmetric difference of the supports. -/
 theorem mem_support_mul {g h : FreeBoolean X} {x : X} :
@@ -177,8 +178,8 @@ theorem support_mul_ι [DecidableEq X] (g : FreeBoolean X) {x : X} (hx : x ∉ s
   ext y
   rw [mem_support_mul, support_ι, Finset.mem_singleton, Finset.mem_insert]
   by_cases hy : y = x
-  · subst hy; simp [hx]
-  · simp [hy]
+  · subst hy; simp only [hx, not_true_eq_false, or_false]
+  · simp only [hy, not_false_eq_true, iff_true, false_or]
 
 /-- The product of the generators of the points of a finite set. -/
 def ofFinset (s : Finset X) : FreeBoolean X := ∏ x ∈ s, ι x
@@ -188,7 +189,7 @@ def ofFinset (s : Finset X) : FreeBoolean X := ∏ x ∈ s, ι x
 @[simp] theorem support_ofFinset (s : Finset X) : support (ofFinset s) = s := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty => simp only [ofFinset_empty, support_one]
   | insert a s ha ih =>
     rw [ofFinset, Finset.prod_insert ha, mul_comm, ← ofFinset, support_mul_ι _ (by rwa [ih]), ih]
 
@@ -208,18 +209,18 @@ theorem pow_val_add {G : Type w} [Monoid G] {y : G} (hy : y * y = 1) (a b : ZMod
     y ^ (a + b).val = y ^ a.val * y ^ b.val := by
   have h : ∀ c : ZMod 2, c = 0 ∨ c = 1 := by decide
   rcases h a with rfl | rfl <;> rcases h b with rfl | rfl
-  · simp
-  · simp
-  · simp
+  · simp only [add_zero, ZMod.val_zero, pow_zero, mul_one]
+  · simp only [zero_add, ZMod.val_zero, pow_zero, one_mul]
+  · simp only [add_zero, ZMod.val_zero, pow_zero, mul_one]
   · rw [show ((1 : ZMod 2) + 1) = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl]
-    simp [hy]
+    simp only [ZMod.val_zero, pow_zero, pow_one, hy]
 
 /-- The homomorphism `FreeBoolean X →* G` extending a map `f : X → G` into a commutative group in
 which every element is its own inverse. -/
 noncomputable def lift {G : Type w} [CommGroup G] (hG : ∀ g : G, g * g = 1) (f : X → G) :
     FreeBoolean X →* G where
   toFun g := (toFinsupp g).prod fun x c => f x ^ c.val
-  map_one' := by simp
+  map_one' := by simp only [toFinsupp_one, Finsupp.prod_zero_index]
   map_mul' g h := by
     rw [toFinsupp_mul]
     exact Finsupp.prod_add_index' (fun _ => by simp) fun x a b => pow_val_add (hG _) a b
@@ -228,7 +229,7 @@ noncomputable def lift {G : Type w} [CommGroup G] (hG : ∀ g : G, g * g = 1) (f
     (x : X) : lift hG f (ι x) = f x := by
   change (toFinsupp (ι x)).prod (fun x (c : ZMod 2) => f x ^ c.val) = f x
   rw [toFinsupp_ι, Finsupp.prod_single_index (by simp)]
-  simp [show (1 : ZMod 2).val = 1 from rfl]
+  simp only [show (1 : ZMod 2).val = 1 from rfl, pow_one]
 
 /-- Induction principle: a property of elements of `FreeBoolean X` that holds for `1` and is
 preserved by multiplication by generators holds everywhere. -/
@@ -238,7 +239,7 @@ theorem induction_on {motive : FreeBoolean X → Prop} (g : FreeBoolean X) (one 
   rw [← ofFinset_support g]
   classical
   induction support g using Finset.induction_on with
-  | empty => simpa using one
+  | empty => simpa only [ofFinset_empty] using one
   | insert a s ha ih =>
     rw [ofFinset, Finset.prod_insert ha, mul_comm]
     exact mul_ι _ _ ih
@@ -248,7 +249,7 @@ theorem hom_ext {M : Type w} [Monoid M] {φ ψ : FreeBoolean X →* M} (h : ∀ 
     φ = ψ := by
   ext g
   induction g using induction_on with
-  | one => simp
+  | one => simp only [map_one]
   | mul_ι g x ih => rw [map_mul, map_mul, ih, h]
 
 theorem lift_unique {G : Type w} [CommGroup G] (hG : ∀ g : G, g * g = 1) (f : X → G)
@@ -264,7 +265,7 @@ theorem lift_eq_prod {G : Type w} [CommGroup G] (hG : ∀ g : G, g * g = 1) (f :
     (g : FreeBoolean X) : lift hG f g = ∏ x ∈ support g, f x := by
   conv_lhs => rw [← ofFinset_support g]
   rw [ofFinset, map_prod]
-  simp
+  simp only [lift_ι]
 
 /-- The generators generate `FreeBoolean X`. -/
 theorem closure_range_ι : Subgroup.closure (range (ι : X → FreeBoolean X)) = ⊤ := by
@@ -282,11 +283,11 @@ noncomputable def map (f : X → Y) : FreeBoolean X →* FreeBoolean Y := lift m
 @[simp] theorem map_ι (f : X → Y) (x : X) : map f (ι x) = ι (f x) := lift_ι _ _ _
 
 @[simp] theorem map_id : map (id : X → X) = MonoidHom.id (FreeBoolean X) :=
-  hom_ext fun x => by simp
+  hom_ext fun x => by simp only [map_ι, id_eq, MonoidHom.id_apply]
 
 theorem map_comp {Z : Type w} (f : X → Y) (g : Y → Z) :
     map (g ∘ f) = (map g).comp (map f) :=
-  hom_ext fun x => by simp
+  hom_ext fun x => by simp only [map_ι, Function.comp_apply, MonoidHom.coe_comp]
 
 /-! ### Parity -/
 
@@ -313,7 +314,7 @@ def word (n : ℕ) (w : Fin n → X) : FreeBoolean X := ∏ i, ι (w i)
 
 theorem word_succ (n : ℕ) (w : Fin (n + 1) → X) :
     word (n + 1) w = word n (fun i => w i.castSucc) * ι (w (Fin.last n)) := by
-  simp [word, Fin.prod_univ_castSucc]
+  simp only [word, Fin.prod_univ_castSucc]
 
 theorem support_mul_ι_subset [DecidableEq X] (g : FreeBoolean X) (x : X) :
     support (g * ι x) ⊆ insert x (support g) := by
@@ -325,7 +326,7 @@ theorem support_mul_ι_subset [DecidableEq X] (g : FreeBoolean X) (x : X) :
 theorem card_support_word_le (n : ℕ) (w : Fin n → X) : (support (word n w)).card ≤ n := by
   classical
   induction n with
-  | zero => simp
+  | zero => simp only [word_zero, support_one, Finset.card_empty, Std.le_refl]
   | succ n ih =>
     rw [word_succ]
     exact (Finset.card_le_card (support_mul_ι_subset _ _)).trans
@@ -445,7 +446,7 @@ theorem exists_countable_conj_family {U : Set G} (hU : U ∈ 𝓝 (1 : G)) :
   have hVU : ∀ a ∈ V, ∀ b ∈ V, ∀ c ∈ V, a * b * c⁻¹ ∈ U := by
     intro a ha b hb c hc
     refine hV₁U _ (hV₂V₁ a ha.1 b hb.1) _ ?_
-    simpa using hV₂V₁ 1 h1 c⁻¹ (Set.mem_inv.1 hc.2)
+    simpa only [one_mul] using hV₂V₁ 1 h1 c⁻¹ (Set.mem_inv.1 hc.2)
   obtain ⟨C, hC, hCcov⟩ := exists_countable_mul_cover hV
   let W : G → Set G := fun c => (fun x => c * x * c⁻¹) ⁻¹' interior V
   refine ⟨W '' C, hC.image W, ?_, fun g => ?_⟩
@@ -584,7 +585,7 @@ theorem IsSplitting.exists_split [Fintype ι] {F : Set (ι → ℝ)} (hF : IsSpl
     have ht : Tendsto (fun s : ℝ => 2 * s) (𝓝[>] 0) (𝓝 0) := by
       have := ((continuous_const_mul (2 : ℝ)).tendsto 0).mono_left
         (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
-      simpa using this
+      simpa only [mul_zero] using this
     exact ht.eventually (gt_mem_nhds hpos)
   have h2 : ∀ᶠ s in 𝓝[>] (0 : ℝ), s ≤ r / 4 :=
     nhdsWithin_le_nhds (ge_mem_nhds (by positivity : (0 : ℝ) < r / 4))
@@ -679,7 +680,9 @@ theorem IsSplitting.exists_cantor_map [Finite ι] {F : Set (ι → ℝ)} (hF : I
       have : Tendsto (fun n : ℕ => 2 * (1 / 4 : ℝ) ^ n) atTop (𝓝 0) := by
         simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 4)
           (by norm_num)).const_mul (2 : ℝ)
-      simpa using (ENNReal.tendsto_ofReal this)
+      simpa only [one_div, inv_pow, Nat.ofNat_nonneg, ENNReal.ofReal_mul, ENNReal.ofReal_ofNat,
+          Nat.ofNat_pos, pow_pos, ENNReal.ofReal_inv_of_pos, ENNReal.ofReal_pow,
+          ENNReal.ofReal_zero] using (ENNReal.tendsto_ofReal this)
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim (fun _ => bot_le)
       hbound
   have hnonempty : ∀ l, (A l).Nonempty := fun l =>
@@ -883,7 +886,7 @@ theorem isClopen_even : IsClopen {g : FreeBoolean X | Even (support g).card} := 
   have : {g : FreeBoolean X | Even (support g).card} =
       {g | Odd (support g).card}ᶜ := by
     ext g
-    simp [Nat.not_odd_iff_even]
+    simp only [mem_ofPred_eq, mem_compl_iff, Nat.not_odd_iff_even]
   rw [this]
   exact isClopen_odd.compl
 
@@ -1269,14 +1272,14 @@ theorem support_map [DecidableEq Y] {f : X → Y} {g : FreeBoolean X}
     have : (support g).filter (f · = y) = ∅ :=
       Finset.filter_eq_empty_iff.2 fun x hx => hne x hx
     rw [this] at h
-    simp at h
+    simp only [Finset.card_empty, Nat.cast_zero, zero_ne_one] at h
   · rintro ⟨x, hx, rfl⟩
     have : (support g).filter (f · = f x) = {x} := by
       ext z
       simp only [Finset.mem_filter, Finset.mem_singleton]
       exact ⟨fun ⟨hz, hzx⟩ => hf hz hx hzx, fun h => by subst h; exact ⟨hx, rfl⟩⟩
     rw [this]
-    simp
+    simp only [Finset.card_singleton, Nat.cast_one]
 
 /-! ### Open partitions -/
 
@@ -1318,7 +1321,7 @@ theorem setoidOfSet_rel_iff {U : Set X} {x y : X} : setoidOfSet U y x ↔ (y ∈
 theorem setOf_setoidOfSet_of_mem {U : Set X} {x : X} (hx : x ∈ U) :
     {y | setoidOfSet U y x} = U := by
   ext y
-  simp [setoidOfSet_rel_iff, hx]
+  simp only [setoidOfSet_rel_iff, hx, iff_true, ofPred_mem_eq]
 
 variable [TopologicalSpace X]
 
@@ -1328,7 +1331,7 @@ theorem isOpenSetoid_setoidOfSet {U : Set X} (hU : IsClopen U) : IsOpenSetoid (s
   · rw [setOf_setoidOfSet_of_mem hx]; exact hU.isOpen
   · have : {y | setoidOfSet U y x} = Uᶜ := by
       ext y
-      simp [setoidOfSet_rel_iff, hx]
+      simp only [setoidOfSet_rel_iff, hx, iff_false, mem_ofPred_eq, mem_compl_iff]
     rw [this]; exact hU.compl.isOpen
 
 /-- In a totally separated space, every finite set is separated by an open partition. -/
@@ -1878,11 +1881,11 @@ def parIn (A : Set X) : FreeBoolean X →* Multiplicative (ZMod 2) :=
 theorem parIn_ι_of_mem {A : Set X} {x : X} (hx : x ∈ A) :
     parIn A (ι x) = Multiplicative.ofAdd 1 := by
   classical
-  simp [parIn, hx]
+  simp only [parIn, lift_ι, hx, ↓reduceIte]
 
 theorem parIn_ι_of_notMem {A : Set X} {x : X} (hx : x ∉ A) : parIn A (ι x) = 1 := by
   classical
-  simp [parIn, hx]
+  simp only [parIn, lift_ι, hx, ↓reduceIte]
 
 theorem zmodTwo_ofAdd_one_ne_one : Multiplicative.ofAdd (1 : ZMod 2) ≠ 1 := by decide
 
@@ -1988,14 +1991,14 @@ theorem cutCell_succ_of_lt {n : ℕ} {x : X} (hx : v x < d n) :
   rw [cutCell_succ]
   congr 1
   ext y
-  simp [cutSet, hx]
+  simp only [hx, iff_true, mem_ofPred_eq, cutSet]
 
 theorem cutCell_succ_of_not_lt {n : ℕ} {x : X} (hx : ¬ v x < d n) :
     cutCell v d (n + 1) x = cutCell v d n x \ cutSet v d n := by
   rw [cutCell_succ, sdiff_eq]
   congr 1
   ext y
-  simp [cutSet, hx]
+  simp only [hx, iff_false, not_lt, mem_ofPred_eq, cutSet, mem_compl_iff]
 
 end Cells
 
@@ -2026,11 +2029,11 @@ variable [TopologicalSpace X] {v : X → α} {d : ℕ → α} {T : Set X}
 theorem isOpen_cutCell (hc : IsCutSystem v d T) (n : ℕ) (x : X) : IsOpen (cutCell v d n x) := by
   have : cutCell v d n x = ⋂ i ∈ Iio n, {y | v y < d i ↔ v x < d i} := by
     ext y
-    simp [cutCell]
+    simp only [cutCell, mem_ofPred_eq, mem_Iio, mem_iInter]
   rw [this]
   refine (finite_Iio n).isOpen_biInter fun i _ => ?_
   by_cases hx : v x < d i
-  · simpa [hx] using hc.isOpen_lt i
+  · simpa only [hx, iff_true] using hc.isOpen_lt i
   · have : {y | v y < d i ↔ v x < d i} = {y | d i < v y} := by
       ext y
       simp only [hx, iff_false, not_lt, mem_ofPred_eq]
@@ -2255,7 +2258,7 @@ theorem ringIndex_eq_some_iff (hc : IsCutSystem v d T) {x y : X} {k : ℕ} :
   · rw [dite_eq_left h, Option.some_inj, Nat.find_eq_iff]
     exact ⟨fun h' => ⟨h, h'⟩, fun h' => h'.2⟩
   · rw [dite_eq_right h]
-    simp [h]
+    simp only [reduceCtorEq, h, not_and, not_lt, false_and]
 
 /-- The ring of index `k` (for a cut `d k` to the right of `x`) is the right half of the cell of
 level `k` of `x`. -/

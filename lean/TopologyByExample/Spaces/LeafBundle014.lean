@@ -2278,8 +2278,8 @@ private theorem bounds {x y : Space} (h : x ∈ down y) :
 private theorem same_label {x y : Space} (h : linked x y) (e : lab x = lab y) : x = y := by
   obtain ⟨z, hx, hy⟩ := h
   cases z with
-  | vertex k => simp_all [down]
-  | limit => simp_all [down]
+  | vertex k => simp_all only [down, mem_singleton_iff]
+  | limit => simp_all only [down, mem_singleton_iff]
   | edge k b =>
     simp only [down, mem_insert_iff, mem_singleton_iff] at hx hy
     rcases hx with rfl|rfl|rfl <;> rcases hy with rfl|rfl|rfl <;>
@@ -2524,7 +2524,7 @@ private theorem permutation (hf : (range f).Infinite) :
     have h : l 0 ≠ l 1 := mt (lab_inj _ _).mp (by decide)
     have := (same 0).2.1
     have := (same 1).2.1
-    dsimp at hx hy
+    dsimp only at hx hy
     omega
 
 private theorem step_size {m n : ℕ} (h : linked (vertex m) (vertex n)) (hne : m ≠ n) :

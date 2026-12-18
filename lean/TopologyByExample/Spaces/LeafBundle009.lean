@@ -1037,7 +1037,7 @@ theorem not_compactSpace : ¬ CompactSpace InfiniteSimplexWeak := by
     refine ⟨show (1 / 2 : ℝ) < ∑ i ∈ Finset.range (n + 1), (ofX z).val i by linarith, ?_⟩
     rintro ⟨⟨m, hm⟩, hne⟩
     have hmn : m = n := by
-      dsimp [n]
+      dsimp only [n]
       rw [← hm]
       have hsupp : (vertex m).val.support = {m} := by
         ext k
@@ -1106,7 +1106,7 @@ theorem not_locallyHausdorffSpace : ¬ LocallyHausdorffSpace InfiniteSimplexWeak
   -- hence infinite.
   have hseg_cont : Continuous seg := by
     refine Continuous.subtype_mk (continuous_pi fun i ↦ ?_) _
-    dsimp [seg]
+    dsimp only [Nat.reduceAdd, Fin.val_eq_zero_iff, Fin.isValue]
     split_ifs
     · exact continuous_subtypeVal
     · exact continuous_const.sub continuous_subtypeVal
@@ -1174,7 +1174,8 @@ theorem not_extremallyDisconnected : ¬ ExtremallyDisconnected InfiniteSimplexWe
         by simp [Fin.sum_univ_three]; ring⟩
     have htri_inj : Function.Injective tri := fun a b hab ↦ by
       have := congrArg (fun v : StdSimplex 2 ↦ v.val 0) hab
-      dsimp [tri] at this
+      dsimp only [Nat.reduceAdd, Fin.val_eq_zero_iff, Fin.isValue, Fin.coe_ofNat_eq_mod,
+          Nat.zero_mod, ↓dreduceIte, tri] at this
       exact Subtype.ext (by linarith)
     have hinf : (univ : Set (Ioo (0 : ℝ) (1 / 12))).Infinite :=
       Set.infinite_univ_iff.2 (Set.Ioo_infinite (by norm_num)).to_subtype
@@ -1224,7 +1225,8 @@ theorem not_extremallyDisconnected : ¬ ExtremallyDisconnected InfiniteSimplexWe
       by simp [Fin.sum_univ_three]⟩
   have hedge_inj : Function.Injective edge := fun a b hab ↦ by
     have := congrArg (fun v : StdSimplex 2 ↦ v.val 0) hab
-    dsimp [edge] at this
+    dsimp only [Nat.reduceAdd, Fin.val_eq_zero_iff, Fin.isValue, Fin.coe_ofNat_eq_mod,
+        Nat.zero_mod, ↓dreduceIte, edge] at this
     exact Subtype.ext this
   have hinf : (univ : Set (Ioo (0 : ℝ) 1)).Infinite :=
     Set.infinite_univ_iff.2 (Set.Ioo_infinite zero_lt_one).to_subtype
@@ -1287,7 +1289,7 @@ instance separableSpace : TopologicalSpace.SeparableSpace InfiniteSimplexWeak :=
     have hα_le_eps : α ≤ ε / 4 := min_le_right _ _
     let w : Fin (n + 1) → ℝ := fun i ↦ (1 - α) * v.val i + α / (n + 1 : ℝ)
     have hw_pos : ∀ i, 0 < w i := fun i ↦ by
-      dsimp [w]
+      dsimp only [w]
       have h1 : 0 ≤ (1 - α) * v.val i := mul_nonneg (by linarith) (v.property.1 i)
       have h2 : 0 < α / (n + 1 : ℝ) := by positivity
       linarith
@@ -1358,7 +1360,7 @@ instance separableSpace : TopologicalSpace.SeparableSpace InfiniteSimplexWeak :=
       have := (abs_le.1 hqLast_dist).1
       linarith [hw_pos (Fin.last n)]
     let u : StdSimplex n := ⟨fun i ↦ (qVec i : ℝ), fun i ↦ by
-      dsimp [qVec]
+      dsimp only [Fin.eta, dite_eq_ite, qVec]
       split_ifs
       · exact le_of_lt (hq_pos _)
       · exact hqLast_pos,
@@ -1420,7 +1422,7 @@ theorem wins_history : CoverGames.Wins .point .one .history InfiniteSimplexWeak 
     have hboth : S.Finite ∧ S.Nonempty := ⟨hS, hne⟩
     let i : Fin hS.toFinset.card := hS.toFinset.equivFin ⟨x, hS.mem_toFinset.2 hx⟩
     refine ⟨i.val, ?_⟩
-    dsimp [enum]
+    dsimp only [enum]
     split_ifs
     have hmod : i.val % hS.toFinset.card = i.val := Nat.mod_eq_of_lt i.isLt
     have hfin : (⟨i.val % hS.toFinset.card,
@@ -1556,14 +1558,14 @@ instance embeddedArcConnected : ArcConnectedSpace InfiniteSimplexWeak := by
     else
       (2 * (t : ℝ) - 1) * vy'.val i + (2 - 2 * (t : ℝ)) * vz'.val i
   have hγ₀_nonneg : ∀ t i, 0 ≤ γ₀Fun t i := fun t i ↦ by
-    dsimp [γ₀Fun]
+    dsimp only [one_div, γ₀Fun]
     split_ifs with h
     · exact add_nonneg (mul_nonneg (by linarith) (vx'.property.1 i))
         (mul_nonneg (by linarith [t.property.1]) (vz'.property.1 i))
     · exact add_nonneg (mul_nonneg (by linarith) (vy'.property.1 i))
         (mul_nonneg (by linarith [t.property.2]) (vz'.property.1 i))
   have hγ₀_sum : ∀ t, ∑ i, γ₀Fun t i = 1 := fun t ↦ by
-    dsimp [γ₀Fun]
+    dsimp only [one_div, γ₀Fun]
     split_ifs with h
     · simp only [Finset.sum_add_distrib, ← Finset.mul_sum, vx'.property.2, vz'.property.2]
       ring
@@ -1598,7 +1600,7 @@ instance embeddedArcConnected : ArcConnectedSpace InfiniteSimplexWeak := by
         apply Subtype.ext
         funext i
         have hi := congrArg (fun v : StdSimplex (N + 1) ↦ v.val i) h
-        dsimp [γ₀, γ₀Fun] at hi
+        dsimp only [one_div, γ₀, γ₀Fun] at hi
         simp only [h1, h2, ↓reduceIte] at hi
         have hcoeff : 1 - 2 * (t₁ : ℝ) = 2 * (t₂ : ℝ) - 1 := by linarith
         rw [← hsym, ← hcoeff] at hi
@@ -1611,7 +1613,7 @@ instance embeddedArcConnected : ArcConnectedSpace InfiniteSimplexWeak := by
         apply Subtype.ext
         funext i
         have hi := congrArg (fun v : StdSimplex (N + 1) ↦ v.val i) h
-        dsimp [γ₀, γ₀Fun] at hi
+        dsimp only [one_div, γ₀, γ₀Fun] at hi
         simp only [h1, h2, ↓reduceIte] at hi
         have hcoeff : 2 * (t₁ : ℝ) - 1 = 1 - 2 * (t₂ : ℝ) := by linarith
         rw [hsym, hcoeff] at hi
@@ -1621,12 +1623,12 @@ instance embeddedArcConnected : ArcConnectedSpace InfiniteSimplexWeak := by
       exact Subtype.ext (by linarith)
   have hγ₀_0 : γ₀ 0 = vx' := by
     apply Subtype.ext; funext i
-    dsimp [γ₀, γ₀Fun]
+    dsimp only [one_div, Icc.coe_zero, inv_nonneg, Nat.ofNat_nonneg, γ₀Fun, γ₀]
     rw [ite_eq_left_iff.2 (by norm_num)]
     simp only [mul_zero, sub_zero, one_mul, zero_mul, add_zero]
   have hγ₀_1 : γ₀ 1 = vy' := by
     apply Subtype.ext; funext i
-    dsimp [γ₀, γ₀Fun]
+    dsimp only [one_div, Icc.coe_one, γ₀Fun, γ₀]
     rw [ite_eq_right_iff.2 (by norm_num)]
     simp; ring
   have hγ0 : toX (embed (N + 1) (γ₀ 0)) = x := by

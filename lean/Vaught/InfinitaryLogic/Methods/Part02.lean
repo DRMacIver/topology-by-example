@@ -654,10 +654,10 @@ theorem relInst_congr (hsc : HenkinComplete U S) {l : ℕ} (R : L.Relations l) (
     (h : ∀ i, constEq (g i) (g' i) ∈ S) (hg : relInst R g ∈ S) : relInst R g' ∈ S := by
   suffices H : ∀ k : ℕ, relInst R (fun i : Fin l => if (i : ℕ) < k then g' i else g i) ∈ S by
     have hl := H l
-    simpa using hl
+    simpa only [Fin.is_lt, ↓reduceIte] using hl
   intro k
   induction k with
-  | zero => simpa using hg
+  | zero => simpa only [not_lt_zero, ↓reduceIte] using hg
   | succ k ih =>
     by_cases hk : k < l
     · have key := HenkinComplete.rel_congr hsc l R
@@ -668,7 +668,8 @@ theorem relInst_congr (hsc : HenkinComplete U S) {l : ℕ} (R : L.Relations l) (
             = (fun i : Fin l => if (i : ℕ) < k + 1 then g' i else g i) := by
         funext i
         by_cases hik : i = ⟨k, hk⟩
-        · subst hik; simp
+        · subst hik; simp only [Function.update_self, lt_add_iff_pos_right, Order.lt_one_iff,
+            ↓reduceIte]
         · rw [Function.update_of_ne hik]
           have hne : (i : ℕ) ≠ k := fun hc => hik (Fin.ext hc)
           by_cases hlt : (i : ℕ) < k
@@ -1351,7 +1352,8 @@ theorem realize_genEx (base : L.Structure M) (h : ℕ → M) (j : ℕ) (ρ : L[[
           Empty.elim Fin.elim0 := by
   let : L[[ℕ]].Structure M := wc base h
   have hval : ∀ x : M, (Fin.snoc Fin.elim0 x : Fin 1 → M) = (fun _ => x) := by
-    intro x; funext i; simp [Fin.snoc, Fin.eq_zero i]
+    intro x; funext i; simp only [Fin.snoc, Nat.reduceAdd, Fin.eq_zero i, Fin.isValue,
+        Fin.val_eq_zero, lt_self_iff_false, ↓reduceDIte, Fin.reduceLast, cast_eq]
   rw [genEx, BoundedFormulaω.realize_ex]
   refine exists_congr fun x => ?_
   rw [BoundedFormulaω.realize_relabel_sumInr_zero (ρ.abstractConst j) (Fin.snoc Fin.elim0 x),
@@ -1891,7 +1893,8 @@ theorem realize_genEx_instConst (base : L.Structure M) (h : ℕ → M) (c : ℕ)
   rw [realize_genEx base h c (instConst c ψ), BoundedFormulaω.realize_ex]
   refine exists_congr fun x => ?_
   have hsnoc : (Fin.snoc Fin.elim0 x : Fin 1 → M) = (fun _ => x) := by
-    funext i; simp [Fin.snoc, Fin.eq_zero i]
+    funext i; simp only [Fin.snoc, Nat.reduceAdd, Fin.eq_zero i, Fin.isValue, Fin.val_eq_zero,
+        lt_self_iff_false, ↓reduceDIte, Fin.reduceLast, cast_eq]
   have hupd : (fun _ : Fin 1 => Function.update h c x c) = (fun _ : Fin 1 => x) :=
     funext fun _ => Function.update_self c x h
   rw [realize_instConst base (Function.update h c x) c ψ, hupd, hsnoc]
@@ -2237,7 +2240,9 @@ theorem all_entails_instConst (c : ℕ) (φ : L[[ℕ]].BoundedFormulaω Empty 1)
   rw [realize_instConst_ambient_iff]
   have hx := hall (ambientConstMap (L := L) M c)
   have hsnoc : (Fin.snoc Fin.elim0 (ambientConstMap (L := L) M c) : Fin 1 → M)
-      = (fun _ => ambientConstMap (L := L) M c) := funext fun i => by simp [Fin.snoc, Fin.eq_zero i]
+      = (fun _ => ambientConstMap (L := L) M c) := funext fun i => by simp only [Fin.snoc,
+          Nat.reduceAdd, Fin.eq_zero i, Fin.isValue, Fin.val_eq_zero, lt_self_iff_false,
+          ↓reduceDIte, Fin.reduceLast, cast_eq]
   rwa [hsnoc] at hx
 
 /-! ## `InsepAt`-level closures under the decomposition rules -/
@@ -3723,7 +3728,7 @@ example (f : L.Functions 2) (g h : L.Functions 1) (c : L.Functions 0) (x : α)
   have h1 : (fun j : Fin 1 => Term.realize (M := M) (Sum.elim v xs)
       ((![Term.var (Sum.inl x)] : Fin 1 → L.Term (α ⊕ Fin 0)) j)) = ![v x] := by
     funext j
-    simp [Matrix.cons_val_fin_one]
+    simp only [Matrix.cons_val_fin_one, Term.realize_var, Sum.elim_inl]
   have hc : (fun j : Fin 0 => Term.realize (M := M) (Sum.elim v xs)
       ((Fin.elim0 : Fin 0 → L.Term (α ⊕ Fin 0)) j)) = Fin.elim0 :=
     funext fun j => j.elim0
@@ -3987,7 +3992,7 @@ example (R : L.Relations 1) (f : L.Functions 2) (g h : L.Functions 1) (c : L.Fun
   have h1 : (fun j : Fin 1 => Term.realize (M := M) (Sum.elim v xs)
       ((![Term.var (Sum.inl x)] : Fin 1 → L.Term (α ⊕ Fin 0)) j)) = ![v x] := by
     funext j
-    simp [Matrix.cons_val_fin_one]
+    simp only [Matrix.cons_val_fin_one, Term.realize_var, Sum.elim_inl]
   have hc : (fun j : Fin 0 => Term.realize (M := M) (Sum.elim v xs)
       ((Fin.elim0 : Fin 0 → L.Term (α ⊕ Fin 0)) j)) = Fin.elim0 :=
     funext fun j => j.elim0
@@ -4271,7 +4276,7 @@ namespace FirstOrder.Language
 theorem Term.varFinset_relabel {L' : Language} {α β : Type} [DecidableEq α] [DecidableEq β]
     (g : α → β) (t : L'.Term α) : (t.relabel g).varFinset = t.varFinset.image g := by
   induction t with
-  | var i => simp [Term.relabel, Term.varFinset]
+  | var i => simp only [relabel, varFinset, Finset.image_singleton]
   | func f ts ih =>
     ext x
     simp only [Term.relabel, Term.varFinset, ih, Finset.mem_biUnion, Finset.mem_univ, true_and,
@@ -5031,8 +5036,8 @@ theorem fBit_eq_queryCode [Countable (Σ l, L.Relations l)]
     simp only [pulledCode]
     by_cases hR : @Structure.RelMap (MidLang L) M inst q.1.1 (Sum.inl q.1.2)
         (fun i => numMap L M (q.2 i))
-    · simp [hR]
-    · simp [hR]
+    · simp only [hR, ↓reduceIte]
+    · simp only [hR, ↓reduceIte, Bool.false_eq_true]
   · have hout : n ∉ Set.range (queryEmbedding (L := L)) := hn
     rw [queryCode_of_notMem_range _ hout]
     rw [(realize_defaultAxiom.mp hdefault) n hout]

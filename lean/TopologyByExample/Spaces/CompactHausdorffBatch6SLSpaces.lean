@@ -598,7 +598,7 @@ theorem preimage_singleton_natPt (n : ℕ) :
       have hrem : proj f u = remPt (f ⟨u, hmem⟩) := proj_remainder f ⟨u, hmem⟩
       exact False.elim (natPt_ne_remPt n _ (hu.symm.trans hrem))
   · rintro rfl
-    simp
+    simp only [mem_preimage, proj_pure, mem_singleton_iff]
 
 theorem isOpen_singleton_natPt (n : ℕ) :
     IsOpen ({natPt n} : Set (BetaNatCompactification L f)) := by
@@ -2041,7 +2041,7 @@ private theorem exists_listed (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1)
     ∃ γ, (stageData hCH).guess γ = A := by
   obtain ⟨g, hg⟩ := hA.exists_eq_range hAn
   refine ⟨(sequenceEquiv hCH).symm g, ?_⟩
-  simp [stageData, hg]
+  simp only [stageData, Equiv.apply_symm_apply, hg]
 
 private theorem closure_of_listed (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1)
     {γ : OrdinalCombinatorics.OmegaOne} {p : Point} (hp : γ < p.level)
@@ -2588,21 +2588,22 @@ theorem not_completelyNormalSpace {hCH : Cardinal.continuum.{0} = Cardinal.aleph
   let F : Set Cantor := {c : Cantor | ∀ n : ℕ, c (2 * n) = false}
   have hFcl : IsClosed F := by
     have hEq : F = ⋂ n : ℕ, (fun c : Cantor ↦ c (2 * n)) ⁻¹' {false} := by
-      ext c; simp [F]
+      ext c; simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, F]
     rw [hEq]
     exact isClosed_iInter fun n ↦ (isClosed_discrete _).preimage (continuous_apply (2 * n))
   have hFunc : ¬F.Countable := by
     let emb : Cantor → Cantor := fun g k ↦ if k % 2 = 0 then false else g (k / 2)
     have hemb_mem : ∀ g : Cantor, emb g ∈ F := fun g n ↦ by
       have : (2 * n) % 2 = 0 := Nat.mul_mod_right 2 n
-      simp [emb, this]
+      simp only [Bool.ite_false_left, this, decide_true, Bool.not_true, ne_eq, OfNat.ofNat_ne_zero,
+          not_false_eq_true, mul_div_cancel_left₀, Bool.false_and, emb]
     have hemb_inj : Injective emb := fun g₁ g₂ hEq ↦ by
       funext n
       have hval := congrFun hEq (2 * n + 1)
       simp only [emb] at hval
       have hmod : (2 * n + 1) % 2 ≠ 0 := by omega
       have hdiv : (2 * n + 1) / 2 = n := by omega
-      simpa [hmod, hdiv] using hval
+      simpa only [Nat.mul_add_mod_self_left, Nat.mod_succ, one_ne_zero, ↓reduceIte, hdiv] using hval
     intro hFc
     have hcnt : (Set.univ : Set Cantor).Countable := by
       refine countable_of_injective_of_countable_image hemb_inj.injOn (hFc.mono ?_)
@@ -2686,18 +2687,20 @@ theorem not_completelyNormalSpace {hCH : Cardinal.continuum.{0} = Cardinal.aleph
     let emb : Cantor → Cantor := fun g j ↦
       if j < m then d j else if j = 2 * m then true else g (j - (2 * m + 1))
     have hemb_cyl : ∀ g : Cantor, emb g ∈ PiNat.cylinder d m := fun g ↦
-      PiNat.mem_cylinder_iff.2 fun j hj ↦ by simp [emb, hj]
+      PiNat.mem_cylinder_iff.2 fun j hj ↦ by simp only [Bool.ite_true_left, hj, ↓reduceIte, emb]
     have hemb_Fc : ∀ g : Cantor, emb g ∈ Fᶜ := fun g hmem ↦ by
       have hval := hmem m
       have hnotlt : ¬(2 * m < m) := by omega
-      simp [emb, hnotlt] at hval
+      simp only [Bool.ite_true_left, hnotlt, ↓reduceIte, decide_true, le_add_iff_nonneg_right,
+          zero_le, Nat.sub_eq_zero_of_le, Bool.true_or, Bool.true_eq_false, emb] at hval
     have hemb_inj : Injective emb := fun g₁ g₂ hEq ↦ by
       funext r
       have hval := congrFun hEq (2 * m + 1 + r)
       have h1 : ¬(2 * m + 1 + r < m) := by omega
       have h2 : 2 * m + 1 + r ≠ 2 * m := by omega
       have h3 : 2 * m + 1 + r - (2 * m + 1) = r := by omega
-      simpa [emb, h1, h2, h3] using hval
+      simpa only [Bool.ite_true_left, h1, ↓reduceIte, h2, decide_false, h3, Bool.false_or,
+          emb] using hval
     have hex : ∃ g : Cantor, emb g ∈ toCantor hCH '' S := by
       by_contra hnone
       push Not at hnone

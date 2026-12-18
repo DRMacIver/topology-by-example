@@ -95,7 +95,7 @@ theorem prop_add_le :
   rw [prop_le_iff]
   intro b a h
   by_cases hu : u b a = 0
-  · have hv : v b a ≠ 0 := by simpa [hu] using h
+  · have hv : v b a ≠ 0 := by simpa only [ne_eq, Matrix.add_apply, hu, zero_add] using h
     exact (edist_le_prop hv).trans (le_max_right _ _)
   · exact (edist_le_prop hu).trans (le_max_left _ _)
 
@@ -124,7 +124,7 @@ theorem prop_submatrix_le {A' B' : Type*} (f : A' → A) (g : B' → B) :
 theorem prop_diagonal [DecidableEq A] (d : A → ℚ) (label : A → X) : prop (diagonal d) label label = 0 := by
   refine le_antisymm (prop_le_iff.mpr fun b a h ↦ ?_) bot_le
   by_cases hba : b = a
-  · simp [hba]
+  · simp only [hba, edist_self, Std.le_refl]
   · exact (h (diagonal_apply_ne d hba)).elim
 
 theorem prop_one [DecidableEq A] (label : A → X) : prop (1 : Matrix A A ℚ) label label = 0 :=
@@ -157,13 +157,13 @@ variable {u v : Matrix (Fin n × Γ) (Fin m × Γ) ℚ}
 theorem zero : IsEquivariant (0 : Matrix (Fin n × Γ) (Fin m × Γ) ℚ) := fun _ _ _ ↦ rfl
 
 theorem add (hu : IsEquivariant u) (hv : IsEquivariant v) : IsEquivariant (u + v) :=
-  fun g b' b ↦ by simp [hu g b' b, hv g b' b]
+  fun g b' b ↦ by simp only [Matrix.add_apply, hu g b' b, hv g b' b]
 
 theorem neg (hu : IsEquivariant u) : IsEquivariant (-u) :=
-  fun g b' b ↦ by simp [hu g b' b]
+  fun g b' b ↦ by simp only [Matrix.neg_apply, hu g b' b]
 
 theorem smul (c : ℚ) (hu : IsEquivariant u) : IsEquivariant (c • u) :=
-  fun g b' b ↦ by simp [hu g b' b]
+  fun g b' b ↦ by simp only [Matrix.smul_apply, hu g b' b, smul_eq_mul]
 
 theorem one : IsEquivariant (1 : Matrix (Fin n × Γ) (Fin n × Γ) ℚ) := by
   intro g b' b
@@ -176,9 +176,10 @@ theorem diagonal (d : Fin n → ℚ) :
     IsEquivariant (Matrix.diagonal fun b : Fin n × Γ ↦ d b.1) := by
   intro g b' b
   by_cases h : b' = b
-  · subst h; simp
+  · subst h; simp only [diagonal_apply_eq]
   · have h' : ((b'.1, g * b'.2) : Fin n × Γ) ≠ (b.1, g * b.2) := by
-      simpa [Prod.ext_iff] using fun h1 h2 ↦ h (Prod.ext h1 h2)
+      simpa only [ne_eq, Prod.ext_iff, mul_right_inj, not_and,
+          imp_false] using fun h1 h2 ↦ h (Prod.ext h1 h2)
     rw [diagonal_apply_ne _ h, diagonal_apply_ne _ h']
 
 theorem mul [Fintype Γ] {w : Matrix (Fin l × Γ) (Fin n × Γ) ℚ} (hw : IsEquivariant w)
@@ -238,9 +239,9 @@ theorem exists_equiv_fin_prod_of_free {H Γ B Z : Type*} [Group H] [Group Γ] [M
     rw [← hg, inv_smul_smul]
   refine ⟨_, Equiv.ofBijective f ⟨hinj, hsurj⟩, fun k ↦ ℓ (e₀ k).out, fun g p ↦ ?_, fun p ↦ ?_⟩
   · show f (p.1, g * p.2) = g • f p
-    simp [f, smul_smul]
+    simp only [smul_smul, f]
   · show ℓ (f p) = _
-    simp [f, hℓ]
+    simp only [hℓ, f]
 
 variable {H : Type*} [Group H] {G : ℕ → Type} [∀ i, Group (G i)]
 
@@ -268,12 +269,12 @@ def fullLabel (M : AsymptoticObject π X) (i : ℕ) (b : Fin (M.rank i) × G i) 
 
 theorem fullLabel_smul (M : AsymptoticObject π X) (i : ℕ) (g : G i)
     (b : Fin (M.rank i) × G i) : M.fullLabel i (b.1, g * b.2) = π i g • M.fullLabel i b := by
-  simp [fullLabel, smul_smul]
+  simp only [fullLabel, map_mul, smul_smul]
 
 @[simp]
 theorem fullLabel_one (M : AsymptoticObject π X) (i : ℕ) (k : Fin (M.rank i)) :
     M.fullLabel i (k, 1) = M.label i k := by
-  simp [fullLabel]
+  simp only [fullLabel, map_one, one_smul]
 
 /-- The manuscript's objects (sequences of finite free `G i`-sets `B i` with labels equivariant
 through `π i`) are based-isomorphic to objects of `AsymptoticObject π X`. -/
@@ -409,7 +410,7 @@ theorem diagProj_comp_diagProj (M : AsymptoticObject π X) (P Q : ∀ i, Fin (M.
     congr 1 <;> funext b <;> by_cases hP : P i b.1 <;> simp [hP, h i b.1]
 
 theorem diagProj_true (M : AsymptoticObject π X) : M.diagProj (fun _ _ ↦ True) = 𝟙 M :=
-  hom_ext fun i ↦ by simp [Matrix.diagonal_one]
+  hom_ext fun i ↦ by simp only [diagProj_val, ↓reduceIte, diagonal_one, id_val]
 
 theorem diagProj_add_compl (M : AsymptoticObject π X) (P : ∀ i, Fin (M.rank i) → Prop) :
     M.diagProj P + M.diagProj (fun i k ↦ ¬ P i k) = 𝟙 M := by
@@ -435,7 +436,7 @@ theorem basisMap_injective (i : ℕ) : Function.Injective (e.basisMap i) := by
 omit [PseudoEMetricSpace X] [∀ i, Fintype (G i)] in
 theorem fullLabel_basisMap (i : ℕ) (b : Fin (M.rank i) × G i) :
     N.fullLabel i (e.basisMap i b) = M.fullLabel i b := by
-  simp [fullLabel, basisMap, e.label_toFun]
+  simp only [fullLabel, basisMap, e.label_toFun]
 
 omit [MulAction H X] [PseudoEMetricSpace X] [∀ i, Fintype (G i)] in
 theorem mem_range_basisMap (i : ℕ) (c : Fin (N.rank i) × G i) :
@@ -451,7 +452,7 @@ def inclMatrix (i : ℕ) : Matrix (Fin (N.rank i) × G i) (Fin (M.rank i) × G i
 omit [MulAction H X] [PseudoEMetricSpace X] [∀ i, Fintype (G i)] in
 theorem inclMatrix_apply (i : ℕ) (c : Fin (N.rank i) × G i) (b : Fin (M.rank i) × G i) :
     e.inclMatrix i c b = if c = e.basisMap i b then 1 else 0 := by
-  simp [inclMatrix, Matrix.one_apply]
+  simp only [inclMatrix, submatrix_apply, Matrix.one_apply, id_eq]
 
 omit [MulAction H X] [PseudoEMetricSpace X] [∀ i, Fintype (G i)] in
 theorem inclMatrix_equivariant (i : ℕ) : IsEquivariant (e.inclMatrix i) := by
@@ -464,19 +465,21 @@ theorem prop_inclMatrix (i : ℕ) : prop (e.inclMatrix i) (M.fullLabel i) (N.ful
   have hc : c = e.basisMap i b := by
     by_contra hne
     exact h (by simp [inclMatrix_apply, hne])
-  simp [hc, fullLabel_basisMap]
+  simp only [hc, fullLabel_basisMap, edist_self, Std.le_refl]
 
 omit [MulAction H X] [PseudoEMetricSpace X] in
 theorem mul_inclMatrix {A : Type*} (i : ℕ) (f : Matrix A (Fin (N.rank i) × G i) ℚ) :
     f * e.inclMatrix i = f.submatrix id (e.basisMap i) := by
   ext a b
-  simp [Matrix.mul_apply, inclMatrix_apply]
+  simp only [Matrix.mul_apply, inclMatrix_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
+      Finset.mem_univ, ↓reduceIte, submatrix_apply, id_eq]
 
 omit [MulAction H X] [PseudoEMetricSpace X] in
 theorem inclMatrix_transpose_mul {A : Type*} (i : ℕ) (f : Matrix (Fin (N.rank i) × G i) A ℚ) :
     (e.inclMatrix i)ᵀ * f = f.submatrix (e.basisMap i) id := by
   ext b a
-  simp [Matrix.mul_apply, inclMatrix_apply]
+  simp only [Matrix.mul_apply, transpose_apply, inclMatrix_apply, ite_mul, one_mul, zero_mul,
+      Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, submatrix_apply, id_eq]
 
 /-- The inclusion of the based summand. -/
 def incl : M ⟶ N :=
@@ -496,7 +499,8 @@ theorem incl_proj : e.incl ≫ e.proj = 𝟙 M := by
   refine hom_ext fun i ↦ ?_
   simp only [comp_val, incl_val, proj_val, id_val, inclMatrix_transpose_mul]
   ext b b'
-  simp [inclMatrix_apply, Matrix.one_apply, (e.basisMap_injective i).eq_iff]
+  simp only [submatrix_apply, id_eq, inclMatrix_apply, (e.basisMap_injective i).eq_iff,
+      Matrix.one_apply]
 
 theorem proj_incl : e.proj ≫ e.incl = N.diagProj fun i k ↦ k ∈ Set.range (e.toFun i) := by
   refine hom_ext fun i ↦ ?_
@@ -508,13 +512,15 @@ theorem proj_incl : e.proj ≫ e.incl = N.diagProj fun i k ↦ k ∈ Set.range (
   · obtain ⟨b, rfl⟩ := hc
     rw [Finset.sum_eq_single b]
     · by_cases h : c' = e.basisMap i b
-      · simp [h]
-      · simp [h, Ne.symm h]
+      · simp only [↓reduceIte, h, mul_one, Set.mem_range, exists_apply_eq_apply]
+      · simp only [↓reduceIte, h, mul_zero, Ne.symm h]
     · intro b' _ hb'
-      simp [(e.basisMap_injective i).eq_iff, Ne.symm hb']
-    · simp
+      simp only [(e.basisMap_injective i).eq_iff, Ne.symm hb', ↓reduceIte, mul_ite, mul_one,
+          mul_zero, ite_self]
+    · simp only [Finset.mem_univ, not_true_eq_false, ↓reduceIte, mul_ite, mul_one, mul_zero,
+        ite_eq_right_iff, one_ne_zero, imp_false, IsEmpty.forall_iff]
   · rw [Finset.sum_eq_zero fun b _ ↦ by rw [ite_eq_right fun h ↦ hc ⟨b, h.symm⟩, zero_mul]]
-    simp [hc]
+    simp only [hc, ↓reduceIte, ite_self]
 
 theorem incl_comp (f : N ⟶ P) (i : ℕ) : (e.incl ≫ f).1 i = (f.1 i).submatrix id (e.basisMap i) :=
   e.mul_inclMatrix i (f.1 i)
@@ -654,9 +660,9 @@ theorem biprodBicone_total (M N : AsymptoticObject π X) :
     · exact Or.inl ⟨k, rfl⟩
     · exact Or.inr ⟨k, rfl⟩
   rcases h2 with h | h
-  · simp [h, h1 _ h]
+  · simp only [h, ↓reduceIte, h1 _ h, add_zero]
   · have : b.1 ∉ Set.range ((inlEmb M N).toFun i) := fun h' ↦ h1 _ h' h
-    simp [h, this]
+    simp only [this, ↓reduceIte, h, zero_add]
 
 instance hasBinaryBiproducts : HasBinaryBiproducts (AsymptoticObject π X) :=
   ⟨fun M N ↦ HasBinaryBiproduct.mk
@@ -693,7 +699,7 @@ def transpose (f : M ⟶ N) : N ⟶ M :=
   hom_ext fun _ ↦ Matrix.transpose_add _ _
 
 @[simp] theorem transpose_smul (c : ℚ) (f : M ⟶ N) : transpose (c • f) = c • transpose f :=
-  hom_ext fun _ ↦ by simp
+  hom_ext fun _ ↦ by simp only [transpose_val, smul_val, Matrix.transpose_smul]
 
 /-- Based summand inclusions and projections are exchanged by duality. -/
 @[simp] theorem OrbitEmbedding.transpose_incl (e : OrbitEmbedding M N) :
@@ -718,21 +724,21 @@ def eventualEquality : HomRel (AsymptoticObject π X) :=
 instance eventualEquality_congruence : Congruence (eventualEquality (π := π) (X := X)) where
   equivalence := ⟨fun _ ↦ Eventually.of_forall fun _ ↦ rfl,
     fun h ↦ h.mono fun _ h ↦ h.symm, fun h h' ↦ (h.and h').mono fun _ h ↦ h.1.trans h.2⟩
-  comp_left _ _ _ h := h.mono fun _ h ↦ by simp [h]
-  comp_right _ h := h.mono fun _ h ↦ by simp [h]
+  comp_left _ _ _ h := h.mono fun _ h ↦ by simp only [comp_val, h]
+  comp_right _ h := h.mono fun _ h ↦ by simp only [comp_val, h]
 
 theorem eventualEquality_add {M N : AsymptoticObject π X} (f₁ f₂ g₁ g₂ : M ⟶ N)
     (hf : eventualEquality f₁ f₂) (hg : eventualEquality g₁ g₂) :
     eventualEquality (f₁ + g₁) (f₂ + g₂) :=
-  (hf.and hg).mono fun _ h ↦ by simp [h.1, h.2]
+  (hf.and hg).mono fun _ h ↦ by simp only [add_val, h.1, h.2]
 
 theorem eventualEquality_smul (c : ℚ) {M N : AsymptoticObject π X} (f g : M ⟶ N)
     (h : eventualEquality f g) : eventualEquality (c • f) (c • g) :=
-  h.mono fun _ h ↦ by simp [h]
+  h.mono fun _ h ↦ by simp only [smul_val, h]
 
 theorem eventualEquality_transpose {M N : AsymptoticObject π X} {f g : M ⟶ N}
     (h : eventualEquality f g) : eventualEquality (transpose f) (transpose g) :=
-  h.mono fun _ h ↦ by simp [h]
+  h.mono fun _ h ↦ by simp only [transpose_val, h]
 
 end AsymptoticObject
 
@@ -815,7 +821,7 @@ theorem transpose_map {M N : AsymptoticObject π X} (f : M ⟶ N) :
 theorem transpose_transpose {A B : AsymptoticCategory π X} (φ : A ⟶ B) :
     transpose (transpose φ) = φ := by
   obtain ⟨f, rfl⟩ := exists_rep φ
-  simp
+  simp only [transpose_map, AsymptoticObject.transpose_transpose]
 
 @[simp]
 theorem transpose_id (A : AsymptoticCategory π X) : transpose (𝟙 A) = 𝟙 A := by

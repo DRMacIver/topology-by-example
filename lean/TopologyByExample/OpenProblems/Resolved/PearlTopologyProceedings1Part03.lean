@@ -1374,7 +1374,7 @@ private theorem extend_bounded {X E : Type} [MetricSpace X]
         intro x hx
         apply ho
         refine hx.mono (inter_subset_inter_left O ?_)
-        dsimp [t]
+        dsimp only [t]
         split_ifs with hm
         · exact singleton_subset_iff.2 (hul _)
         · rfl

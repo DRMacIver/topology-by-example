@@ -88,7 +88,7 @@ theorem lexIntReal_orderTopology :
         · have hm1 : n - 1 < m := Sum.Lex.inl_lt_inl_iff.1 h1
           have hm2 : m < n + 1 := Sum.Lex.inl_lt_inl_iff.1 h2
           have hmn : m = n := by omega
-          simpa [hmn] using hmem
+          simpa only [hmn] using hmem
         · exfalso
           exact not_lt_of_ge (show (toLex (Sum.inl (n + 1) : ℤ ⊕ ℝ)) ≤ toLex (Sum.inr s) from
             Sum.Lex.sep _ _) h2
@@ -151,7 +151,7 @@ theorem real_not_hasIsolatedPoint : ¬HasIsolatedPoint ℝ := by
     rw [Metric.mem_ball, Real.dist_eq, add_sub_cancel_left, abs_of_pos (half_pos hε)]
     linarith
   have := hball hmem
-  simp at this
+  simp only [mem_singleton_iff, add_eq_left, div_eq_zero_iff, OfNat.ofNat_ne_zero, or_false] at this
   linarith
 
 /-- Every discrete space is countable dense homogeneous. -/
@@ -166,7 +166,7 @@ theorem discrete_cdh {D : Type*} [TopologicalSpace D] [DiscreteTopology D] :
     ext x; simp only [mem_univ, iff_true]
     obtain ⟨y, hy1, hy2⟩ := hD₂d.inter_open_nonempty {x} (isOpen_discrete _) ⟨x, rfl⟩
     exact (mem_singleton_iff.1 hy1) ▸ hy2
-  simp [h1, h2]
+  simp only [Homeomorph.refl_apply, id_eq, image_id', h1, h2]
 
 /-- `ℤ ⊕ ℝ` is countable dense homogeneous. -/
 theorem lexIntReal_cdh : CountableDenseHomogeneousSpace (ℤ ⊕ ℝ) := by
@@ -1033,12 +1033,12 @@ theorem locallyConnectedSpace : LocallyConnectedSpace BouquetOfCubes := by
   · let V : Set BouquetOfCubes := {y | ∀ k : F, (y.val k.val : ℝ) < r k}
     have hVo : IsOpen V := by
       have heq : V = ⋂ k : F, {y : BouquetOfCubes | (y.val k.val : ℝ) < r k} := by
-        ext y; simp [V]
+        ext y; simp only [Subtype.forall, mem_ofPred_eq, mem_iInter, V]
       rw [heq]
       exact isOpen_iInter_of_finite fun k ↦ isOpen_lt
         (continuous_subtypeVal.comp ((continuous_apply k.val).comp continuous_subtypeVal))
         continuous_const
-    have hxV : x ∈ V := fun k ↦ by simpa [hx0] using hrpos k
+    have hxV : x ∈ V := fun k ↦ by simpa only [hx0, Pi.zero_apply, Icc.coe_zero] using hrpos k
     have hVU : V ⊆ U := by
       intro y hy
       apply (mem_nhds_iff.1 hU).choose_spec.1
@@ -1076,7 +1076,7 @@ theorem locallyConnectedSpace : LocallyConnectedSpace BouquetOfCubes := by
       have heq : {y : BouquetOfCubes | ∀ k : F,
           |(y.val k.val : ℝ) - (x.val k.val : ℝ)| < r k} =
           ⋂ k : F, {y : BouquetOfCubes | |(y.val k.val : ℝ) - (x.val k.val : ℝ)| < r k} := by
-        ext y; simp
+        ext y; simp only [Subtype.forall, mem_ofPred_eq, mem_iInter]
       rw [heq]
       exact isOpen_iInter_of_finite fun k ↦ isOpen_lt
         (((continuous_subtypeVal.comp ((continuous_apply k.val).comp continuous_subtypeVal)).sub
@@ -1122,7 +1122,8 @@ theorem locallyConnectedSpace : LocallyConnectedSpace BouquetOfCubes := by
       have hypos : 0 < (y.val k₀ : ℝ) :=
         lt_of_le_of_ne (y.val k₀).property.1 fun h ↦ hy.1 (Subtype.ext h.symm)
       by_cases ht : (t : ℝ) = 0
-      · have hx0' : (x.val k₀ : ℝ) = 0 := by simpa [ht] using hval
+      · have hx0' : (x.val k₀ : ℝ) = 0 := by simpa only [Icc.coe_eq_zero, ht, sub_zero, one_mul,
+          zero_mul, add_zero] using hval
         linarith
       · have htpos : 0 < (t : ℝ) := lt_of_le_of_ne t.property.1 (Ne.symm ht)
         nlinarith [t.property.2]
@@ -1293,14 +1294,18 @@ theorem realProjectivePlane_isPreconnected_compl (p : RealProjectivePlane) :
           refine ⟨Units.mk0 r⁻¹ (inv_ne_zero hrpos.ne'), PiLp.ext fun i ↦ ?_⟩
           have hcos : Real.cos (Complex.arg z) = w 1 / r := by
             have := Complex.cos_arg (show z ≠ 0 by intro h; simp [h] at hz_norm)
-            simpa [z, hz_norm] using this
+            simpa only [Fin.isValue, hz_norm, div_one] using this
           have hsin : Real.sin (Complex.arg z) = w 2 / r := by
             have := Complex.sin_arg z
-            simpa [z, hz_norm] using this
+            simpa only [Fin.isValue, hz_norm, div_one] using this
           fin_cases i
-          · simp [v, div_eq_inv_mul]
-          · simp [v, hcos, div_eq_inv_mul]
-          · simp [v, hsin, div_eq_inv_mul]
+          · simp only [Units.smul_mk0, Fin.zero_eta, Fin.isValue, PiLp.smul_apply, smul_eq_mul,
+              PiLp.continuousLinearEquiv_symm_apply, div_eq_inv_mul, Matrix.cons_val_zero, v]
+          · simp only [Units.smul_mk0, Fin.mk_one, Fin.isValue, PiLp.smul_apply, smul_eq_mul,
+              PiLp.continuousLinearEquiv_symm_apply, div_eq_inv_mul, hcos, Matrix.cons_val_one,
+              Matrix.cons_val_zero, v]
+          · simp only [Units.smul_mk0, Fin.reduceFinMk, PiLp.smul_apply, Fin.isValue, smul_eq_mul,
+              PiLp.continuousLinearEquiv_symm_apply, div_eq_inv_mul, hsin, Matrix.cons_val, v]
     rw [← hrange]
     exact isPreconnected_range hφ_cont
   have _ : HomogeneousSpace RealProjectivePlane := realProjectivePlane_homogeneous

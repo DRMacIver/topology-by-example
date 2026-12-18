@@ -1221,10 +1221,10 @@ private lemma twoTopChain_not_dSpace : ¬DSpace TwoTopChain := by
   | nat k =>
     have hge : TwoTopChain.le (.nat (k + 1)) (.nat k) :=
       (twoTopChain_specLE_iff _ _).mp (hxub (.nat (k + 1)) ⟨k + 1, rfl⟩)
-    simp [TwoTopChain.le] at hge
-  | a => simp [TwoTopChain.le] at hxb'
-  | b => simp [TwoTopChain.le] at hxa'
-  | top => simp [TwoTopChain.le] at hxa'
+    simp only [TwoTopChain.le, add_le_iff_nonpos_right, nonpos_iff_eq_zero, one_ne_zero] at hge
+  | a => simp only [TwoTopChain.le] at hxb'
+  | b => simp only [TwoTopChain.le] at hxa'
+  | top => simp only [TwoTopChain.le] at hxa'
 
 private lemma twoTopChain_not_rigidSpace : ¬RigidSpace TwoTopChain := by
   intro hrig
@@ -1247,7 +1247,7 @@ private lemma twoTopChain_not_rigidSpace : ¬RigidSpace TwoTopChain := by
       continuous_invFun := hcont }
   have heq : e = Homeomorph.refl TwoTopChain := hrig.out e
   have : e .a = .a := congrArg (fun f : TwoTopChain ≃ₜ TwoTopChain ↦ f .a) heq
-  simp [e, swap] at this
+  simp only [Homeomorph.homeomorph_mk_coe, reduceCtorEq, e, swap] at this
 
 /-- Resolution of TBE-OP-10803: `TwoTopChain` has the fixed-point property, is not a d-space,
 and is not rigid. -/
@@ -1330,8 +1330,9 @@ private lemma wedgeWithTwoTop_continuous_rR {X : Type} [TopologicalSpace X] {x�
     Continuous (WedgeWithTwoTop.rR (x₀ := x₀)) := by
   refine continuous_def.mpr fun U hU ↦ ⟨?_, fun y hy z hyz ↦ ?_⟩
   · by_cases h0 : TwoTopChain.nat 0 ∈ U
-    · convert isOpen_univ; ext x; simp [h0, WedgeWithTwoTop.rR]
-    · convert isOpen_empty; ext x; simp [h0, WedgeWithTwoTop.rR]
+    · convert isOpen_univ; ext x; simp only [mem_preimage, WedgeWithTwoTop.rR, h0, mem_univ]
+    · convert isOpen_empty; ext x; simp only [mem_preimage, WedgeWithTwoTop.rR, h0,
+        mem_empty_iff_false]
   · have hri : ∀ w : TwoTopChain, WedgeWithTwoTop.rR (WedgeWithTwoTop.iR (x₀ := x₀) w) = w := by
       intro w; cases w with
       | nat n => cases n <;> rfl
@@ -1340,7 +1341,7 @@ private lemma wedgeWithTwoTop_continuous_rR {X : Type} [TopologicalSpace X] {x�
       | top => rfl
     change WedgeWithTwoTop.rR (WedgeWithTwoTop.iR (x₀ := x₀) z) ∈ U
     rw [hri z]
-    have hy' : y ∈ U := by simpa [hri y] using hy
+    have hy' : y ∈ U := by simpa only [mem_preimage, hri y] using hy
     exact hU y hy' z hyz
 
 private lemma wedgeWithTwoTop_fixedPointProperty {X : Type} [TopologicalSpace X] {x₀ : X}
@@ -1352,7 +1353,7 @@ private lemma wedgeWithTwoTop_fixedPointProperty {X : Type} [TopologicalSpace X]
   obtain ⟨x, hx⟩ := hX.out gL hgL
   cases hfx : f (.base x) with
   | base y =>
-    have hyx : y = x := by simpa [gL, hfx, WedgeWithTwoTop.rL] using hx
+    have hyx : y = x := by simpa only [Function.comp_apply, WedgeWithTwoTop.rL, hfx, gL] using hx
     exact ⟨.base x, hyx ▸ hfx⟩
   | step _ | branchA | branchB | top =>
     have hx0 : x = x₀ := by simpa [gL, hfx, WedgeWithTwoTop.rL] using hx.symm
@@ -1386,7 +1387,8 @@ private lemma wedgeWithTwoTop_not_semiregularSpace {X : Type} [TopologicalSpace 
   intro hsr
   have htop_open : IsOpen ({WedgeWithTwoTop.top} : Set (WedgeWithTwoTop X x₀)) := by
     refine ⟨?_, ?_⟩
-    · convert isOpen_empty; ext x; simp
+    · convert isOpen_empty; ext x; simp only [mem_preimage, mem_singleton_iff, reduceCtorEq,
+        mem_empty_iff_false]
     · intro y hy z hyz
       cases y with
       | nat n => cases n <;> cases hy
@@ -1407,7 +1409,8 @@ private lemma wedgeWithTwoTop_not_semiregularSpace {X : Type} [TopologicalSpace 
   have hAtop_open : IsOpen ({WedgeWithTwoTop.branchA, WedgeWithTwoTop.top} :
       Set (WedgeWithTwoTop X x₀)) := by
     refine ⟨?_, ?_⟩
-    · convert isOpen_empty; ext x; simp
+    · convert isOpen_empty; ext x; simp only [mem_preimage, mem_insert_iff, reduceCtorEq,
+        mem_singleton_iff, or_self, mem_empty_iff_false]
     · intro y hy z hyz
       cases y with
       | nat n =>

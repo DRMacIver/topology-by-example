@@ -568,7 +568,7 @@ theorem independent_of_cantor_quotient {K : Type} [TopologicalSpace K]
     let L (a : Branch) := if a ∈ T then 2 * q a else 2 * q a + 1
     obtain ⟨x, hx⟩ := simultaneous hsurj S N hN L (fun a => by
       have := hqN a
-      dsimp [L]
+      dsimp only [L]
       split <;> omega)
     refine ⟨x, fun a ha => ?_⟩
     by_cases ht : a ∈ T

@@ -196,7 +196,7 @@ instance : T2Space (ArithProgSpace M) := by
   refine disjoint_left.2 fun z hzx hzy ↦ hxy ?_
   have h : x.val ≡ y.val [MOD p] := (Nat.ModEq.symm hzx).trans hzy
   rw [← val_inj]
-  simpa [Nat.ModEq, Nat.mod_eq_of_lt hxp, Nat.mod_eq_of_lt hyp] using h
+  simpa only [val_inj, Nat.ModEq, Nat.mod_eq_of_lt hxp, Nat.mod_eq_of_lt hyp] using h
 
 /-! ### Closures of progressions -/
 
@@ -231,15 +231,15 @@ theorem not_t25Space : ¬T25Space (ArithProgSpace M) := fun h ↦ by
   have := (preconnectedSpace_and_not_t25_of_closure_inter_closure
     (closure_inter_closure_nonempty (M := M))).2.2 h
   have h12 := Subsingleton.elim (mk 1 one_pos : ArithProgSpace M) (mk 2 two_pos)
-  simpa using congrArg val h12
+  simpa only [val_mk, OfNat.one_ne_ofNat] using congrArg val h12
 
 /-- Every progression through `x` with a positive modulus contains a point other than `x`. -/
 theorem exists_ne_mem_prog {a : ℕ} (ha : 0 < a) (x : ArithProgSpace M) :
     ∃ y ∈ prog a x, y ≠ x := by
   refine ⟨mk (x.val + a) (by have := x.val_pos; omega), ?_, fun h ↦ ?_⟩
-  · simp [Nat.ModEq]
+  · simp only [mem_prog, Nat.ModEq, val_mk, Nat.add_mod_right]
   · have := congrArg val h
-    simp at this
+    simp only [val_mk, Nat.add_eq_left] at this
     omega
 
 /-- No point is isolated. -/
@@ -305,17 +305,18 @@ noncomputable def slope : ℝ := √3
 theorem slope_pos : 0 < slope := Real.sqrt_pos.2 (by norm_num)
 
 theorem irrational_slope : Irrational slope := by
-  simpa [slope] using Nat.prime_three.irrational_sqrt
+  simpa only [slope, Nat.cast_ofNat] using Nat.prime_three.irrational_sqrt
 
 /-- If `a = b / θ` for rationals `a` and `b`, then `a = b = 0`. -/
 theorem eq_zero_of_eq_div_slope {a b : ℚ} (h : (a : ℝ) = b / slope) : a = 0 ∧ b = 0 := by
   have hs := slope_pos.ne'
   by_cases hb : b = 0
   · subst hb
-    simpa using h
+    simpa only [and_true, Rat.cast_zero, zero_div, Rat.cast_eq_zero] using h
   · have ha : a ≠ 0 := by
       rintro rfl
-      have h' : (b : ℝ) = 0 ∨ slope = 0 := by simpa using h.symm
+      have h' : (b : ℝ) = 0 ∨ slope = 0 := by simpa only [Rat.cast_eq_zero, Rat.cast_zero,
+          div_eq_zero_iff] using h.symm
       rcases h' with h' | h'
       · exact hb (by exact_mod_cast h')
       · exact hs h'
@@ -441,7 +442,8 @@ theorem isOpen_nhd (p : IrrationalSlope) {ε : ℝ} (hε : 0 < ε) : IsOpen (nhd
   rintro q (rfl | ⟨hq, i, hi⟩)
   · exact ⟨ε, hε, subset_rfl⟩
   · refine ⟨ε - |(q.x : ℝ) - q.proj i - (p.proj i - q.proj i)|, ?_, ?_⟩
-    · rw [proj_of_y_eq_zero hq]; simpa using hi
+    · rw [proj_of_y_eq_zero hq]; simpa only [sub_self, zero_sub, neg_sub, gt_iff_lt,
+        sub_pos] using hi
     · rw [nhd_of_y_eq_zero hq _ (by rw [proj_of_y_eq_zero hq]; simpa using hi)]
       rintro r ⟨hr, hrq⟩
       refine mem_nhd_of_y_eq_zero hr (i := i) ?_
@@ -583,7 +585,7 @@ theorem not_t25Space : ¬T25Space IrrationalSlope := fun h ↦ by
     closure_inter_closure_nonempty).2.2 h
   have h' := Subsingleton.elim top (mk 0 0 le_rfl)
   have := congrArg y h'
-  simp [top] at this
+  simp only [top, y_mk, one_ne_zero] at this
 
 /-- Every basic neighbourhood of `p` contains a point other than `p`. -/
 theorem exists_ne_mem_nhd (p : IrrationalSlope) {ε : ℝ} (hε : 0 < ε) :
@@ -702,7 +704,7 @@ theorem not_semiregularSpace : ¬SemiregularSpace IrrationalSlope := by
     have hx : η = 0 := congrArg x he
     exact hη1.ne' (by exact_mod_cast hx)
   have := y_eq_zero_of_mem_nhd_top (hVW hmem) hne
-  simp [shifted] at this
+  simp only [shifted, y_mk, one_ne_zero] at this
 
 end IrrationalSlope
 

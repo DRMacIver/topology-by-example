@@ -330,7 +330,8 @@ theorem legal_append {D : List Word → Set Word} {s : List Word} (hs : Legal D 
   · rw [List.getElem_append_left h, List.take_append_of_le_length h.le]
     exact hs ⟨i, h⟩
   · have he : i = s.length := by
-      have hi' : i < s.length + 1 := by simpa using hi
+      have hi' : i < s.length + 1 := by simpa only [Order.lt_add_one_iff, List.length_append,
+          List.length_cons, List.length_nil, zero_add] using hi
       exact Nat.le_antisymm (Nat.le_of_lt_succ hi') (Nat.le_of_not_gt h)
     subst i
     rw [List.take_append_length, List.getElem_append_right (Nat.le_refl s.length),
@@ -605,7 +606,7 @@ private theorem large_of_miss {s : ℕ → State D R} {f : ℕ → Word}
   obtain ⟨K, hcover, hsave⟩ := (hs n).remember h
   obtain ⟨m, hcut⟩ := cutoff K F
   let k := Nat.pair i (max (n + 1) (max l m))
-  have hk : cellAt U k = U i := by simp [k, cellAt]
+  have hk : cellAt U k = U i := by simp only [cellAt, Nat.unpair_pair, k]
   have hb : max (n + 1) (max l m) ≤ k := Nat.right_le_pair _ _
   obtain ⟨hn, hrem⟩ := max_le_iff.mp hb
   obtain ⟨hl, hm'⟩ := max_le_iff.mp hrem
@@ -630,7 +631,7 @@ theorem select_play (hr : #R < 𝔠) (hd : ∀ s, Hit U R (D s)) :
     apply finite_bad _ F
     intro m
     let k := Nat.pair i (max l m)
-    have hk : cellAt U k = U i := by simp [cellAt, k]
+    have hk : cellAt U k = U i := by simp only [cellAt, Nat.unpair_pair, k]
     have hl : max l m ≤ k := Nat.right_le_pair _ _
     have lab (a : Path) (ha : a ∈ Bad i F l) : ∃ b ∈ F, f a k ∈ line b := by
       have h := ha k hk ((le_max_left _ _).trans hl)
@@ -729,7 +730,7 @@ theorem cells {X : Type} [Countable X] (level : X → ℕ) (onto : Function.Surj
   · intro i n
     refine ⟨Nat.pair i n, Nat.right_le_pair _ _, ?_⟩
     intro x hx j
-    have he : word x = e i := by simp [word, hx]
+    have he : word x = e i := by simp only [hx, Nat.unpair_pair, word]
     unfold code
     rw [he, dite_eq_left j.isLt]
 
@@ -1255,7 +1256,8 @@ def Pattern.realization (p : Pattern ι) (A : ι → ι → ℕ → Set α) : Se
 def Pattern.empty : Pattern ι := ⟨∅, fun _ ↦ ∅, fun _ ↦ 0, by simp⟩
 
 @[simp] theorem Pattern.realization_empty (A : ι → ι → ℕ → Set α) :
-    (Pattern.empty : Pattern ι).realization A = univ := by ext; simp [realization, empty]
+    (Pattern.empty : Pattern ι).realization A = univ := by ext; simp only [realization, empty,
+        Finset.notMem_empty, IsEmpty.forall_iff, implies_true, ofPred_true, mem_univ]
 
 /-- Patterns supported on disjoint columns can be combined. -/
 def Pattern.combine (p q : Pattern ι) : Pattern ι := by
@@ -1345,7 +1347,7 @@ theorem Independent.decide {A : ι → ι → ℕ → Set α} {F : Filter α} {K
       Independent A G (K \ D) ∧ (s ∈ G ∨ sᶜ ∈ G) := by
   by_cases hs : Independent A (F ⊓ 𝓟 s) K
   · refine ⟨F ⊓ 𝓟 s, ∅, inf_le_left, by simp, ?_, Or.inl ?_⟩
-    · simpa using hs
+    · simpa only [Finset.coe_empty, sdiff_empty] using hs
     · exact mem_inf_of_right (mem_principal_self s)
   · obtain ⟨G, D, hGF, hDK, hG, hsG⟩ := h.reject s hs
     exact ⟨G, D, hGF, hDK, hG, Or.inr hsG⟩
@@ -1480,7 +1482,7 @@ theorem Independent.adjoin_okaySets {A : ι → ι → ℕ → Set α} {F : Filt
     have hUf : F ⊓ 𝓟 (U (E.card + 1)) = F := inf_eq_left.mpr
       (le_principal_iff.mpr (hU _))
     have hn' : NeBot ((F ⊓ 𝓟 (U (E.card + 1))) ⊓
-        𝓟 ((p.combine q).realization A)) := by simpa [hUf] using hn
+        𝓟 ((p.combine q).realization A)) := by simpa only [hUf] using hn
     apply hn'.mono
     rw [inf_assoc, inf_principal, inf_assoc, inf_principal]
     apply inf_le_inf_left
@@ -1561,7 +1563,7 @@ theorem Independent.handleSequence {A : ι → ι → ℕ → Set α}
     obtain ⟨β, hβ⟩ := hK
     refine ⟨adjoinFamily H (okaySets A β U), {β}, (adjoinFamily_le _ _).trans hHF,
       by simpa using hβ, ?_, Or.inr ?_⟩
-    · simpa using hH.adjoin_okaySets β hβ U hUH
+    · simpa only [Finset.coe_singleton] using hH.adjoin_okaySets β hβ U hUH
     · exact ⟨okaySets A β U, mem_adjoinFamily _ _,
         okaySets_finite_error A hmono hfinite β U hU⟩
   · push Not at hall

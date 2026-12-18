@@ -152,7 +152,7 @@ theorem characterAverage_eq_one_of_orbit_values (χ : G →* Circle) (f : X → 
     rw [hf g, ← Circle.coe_mul, inv_mul_cancel, Circle.coe_one]
   unfold characterAverage
   rw [heq]
-  simp
+  simp only [integral_const, probReal_univ, one_smul]
 
 def characterAverageMap (χ : G →* Circle) (hχ : Continuous χ) (f : C(X, ℂ)) : C(X, ℂ) :=
   ⟨characterAverage χ f, characterAverage_continuous χ hχ f⟩
@@ -366,7 +366,7 @@ theorem matrix_mul_factors_through_rows [Fintype B]
   · intro b hb
     rfl
   · intro b hb
-    simp [hzero b hb a]
+    simp only [hzero b hb a, mul_zero]
 
 /-- The same exact factorization with its premise stated as containment of all
 nonzero prefix rows, as in the manuscript's reachable-row cut. -/
@@ -640,7 +640,7 @@ lemma X_smul_single [Module A N] (k : ℕ) (n : N) :
 lemma coeff_X_smul_succ [Module A N] (x : PolynomialModule A N) (j : ℕ) :
     ((X : A[X]) • x).coeff (j + 1) = x.coeff j := by
   rw [← pow_one (X : A[X]), ← Polynomial.monomial_one_right_eq_X_pow, monomial_smul_apply]
-  simp
+  simp only [le_add_iff_nonneg_left, zero_le, ↓reduceIte, add_tsub_cancel_right, one_smul]
 
 variable [Module A[X] N] [Module A N] [IsScalarTower A A[X] N]
 
@@ -654,7 +654,8 @@ noncomputable def coeffX : PolynomialModule A N →ₗ[A[X]] PolynomialModule A 
 
 lemma coeffX_single (k : ℕ) (n : N) :
     coeffX A N (single A k n) = single A k ((X : A[X]) • n) := by
-  simp [coeffX]
+  simp only [coeffX, LinearMap.coe_mk, AddHom.coe_mk, map_single, LinearMap.coe_restrictScalars,
+      LinearMap.lsmul_apply]
 
 lemma coeff_coeffX (x : PolynomialModule A N) (j : ℕ) :
     (coeffX A N x).coeff j = (X : A[X]) • x.coeff j :=
@@ -678,7 +679,8 @@ lemma canE_single (k : ℕ) (n : N) : canE A N (single A k n) = (X : A[X]) ^ k �
     change LinearMap.liftBaseChange A[X] (lsingle A 0 (M := N)) (((X : A[X]) ^ k) ⊗ₜ[A] n) = _
     rw [LinearMap.liftBaseChange_tmul]
     exact X_pow_smul_single A N k n
-  simp [canE, h]
+  simp only [canE, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, h,
+      LinearMap.liftBaseChange_tmul, LinearMap.id_coe, id_eq]
 
 lemma canD_single (k : ℕ) (n : N) :
     canD A N (single A k n) = single A (k + 1) n - single A k ((X : A[X]) • n) := by
@@ -692,7 +694,7 @@ lemma canD_coeff_succ (x : PolynomialModule A N) (j : ℕ) :
 
 lemma canE_canD (x : PolynomialModule A N) : canE A N (canD A N x) = 0 := by
   induction x using PolynomialModule.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero]
   | add x y hx hy => rw [map_add, map_add, hx, hy, add_zero]
   | single k n =>
     rw [canD_single, map_sub, canE_single, canE_single, pow_succ, mul_smul, sub_self]
@@ -700,13 +702,13 @@ lemma canE_canD (x : PolynomialModule A N) : canE A N (canD A N x) = 0 := by
 lemma sub_single_canE_mem (x : PolynomialModule A N) :
     x - single A 0 (canE A N x) ∈ LinearMap.range (canD A N) := by
   induction x using PolynomialModule.induction_linear with
-  | zero => simp
+  | zero => simp only [map_zero, single_zero, sub_self, zero_mem]
   | add x y hx hy =>
     rw [map_add, single_add, add_sub_add_comm]
     exact Submodule.add_mem _ hx hy
   | single k n =>
     induction k generalizing n with
-    | zero => simp [canE_single]
+    | zero => simp only [canE_single, pow_zero, one_smul, sub_self, zero_mem]
     | succ k ih =>
       have h := Submodule.add_mem _ (LinearMap.mem_range_self (canD A N) (single A k n))
         (ih ((X : A[X]) • n))
@@ -725,7 +727,7 @@ lemma canD_injective : Function.Injective (canD A N) := by
   have hpow : ∀ m j, x.coeff j = (X : A[X]) ^ m • x.coeff (j + m) := by
     intro m
     induction m with
-    | zero => intro j; simp
+    | zero => intro j; simp only [pow_zero, add_zero, one_smul]
     | succ m ih =>
       intro j
       rw [ih j, hrec (j + m), ← mul_smul, ← pow_succ, add_assoc]

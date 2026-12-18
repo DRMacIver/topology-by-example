@@ -432,7 +432,7 @@ instance instLocallyConnectedSpace [CompactSpace X] [T2Space X] [LocallyConnecte
     rintro ⟨x, t⟩ ⟨(rfl : x = b.1), ht⟩
     refine ⟨W.stay b hV t (fun i hi ↦ ?_), fun j ↦ ?_⟩
     · have he : t i ∈ uIcc (b.2 i) (m b.2 i) := ht i trivial
-      simpa [hk _ i hi] using he
+      simpa only [hk _ i hi, Std.le_refl, uIcc_of_le, Icc_self, mem_singleton_iff] using he
     · by_cases hj : j ∈ W.F
       · exact ⟨_, hbox j, T.weaken (q.property j) (hw b.2 t (fun i ↦ ht i trivial) j hj)⟩
       · exact ⟨_, W.free j hj _, T.allowed_clamp (b.1, t) j 0⟩
@@ -475,7 +475,7 @@ def productGates {P : Type} (G : Gated.Gates ℝ) : GatesAux (P × ℕ) (P × �
       refine mem_iInter₂.2 fun p hp ↦ ?_
       change (fun k ↦ move s (p, k)) ∈ O p
       have heq : (fun k ↦ move s (p, k)) = mv p (fun k ↦ s (p, k)) := by
-        funext k; simp [move, hp]
+        funext k; simp only [ContinuousMap.coe_mk, hp, ↓reduceIte, move]
       rw [heq]
       exact hmv p _
     · rintro s ⟨p, k⟩ haK
@@ -483,7 +483,7 @@ def productGates {P : Type} (G : Gated.Gates ℝ) : GatesAux (P × ℕ) (P × �
       · simp only [move, ContinuousMap.coe_mk, hp, ite_true]
         have hk : k ∈ sliceK p := Finset.mem_image.2 ⟨(p, k), Finset.mem_filter.2 ⟨haK, rfl⟩, rfl⟩
         exact hK p _ k hk
-      · simp [move, hp]
+      · simp only [ContinuousMap.coe_mk, hp, ↓reduceIte, move]
     · intro s hs j hj n hn
       have hp : j.1 ∈ FP := Finset.mem_image_of_mem Prod.fst hj
       have hj2 : j.2 ∈ sliceF j.1 :=
@@ -601,12 +601,14 @@ private def constraintsBig {X : Type} [TopologicalSpace X]
     split
     next hn =>
       split
-      · simpa using (testBig f e j n x).property.2
+      · simpa only [ContinuousMap.zero_apply, Icc.coe_zero,
+          add_zero] using (testBig f e j n x).property.2
       next hm =>
         exact (e j.2).property.1 n m (by omega) (projectBig f j.1 x)
     split
-    · simp
-    · simpa using (testBig f e j m x).property.2
+    · simp only [ContinuousMap.zero_apply, Icc.coe_zero, add_zero, zero_le_one]
+    · simpa only [ContinuousMap.zero_apply, Icc.coe_zero,
+        zero_add] using (testBig f e j m x).property.2
 
 /-- Large-index test family killing convergent sequences and extending binary colourings. -/
 theorem makeTestsBig {X : Type} [TopologicalSpace X] (h : SmallBig X) :
@@ -723,10 +725,12 @@ theorem makeTestsBig {X : Type} [TopologicalSpace X] (h : SmallBig X) :
         split
         next hi₂ =>
           exact hb _ _ (fun e0 ↦ hne (hi₁.symm.trans ((congrArg m e0).trans hi₂))) z0
-        · simpa using (b (i₁ / 2) z0).property.2
+        · simpa only [ContinuousMap.zero_apply, Icc.coe_zero,
+            add_zero] using (b (i₁ / 2) z0).property.2
       split
-      · simpa using (b (i₂ / 2) z0).property.2
-      · simp
+      · simpa only [ContinuousMap.zero_apply, Icc.coe_zero,
+          zero_add] using (b (i₂ / 2) z0).property.2
+      · simp only [ContinuousMap.zero_apply, Icc.coe_zero, add_zero, zero_le_one]
     have hdiv : Tendsto (fun n : ℕ ↦ n / 2) atTop atTop :=
       tendsto_atTop.2 fun n ↦ (eventually_ge_atTop (2 * n)).mono fun l0 hl0 ↦ by omega
     let pc : PairCode := ⟨(d, fun i ↦ sr (k (i / 2))), hd, y, hsk.comp hdiv⟩
@@ -747,7 +751,7 @@ theorem makeTestsBig {X : Type} [TopologicalSpace X] (h : SmallBig X) :
       simpa only [pc, hm] using h1
     constructor
     · intro hnS
-      have hl0 : m n % 2 = 0 := by simp [m, hnS]
+      have hl0 : m n % 2 = 0 := by simp only [hnS, ↓reduceIte, Nat.mul_mod_right, m]
       have h1 := ((v (k n)).property j (m n)).1
       apply Subtype.ext
       refine le_antisymm (g (v (k n))).property.2 ?_
@@ -866,7 +870,8 @@ theorem nextBigStage (X : BigStage) :
     rintro ⟨⟨x, s⟩, z⟩
     let g := Sum.elim s z
     refine ⟨(x, g ∘ Function.invFun ePar), ?_⟩
-    simp [fPar, g, Function.leftInverse_invFun ePar.injective _]
+    simp only [Function.comp_apply, Function.leftInverse_invFun ePar.injective _, Sum.elim_inl,
+        Sum.elim_inr, fPar, g]
   refine ⟨Y, b, ⟨⟨T.raw ∘ fPar, fun _ ↦ rfl, fun U ho hu ↦ ?_⟩⟩⟩
   obtain ⟨q, hq⟩ := T.raw_dense U ho hu
   obtain ⟨p, rfl⟩ := hsPar q

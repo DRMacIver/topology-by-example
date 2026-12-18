@@ -118,8 +118,8 @@ instance controlledObjectInvolutiveReverse : Quiver.HasInvolutiveReverse (Contro
 def transposeFunctor : (ControlledObject X)ᵒᵖ ⥤ ControlledObject X where
   obj := Opposite.unop
   map f := controlledTranspose f.unop
-  map_id A := by simp
-  map_comp f g := by simp
+  map_id A := by simp only [unop_id, controlledTranspose_id]
+  map_comp f g := by simp only [unop_comp, controlledTranspose_comp]
 
 instance transposeFunctor_additive : (transposeFunctor (X := X)).Additive where
   map_add := by
@@ -154,7 +154,9 @@ def transposeEquivalence : (ControlledObject X)ᵒᵖ ≌ ControlledObject X whe
   counitIso := NatIso.ofComponents (fun A ↦ Iso.refl A) (by
     intro A B f
     simp [transposeFunctor])
-  functor_unitIso_comp A := by simp [transposeFunctor, NatIso.ofComponents]
+  functor_unitIso_comp A := by simp only [transposeFunctor, Functor.rightOp_obj, op_unop,
+      NatIso.ofComponents, Functor.id_obj, Functor.comp_obj, Iso.refl_hom, Iso.refl_inv,
+      CategoryTheory.Functor.map_id, Category.comp_id]
 
 instance transposeEquivalence_inverse_additive :
     (transposeEquivalence (X := X)).inverse.Additive :=
@@ -233,8 +235,8 @@ instance tailCategoryInvolutiveReverse : Quiver.HasInvolutiveReverse (TailCatego
 def tailTransposeFunctor : (TailCategory X)ᵒᵖ ⥤ TailCategory X where
   obj := Opposite.unop
   map f := tailTranspose f.unop
-  map_id A := by simp
-  map_comp f g := by simp
+  map_id A := by simp only [unop_id, tailTranspose_id]
+  map_comp f g := by simp only [unop_comp, tailTranspose_comp]
 
 instance tailTransposeFunctor_additive : (tailTransposeFunctor (X := X)).Additive where
   map_add := by
@@ -268,7 +270,9 @@ def tailTransposeEquivalence : (TailCategory X)ᵒᵖ ≌ TailCategory X where
   counitIso := NatIso.ofComponents (fun A ↦ Iso.refl A) (by
     intro A B f
     simp [tailTransposeFunctor])
-  functor_unitIso_comp A := by simp [tailTransposeFunctor, NatIso.ofComponents]
+  functor_unitIso_comp A := by simp only [tailTransposeFunctor, Functor.rightOp_obj, op_unop,
+      NatIso.ofComponents, Functor.id_obj, Functor.comp_obj, Iso.refl_hom, Iso.refl_inv,
+      CategoryTheory.Functor.map_id, Category.comp_id]
 
 instance tailTransposeEquivalence_inverse_additive :
     (tailTransposeEquivalence (X := X)).inverse.Additive :=
@@ -428,7 +432,9 @@ theorem pointInj_of_isOpen_of_finite (hW : IsOpen W) {K : Set W} (hK : K.Finite)
   have hU : (⋃ s ∈ hKi.toFinset.image (fun x : 𝔼 => ({x} : Set 𝔼)), s) = Subtype.val '' K := by
     rw [Finset.set_biUnion_finset_image]
     ext z
-    simp
+    simp only [Set.Finite.mem_toFinset, Set.mem_image, Subtype.exists, exists_and_right,
+        exists_eq_right, Set.iUnion_exists, Set.mem_iUnion, Set.mem_singleton_iff, exists_prop,
+        exists_eq_right']
   rw [hU] at hP
   exact (pointInj_iff_of_isOpenEmbedding (f := incl (X := TopCat.of 𝔼) W) (L := K)
     (L' := Subtype.val '' K) (isOpenEmbedding_incl hW) incl_mem_image_iff
@@ -579,10 +585,10 @@ noncomputable def straightHomotopy (hA : ContinuousOn A W) :
     exact ((continuous_const.sub h2).smul h3).add (h2.smul h1)
   map_zero_left z := by
     change (1 - (0 : ℝ)) • (z : 𝔼) + (0 : ℝ) • A z = z
-    simp
+    simp only [sub_zero, one_smul, zero_smul, add_zero]
   map_one_left z := by
     change (1 - (1 : ℝ)) • (z : 𝔼) + (1 : ℝ) • A z = A z
-    simp
+    simp only [sub_self, zero_smul, one_smul, zero_add]
 
 /-- **Degree one by a straight-line homotopy.** If every point `z` of `W` with
 `(1 - t) z + t A z = y` for some `t ∈ [0, 1]` lies in the compact `K ⊆ W`, and `y ∈ K`, then

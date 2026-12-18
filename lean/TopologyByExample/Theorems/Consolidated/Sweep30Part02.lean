@@ -2480,7 +2480,7 @@ private theorem isOpenMap_chart (a : ℝ) : IsOpenMap (chart a) := by
             refine ⟨hp, ?_⟩
             have hgp : g p = q := by
               apply Prod.ext
-              · dsimp [g]
+              · dsimp only [g]
                 have hy' : (p.2 : ℝ) ≠ 0 := hp.ne'
                 have : a + q.1 * (p.2 : ℝ) = b + p.1 * (p.2 : ℝ) := by rw [hy] at hx; exact hx
                 field_simp [hy']
@@ -2501,7 +2501,7 @@ private theorem isOpenMap_chart (a : ℝ) : IsOpenMap (chart a) := by
         have hgp2 : (g p).2 = p.2 := rfl
         simp only [chart, hgp2, dite_eq_left hp']
         congr 1
-        dsimp [g]
+        dsimp only [g]
         have hy' : (p.2 : ℝ) ≠ 0 := hp'.ne'
         field_simp [hy']
         ring

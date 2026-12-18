@@ -69,7 +69,7 @@ private local instance compactSpace_betaDiscreteRemainder (κ : Type) :
     have heq : {u : Ultrafilter κ | ∀ x : κ, u ≠ pure x} =
         (range (pure : κ → Ultrafilter κ))ᶜ := by
       ext u
-      simp [eq_comm]
+      simp only [ne_eq, mem_ofPred_eq, mem_compl_iff, mem_range, eq_comm, not_exists]
     rw [heq]
     exact (isOpen_range_pure κ).isClosed_compl
   exact isCompact_iff_compactSpace.mp hcl.isCompact
@@ -123,12 +123,15 @@ private theorem exists_basic_eq_of_isClopen {κ : Type} {U : Set (BetaDiscreteRe
   have heq : basicSet (⋃ u ∈ F, S u) = ⋃ u ∈ F, basicSet (S u) := by
     clear hF
     induction F using Finset.induction_on with
-    | empty => ext v; simp [basicSet]
+    | empty => ext v; simp only [basicSet, ne_eq, Finset.notMem_empty, iUnion_of_empty,
+        iUnion_empty, Ultrafilter.empty_notMem, ofPred_false, mem_empty_iff_false, isEmpty_Prop,
+        not_false_eq_true]
     | @insert u F hu ih =>
       simp only [Finset.mem_insert, iUnion_iUnion_eq_or_left]
       rw [← ih]
       ext v
-      simp [basicSet, Ultrafilter.union_mem_iff]
+      simp only [basicSet, ne_eq, iUnion_coe_set, Ultrafilter.union_mem_iff, mem_ofPred_eq,
+          mem_union]
   rw [heq]
   exact Subset.antisymm (iUnion₂_subset fun u _ => hs u) hF
 
@@ -142,7 +145,8 @@ private theorem basic_nonempty_of_infinite {κ : Type} {S : Set κ} (hS : S.Infi
   intro x hx
   have h := hu (finite_singleton x).compl_mem_cofinite
   rw [hx] at h
-  simp at h
+  simp only [Ultrafilter.coe_pure, mem_pure, mem_compl_iff, mem_singleton_iff,
+      not_true_eq_false] at h
 
 /-- A basic clopen set is nonempty iff its indexing set is infinite. -/
 private theorem basic_nonempty_iff {κ : Type} (S : Set κ) :
@@ -191,12 +195,13 @@ private theorem continuous_ultrafilter_map {κ₁ κ₂ : Type} (φ : κ₁ → 
 private def mapHomeo {κ₁ κ₂ : Type} (φ : κ₁ ≃ κ₂) :
     BetaDiscreteRemainder κ₁ ≃ₜ BetaDiscreteRemainder κ₂ where
   toFun u := ⟨u.val.map φ, fun y hy => by
-    have hmem : {y} ∈ u.val.map φ := by rw [hy]; simp
+    have hmem : {y} ∈ u.val.map φ := by rw [hy]; simp only [Ultrafilter.mem_pure, mem_singleton_iff]
     have hpre : φ ⁻¹' {y} ∈ u.val := Ultrafilter.mem_map.mp hmem
     have hfin : (φ ⁻¹' {y}).Finite := (finite_singleton y).preimage φ.injective.injOn
     exact notMem_of_finite u hfin hpre⟩
   invFun v := ⟨v.val.map φ.symm, fun x hx => by
-    have hmem : {x} ∈ v.val.map φ.symm := by rw [hx]; simp
+    have hmem : {x} ∈ v.val.map φ.symm := by rw [hx]; simp only [Ultrafilter.mem_pure,
+        mem_singleton_iff]
     have hpre : φ.symm ⁻¹' {x} ∈ v.val := Ultrafilter.mem_map.mp hmem
     have hfin : (φ.symm ⁻¹' {x}).Finite := (finite_singleton x).preimage φ.symm.injective.injOn
     exact notMem_of_finite v hfin hpre⟩
@@ -218,7 +223,7 @@ private theorem mapHomeo_image_basicSet {κ₁ κ₂ : Type} (φ : κ₁ ≃ κ�
     · intro hy
       exact ⟨φ.symm y, hy, φ.apply_symm_apply y⟩
     · rintro ⟨x, hx, rfl⟩
-      simpa using hx
+      simpa only [mem_preimage, Equiv.symm_apply_apply] using hx
   rw [heq]
 
 /-- Composition law for `mapHomeo`. -/
@@ -240,7 +245,8 @@ private theorem isFreeUltrafilter_iff_ne_pure (U : Ultrafilter ℕ) :
   · intro hU n hn
     have h := hU (finite_singleton n).compl_mem_cofinite
     rw [hn] at h
-    simp at h
+    simp only [Ultrafilter.coe_pure, mem_pure, mem_compl_iff, mem_singleton_iff,
+        not_true_eq_false] at h
   · intro hU S hS
     by_contra hnot
     have hc : Sᶜ ∈ U := Ultrafilter.compl_mem_iff_notMem.mpr hnot
@@ -288,7 +294,7 @@ private theorem extend_equiv_to_inj {A B : Set ℕ} (e : A ≃ B) (hA : Aᶜ.Fin
       have := f₀.injective (Subtype.ext hmn)
       exact congrArg Subtype.val this
   · intro a
-    simp [g, a.property]
+    simp only [a.property, ↓reduceDIte, Subtype.coe_eta, g]
 
 /-- Action of a trivial autohomeomorphism (or its inverse) on basic clopen sets, normalized to an
 injective map `g : ℕ → ℕ`. -/
@@ -363,10 +369,10 @@ private theorem trivial_normalized_action {h : BetaNatRemainder ≃ₜ BetaNatRe
       constructor
       · rintro ⟨a, ha, rfl⟩
         refine ⟨(e a).val, ⟨ha, (e a).property⟩, ?_⟩
-        simpa using hge (e a)
+        simpa only [Equiv.symm_apply_apply] using hge (e a)
       · rintro ⟨m, ⟨hmS, hmB⟩, rfl⟩
         refine ⟨e.symm ⟨m, hmB⟩, ?_, (hge ⟨m, hmB⟩).symm⟩
-        simpa using hmS
+        simpa only [mem_preimage, Equiv.apply_symm_apply] using hmS
     rw [hsub]
     refine ⟨(Set.sdiff_eq_empty.mpr (Set.image_mono inter_subset_left)).symm ▸ finite_empty, ?_⟩
     refine (hB.image g).subset ?_
@@ -403,23 +409,25 @@ private theorem equiv_int_prod_I : Nonempty (ℤ × I ≃ I) := by
 private def shiftPerm : Equiv.Perm (ℤ × I) where
   toFun p := (p.1 + 1, p.2)
   invFun p := (p.1 - 1, p.2)
-  left_inv p := by simp
-  right_inv p := by simp
+  left_inv p := by simp only [add_sub_cancel_right, Prod.mk.eta]
+  right_inv p := by simp only [sub_add_cancel, Prod.mk.eta]
 
 /-- The reflection `(n, α) ↦ (-n, α)` on `ℤ × I`. -/
 private def negPerm : Equiv.Perm (ℤ × I) where
   toFun p := (-p.1, p.2)
   invFun p := (-p.1, p.2)
-  left_inv p := by simp
-  right_inv p := by simp
+  left_inv p := by simp only [neg_neg, Prod.mk.eta]
+  right_inv p := by simp only [neg_neg, Prod.mk.eta]
 
 /-- Conjugating `shiftPerm` by `negPerm` yields `shiftPerm.symm`. -/
 private theorem negPerm_conj_shiftPerm :
     negPerm.trans (shiftPerm.trans negPerm.symm) = shiftPerm.symm := by
   ext ⟨n, α⟩
-  · simp [negPerm, shiftPerm]
+  · simp only [negPerm, shiftPerm, Equiv.symm_mk, Equiv.trans_apply, Equiv.coe_fn_mk, neg_add_rev,
+      Int.reduceNeg, neg_neg]
     omega
-  · simp [negPerm, shiftPerm]
+  · simp only [negPerm, shiftPerm, Equiv.symm_mk, Equiv.trans_apply, Equiv.coe_fn_mk, neg_add_rev,
+      Int.reduceNeg, neg_neg]
 
 /-- The vertical slice `{n} × I` in `ℤ × I`. -/
 private def V (n : ℤ) : Set (ℤ × I) := {p | p.1 = n}
@@ -468,7 +476,7 @@ private theorem finite_V_inter_H (n : ℤ) (α : I) : (V n ∩ H α).Finite := b
   rintro ⟨m, β⟩ ⟨hm, hβ⟩
   change m = n at hm
   change β = α at hβ
-  simp [hm, hβ]
+  simp only [hm, hβ, mem_singleton_iff]
 
 /-- Maximality of `{H α* | α : I}` among shift-invariant clopen sets: any infinite `C ⊆ ℤ × I`
 whose intersection with every `H α` is finite cannot satisfy
@@ -528,11 +536,12 @@ private theorem pigeonhole_V {C : Set (ℤ × I)}
     change A.Countable
     have hcov : (Set.univ : Set A) = ⋃ s : Finset ℤ, f ⁻¹' {s} := by
       ext α
-      simp
+      simp only [mem_univ, mem_iUnion, mem_preimage, mem_singleton_iff, exists_eq']
     have huc : (Set.univ : Set A).Countable := by
       rw [hcov]
       exact Set.countable_iUnion fun s => (hall s).countable
-    have himg : (Subtype.val : A → I) '' Set.univ = A := by simp
+    have himg : (Subtype.val : A → I) '' Set.univ = A := by simp only [image_univ,
+        Subtype.range_coe_subtype, ofPred_mem_eq]
     rw [← himg]
     exact huc.image _
   obtain ⟨s, hs⟩ := hex
@@ -661,7 +670,7 @@ private theorem injective_iterate_of_infinite_orbit {g : ℕ → ℕ} (hg : Func
     have hmul : ∀ q : ℕ, g^[q * d] k = k := by
       intro q
       induction q with
-      | zero => simp
+      | zero => simp only [zero_mul, iterate_zero, id_eq]
       | succ q ih =>
         rw [Nat.succ_mul, Nat.add_comm, Function.iterate_add_apply, ih, hper]
     conv_lhs => rw [← Nat.div_add_mod r d, Nat.mul_comm, Nat.add_comm,
@@ -731,7 +740,7 @@ private theorem finite_range_sdiff_of_infinite_inter {g : ℕ → ℕ} (hg : Fun
   have hconst_add : ∀ d : ℕ, a (N + d) ∈ S ↔ a N ∈ S := by
     intro d
     induction d with
-    | zero => simp
+    | zero => simp only [add_zero]
     | succ d ih =>
       have hnd : N + d ∉ T := hN (N + d) (Nat.le_add_right N d)
       have heq : a (N + d) ∈ S ↔ a (N + d + 1) ∈ S := not_not.mp hnd
@@ -838,7 +847,7 @@ private theorem exists_backward_ray {g : ℕ → ℕ} (hg : Function.Injective g
   have hshift : ∀ r d : ℕ, g^[r] (b (r + d)) = b d := by
     intro r
     induction r with
-    | zero => intro d; simp
+    | zero => intro d; simp only [zero_add, iterate_zero, id_eq]
     | succ r ih =>
       intro d
       rw [show r + 1 + d = (r + d) + 1 by omega, Function.iterate_succ_apply, hbstep (r + d), ih d]
@@ -1087,7 +1096,7 @@ private theorem no_injective_conjugate
       mapHomeo shiftPerm '' (γ '' basicSet S) = γ '' basicSet (g '' S) := by
     intro S
     rw [← hconj S]
-    simp [Set.image_image]
+    simp only [image_image, Homeomorph.apply_symm_apply]
   have hv_ex (n : ℤ) : ∃ s : Set ℕ, basicSet s = γ.symm '' basicSet (V n) :=
     exists_basic_eq_of_isClopen
       ⟨γ.symm.isClosedMap _ (isClopen_basicSet (V n)).isClosed,
@@ -1100,10 +1109,10 @@ private theorem no_injective_conjugate
   choose h hh using hh_ex
   have hv_img (n : ℤ) : γ '' basicSet (v n) = basicSet (V n) := by
     rw [hv n]
-    simp [Set.image_image]
+    simp only [image_image, Homeomorph.apply_symm_apply, image_id']
   have hh_img (α : I) : γ '' basicSet (h α) = basicSet (H α) := by
     rw [hh α]
-    simp [Set.image_image]
+    simp only [image_image, Homeomorph.apply_symm_apply, image_id']
   have h21 (n : ℤ) : (g '' v n \ v (n + 1)).Finite ∧ (v (n + 1) \ g '' v n).Finite := by
     rw [← basic_eq_iff]
     apply Set.image_injective.mpr γ.injective
@@ -1137,7 +1146,7 @@ private theorem no_injective_conjugate
     have hpull : γ.symm '' (γ '' basicSet x ∩ basicSet (H α)) =
         basicSet x ∩ γ.symm '' basicSet (H α) := by
       rw [Set.image_inter γ.symm.injective]
-      simp [Set.image_image]
+      simp only [image_image, Homeomorph.symm_apply_apply, image_id']
     rw [← hpull]
     exact hne.image γ.symm
   have h23 (α : I) : (v 0 ∩ h α).Finite := by
@@ -1163,7 +1172,7 @@ private theorem no_injective_conjugate
     have hpull : γ.symm '' (γ '' basicSet c ∩ basicSet (V n)) =
         basicSet c ∩ γ.symm '' basicSet (V n) := by
       rw [Set.image_inter γ.symm.injective]
-      simp [Set.image_image]
+      simp only [image_image, Homeomorph.symm_apply_apply, image_id']
     rw [← hpull]
     exact hne.image γ.symm
   let F : Set ℕ := {k : ℕ | (orbit g k).Finite}
@@ -1174,7 +1183,7 @@ private theorem no_injective_conjugate
     by_cases hk : (orbit g k).Infinite
     · exact (countable_infinite_orbit_inter hg h22_inv h22_disj hk).mono fun α hα => hα.2
     · have : {α : I | (orbit g k).Infinite ∧ (orbit g k ∩ h α).Infinite} = ∅ := by
-        ext α; simp [hk]
+        ext α; simp only [hk, false_and, ofPred_false, mem_empty_iff_false]
       rw [this]
       exact countable_empty
   have hcompl_D : Dᶜ ⊆ {α : I | (h α \ F).Finite} := by

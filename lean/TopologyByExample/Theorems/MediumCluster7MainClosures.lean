@@ -949,7 +949,7 @@ theorem not_coherentSpace : ¬CoherentSpace X := by
     · have hwx0 : 0 ≤ w.val.r := by
         rcases w.property.1 with ⟨h0, _⟩ | ⟨_, hr0⟩
         · dsimp [x, y] at h0 h1; omega
-        · dsimp [x, y] at h1 hr0
+        · dsimp only [x, y] at h1 hr0
           rw [← h1] at hr0
           have hc1 : cost (1 - 0) = 0 := by unfold cost; norm_num
           linarith
@@ -1006,7 +1006,7 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace X := by
     rw [disjoint_singleton]
     intro heq
     have := congrArg (fun p : S ↦ p.val.n) heq
-    dsimp [a, b] at this
+    dsimp only [a, b] at this
     omega
   obtain ⟨U, V, hUo, hVo, haU, hbV, hUV⟩ := normal_separation ha_cl hb_cl hdisj
   obtain ⟨U', hU'o, rfl⟩ := isOpen_induced_iff.mp hUo
@@ -1078,7 +1078,7 @@ theorem not_secondCategory : ¬¬IsMeagre (univ : Set X) := by
   have hxy : x ≤ y := Or.inr ⟨by dsimp [y]; omega, le_rfl⟩
   have hy : y ∈ F n :=
     interior_subset (Topology.IsUpperSet.isOpen_iff_isUpperSet.mp isOpen_interior hxy hx)
-  dsimp [F, y] at hy
+  dsimp only [mem_ofPred_eq, F, y] at hy
   omega
 
 theorem sigmaLocallyCompactSpace : SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X := by
@@ -3432,7 +3432,7 @@ theorem not_frechetUrysohnSpace :
     rw [hfu_eq (φ k)] at hk
     have hlevel :=
       congrArg (fun z : TopologyByExample.HewittBernsteinTPD.Space ↦ z.toPoint.level) hk
-    dsimp [y, x₀] at hlevel
+    dsimp only [y, x₀] at hlevel
     omega
 
 end HewittBernsteinTPD
@@ -3732,10 +3732,10 @@ theorem not_secondCategory :
           (min_le_right _ _).trans (by norm_num)⟩
         refine ⟨s, fun h ↦ ?_, fun h ↦ ?_, hball ?_⟩
         · have := congrArg Subtype.val h
-          dsimp [s] at this
+          dsimp only [Icc.coe_zero, s] at this
           linarith [lt_min (half_pos hε) (show (0 : ℝ) < 1 / 2 by norm_num)]
         · have := congrArg Subtype.val h
-          dsimp [s] at this
+          dsimp only [Icc.coe_one, s] at this
           linarith [min_le_right (ε / 2) (1 / 2)]
         · rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
           have hpos : (0 : ℝ) < min (ε / 2) (1 / 2) := lt_min (half_pos hε) (by norm_num)
@@ -3753,10 +3753,10 @@ theorem not_secondCategory :
             by linarith [lt_min (half_pos hε) (show (0 : ℝ) < 1 / 2 by norm_num)]⟩
           refine ⟨s, fun h ↦ ?_, fun h ↦ ?_, hball ?_⟩
           · have := congrArg Subtype.val h
-            dsimp [s] at this
+            dsimp only [Icc.coe_zero, s] at this
             linarith [min_le_right (ε / 2) (1 / 2)]
           · have := congrArg Subtype.val h
-            dsimp [s] at this
+            dsimp only [Icc.coe_one, s] at this
             linarith [lt_min (half_pos hε) (show (0 : ℝ) < 1 / 2 by norm_num)]
           · rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
             have hpos : (0 : ℝ) < min (ε / 2) (1 / 2) := lt_min (half_pos hε) (by norm_num)
@@ -4184,7 +4184,7 @@ theorem not_frechetUrysohnSpace :
       simp only [copy, DoubleJones.Data.chart, hslot_p2]
     refine ⟨y n m, ?_, n, m, rfl⟩
     change proj (y n m) ∈ V
-    dsimp [y, proj]
+    dsimp only [proj, y]
     rwa [← heq]
   obtain ⟨u, huA, hutend⟩ := hfu.closure_subset_seqClosure A hanchor_mem
   choose fn fm hfu_eq using huA

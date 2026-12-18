@@ -1010,7 +1010,10 @@ private def completedResolution {Z : C} (K : ChainComplex C ℕ)
     cases n with
     | zero =>
       rw [ChainComplex.quasiIsoAt₀_iff, ShortComplex.quasiIso_iff_of_zeros']
-      · dsimp
+      · dsimp only [HomologicalComplex.shortComplexFunctor'_obj_X₁,
+          HomologicalComplex.shortComplexFunctor'_obj_X₂, ChainComplex.single₀_obj_zero,
+          HomologicalComplex.shortComplexFunctor'_obj_f,
+          HomologicalComplex.shortComplexFunctor'_map_τ₂]
         refine (ShortComplex.exact_and_epi_g_iff_of_iso ?_).2 ⟨h0, inferInstance⟩
         exact ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _)
           (by simp [completedComplex]) (by simp)
@@ -1974,7 +1977,7 @@ private theorem chartPositive_nonempty (n : ℕ) : (chartPositive n).Nonempty :=
   refine ⟨WithLp.toLp 2 (fun _ ↦ c), fun _ ↦ by positivity, ?_⟩
   change (∑ _ : Fin (n + 1), c) < 1
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  dsimp [c]
+  dsimp only [c]
   push_cast
   rw [← div_eq_mul_inv, div_lt_one (by positivity)]
   linarith
@@ -3478,7 +3481,7 @@ theorem not_eulerCharacteristicZeroSpace_of_torusBettiProfiles {X : Type*}
   have hrM (i : ZerothHomotopy X) : r i < M := by
     have hle : r i ≤ ∑ j : ZerothHomotopy X, r j :=
       Finset.single_le_sum (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ i)
-    dsimp [M]
+    dsimp only [M]
     omega
   have hsum : rationalEulerSum X M = ∑ i : ZerothHomotopy X, if r i = 0 then 1 else 0 := by
     unfold rationalEulerSum

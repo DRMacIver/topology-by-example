@@ -1294,6 +1294,13 @@ jobs:
           fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 6; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
+            if [ ! -f /tmp/compiled-claims-done ] \
+                && [ -f lean/.lake/build/lib/lean/TopologyByExample/Crosswalk/AssertDecl.olean ] \
+                && [ -f lean/.lake/build/lib/lean/TopologyByExample/Slices/S1/Complete.olean ]; then
+              echo "Running test_compiled_claims.py early during wave 5 wait..."
+              .venv/bin/pytest -n 1 tests/test_compiled_claims.py
+              touch /tmp/compiled-claims-done
+            fi
             if [ ! -f /tmp/study-inputs.json ] && python3 -c 'import pathlib, re, sys; r = pathlib.Path("lean/.lake/build/lib/lean"); imps = re.findall(r"import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", pathlib.Path("tools/study_inputs.lean").read_text()); sys.exit(0 if imps and all((r / (m.replace(".", "/") + ".olean")).is_file() for m in imps) else 1)'; then
               echo "Running study_inputs.lean early during wave 5 wait..."
               (cd lean && lake env lean --run ../tools/study_inputs.lean) > /tmp/study-inputs.json.tmp
@@ -1369,6 +1376,13 @@ jobs:
           fi
           if python3 tools/lean_ci_shards.py has-wave --plan /tmp/lean-shard-plan.json --wave 7; then
             echo "has_next=true" >> "$GITHUB_OUTPUT"
+            if [ ! -f /tmp/compiled-claims-done ] \
+                && [ -f lean/.lake/build/lib/lean/TopologyByExample/Crosswalk/AssertDecl.olean ] \
+                && [ -f lean/.lake/build/lib/lean/TopologyByExample/Slices/S1/Complete.olean ]; then
+              echo "Running test_compiled_claims.py early during wave 6 wait..."
+              .venv/bin/pytest -n 1 tests/test_compiled_claims.py
+              touch /tmp/compiled-claims-done
+            fi
             if [ ! -f /tmp/rank-export-done ] && python3 -c 'import pathlib, re, sys; r = pathlib.Path("lean/.lake/build/lib/lean"); imps = re.findall(r"^import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", pathlib.Path("tools/RankExport.lean").read_text(), re.M); sys.exit(0 if imps and all((r / (m.replace(".", "/") + ".olean")).is_file() for m in imps) else 1)'; then
               echo "Running RankExport.lean early during wave 6 wait..."
               (cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -

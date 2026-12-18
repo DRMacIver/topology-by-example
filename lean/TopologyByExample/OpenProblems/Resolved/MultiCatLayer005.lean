@@ -142,7 +142,7 @@ private theorem coord (hd : IsClosed D) (hn : D.Nonempty) {f : A → ℝ}
       rw [zm x (neg_nonpos.mpr h.le)]
       constructor <;> constructor <;> intro <;> linarith
     · rw [zp x h.ge, zm x (neg_nonpos.mpr h.le)]
-      simp [h.symm]
+      simp only [sub_self, lt_self_iff_false, h.symm, neg_zero, and_self]
     · have := pm x (neg_pos.mpr h)
       rw [zp x h.le]
       constructor <;> constructor <;> intro <;> linarith
@@ -159,7 +159,7 @@ private theorem lift (hd : IsClosed D) (hn : D.Nonempty) (u : C(A, X)) (v : A �
   have ef (a : A) : q (f a) = u a := by
     by_cases ha : a ∈ D
     · exact (congrArg q (ev a ha)).trans (he a ha)
-    · simp [f, ha, hr]
+    · simp only [ha, ↓reduceIte, hr, f]
   have ho (p : Tag) : IsOpen {a | p ∈ signs (f a)} := by
     have h : IsOpen {x : X | p ∈ x.val} :=
       isOpen_iff_isUpperSet.mpr (fun _ _ h hp ↦ h hp)
@@ -190,7 +190,7 @@ private theorem lift (hd : IsClosed D) (hn : D.Nonempty) (u : C(A, X)) (v : A �
       exact le_antisymm (le_of_not_gt (fun hp ↦ (lt_irrefl _) (h₁.mpr hp)))
         (le_of_not_gt (fun hn ↦ by simpa using h₂.mpr (neg_pos.mpr hn)))
     have eq := mem_sphere_zero_iff_norm.mp (f a).property
-    simp [hz] at eq
+    simp only [Nat.reduceAdd, hz, norm_zero, zero_ne_one] at eq
   let g : C(A, S) := ⟨fun a ↦ ⟨‖W a‖⁻¹ • W a, mem_sphere_zero_iff_norm.mpr (by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr (hnW a)),
         inv_mul_cancel₀ (hnW a).ne'])⟩,
@@ -244,11 +244,11 @@ private theorem reflects [Nonempty A] (hd : IsClosed D) {u v : C(A, S)} {b : S}
   have hC : IsClosed C := isClosed_singleton.preimage continuous_fst
   have hT : IsClosed T := hd.preimage continuous_snd
   have eB (p : I × A) (hp : p ∈ B) : F p = u p.2 := by
-    simp [F, show p.1 = 0 from hp]
+    simp only [show p.1 = 0 from hp, zero_ne_one, ↓reduceIte, F]
   have eC (p : I × A) (hp : p ∈ C) : F p = v p.2 :=
     ite_eq_left (show p.1 = 1 from hp)
   have eT (p : I × A) (hp : p ∈ T) : F p = u p.2 := by
-    simp [F, hu _ hp, hv _ hp]
+    simp only [hv _ hp, hu _ hp, ite_self, F]
   have hf : ContinuousOn F (B ∪ T ∪ C) :=
     ((u.continuous.comp continuous_snd).continuousOn.congr (fun p hp ↦
       Or.elim hp (eB p) (eT p))).union_of_isClosed
@@ -284,7 +284,8 @@ private theorem higher : ¬AsphericalSpace X := by
     have h : Cube.boundary (Fin n) =
         ⋃ i : Fin n, (fun x : Fin n → I ↦ x i) ⁻¹' {0, 1} := by
       ext x
-      simp [Cube.boundary]
+      simp only [Cube.boundary, mem_ofPred_eq, mem_iUnion, mem_preimage, mem_insert_iff,
+          mem_singleton_iff]
     rw [h]
     exact isClosed_iUnion_of_finite fun i ↦ (Set.toFinite _).isClosed.preimage (continuous_apply i)
   exact reflects hd u.property v.property (Quotient.exact eq)

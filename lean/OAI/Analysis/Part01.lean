@@ -327,7 +327,7 @@ theorem tendsto_cyclic_target
       0 ≤ 1 / (((q * n + r.val : ℕ) : ℝ) + 1))] using h
   have hindex : (⟨(q * n + r.val) % q, Nat.mod_lt _ hq⟩ : Fin q) = r := by
     apply Fin.ext
-    simp [Nat.add_mod, Nat.mod_eq_of_lt r.isLt]
+    simp only [Nat.add_mod, Nat.mul_mod_right, Nat.mod_eq_of_lt r.isLt, zero_add]
   have h := hclose (q * n + r.val)
   rw [hindex] at h
   exact h.trans hsmall
@@ -958,8 +958,8 @@ abbrev WeakCarrier (K : Set X) :=
 def normToWeak (K : Set X) : K ≃ WeakCarrier K where
   toFun x := ⟨toWeakSpace ℝ X x, by simp⟩
   invFun x := ⟨(toWeakSpace ℝ X).symm x, x.property⟩
-  left_inv x := by ext; simp
-  right_inv x := by ext; simp
+  left_inv x := by ext; simp only [LinearEquiv.symm_apply_apply]
+  right_inv x := by ext; simp only [LinearEquiv.apply_symm_apply]
 
 @[simp] theorem normToWeak_val (K : Set X) (x : K) :
     ((normToWeak K x : WeakCarrier K) : WeakSpace ℝ X) = toWeakSpace ℝ X x := rfl
@@ -1549,7 +1549,7 @@ private theorem eventualRadius_invariant (D : NormalizedMinimalData (X := X))
     hu.eventually (Iio_mem_nhds (half_pos hε))
   filter_upwards [hz.2 (ε / 2) (half_pos hε), hsmall] with n hzn hdef
   have hnon : dist (D.T z : X) (D.T (u n) : X) ≤ dist (z : X) (u n : X) := by
-    simpa [Subtype.dist_eq] using D.nonexpansive.dist_le_mul z (u n)
+    simpa only [Subtype.dist_eq, NNReal.coe_one, one_mul] using D.nonexpansive.dist_le_mul z (u n)
   have htri := dist_triangle (D.T z : X) (D.T (u n) : X) (u n : X)
   rw [dist_eq_norm (D.T (u n) : X) (u n : X)] at htri
   linarith
@@ -1576,7 +1576,7 @@ private theorem centerSet_invariant (D : NormalizedMinimalData (X := X)) (r : �
     have hzv : dist (z : X) (v : X) ≤ r :=
       Metric.mem_closedBall.mp (Set.mem_iInter.mp hz.2 v)
     have hnon : dist (D.T z : X) (D.T v : X) ≤ dist (z : X) (v : X) := by
-      simpa [Subtype.dist_eq] using D.nonexpansive.dist_le_mul z v
+      simpa only [Subtype.dist_eq, NNReal.coe_one, one_mul] using D.nonexpansive.dist_le_mul z v
     exact Metric.mem_closedBall.mpr (by rw [dist_comm]; exact hnon.trans hzv)
   have hw := Metric.mem_closedBall.mp (hball w.property)
   exact Metric.mem_closedBall.mpr (by simpa [dist_comm] using hw)
@@ -1630,7 +1630,7 @@ private theorem one_le_radius_of_bounded_afps (D : NormalizedMinimalData (X := X
     intro x hx y hy
     have hxC : x ∈ centerSet D r := by rw [hC]; exact hx
     exact Metric.mem_closedBall.mp (Set.mem_iInter.mp hxC.2 ⟨y, hy⟩)
-  simpa [D.diam_one] using hdiam
+  simpa only [ge_iff_le, D.diam_one] using hdiam
 
 /-- Every approximate fixed point sequence is diametral at every point of the minimal set. -/
 theorem diametral (D : NormalizedMinimalData (X := X)) (u : ℕ → D.K)
@@ -1748,7 +1748,7 @@ theorem compact_detector (D : NormalizedMinimalData (X := X))
     · intro x hx
       exact hEK (htE x hx)
   have ha_formula : a = (t.card : ℝ)⁻¹ • (∑ x ∈ t, x) := by
-    simp [a, Finset.centerMass]
+    simp only [Finset.centerMass, Finset.sum_const, nsmul_eq_mul, mul_one, id_eq, one_smul, a]
   obtain ⟨δ, hδ, hδbound⟩ :=
     D.uniform_diametral ⟨a, ha⟩ (η := ε / (2 * (t.card : ℝ))) (by positivity)
   refine ⟨δ, hδ, ?_⟩
@@ -1777,7 +1777,8 @@ theorem compact_detector (D : NormalizedMinimalData (X := X))
         mul_le_mul_of_nonneg_left hfar hm.le
   have hdeficit : (∑ x ∈ t, (1 - f ((y : X) - x))) ≤ ε / 2 := by
     rw [Finset.sum_sub_distrib]
-    have hcard : (∑ _x ∈ t, (1 : ℝ)) = (t.card : ℝ) := by simp
+    have hcard : (∑ _x ∈ t, (1 : ℝ)) = (t.card : ℝ) := by simp only [Finset.sum_const,
+        nsmul_eq_mul, mul_one]
     rw [hcard]
     linarith only [hsum_lower]
   have hnet (x : X) (hx : x ∈ t) : 1 - ε / 2 ≤ f ((y : X) - x) := by
@@ -1845,7 +1846,7 @@ def offset (c : Fin n → ℕ) (p : Fin n) : ℕ :=
   ∑ q ∈ Finset.univ.filter (fun q => q < p), c q
 
 @[simp] theorem offset_zero (c : Fin (n + 1) → ℕ) : offset c 0 = 0 := by
-  simp [offset]
+  simp only [offset, not_lt_zero, Finset.filter_false, Finset.sum_empty]
 
 /-- Appending one parent group advances the prefix counter by its size. -/
 theorem offset_succ (c : Fin (n + 1) → ℕ) (p : Fin n) :
@@ -1877,7 +1878,8 @@ theorem offset_add_le_total (c : Fin n → ℕ) (p : Fin n) :
   have hs : insert p (Finset.univ.filter (fun q : Fin n => q < p)) ⊆
       (Finset.univ : Finset (Fin n)) := Finset.subset_univ _
   have h := Finset.sum_le_sum_of_subset (f := c) hs
-  simpa [offset, total, Finset.sum_insert, Nat.add_comm] using h
+  simpa only [offset, Nat.add_comm, total, ge_iff_le, Finset.mem_filter, Finset.mem_univ,
+      lt_self_iff_false, and_false, not_false_eq_true, Finset.sum_insert] using h
 
 theorem offset_add_le_offset (c : Fin n → ℕ) {p q : Fin n} (hpq : p < q) :
     offset c p + c p ≤ offset c q := by
@@ -1890,7 +1892,8 @@ theorem offset_add_le_offset (c : Fin n → ℕ) {p q : Fin n} (hpq : p < q) :
     · exact Finset.mem_filter.mpr
         ⟨Finset.mem_univ _, lt_trans (Finset.mem_filter.mp h).2 hpq⟩
   have h := Finset.sum_le_sum_of_subset (f := c) hs
-  simpa [offset, Finset.sum_insert, Nat.add_comm] using h
+  simpa only [offset, Nat.add_comm, ge_iff_le, Finset.mem_filter, Finset.mem_univ,
+      lt_self_iff_false, and_false, not_false_eq_true, Finset.sum_insert] using h
 
 theorem offset_mono (c : Fin n → ℕ) : Monotone (offset c) := by
   intro p q hpq
@@ -2124,7 +2127,7 @@ def ancestorLE {i j : ℕ} (h : i ≤ j) : T.Node j → T.Node i :=
 
 @[simp] theorem ancestorLE_refl (i : ℕ) :
     T.ancestorLE (Nat.le_refl i) = id := by
-  simp [ancestorLE]
+  simp only [ancestorLE, Nat.leRec_self]
 
 theorem ancestorLE_step {i j : ℕ} (h : i ≤ j) :
     T.ancestorLE (Nat.le_succ_of_le h) = T.ancestorLE h ∘ T.parent j := by
@@ -2139,7 +2142,7 @@ theorem ancestorLE_trans {i j k : ℕ} (hij : i ≤ j) (hjk : j ≤ k) :
     T.ancestorLE (Nat.le_trans hij hjk) =
       T.ancestorLE hij ∘ T.ancestorLE hjk := by
   induction hjk using Nat.leRec with
-  | refl => simp
+  | refl => simp only [ancestorLE_refl, CompTriple.comp_eq]
   | @le_succ_of_le k h ih =>
       rw [T.ancestorLE_step (Nat.le_trans hij h), T.ancestorLE_step h, ih]
       rfl
@@ -2168,7 +2171,7 @@ theorem ancestorLE_trans_apply {i j k : ℕ} (hij : i ≤ j) (hjk : j ≤ k)
 theorem ancestorLE_monotone {i j : ℕ} (h : i ≤ j) :
     Monotone (T.ancestorLE h) := by
   induction h using Nat.leRec with
-  | refl => simpa using (monotone_id : Monotone (id : T.Node i → T.Node i))
+  | refl => simpa only [ancestorLE_refl] using (monotone_id : Monotone (id : T.Node i → T.Node i))
   | @le_succ_of_le j h ih =>
       rw [T.ancestorLE_step h]
       exact ih.comp (T.parent_monotone j)
@@ -2190,7 +2193,7 @@ def descendants {i j : ℕ} (h : i ≤ j) (v : T.Node i) : Finset (T.Node j) :=
 @[simp] theorem mem_descendants {i j : ℕ} (h : i ≤ j) (v : T.Node i)
     (s : T.Node j) :
     s ∈ T.descendants h v ↔ T.ancestorLE h s = v := by
-  simp [descendants]
+  simp only [descendants, Finset.mem_filter, Finset.mem_univ, true_and]
 
 theorem descendants_nonempty {i j : ℕ} (h : i ≤ j) (v : T.Node i) :
     (T.descendants h v).Nonempty := by
@@ -2826,7 +2829,7 @@ def coefficientSet (parent : I → P) : Set (I → ℝ) :=
     [DecidableEq P]
     (parent : I → P) (theta : I → ℝ) (i : I) :
     groupedCoefficient parent theta (parent i) i = theta i := by
-  simp [groupedCoefficient]
+  simp only [groupedCoefficient, ↓reduceIte]
 
 theorem groupedCoefficient_nonneg {I P : Type*}
     [DecidableEq P] (parent : I → P) {theta : I → ℝ}
@@ -2852,7 +2855,8 @@ theorem coefficient_le_one (parent : I → P) {theta : I → ℝ}
 @[simp] theorem zero_mem_coefficientSet {I P : Type*}
     [Fintype I] [DecidableEq P] (parent : I → P) :
     (0 : I → ℝ) ∈ coefficientSet parent := by
-  simp [coefficientSet, coefficientSum, groupedCoefficient]
+  simp only [coefficientSet, coefficientSum, groupedCoefficient, mem_ofPred_eq, Pi.zero_apply,
+      Std.le_refl, implies_true, ite_self, Finset.sum_const_zero, zero_le_one, and_self]
 
 theorem coefficientSet_nonempty (parent : I → P) :
     (coefficientSet parent).Nonempty :=
@@ -2920,7 +2924,7 @@ theorem residualPoint_mem (parent : I → P) {K : Set X} (hK : Convex ℝ K)
     | none => exact sub_nonneg.mpr (htheta.2 p)
     | some i => exact groupedCoefficient_nonneg parent htheta.1 p i
   have hsum : ∑ o : Option I, w o = 1 := by
-    simp [w, Fintype.sum_option, coefficientSum]
+    simp only [coefficientSum, Fintype.sum_option, sub_add_cancel, w]
   have hz : ∀ o ∈ (Finset.univ : Finset (Option I)), z o ∈ K := by
     intro o _
     cases o with
@@ -2928,7 +2932,7 @@ theorem residualPoint_mem (parent : I → P) {K : Set X} (hK : Convex ℝ K)
     | some i => exact hy i
   have hmem := hK.sum_mem hw hsum hz
   rw [residualPoint_eq]
-  simpa [w, z, Fintype.sum_option] using hmem
+  simpa only [Fintype.sum_option] using hmem
 
 /-- Subtracting predictions at two coefficient values cancels the base point exactly. -/
 theorem residualPoint_sub {I P X : Type*} [Fintype I] [DecidableEq P]
@@ -2959,7 +2963,7 @@ theorem residualPoint_norm_sub_le (parent : I → P) {K : Set X}
       by_cases hi : parent i = p
       · simp only [groupedCoefficient, hi, ite_true, norm_smul, Real.norm_eq_abs]
         exact mul_le_of_le_one_right (abs_nonneg _) (hdiam (y i) (hy i) b hb)
-      · simp [groupedCoefficient, hi, abs_nonneg]
+      · simp only [groupedCoefficient, hi, ↓reduceIte, sub_self, zero_smul, norm_zero, abs_nonneg]
 
 /-- The closed norm ball, viewed in the weak topology, is closed. -/
 theorem weaklyClosed_closedBallImage (r : ℝ) :
@@ -3006,7 +3010,8 @@ theorem lipschitz_of_coefficient_bound {I X : Type*}
       intro i _
       rw [Subtype.dist_eq theta eta]
       simpa only [Real.dist_eq] using dist_le_pi_dist theta.val eta.val i
-    _ = (Fintype.card I : ℝ≥0) * dist theta eta := by simp
+    _ = (Fintype.card I : ℝ≥0) * dist theta eta := by simp only [Finset.sum_const,
+        Finset.card_univ, nsmul_eq_mul, NNReal.coe_natCast]
 
 /-- Continuity here has the norm topology on the target. -/
 theorem continuous_of_coefficient_bound {S : Set (I → ℝ)} (f : S → X)
@@ -3268,7 +3273,8 @@ theorem resolvent_one (hKclosed : IsClosed K) (hKconvex : Convex ℝ K)
     resolvent hKclosed hKconvex T hT 1 (by decide) = id := by
   funext a
   apply Subtype.ext
-  simpa using resolvent_equation hKclosed hKconvex T hT 1 (by decide) a
+  simpa only [id_eq, Nat.cast_one, inv_one, one_smul, sub_self, zero_smul,
+      add_zero] using resolvent_equation hKclosed hKconvex T hT 1 (by decide) a
 
 theorem resolvent_nonexpansive (hKclosed : IsClosed K) (hKconvex : Convex ℝ K)
     (T : K → K) (hT : LipschitzWith 1 T) (n : ℕ) (hn : 1 ≤ n) :
@@ -3743,7 +3749,7 @@ theorem legal_get {entries : List R} (h : SequentialHistory legal entries)
     (i : ℕ) (hi : i < entries.length) :
     legal (entries.take i) entries[i] := by
   induction h generalizing i with
-  | nil => simp at hi
+  | nil => simp only [List.length_nil, not_lt_zero] at hi
   | @snoc past entry history step ih =>
       by_cases hp : i < past.length
       · simpa only [List.take_append_of_le_length (Nat.le_of_lt hp), List.getElem_append_left hp]
@@ -3761,7 +3767,7 @@ theorem legal_get {entries : List R} (h : SequentialHistory legal entries)
 theorem take {entries : List R} (h : SequentialHistory legal entries) (n : ℕ) :
     SequentialHistory legal (entries.take n) := by
   induction n with
-  | zero => simpa using (SequentialHistory.nil (legal := legal))
+  | zero => simpa only [List.take_zero] using (SequentialHistory.nil (legal := legal))
   | succ n ih =>
       by_cases hn : n < entries.length
       · rw [← List.take_append_getElem hn]
@@ -3959,7 +3965,7 @@ theorem scaled_path_telescope (W A δ : ℕ → ℝ) (k : ℕ)
   induction k with
   | zero =>
       intro _
-      simp
+      simp only [add_sub_cancel_right, Finset.range_zero, Finset.sum_empty, add_zero, Std.le_refl]
   | succ k ih =>
       intro hstep
       have hprev := ih (fun i hi => hstep i (Nat.lt_trans hi (Nat.lt_succ_self k)))
@@ -4002,7 +4008,7 @@ theorem before_block_scalar_le (W A δ : ℕ → ℝ) (k : ℕ) (e : ℝ)
 theorem dyadic_sum_range (N : ℕ) :
     (∑ d ∈ Finset.range N, (1 / 2 : ℝ) ^ (d + 1)) = 1 - (1 / 2 : ℝ) ^ N := by
   induction N with
-  | zero => simp
+  | zero => simp only [Finset.range_zero, one_div, inv_pow, Finset.sum_empty, pow_zero, sub_self]
   | succ N ih =>
       rw [Finset.sum_range_succ, ih]
       simp only [pow_succ]
@@ -4630,7 +4636,7 @@ theorem le_cumulativeMinimum_iff (k : ℕ) (a : ℝ) :
     a ≤ T.cumulativeMinimum e k ↔
       a ≤ 1 ∧ ∀ i < k, ∀ v : T.Node (i + 1), a ≤ e ⟨i, v⟩ := by
   induction k with
-  | zero => simp [cumulativeMinimum]
+  | zero => simp only [cumulativeMinimum, not_lt_zero, IsEmpty.forall_iff, implies_true, and_true]
   | succ k ih =>
       rw [cumulativeMinimum_succ, le_min_iff, ih, le_levelMinimum_iff]
       constructor
@@ -4671,7 +4677,7 @@ theorem cumulativeMinimum_attained (he : ∀ v, e v ≤ 1) (k : ℕ) :
 def tolerance (k : ℕ) : ℝ := (1 / 2 : ℝ) ^ (k + 1) * T.cumulativeMinimum e k
 
 @[simp] theorem tolerance_zero : T.tolerance e 0 = 1 / 2 := by
-  simp [tolerance]
+  simp only [tolerance, one_div, zero_add, pow_one, cumulativeMinimum_zero, mul_one]
 
 theorem tolerance_pos (he : ∀ v, 0 < e v) (k : ℕ) : 0 < T.tolerance e k :=
   mul_pos (pow_pos (by norm_num) _) (T.cumulativeMinimum_pos e he k)
@@ -5208,7 +5214,7 @@ theorem weakCarrier_set_eq_image (K : Set X) :
   · intro hx
     exact ⟨(toWeakSpace ℝ X).symm x, hx, (toWeakSpace ℝ X).apply_symm_apply x⟩
   · rintro ⟨x, hx, rfl⟩
-    simpa using hx
+    simpa only [mem_ofPred_eq, LinearEquiv.symm_apply_apply] using hx
 
 /-- Transfer actual ambient weak compactness to the separate weak carrier. -/
 theorem WeaklyCompact.compactSpace {K : Set X} (hK : WeaklyCompact K) :

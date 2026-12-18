@@ -1607,7 +1607,7 @@ private lemma D₂Euc_coords_ne {p q : ℝ × ℝ} (hp : p ∈ D₂Euc) (hq : q 
     exact hne rfl
   constructor
   · intro h1
-    dsimp [rotHomeo] at h1
+    dsimp only [rotHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk] at h1
     by_cases hb : b₁ = b₂
     · subst hb
       have ha : (a₁ : ℝ) = (a₂ : ℝ) := by linarith
@@ -1619,7 +1619,7 @@ private lemma D₂Euc_coords_ne {p q : ℝ × ℝ} (hp : p ∈ D₂Euc) (hq : q 
         linarith
       exact irrational_sqrt_two ⟨(a₂ - a₁) / (b₁ - b₂), hrat⟩
   · intro h2
-    dsimp [rotHomeo] at h2
+    dsimp only [rotHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk] at h2
     by_cases ha : a₁ = a₂
     · subst ha
       have hb : (b₁ : ℝ) = (b₂ : ℝ) := by linarith

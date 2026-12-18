@@ -334,7 +334,7 @@ theorem extendIncludeRow {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpa
             Cardinal.mk_iUnion_le_sum_mk
         _ ≤ Cardinal.sum (fun _d : {d : C // ltC d c} => κ) :=
             Cardinal.sum_le_sum _ _ fun d => (hprev d.val d.property).2.2.1
-        _ = #{d : C // ltC d c} * κ := by simp
+        _ = #{d : C // ltC d c} * κ := by simp only [sum_const, lift_eq_id, id_eq]
         _ ≤ κ * κ := by gcongr
         _ = κ := Cardinal.mul_eq_self hκ
     have hlimB_diff : #(lim.B \ φ₀.B : Set (Row κ)) ≤ κ := by
@@ -354,7 +354,7 @@ theorem extendIncludeRow {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {p q : RowSpa
             Cardinal.mk_iUnion_le_sum_mk
         _ ≤ Cardinal.sum (fun _d : {d : C // ltC d c} => κ) :=
             Cardinal.sum_le_sum _ _ fun d => (hprev d.val d.property).2.2.2
-        _ = #{d : C // ltC d c} * κ := by simp
+        _ = #{d : C // ltC d c} * κ := by simp only [sum_const, lift_eq_id, id_eq]
         _ ≤ κ * κ := by gcongr
         _ = κ := Cardinal.mul_eq_self hκ
     by_cases hc_in : c.val ∈ lim.A
@@ -535,7 +535,7 @@ theorem homogeneousSpace_rowSpace {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) :
             Cardinal.mk_iUnion_le_sum_mk
         _ ≤ Cardinal.sum (fun _η : {η : I // η < ξ} => M) :=
             Cardinal.sum_le_sum _ _ fun η => (hprev η.val η.property).1.trans (hη_le_M η)
-        _ = #{η : I // η < ξ} * M := by simp
+        _ = #{η : I // η < ξ} * M := by simp only [sum_const, lift_eq_id, id_eq]
         _ ≤ M * M := by gcongr; exact le_max_right _ _
         _ = M := Cardinal.mul_eq_self hM_inf
     have hlimB_le : #lim.B ≤ M := by
@@ -553,7 +553,7 @@ theorem homogeneousSpace_rowSpace {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) :
             Cardinal.mk_iUnion_le_sum_mk
         _ ≤ Cardinal.sum (fun _η : {η : I // η < ξ} => M) :=
             Cardinal.sum_le_sum _ _ fun η => (hprev η.val η.property).2.trans (hη_le_M η)
-        _ = #{η : I // η < ξ} * M := by simp
+        _ = #{η : I // η < ξ} * M := by simp only [sum_const, lift_eq_id, id_eq]
         _ ≤ M * M := by gcongr; exact le_max_right _ _
         _ = M := Cardinal.mul_eq_self hM_inf
     -- Step 1: include `enum ξ` on the left.
@@ -718,7 +718,7 @@ private theorem exists_delta_system_le {ι R : Type u} [DecidableEq R] {θ : Car
   | 0, I, F, hI, hcard => by
     refine ⟨I, Subset.rfl, hI, ∅, fun i hi j _ _ => ?_⟩
     have hi0 : F i = ∅ := Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero (hcard i hi))
-    simp [hi0]
+    simp only [hi0, Finset.empty_subset, inf_of_le_left]
   | n + 1, I, F, hI, hcard => by
     -- Take a maximal subset `M ⊆ I` whose images under `F` are pairwise disjoint.
     let P : Set (Set ι) :=
@@ -745,7 +745,8 @@ private theorem exists_delta_system_le {ι R : Type u} [DecidableEq R] {θ : Car
           Cardinal.mk_iUnion_le_sum_mk
         have hfin : ∀ i : M, #(F i.val : Set R) ≤ (n + 1 : Cardinal.{u}) := by
           intro i
-          have hmk : #(F i.val : Set R) = ((F i.val).card : Cardinal.{u}) := by simp
+          have hmk : #(F i.val : Set R) = ((F i.val).card : Cardinal.{u}) := by simp only [
+              SetLike.coe_sort_coe, mk_fintype, Fintype.card_coe]
           rw [hmk]
           exact_mod_cast hcard i.val (hMP.1 i.property)
         have hsum_le : Cardinal.sum (fun i : M => #(F i.val : Set R)) ≤
@@ -753,14 +754,14 @@ private theorem exists_delta_system_le {ι R : Type u} [DecidableEq R] {θ : Car
           calc Cardinal.sum (fun i : M => #(F i.val : Set R))
               ≤ Cardinal.sum (fun _i : M => (n + 1 : Cardinal.{u})) :=
                 Cardinal.sum_le_sum _ _ hfin
-            _ = #M * (n + 1 : Cardinal.{u}) := by simp
+            _ = #M * (n + 1 : Cardinal.{u}) := by simp only [sum_const, lift_eq_id, id_eq]
         refine lt_of_le_of_lt (hle.trans hsum_le) ?_
         exact Cardinal.mul_lt_of_lt hθ.aleph0_le hM (by exact_mod_cast hθ.nat_lt (n + 1))
       -- Split off empty `F i` if there are `θ` of them.
       let I₀ : Set ι := {i ∈ I | F i = ∅}
       by_cases hI₀ : θ ≤ #I₀
       · refine ⟨I₀, fun _ h => h.1, hI₀, ∅, fun i hi j _ _ => ?_⟩
-        simp [hi.2]
+        simp only [hi.2, Finset.empty_subset, inf_of_le_left]
       · push Not at hI₀
         let I₁ : Set ι := {i ∈ I | (F i).Nonempty}
         have hI₁ : θ ≤ #I₁ := by
@@ -821,11 +822,11 @@ private theorem exists_delta_system_le {ι R : Type u} [DecidableEq R] {θ : Car
         ext r
         simp only [Finset.mem_inter, Finset.mem_insert]
         by_cases hru : r = u
-        · subst hru; simp [hui, huj]
+        · subst hru; simp only [hui, huj, and_self, true_or]
         · have hmem := Finset.ext_iff.mp (hΔ i hi j hj hij) r
           simp only [G, Finset.mem_inter, Finset.mem_erase, hru, ne_eq, not_false_eq_true,
             true_and] at hmem
-          simp [hru, hmem]
+          simp only [hmem, hru, false_or]
 
 /-- The finite Δ-system lemma for any regular uncountable cardinal `θ`:
 given a family `(F i)_{i ∈ I}` of finite sets with `θ ≤ #I`, there is `J ⊆ I`
@@ -980,7 +981,7 @@ theorem weight_basis_ge_lambda {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
   obtain ⟨α₀⟩ := hne_L
   obtain ⟨i₀⟩ := hne_V
   have hpsi : ∀ _i : ValIdx κ, ∀ s ∈ (Formula.top : Formula (Row κ) (ValIdx κ)).support,
-      s.level < α₀ := fun _ _ hs => by simp at hs
+      s.level < α₀ := fun _ _ hs => by simp only [Formula.support_top, Finset.notMem_empty] at hs
   let r : CopyIdx κ → Row κ := Row.mkOfLevel α₀ (fun _ => Formula.top) hpsi
   have hr_inj : Function.Injective r := Row.mkOfLevel_injective_copy α₀ _ hpsi
   let U : CopyIdx κ → Set (RowSpace κ) := fun c => {x : RowSpace κ | x.val (r c) = BlankOr.val i₀}
@@ -991,10 +992,11 @@ theorem weight_basis_ge_lambda {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
     intro c₁ c₂ hEq
     by_contra hne
     let x := singleTopPoint α₀ hpsi c₁ i₀
-    have hx₁ : x ∈ U c₁ := by simp [U, x, singleTopPoint, r]
+    have hx₁ : x ∈ U c₁ := by simp only [singleTopPoint, mem_ofPred_eq, ↓reduceIte, U, r, x]
     have hx₂ : x ∉ U c₂ := by
       have hrne : r c₂ ≠ r c₁ := fun h => hne (hr_inj h).symm
-      simp [U, x, singleTopPoint, r, hrne, BlankOr.blank_ne_val]
+      simp only [singleTopPoint, mem_ofPred_eq, hrne, ↓reduceIte, BlankOr.blank_ne_val,
+          not_false_eq_true, U, r, x]
     exact hx₂ (hEq ▸ hx₁)
   have hfin_cov : ∀ c : CopyIdx κ, ∃ t : Finset ℬ, U c = ⋃ b ∈ t, b.val := by
     intro c
@@ -1049,7 +1051,7 @@ theorem not_finite_rowSpace {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) : ¬ Finit
   obtain ⟨α₀⟩ := hne_L
   obtain ⟨i₀⟩ := hne_V
   have hpsi : ∀ _i : ValIdx κ, ∀ s ∈ (Formula.top : Formula (Row κ) (ValIdx κ)).support,
-      s.level < α₀ := fun _ _ hs => by simp at hs
+      s.level < α₀ := fun _ _ hs => by simp only [Formula.support_top, Finset.notMem_empty] at hs
   have hinj : Function.Injective (fun c : CopyIdx κ => singleTopPoint α₀ hpsi c i₀) := by
     intro c₁ c₂ hEq
     by_contra hne
@@ -1172,7 +1174,8 @@ private theorem exists_finite_witness {κ : Cardinal.{0}} {U : Set (RowSpace κ)
       refine (Formula.eval_congr ({c} : Formula (Row κ) (ValIdx κ)) ?_).mp hcx
       intro s hs
       have hsc : s ∈ c.image Prod.fst := by
-        simpa [Formula.support] using hs
+        simpa only [Finset.mem_image, Prod.exists, exists_and_right, Bool.exists_bool,
+            exists_eq_right, Formula.support, Finset.singleton_biUnion] using hs
       have hsF : s ∈ F := Finset.mem_biUnion.mpr ⟨s, hsc, mem_supportClosure_self x s⟩
       exact (hyF s hsF).symm
     have hyW : y.val ∈ W := hcW hcy
@@ -1203,9 +1206,11 @@ theorem cellularity_le_kappa {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
   have hfun_lt : #(Δ → BlankOr (ValIdx κ)) < Order.succ κ := by
     rw [Cardinal.mk_pi]
     calc Cardinal.prod (fun _ : Δ => #(BlankOr (ValIdx κ)))
-        = κ ^ #(Δ : Set (Row κ)) := by simp [hD_mk]
+        = κ ^ #(Δ : Set (Row κ)) := by simp only [hD_mk, prod_const, lift_eq_id, id_eq, mk_fintype,
+            Fintype.card_coe, power_natCast, SetLike.coe_sort_coe]
       _ = κ ^ (Δ.card : Cardinal.{0}) := by
-          have hmk : #(Δ : Set (Row κ)) = (Δ.card : Cardinal.{0}) := by simp
+          have hmk : #(Δ : Set (Row κ)) = (Δ.card : Cardinal.{0}) := by simp only [
+              SetLike.coe_sort_coe, mk_fintype, Fintype.card_coe]
           rw [hmk]
       _ ≤ κ := by
           have hpow : ∀ n : ℕ, κ ^ (n : Cardinal.{0}) ≤ κ := by
@@ -1236,7 +1241,7 @@ theorem cellularity_le_kappa {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
     else if r ∈ F U₂.val then (x U₂.val).val r
     else BlankOr.blank
   have hy₁ : ∀ r ∈ F U₁.val, yRaw r = (x U₁.val).val r := fun r hr => by
-    simp [yRaw, hr]
+    simp only [hr, ↓reduceIte, yRaw]
   have hy₂ : ∀ r ∈ F U₂.val, yRaw r = (x U₂.val).val r := fun r hr => by
     by_cases hr₁ : r ∈ F U₁.val
     · have hrΔ : r ∈ Δ := hinter ▸ Finset.mem_inter.mpr ⟨hr₁, hr⟩
@@ -1244,7 +1249,7 @@ theorem cellularity_le_kappa {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ)
       have h2 := congrFun hU₂ ⟨r, hrΔ⟩
       simp only [yRaw, hr₁, ↓reduceIte]
       exact h1.trans h2.symm
-    · simp [yRaw, hr₁, hr]
+    · simp only [hr₁, ↓reduceIte, hr, yRaw]
   let y : RowSpace κ := ⟨yRaw, fun r i hyri => by
     by_cases hr₁ : r ∈ F U₁.val
     · exact hF_sat U₁.val yRaw hy₁ r hr₁ i hyri
@@ -1270,13 +1275,13 @@ theorem exists_pairwiseDisjoint_open_kappa {κ : Cardinal.{0}} (hκ : ℵ₀ ≤
   obtain ⟨α₀⟩ := hne_L
   obtain ⟨c₀⟩ := hne_C
   have hpsi : ∀ _i : ValIdx κ, ∀ s ∈ (Formula.top : Formula (Row κ) (ValIdx κ)).support,
-      s.level < α₀ := fun _ _ hs => by simp at hs
+      s.level < α₀ := fun _ _ hs => by simp only [Formula.support_top, Finset.notMem_empty] at hs
   let r₀ : Row κ := Row.mkOfLevel α₀ (fun _ => Formula.top) hpsi c₀
   let V : ValIdx κ → Set (RowSpace κ) := fun i => {x : RowSpace κ | x.val r₀ = BlankOr.val i}
   have hV_inj : Function.Injective V := by
     intro i₁ i₂ hEq
     have hx₁ : singleTopPoint α₀ hpsi c₀ i₁ ∈ V i₁ := by
-      simp [V, singleTopPoint, r₀]
+      simp only [singleTopPoint, mem_ofPred_eq, ↓reduceIte, V, r₀]
     have hx₂ : singleTopPoint α₀ hpsi c₀ i₁ ∈ V i₂ := hEq ▸ hx₁
     simp only [V, singleTopPoint, r₀, mem_ofPred_eq, ↓reduceIte] at hx₂
     exact BlankOr.val_injective hx₂
@@ -1315,14 +1320,14 @@ private lemma formula_map_comp_id {R V : Type} (e : R ≃ R) (φ : Formula R V) 
     ext l
     simp only [Finset.mem_image]
     constructor
-    · rintro ⟨_, ⟨l', hl', rfl⟩, rfl⟩; simpa using hl'
+    · rintro ⟨_, ⟨l', hl', rfl⟩, rfl⟩; simpa only [Equiv.symm_apply_apply, Prod.mk.eta] using hl'
     · intro hl; exact ⟨(e l.1, l.2.1, l.2.2), ⟨l, hl, rfl⟩, by simp⟩
   · intro hcl
     refine ⟨_, ⟨cl, hcl, rfl⟩, ?_⟩
     ext l
     simp only [Finset.mem_image]
     constructor
-    · rintro ⟨_, ⟨l', hl', rfl⟩, rfl⟩; simpa using hl'
+    · rintro ⟨_, ⟨l', hl', rfl⟩, rfl⟩; simpa only [Equiv.symm_apply_apply, Prod.mk.eta] using hl'
     · intro hl; exact ⟨(e l.1, l.2.1, l.2.2), ⟨l, hl, rfl⟩, by simp⟩
 
 private noncomputable def formulaEquiv {R V : Type} (e : R ≃ R) :
@@ -1389,13 +1394,13 @@ private noncomputable def permHomeo {κ : Cardinal.{0}} (σ : CopyIdx κ ≃ Cop
     simp only [Equiv.apply_symm_apply] at h
     exact h (by
       have hcomp : (fun s => x.val ((permRow σ).symm s)) ∘ permRow σ = x.val := by
-        ext s; simp
+        ext s; simp only [Function.comp_apply, Equiv.symm_apply_apply]
       rwa [hcomp])⟩
   invFun x := ⟨fun r => x.val (permRow σ r), fun r i hri => by
     have hsat := x.property (permRow σ r) i hri
     exact (permRow_eval σ r i x.val).mp hsat⟩
-  left_inv x := by ext r; simp
-  right_inv x := by ext r; simp
+  left_inv x := by ext r; simp only [Equiv.symm_apply_apply]
+  right_inv x := by ext r; simp only [Equiv.apply_symm_apply]
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
     rw [continuous_pi_iff]
@@ -1443,13 +1448,13 @@ theorem not_torsionHomeomorphismGroup_rowSpace {κ : Cardinal.{0}} (hκ : ℵ₀
         by_cases h : ∃ z : ℤ, emb z = c
         · obtain ⟨z, rfl⟩ := h
           rw [hσ_emb, hσinv_emb]
-          simp
-        · simp [σ_fun, σ_inv, h]
+          simp only [add_sub_cancel_right]
+        · simp only [h, ↓reduceDIte, σ_inv, σ_fun]
       right_inv := fun c => by
         by_cases h : ∃ z : ℤ, emb z = c
         · obtain ⟨z, rfl⟩ := h
           rw [hσinv_emb, hσ_emb]
-          simp
+          simp only [sub_add_cancel]
         · simp [σ_fun, σ_inv, h] }
   -- Check that `(permHomeo σ)^[n]` shifts `singleTopPoint (emb 0)` to `singleTopPoint (emb n)`!
   have hne_L : Nonempty (Level κ) := by
@@ -1461,7 +1466,7 @@ theorem not_torsionHomeomorphismGroup_rowSpace {κ : Cardinal.{0}} (hκ : ℵ₀
   obtain ⟨α₀⟩ := hne_L
   obtain ⟨i₀⟩ := hne_V
   have hpsi : ∀ _i : ValIdx κ, ∀ s ∈ (Formula.top : Formula (Row κ) (ValIdx κ)).support,
-      s.level < α₀ := fun _ _ hs => by simp at hs
+      s.level < α₀ := fun _ _ hs => by simp only [Formula.support_top, Finset.notMem_empty] at hs
   have hshift_one : ∀ z : ℤ,
       permHomeo σ (singleTopPoint α₀ hpsi (emb z) i₀) =
         singleTopPoint α₀ hpsi (emb (z + 1)) i₀ := by
@@ -1480,7 +1485,7 @@ theorem not_torsionHomeomorphismGroup_rowSpace {κ : Cardinal.{0}} (hκ : ℵ₀
         singleTopPoint α₀ hpsi (emb (n : ℤ)) i₀ := by
     intro n
     induction n with
-    | zero => simp
+    | zero => simp only [Function.iterate_zero, id_eq, CharP.cast_eq_zero]
     | succ m ih =>
       rw [Function.iterate_succ_apply', ih, hshift_one, Nat.cast_succ]
   obtain ⟨n, hn_pos, hn_id⟩ := htors.out (permHomeo σ)

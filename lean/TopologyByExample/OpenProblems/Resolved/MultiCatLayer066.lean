@@ -319,7 +319,7 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp0502
 /-- The size of a scaled coordinate. -/
 def width (i : ℕ) : ℝ := N i
 
-theorem width_zero : width 0 = 1 := by simp [width, N]
+theorem width_zero : width 0 = 1 := by simp only [width, N, Nat.cast_one]
 
 theorem width_one (i : ℕ) : 1 ≤ width i := by
   unfold width
@@ -328,7 +328,7 @@ theorem width_one (i : ℕ) : 1 ≤ width i := by
 theorem width_pos (i : ℕ) : 0 < width i := zero_lt_one.trans_le (width_one i)
 
 theorem width_succ (i : ℕ) : width (i + 1) = width i * deg i := by
-  simp [width, N]
+  simp only [width, N, Nat.cast_mul]
 
 theorem six_dvd_deg (i : ℕ) : 6 ∣ deg i :=
   (show Nat.Coprime 2 3 by decide).mul_dvd_of_dvd_of_dvd
@@ -361,7 +361,7 @@ theorem coord_mem (i : ℕ) (x : Base) : coord i x ∈ Icc 0 (width i) :=
 
 theorem coord_zero (x : Base) : coord 0 x = (x.val 0 : ℝ) := by
   change width 0 * _ = _
-  simp [width, N]
+  simp only [width, N, Nat.cast_one, one_mul]
 
 theorem coord_ext {x y : Base} (h : ∀ i, coord i x = coord i y) : x = y := by
   exact Subtype.ext (funext fun i => Subtype.ext (mul_left_cancel₀ (width_pos i).ne' (h i)))
@@ -430,7 +430,7 @@ theorem coord_le {i j : ℕ} (h : i ≤ j) (x : Base) : coord i x = saw i (coord
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
   change width i * (x.val i : ℝ) =
     width i * fold (width (i + d) * (x.val (i + d) : ℝ) / width i)
-  have hw : width (i + d) = width i * Nrel i d := by simp [width, N_add i d]
+  have hw : width (i + d) = width i * Nrel i d := by simp only [width, N_add i d, Nat.cast_mul]
   rw [coord_eq_gfold_Nrel x i d, coe_gfold, hw, mul_assoc,
     mul_div_cancel_left₀ _ (width_pos i).ne']
 
@@ -456,7 +456,8 @@ theorem diam_le_of_saw_omits {i : ℕ} {I : Set ℝ} (hc : IsConnected I) {s : �
   have aux (x y : ℝ) (hx : x ∈ I) (hy : y ∈ I) : y - x ≤ 2 * width i := by
     by_contra! h
     let k := ⌊(x - s) / (2 * width i)⌋ + 1
-    have hk : (k : ℝ) = ↑⌊(x - s) / (2 * width i)⌋ + (1 : ℝ) := by simp [k]
+    have hk : (k : ℝ) = ↑⌊(x - s) / (2 * width i)⌋ + (1 : ℝ) := by simp only [Int.cast_add,
+        Int.cast_one, k]
     have ha := (div_lt_iff₀ (by positivity : 0 < 2 * width i)).mp
       (Int.lt_floor_add_one ((x - s) / (2 * width i)))
     have hb := (le_div_iff₀ (by positivity : 0 < 2 * width i)).mp
@@ -630,7 +631,7 @@ theorem speed (h : Regular w) (i : ℕ) (hi : i < w.length)
     exact_mod_cast h.edge i hi
   push_cast at he
   have lip (a b : ℝ) : dist (w.realization a) (w.realization b) ≤ dist a b := by
-    simpa using w.lipschitz_realization.dist_le_mul a b
+    simpa only [NNReal.coe_one, one_mul] using w.lipschitz_realization.dist_le_mul a b
   suffices ∀ a b : ℝ, (i : ℝ) ≤ a → a ≤ b → b ≤ i + 1 →
       dist (w.realization a) (w.realization b) = dist a b by
     rw [← Real.dist_eq, ← Real.dist_eq]
@@ -843,7 +844,7 @@ theorem not_compact : ¬CompactSpace (X m) := by
     have hab : a.val ≤ b := Finset.le_sup (f := id) a.property
     rcases hab.lt_or_eq with h|h
     · exact Tower.eventually_prefix _ _ h
-    · exact Filter.Eventually.of_forall fun _ ↦ by simp [h]
+    · exact Filter.Eventually.of_forall fun _ ↦ by simp only [h, List.prefix_rfl]
   obtain ⟨n,hn⟩ := ((Filter.eventually_all).mpr incl).exists
   obtain ⟨z,hz⟩ := cyl_nonempty m (Tower.row b n)
   let x := liftGraph m hi n z

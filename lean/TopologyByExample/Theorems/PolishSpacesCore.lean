@@ -973,7 +973,7 @@ theorem zeroDimensional_lindelof_coveringDimLe_zero [LindelofSpace X] [ZeroDimen
          isOpen_biUnion fun k _ ↦ (hCcl (g k)).isOpen⟩
       have heq : (⋃ k < n, C (g k)) = ⋃ k ∈ Finset.range n, C (g k) := by
         ext x; simp only [mem_iUnion, exists_prop, Finset.mem_range]
-      dsimp [D]
+      dsimp only [D]
       rw [heq]
       exact (hCcl (g n)).diff hfin
     have hDdisj : Pairwise (Disjoint on D) := by
@@ -1745,7 +1745,7 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
   have hab : a < b := by
     have h1 := hεZlt n
     have h2 := hεZlt (n + 1)
-    dsimp [a, b]
+    dsimp only [a, b]
     linarith
   have hcov_ab : Icc a b ⊆ ⋃ i, U i := by rw [hUcov]; exact subset_univ _
   obtain ⟨δ, hδpos, hLeb⟩ := lebesgue_number_lemma_of_metric isCompact_Icc hUo hcov_ab
@@ -1783,7 +1783,7 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
     refine ⟨i, fun x hx ↦ hi ?_⟩
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
     simp only [J, mem_Ioo] at hx
-    dsimp [mid]
+    dsimp only [mid]
     constructor <;> linarith [hx.1, hx.2, hstep_δ]
   choose c hc using hJsubU
   have hmul : ((N : ℝ) + 1) * step = b - a := mul_div_cancel₀ _ hNpos.ne'
@@ -1869,7 +1869,7 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
     by_contra hne0
     have hk1 : (1 : ℝ) ≤ (k.val : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hne0
     have : step ≤ (k.val : ℝ) * step := by nlinarith
-    dsimp [a] at hx
+    dsimp only [a] at hx
     linarith
   · intro k x hx hgt
     simp only [J, mem_Ioo] at hx
@@ -1878,7 +1878,7 @@ private theorem real_open_cover_block {m : ℕ} (U : Fin m → Set ℝ) (hUo : �
     have hk1 : ((k.val : ℝ) + 1) ≤ (N : ℝ) := by exact_mod_cast hklt
     have : ((k.val : ℝ) + 1) * step ≤ (N : ℝ) * step := by nlinarith
     have hNstep : (N : ℝ) * step = b - a - step := by linarith
-    dsimp [a, b] at hx hNstep
+    dsimp only [b, a] at hx hNstep
     linarith
 
 /-- Every open interval cover of `ℝ` (with finitely many open sets) admits an open refinement of
@@ -2368,7 +2368,7 @@ private noncomputable def realSquash (t : ℝ) : ℝ := t / (1 + |t|)
 
 private theorem realSquash_bounds (t : ℝ) : -1 < realSquash t ∧ realSquash t < 1 := by
   have hpos : 0 < 1 + |t| := by positivity
-  dsimp [realSquash]
+  dsimp only [realSquash]
   constructor
   · rw [lt_div_iff₀ hpos]
     have := neg_abs_le t
@@ -2381,7 +2381,7 @@ private theorem realSquash_strictMono : StrictMono realSquash := by
   intro a b hab
   have ha : 0 < 1 + |a| := by positivity
   have hb : 0 < 1 + |b| := by positivity
-  dsimp [realSquash]
+  dsimp only [realSquash]
   rw [div_lt_div_iff₀ ha hb]
   rcases le_or_gt 0 a with ha0 | ha0
   · have hb0 : 0 ≤ b := ha0.trans hab.le
@@ -2398,7 +2398,7 @@ private theorem realSquash_rat_dense {u v : ℝ} (hu : -1 < u) (huv : u < v) (hv
   let inv : ℝ → ℝ := fun y ↦ y / (1 - |y|)
   have hinv_eq : ∀ y : ℝ, -1 < y → y < 1 → realSquash (inv y) = y := fun y hy1 hy2 ↦ by
     have h1 : 0 < 1 - |y| := by rw [sub_pos, abs_lt]; exact ⟨hy1, hy2⟩
-    dsimp [realSquash, inv]
+    dsimp only [realSquash, inv]
     rw [abs_div, abs_of_pos h1]
     have hsum : 1 + |y| / (1 - |y|) = 1 / (1 - |y|) := by field_simp [h1.ne']; ring
     rw [hsum]

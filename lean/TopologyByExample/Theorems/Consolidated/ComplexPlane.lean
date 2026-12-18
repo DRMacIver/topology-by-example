@@ -339,7 +339,7 @@ private def diskMap (a : CellAttach Y S d) (v : Fin d → ℝ) : Y := by
 
 private theorem diskMap_eq (a : CellAttach Y S d) {v : Fin d → ℝ}
     (h : v ∈ closedBall 0 1) : diskMap a v = a.φ ⟨v, h⟩ := by
-  simp [diskMap, h]
+  simp only [diskMap, h, ↓reduceDIte]
 
 private theorem diskMap_open (a : CellAttach Y S d) (v : ball (0 : Fin d → ℝ) 1) :
     diskMap a v.val = (a.eBall v).val :=
@@ -594,7 +594,9 @@ private theorem homogeneous_ne (x : E) : homogeneous x ≠ 0 := by
     · exact congrFun h 2
   have hx : x = 0 := affineLinear.injective (by rw [hz, map_zero])
   subst x
-  simpa [homogeneous, height] using congrFun h 0
+  simpa only [homogeneous, height, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+      zero_pow, sub_zero, Real.sqrt_one, Complex.ofReal_one, Fin.isValue, map_zero, Pi.zero_apply,
+      Matrix.cons_val_zero, one_ne_zero] using congrFun h 0
 
 private def characteristic (x : E) : Plane := mk ℂ (homogeneous x) (homogeneous_ne x)
 
@@ -610,9 +612,10 @@ private theorem characteristic_continuous : Continuous characteristic := by
 
 private theorem characteristic_boundary (x : E) (hx : x ∈ sphere (0 : E) 1) :
     characteristic x ∈ A := by
-  have hn : ‖x‖ = 1 := by simpa [mem_sphere] using hx
+  have hn : ‖x‖ = 1 := by simpa only [mem_sphere_iff_norm, sub_zero] using hx
   rw [characteristic, mk_mem_A_iff]
-  simp [homogeneous, height, hn]
+  simp only [homogeneous, height, hn, one_pow, sub_self, Real.sqrt_zero, Complex.ofReal_zero,
+      Fin.isValue, Matrix.cons_val_zero]
 
 private def interiorChart : ball (0 : E) 1 ≃ₜ (Aᶜ : Set Plane) :=
   Homeomorph.unitBall.symm.trans (affineLinear.toHomeomorph.trans affineChart)
@@ -732,7 +735,9 @@ private theorem continuous_multiply : Continuous multiply := by
 /-- Both coordinate axes map by the inclusion of the projective line. -/
 theorem polynomial : ∃ (μ : C(Line × Line, Plane)) (o : Line),
     (∀ x, μ (o, x) = incl x) ∧ ∀ x, μ (x, o) = incl x := by
-  have ho : (![0, 1] : Fin 2 → ℂ) ≠ 0 := by simp
+  have ho : (![0, 1] : Fin 2 → ℂ) ≠ 0 := by simp only [Nat.succ_eq_add_one, Nat.reduceAdd, ne_eq,
+      Matrix.cons_eq_zero_iff, one_ne_zero, Matrix.zero_empty, and_true, and_false,
+      not_false_eq_true]
   refine ⟨⟨multiply, continuous_multiply⟩, mk ℂ _ ho, ?_, ?_⟩
   · intro x
     induction x using Projectivization.ind with
@@ -740,14 +745,18 @@ theorem polynomial : ∃ (μ : C(Line × Line, Plane)) (o : Line),
       dsimp only [incl, ContinuousMap.coe_mk]
       rw [multiply_mk, map_mk, mk_eq_mk_iff']
       refine ⟨1, ?_⟩
-      simp [coeffs, insertZero]
+      simp only [insertZero, Fin.isValue, LinearMap.coe_mk, AddHom.coe_mk, one_smul, coeffs,
+          Matrix.cons_val_zero, zero_mul, Matrix.cons_val_one, Matrix.cons_val_fin_one, one_mul,
+          zero_add]
   · intro x
     induction x using Projectivization.ind with
     | h v hv =>
       dsimp only [incl, ContinuousMap.coe_mk]
       rw [multiply_mk, map_mk, mk_eq_mk_iff']
       refine ⟨1, ?_⟩
-      simp [coeffs, insertZero]
+      simp only [insertZero, Fin.isValue, LinearMap.coe_mk, AddHom.coe_mk, one_smul, coeffs,
+          Matrix.cons_val_zero, mul_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, mul_one,
+          add_zero]
 
 end TopologyByExample.ComplexPlane
 
@@ -958,9 +967,11 @@ private theorem reduced_product [PathConnectedSpace X]
         rw [hu, ← h, hc_bd]
       · obtain ⟨u, hu⟩ := low_boundary hv y hy hb n (by omega)
         have hpar : bd (parity (part m x)) = 0 := by
-          simpa [bd_part_of_bd_eq_zero x hx m] using (parity_bd (part m x)).symm
+          simpa only [bd_part_of_bd_eq_zero x hx m, map_zero,
+              neg_eq_zero] using (parity_bd (part m x)).symm
         have h : bd (F.app g g (parity (part m x)) u) = F.app g g (part m x) (bd u) := by
-          simp [F.boundary, diff_apply, hpar]
+          simp only [F.boundary, diff_apply, hpar, map_zero, LinearMap.zero_apply, parity_parity,
+              zero_add]
         rw [hu, ← h, hc_bd]
     · let z := F.app g g (part m x) (part n y)
       have he : part (m + n) z = z :=
@@ -1013,15 +1024,15 @@ theorem axes [PathConnectedSpace X] (hv : Subsingleton (SingularHomology ℚ X 1
         simpa [w, g] using hc_projectedLeft F 2 u (pt o) hu (bd_pt _)]
   let X' := x - aug x • pt o
   let Y' := y - aug y • pt o
-  have hx' : bd X' = 0 := by simp [X', hx]
-  have hy' : bd Y' = 0 := by simp [Y', hy]
+  have hx' : bd X' = 0 := by simp only [map_sub, hx, map_smul, bd_pt, smul_zero, sub_self, X']
+  have hy' : bd Y' = 0 := by simp only [map_sub, hy, map_smul, bd_pt, smul_zero, sub_self, Y']
   have h : a (F.app g g X' Y') = 0 := by
     rw [LinearMap.comp_apply, hc_push _ _ _ (by simp [F.boundary, diff_apply, hx', hy'])]
     have hz := reduced_product hv F X' Y' hx' hy' (by simp [X']) (by simp [Y'])
     rw [show hc 2 (F.app g g X' Y') = 0 from hz, map_zero]
   have hp : hc 2 (push i (pt o : Total ℚ X)) = 0 := by
     rw [← hc_inc_proj]
-    simp [pt, proj_gen_of_ne (by decide : 0 ≠ 2)]
+    simp only [pt, push_gen, ContinuousMap.comp_const, proj_gen_of_ne (by decide : 0 ≠ 2), map_zero]
   simp only [X', Y', map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply,
     left _ hy, left _ (bd_pt _), right _ hx, hp, smul_zero, sub_zero] at h
   rw [sub_sub, sub_eq_zero] at h
@@ -1162,7 +1173,7 @@ private theorem trace_action {V : Type} [AddCommGroup V] [Module ℚ V]
     rw [map_smul, ← ha, smul_comm]
     rfl
   rw [he, map_smul, LinearMap.trace_id, hd]
-  simp
+  simp only [LinearMap.smul_apply, LinearMap.id_coe, id_eq, Nat.cast_one, smul_eq_mul, mul_one]
 
 /-- Pairing a cocycle with the image of a cycle in a degree of rank one. -/
 theorem eval_push {n : ℕ} (hd : Module.finrank ℚ (SingularHomology ℚ X n) = 1)
@@ -1170,8 +1181,9 @@ theorem eval_push {n : ℕ} (hd : Module.finrank ℚ (SingularHomology ℚ X n) 
     (z : Total ℚ X) (hz : bd z = 0) (hn : part n z = z) :
     b (push f z) = tr f n * b z := by
   let c := push f z - tr f n • z
-  have hcyc : bd c = 0 := by simp [c, hz]
-  have hpart : part n c = c := by simp [c, part_push, hn]
+  have hcyc : bd c = 0 := by simp only [map_sub, bd_push, hz, map_zero, map_smul, smul_zero,
+      sub_self, c]
+  have hpart : part n c = c := by simp only [map_sub, part_push, hn, map_smul, c]
   have hzero : hc n c = 0 := by
     rw [show c = push f z - tr f n • z from rfl, map_sub, hc_push n f z hz, map_smul, sub_eq_zero]
     exact trace_action hd (singularHomologyMap ℚ f n).hom _
@@ -1183,16 +1195,16 @@ theorem eval_push {n : ℕ} (hd : Module.finrank ℚ (SingularHomology ℚ X n) 
 /-- An even-degree homology functional is unchanged by the chain parity involution. -/
 theorem parity_two (x : Total ℚ X) : hc 2 (parity x) = hc 2 x := by
   induction x using total_induction with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | smul r a ha => simp only [map_smul, ha]
   | single m p =>
     by_cases h : m = 2
     · subst m
-      simp [parity_gen]
+      simp only [parity_gen, even_two, Even.neg_pow, one_pow, one_smul]
     · have hw : hc 2 (gen p : Total ℚ X) = 0 := by
         rw [← hc_inc_proj 2, proj_gen_of_ne h, map_zero, map_zero]
-      simp [parity_gen, hw]
+      simp only [parity_gen, map_smul, hw, smul_zero]
 
 end TopologyByExample.ComplexPlane
 
@@ -1238,8 +1250,11 @@ theorem trace_square (h₁ : Subsingleton (SingularHomology ℚ X 1))
   obtain ⟨e⟩ := Module.nonempty_linearEquiv_of_finrank_eq_one h₂
   obtain ⟨v, hv⟩ := hi (e 1)
   let a : Total ℚ Y →ₗ[ℚ] ℚ := e.symm.toLinearMap.comp (hc 2)
-  have ha (w) : a (bd w) = 0 := by simp [a]
-  have heven (w) : a (parity w) = (-1 : ℚ) ^ 2 * a w := by simp [a, parity_two]
+  have ha (w) : a (bd w) = 0 := by simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+      Function.comp_apply, hc_bd, map_zero, a]
+  have heven (w) : a (parity w) = (-1 : ℚ) ^ 2 * a w := by simp only [LinearMap.coe_comp,
+      LinearEquiv.coe_toLinearMap, Function.comp_apply, parity_two, even_two, Even.neg_pow,
+      one_pow, one_mul, a]
   have hcap := exists_cap a ha 2 heven (i o)
   rw [neg_one_sq] at hcap
   obtain ⟨D⟩ := hcap
@@ -1256,7 +1271,8 @@ theorem trace_square (h₁ : Subsingleton (SingularHomology ℚ X 1))
   obtain ⟨F⟩ := exists_cross ℚ X
   let j := ContinuousMap.id X
   let w := F.app j j z z
-  have hw : bd w = 0 := by simp [w, F.boundary, diff_apply, hz]
+  have hw : bd w = 0 := by simp only [F.boundary, diff_apply, hz, map_zero, LinearMap.zero_apply,
+      add_zero, w]
   have hw₄ : part 4 w = w := F.degree j j 2 2 z z hz₂ hz₂
   have sq (g : C(X × X, Y)) (u : C(X, Y)) (gl : ∀ x, g (o, x) = u x)
       (gr : ∀ x, g (x, o) = u x) : b (push g w) = 2 * (a (push u z)) ^ 2 := by

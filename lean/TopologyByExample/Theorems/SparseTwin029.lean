@@ -61,7 +61,7 @@ private def box (n : ℕ) : C(Fin n → I, Disk n) := by
   rw [mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg zero_le_one]
   intro i
   rw [Real.norm_eq_abs, abs_le]
-  dsimp [f]
+  dsimp only [f]
   constructor <;> linarith [(u i).property.1, (u i).property.2]
 
 private def unbox (n : ℕ) : C(Disk n, Fin n → I) := by
@@ -131,7 +131,7 @@ private lemma extend_disk {n : ℕ} (g : C(Disk n, X)) (F : Disk n → C(I, X))
   let H : Disk n × I → X := fun p ↦ if p.2 = 0 then g p.1 else F p.1 p.2
   have heq : ∀ p ∈ S, H p = F p.1 p.2 := by
     intro p hp
-    dsimp [H]
+    dsimp only [H]
     split
     · next e => rw [e]; exact (hz p.1 hp).symm
     · rfl
@@ -194,12 +194,12 @@ private lemma fill_disk {n : ℕ} (x : X) (h : Subsingleton (HomotopyGroup.Pi n 
     exact (ite_eq_left (show (0 : I) ≤ a from a.property.1)).trans (hG0 v)
   · intro v t ht
     change H (v, t) = _
-    dsimp [H]
+    dsimp only [H]
     rw [ite_eq_right (not_le.mpr (hab.trans_le ht)), hsb t ht, hK1]
   · intro v hv
     ext t
     change H (v, t) = _
-    dsimp [H]
+    dsimp only [H]
     split
     · exact hGS v hv t
     · next ht => exact (hKS v hv _).trans (he v hv t (le_of_not_ge ht)).symm
@@ -298,7 +298,7 @@ private lemma extend_cells (s : Stage f x n) (H : ∀ _ : Cell Y n, C(Disk n, C(
     have hji : i = j := by
       have h := eq_of_not_disjoint_openCell (j := i) (i := j)
         (Set.not_disjoint_iff.mpr ⟨charMap j v, ⟨w.val, hw, heq⟩, ⟨v.val, hv, rfl⟩⟩)
-      simpa using h
+      simpa only [Sigma.mk.injEq, heq_eq_eq, true_and] using h
     subst i
     have hwv : w = v := Subtype.ext ((RelCWComplex.map n j).injOn
       (by rw [source_eq]; exact hw) (by rw [source_eq]; exact hv) heq)
@@ -491,12 +491,14 @@ theorem of_zero_higher (h0 : Module.Finite K (SingularHomology K X 0))
   bounded := (eventually_ge_atTop 1).mono h
   value := Eventually.of_forall fun n ↦ by
     induction n with
-    | zero => simp [partialEuler, hz]
+    | zero => simp only [partialEuler, zero_add, Finset.range_one, Int.reduceNeg,
+        Finset.sum_singleton, pow_zero, hz, one_mul]
     | succ n ih =>
       have := h _ (Nat.succ_pos n)
       unfold partialEuler at *
       rw [Finset.sum_range_succ, ih]
-      simp [Module.finrank_zero_of_subsingleton]
+      simp only [Int.reduceNeg, finrank_zero_of_subsingleton, CharP.cast_eq_zero, mul_zero,
+          add_zero]
 
 theorem of_acyclic [h : RationallyAcyclicSpace X] : HasEulerOver ℚ X 1 := by
   have := h.pathConnected
@@ -558,7 +560,8 @@ private lemma sum_formula
     have hh := h 0
     rw [LinearMap.range_eq_top.mpr (mayerVietoris_surjective_zero K hu hv hc),
       finrank_top] at hh
-    simpa [partialEuler] using hh.symm
+    simpa only [partialEuler, zero_add, Finset.range_one, Int.reduceNeg, Finset.sum_singleton,
+        pow_zero, one_mul, Nat.reduceAdd] using hh.symm
   | succ n ih =>
     have := fX (n + 1)
     have hr := rank_exact (mayerVietoris_exact_right K hu hv hc n)
@@ -599,7 +602,7 @@ theorem union {a b c : ℤ} (hU : HasEulerOver K U a) (hV : HasEulerOver K V b)
   · filter_upwards [hU.value, hV.value, hI.value, hI.bounded] with n ha hb hd hn
     rw [sum_formula hu hv hc hU.finite hV.finite hI.finite hX n, ha, hb, hd]
     rw [Module.finrank_zero_of_subsingleton]
-    simp
+    simp only [Int.reduceNeg, CharP.cast_eq_zero, mul_zero, add_zero]
 
 end Union
 
@@ -887,7 +890,7 @@ private theorem attach {Y : Type u} [TopologicalSpace Y] [T2Space Y]
       have hc : IsClosed (Aᶜ : Set Y) := by
         rw [ca.compl_eq_singleton_zero]
         exact isClosed_singleton
-      simpa using hc.isOpen_compl
+      simpa only [compl_compl] using hc.isOpen_compl
     have : IsEmpty ↥(A ∩ Aᶜ : Set Y) := ⟨fun z ↦ z.property.2 z.property.1⟩
     exact union hu hv (union_compl_self A) hA hg (discrete _)
   | succ k =>
@@ -969,7 +972,7 @@ theorem covering_compact_cw_euler_all (X : Type u) [TopologicalSpace X] [hX : CW
     exact ⟨Equiv.ofUnique _ _⟩
   obtain ⟨z, hz⟩ := compactCW (B := X) X
   refine ⟨z, fun K _ ↦ ⟨?_, fun hp hd ↦ identity hp (hz hp hd (ContinuousMap.id X))⟩⟩
-  simpa using identity hid (hz (K := K) hid h1 (ContinuousMap.id X))
+  simpa only [Nat.cast_one, one_mul] using identity hid (hz (K := K) hid h1 (ContinuousMap.id X))
 
 /-- A compact CW complex has finite total homology over every field, with Euler
 characteristic independent of the coefficient field. -/
@@ -1143,7 +1146,8 @@ theorem cw_compact_locallyContractible [h : CWComplexSpace X] [CompactSpace X] :
         exact attach_local ca (contraction_equiv
           (subcomplexSubtypeHomeomorph hsub) (ih _ (Finset.erase_ssubset hc) hc'))
       · rintro ⟨y, hy⟩
-        simp [Finset.not_nonempty_iff_eq_empty.mp hn] at hy
+        simp only [Finset.not_nonempty_iff_eq_empty.mp hn, Finset.notMem_empty, iUnion_of_empty,
+            iUnion_empty, mem_empty_iff_false] at hy
   have hall : (⋃ c ∈ (Finset.univ : Finset (Σ n, cw.cell n)), cwOpenCell c.1 c.2) = univ := by
     ext x
     simp only [Finset.mem_univ, iUnion_true, mem_univ, iff_true]
@@ -1238,8 +1242,8 @@ private lemma local_of_open {x : X} {V : Set X} (ho : IsOpen V) (hx : x ∈ V)
   refine ⟨Subtype.val '' U, ho.isOpenMap_subtypeVal _ hu, ⟨_, hxu, rfl⟩, ?_⟩
   intro a b p q hp hq
   have hsub : Subtype.val '' U ⊆ V := fun _ ⟨v, _, e⟩ ↦ e ▸ v.property
-  have ha : a ∈ V := by simpa using hsub (hp 0)
-  have hb : b ∈ V := by simpa using hsub (hp 1)
+  have ha : a ∈ V := by simpa only [Path.source] using hsub (hp 0)
+  have hb : b ∈ V := by simpa only [Path.target] using hsub (hp 1)
   let lift (r : Path a b) (hr : ∀ t, r t ∈ Subtype.val '' U) : Path (⟨a, ha⟩ : V) ⟨b, hb⟩ :=
     { toFun := fun t ↦ ⟨r t, hsub (hr t)⟩
       continuous_toFun := r.continuous.subtype_mk _
@@ -1289,7 +1293,8 @@ theorem cw_compact_semilocallySimple [h : CWComplexSpace X] [CompactSpace X] :
         exact attach_simple ca ((ih _ (Finset.erase_ssubset hc) hc').of_equiv
           (subcomplexSubtypeHomeomorph hsub).toHomotopyEquiv)
       · rintro ⟨y, hy⟩
-        simp [Finset.not_nonempty_iff_eq_empty.mp hn] at hy
+        simp only [Finset.not_nonempty_iff_eq_empty.mp hn, Finset.notMem_empty, iUnion_of_empty,
+            iUnion_empty, mem_empty_iff_false] at hy
   have hall : (⋃ c ∈ (Finset.univ : Finset (Σ n, cw.cell n)), cwOpenCell c.1 c.2) = univ := by
     ext x
     simp only [Finset.mem_univ, iUnion_true, mem_univ, iff_true]
@@ -1458,7 +1463,7 @@ private lemma trans_cast_eq {a b c d : X} (q : Path.Homotopic.Quotient x a) (p :
     (hc : c = a) (hd : d = b) :
     (q.cast rfl hc).trans (.mk (p.cast hc hd)) = (q.trans (.mk p)).cast rfl hd := by
   subst c d
-  simp
+  simp only [cast_rfl_rfl, Path.cast_rfl_rfl]
 
 private lemma explicit_lift {a b : X} (q : Path.Homotopic.Quotient x a) (p : Path a b) :
     ∃ G : C(I, PathCover x), proj ∘ G = p ∧ G 0 = ⟨a, q⟩ ∧ G 1 = ⟨b, q.trans (.mk p)⟩ := by

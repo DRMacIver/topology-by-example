@@ -93,7 +93,7 @@ theorem height_le_one (x : HedgehogCone Y) : height x ≤ 1 := by
 
 theorem height_eq_zero_iff {x : HedgehogCone Y} : height x = 0 ↔ x = apex := by
   cases x with
-  | apex => simp
+  | apex => simp only [height_apex]
   | ray _ t =>
     simp only [height_ray, reduceCtorEq, iff_false]
     exact ne_of_gt t.property.1
@@ -105,17 +105,17 @@ noncomputable def rayMap (y : Y) (t : Set.Icc (0 : ℝ) 1) : HedgehogCone Y :=
   if h : 0 < (t : ℝ) then ray y ⟨t, h, t.property.2⟩ else apex
 
 theorem rayMap_zero (y : Y) : rayMap y ⟨0, le_rfl, zero_le_one⟩ = apex := by
-  simp [rayMap]
+  simp only [rayMap, lt_self_iff_false, ↓reduceDIte]
 
 theorem rayMap_of_pos (y : Y) {t : Set.Icc (0 : ℝ) 1} (ht : 0 < (t : ℝ)) :
     rayMap y t = ray y ⟨t, ht, t.property.2⟩ := by
-  simp [rayMap, ht]
+  simp only [rayMap, ht, ↓reduceDIte]
 
 @[simp] theorem height_rayMap (y : Y) (t : Set.Icc (0 : ℝ) 1) : height (rayMap y t) = (t : ℝ) := by
   by_cases h : 0 < (t : ℝ)
-  · simp [rayMap, h]
+  · simp only [rayMap, h, ↓reduceDIte, height_ray]
   · have h0 : (t : ℝ) = 0 := le_antisymm (not_lt.mp h) t.property.1
-    simp [rayMap, h0]
+    simp only [rayMap, h0, lt_self_iff_false, ↓reduceDIte, height_apex]
 
 section Topology
 
@@ -172,7 +172,8 @@ theorem continuous_height : Continuous (height : HedgehogCone Y → ℝ) := by
   · exact (continuous_subtypeVal.comp continuous_snd).isOpen_preimage U hU
   · obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hU 0 h0
     refine ⟨ε, hε, fun y t ht ↦ hball ?_⟩
-    simp [Metric.mem_ball, abs_of_pos t.property.1, ht]
+    simp only [height_ray, Metric.mem_ball, dist_zero_right, Real.norm_eq_abs,
+        abs_of_pos t.property.1, ht]
 
 /-- A function `f : HedgehogCone Y → Z` is continuous if it is continuous on `Y × (0, 1]` and
 locally constant on a neighborhood `{height < ε}` of `apex`. -/
@@ -261,7 +262,7 @@ theorem continuous_rayMap (y : Y) : Continuous (rayMap y) := by
     rw [ContinuousAt, tendsto_nhds]
     intro U hU hmem
     have hapex : apex ∈ U := by
-      simpa [rayMap, ht] using hmem
+      simpa only [rayMap, ht, ↓reduceDIte] using hmem
     obtain ⟨ε, hε, hball⟩ := hU.2 hapex
     have hV : IsOpen {s : Set.Icc (0 : ℝ) 1 | (s : ℝ) < ε} :=
       isOpen_Iio.preimage continuous_subtypeVal
@@ -274,7 +275,7 @@ theorem continuous_rayMap (y : Y) : Continuous (rayMap y) := by
     by_cases hspos : 0 < (s : ℝ)
     · rw [rayMap_of_pos y hspos]
       exact hball y ⟨s, hspos, s.property.2⟩ hs
-    · simp [rayMap, hspos, hapex]
+    · simp only [rayMap, hspos, ↓reduceDIte, hapex]
 
 /-! ### Fixed-point property -/
 
@@ -515,7 +516,7 @@ theorem completelyRegularSpace [CompletelyRegularSpace Y] :
     have hf : Continuous f := Continuous.subtype_mk
       (continuous_const.min (continuous_height.div_const ε)) _
     refine ⟨f, hf, ?_, fun z hz ↦ ?_⟩
-    · ext; simp [f]
+    · ext; simp only [height_apex, zero_div, zero_le_one, inf_of_le_right, Icc.coe_zero, f]
     · ext
       cases z with
       | apex => exact absurd hz hxK
@@ -524,7 +525,7 @@ theorem completelyRegularSpace [CompletelyRegularSpace Y] :
           by_contra hlt
           exact hball y t (not_le.mp hlt) hz
         have h1 : 1 ≤ (t : ℝ) / ε := (one_le_div hε).mpr hge
-        simp [f, min_eq_left h1]
+        simp only [height_ray, min_eq_left h1, Pi.one_apply, Icc.coe_one, f]
   | ray y₀ t₀ =>
     have hmem : (y₀, t₀) ∈ ofProd ⁻¹' Kᶜ := hxK
     obtain ⟨U, V, hUo, hVo, hy₀U, ht₀V, hUV⟩ :=
@@ -556,7 +557,7 @@ theorem completelyRegularSpace [CompletelyRegularSpace Y] :
         have habs : δ ≤ |(t : ℝ) - (t₀ : ℝ)| := by
           rw [abs_of_neg (by linarith)]
           linarith
-        simp [φ, hbump_zero _ habs]
+        simp only [hbump_zero _ habs, mul_zero, φ]
     have hφ_nonneg : ∀ z, 0 ≤ φ z := by
       intro z
       cases z with
@@ -576,7 +577,8 @@ theorem completelyRegularSpace [CompletelyRegularSpace Y] :
     have hf : Continuous f := Continuous.subtype_mk (continuous_const.sub hφ_cont) _
     refine ⟨f, hf, ?_, fun z hz ↦ ?_⟩
     · ext
-      simp [f, φ, bump, hgy₀]
+      simp only [hgy₀, Icc.coe_zero, sub_zero, sub_self, abs_zero, zero_div, zero_le_one,
+          sup_of_le_right, mul_one, φ, bump, f]
     · ext
       change 1 - φ z = 1
       suffices h0 : φ z = 0 by linarith
@@ -591,9 +593,9 @@ theorem completelyRegularSpace [CompletelyRegularSpace Y] :
             apply hballV
             rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
             exact (not_le.mp hlt).trans_le (min_le_left _ _)
-          simp [φ, hbump_zero _ habs]
+          simp only [hbump_zero _ habs, mul_zero, φ]
         · have hgy : (g y : ℝ) = 1 := congrArg Subtype.val (hgU hy)
-          simp [φ, hgy]
+          simp only [hgy, sub_self, zero_mul, φ]
 
 theorem t35Space [T35Space Y] : T35Space (HedgehogCone Y) :=
   letI := t0Space (Y := Y)
@@ -648,7 +650,7 @@ theorem realcompactSpace [T35Space Y] [RealcompactSpace Y] :
       exact (min_le_right _ _).trans (div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith))
     have hbump_one : ∀ t, t₀ / 2 ≤ t → bump t = 1 := fun t ht ↦ by
       have hge : 1 ≤ (t - t₀ / 4) / (t₀ / 4) := (one_le_div (by linarith)).mpr (by linarith)
-      simp [bump, min_eq_left hge]
+      simp only [min_eq_left hge, zero_le_one, sup_of_le_right, bump]
     have hG_real : RealConvergent (G : Filter Y) := by
       intro g
       let gTilde : HedgehogCone Y → ℝ
@@ -659,7 +661,7 @@ theorem realcompactSpace [T35Space Y] [RealcompactSpace Y] :
         · exact (hbump_cont.comp (continuous_subtypeVal.comp continuous_snd)).mul
             (g.continuous.comp continuous_fst)
         · intro y t ht
-          simp [gTilde, hbump_zero _ ht.le]
+          simp only [hbump_zero _ ht.le, zero_mul, gTilde]
       obtain ⟨r, hr⟩ := hF ⟨gTilde, hgTilde_cont⟩
       refine ⟨r, ?_⟩
       change Tendsto (g ∘ projY) (F : Filter (HedgehogCone Y)) (𝓝 r)
@@ -671,7 +673,8 @@ theorem realcompactSpace [T35Space Y] [RealcompactSpace Y] :
         linarith
       | ray y t =>
         have hlt : t₀ / 2 < (t : ℝ) := hz
-        simp [gTilde, projY, hbump_one _ hlt.le]
+        simp only [ContinuousMap.coe_mk, hbump_one _ hlt.le, one_mul, Function.comp_apply, gTilde,
+            projY]
     have hG_conv : ∃ y : Y, (G : Filter Y) ≤ 𝓝 y := by
       let ev : C(Y, ℝ) → ℝ := fun g ↦ (hG_real g).choose
       have hev : Tendsto realEvaluation (G : Filter Y) (𝓝 ev) :=
@@ -726,7 +729,7 @@ theorem not_pseudocompactSpace (φ : C(Y, ℝ)) (hunb : ¬BddAbove (Set.range φ
     · intro y t ht
       have hb : bump (t : ℝ) = 0 := by
         simp only [bump, max_eq_left_iff]; linarith
-      simp [Φ, hb]
+      simp only [hb, zero_mul, Φ]
   obtain ⟨M, hM⟩ := PseudocompactSpace.bddAbove_range (X := HedgehogCone Y) ⟨Φ, hΦ_cont⟩
   apply hunb
   refine ⟨M, ?_⟩
@@ -784,7 +787,8 @@ private noncomputable def coneDist [MetricSpace Y] : HedgehogCone Y → Hedgehog
 private theorem coneDist_self [MetricSpace Y] (x : HedgehogCone Y) : coneDist x x = 0 := by
   cases x with
   | apex => rfl
-  | ray _ _ => simp [coneDist]
+  | ray _ _ => simp only [coneDist, sub_self, abs_zero, min_self, dist_self, zero_le_one,
+      inf_of_le_right, mul_zero, add_zero]
 
 private theorem coneDist_comm [MetricSpace Y] (x z : HedgehogCone Y) :
     coneDist x z = coneDist z x := by
@@ -795,7 +799,7 @@ private theorem coneDist_triangle [MetricSpace Y] (x y z : HedgehogCone Y) :
   cases x with
   | apex =>
     cases y with
-    | apex => simp [coneDist]
+    | apex => simp only [coneDist, zero_add, Std.le_refl]
     | ray y₂ t₂ =>
       cases z with
       | apex =>
@@ -830,7 +834,7 @@ private theorem coneDist_triangle [MetricSpace Y] (x y z : HedgehogCone Y) :
         have hm : 0 ≤ min (t₁ : ℝ) (t₃ : ℝ) := le_min t₁.property.1.le t₃.property.1.le
         have hmul : min (t₁ : ℝ) (t₃ : ℝ) * min 1 (dist y₁ y₃) ≤
             min (t₁ : ℝ) (t₃ : ℝ) := by
-          simpa using mul_le_mul_of_nonneg_left hd hm
+          simpa only [le_inf_iff, mul_one] using mul_le_mul_of_nonneg_left hd hm
         have hmax : |(t₁ : ℝ) - (t₃ : ℝ)| + min (t₁ : ℝ) (t₃ : ℝ) ≤
             (t₁ : ℝ) + (t₃ : ℝ) := by
           rcases le_total (t₁ : ℝ) (t₃ : ℝ) with hle | hle
@@ -873,7 +877,7 @@ private theorem coneDist_triangle [MetricSpace Y] (x y z : HedgehogCone Y) :
                     (mul_le_mul_of_nonneg_right h2 hd2)
           have habs : |(t₁ : ℝ) - (t₃ : ℝ)| ≤
               |(t₁ : ℝ) - (t₂ : ℝ)| + |(t₂ : ℝ) - (t₃ : ℝ)| := by
-            simpa [Real.dist_eq] using dist_triangle (t₁ : ℝ) (t₂ : ℝ) (t₃ : ℝ)
+            simpa only [Real.dist_eq] using dist_triangle (t₁ : ℝ) (t₂ : ℝ) (t₃ : ℝ)
           linarith
         · push Not at hmid
           have h21 : (t₂ : ℝ) < (t₁ : ℝ) := lt_of_lt_of_le hmid (min_le_left _ _)

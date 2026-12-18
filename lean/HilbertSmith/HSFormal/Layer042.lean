@@ -146,7 +146,7 @@ variable {H : Type*} [Group H] {G : ℕ → Type} [∀ i, Group (G i)] [∀ i, F
 
 instance functor_linear : (functor (π := π) (Z := Z)).Linear ℚ :=
   Quotient.linear_functor ℚ _ fun c _ _ _ _ h ↦ by
-    simpa [AsymptoticCategory.idealRel, ← smul_sub] using h.smul c
+    simpa only [AsymptoticCategory.idealRel, ← smul_sub] using h.smul c
 
 end ExteriorCategory
 
@@ -423,7 +423,9 @@ def inv : InvFunctor J' J where
 
 /-- `Ψ ⋙ Φ ≅ 𝟭`. -/
 def counitIso : functor h ⋙ Φ.F ≅ 𝟭 W :=
-  NatIso.ofComponents (iso h) fun g ↦ by simp
+  NatIso.ofComponents (iso h) fun g ↦ by simp only [Functor.comp_obj, Functor.id_obj,
+      Functor.comp_map, Functor.map_preimage, Category.assoc, Iso.inv_hom_id, Category.comp_id,
+      Functor.id_map]
 
 theorem counitIso_star (Y : W) : J'.star ((counitIso h).hom.app Y) = (counitIso h).inv.app Y :=
   star_iso_hom h Y
@@ -483,9 +485,11 @@ theorem excisionInv_unitarilyEssSurj (hAinv : ∀ h : H, h • A = A) (hcover : 
     by_cases hca' : c = a
     · subst hca'
       by_cases hP : P i c.1
-      · simp [hP] at hca
+      · simp only [sub_val, diagProj_val, id_val, Matrix.sub_apply, diagonal_apply_eq, hP,
+          ↓reduceIte, one_apply_eq, sub_self, ne_eq, not_true_eq_false] at hca
       · exact ⟨rfl, hP⟩
-    · simp [diagonal_apply_ne _ hca', one_apply_ne hca'] at hca
+    · simp only [sub_val, diagProj_val, id_val, Matrix.sub_apply, diagonal_apply_ne _ hca',
+        one_apply_ne hca', sub_self, ne_eq, not_true_eq_false] at hca
   obtain ⟨rfl, hP⟩ := hc
   have hB' : N.fullLabel i c ∈ B := by
     have hx : N.fullLabel i c ∈ A ∪ B := hcover ▸ Set.mem_univ _
@@ -639,13 +643,17 @@ variable {P Q : SymPoincare J N} (e : HomotopyIsometry P Q)
 def cylJ : (P.sum Q.neg b).C ⟶ Q.C := sumFst b ≫ e.f + sumSnd b ≫ Q.p
 
 @[reassoc (attr := simp)]
-lemma sumInl_cylJ : sumInl b ≫ e.cylJ b = e.f := by simp [cylJ]
+lemma sumInl_cylJ : sumInl b ≫ e.cylJ b = e.f := by simp only [cylJ, comp_add, sumInl_sumFst_assoc,
+    sumInl_sumSnd_assoc, zero_comp, add_zero]
 
 @[reassoc (attr := simp)]
-lemma sumInr_cylJ : sumInr b ≫ e.cylJ b = Q.p := by simp [cylJ]
+lemma sumInr_cylJ : sumInr b ≫ e.cylJ b = Q.p := by simp only [cylJ, comp_add, sumInr_sumFst_assoc,
+    zero_comp, sumInr_sumSnd_assoc, zero_add]
 
 lemma cylJ_kar : (P.sum Q.neg b).p ≫ e.cylJ b ≫ Q.p = e.cylJ b := by
-  simp [cylJ, add_comp]
+  simp only [neg_C, cylJ, add_comp, assoc, f_comp_p, p_idem, comp_add, sumInl_sumFst_assoc,
+      p_comp_f, sumInr_sumFst_assoc, zero_comp, comp_zero, add_zero, sumInl_sumSnd_assoc,
+      sumInr_sumSnd_assoc, zero_add]
 
 @[reassoc (attr := simp)]
 lemma dualHom_cylJ_dualHom_sumInl :
@@ -659,13 +667,16 @@ lemma dualHom_cylJ_dualHom_sumInr :
 
 lemma dualHom_cylJ_conj : dualHom J N (e.cylJ b) ≫ (P.sum Q.neg b).φ ≫ e.cylJ b =
     dualHom J N e.f ≫ P.φ ≫ e.f + -Q.φ := by
-  simp [comp_add, add_comp]
+  simp only [neg_C, neg_comp, comp_neg, add_comp, assoc, sumInl_cylJ, sumInr_cylJ, φ_comp_p,
+      comp_add, dualHom_cylJ_dualHom_sumInl_assoc, dualHom_cylJ_dualHom_sumInr_assoc,
+      dualHom_p_comp_φ]
 
 /-- The kernel inclusion `k = (p, -f) : C ⟶ C ⊕ C'` of `j = (f, 1)`. -/
 def cylKer : P.C ⟶ (P.sum Q.neg b).C := P.p ≫ sumInl b - e.f ≫ sumInr b
 
 @[reassoc (attr := simp)]
-lemma cylKer_cylJ : e.cylKer b ≫ e.cylJ b = 0 := by simp [cylKer, sub_comp]
+lemma cylKer_cylJ : e.cylKer b ≫ e.cylJ b = 0 := by simp only [neg_C, cylKer, sub_comp, assoc,
+    sumInl_cylJ, p_comp_f, sumInr_cylJ, f_comp_p, sub_self]
 
 @[reassoc (attr := simp)]
 lemma dualHom_sumFst_p_dualHom_sumInl :
@@ -690,7 +701,7 @@ lemma cylHomotopy_kar (r r' : ℤ) :
   have h₁ (i : ℤ) : Q.p.f i ≫ Q.p.f i = Q.p.f i := by rw [← comp_f, Q.p_idem]
   have h₂ : J.star (Q.p.f (N - r)) ≫ J.star (Q.p.f (N - r)) = J.star (Q.p.f (N - r)) := by
     rw [← J.star_comp, h₁]
-  simp [h₁, reassoc_of% h₂]
+  simp only [dualComplex_X, dualHom_f, karHomotopy_hom, assoc, h₁, reassoc_of% h₂]
 
 /-- The relative structure `δφ` of the cylinder: `j (φ ⊕ -φ') j^* = f φ f^* - φ' ≃ 0`. -/
 def cylδφ : Homotopy (dualHom J N (e.cylJ b) ≫ (P.sum Q.neg b).φ ≫ e.cylJ b) 0 :=
@@ -698,7 +709,8 @@ def cylδφ : Homotopy (dualHom J N (e.cylJ b) ≫ (P.sum Q.neg b).φ ≫ e.cylJ
 
 @[simp]
 lemma cylδφ_hom (r r' : ℤ) : (e.cylδφ b).hom r r' = e.cylHomotopy.hom r r' := by
-  simp [cylδφ]
+  simp only [dualComplex_X, neg_C, sum_φ, neg_φ, cylδφ, homotopyCongr_hom, Homotopy.add_hom,
+      Homotopy.refl_hom, add_zero]
 
 lemma dualHom_pD_comp_cylδφ_hom (r r' : ℤ) :
     (dualHom J N Q.p).f r ≫ (e.cylδφ b).hom r r' = (e.cylδφ b).hom r r' := by
@@ -725,20 +737,24 @@ lemma cyl_poincare (h : (P.sum Q.neg b).p ≫ e.cylJ b = e.cylJ b ≫ Q.p) :
     rw [bdInc_comp_dualHom_coneMap]
     simp only [← assoc, ← dualHom_comp]
     congr 2
-    simp [add_comp]
+    simp only [assoc, add_comp, sumInl_sumFst, comp_id, sumInr_sumFst, comp_zero, add_zero, p_idem]
   have hπ : IsKarEquiv (dualHom J (N + 1) (coneMap _ _ h)) (dualHom J N P.p)
       (coneDualFst (e.cylJ b) (e.cylKer b) (e.cylKer_cylJ b)) := by
     refine ⟨_, hs, ⟨Homotopy.ofEq ?_⟩, ⟨homotopyCongr (dualHomotopy J (N + 1) hH).symm
       (coneDualFst_comp_bdInc _ _ _ _).symm rfl⟩⟩
     rw [assoc, bdInc_comp_coneDualFst, ← dualHom_comp]
-    simp [cylKer]
+    simp only [cylKer, sub_comp, assoc, sumInl_sumFst_assoc, p_idem, sumInr_sumFst_assoc,
+        zero_comp, comp_zero, sub_zero]
   have hP : IsKarEquiv (dualHom J N P.p) P.p P.φ := P.poincare
   have hφf : IsKarEquiv (dualHom J N P.p) Q.p (P.φ ≫ e.f) :=
     hP.comp ⟨e.g, e.g_kar, ⟨e.gf⟩, ⟨e.fg⟩⟩ hpP P.p_idem Q.p_idem
   refine (hπ.comp hφf.neg hpJ hpP Q.p_idem).of_homotopy ?_
   have hsΨ : (dualHom J N (sumFst b ≫ P.p) ≫ bdInc (e.cylJ b)) ≫ relDuality (e.cylδφ b) =
       -(P.φ ≫ e.f) := by
-    simp [comp_add]
+    simp only [neg_C, dualHom_comp, assoc, sum_φ, neg_φ, bdInc_comp_relDuality, neg_comp, comp_neg,
+        add_comp, sumInl_cylJ, sumInr_cylJ, φ_comp_p, neg_add_rev, _root_.neg_neg, comp_add,
+        dualHom_sumFst_dualHom_sumInr_assoc, zero_comp, dualHom_sumFst_dualHom_sumInl_assoc,
+        zero_add, dualHom_p_comp_φ_assoc]
   rw [← hsΨ]
   exact homotopyCongr (((homotopyCongr (dualHomotopy J (N + 1) hH) rfl
     (coneDualFst_comp_bdInc _ _ (e.cylKer_cylJ b) _).symm).symm.compRight

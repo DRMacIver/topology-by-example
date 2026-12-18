@@ -78,7 +78,7 @@ theorem finite_of_noetherian_uniqueSequentialLimits {X : Type u} [TopologicalSpa
     have hev : ∀ᶠ n in (atTop : Filter ℕ), n ∉ f ⁻¹' (F : Set X) := by
       rw [← Nat.cofinite_eq_atTop, eventually_cofinite]
       convert hpre_fin using 1
-      ext n; simp
+      ext n; simp only [mem_preimage, SetLike.mem_coe, Decidable.not_not, mem_ofPred_eq]
     filter_upwards [hev] with n hn
     by_contra hnotU
     exact hn ⟨hf_mem n, hnotU⟩
@@ -213,7 +213,7 @@ theorem finite_of_stronglyLocallyHomogeneous_uniquelyHomogeneous {X : Type u} [T
         rw [discreteTopology_iff_isOpen_singleton]
         intro x
         obtain ⟨h, hh, _⟩ := UniquelyHomogeneousSpace.out x₀ x
-        have heq : ({x} : Set X) = h '' {x₀} := by simp [hh]
+        have heq : ({x} : Set X) = h '' {x₀} := by simp only [image_singleton, hh]
         rw [heq]
         exact h.isOpenMap _ hx₀
       exact finite_of_all_equiv_homeo_uniquelyHomogeneous fun e ↦
@@ -236,11 +236,11 @@ theorem finite_of_stronglyLocallyHomogeneous_uniquelyHomogeneous {X : Type u} [T
       exact finite_of_all_equiv_homeo_uniquelyHomogeneous fun e ↦
         ⟨continuous_def.mpr fun s hs ↦ by
             rcases s.eq_empty_or_nonempty with rfl | hne
-            · simp
+            · simp only [preimage_empty, isOpen_empty]
             · rw [hind s hs hne]; exact isOpen_univ,
          continuous_def.mpr fun s hs ↦ by
             rcases s.eq_empty_or_nonempty with rfl | hne
-            · simp
+            · simp only [preimage_empty, isOpen_empty]
             · rw [hind s hs hne]; exact isOpen_univ⟩
 
 /-! ### 6. Uniquely homogeneous + homeomorphism fixed-point property ⇒ finite -/
@@ -273,10 +273,10 @@ theorem uniquelyHomogeneous_of_homogeneous_abelianHomeo {X : Type u} [Topologica
   have hhk : k.trans h = h.trans k := AbelianHomeomorphismGroup.out k h
   have h1 : g z = k (g x) := by
     have := congrArg (fun f : X ≃ₜ X ↦ f x) hgk
-    simpa [Homeomorph.trans_apply, hkz] using this
+    simpa only [Homeomorph.trans_apply, hkz] using this
   have h2 : h z = k (h x) := by
     have := congrArg (fun f : X ≃ₜ X ↦ f x) hhk
-    simpa [Homeomorph.trans_apply, hkz] using this
+    simpa only [Homeomorph.trans_apply, hkz] using this
   rw [h1, h2, hgy, hxy]
 
 /-! ### 8. Compact open basis + regular ⇒ zero-dimensional -/
@@ -402,7 +402,8 @@ theorem l1SuperContinuum_not_abelianHomeo :
   have he0 : e ≠ 0 := by
     intro h
     have h1 := congrArg (fun f : SizeThreeGapResolutions.L1SuperContinuum ↦ f ∅) h
-    simp [e, lp.single_apply] at h1
+    simp only [lp.single_apply, Pi.single_eq_same, ZeroMemClass.coe_zero, PreLp.zero_apply,
+        one_ne_zero, e] at h1
   let h1 : SizeThreeGapResolutions.L1SuperContinuum ≃ₜ SizeThreeGapResolutions.L1SuperContinuum :=
     Homeomorph.addRight e
   let h2 : SizeThreeGapResolutions.L1SuperContinuum ≃ₜ SizeThreeGapResolutions.L1SuperContinuum :=
@@ -414,7 +415,7 @@ theorem l1SuperContinuum_not_abelianHomeo :
   rw [h2e] at h
   have : e = 0 := by
     have := congrArg (fun x ↦ x - e) h
-    simpa using this
+    simpa only [add_sub_cancel_right, sub_self] using this
   exact he0 this
 
 /-- `L1SuperContinuum` does not have a torsion homeomorphism group: scaling by `2` has infinite
@@ -430,7 +431,7 @@ theorem l1SuperContinuum_not_torsionHomeo :
   have hiter : ∀ k : ℕ, (⇑h)^[k] e = ((2 : ℝ) ^ k) • e := by
     intro k
     induction k with
-    | zero => simp
+    | zero => simp only [Function.iterate_zero, id_eq, pow_zero, one_smul]
     | succ k ih =>
       rw [Function.iterate_succ_apply', ih, pow_succ', mul_smul]
       rfl
@@ -585,7 +586,7 @@ theorem closedExtension_pSpace_iff {X : Type u} [TopologicalSpace X] :
         refine ⟨(fun u ↦ ClosedExtension.some ⁻¹' u) '' U, ?_, hUc.image _, ?_⟩
         · rintro _ ⟨u, huU, rfl⟩
           exact (ClosedExtension.isOpen_iff.mp (hUo u huU)).1
-        · ext x; simp
+        · ext x; simp only [preimage_sInter, mem_iInter, mem_preimage, sInter_image]
       exact h.isOpen_of_isGδ _ hG
     · intro hne u huU
       exact (ClosedExtension.isOpen_iff.mp (hUo u huU)).2
@@ -607,7 +608,7 @@ theorem twoPointIndiscrete_uniquelyHomogeneous :
   refine ⟨⟨f, hcont f, hcont f.symm⟩, ?_, fun g hg ↦ ?_⟩
   · change f x = y
     by_cases hxy : x = y
-    · simp [f, hxy]
+    · simp only [hxy, ↓reduceIte, Equiv.refl_apply, f]
     · simp only [f, hxy, ↓reduceIte, Equiv.trans_apply, bnot, Equiv.coe_fn_mk]
       apply e.injective
       rw [e.apply_symm_apply]
@@ -617,7 +618,7 @@ theorem twoPointIndiscrete_uniquelyHomogeneous :
     have hxy_eq : g x = f x := by
       rw [hg]
       by_cases hxy : x = y
-      · simp [f, hxy]
+      · simp only [hxy, ↓reduceIte, Equiv.refl_apply, f]
       · simp only [f, hxy, ↓reduceIte, Equiv.trans_apply, bnot, Equiv.coe_fn_mk]
         apply e.injective
         rw [e.apply_symm_apply]
@@ -652,7 +653,7 @@ theorem twoPointIndiscrete_abelianHomeo :
         · exfalso
           have := h.injective (e.injective (h0.trans h1.symm))
           have := congrArg e this
-          simp at this
+          simp only [Equiv.apply_symm_apply, Bool.false_eq_true] at this
         · rfl
     · right
       have h0' : e (h (e.symm false)) = true := by
@@ -670,7 +671,7 @@ theorem twoPointIndiscrete_abelianHomeo :
         · exfalso
           have := h.injective (e.injective (h0'.trans h1.symm))
           have := congrArg e this
-          simp at this
+          simp only [Equiv.apply_symm_apply, Bool.false_eq_true] at this
   apply e.injective
   rcases hcase f with hf | hf <;> rcases hcase g with hg | hg <;>
     simp [Homeomorph.trans_apply, hf, hg]

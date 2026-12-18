@@ -207,13 +207,14 @@ private theorem lindelof : LindelofSpace G := by
     intro i hi
     have hh := Finsupp.mem_support_iff.mp hi
     by_contra hn
-    simp [y, v, hn] at hh
+    simp only [hn, not_false_eq_true, Finsupp.filter_apply_neg, ne_eq, not_true_eq_false, v,
+        y] at hh
   obtain ⟨n, hn⟩ := fin (y.1.support) hy
   have hSC : s y ⊆ C := (show s y ⊆ L (n + 1) from
     (subset_biUnion_of_mem hn).trans subset_union_right).trans (subset_iUnion L (n + 1))
   refine mem_iUnion₂.mpr ⟨_, mem_image_of_mem idx hy, hsub y ⟨by simp [y, label], ?_⟩⟩
   intro i hi
-  simp [y, v, hSC hi]
+  simp only [hSC hi, Finsupp.filter_apply_pos, v, y]
 
 private theorem leftCont (a : G) : Continuous (fun x : G => a + x) := by
   apply continuous_def.mpr
@@ -244,9 +245,12 @@ private theorem no_double : ¬ Continuous (fun x : G => x + x) := by
   let e : G := (Finsupp.single i 1, -1)
   have he : e ∈ B 0 s := by
     refine ⟨?_, fun j hj => ?_⟩
-    · simp [e, label, sq, Finsupp.sum_single_index]
+    · simp only [label, Int.reduceNeg, sq, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+        Finsupp.sum_single_index, one_pow, neg_add_cancel, Prod.snd_zero, Prod.fst_zero,
+        Finsupp.sum_zero_index, add_zero, e]
     · have hji : j ≠ i := fun h => hi (h ▸ hj)
-      simp [e, hji.symm]
+      simp only [ne_eq, hji.symm, not_false_eq_true, Finsupp.single_eq_of_ne', Prod.fst_zero,
+          Finsupp.coe_zero, Pi.zero_apply, e]
   have bad := (hsub he).1
   have hadd : Finsupp.single i (1 : ℤ) + Finsupp.single i 1 = Finsupp.single i 2 := by
     rw [← Finsupp.single_add]
@@ -337,7 +341,7 @@ theorem hasPerfectlyManyClasses_of_borelReduction {X : Type} [TopologicalSpace X
     rw [uncountable_iff_forall_not_surjective]
     intro g hg
     obtain ⟨b, hb⟩ := exists_fixed_point_of_surjective g hg Bool.not
-    simp at hb
+    simp only [Bool.not_eq_eq_eq_not, Bool.eq_not_self] at hb
   obtain ⟨f, hf, hE⟩ := h
   obtain ⟨e, -, hi, hc⟩ := exists_continuous_cantor_restriction hf
   exact ⟨f ∘ e, hc, fun a b hab hrel => hab (hi ((hE (e a) (e b)).mpr hrel))⟩
@@ -416,7 +420,8 @@ def snocFn {n : ℕ} (t : Fin n → ℕ) (k : ℕ) : Fin (n + 1) → ℕ :=
 theorem ofFn_snocFn {n : ℕ} (t : Fin n → ℕ) (k : ℕ) :
     List.ofFn (snocFn t k) = List.ofFn t ++ [k] := by
   rw [List.ofFn_succ_last]
-  simp [snocFn]
+  simp only [snocFn, Fin.val_castSucc, Fin.is_lt, ↓reduceDIte, Fin.eta, Fin.val_last,
+      lt_self_iff_false]
 
 /-- The set of lists `List.ofFn t` with `t ∈ T n`. -/
 def treeOf (T : ∀ n : ℕ, Set (Fin n → ℕ)) : Set (List ℕ) :=
@@ -426,7 +431,7 @@ theorem ofFn_mem_treeOf {T : ∀ n : ℕ, Set (Fin n → ℕ)} {n : ℕ} {t : Fi
     List.ofFn t ∈ treeOf T ↔ t ∈ T n := by
   constructor
   · rintro ⟨m, s, hs, heq⟩
-    have hmn : m = n := by simpa using congrArg List.length heq
+    have hmn : m = n := by simpa only [List.length_ofFn] using congrArg List.length heq
     subst hmn
     rwa [List.ofFn_injective heq] at hs
   · exact fun ht => ⟨n, t, ht, rfl⟩
@@ -440,7 +445,7 @@ theorem prunedTreeOf_isTree {T : ∀ n : ℕ, Set (Fin n → ℕ)} (h0 : (T 0).N
   refine ⟨fun m _ => ?_, fun s k hs m hm => ?_⟩
   · obtain ⟨t, ht⟩ := h0
     rw [List.take_nil]
-    simpa using ofFn_mem_treeOf.2 ht
+    simpa only [List.ofFn_zero] using ofFn_mem_treeOf.2 ht
   · have := hs m (by simp; omega)
     rwa [List.take_append_of_le_length hm] at this
 
@@ -492,8 +497,8 @@ theorem hrusak0548_of {𝒜 : Set (Set ℕ)} (hmad : IsMADFamily 𝒜) (hR : Plu
   have : s = snocFn t k := by
     funext i
     rcases Fin.eq_castSucc_or_eq_last i with ⟨j, rfl⟩ | rfl
-    · simp [snocFn, hcs]
-    · simp [snocFn, hlast]
+    · simp only [hcs, snocFn, Fin.val_castSucc, Fin.is_lt, ↓reduceDIte, Fin.eta]
+    · simp only [hlast, snocFn, Fin.val_last, lt_self_iff_false, ↓reduceDIte]
   change snocFn t k ∈ T (n + 1)
   rw [← this]
   exact hs
@@ -990,7 +995,7 @@ lemma mem_zOpenSets_of_isClopen {S : Set TbeOp3110.ArensFort} (hS : IsClopen S) 
     S ∈ zOpenSets TbeOp3110.ArensFort Bool := by
   refine ⟨clopenInd S hS, {true}, isOpen_discrete _, ?_⟩
   ext y
-  simp
+  simp only [mem_preimage, mem_singleton_iff, clopenInd_eq_true_iff]
 
 /-- Every `Bool`-open subset of `ArensFort` is open. -/
 lemma isOpen_of_mem_zOpenSets {S : Set TbeOp3110.ArensFort}
@@ -1007,7 +1012,7 @@ lemma isZScottOpen_scottH : IsZScottOpen TbeOp3110.ArensFort Bool scottH := by
   obtain ⟨ℱ, hℱsub, hℱH⟩ :=
     scottH_cover_compact 𝒰 (fun W hW => isOpen_of_mem_zOpenSets (h𝒰 W hW)) hU
   refine ⟨ℱ, fun W hW => hℱsub hW, ?_⟩
-  simpa [sUnion_eq_biUnion] using hℱH
+  simpa only [sUnion_eq_biUnion, SetLike.mem_coe] using hℱH
 
 /-- `openGH` is open in `zIsbellTopology ArensFort Bool`. -/
 lemma isOpen_openGH_zIsbell :

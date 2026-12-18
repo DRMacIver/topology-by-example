@@ -209,16 +209,16 @@ theorem encT_min_keyed {x y : ExtOrd} (hx : Keyed l S x) (hy : Keyed l S y) :
 
 theorem encT_eq_bot_iff (x : ExtOrd) : encT l S x = ⊥ ↔ x = ⊥ := by
   rcases ExtOrd.cases x with rfl | rfl | ⟨α, rfl⟩
-  · simp [encT_bot]
-  · simp [encT_top]
-  · rw [encT_ofOrd]; simp
+  · simp only [encT_bot]
+  · simp only [encT_top, top_ne_bot]
+  · rw [encT_ofOrd]; simp only [ofOrd_ne_bot]
 
 /-- The encoding of a finite supremum of keyed values is the supremum of the encodings. -/
 theorem encT_finsetSup {ι : Type*} (s : Finset ι) (f : ι → ExtOrd) (hf : ∀ i ∈ s, Keyed l S (f i)) :
     encT l S (s.sup f) = s.sup fun i => encT l S (f i) := by
   classical
   rcases Finset.eq_empty_or_nonempty s with rfl | hne
-  · simp [encT_bot]
+  · simp only [Finset.sup_empty, encT_bot]
   · obtain ⟨i₀, hi₀, hsup⟩ := Finset.exists_mem_eq_sup s hne f
     apply le_antisymm
     · rw [hsup]; exact Finset.le_sup (f := fun i => encT l S (f i)) hi₀
@@ -503,8 +503,8 @@ theorem stripDomain_exists_sameBlock {K : ℕ} {s : Finset ExtOrd} {z : ExtOrd}
   · exact ⟨z, h, rfl⟩
   · obtain ⟨x, hx, hm⟩ := Finset.mem_biUnion.mp h
     rcases ExtOrd.cases x with rfl | rfl | ⟨a, rfl⟩
-    · simp at hm
-    · simp at hm
+    · simp only [Finset.notMem_empty] at hm
+    · simp only [Finset.notMem_empty] at hm
     · obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hm
       exact ⟨ofOrd a, hx, by rw [blockFloor_ofOrd, blockFloor_ofOrd, limitPart_limitPart_add_nat]⟩
 
@@ -532,8 +532,8 @@ theorem stripDomain_floor_mem {K : ℕ} {s : Finset ExtOrd} {z : ExtOrd} (hz : z
 theorem stripDomain_closed {K : ℕ} {s : Finset ExtOrd} {z : ExtOrd} (hz : z ∈ stripDomain K s)
     {k i : ℕ} (hk : k ≤ K) (hi : i ≤ k) : extVisibilityReplace z k i ∈ stripDomain K s := by
   rcases ExtOrd.cases z with rfl | rfl | ⟨a, rfl⟩
-  · simpa using hz
-  · simpa using hz
+  · simpa only [extVisibilityReplace_bot] using hz
+  · simpa only [extVisibilityReplace_top] using hz
   · by_cases hfp : finitePart a < k
     · rw [extVisibilityReplace_of_finitePart_lt hfp]; exact stripDomain_fullStrips hz (hi.trans hk)
     · rw [extVisibilityReplace_of_le_finitePart (not_lt.mp hfp)]; exact hz
@@ -666,8 +666,8 @@ theorem roundUp_mem (K : ℕ) (s : Finset ExtOrd)
   · rw [roundUp_of_mem hz]; exact hz
   · obtain ⟨x, hx, hm⟩ := Finset.mem_biUnion.mp hz
     rcases ExtOrd.cases x with rfl | rfl | ⟨a, rfl⟩
-    · simp at hm
-    · simp at hm
+    · simp only [Finset.notMem_empty] at hm
+    · simp only [Finset.notMem_empty] at hm
     · obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hm
       have hi' : i ≤ K := by have := Finset.mem_range.mp hi; omega
       rcases Nat.eq_zero_or_pos K with hK | hK
@@ -1568,8 +1568,8 @@ theorem floor_check_on_strip (s : Finset ExtOrd)
   · exact hfloor x hx hb
   · obtain ⟨y, _, hy⟩ := Finset.mem_biUnion.mp hx
     rcases ExtOrd.cases y with rfl | rfl | ⟨a, rfl⟩
-    · simp at hy
-    · simp at hy
+    · simp only [Finset.notMem_empty] at hy
+    · simp only [Finset.notMem_empty] at hy
     · obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hy
       rw [blockFloor_ofOrd, limitPart_limitPart_add_nat] at hb
       exact hf.bot_on_strip hb (by have := Finset.mem_range.mp hi; omega)
@@ -2062,8 +2062,8 @@ def ordValues : ExtOrd → Finset Ordinal.{0}
 theorem mem_ordValues {x : ExtOrd} {a : Ordinal.{0}} :
     a ∈ ordValues x ↔ x = ofOrd a := by
   rcases ExtOrd.cases x with rfl | rfl | ⟨b, rfl⟩
-  · simp [ordValues, ofOrd]
-  · simp [ordValues, ofOrd]
+  · simp only [ordValues, Finset.notMem_empty, ofOrd, WithBot.bot_ne_coe]
+  · simp only [ordValues, Finset.notMem_empty, ofOrd, WithBot.top_eq_coe, WithTop.top_ne_coe]
   · change a ∈ ({b} : Finset Ordinal.{0}) ↔ ofOrd b = ofOrd a
     simp only [Finset.mem_singleton, ofOrd_inj, eq_comm]
 
@@ -2084,7 +2084,7 @@ theorem values_card_le (p : X → ExtOrd) : (values p).card ≤ Fintype.card X :
       apply Finset.sum_le_sum
       intro d _
       rcases ExtOrd.cases (p d) with h | h | ⟨a, h⟩ <;> simp [h, ordValues, ofOrd]
-    _ = _ := by simp
+    _ = _ := by simp only [Finset.sum_const, Finset.card_univ, Nat.nsmul_eq_mul, mul_one]
 
 theorem eq_of_cap_eq_lt {x y h : ExtOrd} (he : min x h = min y h) (hx : x < h) :
     x = y := by

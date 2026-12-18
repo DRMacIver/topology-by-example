@@ -723,7 +723,7 @@ lemma hom0_comp {X Y Z : B} (f : X ⟶ Y) (g : Y ⟶ Z) : hom0 (f ≫ g) = hom0 
 lemma hom0_add {X Y : B} (f g : X ⟶ Y) : hom0 (f + g) = hom0 f + hom0 g := by
   have h : constHom (f + g) = constHom f + constHom g := by
     rw [constHom, constHom, constHom, ← diag_add]
-  simp [hom0, h, add_comp, comp_add]
+  simp only [hom0, h, add_comp, comp_add]
 
 lemma star_constHom {X Y : B} (f : X ⟶ Y) :
     B.cz.inv.star (constHom f) = constHom (B.inv.star f) := by
@@ -771,7 +771,7 @@ lemma u0'_u0 (X : B) : u0' X ≫ u0 X = 𝟙 _ := by
 
 lemma star_u0' (X : B) : B.inv.star (u0' X) = u0 X := by
   have h := congrArg (fun g ↦ g.1 0 0) (star_cut_ιE (constObj X) (fun v ↦ v = 0))
-  simpa [u0, u0'] using h
+  simpa only [u0', u0, star_apply] using h
 
 lemma hom0_apply_zero {X Y : B} (f : X ⟶ Y) : (hom0 f).1 0 0 = u0' X ≫ f ≫ u0 Y := by
   rw [hom0, cut_ιE_eq_diag, diag_comp_apply, constHom, diag_comp_apply, cut_πE_eq_diag,
@@ -897,18 +897,18 @@ lemma colHom_rowHom (X : B.czBdd) : colHom X ≫ rowHom X = (cut0 (pt X)).idem :
     rw [diag_apply_self]
     split_ifs with h0
     · exact total X _ subset_rfl
-    · simp
+    · simp only [comp_zero, Finset.sum_const_zero]
   · rw [diag_apply_ne _ h]
     refine Finset.sum_eq_zero fun u _ ↦ ?_
     split_ifs <;> first | (exfalso; omega) | simp
 
 @[reassoc]
 lemma rowHom_cut0_idem (X : B.czBdd) : rowHom X ≫ (cut0 (pt X)).idem = rowHom X :=
-  comp_cut_idem _ _ fun w v hw ↦ by simp [rowHom, rowMat, hw]
+  comp_cut_idem _ _ fun w v hw ↦ by simp only [rowHom, homMk_apply, rowMat, hw, ↓reduceIte]
 
 @[reassoc]
 lemma cut0_idem_colHom (X : B.czBdd) : (cut0 (pt X)).idem ≫ colHom X = colHom X :=
-  cut_idem_comp _ _ fun w v hv ↦ by simp [colHom, colMat, hv]
+  cut_idem_comp _ _ fun w v hv ↦ by simp only [colHom, homMk_apply, colMat, hv, ↓reduceIte]
 
 /-- `ΣX` at position `0`, back to `X`: `(w, ·) ↦ π_w`. -/
 def fromSum (X : B.czBdd) : obj0 (pt X) ⟶ X.obj := (cut0 (pt X)).ιE ≫ colHom X
@@ -940,7 +940,7 @@ lemma constHom_colHom {X Y : B.czBdd} (f : X ⟶ Y) :
   simp only [colMat]
   split_ifs with h
   · rw [sumHom_π]
-  · simp
+  · simp only [comp_zero, zero_comp, Finset.sum_const_zero]
 
 variable (B) in
 /-- **`Σ ≫ ofBase ≅ 𝟙`** (unitary): `X ≅ (ΣX at 0)` via the row/column matrices of the `ι_v`,

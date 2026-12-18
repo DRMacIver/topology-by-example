@@ -467,10 +467,10 @@ private theorem hairy_ball_smooth_approx (v : S² → E₃) (hv : Continuous v)
   let v₀ : S² → E₃ := fun x ↦ ‖v x‖⁻¹ • v x
   have hv₀_cont : Continuous v₀ := (hv.norm.inv₀ fun x ↦ norm_ne_zero_iff.2 (hnone x)).smul hv
   have hv₀_norm : ∀ x : S², ‖v₀ x‖ = 1 := fun x ↦ by
-    dsimp [v₀]
+    dsimp only [v₀]
     rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.2 (hnone x))]
   have hv₀_tan : ∀ x : S², inner ℝ (v₀ x) (x : E₃) = 0 := fun x ↦ by
-    dsimp [v₀]
+    dsimp only [v₀]
     rw [real_inner_smul_left, htan x, mul_zero]
   -- Approximate each coordinate of `v₀` on `S²` by a `C¹` function on `ℝ³` via Stone–Weierstrass.
   have happrox : ∀ i : Fin 3, ∃ F : E₃ → ℝ, ContDiff ℝ 1 F ∧
@@ -513,7 +513,7 @@ private theorem hairy_ball_smooth_approx (v : S² → E₃) (hv : Continuous v)
   let w : E₃ → E₃ := fun z ↦ p z - inner ℝ (p z) z • z
   have hw_cd : ContDiff ℝ 1 w := hp_cd.sub ((hp_cd.inner ℝ contDiff_id).smul contDiff_id)
   have hw_tan : ∀ x : S², inner ℝ (w (x : E₃)) (x : E₃) = 0 := fun x ↦ by
-    dsimp [w]
+    dsimp only [w]
     rw [inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq,
       norm_eq_of_mem_sphere x]
     ring
@@ -549,17 +549,17 @@ private theorem hairy_ball_smooth_approx (v : S² → E₃) (hv : Continuous v)
   let unitOf (z : E₃) : E₃ := ‖z‖⁻¹ • z
   have hunit_mem : ∀ z : E₃, z ≠ 0 → unitOf z ∈ S² := fun z hz ↦ by
     rw [mem_sphere_zero_iff_norm]
-    dsimp [unitOf]
+    dsimp only [unitOf]
     rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.2 hz)]
   have hw_unit_ne : ∀ z : E₃, z ≠ 0 → w (unitOf z) ≠ 0 := fun z hz ↦ by
     have hge := hw_norm_ge ⟨unitOf z, hunit_mem z hz⟩
     exact norm_ne_zero_iff.1 (by linarith)
   let u : E₃ → E₃ := fun z ↦ (‖z‖ / ‖w (unitOf z)‖) • w (unitOf z)
   have hu_tan : ∀ z : E₃, z ≠ 0 → inner ℝ (u z) z = 0 := fun z hz ↦ by
-    dsimp [u]
+    dsimp only [u]
     have h1 : inner ℝ (w (unitOf z)) (unitOf z) = 0 := hw_tan ⟨unitOf z, hunit_mem z hz⟩
     have hz_eq : z = ‖z‖ • unitOf z := by
-      dsimp [unitOf]
+      dsimp only [unitOf]
       rw [smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.2 hz), one_smul]
     have h2 : inner ℝ (w (unitOf z)) z = 0 := by
       calc inner ℝ (w (unitOf z)) z
@@ -568,7 +568,7 @@ private theorem hairy_ball_smooth_approx (v : S² → E₃) (hv : Continuous v)
         _ = 0 := by rw [h1, mul_zero]
     rw [real_inner_smul_left, h2, mul_zero]
   have hu_norm : ∀ z : E₃, z ≠ 0 → ‖u z‖ = ‖z‖ := fun z hz ↦ by
-    dsimp [u]
+    dsimp only [u]
     have hwn : 0 < ‖w (unitOf z)‖ := norm_pos_iff.2 (hw_unit_ne z hz)
     rw [norm_smul, Real.norm_of_nonneg (div_nonneg (norm_nonneg z) hwn.le),
       div_mul_cancel₀ _ hwn.ne']
@@ -659,7 +659,7 @@ private theorem hairy_ball_image_shell {u : E₃ → E₃} {L : ℝ}
       _ = 2 := by rw [Real.sqrt_sq (by norm_num)]
   have hf_norm : ∀ x : E₃, x ≠ 0 → ‖f x‖ = r * ‖x‖ := fun x hx ↦ by
     have hsq : ‖f x‖ ^ 2 = (r * ‖x‖) ^ 2 := by
-      dsimp [f, r]
+      dsimp only [f, r]
       rw [norm_add_sq_real, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, hu_norm x hx,
         real_inner_smul_right, real_inner_comm (u x) x, hu_tan x hx, mul_zero, mul_zero,
         add_zero, mul_pow, Real.sq_sqrt (by positivity)]
@@ -737,7 +737,7 @@ private theorem hairy_ball_image_shell {u : E₃ → E₃} {L : ℝ}
       let xB : B := hT.fixedPoint T
       have hfix : y - t • u xB.val = xB.val := congrArg Subtype.val hT.fixedPoint_isFixedPt
       have hfx : f xB.val = y := by
-        dsimp [f]
+        dsimp only [f]
         exact (eq_add_of_sub_eq hfix).symm
       have hx0 : xB.val ≠ 0 := norm_ne_zero_iff.1 (by linarith [xB.property.1])
       have hxn : r * ‖xB.val‖ = r * ‖z‖ := by
@@ -842,7 +842,7 @@ private theorem hairy_ball_volume_poly {u : E₃ → E₃} {L : ℝ} (hL_pos : 0
   obtain ⟨C₃, hC₃⟩ := hA_cmp.exists_bound_of_continuousOn ha₃_cont
   let Ctot : ℝ := max C₁ 0 + max C₂ 0 + max C₃ 0 + 1
   have hCtot_pos : 0 < Ctot := by
-    dsimp [Ctot]
+    dsimp only [Ctot]
     linarith [le_max_right C₁ 0, le_max_right C₂ 0, le_max_right C₃ 0]
   let ε : ℝ := min (1 / 20) (min (1 / (2 * L)) (1 / (2 * Ctot)))
   have hε_pos : 0 < ε := lt_min (by norm_num) (lt_min (by positivity) (by positivity))
@@ -989,7 +989,7 @@ private lemma householder_continuous (d : E₃) : Continuous (householder d) := 
 
 private lemma householder_smul (d : E₃) (a : ℝ) (z : E₃) :
     householder d (a • z) = a • householder d z := by
-  dsimp [householder]
+  dsimp only [householder]
   rw [real_inner_smul_left, smul_sub, smul_smul]
   congr 2
   ring
@@ -997,7 +997,7 @@ private lemma householder_smul (d : E₃) (a : ℝ) (z : E₃) :
 private lemma householder_invol {d : E₃} (hd : d ≠ 0) (z : E₃) :
     householder d (householder d z) = z := by
   have hn : ‖d‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 hd)
-  dsimp [householder]
+  dsimp only [householder]
   rw [inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq]
   have hcoeff : 2 * (inner ℝ z d - 2 * inner ℝ z d / ‖d‖ ^ 2 * ‖d‖ ^ 2) / ‖d‖ ^ 2 =
       -(2 * inner ℝ z d / ‖d‖ ^ 2) := by
@@ -1008,7 +1008,7 @@ private lemma householder_norm {d : E₃} (hd : d ≠ 0) (z : E₃) :
     ‖householder d z‖ = ‖z‖ := by
   have hn : ‖d‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 hd)
   have hsq : ‖householder d z‖ ^ 2 = ‖z‖ ^ 2 := by
-    dsimp [householder]
+    dsimp only [householder]
     rw [norm_sub_sq_real, real_inner_smul_right, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
     field_simp [hn]
     ring
@@ -1022,7 +1022,7 @@ private lemma householder_swap_left {x y : S²} (hxy : x ≠ y) :
     rw [inner_sub_right, real_inner_self_eq_norm_sq, norm_sub_sq_real,
       norm_eq_of_mem_sphere x, norm_eq_of_mem_sphere y]
     ring
-  dsimp [householder]
+  dsimp only [householder]
   rw [h2inner, div_self hn, one_smul, sub_sub_cancel]
 
 /-- Reflection homeomorphism of `S²` induced by a Householder reflection along `d ≠ 0`. -/
@@ -1212,7 +1212,7 @@ theorem sphere_not_admitsTopologicalGroupStructure : ¬AdmitsTopologicalGroupStr
       hax.inner continuous_subtypeVal
     exact hax.sub (hin.smul continuous_subtypeVal)
   have hv_tan : ∀ x : S², inner ℝ (v x) (x : E₃) = 0 := fun x ↦ by
-    dsimp [v]
+    dsimp only [v]
     rw [inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq,
       norm_eq_of_mem_sphere x]
     ring
@@ -1384,7 +1384,7 @@ theorem sphere_not_contractible : ¬ContractibleSpace S² := by
   let y : Fin 3 → ℝ := fun i ↦ 2 * (q i : ℝ) - 1
   have hy_eq : ∀ i : Fin 3, y i = -((r q : E₃) i / infNorm (r q)) := fun i ↦ by
     have hqi : (φ (r q) i : ℝ) = (q i : ℝ) := congrArg (fun f : Fin 3 → unitInterval ↦ (f i : ℝ)) hq
-    dsimp [φ, y] at hqi ⊢
+    dsimp only [φ, y] at hqi ⊢
     linarith
   have hy_norm : ‖y‖ = 1 := by
     have heq : y = (-(infNorm (r q))⁻¹) • (fun i : Fin 3 ↦ (r q : E₃) i) := by
@@ -1405,7 +1405,7 @@ theorem sphere_not_contractible : ¬ContractibleSpace S² := by
     rw [hrq', H.apply_zero]
     rfl
   have hinf_eq : infNorm (r q) = ‖toE y‖⁻¹ := by
-    dsimp [infNorm]
+    dsimp only [infNorm]
     have hfn : (fun i : Fin 3 ↦ (r q : E₃) i) = ‖toE y‖⁻¹ • y := by
       ext i; simp only [hrq_eq, PiLp.smul_apply, smul_eq_mul, Pi.smul_apply, toE]
     rw [hfn, norm_smul, Real.norm_of_nonneg (inv_nonneg.2 (norm_nonneg _)), hy_norm, mul_one]
@@ -1462,11 +1462,11 @@ theorem sphere_countableDenseHomogeneous : CountableDenseHomogeneousSpace S² :=
     | none => (0, 0)
     | some q => q
   have hg_left : LeftInverse g f := fun q ↦ by
-    dsimp [g, f]
+    dsimp only [g, f]
     simp only [Homeomorph.symm_apply_apply]
   have hg_right : RightInverse g f := fun z ↦ by
     apply Subtype.ext
-    dsimp [g, f]
+    dsimp only [f, g]
     cases hval : e.symm (h.symm z.val) with
     | infty => exact (hpre_ne z hval).elim
     | coe q =>
@@ -1534,7 +1534,7 @@ theorem sphere_finiteDimensional : FiniteDimensionalSpace S² := by
       | none => (0, 0)
       | some q => q
     have hemb_comp : OnePoint.some ∘ emb = fun x : F 0 ↦ e.symm x.val := by
-      funext x; dsimp [emb]
+      funext x; dsimp only [Fin.isValue, comp_apply, emb]
       cases hval : e.symm x.val with
       | infty => exact (hne x hval).elim
       | coe q => rfl
@@ -1625,7 +1625,7 @@ private lemma proj_insertOneVec_self (i : Fin 3) (q : ℝ × ℝ) :
       (Projectivization.mk ℝ (insertOneVec i q) (insertOneVec_ne_zero i q)) i i =
       1 / ‖insertOneVec i q‖ ^ 2 := by
   rw [RealProjectivePlane.proj_mk]
-  dsimp [RealProjectivePlane.projMatrix]
+  dsimp only [RealProjectivePlane.projMatrix]
   fin_cases i <;> simp [insertOneVec]
 
 /-- The two coordinates other than `i` in `Fin 3`. -/
@@ -1691,7 +1691,7 @@ private def rp2ChartHomeomorph (i : Fin 3) : rp2ChartDomain i ≃ₜ (ℝ × ℝ
         RealProjectivePlane.proj (Projectivization.mk ℝ v hv) i j /
           RealProjectivePlane.proj (Projectivization.mk ℝ v hv) i i = v j / v i := fun j ↦ by
       rw [RealProjectivePlane.proj_mk]
-      dsimp [RealProjectivePlane.projMatrix]
+      dsimp only [RealProjectivePlane.projMatrix]
       field_simp [hvi, hnorm]
     refine (Projectivization.mk_eq_mk_iff' ℝ _ _ _ _).2 ⟨(v i)⁻¹, ?_⟩
     apply PiLp.ext
@@ -1704,9 +1704,9 @@ private def rp2ChartHomeomorph (i : Fin 3) : rp2ChartDomain i ≃ₜ (ℝ × ℝ
         div_eq_inv_mul] at hvi ⊢ <;>
       exact inv_mul_cancel₀ hvi
   have hright : RightInverse invF toF := fun q ↦ by
-    dsimp [toF, invF]
+    dsimp only [toF, invF]
     rw [RealProjectivePlane.proj_mk]
-    dsimp [RealProjectivePlane.projMatrix]
+    dsimp only [RealProjectivePlane.projMatrix]
     apply Prod.ext <;> fin_cases i <;>
       simp [insertOneVec, otherCoord1, otherCoord2]
   have hto_cont : Continuous toF := by
@@ -2244,10 +2244,10 @@ theorem exists_continuous_lift_ofSphere (g : S² → RealProjectivePlane) (hg : 
   have hEq_either : ∀ x ∈ EqSet, gNeg x = gPos x ∨ gNeg x = sphereAntipodal (gPos x) := by
     intro x hx2
     have h1 : RealProjectivePlane.ofSphere (gPos x) = g x := by
-      dsimp [gPos]
+      dsimp only [comp_apply, gPos]
       rw [hfPos_lift, hemiMap_pos_sphereProjDisk (le_of_eq hx2.symm)]
     have h2 : RealProjectivePlane.ofSphere (gNeg x) = g x := by
-      dsimp [gNeg]
+      dsimp only [comp_apply, gNeg]
       rw [hfNeg_lift, hemiMap_neg_sphereProjDisk (le_of_eq hx2)]
     rcases (RealProjectivePlane.ofSphere_eq_iff (gNeg x) (gPos x)).1 (h2.trans h1.symm) with h | h
     · exact Or.inl h
@@ -2349,7 +2349,7 @@ theorem realProjectivePlane_fixedPointProperty : FixedPointProperty RealProjecti
       hgl.inner continuous_subtypeVal
     exact hgl.sub (hin.smul continuous_subtypeVal)
   have hv_tan : ∀ x : S², inner ℝ (v x) (x : E₃) = 0 := fun x ↦ by
-    dsimp [v]
+    dsimp only [v]
     rw [inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq,
       norm_eq_of_mem_sphere x]
     ring

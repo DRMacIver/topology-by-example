@@ -609,7 +609,7 @@ theorem unitIntervalScottSpace_locallyInjectivelyPathConnectedSpace :
         exact isOpen_lt continuous_const hlin
     have hf_inj : Function.Injective f := fun t₁ t₂ hEq ↦ by
       have hR := congrArg (fun z : UnitIntervalScottSpace ↦ z.val.val) hEq
-      dsimp [f] at hR
+      dsimp only [f] at hR
       have hmul : ((t₁ : ℝ) - (t₂ : ℝ)) * (q.val.val.val - p.val.val.val) = 0 := by linarith
       rcases mul_eq_zero.1 hmul with h1 | h2
       · exact Subtype.ext (by linarith)
@@ -682,7 +682,7 @@ theorem realScottSpace_locallyInjectivelyPathConnectedSpace :
         exact isOpen_lt continuous_const hlin
     have hf_inj : Function.Injective f := fun t₁ t₂ hEq ↦ by
       have hR := congrArg RealScottSpace.val hEq
-      dsimp [f] at hR
+      dsimp only [f] at hR
       have hmul : ((t₁ : ℝ) - (t₂ : ℝ)) * (q.val.val - p.val.val) = 0 := by linarith
       rcases mul_eq_zero.1 hmul with h1 | h2
       · exact Subtype.ext (by linarith)
@@ -1299,14 +1299,14 @@ private theorem adnn_exists_antichain {s : Set AlmostDisjointNoetherianNat}
       induction k with
       | zero => exact List.prefix_rfl
       | succ k ih =>
-        dsimp [seq, step]
+        dsimp only [seq, step]
         split_ifs <;> exact ih.trans (List.prefix_append _ _)
     have hseq_len : ∀ k : ℕ, (seq k).val.length = w.length + k := fun k ↦ by
       induction k with
       | zero => simp only [Nat.rec_zero, add_zero, seq]
       | succ k ih =>
         change (step (seq k)).val.length = w.length + (k + 1)
-        dsimp [step]
+        dsimp only [step]
         split_ifs <;> simp [ih, Nat.add_assoc]
     have hseq_step_pref : ∀ k : ℕ, (seq k).val <+: (seq (k + 1)).val := fun k ↦ by
       dsimp [seq, step]; split_ifs <;> exact List.prefix_append _ _
@@ -3044,7 +3044,7 @@ theorem hofmannLawsonSpace_not_hasCountableDispersionSet :
     (isPreconnected_pair_of_specLE (HofmannLawsonSpace.specLE_iff.2 ⟨rfl, by linarith⟩))
     (Or.inl rfl) (Or.inr rfl)
   have hval := congrArg (fun z : HofmannLawsonSpace ↦ z.val.2.val.val) hEq
-  dsimp [p₁, p₂] at hval
+  dsimp only [p₂, p₁] at hval
   linarith
 
 /-- `HofmannLawsonSpace` is not of second category (it is meagre). -/

@@ -86,7 +86,7 @@ theorem mk_ord_eq_continuum : #BiconnectedBridge.Ord = 𝔠 := by
   · obtain ⟨c, hc, hce, _⟩ := KnasterKuratowski.exists_not_mem_endpoints zero_mem_cantorSet one_pos
     let H : Set ℝ := Ioo (0 : ℝ) (1 / 2) \ range ((↑) : ℚ → ℝ)
     have hH : #H = 𝔠 := by
-      dsimp [H]
+      dsimp only [H]
       have hi : (Ioo (0 : ℝ) (1 / 2)).Infinite := aleph0_le_mk_set.1 (by
         rw [mk_Ioo_real (by norm_num : (0 : ℝ) < 1 / 2)]
         exact aleph0_le_continuum)
@@ -287,40 +287,48 @@ private theorem isOpen_strictDesc [TopologicalSpace B] (w₀ : BiconnectedBridge
     IsOpen {x : BiconnectedBridgeTree B | isStrictDesc w₀ x} := by
   rw [isOpen_iff]
   refine ⟨by
-    have : (base (B := B)) ⁻¹' {x | isStrictDesc w₀ x} = ∅ := by ext b; simp [isStrictDesc]
+    have : (base (B := B)) ⁻¹' {x | isStrictDesc w₀ x} = ∅ := by ext b; simp only [
+        preimage_ofPred_eq, isStrictDesc, ofPred_false, mem_empty_iff_false]
     rw [this]; exact isOpen_empty, fun w ↦ ?_⟩
   by_cases hw0 : w = w₀
   · subst hw0
     have heq : copy w ⁻¹' {x | isStrictDesc w x} = ({neg} ∪ range topPt)ᶜ := by
       ext y
       rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨u, rfl⟩
-      · simp [not_isStrictDesc_self]
-      · simp [isStrictDesc]
+      · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, not_isStrictDesc_self,
+          singleton_union, mem_compl_iff, mem_insert_iff, mem_range, true_or, not_true_eq_false]
+      · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, isStrictDesc, singleton_union,
+          mem_compl_iff, mem_insert_iff, mem_range, exists_apply_eq_apply, or_true,
+          not_true_eq_false]
       · refine ⟨fun _ ↦ ?_, fun _ ↦ by rw [mem_preimage, copy_ord]; exact Or.inl rfl⟩
         rintro (h | ⟨n, hn⟩)
         · exact u.property.1 h
         · exact u.property.2 n hn.symm
     rw [heq]
-    have htop : IsClosed (range topPt) := by simpa using isClosed_topPts univ
+    have htop : IsClosed (range topPt) := by simpa only [image_univ] using isClosed_topPts univ
     exact (isClosed_singleton.union htop).isOpen_compl
   · by_cases hwd : isStrictDesc w₀ w
     · have heq : copy w ⁻¹' {x | isStrictDesc w₀ x} = (range topPt)ᶜ := by
         ext y
         rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨u, rfl⟩
-        · simp [hwd, topPt_ne_neg]
-        · simp [isStrictDesc]
+        · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hwd, mem_compl_iff, mem_range,
+            topPt_ne_neg, exists_const, not_false_eq_true]
+        · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, isStrictDesc, mem_compl_iff,
+            mem_range, exists_apply_eq_apply, not_true_eq_false]
         · refine ⟨fun _ ↦ ?_, fun _ ↦ by rw [mem_preimage, copy_ord]; exact Or.inr hwd⟩
           rintro ⟨n, hn⟩
           exact u.property.2 n hn.symm
       rw [heq]
-      have htop : IsClosed (range topPt) := by simpa using isClosed_topPts univ
+      have htop : IsClosed (range topPt) := by simpa only [image_univ] using isClosed_topPts univ
       exact htop.isOpen_compl
     · have heq : copy w ⁻¹' {x | isStrictDesc w₀ x} = ∅ := by
         ext y
         rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨u, rfl⟩
-        · simp [hwd]
-        · simp [isStrictDesc]
-        · simp [isStrictDesc, hw0, hwd]
+        · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hwd, mem_empty_iff_false]
+        · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, isStrictDesc,
+            mem_empty_iff_false]
+        · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, isStrictDesc, hw0, hwd,
+            or_self, mem_empty_iff_false]
       rw [heq]
       exact isOpen_empty
 
@@ -461,7 +469,7 @@ private theorem continuous_unboundedMap [TopologicalSpace B] :
       refine (continuousAt_const (y := unboundedMap w)).congr_of_eventuallyEq ?_
       filter_upwards [hW_open.mem_nhds hnegW] with y hy
       rcases bridge_cases y with rfl | ⟨k, rfl⟩ | ⟨u, rfl⟩
-      · simp
+      · simp only [Function.comp_apply, copy_neg]
       · exfalso
         have hq : (topPt k).val.1.val.2 = (1 / 4 : ℝ) := rfl
         have : (1 / 4 : ℝ) < 1 / 8 := hq ▸ hy
@@ -500,7 +508,7 @@ theorem not_pseudocompactSpace [TopologicalSpace B] :
 private def ordinarySet : Set BiconnectedBridge.Space := ({neg} ∪ range topPt)ᶜ
 
 private theorem isOpen_ordinarySet : IsOpen ordinarySet := by
-  have h : IsClosed (range topPt) := by simpa using isClosed_topPts univ
+  have h : IsClosed (range topPt) := by simpa only [image_univ] using isClosed_topPts univ
   exact (isClosed_singleton.union h).isOpen_compl
 
 private def constBand (K : Set BiconnectedBridge.Space) : Set (BiconnectedBridgeTree B) :=
@@ -584,7 +592,9 @@ theorem isMeagre_univ [TopologicalSpace B] :
     | apex n => exact Or.inr (Or.inl ⟨n, rfl⟩)
     | child w u =>
       have hu : u.val ∈ ordinarySet := by
-        simp [ordinarySet, u.property.1, u.property.2, eq_comm]
+        simp only [ordinarySet, singleton_union, ne_eq, mem_compl_iff, mem_insert_iff,
+            u.property.1, mem_range, eq_comm, u.property.2, exists_const, or_self,
+            not_false_eq_true]
       obtain ⟨n, hn⟩ := mem_iUnion.mp (hKU ▸ hu)
       exact Or.inr (Or.inr (mem_iUnion.mpr ⟨n, hn⟩))
   exact IsMeagre.mono hcov (hnw_base.isMeagre.union (hnw_apex.isMeagre.union
@@ -732,7 +742,7 @@ theorem cardinality_eq_max :
             | child _ _ => exact (Nat.succ_ne_zero _ hy).elim
           | child _ _ => exact (Nat.succ_ne_zero _ hx).elim
         calc #(layer 0) ≤ #(ℕ ⊕ B) := mk_le_of_injective he
-          _ = ℵ₀ + #B := by simp [mk_sum]
+          _ = ℵ₀ + #B := by simp only [mk_sum, mk_eq_aleph0, lift_aleph0, lift_uzero]
           _ ≤ κ + κ := add_le_add hk hB
           _ = κ := add_eq_left hk le_rfl
       | succ d ih =>
@@ -755,7 +765,8 @@ theorem cardinality_eq_max :
               have hu : u = t := congrArg Prod.snd hxy
               subst hw; subst hu; rfl
         calc #(layer (d + 1)) ≤ #(layer d × BiconnectedBridge.Ord) := mk_le_of_injective he
-          _ = #(layer d) * 𝔠 := by simp [mk_prod, mk_ord_eq_continuum]
+          _ = #(layer d) * 𝔠 := by simp only [mk_prod, lift_uzero, mk_ord_eq_continuum,
+              lift_continuum]
           _ ≤ κ * κ := mul_le_mul' ih hc
           _ = κ := mul_eq_self hk
     let f : BiconnectedBridgeTree B → Σ d : ℕ, layer d := fun x ↦ ⟨x.depth, ⟨x, rfl⟩⟩
@@ -765,12 +776,13 @@ theorem cardinality_eq_max :
     calc #(BiconnectedBridgeTree B) ≤ #(Σ d : ℕ, layer d) := mk_le_of_injective hf
       _ = Cardinal.sum (fun d : ℕ ↦ #(layer d)) := mk_sigma _
       _ ≤ Cardinal.sum (fun _ : ℕ ↦ κ) := Cardinal.sum_le_sum _ _ hlayer
-      _ = ℵ₀ * κ := by simp [Cardinal.sum_const]
+      _ = ℵ₀ * κ := by simp only [sum_const, mk_eq_aleph0, lift_aleph0, lift_uzero]
       _ = κ := mul_eq_right hk hk aleph0_ne_zero
   · refine max_le (mk_le_of_injective base_injective) ?_
     have hi : Function.Injective (fun p : BiconnectedBridge.Ord ↦ child (B := B) (apex 0) p) :=
       fun _ _ h ↦ (child.inj h).2
-    simpa [mk_ord_eq_continuum] using lift_mk_le_lift_mk_of_injective hi
+    simpa only [ge_iff_le, mk_ord_eq_continuum, lift_continuum,
+        lift_uzero] using lift_mk_le_lift_mk_of_injective hi
 
 /-- A seed of size at most continuum gives a tree of size continuum. -/
 theorem cardinality_eq_continuum (hB : #B ≤ 𝔠) :
@@ -894,7 +906,7 @@ private theorem not_countablyTightSpace_bingExampleH :
     · simp only [x, hq, ite_true, BingExampleH.point]
       by_cases h0 : (0 : ℝ) ∈ q
       · simp [h0]; omega
-      · simp [h0]
+      · simp only [h0, ↓reduceIte, add_zero, Nat.add_mod_right, Nat.mul_mod_right, Nat.zero_mod]
   obtain ⟨C, hCA, hCc, h0C⟩ := hct.out A (BingExampleH.point 0) h0cl
   choose g hg using fun x : C ↦ hCA x.property
   let : Countable C := hCc.to_subtype
@@ -932,7 +944,8 @@ private theorem mk_balogh_le_continuum : #Balogh.Space ≤ 𝔠 := by
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj h
     rfl
   calc #Balogh.Space ≤ #(Set ℕ × ℕ) := mk_le_of_injective he
-    _ = 𝔠 * ℵ₀ := by simp [mk_prod]
+    _ = 𝔠 * ℵ₀ := by simp only [mk_prod, lift_eq_id, mk_set, mk_eq_aleph0, two_power_aleph0, id_eq,
+        continuum_mul_aleph0]
     _ = 𝔠 := mul_eq_left aleph0_le_continuum aleph0_le_continuum aleph0_ne_zero
 
 private theorem mk_onePoint_omegaOne_le_continuum : #(OnePoint OmegaOne) ≤ 𝔠 := by

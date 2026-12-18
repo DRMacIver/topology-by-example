@@ -57,7 +57,8 @@ def aug (X : Type*) [TopologicalSpace X] : Ch X 0 →ₗ[ℚ] ℚ :=
 variable {X : Type*} [TopologicalSpace X] {n : ℕ}
 
 @[simp] theorem aug_single (s : Simplex X 0) (q : ℚ) :
-    aug X (Finsupp.single s q) = q := by simp [aug]
+    aug X (Finsupp.single s q) = q := by simp only [aug, Nat.reduceAdd, Finsupp.coe_lsum,
+        LinearMap.id_coe, id_eq, Finsupp.sum_single_index]
 
 /-- A cycle in the augmented complex. -/
 def Cycle : ∀ {j : ℕ}, Ch X j → Prop
@@ -388,7 +389,8 @@ private theorem linearMap_apply_eq_sum {α β : Type*} (f : (α →₀ ℚ) →�
     calc
       x = ∑ i ∈ x.support, Finsupp.single i (x i) := (Finsupp.sum_single x).symm
       _ = ∑ i ∈ s, Finsupp.single i (x i) :=
-        Finset.sum_subset hx fun i _ hi => by simp [Finsupp.notMem_support_iff.mp hi]
+        Finset.sum_subset hx fun i _ hi => by simp only [Finsupp.notMem_support_iff.mp hi,
+            Finsupp.single_zero]
       _ = ∑ i ∈ s, x i • Finsupp.single i (1 : ℚ) := by
         simp only [Finsupp.smul_single_one]
   nth_rw 1 [hsum]
@@ -489,11 +491,12 @@ theorem supertrace (α : ℕ → Type u)
       rw [Finset.sum_range_succ, ih, eq_neg_of_add_eq_zero_right (htrace_succ m), pow_succ]
       ring
   cases N with
-  | zero => simp
+  | zero => simp only [Finset.range_zero, Finset.sum_empty]
   | succ m =>
     change (∑ n ∈ Finset.range (m + 1), (-1 : ℚ) ^ n * homTrace n) = 0
     rw [hsum m]
-    simp [tr, hN m (Nat.le_refl _)]
+    simp only [hN m (Nat.le_refl _), LinearMap.zero_apply, map_zero, Finsupp.coe_zero,
+        Pi.zero_apply, Finset.sum_const_zero, mul_zero, neg_zero, tr]
 
 end TopologyByExample.Lefschetz
 
@@ -546,20 +549,33 @@ private theorem fill_zero (f : C(X, Y)) (y : Y) (γ : ∀ x, Path y (f x))
       ext t
       have ht : t = .single 0 := Subsingleton.elim t _
       rw [ht]
-      simp [p, stdFaceMap, pathToSimplex, StdSimplex.map_single]
+      simp only [Nat.reduceAdd, pathToSimplex, Fin.isValue, stdFaceMap, Fin.succAbove_zero,
+          ContinuousMap.comp_assoc, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+          StdSimplex.map_single, Fin.succ_zero_eq_one, Homeomorph.coe_toContinuousMap,
+          StdSimplex.homeomorphI_single_one, Path.coe_toContinuousMap, Path.target, p]
     have h₀ : (p s).comp (stdFaceMap (1 : Fin 2)) = constSimplex 0 y := by
       ext t
       have ht : t = .single 0 := Subsingleton.elim t _
       rw [ht]
-      simp [p, stdFaceMap, pathToSimplex, constSimplex, StdSimplex.map_single]
+      simp only [Nat.reduceAdd, pathToSimplex, Fin.isValue, stdFaceMap, ContinuousMap.comp_assoc,
+          ContinuousMap.comp_apply, ContinuousMap.coe_mk, StdSimplex.map_single, ne_eq,
+          one_ne_zero, not_false_eq_true, Fin.succAbove_ne_zero_zero,
+          Homeomorph.coe_toContinuousMap, StdSimplex.homeomorphI_single_zero,
+          Path.coe_toContinuousMap, Path.source, constSimplex, ContinuousMap.const_apply, p]
     have hmul : ∀ (a : Simplex Y 0) (c : ℚ),
         Finsupp.single a (1 : ℚ) * Finsupp.single a c = Finsupp.single a c := fun a c ↦ by
       classical
       ext b
       by_cases h : a = b <;> simp [h]
-    simp [T, bd, concreteBoundary_single, Fin.sum_univ_two, h₁, h₀, sub_eq_add_neg, hmul]
+    simp only [Nat.reduceAdd, bd, LinearMap.coe_comp, Finsupp.coe_lsum, Function.comp_apply,
+        Finsupp.lsingle_apply, Finsupp.single_zero, Finsupp.sum_single_index,
+        concreteBoundary_single, Finsupp.smul_single, smul_eq_mul, Finsupp.single_mul,
+        Fin.sum_univ_two, Fin.isValue, h₁, Fin.coe_ofNat_eq_mod, Nat.zero_mod, pow_zero, hmul, h₀,
+        Nat.mod_succ, pow_one, Finsupp.single_neg, neg_mul, sub_eq_add_neg, LinearMap.add_apply,
+        concreteMapChain_single, LinearMap.neg_apply, aug_single, T]
   refine ⟨T c, ?_⟩
-  simpa [hc] using LinearMap.congr_fun he c
+  simpa only [Nat.reduceAdd, LinearMap.coe_comp, Function.comp_apply, LinearMap.sub_apply, hc,
+      Finsupp.lsingle_apply, Finsupp.single_zero, sub_zero] using LinearMap.congr_fun he c
 
 private abbrev K (X : Type u) [TopologicalSpace X] := concreteSingularChainComplex ℚ X
 
@@ -663,7 +679,8 @@ private theorem cycle_of_inc (U : Set X) {n : ℕ} (c : Ch U n)
   cases n with
   | zero =>
     have he : (aug X).comp (concreteMapChain ℚ (mvInclUToX U) 0) = aug U :=
-      Finsupp.lhom_ext fun s r ↦ by simp
+      Finsupp.lhom_ext fun s r ↦ by simp only [Nat.reduceAdd, LinearMap.coe_comp,
+          Function.comp_apply, concreteMapChain_single, aug_single]
     exact (LinearMap.congr_fun he c).symm.trans hc
   | succ n =>
     have hi : Function.Injective (concreteMapChain ℚ (mvInclUToX U) n) :=
@@ -861,7 +878,8 @@ theorem mem_boundary {c : Ch X (n + 1)} {t : Simplex X n} (ht : t ∈ (bd X n c)
 theorem face_support {s : Simplex X (n + 1)} {t : Simplex X n}
     (ht : t ∈ (bd X n (vec s)).support) : ∃ i : Fin (n + 2), s.comp (stdFaceMap i) = t := by
   obtain ⟨u, hu, h⟩ := mem_boundary ht
-  have : u = s := by simpa [vec] using hu
+  have : u = s := by simpa only [vec, ne_eq, one_ne_zero, not_false_eq_true,
+      Finsupp.support_single, Finset.mem_singleton] using hu
   exact this ▸ h
 
 theorem Supported.boundary {U : Set X} {c : Ch X (n + 1)} (h : Supported U c) :
@@ -995,15 +1013,18 @@ theorem labels_mono (a : X → Fin m) {s : Simplex X (n + 1)} {t : Simplex X n}
 
 theorem aug_bd (c : Ch X 1) : aug X (bd X 0 c) = 0 := by
   induction c using Finsupp.induction_linear with
-  | zero => simp
-  | add x y hx hy => simp [map_add, hx, hy]
+  | zero => simp only [Nat.reduceAdd, map_zero]
+  | add x y hx hy => simp only [Nat.reduceAdd, map_add, hx, hy, add_zero]
   | single s q =>
     have hmul : ∀ (a : Simplex X 0) (c : ℚ),
         Finsupp.single a (1 : ℚ) * Finsupp.single a c = Finsupp.single a c := fun a c ↦ by
       classical
       ext b
       by_cases h : a = b <;> simp [h]
-    simp [bd, Fin.sum_univ_two, hmul]
+    simp only [Nat.reduceAdd, bd, concreteBoundary_single, Finsupp.smul_single, smul_eq_mul,
+        Finsupp.single_mul, Fin.sum_univ_two, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod,
+        pow_zero, hmul, Nat.mod_succ, pow_one, Finsupp.single_neg, neg_mul, map_add, aug_single,
+        map_neg, add_neg_cancel]
 
 theorem bd_bd (c : Ch X (n + 2)) : bd X n (bd X (n + 1) c) = 0 :=
   LinearMap.congr_fun (concreteBoundary_comp_concreteBoundary ℚ X n) c
@@ -1194,7 +1215,8 @@ theorem uniform_small {X : Type*} [MetricSpace X] [CompactSpace X] {δ : ℝ} (h
   filter_upwards [hsmall] with k hk n c t ht
   by_cases hn : n < D
   · exact hk n (Finset.mem_range.mpr hn) (L n c) (hsupport n c) t ht
-  · simp [hD n (Nat.le_of_not_gt hn)] at ht
+  · simp only [hD n (Nat.le_of_not_gt hn), LinearMap.zero_apply, map_zero, Finsupp.support_zero,
+      Finset.notMem_empty] at ht
 
 end TopologyByExample.Lefschetz
 
@@ -1283,7 +1305,8 @@ private theorem control (n : ℕ) (hn : n ≤ D) (s : Simplex X n) (x : X)
     rw [P.approx_zero]
     intro t ht z hz
     have ht' : t = constSimplex 0 (P.center (labels P.label s)) := by
-      simpa [vec] using ht
+      simpa only [Nat.reduceAdd, vec, ne_eq, one_ne_zero, not_false_eq_true,
+          Finsupp.support_single, Finset.mem_singleton] using ht
     subst t
     obtain ⟨u, rfl⟩ := hz
     change dist (P.center (labels P.label s)) (f x) < r 0
@@ -1347,7 +1370,8 @@ theorem separate (hm : ∀ x, r D + δ ≤ dist (f x) x) (n : ℕ) (s : Simplex 
     have h₁ := mem_ball.mp (hx hz)
     have h₂ := mem_ball.mp ((h.control n hn s x hx).1 t ht hzt)
     linarith [dist_triangle_left (f x) x z, h.mono hn, hm x]
-  · simp
+  · simp only [LinearMap.zero_apply, Finsupp.support_zero, Finset.notMem_empty, IsEmpty.forall_iff,
+      implies_true]
 
 end Control
 
@@ -1404,7 +1428,7 @@ theorem uniform_rep {X : Type*} [MetricSpace X] [CompactSpace X] {d : ℕ} {δ :
   · exact hk n (Finset.mem_range.mpr (Nat.lt_succ_of_le hn)) _ (hsupport n z) t ht
   · let : Subsingleton (SingularHomology ℚ X n) := hv n (Nat.lt_of_not_ge hn)
     have hz : z = 0 := Subsingleton.elim _ _
-    simp [hz] at ht
+    simp only [hz, map_zero, Finsupp.support_zero, Finset.notMem_empty] at ht
 
 end TopologyByExample.Lefschetz
 
@@ -1510,7 +1534,7 @@ private theorem supported_sub {X : Type*} [TopologicalSpace X] {U : Set X} {n : 
   · exact ha s h
   apply hb
   rw [Finsupp.mem_support_iff, Finsupp.sub_apply, Finsupp.notMem_support_iff.mp h] at hs
-  simpa using hs
+  simpa only [Finsupp.mem_support_iff, ne_eq, zero_sub, neg_eq_zero] using hs
 
 namespace Control
 
@@ -1528,7 +1552,8 @@ private theorem difference_supported
     Supported (ball (f x) (r n)) (difference P f n (vec s)) := by
   refine supported_sub (h.supported n hn s x hs) ?_
   intro t ht z hz
-  have he : t = f.comp s := by simpa [vec] using ht
+  have he : t = f.comp s := by simpa only [vec, concreteMapChain_single, ne_eq, one_ne_zero,
+      not_false_eq_true, Finsupp.support_single, Finset.mem_singleton] using ht
   subst t
   obtain ⟨u, rfl⟩ := hz
   exact lt_of_lt_of_le (hf x _ (hs ⟨u, rfl⟩)) (h.mono (Nat.zero_le n))

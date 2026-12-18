@@ -82,7 +82,7 @@ private theorem isPreconnected_circle_sdiff_singleton (p : Circle) :
       | infty =>
         have h1 : e ∞ * p⁻¹ * z = e ∞ := by
           have := congrArg e hw
-          simpa using this
+          simpa only [Homeomorph.apply_symm_apply] using this
         have h2 : e ∞ * (p⁻¹ * z) = e ∞ * 1 := by
           rw [mul_one, ← mul_assoc]
           exact h1
@@ -92,7 +92,7 @@ private theorem isPreconnected_circle_sdiff_singleton (p : Circle) :
         refine ⟨x, ?_⟩
         have hx : e (OnePoint.some x) = e ∞ * p⁻¹ * z := by
           have := congrArg e hw
-          simpa using this.symm
+          simpa only [Homeomorph.apply_symm_apply] using this.symm
         dsimp only [g]
         rw [hx]
         group
@@ -264,7 +264,9 @@ theorem sphere_not_linearlyOrderable :
       have h := Circle.normSq_coe z
       rw [Complex.normSq_apply] at h
       nlinarith
-    simp [v, Fin.sum_univ_three, hns]
+    simp only [PiLp.continuousLinearEquiv_symm_apply, Real.norm_eq_abs, sq_abs, Fin.sum_univ_three,
+        Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, hns, Matrix.cons_val, ne_eq,
+        OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero, Real.sqrt_one, v]
   let f : Circle → Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := fun z ↦ ⟨v z, hv_mem z⟩
   have hf_cont : Continuous f := by
     refine Continuous.subtype_mk ?_ hv_mem
@@ -335,7 +337,8 @@ theorem realProjectivePlane_not_linearlyOrderable :
     obtain ⟨a, ha⟩ := (Projectivization.mk_eq_mk_iff' ℝ (v z₁) (v z₂) (hv_ne z₁) (hv_ne z₂)).1 h
     have h2 : a = 1 := by
       have := congrArg (fun x : EuclideanSpace ℝ (Fin 3) ↦ x 2) ha
-      simpa [v] using this
+      simpa only [Fin.isValue, PiLp.continuousLinearEquiv_symm_apply, PiLp.smul_apply,
+          Matrix.cons_val, smul_eq_mul, mul_one, v] using this
     subst h2
     have h0 := congrArg (fun x : EuclideanSpace ℝ (Fin 3) ↦ x 0) ha
     have h1 := congrArg (fun x : EuclideanSpace ℝ (Fin 3) ↦ x 1) ha
@@ -368,7 +371,7 @@ theorem suslinCantorCone_not_corsonCompact (h : SuslinLine.ExistsBinarySouslinTr
   have hf_cont : Continuous f := SuslinCantorCone.continuous_radial c₀
   have hf_inj : Injective f := fun s₁ s₂ heq ↦ by
     have hht := congrArg SuslinCantorCone.height heq
-    simpa [f] using hht
+    simpa only [SuslinCantorCone.height_collapse, f] using hht
   exact compactSuslinInterval_not_corsonCompact h <|
     corsonCompactSpace_of_isEmbedding (hf_cont.isClosedEmbedding hf_inj).isEmbedding
 
@@ -416,11 +419,12 @@ theorem suslinCantorCone_not_linearlyOrderable (h : SuslinLine.ExistsBinarySousl
     rcases h2 (ConnectedComponents.mk (p c₁)) (ConnectedComponents.mk (p c₂))
         (ConnectedComponents.mk (p c₃)) with h12 | h13 | h23
     · have := congrFun (hsep h12) 0
-      simp [q, e, p, c₁, c₂] at this
+      simp only [decide_true, Bool.false_eq_true, q, e, p, c₁, c₂] at this
     · have := congrFun (hsep h13) 1
-      simp [q, e, p, c₁, c₃] at this
+      simp only [decide_true, Bool.false_eq_true, q, e, p, c₁, c₃] at this
     · have := congrFun (hsep h23) 0
-      simp [q, e, p, c₂, c₃] at this
+      simp only [decide_true, zero_ne_one, decide_false, Bool.true_eq_false, q, e, p, c₂,
+          c₃] at this
   exact not_linearlyOrderable_of_not_atMostTwoPunctureComponents hnot2
 
 /-! ### 4. Conditional Filippov blown-up disk under CH -/
@@ -442,7 +446,7 @@ private theorem continuous_liftOn {L : Set ℂ} (hL : L ⊆ Metric.ball (0 : ℂ
           (fun heq ↦ h (Subtype.ext heq.symm)) := by
       funext u
       exact dite_eq_right h
-    simpa [FilippovDiskConstructions.liftOn, heq] using continuous_const
+    simpa only [heq] using continuous_const
 
 /-- For any subset `P ⊆ ℂ`, nonempty open `A ⊆ S¹`, and `r > 0`, the set of points `q ∈ P` whose
 open sector `planeSector q A r` misses `P` is nowhere dense in `ℂ`. -/
@@ -640,7 +644,7 @@ theorem filippovDisk_not_linearlyOrderable (hCH : Cardinal.continuum.{0} = Cardi
     have h2 : (f z₁).val.2 p = (f z₂).val.2 p :=
       congrArg (fun w : FilippovDisk hCH ↦ w.val.2 p) heq
     have h3 : circleToS1 z₁ = circleToS1 z₂ := by
-      simpa [f, FilippovDiskConstructions.liftOn] using h2
+      simpa only [FilippovDiskConstructions.liftOn, ↓reduceDIte, f] using h2
     exact Subtype.ext (congrArg Subtype.val h3)
   have : T2Space (FilippovDisk hCH) := FilippovDisk.t2Space hCH
   exact not_linearlyOrderable_of_circle_embedding f (hf_cont.isClosedEmbedding hf_inj).isEmbedding
@@ -842,7 +846,8 @@ theorem not_of_plane {f : ℝ × ℝ → X} (hf : Continuous f) (hi : Injective 
   obtain ⟨U, hu, ho⟩ := h.out (f 0)
   obtain ⟨r, hr, hb⟩ := Metric.mem_nhds_iff.mp (hf.continuousAt.preimage_mem_nhds hu)
   let b := OpenPartialHomeomorph.univBall (0 : ℝ × ℝ) r
-  have bs : ∀ y, y ∈ b.source := by simp [b]
+  have bs : ∀ y, y ∈ b.source := by simp only [OpenPartialHomeomorph.univBall_source, mem_univ,
+      implies_true, b]
   have binj : Injective b := fun _ _ e ↦ b.injOn (bs _) (bs _) e
   have bu (y : ℝ × ℝ) : f (b y) ∈ U := by
     apply hb
@@ -932,7 +937,7 @@ theorem boxRealPower : ¬LocallyOrderableSpace BoxRealPower.Space := by
     · have he : f ⁻¹' box U = ∅ := by
         apply eq_empty_of_forall_notMem
         intro z hz
-        exact h fun n h0 h1 ↦ by simpa [f, h0, h1] using hz n
+        exact h fun n h0 h1 ↦ by simpa only [h0, ↓reduceIte, h1, f] using hz n
       rw [he]
       exact isOpen_empty
   · intro z w he
@@ -1056,7 +1061,7 @@ private theorem small_ray {A B : Type*} [TopologicalSpace B] [LinearOrder B] [Or
     (f ⁻¹' Iio p).Countable := by
   have hfin (a : A) (ha : f a < p) : (f ⁻¹' Iic (f a)).Finite := by
     have k := mem_cofinite.mp (ht (Ioi_mem_nhds ha))
-    simpa [← preimage_compl] using k
+    simpa only [← preimage_compl, compl_Ioi] using k
   let n : (f ⁻¹' Iio p) → ℕ := fun a ↦ (f ⁻¹' Iic (f a)).ncard
   have h (a b : f ⁻¹' Iio p) (hab : f a < f b) : n a < n b :=
     ncard_lt_ncard ⟨preimage_mono (Iic_subset_Iic.mpr hab.le),

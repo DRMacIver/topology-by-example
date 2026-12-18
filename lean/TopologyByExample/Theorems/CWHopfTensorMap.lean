@@ -53,16 +53,16 @@ theorem sign_e (i : A.B) : sign A (e i) = (-1 : 𝕜) ^ A.g i • e i :=
 
 theorem sign_d (x : V A.B) : sign A (A.d x) = -A.d (sign A x) := by
   induction x using lin with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb, add_comm]
-  | smul r a ha => simp [ha]
+  | zero => simp only [map_zero, neg_zero]
+  | add a b ha hb => simp only [map_add, ha, hb, neg_add_rev, add_comm]
+  | smul r a ha => simp only [map_smul, ha, smul_neg]
   | basis i =>
     rw [sign_e, map_smul]
     by_cases hi : A.g i = 0
-    · simp [A.dz i hi]
+    · simp only [A.dz i hi, map_zero, smul_zero, neg_zero]
     rw [sign_mem A (A.dg i)]
     obtain ⟨m, hm⟩ : ∃ m, A.g i = m + 1 := ⟨A.g i - 1, by omega⟩
-    simp [hm, pow_succ]
+    simp only [hm, add_tsub_cancel_right, pow_succ, mul_neg, mul_one, neg_smul, neg_neg]
 
 /-- Degree of an elementary tensor. -/
 def tensorDegree (p : A.B × B.B) := A.g p.1 + B.g p.2
@@ -74,7 +74,7 @@ def tensorDifferential : V (A.B × B.B) →ₗ[𝕜] V (A.B × B.B) :=
 private theorem diff_tens (x : V A.B) (y : V B.B) :
     tensorDifferential A B (tens x y) = tens (A.d x) y + tens (sign A x) (B.d y) := by
   induction x using lin with
-  | zero => simp
+  | zero => simp only [map_zero, LinearMap.zero_apply, add_zero]
   | add x x' hx hx' => simp [hx, hx', add_add_add_comm]
   | smul r x hx => simp [hx, smul_add]
   | basis i =>
@@ -82,20 +82,23 @@ private theorem diff_tens (x : V A.B) (y : V B.B) :
     | zero => simp
     | add y y' hy hy' => simp [hy, hy', add_add_add_comm]
     | smul r y hy => simp [hy, smul_add]
-    | basis j => simp [tensorDifferential]
+    | basis j => simp only [tensorDifferential, sign_e, map_smul, LinearMap.smul_apply, tens_e,
+        extend_e]
 
 private theorem aug_deg (x : V A.B) (y : V B.B) :
     aug (tensorDegree A B) (tens x y) = aug A.g x * aug B.g y := by
   induction x using lin with
-  | zero => simp
-  | add x x' hx hx' => simp [hx, hx', add_mul]
-  | smul r x hx => simp [hx, mul_assoc]
+  | zero => simp only [map_zero, LinearMap.zero_apply, zero_mul]
+  | add x x' hx hx' => simp only [map_add, LinearMap.add_apply, hx, hx', add_mul]
+  | smul r x hx => simp only [map_smul, LinearMap.smul_apply, hx, smul_eq_mul, mul_assoc]
   | basis i =>
     induction y using lin with
-    | zero => simp
-    | add y y' hy hy' => simp [hy, hy', mul_add]
-    | smul r y hy => simp [hy, mul_left_comm]
-    | basis j => simp [tensorDegree, and_comm, ← ite_and]
+    | zero => simp only [map_zero, aug_e, mul_zero]
+    | add y y' hy hy' => simp only [map_add, hy, aug_e, ite_mul, one_mul, zero_mul, hy', mul_add]
+    | smul r y hy => simp only [map_smul, hy, aug_e, ite_mul, one_mul, zero_mul, smul_eq_mul,
+        mul_ite, mul_zero, mul_left_comm]
+    | basis j => simp only [tens_e, aug_e, tensorDegree, Nat.add_eq_zero_iff, mul_ite, mul_one,
+        mul_zero, ← ite_and, and_comm]
 
 private theorem mem_deg {n m : ℕ} {x : V A.B} {y : V B.B}
     (hx : x ∈ G A.g n) (hy : y ∈ G B.g m) : tens x y ∈ G (tensorDegree A B) (n + m) := by
@@ -137,8 +140,8 @@ abbrev tensor : Chains.{u} where
   dd := by
     intro x
     induction x using lin with
-    | zero => simp
-    | add _ _ ha hb => simp [ha, hb]
+    | zero => simp only [map_zero]
+    | add _ _ ha hb => simp only [map_add, ha, hb, add_zero]
     | smul _ _ ha => simp [ha]
     | basis p =>
       obtain ⟨i, j⟩ := p
@@ -147,13 +150,14 @@ abbrev tensor : Chains.{u} where
   ad := by
     intro x
     induction x using lin with
-    | zero => simp
-    | add _ _ ha hb => simp [ha, hb]
-    | smul _ _ ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add _ _ ha hb => simp only [map_add, ha, hb, add_zero]
+    | smul _ _ ha => simp only [map_smul, ha, smul_eq_mul, mul_zero]
     | basis p =>
       obtain ⟨i, j⟩ := p
       rw [← tens_e, diff_tens, map_add, aug_deg, aug_deg, A.ad, B.ad]
-      simp
+      simp only [aug_e, mul_ite, mul_one, mul_zero, ite_self, sign_e, map_smul, smul_eq_mul,
+          add_zero]
 
 theorem d_tens (x : V A.B) (y : V B.B) :
     (tensor A B).d (tens x y) = tens (A.d x) y + tens (sign A x) (B.d y) :=
@@ -196,9 +200,9 @@ variable {A B C D : Chains.{u}} (f : Morphism A B) (g : Morphism C D)
 
 theorem Morphism.sign_app (x : V A.B) : sign B (f.app x) = f.app (sign A x) := by
   induction x using lin with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
+  | zero => simp only [map_zero]
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | smul r a ha => simp only [map_smul, ha]
   | basis i => rw [sign_mem B (f.g (e_mem _ _)), sign_e, map_smul]
 
 /-- Tensor product of the two underlying linear maps. -/
@@ -208,15 +212,15 @@ def tmapLinear : V (A.B × C.B) →ₗ[𝕜] V (B.B × D.B) :=
 private theorem map_tens (x : V A.B) (y : V C.B) :
     tmapLinear f g (tens x y) = tens (f.app x) (g.app y) := by
   induction x using lin with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb]
-  | smul r a ha => simp [ha]
+  | zero => simp only [map_zero, LinearMap.zero_apply]
+  | add a b ha hb => simp only [map_add, LinearMap.add_apply, ha, hb]
+  | smul r a ha => simp only [map_smul, LinearMap.smul_apply, ha]
   | basis i =>
     induction y using lin with
-    | zero => simp
-    | add a b ha hb => simp [ha, hb]
-    | smul r a ha => simp [ha]
-    | basis j => simp [tmapLinear]
+    | zero => simp only [map_zero]
+    | add a b ha hb => simp only [map_add, ha, hb]
+    | smul r a ha => simp only [map_smul, ha]
+    | basis j => simp only [tmapLinear, tens_e, extend_e]
 
 /-- Tensor product of two augmented chain maps. -/
 def tmap : Morphism (tensor A C) (tensor B D) where
@@ -224,9 +228,9 @@ def tmap : Morphism (tensor A C) (tensor B D) where
   d := by
     intro z
     induction z using lin with
-    | zero => simp
-    | add a b ha hb => simp [ha, hb]
-    | smul r a ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add a b ha hb => simp only [map_add, ha, hb]
+    | smul r a ha => simp only [map_smul, ha]
     | basis p =>
       obtain ⟨i, j⟩ := p
       rw [← tens_e, map_tens, d_tens, d_tens, map_add, map_tens, map_tens,
@@ -244,9 +248,9 @@ def tmap : Morphism (tensor A C) (tensor B D) where
   a := by
     intro z
     induction z using lin with
-    | zero => simp
-    | add a b ha hb => simp [ha, hb]
-    | smul r a ha => simp [ha]
+    | zero => simp only [map_zero]
+    | add a b ha hb => simp only [map_add, ha, hb]
+    | smul r a ha => simp only [map_smul, ha, smul_eq_mul]
     | basis p =>
       obtain ⟨i, j⟩ := p
       rw [← tens_e, map_tens, aug_tens, aug_tens, f.a, g.a]

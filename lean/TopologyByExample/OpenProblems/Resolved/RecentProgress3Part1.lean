@@ -3755,7 +3755,7 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
 @[ext] private lemma aff_ext {x y : Aff V} (hv : x.v = y.v) (ht : x.T = y.T) : x = y := by
   cases x
   cases y
-  simp_all
+  simp_all only
 
 private noncomputable instance : Group (Aff V) where
   one := ⟨0, 1⟩
