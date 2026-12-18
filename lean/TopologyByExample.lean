@@ -1608,6 +1608,14 @@ public import TopologyByExample.Theorems.DeLaVega.Traces
 public import TopologyByExample.Theorems.DeLaVega.VanMill
 public import TopologyByExample.Theorems.DendriteArcAttachments
 public import TopologyByExample.Theorems.DendriteBranchExtensions
+public import TopologyByExample.Theorems.DendriteComponents
+public import TopologyByExample.Theorems.DendriteContraction
+public import TopologyByExample.Theorems.DendriteCriteria
+public import TopologyByExample.Theorems.DendriteDetection
+public import TopologyByExample.Theorems.DendriteFixed
+public import TopologyByExample.Theorems.DendriteLocal
+public import TopologyByExample.Theorems.DendriteRecognition
+public import TopologyByExample.Theorems.DendriteWeak
 public import TopologyByExample.Theorems.DendritePlanarity
 public import TopologyByExample.Theorems.DendritePrefixAttachments
 public import TopologyByExample.Theorems.DendriteUniversality
